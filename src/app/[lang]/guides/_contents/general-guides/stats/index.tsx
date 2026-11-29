@@ -131,9 +131,6 @@ const SPEED_STEPS: [spd: number, ticks: number][] = [
   [273, 11],
   [300, 10],
   [334, 9],
-  [375, 8],
-  [429, 7],
-  [500, 6],
 ];
 
 export default async function StatsGuide({ lang }: { lang: Lang }) {

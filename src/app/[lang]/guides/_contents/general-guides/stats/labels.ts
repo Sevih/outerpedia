@@ -767,12 +767,12 @@ export const LABELS = {
   },
   sp_steps_ticks: { en: 'ticks', jp: 'ティック', kr: '틱', zh: 'tick', fr: 'ticks', es: 'ticks' },
   sp_steps_b1: {
-    en: 'Between two thresholds the pace is the same: 150 to 157 SPD all act every 20 ticks, 429 to 499 every 7.',
-    jp: '2つのしきい値の間では速さは同じです。150〜157 SPDはすべて20ティックごと、429〜499 SPDは7ティックごとに行動します。',
-    kr: '두 기준점 사이에서는 속도가 같습니다. 150~157 SPD는 모두 20틱마다, 429~499 SPD는 7틱마다 행동합니다.',
-    zh: '两个阈值之间节奏相同：150到157 SPD都是每20个tick行动一次，429到499则是每7个。',
-    fr: 'Entre deux seuils, le rythme est le même : de 150 à 157 SPD, tout le monde joue tous les 20 ticks, de 429 à 499 tous les 7.',
-    es: 'Entre dos umbrales el ritmo es el mismo: de 150 a 157 SPD, todos actúan cada 20 ticks, de 429 a 499 cada 7.',
+    en: 'Between two thresholds the pace is the same: 150 to 157 SPD all act every 20 ticks, 300 to 333 every 10.',
+    jp: '2つのしきい値の間では速さは同じです。150〜157 SPDはすべて20ティックごと、300〜333 SPDは10ティックごとに行動します。',
+    kr: '두 기준점 사이에서는 속도가 같습니다. 150~157 SPD는 모두 20틱마다, 300~333 SPD는 10틱마다 행동합니다.',
+    zh: '两个阈值之间节奏相同：150到157 SPD都是每20个tick行动一次，300到333则是每10个。',
+    fr: 'Entre deux seuils, le rythme est le même : de 150 à 157 SPD, tout le monde joue tous les 20 ticks, de 300 à 333 tous les 10.',
+    es: 'Entre dos umbrales el ritmo es el mismo: de 150 a 157 SPD, todos actúan cada 20 ticks, de 300 a 333 cada 10.',
   },
   sp_steps_b2: {
     en: 'When a unit takes its turn, its gauge goes back to 0 and whatever was above 100% is lost.',
