@@ -6,8 +6,10 @@
  *
  *   choix de la SOURCE (Android/LDPlayer ou client Steam) et de sa racine gamedata
  *   pré-vol de l'outillage python  ← AVANT le pull : ce qui sera sauté, tout de suite
- *   pull (si la source est là + diff)
- *     ├─ si le CODE du jeu a changé (version installée ≠ empreinte du dump) :
+ *   pull (si la source est là + diff ; Steam : SAUTÉ si le client du poste est
+ *     │  plus ancien que `.gamedata`, cf. `pullGuard` — sauf `--allow-older`)
+ *     ├─ si le CODE du jeu a changé (version installée PLUS RÉCENTE que
+ *     │  l'empreinte du dump, ou code différent à version égale) :
  *     │  dump (→ dump.cs)
  *     └─ si tiré : extract → convert → face-layout(py) → sprite-rect(py) →
  *        portrait-fx(py) → portrait-fx-report → font-metrics(py) → build →
@@ -41,6 +43,7 @@ import { isMain } from './lib/is-main';
 import { ANDROID_GAMEDATA_ROOT, gamedata, gamedataRoot } from './lib/paths';
 import { pythonToolingMissing } from './lib/python';
 import type { PullResult } from './extract/pull-gamedata';
+import { compareBuildId, compareVersion } from './lib/version';
 
 const TSX_CLI = resolve('node_modules/tsx/dist/cli.mjs');
 const filesDir = (): string => gamedata('files');
@@ -66,15 +69,19 @@ export type SourceName = 'android' | 'steam';
 type Source = {
   name: SourceName;
   label: string;
-  /** Synchronise `files/` ; ne lève pas si la source est absente (cf. PullResult). */
-  pull(): Promise<PullResult>;
+  /**
+   * Synchronise `files/` ; ne lève pas si la source est absente (cf. PullResult).
+   * `allowOlder` : Steam seul (garde anti-recul de `pull-steam.ts`).
+   */
+  pull(o: { allowOlder: boolean }): Promise<PullResult>;
   /**
    * Ce que le monde dit du CODE du client : version installée (null si
    * indécidable) et sha256 du fichier de code TIRÉ par le pull (Android :
    * `files/il2cpp/Metadata/global-metadata.dat` ; Steam :
-   * `files/managed/Assembly-CSharp.dll`) — les deux signaux de `dumpDecision`.
+   * `files/managed/Assembly-CSharp.dll`) — les signaux de `dumpDecision`, avec
+   * le `buildid` Steam (null côté Android).
    */
-  installed(): { version: string | null; codeSha: string | null };
+  installed(): { version: string | null; buildId: string | null; codeSha: string | null };
   /** Le script de dump à jouer quand le code a changé. */
   dumpFile: string;
 };
@@ -91,12 +98,13 @@ async function loadSource(name: SourceName): Promise<Source> {
     return {
       name,
       label: 'client Steam',
-      pull: () => pull(),
+      pull: (o) => pull(findSteamInstall(), o),
       dumpFile: 'datagen/extract/dump-steam.ts',
       installed() {
         const install = findSteamInstall();
         return {
           version: install ? bundleVersion(install.globalGameManagers) : null,
+          buildId: install?.buildId ?? null,
           codeSha: sha256File(gamedata('files/managed/Assembly-CSharp.dll')),
         };
       },
@@ -120,6 +128,7 @@ async function loadSource(name: SourceName): Promise<Source> {
       // pull, suivie au md5) : second signal de changement de code.
       return {
         version,
+        buildId: null,
         codeSha: sha256File(gamedata('files/il2cpp/Metadata/global-metadata.dat')),
       };
     },
@@ -145,6 +154,7 @@ function codeChanged(source: Source): DumpVerdict {
   let stamp: {
     source?: SourceName;
     gameVersion?: string;
+    buildId?: string | null;
     metadata?: { sha256?: string };
     dll?: { sha256?: string };
   };
@@ -161,16 +171,22 @@ function codeChanged(source: Source): DumpVerdict {
     );
     return null;
   }
-  const { version, codeSha } = source.installed();
+  const { version, buildId, codeSha } = source.installed();
   return dumpDecision({
     stamped: stamp.gameVersion ?? null,
     installed: version,
+    stampedBuildId: stamp.buildId ?? null,
+    installedBuildId: buildId,
     stampedMetaSha: stamp.metadata?.sha256 ?? stamp.dll?.sha256 ?? null,
     pulledMetaSha: codeSha,
   });
 }
 
-type DumpVerdict = { from: string; to: string; reason: 'version' | 'metadata' } | null;
+/**
+ * `'older'` n'est PAS un dump : la version installée est plus ancienne que
+ * celle du dernier dump, `refresh` le dit et n'y touche pas (sauf `--allow-older`).
+ */
+type DumpVerdict = { from: string; to: string; reason: 'version' | 'metadata' | 'older' } | null;
 
 /**
  * Décision PURE « faut-il re-dumper ? » — isolée du flux à effets de bord pour
@@ -187,16 +203,36 @@ type DumpVerdict = { from: string; to: string; reason: 'version' | 'metadata' } 
  *
  * `inconnue` et les valeurs manquantes ne déclenchent JAMAIS rien : ce n'est
  * pas une preuve de changement, et un dump surprise coûte plusieurs minutes.
+ *
+ * JAMAIS DE RECUL (B78) : une version installée PLUS ANCIENNE que l'empreinte
+ * (version applicative, ou `buildid` Steam) rend `'older'` — pas de dump. Un
+ * poste dont le jeu n'a pas été lancé depuis le patch réécrirait sinon
+ * `dump.cs` et les listings committés de `docs/specs/damage-formula-cs/` avec
+ * l'ancien code. Le signal 2 ne joue pas non plus : à version plus ancienne, un
+ * DLL différent est celui de l'ancien client.
  */
 export function dumpDecision(i: {
   stamped: string | null;
   installed: string | null;
+  stampedBuildId?: string | null;
+  installedBuildId?: string | null;
   stampedMetaSha?: string | null;
   pulledMetaSha?: string | null;
 }): DumpVerdict {
   const { stamped, installed, stampedMetaSha, pulledMetaSha } = i;
   const known = (v: string | null | undefined): v is string => !!v && v !== 'inconnue';
 
+  const byVersion = compareVersion(installed, stamped);
+  const byBuild = compareBuildId(i.installedBuildId, i.stampedBuildId);
+  if (byVersion === -1 || byBuild === -1) {
+    const label = (v: string | null, b: string | null | undefined): string =>
+      `${v ?? 'version inconnue'}${b ? ` (build ${b})` : ''}`;
+    return {
+      from: label(stamped, i.stampedBuildId),
+      to: label(installed, i.installedBuildId),
+      reason: 'older',
+    };
+  }
   if (known(stamped) && known(installed) && stamped !== installed) {
     return { from: stamped, to: installed, reason: 'version' };
   }
@@ -601,6 +637,12 @@ export type RefreshOptions = {
   news?: boolean;
   /** Source de jeu (défaut : `DATAGEN_SOURCE`, sinon steam ; android = secours). */
   source?: SourceName;
+  /**
+   * Accepter un client PLUS ANCIEN que `.gamedata` (pull Steam) et que le
+   * dernier dump : un retour en arrière VOULU. `--force` ne le fait pas — il
+   * force la régénération, pas un recul.
+   */
+  allowOlder?: boolean;
 };
 
 /**
@@ -622,7 +664,14 @@ export function resolveSource(requested: string | undefined): SourceName {
 
 /** Exécute le flux de rafraîchissement gaté sur le résultat du pull. */
 export async function refresh(opts: RefreshOptions = {}): Promise<void> {
-  const { force = false, noPull = false, apply = false, collect = false, news = false } = opts;
+  const {
+    force = false,
+    noPull = false,
+    apply = false,
+    collect = false,
+    news = false,
+    allowOlder = false,
+  } = opts;
   const source = await loadSource(resolveSource(opts.source));
   console.log(`◆ source : ${source.label} → ${gamedataRoot()}`);
   const steps = genSteps({ apply, collect, force });
@@ -640,7 +689,7 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
     console.log('⏭  pull sauté (--no-pull).');
   } else {
     console.log(`▶ pull (${source.label} → ${gamedataRoot()})`);
-    changed = (await source.pull()).changed;
+    changed = (await source.pull({ allowOlder })).changed;
   }
 
   // 1bis) Le binaire a-t-il changé ? Si oui, re-dumper AVANT de générer : les
@@ -648,9 +697,15 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
   // specs damage en sortent aussi (`dump-steam.ts` enchaîne `extract-cs.ts`).
   if (!noPull) {
     const bump = codeChanged(source);
-    if (bump) {
+    if (bump?.reason === 'older' && !allowOlder) {
       console.log(
-        `\n⚙  le CODE du jeu a changé (${bump.reason === 'version' ? 'version installée' : 'fichier de code tiré'}) :` +
+        `\n⏭  version installée PLUS ANCIENNE que le dernier dump : ${bump.to} < ${bump.from}` +
+          '\n   → pas de re-dump (dump.cs et les listings restent ceux du client le plus récent ;' +
+          ' --allow-older pour un retour en arrière voulu).',
+      );
+    } else if (bump) {
+      console.log(
+        `\n⚙  le CODE du jeu a changé (${bump.reason === 'metadata' ? 'fichier de code tiré' : bump.reason === 'older' ? 'version installée plus ancienne, --allow-older' : 'version installée'}) :` +
           `\n   ${bump.from} → ${bump.to}` +
           `\n   → re-dump du binaire (dump.cs${source.name === 'steam' ? ' + les listings de docs/specs/damage-formula-cs/, committés : leur diff fait partie du patch' : ''}).`,
       );
@@ -767,12 +822,13 @@ export function cliOptions(argv: string[]): RefreshOptions {
     collect: argv.includes('--collect'),
     news: argv.includes('--news'),
     source: sourceArg(argv) as SourceName | undefined,
+    allowOlder: argv.includes('--allow-older'),
   };
 }
 
 // Exécution directe = `pnpm datagen:patch` : refresh headless, promote en DRY
 // (revue du diff) sauf `--apply`. Flags : --force / --no-pull / --apply /
-// --collect / --news / --source steam|android.
+// --collect / --news / --source steam|android / --allow-older.
 if (isMain(import.meta.url)) {
   refresh(cliOptions(process.argv.slice(2)))
     .then(() => console.log('\n✅ refresh terminé.\n'))

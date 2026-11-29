@@ -71,12 +71,65 @@ describe('dumpDecision — re-dump du binaire quand le CODE du jeu a changé', (
     });
   });
 
-  it('rollback de version : différent = re-dump, on ne présume pas du sens', () => {
+  it('version installée PLUS ANCIENNE → « older », jamais un dump (B78 : pas de recul)', () => {
     expect(dumpDecision({ stamped: '1.4.14', installed: '1.4.9', ...same })).toEqual({
       from: '1.4.14',
       to: '1.4.9',
-      reason: 'version',
+      reason: 'older',
     });
+  });
+
+  it('plus ancien : le DLL différent est celui de l’ancien client, pas un signal', () => {
+    const v = dumpDecision({
+      stamped: '1.4.22',
+      installed: '1.4.21',
+      stampedMetaSha: 'aaaa',
+      pulledMetaSha: 'bbbb',
+    });
+    expect(v?.reason).toBe('older');
+  });
+
+  it('versions comparées en NOMBRES : 1.4.10 > 1.4.9 est un dump, pas un recul', () => {
+    expect(dumpDecision({ stamped: '1.4.9', installed: '1.4.10', ...same })?.reason).toBe(
+      'version',
+    );
+  });
+
+  it('build Steam plus ancien à version égale → « older » (étiquettes avec le build)', () => {
+    expect(
+      dumpDecision({
+        stamped: '1.4.22',
+        installed: '1.4.22',
+        stampedBuildId: '26798910',
+        installedBuildId: '26700000',
+        stampedMetaSha: 'aaaa',
+        pulledMetaSha: 'bbbb',
+      }),
+    ).toEqual({
+      from: '1.4.22 (build 26798910)',
+      to: '1.4.22 (build 26700000)',
+      reason: 'older',
+    });
+  });
+
+  it('build plus récent ou absent (Android, hors Steam) : comme avant', () => {
+    const base = { stamped: '1.4.22', installed: '1.4.22', ...same };
+    expect(
+      dumpDecision({ ...base, stampedBuildId: '26798910', installedBuildId: '26900000' }),
+    ).toBeNull();
+    expect(
+      dumpDecision({ ...base, stampedBuildId: '26798910', installedBuildId: null }),
+    ).toBeNull();
+    expect(
+      dumpDecision({
+        stamped: '1.4.22',
+        installed: '1.4.22',
+        stampedBuildId: null,
+        installedBuildId: '26798910',
+        stampedMetaSha: 'aaaa',
+        pulledMetaSha: 'bbbb',
+      })?.reason,
+    ).toBe('metadata');
   });
 
   it('pas d’empreinte (1er dump jamais fait) → pas de dump surprise', () => {
@@ -314,6 +367,7 @@ describe('cliOptions — les flags de `pnpm datagen:patch`', () => {
       collect: false,
       news: false,
       source: undefined,
+      allowOlder: false,
     });
   });
 
@@ -326,6 +380,7 @@ describe('cliOptions — les flags de `pnpm datagen:patch`', () => {
       collect: true,
       news: true,
       source: 'android',
+      allowOlder: false,
     });
   });
 
@@ -335,5 +390,11 @@ describe('cliOptions — les flags de `pnpm datagen:patch`', () => {
     expect(cliOptions(['--apply']).apply).toBe(true);
     expect(cliOptions(['--source=steam']).source).toBe('steam');
     expect(cliOptions(['--force', '--no-pull']).news).toBe(false);
+  });
+
+  it('`--force` ne contourne pas la garde anti-recul : seul `--allow-older` le fait', () => {
+    expect(cliOptions(['--force']).allowOlder).toBe(false);
+    expect(cliOptions(['--allow-older']).allowOlder).toBe(true);
+    expect(cliOptions(['--allow-older']).force).toBe(false);
   });
 });

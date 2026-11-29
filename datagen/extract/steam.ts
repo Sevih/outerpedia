@@ -199,7 +199,16 @@ export function requireSteamInstall(): SteamInstall {
  * SOURCE, pas sur le miroir — c'est ce qui dit « le jeu a patché » avant de pull.
  */
 export function installedResVersion(install: SteamInstall): string | null {
-  const manifest = join(install.bundlesDir, 'manifest.dat');
+  return manifestResVersion(join(install.bundlesDir, 'manifest.dat'));
+}
+
+/**
+ * Version des ressources d'un `manifest.dat` quelconque — celui du client, ou
+ * celui du MIROIR (`files/bundles/manifest.dat`), que la garde du pull compare
+ * quand `.gamedata` n'a pas encore d'empreinte de source. `null` si absent ou
+ * illisible.
+ */
+export function manifestResVersion(manifest: string): string | null {
   if (!existsSync(manifest)) return null;
   const text = readFileSync(manifest, 'utf-8');
   const m = /"version"\s*:\s*"([^"]+)"\s*\}\s*$/.exec(text.slice(-256));

@@ -13,7 +13,8 @@
  * « Patch » (`pnpm datagen:patch --collect --news`), sans relancer `pnpm dev`.
  *
  * Flags : --force (re-génère même si local à jour) / --no-pull (offline) /
- * --source steam|android (défaut : DATAGEN_SOURCE, sinon steam ; android = secours).
+ * --source steam|android (défaut : DATAGEN_SOURCE, sinon steam ; android = secours) /
+ * --allow-older (accepte un client Steam plus ancien que .gamedata : recul voulu).
  */
 import { refresh, sourceArg, type SourceName } from '../datagen/refresh';
 
@@ -26,6 +27,7 @@ refresh({
   collect: true,
   news: true,
   source: sourceArg(argv) as SourceName | undefined,
+  allowOlder: argv.includes('--allow-older'),
 })
   .then(() => console.log('\n✅ dev-refresh terminé.\n'))
   .catch((e) => {

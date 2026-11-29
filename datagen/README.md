@@ -354,7 +354,19 @@ pnpm datagen:patch           # pull → (dump si le code a changé) → extract 
 pnpm datagen:pull            # seul : miroir bundles + Managed/Assembly-CSharp.dll
 pnpm datagen:dump            # seul : DLL + globalgamemanagers → dump.cs, src/ décompilé,
                              #        puis listings C# (= pnpm datagen:extract-cs)
+pnpm datagen:pull --allow-older   # recul VOULU : tire un client plus ancien que .gamedata
 ```
+
+**Jamais de recul.** `.gamedata` voyage entre les deux PC par Syncthing : un
+poste dont le jeu n'a pas été lancé depuis un patch ne doit ni remettre les
+anciens bundles ni re-dumper l'ancien code. Chaque pull réussi pose
+`.gamedata/.pull-source.json` (`buildId`, `resVersion`, `appVersion`, date,
+machine) ; le pull suivant compare le client du poste à cette empreinte
+(`pullGuard`) et se SAUTE s'il est plus ancien — `refresh` continue alors sur ce
+que `.gamedata` contient. De même, `dumpDecision` ne re-dumpe pas une version
+installée plus ancienne que `.dump-stamp.json`. `--force` ne contourne ni l'un ni
+l'autre ; `--allow-older` (sur `datagen:pull`, `datagen:patch` et `pnpm dev`) les
+deux.
 
 Prérequis : le jeu Steam installé et lancé une fois (localisé via le registre +
 `libraryfolders.vdf`, ou `OUTERPLANE_STEAM_DIR`), le **runtime .NET 10** pour
