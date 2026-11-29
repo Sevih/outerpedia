@@ -133,7 +133,7 @@
           "characters": ["Monad Eva"],
           "reason": {
             "en": "Dual attacks, starts the WG-damage chain, and provides {B/BT_REVIVAL} and {B/BT_INVINCIBLE}.",
-            "jp": "連携攻撃、WGダメージチェインの起点、{B/BT_REVIVAL}と{B/BT_INVINCIBLE}を提供する。",
+            "jp": "連携攻撃、WGダメージチェーンの起点、{B/BT_REVIVAL}と{B/BT_INVINCIBLE}を提供する。",
             "kr": "협공, WG 피해 연계의 시작점, {B/BT_REVIVAL}과 {B/BT_INVINCIBLE}을 제공합니다.",
             "zh": "夹攻、作为WG伤害连携的起点，并提供{B/BT_REVIVAL}与{B/BT_INVINCIBLE}。",
             "fr": "Attaques doubles, amorce la chaîne de dégâts de WG et apporte {B/BT_REVIVAL} et {B/BT_INVINCIBLE}.",

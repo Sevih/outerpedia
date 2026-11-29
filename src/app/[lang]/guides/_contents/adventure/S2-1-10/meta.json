@@ -17,7 +17,7 @@
   },
   "icon": "T_DungeonArea_11",
   "author": "Sevih",
-  "updated": "2026-10-04",
+  "updated": "2026-11-29",
   "order": 201,
   "bossId": "4134003",
   "dungeons": ["120111", "121111"]

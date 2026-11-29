@@ -40,7 +40,7 @@
           "ul": [
             {
               "en": "{P/Sterope} : S3 and Skill Chain with her first",
-              "jp": "{P/Sterope} : S3を使い、最初にスキルチェイン",
+              "jp": "{P/Sterope} : S3を使い、最初にスキルチェーン",
               "kr": "{P/Sterope} : S3 사용 후 먼저 스킬 체인",
               "zh": "{P/Sterope} : 使用S3，首先进行技能连锁",
               "fr": "{P/Sterope} : S3 et lancez le Skill Chain avec elle en premier",
@@ -77,7 +77,7 @@
             "en": "Use Rogue's Charm / Sage's Charm depending of your critical chance",
             "jp": "クリティカル率に応じてローグのチャームまたはセージのチャームを使用",
             "kr": "치명타 확률에 따라 로그의 부적 / 현자의 부적 사용",
-            "zh": "根据暴击率选择使用盗贼护符或贤者护符",
+            "zh": "根据暴击率选择使用盗贼护身符或贤者护身符",
             "fr": "Utilisez le Rogue's Charm / Sage's Charm selon votre taux de critique",
             "es": "Usa Amuleto del Pícaro / Amuleto del Sabio según tu tasa de crítico"
           }
@@ -245,7 +245,7 @@
             "en": "You want : Revenge Set, Vanguard Charm, Token of the Supreme Witch weapon and an effectiveness Accessory",
             "jp": "必要装備：リベンジセット、ヴァンガードチャーム、至高の魔女のトークン武器、効果命中アクセサリー",
             "kr": "필요 장비: 복수 세트, 뱅가드 부적, 지고의 마녀의 토큰 무기, 효과적중 악세서리",
-            "zh": "需要装备：复仇套装、先锋护符、至高女巫徽记武器、效果命中饰品",
+            "zh": "需要装备：复仇套装、先锋护身符、至高女巫徽记武器、效果命中饰品",
             "fr": "Vous voulez : set Revenge, Vanguard Charm, l'arme Token of the Supreme Witch et un accessoire d'efficacité",
             "es": "Quieres: Revenge Set, Vanguard Charm, arma Token of the Supreme Witch y un Accesorio de efectividad"
           }

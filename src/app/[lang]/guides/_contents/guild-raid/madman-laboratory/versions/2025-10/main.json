@@ -73,7 +73,7 @@
         {
           "p": {
             "en": "Chain Order : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
-            "jp": "チェイン順序 : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
+            "jp": "チェーン順序 : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
             "kr": "체인 순서 : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
             "zh": "连锁顺序 : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
             "fr": "Ordre de chaîne : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
@@ -130,7 +130,7 @@
             },
             {
               "en": "{P/Skadi} : Only S1 Burn Lv 1 exept for first break when she will use Chain attack",
-              "jp": "{P/Skadi} : 最初のブレイク時のチェイン攻撃以外はS1バーンLv1のみ",
+              "jp": "{P/Skadi} : 最初のブレイク時のチェーン攻撃以外はS1バーンLv1のみ",
               "kr": "{P/Skadi} : 첫 브레이크 체인 공격 외에는 S1 번 Lv 1만 사용",
               "zh": "{P/Skadi} : 除了第一次破坏时的连锁攻击外，只用S1燃烧Lv1",
               "fr": "{P/Skadi} : uniquement S1 Burn Niv 1 sauf pour le premier break où elle utilisera la Chain attack",
@@ -138,7 +138,7 @@
             },
             {
               "en": "{P/Alice} : Use S2 once to speed down the boss then use Chain attack on the other break",
-              "jp": "{P/Alice} : S2を一度使ってボスの速度を下げ、他のブレイク時にチェイン攻撃",
+              "jp": "{P/Alice} : S2を一度使ってボスの速度を下げ、他のブレイク時にチェーン攻撃",
               "kr": "{P/Alice} : S2를 한 번 사용해 보스 속도를 낮추고 다른 브레이크 시 체인 공격",
               "zh": "{P/Alice} : 使用一次S2降低Boss速度，然后在其他破坏时使用连锁攻击",
               "fr": "{P/Alice} : utilisez S2 une fois pour ralentir le Boss puis utilisez la Chain attack sur l'autre break",

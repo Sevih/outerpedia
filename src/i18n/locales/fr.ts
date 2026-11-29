@@ -93,11 +93,11 @@ const fr: Record<TranslationKey, string> = {
   'equip.tab.accessories': 'Accessoires',
   'equip.tab.sets': "Sets d'armure",
   'equip.tab.talismans': 'Talismans',
-  'equip.tab.ee': 'Exclusive Equipment',
+  'equip.tab.ee': 'Équipement exclusif',
   'equip.filter.all': 'Tous',
   'equip.filter.type': 'Type',
   'equip.source.event_shop': "Boutique d'événement",
-  'equip.source.survey': 'Survey Hub',
+  'equip.source.survey': "Hub d'étude",
   'equip.set.2piece': '2 pièces',
   'equip.set.4piece': '4 pièces',
   'equip.filter.source': 'Source',
@@ -117,7 +117,7 @@ const fr: Record<TranslationKey, string> = {
   'equip.detail.needs10': 'requiert +10',
   'equip.detail.substats': 'Substats',
   'equip.detail.effect': 'Effet',
-  'equip.detail.ascension': 'Ascension Singularity',
+  'equip.detail.ascension': 'Ascension de singularité',
   'equip.detail.bonus15': 'Effet bonus · débloqué au +15',
   'equip.detail.priority': 'Priorité',
   'equip.detail.mainstats': 'Stats principales possibles',
@@ -147,13 +147,13 @@ const fr: Record<TranslationKey, string> = {
   'tierlist.characters_count': 'personnages',
   'tierlist.characters_total': '{count} personnages',
   'tierlist.disclaimer_pve':
-    "Cette tier list suppose l'utilisation de l'Exclusive Equipment Lv0. Les résultats peuvent varier si les améliorations ne sont pas débloquées. Cette liste concerne uniquement le contenu PvE.",
+    "Cette tier list suppose l'utilisation de l'Équipement exclusif Lv0. Les résultats peuvent varier si les améliorations ne sont pas débloquées. Cette liste concerne uniquement le contenu PvE.",
   'tierlist.disclaimer_pvp':
-    "Cette tier list suppose des transcendances 6 étoiles et des effets d'Exclusive Equipment de niveau 10. Les résultats peuvent varier si les améliorations ne sont pas débloquées. Cette liste concerne uniquement le contenu PvP.",
+    "Cette tier list suppose des transcendances 6 étoiles et des effets d'Équipement exclusif de niveau 10. Les résultats peuvent varier si les améliorations ne sont pas débloquées. Cette liste concerne uniquement le contenu PvP.",
   'tierlist.disclaimer_ee_base':
-    'Ce classement reflète la priorité de déblocage de chaque Exclusive Equipment au niveau de base (Lv0). Il ne prend pas en compte les effets améliorés.',
+    'Ce classement reflète la priorité de déblocage de chaque Équipement exclusif au niveau de base (Lv0). Il ne prend pas en compte les effets améliorés.',
   'tierlist.disclaimer_ee_plus10':
-    "Ce classement reflète la priorité d'amélioration de chaque Exclusive Equipment au niveau +10.",
+    "Ce classement reflète la priorité d'amélioration de chaque Équipement exclusif au niveau +10.",
   'tierlist.legend.S': 'Indispensable pour le héros',
   'tierlist.legend.A': 'Haute priorité si vous utilisez le héros',
   'tierlist.legend.B': 'Bon',
@@ -200,18 +200,18 @@ const fr: Record<TranslationKey, string> = {
     "Tier list PvP d'Outerplane : chaque personnage classé pour l'arène, en transcendance 6 étoiles et équipement exclusif +10, avec filtres par élément et classe.",
   'tools.ee-priority-base': 'Priorité EE (Base)',
   'tools.ee-priority-base.desc':
-    'Un classement des Exclusive Equipment (EE) basé sur leur utilité et leur impact au niveau 0. Les effets +10 ne sont pas pris en compte.',
+    'Un classement des Équipement exclusif (EE) basé sur leur utilité et leur impact au niveau 0. Les effets +10 ne sont pas pris en compte.',
   'tools.ee-priority-base.meta_description':
     "Classement des équipements exclusifs (EE) d'Outerplane selon l'utilité de leur effet de base au niveau 0, pour choisir quel EE débloquer en premier.",
   'tools.ee-priority-base.disclaimer':
-    'Ce classement aide à décider quelles Exclusive Equipment (EE) débloquer en premier, en se basant uniquement sur les effets de base au niveau 0. Les effets bonus +10 ne sont pas pris en compte.',
+    'Ce classement aide à décider quelles Équipement exclusif (EE) débloquer en premier, en se basant uniquement sur les effets de base au niveau 0. Les effets bonus +10 ne sont pas pris en compte.',
   'tools.ee-priority-plus10': 'Priorité EE (+10)',
   'tools.ee-priority-plus10.desc':
-    "Un classement des Exclusive Equipment (EE) basé sur leur plein potentiel à l'amélioration +10.",
+    "Un classement des Équipement exclusif (EE) basé sur leur plein potentiel à l'amélioration +10.",
   'tools.ee-priority-plus10.meta_description':
     "Classement des équipements exclusifs (EE) d'Outerplane à l'amélioration +10, tous les effets bonus compris, pour choisir quel EE monter jusqu'au bout.",
   'tools.ee-priority-plus10.disclaimer':
-    "Ce classement évalue les Exclusive Equipment (EE) à l'amélioration +10, en incluant tous les effets bonus. Utilisez-le pour prioriser quelles EE améliorer entièrement.",
+    "Ce classement évalue les Équipement exclusif (EE) à l'amélioration +10, en incluant tous les effets bonus. Utilisez-le pour prioriser quelles EE améliorer entièrement.",
   'tools.gear-usage-statistics': "Statistiques d'utilisation de l'équipement",
   'tools.gear-usage-statistics.desc':
     'Découvrez les armes, accessoires et sets les plus recommandés dans les builds.',
@@ -447,7 +447,7 @@ const fr: Record<TranslationKey, string> = {
   'tools.tier-list-maker.meta_description':
     'Créez votre propre tier list Outerplane : glissez personnages, équipements exclusifs ou boss dans les tiers, puis partagez-la par lien ou exportez-la en image.',
   'tools.tier-list-maker.tab.characters': 'Personnages',
-  'tools.tier-list-maker.tab.ee': 'Équipements exclusifs',
+  'tools.tier-list-maker.tab.ee': 'Équipement exclusif',
   'tools.tier-list-maker.tab.bosses': 'Boss',
   'tools.tier-list-maker.search': 'Rechercher…',
   'tools.tier-list-maker.hint':
@@ -528,8 +528,8 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.team.empty': 'Emplacement {n} — choisir un allié',
   'tools.damage-calculator.team.ee_owned': 'EE possédé',
   'tools.damage-calculator.team.ee_plus10': 'EE +10',
-  'tools.damage-calculator.team.exquisite_death': 'Exquisite Death',
-  'tools.damage-calculator.team.absolute_music': 'Absolute Music',
+  'tools.damage-calculator.team.exquisite_death': 'Décès exquis',
+  'tools.damage-calculator.team.absolute_music': 'Musique absolue',
   // Result panel — final damage + debug breakdown
   'tools.damage-calculator.result.empty':
     'Choisissez un DPS et une cible pour calculer les dégâts.',
@@ -595,7 +595,7 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.break_flag': 'Cible en break (jauge détruite)',
   'tools.damage-calculator.target.guild_buff_flag': 'Buff de guilde actif',
   'tools.damage-calculator.target.title_buff_flag': 'Buff de titre actif',
-  'tools.damage-calculator.target.enrage_flag': 'Enragé',
+  'tools.damage-calculator.target.enrage_flag': 'Rage',
   // Libellés lisibles des conditions (l'enum brut reste dans les tooltips)
   'tools.damage-calculator.context.cond.owner_resource': 'Condition de ressource unique',
   'tools.damage-calculator.context.cond.owner_has_buff': 'Le porteur a un buff',
@@ -1186,9 +1186,9 @@ const fr: Record<TranslationKey, string> = {
   // Characters common
 
   // Characters chains
-  'characters.chains.starter': 'Starter',
-  'characters.chains.companion': 'Companion',
-  'characters.chains.finisher': 'Finisher',
+  'characters.chains.starter': 'Démarreur',
+  'characters.chains.companion': 'Compagnon',
+  'characters.chains.finisher': 'Finisseur',
 
   // Characters gifts
 
@@ -1209,12 +1209,12 @@ const fr: Record<TranslationKey, string> = {
 
   // Character detail page
   'page.character.meta_description':
-    "{name} ({element} {classType}) — détail des skills, Exclusive Equipment, builds d'équipement recommandés et classement tier sur Outerpedia.",
+    "{name} ({element} {classType}) — détail des skills, Équipement exclusif, builds d'équipement recommandés et classement tier sur Outerpedia.",
   'page.character.sr_suffix': ' — Guide Outerplane {element} {classType}',
   'page.character.cp_title': 'Puissance de combat (sans équipement, compétences niv. 5)',
   'page.character.toc.overview': "Vue d'ensemble",
   'page.character.toc.on_this_page': 'Sur cette page',
-  'page.character.toc.ee': 'Exclusive Equipment',
+  'page.character.toc.ee': 'Équipement exclusif',
   'page.character.toc.ranking': 'Classement',
   'page.character.toc.transcend': 'Transcendance',
   'page.character.toc.skills': 'Skills',
@@ -1271,7 +1271,7 @@ const fr: Record<TranslationKey, string> = {
   'page.character.ee.main_stat': 'Stat principale',
   'page.character.ee.rank': 'Rang EE',
   'page.character.ee.rank10': 'Rang EE+10',
-  'page.character.ee.badge': 'Exclusive Equipment de {name}',
+  'page.character.ee.badge': 'Équipement exclusif de {name}',
   'page.character.tier.pve': 'Tier PvE',
   'page.character.tier.pvp': 'Tier PvP',
   'page.character.gear.substat_prio': 'Priorité des sous-stats',
@@ -1325,13 +1325,13 @@ const fr: Record<TranslationKey, string> = {
   'monad.node.tending': 'True Ending',
   'monad.node.bending': 'Bad Ending',
   'monad.node.nending': 'Normal Ending',
-  'monad.node.path': 'Chemin du destin',
+  'monad.node.path': 'Chemin de Destin',
   'monad.node.relic': 'Fouille de relique',
   'monad.node.moment': 'Moment de maintenance',
   'monad.node.combat': 'Rencontre de combat',
-  'monad.node.elite': 'Rencontre avec un Elite',
+  'monad.node.elite': "Rencontre avec l'élite",
   'monad.node.eldritch': 'Royaume eldritch',
-  'monad.node.pinnacle': 'Sommet de la ligne du monde',
+  'monad.node.pinnacle': 'Sommet de la Ligne Mondiale',
   'monad.node.final': 'Portail final',
   'monad.node.saga': 'La Saga des lignes du monde',
   'monad.node.cube': 'Cube de recherche',
@@ -1442,10 +1442,10 @@ const fr: Record<TranslationKey, string> = {
   'progress.task.joint-challenge': 'Joint Challenge (récompense du jour)',
   'progress.task.guild-raid': 'Guild Raid',
   'progress.task.world-boss': 'World Boss (récompense du jour)',
-  'progress.task.terminus-isle': 'Terminus Isle Exploration',
-  'progress.task.hypnotic-frog-hall': 'Hypnotic Frog Hall',
+  'progress.task.terminus-isle': 'Exploration île Terminus',
+  'progress.task.hypnotic-frog-hall': 'Salle de Grenouille Hypnotique',
   'progress.task.ark-raid': 'Ark Raid',
-  'progress.task.defeat-doppelganger': 'Vaincre le Doppelganger',
+  'progress.task.defeat-doppelganger': 'Vaincre le Doppelgänger',
   'progress.task.special-request-ecology': 'Special Request : Ecology Study',
   'progress.task.special-request-identification': 'Special Request : Identification',
   'progress.task.story-hard': 'Histoire (Difficile)',
@@ -1495,7 +1495,7 @@ const fr: Record<TranslationKey, string> = {
   'progress.shop.daily-products': 'Produits quotidiens',
   'progress.shop.weekly-products': 'Produits hebdomadaires',
   'progress.shop.world-boss': 'Boutique World Boss',
-  'progress.shop.survey-hub': 'Survey Hub',
+  'progress.shop.survey-hub': "Hub d'étude",
   'progress.craft.kates-workshop': 'Atelier de Kate',
   'progress.dangerZone': 'Zone de danger',
   'progress.clearData': 'Effacer toutes les données',

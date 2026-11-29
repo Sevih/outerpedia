@@ -79,7 +79,7 @@
             "en": "Use a {C/Mage} sacrifice to tank the stun. Other sacrifices can hold charms too.",
             "jp": "{C/Mage}の犠牲キャラでスタンを受けてください。他の犠牲キャラもチャームを装備可能。",
             "kr": "{C/Mage} 희생 캐릭터로 스턴을 받으세요. 다른 희생 캐릭터도 참을 장착할 수 있습니다.",
-            "zh": "使用{C/Mage}牺牲角色承受眩晕。其他牺牲角色也可以装备护符。",
+            "zh": "使用{C/Mage}牺牲角色承受眩晕。其他牺牲角色也可以装备护身符。",
             "fr": "Utilisez un sacrifice {C/Mage} pour encaisser l'étourdissement. Les autres sacrifices peuvent aussi porter des charms.",
             "es": "Usa un sacrificio de {C/Mage} para tanquear el aturdimiento. Otros sacrificios también pueden llevar amuletos."
           }
@@ -207,7 +207,7 @@
         {
           "p": {
             "en": "{P/Core Fusion Veronica}: Speed set, {I-T/Rogue's Charm}. Can use slower build with EE+10 to chain skill earlier and boost team AP.",
-            "jp": "{P/Core Fusion Veronica}：スピードセット、{I-T/Rogue's Charm}。EE+10で遅いビルドにしてチェインスキルを早め、チームAPをブースト可能。",
+            "jp": "{P/Core Fusion Veronica}：スピードセット、{I-T/Rogue's Charm}。EE+10で遅いビルドにしてチェーンスキルを早め、チームAPをブースト可能。",
             "kr": "{P/Core Fusion Veronica}: 스피드 세트, {I-T/Rogue's Charm}. EE+10으로 느린 빌드를 사용해 체인 스킬을 빨리 쓰고 팀 AP를 부스트 가능.",
             "zh": "{P/Core Fusion Veronica}：速度套装，{I-T/Rogue's Charm}。可用EE+10慢速配装提前使用连携技并提升团队AP。",
             "fr": "{P/Core Fusion Veronica} : set Vitesse, {I-T/Rogue's Charm}. Peut utiliser un build plus lent avec EE+10 pour déclencher le chain skill plus tôt et booster l'AP de l'équipe.",

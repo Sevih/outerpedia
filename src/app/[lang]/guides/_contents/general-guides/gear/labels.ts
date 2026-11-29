@@ -94,7 +94,7 @@ export const LABELS = {
   basics_accessory: {
     en: 'Accessory',
     jp: 'アクセサリー',
-    kr: '액세서리',
+    kr: '악세서리',
     zh: '饰品',
     fr: 'Accessoire',
     es: 'Accesorio',
@@ -152,9 +152,9 @@ export const LABELS = {
   },
   prop_upgrade: {
     en: 'Upgrade Level: from 0 to +10 (or +15 with Singularity Ascension)',
-    jp: '強化レベル：0から+10まで（特異点昇華で+15まで）',
-    kr: '강화 레벨: 0부터 +10까지 (특이점 승화로 +15까지)',
-    zh: '强化等级：从0到+10（通过奇点升华可达+15）',
+    jp: '強化レベル：0から+10まで（特異点活性化で+15まで）',
+    kr: '강화 레벨: 0부터 +10까지 (특이점 활성화로 +15까지)',
+    zh: '强化等级：从0到+10（通过奇点激活可达+15）',
     fr: 'Upgrade Level : de 0 à +10 (ou +15 avec Singularity Ascension)',
     es: 'Nivel de mejora: de 0 a +10 (o +15 con Ascensión de Singularidad)',
   },
@@ -177,7 +177,7 @@ export const LABELS = {
   prop_class: {
     en: 'Class restriction (Legendary weapons & accessories)',
     jp: 'クラス制限（レジェンダリー武器＆アクセサリー）',
-    kr: '클래스 제한 (레전드 무기 & 액세서리)',
+    kr: '클래스 제한 (레전드 무기 & 악세서리)',
     zh: '职业限制（传说武器和饰品）',
     fr: 'Restriction de Class (armes et accessoires Legendary)',
     es: 'Restricción de clase (armas y accesorios Legendarios)',
@@ -186,7 +186,7 @@ export const LABELS = {
   // ── Bases : substats ──
   basics_substatsTitle: {
     en: 'Understanding Substats',
-    jp: 'サブステータスについて',
+    jp: 'サブオプションについて',
     kr: '부옵션 이해하기',
     zh: '理解副属性',
     fr: 'Comprendre les Substats',
@@ -194,15 +194,15 @@ export const LABELS = {
   },
   basics_substatsRule: {
     en: 'Each stat can only appear once per item, regardless of whether it is a main stat or a substat (e.g: you cannot roll a speed substat on a speed mainstat Accessory).',
-    jp: '各ステータスはアイテムごとに1回のみ出現します。メインステータスかサブステータスかに関わらず同じです（例：速度メインのアクセサリーに速度サブは付きません）。',
-    kr: '각 스탯은 메인 스탯이든 부옵션이든 아이템당 한 번만 나타납니다 (예: 속도 메인옵 액세서리에는 속도 부옵이 붙지 않습니다).',
+    jp: '各ステータスはアイテムごとに1回のみ出現します。メインオプションかサブオプションかに関わらず同じです（例：速度メインのアクセサリーに速度サブは付きません）。',
+    kr: '각 스탯은 메인 옵션이든 부옵션이든 아이템당 한 번만 나타납니다 (예: 속도 메인옵 악세서리에는 속도 부옵이 붙지 않습니다).',
     zh: '每个属性在一件装备上只能出现一次，无论是主属性还是副属性（例如：速度主属的饰品不能有速度副属性）。',
     fr: "Chaque stat ne peut apparaître qu'une fois par item, qu'elle soit main stat ou substat (par exemple : vous ne pouvez pas roll un substat SPD sur un accessoire avec SPD en main stat).",
     es: 'Cada estadística solo puede aparecer una vez por objeto, sin importar si es main stat o sub-stat (por ejemplo: no puedes obtener un sub-stat de velocidad en un Accesorio con main stat de velocidad).',
   },
   basics_substatsColorIntro: {
     en: 'Substat values are represented as a bar with 6 segments using the following color code:',
-    jp: 'サブステータスの値は6つのセグメントで表され、以下の色で示されます：',
+    jp: 'サブオプションの値は6つのセグメントで表され、以下の色で示されます：',
     kr: '부옵션 값은 6개의 세그먼트로 표시되며 다음 색상 코드를 사용합니다:',
     zh: '副属性值由6个条段表示，使用以下颜色代码：',
     fr: "Les valeurs de substat sont représentées sous forme d'une barre à 6 segments selon le code couleur suivant :",
@@ -242,7 +242,7 @@ export const LABELS = {
   },
   basics_maxYellowText: {
     en: "The maximum number of yellow segments per substat is 3, except for a few sources where you may see 4: some event shop items, Rico's Secret Shop (requires the shop at max level — and even then the chance is rare), and the Dimensional Supply banner.",
-    jp: 'サブステータスごとの黄色セグメントの最大数は3ですが、4になる場合もあります：一部のイベントショップアイテム、リコの秘密ショップ（ショップが最大レベルである必要があり、確率も低い）、そして Dimensional Supply バナー。',
+    jp: 'サブオプションごとの黄色セグメントの最大数は3ですが、4になる場合もあります：一部のイベントショップアイテム、リコの秘密ショップ（ショップが最大レベルである必要があり、確率も低い）、そして Dimensional Supply バナー。',
     kr: '부옵션당 노란색 세그먼트의 최대 수는 3개이지만, 4개가 나오는 경우도 있습니다: 일부 이벤트 상점 아이템, 리코의 비밀 상점(상점이 최대 레벨이어야 하며 확률도 낮음), 그리고 Dimensional Supply 배너.',
     zh: '每个副属性的黄色条段最多为3条，但以下来源可能出现4条：部分活动商店物品、里科的秘密商店（需商店满级，且概率很低），以及 Dimensional Supply 卡池。',
     fr: "Le nombre maximum de segments jaunes par substat est de 3, sauf pour quelques sources où vous pouvez en voir 4 : certains items des event shops, Rico's Secret Shop (nécessite le shop au niveau max — et même là, la chance est rare), et la bannière Dimensional Supply.",
@@ -284,8 +284,8 @@ export const LABELS = {
   },
   method_enhance_desc: {
     en: 'Increase main stat via enhancement level',
-    jp: '強化レベルでメインステータスを上昇',
-    kr: '강화 레벨로 메인 스탯 증가',
+    jp: '強化レベルでメインオプションを上昇',
+    kr: '강화 레벨로 메인 옵션 증가',
     zh: '通过强化等级提升主属性',
     fr: "Augmente la main stat via le niveau d'enhancement",
     es: 'Aumenta el main stat mediante el nivel de mejora',
@@ -300,7 +300,7 @@ export const LABELS = {
   },
   method_reforge_desc: {
     en: 'Add or improve substats',
-    jp: 'サブステータスを追加または改善',
+    jp: 'サブオプションを追加または改善',
     kr: '부옵션 추가 또는 개선',
     zh: '添加或提升副属性',
     fr: 'Ajoute ou améliore les substats',
@@ -342,9 +342,9 @@ export const LABELS = {
   // ── Upgrading : Enhance ──
   enhanceText: {
     en: "Available via the Enhance menu, using hammers to increase the item's enhancement level up to +10 (or +15 once Singularity Ascension is unlocked). This improves the Main Stat only, based on the item's grade and star level.",
-    jp: '強化メニューから利用可能。ハンマーを使用してアイテムの強化レベルを+10まで（特異点昇華解放後は+15まで）上げます。これはメインステータスのみを向上させ、アイテムのグレードと星レベルに基づきます。',
-    kr: '강화 메뉴에서 사용 가능. 망치를 사용하여 아이템의 강화 레벨을 +10까지 (특이점 승화 해방 후 +15까지) 올립니다. 이는 아이템의 등급과 별 레벨에 따라 메인 스탯만 향상시킵니다.',
-    zh: '通过强化菜单使用锤子将装备强化等级提升至+10（解锁奇点升华后可达+15）。这只会根据装备的品质和星级提升主属性。',
+    jp: '強化メニューから利用可能。ハンマーを使用してアイテムの強化レベルを+10まで（特異点活性化解放後は+15まで）上げます。これはメインオプションのみを向上させ、アイテムのグレードと星レベルに基づきます。',
+    kr: '강화 메뉴에서 사용 가능. 망치를 사용하여 아이템의 강화 레벨을 +10까지 (특이점 활성화 해방 후 +15까지) 올립니다. 이는 아이템의 등급과 별 레벨에 따라 메인 옵션만 향상시킵니다.',
+    zh: '通过强化菜单使用锤子将装备强化等级提升至+10（解锁奇点激活后可达+15）。这只会根据装备的品质和星级提升主属性。',
     fr: "Disponible via le menu Enhance, utilise des hammers pour augmenter le niveau d'enhancement de l'item jusqu'à +10 (ou +15 une fois Singularity Ascension débloqué). Cela améliore uniquement la Main Stat, en fonction du grade et du star level de l'item.",
     es: 'Disponible desde el menú Mejorar, usando martillos para aumentar el nivel de mejora del ítem hasta +10 (o +15 una vez desbloqueada la Ascensión de Singularidad). Esto mejora solo el Main Stat, según el grado y el nivel de estrellas del ítem.',
   },
@@ -382,8 +382,8 @@ export const LABELS = {
   },
   enhanceComparisonNote: {
     en: 'Base Main Stat at +0 → +10 (×5 at +10). Both grade and star level raise the base value.',
-    jp: 'メインステータス +0 → +10（+10で×5）。グレードと星レベルの両方が基礎値を上げます。',
-    kr: '메인 스탯 +0 → +10 (+10에서 ×5). 등급과 별 레벨 모두 기본값을 올립니다.',
+    jp: 'メインオプション +0 → +10（+10で×5）。グレードと星レベルの両方が基礎値を上げます。',
+    kr: '메인 옵션 +0 → +10 (+10에서 ×5). 등급과 별 레벨 모두 기본값을 올립니다.',
     zh: '主属性 +0 → +10（+10 时 ×5）。品质与星级都会提升基础值。',
     fr: 'Main Stat de base +0 → +10 (×5 au +10). Le grade ET le star level augmentent la valeur de base.',
     es: 'Main Stat base en +0 → +10 (×5 en +10). Tanto el grado como el nivel de estrellas aumentan el valor base.',
@@ -416,7 +416,7 @@ export const LABELS = {
   // ── Upgrading : Reforge ──
   reforgeText: {
     en: 'Available via the Reforge tab in the Enhance menu. Reforging uses catalysts to improve substats.',
-    jp: '強化メニューの再鍛造タブから利用可能。再鍛造は触媒を使用してサブステータスを改善します。',
+    jp: '強化メニューの再鍛造タブから利用可能。再鍛造は触媒を使用してサブオプションを改善します。',
     kr: '강화 메뉴의 재련 탭에서 사용 가능. 재련은 촉매를 사용하여 부옵션을 개선합니다.',
     zh: '通过强化菜单的重铸标签使用催化剂来提升副属性。',
     fr: "Disponible via l'onglet Reforge du menu Enhance. Le Reforge utilise des catalysts pour améliorer les substats.",
@@ -440,7 +440,7 @@ export const LABELS = {
   },
   reforgeStep1: {
     en: 'If the item has less than 4 substats, it will add one (up to 4 total)',
-    jp: 'サブステータスが4つ未満の場合、1つ追加されます（最大4つまで）',
+    jp: 'サブオプションが4つ未満の場合、1つ追加されます（最大4つまで）',
     kr: '아이템에 부옵션이 4개 미만이면 하나가 추가됩니다 (최대 4개)',
     zh: '如果装备副属性少于4条，会添加一条（最多4条）',
     fr: "Si l'item a moins de 4 substats, une nouvelle substat est ajoutée (jusqu'à 4 au total)",
@@ -448,7 +448,7 @@ export const LABELS = {
   },
   reforgeStep2: {
     en: 'If the item has 4 substats, it will enhance one (adds an orange segment) up to a maximum of 6 active segments per substat',
-    jp: 'サブステータスが4つある場合、1つが強化されます（オレンジセグメントが追加、最大6セグメントまで）',
+    jp: 'サブオプションが4つある場合、1つが強化されます（オレンジセグメントが追加、最大6セグメントまで）',
     kr: '아이템에 부옵션이 4개 있으면 하나가 강화됩니다 (주황색 세그먼트 추가, 최대 6개)',
     zh: '如果装备已有4条副属性，会强化其中一条（添加橙色条段，每个副属性最多6条）',
     fr: "Si l'item a 4 substats, l'une d'elles est améliorée (ajout d'un segment orange) jusqu'à un maximum de 6 segments actifs par substat",
@@ -474,8 +474,8 @@ export const LABELS = {
   // ── Upgrading : Breakthrough ──
   breakthroughText: {
     en: "Available via the Breakthrough tab in the Enhance menu. Breakthrough increases the item's tier up to T4, improving the main stat and item's effect.",
-    jp: '強化メニューの突破タブから利用可能。突破はアイテムのティアをT4まで上げ、メインステータスとアイテム効果を向上させます。',
-    kr: '강화 메뉴의 돌파 탭에서 사용 가능. 돌파는 아이템의 티어를 T4까지 올려 메인 스탯과 아이템 효과를 향상시킵니다.',
+    jp: '強化メニューの突破タブから利用可能。突破はアイテムのティアをT4まで上げ、メインオプションとアイテム効果を向上させます。',
+    kr: '강화 메뉴의 돌파 탭에서 사용 가능. 돌파는 아이템의 티어를 T4까지 올려 메인 옵션과 아이템 효과를 향상시킵니다.',
     zh: '通过强化菜单的突破标签使用格鲁奈特将装备突破至T4，提升主属性和装备效果。',
     fr: "Disponible via l'onglet Breakthrough du menu Enhance. Le Breakthrough augmente le tier de l'item jusqu'à T4, améliorant la main stat et l'effet de l'item.",
     es: 'Disponible desde la pestaña Breakthrough en el menú Mejorar. Breakthrough aumenta el tier del ítem hasta T4, mejorando el main stat y el efecto del ítem.',
@@ -499,7 +499,7 @@ export const LABELS = {
   breakthroughExamplesNote: {
     en: 'Base value and effect at T0 vs T4 (main stat gains +5% per tier). Explore any piece interactively on its equipment page.',
     jp: 'T0とT4での基礎値と効果（メインステは1ティアごとに+5%）。各装備は装備ページでインタラクティブに確認できます。',
-    kr: 'T0와 T4의 기본값과 효과 (메인 스탯은 티어당 +5%). 각 장비는 장비 페이지에서 인터랙티브하게 확인할 수 있습니다.',
+    kr: 'T0와 T4의 기본값과 효과 (메인 옵션은 티어당 +5%). 각 장비는 장비 페이지에서 인터랙티브하게 확인할 수 있습니다.',
     zh: 'T0 与 T4 的基础值与效果（主属性每层 +5%）。可在装备页面交互式查看任意装备。',
     fr: "Valeur de base et effet à T0 vs T4 (la main stat gagne +5% par tier). Explorez chaque pièce en interactif sur sa page d'équipement.",
     es: 'Valor base y efecto en T0 frente a T4 (el main stat gana +5% por tier). Explora cualquier pieza de forma interactiva en su página de equipo.',
@@ -569,9 +569,9 @@ export const LABELS = {
   // s'enchaîne. L'objet [Equipment Inspection] du lobby renvoie à l'inventaire.
   ascension_intro: {
     en: 'Singularity Ascension extends the enhancement cap of a +10 / max-Reforge gear from +10 to +15. It is unlocked through Dimensional Singularity (Monad Gate) and performed on the Gear Enhancement screen, where enhancing to +10, reforging, activating, ascending and recalculating options all follow on a single screen.',
-    jp: '特異点昇華は、+10かつ再鍛造最大の装備の強化上限を+10から+15まで拡張します。次元特異点（モナドゲート）で解放され、装備の強化画面で行います。+10までの強化、再鍛造、活性化、昇華、オプション再算定を同じ画面で続けて行えます。',
-    kr: '특이점 승화는 +10이며 재련이 최대인 장비의 강화 상한을 +10에서 +15까지 확장합니다. 차원 특이점(모나드 게이트)에서 해방되며, 장비 강화 화면에서 수행합니다. +10 강화, 재련, 활성화, 승화, 옵션 재산정을 한 화면에서 이어서 진행할 수 있습니다.',
-    zh: '奇点升华可将已达到+10且重铸已满的装备强化上限从+10扩展至+15。通过次元奇点（莫纳德之门）解锁，并在装备强化界面进行：强化至+10、重铸、激活、升华与选项重算可在同一界面依次完成。',
+    jp: '特異点活性化は、+10かつ再鍛造最大の装備の強化上限を+10から+15まで拡張します。次元特異点（モナドゲート）で解放され、装備の強化画面で行います。+10までの強化、再鍛造、活性化、昇華、オプション再算定を同じ画面で続けて行えます。',
+    kr: '특이점 활성화는 +10이며 재련이 최대인 장비의 강화 상한을 +10에서 +15까지 확장합니다. 차원 특이점(모나드 게이트)에서 해방되며, 장비 강화 화면에서 수행합니다. +10 강화, 재련, 활성화, 승화, 옵션 재산정을 한 화면에서 이어서 진행할 수 있습니다.',
+    zh: '奇点激活可将已达到+10且重铸已满的装备强化上限从+10扩展至+15。通过次元奇点（莫纳德之门）解锁，并在装备强化界面进行：强化至+10、重铸、激活、升华与选项重算可在同一界面依次完成。',
     fr: "La Singularity Ascension étend le cap d'enhancement d'un gear +10 / max-Reforge de +10 à +15. Elle se débloque via Dimensional Singularity (Monad Gate) et se fait depuis l'écran d'enhancement du gear, où l'enhancement jusqu'à +10, le reforge, l'activation, l'ascension et le recalcul des options s'enchaînent sur un seul écran.",
     es: 'La Ascensión de Singularidad extiende el límite de mejora de un gear +10 / Reforge máximo de +10 a +15. Se desbloquea a través de Singularidad Dimensional (Puerta Monad) y se realiza en la pantalla de Mejora de Gear, donde mejorar a +10, reforzar, activar, ascender y recalcular opciones se realizan todas en una sola pantalla.',
   },
@@ -641,8 +641,8 @@ export const LABELS = {
   },
   ascension_benefit_mainStat: {
     en: 'Immediate Main Stat boost (vs the standard +10 value)',
-    jp: 'メインステータスを即時上昇（通常の+10時の値基準）',
-    kr: '메인 스탯 즉시 상승 (일반 +10 시점 값 기준)',
+    jp: 'メインオプションを即時上昇（通常の+10時の値基準）',
+    kr: '메인 옵션 즉시 상승 (일반 +10 시점 값 기준)',
     zh: '主属性立即提升（以普通+10时数值为基准）',
     fr: 'Boost de Main Stat immédiat (par rapport à la valeur standard +10)',
     es: 'Aumento inmediato de la Estadística Principal (frente al valor estándar +10)',
@@ -661,7 +661,7 @@ export const LABELS = {
   ascension_stepsDesc: {
     en: 'Once activated, you can enhance the gear from +10 to +15 across 5 steps. Each step consumes Gold + Singularity materials and always succeeds. The final step also unlocks a random bonus effect (offensive for Weapon/Accessory, defensive for Armor pieces).',
     jp: '活性化後、5段階で装備を+10から+15まで強化できます。各段階はゴールドと特異点素材を消費し、必ず成功します。最終段階ではランダムなボーナス効果も解放されます（武器・アクセサリーは攻撃系、防具は防御系）。',
-    kr: '활성화 후, 장비를 5단계에 걸쳐 +10에서 +15까지 강화할 수 있습니다. 각 단계는 골드와 특이점 재료를 소비하며 항상 성공합니다. 최종 단계에서는 랜덤 보너스 효과도 해방됩니다 (무기/액세서리는 공격형, 방어구는 방어형).',
+    kr: '활성화 후, 장비를 5단계에 걸쳐 +10에서 +15까지 강화할 수 있습니다. 각 단계는 골드와 특이점 재료를 소비하며 항상 성공합니다. 최종 단계에서는 랜덤 보너스 효과도 해방됩니다 (무기/악세서리는 공격형, 방어구는 방어형).',
     zh: '激活后，可通过 5 个阶段将装备从 +10 提升至 +15。每一阶段消耗金币和奇点材料，且必定成功。最终阶段还会解锁随机额外效果（武器/饰品为攻击系，防具为防御系）。',
     fr: "Une fois activée, vous pouvez enhance le gear de +10 à +15 en 5 étapes. Chaque étape consomme du Gold et des matériaux Singularity, et réussit toujours. La dernière étape débloque aussi un bonus effect aléatoire (offensif pour Weapon/Accessory, défensif pour les pièces d'Armor).",
     es: 'Una vez activado, puedes mejorar el gear de +10 a +15 en 5 pasos. Cada paso consume Oro + materiales de Singularidad y siempre tiene éxito. El paso final también desbloquea un efecto bonus aleatorio (ofensivo para Arma/Accesorio, defensivo para piezas de Armadura).',
@@ -686,7 +686,7 @@ export const LABELS = {
   ascension_bonusDesc: {
     en: 'When the +14 → +15 step succeeds, the gear gains one random bonus effect. The pool depends on the slot: offensive options for Weapons & Accessories, defensive options for Armor pieces. Within each pool, the rolled tier determines a grade from C (lowest) to S+ (highest).',
     jp: '+14 → +15が成功すると、装備はランダムなボーナス効果を1つ獲得します。プールはスロットに依存します：武器・アクセサリーは攻撃系オプション、防具系は防御系オプションです。各プール内で抽選された段階により、グレードがC（最低）からS+（最高）まで決定されます。',
-    kr: '+14 → +15에 성공하면 장비는 랜덤 보너스 효과 1개를 얻습니다. 풀은 슬롯에 따라 다릅니다: 무기·액세서리는 공격형 옵션, 방어구 계열은 방어형 옵션. 각 풀 내에서 추첨된 단계에 따라 C(최저)부터 S+(최고)까지의 등급이 결정됩니다.',
+    kr: '+14 → +15에 성공하면 장비는 랜덤 보너스 효과 1개를 얻습니다. 풀은 슬롯에 따라 다릅니다: 무기·악세서리는 공격형 옵션, 방어구 계열은 방어형 옵션. 각 풀 내에서 추첨된 단계에 따라 C(최저)부터 S+(최고)까지의 등급이 결정됩니다.',
     zh: '+14 → +15 成功时装备获得一项随机额外效果。效果池根据装备槽位决定：武器与饰品为攻击型选项，防具类为防御型选项。每个池内根据抽到的阶段确定从C（最低）到S+（最高）的等级。',
     fr: "Lorsque l'étape +14 → +15 réussit, le gear gagne un bonus effect aléatoire. Le pool dépend du slot : options offensives pour Weapons et Accessories, options défensives pour les pièces d'Armor. Dans chaque pool, le tier roll détermine un grade de C (le plus bas) à S+ (le plus haut).",
     es: 'Cuando el paso +14 → +15 tiene éxito, el gear gana un efecto bonus aleatorio. El conjunto depende del slot: opciones ofensivas para Armas y Accesorios, opciones defensivas para piezas de Armadura. Dentro de cada conjunto, el nivel obtenido determina un grado desde C (el más bajo) hasta S+ (el más alto).',
@@ -694,15 +694,15 @@ export const LABELS = {
   ascension_offensiveTitle: {
     en: 'Offensive Pool — Weapon & Accessory',
     jp: '攻撃プール — 武器＆アクセサリー',
-    kr: '공격 풀 — 무기 & 액세서리',
+    kr: '공격 풀 — 무기 & 악세서리',
     zh: '攻击池 — 武器与饰品',
     fr: 'Pool Offensif — Weapon & Accessory',
     es: 'Conjunto Ofensivo — Arma y Accesorio',
   },
   ascension_defensiveTitle: {
     en: 'Defensive Pool — Helmet, Armor, Gloves, Shoes',
-    jp: '防御プール — ヘルメット・アーマー・グローブ・シューズ',
-    kr: '방어 풀 — 헬멧, 아머, 장갑, 신발',
+    jp: '防御プール — ヘルム・アーマー・ガントレット・シューズ',
+    kr: '방어 풀 — 투구, 아머, 장갑, 신발',
     zh: '防御池 — 头盔、护甲、手套、鞋子',
     fr: 'Pool Défensif — Helmet, Armor, Gloves, Shoes',
     es: 'Pool Defensivo — Casco, Armor, Guantes, Zapatos',
@@ -791,8 +791,8 @@ export const LABELS = {
   },
   obt_farmBosses_desc: {
     en: 'Farm gear bosses and story hard stages starting from Season 3, 5-10. Prioritize farming armor, as weapons and accessories involve heavy RNG on main stats and skills.',
-    jp: 'シーズン3の5-10以降の装備ボスとストーリーハードステージを周回。武器とアクセサリーはメインステータスとスキルのRNGが重いため、防具の周回を優先しましょう。',
-    kr: '시즌 3, 5-10부터 장비 보스와 스토리 하드 스테이지를 파밍하세요. 무기와 액세서리는 메인 스탯과 스킬의 RNG가 심하므로 방어구 파밍을 우선시하세요.',
+    jp: 'シーズン3の5-10以降の装備ボスとストーリーハードステージを周回。武器とアクセサリーはメインオプションとスキルのRNGが重いため、防具の周回を優先しましょう。',
+    kr: '시즌 3, 5-10부터 장비 보스와 스토리 하드 스테이지를 파밍하세요. 무기와 악세서리는 메인 옵션과 스킬의 RNG가 심하므로 방어구 파밍을 우선시하세요.',
     zh: '从第三季5-10开始刷装备Boss和故事困难关卡。武器和饰品的主属性和技能RNG较重，优先刷防具。',
     fr: "Farmez les gear bosses et les story hard stages à partir de Season 3, 5-10. Privilégiez le farm d'armor, car les armes et accessoires impliquent un gros RNG sur les main stats et les skills.",
     es: 'Farmea jefes de gear y etapas de Hist. difícil a partir de la Temporada 3, 5-10. Prioriza farmear armor, ya que las armas y accesorios implican mucho RNG en sus main stats y skills.',
@@ -816,7 +816,7 @@ export const LABELS = {
   obt_craftArmor_warning: {
     en: 'Avoid crafting weapons/accessories due to RNG.',
     jp: 'RNGのため武器/アクセサリーの製作は避けてください。',
-    kr: 'RNG 때문에 무기/액세서리 제작은 피하세요.',
+    kr: 'RNG 때문에 무기/악세서리 제작은 피하세요.',
     zh: '由于RNG，避免制作武器/饰品。',
     fr: 'Évitez de craft des armes/accessoires en raison du RNG.',
     es: 'Evita craftear armas/accesorios debido al RNG.',
@@ -832,7 +832,7 @@ export const LABELS = {
   obt_preciseCraft_desc: {
     en: 'For weapons and accessories, use Precise Craft. This uses {I-I/Effectium} and allows sub-stat rerolling, helping you save {I-I/Transistone (Individual)}.',
     jp: '武器とアクセサリーには精密製作を使用。{I-I/Effectium}を使用し、サブステの再抽選が可能で、{I-I/Transistone (Individual)}の節約になります。',
-    kr: '무기와 액세서리에는 정밀 제작을 사용하세요. {I-I/Effectium}을 사용하며 부옵 재추첨이 가능해 {I-I/Transistone (Individual)}을 절약할 수 있습니다.',
+    kr: '무기와 악세서리에는 정밀 제작을 사용하세요. {I-I/Effectium}을 사용하며 부옵 재추첨이 가능해 {I-I/Transistone (Individual)}을 절약할 수 있습니다.',
     zh: '对于武器和饰品，使用精确制作。这会消耗{I-I/Effectium}，允许副属性重随，帮你节省{I-I/Transistone (Individual)}。',
     fr: 'Pour les armes et accessoires, utilisez Precise Craft. Cela consomme {I-I/Effectium} et permet le reroll des substats, vous aidant à économiser {I-I/Transistone (Individual)}.',
     es: 'Para armas y accesorios, usa Precise Craft. Esto usa {I-I/Effectium} y permite rerollear sub-stats, ayudándote a ahorrar {I-I/Transistone (Individual)}.',
@@ -927,8 +927,8 @@ export const LABELS = {
   },
   obtaining_eventChestsText: {
     en: 'Events often include weapon, accessory, and armor chests. Check if the main stat is fixed or random. Sub-stats are usually random unless stated otherwise.',
-    jp: 'イベントでは武器、アクセサリー、防具のチェストが含まれることが多いです。メインステータスが固定かランダムか確認しましょう。サブステは特に記載がない限り通常ランダムです。',
-    kr: '이벤트에는 무기, 액세서리, 방어구 상자가 포함되는 경우가 많습니다. 메인 스탯이 고정인지 랜덤인지 확인하세요. 부옵션은 별도 표시가 없으면 보통 랜덤입니다.',
+    jp: 'イベントでは武器、アクセサリー、防具のチェストが含まれることが多いです。メインオプションが固定かランダムか確認しましょう。サブステは特に記載がない限り通常ランダムです。',
+    kr: '이벤트에는 무기, 악세서리, 방어구 상자가 포함되는 경우가 많습니다. 메인 옵션이 고정인지 랜덤인지 확인하세요. 부옵션은 별도 표시가 없으면 보통 랜덤입니다.',
     zh: '活动通常包含武器、饰品和防具宝箱。检查主属性是固定还是随机的。除非另有说明，副属性通常是随机的。',
     fr: "Les events incluent souvent des coffres d'armes, d'accessoires et d'armor. Vérifiez si la main stat est fixe ou aléatoire. Les substats sont généralement aléatoires sauf indication contraire.",
     es: 'Los eventos suelen incluir cofres de arma, accesorio y armadura. Verifica si la main stat es fija o aleatoria. Las sub-stats suelen ser aleatorias salvo que se indique lo contrario.',
@@ -953,14 +953,14 @@ export const LABELS = {
   slot_accessories: {
     en: 'Accessories',
     jp: 'アクセサリー',
-    kr: '액세서리',
+    kr: '악세서리',
     zh: '饰品',
     fr: 'Accessoires',
     es: 'Accesorios',
   },
   slot_gloves: {
     en: 'Gloves',
-    jp: 'グローブ',
+    jp: 'ガントレット',
     kr: '장갑',
     zh: '手套',
     fr: 'Gloves',
@@ -985,7 +985,7 @@ export const LABELS = {
   slotDesc_accessories: {
     en: 'Unique skills, main stat matters for DPS',
     jp: '固有スキルあり、DPSにはメインステが重要',
-    kr: '고유 스킬 보유, DPS에게 메인 스탯 중요',
+    kr: '고유 스킬 보유, DPS에게 메인 옵션 중요',
     zh: '有独特技能，DPS需要关注主属性',
     fr: 'Skills uniques, la main stat compte pour les DPS',
     es: 'Skills únicos, la main stat importa para el DPS',
@@ -993,7 +993,7 @@ export const LABELS = {
   slotDesc_gloves: {
     en: 'Effectiveness main stat useful for debuffers',
     jp: 'デバッファーには効果命中メインステが有用',
-    kr: '디버퍼에게 효과 적중 메인 스탯 유용',
+    kr: '디버퍼에게 효과 적중 메인 옵션 유용',
     zh: '对减益角色效果命中主属性有用',
     fr: 'EFF en main stat utile pour les debuffers',
     es: 'Main stat de Efectividad útil para debuffers',
@@ -1058,8 +1058,8 @@ export const LABELS = {
   },
   faq_legendaryOnly_a3: {
     en: 'Weapons and Accessories have unique skills, so you would prefer looking for Legendary gear here, followed by Gloves for Effectiveness on debuffers.',
-    jp: '武器とアクセサリーには固有スキルがあるため、ここではレジェンダリーを優先し、デバッファーには効果命中のためグローブを狙いましょう。',
-    kr: '무기와 액세서리는 고유 스킬이 있어 레전드를 우선하고, 디버퍼는 효과 적중을 위해 장갑을 노리세요.',
+    jp: '武器とアクセサリーには固有スキルがあるため、ここではレジェンダリーを優先し、デバッファーには効果命中のためガントレットを狙いましょう。',
+    kr: '무기와 악세서리는 고유 스킬이 있어 레전드를 우선하고, 디버퍼는 효과 적중을 위해 장갑을 노리세요.',
     zh: '武器和饰品有独特技能，所以这里优先传说，减益角色其次是效果命中手套。',
     fr: "Les armes et accessoires ont des skills uniques, vous préférerez donc chercher du Legendary ici, suivi des Gloves pour l'EFF des debuffers.",
     es: 'Las armas y accesorios tienen skills únicos, por lo que preferirás buscar gear Legendario aquí, seguido de los Guantes para Efectividad en debuffers.',
@@ -1075,7 +1075,7 @@ export const LABELS = {
   faq_sixVsFive_a1: {
     en: 'In general, all 6-star gear is better than 5-star legendary (red) gear. The only 5-star gear worth keeping are those from event shops with unique passives (you can view them by going to the equipment page and selecting 5 stars on weapons and accessories).',
     jp: '一般的に、すべての6★装備は5★レジェンダリー（赤）装備より優れています。保持する価値のある5★装備は、固有パッシブを持つイベントショップのものだけです（装備ページで5★の武器とアクセサリーを選択すると確認できます）。',
-    kr: '일반적으로 모든 6성 장비는 5성 레전드 (빨간색) 장비보다 좋습니다. 보관할 가치가 있는 5성 장비는 고유 패시브가 있는 이벤트 상점 아이템뿐입니다 (장비 페이지에서 5성 무기와 액세서리를 선택하면 확인 가능).',
+    kr: '일반적으로 모든 6성 장비는 5성 레전드 (빨간색) 장비보다 좋습니다. 보관할 가치가 있는 5성 장비는 고유 패시브가 있는 이벤트 상점 아이템뿐입니다 (장비 페이지에서 5성 무기와 악세서리를 선택하면 확인 가능).',
     zh: '一般来说，所有6星装备都比5星传说（红色）装备好。唯一值得保留的5星装备是活动商店中有独特被动的（你可以在装备页面选择5星武器和饰品查看）。',
     fr: "En général, tout le gear 6-star est meilleur que le 5-star legendary (rouge). Les seuls 5-star à garder sont ceux des event shops avec des passives uniques (vous pouvez les voir en allant sur la page d'équipement et en sélectionnant 5 étoiles sur les armes et accessoires).",
     es: 'En general, todo el gear de 6 estrellas es mejor que el gear legendario (rojo) de 5 estrellas. El único gear de 5 estrellas que vale la pena conservar es el de las tiendas de eventos con pasivas únicas (puedes verlos yendo a la página de equipo y seleccionando 5 estrellas en armas y accesorios).',
@@ -1115,7 +1115,7 @@ export const LABELS = {
   faq_badMainStat_q: {
     en: 'What if I get a good weapon/accessory with a bad main stat?',
     jp: '良い武器/アクセサリーでメインステが悪い場合は？',
-    kr: '좋은 무기/액세서리인데 메인 스탯이 안 좋으면?',
+    kr: '좋은 무기/악세서리인데 메인 옵션이 안 좋으면?',
     zh: '好武器/饰品但主属性不好怎么办？',
     fr: "Que faire si j'obtiens une bonne arme/un bon accessoire avec une mauvaise main stat ?",
     es: '¿Qué pasa si consigo un arma/accesorio bueno pero con una mala main stat?',
@@ -1123,7 +1123,7 @@ export const LABELS = {
   faq_badMainStat_a: {
     en: 'Save it as transcend fodder. When you get a better version with the right main stat, you can use it to breakthrough that gear.',
     jp: '突破用の素材として保存しておきましょう。正しいメインステを持つより良いバージョンを入手したら、その装備の突破に使用できます。',
-    kr: '돌파 재료로 보관하세요. 올바른 메인 스탯을 가진 더 좋은 버전을 얻으면 해당 장비의 돌파에 사용할 수 있습니다.',
+    kr: '돌파 재료로 보관하세요. 올바른 메인 옵션을 가진 더 좋은 버전을 얻으면 해당 장비의 돌파에 사용할 수 있습니다.',
     zh: '作为突破材料保存。当你获得主属性正确的更好版本时，可以用它来突破那件装备。',
     fr: "Gardez-le comme fodder de transcend. Quand vous obtiendrez une meilleure version avec la bonne main stat, vous pourrez l'utiliser pour breakthrough ce gear.",
     es: 'Guárdalo como fodder de trascendencia. Cuando consigas una mejor versión con la main stat correcta, puedes usarlo para hacer breakthrough de ese gear.',

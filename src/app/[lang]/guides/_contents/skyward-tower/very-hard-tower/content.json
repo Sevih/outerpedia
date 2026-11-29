@@ -122,7 +122,7 @@
     },
     "one-of-the-best-ways-to-counter-": {
       "en": "One of the best ways to counter it is to utilize {B/BT_STAT|ST_COUNTER_RATE} to accumulate chain points faster.",
-      "jp": "最善の対策の一つは、{B/BT_STAT|ST_COUNTER_RATE}を活用してチェインポイントを早く貯めることです。",
+      "jp": "最善の対策の一つは、{B/BT_STAT|ST_COUNTER_RATE}を活用してチェーンポイントを早く貯めることです。",
       "kr": "가장 좋은 대처법 중 하나는 {B/BT_STAT|ST_COUNTER_RATE}를 활용해 체인 포인트를 빠르게 쌓는 것입니다.",
       "zh": "应对此 Boss 的最佳方式之一是利用{B/BT_STAT|ST_COUNTER_RATE}更快地累积连锁点数。",
       "fr": "L'une des meilleures façons de la contrer est d'utiliser {B/BT_STAT|ST_COUNTER_RATE} pour accumuler des chain points plus vite.",
@@ -522,7 +522,7 @@
     },
     "support-unit-to-provide-chain-po": {
       "en": "Support Unit to provide chain points, WG damage and healing.",
-      "jp": "チェインポイント、WGダメージ、回復を提供するサポートユニット。",
+      "jp": "チェーンポイント、WGダメージ、回復を提供するサポートユニット。",
       "kr": "체인 포인트, WG 피해, 회복을 제공하는 서포트 유닛.",
       "zh": "提供连锁点数、WG 伤害和治疗的辅助角色。",
       "fr": "Unité de support pour fournir des chain points, des dégâts WG et du heal.",

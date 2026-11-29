@@ -34,15 +34,15 @@
     },
     {
       "en": "At 30% HP, the boss enrages for 3 turns and then uses Cantata dealing lethal damage. Defeat it or break it before Cantata triggers.",
-      "jp": "HP30%で3ターンの激怒状態に入り、その後カンタータで致命的なダメージを与えます。発動前に倒すかブレイクしてください。",
-      "kr": "HP 30%에서 3턴간 격노 상태에 돌입하고, 이후 칸타타로 치명적인 데미지를 줍니다. 발동 전에 처치하거나 브레이크하세요.",
+      "jp": "HP30%で3ターンの狂暴化に入り、その後カンタータで致命的なダメージを与えます。発動前に倒すかブレイクしてください。",
+      "kr": "HP 30%에서 3턴간 광폭화에 돌입하고, 이후 칸타타로 치명적인 데미지를 줍니다. 발동 전에 처치하거나 브레이크하세요.",
       "zh": "HP降至30%时，BOSS进入3回合的狂暴状态，之后释放坎塔塔造成致命伤害。在触发前击败或击破它。",
       "fr": "À 30% de HP, le Boss s'enrage pendant 3 tours puis utilise Cantata, infligeant des dégâts létaux. Vainquez-le ou brisez-le avant le déclenchement de Cantata.",
       "es": "Al 30% de Vida, el jefe se enfurece durante 3 turnos y luego usa Cantata infligiendo daño letal. Derrótalo o rómpelo antes de que se active Cantata."
     },
     {
       "en": "If the boss enrages within 4 turns of battle start, your team gains 80 CP - this can help trigger chain skills faster.",
-      "jp": "戦闘開始から4ターン以内に激怒した場合、チームはCP80を獲得します。チェインスキルの早期発動に活用できます。",
+      "jp": "戦闘開始から4ターン以内に激怒した場合、チームはCP80を獲得します。チェーンスキルの早期発動に活用できます。",
       "kr": "전투 시작 4턴 이내에 격노하면 팀이 CP 80을 획득합니다. 체인 스킬을 더 빨리 발동하는 데 활용할 수 있습니다.",
       "zh": "如果BOSS在战斗开始4回合内狂暴，队伍获得80 CP，可用于更快触发连锁技能。",
       "fr": "Si le Boss s'enrage dans les 4 premiers tours du combat, votre équipe gagne 80 CP — cela peut aider à déclencher les chain skills plus vite.",

@@ -186,9 +186,9 @@ export const LABELS = {
   },
   affectionItemsLabel: {
     en: 'Affection Items',
-    jp: '好感度アイテム',
-    kr: '호감도 아이템',
-    zh: '好感度道具',
+    jp: '親密度アイテム',
+    kr: '애정도 아이템',
+    zh: '亲密度道具',
     fr: "objets d'Affection",
     es: 'Objetos de Afecto',
   },

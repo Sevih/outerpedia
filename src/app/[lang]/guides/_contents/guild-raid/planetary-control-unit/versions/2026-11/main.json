@@ -31,7 +31,7 @@
             "notes": [
               {
                 "en": "EE doubles the +150 {S/EFF} geas so you only need around 218 {S/EFF}, easily achieved by glove slot alone",
-                "jp": "EEがギアスの{S/EFF}+150を2倍にするため、{S/EFF}は218程度で十分。グローブ枠だけで達成可能",
+                "jp": "EEがギアスの{S/EFF}+150を2倍にするため、{S/EFF}は218程度で十分。ガントレット枠だけで達成可能",
                 "kr": "기어스의 {S/EFF}+150은 EE로 2배가 되므로 {S/EFF} 218 정도면 충분. 장갑 슬롯만으로 달성 가능",
                 "zh": "契约的{S/EFF}+150被EE翻倍，所以只需约218 {S/EFF}，仅手套位即可达到",
                 "fr": "L'EE double le geas +150 {S/EFF}, vous n'avez donc besoin que d'environ 218 {S/EFF}, facilement atteint avec le seul emplacement de gants",
@@ -355,7 +355,7 @@
             "en": "The other 2 teammates should just be talisman holders that die before they can move. {C/Defender}s can hold {I-A/Charmer's Golden Chalice} to die easier if necessary.",
             "jp": "残り2人はタリスマンホルダーで、動く前に倒れるようにする。{C/Defender}は{I-A/Charmer's Golden Chalice}で倒れやすくできます。",
             "kr": "나머지 2명은 행동 전에 죽는 탈리스만 홀더. {C/Defender}는 {I-A/Charmer's Golden Chalice}로 더 쉽게 죽을 수 있음.",
-            "zh": "其他2名队友只需是护符持有者，在行动前死亡即可。{C/Defender}可装备{I-A/Charmer's Golden Chalice}更容易死亡。",
+            "zh": "其他2名队友只需是护身符持有者，在行动前死亡即可。{C/Defender}可装备{I-A/Charmer's Golden Chalice}更容易死亡。",
             "fr": "Les 2 autres coéquipiers ne devraient être que des porteurs de talisman qui meurent avant de pouvoir jouer. Les {C/Defender} peuvent porter {I-A/Charmer's Golden Chalice} pour mourir plus facilement si nécessaire.",
             "es": "Los otros 2 compañeros deben ser solo portadores de talismán que mueran antes de poder actuar. Los {C/Defender} pueden llevar {I-A/Charmer's Golden Chalice} para morir más fácilmente si es necesario."
           }
@@ -474,8 +474,8 @@
               },
               {
                 "en": "+0 helmet so she dies easier to the S3",
-                "jp": "+0ヘルメットでS3で倒れやすくする",
-                "kr": "+0 헬멧으로 S3에 더 쉽게 죽도록",
+                "jp": "+0ヘルムでS3で倒れやすくする",
+                "kr": "+0 투구으로 S3에 더 쉽게 죽도록",
                 "zh": "+0头盔让她更容易被S3击杀",
                 "fr": "Casque +0 pour qu'elle meure plus facilement face au S3",
                 "es": "Casco +0 para que muera más fácilmente con el S3"
@@ -548,7 +548,7 @@
         {
           "p": {
             "en": "At least 3 out of 4 units need chain skill level 5 to do enough WG damage (23+). All 4 if {P/Vlada} is 3*. If you can't reach 23+, use {I-T/Sage's Charm} +10 on {P/Akari} for more WG damage.",
-            "jp": "4人中少なくとも3人にチェインスキルレベル5が必要（WGダメージ23以上）。{P/Vlada}が3*の場合は全員必要。23以上に届かない場合は{P/Akari}に{I-T/Sage's Charm}+10を使用。",
+            "jp": "4人中少なくとも3人にチェーンスキルレベル5が必要（WGダメージ23以上）。{P/Vlada}が3*の場合は全員必要。23以上に届かない場合は{P/Akari}に{I-T/Sage's Charm}+10を使用。",
             "kr": "4명 중 최소 3명이 체인 스킬 레벨 5 필요 (WG 데미지 23 이상). {P/Vlada}가 3*이면 전원 필요. 23 이상 도달 못하면 {P/Akari}에 {I-T/Sage's Charm} +10 사용.",
             "zh": "4人中至少3人需要连锁技能等级5以造成足够WG伤害（23+）。{P/Vlada}为3*时全员需要。达不到23+时可在{P/Akari}上使用{I-T/Sage's Charm}+10。",
             "fr": "Au moins 3 unités sur 4 ont besoin d'un chain skill niveau 5 pour infliger assez de dégâts de WG (23+). Les 4 si {P/Vlada} est 3*. Si vous n'atteignez pas 23+, utilisez {I-T/Sage's Charm} +10 sur {P/Akari} pour plus de dégâts de WG.",

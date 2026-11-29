@@ -79,7 +79,7 @@
         },
         {
           "en": "{P/Demiurge Luna} or {P/Regina} carries with high damage mitigation; {P/Skadi} supplies cooldown reduction and the immortality / revival / invincibility cover; {P/Monad Eva} starts the WG-damage chain. Round it out with one of {P/Mystic Sage Ame}, {P/Leo} or {P/Demiurge Drakhan}.",
-          "jp": "{P/Demiurge Luna}または{P/Regina}が高い被ダメージ軽減を持つキャリー。{P/Skadi}がクールダウン短縮と不死/復活/無敵のカバーを担当、{P/Monad Eva}がWGダメージチェインの起点。残り1枠は{P/Mystic Sage Ame}・{P/Leo}・{P/Demiurge Drakhan}から選ぶ。",
+          "jp": "{P/Demiurge Luna}または{P/Regina}が高い被ダメージ軽減を持つキャリー。{P/Skadi}がクールダウン短縮と不死/復活/無敵のカバーを担当、{P/Monad Eva}がWGダメージチェーンの起点。残り1枠は{P/Mystic Sage Ame}・{P/Leo}・{P/Demiurge Drakhan}から選ぶ。",
           "kr": "{P/Demiurge Luna} 또는 {P/Regina}가 높은 피해 감소를 지닌 메인 딜러. {P/Skadi}가 쿨다운 감소와 불사/부활/무적 커버를 담당하고, {P/Monad Eva}가 WG 피해 연계의 시작점입니다. 남은 1자리는 {P/Mystic Sage Ame}, {P/Leo}, {P/Demiurge Drakhan} 중에서 선택하세요.",
           "zh": "{P/Demiurge Luna}或{P/Regina}作为具备高伤害减免的主C；{P/Skadi}提供冷却缩减及不死/复活/无敌的保障；{P/Monad Eva}作为WG伤害连携的起点。最后一格从{P/Mystic Sage Ame}、{P/Leo}或{P/Demiurge Drakhan}中三选一。",
           "fr": "{P/Demiurge Luna} ou {P/Regina} porte l'équipe avec une forte réduction de dégâts ; {P/Skadi} fournit la réduction de cooldown et la couverture immortalité / réanimation / invincibilité ; {P/Monad Eva} amorce la chaîne de dégâts de WG. Complétez avec l'un de {P/Mystic Sage Ame}, {P/Leo} ou {P/Demiurge Drakhan}.",
@@ -156,7 +156,7 @@
           "characters": ["Monad Eva"],
           "reason": {
             "en": "Dual attacks, starts the WG-damage chain, and provides {B/BT_REVIVAL} and {B/BT_INVINCIBLE}.",
-            "jp": "連携攻撃、WGダメージチェインの起点、{B/BT_REVIVAL}と{B/BT_INVINCIBLE}を提供する。",
+            "jp": "連携攻撃、WGダメージチェーンの起点、{B/BT_REVIVAL}と{B/BT_INVINCIBLE}を提供する。",
             "kr": "협공, WG 피해 연계의 시작점, {B/BT_REVIVAL}과 {B/BT_INVINCIBLE}을 제공합니다.",
             "zh": "夹攻、作为WG伤害连携的起点，并提供{B/BT_REVIVAL}与{B/BT_INVINCIBLE}。",
             "fr": "Attaques doubles, amorce la chaîne de dégâts de WG et apporte {B/BT_REVIVAL} et {B/BT_INVINCIBLE}.",
@@ -167,7 +167,7 @@
           "characters": ["Mystic Sage Ame", "Leo", "Demiurge Drakhan"],
           "reason": {
             "en": "Pick one — {P/Mystic Sage Ame} brings cooldown reduction for the main DPS's S3 and high WG damage; {P/Leo} brings a cooldown-reduction chain starter and {B/BT_INVINCIBLE}; {P/Demiurge Drakhan} brings AoE damage reduction, {S/PEN%} buff, {B/BT_BARRIER} and WG-damage support.",
-            "jp": "1枠選択 — {P/Mystic Sage Ame}はメインDPSのS3クールダウン短縮と高いWGダメージを、{P/Leo}はクールダウン短縮のチェイン起点と{B/BT_INVINCIBLE}を、{P/Demiurge Drakhan}はAoEダメージ軽減・{S/PEN%}バフ・{B/BT_BARRIER}・WGダメージ補助を提供する。",
+            "jp": "1枠選択 — {P/Mystic Sage Ame}はメインDPSのS3クールダウン短縮と高いWGダメージを、{P/Leo}はクールダウン短縮のチェーン起点と{B/BT_INVINCIBLE}を、{P/Demiurge Drakhan}はAoEダメージ軽減・{S/PEN%}バフ・{B/BT_BARRIER}・WGダメージ補助を提供する。",
             "kr": "1자리 선택 — {P/Mystic Sage Ame}는 메인 딜러의 S3 쿨다운 감소와 높은 WG 피해를, {P/Leo}는 쿨다운 감소 연계 시작점과 {B/BT_INVINCIBLE}을, {P/Demiurge Drakhan}은 광역 피해 감소·{S/PEN%} 버프·{B/BT_BARRIER}·WG 피해 보조를 제공합니다.",
             "zh": "三选一 — {P/Mystic Sage Ame}为主C的S3缩减冷却并提供高WG伤害；{P/Leo}提供冷却缩减连携起点与{B/BT_INVINCIBLE}；{P/Demiurge Drakhan}提供范围伤害减免、{S/PEN%}增益、{B/BT_BARRIER}及WG伤害支援。",
             "fr": "Au choix — {P/Mystic Sage Ame} apporte une réduction de cooldown du S3 du DPS principal et de gros dégâts de WG ; {P/Leo} apporte une amorce de chaîne de réduction de cooldown et {B/BT_INVINCIBLE} ; {P/Demiurge Drakhan} apporte réduction de dégâts de zone, buff de {S/PEN%}, {B/BT_BARRIER} et soutien aux dégâts de WG.",

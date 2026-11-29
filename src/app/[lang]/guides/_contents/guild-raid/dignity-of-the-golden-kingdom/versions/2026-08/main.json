@@ -126,7 +126,7 @@
             "en": "Sacrifice options — use a {C/Mage} to tank the stun; the others can hold charms:",
             "jp": "犠牲キャラの選択肢 — {C/Mage}でスタンを受け、他のキャラはチャームを装備可能：",
             "kr": "희생 캐릭터 선택지 — {C/Mage}로 스턴을 받고, 나머지는 참을 장착할 수 있습니다:",
-            "zh": "牺牲角色选项 — 用{C/Mage}承受眩晕，其他角色可以装备护符：",
+            "zh": "牺牲角色选项 — 用{C/Mage}承受眩晕，其他角色可以装备护身符：",
             "fr": "Options de sacrifice — utilise un {C/Mage} pour tank le stun ; les autres peuvent porter des charms :",
             "es": "Opciones de sacrificio — usa un {C/Mage} para tanquear el aturdimiento; los demás pueden llevar amuletos:"
           }
@@ -219,7 +219,7 @@
             "notes": [
               {
                 "en": "Can use a slower build with EE+10 to chain skill earlier and boost team AP.",
-                "jp": "EE+10で遅いビルドにしてチェインスキルを早め、チームAPをブースト可能。",
+                "jp": "EE+10で遅いビルドにしてチェーンスキルを早め、チームAPをブースト可能。",
                 "kr": "EE+10으로 느린 빌드를 사용해 체인 스킬을 빨리 쓰고 팀 AP를 부스트 가능.",
                 "zh": "可用EE+10慢速配装提前使用连携技并提升团队AP。",
                 "fr": "Peut utiliser un build plus lent avec EE+10 pour enchaîner le skill plus tôt et booster les PA de l'équipe.",

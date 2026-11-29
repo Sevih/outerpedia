@@ -22,7 +22,7 @@
             "notes": [
               {
                 "en": "S3 and Skill Chain with her first",
-                "jp": "S3を使い、最初にスキルチェイン",
+                "jp": "S3を使い、最初にスキルチェーン",
                 "kr": "S3 사용 후 먼저 스킬 체인",
                 "zh": "使用S3，首先进行技能连锁",
                 "fr": "S3 et lancez le Skill Chain avec elle en premier",
@@ -77,7 +77,7 @@
             "en": "Use Rogue's Charm / Sage's Charm depending of your critical chance",
             "jp": "クリティカル率に応じてローグのチャームまたはセージのチャームを使用",
             "kr": "치명타 확률에 따라 로그의 부적 / 현자의 부적 사용",
-            "zh": "根据暴击率选择使用盗贼护符或贤者护符",
+            "zh": "根据暴击率选择使用盗贼护身符或贤者护身符",
             "fr": "Utilisez le Rogue's Charm / Sage's Charm selon votre taux de critique",
             "es": "Usa Amuleto del Pícaro / Amuleto del Sabio según tu tasa de crítico"
           }
@@ -284,7 +284,7 @@
                 "en": "Use Vanguard Charm",
                 "jp": "ヴァンガードチャームを使用",
                 "kr": "뱅가드 부적 사용",
-                "zh": "使用先锋护符",
+                "zh": "使用先锋护身符",
                 "fr": "Utilisez le Vanguard Charm",
                 "es": "Usa Vanguard Charm"
               },
@@ -394,7 +394,7 @@
             "en": "Sacrifice Characters (to hold charms):",
             "jp": "犠牲キャラクター（チャーム保持用）：",
             "kr": "희생 캐릭터(부적 보유용):",
-            "zh": "牺牲角色（持有护符）：",
+            "zh": "牺牲角色（持有护身符）：",
             "fr": "Personnages sacrifiés (pour porter les charms) :",
             "es": "Personajes de sacrificio (para sostener charms):"
           }
@@ -468,7 +468,7 @@
             "en": "Charm holders:",
             "jp": "チャーム保持者：",
             "kr": "부적 보유자:",
-            "zh": "护符持有者：",
+            "zh": "护身符持有者：",
             "fr": "Porteurs de charms :",
             "es": "Portadores de Charm:"
           }
@@ -574,15 +574,15 @@
               },
               {
                 "en": "ATK must be lower than {P/Maxie} (so {P/Monad Eva} dual attacks with {P/Maxie}, not {P/Akari})",
-                "jp": "攻撃力は{P/Maxie}より低く（{P/Monad Eva}が{P/Maxie}とデュアルアタックするため）",
-                "kr": "공격력은 {P/Maxie}보다 낮게 ({P/Monad Eva}가 {P/Maxie}와 듀얼 어택하도록)",
+                "jp": "攻撃力は{P/Maxie}より低く（{P/Monad Eva}が{P/Maxie}と連携するため）",
+                "kr": "공격력은 {P/Maxie}보다 낮게 ({P/Monad Eva}가 {P/Maxie}와 협공하도록)",
                 "zh": "攻击力必须比{P/Maxie}低（让{P/Monad Eva}与{P/Maxie}协同攻击）",
                 "fr": "L'ATK doit être inférieure à celle de {P/Maxie} (pour que {P/Monad Eva} fasse son attaque double avec {P/Maxie}, pas {P/Akari})",
                 "es": "El Ataque debe ser menor que el de {P/Maxie} (así {P/Monad Eva} hace ataque dual con {P/Maxie}, no con {P/Akari})"
               },
               {
                 "en": "Move order if applying resilience down: S2 - S3 - S1 - Chain - Burst 3 S2 - S3",
-                "jp": "根性ダウン付与時の行動順：S2 - S3 - S1 - チェイン - バースト3 S2 - S3",
+                "jp": "根性ダウン付与時の行動順：S2 - S3 - S1 - チェーン - バースト3 S2 - S3",
                 "kr": "효과저항 감소 부여 시 행동 순서: S2 - S3 - S1 - 체인 - 버스트 3 S2 - S3",
                 "zh": "施加效果抵抗降低时行动顺序：S2 - S3 - S1 - 连锁 - 爆发3 S2 - S3",
                 "fr": "Ordre des actions si vous appliquez la réduction de résilience : S2 - S3 - S1 - Chain - Burst 3 S2 - S3",
@@ -590,7 +590,7 @@
               },
               {
                 "en": "Move order if NOT applying resilience down ({P/Maxie} has 268 effectiveness): S1 - S1 - Burst 3 S2 - Chain - S3 - S2",
-                "jp": "根性ダウン付与なし時の行動順（{P/Maxie}効果命中268）：S1 - S1 - バースト3 S2 - チェイン - S3 - S2",
+                "jp": "根性ダウン付与なし時の行動順（{P/Maxie}効果命中268）：S1 - S1 - バースト3 S2 - チェーン - S3 - S2",
                 "kr": "효과저항 감소 부여 안 할 때 행동 순서 ({P/Maxie} 효과적중 268): S1 - S1 - 버스트 3 S2 - 체인 - S3 - S2",
                 "zh": "不施加效果抵抗降低时行动顺序（{P/Maxie}效果命中268）：S1 - S1 - 爆发3 S2 - 连锁 - S3 - S2",
                 "fr": "Ordre des actions si vous N'appliquez PAS la réduction de résilience ({P/Maxie} a 268 d'efficacité) : S1 - S1 - Burst 3 S2 - Chain - S3 - S2",
@@ -636,8 +636,8 @@
               },
               {
                 "en": "ATK must be higher than {P/Akari} (so {P/Monad Eva} dual attacks with {P/Maxie})",
-                "jp": "攻撃力は{P/Akari}より高く（{P/Monad Eva}が{P/Maxie}とデュアルアタックするため）",
-                "kr": "공격력은 {P/Akari}보다 높게 ({P/Monad Eva}가 {P/Maxie}와 듀얼 어택하도록)",
+                "jp": "攻撃力は{P/Akari}より高く（{P/Monad Eva}が{P/Maxie}と連携するため）",
+                "kr": "공격력은 {P/Akari}보다 높게 ({P/Monad Eva}가 {P/Maxie}와 협공하도록)",
                 "zh": "攻击力必须比{P/Akari}高（让{P/Monad Eva}与{P/Maxie}协同攻击）",
                 "fr": "L'ATK doit être supérieure à celle de {P/Akari} (pour que {P/Monad Eva} fasse son attaque double avec {P/Maxie})",
                 "es": "El Ataque debe ser mayor que el de {P/Akari} (así {P/Monad Eva} hace ataque dual con {P/Maxie})"
@@ -691,8 +691,8 @@
               },
               {
                 "en": "MUST dual attack with {P/Maxie} and {P/Vlada} - If your {P/Akari} has more ATK than {P/Maxie}, it will mess things up",
-                "jp": "{P/Maxie}と{P/Vlada}とデュアルアタック必須 - {P/Akari}が{P/Maxie}より攻撃力高いと崩れる",
-                "kr": "{P/Maxie}와 {P/Vlada}와 듀얼 어택 필수 - {P/Akari}가 {P/Maxie}보다 공격력 높으면 망함",
+                "jp": "{P/Maxie}と{P/Vlada}と連携必須 - {P/Akari}が{P/Maxie}より攻撃力高いと崩れる",
+                "kr": "{P/Maxie}와 {P/Vlada}와 협공 필수 - {P/Akari}가 {P/Maxie}보다 공격력 높으면 망함",
                 "zh": "必须与{P/Maxie}和{P/Vlada}协同攻击 - 如果{P/Akari}攻击力比{P/Maxie}高会出问题",
                 "fr": "DOIT faire une attaque double avec {P/Maxie} et {P/Vlada} — si votre {P/Akari} a plus d'ATK que {P/Maxie}, cela faussera tout",
                 "es": "DEBE hacer ataque dual con {P/Maxie} y {P/Vlada} - Si tu {P/Akari} tiene más Ataque que {P/Maxie}, arruinará todo"
@@ -744,7 +744,7 @@
               },
               {
                 "en": "Move order: S3 - Chain - S2",
-                "jp": "行動順：S3 - チェイン - S2",
+                "jp": "行動順：S3 - チェーン - S2",
                 "kr": "행동 순서: S3 - 체인 - S2",
                 "zh": "行动顺序：S3 - 连锁 - S2",
                 "fr": "Ordre des actions : S3 - Chain - S2",

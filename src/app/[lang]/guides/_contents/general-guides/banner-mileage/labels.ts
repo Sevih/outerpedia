@@ -9,7 +9,7 @@ import type { LocalizedText } from '@contracts';
 export const LABELS = {
   intro: {
     en: 'Understand the banner types and the mileage system in Outerplane to optimize your summons.',
-    jp: 'Outerplaneのバナータイプとマイレージシステムを理解して、召喚を最適化しましょう。',
+    jp: 'Outerplaneのバナータイプと仲間交換Ptシステムを理解して、召喚を最適化しましょう。',
     kr: 'Outerplane의 배너 유형과 마일리지 시스템을 이해하고 소환을 최적화하세요.',
     zh: '了解异域战记中的卡池类型和指定招募系统以优化您的抽取',
     fr: 'Comprenez les types de Banner et le système de Mileage dans Outerplane pour optimiser vos pulls.',
@@ -20,7 +20,7 @@ export const LABELS = {
 
   intro_p1: {
     en: 'Like most gacha games, Outerplane features a recruitment system with multiple banners, each using different types of resources. This guide explains how banners and the mileage system work in Outerplane.',
-    jp: '多くのガチャゲームと同様に、Outerplaneには複数のバナーを持つ募集システムがあり、それぞれ異なるリソースを使用します。このガイドでは、バナーとマイレージシステムの仕組みを説明します。',
+    jp: '多くのガチャゲームと同様に、Outerplaneには複数のバナーを持つ募集システムがあり、それぞれ異なるリソースを使用します。このガイドでは、バナーと仲間交換Ptシステムの仕組みを説明します。',
     kr: '대부분의 가챠 게임처럼, Outerplane에는 여러 배너를 가진 모집 시스템이 있으며, 각 배너는 서로 다른 재화를 사용합니다. 이 가이드에서는 배너와 마일리지 시스템의 작동 방식을 설명합니다.',
     zh: '与大多数抽卡游戏一样，异域战记拥有多个卡池的招募系统，每个卡池使用不同的资源。本指南将介绍卡池和指定招募系统的运作方式。',
     fr: 'Comme la plupart des jeux gacha, Outerplane propose un système de recrutement avec plusieurs banners, chacune utilisant différents types de ressources. Ce guide explique le fonctionnement des banners et du système de mileage dans Outerplane.',
@@ -37,7 +37,7 @@ export const LABELS = {
   },
   intro_p2_highlight: {
     en: 'mileage system',
-    jp: 'マイレージシステム',
+    jp: '仲間交換Ptシステム',
     kr: '마일리지 시스템',
     zh: '指定招募系统',
     fr: 'système de mileage',
@@ -45,7 +45,7 @@ export const LABELS = {
   },
   intro_p2_mid: {
     en: '. Mileage allows you to',
-    jp: 'を採用しています。マイレージは必要なポイントを集めると',
+    jp: 'を採用しています。仲間交換Ptは必要なポイントを集めると',
     kr: '을 사용합니다. 마일리지는 필요한 포인트를 모으면',
     zh: '。指定招募允许你在积累足够点数后',
     fr: ". Le mileage vous permet d'",
@@ -86,7 +86,7 @@ export const LABELS = {
   },
   intro_p3_after: {
     en: ' grants 1 mileage. Once you reach the required amount, you can exchange your mileage for the banner unit.',
-    jp: 'でマイレージが1加算されます。必要数に達すると、マイレージをバナーヒーローと交換できます。',
+    jp: 'で仲間交換Ptが1加算されます。必要数に達すると、仲間交換Ptをバナーヒーローと交換できます。',
     kr: '마다 마일리지가 1 적립됩니다. 필요 수량에 도달하면 마일리지를 배너 영웅과 교환할 수 있습니다.',
     zh: '可获得1点点数。达到所需数量后，可指定招募卡池同伴。',
     fr: " rapporte 1 mileage. Une fois la quantité requise atteinte, vous pouvez échanger votre mileage contre l'unité de la banner.",
@@ -103,7 +103,7 @@ export const LABELS = {
   },
   intro_p4_bold1: {
     en: 'mileage is retained',
-    jp: 'マイレージがバナー間で引き継がれる',
+    jp: '仲間交換Ptがバナー間で引き継がれる',
     kr: '마일리지가 배너 간에 유지',
     zh: '点数在卡池间保留',
     fr: 'mileage est conservé',
@@ -127,7 +127,7 @@ export const LABELS = {
   },
   intro_p4_scenario: {
     en: "Imagine you do a 10-recruit, get the unit, and also hit the mileage cap. If you're pulling for collection, you can ",
-    jp: '10連募集でヒーローを獲得し、同時にマイレージ上限に達したとします。コレクション目的で引いている場合、',
+    jp: '10連募集でヒーローを獲得し、同時に仲間交換Pt上限に達したとします。コレクション目的で引いている場合、',
     kr: '10연 모집에서 영웅을 획득하고 동시에 마일리지 상한에 도달했다고 가정해 봅시다. 수집 목적으로 뽑고 있다면, ',
     zh: '假设您满足指定招募的最后10连抽到了同伴。如果是为了收集，便可以',
     fr: "Imaginez que vous fassiez un Recruit x 10, obteniez l'unité et atteigniez aussi le plafond de mileage. Si vous faites des pulls pour la collection, vous pouvez ",
@@ -135,7 +135,7 @@ export const LABELS = {
   },
   intro_p4_bold2: {
     en: 'save your mileage',
-    jp: 'マイレージを温存',
+    jp: '仲間交換Ptを温存',
     kr: '마일리지를 저장',
     zh: '保留点数',
     fr: 'conserver votre mileage',
@@ -154,7 +154,7 @@ export const LABELS = {
 
   intro_p5_before: {
     en: 'Mileage is not the only safety net: most banners also have a ',
-    jp: '救済措置はマイレージだけではありません。ほとんどのバナーには',
+    jp: '救済措置は仲間交換Ptだけではありません。ほとんどのバナーには',
     kr: '마일리지만이 유일한 안전장치는 아닙니다. 대부분의 배너에는 ',
     zh: '指定招募并非唯一的保障机制。大多数卡池还拥有',
     fr: "Le mileage n'est pas le seul filet de sécurité : la plupart des banners disposent aussi d'une ",
@@ -186,7 +186,7 @@ export const LABELS = {
   },
   intro_p5_after: {
     en: '. It runs entirely separately from mileage: obtaining a hero through the guarantee consumes no mileage at all.',
-    jp: 'に対象ヒーローの獲得が確定します。マイレージとは完全に別の仕組みで、確定で獲得してもマイレージは一切消費しません。',
+    jp: 'に対象ヒーローの獲得が確定します。仲間交換Ptとは完全に別の仕組みで、確定で獲得しても仲間交換Ptは一切消費しません。',
     kr: '에 대상 영웅 획득이 확정됩니다. 마일리지와는 완전히 별개로 작동하며, 확정으로 영웅을 획득해도 마일리지는 전혀 소모되지 않습니다.',
     zh: '必定获得目标同伴。该系统与指定招募完全独立运作，通过保底获得同伴不会消耗任何点数。',
     fr: ' maximum. Ce système fonctionne totalement à part du mileage : obtenir un Héros par la garantie ne consomme aucun mileage.',
@@ -219,7 +219,7 @@ export const LABELS = {
   },
   guarantee_rule_reset: {
     en: 'On temporary banners, both the guarantees used and the current progress reset when the banner ends — your mileage does not.',
-    jp: '期間限定バナーでは、使用した確定回数と進行度がバナー終了時にリセットされます（マイレージはそのまま残ります）。',
+    jp: '期間限定バナーでは、使用した確定回数と進行度がバナー終了時にリセットされます（仲間交換Ptはそのまま残ります）。',
     kr: '기간 한정 배너에서는 사용한 확정 횟수와 진행도가 배너 종료 시 초기화됩니다 — 마일리지는 그대로 유지됩니다.',
     zh: '限时卡池结束时，已使用的保底次数和当前进度都会重置——但点数不会。',
     fr: 'Sur les banners temporaires, les garanties utilisées et la progression en cours sont remises à zéro à la fin de la banner — pas votre mileage.',
@@ -638,7 +638,7 @@ export const LABELS = {
     },
     select_before: {
       en: 'Spending your mileage on Select Gear gives you one of those 3 with exactly the stats you configured, and substat levels rolled between ',
-      jp: 'マイレージで装備選択を行うと、設定どおりのステータスを持つ1つを獲得でき、サブオプションのレベルは',
+      jp: '仲間交換Ptで装備選択を行うと、設定どおりのステータスを持つ1つを獲得でき、サブオプションのレベルは',
       kr: '마일리지로 장비 선택을 하면 설정한 그대로의 옵션을 가진 장비 1개를 획득하며, 서브 옵션 레벨은 ',
       zh: '使用点数进行装备选择时，可获得完全按设定属性的1件装备，副属性等级在',
       fr: 'Dépenser votre mileage en Select Gear vous donne une de ces 3 pièces avec exactement les stats réglées, et des niveaux de substat tirés entre ',
@@ -702,7 +702,7 @@ export const LABELS = {
     },
     monthly_mileage: {
       en: 'Gear taken with mileage does not count toward that monthly progress.',
-      jp: 'マイレージで受け取った装備は、この月次の進行度には数えられません。',
+      jp: '仲間交換Ptで受け取った装備は、この月次の進行度には数えられません。',
       kr: '마일리지로 받은 장비는 이 월간 진행도에 포함되지 않습니다.',
       zh: '用点数换取的装备不计入该每月进度。',
       fr: 'Une pièce prise au mileage ne compte pas dans cette progression mensuelle.',
@@ -710,7 +710,7 @@ export const LABELS = {
     },
     chips_note: {
       en: 'Independently of mileage, every 150 supplies also grant 100 High-Precision Chips.',
-      jp: 'マイレージとは別に、150回の召喚ごとに高精密チップを100個獲得できます。',
+      jp: '仲間交換Ptとは別に、150回の召喚ごとに高精密チップを100個獲得できます。',
       kr: '마일리지와 별개로, 150회 호출마다 고정밀 칩 100개를 획득합니다.',
       zh: '与点数无关，每150次召唤还会获得100个高精度芯片。',
       fr: 'Indépendamment du mileage, chaque palier de 150 tirages rapporte aussi 100 High-Precision Chips.',

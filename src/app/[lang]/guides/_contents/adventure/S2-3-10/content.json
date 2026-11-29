@@ -34,7 +34,7 @@
     },
     {
       "en": "Save chains until the boss enrages.",
-      "jp": "ボスが激怒するまでチェインを温存しましょう。",
+      "jp": "ボスが激怒するまでチェーンを温存しましょう。",
       "kr": "보스가 격노할 때까지 체인을 아껴두세요.",
       "zh": "在Boss狂暴前保留连锁点数。",
       "fr": "Gardez les chains jusqu'à ce que le Boss enrage.",
@@ -42,7 +42,7 @@
     },
     {
       "en": "You can try to burn it down with {D/BT_FIXED_DAMAGE} chain attack.",
-      "jp": "{D/BT_FIXED_DAMAGE}チェイン攻撃で一気に倒すこともできます。",
+      "jp": "{D/BT_FIXED_DAMAGE}チェーン攻撃で一気に倒すこともできます。",
       "kr": "{D/BT_FIXED_DAMAGE} 체인 공격으로 한 번에 처치할 수도 있습니다.",
       "zh": "你可以尝试用{D/BT_FIXED_DAMAGE}连锁攻击快速击杀。",
       "fr": "Vous pouvez tenter de le burn down avec un chain attack en {D/BT_FIXED_DAMAGE}.",
