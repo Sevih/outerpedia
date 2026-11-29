@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { img } from '@/lib/images';
 import { SkillCard, type CardSkill, type SkillCardLabels } from './SkillCard';
-import type { StatusMap } from './EffectChips';
+import type { ChipSourceView, StatusMap } from './EffectChips';
 
 /** Étape de la priorité de montée (pré-localisée). */
 export interface PriorityStep {
@@ -28,11 +28,13 @@ export function SkillsSection({
   statuses,
   labels,
   priority,
+  sources,
 }: {
   skills: CardSkill[];
   statuses: StatusMap;
   labels: SkillCardLabels;
   priority?: SkillPriority | null;
+  sources?: ChipSourceView;
 }) {
   if (!skills.length) return null;
 
@@ -77,7 +79,13 @@ export function SkillsSection({
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {skills.map((skill) => (
-          <SkillCard key={skill.id} skill={skill} statuses={statuses} labels={labels} />
+          <SkillCard
+            key={skill.id}
+            skill={skill}
+            statuses={statuses}
+            labels={labels}
+            sources={sources}
+          />
         ))}
       </div>
     </div>

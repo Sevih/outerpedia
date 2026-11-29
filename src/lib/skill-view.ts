@@ -23,8 +23,10 @@ import {
 } from '@/lib/data/effects';
 import { loadDataJson } from '@/lib/data/disk';
 import { getGlossaries } from '@/lib/data/glossaries';
-import { isDebuffEffect } from '@/components/character/EffectChips';
-import type { ClientEffect, StatusMap } from '@/components/character/EffectChips';
+import { getEquipmentEe } from '@/lib/data/equipment-ee';
+import { getEquipmentPassives } from '@/lib/data/equipment-passives';
+import { isDebuffEffect, mergeChipSource } from '@/components/character/EffectChips';
+import type { ChipSource, ClientEffect, StatusMap } from '@/components/character/EffectChips';
 import type { ChainLevel } from '@/components/character/ChainDualSection';
 
 // Curation lue au DISQUE (cache mtime), pas importée : ces fichiers sont
@@ -594,12 +596,27 @@ const WG_TEXT = /weakness gauge|\bwg\b/i;
  * sans que le jeu ne l'affiche — vérifié en jeu, ils n'étaient pas listés.
  */
 export function syntheticBurstEffects(skills: Skill[]): ClientEffect[] {
-  const bursts = skills.filter((b) => b.type.startsWith('burst_'));
-  // \n littéraux normalisés : « …\nWG » n'offre pas de frontière de mot.
-  if (bursts.some((b) => WG_TEXT.test((b.desc?.en ?? '').replace(/\\n/g, ' ')))) {
-    return [{ family: 'damage', category: 'buff', tooltip: WG_BONUS_KEY }];
-  }
-  return [];
+  return wgBurstLevel(skills) !== undefined
+    ? [{ family: 'damage', category: 'buff', tooltip: WG_BONUS_KEY }]
+    : [];
+}
+
+/** Niveau de burst de chaque type `burst_*` : son rang dans `burstSkills` (un
+ *  kit jumeau de perso à formes partage le type, donc le niveau). */
+function burstLevels(skills: Skill[]): Map<string, number> {
+  return new Map(burstSkills(skills).map((b, i) => [b.type, i + 1]));
+}
+
+/** Plus petit burst dont le TEXTE annonce le bonus WG (cf. `syntheticBurstEffects`). */
+function wgBurstLevel(skills: Skill[]): number | undefined {
+  const levels = burstLevels(skills);
+  const found = skills
+    .filter((b) => b.type.startsWith('burst_'))
+    // \n littéraux normalisés : « …\nWG » n'offre pas de frontière de mot.
+    .filter((b) => WG_TEXT.test((b.desc?.en ?? '').replace(/\\n/g, ' ')))
+    .map((b) => levels.get(b.type))
+    .filter((l): l is number => l !== undefined);
+  return found.length ? Math.min(...found) : undefined;
 }
 
 /**
@@ -671,41 +688,125 @@ function passiveEffectKit(e: RawEffect): string | undefined {
  * convention de slot, ou buff référencé par la DESC d'un skill du kit) —
  * ce sont des chips du skill correspondant, comme ils l'étaient déjà.
  */
-function passiveKitRaw(skills: Skill[], kit: string, kitSkills: Skill[]): RawEffect[] {
-  const raw: RawEffect[] = [];
+function passiveKitEntries(
+  skills: Skill[],
+  kit: string,
+  kitSkills: Skill[],
+): { p: Skill; e: RawEffect }[] {
+  const out: { p: Skill; e: RawEffect }[] = [];
   for (const p of skills.filter((s) => PASSIVE_SKILL_TYPES.has(s.type))) {
     for (const e of p.effects ?? []) {
       if (isTranscendUpgrade(p, e)) continue;
       const owner = passiveEffectKit(e);
       if (owner === kit) {
-        raw.push(e);
+        out.push({ p, e });
         continue;
       }
       if (owner !== undefined || !e.buff) continue;
       const baseId = e.buff.replace(/_\d+$/, '');
       if (kitSkills.some((k) => k.desc?.en.includes(e.buff!) || k.desc?.en.includes(baseId)))
-        raw.push(e);
+        out.push({ p, e });
     }
   }
-  return raw;
+  return out;
 }
 
-function passiveKitEffects(
-  skills: Skill[],
-  kit: string,
-  kitSkills: Skill[],
+function passiveKitRaw(skills: Skill[], kit: string, kitSkills: Skill[]): RawEffect[] {
+  return passiveKitEntries(skills, kit, kitSkills).map((x) => x.e);
+}
+
+/**
+ * Source d'un effet de PASSIF rattaché à une carte : un palier de
+ * transcendance quand le passif unique ne l'accorde qu'au-delà de son niveau 1
+ * (1er niveau dont les `vars` portent le buff — le niveau 1 est le kit de base,
+ * cf. `isTranscendUpgrade`). Le passif de classe et le niveau 1 : la base.
+ */
+function passiveSource(p: Skill, e: RawEffect): ChipSource | undefined {
+  if (p.type !== 'unique_passive' || !e.buff) return undefined;
+  const level = p.levels.find((l) => l.vars?.[e.buff!])?.level;
+  return level !== undefined && level > 1 ? { kind: 'transcend', level } : undefined;
+}
+
+/** Chips d'effets de passifs, chacune avec sa source (`passiveSource`). */
+function passiveSourcedChips(
+  entries: { p: Skill; e: RawEffect }[],
   src: KitSources,
-): ClientEffect[] {
-  return passiveKitRaw(skills, kit, kitSkills)
-    .map((e) => toChipEffect(e, src))
-    .filter((e): e is ClientEffect => Boolean(e));
+): { chip: ClientEffect; source?: ChipSource }[] {
+  return entries.flatMap(({ p, e }) => {
+    const chip = toChipEffect(e, src);
+    return chip ? [{ chip, source: passiveSource(p, e) }] : [];
+  });
+}
+
+/**
+ * SOURCES d'une carte, par réf de chip (`tooltip ?? label`) : `null` = le skill
+ * lui-même — la base l'emporte, une réf qu'elle donne n'a jamais de badge ;
+ * plusieurs sources non-base se fusionnent (`mergeChipSource`).
+ */
+class CardSources {
+  private readonly byRef = new Map<string, ChipSource | null>();
+
+  note(chip: ClientEffect, source?: ChipSource): ClientEffect {
+    const ref = chip.tooltip ?? chip.label;
+    if (!ref) return chip;
+    const prev = this.byRef.get(ref);
+    if (prev === undefined) this.byRef.set(ref, source ?? null);
+    else if (prev !== null) this.byRef.set(ref, source ? mergeChipSource(prev, source) : null);
+    return chip;
+  }
+
+  /** Pose la source résolue sur chaque chip (rien pour la base). */
+  apply(chips: ClientEffect[]): ClientEffect[] {
+    return chips.map((c) => {
+      const source = this.byRef.get(c.tooltip ?? c.label ?? '');
+      return source ? { ...c, source } : c;
+    });
+  }
+}
+
+/** Effet d'un passif d'EE, avec le niveau d'objet du passif qui le porte. */
+export interface EeKitEffect {
+  effect: RawEffect;
+  /** Niveau d'objet de déblocage du passif (1, 10). */
+  level: number;
+}
+
+/**
+ * Effets des passifs de l'EE d'un perso (tous paliers), pour les cartes de
+ * skills : `cardEffects` route ceux qui ont un `caller` vers la carte de ce
+ * skill ; les autres restent dans la carte EE. `hidden` : refs masquées par la
+ * curation de la carte EE (`chipHide` de `equipment.json` → `ee[charId]`) — un
+ * parasite là-bas en est un ici aussi.
+ */
+export function eeKitEffects(charId: string, hidden: string[] = []): EeKitEffect[] {
+  const passives = getEquipmentPassives();
+  const masked = new Set(hidden);
+  const out: EeKitEffect[] = [];
+  for (const item of Object.values(getEquipmentEe())) {
+    if (item.character !== charId) continue;
+    for (const ref of item.passives ?? []) {
+      for (const effect of (passives[ref.id]?.effects ?? []) as RawEffect[]) {
+        if (masked.has(effect.tooltip ?? effect.label ?? '')) continue;
+        out.push({ effect, level: ref.level });
+      }
+    }
+  }
+  return out;
 }
 
 /**
  * Effets à afficher sur la CARTE d'un skill : effets appliqués + effets de
  * PASSIFS rattachés à ce kit + statuts affichés par les niveaux ; le skill
  * « burstable » hérite en plus des buffs/debuffs de ses déclinaisons
- * burst_1..3 (même skill côté joueur) et des effets synthétiques (bonus WG).
+ * burst_1..3 (même skill côté joueur) et des effets synthétiques (bonus WG) ;
+ * les passifs d'EE (`ee`, cf. `eeKitEffects`) rejoignent la carte de leur
+ * `caller`.
+ *
+ * Chaque chip qui ne vient pas du skill lui-même porte sa SOURCE (`source`) :
+ * burst N, palier de transcendance (niveau du passif unique), EE (niveau
+ * d'objet). Le skill, ses variantes, ses niveaux, le passif de classe, le
+ * niveau 1 du passif unique et la curation : la base, sans badge — et une réf
+ * que la base donne n'en prend jamais, d'où qu'elle vienne aussi.
  */
 export function cardEffects(
   skills: Skill[],
@@ -714,36 +815,56 @@ export function cardEffects(
   // « règles pures », et sa propre copie en prévisualisation).
   curated: CharacterKitCuration = characterCurated(),
   src: KitSources = liveKitSources(),
+  ee: EeKitEffect[] = [],
 ): ClientEffect[] | undefined {
   // VARIANTES du même type (formes/copies — Luna 2000119/120 : White Night ET
   // Polar Night) : l'union de leurs effets = ce que le kit fait, quelle que
   // soit la forme. La carte affichée reste la variante choisie par mainSkills.
   const variants = skills.filter((k) => k.type === s.type);
-  const own = s.burstAP?.length
-    ? [...variants, ...skills.filter((b) => b.type.startsWith('burst_'))]
-    : variants;
+  const bursts = s.burstAP?.length ? skills.filter((b) => b.type.startsWith('burst_')) : [];
+  const burstLevel = burstLevels(skills);
+  const passive = passiveKitEntries(skills, s.type, [s]);
+  const sources = new CardSources();
+  const burstSource = (b: Skill): ChipSource | undefined => {
+    const level = burstLevel.get(b.type);
+    return level === undefined ? undefined : { kind: 'burst', level };
+  };
   // Dédup : plusieurs buffs techniques d'un même skill peuvent pointer le
   // même statut (S2 de Demiurge Luna : 2 buffs → tooltip « White Night »).
   const chips = dedupList([
-    ...own.flatMap((k) => toClientEffects(k, src) ?? []),
-    ...passiveKitEffects(skills, s.type, [s], src),
+    ...variants.flatMap((k) => (toClientEffects(k, src) ?? []).map((c) => sources.note(c))),
+    ...bursts.flatMap((b) =>
+      (toClientEffects(b, src) ?? []).map((c) => sources.note(c, burstSource(b))),
+    ),
+    ...passiveSourcedChips(passive, src).map(({ chip, source }) => sources.note(chip, source)),
   ]);
   // Réfs et types de mécanique déjà représentés par une chip — dédup des
-  // statuts de niveau (mêmes règles que l'ancien contrôle).
+  // statuts de niveau (mêmes règles que l'ancien contrôle). Les passifs d'EE
+  // n'y entrent pas : un statut de niveau est le skill lui-même, il prime.
   const rawChipped = [
-    ...own.flatMap((k) => (k.effects ?? []).filter((e) => !isTranscendUpgrade(k, e))),
-    ...passiveKitRaw(skills, s.type, [s]),
+    ...[...variants, ...bursts].flatMap((k) =>
+      (k.effects ?? []).filter((e) => !isTranscendUpgrade(k, e)),
+    ),
+    ...passive.map((x) => x.e),
   ].filter((e) => toChipEffect(e, src));
   const ctx = {
     refs: new Set(chips.map((c) => c.tooltip)),
     kinds: new Set(rawChipped.map(kindOf)),
   };
+  const levelChips = levelTooltipEffects(s, ctx, src).map((c) => sources.note(c));
+  const wgLevel = bursts.length ? wgBurstLevel(skills) : undefined;
+  const synthetic = (bursts.length ? syntheticBurstEffects(skills) : []).map((c) =>
+    sources.note(c, wgLevel === undefined ? undefined : { kind: 'burst', level: wgLevel }),
+  );
+  // Passifs d'EE rattachés à ce skill par `caller` (sans caller : carte EE).
+  const eeChips = ee
+    .filter((x) => x.effect.caller === s.type)
+    .flatMap(({ effect, level }) => {
+      const chip = toChipEffect(effect, src);
+      return chip ? [sources.note(chip, { kind: 'ee', level })] : [];
+    });
   const merged = applyCardCuration(
-    [
-      ...chips,
-      ...levelTooltipEffects(s, ctx, src),
-      ...(s.burstAP?.length ? syntheticBurstEffects(skills) : []),
-    ],
+    sources.apply(dedupList([...chips, ...levelChips, ...synthetic, ...eeChips])),
     s.id,
     curated,
     src,
@@ -850,15 +971,25 @@ export function buildChainView(
 
   const { chain, dual } = cp.desc ? splitChainDual(lRec(cp.desc, lang)) : { chain: '', dual: '' };
   // Effets de PASSIFS rattachés à la chaîne/duo (convention `_chain`/`_backup`),
-  // répartis entre les deux moitiés par leur id de buff.
-  const passive = passiveKitEffects(skills, 'chain_passive', [cp, ...strikes, ...backups], src);
+  // répartis entre les deux moitiés par leur id de buff — chacun avec sa source
+  // (palier de transcendance du passif unique, cf. `cardEffects`).
+  const passive = passiveSourcedChips(
+    passiveKitEntries(skills, 'chain_passive', [cp, ...strikes, ...backups]),
+    src,
+  );
+  const chainSources = new CardSources();
+  const dualSources = new CardSources();
   const chainChips = dedupList([
-    ...dedupEffects([cp, ...strikes], src),
-    ...passive.filter((e) => !e.buff?.includes('_backup')),
+    ...dedupEffects([cp, ...strikes], src).map((c) => chainSources.note(c)),
+    ...passive
+      .filter(({ chip }) => !chip.buff?.includes('_backup'))
+      .map(({ chip, source }) => chainSources.note(chip, source)),
   ]);
   const dualChips = dedupList([
-    ...dedupEffects(backups, src),
-    ...passive.filter((e) => e.buff?.includes('_backup')),
+    ...dedupEffects(backups, src).map((c) => dualSources.note(c)),
+    ...passive
+      .filter(({ chip }) => chip.buff?.includes('_backup'))
+      .map(({ chip, source }) => dualSources.note(chip, source)),
   ]);
   // Statuts affichés par les NIVEAUX du chain passive (« Heavy Strike ») — le
   // jeu les montre sur la chaîne, ils étaient déjà listés ; mêmes dédups que les
@@ -883,8 +1014,18 @@ export function buildChainView(
     dualDesc: dual,
     // Curation locale : la chaîne porte l'id du chain_passive, le duo son
     // suffixe dédié (même carte affichée, deux groupes de chips distincts).
-    chainEffects: applyCardCuration([...chainChips, ...levelChips], cp.id, curated, src),
-    dualEffects: applyCardCuration(dualChips, cp.id + DUAL_CARD_SUFFIX, curated, src),
+    chainEffects: applyCardCuration(
+      chainSources.apply([...chainChips, ...levelChips.map((c) => chainSources.note(c))]),
+      cp.id,
+      curated,
+      src,
+    ),
+    dualEffects: applyCardCuration(
+      dualSources.apply(dualChips),
+      cp.id + DUAL_CARD_SUFFIX,
+      curated,
+      src,
+    ),
   };
 }
 

@@ -10,12 +10,15 @@ import {
   buildTeamKitView,
   cardEffects,
   dedupSkills,
+  eeKitEffects,
   immunityChipEffects,
   mainSkills,
   monsterChipMeta,
   monsterSkillViews,
   toClientEffects,
 } from '@/lib/skill-view';
+import { getCharacter } from '@/lib/data/characters';
+import { getSkillSourceTiers } from '@/lib/data/char-progression';
 
 /**
  * Verrous du module de vue « kit de skills » — 741 lignes de règles fines
@@ -535,5 +538,114 @@ describe('cardEffects — statuts de NIVEAU (levelTooltipEffects)', () => {
     });
     expect(cardRefs([s], s)).not.toContain(ICON!.tooltip);
     expect(cardEffects([s], s, {})).toBeUndefined();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// SOURCES des chips (B79) : burst, transcendance, EE — la base l'emporte.
+// ---------------------------------------------------------------------------
+describe('cardEffects — source des chips', () => {
+  const T3 = Object.keys(G.effectByTooltip)[2];
+  /** Source par réf (absente = le skill lui-même). */
+  const sourceOf = (list: ReturnType<typeof cardEffects>, ref: string) =>
+    list?.find((c) => (c.tooltip ?? c.label) === ref)?.source;
+
+  it('E.Tamamo (2000086) : le Critical Damage d’équipe du S2 vient du palier 5★ (passif niv. 3)', () => {
+    const char = getCharacter('2000086')!;
+    const skills = dedupSkills(char.skills.map((id) => SKILLS[id]).filter(Boolean));
+    const s2 = mainSkills(skills).find((s) => s.type === 'second')!;
+    const cards = cardEffects(skills, s2);
+    // Tooltip 1012 = « Increased Critical Damage », buff `trancendent_8_2000086_1`
+    // du passif 8608 (caller second), accordé à partir de son niveau 3.
+    expect(sourceOf(cards, '1012')).toEqual({ kind: 'transcend', level: 3 });
+    // Ses chips propres (Curse 1002 du S2 lui-même) restent sans badge.
+    expect(sourceOf(cards, '1002')).toBeUndefined();
+    // Correspondance niveau du passif → palier, lue dans transcend.json (3★).
+    expect(getSkillSourceTiers(char).transcendLabels).toMatchObject({ 2: '4', 3: '5', 4: '6' });
+  });
+
+  it('chips de burst : `Burst N` du plus petit burst ; un effet aussi en base : aucun badge', () => {
+    const u = skill({
+      id: 'u',
+      type: 'ultimate',
+      burstAP: [1, 2],
+      effects: [eff({ tooltip: REAL_TOOLTIP })],
+    });
+    const b1 = skill({ id: 'b1', type: 'burst_1', effects: [eff({ tooltip: REAL_TOOLTIP2 })] });
+    const b2 = skill({
+      id: 'b2',
+      type: 'burst_2',
+      effects: [
+        eff({ tooltip: REAL_TOOLTIP }),
+        eff({ tooltip: REAL_TOOLTIP2 }),
+        eff({ tooltip: T3 }),
+      ],
+    });
+    const cards = cardEffects([u, b1, b2], u, {});
+    expect(sourceOf(cards, REAL_TOOLTIP)).toBeUndefined();
+    expect(sourceOf(cards, REAL_TOOLTIP2)).toEqual({ kind: 'burst', level: 1 });
+    expect(sourceOf(cards, T3)).toEqual({ kind: 'burst', level: 2 });
+  });
+
+  it('le bonus WG synthétique porte le badge du plus petit burst dont le texte le donne', () => {
+    const u = skill({ id: 'u', type: 'ultimate', burstAP: [1, 2] });
+    const b1 = skill({ id: 'b1', type: 'burst_1', desc: { ...emptyDict(), en: 'Extra hit' } });
+    const b2 = skill({ id: 'b2', type: 'burst_2', desc: { ...emptyDict(), en: '+2 WG damage' } });
+    expect(sourceOf(cardEffects([u, b1, b2], u, {}), 'WEAKNESS_GAUGE_DAMAGE')).toEqual({
+      kind: 'burst',
+      level: 2,
+    });
+  });
+
+  it('passif unique : le niveau 1 est la base, un niveau au-delà est un palier', () => {
+    const f = skill({ id: 'f', type: 'first' });
+    const p = skill({
+      id: 'p',
+      type: 'unique_passive',
+      levels: [
+        { level: 1, vars: { base_buff: {} } },
+        { level: 2, vars: { base_buff: {}, trancendent_x: {} } },
+      ] as Skill['levels'],
+      effects: [
+        eff({ buff: 'base_buff', caller: 'first', tooltip: REAL_TOOLTIP }),
+        eff({ buff: 'trancendent_x', caller: 'first', tooltip: REAL_TOOLTIP2 }),
+      ],
+    });
+    const cards = cardEffects([f, p], f, {});
+    expect(sourceOf(cards, REAL_TOOLTIP)).toBeUndefined();
+    expect(sourceOf(cards, REAL_TOOLTIP2)).toEqual({ kind: 'transcend', level: 2 });
+  });
+
+  it('EE : routé par caller, `EE` dès le +0, `EE +10` s’il n’existe qu’à ce palier, base prioritaire', () => {
+    const f = skill({ id: 'f', type: 'first', effects: [eff({ tooltip: REAL_TOOLTIP })] });
+    const ee = [
+      { effect: eff({ caller: 'first', tooltip: REAL_TOOLTIP }), level: 1 },
+      { effect: eff({ caller: 'first', tooltip: REAL_TOOLTIP2 }), level: 1 },
+      { effect: eff({ caller: 'first', tooltip: REAL_TOOLTIP2 }), level: 10 },
+      { effect: eff({ caller: 'first', tooltip: T3 }), level: 10 },
+    ];
+    const cards = cardEffects([f], f, {}, undefined, ee);
+    expect(sourceOf(cards, REAL_TOOLTIP)).toBeUndefined();
+    expect(sourceOf(cards, REAL_TOOLTIP2)).toEqual({ kind: 'ee', level: 1 });
+    expect(sourceOf(cards, T3)).toEqual({ kind: 'ee', level: 10 });
+    // Sans caller, ou vers un autre skill : rien sur cette carte.
+    const other = [
+      { effect: eff({ tooltip: T3 }), level: 1 },
+      { effect: eff({ caller: 'second', tooltip: T3 }), level: 1 },
+    ];
+    const refs = (cardEffects([f], f, {}, undefined, other) ?? []).map((c) => c.tooltip);
+    expect(refs).not.toContain(T3);
+  });
+
+  it('EE réel : un effet de passif d’EE à caller rejoint la carte avec le badge EE', () => {
+    // 2000004 : le passif d'EE (Increased Attack/Defense, caller ultimate) n'est
+    // pas dans le kit du S3 — il y arrive avec le badge EE.
+    const char = getCharacter('2000004')!;
+    const skills = dedupSkills(char.skills.map((k) => SKILLS[k]).filter(Boolean));
+    const s3 = mainSkills(skills).find((s) => s.type === 'ultimate')!;
+    const found = cardEffects(skills, s3, undefined, undefined, eeKitEffects('2000004'))?.find(
+      (x) => x.source?.kind === 'ee',
+    );
+    expect(found?.source?.kind).toBe('ee');
   });
 });

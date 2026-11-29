@@ -23,6 +23,7 @@ import {
   buildStatusMap,
   cardEffects,
   dedupSkills,
+  eeKitEffects,
   liveKitSources,
   mainSkills,
 } from '@/lib/skill-view';
@@ -65,13 +66,15 @@ import {
   getRecallItem,
   getSubstatFlatProfile,
   getSheetTranscendTiers,
+  getSkillSourceTiers,
   type GiftView,
 } from '@/lib/data/char-progression';
 import { getSubstatTicks } from '@/lib/data/sub-ticks';
 import { STEP_STAT_KEYS, type StepStatKey } from '@/lib/stat-compose';
 import { statDesc, statName } from '@/lib/data/stat-glossary';
 import { getEquipmentDetail } from '@/lib/data/equipment-detail';
-import { shopSourceLabel, slugifyEquipment } from '@/lib/data/equipment';
+import { loadEquipmentEditorial, shopSourceLabel, slugifyEquipment } from '@/lib/data/equipment';
+import { sourceKey, type ChipSourceView } from '@/components/character/EffectChips';
 import {
   StatsRankingSection,
   type TierEntry,
@@ -212,6 +215,47 @@ export default async function CharacterDetail({
     );
   };
   const mains = mainSkills(skills);
+  // Passifs d'EE routés vers la carte de leur `caller` (badge « EE ») — même
+  // masquage que la carte EE (`chipHide` curé de l'EE).
+  const eeKit = eeKitEffects(char.id, loadEquipmentEditorial().ee[char.id]?.chipHide);
+  // Badges de source des chips (burst, transcendance, EE) : libellés traduits par
+  // clé `kind:level`, verrous des paliers de la fiche pour l'atténuation.
+  const sourceTiers = getSkillSourceTiers(char);
+  const chipSources: ChipSourceView = {
+    labels: Object.fromEntries([
+      ...[1, 2, 3].map((n) => [
+        sourceKey({ kind: 'burst', level: n }),
+        {
+          badge: t('page.character.skill.source_burst', { n }),
+          tip: t('page.character.skill.source_burst_tip', { n }),
+        },
+      ]),
+      ...Object.entries(sourceTiers.transcendLabels)
+        .filter(([level]) => Number(level) > 1)
+        .map(([level, label]) => [
+          sourceKey({ kind: 'transcend', level: Number(level) }),
+          {
+            badge: `${label}★`,
+            tip: t('page.character.skill.source_transcend_tip', { star: `${label}★` }),
+          },
+        ]),
+      [
+        sourceKey({ kind: 'ee', level: 1 }),
+        {
+          badge: t('page.character.skill.source_ee'),
+          tip: t('page.character.skill.source_ee_tip'),
+        },
+      ],
+      [
+        sourceKey({ kind: 'ee', level: 10 }),
+        {
+          badge: t('page.character.skill.source_ee10'),
+          tip: t('page.character.skill.source_ee_tip'),
+        },
+      ],
+    ]),
+    gates: sourceTiers.gates,
+  };
   const toCardSkill = (s: Skill): CardSkill => ({
     id: s.id,
     name: lRec(s.name, lang),
@@ -228,7 +272,7 @@ export default async function CharacterDetail({
       upgrades: l.upgrades?.map((u) => lRec(u, lang)).filter(Boolean),
       ...(l.desc ? { desc: lRec(l.desc, lang) } : {}),
     })),
-    effects: cardEffects(skills, s),
+    effects: cardEffects(skills, s, undefined, undefined, eeKit),
   });
   // Passif « Core-Fused » (core-fusion uniquement) : carte dédiée après S1/S2/S3.
   // Le vrai passif vit dans le `fusion_passive` — le `unique_passive` n'est qu'un
@@ -467,6 +511,7 @@ export default async function CharacterDetail({
         statuses={statuses}
         labels={skillLabels}
         priority={priority}
+        sources={chipSources}
       />
     ),
   });
@@ -488,6 +533,7 @@ export default async function CharacterDetail({
           {...chainView}
           iconSrc={img.chain(char.element, char.chainType ?? 'start')}
           statuses={statuses}
+          sources={chipSources}
           labels={{ ...skillLabels, dualWgr: t('page.character.skill.dual_wgr') }}
         />
       ),

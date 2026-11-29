@@ -30,3 +30,13 @@ export function TranscendTierProvider({
 export function useTranscendTier() {
   return useContext(Ctx);
 }
+
+/**
+ * Verrou du palier SÉLECTIONNÉ parmi `gates` (alignés sur l'index du
+ * provider) — `undefined` hors provider ou sans paliers : rien n'est atténué.
+ */
+export function useSelectedGate<T>(gates: T[] | undefined): T | undefined {
+  const shared = useContext(Ctx);
+  if (!shared || !gates?.length) return undefined;
+  return gates[Math.max(0, Math.min(shared.idx, gates.length - 1))];
+}

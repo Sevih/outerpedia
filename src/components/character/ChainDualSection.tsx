@@ -4,7 +4,13 @@ import { useState } from 'react';
 import type { SkillBuffVars } from '@contracts';
 import { levelAt } from '@/lib/skills';
 import { SkillDescription } from './SkillDescription';
-import { EffectChipsRow, type ClientEffect, type StatusMap } from './EffectChips';
+import {
+  EffectChipsRow,
+  type ChipSourceView,
+  type ClientEffect,
+  type StatusMap,
+} from './EffectChips';
+import { useSelectedGate } from './detail/TranscendTierContext';
 import { LevelSelector, EnhancementList, type CardLevel } from './SkillCard';
 
 /** Niveau du kit chaîne : vars fusionnées (chain + strike + backup) + WGR réels. */
@@ -32,6 +38,7 @@ export function ChainDualSection({
   dualEffects,
   statuses,
   labels,
+  sources,
 }: {
   name: string;
   iconSrc: string;
@@ -43,7 +50,10 @@ export function ChainDualSection({
   dualEffects: ClientEffect[];
   statuses: StatusMap;
   labels: { wgr: string; dualWgr: string; level: string; enhancement: string };
+  /** Badges de source des chips (palier de transcendance d'un passif rattaché). */
+  sources?: ChipSourceView;
 }) {
+  const gate = useSelectedGate(sources?.gates);
   // Même défaut que les cartes de compétence : le niveau max de la compétence.
   const [level, setLevel] = useState(maxLevel);
   const lv = levelAt(levels, Math.min(level, maxLevel));
@@ -82,7 +92,12 @@ export function ChainDualSection({
       {chainDesc && (
         <div className="mb-4">
           <div className="mt-2">
-            <EffectChipsRow effects={chainEffects} statuses={statuses} />
+            <EffectChipsRow
+              effects={chainEffects}
+              statuses={statuses}
+              sources={sources}
+              gate={gate}
+            />
           </div>
           <SkillDescription
             desc={chainDesc}
@@ -96,7 +111,12 @@ export function ChainDualSection({
       {dualDesc && (
         <div>
           <div className="mt-2">
-            <EffectChipsRow effects={dualEffects} statuses={statuses} />
+            <EffectChipsRow
+              effects={dualEffects}
+              statuses={statuses}
+              sources={sources}
+              gate={gate}
+            />
             <SkillDescription
               desc={dualDesc}
               vars={lv?.vars}

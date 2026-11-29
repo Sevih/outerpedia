@@ -16,6 +16,76 @@ export interface ClientEffect {
   tooltip?: string;
   /** Symbole CreateText (effet mécanique sans tooltip). */
   label?: string;
+  /** D'où vient la chip quand ce n'est pas le skill lui-même (cartes de la fiche
+   *  perso, posé par `cardEffects` / `buildChainView`). Absent = le skill. */
+  source?: ChipSource;
+}
+
+/**
+ * SOURCE d'une chip de carte de skill, hors le skill lui-même : un burst
+ * (`level` 1..3), un palier de transcendance (`level` = niveau du passif unique
+ * qui l'accorde, ≥ 2) ou l'équipement exclusif (`level` = niveau d'objet du
+ * passif, 1 ou 10). `also` : les autres natures qui l'accordent aussi (la
+ * moins exigeante est la source principale).
+ */
+export interface ChipSource {
+  kind: 'burst' | 'transcend' | 'ee';
+  level: number;
+  also?: { kind: ChipSource['kind']; level: number }[];
+}
+
+/** Ordre des natures pour choisir la moins exigeante (un burst se joue en
+ *  combat, l'EE s'équipe, la transcendance demande des copies). */
+const KIND_RANK: Record<ChipSource['kind'], number> = { burst: 0, ee: 1, transcend: 2 };
+
+/**
+ * Fusion de deux sources NON-BASE d'une même chip : par nature, le niveau le
+ * plus bas ; la nature la moins exigeante devient la source, les autres vont
+ * dans `also`. (Une chip que le skill donne lui-même n'a pas de source : la base
+ * l'emporte, c'est à l'appelant de ne rien fusionner dans ce cas.)
+ */
+export function mergeChipSource(a: ChipSource, b: ChipSource): ChipSource {
+  const best = new Map<ChipSource['kind'], { kind: ChipSource['kind']; level: number }>();
+  for (const s of [a, ...(a.also ?? []), b, ...(b.also ?? [])]) {
+    const prev = best.get(s.kind);
+    if (!prev || s.level < prev.level) best.set(s.kind, { kind: s.kind, level: s.level });
+  }
+  const [first, ...rest] = [...best.values()].sort((x, y) => KIND_RANK[x.kind] - KIND_RANK[y.kind]);
+  return rest.length ? { ...first, also: rest } : first;
+}
+
+/** Verrous d'un palier de transcendance de la fiche (ordre du sélecteur). */
+export interface TierGate {
+  /** Niveau du passif unique atteint à ce palier. */
+  skillLevel: number;
+  burst2: boolean;
+  burst3: boolean;
+}
+
+/** Libellés des sources, par clé `kind:level` (`sourceKey`), déjà traduits. */
+export interface ChipSourceView {
+  labels: Record<string, { badge: string; tip: string }>;
+  /** Paliers de la fiche, alignés sur l'index de `TranscendTierContext`. */
+  gates?: TierGate[];
+}
+
+export const sourceKey = (s: { kind: string; level: number }): string => `${s.kind}:${s.level}`;
+
+/**
+ * La source est-elle VERROUILLÉE au palier choisi ? Transcendance : le passif
+ * n'a pas encore ce niveau ; burst 2/3 : le palier ne le débloque pas encore
+ * (colonnes `burst2`/`burst3` de la table). Burst 1 et EE : jamais.
+ */
+function isSourceLocked(s: { kind: ChipSource['kind']; level: number }, gate: TierGate): boolean {
+  if (s.kind === 'transcend') return gate.skillLevel < s.level;
+  if (s.kind === 'burst') return (s.level === 2 && !gate.burst2) || (s.level === 3 && !gate.burst3);
+  return false;
+}
+
+/** Chip atténuée : TOUTES ses sources sont verrouillées au palier choisi. */
+export function isChipLocked(source: ChipSource, gate?: TierGate): boolean {
+  if (!gate) return false;
+  return [source, ...(source.also ?? [])].every((s) => isSourceLocked(s, gate));
 }
 
 /** Statut nommé pré-localisé (référencé par `tooltip` ou `label`). */
@@ -141,7 +211,13 @@ export interface NamedEffect {
  * Corps du tooltip d'un effet : icône + nom + description du jeu. Rendu UNIQUE
  * des chips de skill ET des tags inline {B/…}/{D/…} (`parse-text`).
  */
-export function EffectTooltipBody({ name, icon, isDebuff, desc }: NamedEffect) {
+export function EffectTooltipBody({
+  name,
+  icon,
+  isDebuff,
+  desc,
+  note,
+}: NamedEffect & { note?: string }) {
   return (
     <div className="flex flex-col gap-1">
       <div className="flex items-center gap-1.5">
@@ -154,6 +230,8 @@ export function EffectTooltipBody({ name, icon, isDebuff, desc }: NamedEffect) {
           {renderGameColors(desc.replace(/\\n/g, '\n'))}
         </p>
       )}
+      {/* Source de la chip (burst, transcendance, EE) — cartes de la fiche. */}
+      {note && <p className="text-xs font-semibold text-amber-200">{note}</p>}
     </div>
   );
 }
@@ -268,26 +346,61 @@ export function EffectPillShell({
  * montants/durées vivent dans la description du skill, comme avant — et
  * tooltip icône + nom + description au survol.
  */
-export function EffectChip({ effect, statuses }: { effect: ClientEffect; statuses: StatusMap }) {
+export function EffectChip({
+  effect,
+  statuses,
+  sources,
+  gate,
+}: {
+  effect: ClientEffect;
+  statuses: StatusMap;
+  /** Libellés des sources (cartes de la fiche) — sans eux, pas de badge. */
+  sources?: ChipSourceView;
+  /** Palier de transcendance choisi : atténue une chip encore verrouillée. */
+  gate?: TierGate;
+}) {
   const key = effect.tooltip ?? effect.label;
   const status = key ? statuses[key] : undefined;
   const label = effectLabel(effect, statuses);
   const isDebuff = isDebuffEffect(effect.category, status?.isDebuff);
   const bg = isDebuff ? 'bg-debuff-bg' : 'bg-buff-bg';
   const icon = status?.icon;
+  const src = effect.source;
+  const badge = src && sources?.labels[sourceKey(src)];
+  // Infobulle : la source principale puis les autres natures qui l'accordent.
+  const note = badge
+    ? [src, ...(src.also ?? [])]
+        .map((s) => sources?.labels[sourceKey(s)]?.tip)
+        .filter(Boolean)
+        .join(' · ')
+    : undefined;
+  const dimmed = Boolean(badge && isChipLocked(src, gate));
 
   const pill = (
-    <span className={`flex items-center gap-1 rounded-md py-0.5 pr-1.5 pl-0.5 ${bg}`}>
+    <span
+      className={`flex items-center gap-1 rounded-md py-0.5 pr-1.5 pl-0.5 ${bg}${dimmed ? 'opacity-40' : ''}`}
+    >
       {icon && <EffectIconTile icon={icon} isDebuff={isDebuff} className="h-5 w-5" />}
       <span className="text-3xs font-semibold text-white">{label}</span>
+      {badge && (
+        <span className="text-2xs rounded bg-black/40 px-1 font-bold text-amber-200" title={note}>
+          {badge.badge}
+        </span>
+      )}
     </span>
   );
 
-  if (!status?.desc) return pill;
+  if (!status?.desc && !note) return pill;
   return (
     <InlineTooltip
       content={
-        <EffectTooltipBody name={status.name} icon={icon} isDebuff={isDebuff} desc={status.desc} />
+        <EffectTooltipBody
+          name={status?.name ?? label}
+          icon={icon}
+          isDebuff={isDebuff}
+          desc={status?.desc}
+          note={note}
+        />
       }
       bg={bg}
     >
@@ -308,9 +421,13 @@ export function EffectChip({ effect, statuses }: { effect: ClientEffect; statuse
 export function EffectChipsRow({
   effects,
   statuses,
+  sources,
+  gate,
 }: {
   effects: ClientEffect[];
   statuses: StatusMap;
+  sources?: ChipSourceView;
+  gate?: TierGate;
 }) {
   // Dédup par libellé affiché (un skill peut appliquer 2 buffs du même statut,
   // ex. double « Cooldown Reduction »). La variante irremovable COEXISTE avec
@@ -321,24 +438,38 @@ export function EffectChipsRow({
   // homonymes de natures OPPOSÉES sont des statuts distincts côté joueur —
   // la Chimère du Special Request porte « Starving Devil » en buff (1076,
   // sur elle) ET en debuff (1077, sur l'équipe) : deux chips.
-  const seen = new Set<string>();
-  const visible = effects.filter((e) => {
+  // La SOURCE suit la dédup : deux réfs distinctes au même libellé ne font
+  // qu'une chip, et celle-ci perd son badge si l'une vient du skill lui-même
+  // (la base l'emporte) ; sinon les sources se fusionnent (`mergeChipSource`).
+  const seen = new Map<string, number>();
+  const visible: ClientEffect[] = [];
+  for (const e of effects) {
     const key = e.tooltip ?? e.label;
-    if (!key) return false;
+    if (!key) continue;
     const status = statuses[key];
-    if (status?.hidden) return false;
+    if (status?.hidden) continue;
     const isIrremovable = Boolean(status?.icon?.includes('Interruption'));
     const nature = isDebuffEffect(e.category, status?.isDebuff) ? 'D' : 'B';
     const displayKey = `${isIrremovable ? 'IR|' : ''}${nature}|${status?.name ?? key}`;
-    if (seen.has(displayKey)) return false;
-    seen.add(displayKey);
-    return true;
-  });
+    const at = seen.get(displayKey);
+    if (at === undefined) {
+      seen.set(displayKey, visible.length);
+      visible.push(e);
+      continue;
+    }
+    const kept = visible[at];
+    if (!kept.source) continue;
+    if (!e.source) {
+      const rest = { ...kept };
+      delete rest.source;
+      visible[at] = rest;
+    } else visible[at] = { ...kept, source: mergeChipSource(kept.source, e.source) };
+  }
   if (!visible.length) return null;
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       {visible.map((e, i) => (
-        <EffectChip key={i} effect={e} statuses={statuses} />
+        <EffectChip key={i} effect={e} statuses={statuses} sources={sources} gate={gate} />
       ))}
     </div>
   );

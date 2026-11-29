@@ -31,6 +31,7 @@ import type {
   TranscendStep,
 } from '@contracts';
 import type { Lang } from '@/lib/i18n/config';
+import type { TierGate } from '@/components/character/EffectChips';
 import { lRec } from '@/lib/i18n/localize';
 import { transcendStarRow } from '@/lib/images';
 import { stepLabel, transcendLadder } from '@/lib/transcendence';
@@ -501,6 +502,33 @@ export function getSheetTranscendTiers(
   skills: Record<string, Skill> = SKILLS,
 ): TranscendTierView[] {
   return tiersOf(char, sheetLadder(char), lang, skills);
+}
+
+/**
+ * Ce que les BADGES de source des cartes de skills lisent de la transcendance :
+ *   - `transcendLabels` : niveau du passif unique → palier qui le débloque
+ *     (`stepLabel` du 1er palier de l'échelle ENTIÈRE dont `skillLevel` atteint
+ *     ce niveau — la colonne `SkillLevel` de la table EST le niveau du passif ;
+ *     en 3★ : niveau 2 → 4, niveau 3 → 5, niveau 4 → 6) ;
+ *   - `gates` : verrous de chaque palier de la FICHE (`sheetLadder`), dans
+ *     l'ordre de l'index de `TranscendTierContext` — niveau du passif atteint et
+ *     bursts 2/3 débloqués (colonnes `burst2`/`burst3`).
+ */
+export function getSkillSourceTiers(char: Character): {
+  transcendLabels: Record<number, string>;
+  gates: TierGate[];
+} {
+  const transcendLabels: Record<number, string> = {};
+  for (const s of transcendLadder(char.rarity, char.id))
+    for (let level = 1; level <= s.skillLevel; level++) transcendLabels[level] ??= stepLabel(s);
+  return {
+    transcendLabels,
+    gates: sheetLadder(char).map((s) => ({
+      skillLevel: s.skillLevel,
+      burst2: s.burst2,
+      burst3: s.burst3,
+    })),
+  };
 }
 
 /** Un « sweetspot » de transcendance : ce que le palier APPORTE (delta). */

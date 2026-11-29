@@ -6,7 +6,13 @@ import { img } from '@/lib/images';
 import { levelAt } from '@/lib/skills';
 import { gameLineBreaks, renderGameColors } from '@/components/ui/GameText';
 import { SkillDescription } from './SkillDescription';
-import { EffectChipsRow, type ClientEffect, type StatusMap } from './EffectChips';
+import {
+  EffectChipsRow,
+  type ChipSourceView,
+  type ClientEffect,
+  type StatusMap,
+} from './EffectChips';
+import { useSelectedGate } from './detail/TranscendTierContext';
 
 /** Niveau pré-localisé d'une compétence (données du palier). */
 export interface CardLevel {
@@ -139,11 +145,15 @@ export function SkillCard({
   skill,
   statuses,
   labels,
+  sources,
 }: {
   skill: CardSkill;
   statuses: StatusMap;
   labels: SkillCardLabels;
+  /** Badges de source des chips (fiche perso) ; le palier choisi les atténue. */
+  sources?: ChipSourceView;
 }) {
+  const gate = useSelectedGate(sources?.gates);
   // Niveau montré par défaut : le plus haut que la compétence possède. Toutes ne
   // montent pas à 5 — certaines plafonnent à 4, 2 ou 1.
   const [level, setLevel] = useState(skill.maxLevel);
@@ -197,7 +207,12 @@ export function SkillCard({
         </div>
       </div>
 
-      <EffectChipsRow effects={skill.effects ?? []} statuses={statuses} />
+      <EffectChipsRow
+        effects={skill.effects ?? []}
+        statuses={statuses}
+        sources={sources}
+        gate={gate}
+      />
 
       <LevelSelector
         maxLevel={skill.maxLevel}
