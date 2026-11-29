@@ -102,6 +102,40 @@ function Collapse({ label, children }: { label: ReactNode; children: ReactNode }
   );
 }
 
+/**
+ * Paliers de vitesse : à partir de cette SPD, l'unité joue tous les N ticks
+ * (seuils observés en jeu, du rythme d'un héros lent à celui d'un mage de
+ * vitesse). Au-delà de 500 SPD les paliers suivants, 600 et 750, ne se
+ * rencontrent pas en pratique : non listés (retour de Shiraen, 29/11).
+ */
+const SPEED_STEPS: [spd: number, ticks: number][] = [
+  [100, 30],
+  [104, 29],
+  [108, 28],
+  [112, 27],
+  [116, 26],
+  [120, 25],
+  [125, 24],
+  [131, 23],
+  [137, 22],
+  [143, 21],
+  [150, 20],
+  [158, 19],
+  [167, 18],
+  [177, 17],
+  [188, 16],
+  [200, 15],
+  [215, 14],
+  [231, 13],
+  [250, 12],
+  [273, 11],
+  [300, 10],
+  [334, 9],
+  [375, 8],
+  [429, 7],
+  [500, 6],
+];
+
 export default async function StatsGuide({ lang }: { lang: Lang }) {
   const t = await getT(lang);
   const ctx: ParseCtx = { lang, t, strict: true };
@@ -324,7 +358,20 @@ export default async function StatsGuide({ lang }: { lang: Lang }) {
           <p>{P(LABELS.sp_p2)}</p>
           {/* Paliers : la jauge avance par ticks, le rythme ne change qu'à un seuil. */}
           <p className="mt-3">{P(LABELS.sp_steps_intro)}</p>
-          {mono(LABELS.sp_steps_table)}
+          <p className="text-content-subtle mt-2 text-xs">{L(LABELS.sp_steps_head)}</p>
+          <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
+            {SPEED_STEPS.map(([spd, ticks]) => (
+              <div
+                key={spd}
+                className="border-line-subtle bg-surface-raised flex items-baseline justify-between gap-1 rounded border px-2 py-1 font-mono text-xs"
+              >
+                <span className="text-content-strong">{spd}+</span>
+                <span className="text-content-muted">
+                  {ticks} {L(LABELS.sp_steps_ticks)}
+                </span>
+              </div>
+            ))}
+          </div>
           {bullets([
             P(LABELS.sp_steps_b1),
             P(LABELS.sp_steps_b2),
