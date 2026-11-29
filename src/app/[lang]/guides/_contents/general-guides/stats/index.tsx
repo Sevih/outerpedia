@@ -322,6 +322,16 @@ export default async function StatsGuide({ lang }: { lang: Lang }) {
           <p>{P(LABELS.sp_p1)}</p>
           {bullets([P(LABELS.sp_b1), P(LABELS.sp_b2), P(LABELS.sp_b3)])}
           <p>{P(LABELS.sp_p2)}</p>
+          {/* Paliers : la jauge avance par ticks, le rythme ne change qu'à un seuil. */}
+          <p className="mt-3">{P(LABELS.sp_steps_intro)}</p>
+          {mono(LABELS.sp_steps_table)}
+          {bullets([
+            P(LABELS.sp_steps_b1),
+            P(LABELS.sp_steps_b2),
+            P(LABELS.sp_steps_b3),
+            P(LABELS.sp_steps_b4),
+            P(LABELS.sp_steps_b5),
+          ])}
         </Collapse>
 
         <Collapse label={<span className="text-ed-amber">{L(LABELS.pr_accordion)}</span>}>

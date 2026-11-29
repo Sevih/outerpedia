@@ -1,14 +1,25 @@
 /**
- * Guide « Terminology & TL;DR » : le jargon du chat (rotation, pen set,
- * counter…) et le vocabulaire courant des gachas (pity, banner, DoT…) en une
- * page. Un TL;DR de sept puces, puis huit sections de termes, chacun avec une
- * à trois phrases et le lien vers le guide ou l'outil qui en dit plus. Les
- * termes génériques sont définis POUR OUTERPLANE : le nom du jeu quand il
- * diffère, et « Not in Outerplane » pour un mécanisme que le jeu n'a pas.
+ * Guide « Terminology & TL;DR », en deux onglets (SegmentedTabs, `#tab=`) :
  *
- * Server Component composé sur les primitives éditoriales partagées ; seule la
- * barre de sommaire (TocBar) est cliente. parse-text en STRICT : une référence
- * de contenu morte casse le build.
+ * - TL;DR : « Outerplane en dix points », le fonctionnement du jeu (tours et
+ *   vitesse, stat de scaling, plafonds, debuffs, chaîne / dual / burst,
+ *   Weakness Gauge, gear, rotation, croissance, recrutement), trois ou quatre
+ *   lignes par point et le lien vers le guide détaillé. C'est le « quick tldr
+ *   for basic knowledge » promis sur le Discord.
+ * - Glossary : le jargon du CHAT seul (rotation, pen set, counter, SSS++…), en
+ *   sept sections, une à trois phrases par terme et le lien vers le guide ou
+ *   l'outil qui en dit plus ; plus un tableau « ailleurs → dans Outerplane »
+ *   pour les mots des autres gachas (pity, 50/50, shards, energy…).
+ *
+ * Deux onglets plutôt que deux guides : deux lecteurs (le nouveau joueur, celui
+ * qui décode un message), une seule URL, et la longueur mobile se partage.
+ * SegmentedTabs ne rend que l'onglet actif : `buildGuide` expose les deux
+ * panneaux pour que le test les rende tous les deux. La TocBar du glossaire ne
+ * touche pas au hash (défilement programmé), donc pas de conflit avec `#tab=`.
+ *
+ * Server Component composé sur les primitives éditoriales partagées ; seuls les
+ * onglets et la barre de sommaire sont clients. parse-text en STRICT : une
+ * référence de contenu morte casse le build.
  *
  * Les TERMES (abréviations, jargon) restent en anglais dans toutes les langues
  * et vivent ici ; les définitions sont dans `labels.ts`. Quatre choses viennent
@@ -38,7 +49,14 @@ import { getUnlockEntry } from '@/lib/data/unlock-content';
 import { getRecruitKind } from '@/lib/data/recruit';
 import { bannerConfigOf } from '@/lib/gacha';
 import { GUIDE_CATEGORIES, type GuideCategorySlug } from '@/lib/data/guide-categories';
-import { Callout, DotList, Prose, SectionHeading } from '@/components/guides/editorial/blocks';
+import { SegmentedTabs, type TabItem } from '@/components/guides/SegmentedTabs';
+import {
+  Callout,
+  NumberedList,
+  Prose,
+  SectionHeading,
+  TableShell,
+} from '@/components/guides/editorial/blocks';
 import { TocBar } from '@/components/guides/editorial/TocBar';
 import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import { EDITORIAL_ACCENT, type EditorialAccent } from '@/components/guides/editorial/accents';
@@ -57,27 +75,30 @@ interface Term {
   official?: LangDict;
 }
 
-/* Ancres stables (jamais localisées) du TL;DR et des 8 sections. */
+/* Ancres stables (jamais localisées) des sections du glossaire. */
 const SECTIONS = [
-  { id: 'tldr', accent: 'sky', label: 'tocTldr' },
   { id: 'combat', accent: 'rose', label: 'sectionCombat' },
   { id: 'stats', accent: 'violet', label: 'sectionStats' },
   { id: 'gear', accent: 'amber', label: 'sectionGear' },
-  { id: 'heroes-pulls', accent: 'emerald', label: 'sectionHeroes' },
-  { id: 'gacha-economy', accent: 'rose', label: 'sectionEconomy' },
+  { id: 'heroes', accent: 'emerald', label: 'sectionHeroes' },
+  { id: 'recruitment', accent: 'rose', label: 'sectionRecruitment' },
   { id: 'roles', accent: 'cyan', label: 'sectionRoles' },
   { id: 'content', accent: 'sky', label: 'sectionContent' },
   { id: 'community-slang', accent: 'violet', label: 'sectionSlang' },
 ] as const satisfies readonly { id: string; accent: EditorialAccent; label: LabelKey }[];
 
-const TLDR: LabelKey[] = [
-  'tldrSpeed',
-  'tldrScaling',
-  'tldrCaps',
-  'tldrSets',
-  'tldrDebuffs',
-  'tldrRotation',
-  'tldrGuides',
+/** Les dix points du TL;DR : un titre court et son texte. */
+const TLDR: [lead: LabelKey, text: LabelKey][] = [
+  ['tldrTurnsLead', 'tldrTurns'],
+  ['tldrScalingLead', 'tldrScaling'],
+  ['tldrCapsLead', 'tldrCaps'],
+  ['tldrDebuffsLead', 'tldrDebuffs'],
+  ['tldrTeamLead', 'tldrTeam'],
+  ['tldrBreakLead', 'tldrBreak'],
+  ['tldrGearLead', 'tldrGear'],
+  ['tldrRotationLead', 'tldrRotation'],
+  ['tldrGrowthLead', 'tldrGrowth'],
+  ['tldrPullsLead', 'tldrPulls'],
 ];
 
 const COMBAT: Term[] = [
@@ -87,29 +108,20 @@ const COMBAT: Term[] = [
   { term: 'CP', aka: 'Chain Points', def: 'cCp' },
   { term: 'Chain', aka: 'Skill Chain, chain attack', def: 'cChain' },
   { term: 'Dual Attack', def: 'cDual' },
-  { term: 'Combo', def: 'cCombo' },
   { term: 'WG / Break', aka: 'Weakness Gauge', def: 'cWg' },
   { term: 'Counter', aka: 'Counterattack, counter-pick', def: 'cCounter' },
   { term: 'Extra turn', def: 'cExtraTurn' },
   { term: 'Cooldown', aka: 'CD', def: 'cCooldown' },
-  { term: 'Rotation', def: 'cRotation' },
-  { term: 'Skill order', aka: 'Skill order for attacking', def: 'cSkillOrder' },
-  { term: 'Opener', def: 'cOpener' },
+  { term: 'Rotation', aka: 'Skill order, opener', def: 'cRotation' },
   { term: 'Speed tuning', def: 'cSpeedTuning' },
   { term: 'Uptime', def: 'cUptime' },
   { term: 'AoE / single target', aka: 'Area of effect', def: 'cAoe' },
-  { term: 'Status effect', def: 'cStatus' },
-  { term: 'Buff', def: 'cBuff' },
-  { term: 'Debuff', def: 'cDebuff' },
+  { term: 'Buff / Debuff', aka: 'Status effect', def: 'cBuffDebuff' },
   { term: 'Immunity', def: 'cImmunity' },
-  { term: 'CC', aka: 'Crowd control', def: 'cCc' },
-  { term: 'Stun', def: 'cStun' },
-  { term: 'Immobile', def: 'cImmobile' },
+  { term: 'CC', aka: 'Crowd control: stun, freeze, petrify, “immobile”', def: 'cCc' },
   { term: 'Silence', def: 'cSilence' },
   { term: 'Taunt', def: 'cTaunt' },
-  { term: 'DoT', aka: 'Damage over time', def: 'cDot' },
-  { term: 'DoT stacking', def: 'cDotStack' },
-  { term: 'Tick', def: 'cTick' },
+  { term: 'DoT', aka: 'Damage over time, tick, stacking', def: 'cDot' },
 ];
 
 /**
@@ -140,7 +152,7 @@ const STAT_ROWS: {
 const GEAR: Term[] = [
   { term: 'Gear / Equipment', def: 'gGear' },
   { term: 'Set', aka: '2-piece / 4-piece', def: 'gSet' },
-  { term: 'Main stat / substat', def: 'gMainSub' },
+  { term: 'Main stat / substat', aka: 'Tick', def: 'gMainSub' },
   { term: 'Enhance', aka: '+10, +15', def: 'gEnhance' },
   { term: 'Reforge', def: 'gReforge' },
   { term: 'Breakthrough', aka: 'T0 to T4', def: 'gBreakthrough' },
@@ -150,19 +162,15 @@ const GEAR: Term[] = [
   { term: 'Gems', def: 'gGems' },
   { term: 'Pen set', aka: 'Penetration Set', def: 'gPenSet' },
   { term: 'Revenge set', def: 'gRevengeSet' },
-  { term: 'Speed tuning (gear)', def: 'gSpeedTuning' },
-  { term: 'Loadout', def: 'gLoadout' },
 ];
 
 const HEROES: Term[] = [
   { term: 'Rarity', aka: '1★ to 3★', def: 'hRarity' },
-  { term: 'Transcend / dupes', aka: 'Ascension, awakening', def: 'hTranscend' },
-  { term: 'Hero pieces', aka: 'Shards, fragments', def: 'hPieces' },
+  { term: 'Transcend / dupes', aka: 'Hero pieces, ascension, awakening', def: 'hTranscend' },
   { term: 'Limit Break', def: 'hLimitBreak' },
   { term: 'Skill up priorities', def: 'hSkillUp' },
   { term: 'Limited', def: 'hLimited' },
   { term: 'Premium', def: 'hPremium' },
-  { term: 'Mileage', def: 'hMileage' },
   { term: 'Reroll', aka: 'Account reroll', def: 'hReroll' },
   { term: 'Core Fusion', def: 'hCoreFusion' },
 ];
@@ -171,30 +179,35 @@ const ROLES: Term[] = [
   { term: 'DPS', aka: 'Damage dealer', def: 'rDps' },
   { term: 'Nuker', def: 'rNuker' },
   { term: 'Bruiser', def: 'rBruiser' },
-  { term: 'Support', def: 'rSupport' },
   { term: 'Buffer', def: 'rBuffer' },
   { term: 'Debuffer', def: 'rDebuffer' },
   { term: 'Sustain / healer', def: 'rSustain' },
   { term: 'Tank', def: 'rTank' },
   { term: 'Cleanse', def: 'rCleanse' },
-  { term: 'Dispel', def: 'rDispel' },
-  { term: 'Team comp', aka: 'Team composition', def: 'rTeamComp' },
-  { term: 'Synergy', def: 'rSynergy' },
+  { term: 'Dispel', aka: 'Strip', def: 'rDispel' },
 ];
 
 const SLANG: Term[] = [
-  { term: 'F2P', aka: 'Free to play', def: 'lF2p' },
-  { term: 'P2W', aka: 'Pay to win', def: 'lP2w' },
-  { term: 'Whale', def: 'lWhale' },
-  { term: 'Meta', def: 'lMeta' },
-  { term: 'Off-meta', def: 'lOffMeta' },
+  { term: 'Meta / off-meta', def: 'lMeta' },
   { term: 'Power creep', def: 'lPowerCreep' },
   { term: 'Tier list', def: 'lTierList' },
   { term: 'Carry', def: 'lCarry' },
-  { term: 'Endgame', def: 'lEndgame' },
-  { term: 'Clear', aka: 'Content clear', def: 'lClear' },
   { term: 'PvE / PvP', def: 'lPve' },
   { term: 'SSS++', def: 'lSss' },
+];
+
+/** Les mots des autres gachas (anglais partout) et ce qu'ils deviennent ici. */
+const ELSEWHERE: { term: string; def: LabelKey }[] = [
+  { term: 'Pity, hard pity', def: 'ewPity' },
+  { term: 'Soft pity', def: 'ewSoftPity' },
+  { term: '50/50, lost 50/50', def: 'ewFifty' },
+  { term: 'Spark', def: 'ewSpark' },
+  { term: 'Summon, pull', def: 'ewSummon' },
+  { term: 'Gems, premium currency', def: 'ewCurrency' },
+  { term: 'Shards, fragments', def: 'ewShards' },
+  { term: 'Ascension, awakening', def: 'ewAscension' },
+  { term: 'Energy', def: 'ewEnergy' },
+  { term: 'Skip', def: 'ewSkip' },
 ];
 
 /** Un mode du jeu : abréviation du chat, nom anglais, noms officiels, guides. */
@@ -216,37 +229,30 @@ function official(dict: LangDict | undefined, what: string): LangDict {
 }
 
 /**
- * Recrutement, monnaies et progression. Les noms du jeu (Recruit, Sweep, Auto
- * Battle) sont ceux de l'écran de déblocage, dans la langue de la page.
+ * Recrutement et ressources. Les noms du jeu (Recruit, Sweep) sont ceux de
+ * l'écran de déblocage, dans la langue de la page.
  */
-function economy(): Term[] {
+function recruitment(): Term[] {
   const unlock = (type: string): LangDict => {
     const entry = getUnlockEntry(type);
     return official(entry?.officialName ?? entry?.lockScreenName, `unlock-content ${type}`);
   };
   return [
-    { term: 'Gacha', def: 'eGacha', official: unlock('MAIN_MENU_RECRUIT') },
+    {
+      term: 'Recruit',
+      aka: 'Gacha, summon, pull',
+      def: 'eRecruit',
+      official: unlock('MAIN_MENU_RECRUIT'),
+    },
     { term: 'Banner', def: 'eBanner' },
     { term: 'Starter banner', aka: 'Start Dash', def: 'eStarter' },
-    { term: 'Pull / dupe', def: 'ePull' },
     { term: 'Rate', def: 'eRate' },
-    { term: 'Pity', def: 'ePity' },
-    { term: 'Hard pity', def: 'eHardPity' },
-    { term: 'Soft pity', def: 'eSoftPity' },
-    { term: '50/50', def: 'eFifty' },
-    { term: 'Guarantee', def: 'eGuarantee' },
-    { term: 'Summon ticket', aka: 'Recruitment ticket', def: 'eTicket' },
-    { term: 'Premium currency', def: 'ePremiumCurrency' },
-    { term: 'Free currency', def: 'eFreeCurrency' },
-    { term: 'Hoarding', def: 'eHoarding' },
-    { term: 'Stamina / Energy', def: 'eStamina' },
-    { term: 'Sweep / Skip', def: 'eSweep', official: unlock('BATTLE_SWEEP') },
-    { term: 'Auto-battle', def: 'eAuto', official: unlock('BATTLE_AUTO') },
-    { term: 'Farming', def: 'eFarming' },
-    { term: 'Daily / weekly quests', aka: 'Missions', def: 'eQuests' },
-    { term: 'Battle pass', def: 'eBattlePass' },
-    { term: 'Value pack', def: 'ePack' },
-    { term: 'Progression wall', def: 'eWall' },
+    { term: 'Guarantee', aka: 'Pity, hard pity', def: 'eGuarantee' },
+    { term: 'Mileage', aka: 'Spark', def: 'hMileage' },
+    { term: 'Recruitment ticket', aka: 'Summon ticket', def: 'eTicket' },
+    { term: 'Ether', aka: 'Premium currency, free currency', def: 'eEther' },
+    { term: 'Stamina', aka: 'Energy', def: 'eStamina' },
+    { term: 'Sweep', aka: 'Skip', def: 'eSweep', official: unlock('BATTLE_SWEEP') },
   ];
 }
 
@@ -325,16 +331,16 @@ function modes(): Mode[] {
       category: 'dimensional-singularity',
       def: 'mDs',
     },
-    {
-      term: 'Monad Gate',
-      official: [mode('monad_battle_1')],
-      category: 'monad-gate',
-      def: 'mMonad',
-    },
+    // Monad Gate n'existe plus (29/11) : pas d'entrée, Dimensional Singularity
+    // se présente seule. Le PvP a deux formes, Arena et Real Time Arena.
     {
       term: 'PvP',
       name: 'Arena',
-      official: [official(getUnlockEntry('PVP')?.officialName, 'unlock-content PVP')],
+      official: [
+        official(getUnlockEntry('PVP')?.officialName, 'unlock-content PVP'),
+        // La Real Time Arena n'a qu'un nom d'écran de déblocage dans la donnée.
+        official(getUnlockEntry('PVP_REAL_TIME')?.lockScreenName, 'unlock-content PVP_REAL_TIME'),
+      ],
       def: 'mArena',
     },
   ];
@@ -390,15 +396,28 @@ function TermRow({
   );
 }
 
-export default async function TerminologyGuide({ lang }: { lang: Lang }) {
+/**
+ * Les deux panneaux du guide, rendus séparément : SegmentedTabs n'affiche que
+ * l'onglet actif, le test de rendu a besoin des deux.
+ */
+export async function buildGuide(lang: Lang): Promise<{
+  intro: string;
+  tabs: TabItem[];
+  tldr: ReactNode;
+  glossary: ReactNode;
+}> {
   const t = await getT(lang);
   const ctx: ParseCtx = { lang, t, strict: true };
   const L = (key: LabelKey): string => lRec(LABELS[key], lang);
-  // Jetons `{…}` des définitions : le filtre de la liste des héros est nommé
-  // par les locales, les chiffres du recrutement viennent de `recruit.json`.
+  // Jetons `{…}` des définitions : le filtre de la liste des héros et ses rôles
+  // sont nommés par les locales, les chiffres du recrutement viennent de
+  // `recruit.json`.
   const tokens: Record<string, string> = {
     filter: t('filters.scaling'),
     advanced: t('characters.filters.advanced'),
+    roleDps: t('filters.roles.dps'),
+    roleSupport: t('filters.roles.support'),
+    roleSustain: t('filters.roles.sustain'),
     ...recruitFacts(lang),
   };
   const fill = (text: string): string =>
@@ -430,24 +449,32 @@ export default async function TerminologyGuide({ lang }: { lang: Lang }) {
     </TermList>
   );
 
-  return (
-    <>
-      <Prose>{L('intro')}</Prose>
+  /* ═══ Onglet TL;DR ═══ */
+  const tldr = (
+    <section className="flex flex-col gap-4">
+      <SectionHeading accent="sky" title={L('tldrTitle')} />
+      <Callout accent="sky">
+        <NumberedList
+          accent="sky"
+          items={TLDR.map(([lead, text]) => (
+            <span key={text}>
+              <strong className="text-content-strong font-semibold">{L(lead)}.</strong> {P(text)}
+            </span>
+          ))}
+        />
+      </Callout>
+    </section>
+  );
 
+  /* ═══ Onglet Glossary ═══ */
+  const glossary = (
+    <>
       <TocBar
         ariaLabel={t('page.character.toc.on_this_page')}
         sections={SECTIONS.map((s) => ({ id: s.id, accent: s.accent, label: L(s.label) }))}
       />
 
-      <div className="flex flex-col gap-12">
-        {/* ═══ TL;DR ═══ */}
-        <section id="tldr" className="scroll-mt-28">
-          <SectionHeading accent="sky" title={L('tldrTitle')} />
-          <Callout accent="sky">
-            <DotList accent="sky" items={TLDR.map((key) => P(key))} />
-          </Callout>
-        </section>
-
+      <div className="mt-6 flex flex-col gap-12">
         {/* ═══ Combat ═══ */}
         <section id="combat" className="scroll-mt-28">
           <SectionHeading accent="rose" title={L('sectionCombat')} />
@@ -491,16 +518,48 @@ export default async function TerminologyGuide({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* ═══ Heroes & pulls ═══ */}
-        <section id="heroes-pulls" className="scroll-mt-28">
+        {/* ═══ Heroes ═══ */}
+        <section id="heroes" className="scroll-mt-28">
           <SectionHeading accent="emerald" title={L('sectionHeroes')} />
           {terms('emerald', HEROES)}
         </section>
 
-        {/* ═══ Gacha & economy ═══ */}
-        <section id="gacha-economy" className="scroll-mt-28">
-          <SectionHeading accent="rose" title={L('sectionEconomy')} />
-          {terms('rose', economy())}
+        {/* ═══ Recruitment & resources, puis les mots des autres gachas ═══ */}
+        <section id="recruitment" className="scroll-mt-28">
+          <SectionHeading accent="rose" title={L('sectionRecruitment')} />
+          <div className="flex flex-col gap-6">
+            {terms('rose', recruitment())}
+            <div className="flex flex-col gap-3">
+              <h3 className="text-content-strong m-0 text-sm font-semibold">
+                {L('elsewhereTitle')}
+              </h3>
+              <Prose>{L('elsewhereIntro')}</Prose>
+              <TableShell
+                head={
+                  <tr>
+                    <th className="px-4 py-2.5 text-left font-semibold">{L('ewHeadElsewhere')}</th>
+                    <th className="px-4 py-2.5 text-left font-semibold">{L('ewHeadHere')}</th>
+                  </tr>
+                }
+              >
+                {ELSEWHERE.map((row) => (
+                  <tr key={row.def} className="border-line-subtle border-t">
+                    <td
+                      className={cn(
+                        'px-4 py-2.5 align-top font-semibold whitespace-nowrap',
+                        EDITORIAL_ACCENT.rose.text,
+                      )}
+                    >
+                      {row.term}
+                    </td>
+                    <td className="text-content-muted px-4 py-2.5 align-top leading-relaxed">
+                      {P(row.def)}
+                    </td>
+                  </tr>
+                ))}
+              </TableShell>
+            </div>
+          </div>
         </section>
 
         {/* ═══ Roles ═══ */}
@@ -552,8 +611,25 @@ export default async function TerminologyGuide({ lang }: { lang: Lang }) {
           <SectionHeading accent="violet" title={L('sectionSlang')} />
           {terms('violet', SLANG)}
         </section>
+      </div>
+    </>
+  );
 
-        {/* ═══ Related Guides ═══ */}
+  const tabs: TabItem[] = [
+    { key: 'tldr', label: L('tabTldr'), content: tldr },
+    { key: 'glossary', label: L('tabGlossary'), content: glossary },
+  ];
+  return { intro: L('intro'), tabs, tldr, glossary };
+}
+
+export default async function TerminologyGuide({ lang }: { lang: Lang }) {
+  const { intro, tabs } = await buildGuide(lang);
+  const L = (key: LabelKey): string => lRec(LABELS[key], lang);
+  return (
+    <>
+      <Prose>{intro}</Prose>
+      <SegmentedTabs tabs={tabs} ariaLabel={L('tldrTitle')} urlKey="tab" variant="game" />
+      <div className="mt-12">
         <RelatedGuides
           lang={lang}
           title={L('sectionRelatedGuides')}

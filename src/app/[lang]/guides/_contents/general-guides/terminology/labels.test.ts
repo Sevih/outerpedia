@@ -17,10 +17,13 @@ import { LABELS } from './labels';
 
 const entries = Object.entries(LABELS) as [string, Record<string, string>][];
 
-/** Jetons `{…}` qu'`index.tsx` remplace (filtre des héros, chiffres du recrutement). */
+/** Jetons `{…}` qu'`index.tsx` remplace (filtre des héros et ses rôles, chiffres du recrutement). */
 const TOKENS = [
   'filter',
   'advanced',
+  'roleDps',
+  'roleSupport',
+  'roleSustain',
   'pity',
   'rate3',
   'rateFeatured',

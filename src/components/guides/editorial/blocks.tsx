@@ -108,7 +108,9 @@ export function Callout({
   return (
     <div
       className={cn(
-        'rounded-lg border border-l-2 px-3.5 py-3',
+        // Teinte à 15 % + flou d'arrière-plan : le fond du site (dégradés,
+        // artworks) ne doit pas traverser sous le texte clair (lisibilité, 29/11).
+        'rounded-lg border border-l-2 px-3.5 py-3 backdrop-blur-md',
         a.calloutBorder,
         a.borderL,
         a.calloutBg,
