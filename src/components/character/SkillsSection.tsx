@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { img } from '@/lib/images';
 import { SkillCard, type CardSkill, type SkillCardLabels } from './SkillCard';
 import type { ChipSourceView, StatusMap } from './EffectChips';
+import { SourceLegend, type SourceLegendLabels } from './SourceLegend';
 
 /** Étape de la priorité de montée (pré-localisée). */
 export interface PriorityStep {
@@ -29,17 +30,21 @@ export function SkillsSection({
   labels,
   priority,
   sources,
+  legend,
 }: {
   skills: CardSkill[];
   statuses: StatusMap;
   labels: SkillCardLabels;
   priority?: SkillPriority | null;
   sources?: ChipSourceView;
+  /** Légende des badges de source (listée seulement pour les sortes présentes). */
+  legend?: SourceLegendLabels;
 }) {
   if (!skills.length) return null;
 
   return (
     <div className="flex flex-col gap-6">
+      <SourceLegend effects={skills.flatMap((s) => s.effects ?? [])} labels={legend} />
       {priority && priority.steps.length > 0 && (
         <div className="mx-auto max-w-2xl text-center">
           <div className="font-game text-lg font-bold">{priority.title}</div>

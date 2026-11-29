@@ -10,6 +10,7 @@ import {
   type ClientEffect,
   type StatusMap,
 } from './EffectChips';
+import { SourceLegend, type SourceLegendLabels } from './SourceLegend';
 import { useSelectedGate } from './detail/TranscendTierContext';
 import { LevelSelector, EnhancementList, type CardLevel } from './SkillCard';
 
@@ -39,6 +40,7 @@ export function ChainDualSection({
   statuses,
   labels,
   sources,
+  legend,
 }: {
   name: string;
   iconSrc: string;
@@ -52,6 +54,8 @@ export function ChainDualSection({
   labels: { wgr: string; dualWgr: string; level: string; enhancement: string };
   /** Badges de source des chips (palier de transcendance d'un passif rattaché). */
   sources?: ChipSourceView;
+  /** Légende des badges de source (listée seulement pour les sortes présentes). */
+  legend?: SourceLegendLabels;
 }) {
   const gate = useSelectedGate(sources?.gates);
   // Même défaut que les cartes de compétence : le niveau max de la compétence.
@@ -85,6 +89,8 @@ export function ChainDualSection({
           </div>
         </div>
       </div>
+
+      <SourceLegend effects={[...chainEffects, ...dualEffects]} labels={legend} />
 
       <LevelSelector maxLevel={maxLevel} level={level} onChange={setLevel} label={labels.level} />
 

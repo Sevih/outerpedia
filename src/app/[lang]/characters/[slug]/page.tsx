@@ -14,6 +14,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { SkillsSection, type SkillPriority } from '@/components/character/SkillsSection';
 import { BurstSection, type BurstCard } from '@/components/character/BurstSection';
 import { ChainDualSection } from '@/components/character/ChainDualSection';
+import type { SourceLegendLabels } from '@/components/character/SourceLegend';
 import { SkillDescription } from '@/components/character/SkillDescription';
 import type { CardSkill } from '@/components/character/SkillCard';
 import { RANGE_TO_TARGET } from '@/lib/skills';
@@ -255,6 +256,21 @@ export default async function CharacterDetail({
       ],
     ]),
     gates: sourceTiers.gates,
+  };
+  const legendLabels: SourceLegendLabels = {
+    burst: {
+      badge: t('page.character.skill.source_burst', { n: 'N' }),
+      text: t('page.character.skill.legend_burst'),
+    },
+    transcend: { badge: 'N★', text: t('page.character.skill.legend_transcend') },
+    ee: {
+      badge: t('page.character.skill.source_ee'),
+      text: t('page.character.skill.legend_ee'),
+    },
+    ee10: {
+      badge: t('page.character.skill.source_ee10'),
+      text: t('page.character.skill.legend_ee10'),
+    },
   };
   const toCardSkill = (s: Skill): CardSkill => ({
     id: s.id,
@@ -512,6 +528,7 @@ export default async function CharacterDetail({
         labels={skillLabels}
         priority={priority}
         sources={chipSources}
+        legend={legendLabels}
       />
     ),
   });
@@ -534,6 +551,7 @@ export default async function CharacterDetail({
           iconSrc={img.chain(char.element, char.chainType ?? 'start')}
           statuses={statuses}
           sources={chipSources}
+          legend={legendLabels}
           labels={{ ...skillLabels, dualWgr: t('page.character.skill.dual_wgr') }}
         />
       ),
