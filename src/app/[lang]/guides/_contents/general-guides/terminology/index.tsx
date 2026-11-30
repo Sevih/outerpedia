@@ -112,7 +112,7 @@ const COMBAT: Term[] = [
   { term: 'Counter', aka: 'Counterattack, counter-pick', def: 'cCounter' },
   { term: 'Extra turn', def: 'cExtraTurn' },
   { term: 'Cooldown', aka: 'CD', def: 'cCooldown' },
-  { term: 'Rotation', aka: 'Skill order, opener', def: 'cRotation' },
+  { term: 'Skill rotation', aka: 'Rotation, skill order, opener', def: 'cRotation' },
   { term: 'Speed tuning', def: 'cSpeedTuning' },
   { term: 'Uptime', def: 'cUptime' },
   { term: 'AoE / single target', aka: 'Area of effect', def: 'cAoe' },
