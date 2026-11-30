@@ -13,27 +13,27 @@
     },
     "content": {
       "en": [
-        "New **Terminology & TL;DR** guide, written with Zeroceles: Outerplane in ten points (turn order, scaling stat, caps, debuffs, Weakness Gauge, gear, skill rotation, growth, pulls), then a glossary of the chat jargon, each term in one short definition with links to the guides and tools.",
+        "New **Terminology & TL;DR** guide: Outerplane in ten points (turn order, scaling stat, caps, debuffs, Weakness Gauge, gear, skill rotation, growth, pulls), then a glossary of the chat jargon, each term in one short definition with links to the guides and tools.",
         "The Stats guide now shows the Speed thresholds: from a given Speed, a unit acts every so many ticks."
       ],
       "jp": [
-        "Zerocelesと共同で**用語集＆TL;DR**ガイドを追加しました。Outerplaneを10項目で（行動順、ダメージ基準ステータス、上限、デバフ、弱点ゲージ、装備、スキルローテーション、育成、ガチャ）、続けてチャット用語の一覧。各用語に短い説明と、ガイドやツールへのリンクを付けています。",
+        "**用語集＆TL;DR**ガイドを追加しました。Outerplaneを10項目で（行動順、ダメージ基準ステータス、上限、デバフ、弱点ゲージ、装備、スキルローテーション、育成、ガチャ）、続けてチャット用語の一覧。各用語に短い説明と、ガイドやツールへのリンクを付けています。",
         "ステータスガイドにスピードのしきい値を追加しました。一定のスピードから、何ティックごとに行動するかが分かります。"
       ],
       "kr": [
-        "Zeroceles와 함께 쓴 **용어집 & TL;DR** 가이드를 추가했습니다. 열 가지로 보는 Outerplane(행동 순서, 피해 기준 스탯, 상한, 디버프, 약점 게이지, 장비, 스킬 로테이션, 성장, 뽑기), 그리고 채팅 용어집. 용어마다 짧은 설명과 가이드·도구 링크를 달았습니다.",
+        "**용어집 & TL;DR** 가이드를 추가했습니다. 열 가지로 보는 Outerplane(행동 순서, 피해 기준 스탯, 상한, 디버프, 약점 게이지, 장비, 스킬 로테이션, 성장, 뽑기), 그리고 채팅 용어집. 용어마다 짧은 설명과 가이드·도구 링크를 달았습니다.",
         "스탯 가이드에 속도 기준점을 추가했습니다. 특정 속도부터 몇 틱마다 행동하는지 볼 수 있습니다."
       ],
       "zh": [
-        "新增与Zeroceles合写的**术语表与TL;DR**指南：十点看懂Outerplane（行动顺序、伤害基准属性、上限、减益、弱点槽、装备、技能循环、养成、抽卡），再加聊天术语表，每个词一句解释并附指南和工具链接。",
+        "新增**术语表与TL;DR**指南：十点看懂Outerplane（行动顺序、伤害基准属性、上限、减益、弱点槽、装备、技能循环、养成、抽卡），再加聊天术语表，每个词一句解释并附指南和工具链接。",
         "属性指南新增速度阈值：从某个速度起，单位每隔几个tick行动一次。"
       ],
       "fr": [
-        "Nouveau guide **Terminologie & TL;DR**, écrit avec Zeroceles : Outerplane en dix points (ordre des tours, stat de scaling, caps, debuffs, Weakness Gauge, gear, skill rotation, progression, pulls), puis un glossaire du jargon du chat, une définition courte par terme avec les liens vers les guides et les outils.",
+        "Nouveau guide **Terminologie & TL;DR** : Outerplane en dix points (ordre des tours, stat de scaling, caps, debuffs, Weakness Gauge, gear, skill rotation, progression, pulls), puis un glossaire du jargon du chat, une définition courte par terme avec les liens vers les guides et les outils.",
         "Le guide Stats montre maintenant les paliers de vitesse : à partir d'une vitesse donnée, une unité joue tous les tant de ticks."
       ],
       "es": [
-        "Nueva guía **Terminología y TL;DR**, escrita con Zeroceles: Outerplane en diez puntos (orden de turnos, estadística de escalado, límites, debuffs, Weakness Gauge, equipo, rotación de habilidades, progresión, invocaciones) y un glosario de la jerga del chat, una definición corta por término con enlaces a las guías y herramientas.",
+        "Nueva guía **Terminología y TL;DR**: Outerplane en diez puntos (orden de turnos, estadística de escalado, límites, debuffs, Weakness Gauge, equipo, rotación de habilidades, progresión, invocaciones) y un glosario de la jerga del chat, una definición corta por término con enlaces a las guías y herramientas.",
         "La guía de Estadísticas muestra ahora los umbrales de velocidad: a partir de una velocidad dada, una unidad actúa cada tantos ticks."
       ]
     },
