@@ -20,7 +20,7 @@ import {
  * La rotation est un calcul silencieux : une erreur d'un jour ou d'un groupe
  * n'a AUCUN symptôme visible — la page affiche simplement le mauvais boss, tous
  * les jours, et personne ne s'en aperçoit. D'où ces tests, ancrés sur la donnée
- * curée (le groupe 3 a ouvert sa semaine le mercredi 2026-05-20, constaté en jeu).
+ * curée (le groupe 1 a ouvert sa semaine le mercredi 2026-12-02, constaté en jeu : Chimera, EX Buff Mage).
  */
 const at = (iso: string) => singularityStateAt(new Date(`${iso}T12:00:00Z`));
 
@@ -29,7 +29,7 @@ const at = (iso: string) => singularityStateAt(new Date(`${iso}T12:00:00Z`));
  * jusqu'au patch du 06/10/2026, 5 ensuite. Aucune attente ci-dessous ne l'écrit
  * en dur — un test qui disait « 4 » aurait bloqué le patch qui livre « 5 ».
  */
-const ANCHOR = '2026-05-20';
+const ANCHOR = '2026-12-02';
 const BATTLE = singularityBattleDays();
 /** Le `i`-ème jour de la semaine de l'ancre (0 = le mercredi d'ouverture). */
 const day = (i: number) =>
@@ -42,18 +42,18 @@ const REWARD = Array.from({ length: 7 - BATTLE }, (_, i) => day(BATTLE + i));
  * attendu `k` semaines après l'ancre se lit dans le cycle, jamais en dur.
  */
 const GROUP_IDS = singularityGroups().map((g) => g.id);
-const ANCHOR_GROUP = 3;
+const ANCHOR_GROUP = 1;
 const groupAfter = (k: number) => {
   const n = GROUP_IDS.length;
   return GROUP_IDS[(((GROUP_IDS.indexOf(ANCHOR_GROUP) + k) % n) + n) % n];
 };
 
 describe('singularityStateAt — semaine et boss du jour', () => {
-  it('l’ancre est un mercredi et ouvre le groupe 3 sur son premier boss', () => {
-    const s = at('2026-05-20');
-    expect(new Date('2026-05-20T00:00:00Z').getUTCDay()).toBe(3); // 3 = mercredi
+  it('l’ancre est un mercredi et ouvre le groupe 1 sur son premier boss', () => {
+    const s = at('2026-12-02');
+    expect(new Date('2026-12-02T00:00:00Z').getUTCDay()).toBe(3); // 3 = mercredi
     expect(s.week.group.id).toBe(ANCHOR_GROUP);
-    expect(s.week.start).toBe('2026-05-20');
+    expect(s.week.start).toBe('2026-12-02');
     expect(s.today?.order).toBe(0);
     expect(s.betweenWeeks).toBe(false);
   });
@@ -83,15 +83,15 @@ describe('singularityStateAt — semaine et boss du jour', () => {
       const s = at(iso);
       expect(s.betweenWeeks, iso).toBe(true);
       expect(s.today, iso).toBeUndefined();
-      expect(s.week.start, iso).toBe('2026-05-27'); // le mercredi suivant
+      expect(s.week.start, iso).toBe('2026-12-09'); // le mercredi suivant
       expect(s.week.group.id, iso).toBe(groupAfter(1)); // le groupe d'après
     }
   });
 
   it('la semaine suivante fait tourner le groupe', () => {
-    expect(at('2026-05-27').week.group.id).toBe(groupAfter(1));
-    expect(at('2026-06-03').week.group.id).toBe(groupAfter(2));
-    expect(at('2026-06-10').week.group.id).toBe(groupAfter(3));
+    expect(at('2026-12-09').week.group.id).toBe(groupAfter(1));
+    expect(at('2026-12-16').week.group.id).toBe(groupAfter(2));
+    expect(at('2026-12-23').week.group.id).toBe(groupAfter(3));
     expect(groupAfter(1)).not.toBe(ANCHOR_GROUP);
   });
 
@@ -109,21 +109,21 @@ describe('singularityStateAt — semaine et boss du jour', () => {
    * sortirait du tableau et la page planterait — ou pire, choisirait au hasard.
    */
   it('reste correct AVANT l’ancre (index de semaine négatif)', () => {
-    expect(at('2026-05-13').week.group.id).toBe(groupAfter(-1)); // la semaine d'avant
-    expect(at('2026-05-06').week.group.id).toBe(groupAfter(-2));
-    expect(at('2026-04-29').week.group.id).toBe(groupAfter(-3)); // on reboucle par le bas
-    expect(at('2026-04-01').week.group).toBeDefined(); // 7 semaines avant : pas de crash
+    expect(at('2026-11-25').week.group.id).toBe(groupAfter(-1)); // la semaine d'avant
+    expect(at('2026-11-18').week.group.id).toBe(groupAfter(-2));
+    expect(at('2026-11-11').week.group.id).toBe(groupAfter(-3)); // on reboucle par le bas
+    expect(at('2026-10-14').week.group).toBeDefined(); // 7 semaines avant : pas de crash
   });
 
   it('bascule à 00:00 UTC, pas à une autre heure', () => {
-    const veille = singularityStateAt(new Date('2026-05-20T23:59:59Z'));
-    const lendemain = singularityStateAt(new Date('2026-05-21T00:00:00Z'));
+    const veille = singularityStateAt(new Date('2026-12-02T23:59:59Z'));
+    const lendemain = singularityStateAt(new Date('2026-12-03T00:00:00Z'));
     expect(veille.today?.order).toBe(0);
     expect(lendemain.today?.order).toBe(1);
   });
 
   it('marque le jour courant, et lui seul', () => {
-    const s = at('2026-05-22'); // vendredi = 3e jour
+    const s = at('2026-12-04'); // vendredi = 3e jour
     expect(s.week.days.map((d) => d.state)).toEqual([
       'past',
       'past',
@@ -133,7 +133,7 @@ describe('singularityStateAt — semaine et boss du jour', () => {
   });
 
   it('chaque jour porte un boss réel (donjon + monstre existants)', () => {
-    for (const d of at('2026-05-20').week.days) {
+    for (const d of at('2026-12-02').week.days) {
       expect(d.boss.dungeon).toMatch(/^\d+$/);
       expect(d.boss.monsters.length).toBeGreaterThan(0);
       expect(d.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -153,8 +153,8 @@ describe('singularityStateAt — nextChange, la seule échéance qu’on ait le 
   const ms = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 
   it('en jours de combat : le minuit UTC suivant (le boss du jour change)', () => {
-    expect(at('2026-05-20').nextChange).toBe(ms('2026-05-21'));
-    expect(at('2026-05-22').nextChange).toBe(ms('2026-05-23'));
+    expect(at('2026-12-02').nextChange).toBe(ms('2026-12-03'));
+    expect(at('2026-12-04').nextChange).toBe(ms('2026-12-05'));
   });
 
   it('le DERNIER jour de combat vise minuit aussi — c’est la bascule vers la phase de récompense', () => {
@@ -166,7 +166,7 @@ describe('singularityStateAt — nextChange, la seule échéance qu’on ait le 
       const s = at(iso);
       expect(s.betweenWeeks, iso).toBe(true);
       // Le mercredi d'ouverture — celui-là même que la vue annonce.
-      expect(s.nextChange, iso).toBe(ms('2026-05-27'));
+      expect(s.nextChange, iso).toBe(ms('2026-12-09'));
       expect(s.nextChange, iso).toBe(ms(s.week.start));
     }
   });
@@ -233,8 +233,11 @@ describe('isSingularityBattleDay — la même horloge que la page', () => {
 
 /**
  * EX Buff (patch du 20/11/2026) : il dépend du CRÉNEAU (semaine × jour), pas du
- * boss. Ancré sur un constat en jeu de Sevih : le vendredi 20/11/2026 (groupe 5),
- * Abomination Hunter Belial, EX Buff Water.
+ * boss. Ancré sur deux constats en jeu de Sevih : le vendredi 20/11/2026 (groupe 11),
+ * Abomination Hunter Belial, EX Buff Water ; le mercredi 02/12/2026 (groupe 1),
+ * Chimera, EX Buff Mage. Les groupes N et N+6 portent les mêmes boss et ne
+ * diffèrent que par leurs EX Buff : seul le second constat les départage (l'ancre
+ * d'avant, groupe 3 le 20/05, tombait sur la mauvaise moitié du cycle).
  */
 describe('singularityAppearancesAt — les prochaines apparitions d’un boss, avec leur EX Buff', () => {
   const BELIAL = '60000001';
@@ -254,10 +257,10 @@ describe('singularityAppearancesAt — les prochaines apparitions d’un boss, a
     expect(N).toBe(GROUP_IDS.length);
   });
 
-  it('vendredi 20/11/2026 : Belial aujourd’hui, groupe 5, EX Buff Water (constaté en jeu)', () => {
+  it('vendredi 20/11/2026 : Belial aujourd’hui, groupe 11, EX Buff Water (constaté en jeu)', () => {
     const now = noon('2026-11-20');
     const s = singularityStateAt(now);
-    expect(s.week.group.id).toBe(5);
+    expect(s.week.group.id).toBe(11);
     expect(s.today?.monsters[0]).toBe(BELIAL);
     const buff = singularityExBuffOf(s.today!);
     expect(buff?.desc.en).toBe("All Water allies' Damage +200%");
@@ -266,8 +269,15 @@ describe('singularityAppearancesAt — les prochaines apparitions d’un boss, a
 
     const first = singularityAppearancesAt(BELIAL, now)[0];
     expect(first).toMatchObject({ date: '2026-11-20', state: 'today' });
-    expect(first.group.id).toBe(5);
+    expect(first.group.id).toBe(11);
     expect(first.exBuff).toBe(buff);
+  });
+
+  it('mercredi 02/12/2026 : Chimera aujourd’hui, groupe 1, EX Buff Mage (constaté en jeu)', () => {
+    const s = singularityStateAt(noon('2026-12-02'));
+    expect(s.week.group.id).toBe(1);
+    expect(s.today?.monsters[0]).toBe('60000007');
+    expect(singularityExBuffOf(s.today!)?.desc.en).toBe("All Mage allies' Damage +200%");
   });
 
   it('en phase de récompense : aucune apparition le jour même, toutes à venir et un jour de combat', () => {
