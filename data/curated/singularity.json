@@ -1,7 +1,7 @@
 {
-  "_doc": "Ancre calendaire de la rotation Monad Gate : le groupe 1 a démarré sa fenêtre le mercredi 2026-12-02 (date locale serveur), constaté EN JEU par Sevih (Chimera, EX Buff « All Mage allies' Damage +200% »). L'ancre précédente (groupe 3 le 2026-05-20) datait d'avant le patch du 20/11/2026, quand la rotation n'avait que 6 groupes : passée à 12 groupes (mêmes boss, EX Buff différents entre les groupes N et N+6), elle donnait le bon boss mais l'EX Buff de l'autre moitié du cycle. Non dérivable des tables (SingularityTemplet ne porte que la cadence). À re-vérifier en jeu si la rotation affichée diverge un jour du calcul.",
+  "_doc": "Ancre calendaire de la rotation Monad Gate : le groupe 3 a démarré sa fenêtre le mercredi 2026-05-20 (date locale serveur). Constatée EN JEU — non dérivable des tables (SingularityTemplet ne porte que la cadence : mercredi, 4 j de combat + 3 j de récompense). À re-vérifier en jeu si la rotation affichée diverge un jour du calcul.",
   "anchor": {
-    "date": "2026-12-02",
-    "group": 1
+    "date": "2026-05-20",
+    "group": 3
   }
 }
