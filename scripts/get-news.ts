@@ -27,6 +27,7 @@ import { createHash } from 'node:crypto';
 import * as cheerio from 'cheerio';
 import sharp from 'sharp';
 import { sanitize, sanitizeHtml } from './patch-notes-sanitize';
+import { fetchRetry } from './fetch-retry';
 
 const WP_API = 'https://annoucements.outerplane.major7.kr/wp-json/wp/v2/posts';
 const USER_AGENT = 'Outerpedia/1.0 (https://outerpedia.com; community wiki)';
@@ -162,8 +163,15 @@ function deriveBuffEvents(posts: PatchNotePost[]): BuffScheduleEntry[] {
 
 const FETCH_OPTS: RequestInit = { headers: { 'User-Agent': USER_AGENT } };
 
+/** Le serveur d'annonces est parfois lent à accepter la connexion : 3 essais (cf. `fetch-retry.ts`). */
+const getWithRetry = (url: string) =>
+  fetchRetry(url, FETCH_OPTS, {
+    onRetry: ({ attempt, reason }) =>
+      console.warn(`  ↻ ${reason} sur ${url} — nouvel essai (${attempt + 1}/3)…`),
+  });
+
 async function fetchJSON<T>(url: string): Promise<T> {
-  const res = await fetch(url, FETCH_OPTS);
+  const res = await getWithRetry(url);
   if (!res.ok) {
     // Statut porté par l'erreur : la pagination s'arrête sur le 400 de WP,
     // toute autre erreur doit remonter (cf. boucle de scrape).
@@ -188,7 +196,7 @@ async function resolveImage(url: string): Promise<{ key: string; downloaded: boo
   if (cached) return { key: cached, downloaded: false };
   let webp: Buffer;
   try {
-    const res = await fetch(url, FETCH_OPTS);
+    const res = await getWithRetry(url);
     if (!res.ok) return null;
     const input = Buffer.from(await res.arrayBuffer());
     // `animated` préserve les GIF animés.
