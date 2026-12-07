@@ -23,6 +23,11 @@ recoller à l'agent.
 
 ## Relire un commit
 
+Depuis le 07/12/2026 un lot tourne dans son worktree (`../outerpedia-<lot>`, branche
+`lot/<lot>`, cf. `sevih-tool/CLAUDE.md`, « Lots en worktree ») : la relecture (diff, contrôles,
+rejeu) se fait DANS ce worktree. Un lot plus ancien, commité directement sur `main`, se relit
+comme avant dans le dépôt principal.
+
 1. **Le contrat.** Lire la section du lot : la tâche, le hors périmètre, la
    vérification propre au lot, le message de commit attendu, les lots avec
    lesquels il ne tourne pas.
@@ -54,6 +59,10 @@ recoller à l'agent.
 
 ## Validé
 
+0. Lot en worktree : dans le dépôt principal, sur `main` propre,
+   `git merge --ff-only lot/<lot>` (si `main` a bougé : `git rebase main` dans le worktree, contrôles
+   relancés, puis le merge), puis `git worktree remove ../outerpedia-<lot>` et `git branch -d lot/<lot>`.
+   La suite (entrée DONE, fichier des lots, commit) se fait dans le dépôt principal.
 1. Entrée en tête de la section du jour de `docs/DONE.md` (`## AAAA-MM-JJ`, à
    créer si elle manque), dans le style des relectures voisines :
    `**Relecture <lot> (<modèle qui relit>) — <titre>, validé**`, puis le
