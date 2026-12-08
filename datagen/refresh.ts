@@ -7,7 +7,9 @@
  *   choix de la SOURCE (Android/LDPlayer ou client Steam) et de sa racine gamedata
  *   pré-vol de l'outillage python  ← AVANT le pull : ce qui sera sauté, tout de suite
  *   pull (si la source est là + diff ; Steam : SAUTÉ si le client du poste est
- *     │  plus ancien que `.gamedata`, cf. `pullGuard` — sauf `--allow-older`)
+ *     │  plus ancien que `.gamedata`, cf. `pullGuard` — sauf `--allow-older` ;
+ *     │  ÉCHEC, `.gamedata` intact, si le client n'a pas fini son patch en jeu,
+ *     │  cf. `clientGaps` — sauf `--allow-incomplete`)
  *     ├─ si le CODE du jeu a changé (version installée PLUS RÉCENTE que
  *     │  l'empreinte du dump, ou code différent à version égale) :
  *     │  dump (→ dump.cs)
@@ -71,9 +73,10 @@ type Source = {
   label: string;
   /**
    * Synchronise `files/` ; ne lève pas si la source est absente (cf. PullResult).
-   * `allowOlder` : Steam seul (garde anti-recul de `pull-steam.ts`).
+   * `allowOlder`, `allowIncomplete` : Steam seul (gardes anti-recul et
+   * anti-client-incomplet de `pull-steam.ts`).
    */
-  pull(o: { allowOlder: boolean }): Promise<PullResult>;
+  pull(o: { allowOlder: boolean; allowIncomplete: boolean }): Promise<PullResult>;
   /**
    * Ce que le monde dit du CODE du client : version installée (null si
    * indécidable) et sha256 du fichier de code TIRÉ par le pull (Android :
@@ -643,6 +646,12 @@ export type RefreshOptions = {
    * force la régénération, pas un recul.
    */
   allowOlder?: boolean;
+  /**
+   * Tirer un client Steam dont le patch n'est pas fini (bundles du manifeste
+   * absents : la suite se télécharge en jeu). Sans lui, le pull LÈVE et la
+   * chaîne s'arrête, `.gamedata` intact. Ni `--force` ni `--allow-older` ne le font.
+   */
+  allowIncomplete?: boolean;
 };
 
 /**
@@ -671,6 +680,7 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
     collect = false,
     news = false,
     allowOlder = false,
+    allowIncomplete = false,
   } = opts;
   const source = await loadSource(resolveSource(opts.source));
   console.log(`◆ source : ${source.label} → ${gamedataRoot()}`);
@@ -689,7 +699,7 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
     console.log('⏭  pull sauté (--no-pull).');
   } else {
     console.log(`▶ pull (${source.label} → ${gamedataRoot()})`);
-    changed = (await source.pull({ allowOlder })).changed;
+    changed = (await source.pull({ allowOlder, allowIncomplete })).changed;
   }
 
   // 1bis) Le binaire a-t-il changé ? Si oui, re-dumper AVANT de générer : les
@@ -823,12 +833,13 @@ export function cliOptions(argv: string[]): RefreshOptions {
     news: argv.includes('--news'),
     source: sourceArg(argv) as SourceName | undefined,
     allowOlder: argv.includes('--allow-older'),
+    allowIncomplete: argv.includes('--allow-incomplete'),
   };
 }
 
 // Exécution directe = `pnpm datagen:patch` : refresh headless, promote en DRY
 // (revue du diff) sauf `--apply`. Flags : --force / --no-pull / --apply /
-// --collect / --news / --source steam|android / --allow-older.
+// --collect / --news / --source steam|android / --allow-older / --allow-incomplete.
 if (isMain(import.meta.url)) {
   refresh(cliOptions(process.argv.slice(2)))
     .then(() => console.log('\n✅ refresh terminé.\n'))

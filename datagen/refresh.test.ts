@@ -368,6 +368,7 @@ describe('cliOptions — les flags de `pnpm datagen:patch`', () => {
       news: false,
       source: undefined,
       allowOlder: false,
+      allowIncomplete: false,
     });
   });
 
@@ -381,6 +382,7 @@ describe('cliOptions — les flags de `pnpm datagen:patch`', () => {
       news: true,
       source: 'android',
       allowOlder: false,
+      allowIncomplete: false,
     });
   });
 
@@ -396,5 +398,8 @@ describe('cliOptions — les flags de `pnpm datagen:patch`', () => {
     expect(cliOptions(['--force']).allowOlder).toBe(false);
     expect(cliOptions(['--allow-older']).allowOlder).toBe(true);
     expect(cliOptions(['--allow-older']).force).toBe(false);
+    expect(cliOptions(['--allow-older']).allowIncomplete).toBe(false);
+    expect(cliOptions(['--force']).allowIncomplete).toBe(false);
+    expect(cliOptions(['--allow-incomplete']).allowIncomplete).toBe(true);
   });
 });

@@ -14,7 +14,8 @@
  *
  * Flags : --force (re-génère même si local à jour) / --no-pull (offline) /
  * --source steam|android (défaut : DATAGEN_SOURCE, sinon steam ; android = secours) /
- * --allow-older (accepte un client Steam plus ancien que .gamedata : recul voulu).
+ * --allow-older (accepte un client Steam plus ancien que .gamedata : recul voulu) /
+ * --allow-incomplete (accepte un client Steam dont le patch en jeu n'est pas fini).
  */
 import { refresh, sourceArg, type SourceName } from '../datagen/refresh';
 
@@ -28,6 +29,7 @@ refresh({
   news: true,
   source: sourceArg(argv) as SourceName | undefined,
   allowOlder: argv.includes('--allow-older'),
+  allowIncomplete: argv.includes('--allow-incomplete'),
 })
   .then(() => console.log('\n✅ dev-refresh terminé.\n'))
   .catch((e) => {

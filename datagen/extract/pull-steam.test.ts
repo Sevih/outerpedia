@@ -6,12 +6,18 @@
  * Et la garde anti-recul (B78) : `pullGuard` en pur, puis `pull` de bout en
  * bout sur des dossiers TEMPORAIRES (faux client, faux `.gamedata` pointé par
  * `GAMEDATA_ROOT`) — jamais sur le `.gamedata` du poste.
+ *
+ * Et la garde anti-client-incomplet (08/12) : `clientGaps` et `incompleteMessage`
+ * en pur, puis `pull` qui lève sans toucher au miroir.
  */
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { BundleInfo } from '../lib/bundle-manifest';
 import {
+  clientGaps,
+  incompleteMessage,
   isContentAddressed,
   pull,
   pullGuard,
@@ -151,6 +157,60 @@ describe('pullGuard — jamais de recul de .gamedata', () => {
   });
 });
 
+const info = (name: string, filename: string, fileSize: number): BundleInfo => ({
+  name,
+  folder: name.split('/')[0],
+  filename,
+  fileSize,
+  assets: [],
+  dependencies: [],
+});
+
+describe('clientGaps — le client a-t-il fini de se patcher ?', () => {
+  const table = info('templetbinary/charactertemplet', 'a'.repeat(32), 100);
+  const ui = info('prefabs/ui/lobby', 'b'.repeat(32), 2_000_000);
+  const fontKR = info('tmpfont', 'c'.repeat(32), 50);
+  const fontJP = info('tmpfont', 'd'.repeat(32), 60);
+  const manifest = { bundleInfos: [table, ui, fontKR, fontJP], version: '1.11.703' };
+  const onDisk =
+    (sizes: Record<string, number>) =>
+    (f: string): number | null =>
+      sizes[f] ?? null;
+
+  it('tout là, à la bonne taille → aucun manque', () => {
+    const all = { [table.filename]: 100, [ui.filename]: 2_000_000, [fontKR.filename]: 50 };
+    expect(clientGaps(manifest, onDisk({ ...all, [fontJP.filename]: 60 }))).toEqual({
+      missing: [],
+      truncated: [],
+    });
+  });
+
+  it('les polices tmpfont absentes sont admises (jamais livrées sur Steam)', () => {
+    const g = clientGaps(manifest, onDisk({ [table.filename]: 100, [ui.filename]: 2_000_000 }));
+    expect(g).toEqual({ missing: [], truncated: [] });
+  });
+
+  it('une table ou un prefab absent → manque ; une taille ≠ → tronqué', () => {
+    const g = clientGaps(manifest, onDisk({ [ui.filename]: 1_000 }));
+    expect(g?.missing.map((b) => b.name)).toEqual([table.name]);
+    expect(g?.truncated.map((b) => b.name)).toEqual([ui.name]);
+  });
+
+  it('manifeste sans bundleInfos → null (on ne juge pas)', () => {
+    expect(clientGaps({ bundles: [], version: 'x' }, () => null)).toBeNull();
+    expect(clientGaps(null, () => null)).toBeNull();
+  });
+
+  it('le message compte les tables, nomme les tables d’abord et dit quoi faire', () => {
+    const m = incompleteMessage({ missing: [ui, table], truncated: [] });
+    expect(m).toContain('2 bundle(s) du manifeste absent(s) (2 Mo, dont 1 table(s) templetbinary)');
+    expect(m).toContain(`(${table.name}, ${ui.name}).`);
+    expect(m).toContain('lance-le');
+    expect(m).toContain('--allow-incomplete');
+    expect(m).toContain('--no-pull');
+  });
+});
+
 describe('pull — garde de bout en bout sur des dossiers temporaires', () => {
   let tmp: string;
   let prevRoot: string | undefined;
@@ -257,5 +317,49 @@ describe('pull — garde de bout en bout sur des dossiers temporaires', () => {
       buildId: '100',
       resVersion: '1.11.702',
     });
+  });
+
+  /** Client plus récent dont le manifeste déclare une table que le jeu n'a pas encore téléchargée. */
+  const incomplete = (): SteamInstall => {
+    const c = client('200', '1.11.703', 'c'.repeat(32));
+    const declared = {
+      bundleInfos: [
+        info('prefabs/ui/lobby', 'c'.repeat(32), `contenu ${'c'.repeat(32)}`.length),
+        info('templetbinary/charactertemplet', 'e'.repeat(32), 1234),
+        info('tmpfont', 'f'.repeat(32), 10),
+      ],
+      version: '1.11.703',
+    };
+    writeFileSync(join(c.bundlesDir, 'manifest.dat'), JSON.stringify(declared));
+    return c;
+  };
+
+  it('client incomplet : lève, rien copié ni supprimé, empreinte inchangée', async () => {
+    const stampBefore = readFileSync(pullSourcePath(), 'utf-8');
+    await expect(pull(incomplete(), { readAppVersion })).rejects.toThrow(
+      /client Steam INCOMPLET : 1 bundle\(s\).*templetbinary\/charactertemplet/,
+    );
+    expect(existsSync(mirror(`bundles/${'a'.repeat(32)}`))).toBe(true);
+    expect(existsSync(mirror(`bundles/${'c'.repeat(32)}`))).toBe(false);
+    expect(readFileSync(mirror('bundles/manifest.dat'), 'utf-8')).toBe(manifest('1.11.702'));
+    expect(readFileSync(mirror('managed/Assembly-CSharp.dll'), 'utf-8')).toBe('dll 100');
+    expect(readFileSync(pullSourcePath(), 'utf-8')).toBe(stampBefore);
+  });
+
+  it('--allow-older ne passe pas un client incomplet ; --allow-incomplete, si', async () => {
+    await expect(pull(incomplete(), { allowOlder: true, readAppVersion })).rejects.toThrow(
+      /INCOMPLET/,
+    );
+    const r = await pull(incomplete(), { allowIncomplete: true, readAppVersion });
+    expect(r.changed).toBe(true);
+    expect(existsSync(mirror(`bundles/${'c'.repeat(32)}`))).toBe(true);
+  });
+
+  it('client complet (seules les polices tmpfont manquent) : pull normal', async () => {
+    const c = incomplete();
+    writeFileSync(join(c.bundlesDir, 'e'.repeat(32)), 'x'.repeat(1234));
+    const r = await pull(c, { readAppVersion });
+    expect(r.changed).toBe(true);
+    expect(existsSync(mirror(`bundles/${'e'.repeat(32)}`))).toBe(true);
   });
 });

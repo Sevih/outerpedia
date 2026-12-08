@@ -355,6 +355,7 @@ pnpm datagen:pull            # seul : miroir bundles + Managed/Assembly-CSharp.d
 pnpm datagen:dump            # seul : DLL + globalgamemanagers → dump.cs, src/ décompilé,
                              #        puis listings C# (= pnpm datagen:extract-cs)
 pnpm datagen:pull --allow-older   # recul VOULU : tire un client plus ancien que .gamedata
+pnpm datagen:pull --allow-incomplete   # tire un client dont le patch en jeu n'est pas fini
 ```
 
 **Jamais de recul.** `.gamedata` voyage entre les deux PC par Syncthing : un
@@ -367,6 +368,18 @@ que `.gamedata` contient. De même, `dumpDecision` ne re-dumpe pas une version
 installée plus ancienne que `.dump-stamp.json`. `--force` ne contourne ni l'un ni
 l'autre ; `--allow-older` (sur `datagen:pull`, `datagen:patch` et `pnpm dev`) les
 deux.
+
+**Jamais un client incomplet** (08/12/2026). Steam ne livre qu'une partie d'un
+patch : le reste se télécharge EN JEU, au premier lancement après l'ouverture des
+serveurs. Entre les deux, le `manifest.dat` du client est déjà le nouveau mais des
+centaines de bundles qu'il déclare manquent (397 le 08/12, dont 80 tables
+`templetbinary/*`) ; le tirer vidait le miroir de ces bundles et le convert
+purgeait les tables de `parsed/`. Avant toute copie ou suppression, le pull
+compare donc le manifeste du client à ses fichiers (`clientGaps`) et S'ARRÊTE
+(`datagen:pull`, `datagen:patch` et `pnpm dev` échouent) en le disant,
+`.gamedata` intact. Seules absences admises : les polices `tmpfont` JP/CNSC/CNTC,
+jamais livrées sur Steam (`ABSENT_BY_DESIGN`). `--allow-incomplete` passe outre ;
+`--no-pull` travaille sur le `.gamedata` actuel.
 
 Prérequis : le jeu Steam installé et lancé une fois (localisé via le registre +
 `libraryfolders.vdf`, ou `OUTERPLANE_STEAM_DIR`), le **runtime .NET 10** pour

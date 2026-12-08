@@ -35,9 +35,20 @@
  * ancien. `--allow-older` le force, pour un retour en arrière voulu ; `--force`
  * de `refresh` ne le fait pas (il force la régénération, pas un recul).
  *
+ * JAMAIS UN CLIENT INCOMPLET (08/12/2026). Steam ne livre qu'une partie d'un
+ * patch : le reste, le jeu le télécharge EN JEU, au premier lancement après
+ * l'ouverture des serveurs. Entre les deux, le `manifest.dat` du client est déjà
+ * le nouveau mais des centaines de bundles qu'il déclare manquent (le 08/12 :
+ * 397, dont 80 tables `templetbinary/*`). Le tirer supprimait 406 bundles du
+ * miroir et le convert purgeait ensuite 80 tables de `parsed/`. `clientGaps`
+ * compare donc le manifeste du client à ses fichiers AVANT toute copie ou
+ * suppression, et le pull s'arrête (il lève) en le disant, `.gamedata` intact.
+ * `--allow-incomplete` passe outre ; ni `--force` ni `--allow-older` ne le font.
+ *
  * Usage :
- *   pnpm datagen:pull                  # bundles + managed (racine .gamedata)
- *   pnpm datagen:pull --allow-older    # accepte un client plus ancien que .gamedata
+ *   pnpm datagen:pull                      # bundles + managed (racine .gamedata)
+ *   pnpm datagen:pull --allow-older        # accepte un client plus ancien que .gamedata
+ *   pnpm datagen:pull --allow-incomplete   # accepte un client au patch inachevé
  */
 import { createHash } from 'node:crypto';
 import {
@@ -51,6 +62,7 @@ import {
 } from 'node:fs';
 import { hostname } from 'node:os';
 import { dirname, join } from 'node:path';
+import type { BundleInfo } from '../lib/bundle-manifest';
 import { walkFiles } from '../lib/fs';
 import { isMain } from '../lib/is-main';
 import { gamedata } from '../lib/paths';
@@ -256,6 +268,89 @@ export function pullGuard(i: {
   return { pull: true, warnings };
 }
 
+/**
+ * Bundles que le manifeste déclare et qu'un client Steam COMPLET ne livre pas :
+ * les polices `tmpfont` JP/CNSC/CNTC (constaté le 08/09/2026, jeu 1.4.16 ; le
+ * client n'embarque que la KR, cf. `bundlePaths` de `lib/bundle-manifest`).
+ * Comparé au `name` du bundle. Un autre manque légitime s'ajoute ICI, après
+ * constat sur un client que le jeu a fini de télécharger.
+ */
+export const ABSENT_BY_DESIGN: ReadonlySet<string> = new Set(['tmpfont']);
+
+/** Ce qui manque au client par rapport à son propre manifeste. */
+export type ClientGaps = {
+  /** Bundles déclarés, absents du dossier (hors `ABSENT_BY_DESIGN`). */
+  missing: BundleInfo[];
+  /** Bundles présents dont la taille ≠ manifeste (téléchargement en cours). */
+  truncated: BundleInfo[];
+};
+
+/**
+ * Décision PURE « ce client a-t-il fini de se patcher ? » : chaque bundle du
+ * manifeste doit être là, à sa taille. `sizeOf(filename)` donne la taille sur
+ * disque, `null` si absent. Sans `bundleInfos` lisible → `null` (on ne juge
+ * pas : jamais bloquer un poste sur une donnée absente, comme `pullGuard`).
+ */
+export function clientGaps(
+  manifest: unknown,
+  sizeOf: (filename: string) => number | null,
+): ClientGaps | null {
+  const infos = (manifest as { bundleInfos?: unknown } | null)?.bundleInfos;
+  if (!Array.isArray(infos)) return null;
+  const missing: BundleInfo[] = [];
+  const truncated: BundleInfo[] = [];
+  for (const b of infos as BundleInfo[]) {
+    const size = sizeOf(b.filename);
+    if (size === null) {
+      if (!ABSENT_BY_DESIGN.has(b.name)) missing.push(b);
+    } else if (size !== b.fileSize) truncated.push(b);
+  }
+  return { missing, truncated };
+}
+
+/** Le refus, en clair : combien, quoi (les tables d'abord), et quoi faire. PUR. */
+export function incompleteMessage(g: ClientGaps): string {
+  const tables = g.missing.filter((b) => b.name.startsWith('templetbinary/')).length;
+  const mo = Math.round(g.missing.reduce((n, b) => n + b.fileSize, 0) / 1e6);
+  const names = [...g.missing, ...g.truncated]
+    .map((b) => b.name)
+    .sort(
+      (a, b) => Number(b.startsWith('templetbinary/')) - Number(a.startsWith('templetbinary/')),
+    );
+  const parts: string[] = [];
+  if (g.missing.length) {
+    parts.push(
+      `${g.missing.length} bundle(s) du manifeste absent(s) (${mo} Mo${tables ? `, dont ${tables} table(s) templetbinary` : ''})`,
+    );
+  }
+  if (g.truncated.length) parts.push(`${g.truncated.length} bundle(s) à la mauvaise taille`);
+  return (
+    `client Steam INCOMPLET : ${parts.join(', ')} (${names.slice(0, 3).join(', ')}` +
+    `${names.length > 3 ? ', …' : ''}). Le jeu télécharge la suite du patch EN JEU : ` +
+    'lance-le, laisse-le finir son téléchargement, puis relance. .gamedata n’a pas été touché. ' +
+    '(--allow-incomplete pour tirer quand même ; --no-pull pour travailler sur le .gamedata actuel.)'
+  );
+}
+
+/** `clientGaps` sur le dossier de bundles d'un client ; `null` = pas de manifeste lisible. */
+function readClientGaps(bundlesDir: string): ClientGaps | null {
+  const path = join(bundlesDir, 'manifest.dat');
+  if (!existsSync(path)) return null;
+  let manifest: unknown;
+  try {
+    manifest = JSON.parse(readFileSync(path, 'utf-8'));
+  } catch {
+    console.warn(`  ⚠ ${path} illisible — complétude du client non vérifiée.`);
+    return null;
+  }
+  const g = clientGaps(manifest, (f) => {
+    const p = join(bundlesDir, f);
+    return existsSync(p) ? statSync(p).size : null;
+  });
+  if (!g) console.warn(`  ⚠ ${path} sans \`bundleInfos\` — complétude du client non vérifiée.`);
+  return g;
+}
+
 /** L'empreinte de source du miroir ; `null` si absente ou illisible (→ repli). */
 export function readPullSource(): PullSource | null {
   const path = pullSourcePath();
@@ -279,6 +374,8 @@ export function readPullSource(): PullSource | null {
 export type PullOptions = {
   /** Tirer même un client plus ancien que `.gamedata` (retour en arrière voulu). */
   allowOlder?: boolean;
+  /** Tirer même un client dont le patch n'est pas fini (cf. `clientGaps`). */
+  allowIncomplete?: boolean;
   /** Version applicative du client, pour l'empreinte (défaut : `bundleVersion`, via UnityPy). */
   readAppVersion?: (install: SteamInstall) => string;
 };
@@ -288,6 +385,8 @@ export type PullOptions = {
  * introuvable : `{ changed: false, devicePresent: false }`, pour que `refresh`
  * saute la source comme il saute LDPlayer éteint. Un client plus ancien que
  * `.gamedata` (cf. `pullGuard`) : rien copié ni supprimé, `changed: false`.
+ * Un client INCOMPLET (cf. `clientGaps`) : rien copié ni supprimé, et on LÈVE —
+ * la chaîne s'arrête, au lieu de régénérer sur l'ancien en le taisant.
  */
 export async function pull(
   install: SteamInstall | null = findSteamInstall(),
@@ -321,6 +420,14 @@ export async function pull(
     console.warn(`⚠  --allow-older : ${guard.message} — pull QUAND MÊME (recul voulu).`);
   }
 
+  // Complétude AVANT la moindre copie ou suppression (cf. en-tête).
+  const gaps = readClientGaps(install.bundlesDir);
+  if (gaps && (gaps.missing.length || gaps.truncated.length)) {
+    const message = incompleteMessage(gaps);
+    if (!opts.allowIncomplete) throw new Error(message);
+    console.warn(`⚠  --allow-incomplete : ${message.split('. Le jeu')[0]} — pull QUAND MÊME.`);
+  }
+
   let changed = false;
   changed = syncDir('bundles', install.bundlesDir, 'bundles') || changed;
   changed =
@@ -349,8 +456,11 @@ export async function pull(
 
 // Exécution directe (`pnpm datagen:pull`).
 if (isMain(import.meta.url)) {
-  pull(findSteamInstall(), { allowOlder: process.argv.includes('--allow-older') }).catch((e) => {
-    console.error(e);
+  pull(findSteamInstall(), {
+    allowOlder: process.argv.includes('--allow-older'),
+    allowIncomplete: process.argv.includes('--allow-incomplete'),
+  }).catch((e) => {
+    console.error(e instanceof Error ? `✗ ${e.message}` : e);
     process.exit(1);
   });
 }
