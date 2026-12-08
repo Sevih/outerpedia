@@ -8233,8 +8233,53 @@
         }
       ],
       "talismans": ["10001", "10007", "10004", "10010", "10003"],
-      "sets": [],
-      "substats": "ATK%>ATK>CHC>SPD>CHD>DMG UP%"
+      "sets": [
+        {
+          "pieces": [
+            {
+              "set": "1",
+              "count": 2
+            },
+            {
+              "set": "7",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "pieces": [
+            {
+              "set": "1",
+              "count": 2
+            },
+            {
+              "set": "10",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "preset": "p2a2"
+        },
+        {
+          "preset": "sw2a2"
+        },
+        {
+          "preset": "a2s2"
+        },
+        {
+          "preset": "i2a2"
+        }
+      ],
+      "substats": "ATK%>ATK>CHC>SPD>CHD>DMG UP%",
+      "note": {
+        "en": "You can use any combinaison of the 6 sets used here. ",
+        "fr": "Vous pouvez utiliser n'importe quelle combinaison des 6 ensembles présentés ici.",
+        "es": "Puedes utilizar cualquier combinación de los seis conjuntos que se utilizan aquí.",
+        "jp": "ここで使用している6つのセットは、どのような組み合わせでも使用できます。",
+        "kr": "여기에서 사용된 6가지 세트를 어떤 조합으로든 사용할 수 있습니다.",
+        "zh": "您可以任意组合此处使用的6组内容。"
+      }
     }
   ],
   "2000129": [
