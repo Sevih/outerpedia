@@ -871,7 +871,7 @@
         "en": "Increases the target's Miss rate by 15%. When a Miss occurs, damage is reduced by 50%, and debuffs and critical hits do not occur.",
         "jp": "対象のミスヒット発生率が15%増加します。ミスヒット発生時、ダメージが50%減少し、弱体効果および会心は発生しません。",
         "kr": "대상의 빗나감 확률이 15% 증가합니다. 빗나감 발생 시 피해량이 50% 감소하며, 약화 효과와 치명타가 발생하지 않습니다.",
-        "zh": "目标的未命中率提升15%。发生未命中时，伤害降低50%，且不会触发弱化效果与暴击。",
+        "zh": "目标的未命中率提升15%。\\n发生未命中时，伤害降低50%，\\n且不会触发弱化效果与暴击。",
         "fr": "Hausse le taux d'échec de la cible de 15 %. En cas d'échec, les dégâts sont réduits de 50 %, & les malus & les coups critiques ne sont pas appliqués",
         "es": "Aumenta la probabilidad de Fallo del objetivo en un 15%. Si ocurre, el daño se reduce un 50% y no hay debuffs ni Golpes Críticos."
       },
@@ -1124,7 +1124,7 @@
         "en": "Decreases the target's Miss rate by 15%. When a Miss occurs, damage is reduced by 50%, and debuffs and critical hits do not occur.",
         "jp": "対象のミスヒット発生率が15%減少します。ミスヒット発生時、ダメージが50%減少し、弱体効果および会心は発生しません。",
         "kr": "대상의 빗나감 확률이 15% 감소합니다. 빗나감 발생 시 피해량이 50% 감소하며, 약화 효과와 치명타가 발생하지 않습니다.",
-        "zh": "目标的未命中率降低15%。发生未命中时，伤害降低50%，且不会触发弱化效果与暴击。",
+        "zh": "目标的未命中率降低15%。\\n发生未命中时，伤害降低50%，\\n且不会触发弱化效果与暴击。",
         "fr": "Baisse le taux d'échec de la cible de 15 %. En cas d'échec, les dégâts sont réduits de 50 %, & les malus & les coups critiques ne sont pas appliqués",
         "es": "Reduce el fallo del objetivo un 15%. Si falla, daño -50%, sin debuffs ni críticos."
       },
@@ -3769,7 +3769,7 @@
         "en": "Grants a random increased stat effect for 5 turns:\\nAttack, Defense, Speed, Critical Hit Chance, Critical DMG, Effectiveness, Resilience, Penetration",
         "jp": "いずれかのステータスUP効果を5ターンの間付与する。\\nステータスUP効果：攻撃力、防御力、スピード、会心率、会心ダメージ、効果命中、効果抵抗、貫通力",
         "kr": "5턴 동안 무작위 능력치 증가 효과를 획득합니다.\\n공격력, 방어력, 속도, 치명 확률, 치명 피해, 효과 적중, 효과 저항, 관통력",
-        "zh": "获得随机能力值提升效果，持续5回合。\\n攻击力、防御力、速度、暴击率、暴击伤害、效果命中、效果抵抗、穿透力。",
+        "zh": "获得随机能力值提升效果，\\n持续5回合。\\n攻击力、防御力、速度、\\n暴击率、暴击伤害、效果命中、\\n效果抵抗、穿透力。",
         "fr": "Confère un bonus de statistique aléatoire pendant 5 tours: \\nAttaque, DÉF, Vitesse, Taux CRIT, Dégâts critiques, Efficacité, Résilience, Pénétration",
         "es": "Otorga un efecto de estadística aumentada aleatoria durante 5 turnos: ATQ, DEF,\\nVelocidad, Tasa CRIT, Daño Crítico, Efectividad, Resistencia, PEN"
       },
@@ -3816,7 +3816,7 @@
         "en": "When an enemy inflicted with Bleeding ends their action, increases all allies' Priority by 10%.\\nDecreases damage taken by allies by 30% and additionally decreases damage taken by Eliza by 20%.\\n\\n(Irremovable, removed when Eliza dies)",
         "jp": "出血状態の敵が行動終了時、味方の行動ゲージが10%UPする。\\n味方が受けるダメージが30%減少し、エリーゼが受けるダメージはさらに20%減少する。\\n\\n（解除不可／エリーゼが戦闘不能時に解除）",
         "kr": "행동 종료한 적이 출혈 보유 시 아군의 행동 게이지가 10% 증가합니다.\\n아군이 받는 피해가 30% 감소하고 엘리제는 20% 추가 감소합니다.\\n\\n(해제 불가, 엘리제 사망 시 해제)",
-        "zh": "行动结束的敌人处于出血状态时，使友军行动值提升10%。\\n我方受到的伤害减少30%，伊莉莎受到的伤害额外减少20%。\\n\\n（无法解除／伊莉莎死亡时解除）",
+        "zh": "行动结束的敌人处于出血状态时，\\n使友军行动值提升10%。\\n我方受到的伤害减少30%，\\n伊莉莎受到的伤害额外减少20%。\\n\\n（无法解除／伊莉莎死亡时解除）",
         "fr": "Lorsqu'un ennemi affecté par Saignement termine son action, augmente la priorité de tous les alliés de 10 %.\\nRéduit les dégâts subis par les alliés de 30 % et réduit de 20 % supplémentaires les dégâts subis par Eliza.\\n\\n(Impossible à dissiper. Disparaît à la mort d'Eliza.)",
         "es": "Cuando un enemigo con Sangrado termina su acción, aumenta la Prioridad de todos los aliados en un 10%.\\nReduce el daño recibido por los aliados en un 30% y reduce adicionalmente el daño recibido por Eliza en un 20%.\\n\\n(No se puede eliminar. Se elimina cuando Eliza muere.)"
       },
@@ -3960,7 +3960,7 @@
         "en": "Demiurge Drakhan takes 35% of the damage taken by allies instead. Health cannot be reduced below 1 by this effect. (Irremovable)\\nDoes not activate if there is an ally with higher Health than the caster who has a similar effect.",
         "jp": "【デミウルゴス・ドレイカーン】が\\n受けるダメージを代わりに35%\\n受ける。\\nこの効果では、\\nHPが1以下にはならない。(解除不可)\\n自分よりHPが高い味方に「結束」効果がある場合、発動しない。",
         "kr": "드레이칸(데미우르고스)이 받는 피해의 35%를 대신 받습니다. 해당 효과로는 체력이 1 이하로 감소하지 않습니다. (해제 불가)\\n자신보다 체력이 높은 아군이 유사한 효과를 가진 경우 발동하지 않습니다.",
-        "zh": "代替(创世之神)德雷坎承受其所受伤害的35%。该效果不会使生命值降至1以下。(无法解除)\\n若有生命值高于自身的友军拥有类似效果，则不会触发。",
+        "zh": "代替(创世之神)德雷坎\\n承受其所受伤害的35%。\\n该效果不会使生命值降至1以下。\\n(无法解除)\\n若有生命值高于自身的友军\\n拥有类似效果，则不会触发。",
         "fr": "Le démiurge Drakhan subit 35 % des dégâts infligés par ses alliés. Ses PV ne peuvent pas être réduits en dessous de 1 par cet effet. (Irréversible) \\n Ne s'active pas si un allié ayant > PV que le lanceur possède un effet similaire",
         "es": "Demiurge Drakhan absorbe el 35% del daño recibido por los aliados. La Vida no puede reducirse a menos de 1 por este efecto.\\n(Irremovable) No se activa si hay un aliado con mayor Vida que el lanzador que tenga un efecto similar."
       },
@@ -4152,7 +4152,7 @@
         "en": "Grants random stat increase effect(s) to self for 2 turns.\\n\\nAttack, Critical DMG, Critical Hit Chance, Speed",
         "jp": "自分にランダムな能力値増加効果を2ターンの間付与する。\\n\\n攻撃力、会心ダメージ、会心率、スピード",
         "kr": "자신에게 2턴 동안 무작위 능력치 증가 효과를 부여합니다.\\n\\n공격력, 치명 피해, 치명 확률, 속도",
-        "zh": "自身获得随机能力值提升效果，持续2回合。\\n\\n攻击力、暴击伤害、暴击率、速度",
+        "zh": "自身获得随机能力值提升效果，\\n持续2回合。\\n\\n攻击力、暴击伤害、暴击率、速度",
         "fr": "Confère un/plusieurs bonus de stats aléatoires au héros pendant 2 tours.\\n\\nAttaque, Dégâts critiques, Taux CRIT, VIT",
         "es": "Otorga efectos aleatorios de aumento de stats a uno mismo\\npor 2 turnos. ATQ, Daño Crítico,\\nProbabilidad de golpe crítico, VEL"
       },
@@ -4366,7 +4366,7 @@
         "en": "DMG taken decreases by 50% and certain skills are enhanced. (Cannot be removed)\\nRemoved upon caster's death.",
         "jp": "受けるダメージが50%DOWNし、\\n一部のスキルが強化される。（解除不可）\\nスキル使用者が倒れると解除される。",
         "kr": "받는 피해가 50% 감소하고 일부 스킬이 강화됩니다(해제 불가)\\n시전자가 사망 시 해제됩니다.",
-        "zh": "受到的伤害减少50%，部分技能得到强化。（无法解除）\\n施放者死亡时解除。",
+        "zh": "受到的伤害减少50%，\\n部分技能得到强化。（无法解除）\\n施放者死亡时解除。",
         "fr": "Les dégâts subis sont réduits de 50 % & certaines comp. sont améliorées. (Ne peut pas être supprimé)\\n Supprime à la mort du lanceur",
         "es": "El daño recibido baja un 50% & ciertas hab. se potencian.\\n(No se puede quitar) Se quita al morir el lanzador"
       },
@@ -4605,7 +4605,7 @@
         "en": "Cannot receive Immortality, Revival, Invulnerability, Resurrection, Barrier, or Healing, but Final DMG taken decreases by 50%. (Irremovable)",
         "jp": "不死、蘇生、無敵、復活、シールド、\\n回復の効果を受けられないが、\\n受ける最終ダメージが50%DOWNする。 (解除不可)",
         "kr": "불사, 소생, 무적, 부활, 실드, 회복의 효과를 받을 수 없지만 자신이 받는 최종 피해가 50% 감소합니다.(해제 불가)",
-        "zh": "无法获得不死、复苏、无敌、复活、护盾或恢复效果，但自身受到的最终伤害减少50%。（无法解除）",
+        "zh": "无法获得不死、复苏、\\n无敌、复活、护盾或恢复效果，\\n但自身受到的最终伤害减少50%。\\n（无法解除）",
         "fr": "Impossible de bénéficier de l'immortalité, de la résurrection, de l'invulnérabilité, de la barrière/des soins, mais les dégâts finaux subis sont réduits de 50 %. (Irréversible)",
         "es": "No recibe Inmortalidad, Revivir, Invulnerabilidad, Barrera o Curación; el DMG Final recibido baja un 50%. (Irremovable)"
       },
@@ -4627,9 +4627,9 @@
       },
       "desc": {
         "en": "Decreases Final DMG taken by 80% and caps Detonation Damage taken at 5,000.\\n\\nCannot be removed until Eliza dies.",
-        "jp": "受ける最終ダメージが80%DOWNし、受ける破裂ダメージは5000に制限される。\\n\\nエリーゼが倒れるまで解除されない。",
+        "jp": "受ける最終ダメージが80%DOWNし、\\n受ける破裂ダメージは5000に制限される。\\n\\nエリーゼが倒れるまで解除されない。",
         "kr": "받는 최종 피해가 80% 감소하고 받는 폭발 피해는 5000으로 제한됩니다.\\n\n엘리제가 사망하기 전까지 해제되지 않습니다.",
-        "zh": "受到的最终伤害减少80%，受到的爆发伤害上限为5000。\\n\\n伊莉莎死亡前无法解除。",
+        "zh": "受到的最终伤害减少80%，\\n受到的爆发伤害上限为5000。\\n\\n伊莉莎死亡前无法解除。",
         "fr": "Réduit les dégâts finaux subis de 80 % et limite à 5 000 les dégâts de détonation subis.\\n\\nNe peut pas être dissipé avant la mort d'Eliza.",
         "es": "Reduce un 80% el Daño final recibido y limita a 5000 el Daño de Detonación recibido.\\n\\nNo se puede eliminar hasta que Eliza muera."
       },
@@ -4769,9 +4769,9 @@
       },
       "desc": {
         "en": "Activates an additional attack by activating the energy gathered within the Core. (Irremovable)",
-        "jp": "コアに集まった力を活性化し、追加攻撃が発生する。(解除不可)",
+        "jp": "コアに集まった力を活性化し、\\n追加攻撃が発生する。(解除不可)",
         "kr": "코어에 응집된 에너지를 활성화하여, 추가 공격이 발생합니다. (해제 불가)",
-        "zh": "激活核心中聚集的能量，触发额外攻击。(无法解除)",
+        "zh": "激活核心中聚集的能量，\\n触发额外攻击。(无法解除)",
         "fr": "Déclenche une attaque bonus en activant l'énergie accumulée dans le Noyau. (Irrécupérable)",
         "es": "Activa la energía acumulada en el Core y provoca un Ataque adicional. (No se puede eliminar)"
       },
