@@ -1,5 +1,54 @@
 [
   {
+    "id": "930ea950",
+    "date": "2026-12-08",
+    "type": "feature",
+    "title": {
+      "en": "Chaos Gear and Personal Gift",
+      "jp": "カオス装備とパーソナルギフト",
+      "kr": "카오스 장비와 퍼스널 기프트",
+      "zh": "混沌装备与个人天赋",
+      "fr": "Équipement du chaos et Don personnel",
+      "es": "Equipo del Caos y Don personal"
+    },
+    "content": {
+      "en": [
+        "The [Equipment](/equipment?tab=chaos) page now lists the Chaos Reactors, Chaos Modules and Astral Prisms, with every stat at each rank.",
+        "The Equipment Guide has a new [Chaos Gear](/guides/general-guides/gear#tab=chaos) tab: equipping, rerolling, Astral Prisms and Astral Chains, Durability, fusing and where to get them.",
+        "Heroes Growth has a new [Personal Gift](/guides/general-guides/heroes-growth#tab=personal-gift) tab: the three trees, the effect of each node and the cost in Tokens of Potential."
+      ],
+      "jp": [
+        "[装備](/equipment?tab=chaos)ページに、カオスリアクター、カオスモジュール、アストラルプリズムを追加しました。各ランクの数値も確認できます。",
+        "装備ガイドに[カオス装備](/guides/general-guides/gear#tab=chaos)タブを追加しました。装着、再設定、アストラルプリズムとアストラルチェーン、耐久度、合成、入手方法をまとめています。",
+        "英雄育成ガイドに[パーソナルギフト](/guides/general-guides/heroes-growth#tab=personal-gift)タブを追加しました。3つのツリー、各ノードの効果、ポテンシャルトークンのコストをまとめています。"
+      ],
+      "kr": [
+        "[장비](/equipment?tab=chaos) 페이지에 카오스 리액터, 카오스 모듈, 아스트럴 프리즘을 추가했습니다. 랭크별 수치도 확인할 수 있습니다.",
+        "장비 가이드에 [카오스 장비](/guides/general-guides/gear#tab=chaos) 탭을 추가했습니다. 장착, 재설정, 아스트럴 프리즘과 아스트럴 체인, 내구도, 합성, 획득처를 정리했습니다.",
+        "영웅 성장 가이드에 [퍼스널 기프트](/guides/general-guides/heroes-growth#tab=personal-gift) 탭을 추가했습니다. 세 가지 트리, 노드별 효과, 잠재력 토큰 비용을 정리했습니다."
+      ],
+      "zh": [
+        "[装备](/equipment?tab=chaos)页面新增混沌反应器、混沌模块和星界棱镜，可查看每个等级的数值。",
+        "装备指南新增[混沌装备](/guides/general-guides/gear#tab=chaos)标签页：装备、重置、星界棱镜与星界连锁、耐久度、合成及获取途径。",
+        "英雄养成指南新增[个人天赋](/guides/general-guides/heroes-growth#tab=personal-gift)标签页：三棵天赋树、每个节点的效果以及潜能代币的消耗。"
+      ],
+      "fr": [
+        "La page [Équipement](/equipment?tab=chaos) liste désormais les Réacteurs du chaos, Modules du chaos et prismes astraux, avec chaque stat à chaque rang.",
+        "Nouvel onglet [Équipement du chaos](/guides/general-guides/gear#tab=chaos) dans l'Equipment Guide : équiper, relancer, prismes astraux et Astral Chains, durabilité, fusion et où les obtenir.",
+        "Nouvel onglet [Don personnel](/guides/general-guides/heroes-growth#tab=personal-gift) dans Heroes Growth : les trois arbres, l'effet de chaque nœud et le coût en Tokens of Potential."
+      ],
+      "es": [
+        "La página de [Equipo](/equipment?tab=chaos) muestra ahora los Reactores del Caos, Módulos del Caos y prismas astrales, con cada estadística en cada rango.",
+        "Nueva pestaña [Equipo del Caos](/guides/general-guides/gear#tab=chaos) en la Equipment Guide: equipar, volver a tirar, prismas astrales y Astral Chains, durabilidad, fusión y dónde conseguirlos.",
+        "Nueva pestaña [Don personal](/guides/general-guides/heroes-growth#tab=personal-gift) en Heroes Growth: los tres árboles, el efecto de cada nodo y el coste en Tokens of Potential."
+      ]
+    },
+    "link": {
+      "kind": "page",
+      "href": "/equipment?tab=chaos"
+    }
+  },
+  {
     "id": "fe2cd68f",
     "date": "2026-12-08",
     "type": "update",
