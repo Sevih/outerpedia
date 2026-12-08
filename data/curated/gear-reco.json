@@ -8270,6 +8270,61 @@
         "kr": "여기에서 사용된 6가지 세트를 어떤 조합으로든 사용할 수 있습니다.",
         "zh": "您可以任意组合此处使用的6组内容。"
       }
+    },
+    {
+      "name": "Pseudo immortality",
+      "weapons": [
+        {
+          "id": "641",
+          "mainStat": "ATK%"
+        },
+        {
+          "id": "14",
+          "mainStat": "ATK%"
+        },
+        {
+          "id": "4",
+          "mainStat": "ATK%"
+        }
+      ],
+      "amulets": [
+        {
+          "id": "1010",
+          "mainStat": "PEN%"
+        },
+        {
+          "id": "1793",
+          "mainStat": "PEN%"
+        },
+        {
+          "id": "1036",
+          "mainStat": "ATK%"
+        }
+      ],
+      "talismans": ["10001", "10007", "10010"],
+      "sets": [
+        {
+          "pieces": [
+            {
+              "set": "10",
+              "count": 2
+            },
+            {
+              "set": "7",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "substats": "ATK%>ATK>CHC>SPD>CHD>DMG UP%",
+      "note": {
+        "en": "Low max health & speed. Counter buff recommended. Damage share Defender works with Damage Limit.",
+        "fr": "Santé et vitesse maximales faibles. Il est recommandé d'utiliser un buff de contre-attaque. L'effet « Partage des dégâts » du Défenseur fonctionne avec « Limite de dégâts ».",
+        "es": "Salud máxima y velocidad bajas. Se recomienda aplicar una mejora de contrarresto. La habilidad «Compartir daño» del Defensor funciona con «Límite de daño».",
+        "jp": "最大HPと移動速度が低い。カウンターバフの使用が推奨される。「ダメージシェア・ディフェンダー」は「ダメージリミット」と併用可能。",
+        "kr": "최대 체력과 이동 속도가 낮습니다. 카운터 버프를 적용하는 것이 좋습니다. ‘데미지 공유: 수비수’는 ‘데미지 제한’과 함께 작동합니다.",
+        "zh": "最高生命值和速度较低。建议使用反制增益效果。伤害分担型“守护者”可与“伤害限制”效果配合使用。"
+      }
     }
   ],
   "2000129": [
