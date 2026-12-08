@@ -288,6 +288,14 @@ export const LABELS = {
     fr: 'Disponible dans Hero → Special Gear. Il existe deux types : Équipement exclusif (EE) et Talismans.',
     es: 'Se encuentra en Héroe → Equipo Especial. Hay dos tipos: Equipo Exclusivo (EE) y Talismanes.',
   },
+  specialEquipmentChaos: {
+    en: 'Since the 12/8 update, heroes also have Chaos Gear: one Chaos Reactor and one Chaos Module per hero, each holding up to 3 Astral Prisms. In the inventory, they are in the Special Gear tab too. Details in the {L/Chaos Gear|/guides/general-guides/gear#tab=chaos} tab of the Equipment Guide.',
+    jp: '12/8のアップデートで、カオス装備（カオスリアクターとカオスモジュール）が追加されました。ヒーローはそれぞれ1つずつ装着でき、どちらにもアストラルプリズムを最大3個まで装着できます。バッグでは同じく「特殊装備」タブにあります。詳しくは装備ガイドの{L/カオス装備|/guides/general-guides/gear#tab=chaos}タブを参照してください。',
+    kr: '12/8 업데이트로 카오스 장비(카오스 리액터와 카오스 모듈)가 추가되었습니다. 영웅마다 각각 1개씩 장착할 수 있으며, 둘 다 아스트럴 프리즘을 최대 3개까지 장착할 수 있습니다. 소지품에서도 「특수 장비」 탭에 있습니다. 자세한 내용은 장비 가이드의 {L/카오스 장비|/guides/general-guides/gear#tab=chaos} 탭을 참고하세요.',
+    zh: '12/8 更新新增了混沌装备：混沌反应器和混沌模块。每名英雄各可装备1件，两者均可装配最多3颗星界棱镜。在背包中，它们同样位于「特殊装备」页签。详情请见装备指南的{L/混沌装备|/guides/general-guides/gear#tab=chaos}页签。',
+    fr: "Depuis la mise à jour du 12/8, les Héros ont aussi l'équipement du chaos : un Réacteur du chaos et un Module du chaos par Héros, qui accueillent chacun jusqu'à 3 prismes astraux. Dans l'inventaire, ils sont eux aussi dans l'onglet Special Gear. Détails dans l'onglet {L/Équipement du chaos|/guides/general-guides/gear#tab=chaos} de l'Equipment Guide.",
+    es: 'Desde la actualización del 12/8, los héroes también tienen el Equipo del Caos: un Reactor del Caos y un Módulo del Caos por héroe, y cada uno admite hasta 3 prismas astrales. En el inventario también están en la pestaña Equipo Especial. Más detalles en la pestaña {L/Equipo del Caos|/guides/general-guides/gear#tab=chaos} de la Guía de equipo.',
+  },
   eeTitle: {
     en: 'Exclusive Equipment (EE)',
     jp: '専用装備（EE）',

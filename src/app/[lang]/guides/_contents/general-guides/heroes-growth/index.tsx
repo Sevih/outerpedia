@@ -362,6 +362,7 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
   const specialEquipPanel = (
     <div className="space-y-3 text-sm">
       <Prose>{L(LABELS.specialEquipmentDesc)}</Prose>
+      <Prose>{parseText(L(LABELS.specialEquipmentChaos), ctx)}</Prose>
 
       <h3 className="text-content mt-2 font-semibold">{L(LABELS.eeTitle)}</h3>
       <Prose>{L(LABELS.eeDesc)}</Prose>
