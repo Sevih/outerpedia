@@ -46,7 +46,21 @@ import {
   slugForId,
 } from '@/lib/data/characters';
 import { getMonster, monsterThumb } from '@/lib/data/monsters';
+import { getGlossaries } from '@/lib/data/glossaries';
+import {
+  getAstralPrisms,
+  getChaosModuleFile,
+  getChaosModules,
+  getChaosReactorFile,
+  getChaosReactors,
+  moduleEffects,
+  moduleEffectValue,
+  type ChaosModuleView,
+  type ChaosReactorView,
+} from '@/lib/data/equipment-chaos';
 import type { MonsterThumb } from '@/components/ui/Thumbnail';
+import type { ChaosModuleRow, ChaosReactorRow, PrismTableView } from '@/components/equipment/cards';
+import { ELEMENT_ORDER } from '@/lib/images';
 import { loadCuratedCharacters } from '@/lib/data/curated';
 import { loadShortNames } from '@/lib/data/short-names';
 import { effectForTooltip, getMergedEffect, mergeStatusEffects } from '@/lib/data/effects';
@@ -160,8 +174,54 @@ export interface RecommendedChar {
   tags: string[];
 }
 
+/**
+ * Une ligne du pool d'un Reactor : les options d'une MÊME stat regroupées
+ * (rangs du jeu, plage de valeurs) ; une option élémentaire liste ses éléments.
+ */
+export interface ReactorPoolRow {
+  kind: 'stat' | 'element';
+  /** Abréviation affichée (« ATK% », « DMG UP% »). */
+  key: string;
+  /** Nom complet de la stat (glossaire du jeu). */
+  label: string;
+  /** Slugs d'élément des options élémentaires (vide pour une stat). */
+  elements: string[];
+  /** Rangs `OptionGrade` présents : 1 = le plus fort. */
+  gradeMin: number;
+  gradeMax: number;
+  /** Valeur au rang le plus faible (`gradeMax`) et au plus fort (`gradeMin`). */
+  low: string;
+  high: string;
+}
+
+/** Lignes d'un Reactor qui partagent le même pool (numérotées dès 1). */
+export interface ReactorLineBlock {
+  lines: number[];
+  /** Une seule option possible : la ligne est fixe. */
+  fixed: boolean;
+  rows: ReactorPoolRow[];
+}
+
+/** Un effet de Module : texte au niveau le plus fort + valeur à chaque niveau. */
+export interface ModuleEffectView {
+  effect: string;
+  icon: string;
+  desc: string;
+  levels: { level: number; value: string }[];
+}
+
+/** Bloc propre à l'équipement Chaos (Reactor / Module). */
+export interface ChaosDetail {
+  /** Libellé officiel du grade (Legendary, Epic). */
+  gradeLabel: string;
+  reactorLines?: ReactorLineBlock[];
+  /** Titre officiel de la liste d'effets (« Module Effects »). */
+  effectTitle?: string;
+  moduleEffects?: ModuleEffectView[];
+}
+
 export interface DetailModel {
-  kind: 'weapon' | 'amulet' | 'talisman' | 'set' | 'ee';
+  kind: 'weapon' | 'amulet' | 'talisman' | 'set' | 'ee' | 'reactor' | 'module';
   slug: string;
   name: string;
   icon: string;
@@ -203,6 +263,8 @@ export interface DetailModel {
   owner?: RecommendedChar;
   ownerCompanion?: RecommendedChar;
   trustLevel?: number;
+  /** Reactor / Module : lignes et effets (pas d'amélioration modélisée). */
+  chaos?: ChaosDetail;
 }
 
 // --- helpers ---------------------------------------------------------------------
@@ -777,6 +839,220 @@ export function eeModelForView(view: EEView, lang: Lang): DetailModel {
   };
 }
 
+// --- équipement Chaos (Reactor / Module) ---------------------------------------------
+
+const gradeLabel = (grade: string, lang: Lang): string => {
+  const g = getGlossaries().grades[grade];
+  return g ? lRec(g, lang) || g.en : grade;
+};
+
+/** Squelette commun d'une fiche Chaos : rien à améliorer ni à ascender. */
+function chaosBase(
+  kind: 'reactor' | 'module',
+  item: ChaosReactorView | ChaosModuleView,
+  lang: Lang,
+): DetailModel {
+  return {
+    kind,
+    slug: item.slug,
+    name: lRec(item.name, lang) || item.name.en,
+    icon: item.icon,
+    grade: item.grade,
+    star: 0,
+    classLimits: 'class' in item ? [item.class] : [],
+    slots: [],
+    passives: [],
+    passiveByTier: false,
+    canAscend: false,
+    reforgeBase: 0,
+    rules: ENHANCE,
+    ascension: ascensionView('weapon', lang),
+    recommended: [],
+  };
+}
+
+/**
+ * Pool d'une ligne de Reactor → lignes d'affichage : options regroupées par
+ * stat (et par élément pour les bonus élémentaires de mêmes valeurs), dans
+ * l'ordre du jeu.
+ */
+function reactorPoolRows(group: string, lang: Lang): ReactorPoolRow[] {
+  const pool = getChaosReactorFile().pools[group] ?? [];
+  const byStat = new Map<string, typeof pool>();
+  for (const o of pool) {
+    const k = `${o.kind}|${o.stat}|${o.element ?? ''}`;
+    (byStat.get(k) ?? byStat.set(k, []).get(k)!).push(o);
+  }
+  const rows: ReactorPoolRow[] = [];
+  const bySig = new Map<string, ReactorPoolRow>();
+  for (const opts of byStat.values()) {
+    const sorted = [...opts].sort((a, b) => a.grade - b.grade);
+    const strong = sorted[0];
+    const weak = sorted[sorted.length - 1];
+    // Même stat, mêmes valeurs à chaque rang : une ligne, ses éléments listés.
+    const sig = `${strong.kind}|${strong.stat}|${sorted.map((o) => `${o.grade}:${o.display}`).join(',')}`;
+    const prev = bySig.get(sig);
+    if (prev) {
+      if (strong.element) prev.elements.push(strong.element);
+      continue;
+    }
+    const row: ReactorPoolRow = {
+      kind: strong.kind,
+      key: statOptionView(strong.stat, strong.applying === 'OAT_RATE' ? 'rate' : 'flat').key,
+      label: statName(strong.stat, lang),
+      elements: strong.element ? [strong.element] : [],
+      gradeMin: strong.grade,
+      gradeMax: weak.grade,
+      low: weak.display,
+      high: strong.display,
+    };
+    bySig.set(sig, row);
+    rows.push(row);
+  }
+  return rows;
+}
+
+/** Lignes d'un Reactor : celles qui partagent un pool forment un bloc. */
+export function reactorLineBlocks(item: ChaosReactorView, lang: Lang): ReactorLineBlock[] {
+  const blocks: (ReactorLineBlock & { group: string })[] = [];
+  item.optionGroups.forEach((group, i) => {
+    const same = blocks.find((b) => b.group === group);
+    if (same) {
+      same.lines.push(i + 1);
+      return;
+    }
+    const rows = reactorPoolRows(group, lang);
+    const fixed = (getChaosReactorFile().pools[group] ?? []).length === 1;
+    blocks.push({ group, lines: [i + 1], fixed, rows });
+  });
+  return blocks.map(({ lines, fixed, rows }) => ({ lines, fixed, rows }));
+}
+
+/** Effets d'un Module, valeur à chaque niveau (Lv.1 = le plus fort). */
+export function moduleEffectViews(item: ChaosModuleView, lang: Lang): ModuleEffectView[] {
+  return moduleEffects(item.options).map((levels) => {
+    const text = (o: (typeof levels)[number]) => lRec(o.desc, lang) || o.desc.en;
+    return {
+      effect: levels[0].effect,
+      icon: levels[0].icon,
+      desc: text(levels[0]),
+      levels: levels.map((o) => ({ level: o.level, value: moduleEffectValue(text(o)) })),
+    };
+  });
+}
+
+function reactorModel(item: ChaosReactorView, lang: Lang): DetailModel {
+  return {
+    ...chaosBase('reactor', item, lang),
+    chaos: {
+      gradeLabel: gradeLabel(item.grade, lang),
+      reactorLines: reactorLineBlocks(item, lang),
+    },
+  };
+}
+
+function moduleModel(item: ChaosModuleView, lang: Lang): DetailModel {
+  const title = getChaosModuleFile().effectTitle;
+  return {
+    ...chaosBase('module', item, lang),
+    chaos: {
+      gradeLabel: gradeLabel(item.grade, lang),
+      effectTitle: lRec(title, lang) || title.en,
+      moduleEffects: moduleEffectViews(item, lang),
+    },
+  };
+}
+
+/** Données pré-localisées de l'onglet Chaos de `/equipment`. */
+export interface ChaosTabView {
+  reactors: ChaosReactorRow[];
+  modules: ChaosModuleRow[];
+  /** Un tableau par contenu (Dimensional Singularity, Chaos Rift). */
+  prisms: PrismTableView[];
+  /** Description commune des prismes (texte du jeu). */
+  prismDesc: string;
+  /** Titre officiel des effets de Module. */
+  effectTitle: string;
+}
+
+/**
+ * Onglet Chaos : cartes Reactor / Module et tableaux de prismes. `contentTitle`
+ * nomme un contenu de prisme (`singularity`, `chaosRift`) — libellé de la page.
+ */
+export function getChaosTabView(
+  lang: Lang,
+  contentTitle: (content: string) => string,
+): ChaosTabView {
+  const reactors: ChaosReactorRow[] = getChaosReactors().map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: lRec(r.name, lang) || r.name.en,
+    icon: r.icon,
+    grade: r.grade,
+    gradeLabel: gradeLabel(r.grade, lang),
+    lines: reactorLineBlocks(r, lang).map((b) => ({
+      count: b.lines.length,
+      fixed: b.fixed,
+      keys: [...new Set(b.rows.map((row) => row.key))],
+      elements: [...new Set(b.rows.flatMap((row) => row.elements))],
+      ...(b.fixed ? { value: b.rows[0]?.high } : {}),
+    })),
+  }));
+  const modules: ChaosModuleRow[] = getChaosModules().map((m) => ({
+    id: m.id,
+    slug: m.slug,
+    name: lRec(m.name, lang) || m.name.en,
+    icon: m.icon,
+    grade: m.grade,
+    gradeLabel: gradeLabel(m.grade, lang),
+    classType: m.class,
+    effects: moduleEffectViews(m, lang).map((e) => ({
+      icon: e.icon,
+      level: e.levels[0]?.level ?? 1,
+      desc: e.desc,
+    })),
+  }));
+
+  const file = getAstralPrisms();
+  const contents = [...new Set(file.prisms.map((p) => p.content))];
+  const prisms: PrismTableView[] = contents.map((content) => {
+    const list = file.prisms.filter((p) => p.content === content);
+    const elements = ELEMENT_ORDER.filter((el) => list.some((p) => p.element === el)).map((el) => ({
+      element: el,
+      icon: list.find((p) => p.element === el)!.icon,
+    }));
+    const stats = [...new Set(list.map((p) => p.stat))];
+    return {
+      content,
+      title: contentTitle(content),
+      elements,
+      rows: stats.map((stat) => {
+        const first = list.find((p) => p.stat === stat)!;
+        const levels = file.buffs[first.buffId] ?? [];
+        return {
+          stat,
+          key: statOptionView(stat, levels[0]?.applying === 'OAT_RATE' ? 'rate' : 'flat').key,
+          label: statName(stat, lang),
+          cells: elements.map(({ element }) => {
+            const p = list.find((x) => x.stat === stat && x.element === element);
+            return p ? { id: p.id, name: lRec(p.name, lang) || p.name.en } : null;
+          }),
+          levels: levels.map((l) => ({ level: l.level, value: l.display })),
+        };
+      }),
+    };
+  });
+
+  const effectTitle = getChaosModuleFile().effectTitle;
+  return {
+    reactors,
+    modules,
+    prisms,
+    prismDesc: lRec(file.desc, lang) || file.desc.en,
+    effectTitle: lRec(effectTitle, lang) || effectTitle.en,
+  };
+}
+
 // --- résolution par slug -------------------------------------------------------------
 
 /** Toutes les fiches (slug + nom EN) — sitemap, static params, index llms.txt. */
@@ -799,6 +1075,8 @@ export function allEquipmentEntries(): { slug: string; name: string }[] {
     ...famEntries(getTalismanFamilies()),
     ...getSetViews('en').map((s) => ({ slug: s.slug, name: s.name.en })),
     ...getEEViews().map((e) => ({ slug: slugifyEquipment(e.name.en), name: e.name.en })),
+    ...getChaosReactors().map((r) => ({ slug: r.slug, name: r.name.en })),
+    ...getChaosModules().map((m) => ({ slug: m.slug, name: m.name.en })),
   ];
 }
 
@@ -831,5 +1109,10 @@ export function getEquipmentDetail(slug: string, lang: Lang): DetailModel | null
   if (a) return gearModel(a.f, AMULETS, 'amulet', lang, a.v);
   const t = getTalismanFamilies().find((f) => f.slug === slug);
   if (t) return talismanModel(t, lang);
-  return setModel(slug, lang) ?? eeModel(slug, lang);
+  const model = setModel(slug, lang) ?? eeModel(slug, lang);
+  if (model) return model;
+  const r = getChaosReactors().find((x) => x.slug === slug);
+  if (r) return reactorModel(r, lang);
+  const m = getChaosModules().find((x) => x.slug === slug);
+  return m ? moduleModel(m, lang) : null;
 }

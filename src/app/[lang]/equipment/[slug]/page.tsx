@@ -11,6 +11,7 @@ import {
   EquipmentDetail,
   type DetailLabels,
 } from '@/components/equipment/EquipmentDetail';
+import { ChaosDetail } from '@/components/equipment/ChaosDetail';
 import { getEquipmentDetail } from '@/lib/data/equipment-detail';
 import { shopSourceLabel } from '@/lib/data/equipment';
 
@@ -52,8 +53,15 @@ export async function generateMetadata({
     })}`,
     description: t('page.equipment.meta_description', { name: model.name }),
     // Icône de l'item en PNG (aperçus Discord/OG) — propriété et taille inchangées.
-    ogImage: model.eeCharacterId ? img.eePng(model.eeCharacterId) : img.equipmentPng(model.icon),
-    ogImageSize: { width: 150, height: 150 },
+    // Chaos (Reactor / Module) : pas de PNG d'item publié, carte OG par défaut.
+    ...(model.chaos
+      ? {}
+      : {
+          ogImage: model.eeCharacterId
+            ? img.eePng(model.eeCharacterId)
+            : img.equipmentPng(model.icon),
+          ogImageSize: { width: 150, height: 150 },
+        }),
   });
 }
 
@@ -75,6 +83,35 @@ export default async function EquipmentDetailPage({
       ...(model.source.label ? [model.source.label] : []),
     ];
     model.source.label = parts.length ? parts.join(' · ') : undefined;
+  }
+
+  if (model.chaos) {
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-6 md:px-6">
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'Thing',
+            name: model.name,
+            url: buildUrl(lang, `/equipment/${slug}`),
+          }}
+        />
+        <BackLink href={localePath(lang, '/equipment')} label={t('equip.detail.back')} />
+        <ChaosDetail
+          model={model}
+          labels={{
+            kind: t(`page.equipment.kind.${model.kind}` as TranslationKey),
+            line: t('equip.chaos.line'),
+            fixed: t('equip.chaos.fixed'),
+            random: t('equip.chaos.random'),
+            element: t('equip.filter.element'),
+            grade: t('equip.detail.grade'),
+            range: t('equip.detail.minmax'),
+            lv: t('page.character.skill.level'),
+          }}
+        />
+      </div>
+    );
   }
 
   const labels: DetailLabels = {

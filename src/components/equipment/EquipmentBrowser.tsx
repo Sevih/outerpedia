@@ -17,12 +17,32 @@ import {
 } from '@/components/character/filters/FilterAtoms';
 import { FilterPill } from '@/components/character/filters/FilterPill';
 import { img, CLASS_ORDER, ELEMENT_ORDER, inOrder } from '@/lib/images';
-import { EECard, GearCard, SetCard, TalismanCard, shopIconSrc } from './cards';
+import { SkillDescription } from '@/components/character/SkillDescription';
+import type { ChaosTabView } from '@/lib/data/equipment-detail';
+import {
+  ChaosModuleCard,
+  ChaosReactorCard,
+  EECard,
+  GearCard,
+  PrismTable,
+  SetCard,
+  TalismanCard,
+  shopIconSrc,
+} from './cards';
 import type { EERow, GearRow, RowSource, SetRow } from './cards';
 
 /** Libellés pré-traduits (la page serveur passe le dictionnaire). */
 export interface BrowserLabels {
-  tabs: { weapons: string; amulets: string; sets: string; talismans: string; ee: string };
+  tabs: {
+    weapons: string;
+    amulets: string;
+    sets: string;
+    talismans: string;
+    ee: string;
+    chaos: string;
+  };
+  /** Onglet Chaos : titres officiels des parties, « Random », préfixe « Lv. ». */
+  chaos: { reactor: string; module: string; prisms: string; random: string; lv: string };
   search: string;
   /** Libellé accessible de la croix d'effacement de la recherche. */
   clear: string;
@@ -478,12 +498,102 @@ function EETab({ rows, labels }: { rows: EERow[]; labels: BrowserLabels }) {
   );
 }
 
+/** Titre d'une partie de l'onglet Chaos. */
+function PartTitle({ children }: { children: React.ReactNode }) {
+  return <h2 className="text-content-strong text-lg font-bold">{children}</h2>;
+}
+
+/**
+ * Onglet Chaos (patch 1.4.23) : Reactors, Modules par classe (filtre de classe
+ * comme les autres onglets), puis les Astral Prisms par contenu.
+ */
+export function ChaosTab({ data, labels }: { data: ChaosTabView; labels: BrowserLabels }) {
+  const [klass, setKlass] = useState<string[]>([]);
+  const classes = useMemo(
+    () =>
+      inOrder(
+        data.modules.map((m) => m.classType),
+        CLASS_ORDER,
+      ),
+    [data.modules],
+  );
+  const modules = data.modules.filter((m) => !klass.length || klass.includes(m.classType));
+  return (
+    <div className="space-y-8">
+      <section className="space-y-4">
+        <PartTitle>{labels.chaos.reactor}</PartTitle>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {data.reactors.map((r) => (
+            <ChaosReactorCard key={r.id} row={r} randomLabel={labels.chaos.random} />
+          ))}
+        </div>
+      </section>
+      <section className="space-y-4">
+        <PartTitle>{labels.chaos.module}</PartTitle>
+        <Toolbar count={modules.length}>
+          <BarGroup label={labels.class}>
+            {classes.map((c) => (
+              <ClassIconPill
+                key={c}
+                classType={c}
+                active={klass.includes(c)}
+                onClick={() => setKlass(toggle(klass, c))}
+                title={labels.options.class[c] ?? c}
+              />
+            ))}
+          </BarGroup>
+        </Toolbar>
+        {classes
+          .filter((c) => modules.some((m) => m.classType === c))
+          .map((c) => (
+            <div key={c} className="space-y-2">
+              <h3 className="text-content-strong flex items-center gap-2 text-sm font-bold">
+                <img
+                  src={img.klass(c)}
+                  alt=""
+                  aria-hidden
+                  className="h-5 w-5"
+                  width={20}
+                  height={20}
+                />
+                {labels.options.class[c] ?? c}
+              </h3>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {modules
+                  .filter((m) => m.classType === c)
+                  .map((m) => (
+                    <ChaosModuleCard key={m.id} row={m} lvLabel={labels.chaos.lv} />
+                  ))}
+              </div>
+            </div>
+          ))}
+      </section>
+      <section className="space-y-4">
+        <PartTitle>{labels.chaos.prisms}</PartTitle>
+        <SkillDescription
+          desc={data.prismDesc}
+          className="text-content-muted text-sm whitespace-pre-line"
+        />
+        {data.prisms.map((t) => (
+          <PrismTable
+            key={t.content}
+            table={t}
+            elementLabels={labels.options.element}
+            lvLabel={labels.chaos.lv}
+          />
+        ))}
+      </section>
+    </div>
+  );
+}
+
 export function EquipmentBrowser({
   weapons,
   amulets,
   sets,
   talismans,
   ee,
+  chaos,
   labels,
 }: {
   weapons: GearRow[];
@@ -491,6 +601,7 @@ export function EquipmentBrowser({
   sets: SetRow[];
   talismans: GearRow[];
   ee: EERow[];
+  chaos: ChaosTabView;
   labels: BrowserLabels;
 }) {
   return (
@@ -515,6 +626,11 @@ export function EquipmentBrowser({
           content: <TalismansTab rows={talismans} labels={labels} />,
         },
         { id: 'ee', label: labels.tabs.ee, content: <EETab rows={ee} labels={labels} /> },
+        {
+          id: 'chaos',
+          label: labels.tabs.chaos,
+          content: <ChaosTab data={chaos} labels={labels} />,
+        },
       ]}
     />
   );

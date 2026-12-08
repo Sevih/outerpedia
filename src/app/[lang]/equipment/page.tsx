@@ -23,6 +23,7 @@ import {
 import type { PassiveRef } from '@contracts';
 import { characterDisplayName, getCharacter, slugForId } from '@/lib/data/characters';
 import { mergeStatusEffects } from '@/lib/data/effects';
+import { getChaosTabView } from '@/lib/data/equipment-detail';
 
 export const revalidate = 86400;
 
@@ -197,6 +198,11 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
     .filter((r): r is EERow => Boolean(r))
     .sort((a, b) => a.charName.localeCompare(b.charName));
 
+  // Équipement Chaos (patch 1.4.23) : Reactors, Modules, Astral Prisms.
+  const chaos = getChaosTabView(lang, (content) =>
+    t(`equip.chaos.content.${content}` as TranslationKey),
+  );
+
   // Slug → libellé via les clés `sys.*` (même helper que characters/page.tsx).
   const optionMap = (values: Array<string | undefined>, prefix: string) =>
     Object.fromEntries(
@@ -213,6 +219,14 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
       sets: t('equip.tab.sets'),
       talismans: t('equip.tab.talismans'),
       ee: t('equip.tab.ee'),
+      chaos: t('equip.tab.chaos'),
+    },
+    chaos: {
+      reactor: t('page.equipment.kind.reactor'),
+      module: t('page.equipment.kind.module'),
+      prisms: t('equip.chaos.prisms'),
+      random: t('equip.chaos.random'),
+      lv: t('page.character.skill.level'),
     },
     search: t('equip.filter.search'),
     clear: t('common.clear'),
@@ -230,13 +244,17 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
     // CharactersBrowser) — construit sur les valeurs réellement présentes.
     options: {
       element: optionMap(
-        ee.map((r) => r.element),
+        [
+          ...ee.map((r) => r.element),
+          ...chaos.prisms.flatMap((p) => p.elements.map((e) => e.element)),
+        ],
         'sys.element',
       ),
       class: optionMap(
         [
           ...[...weapons, ...amulets, ...talismans].flatMap((r) => r.classLimits),
           ...ee.map((r) => r.classType),
+          ...chaos.modules.map((m) => m.classType),
         ],
         'sys.class',
       ),
@@ -247,7 +265,7 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
     name: t('page.equipments.title'),
     url: buildUrl(lang, '/equipment'),
     itemListOrder: 'Unordered',
-    items: [...weapons, ...amulets, ...talismans, ...sets]
+    items: [...weapons, ...amulets, ...talismans, ...sets, ...chaos.reactors, ...chaos.modules]
       .sort((a, b) => a.name.localeCompare(b.name))
       .map((r) => ({ name: r.name, url: buildUrl(lang, `/equipment/${r.slug}`) })),
   });
@@ -268,6 +286,7 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
         sets={sets}
         talismans={talismans}
         ee={ee}
+        chaos={chaos}
         labels={labels}
       />
     </div>
