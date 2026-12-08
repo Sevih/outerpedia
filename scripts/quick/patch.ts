@@ -247,8 +247,9 @@ export function commitPlan(body: unknown): Planned {
  * scrape le WordPress officiel et committe de lui-même `posts.json` /
  * `buff-events.json` s'ils changent (`commitPatchNotes` de
  * `scripts/get-news.ts`) — le comportement voulu, celui de « Rafraîchir » avec
- * « notes de patch » coché. D'où un BOUTON et non un lancement au démarrage
- * de quick : un commit sans geste n'est pas voulu.
+ * « notes de patch » coché. Le bouton la lance à la main ; `auto-news.ts` la
+ * lance aussi au démarrage puis toutes les 6 h, avec `noCommit` hors de `main`
+ * propre (décision de Sevih du 08/12/2026, A93).
  */
 export function newsPlan(opts: { noCommit?: boolean } = {}): Plan {
   return opts.noCommit
