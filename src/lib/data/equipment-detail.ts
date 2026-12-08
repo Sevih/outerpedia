@@ -18,7 +18,7 @@ import type { Lang } from '@/lib/i18n/config';
 import { lRec } from '@/lib/i18n/localize';
 import { STAT_ABBR, statOptionView } from '@/lib/stats';
 import { statName } from '@/lib/data/stat-glossary';
-import { PERCENT_STAT_SLUGS } from '@/../datagen/lib/stats';
+import { PERCENT_STAT_SLUGS, formatStatValue, statSlug } from '@/../datagen/lib/stats';
 import {
   getAmuletFamilies,
   getEEViews,
@@ -59,7 +59,14 @@ import {
   type ChaosReactorView,
 } from '@/lib/data/equipment-chaos';
 import type { MonsterThumb } from '@/components/ui/Thumbnail';
-import type { ChaosModuleRow, ChaosReactorRow, PrismTableView } from '@/components/equipment/cards';
+import type {
+  ChaosModuleRow,
+  ChaosReactorRow,
+  GemTableView,
+  PrismTableView,
+} from '@/components/equipment/cards';
+import { getCatalogEntry } from '@/lib/data/items';
+import { getGems } from '@/lib/data/gems';
 import { ELEMENT_ORDER } from '@/lib/images';
 import { loadCuratedCharacters } from '@/lib/data/curated';
 import { loadShortNames } from '@/lib/data/short-names';
@@ -967,22 +974,12 @@ function moduleModel(item: ChaosModuleView, lang: Lang): DetailModel {
 export interface ChaosTabView {
   reactors: ChaosReactorRow[];
   modules: ChaosModuleRow[];
-  /** Un tableau par contenu (Dimensional Singularity, Chaos Rift). */
-  prisms: PrismTableView[];
-  /** Description commune des prismes (texte du jeu). */
-  prismDesc: string;
   /** Titre officiel des effets de Module. */
   effectTitle: string;
 }
 
-/**
- * Onglet Chaos : cartes Reactor / Module et tableaux de prismes. `contentTitle`
- * nomme un contenu de prisme (`singularity`, `chaosRift`) — libellé de la page.
- */
-export function getChaosTabView(
-  lang: Lang,
-  contentTitle: (content: string) => string,
-): ChaosTabView {
+/** Onglet Chaos : cartes Reactor / Module. */
+export function getChaosTabView(lang: Lang): ChaosTabView {
   const reactors: ChaosReactorRow[] = getChaosReactors().map((r) => ({
     id: r.id,
     slug: r.slug,
@@ -1013,6 +1010,60 @@ export function getChaosTabView(
     })),
   }));
 
+  const effectTitle = getChaosModuleFile().effectTitle;
+  return { reactors, modules, effectTitle: lRec(effectTitle, lang) || effectTitle.en };
+}
+
+/** Données pré-localisées de l'onglet gemmes de `/equipment`. */
+export interface GemsTabView {
+  gems: GemTableView;
+  /** Un tableau de prismes par contenu (Dimensional Singularity, Chaos Rift). */
+  prisms: PrismTableView[];
+  /** Description commune des prismes (texte du jeu). */
+  prismDesc: string;
+}
+
+/**
+ * Tableau des gemmes : une ligne par type (ordre du jeu), une colonne par rang ;
+ * nom et icône par le catalogue d'objets, valeur par la règle d'affichage du jeu
+ * (`formatStatValue` : `OAT_RATE` ou stat en % → dixièmes).
+ */
+function gemTable(lang: Lang): GemTableView {
+  const entries = Object.entries(getGems());
+  const stages = [...new Set(entries.map(([, g]) => g.level))].sort((a, b) => a - b);
+  const types = [...new Set(entries.map(([, g]) => g.type))];
+  return {
+    stages,
+    rows: types.map((type) => {
+      const first = entries.find(([, g]) => g.type === type)![1];
+      const stat = statSlug(first.st) ?? first.type;
+      return {
+        type,
+        key: statOptionView(stat, first.ap === 'OAT_RATE' ? 'rate' : 'flat').key,
+        label: statName(stat, lang),
+        cells: stages.map((level) => {
+          const hit = entries.find(([, g]) => g.type === type && g.level === level);
+          if (!hit) return null;
+          const [id, g] = hit;
+          const item = getCatalogEntry(id);
+          return {
+            id,
+            name: item ? lRec(item.name, lang) || item.name.en : id,
+            icon: item?.icon ?? '',
+            grade: item?.grade ?? 'normal',
+            value: formatStatValue(g.ap, g.v, stat),
+          };
+        }),
+      };
+    }),
+  };
+}
+
+/**
+ * Onglet gemmes : le tableau des gemmes, puis les Astral Prisms. `contentTitle`
+ * nomme un contenu de prisme (`singularity`, `chaosRift`) — libellé de la page.
+ */
+export function getGemsTabView(lang: Lang, contentTitle: (content: string) => string): GemsTabView {
   const file = getAstralPrisms();
   const contents = [...new Set(file.prisms.map((p) => p.content))];
   const prisms: PrismTableView[] = contents.map((content) => {
@@ -1043,14 +1094,7 @@ export function getChaosTabView(
     };
   });
 
-  const effectTitle = getChaosModuleFile().effectTitle;
-  return {
-    reactors,
-    modules,
-    prisms,
-    prismDesc: lRec(file.desc, lang) || file.desc.en,
-    effectTitle: lRec(effectTitle, lang) || effectTitle.en,
-  };
+  return { gems: gemTable(lang), prisms, prismDesc: lRec(file.desc, lang) || file.desc.en };
 }
 
 // --- résolution par slug -------------------------------------------------------------

@@ -96,6 +96,8 @@ const jp: Record<TranslationKey, string> = {
   'equip.tab.talismans': 'タリスマン',
   'equip.tab.ee': '専用装備',
   'equip.tab.chaos': 'カオス装備',
+  'equip.tab.gems': 'ジェム',
+  'equip.gems.stage': 'ランク{n}',
   'equip.chaos.prisms': 'アストラルプリズム',
   'equip.chaos.random': 'ランダム',
   'equip.chaos.fixed': '固定',

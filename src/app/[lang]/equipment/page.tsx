@@ -23,7 +23,7 @@ import {
 import type { PassiveRef } from '@contracts';
 import { characterDisplayName, getCharacter, slugForId } from '@/lib/data/characters';
 import { mergeStatusEffects } from '@/lib/data/effects';
-import { getChaosTabView } from '@/lib/data/equipment-detail';
+import { getChaosTabView, getGemsTabView } from '@/lib/data/equipment-detail';
 
 export const revalidate = 86400;
 
@@ -198,8 +198,9 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
     .filter((r): r is EERow => Boolean(r))
     .sort((a, b) => a.charName.localeCompare(b.charName));
 
-  // Équipement Chaos (patch 1.4.23) : Reactors, Modules, Astral Prisms.
-  const chaos = getChaosTabView(lang, (content) =>
+  // Équipement Chaos (patch 1.4.23) : Reactors, Modules ; gemmes et Astral Prisms.
+  const chaos = getChaosTabView(lang);
+  const gems = getGemsTabView(lang, (content) =>
     t(`equip.chaos.content.${content}` as TranslationKey),
   );
 
@@ -220,13 +221,18 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
       talismans: t('equip.tab.talismans'),
       ee: t('equip.tab.ee'),
       chaos: t('equip.tab.chaos'),
+      gems: t('equip.tab.gems'),
     },
     chaos: {
       reactor: t('page.equipment.kind.reactor'),
       module: t('page.equipment.kind.module'),
-      prisms: t('equip.chaos.prisms'),
       random: t('equip.chaos.random'),
       lv: t('page.character.skill.level'),
+    },
+    gems: {
+      gems: t('equip.tab.gems'),
+      prisms: t('equip.chaos.prisms'),
+      stage: t('equip.gems.stage'),
     },
     search: t('equip.filter.search'),
     clear: t('common.clear'),
@@ -246,7 +252,7 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
       element: optionMap(
         [
           ...ee.map((r) => r.element),
-          ...chaos.prisms.flatMap((p) => p.elements.map((e) => e.element)),
+          ...gems.prisms.flatMap((p) => p.elements.map((e) => e.element)),
         ],
         'sys.element',
       ),
@@ -287,6 +293,7 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
         talismans={talismans}
         ee={ee}
         chaos={chaos}
+        gems={gems}
         labels={labels}
       />
     </div>

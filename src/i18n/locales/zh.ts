@@ -95,6 +95,8 @@ const zh: Record<TranslationKey, string> = {
   'equip.tab.talismans': '护身符',
   'equip.tab.ee': '专属装备',
   'equip.tab.chaos': '混沌装备',
+  'equip.tab.gems': '宝石',
+  'equip.gems.stage': '第{n}阶段',
   'equip.chaos.prisms': '星界棱镜',
   'equip.chaos.random': '随机',
   'equip.chaos.fixed': '固定',

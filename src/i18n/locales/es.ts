@@ -97,6 +97,8 @@ const es: Record<TranslationKey, string> = {
   'equip.tab.talismans': 'Talismanes',
   'equip.tab.ee': 'Equipo Exclusivo',
   'equip.tab.chaos': 'Equipo del Caos',
+  'equip.tab.gems': 'Gemas',
+  'equip.gems.stage': 'Etapa {n}',
   'equip.chaos.prisms': 'Prismas astrales',
   'equip.chaos.random': 'Aleatorio',
   'equip.chaos.fixed': 'Fijo',

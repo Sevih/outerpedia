@@ -18,12 +18,13 @@ import {
 import { FilterPill } from '@/components/character/filters/FilterPill';
 import { img, CLASS_ORDER, ELEMENT_ORDER, inOrder } from '@/lib/images';
 import { SkillDescription } from '@/components/character/SkillDescription';
-import type { ChaosTabView } from '@/lib/data/equipment-detail';
+import type { ChaosTabView, GemsTabView } from '@/lib/data/equipment-detail';
 import {
   ChaosModuleCard,
   ChaosReactorCard,
   EECard,
   GearCard,
+  GemTable,
   PrismTable,
   SetCard,
   TalismanCard,
@@ -40,9 +41,12 @@ export interface BrowserLabels {
     talismans: string;
     ee: string;
     chaos: string;
+    gems: string;
   };
   /** Onglet Chaos : titres officiels des parties, « Random », préfixe « Lv. ». */
-  chaos: { reactor: string; module: string; prisms: string; random: string; lv: string };
+  chaos: { reactor: string; module: string; random: string; lv: string };
+  /** Onglet gemmes : titres des parties, gabarit de rang « Stage {n} ». */
+  gems: { gems: string; prisms: string; stage: string };
   search: string;
   /** Libellé accessible de la croix d'effacement de la recherche. */
   clear: string;
@@ -504,8 +508,8 @@ function PartTitle({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Onglet Chaos (patch 1.4.23) : Reactors, Modules par classe (filtre de classe
- * comme les autres onglets), puis les Astral Prisms par contenu.
+ * Onglet Chaos (patch 1.4.23) : Reactors, puis Modules par classe (filtre de
+ * classe comme les autres onglets).
  */
 export function ChaosTab({ data, labels }: { data: ChaosTabView; labels: BrowserLabels }) {
   const [klass, setKlass] = useState<string[]>([]);
@@ -568,8 +572,20 @@ export function ChaosTab({ data, labels }: { data: ChaosTabView; labels: Browser
             </div>
           ))}
       </section>
+    </div>
+  );
+}
+
+/** Onglet gemmes : toutes les gemmes (type × rang), puis les Astral Prisms par contenu. */
+export function GemsTab({ data, labels }: { data: GemsTabView; labels: BrowserLabels }) {
+  return (
+    <div className="space-y-8">
       <section className="space-y-4">
-        <PartTitle>{labels.chaos.prisms}</PartTitle>
+        <PartTitle>{labels.gems.gems}</PartTitle>
+        <GemTable table={data.gems} stageLabel={labels.gems.stage} />
+      </section>
+      <section className="space-y-4">
+        <PartTitle>{labels.gems.prisms}</PartTitle>
         <SkillDescription
           desc={data.prismDesc}
           className="text-content-muted text-sm whitespace-pre-line"
@@ -594,6 +610,7 @@ export function EquipmentBrowser({
   talismans,
   ee,
   chaos,
+  gems,
   labels,
 }: {
   weapons: GearRow[];
@@ -602,6 +619,7 @@ export function EquipmentBrowser({
   talismans: GearRow[];
   ee: EERow[];
   chaos: ChaosTabView;
+  gems: GemsTabView;
   labels: BrowserLabels;
 }) {
   return (
@@ -631,6 +649,7 @@ export function EquipmentBrowser({
           label: labels.tabs.chaos,
           content: <ChaosTab data={chaos} labels={labels} />,
         },
+        { id: 'gems', label: labels.tabs.gems, content: <GemsTab data={gems} labels={labels} /> },
       ]}
     />
   );

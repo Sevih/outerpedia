@@ -4,9 +4,12 @@
  * valeurs en commentaire sont celles du jour, pour le lecteur.
  */
 import { describe, expect, it } from 'vitest';
+import { getGems } from '@/lib/data/gems';
+import { getCatalogEntry } from '@/lib/data/items';
 import {
   allEquipmentSlugs,
   getChaosTabView,
+  getGemsTabView,
   getEquipmentDetail,
 } from '@/lib/data/equipment-detail';
 import {
@@ -136,11 +139,28 @@ describe('Chaos — fiche Module', () => {
   });
 });
 
-describe('Chaos — onglet /equipment', () => {
-  it('compte : tous les Reactors, tous les Modules, un prisme par cellule', () => {
-    const view = getChaosTabView('en', (c) => c);
+describe('onglets Chaos et gemmes de /equipment', () => {
+  it('Chaos : tous les Reactors, tous les Modules', () => {
+    const view = getChaosTabView('en');
     expect(view.reactors).toHaveLength(getChaosReactorFile().items.length);
     expect(view.modules).toHaveLength(getChaosModuleFile().items.length);
+  });
+
+  it('gemmes : une cellule par gemme (type × rang), nom et icône du catalogue', () => {
+    const { gems } = getGemsTabView('en', (c) => c);
+    const cells = gems.rows.flatMap((r) => r.cells).filter(Boolean);
+    // Aujourd'hui : 54 gemmes, 9 types × 6 rangs.
+    expect(cells).toHaveLength(Object.keys(getGems()).length);
+    const atk1 = cells.find((c) => c!.id === '15001')!;
+    expect(atk1.name).toBe(getCatalogEntry('15001')!.name.en);
+    expect(atk1.icon).toBe(getCatalogEntry('15001')!.icon);
+    // `v` en dixièmes quand `ap` = OAT_RATE (ATK 3 → 0.3%).
+    const raw = getGems()['15001'].v;
+    expect(atk1.value).toBe(`${raw / 10}%`);
+  });
+
+  it('gemmes : un prisme par cellule, sous les gemmes', () => {
+    const view = getGemsTabView('en', (c) => c);
     const cells = view.prisms.flatMap((t) => t.rows.flatMap((r) => r.cells)).filter(Boolean);
     expect(cells).toHaveLength(new Set(cells.map((c) => c!.id)).size);
     // Aujourd'hui : 4 Reactors, 16 Modules, 60 prismes (2 contenus × 6 stats × 5 éléments).

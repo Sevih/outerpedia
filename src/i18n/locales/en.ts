@@ -105,6 +105,8 @@ const en = {
   'equip.tab.talismans': 'Talismans',
   'equip.tab.ee': 'Exclusive Equipment',
   'equip.tab.chaos': 'Chaos Gear',
+  'equip.tab.gems': 'Gems',
+  'equip.gems.stage': 'Stage {n}',
   'equip.chaos.prisms': 'Astral Prisms',
   'equip.chaos.random': 'Random',
   'equip.chaos.fixed': 'Fixed',

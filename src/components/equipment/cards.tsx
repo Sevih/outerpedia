@@ -439,6 +439,76 @@ export interface PrismTableView {
   }[];
 }
 
+/** Tableau des gemmes : lignes = type de stat, colonnes = rang (Stage). */
+export interface GemTableView {
+  stages: number[];
+  rows: {
+    type: string;
+    key: string;
+    label: string;
+    /** Une gemme par rang (`null` si le jeu n'en a pas). */
+    cells: ({ id: string; name: string; icon: string; grade: string; value: string } | null)[];
+  }[];
+}
+
+/** Tableau des gemmes, dans le style du tableau des prismes. */
+export function GemTable({ table, stageLabel }: { table: GemTableView; stageLabel: string }) {
+  return (
+    <div className="card overflow-x-auto rounded-xl p-4">
+      <table className="w-full min-w-2xl border-collapse text-xs">
+        <thead>
+          <tr className="border-line-subtle border-b">
+            <th />
+            {table.stages.map((st) => (
+              <th key={st} className="px-2 py-1.5 text-left font-semibold whitespace-nowrap">
+                {stageLabel.replace('{n}', String(st))}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((r) => (
+            <tr key={r.type} className="border-line-subtle border-b last:border-b-0">
+              <th className="py-1.5 pr-2 text-left font-semibold whitespace-nowrap">
+                <span className="inline-flex items-center gap-1">
+                  {STAT_ICON[r.key] && (
+                    <img
+                      src={img.statIcon(STAT_ICON[r.key])}
+                      alt=""
+                      aria-hidden
+                      className="h-3.5 w-3.5"
+                      width={14}
+                      height={14}
+                    />
+                  )}
+                  {r.label}
+                </span>
+              </th>
+              {r.cells.map((c, i) => (
+                <td key={c?.id ?? i} className="px-2 py-1.5" data-gem={c ? c.id : undefined}>
+                  {c ? (
+                    <span className="inline-flex items-center gap-1.5" title={c.name}>
+                      <EquipmentIcon
+                        src={img.item(c.icon)}
+                        grade={c.grade}
+                        alt={c.name}
+                        size={32}
+                      />
+                      <span className="text-content-strong font-mono font-semibold">{c.value}</span>
+                    </span>
+                  ) : (
+                    '—'
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /** Tuile d'un objet Chaos : les icônes vivent sous `images/items/`. */
 function ChaosTile({
   row,

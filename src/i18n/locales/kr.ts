@@ -95,6 +95,8 @@ const kr: Record<TranslationKey, string> = {
   'equip.tab.talismans': '부적',
   'equip.tab.ee': '전용장비',
   'equip.tab.chaos': '카오스 장비',
+  'equip.tab.gems': '보석',
+  'equip.gems.stage': '{n}단계',
   'equip.chaos.prisms': '아스트럴 프리즘',
   'equip.chaos.random': '랜덤',
   'equip.chaos.fixed': '고정',

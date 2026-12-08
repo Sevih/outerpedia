@@ -1,13 +1,15 @@
 // @vitest-environment happy-dom
 /**
- * Rendu de l'onglet Chaos de /equipment et des fiches Chaos (B80) sur la donnée
- * réelle : chaque Reactor, chaque Module et chaque prisme apparaît.
+ * Rendu des onglets Chaos et gemmes de /equipment et des fiches Chaos (B80) sur
+ * la donnée réelle : chaque Reactor, chaque Module, chaque gemme et chaque prisme
+ * apparaît, les prismes dans l'onglet gemmes seulement.
  */
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { ChaosTab, type BrowserLabels } from './EquipmentBrowser';
+import { ChaosTab, GemsTab, type BrowserLabels } from './EquipmentBrowser';
 import { ChaosDetail, type ChaosDetailLabels } from './ChaosDetail';
-import { getChaosTabView, getEquipmentDetail } from '@/lib/data/equipment-detail';
+import { getChaosTabView, getEquipmentDetail, getGemsTabView } from '@/lib/data/equipment-detail';
+import { getGems } from '@/lib/data/gems';
 import { getAstralPrisms, getChaosModules, getChaosReactors } from '@/lib/data/equipment-chaos';
 
 const LABELS = {
@@ -16,10 +18,10 @@ const LABELS = {
   chaos: {
     reactor: 'Chaos Reactor',
     module: 'Chaos Module',
-    prisms: 'Astral Prisms',
     random: 'Random',
     lv: 'Lv.',
   },
+  gems: { gems: 'Gems', prisms: 'Astral Prisms', stage: 'Stage {n}' },
 } as unknown as BrowserLabels;
 
 const DETAIL_LABELS: ChaosDetailLabels = {
@@ -36,18 +38,30 @@ const DETAIL_LABELS: ChaosDetailLabels = {
 const count = (html: string, needle: string) => html.split(needle).length - 1;
 
 describe('onglet Chaos', () => {
-  const html = renderToStaticMarkup(
-    <ChaosTab data={getChaosTabView('en', (c) => c)} labels={LABELS} />,
-  );
+  const html = renderToStaticMarkup(<ChaosTab data={getChaosTabView('en')} labels={LABELS} />);
 
-  it('rend une carte par Reactor et par Module, une cellule par prisme', () => {
+  it('rend une carte par Reactor et par Module, aucun prisme', () => {
     for (const x of [...getChaosReactors(), ...getChaosModules()])
       expect(count(html, `href="/equipment/${x.slug}"`)).toBe(1);
-    expect(count(html, 'data-prism=')).toBe(getAstralPrisms().prisms.length);
+    expect(count(html, 'data-prism=')).toBe(0);
   });
 
   it('les tuiles pointent vers images/items (icônes du jeu)', () => {
     expect(html).toContain('/images/items/TI_Reactor_Attack.webp');
+  });
+});
+
+describe('onglet gemmes', () => {
+  const html = renderToStaticMarkup(
+    <GemsTab data={getGemsTabView('en', (c) => c)} labels={LABELS} />,
+  );
+
+  it('rend une cellule par gemme puis une par prisme, gemmes en premier', () => {
+    expect(count(html, 'data-gem=')).toBe(Object.keys(getGems()).length);
+    expect(count(html, 'data-prism=')).toBe(getAstralPrisms().prisms.length);
+    expect(html.indexOf('data-gem=')).toBeLessThan(html.indexOf('data-prism='));
+    expect(html).toContain('/images/items/TI_GEM_ATK_1.webp');
+    expect(html).toContain('Stage 6');
   });
 });
 

@@ -97,6 +97,8 @@ const fr: Record<TranslationKey, string> = {
   'equip.tab.talismans': 'Talismans',
   'equip.tab.ee': 'Équipement exclusif',
   'equip.tab.chaos': 'Équipement du chaos',
+  'equip.tab.gems': 'Gemmes',
+  'equip.gems.stage': 'Rang {n}',
   'equip.chaos.prisms': 'Prismes astraux',
   'equip.chaos.random': 'Aléatoire',
   'equip.chaos.fixed': 'Fixe',
