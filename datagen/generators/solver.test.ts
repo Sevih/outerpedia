@@ -519,6 +519,22 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
       },
     },
   },
+  'chaos-module-options.json': {
+    rec: {
+      obj: {
+        group: '*',
+        classLimit: '*',
+        effect: '*',
+        level: '*',
+        weight: '*',
+        buffId: '*',
+        name: '*',
+        desc: '*',
+        combatOnly: '*',
+        combatEffects: { arr: COMBAT_EFFECT },
+      },
+    },
+  },
   'singularity-options.json': {
     rec: { obj: { st: '*', ap: '*', v: '*', name: '*', desc: '*', combatOnly: '*' } },
   },
@@ -577,9 +593,10 @@ const SHAPE_RULE =
 /**
  * Déclarés mais pas encore promus (`datagen:promote --apply`, geste de Sevih) :
  * absents du committé sans casser le test, vérifiés dès qu'ils y sont. A83 :
- * `items.json` (l'entrée peut partir une fois la table committée).
+ * `items.json` (l'entrée peut partir une fois la table committée). 1.4.23 :
+ * `chaos-module-options.json` (idem après la promotion du patch).
  */
-const AWAITING_PROMOTION = new Set(['items.json']);
+const AWAITING_PROMOTION = new Set(['items.json', 'chaos-module-options.json']);
 
 describe('solver — forme du contrat (clés déclarées, règle (a) → (b) → (c))', () => {
   const dir = resolve('data/generated/solver');

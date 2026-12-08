@@ -66,6 +66,9 @@ import { buildEtherRankings } from './generators/ether-rankings';
 import { buildGearIcons, buildShopPriorities } from './generators/shop-priorities';
 import { buildTimegateResources } from './generators/timegate-resources';
 import { buildHeroGrowth } from './generators/hero-growth';
+import { buildChaosModule, buildChaosReactor } from './generators/chaos-equipment';
+import { buildAstralPrisms } from './generators/astral-prisms';
+import { buildPersonalGift } from './generators/personal-gift';
 import { buildEffectGlossary, unknownFamilyTypes } from './lib/effects';
 import { loadEffectFilters, validateEffectFilters } from './curated/effect-filters';
 import {
@@ -316,6 +319,12 @@ async function main(): Promise<void> {
   await writeJson('equipment/enhance.json', buildEnhanceRules());
   await writeJson('progression.json', buildProgression());
   await writeJson('quirks.json', buildQuirks());
+  // Patch 1.4.23 : équipement Chaos, Astral Prisms et Personal Gift — décrits à
+  // part (le moteur damage ne les modélise pas encore, cf. en-têtes).
+  await writeJson('equipment/chaos-reactor.json', buildChaosReactor());
+  await writeJson('equipment/chaos-module.json', buildChaosModule());
+  await writeJson('astral-prisms.json', buildAstralPrisms());
+  await writeJson('personal-gift.json', buildPersonalGift());
   const equipCurated = loadEquipmentCurated();
   const curatedIssues = validateEquipmentCurated(equipCurated);
   if (curatedIssues.length) {

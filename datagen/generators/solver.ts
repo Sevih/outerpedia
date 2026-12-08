@@ -44,6 +44,9 @@
  * `ST_KILL_AP`) gagnent `st`, `ap`, `f` (`OptionFactor`) et `max`
  * (`OptionMaxValue`) à côté de `buffId` : la ligne Hit AP / Kill AP de l'EE
  * dès +1 vaut min(niveau × `f`, `max`), hors fiche et hors CP.
+ * `chaos-module-options.json` (ajout 1.4.23, 08/12/2026, `schema` inchangé) = les
+ * options des Chaos Modules par `ID` de ligne d'`ItemSpecialOptionTemplet` (la
+ * valeur de `WSItemData.SpecialOptionID`), cf. `chaosModuleOptionsOf`.
  * `items.json` (ajout A83, `schema` inchangé) = tout objet d'`ItemTemplet` absent
  * d'`equipment.json` (matériaux, consommables, boîtes…) : nom EN, icône, type,
  * sous-type et grade bruts, vente (`solverItems`) — de quoi nommer un gain.
@@ -1059,6 +1062,41 @@ export function buildSolver(inputs: {
     string,
     { levelThreshold: number; st?: string; ap?: string; v: number }[]
   > = {};
+  // Options de Chaos Module (ajout 1.4.23, `schema` inchangé) : une entrée par
+  // LIGNE d'`ItemSpecialOptionTemplet` des groupes portés par un Module
+  // (`SpecialOptionGroupID`), clé = `ID` de ligne = `WSItemData.SpecialOptionID`
+  // d'un Module en jeu. `level` 1 = le plus fort ; `classLimit` = `CCT_*` brut ;
+  // `effect` = clé de l'effet commune à ses niveaux (`DescID` sans le niveau) ;
+  // `combatOnly` = `!isStatSheetBuff` (aucun au 08/12/2026 : effets de combat) ;
+  // `combatEffects` = le buff déplié comme ceux des sets. Le client les ignore
+  // en PvP et en RTA (`IsChaosGrowthExcludedContent`).
+  function chaosModuleOptionsOf(items: Row[], rows: Row[]): Record<string, unknown> {
+    const classOfGroup = new Map<string, string>();
+    for (const it of items)
+      if (it.ItemSubType === 'ITS_EQUIP_CHAOS_MODULE' && it.SpecialOptionGroupID)
+        classOfGroup.set(it.SpecialOptionGroupID, it.ClassLimit ?? 'CCT_NONE');
+    const out: Record<string, unknown> = {};
+    for (const s of rows) {
+      const classLimit = classOfGroup.get(s.GroupID ?? '');
+      if (!classLimit) continue;
+      const buff = s.BuffID ? buffByID.get(s.BuffID) : undefined;
+      if (s.OptionType !== 'IOT_BUFF' || !s.BuffID || !buff)
+        throw new Error(`solver : option de Chaos Module ${s.ID} sans buff résolu`);
+      out[s.ID] = {
+        group: s.GroupID,
+        classLimit,
+        effect: String(s.DescID ?? '').replace(/_\d+$/, ''),
+        level: Number(s.Level),
+        weight: Number(s.Rate),
+        buffId: s.BuffID,
+        name: textSkill.get(s.NameID ?? '') ?? null,
+        desc: textSkill.get(s.DescID ?? '') ?? null,
+        combatOnly: !isStatSheetBuff(buff),
+        combatEffects: combatEffectsOf(s.BuffID, 1),
+      };
+    }
+    return out;
+  }
   for (const s of specialOptRows) {
     const initialDesc = textItem.get(s.DescID ?? '') ?? textItem.get(s.SimpleDescID ?? '') ?? null;
     const g = (sets[s.GroupID ?? ''] ??= {
@@ -1163,6 +1201,7 @@ export function buildSolver(inputs: {
   }
   emit('sets.json', sets);
   emit('singularity-options.json', singularityOptions);
+  emit('chaos-module-options.json', chaosModuleOptionsOf(itemTemplet, specialOptRows));
   emit('ee-passives.json', eePassives);
 
   // ---- equipment-passives : texte du passif par palier de breakthrough ----

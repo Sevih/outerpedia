@@ -93,9 +93,11 @@ const CATEGORY: Record<string, { key: QuirkCategory['key']; order: number }> = {
 const ELEMENTS = ['earth', 'water', 'fire', 'light', 'dark'];
 const CLASSES = ['', 'defender', 'striker', 'ranger', 'mage', 'healer'];
 
-export function buildQuirks(): QuirksData {
-  const groups = loadTable('CharacterAwakeningTemplet');
-  const nodes = loadTable('CharacterAwakeningNodeTemplet');
+/**
+ * Constructeur de nœud d'arbre d'éveil (coût, effet par niveau, grille, textes),
+ * partagé avec le Personal Gift (`personal-gift.ts`, mêmes tables).
+ */
+export function makeQuirkNodeBuilder(): (n: Row) => QuirkNode {
   const text = loadTextIndex('TextSystem');
 
   // Index des buffs par `BuffID` : la magnitude d'un nœud `IOT_BUFF` (ex.
@@ -139,13 +141,6 @@ export function buildQuirks(): QuirksData {
   for (const arr of levelsByLG.values())
     arr.sort((a, b) => num(a.AwakeningLevel) - num(b.AwakeningLevel));
 
-  // Nœuds indexés par groupe d'arbre.
-  const nodesByGroup = new Map<string, Row[]>();
-  for (const n of nodes) {
-    const k = n.AwakeningGroupID ?? '';
-    (nodesByGroup.get(k) ?? nodesByGroup.set(k, []).get(k)!).push(n);
-  }
-
   const buildNode = (n: Row): QuirkNode => {
     const levels: QuirkLevel[] = (levelsByLG.get(n.AwakeningLevelGroupID ?? '') ?? []).map((r) => {
       const ids = splitCsv(r.RequireItemID ?? '');
@@ -183,6 +178,20 @@ export function buildQuirks(): QuirksData {
       levels,
     };
   };
+  return buildNode;
+}
+
+export function buildQuirks(): QuirksData {
+  const groups = loadTable('CharacterAwakeningTemplet');
+  const nodes = loadTable('CharacterAwakeningNodeTemplet');
+  const buildNode = makeQuirkNodeBuilder();
+
+  // Nœuds indexés par groupe d'arbre.
+  const nodesByGroup = new Map<string, Row[]>();
+  for (const n of nodes) {
+    const k = n.AwakeningGroupID ?? '';
+    (nodesByGroup.get(k) ?? nodesByGroup.set(k, []).get(k)!).push(n);
+  }
 
   const categories: QuirkCategory[] = [];
   for (const g of groups) {

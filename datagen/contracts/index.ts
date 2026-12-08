@@ -175,6 +175,22 @@ export type {
   QuirkLevel,
 } from '../generators/quirks';
 export type { ItemSources } from '../generators/sources';
+// Patch 1.4.23 (08/12/2026) : fichiers AJOUTÉS, hors moteur damage.
+export type {
+  ChaosItem,
+  ChaosReactorFile,
+  ChaosReactorItem,
+  ChaosReactorOption,
+  ChaosModuleFile,
+  ChaosModuleItem,
+  ChaosModuleOption,
+} from '../generators/chaos-equipment';
+export type {
+  AstralPrismsFile,
+  AstralPrism,
+  AstralPrismBuffLevel,
+} from '../generators/astral-prisms';
+export type { PersonalGiftFile } from '../generators/personal-gift';
 export type {
   MonadNode,
   MonadNodeType,
