@@ -1002,9 +1002,9 @@ function moduleModel(item: ChaosModuleView, lang: Lang): DetailModel {
  * Onglet Chaos de `/equipment` : Reactors puis Modules (par classe, ordre du
  * jeu) en `GearRow`, rendus par la `GearCard` des autres onglets — tuile sous
  * `images/items/`, stats possibles en ligne de stats, lignes et effets en
- * lignes d'effet, à leur valeur max. `labels` : « Random ».
+ * lignes d'effet, à leur valeur max. `labels` : gabarit « {n} at random ».
  */
-export function getChaosTabView(lang: Lang, labels: { random: string }): GearRow[] {
+export function getChaosTabView(lang: Lang, labels: { atRandom: string }): GearRow[] {
   const reactors: GearRow[] = getChaosReactors().map((r) => {
     const blocks = reactorLineBlocks(r, lang);
     return {
@@ -1017,14 +1017,14 @@ export function getChaosTabView(lang: Lang, labels: { random: string }): GearRow
       stars: [],
       classLimits: [],
       mainStats: [...new Set(blocks.flatMap((b) => b.rows.map((row) => row.key)))],
-      // Lignes fixes : stat et valeur. Lignes tirées : « Random ×n », puis chaque
+      // Lignes fixes : stat et valeur. Lignes tirées : « n at random », puis chaque
       // option possible à sa valeur max (rang le plus fort) et, pour une option
       // élémentaire, ses éléments. Les rangs sont sur la fiche.
       effects: blocks.flatMap((b) =>
         b.fixed
           ? [{ texts: [`${b.rows[0]?.key} ${b.rows[0]?.high}`] }]
           : [
-              { label: `${labels.random} ×${b.lines.length}`, texts: [] },
+              { label: labels.atRandom.replace('{n}', String(b.lines.length)), texts: [] },
               ...b.rows.map((row) => ({
                 texts: [`${row.key} ${row.high}`],
                 ...(row.elements.length ? { elements: row.elements } : {}),

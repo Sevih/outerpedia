@@ -101,9 +101,8 @@ export default async function EquipmentDetailPage({
           model={model}
           labels={{
             kind: t(`page.equipment.kind.${model.kind}` as TranslationKey),
-            line: t('equip.chaos.line'),
             fixed: t('equip.chaos.fixed'),
-            random: t('equip.chaos.random'),
+            atRandom: t('equip.chaos.atRandom'),
           }}
         />
       </div>

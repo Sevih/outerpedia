@@ -99,9 +99,8 @@ const jp: Record<TranslationKey, string> = {
   'equip.tab.gems': 'ジェム',
   'equip.gems.stage': 'ランク{n}',
   'equip.chaos.prisms': 'アストラルプリズム',
-  'equip.chaos.random': 'ランダム',
   'equip.chaos.fixed': '固定',
-  'equip.chaos.line': 'オプション{n}',
+  'equip.chaos.atRandom': 'ランダムで{n}個',
   'equip.chaos.content.singularity': '次元特異点',
   'equip.chaos.content.chaosRift': 'カオスリフト',
   'equip.prisms.guide':

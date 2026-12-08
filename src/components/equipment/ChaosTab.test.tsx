@@ -41,16 +41,15 @@ const LABELS = {
 
 const DETAIL_LABELS: ChaosDetailLabels = {
   kind: 'Chaos Reactor',
-  line: 'Line {n}',
   fixed: 'Fixed',
-  random: 'Random',
+  atRandom: '{n} at random',
 };
 
 const count = (html: string, needle: string) => html.split(needle).length - 1;
 
 describe('onglet Chaos', () => {
   const html = renderToStaticMarkup(
-    <GearTab rows={getChaosTabView('en', { random: 'Random' })} labels={LABELS} />,
+    <GearTab rows={getChaosTabView('en', { atRandom: '{n} at random' })} labels={LABELS} />,
   );
 
   it('rend une carte par Reactor et par Module, aucun prisme', () => {
@@ -135,7 +134,8 @@ describe('fiches Chaos', () => {
   it('Reactor : un tableau par bloc, colonnes E → SSS, une cellule par rang du pool', () => {
     const r = getChaosReactors().find((x) => x.grade === 'unique' && !x.fixed)!;
     const html = detailHtml(r.slug);
-    expect(html).toContain('Line 1, Line 2, Line 3 · Random');
+    expect(html).toContain('>3 at random<');
+    expect(html).not.toContain('Line ');
     expect(count(html, '<table')).toBe(1);
     expect(cols(html)).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
     // En-têtes : les lettres du jeu, dans l'ordre, en couleur.
@@ -149,16 +149,22 @@ describe('fiches Chaos', () => {
     expect(html).not.toContain('Grade');
   });
 
-  it('Reactor Epic : 5 colonnes, seulement les rangs qui existent (E → A)', () => {
+  it('Reactor Epic : 5 colonnes, seulement les rangs qui existent (E → A), « 2 at random »', () => {
     const r = getChaosReactors().find((x) => x.grade === 'rare' && !x.fixed)!;
-    expect(cols(detailHtml(r.slug))).toEqual([10, 9, 8, 7, 6]);
+    const html = detailHtml(r.slug);
+    expect(cols(html)).toEqual([10, 9, 8, 7, 6]);
+    expect(html).toContain('>2 at random<');
   });
 
-  it('Reactor à lignes fixes : pas de tableau, la lettre et la valeur', () => {
+  it('Reactor à lignes fixes : UNE section « Fixed », pas de tableau, la lettre et la valeur', () => {
     const r = getChaosReactors().find((x) => x.slug === 'starter-reactor-ver-1-0')!;
     const html = detailHtml(r.slug);
     expect(count(html, '<table')).toBe(0);
+    expect(count(html, '<section')).toBe(1);
+    expect(count(html, '>Fixed<')).toBe(1);
+    expect(count(html, 'data-rank-row=')).toBe(r.optionGroups.length);
     expect(cells(html)).toBe(r.optionGroups.length);
+    expect(html).not.toContain('at random');
   });
 
   it('Module : un tableau, une ligne par effet, colonnes E → SSS (Epic : AA → SSS)', () => {

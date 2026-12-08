@@ -180,15 +180,17 @@ describe('Chaos — fiche Module', () => {
 
 describe('onglets Chaos et gemmes de /equipment', () => {
   it('Chaos : tous les Reactors puis tous les Modules, en lignes de carte', () => {
-    const rows = getChaosTabView('en', { random: 'Random' });
+    const rows = getChaosTabView('en', { atRandom: '{n} at random' });
     const nR = getChaosReactorFile().items.length;
     expect(rows).toHaveLength(nR + getChaosModuleFile().items.length);
     expect(rows.slice(0, nR).every((r) => r.classLimits.length === 0)).toBe(true);
     expect(rows.slice(nR).every((r) => r.classLimits.length === 1)).toBe(true);
-    // Reactor à pool tiré : « Random ×3 » ; à lignes fixes : stat + valeur.
+    // Reactor à pool tiré : « 3 at random », comme sa fiche ; à lignes fixes : stat + valeur.
     const legendary = rows.find((r) => r.slug === 'chaos-reactor-legendary')!;
     // puis chaque option possible à sa valeur max, éléments pour les options élémentaires.
-    expect(legendary.effects[0]).toEqual({ label: 'Random ×3', texts: [] });
+    expect(legendary.effects[0]).toEqual({ label: '3 at random', texts: [] });
+    const epic = rows.find((r) => r.slug === 'chaos-reactor-epic')!;
+    expect(epic.effects[0]).toEqual({ label: '2 at random', texts: [] });
     const lines = legendary.effects.slice(1);
     expect(lines).toHaveLength(detail('chaos-reactor-legendary').reactorLines![0].rows.length);
     expect(lines).toContainEqual({ texts: ['ATK% 20%'] });

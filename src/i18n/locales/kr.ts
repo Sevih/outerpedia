@@ -98,9 +98,8 @@ const kr: Record<TranslationKey, string> = {
   'equip.tab.gems': '보석',
   'equip.gems.stage': '{n}단계',
   'equip.chaos.prisms': '아스트럴 프리즘',
-  'equip.chaos.random': '랜덤',
   'equip.chaos.fixed': '고정',
-  'equip.chaos.line': '옵션 {n}',
+  'equip.chaos.atRandom': '무작위 {n}개',
   'equip.chaos.content.singularity': '차원 특이점',
   'equip.chaos.content.chaosRift': '카오스 리프트',
   'equip.prisms.guide':

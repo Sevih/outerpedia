@@ -199,7 +199,7 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
     .sort((a, b) => a.charName.localeCompare(b.charName));
 
   // Équipement Chaos (patch 1.4.23) : Reactors, Modules ; gemmes et Astral Prisms.
-  const chaos = getChaosTabView(lang, { random: t('equip.chaos.random') });
+  const chaos = getChaosTabView(lang, { atRandom: t('equip.chaos.atRandom') });
   const gems = getGemsTabView(lang, (content) =>
     t(`equip.chaos.content.${content}` as TranslationKey),
   );

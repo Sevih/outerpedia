@@ -100,9 +100,8 @@ const fr: Record<TranslationKey, string> = {
   'equip.tab.gems': 'Gemmes',
   'equip.gems.stage': 'Rang {n}',
   'equip.chaos.prisms': 'Prismes astraux',
-  'equip.chaos.random': 'Aléatoire',
   'equip.chaos.fixed': 'Fixe',
-  'equip.chaos.line': 'Ligne {n}',
+  'equip.chaos.atRandom': '{n} au hasard',
   'equip.chaos.content.singularity': 'Singularité dimensionnelle',
   'equip.chaos.content.chaosRift': 'Faille du chaos',
   'equip.prisms.guide':

@@ -98,9 +98,8 @@ const zh: Record<TranslationKey, string> = {
   'equip.tab.gems': '宝石',
   'equip.gems.stage': '第{n}阶段',
   'equip.chaos.prisms': '星界棱镜',
-  'equip.chaos.random': '随机',
   'equip.chaos.fixed': '固定',
-  'equip.chaos.line': '属性{n}',
+  'equip.chaos.atRandom': '随机{n}个',
   'equip.chaos.content.singularity': '次元奇点',
   'equip.chaos.content.chaosRift': '混沌裂隙',
   'equip.prisms.guide':

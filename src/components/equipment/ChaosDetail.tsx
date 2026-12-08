@@ -16,10 +16,10 @@ import { ElementIcons } from './cards';
 export interface ChaosDetailLabels {
   /** Type localisé (« Chaos Reactor »). */
   kind: string;
-  /** Gabarit « Line {n} ». */
-  line: string;
+  /** Titre des lignes fixes (« Fixed »). */
   fixed: string;
-  random: string;
+  /** Gabarit des lignes tirées, « {n} at random ». */
+  atRandom: string;
 }
 
 /** Cadre de section, mêmes codes que les modules de la fiche équipement. */
@@ -68,15 +68,15 @@ const TH = 'text-content-subtle px-2 py-1.5 text-xs font-semibold whitespace-now
  * colonnes = lettres du jeu présentes, du plus faible au plus fort (E … SSS),
  * cellule = valeur (vide si la ligne n'a pas ce rang). Colonne de tête collante
  * pour le défilement horizontal sur mobile (fond opaque sous md, inutile au-delà).
- * Un seul rang en tout (ligne fixe, Starter) : pas de tableau, la lettre et la
- * valeur à côté de la tête. Pas de chances : le tirage est fait par le serveur, le
+ * Un seul rang par ligne (lignes fixes, effet fixe) : pas de tableau, la lettre et
+ * la valeur à côté de la tête. Pas de chances : le tirage est fait par le serveur, le
  * client ne dit pas comment les poids s'appliquent.
  */
 function RankTable({ rows }: { rows: RankRow[] }) {
   const cols = [
     ...new Map(rows.flatMap((r) => r.ranks).map((x) => [x.rank, x.grade])).entries(),
   ].sort((a, b) => b[0] - a[0]);
-  if (cols.length <= 1) {
+  if (rows.every((r) => r.ranks.length <= 1)) {
     return (
       <div className="space-y-2">
         {rows.map((r) => (
@@ -139,9 +139,9 @@ function RankTable({ rows }: { rows: RankRow[] }) {
 }
 
 function ReactorBlock({ block, labels }: { block: ReactorLineBlock; labels: ChaosDetailLabels }) {
-  const title = `${block.lines.map((n) => labels.line.replace('{n}', String(n))).join(', ')} · ${
-    block.fixed ? labels.fixed : labels.random
-  }`;
+  const title = block.fixed
+    ? labels.fixed
+    : labels.atRandom.replace('{n}', String(block.lines.length));
   return (
     <Section title={title}>
       <RankTable
@@ -187,16 +187,22 @@ export function ChaosDetail({ model, labels }: { model: DetailModel; labels: Cha
         </div>
       </div>
 
-      {chaos.reactorLines && (
-        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-          {chaos.reactorLines.map((b) => (
-            // Bloc tiré : tableau jusqu'à dix colonnes de rang, pleine largeur.
-            <div key={b.lines.join('-')} className={b.fixed ? 'grid' : 'grid md:col-span-2'}>
-              <ReactorBlock block={b} labels={labels} />
-            </div>
-          ))}
-        </div>
-      )}
+      {chaos.reactorLines &&
+        // Lignes tirées : un tableau par pool (« 3 at random »). Lignes fixes : une
+        // seule section « Fixed », une ligne par option (chacune a son pool d'une
+        // option, la liste « Line 1, Line 2 » n'apporte rien).
+        [
+          ...chaos.reactorLines.filter((b) => !b.fixed),
+          ...(chaos.reactorLines.some((b) => b.fixed)
+            ? [
+                {
+                  lines: chaos.reactorLines.filter((b) => b.fixed).flatMap((b) => b.lines),
+                  fixed: true,
+                  rows: chaos.reactorLines.filter((b) => b.fixed).flatMap((b) => b.rows),
+                },
+              ]
+            : []),
+        ].map((b) => <ReactorBlock key={b.lines.join('-')} block={b} labels={labels} />)}
 
       {chaos.moduleEffects && (
         <Section title={chaos.effectTitle ?? ''}>

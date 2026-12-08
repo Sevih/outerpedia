@@ -108,9 +108,9 @@ const en = {
   'equip.tab.gems': 'Gems',
   'equip.gems.stage': 'Stage {n}',
   'equip.chaos.prisms': 'Astral Prisms',
-  'equip.chaos.random': 'Random',
   'equip.chaos.fixed': 'Fixed',
-  'equip.chaos.line': 'Line {n}',
+  // « At Random » du jeu (SYS_ITEM_RANGE_OPTION_TOOLTIP) ; jp/kr/zh : compteur de SYS_ITEM_RANDOM_OPTION_01.
+  'equip.chaos.atRandom': '{n} at random',
   'equip.chaos.content.singularity': 'Dimensional Singularity',
   'equip.chaos.content.chaosRift': 'Chaos Rift',
   // Astral Prisms : textes du jeu cités tels quels (TextSystem SYS_GUIDE_EQUIP_PRISM_DESC_01, SYS_GUIDE_EQUIP_PRISM_DESC_02, SYS_PRISM_EQUIP_CHAIN_EFFECT, SYS_PRISM_EQUIP_CHAIN_EFFECT_2, SYS_PRISM_MERGE_TITLE, SYS_PRISM_MERGE_DESC, SYS_PRISM_CHANGE_OPTION_TITLE, SYS_PRISM_CHANGE_OPTION_TOOLTIP_002).
