@@ -251822,6 +251822,3486 @@
     "range": "all",
     "icon": "MT_Boss_Rage_Common_1"
   },
+  "800001": {
+    "id": "800001",
+    "name": {
+      "en": "Collapsing Dimension",
+      "jp": "崩壊する次元",
+      "kr": "붕괴하는 차원",
+      "zh": "崩塌的次元",
+      "fr": "Dimension en train de s'effondrer",
+      "es": "Dimensión en colapso"
+    },
+    "type": "monster_2",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_common_2_1": {
+            "c": "100%",
+            "v": "20000"
+          },
+          "very_hard_common_2_2": {
+            "c": "100%",
+            "v": "20000"
+          },
+          "very_hard_common_3": {
+            "c": "100%",
+            "v": "40%"
+          },
+          "very_hard_common_4": {
+            "c": "100%",
+            "v": "5%"
+          },
+          "very_hard_common_6": {
+            "c": "100%",
+            "v": "100%"
+          },
+          "very_hard_common_1": {
+            "c": "100%",
+            "v": "5%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) At the start of each turn, increases the caster's Attack by <color=#28d9ed>5%</color>. (Resets when Broken.)\\nReduces all enemies' Priority gain efficiency by <color=#28d9ed>40%</color>. At the end of an enemy's action, increases the caster's Priority by <color=#28d9ed>5%</color>.\\nIf the caster's Health is at or below <color=#28d9ed>40%</color>, their attacks do not trigger Counterattack, Revenge, or Agile Response.\\nDamage taken from Curse and Fixed Damage is capped at <color=#28d9ed>20000</color> each.",
+      "jp": "（パッシブ効果）毎ターン開始時、自分の攻撃力が<color=#28d9ed>5%</color>UPする。（ブレイク時にリセット）\\n敵全体の行動ゲージ増加効率が<color=#28d9ed>40%</color>DOWNし、敵の行動終了時に自分の行動ゲージが<color=#28d9ed>5%</color>UPする。\\n自分のHPが<color=#28d9ed>40%</color>以下の場合、自分のすべての攻撃で反撃・復讐・迅速対応が発動しない。\\n呪いと固定ダメージで受けるダメージはそれぞれ<color=#28d9ed>20000</color>を超えない。",
+      "kr": "(패시브 효과) 매턴 시작 시 자신의 공격력을 <color=#28d9ed>5%</color> 증가시킵니다.(브레이크 시 초기화).\\n적 전체의 행동 게이지 효율이 <color=#28d9ed>40%</color> 감소하고 적 행동 종료 후 자신의 행동 게이지가 <color=#28d9ed>5%</color> 증가합니다.\\n자신의 체력이 <color=#28d9ed>40%</color> 이하라면 자신의 모든 공격에 반격/복수/신속대응이 발생하지 않습니다.\\n저주 및 고정 피해로 받는 피해는 각각 <color=#28d9ed>20000</color>을 초과하지 않습니다.",
+      "zh": "（被动效果）每回合开始时，自身攻击力提高<color=#28d9ed>5%</color>。（破防时重置。）\\n所有敌人的行动值提升效率降低<color=#28d9ed>40%</color>。敌人行动结束后，自身行动值提高<color=#28d9ed>5%</color>。\\n自身生命值不高于<color=#28d9ed>40%</color>时，所有攻击均不会触发反击、复仇或迅速应对。\\n诅咒和固定伤害造成的伤害分别不超过<color=#28d9ed>20000</color>。",
+      "fr": "(Effet passif) Au début de chaque tour, augmente son ATQ de <color=#28d9ed>5 %</color>. (Réinitialisé en cas de rupture.)\\nRéduit de <color=#28d9ed>40 %</color> l'efficacité du gain de priorité de tous les ennemis. À la fin de l'action d'un ennemi, augmente sa jauge de priorité de <color=#28d9ed>5 %</color>.\\nSi ses PV sont inférieurs ou égaux à <color=#28d9ed>40 %</color>, ses attaques ne déclenchent ni Contre-ATQ, ni Vengeance, ni Réponse agile.\\nLes dégâts de malédiction et les dégâts fixes subis ne dépassent pas <color=#28d9ed>20000</color> chacun.",
+      "es": "(Efecto pasivo) Al comenzar cada turno, aumenta su Ataque un <color=#28d9ed>5%</color>. (Se reinicia al entrar en Ruptura).\\nReduce un <color=#28d9ed>40%</color> la eficacia del aumento de Prioridad de todos los enemigos. Al finalizar la acción de un enemigo, aumenta su Prioridad un <color=#28d9ed>5%</color>.\\nSi tiene un <color=#28d9ed>40%</color> de salud o menos, sus ataques no activan Contraataque, Venganza ni Respuesta Ágil.\\nEl daño recibido de Maldición y de Daño fijo no supera <color=#28d9ed>20000</color> en cada caso."
+    },
+    "icon": "MT_Passive_VerHard",
+    "effects": [
+      {
+        "family": "anti_heal",
+        "category": "buff",
+        "type": "BT_REVERSE_HEAL_CAP",
+        "target": "me",
+        "buff": "very_hard_common_2_1"
+      },
+      {
+        "family": "dot",
+        "category": "buff",
+        "type": "BT_DOT_CURSE_CAP",
+        "target": "me",
+        "buff": "very_hard_common_2_2"
+      },
+      {
+        "family": "gauge",
+        "category": "neutral",
+        "type": "BT_ACTION_GAUGE_ENHANCE",
+        "target": "enemy_team",
+        "buff": "very_hard_common_3"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_common_4",
+        "stat": "atk",
+        "mode": "up",
+        "label": "SYS_BUFF_ATTACK_UP"
+      },
+      {
+        "family": "trigger",
+        "category": "buff",
+        "type": "BT_SEAL_COUNTER",
+        "target": "me",
+        "buff": "very_hard_common_6"
+      },
+      {
+        "family": "gauge",
+        "category": "buff",
+        "type": "BT_ACTION_GAUGE",
+        "target": "me",
+        "buff": "very_hard_common_1",
+        "label": "SYS_BUFF_ACTION_GAUGE_UP"
+      }
+    ]
+  },
+  "800004": {
+    "id": "800004",
+    "name": {
+      "en": "Element of Chaos (Water)",
+      "jp": "混沌の元素（水）",
+      "kr": "혼돈의 원소 (수)",
+      "zh": "混沌元素（水）",
+      "fr": "Élément du chaos (Eau)",
+      "es": "Elemento del caos (Agua)"
+    },
+    "type": "monster_2",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_common_7_1": {
+            "c": "100%",
+            "v": "50%"
+          },
+          "very_hard_common_5_1": {
+            "c": "100%",
+            "v": "100%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Takes <color=#28d9ed>50%</color> more damage from <color=#28d9ed>Earth</color> targets and deals <color=#28d9ed>100%</color> less damage to them.",
+      "jp": "（パッシブ効果）<color=#28d9ed>地属性</color>の対象から受けるダメージが<color=#28d9ed>50%</color>UPし、与えるダメージが<color=#28d9ed>100%</color>DOWNする。",
+      "kr": "(패시브 효과) <color=#28d9ed>지속성</color> 대상에게 받는 피해가 <color=#28d9ed>50%</color> 증가하고 주는 피해는 <color=#28d9ed>100%</color> 감소합니다.",
+      "zh": "（被动效果）受到<color=#28d9ed>土属性</color>目标造成的伤害提升<color=#28d9ed>50%</color>，对其造成的伤害降低<color=#28d9ed>100%</color>。",
+      "fr": "(Effet passif) Augmente de <color=#28d9ed>50%</color> les dégâts subis de la part des cibles de type <color=#28d9ed>Terre</color> et réduit de <color=#28d9ed>100%</color> les dégâts qui leur sont infligés.",
+      "es": "(Efecto pasivo) Recibe un <color=#28d9ed>50%</color> más de daño de objetivos de <color=#28d9ed>Tierra</color> y les inflige un <color=#28d9ed>100%</color> menos de daño."
+    },
+    "icon": "MT_Passive_1_Water",
+    "effects": [
+      {
+        "family": "dmg_reduce",
+        "category": "neutral",
+        "type": "BT_DMG_REDUCE",
+        "target": "me",
+        "buff": "very_hard_common_7_1"
+      },
+      {
+        "family": "damage",
+        "category": "neutral",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_common_5_1"
+      }
+    ]
+  },
+  "800005": {
+    "id": "800005",
+    "name": {
+      "en": "Element of Chaos (Fire)",
+      "jp": "混沌の元素（火）",
+      "kr": "혼돈의 원소 (화)",
+      "zh": "混沌元素（火）",
+      "fr": "Élément du chaos (Feu)",
+      "es": "Elemento del caos (Fuego)"
+    },
+    "type": "monster_2",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_common_7_2": {
+            "c": "100%",
+            "v": "50%"
+          },
+          "very_hard_common_5_2": {
+            "c": "100%",
+            "v": "100%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Takes <color=#28d9ed>50%</color> more damage from <color=#28d9ed>Water</color> targets and deals <color=#28d9ed>100%</color> less damage to them.",
+      "jp": "（パッシブ効果）<color=#28d9ed>水属性</color>の対象から受けるダメージが<color=#28d9ed>50%</color>UPし、与えるダメージが<color=#28d9ed>100%</color>DOWNする。",
+      "kr": "(패시브 효과) <color=#28d9ed>수속성</color> 대상에게 받는 피해가 <color=#28d9ed>50%</color> 증가하고 주는 피해는 <color=#28d9ed>100%</color> 감소합니다.",
+      "zh": "（被动效果）受到<color=#28d9ed>水属性</color>目标造成的伤害提升<color=#28d9ed>50%</color>，对其造成的伤害降低<color=#28d9ed>100%</color>。",
+      "fr": "(Effet passif) Augmente de <color=#28d9ed>50%</color> les dégâts subis de la part des cibles de type <color=#28d9ed>Eau</color> et réduit de <color=#28d9ed>100%</color> les dégâts qui leur sont infligés.",
+      "es": "(Efecto pasivo) Recibe un <color=#28d9ed>50%</color> más de daño de objetivos de <color=#28d9ed>Agua</color> y les inflige un <color=#28d9ed>100%</color> menos de daño."
+    },
+    "icon": "MT_Passive_1_Fire",
+    "effects": [
+      {
+        "family": "dmg_reduce",
+        "category": "neutral",
+        "type": "BT_DMG_REDUCE",
+        "target": "me",
+        "buff": "very_hard_common_7_2"
+      },
+      {
+        "family": "damage",
+        "category": "neutral",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_common_5_2"
+      }
+    ]
+  },
+  "800006": {
+    "id": "800006",
+    "name": {
+      "en": "Element of Chaos (Earth)",
+      "jp": "混沌の元素（地）",
+      "kr": "혼돈의 원소 (지)",
+      "zh": "混沌元素（地）",
+      "fr": "Élément du chaos (Terre)",
+      "es": "Elemento del caos (Tierra)"
+    },
+    "type": "monster_2",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_common_7_3": {
+            "c": "100%",
+            "v": "50%"
+          },
+          "very_hard_common_5_3": {
+            "c": "100%",
+            "v": "100%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Takes <color=#28d9ed>50%</color> more damage from <color=#28d9ed>Fire</color> targets and deals <color=#28d9ed>100%</color> less damage to them.",
+      "jp": "（パッシブ効果）<color=#28d9ed>火属性</color>の対象から受けるダメージが<color=#28d9ed>50%</color>UPし、与えるダメージが<color=#28d9ed>100%</color>DOWNする。",
+      "kr": "(패시브 효과) <color=#28d9ed>화속성</color> 대상에게 받는 피해가 <color=#28d9ed>50%</color> 증가하고 주는 피해는 <color=#28d9ed>100%</color> 감소합니다.",
+      "zh": "（被动效果）受到<color=#28d9ed>火属性</color>目标造成的伤害提升<color=#28d9ed>50%</color>，对其造成的伤害降低<color=#28d9ed>100%</color>。",
+      "fr": "(Effet passif) Augmente de <color=#28d9ed>50%</color> les dégâts subis de la part des cibles de type <color=#28d9ed>Feu</color> et réduit de <color=#28d9ed>100%</color> les dégâts qui leur sont infligés.",
+      "es": "(Efecto pasivo) Recibe un <color=#28d9ed>50%</color> más de daño de objetivos de <color=#28d9ed>Fuego</color> y les inflige un <color=#28d9ed>100%</color> menos de daño."
+    },
+    "icon": "MT_Passive_1_Earth",
+    "effects": [
+      {
+        "family": "dmg_reduce",
+        "category": "neutral",
+        "type": "BT_DMG_REDUCE",
+        "target": "me",
+        "buff": "very_hard_common_7_3"
+      },
+      {
+        "family": "damage",
+        "category": "neutral",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_common_5_3"
+      }
+    ]
+  },
+  "800007": {
+    "id": "800007",
+    "name": {
+      "en": "Element of Chaos (Dark)",
+      "jp": "混沌の元素（闇）",
+      "kr": "혼돈의 원소 (암)",
+      "zh": "混沌元素（暗）",
+      "fr": "Élément du chaos (Ténèbres)",
+      "es": "Elemento del caos (Oscuro)"
+    },
+    "type": "monster_2",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_common_7_4": {
+            "c": "100%",
+            "v": "50%"
+          },
+          "very_hard_common_5_4": {
+            "c": "100%",
+            "v": "100%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Takes <color=#28d9ed>50%</color> more damage from <color=#28d9ed>Light</color> targets and deals <color=#28d9ed>100%</color> less damage to them.",
+      "jp": "（パッシブ効果）<color=#28d9ed>光属性</color>の対象から受けるダメージが<color=#28d9ed>50%</color>UPし、与えるダメージが<color=#28d9ed>100%</color>DOWNする。",
+      "kr": "(패시브 효과) <color=#28d9ed>명속성</color> 대상에게 받는 피해가 <color=#28d9ed>50%</color> 증가하고 주는 피해는 <color=#28d9ed>100%</color> 감소합니다.",
+      "zh": "（被动效果）受到<color=#28d9ed>光属性</color>目标造成的伤害提升<color=#28d9ed>50%</color>，对其造成的伤害降低<color=#28d9ed>100%</color>。",
+      "fr": "(Effet passif) Augmente de <color=#28d9ed>50%</color> les dégâts subis de la part des cibles de type <color=#28d9ed>Lumière</color> et réduit de <color=#28d9ed>100%</color> les dégâts qui leur sont infligés.",
+      "es": "(Efecto pasivo) Recibe un <color=#28d9ed>50%</color> más de daño de objetivos de <color=#28d9ed>Luz</color> y les inflige un <color=#28d9ed>100%</color> menos de daño."
+    },
+    "icon": "MT_Passive_1_Dark",
+    "effects": [
+      {
+        "family": "dmg_reduce",
+        "category": "neutral",
+        "type": "BT_DMG_REDUCE",
+        "target": "me",
+        "buff": "very_hard_common_7_4"
+      },
+      {
+        "family": "damage",
+        "category": "neutral",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_common_5_4"
+      }
+    ]
+  },
+  "800008": {
+    "id": "800008",
+    "name": {
+      "en": "Element of Chaos (Light)",
+      "jp": "混沌の元素（光）",
+      "kr": "혼돈의 원소 (명)",
+      "zh": "混沌元素（光）",
+      "fr": "Élément du chaos (Lumière)",
+      "es": "Elemento del caos (Luz)"
+    },
+    "type": "monster_2",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_common_7_5": {
+            "c": "100%",
+            "v": "50%"
+          },
+          "very_hard_common_5_5": {
+            "c": "100%",
+            "v": "100%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Takes <color=#28d9ed>50%</color> more damage from <color=#28d9ed>Dark</color> targets and deals <color=#28d9ed>100%</color> less damage to them.",
+      "jp": "（パッシブ効果）<color=#28d9ed>闇属性</color>の対象から受けるダメージが<color=#28d9ed>50%</color>UPし、与えるダメージが<color=#28d9ed>100%</color>DOWNする。",
+      "kr": "(패시브 효과) <color=#28d9ed>암속성</color> 대상에게 받는 피해가 <color=#28d9ed>50%</color> 증가하고 주는 피해는 <color=#28d9ed>100%</color> 감소합니다.",
+      "zh": "（被动效果）受到<color=#28d9ed>暗属性</color>目标造成的伤害提升<color=#28d9ed>50%</color>，对其造成的伤害降低<color=#28d9ed>100%</color>。",
+      "fr": "(Effet passif) Augmente de <color=#28d9ed>50%</color> les dégâts subis de la part des cibles de type <color=#28d9ed>Ténèbres</color> et réduit de <color=#28d9ed>100%</color> les dégâts qui leur sont infligés.",
+      "es": "(Efecto pasivo) Recibe un <color=#28d9ed>50%</color> más de daño de objetivos de <color=#28d9ed>Oscuro</color> y les inflige un <color=#28d9ed>100%</color> menos de daño."
+    },
+    "icon": "MT_Passive_1_Light",
+    "effects": [
+      {
+        "family": "dmg_reduce",
+        "category": "neutral",
+        "type": "BT_DMG_REDUCE",
+        "target": "me",
+        "buff": "very_hard_common_7_5"
+      },
+      {
+        "family": "damage",
+        "category": "neutral",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_common_5_5"
+      }
+    ]
+  },
+  "801001": {
+    "id": "801001",
+    "name": {
+      "en": "Flame of Desire",
+      "jp": "欲望の炎",
+      "kr": "욕망의 불꽃",
+      "zh": "欲望火花",
+      "fr": "Flamme du désir.",
+      "es": "Llama del Deseo"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1300,
+        "vars": {
+          "very_hard_ep1_1_1_1": {
+            "c": "100%",
+            "v": "40%"
+          },
+          "very_hard_ep1_1_1_2": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_hard_ep1_1_1_3": {
+            "c": "100%",
+            "v": "1"
+          },
+          "very_hard_ep1_1_1_4": {
+            "c": "100%",
+            "v": "1"
+          },
+          "very_hard_ep1_1_1_5": {
+            "c": "100%",
+            "v": "1"
+          },
+          "very_hard_ep1_1_1_6": {
+            "c": "100%",
+            "v": "1"
+          },
+          "very_hard_ep1_1_1_7": {
+            "c": "100%",
+            "v": "1"
+          },
+          "very_hard_ep1_1_1_8": {
+            "c": "100%",
+            "v": "1"
+          },
+          "very_hard_ep1_1_1_9": {
+            "c": "100%",
+            "v": "1"
+          },
+          "very_hard_ep1_1_1_10": {
+            "c": "100%",
+            "v": "1"
+          }
+        },
+        "tooltips": ["61", "1001"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks the frontmost enemy.\\nAfter attacking, increases this skill's damage by <color=#28d9ed>40%</color> and the caster's Priority by <color=#28d9ed>20%</color>.\\nFor each condition the target meets (not a <color=#28d9ed>Defender</color> or not a <color=#28d9ed>Water</color> enemy), reduces the caster's Ultimate Skill cooldown by <color=#28d9ed>1 turn</color> (up to 2 turns).",
+      "jp": "最前列の敵にダメージを与える。\\n攻撃後、このスキルのダメージが<color=#28d9ed>40%</color>UPし、自分の行動ゲージが<color=#28d9ed>20%</color>UPする。\\n対象が<color=#28d9ed>防御型</color>ではない場合、または<color=#28d9ed>水属性</color>ではない場合、該当する条件1つにつき自分の必殺スキルのスキルターンを<color=#28d9ed>1ターン</color>短縮する。（最大2ターン短縮）",
+      "kr": "가장 앞의 적을 공격합니다.\\n공격 후 이 스킬 피해가 <color=#28d9ed>40%</color> 증가하고 자신의 행동 게이지가 <color=#28d9ed>20%</color> 증가합니다.\\n대상이 <color=#28d9ed>방어형</color>이 아니거나 <color=#28d9ed>수속성</color>이 아닌 경우, 각각 자신의 필살기 쿨타임을 <color=#28d9ed>1턴</color> 감소시킵니다. (최대 2턴 감소)",
+      "zh": "攻击最前方的敌人。\\n攻击后，此技能的伤害提高<color=#28d9ed>40%</color>，自身行动值提高<color=#28d9ed>20%</color>。\\n若目标不是<color=#28d9ed>防御型</color>或不是<color=#28d9ed>水属性</color>，每满足一项条件，自身必杀技的冷却时间缩短<color=#28d9ed>1回合</color>（最多缩短2回合）。",
+      "fr": "Attaque l'ennemi le plus en avant.\\nAprès l'attaque, augmente les dégâts de cette compétence de <color=#28d9ed>40 %</color> et sa jauge de priorité de <color=#28d9ed>20 %</color>.\\nPour chaque condition remplie par la cible (ne pas être de type <color=#28d9ed>Défenseur</color> ou ne pas être d'élément <color=#28d9ed>Eau</color>), réduit la recharge de sa compétence ultime de <color=#28d9ed>1 tour</color> (jusqu'à 2 tours).",
+      "es": "Ataca al enemigo situado más al frente.\\nTras atacar, aumenta el daño de esta habilidad un <color=#28d9ed>40%</color> y su Prioridad un <color=#28d9ed>20%</color>.\\nPor cada condición que cumpla el objetivo (no ser <color=#28d9ed>Defensor</color> o no ser de <color=#28d9ed>Agua</color>), reduce en <color=#28d9ed>1 turno</color> el enfriamiento de su habilidad definitiva (hasta 2 turnos)."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_4024001",
+    "effects": [
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_ep1_1_1_1",
+        "label": "SYS_BUFF_DMG",
+        "caller": "first"
+      },
+      {
+        "family": "gauge",
+        "category": "buff",
+        "type": "BT_ACTION_GAUGE",
+        "target": "me",
+        "buff": "very_hard_ep1_1_1_2",
+        "label": "SYS_BUFF_ACTION_GAUGE_UP",
+        "caller": "first"
+      },
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "me",
+        "buff": "very_hard_ep1_1_1_3",
+        "label": "SYS_BUFF_COOLTIME_REDUCE",
+        "caller": "first"
+      },
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "me",
+        "buff": "very_hard_ep1_1_1_4",
+        "label": "SYS_BUFF_COOLTIME_REDUCE",
+        "caller": "first"
+      },
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "me",
+        "buff": "very_hard_ep1_1_1_5",
+        "label": "SYS_BUFF_COOLTIME_REDUCE",
+        "caller": "first"
+      },
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "me",
+        "buff": "very_hard_ep1_1_1_6",
+        "label": "SYS_BUFF_COOLTIME_REDUCE",
+        "caller": "first"
+      },
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "me",
+        "buff": "very_hard_ep1_1_1_7",
+        "label": "SYS_BUFF_COOLTIME_REDUCE",
+        "caller": "first"
+      },
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "me",
+        "buff": "very_hard_ep1_1_1_8",
+        "label": "SYS_BUFF_COOLTIME_REDUCE",
+        "caller": "first"
+      },
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "me",
+        "buff": "very_hard_ep1_1_1_9",
+        "label": "SYS_BUFF_COOLTIME_REDUCE",
+        "caller": "first"
+      },
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "me",
+        "buff": "very_hard_ep1_1_1_10",
+        "label": "SYS_BUFF_COOLTIME_REDUCE",
+        "caller": "first"
+      }
+    ]
+  },
+  "801003": {
+    "id": "801003",
+    "name": {
+      "en": "Gluttony",
+      "jp": "貪食",
+      "kr": "탐식",
+      "zh": "贪食",
+      "fr": "Gluttony",
+      "es": "Glotonería"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "cool": 7,
+        "startCool": 7,
+        "vars": {
+          "very_hard_ep1_1_3_1": {
+            "c": "100%",
+            "v": "100%"
+          },
+          "very_hard_ep1_1_3_2": {
+            "c": "100%",
+            "v": "100%"
+          },
+          "very_hard_ep1_1_3_3": {
+            "c": "100%",
+            "v": "100%"
+          },
+          "very_hard_ep1_1_3_4": {
+            "c": "100%",
+            "v": "100%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and deals <color=#28d9ed>100%</color> additional damage to targets that are not <color=#28d9ed>Water</color>.",
+      "jp": "敵全体にダメージを与え、<color=#28d9ed>水属性</color>ではない対象に<color=#28d9ed>100%</color>の追加ダメージを与える。",
+      "kr": "적 전체를 공격하고 대상이 <color=#28d9ed>수속성</color>이 아니라면 <color=#28d9ed>100%</color> 추가 피해를 줍니다.",
+      "zh": "攻击所有敌人，对非<color=#28d9ed>水属性</color>的目标额外造成<color=#28d9ed>100%</color>伤害。",
+      "fr": "Attaque tous les ennemis et inflige <color=#28d9ed>100 %</color> de dégâts supplémentaires aux cibles qui ne sont pas d'élément <color=#28d9ed>Eau</color>.",
+      "es": "Ataca a todos los enemigos e inflige un <color=#28d9ed>100%</color> de daño adicional a los objetivos que no sean de <color=#28d9ed>Agua</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_4024001",
+    "effects": [
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_ep1_1_3_1",
+        "caller": "ultimate"
+      },
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_ep1_1_3_2",
+        "caller": "ultimate"
+      },
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_ep1_1_3_3",
+        "caller": "ultimate"
+      },
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_ep1_1_3_4",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "801004": {
+    "id": "801004",
+    "name": {
+      "en": "Tenacious Greed",
+      "jp": "執拗な貪欲",
+      "kr": "집요한 탐욕",
+      "zh": "固执的贪念",
+      "fr": "Tenacious Greed",
+      "es": "Avaricia Tenaz"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_ep1_1_4_1": {
+            "c": "100%",
+            "v": "50%",
+            "t": "4"
+          },
+          "very_hard_ep1_1_4_2": {
+            "c": "100%",
+            "v": "999"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Defeating an enemy after attacking resets the cooldown of <color=#28d9ed>Gluttony</color>.\\nAt the start of the caster's turn, inflicts the <color=#28d9ed>enemy with the highest Attack</color> with <color=#28d9ed>Burned</color> for <color=#28d9ed>4 turns</color>.",
+      "jp": "（パッシブ効果）攻撃後、敵を倒した場合、<color=#28d9ed>貪食</color>のスキルターンがリセットされる。\\n自分のターン開始時、<color=#28d9ed>攻撃力が最も高い敵</color>に<color=#28d9ed>火傷</color>を<color=#28d9ed>4ターン</color>の間付与する。",
+      "kr": "(패시브 효과) 공격 후 적 처치 시 <color=#28d9ed>탐식</color>의 쿨타임이 초기화됩니다.\\n자신 턴 시작 시 <color=#28d9ed>가장 공격력이 높은 적</color>에게 <color=#28d9ed>화상</color>을 <color=#28d9ed>4턴</color> 동안 부여합니다.",
+      "zh": "（被动效果）攻击后若击败敌人，重置<color=#28d9ed>贪食</color>的冷却时间。\\n自身回合开始时，对<color=#28d9ed>攻击力最高的敌人</color>施加<color=#28d9ed>烧伤</color>，持续<color=#28d9ed>4回合</color>。",
+      "fr": "(Effet passif) Éliminer un ennemi après une attaque réinitialise la recharge de <color=#28d9ed>Gluttony</color>.\\nAu début de son tour, inflige à <color=#28d9ed>l'ennemi ayant l'ATQ la plus élevée</color> une <color=#28d9ed>Brûlure</color> de <color=#28d9ed>4 tours</color>.",
+      "es": "(Efecto pasivo) Si derrota a un enemigo tras atacar, reinicia el enfriamiento de <color=#28d9ed>Glotonería</color>.\\nAl comienzo de su turno, aplica al <color=#28d9ed>enemigo con el mayor Ataque</color> <color=#28d9ed>Quemadura</color> durante <color=#28d9ed>4 turnos</color>."
+    },
+    "icon": "MT_Passive_1_Fire",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_BURN",
+        "target": "enemy_team_highest_atk",
+        "buff": "very_hard_ep1_1_4_1",
+        "tooltip": "1"
+      },
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "me",
+        "buff": "very_hard_ep1_1_4_2",
+        "label": "SYS_BUFF_COOLTIME_REDUCE"
+      }
+    ]
+  },
+  "802001": {
+    "id": "802001",
+    "name": {
+      "en": "Guardian Slash",
+      "jp": "ガーディアンスラッシュ",
+      "kr": "가디언 슬래쉬",
+      "zh": "守护者劈斩",
+      "fr": "Entaille du gardien",
+      "es": "Corte del Guardián"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1400,
+        "vars": {
+          "very_hard_ep1_2_1_1": {
+            "c": "100%",
+            "v": "1000"
+          }
+        },
+        "tooltips": ["44"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks 2 enemies. If an enemy is defeated, gains an <color=#28d9ed>Extra Turn</color>.",
+      "jp": "敵2体にダメージを与える。敵を倒すと<color=#28d9ed>追加ターン</color>を獲得する。",
+      "kr": "적 2인을 공격하고 적 처치 시 <color=#28d9ed>추가 턴</color>을 얻습니다.",
+      "zh": "攻击2名敌人。击败敌人时，获得<color=#28d9ed>额外回合</color>。",
+      "fr": "Attaque 2 ennemis. S'il élimine un ennemi, obtient un <color=#28d9ed>Tour bonus</color>.",
+      "es": "Ataca a 2 enemigos. Si derrota a un enemigo, obtiene un <color=#28d9ed>Turno adicional</color>."
+    },
+    "target": "enemy",
+    "range": "double",
+    "icon": "Skill_First_4044001",
+    "effects": [
+      {
+        "family": "trigger",
+        "category": "buff",
+        "type": "BT_ADDITIVE_TURN",
+        "target": "me",
+        "buff": "very_hard_ep1_2_1_1",
+        "label": "SYS_BUFF_ADDITIVE_TURN",
+        "caller": "first"
+      }
+    ]
+  },
+  "802002": {
+    "id": "802002",
+    "name": {
+      "en": "Guardian Cutter",
+      "jp": "ガーディアンカッター",
+      "kr": "가디언 커터",
+      "zh": "守护者切割器",
+      "fr": "Guardian Cutter",
+      "es": "Cortador Guardián"
+    },
+    "type": "second",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1200,
+        "cool": 4,
+        "startCool": 2,
+        "vars": {
+          "very_hard_ep1_2_2_1": {
+            "c": "100%",
+            "v": "100%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies. Deals <color=#28d9ed>100%</color> additional damage to enemies with lower Defense than the caster.",
+      "jp": "敵全体にダメージを与える。自分より防御力が低い敵には、<color=#28d9ed>100%</color>の追加ダメージを与える。",
+      "kr": "적 전체를 공격합니다. 자신보다 방어력이 낮은 적에게 <color=#28d9ed>100%</color> 추가 피해를 입힙니다.",
+      "zh": "攻击所有敌人。对防御力低于自身的敌人额外造成<color=#28d9ed>100%</color>伤害。",
+      "fr": "Attaque tous les ennemis. Inflige <color=#28d9ed>100 %</color> de dégâts supplémentaires aux ennemis dont la DÉF est inférieure à la sienne.",
+      "es": "Ataca a todos los enemigos. Inflige un <color=#28d9ed>100%</color> de daño adicional a los que tengan menos Defensa que el lanzador."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Second_4044001",
+    "effects": [
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_ep1_2_2_1",
+        "caller": "second"
+      }
+    ]
+  },
+  "802003": {
+    "id": "802003",
+    "name": {
+      "en": "Guardian Cannon",
+      "jp": "ガーディアンキャノン",
+      "kr": "가디언 캐논",
+      "zh": "守护者加农炮",
+      "fr": "Tuteur Cannon",
+      "es": "Cañón Guardián"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "cool": 4,
+        "startCool": 4,
+        "vars": {
+          "very_hard_ep1_2_3_1": {
+            "c": "100%",
+            "v": "50%",
+            "t": "4"
+          }
+        },
+        "tooltips": ["34"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and increases the caster's <color=#28d9ed>Defense</color> for <color=#28d9ed>4 turns</color>.",
+      "jp": "敵全体にダメージを与え、自分の<color=#28d9ed>防御力</color>を<color=#28d9ed>4ターン</color>の間UPする。",
+      "kr": "적 전체를 공격하고 자신의 <color=#28d9ed>방어력</color>을 <color=#28d9ed>4턴</color> 동안 증가시킵니다.",
+      "zh": "攻击所有敌人，并提高自身<color=#28d9ed>防御力</color>，持续<color=#28d9ed>4回合</color>。",
+      "fr": "Attaque tous les ennemis et augmente sa <color=#28d9ed>DÉF</color> pendant <color=#28d9ed>4 tours</color>.",
+      "es": "Ataca a todos los enemigos y aumenta su <color=#28d9ed>Defensa</color> durante <color=#28d9ed>4 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_4044001",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_2_3_1",
+        "stat": "def",
+        "mode": "up",
+        "tooltip": "6",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "802004": {
+    "id": "802004",
+    "name": {
+      "en": "Antimatter Field",
+      "jp": "アンチマターフィールド",
+      "kr": "안티매터 필드",
+      "zh": "反物质领域",
+      "fr": "Champ d'antimatière",
+      "es": "Campo de antimateria"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_ep1_2_4_1": {
+            "c": "100%",
+            "v": "150%"
+          },
+          "very_hard_ep1_2_4_2": {
+            "c": "100%",
+            "v": "50%",
+            "t": "1"
+          },
+          "very_hard_ep1_2_4_3": {
+            "c": "100%",
+            "v": "50%",
+            "t": "2"
+          },
+          "very_hard_ep1_2_4_4": {
+            "c": "100%",
+            "v": "50%",
+            "t": "2"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) While the caster's <color=#28d9ed>Defense</color> is increased, reduces damage taken by <color=#28d9ed>150%</color> and ignores <color=#28d9ed>50%</color> of targets' Defense.\\nAt the end of a <color=#28d9ed>Light</color> or <color=#28d9ed>Dark</color> enemy's action, increases the caster's <color=#28d9ed>Defense</color> for <color=#28d9ed>2 turns</color>.",
+      "jp": "（パッシブ効果）自分の<color=#28d9ed>防御力</color>がUPしている間、被ダメージが<color=#28d9ed>150%</color>DOWNし、対象の防御力を<color=#28d9ed>50%</color>無視する。\\n<color=#28d9ed>光属性</color>または<color=#28d9ed>闇属性</color>の敵の行動終了時、自分の<color=#28d9ed>防御力</color>を<color=#28d9ed>2ターン</color>の間UPする。",
+      "kr": "(패시브 효과) 자신의 <color=#28d9ed>방어력</color>이 증가한 상태라면 받는 피해가 <color=#28d9ed>150%</color> 감소하고 대상의 방어력을 <color=#28d9ed>50%</color> 무시합니다.\\n<color=#28d9ed>명속성</color> 혹은 <color=#28d9ed>암속성</color> 적 행동 종료 시 자신의 <color=#28d9ed>방어력</color>을 <color=#28d9ed>2턴</color> 동안 증가시킵니다.",
+      "zh": "（被动效果）自身<color=#28d9ed>防御力</color>提升时，受到的伤害降低<color=#28d9ed>150%</color>，并无视目标<color=#28d9ed>50%</color>的防御力。\\n<color=#28d9ed>光属性</color>或<color=#28d9ed>暗属性</color>敌人行动结束时，提高自身<color=#28d9ed>防御力</color>，持续<color=#28d9ed>2回合</color>。",
+      "fr": "(Effet passif) Tant que sa <color=#28d9ed>DÉF</color> est augmentée, réduit les dégâts subis de <color=#28d9ed>150 %</color> et ignore <color=#28d9ed>50 %</color> de la DÉF des cibles.\\nÀ la fin de l'action d'un ennemi de <color=#28d9ed>Lumière</color> ou de <color=#28d9ed>Ténèbres</color>, augmente sa <color=#28d9ed>DÉF</color> pendant <color=#28d9ed>2 tours</color>.",
+      "es": "(Efecto pasivo) Mientras su <color=#28d9ed>Defensa</color> esté aumentada, reduce el daño recibido un <color=#28d9ed>150%</color> e ignora un <color=#28d9ed>50%</color> de la Defensa del objetivo.\\nAl finalizar la acción de un enemigo de <color=#28d9ed>Luz</color> u <color=#28d9ed>Oscuridad</color>, aumenta su <color=#28d9ed>Defensa</color> durante <color=#28d9ed>2 turnos</color>."
+    },
+    "icon": "MT_Passive_1_Fire",
+    "effects": [
+      {
+        "family": "dmg_reduce",
+        "category": "buff",
+        "type": "BT_DMG_REDUCE",
+        "target": "me",
+        "buff": "very_hard_ep1_2_4_1"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_2_4_2",
+        "stat": "pierce_power_rate",
+        "mode": "up"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_2_4_3",
+        "stat": "def",
+        "mode": "up",
+        "tooltip": "6"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_2_4_4",
+        "stat": "def",
+        "mode": "up",
+        "tooltip": "6"
+      }
+    ]
+  },
+  "802005": {
+    "id": "802005",
+    "name": {
+      "en": "Enraged",
+      "jp": "狂暴化",
+      "kr": "광폭화",
+      "zh": "狂暴化",
+      "fr": "Rage",
+      "es": "Furia"
+    },
+    "type": "rage_enter1",
+    "subType": "active",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_rage_common_1": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_rage_common_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["48", "39"]
+      }
+    ],
+    "desc": {
+      "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
+      "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
+      "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
+      "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_WG_HEAL",
+        "target": "me",
+        "buff": "very_rage_common_1",
+        "label": "SYS_BUFF_WG_CHARGE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_rage_common_2",
+        "stat": "speed",
+        "mode": "up",
+        "tooltip": "1015"
+      }
+    ]
+  },
+  "802006": {
+    "id": "802006",
+    "name": {
+      "en": "",
+      "jp": "",
+      "kr": "",
+      "zh": "",
+      "fr": "",
+      "es": ""
+    },
+    "type": "rage_finish1",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "very_rage_common_3": {
+            "c": "100%",
+            "v": "99"
+          },
+          "very_rage_common_4": {
+            "c": "100%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_team",
+        "buff": "very_rage_common_3",
+        "label": "SYS_BUFF_REMOVE_BUFF"
+      },
+      {
+        "family": "cc",
+        "category": "debuff",
+        "type": "BT_SEALED",
+        "target": "enemy_team",
+        "buff": "very_rage_common_4",
+        "tooltip": "1039",
+        "label": "SYS_BUFF_SEALED"
+      }
+    ]
+  },
+  "803001": {
+    "id": "803001",
+    "name": {
+      "en": "Warrior's Spear",
+      "jp": "戦士の槍",
+      "kr": "전사의 창",
+      "zh": "战士之枪",
+      "fr": "La lance du guerrier",
+      "es": "Lanza del Guerrero"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1300,
+        "vars": {
+          "very_hard_ep1_3_1_1": {
+            "c": "100%",
+            "v": "50%",
+            "t": "1"
+          }
+        },
+        "tooltips": ["17"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks an enemy. If the target has no <color=#28d9ed>buffs</color>, ignores <color=#28d9ed>50%</color> of its Defense.",
+      "jp": "敵単体にダメージを与える。対象に<color=#28d9ed>強化効果</color>がない場合、対象の防御力を<color=#28d9ed>50%</color>無視する。",
+      "kr": "적을 공격합니다. 대상에게 <color=#28d9ed>강화 효과</color>가 없다면 대상의 방어력을 <color=#28d9ed>50%</color> 무시합니다.",
+      "zh": "攻击敌人。若目标没有<color=#28d9ed>强化效果</color>，无视其<color=#28d9ed>50%</color>防御力。",
+      "fr": "Attaque un ennemi. Si la cible n'a aucun <color=#28d9ed>bonus</color>, ignore <color=#28d9ed>50 %</color> de sa DÉF.",
+      "es": "Ataca a un enemigo. Si el objetivo no tiene <color=#28d9ed>buffs</color>, ignora un <color=#28d9ed>50%</color> de su Defensa."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_4014001",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_3_1_1",
+        "stat": "pierce_power_rate",
+        "mode": "up",
+        "caller": "first"
+      }
+    ]
+  },
+  "803002": {
+    "id": "803002",
+    "name": {
+      "en": "Sweep",
+      "jp": "なぎ払い",
+      "kr": "휩쓸기",
+      "zh": "横扫",
+      "fr": "Sweep",
+      "es": "Barrido"
+    },
+    "type": "second",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1200,
+        "cool": 3,
+        "startCool": 3,
+        "vars": {
+          "very_hard_ep1_3_2_1": {
+            "c": "100%",
+            "v": "2"
+          }
+        },
+        "tooltips": ["62"]
+      }
+    ],
+    "desc": {
+      "en": "Dispels <color=#28d9ed>2 buffs</color>, then attacks all enemies.",
+      "jp": "強化効果を<color=#28d9ed>2個</color>解除してから、敵全体にダメージを与える。",
+      "kr": "강화 효과를 <color=#28d9ed>2개</color> 제거하고 적 전체를 공격합니다.",
+      "zh": "解除<color=#28d9ed>2个</color>强化效果，随后攻击所有敌人。",
+      "fr": "Dissipe <color=#28d9ed>2 bonus</color>, puis attaque tous les ennemis.",
+      "es": "Disipa <color=#28d9ed>2 buffs</color> y luego ataca a todos los enemigos."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Second_4014001",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_3_2_1",
+        "label": "SYS_BUFF_REMOVE_BUFF",
+        "caller": "second"
+      }
+    ]
+  },
+  "803003": {
+    "id": "803003",
+    "name": {
+      "en": "Enraged Strike",
+      "jp": "怒りの一撃",
+      "kr": "분노의 일격",
+      "zh": "愤怒一击",
+      "fr": "Enraged frappe",
+      "es": "Golpe Furioso"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "cool": 4,
+        "startCool": 2,
+        "vars": {
+          "very_hard_ep1_3_3_1": {
+            "c": "100%",
+            "v": "3%"
+          },
+          "very_hard_ep1_3_3_2": {
+            "c": "100%",
+            "t": "2"
+          }
+        },
+        "tooltips": ["1034"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and inflicts <color=#28d9ed>Stun</color> for <color=#28d9ed>2 turns</color> on targets without <color=#28d9ed>buffs</color>. (Cannot be dispelled.)\\nRestores <color=#28d9ed>3%</color> of the caster's Health.",
+      "jp": "敵全体にダメージを与え、<color=#28d9ed>強化効果</color>がない対象に<color=#28d9ed>スタン</color>を<color=#28d9ed>2ターン</color>の間付与する。（解除不可）\\n自分のHPを<color=#28d9ed>3%</color>回復する。",
+      "kr": "적 전체를 공격하고 <color=#28d9ed>강화 효과</color>를 보유하지 않은 대상에게 <color=#28d9ed>스턴</color>을 <color=#28d9ed>2턴</color> 동안 부여합니다.(해제 불가)\\n자신의 체력을 <color=#28d9ed>3%</color> 회복시킵니다.",
+      "zh": "攻击所有敌人，并对没有<color=#28d9ed>强化效果</color>的目标施加<color=#28d9ed>晕眩</color>，持续<color=#28d9ed>2回合</color>。（无法解除。）\\n恢复自身<color=#28d9ed>3%</color>生命值。",
+      "fr": "Attaque tous les ennemis et inflige aux cibles sans <color=#28d9ed>bonus</color> un <color=#28d9ed>Étourdissement</color> de <color=#28d9ed>2 tours</color>. (Indissipable.)\\nRécupère <color=#28d9ed>3 %</color> de ses PV.",
+      "es": "Ataca a todos los enemigos y aplica <color=#28d9ed>Aturdimiento</color> durante <color=#28d9ed>2 turnos</color> a los objetivos sin <color=#28d9ed>buffs</color>. (No se puede disipar).\\nRecupera un <color=#28d9ed>3%</color> de su salud."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_4014001",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_HEAL_BASED_CASTER",
+        "target": "me",
+        "buff": "very_hard_ep1_3_3_1",
+        "stat": "hp",
+        "mode": "up",
+        "caller": "ultimate"
+      },
+      {
+        "family": "cc",
+        "category": "cc",
+        "type": "BT_STUN",
+        "target": "enemy_skill_target",
+        "buff": "very_hard_ep1_3_3_2",
+        "tooltip": "1034",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "803004": {
+    "id": "803004",
+    "name": {
+      "en": "Prince's Retaliation",
+      "jp": "王者の戒め",
+      "kr": "왕자의 응징",
+      "zh": "王子的惩戒",
+      "fr": "Prince's Retaliation",
+      "es": "Contraataque del Príncipe"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_ep1_3_4_1": {
+            "c": "100%",
+            "v": "150%"
+          },
+          "very_hard_ep1_3_4_2": {
+            "c": "100%",
+            "v": "30%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Reduces the caster's damage taken by <color=#28d9ed>150%</color>.\\nAll enemies deal <color=#28d9ed>30%</color> more damage per buff they have.",
+      "jp": "（パッシブ効果）自分の被ダメージが<color=#28d9ed>150%</color>DOWNする。\\n敵全体は、自身に付与された強化効果1個につき与ダメージが<color=#28d9ed>30%</color>UPする。",
+      "kr": "(패시브 효과) 자신의 받는 피해를 <color=#28d9ed>150%</color> 감소시킵니다.\\n적 전체는 강화 효과 1개당 피해가 <color=#28d9ed>30%</color> 증가합니다.",
+      "zh": "（被动效果）自身受到的伤害降低<color=#28d9ed>150%</color>。\\n所有敌人每持有1个强化效果，造成的伤害提高<color=#28d9ed>30%</color>。",
+      "fr": "(Effet passif) Réduit les dégâts subis de <color=#28d9ed>150 %</color>.\\nTous les ennemis infligent <color=#28d9ed>30 %</color> de dégâts supplémentaires par bonus actif sur eux.",
+      "es": "(Efecto pasivo) Reduce el daño recibido un <color=#28d9ed>150%</color>.\\nTodos los enemigos infligen un <color=#28d9ed>30%</color> más de daño por cada buff que tengan."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "MT_Passive_1_Earth",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT_PREMIUM",
+        "target": "me",
+        "buff": "very_hard_ep1_3_4_1",
+        "stat": "dmg_reduce",
+        "mode": "up"
+      },
+      {
+        "family": "damage",
+        "category": "neutral",
+        "type": "BT_DMG_OWNER_BUFF",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_3_4_2"
+      }
+    ]
+  },
+  "804001": {
+    "id": "804001",
+    "name": {
+      "en": "Schatten Spitze",
+      "jp": "シャッテンシュピッツェ",
+      "kr": "샤텐슈피체",
+      "zh": "夜影荆棘",
+      "fr": "Schatten Spitze",
+      "es": "Schatten Spitze"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1100,
+        "vars": {
+          "very_hard_ep1_4_1_1": {
+            "c": "100%",
+            "v": "50%"
+          }
+        },
+        "tooltips": ["8"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks two enemies. If the caster has a <color=#28d9ed>buff</color>, increases their Priority by <color=#28d9ed>50%</color>.",
+      "jp": "敵2体にダメージを与える。自分に<color=#28d9ed>強化効果</color>が付与されている場合、自分の行動ゲージが<color=#28d9ed>50%</color>UPする。",
+      "kr": "적 2인을 공격하고 자신의 <color=#28d9ed>강화 효과</color> 보유 시 행동게이지를 <color=#28d9ed>50%</color> 증가시킵니다.",
+      "zh": "攻击2名敌人。若自身持有<color=#28d9ed>强化效果</color>，自身行动值提高<color=#28d9ed>50%</color>。",
+      "fr": "Attaque 2 ennemis. S'il bénéficie d'un <color=#28d9ed>bonus</color>, augmente sa jauge de priorité de <color=#28d9ed>50 %</color>.",
+      "es": "Ataca a 2 enemigos. Si tiene algún <color=#28d9ed>buff</color>, aumenta su Prioridad un <color=#28d9ed>50%</color>."
+    },
+    "target": "enemy",
+    "range": "double",
+    "icon": "Skill_First_4004001",
+    "effects": [
+      {
+        "family": "gauge",
+        "category": "buff",
+        "type": "BT_ACTION_GAUGE",
+        "target": "me",
+        "buff": "very_hard_ep1_4_1_1",
+        "label": "SYS_BUFF_ACTION_GAUGE_UP",
+        "caller": "first"
+      }
+    ]
+  },
+  "804002": {
+    "id": "804002",
+    "name": {
+      "en": "Schatten Einbruch",
+      "jp": "アインドリンゲン・フォン・シャッテン",
+      "kr": "아인드링겐 폰 샤텐",
+      "zh": "夜影突袭",
+      "fr": "Schatten Einbruchuch",
+      "es": "Schatten Einbruch"
+    },
+    "type": "second",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1200,
+        "cool": 4,
+        "startCool": 2,
+        "vars": {
+          "very_hard_ep1_4_2_1": {
+            "c": "100%",
+            "v": "50%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["1011"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks an enemy and increases the caster's <color=#28d9ed>Critical Hit Chance</color> for <color=#28d9ed>3 turns</color>.",
+      "jp": "敵単体にダメージを与え、自分の<color=#28d9ed>会心率</color>を<color=#28d9ed>3ターン</color>の間UPする。",
+      "kr": "적 하나를 공격하고 자신의 <color=#28d9ed>치명 확률</color>을 <color=#28d9ed>3턴</color> 동안 증가시킵니다.",
+      "zh": "攻击1名敌人，提高自身<color=#28d9ed>暴击率</color>，持续<color=#28d9ed>3回合</color>。",
+      "fr": "Attaque un ennemi et augmente son <color=#28d9ed>Taux CRIT</color> pendant <color=#28d9ed>3 tours</color>.",
+      "es": "Ataca a un enemigo y aumenta su <color=#28d9ed>Tasa CRIT</color> durante <color=#28d9ed>3 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_Second_4004001",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_4_2_1",
+        "stat": "critical_rate",
+        "mode": "up",
+        "tooltip": "11",
+        "caller": "second"
+      }
+    ]
+  },
+  "804003": {
+    "id": "804003",
+    "name": {
+      "en": "König des Alptraums",
+      "jp": "ケーニヒ・ダス・アルプトラウム",
+      "kr": "쾨니히 다스 알브트라움",
+      "zh": "噩梦之主",
+      "fr": "König des Alptraumsss",
+      "es": "König des Alptraums"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "cool": 5,
+        "startCool": 2,
+        "vars": {
+          "very_hard_ep1_4_3_1": {
+            "c": "100%",
+            "v": "50%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["1006", "1010"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and increases the caster's <color=#28d9ed>Defense</color> for <color=#28d9ed>3 turns</color>.",
+      "jp": "敵全体にダメージを与え、自分の<color=#28d9ed>防御力</color>を<color=#28d9ed>3ターン</color>の間UPする。",
+      "kr": "적 전체를 공격하고 자신의 <color=#28d9ed>방어력</color>을 <color=#28d9ed>3턴</color> 동안 증가시킵니다.",
+      "zh": "攻击所有敌人，提高自身<color=#28d9ed>防御力</color>，持续<color=#28d9ed>3回合</color>。",
+      "fr": "Attaque tous les ennemis et augmente sa <color=#28d9ed>DÉF</color> pendant <color=#28d9ed>3 tours</color>.",
+      "es": "Ataca a todos los enemigos y aumenta su <color=#28d9ed>Defensa</color> durante <color=#28d9ed>3 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_4004001",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_4_3_1",
+        "stat": "def",
+        "mode": "up",
+        "tooltip": "6",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "804004": {
+    "id": "804004",
+    "name": {
+      "en": "Overdrive",
+      "jp": "暴走状態",
+      "kr": "폭주 상태",
+      "zh": "暴走状态",
+      "fr": "Surchargement",
+      "es": "Sobremarcha"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_ep1_4_4_1": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_hard_ep1_4_4_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "2"
+          },
+          "very_hard_ep1_4_4_3": {
+            "c": "100%",
+            "v": "50%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Deals <color=#28d9ed>20%</color> more damage for each buff on the caster. When hit by a critical strike, increases the caster's <color=#28d9ed>Penetration</color> for <color=#28d9ed>2 turns</color>.\\nWhile affected by <color=#28d9ed>Curse</color>, takes <color=#28d9ed>50%</color> more damage.",
+      "jp": "（パッシブ効果）自分に付与された強化効果1個につき、与ダメージが<color=#28d9ed>20%</color>UPする。会心攻撃を受けると、自分の<color=#28d9ed>貫通力</color>を<color=#28d9ed>2ターン</color>の間UPする。\\n<color=#28d9ed>呪い</color>が付与されている間、被ダメージが<color=#28d9ed>50%</color>UPする。",
+      "kr": "(패시브 효과) 자신이 보유한 강화 효과 1개당 피해가 <color=#28d9ed>20%</color> 증가하고 치명 피격 시 자신의 <color=#28d9ed>관통력</color>을 <color=#28d9ed>2턴</color> 동안 증가시킵니다.\\n<color=#28d9ed>저주</color> 보유 시 받는 피해가 <color=#28d9ed>50%</color> 증가합니다.",
+      "zh": "（被动效果）自身每持有1个强化效果，造成的伤害提高<color=#28d9ed>20%</color>。受到暴击时，自身<color=#28d9ed>穿透力</color>提高，持续<color=#28d9ed>2回合</color>。\\n自身处于<color=#28d9ed>诅咒</color>状态时，受到的伤害提高<color=#28d9ed>50%</color>。",
+      "fr": "(Effet passif) Inflige <color=#28d9ed>20 %</color> de dégâts supplémentaires par bonus dont il bénéficie. Lorsqu'il subit un coup critique, augmente sa <color=#28d9ed>Pénétration</color> pendant <color=#28d9ed>2 tours</color>.\\nSous <color=#28d9ed>Malédiction</color>, subit <color=#28d9ed>50 %</color> de dégâts supplémentaires.",
+      "es": "(Efecto pasivo) Inflige un <color=#28d9ed>20%</color> más de daño por cada buff que tenga. Al recibir un golpe crítico, aumenta su <color=#28d9ed>Penetración</color> durante <color=#28d9ed>2 turnos</color>.\\nSi está bajo <color=#28d9ed>Maldición</color>, recibe un <color=#28d9ed>50%</color> más de daño."
+    },
+    "icon": "MT_Passive_1_Water",
+    "effects": [
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG_OWNER_BUFF",
+        "target": "me",
+        "buff": "very_hard_ep1_4_4_1"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_4_4_2",
+        "stat": "pierce_power_rate",
+        "mode": "up",
+        "tooltip": "8"
+      },
+      {
+        "family": "dmg_reduce",
+        "category": "buff",
+        "type": "BT_DMG_REDUCE",
+        "target": "me",
+        "buff": "very_hard_ep1_4_4_3"
+      }
+    ]
+  },
+  "804005": {
+    "id": "804005",
+    "name": {
+      "en": "Enraged",
+      "jp": "狂暴化",
+      "kr": "광폭화",
+      "zh": "狂暴化",
+      "fr": "Rage",
+      "es": "Furia"
+    },
+    "type": "rage_enter1",
+    "subType": "active",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_rage_common_1": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_rage_common_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["48", "39"]
+      }
+    ],
+    "desc": {
+      "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
+      "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
+      "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
+      "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_WG_HEAL",
+        "target": "me",
+        "buff": "very_rage_common_1",
+        "label": "SYS_BUFF_WG_CHARGE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_rage_common_2",
+        "stat": "speed",
+        "mode": "up",
+        "tooltip": "1015"
+      }
+    ]
+  },
+  "804006": {
+    "id": "804006",
+    "name": {
+      "en": "",
+      "jp": "",
+      "kr": "",
+      "zh": "",
+      "fr": "",
+      "es": ""
+    },
+    "type": "rage_finish1",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "very_rage_common_3": {
+            "c": "100%",
+            "v": "99"
+          },
+          "very_rage_common_4": {
+            "c": "100%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_team",
+        "buff": "very_rage_common_3",
+        "label": "SYS_BUFF_REMOVE_BUFF"
+      },
+      {
+        "family": "cc",
+        "category": "debuff",
+        "type": "BT_SEALED",
+        "target": "enemy_team",
+        "buff": "very_rage_common_4",
+        "tooltip": "1039",
+        "label": "SYS_BUFF_SEALED"
+      }
+    ]
+  },
+  "805001": {
+    "id": "805001",
+    "name": {
+      "en": "Help Me",
+      "jp": "助けて",
+      "kr": "도와줘",
+      "zh": "帮帮我",
+      "fr": "Help Me",
+      "es": "Ayúdame"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1100,
+        "vars": {
+          "very_hard_ep1_5_1_1": {
+            "c": "100%",
+            "v": "10%"
+          }
+        },
+        "tooltips": ["61"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks 2 enemies and increases the caster's Priority by <color=#28d9ed>10%</color>.",
+      "jp": "敵2体にダメージを与え、自分の行動ゲージが<color=#28d9ed>10%</color>UPする。",
+      "kr": "적 2인을 공격하고 자신의 행동 게이지를 <color=#28d9ed>10%</color> 증가시킵니다.",
+      "zh": "攻击2名敌人，自身行动值提高<color=#28d9ed>10%</color>。",
+      "fr": "Attaque 2 ennemis et augmente sa jauge de priorité de <color=#28d9ed>10 %</color>.",
+      "es": "Ataca a 2 enemigos y aumenta su Prioridad un <color=#28d9ed>10%</color>."
+    },
+    "target": "enemy",
+    "range": "double",
+    "icon": "Skill_First_4034002",
+    "effects": [
+      {
+        "family": "gauge",
+        "category": "buff",
+        "type": "BT_ACTION_GAUGE",
+        "target": "me",
+        "buff": "very_hard_ep1_5_1_1",
+        "label": "SYS_BUFF_ACTION_GAUGE_UP",
+        "caller": "first"
+      }
+    ]
+  },
+  "805002": {
+    "id": "805002",
+    "name": {
+      "en": "I'm Fading",
+      "jp": "私が消えていく",
+      "kr": "내가 사라져가",
+      "zh": "我要消失了",
+      "fr": "Je suis Fading.",
+      "es": "Me desvanezco"
+    },
+    "type": "second",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1200,
+        "cool": 4,
+        "startCool": 3,
+        "vars": {
+          "very_hard_ep1_5_2_1": {
+            "c": "100%",
+            "v": "75.5%",
+            "t": "4"
+          },
+          "very_hard_ep1_5_2_2": {
+            "c": "100%",
+            "v": "3%"
+          }
+        },
+        "tooltips": ["1004"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and inflicts <color=#28d9ed>Poison</color> for <color=#28d9ed>4 turns</color>. (Cannot be dispelled.)\\nAfter attacking, restores <color=#28d9ed>3%</color> of the caster's Health.",
+      "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>中毒</color>を<color=#28d9ed>4ターン</color>の間付与する。（解除不可）\\n攻撃後、自分のHPを<color=#28d9ed>3%</color>回復する。",
+      "kr": "적 전체를 공격하고 대상에게 <color=#28d9ed>중독</color>을 <color=#28d9ed>4턴</color> 동안 부여합니다.(해제 불가)\\n공격 후 자신의 체력을 <color=#28d9ed>3%</color> 회복합니다.",
+      "zh": "攻击所有敌人，对目标施加<color=#28d9ed>中毒</color>，持续<color=#28d9ed>4回合</color>。（无法解除。）\\n攻击后，恢复自身<color=#28d9ed>3%</color>生命值。",
+      "fr": "Attaque tous les ennemis et leur inflige <color=#28d9ed>Poison</color> pendant <color=#28d9ed>4 tours</color>. (Indissipable.)\\nAprès l'attaque, récupère <color=#28d9ed>3 %</color> de ses PV.",
+      "es": "Ataca a todos los enemigos y les aplica <color=#28d9ed>Veneno</color> durante <color=#28d9ed>4 turnos</color>. (No se puede disipar).\\nTras atacar, recupera un <color=#28d9ed>3%</color> de su salud."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Second_4034002",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_POISON",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_5_2_1",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "1004",
+        "caller": "second"
+      },
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_HEAL_BASED_CASTER",
+        "target": "me",
+        "buff": "very_hard_ep1_5_2_2",
+        "stat": "hp",
+        "mode": "up",
+        "caller": "second"
+      }
+    ]
+  },
+  "805003": {
+    "id": "805003",
+    "name": {
+      "en": "Itchy Tasty",
+      "jp": "かゆイ、オいしイ",
+      "kr": "가려워맛있어",
+      "zh": "好痒，真好吃",
+      "fr": "- Démangeaisons.",
+      "es": "Picazón Sabrosa"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "cool": 11,
+        "startCool": 11,
+        "vars": {
+          "very_hard_ep1_5_3_1": {
+            "c": "100%",
+            "v": "10%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and restores <color=#28d9ed>10%</color> of the caster's Health.",
+      "jp": "敵全体にダメージを与える。\\n自分のHPを<color=#28d9ed>10%</color>回復する。",
+      "kr": "적 전체를 공격하고 자신의 체력을 <color=#28d9ed>10%</color> 회복합니다.",
+      "zh": "攻击所有敌人，恢复自身<color=#28d9ed>10%</color>生命值。",
+      "fr": "Attaque tous les ennemis et récupère <color=#28d9ed>10 %</color> de ses PV.",
+      "es": "Ataca a todos los enemigos y recupera un <color=#28d9ed>10%</color> de su salud."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_4034002",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_HEAL_BASED_CASTER",
+        "target": "me",
+        "buff": "very_hard_ep1_5_3_1",
+        "stat": "hp",
+        "mode": "up",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "805004": {
+    "id": "805004",
+    "name": {
+      "en": "Starving Devil",
+      "jp": "飢えた魔獣",
+      "kr": "굶주린 마수",
+      "zh": "饥饿的魔兽",
+      "fr": "Starving Devil",
+      "es": "Diablo Estremecido"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_ep1_5_4_1": {
+            "c": "100%",
+            "v": "999"
+          },
+          "very_hard_ep1_5_4_2": {
+            "c": "100%",
+            "v": "40%",
+            "t": "1"
+          },
+          "very_hard_ep1_5_4_3": {
+            "c": "100%",
+            "v": "100%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Defeating an enemy resets the cooldown of <color=#28d9ed>Itchy Tasty</color>.\\nDeals <color=#28d9ed>100%</color> additional damage to enemies affected by <color=#28d9ed>Poison</color> and ignores <color=#28d9ed>40%</color> of their Defense.",
+      "jp": "（パッシブ効果）敵を倒すと、<color=#28d9ed>かゆイ、オいしイ</color>のスキルターンをリセットする。\\n<color=#28d9ed>中毒</color>が付与された敵に<color=#28d9ed>100%</color>の追加ダメージを与え、その防御力の<color=#28d9ed>40%</color>を無視する。",
+      "kr": "(패시브 효과) 적 처치 시 <color=#28d9ed>가려워맛있어</color>의 쿨타임을 초기화합니다.\\n<color=#28d9ed>중독</color>을 보유한 적에게 <color=#28d9ed>100%</color> 추가 피해를 입히고 방어력을 <color=#28d9ed>40%</color> 무시합니다.",
+      "zh": "（被动效果）击败敌人时，重置<color=#28d9ed>好痒，真好吃</color>的冷却时间。\\n对处于<color=#28d9ed>中毒</color>状态的敌人额外造成<color=#28d9ed>100%</color>伤害，并无视其<color=#28d9ed>40%</color>的防御力。",
+      "fr": "(Effet passif) Éliminer un ennemi réinitialise la recharge de la compétence « <color=#28d9ed>- Démangeaisons.</color> ».\\nInflige <color=#28d9ed>100 %</color> de dégâts supplémentaires aux ennemis sous <color=#28d9ed>Poison</color> et ignore <color=#28d9ed>40 %</color> de leur DÉF.",
+      "es": "(Efecto pasivo) Derrotar a un enemigo reinicia el enfriamiento de <color=#28d9ed>Picazón Sabrosa</color>.\\nInflige un <color=#28d9ed>100%</color> de daño adicional a los enemigos afectados por <color=#28d9ed>Veneno</color> e ignora el <color=#28d9ed>40%</color> de su Defensa."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Passive_1_Earth",
+    "effects": [
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "me",
+        "buff": "very_hard_ep1_5_4_1",
+        "label": "SYS_BUFF_COOLTIME_REDUCE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_5_4_2",
+        "stat": "pierce_power_rate",
+        "mode": "up"
+      },
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_ep1_5_4_3"
+      }
+    ]
+  },
+  "805005": {
+    "id": "805005",
+    "name": {
+      "en": "Enraged",
+      "jp": "狂暴化",
+      "kr": "광폭화",
+      "zh": "狂暴化",
+      "fr": "Rage",
+      "es": "Furia"
+    },
+    "type": "rage_enter1",
+    "subType": "active",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_rage_common_1": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_rage_common_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["48", "39"]
+      }
+    ],
+    "desc": {
+      "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
+      "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
+      "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
+      "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_WG_HEAL",
+        "target": "me",
+        "buff": "very_rage_common_1",
+        "label": "SYS_BUFF_WG_CHARGE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_rage_common_2",
+        "stat": "speed",
+        "mode": "up",
+        "tooltip": "1015"
+      }
+    ]
+  },
+  "805006": {
+    "id": "805006",
+    "name": {
+      "en": "",
+      "jp": "",
+      "kr": "",
+      "zh": "",
+      "fr": "",
+      "es": ""
+    },
+    "type": "rage_finish1",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "very_rage_common_3": {
+            "c": "100%",
+            "v": "99"
+          },
+          "very_rage_common_4": {
+            "c": "100%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_team",
+        "buff": "very_rage_common_3",
+        "label": "SYS_BUFF_REMOVE_BUFF"
+      },
+      {
+        "family": "cc",
+        "category": "debuff",
+        "type": "BT_SEALED",
+        "target": "enemy_team",
+        "buff": "very_rage_common_4",
+        "tooltip": "1039",
+        "label": "SYS_BUFF_SEALED"
+      }
+    ]
+  },
+  "806001": {
+    "id": "806001",
+    "name": {
+      "en": "Fire Tornado",
+      "jp": "ファイアトルネード",
+      "kr": "파이어 토네이도",
+      "zh": "火焰龙卷风",
+      "fr": "feu Tornado",
+      "es": "Tornado de Fuego"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "very_hard_ep1_6_1_1": {
+            "c": "100%",
+            "v": "50%",
+            "t": "1"
+          }
+        },
+        "tooltips": ["67"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks an enemy.\\nIf the target has a debuff, ignores <color=#28d9ed>50%</color> of their Defense.",
+      "jp": "敵単体にダメージを与える。\\n対象に弱体効果が付与されている場合、防御力の<color=#28d9ed>50%</color>を無視する。",
+      "kr": "적을 공격합니다.\\n대상이 약화 효과 보유 시 방어력을 <color=#28d9ed>50%</color> 무시합니다.",
+      "zh": "攻击1名敌人。\\n若目标持有弱化效果，无视其<color=#28d9ed>50%</color>的防御力。",
+      "fr": "Attaque un ennemi.\\nSi la cible subit un malus, ignore <color=#28d9ed>50 %</color> de sa DÉF.",
+      "es": "Ataca a un enemigo.\\nSi el objetivo tiene un efecto negativo, ignora un <color=#28d9ed>50%</color> de su Defensa."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_4004002",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_6_1_1",
+        "stat": "pierce_power_rate",
+        "mode": "up",
+        "caller": "first"
+      }
+    ]
+  },
+  "806003": {
+    "id": "806003",
+    "name": {
+      "en": "Lightning Storm",
+      "jp": "ライトニングストーム",
+      "kr": "라이트닝 스톰",
+      "zh": "闪电风暴",
+      "fr": "Foudre Temps de tempête",
+      "es": "Tormenta de Relámpagos"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "cool": 6,
+        "startCool": 4,
+        "vars": {
+          "very_hard_ep1_6_3_1": {
+            "c": "100%",
+            "v": "68.5%",
+            "t": "5"
+          },
+          "very_hard_ep1_6_3_2": {
+            "c": "100%",
+            "v": "68.5%",
+            "t": "5"
+          },
+          "very_hard_ep1_6_3_3": {
+            "c": "100%",
+            "v": "-2",
+            "t": "5"
+          }
+        },
+        "tooltips": ["5", "1005"]
+      }
+    ],
+    "desc": {
+      "en": "Before using this skill, increases the skill cooldowns of <color=#28d9ed>Shocked</color> targets by <color=#28d9ed>2 turns</color>, then attacks all enemies.\\nInflicts <color=#28d9ed>Shocked</color> on the targets for <color=#28d9ed>5 turns</color>.\\nIf any allies are present, inflicts an additional <color=#28d9ed>Shocked</color> for <color=#28d9ed>5 turns</color>. (Cannot be dispelled.)",
+      "jp": "スキル使用前、<color=#28d9ed>感電</color>が付与された対象のスキルターンを<color=#28d9ed>2ターン</color>延長してから、敵全体にダメージを与える。\\n対象に<color=#28d9ed>感電</color>を<color=#28d9ed>5ターン</color>の間付与する。\\n味方がいる場合、<color=#28d9ed>感電</color>を追加で<color=#28d9ed>5ターン</color>の間付与する。（解除不可）",
+      "kr": "스킬 사용 전 <color=#28d9ed>감전</color>을 보유한 대상의 스킬 쿨타임을 <color=#28d9ed>2턴</color> 증가시키고 적 전체를 공격합니다.\\n대상에게 <color=#28d9ed>감전</color>을 <color=#28d9ed>5턴</color> 동안 부여합니다.\\n아군이 있는 경우 <color=#28d9ed>감전</color>을 <color=#28d9ed>5턴</color> 동안 추가로 부여합니다.(해제 불가)",
+      "zh": "使用技能前，使处于<color=#28d9ed>触电</color>状态的目标的技能冷却时间延长<color=#28d9ed>2回合</color>，随后攻击所有敌人。\\n对目标施加<color=#28d9ed>触电</color>，持续<color=#28d9ed>5回合</color>。\\n若有友军，额外施加<color=#28d9ed>触电</color>，持续<color=#28d9ed>5回合</color>。（无法解除。）",
+      "fr": "Avant d'utiliser cette compétence, augmente de <color=#28d9ed>2 tours</color> la recharge des compétences des cibles affectées par <color=#28d9ed>Électrocuté</color>, puis attaque tous les ennemis.\\nInflige <color=#28d9ed>Électrocuté</color> aux cibles pendant <color=#28d9ed>5 tours</color>.\\nSi des alliés sont présents, inflige un <color=#28d9ed>Électrocuté</color> supplémentaire pendant <color=#28d9ed>5 tours</color>. (Indissipable.)",
+      "es": "Antes de usar esta habilidad, aumenta en <color=#28d9ed>2 turnos</color> el enfriamiento de las habilidades de los objetivos afectados por <color=#28d9ed>Electrocutado</color> y después ataca a todos los enemigos.\\nAplica <color=#28d9ed>Electrocutado</color> a los objetivos durante <color=#28d9ed>5 turnos</color>.\\nSi hay aliados, aplica <color=#28d9ed>Electrocutado</color> adicional durante <color=#28d9ed>5 turnos</color>. (No se puede disipar)."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_4004002",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_LIGHTNING",
+        "target": "enemy_skill_target",
+        "buff": "very_hard_ep1_6_3_1",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "5",
+        "caller": "ultimate"
+      },
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_LIGHTNING",
+        "target": "enemy_skill_target",
+        "buff": "very_hard_ep1_6_3_2",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "1005",
+        "caller": "ultimate"
+      },
+      {
+        "family": "cooldown",
+        "category": "debuff",
+        "type": "BT_COOL_CHARGE",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_6_3_3",
+        "label": "SYS_BUFF_COOLTIME_INCREASE",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "806004": {
+    "id": "806004",
+    "name": {
+      "en": "Professor's Dignity",
+      "jp": "教師の威厳",
+      "kr": "교사의 위엄",
+      "zh": "教师的威严",
+      "fr": "Professeur Dignité",
+      "es": "Dignidad del Profesor"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_ep1_6_4_1": {
+            "c": "100%",
+            "v": "0.1%"
+          },
+          "very_hard_ep1_6_4_2": {
+            "c": "100%",
+            "v": "68.5%",
+            "t": "4"
+          },
+          "very_hard_ep1_6_4_3": {
+            "c": "100%",
+            "v": "100%"
+          },
+          "very_hard_ep1_6_4_4": {
+            "c": "100%",
+            "v": "30%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) At the start of the caster's turn, <color=#28d9ed>revives</color> all allies and fully restores the Health of all other allies.\\nIf any allies are present afterward, inflicts <color=#28d9ed>Shocked</color> on all enemies for <color=#28d9ed>4 turns</color>. (Cannot be dispelled.)\\nDeals <color=#28d9ed>30%</color> more damage for each debuff on the target.",
+      "jp": "（パッシブ効果）自分のターン開始時、味方全体を<color=#28d9ed>復活</color>させ、自分以外の味方のHPを全回復する。\\nその後、味方がいる場合、敵全体に<color=#28d9ed>感電</color>を<color=#28d9ed>4ターン</color>の間付与する。（解除不可）\\n対象に付与された弱体効果1個につき、与ダメージが<color=#28d9ed>30%</color>UPする。",
+      "kr": "(패시브 효과) 자신 턴 시작 시 아군 전체를 <color=#28d9ed>부활</color>시키고 자신을 제외한 아군의 체력을 모두 회복시킵니다.\\n이후 아군이 있다면 적 전체에게 <color=#28d9ed>감전</color>을 <color=#28d9ed>4턴</color> 동안 부여합니다.(해제 불가)\\n대상이 보유한 약화 효과 1개당 피해가 <color=#28d9ed>30%</color> 증가합니다.",
+      "zh": "（被动效果）自身回合开始时，<color=#28d9ed>复活</color>所有友军，并完全恢复自身以外所有友军的生命值。\\n若此后有友军，对所有敌人施加<color=#28d9ed>触电</color>，持续<color=#28d9ed>4回合</color>。（无法解除。）\\n目标每持有1个弱化效果，自身造成的伤害提高<color=#28d9ed>30%</color>。",
+      "fr": "(Effet passif) Au début de son tour, <color=#28d9ed>ressuscite</color> tous les alliés et rétablit entièrement les PV de tous les autres alliés.\\nS'il reste ensuite des alliés, inflige <color=#28d9ed>Électrocuté</color> à tous les ennemis pendant <color=#28d9ed>4 tours</color>. (Indissipable.)\\nInflige <color=#28d9ed>30 %</color> de dégâts supplémentaires par malus sur la cible.",
+      "es": "(Efecto pasivo) Al comienzo de su turno, <color=#28d9ed>resucita</color> a todos los aliados y restaura por completo la salud de los demás aliados.\\nSi después hay aliados, aplica <color=#28d9ed>Electrocutado</color> a todos los enemigos durante <color=#28d9ed>4 turnos</color>. (No se puede disipar).\\nInflige un <color=#28d9ed>30%</color> más de daño por cada efecto negativo del objetivo."
+    },
+    "icon": "MT_Passive_1_Fire",
+    "effects": [
+      {
+        "family": "revive",
+        "category": "buff",
+        "type": "BT_RESURRECTION",
+        "target": "my_team_dead_all",
+        "buff": "very_hard_ep1_6_4_1",
+        "label": "SYS_BUFF_RESURRECTION"
+      },
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_LIGHTNING",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_6_4_2",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "1005"
+      },
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_HEAL_BASED_TARGET",
+        "target": "my_team_without_me",
+        "buff": "very_hard_ep1_6_4_3",
+        "stat": "hp",
+        "mode": "up"
+      },
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG_TARGET_DEBUFF",
+        "target": "me",
+        "buff": "very_hard_ep1_6_4_4"
+      }
+    ]
+  },
+  "806005": {
+    "id": "806005",
+    "name": {
+      "en": "Enraged",
+      "jp": "狂暴化",
+      "kr": "광폭화",
+      "zh": "狂暴化",
+      "fr": "Rage",
+      "es": "Furia"
+    },
+    "type": "rage_enter1",
+    "subType": "active",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_rage_common_1": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_rage_common_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["48", "39"]
+      }
+    ],
+    "desc": {
+      "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
+      "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
+      "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
+      "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_WG_HEAL",
+        "target": "me",
+        "buff": "very_rage_common_1",
+        "label": "SYS_BUFF_WG_CHARGE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_rage_common_2",
+        "stat": "speed",
+        "mode": "up",
+        "tooltip": "1015"
+      }
+    ]
+  },
+  "806006": {
+    "id": "806006",
+    "name": {
+      "en": "",
+      "jp": "",
+      "kr": "",
+      "zh": "",
+      "fr": "",
+      "es": ""
+    },
+    "type": "rage_finish1",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "very_rage_common_3": {
+            "c": "100%",
+            "v": "99"
+          },
+          "very_rage_common_4": {
+            "c": "100%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_team",
+        "buff": "very_rage_common_3",
+        "label": "SYS_BUFF_REMOVE_BUFF"
+      },
+      {
+        "family": "cc",
+        "category": "debuff",
+        "type": "BT_SEALED",
+        "target": "enemy_team",
+        "buff": "very_rage_common_4",
+        "tooltip": "1039",
+        "label": "SYS_BUFF_SEALED"
+      }
+    ]
+  },
+  "807001": {
+    "id": "807001",
+    "name": {
+      "en": "Tyrant Rush",
+      "jp": "魔王の進撃",
+      "kr": "마왕의 진격",
+      "zh": "魔王的进击",
+      "fr": "Tyrant Rush",
+      "es": "Ráfaga de Tyrant"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1100,
+        "vars": {
+          "very_hard_ep1_7_1_1": {
+            "c": "100%",
+            "v": "1"
+          }
+        },
+        "tooltips": ["63"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks an enemy.\\nReduces the cooldowns of all the caster's skills by <color=#28d9ed>1 turn</color>.",
+      "jp": "敵単体にダメージを与える。\\n自分のすべてのスキルターンを<color=#28d9ed>1ターン</color>短縮する。",
+      "kr": "적을 공격합니다.\\n모든 스킬의 쿨타임을 <color=#28d9ed>1턴</color> 감소시킵니다.",
+      "zh": "攻击敌人。\\n使自身所有技能的冷却时间缩短<color=#28d9ed>1回合</color>。",
+      "fr": "Attaque un ennemi.\\nRéduit de <color=#28d9ed>1 tour</color> la recharge de toutes ses compétences.",
+      "es": "Ataca a un enemigo.\\nReduce en <color=#28d9ed>1 turno</color> el enfriamiento de todas sus habilidades."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_4004104",
+    "effects": [
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL_CHARGE",
+        "target": "me",
+        "buff": "very_hard_ep1_7_1_1",
+        "label": "SYS_BUFF_COOLTIME_REDUCE",
+        "caller": "first"
+      }
+    ]
+  },
+  "807002": {
+    "id": "807002",
+    "name": {
+      "en": "Conquest Rave",
+      "jp": "征服者の圧力",
+      "kr": "정복자의 압력",
+      "zh": "征服者的压力",
+      "fr": "Conquête Rave",
+      "es": "Rave de la Conquista"
+    },
+    "type": "second",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1200,
+        "cool": 3,
+        "startCool": 1,
+        "vars": {
+          "very_hard_ep1_7_2_1": {
+            "c": "100%",
+            "v": "50%",
+            "t": "4"
+          }
+        },
+        "tooltips": ["17"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and decreases their <color=#28d9ed>Defense</color> for <color=#28d9ed>4 turns</color>.",
+      "jp": "敵全体にダメージを与え、対象の<color=#28d9ed>防御力</color>を<color=#28d9ed>4ターン</color>の間DOWNさせる。",
+      "kr": "적 전체를 공격하고 대상의 <color=#28d9ed>방어력</color>을 <color=#28d9ed>4턴</color> 동안 감소시킵니다.",
+      "zh": "攻击所有敌人，降低目标的<color=#28d9ed>防御力</color>，持续<color=#28d9ed>4回合</color>。",
+      "fr": "Attaque tous les ennemis et réduit leur <color=#28d9ed>DÉF</color> pendant <color=#28d9ed>4 tours</color>.",
+      "es": "Ataca a todos los enemigos y reduce su <color=#28d9ed>Defensa</color> durante <color=#28d9ed>4 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Second_4004104",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "debuff",
+        "type": "BT_STAT",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_7_2_1",
+        "stat": "def",
+        "mode": "down",
+        "tooltip": "17",
+        "caller": "second"
+      }
+    ]
+  },
+  "807003": {
+    "id": "807003",
+    "name": {
+      "en": "The Goal of All Life is Death",
+      "jp": "生命の果て、それは死",
+      "kr": "생명의 끝은 죽음",
+      "zh": "生命的尽头是死亡",
+      "fr": "Le but de toute vie est la mort.",
+      "es": "El objetivo de toda la vida es la muerte"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "cool": 4,
+        "startCool": 4,
+        "vars": {
+          "very_hard_ep1_7_3_1": {
+            "c": "100%",
+            "v": "30%",
+            "t": "4"
+          },
+          "very_hard_ep1_7_3_2": {
+            "c": "100%",
+            "v": "-50%",
+            "t": "4"
+          }
+        },
+        "tooltips": ["18", "22"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and decreases their <color=#28d9ed>Attack</color> and <color=#28d9ed>Critical Hit Chance</color> for <color=#28d9ed>4 turns</color>.",
+      "jp": "敵全体にダメージを与え、対象の<color=#28d9ed>攻撃力</color>と<color=#28d9ed>会心率</color>を<color=#28d9ed>4ターン</color>の間DOWNさせる。",
+      "kr": "적 전체를 공격하고 대상의 <color=#28d9ed>공격력</color>과 <color=#28d9ed>치명 확률</color>을 <color=#28d9ed>4턴</color> 동안 감소시킵니다.",
+      "zh": "攻击所有敌人，降低目标的<color=#28d9ed>攻击力</color>和<color=#28d9ed>暴击率</color>，持续<color=#28d9ed>4回合</color>。",
+      "fr": "Attaque tous les ennemis et réduit leur <color=#28d9ed>ATQ</color> et leur <color=#28d9ed>Taux CRIT</color> pendant <color=#28d9ed>4 tours</color>.",
+      "es": "Ataca a todos los enemigos y reduce su <color=#28d9ed>Ataque</color> y <color=#28d9ed>Tasa CRIT</color> durante <color=#28d9ed>4 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_4004104",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "debuff",
+        "type": "BT_STAT",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_7_3_1",
+        "stat": "atk",
+        "mode": "down",
+        "tooltip": "18",
+        "caller": "ultimate"
+      },
+      {
+        "family": "stat",
+        "category": "debuff",
+        "type": "BT_STAT",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_7_3_2",
+        "stat": "critical_rate",
+        "mode": "down",
+        "tooltip": "22",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "807004": {
+    "id": "807004",
+    "name": {
+      "en": "False Authority",
+      "jp": "偽りの威光",
+      "kr": "거짓된 위광",
+      "zh": "虚假的威光",
+      "fr": "Autorité fausse",
+      "es": "Autoridad Falsa"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_ep1_7_4_1": {
+            "c": "100%",
+            "v": "3"
+          },
+          "very_hard_ep1_7_4_2": {
+            "c": "100%",
+            "v": "50%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) At the start of the caster's turn, restores <color=#28d9ed>3</color> to the caster's Weakness Gauge. Reduces damage taken from enemies with debuffs by <color=#28d9ed>50%</color>.",
+      "jp": "（パッシブ効果）自分のターン開始時、自分のWGを<color=#28d9ed>3</color>回復する。弱体効果が付与された敵から受けるダメージが<color=#28d9ed>50%</color>DOWNする。",
+      "kr": "(패시브 효과) 자신 턴 시작 시 자신의 WG를 <color=#28d9ed>3</color> 회복시키고 약화 효과를 보유한 적에게 받는 피해가 <color=#28d9ed>50%</color> 감소합니다.",
+      "zh": "（被动效果）自身回合开始时，自身WG恢复<color=#28d9ed>3</color>点。受到有弱化效果的敌人造成的伤害降低<color=#28d9ed>50%</color>。",
+      "fr": "(Effet passif) Au début de son tour, récupère <color=#28d9ed>3</color> points de jauge de faiblesse. Réduit de <color=#28d9ed>50 %</color> les dégâts subis de la part des ennemis affectés par des malus.",
+      "es": "(Efecto pasivo) Al comienzo de su turno, recupera <color=#28d9ed>3</color> puntos de su medidor de debilidad. Reduce un <color=#28d9ed>50%</color> el daño recibido de enemigos con efectos negativos."
+    },
+    "icon": "MT_Passive_1_Dark",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_WG_HEAL",
+        "target": "me",
+        "buff": "very_hard_ep1_7_4_1",
+        "label": "SYS_BUFF_WG_CHARGE"
+      },
+      {
+        "family": "dmg_reduce",
+        "category": "buff",
+        "type": "BT_DMG_REDUCE",
+        "target": "me",
+        "buff": "very_hard_ep1_7_4_2"
+      }
+    ]
+  },
+  "808001": {
+    "id": "808001",
+    "name": {
+      "en": "Primordial Intimidation",
+      "jp": "古代種の脅威",
+      "kr": "고대종의 위협",
+      "zh": "古代种族的威胁",
+      "fr": "Intimidation primordiale intimidation",
+      "es": "Intimidación Primordial"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1100,
+        "vars": {
+          "very_hard_ep1_8_1_1": {
+            "c": "100%",
+            "v": "1%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "Attacks an enemy and restores <color=#28d9ed>1%</color> of the caster's Health.",
+      "jp": "敵単体にダメージを与え、自分のHPを<color=#28d9ed>1%</color>回復する。",
+      "kr": "적을 공격하고 자신의 체력을 <color=#28d9ed>1%</color> 회복시킵니다.",
+      "zh": "攻击1名敌人，恢复自身<color=#28d9ed>1%</color>生命值。",
+      "fr": "Attaque un ennemi et récupère <color=#28d9ed>1 %</color> de ses PV.",
+      "es": "Ataca a un enemigo y recupera un <color=#28d9ed>1%</color> de su salud."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_4014002",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_HEAL_BASED_CASTER",
+        "target": "me",
+        "buff": "very_hard_ep1_8_1_1",
+        "stat": "hp",
+        "mode": "up",
+        "caller": "first"
+      }
+    ]
+  },
+  "808002": {
+    "id": "808002",
+    "name": {
+      "en": "Tremor of Despair",
+      "jp": "絶望の地鳴り",
+      "kr": "절망의 땅울림",
+      "zh": "绝望的地鸣",
+      "fr": "Tremor of Despair",
+      "es": "Temblor de la Desesperación"
+    },
+    "type": "second",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1200,
+        "cool": 3,
+        "startCool": 1,
+        "vars": {
+          "very_hard_ep1_8_2_1": {
+            "c": "100%",
+            "t": "2"
+          }
+        },
+        "tooltips": ["1033"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies. If a target's Speed is decreased, inflicts <color=#28d9ed>Frozen</color> for <color=#28d9ed>2 turns</color>.",
+      "jp": "敵全体にダメージを与える。対象のスピードがDOWNしている場合、<color=#28d9ed>凍結</color>を<color=#28d9ed>2ターン</color>の間付与する。",
+      "kr": "적 전체를 공격하고 대상의 속도가 감소한 상태라면 <color=#28d9ed>빙결</color>을 <color=#28d9ed>2턴</color> 동안 부여합니다.",
+      "zh": "攻击所有敌人。对速度降低的目标施加<color=#28d9ed>冰冻</color>，持续<color=#28d9ed>2回合</color>。",
+      "fr": "Attaque tous les ennemis. Si la Vitesse d'une cible est réduite, lui inflige <color=#28d9ed>Gelé</color> pendant <color=#28d9ed>2 tours</color>.",
+      "es": "Ataca a todos los enemigos. Si un objetivo tiene la Velocidad reducida, le aplica <color=#28d9ed>Congelado</color> durante <color=#28d9ed>2 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Second_4014002",
+    "effects": [
+      {
+        "family": "cc",
+        "category": "cc",
+        "type": "BT_FREEZE",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_8_2_1",
+        "tooltip": "1033",
+        "caller": "second"
+      }
+    ]
+  },
+  "808003": {
+    "id": "808003",
+    "name": {
+      "en": "Breath of Destruction",
+      "jp": "破滅の息吹",
+      "kr": "파멸의 숨결",
+      "zh": "破灭的吐息",
+      "fr": "Respiration de destruction",
+      "es": "Aliento de la Destrucción"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "cool": 4,
+        "startCool": 1,
+        "vars": {
+          "very_hard_ep1_8_3_1": {
+            "c": "100%",
+            "v": "30%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["1026"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and decreases their <color=#28d9ed>Speed</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)",
+      "jp": "敵全体にダメージを与え、対象の<color=#28d9ed>スピード</color>を<color=#28d9ed>3ターン</color>の間DOWNさせる。（解除不可）",
+      "kr": "적 전체를 공격하고 대상의 <color=#28d9ed>속도</color>를 <color=#28d9ed>3턴</color> 동안 감소시킵니다.(해제 불가)",
+      "zh": "攻击所有敌人，降低目标的<color=#28d9ed>速度</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）",
+      "fr": "Attaque tous les ennemis et réduit leur <color=#28d9ed>Vitesse</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)",
+      "es": "Ataca a todos los enemigos y reduce su <color=#28d9ed>Velocidad</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar)."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_4014002",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "debuff",
+        "type": "BT_STAT",
+        "target": "enemy_skill_target",
+        "buff": "very_hard_ep1_8_3_1",
+        "stat": "speed",
+        "mode": "down",
+        "tooltip": "1026",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "808004": {
+    "id": "808004",
+    "name": {
+      "en": "Unstable Earth",
+      "jp": "不安定な大地",
+      "kr": "불안정한 대지",
+      "zh": "不稳定的大地",
+      "fr": "instable terre",
+      "es": "Tierra Inestable"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_ep1_8_4_1": {
+            "c": "100%",
+            "v": "100%"
+          },
+          "very_hard_ep1_8_4_2": {
+            "c": "100%",
+            "v": "100%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Deals <color=#28d9ed>100%</color> more damage to Frozen targets and takes <color=#28d9ed>100%</color> less damage from targets with lower Speed than the caster.",
+      "jp": "（パッシブ効果）凍結した対象への与ダメージが<color=#28d9ed>100%</color>UPし、自分よりスピードが低い対象から受けるダメージが<color=#28d9ed>100%</color>DOWNする。",
+      "kr": "(패시브 효과) 빙결을 보유한 대상에 대한 피해가 <color=#28d9ed>100%</color> 증가하고 자신보다 속도가 낮은 대상에게 받는 피해가 <color=#28d9ed>100%</color> 감소합니다.",
+      "zh": "（被动效果）对处于冰冻状态的目标造成的伤害提高<color=#28d9ed>100%</color>，受到速度低于自身的目标造成的伤害降低<color=#28d9ed>100%</color>。",
+      "fr": "(Effet passif) Inflige <color=#28d9ed>100 %</color> de dégâts supplémentaires aux cibles gelées et subit <color=#28d9ed>100 %</color> de dégâts en moins de la part des cibles dont la Vitesse est inférieure à la sienne.",
+      "es": "(Efecto pasivo) Inflige un <color=#28d9ed>100%</color> más de daño a los objetivos congelados y recibe un <color=#28d9ed>100%</color> menos de daño de los objetivos con menos Velocidad que el lanzador."
+    },
+    "icon": "MT_Passive_1_Water",
+    "effects": [
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_ep1_8_4_1"
+      },
+      {
+        "family": "dmg_reduce",
+        "category": "buff",
+        "type": "BT_DMG_REDUCE",
+        "target": "me",
+        "buff": "very_hard_ep1_8_4_2"
+      }
+    ]
+  },
+  "808005": {
+    "id": "808005",
+    "name": {
+      "en": "Enraged",
+      "jp": "狂暴化",
+      "kr": "광폭화",
+      "zh": "狂暴化",
+      "fr": "Rage",
+      "es": "Furia"
+    },
+    "type": "rage_enter1",
+    "subType": "active",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_rage_common_1": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_rage_common_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["48", "39"]
+      }
+    ],
+    "desc": {
+      "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
+      "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
+      "kr": "3턴 마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
+      "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_WG_HEAL",
+        "target": "me",
+        "buff": "very_rage_common_1",
+        "label": "SYS_BUFF_WG_CHARGE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_rage_common_2",
+        "stat": "speed",
+        "mode": "up",
+        "tooltip": "1015"
+      }
+    ]
+  },
+  "808006": {
+    "id": "808006",
+    "name": {
+      "en": "Descent of the Tyrant",
+      "jp": "暴君、降臨",
+      "kr": "폭군, 강림",
+      "zh": "暴君，降临",
+      "fr": "Descente du Tyrant",
+      "es": "Descenso del Tyrant"
+    },
+    "type": "rage_finish1",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "very_rage_common_3": {
+            "c": "100%",
+            "v": "99"
+          },
+          "very_rage_common_4": {
+            "c": "100%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_team",
+        "buff": "very_rage_common_3",
+        "label": "SYS_BUFF_REMOVE_BUFF"
+      },
+      {
+        "family": "cc",
+        "category": "debuff",
+        "type": "BT_SEALED",
+        "target": "enemy_team",
+        "buff": "very_rage_common_4",
+        "tooltip": "1039",
+        "label": "SYS_BUFF_SEALED"
+      }
+    ]
+  },
+  "809001": {
+    "id": "809001",
+    "name": {
+      "en": "Justice's Quad Strike",
+      "jp": "正義の獅子四連撃",
+      "kr": "정의의 사자사연격",
+      "zh": "正义使者四连击",
+      "fr": "Justice's Quad frappe",
+      "es": "Cuádruple golpe de la justicia"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1200,
+        "vars": {
+          "very_hard_ep1_9_1_1": {
+            "c": "100%",
+            "t": "1"
+          },
+          "very_hard_ep1_9_1_2": {
+            "c": "100%",
+            "v": "20%"
+          }
+        },
+        "tooltips": ["1034"]
+      }
+    ],
+    "desc": {
+      "en": "Before attacking, if the target's Health is at or below <color=#28d9ed>30%</color> of Max Health, inflicts <color=#28d9ed>Stun</color> for <color=#28d9ed>1 turn</color>. (Cannot be dispelled.)\\nAttacks an enemy and increases this skill's damage by <color=#28d9ed>20%</color>.",
+      "jp": "攻撃前、対象のHPが最大HPの<color=#28d9ed>30%</color>以下の場合、<color=#28d9ed>スタン</color>を<color=#28d9ed>1ターン</color>の間付与する。（解除不可）\\n敵単体にダメージを与え、このスキルのダメージが<color=#28d9ed>20%</color>UPする。",
+      "kr": "공격 전 대상의 체력이 최대 체력의 <color=#28d9ed>30%</color> 이하라면 <color=#28d9ed>스턴</color>을 <color=#28d9ed>1턴</color> 동안 부여합니다.(해제 불가)\\n적을 공격하고 이 스킬의 피해를 <color=#28d9ed>20%</color> 증가시킵니다.",
+      "zh": "攻击前，若目标生命值不高于最大生命值的<color=#28d9ed>30%</color>，对其施加<color=#28d9ed>晕眩</color>，持续<color=#28d9ed>1回合</color>。（无法解除。）\\n攻击敌人，并使此技能的伤害提高<color=#28d9ed>20%</color>。",
+      "fr": "Avant l'attaque, si les PV de la cible sont inférieurs ou égaux à <color=#28d9ed>30 %</color> de ses PV max, lui inflige <color=#28d9ed>Étourdissement</color> pendant <color=#28d9ed>1 tour</color>. (Indissipable.)\\nAttaque un ennemi et augmente les dégâts de cette compétence de <color=#28d9ed>20 %</color>.",
+      "es": "Antes de atacar, si la salud del objetivo no supera el <color=#28d9ed>30%</color> de su salud máx., le aplica <color=#28d9ed>Aturdimiento</color> durante <color=#28d9ed>1 turno</color>. (No se puede disipar).\\nAtaca a un enemigo y aumenta el daño de esta habilidad un <color=#28d9ed>20%</color>."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_2000042",
+    "effects": [
+      {
+        "family": "cc",
+        "category": "cc",
+        "type": "BT_STUN",
+        "target": "enemy",
+        "buff": "very_hard_ep1_9_1_1",
+        "tooltip": "1034",
+        "caller": "first"
+      },
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "very_hard_ep1_9_1_2",
+        "label": "SYS_BUFF_DMG",
+        "caller": "first"
+      }
+    ]
+  },
+  "809003": {
+    "id": "809003",
+    "name": {
+      "en": "Loving Justice Dive",
+      "jp": "愛のジャスティス・ダイブ",
+      "kr": "사랑의 저스티스 다이브",
+      "zh": "爱的正义潜行",
+      "fr": "Loving Justice Dive",
+      "es": "Inmersión Justiciera Amorosa"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1700,
+        "cool": 5,
+        "startCool": 3,
+        "vars": {
+          "very_hard_ep1_9_3_1": {
+            "c": "100%",
+            "v": "-2"
+          },
+          "very_hard_ep1_9_3_2": {
+            "c": "100%",
+            "v": "100%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["51", "45"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and reduces the duration of their buffs by <color=#28d9ed>2 turns</color>, then grants the caster <color=#28d9ed>Counterattack</color> for <color=#28d9ed>3 turns</color>.",
+      "jp": "敵全体にダメージを与え、対象の強化効果の持続ターンを<color=#28d9ed>2ターン</color>短縮した後、自分に<color=#28d9ed>反撃</color>を<color=#28d9ed>3ターン</color>の間付与する。",
+      "kr": "적 전체를 공격하고 대상의 강화 효과 지속 시간을 <color=#28d9ed>2턴</color> 동안 감소시킨 뒤 자신에게 <color=#28d9ed>반격</color>을 <color=#28d9ed>3턴</color> 동안 부여합니다.",
+      "zh": "攻击所有敌人，使目标强化效果的持续时间减少<color=#28d9ed>2回合</color>，随后使自身获得<color=#28d9ed>反击</color>，持续<color=#28d9ed>3回合</color>。",
+      "fr": "Attaque tous les ennemis et réduit la durée de leurs bonus de <color=#28d9ed>2 tours</color>, puis s'octroie <color=#28d9ed>Contre-ATQ</color> pendant <color=#28d9ed>3 tours</color>.",
+      "es": "Ataca a todos los enemigos y reduce la duración de sus buffs en <color=#28d9ed>2 turnos</color>. Después obtiene <color=#28d9ed>Contraataque</color> durante <color=#28d9ed>3 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_2000042",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_EXTEND_BUFF",
+        "target": "enemy_skill_target",
+        "buff": "very_hard_ep1_9_3_1",
+        "label": "SYS_BUFF_EXTEND_BUFF_DOWN",
+        "caller": "ultimate"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_9_3_2",
+        "stat": "counter_rate",
+        "mode": "up",
+        "tooltip": "45",
+        "label": "SYS_BUFF_COUNTER_UP",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "809004": {
+    "id": "809004",
+    "name": {
+      "en": "Loving Warrior",
+      "jp": "愛の戦士",
+      "kr": "사랑의 전사",
+      "zh": "爱情战士",
+      "fr": "Un guerrier aimant.",
+      "es": "Guerrero Amante"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_ep1_9_4_1": {
+            "c": "100%",
+            "v": "50%",
+            "t": "2"
+          },
+          "very_hard_ep1_9_4_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "1"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Each turn, grants the caster a <color=#28d9ed>Barrier</color> for <color=#28d9ed>2 turns</color>. (Scales with the caster's Attack.)\\nWhile the caster has a <color=#28d9ed>Barrier</color>, their attacks ignore <color=#28d9ed>30%</color> of the target's Defense.",
+      "jp": "（パッシブ効果）毎ターン、自分に<color=#28d9ed>シールド</color>を<color=#28d9ed>2ターン</color>の間付与する。（自分の攻撃力に応じる）\\n<color=#28d9ed>シールド</color>が付与されている間、攻撃時に対象の防御力を<color=#28d9ed>30%</color>無視する。",
+      "kr": "(패시브 효과) 매 턴 자신에게 <color=#28d9ed>실드</color>를 <color=#28d9ed>2턴</color> 동안 부여합니다.(자신 공격력 비례)\\n<color=#28d9ed>실드</color> 보유 상태에서 공격 시 대상의 방어력을 <color=#28d9ed>30%</color> 무시합니다.",
+      "zh": "（被动效果）每回合使自身获得<color=#28d9ed>护盾</color>，持续<color=#28d9ed>2回合</color>。（护盾值取决于自身攻击力。）\\n持有<color=#28d9ed>护盾</color>时，攻击无视目标<color=#28d9ed>30%</color>的防御力。",
+      "fr": "(Effet passif) Chaque tour, s'octroie une <color=#28d9ed>Barrière</color> pendant <color=#28d9ed>2 tours</color>. (La barrière dépend de son ATQ.)\\nTant que la <color=#28d9ed>Barrière</color> est active, ses attaques ignorent <color=#28d9ed>30 %</color> de la DÉF de la cible.",
+      "es": "(Efecto pasivo) Cada turno obtiene una <color=#28d9ed>Barrera</color> durante <color=#28d9ed>2 turnos</color>. (La barrera depende de su Ataque).\\nMientras tenga una <color=#28d9ed>Barrera</color>, sus ataques ignoran un <color=#28d9ed>30%</color> de la Defensa del objetivo."
+    },
+    "icon": "MT_Passive_1_Dark",
+    "effects": [
+      {
+        "family": "shield",
+        "category": "buff",
+        "type": "BT_SHIELD_BASED_CASTER",
+        "target": "me",
+        "buff": "very_hard_ep1_9_4_1",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "29"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_9_4_2",
+        "stat": "pierce_power_rate",
+        "mode": "up"
+      }
+    ]
+  },
+  "810101": {
+    "id": "810101",
+    "name": {
+      "en": "Please Die",
+      "jp": "死になさい",
+      "kr": "죽어주세요",
+      "zh": "去死吧",
+      "fr": "Please Die",
+      "es": "Por favor, muérase"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1100,
+        "vars": {
+          "very_hard_ep1_10_1_1": {
+            "c": "100%",
+            "v": "3%",
+            "t": "2"
+          },
+          "very_hard_ep1_10_1_2": {
+            "c": "100%",
+            "v": "40%"
+          }
+        },
+        "tooltips": ["2", "61"]
+      }
+    ],
+    "desc": {
+      "en": "Deals damage to all enemies, then inflicts <color=#28d9ed>Curse</color> for <color=#28d9ed>2 turns</color> and increases the caster's Priority by <color=#28d9ed>40%</color>.",
+      "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>呪い</color>を<color=#28d9ed>2ターン</color>の間付与した後、自分の行動ゲージが<color=#28d9ed>40%</color>UPする。",
+      "kr": "적 전체에게 피해를 입힌 후, 대상에게 <color=#28d9ed>저주</color>를 <color=#28d9ed>2턴</color> 동안 부여한 뒤, 자신의 행동 게이지를 <color=#28d9ed>40%</color> 증가시킵니다.",
+      "zh": "对所有敌人造成伤害后，施加<color=#28d9ed>诅咒</color>，持续<color=#28d9ed>2回合</color>，随后使自身行动值提高<color=#28d9ed>40%</color>。",
+      "fr": "Inflige des dégâts à tous les ennemis, leur applique <color=#28d9ed>Malédiction</color> pendant <color=#28d9ed>2 tours</color>, puis augmente sa jauge de priorité de <color=#28d9ed>40 %</color>.",
+      "es": "Inflige daño a todos los enemigos, les aplica <color=#28d9ed>Maldición</color> durante <color=#28d9ed>2 turnos</color> y aumenta su Prioridad un <color=#28d9ed>40%</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_First_2000053",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_CURSE",
+        "target": "enemy_skill_target",
+        "buff": "very_hard_ep1_10_1_1",
+        "tooltip": "2",
+        "caller": "first"
+      },
+      {
+        "family": "gauge",
+        "category": "buff",
+        "type": "BT_ACTION_GAUGE",
+        "target": "me",
+        "buff": "very_hard_ep1_10_1_2",
+        "label": "SYS_BUFF_ACTION_GAUGE_UP",
+        "caller": "first"
+      }
+    ]
+  },
+  "810102": {
+    "id": "810102",
+    "name": {
+      "en": "Praise",
+      "jp": "崇拝なさい",
+      "kr": "경배하세요",
+      "zh": "敬畏吧",
+      "fr": "Praise",
+      "es": "Alabanza"
+    },
+    "type": "second",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1200,
+        "cool": 3,
+        "startCool": 3,
+        "vars": {
+          "very_hard_ep1_10_2_1": {
+            "c": "100%",
+            "v": "100%",
+            "t": "3"
+          },
+          "very_hard_ep1_10_2_2": {
+            "c": "100%",
+            "v": "100%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["10", "21"]
+      }
+    ],
+    "desc": {
+      "en": "Deals damage to all enemies, then decreases their <color=#28d9ed>Resilience</color> for <color=#28d9ed>3 turns</color> and increases the caster's <color=#28d9ed>Resilience</color> for <color=#28d9ed>3 turns</color>.",
+      "jp": "敵全体にダメージを与え、対象の<color=#28d9ed>効果抵抗</color>を<color=#28d9ed>3ターン</color>の間DOWNさせ、自分の<color=#28d9ed>効果抵抗</color>を<color=#28d9ed>3ターン</color>の間UPする。",
+      "kr": "적 전체에게 피해를 입힌 후, 대상의 <color=#28d9ed>효과 저항</color>을 <color=#28d9ed>3턴</color> 동안 감소시키고 자신의 <color=#28d9ed>효과 저항</color>을 <color=#28d9ed>3턴</color> 동안 증가시킵니다.",
+      "zh": "对所有敌人造成伤害后，降低目标的<color=#28d9ed>效果抵抗</color>，持续<color=#28d9ed>3回合</color>，并提高自身<color=#28d9ed>效果抵抗</color>，持续<color=#28d9ed>3回合</color>。",
+      "fr": "Inflige des dégâts à tous les ennemis, réduit leur <color=#28d9ed>Résilience</color> pendant <color=#28d9ed>3 tours</color>, puis augmente sa propre <color=#28d9ed>Résilience</color> pendant <color=#28d9ed>3 tours</color>.",
+      "es": "Inflige daño a todos los enemigos, reduce su <color=#28d9ed>RES</color> durante <color=#28d9ed>3 turnos</color> y aumenta su propia <color=#28d9ed>RES</color> durante <color=#28d9ed>3 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Second_2000053_1",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "debuff",
+        "type": "BT_STAT",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_10_2_1",
+        "stat": "buff_resist",
+        "mode": "down",
+        "tooltip": "21",
+        "caller": "second"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_hard_ep1_10_2_2",
+        "stat": "buff_resist",
+        "mode": "up",
+        "tooltip": "10",
+        "caller": "second"
+      }
+    ]
+  },
+  "810103": {
+    "id": "810103",
+    "name": {
+      "en": "Behold God's Might",
+      "jp": "神の力です",
+      "kr": "신의 힘이에요",
+      "zh": "神力",
+      "fr": "Voici la puissance d'Allah.",
+      "es": "He aquí el poder de Dios"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1400,
+        "cool": 5,
+        "startCool": 1,
+        "vars": {
+          "very_hard_ep1_10_3_1": {
+            "c": "100%"
+          },
+          "very_hard_ep1_10_3_2": {
+            "c": "100%",
+            "v": "70%"
+          }
+        },
+        "tooltips": ["61"]
+      }
+    ],
+    "desc": {
+      "en": "Deals damage to all enemies, then detonates all their Curse effects.\\nIncreases the caster's Priority by <color=#28d9ed>70%</color>.",
+      "jp": "敵全体にダメージを与え、対象の呪いをすべて破裂させる。\\n自分の行動ゲージが<color=#28d9ed>70%</color>UPする。",
+      "kr": "적 전체에게 피해를 입힌 후, 대상의 저주를 모두 폭발시킵니다.\\n자신의 행동 게이지를 <color=#28d9ed>70%</color> 증가시킵니다.",
+      "zh": "对所有敌人造成伤害后，引爆目标身上的所有诅咒。\\n自身行动值提高<color=#28d9ed>70%</color>。",
+      "fr": "Inflige des dégâts à tous les ennemis, puis fait exploser toutes leurs malédictions.\\nAugmente sa jauge de priorité de <color=#28d9ed>70 %</color>.",
+      "es": "Inflige daño a todos los enemigos y detona todas sus maldiciones.\\nAumenta su Prioridad un <color=#28d9ed>70%</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_2000053",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "neutral",
+        "type": "BT_IMMEDIATELY_CURSE",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_10_3_1",
+        "label": "SYS_BUFF_DOT_IMMEDIATELY",
+        "caller": "ultimate"
+      },
+      {
+        "family": "gauge",
+        "category": "buff",
+        "type": "BT_ACTION_GAUGE",
+        "target": "me",
+        "buff": "very_hard_ep1_10_3_2",
+        "label": "SYS_BUFF_ACTION_GAUGE_UP",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "810104": {
+    "id": "810104",
+    "name": {
+      "en": "Merciless God",
+      "jp": "寛大ならざる神",
+      "kr": "관대하지 않은 신",
+      "zh": "无悯之神",
+      "fr": "Merciless God",
+      "es": "Dios Sin Piedad"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_hard_ep1_10_4_1": {
+            "c": "100%",
+            "v": "50%"
+          },
+          "very_hard_ep1_10_4_2": {
+            "c": "100%",
+            "v": "40%"
+          },
+          "very_hard_ep1_10_4_3": {
+            "c": "100%",
+            "v": "3%",
+            "t": "2"
+          },
+          "very_hard_ep1_10_4_4": {
+            "c": "100%",
+            "v": "1%"
+          },
+          "very_hard_ep1_10_4_5": {
+            "c": "100%",
+            "v": "100%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Immune to all damage over time except Punishment. The caster's Priority gain efficiency is reduced by <color=#28d9ed>50%</color>.\\nWhen hit, increases the caster's Priority by <color=#28d9ed>40%</color> and reduces Weakness Gauge damage taken from counterattacks by <color=#28d9ed>100%</color>.\\nAt the start of the caster's turn, targets affected by <color=#28d9ed>Curse</color> are inflicted with <color=#28d9ed>Curse</color> for <color=#28d9ed>2 turns</color>.\\nIf a target's Health is at or below <color=#28d9ed>1%</color>, instantly kills them.",
+      "jp": "（パッシブ効果）裁き以外の持続ダメージを無効化し、自分の行動ゲージ増加効率が<color=#28d9ed>50%</color>DOWNする。\\n被撃時、自分の行動ゲージが<color=#28d9ed>40%</color>UPし、反撃で受けるWGダメージが<color=#28d9ed>100%</color>DOWNする。\\n自分のターン開始時、<color=#28d9ed>呪い</color>が付与された対象に<color=#28d9ed>呪い</color>を<color=#28d9ed>2ターン</color>の間付与する。\\n対象のHPが<color=#28d9ed>1%</color>以下の場合、即死させる。",
+      "kr": "(패시브 효과) 응징 외 모든 지속 피해에 면역이고 자신의 행동 게이지 증가 효율이 <color=#28d9ed>50%</color> 감소합니다.\\n피격 시 행동 게이지가 <color=#28d9ed>40%</color> 증가하며 반격으로 받는 WG 피해가 <color=#28d9ed>100%</color> 감소합니다.\\n자신 턴 시작 시 <color=#28d9ed>저주</color>를 보유한 대상에게 <color=#28d9ed>저주</color>를 <color=#28d9ed>2턴</color> 동안 부여합니다.\\n대상의 체력이 <color=#28d9ed>1%</color> 이하인 경우 즉사시킵니다.",
+      "zh": "（被动效果）免疫惩戒以外的所有持续伤害，自身行动值提升效率降低<color=#28d9ed>50%</color>。\\n受到攻击时，自身行动值提高<color=#28d9ed>40%</color>，受到的反击WG伤害降低<color=#28d9ed>100%</color>。\\n自身回合开始时，对已有<color=#28d9ed>诅咒</color>的目标施加<color=#28d9ed>诅咒</color>，持续<color=#28d9ed>2回合</color>。\\n若目标生命值不高于<color=#28d9ed>1%</color>，立即击杀目标。",
+      "fr": "(Effet passif) Immunisé contre tous les dégâts sur la durée à l'exception de Punition. Réduit de <color=#28d9ed>50 %</color> l'efficacité de son gain de priorité.\\nLorsqu'il subit un coup, sa jauge de priorité augmente de <color=#28d9ed>40 %</color> et les dégâts infligés à sa jauge de faiblesse par les contre-attaques diminuent de <color=#28d9ed>100 %</color>.\\nAu début de son tour, inflige aux cibles sous <color=#28d9ed>Malédiction</color> une <color=#28d9ed>Malédiction</color> de <color=#28d9ed>2 tours</color>.\\nSi les PV d'une cible sont inférieurs ou égaux à <color=#28d9ed>1 %</color>, l'élimine instantanément.",
+      "es": "(Efecto pasivo) Inmune a todo el daño continuo excepto Castigo. La eficacia de su aumento de Prioridad se reduce un <color=#28d9ed>50%</color>.\\nAl recibir un golpe, aumenta su Prioridad un <color=#28d9ed>40%</color> y reduce un <color=#28d9ed>100%</color> el daño al medidor de debilidad que recibe de los contraataques.\\nAl comienzo de su turno, aplica <color=#28d9ed>Maldición</color> a los objetivos afectados por <color=#28d9ed>Maldición</color> durante <color=#28d9ed>2 turnos</color>.\\nSi un objetivo tiene un <color=#28d9ed>1%</color> de salud o menos, lo elimina al instante."
+    },
+    "icon": "MT_Passive_1_Light",
+    "effects": [
+      {
+        "family": "gauge",
+        "category": "neutral",
+        "type": "BT_ACTION_GAUGE_ENHANCE",
+        "target": "me",
+        "buff": "very_hard_ep1_10_4_1"
+      },
+      {
+        "family": "gauge",
+        "category": "buff",
+        "type": "BT_ACTION_GAUGE",
+        "target": "me",
+        "buff": "very_hard_ep1_10_4_2",
+        "label": "SYS_BUFF_ACTION_GAUGE_UP"
+      },
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_CURSE",
+        "target": "enemy_team",
+        "buff": "very_hard_ep1_10_4_3",
+        "tooltip": "2"
+      },
+      {
+        "family": "revive",
+        "category": "buff",
+        "type": "BT_KILL_UNDER_HP_RATE",
+        "target": "me",
+        "buff": "very_hard_ep1_10_4_4",
+        "label": "SYS_BUFF_KILL_UNDER_HP_RATE"
+      },
+      {
+        "family": "dmg_reduce",
+        "category": "buff",
+        "type": "BT_WG_DMG_REDUCE",
+        "target": "me",
+        "buff": "very_hard_ep1_10_4_5"
+      }
+    ]
+  },
+  "810105": {
+    "id": "810105",
+    "name": {
+      "en": "Enraged",
+      "jp": "狂暴化",
+      "kr": "광폭화",
+      "zh": "狂暴化",
+      "fr": "Rage",
+      "es": "Furia"
+    },
+    "type": "rage_enter1",
+    "subType": "active",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_rage_common_1": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_rage_common_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["48", "39"]
+      }
+    ],
+    "desc": {
+      "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
+      "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
+      "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
+      "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_WG_HEAL",
+        "target": "me",
+        "buff": "very_rage_common_1",
+        "label": "SYS_BUFF_WG_CHARGE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_rage_common_2",
+        "stat": "speed",
+        "mode": "up",
+        "tooltip": "1015"
+      }
+    ]
+  },
+  "810106": {
+    "id": "810106",
+    "name": {
+      "en": "",
+      "jp": "",
+      "kr": "",
+      "zh": "",
+      "fr": "",
+      "es": ""
+    },
+    "type": "rage_finish1",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "very_rage_common_3": {
+            "c": "100%",
+            "v": "99"
+          },
+          "very_rage_common_4": {
+            "c": "100%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_team",
+        "buff": "very_rage_common_3",
+        "label": "SYS_BUFF_REMOVE_BUFF"
+      },
+      {
+        "family": "cc",
+        "category": "debuff",
+        "type": "BT_SEALED",
+        "target": "enemy_team",
+        "buff": "very_rage_common_4",
+        "tooltip": "1039",
+        "label": "SYS_BUFF_SEALED"
+      }
+    ]
+  },
   "900001": {
     "id": "900001",
     "name": {

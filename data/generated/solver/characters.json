@@ -95338,7 +95338,20 @@
       "s2ByLevel": {},
       "s3ByLevel": {}
     },
-    "recommendSetId": "1,12,13"
+    "recommendSetId": "1,12,13",
+    "bestSkill": {
+      "slot": "S3",
+      "factor": 2500
+    },
+    "rotation": {
+      "factorPerTurn": 1808,
+      "cycle": 4,
+      "uses": {
+        "S1": 2,
+        "S2": 1,
+        "S3": 1
+      }
+    }
   },
   "2000129": {
     "name": "Saeran",

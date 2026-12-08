@@ -31031,6 +31031,262 @@
         }
       ]
     },
+    "2000125": {
+      "id": "2000125",
+      "element": "CET_EARTH",
+      "class": "CCT_ATTACKER",
+      "subClass": "ATTACKER",
+      "race": "CRT_HUMAN",
+      "basicStar": 3,
+      "baseStats": {
+        "HP": {
+          "min": 486,
+          "max": 3481
+        },
+        "Speed": {
+          "min": 122,
+          "max": 122
+        },
+        "Atk": {
+          "min": 93,
+          "max": 930
+        },
+        "Def": {
+          "min": 23,
+          "max": 247
+        },
+        "CriticalRate": {
+          "min": 50,
+          "max": 50
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 10,
+          "max": 10
+        },
+        "BuffResist": {
+          "min": 11,
+          "max": 110
+        }
+      },
+      "evolution": [
+        {
+          "level": 2,
+          "rewards": [
+            {
+              "stat": "ST_ATK",
+              "value": 26
+            },
+            {
+              "stat": "ST_SPEED",
+              "value": 2
+            },
+            {
+              "stat": "ST_BUFF_CHANCE",
+              "value": 20
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "rewards": [
+            {
+              "stat": "ST_ATK",
+              "value": 26
+            },
+            {
+              "stat": "ST_SPEED",
+              "value": 2
+            },
+            {
+              "stat": "ST_BUFF_CHANCE",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "rewards": [
+            {
+              "stat": "ST_ATK",
+              "value": 39
+            },
+            {
+              "stat": "ST_SPEED",
+              "value": 4
+            },
+            {
+              "stat": "ST_BUFF_CHANCE",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "rewards": [
+            {
+              "stat": "ST_ATK",
+              "value": 39
+            },
+            {
+              "stat": "ST_SPEED",
+              "value": 4
+            },
+            {
+              "stat": "ST_BUFF_CHANCE",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "rewards": [
+            {
+              "stat": "ST_HP",
+              "value": 403
+            },
+            {
+              "stat": "ST_DEF",
+              "value": 73
+            },
+            {
+              "stat": "ST_ATK",
+              "value": 39
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "rewards": [
+            {
+              "stat": "ST_DMG_BOOST",
+              "value": 20
+            },
+            {
+              "stat": "ST_ATK",
+              "value": 39
+            },
+            {
+              "stat": "ST_HP",
+              "value": 201
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "rewards": [
+            {
+              "stat": "ST_DMG_BOOST",
+              "value": 20
+            },
+            {
+              "stat": "ST_ATK",
+              "value": 39
+            },
+            {
+              "stat": "ST_BUFF_CHANCE",
+              "value": 20
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "rewards": [
+            {
+              "stat": "ST_DMG_BOOST",
+              "value": 20
+            },
+            {
+              "stat": "ST_ATK",
+              "value": 39
+            },
+            {
+              "stat": "ST_HP",
+              "value": 201
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "slot": 1,
+          "id": "12501"
+        },
+        {
+          "slot": 2,
+          "id": "12502"
+        },
+        {
+          "slot": 3,
+          "id": "12503"
+        },
+        {
+          "slot": 4,
+          "id": "12504"
+        },
+        {
+          "slot": 5,
+          "id": "12505"
+        },
+        {
+          "slot": 6,
+          "id": "12506"
+        },
+        {
+          "slot": 8,
+          "id": "12508"
+        },
+        {
+          "slot": 9,
+          "id": "12509"
+        },
+        {
+          "slot": 10,
+          "id": "12510"
+        },
+        {
+          "slot": 19,
+          "id": "12519"
+        },
+        {
+          "slot": 20,
+          "id": "12520"
+        },
+        {
+          "slot": 21,
+          "id": "12521"
+        },
+        {
+          "slot": 22,
+          "id": "2"
+        }
+      ],
+      "trust": [
+        {
+          "level": 20,
+          "buffId": "trust_level_ATK_1"
+        },
+        {
+          "level": 40,
+          "buffId": "trust_level_ATK_2"
+        },
+        {
+          "level": 60,
+          "buffId": "trust_level_ATK_3"
+        },
+        {
+          "level": 80,
+          "buffId": "trust_level_ATK_4"
+        },
+        {
+          "level": 100,
+          "buffId": "trust_level_ATK_5"
+        }
+      ]
+    },
     "2000129": {
       "id": "2000129",
       "element": "CET_DARK",
@@ -176861,6 +177117,1143 @@
                 "id": "2000124_Skill_7_2",
                 "factor": 120,
                 "count": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "12501": {
+      "id": "12501",
+      "type": "SKT_FIRST",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1250,
+          "wgReduce": 1,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 2,
+          "damageFactor": 1350,
+          "wgReduce": 2,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 3,
+          "damageFactor": 1350,
+          "wgReduce": 2,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 4,
+          "damageFactor": 1450,
+          "wgReduce": 2,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 5,
+          "damageFactor": 1550,
+          "wgReduce": 2,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ],
+      "burstAP": [100, 150, 200],
+      "hits": [
+        {
+          "id": "2000125_Skill_1_1",
+          "chain": "2000125_Skill_1",
+          "hit": 1,
+          "damageFactor": 250,
+          "damageType": "DT_HOLY_HIT",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_1_2",
+          "chain": "2000125_Skill_1",
+          "hit": 2,
+          "damageFactor": 250,
+          "damageType": "DT_HOLY_HIT",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_1_3",
+          "chain": "2000125_Skill_1",
+          "hit": 3,
+          "damageFactor": 100,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 5,
+          "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill1",
+          "clip": {
+            "name": "2000125_Skill_1",
+            "events": [
+              {
+                "id": "2000125_Skill_1_1",
+                "factor": 250,
+                "count": 1
+              },
+              {
+                "id": "2000125_Skill_1_2",
+                "factor": 250,
+                "count": 1
+              },
+              {
+                "id": "2000125_Skill_1_3",
+                "factor": 100,
+                "count": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "12502": {
+      "id": "12502",
+      "type": "SKT_SECOND",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1430,
+          "wgReduce": 1,
+          "buffIds": ["2000125_2_1", "2000125_2_2"],
+          "cool": 4,
+          "startCool": 4
+        },
+        {
+          "level": 2,
+          "damageFactor": 1530,
+          "wgReduce": 2,
+          "buffIds": ["2000125_2_1", "2000125_2_2"],
+          "cool": 4,
+          "startCool": 4
+        },
+        {
+          "level": 3,
+          "damageFactor": 1530,
+          "wgReduce": 2,
+          "buffIds": ["2000125_2_1", "2000125_2_2"],
+          "cool": 3,
+          "startCool": 3
+        },
+        {
+          "level": 4,
+          "damageFactor": 1630,
+          "wgReduce": 3,
+          "buffIds": ["2000125_2_1", "2000125_2_2"],
+          "cool": 3,
+          "startCool": 3
+        },
+        {
+          "level": 5,
+          "damageFactor": 1630,
+          "wgReduce": 3,
+          "buffIds": ["2000125_2_1", "2000125_2_2"],
+          "cool": 3,
+          "startCool": 3
+        }
+      ],
+      "hits": [
+        {
+          "id": "2000125_Skill_2_1",
+          "chain": "2000125_Skill_2",
+          "hit": 1,
+          "damageFactor": 200,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 5,
+          "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill2",
+          "clip": {
+            "name": "2000125_Skill_2",
+            "events": [
+              {
+                "id": "2000125_Skill_2_1",
+                "factor": 200,
+                "count": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "12503": {
+      "id": "12503",
+      "type": "SKT_ULTIMATE",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 2100,
+          "wgReduce": 3,
+          "buffIds": ["2000125_3_1", "2000125_3_2", "2000125_3_3", "2000125_3_4"],
+          "cool": 5,
+          "startCool": 5
+        },
+        {
+          "level": 2,
+          "damageFactor": 2200,
+          "wgReduce": 4,
+          "buffIds": ["2000125_3_1", "2000125_3_2", "2000125_3_3", "2000125_3_4"],
+          "cool": 5,
+          "startCool": 5
+        },
+        {
+          "level": 3,
+          "damageFactor": 2200,
+          "wgReduce": 4,
+          "buffIds": ["2000125_3_1", "2000125_3_2", "2000125_3_3", "2000125_3_4"],
+          "cool": 4,
+          "startCool": 4
+        },
+        {
+          "level": 4,
+          "damageFactor": 2400,
+          "wgReduce": 4,
+          "buffIds": ["2000125_3_1", "2000125_3_2", "2000125_3_3", "2000125_3_4"],
+          "cool": 4,
+          "startCool": 4
+        },
+        {
+          "level": 5,
+          "damageFactor": 2500,
+          "wgReduce": 4,
+          "buffIds": ["2000125_3_1", "2000125_3_2", "2000125_3_3", "2000125_3_4", "2000125_3_5"],
+          "cool": 4,
+          "startCool": 4
+        }
+      ],
+      "hits": [
+        {
+          "id": "2000125_Skill_3_1",
+          "chain": "2000125_Skill_3",
+          "hit": 1,
+          "damageFactor": 100,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 5,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_3_2",
+          "chain": "2000125_Skill_3",
+          "hit": 2,
+          "damageFactor": 250,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 2,
+          "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill3",
+          "clip": {
+            "name": "2000125_Skill_3",
+            "events": [
+              {
+                "id": "2000125_Skill_3_1",
+                "factor": 100,
+                "count": 5
+              },
+              {
+                "id": "2000125_Skill_3_2",
+                "factor": 250,
+                "count": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "12504": {
+      "id": "12504",
+      "type": "SKT_CHAIN_PASSIVE",
+      "subType": "NONE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 590,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 2,
+          "damageFactor": 590,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 3,
+          "damageFactor": 590,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 4,
+          "damageFactor": 590,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 5,
+          "damageFactor": 590,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ],
+      "hits": [],
+      "hitsUnresolved": true
+    },
+    "12505": {
+      "id": "12505",
+      "type": "SKT_STRIKE_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 3,
+          "buffIds": ["2000125_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 2,
+          "damageFactor": 1050,
+          "wgReduce": 4,
+          "buffIds": ["2000125_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 3,
+          "damageFactor": 1100,
+          "wgReduce": 4,
+          "buffIds": ["2000125_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 4,
+          "damageFactor": 1150,
+          "wgReduce": 4,
+          "buffIds": ["2000125_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 5,
+          "damageFactor": 1200,
+          "wgReduce": 5,
+          "buffIds": ["2000125_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ],
+      "hits": [
+        {
+          "id": "2000125_Skill_5_1",
+          "chain": "2000125_Skill_5",
+          "hit": 1,
+          "damageFactor": 400,
+          "damageType": "DT_HOLY_HIT",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_5_2",
+          "chain": "2000125_Skill_5",
+          "hit": 2,
+          "damageFactor": 200,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 3,
+          "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill5",
+          "clip": {
+            "name": "2000125_Skill_5,6",
+            "events": [
+              {
+                "id": "2000125_Skill_5_1",
+                "factor": 400,
+                "count": 1
+              },
+              {
+                "id": "2000125_Skill_5_2",
+                "factor": 200,
+                "count": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "12506": {
+      "id": "12506",
+      "type": "SKT_STRIKE_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 3,
+          "buffIds": ["2000125_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 2,
+          "damageFactor": 1050,
+          "wgReduce": 4,
+          "buffIds": ["2000125_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 3,
+          "damageFactor": 1100,
+          "wgReduce": 4,
+          "buffIds": ["2000125_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 4,
+          "damageFactor": 1150,
+          "wgReduce": 4,
+          "buffIds": ["2000125_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 5,
+          "damageFactor": 1200,
+          "wgReduce": 5,
+          "buffIds": ["2000125_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ],
+      "hits": [
+        {
+          "id": "2000125_Skill_5_1",
+          "chain": "2000125_Skill_5",
+          "hit": 1,
+          "damageFactor": 400,
+          "damageType": "DT_HOLY_HIT",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_5_2",
+          "chain": "2000125_Skill_5",
+          "hit": 2,
+          "damageFactor": 200,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 3,
+          "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill6",
+          "clip": {
+            "name": "2000125_Skill_5,6",
+            "events": [
+              {
+                "id": "2000125_Skill_5_1",
+                "factor": 400,
+                "count": 1
+              },
+              {
+                "id": "2000125_Skill_5_2",
+                "factor": 200,
+                "count": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "12508": {
+      "id": "12508",
+      "type": "SKT_UNIQUE_PASSIVE",
+      "subType": "NONE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 0,
+          "wgReduce": 0,
+          "buffIds": [
+            "2000125_2_0_1",
+            "2000125_2_0_2",
+            "2000125_2_0_3",
+            "2000125_2_0_4",
+            "2000125_2_0_5"
+          ],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 2,
+          "damageFactor": 0,
+          "wgReduce": 0,
+          "buffIds": [
+            "2000125_2_0_1",
+            "2000125_2_0_2",
+            "2000125_2_0_3",
+            "2000125_2_0_4",
+            "trancendent_8_ap_upgrade",
+            "trancendent_8_2000125_4",
+            "2000125_2_0_5"
+          ],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 3,
+          "damageFactor": 0,
+          "wgReduce": 0,
+          "buffIds": [
+            "2000125_2_0_1",
+            "2000125_2_0_2",
+            "2000125_2_0_3",
+            "2000125_2_0_4",
+            "trancendent_8_ap_upgrade",
+            "trancendent_8_2000125_4",
+            "trancendent_8_2000125_5_1",
+            "trancendent_8_2000125_5_2",
+            "trancendent_8_pierce_30",
+            "2000125_2_0_5"
+          ],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 4,
+          "damageFactor": 0,
+          "wgReduce": 0,
+          "buffIds": [
+            "2000125_2_0_1",
+            "2000125_2_0_2",
+            "2000125_2_0_3",
+            "2000125_2_0_4",
+            "trancendent_8_ap_upgrade",
+            "trancendent_8_2000125_4",
+            "trancendent_8_2000125_5_1",
+            "trancendent_8_2000125_5_2",
+            "trancendent_8_pierce_30",
+            "trancendent_8_2000125_6_1",
+            "trancendent_8_2000125_6_2",
+            "2000125_2_0_5"
+          ],
+          "cool": 0,
+          "startCool": 0
+        }
+      ],
+      "hits": []
+    },
+    "12509": {
+      "id": "12509",
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000125_backup_1_1_1", "2000125_backup_1_1_2"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 2,
+          "damageFactor": 1050,
+          "wgReduce": 1,
+          "buffIds": ["2000125_backup_1_1_1", "2000125_backup_1_1_2"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 3,
+          "damageFactor": 1100,
+          "wgReduce": 1,
+          "buffIds": ["2000125_backup_1_1_1", "2000125_backup_1_1_2"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 4,
+          "damageFactor": 1150,
+          "wgReduce": 1,
+          "buffIds": ["2000125_backup_1_1_1", "2000125_backup_1_1_2"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 5,
+          "damageFactor": 1200,
+          "wgReduce": 2,
+          "buffIds": ["2000125_backup_1_1_1", "2000125_backup_1_1_2"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ],
+      "hits": [
+        {
+          "id": "2000125_Skill_5_1",
+          "chain": "2000125_Skill_5",
+          "hit": 1,
+          "damageFactor": 400,
+          "damageType": "DT_HOLY_HIT",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_5_2",
+          "chain": "2000125_Skill_5",
+          "hit": 2,
+          "damageFactor": 200,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 3,
+          "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill5",
+          "clip": {
+            "name": "2000125_Skill_5,6",
+            "events": [
+              {
+                "id": "2000125_Skill_5_1",
+                "factor": 400,
+                "count": 1
+              },
+              {
+                "id": "2000125_Skill_5_2",
+                "factor": 200,
+                "count": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "12510": {
+      "id": "12510",
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000125_backup_1_1_1", "2000125_backup_1_1_2"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 2,
+          "damageFactor": 1050,
+          "wgReduce": 1,
+          "buffIds": ["2000125_backup_1_1_1", "2000125_backup_1_1_2"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 3,
+          "damageFactor": 1100,
+          "wgReduce": 1,
+          "buffIds": ["2000125_backup_1_1_1", "2000125_backup_1_1_2"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 4,
+          "damageFactor": 1150,
+          "wgReduce": 1,
+          "buffIds": ["2000125_backup_1_1_1", "2000125_backup_1_1_2"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 5,
+          "damageFactor": 1200,
+          "wgReduce": 2,
+          "buffIds": ["2000125_backup_1_1_1", "2000125_backup_1_1_2"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ],
+      "hits": [
+        {
+          "id": "2000125_Skill_5_1",
+          "chain": "2000125_Skill_5",
+          "hit": 1,
+          "damageFactor": 400,
+          "damageType": "DT_HOLY_HIT",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_5_2",
+          "chain": "2000125_Skill_5",
+          "hit": 2,
+          "damageFactor": 200,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 3,
+          "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill6",
+          "clip": {
+            "name": "2000125_Skill_5,6",
+            "events": [
+              {
+                "id": "2000125_Skill_5_1",
+                "factor": 400,
+                "count": 1
+              },
+              {
+                "id": "2000125_Skill_5_2",
+                "factor": 200,
+                "count": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "12519": {
+      "id": "12519",
+      "type": "SKT_BURST_1",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1250,
+          "wgReduce": 2,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_u_1", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 2,
+          "damageFactor": 1350,
+          "wgReduce": 3,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_u_1", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 3,
+          "damageFactor": 1350,
+          "wgReduce": 3,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_u_1", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 4,
+          "damageFactor": 1450,
+          "wgReduce": 3,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_u_1", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 5,
+          "damageFactor": 1550,
+          "wgReduce": 3,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_u_1", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ],
+      "hits": [
+        {
+          "id": "2000125_Skill_1_1",
+          "chain": "2000125_Skill_1",
+          "hit": 1,
+          "damageFactor": 250,
+          "damageType": "DT_HOLY_HIT",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_1_2",
+          "chain": "2000125_Skill_1",
+          "hit": 2,
+          "damageFactor": 250,
+          "damageType": "DT_HOLY_HIT",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_1_3",
+          "chain": "2000125_Skill_1",
+          "hit": 3,
+          "damageFactor": 100,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 5,
+          "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Burst1",
+          "clip": {
+            "name": "2000125_Skill_1_Burst_1",
+            "events": [
+              {
+                "id": "2000125_Skill_1_1",
+                "factor": 250,
+                "count": 1
+              },
+              {
+                "id": "2000125_Skill_1_2",
+                "factor": 250,
+                "count": 1
+              },
+              {
+                "id": "2000125_Skill_1_3",
+                "factor": 100,
+                "count": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "12520": {
+      "id": "12520",
+      "type": "SKT_BURST_2",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1250,
+          "wgReduce": 2,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_u_1", "2000125_u_2", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 2,
+          "damageFactor": 1350,
+          "wgReduce": 3,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_u_1", "2000125_u_2", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 3,
+          "damageFactor": 1350,
+          "wgReduce": 3,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_u_1", "2000125_u_2", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 4,
+          "damageFactor": 1450,
+          "wgReduce": 3,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_u_1", "2000125_u_2", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 5,
+          "damageFactor": 1550,
+          "wgReduce": 3,
+          "buffIds": ["2000125_1_1", "2000125_1_2", "2000125_u_1", "2000125_u_2", "2000125_1_3"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ],
+      "hits": [
+        {
+          "id": "2000125_Skill_1_1",
+          "chain": "2000125_Skill_1",
+          "hit": 1,
+          "damageFactor": 250,
+          "damageType": "DT_HOLY_HIT",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_1_2",
+          "chain": "2000125_Skill_1",
+          "hit": 2,
+          "damageFactor": 250,
+          "damageType": "DT_HOLY_HIT",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_1_3",
+          "chain": "2000125_Skill_1",
+          "hit": 3,
+          "damageFactor": 100,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 5,
+          "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Burst1",
+          "clip": {
+            "name": "2000125_Skill_1_Burst_1",
+            "events": [
+              {
+                "id": "2000125_Skill_1_1",
+                "factor": 250,
+                "count": 1
+              },
+              {
+                "id": "2000125_Skill_1_2",
+                "factor": 250,
+                "count": 1
+              },
+              {
+                "id": "2000125_Skill_1_3",
+                "factor": 100,
+                "count": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "12521": {
+      "id": "12521",
+      "type": "SKT_BURST_3",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1687,
+          "wgReduce": 2,
+          "buffIds": [
+            "2000125_1_1",
+            "2000125_1_2",
+            "2000125_u_1",
+            "2000125_u_2",
+            "2000125_u_3_1",
+            "2000125_u_3_2",
+            "2000125_1_3"
+          ],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 2,
+          "damageFactor": 1787,
+          "wgReduce": 3,
+          "buffIds": [
+            "2000125_1_1",
+            "2000125_1_2",
+            "2000125_u_1",
+            "2000125_u_2",
+            "2000125_u_3_1",
+            "2000125_u_3_2",
+            "2000125_1_3"
+          ],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 3,
+          "damageFactor": 1787,
+          "wgReduce": 3,
+          "buffIds": [
+            "2000125_1_1",
+            "2000125_1_2",
+            "2000125_u_1",
+            "2000125_u_2",
+            "2000125_u_3_1",
+            "2000125_u_3_2",
+            "2000125_1_3"
+          ],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 4,
+          "damageFactor": 1887,
+          "wgReduce": 3,
+          "buffIds": [
+            "2000125_1_1",
+            "2000125_1_2",
+            "2000125_u_1",
+            "2000125_u_2",
+            "2000125_u_3_1",
+            "2000125_u_3_2",
+            "2000125_1_3"
+          ],
+          "cool": 0,
+          "startCool": 0
+        },
+        {
+          "level": 5,
+          "damageFactor": 1987,
+          "wgReduce": 3,
+          "buffIds": [
+            "2000125_1_1",
+            "2000125_1_2",
+            "2000125_u_1",
+            "2000125_u_2",
+            "2000125_u_3_1",
+            "2000125_u_3_2",
+            "2000125_1_3"
+          ],
+          "cool": 0,
+          "startCool": 0
+        }
+      ],
+      "hits": [
+        {
+          "id": "2000125_Skill_7_1",
+          "chain": "2000125_Skill_7",
+          "hit": 1,
+          "damageFactor": 90,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 4,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_7_2",
+          "chain": "2000125_Skill_7",
+          "hit": 2,
+          "damageFactor": 60,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": true,
+          "maxHitCount": 8,
+          "isAdditive": false
+        },
+        {
+          "id": "2000125_Skill_7_3",
+          "chain": "2000125_Skill_7",
+          "hit": 3,
+          "damageFactor": 160,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Burst3",
+          "clip": {
+            "name": "2000125_Skill_1_Burst_3",
+            "events": [
+              {
+                "id": "2000125_Skill_7_1",
+                "factor": 90,
+                "count": 4
+              },
+              {
+                "id": "2000125_Skill_7_3",
+                "factor": 160,
+                "count": 1
+              },
+              {
+                "id": "2000125_Skill_7_2",
+                "factor": 60,
+                "count": 8
               }
             ]
           }

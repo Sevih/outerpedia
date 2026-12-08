@@ -47852,6 +47852,3152 @@
       "hp": -574
     }
   },
+  "410101": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "If This Is a Dream",
+      "jp": "これが夢なら",
+      "kr": "이게 꿈이라면",
+      "zh": "如果这是梦",
+      "fr": "Si ceci est un rêve",
+      "es": "Si es un sueño"
+    },
+    "area": {
+      "en": "Another Beginning",
+      "jp": "始まり、再び",
+      "kr": "시작, 다시",
+      "zh": "开始，再次",
+      "fr": "Un autre comme.",
+      "es": "Otro comienzo"
+    },
+    "monsters": [
+      {
+        "id": "84011001",
+        "level": 200,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84011002",
+        "level": 200,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84011002",
+        "level": 200,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84011003",
+        "level": 200,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84011004",
+        "level": 200,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84013001",
+        "level": 200,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 1,
+    "stage": 1,
+    "reward": "41010100",
+    "adv": {
+      "hp": 1
+    }
+  },
+  "410102": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Someone I Used to Know",
+      "jp": "知っている人",
+      "kr": "내가 아는 사람",
+      "zh": "我所认识的人",
+      "fr": "Quelqu'un que je conna.",
+      "es": "Alguien que Conocía"
+    },
+    "area": {
+      "en": "Another Beginning",
+      "jp": "始まり、再び",
+      "kr": "시작, 다시",
+      "zh": "开始，再次",
+      "fr": "Un autre comme.",
+      "es": "Otro comienzo"
+    },
+    "monsters": [
+      {
+        "id": "84001011",
+        "level": 200,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84001012",
+        "level": 200,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84002011",
+        "level": 200,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84001012",
+        "level": 200,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84001013",
+        "level": 200,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "82000010",
+        "level": 200,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 1,
+    "stage": 2,
+    "reward": "41010200",
+    "adv": {
+      "hp": 2
+    }
+  },
+  "410103": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Am I Back?",
+      "jp": "戻ってきた!?",
+      "kr": "되돌아온 건가?",
+      "zh": "回到过去了吗？",
+      "fr": "Suis-je de retour?",
+      "es": "¿He vuelto?"
+    },
+    "area": {
+      "en": "Another Beginning",
+      "jp": "始まり、再び",
+      "kr": "시작, 다시",
+      "zh": "开始，再次",
+      "fr": "Un autre comme.",
+      "es": "Otro comienzo"
+    },
+    "monsters": [
+      {
+        "id": "84001032",
+        "level": 200,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001031",
+        "level": 200,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84002032",
+        "level": 200,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84011032",
+        "level": 200,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84011031",
+        "level": 200,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84013031",
+        "level": 200,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "84011033",
+        "level": 200,
+        "role": "add",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 1,
+    "stage": 3,
+    "reward": "41010300",
+    "adv": {
+      "hp": 3
+    }
+  },
+  "410104": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Not a Dream",
+      "jp": "正夢",
+      "kr": "꿈이 아니야",
+      "zh": "这不是梦",
+      "fr": "Ce n'est pas un rêve",
+      "es": "No es sueño"
+    },
+    "area": {
+      "en": "Another Beginning",
+      "jp": "始まり、再び",
+      "kr": "시작, 다시",
+      "zh": "开始，再次",
+      "fr": "Un autre comme.",
+      "es": "Otro comienzo"
+    },
+    "monsters": [
+      {
+        "id": "84002011",
+        "level": 200,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84001011",
+        "level": 200,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001013",
+        "level": 200,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84002012",
+        "level": 200,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84001013",
+        "level": 200,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84003011",
+        "level": 200,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "84001013",
+        "level": 200,
+        "role": "add",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 1,
+    "stage": 4,
+    "reward": "41010400",
+    "adv": {
+      "hp": 4
+    }
+  },
+  "410105": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Gustav, Once Again",
+      "jp": "グスタフ、再会",
+      "kr": "구스타프, 다시",
+      "zh": "再次，古斯塔夫",
+      "fr": "Gustav, encore une fois",
+      "es": "Gustav, de Nuevo"
+    },
+    "area": {
+      "en": "Another Beginning",
+      "jp": "始まり、再び",
+      "kr": "시작, 다시",
+      "zh": "开始，再次",
+      "fr": "Un autre comme.",
+      "es": "Otro comienzo"
+    },
+    "monsters": [
+      {
+        "id": "84001011",
+        "level": 200,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001013",
+        "level": 200,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84011034",
+        "level": 200,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84011033",
+        "level": 200,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84024001",
+        "level": 200,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 1,
+    "stage": 5,
+    "reward": "41010500",
+    "adv": {
+      "hp": 5
+    }
+  },
+  "410201": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "The Chivalry I Uphold",
+      "jp": "私の騎士道",
+      "kr": "나의 기사도",
+      "zh": "我的骑士道",
+      "fr": "cheva. que je défends",
+      "es": "Mi Honor de Caballero"
+    },
+    "area": {
+      "en": "Synchronization",
+      "jp": "シンクロ",
+      "kr": "동기화",
+      "zh": "同步",
+      "fr": "Synchronisation",
+      "es": "Sincronización"
+    },
+    "monsters": [
+      {
+        "id": "84001011",
+        "level": 201,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84001013",
+        "level": 201,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001011",
+        "level": 201,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84001012",
+        "level": 201,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84001011",
+        "level": 201,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "84003012",
+        "level": 201,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 2,
+    "stage": 1,
+    "reward": "41020100",
+    "adv": {
+      "hp": 6
+    }
+  },
+  "410202": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "The Best of Partners",
+      "jp": "最高のパートナー",
+      "kr": "최고의 파트너였어",
+      "zh": "曾是最好的伙伴",
+      "fr": "meilleurs partenaires",
+      "es": "Lo mejor de socios"
+    },
+    "area": {
+      "en": "Synchronization",
+      "jp": "シンクロ",
+      "kr": "동기화",
+      "zh": "同步",
+      "fr": "Synchronisation",
+      "es": "Sincronización"
+    },
+    "monsters": [
+      {
+        "id": "84021001",
+        "level": 201,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84021002",
+        "level": 201,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84021001",
+        "level": 201,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84022002",
+        "level": 201,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84023001",
+        "level": 201,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "84021003",
+        "level": 201,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "84021004",
+        "level": 201,
+        "role": "add",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 2,
+    "stage": 2,
+    "reward": "41020200",
+    "adv": {
+      "hp": 7
+    }
+  },
+  "410203": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "A Model Knight",
+      "jp": "騎士の鑑",
+      "kr": "기사의 귀감",
+      "zh": "骑士的榜样",
+      "fr": "Un chev. modèle",
+      "es": "Un caba. modelo"
+    },
+    "area": {
+      "en": "Synchronization",
+      "jp": "シンクロ",
+      "kr": "동기화",
+      "zh": "同步",
+      "fr": "Synchronisation",
+      "es": "Sincronización"
+    },
+    "monsters": [
+      {
+        "id": "84011013",
+        "level": 201,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84012012",
+        "level": 201,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84012011",
+        "level": 201,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84011014",
+        "level": 201,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84013011",
+        "level": 201,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 2,
+    "stage": 3,
+    "reward": "41020300",
+    "adv": {
+      "hp": 8
+    }
+  },
+  "410204": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Covert Op",
+      "jp": "陽動作戦",
+      "kr": "양동",
+      "zh": "佯攻",
+      "fr": "Op. secrète",
+      "es": "Op. Encubierta"
+    },
+    "area": {
+      "en": "Synchronization",
+      "jp": "シンクロ",
+      "kr": "동기화",
+      "zh": "同步",
+      "fr": "Synchronisation",
+      "es": "Sincronización"
+    },
+    "monsters": [
+      {
+        "id": "82200008",
+        "level": 201,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ],
+    "season": 1,
+    "episode": 2,
+    "stage": 4,
+    "reward": "41020400",
+    "adv": {
+      "hp": 9
+    }
+  },
+  "410205": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "A Knight's Pride",
+      "jp": "騎士の誇り",
+      "kr": "기사의 긍지",
+      "zh": "骑士的荣誉感",
+      "fr": "fierté d'un chev.",
+      "es": "orgullo de un caba."
+    },
+    "area": {
+      "en": "Synchronization",
+      "jp": "シンクロ",
+      "kr": "동기화",
+      "zh": "同步",
+      "fr": "Synchronisation",
+      "es": "Sincronización"
+    },
+    "monsters": [
+      {
+        "id": "84041002",
+        "level": 201,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84041004",
+        "level": 201,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84041001",
+        "level": 201,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84041003",
+        "level": 201,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84042002",
+        "level": 201,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84044001",
+        "level": 201,
+        "hpLines": 40,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 2,
+    "stage": 5,
+    "reward": "41020500",
+    "adv": {
+      "hp": 10
+    }
+  },
+  "410301": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Rescue Fee: One Billion Gold",
+      "jp": "救出料は10億",
+      "kr": "구출 요금은 10억",
+      "zh": "救援费用为10亿",
+      "fr": "Frais de sauv.: un mill. d'or",
+      "es": "Rescate: mil millones oro"
+    },
+    "area": {
+      "en": "Unexpected Change",
+      "jp": "異変",
+      "kr": "이변",
+      "zh": "异变",
+      "fr": "Changement inat.",
+      "es": "Cambio Inesperado"
+    },
+    "monsters": [
+      {
+        "id": "84031001",
+        "level": 202,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84031003",
+        "level": 202,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84031001",
+        "level": 202,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84032002",
+        "level": 202,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84033001",
+        "level": 202,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 3,
+    "stage": 1,
+    "reward": "41030100",
+    "adv": {
+      "hp": 11
+    }
+  },
+  "410302": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Synchronization Complete",
+      "jp": "シンクロ完了",
+      "kr": "동기화 완료",
+      "zh": "完成同步",
+      "fr": "Synchronisation terminée",
+      "es": "Sincronización completa"
+    },
+    "area": {
+      "en": "Unexpected Change",
+      "jp": "異変",
+      "kr": "이변",
+      "zh": "异变",
+      "fr": "Changement inat.",
+      "es": "Cambio Inesperado"
+    },
+    "monsters": [
+      {
+        "id": "84011011",
+        "level": 202,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84012011",
+        "level": 202,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84011012",
+        "level": 202,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84013012",
+        "level": 202,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 3,
+    "stage": 2,
+    "reward": "41030200",
+    "adv": {
+      "hp": 12
+    }
+  },
+  "410303": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Forest King, Once Again",
+      "jp": "森の王、再び",
+      "kr": "숲의 왕, 다시",
+      "zh": "再次，森林之王",
+      "fr": "Roi de Forêt, une fois de plus",
+      "es": "Rey del Bosque, otra vez"
+    },
+    "area": {
+      "en": "Unexpected Change",
+      "jp": "異変",
+      "kr": "이변",
+      "zh": "异变",
+      "fr": "Changement inat.",
+      "es": "Cambio Inesperado"
+    },
+    "monsters": [
+      {
+        "id": "84041001",
+        "level": 202,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84041004",
+        "level": 202,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84042002",
+        "level": 202,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84042001",
+        "level": 202,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84041002",
+        "level": 202,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84041003",
+        "level": 202,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "84043002",
+        "level": 202,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 3,
+    "stage": 3,
+    "reward": "41030300",
+    "adv": {
+      "hp": 13
+    }
+  },
+  "410304": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "My Friend",
+      "jp": "友よ",
+      "kr": "친구여",
+      "zh": "朋友啊",
+      "fr": "Mon ami",
+      "es": "Mi Amigo"
+    },
+    "area": {
+      "en": "Unexpected Change",
+      "jp": "異変",
+      "kr": "이변",
+      "zh": "异变",
+      "fr": "Changement inat.",
+      "es": "Cambio Inesperado"
+    },
+    "monsters": [
+      {
+        "id": "82000015",
+        "level": 202,
+        "role": "boss"
+      }
+    ],
+    "season": 1,
+    "episode": 3,
+    "stage": 4,
+    "reward": "41030400",
+    "adv": {
+      "hp": 14
+    }
+  },
+  "410305": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Francesca, Once Again",
+      "jp": "フランシスカ、再び",
+      "kr": "프란시스카, 다시",
+      "zh": "再次，弗朗西丝卡",
+      "fr": "Fran., encore une fois",
+      "es": "Francesca, de Nuevo"
+    },
+    "area": {
+      "en": "Unexpected Change",
+      "jp": "異変",
+      "kr": "이변",
+      "zh": "异变",
+      "fr": "Changement inat.",
+      "es": "Cambio Inesperado"
+    },
+    "monsters": [
+      {
+        "id": "84042001",
+        "level": 202,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84041002",
+        "level": 202,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84041002",
+        "level": 202,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84041003",
+        "level": 202,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84042002",
+        "level": 202,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84014001",
+        "level": 202,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 3,
+    "stage": 5,
+    "reward": "41030500",
+    "adv": {
+      "hp": 15
+    }
+  },
+  "410401": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Mother",
+      "jp": "お母さま",
+      "kr": "어머니",
+      "zh": "母亲",
+      "fr": "Mère",
+      "es": "Mamá"
+    },
+    "area": {
+      "en": "Escape",
+      "jp": "逃走",
+      "kr": "도주",
+      "zh": "逃走",
+      "fr": "S'échapper",
+      "es": "Fuga"
+    },
+    "monsters": [
+      {
+        "id": "84002021",
+        "level": 203,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84001024",
+        "level": 203,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001021",
+        "level": 203,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84001024",
+        "level": 203,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84001021",
+        "level": 203,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "82100006",
+        "level": 203,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 4,
+    "stage": 1,
+    "reward": "41040100",
+    "adv": {
+      "hp": 16
+    }
+  },
+  "410402": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Lost Memories",
+      "jp": "失った記憶",
+      "kr": "잃어버린 기억",
+      "zh": "失去的记忆",
+      "fr": "Souv. perdus",
+      "es": "Recu. perdidos"
+    },
+    "area": {
+      "en": "Escape",
+      "jp": "逃走",
+      "kr": "도주",
+      "zh": "逃走",
+      "fr": "S'échapper",
+      "es": "Fuga"
+    },
+    "monsters": [
+      {
+        "id": "84051002",
+        "level": 203,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84051003",
+        "level": 203,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84051002",
+        "level": 203,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84051004",
+        "level": 203,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84053002",
+        "level": 203,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 4,
+    "stage": 2,
+    "reward": "41040200",
+    "adv": {
+      "hp": 17
+    }
+  },
+  "410403": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Escape Route",
+      "jp": "逃走経路",
+      "kr": "도주 루트",
+      "zh": "逃走路线",
+      "fr": "Voie d'évasion",
+      "es": "Ruta escape"
+    },
+    "area": {
+      "en": "Escape",
+      "jp": "逃走",
+      "kr": "도주",
+      "zh": "逃走",
+      "fr": "S'échapper",
+      "es": "Fuga"
+    },
+    "monsters": [
+      {
+        "id": "84002012",
+        "level": 203,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84001013",
+        "level": 203,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84001021",
+        "level": 203,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84002022",
+        "level": 203,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "82100026",
+        "level": 203,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "82200006",
+        "level": 203,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "82100037",
+        "level": 203,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 4,
+    "stage": 3,
+    "reward": "41040300",
+    "adv": {
+      "hp": 18
+    }
+  },
+  "410404": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Denevola",
+      "jp": "デネボラ",
+      "kr": "데네볼라",
+      "zh": "德涅沃拉",
+      "fr": "Denevola",
+      "es": "Denevola"
+    },
+    "area": {
+      "en": "Escape",
+      "jp": "逃走",
+      "kr": "도주",
+      "zh": "逃走",
+      "fr": "S'échapper",
+      "es": "Fuga"
+    },
+    "monsters": [
+      {
+        "id": "84052002",
+        "level": 203,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84051003",
+        "level": 203,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "82000019",
+        "level": 203,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "82000014",
+        "level": 203,
+        "hpLines": 50,
+        "role": "add",
+        "wave": 2
+      }
+    ],
+    "season": 1,
+    "episode": 4,
+    "stage": 4,
+    "reward": "41040400",
+    "adv": {
+      "hp": 19
+    }
+  },
+  "410405": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Herald the Soulslayer",
+      "jp": "霊斬士、参上",
+      "kr": "영참사, 행차",
+      "zh": "灵斩师，光临",
+      "fr": "Héraut du tueur d'âmes",
+      "es": "Heralda Segador Almas"
+    },
+    "area": {
+      "en": "Escape",
+      "jp": "逃走",
+      "kr": "도주",
+      "zh": "逃走",
+      "fr": "S'échapper",
+      "es": "Fuga"
+    },
+    "monsters": [
+      {
+        "id": "84002021",
+        "level": 203,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84001024",
+        "level": 203,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84204001",
+        "level": 203,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "82000008",
+        "level": 203,
+        "hpLines": 50,
+        "role": "add",
+        "wave": 2
+      }
+    ],
+    "season": 1,
+    "episode": 4,
+    "stage": 5,
+    "reward": "41040500",
+    "adv": {
+      "hp": 20
+    }
+  },
+  "410501": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Regression and Foresight",
+      "jp": "回帰と予知",
+      "kr": "회귀와 예지",
+      "zh": "回归与预知",
+      "fr": "Régression & prospective",
+      "es": "Regresión y Previsión"
+    },
+    "area": {
+      "en": "Reunion",
+      "jp": "再会",
+      "kr": "재회",
+      "zh": "再会",
+      "fr": "Réunion",
+      "es": "Reunión"
+    },
+    "monsters": [
+      {
+        "id": "84001002",
+        "level": 204,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84002002",
+        "level": 204,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84001002",
+        "level": 204,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84001001",
+        "level": 204,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84001003",
+        "level": 204,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84003001",
+        "level": 204,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "84001003",
+        "level": 204,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      }
+    ],
+    "season": 1,
+    "episode": 5,
+    "stage": 1,
+    "reward": "41050100",
+    "adv": {
+      "hp": 21
+    }
+  },
+  "410502": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "An Irrational Decision",
+      "jp": "不合理な決定",
+      "kr": "불합리한 결정",
+      "zh": "不合理的决定",
+      "fr": "Une décision irrati.",
+      "es": "Decisión irracional"
+    },
+    "area": {
+      "en": "Reunion",
+      "jp": "再会",
+      "kr": "재회",
+      "zh": "再会",
+      "fr": "Réunion",
+      "es": "Reunión"
+    },
+    "monsters": [
+      {
+        "id": "84001002",
+        "level": 204,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001001",
+        "level": 204,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84001002",
+        "level": 204,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84002001",
+        "level": 204,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84001003",
+        "level": 204,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "84003002",
+        "level": 204,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 5,
+    "stage": 2,
+    "reward": "41050200",
+    "adv": {
+      "hp": 22
+    }
+  },
+  "410503": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Francesca, Death",
+      "jp": "フランシスカ、死す",
+      "kr": "프란시스카, 사망",
+      "zh": "弗朗西丝卡，死亡",
+      "fr": "Francesca, la mort",
+      "es": "Francesca, muerte"
+    },
+    "area": {
+      "en": "Reunion",
+      "jp": "再会",
+      "kr": "재회",
+      "zh": "再会",
+      "fr": "Réunion",
+      "es": "Reunión"
+    },
+    "monsters": [
+      {
+        "id": "84001002",
+        "level": 204,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001001",
+        "level": 204,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001002",
+        "level": 204,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84001004",
+        "level": 204,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84001002",
+        "level": 204,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "84002002",
+        "level": 204,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "82100015",
+        "level": 204,
+        "role": "boss",
+        "wave": 4
+      }
+    ],
+    "season": 1,
+    "episode": 5,
+    "stage": 3,
+    "reward": "41050300",
+    "adv": {
+      "hp": 23
+    }
+  },
+  "410504": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Killing Both",
+      "jp": "二人とも殺して",
+      "kr": "둘 다 죽여",
+      "zh": "杀死他们两个",
+      "fr": "Tuer les deux",
+      "es": "Matar a Ambos"
+    },
+    "area": {
+      "en": "Reunion",
+      "jp": "再会",
+      "kr": "재회",
+      "zh": "再会",
+      "fr": "Réunion",
+      "es": "Reunión"
+    },
+    "monsters": [
+      {
+        "id": "84011031",
+        "level": 204,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84011034",
+        "level": 204,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84012031",
+        "level": 204,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84011033",
+        "level": 204,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84013031",
+        "level": 204,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 5,
+    "stage": 4,
+    "reward": "41050400",
+    "adv": {
+      "hp": 24
+    }
+  },
+  "410505": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "I Did it For My Companion",
+      "jp": "仲間のためだ",
+      "kr": "내 동료를 위해서야.",
+      "zh": "这是为了我的同伴。",
+      "fr": "Je l'ai fait pour mon comp.",
+      "es": "Lo Hice por mi Compañero"
+    },
+    "area": {
+      "en": "Reunion",
+      "jp": "再会",
+      "kr": "재회",
+      "zh": "再会",
+      "fr": "Réunion",
+      "es": "Reunión"
+    },
+    "monsters": [
+      {
+        "id": "84011032",
+        "level": 204,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84011031",
+        "level": 204,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84011032",
+        "level": 204,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84011033",
+        "level": 204,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84034002",
+        "level": 204,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 5,
+    "stage": 5,
+    "reward": "41050500",
+    "adv": {
+      "hp": 25
+    }
+  },
+  "410601": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Transference, Reincarnation, and...?",
+      "jp": "転移、転生、そして?",
+      "kr": "전이, 전생, 그리고?",
+      "zh": "穿越，转生，还有？",
+      "fr": "Transfert, réincarnation et...?",
+      "es": "Transference, Reencarnación, ¿y...?"
+    },
+    "area": {
+      "en": "Dispossession",
+      "jp": "憑依",
+      "kr": "빙의",
+      "zh": "附身",
+      "fr": "Dépossession",
+      "es": "Desposesión"
+    },
+    "monsters": [
+      {
+        "id": "84001043",
+        "level": 205,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84001042",
+        "level": 205,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84002041",
+        "level": 205,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84001043",
+        "level": 205,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84001042",
+        "level": 205,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84003041",
+        "level": 205,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "84001042",
+        "level": 205,
+        "role": "add",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 6,
+    "stage": 1,
+    "reward": "41060100",
+    "adv": {
+      "hp": 26
+    }
+  },
+  "410602": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "The Third Phenomenon",
+      "jp": "第3の現象",
+      "kr": "제3의 현상",
+      "zh": "第3现象",
+      "fr": "Le troisième phénomène",
+      "es": "El Tercer Fenómeno"
+    },
+    "area": {
+      "en": "Dispossession",
+      "jp": "憑依",
+      "kr": "빙의",
+      "zh": "附身",
+      "fr": "Dépossession",
+      "es": "Desposesión"
+    },
+    "monsters": [
+      {
+        "id": "84042022",
+        "level": 205,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84041021",
+        "level": 205,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84042021",
+        "level": 205,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84041023",
+        "level": 205,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84041024",
+        "level": 205,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84041022",
+        "level": 205,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "84043021",
+        "level": 205,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 6,
+    "stage": 2,
+    "reward": "41060200",
+    "adv": {
+      "hp": 27
+    }
+  },
+  "410603": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Two Souls",
+      "jp": "2つの魂",
+      "kr": "두 개의 영혼",
+      "zh": "两个灵魂",
+      "fr": "Deux âmes",
+      "es": "Dos Almas"
+    },
+    "area": {
+      "en": "Dispossession",
+      "jp": "憑依",
+      "kr": "빙의",
+      "zh": "附身",
+      "fr": "Dépossession",
+      "es": "Desposesión"
+    },
+    "monsters": [
+      {
+        "id": "84002041",
+        "level": 205,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84001043",
+        "level": 205,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84001042",
+        "level": 205,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "82000045",
+        "level": 205,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84001043",
+        "level": 205,
+        "hpLines": 50,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84001042",
+        "level": 205,
+        "hpLines": 50,
+        "role": "add",
+        "wave": 2
+      }
+    ],
+    "season": 1,
+    "episode": 6,
+    "stage": 3,
+    "reward": "41060300",
+    "adv": {
+      "hp": 28
+    }
+  },
+  "410604": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Trial by Combat, Once Again",
+      "jp": "決闘裁判、再び",
+      "kr": "결투 재판, 다시",
+      "zh": "再次，决斗裁判",
+      "fr": "duel judic., une fois de plus",
+      "es": "Combate, otra vez"
+    },
+    "area": {
+      "en": "Dispossession",
+      "jp": "憑依",
+      "kr": "빙의",
+      "zh": "附身",
+      "fr": "Dépossession",
+      "es": "Desposesión"
+    },
+    "monsters": [
+      {
+        "id": "84001044",
+        "level": 205,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84001042",
+        "level": 205,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001041",
+        "level": 205,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84001044",
+        "level": 205,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84001042",
+        "level": 205,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84001043",
+        "level": 205,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "84001042",
+        "level": 205,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "84003042",
+        "level": 205,
+        "role": "boss",
+        "wave": 4
+      },
+      {
+        "id": "84002042",
+        "level": 205,
+        "role": "boss",
+        "wave": 4
+      }
+    ],
+    "season": 1,
+    "episode": 6,
+    "stage": 4,
+    "reward": "41060400",
+    "adv": {
+      "hp": 29
+    }
+  },
+  "410605": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "To All Mages",
+      "jp": "すべての魔法使いたちよ",
+      "kr": "모든 마법사들이여",
+      "zh": "所有的魔法师们啊",
+      "fr": "À tous les mages",
+      "es": "A Todos los Magos"
+    },
+    "area": {
+      "en": "Dispossession",
+      "jp": "憑依",
+      "kr": "빙의",
+      "zh": "附身",
+      "fr": "Dépossession",
+      "es": "Desposesión"
+    },
+    "monsters": [
+      {
+        "id": "84001041",
+        "level": 205,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001044",
+        "level": 205,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001042",
+        "level": 205,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84002041",
+        "level": 205,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84001043",
+        "level": 205,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84004002",
+        "level": 205,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "82100028",
+        "level": 205,
+        "hpLines": 50,
+        "role": "add",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 6,
+    "stage": 5,
+    "reward": "41060500",
+    "adv": {
+      "hp": 30
+    }
+  },
+  "410701": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Long Time No See",
+      "jp": "お久しぶりです",
+      "kr": "오랜만입니다",
+      "zh": "好久不见",
+      "fr": "Ça fait un bail",
+      "es": "Cuánto tiempo"
+    },
+    "area": {
+      "en": "Unity",
+      "jp": "結束",
+      "kr": "결속",
+      "zh": "联结",
+      "fr": "Unité",
+      "es": "Unidad"
+    },
+    "monsters": [
+      {
+        "id": "84001051",
+        "level": 206,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84001053",
+        "level": 206,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001051",
+        "level": 206,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84002052",
+        "level": 206,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84003052",
+        "level": 206,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "84102052",
+        "level": 206,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 7,
+    "stage": 1,
+    "reward": "41070100",
+    "adv": {
+      "hp": 31
+    }
+  },
+  "410702": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "The Connection Between the Two",
+      "jp": "繋がり合ったもの",
+      "kr": "서로가 연결된 것",
+      "zh": "彼此相连",
+      "fr": "Le lien entre les deux",
+      "es": "La Conexión entre los Dos"
+    },
+    "area": {
+      "en": "Unity",
+      "jp": "結束",
+      "kr": "결속",
+      "zh": "联结",
+      "fr": "Unité",
+      "es": "Unidad"
+    },
+    "monsters": [
+      {
+        "id": "84031011",
+        "level": 206,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84031012",
+        "level": 206,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84031011",
+        "level": 206,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84032012",
+        "level": 206,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84033011",
+        "level": 206,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "84132012",
+        "level": 206,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 7,
+    "stage": 2,
+    "reward": "41070200",
+    "adv": {
+      "hp": 32
+    }
+  },
+  "410703": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Two Candidates",
+      "jp": "二人の候補者",
+      "kr": "두 후보자",
+      "zh": "两位候选人",
+      "fr": "Deux candidats",
+      "es": "Dos Candidatos"
+    },
+    "area": {
+      "en": "Unity",
+      "jp": "結束",
+      "kr": "결속",
+      "zh": "联结",
+      "fr": "Unité",
+      "es": "Unidad"
+    },
+    "monsters": [
+      {
+        "id": "84031011",
+        "level": 206,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84031012",
+        "level": 206,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84031011",
+        "level": 206,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84032012",
+        "level": 206,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84031011",
+        "level": 206,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "84031012",
+        "level": 206,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "82200015",
+        "level": 206,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 4
+      }
+    ],
+    "season": 1,
+    "episode": 7,
+    "stage": 3,
+    "reward": "41070300",
+    "adv": {
+      "hp": 33
+    }
+  },
+  "410704": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "The Name and the Authority",
+      "jp": "名と権能",
+      "kr": "이름과 권능",
+      "zh": "姓名与权能",
+      "fr": "Le nom et l'autorité",
+      "es": "El Nombre y la Autoridad"
+    },
+    "area": {
+      "en": "Unity",
+      "jp": "結束",
+      "kr": "결속",
+      "zh": "联结",
+      "fr": "Unité",
+      "es": "Unidad"
+    },
+    "monsters": [
+      {
+        "id": "82000035",
+        "level": 206,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ],
+    "season": 1,
+    "episode": 7,
+    "stage": 4,
+    "reward": "41070400",
+    "adv": {
+      "hp": 34
+    }
+  },
+  "410705": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Annihilation Sect's Saving Grace",
+      "jp": "閃撃の会の恩人",
+      "kr": "섬격회의 은인",
+      "zh": "闪击会的恩人",
+      "fr": "grâce salvatrice de secte annih.",
+      "es": "Gracia secta Aniquilación"
+    },
+    "area": {
+      "en": "Unity",
+      "jp": "結束",
+      "kr": "결속",
+      "zh": "联结",
+      "fr": "Unité",
+      "es": "Unidad"
+    },
+    "monsters": [
+      {
+        "id": "82000049",
+        "level": 206,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "82000025",
+        "level": 206,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84004004",
+        "level": 206,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 2
+      }
+    ],
+    "season": 1,
+    "episode": 7,
+    "stage": 5,
+    "reward": "41070500",
+    "adv": {
+      "hp": 35
+    }
+  },
+  "410801": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Asking Forgiveness",
+      "jp": "許してってこと",
+      "kr": "용서하라고",
+      "zh": "原谅吧",
+      "fr": "Demander pardon",
+      "es": "Pedir perdón"
+    },
+    "area": {
+      "en": "Change of Heart",
+      "jp": "心変わり",
+      "kr": "변심",
+      "zh": "变心",
+      "fr": "Chang. de cœur",
+      "es": "Cambio de ánimo"
+    },
+    "monsters": [
+      {
+        "id": "84031011",
+        "level": 207,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84151012",
+        "level": 207,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84032012",
+        "level": 207,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84031014",
+        "level": 207,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84033011",
+        "level": 207,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "84151012",
+        "level": 207,
+        "role": "add",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 8,
+    "stage": 1,
+    "reward": "41080100",
+    "adv": {
+      "hp": 36
+    }
+  },
+  "410802": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Rejoinder",
+      "jp": "合流",
+      "kr": "합류",
+      "zh": "会合",
+      "fr": "Ralliement",
+      "es": "Reunión"
+    },
+    "area": {
+      "en": "Change of Heart",
+      "jp": "心変わり",
+      "kr": "변심",
+      "zh": "变心",
+      "fr": "Chang. de cœur",
+      "es": "Cambio de ánimo"
+    },
+    "monsters": [
+      {
+        "id": "82000028",
+        "level": 207,
+        "role": "boss"
+      },
+      {
+        "id": "84151013",
+        "level": 207,
+        "role": "add"
+      }
+    ],
+    "season": 1,
+    "episode": 8,
+    "stage": 2,
+    "reward": "41080200",
+    "adv": {
+      "hp": 37
+    }
+  },
+  "410803": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "The Shadows Doubt Casts",
+      "jp": "不信の影",
+      "kr": "불신의 그림자",
+      "zh": "怀疑的种子",
+      "fr": "ombres que proj. le doute",
+      "es": "Las sombras dudan"
+    },
+    "area": {
+      "en": "Change of Heart",
+      "jp": "心変わり",
+      "kr": "변심",
+      "zh": "变心",
+      "fr": "Chang. de cœur",
+      "es": "Cambio de ánimo"
+    },
+    "monsters": [
+      {
+        "id": "84031014",
+        "level": 207,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84032011",
+        "level": 207,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84151011",
+        "level": 207,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84132011",
+        "level": 207,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84032012",
+        "level": 207,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84033012",
+        "level": 207,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "84151011",
+        "level": 207,
+        "role": "add",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 8,
+    "stage": 3,
+    "reward": "41080300",
+    "adv": {
+      "hp": 38
+    }
+  },
+  "410804": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Fun Tutoring",
+      "jp": "楽しい課外授業",
+      "kr": "즐거운 과외수업",
+      "zh": "开心的课外教学",
+      "fr": "Tutorat ludique",
+      "es": "Agrable Tutoría"
+    },
+    "area": {
+      "en": "Change of Heart",
+      "jp": "心変わり",
+      "kr": "변심",
+      "zh": "变心",
+      "fr": "Chang. de cœur",
+      "es": "Cambio de ánimo"
+    },
+    "monsters": [
+      {
+        "id": "84012041",
+        "level": 207,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84151014",
+        "level": 207,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84013042",
+        "level": 207,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84151014",
+        "level": 207,
+        "role": "add",
+        "wave": 2
+      }
+    ],
+    "season": 1,
+    "episode": 8,
+    "stage": 4,
+    "reward": "41080400",
+    "adv": {
+      "hp": 39
+    }
+  },
+  "410805": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Contingencies",
+      "jp": "方策",
+      "kr": "방책",
+      "zh": "计策",
+      "fr": "imprévus",
+      "es": "Contingencias"
+    },
+    "area": {
+      "en": "Change of Heart",
+      "jp": "心変わり",
+      "kr": "변심",
+      "zh": "变心",
+      "fr": "Chang. de cœur",
+      "es": "Cambio de ánimo"
+    },
+    "monsters": [
+      {
+        "id": "82100003",
+        "level": 207,
+        "hpLines": 50,
+        "role": "boss"
+      },
+      {
+        "id": "82400008",
+        "level": 207,
+        "hpLines": 50,
+        "role": "add"
+      }
+    ],
+    "season": 1,
+    "episode": 8,
+    "stage": 5,
+    "reward": "41080500",
+    "adv": {
+      "hp": 40
+    }
+  },
+  "410806": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Not an Enemy",
+      "jp": "敵じゃない",
+      "kr": "적이 아니야",
+      "zh": "不是敌人",
+      "fr": "Pas un ennemi",
+      "es": "No es un enemigo"
+    },
+    "area": {
+      "en": "Change of Heart",
+      "jp": "心変わり",
+      "kr": "변심",
+      "zh": "变心",
+      "fr": "Chang. de cœur",
+      "es": "Cambio de ánimo"
+    },
+    "monsters": [
+      {
+        "id": "84012041",
+        "level": 208,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84151014",
+        "level": 208,
+        "hpLines": 50,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84012042",
+        "level": 208,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84151014",
+        "level": 208,
+        "hpLines": 50,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84014002",
+        "level": 208,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 8,
+    "stage": 6,
+    "reward": "41080600",
+    "adv": {
+      "hp": 41
+    }
+  },
+  "410901": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Three Months Later",
+      "jp": "あれから3か月後",
+      "kr": "그로부터 3개월 후",
+      "zh": "3个月之后",
+      "fr": "Trois mois plus tard",
+      "es": "Tres meses después"
+    },
+    "area": {
+      "en": "Oblivion",
+      "jp": "忘却",
+      "kr": "망각",
+      "zh": "忘却",
+      "fr": "Oubli",
+      "es": "Olvido"
+    },
+    "monsters": [
+      {
+        "id": "84061001",
+        "level": 208,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84061002",
+        "level": 208,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84061002",
+        "level": 208,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84061001",
+        "level": 208,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84062001",
+        "level": 208,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84063001",
+        "level": 208,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "84061003",
+        "level": 208,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      }
+    ],
+    "season": 1,
+    "episode": 9,
+    "stage": 1,
+    "reward": "41090100",
+    "adv": {
+      "hp": 42
+    }
+  },
+  "410902": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "It's Me.",
+      "jp": "私です",
+      "kr": "접니다",
+      "zh": "是我",
+      "fr": "C'est moi",
+      "es": "Soy yo."
+    },
+    "area": {
+      "en": "Oblivion",
+      "jp": "忘却",
+      "kr": "망각",
+      "zh": "忘却",
+      "fr": "Oubli",
+      "es": "Olvido"
+    },
+    "monsters": [
+      {
+        "id": "84001031",
+        "level": 208,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84002032",
+        "level": 208,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84002031",
+        "level": 208,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84001034",
+        "level": 208,
+        "role": "add",
+        "wave": 2,
+        "count": 3
+      },
+      {
+        "id": "82200037",
+        "level": 208,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "82100008",
+        "level": 208,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "82100010",
+        "level": 208,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "84104001",
+        "level": 208,
+        "role": "add",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 9,
+    "stage": 2,
+    "reward": "41090200",
+    "adv": {
+      "hp": 43
+    }
+  },
+  "410903": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "A Secret Weapon",
+      "jp": "とっておきの手段",
+      "kr": "비장의 수단",
+      "zh": "杀手锏",
+      "fr": "Une arme secrète",
+      "es": "Un arma secreta"
+    },
+    "area": {
+      "en": "Oblivion",
+      "jp": "忘却",
+      "kr": "망각",
+      "zh": "忘却",
+      "fr": "Oubli",
+      "es": "Olvido"
+    },
+    "monsters": [
+      {
+        "id": "84021012",
+        "level": 208,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84021014",
+        "level": 208,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84021012",
+        "level": 208,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84021014",
+        "level": 208,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "84021011",
+        "level": 208,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "84021012",
+        "level": 208,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "84021014",
+        "level": 208,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "84021011",
+        "level": 208,
+        "role": "add",
+        "wave": 4,
+        "count": 2
+      },
+      {
+        "id": "84021014",
+        "level": 208,
+        "role": "add",
+        "wave": 4
+      },
+      {
+        "id": "84023011",
+        "level": 208,
+        "role": "boss",
+        "wave": 5
+      }
+    ],
+    "season": 1,
+    "episode": 9,
+    "stage": 3,
+    "reward": "41090300",
+    "adv": {
+      "hp": 44
+    }
+  },
+  "410904": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Upgraded",
+      "jp": "バージョンアップ",
+      "kr": "버전업",
+      "zh": "版本升级",
+      "fr": "Mise à nv",
+      "es": "Mejorado"
+    },
+    "area": {
+      "en": "Oblivion",
+      "jp": "忘却",
+      "kr": "망각",
+      "zh": "忘却",
+      "fr": "Oubli",
+      "es": "Olvido"
+    },
+    "monsters": [
+      {
+        "id": "84021011",
+        "level": 208,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84022012",
+        "level": 208,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "84304001",
+        "level": 208,
+        "role": "boss",
+        "wave": 2
+      }
+    ],
+    "season": 1,
+    "episode": 9,
+    "stage": 4,
+    "reward": "41090400",
+    "adv": {
+      "hp": 45
+    }
+  },
+  "410905": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Justice vs. Villainy",
+      "jp": "正義VS悪党",
+      "kr": "정의 VS 악당",
+      "zh": "正义VS邪恶",
+      "fr": "Justice contre Vilainité",
+      "es": "Justicia VS Villanía"
+    },
+    "area": {
+      "en": "Oblivion",
+      "jp": "忘却",
+      "kr": "망각",
+      "zh": "忘却",
+      "fr": "Oubli",
+      "es": "Olvido"
+    },
+    "monsters": [
+      {
+        "id": "84001032",
+        "level": 209,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001031",
+        "level": 209,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84002032",
+        "level": 209,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "82000007",
+        "level": 209,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "82000042",
+        "level": 209,
+        "hpLines": 50,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "82000007",
+        "level": 209,
+        "hpLines": 50,
+        "role": "add",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 9,
+    "stage": 5,
+    "reward": "41090500",
+    "adv": {
+      "hp": 46
+    }
+  },
+  "411001": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "The Things That Changed",
+      "jp": "おかしくなったのは",
+      "kr": "이상해진 것은",
+      "zh": "变得奇怪的是",
+      "fr": "Les choses qui ont changé",
+      "es": "Las cosas que cambiaron"
+    },
+    "area": {
+      "en": "Conclusion",
+      "jp": "決着",
+      "kr": "결착",
+      "zh": "完结",
+      "fr": "Conclusion",
+      "es": "Conclusión"
+    },
+    "monsters": [
+      {
+        "id": "84001021",
+        "level": 209,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001023",
+        "level": 209,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "84001023",
+        "level": 209,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "84002022",
+        "level": 209,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "82000037",
+        "level": 209,
+        "role": "boss",
+        "wave": 3
+      },
+      {
+        "id": "82000026",
+        "level": 209,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "82000006",
+        "level": 209,
+        "role": "add",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 10,
+    "stage": 1,
+    "reward": "41100100",
+    "adv": {
+      "hp": 47
+    }
+  },
+  "411002": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "The Potential of Being Related",
+      "jp": "関わった者の可能性",
+      "kr": "관계된 자의 가능성",
+      "zh": "有关联者的可能性",
+      "fr": "Le potentiel d'être apparenté",
+      "es": "Potencial de vinculación"
+    },
+    "area": {
+      "en": "Conclusion",
+      "jp": "決着",
+      "kr": "결착",
+      "zh": "完结",
+      "fr": "Conclusion",
+      "es": "Conclusión"
+    },
+    "monsters": [
+      {
+        "id": "84001041",
+        "level": 209,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001042",
+        "level": 209,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84001044",
+        "level": 209,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "84012031",
+        "level": 209,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "84011033",
+        "level": 209,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "82300008",
+        "level": 209,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "82000003",
+        "level": 209,
+        "role": "add",
+        "wave": 3
+      },
+      {
+        "id": "82000044",
+        "level": 209,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 1,
+    "episode": 10,
+    "stage": 2,
+    "reward": "41100200",
+    "adv": {
+      "hp": 48
+    }
+  },
+  "411003": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Ksai, Once Again",
+      "jp": "ザイ、再び",
+      "kr": "크사이, 다시",
+      "zh": "再次，科赛",
+      "fr": "Ksai, encore une fois",
+      "es": "Ksai, otra vez"
+    },
+    "area": {
+      "en": "Conclusion",
+      "jp": "決着",
+      "kr": "결착",
+      "zh": "完结",
+      "fr": "Conclusion",
+      "es": "Conclusión"
+    },
+    "monsters": [
+      {
+        "id": "82000028",
+        "level": 210,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ],
+    "season": 1,
+    "episode": 10,
+    "stage": 3,
+    "reward": "41100300",
+    "adv": {
+      "hp": 49
+    }
+  },
+  "411004": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Transmogrification, Once Again",
+      "jp": "存在変換、再び",
+      "kr": "존재 변환, 다시",
+      "zh": "再次，生物转化",
+      "fr": "Transm., une fois de plus",
+      "es": "Transmogrificación otra vez"
+    },
+    "area": {
+      "en": "Conclusion",
+      "jp": "決着",
+      "kr": "결착",
+      "zh": "完结",
+      "fr": "Conclusion",
+      "es": "Conclusión"
+    },
+    "monsters": [
+      {
+        "id": "84054001",
+        "level": 210,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ],
+    "season": 1,
+    "episode": 10,
+    "stage": 4,
+    "reward": "41100400",
+    "adv": {
+      "hp": 50
+    }
+  },
+  "411005": {
+    "mode": "origin_very_hard",
+    "name": {
+      "en": "Because, I Wanted to See You.",
+      "jp": "あなたに会いたくて",
+      "kr": "당신을 만나고 싶어서",
+      "zh": "因为想与你相见",
+      "fr": "Parce que je voulais te voir.",
+      "es": "Porque quería verte."
+    },
+    "area": {
+      "en": "Conclusion",
+      "jp": "決着",
+      "kr": "결착",
+      "zh": "完结",
+      "fr": "Conclusion",
+      "es": "Conclusión"
+    },
+    "monsters": [
+      {
+        "id": "84104003",
+        "level": 210,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ],
+    "season": 1,
+    "episode": 10,
+    "stage": 5,
+    "reward": "41100500",
+    "adv": {
+      "hp": 51
+    }
+  },
   "40101001": {
     "mode": "tower",
     "name": {
@@ -157565,6 +160711,31 @@
           "singularity_passive_normal_limit_dot3"
         ],
         "reward": "8200034"
+      }
+    ]
+  },
+  "76000106": {
+    "mode": "chaos_rift",
+    "name": {
+      "en": "Rift – Deckard",
+      "jp": "リフト - デカール",
+      "kr": "리프트 - 데카르",
+      "zh": "裂隙 - 德卡尔",
+      "fr": "Faille – Deckard",
+      "es": "Grieta – Deckard"
+    },
+    "monsters": [
+      {
+        "id": "82100028",
+        "level": 100,
+        "hpLines": 50,
+        "role": "add"
+      },
+      {
+        "id": "724004002",
+        "level": 100,
+        "hpLines": 50,
+        "role": "boss"
       }
     ]
   },

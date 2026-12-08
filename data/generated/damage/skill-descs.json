@@ -19504,6 +19504,117 @@
         "es": "Reinicia el enfriamiento de <color=#28d9ed>Lanza del Dios del Mar Profundo</color>\\nCambia a ATQ mejorado\\nTurno adic."
       }
     },
+    "12501": {
+      "desc": {
+        "en": "Attacks an enemy and has a <color=#28d9ed>[Buff_C_2000125_1_1]</color> chance to gain <color=#28d9ed>1</color> <color=#28d9ed>Gift Box</color>.\\nIncreases the caster's Priority by <color=#28d9ed>10%</color>. If the caster has <color=#28d9ed>10</color> <color=#28d9ed>Gift Boxes</color>, deals <color=#28d9ed>50%</color> additional damage.",
+        "jp": "敵単体にダメージを与え、<color=#28d9ed>[Buff_C_2000125_1_1]</color>の確率で<color=#28d9ed>ギフトボックス</color>を<color=#28d9ed>1個</color>獲得する。\\n自分の行動ゲージが<color=#28d9ed>10%</color>UPし、<color=#28d9ed>ギフトボックス</color>を<color=#28d9ed>10個</color>所持している場合、<color=#28d9ed>50%</color>の追加ダメージを与える。",
+        "kr": "적을 공격하고 <color=#28d9ed>[Buff_C_2000125_1_1]</color> 확률로 <color=#28d9ed>기프트 박스</color>를 <color=#28d9ed>1개</color> 획득합니다.\\n자신의 행동 게이지를 <color=#28d9ed>10%</color> 증가시키고 <color=#28d9ed>기프트 박스</color> <color=#28d9ed>10개</color> 보유 시 <color=#28d9ed>50%</color> 추가 피해를 입힙니다.",
+        "zh": "攻击敌人，有<color=#28d9ed>[Buff_C_2000125_1_1]</color>的概率获得<color=#28d9ed>礼物盒</color>×<color=#28d9ed>1</color>。\\n自身行动值提高<color=#28d9ed>10%</color>。若持有<color=#28d9ed>礼物盒</color>×<color=#28d9ed>10</color>，额外造成<color=#28d9ed>50%</color>伤害。",
+        "fr": "Attaque un ennemi et a <color=#28d9ed>[Buff_C_2000125_1_1]</color> de chances d'obtenir <color=#28d9ed>1</color> <color=#28d9ed>Coffret cadeau</color>.\\nAugmente sa jauge de priorité de <color=#28d9ed>10 %</color>. Si Luna possède <color=#28d9ed>10</color> <color=#28d9ed>coffrets cadeaux</color>, elle inflige <color=#28d9ed>50 %</color> de dégâts supplémentaires.",
+        "es": "Ataca a un enemigo y tiene un <color=#28d9ed>[Buff_C_2000125_1_1]</color> de probabilidad de obtener <color=#28d9ed>1</color> <color=#28d9ed>Caja de regalo</color>.\\nAumenta su Prioridad un <color=#28d9ed>10%</color>. Si tiene <color=#28d9ed>10</color> <color=#28d9ed>cajas de regalo</color>, inflige un <color=#28d9ed>50%</color> de daño adicional."
+      },
+      "levels": [
+        {
+          "level": 1,
+          "vars": {
+            "2000125_1_1": {
+              "c": "60%",
+              "v": "1"
+            }
+          }
+        },
+        {
+          "level": 3,
+          "vars": {
+            "2000125_1_1": {
+              "c": "80%",
+              "v": "1"
+            }
+          }
+        },
+        {
+          "level": 5,
+          "vars": {
+            "2000125_1_1": {
+              "c": "100%",
+              "v": "1"
+            }
+          }
+        }
+      ]
+    },
+    "12502": {
+      "desc": {
+        "en": "(Passive Effect) Immune to <color=#28d9ed>Freeze, Petrify, Stun, and Silence</color>.\\nAt the start of battle, gains <color=#28d9ed>2</color> <color=#28d9ed>Gift Boxes</color>.\\nDamage taken in a single hit cannot exceed <color=#28d9ed>45%</color> of the caster's Max Health. (Includes Dual Attacks and additional hits. Excludes damage over time.)\\n\\n(Active Effect) Attacks all enemies and gains <color=#28d9ed>1</color> <color=#28d9ed>Gift Box</color>.\\nIncreases the caster's <color=#28d9ed>Attack</color> for <color=#28d9ed>[Buff_T_2000125_2_3] turns</color>.",
+        "jp": "（パッシブ効果）<color=#28d9ed>凍結、石化、スタン、沈黙</color>を無効化する。\\n戦闘開始時、<color=#28d9ed>ギフトボックス</color>を<color=#28d9ed>2個</color>獲得する。\\n一度に受けるダメージは、自分の最大HPの<color=#28d9ed>45%</color>を超えない。（連携・追加攻撃を含む。持続ダメージを除く）\\n\\n（アクティブ効果）敵全体にダメージを与え、<color=#28d9ed>ギフトボックス</color>を<color=#28d9ed>1個</color>獲得する。\\n自分の<color=#28d9ed>攻撃力</color>を<color=#28d9ed>[Buff_T_2000125_2_3]ターン</color>の間UPする。",
+        "kr": "(패시브 효과) <color=#28d9ed>빙결, 석화, 스턴, 침묵</color>에 면역입니다.\\n전투 시작 시 <color=#28d9ed>기프트 박스</color>를 <color=#28d9ed>2개</color> 획득합니다.\\n한 번에 받는 피해는 자신 최대 체력의 <color=#28d9ed>45%</color>를 초과하지 않습니다.(협공 및 추가타 포함/지속 피해 제외)\\n\\n(액티브 효과) 적 전체를 공격하고 <color=#28d9ed>기프트 박스</color>를 <color=#28d9ed>1개</color> 획득합니다.\\n자신의 <color=#28d9ed>공격력</color>을 <color=#28d9ed>[Buff_T_2000125_2_3]턴</color> 동안 증가시킵니다.",
+        "zh": "（被动效果）免疫<color=#28d9ed>冰冻、石化、晕眩、沉默</color>。\\n战斗开始时，获得<color=#28d9ed>礼物盒</color>×<color=#28d9ed>2</color>。\\n单次受到的伤害不超过自身最大生命值的<color=#28d9ed>45%</color>。（包含夹攻及额外攻击，不包含持续伤害。）\\n\\n（主动效果）攻击所有敌人，并获得<color=#28d9ed>礼物盒</color>×<color=#28d9ed>1</color>。\\n提高自身<color=#28d9ed>攻击力</color>，持续<color=#28d9ed>[Buff_T_2000125_2_3]回合</color>。",
+        "fr": "(Effet passif) Immunisée contre <color=#28d9ed>Gel, Pétrification, Étourdissement et Silence</color>.\\nAu début du combat, obtient <color=#28d9ed>Coffret cadeau</color> ×<color=#28d9ed>2</color>.\\nLes dégâts subis en un seul coup ne peuvent pas dépasser <color=#28d9ed>45 %</color> de ses PV max. (Inclut les ATQ doubles et les attaques bonus. Exclut les dégâts sur la durée.)\\n\\n(Effet actif) Attaque tous les ennemis et obtient <color=#28d9ed>Coffret cadeau</color> ×<color=#28d9ed>1</color>.\\nAugmente son <color=#28d9ed>ATQ</color> pendant <color=#28d9ed>[Buff_T_2000125_2_3] tours</color>.",
+        "es": "(Efecto pasivo) Inmune a <color=#28d9ed>Congelación, Petrificación, Aturdimiento y Silencio</color>.\\nAl comenzar el combate, obtiene <color=#28d9ed>Caja de regalo</color> ×<color=#28d9ed>2</color>.\\nEl daño recibido de un solo golpe no supera el <color=#28d9ed>45%</color> de su salud máx. (Incluye ataques duales y ataques adicionales. Excluye el daño continuo.)\\n\\n(Efecto activo) Ataca a todos los enemigos y obtiene <color=#28d9ed>Caja de regalo</color> ×<color=#28d9ed>1</color>.\\nAumenta su <color=#28d9ed>Ataque</color> durante <color=#28d9ed>[Buff_T_2000125_2_3] turnos</color>."
+      },
+      "levels": [
+        {
+          "level": 1,
+          "vars": {
+            "2000125_2_3": {
+              "c": "100%",
+              "v": "50%",
+              "t": "2"
+            }
+          }
+        },
+        {
+          "level": 5,
+          "vars": {
+            "2000125_2_3": {
+              "c": "100%",
+              "v": "50%",
+              "t": "3"
+            }
+          }
+        }
+      ]
+    },
+    "12503": {
+      "desc": {
+        "en": "Gains <color=#28d9ed>2</color> <color=#28d9ed>Gift Boxes</color> before attacking an enemy.\\nAfter attacking, increases this skill's damage by <color=#28d9ed>25%</color> (stacks up to 4 times). If the caster's Health is at or below <color=#28d9ed>40%</color> of Max Health, restores the caster's Health by <color=#28d9ed>20%</color>.\\nEnemies defeated by this skill cannot be Resurrected or Revived.",
+        "jp": "スキル使用前に<color=#28d9ed>ギフトボックス</color>を<color=#28d9ed>2個</color>獲得し、敵単体にダメージを与える。\\n攻撃後、このスキルのダメージが<color=#28d9ed>25%</color>UPする（最大4回累積）。自分のHPが最大HPの<color=#28d9ed>40%</color>以下の場合、自分のHPを<color=#28d9ed>20%</color>回復する。\\nこのスキルで倒された敵は復活・蘇生できない。",
+        "kr": "스킬 사용 전 <color=#28d9ed>기프트 박스</color>를 <color=#28d9ed>2개</color> 획득하고 적을 공격합니다.\\n공격 후 이 스킬 피해를 <color=#28d9ed>25%</color> 증가시키고 (최대 4회 누적) 자신의 체력이 최대 체력의 <color=#28d9ed>40%</color> 이하라면 자신의 체력을 <color=#28d9ed>20%</color> 회복시킵니다.\\n이 스킬로 사망한 적은 부활 및 소생이 불가능합니다.",
+        "zh": "使用技能前，获得<color=#28d9ed>礼物盒</color>×<color=#28d9ed>2</color>，随后攻击敌人。\\n攻击后，使此技能的伤害提高<color=#28d9ed>25%</color>（最多叠加4次）。若自身生命值不高于最大生命值的<color=#28d9ed>40%</color>，恢复自身<color=#28d9ed>20%</color>生命值。\\n被此技能击败的敌人无法复活或复苏。",
+        "fr": "Avant d'attaquer, obtient <color=#28d9ed>2</color> <color=#28d9ed>coffrets cadeaux</color>, puis attaque un ennemi.\\nAprès l'attaque, augmente les dégâts de cette compétence de <color=#28d9ed>25 %</color> (cumulable jusqu'à 4 fois). Si ses PV sont inférieurs ou égaux à <color=#28d9ed>40 %</color> de ses PV max, récupère <color=#28d9ed>20 %</color> de ses PV.\\nLes ennemis éliminés par cette compétence ne peuvent ni ressusciter ni déclencher Réanimation.",
+        "es": "Antes de usar la habilidad, obtiene <color=#28d9ed>2</color> <color=#28d9ed>cajas de regalo</color> y ataca a un enemigo.\\nTras atacar, aumenta el daño de esta habilidad un <color=#28d9ed>25%</color> (hasta 4 acumulaciones). Si su salud es igual o inferior al <color=#28d9ed>40%</color> de su salud máx., recupera un <color=#28d9ed>20%</color> de salud.\\nLos enemigos derrotados con esta habilidad no pueden resucitar ni activar Revivir."
+      }
+    },
+    "12519": {
+      "desc": {
+        "en": "Weakness Gauge Reduction +1\\nGift Box +1",
+        "jp": "WGダメージ+1\\nギフトボックス+1個",
+        "kr": "WG 감소 +1\n기프트 박스 +1개",
+        "zh": "WG削减量+1\\n礼物盒+1",
+        "fr": "Réduction de la jauge de faiblesse +1\\nCoffret cadeau +1",
+        "es": "Reducción del medidor de debilidad +1\\nCaja de regalo +1"
+      }
+    },
+    "12520": {
+      "desc": {
+        "en": "Before attacking, dispels 2 additional buffs from the target. (Ignores Resilience.)",
+        "jp": "攻撃前、対象の強化効果を追加で2個解除する。（効果抵抗無視）",
+        "kr": "공격 전 대상 강화 효과 해제 +2개 (효과 저항 무시)",
+        "zh": "攻击前，额外解除目标2个强化效果。（无视效果抵抗。）",
+        "fr": "Avant l'attaque, dissipe 2 bonus supplémentaires de la cible. (Ignore la Résilience.)",
+        "es": "Antes de atacar, disipa 2 buffs adicionales del objetivo. (Ignora la RES)."
+      }
+    },
+    "12521": {
+      "desc": {
+        "en": "Resets the cooldown of <color=#28d9ed>Gifty Holiday</color>\\nEmpowered Attack\\nExtra Turn",
+        "jp": "<color=#28d9ed>ギフティホリデー</color>のスキルターンをリセット\\n強化攻撃\\n追加ターン",
+        "kr": "<color=#28d9ed>기프티 홀리데이</color> 쿨타임 초기화\n강화 공격\n추가 턴",
+        "zh": "重置<color=#28d9ed>佳节好礼</color>的冷却时间\\n强化攻击\\n额外回合",
+        "fr": "Réinitialise la recharge de <color=#28d9ed>Fêtes et cadeaux</color>\\nATQ renforcée\\nTour bonus",
+        "es": "Reinicia el enfriamiento de <color=#28d9ed>Fiesta de regalos</color>\\nATQ mejorado\\nTurno adic."
+      }
+    },
     "12901": {
       "desc": {
         "en": "<color=#ffd732>I Shall Carve a Scar</color>: Attacks an enemy. Removes <color=#28d9ed>1 debuff</color> from all allies.\\nThe target and the caster take Fixed Damage equal to <color=#28d9ed>2%</color> of their respective Max Health.\\nThis damage can transform the caster into the <color=#28d9ed>Demon</color>.\\n\\n<color=#ffd732>Thus Spoke the Demon</color>: Before attacking, inflicts <color=#28d9ed>Punishment</color> on all enemies for <color=#28d9ed>[Buff_T_2000130_1_1] turns</color>. (Ignores Resilience)\\nAttacks all enemies.",
