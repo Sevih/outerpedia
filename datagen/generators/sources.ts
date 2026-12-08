@@ -29,10 +29,21 @@
  *
  * LIMITE : les achats aux monnaies génériques (cristaux…) ne nomment pas une
  * « source » utile → non extraits, complétés par la couche curée.
+ *
+ * HORS CATALOGUE (1.4.23, 08/12/2026) : l'équipement Chaos (`ITS_EQUIP_CHAOS_*`,
+ * Reactor et Module) n'est pas dans le catalogue d'équipement du wiki — il vit
+ * dans `equipment/chaos-*.json`. Il n'a donc pas d'entrée ici (`isSourceEquip`),
+ * même règle que le moteur damage (`isUnmodeledEquipSubType`) : le Chaos
+ * Reactor 301001 de la boutique d'événement sortait en orphelin.
  */
-import { groupBy, loadTable, splitCsv } from '../lib/tables';
+import { groupBy, loadTable, splitCsv, type Row } from '../lib/tables';
 import { dungeonSpawnedMonsters, modeTitleKey } from './encounters';
 import { computeAsOf, isCurrent } from './shop-priorities';
+import { isUnmodeledEquipSubType } from '../damage/equipment';
+
+/** Un objet dont on extrait les sources : un équipement du catalogue wiki (pas Chaos). */
+export const isSourceEquip = (r: Row): boolean =>
+  r.ItemType === 'IT_EQUIP' && !isUnmodeledEquipSubType(r.ItemSubType ?? '');
 
 export type ItemSources = Record<string, { bosses: string[]; shops?: string[] }>;
 
@@ -86,8 +97,14 @@ export function buildItemSources(): ItemSourcesResult {
     return bosses;
   };
 
+  const items = loadTable('ItemTemplet');
+  // Hors catalogue (cf. en-tête) : jamais crédités, même par un ExpectReward.
+  const chaosIds = new Set(
+    items.filter((r) => isUnmodeledEquipSubType(r.ItemSubType ?? '')).map((r) => r.ID),
+  );
   const byItem = new Map<string, Map<string, string>>();
   const credit = (itemId: string, bosses: Map<string, string>) => {
+    if (chaosIds.has(itemId)) return;
     const entry = byItem.get(itemId) ?? new Map<string, string>();
     for (const [nameId, mid] of bosses) {
       const prev = entry.get(nameId);
@@ -121,11 +138,7 @@ export function buildItemSources(): ItemSourcesResult {
     list.push(g.TypeID);
     groupItems.set(g.GroupID, list);
   }
-  const equipIds = new Set(
-    loadTable('ItemTemplet')
-      .filter((r) => r.ItemType === 'IT_EQUIP')
-      .map((r) => r.ID),
-  );
+  const equipIds = new Set(items.filter(isSourceEquip).map((r) => r.ID));
   for (const row of loadTable('IrregularChaseTemplet')) {
     const rw = rewards.get(row.Reward_Win);
     if (!rw?.RandomGroupID) continue;

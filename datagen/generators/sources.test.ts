@@ -25,7 +25,7 @@ import shoesData from '../../data/generated/equipment/shoes.json';
 import talismanData from '../../data/generated/equipment/talisman.json';
 import eeData from '../../data/generated/equipment/ee.json';
 import monstersData from '../../data/generated/monsters.json';
-import { shopSlug, type ItemSources } from './sources';
+import { isSourceEquip, shopSlug, type ItemSources } from './sources';
 
 // ─── 1. Cœur pur (synthétique) ───────────────────────────────────────────────
 
@@ -92,5 +92,22 @@ describe('sources.json — invariants référentiels', () => {
       if (!s.bosses.length && !s.shops?.length) bad.push(`${id} : ni boss ni boutique`);
     }
     expect(bad).toEqual([]);
+  });
+});
+
+describe('isSourceEquip — l’équipement Chaos n’a pas de source (1.4.23)', () => {
+  it('un équipement du catalogue oui ; Reactor, Module et non-équipement non', () => {
+    expect(isSourceEquip({ ID: '1', ItemType: 'IT_EQUIP', ItemSubType: 'ITS_EQUIP_WEAPON' })).toBe(
+      true,
+    );
+    expect(
+      isSourceEquip({ ID: '301001', ItemType: 'IT_EQUIP', ItemSubType: 'ITS_EQUIP_CHAOS_REACTOR' }),
+    ).toBe(false);
+    expect(
+      isSourceEquip({ ID: '310000', ItemType: 'IT_EQUIP', ItemSubType: 'ITS_EQUIP_CHAOS_MODULE' }),
+    ).toBe(false);
+    expect(
+      isSourceEquip({ ID: '16101', ItemType: 'IT_GEM', ItemSubType: 'ITS_ASTRAL_PRISM_FIRE' }),
+    ).toBe(false);
   });
 });
