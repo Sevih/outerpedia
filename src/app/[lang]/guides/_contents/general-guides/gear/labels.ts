@@ -1495,12 +1495,12 @@ export const LABELS = {
     es: 'Cadena astral',
   },
   chaos_chainText: {
-    en: 'Place prisms of the same element next to each other on the same Reactor or Module to activate an Astral Chain. The game then shows "Adjacent Astral Prism effects ×1.25" with 2 prisms of that element, and "×1.5" with 3.',
-    jp: '同じリアクターまたはモジュールに同じ属性のプリズムを隣り合わせに装着すると、アストラルチェインが発動します。その属性のプリズムが2個なら「隣接するアストラルプリズムの効果が1.25倍」、3個なら「1.5倍」と表示されます。',
-    kr: '같은 리액터나 모듈에 동일한 속성의 프리즘을 이어지게 장착하면 아스트럴 체인이 발생합니다. 그 속성의 프리즘이 2개면 「인접한 아스트럴 프리즘의 효과 1.25배」, 3개면 「1.5배」로 표시됩니다.',
-    zh: '在同一件反应器或模块上相邻装配同属性的棱镜，即可触发星界连锁。该属性的棱镜为2颗时显示「相邻星界棱镜的效果变为1.25倍」，3颗时显示「1.5倍」。',
-    fr: 'Placez côte à côte des prismes du même élément sur un même Réacteur ou Module pour activer une Chaîne astrale. Le jeu affiche alors « Effets des prismes astraux adjacents ×1,25 » avec 2 prismes de cet élément, et « ×1,5 » avec 3.',
-    es: 'Coloca juntos prismas del mismo elemento en un mismo Reactor o Módulo para activar una Cadena astral. El juego muestra entonces «Efectos de prismas astrales adyacentes ×1.25» con 2 prismas de ese elemento, y «×1.5» con 3.',
+    en: 'Place prisms of the same element next to each other on the same Reactor or Module to activate an Astral Chain. The game then shows "Adjacent Astral Prism effects ×1.25" with 2 prisms of that element, and "×1.5" with 3. The element of a prism only serves to form an Astral Chain: it does not need to match the element of the hero. {S/DMG UP%} and {S/DMG RED%} prisms apply to all damage, whatever its element.',
+    jp: '同じリアクターまたはモジュールに同じ属性のプリズムを隣り合わせに装着すると、アストラルチェインが発動します。その属性のプリズムが2個なら「隣接するアストラルプリズムの効果が1.25倍」、3個なら「1.5倍」と表示されます。プリズムの属性はアストラルチェインの発動にのみ関係し、ヒーローの属性と同じである必要はありません。{S/DMG UP%}と{S/DMG RED%}のプリズムは、属性に関係なくすべてのダメージに適用されます。',
+    kr: '같은 리액터나 모듈에 동일한 속성의 프리즘을 이어지게 장착하면 아스트럴 체인이 발생합니다. 그 속성의 프리즘이 2개면 「인접한 아스트럴 프리즘의 효과 1.25배」, 3개면 「1.5배」로 표시됩니다. 프리즘의 속성은 아스트럴 체인 발생에만 쓰이며, 영웅의 속성과 같을 필요는 없습니다. {S/DMG UP%}와 {S/DMG RED%} 프리즘은 속성과 관계없이 모든 피해에 적용됩니다.',
+    zh: '在同一件反应器或模块上相邻装配同属性的棱镜，即可触发星界连锁。该属性的棱镜为2颗时显示「相邻星界棱镜的效果变为1.25倍」，3颗时显示「1.5倍」。棱镜的属性仅用于触发星界连锁，不需要与英雄的属性相同。{S/DMG UP%}和{S/DMG RED%}棱镜对所有伤害生效，与属性无关。',
+    fr: "Placez côte à côte des prismes du même élément sur un même Réacteur ou Module pour activer une Chaîne astrale. Le jeu affiche alors « Effets des prismes astraux adjacents ×1,25 » avec 2 prismes de cet élément, et « ×1,5 » avec 3. L'élément d'un prisme ne sert qu'à former une Chaîne astrale : il n'a pas besoin d'être celui du Héros. Les prismes {S/DMG UP%} et {S/DMG RED%} s'appliquent à tous les dégâts, quel que soit leur élément.",
+    es: 'Coloca juntos prismas del mismo elemento en un mismo Reactor o Módulo para activar una Cadena astral. El juego muestra entonces «Efectos de prismas astrales adyacentes ×1.25» con 2 prismas de ese elemento, y «×1.5» con 3. El elemento de un prisma solo sirve para formar una Cadena astral: no tiene que ser el del héroe. Los prismas de {S/DMG UP%} y {S/DMG RED%} se aplican a todo el daño, sea cual sea su elemento.',
   },
   chaos_durabilityTitle: {
     en: 'Durability',

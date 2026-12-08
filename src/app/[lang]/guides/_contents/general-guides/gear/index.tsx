@@ -833,7 +833,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
         />
         <Prose>{P(LABELS.chaos_prismLink)}</Prose>
         <MiniPanel accent="violet" title={L(LABELS.chaos_chainTitle)}>
-          {L(LABELS.chaos_chainText)}
+          {P(LABELS.chaos_chainText)}
         </MiniPanel>
         <Callout accent="amber" label={L(LABELS.chaos_durabilityTitle)}>
           {L(LABELS.chaos_durabilityText)}
