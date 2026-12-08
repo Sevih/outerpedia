@@ -850,14 +850,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
 
       <Card>
         <Heading n={4}>{L(LABELS.chaos_obtainTitle)}</Heading>
-        <DotList
-          accent="emerald"
-          items={[
-            L(LABELS.chaos_obtainRift),
-            L(LABELS.chaos_obtainDepths),
-            P(LABELS.chaos_obtainOrigin),
-          ]}
-        />
+        <Prose>{L(LABELS.chaos_obtainRift)}</Prose>
       </Card>
     </div>
   );

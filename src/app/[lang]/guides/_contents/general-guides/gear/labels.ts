@@ -1558,20 +1558,4 @@ export const LABELS = {
     fr: "Faille du chaos (débloquée en terminant S1H-10-5 « Parce que je voulais te voir. » de l'Histoire Origin Saison 1 en Très difficile) : chaque vague terminée donne des Réacteurs, des Modules et des prismes astraux.",
     es: 'Grieta del Caos (se desbloquea al completar S1H-10-5 «Porque quería verte.» de la Historia Origen Temporada 1 en Muy difícil): superar oleadas otorga Reactores, Módulos y prismas astrales.',
   },
-  chaos_obtainDepths: {
-    en: 'Chaos Rift Depths: after the last wave, choose 1 of 3 guaranteed gear rewards (you can reroll the rewards up to 3 times).',
-    jp: 'カオスリフト深層：最後のウェーブをクリアすると、確定報酬の装備3つから1つを選べます（報酬の再抽選は最大3回）。',
-    kr: '카오스 리프트 심층: 마지막 웨이브를 클리어하면 확정 보상 장비 3개 중 1개를 고릅니다(보상 재설정 최대 3회).',
-    zh: '混沌裂隙深层：通关最后一波后，可从3件必得装备奖励中选择1件（最多可重新抽取3次）。',
-    fr: "Profondeurs de la faille du chaos : après la dernière vague, choisissez 1 équipement parmi 3 récompenses garanties (jusqu'à 3 relances des récompenses).",
-    es: 'Profundidades de la Grieta del Caos: tras la última oleada, elige 1 de 3 recompensas de equipo garantizadas (puedes volver a tirarlas hasta 3 veces).',
-  },
-  chaos_obtainOrigin: {
-    en: 'Origin Story Season 1, Very Hard: the first-clear rewards of some stages include Chaos Reactors, Chaos Modules and Astral Prisms. The first clear of S1H-1-5 "Gustav, Once Again" gives the Starter Reactor Ver. 1.0 and the Starter Module Ver. 1.0 (Striker), along with 1 {I-I/Crimson Prism Blueprint [Dimensional Singularity]}, 2 {I-I/Stage 6 Attack Gem} and 2 {I-I/Crimson Dimension: Amplification}.',
-    jp: 'オリジンストーリー シーズン1 ベリーハード：一部ステージの初回クリア報酬に、カオスリアクター、カオスモジュール、アストラルプリズムが含まれます。S1H-1-5「グスタフ、再会」の初回クリアで、初期型リアクター Ver.1.0と初期型モジュール Ver.1.0（攻撃型）、さらに{I-I/Crimson Prism Blueprint [Dimensional Singularity]}1個、{I-I/Stage 6 Attack Gem}2個、{I-I/Crimson Dimension: Amplification}2個を獲得できます。',
-    kr: '오리진 스토리 시즌 1 베리 하드: 일부 스테이지의 최초 클리어 보상에 카오스 리액터, 카오스 모듈, 아스트럴 프리즘이 포함됩니다. S1H-1-5 「구스타프, 다시」를 처음 클리어하면 시작형 리액터 Ver.1.0과 시작형 모듈 Ver.1.0(공격형)을 얻으며, {I-I/Crimson Prism Blueprint [Dimensional Singularity]} 1개, {I-I/Stage 6 Attack Gem} 2개, {I-I/Crimson Dimension: Amplification} 2개도 함께 받습니다.',
-    zh: '起源剧情第1季极难：部分关卡的首通奖励包含混沌反应器、混沌模块和星界棱镜。首次通关 S1H-1-5「再次，古斯塔夫」可获得初始型反应器 Ver.1.0和初始型模块 Ver.1.0（攻击型），以及1个{I-I/Crimson Prism Blueprint [Dimensional Singularity]}、2个{I-I/Stage 6 Attack Gem}和2个{I-I/Crimson Dimension: Amplification}。',
-    fr: 'Histoire Origin Saison 1, Très difficile : les récompenses de premier passage de certains niveaux comprennent des Réacteurs, des Modules et des prismes astraux. Le premier passage de S1H-1-5 « Gustav, encore une fois » donne le Réacteur initial Ver. 1.0 et le Module initial Ver. 1.0 (Striker), avec 1 {I-I/Crimson Prism Blueprint [Dimensional Singularity]}, 2 {I-I/Stage 6 Attack Gem} et 2 {I-I/Crimson Dimension: Amplification}.',
-    es: 'Historia Origen Temporada 1, Muy difícil: las recompensas de primera superación de algunas fases incluyen Reactores, Módulos y prismas astrales. La primera superación de S1H-1-5 «Gustav, de Nuevo» da el Reactor inicial Ver. 1.0 y el Módulo inicial Ver. 1.0 (Atacante), junto con 1 {I-I/Crimson Prism Blueprint [Dimensional Singularity]}, 2 {I-I/Stage 6 Attack Gem} y 2 {I-I/Crimson Dimension: Amplification}.',
-  },
 } satisfies Record<string, LocalizedText>;
