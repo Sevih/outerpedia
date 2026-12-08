@@ -31,6 +31,7 @@ import { getCatalog } from '@/lib/data/items';
 import { STAR_SPRITE } from '@/lib/images';
 import type { LocalizedText, HeroGrowthData, ItemRef, ItemCost } from '@contracts';
 import { getHeroGrowth } from '@/lib/data/hero-growth';
+import { getPersonalGift } from '@/lib/data/personal-gift';
 import { LABELS, GEAR_POINTS } from './labels';
 import { AFFINITY_GIFTS, AFFINITY_REWARDS, TRANSCENDENCE_STEPS } from './editorial';
 
@@ -382,6 +383,99 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
     </div>
   );
 
+  // ---------- Onglet : Personal Gift (patch 1.4.23)
+  // Arbres, effets et coûts lus dans `personal-gift.json` ; la recette du Token
+  // (1 Fragment + 5,000 Gold) et l'exclusion de l'Arène sont dans `labels.ts`.
+  const personalGift = getPersonalGift();
+  const PG_TREE: Record<string, LocalizedText> = {
+    attack: LABELS.pgOffense,
+    defense: LABELS.pgDefense,
+    assistance: LABELS.pgSupport,
+  };
+  const pgNodes = personalGift.trees.flatMap((tr) => tr.nodes);
+  const pgMain = pgNodes.find((n) => n.type === 'main');
+  const pgSub = pgNodes.find((n) => n.type === 'normal');
+  /** Total de toutes les montées de niveau d'un héros (trois arbres, tous les nœuds). */
+  const pgTotalItems = new Map<string, number>();
+  let pgTotalGold = 0;
+  for (const n of pgNodes)
+    for (const l of n.levels) {
+      pgTotalGold += l.gold;
+      for (const it of l.items) pgTotalItems.set(it.id, (pgTotalItems.get(it.id) ?? 0) + it.count);
+    }
+  const pgCost = (items: { id: string; count: number }[], gold: number): ReactNode => (
+    <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+      {items.map((it) => (
+        <span key={it.id} className="inline-flex items-center gap-1 whitespace-nowrap">
+          {chipById(it.id, 20)} <span className="text-content">×{fmt(it.count)}</span>
+        </span>
+      ))}
+      <GoldAmount value={gold} />
+    </span>
+  );
+  const pgCostRow = (label: ReactNode, cost: ReactNode) => (
+    <tr className="border-line-subtle border-t">
+      {td(label)}
+      {td(cost)}
+    </tr>
+  );
+  const personalGiftPanel = (
+    <div className="space-y-3 text-sm">
+      <Prose>{parseText(L(LABELS.pgIntro), ctx)}</Prose>
+      <Callout accent="amber">{L(LABELS.pgArena)}</Callout>
+      <Prose>{L(LABELS.pgNodes)}</Prose>
+      {personalGift.trees.map((tree) => (
+        <div key={tree.key} className="space-y-2">
+          <h3 className="text-content mt-4 font-semibold">
+            {L(PG_TREE[tree.key] ?? { en: tree.key })}
+          </h3>
+          <TableShell
+            head={
+              <tr>
+                {th(L(LABELS.pgColNode))}
+                {th(L(LABELS.pgColMax))}
+              </tr>
+            }
+          >
+            {tree.nodes
+              .filter((n) => n.type === 'normal')
+              .map((n) => (
+                <tr key={n.id} className="border-line-subtle border-t">
+                  {td(L(n.name))}
+                  {td(L(n.desc).replace('{0}', n.levels.at(-1)?.value ?? ''))}
+                </tr>
+              ))}
+          </TableShell>
+        </div>
+      ))}
+
+      <h3 className="text-content mt-4 font-semibold">{L(LABELS.pgCostTitle)}</h3>
+      <Prose>{parseText(L(LABELS.pgTokens), ctx)}</Prose>
+      <TableShell
+        head={
+          <tr>
+            {th(L(LABELS.pgColNode))}
+            {th(L(LABELS.pgColPerLevel))}
+          </tr>
+        }
+      >
+        {pgMain && pgMain.levels[0]
+          ? pgCostRow(L(pgMain.name), pgCost(pgMain.levels[0].items, pgMain.levels[0].gold))
+          : null}
+        {pgSub && pgSub.levels[0]
+          ? pgCostRow(L(LABELS.pgSubNode), pgCost(pgSub.levels[0].items, pgSub.levels[0].gold))
+          : null}
+        {pgCostRow(
+          <strong className="text-content-strong">{L(LABELS.pgTotal)}</strong>,
+          pgCost(
+            [...pgTotalItems].map(([id, count]) => ({ id, count })),
+            pgTotalGold,
+          ),
+        )}
+      </TableShell>
+    </div>
+  );
+
   // ---------- Onglet : Gear
   const gearHref = `/${lang}/guides/general-guides/gear` as Route;
   const gearPanel = (
@@ -404,6 +498,7 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
     { key: 'affinity', label: L(LABELS.tabAffinity), content: affinityPanel },
     { key: 'skills', label: L(LABELS.tabSkills), content: skillPanel },
     { key: 'special-equip', label: L(LABELS.tabSpecialEquip), content: specialEquipPanel },
+    { key: 'personal-gift', label: L(LABELS.tabPersonalGift), content: personalGiftPanel },
     { key: 'gear', label: L(LABELS.tabGear), content: gearPanel },
   ];
 
