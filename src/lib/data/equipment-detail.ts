@@ -194,6 +194,11 @@ export interface ReactorPoolRow {
   /** Valeur au rang le plus faible (`gradeMax`) et au plus fort (`gradeMin`). */
   low: string;
   high: string;
+  /**
+   * Valeur à chaque rang de tirage présent dans le pool, du plus faible au plus
+   * fort (10 → 1 ; l'Epic 32100 n'a que 10 → 6), comme les effets de Module.
+   */
+  ranks: { rank: number; value: string }[];
 }
 
 /** Lignes d'un Reactor qui partagent le même pool (numérotées dès 1). */
@@ -913,6 +918,7 @@ function reactorPoolRows(group: string, lang: Lang): ReactorPoolRow[] {
       gradeMax: weak.grade,
       low: weak.display,
       high: strong.display,
+      ranks: [...sorted].reverse().map((o) => ({ rank: o.grade, value: o.display })),
     };
     bySig.set(sig, row);
     rows.push(row);
@@ -1000,10 +1006,21 @@ export function getChaosTabView(lang: Lang, labels: { random: string; grade: str
       stars: [],
       classLimits: [],
       mainStats: [...new Set(blocks.flatMap((b) => b.rows.map((row) => row.key)))],
-      effects: blocks.map((b) =>
+      // Lignes fixes : stat et valeur. Lignes tirées : « Random ×n », puis chaque
+      // option possible avec sa plage (rang le plus faible → le plus fort) et,
+      // pour une option élémentaire, ses éléments.
+      effects: blocks.flatMap((b) =>
         b.fixed
-          ? { texts: [`${b.rows[0]?.key} ${b.rows[0]?.high}`] }
-          : { label: `${labels.random} ×${b.lines.length}`, texts: [] },
+          ? [{ texts: [`${b.rows[0]?.key} ${b.rows[0]?.high}`] }]
+          : [
+              { label: `${labels.random} ×${b.lines.length}`, texts: [] },
+              ...b.rows.map((row) => ({
+                texts: [
+                  `${row.key} ${row.low === row.high ? row.high : `${row.low} → ${row.high}`}`,
+                ],
+                ...(row.elements.length ? { elements: row.elements } : {}),
+              })),
+            ],
       ),
     };
   });

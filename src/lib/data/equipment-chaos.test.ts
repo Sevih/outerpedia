@@ -77,6 +77,12 @@ describe('Chaos — fiche Reactor', () => {
       high: strong.display,
       elements: [],
     });
+    // Rangs de tirage, du plus faible au plus fort (comme les effets de Module).
+    expect(row.ranks).toEqual(
+      [...atk].sort((a, b) => b.grade - a.grade).map((o) => ({ rank: o.grade, value: o.display })),
+    );
+    expect(row.ranks[0]).toEqual({ rank: 10, value: '2%' });
+    expect(row.ranks.at(-1)).toEqual({ rank: 1, value: '20%' });
 
     // Bonus élémentaire : une ligne par stat, ses éléments listés (5).
     const elemBoost = pool.filter((o) => o.kind === 'element' && o.stat === 'damage_boost');
@@ -89,6 +95,18 @@ describe('Chaos — fiche Reactor', () => {
       0,
     );
     expect(covered).toBe(pool.length);
+    expect(blocks[0].rows.reduce((n, r) => n + (r.elements.length || 1) * r.ranks.length, 0)).toBe(
+      pool.length,
+    );
+  });
+
+  it("Reactor Epic à pool tiré : seulement les rangs du pool (aujourd'hui 10 → 6)", () => {
+    const item = REACTORS.find((r) => r.grade === 'rare' && !r.fixed)!;
+    const pool = POOLS[item.optionGroups[0]];
+    const grades = [...new Set(pool.map((o) => o.grade))].sort((a, b) => b - a);
+    const rows = detail(item.slug).reactorLines![0].rows;
+    for (const r of rows) expect(r.ranks.map((x) => x.rank)).toEqual(grades);
+    expect(grades).toEqual([10, 9, 8, 7, 6]);
   });
 
   it('Reactor à lignes fixes : un bloc fixe par ligne, la valeur de son option unique', () => {
@@ -101,6 +119,7 @@ describe('Chaos — fiche Reactor', () => {
       expect(blocks[i].rows).toHaveLength(1);
       expect(blocks[i].rows[0].low).toBe(opt.display);
       expect(blocks[i].rows[0].high).toBe(opt.display);
+      expect(blocks[i].rows[0].ranks).toEqual([{ rank: opt.grade, value: opt.display }]);
     });
   });
 });
@@ -153,7 +172,13 @@ describe('onglets Chaos et gemmes de /equipment', () => {
     expect(rows.slice(nR).every((r) => r.classLimits.length === 1)).toBe(true);
     // Reactor à pool tiré : « Random ×3 » ; à lignes fixes : stat + valeur.
     const legendary = rows.find((r) => r.slug === 'chaos-reactor-legendary')!;
-    expect(legendary.effects).toEqual([{ label: 'Random ×3', texts: [] }]);
+    // puis chaque option possible avec sa plage, éléments pour les options élémentaires.
+    expect(legendary.effects[0]).toEqual({ label: 'Random ×3', texts: [] });
+    const lines = legendary.effects.slice(1);
+    expect(lines).toHaveLength(detail('chaos-reactor-legendary').reactorLines![0].rows.length);
+    expect(lines).toContainEqual({ texts: ['ATK% 2% → 20%'] });
+    const elem = lines.find((e) => e.elements && e.texts[0] === 'DMG UP% 4% → 40%')!;
+    expect(elem.elements).toHaveLength(5);
     const starter = rows.find((r) => r.slug === 'starter-reactor-ver-1-0')!;
     expect(starter.effects.every((e) => !e.label && e.texts.length === 1)).toBe(true);
     // Module : « Grade 10 → 1 » (Legendary), « Grade 5 → 1 » (Epic), rang unique sinon.

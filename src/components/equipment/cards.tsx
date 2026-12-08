@@ -45,6 +45,8 @@ export function shopIconSrc(slug: string): string | undefined {
 export interface EffectLine {
   label?: string;
   texts: string[];
+  /** Icônes d'élément posées devant les textes (options élémentaires de Reactor). */
+  elements?: string[];
 }
 
 /** Arme / amulette / talisman (familles) — pré-localisé. */
@@ -171,6 +173,7 @@ function EffectLines({ effects }: { effects: EffectLine[] }) {
       {effects.map((e, i) => (
         <div key={i} className="flex gap-1.5 text-xs">
           {e.label && <span className="text-content-subtle shrink-0 font-semibold">{e.label}</span>}
+          {e.elements && <ElementIcons elements={e.elements} />}
           <div className="min-w-0 space-y-0.5">
             {e.texts.map((t, j) => (
               <SkillDescription key={j} desc={t} className="text-content-muted text-xs" />

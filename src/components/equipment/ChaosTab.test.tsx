@@ -44,9 +44,7 @@ const DETAIL_LABELS: ChaosDetailLabels = {
   line: 'Line {n}',
   fixed: 'Fixed',
   random: 'Random',
-  element: 'Element',
   grade: 'Grade',
-  range: 'min → max',
 };
 
 const count = (html: string, needle: string) => html.split(needle).length - 1;
@@ -71,6 +69,12 @@ describe('onglet Chaos', () => {
     expect(html).toContain('>Class<');
     expect(html).not.toContain('>Level<');
     expect(html).toContain(`>${getChaosReactors().length + getChaosModules().length}<`);
+  });
+
+  it('Reactors : chaque option tirée avec sa plage, éléments pour les options élémentaires', () => {
+    expect(html).toContain('ATK% 2% → 20%');
+    expect(html).toContain('DMG UP% 4% → 40%');
+    expect(html).toContain('/images/ui/elem/');
   });
 
   it('Modules : rangs de tirage du plus faible au plus fort, jamais « Lv. »', () => {
@@ -122,13 +126,29 @@ describe('onglet gemmes', () => {
 });
 
 describe('fiches Chaos', () => {
-  it('Reactor : bloc de lignes tirées avec plage de rangs et de valeurs', () => {
+  it('Reactor : bloc de lignes tirées, chips de rang par option', () => {
     const r = getChaosReactors().find((x) => x.grade === 'unique' && !x.fixed)!;
     const html = renderToStaticMarkup(
       <ChaosDetail model={getEquipmentDetail(r.slug, 'en')!} labels={DETAIL_LABELS} />,
     );
     expect(html).toContain('Line 1, Line 2, Line 3 · Random');
-    expect(html).toContain('2% → 20%');
+    // Chips de rang, du plus faible au plus fort, mêmes composants que le Module.
+    const rows = getEquipmentDetail(r.slug, 'en')!.chaos!.reactorLines![0].rows;
+    expect(count(html, 'data-reactor-option=')).toBe(rows.length);
+    const seen = [...html.matchAll(/data-rank="(\d+)"/g)].map((x) => Number(x[1]));
+    expect(seen).toHaveLength(rows.reduce((n, x) => n + x.ranks.length, 0));
+    expect(seen.slice(0, 10)).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+    expect(html).toMatch(/Grade (<!-- -->)?10(<!-- -->)?<\/span><span[^>]*>2%</);
+    expect(html).toMatch(/Grade (<!-- -->)?1(<!-- -->)?<\/span><span[^>]*>20%</);
+  });
+
+  it('Reactor Epic : seulement les rangs qui existent (10 → 6)', () => {
+    const r = getChaosReactors().find((x) => x.grade === 'rare' && !x.fixed)!;
+    const html = renderToStaticMarkup(
+      <ChaosDetail model={getEquipmentDetail(r.slug, 'en')!} labels={DETAIL_LABELS} />,
+    );
+    const seen = new Set([...html.matchAll(/data-rank="(\d+)"/g)].map((x) => Number(x[1])));
+    expect([...seen].sort((a, b) => b - a)).toEqual([10, 9, 8, 7, 6]);
   });
 
   it('Module : un chip par rang, du plus faible (10) au plus fort (1)', () => {
