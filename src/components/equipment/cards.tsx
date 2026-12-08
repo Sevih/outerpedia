@@ -577,7 +577,20 @@ export function PrismCard({
   const text = 'text-content-muted text-xs whitespace-pre-line';
   return (
     <div className="card space-y-3 rounded-xl p-4">
-      <TableTitle>{labels.title}</TableTitle>
+      <div className="flex items-center gap-2">
+        {view.series[0]?.items[0] && (
+          // Tuile représentative : le premier prisme de la première série.
+          <img
+            src={img.item(view.series[0].items[0].icon)}
+            alt=""
+            aria-hidden
+            className="h-8 w-8"
+            width={32}
+            height={32}
+          />
+        )}
+        <TableTitle>{labels.title}</TableTitle>
+      </div>
       <div className="space-y-1.5">
         <SkillDescription desc={view.desc} className={text} />
         <SkillDescription desc={labels.guide} className={text} />
@@ -655,8 +668,18 @@ export function PrismCard({
               <span
                 key={it.element}
                 className="text-content-muted inline-flex items-center gap-1"
+                data-prism-icon={it.icon}
                 data-prism-series={`${s.content}-${it.element}`}
               >
+                {/* Icône du prisme (une par élément et par série), puis son élément. */}
+                <img
+                  src={img.item(it.icon)}
+                  alt=""
+                  aria-hidden
+                  className="h-7 w-7"
+                  width={28}
+                  height={28}
+                />
                 <img
                   src={img.element(it.element)}
                   alt={elementLabels[it.element] ?? it.element}

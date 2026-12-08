@@ -271,6 +271,21 @@ describe('onglets Chaos et gemmes de /equipment', () => {
     expect(prisms.rows.length * perEffect).toBe(getAstralPrisms().prisms.length);
   });
 
+  it("prismes : une icône par élément et par série, celle des données (l'effet ne la change pas)", () => {
+    const file = getAstralPrisms();
+    const { prisms } = getGemsTabView('en', (c) => c);
+    const icons = prisms.series.flatMap((s) => s.items.map((i) => i.icon));
+    // Aujourd'hui : 10 icônes, TI_Prism_<Fire|Water|Earth|Light|Dark>_<Singularity|Chaos_Rift>.
+    expect(new Set(icons).size).toBe(icons.length);
+    expect(new Set(icons)).toEqual(new Set(file.prisms.map((p) => p.icon)));
+    for (const s of prisms.series)
+      for (const it of s.items)
+        for (const p of file.prisms.filter(
+          (x) => x.content === s.content && x.element === it.element,
+        ))
+          expect(p.icon).toBe(it.icon);
+  });
+
   it("prismes : nom d'effet et de série coupés au séparateur du jeu (jp « ： »)", () => {
     const { prisms } = getGemsTabView('jp', (c) => c);
     expect(prisms.rows[0].effect).toBe('強打');

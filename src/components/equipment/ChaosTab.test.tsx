@@ -115,6 +115,14 @@ describe('onglet gemmes', () => {
     expect(html.indexOf('data-prism-effect=')).toBeLessThan(html.indexOf('data-prism-series='));
   });
 
+  it("légende : l'icône de chaque prisme sous images/items, plus une tuile en tête de carte", () => {
+    const icons = new Set(getAstralPrisms().prisms.map((p) => p.icon));
+    expect(count(html, 'data-prism-icon=')).toBe(icons.size);
+    for (const icon of icons) expect(html).toContain(`/images/items/${icon}.webp`);
+    // `src=` : React 19 ajoute aussi des <link rel="preload"> vers les mêmes images.
+    expect(count(html, 'src="/images/items/TI_Prism_')).toBe(icons.size + 1);
+  });
+
   it('bandeau : recherche, type de stat, compteur des gemmes et prismes affichés', () => {
     expect(html).toContain('placeholder="Search"');
     expect(html).toContain('>Type<');
