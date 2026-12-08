@@ -8139,6 +8139,43 @@
       "substats": "ATK>CHC>CHD=SPD>DMG UP%"
     }
   ],
+  "2000125": [
+    {
+      "name": "Penetration",
+      "weapons": [
+        {
+          "id": "4",
+          "mainStat": "ATK%"
+        },
+        {
+          "id": "14",
+          "mainStat": "ATK%"
+        }
+      ],
+      "amulets": [
+        {
+          "id": "1793",
+          "mainStat": "PEN%"
+        },
+        {
+          "id": "1010",
+          "mainStat": "PEN%"
+        }
+      ],
+      "talismans": ["10001", "10007", "10004", "10010", "10003"],
+      "sets": [
+        {
+          "pieces": [
+            {
+              "set": "17",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "substats": "ATK%>ATK>CHC>SPD>CHD>DMG UP%"
+    }
+  ],
   "2000129": [
     {
       "name": "Revenge",
