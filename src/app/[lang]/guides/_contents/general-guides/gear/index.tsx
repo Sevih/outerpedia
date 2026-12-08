@@ -793,7 +793,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
         <Heading n={1}>{L(LABELS.chaos_reactorTitle)}</Heading>
         <Prose>{L(LABELS.chaos_reactorText)}</Prose>
         <DotList accent="amber" items={reactorLinks().map((l) => chaosLink(l))} />
-        <Prose>{L(LABELS.chaos_reactorChange)}</Prose>
+        <Prose>{P(LABELS.chaos_reactorChange)}</Prose>
       </Card>
 
       <Card>
@@ -816,7 +816,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
             </span>
           ))}
         />
-        <Prose>{L(LABELS.chaos_moduleChange)}</Prose>
+        <Prose>{P(LABELS.chaos_moduleChange)}</Prose>
       </Card>
 
       <Card>
@@ -841,8 +841,8 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
         <DotList
           accent="violet"
           items={[
-            L(LABELS.chaos_prismFuse),
-            L(LABELS.chaos_prismReroll),
+            P(LABELS.chaos_prismFuse),
+            P(LABELS.chaos_prismReroll),
             L(LABELS.chaos_prismSell),
           ]}
         />
@@ -855,7 +855,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
           items={[
             L(LABELS.chaos_obtainRift),
             L(LABELS.chaos_obtainDepths),
-            L(LABELS.chaos_obtainOrigin),
+            P(LABELS.chaos_obtainOrigin),
           ]}
         />
       </Card>
