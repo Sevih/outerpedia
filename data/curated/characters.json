@@ -4947,6 +4947,13 @@
       "9": "dps"
     }
   },
+  "2000125": {
+    "skillPriority": {
+      "first": 3,
+      "second": 2,
+      "ultimate": 1
+    }
+  },
   "2000129": {
     "videos": [
       {
