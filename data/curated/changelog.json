@@ -1,5 +1,40 @@
 [
   {
+    "id": "91cb1e08",
+    "date": "2026-12-08",
+    "type": "character",
+    "title": {
+      "en": "Santa Sweetheart Luna",
+      "jp": "サンタな彼女 ルナ",
+      "kr": "산타 걸프렌드 루나",
+      "zh": "圣诞女友 露娜",
+      "fr": "Chérie de Noël Luna",
+      "es": "Novia Navideña Luna"
+    },
+    "content": {
+      "en": [
+        "Santa Sweetheart Luna has been added to the database with full skills, stats and exclusive equipment."
+      ],
+      "jp": [
+        "サンタな彼女 ルナが、スキル、ステータス、専用装備をすべて含めてデータベースに追加されました。"
+      ],
+      "kr": [
+        "산타 걸프렌드 루나가 모든 스킬, 능력치 및 전용 장비를 갖춘 상태로 데이터베이스에 추가되었습니다."
+      ],
+      "zh": ["圣诞女友 露娜已加入数据库，包含完整的技能、属性及专属装备。"],
+      "fr": [
+        "Chérie de Noël Luna a été ajoutée à la base de données avec l'ensemble de ses compétences, ses statistiques et son équipement exclusif."
+      ],
+      "es": [
+        "Se ha añadido a Novia Navideña Luna a la base de datos con todas sus habilidades, estadísticas y equipamiento exclusivo."
+      ]
+    },
+    "link": {
+      "kind": "character",
+      "slug": "santa-sweetheart-luna"
+    }
+  },
+  {
     "id": "be3028a9",
     "date": "2026-11-30",
     "type": "guide",
