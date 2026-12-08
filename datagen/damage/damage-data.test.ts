@@ -20,8 +20,8 @@ import animEventsData from './anim-events.json';
 import { chainOf, type DamageCharactersData } from './characters';
 import type { SkillDescsData } from './skill-descs';
 import { levelAt, resolveSkillText } from '../../src/lib/skills';
-import type { DamageGrowthData } from './growth';
-import type { DamageEquipmentData } from './equipment';
+import { UNMODELED_AWAKENING_TYPES, type DamageGrowthData } from './growth';
+import { isUnmodeledEquipSubType, type DamageEquipmentData } from './equipment';
 import type { DamageTargetsData } from './targets';
 import type { DamageBuffsData } from './buffs';
 import type { DamageConfigData } from './config';
@@ -584,6 +584,22 @@ describe('damage/growth.json — canaux de CalcFinalStat', () => {
       }
     }
     expect(bad).toEqual([]);
+  });
+
+  // 1.4.23 (08/12/2026) : Personal Gift et équipement Chaos hors modèle —
+  // un build qui les remettrait les ferait compter par le calculateur.
+  it('hors modèle : aucun nœud Personal Gift, aucune pièce ni buff Chaos', () => {
+    expect(
+      growth.awakening.filter((n) => UNMODELED_AWAKENING_TYPES.has(n.groupType)).map((n) => n.id),
+    ).toEqual([]);
+    expect(
+      Object.values(equipment.pieces)
+        .filter((p) => isUnmodeledEquipSubType(p.subType))
+        .map((p) => p.id),
+    ).toEqual([]);
+    expect(
+      Object.keys(buffsFile.buffs).filter((id) => /^BID_CHAOS_(REACTOR|MODULE)_/.test(id)),
+    ).toEqual([]);
   });
 
   it('équipement : références de groupes résolues (3 groupes morts connus tolérés)', () => {

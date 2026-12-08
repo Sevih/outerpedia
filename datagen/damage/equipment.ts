@@ -30,10 +30,21 @@
  *
  * GARDE DE SORTIE : une pièce limitée à un perso (`CharacterLimit` — les EE)
  * n'est émise que si le perso est au roster validé (cf. `roster.ts`).
+ *
+ * HORS MODÈLE (08/12/2026, patch 1.4.23) : l'équipement Chaos (Reactor et
+ * Module, `ITS_EQUIP_CHAOS_*`) n'est PAS émis — le moteur ne sait pas encore
+ * l'appliquer (exclu en PvP/RTA, `IsChaosGrowthExcludedContent`), et une pièce
+ * émise serait proposée au calculateur. Ses groupes d'options et ses buffs
+ * tombent avec lui (on n'émet que ce que les pièces émises référencent). Le
+ * wiki le sert à part : `equipment/chaos-reactor.json`, `equipment/chaos-module.json`.
  */
 import { groupBy, loadTable, num, numf, bool, splitCsv, type Row } from '../lib/tables';
 import { setBuffId, setBuffLevel } from '../lib/buff';
 import { integratedIds } from './roster';
+
+/** Sous-types d'équipement que le moteur damage ne modélise pas encore (cf. en-tête). */
+export const isUnmodeledEquipSubType = (subType: string): boolean =>
+  subType.startsWith('ITS_EQUIP_CHAOS_');
 
 /** Une option d'item (`ItemOptionTemplet`) — main (Rate 10000) ou sub (tirée). */
 export interface DamageItemOption {
@@ -178,6 +189,7 @@ export function buildDamageEquipment(): DamageEquipmentData {
   const referencedSpecialGroups = new Set<string>();
   for (const i of loadTable('ItemTemplet')) {
     if (!(i.ItemSubType ?? '').startsWith('ITS_EQUIP')) continue;
+    if (isUnmodeledEquipSubType(i.ItemSubType ?? '')) continue;
     // Garde de roster : les pièces liées à un perso (EE) suivent sa sortie.
     const limit = i.CharacterLimit;
     if (limit && limit !== '0' && roster && !roster.has(limit)) continue;

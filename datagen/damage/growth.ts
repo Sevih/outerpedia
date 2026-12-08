@@ -17,6 +17,15 @@
  */
 import { indexBy, loadTable, num, splitCsv, type Row } from '../lib/tables';
 
+/**
+ * Types de groupe d'éveil que le moteur damage ne modélise pas encore : le
+ * Personal Gift (`PERSONAL`, patch 1.4.23 — PvE seulement, exclu en PvP/RTA
+ * par `IsChaosGrowthExcludedContent`). Ses nœuds ne sont PAS émis, sinon le
+ * calculateur les compterait comme les autres nœuds ; le wiki le sert à part
+ * (`personal-gift.json`).
+ */
+export const UNMODELED_AWAKENING_TYPES: ReadonlySet<string> = new Set(['PERSONAL']);
+
 /** Tri ORDINAL (sortie canonique committée — indépendante de la locale). */
 const ord = (x: string, y: string): number => (x < y ? -1 : x > y ? 1 : 0);
 
@@ -208,19 +217,23 @@ export function buildDamageGrowth(): DamageGrowthData {
     if (bucket) bucket.push(l);
     else levelsByGroup.set(k, [l]);
   }
-  const awakening: DamageAwakeningNode[] = loadTable('CharacterAwakeningNodeTemplet').map((n) => ({
-    id: n.ID,
-    groupId: n.AwakeningGroupID ?? '',
-    groupType: groups.get(n.AwakeningGroupID ?? '')?.AwakeningType ?? '',
-    nodeType: n.AwakeningNodeType ?? '',
-    applyType: n.AwakeningApplyType ?? '',
-    applyTypeValue: num(n.AwakeningApplyTypeValue),
-    requireMainNodeId: n.RequireMainNodeID ?? '',
-    requireMainNodeLevel: num(n.RequireMainNodeLevel),
-    levels: (levelsByGroup.get(n.AwakeningLevelGroupID ?? '') ?? [])
-      .map((l) => ({ level: num(l.AwakeningLevel), ...nodeEffect(l) }))
-      .sort((a, b) => a.level - b.level),
-  }));
+  const groupTypeOf = (n: Row): string =>
+    groups.get(n.AwakeningGroupID ?? '')?.AwakeningType ?? n.AwakeningType ?? '';
+  const awakening: DamageAwakeningNode[] = loadTable('CharacterAwakeningNodeTemplet')
+    .filter((n) => !UNMODELED_AWAKENING_TYPES.has(groupTypeOf(n)))
+    .map((n) => ({
+      id: n.ID,
+      groupId: n.AwakeningGroupID ?? '',
+      groupType: groupTypeOf(n),
+      nodeType: n.AwakeningNodeType ?? '',
+      applyType: n.AwakeningApplyType ?? '',
+      applyTypeValue: num(n.AwakeningApplyTypeValue),
+      requireMainNodeId: n.RequireMainNodeID ?? '',
+      requireMainNodeLevel: num(n.RequireMainNodeLevel),
+      levels: (levelsByGroup.get(n.AwakeningLevelGroupID ?? '') ?? [])
+        .map((l) => ({ level: num(l.AwakeningLevel), ...nodeEffect(l) }))
+        .sort((a, b) => a.level - b.level),
+    }));
 
   const monad: DamageMonadNode[] = loadTable('MonadGateEnchantNodeTemplet').map((m) => ({
     id: m.ID,
