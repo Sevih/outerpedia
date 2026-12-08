@@ -3503,6 +3503,35 @@
       }
     ]
   },
+  "2000125": {
+    "name": {
+      "en": "Gifts for the Naughty",
+      "jp": "悪い子への贈り物",
+      "kr": "기프트 포 너티",
+      "zh": "送给淘气鬼的礼物",
+      "fr": "Cadeaux pour les vilains",
+      "es": "Regalos para los traviesos"
+    },
+    "grade": "unique",
+    "star": 6,
+    "icon": "TI_Equipment_EX_2000125",
+    "craftable": false,
+    "character": "2000125",
+    "trustLevel": 10,
+    "options": ["2000125"],
+    "passives": [
+      {
+        "id": "2000125",
+        "level": 1,
+        "isAdd": false
+      },
+      {
+        "id": "2100125",
+        "level": 10,
+        "isAdd": true
+      }
+    ]
+  },
   "2000129": {
     "name": {
       "en": "Original Sin",
