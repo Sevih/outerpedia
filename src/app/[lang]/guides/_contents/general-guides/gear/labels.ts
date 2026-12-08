@@ -1271,22 +1271,6 @@ export const LABELS = {
     es: 'Crear un preset para un contenido, paso a paso',
   },
   presets_step1: {
-    en: 'Pick the hero and the content: a Guild Raid boss, a Joint Challenge, Arena…',
-    jp: 'ヒーローとコンテンツ（ギルドレイドのボス、共同作戦、アリーナ…）を決めます。',
-    kr: '영웅과 콘텐츠(길드 레이드 보스, 합동 챌린지, 아레나…)를 정합니다.',
-    zh: '选定英雄和玩法：公会突袭首领、联合挑战、竞技场……',
-    fr: 'Choisissez le Héros et le contenu : un boss de Guild Raid, un Joint Challenge, l’Arena…',
-    es: 'Elige el héroe y el contenido: un jefe de Guild Raid, un Desafío conjunto, la Arena…',
-  },
-  presets_step2: {
-    en: "Check the hero's page (recommended sets and stats) and the content's guide (speed tiers, accuracy, resistance to reach).",
-    jp: 'ヒーローのページ（おすすめセットとステータス）と、コンテンツのガイド（必要な速度、命中、効果抵抗）を確認します。',
-    kr: '영웅 페이지(추천 세트와 스탯)와 콘텐츠 가이드(필요한 속도, 명중, 효과 저항)를 확인합니다.',
-    zh: '查看英雄页面（推荐套装与属性）以及该玩法的攻略（需要达到的速度、命中、效果抵抗）。',
-    fr: 'Consultez la fiche du Héros (sets et stats recommandés) et le guide du contenu (paliers de vitesse, précision, résistance à atteindre).',
-    es: 'Consulta la página del héroe (sets y estadísticas recomendados) y la guía del contenido (umbrales de velocidad, precisión y resistencia).',
-  },
-  presets_step3: {
     en: 'In the game, open the hero → Equipment → "Change Gear". The left panel shows the current gear, a preview of the stats and the changes you make; the right panel holds the inventory and the presets.',
     jp: 'ゲーム内でヒーロー → 装備 → 「装備変更」を開きます。左側には現在の装備、ステータスのプレビュー、変更内容が表示され、右側でインベントリとプリセットを操作します。',
     kr: '게임에서 영웅 → 장비 → 「장비 교체」를 엽니다. 왼쪽에는 현재 장비, 스탯 미리보기, 변경 내용이 표시되고, 오른쪽에서 인벤토리와 프리셋을 다룹니다.',
@@ -1294,7 +1278,7 @@ export const LABELS = {
     fr: 'En jeu, ouvrez le Héros → Equipment → « Change Gear ». Le panneau de gauche montre le gear actuel, un aperçu des stats et les changements que vous faites ; celui de droite contient l’inventaire et les presets.',
     es: 'En el juego, abre el héroe → Equipo → «Cambiar equipo». El panel izquierdo muestra el gear actual, una vista previa de las estadísticas y los cambios que haces; el derecho contiene el inventario y los presets.',
   },
-  presets_step4: {
+  presets_step2: {
     en: 'Equip the gear for the content from the inventory, and watch the stat preview on the left until you reach your targets.',
     jp: 'インベントリからコンテンツ用の装備を装着し、左側のステータスプレビューで目標値に届くまで調整します。',
     kr: '인벤토리에서 콘텐츠용 장비를 장착하고, 왼쪽의 스탯 미리보기를 보며 목표치에 도달할 때까지 맞춥니다.',
@@ -1302,7 +1286,7 @@ export const LABELS = {
     fr: "Équipez le gear du contenu depuis l'inventaire, en suivant l'aperçu des stats à gauche jusqu'à atteindre vos objectifs.",
     es: 'Equipa el gear del contenido desde el inventario y sigue la vista previa de estadísticas a la izquierda hasta alcanzar tus objetivos.',
   },
-  presets_step5: {
+  presets_step3: {
     en: 'Show the presets and save the current build in a preset, with a clear name ("Lisa GR", "Ame JC"). To update a preset later, "Edit Preset" replaces it with the current build.',
     jp: 'プリセットを表示し、現在の編成を分かりやすい名前（「Lisa GR」「Ame JC」など）でプリセットに保存します。後で更新するときは、「プリセット編集」で既存のプリセットを現在の編成に置き換えます。',
     kr: '프리셋을 표시하고 현재 빌드를 알아보기 쉬운 이름(「Lisa GR」, 「Ame JC」)으로 프리셋에 저장합니다. 나중에 갱신하려면 「프리셋 편집」으로 기존 프리셋을 현재 빌드로 바꿉니다.',
@@ -1310,7 +1294,7 @@ export const LABELS = {
     fr: 'Affichez les presets et enregistrez le build actuel dans un preset, sous un nom clair (« Lisa GR », « Ame JC »). Pour le mettre à jour plus tard, « Edit Preset » remplace un preset existant par le build actuel.',
     es: 'Muestra los presets y guarda el build actual en un preset, con un nombre claro («Lisa GR», «Ame JC»). Para actualizarlo más tarde, «Editar preset» reemplaza un preset existente por el build actual.',
   },
-  presets_step6: {
+  presets_step4: {
     en: 'Lock the preset gear if you want, and add a ★ to the presets you swap to often.',
     jp: '必要に応じてプリセットの装備をロックし、よく切り替えるプリセットには★を付けます。',
     kr: '필요하면 프리셋 장비를 잠그고, 자주 바꿔 끼는 프리셋에는 ★를 붙입니다.',
@@ -1318,7 +1302,7 @@ export const LABELS = {
     fr: 'Verrouillez le gear du preset si vous le souhaitez, et mettez une ★ aux presets que vous rééquipez souvent.',
     es: 'Bloquea el gear del preset si quieres y marca con ★ los presets que cambias a menudo.',
   },
-  presets_step7: {
+  presets_step5: {
     en: "Before the fight, on the content's team setup screen, long-press the hero and equip the preset from there. If the game warns that a piece is worn by another hero, check that this hero is not in the same team: only one of them can wear it.",
     jp: '戦闘前に、コンテンツの編成画面でヒーローを長押しし、そこからプリセットを装着します。他のヒーローが装着中という確認が出たら、そのヒーローが同じチームにいないか確認してください。装着できるのは1人だけです。',
     kr: '전투 전에 콘텐츠의 편성 화면에서 영웅을 길게 눌러 프리셋을 장착합니다. 다른 영웅이 착용 중이라는 확인 창이 뜨면 그 영웅이 같은 팀에 있지 않은지 확인하세요. 한 명만 착용할 수 있습니다.',

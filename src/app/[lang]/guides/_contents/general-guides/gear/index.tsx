@@ -746,8 +746,6 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
             L(LABELS.presets_step3),
             L(LABELS.presets_step4),
             L(LABELS.presets_step5),
-            L(LABELS.presets_step6),
-            L(LABELS.presets_step7),
           ]}
         />
       </Card>
