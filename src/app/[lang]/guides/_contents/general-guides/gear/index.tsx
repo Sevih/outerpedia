@@ -1,6 +1,6 @@
 /**
- * Guide « Equipment Guide » (gear) — 6 onglets (Bases, Upgrading, Ascension,
- * Obtaining, Presets, FAQ).
+ * Guide « Equipment Guide » (gear) — 7 onglets (Bases, Upgrading, Ascension,
+ * Obtaining, Presets, Chaos, FAQ).
  *
  * Les tables NUMÉRIQUES DÉRIVENT des données de jeu, pas de hardcode :
  *   - comparaison d'enhancement → `enhance.json` `examples` (base au +10 par `mainOptionAt`, float32 du client) ;
@@ -12,7 +12,7 @@
  */
 import type { ReactNode } from 'react';
 import type { Lang } from '@/lib/i18n/config';
-import { getT } from '@/i18n';
+import { getT, type TranslationKey } from '@/i18n';
 import { lRec } from '@/lib/i18n/localize';
 import { parseText, type ParseCtx } from '@/lib/parse-text';
 import { img } from '@/lib/images';
@@ -40,6 +40,7 @@ import { getEnhanceRules } from '@/lib/data/equipment-enhance';
 import { mainOptionAt } from '@/lib/damage/item';
 import { getBreakLimits } from '@/lib/data/equipment-break-limits';
 import { LABELS } from './labels';
+import { moduleLinksByClass, prismFamilies, reactorLinks, type ChaosLink } from './chaos-data';
 import { PropertyDiagram } from './PropertyDiagram';
 
 const rules = getEnhanceRules();
@@ -761,6 +762,106 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
     </div>
   );
 
+  // ══════════════════════════════ Onglet : Chaos ══════════════════════════════
+  // Patch 1.4.23 : textes du jeu et notes de patch (cf. `labels.ts`). Les
+  // valeurs par rang sont sur les fiches `/equipment/<slug>` (`chaos-data.ts`) :
+  // le guide y renvoie au lieu de les recopier.
+  const chaosGradeLabel: Record<ChaosLink['grade'], LocalizedText> = {
+    unique: LABELS.chaos_legendary,
+    rare: LABELS.chaos_epic,
+  };
+  /** Lien vers la fiche d'une pièce : « Chaos Reactor (Legendary) ». */
+  const chaosLink = (l: ChaosLink, withName = true): ReactNode => {
+    const grade = L(chaosGradeLabel[l.grade]);
+    const label = withName ? `${L(l.name)} (${grade})` : grade;
+    return parseText(`{L/${label}|/equipment/${l.slug}}`, ctx);
+  };
+  const prismContentLabel: Record<string, LocalizedText> = {
+    singularity: LABELS.chaos_prismSingularity,
+    chaosRift: LABELS.chaos_prismChaosRift,
+  };
+  const chaosPanel = (
+    <div className="space-y-4 text-sm">
+      <Card>
+        <Prose>{P(LABELS.chaos_intro)}</Prose>
+        <Callout accent="amber" label={L(LABELS.note)}>
+          {L(LABELS.chaos_arena)}
+        </Callout>
+      </Card>
+
+      <Card>
+        <Heading n={1}>{L(LABELS.chaos_reactorTitle)}</Heading>
+        <Prose>{L(LABELS.chaos_reactorText)}</Prose>
+        <DotList accent="amber" items={reactorLinks().map((l) => chaosLink(l))} />
+        <Prose>{L(LABELS.chaos_reactorChange)}</Prose>
+      </Card>
+
+      <Card>
+        <Heading n={2}>{L(LABELS.chaos_moduleTitle)}</Heading>
+        <Prose>{L(LABELS.chaos_moduleText)}</Prose>
+        <DotList
+          accent="sky"
+          items={moduleLinksByClass().map((m) => (
+            <span key={m.klass}>
+              <strong className="text-content-strong">
+                {t(`sys.class.${m.klass}` as TranslationKey)}
+              </strong>{' '}
+              —{' '}
+              {m.links.map((l, i) => (
+                <span key={l.slug}>
+                  {i > 0 ? ' · ' : null}
+                  {chaosLink(l, false)}
+                </span>
+              ))}
+            </span>
+          ))}
+        />
+        <Prose>{L(LABELS.chaos_moduleChange)}</Prose>
+      </Card>
+
+      <Card>
+        <Heading n={3}>{L(LABELS.chaos_prismTitle)}</Heading>
+        <Prose>{L(LABELS.chaos_prismText)}</Prose>
+        <DotList
+          accent="violet"
+          items={prismFamilies(lang).map((f) => (
+            <span key={f.content}>
+              <strong className="text-content-strong">{f.names.join(', ')}</strong> —{' '}
+              {L(prismContentLabel[f.content] ?? { en: f.content })}
+            </span>
+          ))}
+        />
+        <Prose>{P(LABELS.chaos_prismLink)}</Prose>
+        <MiniPanel accent="violet" title={L(LABELS.chaos_chainTitle)}>
+          {L(LABELS.chaos_chainText)}
+        </MiniPanel>
+        <Callout accent="amber" label={L(LABELS.chaos_durabilityTitle)}>
+          {L(LABELS.chaos_durabilityText)}
+        </Callout>
+        <DotList
+          accent="violet"
+          items={[
+            L(LABELS.chaos_prismFuse),
+            L(LABELS.chaos_prismReroll),
+            L(LABELS.chaos_prismSell),
+          ]}
+        />
+      </Card>
+
+      <Card>
+        <Heading n={4}>{L(LABELS.chaos_obtainTitle)}</Heading>
+        <DotList
+          accent="emerald"
+          items={[
+            L(LABELS.chaos_obtainRift),
+            L(LABELS.chaos_obtainDepths),
+            L(LABELS.chaos_obtainOrigin),
+          ]}
+        />
+      </Card>
+    </div>
+  );
+
   // ═══════════════════════════════ Onglet : FAQ ═══════════════════════════════
   const faqPanel = (
     <div className="space-y-5 text-sm">
@@ -843,6 +944,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
     { key: 'ascension', label: t('equip.detail.ascension'), content: ascensionPanel },
     { key: 'obtaining', label: L(LABELS.tab_obtaining), content: obtainingPanel },
     { key: 'presets', label: L(LABELS.tab_presets), content: presetsPanel },
+    { key: 'chaos', label: L(LABELS.tab_chaos), content: chaosPanel },
     { key: 'faq', label: L(LABELS.tab_faq), content: faqPanel },
   ];
 
