@@ -199,7 +199,8 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
     .sort((a, b) => a.charName.localeCompare(b.charName));
 
   // Équipement Chaos (patch 1.4.23) : Reactors, Modules ; gemmes et Astral Prisms.
-  const chaos = getChaosTabView(lang);
+  const lv = t('page.character.skill.level');
+  const chaos = getChaosTabView(lang, { random: t('equip.chaos.random'), lv });
   const gems = getGemsTabView(lang, (content) =>
     t(`equip.chaos.content.${content}` as TranslationKey),
   );
@@ -223,12 +224,7 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
       chaos: t('equip.tab.chaos'),
       gems: t('equip.tab.gems'),
     },
-    chaos: {
-      reactor: t('page.equipment.kind.reactor'),
-      module: t('page.equipment.kind.module'),
-      random: t('equip.chaos.random'),
-      lv: t('page.character.skill.level'),
-    },
+    lv,
     gems: {
       gems: t('equip.tab.gems'),
       prisms: t('equip.chaos.prisms'),
@@ -258,9 +254,8 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
       ),
       class: optionMap(
         [
-          ...[...weapons, ...amulets, ...talismans].flatMap((r) => r.classLimits),
+          ...[...weapons, ...amulets, ...talismans, ...chaos].flatMap((r) => r.classLimits),
           ...ee.map((r) => r.classType),
-          ...chaos.modules.map((m) => m.classType),
         ],
         'sys.class',
       ),
@@ -271,7 +266,7 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
     name: t('page.equipments.title'),
     url: buildUrl(lang, '/equipment'),
     itemListOrder: 'Unordered',
-    items: [...weapons, ...amulets, ...talismans, ...sets, ...chaos.reactors, ...chaos.modules]
+    items: [...weapons, ...amulets, ...talismans, ...sets, ...chaos]
       .sort((a, b) => a.name.localeCompare(b.name))
       .map((r) => ({ name: r.name, url: buildUrl(lang, `/equipment/${r.slug}`) })),
   });

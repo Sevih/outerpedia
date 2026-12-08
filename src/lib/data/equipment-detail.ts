@@ -59,15 +59,10 @@ import {
   type ChaosReactorView,
 } from '@/lib/data/equipment-chaos';
 import type { MonsterThumb } from '@/components/ui/Thumbnail';
-import type {
-  ChaosModuleRow,
-  ChaosReactorRow,
-  GemTableView,
-  PrismTableView,
-} from '@/components/equipment/cards';
+import type { GearRow, GemTableView, PrismTableView } from '@/components/equipment/cards';
 import { getCatalogEntry } from '@/lib/data/items';
 import { getGems } from '@/lib/data/gems';
-import { ELEMENT_ORDER } from '@/lib/images';
+import { CLASS_ORDER, ELEMENT_ORDER, img } from '@/lib/images';
 import { loadCuratedCharacters } from '@/lib/data/curated';
 import { loadShortNames } from '@/lib/data/short-names';
 import { effectForTooltip, getMergedEffect, mergeStatusEffects } from '@/lib/data/effects';
@@ -970,48 +965,58 @@ function moduleModel(item: ChaosModuleView, lang: Lang): DetailModel {
   };
 }
 
-/** Données pré-localisées de l'onglet Chaos de `/equipment`. */
-export interface ChaosTabView {
-  reactors: ChaosReactorRow[];
-  modules: ChaosModuleRow[];
-  /** Titre officiel des effets de Module. */
-  effectTitle: string;
-}
-
-/** Onglet Chaos : cartes Reactor / Module. */
-export function getChaosTabView(lang: Lang): ChaosTabView {
-  const reactors: ChaosReactorRow[] = getChaosReactors().map((r) => ({
-    id: r.id,
-    slug: r.slug,
-    name: lRec(r.name, lang) || r.name.en,
-    icon: r.icon,
-    grade: r.grade,
-    gradeLabel: gradeLabel(r.grade, lang),
-    lines: reactorLineBlocks(r, lang).map((b) => ({
-      count: b.lines.length,
-      fixed: b.fixed,
-      keys: [...new Set(b.rows.map((row) => row.key))],
-      elements: [...new Set(b.rows.flatMap((row) => row.elements))],
-      ...(b.fixed ? { value: b.rows[0]?.high } : {}),
-    })),
-  }));
-  const modules: ChaosModuleRow[] = getChaosModules().map((m) => ({
-    id: m.id,
-    slug: m.slug,
-    name: lRec(m.name, lang) || m.name.en,
-    icon: m.icon,
-    grade: m.grade,
-    gradeLabel: gradeLabel(m.grade, lang),
-    classType: m.class,
-    effects: moduleEffectViews(m, lang).map((e) => ({
-      icon: e.icon,
-      level: e.levels[0]?.level ?? 1,
-      desc: e.desc,
-    })),
-  }));
-
-  const effectTitle = getChaosModuleFile().effectTitle;
-  return { reactors, modules, effectTitle: lRec(effectTitle, lang) || effectTitle.en };
+/**
+ * Onglet Chaos de `/equipment` : Reactors puis Modules (par classe, ordre du
+ * jeu) en `GearRow`, rendus par la `GearCard` des autres onglets — tuile sous
+ * `images/items/`, stats possibles en ligne de stats, lignes et effets en
+ * lignes d'effet. `labels` : « Random », préfixe « Lv. », titre des effets.
+ */
+export function getChaosTabView(lang: Lang, labels: { random: string; lv: string }): GearRow[] {
+  const reactors: GearRow[] = getChaosReactors().map((r) => {
+    const blocks = reactorLineBlocks(r, lang);
+    return {
+      id: r.id,
+      slug: r.slug,
+      name: lRec(r.name, lang) || r.name.en,
+      icon: r.icon,
+      iconSrc: img.item(r.icon),
+      grade: r.grade,
+      stars: [],
+      classLimits: [],
+      mainStats: [...new Set(blocks.flatMap((b) => b.rows.map((row) => row.key)))],
+      effects: blocks.map((b) =>
+        b.fixed
+          ? { texts: [`${b.rows[0]?.key} ${b.rows[0]?.high}`] }
+          : { label: `${labels.random} ×${b.lines.length}`, texts: [] },
+      ),
+    };
+  });
+  const title = getChaosModuleFile().effectTitle;
+  const modules: GearRow[] = [...getChaosModules()]
+    .sort(
+      (a, b) =>
+        CLASS_ORDER.indexOf(a.class as (typeof CLASS_ORDER)[number]) -
+        CLASS_ORDER.indexOf(b.class as (typeof CLASS_ORDER)[number]),
+    )
+    .map((m) => ({
+      id: m.id,
+      slug: m.slug,
+      name: lRec(m.name, lang) || m.name.en,
+      icon: m.icon,
+      iconSrc: img.item(m.icon),
+      grade: m.grade,
+      stars: [],
+      classLimits: [m.class],
+      mainStats: [],
+      // Pastille sans icône : le titre officiel des effets (l'icône posée sur la
+      // tuile serait celle d'UN effet parmi quatre).
+      passive: { name: lRec(title, lang) || title.en, icon: '' },
+      effects: moduleEffectViews(m, lang).map((e) => ({
+        label: `${labels.lv}${e.levels[0]?.level ?? 1}`,
+        texts: [e.desc],
+      })),
+    }));
+  return [...reactors, ...modules];
 }
 
 /** Données pré-localisées de l'onglet gemmes de `/equipment`. */

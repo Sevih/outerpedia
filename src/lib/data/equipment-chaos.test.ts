@@ -140,10 +140,17 @@ describe('Chaos — fiche Module', () => {
 });
 
 describe('onglets Chaos et gemmes de /equipment', () => {
-  it('Chaos : tous les Reactors, tous les Modules', () => {
-    const view = getChaosTabView('en');
-    expect(view.reactors).toHaveLength(getChaosReactorFile().items.length);
-    expect(view.modules).toHaveLength(getChaosModuleFile().items.length);
+  it('Chaos : tous les Reactors puis tous les Modules, en lignes de carte', () => {
+    const rows = getChaosTabView('en', { random: 'Random', lv: 'Lv.' });
+    const nR = getChaosReactorFile().items.length;
+    expect(rows).toHaveLength(nR + getChaosModuleFile().items.length);
+    expect(rows.slice(0, nR).every((r) => r.classLimits.length === 0)).toBe(true);
+    expect(rows.slice(nR).every((r) => r.classLimits.length === 1)).toBe(true);
+    // Reactor à pool tiré : « Random ×3 » ; à lignes fixes : stat + valeur.
+    const legendary = rows.find((r) => r.slug === 'chaos-reactor-legendary')!;
+    expect(legendary.effects).toEqual([{ label: 'Random ×3', texts: [] }]);
+    const starter = rows.find((r) => r.slug === 'starter-reactor-ver-1-0')!;
+    expect(starter.effects.every((e) => !e.label && e.texts.length === 1)).toBe(true);
   });
 
   it('gemmes : une cellule par gemme (type × rang), nom et icône du catalogue', () => {

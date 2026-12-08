@@ -6,7 +6,7 @@
  */
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { ChaosTab, GemsTab, type BrowserLabels } from './EquipmentBrowser';
+import { GearTab, GemsTab, type BrowserLabels } from './EquipmentBrowser';
 import { ChaosDetail, type ChaosDetailLabels } from './ChaosDetail';
 import { getChaosTabView, getEquipmentDetail, getGemsTabView } from '@/lib/data/equipment-detail';
 import { getGems } from '@/lib/data/gems';
@@ -14,13 +14,13 @@ import { getAstralPrisms, getChaosModules, getChaosReactors } from '@/lib/data/e
 
 const LABELS = {
   class: 'Class',
+  level: 'Level',
+  type: 'Type',
+  all: 'All',
+  search: 'Search',
+  clear: 'Clear',
   options: { element: {}, class: {} },
-  chaos: {
-    reactor: 'Chaos Reactor',
-    module: 'Chaos Module',
-    random: 'Random',
-    lv: 'Lv.',
-  },
+  lv: 'Lv.',
   gems: { gems: 'Gems', prisms: 'Astral Prisms', stage: 'Stage {n}' },
 } as unknown as BrowserLabels;
 
@@ -38,7 +38,9 @@ const DETAIL_LABELS: ChaosDetailLabels = {
 const count = (html: string, needle: string) => html.split(needle).length - 1;
 
 describe('onglet Chaos', () => {
-  const html = renderToStaticMarkup(<ChaosTab data={getChaosTabView('en')} labels={LABELS} />);
+  const html = renderToStaticMarkup(
+    <GearTab rows={getChaosTabView('en', { random: 'Random', lv: 'Lv.' })} labels={LABELS} />,
+  );
 
   it('rend une carte par Reactor et par Module, aucun prisme', () => {
     for (const x of [...getChaosReactors(), ...getChaosModules()])
@@ -48,6 +50,13 @@ describe('onglet Chaos', () => {
 
   it('les tuiles pointent vers images/items (icônes du jeu)', () => {
     expect(html).toContain('/images/items/TI_Reactor_Attack.webp');
+  });
+
+  it('bandeau des autres onglets : recherche, classe, compteur ; pas de groupe Level vide', () => {
+    expect(html).toContain('placeholder="Search"');
+    expect(html).toContain('>Class<');
+    expect(html).not.toContain('>Level<');
+    expect(html).toContain(`>${getChaosReactors().length + getChaosModules().length}<`);
   });
 });
 
@@ -62,6 +71,12 @@ describe('onglet gemmes', () => {
     expect(html.indexOf('data-gem=')).toBeLessThan(html.indexOf('data-prism='));
     expect(html).toContain('/images/items/TI_GEM_ATK_1.webp');
     expect(html).toContain('Stage 6');
+  });
+
+  it('bandeau : recherche, type de stat, compteur des gemmes et prismes affichés', () => {
+    expect(html).toContain('placeholder="Search"');
+    expect(html).toContain('>Type<');
+    expect(html).toContain(`>${Object.keys(getGems()).length + getAstralPrisms().prisms.length}<`);
   });
 });
 

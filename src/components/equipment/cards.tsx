@@ -53,6 +53,9 @@ export interface GearRow {
   slug: string;
   name: string;
   icon: string;
+  /** URL complète de la tuile quand l'icône n'est pas sous `images/equipment/`
+   * (équipement Chaos : `images/items/`). */
+  iconSrc?: string;
   grade: string;
   stars: number[];
   classLimits: string[];
@@ -211,6 +214,7 @@ export function GearCard({ row, sourceTitle }: { row: GearRow; sourceTitle: stri
       <div className="flex items-start gap-3">
         <EquipmentIcon
           icon={row.icon}
+          src={row.iconSrc}
           grade={row.grade}
           alt={row.name}
           stars={row.stars.at(-1)}
@@ -384,43 +388,7 @@ export function EECard({
   );
 }
 
-// --- équipement Chaos (patch 1.4.23) ------------------------------------------------
-
-/** Une ligne (ou un groupe de lignes au même pool) d'un Reactor, pour la carte. */
-export interface ChaosReactorLine {
-  /** Nombre de lignes de l'objet qui tirent dans ce pool. */
-  count: number;
-  /** Une seule option possible. */
-  fixed: boolean;
-  /** Abréviations des stats possibles (ordre du jeu, sans doublon). */
-  keys: string[];
-  /** Éléments des options élémentaires du pool. */
-  elements: string[];
-  /** Ligne fixe : sa valeur (« 10% »). */
-  value?: string;
-}
-
-export interface ChaosReactorRow {
-  id: string;
-  slug: string;
-  name: string;
-  icon: string;
-  grade: string;
-  gradeLabel: string;
-  lines: ChaosReactorLine[];
-}
-
-export interface ChaosModuleRow {
-  id: string;
-  slug: string;
-  name: string;
-  icon: string;
-  grade: string;
-  gradeLabel: string;
-  classType: string;
-  /** Effets possibles, chacun à son niveau le plus fort. */
-  effects: { icon: string; level: number; desc: string }[];
-}
+// --- équipement Chaos et gemmes (patch 1.4.23) ---------------------------------------
 
 /** Tableau des Astral Prisms d'un contenu : élément × stat. */
 export interface PrismTableView {
@@ -451,100 +419,84 @@ export interface GemTableView {
   }[];
 }
 
-/** Tableau des gemmes, dans le style du tableau des prismes. */
-export function GemTable({ table, stageLabel }: { table: GemTableView; stageLabel: string }) {
+/** En-tête de ligne d'un tableau : icône de stat + nom. */
+function StatRowHead({ statKey, label }: { statKey: string; label: string }) {
   return (
-    <div className="card overflow-x-auto rounded-xl p-4">
-      <table className="w-full min-w-2xl border-collapse text-xs">
-        <thead>
-          <tr className="border-line-subtle border-b">
-            <th />
-            {table.stages.map((st) => (
-              <th key={st} className="px-2 py-1.5 text-left font-semibold whitespace-nowrap">
-                {stageLabel.replace('{n}', String(st))}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {table.rows.map((r) => (
-            <tr key={r.type} className="border-line-subtle border-b last:border-b-0">
-              <th className="py-1.5 pr-2 text-left font-semibold whitespace-nowrap">
-                <span className="inline-flex items-center gap-1">
-                  {STAT_ICON[r.key] && (
-                    <img
-                      src={img.statIcon(STAT_ICON[r.key])}
-                      alt=""
-                      aria-hidden
-                      className="h-3.5 w-3.5"
-                      width={14}
-                      height={14}
-                    />
-                  )}
-                  {r.label}
-                </span>
-              </th>
-              {r.cells.map((c, i) => (
-                <td key={c?.id ?? i} className="px-2 py-1.5" data-gem={c ? c.id : undefined}>
-                  {c ? (
-                    <span className="inline-flex items-center gap-1.5" title={c.name}>
-                      <EquipmentIcon
-                        src={img.item(c.icon)}
-                        grade={c.grade}
-                        alt={c.name}
-                        size={32}
-                      />
-                      <span className="text-content-strong font-mono font-semibold">{c.value}</span>
-                    </span>
-                  ) : (
-                    '—'
-                  )}
-                </td>
+    <th className="text-content-strong py-1.5 pr-2 text-left font-semibold whitespace-nowrap">
+      <span className="inline-flex items-center gap-1">
+        {STAT_ICON[statKey] && (
+          <img
+            src={img.statIcon(STAT_ICON[statKey])}
+            alt=""
+            aria-hidden
+            className="h-3.5 w-3.5"
+            width={14}
+            height={14}
+          />
+        )}
+        {label}
+      </span>
+    </th>
+  );
+}
+
+/** Titre d'un tableau, dans la couleur des noms de carte. */
+function TableTitle({ children }: { children: React.ReactNode }) {
+  return <div className="text-content-strong font-bold">{children}</div>;
+}
+
+const TH = 'text-content-subtle px-2 py-1.5 font-semibold whitespace-nowrap uppercase';
+
+/** Tableau des gemmes (lignes = type, colonnes = rang), en carte. */
+export function GemTable({
+  title,
+  table,
+  stageLabel,
+}: {
+  title: string;
+  table: GemTableView;
+  stageLabel: string;
+}) {
+  return (
+    <div className="card space-y-2 rounded-xl p-4">
+      <TableTitle>{title}</TableTitle>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-2xl border-collapse text-xs">
+          <thead>
+            <tr className="border-line-subtle border-b">
+              <th />
+              {table.stages.map((st) => (
+                <th key={st} className={`${TH} text-left`}>
+                  {stageLabel.replace('{n}', String(st))}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-/** Tuile d'un objet Chaos : les icônes vivent sous `images/items/`. */
-function ChaosTile({
-  row,
-  classType,
-}: {
-  row: { icon: string; grade: string; name: string };
-  classType?: string;
-}) {
-  return (
-    <EquipmentIcon
-      src={img.item(row.icon)}
-      grade={row.grade}
-      alt={row.name}
-      classType={classType}
-    />
-  );
-}
-
-function ChaosHead({
-  row,
-  classType,
-}: {
-  row: { slug: string; icon: string; grade: string; name: string; gradeLabel: string };
-  classType?: string;
-}) {
-  return (
-    <div className="flex items-start gap-3">
-      <ChaosTile row={row} classType={classType} />
-      <div className="min-w-0 flex-1 space-y-1">
-        <Link
-          href={`/equipment/${row.slug}` as Route}
-          className={`block font-bold hover:underline ${GRADE_TEXT[row.grade] ?? 'text-content-strong'}`}
-        >
-          {row.name}
-        </Link>
-        <span className="text-content-subtle text-xs">{row.gradeLabel}</span>
+          </thead>
+          <tbody>
+            {table.rows.map((r) => (
+              <tr key={r.type} className="border-line-subtle border-b last:border-b-0">
+                <StatRowHead statKey={r.key} label={r.label} />
+                {r.cells.map((c, i) => (
+                  <td key={c?.id ?? i} className="px-2 py-1.5" data-gem={c ? c.id : undefined}>
+                    {c ? (
+                      <span className="inline-flex items-center gap-1.5" title={c.name}>
+                        <EquipmentIcon
+                          src={img.item(c.icon)}
+                          grade={c.grade}
+                          alt={c.name}
+                          size={32}
+                        />
+                        <span className="text-content-strong font-semibold">{c.value}</span>
+                      </span>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );
@@ -570,160 +522,97 @@ export function ElementIcons({ elements }: { elements: string[] }) {
   );
 }
 
-/** Carte Chaos Reactor : lignes fixes (stat + valeur) ou tirées (stats possibles). */
-export function ChaosReactorCard({
-  row,
-  randomLabel,
-}: {
-  row: ChaosReactorRow;
-  randomLabel: string;
-}) {
-  return (
-    <div className="card flex flex-col gap-2 rounded-xl p-4">
-      <ChaosHead row={row} />
-      <div className="space-y-1.5">
-        {row.lines.map((l, i) =>
-          l.fixed ? (
-            <div key={i} className="flex flex-wrap items-center gap-2 text-xs">
-              <MainStatChips stats={l.keys} />
-              <span className="text-content-strong font-semibold">{l.value}</span>
-              {l.count > 1 && <span className="text-content-subtle">×{l.count}</span>}
-            </div>
-          ) : (
-            <div key={i} className="space-y-1">
-              <span className="text-content-strong text-xs font-semibold">
-                {randomLabel} ×{l.count}
-              </span>
-              <MainStatChips stats={l.keys} />
-              <ElementIcons elements={l.elements} />
-            </div>
-          ),
-        )}
-      </div>
-    </div>
-  );
-}
-
-/** Carte Chaos Module : effets possibles, chacun à son niveau le plus fort. */
-export function ChaosModuleCard({ row, lvLabel }: { row: ChaosModuleRow; lvLabel: string }) {
-  return (
-    <div className="card flex flex-col gap-2 rounded-xl p-4">
-      <ChaosHead row={row} classType={row.classType} />
-      <div className="space-y-1">
-        {row.effects.map((e, i) => (
-          <div key={i} className="flex gap-1.5 text-xs">
-            {e.icon && (
-              <img
-                src={img.equipment(e.icon)}
-                alt=""
-                aria-hidden
-                className="h-4 w-4 shrink-0"
-                width={16}
-                height={16}
-              />
-            )}
-            <span className="text-content-subtle shrink-0 font-semibold">
-              {lvLabel}
-              {e.level}
-            </span>
-            <SkillDescription desc={e.desc} className="text-content-muted min-w-0 text-xs" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Tableau des Astral Prisms d'un contenu (lignes = stats, colonnes = éléments). */
-export function PrismTable({
-  table,
+/**
+ * Carte des Astral Prisms : le texte commun du jeu, puis un tableau par contenu
+ * (lignes = stats, colonnes = éléments, valeur aux niveaux 1 à 3).
+ */
+export function PrismTables({
+  title,
+  desc,
+  tables,
   elementLabels,
   lvLabel,
 }: {
-  table: PrismTableView;
+  title: string;
+  desc: string;
+  tables: PrismTableView[];
   elementLabels: Record<string, string>;
   lvLabel: string;
 }) {
-  const levels = table.rows[0]?.levels.map((l) => l.level) ?? [];
   return (
-    <div className="card space-y-2 rounded-xl p-4">
-      <h4 className="text-content-strong text-sm font-bold">{table.title}</h4>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-3xl border-collapse text-xs">
-          <thead>
-            <tr className="border-line-subtle border-b">
-              <th />
-              {table.elements.map((e) => (
-                <th key={e.element} className="px-2 py-1.5 text-left font-semibold">
-                  <span className="inline-flex items-center gap-1.5">
-                    <img
-                      src={img.item(e.icon)}
-                      alt=""
-                      aria-hidden
-                      className="h-6 w-6"
-                      width={24}
-                      height={24}
-                    />
-                    <img
-                      src={img.element(e.element)}
-                      alt=""
-                      aria-hidden
-                      className="h-4 w-4"
-                      width={16}
-                      height={16}
-                    />
-                    {elementLabels[e.element] ?? e.element}
-                  </span>
-                </th>
-              ))}
-              {levels.map((lv) => (
-                <th key={lv} className="px-2 py-1.5 text-right font-semibold whitespace-nowrap">
-                  {lvLabel}
-                  {lv}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((r) => (
-              <tr key={r.stat} className="border-line-subtle border-b last:border-b-0">
-                <th className="py-1.5 pr-2 text-left font-semibold whitespace-nowrap">
-                  <span className="inline-flex items-center gap-1">
-                    {STAT_ICON[r.key] && (
-                      <img
-                        src={img.statIcon(STAT_ICON[r.key])}
-                        alt=""
-                        aria-hidden
-                        className="h-3.5 w-3.5"
-                        width={14}
-                        height={14}
-                      />
-                    )}
-                    {r.label}
-                  </span>
-                </th>
-                {r.cells.map((c, i) => (
-                  <td
-                    key={c?.id ?? i}
-                    className="text-content-muted px-2 py-1.5"
-                    data-prism={c ? c.id : undefined}
-                  >
-                    {c?.name ?? '—'}
-                  </td>
-                ))}
-                {r.levels.map((l) => (
-                  <td
-                    key={l.level}
-                    className="text-content-strong px-2 py-1.5 text-right font-mono font-semibold"
-                  >
-                    {l.value}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+    <div className="card space-y-3 rounded-xl p-4">
+      <TableTitle>{title}</TableTitle>
+      <SkillDescription desc={desc} className="text-content-muted text-xs whitespace-pre-line" />
+      {tables.map((table) => {
+        const levels = table.rows[0]?.levels.map((l) => l.level) ?? [];
+        return (
+          <div key={table.content} className="border-line-subtle space-y-1 border-t pt-2">
+            <span className="text-content-subtle text-xs uppercase">{table.title}</span>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-3xl border-collapse text-xs">
+                <thead>
+                  <tr className="border-line-subtle border-b">
+                    <th />
+                    {table.elements.map((e) => (
+                      <th key={e.element} className={`${TH} text-left`}>
+                        <span className="inline-flex items-center gap-1.5">
+                          <img
+                            src={img.item(e.icon)}
+                            alt=""
+                            aria-hidden
+                            className="h-6 w-6"
+                            width={24}
+                            height={24}
+                          />
+                          <img
+                            src={img.element(e.element)}
+                            alt=""
+                            aria-hidden
+                            className="h-4 w-4"
+                            width={16}
+                            height={16}
+                          />
+                          {elementLabels[e.element] ?? e.element}
+                        </span>
+                      </th>
+                    ))}
+                    {levels.map((lv) => (
+                      <th key={lv} className={`${TH} text-right`}>
+                        {lvLabel}
+                        {lv}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {table.rows.map((r) => (
+                    <tr key={r.stat} className="border-line-subtle border-b last:border-b-0">
+                      <StatRowHead statKey={r.key} label={r.label} />
+                      {r.cells.map((c, i) => (
+                        <td
+                          key={c?.id ?? i}
+                          className="text-content-muted px-2 py-1.5"
+                          data-prism={c ? c.id : undefined}
+                        >
+                          {c?.name ?? '—'}
+                        </td>
+                      ))}
+                      {r.levels.map((l) => (
+                        <td
+                          key={l.level}
+                          className="text-content-strong px-2 py-1.5 text-right font-semibold"
+                        >
+                          {l.value}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

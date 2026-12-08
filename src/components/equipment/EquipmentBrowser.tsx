@@ -17,15 +17,12 @@ import {
 } from '@/components/character/filters/FilterAtoms';
 import { FilterPill } from '@/components/character/filters/FilterPill';
 import { img, CLASS_ORDER, ELEMENT_ORDER, inOrder } from '@/lib/images';
-import { SkillDescription } from '@/components/character/SkillDescription';
-import type { ChaosTabView, GemsTabView } from '@/lib/data/equipment-detail';
+import type { GemsTabView } from '@/lib/data/equipment-detail';
 import {
-  ChaosModuleCard,
-  ChaosReactorCard,
   EECard,
   GearCard,
   GemTable,
-  PrismTable,
+  PrismTables,
   SetCard,
   TalismanCard,
   shopIconSrc,
@@ -43,9 +40,9 @@ export interface BrowserLabels {
     chaos: string;
     gems: string;
   };
-  /** Onglet Chaos : titres officiels des parties, « Random », préfixe « Lv. ». */
-  chaos: { reactor: string; module: string; random: string; lv: string };
-  /** Onglet gemmes : titres des parties, gabarit de rang « Stage {n} ». */
+  /** Préfixe de niveau (« Lv. ») des tableaux de prismes. */
+  lv: string;
+  /** Onglet gemmes : titres des tableaux, gabarit de rang « Stage {n} ». */
   gems: { gems: string; prisms: string; stage: string };
   search: string;
   /** Libellé accessible de la croix d'effacement de la recherche. */
@@ -230,7 +227,7 @@ function SelectGroup({
 }
 
 /** Onglet armes / amulettes (filtres classe / étoiles / source / main stat). */
-function GearTab({
+export function GearTab({
   rows,
   labels,
   withMainStat,
@@ -294,18 +291,22 @@ function GearTab({
             />
           ))}
         </BarGroup>
-        <ToolbarDivider />
-        <BarGroup label={labels.level}>
-          {starOptions.map((s) => (
-            <StarPill
-              key={s}
-              stars={s}
-              active={stars.includes(s)}
-              onClick={() => setStars(toggle(stars, s))}
-              ariaLabel={labels.starAria.replace('{rarity}', String(s))}
-            />
-          ))}
-        </BarGroup>
+        {starOptions.length > 0 && (
+          <>
+            <ToolbarDivider />
+            <BarGroup label={labels.level}>
+              {starOptions.map((s) => (
+                <StarPill
+                  key={s}
+                  stars={s}
+                  active={stars.includes(s)}
+                  onClick={() => setStars(toggle(stars, s))}
+                  ariaLabel={labels.starAria.replace('{rarity}', String(s))}
+                />
+              ))}
+            </BarGroup>
+          </>
+        )}
         {sources.length > 0 && (
           <>
             <ToolbarDivider />
@@ -502,103 +503,74 @@ function EETab({ rows, labels }: { rows: EERow[]; labels: BrowserLabels }) {
   );
 }
 
-/** Titre d'une partie de l'onglet Chaos. */
-function PartTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-content-strong text-lg font-bold">{children}</h2>;
-}
-
 /**
- * Onglet Chaos (patch 1.4.23) : Reactors, puis Modules par classe (filtre de
- * classe comme les autres onglets).
+ * Onglet gemmes : même bandeau que les autres onglets (recherche, type de stat,
+ * compteur), puis le tableau des gemmes (type × rang) et celui des Astral Prisms
+ * par contenu. La recherche et le type filtrent les LIGNES ; le compteur compte
+ * les gemmes et prismes affichés.
  */
-export function ChaosTab({ data, labels }: { data: ChaosTabView; labels: BrowserLabels }) {
-  const [klass, setKlass] = useState<string[]>([]);
-  const classes = useMemo(
-    () =>
-      inOrder(
-        data.modules.map((m) => m.classType),
-        CLASS_ORDER,
-      ),
-    [data.modules],
-  );
-  const modules = data.modules.filter((m) => !klass.length || klass.includes(m.classType));
-  return (
-    <div className="space-y-8">
-      <section className="space-y-4">
-        <PartTitle>{labels.chaos.reactor}</PartTitle>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {data.reactors.map((r) => (
-            <ChaosReactorCard key={r.id} row={r} randomLabel={labels.chaos.random} />
-          ))}
-        </div>
-      </section>
-      <section className="space-y-4">
-        <PartTitle>{labels.chaos.module}</PartTitle>
-        <Toolbar count={modules.length}>
-          <BarGroup label={labels.class}>
-            {classes.map((c) => (
-              <ClassIconPill
-                key={c}
-                classType={c}
-                active={klass.includes(c)}
-                onClick={() => setKlass(toggle(klass, c))}
-                title={labels.options.class[c] ?? c}
-              />
-            ))}
-          </BarGroup>
-        </Toolbar>
-        {classes
-          .filter((c) => modules.some((m) => m.classType === c))
-          .map((c) => (
-            <div key={c} className="space-y-2">
-              <h3 className="text-content-strong flex items-center gap-2 text-sm font-bold">
-                <img
-                  src={img.klass(c)}
-                  alt=""
-                  aria-hidden
-                  className="h-5 w-5"
-                  width={20}
-                  height={20}
-                />
-                {labels.options.class[c] ?? c}
-              </h3>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {modules
-                  .filter((m) => m.classType === c)
-                  .map((m) => (
-                    <ChaosModuleCard key={m.id} row={m} lvLabel={labels.chaos.lv} />
-                  ))}
-              </div>
-            </div>
-          ))}
-      </section>
-    </div>
-  );
-}
-
-/** Onglet gemmes : toutes les gemmes (type × rang), puis les Astral Prisms par contenu. */
 export function GemsTab({ data, labels }: { data: GemsTabView; labels: BrowserLabels }) {
+  const [q, setQ] = useState('');
+  const [stat, setStat] = useState('');
+  const statOptions = useMemo(() => {
+    const out = new Map<string, string>();
+    for (const r of [...data.gems.rows, ...data.prisms.flatMap((t) => t.rows)])
+      if (!out.has(r.key)) out.set(r.key, r.label);
+    return [...out].map(([value, label]) => ({ value, label }));
+  }, [data]);
+  const keep = <R extends { key: string; label: string; cells: ({ name: string } | null)[] }>(
+    r: R,
+  ) => {
+    const needle = q.trim().toLowerCase();
+    return (
+      (!stat || r.key === stat) &&
+      (!needle ||
+        r.label.toLowerCase().includes(needle) ||
+        r.cells.some((c) => c?.name.toLowerCase().includes(needle)))
+    );
+  };
+  const gemRows = data.gems.rows.filter(keep);
+  const prisms = data.prisms.map((t) => ({ ...t, rows: t.rows.filter(keep) }));
+  const count = [...gemRows, ...prisms.flatMap((t) => t.rows)].reduce(
+    (n, r) => n + r.cells.filter(Boolean).length,
+    0,
+  );
   return (
-    <div className="space-y-8">
-      <section className="space-y-4">
-        <PartTitle>{labels.gems.gems}</PartTitle>
-        <GemTable table={data.gems} stageLabel={labels.gems.stage} />
-      </section>
-      <section className="space-y-4">
-        <PartTitle>{labels.gems.prisms}</PartTitle>
-        <SkillDescription
-          desc={data.prismDesc}
-          className="text-content-muted text-sm whitespace-pre-line"
-        />
-        {data.prisms.map((t) => (
-          <PrismTable
-            key={t.content}
-            table={t}
-            elementLabels={labels.options.element}
-            lvLabel={labels.chaos.lv}
+    <div className="space-y-4">
+      <Toolbar count={count}>
+        <div className="w-64 max-w-full">
+          <SearchField
+            value={q}
+            onChange={setQ}
+            placeholder={labels.search}
+            clearLabel={labels.clear}
           />
-        ))}
-      </section>
+        </div>
+        <ToolbarDivider />
+        <SelectGroup
+          label={labels.type}
+          value={stat}
+          onChange={setStat}
+          allLabel={labels.all}
+          options={statOptions}
+        />
+      </Toolbar>
+      {gemRows.length > 0 && (
+        <GemTable
+          title={labels.gems.gems}
+          table={{ ...data.gems, rows: gemRows }}
+          stageLabel={labels.gems.stage}
+        />
+      )}
+      {prisms.some((t) => t.rows.length) && (
+        <PrismTables
+          title={labels.gems.prisms}
+          desc={data.prismDesc}
+          tables={prisms.filter((t) => t.rows.length)}
+          elementLabels={labels.options.element}
+          lvLabel={labels.lv}
+        />
+      )}
     </div>
   );
 }
@@ -618,7 +590,7 @@ export function EquipmentBrowser({
   sets: SetRow[];
   talismans: GearRow[];
   ee: EERow[];
-  chaos: ChaosTabView;
+  chaos: GearRow[];
   gems: GemsTabView;
   labels: BrowserLabels;
 }) {
@@ -647,7 +619,7 @@ export function EquipmentBrowser({
         {
           id: 'chaos',
           label: labels.tabs.chaos,
-          content: <ChaosTab data={chaos} labels={labels} />,
+          content: <GearTab rows={chaos} labels={labels} />,
         },
         { id: 'gems', label: labels.tabs.gems, content: <GemsTab data={gems} labels={labels} /> },
       ]}
