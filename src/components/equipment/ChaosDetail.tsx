@@ -11,7 +11,7 @@ import { ElementIcons } from './cards';
  * Fiche d'un Chaos Reactor ou d'un Chaos Module (patch 1.4.23). Composant pur :
  * rien ne s'améliore ici (le site ne modélise pas encore leur progression), la
  * fiche DÉCRIT — lignes et pools d'un Reactor, effets d'un Module, chacun avec
- * ses rangs de tirage du plus faible au plus fort (mêmes chips des deux côtés).
+ * ses rangs de tirage en tableau à double entrée (même composant des deux côtés).
  */
 export interface ChaosDetailLabels {
   /** Type localisé (« Chaos Reactor »). */
@@ -54,25 +54,87 @@ function StatLabel({ statKey, label }: { statKey: string; label: string }) {
   );
 }
 
+/** Une ligne d'un tableau de rangs : option de Reactor ou effet de Module. */
+interface RankRow {
+  id: string;
+  head: ReactNode;
+  ranks: OptionRank[];
+}
+
+const TH = 'text-content-subtle px-2 py-1.5 text-xs font-semibold whitespace-nowrap uppercase';
+
 /**
- * Rangs de tirage d'une option (Reactor) ou d'un effet (Module), du plus faible au
- * plus fort, avec la lettre du jeu : « E 2% » … « SSS 20% ». Pas de chances : le
- * tirage est fait par le serveur, le client ne dit pas comment les poids s'appliquent.
+ * Rangs de tirage en tableau à double entrée : lignes = options ou effets,
+ * colonnes = lettres du jeu présentes, du plus faible au plus fort (E … SSS),
+ * cellule = valeur (vide si la ligne n'a pas ce rang). Colonne de tête collante
+ * pour le défilement horizontal sur mobile (fond opaque sous md, inutile au-delà).
+ * Un seul rang en tout (ligne fixe, Starter) : pas de tableau, la lettre et la
+ * valeur à côté de la tête. Pas de chances : le tirage est fait par le serveur, le
+ * client ne dit pas comment les poids s'appliquent.
  */
-function RankChips({ ranks }: { ranks: OptionRank[] }) {
+function RankTable({ rows }: { rows: RankRow[] }) {
+  const cols = [
+    ...new Map(rows.flatMap((r) => r.ranks).map((x) => [x.rank, x.grade])).entries(),
+  ].sort((a, b) => b[0] - a[0]);
+  if (cols.length <= 1) {
+    return (
+      <div className="space-y-2">
+        {rows.map((r) => (
+          <div key={r.id} className="flex items-start gap-2 text-sm" data-rank-row={r.id}>
+            <div className="min-w-0 flex-1">{r.head}</div>
+            {r.ranks.map((x) => (
+              <span
+                key={x.rank}
+                className="inline-flex shrink-0 items-baseline gap-1.5"
+                data-rank={x.rank}
+              >
+                <span className="text-xs font-bold">{renderGameColors(x.grade)}</span>
+                <span className="text-content-strong font-mono font-semibold">{x.value}</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
-    <div className="flex flex-wrap gap-1.5">
-      {ranks.map((r) => (
-        <span
-          key={r.rank}
-          className="border-line-subtle bg-surface-base inline-flex items-baseline gap-1 rounded border px-1.5 py-0.5 text-xs"
-          data-rank={r.rank}
-        >
-          <span className="font-bold">{renderGameColors(r.grade)}</span>
-          <span className="text-content-strong font-mono font-semibold">{r.value}</span>
-        </span>
-      ))}
-    </div>
+    <table className="w-full border-collapse text-sm">
+      <thead>
+        <tr className="border-line-subtle border-b">
+          <th className="bg-surface-raised sticky left-0 z-10 md:static md:bg-transparent" />
+          {cols.map(([rank, grade]) => (
+            <th key={rank} className={`${TH} text-right`} data-rank-col={rank}>
+              {renderGameColors(grade)}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr
+            key={r.id}
+            className="border-line-subtle border-b last:border-b-0"
+            data-rank-row={r.id}
+          >
+            <th className="bg-surface-raised sticky left-0 z-10 py-1.5 pr-3 text-left font-normal md:static md:bg-transparent">
+              {r.head}
+            </th>
+            {cols.map(([rank]) => {
+              const cell = r.ranks.find((x) => x.rank === rank);
+              return (
+                <td
+                  key={rank}
+                  className="text-content-strong px-2 py-1.5 text-right font-mono font-semibold whitespace-nowrap"
+                  data-rank={cell ? rank : undefined}
+                >
+                  {cell?.value ?? ''}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
@@ -82,17 +144,19 @@ function ReactorBlock({ block, labels }: { block: ReactorLineBlock; labels: Chao
   }`;
   return (
     <Section title={title}>
-      <div className="space-y-3">
-        {block.rows.map((r, i) => (
-          <div key={i} className="space-y-1.5" data-reactor-option={r.key}>
-            <div className="flex items-center gap-2 text-sm">
+      <RankTable
+        rows={block.rows.map((r, i) => ({
+          id: `${r.key}-${i}`,
+          head: (
+            // `w-max` : les icônes (max-width: 100 %) comptent dans la largeur de colonne.
+            <span className="inline-flex w-max items-center gap-2 whitespace-nowrap">
               <StatLabel statKey={r.key} label={r.label} />
               <ElementIcons elements={r.elements} />
-            </div>
-            <RankChips ranks={r.ranks} />
-          </div>
-        ))}
-      </div>
+            </span>
+          ),
+          ranks: r.ranks,
+        }))}
+      />
     </Section>
   );
 }
@@ -126,7 +190,7 @@ export function ChaosDetail({ model, labels }: { model: DetailModel; labels: Cha
       {chaos.reactorLines && (
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
           {chaos.reactorLines.map((b) => (
-            // Bloc tiré : une option par ligne et jusqu'à dix rangs, pleine largeur.
+            // Bloc tiré : tableau jusqu'à dix colonnes de rang, pleine largeur.
             <div key={b.lines.join('-')} className={b.fixed ? 'grid' : 'grid md:col-span-2'}>
               <ReactorBlock block={b} labels={labels} />
             </div>
@@ -136,10 +200,11 @@ export function ChaosDetail({ model, labels }: { model: DetailModel; labels: Cha
 
       {chaos.moduleEffects && (
         <Section title={chaos.effectTitle ?? ''}>
-          <div className="space-y-4">
-            {chaos.moduleEffects.map((e) => (
-              <div key={e.effect} className="space-y-2">
-                <div className="flex items-start gap-2">
+          <RankTable
+            rows={chaos.moduleEffects.map((e) => ({
+              id: e.effect,
+              head: (
+                <span className="flex max-w-xs min-w-48 items-start gap-2 md:max-w-md">
                   {e.icon && (
                     <img
                       src={img.equipment(e.icon)}
@@ -151,11 +216,11 @@ export function ChaosDetail({ model, labels }: { model: DetailModel; labels: Cha
                     />
                   )}
                   <SkillDescription desc={e.desc} className="text-content-muted text-sm" />
-                </div>
-                <RankChips ranks={e.ranks} />
-              </div>
-            ))}
-          </div>
+                </span>
+              ),
+              ranks: e.ranks,
+            }))}
+          />
         </Section>
       )}
     </div>

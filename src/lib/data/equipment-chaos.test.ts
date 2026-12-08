@@ -150,9 +150,9 @@ describe('Chaos — fiche Module', () => {
       const lines = group.filter((o) => o.effect === e.effect).sort((a, b) => b.level - a.level);
       expect(e.ranks.map((r) => r.rank)).toEqual(lines.map((o) => o.level));
       expect(e.ranks.map((r) => r.value)).toEqual(lines.map((o) => moduleEffectValue(o.desc.en)));
-      const weak = e.ranks[0].value;
-      const strong = e.ranks[e.ranks.length - 1].value;
-      expect(e.desc).toContain(`${weak} → ${strong}`);
+      // Texte du jeu au rang le plus fort (max roll), sans plage.
+      expect(e.desc).toBe(lines[lines.length - 1].desc.en);
+      expect(e.desc).not.toContain('→');
     }
     // Aujourd'hui (groupe 33000) : rang 10 = +5 % (poids 750), rang 1 = +50 % (poids 25).
     expect(effects[0].ranks[0]).toMatchObject({ rank: 10, value: '5%' });
@@ -187,21 +187,24 @@ describe('onglets Chaos et gemmes de /equipment', () => {
     expect(rows.slice(nR).every((r) => r.classLimits.length === 1)).toBe(true);
     // Reactor à pool tiré : « Random ×3 » ; à lignes fixes : stat + valeur.
     const legendary = rows.find((r) => r.slug === 'chaos-reactor-legendary')!;
-    // puis chaque option possible avec sa plage, éléments pour les options élémentaires.
+    // puis chaque option possible à sa valeur max, éléments pour les options élémentaires.
     expect(legendary.effects[0]).toEqual({ label: 'Random ×3', texts: [] });
     const lines = legendary.effects.slice(1);
     expect(lines).toHaveLength(detail('chaos-reactor-legendary').reactorLines![0].rows.length);
-    expect(lines).toContainEqual({ texts: ['ATK% 2% → 20%'] });
-    const elem = lines.find((e) => e.elements && e.texts[0] === 'DMG UP% 4% → 40%')!;
+    expect(lines).toContainEqual({ texts: ['ATK% 20%'] });
+    const elem = lines.find((e) => e.elements && e.texts[0] === 'DMG UP% 40%')!;
     expect(elem.elements).toHaveLength(5);
     const starter = rows.find((r) => r.slug === 'starter-reactor-ver-1-0')!;
     expect(starter.effects.every((e) => !e.label && e.texts.length === 1)).toBe(true);
-    // Module : lettres du jeu, « E → SSS » (Legendary), « AA → SSS » (Epic), une lettre sinon.
-    const labels = rows.slice(nR).flatMap((r) => r.effects.map((e) => letter(e.label ?? '')));
-    expect(labels).toContain('E → SSS');
-    expect(labels).toContain('AA → SSS');
-    expect(labels).toContain('SS');
-    expect(labels.some((l) => /\d/.test(l))).toBe(false);
+    // Module : le texte du jeu au rang le plus fort, sans étiquette de rang ni plage.
+    const moduleLines = rows.slice(nR).flatMap((r) => r.effects);
+    expect(moduleLines.every((e) => !e.label && e.texts.length === 1)).toBe(true);
+    expect(moduleLines.some((e) => e.texts[0].includes('→'))).toBe(false);
+    expect(
+      rows.flatMap((r) => r.effects.flatMap((e) => e.texts)).some((t) => t.includes('→')),
+    ).toBe(false);
+    const striker = rows.find((r) => r.slug === 'chaos-module-striker-legendary')!;
+    expect(striker.effects[0].texts[0]).toContain('50%');
   });
 
   it('gemmes : une cellule par gemme (type × rang), nom et icône du catalogue', () => {

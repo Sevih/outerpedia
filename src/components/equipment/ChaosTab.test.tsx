@@ -70,18 +70,15 @@ describe('onglet Chaos', () => {
     expect(html).toContain(`>${getChaosReactors().length + getChaosModules().length}<`);
   });
 
-  it('Reactors : chaque option tirée avec sa plage, éléments pour les options élémentaires', () => {
-    expect(html).toContain('ATK% 2% → 20%');
-    expect(html).toContain('DMG UP% 4% → 40%');
+  it('max roll seulement : options de Reactor et effets de Module à leur valeur max', () => {
+    expect(html).toContain('ATK% 20%');
+    expect(html).toContain('DMG UP% 40%');
     expect(html).toContain('/images/ui/elem/');
-  });
-
-  it('Modules : rangs de tirage du plus faible au plus fort, jamais « Lv. »', () => {
+    expect(html).toContain('Increases Ultimate Skill damage by <span');
+    expect(html).not.toContain('→');
     expect(html).not.toContain('Lv.');
-    // Lettres du jeu en couleur : « E → SSS ».
-    expect(html).toMatch(/>E<\/span>(<!-- -->)? → (<!-- -->)?<span[^>]*>SSS</);
     expect(html).not.toContain('Grade');
-    expect(html).toContain('5% → 50%');
+    expect(html).not.toContain('SSS');
   });
 });
 
@@ -127,42 +124,60 @@ describe('onglet gemmes', () => {
 });
 
 describe('fiches Chaos', () => {
-  it('Reactor : bloc de lignes tirées, chips de rang par option', () => {
-    const r = getChaosReactors().find((x) => x.grade === 'unique' && !x.fixed)!;
-    const html = renderToStaticMarkup(
-      <ChaosDetail model={getEquipmentDetail(r.slug, 'en')!} labels={DETAIL_LABELS} />,
+  const detailHtml = (slug: string) =>
+    renderToStaticMarkup(
+      <ChaosDetail model={getEquipmentDetail(slug, 'en')!} labels={DETAIL_LABELS} />,
     );
+  const cols = (html: string) =>
+    [...html.matchAll(/data-rank-col="(\d+)"/g)].map((x) => Number(x[1]));
+  const cells = (html: string) => count(html, 'data-rank="');
+
+  it('Reactor : un tableau par bloc, colonnes E → SSS, une cellule par rang du pool', () => {
+    const r = getChaosReactors().find((x) => x.grade === 'unique' && !x.fixed)!;
+    const html = detailHtml(r.slug);
     expect(html).toContain('Line 1, Line 2, Line 3 · Random');
-    // Chips de rang, du plus faible au plus fort, mêmes composants que le Module.
+    expect(count(html, '<table')).toBe(1);
+    expect(cols(html)).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+    // En-têtes : les lettres du jeu, dans l'ordre, en couleur.
+    const heads = [...html.matchAll(/data-rank-col="\d+"><span[^>]*>([A-Z]+)</g)].map((x) => x[1]);
+    expect(heads).toEqual(['E', 'D', 'C', 'B', 'A', 'AA', 'AAA', 'S', 'SS', 'SSS']);
     const rows = getEquipmentDetail(r.slug, 'en')!.chaos!.reactorLines![0].rows;
-    expect(count(html, 'data-reactor-option=')).toBe(rows.length);
-    const seen = [...html.matchAll(/data-rank="(\d+)"/g)].map((x) => Number(x[1]));
-    expect(seen).toHaveLength(rows.reduce((n, x) => n + x.ranks.length, 0));
-    expect(seen.slice(0, 10)).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
-    expect(html).toMatch(/>E<\/span><\/span><span[^>]*>2%</);
-    expect(html).toMatch(/>SSS<\/span><\/span><span[^>]*>20%</);
+    expect(count(html, 'data-rank-row=')).toBe(rows.length);
+    expect(cells(html)).toBe(rows.reduce((n, x) => n + x.ranks.length, 0));
+    expect(html).toContain('>2%</td>');
+    expect(html).toContain('>20%</td>');
     expect(html).not.toContain('Grade');
   });
 
-  it('Reactor Epic : seulement les rangs qui existent (10 → 6)', () => {
+  it('Reactor Epic : 5 colonnes, seulement les rangs qui existent (E → A)', () => {
     const r = getChaosReactors().find((x) => x.grade === 'rare' && !x.fixed)!;
-    const html = renderToStaticMarkup(
-      <ChaosDetail model={getEquipmentDetail(r.slug, 'en')!} labels={DETAIL_LABELS} />,
-    );
-    const seen = new Set([...html.matchAll(/data-rank="(\d+)"/g)].map((x) => Number(x[1])));
-    expect([...seen].sort((a, b) => b - a)).toEqual([10, 9, 8, 7, 6]);
+    expect(cols(detailHtml(r.slug))).toEqual([10, 9, 8, 7, 6]);
   });
 
-  it('Module : un chip par rang, du plus faible (10) au plus fort (1)', () => {
+  it('Reactor à lignes fixes : pas de tableau, la lettre et la valeur', () => {
+    const r = getChaosReactors().find((x) => x.slug === 'starter-reactor-ver-1-0')!;
+    const html = detailHtml(r.slug);
+    expect(count(html, '<table')).toBe(0);
+    expect(cells(html)).toBe(r.optionGroups.length);
+  });
+
+  it('Module : un tableau, une ligne par effet, colonnes E → SSS (Epic : AA → SSS)', () => {
     const m = getChaosModules().find((x) => x.grade === 'unique' && !x.fixed)!;
-    const html = renderToStaticMarkup(
-      <ChaosDetail model={getEquipmentDetail(m.slug, 'en')!} labels={DETAIL_LABELS} />,
-    );
+    const html = detailHtml(m.slug);
     const effects = getEquipmentDetail(m.slug, 'en')!.chaos!.moduleEffects!;
-    const ranks = effects.reduce((n, e) => n + e.ranks.length, 0);
-    const seen = [...html.matchAll(/data-rank="(\d+)"/g)].map((x) => Number(x[1]));
-    expect(seen).toHaveLength(ranks);
-    expect(seen.slice(0, 10)).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+    expect(count(html, '<table')).toBe(1);
+    expect(cols(html)).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+    expect(count(html, 'data-rank-row=')).toBe(effects.length);
+    expect(cells(html)).toBe(effects.reduce((n, e) => n + e.ranks.length, 0));
     expect(html).not.toContain('Lv.');
+    // Tête de ligne : le texte du jeu (max roll), pas la phrase avec plage.
+    expect(html).not.toContain('→');
+    const epic = getChaosModules().find((x) => x.grade === 'rare' && !x.fixed)!;
+    expect(cols(detailHtml(epic.slug))).toEqual([5, 4, 3, 2, 1]);
+  });
+
+  it('Module à effet fixe : pas de tableau', () => {
+    const m = getChaosModules().find((x) => x.fixed)!;
+    expect(count(detailHtml(m.slug), '<table')).toBe(0);
   });
 });

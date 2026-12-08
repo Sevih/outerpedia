@@ -178,10 +178,6 @@ export interface RecommendedChar {
 }
 
 /**
- * Une ligne du pool d'un Reactor : les options d'une MÊME stat regroupées
- * (rangs du jeu, plage de valeurs) ; une option élémentaire liste ses éléments.
- */
-/**
  * Un rang de tirage d'option Chaos : numéro du jeu (`OptionGrade`, 1 = le plus
  * fort), libellé affiché en jeu (« E » … « SSS », balise de couleur comprise) et
  * valeur à ce rang.
@@ -192,6 +188,10 @@ export interface OptionRank {
   value: string;
 }
 
+/**
+ * Une ligne du pool d'un Reactor : les options d'une MÊME stat regroupées
+ * (rangs du jeu, plage de valeurs) ; une option élémentaire liste ses éléments.
+ */
 export interface ReactorPoolRow {
   kind: 'stat' | 'element';
   /** Abréviation affichée (« ATK% », « DMG UP% »). */
@@ -229,7 +229,7 @@ export interface ReactorLineBlock {
 export interface ModuleEffectView {
   effect: string;
   icon: string;
-  /** Texte du jeu, valeur remplacée par la plage « faible → fort ». */
+  /** Texte du jeu au rang le plus fort (max roll). */
   desc: string;
   /** Du rang le plus faible au plus fort (même sens que le Reactor : 10 → 1). */
   ranks: OptionRank[];
@@ -967,17 +967,10 @@ export function moduleEffectViews(item: ChaosModuleView, lang: Lang): ModuleEffe
         grade: optionGradeText(o.level),
         value: moduleEffectValue(text(o)),
       }));
-    const strong = text(levels[0]);
-    const low = ranks[0].value;
-    const high = ranks[ranks.length - 1].value;
     return {
       effect: levels[0].effect,
       icon: levels[0].icon,
-      // Comme la liste des effets du jeu (min ~ max dans le texte du rang fort).
-      desc:
-        low === high
-          ? strong
-          : strong.replace(/(<color=[^>]*>)[^<]*(<\/color>)/, `$1${low} → ${high}$2`),
+      desc: text(levels[0]),
       ranks,
     };
   });
@@ -1009,7 +1002,7 @@ function moduleModel(item: ChaosModuleView, lang: Lang): DetailModel {
  * Onglet Chaos de `/equipment` : Reactors puis Modules (par classe, ordre du
  * jeu) en `GearRow`, rendus par la `GearCard` des autres onglets — tuile sous
  * `images/items/`, stats possibles en ligne de stats, lignes et effets en
- * lignes d'effet. `labels` : « Random ». Rangs des Modules en lettres du jeu (« E → SSS »).
+ * lignes d'effet, à leur valeur max. `labels` : « Random ».
  */
 export function getChaosTabView(lang: Lang, labels: { random: string }): GearRow[] {
   const reactors: GearRow[] = getChaosReactors().map((r) => {
@@ -1025,17 +1018,15 @@ export function getChaosTabView(lang: Lang, labels: { random: string }): GearRow
       classLimits: [],
       mainStats: [...new Set(blocks.flatMap((b) => b.rows.map((row) => row.key)))],
       // Lignes fixes : stat et valeur. Lignes tirées : « Random ×n », puis chaque
-      // option possible avec sa plage (rang le plus faible → le plus fort) et,
-      // pour une option élémentaire, ses éléments.
+      // option possible à sa valeur max (rang le plus fort) et, pour une option
+      // élémentaire, ses éléments. Les rangs sont sur la fiche.
       effects: blocks.flatMap((b) =>
         b.fixed
           ? [{ texts: [`${b.rows[0]?.key} ${b.rows[0]?.high}`] }]
           : [
               { label: `${labels.random} ×${b.lines.length}`, texts: [] },
               ...b.rows.map((row) => ({
-                texts: [
-                  `${row.key} ${row.low === row.high ? row.high : `${row.low} → ${row.high}`}`,
-                ],
+                texts: [`${row.key} ${row.high}`],
                 ...(row.elements.length ? { elements: row.elements } : {}),
               })),
             ],
@@ -1062,15 +1053,8 @@ export function getChaosTabView(lang: Lang, labels: { random: string }): GearRow
       // Pastille sans icône : le titre officiel des effets (l'icône posée sur la
       // tuile serait celle d'UN effet parmi quatre).
       passive: { name: lRec(title, lang) || title.en, icon: '' },
-      effects: moduleEffectViews(m, lang).map((e) => {
-        // Lettres du jeu, du rang le plus faible au plus fort (« E → SSS »).
-        const weak = e.ranks[0].grade;
-        const strong = e.ranks[e.ranks.length - 1].grade;
-        return {
-          label: weak === strong ? weak : `${weak} → ${strong}`,
-          texts: [e.desc],
-        };
-      }),
+      // Max roll : le texte du jeu au rang le plus fort ; les rangs sont sur la fiche.
+      effects: moduleEffectViews(m, lang).map((e) => ({ texts: [e.desc] })),
     }));
   return [...reactors, ...modules];
 }
