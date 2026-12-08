@@ -381308,5 +381308,1060 @@
         }
       ]
     }
+  },
+  "722000042": {
+    "id": "722000042",
+    "name": {
+      "en": "Leo",
+      "jp": "レオ",
+      "kr": "레오",
+      "zh": "雷欧",
+      "fr": "Leo",
+      "es": "Leo"
+    },
+    "type": "season_boss",
+    "race": "alien",
+    "class": "defender",
+    "element": "dark",
+    "rarity": 6,
+    "icon": "2000042",
+    "skills": ["809001", "809003", "809004", "800001", "800002", "155122"],
+    "stats": {
+      "hp": {
+        "min": 1575000,
+        "max": 2250000
+      },
+      "atk": {
+        "min": 6650,
+        "max": 9500
+      },
+      "def": {
+        "min": 1820,
+        "max": 2600
+      },
+      "speed": {
+        "min": 189,
+        "max": 270
+      },
+      "guard": {
+        "min": 20,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 150,
+        "max": 150
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 200,
+        "max": 200
+      },
+      "buff_chance": {
+        "min": 227,
+        "max": 325
+      },
+      "buff_resist": {
+        "min": 210,
+        "max": 300
+      }
+    },
+    "nickname": {
+      "en": "Righteous Hero",
+      "jp": "愛を貫く正義の勇者",
+      "kr": "정의의 용사",
+      "zh": "正义的勇士",
+      "fr": "Héros vertueux",
+      "es": "Héroe Justiciero"
+    },
+    "subClass": "phalanx",
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE", "BT_AGGRO"],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26"],
+    "spawns": [
+      {
+        "dungeon": "76000109",
+        "level": 100,
+        "hpLines": 50
+      }
+    ],
+    "rage": {
+      "trigger": "hp_rate",
+      "steps": [
+        {
+          "value": 400
+        }
+      ]
+    }
+  },
+  "724004002": {
+    "id": "724004002",
+    "name": {
+      "en": "Deckard",
+      "jp": "デカール",
+      "kr": "데카르",
+      "zh": "德卡尔",
+      "fr": "Deckard",
+      "es": "Deckard"
+    },
+    "type": "season_boss",
+    "race": "alien",
+    "class": "mage",
+    "element": "fire",
+    "rarity": 6,
+    "icon": "4004002",
+    "skills": ["806001", "806003", "806004", "800001", "800002", "806005", "806006"],
+    "stats": {
+      "hp": {
+        "min": 1575000,
+        "max": 2250000
+      },
+      "atk": {
+        "min": 6650,
+        "max": 9500
+      },
+      "def": {
+        "min": 1820,
+        "max": 2600
+      },
+      "speed": {
+        "min": 189,
+        "max": 270
+      },
+      "guard": {
+        "min": 20,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 150,
+        "max": 150
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 200,
+        "max": 200
+      },
+      "buff_chance": {
+        "min": 227,
+        "max": 325
+      },
+      "buff_resist": {
+        "min": 210,
+        "max": 300
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "buffImmune": [
+      "BT_GOLDEN_CURSE",
+      "BT_FREEZE",
+      "BT_STONE",
+      "BT_STUN",
+      "BT_SILENCE",
+      "BT_AGGRO",
+      "BT_DOT_BURN",
+      "BT_DOT_BLEED",
+      "BT_DOT_POISON",
+      "BT_DOT_LIGHTNING",
+      "BT_DOT_CURSE",
+      "BT_DOT_2000092",
+      "BT_DOT_PUNISH"
+    ],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26", "91"],
+    "spawns": [
+      {
+        "dungeon": "76000106",
+        "level": 100,
+        "hpLines": 50
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 3,
+          "duration": 4
+        }
+      ]
+    }
+  },
+  "724004003": {
+    "id": "724004003",
+    "name": {
+      "en": "Stella",
+      "jp": "ステラ",
+      "kr": "스텔라",
+      "zh": "斯黛拉",
+      "fr": "Stella",
+      "es": "Stella"
+    },
+    "type": "season_boss",
+    "race": "alien",
+    "class": "striker",
+    "element": "light",
+    "rarity": 6,
+    "icon": "4004003",
+    "skills": ["810101", "810102", "810103", "810104", "800001", "800003", "810105", "810106"],
+    "stats": {
+      "hp": {
+        "min": 1575000,
+        "max": 2250000
+      },
+      "atk": {
+        "min": 6650,
+        "max": 9500
+      },
+      "def": {
+        "min": 1820,
+        "max": 2600
+      },
+      "speed": {
+        "min": 189,
+        "max": 270
+      },
+      "guard": {
+        "min": 20,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 150,
+        "max": 150
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 200,
+        "max": 200
+      },
+      "buff_chance": {
+        "min": 227,
+        "max": 325
+      },
+      "buff_resist": {
+        "min": 210,
+        "max": 300
+      }
+    },
+    "nickname": {
+      "en": "Demiurge",
+      "jp": "デミウルゴス",
+      "kr": "데미우르고스",
+      "zh": "创世之神",
+      "fr": "Démiurge",
+      "es": "Demiurgo"
+    },
+    "aiType": "attack",
+    "buffImmune": [
+      "BT_GOLDEN_CURSE",
+      "BT_FREEZE",
+      "BT_STONE",
+      "BT_STUN",
+      "BT_SILENCE",
+      "BT_AGGRO",
+      "BT_ACTION_GAUGE",
+      "BT_DOT_BURN",
+      "BT_DOT_BLEED",
+      "BT_DOT_POISON",
+      "BT_DOT_LIGHTNING",
+      "BT_DOT_CURSE",
+      "BT_DOT_2000092"
+    ],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "62"],
+    "spawns": [
+      {
+        "dungeon": "76000111",
+        "level": 100,
+        "hpLines": 50
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 3,
+          "duration": 4
+        }
+      ]
+    }
+  },
+  "724004004": {
+    "id": "724004004",
+    "name": {
+      "en": "Shadow of the Archdemon",
+      "jp": "魔王の隻影",
+      "kr": "마왕의 그림자",
+      "zh": "魔王弗洛森",
+      "fr": "Ombre de l'archidémon",
+      "es": "Sombra del Archidemonio"
+    },
+    "type": "season_boss",
+    "race": "alien",
+    "class": "mage",
+    "element": "dark",
+    "rarity": 6,
+    "icon": "4004004",
+    "skills": ["807001", "807002", "807003", "807004", "800001", "800002", "807005", "807006"],
+    "stats": {
+      "hp": {
+        "min": 1575000,
+        "max": 2250000
+      },
+      "atk": {
+        "min": 6650,
+        "max": 9500
+      },
+      "def": {
+        "min": 1820,
+        "max": 2600
+      },
+      "speed": {
+        "min": 189,
+        "max": 270
+      },
+      "guard": {
+        "min": 20,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 150,
+        "max": 150
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 200,
+        "max": 200
+      },
+      "buff_chance": {
+        "min": 227,
+        "max": 325
+      },
+      "buff_resist": {
+        "min": 210,
+        "max": 300
+      }
+    },
+    "aiType": "attack",
+    "buffImmune": [
+      "BT_GOLDEN_CURSE",
+      "BT_FREEZE",
+      "BT_STONE",
+      "BT_STUN",
+      "BT_SILENCE",
+      "BT_AGGRO",
+      "BT_DOT_BURN",
+      "BT_DOT_BLEED",
+      "BT_DOT_POISON",
+      "BT_DOT_LIGHTNING",
+      "BT_DOT_CURSE",
+      "BT_DOT_2000092",
+      "BT_DOT_PUNISH"
+    ],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26", "91"],
+    "spawns": [
+      {
+        "dungeon": "76000107",
+        "level": 100,
+        "hpLines": 50
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 3,
+          "duration": 4
+        }
+      ]
+    }
+  },
+  "724014001": {
+    "id": "724014001",
+    "name": {
+      "en": "Forest King",
+      "jp": "森の王",
+      "kr": "숲의 왕",
+      "zh": "奴隶角斗士蜥蜴人",
+      "fr": "Roi de la forêt",
+      "es": "Rey del bosque"
+    },
+    "type": "season_boss",
+    "race": "alien",
+    "class": "striker",
+    "element": "earth",
+    "rarity": 6,
+    "icon": "4014001",
+    "skills": ["803001", "803002", "803003", "803004", "800001", "800002", "803005", "803006"],
+    "stats": {
+      "hp": {
+        "min": 1575000,
+        "max": 2250000
+      },
+      "atk": {
+        "min": 6650,
+        "max": 9500
+      },
+      "def": {
+        "min": 1820,
+        "max": 2600
+      },
+      "speed": {
+        "min": 189,
+        "max": 270
+      },
+      "guard": {
+        "min": 20,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 150,
+        "max": 150
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 200,
+        "max": 200
+      },
+      "buff_chance": {
+        "min": 227,
+        "max": 325
+      },
+      "buff_resist": {
+        "min": 210,
+        "max": 300
+      }
+    },
+    "aiType": "attack",
+    "buffImmune": [
+      "BT_GOLDEN_CURSE",
+      "BT_FREEZE",
+      "BT_STONE",
+      "BT_STUN",
+      "BT_SILENCE",
+      "BT_AGGRO",
+      "BT_DOT_BURN",
+      "BT_DOT_BLEED",
+      "BT_DOT_POISON",
+      "BT_DOT_LIGHTNING",
+      "BT_DOT_CURSE",
+      "BT_DOT_2000092",
+      "BT_DOT_PUNISH"
+    ],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26", "91"],
+    "spawns": [
+      {
+        "dungeon": "76000103",
+        "level": 100,
+        "hpLines": 50
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 3,
+          "duration": 4
+        }
+      ]
+    },
+    "statPremium": {
+      "dmg_reduce": {
+        "flat": 1500
+      }
+    }
+  },
+  "724024001": {
+    "id": "724024001",
+    "name": {
+      "en": "Gustav",
+      "jp": "グスタフ",
+      "kr": "구스타프",
+      "zh": "古斯塔夫",
+      "fr": "Gustav",
+      "es": "Gustav"
+    },
+    "type": "season_boss",
+    "race": "alien",
+    "class": "striker",
+    "element": "fire",
+    "rarity": 6,
+    "icon": "4024001",
+    "skills": ["801001", "801003", "801004", "800001", "800002", "801005", "801006"],
+    "stats": {
+      "hp": {
+        "min": 1575000,
+        "max": 2250000
+      },
+      "atk": {
+        "min": 6650,
+        "max": 9500
+      },
+      "def": {
+        "min": 1820,
+        "max": 2600
+      },
+      "speed": {
+        "min": 189,
+        "max": 270
+      },
+      "guard": {
+        "min": 20,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 150,
+        "max": 150
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 200,
+        "max": 200
+      },
+      "buff_chance": {
+        "min": 227,
+        "max": 325
+      },
+      "buff_resist": {
+        "min": 210,
+        "max": 300
+      }
+    },
+    "aiType": "attack",
+    "buffImmune": [
+      "BT_GOLDEN_CURSE",
+      "BT_FREEZE",
+      "BT_STONE",
+      "BT_STUN",
+      "BT_SILENCE",
+      "BT_AGGRO",
+      "BT_DOT_BURN",
+      "BT_DOT_BLEED",
+      "BT_DOT_POISON",
+      "BT_DOT_LIGHTNING",
+      "BT_DOT_CURSE",
+      "BT_DOT_2000092",
+      "BT_DOT_PUNISH"
+    ],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26", "91"],
+    "spawns": [
+      {
+        "dungeon": "76000101",
+        "level": 100,
+        "hpLines": 50
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 3,
+          "duration": 4
+        }
+      ]
+    }
+  },
+  "724034002": {
+    "id": "724034002",
+    "name": {
+      "en": "Chimera",
+      "jp": "キメラ",
+      "kr": "키메라",
+      "zh": "奇美拉",
+      "fr": "Chimère",
+      "es": "Quimera"
+    },
+    "type": "season_boss",
+    "race": "alien",
+    "class": "mage",
+    "element": "earth",
+    "rarity": 6,
+    "icon": "4034002",
+    "skills": ["805001", "805002", "805003", "805004", "800001", "800002", "805005", "805006"],
+    "stats": {
+      "hp": {
+        "min": 1575000,
+        "max": 2250000
+      },
+      "atk": {
+        "min": 6650,
+        "max": 9500
+      },
+      "def": {
+        "min": 1820,
+        "max": 2600
+      },
+      "speed": {
+        "min": 189,
+        "max": 270
+      },
+      "guard": {
+        "min": 20,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 150,
+        "max": 150
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 200,
+        "max": 200
+      },
+      "buff_chance": {
+        "min": 227,
+        "max": 325
+      },
+      "buff_resist": {
+        "min": 210,
+        "max": 300
+      }
+    },
+    "aiType": "attack",
+    "buffImmune": [
+      "BT_GOLDEN_CURSE",
+      "BT_FREEZE",
+      "BT_STONE",
+      "BT_STUN",
+      "BT_SILENCE",
+      "BT_AGGRO",
+      "BT_DOT_BURN",
+      "BT_DOT_BLEED",
+      "BT_DOT_POISON",
+      "BT_DOT_LIGHTNING",
+      "BT_DOT_CURSE",
+      "BT_DOT_2000092",
+      "BT_DOT_PUNISH"
+    ],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26", "91"],
+    "spawns": [
+      {
+        "dungeon": "76000105",
+        "level": 100,
+        "hpLines": 50
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 3,
+          "duration": 4
+        }
+      ]
+    }
+  },
+  "724044001": {
+    "id": "724044001",
+    "name": {
+      "en": "Core Guardian",
+      "jp": "コアガーディアン",
+      "kr": "코어 가디언",
+      "zh": "核心守护者",
+      "fr": "Gardien du noyau",
+      "es": "Guardián del núcleo"
+    },
+    "type": "season_boss",
+    "race": "alien",
+    "class": "ranger",
+    "element": "fire",
+    "rarity": 6,
+    "icon": "4044001",
+    "skills": ["802001", "802002", "802003", "802004", "800001", "800002", "802005", "802006"],
+    "stats": {
+      "hp": {
+        "min": 1575000,
+        "max": 2250000
+      },
+      "atk": {
+        "min": 6650,
+        "max": 9500
+      },
+      "def": {
+        "min": 1820,
+        "max": 2600
+      },
+      "speed": {
+        "min": 189,
+        "max": 270
+      },
+      "guard": {
+        "min": 20,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 150,
+        "max": 150
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 200,
+        "max": 200
+      },
+      "buff_chance": {
+        "min": 227,
+        "max": 325
+      },
+      "buff_resist": {
+        "min": 210,
+        "max": 300
+      }
+    },
+    "aiType": "attack",
+    "buffImmune": [
+      "BT_GOLDEN_CURSE",
+      "BT_FREEZE",
+      "BT_STONE",
+      "BT_STUN",
+      "BT_SILENCE",
+      "BT_AGGRO",
+      "BT_DOT_BURN",
+      "BT_DOT_BLEED",
+      "BT_DOT_POISON",
+      "BT_DOT_LIGHTNING",
+      "BT_DOT_CURSE",
+      "BT_DOT_2000092",
+      "BT_DOT_PUNISH"
+    ],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26", "91"],
+    "spawns": [
+      {
+        "dungeon": "76000102",
+        "level": 100,
+        "hpLines": 50
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 3,
+          "duration": 4
+        }
+      ]
+    }
+  },
+  "724054001": {
+    "id": "724054001",
+    "name": {
+      "en": "Ksai",
+      "jp": "ザイ",
+      "kr": "크사이",
+      "zh": "科赛",
+      "fr": "Ksai",
+      "es": "Ksai"
+    },
+    "type": "season_boss",
+    "race": "alien",
+    "class": "ranger",
+    "element": "light",
+    "rarity": 6,
+    "icon": "4054001",
+    "skills": ["801101", "801102", "801103", "801104", "800001", "800002", "801105", "801106"],
+    "stats": {
+      "hp": {
+        "min": 1575000,
+        "max": 2250000
+      },
+      "atk": {
+        "min": 6650,
+        "max": 9500
+      },
+      "def": {
+        "min": 1820,
+        "max": 2600
+      },
+      "speed": {
+        "min": 189,
+        "max": 270
+      },
+      "guard": {
+        "min": 20,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 150,
+        "max": 150
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 200,
+        "max": 200
+      },
+      "buff_chance": {
+        "min": 227,
+        "max": 325
+      },
+      "buff_resist": {
+        "min": 210,
+        "max": 300
+      }
+    },
+    "nickname": {
+      "en": "World Alterer",
+      "jp": "世界の改変者",
+      "kr": "세계의 개변자",
+      "zh": "世界的变革者",
+      "fr": "Modificateur de monde",
+      "es": "Alterador del Mundo"
+    },
+    "aiType": "attack",
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE", "BT_AGGRO"],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26"],
+    "spawns": [
+      {
+        "dungeon": "76000110",
+        "level": 100,
+        "hpLines": 50
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 3,
+          "duration": 4
+        }
+      ]
+    }
+  },
+  "724076005": {
+    "id": "724076005",
+    "name": {
+      "en": "Tyrant Toddler",
+      "jp": "タイラントの幼生",
+      "kr": "타일런트 유생체",
+      "zh": "幼体泰兰特",
+      "fr": "Petit Tyran",
+      "es": "Tyrant bebé"
+    },
+    "type": "season_boss",
+    "race": "alien",
+    "class": "striker",
+    "element": "water",
+    "rarity": 6,
+    "icon": "4014002",
+    "skills": ["808001", "808002", "808003", "808004", "800001", "800002", "808005", "808006"],
+    "stats": {
+      "hp": {
+        "min": 1575000,
+        "max": 2250000
+      },
+      "atk": {
+        "min": 6650,
+        "max": 9500
+      },
+      "def": {
+        "min": 1820,
+        "max": 2600
+      },
+      "speed": {
+        "min": 189,
+        "max": 270
+      },
+      "guard": {
+        "min": 20,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 150,
+        "max": 150
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 200,
+        "max": 200
+      },
+      "buff_chance": {
+        "min": 227,
+        "max": 325
+      },
+      "buff_resist": {
+        "min": 210,
+        "max": 300
+      }
+    },
+    "aiType": "attack",
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE", "BT_AGGRO"],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26"],
+    "spawns": [
+      {
+        "dungeon": "76000108",
+        "level": 100,
+        "hpLines": 50
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 3,
+          "duration": 4
+        }
+      ]
+    }
+  },
+  "724104001": {
+    "id": "724104001",
+    "name": {
+      "en": "Schattenmeister Schwartz",
+      "jp": "シャッテンマイスター・シュヴァルツ",
+      "kr": "샤텐 마이스터 슈바르츠",
+      "zh": "夜影团长施瓦兹",
+      "fr": "Schattenmeister Schwartz",
+      "es": "Schattenmeister Schwartz"
+    },
+    "type": "season_boss",
+    "race": "alien",
+    "class": "mage",
+    "element": "water",
+    "rarity": 6,
+    "icon": "4004001",
+    "skills": ["804001", "804002", "804003", "804004", "800001", "800002", "804005", "804006"],
+    "stats": {
+      "hp": {
+        "min": 1575000,
+        "max": 2250000
+      },
+      "atk": {
+        "min": 6650,
+        "max": 9500
+      },
+      "def": {
+        "min": 1820,
+        "max": 2600
+      },
+      "speed": {
+        "min": 189,
+        "max": 270
+      },
+      "guard": {
+        "min": 20,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 150,
+        "max": 150
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 200,
+        "max": 200
+      },
+      "buff_chance": {
+        "min": 227,
+        "max": 325
+      },
+      "buff_resist": {
+        "min": 210,
+        "max": 300
+      }
+    },
+    "aiType": "attack",
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE", "BT_AGGRO"],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26"],
+    "spawns": [
+      {
+        "dungeon": "76000104",
+        "level": 100,
+        "hpLines": 50
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 3,
+          "duration": 4
+        }
+      ]
+    }
   }
 }

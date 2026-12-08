@@ -251925,6 +251925,122 @@
       }
     ]
   },
+  "800002": {
+    "id": "800002",
+    "name": {
+      "en": "Chaos's Blessing (Earth)",
+      "jp": "混沌の加護（地）",
+      "kr": "혼돈의 가호 (지)",
+      "zh": "混沌的庇佑（地）",
+      "fr": "Bénédiction du chaos (Terre)",
+      "es": "Bendición del caos (Tierra)"
+    },
+    "type": "monster_2",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "chaoos_common_anti_invic": {
+            "c": "100%",
+            "v": "2"
+          },
+          "chaoos_common_kill": {
+            "c": "100%",
+            "v": "1%"
+          },
+          "chaoos_common_anti_counter": {
+            "c": "100%",
+            "v": "50%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) If the target has <color=#28d9ed>Invulnerability</color>, dispels <color=#28d9ed>2 buffs</color> from the target before using a Basic Attack.\\nWhen using an Ultimate Skill, instantly kills targets with <color=#28d9ed>1%</color> Health or less. (Ignores Immortality.)\\nReduces WG damage taken from Counterattacks by <color=#28d9ed>50%</color>.",
+      "jp": "（パッシブ効果）対象が<color=#28d9ed>無敵</color>状態の場合、基本スキルの攻撃前に対象の強化効果を<color=#28d9ed>2個</color>解除する。\\n必殺スキル使用時、HPが<color=#28d9ed>1%</color>以下の対象を即死させる。（不死無視）\\n反撃で受けるWGダメージが<color=#28d9ed>50%</color>DOWNする。",
+      "kr": "(패시브 효과) 대상이 <color=#28d9ed>무적</color> 보유 시 기본 공격 전 대상의 강화 효과를 <color=#28d9ed>2개</color> 해제한 뒤 적을 공격합니다.\\n필살기 사용 시 체력이 <color=#28d9ed>1%</color> 이하인 대상을 즉사시킵니다.(불사 무시)\\n반격 피격 시 받는 WG 피해가 <color=#28d9ed>50%</color> 감소합니다.",
+      "zh": "（被动效果）若目标处于<color=#28d9ed>无敌</color>状态，使用普通技能攻击前解除目标的<color=#28d9ed>2个</color>强化效果。\\n使用必杀技时，立即击杀生命值不高于<color=#28d9ed>1%</color>的目标。（无视不死。）\\n受到反击时，受到的WG伤害降低<color=#28d9ed>50%</color>。",
+      "fr": "(Effet passif) Si la cible bénéficie d'<color=#28d9ed>Invulnérabilité</color>, dissipe <color=#28d9ed>2 bonus</color> de la cible avant de l'attaquer avec une compétence de base.\\nLorsqu'il utilise sa compétence ultime, élimine instantanément les cibles dont les PV sont inférieurs ou égaux à <color=#28d9ed>1 %</color>. (Ignore Immortalité.)\\nRéduit les dégâts de WG subis lors d'une contre-attaque de <color=#28d9ed>50%</color>.",
+      "es": "(Efecto pasivo) Si el objetivo tiene <color=#28d9ed>Invulnerabilidad</color>, disipa <color=#28d9ed>2 buffs</color> del objetivo antes de atacarlo con una habilidad básica.\\nAl usar la habilidad definitiva, elimina al instante a los objetivos con un <color=#28d9ed>1%</color> de salud o menos. (Ignora Inmortal).\\nReduce el daño recibido al WG por contraataques en un <color=#28d9ed>50%</color>."
+    },
+    "icon": "MT_Passive_VerHard",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_skill_target",
+        "buff": "chaoos_common_anti_invic",
+        "label": "SYS_BUFF_REMOVE_BUFF",
+        "caller": "first"
+      },
+      {
+        "family": "revive",
+        "category": "buff",
+        "type": "BT_KILL_UNDER_HP_RATE",
+        "target": "me",
+        "buff": "chaoos_common_kill",
+        "label": "SYS_BUFF_KILL_UNDER_HP_RATE",
+        "caller": "ultimate"
+      },
+      {
+        "family": "dmg_reduce",
+        "category": "buff",
+        "type": "BT_WG_DMG_REDUCE",
+        "target": "me",
+        "buff": "chaoos_common_anti_counter"
+      }
+    ]
+  },
+  "800003": {
+    "id": "800003",
+    "name": {
+      "en": "Chaos's Blessing (Earth)",
+      "jp": "混沌の加護（地）",
+      "kr": "혼돈의 가호 (지)",
+      "zh": "混沌的庇佑（地）",
+      "fr": "Bénédiction du chaos (Terre)",
+      "es": "Bendición del caos (Tierra)"
+    },
+    "type": "monster_2",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "chaoos_common_anti_invic": {
+            "c": "100%",
+            "v": "2"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) If the target has <color=#28d9ed>Invulnerability</color>, dispels <color=#28d9ed>2 buffs</color> from the target before using a Basic Attack.",
+      "jp": "（パッシブ効果）対象が<color=#28d9ed>無敵</color>状態の場合、基本スキルの攻撃前に対象の強化効果を<color=#28d9ed>2個</color>解除する。",
+      "kr": "(패시브 효과) 대상이 <color=#28d9ed>무적</color> 보유 시 기본 공격 전 대상의 강화 효과를 <color=#28d9ed>2개</color>해제 한 뒤 적을 공격합니다",
+      "zh": "（被动效果）若目标处于<color=#28d9ed>无敌</color>状态，使用普通技能攻击前解除目标的<color=#28d9ed>2个</color>强化效果。",
+      "fr": "(Effet passif) Si la cible bénéficie d'<color=#28d9ed>Invulnérabilité</color>, dissipe <color=#28d9ed>2 bonus</color> de la cible avant de l'attaquer avec une compétence de base.",
+      "es": "(Efecto pasivo) Si el objetivo tiene <color=#28d9ed>Invulnerabilidad</color>, disipa <color=#28d9ed>2 buffs</color> del objetivo antes de atacarlo con una habilidad básica."
+    },
+    "icon": "MT_Passive_VerHard",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_skill_target",
+        "buff": "chaoos_common_anti_invic",
+        "label": "SYS_BUFF_REMOVE_BUFF",
+        "caller": "first"
+      }
+    ]
+  },
   "800004": {
     "id": "800004",
     "name": {
@@ -252508,6 +252624,505 @@
         "target": "me",
         "buff": "very_hard_ep1_1_4_2",
         "label": "SYS_BUFF_COOLTIME_REDUCE"
+      }
+    ]
+  },
+  "801005": {
+    "id": "801005",
+    "name": {
+      "en": "Enraged",
+      "jp": "狂暴化",
+      "kr": "광폭화",
+      "zh": "狂暴化",
+      "fr": "Rage",
+      "es": "Furia"
+    },
+    "type": "rage_enter1",
+    "subType": "active",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_rage_common_1": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_rage_common_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["48", "39"]
+      }
+    ],
+    "desc": {
+      "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
+      "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
+      "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
+      "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_WG_HEAL",
+        "target": "me",
+        "buff": "very_rage_common_1",
+        "label": "SYS_BUFF_WG_CHARGE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_rage_common_2",
+        "stat": "speed",
+        "mode": "up",
+        "tooltip": "1015"
+      }
+    ]
+  },
+  "801006": {
+    "id": "801006",
+    "name": {
+      "en": "",
+      "jp": "",
+      "kr": "",
+      "zh": "",
+      "fr": "",
+      "es": ""
+    },
+    "type": "rage_finish1",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "very_rage_common_3": {
+            "c": "100%",
+            "v": "99"
+          },
+          "very_rage_common_4": {
+            "c": "100%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_team",
+        "buff": "very_rage_common_3",
+        "label": "SYS_BUFF_REMOVE_BUFF"
+      },
+      {
+        "family": "cc",
+        "category": "debuff",
+        "type": "BT_SEALED",
+        "target": "enemy_team",
+        "buff": "very_rage_common_4",
+        "tooltip": "1039",
+        "label": "SYS_BUFF_SEALED"
+      }
+    ]
+  },
+  "801101": {
+    "id": "801101",
+    "name": {
+      "en": "Command: Restrain",
+      "jp": "命令：制圧",
+      "kr": "명령 : 제압",
+      "zh": "命令：压制",
+      "fr": "Commande: Restreignez-vous.",
+      "es": "Comando: Contener"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1100,
+        "vars": {
+          "chaoos_ksai_1": {
+            "c": "100%",
+            "v": "72.5%",
+            "t": "4"
+          }
+        },
+        "tooltips": ["3"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and inflicts <color=#28d9ed>Bleed</color> for <color=#28d9ed>4 turns</color>.",
+      "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>出血</color>を<color=#28d9ed>4ターン</color>の間付与する。",
+      "kr": "적 전체를 공격하고 대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>4턴</color> 동안 부여합니다.",
+      "zh": "攻击所有敌人，施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>4回合</color>。",
+      "fr": "Attaque tous les ennemis et leur inflige <color=#28d9ed>Saignement</color> pendant <color=#28d9ed>4 tours</color>.",
+      "es": "Ataca a todos los enemigos y les aplica <color=#28d9ed>Sangrado</color> durante <color=#28d9ed>4 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_First_4054001",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_BLEED",
+        "target": "enemy_skill_target",
+        "buff": "chaoos_ksai_1",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "3",
+        "caller": "first"
+      }
+    ]
+  },
+  "801102": {
+    "id": "801102",
+    "name": {
+      "en": "Command: Incapacitate",
+      "jp": "命令：無力化",
+      "kr": "명령 : 무력화",
+      "zh": "命令：无效化",
+      "fr": "Commande: Incapacitétée.",
+      "es": "Comando: Incapacitar"
+    },
+    "type": "second",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1200,
+        "cool": 3,
+        "startCool": 1,
+        "vars": {
+          "chaoos_ksai_2": {
+            "c": "100%",
+            "v": "500"
+          }
+        },
+        "tooltips": ["57"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and detonates all Bleeding effects on them.",
+      "jp": "敵全体にダメージを与え、対象の出血をすべて起爆する。",
+      "kr": "적 전체를 공격하고 대상이 보유한 출혈을 모두 폭발시킵니다.",
+      "zh": "攻击所有敌人，引爆目标身上的所有出血效果。",
+      "fr": "Attaque tous les ennemis et fait exploser tous leurs effets de Saignement.",
+      "es": "Ataca a todos los enemigos y detona todos sus efectos de Sangrado."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Second_4054001",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "neutral",
+        "type": "BT_IMMEDIATELY_BLEED",
+        "target": "enemy_skill_target",
+        "buff": "chaoos_ksai_2",
+        "label": "SYS_BUFF_DOT_IMMEDIATELY",
+        "caller": "second"
+      }
+    ]
+  },
+  "801103": {
+    "id": "801103",
+    "name": {
+      "en": "Command: Destroy",
+      "jp": "命令：破壊",
+      "kr": "명령 : 파괴",
+      "zh": "命令：破坏",
+      "fr": "Command: Destroy",
+      "es": "Comando: Destruir"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1300,
+        "cool": 7,
+        "startCool": 7,
+        "vars": {
+          "chaoos_ksai_3_1": {
+            "c": "100%",
+            "v": "72.5%",
+            "t": "5"
+          },
+          "chaoos_ksai_3_2": {
+            "c": "100%",
+            "v": "72.5%",
+            "t": "5"
+          }
+        },
+        "tooltips": ["3"]
+      }
+    ],
+    "desc": {
+      "en": "Before attacking, inflicts targets affected by <color=#28d9ed>Bleed</color> with <color=#28d9ed>Bleed</color> for <color=#28d9ed>5 turns</color>, then attacks all enemies.\\nInflicts <color=#28d9ed>Bleed</color> on the targets for <color=#28d9ed>5 turns</color>.",
+      "jp": "攻撃前、<color=#28d9ed>出血</color>が付与された対象に<color=#28d9ed>出血</color>を<color=#28d9ed>5ターン</color>の間付与した後、敵全体にダメージを与える。\\n対象に<color=#28d9ed>出血</color>を<color=#28d9ed>5ターン</color>の間付与する。",
+      "kr": "공격 전 <color=#28d9ed>출혈</color>을 보유한 대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>5턴</color> 동안 부여하고 적 전체를 공격합니다.\\n대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>5턴</color> 동안 부여합니다.",
+      "zh": "攻击前，对已有<color=#28d9ed>出血</color>的目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>5回合</color>，随后攻击所有敌人。\\n对目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>5回合</color>。",
+      "fr": "Avant l'attaque, inflige aux cibles sous <color=#28d9ed>Saignement</color> un <color=#28d9ed>Saignement</color> de <color=#28d9ed>5 tours</color>, puis attaque tous les ennemis.\\nInflige <color=#28d9ed>Saignement</color> aux cibles pendant <color=#28d9ed>5 tours</color>.",
+      "es": "Antes de atacar, aplica <color=#28d9ed>Sangrado</color> a los objetivos afectados por <color=#28d9ed>Sangrado</color> durante <color=#28d9ed>5 turnos</color>. Luego ataca a todos los enemigos.\\nAplica <color=#28d9ed>Sangrado</color> a los objetivos durante <color=#28d9ed>5 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_4054001",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_BLEED",
+        "target": "enemy_skill_target",
+        "buff": "chaoos_ksai_3_1",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "3",
+        "caller": "ultimate"
+      },
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_BLEED",
+        "target": "enemy_skill_target",
+        "buff": "chaoos_ksai_3_2",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "3",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "801104": {
+    "id": "801104",
+    "name": {
+      "en": "Terminal: Protect Weakness",
+      "jp": "端末：弱点保護",
+      "kr": "단말 : 약점 보호",
+      "zh": "终端：保护弱点",
+      "fr": "Terminal: Protect Weakness",
+      "es": "Terminal: Proteger Debilidad"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "chaoos_ksai_4_1": {
+            "c": "100%",
+            "v": "2400"
+          },
+          "chaoos_ksai_4_2": {
+            "c": "100%",
+            "v": "-900"
+          },
+          "chaoos_ksai_4_3": {
+            "c": "100%",
+            "v": "100%"
+          },
+          "chaoos_ksai_4_4": {
+            "c": "100%",
+            "v": "50%"
+          },
+          "chaoos_ksai_4_5": {
+            "c": "100%",
+            "v": "72.5%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Increases damage from Bleeding by <color=#28d9ed>150%</color> and reduces other damage over time by <color=#28d9ed>90%</color>.\\nTakes <color=#28d9ed>100%</color> more damage from <color=#28d9ed>Rangers</color>.\\nAt the end of a <color=#28d9ed>Light</color> enemy's action, inflicts <color=#28d9ed>Bleeding</color> on all enemies for <color=#28d9ed>3 turns</color>.\\nReduces damage taken from targets affected by Bleeding by <color=#28d9ed>100%</color>.",
+      "jp": "（パッシブ効果）出血によるダメージが<color=#28d9ed>150%</color>UPし、ほかの持続ダメージが<color=#28d9ed>90%</color>DOWNする。\\n<color=#28d9ed>スピード型</color>の対象から受けるダメージが<color=#28d9ed>100%</color>UPする。\\n<color=#28d9ed>光属性</color>の敵の行動終了時、敵全体に<color=#28d9ed>出血</color>を<color=#28d9ed>3ターン</color>の間付与する。\\n出血が付与された対象から受けるダメージが<color=#28d9ed>100%</color>DOWNする。",
+      "kr": "(패시브 효과) 출혈에 의한 피해가 <color=#28d9ed>150%</color> 증가하고 다른 지속 피해의 피해는 <color=#28d9ed>90%</color> 감소합니다.\\n<color=#28d9ed>속도형</color> 대상에게 입는 피해가 <color=#28d9ed>100%</color> 증가합니다.\\n<color=#28d9ed>명속성</color> 적 행동 종료 시 적 전체에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>3턴</color> 동안 부여하고 출혈 보유 대상에게 받는 피해가 <color=#28d9ed>100%</color> 감소합니다.",
+      "zh": "（被动效果）出血造成的伤害提高<color=#28d9ed>150%</color>，其他持续伤害降低<color=#28d9ed>90%</color>。\\n受到<color=#28d9ed>速度型</color>目标造成的伤害提高<color=#28d9ed>100%</color>。\\n<color=#28d9ed>光属性</color>敌人行动结束时，对所有敌人施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>3回合</color>。\\n受到处于出血状态的目标造成的伤害降低<color=#28d9ed>100%</color>。",
+      "fr": "(Effet passif) Augmente les dégâts de Saignement de <color=#28d9ed>150 %</color> et réduit les autres dégâts sur la durée de <color=#28d9ed>90 %</color>.\\nSubit <color=#28d9ed>100 %</color> de dégâts supplémentaires de la part des <color=#28d9ed>Rangers</color>.\\nÀ la fin de l'action d'un ennemi de <color=#28d9ed>Lumière</color>, inflige <color=#28d9ed>Saignement</color> à tous les ennemis pendant <color=#28d9ed>3 tours</color>.\\nRéduit de <color=#28d9ed>100 %</color> les dégâts subis de la part des cibles sous Saignement.",
+      "es": "(Efecto pasivo) Aumenta un <color=#28d9ed>150%</color> el daño de Sangrado y reduce un <color=#28d9ed>90%</color> el de otros efectos de daño continuo.\\nRecibe un <color=#28d9ed>100%</color> más de daño de los objetivos de tipo <color=#28d9ed>Ranger</color>.\\nCuando un enemigo de <color=#28d9ed>Luz</color> termina su acción, aplica <color=#28d9ed>Sangrado</color> a todos los enemigos durante <color=#28d9ed>3 turnos</color>.\\nReduce un <color=#28d9ed>100%</color> el daño recibido de objetivos afectados por Sangrado."
+    },
+    "icon": "MT_Passive_1_Light",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "neutral",
+        "type": "BT_BLEED_ENHANCE",
+        "target": "me",
+        "buff": "chaoos_ksai_4_1"
+      },
+      {
+        "family": "stat",
+        "category": "neutral",
+        "type": "BT_ENHANCE_ALL",
+        "target": "me",
+        "buff": "chaoos_ksai_4_2"
+      },
+      {
+        "family": "dmg_reduce",
+        "category": "buff",
+        "type": "BT_DMG_REDUCE",
+        "target": "me",
+        "buff": "chaoos_ksai_4_3"
+      },
+      {
+        "family": "dmg_reduce",
+        "category": "buff",
+        "type": "BT_DMG_REDUCE",
+        "target": "me",
+        "buff": "chaoos_ksai_4_4"
+      },
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_BLEED",
+        "target": "enemy_team",
+        "buff": "chaoos_ksai_4_5",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "3"
+      }
+    ]
+  },
+  "801105": {
+    "id": "801105",
+    "name": {
+      "en": "Enraged",
+      "jp": "狂暴化",
+      "kr": "광폭화",
+      "zh": "狂暴化",
+      "fr": "Rage",
+      "es": "Furia"
+    },
+    "type": "rage_enter1",
+    "subType": "active",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_rage_common_1": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_rage_common_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
+      "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
+      "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
+      "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_WG_HEAL",
+        "target": "me",
+        "buff": "very_rage_common_1",
+        "label": "SYS_BUFF_WG_CHARGE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_rage_common_2",
+        "stat": "speed",
+        "mode": "up",
+        "tooltip": "1015"
+      }
+    ]
+  },
+  "801106": {
+    "id": "801106",
+    "name": {
+      "en": "",
+      "jp": "",
+      "kr": "",
+      "zh": "",
+      "fr": "",
+      "es": ""
+    },
+    "type": "rage_finish1",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "very_rage_common_3": {
+            "c": "100%",
+            "v": "99"
+          },
+          "very_rage_common_4": {
+            "c": "100%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_team",
+        "buff": "very_rage_common_3",
+        "label": "SYS_BUFF_REMOVE_BUFF"
+      },
+      {
+        "family": "cc",
+        "category": "debuff",
+        "type": "BT_SEALED",
+        "target": "enemy_team",
+        "buff": "very_rage_common_4",
+        "tooltip": "1039",
+        "label": "SYS_BUFF_SEALED"
       }
     ]
   },
@@ -253096,6 +253711,122 @@
         "type": "BT_DMG_OWNER_BUFF",
         "target": "enemy_team",
         "buff": "very_hard_ep1_3_4_2"
+      }
+    ]
+  },
+  "803005": {
+    "id": "803005",
+    "name": {
+      "en": "Enraged",
+      "jp": "狂暴化",
+      "kr": "광폭화",
+      "zh": "狂暴化",
+      "fr": "Rage",
+      "es": "Furia"
+    },
+    "type": "rage_enter1",
+    "subType": "active",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_rage_common_1": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_rage_common_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["48", "39"]
+      }
+    ],
+    "desc": {
+      "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
+      "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
+      "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
+      "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_WG_HEAL",
+        "target": "me",
+        "buff": "very_rage_common_1",
+        "label": "SYS_BUFF_WG_CHARGE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_rage_common_2",
+        "stat": "speed",
+        "mode": "up",
+        "tooltip": "1015"
+      }
+    ]
+  },
+  "803006": {
+    "id": "803006",
+    "name": {
+      "en": "",
+      "jp": "",
+      "kr": "",
+      "zh": "",
+      "fr": "",
+      "es": ""
+    },
+    "type": "rage_finish1",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "very_rage_common_3": {
+            "c": "100%",
+            "v": "99"
+          },
+          "very_rage_common_4": {
+            "c": "100%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_team",
+        "buff": "very_rage_common_3",
+        "label": "SYS_BUFF_REMOVE_BUFF"
+      },
+      {
+        "family": "cc",
+        "category": "debuff",
+        "type": "BT_SEALED",
+        "target": "enemy_team",
+        "buff": "very_rage_common_4",
+        "tooltip": "1039",
+        "label": "SYS_BUFF_SEALED"
       }
     ]
   },
@@ -254370,6 +255101,122 @@
         "type": "BT_DMG_REDUCE",
         "target": "me",
         "buff": "very_hard_ep1_7_4_2"
+      }
+    ]
+  },
+  "807005": {
+    "id": "807005",
+    "name": {
+      "en": "Enraged",
+      "jp": "狂暴化",
+      "kr": "광폭화",
+      "zh": "狂暴化",
+      "fr": "Rage",
+      "es": "Furia"
+    },
+    "type": "rage_enter1",
+    "subType": "active",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "very_rage_common_1": {
+            "c": "100%",
+            "v": "20%"
+          },
+          "very_rage_common_2": {
+            "c": "100%",
+            "v": "30%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["48", "39"]
+      }
+    ],
+    "desc": {
+      "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
+      "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
+      "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
+      "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_WG_HEAL",
+        "target": "me",
+        "buff": "very_rage_common_1",
+        "label": "SYS_BUFF_WG_CHARGE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "very_rage_common_2",
+        "stat": "speed",
+        "mode": "up",
+        "tooltip": "1015"
+      }
+    ]
+  },
+  "807006": {
+    "id": "807006",
+    "name": {
+      "en": "",
+      "jp": "",
+      "kr": "",
+      "zh": "",
+      "fr": "",
+      "es": ""
+    },
+    "type": "rage_finish1",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "very_rage_common_3": {
+            "c": "100%",
+            "v": "99"
+          },
+          "very_rage_common_4": {
+            "c": "100%",
+            "t": "3"
+          }
+        }
+      }
+    ],
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "cleanse",
+        "category": "debuff",
+        "type": "BT_REMOVE_BUFF",
+        "target": "enemy_team",
+        "buff": "very_rage_common_3",
+        "label": "SYS_BUFF_REMOVE_BUFF"
+      },
+      {
+        "family": "cc",
+        "category": "debuff",
+        "type": "BT_SEALED",
+        "target": "enemy_team",
+        "buff": "very_rage_common_4",
+        "tooltip": "1039",
+        "label": "SYS_BUFF_SEALED"
       }
     ]
   },

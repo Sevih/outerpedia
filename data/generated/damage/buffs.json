@@ -103606,6 +103606,185 @@
         "additiveAttack": true
       }
     ],
+    "chaoos_ksai_1": [
+      {
+        "level": 1,
+        "type": "BT_DOT_BLEED",
+        "targetType": "ENEMY_SKILL_TARGET",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 725,
+        "callerSkillType": "SKT_FIRST",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 4,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 3
+      }
+    ],
+    "chaoos_ksai_2": [
+      {
+        "level": 1,
+        "type": "BT_IMMEDIATELY_BLEED",
+        "targetType": "ENEMY_SKILL_TARGET",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "value": 500,
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH_IMMEDIATELY",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
+    "chaoos_ksai_3_1": [
+      {
+        "level": 1,
+        "type": "BT_DOT_BLEED",
+        "targetType": "ENEMY_SKILL_TARGET",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_ALL",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 725,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_START",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 3,
+        "turnDuration": 5,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 3
+      }
+    ],
+    "chaoos_ksai_3_2": [
+      {
+        "level": 1,
+        "type": "BT_DOT_BLEED",
+        "targetType": "ENEMY_SKILL_TARGET",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 725,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 5,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 3
+      }
+    ],
+    "chaoos_ksai_4_1": [
+      {
+        "level": 1,
+        "type": "BT_BLEED_ENHANCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "value": 2400,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "chaoos_ksai_4_2": [
+      {
+        "level": 1,
+        "type": "BT_ENHANCE_ALL",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "value": -900,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "chaoos_ksai_4_3": [
+      {
+        "level": 1,
+        "type": "BT_DMG_REDUCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 1000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "conditionType": "TARGET_HAS_BUFF",
+        "conditionValue": 3,
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "chaoos_ksai_4_4": [
+      {
+        "level": 1,
+        "type": "BT_DMG_REDUCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": -500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "conditionType": "TARGET_CLASS",
+        "conditionValue": 3,
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "chaoos_ksai_4_5": [
+      {
+        "level": 1,
+        "type": "BT_DOT_BLEED",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 725,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "TARGET_ELEMENT",
+        "conditionValue": 3,
+        "turnDuration": 3,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 3
+      }
+    ],
     "common_boss_monster_passive_01": [
       {
         "level": 1,

@@ -160714,6 +160714,101 @@
       }
     ]
   },
+  "76000101": {
+    "mode": "chaos_rift",
+    "name": {
+      "en": "Rift – Gustav",
+      "jp": "リフト - グスタフ",
+      "kr": "리프트 - 구스타프",
+      "zh": "裂隙 - 古斯塔夫",
+      "fr": "Faille – Gustav",
+      "es": "Grieta – Gustav"
+    },
+    "monsters": [
+      {
+        "id": "724024001",
+        "level": 100,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ]
+  },
+  "76000102": {
+    "mode": "chaos_rift",
+    "name": {
+      "en": "Rift – Giant Ruins Guardian",
+      "jp": "リフト - 巨大遺跡の守護者",
+      "kr": "리프트 - 거대 유적 수호자",
+      "zh": "裂隙 - 巨型遗迹守护者",
+      "fr": "Faille – Gardien géant des ruines",
+      "es": "Grieta – Guardián gigante de las ruinas"
+    },
+    "monsters": [
+      {
+        "id": "724044001",
+        "level": 100,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ]
+  },
+  "76000103": {
+    "mode": "chaos_rift",
+    "name": {
+      "en": "Rift – Reptil Slave Gladiator",
+      "jp": "リフト - 奴隷剣闘士レプタイル",
+      "kr": "리프트 - 렙틸 노예 검투사",
+      "zh": "裂隙 - 蜥蜴人奴隶角斗士",
+      "fr": "Faille – Gladiateur esclave reptil",
+      "es": "Grieta – Gladiador esclavo réptil"
+    },
+    "monsters": [
+      {
+        "id": "724014001",
+        "level": 100,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ]
+  },
+  "76000104": {
+    "mode": "chaos_rift",
+    "name": {
+      "en": "Rift – Schattenmeister Schwartz",
+      "jp": "リフト - シャッテンマイスター・シュヴァルツ",
+      "kr": "리프트 - 샤텐 마이스터 슈바르츠",
+      "zh": "裂隙 - 夜影团长施瓦兹",
+      "fr": "Faille – Schattenmeister Schwartz",
+      "es": "Grieta – Schattenmeister Schwartz"
+    },
+    "monsters": [
+      {
+        "id": "724104001",
+        "level": 100,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ]
+  },
+  "76000105": {
+    "mode": "chaos_rift",
+    "name": {
+      "en": "Rift – Chimera",
+      "jp": "リフト - キメラ",
+      "kr": "리프트 - 키메라",
+      "zh": "裂隙 - 奇美拉",
+      "fr": "Faille – Chimère",
+      "es": "Grieta – Quimera"
+    },
+    "monsters": [
+      {
+        "id": "724034002",
+        "level": 100,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ]
+  },
   "76000106": {
     "mode": "chaos_rift",
     "name": {
@@ -160733,6 +160828,101 @@
       },
       {
         "id": "724004002",
+        "level": 100,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ]
+  },
+  "76000107": {
+    "mode": "chaos_rift",
+    "name": {
+      "en": "Rift – Shadow of the Archdemon",
+      "jp": "リフト - 魔王の隻影",
+      "kr": "리프트 - 마왕의 그림자",
+      "zh": "裂隙 - 魔王弗洛森",
+      "fr": "Faille – Ombre de l'archidémon",
+      "es": "Grieta – Sombra del Archidemonio"
+    },
+    "monsters": [
+      {
+        "id": "724004004",
+        "level": 100,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ]
+  },
+  "76000108": {
+    "mode": "chaos_rift",
+    "name": {
+      "en": "Rift – Tyrant Toddler",
+      "jp": "リフト - タイラントの幼生",
+      "kr": "리프트 - 타일런트 유생체",
+      "zh": "裂隙 - 幼体泰兰特",
+      "fr": "Faille – Petit Tyran",
+      "es": "Grieta – Tyrant bebé"
+    },
+    "monsters": [
+      {
+        "id": "724076005",
+        "level": 100,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ]
+  },
+  "76000109": {
+    "mode": "chaos_rift",
+    "name": {
+      "en": "Rift – Leo",
+      "jp": "リフト - レオ",
+      "kr": "리프트 - 레오",
+      "zh": "裂隙 - 雷欧",
+      "fr": "Faille – Leo",
+      "es": "Grieta – Leo"
+    },
+    "monsters": [
+      {
+        "id": "722000042",
+        "level": 100,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ]
+  },
+  "76000110": {
+    "mode": "chaos_rift",
+    "name": {
+      "en": "Rift – Ksai",
+      "jp": "リフト - ザイ",
+      "kr": "리프트 - 크사이",
+      "zh": "裂隙 - 科赛",
+      "fr": "Faille – Ksai",
+      "es": "Grieta – Ksai"
+    },
+    "monsters": [
+      {
+        "id": "724054001",
+        "level": 100,
+        "hpLines": 50,
+        "role": "boss"
+      }
+    ]
+  },
+  "76000111": {
+    "mode": "chaos_rift",
+    "name": {
+      "en": "Rift – Demiurge Stella",
+      "jp": "リフト - デミウルゴス・ステラ",
+      "kr": "리프트 - 데미우르고스 스텔라",
+      "zh": "裂隙 - 创世之神斯黛拉",
+      "fr": "Faille – Démiurge Stella",
+      "es": "Grieta – Demiurge Stella"
+    },
+    "monsters": [
+      {
+        "id": "724004003",
         "level": 100,
         "hpLines": 50,
         "role": "boss"
