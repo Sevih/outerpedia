@@ -1,5 +1,5 @@
 {
-  "resVersion": "1.11.702",
+  "resVersion": "1.11.801",
   "characters": {
     "2000001": {
       "id": "2000001",
@@ -99601,7 +99601,7 @@
         },
         {
           "level": 2,
-          "damageFactor": 1270,
+          "damageFactor": 1170,
           "wgReduce": 2,
           "buffIds": ["2700056_1_1", "2700056_1_2", "2700056_1_3"],
           "cool": 0,
@@ -99609,7 +99609,7 @@
         },
         {
           "level": 3,
-          "damageFactor": 1270,
+          "damageFactor": 1320,
           "wgReduce": 2,
           "buffIds": ["2700056_1_1", "2700056_1_2", "2700056_1_3"],
           "cool": 0,
@@ -100504,7 +100504,7 @@
         },
         {
           "level": 2,
-          "damageFactor": 1270,
+          "damageFactor": 1170,
           "wgReduce": 2,
           "buffIds": ["2700056_u_1", "2700056_u_1_2", "2700056_1_1", "2700056_1_2", "2700056_1_3"],
           "cool": 0,
@@ -100512,7 +100512,7 @@
         },
         {
           "level": 3,
-          "damageFactor": 1270,
+          "damageFactor": 1320,
           "wgReduce": 2,
           "buffIds": ["2700056_u_1", "2700056_u_1_2", "2700056_1_1", "2700056_1_2", "2700056_1_3"],
           "cool": 0,
@@ -100618,7 +100618,7 @@
         },
         {
           "level": 2,
-          "damageFactor": 1270,
+          "damageFactor": 1170,
           "wgReduce": 2,
           "buffIds": [
             "2700056_u_1",
@@ -100633,7 +100633,7 @@
         },
         {
           "level": 3,
-          "damageFactor": 1270,
+          "damageFactor": 1320,
           "wgReduce": 2,
           "buffIds": [
             "2700056_u_1",
@@ -100745,7 +100745,7 @@
       "levels": [
         {
           "level": 1,
-          "damageFactor": 1580,
+          "damageFactor": 1579,
           "wgReduce": 1,
           "buffIds": [
             "2700056_u_1",
@@ -100760,7 +100760,7 @@
         },
         {
           "level": 2,
-          "damageFactor": 1715,
+          "damageFactor": 1579,
           "wgReduce": 2,
           "buffIds": [
             "2700056_u_1",
@@ -100775,7 +100775,7 @@
         },
         {
           "level": 3,
-          "damageFactor": 1715,
+          "damageFactor": 1729,
           "wgReduce": 2,
           "buffIds": [
             "2700056_u_1",
@@ -100790,7 +100790,7 @@
         },
         {
           "level": 4,
-          "damageFactor": 1985,
+          "damageFactor": 1879,
           "wgReduce": 2,
           "buffIds": [
             "2700056_u_1",
@@ -100805,7 +100805,7 @@
         },
         {
           "level": 5,
-          "damageFactor": 1985,
+          "damageFactor": 1879,
           "wgReduce": 2,
           "buffIds": [
             "2700056_u_1",

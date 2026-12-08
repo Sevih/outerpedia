@@ -4400,7 +4400,27 @@
       }
     },
     "ee": "2000040",
-    "recommendedSets": ["13", "3", "5"]
+    "recommendedSets": ["13", "3", "5"],
+    "appearances": ["2010040"],
+    "costumes": [
+      {
+        "id": "117",
+        "model": "2010040",
+        "name": {
+          "en": "Chainsaw Archdemon Mero",
+          "jp": "チェーンソーの魔王・メロ",
+          "kr": "톱날의 마왕 메로",
+          "zh": "电锯魔王梅罗",
+          "fr": "Mero, Archidémon à la tronçonneuse",
+          "es": "Mero, Archidemonio de la Motosierra"
+        },
+        "icon": "TI_Costume_Clothes_2000040_02",
+        "grade": "rare",
+        "sort": 1,
+        "source": "battlepass",
+        "art": true
+      }
+    ]
   },
   "2000041": {
     "id": "2000041",

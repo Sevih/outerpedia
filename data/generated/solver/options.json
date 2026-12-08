@@ -4555,6 +4555,366 @@
     "ap": "OAT_ADD",
     "v": 48
   },
+  "16001": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK"
+  },
+  "16002": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF"
+  },
+  "16003": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP"
+  },
+  "16004": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE"
+  },
+  "16005": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP"
+  },
+  "16006": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED"
+  },
+  "16011": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK"
+  },
+  "16012": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF"
+  },
+  "16013": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP"
+  },
+  "16014": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE"
+  },
+  "16015": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP"
+  },
+  "16016": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED"
+  },
+  "16021": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK"
+  },
+  "16022": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF"
+  },
+  "16023": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP"
+  },
+  "16024": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE"
+  },
+  "16025": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP"
+  },
+  "16026": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED"
+  },
+  "16031": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK"
+  },
+  "16032": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF"
+  },
+  "16033": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP"
+  },
+  "16034": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE"
+  },
+  "16035": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP"
+  },
+  "16036": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED"
+  },
+  "16041": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK"
+  },
+  "16042": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF"
+  },
+  "16043": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP"
+  },
+  "16044": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE"
+  },
+  "16045": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP"
+  },
+  "16046": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED"
+  },
+  "16101": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK"
+  },
+  "16102": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF"
+  },
+  "16103": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP"
+  },
+  "16104": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE"
+  },
+  "16105": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP"
+  },
+  "16106": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED"
+  },
+  "16111": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK"
+  },
+  "16112": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF"
+  },
+  "16113": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP"
+  },
+  "16114": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE"
+  },
+  "16115": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP"
+  },
+  "16116": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED"
+  },
+  "16121": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK"
+  },
+  "16122": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF"
+  },
+  "16123": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP"
+  },
+  "16124": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE"
+  },
+  "16125": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP"
+  },
+  "16126": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED"
+  },
+  "16131": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK"
+  },
+  "16132": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF"
+  },
+  "16133": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP"
+  },
+  "16134": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE"
+  },
+  "16135": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP"
+  },
+  "16136": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED"
+  },
+  "16141": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK"
+  },
+  "16142": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF"
+  },
+  "16143": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP"
+  },
+  "16144": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE"
+  },
+  "16145": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP"
+  },
+  "16146": {
+    "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED"
+  },
+  "16201": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK"
+  },
+  "16202": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF"
+  },
+  "16203": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP"
+  },
+  "16204": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE"
+  },
+  "16205": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP"
+  },
+  "16206": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED"
+  },
+  "16211": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK"
+  },
+  "16212": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF"
+  },
+  "16213": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP"
+  },
+  "16214": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE"
+  },
+  "16215": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP"
+  },
+  "16216": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED"
+  },
+  "16221": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK"
+  },
+  "16222": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF"
+  },
+  "16223": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP"
+  },
+  "16224": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE"
+  },
+  "16225": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP"
+  },
+  "16226": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED"
+  },
+  "16231": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK"
+  },
+  "16232": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF"
+  },
+  "16233": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP"
+  },
+  "16234": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE"
+  },
+  "16235": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP"
+  },
+  "16236": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED"
+  },
+  "16241": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK"
+  },
+  "16242": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF"
+  },
+  "16243": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP"
+  },
+  "16244": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE"
+  },
+  "16245": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP"
+  },
+  "16246": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED"
+  },
+  "16301": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK"
+  },
+  "16302": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF"
+  },
+  "16303": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP"
+  },
+  "16304": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE"
+  },
+  "16305": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP"
+  },
+  "16306": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED"
+  },
+  "16311": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK"
+  },
+  "16312": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF"
+  },
+  "16313": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP"
+  },
+  "16314": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE"
+  },
+  "16315": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP"
+  },
+  "16316": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED"
+  },
+  "16321": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK"
+  },
+  "16322": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF"
+  },
+  "16323": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP"
+  },
+  "16324": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE"
+  },
+  "16325": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP"
+  },
+  "16326": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED"
+  },
+  "16331": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK"
+  },
+  "16332": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF"
+  },
+  "16333": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP"
+  },
+  "16334": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE"
+  },
+  "16335": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP"
+  },
+  "16336": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED"
+  },
+  "16341": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK"
+  },
+  "16342": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF"
+  },
+  "16343": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP"
+  },
+  "16344": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE"
+  },
+  "16345": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP"
+  },
+  "16346": {
+    "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED"
+  },
   "20001": {
     "st": "ST_HIT_AP",
     "ap": "OAT_ADD",
@@ -5401,6 +5761,13 @@
     "f": 2,
     "max": 20,
     "buffId": "BID_CEQUIP_MAIN_DMG_LIGHT"
+  },
+  "20125": {
+    "st": "ST_KILL_AP",
+    "ap": "OAT_ADD",
+    "f": 2,
+    "max": 20,
+    "buffId": "BID_CEQUIP_MAIN_DMG_EARTH"
   },
   "20129": {
     "st": "ST_KILL_AP",
@@ -6653,5 +7020,1155 @@
     "st": "ST_SPEED",
     "ap": "OAT_ADD",
     "v": 3
+  },
+  "300000": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 100
+  },
+  "301000": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "302000": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 70
+  },
+  "303000": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "304000": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "320001": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 200
+  },
+  "320002": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 180
+  },
+  "320003": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 160
+  },
+  "320004": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 140
+  },
+  "320005": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 120
+  },
+  "320006": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 100
+  },
+  "320007": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "320008": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 60
+  },
+  "320009": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 40
+  },
+  "320010": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 20
+  },
+  "320011": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 200
+  },
+  "320012": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 180
+  },
+  "320013": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 160
+  },
+  "320014": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 140
+  },
+  "320015": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 120
+  },
+  "320016": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 100
+  },
+  "320017": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "320018": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 60
+  },
+  "320019": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 40
+  },
+  "320020": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 20
+  },
+  "320021": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 100
+  },
+  "320022": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 90
+  },
+  "320023": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "320024": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 70
+  },
+  "320025": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 60
+  },
+  "320026": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 50
+  },
+  "320027": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 40
+  },
+  "320028": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 30
+  },
+  "320029": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 20
+  },
+  "320030": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 10
+  },
+  "320031": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 300
+  },
+  "320032": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 270
+  },
+  "320033": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 240
+  },
+  "320034": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 210
+  },
+  "320035": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 180
+  },
+  "320036": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 150
+  },
+  "320037": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 120
+  },
+  "320038": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 90
+  },
+  "320039": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 60
+  },
+  "320040": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 30
+  },
+  "320041": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 300
+  },
+  "320042": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 270
+  },
+  "320043": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 240
+  },
+  "320044": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 210
+  },
+  "320045": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 180
+  },
+  "320046": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 150
+  },
+  "320047": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 120
+  },
+  "320048": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 90
+  },
+  "320049": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 60
+  },
+  "320050": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 30
+  },
+  "320051": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 300
+  },
+  "320052": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 270
+  },
+  "320053": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 240
+  },
+  "320054": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 210
+  },
+  "320055": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 180
+  },
+  "320056": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 150
+  },
+  "320057": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 120
+  },
+  "320058": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 90
+  },
+  "320059": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 60
+  },
+  "320060": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 30
+  },
+  "320061": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 300
+  },
+  "320062": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 270
+  },
+  "320063": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 240
+  },
+  "320064": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 210
+  },
+  "320065": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 180
+  },
+  "320066": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 150
+  },
+  "320067": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 120
+  },
+  "320068": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 90
+  },
+  "320069": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 60
+  },
+  "320070": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 30
+  },
+  "320071": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 200
+  },
+  "320072": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 180
+  },
+  "320073": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 160
+  },
+  "320074": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 140
+  },
+  "320075": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 120
+  },
+  "320076": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 100
+  },
+  "320077": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "320078": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 60
+  },
+  "320079": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 40
+  },
+  "320080": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 20
+  },
+  "320081": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 200
+  },
+  "320082": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 180
+  },
+  "320083": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 160
+  },
+  "320084": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 140
+  },
+  "320085": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 120
+  },
+  "320086": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 100
+  },
+  "320087": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "320088": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 60
+  },
+  "320089": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 40
+  },
+  "320090": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 20
+  },
+  "320091": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_1"
+  },
+  "320092": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_2"
+  },
+  "320093": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_3"
+  },
+  "320094": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_4"
+  },
+  "320095": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_5"
+  },
+  "320096": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_6"
+  },
+  "320097": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_7"
+  },
+  "320098": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_8"
+  },
+  "320099": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_9"
+  },
+  "320100": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_10"
+  },
+  "320101": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_1"
+  },
+  "320102": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_2"
+  },
+  "320103": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_3"
+  },
+  "320104": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_4"
+  },
+  "320105": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_5"
+  },
+  "320106": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_6"
+  },
+  "320107": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_7"
+  },
+  "320108": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_8"
+  },
+  "320109": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_9"
+  },
+  "320110": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_10"
+  },
+  "320111": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_1"
+  },
+  "320112": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_2"
+  },
+  "320113": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_3"
+  },
+  "320114": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_4"
+  },
+  "320115": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_5"
+  },
+  "320116": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_6"
+  },
+  "320117": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_7"
+  },
+  "320118": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_8"
+  },
+  "320119": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_9"
+  },
+  "320120": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_10"
+  },
+  "320121": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_1"
+  },
+  "320122": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_2"
+  },
+  "320123": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_3"
+  },
+  "320124": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_4"
+  },
+  "320125": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_5"
+  },
+  "320126": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_6"
+  },
+  "320127": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_7"
+  },
+  "320128": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_8"
+  },
+  "320129": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_9"
+  },
+  "320130": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_10"
+  },
+  "320131": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_1"
+  },
+  "320132": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_2"
+  },
+  "320133": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_3"
+  },
+  "320134": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_4"
+  },
+  "320135": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_5"
+  },
+  "320136": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_6"
+  },
+  "320137": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_7"
+  },
+  "320138": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_8"
+  },
+  "320139": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_9"
+  },
+  "320140": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_10"
+  },
+  "320141": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_1"
+  },
+  "320142": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_2"
+  },
+  "320143": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_3"
+  },
+  "320144": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_4"
+  },
+  "320145": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_5"
+  },
+  "320146": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_6"
+  },
+  "320147": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_7"
+  },
+  "320148": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_8"
+  },
+  "320149": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_9"
+  },
+  "320150": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_10"
+  },
+  "320151": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_1"
+  },
+  "320152": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_2"
+  },
+  "320153": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_3"
+  },
+  "320154": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_4"
+  },
+  "320155": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_5"
+  },
+  "320156": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_6"
+  },
+  "320157": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_7"
+  },
+  "320158": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_8"
+  },
+  "320159": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_9"
+  },
+  "320160": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_10"
+  },
+  "320161": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_1"
+  },
+  "320162": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_2"
+  },
+  "320163": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_3"
+  },
+  "320164": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_4"
+  },
+  "320165": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_5"
+  },
+  "320166": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_6"
+  },
+  "320167": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_7"
+  },
+  "320168": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_8"
+  },
+  "320169": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_9"
+  },
+  "320170": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_10"
+  },
+  "320171": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_1"
+  },
+  "320172": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_2"
+  },
+  "320173": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_3"
+  },
+  "320174": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_4"
+  },
+  "320175": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_5"
+  },
+  "320176": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_6"
+  },
+  "320177": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_7"
+  },
+  "320178": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_8"
+  },
+  "320179": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_9"
+  },
+  "320180": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_10"
+  },
+  "320181": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_1"
+  },
+  "320182": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_2"
+  },
+  "320183": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_3"
+  },
+  "320184": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_4"
+  },
+  "320185": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_5"
+  },
+  "320186": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_6"
+  },
+  "320187": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_7"
+  },
+  "320188": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_8"
+  },
+  "320189": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_9"
+  },
+  "320190": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_10"
+  },
+  "320191": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 100
+  },
+  "320192": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "320193": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 60
+  },
+  "320194": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 40
+  },
+  "320195": {
+    "st": "ST_ATK",
+    "ap": "OAT_RATE",
+    "v": 20
+  },
+  "320196": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 100
+  },
+  "320197": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "320198": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 60
+  },
+  "320199": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 40
+  },
+  "320200": {
+    "st": "ST_DEF",
+    "ap": "OAT_RATE",
+    "v": 20
+  },
+  "320201": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 50
+  },
+  "320202": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 40
+  },
+  "320203": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 30
+  },
+  "320204": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 20
+  },
+  "320205": {
+    "st": "ST_HP",
+    "ap": "OAT_RATE",
+    "v": 10
+  },
+  "320206": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 150
+  },
+  "320207": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 120
+  },
+  "320208": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 90
+  },
+  "320209": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 60
+  },
+  "320210": {
+    "st": "ST_DMG_BOOST",
+    "ap": "OAT_ADD",
+    "v": 30
+  },
+  "320211": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 150
+  },
+  "320212": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 120
+  },
+  "320213": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 90
+  },
+  "320214": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 60
+  },
+  "320215": {
+    "st": "ST_DMG_REDUCE_RATE",
+    "ap": "OAT_ADD",
+    "v": 30
+  },
+  "320216": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 150
+  },
+  "320217": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 120
+  },
+  "320218": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 90
+  },
+  "320219": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 60
+  },
+  "320220": {
+    "st": "ST_CRITICAL_DMG_RATE",
+    "ap": "OAT_ADD",
+    "v": 30
+  },
+  "320221": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 150
+  },
+  "320222": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 120
+  },
+  "320223": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 90
+  },
+  "320224": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 60
+  },
+  "320225": {
+    "st": "ST_E_CRI_DMG_REDUCE",
+    "ap": "OAT_ADD",
+    "v": 30
+  },
+  "320226": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 100
+  },
+  "320227": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "320228": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 60
+  },
+  "320229": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 40
+  },
+  "320230": {
+    "st": "ST_BUFF_CHANCE",
+    "ap": "OAT_RATE",
+    "v": 20
+  },
+  "320231": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 100
+  },
+  "320232": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 80
+  },
+  "320233": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 60
+  },
+  "320234": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 40
+  },
+  "320235": {
+    "st": "ST_BUFF_RESIST",
+    "ap": "OAT_RATE",
+    "v": 20
+  },
+  "320236": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_6"
+  },
+  "320237": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_7"
+  },
+  "320238": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_8"
+  },
+  "320239": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_9"
+  },
+  "320240": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_10"
+  },
+  "320241": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_6"
+  },
+  "320242": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_7"
+  },
+  "320243": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_8"
+  },
+  "320244": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_9"
+  },
+  "320245": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_10"
+  },
+  "320246": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_6"
+  },
+  "320247": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_7"
+  },
+  "320248": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_8"
+  },
+  "320249": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_9"
+  },
+  "320250": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_10"
+  },
+  "320251": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_6"
+  },
+  "320252": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_7"
+  },
+  "320253": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_8"
+  },
+  "320254": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_9"
+  },
+  "320255": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_10"
+  },
+  "320256": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_6"
+  },
+  "320257": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_7"
+  },
+  "320258": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_8"
+  },
+  "320259": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_9"
+  },
+  "320260": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_10"
+  },
+  "320261": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_6"
+  },
+  "320262": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_7"
+  },
+  "320263": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_8"
+  },
+  "320264": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_9"
+  },
+  "320265": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_10"
+  },
+  "320266": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_6"
+  },
+  "320267": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_7"
+  },
+  "320268": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_8"
+  },
+  "320269": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_9"
+  },
+  "320270": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_10"
+  },
+  "320271": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_6"
+  },
+  "320272": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_7"
+  },
+  "320273": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_8"
+  },
+  "320274": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_9"
+  },
+  "320275": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_10"
+  },
+  "320276": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_6"
+  },
+  "320277": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_7"
+  },
+  "320278": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_8"
+  },
+  "320279": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_9"
+  },
+  "320280": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_10"
+  },
+  "320281": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_6"
+  },
+  "320282": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_7"
+  },
+  "320283": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_8"
+  },
+  "320284": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_9"
+  },
+  "320285": {
+    "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_10"
   }
 }

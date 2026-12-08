@@ -7127,6 +7127,4080 @@
       }
     ]
   },
+  "33000": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "33100": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "33200": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "33300": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "33400": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 6,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 7,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 8,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 9,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "33500": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "33601": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "33602": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "33603": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "33604": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "33605": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "34000": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "34100": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "34200": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "34300": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "34400": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 2,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 3,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 4,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 5,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
   "2000001": {
     "name": null,
     "desc": null,
@@ -10968,6 +15042,38 @@
     ]
   },
   "2000124": {
+    "name": null,
+    "desc": null,
+    "levels": [
+      {
+        "level": 1,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      },
+      {
+        "level": 10,
+        "p2": null,
+        "p4": null,
+        "p2_desc": null,
+        "p4_desc": null,
+        "breakLimitCounts": [],
+        "ignoreLowSet": false,
+        "combatEffects": {
+          "p2": null,
+          "p4": null
+        }
+      }
+    ]
+  },
+  "2000125": {
     "name": null,
     "desc": null,
     "levels": [

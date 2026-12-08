@@ -485,6 +485,546 @@
     "canSell": false,
     "sellPrice": 0
   },
+  "16101": {
+    "name": "Crimson Dimension: Smite",
+    "icon": "TI_Prism_Fire_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16102": {
+    "name": "Crimson Dimension: Iron Wall",
+    "icon": "TI_Prism_Fire_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16103": {
+    "name": "Crimson Dimension: Amplification",
+    "icon": "TI_Prism_Fire_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16104": {
+    "name": "Crimson Dimension: Buffer",
+    "icon": "TI_Prism_Fire_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16105": {
+    "name": "Crimson Dimension: Vitality",
+    "icon": "TI_Prism_Fire_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16106": {
+    "name": "Crimson Dimension: Swiftness",
+    "icon": "TI_Prism_Fire_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16111": {
+    "name": "Azure Dimension: Smite",
+    "icon": "TI_Prism_Water_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16112": {
+    "name": "Azure Dimension: Iron Wall",
+    "icon": "TI_Prism_Water_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16113": {
+    "name": "Azure Dimension: Amplification",
+    "icon": "TI_Prism_Water_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16114": {
+    "name": "Azure Dimension: Buffer",
+    "icon": "TI_Prism_Water_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16115": {
+    "name": "Azure Dimension: Vitality",
+    "icon": "TI_Prism_Water_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16116": {
+    "name": "Azure Dimension: Swiftness",
+    "icon": "TI_Prism_Water_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16121": {
+    "name": "Jade Dimension: Smite",
+    "icon": "TI_Prism_Earth_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16122": {
+    "name": "Jade Dimension: Iron Wall",
+    "icon": "TI_Prism_Earth_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16123": {
+    "name": "Jade Dimension: Amplification",
+    "icon": "TI_Prism_Earth_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16124": {
+    "name": "Jade Dimension: Buffer",
+    "icon": "TI_Prism_Earth_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16125": {
+    "name": "Jade Dimension: Vitality",
+    "icon": "TI_Prism_Earth_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16126": {
+    "name": "Jade Dimension: Swiftness",
+    "icon": "TI_Prism_Earth_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16131": {
+    "name": "Platinum Dimension: Smite",
+    "icon": "TI_Prism_Light_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16132": {
+    "name": "Platinum Dimension: Iron Wall",
+    "icon": "TI_Prism_Light_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16133": {
+    "name": "Platinum Dimension: Amplification",
+    "icon": "TI_Prism_Light_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16134": {
+    "name": "Platinum Dimension: Buffer",
+    "icon": "TI_Prism_Light_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16135": {
+    "name": "Platinum Dimension: Vitality",
+    "icon": "TI_Prism_Light_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16136": {
+    "name": "Platinum Dimension: Swiftness",
+    "icon": "TI_Prism_Light_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16141": {
+    "name": "Stormcloud Dimension: Smite",
+    "icon": "TI_Prism_Dark_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16142": {
+    "name": "Stormcloud Dimension: Iron Wall",
+    "icon": "TI_Prism_Dark_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16143": {
+    "name": "Stormcloud Dimension: Amplification",
+    "icon": "TI_Prism_Dark_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16144": {
+    "name": "Stormcloud Dimension: Buffer",
+    "icon": "TI_Prism_Dark_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16145": {
+    "name": "Stormcloud Dimension: Vitality",
+    "icon": "TI_Prism_Dark_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16146": {
+    "name": "Stormcloud Dimension: Swiftness",
+    "icon": "TI_Prism_Dark_Singularity",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16301": {
+    "name": "Crimson Chaos: Smite",
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16302": {
+    "name": "Crimson Chaos: Iron Wall",
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16303": {
+    "name": "Crimson Chaos: Amplification",
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16304": {
+    "name": "Crimson Chaos: Buffer",
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16305": {
+    "name": "Crimson Chaos: Vitality",
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16306": {
+    "name": "Crimson Chaos: Swiftness",
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_FIRE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16311": {
+    "name": "Azure Chaos: Smite",
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16312": {
+    "name": "Azure Chaos: Iron Wall",
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16313": {
+    "name": "Azure Chaos: Amplification",
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16314": {
+    "name": "Azure Chaos: Buffer",
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16315": {
+    "name": "Azure Chaos: Vitality",
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16316": {
+    "name": "Azure Chaos: Swiftness",
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_WATER",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16321": {
+    "name": "Jade Chaos: Smite",
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16322": {
+    "name": "Jade Chaos: Iron Wall",
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16323": {
+    "name": "Jade Chaos: Amplification",
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16324": {
+    "name": "Jade Chaos: Buffer",
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16325": {
+    "name": "Jade Chaos: Vitality",
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16326": {
+    "name": "Jade Chaos: Swiftness",
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_EARTH",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16331": {
+    "name": "Platinum Chaos: Smite",
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16332": {
+    "name": "Platinum Chaos: Iron Wall",
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16333": {
+    "name": "Platinum Chaos: Amplification",
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16334": {
+    "name": "Platinum Chaos: Buffer",
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16335": {
+    "name": "Platinum Chaos: Vitality",
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16336": {
+    "name": "Platinum Chaos: Swiftness",
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_LIGHT",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16341": {
+    "name": "Stormcloud Chaos: Smite",
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16342": {
+    "name": "Stormcloud Chaos: Iron Wall",
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16343": {
+    "name": "Stormcloud Chaos: Amplification",
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16344": {
+    "name": "Stormcloud Chaos: Buffer",
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16345": {
+    "name": "Stormcloud Chaos: Vitality",
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
+  "16346": {
+    "name": "Stormcloud Chaos: Swiftness",
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "itemType": "IT_GEM",
+    "itemSubType": "ITS_ASTRAL_PRISM_DARK",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 10000
+  },
   "20001": {
     "name": "Sandwich",
     "icon": "TI_Item_Growth_Potion_01",
@@ -1880,6 +2420,15 @@
     "canSell": true,
     "sellPrice": 300
   },
+  "23048": {
+    "name": "Vow to Mero",
+    "icon": "TI_present_Max_Public",
+    "itemType": "IT_PRESENT",
+    "itemSubType": "ITS_PRESENT_MAX",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 300
+  },
   "24001": {
     "name": "Proof of Destiny",
     "icon": "TI_Gift_Cost_01",
@@ -1906,6 +2455,15 @@
     "grade": "IG_RARE",
     "canSell": true,
     "sellPrice": 1000
+  },
+  "24004": {
+    "name": "Token of Potential",
+    "icon": "TI_Personal_Gift",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_CRAFT_GIFT",
+    "grade": "IG_RARE",
+    "canSell": false,
+    "sellPrice": 0
   },
   "25001": {
     "name": "High-Precision Chip",
@@ -6956,6 +7514,42 @@
     "canSell": false,
     "sellPrice": 0
   },
+  "30581": {
+    "name": "Lobby - Holy Night at Camp",
+    "icon": "TI_BOX_LOBBY_SEASONAL_010",
+    "itemType": "IT_BOX",
+    "itemSubType": "ITS_BOX_TYPE_RANDOM",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "30582": {
+    "name": "Lobby Mascot – Chibi Santa Sweetheart Luna",
+    "icon": "TI_BOX_FIGURE_21",
+    "itemType": "IT_BOX",
+    "itemSubType": "ITS_BOX_TYPE_RANDOM",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "30583": {
+    "name": "Prism Blueprint Selection Chest",
+    "icon": "TI_Common_Box05",
+    "itemType": "IT_BOX",
+    "itemSubType": "ITS_BOX_TYPE_RANDOM",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "30584": {
+    "name": "Epic Chaos Module Selection Chest",
+    "icon": "TI_Common_Box04",
+    "itemType": "IT_BOX",
+    "itemSubType": "ITS_BOX_TYPE_CHOICE_ITEM",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
   "40001": {
     "name": "Lobby Background: Magnolia City",
     "icon": "TI_Common_Box03",
@@ -7595,11 +8189,119 @@
     "canSell": false,
     "sellPrice": 0
   },
+  "51001": {
+    "name": "Token of Potential",
+    "icon": "TI_Personal_Gift",
+    "itemType": "IT_BOX",
+    "itemSubType": "ITS_BOX_TYPE_CHOICE_CHAR_PERSONAL_PIECE",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "51002": {
+    "name": "Fragment of Potential",
+    "icon": "TI_Material_Personal_Gift_Craft",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_CRAFT",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
   "60001": {
     "name": "Fusion-Type Core",
     "icon": "TI_Item_CoreMerged",
     "itemType": "IT_MATERIAL",
     "itemSubType": "ITS_MATERIAL_CHAR_CORE_FUSION",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "61006": {
+    "name": "Crimson Prism Blueprint [Dimensional Singularity]",
+    "icon": "TI_BluePrint_Fire_Singularity",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_PRISM_RECIPE",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "61007": {
+    "name": "Azure Prism Blueprint [Dimensional Singularity]",
+    "icon": "TI_BluePrint_Water_Singularity",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_PRISM_RECIPE",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "61008": {
+    "name": "Jade Prism Blueprint [Dimensional Singularity]",
+    "icon": "TI_BluePrint_Earth_Singularity",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_PRISM_RECIPE",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "61009": {
+    "name": "Platinum Prism Blueprint [Dimensional Singularity]",
+    "icon": "TI_BluePrint_Light_Singularity",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_PRISM_RECIPE",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "61010": {
+    "name": "Stormcloud Prism Blueprint [Dimensional Singularity]",
+    "icon": "TI_BluePrint_Dark_Singularity",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_PRISM_RECIPE",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "61016": {
+    "name": "Crimson Prism Blueprint [Chaos Rift]",
+    "icon": "TI_BluePrint_Fire_Chaos_Rift",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_PRISM_RECIPE",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "61017": {
+    "name": "Azure Prism Blueprint [Chaos Rift]",
+    "icon": "TI_BluePrint_Water_Chaos_Rift",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_PRISM_RECIPE",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "61018": {
+    "name": "Jade Prism Blueprint [Chaos Rift]",
+    "icon": "TI_BluePrint_Earth_Chaos_Rift",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_PRISM_RECIPE",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "61019": {
+    "name": "Platinum Prism Blueprint [Chaos Rift]",
+    "icon": "TI_BluePrint_Light_Chaos_Rift",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_PRISM_RECIPE",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "61020": {
+    "name": "Stormcloud Prism Blueprint [Chaos Rift]",
+    "icon": "TI_BluePrint_Dark_Chaos_Rift",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MATERIAL_PRISM_RECIPE",
     "grade": "IG_UNIQUE",
     "canSell": false,
     "sellPrice": 0
@@ -7639,6 +8341,186 @@
     "grade": "IG_NORMAL",
     "canSell": false,
     "sellPrice": 0
+  },
+  "300000": {
+    "name": "Chaos Reactor",
+    "icon": "TI_Reactor_Attack",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_REACTOR",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 20000
+  },
+  "300003": {
+    "name": "Starter Reactor Ver. 1.0",
+    "icon": "TI_Reactor_Attack",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_REACTOR",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 20000
+  },
+  "301000": {
+    "name": "Chaos Reactor",
+    "icon": "TI_Reactor_Attack",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_REACTOR",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
+  },
+  "301001": {
+    "name": "Chaos Reactor",
+    "icon": "TI_Reactor_Attack",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_REACTOR",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
+  },
+  "310000": {
+    "name": "Chaos Module – Striker",
+    "icon": "TI_Module_Attack",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 20000
+  },
+  "310001": {
+    "name": "Chaos Module – Defender",
+    "icon": "TI_Module_Defense",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 20000
+  },
+  "310002": {
+    "name": "Chaos Module – Ranger",
+    "icon": "TI_Module_Speed",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 20000
+  },
+  "310003": {
+    "name": "Chaos Module – Mage",
+    "icon": "TI_Module_Magic",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 20000
+  },
+  "310004": {
+    "name": "Chaos Module – Healer",
+    "icon": "TI_Module_Recover",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 20000
+  },
+  "310005": {
+    "name": "Starter Module Ver. 1.0",
+    "icon": "TI_Module_Attack",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_UNIQUE",
+    "canSell": true,
+    "sellPrice": 20000
+  },
+  "311000": {
+    "name": "Chaos Module – Striker",
+    "icon": "TI_Module_Attack",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
+  },
+  "311001": {
+    "name": "Chaos Module – Defender",
+    "icon": "TI_Module_Defense",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
+  },
+  "311002": {
+    "name": "Chaos Module – Ranger",
+    "icon": "TI_Module_Speed",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
+  },
+  "311003": {
+    "name": "Chaos Module – Mage",
+    "icon": "TI_Module_Magic",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
+  },
+  "311004": {
+    "name": "Chaos Module – Healer",
+    "icon": "TI_Module_Recover",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
+  },
+  "312000": {
+    "name": "Chaos Module – Striker",
+    "icon": "TI_Module_Attack",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
+  },
+  "312001": {
+    "name": "Chaos Module – Defender",
+    "icon": "TI_Module_Defense",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
+  },
+  "312002": {
+    "name": "Chaos Module – Ranger",
+    "icon": "TI_Module_Speed",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
+  },
+  "312003": {
+    "name": "Chaos Module – Mage",
+    "icon": "TI_Module_Magic",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
+  },
+  "312004": {
+    "name": "Chaos Module – Healer",
+    "icon": "TI_Module_Recover",
+    "itemType": "IT_EQUIP",
+    "itemSubType": "ITS_EQUIP_CHAOS_MODULE",
+    "grade": "IG_RARE",
+    "canSell": true,
+    "sellPrice": 5000
   },
   "500001": {
     "name": "Growth Support Chest I",

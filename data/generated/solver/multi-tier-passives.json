@@ -2909,6 +2909,21 @@
       }
     ]
   },
+  "2000125": {
+    "name": "Santa Sweetheart Luna's Exclusive Equipment",
+    "tiers": [
+      {
+        "unlockLevel": 1,
+        "isAdd": false,
+        "desc": "When using <color=#28d9ed>Gifty Holiday</color>, increases the caster’s Attack by <color=#28d9ed>+15%</color> (stacks up to 3 times)."
+      },
+      {
+        "unlockLevel": 10,
+        "isAdd": true,
+        "desc": "Increases Priority by <color=#28d9ed>+60%</color> when hit (Activated once every 4 turns)."
+      }
+    ]
+  },
   "2000129": {
     "name": "Demiurge Saeran's Exclusive Equipment",
     "tiers": [
