@@ -138,12 +138,12 @@ export const LABELS = {
     es: 'Los tres árboles al máximo, para un héroe',
   },
   pgTokens: {
-    en: "Enhancing costs {I-I/Token of Potential} and Gold. Fragments of Potential come from Chaos Rift; craft them into Tokens of Potential at Kate's Workshop in your Base, under Craft Consumable > Special Enhancement: 1 {I-I/Fragment of Potential} and 5,000 {I-I/Gold} per Token.",
-    jp: '強化には{I-I/Token of Potential}とゴールドが必要です。カオスリフトで入手した力量のかけらは、アジトのケイトの鍛冶工房にある「素材作成 > 特殊強化」で力量の証に加工できます。証1個につき{I-I/Fragment of Potential}1個と5,000{I-I/Gold}が必要です。',
-    kr: '강화에는 {I-I/Token of Potential}과 골드가 필요합니다. 카오스 리프트에서 얻은 역량의 편린은 아지트의 케이트 공방 내 「소모품 제작 > 특수 강화」에서 역량의 증표로 제작할 수 있습니다. 증표 1개에 {I-I/Fragment of Potential} 1개와 5,000 {I-I/Gold}가 필요합니다.',
-    zh: '强化需要{I-I/Token of Potential}和金币。在混沌裂隙中获得的实力碎片，可在基地凯特工坊的“消耗品制作 > 特殊强化”中制作成实力之证：每个需要1个{I-I/Fragment of Potential}和5,000{I-I/Gold}。',
-    fr: "L'amélioration coûte des {I-I/Token of Potential} et de l'Or. Les Fragments de potentiel s'obtiennent dans la Faille du chaos ; transformez-les en Insignes de potentiel à l'atelier de Kate, dans votre base, via « Conso. artisanaux > Bonus spéciale » : 1 {I-I/Fragment of Potential} et 5 000 {I-I/Gold} par Insigne.",
-    es: 'La mejora cuesta {I-I/Token of Potential} y Oro. Los Fragmentos de potencial se obtienen en la Grieta del Caos; conviértelos en Emblemas de potencial en el Taller de Kate de tu Base, desde «Crear Consumible > Mejora especial»: 1 {I-I/Fragment of Potential} y 5.000 {I-I/Gold} por Emblema.',
+    en: "Enhancing costs {I-I/Token of Potential} and Gold. Fragments of Potential come from Chaos Rift; craft them into Tokens of Potential at Kate's Workshop in your Base, under Craft Consumable > Special Enhancement: 1 {I-I/Fragment of Potential} and 5,000 {I-I/Gold} per Token, up to 300 Tokens of Potential per week.",
+    jp: '強化には{I-I/Token of Potential}とゴールドが必要です。カオスリフトで入手した力量のかけらは、アジトのケイトの鍛冶工房にある「素材作成 > 特殊強化」で力量の証に加工できます。証1個につき{I-I/Fragment of Potential}1個と5,000{I-I/Gold}が必要で、作成できるのは週300個までです。',
+    kr: '강화에는 {I-I/Token of Potential}과 골드가 필요합니다. 카오스 리프트에서 얻은 역량의 편린은 아지트의 케이트 공방 내 「소모품 제작 > 특수 강화」에서 역량의 증표로 제작할 수 있습니다. 증표 1개에 {I-I/Fragment of Potential} 1개와 5,000 {I-I/Gold}가 필요하며, 주당 최대 300개까지 제작할 수 있습니다.',
+    zh: '强化需要{I-I/Token of Potential}和金币。在混沌裂隙中获得的实力碎片，可在基地凯特工坊的“消耗品制作 > 特殊强化”中制作成实力之证：每个需要1个{I-I/Fragment of Potential}和5,000{I-I/Gold}，每周最多可制作300个。',
+    fr: "L'amélioration coûte des {I-I/Token of Potential} et de l'Or. Les Fragments de potentiel s'obtiennent dans la Faille du chaos ; transformez-les en Insignes de potentiel à l'atelier de Kate, dans votre base, via « Conso. artisanaux > Bonus spéciale » : 1 {I-I/Fragment of Potential} et 5 000 {I-I/Gold} par Insigne, dans la limite de 300 Insignes de potentiel par semaine.",
+    es: 'La mejora cuesta {I-I/Token of Potential} y Oro. Los Fragmentos de potencial se obtienen en la Grieta del Caos; conviértelos en Emblemas de potencial en el Taller de Kate de tu Base, desde «Crear Consumible > Mejora especial»: 1 {I-I/Fragment of Potential} y 5.000 {I-I/Gold} por Emblema, hasta 300 Emblemas de potencial por semana.',
   },
   tabGear: { en: 'Gear', jp: '装備', kr: '장비', zh: '装备', fr: 'Gear', es: 'Gear' },
 
