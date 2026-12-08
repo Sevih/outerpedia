@@ -14,8 +14,8 @@
  * Ce qui s'y lit :
  *   - le parcours : `encounters.json` par id de donjon, les donjons PEUPLÉS,
  *     hors `EXCLUDED_MODES` et hors `retired` ;
- *   - les familles : `normal` / `normal_hard` → « Story », `origin` /
- *     `origin_hard` → « Origin Story » (`storyFamilyOf`), toujours en tête et
+ *   - les familles : `normal` / `normal_hard` / `normal_very_hard` →
+ *     « Story », `origin` / `origin_hard` / `origin_very_hard` → « Origin Story » (`storyFamilyOf`), toujours en tête et
  *     dans cet ordre ; `raid_1` / `raid_2` → « Special Request », à sa place ;
  *   - la fusion : les slugs qui portent le même libellé font UN groupe
  *     (`tower`, `tower_hard`, `tower_very_hard` → « Skyward Tower ») ;

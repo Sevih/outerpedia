@@ -903,7 +903,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
           ? {
               story: {
                 family: fam.family,
-                hard: fam.hard,
+                difficulty: fam.difficulty,
                 season: ref.season,
                 episode: ref.episode,
                 episodeName: ref.area ? lRec(ref.area, lang) || ref.area.en : '',
@@ -1088,6 +1088,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       familyOrigin: famLabel('origin', 'origin'),
       diffNormal: t('guides.difficulty.normal'),
       diffHard: t('guides.difficulty.hard'),
+      diffVeryHard: t('guides.difficulty.very_hard'),
       back: t(k('target.back')),
       seasonTpl,
       episode: episodeLbl,

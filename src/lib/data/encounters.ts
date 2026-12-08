@@ -59,15 +59,20 @@ export function getEncounter(id: string): DungeonRef | undefined {
  * (datagen/generators/encounters.ts, même liste) : DM_NORMAL est éclaté par
  * type de zone en story COURANTE (`normal`/`normal_hard`, zones refondues
  * AGT_NEW_*) et ORIGIN STORY (`origin`/`origin_hard`, zones historiques
- * S1-S4). `undefined` hors histoire.
+ * S1-S4), chacune en trois difficultés depuis le patch 1.4.23
+ * (`normal_very_hard`, `origin_very_hard`). `undefined` hors histoire.
  */
+export type StoryDifficulty = 'normal' | 'hard' | 'very_hard';
+
 export function storyFamilyOf(
   mode: string,
-): { family: 'story' | 'origin'; hard: boolean } | undefined {
-  if (mode === 'normal' || mode === 'normal_hard')
-    return { family: 'story', hard: mode === 'normal_hard' };
-  if (mode === 'origin' || mode === 'origin_hard')
-    return { family: 'origin', hard: mode === 'origin_hard' };
+): { family: 'story' | 'origin'; difficulty: StoryDifficulty } | undefined {
+  if (mode === 'normal') return { family: 'story', difficulty: 'normal' };
+  if (mode === 'normal_hard') return { family: 'story', difficulty: 'hard' };
+  if (mode === 'normal_very_hard') return { family: 'story', difficulty: 'very_hard' };
+  if (mode === 'origin') return { family: 'origin', difficulty: 'normal' };
+  if (mode === 'origin_hard') return { family: 'origin', difficulty: 'hard' };
+  if (mode === 'origin_very_hard') return { family: 'origin', difficulty: 'very_hard' };
   return undefined;
 }
 

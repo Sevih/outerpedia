@@ -12,6 +12,7 @@ import { EquipmentIcon } from '@/components/equipment/EquipmentIcon';
 import { SearchField } from '@/components/character/filters/FilterAtoms';
 import { GameText } from '@/components/ui/GameText';
 import type { DcGear, DcLabels, DcSet, DcTarget, SetPick } from './contracts';
+import type { StoryDifficulty } from '@/lib/data/encounters';
 import {
   Eyebrow,
   MonsterPortrait,
@@ -329,7 +330,7 @@ export function SetsSlot({
  * pas seulement le boss). Les stages sans combat n'existent pas dans la
  * donnée (aucun spawn) : rien à masquer.
  */
-function StoryTargetBrowser({
+export function StoryTargetBrowser({
   entries,
   labels,
   onPick,
@@ -349,14 +350,17 @@ function StoryTargetBrowser({
   onSeason: (n: number | null) => void;
   onEpisode: (n: number | null) => void;
 }) {
-  const [hard, setHard] = useState(false);
+  const [difficulty, setDifficulty] = useState<StoryDifficulty>('normal');
+  const hard = difficulty !== 'normal';
   /** Stage déplié (id de donjon) — accordéon des vagues. */
   const [openStage, setOpenStage] = useState<string | null>(null);
 
-  // Difficulté courante : Normal et Hard sont des DONJONS distincts (ids
-  // disjoints), la sélection saison/épisode survit au toggle (mêmes numéros
-  // des deux côtés), le stage déplié non.
-  const pool = entries.filter((tg) => tg.story?.hard === hard);
+  // Difficulté courante : Normal, Hard et Very Hard sont des DONJONS distincts
+  // (ids disjoints), la sélection saison/épisode survit au toggle (mêmes
+  // numéros des deux côtés), le stage déplié non. Very Hard n'est proposé que
+  // si la famille a des stages Very Hard (1.4.23 : l'Origin seulement).
+  const hasVeryHard = entries.some((tg) => tg.story?.difficulty === 'very_hard');
+  const pool = entries.filter((tg) => tg.story?.difficulty === difficulty);
   const seasons = [...new Set(pool.map((tg) => tg.story!.season))].sort((a, b) => a - b);
   const inSeason = season != null ? pool.filter((tg) => tg.story!.season === season) : [];
   const inEpisode = episode != null ? inSeason.filter((tg) => tg.story!.episode === episode) : [];
@@ -408,7 +412,7 @@ function StoryTargetBrowser({
         <button
           type="button"
           onClick={() => {
-            setHard(false);
+            setDifficulty('normal');
             setOpenStage(null);
           }}
           className={`cursor-pointer px-3 py-1.5 font-semibold transition ${
@@ -420,15 +424,33 @@ function StoryTargetBrowser({
         <button
           type="button"
           onClick={() => {
-            setHard(true);
+            setDifficulty('hard');
             setOpenStage(null);
           }}
           className={`cursor-pointer px-3 py-1.5 font-semibold transition ${
-            hard ? 'bg-danger text-on-vivid' : 'text-content-muted hover:bg-surface-raised/60'
+            difficulty === 'hard'
+              ? 'bg-danger text-on-vivid'
+              : 'text-content-muted hover:bg-surface-raised/60'
           }`}
         >
           {labels.target.diffHard}
         </button>
+        {hasVeryHard && (
+          <button
+            type="button"
+            onClick={() => {
+              setDifficulty('very_hard');
+              setOpenStage(null);
+            }}
+            className={`cursor-pointer px-3 py-1.5 font-semibold transition ${
+              difficulty === 'very_hard'
+                ? 'bg-danger text-on-vivid'
+                : 'text-content-muted hover:bg-surface-raised/60'
+            }`}
+          >
+            {labels.target.diffVeryHard}
+          </button>
+        )}
       </div>
 
       {season == null ? (

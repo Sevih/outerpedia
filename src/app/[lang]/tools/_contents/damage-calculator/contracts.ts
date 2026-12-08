@@ -5,6 +5,7 @@
  * 25/08/2026 (découpage mécanique, contenu inchangé).
  */
 import type { Lang } from '@/lib/i18n/config';
+import type { StoryDifficulty } from '@/lib/data/encounters';
 import type { TargetStatChannel, TargetStatKey } from '@/lib/damage/inputs';
 
 /** Palier de transcendance (forme compacte de `TranscendTierView`) — la rangée
@@ -244,14 +245,14 @@ export interface DcTarget {
   passives?: DcBossPassive[];
   /**
    * Navigation du picker VISUEL de l'histoire (modes story/origin story,
-   * demande Sevih 06/08/2026) : toggle Normal/Hard → saisons → épisodes →
+   * demande Sevih 06/08/2026) : toggle Normal/Hard/Very Hard → saisons → épisodes →
    * stages → vagues. Absent hors histoire — ces modes gardent la cascade de
    * selects en attendant leur propre visuel.
    */
   story?: {
     /** `story` = la story courante (refonte) ; `origin` = l'Origin Story. */
     family: 'story' | 'origin';
-    hard: boolean;
+    difficulty: StoryDifficulty;
     season: number;
     episode: number;
     /** Titre localisé de l'épisode (la zone : « Outer City »). */
@@ -368,6 +369,7 @@ export interface DcLabels {
     familyOrigin: string;
     diffNormal: string;
     diffHard: string;
+    diffVeryHard: string;
     back: string;
     /** Gabarit « Saison {n} ». */
     seasonTpl: string;

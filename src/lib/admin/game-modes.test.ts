@@ -214,3 +214,18 @@ describe('gameModeGroups — les modes de jeu, comme le damage calc les liste', 
     expect(slugs.filter((s) => !storyFamilyOf(s) && !withBoss.has(s))).toEqual([]);
   });
 });
+
+describe('storyFamilyOf : les six slugs story', () => {
+  it('famille et difficulté', () => {
+    expect(storyFamilyOf('normal')).toEqual({ family: 'story', difficulty: 'normal' });
+    expect(storyFamilyOf('normal_hard')).toEqual({ family: 'story', difficulty: 'hard' });
+    expect(storyFamilyOf('normal_very_hard')).toEqual({ family: 'story', difficulty: 'very_hard' });
+    expect(storyFamilyOf('origin')).toEqual({ family: 'origin', difficulty: 'normal' });
+    expect(storyFamilyOf('origin_hard')).toEqual({ family: 'origin', difficulty: 'hard' });
+    expect(storyFamilyOf('origin_very_hard')).toEqual({
+      family: 'origin',
+      difficulty: 'very_hard',
+    });
+    expect(storyFamilyOf('raid_1')).toBeUndefined();
+  });
+});

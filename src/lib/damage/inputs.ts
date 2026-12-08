@@ -355,17 +355,20 @@ function archiveRateFor(slug: string, codexLevel: number, growth: DamageGrowthDa
 // ── Buff de guilde (spec § 16.2 — event buff MAX_HP, prouvé binaire) ────────
 
 /**
- * Slug de mode d'encounters → `DUNGEON_MODE` brut. Les QUATRE slugs story
- * (`normal`, `normal_hard`, `origin`, `origin_hard` — DM_NORMAL éclaté par
- * type de zone AreaTemplet, cf. STORY_MODES du générateur encounters) sont le
- * MÊME mode DM_NORMAL ; tous les autres slugs sont l'enum en minuscules sans
+ * Slug de mode d'encounters → `DUNGEON_MODE` brut. Les SIX slugs story
+ * (`normal`, `normal_hard`, `normal_very_hard`, `origin`, `origin_hard`,
+ * `origin_very_hard` — DM_NORMAL éclaté par type de zone AreaTemplet, cf.
+ * STORY_MODES du générateur encounters ; Very Hard ajoutés au patch 1.4.23)
+ * sont le MÊME mode DM_NORMAL ; tous les autres slugs sont l'enum en minuscules sans
  * préfixe (vérifié sur la liste 1.4.9 — qui ne connaît ni AGT_NEW_* ni
  * l'Origin Story : découpage purement site).
  */
 export function dungeonModeOf(encounterMode: string): string {
   return encounterMode === 'normal_hard' ||
+    encounterMode === 'normal_very_hard' ||
     encounterMode === 'origin' ||
-    encounterMode === 'origin_hard'
+    encounterMode === 'origin_hard' ||
+    encounterMode === 'origin_very_hard'
     ? 'DM_NORMAL'
     : `DM_${encounterMode.toUpperCase()}`;
 }

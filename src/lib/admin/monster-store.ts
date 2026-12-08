@@ -69,6 +69,8 @@ let siteIdsCache: { stamp: string; ids: Set<string> } | undefined;
 const NON_SITE_MODES = new Set([
   'normal', // story principale (refonte, zones AGT_NEW_*)
   'origin', // Origin Story (l'histoire d'avant la refonte, même statut éditorial)
+  // Choix éditorial (1.4.23) : `normal_very_hard` et `origin_very_hard` ne sont
+  // PAS ici — comme les `_hard`, le site les sert (damage calc), donc inclus.
   'adventure_mission', // missions de story
   'sidestory',
   'tutorial',
