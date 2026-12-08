@@ -13,7 +13,7 @@
  *
  * POURQUOI. Un agent qui retouche l'interface ne regarde pas l'écran : ce script
  * est son œil. Il suppose un quick DÉJÀ lancé — à part, sans jeton ni poste
- * déclaré : `DISCORD_BOT_TOKEN= DEV_PEERS= QUICK_PORT=4799 pnpm quick --no-open`.
+ * déclaré : `QUICK_AUTO_NEWS=0 DISCORD_BOT_TOKEN= DEV_PEERS= QUICK_PORT=4799 pnpm quick --no-open`.
  *
  * COMMENT. Firefox sans tête prend sa capture à l'événement `load`, donc AVANT
  * que la page ait reçu ses données : tables et listes seraient vides. Un petit
@@ -232,7 +232,7 @@ async function main() {
   if (!html)
     throw new Error(
       `quick ne répond pas sur http://127.0.0.1:${port}/ — le lancer d'abord, à part :\n` +
-        `  DISCORD_BOT_TOKEN= DEV_PEERS= QUICK_PORT=${port} pnpm quick --no-open`,
+        `  QUICK_AUTO_NEWS=0 DISCORD_BOT_TOKEN= DEV_PEERS= QUICK_PORT=${port} pnpm quick --no-open`,
     );
   const known = tabsOf(html);
   const tabs = values.tabs ? values.tabs.split(',').filter(Boolean) : known;

@@ -250,8 +250,10 @@ export function commitPlan(body: unknown): Planned {
  * « notes de patch » coché. D'où un BOUTON et non un lancement au démarrage
  * de quick : un commit sans geste n'est pas voulu.
  */
-export function newsPlan(): Plan {
-  return { label: 'notes de patch (getNews)', args: ['getNews'] };
+export function newsPlan(opts: { noCommit?: boolean } = {}): Plan {
+  return opts.noCommit
+    ? { label: 'notes de patch (getNews, sans commit)', args: ['getNews', '--no-commit'] }
+    : { label: 'notes de patch (getNews)', args: ['getNews'] };
 }
 
 /** La commande telle qu'on la taperait : un argument à espaces entre guillemets. */

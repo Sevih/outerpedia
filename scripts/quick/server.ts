@@ -44,6 +44,7 @@
  */
 // EN PREMIER, avant tout import qui tirerait l'admin : cf. `env.ts`.
 import { LAUNCH_ENV } from './env';
+import { startAutoNews } from './auto-news';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
@@ -1452,6 +1453,7 @@ server.on('listening', () => {
   if (PEERS.length)
     console.log(`        https://${QUICK_HOST}/ depuis les deux PC (${PEERS.join(', ')})`);
   if (!RESTARTED && !process.argv.includes('--no-open')) openBrowser();
+  startAutoNews();
 });
 
 listen();
