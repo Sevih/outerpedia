@@ -1,6 +1,6 @@
 /**
- * Guide « Equipment Guide » (gear) — 5 onglets (Bases, Upgrading, Ascension,
- * Obtaining, FAQ).
+ * Guide « Equipment Guide » (gear) — 6 onglets (Bases, Upgrading, Ascension,
+ * Obtaining, Presets, FAQ).
  *
  * Les tables NUMÉRIQUES DÉRIVENT des données de jeu, pas de hardcode :
  *   - comparaison d'enhancement → `enhance.json` `examples` (base au +10 par `mainOptionAt`, float32 du client) ;
@@ -711,6 +711,64 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
     </div>
   );
 
+  // ═════════════════════════════ Onglet : Presets ═════════════════════════════
+  // Règles tirées des textes du jeu (SYS_PRESET_*, Masters League) ; voir la
+  // note de `labels.ts` pour ce qui reste à constater en jeu.
+  const presetsPanel = (
+    <div className="space-y-4 text-sm">
+      <Card>
+        <Prose>{L(LABELS.presets_intro)}</Prose>
+      </Card>
+
+      <Card>
+        <Heading n={1}>{L(LABELS.presets_whatTitle)}</Heading>
+        <DotList
+          accent="sky"
+          items={[
+            L(LABELS.presets_what_content),
+            L(LABELS.presets_what_equip),
+            L(LABELS.presets_what_shared),
+            L(LABELS.presets_what_lock),
+          ]}
+        />
+        <MiniPanel accent="violet" title={L(LABELS.presets_mastersTitle)}>
+          {L(LABELS.presets_mastersText)}
+        </MiniPanel>
+      </Card>
+
+      <Card>
+        <Heading n={2}>{L(LABELS.presets_stepsTitle)}</Heading>
+        <NumberedList
+          accent="sky"
+          items={[
+            L(LABELS.presets_step1),
+            L(LABELS.presets_step2),
+            L(LABELS.presets_step3),
+            L(LABELS.presets_step4),
+            L(LABELS.presets_step5),
+            L(LABELS.presets_step6),
+          ]}
+        />
+        <Callout accent="amber" label={L(LABELS.presets_shareTitle)}>
+          {L(LABELS.presets_shareText)}
+        </Callout>
+      </Card>
+
+      <Card>
+        <Heading n={3}>{L(LABELS.presets_gsTitle)}</Heading>
+        <Prose>{P(LABELS.presets_gsIntro)}</Prose>
+        <DotList
+          accent="emerald"
+          items={[L(LABELS.presets_gs_view), L(LABELS.presets_gs_rank), L(LABELS.presets_gs_teams)]}
+        />
+      </Card>
+
+      <Callout accent="violet" label={L(LABELS.note)}>
+        {L(LABELS.presets_chaosNote)}
+      </Callout>
+    </div>
+  );
+
   // ═══════════════════════════════ Onglet : FAQ ═══════════════════════════════
   const faqPanel = (
     <div className="space-y-5 text-sm">
@@ -792,6 +850,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
     { key: 'upgrading', label: L(LABELS.tab_upgrading), content: upgradingPanel },
     { key: 'ascension', label: t('equip.detail.ascension'), content: ascensionPanel },
     { key: 'obtaining', label: L(LABELS.tab_obtaining), content: obtainingPanel },
+    { key: 'presets', label: L(LABELS.tab_presets), content: presetsPanel },
     { key: 'faq', label: L(LABELS.tab_faq), content: faqPanel },
   ];
 
