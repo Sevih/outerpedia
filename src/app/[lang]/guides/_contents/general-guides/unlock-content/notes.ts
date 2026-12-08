@@ -135,6 +135,20 @@ export const ENTRIES: GuideEntry[] = [
   {
     source: 'auto',
     category: 'gamemodes',
+    contentType: 'CHAOS_RIFT',
+    // lockScreenName: "Chaos Rift" (patch 1.4.23)
+    description: {
+      en: 'Clearing waves gives Chaos Reactors, Chaos Modules and Astral Prisms',
+      jp: 'ウェーブをクリアすると、カオスリアクター、カオスモジュール、アストラルプリズムを獲得できる',
+      kr: '웨이브를 클리어하면 카오스 리액터, 카오스 모듈, 아스트럴 프리즘을 획득',
+      zh: '通关波次可获得混沌反应器、混沌模块和星界棱镜',
+      fr: 'Chaque vague terminée donne des Réacteurs, des Modules et des prismes astraux',
+      es: 'Superar oleadas otorga Reactores, Módulos y prismas astrales',
+    },
+  },
+  {
+    source: 'auto',
+    category: 'gamemodes',
     contentType: 'EVENT_BOSS_CHALLENGE',
     // lockScreenName: "Joint Challenge"
     description: {
