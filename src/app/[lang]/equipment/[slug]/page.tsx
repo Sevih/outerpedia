@@ -104,7 +104,6 @@ export default async function EquipmentDetailPage({
             line: t('equip.chaos.line'),
             fixed: t('equip.chaos.fixed'),
             random: t('equip.chaos.random'),
-            grade: t('equip.detail.grade'),
           }}
         />
       </div>

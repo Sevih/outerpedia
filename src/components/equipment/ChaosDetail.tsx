@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { GRADE_TEXT, img } from '@/lib/images';
 import { STAT_ICON } from '@/lib/stats';
 import { SkillDescription } from '@/components/character/SkillDescription';
-import type { DetailModel, ReactorLineBlock } from '@/lib/data/equipment-detail';
+import type { DetailModel, OptionRank, ReactorLineBlock } from '@/lib/data/equipment-detail';
+import { renderGameColors } from '@/components/ui/GameText';
 import { EquipmentIcon } from './EquipmentIcon';
 import { ElementIcons } from './cards';
 
@@ -19,8 +20,6 @@ export interface ChaosDetailLabels {
   line: string;
   fixed: string;
   random: string;
-  /** Libellé des rangs de tirage (« Grade »), Reactor comme Module. */
-  grade: string;
 }
 
 /** Cadre de section, mêmes codes que les modules de la fiche équipement. */
@@ -57,10 +56,10 @@ function StatLabel({ statKey, label }: { statKey: string; label: string }) {
 
 /**
  * Rangs de tirage d'une option (Reactor) ou d'un effet (Module), du plus faible au
- * plus fort : « Grade 10 2% » … « Grade 1 20% ». Pas de chances : le tirage est
- * fait par le serveur, le client ne dit pas comment les poids s'appliquent.
+ * plus fort, avec la lettre du jeu : « E 2% » … « SSS 20% ». Pas de chances : le
+ * tirage est fait par le serveur, le client ne dit pas comment les poids s'appliquent.
  */
-function RankChips({ ranks, label }: { ranks: { rank: number; value: string }[]; label: string }) {
+function RankChips({ ranks }: { ranks: OptionRank[] }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {ranks.map((r) => (
@@ -69,9 +68,7 @@ function RankChips({ ranks, label }: { ranks: { rank: number; value: string }[];
           className="border-line-subtle bg-surface-base inline-flex items-baseline gap-1 rounded border px-1.5 py-0.5 text-xs"
           data-rank={r.rank}
         >
-          <span className="text-content-subtle">
-            {label} {r.rank}
-          </span>
+          <span className="font-bold">{renderGameColors(r.grade)}</span>
           <span className="text-content-strong font-mono font-semibold">{r.value}</span>
         </span>
       ))}
@@ -92,7 +89,7 @@ function ReactorBlock({ block, labels }: { block: ReactorLineBlock; labels: Chao
               <StatLabel statKey={r.key} label={r.label} />
               <ElementIcons elements={r.elements} />
             </div>
-            <RankChips ranks={r.ranks} label={labels.grade} />
+            <RankChips ranks={r.ranks} />
           </div>
         ))}
       </div>
@@ -155,7 +152,7 @@ export function ChaosDetail({ model, labels }: { model: DetailModel; labels: Cha
                   )}
                   <SkillDescription desc={e.desc} className="text-content-muted text-sm" />
                 </div>
-                <RankChips ranks={e.ranks} label={labels.grade} />
+                <RankChips ranks={e.ranks} />
               </div>
             ))}
           </div>

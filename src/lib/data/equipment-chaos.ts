@@ -122,6 +122,31 @@ export function moduleEffects(options: ChaosModuleOption[]): ChaosModuleOption[]
 }
 
 /**
+ * Libellé du jeu d'un rang d'option Chaos (`OptionGrade`, 1 = le plus fort), avec
+ * sa couleur. Le client l'affiche devant l'option (`GradeText` de
+ * `CItemMainOption` et `CItemSpecialOption` : `SYS_SPECIAL_EQUIP_OPTION_GRADE_{n}`),
+ * texte TextSystem identique dans les six langues — d'où une table ici plutôt
+ * que soixante clés de locale ; `equipment-chaos.test.ts` la compare au jeu.
+ */
+export const OPTION_GRADE_TEXT: Readonly<Record<number, string>> = {
+  1: '<color=#b266ff>SSS</color>',
+  2: '<color=#b266ff>SS</color>',
+  3: '<color=#b266ff>S</color>',
+  4: '<color=#F5340E>AAA</color>',
+  5: '<color=#F5340E>AA</color>',
+  6: '<color=#F5340E>A</color>',
+  7: '<color=#0EA8F5>B</color>',
+  8: '<color=#27D054>C</color>',
+  9: '<color=#778899>D</color>',
+  10: '<color=#778899>E</color>',
+};
+
+/** Libellé d'un rang (repli : le numéro, si le jeu ajoute un rang inconnu ici). */
+export function optionGradeText(rank: number): string {
+  return OPTION_GRADE_TEXT[rank] ?? String(rank);
+}
+
+/**
  * Valeur d'un effet de Module lue dans sa description : le premier segment
  * `<color=…>…</color>` du jeu (« 50% »). Repli : le texte entier.
  */

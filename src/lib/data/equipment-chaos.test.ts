@@ -3,7 +3,9 @@
  * lisent dans `chaos-reactor.json` / `chaos-module.json`, jamais recopiés ; les
  * valeurs en commentaire sont celles du jour, pour le lecteur.
  */
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { gamedata } from '@/../datagen/lib/paths';
 import { getGems } from '@/lib/data/gems';
 import { getCatalogEntry } from '@/lib/data/items';
 import {
@@ -19,11 +21,16 @@ import {
   getChaosReactorFile,
   getChaosReactors,
   moduleEffectValue,
+  OPTION_GRADE_TEXT,
+  optionGradeText,
 } from '@/lib/data/equipment-chaos';
 
 const REACTORS = getChaosReactors();
 const MODULES = getChaosModules();
 const POOLS = getChaosReactorFile().pools;
+
+/** Lettre seule d'un libellé de rang (« <color=…>SSS</color> » → « SSS »). */
+const letter = (grade: string) => grade.replace(/<[^>]*>/g, '');
 
 const detail = (slug: string) => {
   const m = getEquipmentDetail(slug, 'en');
@@ -79,10 +86,14 @@ describe('Chaos — fiche Reactor', () => {
     });
     // Rangs de tirage, du plus faible au plus fort (comme les effets de Module).
     expect(row.ranks).toEqual(
-      [...atk].sort((a, b) => b.grade - a.grade).map((o) => ({ rank: o.grade, value: o.display })),
+      [...atk]
+        .sort((a, b) => b.grade - a.grade)
+        .map((o) => ({ rank: o.grade, grade: optionGradeText(o.grade), value: o.display })),
     );
-    expect(row.ranks[0]).toEqual({ rank: 10, value: '2%' });
-    expect(row.ranks.at(-1)).toEqual({ rank: 1, value: '20%' });
+    expect(row.ranks[0]).toMatchObject({ rank: 10, value: '2%' });
+    expect(letter(row.ranks[0].grade)).toBe('E');
+    expect(row.ranks.at(-1)).toMatchObject({ rank: 1, value: '20%' });
+    expect(letter(row.ranks.at(-1)!.grade)).toBe('SSS');
 
     // Bonus élémentaire : une ligne par stat, ses éléments listés (5).
     const elemBoost = pool.filter((o) => o.kind === 'element' && o.stat === 'damage_boost');
@@ -119,7 +130,9 @@ describe('Chaos — fiche Reactor', () => {
       expect(blocks[i].rows).toHaveLength(1);
       expect(blocks[i].rows[0].low).toBe(opt.display);
       expect(blocks[i].rows[0].high).toBe(opt.display);
-      expect(blocks[i].rows[0].ranks).toEqual([{ rank: opt.grade, value: opt.display }]);
+      expect(blocks[i].rows[0].ranks).toEqual([
+        { rank: opt.grade, grade: optionGradeText(opt.grade), value: opt.display },
+      ]);
     });
   });
 });
@@ -142,8 +155,8 @@ describe('Chaos — fiche Module', () => {
       expect(e.desc).toContain(`${weak} → ${strong}`);
     }
     // Aujourd'hui (groupe 33000) : rang 10 = +5 % (poids 750), rang 1 = +50 % (poids 25).
-    expect(effects[0].ranks[0]).toEqual({ rank: 10, value: '5%' });
-    expect(effects[0].ranks.at(-1)).toEqual({ rank: 1, value: '50%' });
+    expect(effects[0].ranks[0]).toMatchObject({ rank: 10, value: '5%' });
+    expect(effects[0].ranks.at(-1)).toMatchObject({ rank: 1, value: '50%' });
     const w = (lv: number) => group.find((o) => o.effect === effects[0].effect && o.level === lv)!;
     expect(w(1).weight).toBeLessThan(w(10).weight);
   });
@@ -153,7 +166,9 @@ describe('Chaos — fiche Module', () => {
     const [opt] = getChaosModuleFile().groups[item.optionGroup];
     const effects = detail(item.slug).moduleEffects!;
     expect(effects).toHaveLength(1);
-    expect(effects[0].ranks).toEqual([{ rank: opt.level, value: moduleEffectValue(opt.desc.en) }]);
+    expect(effects[0].ranks).toEqual([
+      { rank: opt.level, grade: optionGradeText(opt.level), value: moduleEffectValue(opt.desc.en) },
+    ]);
     expect(effects[0].desc).toBe(opt.desc.en);
   });
 
@@ -165,7 +180,7 @@ describe('Chaos — fiche Module', () => {
 
 describe('onglets Chaos et gemmes de /equipment', () => {
   it('Chaos : tous les Reactors puis tous les Modules, en lignes de carte', () => {
-    const rows = getChaosTabView('en', { random: 'Random', grade: 'Grade' });
+    const rows = getChaosTabView('en', { random: 'Random' });
     const nR = getChaosReactorFile().items.length;
     expect(rows).toHaveLength(nR + getChaosModuleFile().items.length);
     expect(rows.slice(0, nR).every((r) => r.classLimits.length === 0)).toBe(true);
@@ -181,11 +196,12 @@ describe('onglets Chaos et gemmes de /equipment', () => {
     expect(elem.elements).toHaveLength(5);
     const starter = rows.find((r) => r.slug === 'starter-reactor-ver-1-0')!;
     expect(starter.effects.every((e) => !e.label && e.texts.length === 1)).toBe(true);
-    // Module : « Grade 10 → 1 » (Legendary), « Grade 5 → 1 » (Epic), rang unique sinon.
-    const labels = rows.slice(nR).flatMap((r) => r.effects.map((e) => e.label));
-    expect(labels).toContain('Grade 10 → 1');
-    expect(labels).toContain('Grade 5 → 1');
-    expect(labels.every((l) => l?.startsWith('Grade '))).toBe(true);
+    // Module : lettres du jeu, « E → SSS » (Legendary), « AA → SSS » (Epic), une lettre sinon.
+    const labels = rows.slice(nR).flatMap((r) => r.effects.map((e) => letter(e.label ?? '')));
+    expect(labels).toContain('E → SSS');
+    expect(labels).toContain('AA → SSS');
+    expect(labels).toContain('SS');
+    expect(labels.some((l) => /\d/.test(l))).toBe(false);
   });
 
   it('gemmes : une cellule par gemme (type × rang), nom et icône du catalogue', () => {
@@ -254,5 +270,37 @@ describe('onglets Chaos et gemmes de /equipment', () => {
     const { prisms } = getGemsTabView('jp', (c) => c);
     expect(prisms.rows[0].effect).toBe('強打');
     expect(prisms.series[0].items[0].name).toBe('深紅の次元');
+  });
+});
+
+describe('Chaos — lettres de rang du jeu', () => {
+  it('rang 1 = SSS … rang 10 = E, du plus fort au plus faible', () => {
+    expect(Object.keys(OPTION_GRADE_TEXT).map(Number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(Object.values(OPTION_GRADE_TEXT).map(letter)).toEqual([
+      'SSS',
+      'SS',
+      'S',
+      'AAA',
+      'AA',
+      'A',
+      'B',
+      'C',
+      'D',
+      'E',
+    ]);
+    expect(optionGradeText(11)).toBe('11');
+  });
+
+  // Copie de TextSystem `SYS_SPECIAL_EQUIP_OPTION_GRADE_{n}` (texte de `GradeText`
+  // dans le client) : vérifiée contre le jeu quand ses données sont là.
+  const TEXT = gamedata('parsed/TextSystem.json');
+  it.skipIf(!existsSync(TEXT))('identique à TextSystem, dans les six langues', () => {
+    const rows = (JSON.parse(readFileSync(TEXT, 'utf8')) as { rows: Record<string, string>[] })
+      .rows;
+    for (const [n, text] of Object.entries(OPTION_GRADE_TEXT)) {
+      const row = rows.find((r) => r.ID === `SYS_SPECIAL_EQUIP_OPTION_GRADE_${n}`)!;
+      for (const col of ['English', 'French', 'Spanish', 'Japanese', 'Korean', 'China_Simplified'])
+        expect(row[col]).toBe(text);
+    }
   });
 });

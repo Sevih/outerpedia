@@ -55,6 +55,7 @@ import {
   getChaosReactors,
   moduleEffects,
   moduleEffectValue,
+  optionGradeText,
   type ChaosModuleView,
   type ChaosReactorView,
 } from '@/lib/data/equipment-chaos';
@@ -180,6 +181,17 @@ export interface RecommendedChar {
  * Une ligne du pool d'un Reactor : les options d'une MÊME stat regroupées
  * (rangs du jeu, plage de valeurs) ; une option élémentaire liste ses éléments.
  */
+/**
+ * Un rang de tirage d'option Chaos : numéro du jeu (`OptionGrade`, 1 = le plus
+ * fort), libellé affiché en jeu (« E » … « SSS », balise de couleur comprise) et
+ * valeur à ce rang.
+ */
+export interface OptionRank {
+  rank: number;
+  grade: string;
+  value: string;
+}
+
 export interface ReactorPoolRow {
   kind: 'stat' | 'element';
   /** Abréviation affichée (« ATK% », « DMG UP% »). */
@@ -198,7 +210,7 @@ export interface ReactorPoolRow {
    * Valeur à chaque rang de tirage présent dans le pool, du plus faible au plus
    * fort (10 → 1 ; l'Epic 32100 n'a que 10 → 6), comme les effets de Module.
    */
-  ranks: { rank: number; value: string }[];
+  ranks: OptionRank[];
 }
 
 /** Lignes d'un Reactor qui partagent le même pool (numérotées dès 1). */
@@ -220,7 +232,7 @@ export interface ModuleEffectView {
   /** Texte du jeu, valeur remplacée par la plage « faible → fort ». */
   desc: string;
   /** Du rang le plus faible au plus fort (même sens que le Reactor : 10 → 1). */
-  ranks: { rank: number; value: string }[];
+  ranks: OptionRank[];
 }
 
 /** Bloc propre à l'équipement Chaos (Reactor / Module). */
@@ -918,7 +930,9 @@ function reactorPoolRows(group: string, lang: Lang): ReactorPoolRow[] {
       gradeMax: weak.grade,
       low: weak.display,
       high: strong.display,
-      ranks: [...sorted].reverse().map((o) => ({ rank: o.grade, value: o.display })),
+      ranks: [...sorted]
+        .reverse()
+        .map((o) => ({ rank: o.grade, grade: optionGradeText(o.grade), value: o.display })),
     };
     bySig.set(sig, row);
     rows.push(row);
@@ -948,7 +962,11 @@ export function moduleEffectViews(item: ChaosModuleView, lang: Lang): ModuleEffe
     const text = (o: (typeof levels)[number]) => lRec(o.desc, lang) || o.desc.en;
     const ranks = [...levels]
       .sort((a, b) => b.level - a.level)
-      .map((o) => ({ rank: o.level, value: moduleEffectValue(text(o)) }));
+      .map((o) => ({
+        rank: o.level,
+        grade: optionGradeText(o.level),
+        value: moduleEffectValue(text(o)),
+      }));
     const strong = text(levels[0]);
     const low = ranks[0].value;
     const high = ranks[ranks.length - 1].value;
@@ -991,9 +1009,9 @@ function moduleModel(item: ChaosModuleView, lang: Lang): DetailModel {
  * Onglet Chaos de `/equipment` : Reactors puis Modules (par classe, ordre du
  * jeu) en `GearRow`, rendus par la `GearCard` des autres onglets — tuile sous
  * `images/items/`, stats possibles en ligne de stats, lignes et effets en
- * lignes d'effet. `labels` : « Random », libellé de rang (« Grade ») des effets de Module.
+ * lignes d'effet. `labels` : « Random ». Rangs des Modules en lettres du jeu (« E → SSS »).
  */
-export function getChaosTabView(lang: Lang, labels: { random: string; grade: string }): GearRow[] {
+export function getChaosTabView(lang: Lang, labels: { random: string }): GearRow[] {
   const reactors: GearRow[] = getChaosReactors().map((r) => {
     const blocks = reactorLineBlocks(r, lang);
     return {
@@ -1045,10 +1063,11 @@ export function getChaosTabView(lang: Lang, labels: { random: string; grade: str
       // tuile serait celle d'UN effet parmi quatre).
       passive: { name: lRec(title, lang) || title.en, icon: '' },
       effects: moduleEffectViews(m, lang).map((e) => {
-        const weak = e.ranks[0].rank;
-        const strong = e.ranks[e.ranks.length - 1].rank;
+        // Lettres du jeu, du rang le plus faible au plus fort (« E → SSS »).
+        const weak = e.ranks[0].grade;
+        const strong = e.ranks[e.ranks.length - 1].grade;
         return {
-          label: `${labels.grade} ${weak === strong ? weak : `${weak} → ${strong}`}`,
+          label: weak === strong ? weak : `${weak} → ${strong}`,
           texts: [e.desc],
         };
       }),

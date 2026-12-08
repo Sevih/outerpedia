@@ -3,6 +3,7 @@ import type { Route } from 'next';
 import { GRADE_TEXT, img } from '@/lib/images';
 import { STAT_ICON } from '@/lib/stats';
 import { SkillDescription } from '@/components/character/SkillDescription';
+import { renderGameColors } from '@/components/ui/GameText';
 import {
   EffectChipsRow,
   type ClientEffect,
@@ -172,7 +173,12 @@ function EffectLines({ effects }: { effects: EffectLine[] }) {
     <div className="space-y-1">
       {effects.map((e, i) => (
         <div key={i} className="flex gap-1.5 text-xs">
-          {e.label && <span className="text-content-subtle shrink-0 font-semibold">{e.label}</span>}
+          {e.label && (
+            // Couleurs du jeu rendues (lettres de rang des options Chaos).
+            <span className="text-content-subtle shrink-0 font-semibold">
+              {renderGameColors(e.label)}
+            </span>
+          )}
           {e.elements && <ElementIcons elements={e.elements} />}
           <div className="min-w-0 space-y-0.5">
             {e.texts.map((t, j) => (

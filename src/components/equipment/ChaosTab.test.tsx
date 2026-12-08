@@ -44,14 +44,13 @@ const DETAIL_LABELS: ChaosDetailLabels = {
   line: 'Line {n}',
   fixed: 'Fixed',
   random: 'Random',
-  grade: 'Grade',
 };
 
 const count = (html: string, needle: string) => html.split(needle).length - 1;
 
 describe('onglet Chaos', () => {
   const html = renderToStaticMarkup(
-    <GearTab rows={getChaosTabView('en', { random: 'Random', grade: 'Grade' })} labels={LABELS} />,
+    <GearTab rows={getChaosTabView('en', { random: 'Random' })} labels={LABELS} />,
   );
 
   it('rend une carte par Reactor et par Module, aucun prisme', () => {
@@ -79,7 +78,9 @@ describe('onglet Chaos', () => {
 
   it('Modules : rangs de tirage du plus faible au plus fort, jamais « Lv. »', () => {
     expect(html).not.toContain('Lv.');
-    expect(html).toContain('Grade 10 → 1');
+    // Lettres du jeu en couleur : « E → SSS ».
+    expect(html).toMatch(/>E<\/span>(<!-- -->)? → (<!-- -->)?<span[^>]*>SSS</);
+    expect(html).not.toContain('Grade');
     expect(html).toContain('5% → 50%');
   });
 });
@@ -138,8 +139,9 @@ describe('fiches Chaos', () => {
     const seen = [...html.matchAll(/data-rank="(\d+)"/g)].map((x) => Number(x[1]));
     expect(seen).toHaveLength(rows.reduce((n, x) => n + x.ranks.length, 0));
     expect(seen.slice(0, 10)).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
-    expect(html).toMatch(/Grade (<!-- -->)?10(<!-- -->)?<\/span><span[^>]*>2%</);
-    expect(html).toMatch(/Grade (<!-- -->)?1(<!-- -->)?<\/span><span[^>]*>20%</);
+    expect(html).toMatch(/>E<\/span><\/span><span[^>]*>2%</);
+    expect(html).toMatch(/>SSS<\/span><\/span><span[^>]*>20%</);
+    expect(html).not.toContain('Grade');
   });
 
   it('Reactor Epic : seulement les rangs qui existent (10 → 6)', () => {
