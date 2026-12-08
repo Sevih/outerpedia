@@ -14217,6 +14217,128 @@
       }
     ]
   },
+  "2000125": {
+    "id": "2000125",
+    "name": {
+      "en": "Luna",
+      "jp": "ルナ",
+      "kr": "루나",
+      "zh": "露娜",
+      "fr": "Luna",
+      "es": "Luna"
+    },
+    "rarity": 3,
+    "element": "earth",
+    "class": "striker",
+    "race": "human",
+    "icon": "2000125",
+    "skills": [
+      "12501",
+      "12502",
+      "12503",
+      "12504",
+      "12505",
+      "12506",
+      "12508",
+      "12509",
+      "12510",
+      "12519",
+      "12520",
+      "12521",
+      "2"
+    ],
+    "stats": {
+      "hp": {
+        "min": 486,
+        "max": 3481
+      },
+      "atk": {
+        "min": 93,
+        "max": 930
+      },
+      "def": {
+        "min": 23,
+        "max": 247
+      },
+      "speed": {
+        "min": 122,
+        "max": 122
+      },
+      "critical_rate": {
+        "min": 50,
+        "max": 50
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 10,
+        "max": 10
+      },
+      "buff_resist": {
+        "min": 11,
+        "max": 110
+      }
+    },
+    "buffImmune": ["BT_SILENCE", "BT_STUN", "BT_STONE", "BT_FREEZE"],
+    "nickname": {
+      "en": "Santa Sweetheart",
+      "jp": "サンタな彼女",
+      "kr": "산타 걸프렌드",
+      "zh": "圣诞女友",
+      "fr": "Chérie de Noël",
+      "es": "Novia Navideña"
+    },
+    "showNickName": true,
+    "subClass": "attacker",
+    "chainType": "join",
+    "gift": "present_02",
+    "voiceActor": {
+      "en": "Yurika Kubo",
+      "jp": "久保ユリカ",
+      "kr": "권다예",
+      "zh": "久保由利香",
+      "fr": "Yurika Kubo",
+      "es": "Yurika Kubo"
+    },
+    "profile": {
+      "birthday": "05/20",
+      "height": 168,
+      "weight": 54,
+      "story": {
+        "en": "Lady Luna is dressed as Santa for the Christmas movie special.\\nA railgun and a snowmobile may be an unusual pairing, but she's gone all out on her outfit and gear to make sure you have a merry Christmas, Premier.\\nI only hope she hasn't forgotten the most important part... But don't worry too much.\\nLady Luna always finds a way to leave us with wonderful memories in the end.\\n\\n...By the way, she's only your Santa sweetheart for this Christmas, right?",
+        "jp": "クリスマス特選映画のためにサンタガールに扮したルナ様です。\\nレールガンとスノーモービルの組み合わせは少し意外かもしれませんが、宰相様に楽しいクリスマスを過ごしていただこうと、衣装から装備まで気合い十分ですね。\\n肝心なことをお忘れではないか少し心配ですが……どうかご心配なく。\\nルナ様はいつも、最後には私たちに素敵な思い出を残してくださいますから。\\n\\n……ところで、サンタな彼女は本当に今年のクリスマスだけ、ですよね？",
+        "kr": "크리스마스 특선 영화를 위해 산타걸로 분한 루나님입니다.\\n레일건과 스노모빌의 조합이 조금은 생소하실지도 모르겠지만, 재상님께 즐거움 가득한 성탄절을 보내게 해 드리려고 복장부터 장비까지 잔뜩 기합을 넣으셨네요. \\n정작 중요한 걸 까먹지는 않으셨을지 걱정도 되지만…… 그래도 너무 염려하지 마세요. \\n루나 님은 언제나 그랬듯이, 결국 마지막에는 우리에게 멋진 추억을 선사해 주실 테니까요. \\n\\n……그런데 산타 여자친구라는 거, 정말 이번 크리스마스 뿐인거죠?",
+        "zh": "这位是为了圣诞特映电影而扮成圣诞女郎的露娜大人。\\n电磁炮配雪地摩托，听起来或许有点新奇，但为了让宰相大人过个开心的圣诞节，她从服装到装备都下足了功夫。\\n我倒是有点担心她会不会忘了最重要的事……不过您也不用太担心。\\n毕竟露娜大人总会在最后给我们留下美好的回忆。\\n\\n……话说回来，圣诞女友真的只当这一个圣诞节吧？",
+        "fr": "Dame Luna s'est déguisée en mère Noël pour le film spécial de Noël.\\nUn canon électrique et une motoneige, voilà un drôle de duo. Mais elle a soigné sa tenue et son équipement pour que vous passiez un Noël plein de joie, Premier ministre.\\nJ'espère seulement qu'elle n'a pas oublié le plus important… Mais ne vous en faites pas trop.\\nComme toujours, dame Luna finira par nous laisser de merveilleux souvenirs.\\n\\n… Au fait, elle ne joue votre chérie de Noël que pour cette année, n'est-ce pas ?",
+        "es": "La señorita Luna se ha vestido de Santa Claus para el especial de cine navideño.\\nUn cañón de riel y una moto de nieve quizá sean una combinación insólita, pero se ha esmerado con el atuendo y el equipo para que pase una Navidad llena de alegría, canciller.\\nMe preocupa un poco que haya olvidado lo más importante... Pero no se preocupe demasiado.\\nAl final, como siempre, la señorita Luna nos dejará recuerdos maravillosos.\\n\\n...Por cierto, lo de ser su novia navideña solo es por esta Navidad, ¿verdad?"
+      }
+    },
+    "ee": "2000125",
+    "recommendedSets": ["1", "12", "13"],
+    "ignoreDefense": ["transcend"],
+    "tags": ["seasonal", "ignore-defense"],
+    "appearances": ["2010125"],
+    "costumes": [
+      {
+        "id": "116",
+        "model": "2010125",
+        "name": {
+          "en": "Christmas Morning Luna",
+          "jp": "クリスマスの朝・ルナ",
+          "kr": "성탄절의 아침 루나",
+          "zh": "圣诞清晨露娜",
+          "fr": "Luna, Matin de Noël",
+          "es": "Luna, Mañana de Navidad"
+        },
+        "icon": "TI_Costume_Clothes_2000125_02",
+        "grade": "rare",
+        "sort": 1,
+        "art": true
+      }
+    ]
+  },
   "2000129": {
     "id": "2000129",
     "name": {
