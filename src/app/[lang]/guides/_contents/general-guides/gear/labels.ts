@@ -1187,9 +1187,10 @@ export const LABELS = {
 
   // ── Onglet Presets ──
   // Ne dit que ce que confirment les textes du jeu (TextSystem SYS_PRESET_*,
-  // SYS_PVP_REALTIME_MASTER_PRESET_*) ou ce que Sevih a constaté en jeu (le
-  // chemin Equipment → Change Gear et ses deux panneaux, Edit Preset). Écrit le
-  // 08/12/2026 avant de voir en jeu le patch 1.4.23 (Chaos Reactor et Chaos Module).
+  // SYS_PVP_REALTIME_MASTER_PRESET_*) ou ce que Sevih a constaté en jeu le
+  // 08/12/2026 (Equipment → Change Gear, Edit Preset, appui long en formation,
+  // contenu d'un preset, pièces partagées, Lock Preset Gear, Chaos Reactor et
+  // Chaos Module rangés dans Special Gear).
   tab_presets: {
     en: 'Gear Presets',
     jp: '装備プリセット',
@@ -1214,6 +1215,14 @@ export const LABELS = {
     fr: 'Comment marchent les presets',
     es: 'Cómo funcionan los presets',
   },
+  presets_what_content: {
+    en: 'A preset holds the weapon, accessory, armor, Talisman, Chaos Reactor and Chaos Module. The Exclusive Equipment (EE) is not part of it.',
+    jp: 'プリセットには武器、アクセサリー、防具、タリスマン、カオスリアクター、カオスモジュールが含まれます。専用装備（EE）は含まれません。',
+    kr: '프리셋에는 무기, 악세서리, 방어구, 탈리스만, 카오스 리액터, 카오스 모듈이 들어갑니다. 전용장비(EE)는 포함되지 않습니다.',
+    zh: '装备预设包含武器、饰品、防具、护身符、混沌反应器和混沌模块。专属装备（EE）不包含在内。',
+    fr: "Un preset contient l'arme, l'accessoire, l'armure, le Talisman, le Réacteur du chaos et le Module du chaos. L'Équipement exclusif (EE) n'en fait pas partie.",
+    es: 'Un preset contiene el arma, el accesorio, la armadura, el Talismán, el Reactor del Caos y el Módulo del Caos. El Equipo Exclusivo (EE) no forma parte de él.',
+  },
   presets_what_equipGear: {
     en: 'In the "Change Gear" screen, clicking a preset places its pieces in the preview on the left; click "Equip" to confirm.',
     jp: '「装備変更」画面でプリセットをタップすると、その装備が左側のプレビューに配置されます。「装備」をタップして確定します。',
@@ -1230,6 +1239,14 @@ export const LABELS = {
     fr: "Depuis l'écran de formation d'équipe d'un contenu, un appui long sur un Héros affiche ses stats et son gear, avec un bouton pour ouvrir les presets et en équiper un.",
     es: 'Desde la pantalla de formación del equipo de un contenido, mantener pulsado un héroe muestra sus estadísticas y su gear, con un botón para abrir los presets y equipar uno.',
   },
+  presets_what_shared: {
+    en: 'The same piece can be saved in several presets.',
+    jp: '同じ装備を複数のプリセットに保存できます。',
+    kr: '같은 장비를 여러 프리셋에 저장할 수 있습니다.',
+    zh: '同一件装备可以保存在多个预设中。',
+    fr: 'Une même pièce peut être enregistrée dans plusieurs presets.',
+    es: 'La misma pieza puede guardarse en varios presets.',
+  },
   presets_what_taken: {
     en: 'If a piece of the preset is worn by another hero, the game warns you and asks before taking it off that hero.',
     jp: 'プリセットの装備を他のヒーローが装着している場合は、確認が表示され、了承するとそのヒーローから外して装着します。',
@@ -1239,12 +1256,12 @@ export const LABELS = {
     es: 'Si otro héroe lleva puesta una pieza del preset, el juego te avisa y pide confirmación antes de quitársela.',
   },
   presets_what_lock: {
-    en: 'You can lock the gear of a preset ("Lock Preset Gear") and mark up to 5 presets as Favorites (★). A preset name can be up to 12 characters long.',
-    jp: 'プリセットの装備はロックでき（「保存して装備をロックする」）、お気に入り(★)は最大5個まで登録できます。名前は最大12文字です。',
-    kr: '프리셋의 장비를 잠글 수 있고(「프리셋 장비 잠금」), 즐겨찾기(★)는 최대 5개까지 등록할 수 있습니다. 프리셋 이름은 최대 12자입니다.',
-    zh: '可以锁定预设中的装备（「锁定装备预设」），最多可收藏5个预设（★）。预设名称最多12个字。',
-    fr: "Vous pouvez verrouiller le gear d'un preset (« Lock Preset Gear ») et mettre jusqu'à 5 presets en favoris (★). Un nom de preset fait 12 caractères au plus.",
-    es: 'Puedes bloquear el gear de un preset («Bloq. equipo preset») y marcar hasta 5 presets como favoritos (★). Un nombre de preset tiene como máximo 12 caracteres.',
+    en: '"Lock Preset Gear" protects the gear of the preset from being sold or dismantled. You can also mark up to 5 presets as Favorites (★). A preset name can be up to 12 characters long.',
+    jp: '「保存して装備をロックする」で、プリセットの装備を売却・分解から保護できます。お気に入り(★)は最大5個まで登録できます。名前は最大12文字です。',
+    kr: '「프리셋 장비 잠금」은 프리셋의 장비를 판매와 분해로부터 보호합니다. 즐겨찾기(★)는 최대 5개까지 등록할 수 있습니다. 프리셋 이름은 최대 12자입니다.',
+    zh: '「锁定装备预设」可防止预设中的装备被出售或分解。最多可收藏5个预设（★）。预设名称最多12个字。',
+    fr: "« Lock Preset Gear » protège le gear du preset de la vente et de la dissolution. Vous pouvez aussi mettre jusqu'à 5 presets en favoris (★). Un nom de preset fait 12 caractères au plus.",
+    es: '«Bloq. equipo preset» protege el gear del preset de la venta y el desmantelamiento. También puedes marcar hasta 5 presets como favoritos (★). Un nombre de preset tiene como máximo 12 caracteres.',
   },
   presets_mastersTitle: {
     en: 'Masters League',
@@ -1261,6 +1278,22 @@ export const LABELS = {
     zh: '大师联赛有专用的装备预设：每位同伴可设置1个，进行大师联赛时优先应用。已为其他同伴设置的装备不可重复设置，出售或分解的装备会自动解除。',
     fr: "La Masters League a son propre preset de gear : un preset dédié par Héros, prioritaire pendant la Masters League. Le gear réglé pour un Héros ne peut pas l'être pour un autre, et le gear vendu ou dissous est retiré automatiquement du preset.",
     es: 'La Masters League tiene su propio preset de gear: un preset dedicado por héroe, que tiene prioridad durante la Masters League. El gear asignado a un héroe no puede asignarse a otro, y el gear vendido o desmantelado se quita automáticamente del preset.',
+  },
+  presets_shareTitle: {
+    en: 'Shared pieces in the same team',
+    jp: '同じチーム内での装備の共有',
+    kr: '같은 팀 안에서의 장비 공유',
+    zh: '同一队伍中的共用装备',
+    fr: 'Pièces partagées dans une même équipe',
+    es: 'Piezas compartidas en un mismo equipo',
+  },
+  presets_shareText: {
+    en: 'If two heroes of the same team have presets that share a piece, the hero equipped last gets their whole preset, and the one equipped before loses the shared pieces.',
+    jp: '同じチームの2人のヒーローのプリセットが装備を共有している場合、後から装着したヒーローがプリセットをすべて受け取り、先に装着したヒーローは共有している装備を失います。',
+    kr: '같은 팀의 두 영웅의 프리셋이 장비를 공유하면, 나중에 장착한 영웅이 프리셋 전체를 받고 먼저 장착한 영웅은 공유된 장비를 잃습니다.',
+    zh: '若同一队伍中两名英雄的预设共用某件装备，最后配戴的英雄会获得完整的预设，先配戴的英雄则会失去共用的装备。',
+    fr: "Si deux Héros d'une même équipe ont des presets qui partagent une pièce, le Héros équipé en dernier reçoit tout son preset, et celui équipé avant perd les pièces communes.",
+    es: 'Si dos héroes del mismo equipo tienen presets que comparten una pieza, el héroe equipado en último lugar recibe todo su preset y el equipado antes pierde las piezas compartidas.',
   },
   presets_stepsTitle: {
     en: 'Building a preset for a content, step by step',
@@ -1303,19 +1336,19 @@ export const LABELS = {
     es: 'Bloquea el gear del preset si quieres y marca con ★ los presets que cambias a menudo.',
   },
   presets_step5: {
-    en: "Before the fight, on the content's team setup screen, long-press the hero and equip the preset from there. If the game warns that a piece is worn by another hero, check that this hero is not in the same team: only one of them can wear it.",
-    jp: '戦闘前に、コンテンツの編成画面でヒーローを長押しし、そこからプリセットを装着します。他のヒーローが装着中という確認が出たら、そのヒーローが同じチームにいないか確認してください。装着できるのは1人だけです。',
-    kr: '전투 전에 콘텐츠의 편성 화면에서 영웅을 길게 눌러 프리셋을 장착합니다. 다른 영웅이 착용 중이라는 확인 창이 뜨면 그 영웅이 같은 팀에 있지 않은지 확인하세요. 한 명만 착용할 수 있습니다.',
-    zh: '战斗前，在玩法的编队界面长按英雄并从那里配戴预设。若游戏提示某件装备正由其他英雄配戴，请确认该英雄不在同一队伍中：只有一人能配戴。',
-    fr: "Avant le combat, sur l'écran de formation d'équipe du contenu, faites un appui long sur le Héros et équipez le preset depuis là. Si le jeu prévient qu'une pièce est portée par un autre Héros, vérifiez que ce Héros n'est pas dans la même équipe : un seul des deux peut la porter.",
-    es: 'Antes del combate, en la pantalla de formación del equipo del contenido, mantén pulsado el héroe y equipa el preset desde ahí. Si el juego avisa de que otro héroe lleva una pieza, comprueba que ese héroe no esté en el mismo equipo: solo uno de los dos puede llevarla.',
+    en: "Before the fight, on the content's team setup screen, long-press the hero and equip the preset from there. If the game warns that a piece is worn by another hero, that hero will lose it: make sure they are not in the same team.",
+    jp: '戦闘前に、コンテンツの編成画面でヒーローを長押しし、そこからプリセットを装着します。他のヒーローが装着中という確認が出たら、そのヒーローはその装備を失います。同じチームにいないか確認してください。',
+    kr: '전투 전에 콘텐츠의 편성 화면에서 영웅을 길게 눌러 프리셋을 장착합니다. 다른 영웅이 착용 중이라는 확인 창이 뜨면 그 영웅은 해당 장비를 잃습니다. 같은 팀에 있지 않은지 확인하세요.',
+    zh: '战斗前，在玩法的编队界面长按英雄并从那里配戴预设。若游戏提示某件装备正由其他英雄配戴，该英雄将失去这件装备：请确认其不在同一队伍中。',
+    fr: "Avant le combat, sur l'écran de formation d'équipe du contenu, faites un appui long sur le Héros et équipez le preset depuis là. Si le jeu prévient qu'une pièce est portée par un autre Héros, ce Héros la perdra : vérifiez qu'il n'est pas dans la même équipe.",
+    es: 'Antes del combate, en la pantalla de formación del equipo del contenido, mantén pulsado el héroe y equipa el preset desde ahí. Si el juego avisa de que otro héroe lleva una pieza, ese héroe la perderá: comprueba que no esté en el mismo equipo.',
   },
   presets_chaosNote: {
-    en: 'The 12/8 update adds a Chaos Reactor and a Chaos Module slot to every hero. How presets handle them will be added here once checked in game.',
-    jp: '12/8のアップデートで、全ヒーローにカオスリアクターとカオスモジュールの枠が追加されました。プリセットでの扱いは、ゲーム内で確認しだいここに追記します。',
-    kr: '12/8 업데이트로 모든 영웅에게 카오스 리액터와 카오스 모듈 슬롯이 추가되었습니다. 프리셋에서 어떻게 다뤄지는지는 게임에서 확인하는 대로 여기에 추가합니다.',
-    zh: '12/8 更新为每名英雄新增了 Chaos Reactor 与 Chaos Module 栏位。预设如何处理它们，将在游戏内确认后补充于此。',
-    fr: 'La mise à jour du 12/8 ajoute un emplacement Chaos Reactor et un emplacement Chaos Module à chaque Héros. Leur place dans les presets sera ajoutée ici une fois vérifiée en jeu.',
-    es: 'La actualización del 12/8 añade una ranura de Chaos Reactor y otra de Chaos Module a cada héroe. Cómo los tratan los presets se añadirá aquí una vez comprobado en el juego.',
+    en: 'Since the 12/8 update, presets also save the Chaos Reactor and the Chaos Module. In the inventory, they are in the Special Gear tab, with the EE and Talismans.',
+    jp: '12/8のアップデート以降、プリセットにはカオスリアクターとカオスモジュールも保存されます。インベントリでは、専用装備やタリスマンと同じ「特殊装備」タブにあります。',
+    kr: '12/8 업데이트부터 프리셋에 카오스 리액터와 카오스 모듈도 저장됩니다. 인벤토리에서는 전용장비, 탈리스만과 함께 「특수 장비」 탭에 있습니다.',
+    zh: '自 12/8 更新起，装备预设也会保存混沌反应器和混沌模块。在背包中，它们与专属装备、护身符一起位于「特殊装备」页签。',
+    fr: "Depuis la mise à jour du 12/8, les presets enregistrent aussi le Réacteur du chaos et le Module du chaos. Dans l'inventaire, ils sont dans l'onglet Special Gear, avec les EE et les Talismans.",
+    es: 'Desde la actualización del 12/8, los presets también guardan el Reactor del Caos y el Módulo del Caos. En el inventario están en la pestaña Equipo Especial, junto con los EE y los Talismanes.',
   },
 } satisfies Record<string, LocalizedText>;

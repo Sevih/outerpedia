@@ -725,8 +725,10 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
         <DotList
           accent="sky"
           items={[
+            L(LABELS.presets_what_content),
             L(LABELS.presets_what_equipGear),
             L(LABELS.presets_what_equipTeam),
+            L(LABELS.presets_what_shared),
             L(LABELS.presets_what_taken),
             L(LABELS.presets_what_lock),
           ]}
@@ -748,6 +750,9 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
             L(LABELS.presets_step5),
           ]}
         />
+        <Callout accent="amber" label={L(LABELS.presets_shareTitle)}>
+          {L(LABELS.presets_shareText)}
+        </Callout>
       </Card>
 
       <Callout accent="violet" label={L(LABELS.note)}>
