@@ -5369,7 +5369,7 @@
       "jp": "以下のアイテムをランダムで獲得できる。 \\n- まあまあな強化ハンマー1～5個 \\n- いい強化ハンマー1～5個 \\n- 洗練された強化ハンマー1～5個 \\n- 達人の強化ハンマー1～5個",
       "kr": "랜덤으로 다음 내용물 중 1종을 획득할 수 있습니다.\n - 입문 강화 도구 1~5개\n - 수련 강화 도구 1~5개\n - 전문 강화 도구 1~5개\n - 명인 강화 도구 1~5개",
       "zh": "可随机获得下列物品中的1项。\\n- 1~5个入门强化道具\\n- 1~5个修炼强化道具\\n- 1~5个专家强化道具\\n- 1~5个名匠强化道具",
-      "fr": "Obtenez au hasard l'un des lots suivants :\n- Marteau de l'apprenti x1–5\n- Marteau de l'expert x1–5\n- Marteau du maître x1–5\n- Marteau de l'artisan x1–5",
+      "fr": "Obtenez au hasard l'un des lots suivants :\\n- Marteau de l'apprenti x1–5\\n- Marteau de l'expert x1–5\\n- Marteau du maître x1–5\\n- Marteau de l'artisan x1–5",
       "es": "Obtén al azar uno de los siguientes lotes:\\n- Martillo del Aprendiz x1–5\\n- Martillo del Experto x1–5\\n- Martillo del Amo x1–5\\n- Martillo del Artesano x1–5"
     },
     "icon": "TI_Common_Box01",
@@ -5393,7 +5393,7 @@
       "jp": "以下のアイテムをすべて獲得できる。 \\n- いい強化ハンマー10個 \\n- 再錬カタリスト(レア)10個",
       "kr": "아래 아이템을 모두 획득할 수 있습니다.\n - 수련 강화 도구 10개\n - 고급 재련 촉매제 10개",
       "zh": "可获得以下所有道具。\\n- 10个修炼强化道具\\n- 10个高级重铸催化剂",
-      "fr": "Obtenez tous les objets suivants :\n- Marteau de l'expert x10\n- Catalyseur de reforgeage supérieur x10",
+      "fr": "Obtenez tous les objets suivants :\\n- Marteau de l'expert x10\\n- Catalyseur de reforgeage supérieur x10",
       "es": "Obtén todos los objetos siguientes:\\n- Martillo del Experto x10\\n- Catalizador de Reforjar Superior x10"
     },
     "icon": "TI_Common_Box03",
@@ -5465,7 +5465,7 @@
       "jp": "以下の中から1種を選択して獲得できる。 \\n- 地の進化石のかけら 30個 \\n- 火の進化石のかけら 30個 \\n- 水の進化石のかけら 30個 \\n- 光の進化石のかけら 30個 \\n- 闇の進化石のかけら 30個",
       "kr": "아래 구성품 중, 1종을 선택하여 획득할 수 있습니다.\n - 지속성 진화석 파편 30개\n - 화속성 진화석 파편 30개\n - 수속성 진화석 파편 30개\n - 명속성 진화석 파편 30개\n - 암속성 진화석 파편 30개",
       "zh": "可选择并获得下列物品中的1项。\\n- 30个土之进化石残片\\n- 30个火之进化石残片\\n- 30个水之进化石残片\\n- 30个光之进化石残片\\n- 30个暗之进化石残片",
-      "fr": "Choisissez et obtenez l'un des lots suivants :\n- Fragment de pierre d'évolution de terre x30\n- Fragment de pierre d'évolution de feu x30\n- Fragment de pierre d'évolution d'eau x30\n- Fragment de pierre d'évolution de lumière x30\n- Fragment de pierre d'évolution ténébreuse x30",
+      "fr": "Choisissez et obtenez l'un des lots suivants :\\n- Fragment de pierre d'évolution de terre x30\\n- Fragment de pierre d'évolution de feu x30\\n- Fragment de pierre d'évolution d'eau x30\\n- Fragment de pierre d'évolution de lumière x30\\n- Fragment de pierre d'évolution ténébreuse x30",
       "es": "Seleccione y obtenga una de las siguientes opciones:\\n - Fragmento de Piedra de Mejora de Tierra x30\\n - Fragmento de Piedra de Mejora de Fuego x30\\n - Fragmento de Piedra de Mejora de Agua x30\\n - Fragmento de Piedra de Mejora de Luz x30\\n - Fragmento de Piedra de Mejora de Oscuridad x30"
     },
     "icon": "TI_Common_Box01",
@@ -28297,20 +28297,20 @@
   "SYS_ASSET_EVENT_COIN_1": {
     "kind": "goods",
     "name": {
-      "en": "Security Card",
-      "jp": "セキュリティカード",
-      "kr": "보안 카드",
-      "zh": "安保卡",
-      "fr": "Carte de sécurité",
-      "es": "Tarjeta de seguridad"
+      "en": "Staff Gift Exchange Coupon",
+      "jp": "スタッフ用プレゼント交換券",
+      "kr": "스태프용 선물 교환 쿠폰",
+      "zh": "工作人员礼物兑换券",
+      "fr": "Coupon d'échange de cadeaux du personnel",
+      "es": "Cupón de canje de regalos del personal"
     },
     "desc": {
-      "en": "A key to the secret warehouse. Only a specific Security Card can open its heavy door. Can be exchanged for various items in the Event Shop.",
-      "jp": "秘密倉庫の鍵。分厚い扉は特定のセキュリティカードでしか開けられない。イベントショップでさまざまなアイテムと交換できます。",
-      "kr": "비밀 창고의 열쇠, 특정한 보안 카드만 그 두꺼운 문을 연다. 이벤트 상점에서 다양한 상품과 교환할 수 있습니다.",
-      "zh": "秘密仓库的钥匙。厚重的大门只能用特定的安保卡打开。可在活动商店兑换各种商品。",
-      "fr": "La clé de l'entrepôt secret. Seule une carte de sécurité précise ouvre sa lourde porte. Peut être échangée contre divers articles dans la boutique de l'événement.",
-      "es": "La llave del almacén secreto. Solo una tarjeta de seguridad específica abre su pesada puerta. Se puede canjear por varios artículos en la Tienda del evento."
+      "en": "A gift exchange coupon decorated with a Christmas Advent wreath. Collect coupons to trade them for the gift of your choice. Can be exchanged for various items in the Event Shop.",
+      "jp": "クリスマスのアドベントリースが描かれたプレゼント交換券。集めると好きなプレゼントと交換できる。イベントショップでさまざまなアイテムと交換できます。",
+      "kr": "크리스마스 대림환이 그려진 선물 교환 쿠폰. 쿠폰을 모으면 원하는 선물로 교환할 수 있다. 이벤트 상점에서 다양한 상품과 교환할 수 있습니다.",
+      "zh": "印有圣诞将临花环的礼物兑换券。收集兑换券即可换取心仪的礼物。可在活动商店兑换各种商品。",
+      "fr": "Un coupon d'échange de cadeaux orné d'une couronne de l'Avent. Collectionnez ces coupons pour les échanger contre le cadeau de votre choix. Peut être échangé contre divers articles dans la boutique de l'événement.",
+      "es": "Un cupón de canje de regalos decorado con una corona de Adviento. Reúne varios cupones para canjearlos por el regalo que prefieras. Se puede canjear por distintos artículos en la Tienda del evento."
     },
     "icon": "TI_Item_Event_Coin_01",
     "grade": "unique",
@@ -28320,20 +28320,20 @@
   "SYS_ASSET_EVENT_COIN_2": {
     "kind": "goods",
     "name": {
-      "en": "Fuel Tank",
-      "jp": "燃料タンク",
-      "kr": "연료통",
-      "zh": "燃料罐",
-      "fr": "Réservoir de carburant",
-      "es": "Depósito de combustible"
+      "en": "Wrapped Christmas Gift Box",
+      "jp": "ラッピングされたクリスマスギフトボックス",
+      "kr": "포장된 크리스마스 선물 상자",
+      "zh": "包装好的圣诞礼盒",
+      "fr": "Coffret de Noël emballé",
+      "es": "Caja de regalo navideña envuelta"
     },
     "desc": {
-      "en": "A container used to transport fuel. Can be exchanged for various items in the Event Shop.",
-      "jp": "燃料を運搬するための容器。イベントショップでさまざまなアイテムと交換できます。",
-      "kr": "운송 수단으로 연료를 옮기는 도구. 이벤트 상점에서 다양한 상품과 교환할 수 있습니다.",
-      "zh": "用于运输燃料的容器。可在活动商店兑换各种商品。",
-      "fr": "Un récipient servant à transporter du carburant. Peut être échangé contre divers articles dans la boutique de l'événement.",
-      "es": "Un recipiente para transportar combustible. Se puede canjear por varios artículos en la Tienda del evento."
+      "en": "A Christmas gift box decorated with colorful wrapping paper and a ribbon. You won't know what's inside until you untie the ribbon. Can be exchanged for various items in the Event Shop.",
+      "jp": "華やかな包装紙とリボンで彩られたクリスマスギフトボックス。リボンをほどくまで、中に何が入っているかは分からない。イベントショップでさまざまなアイテムと交換できます。",
+      "kr": "화려한 포장지와 리본으로 꾸민 크리스마스 선물 상자. 리본을 풀기 전까지는 안에 무엇이 들었는지 알 수 없다. 이벤트 상점에서 다양한 상품과 교환할 수 있습니다.",
+      "zh": "用华丽的包装纸和缎带装饰的圣诞礼盒。解开缎带前，没人知道里面装着什么。可在活动商店兑换各种商品。",
+      "fr": "Un coffret de Noël décoré de papier cadeau coloré et d'un ruban. Impossible de savoir ce qu'il contient avant de dénouer le ruban. Peut être échangé contre divers articles dans la boutique de l'événement.",
+      "es": "Una caja de regalo navideña adornada con papel vistoso y un lazo. Hasta desatar el lazo, no sabrás qué hay dentro. Se puede canjear por distintos artículos en la Tienda del evento."
     },
     "icon": "TI_Item_Event_Coin_02",
     "grade": "normal",
