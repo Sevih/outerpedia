@@ -4948,6 +4948,7 @@
     }
   },
   "2000125": {
+    "role": "dps",
     "skillPriority": {
       "first": 3,
       "second": 2,
