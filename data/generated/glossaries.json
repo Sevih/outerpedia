@@ -4448,6 +4448,30 @@
       "tooltips": ["2000124"],
       "irremovable": true
     },
+    "2000125": {
+      "id": "2000125",
+      "name": {
+        "en": "Gift Box",
+        "jp": "ギフトボックス",
+        "kr": "기프트 박스",
+        "zh": "礼物盒",
+        "fr": "Coffret cadeau",
+        "es": "Caja de regalo"
+      },
+      "desc": {
+        "en": "Increases damage dealt by 20% per Gift Box (up to 10 boxes).\\nAdditional effects activate based on the number of Gift Boxes held.\\n\\n5 boxes: After each attack, deals Fixed Damage equal to 3% of the target's Max Health.\\n10 boxes: Damage dealt by all other allies +50%.",
+        "jp": "ギフトボックス1個につき、自分が与えるダメージが20%UPします（最大10個）。\\n所持数に応じて追加効果が発動します。\\n\\n5個：すべての攻撃後、対象の最大HPの3%分の固定ダメージを与えます。\\n10個：自分以外の味方全体の与ダメージ+50%。",
+        "kr": "보유 개수 1개당 자신이 주는 피해가 20% 증가합니다.(최대 10개)\\n보유 개수에 따라 추가 효과가 발생합니다\\n\\n5개: 모든 공격 후 대상 최대 체력 3% 고정 피해\\n10개: 자신 제외 아군 전체 피해 +50%",
+        "zh": "每持有1个礼物盒，自身造成的伤害提高20%（最多10个）。\\n根据持有数量触发额外效果。\\n\\n5个：每次攻击后，造成相当于目标最大生命值3%的固定伤害。\\n10个：自身以外的所有友军造成的伤害+50%。",
+        "fr": "Augmente les dégâts infligés de 20 % par coffret cadeau (jusqu'à 10 coffrets).\\nDes effets supplémentaires s'activent selon le nombre de coffrets détenus.\\n\\n5 coffrets : Après chaque attaque, inflige des dégâts fixes équivalant à 3 % des PV max de la cible.\\n10 coffrets : Dégâts infligés par tous les autres alliés +50 %.",
+        "es": "Aumenta el daño infligido un 20% por cada caja de regalo (hasta 10 cajas).\\nSe activan efectos adicionales según la cantidad de cajas que tenga.\\n\\n5 cajas: Tras cada ataque, inflige daño fijo equivalente al 3% de la salud máx. del objetivo.\\n10 cajas: Daño infligido por todos los demás aliados +50%."
+      },
+      "icon": "IG_Buff_Effect_2000125_Interruption",
+      "isDebuff": false,
+      "origin": "tooltip",
+      "tooltips": ["2000125"],
+      "irremovable": true
+    },
     "2010109": {
       "id": "2010109",
       "name": {
@@ -5042,6 +5066,29 @@
       "origin": "tooltip",
       "tooltips": ["401030202"],
       "irremovable": true
+    },
+    "SYS_BUFF_MODULE": {
+      "id": "SYS_BUFF_MODULE",
+      "name": {
+        "en": "Chaos Module activated!",
+        "jp": "カオスモジュール発動！",
+        "kr": "카오스 모듈 발동!",
+        "zh": "混沌模块已触发！",
+        "fr": "Module du chaos activé !",
+        "es": "¡Módulo del Caos activado!"
+      },
+      "desc": {
+        "en": "",
+        "jp": "",
+        "kr": "",
+        "zh": "",
+        "fr": "",
+        "es": ""
+      },
+      "icon": "",
+      "isDebuff": false,
+      "origin": "type",
+      "tooltips": []
     },
     "SYS_BUFF_CHARGE_CP": {
       "id": "SYS_BUFF_CHARGE_CP",
