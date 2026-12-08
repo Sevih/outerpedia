@@ -4952,7 +4952,16 @@
       "first": 3,
       "second": 2,
       "ultimate": 1
-    }
+    },
+    "videos": [
+      {
+        "platform": "youtube",
+        "id": "afCu5yoWxag",
+        "title": "[OUTERPLANE] Santa Sweetheart Luna (VA. Yurika Kubo)",
+        "author": "아우터플레인 공식 채널",
+        "uploadDate": "2026-12-07T08:00:36Z"
+      }
+    ]
   },
   "2000129": {
     "videos": [
