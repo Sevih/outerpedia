@@ -1295,6 +1295,1446 @@
     "subType": "gem",
     "star": 6
   },
+  "16101": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Dimension: Smite",
+      "jp": "深紅の次元：強打",
+      "kr": "진홍의 차원 : 강타",
+      "zh": "绯红次元：强击",
+      "fr": "Dimension cramoisi : Frappe",
+      "es": "Dimensión Carmesí: Golpe fuerte"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16102": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Dimension: Iron Wall",
+      "jp": "深紅の次元：鉄壁",
+      "kr": "진홍의 차원 : 철벽",
+      "zh": "绯红次元：铁壁",
+      "fr": "Dimension cramoisi : Mur de fer",
+      "es": "Dimensión Carmesí: Muro de hierro"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16103": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Dimension: Amplification",
+      "jp": "深紅の次元：増幅",
+      "kr": "진홍의 차원 : 증폭",
+      "zh": "绯红次元：增幅",
+      "fr": "Dimension cramoisi : Amplification",
+      "es": "Dimensión Carmesí: Amplificación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16104": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Dimension: Buffer",
+      "jp": "深紅の次元：緩衝",
+      "kr": "진홍의 차원 : 완충",
+      "zh": "绯红次元：缓冲",
+      "fr": "Dimension cramoisi : Amortissement",
+      "es": "Dimensión Carmesí: Amortiguación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16105": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Dimension: Vitality",
+      "jp": "深紅の次元：活力",
+      "kr": "진홍의 차원 : 활력",
+      "zh": "绯红次元：活力",
+      "fr": "Dimension cramoisi : Vitalité",
+      "es": "Dimensión Carmesí: Vitalidad"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16106": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Dimension: Swiftness",
+      "jp": "深紅の次元：迅速",
+      "kr": "진홍의 차원 : 신속",
+      "zh": "绯红次元：迅捷",
+      "fr": "Dimension cramoisi : Célérité",
+      "es": "Dimensión Carmesí: Presteza"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16111": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Dimension: Smite",
+      "jp": "蒼藍の次元：強打",
+      "kr": "청람의 차원 : 강타",
+      "zh": "苍蓝次元：强击",
+      "fr": "Dimension azur : Frappe",
+      "es": "Dimensión Azul: Golpe fuerte"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16112": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Dimension: Iron Wall",
+      "jp": "蒼藍の次元：鉄壁",
+      "kr": "청람의 차원 : 철벽",
+      "zh": "苍蓝次元：铁壁",
+      "fr": "Dimension azur : Mur de fer",
+      "es": "Dimensión Azul: Muro de hierro"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16113": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Dimension: Amplification",
+      "jp": "蒼藍の次元：増幅",
+      "kr": "청람의 차원 : 증폭",
+      "zh": "苍蓝次元：增幅",
+      "fr": "Dimension azur : Amplification",
+      "es": "Dimensión Azul: Amplificación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16114": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Dimension: Buffer",
+      "jp": "蒼藍の次元：緩衝",
+      "kr": "청람의 차원 : 완충",
+      "zh": "苍蓝次元：缓冲",
+      "fr": "Dimension azur : Amortissement",
+      "es": "Dimensión Azul: Amortiguación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16115": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Dimension: Vitality",
+      "jp": "蒼藍の次元：活力",
+      "kr": "청람의 차원 : 활력",
+      "zh": "苍蓝次元：活力",
+      "fr": "Dimension azur : Vitalité",
+      "es": "Dimensión Azul: Vitalidad"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16116": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Dimension: Swiftness",
+      "jp": "蒼藍の次元：迅速",
+      "kr": "청람의 차원 : 신속",
+      "zh": "苍蓝次元：迅捷",
+      "fr": "Dimension azur : Célérité",
+      "es": "Dimensión Azul: Presteza"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16121": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Dimension: Smite",
+      "jp": "翡翠の次元：強打",
+      "kr": "비취의 차원 : 강타",
+      "zh": "翡翠次元：强击",
+      "fr": "Dimension de jade : Frappe",
+      "es": "Dimensión Jade: Golpe fuerte"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16122": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Dimension: Iron Wall",
+      "jp": "翡翠の次元：鉄壁",
+      "kr": "비취의 차원 : 철벽",
+      "zh": "翡翠次元：铁壁",
+      "fr": "Dimension de jade : Mur de fer",
+      "es": "Dimensión Jade: Muro de hierro"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16123": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Dimension: Amplification",
+      "jp": "翡翠の次元：増幅",
+      "kr": "비취의 차원 : 증폭",
+      "zh": "翡翠次元：增幅",
+      "fr": "Dimension de jade : Amplification",
+      "es": "Dimensión Jade: Amplificación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16124": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Dimension: Buffer",
+      "jp": "翡翠の次元：緩衝",
+      "kr": "비취의 차원 : 완충",
+      "zh": "翡翠次元：缓冲",
+      "fr": "Dimension de jade : Amortissement",
+      "es": "Dimensión Jade: Amortiguación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16125": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Dimension: Vitality",
+      "jp": "翡翠の次元：活力",
+      "kr": "비취의 차원 : 활력",
+      "zh": "翡翠次元：活力",
+      "fr": "Dimension de jade : Vitalité",
+      "es": "Dimensión Jade: Vitalidad"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16126": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Dimension: Swiftness",
+      "jp": "翡翠の次元：迅速",
+      "kr": "비취의 차원 : 신속",
+      "zh": "翡翠次元：迅捷",
+      "fr": "Dimension de jade : Célérité",
+      "es": "Dimensión Jade: Presteza"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16131": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Dimension: Smite",
+      "jp": "白金の次元：強打",
+      "kr": "백금의 차원 : 강타",
+      "zh": "白金次元：强击",
+      "fr": "Dimension de platine : Frappe",
+      "es": "Dimensión Platino: Golpe fuerte"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16132": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Dimension: Iron Wall",
+      "jp": "白金の次元：鉄壁",
+      "kr": "백금의 차원 : 철벽",
+      "zh": "白金次元：铁壁",
+      "fr": "Dimension de platine : Mur de fer",
+      "es": "Dimensión Platino: Muro de hierro"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16133": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Dimension: Amplification",
+      "jp": "白金の次元：増幅",
+      "kr": "백금의 차원 : 증폭",
+      "zh": "白金次元：增幅",
+      "fr": "Dimension de platine : Amplification",
+      "es": "Dimensión Platino: Amplificación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16134": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Dimension: Buffer",
+      "jp": "白金の次元：緩衝",
+      "kr": "백금의 차원 : 완충",
+      "zh": "白金次元：缓冲",
+      "fr": "Dimension de platine : Amortissement",
+      "es": "Dimensión Platino: Amortiguación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16135": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Dimension: Vitality",
+      "jp": "白金の次元：活力",
+      "kr": "백금의 차원 : 활력",
+      "zh": "白金次元：活力",
+      "fr": "Dimension de platine : Vitalité",
+      "es": "Dimensión Platino: Vitalidad"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16136": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Dimension: Swiftness",
+      "jp": "白金の次元：迅速",
+      "kr": "백금의 차원 : 신속",
+      "zh": "白金次元：迅捷",
+      "fr": "Dimension de platine : Célérité",
+      "es": "Dimensión Platino: Presteza"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16141": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Dimension: Smite",
+      "jp": "暗雲の次元：強打",
+      "kr": "암운의 차원 : 강타",
+      "zh": "暗云次元：强击",
+      "fr": "Dimension des nuées sombres : Frappe",
+      "es": "Dimensión Nubarrón: Golpe fuerte"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
+  "16142": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Dimension: Iron Wall",
+      "jp": "暗雲の次元：鉄壁",
+      "kr": "암운의 차원 : 철벽",
+      "zh": "暗云次元：铁壁",
+      "fr": "Dimension des nuées sombres : Mur de fer",
+      "es": "Dimensión Nubarrón: Muro de hierro"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
+  "16143": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Dimension: Amplification",
+      "jp": "暗雲の次元：増幅",
+      "kr": "암운의 차원 : 증폭",
+      "zh": "暗云次元：增幅",
+      "fr": "Dimension des nuées sombres : Amplification",
+      "es": "Dimensión Nubarrón: Amplificación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
+  "16144": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Dimension: Buffer",
+      "jp": "暗雲の次元：緩衝",
+      "kr": "암운의 차원 : 완충",
+      "zh": "暗云次元：缓冲",
+      "fr": "Dimension des nuées sombres : Amortissement",
+      "es": "Dimensión Nubarrón: Amortiguación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
+  "16145": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Dimension: Vitality",
+      "jp": "暗雲の次元：活力",
+      "kr": "암운의 차원 : 활력",
+      "zh": "暗云次元：活力",
+      "fr": "Dimension des nuées sombres : Vitalité",
+      "es": "Dimensión Nubarrón: Vitalidad"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
+  "16146": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Dimension: Swiftness",
+      "jp": "暗雲の次元：迅速",
+      "kr": "암운의 차원 : 신속",
+      "zh": "暗云次元：迅捷",
+      "fr": "Dimension des nuées sombres : Célérité",
+      "es": "Dimensión Nubarrón: Presteza"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Singularity",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
+  "16301": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Chaos: Smite",
+      "jp": "深紅の混沌：強打",
+      "kr": "진홍의 혼돈 : 강타",
+      "zh": "绯红混沌：强击",
+      "fr": "Chaos cramoisi : Frappe",
+      "es": "Caos Carmesí: Golpe fuerte"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16302": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Chaos: Iron Wall",
+      "jp": "深紅の混沌：鉄壁",
+      "kr": "진홍의 혼돈 : 철벽",
+      "zh": "绯红混沌：铁壁",
+      "fr": "Chaos cramoisi : Mur de fer",
+      "es": "Caos Carmesí: Muro de hierro"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16303": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Chaos: Amplification",
+      "jp": "深紅の混沌：増幅",
+      "kr": "진홍의 혼돈 : 증폭",
+      "zh": "绯红混沌：增幅",
+      "fr": "Chaos cramoisi : Amplification",
+      "es": "Caos Carmesí: Amplificación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16304": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Chaos: Buffer",
+      "jp": "深紅の混沌：緩衝",
+      "kr": "진홍의 혼돈 : 완충",
+      "zh": "绯红混沌：缓冲",
+      "fr": "Chaos cramoisi : Amortissement",
+      "es": "Caos Carmesí: Amortiguación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16305": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Chaos: Vitality",
+      "jp": "深紅の混沌：活力",
+      "kr": "진홍의 혼돈 : 활력",
+      "zh": "绯红混沌：活力",
+      "fr": "Chaos cramoisi : Vitalité",
+      "es": "Caos Carmesí: Vitalidad"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16306": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Chaos: Swiftness",
+      "jp": "深紅の混沌：迅速",
+      "kr": "진홍의 혼돈 : 신속",
+      "zh": "绯红混沌：迅捷",
+      "fr": "Chaos cramoisi : Célérité",
+      "es": "Caos Carmesí: Presteza"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Fire_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_fire",
+    "star": 6
+  },
+  "16311": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Chaos: Smite",
+      "jp": "蒼藍の混沌：強打",
+      "kr": "청람의 혼돈 : 강타",
+      "zh": "苍蓝混沌：强击",
+      "fr": "Chaos azur : Frappe",
+      "es": "Caos Azul: Golpe fuerte"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16312": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Chaos: Iron Wall",
+      "jp": "蒼藍の混沌：鉄壁",
+      "kr": "청람의 혼돈 : 철벽",
+      "zh": "苍蓝混沌：铁壁",
+      "fr": "Chaos azur : Mur de fer",
+      "es": "Caos Azul: Muro de hierro"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16313": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Chaos: Amplification",
+      "jp": "蒼藍の混沌：増幅",
+      "kr": "청람의 혼돈 : 증폭",
+      "zh": "苍蓝混沌：增幅",
+      "fr": "Chaos azur : Amplification",
+      "es": "Caos Azul: Amplificación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16314": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Chaos: Buffer",
+      "jp": "蒼藍の混沌：緩衝",
+      "kr": "청람의 혼돈 : 완충",
+      "zh": "苍蓝混沌：缓冲",
+      "fr": "Chaos azur : Amortissement",
+      "es": "Caos Azul: Amortiguación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16315": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Chaos: Vitality",
+      "jp": "蒼藍の混沌：活力",
+      "kr": "청람의 혼돈 : 활력",
+      "zh": "苍蓝混沌：活力",
+      "fr": "Chaos azur : Vitalité",
+      "es": "Caos Azul: Vitalidad"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16316": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Chaos: Swiftness",
+      "jp": "蒼藍の混沌：迅速",
+      "kr": "청람의 혼돈 : 신속",
+      "zh": "苍蓝混沌：迅捷",
+      "fr": "Chaos azur : Célérité",
+      "es": "Caos Azul: Presteza"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Water_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_water",
+    "star": 6
+  },
+  "16321": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Chaos: Smite",
+      "jp": "翡翠の混沌：強打",
+      "kr": "비취의 혼돈 : 강타",
+      "zh": "翡翠混沌：强击",
+      "fr": "Chaos de jade : Frappe",
+      "es": "Caos Jade: Golpe fuerte"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16322": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Chaos: Iron Wall",
+      "jp": "翡翠の混沌：鉄壁",
+      "kr": "비취의 혼돈 : 철벽",
+      "zh": "翡翠混沌：铁壁",
+      "fr": "Chaos de jade : Mur de fer",
+      "es": "Caos Jade: Muro de hierro"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16323": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Chaos: Amplification",
+      "jp": "翡翠の混沌：増幅",
+      "kr": "비취의 혼돈 : 증폭",
+      "zh": "翡翠混沌：增幅",
+      "fr": "Chaos de jade : Amplification",
+      "es": "Caos Jade: Amplificación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16324": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Chaos: Buffer",
+      "jp": "翡翠の混沌：緩衝",
+      "kr": "비취의 혼돈 : 완충",
+      "zh": "翡翠混沌：缓冲",
+      "fr": "Chaos de jade : Amortissement",
+      "es": "Caos Jade: Amortiguación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16325": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Chaos: Vitality",
+      "jp": "翡翠の混沌：活力",
+      "kr": "비취의 혼돈 : 활력",
+      "zh": "翡翠混沌：活力",
+      "fr": "Chaos de jade : Vitalité",
+      "es": "Caos Jade: Vitalidad"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16326": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Chaos: Swiftness",
+      "jp": "翡翠の混沌：迅速",
+      "kr": "비취의 혼돈 : 신속",
+      "zh": "翡翠混沌：迅捷",
+      "fr": "Chaos de jade : Célérité",
+      "es": "Caos Jade: Presteza"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Earth_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_earth",
+    "star": 6
+  },
+  "16331": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Chaos: Smite",
+      "jp": "白金の混沌：強打",
+      "kr": "백금의 혼돈 : 강타",
+      "zh": "白金混沌：强击",
+      "fr": "Chaos de platine : Frappe",
+      "es": "Caos Platino: Golpe fuerte"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16332": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Chaos: Iron Wall",
+      "jp": "白金の混沌：鉄壁",
+      "kr": "백금의 혼돈 : 철벽",
+      "zh": "白金混沌：铁壁",
+      "fr": "Chaos de platine : Mur de fer",
+      "es": "Caos Platino: Muro de hierro"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16333": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Chaos: Amplification",
+      "jp": "白金の混沌：増幅",
+      "kr": "백금의 혼돈 : 증폭",
+      "zh": "白金混沌：增幅",
+      "fr": "Chaos de platine : Amplification",
+      "es": "Caos Platino: Amplificación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16334": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Chaos: Buffer",
+      "jp": "白金の混沌：緩衝",
+      "kr": "백금의 혼돈 : 완충",
+      "zh": "白金混沌：缓冲",
+      "fr": "Chaos de platine : Amortissement",
+      "es": "Caos Platino: Amortiguación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16335": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Chaos: Vitality",
+      "jp": "白金の混沌：活力",
+      "kr": "백금의 혼돈 : 활력",
+      "zh": "白金混沌：活力",
+      "fr": "Chaos de platine : Vitalité",
+      "es": "Caos Platino: Vitalidad"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16336": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Chaos: Swiftness",
+      "jp": "白金の混沌：迅速",
+      "kr": "백금의 혼돈 : 신속",
+      "zh": "白金混沌：迅捷",
+      "fr": "Chaos de platine : Célérité",
+      "es": "Caos Platino: Presteza"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Light_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_light",
+    "star": 6
+  },
+  "16341": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Chaos: Smite",
+      "jp": "暗雲の混沌：強打",
+      "kr": "암운의 혼돈 : 강타",
+      "zh": "暗云混沌：强击",
+      "fr": "Chaos des nuées sombres : Frappe",
+      "es": "Caos Nubarrón: Golpe fuerte"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
+  "16342": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Chaos: Iron Wall",
+      "jp": "暗雲の混沌：鉄壁",
+      "kr": "암운의 혼돈 : 철벽",
+      "zh": "暗云混沌：铁壁",
+      "fr": "Chaos des nuées sombres : Mur de fer",
+      "es": "Caos Nubarrón: Muro de hierro"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
+  "16343": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Chaos: Amplification",
+      "jp": "暗雲の混沌：増幅",
+      "kr": "암운의 혼돈 : 증폭",
+      "zh": "暗云混沌：增幅",
+      "fr": "Chaos des nuées sombres : Amplification",
+      "es": "Caos Nubarrón: Amplificación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
+  "16344": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Chaos: Buffer",
+      "jp": "暗雲の混沌：緩衝",
+      "kr": "암운의 혼돈 : 완충",
+      "zh": "暗云混沌：缓冲",
+      "fr": "Chaos des nuées sombres : Amortissement",
+      "es": "Caos Nubarrón: Amortiguación"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
+  "16345": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Chaos: Vitality",
+      "jp": "暗雲の混沌：活力",
+      "kr": "암운의 혼돈 : 활력",
+      "zh": "暗云混沌：活力",
+      "fr": "Chaos des nuées sombres : Vitalité",
+      "es": "Caos Nubarrón: Vitalidad"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
+  "16346": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Chaos: Swiftness",
+      "jp": "暗雲の混沌：迅速",
+      "kr": "암운의 혼돈 : 신속",
+      "zh": "暗云混沌：迅捷",
+      "fr": "Chaos des nuées sombres : Célérité",
+      "es": "Caos Nubarrón: Presteza"
+    },
+    "desc": {
+      "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+      "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+      "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+      "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+      "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+      "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+    },
+    "icon": "TI_Prism_Dark_Chaos_Rift",
+    "grade": "unique",
+    "type": "gem",
+    "subType": "astral_prism_dark",
+    "star": 6
+  },
   "20001": {
     "kind": "item",
     "name": {
@@ -4922,6 +6362,31 @@
     "star": 0,
     "characterLimit": "2000123"
   },
+  "23048": {
+    "kind": "item",
+    "name": {
+      "en": "Vow to Mero",
+      "jp": "メロとの誓い",
+      "kr": "메로와의 서약",
+      "zh": "与梅罗的誓约",
+      "fr": "Serment à Mero",
+      "es": "Juramento a Mero"
+    },
+    "desc": {
+      "en": "A token used to forge a lasting bond with [Mero].\\nGrants 170,000 Affinity EXP, enough to raise [Mero]'s Affinity to Lv. 10 immediately.\\nIf you already have max Affinity with her, you can sell this item for 300 Free Ether.",
+      "jp": "[メロ]と永遠の絆を結ぶための証。\\n使用すると、[メロ]の好感度を一度にLv.10まで上げられる経験値（170,000）を獲得します。\\nすでに好感度が最大の場合、このアイテムは無償エーテル300個で売却できます。",
+      "kr": "[메로]와 영원한 애정 관계를 구축할 수 있는 증표.\\n사용 시 [메로]의 애정도를 한번에 10LV까지 성장 시킬 수 있는 분량의 경험치 (170,000) 를 제공합니다.\\n이미 완벽한 애정 관계가 구축되신 경우, 해당 아이템을 300 무료 에테르로 판매하실 수 있습니다.",
+      "zh": "可与[梅罗]建立永恒羁绊的信物。\\n使用后获得170,000好感度经验，可将[梅罗]的好感度一次提升至10级。\\n若好感度已满，可将此道具出售换取300免费以太。",
+      "fr": "Un gage qui permet de tisser un lien éternel avec [Mero].\\nConfère 170,000 EXP d'affinité, de quoi faire passer immédiatement l'affinité de [Mero] au niv. 10.\\nSi votre affinité est déjà au maximum, vous pouvez vendre cet objet pour 300 Éther libre.",
+      "es": "Una muestra con la que forjar un vínculo eterno con [Mero].\\nOtorga 170,000 de EXP de Afinidad, suficiente para subir al Nv. 10 la Afinidad de [Mero] al instante.\\nSi ya tienes la Afinidad al máximo, puedes vender este objeto por 300 de Éter gratis."
+    },
+    "icon": "TI_present_Max_Public",
+    "grade": "unique",
+    "type": "present",
+    "subType": "present_max",
+    "star": 0,
+    "characterLimit": "2000040"
+  },
   "24001": {
     "kind": "item",
     "name": {
@@ -4989,6 +6454,30 @@
       "es": "Material superior utilizado para fortalecer Héroes mediante la categoría [Licencia aventura] de [Don].\\nEste objeto ya no se utiliza y se puede vender por 1,000 de Oro."
     },
     "icon": "TI_Gift_Cost_03",
+    "grade": "rare",
+    "type": "material",
+    "subType": "material_craft_gift",
+    "star": 0
+  },
+  "24004": {
+    "kind": "item",
+    "name": {
+      "en": "Token of Potential",
+      "jp": "力量の証",
+      "kr": "역량의 증표",
+      "zh": "实力之证",
+      "fr": "Insigne de potentiel",
+      "es": "Emblema de potencial"
+    },
+    "desc": {
+      "en": "A Token of Potential used to enhance Personal Gifts. You can craft it at Kate's Workshop in your Base under Craft Consumable > Special Enhancement.",
+      "jp": "パーソナルギフトの強化に必要な力量の証です。アジトのケイトの鍛冶工房にある「素材作成 > 特殊強化」タブで作成できます。",
+      "kr": "퍼스널 기프트 강화에 필요한 증표입니다. 아지트의 케이트 공방 내 소모품 제작 > 특수 강화 탭에서 제작하여 입수하실 수 있습니다.",
+      "zh": "用于强化个人天赋的实力之证。可在基地凯特工坊的“消耗品制作 > 特殊强化”标签页制作。",
+      "fr": "Insigne de potentiel nécessaire pour améliorer les dons personnels. Fabriquez-le à l'atelier de Kate, dans votre base, via « Conso. artisanaux > Bonus spéciale ».",
+      "es": "Emblema de potencial necesario para mejorar los Dones personales. Puedes fabricarlo en el Taller de Kate, en tu Base, desde «Crear Consumible > Mejora especial»."
+    },
+    "icon": "TI_Personal_Gift",
     "grade": "rare",
     "type": "material",
     "subType": "material_craft_gift",
@@ -18458,6 +19947,102 @@
     "subType": "box_type_random",
     "star": 0
   },
+  "30581": {
+    "kind": "item",
+    "name": {
+      "en": "Lobby - Holy Night at Camp",
+      "jp": "ロビー - キャンプで迎える聖夜",
+      "kr": "로비 - 캠프에서 맞는 성야",
+      "zh": "大厅 - 营地里的圣诞夜",
+      "fr": "Lobby - Nuit de Noël au camp",
+      "es": "Vestíbulo - Nochebuena en el campamento"
+    },
+    "desc": {
+      "en": "Obtain the exclusive lobby background [Holy Night at Camp].\\nAfter using the lobby item in [Inventory], you can change it under [Lobby Settings] - [Exclusive Background].",
+      "jp": "【キャンプで迎える聖夜】をテーマにした専用ロビー背景を獲得できます。\\nこの背景は【バッグ】でロビーアイテムを使用した後、【ロビー設定】 - 【専用背景】項目で変更できます。",
+      "kr": "[캠프에서 맞는 성야] 컨셉의 교체용 전용 로비를 얻습니다.\\n전용 로비는 [소지품] 내에서 로비 아이템을 사용하신 후, [로비 설정] - [전용 배경] 항목에서 변경하실 수 있습니다.",
+      "zh": "获得以【营地里的圣诞夜】为主题的专属大厅背景。\\n在【背包】内使用大厅道具后，可在【大厅设置】 - 【专属背景】项目中进行更换。",
+      "fr": "Obtenez le fond de lobby exclusif sur le thème [Nuit de Noël au camp].\\nAprès avoir utilisé l'objet de lobby dans [Inventaire], vous pouvez le modifier dans [Param. de hall] - [Arrière-plan exclusif].",
+      "es": "Obtén el fondo exclusivo de vestíbulo [Nochebuena en el campamento].\\nTras usar el objeto de vestíbulo en [Inventario], puedes cambiarlo en [Ajustes de vest.] - [Fondo exclusivo]."
+    },
+    "icon": "TI_BOX_LOBBY_SEASONAL_010",
+    "grade": "unique",
+    "type": "box",
+    "subType": "box_type_random",
+    "star": 0
+  },
+  "30582": {
+    "kind": "item",
+    "name": {
+      "en": "Lobby Mascot – Chibi Santa Sweetheart Luna",
+      "jp": "ロビーマスコット - サンタな彼女・ルナ(SD)",
+      "kr": "로비 마스코트 - SD 산타 걸프렌드 루나",
+      "zh": "大厅吉祥物 - SD圣诞女友露娜",
+      "fr": "Mascotte du lobby – Luna chibi, Chérie de Noël",
+      "es": "Mascota del vestíbulo – Luna, Novia Navideña (Chibi)"
+    },
+    "desc": {
+      "en": "Obtain the [Chibi Santa Sweetheart Luna] mascot that can be placed in the lobby.",
+      "jp": "ロビーに配置できる【サンタな彼女・ルナ(SD)】のマスコットを獲得する。",
+      "kr": "로비에 배치 가능한 [SD 산타 걸프렌드 루나]의 마스코트를 얻습니다.",
+      "zh": "获得可放置于大厅的【SD圣诞女友露娜】吉祥物。",
+      "fr": "Obtenez la mascotte [Luna chibi, Chérie de Noël], à placer dans le lobby.",
+      "es": "Obtén la mascota [Luna, Novia Navideña (Chibi)] para colocarla en el vestíbulo."
+    },
+    "icon": "TI_BOX_FIGURE_21",
+    "grade": "unique",
+    "type": "box",
+    "subType": "box_type_random",
+    "star": 0
+  },
+  "30583": {
+    "kind": "item",
+    "name": {
+      "en": "Prism Blueprint Selection Chest",
+      "jp": "プリズム設計図選択ボックス",
+      "kr": "프리즘 설계도 선택 상자",
+      "zh": "棱镜设计图选择箱",
+      "fr": "Coffre de sélection de plans de prisme",
+      "es": "Cofre de selección de planos de prisma"
+    },
+    "desc": {
+      "en": "Select and obtain one Prism Blueprint.",
+      "jp": "プリズム設計図の中から1つを選択して獲得します。",
+      "kr": "프리즘 설계도 중 한가지를 선택하여 얻습니다.",
+      "zh": "选择并获得一份棱镜设计图。",
+      "fr": "Choisissez et obtenez un plan de prisme.",
+      "es": "Elige y obtén un plano de prisma."
+    },
+    "icon": "TI_Common_Box05",
+    "grade": "unique",
+    "type": "box",
+    "subType": "box_type_random",
+    "star": 0
+  },
+  "30584": {
+    "kind": "item",
+    "name": {
+      "en": "Epic Chaos Module Selection Chest",
+      "jp": "カオスモジュール選択ボックス【ユニーク】",
+      "kr": "영웅등급 카오스 모듈 선택 상자",
+      "zh": "英雄级混沌模块选择箱",
+      "fr": "Coffre de sélection de modules du chaos épiques",
+      "es": "Cofre de selección de módulos del Caos épicos"
+    },
+    "desc": {
+      "en": "Select and obtain one Epic Chaos Module.\\nModules from this chest come with fixed stats.",
+      "jp": "ユニークのカオスモジュールの中から1つを選択して獲得します。\\n獲得できるモジュールには固定オプションが付与されています。",
+      "kr": "영웅등급의 카오스 모듈 중 한가지를 선택하여 얻습니다.\\n제공되는 모듈은 고정된 옵션으로 제공됩니다.",
+      "zh": "选择并获得一个英雄级混沌模块。\\n获得的模块拥有固定属性。",
+      "fr": "Choisissez et obtenez un module du chaos épique.\\nLes modules de ce coffre possèdent des attributs fixes.",
+      "es": "Elige y obtén un módulo del Caos épico.\\nLos módulos de este cofre tienen atributos fijos."
+    },
+    "icon": "TI_Common_Box04",
+    "grade": "unique",
+    "type": "box",
+    "subType": "box_type_choice_item",
+    "star": 0
+  },
   "40001": {
     "kind": "item",
     "name": {
@@ -20090,6 +21675,54 @@
     "subType": "box_type_choice_char_break_piece",
     "star": 0
   },
+  "51001": {
+    "kind": "item",
+    "name": {
+      "en": "Token of Potential",
+      "jp": "力量の証",
+      "kr": "역량의 증표",
+      "zh": "实力之证",
+      "fr": "Insigne de potentiel",
+      "es": "Emblema de potencial"
+    },
+    "desc": {
+      "en": "A Token of Potential used to enhance Personal Gifts. You can craft it at Kate's Workshop in your Base under Craft Consumable > Special Enhancement.",
+      "jp": "パーソナルギフトの強化に必要な力量の証です。アジトのケイトの鍛冶工房にある「素材作成 > 特殊強化」タブで作成できます。",
+      "kr": "퍼스널 기프트 강화에 필요한 증표입니다. 아지트의 케이트 공방 내 소모품 제작 > 특수 강화 탭에서 제작하여 입수하실 수 있습니다.",
+      "zh": "用于强化个人天赋的实力之证。可在基地凯特工坊的“消耗品制作 > 特殊强化”标签页制作。",
+      "fr": "Insigne de potentiel nécessaire pour améliorer les dons personnels. Fabriquez-le à l'atelier de Kate, dans votre base, via « Conso. artisanaux > Bonus spéciale ».",
+      "es": "Emblema de potencial necesario para mejorar los Dones personales. Puedes fabricarlo en el Taller de Kate, en tu Base, desde «Crear Consumible > Mejora especial»."
+    },
+    "icon": "TI_Personal_Gift",
+    "grade": "unique",
+    "type": "box",
+    "subType": "box_type_choice_char_personal_piece",
+    "star": 0
+  },
+  "51002": {
+    "kind": "item",
+    "name": {
+      "en": "Fragment of Potential",
+      "jp": "力量のかけら",
+      "kr": "역량의 편린",
+      "zh": "实力碎片",
+      "fr": "Fragment de potentiel",
+      "es": "Fragmento de potencial"
+    },
+    "desc": {
+      "en": "A material used to craft Tokens of Potential for Personal Gift enhancements. Obtainable in Chaos Rift.",
+      "jp": "パーソナルギフト強化に必要な力量の証を作成するための素材です。カオスリフトで獲得できます。",
+      "kr": "퍼스널 기프트 강화에 필요한 역량의 증표를 제작할 수 있는 재료입니다. 카오스 리프트에서 입수하실 수 있습니다.",
+      "zh": "用于制作强化个人天赋所需的实力之证。可在混沌裂隙中获得。",
+      "fr": "Matériau servant à fabriquer des insignes de potentiel pour améliorer les dons personnels. S'obtient dans la faille du chaos.",
+      "es": "Material para fabricar Emblemas de potencial y mejorar el Don personal. Se obtiene en la Grieta del Caos."
+    },
+    "icon": "TI_Material_Personal_Gift_Craft",
+    "grade": "unique",
+    "type": "material",
+    "subType": "material_craft",
+    "star": 0
+  },
   "60001": {
     "kind": "item",
     "name": {
@@ -20112,6 +21745,246 @@
     "grade": "unique",
     "type": "material",
     "subType": "material_char_core_fusion",
+    "star": 0
+  },
+  "61006": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Prism Blueprint [Dimensional Singularity]",
+      "jp": "深紅のプリズム設計図【次元特異点】",
+      "kr": "진홍의 프리즘 설계도 [차원특이점]",
+      "zh": "绯红棱镜设计图[次元奇点]",
+      "fr": "Plan de prisme cramoisi [Singularité dimensionnelle]",
+      "es": "Plano de prisma Carmesí [Singularidad dimensional]"
+    },
+    "desc": {
+      "en": "Combine this blueprint with 2 Stage 6 Gems to obtain a Fire Astral Prism that activates in Dimensional Singularity.",
+      "jp": "ランク6のジェム2個と合成すると、次元特異点で発動する火属性のアストラルプリズムを獲得できる設計図です。",
+      "kr": "6단계 보석 2개와 조합하여 아스트럴 프리즘을 얻을 수 있는 설계도입니다. 차원 특이점에서 활성화되는 화속성 아스트럴 프리즘을 얻을 수 있습니다.",
+      "zh": "此设计图可与2颗6阶宝石合成，获得在次元奇点中生效的火属性星界棱镜。",
+      "fr": "Combinez ce plan avec 2 gemmes de rang 6 pour obtenir un prisme astral de Feu qui s'active en Singularité dimensionnelle.",
+      "es": "Combina este plano con 2 gemas de nivel 6 para obtener un prisma astral de Fuego que se activa en Singularidad dimensional."
+    },
+    "icon": "TI_BluePrint_Fire_Singularity",
+    "grade": "unique",
+    "type": "material",
+    "subType": "material_prism_recipe",
+    "star": 0
+  },
+  "61007": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Prism Blueprint [Dimensional Singularity]",
+      "jp": "蒼藍のプリズム設計図【次元特異点】",
+      "kr": "청람의 프리즘 설계도 [차원특이점]",
+      "zh": "苍蓝棱镜设计图[次元奇点]",
+      "fr": "Plan de prisme azur [Singularité dimensionnelle]",
+      "es": "Plano de prisma Azul [Singularidad dimensional]"
+    },
+    "desc": {
+      "en": "Combine this blueprint with 2 Stage 6 Gems to obtain a Water Astral Prism that activates in Dimensional Singularity.",
+      "jp": "ランク6のジェム2個と合成すると、次元特異点で発動する水属性のアストラルプリズムを獲得できる設計図です。",
+      "kr": "6단계 보석 2개와 조합하여 아스트럴 프리즘을 얻을 수 있는 설계도입니다. 차원 특이점에서 활성화되는 수속성 아스트럴 프리즘을 얻을 수 있습니다.",
+      "zh": "此设计图可与2颗6阶宝石合成，获得在次元奇点中生效的水属性星界棱镜。",
+      "fr": "Combinez ce plan avec 2 gemmes de rang 6 pour obtenir un prisme astral de Eau qui s'active en Singularité dimensionnelle.",
+      "es": "Combina este plano con 2 gemas de nivel 6 para obtener un prisma astral de Agua que se activa en Singularidad dimensional."
+    },
+    "icon": "TI_BluePrint_Water_Singularity",
+    "grade": "unique",
+    "type": "material",
+    "subType": "material_prism_recipe",
+    "star": 0
+  },
+  "61008": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Prism Blueprint [Dimensional Singularity]",
+      "jp": "翡翠のプリズム設計図【次元特異点】",
+      "kr": "비취의 프리즘 설계도 [차원특이점]",
+      "zh": "翡翠棱镜设计图[次元奇点]",
+      "fr": "Plan de prisme de jade [Singularité dimensionnelle]",
+      "es": "Plano de prisma Jade [Singularidad dimensional]"
+    },
+    "desc": {
+      "en": "Combine this blueprint with 2 Stage 6 Gems to obtain an Earth Astral Prism that activates in Dimensional Singularity.",
+      "jp": "ランク6のジェム2個と合成すると、次元特異点で発動する地属性のアストラルプリズムを獲得できる設計図です。",
+      "kr": "6단계 보석 2개와 조합하여 아스트럴 프리즘을 얻을 수 있는 설계도입니다. 차원 특이점에서 활성화되는 지속성 아스트럴 프리즘을 얻을 수 있습니다.",
+      "zh": "此设计图可与2颗6阶宝石合成，获得在次元奇点中生效的地属性星界棱镜。",
+      "fr": "Combinez ce plan avec 2 gemmes de rang 6 pour obtenir un prisme astral de Terre qui s'active en Singularité dimensionnelle.",
+      "es": "Combina este plano con 2 gemas de nivel 6 para obtener un prisma astral de Tierra que se activa en Singularidad dimensional."
+    },
+    "icon": "TI_BluePrint_Earth_Singularity",
+    "grade": "unique",
+    "type": "material",
+    "subType": "material_prism_recipe",
+    "star": 0
+  },
+  "61009": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Prism Blueprint [Dimensional Singularity]",
+      "jp": "白金のプリズム設計図【次元特異点】",
+      "kr": "백금의 프리즘 설계도 [차원특이점]",
+      "zh": "白金棱镜设计图[次元奇点]",
+      "fr": "Plan de prisme de platine [Singularité dimensionnelle]",
+      "es": "Plano de prisma Platino [Singularidad dimensional]"
+    },
+    "desc": {
+      "en": "Combine this blueprint with 2 Stage 6 Gems to obtain a Light Astral Prism that activates in Dimensional Singularity.",
+      "jp": "ランク6のジェム2個と合成すると、次元特異点で発動する光属性のアストラルプリズムを獲得できる設計図です。",
+      "kr": "6단계 보석 2개와 조합하여 아스트럴 프리즘을 얻을 수 있는 설계도입니다. 차원 특이점에서 활성화되는 명속성 아스트럴 프리즘을 얻을 수 있습니다.",
+      "zh": "此设计图可与2颗6阶宝石合成，获得在次元奇点中生效的光属性星界棱镜。",
+      "fr": "Combinez ce plan avec 2 gemmes de rang 6 pour obtenir un prisme astral de Lumière qui s'active en Singularité dimensionnelle.",
+      "es": "Combina este plano con 2 gemas de nivel 6 para obtener un prisma astral de Luz que se activa en Singularidad dimensional."
+    },
+    "icon": "TI_BluePrint_Light_Singularity",
+    "grade": "unique",
+    "type": "material",
+    "subType": "material_prism_recipe",
+    "star": 0
+  },
+  "61010": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Prism Blueprint [Dimensional Singularity]",
+      "jp": "暗雲のプリズム設計図【次元特異点】",
+      "kr": "암운의 프리즘 설계도 [차원특이점]",
+      "zh": "暗云棱镜设计图[次元奇点]",
+      "fr": "Plan de prisme des nuées sombres [Singularité dimensionnelle]",
+      "es": "Plano de prisma Nubarrón [Singularidad dimensional]"
+    },
+    "desc": {
+      "en": "Combine this blueprint with 2 Stage 6 Gems to obtain a Dark Astral Prism that activates in Dimensional Singularity.",
+      "jp": "ランク6のジェム2個と合成すると、次元特異点で発動する闇属性のアストラルプリズムを獲得できる設計図です。",
+      "kr": "6단계 보석 2개와 조합하여 아스트럴 프리즘을 얻을 수 있는 설계도입니다. 차원 특이점에서 활성화되는 암속성 아스트럴 프리즘을 얻을 수 있습니다.",
+      "zh": "此设计图可与2颗6阶宝石合成，获得在次元奇点中生效的暗属性星界棱镜。",
+      "fr": "Combinez ce plan avec 2 gemmes de rang 6 pour obtenir un prisme astral de Ténèbres qui s'active en Singularité dimensionnelle.",
+      "es": "Combina este plano con 2 gemas de nivel 6 para obtener un prisma astral de Oscuridad que se activa en Singularidad dimensional."
+    },
+    "icon": "TI_BluePrint_Dark_Singularity",
+    "grade": "unique",
+    "type": "material",
+    "subType": "material_prism_recipe",
+    "star": 0
+  },
+  "61016": {
+    "kind": "item",
+    "name": {
+      "en": "Crimson Prism Blueprint [Chaos Rift]",
+      "jp": "深紅のプリズム設計図【カオスリフト】",
+      "kr": "진홍의 프리즘 설계도 [카오스리프트]",
+      "zh": "绯红棱镜设计图[混沌裂隙]",
+      "fr": "Plan de prisme cramoisi [Faille du chaos]",
+      "es": "Plano de prisma Carmesí [Grieta del Caos]"
+    },
+    "desc": {
+      "en": "Combine this blueprint with 2 Stage 6 Gems to obtain a Fire Astral Prism that activates in Chaos Rift.",
+      "jp": "ランク6のジェム2個と合成すると、カオスリフトで発動する火属性のアストラルプリズムを獲得できる設計図です。",
+      "kr": "6단계 보석 2개와 조합하여 아스트럴 프리즘을 얻을 수 있는 설계도입니다. 카오스 리프트에서 활성화되는 화속성 아스트럴 프리즘을 얻을 수 있습니다.",
+      "zh": "此设计图可与2颗6阶宝石合成，获得在混沌裂隙中生效的火属性星界棱镜。",
+      "fr": "Combinez ce plan avec 2 gemmes de rang 6 pour obtenir un prisme astral de Feu qui s'active en Faille du chaos.",
+      "es": "Combina este plano con 2 gemas de nivel 6 para obtener un prisma astral de Fuego que se activa en Grieta del Caos."
+    },
+    "icon": "TI_BluePrint_Fire_Chaos_Rift",
+    "grade": "unique",
+    "type": "material",
+    "subType": "material_prism_recipe",
+    "star": 0
+  },
+  "61017": {
+    "kind": "item",
+    "name": {
+      "en": "Azure Prism Blueprint [Chaos Rift]",
+      "jp": "蒼藍のプリズム設計図【カオスリフト】",
+      "kr": "청람의 프리즘 설계도 [카오스리프트]",
+      "zh": "苍蓝棱镜设计图[混沌裂隙]",
+      "fr": "Plan de prisme azur [Faille du chaos]",
+      "es": "Plano de prisma Azul [Grieta del Caos]"
+    },
+    "desc": {
+      "en": "Combine this blueprint with 2 Stage 6 Gems to obtain a Water Astral Prism that activates in Chaos Rift.",
+      "jp": "ランク6のジェム2個と合成すると、カオスリフトで発動する水属性のアストラルプリズムを獲得できる設計図です。",
+      "kr": "6단계 보석 2개와 조합하여 아스트럴 프리즘을 얻을 수 있는 설계도입니다. 카오스 리프트에서 활성화되는 수속성 아스트럴 프리즘을 얻을 수 있습니다.",
+      "zh": "此设计图可与2颗6阶宝石合成，获得在混沌裂隙中生效的水属性星界棱镜。",
+      "fr": "Combinez ce plan avec 2 gemmes de rang 6 pour obtenir un prisme astral de Eau qui s'active en Faille du chaos.",
+      "es": "Combina este plano con 2 gemas de nivel 6 para obtener un prisma astral de Agua que se activa en Grieta del Caos."
+    },
+    "icon": "TI_BluePrint_Water_Chaos_Rift",
+    "grade": "unique",
+    "type": "material",
+    "subType": "material_prism_recipe",
+    "star": 0
+  },
+  "61018": {
+    "kind": "item",
+    "name": {
+      "en": "Jade Prism Blueprint [Chaos Rift]",
+      "jp": "翡翠のプリズム設計図【カオスリフト】",
+      "kr": "비취의 프리즘 설계도 [카오스리프트]",
+      "zh": "翡翠棱镜设计图[混沌裂隙]",
+      "fr": "Plan de prisme de jade [Faille du chaos]",
+      "es": "Plano de prisma Jade [Grieta del Caos]"
+    },
+    "desc": {
+      "en": "Combine this blueprint with 2 Stage 6 Gems to obtain an Earth Astral Prism that activates in Chaos Rift.",
+      "jp": "ランク6のジェム2個と合成すると、カオスリフトで発動する地属性のアストラルプリズムを獲得できる設計図です。",
+      "kr": "6단계 보석 2개와 조합하여 아스트럴 프리즘을 얻을 수 있는 설계도입니다. 카오스 리프트에서 활성화되는 지속성 아스트럴 프리즘을 얻을 수 있습니다.",
+      "zh": "此设计图可与2颗6阶宝石合成，获得在混沌裂隙中生效的地属性星界棱镜。",
+      "fr": "Combinez ce plan avec 2 gemmes de rang 6 pour obtenir un prisme astral de Terre qui s'active en Faille du chaos.",
+      "es": "Combina este plano con 2 gemas de nivel 6 para obtener un prisma astral de Tierra que se activa en Grieta del Caos."
+    },
+    "icon": "TI_BluePrint_Earth_Chaos_Rift",
+    "grade": "unique",
+    "type": "material",
+    "subType": "material_prism_recipe",
+    "star": 0
+  },
+  "61019": {
+    "kind": "item",
+    "name": {
+      "en": "Platinum Prism Blueprint [Chaos Rift]",
+      "jp": "白金のプリズム設計図【カオスリフト】",
+      "kr": "백금의 프리즘 설계도 [카오스리프트]",
+      "zh": "白金棱镜设计图[混沌裂隙]",
+      "fr": "Plan de prisme de platine [Faille du chaos]",
+      "es": "Plano de prisma Platino [Grieta del Caos]"
+    },
+    "desc": {
+      "en": "Combine this blueprint with 2 Stage 6 Gems to obtain a Light Astral Prism that activates in Chaos Rift.",
+      "jp": "ランク6のジェム2個と合成すると、カオスリフトで発動する光属性のアストラルプリズムを獲得できる設計図です。",
+      "kr": "6단계 보석 2개와 조합하여 아스트럴 프리즘을 얻을 수 있는 설계도입니다. 카오스 리프트에서 활성화되는 명속성 아스트럴 프리즘을 얻을 수 있습니다.",
+      "zh": "此设计图可与2颗6阶宝石合成，获得在混沌裂隙中生效的光属性星界棱镜。",
+      "fr": "Combinez ce plan avec 2 gemmes de rang 6 pour obtenir un prisme astral de Lumière qui s'active en Faille du chaos.",
+      "es": "Combina este plano con 2 gemas de nivel 6 para obtener un prisma astral de Luz que se activa en Grieta del Caos."
+    },
+    "icon": "TI_BluePrint_Light_Chaos_Rift",
+    "grade": "unique",
+    "type": "material",
+    "subType": "material_prism_recipe",
+    "star": 0
+  },
+  "61020": {
+    "kind": "item",
+    "name": {
+      "en": "Stormcloud Prism Blueprint [Chaos Rift]",
+      "jp": "暗雲のプリズム設計図【カオスリフト】",
+      "kr": "암운의 프리즘 설계도 [카오스리프트]",
+      "zh": "暗云棱镜设计图[混沌裂隙]",
+      "fr": "Plan de prisme des nuées sombres [Faille du chaos]",
+      "es": "Plano de prisma Nubarrón [Grieta del Caos]"
+    },
+    "desc": {
+      "en": "Combine this blueprint with 2 Stage 6 Gems to obtain a Dark Astral Prism that activates in Chaos Rift.",
+      "jp": "ランク6のジェム2個と合成すると、カオスリフトで発動する闇属性のアストラルプリズムを獲得できる設計図です。",
+      "kr": "6단계 보석 2개와 조합하여 아스트럴 프리즘을 얻을 수 있는 설계도입니다. 카오스 리프트에서 활성화되는 암속성 아스트럴 프리즘을 얻을 수 있습니다.",
+      "zh": "此设计图可与2颗6阶宝石合成，获得在混沌裂隙中生效的暗属性星界棱镜。",
+      "fr": "Combinez ce plan avec 2 gemmes de rang 6 pour obtenir un prisme astral de Ténèbres qui s'active en Faille du chaos.",
+      "es": "Combina este plano con 2 gemas de nivel 6 para obtener un prisma astral de Oscuridad que se activa en Grieta del Caos."
+    },
+    "icon": "TI_BluePrint_Dark_Chaos_Rift",
+    "grade": "unique",
+    "type": "material",
+    "subType": "material_prism_recipe",
     "star": 0
   },
   "211011": {
@@ -25520,7 +27393,7 @@
     "type": "costume",
     "star": 0,
     "characterId": "2000123",
-    "source": "battlepass"
+    "source": "shop"
   },
   "COSTUME_115": {
     "kind": "costume",
@@ -25545,6 +27418,55 @@
     "type": "costume",
     "star": 0,
     "characterId": "2000123",
+    "source": "shop"
+  },
+  "COSTUME_116": {
+    "kind": "costume",
+    "name": {
+      "en": "Christmas Morning Luna",
+      "jp": "クリスマスの朝・ルナ",
+      "kr": "성탄절의 아침 루나",
+      "zh": "圣诞清晨露娜",
+      "fr": "Luna, Matin de Noël",
+      "es": "Luna, Mañana de Navidad"
+    },
+    "desc": {
+      "en": "A costume for [Santa Sweetheart Luna].",
+      "jp": "【サンタな彼女・ルナ】が着用できるスキンです。",
+      "kr": "[산타 걸프렌드 루나]가 착용할 수 있는 코스튬입니다.",
+      "zh": "可由[圣诞女友露娜]穿戴的时装。",
+      "fr": "Costume que peut porter [Luna, Chérie de Noël].",
+      "es": "Traje que puede usar [Luna, Novia Navideña]."
+    },
+    "icon": "TI_Costume_Clothes_2000125_02",
+    "grade": "rare",
+    "type": "costume",
+    "star": 0,
+    "characterId": "2000125"
+  },
+  "COSTUME_117": {
+    "kind": "costume",
+    "name": {
+      "en": "Chainsaw Archdemon Mero",
+      "jp": "チェーンソーの魔王・メロ",
+      "kr": "톱날의 마왕 메로",
+      "zh": "电锯魔王梅罗",
+      "fr": "Mero, Archidémon à la tronçonneuse",
+      "es": "Mero, Archidemonio de la Motosierra"
+    },
+    "desc": {
+      "en": "A costume for [Mero].",
+      "jp": "【メロ】が着用できるスキンです。",
+      "kr": "[메로]가 착용할 수 있는 코스튬입니다.",
+      "zh": "可由[梅罗]穿戴的时装。",
+      "fr": "Costume que peut porter [Mero].",
+      "es": "Traje que puede usar [Mero]."
+    },
+    "icon": "TI_Costume_Clothes_2000040_02",
+    "grade": "rare",
+    "type": "costume",
+    "star": 0,
+    "characterId": "2000040",
     "source": "battlepass"
   },
   "COSTUME_12": {
@@ -28150,6 +30072,21 @@
       "zh": "{0}的极限突破因子",
       "fr": "Fact. de rupture limite de {0}",
       "es": "Factores Limit Ruptura {0}"
+    },
+    "icon": "",
+    "grade": "normal",
+    "type": "goods",
+    "star": 0
+  },
+  "SYS_ASSET_CHARACTER_PERSONAL_PIECE_NAME": {
+    "kind": "goods",
+    "name": {
+      "en": "Token of Potential: {0}",
+      "jp": "力量の証：{0}",
+      "kr": "역량의 증표 : {0}",
+      "zh": "实力之证：{0}",
+      "fr": "Insigne de potentiel : {0}",
+      "es": "Emblema de potencial: {0}"
     },
     "icon": "",
     "grade": "normal",
