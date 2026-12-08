@@ -712,8 +712,8 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
   );
 
   // ═════════════════════════════ Onglet : Presets ═════════════════════════════
-  // Règles tirées des textes du jeu (SYS_PRESET_*, Masters League) ; voir la
-  // note de `labels.ts` pour ce qui reste à constater en jeu.
+  // Ne dit que ce que confirment les textes du jeu (SYS_PRESET_*, Masters
+  // League) ou ce que Sevih a constaté en jeu ; voir la note de `labels.ts`.
   const presetsPanel = (
     <div className="space-y-4 text-sm">
       <Card>
@@ -725,9 +725,9 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
         <DotList
           accent="sky"
           items={[
-            L(LABELS.presets_what_content),
-            L(LABELS.presets_what_equip),
-            L(LABELS.presets_what_shared),
+            L(LABELS.presets_what_equipGear),
+            L(LABELS.presets_what_equipTeam),
+            L(LABELS.presets_what_taken),
             L(LABELS.presets_what_lock),
           ]}
         />
@@ -747,19 +747,8 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
             L(LABELS.presets_step4),
             L(LABELS.presets_step5),
             L(LABELS.presets_step6),
+            L(LABELS.presets_step7),
           ]}
-        />
-        <Callout accent="amber" label={L(LABELS.presets_shareTitle)}>
-          {L(LABELS.presets_shareText)}
-        </Callout>
-      </Card>
-
-      <Card>
-        <Heading n={3}>{L(LABELS.presets_gsTitle)}</Heading>
-        <Prose>{P(LABELS.presets_gsIntro)}</Prose>
-        <DotList
-          accent="emerald"
-          items={[L(LABELS.presets_gs_view), L(LABELS.presets_gs_rank), L(LABELS.presets_gs_teams)]}
         />
       </Card>
 
