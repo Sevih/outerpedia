@@ -1,5 +1,5 @@
 {
-  "_doc": "Titres de modes CURÉS : slug de DungeonMode → CLÉ TextSystem du titre officiel (jamais de texte écrit main — la localisation vient du jeu). Ne curer que les échecs du résolveur automatique de generators/encounters (il ne peut pas deviner que DM_MONAD_BATTLE_2 = la Singularité). Les QUATRE slugs story sont synthétiques (DM_NORMAL éclaté par AreaTemplet.AreaGroupType, cf. STORY_MODES du générateur) : `normal`/`normal_hard` = la story courante (zones AGT_NEW_*, refonte — SYS_ADVENTURE = « Story Normal »), `origin`/`origin_hard` = l'Origin Story (zones historiques — clés des onglets de l'archive story, « Origin Normal/Hard »). Les deux modes adventure_* sont le menu Adventure License (Weekly Conquest + Promotion Challenge), pas la story.",
+  "_doc": "Titres de modes CURÉS : slug de DungeonMode → CLÉ TextSystem du titre officiel (jamais de texte écrit main — la localisation vient du jeu). Ne curer que les échecs du résolveur automatique de generators/encounters (il ne peut pas deviner que DM_MONAD_BATTLE_2 = la Singularité). Les SIX slugs story sont synthétiques (DM_NORMAL éclaté par AreaTemplet.AreaGroupType, cf. STORY_MODE_BY_AREA_GROUP du générateur) : `normal`/`normal_hard`/`normal_very_hard` = la story courante (zones AGT_NEW_*, refonte — SYS_ADVENTURE = « Story Normal »), `origin`/`origin_hard`/`origin_very_hard` = l'Origin Story (zones historiques — clés des onglets de l'archive story, « Origin Normal/Hard » ; Very Hard depuis 1.4.23, SYS_*_DIFFICULTY_VERY_HARD). `chaos_rift` : la clé du jeu est mal orthographiée (SYS_CAHOS_RIFT_TITLE), le résolveur ne peut pas la deviner. Les deux modes adventure_* sont le menu Adventure License (Weekly Conquest + Promotion Challenge), pas la story.",
   "titles": {
     "monad_battle_1": "SYS_MONAD_GATE",
     "monad_battle_2": "SYS_SINGULARITY_MAIN_TITLE",
@@ -7,6 +7,9 @@
     "normal_hard": "SYS_STORY_MAIN_HARD",
     "origin": "SYS_STORY_ARCHIVE_TAP_ORIGIN_NORMAL",
     "origin_hard": "SYS_STORY_ARCHIVE_TAP_ORIGIN_HARD",
+    "origin_very_hard": "SYS_ORIGIN_DIFFICULTY_VERY_HARD",
+    "normal_very_hard": "SYS_STORY_DIFFICULTY_VERY_HARD",
+    "chaos_rift": "SYS_CAHOS_RIFT_TITLE",
     "adventure_mission": "SYS_ADVENTURE_LICENSE_MISSION",
     "adventure_challenge": "SYS_ADVENTURE_LICENSE_RANK_CHALLENGE"
   },

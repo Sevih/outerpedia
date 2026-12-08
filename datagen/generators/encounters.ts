@@ -416,8 +416,8 @@ export interface EncountersData {
   modes: Record<string, LangDict>;
   /**
    * Titres officiels des FAMILLES de modes — pour les sélecteurs qui replient
-   * plusieurs slugs en une entrée : les 4 slugs `STORY_MODES` en « Story » /
-   * « Origin Story » (Normal/Hard devient un toggle), raid_1/raid_2 en
+   * plusieurs slugs en une entrée : les slugs `STORY_MODES` en « Story » /
+   * « Origin Story » (Normal/Hard/Very Hard devient un choix), raid_1/raid_2 en
    * « Special Request ». Clés TextSystem curées (mode-titles.json § families),
    * jamais de texte main.
    */
@@ -475,9 +475,46 @@ export interface EncountersData {
 export const STORY_MODES: ReadonlySet<string> = new Set([
   'normal',
   'normal_hard',
+  'normal_very_hard',
   'origin',
   'origin_hard',
+  'origin_very_hard',
 ]);
+
+/**
+ * `AreaTemplet.AreaGroupType` d'une zone de DM_NORMAL → slug de mode story.
+ * Le client range AGT_NORMAL/HARD/VERY_HARD en `STORY_TYPE.ORIGIN` et
+ * AGT_NEW_NORMAL/HARD/VERY_HARD en `STORY_TYPE.MAIN` (dump 1.4.23) ; le Very
+ * Hard est arrivé au patch 1.4.23 (titres SYS_ORIGIN_/SYS_STORY_DIFFICULTY_
+ * VERY_HARD). Un type ABSENT d'ici lève au build : avant le 08/12/2026, un type
+ * inconnu retombait en silence sur « normal » (50 stages Origin Very Hard
+ * rangés dans la Story Normal).
+ */
+export const STORY_MODE_BY_AREA_GROUP: Readonly<Record<string, string>> = {
+  AGT_NEW_NORMAL: 'normal',
+  AGT_NEW_HARD: 'normal_hard',
+  AGT_NEW_VERY_HARD: 'normal_very_hard',
+  AGT_NORMAL: 'origin',
+  AGT_HARD: 'origin_hard',
+  AGT_VERY_HARD: 'origin_very_hard',
+};
+
+/**
+ * Slug story d'un donjon DM_NORMAL d'après le type de sa zone. Pas de zone (ou
+ * zone sans type) : `normal`, comme avant (stages hors zone). Type inconnu :
+ * erreur — un nouveau découpage du jeu doit être nommé, pas absorbé.
+ */
+export function storyModeOfArea(dungeonId: string, areaGroupType: string | undefined): string {
+  if (!areaGroupType) return 'normal';
+  const mode = STORY_MODE_BY_AREA_GROUP[areaGroupType];
+  if (!mode)
+    throw new Error(
+      `encounters : le donjon DM_NORMAL ${dungeonId} est dans une zone ${areaGroupType}, ` +
+        'type inconnu — à ranger dans STORY_MODE_BY_AREA_GROUP (et STORY_MODES, titres curés, ' +
+        'storyFamilyOf / dungeonModeOf côté site)',
+    );
+  return mode;
+}
 
 /** Qualificatifs de fin (difficulté/rôle) — pas des noms de contenu. */
 const MODE_QUALIFIERS = new Set([
@@ -1204,14 +1241,11 @@ export function buildEncounters(): EncountersData {
     let mode = slugEnum(d.DungeonMode);
     const areaRow = areaById.get(d.AreaID ?? '');
     if (mode === 'normal') {
-      const agt = areaRow?.AreaGroupType;
-      if (agt === 'AGT_NEW_HARD') mode = 'normal_hard';
-      else if (agt === 'AGT_NORMAL') mode = 'origin';
-      else if (agt === 'AGT_HARD') mode = 'origin_hard';
       // Le donjon de TEST oublié dans les tables (100000000, NameID
       // « THIS_IS_TEST_DUNGEON » — irrésolvable) n'est pas un stage : exclu.
       // Tous les stages réels de l'histoire ont un titre résolu.
       if (!resolveText(tsys, d.NameID).en) continue;
+      mode = storyModeOfArea(d.ID, areaRow?.AreaGroupType);
     }
     if (ignoredModes.has(mode)) continue;
     if (!(mode in modes)) {

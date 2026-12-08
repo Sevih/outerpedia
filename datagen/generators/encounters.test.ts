@@ -19,6 +19,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import encountersData from '../../data/generated/encounters.json';
+import modeTitlesData from '../../data/curated/mode-titles.json';
 import glossariesData from '../../data/generated/glossaries.json';
 import rewardTablesData from '../../data/generated/reward-tables.json';
 import monstersData from '../../data/generated/monsters.json';
@@ -35,6 +36,9 @@ import {
   readRewardRow,
   spawnGroupIds,
   spawnUnits,
+  STORY_MODE_BY_AREA_GROUP,
+  STORY_MODES,
+  storyModeOfArea,
   type DungeonMonster,
   type DungeonRef,
   type GuildRaidGeas,
@@ -44,6 +48,32 @@ import {
 } from './encounters';
 
 // ─── 1. Cœurs purs (synthétique) ─────────────────────────────────────────────
+
+describe('storyModeOfArea — DM_NORMAL éclaté par type de zone (1.4.23)', () => {
+  it('les six types connus, Very Hard compris (Origin = zones historiques, Story = AGT_NEW_*)', () => {
+    expect(storyModeOfArea('1', 'AGT_NEW_NORMAL')).toBe('normal');
+    expect(storyModeOfArea('1', 'AGT_NEW_HARD')).toBe('normal_hard');
+    expect(storyModeOfArea('1', 'AGT_NEW_VERY_HARD')).toBe('normal_very_hard');
+    expect(storyModeOfArea('1', 'AGT_NORMAL')).toBe('origin');
+    expect(storyModeOfArea('1', 'AGT_HARD')).toBe('origin_hard');
+    expect(storyModeOfArea('410101', 'AGT_VERY_HARD')).toBe('origin_very_hard');
+  });
+  it('sans zone : normal ; type inconnu : erreur qui nomme le donjon et le type', () => {
+    expect(storyModeOfArea('1', undefined)).toBe('normal');
+    expect(() => storyModeOfArea('999', 'AGT_NEW_EXTREME')).toThrow(/999.*AGT_NEW_EXTREME/);
+  });
+  it('chaque slug de la table est un STORY_MODE, et chaque STORY_MODE a son titre curé', () => {
+    const titles = (modeTitlesData as { titles: Record<string, string> }).titles;
+    for (const m of Object.values(STORY_MODE_BY_AREA_GROUP))
+      expect(STORY_MODES.has(m), m).toBe(true);
+    for (const m of STORY_MODES) expect(titles[m], m).toMatch(/^SYS_/);
+  });
+  it('Chaos Rift : titre curé sur la clé mal orthographiée du jeu', () => {
+    expect((modeTitlesData as { titles: Record<string, string> }).titles.chaos_rift).toBe(
+      'SYS_CAHOS_RIFT_TITLE',
+    );
+  });
+});
 
 describe('spawnGroupIds — positions CSV', () => {
   it('lit les 3 positions et ÉCLATE les CSV (95 donjons réels en portent)', () => {
