@@ -1,0 +1,2394 @@
+{
+  "desc": {
+    "en": "An Astral Prism that grants additional effects when equipped in a Reactor or Module.\\nCombine a blueprint with Stage 6 Gems to obtain a random Astral Prism.",
+    "jp": "リアクターやモジュールに装着すると追加効果が発動するアストラルプリズムです。\\n設計図とランク6のジェムを合成すると、ランダムなアストラルプリズムを獲得できます。",
+    "kr": "리액터와 모듈에 장착하여 추가적인 효과를 부여하는 아스트럴 프리즘입니다.\\n블루 프린트와 6단계 보석을 합성해 무작위 아스트럴 프리즘을 입수하실 수 있습니다.",
+    "zh": "可装配在反应器或模块上，提供额外效果的星界棱镜。\\n将设计图与6阶宝石合成，即可获得随机星界棱镜。",
+    "fr": "Prisme astral qui confère des effets supplémentaires lorsqu'il est équipé sur un réacteur ou un module.\\nCombinez un plan avec des gemmes de rang 6 pour obtenir un prisme astral aléatoire.",
+    "es": "Prisma astral que otorga efectos adicionales al equiparlo en un reactor o módulo.\\nCombina un plano con gemas de nivel 6 para obtener un prisma astral aleatorio."
+  },
+  "prisms": [
+    {
+      "id": "16101",
+      "element": "fire",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "atk",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Singularity",
+      "name": {
+        "en": "Crimson Dimension: Smite",
+        "jp": "深紅の次元：強打",
+        "kr": "진홍의 차원 : 강타",
+        "zh": "绯红次元：强击",
+        "fr": "Dimension cramoisi : Frappe",
+        "es": "Dimensión Carmesí: Golpe fuerte"
+      }
+    },
+    {
+      "id": "16102",
+      "element": "fire",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "def",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Singularity",
+      "name": {
+        "en": "Crimson Dimension: Iron Wall",
+        "jp": "深紅の次元：鉄壁",
+        "kr": "진홍의 차원 : 철벽",
+        "zh": "绯红次元：铁壁",
+        "fr": "Dimension cramoisi : Mur de fer",
+        "es": "Dimensión Carmesí: Muro de hierro"
+      }
+    },
+    {
+      "id": "16103",
+      "element": "fire",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "damage_boost",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Singularity",
+      "name": {
+        "en": "Crimson Dimension: Amplification",
+        "jp": "深紅の次元：増幅",
+        "kr": "진홍의 차원 : 증폭",
+        "zh": "绯红次元：增幅",
+        "fr": "Dimension cramoisi : Amplification",
+        "es": "Dimensión Carmesí: Amplificación"
+      }
+    },
+    {
+      "id": "16104",
+      "element": "fire",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "dmg_reduce",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Singularity",
+      "name": {
+        "en": "Crimson Dimension: Buffer",
+        "jp": "深紅の次元：緩衝",
+        "kr": "진홍의 차원 : 완충",
+        "zh": "绯红次元：缓冲",
+        "fr": "Dimension cramoisi : Amortissement",
+        "es": "Dimensión Carmesí: Amortiguación"
+      }
+    },
+    {
+      "id": "16105",
+      "element": "fire",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "hp",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Singularity",
+      "name": {
+        "en": "Crimson Dimension: Vitality",
+        "jp": "深紅の次元：活力",
+        "kr": "진홍의 차원 : 활력",
+        "zh": "绯红次元：活力",
+        "fr": "Dimension cramoisi : Vitalité",
+        "es": "Dimensión Carmesí: Vitalidad"
+      }
+    },
+    {
+      "id": "16106",
+      "element": "fire",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "speed",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Singularity",
+      "name": {
+        "en": "Crimson Dimension: Swiftness",
+        "jp": "深紅の次元：迅速",
+        "kr": "진홍의 차원 : 신속",
+        "zh": "绯红次元：迅捷",
+        "fr": "Dimension cramoisi : Célérité",
+        "es": "Dimensión Carmesí: Presteza"
+      }
+    },
+    {
+      "id": "16111",
+      "element": "water",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "atk",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK",
+      "star": 6,
+      "icon": "TI_Prism_Water_Singularity",
+      "name": {
+        "en": "Azure Dimension: Smite",
+        "jp": "蒼藍の次元：強打",
+        "kr": "청람의 차원 : 강타",
+        "zh": "苍蓝次元：强击",
+        "fr": "Dimension azur : Frappe",
+        "es": "Dimensión Azul: Golpe fuerte"
+      }
+    },
+    {
+      "id": "16112",
+      "element": "water",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "def",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF",
+      "star": 6,
+      "icon": "TI_Prism_Water_Singularity",
+      "name": {
+        "en": "Azure Dimension: Iron Wall",
+        "jp": "蒼藍の次元：鉄壁",
+        "kr": "청람의 차원 : 철벽",
+        "zh": "苍蓝次元：铁壁",
+        "fr": "Dimension azur : Mur de fer",
+        "es": "Dimensión Azul: Muro de hierro"
+      }
+    },
+    {
+      "id": "16113",
+      "element": "water",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "damage_boost",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP",
+      "star": 6,
+      "icon": "TI_Prism_Water_Singularity",
+      "name": {
+        "en": "Azure Dimension: Amplification",
+        "jp": "蒼藍の次元：増幅",
+        "kr": "청람의 차원 : 증폭",
+        "zh": "苍蓝次元：增幅",
+        "fr": "Dimension azur : Amplification",
+        "es": "Dimensión Azul: Amplificación"
+      }
+    },
+    {
+      "id": "16114",
+      "element": "water",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "dmg_reduce",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE",
+      "star": 6,
+      "icon": "TI_Prism_Water_Singularity",
+      "name": {
+        "en": "Azure Dimension: Buffer",
+        "jp": "蒼藍の次元：緩衝",
+        "kr": "청람의 차원 : 완충",
+        "zh": "苍蓝次元：缓冲",
+        "fr": "Dimension azur : Amortissement",
+        "es": "Dimensión Azul: Amortiguación"
+      }
+    },
+    {
+      "id": "16115",
+      "element": "water",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "hp",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP",
+      "star": 6,
+      "icon": "TI_Prism_Water_Singularity",
+      "name": {
+        "en": "Azure Dimension: Vitality",
+        "jp": "蒼藍の次元：活力",
+        "kr": "청람의 차원 : 활력",
+        "zh": "苍蓝次元：活力",
+        "fr": "Dimension azur : Vitalité",
+        "es": "Dimensión Azul: Vitalidad"
+      }
+    },
+    {
+      "id": "16116",
+      "element": "water",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "speed",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED",
+      "star": 6,
+      "icon": "TI_Prism_Water_Singularity",
+      "name": {
+        "en": "Azure Dimension: Swiftness",
+        "jp": "蒼藍の次元：迅速",
+        "kr": "청람의 차원 : 신속",
+        "zh": "苍蓝次元：迅捷",
+        "fr": "Dimension azur : Célérité",
+        "es": "Dimensión Azul: Presteza"
+      }
+    },
+    {
+      "id": "16121",
+      "element": "earth",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "atk",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Singularity",
+      "name": {
+        "en": "Jade Dimension: Smite",
+        "jp": "翡翠の次元：強打",
+        "kr": "비취의 차원 : 강타",
+        "zh": "翡翠次元：强击",
+        "fr": "Dimension de jade : Frappe",
+        "es": "Dimensión Jade: Golpe fuerte"
+      }
+    },
+    {
+      "id": "16122",
+      "element": "earth",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "def",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Singularity",
+      "name": {
+        "en": "Jade Dimension: Iron Wall",
+        "jp": "翡翠の次元：鉄壁",
+        "kr": "비취의 차원 : 철벽",
+        "zh": "翡翠次元：铁壁",
+        "fr": "Dimension de jade : Mur de fer",
+        "es": "Dimensión Jade: Muro de hierro"
+      }
+    },
+    {
+      "id": "16123",
+      "element": "earth",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "damage_boost",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Singularity",
+      "name": {
+        "en": "Jade Dimension: Amplification",
+        "jp": "翡翠の次元：増幅",
+        "kr": "비취의 차원 : 증폭",
+        "zh": "翡翠次元：增幅",
+        "fr": "Dimension de jade : Amplification",
+        "es": "Dimensión Jade: Amplificación"
+      }
+    },
+    {
+      "id": "16124",
+      "element": "earth",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "dmg_reduce",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Singularity",
+      "name": {
+        "en": "Jade Dimension: Buffer",
+        "jp": "翡翠の次元：緩衝",
+        "kr": "비취의 차원 : 완충",
+        "zh": "翡翠次元：缓冲",
+        "fr": "Dimension de jade : Amortissement",
+        "es": "Dimensión Jade: Amortiguación"
+      }
+    },
+    {
+      "id": "16125",
+      "element": "earth",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "hp",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Singularity",
+      "name": {
+        "en": "Jade Dimension: Vitality",
+        "jp": "翡翠の次元：活力",
+        "kr": "비취의 차원 : 활력",
+        "zh": "翡翠次元：活力",
+        "fr": "Dimension de jade : Vitalité",
+        "es": "Dimensión Jade: Vitalidad"
+      }
+    },
+    {
+      "id": "16126",
+      "element": "earth",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "speed",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Singularity",
+      "name": {
+        "en": "Jade Dimension: Swiftness",
+        "jp": "翡翠の次元：迅速",
+        "kr": "비취의 차원 : 신속",
+        "zh": "翡翠次元：迅捷",
+        "fr": "Dimension de jade : Célérité",
+        "es": "Dimensión Jade: Presteza"
+      }
+    },
+    {
+      "id": "16131",
+      "element": "light",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "atk",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK",
+      "star": 6,
+      "icon": "TI_Prism_Light_Singularity",
+      "name": {
+        "en": "Platinum Dimension: Smite",
+        "jp": "白金の次元：強打",
+        "kr": "백금의 차원 : 강타",
+        "zh": "白金次元：强击",
+        "fr": "Dimension de platine : Frappe",
+        "es": "Dimensión Platino: Golpe fuerte"
+      }
+    },
+    {
+      "id": "16132",
+      "element": "light",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "def",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF",
+      "star": 6,
+      "icon": "TI_Prism_Light_Singularity",
+      "name": {
+        "en": "Platinum Dimension: Iron Wall",
+        "jp": "白金の次元：鉄壁",
+        "kr": "백금의 차원 : 철벽",
+        "zh": "白金次元：铁壁",
+        "fr": "Dimension de platine : Mur de fer",
+        "es": "Dimensión Platino: Muro de hierro"
+      }
+    },
+    {
+      "id": "16133",
+      "element": "light",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "damage_boost",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP",
+      "star": 6,
+      "icon": "TI_Prism_Light_Singularity",
+      "name": {
+        "en": "Platinum Dimension: Amplification",
+        "jp": "白金の次元：増幅",
+        "kr": "백금의 차원 : 증폭",
+        "zh": "白金次元：增幅",
+        "fr": "Dimension de platine : Amplification",
+        "es": "Dimensión Platino: Amplificación"
+      }
+    },
+    {
+      "id": "16134",
+      "element": "light",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "dmg_reduce",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE",
+      "star": 6,
+      "icon": "TI_Prism_Light_Singularity",
+      "name": {
+        "en": "Platinum Dimension: Buffer",
+        "jp": "白金の次元：緩衝",
+        "kr": "백금의 차원 : 완충",
+        "zh": "白金次元：缓冲",
+        "fr": "Dimension de platine : Amortissement",
+        "es": "Dimensión Platino: Amortiguación"
+      }
+    },
+    {
+      "id": "16135",
+      "element": "light",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "hp",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP",
+      "star": 6,
+      "icon": "TI_Prism_Light_Singularity",
+      "name": {
+        "en": "Platinum Dimension: Vitality",
+        "jp": "白金の次元：活力",
+        "kr": "백금의 차원 : 활력",
+        "zh": "白金次元：活力",
+        "fr": "Dimension de platine : Vitalité",
+        "es": "Dimensión Platino: Vitalidad"
+      }
+    },
+    {
+      "id": "16136",
+      "element": "light",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "speed",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED",
+      "star": 6,
+      "icon": "TI_Prism_Light_Singularity",
+      "name": {
+        "en": "Platinum Dimension: Swiftness",
+        "jp": "白金の次元：迅速",
+        "kr": "백금의 차원 : 신속",
+        "zh": "白金次元：迅捷",
+        "fr": "Dimension de platine : Célérité",
+        "es": "Dimensión Platino: Presteza"
+      }
+    },
+    {
+      "id": "16141",
+      "element": "dark",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "atk",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_ATK",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Singularity",
+      "name": {
+        "en": "Stormcloud Dimension: Smite",
+        "jp": "暗雲の次元：強打",
+        "kr": "암운의 차원 : 강타",
+        "zh": "暗云次元：强击",
+        "fr": "Dimension des nuées sombres : Frappe",
+        "es": "Dimensión Nubarrón: Golpe fuerte"
+      }
+    },
+    {
+      "id": "16142",
+      "element": "dark",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "def",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DEF",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Singularity",
+      "name": {
+        "en": "Stormcloud Dimension: Iron Wall",
+        "jp": "暗雲の次元：鉄壁",
+        "kr": "암운의 차원 : 철벽",
+        "zh": "暗云次元：铁壁",
+        "fr": "Dimension des nuées sombres : Mur de fer",
+        "es": "Dimensión Nubarrón: Muro de hierro"
+      }
+    },
+    {
+      "id": "16143",
+      "element": "dark",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "damage_boost",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGUP",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Singularity",
+      "name": {
+        "en": "Stormcloud Dimension: Amplification",
+        "jp": "暗雲の次元：増幅",
+        "kr": "암운의 차원 : 증폭",
+        "zh": "暗云次元：增幅",
+        "fr": "Dimension des nuées sombres : Amplification",
+        "es": "Dimensión Nubarrón: Amplificación"
+      }
+    },
+    {
+      "id": "16144",
+      "element": "dark",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "dmg_reduce",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Singularity",
+      "name": {
+        "en": "Stormcloud Dimension: Buffer",
+        "jp": "暗雲の次元：緩衝",
+        "kr": "암운의 차원 : 완충",
+        "zh": "暗云次元：缓冲",
+        "fr": "Dimension des nuées sombres : Amortissement",
+        "es": "Dimensión Nubarrón: Amortiguación"
+      }
+    },
+    {
+      "id": "16145",
+      "element": "dark",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "hp",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_HP",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Singularity",
+      "name": {
+        "en": "Stormcloud Dimension: Vitality",
+        "jp": "暗雲の次元：活力",
+        "kr": "암운의 차원 : 활력",
+        "zh": "暗云次元：活力",
+        "fr": "Dimension des nuées sombres : Vitalité",
+        "es": "Dimensión Nubarrón: Vitalidad"
+      }
+    },
+    {
+      "id": "16146",
+      "element": "dark",
+      "content": "singularity",
+      "buffType": "BT_STAT_SINGULARITY",
+      "stat": "speed",
+      "buffId": "BID_ASTRAL_PRISM_SINGULARITY_SPEED",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Singularity",
+      "name": {
+        "en": "Stormcloud Dimension: Swiftness",
+        "jp": "暗雲の次元：迅速",
+        "kr": "암운의 차원 : 신속",
+        "zh": "暗云次元：迅捷",
+        "fr": "Dimension des nuées sombres : Célérité",
+        "es": "Dimensión Nubarrón: Presteza"
+      }
+    },
+    {
+      "id": "16301",
+      "element": "fire",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "atk",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Chaos_Rift",
+      "name": {
+        "en": "Crimson Chaos: Smite",
+        "jp": "深紅の混沌：強打",
+        "kr": "진홍의 혼돈 : 강타",
+        "zh": "绯红混沌：强击",
+        "fr": "Chaos cramoisi : Frappe",
+        "es": "Caos Carmesí: Golpe fuerte"
+      }
+    },
+    {
+      "id": "16302",
+      "element": "fire",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "def",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Chaos_Rift",
+      "name": {
+        "en": "Crimson Chaos: Iron Wall",
+        "jp": "深紅の混沌：鉄壁",
+        "kr": "진홍의 혼돈 : 철벽",
+        "zh": "绯红混沌：铁壁",
+        "fr": "Chaos cramoisi : Mur de fer",
+        "es": "Caos Carmesí: Muro de hierro"
+      }
+    },
+    {
+      "id": "16303",
+      "element": "fire",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "damage_boost",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Chaos_Rift",
+      "name": {
+        "en": "Crimson Chaos: Amplification",
+        "jp": "深紅の混沌：増幅",
+        "kr": "진홍의 혼돈 : 증폭",
+        "zh": "绯红混沌：增幅",
+        "fr": "Chaos cramoisi : Amplification",
+        "es": "Caos Carmesí: Amplificación"
+      }
+    },
+    {
+      "id": "16304",
+      "element": "fire",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "dmg_reduce",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Chaos_Rift",
+      "name": {
+        "en": "Crimson Chaos: Buffer",
+        "jp": "深紅の混沌：緩衝",
+        "kr": "진홍의 혼돈 : 완충",
+        "zh": "绯红混沌：缓冲",
+        "fr": "Chaos cramoisi : Amortissement",
+        "es": "Caos Carmesí: Amortiguación"
+      }
+    },
+    {
+      "id": "16305",
+      "element": "fire",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "hp",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Chaos_Rift",
+      "name": {
+        "en": "Crimson Chaos: Vitality",
+        "jp": "深紅の混沌：活力",
+        "kr": "진홍의 혼돈 : 활력",
+        "zh": "绯红混沌：活力",
+        "fr": "Chaos cramoisi : Vitalité",
+        "es": "Caos Carmesí: Vitalidad"
+      }
+    },
+    {
+      "id": "16306",
+      "element": "fire",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "speed",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED",
+      "star": 6,
+      "icon": "TI_Prism_Fire_Chaos_Rift",
+      "name": {
+        "en": "Crimson Chaos: Swiftness",
+        "jp": "深紅の混沌：迅速",
+        "kr": "진홍의 혼돈 : 신속",
+        "zh": "绯红混沌：迅捷",
+        "fr": "Chaos cramoisi : Célérité",
+        "es": "Caos Carmesí: Presteza"
+      }
+    },
+    {
+      "id": "16311",
+      "element": "water",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "atk",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK",
+      "star": 6,
+      "icon": "TI_Prism_Water_Chaos_Rift",
+      "name": {
+        "en": "Azure Chaos: Smite",
+        "jp": "蒼藍の混沌：強打",
+        "kr": "청람의 혼돈 : 강타",
+        "zh": "苍蓝混沌：强击",
+        "fr": "Chaos azur : Frappe",
+        "es": "Caos Azul: Golpe fuerte"
+      }
+    },
+    {
+      "id": "16312",
+      "element": "water",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "def",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF",
+      "star": 6,
+      "icon": "TI_Prism_Water_Chaos_Rift",
+      "name": {
+        "en": "Azure Chaos: Iron Wall",
+        "jp": "蒼藍の混沌：鉄壁",
+        "kr": "청람의 혼돈 : 철벽",
+        "zh": "苍蓝混沌：铁壁",
+        "fr": "Chaos azur : Mur de fer",
+        "es": "Caos Azul: Muro de hierro"
+      }
+    },
+    {
+      "id": "16313",
+      "element": "water",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "damage_boost",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP",
+      "star": 6,
+      "icon": "TI_Prism_Water_Chaos_Rift",
+      "name": {
+        "en": "Azure Chaos: Amplification",
+        "jp": "蒼藍の混沌：増幅",
+        "kr": "청람의 혼돈 : 증폭",
+        "zh": "苍蓝混沌：增幅",
+        "fr": "Chaos azur : Amplification",
+        "es": "Caos Azul: Amplificación"
+      }
+    },
+    {
+      "id": "16314",
+      "element": "water",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "dmg_reduce",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE",
+      "star": 6,
+      "icon": "TI_Prism_Water_Chaos_Rift",
+      "name": {
+        "en": "Azure Chaos: Buffer",
+        "jp": "蒼藍の混沌：緩衝",
+        "kr": "청람의 혼돈 : 완충",
+        "zh": "苍蓝混沌：缓冲",
+        "fr": "Chaos azur : Amortissement",
+        "es": "Caos Azul: Amortiguación"
+      }
+    },
+    {
+      "id": "16315",
+      "element": "water",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "hp",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP",
+      "star": 6,
+      "icon": "TI_Prism_Water_Chaos_Rift",
+      "name": {
+        "en": "Azure Chaos: Vitality",
+        "jp": "蒼藍の混沌：活力",
+        "kr": "청람의 혼돈 : 활력",
+        "zh": "苍蓝混沌：活力",
+        "fr": "Chaos azur : Vitalité",
+        "es": "Caos Azul: Vitalidad"
+      }
+    },
+    {
+      "id": "16316",
+      "element": "water",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "speed",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED",
+      "star": 6,
+      "icon": "TI_Prism_Water_Chaos_Rift",
+      "name": {
+        "en": "Azure Chaos: Swiftness",
+        "jp": "蒼藍の混沌：迅速",
+        "kr": "청람의 혼돈 : 신속",
+        "zh": "苍蓝混沌：迅捷",
+        "fr": "Chaos azur : Célérité",
+        "es": "Caos Azul: Presteza"
+      }
+    },
+    {
+      "id": "16321",
+      "element": "earth",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "atk",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Chaos_Rift",
+      "name": {
+        "en": "Jade Chaos: Smite",
+        "jp": "翡翠の混沌：強打",
+        "kr": "비취의 혼돈 : 강타",
+        "zh": "翡翠混沌：强击",
+        "fr": "Chaos de jade : Frappe",
+        "es": "Caos Jade: Golpe fuerte"
+      }
+    },
+    {
+      "id": "16322",
+      "element": "earth",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "def",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Chaos_Rift",
+      "name": {
+        "en": "Jade Chaos: Iron Wall",
+        "jp": "翡翠の混沌：鉄壁",
+        "kr": "비취의 혼돈 : 철벽",
+        "zh": "翡翠混沌：铁壁",
+        "fr": "Chaos de jade : Mur de fer",
+        "es": "Caos Jade: Muro de hierro"
+      }
+    },
+    {
+      "id": "16323",
+      "element": "earth",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "damage_boost",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Chaos_Rift",
+      "name": {
+        "en": "Jade Chaos: Amplification",
+        "jp": "翡翠の混沌：増幅",
+        "kr": "비취의 혼돈 : 증폭",
+        "zh": "翡翠混沌：增幅",
+        "fr": "Chaos de jade : Amplification",
+        "es": "Caos Jade: Amplificación"
+      }
+    },
+    {
+      "id": "16324",
+      "element": "earth",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "dmg_reduce",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Chaos_Rift",
+      "name": {
+        "en": "Jade Chaos: Buffer",
+        "jp": "翡翠の混沌：緩衝",
+        "kr": "비취의 혼돈 : 완충",
+        "zh": "翡翠混沌：缓冲",
+        "fr": "Chaos de jade : Amortissement",
+        "es": "Caos Jade: Amortiguación"
+      }
+    },
+    {
+      "id": "16325",
+      "element": "earth",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "hp",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Chaos_Rift",
+      "name": {
+        "en": "Jade Chaos: Vitality",
+        "jp": "翡翠の混沌：活力",
+        "kr": "비취의 혼돈 : 활력",
+        "zh": "翡翠混沌：活力",
+        "fr": "Chaos de jade : Vitalité",
+        "es": "Caos Jade: Vitalidad"
+      }
+    },
+    {
+      "id": "16326",
+      "element": "earth",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "speed",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED",
+      "star": 6,
+      "icon": "TI_Prism_Earth_Chaos_Rift",
+      "name": {
+        "en": "Jade Chaos: Swiftness",
+        "jp": "翡翠の混沌：迅速",
+        "kr": "비취의 혼돈 : 신속",
+        "zh": "翡翠混沌：迅捷",
+        "fr": "Chaos de jade : Célérité",
+        "es": "Caos Jade: Presteza"
+      }
+    },
+    {
+      "id": "16331",
+      "element": "light",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "atk",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK",
+      "star": 6,
+      "icon": "TI_Prism_Light_Chaos_Rift",
+      "name": {
+        "en": "Platinum Chaos: Smite",
+        "jp": "白金の混沌：強打",
+        "kr": "백금의 혼돈 : 강타",
+        "zh": "白金混沌：强击",
+        "fr": "Chaos de platine : Frappe",
+        "es": "Caos Platino: Golpe fuerte"
+      }
+    },
+    {
+      "id": "16332",
+      "element": "light",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "def",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF",
+      "star": 6,
+      "icon": "TI_Prism_Light_Chaos_Rift",
+      "name": {
+        "en": "Platinum Chaos: Iron Wall",
+        "jp": "白金の混沌：鉄壁",
+        "kr": "백금의 혼돈 : 철벽",
+        "zh": "白金混沌：铁壁",
+        "fr": "Chaos de platine : Mur de fer",
+        "es": "Caos Platino: Muro de hierro"
+      }
+    },
+    {
+      "id": "16333",
+      "element": "light",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "damage_boost",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP",
+      "star": 6,
+      "icon": "TI_Prism_Light_Chaos_Rift",
+      "name": {
+        "en": "Platinum Chaos: Amplification",
+        "jp": "白金の混沌：増幅",
+        "kr": "백금의 혼돈 : 증폭",
+        "zh": "白金混沌：增幅",
+        "fr": "Chaos de platine : Amplification",
+        "es": "Caos Platino: Amplificación"
+      }
+    },
+    {
+      "id": "16334",
+      "element": "light",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "dmg_reduce",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE",
+      "star": 6,
+      "icon": "TI_Prism_Light_Chaos_Rift",
+      "name": {
+        "en": "Platinum Chaos: Buffer",
+        "jp": "白金の混沌：緩衝",
+        "kr": "백금의 혼돈 : 완충",
+        "zh": "白金混沌：缓冲",
+        "fr": "Chaos de platine : Amortissement",
+        "es": "Caos Platino: Amortiguación"
+      }
+    },
+    {
+      "id": "16335",
+      "element": "light",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "hp",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP",
+      "star": 6,
+      "icon": "TI_Prism_Light_Chaos_Rift",
+      "name": {
+        "en": "Platinum Chaos: Vitality",
+        "jp": "白金の混沌：活力",
+        "kr": "백금의 혼돈 : 활력",
+        "zh": "白金混沌：活力",
+        "fr": "Chaos de platine : Vitalité",
+        "es": "Caos Platino: Vitalidad"
+      }
+    },
+    {
+      "id": "16336",
+      "element": "light",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "speed",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED",
+      "star": 6,
+      "icon": "TI_Prism_Light_Chaos_Rift",
+      "name": {
+        "en": "Platinum Chaos: Swiftness",
+        "jp": "白金の混沌：迅速",
+        "kr": "백금의 혼돈 : 신속",
+        "zh": "白金混沌：迅捷",
+        "fr": "Chaos de platine : Célérité",
+        "es": "Caos Platino: Presteza"
+      }
+    },
+    {
+      "id": "16341",
+      "element": "dark",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "atk",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Chaos_Rift",
+      "name": {
+        "en": "Stormcloud Chaos: Smite",
+        "jp": "暗雲の混沌：強打",
+        "kr": "암운의 혼돈 : 강타",
+        "zh": "暗云混沌：强击",
+        "fr": "Chaos des nuées sombres : Frappe",
+        "es": "Caos Nubarrón: Golpe fuerte"
+      }
+    },
+    {
+      "id": "16342",
+      "element": "dark",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "def",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Chaos_Rift",
+      "name": {
+        "en": "Stormcloud Chaos: Iron Wall",
+        "jp": "暗雲の混沌：鉄壁",
+        "kr": "암운의 혼돈 : 철벽",
+        "zh": "暗云混沌：铁壁",
+        "fr": "Chaos des nuées sombres : Mur de fer",
+        "es": "Caos Nubarrón: Muro de hierro"
+      }
+    },
+    {
+      "id": "16343",
+      "element": "dark",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "damage_boost",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Chaos_Rift",
+      "name": {
+        "en": "Stormcloud Chaos: Amplification",
+        "jp": "暗雲の混沌：増幅",
+        "kr": "암운의 혼돈 : 증폭",
+        "zh": "暗云混沌：增幅",
+        "fr": "Chaos des nuées sombres : Amplification",
+        "es": "Caos Nubarrón: Amplificación"
+      }
+    },
+    {
+      "id": "16344",
+      "element": "dark",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "dmg_reduce",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Chaos_Rift",
+      "name": {
+        "en": "Stormcloud Chaos: Buffer",
+        "jp": "暗雲の混沌：緩衝",
+        "kr": "암운의 혼돈 : 완충",
+        "zh": "暗云混沌：缓冲",
+        "fr": "Chaos des nuées sombres : Amortissement",
+        "es": "Caos Nubarrón: Amortiguación"
+      }
+    },
+    {
+      "id": "16345",
+      "element": "dark",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "hp",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_HP",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Chaos_Rift",
+      "name": {
+        "en": "Stormcloud Chaos: Vitality",
+        "jp": "暗雲の混沌：活力",
+        "kr": "암운의 혼돈 : 활력",
+        "zh": "暗云混沌：活力",
+        "fr": "Chaos des nuées sombres : Vitalité",
+        "es": "Caos Nubarrón: Vitalidad"
+      }
+    },
+    {
+      "id": "16346",
+      "element": "dark",
+      "content": "chaosRift",
+      "buffType": "BT_STAT_CHAOS_LIFT",
+      "stat": "speed",
+      "buffId": "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED",
+      "star": 6,
+      "icon": "TI_Prism_Dark_Chaos_Rift",
+      "name": {
+        "en": "Stormcloud Chaos: Swiftness",
+        "jp": "暗雲の混沌：迅速",
+        "kr": "암운의 혼돈 : 신속",
+        "zh": "暗云混沌：迅捷",
+        "fr": "Chaos des nuées sombres : Célérité",
+        "es": "Caos Nubarrón: Presteza"
+      }
+    }
+  ],
+  "buffs": {
+    "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK": [
+      {
+        "level": 1,
+        "stat": "atk",
+        "applying": "OAT_RATE",
+        "value": 50,
+        "display": "5%"
+      },
+      {
+        "level": 2,
+        "stat": "atk",
+        "applying": "OAT_RATE",
+        "value": 62,
+        "display": "6.2%"
+      },
+      {
+        "level": 3,
+        "stat": "atk",
+        "applying": "OAT_RATE",
+        "value": 75,
+        "display": "7.5%"
+      }
+    ],
+    "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF": [
+      {
+        "level": 1,
+        "stat": "def",
+        "applying": "OAT_RATE",
+        "value": 50,
+        "display": "5%"
+      },
+      {
+        "level": 2,
+        "stat": "def",
+        "applying": "OAT_RATE",
+        "value": 62,
+        "display": "6.2%"
+      },
+      {
+        "level": 3,
+        "stat": "def",
+        "applying": "OAT_RATE",
+        "value": 75,
+        "display": "7.5%"
+      }
+    ],
+    "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE": [
+      {
+        "level": 1,
+        "stat": "dmg_reduce",
+        "applying": "OAT_ADD",
+        "value": 150,
+        "display": "15%"
+      },
+      {
+        "level": 2,
+        "stat": "dmg_reduce",
+        "applying": "OAT_ADD",
+        "value": 187,
+        "display": "18.7%"
+      },
+      {
+        "level": 3,
+        "stat": "dmg_reduce",
+        "applying": "OAT_ADD",
+        "value": 225,
+        "display": "22.5%"
+      }
+    ],
+    "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP": [
+      {
+        "level": 1,
+        "stat": "damage_boost",
+        "applying": "OAT_ADD",
+        "value": 150,
+        "display": "15%"
+      },
+      {
+        "level": 2,
+        "stat": "damage_boost",
+        "applying": "OAT_ADD",
+        "value": 187,
+        "display": "18.7%"
+      },
+      {
+        "level": 3,
+        "stat": "damage_boost",
+        "applying": "OAT_ADD",
+        "value": 225,
+        "display": "22.5%"
+      }
+    ],
+    "BID_ASTRAL_PRISM_CHAOS_LIFT_HP": [
+      {
+        "level": 1,
+        "stat": "hp",
+        "applying": "OAT_RATE",
+        "value": 50,
+        "display": "5%"
+      },
+      {
+        "level": 2,
+        "stat": "hp",
+        "applying": "OAT_RATE",
+        "value": 62,
+        "display": "6.2%"
+      },
+      {
+        "level": 3,
+        "stat": "hp",
+        "applying": "OAT_RATE",
+        "value": 75,
+        "display": "7.5%"
+      }
+    ],
+    "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED": [
+      {
+        "level": 1,
+        "stat": "speed",
+        "applying": "OAT_ADD",
+        "value": 2,
+        "display": "2"
+      },
+      {
+        "level": 2,
+        "stat": "speed",
+        "applying": "OAT_ADD",
+        "value": 2,
+        "display": "2"
+      },
+      {
+        "level": 3,
+        "stat": "speed",
+        "applying": "OAT_ADD",
+        "value": 3,
+        "display": "3"
+      }
+    ],
+    "BID_ASTRAL_PRISM_SINGULARITY_ATK": [
+      {
+        "level": 1,
+        "stat": "atk",
+        "applying": "OAT_RATE",
+        "value": 50,
+        "display": "5%"
+      },
+      {
+        "level": 2,
+        "stat": "atk",
+        "applying": "OAT_RATE",
+        "value": 62,
+        "display": "6.2%"
+      },
+      {
+        "level": 3,
+        "stat": "atk",
+        "applying": "OAT_RATE",
+        "value": 75,
+        "display": "7.5%"
+      }
+    ],
+    "BID_ASTRAL_PRISM_SINGULARITY_DEF": [
+      {
+        "level": 1,
+        "stat": "def",
+        "applying": "OAT_RATE",
+        "value": 50,
+        "display": "5%"
+      },
+      {
+        "level": 2,
+        "stat": "def",
+        "applying": "OAT_RATE",
+        "value": 62,
+        "display": "6.2%"
+      },
+      {
+        "level": 3,
+        "stat": "def",
+        "applying": "OAT_RATE",
+        "value": 75,
+        "display": "7.5%"
+      }
+    ],
+    "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE": [
+      {
+        "level": 1,
+        "stat": "dmg_reduce",
+        "applying": "OAT_ADD",
+        "value": 150,
+        "display": "15%"
+      },
+      {
+        "level": 2,
+        "stat": "dmg_reduce",
+        "applying": "OAT_ADD",
+        "value": 187,
+        "display": "18.7%"
+      },
+      {
+        "level": 3,
+        "stat": "dmg_reduce",
+        "applying": "OAT_ADD",
+        "value": 225,
+        "display": "22.5%"
+      }
+    ],
+    "BID_ASTRAL_PRISM_SINGULARITY_DMGUP": [
+      {
+        "level": 1,
+        "stat": "damage_boost",
+        "applying": "OAT_ADD",
+        "value": 150,
+        "display": "15%"
+      },
+      {
+        "level": 2,
+        "stat": "damage_boost",
+        "applying": "OAT_ADD",
+        "value": 187,
+        "display": "18.7%"
+      },
+      {
+        "level": 3,
+        "stat": "damage_boost",
+        "applying": "OAT_ADD",
+        "value": 225,
+        "display": "22.5%"
+      }
+    ],
+    "BID_ASTRAL_PRISM_SINGULARITY_HP": [
+      {
+        "level": 1,
+        "stat": "hp",
+        "applying": "OAT_RATE",
+        "value": 50,
+        "display": "5%"
+      },
+      {
+        "level": 2,
+        "stat": "hp",
+        "applying": "OAT_RATE",
+        "value": 62,
+        "display": "6.2%"
+      },
+      {
+        "level": 3,
+        "stat": "hp",
+        "applying": "OAT_RATE",
+        "value": 75,
+        "display": "7.5%"
+      }
+    ],
+    "BID_ASTRAL_PRISM_SINGULARITY_SPEED": [
+      {
+        "level": 1,
+        "stat": "speed",
+        "applying": "OAT_ADD",
+        "value": 2,
+        "display": "2"
+      },
+      {
+        "level": 2,
+        "stat": "speed",
+        "applying": "OAT_ADD",
+        "value": 2,
+        "display": "2"
+      },
+      {
+        "level": 3,
+        "stat": "speed",
+        "applying": "OAT_ADD",
+        "value": 3,
+        "display": "3"
+      }
+    ]
+  },
+  "change": [
+    {
+      "id": "1",
+      "itemId": "16001",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61001"
+    },
+    {
+      "id": "2",
+      "itemId": "16002",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61001"
+    },
+    {
+      "id": "3",
+      "itemId": "16003",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61001"
+    },
+    {
+      "id": "4",
+      "itemId": "16004",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61001"
+    },
+    {
+      "id": "5",
+      "itemId": "16005",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61001"
+    },
+    {
+      "id": "6",
+      "itemId": "16006",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61001"
+    },
+    {
+      "id": "7",
+      "itemId": "16011",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61002"
+    },
+    {
+      "id": "8",
+      "itemId": "16012",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61002"
+    },
+    {
+      "id": "9",
+      "itemId": "16013",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61002"
+    },
+    {
+      "id": "10",
+      "itemId": "16014",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61002"
+    },
+    {
+      "id": "11",
+      "itemId": "16015",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61002"
+    },
+    {
+      "id": "12",
+      "itemId": "16016",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61002"
+    },
+    {
+      "id": "13",
+      "itemId": "16021",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61003"
+    },
+    {
+      "id": "14",
+      "itemId": "16022",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61003"
+    },
+    {
+      "id": "15",
+      "itemId": "16023",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61003"
+    },
+    {
+      "id": "16",
+      "itemId": "16024",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61003"
+    },
+    {
+      "id": "17",
+      "itemId": "16025",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61003"
+    },
+    {
+      "id": "18",
+      "itemId": "16026",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61003"
+    },
+    {
+      "id": "19",
+      "itemId": "16031",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61004"
+    },
+    {
+      "id": "20",
+      "itemId": "16032",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61004"
+    },
+    {
+      "id": "21",
+      "itemId": "16033",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61004"
+    },
+    {
+      "id": "22",
+      "itemId": "16034",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61004"
+    },
+    {
+      "id": "23",
+      "itemId": "16035",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61004"
+    },
+    {
+      "id": "24",
+      "itemId": "16036",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61004"
+    },
+    {
+      "id": "25",
+      "itemId": "16041",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61005"
+    },
+    {
+      "id": "26",
+      "itemId": "16042",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61005"
+    },
+    {
+      "id": "27",
+      "itemId": "16043",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61005"
+    },
+    {
+      "id": "28",
+      "itemId": "16044",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61005"
+    },
+    {
+      "id": "29",
+      "itemId": "16045",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61005"
+    },
+    {
+      "id": "30",
+      "itemId": "16046",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61005"
+    },
+    {
+      "id": "31",
+      "itemId": "16101",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61006"
+    },
+    {
+      "id": "32",
+      "itemId": "16102",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61006"
+    },
+    {
+      "id": "33",
+      "itemId": "16103",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61006"
+    },
+    {
+      "id": "34",
+      "itemId": "16104",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61006"
+    },
+    {
+      "id": "35",
+      "itemId": "16105",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61006"
+    },
+    {
+      "id": "36",
+      "itemId": "16106",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61006"
+    },
+    {
+      "id": "37",
+      "itemId": "16111",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61007"
+    },
+    {
+      "id": "38",
+      "itemId": "16112",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61007"
+    },
+    {
+      "id": "39",
+      "itemId": "16113",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61007"
+    },
+    {
+      "id": "40",
+      "itemId": "16114",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61007"
+    },
+    {
+      "id": "41",
+      "itemId": "16115",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61007"
+    },
+    {
+      "id": "42",
+      "itemId": "16116",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61007"
+    },
+    {
+      "id": "43",
+      "itemId": "16121",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61008"
+    },
+    {
+      "id": "44",
+      "itemId": "16122",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61008"
+    },
+    {
+      "id": "45",
+      "itemId": "16123",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61008"
+    },
+    {
+      "id": "46",
+      "itemId": "16124",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61008"
+    },
+    {
+      "id": "47",
+      "itemId": "16125",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61008"
+    },
+    {
+      "id": "48",
+      "itemId": "16126",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61008"
+    },
+    {
+      "id": "49",
+      "itemId": "16131",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61009"
+    },
+    {
+      "id": "50",
+      "itemId": "16132",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61009"
+    },
+    {
+      "id": "51",
+      "itemId": "16133",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61009"
+    },
+    {
+      "id": "52",
+      "itemId": "16134",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61009"
+    },
+    {
+      "id": "53",
+      "itemId": "16135",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61009"
+    },
+    {
+      "id": "54",
+      "itemId": "16136",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61009"
+    },
+    {
+      "id": "55",
+      "itemId": "16141",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61010"
+    },
+    {
+      "id": "56",
+      "itemId": "16142",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61010"
+    },
+    {
+      "id": "57",
+      "itemId": "16143",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61010"
+    },
+    {
+      "id": "58",
+      "itemId": "16144",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61010"
+    },
+    {
+      "id": "59",
+      "itemId": "16145",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61010"
+    },
+    {
+      "id": "60",
+      "itemId": "16146",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61010"
+    },
+    {
+      "id": "61",
+      "itemId": "16201",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61011"
+    },
+    {
+      "id": "62",
+      "itemId": "16202",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61011"
+    },
+    {
+      "id": "63",
+      "itemId": "16203",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61011"
+    },
+    {
+      "id": "64",
+      "itemId": "16204",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61011"
+    },
+    {
+      "id": "65",
+      "itemId": "16205",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61011"
+    },
+    {
+      "id": "66",
+      "itemId": "16206",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61011"
+    },
+    {
+      "id": "67",
+      "itemId": "16211",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61012"
+    },
+    {
+      "id": "68",
+      "itemId": "16212",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61012"
+    },
+    {
+      "id": "69",
+      "itemId": "16213",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61012"
+    },
+    {
+      "id": "70",
+      "itemId": "16214",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61012"
+    },
+    {
+      "id": "71",
+      "itemId": "16215",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61012"
+    },
+    {
+      "id": "72",
+      "itemId": "16216",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61012"
+    },
+    {
+      "id": "73",
+      "itemId": "16221",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61013"
+    },
+    {
+      "id": "74",
+      "itemId": "16222",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61013"
+    },
+    {
+      "id": "75",
+      "itemId": "16223",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61013"
+    },
+    {
+      "id": "76",
+      "itemId": "16224",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61013"
+    },
+    {
+      "id": "77",
+      "itemId": "16225",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61013"
+    },
+    {
+      "id": "78",
+      "itemId": "16226",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61013"
+    },
+    {
+      "id": "79",
+      "itemId": "16231",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61014"
+    },
+    {
+      "id": "80",
+      "itemId": "16232",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61014"
+    },
+    {
+      "id": "81",
+      "itemId": "16233",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61014"
+    },
+    {
+      "id": "82",
+      "itemId": "16234",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61014"
+    },
+    {
+      "id": "83",
+      "itemId": "16235",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61014"
+    },
+    {
+      "id": "84",
+      "itemId": "16236",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61014"
+    },
+    {
+      "id": "85",
+      "itemId": "16241",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61015"
+    },
+    {
+      "id": "86",
+      "itemId": "16242",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61015"
+    },
+    {
+      "id": "87",
+      "itemId": "16243",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61015"
+    },
+    {
+      "id": "88",
+      "itemId": "16244",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61015"
+    },
+    {
+      "id": "89",
+      "itemId": "16245",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61015"
+    },
+    {
+      "id": "90",
+      "itemId": "16246",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61015"
+    },
+    {
+      "id": "91",
+      "itemId": "16301",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61016"
+    },
+    {
+      "id": "92",
+      "itemId": "16302",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61016"
+    },
+    {
+      "id": "93",
+      "itemId": "16303",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61016"
+    },
+    {
+      "id": "94",
+      "itemId": "16304",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61016"
+    },
+    {
+      "id": "95",
+      "itemId": "16305",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61016"
+    },
+    {
+      "id": "96",
+      "itemId": "16306",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61016"
+    },
+    {
+      "id": "97",
+      "itemId": "16311",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61017"
+    },
+    {
+      "id": "98",
+      "itemId": "16312",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61017"
+    },
+    {
+      "id": "99",
+      "itemId": "16313",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61017"
+    },
+    {
+      "id": "100",
+      "itemId": "16314",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61017"
+    },
+    {
+      "id": "101",
+      "itemId": "16315",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61017"
+    },
+    {
+      "id": "102",
+      "itemId": "16316",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61017"
+    },
+    {
+      "id": "103",
+      "itemId": "16321",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61018"
+    },
+    {
+      "id": "104",
+      "itemId": "16322",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61018"
+    },
+    {
+      "id": "105",
+      "itemId": "16323",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61018"
+    },
+    {
+      "id": "106",
+      "itemId": "16324",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61018"
+    },
+    {
+      "id": "107",
+      "itemId": "16325",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61018"
+    },
+    {
+      "id": "108",
+      "itemId": "16326",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61018"
+    },
+    {
+      "id": "109",
+      "itemId": "16331",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61019"
+    },
+    {
+      "id": "110",
+      "itemId": "16332",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61019"
+    },
+    {
+      "id": "111",
+      "itemId": "16333",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61019"
+    },
+    {
+      "id": "112",
+      "itemId": "16334",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61019"
+    },
+    {
+      "id": "113",
+      "itemId": "16335",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61019"
+    },
+    {
+      "id": "114",
+      "itemId": "16336",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61019"
+    },
+    {
+      "id": "115",
+      "itemId": "16341",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61020"
+    },
+    {
+      "id": "116",
+      "itemId": "16342",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61020"
+    },
+    {
+      "id": "117",
+      "itemId": "16343",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61020"
+    },
+    {
+      "id": "118",
+      "itemId": "16344",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61020"
+    },
+    {
+      "id": "119",
+      "itemId": "16345",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61020"
+    },
+    {
+      "id": "120",
+      "itemId": "16346",
+      "changeCount": 2,
+      "price": 320000,
+      "rewardId": "61020"
+    }
+  ],
+  "merge": [
+    {
+      "id": "1",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61001",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61001"
+    },
+    {
+      "id": "2",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61002",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61002"
+    },
+    {
+      "id": "3",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61003",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61003"
+    },
+    {
+      "id": "4",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61004",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61004"
+    },
+    {
+      "id": "5",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61005",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61005"
+    },
+    {
+      "id": "6",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61006",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61006"
+    },
+    {
+      "id": "7",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61007",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61007"
+    },
+    {
+      "id": "8",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61008",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61008"
+    },
+    {
+      "id": "9",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61009",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61009"
+    },
+    {
+      "id": "10",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61010",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61010"
+    },
+    {
+      "id": "11",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61011",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61011"
+    },
+    {
+      "id": "12",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61012",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61012"
+    },
+    {
+      "id": "13",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61013",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61013"
+    },
+    {
+      "id": "14",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61014",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61014"
+    },
+    {
+      "id": "15",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61015",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61015"
+    },
+    {
+      "id": "16",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61016",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61016"
+    },
+    {
+      "id": "17",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61017",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61017"
+    },
+    {
+      "id": "18",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61018",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61018"
+    },
+    {
+      "id": "19",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61019",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61019"
+    },
+    {
+      "id": "20",
+      "gemStar": 6,
+      "gemCount": 2,
+      "materialItemId": "61020",
+      "materialCount": 1,
+      "price": 500000,
+      "rewardId": "61020"
+    }
+  ]
+}

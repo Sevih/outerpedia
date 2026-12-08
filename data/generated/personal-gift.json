@@ -1,0 +1,1300 @@
+{
+  "resetPrice": 0,
+  "accountLevel": 1,
+  "clearDungeonId": 100101,
+  "trees": [
+    {
+      "key": "attack",
+      "mainId": 1001,
+      "nodes": [
+        {
+          "id": 1001,
+          "type": "main",
+          "icon": "T_Personal_Gift_Main_Attack",
+          "color": "#7FEE66",
+          "page": -1,
+          "col": -1,
+          "row": -1,
+          "name": {
+            "en": "Main Node",
+            "jp": "メインノード",
+            "kr": "메인 노드",
+            "zh": "主节点",
+            "fr": "Nœud principal",
+            "es": "Nodo principal"
+          },
+          "desc": {
+            "en": "Max level for all Sub Nodes: Lv. {0}",
+            "jp": "全サブノードの最大レベル：Lv.{0}",
+            "kr": "모든 서브 노드의 최대 레벨 Lv.{0}",
+            "zh": "所有副节点的等级上限：Lv.{0}",
+            "fr": "Niveau max de tous les nœuds secondaires : niv. {0}",
+            "es": "Nivel máximo de todos los nodos secundarios: Nv. {0}"
+          },
+          "connections": [2, 8],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "1"
+            },
+            {
+              "level": 2,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "2"
+            },
+            {
+              "level": 3,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "3"
+            },
+            {
+              "level": 4,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "4"
+            },
+            {
+              "level": 5,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "id": 1002,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_01",
+          "color": "#FF0000",
+          "page": 0,
+          "col": 3,
+          "row": 2,
+          "name": {
+            "en": "Sub: Amplify",
+            "jp": "サブ：増幅",
+            "kr": "서브 : 증폭",
+            "zh": "副节点：增幅",
+            "fr": "Secondaire : Amplification",
+            "es": "Secundario: Amplificación"
+          },
+          "desc": {
+            "en": "Damage Dealt +{0}",
+            "jp": "与ダメージ+{0}",
+            "kr": "피해 증가 {0}",
+            "zh": "造成的伤害+{0}",
+            "fr": "Dégâts infligés +{0}",
+            "es": "Daño infligido +{0}"
+          },
+          "connections": [3, 4],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "10%"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "20%"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "30%"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "40%"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "50%"
+            }
+          ]
+        },
+        {
+          "id": 1003,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_02",
+          "color": "#002AFF",
+          "page": 0,
+          "col": 2,
+          "row": 4,
+          "name": {
+            "en": "Sub: Overpower",
+            "jp": "サブ：圧倒",
+            "kr": "서브 : 압도",
+            "zh": "副节点：压制",
+            "fr": "Secondaire : Domination",
+            "es": "Secundario: Dominio"
+          },
+          "desc": {
+            "en": "Damage against targets at an elemental disadvantage +{0}",
+            "jp": "有利属性の対象へのダメージ+{0}",
+            "kr": "유리한 상성에 대한 피해 증가 {0}",
+            "zh": "对属性不利的目标造成的伤害+{0}",
+            "fr": "Dégâts contre les cibles en désavantage élémentaire +{0}",
+            "es": "Daño contra objetivos con desventaja elemental +{0}"
+          },
+          "connections": [7],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "15%"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "30%"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "45%"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "60%"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "75%"
+            }
+          ]
+        },
+        {
+          "id": 1004,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_03",
+          "color": "#FF0000",
+          "page": 0,
+          "col": 1,
+          "row": 1,
+          "name": {
+            "en": "Sub: Destroy",
+            "jp": "サブ：破壊",
+            "kr": "서브 : 파괴",
+            "zh": "副节点：破坏",
+            "fr": "Secondaire : Destruction",
+            "es": "Secundario: Destrucción"
+          },
+          "desc": {
+            "en": "Damage against Broken targets +{0}",
+            "jp": "ブレイク状態の対象へのダメージ+{0}",
+            "kr": "브레이크 대상에 대한 피해 증가 {0}",
+            "zh": "对处于破防状态的目标造成的伤害+{0}",
+            "fr": "Dégâts contre les cibles en rupture +{0}",
+            "es": "Daño contra objetivos en Ruptura +{0}"
+          },
+          "connections": [5, 6],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "15%"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "30%"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "45%"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "60%"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "75%"
+            }
+          ]
+        },
+        {
+          "id": 1005,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_04",
+          "color": "#002AFF",
+          "page": 0,
+          "col": 0,
+          "row": 0,
+          "name": {
+            "en": "Sub: Pierce",
+            "jp": "サブ：貫通",
+            "kr": "서브 : 관통",
+            "zh": "副节点：穿透",
+            "fr": "Secondaire : Perforation",
+            "es": "Secundario: Perforación"
+          },
+          "desc": {
+            "en": "Penetration +{0}",
+            "jp": "貫通力+{0}",
+            "kr": "관통력 증가 {0}",
+            "zh": "穿透力+{0}",
+            "fr": "Pénétration +{0}",
+            "es": "Penetración +{0}"
+          },
+          "connections": [],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "2%"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "4%"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "6%"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "8%"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "10%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "defense",
+      "mainId": 1006,
+      "nodes": [
+        {
+          "id": 1006,
+          "type": "main",
+          "icon": "T_Personal_Gift_Main_Defense",
+          "color": "#002AFF",
+          "page": -1,
+          "col": -1,
+          "row": -1,
+          "name": {
+            "en": "Main Node",
+            "jp": "メインノード",
+            "kr": "메인 노드",
+            "zh": "主节点",
+            "fr": "Nœud principal",
+            "es": "Nodo principal"
+          },
+          "desc": {
+            "en": "Max level for all Sub Nodes: Lv. {0}",
+            "jp": "全サブノードの最大レベル：Lv.{0}",
+            "kr": "모든 서브 노드의 최대 레벨 Lv.{0}",
+            "zh": "所有副节点的等级上限：Lv.{0}",
+            "fr": "Niveau max de tous les nœuds secondaires : niv. {0}",
+            "es": "Nivel máximo de todos los nodos secundarios: Nv. {0}"
+          },
+          "connections": [22, 28],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "1"
+            },
+            {
+              "level": 2,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "2"
+            },
+            {
+              "level": 3,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "3"
+            },
+            {
+              "level": 4,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "4"
+            },
+            {
+              "level": 5,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "id": 1007,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_05",
+          "color": "#FF0000",
+          "page": 0,
+          "col": 3,
+          "row": 4,
+          "name": {
+            "en": "Sub: Defy",
+            "jp": "サブ：逆行",
+            "kr": "서브 : 역행",
+            "zh": "副节点：逆势",
+            "fr": "Secondaire : Défi",
+            "es": "Secundario: Desafío"
+          },
+          "desc": {
+            "en": "Resilience {0}",
+            "jp": "効果抵抗{0}",
+            "kr": "효과 저항 {0}",
+            "zh": "效果抵抗{0}",
+            "fr": "Résilience {0}",
+            "es": "RES {0}"
+          },
+          "connections": [23],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "6%"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "12%"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "18%"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "24%"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "30%"
+            }
+          ]
+        },
+        {
+          "id": 1008,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_06",
+          "color": "#002AFF",
+          "page": 0,
+          "col": 2,
+          "row": 1,
+          "name": {
+            "en": "Sub: Resist",
+            "jp": "サブ：抵抗",
+            "kr": "서브 : 저항",
+            "zh": "副节点：抵抗",
+            "fr": "Secondaire : Résistance",
+            "es": "Secundario: Resistencia"
+          },
+          "desc": {
+            "en": "Damage taken from attacks that target all allies {0}",
+            "jp": "全体攻撃で受けるダメージ{0}",
+            "kr": "전체 공격 피격 시 받는 피해 {0}",
+            "zh": "受到的全体攻击伤害{0}",
+            "fr": "Dégâts subis des attaques de zone {0}",
+            "es": "Daño recibido de ataques en área {0}"
+          },
+          "connections": [24],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "15%"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "30%"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "45%"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "60%"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "75%"
+            }
+          ]
+        },
+        {
+          "id": 1009,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_07",
+          "color": "#002AFF",
+          "page": 0,
+          "col": 1,
+          "row": 3,
+          "name": {
+            "en": "Sub: Cushion",
+            "jp": "サブ：緩衝",
+            "kr": "서브 : 완충",
+            "zh": "副节点：缓冲",
+            "fr": "Secondaire : Amortissement",
+            "es": "Secundario: Amortiguación"
+          },
+          "desc": {
+            "en": "Damage Reduction +{0}",
+            "jp": "被ダメージ軽減+{0}",
+            "kr": "받는 피해 감소 증가 {0}",
+            "zh": "受到的伤害减免+{0}",
+            "fr": "Réduction des dégâts subis +{0}",
+            "es": "Reducción de daño recibido +{0}"
+          },
+          "connections": [25],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "10%"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "20%"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "30%"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "40%"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "50%"
+            }
+          ]
+        },
+        {
+          "id": 1010,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_08",
+          "color": "#7FEE66",
+          "page": 0,
+          "col": 0,
+          "row": 1,
+          "name": {
+            "en": "Sub: Endure",
+            "jp": "サブ：耐性",
+            "kr": "서브 : 내성",
+            "zh": "副节点：忍耐",
+            "fr": "Secondaire : Endurance",
+            "es": "Secundario: Aguante"
+          },
+          "desc": {
+            "en": "Damage taken from Burn, Curse, Bleed, Poison, and Shock -{0}",
+            "jp": "火傷、呪い、出血、中毒、感電のダメージ-{0}",
+            "kr": "화상, 저주, 출혈, 중독, 감전 피해 감소 {0}",
+            "zh": "受到的灼烧、诅咒、出血、中毒、触电伤害-{0}",
+            "fr": "Dégâts subis de brûlure, malédiction, saignement, poison et choc -{0}",
+            "es": "Daño recibido de quemadura, maldición, sangrado, veneno y electrización -{0}"
+          },
+          "connections": [26],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "2%"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "4%"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "6%"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "8%"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "10%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "assistance",
+      "mainId": 1011,
+      "nodes": [
+        {
+          "id": 1011,
+          "type": "main",
+          "icon": "T_Personal_Gift_Main_Support",
+          "color": "#FF0000",
+          "page": -1,
+          "col": -1,
+          "row": -1,
+          "name": {
+            "en": "Main Node",
+            "jp": "メインノード",
+            "kr": "메인 노드",
+            "zh": "主节点",
+            "fr": "Nœud principal",
+            "es": "Nodo principal"
+          },
+          "desc": {
+            "en": "Max level for all Sub Nodes: Lv. {0}",
+            "jp": "全サブノードの最大レベル：Lv.{0}",
+            "kr": "모든 서브 노드의 최대 레벨 Lv.{0}",
+            "zh": "所有副节点的等级上限：Lv.{0}",
+            "fr": "Niveau max de tous les nœuds secondaires : niv. {0}",
+            "es": "Nivel máximo de todos los nodos secundarios: Nv. {0}"
+          },
+          "connections": [42, 48],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "1"
+            },
+            {
+              "level": 2,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "2"
+            },
+            {
+              "level": 3,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "3"
+            },
+            {
+              "level": 4,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "4"
+            },
+            {
+              "level": 5,
+              "gold": 100000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 20
+                }
+              ],
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "id": 1012,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_09",
+          "color": "#FF0000",
+          "page": 0,
+          "col": 2,
+          "row": 3,
+          "name": {
+            "en": "Sub: Haste",
+            "jp": "サブ：迅速",
+            "kr": "서브 : 신속",
+            "zh": "副节点：迅捷",
+            "fr": "Secondaire : Célérité",
+            "es": "Secundario: Rapidez"
+          },
+          "desc": {
+            "en": "Speed +{0}",
+            "jp": "スピード+{0}",
+            "kr": "속도 증가 {0}",
+            "zh": "速度+{0}",
+            "fr": "Vitesse +{0}",
+            "es": "Velocidad +{0}"
+          },
+          "connections": [43],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "2"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "4"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "6"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "8"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "10"
+            }
+          ]
+        },
+        {
+          "id": 1013,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_10",
+          "color": "#002AFF",
+          "page": 0,
+          "col": 1,
+          "row": 1,
+          "name": {
+            "en": "Sub: Recover",
+            "jp": "サブ：反発",
+            "kr": "서브 : 탄력",
+            "zh": "副节点：回弹",
+            "fr": "Secondaire : Récupération",
+            "es": "Secundario: Recuperación"
+          },
+          "desc": {
+            "en": "Priority when hit +{0}",
+            "jp": "被撃時、行動ゲージ+{0}",
+            "kr": "피격 시 행동게이지 증가 {0}",
+            "zh": "受到攻击时，行动值+{0}",
+            "fr": "Jauge de priorité après un coup subi +{0}",
+            "es": "Prioridad al recibir un golpe +{0}"
+          },
+          "connections": [44, 45],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "1%"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "1.5%"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "2%"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "2.5%"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "3%"
+            }
+          ]
+        },
+        {
+          "id": 1014,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_11",
+          "color": "#002AFF",
+          "page": 0,
+          "col": 1,
+          "row": 4,
+          "name": {
+            "en": "Sub: Aim",
+            "jp": "サブ：命中",
+            "kr": "서브 : 적중",
+            "zh": "副节点：命中",
+            "fr": "Secondaire : Précision",
+            "es": "Secundario: Puntería"
+          },
+          "desc": {
+            "en": "Effectiveness +{0}",
+            "jp": "効果命中+{0}",
+            "kr": "효과 적중 증가 {0}",
+            "zh": "效果命中+{0}",
+            "fr": "Efficacité +{0}",
+            "es": "Efectividad +{0}"
+          },
+          "connections": [47],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "6%"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "12%"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "18%"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "24%"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "30%"
+            }
+          ]
+        },
+        {
+          "id": 1015,
+          "type": "normal",
+          "icon": "T_Personal_Gift_Sub_12",
+          "color": "#002AFF",
+          "page": 0,
+          "col": 0,
+          "row": 0,
+          "name": {
+            "en": "Sub: Finesse",
+            "jp": "サブ：技巧",
+            "kr": "서브 : 기예",
+            "zh": "副节点：技艺",
+            "fr": "Secondaire : Dextérité",
+            "es": "Secundario: Destreza"
+          },
+          "desc": {
+            "en": "Starting AP +{0}",
+            "jp": "戦闘開始時、AP+{0}",
+            "kr": "입장 시 AP {0}",
+            "zh": "进入战斗时，AP+{0}",
+            "fr": "PA initiaux +{0}",
+            "es": "PA iniciales +{0}"
+          },
+          "connections": [46],
+          "requireMainLevel": 0,
+          "maxLevel": 5,
+          "levels": [
+            {
+              "level": 1,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "4"
+            },
+            {
+              "level": 2,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "8"
+            },
+            {
+              "level": 3,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "12"
+            },
+            {
+              "level": 4,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "16"
+            },
+            {
+              "level": 5,
+              "gold": 50000,
+              "items": [
+                {
+                  "id": "24004",
+                  "count": 10
+                }
+              ],
+              "value": "20"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

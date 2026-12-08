@@ -134901,7 +134901,7 @@
     ],
     "desc": {
       "en": "Attacks an enemy and inflicts <color=#28d9ed>Burned</color> for <color=#28d9ed>[Buff_T_4500350_1_6] turns</color>.\\nPrioritizes attacking the <color=#28d9ed>leftmost</color> enemy.\\nIf the target is not a <color=#28d9ed>Defender</color>, increases the caster's <color=#28d9ed>Attack</color> for <color=#28d9ed>2 turns</color>. (Irremovable)\\n\\nIgnores <color=#28d9ed>30%</color> of the target's <color=#28d9ed>Defense</color>.",
-      "jp": "敵を攻撃し、対象に<color=#28d9ed>火傷</color>を<color=#28d9ed>[Buff_T_4500350_1_6]ターン</color>付与する。\\n最も<color=#28d9ed>左側</color>にいる敵を優先して攻撃する。\\n攻撃時、対象が<color=#28d9ed>防御型</color>でない場合、自分の<color=#28d9ed>攻撃力</color>が<color=#28d9ed>2ターン</color>増加する。（解除不可）\\n\\n対象の<color=#28d9ed>防御力</color>の<color=#28d9ed>30%</color>を無視する。",
+      "jp": "敵単体にダメージを与え、対象に<color=#28d9ed>火傷</color>を<color=#28d9ed>[Buff_T_4500350_1_6]ターン</color>付与する。\\n最も<color=#28d9ed>左側</color>にいる敵を優先して攻撃する。\\n攻撃時、対象が<color=#28d9ed>防御型</color>でない場合、自分の<color=#28d9ed>攻撃力</color>が<color=#28d9ed>2ターン</color>増加する。（解除不可）\\n\\n対象の<color=#28d9ed>防御力</color>の<color=#28d9ed>30%</color>を無視する。",
       "kr": "적을 공격하고 대상에게 <color=#28d9ed>화상</color>을 <color=#28d9ed>[Buff_T_4500350_1_6]턴</color> 동안 부여합니다.\\n가장 <color=#28d9ed>좌측</color>에 있는 적을 우선적으로 공격합니다. \\n공격 시 대상이 <color=#28d9ed>방어형</color>이 아니라면 자신의 <color=#28d9ed>공격력</color>을 <color=#28d9ed>2턴</color> 동안 증가시킵니다. (해제 불가)\\n대상 <color=#28d9ed>방어력</color>의 <color=#28d9ed>30%</color>를 무시합니다.",
       "zh": "攻击敌人，并对目标施加<color=#28d9ed>灼烧</color>，持续<color=#28d9ed>[Buff_T_4500350_1_6]回合</color>。\\n优先攻击<color=#28d9ed>最左侧</color>的敌人。\\n攻击时，若目标不是<color=#28d9ed>防御型</color>，自身<color=#28d9ed>攻击力</color>提升<color=#28d9ed>2回合</color>。（不可解除）\\n\\n无视目标<color=#28d9ed>防御力</color>的<color=#28d9ed>30%</color>。",
       "fr": "Attaque un ennemi et lui inflige <color=#28d9ed>Brûlure</color> pendant <color=#28d9ed>[Buff_T_4500350_1_6] tour(s)</color>.\\nAttaque en priorité l'ennemi le plus à <color=#28d9ed>gauche</color>.\\nSi la cible n'est pas un <color=#28d9ed>Défenseur</color>, augmente l'<color=#28d9ed>ATQ</color> du lanceur pendant <color=#28d9ed>2 tours</color>. (Impossible à dissiper)\\n\\nIgnore <color=#28d9ed>30%</color> de la <color=#28d9ed>DÉF</color> de la cible.",
@@ -135493,7 +135493,7 @@
     ],
     "desc": {
       "en": "Attacks the enemy and inflicts <color=#28d9ed>Burned</color> for <color=#28d9ed>[Buff_T_4500350_1_7] turn(s)</color>. (Irremovable)\\nPrioritizes attacking the <color=#28d9ed>leftmost</color> enemy.\\nIf the target is not a <color=#28d9ed>Defender</color>, increases own <color=#28d9ed>Attack</color> for <color=#28d9ed>2 turns</color>. (Irremovable)\\n\\nIgnores <color=#28d9ed>30%</color> of the target's <color=#28d9ed>Defense</color>.",
-      "jp": "敵を攻撃し、対象に<color=#28d9ed>火傷</color>を<color=#28d9ed>[Buff_T_4500350_1_7]ターン</color>の間付与する。(解除不可)\\n一番<color=#28d9ed>左</color>にいる敵を優先して攻撃する。\\n攻撃時、対象が<color=#28d9ed>防御型</color>でない場合、自分の<color=#28d9ed>攻撃力</color>を<color=#28d9ed>2ターン</color>の間UPさせる。(解除不可)\\n\\n対象の<color=#28d9ed>防御力</color>を<color=#28d9ed>30%</color>無視する。",
+      "jp": "敵単体にダメージを与え、対象に<color=#28d9ed>火傷</color>を<color=#28d9ed>[Buff_T_4500350_1_7]ターン</color>の間付与する。(解除不可)\\n一番<color=#28d9ed>左</color>にいる敵を優先して攻撃する。\\n攻撃時、対象が<color=#28d9ed>防御型</color>でない場合、自分の<color=#28d9ed>攻撃力</color>を<color=#28d9ed>2ターン</color>の間UPさせる。(解除不可)\\n\\n対象の<color=#28d9ed>防御力</color>を<color=#28d9ed>30%</color>無視する。",
       "kr": "적을 공격하고 대상에게 <color=#28d9ed>화상</color>을 <color=#28d9ed>[Buff_T_4500350_1_7]턴</color> 동안 부여합니다.(해제 불가)\\n가장 <color=#28d9ed>좌측</color>에 있는 적을 우선적으로 공격합니다. \\n공격 시 대상이 <color=#28d9ed>방어형</color>이 아니라면 자신의 <color=#28d9ed>공격력</color>을 <color=#28d9ed>2턴</color> 동안 증가시킵니다. (해제 불가)\n\\n대상 <color=#28d9ed>방어력</color>의 <color=#28d9ed>30%</color>를 무시합니다.",
       "zh": "攻击敌人，并对目标造成<color=#28d9ed>烧伤</color>，持续<color=#28d9ed>[Buff_T_4500350_1_7]回合</color>。（无法解除）\\n优先攻击最<color=#28d9ed>左侧</color>的敌人。\\n攻击时，若目标不是<color=#28d9ed>防御型</color>，则使自身的<color=#28d9ed>攻击力</color>提升，持续<color=#28d9ed>2回合</color>。（无法解除）\\n\\n无视目标<color=#28d9ed>30%</color>的<color=#28d9ed>防御力</color>。",
       "fr": "Attaque l'ennemi et inflige <color=#28d9ed>Brûlure</color> pour <color=#28d9ed>[Buff_T_4500350_1_7] tour(s)</color>. (Irremovible)\\nPrior.s d'attaquer l'ennemi <color=#28d9ed>à gauche</color>.\\nSi la cible n'est pas un <color=#28d9ed>Défenseur</color>, augmente son propre <color=#28d9ed>ATQ</color> pour <color=#28d9ed>2 tours</color>. (Irremovible)\\n\\nIgnore <color=#28d9ed>30%</color> de la cible <color=#28d9ed>DÉF</color>.",
@@ -201025,7 +201025,7 @@
     ],
     "desc": {
       "en": "Attacks 2 enemies. When an enemy is defeated, recovers Health of the caster by <color=#28d9ed>[Buff_V_2000089_1]</color>. This skill's damage dealt increases proportional to <color=#28d9ed>Defense</color> instead of Attack.",
-      "jp": "敵2体にダメージを与える。敵を倒した時、自分のHPを<color=#28d9ed>[Buff_V_2000089_1]</color>回復する。\\nこのスキルは攻撃力の代わりに<color=#28d9ed>防御力</color>が高いほどダメージがUPする。",
+      "jp": "敵2体にダメージを与える。敵を倒すと、自分のHPを<color=#28d9ed>[Buff_V_2000089_1]</color>回復する。\\nこのスキルは攻撃力の代わりに<color=#28d9ed>防御力</color>が高いほどダメージがUPする。",
       "kr": "적 2인을 공격합니다. 적 처치 시 자신의 체력을 <color=#28d9ed>[Buff_V_2000089_1]</color> 회복합니다.\\n이 스킬은 공격력 대신 <color=#28d9ed>방어력</color>에 비례하여 피해가 증가합니다.",
       "zh": "攻击2名敌人。\\n击杀敌人时，自身生命值恢复<color=#28d9ed>[Buff_V_2000089_1]</color>。\\n该技能根据<color=#28d9ed>防御力</color>而非攻击力等比提升伤害。",
       "fr": "attaques 2 ennemis. Lorsqu'un ennemi est vaincu, récupère PV propre par <color=#28d9ed>[Buff_V_2000089_1]</color>. Les dégâts causés par cette comp. augmente proportionnellement à <color=#28d9ed>DÉF</color> au lieu d'ATQ.",
@@ -230603,7 +230603,7 @@
     ],
     "desc": {
       "en": "Attacks an enemy and inflicts <color=#28d9ed>Burned</color> for <color=#28d9ed>[Buff_T_4500350_1_6] turns</color>.\\nPrioritizes attacking the <color=#28d9ed>leftmost</color> enemy.\\nIf the target is not a <color=#28d9ed>Defender</color>, increases the caster's <color=#28d9ed>Attack</color> for <color=#28d9ed>2 turns</color>. (Irremovable)\\n\\nIgnores <color=#28d9ed>30%</color> of the target's <color=#28d9ed>Defense</color>.",
-      "jp": "敵を攻撃し、対象に<color=#28d9ed>火傷</color>を<color=#28d9ed>[Buff_T_4500350_1_6]ターン</color>付与する。\\n最も<color=#28d9ed>左側</color>にいる敵を優先して攻撃する。\\n攻撃時、対象が<color=#28d9ed>防御型</color>でない場合、自分の<color=#28d9ed>攻撃力</color>が<color=#28d9ed>2ターン</color>増加する。（解除不可）\\n\\n対象の<color=#28d9ed>防御力</color>の<color=#28d9ed>30%</color>を無視する。",
+      "jp": "敵単体にダメージを与え、対象に<color=#28d9ed>火傷</color>を<color=#28d9ed>[Buff_T_4500350_1_6]ターン</color>付与する。\\n最も<color=#28d9ed>左側</color>にいる敵を優先して攻撃する。\\n攻撃時、対象が<color=#28d9ed>防御型</color>でない場合、自分の<color=#28d9ed>攻撃力</color>が<color=#28d9ed>2ターン</color>増加する。（解除不可）\\n\\n対象の<color=#28d9ed>防御力</color>の<color=#28d9ed>30%</color>を無視する。",
       "kr": "적을 공격하고 대상에게 <color=#28d9ed>화상</color>을 <color=#28d9ed>[Buff_T_4500350_1_6]턴</color> 동안 부여합니다.\\n가장 <color=#28d9ed>좌측</color>에 있는 적을 우선적으로 공격합니다. \\n공격 시 대상이 <color=#28d9ed>방어형</color>이 아니라면 자신의 <color=#28d9ed>공격력</color>을 <color=#28d9ed>2턴</color> 동안 증가시킵니다. (해제 불가)\\n대상 <color=#28d9ed>방어력</color>의 <color=#28d9ed>30%</color>를 무시합니다.",
       "zh": "攻击敌人，并对目标施加<color=#28d9ed>灼烧</color>，持续<color=#28d9ed>[Buff_T_4500350_1_6]回合</color>。\\n优先攻击<color=#28d9ed>最左侧</color>的敌人。\\n攻击时，若目标不是<color=#28d9ed>防御型</color>，自身<color=#28d9ed>攻击力</color>提升<color=#28d9ed>2回合</color>。（不可解除）\\n\\n无视目标<color=#28d9ed>防御力</color>的<color=#28d9ed>30%</color>。",
       "fr": "Attaque un ennemi et lui inflige <color=#28d9ed>Brûlure</color> pendant <color=#28d9ed>[Buff_T_4500350_1_6] tour(s)</color>.\\nAttaque en priorité l'ennemi le plus à <color=#28d9ed>gauche</color>.\\nSi la cible n'est pas un <color=#28d9ed>Défenseur</color>, augmente l'<color=#28d9ed>ATQ</color> du lanceur pendant <color=#28d9ed>2 tours</color>. (Impossible à dissiper)\\n\\nIgnore <color=#28d9ed>30%</color> de la <color=#28d9ed>DÉF</color> de la cible.",
@@ -266094,7 +266094,7 @@
     ],
     "desc": {
       "en": "Heals all allies' <color=#28d9ed>Health</color> by <color=#28d9ed>[Buff_V_2000023_2_1]</color> of Saeran's Max Health and restores <color=#28d9ed>Action Points</color> to all allies except Saeran by <color=#28d9ed>[Buff_V_2000023_2_2]</color>.\\nAlso removes <color=#28d9ed>1</color> <color=#28d9ed>Debuff</color> from all Earth allies and grants <color=#28d9ed>Sustained Recovery</color> for <color=#28d9ed>1 turn</color>. (Healing scales with the target's Max Health.)",
-      "jp": "味方全体の<color=#28d9ed>HP</color>を【セイラン】の最大HPの<color=#28d9ed>[Buff_V_2000023_2_1]</color>回復させ、【セイラン】を除く味方全体が<color=#28d9ed>AP</color>を<color=#28d9ed>[Buff_V_2000023_2_2]</color>獲得する。\\nまた、持続性味方の <color=#28d9ed>弱体効果</color>を<color=#28d9ed>1個</color>解除し、<color=#28d9ed>1ターン</color>の間<color=#28d9ed>継続回復</color>を付与する。（回復量は対象の最大HPが高いほどUP）",
+      "jp": "味方全体の<color=#28d9ed>HP</color>を【セイラン】の最大HPの<color=#28d9ed>[Buff_V_2000023_2_1]</color>回復させ、【セイラン】を除く味方全体が<color=#28d9ed>AP</color>を<color=#28d9ed>[Buff_V_2000023_2_2]</color>獲得する。\\nまた、地属性の味方の<color=#28d9ed>弱体効果</color>を<color=#28d9ed>1個</color>解除し、<color=#28d9ed>1ターン</color>の間<color=#28d9ed>継続回復</color>を付与する。（回復量は対象の最大HPが高いほどUP）",
       "kr": "아군 전체의 <color=#28d9ed>체력</color>을 세이란 최대 체력의 <color=#28d9ed>[Buff_V_2000023_2_1]</color> 만큼 회복시키고, 세이란을 제외한 아군의 <color=#28d9ed>AP</color>를 <color=#28d9ed>[Buff_V_2000023_2_2]</color> 회복시킵니다.\\n그리고 모든 지속성 아군의 <color=#28d9ed>약화 효과</color>를 <color=#28d9ed>1개</color> 해제시키고, <color=#28d9ed>1턴</color>동안 <color=#28d9ed>지속 회복</color>을 걸어줍니다. (대상의 최대 체력에 비례하여 회복합니다.)",
       "zh": "使全体友军的<color=#28d9ed>生命值</color>恢复相当于萨伊蓝最大生命值<color=#28d9ed>[Buff_V_2000023_2_1]</color>的数值，并使萨伊蓝以外的友军<color=#28d9ed>AP</color>恢复<color=#28d9ed>[Buff_V_2000023_2_2]</color>。\\n同时解除所有土属性友军的<color=#28d9ed>弱化效果</color><color=#28d9ed>1个</color>，并赋予<color=#28d9ed>1回合</color>的<color=#28d9ed>持续恢复</color>。（恢复量与目标的最大生命值成正比。）",
       "fr": "Rend aux alliés des <color=#28d9ed>PV</color> équivalant à <color=#28d9ed>[Buff_V_2000023_2_1]</color> des PV max de Saeran et restaure les <color=#28d9ed>PA</color> de tous les alliés sauf Saeran de <color=#28d9ed>[Buff_V_2000023_2_2]</color>.\\nDissipe aussi <color=#28d9ed>1</color> <color=#28d9ed>malus</color> de tous les alliés de Terre et leur accorde <color=#28d9ed>Récupération continue</color> pendant <color=#28d9ed>1 tour</color>. (Les soins dépendent des PV max de chaque cible.)",
@@ -268245,8 +268245,8 @@
       "jp": "スキル使用前、敵全体の強化効果を<color=#28d9ed>1個</color>解除し、\\n敵全体にダメージを与える。\\n<color=#28d9ed>[Buff_C_2000061_3_1]</color>の確率で、対象全体に<color=#28d9ed>[Buff_T_2000061_3_1]ターン</color>の間<color=#28d9ed>強化不可</color>を付与する。\\nこのスキルの直後、敵の反撃・復讐・迅速対応は発動しない。",
       "kr": "스킬 사용 전 적 전체의 강화 효과를 <color=#28d9ed>1개</color> 해제하고 적 전체를 공격합니다.\\n<color=#28d9ed>[Buff_C_2000061_3_1]</color> 확률로 대상 모두에게 <color=#28d9ed>[Buff_T_2000061_3_1]턴</color> 동안 <color=#28d9ed>강화 불가</color>를 부여합니다.\\n이 스킬 직후에는 적의 반격, 복수, 신속대응이 발동하지 않습니다.",
       "zh": "使用技能前，解除全体敌人的<color=#28d9ed>1个</color>强化效果，\\n然后攻击全体敌人。\\n有<color=#28d9ed>[Buff_C_2000061_3_1]</color>的概率对所有目标施加持续<color=#28d9ed>[Buff_T_2000061_3_1]回合</color>的<color=#28d9ed>无法强化</color>。\\n此技能发动后，敌人的反击、复仇和迅速应对不会立即触发。",
-      "fr": "Avant l'utilisation de la compétence, dissipe <color=#28d9ed>1</color> effet bénéfique sur tous les ennemis, puis\\nattaque tous les ennemis.\\nA <color=#28d9ed>[Buff_C_2000061_3_1]</color> de chances d'infliger <color=#28d9ed>Bonus interdit</color> à toutes les cibles pendant <color=#28d9ed>[Buff_T_2000061_3_1] tour(s)</color>.\\nJuste après cette compétence, les ennemis ne peuvent déclencher ni contre-attaque, ni vengeance, ni Réponse agile.",
-      "es": "Antes de usar la habilidad, elimina <color=#28d9ed>1</color> mejora de todos los enemigos y\\nataca a todos los enemigos.\\nTiene una probabilidad de <color=#28d9ed>[Buff_C_2000061_3_1]</color> de infligir <color=#28d9ed>No mejorable</color> a todos los objetivos durante <color=#28d9ed>[Buff_T_2000061_3_1] turno(s)</color>.\\nJusto después de esta habilidad no se activan Contraataque, Venganza ni Respuesta Ágil de los enemigos."
+      "fr": "Avant l'utilisation de la compétence, dissipe <color=#28d9ed>1</color> effet bénéfique sur tous les ennemis, puis\\nattaque tous les ennemis.\\nA <color=#28d9ed>[Buff_C_2000061_3_1]</color> de chances d'infliger <color=#28d9ed>Sans bonus</color> à toutes les cibles pendant <color=#28d9ed>[Buff_T_2000061_3_1] tour(s)</color>.\\nJuste après cette compétence, les ennemis ne peuvent déclencher ni contre-attaque, ni vengeance, ni Réponse agile.",
+      "es": "Antes de usar la habilidad, elimina <color=#28d9ed>1</color> mejora de todos los enemigos y\\nataca a todos los enemigos.\\nTiene una probabilidad de <color=#28d9ed>[Buff_C_2000061_3_1]</color> de infligir <color=#28d9ed>Sin buffs</color> a todos los objetivos durante <color=#28d9ed>[Buff_T_2000061_3_1] turno(s)</color>.\\nJusto después de esta habilidad no se activan Contraataque, Venganza ni Respuesta Ágil de los enemigos."
     },
     "target": "enemy",
     "range": "all",
@@ -269048,7 +269048,7 @@
     ],
     "desc": {
       "en": "Before using this skill, increases the <color=#28d9ed>Penetration</color> of all Water allies for <color=#28d9ed>[Buff_T_2000107_2_4] turn(s)</color>, then attacks an enemy.\\nAfter attacking, has a <color=#28d9ed>[Buff_C_2000107_2_1]</color> chance to decrease the enemy's <color=#28d9ed>Speed</color> for <color=#28d9ed>[Buff_T_2000107_2_1] turn(s)</color>, and\\na <color=#28d9ed>[Buff_C_2000107_2_2]</color> chance to inflict <color=#28d9ed>Unhealable</color> for <color=#28d9ed>[Buff_T_2000107_2_2] turn(s)</color>.\\nAlso increases the caster's Priority by <color=#28d9ed>[Buff_V_2000107_2_3]</color>.",
-      "jp": "スキル使用前、水属性の味方全体の<color=#28d9ed>貫通力</color>を<color=#28d9ed>[Buff_T_2000107_2_4]ターン</color>の間UPさせ、敵にダメージを与える。\\n攻撃後、<color=#28d9ed>[Buff_C_2000107_2_1]</color>の確率で敵の<color=#28d9ed>スピード</color>を<color=#28d9ed>[Buff_T_2000107_2_1]ターン</color>の間DOWNさせ,\\nさらに<color=#28d9ed>[Buff_C_2000107_2_2]</color>の確率で、<color=#28d9ed>回復不可</color>を<color=#28d9ed>[Buff_T_2000107_2_2]ターン</color>の間付与する。\\nまた、自分の行動ゲージを<color=#28d9ed>[Buff_V_2000107_2_3]</color>UPさせる。",
+      "jp": "スキル使用前、水属性の味方全体の<color=#28d9ed>貫通力</color>を<color=#28d9ed>[Buff_T_2000107_2_4]ターン</color>の間UPさせ、敵単体にダメージを与える。\\n攻撃後、<color=#28d9ed>[Buff_C_2000107_2_1]</color>の確率で敵の<color=#28d9ed>スピード</color>を<color=#28d9ed>[Buff_T_2000107_2_1]ターン</color>の間DOWNさせ,\\nさらに<color=#28d9ed>[Buff_C_2000107_2_2]</color>の確率で、<color=#28d9ed>回復不可</color>を<color=#28d9ed>[Buff_T_2000107_2_2]ターン</color>の間付与する。\\nまた、自分の行動ゲージを<color=#28d9ed>[Buff_V_2000107_2_3]</color>UPさせる。",
       "kr": "스킬 사용 전, 수속성 아군 전체의 <color=#28d9ed>관통력</color>을 <color=#28d9ed>[Buff_T_2000107_2_4]턴</color> 동안 증가시키고, 적을 공격합니다\\n공격 후, <color=#28d9ed>[Buff_C_2000107_2_1]</color> 확률로 적의 <color=#28d9ed>속도</color>를 <color=#28d9ed>[Buff_T_2000107_2_1]턴</color> 동안 감소시키고\\n<color=#28d9ed>[Buff_C_2000107_2_2]</color> 확률로 대상에게 <color=#28d9ed>[Buff_T_2000107_2_2]턴</color> 동안 <color=#28d9ed>회복 불가</color>를 부여합니다.또한 자신의 행동 게이지를 <color=#28d9ed>[Buff_V_2000107_2_3]</color> 증가시킵니다.",
       "zh": "在使用技能前，使全体水属性友军的<color=#28d9ed>穿透力</color>提升，持续<color=#28d9ed>[Buff_T_2000107_2_4]</color>回合，并攻击敌人。\\n攻击后，有<color=#28d9ed>[Buff_C_2000107_2_1]</color>的概率降低敌人的<color=#28d9ed>速度</color>，持续<color=#28d9ed>[Buff_T_2000107_2_1]</color>回合；\\n并有<color=#28d9ed>[Buff_C_2000107_2_2]</color>的概率使目标陷入<color=#28d9ed>无法恢复</color>状态，持续<color=#28d9ed>[Buff_T_2000107_2_2]</color>回合。\\n此外，使自身的行动值增加<color=#28d9ed>[Buff_V_2000107_2_3]</color>。",
       "fr": "Avant d'utiliser la compétence, augmente la <color=#28d9ed>PÉN</color> de tous les alliés d'Eau pendant <color=#28d9ed>[Buff_T_2000107_2_4] tour(s)</color>, puis attaque un ennemi.\\nAprès l'attaque, a <color=#28d9ed>[Buff_C_2000107_2_1]</color> de chances de réduire la <color=#28d9ed>VIT</color> de l'ennemi pendant <color=#28d9ed>[Buff_T_2000107_2_1] tour(s)</color>, et\\na <color=#28d9ed>[Buff_C_2000107_2_2]</color> de chances d'infliger <color=#28d9ed>Incurable</color> pendant <color=#28d9ed>[Buff_T_2000107_2_2] tour(s)</color>.\\nAugmente aussi la Prior. du lanceur de <color=#28d9ed>[Buff_V_2000107_2_3]</color>.",
@@ -270787,6 +270787,615 @@
         "target": "me",
         "buff": "event_monster_buff_596",
         "label": "SYS_BUFF_COOLTIME_REDUCE"
+      }
+    ]
+  },
+  "1120925": {
+    "id": "1120925",
+    "name": {
+      "en": "Heart Harvest",
+      "jp": "ハートハーベスト",
+      "kr": "하트 하베스트",
+      "zh": "心之收割",
+      "fr": "Moisson de cœurs",
+      "es": "Cosecha de corazones"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1350,
+        "cool": 4,
+        "startCool": 3,
+        "vars": {
+          "event_monster_buff_606": {
+            "c": "100%",
+            "v": "72.5%",
+            "t": "2"
+          }
+        },
+        "tooltips": ["3"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks an enemy and inflicts <color=#28d9ed>Bleeding</color> on the target for <color=#28d9ed>2 turns</color>. (Ignores Resilience.)",
+      "jp": "敵単体にダメージを与え、対象に<color=#28d9ed>出血</color>を<color=#28d9ed>2ターン</color>の間付与する。（効果抵抗無視）",
+      "kr": "적을 공격하고 대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>2턴</color> 동안 부여합니다. (효과 저항 무시)",
+      "zh": "攻击1名敌人，并对目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>2回合</color>。（无视效果抵抗。）",
+      "fr": "Attaque un ennemi et inflige <color=#28d9ed>Saignement</color> à la cible pendant <color=#28d9ed>2 tours</color>. (Ignore la Résilience.)",
+      "es": "Ataca a un enemigo y aplica <color=#28d9ed>Sangrado</color> al objetivo durante <color=#28d9ed>2 turnos</color>. (Ignora la RES)."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_2000035",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_BLEED",
+        "target": "enemy_skill_target",
+        "buff": "event_monster_buff_606",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "3",
+        "caller": "first"
+      }
+    ]
+  },
+  "1120926": {
+    "id": "1120926",
+    "name": {
+      "en": "Blood Levy",
+      "jp": "ブラッドレヴィ",
+      "kr": "블러드 레비",
+      "zh": "血之征收",
+      "fr": "Tribut de sang",
+      "es": "Tributo de sangre"
+    },
+    "type": "second",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1150,
+        "cool": 5,
+        "startCool": 3,
+        "vars": {
+          "event_monster_buff_607": {
+            "c": "100%",
+            "v": "72.5%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["3"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and inflicts <color=#28d9ed>Bleeding</color> on the targets for <color=#28d9ed>3 turns</color>. (Ignores Resilience.)",
+      "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>出血</color>を<color=#28d9ed>3ターン</color>の間付与する。（効果抵抗無視）",
+      "kr": "적 전체를 공격하고 대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>3턴</color> 동안 부여합니다. (효과 저항 무시)",
+      "zh": "攻击所有敌人，并对目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>3回合</color>。（无视效果抵抗。）",
+      "fr": "Attaque tous les ennemis et inflige <color=#28d9ed>Saignement</color> aux cibles pendant <color=#28d9ed>3 tours</color>. (Ignore la Résilience.)",
+      "es": "Ataca a todos los enemigos y aplica <color=#28d9ed>Sangrado</color> a los objetivos durante <color=#28d9ed>3 turnos</color>. (Ignora la RES)."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Second_2000035",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_BLEED",
+        "target": "enemy_skill_target",
+        "buff": "event_monster_buff_607",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "3",
+        "caller": "second"
+      }
+    ]
+  },
+  "1120927": {
+    "id": "1120927",
+    "name": {
+      "en": "Blood Communion",
+      "jp": "血の聖餐式",
+      "kr": "피의 성찬식",
+      "zh": "血之圣餐礼",
+      "fr": "Communion de sang",
+      "es": "Comunión de sangre"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1300,
+        "cool": 5,
+        "startCool": 5,
+        "vars": {
+          "event_monster_buff_608": {
+            "c": "100%",
+            "v": "72.5%",
+            "t": "4"
+          }
+        },
+        "tooltips": ["3"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and inflicts <color=#28d9ed>Bleeding</color> on the targets for <color=#28d9ed>4 turns</color>. (Ignores Resilience.)",
+      "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>出血</color>を<color=#28d9ed>4ターン</color>の間付与する。（効果抵抗無視）",
+      "kr": "적 전체를 공격하고 대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>4턴</color> 동안 부여합니다. (효과 저항 무시)",
+      "zh": "攻击所有敌人，并对目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>4回合</color>。（无视效果抵抗。）",
+      "fr": "Attaque tous les ennemis et inflige <color=#28d9ed>Saignement</color> aux cibles pendant <color=#28d9ed>4 tours</color>. (Ignore la Résilience.)",
+      "es": "Ataca a todos los enemigos y aplica <color=#28d9ed>Sangrado</color> a los objetivos durante <color=#28d9ed>4 turnos</color>. (Ignora la RES)."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_2700035",
+    "effects": [
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_BLEED",
+        "target": "enemy_skill_target",
+        "buff": "event_monster_buff_608",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "3",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "1120928": {
+    "id": "1120928",
+    "name": {
+      "en": "Cool Off, Please!",
+      "jp": "熱、下げましょう。​",
+      "kr": "열 좀 식히세요",
+      "zh": "冷静一下吧",
+      "fr": "Du calme, s'il vous plaît!",
+      "es": "¡Enfría, por fav.!"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1500,
+        "vars": {
+          "event_monster_buff_609": {
+            "c": "100%",
+            "v": "20%"
+          }
+        },
+        "tooltips": ["61"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks an enemy and increases the caster's <color=#28d9ed>Priority</color> by <color=#28d9ed>20%</color>.",
+      "jp": "敵単体にダメージを与え、自分の<color=#28d9ed>行動ゲージ</color>が<color=#28d9ed>20%</color>UPする。",
+      "kr": "적을 공격하고 자신의 <color=#28d9ed>행동 게이지</color>를 <color=#28d9ed>20%</color> 증가시킵니다.",
+      "zh": "攻击敌人，自身<color=#28d9ed>行动值</color>提高<color=#28d9ed>20%</color>。",
+      "fr": "Attaque un ennemi et augmente sa <color=#28d9ed>jauge de priorité</color> de <color=#28d9ed>20 %</color>.",
+      "es": "Ataca a un enemigo y aumenta su propia <color=#28d9ed>Prioridad</color> un <color=#28d9ed>20%</color>."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_2000118",
+    "effects": [
+      {
+        "family": "gauge",
+        "category": "buff",
+        "type": "BT_ACTION_GAUGE",
+        "target": "me",
+        "buff": "event_monster_buff_609",
+        "label": "SYS_BUFF_ACTION_GAUGE_UP",
+        "caller": "first"
+      }
+    ]
+  },
+  "1120929": {
+    "id": "1120929",
+    "name": {
+      "en": "Tidal Wave Incoming!",
+      "jp": "大波警報!​",
+      "kr": "해일, 들이칩니다!",
+      "zh": "嘿，冲上去！",
+      "fr": "L'onde des marées s'approche!",
+      "es": "¡Ola de Marea entrante!"
+    },
+    "type": "second",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1400,
+        "cool": 4,
+        "startCool": 3,
+        "vars": {
+          "event_monster_buff_610": {
+            "c": "100%",
+            "v": "20%"
+          }
+        },
+        "tooltips": ["62"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and reduces their <color=#28d9ed>Priority</color> by <color=#28d9ed>20%</color>.",
+      "jp": "敵全体にダメージを与え、対象の<color=#28d9ed>行動ゲージ</color>を<color=#28d9ed>20%</color>DOWNさせる。",
+      "kr": "적 전체를 공격하고 대상의 <color=#28d9ed>행동 게이지</color>를 <color=#28d9ed>20%</color> 감소시킵니다.",
+      "zh": "攻击所有敌人，使目标的<color=#28d9ed>行动值</color>降低<color=#28d9ed>20%</color>。",
+      "fr": "Attaque tous les ennemis et réduit leur <color=#28d9ed>jauge de priorité</color> de <color=#28d9ed>20 %</color>.",
+      "es": "Ataca a todos los enemigos y reduce su <color=#28d9ed>Prioridad</color> un <color=#28d9ed>20%</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Second_2000118",
+    "effects": [
+      {
+        "family": "gauge",
+        "category": "debuff",
+        "type": "BT_ACTION_GAUGE",
+        "target": "enemy_team",
+        "buff": "event_monster_buff_610",
+        "label": "SYS_BUFF_ACTION_GAUGE_DOWN",
+        "caller": "second"
+      }
+    ]
+  },
+  "1120931": {
+    "id": "1120931",
+    "name": {
+      "en": "Neptune, Deploy!",
+      "jp": "ネプトゥヌス号、出撃!​",
+      "kr": "넵투누스 호, 출격!",
+      "zh": "海神号，出击！",
+      "fr": "Neptune, Déployez-vous!",
+      "es": "¡Neptuno, despliegue!"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1450,
+        "cool": 5,
+        "startCool": 3,
+        "vars": {
+          "event_monster_buff_611": {
+            "c": "100%",
+            "v": "30%",
+            "t": "1"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies.\\nIgnores <color=#28d9ed>30%</color> of each target's Defense.",
+      "jp": "敵全体にダメージを与える。\\n攻撃時、対象の防御力の<color=#28d9ed>30%</color>を無視する。",
+      "kr": "적 전체를 공격합니다.\\n공격 시 대상의 방어력을 <color=#28d9ed>30%</color> 무시합니다.",
+      "zh": "攻击所有敌人。\\n攻击时，无视目标<color=#28d9ed>30%</color>的防御力。",
+      "fr": "Attaque tous les ennemis.\\nIgnore <color=#28d9ed>30 %</color> de la DÉF des cibles lors de l'attaque.",
+      "es": "Ataca a todos los enemigos.\\nAl atacar, ignora el <color=#28d9ed>30%</color> de la Defensa de los objetivos."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_2000118",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "event_monster_buff_611",
+        "stat": "pierce_power_rate",
+        "mode": "up",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "1120932": {
+    "id": "1120932",
+    "name": {
+      "en": "Glacial Cannon",
+      "jp": "氷河砲",
+      "kr": "빙하포",
+      "zh": "冰川炮",
+      "fr": "Canon glaciaire",
+      "es": "Cañón glaciar"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1260,
+        "vars": {
+          "event_monster_buff_599": {
+            "c": "100%",
+            "v": "50%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "Attacks an enemy.\\nIf the target is affected by <color=#28d9ed>Frozen</color>, deals <color=#28d9ed>50%</color> additional damage.",
+      "jp": "敵単体にダメージを与える。\\n対象が<color=#28d9ed>凍結</color>状態の場合、<color=#28d9ed>50%</color>の追加ダメージを与える。",
+      "kr": "적을 공격합니다.\\n대상이 <color=#28d9ed>빙결</color> 상태이면 <color=#28d9ed>50%</color> 추가 피해를 입힙니다.",
+      "zh": "攻击敌人。\\n若目标处于<color=#28d9ed>冰冻</color>状态，额外造成<color=#28d9ed>50%</color>伤害。",
+      "fr": "Attaque un ennemi.\\nSi la cible est sous <color=#28d9ed>Gelé</color>, inflige <color=#28d9ed>50 %</color> de dégâts supplémentaires.",
+      "es": "Ataca a un enemigo.\\nSi está bajo <color=#28d9ed>Congelado</color>, le inflige un <color=#28d9ed>50%</color> de daño adicional."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_4014005",
+    "effects": [
+      {
+        "family": "damage",
+        "category": "buff",
+        "type": "BT_DMG",
+        "target": "me",
+        "buff": "event_monster_buff_599",
+        "caller": "first"
+      }
+    ]
+  },
+  "1120933": {
+    "id": "1120933",
+    "name": {
+      "en": "Reckless Assault",
+      "jp": "無謀な乱撃",
+      "kr": "저돌적인 난격",
+      "zh": "莽撞连击",
+      "fr": "Assaut téméraire",
+      "es": "Asalto temerario"
+    },
+    "type": "second",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1365,
+        "cool": 4,
+        "startCool": 4,
+        "vars": {
+          "event_monster_buff_600": {
+            "c": "100%",
+            "t": "2"
+          }
+        },
+        "tooltips": ["33"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and inflicts <color=#28d9ed>Frozen</color> on <color=#28d9ed>1</color> random enemy for <color=#28d9ed>2 turns</color>.",
+      "jp": "敵全体にダメージを与え、ランダムな敵<color=#28d9ed>1体</color>に<color=#28d9ed>凍結</color>を<color=#28d9ed>2ターン</color>の間付与する。",
+      "kr": "적 전체를 공격하고 무작위 적 <color=#28d9ed>1명</color>에게 <color=#28d9ed>빙결</color>을 <color=#28d9ed>2턴</color> 동안 부여합니다.",
+      "zh": "攻击所有敌人，并对随机<color=#28d9ed>1名</color>敌人施加<color=#28d9ed>冰冻</color>，持续<color=#28d9ed>2回合</color>。",
+      "fr": "Attaque tous les ennemis et inflige <color=#28d9ed>Gelé</color> à <color=#28d9ed>1</color> ennemi aléatoire pendant <color=#28d9ed>2 tours</color>.",
+      "es": "Ataca a todos los enemigos y aplica <color=#28d9ed>Congelado</color> a <color=#28d9ed>1</color> enemigo al azar durante <color=#28d9ed>2 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Second_4014005",
+    "effects": [
+      {
+        "family": "cc",
+        "category": "cc",
+        "type": "BT_FREEZE",
+        "target": "enemy_team_one_random",
+        "buff": "event_monster_buff_600",
+        "tooltip": "33",
+        "caller": "second"
+      }
+    ]
+  },
+  "1120934": {
+    "id": "1120934",
+    "name": {
+      "en": "Glacial Quake",
+      "jp": "氷河震",
+      "kr": "빙하 지진",
+      "zh": "冰川地震",
+      "fr": "Séisme glaciaire",
+      "es": "Terremoto glaciar"
+    },
+    "type": "ultimate",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1680,
+        "cool": 5,
+        "startCool": 2,
+        "vars": {
+          "event_monster_buff_601": {
+            "c": "100%",
+            "t": "3"
+          }
+        },
+        "tooltips": ["33"]
+      }
+    ],
+    "desc": {
+      "en": "Attacks all enemies and inflicts <color=#28d9ed>Frozen</color> on the targets for <color=#28d9ed>3 turns</color>.",
+      "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>凍結</color>を<color=#28d9ed>3ターン</color>の間付与する。",
+      "kr": "적 전체를 공격하고 대상에게 <color=#28d9ed>빙결</color>을 <color=#28d9ed>3턴</color> 동안 부여합니다.",
+      "zh": "攻击所有敌人，并对目标施加<color=#28d9ed>冰冻</color>，持续<color=#28d9ed>3回合</color>。",
+      "fr": "Attaque tous les ennemis et leur inflige <color=#28d9ed>Gelé</color> pendant <color=#28d9ed>3 tours</color>.",
+      "es": "Ataca a todos los enemigos y les aplica <color=#28d9ed>Congelado</color> durante <color=#28d9ed>3 turnos</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "Skill_Ultimate_4014005",
+    "effects": [
+      {
+        "family": "cc",
+        "category": "cc",
+        "type": "BT_FREEZE",
+        "target": "enemy_skill_target",
+        "buff": "event_monster_buff_601",
+        "tooltip": "33",
+        "caller": "ultimate"
+      }
+    ]
+  },
+  "1120935": {
+    "id": "1120935",
+    "name": {
+      "en": "Polar Hunter's Tenacity",
+      "jp": "極地の狩人の執念",
+      "kr": "극지 사냥꾼의 끈기",
+      "zh": "极地猎人的韧性",
+      "fr": "Ténacité du chasseur polaire",
+      "es": "Tenacidad del cazador polar"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "event_monster_buff_602": {
+            "c": "100%",
+            "v": "1"
+          },
+          "event_monster_buff_603": {
+            "c": "100%",
+            "v": "100%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Reduces damage taken by <color=#28d9ed>100%</color>.\\nAt the end of a <color=#28d9ed>Frozen</color> enemy's action, reduces the cooldown of <color=#28d9ed>Glacial Quake</color> by <color=#28d9ed>1 turn</color>.",
+      "jp": "（パッシブ効果）自分が受けるダメージが<color=#28d9ed>100%</color>DOWNする。\\n<color=#28d9ed>凍結</color>状態の敵の行動終了時、<color=#28d9ed>氷河震</color>のスキルターンが<color=#28d9ed>1ターン</color>減少する。",
+      "kr": "(패시브 효과) 자신이 받는 피해가 <color=#28d9ed>100%</color> 감소합니다.\\n<color=#28d9ed>빙결</color> 상태인 적의 행동 종료 시 <color=#28d9ed>빙하 지진</color>의 쿨타임이 <color=#28d9ed>1턴</color> 감소합니다.",
+      "zh": "（被动效果）自身受到的伤害降低<color=#28d9ed>100%</color>。\\n处于<color=#28d9ed>冰冻</color>状态的敌人行动结束时，<color=#28d9ed>冰川地震</color>的冷却时间减少<color=#28d9ed>1回合</color>。",
+      "fr": "(Effet passif) Réduit les dégâts subis de <color=#28d9ed>100%</color>.\\nÀ la fin de l'action d'un ennemi <color=#28d9ed>Gelé</color>, réduit le temps de recharge de <color=#28d9ed>Séisme glaciaire</color> de <color=#28d9ed>1 tour</color>.",
+      "es": "(Efecto pasivo) Reduce el daño recibido en un <color=#28d9ed>100%</color>.\\nAl finalizar la acción de un enemigo <color=#28d9ed>Congelado</color>, reduce el tiempo de recarga de <color=#28d9ed>Terremoto glaciar</color> en <color=#28d9ed>1 turno</color>."
+    },
+    "icon": "MT_Passive_1_Fire",
+    "effects": [
+      {
+        "family": "cooldown",
+        "category": "buff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "me",
+        "buff": "event_monster_buff_602",
+        "label": "SYS_BUFF_COOLTIME_REDUCE"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT_PREMIUM",
+        "target": "me",
+        "buff": "event_monster_buff_603",
+        "stat": "dmg_reduce",
+        "mode": "up"
+      }
+    ]
+  },
+  "1120936": {
+    "id": "1120936",
+    "name": {
+      "en": "Enraged",
+      "jp": "狂暴化",
+      "kr": "광폭화",
+      "zh": "狂暴化",
+      "fr": "Rage",
+      "es": "Furia"
+    },
+    "type": "rage_enter1",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 2000,
+        "vars": {
+          "event_monster_buff_605": {
+            "c": "100%",
+            "v": "60%"
+          },
+          "Common_Rage_Buff_101": {
+            "c": "100%",
+            "v": "40%",
+            "t": "1"
+          },
+          "Common_Rage_Buff_102": {
+            "c": "100%",
+            "v": "30%",
+            "t": "1"
+          }
+        },
+        "tooltips": ["1069", "1015", "62"]
+      }
+    ],
+    "desc": {
+      "en": "Becomes <color=#28d9ed>Enraged</color> every <color=#28d9ed>8</color> enemy actions.\\n\\n<color=#28d9ed>Entering Enrage and Enraged Ultimate</color>: Attacks all enemies, reduces their <color=#28d9ed>Priority</color> by <color=#28d9ed>60%</color> (ignores Resilience), and grants the caster undispellable Speed Increase and Damage Reduction for <color=#28d9ed>1 turn</color>.",
+      "jp": "敵が<color=#28d9ed>8回</color>行動するたびに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入と必殺スキル</color>：敵全体にダメージを与え、対象の<color=#28d9ed>行動ゲージ</color>を<color=#28d9ed>60%</color>DOWNさせる（効果抵抗無視）。自分に解除できないスピードUPと被ダメDOWNを<color=#28d9ed>1ターン</color>の間付与する。",
+      "kr": "적이 <color=#28d9ed>8회</color> 행동할 때마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입과 필살기</color> : 적 전체를 공격 후 대상의 <color=#28d9ed>행동 게이지</color>를 <color=#28d9ed>60%</color> 감소시키고 (효과 저항 무시), 자신에게 해제되지 않는 속도 증가/피해 감소 효과를 <color=#28d9ed>1턴</color> 동안 부여합니다.",
+      "zh": "敌人每行动<color=#28d9ed>8次</color>，进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化与必杀技</color>：攻击所有敌人，使目标的<color=#28d9ed>行动值</color>降低<color=#28d9ed>60%</color>（无视效果抵抗），并使自身获得无法解除的速度提升和伤害减免，持续<color=#28d9ed>1回合</color>。",
+      "fr": "Entre en <color=#28d9ed>Rage</color> toutes les <color=#28d9ed>8</color> actions ennemies.\\n\\n<color=#28d9ed>Entrée en rage et compétence ultime</color> : Attaque tous les ennemis et réduit leur <color=#28d9ed>jauge de priorité</color> de <color=#28d9ed>60 %</color> (ignore la Résilience). Bénéficie d'une hausse de Vitesse et d'une réduction des dégâts indissipables pendant <color=#28d9ed>1 tour</color>.",
+      "es": "Entra en <color=#28d9ed>Furia</color> cada <color=#28d9ed>8</color> acciones de los enemigos.\\n\\n<color=#28d9ed>Entrada en Furia y habilidad definitiva</color>: Ataca a todos los enemigos y reduce su <color=#28d9ed>Prioridad</color> un <color=#28d9ed>60%</color> (ignora la RES). Obtiene Aumento de Velocidad y Reducción de Daño que no se pueden disipar durante <color=#28d9ed>1 turno</color>."
+    },
+    "target": "enemy",
+    "range": "all",
+    "icon": "MT_Boss_Rage_Common_1",
+    "effects": [
+      {
+        "family": "gauge",
+        "category": "debuff",
+        "type": "BT_ACTION_GAUGE",
+        "target": "enemy_team",
+        "buff": "event_monster_buff_605",
+        "label": "SYS_BUFF_ACTION_GAUGE_DOWN"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "Common_Rage_Buff_101",
+        "stat": "dmg_reduce",
+        "mode": "up",
+        "tooltip": "1069"
+      },
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "Common_Rage_Buff_102",
+        "stat": "speed",
+        "mode": "up",
+        "tooltip": "1015"
       }
     ]
   },

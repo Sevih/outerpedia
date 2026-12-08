@@ -1,4 +1,4 @@
-// CCharacterData$$CalcStat — client Steam 1.4.22 (Assembly-CSharp.dll, Mono)
+// CCharacterData$$CalcStat — client Steam 1.4.23 (Assembly-CSharp.dll, Mono)
 // Régénéré par `pnpm datagen:extract-cs` — NE PAS ÉDITER. Source : CCharacterData.cs.
 
 	protected void CalcStat()
@@ -12,6 +12,7 @@
 			CalcArchiveStats();
 		}
 		CalcSetItem();
+		m_IsChaosEquipStatExcluded = IsChaosGrowthExcludedContent();
 		foreach (KeyValuePair<STAT_TYPE, IStatValue> item in m_StatDic)
 		{
 			item.Value.SetItemOptionsValue(m_EquipDic);

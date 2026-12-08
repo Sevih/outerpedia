@@ -1366,6 +1366,18 @@
       "isDebuff": false
     }
   ],
+  "2000125": [
+    {
+      "key": "stat:atk:up",
+      "label": "Attack up",
+      "isDebuff": false
+    },
+    {
+      "key": "status:61",
+      "label": "Priority Increase",
+      "isDebuff": false
+    }
+  ],
   "2000129": [
     {
       "key": "stat:atk:up",

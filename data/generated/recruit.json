@@ -82,7 +82,9 @@
     "2000113",
     "2000116",
     "2000117",
+    "2000118",
     "2700019",
+    "2700021",
     "2700035"
   ],
   "kinds": [
@@ -220,7 +222,9 @@
         "2000113",
         "2000116",
         "2000117",
+        "2000118",
         "2700019",
+        "2700021",
         "2700035"
       ],
       "pity": {
@@ -661,7 +665,7 @@
     },
     {
       "kind": "limited",
-      "groupId": "5019",
+      "groupId": "5020",
       "rates": [
         {
           "titleKey": "SYS_RECRUIT_RATEINFO_TITLE_05",
@@ -780,7 +784,9 @@
             "2000117",
             "2000118",
             "2000122",
+            "2000123",
             "2700019",
+            "2700021",
             "2700035"
           ]
         },
@@ -824,7 +830,7 @@
       "eventTicketId": "1000006",
       "ticketCost": 1,
       "freeCount": 0,
-      "bannerImage": "CM_Btn_Recruit_Seasonal_Select_03",
+      "bannerImage": "CM_Btn_Recruit_Special_14",
       "mileageCost": 150
     },
     {
@@ -1375,6 +1381,12 @@
       "kind": "seasonal",
       "start": "2026-11-20",
       "end": "2026-12-22"
+    },
+    {
+      "characterId": "2000125",
+      "kind": "seasonal",
+      "start": "2026-12-08",
+      "end": "2027-01-05"
     }
   ]
 }

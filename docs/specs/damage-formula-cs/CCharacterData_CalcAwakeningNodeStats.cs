@@ -1,31 +1,28 @@
-// CCharacterData$$CalcAwakeningNodeStats — client Steam 1.4.22 (Assembly-CSharp.dll, Mono)
+// CCharacterData$$CalcAwakeningNodeStats — client Steam 1.4.23 (Assembly-CSharp.dll, Mono)
 // Régénéré par `pnpm datagen:extract-cs` — NE PAS ÉDITER. Source : CCharacterData.cs.
 
 	private void CalcAwakeningNodeStats()
 	{
-		if (AwakeningNodeList == null)
-		{
-			return;
-		}
+		ClearAwakeningBuff();
 		List<CBuffTemplet> list = new List<CBuffTemplet>();
 		Dictionary<STAT_TYPE, List<CCharacterAwakeningLevelTemplet>> dictionary = new Dictionary<STAT_TYPE, List<CCharacterAwakeningLevelTemplet>>();
-		foreach (CAwakeningNodeData awakeningNode in AwakeningNodeList)
+		foreach (CAwakeningNodeData statAwakeningNode in GetStatAwakeningNodes())
 		{
-			if (awakeningNode.NodeTemplet.AwakeningType == AWAKENING_TYPE.UTILITY || !CheckNodeApply(awakeningNode))
+			if (statAwakeningNode.NodeTemplet.AwakeningType == AWAKENING_TYPE.UTILITY || !CheckNodeApply(statAwakeningNode))
 			{
 				continue;
 			}
-			switch (awakeningNode.LevelTemplet.OptionType)
+			switch (statAwakeningNode.LevelTemplet.OptionType)
 			{
 			case ITEM_OPTION_TYPE.IOT_STAT:
-				if (!dictionary.ContainsKey(awakeningNode.LevelTemplet.StatType))
+				if (!dictionary.ContainsKey(statAwakeningNode.LevelTemplet.StatType))
 				{
-					dictionary.Add(awakeningNode.LevelTemplet.StatType, new List<CCharacterAwakeningLevelTemplet>());
+					dictionary.Add(statAwakeningNode.LevelTemplet.StatType, new List<CCharacterAwakeningLevelTemplet>());
 				}
-				dictionary[awakeningNode.LevelTemplet.StatType].Add(awakeningNode.LevelTemplet);
+				dictionary[statAwakeningNode.LevelTemplet.StatType].Add(statAwakeningNode.LevelTemplet);
 				break;
 			case ITEM_OPTION_TYPE.IOT_BUFF:
-				foreach (string buffID in awakeningNode.LevelTemplet.BuffIDList)
+				foreach (string buffID in statAwakeningNode.LevelTemplet.BuffIDList)
 				{
 					CBuffTemplet buffTemplet = CBuffTempletContainer.Instance.GetBuffTemplet(buffID, 1);
 					if (buffTemplet != null)

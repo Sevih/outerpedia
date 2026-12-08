@@ -5549,6 +5549,7 @@
     "2000119": "2000119",
     "2000120": "2000120",
     "2000124": "2000124",
+    "2000125": "2000125",
     "2010109": "2010109",
     "2010112": "2010112",
     "2100065": "2100065",
@@ -5626,6 +5627,7 @@
     "401030202": "401030202"
   },
   "effectByLabel": {
+    "SYS_BUFF_MODULE": "SYS_BUFF_MODULE",
     "SYS_BUFF_ADDITIVE_TURN": "44",
     "SYS_BUFF_ACTION_SPEED_UP": "15",
     "SYS_BUFF_ACTION_GAUGE_UP": "61",
@@ -5761,7 +5763,7 @@
       "BT_COOL_MAX_REDUCE": "63",
       "BT_INCREASE_RECEIVE_HEAL": "SYS_BUFF_HEAL",
       "BT_STAT_PREMIUM": "9",
-      "BT_STACK_CHANGE": "2000124",
+      "BT_STACK_CHANGE": "2000125",
       "BT_STACK": "2000124",
       "INCREASED_DEFENSE": "6",
       "INCREASED_ATTACK": "7",
@@ -5838,6 +5840,7 @@
       "WHITE_NIGHT": "2000119",
       "POLAR_NIGHT": "2000120",
       "SPATIAL_DISTORTION_SELF": "2000112",
+      "GIFT_BOX": "2000125",
       "TRUE_PUREBLOODS_DOMINION": "2700035",
       "HARMONY_OF_DESPAIR": "40760092",
       "COURAGE_AGAINST_DESPAIR": "4086001",
@@ -5849,6 +5852,7 @@
       "EXCLUDE_UNKNOWN_VARIABLES": "40860147",
       "ADAMS_APPLE": "4089001",
       "OATH_OF_METEOS": "4076102",
+      "CHAOS_MODULE_ACTIVATED": "SYS_BUFF_MODULE",
       "GAIN_CHAIN_POINTS": "SYS_BUFF_CHARGE_CP",
       "DAMAGE_INCREASE": "SYS_BUFF_DMG",
       "EXTRA_SKILL": "SYS_BUFF_ADDITIVE_SKILL",
@@ -5903,7 +5907,7 @@
       "BT_GROUP_IR": "4086001",
       "BT_DMG_TO_BOSS_IR": "4086001",
       "BT_STAT_PREMIUM_IR": "1009",
-      "BT_STACK_CHANGE_IR": "2000124",
+      "BT_STACK_CHANGE_IR": "2000125",
       "BT_STACK_IR": "2000124",
       "INCREASED_DEFENSE_IR": "1006",
       "INCREASED_ATTACK_IR": "1007",
@@ -5952,6 +5956,7 @@
       "WHITE_NIGHT_IR": "2000119",
       "POLAR_NIGHT_IR": "2000120",
       "SPATIAL_DISTORTION_SELF_IR": "2000112",
+      "GIFT_BOX_IR": "2000125",
       "TRUE_PUREBLOODS_DOMINION_IR": "2700035",
       "HARMONY_OF_DESPAIR_IR": "40760092",
       "COURAGE_AGAINST_DESPAIR_IR": "4086001",
@@ -6889,6 +6894,7 @@
     "2000120": ["BT_NONE"],
     "2000121": ["BT_STAT"],
     "2000124": ["BT_STACK", "BT_STACK_CHANGE"],
+    "2000125": ["BT_STACK", "BT_STACK_CHANGE"],
     "2000129": ["BT_NONE"],
     "2010109": ["BT_STAT|atk"],
     "2010112": ["BT_STAT|pierce_power_rate"],
@@ -7040,6 +7046,14 @@
       "fr": "Origine Hard",
       "es": "Origen Difícil"
     },
+    "origin_very_hard": {
+      "en": "Origin Very Hard",
+      "jp": "オリジンベリーハード",
+      "kr": "오리진 베리 하드",
+      "zh": "起源极难",
+      "fr": "Origine : Très difficile",
+      "es": "Origen: Muy difícil"
+    },
     "raid_1": {
       "en": "Special Request: Ecology Study",
       "jp": "特別依頼：生態調査",
@@ -7167,6 +7181,14 @@
       "zh": "次元奇点",
       "fr": "Singularité dim.",
       "es": "Singularidad Dim."
+    },
+    "chaos_rift": {
+      "en": "Chaos Rift",
+      "jp": "カオスリフト",
+      "kr": "카오스 리프트",
+      "zh": "混沌裂隙",
+      "fr": "Faille du chaos",
+      "es": "Grieta del Caos"
     }
   },
   "modeFamilies": {

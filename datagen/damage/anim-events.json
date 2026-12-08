@@ -15523,6 +15523,131 @@
    ]
   }
  },
+ "2000125": {
+  "clips": {
+   "2000125_Skill_1": [
+    "2000125_Skill_1_1,120",
+    "2000125_Skill_1_2,120",
+    "2000125_Skill_1_3,0"
+   ],
+   "2000125_Skill_1_Burst_1": [
+    "2000125_Skill_1_1,120",
+    "2000125_Skill_1_2,120",
+    "2000125_Skill_1_3,0"
+   ],
+   "2000125_Skill_1_Burst_3": [
+    "2000125_Skill_7_1,0",
+    "2000125_Skill_7_3,0",
+    "2000125_Skill_7_2,0"
+   ],
+   "2000125_Skill_2": [
+    "2000125_Skill_2_1,0"
+   ],
+   "2000125_Skill_3": [
+    "2000125_Skill_3_1,0",
+    "2000125_Skill_3_2,0"
+   ],
+   "2000125_Skill_3_Skip": [
+    "Skip_Finish_Earth,0"
+   ],
+   "2000125_Skill_5,6": [
+    "2000125_Skill_5_1,0",
+    "2000125_Skill_5_2,0"
+   ]
+  },
+  "triggers": {
+   "BattleEntry": [
+    "2000125_Battle_Entry"
+   ],
+   "BattleResultWin": [
+    "2000125_Battle_Result_Win"
+   ],
+   "Burst1": [
+    "2000125_Skill_1_Burst_1"
+   ],
+   "Burst3": [
+    "2000125_Skill_1_Burst_3"
+   ],
+   "HitBig": [
+    "2000125_Hit_Big"
+   ],
+   "HitDown": [
+    "2000125_Hit_Down"
+   ],
+   "HitFly": [
+    "2000125_Hit_Fly"
+   ],
+   "HitSmall1": [
+    "2000125_Hit_Small_1"
+   ],
+   "HitSmall2": [
+    "2000125_Hit_Small_2"
+   ],
+   "HitUp": [
+    "2000125_Hit_Air_Up"
+   ],
+   "IsAir": [
+    "2000125_Hit_Air_Fall",
+    "2000125_Hit_Air_Landing"
+   ],
+   "IsBackView": [
+    "2000125_Battle_Stand",
+    "2000125_Battle_Turn",
+    "2000125_Battle_Turn_Stand"
+   ],
+   "IsBreak": [
+    "2000125_Battle_Stand",
+    "2000125_Hit_Stun_Loop"
+   ],
+   "IsChainReady": [
+    "2000125_Battle_Turn_Stand",
+    "2000125_Chain_Ready"
+   ],
+   "IsDead": [
+    "2000125_Death_1",
+    "2000125_Death_2",
+    "2000125_Hit_Air_Fall"
+   ],
+   "IsRunning": [
+    "2000125_Battle_Run",
+    "2000125_Battle_Stand"
+   ],
+   "IsStun": [
+    "2000125_Battle_Stand",
+    "2000125_Hit_Stun_Loop"
+   ],
+   "IsTurn": [
+    "2000124_Dialog_Stand",
+    "2000125_Battle_Stand",
+    "2000125_Battle_Turn"
+   ],
+   "Return": [
+    "2000125_Battle_Return"
+   ],
+   "Skill1": [
+    "2000125_Skill_1"
+   ],
+   "Skill2": [
+    "2000125_Skill_2"
+   ],
+   "Skill3": [
+    "2000125_Skill_3"
+   ],
+   "Skill3Skip": [
+    "2000125_Skill_3_Skip"
+   ],
+   "Skill5": [
+    "2000125_Skill_5,6"
+   ],
+   "Skill6": [
+    "2000125_Skill_5,6"
+   ],
+   "VerticalSpeed": [
+    "2000125_Hit_Air_Fall",
+    "2000125_Hit_Air_Up"
+   ]
+  }
+ },
  "2000129": {
   "clips": {
    "2000129_Skill_1": [
@@ -17479,6 +17604,159 @@
    "VerticalSpeed": [
     "2010039_Hit_Air_Fall",
     "2010039_Hit_Air_Up"
+   ]
+  }
+ },
+ "2010040": {
+  "clips": {
+   "2010040_Skill_1": [
+    "2000040_Skill_1_1 ,0",
+    "2000040_Skill_1_2,0",
+    "2000040_Skill_1_3,0"
+   ],
+   "2010040_Skill_1_H": [
+    "2000040_Skill_1_1 ,0",
+    "2000040_Skill_1_2,0",
+    "2000040_Skill_1_3,0"
+   ],
+   "2010040_Skill_1_VH": [
+    "2000040_Skill_1_1 ,0",
+    "2000040_Skill_1_2,0",
+    "2000040_Skill_1_3,0"
+   ],
+   "2010040_Skill_2": [
+    "2000040_Skill_2_1,0",
+    "2000040_Skill_2_2,0",
+    "2000040_Skill_2_3,0"
+   ],
+   "2010040_Skill_2_Burst_1": [
+    "2000040_Skill_2_1,0",
+    "2000040_Skill_2_2,0",
+    "2000040_Skill_2_3,0"
+   ],
+   "2010040_Skill_2_Burst_3": [
+    "2000040_Burst_3_1,0",
+    "2000040_Burst_3_2,0"
+   ],
+   "2010040_Skill_3": [
+    "2000040_Skill_3_1,0",
+    "2000040_Skill_3_2,0",
+    "2000040_Skill_3_3,0",
+    "2000040_Skill_3_4,0",
+    "2000040_Skill_3_5,0",
+    "2000040_Skill_3_6,0"
+   ],
+   "2010040_Skill_3_Skip": [
+    "Skip_Finish_Fire ,0"
+   ],
+   "2010040_Skill_5": [
+    "2000040_Skill_5_1,0"
+   ],
+   "2010040_Skill_6": [
+    "2000040_Skill_6_1,0",
+    "2000040_Skill_6_2,0",
+    "2000040_Skill_6_3,0",
+    "2000040_Skill_6_4,0",
+    "2000040_Skill_6_5,0"
+   ]
+  },
+  "triggers": {
+   "Approach": [
+    "2000020_Battle_Approach"
+   ],
+   "BattleEntry": [
+    "2010040_Battle_Entry"
+   ],
+   "BattleResultWin": [
+    "2010040_Battle_Result_Win"
+   ],
+   "Burst1": [
+    "2010040_Skill_2_Burst_1"
+   ],
+   "Burst3": [
+    "2010040_Skill_2_Burst_3"
+   ],
+   "HitBig": [
+    "2010040_Hit_Big"
+   ],
+   "HitDown": [
+    "2010040_Hit_Down"
+   ],
+   "HitFly": [
+    "2010040_Hit_Fly"
+   ],
+   "HitSmall1": [
+    "2010040_Hit_Small_1"
+   ],
+   "HitSmall2": [
+    "2010040_Hit_Small_2"
+   ],
+   "HitUp": [
+    "2010040_Hit_Air_Fall"
+   ],
+   "IsAir": [
+    "2010040_Hit_Air_Fall",
+    "2010040_Hit_Air_Landing"
+   ],
+   "IsBackView": [
+    "2010040_Battle_Stand",
+    "2010040_Battle_Turn",
+    "2010040_Battle_Turn_Stand"
+   ],
+   "IsBreak": [
+    "2010040_Battle_Stand",
+    "2010040_Hit_Stun_Loop"
+   ],
+   "IsChainReady": [
+    "2010040_Battle_Turn_Stand",
+    "2010040_Skill_6_Cast"
+   ],
+   "IsDead": [
+    "2010040_Death_1",
+    "2010040_Death_2",
+    "2010040_Hit_Air_Fall"
+   ],
+   "IsRunning": [
+    "2010040_Battle_Run",
+    "2010040_Battle_Stand"
+   ],
+   "IsStun": [
+    "2010040_Battle_Stand",
+    "2010040_Hit_Stun_Loop"
+   ],
+   "IsTurn": [
+    "2010040_Battle_Stand",
+    "2010040_Battle_Turn"
+   ],
+   "Return": [
+    "2010040_Battle_Return"
+   ],
+   "Skill1": [
+    "2010040_Skill_1"
+   ],
+   "Skill1_H": [
+    "2010040_Skill_1_H"
+   ],
+   "Skill1_VH": [
+    "2010040_Skill_1_VH"
+   ],
+   "Skill2": [
+    "2010040_Skill_2"
+   ],
+   "Skill3": [
+    "2010040_Skill_3"
+   ],
+   "Skill3Skip": [
+    "2010040_Skill_3_Skip"
+   ],
+   "Skill5": [
+    "2010040_Skill_5"
+   ],
+   "Skill6": [
+    "2010040_Skill_6"
+   ],
+   "VerticalSpeed": [
+    "2010040_Hit_Air_Fall"
    ]
   }
  },
@@ -24384,6 +24662,131 @@
    "VerticalSpeed": [
     "2010124_Hit_Air_Fall",
     "2010124_Hit_Air_Up"
+   ]
+  }
+ },
+ "2010125": {
+  "clips": {
+   "2010125_Skill_1": [
+    "2000125_Skill_1_1,120",
+    "2000125_Skill_1_2,120",
+    "2000125_Skill_1_3,0"
+   ],
+   "2010125_Skill_1_Burst_1": [
+    "2000125_Skill_1_1,120",
+    "2000125_Skill_1_2,120",
+    "2000125_Skill_1_3,0"
+   ],
+   "2010125_Skill_1_Burst_3": [
+    "2000125_Skill_7_1,0",
+    "2000125_Skill_7_3,0",
+    "2000125_Skill_7_2,0"
+   ],
+   "2010125_Skill_2": [
+    "2000125_Skill_2_1,0"
+   ],
+   "2010125_Skill_3": [
+    "2000125_Skill_3_1,0",
+    "2000125_Skill_3_2,0"
+   ],
+   "2010125_Skill_3_Skip": [
+    "Skip_Finish_Earth,0"
+   ],
+   "2010125_Skill_5,6": [
+    "2000125_Skill_5_1,0",
+    "2000125_Skill_5_2,0"
+   ]
+  },
+  "triggers": {
+   "BattleEntry": [
+    "2010125_Battle_Entry"
+   ],
+   "BattleResultWin": [
+    "2010125_Battle_Result_Win"
+   ],
+   "Burst1": [
+    "2010125_Skill_1_Burst_1"
+   ],
+   "Burst3": [
+    "2010125_Skill_1_Burst_3"
+   ],
+   "HitBig": [
+    "2010125_Hit_Big"
+   ],
+   "HitDown": [
+    "2010125_Hit_Down"
+   ],
+   "HitFly": [
+    "2010125_Hit_Fly"
+   ],
+   "HitSmall1": [
+    "2010125_Hit_Small_1"
+   ],
+   "HitSmall2": [
+    "2010125_Hit_Small_2"
+   ],
+   "HitUp": [
+    "2010125_Hit_Air_Up"
+   ],
+   "IsAir": [
+    "2010125_Hit_Air_Fall",
+    "2010125_Hit_Air_Landing"
+   ],
+   "IsBackView": [
+    "2010125_Battle_Stand",
+    "2010125_Battle_Turn",
+    "2010125_Battle_Turn_Stand"
+   ],
+   "IsBreak": [
+    "2010125_Battle_Stand",
+    "2010125_Hit_Stun_Loop"
+   ],
+   "IsChainReady": [
+    "2010125_Battle_Turn_Stand",
+    "2010125_Chain_Ready"
+   ],
+   "IsDead": [
+    "2010125_Death_1",
+    "2010125_Death_2",
+    "2010125_Hit_Air_Fall"
+   ],
+   "IsRunning": [
+    "2010125_Battle_Run",
+    "2010125_Battle_Stand"
+   ],
+   "IsStun": [
+    "2010125_Battle_Stand",
+    "2010125_Hit_Stun_Loop"
+   ],
+   "IsTurn": [
+    "2010125_Battle_Stand",
+    "2010125_Battle_Turn",
+    "2010125_Dialog_Stand"
+   ],
+   "Return": [
+    "2010125_Battle_Return"
+   ],
+   "Skill1": [
+    "2010125_Skill_1"
+   ],
+   "Skill2": [
+    "2010125_Skill_2"
+   ],
+   "Skill3": [
+    "2010125_Skill_3"
+   ],
+   "Skill3Skip": [
+    "2010125_Skill_3_Skip"
+   ],
+   "Skill5": [
+    "2010125_Skill_5,6"
+   ],
+   "Skill6": [
+    "2010125_Skill_5,6"
+   ],
+   "VerticalSpeed": [
+    "2010125_Hit_Air_Fall",
+    "2010125_Hit_Air_Up"
    ]
   }
  },

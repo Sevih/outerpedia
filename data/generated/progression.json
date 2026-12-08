@@ -4175,6 +4175,22 @@
         }
       ]
     },
+    "12508": {
+      "3": [
+        {
+          "stat": "pierce_power_rate",
+          "applying": "add",
+          "value": 300
+        }
+      ],
+      "4": [
+        {
+          "stat": "pierce_power_rate",
+          "applying": "add",
+          "value": 300
+        }
+      ]
+    },
     "12908": {
       "2": [
         {

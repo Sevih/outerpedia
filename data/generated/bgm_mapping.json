@@ -371,9 +371,21 @@
   },
   {
     "file": "Event_00038",
-    "name": "Event 00038",
+    "name": "Event - Bunny! Money! Eyes on Me!",
     "size": 0.89,
-    "duration": 38.9
+    "duration": 38.9,
+    "name_jp": "イベント - バニー！マネー！私だけの…",
+    "name_kr": "Event - Bunny! Money! Only!",
+    "name_zh": "活动 - Bunny! Money! Only!"
+  },
+  {
+    "file": "Event_00039",
+    "name": "Event - Critical Christmas Special!",
+    "size": 1.72,
+    "duration": 75,
+    "name_jp": "イベント - 特別企画！クリティカル・クリスマス",
+    "name_kr": "Event - Critical Christmas",
+    "name_zh": "活动 - 特别企划！暴击圣诞"
   },
   {
     "file": "Gacha_BGM",

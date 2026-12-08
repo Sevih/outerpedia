@@ -725,6 +725,12 @@
     "left": 2,
     "bottom": 2
   },
+  "at_thumbnailcharacterruntime/CT_2000125": {
+    "w": 180,
+    "h": 344,
+    "left": 2,
+    "bottom": 2
+  },
   "at_thumbnailcharacterruntime/CT_2000129": {
     "w": 180,
     "h": 344,
@@ -804,6 +810,12 @@
     "bottom": 2
   },
   "at_thumbnailcharacterruntime/CT_2010039": {
+    "w": 180,
+    "h": 344,
+    "left": 2,
+    "bottom": 2
+  },
+  "at_thumbnailcharacterruntime/CT_2010040": {
     "w": 180,
     "h": 344,
     "left": 2,
@@ -1122,6 +1134,12 @@
     "bottom": 2
   },
   "at_thumbnailcharacterruntime/CT_2010124": {
+    "w": 180,
+    "h": 344,
+    "left": 2,
+    "bottom": 2
+  },
+  "at_thumbnailcharacterruntime/CT_2010125": {
     "w": 180,
     "h": 344,
     "left": 2,
@@ -1528,6 +1546,12 @@
     "h": 344,
     "left": 2,
     "bottom": 2
+  },
+  "at_thumbnailcharacterruntime/CT_3100125": {
+    "w": 120,
+    "h": 120,
+    "left": 1,
+    "bottom": 0
   },
   "at_thumbnailcharacterruntime/CT_3120001": {
     "w": 120,
@@ -3462,6 +3486,12 @@
     "bottom": 0
   },
   "at_thumbnailmonsterruntime/MT_4086014": {
+    "w": 128,
+    "h": 128,
+    "left": 0,
+    "bottom": 0
+  },
+  "at_thumbnailmonsterruntime/MT_4104005": {
     "w": 128,
     "h": 128,
     "left": 0,

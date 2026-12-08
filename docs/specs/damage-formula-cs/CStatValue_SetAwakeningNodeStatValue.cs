@@ -1,8 +1,9 @@
-// CStatValue$$SetAwakeningNodeStatValue — client Steam 1.4.22 (Assembly-CSharp.dll, Mono)
+// CStatValue$$SetAwakeningNodeStatValue — client Steam 1.4.23 (Assembly-CSharp.dll, Mono)
 // Régénéré par `pnpm datagen:extract-cs` — NE PAS ÉDITER. Source : CStatValue.cs.
 
 	public void SetAwakeningNodeStatValue(List<CCharacterAwakeningLevelTemplet> levelTempletList)
 	{
+		m_IsDirty = true;
 		m_nAwakeningValue = 0;
 		m_nAwakeningValueRate = 0;
 		if (levelTempletList == null)

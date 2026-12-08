@@ -1,4 +1,4 @@
-// CBuff$$OnCreate — client Steam 1.4.22 (Assembly-CSharp.dll, Mono)
+// CBuff$$OnCreate — client Steam 1.4.23 (Assembly-CSharp.dll, Mono)
 // Régénéré par `pnpm datagen:extract-cs` — NE PAS ÉDITER. Source : CBuff.cs.
 
 	public bool OnCreate()
@@ -102,7 +102,7 @@
 		case BUFF_TYPE.BT_REVERSE_HEAL_BASED_TARGET:
 		case BUFF_TYPE.BT_REVERSE_HEAL_BASED_TARGET_ABLE_KILL:
 		{
-			bool flag3 = Type == BUFF_TYPE.BT_REVERSE_HEAL_BASED_TARGET_ABLE_KILL;
+			bool flag2 = Type == BUFF_TYPE.BT_REVERSE_HEAL_BASED_TARGET_ABLE_KILL;
 			if (Owner.FindBuffByType(BUFF_TYPE.BT_INVINCIBLE) != null)
 			{
 				Owner.PlayBuffEffect(null, null, new Symbol("SYS_BUFF_INVINCIBLE"), _IsDebuff: false);
@@ -117,7 +117,7 @@
 			{
 				Owner.AddHP(-num);
 			}
-			else if (flag3)
+			else if (flag2)
 			{
 				Owner.AddHP(-num);
 				TrySetDieByReverseHeal();
@@ -184,7 +184,11 @@
 		case BUFF_TYPE.BT_STAT_TOWER_CONTENT:
 		case BUFF_TYPE.BT_RUN_PASSIVE_SKILL_ON_TURN_END_DEFENDER:
 		case BUFF_TYPE.BT_RUN_PASSIVE_SKILL_ON_TURN_END_DEFENDER_NO_CHECK:
-			if (Type == BUFF_TYPE.BT_STAT_TOWER_CONTENT && ((Object)(object)CDungeonScene.Instance == (Object)null || !CDungeonScene.Instance.DungeonTemplet.IsTowerModes()))
+		case BUFF_TYPE.BT_STAT_WORLD_BOSS:
+		case BUFF_TYPE.BT_STAT_SINGULARITY:
+		case BUFF_TYPE.BT_STAT_GUILD_RAID:
+		case BUFF_TYPE.BT_STAT_CHAOS_LIFT:
+			if (!IsStatContentAvailable(((Object)(object)CDungeonScene.Instance != (Object)null) ? CDungeonScene.Instance.DungeonTemplet : null))
 			{
 				return false;
 			}
@@ -388,7 +392,7 @@
 			buffList = buffList.Take(Value).ToList();
 			foreach (CBuff item2 in buffList)
 			{
-				bool flag2 = false;
+				bool flag3 = false;
 				List<CCharacterBattle> list4 = new List<CCharacterBattle>(Caster.GetTeam().m_MemberList);
 				for (int num4 = list4.Count - 1; num4 > 0; num4--)
 				{
@@ -412,14 +416,14 @@
 							cBuff2.Run();
 							cBuff2.RemainTurnCont = item2.RemainTurnCont;
 							item3.AddBuff(cBuff2);
-							flag2 = true;
+							flag3 = true;
 							CDebug.Log("BT_REDISTRIBUTE_BUFF buffID : " + item2.Templet.BuffID + " to characterID : " + item3.ID);
 							break;
 						}
 						CBuffManager.Instance.ReleaseBuff(cBuff2);
 					}
 				}
-				if (!flag2)
+				if (!flag3)
 				{
 					CDebug.Log("BT_REDISTRIBUTE_BUFF buffID : " + item2.Templet.BuffID + ". Create Fail.");
 				}

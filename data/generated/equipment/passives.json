@@ -1435,7 +1435,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Weapon_25",
+    "icon": "TI_Icon_UO_Weapon_07",
     "buff": "BID_IRREGULAR_UO_WEAPON_1",
     "effects": [
       {
@@ -1485,7 +1485,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Weapon_25",
+    "icon": "TI_Icon_UO_Accessary_16",
     "buff": "BID_IRREGULAR_UO_WEAPON_2",
     "effects": [
       {
@@ -1533,7 +1533,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Weapon_25",
+    "icon": "TI_Icon_UO_Accessary_15",
     "buff": "BID_IRREGULAR_UO_WEAPON_3",
     "effects": [
       {
@@ -1583,7 +1583,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Weapon_25",
+    "icon": "TI_Icon_UO_Accessary_06",
     "buff": "BID_IRREGULAR_UO_WEAPON_4",
     "effects": [
       {
@@ -1630,7 +1630,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Weapon_25",
+    "icon": "TI_Icon_UO_Weapon_12",
     "buff": "BID_IRREGULAR_UO_WEAPON_5,BID_IRREGULAR_UO_WEAPON_COOL",
     "effects": [
       {
@@ -1686,7 +1686,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Weapon_25",
+    "icon": "TI_Icon_UO_Accessary_04",
     "buff": "BID_IRREGULAR_UO_WEAPON_6,BID_IRREGULAR_UO_WEAPON_6_2",
     "effects": [
       {
@@ -1744,7 +1744,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Weapon_25",
+    "icon": "TI_Icon_UO_Accessary_06",
     "buff": "BID_IRREGULAR_UO_WEAPON_7",
     "effects": [
       {
@@ -1791,7 +1791,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Weapon_25",
+    "icon": "TI_Icon_UO_Accessary_09",
     "buff": "BID_IRREGULAR_UO_WEAPON_8,BID_IRREGULAR_UO_WEAPON_COOL",
     "effects": [
       {
@@ -1846,7 +1846,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Weapon_25",
+    "icon": "TI_Icon_UO_Accessary_19",
     "buff": "BID_IRREGULAR_UO_WEAPON_9",
     "effects": [
       {
@@ -1896,7 +1896,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Weapon_25",
+    "icon": "TI_Icon_UO_Accessary_24",
     "buff": "BID_IRREGULAR_UO_WEAPON_10",
     "effects": [
       {
@@ -3674,7 +3674,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Accessary_01",
+    "icon": "TI_Icon_UO_Accessary_24",
     "buff": "BID_IRREGULAR_UO_ACC_02",
     "effects": [
       {
@@ -3721,7 +3721,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Accessary_01",
+    "icon": "TI_Icon_UO_Accessary_06",
     "buff": "BID_IRREGULAR_UO_ACC_03,BID_IRREGULAR_UO_ACC_COOL",
     "effects": [
       {
@@ -3777,7 +3777,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Accessary_01",
+    "icon": "TI_Icon_UO_Accessary_24",
     "buff": "BID_IRREGULAR_UO_ACC_04",
     "effects": [
       {
@@ -3825,7 +3825,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Accessary_01",
+    "icon": "TI_Icon_UO_Weapon_12",
     "buff": "BID_IRREGULAR_UO_ACC_05",
     "effects": [
       {
@@ -3874,7 +3874,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Accessary_01",
+    "icon": "TI_Icon_UO_Accessary_06",
     "buff": "BID_IRREGULAR_UO_ACC_06_2",
     "effects": [
       {
@@ -3921,7 +3921,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Accessary_01",
+    "icon": "TI_Icon_UO_Accessary_11",
     "buff": "BID_IRREGULAR_UO_ACC_07,BID_IRREGULAR_UO_ACC_COOL",
     "effects": [
       {
@@ -3978,7 +3978,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Accessary_01",
+    "icon": "TI_Icon_UO_Accessary_06",
     "buff": "BID_IRREGULAR_UO_ACC_08",
     "effects": [
       {
@@ -4025,7 +4025,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Accessary_01",
+    "icon": "TI_Icon_UO_Weapon_25",
     "buff": "BID_IRREGULAR_UO_ACC_09",
     "effects": [
       {
@@ -4074,7 +4074,7 @@
       }
     ],
     "levels": [1, 2, 3, 4, 5],
-    "icon": "TI_Icon_UO_Accessary_01",
+    "icon": "TI_Icon_UO_Accessary_11",
     "buff": "BID_IRREGULAR_UO_ACC_10",
     "effects": [
       {
@@ -11962,6 +11962,44 @@
       }
     ]
   },
+  "2000125": {
+    "name": {
+      "en": "Santa Sweetheart Luna's Exclusive Equipment",
+      "jp": "サンタな彼女・ルナの専用装備",
+      "kr": "크리스마스 루나의 전용장비",
+      "zh": "圣诞女友露娜的专属装备",
+      "fr": "Équipement exclusif de Luna, Chérie de Noël",
+      "es": "Equipo exclusivo de Luna, Novia Navideña"
+    },
+    "desc": {
+      "en": "When using <color=#28d9ed>Gifty Holiday</color>, increases the caster's Attack by [+Value] (stacks up to 3 times).",
+      "jp": "<color=#28d9ed>ギフティホリデー</color>使用時、自分の攻撃力[+Value]（最大3回累積）。",
+      "kr": "<color=#28d9ed>기프티 홀리데이</color> 사용 시 공격력 [+Value] (최대 3회 누적)",
+      "zh": "使用<color=#28d9ed>佳节好礼</color>时，自身攻击力[+Value]（最多叠加3次）。",
+      "fr": "À l'utilisation de <color=#28d9ed>Fêtes et cadeaux</color>, ATQ [+Value] (cumulable jusqu'à 3 fois).",
+      "es": "Al usar <color=#28d9ed>Fiesta de regalos</color>, Ataque [+Value] (hasta 3 acumulaciones)."
+    },
+    "values": [
+      {
+        "value": "15%"
+      }
+    ],
+    "levels": [1],
+    "icon": "TI_Icon_UO_EXCLUSIVE",
+    "buff": "BID_CEQUIP_2000125",
+    "effects": [
+      {
+        "family": "stat",
+        "category": "buff",
+        "type": "BT_STAT",
+        "target": "me",
+        "buff": "BID_CEQUIP_2000125",
+        "stat": "atk",
+        "mode": "up",
+        "caller": "ultimate"
+      }
+    ]
+  },
   "2000129": {
     "name": {
       "en": "Demiurge Saeran's Exclusive Equipment",
@@ -16346,6 +16384,42 @@
         "buff": "BID_CEQUIP_2000124_ADD",
         "stat": "atk",
         "mode": "up"
+      }
+    ]
+  },
+  "2100125": {
+    "name": {
+      "en": "Santa Sweetheart Luna's Exclusive Equipment",
+      "jp": "サンタな彼女・ルナの専用装備",
+      "kr": "크리스마스 루나의 전용장비",
+      "zh": "圣诞女友露娜的专属装备",
+      "fr": "Équipement exclusif de Luna, Chérie de Noël",
+      "es": "Equipo exclusivo de Luna, Novia Navideña"
+    },
+    "desc": {
+      "en": "Increases Priority by [+Value] when hit (Activated once every 4 turns).",
+      "jp": "被撃時、自分の行動ゲージ[+Value]（4ターンに1回発動）。",
+      "kr": "피격 시 행동 게이지 [+Value] (4턴에 1회만 발동)",
+      "zh": "受到攻击时，自身行动值[+Value]（每4回合仅触发1次）。",
+      "fr": "En cas de coup reçu, jauge de priorité [+Value] (se déclenche 1 fois tous les 4 tours).",
+      "es": "Al recibir un golpe, Prioridad [+Value] (se activa 1 vez cada 4 turnos)."
+    },
+    "values": [
+      {
+        "value": "60%"
+      }
+    ],
+    "levels": [1],
+    "icon": "TI_Icon_UO_EXCLUSIVE",
+    "buff": "BID_CEQUIP_2000125_ADD",
+    "effects": [
+      {
+        "family": "gauge",
+        "category": "buff",
+        "type": "BT_ACTION_GAUGE",
+        "target": "me",
+        "buff": "BID_CEQUIP_2000125_ADD",
+        "label": "SYS_BUFF_ACTION_GAUGE_UP"
       }
     ]
   },

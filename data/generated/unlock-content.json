@@ -667,6 +667,46 @@
       }
     },
     {
+      "contentType": "CHAOS_RIFT",
+      "requirements": [
+        {
+          "stage": "S1H-10-5",
+          "dungeonName": {
+            "en": "Because, I Wanted to See You.",
+            "jp": "あなたに会いたくて",
+            "kr": "당신을 만나고 싶어서",
+            "zh": "因为想与你相见",
+            "fr": "Parce que je voulais te voir.",
+            "es": "Porque quería verte."
+          },
+          "areaName": {
+            "en": "Conclusion",
+            "jp": "決着",
+            "kr": "결착",
+            "zh": "完结",
+            "fr": "Conclusion",
+            "es": "Conclusión"
+          }
+        }
+      ],
+      "lockScreenName": {
+        "en": "Chaos Rift",
+        "jp": "カオスリフト",
+        "kr": "카오스 리프트",
+        "zh": "混沌裂隙",
+        "fr": "Faille du chaos",
+        "es": "Grieta del Caos"
+      },
+      "officialName": {
+        "en": "Chaos Rift",
+        "jp": "カオスリフト",
+        "kr": "카오스 리프트",
+        "zh": "混沌裂隙",
+        "fr": "Faille du chaos",
+        "es": "Grieta del Caos"
+      }
+    },
+    {
       "contentType": "CHARACTER_ENCHANT",
       "requirements": [
         {

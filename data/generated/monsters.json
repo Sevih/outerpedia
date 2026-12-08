@@ -83569,7 +83569,7 @@
     "class": "striker",
     "element": "earth",
     "rarity": 3,
-    "icon": "3000043",
+    "icon": "4104005",
     "skills": ["931567", "931568", "931569", "931571", "931572"],
     "stats": {
       "hp": {
@@ -88430,7 +88430,7 @@
     "class": "striker",
     "element": "earth",
     "rarity": 3,
-    "icon": "4084001",
+    "icon": "4184001",
     "skills": ["131579", "131580", "131581"],
     "stats": {
       "hp": {
@@ -216589,6 +216589,890 @@
     ],
     "immuneTooltips": ["104", "34", "33", "35", "37", "32", "3", "4", "103"]
   },
+  "55500001": {
+    "id": "55500001",
+    "name": {
+      "en": "Snow Troll",
+      "jp": "スノートロール",
+      "kr": "스노우 트롤",
+      "zh": "雪地巨魔",
+      "fr": "Troll des neiges",
+      "es": "Trol de nieve"
+    },
+    "type": "boss",
+    "race": "alien",
+    "class": "striker",
+    "element": "water",
+    "rarity": 3,
+    "icon": "4114005",
+    "skills": ["1120932", "1120933", "1120934"],
+    "stats": {
+      "hp": {
+        "min": 372,
+        "max": 55200
+      },
+      "atk": {
+        "min": 120,
+        "max": 5176
+      },
+      "def": {
+        "min": 44,
+        "max": 1200
+      },
+      "speed": {
+        "min": 105,
+        "max": 160
+      },
+      "guard": {
+        "min": 10,
+        "max": 35
+      },
+      "critical_rate": {
+        "min": 50,
+        "max": 160
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 26,
+        "max": 80
+      },
+      "buff_resist": {
+        "min": 53,
+        "max": 160
+      }
+    },
+    "aiType": "attack",
+    "pushBack": false,
+    "pushUp": false,
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE", "BT_AGGRO"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32"]
+  },
+  "55500002": {
+    "id": "55500002",
+    "name": {
+      "en": "Eliza",
+      "jp": "エリーゼ",
+      "kr": "엘리제",
+      "zh": "伊莉莎",
+      "fr": "Eliza",
+      "es": "Eliza"
+    },
+    "type": "boss",
+    "race": "demon",
+    "class": "ranger",
+    "element": "dark",
+    "rarity": 3,
+    "icon": "2700035",
+    "skills": ["1120925", "1120926", "1120927"],
+    "stats": {
+      "hp": {
+        "min": 372,
+        "max": 55200
+      },
+      "atk": {
+        "min": 120,
+        "max": 5176
+      },
+      "def": {
+        "min": 44,
+        "max": 1200
+      },
+      "speed": {
+        "min": 105,
+        "max": 160
+      },
+      "guard": {
+        "min": 10,
+        "max": 35
+      },
+      "critical_rate": {
+        "min": 50,
+        "max": 160
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 26,
+        "max": 80
+      },
+      "buff_resist": {
+        "min": 53,
+        "max": 160
+      }
+    },
+    "nickname": {
+      "en": "Resonance",
+      "jp": "レゾナンス",
+      "kr": "레조넌스",
+      "zh": "共鸣",
+      "fr": "Résonance",
+      "es": "Resonancia"
+    },
+    "subClass": "tactician",
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true
+  },
+  "55500003": {
+    "id": "55500003",
+    "name": {
+      "en": "Chainsaw Archdemon Mero",
+      "jp": "チェーンソーの魔王・メロ",
+      "kr": "톱날의 마왕 메로",
+      "zh": "电锯魔王梅罗",
+      "fr": "Mero, Archidémon à la tronçonneuse",
+      "es": "Mero, Archidemonio de la Motosierra"
+    },
+    "type": "boss",
+    "race": "demon",
+    "class": "ranger",
+    "element": "fire",
+    "rarity": 3,
+    "icon": "2010040",
+    "skills": ["150271", "150272", "150273"],
+    "stats": {
+      "hp": {
+        "min": 1240,
+        "max": 73600
+      },
+      "atk": {
+        "min": 180,
+        "max": 6064
+      },
+      "def": {
+        "min": 44,
+        "max": 1199
+      },
+      "speed": {
+        "min": 110,
+        "max": 165
+      },
+      "guard": {
+        "min": 10,
+        "max": 35
+      },
+      "critical_rate": {
+        "min": 50,
+        "max": 160
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 33,
+        "max": 100
+      },
+      "buff_resist": {
+        "min": 66,
+        "max": 200
+      }
+    },
+    "subClass": "tactician",
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true
+  },
+  "55500004": {
+    "id": "55500004",
+    "name": {
+      "en": "Lambda",
+      "jp": "ラムダ",
+      "kr": "람다",
+      "zh": "拉姆达",
+      "fr": "Lambda",
+      "es": "Lambda"
+    },
+    "type": "boss",
+    "race": "automaton",
+    "class": "mage",
+    "element": "water",
+    "rarity": 3,
+    "icon": "2000118",
+    "skills": ["1120928", "1120929", "1120931"],
+    "stats": {
+      "hp": {
+        "min": 372,
+        "max": 55200
+      },
+      "atk": {
+        "min": 120,
+        "max": 5176
+      },
+      "def": {
+        "min": 44,
+        "max": 1200
+      },
+      "speed": {
+        "min": 105,
+        "max": 160
+      },
+      "guard": {
+        "min": 10,
+        "max": 35
+      },
+      "critical_rate": {
+        "min": 50,
+        "max": 160
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 26,
+        "max": 80
+      },
+      "buff_resist": {
+        "min": 53,
+        "max": 160
+      }
+    },
+    "nickname": {
+      "en": "Automaton of the Deep",
+      "jp": "海のオートマタ",
+      "kr": "바다의 자동인형",
+      "zh": "海洋的机械人偶",
+      "fr": "Automate des profondeurs",
+      "es": "Autómata de las Profundidades"
+    },
+    "subClass": "wizard",
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true
+  },
+  "55500005": {
+    "id": "55500005",
+    "name": {
+      "en": "Idith",
+      "jp": "イディス",
+      "kr": "이디스",
+      "zh": "伊蒂斯",
+      "fr": "Idith",
+      "es": "Idith"
+    },
+    "type": "boss",
+    "race": "human",
+    "class": "striker",
+    "element": "earth",
+    "rarity": 3,
+    "icon": "2000010",
+    "skills": ["150011", "151012", "150013"],
+    "stats": {
+      "hp": {
+        "min": 372,
+        "max": 55200
+      },
+      "atk": {
+        "min": 120,
+        "max": 5176
+      },
+      "def": {
+        "min": 44,
+        "max": 1200
+      },
+      "speed": {
+        "min": 105,
+        "max": 160
+      },
+      "guard": {
+        "min": 10,
+        "max": 35
+      },
+      "critical_rate": {
+        "min": 50,
+        "max": 160
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 26,
+        "max": 80
+      },
+      "buff_resist": {
+        "min": 53,
+        "max": 160
+      }
+    },
+    "nickname": {
+      "en": "Honorable Knight",
+      "jp": "誠実な貴族騎士",
+      "kr": "긍지 높은 기사",
+      "zh": "充满荣誉感的骑士",
+      "fr": "Honorable Chevalier",
+      "es": "Caballero Hon."
+    },
+    "subClass": "bruiser",
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true
+  },
+  "55500006": {
+    "id": "55500006",
+    "name": {
+      "en": "Snow Troll",
+      "jp": "スノートロール",
+      "kr": "스노우 트롤",
+      "zh": "雪地巨魔",
+      "fr": "Troll des neiges",
+      "es": "Trol de nieve"
+    },
+    "type": "boss",
+    "race": "alien",
+    "class": "striker",
+    "element": "water",
+    "rarity": 3,
+    "icon": "4114005",
+    "skills": ["1120932", "1120933", "1120934"],
+    "stats": {
+      "hp": {
+        "min": 506,
+        "max": 75072
+      },
+      "atk": {
+        "min": 150,
+        "max": 6470
+      },
+      "def": {
+        "min": 44,
+        "max": 1200
+      },
+      "speed": {
+        "min": 105,
+        "max": 160
+      },
+      "guard": {
+        "min": 15,
+        "max": 45
+      },
+      "critical_rate": {
+        "min": 50,
+        "max": 160
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 23,
+        "max": 72
+      },
+      "buff_resist": {
+        "min": 53,
+        "max": 160
+      }
+    },
+    "aiType": "attack",
+    "pushBack": false,
+    "pushUp": false,
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE", "BT_AGGRO"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32"]
+  },
+  "55500007": {
+    "id": "55500007",
+    "name": {
+      "en": "Eliza",
+      "jp": "エリーゼ",
+      "kr": "엘리제",
+      "zh": "伊莉莎",
+      "fr": "Eliza",
+      "es": "Eliza"
+    },
+    "type": "boss",
+    "race": "demon",
+    "class": "ranger",
+    "element": "dark",
+    "rarity": 3,
+    "icon": "2700035",
+    "skills": ["1120925", "1120926", "1120927"],
+    "stats": {
+      "hp": {
+        "min": 506,
+        "max": 75072
+      },
+      "atk": {
+        "min": 150,
+        "max": 6470
+      },
+      "def": {
+        "min": 44,
+        "max": 1200
+      },
+      "speed": {
+        "min": 105,
+        "max": 160
+      },
+      "guard": {
+        "min": 15,
+        "max": 45
+      },
+      "critical_rate": {
+        "min": 50,
+        "max": 160
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 23,
+        "max": 72
+      },
+      "buff_resist": {
+        "min": 53,
+        "max": 160
+      }
+    },
+    "nickname": {
+      "en": "Resonance",
+      "jp": "レゾナンス",
+      "kr": "레조넌스",
+      "zh": "共鸣",
+      "fr": "Résonance",
+      "es": "Resonancia"
+    },
+    "subClass": "tactician",
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true
+  },
+  "55500008": {
+    "id": "55500008",
+    "name": {
+      "en": "Chainsaw Archdemon Mero",
+      "jp": "チェーンソーの魔王・メロ",
+      "kr": "톱날의 마왕 메로",
+      "zh": "电锯魔王梅罗",
+      "fr": "Mero, Archidémon à la tronçonneuse",
+      "es": "Mero, Archidemonio de la Motosierra"
+    },
+    "type": "boss",
+    "race": "demon",
+    "class": "ranger",
+    "element": "fire",
+    "rarity": 3,
+    "icon": "2010040",
+    "skills": ["150271", "150272", "150273"],
+    "stats": {
+      "hp": {
+        "min": 1686,
+        "max": 100096
+      },
+      "atk": {
+        "min": 225,
+        "max": 7580
+      },
+      "def": {
+        "min": 44,
+        "max": 1199
+      },
+      "speed": {
+        "min": 110,
+        "max": 165
+      },
+      "guard": {
+        "min": 15,
+        "max": 45
+      },
+      "critical_rate": {
+        "min": 50,
+        "max": 160
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 30,
+        "max": 90
+      },
+      "buff_resist": {
+        "min": 66,
+        "max": 200
+      }
+    },
+    "subClass": "tactician",
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true
+  },
+  "55500009": {
+    "id": "55500009",
+    "name": {
+      "en": "Lambda",
+      "jp": "ラムダ",
+      "kr": "람다",
+      "zh": "拉姆达",
+      "fr": "Lambda",
+      "es": "Lambda"
+    },
+    "type": "boss",
+    "race": "automaton",
+    "class": "mage",
+    "element": "water",
+    "rarity": 3,
+    "icon": "2000118",
+    "skills": ["1120928", "1120929", "1120931"],
+    "stats": {
+      "hp": {
+        "min": 506,
+        "max": 75072
+      },
+      "atk": {
+        "min": 150,
+        "max": 6470
+      },
+      "def": {
+        "min": 44,
+        "max": 1200
+      },
+      "speed": {
+        "min": 105,
+        "max": 160
+      },
+      "guard": {
+        "min": 15,
+        "max": 45
+      },
+      "critical_rate": {
+        "min": 50,
+        "max": 160
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 23,
+        "max": 72
+      },
+      "buff_resist": {
+        "min": 53,
+        "max": 160
+      }
+    },
+    "nickname": {
+      "en": "Automaton of the Deep",
+      "jp": "海のオートマタ",
+      "kr": "바다의 자동인형",
+      "zh": "海洋的机械人偶",
+      "fr": "Automate des profondeurs",
+      "es": "Autómata de las Profundidades"
+    },
+    "subClass": "wizard",
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true
+  },
+  "55500010": {
+    "id": "55500010",
+    "name": {
+      "en": "Snow Troll",
+      "jp": "スノートロール",
+      "kr": "스노우 트롤",
+      "zh": "雪地巨魔",
+      "fr": "Troll des neiges",
+      "es": "Trol de nieve"
+    },
+    "type": "boss",
+    "race": "alien",
+    "class": "striker",
+    "element": "water",
+    "rarity": 3,
+    "icon": "4114005",
+    "skills": ["1120932", "1120933", "1120934", "1120935", "1120936"],
+    "stats": {
+      "hp": {
+        "min": 1686,
+        "max": 100096
+      },
+      "atk": {
+        "min": 225,
+        "max": 7580
+      },
+      "def": {
+        "min": 44,
+        "max": 1199
+      },
+      "speed": {
+        "min": 110,
+        "max": 165
+      },
+      "guard": {
+        "min": 15,
+        "max": 45
+      },
+      "critical_rate": {
+        "min": 50,
+        "max": 160
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 500,
+        "max": 500
+      },
+      "buff_chance": {
+        "min": 30,
+        "max": 90
+      },
+      "buff_resist": {
+        "min": 66,
+        "max": 200
+      }
+    },
+    "aiType": "attack",
+    "pushBack": false,
+    "pushUp": false,
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE", "BT_AGGRO"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32"],
+    "rage": {
+      "trigger": "user_turn_count",
+      "steps": [
+        {
+          "value": 8
+        }
+      ]
+    },
+    "statPremium": {
+      "dmg_reduce": {
+        "flat": 1000
+      }
+    }
+  },
+  "55500011": {
+    "id": "55500011",
+    "name": {
+      "en": "Ghost Clawer",
+      "jp": "シャープゴースト",
+      "kr": "유령 클로",
+      "zh": "巨爪幽灵",
+      "fr": "Fantôme griffu",
+      "es": "Fantasma con garras"
+    },
+    "type": "monster",
+    "race": "alien",
+    "class": "striker",
+    "element": "water",
+    "rarity": 1,
+    "icon": "4151001",
+    "skills": ["110144"],
+    "stats": {
+      "hp": {
+        "min": 62,
+        "max": 9200
+      },
+      "atk": {
+        "min": 49,
+        "max": 4500
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 79,
+        "max": 79
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 16,
+        "max": 50
+      },
+      "buff_resist": {
+        "min": 20,
+        "max": 60
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true
+  },
+  "55500012": {
+    "id": "55500012",
+    "name": {
+      "en": "Ghost Hexxer",
+      "jp": "カースゴースト",
+      "kr": "유령 커스",
+      "zh": "诅咒幽灵",
+      "fr": "Fantôme maudisseur",
+      "es": "Fantasma Hexxer"
+    },
+    "type": "monster",
+    "race": "alien",
+    "class": "mage",
+    "element": "water",
+    "rarity": 1,
+    "icon": "4151003",
+    "skills": ["110146"],
+    "stats": {
+      "hp": {
+        "min": 62,
+        "max": 9200
+      },
+      "atk": {
+        "min": 49,
+        "max": 4500
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 79,
+        "max": 79
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 16,
+        "max": 50
+      },
+      "buff_resist": {
+        "min": 20,
+        "max": 60
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true
+  },
+  "55500013": {
+    "id": "55500013",
+    "name": {
+      "en": "Ghost Hexxer",
+      "jp": "カースゴースト",
+      "kr": "유령 커스",
+      "zh": "诅咒幽灵",
+      "fr": "Fantôme maudisseur",
+      "es": "Fantasma Hexxer"
+    },
+    "type": "named",
+    "race": "alien",
+    "class": "mage",
+    "element": "dark",
+    "rarity": 2,
+    "icon": "4152002",
+    "skills": ["110150", "110151"],
+    "stats": {
+      "hp": {
+        "min": 160,
+        "max": 23920
+      },
+      "atk": {
+        "min": 51,
+        "max": 4651
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 90,
+        "max": 90
+      },
+      "guard": {
+        "min": 4,
+        "max": 20
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 23,
+        "max": 70
+      },
+      "buff_resist": {
+        "min": 33,
+        "max": 100
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true
+  },
+  "55500014": {
+    "id": "55500014",
+    "name": {
+      "en": "Ghost Clawer",
+      "jp": "シャープゴースト",
+      "kr": "유령 클로",
+      "zh": "巨爪幽灵",
+      "fr": "Fantôme griffu",
+      "es": "Fantasma con garras"
+    },
+    "type": "monster",
+    "race": "alien",
+    "class": "striker",
+    "element": "water",
+    "rarity": 1,
+    "icon": "4151001",
+    "skills": ["110144"],
+    "stats": {
+      "hp": {
+        "min": 84,
+        "max": 12512
+      },
+      "atk": {
+        "min": 61,
+        "max": 5625
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 79,
+        "max": 79
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 14,
+        "max": 45
+      },
+      "buff_resist": {
+        "min": 20,
+        "max": 60
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true
+  },
   "60000001": {
     "id": "60000001",
     "name": {
@@ -283134,6 +284018,87 @@
       ]
     }
   },
+  "84004003": {
+    "id": "84004003",
+    "name": {
+      "en": "Stella",
+      "jp": "ステラ",
+      "kr": "스텔라",
+      "zh": "斯黛拉",
+      "fr": "Stella",
+      "es": "Stella"
+    },
+    "type": "area_boss",
+    "race": "alien",
+    "class": "striker",
+    "element": "dark",
+    "rarity": 5,
+    "icon": "4004003",
+    "skills": ["131501", "131502", "131504", "131511"],
+    "stats": {
+      "hp": {
+        "min": 800000,
+        "max": 1000000
+      },
+      "atk": {
+        "min": 5550,
+        "max": 9250
+      },
+      "def": {
+        "min": 1540,
+        "max": 2200
+      },
+      "speed": {
+        "min": 168,
+        "max": 240
+      },
+      "guard": {
+        "min": 42,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 500,
+        "max": 500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 252,
+        "max": 360
+      },
+      "buff_resist": {
+        "min": 189,
+        "max": 270
+      }
+    },
+    "nickname": {
+      "en": "Demiurge",
+      "jp": "デミウルゴス",
+      "kr": "데미우르고스",
+      "zh": "创世之神",
+      "fr": "Démiurge",
+      "es": "Demiurgo"
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE", "BT_AGGRO"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32"]
+  },
   "84004004": {
     "id": "84004004",
     "name": {
@@ -289775,6 +290740,73 @@
         }
       ]
     }
+  },
+  "84251014": {
+    "id": "84251014",
+    "name": {
+      "en": "Deformed Inferior Core",
+      "jp": "異形の劣化コア",
+      "kr": "변형된 열화 코어",
+      "zh": "变形的烈火核心",
+      "fr": "Noyau inférieur déformé",
+      "es": "Core Deforme Inferior"
+    },
+    "type": "monster",
+    "race": "alien",
+    "class": "mage",
+    "element": "light",
+    "rarity": 4,
+    "icon": "4151014",
+    "skills": ["110364", "110458"],
+    "stats": {
+      "hp": {
+        "min": 80000,
+        "max": 100000
+      },
+      "atk": {
+        "min": 5400,
+        "max": 9000
+      },
+      "def": {
+        "min": 1330,
+        "max": 1900
+      },
+      "speed": {
+        "min": 154,
+        "max": 220
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 500,
+        "max": 500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 175,
+        "max": 250
+      },
+      "buff_resist": {
+        "min": 140,
+        "max": 200
+      }
+    },
+    "aiType": "attack",
+    "buffImmune": ["BT_AGGRO"],
+    "immuneTooltips": ["32"]
   },
   "84304001": {
     "id": "84304001",

@@ -1,11 +1,11 @@
-// CItem$$InitializeOptionData — client Steam 1.4.22 (Assembly-CSharp.dll, Mono)
+// CItem$$InitializeOptionData — client Steam 1.4.23 (Assembly-CSharp.dll, Mono)
 // Régénéré par `pnpm datagen:extract-cs` — NE PAS ÉDITER. Source : CItem.cs.
 // 2 surcharges, dans l'ordre du source.
 // Note du manifeste : Le listing porte les deux surcharges ; la spec cite l'implémentation (4 args), pas le raccourci à 1 argument.
 
 	public void InitializeOptionData(WSItemData _ItemData)
 	{
-		InitializeOptionData(_ItemData?.OptionList ?? null, _ItemData?.SubOptionList ?? null, _ItemData?.SingularityOptionID ?? 0);
+		InitializeOptionData(_ItemData?.OptionList ?? null, _ItemData?.SubOptionList ?? null, _ItemData?.SpecialOptionID ?? 0);
 	}
 
 	public void InitializeOptionData(List<int> MainOptionList, List<WSSubOption> SubOptionList, int SingularityOptionID = 0)
@@ -41,11 +41,17 @@
 				m_SubOptionListForGemIndex.Add(optionID);
 				if (0 < optionID)
 				{
+					if (CTempletManager.Instance.GetItemOptionTemplet(optionID) == null)
+					{
+						CDebug.LogError($"ItemOptionTemplet is null !! ItemID : {ID}, OptionID : {optionID}");
+						continue;
+					}
 					CItemSubOptionData item2 = new CItemSubOptionData(SubOption.OptionID, SubOption.BaseLevel, SubOption.Level);
 					m_SubOptionList.Add(item2);
 				}
 			}
 		}
+		SetPrismList();
 		foreach (int uniqueOptionID in Templet.UniqueOptionIDList)
 		{
 			if (0 >= uniqueOptionID)
@@ -75,9 +81,17 @@
 			CItemSpecialOption item3 = new CItemSpecialOption(itemSetOptionTemplet.ID, (byte)num, _bCustomCraft: false);
 			m_UniqueOptionList.Add(item3);
 		}
+		m_ChaosModuleOption = null;
 		if (SingularityOptionID > 0)
 		{
-			m_SingularityOption = new CItemSpecialOption(SingularityOptionID, 1, _bCustomCraft: false);
+			if (ItemSubType == ITEM_SUB_TYPE.ITS_EQUIP_CHAOS_MODULE)
+			{
+				m_ChaosModuleOption = new CItemSpecialOption(SingularityOptionID, 1, _bCustomCraft: false);
+			}
+			else
+			{
+				m_SingularityOption = new CItemSpecialOption(SingularityOptionID, 1, _bCustomCraft: false);
+			}
 		}
 		if (m_MainOptionList != null && m_MainOptionList.Count > 0)
 		{

@@ -1,4 +1,4 @@
-// CSkillManager$$GetBuffList — client Steam 1.4.22 (Assembly-CSharp.dll, Mono)
+// CSkillManager$$GetBuffList — client Steam 1.4.23 (Assembly-CSharp.dll, Mono)
 // Régénéré par `pnpm datagen:extract-cs` — NE PAS ÉDITER. Source : CSkillManager.cs.
 
 	private void GetBuffList(SKILL_TYPE _eSkillType, bool _IsPassiveSkill, BUFF_CREATE_TYPE _eBuffCreateType, ref List<CBuffTemplet> _BuffTempletList)
@@ -53,7 +53,7 @@
 				}
 			}
 		}
-		foreach (CBuffTemplet itemBuffTemplet in m_ItemBuffTempletList)
+		foreach (CBuffTemplet itemBuffTemplet in GetItemBuffTempletList())
 		{
 			if ((itemBuffTemplet.Type != BUFF_TYPE.BT_STAT_PREMIUM || itemBuffTemplet.TargetType != BUFF_TARGET_TYPE.ME) && itemBuffTemplet.IsBuffCreateType(_eBuffCreateType) && itemBuffTemplet.IsCallerSkillType(_eSkillType))
 			{
@@ -77,6 +77,26 @@
 				if (artifactBuffTemplet.IsBuffCreateType(_eBuffCreateType) && artifactBuffTemplet.IsCallerSkillType(_eSkillType))
 				{
 					_BuffTempletList.Add(artifactBuffTemplet);
+				}
+			}
+		}
+		if (m_ChaosRiftLevelBuffTempletList != null)
+		{
+			foreach (CBuffTemplet chaosRiftLevelBuffTemplet in m_ChaosRiftLevelBuffTempletList)
+			{
+				if (chaosRiftLevelBuffTemplet.IsBuffCreateType(_eBuffCreateType) && chaosRiftLevelBuffTemplet.IsCallerSkillType(_eSkillType))
+				{
+					_BuffTempletList.Add(chaosRiftLevelBuffTemplet);
+				}
+			}
+		}
+		if (m_ChaosRiftBossBuffTempletList != null)
+		{
+			foreach (CBuffTemplet chaosRiftBossBuffTemplet in m_ChaosRiftBossBuffTempletList)
+			{
+				if (chaosRiftBossBuffTemplet.IsBuffCreateType(_eBuffCreateType) && chaosRiftBossBuffTemplet.IsCallerSkillType(_eSkillType))
+				{
+					_BuffTempletList.Add(chaosRiftBossBuffTemplet);
 				}
 			}
 		}

@@ -3992,6 +3992,43 @@
     },
     "teamBonuses": []
   },
+  "2000125": {
+    "buff": [
+      "BT_ACTION_GAUGE",
+      "BT_ADDITIVE_ATTACK",
+      "BT_ADDITIVE_TURN",
+      "BT_COOL_CHARGE",
+      "BT_EXTEND_DEBUFF",
+      "BT_INVINCIBLE",
+      "BT_STAT|ST_ATK",
+      "DAMAGE_INCREASE",
+      "GIFT_BOX"
+    ],
+    "debuff": ["BT_FIXED_DAMAGE", "BT_REMOVE_BUFF", "EXTINCTION", "WEAKNESS_GAUGE_DAMAGE"],
+    "effectsBySource": {
+      "s1": {
+        "buff": ["BT_ACTION_GAUGE", "BT_ADDITIVE_TURN", "BT_COOL_CHARGE", "GIFT_BOX"],
+        "debuff": ["BT_REMOVE_BUFF", "WEAKNESS_GAUGE_DAMAGE"]
+      },
+      "s2": {
+        "buff": ["BT_STAT|ST_ATK", "GIFT_BOX"],
+        "debuff": ["BT_FIXED_DAMAGE"]
+      },
+      "ultimate": {
+        "buff": ["BT_INVINCIBLE", "DAMAGE_INCREASE", "GIFT_BOX"],
+        "debuff": ["EXTINCTION"]
+      },
+      "dualAttack": {
+        "buff": ["BT_ACTION_GAUGE", "GIFT_BOX"],
+        "debuff": []
+      },
+      "exclusiveEquip": {
+        "buff": ["BT_ACTION_GAUGE"],
+        "debuff": []
+      }
+    },
+    "teamBonuses": []
+  },
   "2000129": {
     "buff": [
       "BT_ACTION_GAUGE",
