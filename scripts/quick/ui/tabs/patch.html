@@ -39,6 +39,11 @@
         <label class="check" title="--news : relit les notes de patch du site officiel"
           ><input type="checkbox" id="p-news" checked /> notes de patch</label
         >
+        <label
+          class="check"
+          title="--allow-incomplete : tire même un client dont le patch en jeu n’est pas fini. À éviter : le pull vide alors .gamedata des bundles manquants"
+          ><input type="checkbox" id="p-allow-incomplete" /> client incomplet (à éviter)</label
+        >
         <button class="btn primary" id="p-refresh">Lancer</button>
         <button class="btn warn" id="p-get-news">Get news</button>
         <span class="lbl"

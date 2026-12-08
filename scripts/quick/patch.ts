@@ -203,6 +203,7 @@ const REFRESH_FLAGS = [
   ['noPull', '--no-pull'],
   ['collect', '--collect'],
   ['news', '--news'],
+  ['allowIncomplete', '--allow-incomplete'],
 ] as const;
 
 const SOURCE_LABELS: Record<SourceName, string> = { steam: 'Steam', android: 'Android' };

@@ -271,6 +271,15 @@ describe('les plans — ce que chaque geste lance', () => {
       label: 'rafraîchissement depuis le jeu (Android)',
       args: ['datagen:patch', '--source', 'android', '--force', '--no-pull', '--collect', '--news'],
     });
+    // `--allow-incomplete` : seulement coché, jamais par défaut.
+    expect(args(refreshPlan({ source: 'steam', allowIncomplete: true }))).toEqual([
+      'datagen:patch',
+      '--source',
+      'steam',
+      '--allow-incomplete',
+    ]);
+    expect(args(refreshPlan({ source: 'steam' }))).not.toContain('--allow-incomplete');
+    expect(args(refreshPlan({ allowIncomplete: false }))).toEqual(['datagen:patch']);
     // Décoché, absent, ou autre chose que `true` : pas de flag.
     expect(args(refreshPlan({ force: false, news: 'oui', collect: 1 }))).toEqual(['datagen:patch']);
     // Un corps illisible (la page envoie toujours un objet) : la commande nue.

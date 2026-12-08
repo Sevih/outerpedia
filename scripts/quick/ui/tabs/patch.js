@@ -349,6 +349,7 @@ $('p-refresh').onclick = () => {
       noPull: $('p-nopull').checked,
       collect: $('p-collect').checked,
       news: $('p-news').checked,
+      allowIncomplete: $('p-allow-incomplete').checked,
     },
   });
 };

@@ -83,6 +83,9 @@ const load = async () => {
 };
 
 beforeEach(() => {
+  // `datagen/lib/paths.ts` lit `GAMEDATA_ROOT` : posée, elle ferait lire au module le
+  // vrai `.gamedata` au lieu du bac à sable.
+  vi.stubEnv('GAMEDATA_ROOT', undefined);
   vi.useFakeTimers({ toFake: ['Date'] });
   for (const rel of INPUTS) box.putRaw(rel, '{}');
   rmSync(join(box.root, '.assets-staging'), { recursive: true, force: true });
@@ -94,6 +97,7 @@ beforeEach(() => {
 });
 
 afterAll(() => {
+  vi.unstubAllEnvs();
   vi.useRealTimers();
   box.dispose();
 });

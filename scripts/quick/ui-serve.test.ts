@@ -12874,7 +12874,14 @@ describe('Patch — la page, sur le vrai markup', () => {
     expect(page.calls).toEqual([
       {
         path: '/api/patch/refresh',
-        body: { source: 'steam', force: true, noPull: false, collect: true, news: false },
+        body: {
+          source: 'steam',
+          force: true,
+          noPull: false,
+          collect: true,
+          news: false,
+          allowIncomplete: false,
+        },
       },
     ]);
 
