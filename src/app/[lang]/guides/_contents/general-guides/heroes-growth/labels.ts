@@ -369,6 +369,14 @@ export const LABELS = {
     fr: 'Par exemple, si une unité DPS manque de CHC, équiper un {I-I/Stage 6 Crit Chance Gem} peut aider à atteindre des seuils clés. Les choix de gems doivent toujours s’aligner avec les priorités de substats et le rôle du personnage.',
     es: 'Por ejemplo, si una unidad DPS carece de Tasa CRIT, equipar un {I-I/Stage 6 Crit Chance Gem} puede ayudar a alcanzar umbrales clave. La elección de gemas siempre debe alinearse con las prioridades de sub-stats y el rol del personaje.',
   },
+  gemsChaosPrisms: {
+    en: 'Stage 6 Gems are also used to fuse Astral Prisms, the gems of the Chaos Reactor and Chaos Module. In the inventory, Manage Gems → Fuse Prisms combines 2 Stage 6 Gems, 1 Prism Blueprint and 500,000 {I-I/Gold} into a random Astral Prism. "Reroll Prism Stats" uses 2 identical prisms and 320,000 {I-I/Gold} to reroll its effect.',
+    jp: 'ティア6のジェムは、カオスリアクターとカオスモジュールに装着するアストラルプリズムの合成にも使います。バッグの「ジェム管理」→「プリズム合成」で、ティア6のジェム2個、設計図1個、500,000{I-I/Gold}を合成すると、ランダムなアストラルプリズムを獲得できます。「プリズムオプション変更」では、同じプリズム2個と320,000{I-I/Gold}で効果を再構成できます。',
+    kr: '6단계 보석은 카오스 리액터와 카오스 모듈에 장착하는 아스트럴 프리즘의 합성에도 쓰입니다. 소지품의 「보석 관리」 → 「프리즘 합성」에서 6단계 보석 2개, 설계도 1개, 500,000 {I-I/Gold}를 합성하면 무작위 아스트럴 프리즘을 얻습니다. 「프리즘 옵션 변환」에서는 동일한 프리즘 2개와 320,000 {I-I/Gold}로 효과를 재구성할 수 있습니다.',
+    zh: '6阶宝石还可用于合成星界棱镜，即装配在混沌反应器和混沌模块上的宝石。在背包的「管理宝石」→「棱镜合成」中，用2颗6阶宝石、1张设计图和500,000{I-I/Gold}合成随机星界棱镜。在「转换棱镜属性」中，可使用2个相同的棱镜和320,000{I-I/Gold}重组其效果。',
+    fr: "Les gemmes de rang 6 servent aussi à fusionner des prismes astraux, les gemmes du Réacteur et du Module du chaos. Dans l'inventaire, Gérer les gemmes → Fusionner des prismes combine 2 gemmes de rang 6, 1 plan et 500 000 {I-I/Gold} pour obtenir un prisme astral aléatoire. « Relancer les attributs du prisme » utilise 2 prismes identiques et 320 000 {I-I/Gold} pour relancer son effet.",
+    es: 'Las gemas de nivel 6 también sirven para fusionar prismas astrales, las gemas del Reactor y el Módulo del Caos. En el inventario, Gestionar gemas → Fusionar prismas combina 2 gemas de nivel 6, 1 plano y 500.000 {I-I/Gold} para obtener un prisma astral aleatorio. «Cambiar atributos del prisma» usa 2 prismas idénticos y 320.000 {I-I/Gold} para volver a tirar su efecto.',
+  },
   colMaterials: {
     en: 'Materials',
     jp: '素材',

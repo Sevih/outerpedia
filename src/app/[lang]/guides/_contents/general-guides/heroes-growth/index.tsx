@@ -378,6 +378,7 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
       <h3 className="text-content mt-4 font-semibold">{L(LABELS.gemsTitle)}</h3>
       <Prose>{L(LABELS.gemsDesc1)}</Prose>
       <Prose>{parseText(L(LABELS.gemsDesc2), ctx)}</Prose>
+      <Prose>{parseText(L(LABELS.gemsChaosPrisms), ctx)}</Prose>
     </div>
   );
 
