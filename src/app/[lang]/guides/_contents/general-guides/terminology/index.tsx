@@ -160,6 +160,10 @@ const GEAR: Term[] = [
   { term: 'EE', aka: 'Exclusive Equipment', def: 'gEe' },
   { term: 'Talisman', def: 'gTalisman' },
   { term: 'Gems', def: 'gGems' },
+  { term: 'Chaos Reactor', def: 'gChaosReactor' },
+  { term: 'Chaos Module', def: 'gChaosModule' },
+  { term: 'Astral Prism', def: 'gAstralPrism' },
+  { term: 'Astral Chain', def: 'gAstralChain' },
   { term: 'Pen set', aka: 'Penetration Set', def: 'gPenSet' },
   { term: 'Revenge set', def: 'gRevengeSet' },
 ];

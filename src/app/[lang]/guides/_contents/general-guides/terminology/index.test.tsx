@@ -48,9 +48,9 @@ describe('terminology — rendu', () => {
     ]) {
       expect(html, id).toContain(`<section id="${id}"`);
     }
-    // Combat 20 + Stats 14 + Gear 12 + Heroes 8 + Recruitment 10 + Roles 9 +
+    // Combat 20 + Stats 14 + Gear 16 + Heroes 8 + Recruitment 10 + Roles 9 +
     // Content 8 + Community slang 6 termes.
-    expect(html.match(/<dt /g)).toHaveLength(87);
+    expect(html.match(/<dt /g)).toHaveLength(91);
     // Le tableau « ailleurs → dans Outerplane » : dix rangées sous l'en-tête.
     expect(html.match(/<tr /g)).toHaveLength(10);
     expectNoRawTokens(html);
