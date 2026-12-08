@@ -49,7 +49,7 @@ const FAQ_LD: Array<{ q: keyof typeof LABELS; a: Array<keyof typeof LABELS> }> =
     q: 'howGetGear',
     a: ['gearSourceDesc', 'gearDimensionalSupply', 'chimeraArmorDesc', 'weaponAccessorySkills'],
   },
-  { q: 'howGetEETalismans', a: ['exclusiveEquipmentDesc', 'talismansDesc'] },
+  { q: 'howGetEETalismans', a: ['exclusiveEquipmentDesc', 'talismansDesc', 'chaosGearDesc'] },
   { q: 'gearWorthKeeping', a: ['dontThrowBlues', 'epicGearStaple', 'gearRarityMeaning'] },
   {
     q: 'whenUpgradeGear',
@@ -327,6 +327,9 @@ export default async function BeginnerFaqGuide({ lang }: { lang: Lang }) {
               </Callout>
               <Callout accent="sky" label={L(LABELS.talismansAndCharms)}>
                 {L(LABELS.talismansDesc)}
+              </Callout>
+              <Callout accent="emerald" label={L(LABELS.chaosGear)}>
+                {P(LABELS.chaosGearDesc)}
               </Callout>
             </QACard>
 
