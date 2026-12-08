@@ -199,8 +199,10 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
     .sort((a, b) => a.charName.localeCompare(b.charName));
 
   // Équipement Chaos (patch 1.4.23) : Reactors, Modules ; gemmes et Astral Prisms.
-  const lv = t('page.character.skill.level');
-  const chaos = getChaosTabView(lang, { random: t('equip.chaos.random'), lv });
+  const chaos = getChaosTabView(lang, {
+    random: t('equip.chaos.random'),
+    grade: t('equip.detail.grade'),
+  });
   const gems = getGemsTabView(lang, (content) =>
     t(`equip.chaos.content.${content}` as TranslationKey),
   );
@@ -224,11 +226,21 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
       chaos: t('equip.tab.chaos'),
       gems: t('equip.tab.gems'),
     },
-    lv,
     gems: {
       gems: t('equip.tab.gems'),
-      prisms: t('equip.chaos.prisms'),
       stage: t('equip.gems.stage'),
+      // Textes du jeu (TextSystem), cités tels quels dans les six langues.
+      prisms: {
+        title: t('equip.chaos.prisms'),
+        guide: t('equip.prisms.guide'),
+        durability: t('equip.prisms.durability'),
+        chain2: t('equip.prisms.chain2'),
+        chain3: t('equip.prisms.chain3'),
+        mergeTitle: t('equip.prisms.mergeTitle'),
+        merge: t('equip.prisms.merge'),
+        rerollTitle: t('equip.prisms.rerollTitle'),
+        reroll: t('equip.prisms.reroll'),
+      },
     },
     search: t('equip.filter.search'),
     clear: t('common.clear'),
@@ -248,7 +260,7 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
       element: optionMap(
         [
           ...ee.map((r) => r.element),
-          ...gems.prisms.flatMap((p) => p.elements.map((e) => e.element)),
+          ...gems.prisms.series.flatMap((s) => s.items.map((it) => it.element)),
         ],
         'sys.element',
       ),

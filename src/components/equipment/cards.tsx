@@ -390,21 +390,44 @@ export function EECard({
 
 // --- équipement Chaos et gemmes (patch 1.4.23) ---------------------------------------
 
-/** Tableau des Astral Prisms d'un contenu : élément × stat. */
-export interface PrismTableView {
-  content: string;
-  title: string;
-  /** Colonnes, dans l'ordre des éléments du jeu (icône de la série). */
-  elements: { element: string; icon: string }[];
+/**
+ * Astral Prisms : une ligne par effet (la valeur ne dépend que de la stat et de la
+ * taille de l'Astral Chain, pas de l'élément ni du contenu), puis la légende des
+ * séries (couleur = élément, série = contenu).
+ */
+export interface PrismView {
+  /** Description de l'objet (texte du jeu). */
+  desc: string;
   rows: {
     stat: string;
     key: string;
+    /** Nom de la stat (glossaire). */
     label: string;
-    /** Un prisme par colonne d'élément (`null` si le jeu n'en a pas). */
-    cells: ({ id: string; name: string } | null)[];
-    /** Valeur à chaque niveau (longueur de chaîne). */
-    levels: { level: number; value: string }[];
+    /** Nom de l'effet (« Smite »), partie du nom de prisme après « : ». */
+    effect: string;
+    /** Valeur seul, en chaîne de 2, en chaîne de 3 (niveaux 1 à 3 du buff). */
+    values: string[];
   }[];
+  /** Une série par contenu : ses cinq prismes, un par élément. */
+  series: {
+    content: string;
+    title: string;
+    items: { element: string; icon: string; name: string }[];
+  }[];
+}
+
+/** Textes du jeu (localisés) qui expliquent les prismes. */
+export interface PrismLabels {
+  title: string;
+  guide: string;
+  durability: string;
+  /** « Chain ×{0}: Adjacent Prism effects ×1.25 » (puis ×1.5). */
+  chain2: string;
+  chain3: string;
+  mergeTitle: string;
+  merge: string;
+  rerollTitle: string;
+  reroll: string;
 }
 
 /** Tableau des gemmes : lignes = type de stat, colonnes = rang (Stage). */
@@ -522,97 +545,129 @@ export function ElementIcons({ elements }: { elements: string[] }) {
   );
 }
 
+/** « Chain ×2: Adjacent Prism effects ×1.25 » → en-tête et phrase (séparateur du jeu). */
+function chainHead(text: string, size: number): { head: string; note: string } {
+  const t = text.replace('{0}', String(size));
+  const m = /^(.*?)\s*[:：]\s*(.*)$/.exec(t);
+  return m ? { head: m[1], note: m[2] } : { head: t, note: '' };
+}
+
 /**
- * Carte des Astral Prisms : le texte commun du jeu, puis un tableau par contenu
- * (lignes = stats, colonnes = éléments, valeur aux niveaux 1 à 3).
+ * Carte des Astral Prisms : les textes du jeu (description, règle des 3 prismes et
+ * de la chaîne, durabilité, fusion, reroll), UN tableau effet × taille de chaîne,
+ * puis la légende des séries.
  */
-export function PrismTables({
-  title,
-  desc,
-  tables,
+export function PrismCard({
+  view,
+  rows,
+  labels,
   elementLabels,
-  lvLabel,
 }: {
-  title: string;
-  desc: string;
-  tables: PrismTableView[];
+  view: PrismView;
+  /** Lignes affichées (filtre de l'onglet). */
+  rows: PrismView['rows'];
+  labels: PrismLabels;
+  /** Slug d'élément → nom localisé (alt de l'icône). */
   elementLabels: Record<string, string>;
-  lvLabel: string;
 }) {
+  const cols = [{ head: '×1', note: '' }, chainHead(labels.chain2, 2), chainHead(labels.chain3, 3)];
+  const text = 'text-content-muted text-xs whitespace-pre-line';
   return (
     <div className="card space-y-3 rounded-xl p-4">
-      <TableTitle>{title}</TableTitle>
-      <SkillDescription desc={desc} className="text-content-muted text-xs whitespace-pre-line" />
-      {tables.map((table) => {
-        const levels = table.rows[0]?.levels.map((l) => l.level) ?? [];
-        return (
-          <div key={table.content} className="border-line-subtle space-y-1 border-t pt-2">
-            <span className="text-content-subtle text-xs uppercase">{table.title}</span>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-3xl border-collapse text-xs">
-                <thead>
-                  <tr className="border-line-subtle border-b">
-                    <th />
-                    {table.elements.map((e) => (
-                      <th key={e.element} className={`${TH} text-left`}>
-                        <span className="inline-flex items-center gap-1.5">
-                          <img
-                            src={img.item(e.icon)}
-                            alt=""
-                            aria-hidden
-                            className="h-6 w-6"
-                            width={24}
-                            height={24}
-                          />
-                          <img
-                            src={img.element(e.element)}
-                            alt=""
-                            aria-hidden
-                            className="h-4 w-4"
-                            width={16}
-                            height={16}
-                          />
-                          {elementLabels[e.element] ?? e.element}
-                        </span>
-                      </th>
-                    ))}
-                    {levels.map((lv) => (
-                      <th key={lv} className={`${TH} text-right`}>
-                        {lvLabel}
-                        {lv}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {table.rows.map((r) => (
-                    <tr key={r.stat} className="border-line-subtle border-b last:border-b-0">
-                      <StatRowHead statKey={r.key} label={r.label} />
-                      {r.cells.map((c, i) => (
-                        <td
-                          key={c?.id ?? i}
-                          className="text-content-muted px-2 py-1.5"
-                          data-prism={c ? c.id : undefined}
-                        >
-                          {c?.name ?? '—'}
-                        </td>
-                      ))}
-                      {r.levels.map((l) => (
-                        <td
-                          key={l.level}
-                          className="text-content-strong px-2 py-1.5 text-right font-semibold"
-                        >
-                          {l.value}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+      <TableTitle>{labels.title}</TableTitle>
+      <div className="space-y-1.5">
+        <SkillDescription desc={view.desc} className={text} />
+        <SkillDescription desc={labels.guide} className={text} />
+        <SkillDescription desc={labels.durability} className={text} />
+      </div>
+      <div className="grid gap-3 md:grid-cols-2">
+        {[
+          [labels.mergeTitle, labels.merge],
+          [labels.rerollTitle, labels.reroll],
+        ].map(([title, desc]) => (
+          <div key={title} className="border-line-subtle rounded-lg border px-3 py-2">
+            <div className="text-content-strong text-xs font-semibold">{title}</div>
+            <SkillDescription desc={desc} className={text} />
           </div>
-        );
-      })}
+        ))}
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-xl border-collapse text-xs">
+          <thead>
+            <tr className="border-line-subtle border-b">
+              <th />
+              {cols.map((c) => (
+                <th key={c.head} className={`${TH} text-right align-bottom`}>
+                  {c.head}
+                  {c.note && (
+                    <span className="text-content-subtle text-2xs block font-normal normal-case">
+                      {c.note}
+                    </span>
+                  )}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr
+                key={r.stat}
+                className="border-line-subtle border-b last:border-b-0"
+                data-prism-effect={r.stat}
+              >
+                <th className="py-1.5 pr-2 text-left font-normal whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1.5">
+                    {STAT_ICON[r.key] && (
+                      <img
+                        src={img.statIcon(STAT_ICON[r.key])}
+                        alt=""
+                        aria-hidden
+                        className="h-4 w-4"
+                        width={16}
+                        height={16}
+                      />
+                    )}
+                    <span className="text-content-strong font-semibold">{r.effect}</span>
+                    <span className="text-content-subtle">{r.label}</span>
+                  </span>
+                </th>
+                {r.values.map((v, i) => (
+                  <td
+                    key={i}
+                    className="text-content-strong px-2 py-1.5 text-right font-mono font-semibold"
+                  >
+                    {v}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="border-line-subtle space-y-1 border-t pt-2 text-xs">
+        {view.series.map((s) => (
+          <div key={s.content} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="text-content-subtle font-semibold uppercase">{s.title}</span>
+            {s.items.map((it) => (
+              <span
+                key={it.element}
+                className="text-content-muted inline-flex items-center gap-1"
+                data-prism-series={`${s.content}-${it.element}`}
+              >
+                <img
+                  src={img.element(it.element)}
+                  alt={elementLabels[it.element] ?? it.element}
+                  title={elementLabels[it.element] ?? it.element}
+                  className="h-4 w-4"
+                  width={16}
+                  height={16}
+                />
+                {it.name}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

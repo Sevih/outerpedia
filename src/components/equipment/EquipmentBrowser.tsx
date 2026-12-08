@@ -18,16 +18,8 @@ import {
 import { FilterPill } from '@/components/character/filters/FilterPill';
 import { img, CLASS_ORDER, ELEMENT_ORDER, inOrder } from '@/lib/images';
 import type { GemsTabView } from '@/lib/data/equipment-detail';
-import {
-  EECard,
-  GearCard,
-  GemTable,
-  PrismTables,
-  SetCard,
-  TalismanCard,
-  shopIconSrc,
-} from './cards';
-import type { EERow, GearRow, RowSource, SetRow } from './cards';
+import { EECard, GearCard, GemTable, PrismCard, SetCard, TalismanCard, shopIconSrc } from './cards';
+import type { EERow, GearRow, PrismLabels, RowSource, SetRow } from './cards';
 
 /** Libellés pré-traduits (la page serveur passe le dictionnaire). */
 export interface BrowserLabels {
@@ -40,10 +32,11 @@ export interface BrowserLabels {
     chaos: string;
     gems: string;
   };
-  /** Préfixe de niveau (« Lv. ») des tableaux de prismes. */
-  lv: string;
-  /** Onglet gemmes : titres des tableaux, gabarit de rang « Stage {n} ». */
-  gems: { gems: string; prisms: string; stage: string };
+  /**
+   * Onglet gemmes : titre du tableau, gabarit de rang « Stage {n} », textes du
+   * jeu qui expliquent les Astral Prisms.
+   */
+  gems: { gems: string; stage: string; prisms: PrismLabels };
   search: string;
   /** Libellé accessible de la croix d'effacement de la recherche. */
   clear: string;
@@ -505,36 +498,33 @@ function EETab({ rows, labels }: { rows: EERow[]; labels: BrowserLabels }) {
 
 /**
  * Onglet gemmes : même bandeau que les autres onglets (recherche, type de stat,
- * compteur), puis le tableau des gemmes (type × rang) et celui des Astral Prisms
- * par contenu. La recherche et le type filtrent les LIGNES ; le compteur compte
- * les gemmes et prismes affichés.
+ * compteur), puis le tableau des gemmes (type × rang) et la carte des Astral
+ * Prisms (une ligne par effet). La recherche et le type filtrent les LIGNES ; le
+ * compteur compte les gemmes et les prismes affichés (une ligne d'effet = un
+ * prisme par élément et par contenu).
  */
 export function GemsTab({ data, labels }: { data: GemsTabView; labels: BrowserLabels }) {
   const [q, setQ] = useState('');
   const [stat, setStat] = useState('');
   const statOptions = useMemo(() => {
     const out = new Map<string, string>();
-    for (const r of [...data.gems.rows, ...data.prisms.flatMap((t) => t.rows)])
+    for (const r of [...data.gems.rows, ...data.prisms.rows])
       if (!out.has(r.key)) out.set(r.key, r.label);
     return [...out].map(([value, label]) => ({ value, label }));
   }, [data]);
-  const keep = <R extends { key: string; label: string; cells: ({ name: string } | null)[] }>(
-    r: R,
-  ) => {
-    const needle = q.trim().toLowerCase();
-    return (
-      (!stat || r.key === stat) &&
-      (!needle ||
-        r.label.toLowerCase().includes(needle) ||
-        r.cells.some((c) => c?.name.toLowerCase().includes(needle)))
-    );
-  };
-  const gemRows = data.gems.rows.filter(keep);
-  const prisms = data.prisms.map((t) => ({ ...t, rows: t.rows.filter(keep) }));
-  const count = [...gemRows, ...prisms.flatMap((t) => t.rows)].reduce(
-    (n, r) => n + r.cells.filter(Boolean).length,
-    0,
+  const needle = q.trim().toLowerCase();
+  const match = (key: string, names: string[]) =>
+    (!stat || key === stat) && (!needle || names.some((n) => n.toLowerCase().includes(needle)));
+  const gemRows = data.gems.rows.filter((r) =>
+    match(r.key, [r.label, ...r.cells.flatMap((c) => (c ? [c.name] : []))]),
   );
+  const seriesNames = data.prisms.series.flatMap((s) => s.items.map((it) => it.name));
+  const prismRows = data.prisms.rows.filter((r) =>
+    match(r.key, [r.label, r.effect, ...seriesNames]),
+  );
+  const perEffect = data.prisms.series.reduce((n, s) => n + s.items.length, 0);
+  const count =
+    gemRows.reduce((n, r) => n + r.cells.filter(Boolean).length, 0) + prismRows.length * perEffect;
   return (
     <div className="space-y-4">
       <Toolbar count={count}>
@@ -562,13 +552,12 @@ export function GemsTab({ data, labels }: { data: GemsTabView; labels: BrowserLa
           stageLabel={labels.gems.stage}
         />
       )}
-      {prisms.some((t) => t.rows.length) && (
-        <PrismTables
-          title={labels.gems.prisms}
-          desc={data.prismDesc}
-          tables={prisms.filter((t) => t.rows.length)}
+      {prismRows.length > 0 && (
+        <PrismCard
+          view={data.prisms}
+          rows={prismRows}
+          labels={labels.gems.prisms}
           elementLabels={labels.options.element}
-          lvLabel={labels.lv}
         />
       )}
     </div>

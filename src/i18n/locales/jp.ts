@@ -104,6 +104,18 @@ const jp: Record<TranslationKey, string> = {
   'equip.chaos.line': 'オプション{n}',
   'equip.chaos.content.singularity': '次元特異点',
   'equip.chaos.content.chaosRift': 'カオスリフト',
+  'equip.prisms.guide':
+    '【アストラルプリズム】は、【カオスリアクター】または【カオスモジュール】に装着できるジェムです。装備1つにつき最大3個まで装着できます。アストラルプリズムには5種類の属性があり、同じ属性のプリズムを隣り合わせに装着すると【アストラルチェイン】が発動します。',
+  'equip.prisms.durability':
+    '【アストラルプリズム】を装着するたびに、装着先のリアクターまたはモジュールの耐久度が1減少します。耐久度がなくなった装備は、アストラルプリズムを交換できません。',
+  'equip.prisms.chain2': '{0}チェイン：隣接するプリズムの効果が1.25倍',
+  'equip.prisms.chain3': '{0}チェイン：隣接するプリズムの効果が1.5倍',
+  'equip.prisms.mergeTitle': 'プリズム合成',
+  'equip.prisms.merge':
+    'ティア6のジェム2個と設計図を合成して、\\nアストラルプリズムを獲得できます。',
+  'equip.prisms.rerollTitle': 'プリズムオプション変更',
+  'equip.prisms.reroll':
+    '同じプリズム2個を使用して、プリズムの効果を再構成します。\\n元のプリズムと同じ属性・同じコンテンツに適用される効果のいずれかに変化します。',
   'equip.filter.all': '全て',
   'equip.filter.type': 'タイプ',
   'equip.source.event_shop': 'イベントショップ',

@@ -113,6 +113,18 @@ const en = {
   'equip.chaos.line': 'Line {n}',
   'equip.chaos.content.singularity': 'Dimensional Singularity',
   'equip.chaos.content.chaosRift': 'Chaos Rift',
+  // Astral Prisms : textes du jeu cités tels quels (TextSystem SYS_GUIDE_EQUIP_PRISM_DESC_01, SYS_GUIDE_EQUIP_PRISM_DESC_02, SYS_PRISM_EQUIP_CHAIN_EFFECT, SYS_PRISM_EQUIP_CHAIN_EFFECT_2, SYS_PRISM_MERGE_TITLE, SYS_PRISM_MERGE_DESC, SYS_PRISM_CHANGE_OPTION_TITLE, SYS_PRISM_CHANGE_OPTION_TOOLTIP_002).
+  'equip.prisms.guide':
+    '[Astral Prisms] are Gems that can be equipped in a [Chaos Reactor] or [Chaos Module]. Each piece of gear can hold up to 3. Astral Prisms come in 5 elements. Place prisms of the same element next to each other to activate an [Astral Chain].',
+  'equip.prisms.durability':
+    'Each time you equip an [Astral Prism], the Reactor or Module loses 1 Durability. Once the gear has no Durability left, you can no longer replace its Astral Prisms.',
+  'equip.prisms.chain2': 'Chain ×{0}: Adjacent Prism effects ×1.25',
+  'equip.prisms.chain3': 'Chain ×{0}: Adjacent Prism effects ×1.5',
+  'equip.prisms.mergeTitle': 'Fuse Prisms',
+  'equip.prisms.merge': 'Combine 2 Stage 6 Gems with a Blueprint\\nto obtain an Astral Prism.',
+  'equip.prisms.rerollTitle': 'Reroll Prism Stats',
+  'equip.prisms.reroll':
+    'Use 2 identical Prisms to reroll their effect.\\nThe new effect will apply to the same element and content as the original.',
   'equip.filter.all': 'All',
   'equip.filter.type': 'Type',
   'equip.source.event_shop': 'Event Shop',

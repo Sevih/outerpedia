@@ -105,6 +105,17 @@ const fr: Record<TranslationKey, string> = {
   'equip.chaos.line': 'Ligne {n}',
   'equip.chaos.content.singularity': 'Singularité dimensionnelle',
   'equip.chaos.content.chaosRift': 'Faille du chaos',
+  'equip.prisms.guide':
+    'Les [Prismes astraux] sont des gemmes que vous pouvez équiper sur un [Réacteur du chaos] ou un [Module du chaos]. Chaque équipement peut accueillir jusqu’à 3 prismes. Il existe des prismes astraux de 5 éléments. Placez côte à côte des prismes du même élément pour activer une [Chaîne astrale].',
+  'equip.prisms.durability':
+    'Chaque [Prisme astral] équipé retire 1 point de durabilité au réacteur ou au module concerné. Une fois sa durabilité épuisée, vous ne pouvez plus remplacer ses prismes astraux.',
+  'equip.prisms.chain2': 'Chaîne ×{0} : Effets des prismes adjacents ×1,25',
+  'equip.prisms.chain3': 'Chaîne ×{0} : Effets des prismes adjacents ×1,5',
+  'equip.prisms.mergeTitle': 'Fusionner des prismes',
+  'equip.prisms.merge': 'Combinez 2 gemmes de rang 6 avec un plan\\npour obtenir un prisme astral.',
+  'equip.prisms.rerollTitle': 'Relancer les attributs du prisme',
+  'equip.prisms.reroll':
+    'Utilisez 2 prismes identiques pour reconfigurer leur effet.\\nLe nouvel effet s’appliquera au même élément et au même contenu que l’ancien.',
   'equip.filter.all': 'Tous',
   'equip.filter.type': 'Type',
   'equip.source.event_shop': "Boutique d'événement",

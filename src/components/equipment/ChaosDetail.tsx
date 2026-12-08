@@ -9,7 +9,8 @@ import { ElementIcons } from './cards';
 /**
  * Fiche d'un Chaos Reactor ou d'un Chaos Module (patch 1.4.23). Composant pur :
  * rien ne s'améliore ici (le site ne modélise pas encore leur progression), la
- * fiche DÉCRIT — lignes et pools d'un Reactor, effets par niveau d'un Module.
+ * fiche DÉCRIT — lignes et pools d'un Reactor, effets d'un Module et leurs rangs
+ * de tirage (du plus faible au plus fort, comme le Reactor).
  */
 export interface ChaosDetailLabels {
   /** Type localisé (« Chaos Reactor »). */
@@ -19,11 +20,10 @@ export interface ChaosDetailLabels {
   fixed: string;
   random: string;
   element: string;
+  /** Libellé des rangs de tirage (« Grade »), Reactor comme Module. */
   grade: string;
   /** Légende de la plage de valeurs (« min → max »). */
   range: string;
-  /** Préfixe de niveau (« Lv. »). */
-  lv: string;
 }
 
 /** Cadre de section, mêmes codes que les modules de la fiche équipement. */
@@ -156,16 +156,16 @@ export function ChaosDetail({ model, labels }: { model: DetailModel; labels: Cha
                   <SkillDescription desc={e.desc} className="text-content-muted text-sm" />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {e.levels.map((l) => (
+                  {e.ranks.map((r) => (
                     <span
-                      key={l.level}
+                      key={r.rank}
                       className="border-line-subtle bg-surface-base inline-flex items-baseline gap-1 rounded border px-1.5 py-0.5 text-xs"
+                      data-rank={r.rank}
                     >
                       <span className="text-content-subtle">
-                        {labels.lv}
-                        {l.level}
+                        {labels.grade} {r.rank}
                       </span>
-                      <span className="text-content-strong font-mono font-semibold">{l.value}</span>
+                      <span className="text-content-strong font-mono font-semibold">{r.value}</span>
                     </span>
                   ))}
                 </div>

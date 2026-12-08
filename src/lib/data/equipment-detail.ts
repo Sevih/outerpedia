@@ -59,7 +59,7 @@ import {
   type ChaosReactorView,
 } from '@/lib/data/equipment-chaos';
 import type { MonsterThumb } from '@/components/ui/Thumbnail';
-import type { GearRow, GemTableView, PrismTableView } from '@/components/equipment/cards';
+import type { GearRow, GemTableView, PrismView } from '@/components/equipment/cards';
 import { getCatalogEntry } from '@/lib/data/items';
 import { getGems } from '@/lib/data/gems';
 import { CLASS_ORDER, ELEMENT_ORDER, img } from '@/lib/images';
@@ -204,12 +204,18 @@ export interface ReactorLineBlock {
   rows: ReactorPoolRow[];
 }
 
-/** Un effet de Module : texte au niveau le plus fort + valeur à chaque niveau. */
+/**
+ * Un effet de Module. Ses `level` du jeu sont des RANGS de tirage (`OptionGrade`,
+ * comme les options de Reactor) : 1 = la valeur la plus forte et la plus rare. Un
+ * Module ne monte pas d'un rang à l'autre, il tire un effet et un rang.
+ */
 export interface ModuleEffectView {
   effect: string;
   icon: string;
+  /** Texte du jeu, valeur remplacée par la plage « faible → fort ». */
   desc: string;
-  levels: { level: number; value: string }[];
+  /** Du rang le plus faible au plus fort (même sens que le Reactor : 10 → 1). */
+  ranks: { rank: number; value: string }[];
 }
 
 /** Bloc propre à l'équipement Chaos (Reactor / Module). */
@@ -930,15 +936,25 @@ export function reactorLineBlocks(item: ChaosReactorView, lang: Lang): ReactorLi
   return blocks.map(({ lines, fixed, rows }) => ({ lines, fixed, rows }));
 }
 
-/** Effets d'un Module, valeur à chaque niveau (Lv.1 = le plus fort). */
+/** Effets d'un Module, valeur à chaque rang, du plus faible au plus fort. */
 export function moduleEffectViews(item: ChaosModuleView, lang: Lang): ModuleEffectView[] {
   return moduleEffects(item.options).map((levels) => {
     const text = (o: (typeof levels)[number]) => lRec(o.desc, lang) || o.desc.en;
+    const ranks = [...levels]
+      .sort((a, b) => b.level - a.level)
+      .map((o) => ({ rank: o.level, value: moduleEffectValue(text(o)) }));
+    const strong = text(levels[0]);
+    const low = ranks[0].value;
+    const high = ranks[ranks.length - 1].value;
     return {
       effect: levels[0].effect,
       icon: levels[0].icon,
-      desc: text(levels[0]),
-      levels: levels.map((o) => ({ level: o.level, value: moduleEffectValue(text(o)) })),
+      // Comme la liste des effets du jeu (min ~ max dans le texte du rang fort).
+      desc:
+        low === high
+          ? strong
+          : strong.replace(/(<color=[^>]*>)[^<]*(<\/color>)/, `$1${low} → ${high}$2`),
+      ranks,
     };
   });
 }
@@ -969,9 +985,9 @@ function moduleModel(item: ChaosModuleView, lang: Lang): DetailModel {
  * Onglet Chaos de `/equipment` : Reactors puis Modules (par classe, ordre du
  * jeu) en `GearRow`, rendus par la `GearCard` des autres onglets — tuile sous
  * `images/items/`, stats possibles en ligne de stats, lignes et effets en
- * lignes d'effet. `labels` : « Random », préfixe « Lv. », titre des effets.
+ * lignes d'effet. `labels` : « Random », libellé de rang (« Grade ») des effets de Module.
  */
-export function getChaosTabView(lang: Lang, labels: { random: string; lv: string }): GearRow[] {
+export function getChaosTabView(lang: Lang, labels: { random: string; grade: string }): GearRow[] {
   const reactors: GearRow[] = getChaosReactors().map((r) => {
     const blocks = reactorLineBlocks(r, lang);
     return {
@@ -1011,10 +1027,14 @@ export function getChaosTabView(lang: Lang, labels: { random: string; lv: string
       // Pastille sans icône : le titre officiel des effets (l'icône posée sur la
       // tuile serait celle d'UN effet parmi quatre).
       passive: { name: lRec(title, lang) || title.en, icon: '' },
-      effects: moduleEffectViews(m, lang).map((e) => ({
-        label: `${labels.lv}${e.levels[0]?.level ?? 1}`,
-        texts: [e.desc],
-      })),
+      effects: moduleEffectViews(m, lang).map((e) => {
+        const weak = e.ranks[0].rank;
+        const strong = e.ranks[e.ranks.length - 1].rank;
+        return {
+          label: `${labels.grade} ${weak === strong ? weak : `${weak} → ${strong}`}`,
+          texts: [e.desc],
+        };
+      }),
     }));
   return [...reactors, ...modules];
 }
@@ -1022,10 +1042,7 @@ export function getChaosTabView(lang: Lang, labels: { random: string; lv: string
 /** Données pré-localisées de l'onglet gemmes de `/equipment`. */
 export interface GemsTabView {
   gems: GemTableView;
-  /** Un tableau de prismes par contenu (Dimensional Singularity, Chaos Rift). */
-  prisms: PrismTableView[];
-  /** Description commune des prismes (texte du jeu). */
-  prismDesc: string;
+  prisms: PrismView;
 }
 
 /**
@@ -1064,42 +1081,50 @@ function gemTable(lang: Lang): GemTableView {
   };
 }
 
+/** « Série : Effet » — séparateur du jeu (« : », « : », « ： »). */
+function splitPrismName(name: string): [string, string] {
+  const m = /^(.*?)\s*[:：]\s*(.*)$/.exec(name);
+  return m ? [m[1], m[2]] : [name, name];
+}
+
 /**
- * Onglet gemmes : le tableau des gemmes, puis les Astral Prisms. `contentTitle`
- * nomme un contenu de prisme (`singularity`, `chaosRift`) — libellé de la page.
+ * Onglet gemmes : le tableau des gemmes, puis les Astral Prisms. Les valeurs d'un
+ * prisme ne dépendent que de sa stat et de la taille de l'Astral Chain (niveaux 1
+ * à 3 de son buff) : même valeur pour les cinq éléments et les deux contenus,
+ * d'où UNE ligne par effet. `contentTitle` nomme un contenu (`singularity`,
+ * `chaosRift`) — libellé de la page.
  */
 export function getGemsTabView(lang: Lang, contentTitle: (content: string) => string): GemsTabView {
   const file = getAstralPrisms();
+  const name = (p: (typeof file.prisms)[number]) => lRec(p.name, lang) || p.name.en;
+  const stats = [...new Set(file.prisms.map((p) => p.stat))];
+  const rows: PrismView['rows'] = stats.map((stat) => {
+    const first = file.prisms.find((p) => p.stat === stat)!;
+    const levels = [...(file.buffs[first.buffId] ?? [])].sort((a, b) => a.level - b.level);
+    return {
+      stat,
+      key: statOptionView(stat, levels[0]?.applying === 'OAT_RATE' ? 'rate' : 'flat').key,
+      label: statName(stat, lang),
+      effect: splitPrismName(name(first))[1],
+      values: levels.map((l) => l.display),
+    };
+  });
   const contents = [...new Set(file.prisms.map((p) => p.content))];
-  const prisms: PrismTableView[] = contents.map((content) => {
+  const series: PrismView['series'] = contents.map((content) => {
     const list = file.prisms.filter((p) => p.content === content);
-    const elements = ELEMENT_ORDER.filter((el) => list.some((p) => p.element === el)).map((el) => ({
-      element: el,
-      icon: list.find((p) => p.element === el)!.icon,
-    }));
-    const stats = [...new Set(list.map((p) => p.stat))];
     return {
       content,
       title: contentTitle(content),
-      elements,
-      rows: stats.map((stat) => {
-        const first = list.find((p) => p.stat === stat)!;
-        const levels = file.buffs[first.buffId] ?? [];
-        return {
-          stat,
-          key: statOptionView(stat, levels[0]?.applying === 'OAT_RATE' ? 'rate' : 'flat').key,
-          label: statName(stat, lang),
-          cells: elements.map(({ element }) => {
-            const p = list.find((x) => x.stat === stat && x.element === element);
-            return p ? { id: p.id, name: lRec(p.name, lang) || p.name.en } : null;
-          }),
-          levels: levels.map((l) => ({ level: l.level, value: l.display })),
-        };
+      items: ELEMENT_ORDER.flatMap((element) => {
+        const p = list.find((x) => x.element === element);
+        return p ? [{ element, icon: p.icon, name: splitPrismName(name(p))[0] }] : [];
       }),
     };
   });
-
-  return { gems: gemTable(lang), prisms, prismDesc: lRec(file.desc, lang) || file.desc.en };
+  return {
+    gems: gemTable(lang),
+    prisms: { desc: lRec(file.desc, lang) || file.desc.en, rows, series },
+  };
 }
 
 // --- résolution par slug -------------------------------------------------------------

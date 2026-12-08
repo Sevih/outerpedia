@@ -103,6 +103,17 @@ const zh: Record<TranslationKey, string> = {
   'equip.chaos.line': '属性{n}',
   'equip.chaos.content.singularity': '次元奇点',
   'equip.chaos.content.chaosRift': '混沌裂隙',
+  'equip.prisms.guide':
+    '【星界棱镜】是可装配在【混沌反应器】或【混沌模块】上的宝石，每件装备最多可装配3颗。星界棱镜有5种属性，相邻装配同属性的棱镜即可触发【星界连锁】。',
+  'equip.prisms.durability':
+    '每装配一颗【星界棱镜】，对应反应器或模块的耐久度就会减少1点。装备耐久度耗尽后，将无法更换星界棱镜。',
+  'equip.prisms.chain2': '{0}连锁：相邻棱镜的效果变为1.25倍',
+  'equip.prisms.chain3': '{0}连锁：相邻棱镜的效果变为1.5倍',
+  'equip.prisms.mergeTitle': '棱镜合成',
+  'equip.prisms.merge': '将2颗6阶宝石与设计图合成，\\n即可获得星界棱镜。',
+  'equip.prisms.rerollTitle': '转换棱镜属性',
+  'equip.prisms.reroll':
+    '使用2个相同的棱镜重组棱镜效果。\\n新效果会从适用于同属性、同玩法的效果中选出。',
   'equip.filter.all': '全部',
   'equip.filter.type': '类型',
   'equip.source.event_shop': '活动商店',

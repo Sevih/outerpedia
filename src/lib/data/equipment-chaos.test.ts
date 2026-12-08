@@ -106,7 +106,7 @@ describe('Chaos — fiche Reactor', () => {
 });
 
 describe('Chaos — fiche Module', () => {
-  it('effets du Module Legendary : valeur à chaque niveau, lue dans le texte du jeu', () => {
+  it('effets du Module Legendary : valeur à chaque rang de tirage, du plus faible au plus fort', () => {
     const item = MODULES.find((m) => m.grade === 'unique' && m.class === 'striker' && !m.fixed)!;
     const group = getChaosModuleFile().groups[item.optionGroup];
     const chaos = detail(item.slug);
@@ -114,23 +114,28 @@ describe('Chaos — fiche Module', () => {
     const effects = chaos.moduleEffects!;
     expect(effects).toHaveLength(new Set(group.map((o) => o.effect)).size);
     for (const e of effects) {
-      const lines = group.filter((o) => o.effect === e.effect).sort((a, b) => a.level - b.level);
-      expect(e.levels.map((l) => l.level)).toEqual(lines.map((o) => o.level));
-      expect(e.levels.map((l) => l.value)).toEqual(lines.map((o) => moduleEffectValue(o.desc.en)));
-      expect(e.desc).toBe(lines[0].desc.en);
+      // `level` du jeu = rang (`OptionGrade`) : 1 = le plus fort ET le plus rare.
+      const lines = group.filter((o) => o.effect === e.effect).sort((a, b) => b.level - a.level);
+      expect(e.ranks.map((r) => r.rank)).toEqual(lines.map((o) => o.level));
+      expect(e.ranks.map((r) => r.value)).toEqual(lines.map((o) => moduleEffectValue(o.desc.en)));
+      const weak = e.ranks[0].value;
+      const strong = e.ranks[e.ranks.length - 1].value;
+      expect(e.desc).toContain(`${weak} → ${strong}`);
     }
-    // Aujourd'hui : « Increases Ultimate Skill damage by 50% » au Lv.1, 5% au Lv.10.
-    expect(effects[0].levels[0].value).toMatch(/%$/);
+    // Aujourd'hui (groupe 33000) : rang 10 = +5 % (poids 750), rang 1 = +50 % (poids 25).
+    expect(effects[0].ranks[0]).toEqual({ rank: 10, value: '5%' });
+    expect(effects[0].ranks.at(-1)).toEqual({ rank: 1, value: '50%' });
+    const w = (lv: number) => group.find((o) => o.effect === effects[0].effect && o.level === lv)!;
+    expect(w(1).weight).toBeLessThan(w(10).weight);
   });
 
-  it('Module Epic à effet fixe : un seul effet, à son niveau du jeu', () => {
+  it('Module Epic à effet fixe : un seul effet, à son rang du jeu, texte inchangé', () => {
     const item = MODULES.find((m) => m.fixed && m.grade === 'rare')!;
     const [opt] = getChaosModuleFile().groups[item.optionGroup];
     const effects = detail(item.slug).moduleEffects!;
     expect(effects).toHaveLength(1);
-    expect(effects[0].levels).toEqual([
-      { level: opt.level, value: moduleEffectValue(opt.desc.en) },
-    ]);
+    expect(effects[0].ranks).toEqual([{ rank: opt.level, value: moduleEffectValue(opt.desc.en) }]);
+    expect(effects[0].desc).toBe(opt.desc.en);
   });
 
   it('moduleEffectValue lit le premier segment coloré, sinon rend le texte', () => {
@@ -141,7 +146,7 @@ describe('Chaos — fiche Module', () => {
 
 describe('onglets Chaos et gemmes de /equipment', () => {
   it('Chaos : tous les Reactors puis tous les Modules, en lignes de carte', () => {
-    const rows = getChaosTabView('en', { random: 'Random', lv: 'Lv.' });
+    const rows = getChaosTabView('en', { random: 'Random', grade: 'Grade' });
     const nR = getChaosReactorFile().items.length;
     expect(rows).toHaveLength(nR + getChaosModuleFile().items.length);
     expect(rows.slice(0, nR).every((r) => r.classLimits.length === 0)).toBe(true);
@@ -151,6 +156,11 @@ describe('onglets Chaos et gemmes de /equipment', () => {
     expect(legendary.effects).toEqual([{ label: 'Random ×3', texts: [] }]);
     const starter = rows.find((r) => r.slug === 'starter-reactor-ver-1-0')!;
     expect(starter.effects.every((e) => !e.label && e.texts.length === 1)).toBe(true);
+    // Module : « Grade 10 → 1 » (Legendary), « Grade 5 → 1 » (Epic), rang unique sinon.
+    const labels = rows.slice(nR).flatMap((r) => r.effects.map((e) => e.label));
+    expect(labels).toContain('Grade 10 → 1');
+    expect(labels).toContain('Grade 5 → 1');
+    expect(labels.every((l) => l?.startsWith('Grade '))).toBe(true);
   });
 
   it('gemmes : une cellule par gemme (type × rang), nom et icône du catalogue', () => {
@@ -166,11 +176,58 @@ describe('onglets Chaos et gemmes de /equipment', () => {
     expect(atk1.value).toBe(`${raw / 10}%`);
   });
 
-  it('gemmes : un prisme par cellule, sous les gemmes', () => {
-    const view = getGemsTabView('en', (c) => c);
-    const cells = view.prisms.flatMap((t) => t.rows.flatMap((r) => r.cells)).filter(Boolean);
-    expect(cells).toHaveLength(new Set(cells.map((c) => c!.id)).size);
-    // Aujourd'hui : 4 Reactors, 16 Modules, 60 prismes (2 contenus × 6 stats × 5 éléments).
-    expect(cells).toHaveLength(getAstralPrisms().prisms.length);
+  it('prismes : valeur selon la stat et la taille de chaîne seulement (élément et contenu sans effet)', () => {
+    const file = getAstralPrisms();
+    for (const p of file.prisms) {
+      const ref = file.prisms.find((x) => x.stat === p.stat)!;
+      expect(file.buffs[p.buffId].map((l) => l.display)).toEqual(
+        file.buffs[ref.buffId].map((l) => l.display),
+      );
+    }
+  });
+
+  it('prismes : UNE ligne par effet, trois valeurs (×1, chaîne de 2, chaîne de 3)', () => {
+    const { prisms } = getGemsTabView('en', (c) => c);
+    const stats = new Set(getAstralPrisms().prisms.map((p) => p.stat));
+    expect(prisms.rows).toHaveLength(stats.size);
+    expect(prisms.rows.map((r) => r.effect)).toEqual([
+      'Smite',
+      'Iron Wall',
+      'Amplification',
+      'Buffer',
+      'Vitality',
+      'Swiftness',
+    ]);
+    // Aujourd'hui : 5 % seul, 6,2 % en chaîne de 2 (×1,25), 7,5 % en chaîne de 3 (×1,5).
+    expect(prisms.rows.find((r) => r.stat === 'atk')!.values).toEqual(['5%', '6.2%', '7.5%']);
+    expect(prisms.rows.every((r) => r.values.length === 3)).toBe(true);
+  });
+
+  it('prismes : légende, une série par contenu, un prisme par élément', () => {
+    const { prisms } = getGemsTabView('en', (c) => `T:${c}`);
+    expect(prisms.series.map((s) => s.title)).toEqual(['T:singularity', 'T:chaosRift']);
+    expect(prisms.series[0].items.map((i) => i.name)).toEqual([
+      'Crimson Dimension',
+      'Azure Dimension',
+      'Jade Dimension',
+      'Platinum Dimension',
+      'Stormcloud Dimension',
+    ]);
+    expect(prisms.series[1].items.map((i) => i.name)).toEqual([
+      'Crimson Chaos',
+      'Azure Chaos',
+      'Jade Chaos',
+      'Platinum Chaos',
+      'Stormcloud Chaos',
+    ]);
+    // Aujourd'hui : 60 prismes = 6 effets × 5 éléments × 2 contenus.
+    const perEffect = prisms.series.reduce((n, s) => n + s.items.length, 0);
+    expect(prisms.rows.length * perEffect).toBe(getAstralPrisms().prisms.length);
+  });
+
+  it("prismes : nom d'effet et de série coupés au séparateur du jeu (jp « ： »)", () => {
+    const { prisms } = getGemsTabView('jp', (c) => c);
+    expect(prisms.rows[0].effect).toBe('強打');
+    expect(prisms.series[0].items[0].name).toBe('深紅の次元');
   });
 });

@@ -105,6 +105,17 @@ const es: Record<TranslationKey, string> = {
   'equip.chaos.line': 'Línea {n}',
   'equip.chaos.content.singularity': 'Singularidad Dimensional',
   'equip.chaos.content.chaosRift': 'Grieta del Caos',
+  'equip.prisms.guide':
+    'Los [Prismas astrales] son gemas que puedes equipar en un [Reactor del Caos] o en un [Módulo del Caos]. Cada pieza admite hasta 3 prismas. Hay prismas astrales de 5 elementos. Coloca juntos los prismas del mismo elemento para activar una [Cadena astral].',
+  'equip.prisms.durability':
+    'Cada vez que equipas un [Prisma astral], el reactor o módulo pierde 1 punto de durabilidad. Cuando se agote la durabilidad de una pieza, ya no podrás sustituir sus prismas astrales.',
+  'equip.prisms.chain2': 'Cadena ×{0}: Efectos de prismas adyacentes ×1.25',
+  'equip.prisms.chain3': 'Cadena ×{0}: Efectos de prismas adyacentes ×1.5',
+  'equip.prisms.mergeTitle': 'Fusionar prismas',
+  'equip.prisms.merge': 'Combina 2 gemas de nivel 6 con un plano\\npara obtener un prisma astral.',
+  'equip.prisms.rerollTitle': 'Cambiar atributos del prisma',
+  'equip.prisms.reroll':
+    'Usa 2 prismas idénticos para reconfigurar el efecto.\\nEl nuevo efecto se aplicará al mismo elemento y contenido que el original.',
   'equip.filter.all': 'Todos',
   'equip.filter.type': 'Tipo',
   'equip.source.event_shop': 'Tienda de Evento',

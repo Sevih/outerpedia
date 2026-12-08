@@ -107,7 +107,6 @@ export default async function EquipmentDetailPage({
             element: t('equip.filter.element'),
             grade: t('equip.detail.grade'),
             range: t('equip.detail.minmax'),
-            lv: t('page.character.skill.level'),
           }}
         />
       </div>

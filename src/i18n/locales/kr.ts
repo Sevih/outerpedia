@@ -103,6 +103,18 @@ const kr: Record<TranslationKey, string> = {
   'equip.chaos.line': '옵션 {n}',
   'equip.chaos.content.singularity': '차원 특이점',
   'equip.chaos.content.chaosRift': '카오스 리프트',
+  'equip.prisms.guide':
+    '[아스트럴 프리즘]은 [카오스 리액터] / [카오스 모듈] 에 장착할 수 있는 보석 아이템입니다. 하나의 장비에 최대 3개까지 장착하실 수 있습니다. 아스트럴 프리즘은 5가지 속성으로 구성되며, 동일한 속성을 이어지게 장착하셨을 때 [아스트럴 체인]이 발생합니다.',
+  'equip.prisms.durability':
+    '[아스트럴 프리즘]을 장착하실 때 마다 리액터와 모듈의 내구도가 1씩 감소합니다. 내구도가 모두 감소한 장비는 더 이상 아스트럴 프리즘을 교체하실 수 없습니다.',
+  'equip.prisms.chain2': '{0}Chain : 인접한 프리즘의 효과 1.25배',
+  'equip.prisms.chain3': '{0}Chain : 인접한 프리즘의 효과 1.5배',
+  'equip.prisms.mergeTitle': '프리즘 합성',
+  'equip.prisms.merge':
+    '6단계 보석 2개와 설계도 아이템을 합성하여\\n아스트럴 프리즘을 입수하실 수 있습니다.',
+  'equip.prisms.rerollTitle': '프리즘 옵션 변환',
+  'equip.prisms.reroll':
+    '동일한 2개의 프리즘을 사용하여 프리즘의 옵션을 재구성합니다.\\n해당 프리즘과 동일 속성 / 동일 컨텐츠 적용되는 효과 중 한가지로 변환됩니다.',
   'equip.filter.all': '전체',
   'equip.filter.type': '유형',
   'equip.source.event_shop': '이벤트 상점',
