@@ -9062,8 +9062,8 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
       ...(ex ? { ex } : {}),
     });
 
-    it('la donnée : Verdandi porte plusieurs combinaisons, `healer` n’en est pas une', () => {
-      expect(COMBOS.length).toBeGreaterThan(1);
+    it('la donnée : Verdandi porte une combinaison, Striker (l’EX de son donjon) ; `healer` n’en est pas une', () => {
+      expect(COMBOS).toEqual(['striker']);
       expect(COMBOS).not.toContain('healer');
     });
 
@@ -9086,7 +9086,8 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
 
     it('plusieurs vidéos d’une même combinaison : permises, écrites avec leur `ex`', async () => {
       const { calls, fake, refreshed } = dsDeps();
-      const videos = [PRE, yt('a', COMBOS[0]), yt('b', COMBOS[0]), yt('c', COMBOS[1])];
+      // `ranger` : cible connue, plus une combinaison de Verdandi depuis le 09/12 (gardée).
+      const videos = [PRE, yt('a', COMBOS[0]), yt('b', COMBOS[0]), yt('c', 'ranger')];
       const r = await save(videos, fake);
       expect(r.refused).toEqual([]);
       expect(r.ok).toBe(true);
@@ -9100,7 +9101,7 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
 
     it('la même vidéo deux fois (même plateforme, même id) : refusée', async () => {
       const { calls, fake } = dsDeps();
-      const r = await save([PRE, yt('a', COMBOS[0]), yt('a', COMBOS[1])], fake);
+      const r = await save([PRE, yt('a', COMBOS[0]), yt('a', 'ranger')], fake);
       expect(r.refused).toEqual([
         {
           version: '',

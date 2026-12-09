@@ -34,7 +34,8 @@
           "monsters": ["60000007"],
           "thumbnail": "MT_Singularity_4034002",
           "banner": "T_Singularity_4034002",
-          "exBuff": "8"
+          "exBuff": "8",
+          "effectiveExBuff": "8"
         },
         {
           "order": 1,
@@ -42,7 +43,8 @@
           "monsters": ["60000005"],
           "thumbnail": "MT_Singularity_4086020",
           "banner": "T_Singularity_4086020",
-          "exBuff": "3"
+          "exBuff": "3",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -50,7 +52,8 @@
           "monsters": ["60000002"],
           "thumbnail": "MT_Singularity_4076011",
           "banner": "T_Singularity_4076011",
-          "exBuff": "6"
+          "exBuff": "6",
+          "effectiveExBuff": "6"
         },
         {
           "order": 3,
@@ -58,7 +61,8 @@
           "monsters": ["60000010"],
           "thumbnail": "MT_Singularity_4004006",
           "banner": "T_Singularity_4004006",
-          "exBuff": "4"
+          "exBuff": "4",
+          "effectiveExBuff": "4"
         },
         {
           "order": 4,
@@ -66,7 +70,8 @@
           "monsters": ["60000015"],
           "thumbnail": "MT_Singularity_4004007",
           "banner": "T_Singularity_4004007",
-          "exBuff": "5"
+          "exBuff": "5",
+          "effectiveExBuff": "5"
         }
       ]
     },
@@ -95,7 +100,8 @@
           "monsters": ["60000009"],
           "thumbnail": "MT_Singularity_4024002",
           "banner": "T_Singularity_4024002",
-          "exBuff": "7"
+          "exBuff": "7",
+          "effectiveExBuff": "7"
         },
         {
           "order": 1,
@@ -103,7 +109,8 @@
           "monsters": ["60000004"],
           "thumbnail": "MT_Singularity_4076005",
           "banner": "T_Singularity_4076005",
-          "exBuff": "3"
+          "exBuff": "3",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -111,7 +118,8 @@
           "monsters": ["60000003"],
           "thumbnail": "MT_Singularity_4076002",
           "banner": "T_Singularity_4076002",
-          "exBuff": "2"
+          "exBuff": "2",
+          "effectiveExBuff": "2"
         },
         {
           "order": 3,
@@ -119,7 +127,8 @@
           "monsters": ["60000014"],
           "thumbnail": "MT_Singularity_4004008",
           "banner": "T_Singularity_4004008",
-          "exBuff": "6"
+          "exBuff": "6",
+          "effectiveExBuff": "6"
         },
         {
           "order": 4,
@@ -127,7 +136,8 @@
           "monsters": ["60000010"],
           "thumbnail": "MT_Singularity_4004006",
           "banner": "T_Singularity_4004006",
-          "exBuff": "4"
+          "exBuff": "4",
+          "effectiveExBuff": "4"
         }
       ]
     },
@@ -156,7 +166,8 @@
           "monsters": ["60000008"],
           "thumbnail": "MT_Singularity_4038004",
           "banner": "T_Singularity_4038004",
-          "exBuff": "8"
+          "exBuff": "8",
+          "effectiveExBuff": "8"
         },
         {
           "order": 1,
@@ -164,7 +175,8 @@
           "monsters": ["60000005"],
           "thumbnail": "MT_Singularity_4086020",
           "banner": "T_Singularity_4086020",
-          "exBuff": "8"
+          "exBuff": "8",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -172,7 +184,8 @@
           "monsters": ["60000001"],
           "thumbnail": "MT_Singularity_4014005",
           "banner": "T_Singularity_4014005",
-          "exBuff": "2"
+          "exBuff": "2",
+          "effectiveExBuff": "2"
         },
         {
           "order": 3,
@@ -180,7 +193,8 @@
           "monsters": ["60000012"],
           "thumbnail": "MT_Singularity_4004007",
           "banner": "T_Singularity_4004007",
-          "exBuff": "4"
+          "exBuff": "4",
+          "effectiveExBuff": "4"
         },
         {
           "order": 4,
@@ -188,7 +202,8 @@
           "monsters": ["60000014"],
           "thumbnail": "MT_Singularity_4004008",
           "banner": "T_Singularity_4004008",
-          "exBuff": "7"
+          "exBuff": "7",
+          "effectiveExBuff": "6"
         }
       ]
     },
@@ -217,7 +232,8 @@
           "monsters": ["60000007"],
           "thumbnail": "MT_Singularity_4034002",
           "banner": "T_Singularity_4034002",
-          "exBuff": "1"
+          "exBuff": "1",
+          "effectiveExBuff": "8"
         },
         {
           "order": 1,
@@ -225,7 +241,8 @@
           "monsters": ["60000006"],
           "thumbnail": "MT_Singularity_4044008",
           "banner": "T_Singularity_4044008",
-          "exBuff": "3"
+          "exBuff": "3",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -233,7 +250,8 @@
           "monsters": ["60000002"],
           "thumbnail": "MT_Singularity_4076011",
           "banner": "T_Singularity_4076011",
-          "exBuff": "8"
+          "exBuff": "8",
+          "effectiveExBuff": "6"
         },
         {
           "order": 3,
@@ -241,7 +259,8 @@
           "monsters": ["60000013"],
           "thumbnail": "MT_Singularity_4004006",
           "banner": "T_Singularity_4004006",
-          "exBuff": "5"
+          "exBuff": "5",
+          "effectiveExBuff": "5"
         },
         {
           "order": 4,
@@ -249,7 +268,8 @@
           "monsters": ["60000012"],
           "thumbnail": "MT_Singularity_4004007",
           "banner": "T_Singularity_4004007",
-          "exBuff": "4"
+          "exBuff": "4",
+          "effectiveExBuff": "4"
         }
       ]
     },
@@ -278,7 +298,8 @@
           "monsters": ["60000008"],
           "thumbnail": "MT_Singularity_4038004",
           "banner": "T_Singularity_4038004",
-          "exBuff": "6"
+          "exBuff": "6",
+          "effectiveExBuff": "8"
         },
         {
           "order": 1,
@@ -286,7 +307,8 @@
           "monsters": ["60000004"],
           "thumbnail": "MT_Singularity_4076005",
           "banner": "T_Singularity_4076005",
-          "exBuff": "3"
+          "exBuff": "3",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -294,7 +316,8 @@
           "monsters": ["60000001"],
           "thumbnail": "MT_Singularity_4014005",
           "banner": "T_Singularity_4014005",
-          "exBuff": "2"
+          "exBuff": "2",
+          "effectiveExBuff": "2"
         },
         {
           "order": 3,
@@ -302,7 +325,8 @@
           "monsters": ["60000011"],
           "thumbnail": "MT_Singularity_4004008",
           "banner": "T_Singularity_4004008",
-          "exBuff": "7"
+          "exBuff": "7",
+          "effectiveExBuff": "7"
         },
         {
           "order": 4,
@@ -310,7 +334,8 @@
           "monsters": ["60000013"],
           "thumbnail": "MT_Singularity_4004006",
           "banner": "T_Singularity_4004006",
-          "exBuff": "5"
+          "exBuff": "5",
+          "effectiveExBuff": "5"
         }
       ]
     },
@@ -339,7 +364,8 @@
           "monsters": ["60000009"],
           "thumbnail": "MT_Singularity_4024002",
           "banner": "T_Singularity_4024002",
-          "exBuff": "1"
+          "exBuff": "1",
+          "effectiveExBuff": "7"
         },
         {
           "order": 1,
@@ -347,7 +373,8 @@
           "monsters": ["60000006"],
           "thumbnail": "MT_Singularity_4044008",
           "banner": "T_Singularity_4044008",
-          "exBuff": "8"
+          "exBuff": "8",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -355,7 +382,8 @@
           "monsters": ["60000003"],
           "thumbnail": "MT_Singularity_4076002",
           "banner": "T_Singularity_4076002",
-          "exBuff": "2"
+          "exBuff": "2",
+          "effectiveExBuff": "2"
         },
         {
           "order": 3,
@@ -363,7 +391,8 @@
           "monsters": ["60000015"],
           "thumbnail": "MT_Singularity_4004007",
           "banner": "T_Singularity_4004007",
-          "exBuff": "5"
+          "exBuff": "5",
+          "effectiveExBuff": "5"
         },
         {
           "order": 4,
@@ -371,7 +400,8 @@
           "monsters": ["60000011"],
           "thumbnail": "MT_Singularity_4004008",
           "banner": "T_Singularity_4004008",
-          "exBuff": "6"
+          "exBuff": "6",
+          "effectiveExBuff": "7"
         }
       ]
     },
@@ -400,7 +430,8 @@
           "monsters": ["60000007"],
           "thumbnail": "MT_Singularity_4034002",
           "banner": "T_Singularity_4034002",
-          "exBuff": "1"
+          "exBuff": "1",
+          "effectiveExBuff": "8"
         },
         {
           "order": 1,
@@ -408,7 +439,8 @@
           "monsters": ["60000005"],
           "thumbnail": "MT_Singularity_4086020",
           "banner": "T_Singularity_4086020",
-          "exBuff": "3"
+          "exBuff": "3",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -416,7 +448,8 @@
           "monsters": ["60000002"],
           "thumbnail": "MT_Singularity_4076011",
           "banner": "T_Singularity_4076011",
-          "exBuff": "7"
+          "exBuff": "7",
+          "effectiveExBuff": "6"
         },
         {
           "order": 3,
@@ -424,7 +457,8 @@
           "monsters": ["60000010"],
           "thumbnail": "MT_Singularity_4004006",
           "banner": "T_Singularity_4004006",
-          "exBuff": "8"
+          "exBuff": "8",
+          "effectiveExBuff": "4"
         },
         {
           "order": 4,
@@ -432,7 +466,8 @@
           "monsters": ["60000015"],
           "thumbnail": "MT_Singularity_4004007",
           "banner": "T_Singularity_4004007",
-          "exBuff": "5"
+          "exBuff": "5",
+          "effectiveExBuff": "5"
         }
       ]
     },
@@ -461,7 +496,8 @@
           "monsters": ["60000009"],
           "thumbnail": "MT_Singularity_4024002",
           "banner": "T_Singularity_4024002",
-          "exBuff": "8"
+          "exBuff": "8",
+          "effectiveExBuff": "7"
         },
         {
           "order": 1,
@@ -469,7 +505,8 @@
           "monsters": ["60000004"],
           "thumbnail": "MT_Singularity_4076005",
           "banner": "T_Singularity_4076005",
-          "exBuff": "3"
+          "exBuff": "3",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -477,7 +514,8 @@
           "monsters": ["60000003"],
           "thumbnail": "MT_Singularity_4076002",
           "banner": "T_Singularity_4076002",
-          "exBuff": "2"
+          "exBuff": "2",
+          "effectiveExBuff": "2"
         },
         {
           "order": 3,
@@ -485,7 +523,8 @@
           "monsters": ["60000014"],
           "thumbnail": "MT_Singularity_4004008",
           "banner": "T_Singularity_4004008",
-          "exBuff": "6"
+          "exBuff": "6",
+          "effectiveExBuff": "6"
         },
         {
           "order": 4,
@@ -493,7 +532,8 @@
           "monsters": ["60000010"],
           "thumbnail": "MT_Singularity_4004006",
           "banner": "T_Singularity_4004006",
-          "exBuff": "4"
+          "exBuff": "4",
+          "effectiveExBuff": "4"
         }
       ]
     },
@@ -522,7 +562,8 @@
           "monsters": ["60000008"],
           "thumbnail": "MT_Singularity_4038004",
           "banner": "T_Singularity_4038004",
-          "exBuff": "1"
+          "exBuff": "1",
+          "effectiveExBuff": "8"
         },
         {
           "order": 1,
@@ -530,7 +571,8 @@
           "monsters": ["60000005"],
           "thumbnail": "MT_Singularity_4086020",
           "banner": "T_Singularity_4086020",
-          "exBuff": "8"
+          "exBuff": "8",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -538,7 +580,8 @@
           "monsters": ["60000001"],
           "thumbnail": "MT_Singularity_4014005",
           "banner": "T_Singularity_4014005",
-          "exBuff": "2"
+          "exBuff": "2",
+          "effectiveExBuff": "2"
         },
         {
           "order": 3,
@@ -546,7 +589,8 @@
           "monsters": ["60000012"],
           "thumbnail": "MT_Singularity_4004007",
           "banner": "T_Singularity_4004007",
-          "exBuff": "7"
+          "exBuff": "7",
+          "effectiveExBuff": "4"
         },
         {
           "order": 4,
@@ -554,7 +598,8 @@
           "monsters": ["60000014"],
           "thumbnail": "MT_Singularity_4004008",
           "banner": "T_Singularity_4004008",
-          "exBuff": "8"
+          "exBuff": "8",
+          "effectiveExBuff": "6"
         }
       ]
     },
@@ -583,7 +628,8 @@
           "monsters": ["60000007"],
           "thumbnail": "MT_Singularity_4034002",
           "banner": "T_Singularity_4034002",
-          "exBuff": "1"
+          "exBuff": "1",
+          "effectiveExBuff": "8"
         },
         {
           "order": 1,
@@ -591,7 +637,8 @@
           "monsters": ["60000006"],
           "thumbnail": "MT_Singularity_4044008",
           "banner": "T_Singularity_4044008",
-          "exBuff": "3"
+          "exBuff": "3",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -599,7 +646,8 @@
           "monsters": ["60000002"],
           "thumbnail": "MT_Singularity_4076011",
           "banner": "T_Singularity_4076011",
-          "exBuff": "6"
+          "exBuff": "6",
+          "effectiveExBuff": "6"
         },
         {
           "order": 3,
@@ -607,7 +655,8 @@
           "monsters": ["60000013"],
           "thumbnail": "MT_Singularity_4004006",
           "banner": "T_Singularity_4004006",
-          "exBuff": "5"
+          "exBuff": "5",
+          "effectiveExBuff": "5"
         },
         {
           "order": 4,
@@ -615,7 +664,8 @@
           "monsters": ["60000012"],
           "thumbnail": "MT_Singularity_4004007",
           "banner": "T_Singularity_4004007",
-          "exBuff": "4"
+          "exBuff": "4",
+          "effectiveExBuff": "4"
         }
       ]
     },
@@ -644,7 +694,8 @@
           "monsters": ["60000008"],
           "thumbnail": "MT_Singularity_4038004",
           "banner": "T_Singularity_4038004",
-          "exBuff": "7"
+          "exBuff": "7",
+          "effectiveExBuff": "8"
         },
         {
           "order": 1,
@@ -652,7 +703,8 @@
           "monsters": ["60000004"],
           "thumbnail": "MT_Singularity_4076005",
           "banner": "T_Singularity_4076005",
-          "exBuff": "3"
+          "exBuff": "3",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -660,7 +712,8 @@
           "monsters": ["60000001"],
           "thumbnail": "MT_Singularity_4014005",
           "banner": "T_Singularity_4014005",
-          "exBuff": "2"
+          "exBuff": "2",
+          "effectiveExBuff": "2"
         },
         {
           "order": 3,
@@ -668,7 +721,8 @@
           "monsters": ["60000011"],
           "thumbnail": "MT_Singularity_4004008",
           "banner": "T_Singularity_4004008",
-          "exBuff": "8"
+          "exBuff": "8",
+          "effectiveExBuff": "7"
         },
         {
           "order": 4,
@@ -676,7 +730,8 @@
           "monsters": ["60000013"],
           "thumbnail": "MT_Singularity_4004006",
           "banner": "T_Singularity_4004006",
-          "exBuff": "5"
+          "exBuff": "5",
+          "effectiveExBuff": "5"
         }
       ]
     },
@@ -705,7 +760,8 @@
           "monsters": ["60000009"],
           "thumbnail": "MT_Singularity_4024002",
           "banner": "T_Singularity_4024002",
-          "exBuff": "1"
+          "exBuff": "1",
+          "effectiveExBuff": "7"
         },
         {
           "order": 1,
@@ -713,7 +769,8 @@
           "monsters": ["60000006"],
           "thumbnail": "MT_Singularity_4044008",
           "banner": "T_Singularity_4044008",
-          "exBuff": "6"
+          "exBuff": "6",
+          "effectiveExBuff": "3"
         },
         {
           "order": 2,
@@ -721,7 +778,8 @@
           "monsters": ["60000003"],
           "thumbnail": "MT_Singularity_4076002",
           "banner": "T_Singularity_4076002",
-          "exBuff": "2"
+          "exBuff": "2",
+          "effectiveExBuff": "2"
         },
         {
           "order": 3,
@@ -729,7 +787,8 @@
           "monsters": ["60000015"],
           "thumbnail": "MT_Singularity_4004007",
           "banner": "T_Singularity_4004007",
-          "exBuff": "5"
+          "exBuff": "5",
+          "effectiveExBuff": "5"
         },
         {
           "order": 4,
@@ -737,7 +796,8 @@
           "monsters": ["60000011"],
           "thumbnail": "MT_Singularity_4004008",
           "banner": "T_Singularity_4004008",
-          "exBuff": "7"
+          "exBuff": "7",
+          "effectiveExBuff": "7"
         }
       ]
     }

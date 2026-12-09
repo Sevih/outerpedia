@@ -9,6 +9,7 @@ import {
   singularityBattleDays,
   singularityCycleWeeks,
   singularityExBuffOf,
+  singularityExBuffs,
   singularityExBuffTarget,
   singularityExCombos,
   singularityGroups,
@@ -232,9 +233,11 @@ describe('isSingularityBattleDay — la même horloge que la page', () => {
 });
 
 /**
- * EX Buff (patch du 20/11/2026) : il dépend du CRÉNEAU (semaine × jour), pas du
- * boss. Ancré sur un constat en jeu de Sevih : le vendredi 20/11/2026 (groupe 5),
- * Abomination Hunter Belial, EX Buff Water.
+ * EX Buff (patch du 20/11/2026) : la table le porte par CRÉNEAU (semaine × jour),
+ * mais le jeu applique celui de la première ligne du DONJON (`effectiveExBuff`) :
+ * un boss a le même EX toutes les semaines. Ancré sur deux constats en jeu de
+ * Sevih : le vendredi 20/11/2026 (groupe 5), Abomination Hunter Belial, EX Buff
+ * Water ; le mercredi 09/12/2026 (groupe 8), VI=E-11-A, Striker (le créneau dit Mage).
  */
 describe('singularityAppearancesAt — les prochaines apparitions d’un boss, avec leur EX Buff', () => {
   const BELIAL = '60000001';
@@ -270,6 +273,17 @@ describe('singularityAppearancesAt — les prochaines apparitions d’un boss, a
     expect(first.exBuff).toBe(buff);
   });
 
+  it('mercredi 09/12/2026 : VI=E-11-A, groupe 8, EX Buff Striker et non Mage du créneau (constaté en jeu)', () => {
+    const s = singularityStateAt(noon('2026-12-09'));
+    expect(s.week.group.id).toBe(8);
+    expect(s.today?.monsters[0]).toBe('60000009');
+    expect(singularityExBuffs()[s.today!.exBuff!]?.option).toBe('singularity_passive_ex_up_mage');
+    expect(singularityExBuffTarget(singularityExBuffOf(s.today!)!)).toEqual({
+      kind: 'class',
+      id: 'striker',
+    });
+  });
+
   it('en phase de récompense : aucune apparition le jour même, toutes à venir et un jour de combat', () => {
     const now = noon('2026-11-23'); // lundi : récompense (semaine ouverte le 18/11)
     expect(singularityStateAt(now).betweenWeeks).toBe(true);
@@ -294,17 +308,20 @@ describe('singularityAppearancesAt — les prochaines apparitions d’un boss, a
     const end = new Date(Date.parse('2026-11-20') + 7 * N * DAY_MS).toISOString().slice(0, 10);
     for (const a of list) expect(a.date >= '2026-11-20' && a.date < end, a.date).toBe(true);
     expect([...list].map((a) => a.date).sort()).toEqual(list.map((a) => a.date));
-    // L'EX Buff est celui du créneau.
+    // L'EX Buff est celui que le jeu applique, le même à chaque apparition.
     for (const a of list) expect(a.exBuff).toBe(singularityExBuffOf(a.boss));
+    expect(new Set(list.map((a) => a.exBuff)).size).toBe(1);
   });
 
-  it('le buff suit le créneau, pas le boss : Verdandi donne Striker (groupe 5) et Ranger (groupe 6)', () => {
+  it('le buff suit le donjon, pas le créneau : Verdandi donne Striker au groupe 6, où la table met Ranger', () => {
     const list = singularityAppearancesAt(VERDANDI, noon('2026-11-20'));
-    const byGroup = new Map(
-      list.map((a) => [a.group.id, a.exBuff && singularityExBuffTarget(a.exBuff)]),
-    );
-    expect(byGroup.get(5)).toEqual({ kind: 'class', id: 'striker' });
-    expect(byGroup.get(6)).toEqual({ kind: 'class', id: 'ranger' });
+    const g6 = list.find((a) => a.group.id === 6)!;
+    expect(singularityExBuffs()[g6.boss.exBuff!]?.option).toBe('singularity_passive_ex_up_speed');
+    for (const a of list)
+      expect(a.exBuff && singularityExBuffTarget(a.exBuff), `groupe ${a.group.id}`).toEqual({
+        kind: 'class',
+        id: 'striker',
+      });
   });
 
   it('sur un cycle, tous boss confondus : chaque jour de combat exactement une fois', () => {
@@ -327,6 +344,13 @@ describe('EX Buff — résolution et cible', () => {
 
   it('sans `exBuff` dans la donnée (d’avant patch), aucun buff', () => {
     expect(singularityExBuffOf({ order: 0, dungeon: '1', monsters: ['1'] })).toBeUndefined();
+  });
+
+  it('`effectiveExBuff` l’emporte sur le créneau ; sans lui (donnée d’avant le 09/12), le créneau', () => {
+    const [a, b] = Object.keys(singularityExBuffs());
+    const boss = { order: 0, dungeon: '1', monsters: ['1'], exBuff: a };
+    expect(singularityExBuffOf(boss)).toBe(singularityExBuffs()[a]);
+    expect(singularityExBuffOf({ ...boss, effectiveExBuff: b })).toBe(singularityExBuffs()[b]);
   });
 
   it('lit la cible dans l’option du jeu : élément, ou classe nommée par son rôle', () => {
@@ -395,11 +419,12 @@ describe('singularityExCombos / singularityActiveComboAt — C29', () => {
     }
   });
 
-  it('Verdandi (lumière, 60000011) : Striker ET Ranger — le buff suit le créneau, pas le boss', () => {
-    const targets = singularityExCombos('60000011').map((c) => c.target.id);
-    expect(targets).toContain('striker');
-    expect(targets).toContain('ranger');
-    expect(targets.length).toBeGreaterThan(1);
+  it('Verdandi (lumière, 60000011) : Striker seul — le jeu applique l’EX du donjon, pas du créneau', () => {
+    expect(singularityExCombos('60000011').map((c) => c.target.id)).toEqual(['striker']);
+  });
+
+  it('une combinaison par boss : 15 boss, 15 combinaisons (32 créneaux distincts dans la table)', () => {
+    for (const id of bosses) expect(singularityExCombos(id), id).toHaveLength(1);
   });
 
   it('un monstre hors rotation n’a aucune combinaison', () => {

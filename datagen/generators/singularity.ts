@@ -28,10 +28,20 @@
  *
  * Les paliers E…EX+++ (SingularityGradeTemplet) vivent déjà sur
  * `encounters.json` (`DungeonRef.ranks`) — pas dupliqués ici. Le BUFF EX
- * (patch du 20/11/2026), lui, n'est pas un passif de palier : il dépend du
- * CRÉNEAU de rotation (`SingularityDungeonGroupTemplet.BossRankBuffGroupID`,
- * un même donjon n'a pas le même buff d'une semaine à l'autre) — il sort donc
+ * (patch du 20/11/2026), lui, n'est pas un passif de palier : la table le
+ * porte par CRÉNEAU de rotation (`SingularityDungeonGroupTemplet.BossRankBuffGroupID`,
+ * un même donjon n'y a pas le même buff d'une semaine à l'autre) — il sort donc
  * ici, en glossaire `exBuffs` référencé par `SingularityBoss.exBuff`.
+ *
+ * MAIS LE CLIENT N'APPLIQUE PAS LE CRÉNEAU : il retrouve la ligne d'un donjon par
+ * `GetSingularityDungeonGroupTempletByDungeonID` (`FirstOrDefault` sur les
+ * valeurs du dictionnaire, donc la PREMIÈRE ligne de la table pour ce donjon),
+ * pour l'affichage comme pour le combat. L'EX réellement actif d'un boss est
+ * donc fixe, quelle que soit la semaine : `SingularityBoss.effectiveExBuff`.
+ * Constat de Sevih le 09/12/2026 sur VI=E-11-A (créneau Mage, jeu Striker = la
+ * 1re ligne du donjon 75000109). `exBuff` (le créneau) reste dans la donnée :
+ * fidélité aux tables, et retour en arrière par la seule donnée si le client
+ * est corrigé.
  */
 import type { LangDict } from '../lib/lang';
 import { slugEnum } from '../lib/enums';
@@ -52,15 +62,22 @@ export interface SingularityBoss {
   /** Sprites de la table (vignette/bannière — nommés d'après le boss SOURCE). */
   thumbnail?: string;
   banner?: string;
-  /** Buff EX de ce créneau (`BossRankBuffGroupID` — réf `SingularityData.exBuffs`). */
+  /** Buff EX de ce créneau dans la table (`BossRankBuffGroupID` — réf `SingularityData.exBuffs`). */
   exBuff?: string;
+  /**
+   * Buff EX APPLIQUÉ par le jeu : celui de la PREMIÈRE ligne de la table pour ce
+   * donjon (le client ne lit pas le créneau, cf. en-tête). Même glossaire.
+   * Absent d'une donnée générée avant le 09/12/2026.
+   */
+  effectiveExBuff?: string;
 }
 
 /**
  * BUFF EX (`SingularityBossRankBuffTemplet`) : au palier d'activation, les
  * héros d'un élément ou d'une classe désignés par le boss gagnent un bonus de
- * dégâts (« All Fire allies' Damage +200% »). Choisi en Mock Battle, imposé
- * par le créneau en combat classé.
+ * dégâts (« All Fire allies' Damage +200% »). Le jeu applique celui de la
+ * première ligne du donjon (`SingularityBoss.effectiveExBuff`), pas celui du
+ * créneau.
  */
 export interface SingularityExBuff {
   /** Palier d'activation : `RankName` du rang `BuffActiveRank` (« EX »). */
@@ -186,8 +203,10 @@ export function buildSingularity(): SingularityData {
   const tsys = loadTextIndex('TextSystem');
   const dungeonById = indexBy(loadTable('DungeonTemplet'));
   const spawnsByGroup = groupBy(loadTable('DungeonSpawnTemplet'), 'GroupID');
-  const dungeonGroups = groupBy(loadTable('SingularityDungeonGroupTemplet'), 'GroupID');
+  const dungeonGroupRows = loadTable('SingularityDungeonGroupTemplet');
+  const dungeonGroups = groupBy(dungeonGroupRows, 'GroupID');
   const exBuffs = buildExBuffs(tsys);
+  const effectiveEx = firstExBuffByDungeon(dungeonGroupRows);
 
   /** Monstres spawnés d'un donjon (traversée partagée — cf. encounters). */
   const monstersOf = (dungeonId: string): string[] =>
@@ -221,6 +240,8 @@ export function buildSingularity(): SingularityData {
           if (exBuffs[ex]) boss.exBuff = ex;
           else console.warn(`⚠ singularity : buff EX ${ex} (donjon ${g.DungeonID}) introuvable.`);
         }
+        const eff = effectiveEx.get(g.DungeonID ?? '');
+        if (eff && exBuffs[eff]) boss.effectiveExBuff = eff;
         return boss;
       })
       .sort((a, b) => a.order - b.order);
@@ -242,6 +263,22 @@ export function buildSingularity(): SingularityData {
   if (anchor) schedule.anchor = anchor;
   for (const w of singularityWarnings({ schedule, groups })) console.warn(w);
   return { schedule, groups, exBuffs };
+}
+
+/**
+ * EX Buff APPLIQUÉ par donjon : `BossRankBuffGroupID` de la PREMIÈRE ligne de
+ * `SingularityDungeonGroupTemplet` qui porte ce donjon, dans l'ordre de la table
+ * (celui du chargement du client : `m_dicSingularityDungeonGroupTemplet.Values`
+ * puis `FirstOrDefault`, cf. en-tête). Pure.
+ */
+export function firstExBuffByDungeon(
+  rows: readonly { DungeonID?: string; BossRankBuffGroupID?: string }[],
+): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const r of rows)
+    if (r.DungeonID && r.BossRankBuffGroupID && !out.has(r.DungeonID))
+      out.set(r.DungeonID, r.BossRankBuffGroupID);
+  return out;
 }
 
 /**

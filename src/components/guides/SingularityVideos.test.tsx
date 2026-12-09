@@ -2,7 +2,10 @@
  * Galerie vidéo d'un guide Dimensional Singularity (C29) — le rendu remplace la
  * capture (pas de `pnpm dev` pour les lots). L'horloge est FIGÉE à un jour de
  * combat tiré de la donnée (l'horloge de la rotation), jamais une date en dur :
- * le jour où Verdandi (lumière, 60000011, plusieurs EX Buff) combat.
+ * le jour où Verdandi (lumière, 60000011) combat. Le jeu n'applique qu'un EX par
+ * boss (celui de son donjon, depuis le constat du 09/12/2026) : la donnée réelle
+ * ne donne plus qu'une combinaison, la seconde (`OTHER`, Ranger, une cible que la
+ * table met sur un créneau de Verdandi) est posée à la main pour tester le rangement.
  */
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -10,6 +13,7 @@ import { getT } from '@/i18n';
 import {
   singularityActiveComboAt,
   singularityAppearancesAt,
+  singularityExBuffs,
   singularityExCombos,
 } from '@/lib/data/singularity';
 import {
@@ -31,10 +35,15 @@ function battleDayOf(monsterId: string): Date {
 }
 
 const NOW = battleDayOf(VERDANDI);
-const COMBOS = singularityExCombos(VERDANDI);
 const ACTIVE = singularityActiveComboAt(VERDANDI, NOW)!;
-/** Une combinaison du boss qui n'est PAS l'active. */
-const OTHER = COMBOS.find((c) => c.target.id !== ACTIVE.target.id)!;
+/** Une combinaison qui n'est PAS l'active (posée à la main, cf. en-tête). */
+const OTHER = {
+  ...ACTIVE,
+  target: { kind: 'class' as const, id: 'ranger' },
+  buff: Object.values(singularityExBuffs()).find((b) => b.option.endsWith('_ex_up_speed'))!,
+};
+/** Les combinaisons dans l'ordre des cibles : Striker puis Ranger. */
+const COMBOS = [...singularityExCombos(VERDANDI), { target: OTHER.target, buff: OTHER.buff }];
 
 const yt = (id: string, title: string, ex?: string): SingularityVideoItem => ({
   platform: 'youtube',
@@ -119,7 +128,11 @@ describe('SingularityVideosView — rendu sur une date figée', () => {
   });
 
   it('en : mêmes libellés traduits, aucune clé brute', async () => {
-    const html = await render('en', VIDEOS);
+    // Sans la vidéo de l'autre combinaison : sa carte dit « No video yet ».
+    const html = await render(
+      'en',
+      VIDEOS.filter((v) => v.id !== 'oth1'),
+    );
     const out = text(html);
     expect(out).toContain('Videos by EX Buff');
     expect(out).toContain('Active this week · Today');

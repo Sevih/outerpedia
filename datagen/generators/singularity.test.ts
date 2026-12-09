@@ -11,6 +11,7 @@ import singularityData from '../../data/generated/singularity.json';
 import encountersData from '../../data/generated/encounters.json';
 import monstersData from '../../data/generated/monsters.json';
 import {
+  firstExBuffByDungeon,
   singularityWarnings,
   type SingularityBoss,
   type SingularityData,
@@ -86,6 +87,49 @@ describe('singularity.json — invariants structurels', () => {
         `groupe ${g.id}`,
       ).toEqual(orders);
     }
+  });
+});
+
+describe('EX Buff appliqué — la première ligne du donjon (client : FirstOrDefault)', () => {
+  it('firstExBuffByDungeon garde la première ligne d’un donjon, dans l’ordre de la table', () => {
+    const rows = [
+      { DungeonID: '75000109', BossRankBuffGroupID: '7' },
+      { DungeonID: '75000110', BossRankBuffGroupID: '4' },
+      { DungeonID: '75000109', BossRankBuffGroupID: '8' },
+      { DungeonID: '75000111', BossRankBuffGroupID: '' },
+      { DungeonID: '75000111', BossRankBuffGroupID: '6' },
+    ];
+    expect(Object.fromEntries(firstExBuffByDungeon(rows))).toEqual({
+      '75000109': '7',
+      '75000110': '4',
+      '75000111': '6',
+    });
+  });
+
+  it('donnée committée : chaque boss porte un `effectiveExBuff` du glossaire, le même pour un même donjon', () => {
+    const byDungeon = new Map<string, string>();
+    for (const g of sing.groups)
+      for (const b of g.bosses) {
+        expect(b.effectiveExBuff, `donjon ${b.dungeon}`).toBeDefined();
+        expect(sing.exBuffs?.[b.effectiveExBuff!], `buff ${b.effectiveExBuff}`).toBeDefined();
+        const seen = byDungeon.get(b.dungeon);
+        if (seen) expect(b.effectiveExBuff, `donjon ${b.dungeon}`).toBe(seen);
+        else byDungeon.set(b.dungeon, b.effectiveExBuff!);
+      }
+  });
+
+  it('l’EX appliqué d’un donjon est le créneau de sa première apparition (groupes croissants)', () => {
+    const first = new Map<string, string | undefined>();
+    for (const g of sing.groups)
+      for (const b of [...g.bosses].sort((x, y) => x.order - y.order))
+        if (!first.has(b.dungeon)) first.set(b.dungeon, b.exBuff);
+    for (const g of sing.groups)
+      for (const b of g.bosses) expect(b.effectiveExBuff, b.dungeon).toBe(first.get(b.dungeon));
+  });
+
+  it('VI=E-11-A (75000109) : Striker, constaté en jeu le 09/12/2026', () => {
+    const boss = sing.groups.flatMap((g) => g.bosses).find((b) => b.dungeon === '75000109')!;
+    expect(sing.exBuffs?.[boss.effectiveExBuff!]?.option).toBe('singularity_passive_ex_up_attack');
   });
 });
 

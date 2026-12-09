@@ -36,8 +36,15 @@ export interface SingularityBoss {
   monsters: string[];
   thumbnail?: string;
   banner?: string;
-  /** Buff EX du créneau (réf `singularityExBuffs()`) — absent d'une donnée d'avant le 20/11/2026. */
+  /** Buff EX du créneau dans la table (réf `singularityExBuffs()`) — absent d'une donnée d'avant le 20/11/2026. */
   exBuff?: string;
+  /**
+   * Buff EX APPLIQUÉ par le jeu : celui de la première ligne de la table pour ce
+   * donjon, le même toutes les semaines (le client ne lit pas le créneau ;
+   * constat du 09/12/2026, cf. `datagen/generators/singularity.ts`). Absent d'une
+   * donnée d'avant le 09/12/2026 : on retombe alors sur `exBuff`.
+   */
+  effectiveExBuff?: string;
 }
 
 /**
@@ -246,9 +253,13 @@ export function singularityExBuffs(): Record<string, SingularityExBuff> {
   return raw.exBuffs ?? {};
 }
 
-/** Buff EX d'un créneau, résolu — `undefined` sans buff dans la donnée (donnée d'avant patch). */
+/**
+ * Buff EX d'un boss tel que le jeu l'applique (`effectiveExBuff`, à défaut celui
+ * du créneau), résolu — `undefined` sans buff dans la donnée (donnée d'avant patch).
+ */
 export function singularityExBuffOf(boss: SingularityBoss): SingularityExBuff | undefined {
-  return boss.exBuff ? singularityExBuffs()[boss.exBuff] : undefined;
+  const id = boss.effectiveExBuff ?? boss.exBuff;
+  return id ? singularityExBuffs()[id] : undefined;
 }
 
 /** Ce que vise un buff EX : un élément ou une classe (slugs de `img.element` / `img.klass`). */
@@ -318,7 +329,9 @@ export interface SingularityExCombo {
 /**
  * Les combinaisons boss × EX Buff du monstre `monsterId` (le `bossId` d'un
  * guide), DÉRIVÉES des groupes : chaque créneau dont le boss (`monsters[0]`) est
- * ce monstre apporte la cible de son buff, une fois par cible.
+ * ce monstre apporte la cible de son buff, une fois par cible. Le jeu appliquant
+ * l'EX du donjon et non celui du créneau (`singularityExBuffOf`), un boss n'en a
+ * qu'une depuis le 09/12/2026 ; la forme en liste reste, au cas où.
  *
  * Ordre : celui de la CIBLE (`SINGULARITY_EX_TARGETS`, éléments puis classes),
  * pas celui d'apparition dans le cycle — l'ordre du cycle dépend de l'ancre et
@@ -384,7 +397,7 @@ export interface SingularityAppearance {
   date: string;
   group: SingularityGroup;
   boss: SingularityBoss;
-  /** Buff EX du créneau — absent d'une donnée d'avant le 20/11/2026. */
+  /** Buff EX appliqué ce jour-là (`singularityExBuffOf`) — absent d'une donnée d'avant le 20/11/2026. */
   exBuff?: SingularityExBuff;
   state: 'today' | 'upcoming';
 }
