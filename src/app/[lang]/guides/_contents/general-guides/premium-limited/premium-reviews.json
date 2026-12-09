@@ -807,6 +807,37 @@
           "pvp": "4"
         }
       }
+    },
+    {
+      "name": "Santa Sweetheart Luna",
+      "review": {
+        "en": "An {E/Earth} damage dealer with Damage Limit and immunity to many forms of crowd control: {D/FROZEN}, {D/BT_STONE}, {D/BT_STUN} and {D/SILENCED}. 4-star gives her more protection against debuffs, mostly helping her in arena. 5-star is her most important transcend, it greatly increases her damage with extra penetration, access to burst 3 and grants element advantage against {E/Light} and {E/Dark}. Her {B/GIFT_BOX} boosts her damage output as the fight goes on. 6-star increases the speed at which it stacks and grants her extra attacks when it reaches 10 by her 4th turn.",
+        "jp": "ダメージリミットを持ち、{D/FROZEN}、{D/BT_STONE}、{D/BT_STUN}、{D/SILENCED}といった多くの種類の crowd control に対する免疫を持つ、{E/Earth}のダメージディーラーです。4★になるとデバフに対する耐性がさらに高まり、主にアリーナでの活躍に役立ちます。 5★は彼女にとって最も重要な超越であり、追加の貫通効果でダメージを大幅に増加させ、バースト3を解放し、{E/Light}および{E/Dark}に対して属性優位を付与します。{B/GIFT_BOX}★は、戦闘が進むにつれて彼女のダメージ出力を高めます。 6★ではスタック速度が向上し、4ターン目までにスタックが10に達すると追加攻撃が発生する。",
+        "kr": "‘데미지 리미트’를 갖추고 있으며, 다양한 형태의 군중 제어 효과({D/FROZEN}, {D/BT_STONE}, {D/BT_STUN}, {D/SILENCED})에 면역인 {E/Earth} 데미지 딜러입니다. 4성 등급은 디버프에 대한 내성을 더욱 강화해 주며, 이는 주로 아레나에서 큰 도움이 됩니다. 5성 승급은 그녀에게 가장 중요한 승급 단계로, 추가 관통력을 통해 대미지를 크게 증가시키고, 버스트 3을 사용할 수 있게 하며, {E/Light}과 {E/Dark}에 대해 원소 이점을 부여합니다. {B/GIFT_BOX}성 승급은 전투가 진행될수록 그녀의 대미지 생산량을 높여줍니다. 6성 트랜센던트는 스택이 쌓이는 속도를 높여주며, 4턴째에 스택이 10에 도달하면 추가 공격을 수행할 수 있게 해줍니다.",
+        "zh": "一位拥有“伤害上限”且对多种控制效果免疫的{E/Earth}号输出角色：{D/FROZEN}、{D/BT_STONE}、{D/BT_STUN}和{D/SILENCED}。4星能进一步增强她对抗减益效果的防护能力，这在竞技场中尤为有用。 5星是她最重要的超脱，它通过额外的穿透大幅提升她的伤害，解锁爆发3，并赋予她对{E/Light}和{E/Dark}元素的相克优势。她的{B/GIFT_BOX}级超脱则能随着战斗的进行提升她的伤害输出。 6星提升了层数叠加速度，并在第4回合达到10层时赋予她额外攻击。",
+        "fr": "Une attaquante infligeant {E/Earth} de dégâts, dotée de « Limite de dégâts » et d’une immunité face à de nombreuses formes de contrôle de foule : {D/FROZEN}, {D/BT_STONE}, {D/BT_STUN} et {D/SILENCED}. Son niveau 4-étoiles lui confère une meilleure protection contre les affaiblissements, ce qui l’aide surtout dans l’arène. Le niveau 5 étoiles est sa transcendance la plus importante : elle augmente considérablement ses dégâts grâce à une pénétration supplémentaire, lui donne accès à la capacité « Burst 3 » et lui confère un avantage élémentaire contre les niveaux {E/Light} et {E/Dark}. Son niveau {B/GIFT_BOX} augmente ses dégâts au fur et à mesure que le combat avance. Le niveau 6 augmente la vitesse à laquelle les charges s’accumulent et lui confère des attaques supplémentaires lorsqu’elle atteint 10 charges dès son 4e tour.",
+        "es": "Una personaje que inflige {E/Earth} de daño, con «Límite de daño» e inmunidad a muchas formas de control de masas: {D/FROZEN}, {D/BT_STONE}, {D/BT_STUN} y {D/SILENCED}. El nivel de 4 estrellas le proporciona mayor protección frente a los efectos negativos, lo que le resulta especialmente útil en la arena. La transcidencia de 5 estrellas es la más importante para ella, ya que aumenta considerablemente su daño con penetración adicional, le da acceso al «burst» 3 y le otorga ventaja elemental frente a las transcidencias de {E/Light} y {E/Dark}. Su transcidencia de {B/GIFT_BOX} potencia su producción de daño a medida que avanza el combate. La transcender de 6 estrellas aumenta la velocidad a la que se acumula y le otorga ataques adicionales cuando alcanza el nivel 10 en su cuarto turno."
+      },
+      "recommendedPve": "5 to 6",
+      "recommendedPvp": "4 to 5",
+      "impact": {
+        "3": {
+          "pve": "3",
+          "pvp": "3"
+        },
+        "4": {
+          "pve": "3",
+          "pvp": "4"
+        },
+        "5": {
+          "pve": "5",
+          "pvp": "4"
+        },
+        "6": {
+          "pve": "4",
+          "pvp": "3"
+        }
+      }
     }
   ]
 }
