@@ -42,7 +42,8 @@ export interface TrackerBossCard {
 }
 
 /**
- * EX Buff d'un créneau de Singularity, cible résolue au serveur : icône de
+ * EX Buff d'un boss de Singularity (celui que le jeu applique : il suit le
+ * donjon, pas le créneau), cible résolue au serveur : icône de
  * l'élément ou de la classe visés (absente pour une option inconnue),
  * « EX Buff · <cible> » et la `desc` du jeu, dans la langue.
  */
@@ -63,7 +64,7 @@ export interface TrackerBossTables {
   singularityGuides: Record<string, TrackerGuideLink>;
   /** Fiche par boss de Singularity (id du monstre). */
   singularityBosses: Record<string, TrackerBossCard>;
-  /** EX Buff par id de buff (`SingularityBoss.exBuff` du créneau). */
+  /** EX Buff par id de buff (`SingularityBoss.effectiveExBuff`, à défaut `exBuff`). */
   singularityExBuffs: Record<string, TrackerExBuff>;
 }
 

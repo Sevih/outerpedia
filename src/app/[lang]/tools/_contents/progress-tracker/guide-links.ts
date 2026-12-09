@@ -206,8 +206,9 @@ export function singularityBossCards(lang: Lang, t: TFunction): Record<string, T
 
 /**
  * EX Buff par id de buff, cible résolue (icône, « EX Buff · <cible> », `desc` du
- * jeu) — mêmes clés que `ExBuffBadge`. Le buff dépend du CRÉNEAU : le client lit
- * l'id dans le créneau du jour (`SingularityBoss.exBuff`) et prend l'entrée ici.
+ * jeu) — mêmes clés que `ExBuffBadge`. Le buff suit le DONJON (pas le créneau) :
+ * le client lit l'id sur le boss du jour (`SingularityBoss.effectiveExBuff`, à
+ * défaut `exBuff`) et prend l'entrée ici.
  */
 export function singularityExBuffLabels(lang: Lang, t: TFunction): Record<string, TrackerExBuff> {
   const label = t('guides.singularity.ex_buff.label');
