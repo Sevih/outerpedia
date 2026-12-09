@@ -5117,11 +5117,21 @@
     ]
   },
   "2700021": {
+    "rank": "A",
+    "rankPvp": "A",
     "role": "support",
     "skillPriority": {
       "first": 3,
       "second": 2,
       "ultimate": 1
+    },
+    "rankByTranscend": {
+      "6": "B",
+      "9": "A"
+    },
+    "roleByTranscend": {
+      "6": "support",
+      "9": "support"
     },
     "videos": [
       {
