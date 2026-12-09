@@ -211,10 +211,13 @@ describe('tables de Singularity : fiches et EX Buff', () => {
       }
   });
 
-  it('chaque EX Buff porté par un créneau est résolu (cible et `desc` dans la langue)', async () => {
+  it('chaque EX Buff d’un boss (`effectiveExBuff` et `exBuff`) est résolu (cible et `desc` dans la langue)', async () => {
     const t = await getT('fr');
     const labels = singularityExBuffLabels('fr', t);
-    const ids = new Set(singularityGroups().flatMap((g) => g.bosses.map((b) => b.exBuff)));
+    // Le client lit `effectiveExBuff` et retombe sur `exBuff` : les deux ids doivent se résoudre.
+    const ids = new Set(
+      singularityGroups().flatMap((g) => g.bosses.flatMap((b) => [b.effectiveExBuff, b.exBuff])),
+    );
     for (const id of ids) {
       if (!id) continue;
       expect(labels[id].label.startsWith(t('guides.singularity.ex_buff.label'))).toBe(true);
