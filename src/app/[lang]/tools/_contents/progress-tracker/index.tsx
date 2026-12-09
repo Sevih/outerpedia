@@ -158,7 +158,7 @@ export default async function ProgressTracker({ lang }: { lang: Lang }) {
   // l'auto-détection reste juste même sur une page servie depuis le cache.
   const windows = playableWindowsFrom(serverNow());
   // Le guide et la fiche du boss de chaque fenêtre, ceux de chaque boss de
-  // Singularity, l'EX Buff de chaque créneau et les guides fixes sont des
+  // Singularity, l'EX Buff par id de buff et les guides fixes sont des
   // DONNÉES STABLES : le client choisit l'entrée « en cours » avec son horloge.
   const seasonWindows: SeasonWindows = {
     'joint-challenge': seasonBossCards(

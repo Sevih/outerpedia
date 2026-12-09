@@ -48,7 +48,7 @@ export function ProgressTrackerBrowser({
    */
   seasonWindows: SeasonWindows;
   /**
-   * Guides fixes, guide / fiche par boss de Singularity et EX Buff par créneau
+   * Guides fixes, guide / fiche par boss de Singularity et EX Buff par id de buff
    * — tables stables ; le boss du jour se choisit au client, la rotation tourne
    * à minuit UTC.
    */

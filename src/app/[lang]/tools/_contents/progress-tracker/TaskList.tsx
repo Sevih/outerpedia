@@ -66,7 +66,7 @@ function GuideLinkIcon({ guide, labels }: { guide: TrackerGuideLink; labels: Tra
 
 /**
  * Fiche du boss en cours, après le libellé : portrait, puis élément et classe
- * empilés, puis l'EX Buff du créneau (Singularity). Pas de lien ni de geste
+ * empilés, puis l'EX Buff du boss (Singularity). Pas de lien ni de geste
  * propre : un clic remonte à la ligne (+1), comme sur le libellé. Le portrait
  * porte seul le nom du boss (le libellé dit le MODE) → `alt` descriptif.
  */
