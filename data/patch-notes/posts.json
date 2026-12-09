@@ -1,6 +1,36 @@
 {
   "posts": [
     {
+      "id": 12721,
+      "date": "2026-12-09",
+      "modified": "2026-12-09T05:04:15",
+      "slug": "notice-12-9-wed-rolling-patch",
+      "lang": "en",
+      "type": "notice",
+      "title": "[Notice] 12/9 (Wed) Rolling Patch",
+      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/548f09f13ebc61b3.webp\" alt=\"\"></figure>\n\n\n\n<p>Dear Masters,</p>\n\n\n\n<p>We’ll roll out a patch to address the issues listed below. The game will remain available during the rollout.</p>\n\n\n\n<p>◈ Patch Schedule<br>12/9 (Wed) 05:00 ~ 06:00 (UTC)</p>\n\n\n\n<p>◈ Issues to Be Fixed<br>1. Some enemy skill tooltips display effects that differ from their actual effects in Origin Story Season 1 on Very Hard difficulty.<br>2. Combat stops progressing in Stage 9-4 of Origin Story Season 1 on Very Hard difficulty.<br>3. Players are unable to progress through Stage 8-3 of Origin Story Season 1 on Very Hard difficulty.<br>4. Combat stops progressing when Eliza is Taunted in Stage 1-2 on Hard during Week 1 of [Critical Christmas Special!].<br>5. Under certain conditions, heroes may appear black in battle when [Santa Sweetheart Luna] is on the team.<br>6. Some UI text appears in Korean regardless of the selected language.</p>\n\n\n\n<p>We apologize for the inconvenience.</p>\n\n\n\n<p>Thank you.</p>\n"
+    },
+    {
+      "id": 12720,
+      "date": "2026-12-09",
+      "modified": "2026-12-09T05:02:24",
+      "slug": "%ea%b3%b5%ec%a7%80-12-9%ec%88%98-%eb%ac%b4%ec%a0%90%ea%b2%80-%ed%8c%a8%ec%b9%98-%ec%95%88%eb%82%b4",
+      "lang": "kr",
+      "type": "notice",
+      "title": "[공지] 12/9(수) 무점검 패치 안내",
+      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/621af36733a8d627.webp\" alt=\"\"></figure>\n\n\n\n<p>안녕하세요, 오너 여러분.<br>GM 아메입니다.</p>\n\n\n\n<p>아래 현상을 수정하기 위해 무점검 패치를 진행할 예정입니다.</p>\n\n\n\n<p>◈ 패치 일정<br>12/9(수) 14:00 ~ 15:00 (KST)</p>\n\n\n\n<p>◈ 수정 항목<br>1. 오리진 스토리 시즌 1 베리 하드 난이도에서 일부 적의 스킬 효과 툴팁이 실제 효과와 다르게 표시되는 현상<br>2. 오리진 스토리 시즌 1 베리 하드 9-4 스테이지에서 전투 진행이 멈추는 현상<br>3. 오리진 스토리 시즌 1 베리 하드 8-3 스테이지를 진행할 수 없는 현상<br>4. 특별기획! 크리티컬 크리스마스 1주차 하드 1-2 스테이지에서 엘리제에게 도발이 적용되면 전투 진행이 멈추는 현상<br>5. 산타 걸프렌드 루나를 편성한 전투 중 일부 상황에서 동료들이 검게 표시되는 현상<br>6. 일부 UI 문구가 설정한 언어와 다르게 한국어로 표시되는 현상</p>\n\n\n\n<p>게임 이용에 불편을 드려 죄송합니다.</p>\n\n\n\n<p>감사합니다.</p>\n"
+    },
+    {
+      "id": 12722,
+      "date": "2026-12-09",
+      "modified": "2026-12-09T05:04:15",
+      "slug": "%e3%80%90%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b%e3%80%91%e3%83%87%e3%83%bc%e3%82%bf%e6%9b%b4%e6%96%b0%e4%bd%9c%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b12-9",
+      "lang": "jp",
+      "type": "notice",
+      "title": "【お知らせ】データ更新作業のお知らせ(12/9)",
+      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/f50b9aec4b98cb8e.webp\" alt=\"\"></figure>\n\n\n\n<p>マスターの皆様、こんにちは。<br>GMあめです。</p>\n\n\n\n<p>下記の不具合を修正するため、メンテナンスを伴わないデータ更新作業を実施いたします。</p>\n\n\n\n<p>◈ データ更新実施日時<br>12/9(水) 14:00 ～ 15:00 (JST)</p>\n\n\n\n<p>◈ 修正内容<br>1. 【オリジンストーリー】シーズン1の【ベリーハード】難易度で、一部の敵のスキル効果が、ツールチップ上では実際の効果と異なる内容で表示される現象<br>2. 【オリジンストーリー】シーズン1の【ベリーハード】難易度のステージ9-4で、戦闘が進行しなくなる現象<br>3. 【オリジンストーリー】シーズン1の【ベリーハード】難易度のステージ8-3を進行できない現象<br>4. 【特別企画！クリティカル・クリスマス】1週目の【ハード】ステージ1-2で、【エリーゼ】に【挑発】が適用されると戦闘が進行しなくなる現象<br>5. 【サンタな彼女・ルナ】を編成した戦闘で、特定の状況下で仲間が黒く表示される現象<br>6. 設定した言語にかかわらず、一部のUIテキストが韓国語で表示される現象</p>\n\n\n\n<p>マスターの皆様にはご不便をおかけし、誠に申し訳ございません。</p>\n\n\n\n<p>今後とも『アウタープレーン』をよろしくお願いいたします。</p>\n"
+    },
+    {
       "id": 12659,
       "date": "2026-12-08",
       "modified": "2026-12-09T02:51:25",
