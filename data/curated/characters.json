@@ -4948,11 +4948,23 @@
     }
   },
   "2000125": {
+    "rank": "S",
+    "rankPvp": "A",
     "role": "dps",
     "skillPriority": {
       "first": 3,
       "second": 2,
       "ultimate": 1
+    },
+    "rankByTranscend": {
+      "3": "B",
+      "6": "A",
+      "9": "S"
+    },
+    "roleByTranscend": {
+      "3": "dps",
+      "6": "dps",
+      "9": "dps"
     },
     "videos": [
       {
