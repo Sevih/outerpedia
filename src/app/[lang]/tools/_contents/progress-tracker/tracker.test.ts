@@ -634,8 +634,8 @@ describe('fiche du boss en cours (choisie par l’horloge du client)', () => {
     expect(taskBossCard('dimensional-singularity', SING_OFF, {}, bosses, exBuffs)).toBeUndefined();
   });
 
-  it('Singularity : l’EX Buff suit le CRÉNEAU, pas le boss', () => {
-    // Un boss qui revient sur le cycle avec deux buffs différents.
+  it('Singularity : l’EX Buff est celui que le jeu applique (le donjon), pas le créneau de la table', () => {
+    // Un boss que la table met sur des créneaux à buffs différents.
     const sample = singularityStateAt(new Date(SING_ON)).today!;
     const monster = singularityGroups()
       .flatMap((g) => g.bosses.map((b) => b.monsters[0]))
@@ -656,8 +656,10 @@ describe('fiche du boss en cours (choisie par l’horloge du client)', () => {
         exBuffs,
       );
       expect(got?.card.name).toBe(monster);
-      expect(got?.exBuff?.label).toBe(a.boss.exBuff);
+      expect(got?.exBuff?.label).toBe(a.boss.effectiveExBuff);
     }
+    // Le même à chaque apparition (constat du 09/12/2026).
+    expect(new Set(appearances.map((a) => a.boss.effectiveExBuff)).size).toBe(1);
   });
 
   it('Singularity : un créneau sans buff connu → fiche sans EX Buff (pas de place vide)', () => {

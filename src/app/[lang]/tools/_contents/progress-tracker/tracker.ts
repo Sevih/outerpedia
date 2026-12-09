@@ -194,8 +194,8 @@ export function taskGuideLink(
  * Fiche du boss EN COURS d'une tâche, choisie comme `taskGuideLink` par
  * l'horloge du client : World Boss, Joint Challenge et guild raid → la fiche de
  * la fenêtre ouverte (aucune hors fenêtre, même si un réglage manuel force la
- * tâche) ; Singularity → le boss du jour et l'EX Buff de SON créneau (aucune
- * fiche un jour de récompense, aucun buff si le créneau n'en porte pas).
+ * tâche) ; Singularity → le boss du jour et l'EX Buff que le jeu lui applique (aucune
+ * fiche un jour de récompense, aucun buff si la donnée n'en porte pas).
  */
 export function taskBossCard(
   taskId: string,
@@ -212,7 +212,9 @@ export function taskBossCard(
     const today = singularityStateAt(new Date(now)).today;
     const card = today ? singularityBosses[today.monsters[0]] : undefined;
     if (!card) return undefined;
-    const exBuff = today?.exBuff ? singularityExBuffs[today.exBuff] : undefined;
+    // L'EX que le jeu applique (celui du donjon), à défaut celui du créneau de la table.
+    const exId = today?.effectiveExBuff ?? today?.exBuff;
+    const exBuff = exId ? singularityExBuffs[exId] : undefined;
     return exBuff ? { card, exBuff } : { card };
   }
   return undefined;
