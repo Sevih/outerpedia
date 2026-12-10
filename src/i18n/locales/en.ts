@@ -915,6 +915,7 @@ const en = {
   // entrées sont le repli, et la seule source possible côté FR.
   'guides.difficulty.title': 'Difficulty',
   'guides.difficulty.stage': 'Stage {n}',
+  'guides.difficulty.tier': 'Tier {n}',
   'guides.difficulty.stage_range': 'Stage {from}–{to}',
   'guides.difficulty.normal': 'Normal',
   'guides.difficulty.hard': 'Hard',

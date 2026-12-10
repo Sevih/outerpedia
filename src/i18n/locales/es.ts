@@ -921,6 +921,7 @@ const es: Record<TranslationKey, string> = {
   // entrées sont le repli, et la seule source possible côté FR.
   'guides.difficulty.title': 'Dificultad',
   'guides.difficulty.stage': 'Etapa {n}',
+  'guides.difficulty.tier': 'Nivel {n}',
   'guides.difficulty.stage_range': 'Etapa {from}–{to}',
   'guides.difficulty.normal': 'Normal',
   'guides.difficulty.hard': 'Difícil',

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { chaosRiftAppearances, getChaosRift } from './chaos-rift';
-import { getEncounter } from './encounters';
+import { encounterSpawnContexts, encountersOfIds, getEncounter } from './encounters';
 import { veryHardAreas, veryHardStageOf } from './very-hard';
 
 describe('chaos-rift', () => {
@@ -36,6 +36,36 @@ describe('very-hard', () => {
         expect(getEncounter(s.dungeon)?.mode).toBe('origin_very_hard');
         expect(veryHardStageOf(s.dungeon)?.area.id).toBe(area.id);
       }
+    }
+  });
+});
+
+describe('stageTerm — les paliers du Chaos Rift sont des tiers (R-016)', () => {
+  const contexts = (dungeon: string, monster: string) => {
+    const [e] = encountersOfIds([dungeon]);
+    const m = e.monsters.find((x) => x.id === monster);
+    if (!m) throw new Error(`${monster} absent de ${dungeon}`);
+    return encounterSpawnContexts(e, m, 'en');
+  };
+
+  it('un spawn chaos_rift porte stageTerm « tier », boss et Maxwell', () => {
+    for (const [d, id] of [
+      ['76000101', '724024001'],
+      ['76000106', '724004002'],
+      ['76000106', '82100028'],
+    ]) {
+      const ctx = contexts(d, id);
+      expect(ctx.length).toBeGreaterThan(0);
+      for (const c of ctx) expect(c.stageTerm, `${d}/${id}`).toBe('tier');
+    }
+  });
+
+  it('hors chaos_rift, aucun stageTerm : Maxwell au Very Hard, un boss de Story', () => {
+    for (const [d, id] of [
+      ['410605', '82100028'],
+      ['100805', getEncounter('100805')?.monsters?.find((m) => m.role === 'boss')?.id ?? ''],
+    ]) {
+      for (const c of contexts(d, id)) expect(c.stageTerm, `${d}/${id}`).toBeUndefined();
     }
   });
 });

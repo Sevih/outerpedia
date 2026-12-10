@@ -140,8 +140,17 @@ export async function BossCard({
   // Un STAGE n'a pas de badge : il se dit. Le gabarit est déjà traduit dans les
   // cinq langues (`guides.difficulty.stage` — celui du guild raid), et seul le
   // serveur a le `t` : on l'appose ici, la glissière est cliente.
+  // Le Chaos Rift gradue par TIER (« Tier 3 », « Niveau 3 »…), au gabarit du jeu.
   const scale = spawns.map((s) =>
-    s.stage ? { ...s, stageLabel: t('guides.difficulty.stage', { n: s.stage }) } : s,
+    s.stage
+      ? {
+          ...s,
+          stageLabel: t(
+            s.stageTerm === 'tier' ? 'guides.difficulty.tier' : 'guides.difficulty.stage',
+            { n: s.stage },
+          ),
+        }
+      : s,
   );
 
   return (

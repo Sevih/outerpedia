@@ -916,6 +916,7 @@ const fr: Record<TranslationKey, string> = {
     'Affiché tel qu’il était lors de l’archivage, le {date}. Le boss actuel peut différer.',
   'guides.difficulty.title': 'Difficulté',
   'guides.difficulty.stage': 'Étape {n}',
+  'guides.difficulty.tier': 'Niveau {n}',
   'guides.difficulty.stage_range': 'Étapes {from}–{to}',
   'guides.difficulty.normal': 'Normal',
   'guides.difficulty.hard': 'Difficile',

@@ -880,6 +880,7 @@ const kr: Record<TranslationKey, string> = {
     '{date}에 보관된 당시의 상태를 표시합니다. 현재 보스와 다를 수 있습니다.',
   'guides.difficulty.title': '난이도',
   'guides.difficulty.stage': '{n}단계',
+  'guides.difficulty.tier': '{n}단계',
   'guides.difficulty.stage_range': '{from}~{to}단계',
   'guides.difficulty.normal': '일반',
   'guides.difficulty.hard': '하드',

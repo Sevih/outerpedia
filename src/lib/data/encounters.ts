@@ -488,6 +488,8 @@ export function encounterSpawnContexts(
       // guild raid montrait 6,2 M de PV comme son boss).
       ...(d.bossHp ? { bossHp: d.bossHp } : {}),
       ...(m.hpLines ? { hpLines: m.hpLines } : {}),
+      // Les paliers du Chaos Rift sont ses tiers : le libellé le dit (BossCard).
+      ...(d.mode === 'chaos_rift' ? { stageTerm: 'tier' as const } : {}),
     },
     ranksOfMonster(e.ref, m.id),
     m.role,

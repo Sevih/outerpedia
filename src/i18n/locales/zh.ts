@@ -859,6 +859,7 @@ const zh: Record<TranslationKey, string> = {
   'guides.boss_display.archived_date': '显示的是 {date} 归档时的状态。当前版本的首领可能已不同。',
   'guides.difficulty.title': '难度',
   'guides.difficulty.stage': '第{n}阶段',
+  'guides.difficulty.tier': '第{n}阶段',
   'guides.difficulty.stage_range': '第{from}–{to}阶段',
   'guides.difficulty.normal': '普通',
   'guides.difficulty.hard': '困难',

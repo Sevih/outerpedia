@@ -69,6 +69,11 @@ export interface SpawnContext {
   stage?: number;
   /** Le stage, LOCALISÉ (« Stage 8 ») — posé par le rendu, seul à avoir le `t`. */
   stageLabel?: string;
+  /**
+   * Le stage est un TIER du Chaos Rift (posé par `encounterSpawnContexts`) : le
+   * jeu le nomme « Tier n » (SYS_CHAOS_RIFT_LEVEL_INFO_01), pas « Stage n ».
+   */
+  stageTerm?: 'tier';
   adv?: DungeonAdv;
   /** Infiltration : l'adv monte tant que des nœuds liés restent à nettoyer
    *  (`DungeonRef.advLinked`) — `adv` est celle du nœud seul. */

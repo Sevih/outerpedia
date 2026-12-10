@@ -890,6 +890,7 @@ const jp: Record<TranslationKey, string> = {
     '{date} にアーカイブされた時点の状態を表示しています。現在のボスとは異なる場合があります。',
   'guides.difficulty.title': '難易度',
   'guides.difficulty.stage': '{n}段階',
+  'guides.difficulty.tier': '{n}段階',
   'guides.difficulty.stage_range': '{from}〜{to}段階',
   'guides.difficulty.normal': 'ノーマル',
   'guides.difficulty.hard': 'ハード',
