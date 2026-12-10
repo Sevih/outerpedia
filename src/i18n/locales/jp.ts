@@ -905,6 +905,7 @@ const jp: Record<TranslationKey, string> = {
   'guides.adventure.episode': '第{n}話',
   'guides.adventure.spoiler_free': 'ネタバレなし',
   'guides.adventure.spoiler': '名前を表示',
+  'guides.adventure.very_hard_soon': 'ベリーハードの攻略ガイドは近日公開予定です。',
   'guides.adventure_license.weekly': 'ウィークリー',
   'guides.adventure_license.promotion': 'プロモーション',
   'guides.adventure_license.reveal': '公開する',

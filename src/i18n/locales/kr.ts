@@ -895,6 +895,7 @@ const kr: Record<TranslationKey, string> = {
   'guides.adventure.episode': '{n}화',
   'guides.adventure.spoiler_free': '스포일러 없음',
   'guides.adventure.spoiler': '이름 표시',
+  'guides.adventure.very_hard_soon': '베리 하드 공략은 곧 추가될 예정입니다.',
   'guides.adventure_license.weekly': '주간',
   'guides.adventure_license.promotion': '프로모션',
   'guides.adventure_license.reveal': '공개하기',

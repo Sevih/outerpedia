@@ -874,6 +874,7 @@ const zh: Record<TranslationKey, string> = {
   'guides.adventure.episode': 'EP {n}',
   'guides.adventure.spoiler_free': '无剧透',
   'guides.adventure.spoiler': '显示名称',
+  'guides.adventure.very_hard_soon': '极难攻略即将推出。',
   'guides.adventure_license.weekly': '周常',
   'guides.adventure_license.promotion': '晋升',
   'guides.adventure_license.reveal': '揭晓',

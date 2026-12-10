@@ -932,6 +932,7 @@ const fr: Record<TranslationKey, string> = {
   'guides.adventure.episode': 'Ép. {n}',
   'guides.adventure.spoiler_free': 'Sans spoiler',
   'guides.adventure.spoiler': 'Afficher les noms',
+  'guides.adventure.very_hard_soon': 'Les guides Très difficile arrivent bientôt.',
   'guides.adventure_license.weekly': 'Hebdomadaire',
   'guides.adventure_license.promotion': 'Promotion',
   'guides.adventure_license.reveal': 'Révéler',

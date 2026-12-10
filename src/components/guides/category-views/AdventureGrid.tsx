@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { Thumbnail, type MonsterThumb } from '@/components/ui/Thumbnail';
@@ -30,7 +30,21 @@ export interface SeasonSection {
 }
 
 /**
- * Les stages guidés, par saison — avec l'interrupteur à SPOILERS.
+ * Un onglet de la page Adventure (Normal / Hard, Very Hard) : ses saisons, et
+ * un en-tête optionnel rendu côté serveur (le mode Very Hard et sa Regional
+ * Resonance). Sans carte, l'onglet affiche `emptyText`.
+ */
+export interface AdventureTab {
+  key: string;
+  label: string;
+  header?: ReactNode;
+  sections: SeasonSection[];
+  emptyText?: string;
+}
+
+/**
+ * Les stages guidés, par onglet puis par saison — avec l'interrupteur à SPOILERS.
+ * Un seul onglet : pas de barre d'onglets (la page reste celle d'avant).
  *
  * Le nom d'un boss d'histoire est un spoiler d'intrigue : les cartes s'ouvrent
  * donc sur la zone seule, et le lecteur DEMANDE les boss. On avait le même
@@ -40,41 +54,74 @@ export interface SeasonSection {
  * l'autre pour une préférence qui se reprend d'un clic.
  */
 export function AdventureGrid({
-  sections,
+  tabs,
   labels,
 }: {
-  sections: SeasonSection[];
+  tabs: AdventureTab[];
   labels: { reveal: string; hide: string };
 }) {
   const [spoilers, setSpoilers] = useState(false);
+  const [active, setActive] = useState(tabs[0]?.key);
+  const tab = tabs.find((x) => x.key === active) ?? tabs[0];
+  if (!tab) return null;
+  const hasStages = tab.sections.some((s) => s.stages.length > 0);
 
   return (
     <div className="space-y-8">
-      <div className="flex justify-end">
-        <button
-          type="button"
-          onClick={() => setSpoilers((v) => !v)}
-          aria-pressed={spoilers}
-          className={`cursor-pointer rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-            spoilers
-              ? 'border-select/50 bg-select/10 text-select-fg'
-              : 'border-line bg-surface-overlay text-content hover:bg-line'
-          }`}
-        >
-          {spoilers ? labels.hide : labels.reveal}
-        </button>
-      </div>
+      {tabs.length > 1 && (
+        <div role="tablist" className="flex justify-center gap-2">
+          {tabs.map((x) => (
+            <button
+              type="button"
+              role="tab"
+              key={x.key}
+              aria-selected={x.key === tab.key}
+              onClick={() => setActive(x.key)}
+              className={`cursor-pointer rounded-lg border px-3 py-1.5 text-sm transition-colors ${
+                x.key === tab.key
+                  ? 'border-select/50 bg-select/10 text-select-fg'
+                  : 'border-line bg-surface-overlay text-content hover:bg-line'
+              }`}
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {sections.map(({ season, label, stages }) => (
-        <section key={season} className="space-y-3">
-          <h2 className="text-content-strong text-lg font-bold">{label}</h2>
-          <div className="flex flex-wrap gap-3">
-            {stages.map((stage) => (
-              <StageTile key={stage.slug} stage={stage} spoilers={spoilers} />
-            ))}
+      {tab.header}
+
+      {hasStages ? (
+        <>
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => setSpoilers((v) => !v)}
+              aria-pressed={spoilers}
+              className={`cursor-pointer rounded-lg border px-3 py-1.5 text-sm transition-colors ${
+                spoilers
+                  ? 'border-select/50 bg-select/10 text-select-fg'
+                  : 'border-line bg-surface-overlay text-content hover:bg-line'
+              }`}
+            >
+              {spoilers ? labels.hide : labels.reveal}
+            </button>
           </div>
-        </section>
-      ))}
+
+          {tab.sections.map(({ season, label, stages }) => (
+            <section key={season} className="space-y-3">
+              <h2 className="text-content-strong text-lg font-bold">{label}</h2>
+              <div className="flex flex-wrap gap-3">
+                {stages.map((stage) => (
+                  <StageTile key={stage.slug} stage={stage} spoilers={spoilers} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </>
+      ) : (
+        tab.emptyText && <p className="text-content-muted text-center text-sm">{tab.emptyText}</p>
+      )}
     </div>
   );
 }

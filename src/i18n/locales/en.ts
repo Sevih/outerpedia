@@ -930,6 +930,7 @@ const en = {
   'guides.adventure.episode': 'Ep. {n}',
   'guides.adventure.spoiler_free': 'Spoiler-free',
   'guides.adventure.spoiler': 'Show names',
+  'guides.adventure.very_hard_soon': 'Very Hard guides are coming soon.',
   'guides.adventure_license.weekly': 'Weekly',
   'guides.adventure_license.promotion': 'Promotion',
   'guides.adventure_license.reveal': 'Reveal',

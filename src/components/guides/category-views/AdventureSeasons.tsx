@@ -4,10 +4,11 @@ import { lRec } from '@/lib/i18n/localize';
 import { localePath } from '@/lib/navigation';
 import { img } from '@/lib/images';
 import type { Guide } from '@/lib/data/guides';
-import { encountersOfIds } from '@/lib/data/encounters';
+import { encountersOfIds, storyFamilyOf } from '@/lib/data/encounters';
 import { getMonster, monsterThumb } from '@/lib/data/monsters';
 import { EmptyCategory } from './EmptyCategory';
 import { AdventureGrid, type SeasonSection, type StageCard } from './AdventureGrid';
+import { VeryHardInfo } from './VeryHardInfo';
 import type { CategoryViewProps } from './types';
 
 /**
@@ -25,27 +26,75 @@ import type { CategoryViewProps } from './types';
  */
 export default async function AdventureSeasons({ lang, guides }: CategoryViewProps) {
   const t = await getT(lang);
-  if (guides.length === 0) return <EmptyCategory lang={lang} />;
 
-  // `listGuidesByCategory` a déjà trié sur `order` (croissant) et `Map.groupBy`
-  // préserve l'ordre d'insertion : saisons et cartes sont donc déjà en place.
-  const bySeason = Map.groupBy(guides, (g) => seasonOf(g));
+  // Deux onglets : Normal / Hard (l'histoire guidée jusqu'ici) et Very Hard
+  // (patch 1.4.23). Le partage se lit sur le donjon le plus DUR du guide : un
+  // stage origin_very_hard va dans l'onglet Very Hard. L'onglet Very Hard
+  // s'affiche même sans guide (décision de sevih du 10/12) : le mode et sa
+  // Regional Resonance en tête, « guides à venir » dessous.
+  const [veryHard, story] = partition(guides, isVeryHardGuide);
+  if (story.length === 0 && veryHard.length === 0 && !SHOW_EMPTY_VERY_HARD) {
+    return <EmptyCategory lang={lang} />;
+  }
 
-  const sections: SeasonSection[] = [...bySeason].map(([season, stages]) => ({
-    season,
-    label: t('guides.adventure.season', { n: season }),
-    stages: stages.map((g) => stageCard(g, lang, t)),
-  }));
+  const sectionsOf = (list: Guide[]): SeasonSection[] =>
+    // `listGuidesByCategory` a déjà trié sur `order` (croissant) et `Map.groupBy`
+    // préserve l'ordre d'insertion : saisons et cartes sont donc déjà en place.
+    [...Map.groupBy(list, (g) => seasonOf(g))].map(([season, stages]) => ({
+      season,
+      label: t('guides.adventure.season', { n: season }),
+      stages: stages.map((g) => stageCard(g, lang, t)),
+    }));
+
+  const tabs = [
+    {
+      key: 'story',
+      label: `${t('guides.difficulty.normal')} / ${t('guides.difficulty.hard')}`,
+      sections: sectionsOf(story),
+    },
+    ...(veryHard.length > 0 || SHOW_EMPTY_VERY_HARD
+      ? [
+          {
+            key: 'very-hard',
+            label: t('guides.difficulty.very_hard'),
+            header: <VeryHardInfo lang={lang} />,
+            sections: sectionsOf(veryHard),
+            emptyText: t('guides.adventure.very_hard_soon'),
+          },
+        ]
+      : []),
+  ];
 
   return (
     <AdventureGrid
-      sections={sections}
+      tabs={tabs}
       labels={{
         reveal: t('guides.adventure.spoiler'),
         hide: t('guides.adventure.spoiler_free'),
       }}
     />
   );
+}
+
+/**
+ * L'onglet Very Hard s'affiche-t-il avant son premier guide visible ? Oui
+ * (sevih, 10/12 10:43) : il montre le mode et la Regional Resonance.
+ */
+const SHOW_EMPTY_VERY_HARD = true;
+
+/** Le guide traite-t-il un stage Very Hard (son donjon le plus dur) ? */
+function isVeryHardGuide(guide: Guide): boolean {
+  const last = guide.dungeons?.at(-1);
+  if (!last) return false;
+  const ref = encountersOfIds([last])[0].ref;
+  return storyFamilyOf(ref.mode)?.difficulty === 'very_hard';
+}
+
+function partition<T>(list: T[], pred: (x: T) => boolean): [T[], T[]] {
+  const yes: T[] = [];
+  const no: T[] = [];
+  for (const x of list) (pred(x) ? yes : no).push(x);
+  return [yes, no];
 }
 
 /** `order` = saison × 100 + épisode (cf. `GuideMeta.order`). */
