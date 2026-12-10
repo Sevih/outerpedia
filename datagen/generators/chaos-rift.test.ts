@@ -136,6 +136,37 @@ function checkChaosRift(c: ChaosRiftFile): void {
   expect(fullText(c.rules.buyAssetName)).toBe(true);
 }
 
+/**
+ * ÉCARTS CONNUS des tables du jeu (revue R-004) : texte et buff ne disent pas
+ * la même chose. Figés ici : si le jeu corrige l'un ou l'autre, ce test casse
+ * et l'en-tête de `chaos-rift.ts` (et la fiche datagen) sont à revoir.
+ */
+function checkKnownMismatches(c: ChaosRiftFile): void {
+  const byId = new Map(c.bossBuffs.map((b) => [b.id, b]));
+  const eff = (id: string) => {
+    const b = byId.get(id)!;
+    return { buff: b.buff, text: b.desc.en, ...c.buffs[b.buff] };
+  };
+  // 3 : texte « Damage Dealt », buff de réduction de dégâts.
+  expect(eff('3')).toMatchObject({
+    buff: 'chaos_random_dmg_reduce',
+    stat: 'dmg_reduce',
+    value: 500,
+  });
+  expect(eff('3').text).toMatch(/^Boss Damage Dealt .*\+50%/);
+  // 4 : texte « Damage Reduction », buff de bonus de dégâts.
+  expect(eff('4')).toMatchObject({ buff: 'chaos_random_dmg_up', stat: 'damage_boost', value: 500 });
+  expect(eff('4').text).toMatch(/^Boss Damage Reduction .*\+50%/);
+  // 5 : texte « +10% », buff à 50 ‰ (+5 %).
+  expect(eff('5')).toMatchObject({
+    buff: 'chaos_random_speed_up',
+    stat: 'speed',
+    value: 50,
+    display: '+5%',
+  });
+  expect(eff('5').text).toMatch(/^Boss Speed .*\+10%/);
+}
+
 function checkVeryHard(v: VeryHardFile): void {
   expect(fullText(v.title)).toBe(true);
   const areas = Object.values(v.areas);
@@ -168,11 +199,15 @@ describe.skipIf(!HAS_TABLES)('chaos-rift — rejoint aux tables du jeu', () => {
 
   it('forme et jointures', () => checkChaosRift(c));
 
+  it('écarts connus texte / buff des effets de boss 3, 4 et 5 (R-004)', () =>
+    checkKnownMismatches(c));
+
   it('structure du client : 50 groupes par mode, vagues à 2, 2 et 1 choix', () => {
     expect(c.modes.normal.pool).toHaveLength(50);
     expect(c.modes.depths.pool).toHaveLength(50);
-    expect(c.modes.normal.tierSelect).toBe(10);
-    expect(c.modes.depths.tierSelect).toBeUndefined();
+    // LevelSelectCount n'est pas lu par le client : pas de champ (revue R-005).
+    expect(c.modes.normal).not.toHaveProperty('tierSelect');
+    expect(c.modes.depths).not.toHaveProperty('tierSelect');
     for (const g of Object.values(c.groups))
       expect(g.waves.map((w) => w.choices.length)).toEqual([2, 2, 1]);
   });
@@ -197,6 +232,7 @@ describe.skipIf(!HAS_TABLES)('chaos-rift — rejoint aux tables du jeu', () => {
       buyAsset: '2',
       buyCost: 250,
       characterUses: 2,
+      tierUnlockAhead: 1,
       depthsGauge: 10,
       depthsRerolls: 3,
     });
@@ -245,6 +281,8 @@ const readGenerated = <T>(f: string): T => JSON.parse(readFileSync(generated(f),
 
 describe.skipIf(!existsSync(generated('chaos-rift.json')))('chaos-rift.json committé', () => {
   it('forme et jointures', () => checkChaosRift(readGenerated<ChaosRiftFile>('chaos-rift.json')));
+  it('écarts connus des effets de boss (R-004)', () =>
+    checkKnownMismatches(readGenerated<ChaosRiftFile>('chaos-rift.json')));
 });
 
 describe.skipIf(!existsSync(generated('very-hard.json')))('very-hard.json committé', () => {

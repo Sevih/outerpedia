@@ -21,9 +21,29 @@
  *   les ennemis (TeamType ENEMY), `CreateChaosRiftBossBuff` les effets tirés aux
  *   seuls boss (`IsBoss` : boss, boss de zone, boss de saison).
  *
+ * - Tier dans les DEUX modes : `MaxLevel` vaut 10 en normal comme en Depths et
+ *   `CanSelectLevel` ne teste pas le mode ; un tier N se choisit si N ≤ plus haut
+ *   tier terminé dans ce mode + 1 (`CChaosRift.CanSelectLevel`). Le serveur ou
+ *   l'interface peuvent restreindre davantage : non constaté.
+ *
+ * Colonnes NON LUES par le client (servent au serveur, sens présumé) :
+ * `ChaosDungeonGroupTemplet.Rate`, `BuffSelectCount1`, `CharacterWaveEntryCount`
+ * (le client code 2 usages par héros en dur, `GetRemainingCharacterUseCount`),
+ * `ChaosClearStaticReward` et `ChaosClearStaticRewardCount`. `LevelSelectCount`
+ * ne sort pas : rien n'en établit le sens (revue R-005, 10/12/2026).
+ *
+ * ÉCARTS CONNUS DES TABLES DU JEU (revue R-004, 10/12/2026), sortis tels quels
+ * et figés par `chaos-rift.test.ts` pour qu'une correction du jeu se voie :
+ * effet de boss 3 = texte « Boss Damage Dealt +50% » mais buff
+ * `chaos_random_dmg_reduce` (DMG Reduction +500 ‰) ; effet 4 = texte « Boss
+ * Damage Reduction +50% » mais buff `chaos_random_dmg_up` (Damage Boost
+ * +500 ‰) ; effet 5 = texte « Boss Speed +10% » mais buff
+ * `chaos_random_speed_up` à 50 ‰ (+5 %). À constater en jeu par sevih.
+ *
  * Hors tables (côté serveur) : le lien donjon → restrictions d'équipe
  * (`WSTempletDungeonTeamConditionData`), le tirage du groupe et des effets de
- * boss, la montée de la jauge des Depths, les taux de butin.
+ * boss, la montée de la jauge des Depths, le plus haut tier terminé, les taux
+ * de butin.
  */
 import type { LangDict } from '../lib/lang';
 import { loadBuffIndex } from '../lib/buff';
@@ -35,13 +55,11 @@ export interface ChaosRiftMode {
   /** `AdventureChaosTemplet.ID` (= `ChaosGroupID` du pool). */
   id: string;
   season: number;
-  /** Nombre de tiers au choix (`LevelSelectCount`) ; absent = pas de choix. */
-  tierSelect?: number;
   /** Récompense de fin de parcours (réf `reward-tables.json`). */
   clearReward?: string;
-  /** Récompense fixe des Depths, et nombre de pièces proposées. */
+  /** `ChaosClearStaticReward` et son `Count` : non lus par le client (serveur, sens présumé). */
   staticReward?: { reward: string; count: number };
-  /** Groupes que le serveur peut tirer, avec leur poids brut. */
+  /** Groupes que le serveur peut tirer, avec leur poids brut (`Rate`, non lu par le client). */
   pool: { group: string; rate: number }[];
 }
 
@@ -52,7 +70,10 @@ export interface ChaosRiftChoice {
   dungeon: string;
   /** Récompense du donjon (réf `reward-tables.json`). */
   reward?: string;
-  /** Nombre d'effets de boss tirés par le serveur (0 à 2). */
+  /**
+   * `BuffSelectCount1` (0 à 2) : non lu par le client ; présumé = nombre d'effets
+   * de boss que le serveur tire (la liste tirée arrive du serveur).
+   */
   bossBuffCount: number;
   /** Image du bouton (`ChaosDungeonButtonImg`). */
   image?: string;
@@ -94,8 +115,17 @@ export interface ChaosRiftFile {
     buyAsset: string;
     buyAssetName: LangDict;
     buyCost: number;
-    /** Combats par héros et par jour (`CharacterWaveEntryCount`). */
+    /**
+     * Combats par héros et par jour : 2, codé en dur par le client
+     * (`GetRemainingCharacterUseCount`) ; la colonne `CharacterWaveEntryCount`,
+     * non lue, vaut la même chose (vérifié au build).
+     */
     characterUses: number;
+    /**
+     * Un tier N se choisit si N ≤ plus haut tier terminé dans ce mode +
+     * `tierUnlockAhead` (`CChaosRift.CanSelectLevel`), en normal comme en Depths.
+     */
+    tierUnlockAhead: number;
     /** Jauge d'accès aux Depths (GameConfig `IN_DEPTH_ACCESS_GAUGE`). */
     depthsGauge: number;
     /** Relances de la récompense des Depths (`CHAOS_IN_DEPTH_CLEAR_REWARD_REROLL_COUNT`). */
@@ -128,6 +158,9 @@ function gameConfig(id: string): number {
   if (!row) throw new Error(`chaos-rift : GameConfig ${id} absent`);
   return num(row.ValueString ?? row.Value);
 }
+
+/** Usages par héros et par jour, en dur dans le client (`2 - ChaosRiftPlayCount`). */
+const CLIENT_CHARACTER_USES = 2;
 
 const byNum = (a: string, b: string): number => num(a) - num(b);
 
@@ -162,7 +195,6 @@ export function buildChaosRift(): ChaosRiftFile {
     const pool = (poolOf.get(row.ID) ?? []).sort((a, b) => byNum(a.group, b.group));
     if (!pool.length) throw new Error(`chaos-rift : pool vide pour ${type}`);
     const mode: ChaosRiftMode = { id: row.ID, season: num(row.SeasonID), pool };
-    if (num(row.LevelSelectCount)) mode.tierSelect = num(row.LevelSelectCount);
     if (num(row.ChaosClearReward)) mode.clearReward = row.ChaosClearReward;
     if (num(row.ChaosClearStaticReward))
       mode.staticReward = {
@@ -264,7 +296,10 @@ export function buildChaosRift(): ChaosRiftFile {
   const assetKey = ASSET_NAME_KEYS[buyAsset];
   if (!assetKey) throw new Error(`chaos-rift : monnaie d'achat ${buyAsset} sans nom connu`);
   const uses = new Set([normal.row, depths.row].map((r) => num(r.CharacterWaveEntryCount)));
-  if (uses.size !== 1) throw new Error('chaos-rift : CharacterWaveEntryCount diffère entre modes');
+  if (uses.size !== 1 || !uses.has(CLIENT_CHARACTER_USES))
+    throw new Error(
+      `chaos-rift : CharacterWaveEntryCount (${[...uses].join(', ')}) ≠ ${CLIENT_CHARACTER_USES} codé par le client`,
+    );
 
   const sortedBuffs: Record<string, ContentBuff> = {};
   for (const k of Object.keys(buffs).sort()) sortedBuffs[k] = buffs[k];
@@ -282,7 +317,8 @@ export function buildChaosRift(): ChaosRiftFile {
       buyAsset,
       buyAssetName: text(assetKey),
       buyCost: num(entrance.ChaosDailyEntryBuyAssetValue),
-      characterUses: [...uses][0],
+      characterUses: CLIENT_CHARACTER_USES,
+      tierUnlockAhead: 1,
       depthsGauge: gameConfig('IN_DEPTH_ACCESS_GAUGE'),
       depthsRerolls: gameConfig('CHAOS_IN_DEPTH_CLEAR_REWARD_REROLL_COUNT'),
     },
