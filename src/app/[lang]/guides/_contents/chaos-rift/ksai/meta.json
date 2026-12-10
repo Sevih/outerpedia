@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Chaos Rift : Ksai",
+    "jp": "カオスリフト : ザイ",
+    "kr": "카오스 리프트 : 크사이",
+    "zh": "混沌裂隙：科赛",
+    "fr": "Faille du chaos : Ksai",
+    "es": "Grieta del Caos: Ksai"
+  },
+  "description": {
+    "en": "Chaos Rift and Depths: Ksai, Light boss. Mechanics and boss stats.",
+    "jp": "カオスリフト・深層：光属性のボス「ザイ」攻略。ギミックとボスのステータス。",
+    "kr": "카오스 리프트·심층: 명속성 보스 크사이 공략. 기믹과 보스 스탯.",
+    "zh": "混沌裂隙与深层：光属性Boss 科赛攻略。机制与Boss属性。",
+    "fr": "Faille du chaos et Profondeurs : Ksai, Boss Lumière. Mécaniques et stats du Boss.",
+    "es": "Grieta del Caos y Profundidades: Ksai, jefe de Luz. Mecánicas y estadísticas del jefe."
+  },
+  "icon": "T_Chaos_Lift_4054001",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 10,
+  "bossId": "724054001",
+  "dungeons": ["76000110"],
+  "hidden": true
+}

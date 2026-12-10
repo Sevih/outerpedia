@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Chaos Rift : Schattenmeister Schwartz",
+    "jp": "カオスリフト : シャッテンマイスター・シュヴァルツ",
+    "kr": "카오스 리프트 : 샤텐 마이스터 슈바르츠",
+    "zh": "混沌裂隙：夜影团长施瓦兹",
+    "fr": "Faille du chaos : Schattenmeister Schwartz",
+    "es": "Grieta del Caos: Schattenmeister Schwartz"
+  },
+  "description": {
+    "en": "Chaos Rift and Depths: Schattenmeister Schwartz, Water boss. Mechanics and boss stats.",
+    "jp": "カオスリフト・深層：水属性のボス「シャッテンマイスター・シュヴァルツ」攻略。ギミックとボスのステータス。",
+    "kr": "카오스 리프트·심층: 수속성 보스 샤텐 마이스터 슈바르츠 공략. 기믹과 보스 스탯.",
+    "zh": "混沌裂隙与深层：水属性Boss 夜影团长施瓦兹攻略。机制与Boss属性。",
+    "fr": "Faille du chaos et Profondeurs : Schattenmeister Schwartz, Boss Eau. Mécaniques et stats du Boss.",
+    "es": "Grieta del Caos y Profundidades: Schattenmeister Schwartz, jefe de Agua. Mecánicas y estadísticas del jefe."
+  },
+  "icon": "T_Chaos_Lift_4004001",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 4,
+  "bossId": "724104001",
+  "dungeons": ["76000104"],
+  "hidden": true
+}

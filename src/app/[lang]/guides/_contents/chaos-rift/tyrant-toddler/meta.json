@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Chaos Rift : Tyrant Toddler",
+    "jp": "カオスリフト : タイラントの幼生",
+    "kr": "카오스 리프트 : 타일런트 유생체",
+    "zh": "混沌裂隙：幼体泰兰特",
+    "fr": "Faille du chaos : Petit Tyran",
+    "es": "Grieta del Caos: Tyrant bebé"
+  },
+  "description": {
+    "en": "Chaos Rift and Depths: Tyrant Toddler, Water boss. Mechanics and boss stats.",
+    "jp": "カオスリフト・深層：水属性のボス「タイラントの幼生」攻略。ギミックとボスのステータス。",
+    "kr": "카오스 리프트·심층: 수속성 보스 타일런트 유생체 공략. 기믹과 보스 스탯.",
+    "zh": "混沌裂隙与深层：水属性Boss 幼体泰兰特攻略。机制与Boss属性。",
+    "fr": "Faille du chaos et Profondeurs : Petit Tyran, Boss Eau. Mécaniques et stats du Boss.",
+    "es": "Grieta del Caos y Profundidades: Tyrant bebé, jefe de Agua. Mecánicas y estadísticas del jefe."
+  },
+  "icon": "T_Chaos_Lift_4014002",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 8,
+  "bossId": "724076005",
+  "dungeons": ["76000108"],
+  "hidden": true
+}

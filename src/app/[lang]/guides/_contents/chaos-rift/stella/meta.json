@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Chaos Rift : Stella",
+    "jp": "カオスリフト : ステラ",
+    "kr": "카오스 리프트 : 스텔라",
+    "zh": "混沌裂隙：斯黛拉",
+    "fr": "Faille du chaos : Stella",
+    "es": "Grieta del Caos: Stella"
+  },
+  "description": {
+    "en": "Chaos Rift and Depths: Stella, Light boss. Mechanics and boss stats.",
+    "jp": "カオスリフト・深層：光属性のボス「ステラ」攻略。ギミックとボスのステータス。",
+    "kr": "카오스 리프트·심층: 명속성 보스 스텔라 공략. 기믹과 보스 스탯.",
+    "zh": "混沌裂隙与深层：光属性Boss 斯黛拉攻略。机制与Boss属性。",
+    "fr": "Faille du chaos et Profondeurs : Stella, Boss Lumière. Mécaniques et stats du Boss.",
+    "es": "Grieta del Caos y Profundidades: Stella, jefe de Luz. Mecánicas y estadísticas del jefe."
+  },
+  "icon": "T_Chaos_Lift_4004003",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 11,
+  "bossId": "724004003",
+  "dungeons": ["76000111"],
+  "hidden": true
+}

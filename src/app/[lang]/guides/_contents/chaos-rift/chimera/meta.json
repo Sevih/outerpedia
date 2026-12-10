@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Chaos Rift : Chimera",
+    "jp": "カオスリフト : キメラ",
+    "kr": "카오스 리프트 : 키메라",
+    "zh": "混沌裂隙：奇美拉",
+    "fr": "Faille du chaos : Chimère",
+    "es": "Grieta del Caos: Quimera"
+  },
+  "description": {
+    "en": "Chaos Rift and Depths: Chimera, Earth boss. Mechanics and boss stats.",
+    "jp": "カオスリフト・深層：地属性のボス「キメラ」攻略。ギミックとボスのステータス。",
+    "kr": "카오스 리프트·심층: 지속성 보스 키메라 공략. 기믹과 보스 스탯.",
+    "zh": "混沌裂隙与深层：土属性Boss 奇美拉攻略。机制与Boss属性。",
+    "fr": "Faille du chaos et Profondeurs : Chimère, Boss Terre. Mécaniques et stats du Boss.",
+    "es": "Grieta del Caos y Profundidades: Quimera, jefe de Tierra. Mecánicas y estadísticas del jefe."
+  },
+  "icon": "T_Chaos_Lift_4034002",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 5,
+  "bossId": "724034002",
+  "dungeons": ["76000105"],
+  "hidden": true
+}

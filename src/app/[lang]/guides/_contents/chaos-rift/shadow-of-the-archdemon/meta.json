@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Chaos Rift : Shadow of the Archdemon",
+    "jp": "カオスリフト : 魔王の隻影",
+    "kr": "카오스 리프트 : 마왕의 그림자",
+    "zh": "混沌裂隙：魔王弗洛森",
+    "fr": "Faille du chaos : Ombre de l'archidémon",
+    "es": "Grieta del Caos: Sombra del Archidemonio"
+  },
+  "description": {
+    "en": "Chaos Rift and Depths: Shadow of the Archdemon, Dark boss. Mechanics and boss stats.",
+    "jp": "カオスリフト・深層：闇属性のボス「魔王の隻影」攻略。ギミックとボスのステータス。",
+    "kr": "카오스 리프트·심층: 암속성 보스 마왕의 그림자 공략. 기믹과 보스 스탯.",
+    "zh": "混沌裂隙与深层：暗属性Boss 魔王弗洛森攻略。机制与Boss属性。",
+    "fr": "Faille du chaos et Profondeurs : Ombre de l'archidémon, Boss Ténèbres. Mécaniques et stats du Boss.",
+    "es": "Grieta del Caos y Profundidades: Sombra del Archidemonio, jefe de Oscuridad. Mecánicas y estadísticas del jefe."
+  },
+  "icon": "T_Chaos_Lift_4004004",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 7,
+  "bossId": "724004004",
+  "dungeons": ["76000107"],
+  "hidden": true
+}

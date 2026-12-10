@@ -49,3 +49,31 @@ describe('StoryBossGuide — guides Very Hard (s1vh-*)', () => {
     }
   });
 });
+
+describe('StoryBossGuide — guides Chaos Rift', () => {
+  const cr = listGuides().filter((g) => g.category === 'chaos-rift');
+
+  it('onze guides, cachés, un donjon chaos_rift chacun, sans Regional Resonance', () => {
+    expect(cr).toHaveLength(11);
+    for (const g of cr) {
+      expect(g.hidden).toBe(true);
+      expect(g.dungeons).toHaveLength(1);
+      expect(g.dungeons![0]).toMatch(/^760001(0[1-9]|1[01])$/);
+      expect(renderToStaticMarkup(<VeryHardResonance dungeon={g.dungeons![0]} lang="en" />)).toBe(
+        '',
+      );
+    }
+  });
+
+  it.each(LANGS)('%s : les intros se rendent en strict, sans balise en clair', async (lang) => {
+    const t = await getT(lang);
+    for (const g of cr) {
+      const content = readGuideFile<StoryGuideContent>(g, 'content.json')!;
+      const html = renderToStaticMarkup(
+        <>{parseText(lRec(content.intro, lang), { lang, t, strict: true })}</>,
+      );
+      expect(html).not.toMatch(/\{[A-Za-z-]+\//);
+      expect(html).not.toMatch(/\{[ms]:\d+\}/);
+    }
+  });
+});

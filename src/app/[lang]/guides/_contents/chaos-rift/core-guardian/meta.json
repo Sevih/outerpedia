@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Chaos Rift : Core Guardian",
+    "jp": "カオスリフト : コアガーディアン",
+    "kr": "카오스 리프트 : 코어 가디언",
+    "zh": "混沌裂隙：核心守护者",
+    "fr": "Faille du chaos : Gardien du noyau",
+    "es": "Grieta del Caos: Guardián del núcleo"
+  },
+  "description": {
+    "en": "Chaos Rift and Depths: Core Guardian, Fire boss. Mechanics and boss stats.",
+    "jp": "カオスリフト・深層：火属性のボス「コアガーディアン」攻略。ギミックとボスのステータス。",
+    "kr": "카오스 리프트·심층: 화속성 보스 코어 가디언 공략. 기믹과 보스 스탯.",
+    "zh": "混沌裂隙与深层：火属性Boss 核心守护者攻略。机制与Boss属性。",
+    "fr": "Faille du chaos et Profondeurs : Gardien du noyau, Boss Feu. Mécaniques et stats du Boss.",
+    "es": "Grieta del Caos y Profundidades: Guardián del núcleo, jefe de Fuego. Mecánicas y estadísticas del jefe."
+  },
+  "icon": "T_Chaos_Lift_4044001",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 2,
+  "bossId": "724044001",
+  "dungeons": ["76000102"],
+  "hidden": true
+}

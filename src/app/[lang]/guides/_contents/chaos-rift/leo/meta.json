@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Chaos Rift : Leo",
+    "jp": "カオスリフト : レオ",
+    "kr": "카오스 리프트 : 레오",
+    "zh": "混沌裂隙：雷欧",
+    "fr": "Faille du chaos : Leo",
+    "es": "Grieta del Caos: Leo"
+  },
+  "description": {
+    "en": "Chaos Rift and Depths: Leo, Dark boss. Mechanics and boss stats.",
+    "jp": "カオスリフト・深層：闇属性のボス「レオ」攻略。ギミックとボスのステータス。",
+    "kr": "카오스 리프트·심층: 암속성 보스 레오 공략. 기믹과 보스 스탯.",
+    "zh": "混沌裂隙与深层：暗属性Boss 雷欧攻略。机制与Boss属性。",
+    "fr": "Faille du chaos et Profondeurs : Leo, Boss Ténèbres. Mécaniques et stats du Boss.",
+    "es": "Grieta del Caos y Profundidades: Leo, jefe de Oscuridad. Mecánicas y estadísticas del jefe."
+  },
+  "icon": "T_Chaos_Lift_2000042",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 9,
+  "bossId": "722000042",
+  "dungeons": ["76000109"],
+  "hidden": true
+}

@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "Chaos Rift : Deckard & Maxwell",
+    "jp": "カオスリフト : デカール & マクスウェル",
+    "kr": "카오스 리프트 : 데카르 & 맥스웰",
+    "zh": "混沌裂隙：德卡尔 & 麦克斯威尔",
+    "fr": "Faille du chaos : Deckard & Maxwell",
+    "es": "Grieta del Caos: Deckard & Maxwell"
+  },
+  "description": {
+    "en": "Chaos Rift and Depths: Deckard & Maxwell, Fire boss. Mechanics and boss stats.",
+    "jp": "カオスリフト・深層：火属性のボス「デカール & マクスウェル」攻略。ギミックとボスのステータス。",
+    "kr": "카오스 리프트·심층: 화속성 보스 데카르 & 맥스웰 공략. 기믹과 보스 스탯.",
+    "zh": "混沌裂隙与深层：火属性Boss 德卡尔 & 麦克斯威尔攻略。机制与Boss属性。",
+    "fr": "Faille du chaos et Profondeurs : Deckard & Maxwell, Boss Feu. Mécaniques et stats du Boss.",
+    "es": "Grieta del Caos y Profundidades: Deckard & Maxwell, jefe de Fuego. Mecánicas y estadísticas del jefe."
+  },
+  "icon": "T_Chaos_Lift_4004002",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 6,
+  "bossId": "724004002",
+  "dungeons": ["76000106"],
+  "hidden": true
+}
