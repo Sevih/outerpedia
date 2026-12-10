@@ -60,7 +60,10 @@ describe('categoriesWithVisibleGuide — au moins un guide visible', () => {
     // Lecture seule du scan du site — c'est l'agacement de Sevih (« certaines
     // catégories n'existent plus, genre les AL ») que la règle corrige.
     expect(hasVisibleGuide('adventure-license')).toBe(false);
-    for (const slug of Object.keys(GUIDE_SPECS).filter((s) => s !== 'adventure-license'))
+    // Chaos Rift : onze guides en relecture, tous cachés (10/12/2026) ; quick les
+    // montre avec « cachés ». Retirer l'exception quand sevih les publie.
+    const pending = ['adventure-license', 'chaos-rift'];
+    for (const slug of Object.keys(GUIDE_SPECS).filter((s) => !pending.includes(s)))
       expect(hasVisibleGuide(slug), slug).toBe(true);
   });
 });

@@ -158,6 +158,20 @@ export const GUIDE_SPECS: Record<string, CatSpec> = {
     tipTitles: false,
     introRequired: true,
   },
+  // Un guide par boss du Chaos Rift (Depths compris : mêmes donjons) : même
+  // fichier et même rendu que les stages d'histoire (StoryBossGuide, `dungeons`
+  // du meta = le donjon 760001xx du boss).
+  'chaos-rift': {
+    versioned: false,
+    contentFile: true,
+    contentShape: 'story',
+    monster: 'dungeons-meta',
+    teams: 'none',
+    videos: false,
+    notes: true,
+    tipTitles: false,
+    introRequired: true,
+  },
   'dimensional-singularity': {
     versioned: false,
     contentFile: true,
