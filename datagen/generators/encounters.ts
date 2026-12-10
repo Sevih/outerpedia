@@ -1667,6 +1667,41 @@ export function buildEncounters(): EncountersData {
   for (const id of new Set([...seenStage].map((k) => k.split('|')[0])))
     dungeons[id].ranks?.sort((a, b) => (a.stage ?? 0) - (b.stage ?? 0));
 
+  // 8) Chaos Rift : le TIER choisi redéfinit la rencontre. `CSpawnData.GetCharacterData`
+  // pose TOUS les monstres d'un donjon `DM_CHAOS_RIFT` au niveau `DungeonLevel` du
+  // tier (201-210) avec les `SpawnAdvantageRate_*` du tier À LA PLACE de ceux du
+  // donjon — un tier sans adv remet donc les adv à zéro, d'où un `adv` absent.
+  // Un palier par tier (`stage` = n° de tier, pas de `name` : le jeu n'en donne
+  // pas). Les buffs de tier et les effets de boss vivent dans `chaos-rift.json`.
+  // Normal et Depths citent les MÊMES donjons avec le même groupe de tiers.
+  {
+    const tierGroups = new Map<string, string>();
+    for (const r of loadTable('ChaosDungeonTemplet')) {
+      const did = r.DungeonID ?? '';
+      const group = r.ChaosDungeonLevelGroupID ?? '';
+      if (!dungeons[did]) continue;
+      const seen = tierGroups.get(did);
+      if (seen !== undefined && seen !== group)
+        throw new Error(`encounters : donjon chaos ${did} cité avec deux groupes de tiers`);
+      tierGroups.set(did, group);
+    }
+    const tiers = groupBy(loadTable('ChaosDungeonLevelTemplet'), 'GroupID');
+    for (const [did, group] of tierGroups) {
+      if (dungeons[did].ranks?.length)
+        throw new Error(`encounters : donjon chaos ${did} a déjà des paliers`);
+      const rows = tiers.get(group) ?? [];
+      if (!rows.length) throw new Error(`encounters : groupe de tiers chaos ${group} vide`);
+      dungeons[did].ranks = rows
+        .map((r) => {
+          const rank: DungeonRank = { stage: num(r.Level), level: num(r.DungeonLevel) };
+          const adv = advOf(r);
+          if (adv) rank.adv = adv;
+          return rank;
+        })
+        .sort((a, b) => (a.stage ?? 0) - (b.stage ?? 0));
+    }
+  }
+
   // --- invocations (heuristique texte, cf. en-tête) ------------------------------
 
   // Propriétaires de chaque skill monstre (un skill peut être partagé).
