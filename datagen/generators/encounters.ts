@@ -36,6 +36,7 @@ import type { LangDict } from '../lib/lang';
 import { loadBuffIndex, skillBuffVars } from '../lib/buff';
 import { fillSkillPlaceholders, unsignedValueIds } from '../lib/placeholders';
 import { readCuratedJson } from '../lib/json';
+import { chaosRiftRewardIds } from './chaos-rift';
 import { statSlug } from '../lib/stats';
 import { slugEnum } from '../lib/enums';
 import { loadTextIndex, resolveText } from '../lib/text';
@@ -1767,6 +1768,11 @@ export function buildEncounters(): EncountersData {
       d.name = stripUnfilledPlaceholder(d.name);
     }
   }
+
+  // Butin du Chaos Rift (1.4.23) : `chaos-rift.json` cite ces tables (par
+  // donjon de vague, fin de parcours, pièces des Depths) — elles sortent dans
+  // `rewardTables` comme celles des donjons, une seule voie de résolution.
+  for (const id of chaosRiftRewardIds()) resolveReward(id);
 
   // Passifs de PALIER : chaque `OptionID` est un BUFF (BuffTemplet) — résolu
   // ici une fois pour toutes (nom localisé via le tooltip du buff, stat/type
