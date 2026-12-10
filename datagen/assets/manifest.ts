@@ -1157,6 +1157,10 @@ export function buildAssetManifest(): AssetRequest[] {
   // l'ancien site, rapatrié dans `data/editorial` le 22/07) et ces douze y sont
   // toutes — c'est notre chrome de navigation, pas de la donnée de jeu, et il n'a
   // aucune raison de suivre les refontes d'UI de l'éditeur.
+  // Seule entrée ajoutée depuis le gel : `CM_Adventure_Chaos_Lift` (Chaos Rift,
+  // 1.4.23). Le jeu n'a AUCUN glyphe de menu pour cette catégorie, et la vignette
+  // de décor (255×152) a été convertie telle quelle en webp q90 par choix de
+  // sevih (10/12/2026, revue R-008).
   //
   // Même règle pour les BANNIÈRES des guides (`T_Banner_*` du meta.json) : toute
   // icône que le pool possède vient de l'UI déjà validée à l'écran, pas d'une
