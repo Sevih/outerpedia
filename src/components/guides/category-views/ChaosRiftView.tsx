@@ -64,6 +64,13 @@ const TXT = {
   },
 } satisfies Record<string, L>;
 
+/**
+ * Liste des effets de boss : masquée tant que datagen n'a pas dit si leurs
+ * valeurs varient avec le tier et la vague (sevih, 10/12 10:50) — les textes du
+ * jeu portent des valeurs fixes (« +10% ») qu'on n'affirme pas encore.
+ */
+const SHOW_BOSS_EFFECTS = false;
+
 /** Bonus de stat d'un tier : per-mille signé → « +20% ». */
 function pct(permille: number | undefined): string {
   const v = (permille ?? 0) / 10;
@@ -122,17 +129,19 @@ export default async function ChaosRiftView(props: CategoryViewProps) {
         </div>
       </section>
 
-      <section className="border-line-subtle bg-surface-raised text-content space-y-3 rounded-xl border p-4 text-sm sm:p-5">
-        <h2 className="text-content-strong text-base font-bold">{lRec(TXT.bossEffects, lang)}</h2>
-        <p className="text-content-muted">{lRec(TXT.bossEffectsNote, lang)}</p>
-        <ul className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-          {rift.bossBuffs.map((b) => (
-            <li key={b.id}>
-              <GameText text={lRec(b.desc, lang)} className="text-xs" />
-            </li>
-          ))}
-        </ul>
-      </section>
+      {SHOW_BOSS_EFFECTS && (
+        <section className="border-line-subtle bg-surface-raised text-content space-y-3 rounded-xl border p-4 text-sm sm:p-5">
+          <h2 className="text-content-strong text-base font-bold">{lRec(TXT.bossEffects, lang)}</h2>
+          <p className="text-content-muted">{lRec(TXT.bossEffectsNote, lang)}</p>
+          <ul className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+            {rift.bossBuffs.map((b) => (
+              <li key={b.id}>
+                <GameText text={lRec(b.desc, lang)} className="text-xs" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {guides.length > 0 ? (
         <DefaultGrid {...props} />
