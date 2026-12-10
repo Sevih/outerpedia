@@ -28,12 +28,12 @@ const TXT = {
     es: 'Niveles',
   },
   tiersNote: {
-    en: 'The Tier also applies in the Depths. Each Tier unlocks after you clear the previous one. Stats are the boss bonus over its base at that level; the two lines are the effects the game shows for the Tier, applied to every enemy of the fight.',
-    jp: '段階は深層にも適用されます。各段階は、ひとつ前の段階をクリアすると解放されます。ステータスはそのレベルの基本値に対するボスのボーナスです。2行の効果はゲームが段階ごとに表示するもので、戦闘中のすべての敵に適用されます。',
-    kr: '단계는 심층에도 적용됩니다. 각 단계는 이전 단계를 클리어하면 개방됩니다. 스탯은 해당 레벨의 기본 수치 대비 보스 보너스이며, 두 줄의 효과는 게임이 단계별로 표시하는 효과로 전투의 모든 적에게 적용됩니다.',
-    zh: '阶段同样适用于深层。每个阶段需通关上一阶段后解锁。属性为首领相对该等级基础数值的加成；两行效果为游戏按阶段显示的效果，作用于战斗中的所有敌人。',
-    fr: "Le niveau s'applique aussi dans les Profondeurs. Chaque niveau se débloque après avoir terminé le précédent. Les stats sont le bonus du boss sur sa base à ce niveau ; les deux lignes sont les effets que le jeu affiche pour le niveau, appliqués à tous les ennemis du combat.",
-    es: 'El nivel también se aplica en las Profundidades. Cada nivel se desbloquea al completar el anterior. Las estadísticas son la bonificación del jefe sobre su base en ese nivel; las dos líneas son los efectos que el juego muestra para el nivel, aplicados a todos los enemigos del combate.',
+    en: 'Each Tier unlocks after you clear the previous one. Stats are the boss bonus over its base at that level; the two lines are the effects the game shows for the Tier, applied to every enemy of the fight.',
+    jp: '各段階は、ひとつ前の段階をクリアすると解放されます。ステータスはそのレベルの基本値に対するボスのボーナスです。2行の効果はゲームが段階ごとに表示するもので、戦闘中のすべての敵に適用されます。',
+    kr: '각 단계는 이전 단계를 클리어하면 개방됩니다. 스탯은 해당 레벨의 기본 수치 대비 보스 보너스이며, 두 줄의 효과는 게임이 단계별로 표시하는 효과로 전투의 모든 적에게 적용됩니다.',
+    zh: '每个阶段需通关上一阶段后解锁。属性为首领相对该等级基础数值的加成；两行效果为游戏按阶段显示的效果，作用于战斗中的所有敌人。',
+    fr: 'Chaque niveau se débloque après avoir terminé le précédent. Les stats sont le bonus du boss sur sa base à ce niveau ; les deux lignes sont les effets que le jeu affiche pour le niveau, appliqués à tous les ennemis du combat.',
+    es: 'Cada nivel se desbloquea al completar el anterior. Las estadísticas son la bonificación del jefe sobre su base en ese nivel; las dos líneas son los efectos que el juego muestra para el nivel, aplicados a todos los enemigos del combate.',
   },
   tier: { en: 'Tier', jp: '段階', kr: '단계', zh: '阶段', fr: 'Niveau', es: 'Nivel' },
   level: { en: 'Lv.', jp: 'Lv.', kr: 'Lv.', zh: '等级', fr: 'Niv.', es: 'Nv.' },
@@ -41,18 +41,18 @@ const TXT = {
   bossEffects: {
     en: 'Boss Effects',
     jp: 'ボスに適用される効果',
-    kr: '보스 효과',
+    kr: '보스 적용 효과',
     zh: '首领应用效果',
     fr: 'Effets du boss',
     es: 'Efectos del jefe',
   },
   bossEffectsNote: {
-    en: 'Each boss of a run gets 0 to 2 of these effects, drawn by the server. The game shows them before the fight.',
-    jp: '各ボスには、これらの効果のうち0～2個がサーバーで抽選されて付与されます。効果は戦闘前に表示されます。',
-    kr: '각 보스에게는 이 효과 중 0~2개가 서버에서 추첨되어 부여됩니다. 효과는 전투 전에 표시됩니다.',
-    zh: '每名首领会由服务器从以下效果中抽取0至2个。效果会在战斗前显示。',
-    fr: 'Chaque boss du run reçoit de 0 à 2 de ces effets, tirés par le serveur. Le jeu les affiche avant le combat.',
-    es: 'Cada jefe de la partida recibe de 0 a 2 de estos efectos, elegidos por el servidor. El juego los muestra antes del combate.',
+    en: 'Each boss of a run gets 0 to 2 of these effects, drawn at random. The game shows them before the fight.',
+    jp: '各ボスには、これらの効果のうち0～2個がランダムで付与されます。効果は戦闘前に表示されます。',
+    kr: '각 보스에게는 이 효과 중 0~2개가 무작위로 부여됩니다. 효과는 전투 전에 표시됩니다.',
+    zh: '每名首领会从以下效果中随机获得0至2个。效果会在战斗前显示。',
+    fr: 'Chaque boss du run reçoit de 0 à 2 de ces effets, tirés au hasard. Le jeu les affiche avant le combat.',
+    es: 'Cada jefe de la partida recibe de 0 a 2 de estos efectos, elegidos al azar. El juego los muestra antes del combate.',
   },
   soon: {
     en: 'Boss guides are coming soon.',
@@ -65,11 +65,11 @@ const TXT = {
 } satisfies Record<string, L>;
 
 /**
- * Liste des effets de boss : masquée tant que datagen n'a pas dit si leurs
- * valeurs varient avec le tier et la vague (sevih, 10/12 10:50) — les textes du
- * jeu portent des valeurs fixes (« +10% ») qu'on n'affirme pas encore.
+ * Liste des effets de boss. Masquée le temps que datagen vérifie si leurs
+ * valeurs varient avec le tier et la vague (sevih, 10/12 10:50) : non, le
+ * client pose chaque effet au niveau 1, valeur fixe (datagen, 10/12 10:55).
  */
-const SHOW_BOSS_EFFECTS = false;
+const SHOW_BOSS_EFFECTS = true;
 
 /** Bonus de stat d'un tier : per-mille signé → « +20% ». */
 function pct(permille: number | undefined): string {

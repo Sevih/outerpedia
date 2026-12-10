@@ -265,7 +265,7 @@ export const GUIDE_CATEGORIES = {
         {
           en: 'Boss Effects: a boss can have up to 2 effects, drawn at random. Check them before choosing your allies.',
           jp: 'ボスに適用される効果：ボス1体につき最大2つの効果がランダムで付与されます。仲間を編成する前に確認しましょう。',
-          kr: '보스 효과: 보스마다 최대 2개의 효과가 무작위로 부여됩니다. 아군을 편성하기 전에 확인하세요.',
+          kr: '보스 적용 효과: 보스마다 최대 2개의 효과가 무작위로 부여됩니다. 아군을 편성하기 전에 확인하세요.',
           zh: '首领应用效果：每名首领最多带有2个随机效果。选择上阵同伴前请先确认。',
           fr: 'Effets du boss : un boss peut avoir jusqu’à 2 effets, tirés au hasard. Consultez-les avant de choisir vos alliés.',
           es: 'Efectos del jefe: un jefe puede tener hasta 2 efectos, elegidos al azar. Revísalos antes de elegir a tus aliados.',
@@ -273,7 +273,7 @@ export const GUIDE_CATEGORIES = {
         {
           en: 'Change Team: each hero can take part in 2 waves per day, and each boss restricts the elements of your team. The game shows the restrictions before the fight.',
           jp: '編成変更：仲間はそれぞれ1日2ウェーブまで参加でき、ボスごとに編成の属性制限があります。制限は戦闘前に表示されます。',
-          kr: '편성 변경: 각 동료는 하루 2회의 Wave까지 참여할 수 있으며, 보스마다 속성 편성 제한이 있습니다. 제한은 전투 전에 표시됩니다.',
+          kr: '동료 편성: 각 동료는 하루 2회의 Wave까지 참여할 수 있으며, 보스마다 속성 편성 제한이 있습니다. 제한은 전투 전에 표시됩니다.',
           zh: '更改编队：每名同伴每天最多参加2波，且各首领对编队属性有限制。限制会在战斗前显示。',
           fr: "Changer d'équipe : chaque héros peut participer à 2 vagues par jour, et chaque boss impose des restrictions d'élément à votre équipe. Le jeu les affiche avant le combat.",
           es: 'Cambiar equipo: cada héroe puede participar en 2 oleadas al día, y cada jefe impone restricciones de elemento a tu equipo. El juego las muestra antes del combate.',
@@ -307,7 +307,7 @@ export const GUIDE_CATEGORIES = {
     desc: {
       en: 'Chaos Rift and Depths guides: Tiers, waves and bosses, Boss Effects, team restrictions and rewards.',
       jp: 'カオスリフトと深層の攻略：段階、ウェーブとボス、ボスに適用される効果、編成制限、報酬。',
-      kr: '카오스 리프트와 심층 공략: 단계, Wave와 보스, 보스 효과, 편성 제한, 보상.',
+      kr: '카오스 리프트와 심층 공략: 단계, Wave와 보스, 보스 적용 효과, 편성 제한, 보상.',
       zh: '混沌裂隙与深层攻略：阶段、波次与首领、首领应用效果、编队限制与奖励。',
       fr: 'Guides de la Faille du chaos et de ses Profondeurs : niveaux, vagues et boss, effets des boss, restrictions d’équipe et récompenses.',
       es: 'Guías de la Grieta del Caos y sus Profundidades: niveles, oleadas y jefes, efectos de los jefes, restricciones de equipo y recompensas.',
