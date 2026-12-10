@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "S1 Very Hard : Forest King",
+    "jp": "シーズン1(ベリーハード) : 森の王",
+    "kr": "시즌 1 베리 하드 : 숲의 왕",
+    "zh": "S1 极难：奴隶角斗士蜥蜴人",
+    "fr": "S1 Very Hard : Roi de la forêt",
+    "es": "S1 Muy Difícil: Rey del bosque"
+  },
+  "description": {
+    "en": "S1 Very Hard 3-5 « Francesca, Once Again »: Forest King, Earth boss. Mechanics, Regional Resonance and boss stats.",
+    "jp": "ストーリーS1ベリーハード3-5「フランシスカ、再び」：地属性のボス「森の王」攻略。ギミック、地域共振、ボスのステータス。",
+    "kr": "스토리 S1 베리 하드 3-5 「프란시스카, 다시」: 지속성 보스 숲의 왕 공략. 기믹, 지역 공진, 보스 스탯.",
+    "zh": "主线S1极难3-5「再次，弗朗西丝卡」：土属性Boss 奴隶角斗士蜥蜴人攻略。机制、区域共振与Boss属性。",
+    "fr": "S1 Very Hard 3-5 « Fran., encore une fois » : Roi de la forêt, Boss Terre. Mécaniques, Résonance régionale et stats du Boss.",
+    "es": "S1 Muy Difícil 3-5 «Francesca, de Nuevo»: Rey del bosque, jefe de Tierra. Mecánicas, Resonancia regional y estadísticas del jefe."
+  },
+  "icon": "T_DungeonArea_03",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 103,
+  "bossId": "84014001",
+  "dungeons": ["410305"],
+  "hidden": true
+}

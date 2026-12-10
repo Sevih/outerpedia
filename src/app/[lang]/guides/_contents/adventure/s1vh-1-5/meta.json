@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "S1 Very Hard : Gustav",
+    "jp": "シーズン1(ベリーハード) : グスタフ",
+    "kr": "시즌 1 베리 하드 : 구스타프",
+    "zh": "S1 极难：古斯塔夫",
+    "fr": "S1 Very Hard : Gustav",
+    "es": "S1 Muy Difícil: Gustav"
+  },
+  "description": {
+    "en": "S1 Very Hard 1-5 « Gustav, Once Again »: Gustav, Fire boss. Mechanics, Regional Resonance and boss stats.",
+    "jp": "ストーリーS1ベリーハード1-5「グスタフ、再会」：火属性のボス「グスタフ」攻略。ギミック、地域共振、ボスのステータス。",
+    "kr": "스토리 S1 베리 하드 1-5 「구스타프, 다시」: 화속성 보스 구스타프 공략. 기믹, 지역 공진, 보스 스탯.",
+    "zh": "主线S1极难1-5「再次，古斯塔夫」：火属性Boss 古斯塔夫攻略。机制、区域共振与Boss属性。",
+    "fr": "S1 Very Hard 1-5 « Gustav, encore une fois » : Gustav, Boss Feu. Mécaniques, Résonance régionale et stats du Boss.",
+    "es": "S1 Muy Difícil 1-5 «Gustav, de Nuevo»: Gustav, jefe de Fuego. Mecánicas, Resonancia regional y estadísticas del jefe."
+  },
+  "icon": "T_DungeonArea_01",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 101,
+  "bossId": "84024001",
+  "dungeons": ["410105"],
+  "hidden": true
+}

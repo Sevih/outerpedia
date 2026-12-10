@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "S1 Very Hard : Schattenmeister Schwartz & Rhona",
+    "jp": "シーズン1(ベリーハード) : シャッテンマイスター・シュヴァルツ & ロナ",
+    "kr": "시즌 1 베리 하드 : 샤텐 마이스터 슈바르츠 & 로나",
+    "zh": "S1 极难：夜影团长施瓦兹 & 罗娜",
+    "fr": "S1 Very Hard : Schattenmeister Schwartz & Rhona",
+    "es": "S1 Muy Difícil: Schattenmeister Schwartz & Rhona"
+  },
+  "description": {
+    "en": "S1 Very Hard 4-5 « Herald the Soulslayer »: Schattenmeister Schwartz & Rhona, Water boss. Mechanics, Regional Resonance and boss stats.",
+    "jp": "ストーリーS1ベリーハード4-5「霊斬士、参上」：水属性のボス「シャッテンマイスター・シュヴァルツ & ロナ」攻略。ギミック、地域共振、ボスのステータス。",
+    "kr": "스토리 S1 베리 하드 4-5 「영참사, 행차」: 수속성 보스 샤텐 마이스터 슈바르츠 & 로나 공략. 기믹, 지역 공진, 보스 스탯.",
+    "zh": "主线S1极难4-5「灵斩师，光临」：水属性Boss 夜影团长施瓦兹 & 罗娜攻略。机制、区域共振与Boss属性。",
+    "fr": "S1 Very Hard 4-5 « Héraut du tueur d'âmes » : Schattenmeister Schwartz & Rhona, Boss Eau. Mécaniques, Résonance régionale et stats du Boss.",
+    "es": "S1 Muy Difícil 4-5 «Heralda Segador Almas»: Schattenmeister Schwartz & Rhona, jefe de Agua. Mecánicas, Resonancia regional y estadísticas del jefe."
+  },
+  "icon": "T_DungeonArea_04",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 104,
+  "bossId": "84204001",
+  "dungeons": ["410405"],
+  "hidden": true
+}

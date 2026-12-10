@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "S1 Very Hard : Leo & Alpha",
+    "jp": "シーズン1(ベリーハード) : レオ & アルファ",
+    "kr": "시즌 1 베리 하드 : 레오 & 알파",
+    "zh": "S1 极难：雷欧 & 阿尔法",
+    "fr": "S1 Very Hard : Leo & Alpha",
+    "es": "S1 Muy Difícil: Leo & Alpha"
+  },
+  "description": {
+    "en": "S1 Very Hard 9-5 « Justice vs. Villainy »: Leo & Alpha, Dark boss. Mechanics, Regional Resonance and boss stats.",
+    "jp": "ストーリーS1ベリーハード9-5「正義VS悪党」：闇属性のボス「レオ & アルファ」攻略。ギミック、地域共振、ボスのステータス。",
+    "kr": "스토리 S1 베리 하드 9-5 「정의 VS 악당」: 암속성 보스 레오 & 알파 공략. 기믹, 지역 공진, 보스 스탯.",
+    "zh": "主线S1极难9-5「正义VS邪恶」：暗属性Boss 雷欧 & 阿尔法攻略。机制、区域共振与Boss属性。",
+    "fr": "S1 Very Hard 9-5 « Justice contre Vilainité » : Leo & Alpha, Boss Ténèbres. Mécaniques, Résonance régionale et stats du Boss.",
+    "es": "S1 Muy Difícil 9-5 «Justicia VS Villanía»: Leo & Alpha, jefe de Oscuridad. Mecánicas, Resonancia regional y estadísticas del jefe."
+  },
+  "icon": "T_DungeonArea_09",
+  "author": "Sevih",
+  "updated": "2026-12-10",
+  "order": 109,
+  "bossId": "82000042",
+  "dungeons": ["410905"],
+  "hidden": true
+}
