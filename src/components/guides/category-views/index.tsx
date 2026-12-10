@@ -23,6 +23,7 @@ import SingularityRotation from './SingularityRotation';
 import SpecialRequestSplit from './SpecialRequestSplit';
 import SkywardTowerView from './SkywardTowerView';
 import MonadGateView from './MonadGateView';
+import ChaosRiftView from './ChaosRiftView';
 import type { CategoryViewProps } from './types';
 
 export default function CategoryView(props: CategoryViewProps) {
@@ -73,6 +74,11 @@ export default function CategoryView(props: CategoryViewProps) {
     // sélecteur) — depth/route lus sur le meta, variantes de map via meta.variants.
     case 'monad-gate':
       return <MonadGateView {...props} />;
+
+    // Chaos Rift et Depths : Tiers et effets de boss (chaos-rift.json) en tête,
+    // les guides de boss dessous — affichés même sans guide visible.
+    case 'chaos-rift':
+      return <ChaosRiftView {...props} />;
 
     default:
       return <DefaultGrid {...props} />;

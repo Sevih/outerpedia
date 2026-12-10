@@ -255,12 +255,12 @@ export const GUIDE_CATEGORIES = {
       },
       features: [
         {
-          en: 'Tier: 10 Tiers. Gold rewards are also boosted by monthly subscriptions, returning player buffs, Mirsha Supporters and Title Buffs that are not limited to a specific content.',
-          jp: '段階：全10段階。報酬のゴールドの量には、マンスリー、復帰プレイヤー、メルシャサポーターズ、特定のコンテンツに限定されない称号バフの効果も適用されます。',
-          kr: '단계: 총 10단계. 보상 중 골드의 수량은 월정액, 복귀 유저, 메르샤 서포터즈, 콘텐츠가 지정되지 않은 칭호 버프의 영향도 받습니다.',
-          zh: '阶段：共10个阶段。奖励中的金币数量还受月卡、回归玩家增益、美洛沙支援者以及不限特定玩法的称号增益影响。',
-          fr: "Niveau : 10 niveaux. L'Or reçu dépend aussi des abonnements mensuels, des bonus de retour, des Soutiens de Mirsha et des bonus de titre non limités à un contenu spécifique.",
-          es: 'Nivel: 10 niveles. La cantidad de Oro también se ve afectada por las suscripciones mensuales, los buffs de jugadores que regresan, Mirsha Supporters y los bonos de título no restringidos a contenido específico.',
+          en: 'Tier: 10 Tiers; each one unlocks after you clear the previous one. Gold rewards are also boosted by monthly subscriptions, returning player buffs, Mirsha Supporters and Title Buffs that are not limited to a specific content.',
+          jp: '段階：全10段階。各段階は、ひとつ前の段階をクリアすると解放されます。報酬のゴールドの量には、マンスリー、復帰プレイヤー、メルシャサポーターズ、特定のコンテンツに限定されない称号バフの効果も適用されます。',
+          kr: '단계: 총 10단계이며, 각 단계는 이전 단계를 클리어하면 개방됩니다. 보상 중 골드의 수량은 월정액, 복귀 유저, 메르샤 서포터즈, 콘텐츠가 지정되지 않은 칭호 버프의 영향도 받습니다.',
+          zh: '阶段：共10个阶段，每个阶段需通关上一阶段后解锁。奖励中的金币数量还受月卡、回归玩家增益、美洛沙支援者以及不限特定玩法的称号增益影响。',
+          fr: "Niveau : 10 niveaux ; chacun se débloque après avoir terminé le précédent. L'Or reçu dépend aussi des abonnements mensuels, des bonus de retour, des Soutiens de Mirsha et des bonus de titre non limités à un contenu spécifique.",
+          es: 'Nivel: 10 niveles; cada uno se desbloquea al completar el anterior. La cantidad de Oro también se ve afectada por las suscripciones mensuales, los buffs de jugadores que regresan, Mirsha Supporters y los bonos de título no restringidos a contenido específico.',
         },
         {
           en: 'Boss Effects: a boss can have up to 2 effects, drawn at random. Check them before choosing your allies.',

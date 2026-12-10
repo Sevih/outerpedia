@@ -197,6 +197,11 @@
   --cat-red-fg: oklch(80.8% 0.114 19.571);
   --cat-red-bd: oklch(63.7% 0.237 25.331);
   --cat-red-glow: #ef4444;
+  /* Chaos Rift : rose vif (Tailwind pink-300/500/400), distinct du violet de
+     Dimensional Singularity et du fuchsia de Monad Gate. */
+  --cat-chaos-rift-fg: oklch(82.3% 0.12 346.018);
+  --cat-chaos-rift-bd: oklch(65.6% 0.241 354.308);
+  --cat-chaos-rift-glow: #f472b6;
   --cat-fuchsia-fg: oklch(83.3% 0.145 321.434);
   --cat-fuchsia-bd: oklch(66.7% 0.295 322.15);
   --cat-fuchsia-glow: #e879f9;
@@ -381,6 +386,8 @@
   --color-cat-rose-bd: var(--cat-rose-bd);
   --color-cat-red-fg: var(--cat-red-fg);
   --color-cat-red-bd: var(--cat-red-bd);
+  --color-cat-chaos-rift-fg: var(--cat-chaos-rift-fg);
+  --color-cat-chaos-rift-bd: var(--cat-chaos-rift-bd);
   --color-cat-fuchsia-fg: var(--cat-fuchsia-fg);
   --color-cat-fuchsia-bd: var(--cat-fuchsia-bd);
   --color-cat-cyan-fg: var(--cat-cyan-fg);
