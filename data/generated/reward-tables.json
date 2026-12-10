@@ -35814,6 +35814,7530 @@
       "max": 2000000
     }
   },
+  "8300000": {
+    "entries": [
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8300200": {
+    "credit": {
+      "min": 60000,
+      "max": 60000
+    },
+    "entries": [
+      {
+        "kind": "item",
+        "id": "51002",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "kind": "item",
+        "id": "30519",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61006",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61007",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61008",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61009",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61010",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61016",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61017",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61018",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61019",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61020",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8300210": {
+    "credit": {
+      "min": 30000,
+      "max": 30000
+    },
+    "entries": [
+      {
+        "kind": "item",
+        "id": "51002",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61006",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61007",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61008",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61009",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61010",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61016",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61017",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61018",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61019",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61020",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8300300": {
+    "credit": {
+      "min": 80000,
+      "max": 80000
+    },
+    "entries": [
+      {
+        "kind": "item",
+        "id": "51002",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "kind": "item",
+        "id": "30519",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61006",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61007",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61008",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61009",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61010",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61016",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61017",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61018",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61019",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61020",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8300310": {
+    "credit": {
+      "min": 30000,
+      "max": 30000
+    },
+    "entries": [
+      {
+        "kind": "item",
+        "id": "51002",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61006",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61007",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61008",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61009",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61010",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61016",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61017",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61018",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61019",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61020",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8300400": {
+    "credit": {
+      "min": 100000,
+      "max": 100000
+    },
+    "entries": [
+      {
+        "kind": "item",
+        "id": "51002",
+        "min": 6,
+        "max": 6
+      },
+      {
+        "kind": "item",
+        "id": "30519",
+        "min": 4,
+        "max": 4
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61006",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61007",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61008",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61009",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61010",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61016",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61017",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61018",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61019",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61020",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8300500": {
+    "entries": [
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8310200": {
+    "credit": {
+      "min": 100000,
+      "max": 100000
+    },
+    "entries": [
+      {
+        "kind": "item",
+        "id": "51002",
+        "min": 6,
+        "max": 6
+      },
+      {
+        "kind": "item",
+        "id": "30519",
+        "min": 4,
+        "max": 4
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61006",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61007",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61008",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61009",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61010",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61016",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61017",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61018",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61019",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61020",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8310210": {
+    "credit": {
+      "min": 50000,
+      "max": 50000
+    },
+    "entries": [
+      {
+        "kind": "item",
+        "id": "51002",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61006",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61007",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61008",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61009",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61010",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61016",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61017",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61018",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61019",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61020",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8310400": {
+    "credit": {
+      "min": 150000,
+      "max": 150000
+    },
+    "entries": [
+      {
+        "kind": "item",
+        "id": "51002",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "kind": "item",
+        "id": "30519",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61006",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61007",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61008",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61009",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61010",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61016",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61017",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61018",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61019",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61020",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8310410": {
+    "credit": {
+      "min": 50000,
+      "max": 50000
+    },
+    "entries": [
+      {
+        "kind": "item",
+        "id": "51002",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61006",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61007",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61008",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61009",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61010",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61016",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61017",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61018",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61019",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61020",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8310500": {
+    "credit": {
+      "min": 150000,
+      "max": 150000
+    },
+    "entries": [
+      {
+        "kind": "item",
+        "id": "51002",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "kind": "item",
+        "id": "30519",
+        "min": 6,
+        "max": 6
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61006",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61007",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61008",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61009",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61010",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61016",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61017",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61018",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61019",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "61020",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
+  "8310600": {
+    "entries": [
+      {
+        "kind": "item",
+        "id": "300000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "310004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16101",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16102",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16103",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16104",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16105",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16106",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16111",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16112",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16113",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16114",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16115",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16116",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16121",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16122",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16123",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16124",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16125",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16126",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16131",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16132",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16133",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16134",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16135",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16136",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16141",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16142",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16143",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16144",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16145",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16146",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16301",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16302",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16303",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16304",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16305",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16306",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16311",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16312",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16313",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16314",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16315",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16316",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16321",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16322",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16323",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16324",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16325",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16326",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16331",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16332",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16333",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16334",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16335",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16336",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16341",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16342",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16343",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16344",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16345",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "16346",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "301000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311000",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311001",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311002",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311003",
+        "min": 1,
+        "max": 1,
+        "random": true
+      },
+      {
+        "kind": "item",
+        "id": "311004",
+        "min": 1,
+        "max": 1,
+        "random": true
+      }
+    ]
+  },
   "40301001": {
     "credit": {
       "min": 5000,

@@ -1,0 +1,6846 @@
+{
+  "title": {
+    "en": "Chaos Rift",
+    "jp": "カオスリフト",
+    "kr": "카오스 리프트",
+    "zh": "混沌裂隙",
+    "fr": "Faille du chaos",
+    "es": "Grieta del Caos"
+  },
+  "depthsTitle": {
+    "en": "Chaos Rift Depths",
+    "jp": "カオスリフト深層",
+    "kr": "카오스 리프트 심층",
+    "zh": "混沌裂隙深层",
+    "fr": "Profondeurs de la faille du chaos",
+    "es": "Profundidades de la Grieta del Caos"
+  },
+  "modes": {
+    "normal": {
+      "id": "1",
+      "season": 1,
+      "pool": [
+        {
+          "group": "1",
+          "rate": 20000
+        },
+        {
+          "group": "2",
+          "rate": 20000
+        },
+        {
+          "group": "3",
+          "rate": 20000
+        },
+        {
+          "group": "4",
+          "rate": 20000
+        },
+        {
+          "group": "5",
+          "rate": 20000
+        },
+        {
+          "group": "6",
+          "rate": 20000
+        },
+        {
+          "group": "7",
+          "rate": 20000
+        },
+        {
+          "group": "8",
+          "rate": 20000
+        },
+        {
+          "group": "9",
+          "rate": 20000
+        },
+        {
+          "group": "10",
+          "rate": 20000
+        },
+        {
+          "group": "11",
+          "rate": 20000
+        },
+        {
+          "group": "12",
+          "rate": 20000
+        },
+        {
+          "group": "13",
+          "rate": 20000
+        },
+        {
+          "group": "14",
+          "rate": 20000
+        },
+        {
+          "group": "15",
+          "rate": 20000
+        },
+        {
+          "group": "16",
+          "rate": 20000
+        },
+        {
+          "group": "17",
+          "rate": 20000
+        },
+        {
+          "group": "18",
+          "rate": 20000
+        },
+        {
+          "group": "19",
+          "rate": 20000
+        },
+        {
+          "group": "20",
+          "rate": 20000
+        },
+        {
+          "group": "21",
+          "rate": 20000
+        },
+        {
+          "group": "22",
+          "rate": 20000
+        },
+        {
+          "group": "23",
+          "rate": 20000
+        },
+        {
+          "group": "24",
+          "rate": 20000
+        },
+        {
+          "group": "25",
+          "rate": 20000
+        },
+        {
+          "group": "26",
+          "rate": 20000
+        },
+        {
+          "group": "27",
+          "rate": 20000
+        },
+        {
+          "group": "28",
+          "rate": 20000
+        },
+        {
+          "group": "29",
+          "rate": 20000
+        },
+        {
+          "group": "30",
+          "rate": 20000
+        },
+        {
+          "group": "31",
+          "rate": 20000
+        },
+        {
+          "group": "32",
+          "rate": 20000
+        },
+        {
+          "group": "33",
+          "rate": 20000
+        },
+        {
+          "group": "34",
+          "rate": 20000
+        },
+        {
+          "group": "35",
+          "rate": 20000
+        },
+        {
+          "group": "36",
+          "rate": 20000
+        },
+        {
+          "group": "37",
+          "rate": 20000
+        },
+        {
+          "group": "38",
+          "rate": 20000
+        },
+        {
+          "group": "39",
+          "rate": 20000
+        },
+        {
+          "group": "40",
+          "rate": 20000
+        },
+        {
+          "group": "41",
+          "rate": 20000
+        },
+        {
+          "group": "42",
+          "rate": 20000
+        },
+        {
+          "group": "43",
+          "rate": 20000
+        },
+        {
+          "group": "44",
+          "rate": 20000
+        },
+        {
+          "group": "45",
+          "rate": 20000
+        },
+        {
+          "group": "46",
+          "rate": 20000
+        },
+        {
+          "group": "47",
+          "rate": 20000
+        },
+        {
+          "group": "48",
+          "rate": 20000
+        },
+        {
+          "group": "49",
+          "rate": 20000
+        },
+        {
+          "group": "50",
+          "rate": 20000
+        }
+      ],
+      "tierSelect": 10,
+      "clearReward": "8300500"
+    },
+    "depths": {
+      "id": "2",
+      "season": 1,
+      "pool": [
+        {
+          "group": "51",
+          "rate": 20000
+        },
+        {
+          "group": "52",
+          "rate": 20000
+        },
+        {
+          "group": "53",
+          "rate": 20000
+        },
+        {
+          "group": "54",
+          "rate": 20000
+        },
+        {
+          "group": "55",
+          "rate": 20000
+        },
+        {
+          "group": "56",
+          "rate": 20000
+        },
+        {
+          "group": "57",
+          "rate": 20000
+        },
+        {
+          "group": "58",
+          "rate": 20000
+        },
+        {
+          "group": "59",
+          "rate": 20000
+        },
+        {
+          "group": "60",
+          "rate": 20000
+        },
+        {
+          "group": "61",
+          "rate": 20000
+        },
+        {
+          "group": "62",
+          "rate": 20000
+        },
+        {
+          "group": "63",
+          "rate": 20000
+        },
+        {
+          "group": "64",
+          "rate": 20000
+        },
+        {
+          "group": "65",
+          "rate": 20000
+        },
+        {
+          "group": "66",
+          "rate": 20000
+        },
+        {
+          "group": "67",
+          "rate": 20000
+        },
+        {
+          "group": "68",
+          "rate": 20000
+        },
+        {
+          "group": "69",
+          "rate": 20000
+        },
+        {
+          "group": "70",
+          "rate": 20000
+        },
+        {
+          "group": "71",
+          "rate": 20000
+        },
+        {
+          "group": "72",
+          "rate": 20000
+        },
+        {
+          "group": "73",
+          "rate": 20000
+        },
+        {
+          "group": "74",
+          "rate": 20000
+        },
+        {
+          "group": "75",
+          "rate": 20000
+        },
+        {
+          "group": "76",
+          "rate": 20000
+        },
+        {
+          "group": "77",
+          "rate": 20000
+        },
+        {
+          "group": "78",
+          "rate": 20000
+        },
+        {
+          "group": "79",
+          "rate": 20000
+        },
+        {
+          "group": "80",
+          "rate": 20000
+        },
+        {
+          "group": "81",
+          "rate": 20000
+        },
+        {
+          "group": "82",
+          "rate": 20000
+        },
+        {
+          "group": "83",
+          "rate": 20000
+        },
+        {
+          "group": "84",
+          "rate": 20000
+        },
+        {
+          "group": "85",
+          "rate": 20000
+        },
+        {
+          "group": "86",
+          "rate": 20000
+        },
+        {
+          "group": "87",
+          "rate": 20000
+        },
+        {
+          "group": "88",
+          "rate": 20000
+        },
+        {
+          "group": "89",
+          "rate": 20000
+        },
+        {
+          "group": "90",
+          "rate": 20000
+        },
+        {
+          "group": "91",
+          "rate": 20000
+        },
+        {
+          "group": "92",
+          "rate": 20000
+        },
+        {
+          "group": "93",
+          "rate": 20000
+        },
+        {
+          "group": "94",
+          "rate": 20000
+        },
+        {
+          "group": "95",
+          "rate": 20000
+        },
+        {
+          "group": "96",
+          "rate": 20000
+        },
+        {
+          "group": "97",
+          "rate": 20000
+        },
+        {
+          "group": "98",
+          "rate": 20000
+        },
+        {
+          "group": "99",
+          "rate": 20000
+        },
+        {
+          "group": "100",
+          "rate": 20000
+        }
+      ],
+      "clearReward": "8310600",
+      "staticReward": {
+        "reward": "8300000",
+        "count": 3
+      }
+    }
+  },
+  "rules": {
+    "reset": "daily",
+    "dailyEntries": 1,
+    "buyableEntries": 1,
+    "buyAsset": "2",
+    "buyAssetName": {
+      "en": "Free Ether",
+      "jp": "無償エーテル",
+      "kr": "무료 에테르",
+      "zh": "免费以太",
+      "fr": "Éther libre",
+      "es": "Éter gratis"
+    },
+    "buyCost": 250,
+    "characterUses": 2,
+    "depthsGauge": 10,
+    "depthsRerolls": 3
+  },
+  "groups": {
+    "1": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "1",
+              "dungeon": "76000107",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "2",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "3",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "4",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "5",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        }
+      ]
+    },
+    "2": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "6",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "7",
+              "dungeon": "76000110",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "8",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "9",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "10",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        }
+      ]
+    },
+    "3": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "11",
+              "dungeon": "76000104",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "12",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "13",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "14",
+              "dungeon": "76000111",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "15",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "16",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "17",
+              "dungeon": "76000107",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "18",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "19",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "20",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        }
+      ]
+    },
+    "5": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "21",
+              "dungeon": "76000101",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "22",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "23",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "24",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "25",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        }
+      ]
+    },
+    "6": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "26",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "27",
+              "dungeon": "76000109",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "28",
+              "dungeon": "76000105",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "29",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "30",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        }
+      ]
+    },
+    "7": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "31",
+              "dungeon": "76000103",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "32",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "33",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "34",
+              "dungeon": "76000106",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "35",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4024001"
+            }
+          ]
+        }
+      ]
+    },
+    "8": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "36",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "37",
+              "dungeon": "76000111",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "38",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "39",
+              "dungeon": "76000104",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "40",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        }
+      ]
+    },
+    "9": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "41",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "42",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "43",
+              "dungeon": "76000110",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4054001"
+            },
+            {
+              "id": "44",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "45",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        }
+      ]
+    },
+    "10": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "46",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "47",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "48",
+              "dungeon": "76000106",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "49",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "50",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        }
+      ]
+    },
+    "11": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "51",
+              "dungeon": "76000103",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "52",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "53",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "54",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "55",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        }
+      ]
+    },
+    "12": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "56",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "57",
+              "dungeon": "76000110",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "58",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "59",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "60",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4024001"
+            }
+          ]
+        }
+      ]
+    },
+    "13": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "61",
+              "dungeon": "76000105",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "62",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "63",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "64",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "65",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        }
+      ]
+    },
+    "14": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "66",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "67",
+              "dungeon": "76000109",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "68",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "69",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "70",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        }
+      ]
+    },
+    "15": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "71",
+              "dungeon": "76000107",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "72",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "73",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "74",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "75",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        }
+      ]
+    },
+    "16": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "76",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "77",
+              "dungeon": "76000110",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "78",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "79",
+              "dungeon": "76000106",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "80",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        }
+      ]
+    },
+    "17": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "81",
+              "dungeon": "76000106",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "82",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "83",
+              "dungeon": "76000104",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "84",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "85",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        }
+      ]
+    },
+    "18": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "86",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4054001"
+            },
+            {
+              "id": "87",
+              "dungeon": "76000111",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "88",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "89",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "90",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        }
+      ]
+    },
+    "19": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "91",
+              "dungeon": "76000101",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "92",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "93",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "94",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "95",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        }
+      ]
+    },
+    "20": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "96",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "97",
+              "dungeon": "76000106",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "98",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "99",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "100",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        }
+      ]
+    },
+    "21": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "101",
+              "dungeon": "76000103",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "102",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "103",
+              "dungeon": "76000105",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "104",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "105",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        }
+      ]
+    },
+    "22": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "106",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "107",
+              "dungeon": "76000111",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "108",
+              "dungeon": "76000104",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "109",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "110",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        }
+      ]
+    },
+    "23": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "111",
+              "dungeon": "76000104",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "112",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "113",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "114",
+              "dungeon": "76000110",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "115",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        }
+      ]
+    },
+    "24": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "116",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "117",
+              "dungeon": "76000110",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "118",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "119",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "120",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        }
+      ]
+    },
+    "25": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "121",
+              "dungeon": "76000106",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "122",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "123",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "124",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "125",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        }
+      ]
+    },
+    "26": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "126",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "127",
+              "dungeon": "76000103",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "128",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "129",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "130",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        }
+      ]
+    },
+    "27": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "131",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "132",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "133",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "134",
+              "dungeon": "76000105",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "135",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        }
+      ]
+    },
+    "28": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "136",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "137",
+              "dungeon": "76000109",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "138",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "139",
+              "dungeon": "76000106",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "140",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        }
+      ]
+    },
+    "29": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "141",
+              "dungeon": "76000101",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "142",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "143",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "144",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "145",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        }
+      ]
+    },
+    "30": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "146",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "147",
+              "dungeon": "76000109",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "148",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "149",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "150",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        }
+      ]
+    },
+    "31": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "151",
+              "dungeon": "76000110",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4054001"
+            },
+            {
+              "id": "152",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "153",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "154",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "155",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        }
+      ]
+    },
+    "32": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "156",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "157",
+              "dungeon": "76000105",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "158",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "159",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "160",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4024001"
+            }
+          ]
+        }
+      ]
+    },
+    "33": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "161",
+              "dungeon": "76000105",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "162",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "163",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "164",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "165",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        }
+      ]
+    },
+    "34": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "166",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "167",
+              "dungeon": "76000110",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "168",
+              "dungeon": "76000105",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "169",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "170",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        }
+      ]
+    },
+    "35": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "171",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "172",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "173",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "174",
+              "dungeon": "76000107",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "175",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        }
+      ]
+    },
+    "36": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "176",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "177",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "178",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "179",
+              "dungeon": "76000110",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "180",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        }
+      ]
+    },
+    "37": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "181",
+              "dungeon": "76000107",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "182",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "183",
+              "dungeon": "76000110",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4054001"
+            },
+            {
+              "id": "184",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "185",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        }
+      ]
+    },
+    "38": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "186",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "187",
+              "dungeon": "76000108",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "188",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "189",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "190",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4024001"
+            }
+          ]
+        }
+      ]
+    },
+    "39": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "191",
+              "dungeon": "76000104",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "192",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "193",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "194",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "195",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        }
+      ]
+    },
+    "40": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "196",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "197",
+              "dungeon": "76000103",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "198",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "199",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "200",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        }
+      ]
+    },
+    "41": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "201",
+              "dungeon": "76000104",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "202",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "203",
+              "dungeon": "76000101",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "204",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "205",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        }
+      ]
+    },
+    "42": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "206",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "207",
+              "dungeon": "76000107",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "208",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "209",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "210",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        }
+      ]
+    },
+    "43": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "211",
+              "dungeon": "76000101",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "212",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "213",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "214",
+              "dungeon": "76000110",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "215",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        }
+      ]
+    },
+    "44": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "216",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "217",
+              "dungeon": "76000104",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "218",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "219",
+              "dungeon": "76000105",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "220",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        }
+      ]
+    },
+    "45": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "221",
+              "dungeon": "76000109",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "222",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "223",
+              "dungeon": "76000104",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "224",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "225",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        }
+      ]
+    },
+    "46": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "226",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4054001"
+            },
+            {
+              "id": "227",
+              "dungeon": "76000111",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "228",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "229",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "230",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        }
+      ]
+    },
+    "47": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "231",
+              "dungeon": "76000101",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "232",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "233",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "234",
+              "dungeon": "76000107",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "235",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        }
+      ]
+    },
+    "48": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "236",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "237",
+              "dungeon": "76000110",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "238",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "239",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "240",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        }
+      ]
+    },
+    "49": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "241",
+              "dungeon": "76000101",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "242",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "243",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "244",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "245",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        }
+      ]
+    },
+    "50": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "246",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8300200",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "247",
+              "dungeon": "76000110",
+              "bossBuffCount": 0,
+              "reward": "8300210",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "248",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8300310",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "249",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8300300",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "250",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8300400",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        }
+      ]
+    },
+    "51": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "251",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "252",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "253",
+              "dungeon": "76000101",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "254",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "255",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        }
+      ]
+    },
+    "52": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "256",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "257",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "258",
+              "dungeon": "76000110",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4054001"
+            },
+            {
+              "id": "259",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "260",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        }
+      ]
+    },
+    "53": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "261",
+              "dungeon": "76000104",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "262",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "263",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "264",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "265",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4024001"
+            }
+          ]
+        }
+      ]
+    },
+    "54": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "266",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "267",
+              "dungeon": "76000109",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "268",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "269",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "270",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        }
+      ]
+    },
+    "55": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "271",
+              "dungeon": "76000103",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "272",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "273",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "274",
+              "dungeon": "76000105",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "275",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        }
+      ]
+    },
+    "56": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "276",
+              "dungeon": "76000103",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "277",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "278",
+              "dungeon": "76000105",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "279",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "280",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        }
+      ]
+    },
+    "57": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "281",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "282",
+              "dungeon": "76000103",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "283",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "284",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "285",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        }
+      ]
+    },
+    "58": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "286",
+              "dungeon": "76000104",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "287",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "288",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "289",
+              "dungeon": "76000107",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "290",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        }
+      ]
+    },
+    "59": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "291",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "292",
+              "dungeon": "76000111",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "293",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "294",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "295",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        }
+      ]
+    },
+    "60": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "296",
+              "dungeon": "76000107",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "297",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "298",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "299",
+              "dungeon": "76000111",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "300",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        }
+      ]
+    },
+    "61": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "301",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "302",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "303",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "304",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "305",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        }
+      ]
+    },
+    "62": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "306",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "307",
+              "dungeon": "76000111",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "308",
+              "dungeon": "76000106",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "309",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "310",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        }
+      ]
+    },
+    "63": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "311",
+              "dungeon": "76000103",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "312",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "313",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "314",
+              "dungeon": "76000107",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "315",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4024001"
+            }
+          ]
+        }
+      ]
+    },
+    "64": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "316",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "317",
+              "dungeon": "76000111",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "318",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "319",
+              "dungeon": "76000107",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "320",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        }
+      ]
+    },
+    "65": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "321",
+              "dungeon": "76000107",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "322",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "323",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "324",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "325",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        }
+      ]
+    },
+    "66": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "326",
+              "dungeon": "76000105",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "327",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "328",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "329",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "330",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        }
+      ]
+    },
+    "67": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "331",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "332",
+              "dungeon": "76000108",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "333",
+              "dungeon": "76000107",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "334",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "335",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        }
+      ]
+    },
+    "68": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "336",
+              "dungeon": "76000105",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "337",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "338",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "339",
+              "dungeon": "76000106",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "340",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        }
+      ]
+    },
+    "69": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "341",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "342",
+              "dungeon": "76000105",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "343",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "344",
+              "dungeon": "76000110",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "345",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        }
+      ]
+    },
+    "70": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "346",
+              "dungeon": "76000108",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "347",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "348",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "349",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "350",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        }
+      ]
+    },
+    "71": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "351",
+              "dungeon": "76000106",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "352",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "353",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "354",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "355",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        }
+      ]
+    },
+    "72": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "356",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "357",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "358",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "359",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "360",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        }
+      ]
+    },
+    "73": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "361",
+              "dungeon": "76000104",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "362",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "363",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4054001"
+            },
+            {
+              "id": "364",
+              "dungeon": "76000111",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "365",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        }
+      ]
+    },
+    "74": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "366",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "367",
+              "dungeon": "76000104",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "368",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "369",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "370",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        }
+      ]
+    },
+    "75": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "371",
+              "dungeon": "76000110",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4054001"
+            },
+            {
+              "id": "372",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "373",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "374",
+              "dungeon": "76000106",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "375",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        }
+      ]
+    },
+    "76": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "376",
+              "dungeon": "76000109",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "377",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "378",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "379",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "380",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        }
+      ]
+    },
+    "77": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "381",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "382",
+              "dungeon": "76000108",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "383",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "384",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "385",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        }
+      ]
+    },
+    "78": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "386",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "387",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "388",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "389",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "390",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        }
+      ]
+    },
+    "79": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "391",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "392",
+              "dungeon": "76000107",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "393",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "394",
+              "dungeon": "76000110",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "395",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        }
+      ]
+    },
+    "80": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "396",
+              "dungeon": "76000107",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "397",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "398",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "399",
+              "dungeon": "76000105",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "400",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4024001"
+            }
+          ]
+        }
+      ]
+    },
+    "81": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "401",
+              "dungeon": "76000101",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "402",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "403",
+              "dungeon": "76000107",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "404",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "405",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        }
+      ]
+    },
+    "82": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "406",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "407",
+              "dungeon": "76000105",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "408",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "409",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "410",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        }
+      ]
+    },
+    "83": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "411",
+              "dungeon": "76000106",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "412",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "413",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "414",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "415",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        }
+      ]
+    },
+    "84": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "416",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "417",
+              "dungeon": "76000109",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "418",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4054001"
+            },
+            {
+              "id": "419",
+              "dungeon": "76000111",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "420",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        }
+      ]
+    },
+    "85": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "421",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "422",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "423",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "424",
+              "dungeon": "76000106",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "425",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        }
+      ]
+    },
+    "86": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "426",
+              "dungeon": "76000108",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "427",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "428",
+              "dungeon": "76000106",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "429",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "430",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        }
+      ]
+    },
+    "87": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "431",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "432",
+              "dungeon": "76000102",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "433",
+              "dungeon": "76000105",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "434",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "435",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        }
+      ]
+    },
+    "88": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "436",
+              "dungeon": "76000110",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4054001"
+            },
+            {
+              "id": "437",
+              "dungeon": "76000111",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "438",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "439",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "440",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4024001"
+            }
+          ]
+        }
+      ]
+    },
+    "89": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "441",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "442",
+              "dungeon": "76000106",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "443",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "444",
+              "dungeon": "76000102",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "445",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        }
+      ]
+    },
+    "90": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "446",
+              "dungeon": "76000105",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "447",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "448",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "449",
+              "dungeon": "76000104",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "450",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        }
+      ]
+    },
+    "91": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "451",
+              "dungeon": "76000108",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "452",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "453",
+              "dungeon": "76000104",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "454",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "455",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        }
+      ]
+    },
+    "92": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "456",
+              "dungeon": "76000103",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "457",
+              "dungeon": "76000104",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "458",
+              "dungeon": "76000107",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004004"
+            },
+            {
+              "id": "459",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "460",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4044001"
+            }
+          ]
+        }
+      ]
+    },
+    "93": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "461",
+              "dungeon": "76000109",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "462",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "463",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "464",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "465",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        }
+      ]
+    },
+    "94": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "466",
+              "dungeon": "76000102",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4044001"
+            },
+            {
+              "id": "467",
+              "dungeon": "76000104",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "468",
+              "dungeon": "76000109",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "469",
+              "dungeon": "76000111",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "470",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        }
+      ]
+    },
+    "95": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "471",
+              "dungeon": "76000106",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "472",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "473",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "474",
+              "dungeon": "76000103",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "475",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        }
+      ]
+    },
+    "96": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "476",
+              "dungeon": "76000105",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "477",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "478",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "479",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "480",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4024001"
+            }
+          ]
+        }
+      ]
+    },
+    "97": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "481",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4054001"
+            },
+            {
+              "id": "482",
+              "dungeon": "76000111",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4004003"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "483",
+              "dungeon": "76000104",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004001"
+            },
+            {
+              "id": "484",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "485",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        }
+      ]
+    },
+    "98": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "486",
+              "dungeon": "76000103",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4014001"
+            },
+            {
+              "id": "487",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "488",
+              "dungeon": "76000108",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4014002"
+            },
+            {
+              "id": "489",
+              "dungeon": "76000109",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_2000042"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "490",
+              "dungeon": "76000104",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004001"
+            }
+          ]
+        }
+      ]
+    },
+    "99": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "491",
+              "dungeon": "76000101",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4024001"
+            },
+            {
+              "id": "492",
+              "dungeon": "76000103",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_4014001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "493",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4034002"
+            },
+            {
+              "id": "494",
+              "dungeon": "76000106",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4004002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "495",
+              "dungeon": "76000107",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4004004"
+            }
+          ]
+        }
+      ]
+    },
+    "100": {
+      "waves": [
+        {
+          "wave": 1,
+          "choices": [
+            {
+              "id": "496",
+              "dungeon": "76000109",
+              "bossBuffCount": 0,
+              "reward": "8310210",
+              "image": "T_Chaos_Lift_2000042"
+            },
+            {
+              "id": "497",
+              "dungeon": "76000110",
+              "bossBuffCount": 2,
+              "reward": "8310200",
+              "image": "T_Chaos_Lift_4054001"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "choices": [
+            {
+              "id": "498",
+              "dungeon": "76000106",
+              "bossBuffCount": 2,
+              "reward": "8310400",
+              "image": "T_Chaos_Lift_4004002"
+            },
+            {
+              "id": "499",
+              "dungeon": "76000108",
+              "bossBuffCount": 1,
+              "reward": "8310410",
+              "image": "T_Chaos_Lift_4014002"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "choices": [
+            {
+              "id": "500",
+              "dungeon": "76000105",
+              "bossBuffCount": 2,
+              "reward": "8310500",
+              "image": "T_Chaos_Lift_4034002"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "tiers": [
+    {
+      "tier": 1,
+      "monsterLevel": 201,
+      "rewardRatio": 1000,
+      "adv": {
+        "atk": 20,
+        "def": 50,
+        "hp": -50,
+        "spd": -50
+      },
+      "buffs": [
+        "chaos_lift_dmg_up_1",
+        "chaos_lift_dmg_reduce_1",
+        "chaos_lift_buff_chance_1",
+        "chaos_lift_resist_up1"
+      ],
+      "desc": [
+        {
+          "en": "Boss Damage Dealt <color=#2c6bb7>+200%</color> / Effectiveness <color=#2c6bb7>+10%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+200%</color>／効果命中<color=#2c6bb7>+10%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+200%</color>/효과 적중 <color=#2c6bb7>+10%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+200%</color>／效果命中<color=#2c6bb7>+10%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+200%</color> / Efficacité <color=#2c6bb7>+10%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+200%</color> / Efectividad <color=#2c6bb7>+10%</color>"
+        },
+        {
+          "en": "Boss Damage Reduction <color=#2c6bb7>+300%</color> / Resilience <color=#2c6bb7>+10%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+300%</color>／効果抵抗<color=#2c6bb7>+10%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+300%</color>/효과 저항 <color=#2c6bb7>+10%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+300%</color>／效果抵抗<color=#2c6bb7>+10%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+300%</color> / Résilience <color=#2c6bb7>+10%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+300%</color> / RES <color=#2c6bb7>+10%</color>"
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "monsterLevel": 202,
+      "rewardRatio": 1050,
+      "adv": {
+        "atk": 40,
+        "def": 50,
+        "hp": 40
+      },
+      "buffs": [
+        "chaos_lift_dmg_up_2",
+        "chaos_lift_dmg_reduce_2",
+        "chaos_lift_buff_chance_2",
+        "chaos_lift_resist_up2"
+      ],
+      "desc": [
+        {
+          "en": "Boss Damage Dealt <color=#2c6bb7>+220%</color> / Effectiveness <color=#2c6bb7>+11%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+220%</color>／効果命中<color=#2c6bb7>+11%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+220%</color>/효과 적중 <color=#2c6bb7>+11%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+220%</color>／效果命中<color=#2c6bb7>+11%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+220%</color> / Efficacité <color=#2c6bb7>+11%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+220%</color> / Efectividad <color=#2c6bb7>+11%</color>"
+        },
+        {
+          "en": "Boss Damage Reduction <color=#2c6bb7>+330%</color> / Resilience <color=#2c6bb7>+11%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+330%</color>／効果抵抗<color=#2c6bb7>+11%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+330%</color>/효과 저항 <color=#2c6bb7>+11%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+330%</color>／效果抵抗<color=#2c6bb7>+11%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+330%</color> / Résilience <color=#2c6bb7>+11%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+330%</color> / RES <color=#2c6bb7>+11%</color>"
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "monsterLevel": 203,
+      "rewardRatio": 1100,
+      "adv": {
+        "atk": 60,
+        "def": 50,
+        "hp": 80,
+        "spd": 10
+      },
+      "buffs": [
+        "chaos_lift_dmg_up_3",
+        "chaos_lift_dmg_reduce_3",
+        "chaos_lift_buff_chance_3",
+        "chaos_lift_resist_up3"
+      ],
+      "desc": [
+        {
+          "en": "Boss Damage Dealt <color=#2c6bb7>+240%</color> / Effectiveness <color=#2c6bb7>+12%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+240%</color>／効果命中<color=#2c6bb7>+12%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+240%</color>/효과 적중 <color=#2c6bb7>+12%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+240%</color>／效果命中<color=#2c6bb7>+12%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+240%</color> / Efficacité <color=#2c6bb7>+12%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+240%</color> / Efectividad <color=#2c6bb7>+12%</color>"
+        },
+        {
+          "en": "Boss Damage Reduction <color=#2c6bb7>+360%</color> / Resilience <color=#2c6bb7>+12%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+360%</color>／効果抵抗<color=#2c6bb7>+12%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+360%</color>/효과 저항 <color=#2c6bb7>+12%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+360%</color>／效果抵抗<color=#2c6bb7>+12%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+360%</color> / Résilience <color=#2c6bb7>+12%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+360%</color> / RES <color=#2c6bb7>+12%</color>"
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "monsterLevel": 204,
+      "rewardRatio": 1150,
+      "adv": {
+        "atk": 80,
+        "def": 50,
+        "hp": 120,
+        "spd": 20
+      },
+      "buffs": [
+        "chaos_lift_dmg_up_4",
+        "chaos_lift_dmg_reduce_4",
+        "chaos_lift_buff_chance_4",
+        "chaos_lift_resist_up4"
+      ],
+      "desc": [
+        {
+          "en": "Boss Damage Dealt <color=#2c6bb7>+260%</color> / Effectiveness <color=#2c6bb7>+13%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+260%</color>／効果命中<color=#2c6bb7>+13%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+260%</color>/효과 적중 <color=#2c6bb7>+13%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+260%</color>／效果命中<color=#2c6bb7>+13%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+260%</color> / Efficacité <color=#2c6bb7>+13%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+260%</color> / Efectividad <color=#2c6bb7>+13%</color>"
+        },
+        {
+          "en": "Boss Damage Reduction <color=#2c6bb7>+390%</color> / Resilience <color=#2c6bb7>+13%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+390%</color>／効果抵抗<color=#2c6bb7>+13%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+390%</color>/효과 저항 <color=#2c6bb7>+13%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+390%</color>／效果抵抗<color=#2c6bb7>+13%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+390%</color> / Résilience <color=#2c6bb7>+13%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+390%</color> / RES <color=#2c6bb7>+13%</color>"
+        }
+      ]
+    },
+    {
+      "tier": 5,
+      "monsterLevel": 205,
+      "rewardRatio": 1200,
+      "adv": {
+        "atk": 100,
+        "def": 50,
+        "hp": 160,
+        "spd": 30
+      },
+      "buffs": [
+        "chaos_lift_dmg_up_5",
+        "chaos_lift_dmg_reduce_5",
+        "chaos_lift_buff_chance_5",
+        "chaos_lift_resist_up5"
+      ],
+      "desc": [
+        {
+          "en": "Boss Damage Dealt <color=#2c6bb7>+280%</color> / Effectiveness <color=#2c6bb7>+14%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+280%</color>／効果命中<color=#2c6bb7>+14%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+280%</color>/효과 적중 <color=#2c6bb7>+14%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+280%</color>／效果命中<color=#2c6bb7>+14%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+280%</color> / Efficacité <color=#2c6bb7>+14%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+280%</color> / Efectividad <color=#2c6bb7>+14%</color>"
+        },
+        {
+          "en": "Boss Damage Reduction <color=#2c6bb7>+420%</color> / Resilience <color=#2c6bb7>+14%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+420%</color>／効果抵抗<color=#2c6bb7>+14%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+420%</color>/효과 저항 <color=#2c6bb7>+14%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+420%</color>／效果抵抗<color=#2c6bb7>+14%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+420%</color> / Résilience <color=#2c6bb7>+14%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+420%</color> / RES <color=#2c6bb7>+14%</color>"
+        }
+      ]
+    },
+    {
+      "tier": 6,
+      "monsterLevel": 206,
+      "rewardRatio": 1250,
+      "adv": {
+        "atk": 120,
+        "def": 50,
+        "hp": 200,
+        "spd": 40
+      },
+      "buffs": [
+        "chaos_lift_dmg_up_6",
+        "chaos_lift_dmg_reduce_6",
+        "chaos_lift_buff_chance_6",
+        "chaos_lift_resist_up6"
+      ],
+      "desc": [
+        {
+          "en": "Boss Damage Dealt <color=#2c6bb7>+300%</color> / Effectiveness <color=#2c6bb7>+15%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+300%</color>／効果命中<color=#2c6bb7>+15%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+300%</color>/효과 적중 <color=#2c6bb7>+15%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+300%</color>／效果命中<color=#2c6bb7>+15%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+300%</color> / Efficacité <color=#2c6bb7>+15%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+300%</color> / Efectividad <color=#2c6bb7>+15%</color>"
+        },
+        {
+          "en": "Boss Damage Reduction <color=#2c6bb7>+450%</color> / Resilience <color=#2c6bb7>+15%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+450%</color>／効果抵抗<color=#2c6bb7>+15%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+450%</color>/효과 저항 <color=#2c6bb7>+15%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+450%</color>／效果抵抗<color=#2c6bb7>+15%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+450%</color> / Résilience <color=#2c6bb7>+15%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+450%</color> / RES <color=#2c6bb7>+15%</color>"
+        }
+      ]
+    },
+    {
+      "tier": 7,
+      "monsterLevel": 207,
+      "rewardRatio": 1300,
+      "adv": {
+        "atk": 140,
+        "def": 50,
+        "hp": 250,
+        "spd": 50
+      },
+      "buffs": [
+        "chaos_lift_dmg_up_7",
+        "chaos_lift_dmg_reduce_7",
+        "chaos_lift_buff_chance_7",
+        "chaos_lift_resist_up7"
+      ],
+      "desc": [
+        {
+          "en": "Boss Damage Dealt <color=#2c6bb7>+320%</color> / Effectiveness <color=#2c6bb7>+16%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+320%</color>／効果命中<color=#2c6bb7>+16%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+320%</color>/효과 적중 <color=#2c6bb7>+16%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+320%</color>／效果命中<color=#2c6bb7>+16%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+320%</color> / Efficacité <color=#2c6bb7>+16%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+320%</color> / Efectividad <color=#2c6bb7>+16%</color>"
+        },
+        {
+          "en": "Boss Damage Reduction <color=#2c6bb7>+480%</color> / Resilience <color=#2c6bb7>+16%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+480%</color>／効果抵抗<color=#2c6bb7>+16%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+480%</color>/효과 저항 <color=#2c6bb7>+16%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+480%</color>／效果抵抗<color=#2c6bb7>+16%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+480%</color> / Résilience <color=#2c6bb7>+16%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+480%</color> / RES <color=#2c6bb7>+16%</color>"
+        }
+      ]
+    },
+    {
+      "tier": 8,
+      "monsterLevel": 208,
+      "rewardRatio": 1350,
+      "adv": {
+        "atk": 160,
+        "def": 50,
+        "hp": 300,
+        "spd": 60
+      },
+      "buffs": [
+        "chaos_lift_dmg_up_8",
+        "chaos_lift_dmg_reduce_8",
+        "chaos_lift_buff_chance_8",
+        "chaos_lift_resist_up8"
+      ],
+      "desc": [
+        {
+          "en": "Boss Damage Dealt <color=#2c6bb7>+340%</color> / Effectiveness <color=#2c6bb7>+17%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+340%</color>／効果命中<color=#2c6bb7>+17%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+340%</color>/효과 적중 <color=#2c6bb7>+17%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+340%</color>／效果命中<color=#2c6bb7>+17%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+340%</color> / Efficacité <color=#2c6bb7>+17%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+340%</color> / Efectividad <color=#2c6bb7>+17%</color>"
+        },
+        {
+          "en": "Boss Damage Reduction <color=#2c6bb7>+520%</color> / Resilience <color=#2c6bb7>+17%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+520%</color>／効果抵抗<color=#2c6bb7>+17%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+520%</color>/효과 저항 <color=#2c6bb7>+17%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+520%</color>／效果抵抗<color=#2c6bb7>+17%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+520%</color> / Résilience <color=#2c6bb7>+17%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+520%</color> / RES <color=#2c6bb7>+17%</color>"
+        }
+      ]
+    },
+    {
+      "tier": 9,
+      "monsterLevel": 209,
+      "rewardRatio": 1400,
+      "adv": {
+        "atk": 180,
+        "def": 50,
+        "hp": 350,
+        "spd": 80
+      },
+      "buffs": [
+        "chaos_lift_dmg_up_9",
+        "chaos_lift_dmg_reduce_9",
+        "chaos_lift_buff_chance_9",
+        "chaos_lift_resist_up9"
+      ],
+      "desc": [
+        {
+          "en": "Boss Damage Dealt <color=#2c6bb7>+370%</color> / Effectiveness <color=#2c6bb7>+18%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+370%</color>／効果命中<color=#2c6bb7>+18%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+370%</color>/효과 적중 <color=#2c6bb7>+18%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+370%</color>／效果命中<color=#2c6bb7>+18%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+370%</color> / Efficacité <color=#2c6bb7>+18%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+370%</color> / Efectividad <color=#2c6bb7>+18%</color>"
+        },
+        {
+          "en": "Boss Damage Reduction <color=#2c6bb7>+560%</color> / Resilience <color=#2c6bb7>+18%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+560%</color>／効果抵抗<color=#2c6bb7>+18%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+560%</color>/효과 저항 <color=#2c6bb7>+18%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+560%</color>／效果抵抗<color=#2c6bb7>+18%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+560%</color> / Résilience <color=#2c6bb7>+18%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+560%</color> / RES <color=#2c6bb7>+18%</color>"
+        }
+      ]
+    },
+    {
+      "tier": 10,
+      "monsterLevel": 210,
+      "rewardRatio": 1500,
+      "adv": {
+        "atk": 200,
+        "def": 50,
+        "hp": 400,
+        "spd": 100
+      },
+      "buffs": [
+        "chaos_lift_dmg_up_10",
+        "chaos_lift_dmg_reduce_10",
+        "chaos_lift_buff_chance_10",
+        "chaos_lift_resist_up10"
+      ],
+      "desc": [
+        {
+          "en": "Boss Damage Dealt <color=#2c6bb7>+400%</color> / Effectiveness <color=#2c6bb7>+20%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+400%</color>／効果命中<color=#2c6bb7>+20%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+400%</color>/효과 적중 <color=#2c6bb7>+20%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+400%</color>／效果命中<color=#2c6bb7>+20%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+400%</color> / Efficacité <color=#2c6bb7>+20%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+400%</color> / Efectividad <color=#2c6bb7>+20%</color>"
+        },
+        {
+          "en": "Boss Damage Reduction <color=#2c6bb7>+600%</color> / Resilience <color=#2c6bb7>+20%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+600%</color>／効果抵抗<color=#2c6bb7>+20%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+600%</color>/효과 저항 <color=#2c6bb7>+20%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+600%</color>／效果抵抗<color=#2c6bb7>+20%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+600%</color> / Résilience <color=#2c6bb7>+20%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+600%</color> / RES <color=#2c6bb7>+20%</color>"
+        }
+      ]
+    }
+  ],
+  "bossBuffs": [
+    {
+      "id": "1",
+      "buff": "chaos_random_maxhp",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_03",
+      "desc": {
+        "en": "Boss Max Health <color=#2c6bb7>+10%</color>",
+        "jp": "ボスの最大HP <color=#2c6bb7>+10%</color>",
+        "kr": "보스 최대 체력 <color=#2c6bb7>+10%</color>",
+        "zh": "首领最大生命值 <color=#2c6bb7>+10%</color>",
+        "fr": "PV max du boss <color=#2c6bb7>+10%</color>",
+        "es": "Salud máx. del jefe <color=#2c6bb7>+10%</color>"
+      }
+    },
+    {
+      "id": "2",
+      "buff": "chaos_random_attack",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_01",
+      "desc": {
+        "en": "Boss Attack <color=#2c6bb7>+10%</color>",
+        "jp": "ボスの攻撃力 <color=#2c6bb7>+10%</color>",
+        "kr": "보스 공격력 <color=#2c6bb7>+10%</color>",
+        "zh": "首领攻击力 <color=#2c6bb7>+10%</color>",
+        "fr": "Attaque du boss <color=#2c6bb7>+10%</color>",
+        "es": "Ataque del jefe <color=#2c6bb7>+10%</color>"
+      }
+    },
+    {
+      "id": "3",
+      "buff": "chaos_random_dmg_reduce",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_06",
+      "desc": {
+        "en": "Boss Damage Dealt <color=#2c6bb7>+50%</color>",
+        "jp": "ボスの与ダメージ <color=#2c6bb7>+50%</color>",
+        "kr": "보스 피해 증가 <color=#2c6bb7>+50%</color>",
+        "zh": "首领造成的伤害 <color=#2c6bb7>+50%</color>",
+        "fr": "Dégâts infligés par le boss <color=#2c6bb7>+50%</color>",
+        "es": "Daño infligido por el jefe <color=#2c6bb7>+50%</color>"
+      }
+    },
+    {
+      "id": "4",
+      "buff": "chaos_random_dmg_up",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_07",
+      "desc": {
+        "en": "Boss Damage Reduction <color=#2c6bb7>+50%</color>",
+        "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+50%</color>",
+        "kr": "보스 피해 감소 <color=#2c6bb7>+50%</color>",
+        "zh": "首领伤害减免 <color=#2c6bb7>+50%</color>",
+        "fr": "Réduction des dégâts du boss <color=#2c6bb7>+50%</color>",
+        "es": "Reducción de daño del jefe <color=#2c6bb7>+50%</color>"
+      }
+    },
+    {
+      "id": "5",
+      "buff": "chaos_random_speed_up",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_05",
+      "desc": {
+        "en": "Boss Speed <color=#2c6bb7>+10%</color>",
+        "jp": "ボスのスピード <color=#2c6bb7>+10%</color>",
+        "kr": "보스 속도 <color=#2c6bb7>+10%</color>",
+        "zh": "首领速度 <color=#2c6bb7>+10%</color>",
+        "fr": "Vitesse du boss <color=#2c6bb7>+10%</color>",
+        "es": "Velocidad del jefe <color=#2c6bb7>+10%</color>"
+      }
+    },
+    {
+      "id": "6",
+      "buff": "chaos_random_wg_down",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_08",
+      "desc": {
+        "en": "Boss WG Damage Reduction <color=#2c6bb7>+10%</color>",
+        "jp": "ボスのWGダメージ軽減 <color=#2c6bb7>+10%</color>",
+        "kr": "보스 WG 피해 감소 <color=#2c6bb7>+10%</color>",
+        "zh": "首领WG伤害减免 <color=#2c6bb7>+10%</color>",
+        "fr": "Réduction des dégâts de WG du boss <color=#2c6bb7>+10%</color>",
+        "es": "Reducción de daño al WG del jefe <color=#2c6bb7>+10%</color>"
+      }
+    },
+    {
+      "id": "7",
+      "buff": "chaos_random_action_enhance",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_09",
+      "desc": {
+        "en": "Boss Priority Gain Efficiency <color=#2c6bb7>+10%</color>",
+        "jp": "ボスの行動ゲージ増加効率 <color=#2c6bb7>+10%</color>",
+        "kr": "보스 행동 증가 효율 <color=#2c6bb7>+10%</color>",
+        "zh": "首领行动值提升效率 <color=#2c6bb7>+10%</color>",
+        "fr": "Efficacité du gain de priorité du boss <color=#2c6bb7>+10%</color>",
+        "es": "Eficiencia de aumento de Prioridad del jefe <color=#2c6bb7>+10%</color>"
+      }
+    },
+    {
+      "id": "8",
+      "buff": "chaos_random_rage_kill",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_10",
+      "desc": {
+        "en": "When the Enraged Ultimate is used, enemies with <color=#2c6bb7>10%</color> Health or less are instantly defeated.",
+        "jp": "暴走必殺スキル使用時、HPが<color=#2c6bb7>10%</color>以下の敵を即死させる。",
+        "kr": "광폭화 필살기 사용 시 체력 <color=#2c6bb7>10%</color> 이하 적 즉사",
+        "zh": "使用狂暴必杀技时，生命值不高于<color=#2c6bb7>10%</color>的敌人立即死亡。",
+        "fr": "Lors de l'utilisation de la compétence ultime enragée, les ennemis ayant <color=#2c6bb7>10%</color> de PV ou moins sont éliminés sur-le-champ.",
+        "es": "Al usar la habilidad definitiva enfurecida, derrota al instante a los enemigos con un <color=#2c6bb7>10%</color> de Salud o menos."
+      }
+    },
+    {
+      "id": "9",
+      "buff": "chaos_random_rage_seal",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_11",
+      "desc": {
+        "en": "Enemies hit by the Enraged Ultimate cannot be <color=#2c6bb7>Resurrected or Revived</color>.",
+        "jp": "暴走必殺スキル使用時、敵は<color=#2c6bb7>復活・蘇生</color>できない。",
+        "kr": "광폭화 필살기 사용 시 적 <color=#2c6bb7>부활 및 소생</color> 불가",
+        "zh": "使用狂暴必杀技时，敌人无法<color=#2c6bb7>复活或复苏</color>。",
+        "fr": "Lors de l'utilisation de la compétence ultime enragée, les ennemis ne peuvent ni <color=#2c6bb7>revivre ni être ressuscités</color>.",
+        "es": "Al usar la habilidad definitiva enfurecida, los enemigos no pueden <color=#2c6bb7>revivir ni resucitar</color>."
+      }
+    },
+    {
+      "id": "10",
+      "buff": "chaos_random_buff_resist",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_04",
+      "desc": {
+        "en": "Boss Resilience <color=#2c6bb7>+10%</color>",
+        "jp": "ボスの効果抵抗 <color=#2c6bb7>+10%</color>",
+        "kr": "보스 효과 저항 <color=#2c6bb7>+10%</color>",
+        "zh": "首领效果抵抗 <color=#2c6bb7>+10%</color>",
+        "fr": "Résilience du boss <color=#2c6bb7>+10%</color>",
+        "es": "RES del jefe <color=#2c6bb7>+10%</color>"
+      }
+    },
+    {
+      "id": "11",
+      "buff": "chaos_random_wg_heal",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_03",
+      "desc": {
+        "en": "The boss recovers <color=#2c6bb7>2</color> WG at the start of each turn.",
+        "jp": "ボスは毎ターン開始時にWGを<color=#2c6bb7>2</color>回復する。",
+        "kr": "보스 매 턴 시작 시 WG <color=#2c6bb7>2</color> 회복",
+        "zh": "首领每回合开始时恢复<color=#2c6bb7>2</color>点WG。",
+        "fr": "Au début de chaque tour, le boss récupère <color=#2c6bb7>2</color> points de WG.",
+        "es": "Al inicio de cada turno, el jefe recupera <color=#2c6bb7>2</color> de WG."
+      }
+    },
+    {
+      "id": "12",
+      "buff": "chaos_random_final_reduce",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_12",
+      "desc": {
+        "en": "Boss Final Damage Reduction <color=#2c6bb7>5%</color>",
+        "jp": "ボスの最終被ダメージ軽減 <color=#2c6bb7>5%</color>",
+        "kr": "보스 받는 최종 피해 감소 <color=#2c6bb7>5%</color>",
+        "zh": "首领受到的最终伤害降低 <color=#2c6bb7>5%</color>",
+        "fr": "Réduction des dégâts finaux subis par le boss <color=#2c6bb7>5%</color>",
+        "es": "Reducción de daño final recibido por el jefe <color=#2c6bb7>5%</color>"
+      }
+    },
+    {
+      "id": "13",
+      "buff": "chaos_random_cri",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_13",
+      "desc": {
+        "en": "Boss Critical Hit Chance <color=#2c6bb7>+10%</color>",
+        "jp": "ボスの会心率 <color=#2c6bb7>+10%</color>",
+        "kr": "보스 치명 확률 <color=#2c6bb7>+10%</color>",
+        "zh": "首领暴击率 <color=#2c6bb7>+10%</color>",
+        "fr": "Taux CRIT du boss <color=#2c6bb7>+10%</color>",
+        "es": "Tasa CRIT del jefe <color=#2c6bb7>+10%</color>"
+      }
+    },
+    {
+      "id": "14",
+      "buff": "chaos_random_anti_armor",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_14",
+      "desc": {
+        "en": "Boss Penetration <color=#2c6bb7>+10%</color>",
+        "jp": "ボスの貫通力 <color=#2c6bb7>+10%</color>",
+        "kr": "보스 관통력 <color=#2c6bb7>+10%</color>",
+        "zh": "首领穿透力 <color=#2c6bb7>+10%</color>",
+        "fr": "Pénétration du boss <color=#2c6bb7>+10%</color>",
+        "es": "Penetración del jefe <color=#2c6bb7>+10%</color>"
+      }
+    },
+    {
+      "id": "15",
+      "buff": "chaos_random_action_gauge",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_15",
+      "desc": {
+        "en": "The boss gains <color=#2c6bb7>30%</color> Priority after using a skill other than a Basic Attack or an Enraged skill.",
+        "jp": "狂暴化と基本スキル以外のスキルが使用されると、ボスの行動ゲージが<color=#2c6bb7>30%</color>UPする。",
+        "kr": "광폭화 및 기본 공격 외 스킬 사용 후 보스 행동 게이지 <color=#2c6bb7>30%</color> 증가",
+        "zh": "使用狂暴化和普通攻击以外的技能后，首领行动值提高<color=#2c6bb7>30%</color>。",
+        "fr": "Après l'utilisation d'une compétence autre que Rage ou une attaque de base, la jauge de priorité du boss augmente de <color=#2c6bb7>30%</color>.",
+        "es": "Tras usar una habilidad distinta de Furia o del ataque básico, la Prioridad del jefe aumenta un <color=#2c6bb7>30%</color>."
+      }
+    }
+  ],
+  "buffs": {
+    "chaos_lift_buff_chance_1": {
+      "type": "BT_STAT",
+      "stat": "buff_chance",
+      "applying": "rate",
+      "value": 100,
+      "display": "+10%",
+      "irremovable": true
+    },
+    "chaos_lift_buff_chance_10": {
+      "type": "BT_STAT",
+      "stat": "buff_chance",
+      "applying": "rate",
+      "value": 200,
+      "display": "+20%",
+      "irremovable": true
+    },
+    "chaos_lift_buff_chance_2": {
+      "type": "BT_STAT",
+      "stat": "buff_chance",
+      "applying": "rate",
+      "value": 110,
+      "display": "+11%",
+      "irremovable": true
+    },
+    "chaos_lift_buff_chance_3": {
+      "type": "BT_STAT",
+      "stat": "buff_chance",
+      "applying": "rate",
+      "value": 120,
+      "display": "+12%",
+      "irremovable": true
+    },
+    "chaos_lift_buff_chance_4": {
+      "type": "BT_STAT",
+      "stat": "buff_chance",
+      "applying": "rate",
+      "value": 130,
+      "display": "+13%",
+      "irremovable": true
+    },
+    "chaos_lift_buff_chance_5": {
+      "type": "BT_STAT",
+      "stat": "buff_chance",
+      "applying": "rate",
+      "value": 140,
+      "display": "+14%",
+      "irremovable": true
+    },
+    "chaos_lift_buff_chance_6": {
+      "type": "BT_STAT",
+      "stat": "buff_chance",
+      "applying": "rate",
+      "value": 150,
+      "display": "+15%",
+      "irremovable": true
+    },
+    "chaos_lift_buff_chance_7": {
+      "type": "BT_STAT",
+      "stat": "buff_chance",
+      "applying": "rate",
+      "value": 160,
+      "display": "+16%",
+      "irremovable": true
+    },
+    "chaos_lift_buff_chance_8": {
+      "type": "BT_STAT",
+      "stat": "buff_chance",
+      "applying": "rate",
+      "value": 170,
+      "display": "+17%",
+      "irremovable": true
+    },
+    "chaos_lift_buff_chance_9": {
+      "type": "BT_STAT",
+      "stat": "buff_chance",
+      "applying": "rate",
+      "value": 180,
+      "display": "+18%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_reduce_1": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3000,
+      "display": "+300%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_reduce_10": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 6000,
+      "display": "+600%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_reduce_2": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3300,
+      "display": "+330%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_reduce_3": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3600,
+      "display": "+360%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_reduce_4": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3900,
+      "display": "+390%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_reduce_5": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 4200,
+      "display": "+420%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_reduce_6": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 4500,
+      "display": "+450%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_reduce_7": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 4800,
+      "display": "+480%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_reduce_8": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 5200,
+      "display": "+520%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_reduce_9": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 5600,
+      "display": "+560%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_up_1": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 2000,
+      "display": "+200%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_up_10": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 4000,
+      "display": "+400%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_up_2": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 2200,
+      "display": "+220%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_up_3": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 2400,
+      "display": "+240%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_up_4": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 2600,
+      "display": "+260%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_up_5": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 2800,
+      "display": "+280%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_up_6": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3000,
+      "display": "+300%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_up_7": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3200,
+      "display": "+320%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_up_8": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3400,
+      "display": "+340%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_up_9": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3700,
+      "display": "+370%",
+      "irremovable": true
+    },
+    "chaos_lift_resist_up1": {
+      "type": "BT_STAT",
+      "stat": "buff_resist",
+      "applying": "rate",
+      "value": 100,
+      "display": "+10%",
+      "irremovable": true
+    },
+    "chaos_lift_resist_up10": {
+      "type": "BT_STAT",
+      "stat": "buff_resist",
+      "applying": "rate",
+      "value": 200,
+      "display": "+20%",
+      "irremovable": true
+    },
+    "chaos_lift_resist_up2": {
+      "type": "BT_STAT",
+      "stat": "buff_resist",
+      "applying": "rate",
+      "value": 110,
+      "display": "+11%",
+      "irremovable": true
+    },
+    "chaos_lift_resist_up3": {
+      "type": "BT_STAT",
+      "stat": "buff_resist",
+      "applying": "rate",
+      "value": 120,
+      "display": "+12%",
+      "irremovable": true
+    },
+    "chaos_lift_resist_up4": {
+      "type": "BT_STAT",
+      "stat": "buff_resist",
+      "applying": "rate",
+      "value": 130,
+      "display": "+13%",
+      "irremovable": true
+    },
+    "chaos_lift_resist_up5": {
+      "type": "BT_STAT",
+      "stat": "buff_resist",
+      "applying": "rate",
+      "value": 140,
+      "display": "+14%",
+      "irremovable": true
+    },
+    "chaos_lift_resist_up6": {
+      "type": "BT_STAT",
+      "stat": "buff_resist",
+      "applying": "rate",
+      "value": 150,
+      "display": "+15%",
+      "irremovable": true
+    },
+    "chaos_lift_resist_up7": {
+      "type": "BT_STAT",
+      "stat": "buff_resist",
+      "applying": "rate",
+      "value": 160,
+      "display": "+16%",
+      "irremovable": true
+    },
+    "chaos_lift_resist_up8": {
+      "type": "BT_STAT",
+      "stat": "buff_resist",
+      "applying": "rate",
+      "value": 170,
+      "display": "+17%",
+      "irremovable": true
+    },
+    "chaos_lift_resist_up9": {
+      "type": "BT_STAT",
+      "stat": "buff_resist",
+      "applying": "rate",
+      "value": 180,
+      "display": "+18%",
+      "irremovable": true
+    },
+    "chaos_random_action_enhance": {
+      "type": "BT_ACTION_GAUGE_ENHANCE",
+      "applying": "rate",
+      "value": 100,
+      "irremovable": true
+    },
+    "chaos_random_action_gauge": {
+      "type": "BT_ACTION_GAUGE",
+      "applying": "rate",
+      "value": 300,
+      "trigger": {
+        "create": "SKILL_FINISH",
+        "skills": ["SKT_ULTIMATE", "SKT_SECOND"]
+      }
+    },
+    "chaos_random_anti_armor": {
+      "type": "BT_STAT_PREMIUM",
+      "stat": "pierce_power_rate",
+      "applying": "add",
+      "value": 100,
+      "display": "+10%",
+      "irremovable": true
+    },
+    "chaos_random_attack": {
+      "type": "BT_STAT_PREMIUM",
+      "stat": "atk",
+      "applying": "rate",
+      "value": 100,
+      "display": "+10%",
+      "irremovable": true
+    },
+    "chaos_random_buff_resist": {
+      "type": "BT_STAT_PREMIUM",
+      "stat": "buff_resist",
+      "applying": "rate",
+      "value": 100,
+      "display": "+10%",
+      "irremovable": true
+    },
+    "chaos_random_cri": {
+      "type": "BT_STAT_PREMIUM",
+      "stat": "critical_rate",
+      "applying": "add",
+      "value": 100,
+      "display": "+10%",
+      "irremovable": true
+    },
+    "chaos_random_dmg_reduce": {
+      "type": "BT_STAT_PREMIUM",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 500,
+      "display": "+50%",
+      "irremovable": true
+    },
+    "chaos_random_dmg_up": {
+      "type": "BT_STAT_PREMIUM",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 500,
+      "display": "+50%",
+      "irremovable": true
+    },
+    "chaos_random_final_reduce": {
+      "type": "BT_DMG_REDUCE_FINAL",
+      "applying": "rate",
+      "value": 50,
+      "irremovable": true
+    },
+    "chaos_random_maxhp": {
+      "type": "BT_STAT_PREMIUM",
+      "stat": "hp",
+      "applying": "rate",
+      "value": 100,
+      "display": "+10%",
+      "irremovable": true
+    },
+    "chaos_random_rage_kill": {
+      "type": "BT_KILL_UNDER_HP_RATE",
+      "applying": "rate",
+      "value": 100,
+      "trigger": {
+        "create": "PASSIVE",
+        "skills": ["SKT_RAGE_FINISH1", "SKT_RAGE_FINISH2"]
+      }
+    },
+    "chaos_random_rage_seal": {
+      "type": "BT_SEALED_RESURRECTION",
+      "trigger": {
+        "create": "SKILL_FINISH",
+        "skills": ["SKT_RAGE_FINISH1", "SKT_RAGE_FINISH2"]
+      }
+    },
+    "chaos_random_speed_up": {
+      "type": "BT_STAT_PREMIUM",
+      "stat": "speed",
+      "applying": "rate",
+      "value": 50,
+      "display": "+5%",
+      "irremovable": true
+    },
+    "chaos_random_wg_down": {
+      "type": "BT_WG_DMG_REDUCE",
+      "applying": "rate",
+      "value": 100,
+      "irremovable": true
+    },
+    "chaos_random_wg_heal": {
+      "type": "BT_WG_HEAL",
+      "applying": "add",
+      "value": 2,
+      "irremovable": true,
+      "trigger": {
+        "create": "ON_TURN",
+        "skills": ["SKT_ALL"]
+      }
+    }
+  }
+}

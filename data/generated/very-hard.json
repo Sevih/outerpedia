@@ -1,0 +1,1008 @@
+{
+  "title": {
+    "en": "Regional Resonance",
+    "jp": "地域共振",
+    "kr": "지역 공진",
+    "zh": "区域共振",
+    "fr": "Résonance régionale",
+    "es": "Resonancia regional"
+  },
+  "desc": {
+    "en": "The Regional Resonance effects below apply in Story (Very Hard) dungeons.\\nThese effects vary by region and only affect bosses.",
+    "jp": "ストーリーのベリーハードダンジョンでは、以下の地域共振効果が適用されます。\\n効果は地域ごとに異なり、ボスにのみ適用されます。",
+    "kr": "스토리 베리 하드 던전 내에서 아래의 지역 공진 효과들이 적용됩니다.\\n지역 공진은 각 지역 별로 다른 효과가 적용되며, 보스에게만 적용됩니다.",
+    "zh": "剧情极难副本中会生效以下区域共振效果。\\n各区域的效果不同，且仅作用于首领。",
+    "fr": "Les effets de Résonance régionale ci-dessous s'appliquent dans les donjons d'Histoire en Très difficile.\\nIls varient selon la région et ne s'appliquent qu'aux boss.",
+    "es": "Los efectos de Resonancia regional de abajo se aplican en las mazmorras de Historia en Muy difícil.\\nLos efectos varían por región y solo afectan a los jefes."
+  },
+  "targets": ["CT_BOSS_MONSTER", "CT_AREA_BOSS_MONSTER"],
+  "areas": {
+    "1301": {
+      "name": {
+        "en": "Another Beginning",
+        "jp": "始まり、再び",
+        "kr": "시작, 다시",
+        "zh": "开始，再次",
+        "fr": "Un autre comme.",
+        "es": "Otro comienzo"
+      },
+      "episode": 1,
+      "buffGroup": "1",
+      "buffs": [
+        {
+          "buff": "very_hard_ep1_dmg_up1",
+          "desc": {
+            "en": "Boss Damage Dealt <color=#2c6bb7>+300%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+300%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+300%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+300%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+300%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+300%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_dmg_down1",
+          "desc": {
+            "en": "Boss Damage Reduction <color=#2c6bb7>+300%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+300%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+300%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+300%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+300%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+300%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_ap_up1",
+          "desc": {
+            "en": "Boss Penetration <color=#2c6bb7>+10%</color>",
+            "jp": "ボスの貫通力 <color=#2c6bb7>+10%</color>",
+            "kr": "보스 관통력 <color=#2c6bb7>+10%</color>",
+            "zh": "首领穿透力 <color=#2c6bb7>+10%</color>",
+            "fr": "Pénétration du boss <color=#2c6bb7>+10%</color>",
+            "es": "Penetración del jefe <color=#2c6bb7>+10%</color>"
+          }
+        }
+      ],
+      "stages": [
+        {
+          "dungeon": "410101",
+          "buffed": ["84013001"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410102",
+          "buffed": ["82000010"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410103",
+          "buffed": ["84013031"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410104",
+          "buffed": ["84003011"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410105",
+          "buffed": ["84024001"],
+          "stamina": 20
+        }
+      ]
+    },
+    "1302": {
+      "name": {
+        "en": "Synchronization",
+        "jp": "シンクロ",
+        "kr": "동기화",
+        "zh": "同步",
+        "fr": "Synchronisation",
+        "es": "Sincronización"
+      },
+      "episode": 2,
+      "buffGroup": "2",
+      "buffs": [
+        {
+          "buff": "very_hard_ep1_dmg_up2",
+          "desc": {
+            "en": "Boss Damage Dealt <color=#2c6bb7>+310%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+310%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+310%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+310%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+310%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+310%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_dmg_down2",
+          "desc": {
+            "en": "Boss Damage Reduction <color=#2c6bb7>+310%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+310%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+310%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+310%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+310%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+310%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_ap_up2",
+          "desc": {
+            "en": "Boss Penetration <color=#2c6bb7>+11%</color>",
+            "jp": "ボスの貫通力 <color=#2c6bb7>+11%</color>",
+            "kr": "보스 관통력 <color=#2c6bb7>+11%</color>",
+            "zh": "首领穿透力 <color=#2c6bb7>+11%</color>",
+            "fr": "Pénétration du boss <color=#2c6bb7>+11%</color>",
+            "es": "Penetración del jefe <color=#2c6bb7>+11%</color>"
+          }
+        }
+      ],
+      "stages": [
+        {
+          "dungeon": "410201",
+          "buffed": ["84003012"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410202",
+          "buffed": ["84023001"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410203",
+          "buffed": ["84013011"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410204",
+          "buffed": ["82200008"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410205",
+          "buffed": ["84044001"],
+          "stamina": 20
+        }
+      ]
+    },
+    "1303": {
+      "name": {
+        "en": "Unexpected Change",
+        "jp": "異変",
+        "kr": "이변",
+        "zh": "异变",
+        "fr": "Changement inat.",
+        "es": "Cambio Inesperado"
+      },
+      "episode": 3,
+      "buffGroup": "3",
+      "buffs": [
+        {
+          "buff": "very_hard_ep1_dmg_up3",
+          "desc": {
+            "en": "Boss Damage Dealt <color=#2c6bb7>+320%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+320%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+320%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+320%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+320%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+320%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_dmg_down3",
+          "desc": {
+            "en": "Boss Damage Reduction <color=#2c6bb7>+320%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+320%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+320%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+320%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+320%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+320%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_ap_up3",
+          "desc": {
+            "en": "Boss Penetration <color=#2c6bb7>+12%</color>",
+            "jp": "ボスの貫通力 <color=#2c6bb7>+12%</color>",
+            "kr": "보스 관통력 <color=#2c6bb7>+12%</color>",
+            "zh": "首领穿透力 <color=#2c6bb7>+12%</color>",
+            "fr": "Pénétration du boss <color=#2c6bb7>+12%</color>",
+            "es": "Penetración del jefe <color=#2c6bb7>+12%</color>"
+          }
+        }
+      ],
+      "stages": [
+        {
+          "dungeon": "410301",
+          "buffed": ["84033001"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410302",
+          "buffed": ["84013012"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410303",
+          "buffed": ["84043002"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410304",
+          "buffed": ["82000015"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410305",
+          "buffed": ["84014001"],
+          "stamina": 20
+        }
+      ]
+    },
+    "1304": {
+      "name": {
+        "en": "Escape",
+        "jp": "逃走",
+        "kr": "도주",
+        "zh": "逃走",
+        "fr": "S'échapper",
+        "es": "Fuga"
+      },
+      "episode": 4,
+      "buffGroup": "4",
+      "buffs": [
+        {
+          "buff": "very_hard_ep1_dmg_up4",
+          "desc": {
+            "en": "Boss Damage Dealt <color=#2c6bb7>+330%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+330%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+330%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+330%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+330%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+330%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_dmg_down4",
+          "desc": {
+            "en": "Boss Damage Reduction <color=#2c6bb7>+330%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+330%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+330%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+330%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+330%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+330%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_ap_up4",
+          "desc": {
+            "en": "Boss Penetration <color=#2c6bb7>+13%</color>",
+            "jp": "ボスの貫通力 <color=#2c6bb7>+13%</color>",
+            "kr": "보스 관통력 <color=#2c6bb7>+13%</color>",
+            "zh": "首领穿透力 <color=#2c6bb7>+13%</color>",
+            "fr": "Pénétration du boss <color=#2c6bb7>+13%</color>",
+            "es": "Penetración del jefe <color=#2c6bb7>+13%</color>"
+          }
+        }
+      ],
+      "stages": [
+        {
+          "dungeon": "410401",
+          "buffed": ["82100006"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410402",
+          "buffed": ["84053002"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410403",
+          "buffed": ["82100037"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410404",
+          "buffed": ["82000019"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410405",
+          "buffed": ["84204001"],
+          "stamina": 20
+        }
+      ]
+    },
+    "1305": {
+      "name": {
+        "en": "Reunion",
+        "jp": "再会",
+        "kr": "재회",
+        "zh": "再会",
+        "fr": "Réunion",
+        "es": "Reunión"
+      },
+      "episode": 5,
+      "buffGroup": "5",
+      "buffs": [
+        {
+          "buff": "very_hard_ep1_dmg_up5",
+          "desc": {
+            "en": "Boss Damage Dealt <color=#2c6bb7>+340%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+340%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+340%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+340%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+340%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+340%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_dmg_down5",
+          "desc": {
+            "en": "Boss Damage Reduction <color=#2c6bb7>+340%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+340%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+340%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+340%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+340%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+340%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_ap_up5",
+          "desc": {
+            "en": "Boss Penetration <color=#2c6bb7>+14%</color>",
+            "jp": "ボスの貫通力 <color=#2c6bb7>+14%</color>",
+            "kr": "보스 관통력 <color=#2c6bb7>+14%</color>",
+            "zh": "首领穿透力 <color=#2c6bb7>+14%</color>",
+            "fr": "Pénétration du boss <color=#2c6bb7>+14%</color>",
+            "es": "Penetración del jefe <color=#2c6bb7>+14%</color>"
+          }
+        }
+      ],
+      "stages": [
+        {
+          "dungeon": "410501",
+          "buffed": ["84003001"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410502",
+          "buffed": ["84003002"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410503",
+          "buffed": ["82100015"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410504",
+          "buffed": ["84013031"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410505",
+          "buffed": ["84034002"],
+          "stamina": 20
+        }
+      ]
+    },
+    "1306": {
+      "name": {
+        "en": "Dispossession",
+        "jp": "憑依",
+        "kr": "빙의",
+        "zh": "附身",
+        "fr": "Dépossession",
+        "es": "Desposesión"
+      },
+      "episode": 6,
+      "buffGroup": "6",
+      "buffs": [
+        {
+          "buff": "very_hard_ep1_dmg_up6",
+          "desc": {
+            "en": "Boss Damage Dealt <color=#2c6bb7>+350%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+350%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+350%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+350%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+350%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+350%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_dmg_down6",
+          "desc": {
+            "en": "Boss Damage Reduction <color=#2c6bb7>+350%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+350%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+350%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+350%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+350%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+350%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_ap_up6",
+          "desc": {
+            "en": "Boss Penetration <color=#2c6bb7>+15%</color>",
+            "jp": "ボスの貫通力 <color=#2c6bb7>+15%</color>",
+            "kr": "보스 관통력 <color=#2c6bb7>+15%</color>",
+            "zh": "首领穿透力 <color=#2c6bb7>+15%</color>",
+            "fr": "Pénétration du boss <color=#2c6bb7>+15%</color>",
+            "es": "Penetración del jefe <color=#2c6bb7>+15%</color>"
+          }
+        }
+      ],
+      "stages": [
+        {
+          "dungeon": "410601",
+          "buffed": ["84003041"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410602",
+          "buffed": ["84043021"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410603",
+          "buffed": ["82000045"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410604",
+          "buffed": ["84003042"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410605",
+          "buffed": ["84004002"],
+          "stamina": 20
+        }
+      ]
+    },
+    "1307": {
+      "name": {
+        "en": "Unity",
+        "jp": "結束",
+        "kr": "결속",
+        "zh": "联结",
+        "fr": "Unité",
+        "es": "Unidad"
+      },
+      "episode": 7,
+      "buffGroup": "7",
+      "buffs": [
+        {
+          "buff": "very_hard_ep1_dmg_up7",
+          "desc": {
+            "en": "Boss Damage Dealt <color=#2c6bb7>+360%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+360%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+360%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+360%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+360%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+360%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_dmg_down7",
+          "desc": {
+            "en": "Boss Damage Reduction <color=#2c6bb7>+360%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+360%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+360%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+360%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+360%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+360%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_ap_up7",
+          "desc": {
+            "en": "Boss Penetration <color=#2c6bb7>+16%</color>",
+            "jp": "ボスの貫通力 <color=#2c6bb7>+16%</color>",
+            "kr": "보스 관통력 <color=#2c6bb7>+16%</color>",
+            "zh": "首领穿透力 <color=#2c6bb7>+16%</color>",
+            "fr": "Pénétration du boss <color=#2c6bb7>+16%</color>",
+            "es": "Penetración del jefe <color=#2c6bb7>+16%</color>"
+          }
+        }
+      ],
+      "stages": [
+        {
+          "dungeon": "410701",
+          "buffed": ["84003052"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410702",
+          "buffed": ["84033011"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410703",
+          "buffed": ["82200015"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410704",
+          "buffed": ["82000035"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410705",
+          "buffed": ["84004004"],
+          "stamina": 20
+        }
+      ]
+    },
+    "1308": {
+      "name": {
+        "en": "Change of Heart",
+        "jp": "心変わり",
+        "kr": "변심",
+        "zh": "变心",
+        "fr": "Chang. de cœur",
+        "es": "Cambio de ánimo"
+      },
+      "episode": 8,
+      "buffGroup": "8",
+      "buffs": [
+        {
+          "buff": "very_hard_ep1_dmg_up8",
+          "desc": {
+            "en": "Boss Damage Dealt <color=#2c6bb7>+370%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+370%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+370%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+370%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+370%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+370%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_dmg_down8",
+          "desc": {
+            "en": "Boss Damage Reduction <color=#2c6bb7>+370%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+370%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+370%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+370%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+370%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+370%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_ap_up8",
+          "desc": {
+            "en": "Boss Penetration <color=#2c6bb7>+17%</color>",
+            "jp": "ボスの貫通力 <color=#2c6bb7>+17%</color>",
+            "kr": "보스 관통력 <color=#2c6bb7>+17%</color>",
+            "zh": "首领穿透力 <color=#2c6bb7>+17%</color>",
+            "fr": "Pénétration du boss <color=#2c6bb7>+17%</color>",
+            "es": "Penetración del jefe <color=#2c6bb7>+17%</color>"
+          }
+        }
+      ],
+      "stages": [
+        {
+          "dungeon": "410801",
+          "buffed": ["84033011"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410802",
+          "buffed": ["82000028"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410803",
+          "buffed": ["84033012"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410804",
+          "buffed": ["84013042"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410805",
+          "buffed": ["82100003"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410806",
+          "buffed": ["84014002"],
+          "stamina": 20
+        }
+      ]
+    },
+    "1309": {
+      "name": {
+        "en": "Oblivion",
+        "jp": "忘却",
+        "kr": "망각",
+        "zh": "忘却",
+        "fr": "Oubli",
+        "es": "Olvido"
+      },
+      "episode": 9,
+      "buffGroup": "9",
+      "buffs": [
+        {
+          "buff": "very_hard_ep1_dmg_up9",
+          "desc": {
+            "en": "Boss Damage Dealt <color=#2c6bb7>+380%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+380%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+380%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+380%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+380%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+380%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_dmg_down9",
+          "desc": {
+            "en": "Boss Damage Reduction <color=#2c6bb7>+380%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+380%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+380%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+380%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+380%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+380%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_ap_up9",
+          "desc": {
+            "en": "Boss Penetration <color=#2c6bb7>+18%</color>",
+            "jp": "ボスの貫通力 <color=#2c6bb7>+18%</color>",
+            "kr": "보스 관통력 <color=#2c6bb7>+18%</color>",
+            "zh": "首领穿透力 <color=#2c6bb7>+18%</color>",
+            "fr": "Pénétration du boss <color=#2c6bb7>+18%</color>",
+            "es": "Penetración del jefe <color=#2c6bb7>+18%</color>"
+          }
+        }
+      ],
+      "stages": [
+        {
+          "dungeon": "410901",
+          "buffed": ["84063001"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410902",
+          "buffed": ["82200037"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410903",
+          "buffed": ["84023011"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410904",
+          "buffed": ["84304001"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "410905",
+          "buffed": ["82000042"],
+          "stamina": 20
+        }
+      ]
+    },
+    "1310": {
+      "name": {
+        "en": "Conclusion",
+        "jp": "決着",
+        "kr": "결착",
+        "zh": "完结",
+        "fr": "Conclusion",
+        "es": "Conclusión"
+      },
+      "episode": 10,
+      "buffGroup": "10",
+      "buffs": [
+        {
+          "buff": "very_hard_ep1_dmg_up10",
+          "desc": {
+            "en": "Boss Damage Dealt <color=#2c6bb7>+400%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+400%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+400%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+400%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+400%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+400%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_dmg_down10",
+          "desc": {
+            "en": "Boss Damage Reduction <color=#2c6bb7>+400%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+400%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+400%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+400%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+400%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+400%</color>"
+          }
+        },
+        {
+          "buff": "very_hard_ep1_ap_up10",
+          "desc": {
+            "en": "Boss Penetration <color=#2c6bb7>+20%</color>",
+            "jp": "ボスの貫通力 <color=#2c6bb7>+20%</color>",
+            "kr": "보스 관통력 <color=#2c6bb7>+20%</color>",
+            "zh": "首领穿透力 <color=#2c6bb7>+20%</color>",
+            "fr": "Pénétration du boss <color=#2c6bb7>+20%</color>",
+            "es": "Penetración del jefe <color=#2c6bb7>+20%</color>"
+          }
+        }
+      ],
+      "stages": [
+        {
+          "dungeon": "411001",
+          "buffed": ["82000037"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "411002",
+          "buffed": ["82000044"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "411003",
+          "buffed": ["82000028"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "411004",
+          "buffed": ["84054001"],
+          "stamina": 10
+        },
+        {
+          "dungeon": "411005",
+          "buffed": ["84104003"],
+          "stamina": 20
+        }
+      ]
+    }
+  },
+  "buffs": {
+    "very_hard_ep1_ap_up1": {
+      "type": "BT_STAT",
+      "stat": "pierce_power_rate",
+      "applying": "add",
+      "value": 100,
+      "display": "+10%",
+      "irremovable": true
+    },
+    "very_hard_ep1_ap_up10": {
+      "type": "BT_STAT",
+      "stat": "pierce_power_rate",
+      "applying": "add",
+      "value": 200,
+      "display": "+20%",
+      "irremovable": true
+    },
+    "very_hard_ep1_ap_up2": {
+      "type": "BT_STAT",
+      "stat": "pierce_power_rate",
+      "applying": "add",
+      "value": 110,
+      "display": "+11%",
+      "irremovable": true
+    },
+    "very_hard_ep1_ap_up3": {
+      "type": "BT_STAT",
+      "stat": "pierce_power_rate",
+      "applying": "add",
+      "value": 120,
+      "display": "+12%",
+      "irremovable": true
+    },
+    "very_hard_ep1_ap_up4": {
+      "type": "BT_STAT",
+      "stat": "pierce_power_rate",
+      "applying": "add",
+      "value": 130,
+      "display": "+13%",
+      "irremovable": true
+    },
+    "very_hard_ep1_ap_up5": {
+      "type": "BT_STAT",
+      "stat": "pierce_power_rate",
+      "applying": "add",
+      "value": 140,
+      "display": "+14%",
+      "irremovable": true
+    },
+    "very_hard_ep1_ap_up6": {
+      "type": "BT_STAT",
+      "stat": "pierce_power_rate",
+      "applying": "add",
+      "value": 150,
+      "display": "+15%",
+      "irremovable": true
+    },
+    "very_hard_ep1_ap_up7": {
+      "type": "BT_STAT",
+      "stat": "pierce_power_rate",
+      "applying": "add",
+      "value": 160,
+      "display": "+16%",
+      "irremovable": true
+    },
+    "very_hard_ep1_ap_up8": {
+      "type": "BT_STAT",
+      "stat": "pierce_power_rate",
+      "applying": "add",
+      "value": 170,
+      "display": "+17%",
+      "irremovable": true
+    },
+    "very_hard_ep1_ap_up9": {
+      "type": "BT_STAT",
+      "stat": "pierce_power_rate",
+      "applying": "add",
+      "value": 180,
+      "display": "+18%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_down1": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3000,
+      "display": "+300%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_down10": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 4000,
+      "display": "+400%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_down2": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3100,
+      "display": "+310%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_down3": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3200,
+      "display": "+320%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_down4": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3300,
+      "display": "+330%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_down5": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3400,
+      "display": "+340%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_down6": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3500,
+      "display": "+350%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_down7": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3600,
+      "display": "+360%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_down8": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3700,
+      "display": "+370%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_down9": {
+      "type": "BT_STAT",
+      "stat": "dmg_reduce",
+      "applying": "add",
+      "value": 3800,
+      "display": "+380%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_up1": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3000,
+      "display": "+300%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_up10": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 4000,
+      "display": "+400%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_up2": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3100,
+      "display": "+310%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_up3": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3200,
+      "display": "+320%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_up4": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3300,
+      "display": "+330%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_up5": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3400,
+      "display": "+340%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_up6": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3500,
+      "display": "+350%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_up7": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3600,
+      "display": "+360%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_up8": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3700,
+      "display": "+370%",
+      "irremovable": true
+    },
+    "very_hard_ep1_dmg_up9": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3800,
+      "display": "+380%",
+      "irremovable": true
+    }
+  }
+}
