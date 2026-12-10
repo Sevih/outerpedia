@@ -12,6 +12,10 @@ import {
 import { BossEncounters } from '@/components/guides/BossEncounters';
 import { TacticalTips } from '@/components/guides/TacticalTips';
 import { RecommendedCharacters } from '@/components/guides/RecommendedCharacters';
+import { GameText } from '@/components/ui/GameText';
+import { getVeryHard, veryHardStageOf } from '@/lib/data/very-hard';
+import { getMonster } from '@/lib/data/monsters';
+import type { Lang } from '@/lib/i18n/config';
 
 type LText = LocalizedText & { en: string };
 
@@ -114,6 +118,8 @@ export async function StoryBossGuide({ lang, guide }: GuideContentProps) {
         ) : null;
       })()}
 
+      <VeryHardResonance dungeon={guide.dungeons[guide.dungeons.length - 1]} lang={lang} />
+
       <BossEncounters
         dungeons={guide.dungeons}
         lang={lang}
@@ -143,5 +149,51 @@ export async function StoryBossGuide({ lang, guide }: GuideContentProps) {
         />
       ) : null}
     </>
+  );
+}
+
+const RESONANCE_TARGET: LText = {
+  en: 'Applies to:',
+  jp: '適用対象：',
+  kr: '적용 대상:',
+  zh: '适用对象：',
+  fr: "S'applique à :",
+  es: 'Se aplica a:',
+};
+
+/**
+ * La REGIONAL RESONANCE d'un stage Very Hard (patch 1.4.23) : les effets de sa
+ * région et le monstre qui les reçoit, lus dans `very-hard.json` — textes du
+ * jeu. Rien pour un stage qui n'est pas Very Hard : les guides Normal / Hard
+ * ne changent pas.
+ */
+export function VeryHardResonance({ dungeon, lang }: { dungeon: string; lang: Lang }) {
+  const vh = veryHardStageOf(dungeon);
+  if (!vh) return null;
+  const names = vh.stage.buffed.map((id) => {
+    const m = getMonster(id);
+    if (!m)
+      throw new Error(`very-hard : monstre « ${id} » (stage ${dungeon}) absent de monsters.json.`);
+    return lRec(m.name, lang) || m.name.en;
+  });
+  return (
+    <section className="border-line-subtle bg-surface-raised rounded-xl border p-3 text-sm">
+      <h3 className="text-content-strong font-bold">
+        {lRec(getVeryHard().title, lang)}
+        <span className="text-content-muted ml-2 text-xs font-normal">
+          {lRec(vh.area.name, lang)}
+        </span>
+      </h3>
+      <ul className="mt-1 space-y-0.5">
+        {vh.area.buffs.map((b) => (
+          <li key={b.buff}>
+            <GameText text={lRec(b.desc, lang)} className="text-xs" />
+          </li>
+        ))}
+      </ul>
+      <p className="text-content-muted mt-1 text-xs">
+        {lRec(RESONANCE_TARGET, lang)} {names.join(', ')}
+      </p>
+    </section>
   );
 }
