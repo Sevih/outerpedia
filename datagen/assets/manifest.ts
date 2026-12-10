@@ -30,7 +30,7 @@ import {
   readGuideVersionFile,
   type Guide,
 } from '../../src/lib/data/guides';
-import type { QuirksData } from '../contracts';
+import type { ChaosRiftFile, QuirksData } from '../contracts';
 import { buildItemCatalog } from '../generators/item-catalog';
 import { listHeroFullArt } from './hero-full-art';
 import { loadCuratedEffects } from '../curated/effects';
@@ -1252,6 +1252,33 @@ export function buildAssetManifest(): AssetRequest[] {
         }
       }
     }
+  }
+  // --- Chaos Rift (guides) : icônes d'effets de boss et vignettes de boss -----
+  // DATA-DRIVEN depuis `chaos-rift.json` : `bossBuffs[].icon` (sprites
+  // `CM_Chaos_Lift_Buff_Icon_Red_*` de re_common ; le `_Blue` n'est référencé
+  // par aucun effet) et `choices[].image` (`ChaosDungeonButtonImg`, textures
+  // `T_Chaos_Lift_*` de texture/chaoslift). Namespace propre
+  // `images/ui/chaos-rift/{buff,boss}/` (clés convenues avec guides le 10/12) :
+  // la vignette n'est pas le portrait `MT_*` du namespace boss, rien n'est en double.
+  {
+    const chaos = load('chaos-rift.json') as unknown as ChaosRiftFile;
+    for (const icon of new Set(chaos.bossBuffs.map((b) => b.icon)))
+      push({
+        kind: 'image',
+        key: `images/ui/chaos-rift/buff/${icon}.webp`,
+        candidates: [icon],
+        domain: 'guides',
+      });
+    const images = Object.values(chaos.groups).flatMap((g) =>
+      g.waves.flatMap((w) => w.choices.flatMap((c) => c.image ?? [])),
+    );
+    for (const image of new Set(images))
+      push({
+        kind: 'image',
+        key: `images/ui/chaos-rift/boss/${image}.webp`,
+        candidates: [image],
+        domain: 'guides',
+      });
   }
   // Boss liés aux guides (`meta.json` → bossId, convention : le boss COURANT) :
   // portrait sous le namespace boss EXISTANT (même clé que les sources
