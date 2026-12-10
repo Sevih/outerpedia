@@ -219,8 +219,102 @@ export const GUIDE_CATEGORIES = {
       es: 'Guías de todas las batallas de Licencia aventura, incluidos los Combates de Ascenso: mecánicas enemigas, equipos recomendados y estrategias para cada etapa.',
     },
   },
-  'guild-raid': {
+  'chaos-rift': {
     order: 4,
+    icon: 'CM_Adventure_Chaos_Lift',
+    /**
+     * Chaos Rift et ses Depths (patch 1.4.23). Les règles du mode vivent dans le
+     * bloc `info` ; les chiffres de combat (Tiers, effets de boss) viennent de
+     * `data/generated/chaos-rift.json`, lus par les guides. Le lien donjon →
+     * restrictions d'élément est côté serveur : aucune liste par boss ici.
+     */
+    info: {
+      intro: {
+        en: 'Chaos Rift is a mode where you fight through 3 waves of bosses made stronger by a widening dimensional rift. Before each run, pick a Tier from 1 to 10: higher Tiers make bosses stronger, but also raise the gear drop rate and the currency rewards. In each wave, choose which boss to fight among those offered. Each boss can carry random Boss Effects and restricts the elements of your team. Clearing waves fills your Rift progress; at 100%, Chaos Rift Depths opens for one run with better rewards.',
+        jp: 'カオスリフトは、亀裂が広がった次元の影響で強化されたボスを、3つのウェーブで倒して進むコンテンツです。挑戦前に1～10の段階を選びます。段階が上がるほどボスは強くなりますが、装備報酬のドロップ率と財貨報酬も上がります。各ウェーブでは、提示されたボスの中から戦う相手を選びます。ボスにはランダムな効果が付くことがあり、ボスごとに編成の属性制限があります。ウェーブをクリアすると進行度が上がり、100%に達するとカオスリフト深層に1回挑戦でき、より豪華な報酬を獲得できます。',
+        kr: '카오스 리프트는 한층 균열된 차원의 영향으로 강화된 보스들을 3회의 Wave에 걸쳐 무찔러 나아가는 콘텐츠입니다. 도전 전에 1~10단계 중 하나를 선택합니다. 단계가 높을수록 보스가 강해지지만, 장비 보상의 드롭율과 재화 보상도 상승합니다. 각 Wave에서는 제시된 보스 중 상대할 보스를 선택합니다. 보스에게는 무작위 효과가 붙을 수 있으며, 보스마다 속성 편성 제한이 있습니다. Wave를 클리어하면 진행도가 오르고, 100%가 되면 카오스 리프트 심층을 1회 플레이할 수 있으며 더 큰 보상이 지급됩니다.',
+        zh: '混沌裂隙中，首领因次元进一步破裂而变得更强，你需要在3波中逐一击败它们。每次挑战前选择1至10阶段：阶段越高，首领越强，但装备奖励的掉落概率和货币奖励也越高。每一波都可以从提供的首领中选择对手。首领可能带有随机效果，且每名首领都有编队属性限制。通关波次会提升裂隙进度，达到100%后可挑战1次混沌裂隙深层，奖励更加丰厚。',
+        fr: "La Faille du chaos est un mode où vous affrontez 3 vagues de boss renforcés par une dimension de plus en plus fracturée. Avant chaque run, choisissez un niveau de 1 à 10 : plus il est élevé, plus les boss sont puissants, mais plus le taux d'obtention d'équipement et les ressources reçues augmentent. À chaque vague, choisissez le boss à affronter parmi ceux proposés. Chaque boss peut porter des effets aléatoires et impose des restrictions d'élément à votre équipe. Chaque vague terminée fait progresser la faille ; à 100 %, les Profondeurs de la faille du chaos s'ouvrent pour un run aux meilleures récompenses.",
+        es: 'La Grieta del Caos es un modo en el que te enfrentas a 3 oleadas de jefes que se han vuelto más fuertes por la fractura de la dimensión. Antes de cada partida, elige un nivel del 1 al 10: cuanto más alto, más fuertes son los jefes, pero también aumentan la probabilidad de obtener equipo y los recursos recibidos. En cada oleada, elige a qué jefe enfrentarte entre los propuestos. Cada jefe puede tener efectos aleatorios e impone restricciones de elemento a tu equipo. Cada oleada superada aumenta el progreso de la grieta; al 100%, se abren las Profundidades de la Grieta del Caos para una partida con mejores recompensas.',
+      },
+      unlock: {
+        en: 'Unlock condition: clear all of Origin Story Season 1 on Very Hard (last stage: 10-5 "Because, I Wanted to See You.").',
+        jp: '解放条件：オリジンストーリー シーズン1をベリーハードですべてクリア（最終ステージ：10-5「あなたに会いたくて」）。',
+        kr: '해금 조건: 오리진 스토리 시즌 1을 베리 하드 난이도로 모두 클리어(마지막 스테이지: 10-5 「당신을 만나고 싶어서」).',
+        zh: '解锁条件：通关起源剧情第1季的全部极难关卡（最终关卡：10-5「因为想与你相见」）。',
+        fr: "Condition de déblocage : terminer toute la saison 1 de l'Histoire d'origine en Très difficile (dernier stage : 10-5 « Parce que je voulais te voir. »).",
+        es: 'Condición de desbloqueo: completa toda la temporada 1 de Historia de Origen en Muy difícil (última fase: 10-5 «Porque quería verte.»).',
+      },
+      schedule: {
+        en: '1 entry per day, plus 1 extra entry that can be bought for 250 Free Ether. Entries and hero participation reset with the daily reset. Abandoning a run keeps the rewards earned so far, but still uses the entry.',
+        jp: '入場は1日1回。さらに250無償エーテルで1回分を追加購入できます。入場回数とヒーローの参加回数は毎日のリセットで回復します。挑戦を中断しても、それまでに獲得した報酬は確定しますが、入場回数は消費されます。',
+        kr: '입장은 하루 1회이며, 무료 에테르 250개로 1회를 추가 구매할 수 있습니다. 입장 횟수와 영웅의 참여 횟수는 매일 초기화 시 회복됩니다. 중도 포기 시 그때까지 입수한 보상은 확정되지만 입장 횟수는 소모됩니다.',
+        zh: '每天可进入1次，另可花费250免费以太额外购买1次。入场次数与英雄的参战次数随每日重置恢复。中途放弃时仍可获得目前为止的奖励，但会消耗入场次数。',
+        fr: "1 entrée par jour, plus 1 entrée supplémentaire à acheter pour 250 Éther libre. Les entrées et les participations des héros se rechargent à la réinitialisation quotidienne. Abandonner un run conserve les récompenses obtenues jusque-là, mais consomme l'entrée.",
+        es: '1 entrada al día, más 1 entrada adicional que se puede comprar por 250 de Éter gratis. Las entradas y las participaciones de los héroes se restablecen con el reinicio diario. Abandonar una partida conserva las recompensas obtenidas hasta ese momento, pero consume la entrada.',
+      },
+      features: [
+        {
+          en: 'Tier: 10 Tiers. Gold rewards are also boosted by monthly subscriptions, returning player buffs, Mirsha Supporters and Title Buffs that are not limited to a specific content.',
+          jp: '段階：全10段階。報酬のゴールドの量には、マンスリー、復帰プレイヤー、メルシャサポーターズ、特定のコンテンツに限定されない称号バフの効果も適用されます。',
+          kr: '단계: 총 10단계. 보상 중 골드의 수량은 월정액, 복귀 유저, 메르샤 서포터즈, 콘텐츠가 지정되지 않은 칭호 버프의 영향도 받습니다.',
+          zh: '阶段：共10个阶段。奖励中的金币数量还受月卡、回归玩家增益、美洛沙支援者以及不限特定玩法的称号增益影响。',
+          fr: "Niveau : 10 niveaux. L'Or reçu dépend aussi des abonnements mensuels, des bonus de retour, des Soutiens de Mirsha et des bonus de titre non limités à un contenu spécifique.",
+          es: 'Nivel: 10 niveles. La cantidad de Oro también se ve afectada por las suscripciones mensuales, los buffs de jugadores que regresan, Mirsha Supporters y los bonos de título no restringidos a contenido específico.',
+        },
+        {
+          en: 'Boss Effects: a boss can have up to 2 effects, drawn at random. Check them before choosing your allies.',
+          jp: 'ボスに適用される効果：ボス1体につき最大2つの効果がランダムで付与されます。仲間を編成する前に確認しましょう。',
+          kr: '보스 효과: 보스마다 최대 2개의 효과가 무작위로 부여됩니다. 아군을 편성하기 전에 확인하세요.',
+          zh: '首领应用效果：每名首领最多带有2个随机效果。选择上阵同伴前请先确认。',
+          fr: 'Effets du boss : un boss peut avoir jusqu’à 2 effets, tirés au hasard. Consultez-les avant de choisir vos alliés.',
+          es: 'Efectos del jefe: un jefe puede tener hasta 2 efectos, elegidos al azar. Revísalos antes de elegir a tus aliados.',
+        },
+        {
+          en: 'Change Team: each hero can take part in 2 waves per day, and each boss restricts the elements of your team. The game shows the restrictions before the fight.',
+          jp: '編成変更：仲間はそれぞれ1日2ウェーブまで参加でき、ボスごとに編成の属性制限があります。制限は戦闘前に表示されます。',
+          kr: '편성 변경: 각 동료는 하루 2회의 Wave까지 참여할 수 있으며, 보스마다 속성 편성 제한이 있습니다. 제한은 전투 전에 표시됩니다.',
+          zh: '更改编队：每名同伴每天最多参加2波，且各首领对编队属性有限制。限制会在战斗前显示。',
+          fr: "Changer d'équipe : chaque héros peut participer à 2 vagues par jour, et chaque boss impose des restrictions d'élément à votre équipe. Le jeu les affiche avant le combat.",
+          es: 'Cambiar equipo: cada héroe puede participar en 2 oleadas al día, y cada jefe impone restricciones de elemento a tu equipo. El juego las muestra antes del combate.',
+        },
+        {
+          en: 'Depths: once your progress reaches 100%, play Chaos Rift Depths once. Its clear reward lets you claim one gear piece among 3, with up to 3 rerolls.',
+          jp: '深層：進行度が100%に達すると、カオスリフト深層に1回挑戦できます。クリア報酬では3つの装備から1つを選んで受け取れ、最大3回まで再抽選できます。',
+          kr: '심층: 진행도가 100%가 되면 카오스 리프트 심층을 1회 플레이할 수 있습니다. 클리어 보상으로 3개의 장비 중 1개를 선택해 받을 수 있으며, 최대 3회까지 재산정할 수 있습니다.',
+          zh: '深层：进度达到100%后，可挑战1次混沌裂隙深层。通关奖励可从3件装备中选择1件领取，最多可重抽3次。',
+          fr: "Profondeurs : une fois la progression à 100 %, jouez une fois les Profondeurs de la faille du chaos. Leur récompense de fin vous fait choisir une pièce d'équipement parmi 3, avec jusqu'à 3 relances.",
+          es: 'Profundidades: cuando el progreso llega al 100%, juega una vez las Profundidades de la Grieta del Caos. Su recompensa final te deja elegir una pieza de equipo entre 3, con hasta 3 cambios.',
+        },
+        {
+          en: 'Rewards: Chaos Reactors, Chaos Modules, Astral Prisms, Fragments of Potential (for the Personal Gift) and Gold.',
+          jp: '報酬：カオスリアクター、カオスモジュール、アストラルプリズム、力量のかけら（パーソナルギフト用）、ゴールド。',
+          kr: '보상: 카오스 리액터, 카오스 모듈, 아스트럴 프리즘, 역량의 편린(퍼스널 기프트용), 골드.',
+          zh: '奖励：混沌反应器、混沌模块、星界棱镜、实力碎片（用于个人天赋）以及金币。',
+          fr: 'Récompenses : Réacteurs du chaos, Modules du chaos, prismes astraux, Fragments de potentiel (pour le Don personnel) et Or.',
+          es: 'Recompensas: Reactores del Caos, Módulos del Caos, prismas astrales, Fragmentos de potencial (para el Don personal) y Oro.',
+        },
+      ],
+    },
+    label: {
+      en: 'Chaos Rift',
+      jp: 'カオスリフト',
+      kr: '카오스 리프트',
+      zh: '混沌裂隙',
+      fr: 'Faille du chaos',
+      es: 'Grieta del Caos',
+    },
+    desc: {
+      en: 'Chaos Rift and Depths guides: Tiers, waves and bosses, Boss Effects, team restrictions and rewards.',
+      jp: 'カオスリフトと深層の攻略：段階、ウェーブとボス、ボスに適用される効果、編成制限、報酬。',
+      kr: '카오스 리프트와 심층 공략: 단계, Wave와 보스, 보스 효과, 편성 제한, 보상.',
+      zh: '混沌裂隙与深层攻略：阶段、波次与首领、首领应用效果、编队限制与奖励。',
+      fr: 'Guides de la Faille du chaos et de ses Profondeurs : niveaux, vagues et boss, effets des boss, restrictions d’équipe et récompenses.',
+      es: 'Guías de la Grieta del Caos y sus Profundidades: niveles, oleadas y jefes, efectos de los jefes, restricciones de equipo y recompensas.',
+    },
+  },
+  'guild-raid': {
+    order: 5,
     icon: 'CM_Lobby_Sub_Guild',
     label: {
       en: 'Guild Raid',
@@ -240,7 +334,7 @@ export const GUIDE_CATEGORIES = {
     },
   },
   'world-boss': {
-    order: 5,
+    order: 6,
     icon: 'CM_Adventure_WorldBoss',
     label: {
       en: 'World Boss',
@@ -260,7 +354,7 @@ export const GUIDE_CATEGORIES = {
     },
   },
   'dimensional-singularity': {
-    order: 6,
+    order: 7,
     icon: 'CM_Gate_Icon_Monad',
     info: {
       intro: {
@@ -332,7 +426,7 @@ export const GUIDE_CATEGORIES = {
     },
   },
   'joint-challenge': {
-    order: 7,
+    order: 8,
     icon: 'CM_Adventure_Cooperation',
     label: {
       en: 'Joint Challenge',
@@ -352,7 +446,7 @@ export const GUIDE_CATEGORIES = {
     },
   },
   'special-request': {
-    order: 8,
+    order: 9,
     icon: 'CM_EtcMenu_Challenge',
     /**
      * Mode PERMANENT à combats désignés : chaque guide porte le `group` de son
@@ -384,7 +478,7 @@ export const GUIDE_CATEGORIES = {
     },
   },
   'irregular-extermination': {
-    order: 9,
+    order: 10,
     icon: 'CM_Irregular_Infiltrate',
     /** Fond de la vue carte : l'écran Irregular Chase du jeu (pins posés dessus). */
     art: 'T_Irregular_Chase_Bg',
@@ -416,7 +510,7 @@ export const GUIDE_CATEGORIES = {
     },
   },
   'monad-gate': {
-    order: 10,
+    order: 11,
     icon: 'CM_Adventure_MonadGate',
     /**
      * Les PROFONDEURS et leurs routes : la vue en fait deux sections (Story 1-5,
@@ -444,7 +538,7 @@ export const GUIDE_CATEGORIES = {
     },
   },
   'skyward-tower': {
-    order: 11,
+    order: 12,
     icon: 'CT_Symbol_Automaton',
     /**
      * Deux familles de tours sous une même catégorie : difficulté (Normal /
@@ -472,7 +566,7 @@ export const GUIDE_CATEGORIES = {
     },
   },
   other: {
-    order: 12,
+    order: 13,
     icon: 'CM_EtcMenu_Azit',
     label: {
       en: 'Other Guides',

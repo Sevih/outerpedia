@@ -53,6 +53,17 @@ export const GUIDE_ACCENT: Record<GuideCategorySlug, GuideAccent> = {
     pillBorder: 'border-cat-indigo-bd/30',
     glow: 'hover:shadow-[0_8px_28px_-12px_var(--cat-indigo-glow)]',
   },
+  /* Teinte partagée avec dimensional-singularity : les 11 teintes `--cat-*` sont
+     toutes prises ; une teinte propre se déclare dans globals.css. */
+  'chaos-rift': {
+    text: 'text-cat-violet-fg',
+    hoverBorder: 'hover:border-cat-violet-bd/50',
+    iconBorder: 'border-cat-violet-bd/30',
+    iconFrom: 'from-cat-violet-bd/15',
+    pillBg: 'bg-cat-violet-bd/10',
+    pillBorder: 'border-cat-violet-bd/30',
+    glow: 'hover:shadow-[0_8px_28px_-12px_var(--cat-violet-glow)]',
+  },
   'guild-raid': {
     text: 'text-cat-amber-fg',
     hoverBorder: 'hover:border-cat-amber-bd/50',
