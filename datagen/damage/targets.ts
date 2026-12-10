@@ -25,7 +25,10 @@
  * Singularity) sont de VRAIS buffs. On collecte les `OptionID` des 4 tables
  * de palier (schéma partagé `CCustomBossLevelTemplet`) pour la fermeture de
  * l'extracteur buffs ; QUELS buffs s'appliquent à quel palier reste porté par
- * les presets (`encounters.json`, champ `options` des rangs).
+ * les presets (`encounters.json`, champ `options` des rangs). Depuis le
+ * 1.4.23 s'y ajoutent les buffs de CONTENU (tiers et effets de boss du Chaos
+ * Rift, Regional Resonance du Very Hard), décrits par `chaos-rift.json` et
+ * `very-hard.json`.
  *
  * KIT SANS CHAÎNES DE HITS : la jointure `SkillID` des persos n'existe pas
  * côté monstres (`MonsterDamageTemplet` : 0 ligne sur 961 ne la porte — les
@@ -213,6 +216,15 @@ export function buildDamageTargets(): DamageTargetsData {
   for (const table of RANK_TABLES)
     for (const r of loadTable(table))
       for (const b of splitCsv(r.OptionID)) if (b !== '0') rankRefs.add(b);
+  // Buffs de CONTENU du 1.4.23 (posés hors kit, à la même fermeture) : tiers
+  // et effets de boss du Chaos Rift, Regional Resonance du Very Hard. Quels
+  // buffs à quel combat : `chaos-rift.json` et `very-hard.json`.
+  for (const r of loadTable('ChaosDungeonLevelTemplet'))
+    for (const b of splitCsv(r.ChaosDungeonOption)) if (b !== '0') rankRefs.add(b);
+  for (const r of loadTable('ChaosBossBuffTemplet'))
+    for (const b of splitCsv(r.OptionID)) if (b !== '0') rankRefs.add(b);
+  for (const r of loadTable('AreaBuffTemplet'))
+    for (const b of splitCsv(r.BuffID)) if (b !== '0') rankRefs.add(b);
   // Tri ORDINAL : sortie canonique committée, indépendante de la locale.
   const rankBuffIds = [...rankRefs].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
