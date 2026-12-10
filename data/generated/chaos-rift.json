@@ -221,7 +221,6 @@
           "rate": 20000
         }
       ],
-      "tierSelect": 10,
       "clearReward": "8300500"
     },
     "depths": {
@@ -451,6 +450,7 @@
     },
     "buyCost": 250,
     "characterUses": 2,
+    "tierUnlockAhead": 1,
     "depthsGauge": 10,
     "depthsRerolls": 3
   },

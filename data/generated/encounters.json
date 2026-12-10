@@ -160731,6 +160731,107 @@
         "hpLines": 50,
         "role": "boss"
       }
+    ],
+    "ranks": [
+      {
+        "stage": 1,
+        "level": 201,
+        "adv": {
+          "atk": 20,
+          "def": 50,
+          "hp": -50,
+          "spd": -50
+        }
+      },
+      {
+        "stage": 2,
+        "level": 202,
+        "adv": {
+          "atk": 40,
+          "def": 50,
+          "hp": 40
+        }
+      },
+      {
+        "stage": 3,
+        "level": 203,
+        "adv": {
+          "atk": 60,
+          "def": 50,
+          "hp": 80,
+          "spd": 10
+        }
+      },
+      {
+        "stage": 4,
+        "level": 204,
+        "adv": {
+          "atk": 80,
+          "def": 50,
+          "hp": 120,
+          "spd": 20
+        }
+      },
+      {
+        "stage": 5,
+        "level": 205,
+        "adv": {
+          "atk": 100,
+          "def": 50,
+          "hp": 160,
+          "spd": 30
+        }
+      },
+      {
+        "stage": 6,
+        "level": 206,
+        "adv": {
+          "atk": 120,
+          "def": 50,
+          "hp": 200,
+          "spd": 40
+        }
+      },
+      {
+        "stage": 7,
+        "level": 207,
+        "adv": {
+          "atk": 140,
+          "def": 50,
+          "hp": 250,
+          "spd": 50
+        }
+      },
+      {
+        "stage": 8,
+        "level": 208,
+        "adv": {
+          "atk": 160,
+          "def": 50,
+          "hp": 300,
+          "spd": 60
+        }
+      },
+      {
+        "stage": 9,
+        "level": 209,
+        "adv": {
+          "atk": 180,
+          "def": 50,
+          "hp": 350,
+          "spd": 80
+        }
+      },
+      {
+        "stage": 10,
+        "level": 210,
+        "adv": {
+          "atk": 200,
+          "def": 50,
+          "hp": 400,
+          "spd": 100
+        }
+      }
     ]
   },
   "76000102": {
@@ -160749,6 +160850,107 @@
         "level": 100,
         "hpLines": 50,
         "role": "boss"
+      }
+    ],
+    "ranks": [
+      {
+        "stage": 1,
+        "level": 201,
+        "adv": {
+          "atk": 20,
+          "def": 50,
+          "hp": -50,
+          "spd": -50
+        }
+      },
+      {
+        "stage": 2,
+        "level": 202,
+        "adv": {
+          "atk": 40,
+          "def": 50,
+          "hp": 40
+        }
+      },
+      {
+        "stage": 3,
+        "level": 203,
+        "adv": {
+          "atk": 60,
+          "def": 50,
+          "hp": 80,
+          "spd": 10
+        }
+      },
+      {
+        "stage": 4,
+        "level": 204,
+        "adv": {
+          "atk": 80,
+          "def": 50,
+          "hp": 120,
+          "spd": 20
+        }
+      },
+      {
+        "stage": 5,
+        "level": 205,
+        "adv": {
+          "atk": 100,
+          "def": 50,
+          "hp": 160,
+          "spd": 30
+        }
+      },
+      {
+        "stage": 6,
+        "level": 206,
+        "adv": {
+          "atk": 120,
+          "def": 50,
+          "hp": 200,
+          "spd": 40
+        }
+      },
+      {
+        "stage": 7,
+        "level": 207,
+        "adv": {
+          "atk": 140,
+          "def": 50,
+          "hp": 250,
+          "spd": 50
+        }
+      },
+      {
+        "stage": 8,
+        "level": 208,
+        "adv": {
+          "atk": 160,
+          "def": 50,
+          "hp": 300,
+          "spd": 60
+        }
+      },
+      {
+        "stage": 9,
+        "level": 209,
+        "adv": {
+          "atk": 180,
+          "def": 50,
+          "hp": 350,
+          "spd": 80
+        }
+      },
+      {
+        "stage": 10,
+        "level": 210,
+        "adv": {
+          "atk": 200,
+          "def": 50,
+          "hp": 400,
+          "spd": 100
+        }
       }
     ]
   },
@@ -160769,6 +160971,107 @@
         "hpLines": 50,
         "role": "boss"
       }
+    ],
+    "ranks": [
+      {
+        "stage": 1,
+        "level": 201,
+        "adv": {
+          "atk": 20,
+          "def": 50,
+          "hp": -50,
+          "spd": -50
+        }
+      },
+      {
+        "stage": 2,
+        "level": 202,
+        "adv": {
+          "atk": 40,
+          "def": 50,
+          "hp": 40
+        }
+      },
+      {
+        "stage": 3,
+        "level": 203,
+        "adv": {
+          "atk": 60,
+          "def": 50,
+          "hp": 80,
+          "spd": 10
+        }
+      },
+      {
+        "stage": 4,
+        "level": 204,
+        "adv": {
+          "atk": 80,
+          "def": 50,
+          "hp": 120,
+          "spd": 20
+        }
+      },
+      {
+        "stage": 5,
+        "level": 205,
+        "adv": {
+          "atk": 100,
+          "def": 50,
+          "hp": 160,
+          "spd": 30
+        }
+      },
+      {
+        "stage": 6,
+        "level": 206,
+        "adv": {
+          "atk": 120,
+          "def": 50,
+          "hp": 200,
+          "spd": 40
+        }
+      },
+      {
+        "stage": 7,
+        "level": 207,
+        "adv": {
+          "atk": 140,
+          "def": 50,
+          "hp": 250,
+          "spd": 50
+        }
+      },
+      {
+        "stage": 8,
+        "level": 208,
+        "adv": {
+          "atk": 160,
+          "def": 50,
+          "hp": 300,
+          "spd": 60
+        }
+      },
+      {
+        "stage": 9,
+        "level": 209,
+        "adv": {
+          "atk": 180,
+          "def": 50,
+          "hp": 350,
+          "spd": 80
+        }
+      },
+      {
+        "stage": 10,
+        "level": 210,
+        "adv": {
+          "atk": 200,
+          "def": 50,
+          "hp": 400,
+          "spd": 100
+        }
+      }
     ]
   },
   "76000104": {
@@ -160788,6 +161091,107 @@
         "hpLines": 50,
         "role": "boss"
       }
+    ],
+    "ranks": [
+      {
+        "stage": 1,
+        "level": 201,
+        "adv": {
+          "atk": 20,
+          "def": 50,
+          "hp": -50,
+          "spd": -50
+        }
+      },
+      {
+        "stage": 2,
+        "level": 202,
+        "adv": {
+          "atk": 40,
+          "def": 50,
+          "hp": 40
+        }
+      },
+      {
+        "stage": 3,
+        "level": 203,
+        "adv": {
+          "atk": 60,
+          "def": 50,
+          "hp": 80,
+          "spd": 10
+        }
+      },
+      {
+        "stage": 4,
+        "level": 204,
+        "adv": {
+          "atk": 80,
+          "def": 50,
+          "hp": 120,
+          "spd": 20
+        }
+      },
+      {
+        "stage": 5,
+        "level": 205,
+        "adv": {
+          "atk": 100,
+          "def": 50,
+          "hp": 160,
+          "spd": 30
+        }
+      },
+      {
+        "stage": 6,
+        "level": 206,
+        "adv": {
+          "atk": 120,
+          "def": 50,
+          "hp": 200,
+          "spd": 40
+        }
+      },
+      {
+        "stage": 7,
+        "level": 207,
+        "adv": {
+          "atk": 140,
+          "def": 50,
+          "hp": 250,
+          "spd": 50
+        }
+      },
+      {
+        "stage": 8,
+        "level": 208,
+        "adv": {
+          "atk": 160,
+          "def": 50,
+          "hp": 300,
+          "spd": 60
+        }
+      },
+      {
+        "stage": 9,
+        "level": 209,
+        "adv": {
+          "atk": 180,
+          "def": 50,
+          "hp": 350,
+          "spd": 80
+        }
+      },
+      {
+        "stage": 10,
+        "level": 210,
+        "adv": {
+          "atk": 200,
+          "def": 50,
+          "hp": 400,
+          "spd": 100
+        }
+      }
     ]
   },
   "76000105": {
@@ -160806,6 +161210,107 @@
         "level": 100,
         "hpLines": 50,
         "role": "boss"
+      }
+    ],
+    "ranks": [
+      {
+        "stage": 1,
+        "level": 201,
+        "adv": {
+          "atk": 20,
+          "def": 50,
+          "hp": -50,
+          "spd": -50
+        }
+      },
+      {
+        "stage": 2,
+        "level": 202,
+        "adv": {
+          "atk": 40,
+          "def": 50,
+          "hp": 40
+        }
+      },
+      {
+        "stage": 3,
+        "level": 203,
+        "adv": {
+          "atk": 60,
+          "def": 50,
+          "hp": 80,
+          "spd": 10
+        }
+      },
+      {
+        "stage": 4,
+        "level": 204,
+        "adv": {
+          "atk": 80,
+          "def": 50,
+          "hp": 120,
+          "spd": 20
+        }
+      },
+      {
+        "stage": 5,
+        "level": 205,
+        "adv": {
+          "atk": 100,
+          "def": 50,
+          "hp": 160,
+          "spd": 30
+        }
+      },
+      {
+        "stage": 6,
+        "level": 206,
+        "adv": {
+          "atk": 120,
+          "def": 50,
+          "hp": 200,
+          "spd": 40
+        }
+      },
+      {
+        "stage": 7,
+        "level": 207,
+        "adv": {
+          "atk": 140,
+          "def": 50,
+          "hp": 250,
+          "spd": 50
+        }
+      },
+      {
+        "stage": 8,
+        "level": 208,
+        "adv": {
+          "atk": 160,
+          "def": 50,
+          "hp": 300,
+          "spd": 60
+        }
+      },
+      {
+        "stage": 9,
+        "level": 209,
+        "adv": {
+          "atk": 180,
+          "def": 50,
+          "hp": 350,
+          "spd": 80
+        }
+      },
+      {
+        "stage": 10,
+        "level": 210,
+        "adv": {
+          "atk": 200,
+          "def": 50,
+          "hp": 400,
+          "spd": 100
+        }
       }
     ]
   },
@@ -160832,6 +161337,107 @@
         "hpLines": 50,
         "role": "boss"
       }
+    ],
+    "ranks": [
+      {
+        "stage": 1,
+        "level": 201,
+        "adv": {
+          "atk": 20,
+          "def": 50,
+          "hp": -50,
+          "spd": -50
+        }
+      },
+      {
+        "stage": 2,
+        "level": 202,
+        "adv": {
+          "atk": 40,
+          "def": 50,
+          "hp": 40
+        }
+      },
+      {
+        "stage": 3,
+        "level": 203,
+        "adv": {
+          "atk": 60,
+          "def": 50,
+          "hp": 80,
+          "spd": 10
+        }
+      },
+      {
+        "stage": 4,
+        "level": 204,
+        "adv": {
+          "atk": 80,
+          "def": 50,
+          "hp": 120,
+          "spd": 20
+        }
+      },
+      {
+        "stage": 5,
+        "level": 205,
+        "adv": {
+          "atk": 100,
+          "def": 50,
+          "hp": 160,
+          "spd": 30
+        }
+      },
+      {
+        "stage": 6,
+        "level": 206,
+        "adv": {
+          "atk": 120,
+          "def": 50,
+          "hp": 200,
+          "spd": 40
+        }
+      },
+      {
+        "stage": 7,
+        "level": 207,
+        "adv": {
+          "atk": 140,
+          "def": 50,
+          "hp": 250,
+          "spd": 50
+        }
+      },
+      {
+        "stage": 8,
+        "level": 208,
+        "adv": {
+          "atk": 160,
+          "def": 50,
+          "hp": 300,
+          "spd": 60
+        }
+      },
+      {
+        "stage": 9,
+        "level": 209,
+        "adv": {
+          "atk": 180,
+          "def": 50,
+          "hp": 350,
+          "spd": 80
+        }
+      },
+      {
+        "stage": 10,
+        "level": 210,
+        "adv": {
+          "atk": 200,
+          "def": 50,
+          "hp": 400,
+          "spd": 100
+        }
+      }
     ]
   },
   "76000107": {
@@ -160850,6 +161456,107 @@
         "level": 100,
         "hpLines": 50,
         "role": "boss"
+      }
+    ],
+    "ranks": [
+      {
+        "stage": 1,
+        "level": 201,
+        "adv": {
+          "atk": 20,
+          "def": 50,
+          "hp": -50,
+          "spd": -50
+        }
+      },
+      {
+        "stage": 2,
+        "level": 202,
+        "adv": {
+          "atk": 40,
+          "def": 50,
+          "hp": 40
+        }
+      },
+      {
+        "stage": 3,
+        "level": 203,
+        "adv": {
+          "atk": 60,
+          "def": 50,
+          "hp": 80,
+          "spd": 10
+        }
+      },
+      {
+        "stage": 4,
+        "level": 204,
+        "adv": {
+          "atk": 80,
+          "def": 50,
+          "hp": 120,
+          "spd": 20
+        }
+      },
+      {
+        "stage": 5,
+        "level": 205,
+        "adv": {
+          "atk": 100,
+          "def": 50,
+          "hp": 160,
+          "spd": 30
+        }
+      },
+      {
+        "stage": 6,
+        "level": 206,
+        "adv": {
+          "atk": 120,
+          "def": 50,
+          "hp": 200,
+          "spd": 40
+        }
+      },
+      {
+        "stage": 7,
+        "level": 207,
+        "adv": {
+          "atk": 140,
+          "def": 50,
+          "hp": 250,
+          "spd": 50
+        }
+      },
+      {
+        "stage": 8,
+        "level": 208,
+        "adv": {
+          "atk": 160,
+          "def": 50,
+          "hp": 300,
+          "spd": 60
+        }
+      },
+      {
+        "stage": 9,
+        "level": 209,
+        "adv": {
+          "atk": 180,
+          "def": 50,
+          "hp": 350,
+          "spd": 80
+        }
+      },
+      {
+        "stage": 10,
+        "level": 210,
+        "adv": {
+          "atk": 200,
+          "def": 50,
+          "hp": 400,
+          "spd": 100
+        }
       }
     ]
   },
@@ -160870,6 +161577,107 @@
         "hpLines": 50,
         "role": "boss"
       }
+    ],
+    "ranks": [
+      {
+        "stage": 1,
+        "level": 201,
+        "adv": {
+          "atk": 20,
+          "def": 50,
+          "hp": -50,
+          "spd": -50
+        }
+      },
+      {
+        "stage": 2,
+        "level": 202,
+        "adv": {
+          "atk": 40,
+          "def": 50,
+          "hp": 40
+        }
+      },
+      {
+        "stage": 3,
+        "level": 203,
+        "adv": {
+          "atk": 60,
+          "def": 50,
+          "hp": 80,
+          "spd": 10
+        }
+      },
+      {
+        "stage": 4,
+        "level": 204,
+        "adv": {
+          "atk": 80,
+          "def": 50,
+          "hp": 120,
+          "spd": 20
+        }
+      },
+      {
+        "stage": 5,
+        "level": 205,
+        "adv": {
+          "atk": 100,
+          "def": 50,
+          "hp": 160,
+          "spd": 30
+        }
+      },
+      {
+        "stage": 6,
+        "level": 206,
+        "adv": {
+          "atk": 120,
+          "def": 50,
+          "hp": 200,
+          "spd": 40
+        }
+      },
+      {
+        "stage": 7,
+        "level": 207,
+        "adv": {
+          "atk": 140,
+          "def": 50,
+          "hp": 250,
+          "spd": 50
+        }
+      },
+      {
+        "stage": 8,
+        "level": 208,
+        "adv": {
+          "atk": 160,
+          "def": 50,
+          "hp": 300,
+          "spd": 60
+        }
+      },
+      {
+        "stage": 9,
+        "level": 209,
+        "adv": {
+          "atk": 180,
+          "def": 50,
+          "hp": 350,
+          "spd": 80
+        }
+      },
+      {
+        "stage": 10,
+        "level": 210,
+        "adv": {
+          "atk": 200,
+          "def": 50,
+          "hp": 400,
+          "spd": 100
+        }
+      }
     ]
   },
   "76000109": {
@@ -160888,6 +161696,107 @@
         "level": 100,
         "hpLines": 50,
         "role": "boss"
+      }
+    ],
+    "ranks": [
+      {
+        "stage": 1,
+        "level": 201,
+        "adv": {
+          "atk": 20,
+          "def": 50,
+          "hp": -50,
+          "spd": -50
+        }
+      },
+      {
+        "stage": 2,
+        "level": 202,
+        "adv": {
+          "atk": 40,
+          "def": 50,
+          "hp": 40
+        }
+      },
+      {
+        "stage": 3,
+        "level": 203,
+        "adv": {
+          "atk": 60,
+          "def": 50,
+          "hp": 80,
+          "spd": 10
+        }
+      },
+      {
+        "stage": 4,
+        "level": 204,
+        "adv": {
+          "atk": 80,
+          "def": 50,
+          "hp": 120,
+          "spd": 20
+        }
+      },
+      {
+        "stage": 5,
+        "level": 205,
+        "adv": {
+          "atk": 100,
+          "def": 50,
+          "hp": 160,
+          "spd": 30
+        }
+      },
+      {
+        "stage": 6,
+        "level": 206,
+        "adv": {
+          "atk": 120,
+          "def": 50,
+          "hp": 200,
+          "spd": 40
+        }
+      },
+      {
+        "stage": 7,
+        "level": 207,
+        "adv": {
+          "atk": 140,
+          "def": 50,
+          "hp": 250,
+          "spd": 50
+        }
+      },
+      {
+        "stage": 8,
+        "level": 208,
+        "adv": {
+          "atk": 160,
+          "def": 50,
+          "hp": 300,
+          "spd": 60
+        }
+      },
+      {
+        "stage": 9,
+        "level": 209,
+        "adv": {
+          "atk": 180,
+          "def": 50,
+          "hp": 350,
+          "spd": 80
+        }
+      },
+      {
+        "stage": 10,
+        "level": 210,
+        "adv": {
+          "atk": 200,
+          "def": 50,
+          "hp": 400,
+          "spd": 100
+        }
       }
     ]
   },
@@ -160908,6 +161817,107 @@
         "hpLines": 50,
         "role": "boss"
       }
+    ],
+    "ranks": [
+      {
+        "stage": 1,
+        "level": 201,
+        "adv": {
+          "atk": 20,
+          "def": 50,
+          "hp": -50,
+          "spd": -50
+        }
+      },
+      {
+        "stage": 2,
+        "level": 202,
+        "adv": {
+          "atk": 40,
+          "def": 50,
+          "hp": 40
+        }
+      },
+      {
+        "stage": 3,
+        "level": 203,
+        "adv": {
+          "atk": 60,
+          "def": 50,
+          "hp": 80,
+          "spd": 10
+        }
+      },
+      {
+        "stage": 4,
+        "level": 204,
+        "adv": {
+          "atk": 80,
+          "def": 50,
+          "hp": 120,
+          "spd": 20
+        }
+      },
+      {
+        "stage": 5,
+        "level": 205,
+        "adv": {
+          "atk": 100,
+          "def": 50,
+          "hp": 160,
+          "spd": 30
+        }
+      },
+      {
+        "stage": 6,
+        "level": 206,
+        "adv": {
+          "atk": 120,
+          "def": 50,
+          "hp": 200,
+          "spd": 40
+        }
+      },
+      {
+        "stage": 7,
+        "level": 207,
+        "adv": {
+          "atk": 140,
+          "def": 50,
+          "hp": 250,
+          "spd": 50
+        }
+      },
+      {
+        "stage": 8,
+        "level": 208,
+        "adv": {
+          "atk": 160,
+          "def": 50,
+          "hp": 300,
+          "spd": 60
+        }
+      },
+      {
+        "stage": 9,
+        "level": 209,
+        "adv": {
+          "atk": 180,
+          "def": 50,
+          "hp": 350,
+          "spd": 80
+        }
+      },
+      {
+        "stage": 10,
+        "level": 210,
+        "adv": {
+          "atk": 200,
+          "def": 50,
+          "hp": 400,
+          "spd": 100
+        }
+      }
     ]
   },
   "76000111": {
@@ -160926,6 +161936,107 @@
         "level": 100,
         "hpLines": 50,
         "role": "boss"
+      }
+    ],
+    "ranks": [
+      {
+        "stage": 1,
+        "level": 201,
+        "adv": {
+          "atk": 20,
+          "def": 50,
+          "hp": -50,
+          "spd": -50
+        }
+      },
+      {
+        "stage": 2,
+        "level": 202,
+        "adv": {
+          "atk": 40,
+          "def": 50,
+          "hp": 40
+        }
+      },
+      {
+        "stage": 3,
+        "level": 203,
+        "adv": {
+          "atk": 60,
+          "def": 50,
+          "hp": 80,
+          "spd": 10
+        }
+      },
+      {
+        "stage": 4,
+        "level": 204,
+        "adv": {
+          "atk": 80,
+          "def": 50,
+          "hp": 120,
+          "spd": 20
+        }
+      },
+      {
+        "stage": 5,
+        "level": 205,
+        "adv": {
+          "atk": 100,
+          "def": 50,
+          "hp": 160,
+          "spd": 30
+        }
+      },
+      {
+        "stage": 6,
+        "level": 206,
+        "adv": {
+          "atk": 120,
+          "def": 50,
+          "hp": 200,
+          "spd": 40
+        }
+      },
+      {
+        "stage": 7,
+        "level": 207,
+        "adv": {
+          "atk": 140,
+          "def": 50,
+          "hp": 250,
+          "spd": 50
+        }
+      },
+      {
+        "stage": 8,
+        "level": 208,
+        "adv": {
+          "atk": 160,
+          "def": 50,
+          "hp": 300,
+          "spd": 60
+        }
+      },
+      {
+        "stage": 9,
+        "level": 209,
+        "adv": {
+          "atk": 180,
+          "def": 50,
+          "hp": 350,
+          "spd": 80
+        }
+      },
+      {
+        "stage": 10,
+        "level": 210,
+        "adv": {
+          "atk": 200,
+          "def": 50,
+          "hp": 400,
+          "spd": 100
+        }
       }
     ]
   },

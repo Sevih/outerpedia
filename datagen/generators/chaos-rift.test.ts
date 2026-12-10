@@ -20,7 +20,11 @@ import { AREA_BUFF_TARGETS, buildVeryHard, type VeryHardFile } from './very-hard
 const LANGS = ['en', 'jp', 'kr', 'zh', 'fr', 'es'] as const;
 const encounters = encountersData as unknown as Record<
   string,
-  { mode?: string; monsters?: { id: string; role: string }[] }
+  {
+    mode?: string;
+    monsters?: { id: string; role: string }[];
+    ranks?: { stage?: number; level?: number; adv?: Record<string, number> }[];
+  }
 >;
 const fullText = (d: Record<string, string>): boolean => LANGS.every((l) => !!d[l]);
 
@@ -283,6 +287,22 @@ describe.skipIf(!existsSync(generated('chaos-rift.json')))('chaos-rift.json comm
   it('forme et jointures', () => checkChaosRift(readGenerated<ChaosRiftFile>('chaos-rift.json')));
   it('écarts connus des effets de boss (R-004)', () =>
     checkKnownMismatches(readGenerated<ChaosRiftFile>('chaos-rift.json')));
+
+  it('chaque donjon chaos_rift porte un palier par tier, égal à tiers[] (niveau, adv)', () => {
+    const c = readGenerated<ChaosRiftFile>('chaos-rift.json');
+    const want = c.tiers.map((t) => ({
+      stage: t.tier,
+      level: t.monsterLevel,
+      ...(Object.keys(t.adv).length ? { adv: t.adv } : {}),
+    }));
+    const chaos = Object.entries(encounters).filter(([, d]) => d.mode === 'chaos_rift');
+    expect(chaos).toHaveLength(11);
+    for (const [id, d] of chaos) expect(d.ranks, id).toEqual(want);
+    // Chaque donjon proposé par un groupe est l'un d'eux.
+    for (const g of Object.values(c.groups))
+      for (const w of g.waves)
+        for (const ch of w.choices) expect(encounters[ch.dungeon]?.ranks, ch.dungeon).toEqual(want);
+  });
 });
 
 describe.skipIf(!existsSync(generated('very-hard.json')))('very-hard.json committé', () => {
