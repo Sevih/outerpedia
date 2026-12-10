@@ -192,6 +192,15 @@ export type {
 } from '../generators/astral-prisms';
 export type { PersonalGiftFile } from '../generators/personal-gift';
 export type {
+  ChaosRiftFile,
+  ChaosRiftMode,
+  ChaosRiftChoice,
+  ChaosRiftTier,
+  ChaosRiftBossBuff,
+} from '../generators/chaos-rift';
+export type { VeryHardFile, VeryHardArea, VeryHardStage } from '../generators/very-hard';
+export type { ContentBuff } from '../lib/content-buffs';
+export type {
   MonadNode,
   MonadNodeType,
   MonadEdge,

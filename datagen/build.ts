@@ -69,6 +69,8 @@ import { buildHeroGrowth } from './generators/hero-growth';
 import { buildChaosModule, buildChaosReactor } from './generators/chaos-equipment';
 import { buildAstralPrisms } from './generators/astral-prisms';
 import { buildPersonalGift } from './generators/personal-gift';
+import { buildChaosRift } from './generators/chaos-rift';
+import { buildVeryHard } from './generators/very-hard';
 import { buildEffectGlossary, unknownFamilyTypes } from './lib/effects';
 import { loadEffectFilters, validateEffectFilters } from './curated/effect-filters';
 import {
@@ -325,6 +327,9 @@ async function main(): Promise<void> {
   await writeJson('equipment/chaos-module.json', buildChaosModule());
   await writeJson('astral-prisms.json', buildAstralPrisms());
   await writeJson('personal-gift.json', buildPersonalGift());
+  // Combats du Chaos Rift et Regional Resonance du Very Hard (ajouts 1.4.23).
+  await writeJson('chaos-rift.json', buildChaosRift());
+  await writeJson('very-hard.json', buildVeryHard());
   const equipCurated = loadEquipmentCurated();
   const curatedIssues = validateEquipmentCurated(equipCurated);
   if (curatedIssues.length) {
