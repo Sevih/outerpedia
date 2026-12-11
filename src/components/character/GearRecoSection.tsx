@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import type { Route } from 'next';
 import { ELEMENT_ORDER, img, GRADE_TEXT } from '@/lib/images';
-import { STAT_ICON } from '@/lib/stats';
+import { REACTOR_LINES, STAT_ICON } from '@/lib/stats';
 import { SkillDescription } from '@/components/character/SkillDescription';
 import { InlineTooltip } from '@/components/inline/InlineTooltip';
 import { EquipmentIcon } from '@/components/equipment/EquipmentIcon';
@@ -645,8 +645,27 @@ export function SubstatPrioBar({
   );
 }
 
-/** Préfixe des jetons élémentaires du Réacteur (`REACTOR_LINES`, kind element). */
+/** Préfixe des jetons élémentaires du Réacteur (« ELEM DMG UP% »), retiré à l'affichage. */
 const ELEM_PREFIX = 'ELEM ';
+
+/** Chip d'une ligne de Réacteur : icône de `REACTOR_LINES` (les jetons ELEM n'ont pas d'entrée `STAT_ICON`). */
+function ReactorChip({ icon, label }: { icon?: string; label: string }) {
+  return (
+    <>
+      {icon && (
+        <img
+          src={img.statIcon(icon)}
+          alt=""
+          aria-hidden
+          className="h-3.5 w-3.5"
+          width={14}
+          height={14}
+        />
+      )}
+      {label}
+    </>
+  );
+}
 
 /**
  * Priorité des lignes du Réacteur, en ligne : chips séparées par « › » (tier
@@ -665,21 +684,16 @@ export function ReactorPrio({ prio, elemHint }: { prio: string; elemHint?: strin
     )
     .filter((tier) => tier.length > 0);
   const chip = (token: string) => {
-    if (!token.startsWith(ELEM_PREFIX)) return <StatChip abbr={token} />;
-    const stat = token.slice(ELEM_PREFIX.length);
+    const line = REACTOR_LINES.find((l) => l.key === token);
+    if (line?.kind !== 'element')
+      return (
+        <span className="inline-flex items-center gap-1 text-xs text-zinc-300">
+          <ReactorChip icon={line?.icon ?? STAT_ICON[token]} label={token} />
+        </span>
+      );
     const body = (
       <span className="inline-flex items-center gap-1 text-xs text-zinc-300">
-        {STAT_ICON[token] && (
-          <img
-            src={img.statIcon(STAT_ICON[token])}
-            alt=""
-            aria-hidden
-            className="h-3.5 w-3.5"
-            width={14}
-            height={14}
-          />
-        )}
-        {stat}
+        <ReactorChip icon={line.icon} label={token.replace(ELEM_PREFIX, '')} />
         <span className="inline-flex">
           {ELEMENT_ORDER.map((el) => (
             <img

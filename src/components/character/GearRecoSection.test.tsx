@@ -69,6 +69,9 @@ describe('GearRecoSection — pièces Chaos', () => {
     const out = renderToStaticMarkup(<ReactorPrio prio="ELEM DMG UP%>ATK%" />);
     expect(out).not.toContain('ELEM');
     expect(out.match(/<img[^>]*IG_Turn_Element_/g)?.length).toBe(5);
+    // Icône de la ligne lue dans REACTOR_LINES (ELEM n'est pas une clé de STAT_ICON).
+    expect(out).toMatch(/<img[^>]*CM_Stat_Icon_DMG_INCREASE/);
+    expect(out).toMatch(/<img[^>]*CM_Stat_Icon_ATK/);
   });
 
   it('Module : effets numérotés dans l’ordre curé, inconnu signalé', () => {
