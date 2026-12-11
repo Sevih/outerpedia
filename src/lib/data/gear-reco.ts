@@ -8,7 +8,7 @@ import { loadCuratedJson } from '@/lib/data/disk';
 import type { GearBuild, GearPresets, LangDict, Option, SetComboPiece } from '@contracts';
 import type { Lang } from '@/lib/i18n/config';
 import { lRec } from '@/lib/i18n/localize';
-import { statOptionView } from '@/lib/stats';
+import { normalizeReactor, statOptionView } from '@/lib/stats';
 import { PIECE_ORDER } from '@/lib/data/gear-order';
 import { getEnhanceRules } from '@/lib/data/equipment-enhance';
 import { getBreakLimits } from '@/lib/data/equipment-break-limits';
@@ -366,8 +366,10 @@ function chaosTile(
 }
 
 /** Le Réacteur que vise une reco : le Legendary à lignes tirées. */
-function resolveReactor(prio: string, lang: Lang): ResolvedReactorReco | undefined {
-  if (!prio.trim()) return undefined;
+function resolveReactor(raw: string, lang: Lang): ResolvedReactorReco | undefined {
+  // Déjà normalisé à l'écriture (quick) ; relu normalisé, à toutes fins (R-062).
+  const prio = normalizeReactor(raw);
+  if (!prio) return undefined;
   const r = getChaosReactors().find((x) => x.grade === 'unique' && !x.fixed);
   return {
     item: r ? chaosTile(r, lang) : { id: 'reactor', name: 'Chaos Reactor', unresolved: true },

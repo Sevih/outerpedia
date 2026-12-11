@@ -116,6 +116,15 @@ describe('gear-reco — pièces Chaos', () => {
     expect(b.module?.effects).toEqual([{ effect: 'UO_NOPE', desc: 'UO_NOPE', unresolved: true }]);
   });
 
+  it('Reactor : chaîne relue normalisée (espaces autour de > et =)', () => {
+    const [b] = resolveGearBuilds(
+      [{ name: 'DPS', reactor: ' ATK%  > CHD = DMG UP% ' } as GearBuild],
+      presets,
+      'en',
+    );
+    expect(b.reactor?.prio).toBe('ATK%>CHD=DMG UP%');
+  });
+
   it('build sans pièces Chaos : ni reactor ni module', () => {
     const [b] = resolveGearBuilds([{ name: 'X' } as GearBuild], presets, 'en');
     expect(b.reactor).toBeUndefined();

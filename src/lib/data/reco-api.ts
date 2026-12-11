@@ -34,6 +34,7 @@ import type { GearBuild, GearPresets, LangDict, SetComboPiece } from '@contracts
 import { loadGearPresets, loadGearReco } from '@/lib/data/gear-reco';
 import { withClassSuffix } from '@/lib/data/equipment';
 import { getChaosModuleFile } from '@/lib/data/equipment-chaos';
+import { normalizeReactor } from '@/lib/stats';
 import weaponsData from '@data/generated/equipment/weapon.json';
 import accessoryData from '@data/generated/equipment/accessory.json';
 import talismanData from '@data/generated/equipment/talisman.json';
@@ -192,7 +193,7 @@ export const RECO_REACTOR_TOKENS: readonly string[] = Object.keys(REACTOR_KEY);
 /** « ELEM DMG UP%>ATK%=CHD » → tiers ordonnés ; un jeton inconnu passe brut. */
 function parseReactorPrio(value: string | undefined): RecoReactorLine[][] | undefined {
   if (!value) return undefined;
-  const tiers = value
+  const tiers = normalizeReactor(value)
     .split('>')
     .map((tier) =>
       tier
