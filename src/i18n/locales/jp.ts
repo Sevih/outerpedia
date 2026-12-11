@@ -1265,7 +1265,7 @@ const jp: Record<TranslationKey, string> = {
   'page.character.gear.substat_prio': 'サブステ優先度',
   'page.character.gear.note': 'メモ',
   'page.character.gear.reactor_elem':
-    '対象の属性に対応するステータス:火・水・地・光・闇属性の対象へのダメージUP/被ダメージDOWN',
+    '対象の属性に対応するライン：火・水・地・光・闇属性の対象へのダメージUP、または対象からの被ダメージDOWN',
   'page.character.gear.weapon': '武器',
   'page.character.gear.amulet': 'アクセサリー',
   'page.character.gear.set': 'セット装備',
