@@ -830,8 +830,9 @@
   grid-template-columns: 96px minmax(0, 1fr);
   gap: 14px;
 }
-#c-gear .pv-row.pv-sets {
-  padding-top: 14px;
+/* Un filet entre deux groupes de rangées (fiche perso : border-t white/6, pt 16 px). */
+#c-gear .pv-row.pv-div {
+  padding-top: 16px;
   border-top: 1px solid var(--line-subtle);
 }
 #c-gear .pv-lbl {
@@ -862,6 +863,13 @@
 }
 #c-gear .pv-item-t {
   min-width: 0;
+}
+/* Le Talisman, moins voyant : tuile 32 px, nom en 12 px, écart de 8 px. */
+#c-gear .pv-item.sm {
+  gap: 8px;
+}
+#c-gear .pv-item.sm .pv-name {
+  font-size: 12px;
 }
 #c-gear .pv-name {
   display: block;

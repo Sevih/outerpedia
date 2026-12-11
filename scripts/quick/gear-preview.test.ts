@@ -145,4 +145,66 @@ describe('previewGearBuilds — l’aperçu, résolu par le site', () => {
     expect(fr.labels.reactor).not.toBe(en.labels.reactor);
     expect(fr.html).toContain(`<span class="pv-lbl">${fr.labels.reactor}</span>`);
   });
+
+  it('l’ordre des rangées est celui de la page Équipement : set avant talisman, puis Chaos', async () => {
+    const env = { imgBase: 'https://img.test', esc: (v: unknown) => String(v) };
+    const full = Object.values(loadGearReco())
+      .flat()
+      .find(
+        (b) =>
+          b.weapons?.length &&
+          b.amulets?.length &&
+          b.talismans?.length &&
+          b.sets?.length &&
+          b.substats &&
+          b.note,
+      );
+    expect(full).toBeTruthy();
+    const out = await previewGearBuilds(
+      [{ ...full, reactor: 'ATK%>CHD', module: ['UO_MODULE_ATTACKER_01'] }],
+      'en',
+    );
+    if ('error' in out) throw new Error(out.error);
+    const state = gearRecoState();
+    const html = previewHtml(
+      env,
+      out.builds[0],
+      out.labels,
+      state.statIcons,
+      state.chaos.reactorIcons,
+    );
+    const rows = [...html.matchAll(/<span class="pv-lbl">([^<]*)<\/span>/g)].map((m) => m[1]);
+    const l = out.labels;
+    expect(rows).toEqual([
+      l.weapon,
+      l.amulet,
+      l.set,
+      l.talisman,
+      l.reactor,
+      l.module,
+      l.substatPrio,
+      l.note,
+    ]);
+    // Un filet entre deux groupes : [arme + accessoire] | set | talisman | [Réacteur + Module].
+    const divided = [...html.matchAll(/<div class="pv-row([^"]*)"><span class="pv-lbl">([^<]*)</g)]
+      .filter((m) => m[1].includes('pv-div'))
+      .map((m) => m[2]);
+    expect(divided).toEqual([l.set, l.talisman, l.reactor]);
+    // La tuile du Talisman, réduite (32 px) ; l'arme garde 44 px.
+    const tal = html.slice(html.indexOf(`>${l.talisman}<`), html.indexOf(`>${l.reactor}<`));
+    expect(tal).toContain('class="pv-item sm"');
+    expect(tal).toContain('width:32px;height:32px');
+    expect(tal).not.toContain('width:44px');
+    expect(html.slice(0, html.indexOf(`>${l.amulet}<`))).toContain('width:44px;height:44px');
+
+    // Sans Réacteur, le Module prend le filet ; la première rangée n'en a jamais.
+    const alone = await previewGearBuilds(
+      [{ name: 'x', talismans: full?.talismans, module: ['UO_MODULE_ATTACKER_01'] }],
+      'en',
+    );
+    if ('error' in alone) throw new Error(alone.error);
+    const html2 = previewHtml(env, alone.builds[0], l, state.statIcons, state.chaos.reactorIcons);
+    expect(html2).toContain(`<div class="pv-row"><span class="pv-lbl">${l.talisman}</span>`);
+    expect(html2).toContain(`<div class="pv-row pv-div"><span class="pv-lbl">${l.module}</span>`);
+  });
 });

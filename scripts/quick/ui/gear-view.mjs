@@ -582,8 +582,10 @@ export function previewHtml(env, build, labels, statIcons, reactorIcons = {}) {
   /**
    * @param {PreviewItem} item
    * @param {string} [dir] Le dossier de son icône (`items` pour une pièce Chaos).
+   * @param {boolean} [small] La tuile réduite du Talisman (32 px, nom en 12 px,
+   *   comme la fiche) : moins voyante que l'arme et l'accessoire.
    */
-  const piece = (item, dir) => {
+  const piece = (item, dir, small) => {
     if (item.unresolved) return `<p class="pv-bad">${env.esc(item.name || item.id)}</p>`;
     const chips = (item.mainStat ?? '')
       .split('/')
@@ -598,7 +600,7 @@ export function previewHtml(env, build, labels, statIcons, reactorIcons = {}) {
           }${env.esc(stat)}</span>`,
       )
       .join('');
-    return `<div class="pv-item">${
+    return `<div class="pv-item${small ? ' sm' : ''}">${
       item.icon
         ? itemTile(
             env,
@@ -610,7 +612,7 @@ export function previewHtml(env, build, labels, statIcons, reactorIcons = {}) {
               classLimits: item.classType ? [item.classType] : [],
               ...(dir ? { dir } : {}),
             },
-            44,
+            small ? 32 : 44,
           )
         : ''
     }<div class="pv-item-t">${
@@ -619,9 +621,12 @@ export function previewHtml(env, build, labels, statIcons, reactorIcons = {}) {
         : `<span class="pv-name text-equipment">${env.esc(item.name)}</span>`
     }${chips ? `<div class="pv-chips">${chips}</div>` : ''}</div></div>`;
   };
-  /** @param {readonly PreviewItem[]} items */
-  const pieces = (items) =>
-    `<div class="pv-items">${items.map((item) => piece(item)).join('')}</div>`;
+  /**
+   * @param {readonly PreviewItem[]} items
+   * @param {boolean} [small]
+   */
+  const pieces = (items, small) =>
+    `<div class="pv-items">${items.map((item) => piece(item, undefined, small)).join('')}</div>`;
 
   // Une ligne de combos (`ComboLineView`) : les tuiles du premier set et son
   // nom, puis « + », les tuiles gloves + shoes UNE fois et le nom de chaque
@@ -683,19 +688,32 @@ export function previewHtml(env, build, labels, statIcons, reactorIcons = {}) {
     )
     .join('');
 
+  // Un filet entre deux groupes, jamais au-dessus de la première rangée
+  // montrée (choix de la fiche, site-outerpedia 11/12 22:56) : [arme +
+  // accessoire] | [set] | [talisman] | [Réacteur + Module].
+  const gear = build.weapons.length > 0 || build.amulets.length > 0;
+  const beforeTal = gear || build.sets.length > 0;
+  const beforeChaos = beforeTal || build.talismans.length > 0;
+  /** @param {boolean} on */
+  const div = (on) => (on ? ' pv-div' : '');
+
   return [
     build.weapons.length ? row(labels.weapon, pieces(build.weapons)) : '',
     build.amulets.length ? row(labels.amulet, pieces(build.amulets)) : '',
-    build.talismans.length ? row(labels.talisman, pieces(build.talismans)) : '',
+    // L'ordre de la page Équipement, comme la fiche (remarque de Shiraen,
+    // sevih 11/12 22:57) : le set avant le talisman, puis les pièces Chaos.
     build.sets.length
       ? row(
           labels.set,
           `<div class="pv-combos">${combos}</div>${legend ? `<div class="pv-legend">${legend}</div>` : ''}`,
-          ' pv-sets',
+          ` pv-sets${div(gear)}`,
         )
       : '',
-    // Les pièces Chaos, sous les sets comme sur la fiche : la tuile, puis
-    // l'ordre des lignes du Réacteur ou les effets visés du Module.
+    build.talismans.length
+      ? row(labels.talisman, pieces(build.talismans, true), div(beforeTal))
+      : '',
+    // Les pièces Chaos : la tuile, puis l'ordre des lignes du Réacteur ou les
+    // effets visés du Module.
     build.reactor
       ? row(
           labels.reactor ?? 'Chaos Reactor',
@@ -705,12 +723,14 @@ export function previewHtml(env, build, labels, statIcons, reactorIcons = {}) {
             reactorIcons,
             labels.reactorElem,
           )}</div>`,
+          div(beforeChaos),
         )
       : '',
     build.module
       ? row(
           labels.module ?? 'Chaos Module',
           `<div class="pv-chaos">${build.module.item ? piece(build.module.item, 'items') : ''}${moduleHtml(env, build.module.effects)}</div>`,
+          div(!build.reactor && beforeChaos),
         )
       : '',
     build.substats ? row(labels.substatPrio, substatBarHtml(env, build.substats, statIcons)) : '',
