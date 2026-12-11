@@ -80,11 +80,11 @@
         {
           "characters": ["Mystic Sage Ame"],
           "reason": {
-            "en": "Strong CP generation and {D/BT_WG_REVERSE_HEAL} as chain attack finisher.",
+            "en": "Strong CP generation and {D/BT_WG_REVERSE_HEAL} as Skill Chain finisher.",
             "jp": "高いCP生成と連携攻撃フィニッシャーとしての{D/BT_WG_REVERSE_HEAL}。",
             "kr": "높은 CP 생성과 연계 공격 피니셔로서의 {D/BT_WG_REVERSE_HEAL}.",
             "zh": "强力的CP生成，以及作为连锁攻击终结者的{D/BT_WG_REVERSE_HEAL}。",
-            "fr": "Forte génération de CP et {D/BT_WG_REVERSE_HEAL} comme finisher de chain attack.",
+            "fr": "Forte génération de CP et {D/BT_WG_REVERSE_HEAL} comme finisher de Skill Chain.",
             "es": "Buena generación de CP y {D/BT_WG_REVERSE_HEAL} como finalizador de cadena de ataque."
           }
         },

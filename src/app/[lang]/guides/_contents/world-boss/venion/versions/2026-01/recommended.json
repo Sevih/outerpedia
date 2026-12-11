@@ -46,11 +46,11 @@
         {
           "characters": ["Drakhan"],
           "reason": {
-            "en": "She pushes herself when dual or skill chain, allowing her to play 2 times if you perform at least 2 dual/chain attacks after she acts.",
+            "en": "She pushes herself when dual or skill chain, allowing her to play 2 times if you perform at least 2 Dual Attacks or Skill Chains after she acts.",
             "jp": "協撃やスキルチェーン時に自身をプッシュし、行動後に2回以上の協撃/チェーンを行えば2回行動可能。",
             "kr": "협공이나 스킬 체인 시 자신을 푸시하여, 행동 후 2회 이상의 협공/체인을 수행하면 2회 행동 가능.",
             "zh": "在协攻或连携技能时推进自己，如果她行动后进行至少2次协攻/连携，可以行动2次。",
-            "fr": "Elle se pousse elle-même en dual ou skill chain, lui permettant de jouer 2 fois si vous effectuez au moins 2 dual/chain attacks après qu'elle ait joué.",
+            "fr": "Elle se pousse elle-même en dual ou skill chain, lui permettant de jouer 2 fois si vous effectuez au moins 2 Dual Attacks ou Skill Chains après qu'elle ait joué.",
             "es": "Se empuja a sí misma cuando hay un ataque dual o de cadena de skill, permitiéndole jugar 2 veces si realizas al menos 2 ataques duales/de cadena después de que actúe."
           }
         },

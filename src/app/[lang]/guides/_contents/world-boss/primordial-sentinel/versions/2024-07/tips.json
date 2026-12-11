@@ -67,11 +67,11 @@
           "es": "Rompe al jefe una vez, reduce el WG a 1-2, aplica Invulnerable con S3/S2B2 de {P/Iota}."
         },
         {
-          "en": "Ensure boss is around 1.2M HP after breaking with 10 chain attacks ready.",
+          "en": "Ensure boss is around 1.2M HP after breaking with 10 Skill Chains ready.",
           "jp": "ブレイク後、ボスのHPが約120万で、10回のチェーン攻撃が準備できていることを確認してください。",
           "kr": "브레이크 후 보스 HP가 약 120만이고 10회 체인 공격이 준비되어 있는지 확인하세요.",
           "zh": "确保击破后Boss血量约120万，并准备好10次连锁攻击。",
-          "fr": "Vérifiez que le boss est autour de 1.2M HP après le break avec 10 chain attacks prêtes.",
+          "fr": "Vérifiez que le boss est autour de 1.2M HP après le break avec 10 Skill Chains prêtes.",
           "es": "Asegúrate de que el jefe tenga alrededor de 1.2M de HP tras romperlo con 10 ataques en cadena listos."
         },
         {
@@ -127,11 +127,11 @@
           "es": "El equipo puede superar en velocidad y romper + eliminar energía del núcleo."
         },
         {
-          "en": "Spam chain attacks to lock the boss; use {P/Monad Eva} S1 to help build CP.",
+          "en": "Spam Skill Chains to lock the boss; use {P/Monad Eva} S1 to help build CP.",
           "jp": "チェーン攻撃を連発してロックし、{P/Monad Eva}のS1でCP構築を補助します。",
           "kr": "체인 공격을 연발하여 잠그고 {P/Monad Eva}의 S1로 CP 빌드를 도웁니다.",
           "zh": "连发连锁攻击锁住它，用{P/Monad Eva}的S1帮助积累CP。",
-          "fr": "Spammez des chain attacks pour le verrouiller ; utilisez le S1 de {P/Monad Eva} pour aider à construire des CP.",
+          "fr": "Spammez des Skill Chains pour le verrouiller ; utilisez le S1 de {P/Monad Eva} pour aider à construire des CP.",
           "es": "Usa ataques en cadena repetidamente para bloquear al jefe; usa S1 de {P/Monad Eva} para ayudar a generar CP."
         }
       ]

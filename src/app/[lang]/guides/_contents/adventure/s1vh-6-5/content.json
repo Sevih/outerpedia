@@ -34,7 +34,7 @@
         "kr": "그녀의 {B/DEBUFF_REMOVAL}, {B/IMMUNITY}, 그리고 스킬 체인에서 발휘되는 추가 {D/BT_WG_DMG} 덕분에, 그녀는 이곳에서 최고의 {C/Healer} 선택지입니다.",
         "zh": "她的{B/DEBUFF_REMOVAL}、{B/IMMUNITY}以及连携技能带来的额外{D/BT_WG_DMG}，使她成为此处最佳的{C/Healer}选择。",
         "fr": "Sa réduction d’{B/DEBUFF_REMOVAL}, son {B/IMMUNITY} et son bonus de {D/BT_WG_DMG} infligés à la Jauge de faiblesse dans sa chaîne de compétences font d’elle le meilleur choix de {C/Healer} dans ce contexte.",
-        "es": "Su {B/DEBUFF_REMOVAL}, su {B/IMMUNITY} y el {D/BT_WG_DMG} adicional que inflige en su cadena de habilidades la convierten en la mejor opción como {C/Healer} en este caso."
+        "es": "Su {B/DEBUFF_REMOVAL}, su {B/IMMUNITY} y el {D/BT_WG_DMG} adicional que inflige en su Cadena de Habilidades la convierten en la mejor opción como {C/Healer} en este caso."
       }
     },
     {
@@ -45,7 +45,7 @@
         "kr": "스킬 체인에 {D/BT_WG_DMG}가 있고 대미지도 뛰어나며, {SK/Poolside Trickster Regina|S1}의 {D/EXTINCTION} 효과로 맥스웰의 부활을 막을 수 있습니다.",
         "zh": "她的连携技能具备{D/BT_WG_DMG}，伤害可观，而且她可以通过{SK/Poolside Trickster Regina|S1}的{D/EXTINCTION}效果阻止麦克斯威尔复活。",
         "fr": "Elle inflige des {D/BT_WG_DMG} grâce à sa chaîne de compétences, ses dégâts sont importants, et elle peut empêcher la résurrection de Maxwell grâce à l'{D/EXTINCTION} de sa {SK/Poolside Trickster Regina|S1}.",
-        "es": "{D/BT_WG_DMG} en su cadena de habilidades, buen daño, y puede impedir la resurrección de Maxwell con la {D/EXTINCTION} de su {SK/Poolside Trickster Regina|S1}."
+        "es": "{D/BT_WG_DMG} en su Cadena de Habilidades, buen daño, y puede impedir la resurrección de Maxwell con la {D/EXTINCTION} de su {SK/Poolside Trickster Regina|S1}."
       }
     },
     {
@@ -56,7 +56,7 @@
         "kr": "두 캐릭터 모두 팀 전체에 {B/COUNTERATTACK} 버프를 제공합니다. {P/Anarky}는 {B/BARRIER}로 팀의 내구력을 높여주고 {SK/Anarky|S1} 스킬로 {B/DUAL_ATTACK}을 사용할 수 있으며, {P/Aisla}는 {EE/Aisla} 효과로 보스의 {S/PEN}을 감소시키고 스킬 체인 및 협공 시 {D/FIXED_DAMAGE}를 입힙니다.",
         "zh": "两者都能为全队提供{B/COUNTERATTACK}增益效果。{P/Anarky}通过{B/BARRIER}提升了队伍的抗伤能力，并能在{SK/Anarky|S1}中触发{B/DUAL_ATTACK}；而{P/Aisla}则通过{EE/Aisla}降低BOSS的{S/PEN}，并在连携技能和夹攻中造成{D/FIXED_DAMAGE}。",
         "fr": "Les deux confèrent à toute l'équipe un bonus de {B/COUNTERATTACK}. {P/Anarky} renforce la résistance de l'équipe grâce à {B/BARRIER} et peut bénéficier d'{B/DUAL_ATTACK} grâce à sa compétence {SK/Anarky|S1}, tandis qu'{P/Aisla} réduit la {S/PEN} du boss avec {EE/Aisla} et inflige des {D/FIXED_DAMAGE} lors des enchaînements de compétences et des attaques doubles.",
-        "es": "Ambas proporcionan una mejora de {B/COUNTERATTACK} a todo el equipo. {P/Anarky} aumenta la resistencia del equipo con {B/BARRIER} y puede usar {B/DUAL_ATTACK} gracias a su habilidad {SK/Anarky|S1}, mientras que {P/Aisla} reduce la {S/PEN} del jefe con {EE/Aisla} e inflige {D/FIXED_DAMAGE} en las cadenas de habilidades y los ataques duales."
+        "es": "Ambas proporcionan una mejora de {B/COUNTERATTACK} a todo el equipo. {P/Anarky} aumenta la resistencia del equipo con {B/BARRIER} y puede usar {B/DUAL_ATTACK} gracias a su habilidad {SK/Anarky|S1}, mientras que {P/Aisla} reduce la {S/PEN} del jefe con {EE/Aisla} e inflige {D/FIXED_DAMAGE} en las Cadenas de Habilidades y los ataques duales."
       }
     },
     {
@@ -73,7 +73,7 @@
     {
       "characters": ["Demiurge Lambda", "Santa Sweetheart Luna"],
       "reason": {
-        "en": "Other DPS options. {P/Santa Sweetheart Luna} also have access to {D/EXTINCTION}.",
+        "en": "Other DPS options. {P/Santa Sweetheart Luna} also has access to {D/EXTINCTION}.",
         "jp": "その他のDPSの選択肢。{P/Santa Sweetheart Luna}も{D/EXTINCTION}を使用できる。",
         "kr": "다른 DPS 옵션들. {P/Santa Sweetheart Luna} 역시 {D/EXTINCTION}를 사용할 수 있습니다.",
         "zh": "其他DPS选项。{P/Santa Sweetheart Luna}也拥有{D/EXTINCTION}的能力。",

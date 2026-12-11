@@ -1,12 +1,12 @@
 {
   "tactical": [
     {
-      "en": "Boss has a special gauge that triggers an AoE counter every 5 attack taken. Dual Attack and Chain Attack are recommended.",
+      "en": "Boss has a special gauge that triggers an AoE counter every 5 attack taken. Dual Attack and Skill Chain are recommended.",
       "jp": "ボスは5回攻撃を受けるとAoE反撃を発動する特殊ゲージを持っています。連携とチェーンアタックが推奨されます。",
       "kr": "보스는 5회 공격을 받으면 AoE 반격을 발동하는 특수 게이지를 가지고 있습니다. 협공과 체인 어택을 추천합니다.",
       "zh": "BOSS拥有每受到5次攻击就触发AoE反击的特殊槽。推荐使用协同攻击和连锁攻击。",
-      "fr": "Le Boss possède une jauge spéciale qui déclenche une contre-attaque AoE toutes les 5 attaques subies. Les Dual Attacks et Chain Attacks sont recommandées.",
-      "es": "El jefe tiene un indicador especial que activa un contraataque AoE cada 5 ataques recibidos. Se recomienda Dual Attack y Chain Attack."
+      "fr": "Le Boss possède une jauge spéciale qui déclenche une contre-attaque AoE toutes les 5 attaques subies. Les Dual Attacks et Skill Chains sont recommandées.",
+      "es": "El jefe tiene un indicador especial que activa un contraataque AoE cada 5 ataques recibidos. Se recomienda Dual Attack y Skill Chain."
     },
     {
       "en": "Boss does more damage if he has debuffs. Keep debuffs to 2-3 maximum for manageability.",
