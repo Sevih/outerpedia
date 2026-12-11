@@ -211,18 +211,42 @@ export function guideFight(env) {
       el.innerHTML = `${head}<p class="lbl">chargement…</p>`;
       return;
     }
-    const all = data.dungeons.flatMap((d) => d.monsters);
-    const n = Math.max(1, ...all.map((m) => m.levels.length));
-    const lv = all.find((m) => m.levels.length === n)?.levels ?? [];
+    const n = levelNames().length;
     el.innerHTML = `${head}${
       n > 1
-        ? `<label class="gd-fight-lv"><span class="lbl">${esc(lv[level] ?? '')}</span><input type="range" min="0" max="${
+        ? `<label class="gd-fight-lv"><span class="lbl" data-fight-lv>${esc(levelNames()[level] ?? '')}</span><input type="range" min="0" max="${
             n - 1
           }" value="${level}" data-fight-level aria-label="Palier" /></label>`
         : ''
-    }${data.missing.length ? `<p class="gd-fight-err">Donjon inconnu : ${data.missing.map(esc).join(', ')}</p>` : ''}${data.dungeons
+    }<div data-fight-body>${bodyHtml()}</div>`;
+  }
+
+  /** Les noms des paliers : ceux du monstre qui en a le plus (au moins un). */
+  function levelNames() {
+    const all = data?.dungeons.flatMap((d) => d.monsters) ?? [];
+    const n = Math.max(1, ...all.map((m) => m.levels.length));
+    return all.find((m) => m.levels.length === n)?.levels ?? [''];
+  }
+
+  /** Ce qui suit le curseur : les donjons et leurs cartes. */
+  function bodyHtml() {
+    if (!data) return '';
+    return `${data.missing.length ? `<p class="gd-fight-err">Donjon inconnu : ${data.missing.map(esc).join(', ')}</p>` : ''}${data.dungeons
       .map(dungeonHtml)
       .join('')}`;
+  }
+
+  /**
+   * Redessine le contenu SOUS le curseur, sans toucher au curseur : un
+   * glissement à la souris n'est pas interrompu à chaque pas (R-033).
+   */
+  function drawBody() {
+    const el = $('gd-fight');
+    const body = el?.querySelector('[data-fight-body]');
+    if (!el || !body) return draw();
+    body.innerHTML = bodyHtml();
+    const name = el.querySelector('[data-fight-lv]');
+    if (name) name.textContent = levelNames()[level] ?? '';
   }
 
   /**
@@ -260,22 +284,20 @@ export function guideFight(env) {
       const t = e.target;
       if (!(t instanceof HTMLInputElement) || !t.matches('[data-fight-level]')) return;
       level = Number(t.value) || 0;
-      draw();
-      const range = el.querySelector('input[data-fight-level]');
-      if (range instanceof HTMLInputElement) range.focus();
+      drawBody();
     });
     el.addEventListener('click', (e) => {
       const t = e.target instanceof Element ? e.target : null;
       const sk = t?.closest('[data-skill]');
       if (sk instanceof HTMLElement && sk.dataset.mon && sk.dataset.skill) {
         skillOf.set(sk.dataset.mon, sk.dataset.skill);
-        draw();
+        drawBody();
         return;
       }
       const add = t?.closest('[data-add]');
       if (add instanceof HTMLElement && add.dataset.dg && add.dataset.add) {
         addOf.set(add.dataset.dg, add.dataset.add);
-        draw();
+        drawBody();
       }
     });
     // Un repli ouvert ou fermé à la main le reste quand le panneau se redessine.
