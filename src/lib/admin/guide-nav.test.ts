@@ -92,5 +92,7 @@ describe('adminGuideMenu — ce que le menu de l’admin propose encore', () => 
     expect(GUIDE_EDITOR_CATEGORIES.find((c) => c.slug === 'adventure-license')?.label).toBe(
       'Adventure License',
     );
+    // Une catégorie branchée sans libellé retomberait sur son slug (« chaos-rift »).
+    for (const c of GUIDE_EDITOR_CATEGORIES) expect(c.label, c.slug).not.toBe(c.slug);
   });
 });
