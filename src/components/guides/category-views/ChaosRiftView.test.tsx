@@ -1,6 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { getT } from '@/i18n';
+import { LANGS } from '@/lib/i18n/config';
 import { listGuides } from '@/lib/data/guides';
+import { getChaosRift } from '@/lib/data/chaos-rift';
 import { hubCards, hubGuides } from './ChaosRiftView';
 import ChaosRiftHub, { type ChaosRiftHubCard, type ChaosRiftHubLabels } from './ChaosRiftHub';
 
@@ -42,9 +45,9 @@ describe.each(['production', 'development'])('ChaosRiftView — NODE_ENV=%s', (e
     expect(orders).toEqual([...orders].sort((a, b) => a - b));
   });
 
-  it('carte d’un guide hidden : grise et sans lien ; sinon cliquable', () => {
+  it('carte d’un guide hidden : grise et sans lien ; sinon cliquable', async () => {
     vi.stubEnv('NODE_ENV', env);
-    const cards = hubCards(hubGuides('chaos-rift'), 'en');
+    const cards = hubCards(hubGuides('chaos-rift'), 'en', await getT('en'));
     for (const c of cards) {
       expect(c.pending === true, c.slug).toBe(all.find((g) => g.slug === c.slug)!.hidden === true);
     }
@@ -56,6 +59,42 @@ describe.each(['production', 'development'])('ChaosRiftView — NODE_ENV=%s', (e
         .sort(),
     );
     expect(html.match(/data-pending/g)?.length ?? 0).toBe(cards.filter((c) => c.pending).length);
+  });
+});
+
+/**
+ * Pastille d'obligation d'élément (R-023) : nombre et élément lus dans
+ * `chaos-rift.json`, libellé COMPOSÉ (jamais le `desc` du jeu, tronqué en fr).
+ */
+describe('ChaosRiftView — obligation d’élément', () => {
+  const guides = hubGuides('chaos-rift');
+
+  it('chaque guide du Rift a sa pastille, lue dans les données de son donjon', async () => {
+    const t = await getT('en');
+    const dungeons = getChaosRift().dungeons;
+    for (const c of hubCards(guides, 'en', t)) {
+      const g = guides.find((x) => x.slug === c.slug)!;
+      const r = dungeons[g.dungeons![0]!]!.restrictions.find((x) => x.type === 'element')!;
+      expect(c.requirement, c.slug).toBeDefined();
+      expect(c.requirement!.count, c.slug).toBe(r.count);
+      expect(c.requirement!.icon, c.slug).toContain(`Element_${r.subType[0]!.toUpperCase()}`);
+    }
+  });
+
+  it('Leo : 2 héros Lumière (capture du jeu, 11/12)', async () => {
+    const leo = hubCards(guides, 'en', await getT('en')).find((c) => c.slug === 'leo')!;
+    expect(leo.requirement).toMatchObject({ count: 2, label: 'At least 2 Light heroes' });
+    expect(leo.requirement!.icon).toContain('IG_Turn_Element_Light');
+    expect(leo.elementLabel).toBe('Dark');
+  });
+
+  it.each(LANGS)('%s : libellés sans gabarit ni texte tronqué', async (lang) => {
+    for (const c of hubCards(guides, lang, await getT(lang))) {
+      for (const label of [c.requirement!.label, c.elementLabel ?? '']) {
+        expect(label, `${lang}/${c.slug}`).not.toMatch(/\{|\}|\.\s*$|dépl\.|Ténè\./);
+      }
+      expect(c.requirement!.label, `${lang}/${c.slug}`).toContain('2');
+    }
   });
 });
 

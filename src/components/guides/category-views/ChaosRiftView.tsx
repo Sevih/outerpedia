@@ -1,5 +1,5 @@
 import type { LocalizedText } from '@contracts';
-import { getT } from '@/i18n';
+import { getT, type TFunction, type TranslationKey } from '@/i18n';
 import { lRec } from '@/lib/i18n/localize';
 import type { Lang } from '@/lib/i18n/config';
 import { getChaosRift } from '@/lib/data/chaos-rift';
@@ -8,7 +8,6 @@ import { localePath } from '@/lib/navigation';
 import { img } from '@/lib/images';
 import { listGuides, type Guide } from '@/lib/data/guides';
 import { getMonster } from '@/lib/data/monsters';
-import { getGlossaries } from '@/lib/data/glossaries';
 import ChaosRiftHub, { type ChaosRiftHubCard, type ChaosRiftHubTier } from './ChaosRiftHub';
 import type { CategoryViewProps } from './types';
 
@@ -95,6 +94,16 @@ const TXT = {
     fr: 'Niveau suivant',
     es: 'Nivel siguiente',
   },
+  // Pastille d'obligation d'élément (R-023) : composée ici, le texte du jeu
+  // (`restrictions[].desc`) est tronqué en français (« Un/plus. … dépl. »).
+  requirement: {
+    en: 'At least {n} {el} heroes',
+    jp: '{el}属性を{n}体以上編成',
+    kr: '{el}속성 {n}명 편성 필요',
+    zh: '需要配置{el}属性{n}名',
+    fr: 'Au moins {n} héros {el}',
+    es: 'Al menos {n} héroes de {el}',
+  },
   pendingBanner: {
     en: 'Chaos Rift guides are being written. Greyed-out bosses will open once their guide is ready.',
     jp: 'カオスリフトの攻略ガイドは現在作成中です。グレー表示のボスは、ガイドの完成後に閲覧できるようになります。',
@@ -153,23 +162,46 @@ export function hubGuides(category: string): Guide[] {
     .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.slug.localeCompare(b.slug));
 }
 
+/** Nom de l'élément, tel que le site l'écrit (`sys.element.*`). */
+const elementName = (t: TFunction, el: string) => t(`sys.element.${el}` as TranslationKey);
+
+/**
+ * Obligation d'élément du donjon du guide (`chaos-rift.json`, `dungeons[id]`) :
+ * le premier quota d'élément (`count` > 0). Libellé composé, jamais le `desc`
+ * du jeu (R-023).
+ */
+function requirementOf(guide: Guide, lang: Lang, t: TFunction): ChaosRiftHubCard['requirement'] {
+  const dungeons = getChaosRift().dungeons;
+  for (const id of guide.dungeons ?? []) {
+    const r = dungeons[id]?.restrictions.find((x) => x.type === 'element' && x.count > 0);
+    if (r) {
+      return {
+        count: r.count,
+        icon: img.element(r.subType),
+        label: lRec(TXT.requirement, lang)
+          .replace('{n}', String(r.count))
+          .replace('{el}', elementName(t, r.subType)),
+      };
+    }
+  }
+  return undefined;
+}
+
 /** Une carte par guide ; nom et élément lus sur le boss (`meta.bossId`). */
-export function hubCards(guides: Guide[], lang: Lang): ChaosRiftHubCard[] {
-  const elements = getGlossaries().elements;
+export function hubCards(guides: Guide[], lang: Lang, t: TFunction): ChaosRiftHubCard[] {
   return guides.map((g) => {
     const boss = g.bossId ? getMonster(g.bossId) : undefined;
     const name = boss ? lRec(boss.name, lang) || boss.name.en : lRec(g.title, lang);
+    const requirement = requirementOf(g, lang, t);
     return {
       slug: g.slug,
       href: localePath(lang, `/guides/${g.category}/${g.slug}`),
       image: img.guideIcon(g.icon),
       name,
       ...(boss?.element
-        ? {
-            elementIcon: img.element(boss.element),
-            elementLabel: lRec(elements?.[boss.element], lang) || undefined,
-          }
+        ? { elementIcon: img.element(boss.element), elementLabel: elementName(t, boss.element) }
         : {}),
+      ...(requirement ? { requirement } : {}),
       ...(g.hidden ? { pending: true } : {}),
     };
   });
@@ -186,7 +218,7 @@ export default async function ChaosRiftView(props: CategoryViewProps) {
     ['spd', 'SPD'],
   ] as const;
 
-  const cards = hubCards(hubGuides(category), lang);
+  const cards = hubCards(hubGuides(category), lang, t);
 
   const tiers: ChaosRiftHubTier[] = rift.tiers.map((tier) => ({
     tier: tier.tier,
