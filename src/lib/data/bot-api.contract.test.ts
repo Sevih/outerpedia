@@ -129,12 +129,15 @@ function extract<T>(payload: T[], required: (T | undefined)[] = []): T[] {
   return payload.filter((e) => picked.has(e));
 }
 
-/** Items : un de chaque type, une variante multi-classes (`Nom [Classe]`), un EE. */
+const ITEM_TYPES = ['weapon', 'amulet', 'set', 'talisman', 'ee', 'reactor', 'module'] as const;
+
+/**
+ * Items : un de chaque type (pièces Chaos comprises), une variante multi-classes
+ * (`Nom [Classe]`, arme ou amulette), un EE.
+ */
 const itemsRequired = (all: BotItem[]): (BotItem | undefined)[] => [
-  ...(['weapon', 'amulet', 'set', 'talisman', 'ee'] as const).map((type) =>
-    all.find((i) => i.type === type),
-  ),
-  all.find((i) => i.type !== 'ee' && / \[[A-Z][a-z]+\]$/.test(i.name)),
+  ...ITEM_TYPES.map((type) => all.find((i) => i.type === type)),
+  all.find((i) => (i.type === 'weapon' || i.type === 'amulet') && / \[[A-Z][a-z]+\]$/.test(i.name)),
 ];
 
 interface Route {
@@ -181,9 +184,7 @@ describe('/api/bot/* — la forme de chaque payload est celle de son extrait', (
     'l’extrait des items couvre chaque type, une variante multi-classes et un EE',
     () => {
       const fixture = items as BotItem[];
-      expect(new Set(fixture.map((i) => i.type))).toEqual(
-        new Set(['weapon', 'amulet', 'set', 'talisman', 'ee']),
-      );
+      expect(new Set(fixture.map((i) => i.type))).toEqual(new Set(ITEM_TYPES));
       expect(itemsRequired(fixture).every(Boolean)).toBe(true);
     },
   );

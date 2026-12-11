@@ -44,6 +44,9 @@ import {
   type GearFamily,
   type ResolvedSource,
 } from '@/lib/data/equipment';
+import { getChaosModuleFile, getChaosModules, getChaosReactors } from '@/lib/data/equipment-chaos';
+import { moduleEffectViews, reactorLineBlocks } from '@/lib/data/equipment-detail';
+import { getGlossaries } from '@/lib/data/glossaries';
 
 /** Un perso pour le bot (création de post forum + /char) — id (face icon FI_). */
 export interface BotCharacter {
@@ -97,7 +100,8 @@ export interface BotChangelogEntry {
 
 /** Un équipement pour /item — champs des embeds, tout est déjà du texte. */
 export interface BotItem {
-  type: 'weapon' | 'amulet' | 'set' | 'talisman' | 'ee';
+  /** `reactor` et `module` : pièces Chaos (Réacteur, Module de classe). */
+  type: 'weapon' | 'amulet' | 'set' | 'talisman' | 'ee' | 'reactor' | 'module';
   slug: string;
   name: string;
   icon: string;
@@ -268,7 +272,92 @@ function familyItems(
   });
 }
 
-/** Tout le catalogue /item : armes, amulettes, sets, talismans, EE. */
+/**
+ * Noms DISTINCTS des pièces Chaos : le bot retrouve un objet par son nom exact,
+ * or le jeu a trois « Chaos Reactor » et trois « Chaos Module – <classe> ». Un
+ * homonyme prend son grade (« [Legendary] »), puis « Fixed » s'il en reste deux
+ * (lignes fixes), comme les slugs (`equipment-chaos.ts`) ; même forme crochetée
+ * que les variantes de classe.
+ */
+function chaosNames(
+  items: { id: string; name: string; grade: string; fixed: boolean }[],
+): Map<string, string> {
+  const grades = getGlossaries().grades;
+  const homonyms = (names: string[]) => {
+    const count = new Map<string, number>();
+    for (const n of names) count.set(n, (count.get(n) ?? 0) + 1);
+    return names.map((n) => count.get(n)! > 1);
+  };
+  const tags: string[][] = items.map(() => []);
+  const label = (i: number) =>
+    tags[i].length ? `${items[i].name} [${tags[i].join(', ')}]` : items[i].name;
+  homonyms(items.map((x) => x.name)).forEach((dup, i) => {
+    if (dup) tags[i].push(grades[items[i].grade]?.en ?? items[i].grade);
+  });
+  homonyms(items.map((_, i) => label(i))).forEach((dup, i) => {
+    if (dup && items[i].fixed) tags[i].push('Fixed');
+  });
+  return new Map(items.map((x, i) => [x.id, label(i)]));
+}
+
+const ELEMENT_NOTE = 'vs. one element';
+
+/**
+ * Réacteurs pour /item, en lignes COURTES (le pool Legendary a 190 options) :
+ * une ligne par stat à sa valeur max, les dix lignes élémentaires résumées en
+ * deux (« Elemental DMG Increase 40% (vs. one element) ») ; un réacteur à
+ * lignes fixes dit chaque ligne et sa valeur.
+ */
+function reactorItems(): BotItem[] {
+  const reactors = getChaosReactors();
+  const names = chaosNames(reactors.map((r) => ({ ...r, name: r.name.en })));
+  return reactors.map((r) => {
+    const blocks = reactorLineBlocks(r, 'en');
+    const row = (x: (typeof blocks)[number]['rows'][number]) =>
+      x.kind === 'element'
+        ? `Elemental ${x.label} ${x.high} (${ELEMENT_NOTE})`
+        : `${x.label} ${x.high}`;
+    const effectTiers = blocks.flatMap((b) =>
+      b.fixed
+        ? b.lines.map((n) => `Line ${n}: ${b.rows.map(row).join(' / ')}`)
+        : [
+            `${b.lines.length} line${b.lines.length > 1 ? 's' : ''} at random, max values:`,
+            ...b.rows.map(row),
+          ],
+    );
+    return {
+      type: 'reactor',
+      slug: r.slug,
+      name: names.get(r.id)!,
+      icon: `/images/items/${r.icon}.webp`,
+      effectName: 'Reactor Lines',
+      effectTiers,
+      href: equipmentHref(r.slug),
+    };
+  });
+}
+
+/** Modules pour /item : chaque effet au rang le plus fort (texte du jeu). */
+function moduleItems(): BotItem[] {
+  const modules = getChaosModules();
+  const names = chaosNames(modules.map((m) => ({ ...m, name: m.name.en })));
+  const title = getChaosModuleFile().effectTitle.en;
+  return modules.map((m) => {
+    const effects = moduleEffectViews(m, 'en').map((e) => embedText(e.desc));
+    return {
+      type: 'module',
+      slug: m.slug,
+      name: names.get(m.id)!,
+      icon: `/images/items/${m.icon}.webp`,
+      classLimit: cap(m.class),
+      effectName: title,
+      effectTiers: m.fixed ? effects : ['1 effect at random, max values:', ...effects],
+      href: equipmentHref(m.slug),
+    };
+  });
+}
+
+/** Tout le catalogue /item : armes, amulettes, sets, talismans, EE, pièces Chaos. */
 export function buildBotItems(t: TFunction): BotItem[] {
   const sets: BotItem[] = getSetViews('en').map((s) => {
     const source = sourceText(s.source, t);
@@ -312,5 +401,7 @@ export function buildBotItems(t: TFunction): BotItem[] {
     ...sets,
     ...familyItems('talisman', getTalismanFamilies(), t),
     ...ee,
+    ...reactorItems(),
+    ...moduleItems(),
   ].sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
 }

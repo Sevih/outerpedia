@@ -133,9 +133,17 @@ describe('/api/bot/changelog', () => {
 describe('/api/bot/items — catalogue pré-formaté pour les embeds', () => {
   const items = buildBotItems(t);
 
-  it('les cinq types sont servis', () => {
+  it('les sept types sont servis (pièces Chaos comprises)', () => {
     const types = new Set(items.map((i) => i.type));
-    expect([...types].sort()).toEqual(['amulet', 'ee', 'set', 'talisman', 'weapon']);
+    expect([...types].sort()).toEqual([
+      'amulet',
+      'ee',
+      'module',
+      'reactor',
+      'set',
+      'talisman',
+      'weapon',
+    ]);
   });
 
   it('icônes relatives (le bot préfixe sa base) et textes sans balises de couleur', () => {
@@ -181,9 +189,60 @@ describe('/api/bot/items — catalogue pré-formaté pour les embeds', () => {
   });
 
   it('slugs uniques par type (la recherche du bot et les URLs en dépendent)', () => {
-    for (const type of ['weapon', 'amulet', 'set', 'talisman', 'ee'] as const) {
+    for (const type of [
+      'weapon',
+      'amulet',
+      'set',
+      'talisman',
+      'ee',
+      'reactor',
+      'module',
+    ] as const) {
       const slugs = items.filter((i) => i.type === type).map((i) => i.slug);
       expect(new Set(slugs).size, type).toBe(slugs.length);
     }
+  });
+
+  it('pièces Chaos : noms uniques par type (le bot cherche par nom exact), homonymes départagés', () => {
+    for (const type of ['reactor', 'module'] as const) {
+      const names = items.filter((i) => i.type === type).map((i) => i.name);
+      expect(new Set(names).size, type).toBe(names.length);
+    }
+    const names = items.map((i) => i.name);
+    expect(names).toContain('Chaos Reactor [Legendary]');
+    expect(names).toContain('Chaos Reactor [Epic]');
+    expect(names).toContain('Chaos Reactor [Epic, Fixed]');
+    expect(names).toContain('Starter Reactor Ver. 1.0');
+    expect(names).toContain('Chaos Module – Striker [Legendary]');
+  });
+
+  it('pièces Chaos : lignes courtes, champ d’embed sous 1024 caractères', () => {
+    const chaos = items.filter((i) => i.type === 'reactor' || i.type === 'module');
+    expect(chaos.length).toBeGreaterThan(10);
+    for (const i of chaos) {
+      expect(i.effectTiers?.length, i.name).toBeGreaterThan(0);
+      expect((i.effectTiers ?? []).join('\n').length, i.name).toBeLessThan(1024);
+      expect(i.effectTiers!.length, i.name).toBeLessThanOrEqual(12);
+    }
+    const legendary = chaos.find((i) => i.name === 'Chaos Reactor [Legendary]')!;
+    // Une ligne par stat à sa valeur max, les dix élémentaires résumées en deux.
+    expect(legendary.effectTiers).toEqual([
+      '3 lines at random, max values:',
+      'Attack 20%',
+      'Defense 20%',
+      'Health 10%',
+      'DMG Increase 30%',
+      'DMG Reduction 30%',
+      'Crit DMG 30%',
+      'Crit DMG Reduc 30%',
+      'Effectiveness 20%',
+      'Resilience 20%',
+      'Elemental DMG Increase 40% (vs. one element)',
+      'Elemental DMG Reduction 40% (vs. one element)',
+    ]);
+    const striker = chaos.find((i) => i.name === 'Chaos Module – Striker [Legendary]')!;
+    expect(striker.classLimit).toBe('Striker');
+    expect(striker.effectTiers?.[0]).toBe('1 effect at random, max values:');
+    expect(striker.effectTiers?.[1]).toBe('Increases Ultimate Skill damage by 50%.');
   });
 });
