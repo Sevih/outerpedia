@@ -17,9 +17,8 @@
   },
   "icon": "T_Chaos_Lift_4004002",
   "author": "Sevih",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "order": 6,
   "bossId": "724004002",
-  "dungeons": ["76000106"],
-  "hidden": true
+  "dungeons": ["76000106"]
 }
