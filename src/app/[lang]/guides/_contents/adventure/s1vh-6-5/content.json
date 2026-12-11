@@ -14,5 +14,37 @@
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help."
     }
+  ],
+  "recommended": [
+    {
+      "characters": ["Primine"],
+      "reason": {
+        "en": "Her {B/DEBUFF_REMOVAL}, {B/IMMUNITY} and bonus {D/BT_WG_DMG} on her chain attack make her the best {C/Healer} option here."
+      }
+    },
+    {
+      "characters": ["Poolside Trickster Regina"],
+      "reason": {
+        "en": "{D/BT_WG_DMG} on her chain attack, good damage, and she can prevent Maxwell's resurrection with the {D/EXTINCTION} from her {SK/Poolside Trickster Regina|S1}."
+      }
+    },
+    {
+      "characters": ["Aisla", "Anarky"],
+      "reason": {
+        "en": "Both provide a team-wide {B/COUNTERATTACK} buff. Anarky makes the team tankier with {B/BARRIER} and has access to {B/DUAL_ATTACK} on her {SK/Anarky|S1}, while Aisla reduces the boss's {S/PEN} with her EE {EE/Aisla} and deals {D/FIXED_DAMAGE} on chain and dual attacks."
+      }
+    },
+    {
+      "characters": ["Resonance Rin", "Fatal", "Lambda"],
+      "reason": {
+        "en": "{E/Water} DPS options for the last spot: Resonance Rin has bonus {D/BT_WG_DMG} on her chain attack, while Lambda gives {B/BARRIER} to the whole team and Fatal got access to {D/EXTINCTION}"
+      }
+    },
+    {
+      "characters": ["Demiurge Lambda", "Santa Sweetheart Luna"],
+      "reason": {
+        "en": "Other DPS options. {P/Santa Sweetheart Luna} also have access to {D/EXTINCTION}."
+      }
+    }
   ]
 }
