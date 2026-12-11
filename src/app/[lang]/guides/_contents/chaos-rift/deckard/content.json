@@ -59,7 +59,7 @@
     {
       "characters": ["Anarky", "Aisla"],
       "reason": {
-        "en": "Both provide a team-wide {B/COUNTERATTACK} buff. Anarky makes the team tankier with {B/BARRIER} and has access to {B/DUAL_ATTACK} on her {SK/Anarky|S1}, while Aisla reduces the boss's {S/PEN} with her EE {EE/Aisla} and deals {D/FIXED_DAMAGE} on chain and dual attacks.",
+        "en": "Both provide a team-wide {B/COUNTERATTACK} buff. Anarky makes the team tankier with {B/BARRIER} and has access to {B/DUAL_ATTACK} on her {SK/Anarky|S1}, while Aisla reduces the boss's {S/PEN} with {EE/Aisla} and deals {D/FIXED_DAMAGE} on Skill Chains and Dual Attacks.",
         "jp": "どちらもチーム全体に{B/COUNTERATTACK}バフを付与する。アナーキは{B/BARRIER}でチームの耐久力を高め、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動できる一方、アイスラはEE{EE/Aisla}でボスの{S/PEN}を低下させ、チェーン攻撃やデュアル攻撃で{D/FIXED_DAMAGE}を与える。",
         "kr": "두 캐릭터 모두 팀 전체에 {B/COUNTERATTACK} 버프를 제공합니다. 아나키는 {B/BARRIER}로 팀의 내구력을 높여주고, {SK/Anarky|S1} 스킬을 통해 {B/DUAL_ATTACK}을 사용할 수 있는 반면, 아이슬라는 EE 스킬인 {EE/Aisla}로 보스의 {S/PEN}을 감소시키고, 연타 및 이중 공격 시 {D/FIXED_DAMAGE}을 입힙니다.",
         "zh": "两者都能为全队提供{B/COUNTERATTACK}增益。阿娜奇通过{B/BARRIER}提升了队伍的抗伤能力，并能在{SK/Anarky|S1}技能中触发{B/DUAL_ATTACK}；而艾丝拉则能用她的EE技能{EE/Aisla}降低BOSS的{S/PEN}，并在连击和双重攻击时造成{D/FIXED_DAMAGE}。",
