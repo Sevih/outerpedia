@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { GameText } from '@/components/ui/GameText';
 import { HeatSlider } from '@/components/guides/HeatSlider';
+import { UpdatingBadge } from '@/components/guides/GuideCard';
 
 /**
  * HUB CHAOS RIFT, partie interactive : les cartes de boss en tête (sans niveau
@@ -34,6 +35,11 @@ export interface ChaosRiftHubCard {
    * (sevih, 11/12 09:48). Le guide lui-même reste caché.
    */
   pending?: boolean;
+  /**
+   * Badge « en mise à jour » déjà localisé (`meta.updating`, guide publié mais
+   * encore en rédaction) : la carte reste en couleur et cliquable.
+   */
+  updating?: string;
 }
 
 export interface ChaosRiftHubTier {
@@ -247,6 +253,11 @@ function BossCard({ card }: { card: ChaosRiftHubCard }) {
           height={20}
           className="absolute top-1 right-1 h-5 w-5 object-contain drop-shadow"
         />
+      )}
+      {card.updating && (
+        <span className="absolute inset-x-1 top-7 flex justify-center">
+          <UpdatingBadge text={card.updating} overlay />
+        </span>
       )}
       <span className="from-scrim/90 via-scrim/60 text-on-vivid absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent px-1 pt-6 pb-1.5 text-center text-xs leading-tight font-semibold break-words">
         {card.name}

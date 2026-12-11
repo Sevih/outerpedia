@@ -60,6 +60,15 @@ describe.each(['production', 'development'])('ChaosRiftView — NODE_ENV=%s', (e
     );
     expect(html.match(/data-pending/g)?.length ?? 0).toBe(cards.filter((c) => c.pending).length);
   });
+
+  it('badge « en mise à jour » : guide publié avec meta.updating, jamais sur une carte grise', async () => {
+    vi.stubEnv('NODE_ENV', env);
+    const cards = hubCards(hubGuides('chaos-rift'), 'en', await getT('en'));
+    for (const c of cards) {
+      const g = all.find((x) => x.slug === c.slug)!;
+      expect(c.updating, c.slug).toBe(!g.hidden && g.updating ? 'Updating' : undefined);
+    }
+  });
 });
 
 /**
@@ -113,6 +122,20 @@ describe('ChaosRiftHub — cartes et bandeau', () => {
     );
     expect(linkedSlugs(html)).toEqual(['ksai']);
     expect(html).toMatch(/<div data-pending[^>]*grayscale/);
+    expect(html).toContain(labels.pendingBanner);
+  });
+
+  it('un guide publié en mise à jour : en couleur, cliquable, avec son badge', () => {
+    const html = renderToStaticMarkup(
+      <ChaosRiftHub
+        cards={[{ ...card('deckard'), updating: 'Updating' }, card('leo', true)]}
+        tiers={[]}
+        labels={labels}
+      />,
+    );
+    expect(linkedSlugs(html)).toEqual(['deckard']);
+    expect(html.match(/>Updating</g)).toHaveLength(1);
+    expect(html.match(/data-pending/g)).toHaveLength(1);
     expect(html).toContain(labels.pendingBanner);
   });
 

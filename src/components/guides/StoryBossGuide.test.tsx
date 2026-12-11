@@ -53,10 +53,11 @@ describe('StoryBossGuide — guides Very Hard (s1vh-*)', () => {
 describe('StoryBossGuide — guides Chaos Rift', () => {
   const cr = listGuides().filter((g) => g.category === 'chaos-rift');
 
-  it('onze guides, cachés, un donjon chaos_rift chacun, sans Regional Resonance', () => {
+  // Publication guide par guide dans quick (Deckard visible et « en mise à
+  // jour » le 11/12) : le test ne fige plus lesquels sont cachés.
+  it('onze guides, un donjon chaos_rift chacun, sans Regional Resonance', () => {
     expect(cr).toHaveLength(11);
     for (const g of cr) {
-      expect(g.hidden).toBe(true);
       expect(g.dungeons).toHaveLength(1);
       expect(g.dungeons![0]).toMatch(/^760001(0[1-9]|1[01])$/);
       expect(renderToStaticMarkup(<VeryHardResonance dungeon={g.dungeons![0]} lang="en" />)).toBe(

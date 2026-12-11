@@ -155,6 +155,8 @@ function pct(permille: number | undefined): string {
  * Guides du hub : TOUS ceux de la catégorie, `hidden` compris, en dev comme en
  * production (sevih, 11/12 09:48). Un guide `hidden` est en rédaction : sa
  * carte est grise et sans lien (`pending`), sa page reste cachée des listes.
+ * Un guide publié avec `meta.updating` garde sa carte en couleur, avec le badge
+ * « en mise à jour » des autres vues (sa page porte le bandeau de guide-detail).
  */
 export function hubGuides(category: string): Guide[] {
   return listGuides()
@@ -202,7 +204,11 @@ export function hubCards(guides: Guide[], lang: Lang, t: TFunction): ChaosRiftHu
         ? { elementIcon: img.element(boss.element), elementLabel: elementName(t, boss.element) }
         : {}),
       ...(requirement ? { requirement } : {}),
-      ...(g.hidden ? { pending: true } : {}),
+      ...(g.hidden
+        ? { pending: true }
+        : g.updating
+          ? { updating: t('page.guide.updating_badge') }
+          : {}),
     };
   });
 }
