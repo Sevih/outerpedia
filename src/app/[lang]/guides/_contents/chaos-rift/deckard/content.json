@@ -12,7 +12,7 @@
       "en": "Equipping your characters with {AS/Immunity Set} makes them immune for the first turn, so they don't get the boss's initial {D/SHOCKED_IR}. With no debuff on your team, the boss doesn't get its damage bonus per debuff, which makes the fight easier.",
       "jp": "キャラクターに{AS/Immunity Set}を装備させると最初のターンは免疫状態になり、ボスの最初の{D/SHOCKED_IR}を受けない。味方にデバフがなければ、ボスのデバフ1つにつきダメージが増加する効果が発動しないため、戦闘が楽になる。",
       "kr": "캐릭터에게 {AS/Immunity Set}를 장착하면 첫 턴 동안 면역 상태가 되어 보스의 초기 {D/SHOCKED_IR}을 받지 않습니다. 아군에게 디버프가 없으면 디버프 1개당 보스의 피해가 증가하는 효과가 적용되지 않아 전투가 더 수월해집니다.",
-      "zh": "为角色装备{AS/Immunity Set}可使其在第一回合处于免疫状态，从而不会受到Boss开场的{D/SHOCKED_IR}。我方身上没有弱化效果时，Boss每个弱化效果带来的伤害加成就不会生效，战斗会更轻松。",
+      "zh": "为角色装备{AS/Immunity Set}可使其在第一回合处于免疫状态，从而不会受到Boss开场的{D/SHOCKED_IR}。我方身上没有弱化效果时，Boss按弱化效果数量获得的伤害加成就不会生效，战斗会更轻松。",
       "fr": "Équiper vos personnages de l'{AS/Immunity Set} les rend immunisés pendant le premier tour : ils ne subissent pas l'effet {D/SHOCKED_IR} initial du boss. Sans affaiblissement sur votre équipe, le boss ne gagne pas son bonus de dégâts par affaiblissement, ce qui facilite le combat.",
       "es": "Equipar a tus personajes con el {AS/Immunity Set} los hace inmunes durante el primer turno, así que no reciben el {D/SHOCKED_IR} inicial del jefe. Sin debuffs en tu equipo, el jefe no obtiene su bonificación de daño por debuff, lo que facilita el combate."
     },
