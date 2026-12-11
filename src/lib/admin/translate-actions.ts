@@ -86,8 +86,9 @@ const NO_CTX: XmlCtx = { label: () => '', names: null };
  * R-032 bis, essais du 11/12). Un nom propre du jeu repéré dans la prose part de
  * même, avec sa traduction officielle, qui revient telle quelle.
  */
-function toDeeplXml(text: string, ctx: XmlCtx = NO_CTX): { xml: string; tokens: string[] } {
+function toDeeplXml(text: string, ctx: XmlCtx = NO_CTX): DeeplXml {
   const tokens: string[] = [];
+  const names: DeeplXml['names'] = [];
   let xml = '';
   const put = (token: string, shown: string) => {
     xml += shown ? `<x i="${tokens.length}">${xmlEscape(shown)}</x>` : `<x i="${tokens.length}"/>`;
@@ -100,6 +101,7 @@ function toDeeplXml(text: string, ctx: XmlCtx = NO_CTX): { xml: string; tokens: 
       const official = ctx.names?.official.get(m[0]);
       if (!official) continue;
       if (at > last) xml += xmlEscape(s.slice(last, at));
+      names.push({ i: tokens.length, en: m[0] });
       put(official, official);
       last = at + m[0].length;
     }
@@ -113,7 +115,14 @@ function toDeeplXml(text: string, ctx: XmlCtx = NO_CTX): { xml: string; tokens: 
     last = at + m[0].length;
   }
   if (last < text.length) prose(text.slice(last));
-  return { xml, tokens };
+  return { xml, tokens, names };
+}
+
+/** Le payload d'un texte : le XML, les fragments par rang, les noms imposés et leur rang. */
+interface DeeplXml {
+  xml: string;
+  tokens: string[];
+  names: Array<{ i: number; en: string }>;
 }
 
 /** Une balise de `toDeeplXml` telle que DeepL la rend : vide, ou ouverte et refermée. */
@@ -154,6 +163,7 @@ async function translateDeepL(
   const host = key.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com';
   const results: Translations[] = texts.map(() => ({}));
   const imposed = new Set<string>();
+  const refused: string[] = [];
 
   // Un appel par langue cible (DeepL ne traduit que vers une langue à la fois) :
   // libellés des tags et noms propres sont ceux de la langue.
@@ -161,9 +171,7 @@ async function translateDeepL(
     const names = glossary ? glossaryMatcher(glossary, l) : null;
     const ctx: XmlCtx = { label: await tagLabels(texts, l), names };
     const prepared = texts.map((t) => toDeeplXml(t, ctx));
-    if (names)
-      for (const t of texts)
-        for (const p of PROTECT_SPLIT(t)) for (const [en] of p.matchAll(names.re)) imposed.add(en);
+    for (const p of prepared) for (const n of p.names) imposed.add(n.en);
     const res = await fetch(`${host}/v2/translate`, {
       method: 'POST',
       headers: { Authorization: `DeepL-Auth-Key ${key}`, 'Content-Type': 'application/json' },
@@ -179,6 +187,17 @@ async function translateDeepL(
     if (!res.ok) throw new Error(`DeepL ${res.status} : ${await res.text()}`);
     const data = (await res.json()) as { translations: { text: string }[] };
     data.translations.forEach((tr, i) => {
+      // Un nom imposé dont la balise ne revient pas disparaîtrait en silence (le
+      // contrôle de l'enregistrement ne compare que les tags) : la traduction
+      // de ce champ est refusée, et le journal dit pourquoi (R-042).
+      const back = new Set([...tr.text.matchAll(DEEPL_PLACEHOLDER)].map((m) => Number(m[1])));
+      const lost = [...new Set(prepared[i].names.filter((n) => !back.has(n.i)).map((n) => n.en))];
+      if (lost.length) {
+        refused.push(
+          `${l}, texte ${i + 1} : DeepL a perdu ${lost.map((e) => `« ${e} »`).join(', ')} — traduction refusée.`,
+        );
+        return;
+      }
       // Déséchappe la prose PUIS réinsère les tags bruts (qui contiennent des `<>`).
       const restored = xmlUnescape(tr.text).replace(
         DEEPL_PLACEHOLDER,
@@ -190,13 +209,11 @@ async function translateDeepL(
   const note = glossary
     ? [
         `noms propres du jeu : ${imposed.size} imposé${imposed.size > 1 ? 's' : ''} avec la traduction officielle.`,
+        ...refused,
       ]
     : [];
   return { results, note };
 }
-
-/** La prose d'un texte, hors fragments protégés (un nom dans un tag n'est pas compté). */
-const PROTECT_SPLIT = (text: string): string[] => text.split(PROTECT);
 
 // --- Claude Haiku --------------------------------------------------------------
 

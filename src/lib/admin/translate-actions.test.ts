@@ -232,6 +232,20 @@ describe('autoTranslate — libellés des tags et noms propres du jeu (R-032 bis
     expect(out.results[0].zh).toBe('闪电风暴由麦克斯威尔释放，攻击{D/BT_DOT_LIGHTNING}的目标。');
   });
 
+  it('un nom perdu par DeepL : la traduction du champ est refusée, et le journal le dit (R-042)', async () => {
+    glossaryState.value = { glossary };
+    // DeepL rend le texte 1 sans la balise de Lightning Storm, le texte 2 intact.
+    fakeDeepl((xml) =>
+      xml.includes('opens') ? '<x i="0">麦克斯威尔</x>开场，攻击<x i="2"/>的目标。' : xml,
+    );
+    const out = await autoTranslate([TEXT, 'Maxwell.'], ['zh']);
+    expect(out.results[0].zh).toBeUndefined();
+    expect(out.results[1].zh).toBe('麦克斯威尔.');
+    expect(out.glossary).toContain(
+      'zh, texte 1 : DeepL a perdu « Lightning Storm » — traduction refusée.',
+    );
+  });
+
   it('un nom dans un tag ou dans un mot plus long n’est pas touché', async () => {
     glossaryState.value = { glossary };
     const fetchMock = fakeDeepl((xml) => xml);
