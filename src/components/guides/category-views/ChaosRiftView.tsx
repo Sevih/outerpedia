@@ -3,15 +3,22 @@ import { getT } from '@/i18n';
 import { lRec } from '@/lib/i18n/localize';
 import { getChaosRift } from '@/lib/data/chaos-rift';
 import { GameText } from '@/components/ui/GameText';
-import DefaultGrid from './DefaultGrid';
+import { localePath } from '@/lib/navigation';
+import { img } from '@/lib/images';
+import { listGuides, type Guide } from '@/lib/data/guides';
+import { getMonster } from '@/lib/data/monsters';
+import { getGlossaries } from '@/lib/data/glossaries';
+import ChaosRiftHub, { type ChaosRiftHubCard, type ChaosRiftHubTier } from './ChaosRiftHub';
 import type { CategoryViewProps } from './types';
 
 type L = LocalizedText & { en: string };
 
 /**
- * Vue CHAOS RIFT : les Tiers et le pool d'effets de boss en tête (lus dans
- * `chaos-rift.json`), les guides de boss dessous. Les règles du mode sont dans
- * le bloc `info` de la catégorie, rendu par la page.
+ * Vue CHAOS RIFT, le hub des guides du mode (sevih, 11/12) : les cartes de boss
+ * en tête, au format du jeu (portrait vertical, tier, niveau), puis la fenêtre
+ * « Set Rift Tier » (glissière T1 à T10 : niveau des monstres, effets du tier,
+ * multiplicateur de récompense), puis le pool d'effets de boss. Les textes du
+ * mode (bloc `info` de la catégorie) viennent ensuite, rendus par la page.
  *
  * Effets de boss : on affiche le TEXTE du jeu, jamais une valeur tirée du buff.
  * Trois effets ont un buff qui ne dit pas la même chose que leur texte (ids 3
@@ -19,25 +26,66 @@ type L = LocalizedText & { en: string };
  * tranche pas avant le constat de sevih en jeu.
  */
 const TXT = {
-  tiers: {
-    en: 'Tiers',
-    jp: '段階',
-    kr: '단계',
-    zh: '阶段',
-    fr: 'Niveaux',
-    es: 'Niveles',
+  // Textes du jeu (TextSystem : SYS_CHAOS_RIFT_LEVEL_INFO_02, SYS_CAHOS_RIFT_*).
+  riftTier: {
+    en: 'Rift Tier: {0}',
+    jp: 'リフト段階：{0}',
+    kr: '리프트 단계 : {0}단계',
+    zh: '裂隙阶段：第{0}阶段',
+    fr: 'Niveau de la faille : {0}',
+    es: 'Nivel de la grieta: {0}',
   },
-  tiersNote: {
-    en: 'Each Tier unlocks after you clear the previous one. Stats are the boss bonus over its base at that level; the two lines are the effects the game shows for the Tier, applied to every enemy of the fight.',
-    jp: '各段階は、ひとつ前の段階をクリアすると解放されます。ステータスはそのレベルの基本値に対するボスのボーナスです。2行の効果はゲームが段階ごとに表示するもので、戦闘中のすべての敵に適用されます。',
-    kr: '각 단계는 이전 단계를 클리어하면 개방됩니다. 스탯은 해당 레벨의 기본 수치 대비 보스 보너스이며, 두 줄의 효과는 게임이 단계별로 표시하는 효과로 전투의 모든 적에게 적용됩니다.',
-    zh: '每个阶段需通关上一阶段后解锁。属性为首领相对该等级基础数值的加成；两行效果为游戏按阶段显示的效果，作用于战斗中的所有敌人。',
-    fr: 'Chaque niveau se débloque après avoir terminé le précédent. Les stats sont le bonus du boss sur sa base à ce niveau ; les deux lignes sont les effets que le jeu affiche pour le niveau, appliqués à tous les ennemis du combat.',
-    es: 'Cada nivel se desbloquea al completar el anterior. Las estadísticas son la bonificación del jefe sobre su base en ese nivel; las dos líneas son los efectos que el juego muestra para el nivel, aplicados a todos los enemigos del combate.',
+  monsterLevel: {
+    en: 'Monster Level: {0}',
+    jp: '出現モンスターレベル：{0}',
+    kr: '등장 몬스터 레벨 : {0}',
+    zh: '出现怪物等级：{0}',
+    fr: 'Niveau des monstres : {0}',
+    es: 'Nivel de los monstruos: {0}',
+  },
+  tierRewards: {
+    en: 'Tier Rewards',
+    jp: '段階報酬',
+    kr: '단계 보상',
+    zh: '阶段奖励',
+    fr: 'Récompenses de niveau',
+    es: 'Recompensas del nivel',
+  },
+  tierRewardsDesc: {
+    en: 'The drop rate of gear rewards and the amount of currency awarded increase with the selected tier.',
+    jp: '設定した段階に応じて、装備報酬のドロップ率と財貨報酬の獲得量が上がります。',
+    kr: '설정된 단계에 따라 장비 보상 지급 확률과 재화 지급량이 증가합니다.',
+    zh: '根据所选阶段，装备奖励的掉落概率和货币奖励数量将提高。',
+    fr: 'Le niveau sélectionné augmente le taux d’obtention de l’équipement et la quantité de ressources reçues.',
+    es: 'El nivel seleccionado aumenta la probabilidad de obtener equipo como recompensa y la cantidad de recursos recibidos.',
+  },
+  rewardMultiplier: {
+    en: 'Reward Multiplier',
+    jp: '報酬倍率',
+    kr: '보상 배율',
+    zh: '奖励倍率',
+    fr: 'Multiplicateur de récompenses',
+    es: 'Multiplicador de recompensas',
+  },
+  // Textes du site.
+  bossStats: {
+    en: 'Boss stats over base:',
+    jp: 'ボスの基本ステータスへのボーナス：',
+    kr: '보스 기본 스탯 대비 보너스:',
+    zh: '首领相对基础属性的加成：',
+    fr: 'Stats du boss sur sa base :',
+    es: 'Estadísticas del jefe sobre su base:',
   },
   tier: { en: 'Tier', jp: '段階', kr: '단계', zh: '阶段', fr: 'Niveau', es: 'Nivel' },
-  level: { en: 'Lv.', jp: 'Lv.', kr: 'Lv.', zh: '等级', fr: 'Niv.', es: 'Nv.' },
-  effects: { en: 'Effects', jp: '効果', kr: '효과', zh: '效果', fr: 'Effets', es: 'Efectos' },
+  level: { en: 'Lv.', jp: 'Lv.', kr: 'Lv.', zh: 'Lv.', fr: 'Niv.', es: 'Nv.' },
+  preview: {
+    en: 'Hidden',
+    jp: '非公開',
+    kr: '비공개',
+    zh: '未公开',
+    fr: 'Caché',
+    es: 'Oculto',
+  },
   bossEffects: {
     en: 'Boss Effects',
     jp: 'ボスに適用される効果',
@@ -77,10 +125,23 @@ function pct(permille: number | undefined): string {
   return `${v > 0 ? '+' : ''}${v}%`;
 }
 
+/**
+ * Guides de la grille. En DEV seulement, les guides `hidden` y sont aussi, marqués
+ * « Caché » : sevih relit ses cartes dans l'aperçu sans rien publier. Un build de
+ * production ne voit que les guides visibles (`guides`, reçus de la page).
+ */
+function hubGuides(category: string, visible: Guide[]): Guide[] {
+  if (process.env.NODE_ENV !== 'development') return visible;
+  return listGuides()
+    .filter((g) => g.category === category)
+    .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.slug.localeCompare(b.slug));
+}
+
 export default async function ChaosRiftView(props: CategoryViewProps) {
-  const { lang, guides } = props;
+  const { lang, category } = props;
   const t = await getT(lang);
   const rift = getChaosRift();
+  const elements = getGlossaries().elements;
   const stats = [
     ['atk', 'ATK'],
     ['def', 'DEF'],
@@ -88,46 +149,55 @@ export default async function ChaosRiftView(props: CategoryViewProps) {
     ['spd', 'SPD'],
   ] as const;
 
+  const cards: ChaosRiftHubCard[] = hubGuides(category, props.guides).map((g) => {
+    const boss = g.bossId ? getMonster(g.bossId) : undefined;
+    const name = boss ? lRec(boss.name, lang) || boss.name.en : lRec(g.title, lang);
+    return {
+      slug: g.slug,
+      href: localePath(lang, `/guides/${g.category}/${g.slug}`),
+      image: img.guideIcon(g.icon),
+      name,
+      ...(boss?.element
+        ? {
+            elementIcon: img.element(boss.element),
+            elementLabel: lRec(elements?.[boss.element], lang) || undefined,
+          }
+        : {}),
+      ...(g.hidden ? { preview: true } : {}),
+    };
+  });
+
+  const tiers: ChaosRiftHubTier[] = rift.tiers.map((tier) => ({
+    tier: tier.tier,
+    monsterLevel: tier.monsterLevel,
+    // Per-mille, 1000 au T1 : 1150 au T4 = « +15% », comme la fenêtre du jeu.
+    rewardPct: (tier.rewardRatio - 1000) / 10,
+    desc: tier.desc.map((d) => lRec(d, lang)),
+    stats: stats
+      .filter(([k]) => tier.adv[k] !== undefined && tier.adv[k] !== 0)
+      .map(([k, key]) => `${t(`tools.damage-calculator.stat.${key}`)} ${pct(tier.adv[k])}`),
+  }));
+
   return (
     <div className="space-y-6">
-      <section className="border-line-subtle bg-surface-raised text-content space-y-3 rounded-xl border p-4 text-sm sm:p-5">
-        <h2 className="text-content-strong text-base font-bold">{lRec(TXT.tiers, lang)}</h2>
-        <p className="text-content-muted">{lRec(TXT.tiersNote, lang)}</p>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[40rem] text-left text-xs">
-            <thead className="text-content-muted">
-              <tr className="border-line border-b">
-                <th className="py-1.5 pr-3 font-medium">{lRec(TXT.tier, lang)}</th>
-                <th className="py-1.5 pr-3 font-medium">{lRec(TXT.level, lang)}</th>
-                {stats.map(([k, key]) => (
-                  <th key={k} className="py-1.5 pr-3 font-medium">
-                    {t(`tools.damage-calculator.stat.${key}`)}
-                  </th>
-                ))}
-                <th className="py-1.5 font-medium">{lRec(TXT.effects, lang)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rift.tiers.map((tier) => (
-                <tr key={tier.tier} className="border-line-subtle border-b last:border-0">
-                  <td className="text-content-strong py-1.5 pr-3 font-medium">{tier.tier}</td>
-                  <td className="py-1.5 pr-3">{tier.monsterLevel}</td>
-                  {stats.map(([k]) => (
-                    <td key={k} className="py-1.5 pr-3 tabular-nums">
-                      {pct(tier.adv[k])}
-                    </td>
-                  ))}
-                  <td className="py-1.5">
-                    {tier.desc.map((d, i) => (
-                      <GameText key={i} text={lRec(d, lang)} className="text-xs" />
-                    ))}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ChaosRiftHub
+        cards={cards}
+        tiers={tiers}
+        labels={{
+          riftTier: lRec(TXT.riftTier, lang),
+          monsterLevel: lRec(TXT.monsterLevel, lang),
+          tierRewards: lRec(TXT.tierRewards, lang),
+          tierRewardsDesc: lRec(TXT.tierRewardsDesc, lang),
+          rewardMultiplier: lRec(TXT.rewardMultiplier, lang),
+          bossStats: lRec(TXT.bossStats, lang),
+          level: lRec(TXT.level, lang),
+          tier: lRec(TXT.tier, lang),
+          prev: t('guides.boss_display.rank_prev'),
+          next: t('guides.boss_display.rank_next'),
+          preview: lRec(TXT.preview, lang),
+          soon: lRec(TXT.soon, lang),
+        }}
+      />
 
       {SHOW_BOSS_EFFECTS && (
         <section className="border-line-subtle bg-surface-raised text-content space-y-3 rounded-xl border p-4 text-sm sm:p-5">
@@ -141,12 +211,6 @@ export default async function ChaosRiftView(props: CategoryViewProps) {
             ))}
           </ul>
         </section>
-      )}
-
-      {guides.length > 0 ? (
-        <DefaultGrid {...props} />
-      ) : (
-        <p className="text-content-muted text-center text-sm">{lRec(TXT.soon, lang)}</p>
       )}
     </div>
   );
