@@ -14,6 +14,7 @@
 import { describe, expect, it } from 'vitest';
 import { listGuides, readGuideVersionFile, type Guide } from '@/lib/data/guides';
 import { encountersOfGroup, listGroups } from '@/lib/data/encounters';
+import { veryHardStageOf } from '@/lib/data/very-hard';
 import { GUIDE_SPECS } from './guide-draft';
 
 /** Clés d'un `config.json` de version qui désignent un combat (cf. repin-guides). */
@@ -94,5 +95,21 @@ describe('groupModes — la spec dit ce que le contenu fait', () => {
       expect(some.length, `${category} : aucun combat proposé`).toBeGreaterThan(0);
       expect(some.length, `${category} : le filtre ne retire rien`).toBeLessThan(all.length);
     }
+  });
+});
+
+describe('videosSlug — le motif suit les donjons', () => {
+  it('adventure : le motif prend exactement les guides Very Hard (dernier donjon)', () => {
+    const re = new RegExp(GUIDE_SPECS.adventure.videosSlug!);
+    const guides = listGuides().filter((g) => g.category === 'adventure');
+    const vh = guides.filter((g) => veryHardStageOf(g.dungeons?.at(-1) ?? ''));
+    expect(vh.length, 'aucun guide Very Hard : le test passerait à vide').toBeGreaterThan(0);
+    const wrong = guides
+      .filter((g) => re.test(g.slug) !== vh.includes(g))
+      .map(
+        (g) =>
+          `${g.slug} : motif ${re.test(g.slug) ? 'oui' : 'non'}, Very Hard ${vh.includes(g) ? 'oui' : 'non'}`,
+      );
+    expect(wrong).toEqual([]);
   });
 });

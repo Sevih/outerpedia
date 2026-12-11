@@ -153,3 +153,24 @@ describe('vidéos Dimensional Singularity — le champ `ex` (C29)', () => {
     }
   });
 });
+
+describe('vidéos des guides de stage (story : Very Hard, Chaos Rift)', () => {
+  it.each(['adventure', 'chaos-rift'])(
+    '%s : content.json#videos revient à l’aller-retour',
+    (cat) => {
+      const spec = guideSpec(cat)!;
+      expect(spec.videos).toBe(true);
+      const c = {
+        intro: { en: 'Intro' },
+        tips: [{ en: 'Tip' }],
+        videos: [{ platform: 'youtube', id: 'a', title: 'A', author: 'Au' }],
+      };
+      const draft = toContentDraft(spec, { dungeons: ['410605'] }, c as never);
+      expect(draft.versions[0].videos).toEqual(c.videos);
+      expect(fromContentDraft(spec, draft)).toEqual(c);
+      // Sans vidéo : pas de clé vide écrite dans content.json.
+      draft.versions[0].videos = [];
+      expect(fromContentDraft(spec, draft)).not.toHaveProperty('videos');
+    },
+  );
+});

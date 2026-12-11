@@ -68,6 +68,13 @@ export interface CatSpec {
   recoSections?: boolean;
   videos: boolean;
   /**
+   * Restreint l'onglet Vidéos aux guides dont le slug répond à ce motif (source
+   * d'une RegExp : la spec part en JSON vers quick). adventure : les guides Very
+   * Hard seulement (`s1vh-*`), pas les stages Normal/Hard — `guide-specs.test.ts`
+   * confronte le motif aux donjons Very Hard des guides.
+   */
+  videosSlug?: string;
+  /**
    * Vidéos rangées par combinaison boss × EX Buff (`ex` d'une vidéo, la cible
    * du buff — dimensional-singularity, cf. `SingularityVideos`).
    */
@@ -153,7 +160,8 @@ export const GUIDE_SPECS: Record<string, CatSpec> = {
     contentShape: 'story',
     monster: 'dungeons-meta',
     teams: 'none',
-    videos: false,
+    videos: true, // `content.videos` — Very Hard seulement (`videosSlug`)
+    videosSlug: '^s\\d+vh-',
     notes: true, // `content.note` — une note unique « à savoir avant le combat »
     tipTitles: false,
     introRequired: true,
@@ -167,7 +175,7 @@ export const GUIDE_SPECS: Record<string, CatSpec> = {
     contentShape: 'story',
     monster: 'dungeons-meta',
     teams: 'none',
-    videos: false,
+    videos: true,
     notes: true,
     tipTitles: false,
     introRequired: true,
@@ -604,6 +612,7 @@ interface StoryContent {
   note?: LText | LText[];
   tips?: LText[];
   recommended?: RecommendedGroupRaw[];
+  videos?: VideoItem[];
 }
 type DimTipsSection = SectionTitle & { items: LText[] };
 type DimTeamSection = SectionTitle & { groups: RecommendedGroupRaw[] };
@@ -660,6 +669,7 @@ export function toContentDraft(
         tipSections: c.tips?.length ? [{ tips: c.tips }] : [],
         notes: c.note ? (Array.isArray(c.note) ? c.note : [c.note]) : [],
         recommended: c.recommended ?? [],
+        videos: c.videos ?? [],
       }),
     ],
   };
@@ -697,6 +707,7 @@ export function fromContentDraft(spec: CatSpec, draft: GuideDraft): RawContent {
     ...(notes.length ? { note: notes.length === 1 ? notes[0] : notes } : {}),
     ...(tips.length ? { tips } : {}),
     ...(recommended ? { recommended } : {}),
+    ...(v.videos.length ? { videos: v.videos } : {}),
   };
   return out;
 }

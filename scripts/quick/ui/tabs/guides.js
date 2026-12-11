@@ -35,7 +35,14 @@ const SUBS = [
   { id: 'notes', label: 'Notes', scoped: true, when: (spec) => spec.notes },
   { id: 'reco', label: 'Persos', scoped: true, when: (spec) => !spec.raid },
   { id: 'team', label: 'Équipe', scoped: true, when: (spec) => spec.teams !== 'none' },
-  { id: 'videos', label: 'Vidéos', scoped: true, when: (spec) => spec.videos },
+  // `videosSlug` : l'onglet pour une partie des guides de la catégorie (adventure : Very Hard).
+  {
+    id: 'videos',
+    label: 'Vidéos',
+    scoped: true,
+    when: (spec) =>
+      spec.videos && (!spec.videosSlug || new RegExp(spec.videosSlug).test(sheet.guide.slug)),
+  },
   // Un guild raid : ses deux phases, celles de la version.
   { id: 'phase1', label: 'Phase 1', scoped: true, when: (spec) => spec.raid },
   { id: 'phase2', label: 'Phase 2', scoped: true, when: (spec) => spec.raid },
