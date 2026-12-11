@@ -20,10 +20,13 @@ export interface StageResonance {
  * L'icône de Regional Resonance du coin haut gauche d'une carte Very Hard, et sa
  * bulle (sevih, 11/12 14:16 : « regional resonance en hover de l'icone »).
  *
- * Ouverte au survol (Radix HoverCard), au focus clavier (que HoverCard ne gère
- * pas) et au tap sur mobile ; un tap ailleurs la ferme. La bulle vit dans un
- * portal : elle n'est pas coupée par le cadre de la carte et Radix la garde dans
- * l'écran.
+ * Survol et focus clavier : Radix (HoverCard.Trigger ouvre au focus et ferme au
+ * blur, R-038). Tap : `touchend` bascule la bulle et s'annule, donc ni focus ni
+ * clic synthétisé derrière lui ; un tap ailleurs la ferme. Le clic (souris,
+ * Entrée, Espace) ne fait qu'OUVRIR : un navigateur qui enverrait quand même
+ * focus puis clic au même geste laisse la bulle ouverte au lieu de la refermer
+ * (R-037). La bulle vit dans un portal : elle n'est pas coupée par le cadre de
+ * la carte et Radix la garde dans l'écran.
  */
 export function ResonanceIcon({
   resonance,
@@ -55,13 +58,11 @@ export function ResonanceIcon({
           aria-label={label}
           aria-expanded={open}
           aria-describedby={open ? id : undefined}
-          onFocus={() => setOpen(true)}
-          onBlur={() => setOpen(false)}
-          onClick={() => {
-            // Au doigt, le tap bascule ; à la souris, le survol a déjà ouvert.
-            if ('ontouchstart' in window) setOpen((v) => !v);
-            else setOpen(true);
+          onTouchEnd={(e) => {
+            e.preventDefault();
+            setOpen((v) => !v);
           }}
+          onClick={() => setOpen(true)}
           className={`focus-visible:ring-ring block h-6 w-6 cursor-pointer rounded focus-visible:ring-2 focus-visible:outline-none sm:h-8 sm:w-8 ${className ?? ''}`}
         >
           <img
