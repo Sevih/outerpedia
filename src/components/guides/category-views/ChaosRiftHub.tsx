@@ -76,7 +76,8 @@ export default function ChaosRiftHub({
 }) {
   // Premier tier par défaut : c'est celui qu'on débloque d'abord.
   const [selected, setSelected] = useState(0);
-  const cur = tiers[selected]!;
+  // Sans tiers (contrat vide ou cassé), la fenêtre ne s'affiche pas : les cartes restent.
+  const cur = tiers[selected];
   const last = tiers.length - 1;
 
   return (
@@ -94,76 +95,80 @@ export default function ChaosRiftHub({
       )}
 
       <div className="grid items-start gap-6 lg:grid-cols-2">
-        <section className="border-line-subtle bg-surface-raised text-content space-y-3 rounded-xl border p-4 text-sm sm:p-5">
-          <h2 className="text-content-strong text-base font-bold">
-            {fill(labels.riftTier, cur.tier)}
-          </h2>
-          <div>
-            <HeatSlider
-              count={tiers.length}
-              selected={selected}
-              onSelect={setSelected}
-              ariaLabel={labels.tier}
-              valueText={`${fill(labels.riftTier, cur.tier)} — ${fill(labels.monsterLevel, cur.monsterLevel)}`}
-              prevLabel={labels.prev}
-              nextLabel={labels.next}
-              railClass="h-9"
-              padClass="px-4"
-              thumbClass="h-8 w-8 rounded-lg"
-              marks={tiers.map((t, i) => (
-                <span
-                  key={t.tier}
-                  aria-hidden
-                  className="bg-surface-sunken absolute top-1/2 h-2 w-px -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40"
-                  style={{ left: `${(last > 0 ? i / last : 0) * 100}%` }}
-                />
-              ))}
-              thumb={
-                <span className="text-content-strong font-mono text-sm font-bold">{cur.tier}</span>
-              }
-              labels={tiers.map((t, i) => (
-                <span
-                  key={t.tier}
-                  className={`text-2xs absolute -translate-x-1/2 font-mono font-bold transition-colors ${
-                    i === selected ? 'text-accent' : 'text-content-muted'
-                  }`}
-                  style={{ left: `${(last > 0 ? i / last : 0) * 100}%` }}
-                >
-                  T{t.tier}
-                </span>
-              ))}
-            />
-          </div>
-
-          <ul className="space-y-1.5">
-            <Row>{fill(labels.monsterLevel, cur.monsterLevel)}</Row>
-            {cur.desc.map((d, i) => (
-              <Row key={i}>
-                <GameText text={d} />
-              </Row>
-            ))}
-            {cur.stats.length > 0 && (
-              <Row muted>
-                {labels.bossStats} {cur.stats.join(' · ')}
-              </Row>
-            )}
-          </ul>
-
-          <div className="border-line bg-surface-base mx-auto flex max-w-xl items-center gap-4 rounded-lg border-l-4 px-4 py-3">
-            <div className="min-w-0 flex-1">
-              <p className="text-content-strong border-line border-b pb-1 font-semibold">
-                {labels.tierRewards}
-              </p>
-              <p className="text-content-muted pt-1 text-xs">{labels.tierRewardsDesc}</p>
+        {cur && (
+          <section className="border-line-subtle bg-surface-raised text-content space-y-3 rounded-xl border p-4 text-sm sm:p-5">
+            <h2 className="text-content-strong text-base font-bold">
+              {fill(labels.riftTier, cur.tier)}
+            </h2>
+            <div>
+              <HeatSlider
+                count={tiers.length}
+                selected={selected}
+                onSelect={setSelected}
+                ariaLabel={labels.tier}
+                valueText={`${fill(labels.riftTier, cur.tier)} — ${fill(labels.monsterLevel, cur.monsterLevel)}`}
+                prevLabel={labels.prev}
+                nextLabel={labels.next}
+                railClass="h-9"
+                padClass="px-4"
+                thumbClass="h-8 w-8 rounded-lg"
+                marks={tiers.map((t, i) => (
+                  <span
+                    key={t.tier}
+                    aria-hidden
+                    className="bg-surface-sunken absolute top-1/2 h-2 w-px -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40"
+                    style={{ left: `${(last > 0 ? i / last : 0) * 100}%` }}
+                  />
+                ))}
+                thumb={
+                  <span className="text-content-strong font-mono text-sm font-bold">
+                    {cur.tier}
+                  </span>
+                }
+                labels={tiers.map((t, i) => (
+                  <span
+                    key={t.tier}
+                    className={`text-2xs absolute -translate-x-1/2 font-mono font-bold transition-colors ${
+                      i === selected ? 'text-accent' : 'text-content-muted'
+                    }`}
+                    style={{ left: `${(last > 0 ? i / last : 0) * 100}%` }}
+                  >
+                    T{t.tier}
+                  </span>
+                ))}
+              />
             </div>
-            <div className="shrink-0 text-center">
-              <p className="text-content-muted text-2xs">{labels.rewardMultiplier}</p>
-              <p className="text-content-strong text-2xl font-bold tabular-nums">
-                {signed(cur.rewardPct)}
-              </p>
+
+            <ul className="space-y-1.5">
+              <Row>{fill(labels.monsterLevel, cur.monsterLevel)}</Row>
+              {cur.desc.map((d, i) => (
+                <Row key={i}>
+                  <GameText text={d} />
+                </Row>
+              ))}
+              {cur.stats.length > 0 && (
+                <Row muted>
+                  {labels.bossStats} {cur.stats.join(' · ')}
+                </Row>
+              )}
+            </ul>
+
+            <div className="border-line bg-surface-base mx-auto flex max-w-xl items-center gap-4 rounded-lg border-l-4 px-4 py-3">
+              <div className="min-w-0 flex-1">
+                <p className="text-content-strong border-line border-b pb-1 font-semibold">
+                  {labels.tierRewards}
+                </p>
+                <p className="text-content-muted pt-1 text-xs">{labels.tierRewardsDesc}</p>
+              </div>
+              <div className="shrink-0 text-center">
+                <p className="text-content-muted text-2xs">{labels.rewardMultiplier}</p>
+                <p className="text-content-strong text-2xl font-bold tabular-nums">
+                  {signed(cur.rewardPct)}
+                </p>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
         {children}
       </div>
     </div>

@@ -77,6 +77,23 @@ const TXT = {
     es: 'Estadísticas del jefe sobre su base:',
   },
   tier: { en: 'Tier', jp: '段階', kr: '단계', zh: '阶段', fr: 'Niveau', es: 'Nivel' },
+  // Boutons ◀ ▶ de la glissière (lecteurs d'écran) : un TIER, pas un rang (R-019).
+  tierPrev: {
+    en: 'Previous tier',
+    jp: '前の段階',
+    kr: '이전 단계',
+    zh: '上一阶段',
+    fr: 'Niveau précédent',
+    es: 'Nivel anterior',
+  },
+  tierNext: {
+    en: 'Next tier',
+    jp: '次の段階',
+    kr: '다음 단계',
+    zh: '下一阶段',
+    fr: 'Niveau suivant',
+    es: 'Nivel siguiente',
+  },
   preview: {
     en: 'Hidden',
     jp: '非公開',
@@ -129,7 +146,7 @@ function pct(permille: number | undefined): string {
  * « Caché » : sevih relit ses cartes dans l'aperçu sans rien publier. Un build de
  * production ne voit que les guides visibles (`guides`, reçus de la page).
  */
-function hubGuides(category: string, visible: Guide[]): Guide[] {
+export function hubGuides(category: string, visible: Guide[]): Guide[] {
   if (process.env.NODE_ENV !== 'development') return visible;
   return listGuides()
     .filter((g) => g.category === category)
@@ -190,8 +207,8 @@ export default async function ChaosRiftView(props: CategoryViewProps) {
           rewardMultiplier: lRec(TXT.rewardMultiplier, lang),
           bossStats: lRec(TXT.bossStats, lang),
           tier: lRec(TXT.tier, lang),
-          prev: t('guides.boss_display.rank_prev'),
-          next: t('guides.boss_display.rank_next'),
+          prev: lRec(TXT.tierPrev, lang),
+          next: lRec(TXT.tierNext, lang),
           preview: lRec(TXT.preview, lang),
           soon: lRec(TXT.soon, lang),
         }}
