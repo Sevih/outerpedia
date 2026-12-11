@@ -95,17 +95,18 @@ export default function ChaosRiftHub({
         </p>
       )}
       {cards.length > 0 ? (
-        // Cartes de largeur fixe (w-28 : +20 % sur la grille de 11 du 11/12 09:35),
-        // centrées. Rangées ÉQUILIBRÉES (sevih, 11/12 09:51 : jamais 10 + 1) : la
-        // liste est bornée à 3 cartes par rangée en mobile, 4 en tablette, et en
-        // large à la moitié des cartes (11 → 6 + 5). Largeur de k cartes :
-        // k × 7rem + (k − 1) × 0.5rem (gap-2).
+        // Rangées ÉQUILIBRÉES, centrées (sevih, 11/12 09:51 : jamais 10 + 1).
+        // Mobile : 3 cartes par rangée, en TIERS de la largeur (un 360 px ne laisse
+        // que 328 px, trop court pour 3 cartes fixes : R-025). Dès `sm` : largeur
+        // fixe w-28 (+20 % sur la grille de 11 du 09:35), liste bornée à 4 cartes
+        // en tablette et, en large, à la moitié des cartes (11 → 6 + 5). Largeur
+        // de k cartes : k × 7rem + (k − 1) × 0.5rem (gap-2).
         <ul
-          className="mx-auto flex max-w-[22rem] flex-wrap justify-center gap-2 sm:max-w-[29.5rem] lg:max-w-(--hub-row)"
+          className="mx-auto flex flex-wrap justify-center gap-2 sm:max-w-[29.5rem] lg:max-w-(--hub-row)"
           style={{ '--hub-row': rowWidth(Math.ceil(cards.length / 2)) } as CSSProperties}
         >
           {cards.map((c) => (
-            <li key={c.slug} className="w-28">
+            <li key={c.slug} className="w-[calc((100%-1rem)/3)] sm:w-28">
               <BossCard card={c} />
             </li>
           ))}
@@ -257,7 +258,6 @@ function BossCard({ card }: { card: ChaosRiftHubCard }) {
     return (
       <div
         data-pending
-        aria-disabled="true"
         title={card.name}
         className={`${frame} border-line-subtle cursor-default opacity-60 grayscale`}
       >

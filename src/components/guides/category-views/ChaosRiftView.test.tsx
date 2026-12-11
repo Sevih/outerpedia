@@ -112,7 +112,7 @@ describe('ChaosRiftHub — cartes et bandeau', () => {
       <ChaosRiftHub cards={[card('leo', true), card('ksai')]} tiers={[]} labels={labels} />,
     );
     expect(linkedSlugs(html)).toEqual(['ksai']);
-    expect(html).toMatch(/<div data-pending[^>]*aria-disabled="true"[^>]*grayscale/);
+    expect(html).toMatch(/<div data-pending[^>]*grayscale/);
     expect(html).toContain(labels.pendingBanner);
   });
 
