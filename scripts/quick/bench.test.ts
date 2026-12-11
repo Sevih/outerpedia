@@ -18,15 +18,43 @@ describe('bench — quick de banc', () => {
   });
 
   it('refuse « Pousser » et « commit des données » sur un banc', () => {
-    expect(BENCH_BLOCKED).toEqual(['/api/push', '/api/patch/commit']);
-    for (const path of BENCH_BLOCKED) {
+    for (const path of ['/api/push', '/api/patch/commit']) {
       expect(benchRefusal('POST', path, BENCH)).toBe(BENCH_MESSAGE);
       expect(benchRefusal('POST', `${path}/`, BENCH)).toBe(BENCH_MESSAGE);
     }
   });
 
+  it('refuse les publications directes en production : R2 et Discord (R-034)', () => {
+    expect(Object.keys(BENCH_BLOCKED).sort()).toEqual(
+      [
+        '/api/push',
+        '/api/patch/commit',
+        '/api/coupons',
+        '/api/banners',
+        '/api/events',
+        '/api/comics',
+        '/api/discord/send',
+        '/api/discord/edit',
+      ].sort(),
+    );
+    expect(benchRefusal('POST', '/api/banners', BENCH)).toMatch(/bannières.*R2.*production/);
+    expect(benchRefusal('POST', '/api/events', BENCH)).toMatch(/événements.*R2.*production/);
+    expect(benchRefusal('POST', '/api/coupons', BENCH)).toMatch(/coupons.*R2/);
+    expect(benchRefusal('POST', '/api/comics', BENCH)).toMatch(/BD.*R2/);
+    expect(benchRefusal('POST', '/api/discord/send', BENCH)).toMatch(/Discord/);
+    // Les aperçus, eux, ne publient rien.
+    expect(benchRefusal('POST', '/api/events/preview', BENCH)).toBeNull();
+    expect(benchRefusal('POST', '/api/discord/preview', BENCH)).toBeNull();
+  });
+
   it('laisse passer les enregistrements ordinaires et les lectures', () => {
-    for (const path of ['/api/guides', '/api/patch/refresh', '/api/patch/promote', '/api/ranks']) {
+    for (const path of [
+      '/api/guides',
+      '/api/patch/refresh',
+      '/api/patch/promote',
+      '/api/ranks',
+      '/api/toString',
+    ]) {
       expect(benchRefusal('POST', path, BENCH), path).toBeNull();
     }
     expect(benchRefusal('GET', '/api/push', BENCH)).toBeNull();
@@ -34,7 +62,7 @@ describe('bench — quick de banc', () => {
   });
 
   it('sans la variable, rien n’est refusé', () => {
-    for (const path of BENCH_BLOCKED) {
+    for (const path of Object.keys(BENCH_BLOCKED)) {
       expect(benchRefusal('POST', path, {})).toBeNull();
       expect(benchRefusal('POST', path, { QUICK_BENCH: '0' })).toBeNull();
     }
