@@ -3975,7 +3975,13 @@ export function gearRecoState(id?: string) {
     statIcons: STAT_ICON,
     // Les pièces Chaos : les jetons du Réacteur, et les effets de Module (la
     // page ne montre que ceux de la classe du perso).
-    chaos: { reactor: REACTOR_LINES.map((l) => l.key), modules: moduleEffectOptions() },
+    chaos: {
+      reactor: REACTOR_LINES.map((l) => l.key),
+      // Le sprite de chaque ligne, pour l'aperçu (les jetons ELEM ne sont pas
+      // dans `STAT_ICON`, R-060).
+      reactorIcons: Object.fromEntries(REACTOR_LINES.map((l) => [l.key, l.icon])),
+      modules: moduleEffectOptions(),
+    },
     ...(disk ? { id, disk, builds: disk.map((b) => expandBuild(b, presets)) } : {}),
   };
 }

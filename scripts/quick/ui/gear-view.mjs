@@ -250,7 +250,25 @@ export const setRow = (env, set, at, size = 32) =>
  * @property {readonly (readonly PreviewSetPiece[])[]} sets
  * @property {readonly PreviewSetEffect[]} setEffects
  * @property {string} [substats]
+ * @property {PreviewReactor} [reactor]
+ * @property {PreviewModule} [module]
  * @property {readonly PreviewSegment[]} noteSegments
+ */
+
+/**
+ * Le Réacteur Chaos d'un build (`GearReactorView` du site) : sa tuile et
+ * l'ordre de ses lignes (« ELEM DMG UP%>ATK%=CHD »).
+ * @typedef {object} PreviewReactor
+ * @property {PreviewItem} item
+ * @property {string} prio
+ */
+
+/**
+ * Le Module Chaos d'un build (`GearModuleView` du site) : sa tuile et les
+ * effets visés, au rang le plus fort, le premier préféré.
+ * @typedef {object} PreviewModule
+ * @property {PreviewItem} [item]
+ * @property {readonly { effect: string, icon?: string, desc: string, unresolved?: boolean }[]} effects
  */
 
 /**
@@ -264,7 +282,74 @@ export const setRow = (env, set, at, size = 32) =>
  * @property {string} note
  * @property {string} piece2
  * @property {string} piece4
+ * @property {string} [reactor] Rangée « Chaos Reactor » (repli anglais).
+ * @property {string} [module] Rangée « Chaos Module » (repli anglais).
+ * @property {string} [reactorElem] Le tooltip d'une ligne élémentaire (ELEM).
  */
+
+/** Les éléments dans l'ordre du site (`ELEMENT_ORDER`, src/lib/images.ts). */
+const ELEMENTS = ['fire', 'water', 'earth', 'light', 'dark'];
+
+/**
+ * L'ordre des lignes du Réacteur (`ReactorPrio` de la fiche perso) : des puces
+ * séparées par « › » (rang suivant) et « = » (ex æquo). Une ligne élémentaire
+ * (« ELEM DMG UP% ») se montre comme la stat suivie des cinq éléments, et son
+ * tooltip dit que c'est celle de l'élément de la cible.
+ * @param {ViewEnv} env
+ * @param {string} prio
+ * @param {Readonly<Record<string, string>>} icons Jeton → sprite (`REACTOR_LINES`).
+ * @param {string} [elemHint]
+ */
+export function reactorPrioHtml(env, prio, icons, elemHint) {
+  const tiers = prio
+    .split('>')
+    .map((tier) =>
+      tier
+        .split('=')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    )
+    .filter((tier) => tier.length);
+  /** @param {string} token */
+  const chip = (token) => {
+    const icon = icons[token]
+      ? img(env, '', `ui/stat/${icons[token]}`, ' width="14" height="14"')
+      : '';
+    if (!token.startsWith('ELEM ')) return `<span class="pv-chip">${icon}${env.esc(token)}</span>`;
+    const elems = ELEMENTS.map((el) =>
+      img(env, '', `ui/elem/IG_Turn_Element_${cap(el)}`, ' width="12" height="12"'),
+    ).join('');
+    return `<span class="pv-chip pv-elem"${elemHint ? ` title="${env.esc(elemHint)}"` : ''}>${icon}${env.esc(
+      token.slice('ELEM '.length),
+    )}<span class="pv-elems">${elems}</span></span>`;
+  };
+  return `<div class="pv-prio">${tiers
+    .map(
+      (tier, i) =>
+        `${i ? '<span class="pv-sep">›</span>' : ''}${tier
+          .map((token, j) => `${j ? '<span class="pv-sep">=</span>' : ''}${chip(token)}`)
+          .join('')}`,
+    )
+    .join('')}</div>`;
+}
+
+/**
+ * Les effets visés d'un Module (`ModuleEffects` de la fiche perso) : une liste
+ * numérotée quand ils sont plusieurs, l'icône de l'effet, le texte du jeu au
+ * rang le plus fort. Un id d'effet inconnu des tables sort en rouge.
+ * @param {ViewEnv} env
+ * @param {PreviewModule['effects']} effects
+ */
+export function moduleHtml(env, effects) {
+  return `<ol class="pv-mods">${effects
+    .map(
+      (e, i) =>
+        `<li>${effects.length > 1 ? `<span class="pv-dim">${i + 1}.</span>` : ''}${
+          e.icon ? img(env, '', `equipment/${e.icon}`, ' width="16" height="16"') : ''
+        }${e.unresolved ? `<span class="pv-bad">${env.esc(e.desc)}</span>` : `<span>${gameText(env, e.desc)}</span>`}</li>`,
+    )
+    .join('')}</ol>`;
+}
 
 /**
  * La classe de couleur qu'un segment porte, telle que le site la nomme
@@ -481,8 +566,9 @@ export function substatBarHtml(env, prio, statIcons) {
  * @param {PreviewBuild} build
  * @param {PreviewLabels} labels
  * @param {Readonly<Record<string, string>>} statIcons Abréviation → sprite (`STAT_ICON`).
+ * @param {Readonly<Record<string, string>>} [reactorIcons] Jeton du Réacteur → sprite.
  */
-export function previewHtml(env, build, labels, statIcons) {
+export function previewHtml(env, build, labels, statIcons, reactorIcons = {}) {
   /**
    * @param {string} label
    * @param {string} body
@@ -493,8 +579,11 @@ export function previewHtml(env, build, labels, statIcons) {
 
   // Une pièce (`ItemRow`) : sa tuile, son nom dans la couleur du grade, ses
   // stats principales en puces. Inconnue du résolveur : son id, en rouge.
-  /** @param {PreviewItem} item */
-  const piece = (item) => {
+  /**
+   * @param {PreviewItem} item
+   * @param {string} [dir] Le dossier de son icône (`items` pour une pièce Chaos).
+   */
+  const piece = (item, dir) => {
     if (item.unresolved) return `<p class="pv-bad">${env.esc(item.name || item.id)}</p>`;
     const chips = (item.mainStat ?? '')
       .split('/')
@@ -519,6 +608,7 @@ export function previewHtml(env, build, labels, statIcons) {
               star: item.star,
               overlayIcon: item.overlayIcon,
               classLimits: item.classType ? [item.classType] : [],
+              ...(dir ? { dir } : {}),
             },
             44,
           )
@@ -530,7 +620,8 @@ export function previewHtml(env, build, labels, statIcons) {
     }${chips ? `<div class="pv-chips">${chips}</div>` : ''}</div></div>`;
   };
   /** @param {readonly PreviewItem[]} items */
-  const pieces = (items) => `<div class="pv-items">${items.map(piece).join('')}</div>`;
+  const pieces = (items) =>
+    `<div class="pv-items">${items.map((item) => piece(item)).join('')}</div>`;
 
   // Une ligne de combos (`ComboLineView`) : les tuiles du premier set et son
   // nom, puis « + », les tuiles gloves + shoes UNE fois et le nom de chaque
@@ -601,6 +692,25 @@ export function previewHtml(env, build, labels, statIcons) {
           labels.set,
           `<div class="pv-combos">${combos}</div>${legend ? `<div class="pv-legend">${legend}</div>` : ''}`,
           ' pv-sets',
+        )
+      : '',
+    // Les pièces Chaos, sous les sets comme sur la fiche : la tuile, puis
+    // l'ordre des lignes du Réacteur ou les effets visés du Module.
+    build.reactor
+      ? row(
+          labels.reactor ?? 'Chaos Reactor',
+          `<div class="pv-chaos">${piece(build.reactor.item, 'items')}${reactorPrioHtml(
+            env,
+            build.reactor.prio,
+            reactorIcons,
+            labels.reactorElem,
+          )}</div>`,
+        )
+      : '',
+    build.module
+      ? row(
+          labels.module ?? 'Chaos Module',
+          `<div class="pv-chaos">${build.module.item ? piece(build.module.item, 'items') : ''}${moduleHtml(env, build.module.effects)}</div>`,
         )
       : '',
     build.substats ? row(labels.substatPrio, substatBarHtml(env, build.substats, statIcons)) : '',

@@ -3043,6 +3043,8 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     talismans?: string[];
     sets?: { preset?: string; pieces?: { set: string; count: number }[] }[];
     substats?: string;
+    reactor?: string;
+    module?: string[];
     note?: Text;
   }
   const piece = (id: string, label: string, more: object = {}) => ({
@@ -3408,9 +3410,36 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
             talismans: [],
             sets: [],
             setEffects: [],
+            // Les pièces Chaos, comme le résolveur du site les rend.
+            ...(b.reactor
+              ? {
+                  reactor: {
+                    item: {
+                      id: '300000',
+                      name: 'Chaos Reactor',
+                      icon: 'TI_Reactor_Attack',
+                      grade: 'unique',
+                    },
+                    prio: b.reactor,
+                  },
+                }
+              : {}),
+            ...(b.module?.length
+              ? {
+                  module: {
+                    effects: b.module.map((effect) => ({ effect, desc: `${effect} (${lang})` })),
+                  },
+                }
+              : {}),
             noteSegments: [{ t: 'text', s: `${lang}: ${b.note?.[lang] ?? b.note?.en ?? ''}` }],
           })),
-          labels: { weapon: 'Weapon', note: 'Notes' },
+          labels: {
+            weapon: 'Weapon',
+            note: 'Notes',
+            reactor: 'Réacteur du chaos',
+            module: 'Module du chaos',
+            reactorElem: 'La ligne de l’élément de la cible.',
+          },
         });
       }
       if (url.pathname === '/api/gear-reco') {
@@ -6830,6 +6859,30 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         ],
       },
     ]);
+  });
+
+  it('Gear reco : l’aperçu montre le Réacteur et le Module saisis, sous les sets', async () => {
+    const page = await geared();
+    const tok = (t: string) =>
+      page.all('#g-list [data-act="reactor-add"]').find((b) => b.dataset.tok === t)!;
+    tok('ELEM DMG UP%').click();
+    tok('ATK%').click();
+    page
+      .all('#g-list [data-act="module"]')
+      .find((b) => b.dataset.effect === 'UO_MODULE_ATTACKER_02')!
+      .click();
+    await page.preview();
+    const pv = page.card();
+    const rows = [...pv.querySelectorAll('.pv-row')].map(
+      (r) => r.querySelector('.pv-lbl')?.textContent,
+    );
+    expect(rows).toEqual(['Weapon', 'Réacteur du chaos', 'Module du chaos', 'Notes']);
+    const chips = [...pv.querySelectorAll('.pv-prio .pv-chip')];
+    expect(chips.map((c) => c.textContent)).toEqual(['DMG UP%', 'ATK%']);
+    // La ligne élémentaire : les cinq éléments, et le tooltip dit laquelle.
+    expect(chips[0].getAttribute('title')).toBe('La ligne de l’élément de la cible.');
+    expect(chips[0].querySelectorAll('.pv-elems img')).toHaveLength(5);
+    expect(pv.querySelector('.pv-mods')?.textContent).toBe('UO_MODULE_ATTACKER_02 (en)');
   });
 
   it('Gear reco : un anglais corrigé puis ENREGISTRÉ — « Traduire » n’a rien à faire, « Tout retraduire » réécrit ses cinq langues', async () => {

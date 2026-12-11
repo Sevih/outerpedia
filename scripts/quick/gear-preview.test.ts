@@ -97,6 +97,52 @@ describe('previewGearBuilds — l’aperçu, résolu par le site', () => {
       expect(html, b.name).not.toContain('pv-unknown');
       expect(html, b.name).not.toContain('pv-bad');
       expect(html, b.name).not.toContain('undefined');
+      // Chaque pièce garde son dossier d'icône (`equipment`), la 2e comme la 1re.
+      expect(html, b.name).not.toMatch(/images\/\d+\//);
     }
+  });
+
+  it('Réacteur et Module : tuiles, lignes dans l’ordre, effets au rang max, libellés traduits', async () => {
+    const env = {
+      imgBase: 'https://img.test',
+      esc: (v: unknown) =>
+        String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'),
+    };
+    const build = {
+      name: 'Chaos',
+      reactor: 'ELEM DMG UP%>ATK%=CHD',
+      module: ['UO_MODULE_ATTACKER_02', 'UO_MODULE_NOPE'],
+    };
+    const state = gearRecoState();
+    const render = async (lang: string) => {
+      const out = await previewGearBuilds([build], lang);
+      if ('error' in out) throw new Error(out.error);
+      return {
+        labels: out.labels,
+        html: previewHtml(
+          env,
+          out.builds[0],
+          out.labels,
+          state.statIcons,
+          state.chaos.reactorIcons,
+        ),
+      };
+    };
+    const en = await render('en');
+    expect(en.html).toContain(`<span class="pv-lbl">${en.labels.reactor}</span>`);
+    expect(en.html).toContain(`<span class="pv-lbl">${en.labels.module}</span>`);
+    // Les deux tuiles, sous images/items ; l'ordre des lignes, ELEM avec ses éléments.
+    expect(en.html.match(/images\/items\/TI_(Reactor|Module)_\w+\.webp/g)).toHaveLength(2);
+    expect(en.html).toContain('IG_Turn_Element_Dark');
+    expect(en.html).toContain(`title="${en.labels.reactorElem}"`);
+    expect(en.html.indexOf('>ATK%<')).toBeLessThan(en.html.indexOf('>CHD<'));
+    // L'effet au rang le plus fort, l'id inconnu en rouge.
+    expect(en.html).toContain('Increases Dual Attack damage by');
+    expect(en.html).toContain('50%');
+    expect(en.html).toContain('class="pv-bad"');
+    expect(en.html).not.toContain('undefined');
+    const fr = await render('fr');
+    expect(fr.labels.reactor).not.toBe(en.labels.reactor);
+    expect(fr.html).toContain(`<span class="pv-lbl">${fr.labels.reactor}</span>`);
   });
 });

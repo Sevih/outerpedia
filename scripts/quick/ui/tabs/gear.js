@@ -21,7 +21,7 @@ let gear = {
   options: { weapons: [], amulets: [], talismans: [], sets: [] },
   langs: { default: 'en', main: [], extra: [] },
   // Les pièces Chaos : jetons du Réacteur, effets de Module (`gearRecoState`).
-  chaos: { reactor: [], modules: [] },
+  chaos: { reactor: [], reactorIcons: {}, modules: [] },
 };
 let gChar = null; // le perso de la fiche (`id`, `name`, `class`), une fois ses builds lus
 let gLoads = 0; // la dernière lecture partie : une réponse plus ancienne est ignorée
@@ -628,7 +628,7 @@ function gPvBody(b) {
   const view = gPv.builds.get(b.k);
   if (!view) return '<p class="lbl">Aperçu en cours…</p>';
   return (
-    previewHtml(gEnv(), view, gPv.labels, gear.statIcons ?? {}) ||
+    previewHtml(gEnv(), view, gPv.labels, gear.statIcons ?? {}, gear.chaos.reactorIcons ?? {}) ||
     '<p class="lbl">Rien à montrer : ni pièce, ni set, ni substats, ni note.</p>'
   );
 }

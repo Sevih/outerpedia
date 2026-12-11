@@ -883,6 +883,43 @@
   color: var(--content-muted);
   font-size: 12px;
 }
+/* Pièces Chaos : la tuile, puis l'ordre du Réacteur ou les effets du Module. */
+#c-gear .pv-chaos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#c-gear .pv-prio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+#c-gear .pv-sep {
+  color: var(--content-muted);
+  opacity: 0.7;
+}
+#c-gear .pv-elems {
+  display: inline-flex;
+}
+#c-gear .pv-mods {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+#c-gear .pv-mods li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+#c-gear .pv-mods img {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
 /* Les combos, une ligne chacun, puis la légende des bonus : nom | effets. */
 #c-gear .pv-combos {
   display: flex;
