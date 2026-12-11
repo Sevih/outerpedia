@@ -5,7 +5,7 @@
 // dry-run rend en plus sa revue, lue de sa sortie par le serveur : une ligne
 // par fichier différent, et ce que « Promouvoir » écrira. Un cinquième, à part :
 // « Get news », les notes de patch seules (`pnpm getNews`, qui peut committer).
-import { $, esc, gitBar, log, post, sections } from '../lib.js';
+import { $, BENCH_TITLE, esc, gitBar, log, post, sections } from '../lib.js';
 
 /**
  * Les cinq gestes : leur nom dans le journal, leur route, et `writes` pour
@@ -233,7 +233,11 @@ function renderCommit() {
   const { dirty, ahead } = st.git;
   state.textContent =
     (dirty ? plural(dirty, 'fichier modifié', 'fichiers modifiés') : 'aucun fichier modifié') +
-    (ahead ? ` · ${plural(ahead, 'commit')} à pousser — « Pousser », dans l’en-tête` : '');
+    (st.bench
+      ? ' · quick de banc : commit des données et « Pousser » désactivés'
+      : ahead
+        ? ` · ${plural(ahead, 'commit')} à pousser — « Pousser », dans l’en-tête`
+        : '');
   state.className = `p-state${dirty ? ' warn' : ''}`;
 }
 
@@ -247,8 +251,14 @@ function render() {
   $('p-apply').disabled = locked || review !== 'ok';
   // Rien de modifié : rien à committer. Dépôt illisible : on laisse tenter.
   const nothing = st?.git ? st.git.dirty === 0 : false;
-  $('p-commit').disabled = locked || nothing || !$('p-message').value.trim();
-  $('p-commit').title = nothing && !locked ? 'Aucun fichier modifié : rien à committer' : '';
+  // Quick de banc : « commit des données » éteint, le serveur le refuse aussi (cf. `bench.ts`).
+  const bench = Boolean(st?.bench);
+  $('p-commit').disabled = bench || locked || nothing || !$('p-message').value.trim();
+  $('p-commit').title = bench
+    ? BENCH_TITLE
+    : nothing && !locked
+      ? 'Aucun fichier modifié : rien à committer'
+      : '';
   // Le 409 du serveur reste la vraie garde ; `gitBar` rallume « Pousser » après.
   if (locked) $('push').disabled = true;
   $('p-stop').hidden = !locked;

@@ -108,22 +108,29 @@ let lastGit = null;
  * le refus du journal donnant la marche à suivre. `ahead` à `null` : la branche
  * n'a pas d'amont, rien ne peut partir d'ici.
  */
+/** Le titre de « Pousser » et de « commit des données » sur un quick de banc (cf. `bench.ts`). */
+export const BENCH_TITLE =
+  'Quick de banc (QUICK_BENCH=1) : on ne pousse ni ne committe les données d’ici — la coordination le fait depuis le dépôt principal';
+
 export const gitBar = (git) => {
   lastGit = git;
   const btn = $('push');
   const count = $('push-count');
   const none = git.ahead === null;
   const late = !none && git.behind > 0;
-  count.textContent = none ? 'pas d’amont' : String(git.ahead);
+  count.textContent = git.bench ? 'banc' : none ? 'pas d’amont' : String(git.ahead);
   count.classList.toggle('warn', late);
-  btn.disabled = !git.ahead;
-  btn.title = none
-    ? `La branche ${git.branch} n’a pas d’amont : rien à pousser d’ici`
-    : late
-      ? `${plural(git.behind)} sur origin que tu n’as pas : \`git pull --rebase\` d’abord`
-      : git.ahead
-        ? `${plural(git.ahead)} à pousser sur ${git.branch} — lance la CI`
-        : 'Rien à pousser';
+  // Quick de banc (`QUICK_BENCH=1`) : rien ne part d'ici, le serveur refuse de toute façon.
+  btn.disabled = Boolean(git.bench) || !git.ahead;
+  btn.title = git.bench
+    ? BENCH_TITLE
+    : none
+      ? `La branche ${git.branch} n’a pas d’amont : rien à pousser d’ici`
+      : late
+        ? `${plural(git.behind)} sur origin que tu n’as pas : \`git pull --rebase\` d’abord`
+        : git.ahead
+          ? `${plural(git.ahead)} à pousser sur ${git.branch} — lance la CI`
+          : 'Rien à pousser';
 };
 
 let gitReading = null; // la relecture de `/api/git` en cours : une seule à la fois

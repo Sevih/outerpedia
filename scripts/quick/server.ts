@@ -182,6 +182,7 @@ import {
   type Planned,
 } from './patch';
 import { guideBattle } from './guide-battle';
+import { BENCH_MESSAGE, benchRefusal, isBench, withBench } from './bench';
 import { buildInlineRefs } from '@/lib/admin/inline-refs';
 import { patchPostsReader } from './patch-posts';
 import {
@@ -377,9 +378,14 @@ async function stream<T>(res: ServerResponse, run: (report: Report) => Promise<T
  * lui : la page y lit le compte du bouton « Pousser », sans rien redemander.
  * Joint même à un échec — un lot de rangs à moitié refusé a committé le reste.
  */
-async function withGit<T extends Outcome>(run: T | Promise<T>): Promise<T & { git: GitState }> {
-  return { ...(await run), git: gitState() };
+async function withGit<T extends Outcome>(
+  run: T | Promise<T>,
+): Promise<T & { git: GitState & { bench: boolean } }> {
+  return { ...(await run), git: gitView() };
 }
+
+/** L'état de git que lit la page, avec `bench` : sur un banc, « Pousser » reste éteint (cf. `bench.ts`). */
+const gitView = () => ({ ...gitState(), bench: isBench() });
 
 /**
  * Un geste de la section « Patch » : un plan refusé répond 400, un travail déjà
@@ -490,7 +496,7 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
       port: PORT,
       imgBase: IMG_BASE,
       // Le bouton « Pousser » : la branche et ses commits en attente.
-      git: gitState(),
+      git: gitView(),
     });
     return;
   }
@@ -504,7 +510,7 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
 
   if (req.method === 'GET' && url.pathname === '/api/git') {
     // L'état de git seul, sans attendre R2 comme `/api/state` — et sans réseau.
-    json(res, gitState());
+    json(res, gitView());
     return;
   }
 
@@ -512,7 +518,7 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     // L'accueil : l'inbox de l'admin, git, la version du jeu, les échéances.
     // Relu à chaque appel ; un bloc illisible est `null` avec sa raison dans
     // `errors`, les autres sont servis — pas un 500.
-    json(res, await dashboardState());
+    json(res, withBench(await dashboardState()));
     return;
   }
 
@@ -541,7 +547,8 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
   if (req.method === 'GET' && url.pathname === '/api/patch/state') {
     // Ce que la section « Patch » montre au repos : le travail en cours, la
     // source, les versions, la reprise qui attend, le dépôt. Relu à chaque appel.
-    json(res, patchState());
+    // `bench` : sur un quick de banc, « commit des données » s'éteint (cf. `bench.ts`).
+    json(res, withBench(patchState()));
     return;
   }
 
@@ -1423,6 +1430,12 @@ const server = createServer((req, res) => {
     );
     return;
   }
+  // Quick de banc : « Pousser » et « commit des données » refusés avant toute route.
+  const refusal = benchRefusal(req.method, new URL(req.url ?? '/', 'http://quick').pathname);
+  if (refusal) {
+    json(res, { ok: false, error: refusal, log: [refusal] }, 403);
+    return;
+  }
   route(req, res).catch((e: unknown) => json(res, { ok: false, log: [String(e)] }, 500));
 });
 
@@ -1470,6 +1483,7 @@ server.on('listening', () => {
   );
   if (PEERS.length)
     console.log(`        https://${QUICK_HOST}/ depuis les deux PC (${PEERS.join(', ')})`);
+  if (isBench()) console.log(`        ${BENCH_MESSAGE}`);
   if (!RESTARTED && !process.argv.includes('--no-open')) openBrowser();
   startAutoNews();
 });
