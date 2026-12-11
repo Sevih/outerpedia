@@ -61,6 +61,13 @@ export interface GuideCategory {
   bossTitle?: boolean;
   /** Bloc « comment marche ce mode » (optionnel — tous n'en ont pas besoin). */
   info?: GuideCategoryInfo;
+  /**
+   * Le HUB reste dans la navigation (menu, landing, pied de page, recherche,
+   * sitemap) même quand aucun de ses guides n'est visible : le hub porte
+   * lui-même du contenu (bloc `info`, vue de catégorie). Les guides cachés
+   * restent hors des listes (cf. `visibleCategorySlugs`).
+   */
+  hubWithoutGuides?: true;
 }
 
 /**
@@ -222,6 +229,8 @@ export const GUIDE_CATEGORIES = {
   'chaos-rift': {
     order: 4,
     icon: 'CM_Adventure_Chaos_Lift',
+    // Hub visible avant le premier guide publié (sevih, 11/12 10:15, R-024).
+    hubWithoutGuides: true,
     /**
      * Chaos Rift et ses Depths (patch 1.4.23). Le bloc `info` reste court : le
      * hub n'est pas le tutoriel du jeu (sevih, 11/12 09:56) ; déblocage, un run
@@ -572,6 +581,11 @@ export function categoryRequires(category: GuideCategorySlug): readonly GuideReq
 /** Bloc « comment marche ce mode », si la catégorie en déclare un. */
 export function categoryInfo(category: GuideCategorySlug): GuideCategoryInfo | undefined {
   return (GUIDE_CATEGORIES[category] as GuideCategory).info;
+}
+
+/** Le hub reste visible sans guide visible (cf. `GuideCategory.hubWithoutGuides`). */
+export function categoryHubWithoutGuides(category: GuideCategorySlug): boolean {
+  return (GUIDE_CATEGORIES[category] as GuideCategory).hubWithoutGuides === true;
 }
 
 /** Art de la vue de catégorie (fond de carte), si la catégorie en déclare un. */

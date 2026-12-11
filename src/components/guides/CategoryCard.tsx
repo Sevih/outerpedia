@@ -17,8 +17,8 @@ export function CategoryCard({
 }: {
   slug: GuideCategorySlug;
   lang: Lang;
-  /** Pastille déjà localisée (« 4 GUIDES »). */
-  countLabel: string;
+  /** Pastille déjà localisée (« 4 GUIDES ») ; absente pour un hub sans guide visible. */
+  countLabel?: string;
 }) {
   const cat = GUIDE_CATEGORIES[slug];
   const accent = GUIDE_ACCENT[slug];
@@ -55,16 +55,18 @@ export function CategoryCard({
           <h2 className="text-content-strong static pb-0 text-sm font-semibold after:hidden">
             {lRec(cat.label, lang)}
           </h2>
-          <span
-            className={[
-              'shrink-0 rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold tracking-[0.14em] uppercase',
-              accent.pillBg,
-              accent.pillBorder,
-              accent.text,
-            ].join(' ')}
-          >
-            {countLabel}
-          </span>
+          {countLabel && (
+            <span
+              className={[
+                'shrink-0 rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold tracking-[0.14em] uppercase',
+                accent.pillBg,
+                accent.pillBorder,
+                accent.text,
+              ].join(' ')}
+            >
+              {countLabel}
+            </span>
+          )}
         </div>
         <p className="text-content-muted mt-1 text-xs">{lRec(cat.desc, lang)}</p>
       </div>

@@ -22,6 +22,7 @@ import {
   GUIDE_CATEGORIES,
   GUIDE_CATEGORY_SLUGS,
   GUIDE_TIERS,
+  categoryHubWithoutGuides,
   categoryRequires,
   isGuideCategory,
   isGuideTier,
@@ -495,9 +496,15 @@ export function countGuides(category: GuideCategorySlug): number {
  * header, au footer et à la recherche — qui ont donc continué d'annoncer un
  * mode vidé de son contenu. Une règle de visibilité à cinq endroits finit
  * toujours par n'être appliquée qu'à trois.
+ *
+ * Exception : une catégorie `hubWithoutGuides` (Chaos Rift, R-024) reste
+ * affichable sans guide visible, son hub porte son propre contenu. Ses guides
+ * cachés, eux, restent hors des listes (`listGuidesByCategory`, `countGuides`).
  */
 export function visibleCategorySlugs(): GuideCategorySlug[] {
-  return GUIDE_CATEGORY_SLUGS.filter((slug) => countGuides(slug) > 0);
+  return GUIDE_CATEGORY_SLUGS.filter(
+    (slug) => countGuides(slug) > 0 || categoryHubWithoutGuides(slug),
+  );
 }
 
 /** Un guide par (catégorie, slug) — `undefined` si inconnu. */

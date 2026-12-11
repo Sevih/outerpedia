@@ -8,13 +8,16 @@ import {
   guideShareImage,
   guideUpdatedDate,
   listGuides,
+  countGuides,
   listGuidesByCategory,
   readGuideFile,
   readGuideVersionFile,
+  visibleCategorySlugs,
 } from '@/lib/data/guides';
 import {
   GUIDE_CATEGORY_SLUGS,
   GUIDE_TIER_KEYS,
+  categoryHubWithoutGuides,
   categoryRequires,
 } from '@/lib/data/guide-categories';
 import { bossWaveMonsters, encountersOfGroup, encountersOfIds } from '@/lib/data/encounters';
@@ -579,5 +582,30 @@ describe('boss d’un guide — la référence résout, vivante ou épinglée', 
       }
     });
     expect(broken).toEqual([]);
+  });
+});
+
+describe('visibleCategorySlugs — catégories affichées (R-024)', () => {
+  it('une catégorie est affichée si elle a un guide visible, ou si son hub vit sans guide', () => {
+    const visible = new Set(visibleCategorySlugs());
+    for (const slug of GUIDE_CATEGORY_SLUGS) {
+      const expected = countGuides(slug) > 0 || categoryHubWithoutGuides(slug);
+      expect(visible.has(slug), slug).toBe(expected);
+    }
+  });
+
+  it('le hub Chaos Rift est affiché ; ses guides cachés restent hors des listes', () => {
+    expect(categoryHubWithoutGuides('chaos-rift')).toBe(true);
+    expect(visibleCategorySlugs()).toContain('chaos-rift');
+    for (const g of listGuidesByCategory('chaos-rift')) expect(g.hidden, g.slug).not.toBe(true);
+    for (const g of listGuides().filter((x) => x.category === 'chaos-rift' && x.hidden)) {
+      expect(listGuidesByCategory('chaos-rift'), g.slug).not.toContain(g);
+    }
+  });
+
+  it('une catégorie sans guide visible ni drapeau reste hors des menus (Adventure License)', () => {
+    expect(categoryHubWithoutGuides('adventure-license')).toBe(false);
+    expect(countGuides('adventure-license')).toBe(0);
+    expect(visibleCategorySlugs()).not.toContain('adventure-license');
   });
 });

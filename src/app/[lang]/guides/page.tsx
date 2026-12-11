@@ -90,7 +90,12 @@ export default async function GuidesLanding({ params }: { params: Promise<{ lang
               key={slug}
               slug={slug}
               lang={lang}
-              countLabel={t(count === 1 ? 'guides.count.one' : 'guides.count.many', { count })}
+              // Hub sans guide visible (`hubWithoutGuides`) : pas de « 0 guide ».
+              countLabel={
+                count > 0
+                  ? t(count === 1 ? 'guides.count.one' : 'guides.count.many', { count })
+                  : undefined
+              }
             />
           );
         })}
