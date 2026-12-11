@@ -162,6 +162,20 @@ describe('glossaryMatcher et glossaryTermsIn', () => {
     ]);
   });
 });
+describe('termes de mécanique imposés : Skill Chain', () => {
+  const g = buildGlossary([c('monster', MAXWELL)], [MAXWELL]);
+
+  it('repéré sans casse et au pluriel, avec la forme du jeu ; rien en fr ni en es', () => {
+    const kr = glossaryMatcher(g, 'kr')!;
+    const text = 'Skill Chain, skill chains and SKILL CHAIN; not skill chainsaw.';
+    const found = [...text.matchAll(kr.re)].map((x) => x[0]);
+    expect(found).toEqual(['Skill Chain', 'skill chains', 'SKILL CHAIN']);
+    expect(found.map((f) => kr.lookup(f))).toEqual(['스킬 체인', '스킬 체인', '스킬 체인']);
+    expect(glossaryMatcher(g, 'jp')!.lookup('skill chain')).toBe('チェーンスキル');
+    expect(glossaryMatcher(g, 'zh')!.lookup('Skill Chains')).toBe('连携技能');
+    expect([...text.matchAll(glossaryMatcher(g, 'fr')!.re)]).toEqual([]);
+  });
+});
 
 // Sur les vraies tables, quand l'aire de travail du jeu est là.
 const HAS_GAMEDATA = existsSync(gamedata('parsed', 'TextCharacter.json'));

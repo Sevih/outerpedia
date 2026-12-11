@@ -99,7 +99,7 @@ function toDeeplXml(text: string, ctx: XmlCtx = NO_CTX): DeeplXml {
     let last = 0;
     for (const m of ctx.names ? s.matchAll(ctx.names.re) : []) {
       const at = m.index ?? 0;
-      const official = ctx.names?.official.get(m[0]);
+      const official = ctx.names?.lookup(m[0]);
       if (!official) continue;
       if (at > last) xml += xmlEscape(s.slice(last, at));
       names.push({ i: tokens.length, en: m[0] });

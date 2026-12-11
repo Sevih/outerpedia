@@ -155,10 +155,34 @@ export function buildGlossary(
   return { entries, counts, dropped };
 }
 
+/**
+ * Termes de mécanique imposés, choisis par sevih (11/12 15:32 : « va pour skill
+ * chain ») : repérés sans casse et au pluriel (« skill chains »), à la différence
+ * des noms. Forme du jeu la plus fréquente dans ses descriptions de compétences
+ * (TextSkill, 11/12) : jp チェーンスキル 73 fois (スキルチェイン 0), zh 连携技能 133
+ * fois (技能连锁 0), kr 스킬 체인 79. Rien en fr ni en es : les lignes du jeu sont
+ * abrégées (« Chaîne de comp », « Cadena de Hab »).
+ */
+const MECHANIC_TERMS: Array<{ en: string; tr: Partial<Record<GlossaryLang, string>> }> = [
+  { en: 'Skill Chain', tr: { kr: '스킬 체인', jp: 'チェーンスキル', zh: '连携技能' } },
+];
+
+/** Un motif sans casse, pluriel en s admis (« Skill Chain » → skill chain, Skill Chains…). */
+const looseSource = (en: string): string =>
+  [...en]
+    .map((c) =>
+      /[a-z]/i.test(c)
+        ? `[${c.toLowerCase()}${c.toUpperCase()}]`
+        : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+    )
+    .join('') + '(?:[sS])?';
+
 /** Le repérage des noms d'une langue : une regex et la traduction officielle de chaque nom. */
 export interface GlossaryMatcher {
   re: RegExp;
   official: Map<string, string>;
+  /** La traduction imposée d'un texte repéré par `re` (nom exact, ou terme de mécanique sans casse). */
+  lookup: (match: string) => string | undefined;
 }
 
 const matchers = new WeakMap<Glossary, Map<GlossaryLang, GlossaryMatcher | null>>();
@@ -173,14 +197,24 @@ export function glossaryMatcher(glossary: Glossary, lang: GlossaryLang): Glossar
   if (!byLang) matchers.set(glossary, (byLang = new Map()));
   if (byLang.has(lang)) return byLang.get(lang) ?? null;
   const pairs = glossary.entries[lang];
-  const alts = pairs
-    .map(([en]) => en)
-    .sort((a, b) => b.length - a.length)
-    .map((en) => en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const mechanic = MECHANIC_TERMS.flatMap((t) =>
+    t.tr[lang] ? [{ en: t.en, tr: t.tr[lang] }] : [],
+  );
+  const alts = [
+    ...mechanic.map((t) => looseSource(t.en)),
+    ...pairs
+      .map(([en]) => en)
+      .sort((a, b) => b.length - a.length)
+      .map((en) => en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+  ];
+  const official = new Map(pairs);
+  const loose = new Map(mechanic.map((t) => [t.en.toLowerCase(), t.tr]));
   const m = alts.length
     ? {
         re: new RegExp(`(?<![\\p{L}\\p{N}])(?:${alts.join('|')})(?![\\p{L}\\p{N}])`, 'gu'),
-        official: new Map(pairs),
+        official,
+        lookup: (match: string) =>
+          official.get(match) ?? loose.get(match.toLowerCase().replace(/s$/, '')),
       }
     : null;
   byLang.set(lang, m);
@@ -203,7 +237,7 @@ export function glossaryTermsIn(
     if (!m) continue;
     for (const [en] of all.matchAll(m.re)) {
       const row = found.get(en) ?? { en };
-      row[l] = m.official.get(en);
+      row[l] = m.lookup(en);
       found.set(en, row);
     }
   }
