@@ -28,10 +28,14 @@ describe('StoryBossGuide — Regional Resonance', () => {
 describe('StoryBossGuide — guides Very Hard (s1vh-*)', () => {
   const vh = listGuides().filter((g) => g.category === 'adventure' && g.slug.startsWith('s1vh-'));
 
-  it('dix guides, cachés, un donjon Very Hard chacun', () => {
+  // Publiés un par un dans quick (s1vh-6-5 le 11/12, « en mise à jour ») : le
+  // test ne fige plus lesquels sont cachés. L'order vient du slug, comme en
+  // Normal / Hard : c'est lui qui range la carte dans sa saison.
+  it('dix guides, un donjon Very Hard chacun, order = saison × 100 + épisode', () => {
     expect(vh).toHaveLength(10);
     for (const g of vh) {
-      expect(g.hidden).toBe(true);
+      const [, season, episode] = /^s(\d+)vh-(\d+)-\d+$/.exec(g.slug)!;
+      expect(g.order, g.slug).toBe(Number(season) * 100 + Number(episode));
       expect(g.dungeons).toHaveLength(1);
       expect(veryHardStageOf(g.dungeons![0])).toBeDefined();
     }

@@ -314,8 +314,10 @@ describe('adventure-license — les guides désignent des combats réels', () =>
 describe('adventure — les guides désignent des donjons réels', () => {
   const guides = listGuidesByCategory('adventure');
 
-  it('les vingt stages portés, chacun sur des donjons peuplés', () => {
-    expect(guides).toHaveLength(20);
+  // Les Very Hard (s1vh-*) arrivent un par un, au gré des publications de sevih
+  // dans quick (s1vh-6-5 le 11/12) : le compte en dur ne vise que Normal / Hard.
+  it('les vingt stages Normal / Hard, plus les Very Hard publiés, sur des donjons peuplés', () => {
+    expect(guides.filter((g) => /^S\d/.test(g.slug))).toHaveLength(20);
     for (const g of guides) {
       const encounters = encountersOfIds(g.dungeons!);
       expect(encounters.length, g.slug).toBeGreaterThan(0);
@@ -348,7 +350,9 @@ describe('adventure — les guides désignent des donjons réels', () => {
    */
   it('order = saison × 100 + épisode, cohérent avec le slug (contrat de la vue)', () => {
     for (const g of guides) {
-      const [, season, episode] = /^S(\d+)-(\d+)-\d+$/.exec(g.slug) ?? [];
+      // S<saison>-<épisode>-<n> (Normal / Hard), s<saison>vh-<épisode>-<n> (Very Hard).
+      const [, story, vh, episode] = /^(?:S(\d+)|s(\d+)vh)-(\d+)-\d+$/.exec(g.slug) ?? [];
+      const season = story ?? vh;
       expect(season, `${g.slug} : slug de stage attendu`).toBeDefined();
       expect(g.order, g.slug).toBe(Number(season) * 100 + Number(episode));
     }
