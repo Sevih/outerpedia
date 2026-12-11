@@ -7,6 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { getT, type TranslationKey } from '@/i18n';
 import { img } from '@/lib/images';
+import { localePath } from '@/lib/navigation';
 import { getMonster } from '@/lib/data/monsters';
 import { getEncounter } from '@/lib/data/encounters';
 import { seasonFightsAt, seasonsForBoss } from '@/lib/data/content-schedule';
@@ -125,14 +126,23 @@ describe('fixedGuideLinks', () => {
     'irregular-iron-stretcher': '/guides/irregular-extermination/pursuit-iron-stretcher',
     'irregular-blockbuster': '/guides/irregular-extermination/pursuit-blockbuster',
   };
+  const hubs: Record<string, string> = { 'chaos-rift': '/guides/chaos-rift' };
 
-  it('les cinq tâches, et elles seules, résolvent un guide visible', () => {
-    expect(Object.keys(table).sort()).toEqual(Object.keys(expected).sort());
+  it('les cinq tâches à guide résolvent un guide visible, les hubs leur catégorie', () => {
+    expect(Object.keys(table).sort()).toEqual(Object.keys({ ...expected, ...hubs }).sort());
+    for (const [taskId, href] of Object.entries(hubs)) expect(table[taskId].href).toBe(href);
     for (const [taskId, href] of Object.entries(expected)) {
       expect(table[taskId].href).toBe(href);
       const [, , category, slug] = href.split('/');
       expect(getGuide(category, slug)?.hidden).not.toBe(true);
     }
+  });
+
+  it('hub : nom de la catégorie dans la langue, chemin localisé', () => {
+    expect(table['chaos-rift'].name).toBe('Chaos Rift');
+    const fr = fixedGuideLinks('fr')['chaos-rift'];
+    expect(fr.name).toBe('Faille du chaos');
+    expect(fr.href).toBe(localePath('fr', '/guides/chaos-rift'));
   });
 
   it('libellé : nom du boss si `bossId` (poursuites), sinon titre du guide (tour)', () => {

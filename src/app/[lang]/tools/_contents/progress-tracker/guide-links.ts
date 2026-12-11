@@ -32,7 +32,7 @@ import {
   readGuideVersionFile,
   type Guide,
 } from '@/lib/data/guides';
-import type { GuideCategorySlug } from '@/lib/data/guide-categories';
+import { GUIDE_CATEGORIES, type GuideCategorySlug } from '@/lib/data/guide-categories';
 import {
   singularityExBuffs,
   singularityExBuffTarget,
@@ -242,12 +242,27 @@ const FIXED_GUIDES: Record<string, { category: GuideCategorySlug; slug: string }
   'irregular-blockbuster': { category: 'irregular-extermination', slug: 'pursuit-blockbuster' },
 };
 
-/** Guide fixe par id de tâche (cf. `FIXED_GUIDES`). */
+/**
+ * HUBS fixes : la tâche lie la page de sa catégorie de guides, pas un guide
+ * (Chaos Rift : plusieurs boss par run, choix de sevih du 11/12 10:15). Le lien
+ * porte le nom de la catégorie dans la langue.
+ */
+const FIXED_HUBS: Record<string, GuideCategorySlug> = {
+  'chaos-rift': 'chaos-rift',
+};
+
+/** Guide ou hub fixe par id de tâche (cf. `FIXED_GUIDES`, `FIXED_HUBS`). */
 export function fixedGuideLinks(lang: Lang): Record<string, TrackerGuideLink> {
   const out: Record<string, TrackerGuideLink> = {};
   for (const [taskId, { category, slug }] of Object.entries(FIXED_GUIDES)) {
     const guide = listGuidesByCategory(category).find((g) => g.slug === slug);
     if (guide) out[taskId] = guideLink(guide, lang);
+  }
+  for (const [taskId, category] of Object.entries(FIXED_HUBS)) {
+    out[taskId] = {
+      href: localePath(lang, `/guides/${category}`),
+      name: lRec(GUIDE_CATEGORIES[category].label, lang),
+    };
   }
   return out;
 }
