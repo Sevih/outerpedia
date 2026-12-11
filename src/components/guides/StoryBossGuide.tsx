@@ -2,7 +2,7 @@ import type { LocalizedText } from '@contracts';
 import { getT } from '@/i18n';
 import { lRec } from '@/lib/i18n/localize';
 import { parseText, type ParseCtx } from '@/lib/parse-text';
-import { readGuideFile, type GuideContentProps } from '@/lib/data/guides';
+import { guideShareImage, readGuideFile, type GuideContentProps } from '@/lib/data/guides';
 import {
   bossWaveMonsters,
   encounterLabel,
@@ -13,6 +13,8 @@ import { BossEncounters } from '@/components/guides/BossEncounters';
 import { TacticalTips } from '@/components/guides/TacticalTips';
 import { RecommendedCharacters } from '@/components/guides/RecommendedCharacters';
 import { GameText } from '@/components/ui/GameText';
+import { MultiVideoEmbed, type VideoItem } from '@/components/ui/MultiVideoEmbed';
+import { VideoJsonLd } from '@/components/seo/VideoJsonLd';
 import { getVeryHard, veryHardStageOf } from '@/lib/data/very-hard';
 import { getMonster } from '@/lib/data/monsters';
 import type { Lang } from '@/lib/i18n/config';
@@ -31,6 +33,8 @@ export interface StoryGuideContent {
   note?: LText | LText[];
   tips?: LText[];
   recommended?: { characters: string[]; reason?: LText }[];
+  /** Vidéos de combat (Very Hard, Chaos Rift), le lecteur des autres guides de boss. */
+  videos?: VideoItem[];
 }
 
 /**
@@ -147,6 +151,14 @@ export async function StoryBossGuide({ lang, guide }: GuideContentProps) {
             reason: g.reason ? parseText(lRec(g.reason, lang), ctx) : undefined,
           }))}
         />
+      ) : null}
+
+      {content.videos?.length ? (
+        <section className="space-y-2">
+          <h2 className="text-content-strong text-xl font-bold">{t('guides.combat_footage')}</h2>
+          <MultiVideoEmbed byLabel={t('video.by')} videos={content.videos} />
+          <VideoJsonLd videos={content.videos} thumbnail={guideShareImage(guide)} />
+        </section>
       ) : null}
     </>
   );
