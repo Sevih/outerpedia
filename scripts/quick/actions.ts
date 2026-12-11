@@ -354,7 +354,7 @@ import { getT } from '@/i18n';
 import { bulletSegments, type BulletSegment } from '@/lib/changelog-bullets';
 import { localePath } from '@/lib/navigation';
 import { TAG_REGEX, checkText, type InlineSegment } from '@/lib/parse-text';
-import { REACTOR_LINES, STAT_ICON, statAbbr } from '@/lib/stats';
+import { normalizeReactor, REACTOR_LINES, STAT_ICON, statAbbr } from '@/lib/stats';
 import { getChaosModuleFile } from '@/lib/data/equipment-chaos';
 import { transcendenceFullSteps, transcendenceLabel } from '@/lib/transcendence';
 import type { EffectOption, KitEditorCard, KitExtras } from '@/lib/admin/character-kit';
@@ -4057,8 +4057,7 @@ export function checkGearBuilds(
       if (b.reactor.startsWith('$')) add('reactor', 'pas de preset de Réacteur');
       else {
         const seen = new Set<string>();
-        for (const raw of b.reactor.split(/[>=]/)) {
-          const token = raw.trim();
+        for (const token of normalizeReactor(b.reactor).split(/[>=]/)) {
           if (!token) add('reactor', 'jeton vide (un « > » ou « = » de trop)');
           else if (!REACTOR_KEYS.has(token))
             add('reactor', `ligne inconnue « ${token} » (${[...REACTOR_KEYS].join(', ')})`);

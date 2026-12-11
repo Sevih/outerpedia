@@ -140,7 +140,7 @@ function gToBuild(b) {
         : { pieces: c.pieces.map((p) => ({ set: p.set, count: p.count })) },
     ),
     substats: b.sub.preset ? `$${b.sub.preset}` : b.sub.text,
-    reactor: b.reactor,
+    reactor: gNormReactor(b.reactor),
     module: [...b.module],
     note: Object.fromEntries(
       // Les langues du disque dans leur ordre, les nouvelles dans celui du site.
@@ -157,11 +157,35 @@ function gToBuild(b) {
         ? Object.keys(all.note).length > 0
         : all[key] !== '');
   return Object.fromEntries(
-    [...new Set([...b.keys, ...G_KEYS])]
+    gKeyOrder(b.keys)
       .filter((key) => key in all && filled(key))
       .map((key) => [key, all[key]]),
   );
 }
+
+/**
+ * L'ordre des clés d'un build (R-061) : celui du disque pour les clés qu'il
+ * porte — un build intact se réécrit à l'identique —, et chaque clé de `G_KEYS`
+ * qu'il n'a pas à SA place dans `G_KEYS`, avant la première clé qui la suit.
+ * Un build neuf, ou un build du disque rangé comme `G_KEYS`, suit `G_KEYS`.
+ */
+function gKeyOrder(keys) {
+  const out = [...keys];
+  for (const [i, key] of G_KEYS.entries()) {
+    if (out.includes(key)) continue;
+    const next = out.findIndex((k) => G_KEYS.indexOf(k) > i);
+    if (next < 0) out.push(key);
+    else out.splice(next, 0, key);
+  }
+  return out;
+}
+
+/** Un ordre de Réacteur normalisé, règle de `normalizeReactor` (src/lib/stats.ts). */
+const gNormReactor = (text) =>
+  text
+    .split(/([>=])/)
+    .map((part) => part.trim().replace(/\s+/g, ' '))
+    .join('');
 
 const gStatus = (b) =>
   !gBase.has(b.k)
@@ -313,8 +337,7 @@ function gReactorIssues(text) {
   if (text.startsWith('$')) return ['pas de preset de Réacteur'];
   const out = [];
   const seen = new Set();
-  for (const raw of text.split(/[>=]/)) {
-    const token = raw.trim();
+  for (const token of gNormReactor(text).split(/[>=]/)) {
     if (!token) out.push('jeton vide (un « > » ou « = » de trop)');
     else if (!gear.chaos.reactor.includes(token)) out.push(`ligne inconnue « ${token} »`);
     else if (seen.has(token)) out.push(`« ${token} » cité deux fois`);

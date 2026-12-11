@@ -6805,10 +6805,18 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(reactor().value).toBe('ELEM DMG UP%>CHD');
     page.type(reactor(), 'ELEM DMG UP%>SPD');
     expect(page.card().textContent).toContain('ligne inconnue « SPD »');
-    page.type(reactor(), 'ELEM DMG UP%>CHD');
+    // Des blancs autour des séparateurs : l'ordre s'écrit sans eux (R-062).
+    page.type(reactor(), ' ELEM DMG UP% > CHD ');
+    // « High Crit » porte une note sur le disque : son module s'écrit AVANT elle.
+    page.all('#g-tabs [role="tab"]')[1].click();
+    mod('UO_MODULE_ATTACKER_01').click();
 
     await page.gearSave();
     const [speed, crit] = gearDisk()[AER];
+    // Les clés nouvelles à leur place, celle de G_KEYS (R-061).
+    const sent = (page.gearPosted()[0] as { builds: Record<string, unknown>[] }).builds;
+    expect(Object.keys(sent[0]).slice(-2)).toEqual(['reactor', 'module']);
+    expect(Object.keys(sent[1]).slice(-2)).toEqual(['module', 'note']);
     expect(page.gearPosted()).toEqual([
       {
         id: AER,
@@ -6818,7 +6826,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
             reactor: 'ELEM DMG UP%>CHD',
             module: ['UO_MODULE_ATTACKER_02', 'UO_MODULE_ATTACKER_01'],
           },
-          crit,
+          { ...crit, module: ['UO_MODULE_ATTACKER_01'] },
         ],
       },
     ]);

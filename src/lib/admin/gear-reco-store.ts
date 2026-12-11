@@ -10,6 +10,7 @@ import { writeJson } from '@datagen/lib/json';
 import { loadGearPresets } from '@/lib/data/gear-reco';
 import { collapseBuild } from '@/lib/admin/gear-preset-resolve';
 import { withStoreLock } from '@/lib/admin/store-lock';
+import { normalizeReactor } from '@/lib/stats';
 
 const PATH = resolve(process.cwd(), 'data/curated/gear-reco.json');
 
@@ -26,7 +27,13 @@ export async function upsertGearReco(charId: string, builds: GearBuild[]): Promi
   // L'éditeur envoie des PIÈCES (presets dépliés) → on recompresse vers `$preset`
   // là où elles matchent (JSON compact, pas de diff géant).
   const presets = loadGearPresets();
-  const compact = builds.map((b) => collapseBuild(b, presets));
+  // L'ordre du Réacteur s'écrit normalisé (« ATK% > CHD » → « ATK%>CHD », R-062).
+  const compact = builds.map((b) =>
+    collapseBuild(
+      b.reactor === undefined ? b : { ...b, reactor: normalizeReactor(b.reactor) },
+      presets,
+    ),
+  );
   const errors = validateGearBuilds(charId, compact);
   if (errors.length) return errors;
   // Read-merge-write sous verrou (audit F7).

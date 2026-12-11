@@ -80,8 +80,6 @@ export const STAT_ICON: Record<string, string> = {
   'DMG UP%': 'CM_Stat_Icon_DMG_INCREASE',
   'DMG RED%': 'CM_Stat_Icon_ENEMY_DMG_REDUCE',
   'CDMG RED%': 'CM_Stat_Icon_ENEMY_CRITICAL_DMG_REDUCE',
-  'ELEM DMG UP%': 'CM_Stat_Icon_DMG_INCREASE',
-  'ELEM DMG RED%': 'CM_Stat_Icon_ENEMY_DMG_REDUCE',
 };
 
 /**
@@ -91,24 +89,46 @@ export const STAT_ICON: Record<string, string> = {
  * Réacteur). Les dix lignes élémentaires (`kind: 'element'`, une par élément)
  * valent contre une cible de leur élément (`TARGET_ELEMENT` du jeu) : la reco
  * ne nomme pas d'élément, elle dit « la ligne de l'élément visé » (ELEM).
+ *
+ * `icon` : le sprite de la ligne. Les jetons ELEM ne sont PAS dans `STAT_ICON` :
+ * ses clés sont les balises `{S/…}` valides des textes (parse-text, sélecteur
+ * de stat de quick), et « ELEM DMG UP% » n'est pas une stat (R-060).
  */
 export const REACTOR_LINES: ReadonlyArray<{
   key: string;
   stat: string;
   kind: 'stat' | 'element';
+  icon: string;
 }> = [
-  { key: 'ELEM DMG UP%', stat: 'damage_boost', kind: 'element' },
-  { key: 'ELEM DMG RED%', stat: 'dmg_reduce', kind: 'element' },
-  { key: 'ATK%', stat: 'atk', kind: 'stat' },
-  { key: 'DEF%', stat: 'def', kind: 'stat' },
-  { key: 'HP%', stat: 'hp', kind: 'stat' },
-  { key: 'DMG UP%', stat: 'damage_boost', kind: 'stat' },
-  { key: 'DMG RED%', stat: 'dmg_reduce', kind: 'stat' },
-  { key: 'CHD', stat: 'critical_dmg', kind: 'stat' },
-  { key: 'CDMG RED%', stat: 'enemy_critical_dmg_reduce', kind: 'stat' },
-  { key: 'EFF%', stat: 'buff_chance', kind: 'stat' },
-  { key: 'RES%', stat: 'buff_resist', kind: 'stat' },
+  { key: 'ELEM DMG UP%', stat: 'damage_boost', kind: 'element', icon: STAT_ICON['DMG UP%'] },
+  { key: 'ELEM DMG RED%', stat: 'dmg_reduce', kind: 'element', icon: STAT_ICON['DMG RED%'] },
+  { key: 'ATK%', stat: 'atk', kind: 'stat', icon: STAT_ICON['ATK%'] },
+  { key: 'DEF%', stat: 'def', kind: 'stat', icon: STAT_ICON['DEF%'] },
+  { key: 'HP%', stat: 'hp', kind: 'stat', icon: STAT_ICON['HP%'] },
+  { key: 'DMG UP%', stat: 'damage_boost', kind: 'stat', icon: STAT_ICON['DMG UP%'] },
+  { key: 'DMG RED%', stat: 'dmg_reduce', kind: 'stat', icon: STAT_ICON['DMG RED%'] },
+  { key: 'CHD', stat: 'critical_dmg', kind: 'stat', icon: STAT_ICON.CHD },
+  {
+    key: 'CDMG RED%',
+    stat: 'enemy_critical_dmg_reduce',
+    kind: 'stat',
+    icon: STAT_ICON['CDMG RED%'],
+  },
+  { key: 'EFF%', stat: 'buff_chance', kind: 'stat', icon: STAT_ICON['EFF%'] },
+  { key: 'RES%', stat: 'buff_resist', kind: 'stat', icon: STAT_ICON['RES%'] },
 ];
+
+/**
+ * Un ordre de Réacteur tel qu'il s'écrit : jetons rognés, blancs intérieurs
+ * réduits à un, séparateurs `>` et `=` sans blancs (« ATK% > CHD » → « ATK%>CHD »,
+ * R-062).
+ */
+export function normalizeReactor(text: string): string {
+  return text
+    .split(/([>=])/)
+    .map((part) => part.trim().replace(/\s+/g, ' '))
+    .join('');
+}
 
 /** Abréviation d'un slug de stat (repli : slug en capitales). */
 export function statAbbr(slug: string): string {

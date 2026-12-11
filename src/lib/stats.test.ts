@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   currentStatSlug,
   LEGACY_STAT_SLUGS,
+  normalizeReactor,
   REACTOR_LINES,
   STAT_ABBR,
   STAT_ICON,
@@ -170,7 +171,14 @@ describe('REACTOR_LINES — les jetons de reco du Réacteur Chaos', () => {
     expect(new Set(REACTOR_LINES.map((l) => `${l.key}|${l.stat}|${l.kind}`))).toEqual(fromPool);
   });
 
-  it('chaque jeton a son icône de stat', () => {
-    expect(REACTOR_LINES.filter((l) => !STAT_ICON[l.key]).map((l) => l.key)).toEqual([]);
+  it('chaque jeton a son icône ; les jetons ELEM ne sont pas des balises {S/…} (R-060)', () => {
+    expect(REACTOR_LINES.filter((l) => !l.icon).map((l) => l.key)).toEqual([]);
+    expect(Object.keys(STAT_ICON).filter((k) => k.startsWith('ELEM'))).toEqual([]);
+  });
+
+  it('normalizeReactor : jetons rognés, séparateurs sans blancs (R-062)', () => {
+    expect(normalizeReactor('  ELEM  DMG UP% > ATK% =CHD ')).toBe('ELEM DMG UP%>ATK%=CHD');
+    expect(normalizeReactor('ATK%>CHD')).toBe('ATK%>CHD');
+    expect(normalizeReactor('')).toBe('');
   });
 });
