@@ -94,6 +94,24 @@ describe('ResonanceIcon', () => {
     expect(bubbleOpen()).toBe(false);
   });
 
+  it('R-043 : un défilement parti de l’icône ne bascule pas la bulle', () => {
+    const scroll = () => {
+      fire(button(), 'pointerdown', PointerEvent, { pointerType: 'touch' });
+      fire(button(), 'touchstart');
+      fire(button(), 'touchmove');
+      fire(button(), 'touchend');
+    };
+    scroll();
+    expect(bubbleOpen()).toBe(false);
+    tap(button());
+    expect(bubbleOpen()).toBe(true);
+    scroll();
+    expect(bubbleOpen()).toBe(true);
+    // Le geste suivant repart de zéro : un vrai tap referme.
+    tap(button());
+    expect(bubbleOpen()).toBe(false);
+  });
+
   it('un tap ailleurs referme', () => {
     tap(button());
     expect(bubbleOpen()).toBe(true);

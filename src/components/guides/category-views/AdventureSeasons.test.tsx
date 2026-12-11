@@ -61,6 +61,7 @@ describe('AdventureSeasons — brouillon caché incomplet (R-039)', () => {
     ['sans bossId', draft('d-boss', {}, 'bossId')],
     ['sans order', draft('d-order', {}, 'order')],
     ['donjon inconnu', draft('d-dungeon', { dungeons: ['999999999'] })],
+    ['donjon inconnu avant le VH', draft('d-ladder', { dungeons: ['999999999', '410105'] })],
     ['monstre inconnu', draft('d-monster', { bossId: '999999999' })],
   ])('%s : carte sautée, avertissement, le reste se rend', async (_, g) => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -69,6 +70,15 @@ describe('AdventureSeasons — brouillon caché incomplet (R-039)', () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining(`adventure/${g.slug}`));
     const t = await getT('en');
     for (const x of out) expect(() => stageCard(x, 'en', t)).not.toThrow();
+  });
+
+  it('R-043 : un brouillon Normal / Hard incomplet ne passe pas et ne prévient pas', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const story = listGuides().find((g) => g.slug === 'S1-8-5')!;
+    const nh = { ...story, slug: 'd-nh', hidden: true };
+    delete (nh as { bossId?: string }).bossId;
+    expect(veryHardGuides('adventure', [base, nh]).map((x) => x.slug)).toEqual(['s1vh-1-5']);
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it('un brouillon caché complet garde sa carte grise, sans avertissement', () => {

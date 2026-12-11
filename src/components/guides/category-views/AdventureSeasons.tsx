@@ -106,7 +106,7 @@ const RESONANCE_ICON = img.asset('/images/ui/very-hard/CM_Story_Icon_Resonance.w
  */
 export function veryHardGuides(category: string, all: Guide[] = listGuides()): Guide[] {
   return all
-    .filter((g) => g.category === category && (!g.hidden || draftUsable(g)) && isVeryHardGuide(g))
+    .filter((g) => g.category === category && (g.hidden ? veryHardDraft(g) : isVeryHardGuide(g)))
     .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.slug.localeCompare(b.slug));
 }
 
@@ -114,24 +114,37 @@ export function veryHardGuides(category: string, all: Guide[] = listGuides()): G
  * Un brouillon caché (créé dans quick) peut avoir un meta incomplet : sa carte
  * grise est sautée, avec un avertissement au build, au lieu de faire tomber la
  * page (R-039). Un guide PUBLIÉ incomplet continue de lever : c'est une erreur.
+ *
+ * D'abord le classement, puis la complétude (R-043) : un brouillon Normal / Hard
+ * incomplet n'a rien à faire dans cet onglet et ne doit pas l'annoncer. Un
+ * donjon inconnu empêche de classer : l'avertissement le dit sans parler de
+ * Very Hard.
  */
-function draftUsable(g: Guide): boolean {
-  const issue = !g.dungeons?.length
-    ? 'sans dungeons'
-    : !g.bossId
-      ? 'sans bossId'
-      : g.order === undefined
-        ? 'sans order'
-        : !getMonster(g.bossId)
-          ? `monstre ${g.bossId} absent de monsters.json`
-          : unknownDungeon(g.dungeons);
+function veryHardDraft(g: Guide): boolean {
+  const at = `« ${g.category}/${g.slug} »`;
+  let vh: boolean;
+  try {
+    vh = isVeryHardGuide(g);
+  } catch {
+    console.warn(
+      `AdventureSeasons : brouillon caché ${at}, donjon inconnu (${g.dungeons?.join(', ')}), ignoré.`,
+    );
+    return false;
+  }
+  if (!vh) return false;
+  const issue = !g.bossId
+    ? 'sans bossId'
+    : g.order === undefined
+      ? 'sans order'
+      : !getMonster(g.bossId)
+        ? `monstre ${g.bossId} absent de monsters.json`
+        : unknownDungeon(g.dungeons!);
   if (!issue) return true;
-  console.warn(
-    `AdventureSeasons : brouillon caché « ${g.category}/${g.slug} » ${issue}, carte Very Hard sautée.`,
-  );
+  console.warn(`AdventureSeasons : brouillon caché ${at} ${issue}, carte Very Hard sautée.`);
   return false;
 }
 
+/** `stageCard` lit TOUS les donjons du meta ; le classement, seulement le dernier. */
 function unknownDungeon(dungeons: string[]): string | undefined {
   try {
     encountersOfIds(dungeons);

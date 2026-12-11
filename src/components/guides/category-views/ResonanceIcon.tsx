@@ -22,7 +22,8 @@ export interface StageResonance {
  *
  * Survol et focus clavier : Radix (HoverCard.Trigger ouvre au focus et ferme au
  * blur, R-038). Tap : `touchend` bascule la bulle et s'annule, donc ni focus ni
- * clic synthétisé derrière lui ; un tap ailleurs la ferme. Le clic (souris,
+ * clic synthétisé derrière lui, sauf si le doigt a bougé (défilement, R-043) ;
+ * un tap ailleurs la ferme. Le clic (souris,
  * Entrée, Espace) ne fait qu'OUVRIR : un navigateur qui enverrait quand même
  * focus puis clic au même geste laisse la bulle ouverte au lieu de la refermer
  * (R-037). La bulle vit dans un portal : elle n'est pas coupée par le cadre de
@@ -37,6 +38,7 @@ export function ResonanceIcon({
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const moved = useRef(false);
   const id = useId();
 
   useEffect(() => {
@@ -58,7 +60,15 @@ export function ResonanceIcon({
           aria-label={label}
           aria-expanded={open}
           aria-describedby={open ? id : undefined}
+          onTouchStart={() => {
+            moved.current = false;
+          }}
+          onTouchMove={() => {
+            moved.current = true;
+          }}
           onTouchEnd={(e) => {
+            // Un défilement parti de l'icône finit aussi ici : pas un tap (R-043).
+            if (moved.current) return;
             e.preventDefault();
             setOpen((v) => !v);
           }}
