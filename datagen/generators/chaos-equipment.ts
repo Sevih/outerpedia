@@ -13,7 +13,8 @@
  *     rare : 2 × 32100 ; tutoriel/récompense : groupes à une ligne fixe). Un
  *     groupe mêle des stats (`IOT_STAT`) et des bonus par élément (`IOT_BUFF`
  *     → `BID_CHAOS_REACTOR_ELEMENT_<ÉLÉMENT>_DMG_{BOOST,REDUCE}_<grade>`,
- *     `BT_STAT` sous condition `TARGET_ELEMENT`). `OptionGrade` 1 = la plus
+ *     `BT_STAT` sous condition `TARGET_ELEMENT` ; l'élément est celui de la
+ *     condition, le nom ment pour LIGHT et DARK, inversés). `OptionGrade` 1 = la plus
  *     forte et la plus rare (`Rate` = poids de tirage).
  *   - Module (`ITS_EQUIP_CHAOS_MODULE`, `ClassLimit` = la classe) :
  *     `SpecialOptionGroupID` → `ItemSpecialOptionTemplet` par `GroupID` ; une
@@ -25,7 +26,7 @@
 import { loadTable, num, splitCsv, type Row } from '../lib/tables';
 import { loadTextIndex, resolveText } from '../lib/text';
 import { formatStatValue, statSlug } from '../lib/stats';
-import { slugEnum } from '../lib/enums';
+import { cetOfValue, slugEnum } from '../lib/enums';
 import { resolveClass } from '../lib/class';
 import type { LangDict } from '../lib/lang';
 
@@ -110,11 +111,15 @@ function chaosItem(r: Row, textItem: Map<string, LangDict>): ChaosItem {
   };
 }
 
-/** `BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_3` → `fire`. */
-function reactorElement(buffId: string): string {
-  const m = /^BID_CHAOS_REACTOR_ELEMENT_([A-Z]+)_/.exec(buffId);
-  if (!m) throw new Error(`chaos-reactor : buff ${buffId} hors du motif ELEMENT_<élément>_`);
-  return m[1].toLowerCase();
+/**
+ * Élément d'un bonus de Reactor : la cible de sa condition `TARGET_ELEMENT`
+ * (`BuffConditionValue`), JAMAIS le nom du buff — `…_DARK_…` vise la Lumière et
+ * `…_LIGHT_…` les Ténèbres (1.4.23), et le jeu affiche et applique la condition.
+ */
+function reactorElement(b: Row): string {
+  if (b.BuffConditionType !== 'TARGET_ELEMENT')
+    throw new Error(`chaos-reactor : buff ${b.BuffID} sans condition TARGET_ELEMENT`);
+  return slugEnum(cetOfValue(b.BuffConditionValue));
 }
 
 export function buildChaosReactor(): ChaosReactorFile {
@@ -162,7 +167,7 @@ export function buildChaosReactor(): ChaosReactorFile {
         value,
         display: formatStatValue(applying, value, stat),
         buffId: o.BuffID,
-        element: reactorElement(o.BuffID),
+        element: reactorElement(b),
       };
     } else {
       throw new Error(`chaos-reactor : option ${o.ID} de type ${o.OptionType} non prévu`);

@@ -7,12 +7,14 @@
  *
  * Tant que la promotion du patch n'a pas eu lieu (geste de sevih), les fichiers
  * sont absents du committé : chaque bloc est alors sauté, et vérifié dès qu'ils
- * y sont (modèle `AWAITING_PROMOTION` de solver.test.ts). Tourne SANS `.gamedata`.
+ * y sont (modèle `AWAITING_PROMOTION` de solver.test.ts). Tourne SANS `.gamedata`,
+ * sauf le bloc « tables » de l'élément du Reactor (sauté sans GAMEDATA_ROOT).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { ChaosModuleFile, ChaosReactorFile } from './chaos-equipment';
+import { buildChaosReactor, type ChaosModuleFile, type ChaosReactorFile } from './chaos-equipment';
+import { gamedata } from '../lib/paths';
 import type { AstralPrismsFile } from './astral-prisms';
 import type { PersonalGiftFile } from './personal-gift';
 
@@ -44,6 +46,31 @@ describe.skipIf(!existsSync(path('equipment/chaos-reactor.json')))('chaos-reacto
     }
   });
 });
+
+// Sur les tables (avec GAMEDATA_ROOT) : l'élément d'un bonus est celui de la
+// condition TARGET_ELEMENT du buff, pas de son nom. En 1.4.23 les noms LIGHT et
+// DARK sont inversés (constat du 11/12/2026) : si le jeu les remet d'aplomb, ce
+// test tombe, et on vérifie à nouveau ce qu'affiche le client.
+describe.skipIf(!existsSync(gamedata('files/bundles/manifest.dat')))(
+  'chaos-reactor (tables) : élément lu de la condition',
+  () => {
+    it('…_DARK_… vise la Lumière, …_LIGHT_… les Ténèbres, les trois autres leur nom', () => {
+      const named = /^BID_CHAOS_REACTOR_ELEMENT_([A-Z]+)_/;
+      const expected: Record<string, string> = {
+        FIRE: 'fire',
+        WATER: 'water',
+        EARTH: 'earth',
+        LIGHT: 'dark',
+        DARK: 'light',
+      };
+      const lines = Object.values(buildChaosReactor().pools)
+        .flat()
+        .filter((o) => o.kind === 'element');
+      expect(lines.length).toBeGreaterThan(0);
+      for (const o of lines) expect(o.element, o.buffId).toBe(expected[named.exec(o.buffId!)![1]]);
+    });
+  },
+);
 
 describe.skipIf(!existsSync(path('equipment/chaos-module.json')))('chaos-module.json', () => {
   const m = (): ChaosModuleFile => read('equipment/chaos-module.json');
