@@ -17,6 +17,7 @@
  */
 import { GUIDE_SPECS } from '@/lib/admin/guide-draft';
 import { listGuides, type Guide } from '@/lib/data/guides';
+import { categoryHubWithoutGuides, isGuideCategory } from '@/lib/data/guide-categories';
 
 export interface GuideEditorCategory {
   slug: string;
@@ -50,15 +51,19 @@ export type VisibleGuideLike = Pick<Guide, 'category' | 'hidden'>;
 /**
  * Les catégories de `slugs` qui ont AU MOINS UN guide visible — la règle de
  * `visibleCategorySlugs` du site, appliquée à n'importe quelle liste : le menu
- * de l'admin, la vue d'ensemble de quick, ses cibles de vidéo. Une catégorie
- * sans aucun guide n'y est pas non plus.
+ * de l'admin, la vue d'ensemble de quick. Une catégorie sans aucun guide n'y
+ * est pas non plus, SAUF un hub qui vit sans guide (`hubWithoutGuides`, Chaos
+ * Rift) : le site le montre, quick aussi (ses guides cachés restent derrière
+ * la case « cachés »).
  */
 export function categoriesWithVisibleGuide(
   slugs: readonly string[],
   guides: readonly VisibleGuideLike[] = listGuides(),
 ): string[] {
   const alive = new Set<string>(guides.filter((g) => !g.hidden).map((g) => g.category));
-  return slugs.filter((slug) => alive.has(slug));
+  return slugs.filter(
+    (slug) => alive.has(slug) || (isGuideCategory(slug) && categoryHubWithoutGuides(slug)),
+  );
 }
 
 /** Une catégorie est-elle vivante (au moins un guide visible) ? */

@@ -60,11 +60,17 @@ describe('categoriesWithVisibleGuide — au moins un guide visible', () => {
     // Lecture seule du scan du site — c'est l'agacement de Sevih (« certaines
     // catégories n'existent plus, genre les AL ») que la règle corrige.
     expect(hasVisibleGuide('adventure-license')).toBe(false);
-    // Chaos Rift : onze guides en relecture, tous cachés (10/12/2026) ; quick les
-    // montre avec « cachés ». Retirer l'exception quand sevih les publie.
-    const pending = ['adventure-license', 'chaos-rift'];
-    for (const slug of Object.keys(GUIDE_SPECS).filter((s) => !pending.includes(s)))
+    // Chaos Rift vit même tant que ses guides sont cachés : son hub (`hubWithoutGuides`).
+    for (const slug of Object.keys(GUIDE_SPECS).filter((s) => s !== 'adventure-license'))
       expect(hasVisibleGuide(slug), slug).toBe(true);
+  });
+
+  it('un hub sans guide visible (`hubWithoutGuides`) reste, comme sur le site — Chaos Rift', () => {
+    const cr: VisibleGuideLike[] = [{ category: 'chaos-rift', hidden: true }];
+    expect(categoriesWithVisibleGuide(['chaos-rift'], cr)).toEqual(['chaos-rift']);
+    expect(categoriesWithVisibleGuide(['chaos-rift'], [])).toEqual(['chaos-rift']);
+    // Le drapeau ne vaut que pour sa catégorie : Adventure License reste morte.
+    expect(categoriesWithVisibleGuide(['adventure-license'], cr)).toEqual([]);
   });
 });
 
