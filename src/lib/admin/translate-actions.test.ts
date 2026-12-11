@@ -29,6 +29,12 @@ vi.mock('@/lib/admin/inline-preview', () => ({
     }),
 }));
 
+// Les termes d'élément du jeu : aucun par défaut (balise vide).
+const elementState = vi.hoisted(() => ({ value: {} as Record<string, Record<string, string>> }));
+vi.mock('@/lib/data/glossaries', () => ({
+  getGlossaries: () => ({ elements: elementState.value }),
+}));
+
 const { autoTranslate } = await import('./translate-actions');
 const { buildGlossary } = await import('./translate-glossary');
 
@@ -50,6 +56,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   glossaryState.value = { error: 'pas de glossaire en test' };
   labelState.value = {};
+  elementState.value = {};
 });
 
 describe('autoTranslate — la cible d’un lien markdown est protégée', () => {
@@ -254,12 +261,47 @@ describe('autoTranslate — libellés des tags et noms propres du jeu (R-032 bis
   });
 
   it('un mot qui suit la balise après un blanc, ou une langue sans pluriel collé, reste tel quel', async () => {
-    fakeDeepl(() => '<x i="0"/> s’applique ; <x i="0"/>sion.');
+    fakeDeepl(() => '<x i="0"/> s’applique ; <x i="1"/>sion.');
     const fr = await autoTranslate(['{E/Water} applies; {E/Water}.'], ['fr']);
     expect(fr.results[0].fr).toBe('{E/Water} s’applique ; {E/Water}sion.');
     fakeDeepl(() => '<x i="0"/>s');
     const jp = await autoTranslate(['{E/Water}'], ['jp']);
     expect(jp.results[0].jp).toBe('{E/Water}s');
+  });
+
+  it('un élément prend le terme du jeu, pas le libellé court du site (« 수 » se lit « nombre »)', async () => {
+    elementState.value = { water: { kr: '수속성', fr: 'Eau' } };
+    labelState.value = { kr: { '{E/Water}': '수' } };
+    const fetchMock = fakeDeepl((xml) => xml);
+    await autoTranslate(['{E/Water} DPS options.'], ['kr']);
+    expect((sent(fetchMock).text as string[])[0]).toBe('<x i="0">수속성</x> DPS options.');
+  });
+
+  it('une balise perdue : le texte repart une fois sans libellés, et passe s’il revient entier', async () => {
+    glossaryState.value = { glossary };
+    labelState.value = { kr: { '{D/BT_DOT_LIGHTNING}': '감전' } };
+    const fetchMock = fakeDeepl((xml) =>
+      xml.includes('감전') ? '<x i="0">맥스웰</x>는 ' : xml.replace('opens with', '시작'),
+    );
+    const out = await autoTranslate([TEXT], ['kr']);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect((sent(fetchMock, 1).text as string[])[0]).toBe(
+      '<x i="0">맥스웰</x> opens with <x i="1">라이트닝 스톰</x>: it hits <x i="2"/> targets.',
+    );
+    expect(out.results[0].kr).toBe(
+      '맥스웰 시작 라이트닝 스톰: it hits {D/BT_DOT_LIGHTNING} targets.',
+    );
+    expect(out.glossary).toContain('kr : 1 texte relancé sans libellés (balise perdue).');
+  });
+
+  it('une balise de tag perdue deux fois : la traduction est refusée, le tag nommé', async () => {
+    fakeDeepl(() => 'Coupé net, ');
+    const out = await autoTranslate(['Fatal got access to {D/EXTINCTION}.', 'Plain text.'], ['kr']);
+    expect(out.results[0].kr).toBeUndefined();
+    expect(out.results[1].kr).toBe('Coupé net,');
+    expect(out.glossary).toContain(
+      'kr, texte 1 : DeepL a perdu « {D/EXTINCTION} » — traduction refusée.',
+    );
   });
 
   it('un nom perdu par DeepL : la traduction du champ est refusée, et le journal le dit (R-042)', async () => {

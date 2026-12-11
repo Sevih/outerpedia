@@ -28,6 +28,7 @@
 import { type Lang } from '@/lib/i18n/config';
 import { IS_DEV } from '@/lib/admin/guard';
 import { resolveInlineBatch } from '@/lib/admin/inline-preview';
+import { getGlossaries } from '@/lib/data/glossaries';
 import type { InlineSegment } from '@/lib/parse-text';
 import {
   glossaryMatcher,
@@ -155,9 +156,17 @@ async function tagLabels(texts: string[], lang: Target): Promise<(fragment: stri
   const tags = [...new Set(texts.flatMap((t) => t.match(/\{[^}]+\}/g) ?? []))];
   if (!tags.length) return () => '';
   const segs = await resolveInlineBatch(tags, lang);
+  const elements = getGlossaries().elements;
   const labels = new Map(
     tags.map((tag, i) => {
-      const label = segs[i]?.length === 1 ? segmentLabel(segs[i][0]).trim() : '';
+      // Un élément prend le terme du jeu (« 수속성 ») : le libellé court du site
+      // (« 수 ») se lit « nombre » en kr, et DeepL écrivait « {E/Water}가지 ».
+      const element = /^\{E\/([^}|]+)\}$/.exec(tag)?.[1]?.trim().toLowerCase();
+      const label = element
+        ? (elements[element]?.[lang]?.trim() ?? '')
+        : segs[i]?.length === 1
+          ? segmentLabel(segs[i][0]).trim()
+          : '';
       return [tag, /\d/.test(label) ? '' : label];
     }),
   );
@@ -174,19 +183,17 @@ async function translateDeepL(
   const results: Translations[] = texts.map(() => ({}));
   const imposed = new Set<string>();
   const refused: string[] = [];
+  const retried: string[] = [];
 
   // Un appel par langue cible (DeepL ne traduit que vers une langue à la fois) :
   // libellés des tags et noms propres sont ceux de la langue.
-  for (const l of tgt) {
-    const names = glossary ? glossaryMatcher(glossary, l) : null;
-    const ctx: XmlCtx = { label: await tagLabels(texts, l), names };
-    const prepared = texts.map((t) => toDeeplXml(t, ctx));
-    for (const p of prepared) for (const n of p.names) imposed.add(n.en);
+  /** Un appel DeepL pour une langue : le XML rendu de chaque texte. */
+  const call = async (l: Target, xmls: string[]): Promise<string[]> => {
     const res = await fetch(`${host}/v2/translate`, {
       method: 'POST',
       headers: { Authorization: `DeepL-Auth-Key ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        text: prepared.map((p) => p.xml),
+        text: xmls,
         source_lang: 'EN',
         target_lang: DEEPL_LANG[l],
         tag_handling: 'xml',
@@ -196,33 +203,71 @@ async function translateDeepL(
     if (res.status === 456) throw new DeeplQuotaError('Quota DeepL épuisé');
     if (!res.ok) throw new Error(`DeepL ${res.status} : ${await res.text()}`);
     const data = (await res.json()) as { translations: { text: string }[] };
-    data.translations.forEach((tr, i) => {
-      // Un nom imposé dont la balise ne revient pas disparaîtrait en silence (le
-      // contrôle de l'enregistrement ne compare que les tags) : la traduction
-      // de ce champ est refusée, et le journal dit pourquoi (R-042).
-      const back = new Set([...tr.text.matchAll(DEEPL_PLACEHOLDER)].map((m) => Number(m[1])));
-      const lost = [...new Set(prepared[i].names.filter((n) => !back.has(n.i)).map((n) => n.en))];
+    return data.translations.map((tr) => tr.text);
+  };
+
+  for (const l of tgt) {
+    const names = glossary ? glossaryMatcher(glossary, l) : null;
+    const ctx: XmlCtx = { label: await tagLabels(texts, l), names };
+    let prepared = texts.map((t) => toDeeplXml(t, ctx));
+    for (const p of prepared) for (const n of p.names) imposed.add(n.en);
+    let out = await call(
+      l,
+      prepared.map((p) => p.xml),
+    );
+
+    // Une balise qui ne revient pas : DeepL a coupé ou avalé la fin du texte
+    // (kr de Deckard, 11/12 : la sortie s'arrêtait sur « 페이탈는 », la balise
+    // « 부활 불가 » et la fin de phrase perdues). Le texte repart une fois sans
+    // les libellés des tags ; toujours incomplet, sa traduction est refusée, et
+    // le journal nomme ce qui manque (R-042 pour un nom).
+    const lostIn = (i: number) => {
+      const back = new Set([...out[i].matchAll(DEEPL_PLACEHOLDER)].map((m) => Number(m[1])));
+      return prepared[i].tokens.map((_, n) => n).filter((n) => !back.has(n));
+    };
+    const retry = texts.map((_, i) => i).filter((i) => out[i] !== undefined && lostIn(i).length);
+    if (retry.length) {
+      const bare: XmlCtx = { label: () => '', names };
+      const again = retry.map((i) => toDeeplXml(texts[i], bare));
+      const second = await call(
+        l,
+        again.map((p) => p.xml),
+      );
+      prepared = prepared.slice();
+      out = out.slice();
+      retry.forEach((i, k) => {
+        prepared[i] = again[k];
+        out[i] = second[k];
+      });
+      retried.push(`${l} : ${plural(retry.length, 'texte')} relancé${retry.length > 1 ? 's' : ''} sans libellés (balise perdue).`); // prettier-ignore
+    }
+
+    out.forEach((text, i) => {
+      const lost = lostIn(i);
       if (lost.length) {
+        const what = lost.map(
+          (n) => prepared[i].names.find((x) => x.i === n)?.en ?? prepared[i].tokens[n],
+        );
         refused.push(
-          `${l}, texte ${i + 1} : DeepL a perdu ${lost.map((e) => `« ${e} »`).join(', ')} — traduction refusée.`,
+          `${l}, texte ${i + 1} : DeepL a perdu ${[...new Set(what)].map((e) => `« ${e} »`).join(', ')} — traduction refusée.`,
         );
         return;
       }
       // Déséchappe la prose PUIS réinsère les tags bruts (qui contiennent des `<>`).
-      const unglued = PLURAL_LANGS.has(l) ? tr.text.replace(GLUED_PLURAL, '$1') : tr.text;
-      const restored = xmlUnescape(unglued).replace(
+      const unglued = PLURAL_LANGS.has(l) ? text.replace(GLUED_PLURAL, '$1') : text;
+      results[i][l] = xmlUnescape(unglued).replace(
         DEEPL_PLACEHOLDER,
         (_, n: string) => prepared[i].tokens[Number(n)] ?? '',
       );
-      results[i][l] = restored;
     });
   }
-  const note = glossary
-    ? [
-        `noms propres du jeu : ${imposed.size} imposé${imposed.size > 1 ? 's' : ''} avec la traduction officielle.`,
-        ...refused,
-      ]
-    : [];
+  const note = [
+    ...(glossary
+      ? [`noms propres du jeu : ${imposed.size} imposé${imposed.size > 1 ? 's' : ''} avec la traduction officielle.`] // prettier-ignore
+      : []),
+    ...retried,
+    ...refused,
+  ];
   return { results, note };
 }
 
@@ -401,4 +446,9 @@ async function translateCores(texts: string[], targets: Lang[]): Promise<Transla
   }
   if (anthropicKey) return haiku();
   throw new Error('No key (DEEPL_API_KEY or ANTHROPIC_API_KEY) in .env.local / SOPS.');
+}
+
+/** « 1 texte », « 2 textes ». */
+function plural(n: number, word: string): string {
+  return `${n} ${word}${n > 1 ? 's' : ''}`;
 }
