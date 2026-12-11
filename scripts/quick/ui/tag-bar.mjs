@@ -105,6 +105,7 @@ export function installTagBar(env) {
         if (!r || typeof r !== 'object' || !Array.isArray(r.character))
           throw new Error('quick lancé avant ce code : le relancer');
         refs = r;
+        refsError = '';
       })
       .catch((e) => {
         refsError = `Refs illisibles : ${e instanceof Error ? e.message : e}`;
@@ -256,7 +257,11 @@ export function installTagBar(env) {
       const next = TOKENS.find((x) => x.type === tk.dataset.tk) ?? null;
       picker = picker?.type === next?.type ? null : next;
       query = '';
-      if (picker && !refs) void loadRefs();
+      // Refs absentes ou en échec : un nouveau clic retente (l'erreur s'efface pendant le chargement).
+      if (picker && !refs) {
+        refsError = '';
+        void loadRefs();
+      }
       draw();
       if (!picker) field?.focus();
       return;
