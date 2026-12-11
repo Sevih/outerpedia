@@ -139746,7 +139746,7 @@
     "desc": {
       "en": "Decreases damage taken from targets without Increased Accuracy by <color=#28d9ed>[Buff_V_event_monster_buff_530]</color>.\\nDecreases WG damage taken from targets without Increased Attack by <color=#28d9ed>[Buff_V_event_monster_buff_531]</color>.",
       "jp": "命中UPがない対象から受けるダメージが<color=#28d9ed>[Buff_V_event_monster_buff_530]</color>DOWNし、\\n攻撃力UPがない対象から受けるWGダメージが<color=#28d9ed>[Buff_V_event_monster_buff_531]</color>DOWNする。",
-      "kr": "명중 증가가 없는 대상에게 받는 피해가 <color=#28d9ed>[Buff_V_event_monster_buff_530]</color> 감소하고\\n공격력 증가가 없는 대상에게 받는 WG 피해가 <color=#28d9ed>[Buff_V_event_monster_buff_531]</color> 감소합니다.",
+      "kr": "효과 적중 증가가 없는 대상에게 받는 피해가 <color=#28d9ed>[Buff_V_event_monster_buff_530]</color> 감소하고\\n공격력 증가가 없는 대상에게 받는 WG 피해가 <color=#28d9ed>[Buff_V_event_monster_buff_531]</color> 감소합니다.",
       "zh": "受到的来自无命中提升效果目标的伤害减少<color=#28d9ed>[Buff_V_event_monster_buff_530]</color>；\\n受到的来自无攻击力提升效果目标的WG伤害减少<color=#28d9ed>[Buff_V_event_monster_buff_531]</color>。",
       "fr": "Diminution des DGT pris à partir de cibles sans Hausse de précision par <color=#28d9ed>[Buff_V_event_monster_buff_530]</color>..\\nDiminution des DGT de WG prélevés sur les cibles sans Accroître l'ATQ par <color=#28d9ed>[Buff_V_event_monster_buff_531]</color>.",
       "es": "Baja el daño recibido de los objetivos sin Aumento de Precisión en\\n<color=#28d9ed>[Buff_V_event_monster_buff_530]</color>. Baja el daño WG recibido de los objetivos sin Aumento de ATQ en <color=#28d9ed>[Buff_V_event_monster_buff_531]</color>."
@@ -270806,8 +270806,6 @@
       {
         "level": 1,
         "damageFactor": 1350,
-        "cool": 4,
-        "startCool": 3,
         "vars": {
           "event_monster_buff_606": {
             "c": "100%",

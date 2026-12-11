@@ -123566,7 +123566,7 @@
       "fr": "Idith",
       "es": "Idith"
     },
-    "type": "named",
+    "type": "monster",
     "race": "human",
     "class": "striker",
     "element": "earth",
@@ -210525,16 +210525,7 @@
     "pushBack": true,
     "pushUp": true,
     "buffImmune": ["BT_GOLDEN_CURSE", "BT_STONE", "BT_STUN", "BT_AGGRO"],
-    "immuneTooltips": ["104", "34", "35", "37"],
-    "rage": {
-      "trigger": "turn_count",
-      "steps": [
-        {
-          "value": 4,
-          "duration": 4
-        }
-      ]
-    }
+    "immuneTooltips": ["104", "34", "35", "37"]
   },
   "54600007": {
     "id": "54600007",
