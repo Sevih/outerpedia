@@ -60,9 +60,9 @@
       "characters": ["Anarky", "Aisla"],
       "reason": {
         "en": "Both provide a team-wide {B/COUNTERATTACK} buff. {P/Anarky} makes the team tankier with {B/BARRIER} and has access to {B/DUAL_ATTACK} on her {SK/Anarky|S1}, while {P/Aisla} reduces the boss's {S/PEN} with {EE/Aisla} and deals {D/FIXED_DAMAGE} on Skill Chains and Dual Attacks.",
-        "jp": "どちらもチーム全体に{B/COUNTERATTACK}バフを付与する。{P/Anarky}は{B/BARRIER}でチームの耐久力を高め、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動できる一方、{P/Aisla}は{EE/Aisla}でボスの{S/PEN}を低下させ、チェーンスキルやデュアルアタックで{D/FIXED_DAMAGE}を与える。",
-        "kr": "두 캐릭터 모두 팀 전체에 {B/COUNTERATTACK} 버프를 제공합니다. {P/Anarky}는 {B/BARRIER}로 팀의 내구력을 높여주고, {SK/Anarky|S1} 스킬을 통해 {B/DUAL_ATTACK}을 사용할 수 있는 반면, {P/Aisla}는 {EE/Aisla}로 보스의 {S/PEN}을 감소시키고, 스킬 체인 및 ‘듀얼 어택’ 시 {D/FIXED_DAMAGE}을 입힙니다.",
-        "zh": "两者都能为全队提供{B/COUNTERATTACK}增益效果。{P/Anarky}通过{B/BARRIER}提升了队伍的抗伤能力，并能在{SK/Anarky|S1}中触发{B/DUAL_ATTACK}；而{P/Aisla}则通过{EE/Aisla}降低BOSS的{S/PEN}，并在连携技能和双重攻击中造成{D/FIXED_DAMAGE}。",
+        "jp": "どちらもチーム全体に{B/COUNTERATTACK}バフを付与する。{P/Anarky}は{B/BARRIER}でチームの耐久力を高め、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動できる一方、{P/Aisla}は{EE/Aisla}でボスの{S/PEN}を低下させ、チェーンスキルや連携で{D/FIXED_DAMAGE}を与える。",
+        "kr": "두 캐릭터 모두 팀 전체에 {B/COUNTERATTACK} 버프를 제공합니다. {P/Anarky}는 {B/BARRIER}로 팀의 내구력을 높여주고, {SK/Anarky|S1} 스킬을 통해 {B/DUAL_ATTACK}을 사용할 수 있는 반면, {P/Aisla}는 {EE/Aisla}로 보스의 {S/PEN}을 감소시키고, 스킬 체인 및 협공 시 {D/FIXED_DAMAGE}을 입힙니다.",
+        "zh": "两者都能为全队提供{B/COUNTERATTACK}增益效果。{P/Anarky}通过{B/BARRIER}提升了队伍的抗伤能力，并能在{SK/Anarky|S1}中触发{B/DUAL_ATTACK}；而{P/Aisla}则通过{EE/Aisla}降低BOSS的{S/PEN}，并在连携技能和夹攻中造成{D/FIXED_DAMAGE}。",
         "fr": "Les deux confèrent à toute l'équipe un bonus de {B/COUNTERATTACK}. {P/Anarky} renforce la résistance de l'équipe grâce à {B/BARRIER} et peut bénéficier d'{B/DUAL_ATTACK} grâce à sa compétence {SK/Anarky|S1}, tandis qu'{P/Aisla} réduit la {S/PEN} du boss avec {EE/Aisla} et inflige des {D/FIXED_DAMAGE} lors des enchaînements de compétences et des attaques doubles.",
         "es": "Ambas proporcionan una mejora de {B/COUNTERATTACK} a todo el equipo. {P/Anarky} aumenta la resistencia del equipo con {B/BARRIER} y puede usar {B/DUAL_ATTACK} gracias a su habilidad {SK/Anarky|S1}, mientras que {P/Aisla} reduce la {S/PEN} del jefe con {EE/Aisla} e inflige {D/FIXED_DAMAGE} en las cadenas de habilidades y los ataques duales."
       }
