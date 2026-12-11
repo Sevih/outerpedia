@@ -22,7 +22,7 @@
     {
       "characters": ["Primine"],
       "reason": {
-        "en": "Her {B/DEBUFF_REMOVAL}, {B/IMMUNITY} and bonus {D/BT_WG_DMG} on her chain attack make her the best {C/Healer} option here.",
+        "en": "Her {B/DEBUFF_REMOVAL}, {B/IMMUNITY} and bonus {D/BT_WG_DMG} on her Skill Chain make her the best {C/Healer} option here.",
         "jp": "彼女の{B/DEBUFF_REMOVAL}能力、{B/IMMUNITY}、そしてチェーンアタック時の{D/BT_WG_DMG}のボーナスにより、彼女はここでの{C/Healer}として最適な選択肢となる。",
         "kr": "그녀의 {B/DEBUFF_REMOVAL}, {B/IMMUNITY}, 그리고 연쇄 공격 시 가해지는 추가 {D/BT_WG_DMG} 덕분에, 그녀는 이곳에서 최고의 {C/Healer} 선택지입니다.",
         "zh": "她{B/DEBUFF_REMOVAL}、{B/IMMUNITY}以及连击时额外造成的{D/BT_WG_DMG}，使她成为此处最佳的{C/Healer}选择。",
@@ -33,7 +33,7 @@
     {
       "characters": ["Poolside Trickster Regina"],
       "reason": {
-        "en": "{D/BT_WG_DMG} on her chain attack, good damage, and she can prevent Maxwell's resurrection with the {D/EXTINCTION} from her {SK/Poolside Trickster Regina|S1}.",
+        "en": "{D/BT_WG_DMG} on her Skill Chain, good damage, and she can prevent Maxwell's resurrection with the {D/EXTINCTION} from her {SK/Poolside Trickster Regina|S1}.",
         "jp": "チェーンアタックで{D/BT_WG_DMG}を与え、ダメージも高く、さらに{SK/Poolside Trickster Regina|S1}の{D/EXTINCTION}効果でマクスウェルの復活を阻止できる。",
         "kr": "연타 공격 시 {D/BT_WG_DMG}를 입히며, 피해량도 괜찮고, {SK/Poolside Trickster Regina|S1}의 {D/EXTINCTION} 효과로 맥스웰의 부활을 막을 수 있습니다.",
         "zh": "她的连击攻击具有{D/BT_WG_DMG}，伤害可观，而且她可以通过{SK/Poolside Trickster Regina|S1}的{D/EXTINCTION}效果阻止麦克斯威尔复活。",
@@ -55,7 +55,7 @@
     {
       "characters": ["Resonance Rin", "Lambda", "Fatal"],
       "reason": {
-        "en": "{E/Water} DPS options for the last spot: Resonance Rin has bonus {D/BT_WG_DMG} on her chain attack, while Lambda gives {B/BARRIER} to the whole team and Fatal got access to {D/EXTINCTION}",
+        "en": "{E/Water} DPS options for the last spot: Resonance Rin has bonus {D/BT_WG_DMG} on her Skill Chain, while Lambda gives {B/BARRIER} to the whole team and Fatal got access to {D/EXTINCTION}",
         "jp": "最後の枠の{E/Water}DPS候補：レゾナンス リンはチェーンアタックで{D/BT_WG_DMG}のボーナスが付く一方、ラムダはチーム全体に{B/BARRIER}を付与し、フェータルは{D/EXTINCTION}の能力を獲得した",
         "kr": "마지막 자리를 채울 {E/Water} 딜러 후보: 레조넌스 린은 체인 공격에 {D/BT_WG_DMG} 보너스가 있고, 람다는 팀 전체에 {B/BARRIER} 효과를 부여하며, 페이탈은 {D/EXTINCTION} 효과를 사용할 수 있습니다.",
         "zh": "最后一个位置的{E/Water}DPS人选：共鸣 琳的连击攻击附带{D/BT_WG_DMG}加成，而拉姆达能为全队提供{B/BARRIER}，法塔尔则拥有{D/EXTINCTION}能力",
