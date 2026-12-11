@@ -46,6 +46,9 @@ export async function previewGearReco(
     piece2: t('equip.set.2piece'),
     piece4: t('equip.set.4piece'),
     source: t('equip.detail.source'),
+    reactor: t('page.equipment.kind.reactor'),
+    module: t('page.equipment.kind.module'),
+    reactorElem: t('page.character.gear.reactor_elem'),
   };
   if (!IS_DEV || !builds.length) return { builds: [], labels };
 
