@@ -86,6 +86,35 @@ describe('buildGlossary', () => {
     expect(g.dropped).toMatchObject({ identical: 1, rejected: 1 });
   });
 
+  it('un nom composé entre si chacune de ses parties est sur une ligne du jeu (R-044)', () => {
+    const title = {
+      en: 'Resonance',
+      jp: 'レゾナンス',
+      kr: '레조넌스',
+      zh: '共鸣',
+      fr: 'Résonance',
+      es: 'Resonancia',
+    };
+    const full = {
+      en: 'Resonance Rin',
+      jp: 'レゾナンス リン',
+      kr: '레조넌스 린',
+      zh: '共鸣 琳',
+      fr: 'Résonance Rin',
+      es: 'Resonancia Rin',
+    };
+    const g = buildGlossary(
+      [{ category: 'character', name: full, parts: [title, RIN] }],
+      [title, RIN],
+    );
+    expect(g.entries.kr).toEqual([['Resonance Rin', '레조넌스 린']]);
+    const without = buildGlossary(
+      [{ category: 'character', name: full, parts: [title, RIN] }],
+      [RIN],
+    );
+    expect(without.entries.kr).toEqual([]);
+  });
+
   it('une langue vide : le nom n’entre pas', () => {
     const g = buildGlossary([c('monster', { ...MAXWELL, es: '' })], [MAXWELL]);
     expect(g.entries.es).toEqual([]);
@@ -164,6 +193,10 @@ describe.skipIf(!HAS_GAMEDATA)('loadGlossary — tables du jeu', () => {
       [...kr.keys()].filter((en) => /^(Adds|Grants|Increases|Reduces|Removes|Inflicts) /.test(en)),
     ).toEqual([]);
     expect(kr.has('Please Die')).toBe(true);
+    // R-044 : le nom complet d'un perso à titre, comme le site l'affiche.
+    expect(kr.get('Resonance Rin')).toBe('레조넌스 린');
+    expect(new Map(entries.fr).get('Demiurge Lambda')).toBe('Démiurge Lambda');
+    expect(kr.has('Core Fusion Epsilon')).toBe(true);
     expect(counts.character).toBeGreaterThan(90);
     expect(counts.monster).toBeGreaterThan(250);
     expect(counts.equipment).toBeGreaterThan(200);

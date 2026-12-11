@@ -38,6 +38,11 @@ export type GlossaryCategory = (typeof GLOSSARY_CATEGORIES)[number];
 export interface GlossaryCandidate {
   category: GlossaryCategory;
   name: Partial<LangDict>;
+  /**
+   * Un nom COMPOSÉ (« Resonance Rin » = titre + nom) n'a pas de ligne à lui dans
+   * les tables : chacune de ses parties doit y avoir la sienne (R-044).
+   */
+  parts?: Array<Partial<LangDict>>;
 }
 
 export interface Glossary {
@@ -97,6 +102,8 @@ export function buildGlossary(
   // Par nom anglais (casse ignorée : une entrée DeepL est unique) : ses
   // traductions vues, et la première catégorie qui l'a proposé.
   const byEn = new Map<string, { en: string; tuples: Set<string>; category: GlossaryCategory }>();
+  // Un nom composé est validé par ses parties : tuple du nom → tuples des parties.
+  const composed = new Map<string, string[]>();
   let rejected = 0;
   for (const c of candidates) {
     const t = tuple(c.name);
@@ -111,6 +118,11 @@ export function buildGlossary(
     const seen = byEn.get(k) ?? { en: t[0], tuples: new Set<string>(), category: c.category };
     seen.tuples.add(t.join('\t'));
     byEn.set(k, seen);
+    if (c.parts)
+      composed.set(
+        t.join('\t'),
+        c.parts.map((p) => tuple(p)?.join('\t') ?? ''),
+      );
   }
 
   const entries = Object.fromEntries(
@@ -132,7 +144,7 @@ export function buildGlossary(
       dropped.identical += 1;
       continue;
     }
-    if (!inGame.has(key)) {
+    if (!inGame.has(key) && !composed.get(key)?.every((p) => inGame.has(p))) {
       dropped.absent += 1;
       continue;
     }
@@ -216,9 +228,35 @@ const SOURCES: Array<{ file: string; category: GlossaryCategory }> = [
   { file: 'monster-skills.json', category: 'skill' },
 ];
 
+/**
+ * Le nom complet d'un perso à titre, tel que le site l'affiche
+ * (`characterDisplayName` : « titre nom », titre = « Core Fusion » ou le surnom
+ * quand `showNickName`), ou `null` sans titre. Imposé avant le nom nu, plus
+ * court : sans lui, DeepL traduisait le titre librement et le séparait du nom
+ * (kr « 레조넌스 … 린는 », jp « レゾナンスのリン », R-044).
+ */
+function titledCharacter(
+  it: unknown,
+  fusionTitle: Partial<LangDict> | undefined,
+): GlossaryCandidate | null {
+  const c = (it ?? {}) as { name?: Partial<LangDict>; nickname?: Partial<LangDict>; showNickName?: boolean; originalCharacter?: string }; // prettier-ignore
+  const title = c.originalCharacter ? fusionTitle : c.showNickName ? c.nickname : undefined;
+  if (!c.name || !title) return null;
+  const name = Object.fromEntries(
+    GAME_LANGS.map((l) => [
+      l,
+      title[l]?.trim() && c.name?.[l]?.trim() ? `${title[l].trim()} ${c.name[l].trim()}` : '',
+    ]),
+  ) as Partial<LangDict>;
+  return { category: 'character', name, parts: [title, c.name] };
+}
+
 /** Les candidats de `data/generated` (racine : le dépôt où quick tourne). */
 export function readGlossaryCandidates(root = process.cwd()): GlossaryCandidate[] {
   const out: GlossaryCandidate[] = [];
+  const glossaries = JSON.parse(
+    readFileSync(resolve(root, 'data/generated/glossaries.json'), 'utf8'),
+  ) as { fusionTitle?: Partial<LangDict> };
   for (const { file, category } of SOURCES) {
     const data = JSON.parse(readFileSync(resolve(root, 'data/generated', file), 'utf8')) as unknown;
     const items = Array.isArray(data) ? data : Object.values(data as Record<string, unknown>);
@@ -229,6 +267,8 @@ export function readGlossaryCandidates(root = process.cwd()): GlossaryCandidate[
       // Turn ») : ce ne sont pas des noms propres (R-040).
       if (category === 'skill' && typeof type === 'string' && type.startsWith('burst')) continue;
       if (name && typeof name === 'object') out.push({ category, name: name as Partial<LangDict> });
+      const titled = category === 'character' ? titledCharacter(it, glossaries.fusionTitle) : null;
+      if (titled) out.push(titled);
     }
   }
   return out;
