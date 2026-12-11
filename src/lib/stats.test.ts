@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   currentStatSlug,
   LEGACY_STAT_SLUGS,
+  REACTOR_LINES,
   STAT_ABBR,
+  STAT_ICON,
   statAbbr,
   statIconSprite,
   statOptionView,
@@ -12,6 +14,7 @@ import { STAT_TYPE_SLUGS } from '@/../datagen/lib/stats';
 import { fillPlaceholders, optionStatLabel } from '@/lib/data/equipment';
 import { fillValuePlaceholders } from '@/../datagen/lib/placeholders';
 import { getEquipmentPools } from '@/lib/data/equipment-pools';
+import { getChaosReactorFile } from '@/lib/data/equipment-chaos';
 
 describe('statAbbr', () => {
   it('rend l’abréviation canonique d’un slug connu', () => {
@@ -151,5 +154,23 @@ describe('fillPlaceholders (site) — la règle du module partagé, couleur par 
     const tpl = '[Value] [+Value] [-Value] [Rate] [Turn] [+Turn] [Value2] [Turn2] [Value4]';
     expect(fillPlaceholders(tpl, v)).toBe(fillValuePlaceholders(tpl, v, true));
     expect(fillPlaceholders(tpl, v, false)).toBe(fillValuePlaceholders(tpl, v, false));
+  });
+});
+
+describe('REACTOR_LINES — les jetons de reco du Réacteur Chaos', () => {
+  it('couvrent exactement les lignes du pool 32000 (une ligne ajoutée par un patch fait échouer)', () => {
+    const pool = getChaosReactorFile().pools['32000'];
+    const fromPool = new Set(
+      pool.map((o) =>
+        o.kind === 'element'
+          ? `ELEM ${statOptionView(o.stat, 'flat').key}|${o.stat}|element`
+          : `${statOptionView(o.stat, o.applying === 'OAT_RATE' ? 'rate' : 'flat').key}|${o.stat}|stat`,
+      ),
+    );
+    expect(new Set(REACTOR_LINES.map((l) => `${l.key}|${l.stat}|${l.kind}`))).toEqual(fromPool);
+  });
+
+  it('chaque jeton a son icône de stat', () => {
+    expect(REACTOR_LINES.filter((l) => !STAT_ICON[l.key]).map((l) => l.key)).toEqual([]);
   });
 });

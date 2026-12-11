@@ -20,6 +20,8 @@ let gear = {
   presets: { talismans: {}, sets: {}, substats: {} },
   options: { weapons: [], amulets: [], talismans: [], sets: [] },
   langs: { default: 'en', main: [], extra: [] },
+  // Les pièces Chaos : jetons du Réacteur, effets de Module (`gearRecoState`).
+  chaos: { reactor: [], modules: [] },
 };
 let gChar = null; // le perso de la fiche (`id`, `name`, `class`), une fois ses builds lus
 let gLoads = 0; // la dernière lecture partie : une réponse plus ancienne est ignorée
@@ -47,7 +49,17 @@ const gPv = {
   shut: new Set(), // les aperçus repliés : le temps de la page, rien n'est retenu
 };
 const G_PV_DELAY = 400;
-const G_KEYS = ['name', 'weapons', 'amulets', 'talismans', 'sets', 'substats', 'note'];
+const G_KEYS = [
+  'name',
+  'weapons',
+  'amulets',
+  'talismans',
+  'sets',
+  'substats',
+  'reactor',
+  'module',
+  'note',
+];
 const G_LISTS = ['weapons', 'amulets', 'talismans', 'sets'];
 const G_SLOTS = {
   name: 'Nom',
@@ -56,6 +68,8 @@ const G_SLOTS = {
   talismans: 'Talismans',
   sets: 'Sets',
   substats: 'Substats',
+  reactor: 'Réacteur Chaos',
+  module: 'Module Chaos',
   note: 'Note',
 };
 const gLangs = () => [...gear.langs.main, ...gear.langs.extra];
@@ -81,6 +95,8 @@ function gFromDisk(disk, pieces) {
       preset: disk.substats?.startsWith('$') ? disk.substats.slice(1) : '',
       text: pieces.substats ?? '',
     },
+    reactor: disk.reactor ?? '',
+    module: [...(disk.module ?? [])],
     note: { ...(disk.note ?? {}) },
     noteKeys: Object.keys(disk.note ?? {}),
     // L'anglais dont datent les traductions : celui du disque, puis celui de
@@ -98,6 +114,8 @@ const gNewBuild = () => ({
   tal: { preset: '', pieces: [] },
   sets: [],
   sub: { preset: '', text: '' },
+  reactor: '',
+  module: [],
   note: {},
   noteKeys: [],
   noteAt: '',
@@ -122,6 +140,8 @@ function gToBuild(b) {
         : { pieces: c.pieces.map((p) => ({ set: p.set, count: p.count })) },
     ),
     substats: b.sub.preset ? `$${b.sub.preset}` : b.sub.text,
+    reactor: b.reactor,
+    module: [...b.module],
     note: Object.fromEntries(
       // Les langues du disque dans leur ordre, les nouvelles dans celui du site.
       [...new Set([...b.noteKeys, ...gLangs()])]
@@ -131,7 +151,7 @@ function gToBuild(b) {
   };
   const filled = (key) =>
     key === 'name' ||
-    (G_LISTS.includes(key)
+    (G_LISTS.includes(key) || key === 'module'
       ? all[key].length > 0 || b.keys.includes(key)
       : key === 'note'
         ? Object.keys(all.note).length > 0
@@ -275,11 +295,36 @@ function gIssues(b) {
   });
   if (b.sub.preset && !Object.hasOwn(presets.substats, b.sub.preset))
     add('substats', `preset inconnu « $${b.sub.preset} »`);
+  for (const message of gReactorIssues(b.reactor)) add('reactor', message);
+  b.module.forEach((e, i) => {
+    const o = gModule(e);
+    if (!o) add('module', `effet inconnu « ${e} »`, i);
+    else if (gChar && o.class !== gChar.class) add('module', `effet d’un module ${o.class}`, i);
+  });
   const def = gear.langs.default;
   if (Object.values(b.note).some(Boolean) && !b.note[def])
     add('note', `pas de texte « ${def} », la langue de repli`);
   return [...out, ...gServer.filter((x) => x.k === b.k)];
 }
+
+/** Les écarts d'un ordre de Réacteur : jeton vide, inconnu ou cité deux fois. */
+function gReactorIssues(text) {
+  if (!text) return [];
+  if (text.startsWith('$')) return ['pas de preset de Réacteur'];
+  const out = [];
+  const seen = new Set();
+  for (const raw of text.split(/[>=]/)) {
+    const token = raw.trim();
+    if (!token) out.push('jeton vide (un « > » ou « = » de trop)');
+    else if (!gear.chaos.reactor.includes(token)) out.push(`ligne inconnue « ${token} »`);
+    else if (seen.has(token)) out.push(`« ${token} » cité deux fois`);
+    seen.add(token);
+  }
+  return out;
+}
+const gModule = (id) => gear.chaos.modules.find((o) => o.id === id);
+/** « UO_MODULE_ATTACKER_02 » → « ATTACKER 02 », l'étiquette courte d'une bascule. */
+const gModuleShort = (id) => id.replace(/^UO_MODULE_/, '').replace(/_/g, ' ');
 
 const gIssueText = (x) =>
   `${G_SLOTS[x.slot] ?? 'Build'}${x.index === undefined ? '' : ` ${x.index + 1}`} : ${x.message}`;
@@ -457,10 +502,16 @@ function gCard(b) {
       '',
     )}<div class="g-foot"><button class="btn ghost sm" type="button" data-act="pick" data-slot="sets" aria-haspopup="dialog" title="Un set principal, seul (4 pièces) ou avec des secondaires (un combo 2 + 2 par secondaire). Remplace les combos du build.">Composer un mix…</button>${iss('sets')}</div></div>`;
 
-  const text = (t, lang) =>
-    t === 'name' ? now.name : t === 'sub' ? (now.substats ?? '') : (now.note?.[lang] ?? '');
-  const was = (t, lang) =>
-    t === 'name' ? base.name : t === 'sub' ? (base.substats ?? '') : (base.note?.[lang] ?? '');
+  const field = (bld, t, lang) =>
+    t === 'name'
+      ? bld.name
+      : t === 'sub'
+        ? (bld.substats ?? '')
+        : t === 'reactor'
+          ? (bld.reactor ?? '')
+          : (bld.note?.[lang] ?? '');
+  const text = (t, lang) => field(now, t, lang);
+  const was = (t, lang) => field(base, t, lang);
   const cls = (t, lang, bad) =>
     [base && text(t, lang) !== was(t, lang) && 'dirty', bad && 'refused'].filter(Boolean).join(' ');
 
@@ -475,6 +526,31 @@ function gCard(b) {
       bad: badSlot('substats'),
     })}<input data-t="sub" class="${[cls('sub'), b.sub.preset && 'g-dim'].filter(Boolean).join(' ')}" value="${esc(b.sub.text)}" placeholder="ATK>CHC=CHD>SPD" aria-label="Ordre des substats" /></div>
     <p class="g-ro" data-twin>${b.sub.preset ? '' : gTwinText(gTwin.substats(b.sub.text))}</p></div>`;
+
+  // Le Réacteur : l'ordre de ses lignes, saisi comme les substats ; un jeton
+  // cliqué s'ajoute à la fin (« > »). Le Module : les effets de la classe du
+  // perso en bascules, dans l'ordre où on les active (le premier préféré) ; un
+  // effet hors classe ou inconnu (le disque en porterait) reste, en rouge.
+  const reactorSlot = `<div class="${slotClass('reactor')}"><h3>${G_SLOTS.reactor}${iss('reactor')}</h3>
+    <div class="g-piece g-sub"><input data-t="reactor" class="${cls('reactor', undefined, badSlot('reactor'))}" value="${esc(b.reactor)}" placeholder="ELEM DMG UP%>ATK%>CHD" aria-label="Ordre des lignes du Réacteur" /></div>
+    <div class="g-stats" role="group" aria-label="Ajouter une ligne au Réacteur">${gear.chaos.reactor
+      .map(
+        (tok) =>
+          `<button class="g-stat" type="button" data-act="reactor-add" data-tok="${esc(tok)}" title="Ajouter à la fin de l’ordre">${esc(tok)}</button>`,
+      )
+      .join('')}</div>
+    <p class="g-ro">ELEM : la ligne de l’élément de l’ennemi visé (bonus contre une cible de cet élément).</p></div>`;
+  const own = gear.chaos.modules.filter((o) => !gChar || o.class === gChar.class);
+  const modTog = (id, label, out) => {
+    const rank = b.module.indexOf(id);
+    return `<button class="g-stat g-mod${out ? ' out' : ''}" type="button" data-act="module" data-effect="${esc(id)}" aria-pressed="${rank >= 0}" title="${esc(label)}">${rank >= 0 ? `<b>${rank + 1}</b> ` : ''}${out ? '⚠ ' : ''}${esc(gModuleShort(id))}<span class="g-mod-d">${esc(label)}</span></button>`;
+  };
+  const moduleSlot = `<div class="${slotClass('module')}"><h3>${G_SLOTS.module}${
+    gChar ? `<span class="badge off">${esc(gChar.class)}</span>` : ''
+  }${iss('module')}</h3><div class="g-stats g-mods${badSlot('module') ? ' refused' : ''}" role="group" aria-label="Effets de module visés, dans l’ordre de préférence">${b.module
+    .filter((id) => !own.some((o) => o.id === id))
+    .map((id) => modTog(id, gModule(id)?.label ?? 'effet inconnu', true))
+    .join('')}${own.map((o) => modTog(o.id, o.label, false)).join('')}</div></div>`;
 
   // Le saut de ligne après `<textarea>` est mangé par le navigateur : sans
   // lui, c'est celui d'une note qui commence par une ligne vide qui le serait.
@@ -515,6 +591,8 @@ function gCard(b) {
     <div class="g-grid">
       <div class="g-col">${picks('weapons', 'arme')}${picks('amulets', 'amulette')}</div>
       <div class="g-col">${talismans}${sets}${substats}</div>
+      <div class="g-col">${reactorSlot}</div>
+      <div class="g-col">${moduleSlot}</div>
       ${note}
     </div>
     ${gPvBlock(b)}
@@ -763,15 +841,24 @@ function gOnInput(e) {
     card.querySelector('[data-act="free"][data-slot="substats"]')?.remove();
     el.classList.remove('g-dim');
     card.querySelector('[data-twin]').textContent = gTwinText(gTwin.substats(b.sub.text));
-  } else b.note[lang] = el.value.trim() ? el.value : '';
+  } else if (t === 'reactor') b.reactor = el.value.trim();
+  else b.note[lang] = el.value.trim() ? el.value : '';
 
   const issues = gIssues(b);
   const base = gBase.get(b.k)?.build;
   const now = gToBuild(b);
-  const was = t === 'name' ? base?.name : t === 'sub' ? base?.substats : base?.note?.[lang];
-  const is = t === 'name' ? now.name : t === 'sub' ? now.substats : now.note?.[lang];
+  const pick = (bld) =>
+    t === 'name'
+      ? bld?.name
+      : t === 'sub'
+        ? bld?.substats
+        : t === 'reactor'
+          ? bld?.reactor
+          : bld?.note?.[lang];
+  const was = pick(base);
+  const is = pick(now);
   el.classList.toggle('dirty', Boolean(base) && (is ?? '') !== (was ?? ''));
-  const key = t === 'sub' ? 'substats' : 'note';
+  const key = t === 'sub' ? 'substats' : t === 'reactor' ? 'reactor' : 'note';
   el.closest('.g-slot')?.classList.toggle(
     'dirty',
     Boolean(base) && JSON.stringify(now[key] ?? null) !== JSON.stringify(base[key] ?? null),
@@ -779,6 +866,10 @@ function gOnInput(e) {
   card.querySelector('[data-t="name"]').classList.toggle(
     'refused',
     issues.some((x) => x.slot === 'name'),
+  );
+  card.querySelector('[data-t="reactor"]').classList.toggle(
+    'refused',
+    issues.some((x) => x.slot === 'reactor'),
   );
   card.querySelector(`[data-t="note"][data-lang="${gear.langs.default}"]`).classList.toggle(
     'refused',
@@ -950,11 +1041,29 @@ function gOnClick(e) {
   // texte pour départ, comme le premier choix de leur menu.
   else if (act === 'free') b.sub = { preset: '', text: b.sub.text };
   else if (act === 'rm-combo') b.sets.splice(c, 1);
+  // Un jeton de Réacteur : ajouté à la fin de l'ordre (« > »).
+  else if (act === 'reactor-add')
+    b.reactor = b.reactor ? `${b.reactor}>${el.dataset.tok}` : el.dataset.tok;
+  // Un effet de Module : actif, il se retire ; sinon il prend le rang suivant.
+  else if (act === 'module') {
+    const { effect } = el.dataset;
+    b.module = b.module.includes(effect)
+      ? b.module.filter((x) => x !== effect)
+      : [...b.module, effect];
+  }
   gRedraw(b);
   // La carte est redessinée : la bascule cliquée reprend le focus (clavier).
   if (act === 'stat')
     [...gCardEl(b).querySelectorAll(`[data-act="stat"][data-slot="${slot}"][data-i="${i}"]`)]
       .find((x) => x.dataset.stat === el.dataset.stat)
+      ?.focus();
+  if (act === 'module')
+    [...gCardEl(b).querySelectorAll('[data-act="module"]')]
+      .find((x) => x.dataset.effect === el.dataset.effect)
+      ?.focus();
+  if (act === 'reactor-add')
+    [...gCardEl(b).querySelectorAll('[data-act="reactor-add"]')]
+      .find((x) => x.dataset.tok === el.dataset.tok)
       ?.focus();
 }
 
@@ -977,7 +1086,8 @@ async function gLoad(char, at = 0) {
     log([s.error], false);
     return false;
   }
-  gear = s;
+  // Un état sans pièces Chaos (un serveur d'avant) : listes vides.
+  gear = { ...s, chaos: s.chaos ?? { reactor: [], modules: [] } };
   gChar = char;
   gBuilds = s.disk.map((disk, i) => gFromDisk(disk, s.builds[i]));
   gBase = new Map(

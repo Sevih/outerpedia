@@ -42,6 +42,17 @@ export interface GearBuild {
   sets?: SetCombo[];
   /** Priorité de substats (« ATK>CHC=CHD>SPD ») ou preset (`$dps`). */
   substats?: string;
+  /**
+   * Réacteur Chaos : priorité de ses lignes, même syntaxe que `substats`
+   * (« ELEM DMG UP%>ATK%=CHD »), jetons de `REACTOR_LINES` (src/lib/stats.ts).
+   * Pas de preset : le `$` est réservé.
+   */
+  reactor?: string;
+  /**
+   * Module Chaos : effets visés, ids du jeu (« UO_MODULE_ATTACKER_01 »), liste OU
+   * ordonnée (le premier préféré). Le module est celui de la classe du perso.
+   */
+  module?: string[];
   note?: LocalizedText;
 }
 
@@ -87,6 +98,8 @@ export const gearBuildSchema: Schema = {
     talismans: { kind: 'array', of: { kind: 'string' }, optional: true },
     sets: { kind: 'array', of: setComboSchema, optional: true },
     substats: { kind: 'string', optional: true },
+    reactor: { kind: 'string', optional: true },
+    module: { kind: 'array', of: { kind: 'string' }, optional: true },
     note: { kind: 'record', of: { kind: 'string' }, optional: true },
   },
 };

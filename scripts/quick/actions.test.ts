@@ -228,6 +228,7 @@ import {
   characterRoster,
   characterSheetState,
   checkGearBuilds,
+  moduleEffectOptions,
   comicLangOf,
   commitPaths,
   gitDirtyFiles,
@@ -2346,6 +2347,11 @@ const CATALOG: GearCatalog = {
     sets: { four: [{ set: 's1', count: 4 }] },
     substats: { dps: 'ATK>CHC>SPD' },
   },
+  moduleEffects: new Map([
+    ['UO_MODULE_ATTACKER_01', 'striker'],
+    ['UO_MODULE_ATTACKER_02', 'striker'],
+    ['UO_MODULE_PRIEST_01', 'healer'],
+  ]),
 };
 
 const BUILD: GearBuild = {
@@ -2397,6 +2403,57 @@ describe('checkGearBuilds — références', () => {
       [1, 'sets', 2],
       [1, 'substats', undefined],
     ]);
+  });
+
+  it('Réacteur et Module : lignes du Réacteur, effets de la classe du perso', () => {
+    const chaos = {
+      ...BUILD,
+      reactor: 'ELEM DMG UP%>ATK%=CHD>DMG UP%',
+      module: ['UO_MODULE_ATTACKER_02', 'UO_MODULE_ATTACKER_01'],
+    };
+    expect(checkGearBuilds([chaos], CATALOG, 'striker')).toEqual([]);
+
+    const issues = checkGearBuilds(
+      [
+        {
+          name: 'Chaos',
+          reactor: 'ATK%>SPD>>ATK%',
+          module: [
+            'UO_MODULE_PRIEST_01',
+            '',
+            'UO_MODULE_NOPE',
+            'UO_MODULE_ATTACKER_01',
+            'UO_MODULE_ATTACKER_01',
+          ],
+        },
+        { name: 'Preset', reactor: '$dps' },
+      ],
+      CATALOG,
+      'striker',
+    );
+    expect(issues.map(({ build, slot, index, message }) => [build, slot, index, message])).toEqual([
+      [0, 'reactor', undefined, expect.stringContaining('ligne inconnue « SPD »')],
+      [0, 'reactor', undefined, expect.stringContaining('jeton vide')],
+      [0, 'reactor', undefined, '« ATK% » cité deux fois'],
+      [0, 'module', 0, expect.stringContaining('module healer, le perso est striker')],
+      [0, 'module', 1, 'effet non choisi'],
+      [0, 'module', 2, 'effet inconnu « UO_MODULE_NOPE »'],
+      [0, 'module', 4, '« UO_MODULE_ATTACKER_01 » cité deux fois'],
+      [1, 'reactor', undefined, 'pas de preset de Réacteur'],
+    ]);
+  });
+
+  it('les effets de Module : un par id, sa classe, son libellé anglais au plus fort', () => {
+    const opts = moduleEffectOptions();
+    expect(opts).toHaveLength(20);
+    expect(new Set(opts.map((o) => o.class))).toEqual(
+      new Set(['striker', 'defender', 'ranger', 'mage', 'healer']),
+    );
+    expect(opts.find((o) => o.id === 'UO_MODULE_ATTACKER_01')).toEqual({
+      id: 'UO_MODULE_ATTACKER_01',
+      class: 'striker',
+      label: 'Increases Ultimate Skill damage by 50%.',
+    });
   });
 
   it('ne refuse PAS une stat principale hors du pool (le fichier en porte)', () => {
@@ -2457,6 +2514,7 @@ describe('recos du fichier — lues, jamais écrites', () => {
     talismans: ids(state.options.talismans),
     sets: ids(state.options.sets),
     presets,
+    moduleEffects: new Map(state.chaos.modules.map((o) => [o.id, o.class])),
   };
 
   it('le contrôle ne refuse AUCUN build existant (sinon son perso ne s’enregistre plus)', () => {

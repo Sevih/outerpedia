@@ -3379,6 +3379,14 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
           options: GEAR_OPTIONS,
           langs: { default: 'en', main: ['en', 'fr', 'es'], extra: ['jp', 'kr', 'zh'] },
           statIcons: {},
+          chaos: {
+            reactor: ['ELEM DMG UP%', 'ATK%', 'CHD'],
+            modules: [
+              { id: 'UO_MODULE_ATTACKER_01', class: 'striker', label: 'Ultimate +50%.' },
+              { id: 'UO_MODULE_ATTACKER_02', class: 'striker', label: 'Dual Attack +50%.' },
+              { id: 'UO_MODULE_MAGE_01', class: 'mage', label: 'AoE +50%.' },
+            ],
+          },
           id,
           disk: builds,
           builds: builds.map(gearPieces),
@@ -6767,6 +6775,53 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     ]);
     expect(page.subs()[5][3]).toBe('');
     expect(page.posted()).toHaveLength(1);
+  });
+
+  it('Gear reco : Réacteur et Module Chaos — jetons ajoutés à l’ordre, effets de la classe dans l’ordre des clics', async () => {
+    const page = await geared();
+    // Le Module ne propose que les effets de la classe du perso (striker).
+    const toggles = () =>
+      page
+        .all('#g-list [data-act="module"]')
+        .map((b) => [b.dataset.effect, b.getAttribute('aria-pressed')]);
+    expect(toggles()).toEqual([
+      ['UO_MODULE_ATTACKER_01', 'false'],
+      ['UO_MODULE_ATTACKER_02', 'false'],
+    ]);
+    const tok = (t: string) =>
+      page.all('#g-list [data-act="reactor-add"]').find((b) => b.dataset.tok === t)!;
+    tok('ELEM DMG UP%').click();
+    tok('CHD').click();
+    const mod = (e: string) =>
+      page.all('#g-list [data-act="module"]').find((b) => b.dataset.effect === e)!;
+    mod('UO_MODULE_ATTACKER_02').click();
+    mod('UO_MODULE_ATTACKER_01').click();
+    expect(toggles()).toEqual([
+      ['UO_MODULE_ATTACKER_01', 'true'],
+      ['UO_MODULE_ATTACKER_02', 'true'],
+    ]);
+    // Un jeton inconnu tapé à la main : l'erreur retient l'envoi.
+    const reactor = () => page.all('#g-list [data-t="reactor"]')[0] as unknown as HTMLInputElement;
+    expect(reactor().value).toBe('ELEM DMG UP%>CHD');
+    page.type(reactor(), 'ELEM DMG UP%>SPD');
+    expect(page.card().textContent).toContain('ligne inconnue « SPD »');
+    page.type(reactor(), 'ELEM DMG UP%>CHD');
+
+    await page.gearSave();
+    const [speed, crit] = gearDisk()[AER];
+    expect(page.gearPosted()).toEqual([
+      {
+        id: AER,
+        builds: [
+          {
+            ...speed,
+            reactor: 'ELEM DMG UP%>CHD',
+            module: ['UO_MODULE_ATTACKER_02', 'UO_MODULE_ATTACKER_01'],
+          },
+          crit,
+        ],
+      },
+    ]);
   });
 
   it('Gear reco : un anglais corrigé puis ENREGISTRÉ — « Traduire » n’a rien à faire, « Tout retraduire » réécrit ses cinq langues', async () => {

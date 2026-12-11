@@ -354,7 +354,8 @@ import { getT } from '@/i18n';
 import { bulletSegments, type BulletSegment } from '@/lib/changelog-bullets';
 import { localePath } from '@/lib/navigation';
 import { TAG_REGEX, checkText, type InlineSegment } from '@/lib/parse-text';
-import { STAT_ICON, statAbbr } from '@/lib/stats';
+import { REACTOR_LINES, STAT_ICON, statAbbr } from '@/lib/stats';
+import { getChaosModuleFile } from '@/lib/data/equipment-chaos';
 import { transcendenceFullSteps, transcendenceLabel } from '@/lib/transcendence';
 import type { EffectOption, KitEditorCard, KitExtras } from '@/lib/admin/character-kit';
 import type { KitChip } from '@/lib/admin/monster-kit';
@@ -3781,7 +3782,16 @@ const GEAR_RECO_PATH = 'data/curated/gear-reco.json';
 const NOTE_LANGS: readonly Lang[] = ['en', 'fr', 'es'];
 
 /** Où une erreur se montre dans un build. */
-export type GearSlot = 'name' | 'weapons' | 'amulets' | 'talismans' | 'sets' | 'substats' | 'note';
+export type GearSlot =
+  | 'name'
+  | 'weapons'
+  | 'amulets'
+  | 'talismans'
+  | 'sets'
+  | 'substats'
+  | 'reactor'
+  | 'module'
+  | 'note';
 
 const GEAR_SLOT_LABELS: Record<GearSlot, string> = {
   name: 'nom',
@@ -3790,6 +3800,8 @@ const GEAR_SLOT_LABELS: Record<GearSlot, string> = {
   talismans: 'talismans',
   sets: 'sets',
   substats: 'substats',
+  reactor: 'réacteur',
+  module: 'module',
   note: 'note',
 };
 
@@ -3812,6 +3824,39 @@ export interface GearCatalog {
   talismans: ReadonlySet<string>;
   sets: ReadonlySet<string>;
   presets: GearPresets;
+  /** Les effets de Module Chaos (`UO_MODULE_*`) → la classe de leur module. */
+  moduleEffects: ReadonlyMap<string, string>;
+}
+
+/** Un effet de Module Chaos, tel que l'éditeur le propose. */
+export interface ModuleEffectOption {
+  id: string;
+  class: string;
+  /** Sa description anglaise au plus fort palier (niveau 1), sans balises de couleur. */
+  label: string;
+}
+
+/**
+ * Les effets de Module Chaos, un par id, dans l'ordre du jeu : chaque module
+ * ne porte qu'un effet, tiré dans le groupe de sa classe (`chaos-module.json`).
+ * Le libellé vient du groupe le plus large de l'effet (le module Legendary),
+ * au niveau 1, le plus fort.
+ */
+export function moduleEffectOptions(): ModuleEffectOption[] {
+  const file = getChaosModuleFile();
+  const classOf = new Map(file.items.map((it) => [it.optionGroup, it.class]));
+  const groups = Object.entries(file.groups).sort(([, a], [, b]) => b.length - a.length);
+  const out = new Map<string, ModuleEffectOption>();
+  for (const [group, options] of groups) {
+    const cls = classOf.get(group);
+    if (!cls) continue;
+    for (const o of [...options].sort((a, b) => a.level - b.level)) {
+      if (out.has(o.effect)) continue;
+      const label = (o.desc.en ?? '').replace(/<\/?color[^>]*>/g, '');
+      out.set(o.effect, { id: o.effect, class: cls, label });
+    }
+  }
+  return [...out.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
 function gearCatalog(): GearCatalog {
@@ -3823,6 +3868,7 @@ function gearCatalog(): GearCatalog {
     talismans: ids(options.talismans),
     sets: ids(options.sets),
     presets: loadGearPresets(),
+    moduleEffects: new Map(moduleEffectOptions().map((o) => [o.id, o.class])),
   };
 }
 
@@ -3927,11 +3973,17 @@ export function gearRecoState(id?: string) {
       extra: LANGS.filter((l) => !NOTE_LANGS.includes(l)),
     },
     statIcons: STAT_ICON,
+    // Les pièces Chaos : les jetons du Réacteur, et les effets de Module (la
+    // page ne montre que ceux de la classe du perso).
+    chaos: { reactor: REACTOR_LINES.map((l) => l.key), modules: moduleEffectOptions() },
     ...(disk ? { id, disk, builds: disk.map((b) => expandBuild(b, presets)) } : {}),
   };
 }
 
 const tagsOf = (text: string): string[] => (text.match(TAG_REGEX) ?? []).sort();
+
+/** Les jetons de `GearBuild.reactor`. */
+const REACTOR_KEYS: ReadonlySet<string> = new Set(REACTOR_LINES.map((l) => l.key));
 
 /**
  * Ce que `validateGearBuilds` ne voit pas — il ne contrôle que la FORME, et un
@@ -3951,7 +4003,11 @@ const tagsOf = (text: string): string[] => (text.match(TAG_REGEX) ?? []).sort();
  * Une stat principale hors du pool de sa pièce n'est PAS refusée : le fichier
  * en porte, et les refuser bloquerait l'enregistrement de ces persos.
  */
-export function checkGearBuilds(builds: GearBuild[], catalog: GearCatalog): GearIssue[] {
+export function checkGearBuilds(
+  builds: GearBuild[],
+  catalog: GearCatalog,
+  charClass?: string,
+): GearIssue[] {
   const issues: GearIssue[] = [];
   const { presets } = catalog;
 
@@ -3996,6 +4052,31 @@ export function checkGearBuilds(builds: GearBuild[], catalog: GearCatalog): Gear
         add('substats', `preset inconnu « ${b.substats} »`);
       tags('substats', b.substats);
     }
+
+    if (b.reactor !== undefined) {
+      if (b.reactor.startsWith('$')) add('reactor', 'pas de preset de Réacteur');
+      else {
+        const seen = new Set<string>();
+        for (const raw of b.reactor.split(/[>=]/)) {
+          const token = raw.trim();
+          if (!token) add('reactor', 'jeton vide (un « > » ou « = » de trop)');
+          else if (!REACTOR_KEYS.has(token))
+            add('reactor', `ligne inconnue « ${token} » (${[...REACTOR_KEYS].join(', ')})`);
+          else if (seen.has(token)) add('reactor', `« ${token} » cité deux fois`);
+          seen.add(token);
+        }
+      }
+    }
+
+    const effects = new Set<string>();
+    (b.module ?? []).forEach((e, i) => {
+      const cls = catalog.moduleEffects.get(e);
+      if (!cls) add('module', e ? `effet inconnu « ${e} »` : 'effet non choisi', i);
+      else if (charClass && cls !== charClass)
+        add('module', `« ${e} » est un effet de module ${cls}, le perso est ${charClass}`, i);
+      else if (effects.has(e)) add('module', `« ${e} » cité deux fois`, i);
+      effects.add(e);
+    });
 
     const note: Partial<Record<string, string>> = b.note ?? {};
     for (const [lang, text] of Object.entries(note)) if (text) tags('note', text, `${lang} : `);
@@ -4086,7 +4167,7 @@ export async function saveGearReco(
   // La FORME d'abord : le contrôle des références parcourt les builds.
   const shape = validateGearBuilds(id, builds);
   if (shape.length) return refuse(shape.map(locateGearError));
-  const issues = checkGearBuilds(builds, gearCatalog());
+  const issues = checkGearBuilds(builds, gearCatalog(), char.class);
   if (issues.length) return refuse(issues);
 
   const j = journal(report);

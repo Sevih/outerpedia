@@ -13,7 +13,12 @@
 import { describe, expect, it } from 'vitest';
 import presetsData from '../../data/curated/gear-presets.json';
 import recoData from '../../data/curated/gear-reco.json';
-import { validateGearPresets, type GearBuild, type GearPresets } from './gear-reco';
+import {
+  validateGearBuilds,
+  validateGearPresets,
+  type GearBuild,
+  type GearPresets,
+} from './gear-reco';
 
 const presets = presetsData as unknown as GearPresets;
 const reco = recoData as unknown as Record<string, GearBuild[]>;
@@ -72,5 +77,21 @@ describe('gear-presets.json — forme, références, doublons', () => {
 
   it('aucun preset de substats n’a la même chaîne qu’un autre', () => {
     expect(duplicates(presets.substats, (s) => s)).toEqual([]);
+  });
+});
+
+describe('GearBuild — Réacteur et Module Chaos (champs optionnels)', () => {
+  it('acceptent un ordre de lignes et une liste d’effets', () => {
+    const b: GearBuild = {
+      name: 'Chaos',
+      reactor: 'ELEM DMG UP%>ATK%=CHD',
+      module: ['UO_MODULE_ATTACKER_02', 'UO_MODULE_ATTACKER_01'],
+    };
+    expect(validateGearBuilds('x', [b, { name: 'Sans' }])).toEqual([]);
+  });
+
+  it('refusent une autre forme', () => {
+    const bad = [{ name: 'Chaos', reactor: ['ATK%'], module: 'UO_MODULE_ATTACKER_01' }];
+    expect(validateGearBuilds('x', bad as unknown as GearBuild[])).toHaveLength(2);
   });
 });

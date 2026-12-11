@@ -80,7 +80,35 @@ export const STAT_ICON: Record<string, string> = {
   'DMG UP%': 'CM_Stat_Icon_DMG_INCREASE',
   'DMG RED%': 'CM_Stat_Icon_ENEMY_DMG_REDUCE',
   'CDMG RED%': 'CM_Stat_Icon_ENEMY_CRITICAL_DMG_REDUCE',
+  'ELEM DMG UP%': 'CM_Stat_Icon_DMG_INCREASE',
+  'ELEM DMG RED%': 'CM_Stat_Icon_ENEMY_DMG_REDUCE',
 };
+
+/**
+ * Les lignes du Réacteur Chaos (pool 32000 de `chaos-reactor.json`), en jetons
+ * de reco (`GearBuild.reactor`, « ELEM DMG UP%>ATK%=CHD »). Clé = la vue
+ * `statOptionView` de la ligne (EFF% et RES% : ce sont des taux sur le
+ * Réacteur). Les dix lignes élémentaires (`kind: 'element'`, une par élément)
+ * valent contre une cible de leur élément (`TARGET_ELEMENT` du jeu) : la reco
+ * ne nomme pas d'élément, elle dit « la ligne de l'élément visé » (ELEM).
+ */
+export const REACTOR_LINES: ReadonlyArray<{
+  key: string;
+  stat: string;
+  kind: 'stat' | 'element';
+}> = [
+  { key: 'ELEM DMG UP%', stat: 'damage_boost', kind: 'element' },
+  { key: 'ELEM DMG RED%', stat: 'dmg_reduce', kind: 'element' },
+  { key: 'ATK%', stat: 'atk', kind: 'stat' },
+  { key: 'DEF%', stat: 'def', kind: 'stat' },
+  { key: 'HP%', stat: 'hp', kind: 'stat' },
+  { key: 'DMG UP%', stat: 'damage_boost', kind: 'stat' },
+  { key: 'DMG RED%', stat: 'dmg_reduce', kind: 'stat' },
+  { key: 'CHD', stat: 'critical_dmg', kind: 'stat' },
+  { key: 'CDMG RED%', stat: 'enemy_critical_dmg_reduce', kind: 'stat' },
+  { key: 'EFF%', stat: 'buff_chance', kind: 'stat' },
+  { key: 'RES%', stat: 'buff_resist', kind: 'stat' },
+];
 
 /** Abréviation d'un slug de stat (repli : slug en capitales). */
 export function statAbbr(slug: string): string {
