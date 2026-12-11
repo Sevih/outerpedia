@@ -3,9 +3,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getT } from '@/i18n';
 import { LANGS } from '@/lib/i18n/config';
 import { listGuides } from '@/lib/data/guides';
-import { veryHardStageOf } from '@/lib/data/very-hard';
+import { veryHardAreas, veryHardStageOf } from '@/lib/data/very-hard';
 import { stageCard, veryHardGuides } from './AdventureSeasons';
 import { AdventureGrid, type AdventureTab, type StageCard } from './AdventureGrid';
+import { VeryHardInfo } from './VeryHardInfo';
 
 /**
  * Onglet Very Hard d'Adventure (sevih, 11/12 14:16 et 14:18) : disposition du hub
@@ -120,5 +121,64 @@ describe('AdventureGrid — onglet à la manière du hub CR', () => {
     expect(empty).toContain('soon');
     expect(empty).toContain('MODE-TEXT');
     expect(empty).not.toContain('BANNER');
+  });
+});
+
+/**
+ * Le texte du mode, au pied de l'onglet (sevih, 11/12 14:30) : déblocage, titre
+ * et deux phrases. Plus de grille par région : ses effets sont dans la bulle de
+ * chaque carte.
+ */
+describe('VeryHardInfo — sans le détail par région', () => {
+  it.each(LANGS)('%s : déblocage et titre, ni région ni effet', (lang) => {
+    const html = renderToStaticMarkup(<VeryHardInfo lang={lang} />);
+    expect(html).toContain('<h2');
+    for (const area of veryHardAreas()) {
+      expect(html, `${lang}/${area.id}`).not.toContain(area.name[lang] || area.name.en);
+      for (const b of area.buffs) expect(html).not.toContain(b.desc[lang] || b.desc.en);
+    }
+  });
+
+  it('le vrai pied vient après les cartes, le bandeau avant', () => {
+    const html = renderToStaticMarkup(
+      <AdventureGrid
+        tabs={[
+          {
+            key: 'very-hard',
+            label: 'Very Hard',
+            sections: [
+              {
+                season: 1,
+                label: 'Season 1',
+                stages: [
+                  {
+                    slug: 's1vh-1-5',
+                    href: '/guides/adventure/s1vh-1-5' as StageCard['href'],
+                    episode: 'Ep. 1',
+                    area: 'CARD-AREA',
+                    src: '/x.webp',
+                    boss: {
+                      name: 'Boss',
+                      thumb: { icon: 'b', type: 'boss', stars: 0, element: 'fire', cls: 'striker' },
+                    },
+                    pending: true,
+                  },
+                ],
+              },
+            ],
+            footer: <VeryHardInfo lang="en" />,
+            pendingBanner: 'BANNER',
+          },
+        ]}
+        labels={{ reveal: 'r', hide: 'h' }}
+      />,
+    );
+    const banner = html.indexOf('BANNER');
+    const cardAt = html.indexOf('CARD-AREA');
+    const unlock = html.indexOf('Very Hard unlocks');
+    expect(banner).toBeGreaterThan(-1);
+    expect(banner).toBeLessThan(cardAt);
+    expect(cardAt).toBeLessThan(unlock);
+    expect(html.indexOf('Regional Resonance')).toBeGreaterThan(cardAt);
   });
 });

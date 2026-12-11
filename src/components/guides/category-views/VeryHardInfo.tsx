@@ -1,16 +1,16 @@
 import type { LocalizedText } from '@contracts';
-import { getT } from '@/i18n';
 import type { Lang } from '@/lib/i18n/config';
 import { lRec } from '@/lib/i18n/localize';
-import { getVeryHard, veryHardAreas } from '@/lib/data/very-hard';
-import { GameText } from '@/components/ui/GameText';
+import { getVeryHard } from '@/lib/data/very-hard';
 
 /**
- * Le mode, en tête de l'onglet Very Hard d'Adventure : déblocage (texte d'aide
- * du jeu, SYS_GUIDE_VERY_HARD_DESC_01) puis la Regional Resonance de chaque
- * région, lue dans `very-hard.json` (titre, description et effets : textes du
- * jeu). Les cibles viennent du client (CreateAreaBuff) : boss et boss de zone,
- * un seul monstre par stage.
+ * Le mode, au pied de l'onglet Very Hard d'Adventure : déblocage (texte d'aide
+ * du jeu, SYS_GUIDE_VERY_HARD_DESC_01), puis la Regional Resonance en deux
+ * phrases. Le détail par région n'est plus ici : il est dans la bulle de
+ * l'icône de chaque carte (sevih, 11/12 14:30 : « inutil vu que c'est deja sur
+ * les cartes »). La description du jeu (« effects below… ») annonçait cette
+ * grille : une phrase du site la remplace. Les cibles viennent du client
+ * (CreateAreaBuff) : boss et boss de zone, un seul monstre par stage.
  */
 const UNLOCK: LocalizedText & { en: string } = {
   en: 'Very Hard unlocks after you clear all of Origin Story Season 1 on Hard. Enemies are considerably stronger: train and prepare your allies before you enter.',
@@ -19,6 +19,15 @@ const UNLOCK: LocalizedText & { en: string } = {
   zh: '通关起源剧情第1季的全部困难关卡后，将解锁极难难度。敌人实力大幅提升，请充分培养同伴并做好准备再挑战。',
   fr: "Le mode Très difficile se débloque après avoir terminé toute la saison 1 de l'Histoire d'origine en Difficile. Les ennemis sont bien plus puissants : renforcez et préparez votre équipe avant d'entrer.",
   es: 'La dificultad Muy difícil se desbloquea al completar toda la temporada 1 de Historia de Origen en Difícil. Los enemigos son mucho más fuertes: refuerza y prepara a tu equipo antes de entrar.',
+};
+
+const ON_CARDS: LocalizedText & { en: string } = {
+  en: 'In Very Hard, each region gives its bosses its own effects: hover or tap the icon at the top left of a stage card to see them.',
+  jp: 'ベリーハードでは、地域ごとにボスへ異なる効果が付与されます。ステージカード左上のアイコンにカーソルを合わせるか、タップすると確認できます。',
+  kr: '베리 하드에서는 지역마다 보스에게 다른 효과가 적용됩니다. 스테이지 카드 왼쪽 위의 아이콘에 마우스를 올리거나 탭하면 확인할 수 있습니다.',
+  zh: '极难中，各区域会为首领附加不同的效果。将鼠标悬停在关卡卡片左上角的图标上或点按该图标即可查看。',
+  fr: "En Très difficile, chaque région donne ses propres effets à ses boss : survolez ou touchez l'icône en haut à gauche d'une carte de stage pour les voir.",
+  es: 'En Muy difícil, cada región da sus propios efectos a sus jefes: pasa el cursor o toca el icono arriba a la izquierda de una tarjeta de fase para verlos.',
 };
 
 const TARGETS: LocalizedText & { en: string } = {
@@ -30,36 +39,17 @@ const TARGETS: LocalizedText & { en: string } = {
   es: 'En cada fase, solo un enemigo lo recibe: el jefe o el jefe de zona. Los enemigos con nombre y las demás oleadas no lo tienen.',
 };
 
-export async function VeryHardInfo({ lang }: { lang: Lang }) {
-  const t = await getT(lang);
-  const file = getVeryHard();
+export function VeryHardInfo({ lang }: { lang: Lang }) {
   return (
     <section className="border-line-subtle bg-surface-raised text-content space-y-4 rounded-xl border p-4 text-sm sm:p-5">
       <p className="leading-relaxed">{lRec(UNLOCK, lang)}</p>
       <div className="space-y-1">
-        <h2 className="text-content-strong text-base font-bold">{lRec(file.title, lang)}</h2>
-        <GameText text={lRec(file.desc, lang)} className="text-content-muted whitespace-pre-line" />
+        <h2 className="text-content-strong text-base font-bold">
+          {lRec(getVeryHard().title, lang)}
+        </h2>
+        <p className="text-content-muted">{lRec(ON_CARDS, lang)}</p>
         <p className="text-content-muted">{lRec(TARGETS, lang)}</p>
       </div>
-      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {veryHardAreas().map((area) => (
-          <li key={area.id} className="border-line rounded-lg border p-3">
-            <p className="text-content-strong font-medium">
-              <span className="text-content-muted mr-1.5 text-xs">
-                {t('guides.adventure.episode', { n: area.episode })}
-              </span>
-              {lRec(area.name, lang)}
-            </p>
-            <ul className="mt-1 space-y-0.5">
-              {area.buffs.map((b) => (
-                <li key={b.buff}>
-                  <GameText text={lRec(b.desc, lang)} className="text-xs" />
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
