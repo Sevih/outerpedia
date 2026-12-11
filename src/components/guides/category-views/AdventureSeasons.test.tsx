@@ -40,6 +40,45 @@ describe.each(['production', 'development'])('AdventureSeasons Very Hard — NOD
   });
 });
 
+/**
+ * R-039 : un brouillon VH caché, créé dans quick avec un meta incomplet, ne doit
+ * pas faire tomber /guides/adventure en production : sa carte est sautée, avec
+ * un avertissement. Un guide publié incomplet n'est pas couvert : il lève.
+ */
+describe('AdventureSeasons — brouillon caché incomplet (R-039)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const base = listGuides().find((g) => g.slug === 's1vh-1-5')!;
+  const draft = (slug: string, patch: Partial<typeof base>, drop?: 'bossId' | 'order') => {
+    const g = { ...base, slug, hidden: true, ...patch };
+    if (drop) delete g[drop];
+    return g;
+  };
+
+  it.each([
+    ['sans bossId', draft('d-boss', {}, 'bossId')],
+    ['sans order', draft('d-order', {}, 'order')],
+    ['donjon inconnu', draft('d-dungeon', { dungeons: ['999999999'] })],
+    ['monstre inconnu', draft('d-monster', { bossId: '999999999' })],
+  ])('%s : carte sautée, avertissement, le reste se rend', async (_, g) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const out = veryHardGuides('adventure', [base, g]);
+    expect(out.map((x) => x.slug)).toEqual(['s1vh-1-5']);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining(`adventure/${g.slug}`));
+    const t = await getT('en');
+    for (const x of out) expect(() => stageCard(x, 'en', t)).not.toThrow();
+  });
+
+  it('un brouillon caché complet garde sa carte grise, sans avertissement', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const out = veryHardGuides('adventure', [base, draft('d-ok', { order: 102 })]);
+    expect(out.map((x) => x.slug)).toEqual(['s1vh-1-5', 'd-ok']);
+    expect(warn).not.toHaveBeenCalled();
+  });
+});
+
 describe('AdventureSeasons — Regional Resonance des cartes', () => {
   it('chaque carte Very Hard porte la Resonance de sa région, icône du jeu comprise', async () => {
     const t = await getT('en');

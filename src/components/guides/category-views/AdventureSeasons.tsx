@@ -104,10 +104,41 @@ const RESONANCE_ICON = img.asset('/images/ui/very-hard/CM_Story_Icon_Resonance.w
  * comme en production — la règle du hub Chaos Rift. Même tri que
  * `listGuidesByCategory` sur `order`, puis le slug.
  */
-export function veryHardGuides(category: string): Guide[] {
-  return listGuides()
-    .filter((g) => g.category === category && isVeryHardGuide(g))
+export function veryHardGuides(category: string, all: Guide[] = listGuides()): Guide[] {
+  return all
+    .filter((g) => g.category === category && (!g.hidden || draftUsable(g)) && isVeryHardGuide(g))
     .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.slug.localeCompare(b.slug));
+}
+
+/**
+ * Un brouillon caché (créé dans quick) peut avoir un meta incomplet : sa carte
+ * grise est sautée, avec un avertissement au build, au lieu de faire tomber la
+ * page (R-039). Un guide PUBLIÉ incomplet continue de lever : c'est une erreur.
+ */
+function draftUsable(g: Guide): boolean {
+  const issue = !g.dungeons?.length
+    ? 'sans dungeons'
+    : !g.bossId
+      ? 'sans bossId'
+      : g.order === undefined
+        ? 'sans order'
+        : !getMonster(g.bossId)
+          ? `monstre ${g.bossId} absent de monsters.json`
+          : unknownDungeon(g.dungeons);
+  if (!issue) return true;
+  console.warn(
+    `AdventureSeasons : brouillon caché « ${g.category}/${g.slug} » ${issue}, carte Very Hard sautée.`,
+  );
+  return false;
+}
+
+function unknownDungeon(dungeons: string[]): string | undefined {
+  try {
+    encountersOfIds(dungeons);
+    return undefined;
+  } catch {
+    return `donjon inconnu (${dungeons.join(', ')})`;
+  }
 }
 
 /** Le guide traite-t-il un stage Very Hard (son donjon le plus dur) ? */
