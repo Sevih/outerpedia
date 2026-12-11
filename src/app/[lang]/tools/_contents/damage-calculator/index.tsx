@@ -256,6 +256,8 @@ function statKeysFor(id: string): string[] {
  * 26/07/2026). Ids de `sets.json` : Revenge, Patience, Pulverization,
  * Swiftness, Weakness, Augmentation.
  */
+export const DAMAGE_SET_IDS = new Set(['15', '16', '17', '19', '20', '21']);
+
 /** Libellé d'un spawn hors guild raid et tour : libellé de la donnée, sinon
  *  « Rank n » (échelle par rangs), « Tier n » (paliers du Chaos Rift, R-017),
  *  « #n » (stage), « #i » au-delà du premier spawn. */
@@ -269,8 +271,6 @@ export function spawnLabel(
   if (s.stage) return s.stageTerm === 'tier' ? tier(String(s.stage)) : `#${s.stage}`;
   return i ? `#${i + 1}` : '';
 }
-
-export const DAMAGE_SET_IDS = new Set(['15', '16', '17', '19', '20', '21']);
 
 /**
  * Les SKIRMISH du Monad Gate restent hors périmètre ; les boss « Dimensional
