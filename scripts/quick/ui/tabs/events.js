@@ -479,7 +479,7 @@ function textHtml(key, text, { what, line = false, placeholder = '', bad = [] } 
   const area = (lang, attrs) =>
     line
       ? `<input data-key="${esc(key)}" data-lang="${esc(lang)}" ${attrs} value="${esc(text[lang] ?? '')}" autocomplete="off" />`
-      : `<textarea rows="2" data-key="${esc(key)}" data-lang="${esc(lang)}" ${attrs}>\n${esc(text[lang] ?? '')}</textarea>`;
+      : `<textarea rows="2" data-key="${esc(key)}" data-lang="${esc(lang)}" data-inline ${attrs}>\n${esc(text[lang] ?? '')}</textarea>`;
   return `<div class="ev-text${bad.length ? ' ko' : ''}" data-text="${esc(key)}">
     <span class="lbl">${esc(what)}</span>
     ${area(def(), `aria-label="${esc(what)}, en anglais" placeholder="${esc(placeholder)}"${bad.length ? ' class="refused"' : ''}`)}

@@ -182,6 +182,7 @@ import {
   type Planned,
 } from './patch';
 import { guideBattle } from './guide-battle';
+import { buildInlineRefs } from '@/lib/admin/inline-refs';
 import { patchPostsReader } from './patch-posts';
 import {
   PORT_RETRY_MS,
@@ -949,6 +950,13 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     );
     if ('error' in out) return json(res, { error: out.error }, 404);
     json(res, out);
+    return;
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/inline-refs') {
+    // Les refs de la barre des tags inline (ui/tag-bar.mjs) : celles du champ
+    // éditorial du site (`buildInlineRefs`), en lecture seule.
+    json(res, buildInlineRefs());
     return;
   }
 

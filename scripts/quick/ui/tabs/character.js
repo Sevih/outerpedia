@@ -1010,7 +1010,7 @@ function textHtml(list, line, i) {
   const key = lineKey(list, line);
   const what = list === 'synergies' ? `Raison du groupe ${i + 1}` : where(list, i);
   const area = (lang, attrs) =>
-    `<textarea rows="2" data-lang="${esc(lang)}" ${attrs}${
+    `<textarea rows="2" data-lang="${esc(lang)}" data-inline ${attrs}${
       lang === def() && refused.has(key) ? ' class="refused"' : ''
     }>\n${esc(line.text[lang] ?? '')}</textarea>`;
   return `${area(def(), `aria-label="${what}, en anglais"`)}
@@ -1093,7 +1093,7 @@ function colHtml(list, title) {
   const word = LIST_WORDS[list];
   const en = colLines(list, def()).join('\n');
   const area = (lang, attrs) =>
-    `<textarea rows="${Math.max(3, enCount(list) + 1)}" data-col="${list}" data-lang="${esc(lang)}" ${attrs}>\n${esc(
+    `<textarea rows="${Math.max(3, enCount(list) + 1)}" data-col="${list}" data-lang="${esc(lang)}" data-inline ${attrs}>\n${esc(
       colLines(list, lang).join('\n'),
     )}</textarea>`;
   return `<div class="card c-card${cardBad(list) ? ' ko' : ''}" data-card="${list}">

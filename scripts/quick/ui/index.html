@@ -16,6 +16,7 @@
     <!-- L'ajout d'une vidéo YouTube, partagé : la carte Vidéos de « Fiche perso » et le
          sous-onglet Vidéos de Guides. -->
     <link rel="stylesheet" href="/ui/video-add.css" />
+    <link rel="stylesheet" href="/ui/tag-bar.css" />
     <!-- Une feuille par onglet, chargée par la route statique de `ui-serve.ts`. -->
     <link rel="stylesheet" href="/ui/tabs/dashboard.css" />
     <link rel="stylesheet" href="/ui/tabs/patch.css" />
@@ -115,7 +116,8 @@
     <!-- Chaque section s'inscrit auprès de `lib.js` en se chargeant ; l'ordre des
          imports est celui du menu. -->
     <script type="module">
-      import { sections } from '/ui/lib.js';
+      import { esc, getJson, sections } from '/ui/lib.js';
+      import { installTagBar } from '/ui/tag-bar.mjs';
       import '/ui/tabs/dashboard.js';
       import '/ui/tabs/patch.js';
       import '/ui/tabs/coupons.js';
@@ -135,6 +137,7 @@
       import '/ui/tabs/names.js';
 
       sections.start();
+      installTagBar({ getJson, esc });
     </script>
   </body>
 </html>

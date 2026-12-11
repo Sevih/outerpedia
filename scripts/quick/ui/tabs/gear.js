@@ -480,7 +480,7 @@ function gCard(b) {
   // lui, c'est celui d'une note qui commence par une ligne vide qui le serait.
   const def = gear.langs.default;
   const area = (lang, attrs) =>
-    `<textarea id="${b.k}-${lang}" data-t="note" data-lang="${lang}" ${attrs} class="${cls(
+    `<textarea id="${b.k}-${lang}" data-t="note" data-lang="${lang}" data-inline ${attrs} class="${cls(
       'note',
       lang,
       lang === def && badSlot('note'),

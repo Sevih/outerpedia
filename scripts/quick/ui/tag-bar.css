@@ -1,0 +1,95 @@
+/* La barre des tags inline (tag-bar.mjs) : posée sous le champ marqué
+   `data-inline` qui a le focus, au-dessus du reste de la page. */
+.tag-bar {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  font-size: 12px;
+}
+.tag-bar[hidden] {
+  display: none;
+}
+.tag-bar-tokens,
+.tag-bar-slots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.tag-bar-tk,
+.tag-bar-slot {
+  padding: 1px 6px;
+  border: 1px solid var(--line-subtle);
+  border-radius: 4px;
+  background: none;
+  color: var(--content-muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.tag-bar-tk:hover,
+.tag-bar-slot:hover {
+  color: var(--content);
+}
+.tag-bar-tk.on,
+.tag-bar-slot.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tag-bar-pop {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tag-bar-q {
+  width: 100%;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-base);
+  color: var(--content);
+  font: inherit;
+}
+.tag-bar-q:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.tag-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.tag-bar-opt {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--content);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tag-bar-opt:hover,
+.tag-bar-opt:focus-visible {
+  background: var(--surface-overlay);
+}
+.tag-bar-opt > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tag-bar-err {
+  color: var(--danger);
+}

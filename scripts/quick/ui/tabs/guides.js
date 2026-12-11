@@ -796,7 +796,7 @@ function textHtml(key, text, { what, line = false, placeholder = '', bad = [] } 
   const area = (lang, attrs) =>
     line
       ? `<input data-key="${esc(key)}" data-lang="${esc(lang)}" ${attrs} value="${esc(text[lang] ?? '')}" autocomplete="off" />`
-      : `<textarea rows="2" data-key="${esc(key)}" data-lang="${esc(lang)}" ${attrs}>\n${esc(text[lang] ?? '')}</textarea>`;
+      : `<textarea rows="2" data-key="${esc(key)}" data-lang="${esc(lang)}" data-inline ${attrs}>\n${esc(text[lang] ?? '')}</textarea>`;
   return `<div class="gd-text${bad.length ? ' ko' : ''}" data-text="${esc(key)}">
     ${area(def(), `aria-label="${esc(what)}, en anglais" placeholder="${esc(placeholder)}"${bad.length ? ' class="refused"' : ''}`)}
     <p class="gd-pv pv-note${pv.busy ? ' busy' : ''}" data-pv="${esc(key)}">${pvBody(key)}</p>
@@ -823,7 +823,7 @@ function textHtml(key, text, { what, line = false, placeholder = '', bad = [] } 
 function blockHtml(key, list, { what, placeholder = 'Une entrée par ligne…', bad = [] } = {}) {
   texts.set(key, list);
   const area = (lang, attrs) =>
-    `<textarea rows="4" data-key="${esc(key)}" data-lang="${esc(lang)}" data-block ${attrs}>\n${esc(itemsToBlock(list, lang))}</textarea>`;
+    `<textarea rows="4" data-key="${esc(key)}" data-lang="${esc(lang)}" data-block data-inline ${attrs}>\n${esc(itemsToBlock(list, lang))}</textarea>`;
   const preview = list.length
     ? `<ul>${list.map((_, i) => `<li data-pv="${esc(`${key}:${i}`)}">${pvBody(`${key}:${i}`)}</li>`).join('')}</ul>`
     : '';
