@@ -190,6 +190,7 @@ export function ItemRow({
   item,
   labels,
   noLink = false,
+  compact = false,
 }: {
   item: GearItem;
   // Ce que la carte utilise VRAIMENT — un appelant qui n'a pas de build (le
@@ -197,6 +198,9 @@ export function ItemRow({
   labels: Pick<GearRecoLabels, 'source'>;
   /** Coupe le lien /equipment (éditeur admin : le clic sert à éditer). */
   noLink?: boolean;
+  /** Tuile réduite (talisman : moins voyant que l'arme et l'accessoire) —
+   *  même nom, mêmes stats, même infobulle, icône et texte plus petits. */
+  compact?: boolean;
 }) {
   if (item.unresolved) return <p className="text-sm text-red-400">{item.name}</p>;
   const chips = (item.mainStat ?? '')
@@ -204,15 +208,16 @@ export function ItemRow({
     .map((s) => s.trim())
     .filter(Boolean);
   const nameColor = GRADE_TEXT[item.grade ?? ''] ?? 'text-equipment';
+  const nameSize = compact ? 'text-xs' : 'text-sm';
 
   const card = (
-    <div className="flex items-center gap-2.5">
+    <div className={`flex items-center ${compact ? 'gap-2' : 'gap-2.5'}`}>
       {item.icon && (
         <EquipmentIcon
           icon={item.icon}
           src={item.iconSrc}
           grade={item.grade ?? 'normal'}
-          size={44}
+          size={compact ? 32 : 44}
           stars={item.star}
           overlayIcon={item.overlayIcon}
           classType={item.classType}
@@ -222,12 +227,12 @@ export function ItemRow({
         {item.slug && !noLink ? (
           <Link
             href={`/equipment/${item.slug}` as Route}
-            className={`font-game block truncate text-sm font-semibold hover:underline ${nameColor}`}
+            className={`font-game block truncate ${nameSize} font-semibold hover:underline ${nameColor}`}
           >
             {item.name}
           </Link>
         ) : (
-          <p className={`font-game truncate text-sm font-semibold ${nameColor}`}>{item.name}</p>
+          <p className={`font-game truncate ${nameSize} font-semibold ${nameColor}`}>{item.name}</p>
         )}
         {chips.length > 0 && (
           <div className="flex flex-wrap gap-x-2">
@@ -799,7 +804,7 @@ function GearRow({
 /**
  * Section Équipement recommandé — une carte par question, plus de cartes dans
  * les cartes : onglets de builds (quel build) → UNE carte gear à rangées
- * étiquetées Weapon / Accessory / Talisman / Armor Set, la légende des bonus
+ * étiquetées Weapon / Accessory / Armor Set / Talisman / Chaos, la légende des bonus
  * fusionnée dans la rangée du set (quoi équiper) → panneau substats avec la
  * priorité puis le verdict flat / % (quoi chasser) → bande de note.
  * Desktop 2fr / 1fr, mobile une colonne dans ce même ordre de lecture.
@@ -825,6 +830,11 @@ export function GearRecoSection({
       (build.reactor ? 1 : 0) +
       (build.module ? 1 : 0) >
     0;
+  // Ordre de la page équipement : arme et accessoire, set d'armure, talisman,
+  // pièces Chaos. Un filet entre deux groupes, jamais au-dessus du premier.
+  const hasMain = build.weapons.length + build.amulets.length > 0;
+  const hasSets = build.sets.length > 0;
+  const beforeChaos = hasMain || hasSets || build.talismans.length > 0;
 
   return (
     <div className="flex flex-col gap-4">
@@ -848,7 +858,7 @@ export function GearRecoSection({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[2fr_1fr] lg:items-start">
-        {/* Carte gear : 4 rangées, zéro carte imbriquée */}
+        {/* Carte gear : rangées étiquetées, zéro carte imbriquée */}
         {hasGear && (
           <div className="card flex flex-col gap-4.5 p-4 sm:px-5.5 sm:py-5">
             {build.weapons.length > 0 && (
@@ -873,19 +883,8 @@ export function GearRecoSection({
                 </div>
               </GearRow>
             )}
-            {build.talismans.length > 0 && (
-              <GearRow label={labels.talisman}>
-                <div className={ITEM_GRID}>
-                  {build.talismans.map((tl, i) => (
-                    <div key={`${tl.id}-${i}`} className="min-w-0">
-                      <ItemRow item={tl} labels={labels} />
-                    </div>
-                  ))}
-                </div>
-              </GearRow>
-            )}
             {build.sets.length > 0 && (
-              <GearRow label={labels.set} divider>
+              <GearRow label={labels.set} divider={hasMain}>
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-col gap-2">
                     {groupCombos(build.sets).map((line, i) => (
@@ -930,10 +929,21 @@ export function GearRecoSection({
                 </div>
               </GearRow>
             )}
+            {build.talismans.length > 0 && (
+              <GearRow label={labels.talisman} divider={hasMain || hasSets}>
+                <div className={ITEM_GRID}>
+                  {build.talismans.map((tl, i) => (
+                    <div key={`${tl.id}-${i}`} className="min-w-0">
+                      <ItemRow item={tl} labels={labels} compact />
+                    </div>
+                  ))}
+                </div>
+              </GearRow>
+            )}
             {/* Pièces Chaos : le Réacteur et l'ordre de ses lignes, le Module et
                 ses effets visés — un filet les sépare de l'équipement classique. */}
             {build.reactor && (
-              <GearRow label={labels.reactor ?? 'Chaos Reactor'} divider>
+              <GearRow label={labels.reactor ?? 'Chaos Reactor'} divider={beforeChaos}>
                 <div className="flex flex-col gap-2">
                   <ItemRow item={build.reactor.item} labels={labels} />
                   <ReactorPrio prio={build.reactor.prio} elemHint={labels.reactorElem} />
@@ -941,7 +951,10 @@ export function GearRecoSection({
               </GearRow>
             )}
             {build.module && (
-              <GearRow label={labels.module ?? 'Chaos Module'} divider={!build.reactor}>
+              <GearRow
+                label={labels.module ?? 'Chaos Module'}
+                divider={!build.reactor && beforeChaos}
+              >
                 <div className="flex flex-col gap-2">
                   {build.module.item && <ItemRow item={build.module.item} labels={labels} />}
                   <ModuleEffects effects={build.module.effects} />

@@ -90,3 +90,55 @@ describe('GearRecoSection — pièces Chaos', () => {
     expect(out).toContain('text-red-400');
   });
 });
+
+describe('GearRecoSection — ordre de la page équipement', () => {
+  const DIVIDER = 'border-t border-white/6 pt-4';
+  const full: GearBuildView = {
+    ...base,
+    weapons: [{ id: 'w', name: 'Item W', icon: 'icw', grade: 'legend' }],
+    amulets: [{ id: 'a', name: 'Item A', icon: 'ica', grade: 'legend' }],
+    talismans: [{ id: 't', name: 'Item T', icon: 'ict', grade: 'legend' }],
+    sets: [[{ id: 's', name: 'Item S', count: 4 }]],
+    reactor: { item: { id: 'r', name: 'Item R', icon: 'icr' }, prio: 'ATK%' },
+    module: { effects: [{ effect: 'E', desc: 'Effect M' }] },
+  };
+  const rowLabels = (out: string) => [...out.matchAll(/sm:pt-3\.5">([^<]+)</g)].map((m) => m[1]);
+
+  it('Weapon, Accessory, Set, Talisman, puis Réacteur et Module', () => {
+    expect(rowLabels(html(full))).toEqual([
+      'Weapon',
+      'Accessory',
+      'Armor Set',
+      'Talisman',
+      'Chaos Reactor',
+      'Chaos Module',
+    ]);
+  });
+
+  it('un filet entre deux groupes, jamais au-dessus du premier', () => {
+    // Set, Talisman, Réacteur ; le Module suit le Réacteur sans filet.
+    expect(html(full).split(DIVIDER).length - 1).toBe(3);
+    // Talisman seul en tête : pas de filet ; Module seul après lui : un filet.
+    const out = html({ ...base, talismans: full.talismans, module: full.module });
+    expect(rowLabels(out)).toEqual(['Talisman', 'Chaos Module']);
+    expect(out.split(DIVIDER).length - 1).toBe(1);
+    expect(html({ ...base, sets: full.sets }).split(DIVIDER).length - 1).toBe(0);
+  });
+
+  it('Talisman : tuile réduite, même nom et même lien', () => {
+    const out = html({
+      ...full,
+      talismans: [{ ...full.talismans[0], slug: 'item-t', mainStat: 'ATK%' }],
+    });
+    const tal = out.slice(out.indexOf('>Talisman<'), out.indexOf('>Chaos Reactor<'));
+    const weapon = out.slice(out.indexOf('>Weapon<'), out.indexOf('>Accessory<'));
+    expect(weapon).toContain('width:44px');
+    expect(weapon).toMatch(/text-sm font-semibold/);
+    expect(tal).toContain('width:32px');
+    expect(tal).not.toContain('width:44px');
+    expect(tal).toMatch(/text-xs font-semibold/);
+    expect(tal).toContain('/equipment/item-t');
+    expect(tal).toContain('Item T');
+    expect(tal).toContain('ATK%');
+  });
+});
