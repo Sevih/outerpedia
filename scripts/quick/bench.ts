@@ -11,8 +11,12 @@
  *   coupons (la liste vit sur R2), bannières et événements (publiés à
  *   l'enregistrement), BD (originaux et staging poussés au dépôt) ;
  * - l'envoi et la modification d'un message Discord.
- * Un banc ne porte d'ordinaire ni les clés R2 ni le jeton Discord : la garde
- * vaut pour le jour où il les porterait. Le serveur refuse (la vraie garde) ;
+ * La garde ne suppose rien des clés : quick lit le `.env.local` du dossier d'où
+ * il est lancé (`loadEnvLocal`). Un worktree de chantier n'en a pas, mais un
+ * banc lancé depuis le dépôt principal lit le sien, vraies clés comprises (R2,
+ * Discord, DeepL : c'est le cas du portable) ; seule une variable posée vide à
+ * la ligne de commande (`R2_BUCKET=`) l'en prive (R-036). Le serveur refuse (la
+ * vraie garde) ;
  * la page éteint « Pousser » et « commit des données », les autres refus
  * s'affichent au journal. Les enregistrements ordinaires (guides, fiches…)
  * committent leurs seuls fichiers sur la série et restent permis, comme la
