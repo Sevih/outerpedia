@@ -23,6 +23,13 @@
  */
 import { type Lang } from '@/lib/i18n/config';
 import { IS_DEV } from '@/lib/admin/guard';
+import { syncDeeplGlossaries } from '@/lib/admin/deepl-glossary';
+import {
+  glossaryTermsIn,
+  loadGlossary,
+  type Glossary,
+  type GlossaryLang,
+} from '@/lib/admin/translate-glossary';
 
 type Target = Exclude<Lang, 'en'>;
 type Translations = Partial<Record<Lang, string>>;
@@ -79,10 +86,14 @@ async function translateDeepL(
   texts: string[],
   tgt: Target[],
   key: string,
-): Promise<Translations[]> {
+  glossary: Glossary | null,
+): Promise<{ results: Translations[]; note: string[] }> {
   const host = key.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com';
   const prepared = texts.map(toDeeplXml);
   const results: Translations[] = texts.map(() => ({}));
+  // Les noms propres du jeu, imposés par un glossaire par paire (R-031).
+  const sync = glossary ? await syncDeeplGlossaries(host, key, glossary) : null;
+  const note = sync ? [...sync.log, glossaryNote(glossary, tgt, sync.ids)] : [];
 
   // Un appel par langue cible (DeepL ne traduit que vers une langue à la fois).
   for (const l of tgt) {
@@ -95,6 +106,7 @@ async function translateDeepL(
         target_lang: DEEPL_LANG[l],
         tag_handling: 'xml',
         ignore_tags: ['x'],
+        ...(sync?.ids[l] ? { glossary_id: sync.ids[l] } : {}),
       }),
     });
     if (res.status === 456) throw new DeeplQuotaError('Quota DeepL épuisé');
@@ -109,7 +121,7 @@ async function translateDeepL(
       results[i][l] = restored;
     });
   }
-  return results;
+  return { results, note };
 }
 
 // --- Claude Haiku --------------------------------------------------------------
@@ -137,14 +149,28 @@ async function translateHaiku(
   texts: string[],
   tgt: Target[],
   key: string,
-): Promise<Translations[]> {
+  glossary: Glossary | null,
+): Promise<{ results: Translations[]; note: string[] }> {
   const masked = texts.map(maskBracket);
   const payload = masked.map((m, i) => ({ id: i, text: m.masked }));
+  // Les noms propres du jeu présents dans les textes, avec leur traduction
+  // officielle (R-031) : le glossaire de DeepL, rappelé au modèle.
+  const terms = glossary
+    ? glossaryTermsIn(
+        glossary,
+        masked.map((m) => m.masked),
+        tgt as GlossaryLang[],
+      ).slice(0, HAIKU_TERMS)
+    : [];
   const system =
     'Tu traduis des notes éditoriales concises d’un wiki de jeu mobile (Outerplane). ' +
     'Traduis depuis l’anglais vers les langues demandées, avec un ton bref de guide de jeu. ' +
     'RÈGLE ABSOLUE : conserve chaque marqueur ⟦n⟧ et chaque saut de ligne littéral \\n EXACTEMENT ' +
     'tel quel et à la même place — ne les traduis pas, ne les réordonne pas, ne les supprime pas. ' +
+    (terms.length
+      ? 'NOMS PROPRES DU JEU : quand un de ces termes anglais apparaît, emploie EXACTEMENT sa traduction ' +
+        `officielle dans chaque langue : ${JSON.stringify(terms)}. `
+      : '') +
     'Réponds UNIQUEMENT par un objet JSON, sans aucun texte autour.';
   const user =
     `Langues cibles : ${tgt.map((l) => `${l} = ${LANG_NAMES[l]}`).join(', ')}.\n` +
@@ -172,7 +198,7 @@ async function translateHaiku(
   } catch {
     throw new Error('Non-JSON model response — retry');
   }
-  return texts.map((_, i) => {
+  const results = texts.map((_, i) => {
     const out: Translations = {};
     const row = parsed[String(i)] ?? {};
     const restore = (s: string) =>
@@ -180,6 +206,32 @@ async function translateHaiku(
     for (const l of tgt) if (typeof row[l] === 'string') out[l] = restore(row[l]);
     return out;
   });
+  return {
+    results,
+    note: glossary
+      ? [
+          `glossaire du jeu : ${terms.length} nom${terms.length > 1 ? 's' : ''} propre${terms.length > 1 ? 's' : ''} rappelé${terms.length > 1 ? 's' : ''} à Haiku.`,
+        ]
+      : [],
+  };
+}
+
+/** Combien de noms propres le prompt de Haiku reçoit au plus. */
+const HAIKU_TERMS = 150;
+
+/** La ligne du journal : le glossaire appliqué, langue par langue. */
+function glossaryNote(
+  glossary: Glossary | null,
+  tgt: readonly Target[],
+  ids: Partial<Record<GlossaryLang, string>>,
+): string {
+  if (!glossary) return '';
+  const on = tgt.filter((l) => ids[l]);
+  const off = tgt.filter((l) => !ids[l]);
+  const n = glossary.entries.jp.length;
+  return on.length
+    ? `glossaire du jeu (${n} noms propres) appliqué en ${on.join(', ')}${off.length ? ` ; pas en ${off.join(', ')}` : ''}.`
+    : 'glossaire du jeu non appliqué : la traduction part sans lui.';
 }
 
 // --- Point d'entrée : DeepL puis fallback Haiku ---------------------------------
@@ -189,10 +241,7 @@ async function translateHaiku(
  * sur l'entrée. `provider` = moteur ayant servi (`deepl`, `haiku`, ou `none`).
  * DeepL d'abord ; sur quota épuisé (456), bascule Haiku si sa clé est présente.
  */
-export async function autoTranslate(
-  texts: string[],
-  targets: Lang[],
-): Promise<{ results: Translations[]; provider: 'deepl' | 'haiku' | 'none' }> {
+export async function autoTranslate(texts: string[], targets: Lang[]): Promise<Translated> {
   // Les blancs du bord (un `\n\n` final saisi) ne partent pas au moteur, qui
   // les perd ou en ajoute (R-032) : chaque traduction reprend ceux de l'anglais.
   const edges = texts.map((t) => {
@@ -216,11 +265,18 @@ export async function autoTranslate(
   };
 }
 
+/**
+ * Ce que rend la traduction : un dict par texte, le moteur, et le journal du
+ * glossaire des noms propres (créé, appliqué, ou pourquoi il ne l'est pas).
+ */
+interface Translated {
+  results: Translations[];
+  provider: 'deepl' | 'haiku' | 'none';
+  glossary?: string[];
+}
+
 /** `autoTranslate` sur des textes sans blancs au bord. */
-async function translateCores(
-  texts: string[],
-  targets: Lang[],
-): Promise<{ results: Translations[]; provider: 'deepl' | 'haiku' | 'none' }> {
+async function translateCores(texts: string[], targets: Lang[]): Promise<Translated> {
   const empty = { results: texts.map(() => ({}) as Translations), provider: 'none' as const };
   if (!IS_DEV) return empty;
   const tgt = targets.filter((l): l is Target => l !== 'en');
@@ -228,19 +284,34 @@ async function translateCores(
 
   const deeplKey = (process.env.DEEPL_API_KEY ?? process.env.DEEPL_API)?.trim();
   const anthropicKey = process.env.ANTHROPIC_API_KEY?.trim();
+  if (!deeplKey && !anthropicKey)
+    throw new Error('No key (DEEPL_API_KEY or ANTHROPIC_API_KEY) in .env.local / SOPS.');
+
+  // Le glossaire des noms propres du jeu : illisible (pas de `.gamedata`), la
+  // traduction part sans lui, et le dit.
+  const loaded = loadGlossary();
+  const glossary = 'glossary' in loaded ? loaded.glossary : null;
+  const unread = 'error' in loaded ? [`glossaire du jeu illisible : ${loaded.error}`] : [];
+  const haiku = async (): Promise<Translated> => {
+    const out = await translateHaiku(texts, tgt, anthropicKey ?? '', glossary);
+    return { results: out.results, provider: 'haiku', glossary: [...unread, ...out.note] };
+  };
 
   if (deeplKey) {
     try {
-      return { results: await translateDeepL(texts, tgt, deeplKey), provider: 'deepl' };
+      const out = await translateDeepL(texts, tgt, deeplKey, glossary);
+      return {
+        results: out.results,
+        provider: 'deepl',
+        glossary: [...unread, ...out.note].filter(Boolean),
+      };
     } catch (e) {
       if (!(e instanceof DeeplQuotaError)) throw e;
       if (!anthropicKey)
         throw new Error('DeepL quota exhausted (1 M) — add ANTHROPIC_API_KEY to switch to Haiku.'); // prettier-ignore
-      return { results: await translateHaiku(texts, tgt, anthropicKey), provider: 'haiku' };
+      return haiku();
     }
   }
-  if (anthropicKey) {
-    return { results: await translateHaiku(texts, tgt, anthropicKey), provider: 'haiku' };
-  }
+  if (anthropicKey) return haiku();
   throw new Error('No key (DEEPL_API_KEY or ANTHROPIC_API_KEY) in .env.local / SOPS.');
 }

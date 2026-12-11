@@ -4209,7 +4209,8 @@ export async function translateNotes(
     sent.forEach((i, k) => {
       results[i] = out.results[k] ?? {};
     });
-    return { results, provider: out.provider };
+    // Le journal du glossaire des noms propres (créé, appliqué, ou pourquoi pas).
+    return { results, provider: out.provider, ...(out.glossary ? { glossary: out.glossary } : {}) };
   } catch (e: unknown) {
     return { error: e instanceof Error ? e.message : String(e) };
   }

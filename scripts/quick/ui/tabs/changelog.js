@@ -668,6 +668,8 @@ async function translate(r) {
               out.provider === 'haiku' ? 'Claude Haiku (quota DeepL vide)' : 'DeepL'
             } — à relire, puis « Enregistrer ».`
           : 'Le traducteur n’a rien rendu.',
+        // Le glossaire des noms propres du jeu : appliqué, ou pourquoi pas.
+        ...(out.glossary ?? []),
       ],
       true,
     );

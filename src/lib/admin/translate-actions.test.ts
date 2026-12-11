@@ -8,7 +8,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/lib/admin/guard', () => ({ IS_DEV: true }));
 
+// Le glossaire des noms propres : absent par défaut (les tests de tags ne
+// voient que l'appel de traduction), posé par les tests du glossaire.
+const glossaryState = vi.hoisted(() => ({
+  value: { error: 'pas de glossaire en test' } as unknown,
+}));
+vi.mock('./translate-glossary', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./translate-glossary')>()),
+  loadGlossary: () => glossaryState.value,
+}));
+
 const { autoTranslate } = await import('./translate-actions');
+const { buildGlossary } = await import('./translate-glossary');
+const { forgetDeeplGlossaries } = await import('./deepl-glossary');
 
 const LINE =
   '🔗 [Survey (Global)](https://t.co/KxxijqwJ0f) · see [the {I-I/Free Ether} guide](/guides/x)';
@@ -26,6 +38,8 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+  glossaryState.value = { error: 'pas de glossaire en test' };
+  forgetDeeplGlossaries();
 });
 
 describe('autoTranslate — la cible d’un lien markdown est protégée', () => {
@@ -146,5 +160,84 @@ describe('autoTranslate — les blancs du bord suivent l’anglais (R-032)', () 
     const { results } = await autoTranslate(['First line.\nSecond line.'], ['fr']);
     expect((sent(fetchMock).text as string[])[0]).toBe('First line.\nSecond line.');
     expect(results[0].fr).toBe('First line.\nSecond line.');
+  });
+});
+
+describe('autoTranslate — glossaire des noms propres du jeu (R-031)', () => {
+  const MAXWELL = {
+    en: 'Maxwell',
+    jp: 'マクスウェル',
+    kr: '맥스웰',
+    zh: '麦克斯威尔',
+    fr: 'Maxwell',
+    es: 'Maxwell',
+  };
+  const glossary = buildGlossary([{ category: 'monster', name: MAXWELL }], [MAXWELL]);
+
+  it('DeepL : le glossaire de chaque langue accompagne sa traduction', async () => {
+    vi.stubEnv('DEEPL_API_KEY', 'test:fx');
+    glossaryState.value = { glossary };
+    const calls: Array<{ url: string; method: string; body: Record<string, unknown> | null }> = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const method = init?.method ?? 'GET';
+        const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : null;
+        calls.push({ url, method, body });
+        if (url.endsWith('/v2/glossaries') && method === 'GET')
+          return new Response(JSON.stringify({ glossaries: [] }), { status: 200 });
+        if (url.endsWith('/v2/glossaries'))
+          return new Response(JSON.stringify({ glossary_id: `g-${String(body?.target_lang)}` }), {
+            status: 201,
+          });
+        const text = (body?.text as string[]).map((t) => ({
+          text: t.replace('Maxwell', '麦克斯威尔'),
+        }));
+        return new Response(JSON.stringify({ translations: text }), { status: 200 });
+      }),
+    );
+    const out = await autoTranslate(['Maxwell revives allies.'], ['zh', 'kr']);
+    const translate = calls.filter((c) => c.url.endsWith('/v2/translate'));
+    expect(translate.map((c) => [c.body?.target_lang, c.body?.glossary_id])).toEqual([
+      ['ZH', 'g-zh'],
+      ['KO', 'g-ko'],
+    ]);
+    expect(out.results[0].zh).toBe('麦克斯威尔 revives allies.');
+    expect(out.glossary?.join('\n')).toMatch(/appliqué en zh, kr/);
+  });
+
+  it('sans glossaire lisible : la traduction part sans lui, et le dit', async () => {
+    vi.stubEnv('DEEPL_API_KEY', 'test:fx');
+    const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+      const { text } = JSON.parse(String(init.body)) as { text: string[] };
+      return new Response(JSON.stringify({ translations: text.map((t) => ({ text: t })) }), {
+        status: 200,
+      });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const out = await autoTranslate(['Maxwell.'], ['fr']);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(sent(fetchMock)).not.toHaveProperty('glossary_id');
+    expect(out.glossary).toEqual(['glossaire du jeu illisible : pas de glossaire en test']);
+  });
+
+  it('Haiku : les noms propres du texte, avec leur traduction officielle, sont dans le prompt', async () => {
+    vi.stubEnv('ANTHROPIC_API_KEY', 'test');
+    glossaryState.value = { glossary };
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({ content: [{ text: JSON.stringify({ 0: { zh: '麦克斯威尔。' } }) }] }),
+          {
+            status: 200,
+          },
+        ),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const out = await autoTranslate(['Maxwell.'], ['zh']);
+    const system = String(sent(fetchMock).system);
+    expect(system).toContain('NOMS PROPRES DU JEU');
+    expect(system).toContain('"en":"Maxwell","zh":"麦克斯威尔"');
+    expect(out.glossary).toEqual(['glossaire du jeu : 1 nom propre rappelé à Haiku.']);
   });
 });
