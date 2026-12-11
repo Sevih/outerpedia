@@ -10281,6 +10281,7 @@
   "images/ui/guides/CM_Gate_Icon_Monad.webp": "e001ed756b2459098027bc969d5b512b5c52c73f",
   "images/ui/guides/CM_Icon_Power.png": "2e45d89996362e702cd1f86e33752127d490f1ff",
   "images/ui/guides/CM_Icon_Power.webp": "a4c657c97d252595da04b527209954f671bda74b",
+  "images/ui/guides/CM_Irregular_Annihilate.webp": "d9d4fa6b6cca8c378c26eede7d32feb080e1216e",
   "images/ui/guides/CM_Irregular_Infiltrate.webp": "5df1122850922b401e2eddf0f82174baea8857ef",
   "images/ui/guides/CM_Lobby_Sub_Guild.webp": "c7639efb9239cd69d7c4525739b804fe231fbdd2",
   "images/ui/guides/CT_Core_Icon.png": "285612f322cacf2b8c9162f1d3e33412619bbce5",
@@ -10556,9 +10557,9 @@
   "images/ui/rank/IG_Event_Rank_SS.webp": "d572856cfa0b63671ddd389c51952be64b6a3e4e",
   "images/ui/rank/IG_Event_Rank_SSS.webp": "8b325f2369485bee5ee1bfb1f4a0fda1e996e5b1",
   "images/ui/recruit/CM_Btn_Recruit_Custom_Equip.webp": "0d106d514878b7a80907a95c835cd6d962813702",
-  "images/ui/recruit/CM_Btn_Recruit_Custom.webp": "688500ef262d2f58ec4105d9148f461a7f3f26ff",
+  "images/ui/recruit/CM_Btn_Recruit_Custom.webp": "b50021b596d3c02afeec503a1c372f0e4e96ce6d",
   "images/ui/recruit/CM_Btn_Recruit_Fes.webp": "dfd1261afc115de9301debc6832153fdba39be3b",
-  "images/ui/recruit/CM_Btn_Recruit_PickUp_01.webp": "333c0b7ce4ba51578c44e576db4b356e1fbef538",
+  "images/ui/recruit/CM_Btn_Recruit_PickUp_01.webp": "c3ad2ed496835949d925b64e10b1f6d184c5c1dd",
   "images/ui/recruit/CM_Btn_Recruit_PickUp_03.webp": "786ab783c468a27a5c805584878a8826f8135492",
   "images/ui/recruit/CM_Btn_Recruit_PickUp.webp": "dbdd1ca92829b76c65d9d7f9609f1080284ea563",
   "images/ui/recruit/CM_Btn_Recruit_Seasonal_Select_03.webp": "318d27780cded94d5778b79a706da94f93cf8a23",
@@ -10653,5 +10654,6 @@
   "images/ui/tags/MT_Boss.webp": "3b60aebb3c9ba060ea6a9696662cf0a24d0448e8",
   "images/ui/tags/premium.webp": "31d9e6e8e0842b0eca93e2cc4d6f236a14e1e43c",
   "images/ui/tags/seasonal.webp": "4467715858583b4650c80851559f74d220ddc25e",
+  "images/ui/very-hard/CM_Story_Icon_Resonance.webp": "e0f138f8bce13b8b0ba2792123b0f132334ece1d",
   "manifest-report.sync-conflict-20261002-161507-I44NHGY.json": "76156bcb7dda496f9cc91340fa39ba2be08db82b"
 }
