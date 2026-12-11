@@ -105,6 +105,10 @@ export const DAILY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('dai
   // Les 2 entrées ont fusionné en une seule au patch du 12/08/2026, récompense
   // combinée — le nombre de passages baisse, pas le gain quotidien.
   'dimensional-singularity': { category: 'task', permanent: true, maxCount: 1 },
+  // Chaos Rift (patch 1.4.23) : 1 entrée par jour (`chaos-rift.json` rules
+  // `dailyEntries`), 1 de plus achetable (`buyableEntries`, en Free Ether) —
+  // le réglage « entrée supplémentaire » la passe à 2, comme le pack Terminus.
+  'chaos-rift': { category: 'task', permanent: true, maxCount: 1 },
   // Premium Shop > Normal > Daily/Weekly/Monthly
   'shop-daily-free-gift': {
     category: 'shop',

@@ -112,6 +112,17 @@ export function SettingsModal({
             }
           />
           <SettingToggle
+            checked={settings.buysChaosRiftExtraEntry}
+            title={labels.chaosRiftExtraEntry}
+            desc={labels.chaosRiftExtraEntryDesc}
+            onChange={() =>
+              setSettings({
+                ...settings,
+                buysChaosRiftExtraEntry: !settings.buysChaosRiftExtraEntry,
+              })
+            }
+          />
+          <SettingToggle
             checked={settings.hasVeronicaPremiumPack}
             title={labels.veronicaPremiumPack}
             desc={labels.veronicaPremiumPackDesc}

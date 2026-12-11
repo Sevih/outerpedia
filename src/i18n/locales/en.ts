@@ -1469,6 +1469,7 @@ const en = {
   'progress.task.memorial-match': 'Memorial Match',
   'progress.task.ad-stamina': 'Ad Stamina',
   'progress.task.dimensional-singularity': 'Dimensional Singularity (Wed–Sun)',
+  'progress.task.chaos-rift': 'Chaos Rift',
   'progress.task.guide_link': 'Guide: {name}',
   'progress.task.shop-daily-free-gift': 'Daily Free Gift',
   'progress.task.shop-weekly-free-gift': 'Weekly Free Gift',
@@ -1484,6 +1485,9 @@ const en = {
   'progress.task.irregular-floor-3': 'Clear Irregular Infiltration Operation Floor 3',
   'progress.terminusSupportPack': 'Terminus Isle Exploration Support Pack',
   'progress.terminusSupportPackDesc': 'Increases Terminus Isle daily limit from 1 to 2',
+  'progress.chaosRiftExtraEntry': 'Chaos Rift: extra entry',
+  'progress.chaosRiftExtraEntryDesc':
+    'Buy 1 additional daily entry for {cost} {currency}: daily limit from 1 to 2',
   'progress.veronicaPremiumPack': 'Veronica Premium Pack',
   'progress.veronicaPremiumPackDesc':
     'Increases daily limits from 3 to 4 for Hypnotic Frog Hall and Ark Raid; ad stamina is claimed automatically (task hidden)',

@@ -1,6 +1,8 @@
 import { getT, type TranslationKey } from '@/i18n';
 import type { Lang } from '@/lib/i18n/config';
 import { getCatalog } from '@/lib/data/items';
+import { getChaosRift } from '@/lib/data/chaos-rift';
+import { lRec } from '@/lib/i18n/localize';
 import { img } from '@/lib/images';
 import { durationUnits } from '@/lib/format-duration';
 import { ProgressTrackerBrowser } from './ProgressTrackerBrowser';
@@ -41,6 +43,7 @@ const SHOP_CURRENCY_ICONS: Record<string, string> = {
 
 export default async function ProgressTracker({ lang }: { lang: Lang }) {
   const t = await getT(lang);
+  const chaosRules = getChaosRift().rules;
   const catalog = Object.values(getCatalog());
 
   const tasks: Record<string, string> = {};
@@ -117,6 +120,12 @@ export default async function ProgressTracker({ lang }: { lang: Lang }) {
     vhtNextUnlock: t('progress.vht.nextUnlock'),
     terminusSupportPack: t('progress.terminusSupportPack'),
     terminusSupportPackDesc: t('progress.terminusSupportPackDesc'),
+    chaosRiftExtraEntry: t('progress.chaosRiftExtraEntry'),
+    // Coût et monnaie de l'entrée achetable lus dans la donnée du mode.
+    chaosRiftExtraEntryDesc: t('progress.chaosRiftExtraEntryDesc', {
+      cost: String(chaosRules.buyCost),
+      currency: lRec(chaosRules.buyAssetName, lang),
+    }),
     veronicaPremiumPack: t('progress.veronicaPremiumPack'),
     veronicaPremiumPackDesc: t('progress.veronicaPremiumPackDesc'),
     elementalTowerCompleted: t('progress.elementalTowerCompleted'),

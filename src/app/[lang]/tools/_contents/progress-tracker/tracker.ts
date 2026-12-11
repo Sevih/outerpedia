@@ -50,6 +50,8 @@ export interface UserSettings {
   enabledTasks: Record<TaskType, string[]>;
   /** Terminus Isle : 1 → 2 entrées/jour. */
   hasTerminusSupportPack: boolean;
+  /** Chaos Rift : l'entrée supplémentaire achetée chaque jour, 1 → 2. */
+  buysChaosRiftExtraEntry: boolean;
   /**
    * Hypnotic Frog Hall + Ark Raid : 3 → 4 entrées/jour ; le pack réclame
    * aussi la stamina des pubs AUTOMATIQUEMENT → tâche ad-stamina masquée.
@@ -108,6 +110,7 @@ export function normalizeSettings(raw: unknown): UserSettings {
   return {
     enabledTasks,
     hasTerminusSupportPack: d.hasTerminusSupportPack === true,
+    buysChaosRiftExtraEntry: d.buysChaosRiftExtraEntry === true,
     hasVeronicaPremiumPack: d.hasVeronicaPremiumPack === true,
     hasCompletedElementalTower: d.hasCompletedElementalTower === true,
     hasAllRegularHeroesSixStar: d.hasAllRegularHeroesSixStar === true,
@@ -125,6 +128,7 @@ export function createDefaultSettings(): UserSettings {
 /** Max effectif d'une tâche : base des définitions, modulée par les réglages. */
 export function getTaskMaxCount(taskId: string, type: TaskType, settings: UserSettings): number {
   if (taskId === 'terminus-isle') return settings.hasTerminusSupportPack ? 2 : 1;
+  if (taskId === 'chaos-rift') return settings.buysChaosRiftExtraEntry ? 2 : 1;
   if (taskId === 'hypnotic-frog-hall' || taskId === 'ark-raid')
     return settings.hasVeronicaPremiumPack ? 4 : 3;
   return TASK_DEFINITIONS[type][taskId]?.maxCount ?? 1;

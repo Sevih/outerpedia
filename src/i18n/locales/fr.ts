@@ -1477,6 +1477,7 @@ const fr: Record<TranslationKey, string> = {
   'progress.task.memorial-match': 'Memorial Match',
   'progress.task.ad-stamina': 'Ad Stamina',
   'progress.task.dimensional-singularity': 'Dimensional Singularity (mer.–dim.)',
+  'progress.task.chaos-rift': 'Faille du chaos',
   'progress.task.guide_link': 'Guide : {name}',
   'progress.task.shop-daily-free-gift': 'Cadeau gratuit quotidien',
   'progress.task.shop-weekly-free-gift': 'Cadeau gratuit hebdomadaire',
@@ -1492,6 +1493,9 @@ const fr: Record<TranslationKey, string> = {
   'progress.task.irregular-floor-3': 'Terminer Irregular Infiltration Operation Floor 3',
   'progress.terminusSupportPack': 'Terminus Isle Exploration Support Pack',
   'progress.terminusSupportPackDesc': 'Augmente la limite quotidienne de Terminus Isle de 1 à 2',
+  'progress.chaosRiftExtraEntry': 'Faille du chaos : entrée supplémentaire',
+  'progress.chaosRiftExtraEntryDesc':
+    'Acheter 1 entrée quotidienne supplémentaire pour {cost} {currency} : limite quotidienne de 1 à 2',
   'progress.veronicaPremiumPack': 'Veronica Premium Pack',
   'progress.veronicaPremiumPackDesc':
     'Augmente les limites quotidiennes de 3 à 4 pour Hypnotic Frog Hall et Ark Raid ; la stamina des pubs est réclamée automatiquement (tâche masquée)',

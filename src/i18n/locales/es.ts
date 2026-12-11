@@ -1481,6 +1481,7 @@ const es: Record<TranslationKey, string> = {
   'progress.task.memorial-match': 'Partida Memorial',
   'progress.task.ad-stamina': 'Vigor por Anuncio',
   'progress.task.dimensional-singularity': 'Singularidad Dimensional (Mié–Dom)',
+  'progress.task.chaos-rift': 'Grieta del Caos',
   'progress.task.guide_link': 'Guía: {name}',
   'progress.task.shop-daily-free-gift': 'Regalo gratis diario',
   'progress.task.shop-weekly-free-gift': 'Regalo gratis semanal',
@@ -1496,6 +1497,9 @@ const es: Record<TranslationKey, string> = {
   'progress.task.irregular-floor-3': 'Completa Operación de Infiltración Irregular Piso 3',
   'progress.terminusSupportPack': 'Paquete de Soporte Exploración Isla Terminus',
   'progress.terminusSupportPackDesc': 'Aumenta el límite diario de Isla Terminus de 1 a 2',
+  'progress.chaosRiftExtraEntry': 'Grieta del Caos: entrada adicional',
+  'progress.chaosRiftExtraEntryDesc':
+    'Comprar 1 entrada diaria adicional por {cost} {currency}: límite diario de 1 a 2',
   'progress.veronicaPremiumPack': 'Paquete Premium Veronica',
   'progress.veronicaPremiumPackDesc':
     'Aumenta los límites diarios de 3 a 4 para Sala de la Rana Hipnótica y Pase Raid Ark; el vigor por anuncio se reclama automáticamente (tarea oculta)',

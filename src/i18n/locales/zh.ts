@@ -1390,6 +1390,7 @@ const zh: Record<TranslationKey, string> = {
   'progress.task.memorial-match': '纪念赛',
   'progress.task.ad-stamina': '广告体力',
   'progress.task.dimensional-singularity': '次元奇点 (周三~周日)',
+  'progress.task.chaos-rift': '混沌裂隙',
   'progress.task.guide_link': '攻略: {name}',
   'progress.task.shop-daily-free-gift': '每日免费礼物',
   'progress.task.shop-weekly-free-gift': '每周免费礼物',
@@ -1405,6 +1406,9 @@ const zh: Record<TranslationKey, string> = {
   'progress.task.irregular-floor-3': '完成异型怪渗透歼灭战第3层',
   'progress.terminusSupportPack': '灭亡之岛探索支援包',
   'progress.terminusSupportPackDesc': '将灭亡之岛每日限制从1次增加到2次',
+  'progress.chaosRiftExtraEntry': '混沌裂隙：额外入场',
+  'progress.chaosRiftExtraEntryDesc':
+    '消耗{cost}{currency}购买1次每日入场次数：每日限制从1次增加到2次',
   'progress.veronicaPremiumPack': '维罗妮卡豪华包',
   'progress.veronicaPremiumPackDesc':
     '将催眠青蛙殿堂、方舟强袭的每日限制从3次增加到4次；广告体力自动领取（任务隐藏）',

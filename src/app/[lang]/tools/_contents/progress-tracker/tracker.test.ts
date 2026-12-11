@@ -6,6 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getTower } from '@/lib/data/towers';
+import { getChaosRift } from '@/lib/data/chaos-rift';
 import {
   PROGRESS_SPEC,
   SETTINGS_SPEC,
@@ -111,6 +112,10 @@ describe('réglages', () => {
     expect(getTaskMaxCount('terminus-isle', 'daily', base)).toBe(1);
     expect(
       getTaskMaxCount('terminus-isle', 'daily', settingsWith({ hasTerminusSupportPack: true })),
+    ).toBe(2);
+    expect(getTaskMaxCount('chaos-rift', 'daily', base)).toBe(1);
+    expect(
+      getTaskMaxCount('chaos-rift', 'daily', settingsWith({ buysChaosRiftExtraEntry: true })),
     ).toBe(2);
     expect(getTaskMaxCount('ark-raid', 'daily', base)).toBe(3);
     expect(
@@ -666,5 +671,18 @@ describe('fiche du boss en cours (choisie par l’horloge du client)', () => {
     const got = taskBossCard('dimensional-singularity', SING_ON, {}, bosses, {});
     expect(got?.card).toBeDefined();
     expect(got && 'exBuff' in got).toBe(false);
+  });
+});
+
+describe('Chaos Rift', () => {
+  it('la tâche suit les règles du mode : 1 entrée par jour, 1 achetable', () => {
+    const { rules } = getChaosRift();
+    expect(rules.reset).toBe('daily');
+    const base = createDefaultSettings();
+    expect(base.buysChaosRiftExtraEntry).toBe(false);
+    expect(getTaskMaxCount('chaos-rift', 'daily', base)).toBe(rules.dailyEntries);
+    expect(
+      getTaskMaxCount('chaos-rift', 'daily', settingsWith({ buysChaosRiftExtraEntry: true })),
+    ).toBe(rules.dailyEntries + rules.buyableEntries);
   });
 });

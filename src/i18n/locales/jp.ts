@@ -1437,6 +1437,7 @@ const jp: Record<TranslationKey, string> = {
   'progress.task.memorial-match': 'メモリアル対戦',
   'progress.task.ad-stamina': '広告スタミナ',
   'progress.task.dimensional-singularity': '次元特異点 (水〜日)',
+  'progress.task.chaos-rift': 'カオスリフト',
   'progress.task.guide_link': 'ガイド: {name}',
   'progress.task.shop-daily-free-gift': 'デイリープレゼント',
   'progress.task.shop-weekly-free-gift': 'ウィークリー無料プレゼント',
@@ -1452,6 +1453,9 @@ const jp: Record<TranslationKey, string> = {
   'progress.task.irregular-floor-3': 'イレギュラー侵入殲滅戦のフロア3をクリアする',
   'progress.terminusSupportPack': 'テルミナス島探査応援パック',
   'progress.terminusSupportPackDesc': 'テルミナス島のデイリー上限を1から2に増加',
+  'progress.chaosRiftExtraEntry': 'カオスリフト：追加入場',
+  'progress.chaosRiftExtraEntryDesc':
+    '{currency}{cost}でデイリー入場回数を1回購入：デイリー上限を1から2に増加',
   'progress.veronicaPremiumPack': 'ヴェロニカのプレミアムパック',
   'progress.veronicaPremiumPackDesc':
     '催眠カエルの殿堂、アーク強襲のデイリー上限を3から4に増加。広告スタミナは自動受取（タスク非表示）',

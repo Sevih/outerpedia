@@ -104,6 +104,8 @@ export interface TrackerLabels {
   vhtNextUnlock: string;
   terminusSupportPack: string;
   terminusSupportPackDesc: string;
+  chaosRiftExtraEntry: string;
+  chaosRiftExtraEntryDesc: string;
   veronicaPremiumPack: string;
   veronicaPremiumPackDesc: string;
   elementalTowerCompleted: string;

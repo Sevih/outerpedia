@@ -1421,6 +1421,7 @@ const kr: Record<TranslationKey, string> = {
   'progress.task.memorial-match': '메모리얼 대전',
   'progress.task.ad-stamina': '광고 스태미나',
   'progress.task.dimensional-singularity': '차원 특이점 (수~일)',
+  'progress.task.chaos-rift': '카오스 리프트',
   'progress.task.guide_link': '가이드: {name}',
   'progress.task.shop-daily-free-gift': '일일 무료 선물',
   'progress.task.shop-weekly-free-gift': '주간 무료 선물',
@@ -1436,6 +1437,9 @@ const kr: Record<TranslationKey, string> = {
   'progress.task.irregular-floor-3': '이레귤러 침투 섬멸전 플로어 3을 클리어',
   'progress.terminusSupportPack': '멸망의 섬 탐사 지원팩',
   'progress.terminusSupportPackDesc': '멸망의 섬 일일 한도를 1에서 2로 증가',
+  'progress.chaosRiftExtraEntry': '카오스 리프트: 추가 입장',
+  'progress.chaosRiftExtraEntryDesc':
+    '{currency} {cost}(으)로 일일 입장 횟수 1회 구매: 일일 한도를 1에서 2로 증가',
   'progress.veronicaPremiumPack': '베로니카 프리미엄 팩',
   'progress.veronicaPremiumPackDesc':
     '최면 개구리의 전당, 방주 습격의 일일 한도를 3에서 4로 증가. 광고 스태미나는 자동 수령 (작업 숨김)',
