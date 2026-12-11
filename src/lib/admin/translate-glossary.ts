@@ -60,6 +60,17 @@ const COMMON_WORDS = new Set([
   'King', 'Knight', 'Overdrive', 'Pike', 'Sidewinder', 'Tempest', 'Thunderer', 'Trust', 'Warrior',
 ]); // prettier-ignore
 
+/**
+ * Noms de skills qui sont aussi des termes de mécanique, écrits avec majuscules
+ * dans les guides (« +1 Chain Passive Weakness Gauge Damage », « Core-Fused
+ * Passive grants… », « Combat Readiness in Epic Seven ») : la règle de sevih
+ * vise les noms propres, pas ces termes (R-040, relevés le 11/12 dans les guides).
+ */
+const GENERIC_TERMS = new Set([
+  'Armor Break', 'Basic First Aid', 'Chain Passive', 'Combat Readiness', 'Core-Fused Passive',
+  'Double Tap', 'Elemental Burst', 'Extra Turn', 'Kill Mode', 'Self Heal', 'Weakness Protection',
+]); // prettier-ignore
+
 /** Un texte balisé ou sur plusieurs lignes : il ne s'apparie pas à la prose. */
 const UNFIT = /[\t\n\r<>{}[\]]/;
 
@@ -91,7 +102,7 @@ export function buildGlossary(
     const t = tuple(c.name);
     if (!t) continue;
     if (c.category === 'skill' && !/\s/.test(t[0])) continue; // un seul mot : hors du contenu
-    if (c.category !== 'character' && COMMON_WORDS.has(t[0])) continue;
+    if (c.category !== 'character' && (COMMON_WORDS.has(t[0]) || GENERIC_TERMS.has(t[0]))) continue;
     if (t.some((s) => UNFIT.test(s))) {
       rejected += 1;
       continue;
@@ -212,7 +223,11 @@ export function readGlossaryCandidates(root = process.cwd()): GlossaryCandidate[
     const data = JSON.parse(readFileSync(resolve(root, 'data/generated', file), 'utf8')) as unknown;
     const items = Array.isArray(data) ? data : Object.values(data as Record<string, unknown>);
     for (const it of items) {
-      const name = (it as { name?: unknown } | null)?.name;
+      const { name, type } = (it ?? {}) as { name?: unknown; type?: unknown };
+      // Les lignes d'amélioration de burst (`burst_1` à `burst_3`) sont rangées
+      // sous `name` mais décrivent un effet (« Increases damage », « Extra
+      // Turn ») : ce ne sont pas des noms propres (R-040).
+      if (category === 'skill' && typeof type === 'string' && type.startsWith('burst')) continue;
       if (name && typeof name === 'object') out.push({ category, name: name as Partial<LangDict> });
     }
   }

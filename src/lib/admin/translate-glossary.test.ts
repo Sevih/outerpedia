@@ -154,6 +154,16 @@ describe.skipIf(!HAS_GAMEDATA)('loadGlossary — tables du jeu', () => {
     expect(kr.has('Trust')).toBe(false);
     expect(kr.has('King')).toBe(false);
     expect(kr.has('Snow')).toBe(true);
+    // R-040 : ni ligne de burst (une description), ni terme de mécanique.
+    expect(kr.has('Increases damage')).toBe(false);
+    expect(kr.has('Reduces Cooldown')).toBe(false);
+    expect(kr.has('Extra Turn')).toBe(false);
+    expect(kr.has('Armor Break')).toBe(false);
+    expect(kr.has('Chain Passive')).toBe(false);
+    expect(
+      [...kr.keys()].filter((en) => /^(Adds|Grants|Increases|Reduces|Removes|Inflicts) /.test(en)),
+    ).toEqual([]);
+    expect(kr.has('Please Die')).toBe(true);
     expect(counts.character).toBeGreaterThan(90);
     expect(counts.monster).toBeGreaterThan(250);
     expect(counts.equipment).toBeGreaterThan(200);
