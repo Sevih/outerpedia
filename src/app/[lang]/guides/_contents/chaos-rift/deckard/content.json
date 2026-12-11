@@ -6,5 +6,13 @@
     "zh": "它与麦克斯韦并肩作战。在每个回合开始时，它会复活并完全治愈其盟友，随后在有盟友存活时对所有敌人造成{D/BT_DOT_LIGHTNING}点伤害。 “雷霆风暴”会在对“电击”状态目标造成额外{D/BT_DOT_LIGHTNING}点伤害（无法驱散）前，将其冷却时间延长2回合，且每叠加一个减益效果，对目标造成的伤害增加30%。它对持续伤害免疫。与所有“混沌裂隙”首领一样，其速度无法被降低。 普通攻击前，它会驱散一个拥有“无敌”状态的目标身上的2个增益效果；其终极技能会瞬间击杀生命值剩余1%或以下的目标（无视{B/BT_UNDEAD}）；反击对其造成的“虚弱”计量条伤害降低50%。 每3回合它会进入“狂暴”状态：其“狂暴”终极技能会对所有敌人造成{D/BUFF_REMOVAL}点，随后{D/BT_SEALED_IR}点伤害，且无视韧性。",
     "fr": "Il combat aux côtés de Maxwell. Au début de chacun de ses tours, il ressuscite et soigne entièrement ses alliés, puis inflige {D/BT_DOT_LIGHTNING} à tous les ennemis tant qu'un allié est en vie. « Tempête de foudre » ajoute 2 tours au temps de recharge des cibles sous l'effet de « Choc » avant d'infliger {D/BT_DOT_LIGHTNING} de dégâts supplémentaires (cette effect ne peut pas être dissipée), et inflige 30 % de dégâts supplémentaires par affaiblissement sur sa cible. Il est immunisé contre les dégâts sur la durée. Comme tous les boss de la Faille du Chaos, sa vitesse ne peut pas être réduite. Avant une attaque de base, il dissipe 2 buffs d’une cible dotée d’Invulnérabilité ; son ultime tue instantanément les cibles dont la santé est inférieure ou égale à 1 % (en ignorant {B/BT_UNDEAD}) ; et les contre-attaques lui infligent 50 % de dégâts en moins sur la jauge de faiblesse. Tous les 3 tours, il entre en rage : son ultime de rage inflige {D/BUFF_REMOVAL} puis {D/BT_SEALED_IR} à tous les ennemis, en ignorant la résilience.",
     "es": "Lucha junto a Maxwell. Al comienzo de cada uno de sus turnos, resucita y cura por completo a sus aliados; a continuación, inflige {D/BT_DOT_LIGHTNING} a todos los enemigos mientras haya un aliado en pie. «Tormenta de rayos» añade 2 turnos a los tiempos de recarga de los objetivos «Aturdidos» antes de infligir {D/BT_DOT_LIGHTNING} más (no se puede disipar), e inflige un 30 % más de daño por cada debuff que tenga su objetivo. Es inmune al daño en el tiempo. Al igual que todos los jefes de la Grieta del Caos, su Velocidad no se puede reducir. Antes de un ataque básico, disipa 2 beneficios de un objetivo con «Invulnerabilidad»; su habilidad definitiva mata al instante a los objetivos con un 1 % de salud o menos (ignorando {B/BT_UNDEAD}); y los contraataques le infligen un 50 % menos de daño al medidor de debilidad. Cada 3 turnos entra en estado de «Furia»: su habilidad definitiva en estado de «Furia» inflige {D/BUFF_REMOVAL} y luego {D/BT_SEALED_IR} a todos los enemigos, ignorando la «Resiliencia»."
-  }
+  },
+  "tips": [
+    {
+      "en": "Equipping your characters with {AS/Immunity Set} prevents the initial {D/SHOCKED_IR} and makes the fight easier by reducing the boss's incoming damage."
+    },
+    {
+      "en": "You can prevent the {B/BT_RESURRECTION} by killing maxwell with {D/EXTINCTION}"
+    }
+  ]
 }
