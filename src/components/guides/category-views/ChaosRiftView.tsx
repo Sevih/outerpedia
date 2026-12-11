@@ -15,9 +15,9 @@ type L = LocalizedText & { en: string };
 
 /**
  * Vue CHAOS RIFT, le hub des guides du mode (sevih, 11/12) : les cartes de boss
- * en tête, au format du jeu (portrait vertical, tier, niveau), puis la fenêtre
- * « Set Rift Tier » (glissière T1 à T10 : niveau des monstres, effets du tier,
- * multiplicateur de récompense), puis le pool d'effets de boss. Les textes du
+ * en tête, au format du jeu (portrait vertical, élément du boss), puis côte à
+ * côte la fenêtre « Set Rift Tier » (glissière T1 à T10 : niveau des monstres,
+ * effets du tier, multiplicateur de récompense) et le pool d'effets de boss. Les textes du
  * mode (bloc `info` de la catégorie) viennent ensuite, rendus par la page.
  *
  * Effets de boss : on affiche le TEXTE du jeu, jamais une valeur tirée du buff.
@@ -77,7 +77,6 @@ const TXT = {
     es: 'Estadísticas del jefe sobre su base:',
   },
   tier: { en: 'Tier', jp: '段階', kr: '단계', zh: '阶段', fr: 'Niveau', es: 'Nivel' },
-  level: { en: 'Lv.', jp: 'Lv.', kr: 'Lv.', zh: 'Lv.', fr: 'Niv.', es: 'Nv.' },
   preview: {
     en: 'Hidden',
     jp: '非公開',
@@ -190,28 +189,29 @@ export default async function ChaosRiftView(props: CategoryViewProps) {
           tierRewardsDesc: lRec(TXT.tierRewardsDesc, lang),
           rewardMultiplier: lRec(TXT.rewardMultiplier, lang),
           bossStats: lRec(TXT.bossStats, lang),
-          level: lRec(TXT.level, lang),
           tier: lRec(TXT.tier, lang),
           prev: t('guides.boss_display.rank_prev'),
           next: t('guides.boss_display.rank_next'),
           preview: lRec(TXT.preview, lang),
           soon: lRec(TXT.soon, lang),
         }}
-      />
-
-      {SHOW_BOSS_EFFECTS && (
-        <section className="border-line-subtle bg-surface-raised text-content space-y-3 rounded-xl border p-4 text-sm sm:p-5">
-          <h2 className="text-content-strong text-base font-bold">{lRec(TXT.bossEffects, lang)}</h2>
-          <p className="text-content-muted">{lRec(TXT.bossEffectsNote, lang)}</p>
-          <ul className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-            {rift.bossBuffs.map((b) => (
-              <li key={b.id}>
-                <GameText text={lRec(b.desc, lang)} className="text-xs" />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      >
+        {SHOW_BOSS_EFFECTS && (
+          <section className="border-line-subtle bg-surface-raised text-content space-y-3 rounded-xl border p-4 text-sm sm:p-5">
+            <h2 className="text-content-strong text-base font-bold">
+              {lRec(TXT.bossEffects, lang)}
+            </h2>
+            <p className="text-content-muted">{lRec(TXT.bossEffectsNote, lang)}</p>
+            <ul className="space-y-1">
+              {rift.bossBuffs.map((b) => (
+                <li key={b.id}>
+                  <GameText text={lRec(b.desc, lang)} className="text-xs" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </ChaosRiftHub>
     </div>
   );
 }
