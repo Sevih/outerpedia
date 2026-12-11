@@ -12,7 +12,10 @@
       "en": "Equipping your characters with {AS/Immunity Set} prevents the initial {D/SHOCKED_IR} and makes the fight easier by reducing the boss's incoming damage."
     },
     {
-      "en": "You can prevent the {B/BT_RESURRECTION} by killing maxwell with {D/EXTINCTION}"
+      "en": "You can prevent the {B/BT_RESURRECTION} by killing Maxwell  with {D/EXTINCTION}."
+    },
+    {
+      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help."
     }
   ]
 }
