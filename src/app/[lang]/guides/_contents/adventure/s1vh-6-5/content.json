@@ -6,5 +6,13 @@
     "zh": "德卡尔为{E/Fire}：受到{E/Water}英雄造成的伤害提升50%，对其造成的伤害降低100%。与麦克斯威尔一同作战。自身回合开始时复活所有友方并完全恢复其生命值，有友方存活时对所有敌人施加{D/BT_DOT_LIGHTNING}。闪电风暴先使感电目标的技能冷却增加2回合，再施加{D/BT_DOT_LIGHTNING}（无法解除）。目标每有1个减益效果，造成的伤害提升30%。免疫持续伤害。崩塌的次元：每回合攻击力提高5%（破防时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。每3回合进入狂暴化，狂暴化必杀技会解除所有敌人的全部强化效果并施加{D/BT_SEALED}（无视效果抵抗）。",
     "fr": "Deckard est {E/Fire} : les Héros {E/Water} lui infligent 50 % de dégâts en plus, et il leur inflige 100 % de dégâts en moins. Il combat aux côtés de Maxwell. Au début de chacun de ses tours, il ressuscite et soigne entièrement ses alliés, puis inflige {D/BT_DOT_LIGHTNING} à tous les ennemis tant qu'un allié est debout. Foudre Temps de tempête ajoute 2 tours à la recharge des cibles électrocutées avant d'infliger un nouveau {D/BT_DOT_LIGHTNING} (indissipable), et il inflige 30 % de dégâts en plus par debuff sur sa cible. Il est immunisé aux dégâts sur la durée. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand il est Brisé), tous les ennemis gagnent leur Priorité 40 % moins vite, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'il subit sont plafonnés à 20000 chacun. Tous les 3 tours, il entre en Rage : sa compétence ultime en rage dissipe tous les buffs et inflige {D/BT_SEALED} à tous les ennemis, en ignorant la Résilience.",
     "es": "Deckard es {E/Fire}: los héroes {E/Water} le infligen un 50% más de daño y él les inflige un 100% menos de daño. Lucha junto a Maxwell. Al comienzo de cada uno de sus turnos revive y cura por completo a sus aliados, y luego aplica {D/BT_DOT_LIGHTNING} a todos los enemigos mientras quede un aliado en pie. Tormenta de Relámpagos añade 2 turnos al enfriamiento de los objetivos electrocutados antes de aplicar otro {D/BT_DOT_LIGHTNING} (no se puede disipar), e inflige un 30% más de daño por cada debuff en su objetivo. Es inmune al daño en el tiempo. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia disipa todos los buffs y aplica {D/BT_SEALED} a todos los enemigos, ignorando la RES."
-  }
+  },
+  "tips": [
+    {
+      "en": "You can prevent the {B/BT_RESURRECTION} by killing Maxwell  with {D/EXTINCTION}."
+    },
+    {
+      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help."
+    }
+  ]
 }
