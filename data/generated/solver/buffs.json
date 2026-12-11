@@ -5,77 +5,99 @@
       "ap": "OAT_RATE",
       "v": 200,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Earth"
+      "name": "Reduced DMG Taken vs Earth",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 207,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Earth"
+      "name": "Reduced DMG Taken vs Earth",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 214,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Earth"
+      "name": "Reduced DMG Taken vs Earth",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 221,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Earth"
+      "name": "Reduced DMG Taken vs Earth",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 228,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Earth"
+      "name": "Reduced DMG Taken vs Earth",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 235,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Earth"
+      "name": "Reduced DMG Taken vs Earth",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 242,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Earth"
+      "name": "Reduced DMG Taken vs Earth",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 249,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Earth"
+      "name": "Reduced DMG Taken vs Earth",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 256,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Earth"
+      "name": "Reduced DMG Taken vs Earth",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 263,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Earth"
+      "name": "Reduced DMG Taken vs Earth",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 270,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Earth"
+      "name": "Reduced DMG Taken vs Earth",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_EARTH"
     }
   ],
   "BID_CEQUIP_MAIN_ACCURACY_FIRE": [
@@ -84,77 +106,121 @@
       "ap": "OAT_ADD",
       "v": -30,
       "combatOnly": true,
-      "name": "Accuracy vs Earth"
+      "name": "Accuracy vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -31,
       "combatOnly": true,
-      "name": "Accuracy vs Earth"
+      "name": "Accuracy vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -32,
       "combatOnly": true,
-      "name": "Accuracy vs Earth"
+      "name": "Accuracy vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -33,
       "combatOnly": true,
-      "name": "Accuracy vs Earth"
+      "name": "Accuracy vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -34,
       "combatOnly": true,
-      "name": "Accuracy vs Earth"
+      "name": "Accuracy vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -35,
       "combatOnly": true,
-      "name": "Accuracy vs Earth"
+      "name": "Accuracy vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -36,
       "combatOnly": true,
-      "name": "Accuracy vs Earth"
+      "name": "Accuracy vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -37,
       "combatOnly": true,
-      "name": "Accuracy vs Earth"
+      "name": "Accuracy vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -38,
       "combatOnly": true,
-      "name": "Accuracy vs Earth"
+      "name": "Accuracy vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -39,
       "combatOnly": true,
-      "name": "Accuracy vs Earth"
+      "name": "Accuracy vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -40,
       "combatOnly": true,
-      "name": "Accuracy vs Earth"
+      "name": "Accuracy vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     }
   ],
   "BID_CEQUIP_MAIN_BUFF_CHANCE_FIRE": [
@@ -163,77 +229,121 @@
       "ap": "OAT_ADD",
       "v": -30,
       "combatOnly": true,
-      "name": "Effectiveness vs Earth"
+      "name": "Effectiveness vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -31,
       "combatOnly": true,
-      "name": "Effectiveness vs Earth"
+      "name": "Effectiveness vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -32,
       "combatOnly": true,
-      "name": "Effectiveness vs Earth"
+      "name": "Effectiveness vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -33,
       "combatOnly": true,
-      "name": "Effectiveness vs Earth"
+      "name": "Effectiveness vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -34,
       "combatOnly": true,
-      "name": "Effectiveness vs Earth"
+      "name": "Effectiveness vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -35,
       "combatOnly": true,
-      "name": "Effectiveness vs Earth"
+      "name": "Effectiveness vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -36,
       "combatOnly": true,
-      "name": "Effectiveness vs Earth"
+      "name": "Effectiveness vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -37,
       "combatOnly": true,
-      "name": "Effectiveness vs Earth"
+      "name": "Effectiveness vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -38,
       "combatOnly": true,
-      "name": "Effectiveness vs Earth"
+      "name": "Effectiveness vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -39,
       "combatOnly": true,
-      "name": "Effectiveness vs Earth"
+      "name": "Effectiveness vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -40,
       "combatOnly": true,
-      "name": "Effectiveness vs Earth"
+      "name": "Effectiveness vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_EARTH"
     }
   ],
   "BID_CEQUIP_MAIN_BUFF_CRITICAL_RATE_FIRE": [
@@ -242,77 +352,110 @@
       "ap": "OAT_ADD",
       "v": 150,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Earth"
+      "name": "Critical Hit Chance vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 155,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Earth"
+      "name": "Critical Hit Chance vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 160,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Earth"
+      "name": "Critical Hit Chance vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 165,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Earth"
+      "name": "Critical Hit Chance vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 170,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Earth"
+      "name": "Critical Hit Chance vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 175,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Earth"
+      "name": "Critical Hit Chance vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 180,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Earth"
+      "name": "Critical Hit Chance vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 185,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Earth"
+      "name": "Critical Hit Chance vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 190,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Earth"
+      "name": "Critical Hit Chance vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 195,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Earth"
+      "name": "Critical Hit Chance vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 200,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Earth"
+      "name": "Critical Hit Chance vs Earth",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
     }
   ],
   "BID_CEQUIP_MAIN_DMG_REDUCE_EARTH": [
@@ -321,77 +464,99 @@
       "ap": "OAT_RATE",
       "v": 200,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Water"
+      "name": "Reduced DMG Taken vs Water",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 207,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Water"
+      "name": "Reduced DMG Taken vs Water",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 214,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Water"
+      "name": "Reduced DMG Taken vs Water",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 221,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Water"
+      "name": "Reduced DMG Taken vs Water",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 228,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Water"
+      "name": "Reduced DMG Taken vs Water",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 235,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Water"
+      "name": "Reduced DMG Taken vs Water",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 242,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Water"
+      "name": "Reduced DMG Taken vs Water",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 249,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Water"
+      "name": "Reduced DMG Taken vs Water",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 256,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Water"
+      "name": "Reduced DMG Taken vs Water",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 263,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Water"
+      "name": "Reduced DMG Taken vs Water",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 270,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Water"
+      "name": "Reduced DMG Taken vs Water",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_WATER"
     }
   ],
   "BID_CEQUIP_MAIN_ACCURACY_EARTH": [
@@ -400,77 +565,121 @@
       "ap": "OAT_ADD",
       "v": -30,
       "combatOnly": true,
-      "name": "Accuracy vs Water"
+      "name": "Accuracy vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -31,
       "combatOnly": true,
-      "name": "Accuracy vs Water"
+      "name": "Accuracy vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -32,
       "combatOnly": true,
-      "name": "Accuracy vs Water"
+      "name": "Accuracy vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -33,
       "combatOnly": true,
-      "name": "Accuracy vs Water"
+      "name": "Accuracy vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -34,
       "combatOnly": true,
-      "name": "Accuracy vs Water"
+      "name": "Accuracy vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -35,
       "combatOnly": true,
-      "name": "Accuracy vs Water"
+      "name": "Accuracy vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -36,
       "combatOnly": true,
-      "name": "Accuracy vs Water"
+      "name": "Accuracy vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -37,
       "combatOnly": true,
-      "name": "Accuracy vs Water"
+      "name": "Accuracy vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -38,
       "combatOnly": true,
-      "name": "Accuracy vs Water"
+      "name": "Accuracy vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -39,
       "combatOnly": true,
-      "name": "Accuracy vs Water"
+      "name": "Accuracy vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -40,
       "combatOnly": true,
-      "name": "Accuracy vs Water"
+      "name": "Accuracy vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     }
   ],
   "BID_CEQUIP_MAIN_BUFF_CHANCE_EARTH": [
@@ -479,77 +688,121 @@
       "ap": "OAT_ADD",
       "v": -30,
       "combatOnly": true,
-      "name": "Effectiveness vs Water"
+      "name": "Effectiveness vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -31,
       "combatOnly": true,
-      "name": "Effectiveness vs Water"
+      "name": "Effectiveness vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -32,
       "combatOnly": true,
-      "name": "Effectiveness vs Water"
+      "name": "Effectiveness vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -33,
       "combatOnly": true,
-      "name": "Effectiveness vs Water"
+      "name": "Effectiveness vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -34,
       "combatOnly": true,
-      "name": "Effectiveness vs Water"
+      "name": "Effectiveness vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -35,
       "combatOnly": true,
-      "name": "Effectiveness vs Water"
+      "name": "Effectiveness vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -36,
       "combatOnly": true,
-      "name": "Effectiveness vs Water"
+      "name": "Effectiveness vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -37,
       "combatOnly": true,
-      "name": "Effectiveness vs Water"
+      "name": "Effectiveness vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -38,
       "combatOnly": true,
-      "name": "Effectiveness vs Water"
+      "name": "Effectiveness vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -39,
       "combatOnly": true,
-      "name": "Effectiveness vs Water"
+      "name": "Effectiveness vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -40,
       "combatOnly": true,
-      "name": "Effectiveness vs Water"
+      "name": "Effectiveness vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_WATER"
     }
   ],
   "BID_CEQUIP_MAIN_BUFF_CRITICAL_RATE_EARTH": [
@@ -558,77 +811,110 @@
       "ap": "OAT_ADD",
       "v": 150,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Water"
+      "name": "Critical Hit Chance vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 155,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Water"
+      "name": "Critical Hit Chance vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 160,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Water"
+      "name": "Critical Hit Chance vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 165,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Water"
+      "name": "Critical Hit Chance vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 170,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Water"
+      "name": "Critical Hit Chance vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 175,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Water"
+      "name": "Critical Hit Chance vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 180,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Water"
+      "name": "Critical Hit Chance vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 185,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Water"
+      "name": "Critical Hit Chance vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 190,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Water"
+      "name": "Critical Hit Chance vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 195,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Water"
+      "name": "Critical Hit Chance vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 200,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Water"
+      "name": "Critical Hit Chance vs Water",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
     }
   ],
   "BID_CEQUIP_MAIN_DMG_REDUCE_WATER": [
@@ -637,77 +923,99 @@
       "ap": "OAT_RATE",
       "v": 200,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Fire"
+      "name": "Reduced DMG Taken vs Fire",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 207,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Fire"
+      "name": "Reduced DMG Taken vs Fire",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 214,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Fire"
+      "name": "Reduced DMG Taken vs Fire",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 221,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Fire"
+      "name": "Reduced DMG Taken vs Fire",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 228,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Fire"
+      "name": "Reduced DMG Taken vs Fire",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 235,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Fire"
+      "name": "Reduced DMG Taken vs Fire",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 242,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Fire"
+      "name": "Reduced DMG Taken vs Fire",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 249,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Fire"
+      "name": "Reduced DMG Taken vs Fire",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 256,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Fire"
+      "name": "Reduced DMG Taken vs Fire",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 263,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Fire"
+      "name": "Reduced DMG Taken vs Fire",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 270,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Fire"
+      "name": "Reduced DMG Taken vs Fire",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_FIRE"
     }
   ],
   "BID_CEQUIP_MAIN_ACCURACY_WATER": [
@@ -716,77 +1024,121 @@
       "ap": "OAT_ADD",
       "v": -30,
       "combatOnly": true,
-      "name": "Accuracy vs Fire"
+      "name": "Accuracy vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -31,
       "combatOnly": true,
-      "name": "Accuracy vs Fire"
+      "name": "Accuracy vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -32,
       "combatOnly": true,
-      "name": "Accuracy vs Fire"
+      "name": "Accuracy vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -33,
       "combatOnly": true,
-      "name": "Accuracy vs Fire"
+      "name": "Accuracy vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -34,
       "combatOnly": true,
-      "name": "Accuracy vs Fire"
+      "name": "Accuracy vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -35,
       "combatOnly": true,
-      "name": "Accuracy vs Fire"
+      "name": "Accuracy vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -36,
       "combatOnly": true,
-      "name": "Accuracy vs Fire"
+      "name": "Accuracy vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -37,
       "combatOnly": true,
-      "name": "Accuracy vs Fire"
+      "name": "Accuracy vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -38,
       "combatOnly": true,
-      "name": "Accuracy vs Fire"
+      "name": "Accuracy vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -39,
       "combatOnly": true,
-      "name": "Accuracy vs Fire"
+      "name": "Accuracy vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -40,
       "combatOnly": true,
-      "name": "Accuracy vs Fire"
+      "name": "Accuracy vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     }
   ],
   "BID_CEQUIP_MAIN_BUFF_CHANCE_WATER": [
@@ -795,77 +1147,121 @@
       "ap": "OAT_ADD",
       "v": -30,
       "combatOnly": true,
-      "name": "Effectiveness vs Fire"
+      "name": "Effectiveness vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -31,
       "combatOnly": true,
-      "name": "Effectiveness vs Fire"
+      "name": "Effectiveness vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -32,
       "combatOnly": true,
-      "name": "Effectiveness vs Fire"
+      "name": "Effectiveness vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -33,
       "combatOnly": true,
-      "name": "Effectiveness vs Fire"
+      "name": "Effectiveness vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -34,
       "combatOnly": true,
-      "name": "Effectiveness vs Fire"
+      "name": "Effectiveness vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -35,
       "combatOnly": true,
-      "name": "Effectiveness vs Fire"
+      "name": "Effectiveness vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -36,
       "combatOnly": true,
-      "name": "Effectiveness vs Fire"
+      "name": "Effectiveness vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -37,
       "combatOnly": true,
-      "name": "Effectiveness vs Fire"
+      "name": "Effectiveness vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -38,
       "combatOnly": true,
-      "name": "Effectiveness vs Fire"
+      "name": "Effectiveness vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -39,
       "combatOnly": true,
-      "name": "Effectiveness vs Fire"
+      "name": "Effectiveness vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -40,
       "combatOnly": true,
-      "name": "Effectiveness vs Fire"
+      "name": "Effectiveness vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_FIRE"
     }
   ],
   "BID_CEQUIP_MAIN_BUFF_CRITICAL_RATE_WATER": [
@@ -874,77 +1270,110 @@
       "ap": "OAT_ADD",
       "v": 150,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Fire"
+      "name": "Critical Hit Chance vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 155,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Fire"
+      "name": "Critical Hit Chance vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 160,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Fire"
+      "name": "Critical Hit Chance vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 165,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Fire"
+      "name": "Critical Hit Chance vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 170,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Fire"
+      "name": "Critical Hit Chance vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 175,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Fire"
+      "name": "Critical Hit Chance vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 180,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Fire"
+      "name": "Critical Hit Chance vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 185,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Fire"
+      "name": "Critical Hit Chance vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 190,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Fire"
+      "name": "Critical Hit Chance vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 195,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Fire"
+      "name": "Critical Hit Chance vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 200,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Fire"
+      "name": "Critical Hit Chance vs Fire",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
     }
   ],
   "BID_CEQUIP_MAIN_DMG_REDUCE_LIGHT": [
@@ -953,77 +1382,99 @@
       "ap": "OAT_RATE",
       "v": 200,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Dark"
+      "name": "Reduced DMG Taken vs Dark",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 207,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Dark"
+      "name": "Reduced DMG Taken vs Dark",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 214,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Dark"
+      "name": "Reduced DMG Taken vs Dark",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 221,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Dark"
+      "name": "Reduced DMG Taken vs Dark",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 228,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Dark"
+      "name": "Reduced DMG Taken vs Dark",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 235,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Dark"
+      "name": "Reduced DMG Taken vs Dark",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 242,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Dark"
+      "name": "Reduced DMG Taken vs Dark",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 249,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Dark"
+      "name": "Reduced DMG Taken vs Dark",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 256,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Dark"
+      "name": "Reduced DMG Taken vs Dark",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 263,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Dark"
+      "name": "Reduced DMG Taken vs Dark",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 270,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Dark"
+      "name": "Reduced DMG Taken vs Dark",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_DARK"
     }
   ],
   "BID_CEQUIP_MAIN_ACCURACY_LIGHT": [
@@ -1032,77 +1483,121 @@
       "ap": "OAT_ADD",
       "v": -30,
       "combatOnly": true,
-      "name": "Accuracy vs Dark"
+      "name": "Accuracy vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -31,
       "combatOnly": true,
-      "name": "Accuracy vs Dark"
+      "name": "Accuracy vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -32,
       "combatOnly": true,
-      "name": "Accuracy vs Dark"
+      "name": "Accuracy vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -33,
       "combatOnly": true,
-      "name": "Accuracy vs Dark"
+      "name": "Accuracy vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -34,
       "combatOnly": true,
-      "name": "Accuracy vs Dark"
+      "name": "Accuracy vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -35,
       "combatOnly": true,
-      "name": "Accuracy vs Dark"
+      "name": "Accuracy vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -36,
       "combatOnly": true,
-      "name": "Accuracy vs Dark"
+      "name": "Accuracy vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -37,
       "combatOnly": true,
-      "name": "Accuracy vs Dark"
+      "name": "Accuracy vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -38,
       "combatOnly": true,
-      "name": "Accuracy vs Dark"
+      "name": "Accuracy vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -39,
       "combatOnly": true,
-      "name": "Accuracy vs Dark"
+      "name": "Accuracy vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -40,
       "combatOnly": true,
-      "name": "Accuracy vs Dark"
+      "name": "Accuracy vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     }
   ],
   "BID_CEQUIP_MAIN_BUFF_CHANCE_LIGHT": [
@@ -1111,77 +1606,121 @@
       "ap": "OAT_ADD",
       "v": -30,
       "combatOnly": true,
-      "name": "Effectiveness vs Dark"
+      "name": "Effectiveness vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -31,
       "combatOnly": true,
-      "name": "Effectiveness vs Dark"
+      "name": "Effectiveness vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -32,
       "combatOnly": true,
-      "name": "Effectiveness vs Dark"
+      "name": "Effectiveness vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -33,
       "combatOnly": true,
-      "name": "Effectiveness vs Dark"
+      "name": "Effectiveness vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -34,
       "combatOnly": true,
-      "name": "Effectiveness vs Dark"
+      "name": "Effectiveness vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -35,
       "combatOnly": true,
-      "name": "Effectiveness vs Dark"
+      "name": "Effectiveness vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -36,
       "combatOnly": true,
-      "name": "Effectiveness vs Dark"
+      "name": "Effectiveness vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -37,
       "combatOnly": true,
-      "name": "Effectiveness vs Dark"
+      "name": "Effectiveness vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -38,
       "combatOnly": true,
-      "name": "Effectiveness vs Dark"
+      "name": "Effectiveness vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -39,
       "combatOnly": true,
-      "name": "Effectiveness vs Dark"
+      "name": "Effectiveness vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -40,
       "combatOnly": true,
-      "name": "Effectiveness vs Dark"
+      "name": "Effectiveness vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_DARK"
     }
   ],
   "BID_CEQUIP_MAIN_BUFF_CRITICAL_RATE_LIGHT": [
@@ -1190,77 +1729,110 @@
       "ap": "OAT_ADD",
       "v": 150,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Dark"
+      "name": "Critical Hit Chance vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 155,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Dark"
+      "name": "Critical Hit Chance vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 160,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Dark"
+      "name": "Critical Hit Chance vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 165,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Dark"
+      "name": "Critical Hit Chance vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 170,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Dark"
+      "name": "Critical Hit Chance vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 175,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Dark"
+      "name": "Critical Hit Chance vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 180,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Dark"
+      "name": "Critical Hit Chance vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 185,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Dark"
+      "name": "Critical Hit Chance vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 190,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Dark"
+      "name": "Critical Hit Chance vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 195,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Dark"
+      "name": "Critical Hit Chance vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 200,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Dark"
+      "name": "Critical Hit Chance vs Dark",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
     }
   ],
   "BID_CEQUIP_MAIN_DMG_REDUCE_DARK": [
@@ -1269,77 +1841,99 @@
       "ap": "OAT_RATE",
       "v": 200,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Light"
+      "name": "Reduced DMG Taken vs Light",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 207,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Light"
+      "name": "Reduced DMG Taken vs Light",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 214,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Light"
+      "name": "Reduced DMG Taken vs Light",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 221,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Light"
+      "name": "Reduced DMG Taken vs Light",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 228,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Light"
+      "name": "Reduced DMG Taken vs Light",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 235,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Light"
+      "name": "Reduced DMG Taken vs Light",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 242,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Light"
+      "name": "Reduced DMG Taken vs Light",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 249,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Light"
+      "name": "Reduced DMG Taken vs Light",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 256,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Light"
+      "name": "Reduced DMG Taken vs Light",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 263,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Light"
+      "name": "Reduced DMG Taken vs Light",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 270,
       "combatOnly": true,
-      "name": "Reduced DMG Taken vs Light"
+      "name": "Reduced DMG Taken vs Light",
+      "type": "BT_DMG_REDUCE",
+      "targetElement": "CET_LIGHT"
     }
   ],
   "BID_CEQUIP_MAIN_ACCURACY_DARK": [
@@ -1348,77 +1942,121 @@
       "ap": "OAT_ADD",
       "v": -30,
       "combatOnly": true,
-      "name": "Accuracy vs Light"
+      "name": "Accuracy vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -31,
       "combatOnly": true,
-      "name": "Accuracy vs Light"
+      "name": "Accuracy vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -32,
       "combatOnly": true,
-      "name": "Accuracy vs Light"
+      "name": "Accuracy vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -33,
       "combatOnly": true,
-      "name": "Accuracy vs Light"
+      "name": "Accuracy vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -34,
       "combatOnly": true,
-      "name": "Accuracy vs Light"
+      "name": "Accuracy vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -35,
       "combatOnly": true,
-      "name": "Accuracy vs Light"
+      "name": "Accuracy vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -36,
       "combatOnly": true,
-      "name": "Accuracy vs Light"
+      "name": "Accuracy vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -37,
       "combatOnly": true,
-      "name": "Accuracy vs Light"
+      "name": "Accuracy vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -38,
       "combatOnly": true,
-      "name": "Accuracy vs Light"
+      "name": "Accuracy vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -39,
       "combatOnly": true,
-      "name": "Accuracy vs Light"
+      "name": "Accuracy vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_AVOID",
       "ap": "OAT_ADD",
       "v": -40,
       "combatOnly": true,
-      "name": "Accuracy vs Light"
+      "name": "Accuracy vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     }
   ],
   "BID_CEQUIP_MAIN_BUFF_CHANCE_DARK": [
@@ -1427,77 +2065,121 @@
       "ap": "OAT_ADD",
       "v": -30,
       "combatOnly": true,
-      "name": "Effectiveness vs Light"
+      "name": "Effectiveness vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -31,
       "combatOnly": true,
-      "name": "Effectiveness vs Light"
+      "name": "Effectiveness vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -32,
       "combatOnly": true,
-      "name": "Effectiveness vs Light"
+      "name": "Effectiveness vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -33,
       "combatOnly": true,
-      "name": "Effectiveness vs Light"
+      "name": "Effectiveness vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -34,
       "combatOnly": true,
-      "name": "Effectiveness vs Light"
+      "name": "Effectiveness vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -35,
       "combatOnly": true,
-      "name": "Effectiveness vs Light"
+      "name": "Effectiveness vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -36,
       "combatOnly": true,
-      "name": "Effectiveness vs Light"
+      "name": "Effectiveness vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -37,
       "combatOnly": true,
-      "name": "Effectiveness vs Light"
+      "name": "Effectiveness vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -38,
       "combatOnly": true,
-      "name": "Effectiveness vs Light"
+      "name": "Effectiveness vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -39,
       "combatOnly": true,
-      "name": "Effectiveness vs Light"
+      "name": "Effectiveness vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_ADD",
       "v": -40,
       "combatOnly": true,
-      "name": "Effectiveness vs Light"
+      "name": "Effectiveness vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "target": "ENEMY_TEAM",
+      "ownerElement": "CET_LIGHT"
     }
   ],
   "BID_CEQUIP_MAIN_BUFF_CRITICAL_RATE_DARK": [
@@ -1506,77 +2188,110 @@
       "ap": "OAT_ADD",
       "v": 150,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Light"
+      "name": "Critical Hit Chance vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 155,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Light"
+      "name": "Critical Hit Chance vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 160,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Light"
+      "name": "Critical Hit Chance vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 165,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Light"
+      "name": "Critical Hit Chance vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 170,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Light"
+      "name": "Critical Hit Chance vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 175,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Light"
+      "name": "Critical Hit Chance vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 180,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Light"
+      "name": "Critical Hit Chance vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 185,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Light"
+      "name": "Critical Hit Chance vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 190,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Light"
+      "name": "Critical Hit Chance vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 195,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Light"
+      "name": "Critical Hit Chance vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
       "v": 200,
       "combatOnly": true,
-      "name": "Critical Hit Chance vs Light"
+      "name": "Critical Hit Chance vs Light",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
     }
   ],
   "BID_CEQUIP_MAIN_DMG_REDUCE_CORE": [
@@ -1585,77 +2300,88 @@
       "ap": "OAT_RATE",
       "v": 200,
       "combatOnly": true,
-      "name": "DMG Reduction"
+      "name": "DMG Reduction",
+      "type": "BT_DMG_REDUCE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 207,
       "combatOnly": true,
-      "name": "DMG Reduction"
+      "name": "DMG Reduction",
+      "type": "BT_DMG_REDUCE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 214,
       "combatOnly": true,
-      "name": "DMG Reduction"
+      "name": "DMG Reduction",
+      "type": "BT_DMG_REDUCE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 221,
       "combatOnly": true,
-      "name": "DMG Reduction"
+      "name": "DMG Reduction",
+      "type": "BT_DMG_REDUCE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 228,
       "combatOnly": true,
-      "name": "DMG Reduction"
+      "name": "DMG Reduction",
+      "type": "BT_DMG_REDUCE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 235,
       "combatOnly": true,
-      "name": "DMG Reduction"
+      "name": "DMG Reduction",
+      "type": "BT_DMG_REDUCE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 242,
       "combatOnly": true,
-      "name": "DMG Reduction"
+      "name": "DMG Reduction",
+      "type": "BT_DMG_REDUCE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 249,
       "combatOnly": true,
-      "name": "DMG Reduction"
+      "name": "DMG Reduction",
+      "type": "BT_DMG_REDUCE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 256,
       "combatOnly": true,
-      "name": "DMG Reduction"
+      "name": "DMG Reduction",
+      "type": "BT_DMG_REDUCE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 263,
       "combatOnly": true,
-      "name": "DMG Reduction"
+      "name": "DMG Reduction",
+      "type": "BT_DMG_REDUCE"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_RATE",
       "v": 270,
       "combatOnly": true,
-      "name": "DMG Reduction"
+      "name": "DMG Reduction",
+      "type": "BT_DMG_REDUCE"
     }
   ],
   "BID_CEQUIP_MAIN_ACCURACY_CORE": [
@@ -1868,77 +2594,99 @@
       "ap": "OAT_RATE",
       "v": 170,
       "combatOnly": true,
-      "name": "DMG Increase vs Earth"
+      "name": "DMG Increase vs Earth",
+      "type": "BT_DMG",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 175,
       "combatOnly": true,
-      "name": "DMG Increase vs Earth"
+      "name": "DMG Increase vs Earth",
+      "type": "BT_DMG",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 180,
       "combatOnly": true,
-      "name": "DMG Increase vs Earth"
+      "name": "DMG Increase vs Earth",
+      "type": "BT_DMG",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 185,
       "combatOnly": true,
-      "name": "DMG Increase vs Earth"
+      "name": "DMG Increase vs Earth",
+      "type": "BT_DMG",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 191,
       "combatOnly": true,
-      "name": "DMG Increase vs Earth"
+      "name": "DMG Increase vs Earth",
+      "type": "BT_DMG",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 197,
       "combatOnly": true,
-      "name": "DMG Increase vs Earth"
+      "name": "DMG Increase vs Earth",
+      "type": "BT_DMG",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 203,
       "combatOnly": true,
-      "name": "DMG Increase vs Earth"
+      "name": "DMG Increase vs Earth",
+      "type": "BT_DMG",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 209,
       "combatOnly": true,
-      "name": "DMG Increase vs Earth"
+      "name": "DMG Increase vs Earth",
+      "type": "BT_DMG",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 216,
       "combatOnly": true,
-      "name": "DMG Increase vs Earth"
+      "name": "DMG Increase vs Earth",
+      "type": "BT_DMG",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 223,
       "combatOnly": true,
-      "name": "DMG Increase vs Earth"
+      "name": "DMG Increase vs Earth",
+      "type": "BT_DMG",
+      "targetElement": "CET_EARTH"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 230,
       "combatOnly": true,
-      "name": "DMG Increase vs Earth"
+      "name": "DMG Increase vs Earth",
+      "type": "BT_DMG",
+      "targetElement": "CET_EARTH"
     }
   ],
   "BID_CEQUIP_MAIN_DMG_EARTH": [
@@ -1947,77 +2695,99 @@
       "ap": "OAT_RATE",
       "v": 170,
       "combatOnly": true,
-      "name": "DMG Increase vs Water"
+      "name": "DMG Increase vs Water",
+      "type": "BT_DMG",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 175,
       "combatOnly": true,
-      "name": "DMG Increase vs Water"
+      "name": "DMG Increase vs Water",
+      "type": "BT_DMG",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 180,
       "combatOnly": true,
-      "name": "DMG Increase vs Water"
+      "name": "DMG Increase vs Water",
+      "type": "BT_DMG",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 185,
       "combatOnly": true,
-      "name": "DMG Increase vs Water"
+      "name": "DMG Increase vs Water",
+      "type": "BT_DMG",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 191,
       "combatOnly": true,
-      "name": "DMG Increase vs Water"
+      "name": "DMG Increase vs Water",
+      "type": "BT_DMG",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 197,
       "combatOnly": true,
-      "name": "DMG Increase vs Water"
+      "name": "DMG Increase vs Water",
+      "type": "BT_DMG",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 203,
       "combatOnly": true,
-      "name": "DMG Increase vs Water"
+      "name": "DMG Increase vs Water",
+      "type": "BT_DMG",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 209,
       "combatOnly": true,
-      "name": "DMG Increase vs Water"
+      "name": "DMG Increase vs Water",
+      "type": "BT_DMG",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 216,
       "combatOnly": true,
-      "name": "DMG Increase vs Water"
+      "name": "DMG Increase vs Water",
+      "type": "BT_DMG",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 223,
       "combatOnly": true,
-      "name": "DMG Increase vs Water"
+      "name": "DMG Increase vs Water",
+      "type": "BT_DMG",
+      "targetElement": "CET_WATER"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 230,
       "combatOnly": true,
-      "name": "DMG Increase vs Water"
+      "name": "DMG Increase vs Water",
+      "type": "BT_DMG",
+      "targetElement": "CET_WATER"
     }
   ],
   "BID_CEQUIP_MAIN_DMG_WATER": [
@@ -2026,77 +2796,99 @@
       "ap": "OAT_RATE",
       "v": 170,
       "combatOnly": true,
-      "name": "DMG Increase vs Fire"
+      "name": "DMG Increase vs Fire",
+      "type": "BT_DMG",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 175,
       "combatOnly": true,
-      "name": "DMG Increase vs Fire"
+      "name": "DMG Increase vs Fire",
+      "type": "BT_DMG",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 180,
       "combatOnly": true,
-      "name": "DMG Increase vs Fire"
+      "name": "DMG Increase vs Fire",
+      "type": "BT_DMG",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 185,
       "combatOnly": true,
-      "name": "DMG Increase vs Fire"
+      "name": "DMG Increase vs Fire",
+      "type": "BT_DMG",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 191,
       "combatOnly": true,
-      "name": "DMG Increase vs Fire"
+      "name": "DMG Increase vs Fire",
+      "type": "BT_DMG",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 197,
       "combatOnly": true,
-      "name": "DMG Increase vs Fire"
+      "name": "DMG Increase vs Fire",
+      "type": "BT_DMG",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 203,
       "combatOnly": true,
-      "name": "DMG Increase vs Fire"
+      "name": "DMG Increase vs Fire",
+      "type": "BT_DMG",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 209,
       "combatOnly": true,
-      "name": "DMG Increase vs Fire"
+      "name": "DMG Increase vs Fire",
+      "type": "BT_DMG",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 216,
       "combatOnly": true,
-      "name": "DMG Increase vs Fire"
+      "name": "DMG Increase vs Fire",
+      "type": "BT_DMG",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 223,
       "combatOnly": true,
-      "name": "DMG Increase vs Fire"
+      "name": "DMG Increase vs Fire",
+      "type": "BT_DMG",
+      "targetElement": "CET_FIRE"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 230,
       "combatOnly": true,
-      "name": "DMG Increase vs Fire"
+      "name": "DMG Increase vs Fire",
+      "type": "BT_DMG",
+      "targetElement": "CET_FIRE"
     }
   ],
   "BID_CEQUIP_MAIN_DMG_LIGHT": [
@@ -2105,77 +2897,99 @@
       "ap": "OAT_RATE",
       "v": 170,
       "combatOnly": true,
-      "name": "DMG Increase vs Dark"
+      "name": "DMG Increase vs Dark",
+      "type": "BT_DMG",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 175,
       "combatOnly": true,
-      "name": "DMG Increase vs Dark"
+      "name": "DMG Increase vs Dark",
+      "type": "BT_DMG",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 180,
       "combatOnly": true,
-      "name": "DMG Increase vs Dark"
+      "name": "DMG Increase vs Dark",
+      "type": "BT_DMG",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 185,
       "combatOnly": true,
-      "name": "DMG Increase vs Dark"
+      "name": "DMG Increase vs Dark",
+      "type": "BT_DMG",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 191,
       "combatOnly": true,
-      "name": "DMG Increase vs Dark"
+      "name": "DMG Increase vs Dark",
+      "type": "BT_DMG",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 197,
       "combatOnly": true,
-      "name": "DMG Increase vs Dark"
+      "name": "DMG Increase vs Dark",
+      "type": "BT_DMG",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 203,
       "combatOnly": true,
-      "name": "DMG Increase vs Dark"
+      "name": "DMG Increase vs Dark",
+      "type": "BT_DMG",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 209,
       "combatOnly": true,
-      "name": "DMG Increase vs Dark"
+      "name": "DMG Increase vs Dark",
+      "type": "BT_DMG",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 216,
       "combatOnly": true,
-      "name": "DMG Increase vs Dark"
+      "name": "DMG Increase vs Dark",
+      "type": "BT_DMG",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 223,
       "combatOnly": true,
-      "name": "DMG Increase vs Dark"
+      "name": "DMG Increase vs Dark",
+      "type": "BT_DMG",
+      "targetElement": "CET_DARK"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 230,
       "combatOnly": true,
-      "name": "DMG Increase vs Dark"
+      "name": "DMG Increase vs Dark",
+      "type": "BT_DMG",
+      "targetElement": "CET_DARK"
     }
   ],
   "BID_CEQUIP_MAIN_DMG_DARK": [
@@ -2184,716 +2998,2469 @@
       "ap": "OAT_RATE",
       "v": 170,
       "combatOnly": true,
-      "name": "DMG Increase vs Light"
+      "name": "DMG Increase vs Light",
+      "type": "BT_DMG",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 175,
       "combatOnly": true,
-      "name": "DMG Increase vs Light"
+      "name": "DMG Increase vs Light",
+      "type": "BT_DMG",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 180,
       "combatOnly": true,
-      "name": "DMG Increase vs Light"
+      "name": "DMG Increase vs Light",
+      "type": "BT_DMG",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 185,
       "combatOnly": true,
-      "name": "DMG Increase vs Light"
+      "name": "DMG Increase vs Light",
+      "type": "BT_DMG",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 191,
       "combatOnly": true,
-      "name": "DMG Increase vs Light"
+      "name": "DMG Increase vs Light",
+      "type": "BT_DMG",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 197,
       "combatOnly": true,
-      "name": "DMG Increase vs Light"
+      "name": "DMG Increase vs Light",
+      "type": "BT_DMG",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 203,
       "combatOnly": true,
-      "name": "DMG Increase vs Light"
+      "name": "DMG Increase vs Light",
+      "type": "BT_DMG",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 209,
       "combatOnly": true,
-      "name": "DMG Increase vs Light"
+      "name": "DMG Increase vs Light",
+      "type": "BT_DMG",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 216,
       "combatOnly": true,
-      "name": "DMG Increase vs Light"
+      "name": "DMG Increase vs Light",
+      "type": "BT_DMG",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 223,
       "combatOnly": true,
-      "name": "DMG Increase vs Light"
+      "name": "DMG Increase vs Light",
+      "type": "BT_DMG",
+      "targetElement": "CET_LIGHT"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_RATE",
       "v": 230,
       "combatOnly": true,
-      "name": "DMG Increase vs Light"
+      "name": "DMG Increase vs Light",
+      "type": "BT_DMG",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_1": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 400,
+      "combatOnly": true,
+      "name": "Damage Increase Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_2": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 360,
+      "combatOnly": true,
+      "name": "Damage Increase Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_3": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 320,
+      "combatOnly": true,
+      "name": "Damage Increase Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_4": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 280,
+      "combatOnly": true,
+      "name": "Damage Increase Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_5": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 240,
+      "combatOnly": true,
+      "name": "Damage Increase Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_6": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 200,
+      "combatOnly": true,
+      "name": "Damage Increase Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_7": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 160,
+      "combatOnly": true,
+      "name": "Damage Increase Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_8": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 120,
+      "combatOnly": true,
+      "name": "Damage Increase Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_9": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 80,
+      "combatOnly": true,
+      "name": "Damage Increase Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_BOOST_10": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 40,
+      "combatOnly": true,
+      "name": "Damage Increase Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_1": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 400,
+      "combatOnly": true,
+      "name": "Damage Increase Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_2": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 360,
+      "combatOnly": true,
+      "name": "Damage Increase Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_3": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 320,
+      "combatOnly": true,
+      "name": "Damage Increase Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_4": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 280,
+      "combatOnly": true,
+      "name": "Damage Increase Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_5": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 240,
+      "combatOnly": true,
+      "name": "Damage Increase Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_6": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 200,
+      "combatOnly": true,
+      "name": "Damage Increase Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_7": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 160,
+      "combatOnly": true,
+      "name": "Damage Increase Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_8": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 120,
+      "combatOnly": true,
+      "name": "Damage Increase Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_9": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 80,
+      "combatOnly": true,
+      "name": "Damage Increase Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_BOOST_10": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 40,
+      "combatOnly": true,
+      "name": "Damage Increase Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_1": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 400,
+      "combatOnly": true,
+      "name": "Damage Increase Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_2": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 360,
+      "combatOnly": true,
+      "name": "Damage Increase Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_3": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 320,
+      "combatOnly": true,
+      "name": "Damage Increase Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_4": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 280,
+      "combatOnly": true,
+      "name": "Damage Increase Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_5": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 240,
+      "combatOnly": true,
+      "name": "Damage Increase Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_6": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 200,
+      "combatOnly": true,
+      "name": "Damage Increase Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_7": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 160,
+      "combatOnly": true,
+      "name": "Damage Increase Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_8": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 120,
+      "combatOnly": true,
+      "name": "Damage Increase Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_9": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 80,
+      "combatOnly": true,
+      "name": "Damage Increase Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_BOOST_10": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 40,
+      "combatOnly": true,
+      "name": "Damage Increase Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_1": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 400,
+      "combatOnly": true,
+      "name": "Damage Increase Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_2": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 360,
+      "combatOnly": true,
+      "name": "Damage Increase Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_3": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 320,
+      "combatOnly": true,
+      "name": "Damage Increase Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_4": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 280,
+      "combatOnly": true,
+      "name": "Damage Increase Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_5": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 240,
+      "combatOnly": true,
+      "name": "Damage Increase Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_6": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 200,
+      "combatOnly": true,
+      "name": "Damage Increase Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_7": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 160,
+      "combatOnly": true,
+      "name": "Damage Increase Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_8": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 120,
+      "combatOnly": true,
+      "name": "Damage Increase Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_9": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 80,
+      "combatOnly": true,
+      "name": "Damage Increase Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_10": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 40,
+      "combatOnly": true,
+      "name": "Damage Increase Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_1": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 400,
+      "combatOnly": true,
+      "name": "Damage Increase Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_2": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 360,
+      "combatOnly": true,
+      "name": "Damage Increase Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_3": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 320,
+      "combatOnly": true,
+      "name": "Damage Increase Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_4": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 280,
+      "combatOnly": true,
+      "name": "Damage Increase Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_5": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 240,
+      "combatOnly": true,
+      "name": "Damage Increase Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_6": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 200,
+      "combatOnly": true,
+      "name": "Damage Increase Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_7": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 160,
+      "combatOnly": true,
+      "name": "Damage Increase Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_8": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 120,
+      "combatOnly": true,
+      "name": "Damage Increase Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_9": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 80,
+      "combatOnly": true,
+      "name": "Damage Increase Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_10": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 40,
+      "combatOnly": true,
+      "name": "Damage Increase Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_1": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 400,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_2": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 360,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_3": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 320,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_4": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 280,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_5": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 240,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_6": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 200,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_7": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 160,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_8": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 120,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_9": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 80,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_FIRE_DMG_REDUCE_10": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 40,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Fire Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_FIRE"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_1": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 400,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_2": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 360,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_3": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 320,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_4": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 280,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_5": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 240,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_6": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 200,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_7": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 160,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_8": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 120,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_9": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 80,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_WATER_DMG_REDUCE_10": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 40,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Water Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_WATER"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_1": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 400,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_2": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 360,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_3": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 320,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_4": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 280,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_5": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 240,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_6": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 200,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_7": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 160,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_8": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 120,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_9": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 80,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_EARTH_DMG_REDUCE_10": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 40,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Earth Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_EARTH"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_1": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 400,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_2": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 360,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_3": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 320,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_4": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 280,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_5": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 240,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_6": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 200,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_7": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 160,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_8": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 120,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_9": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 80,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_10": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 40,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Dark Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_DARK"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_1": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 400,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_2": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 360,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_3": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 320,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_4": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 280,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_5": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 240,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_6": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 200,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_7": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 160,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_8": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 120,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_9": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 80,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_10": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 40,
+      "combatOnly": true,
+      "name": "Damage Reduction Against Light Targets",
+      "type": "BT_STAT",
+      "trigger": "SKILL_START_OTHER_ENEMY",
+      "targetElement": "CET_LIGHT"
+    }
+  ],
+  "BID_ASTRAL_PRISM_CHAOS_LIFT_ATK": [
+    {
+      "st": "ST_ATK",
+      "ap": "OAT_RATE",
+      "v": 50,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_ATK",
+      "ap": "OAT_RATE",
+      "v": 62,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_ATK",
+      "ap": "OAT_RATE",
+      "v": 75,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    }
+  ],
+  "BID_ASTRAL_PRISM_CHAOS_LIFT_DEF": [
+    {
+      "st": "ST_DEF",
+      "ap": "OAT_RATE",
+      "v": 50,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_DEF",
+      "ap": "OAT_RATE",
+      "v": 62,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_DEF",
+      "ap": "OAT_RATE",
+      "v": 75,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    }
+  ],
+  "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGUP": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 150,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 187,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 225,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    }
+  ],
+  "BID_ASTRAL_PRISM_CHAOS_LIFT_DMGREDUCE": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 150,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 187,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 225,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    }
+  ],
+  "BID_ASTRAL_PRISM_CHAOS_LIFT_HP": [
+    {
+      "st": "ST_HP",
+      "ap": "OAT_RATE",
+      "v": 50,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_HP",
+      "ap": "OAT_RATE",
+      "v": 62,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_HP",
+      "ap": "OAT_RATE",
+      "v": 75,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    }
+  ],
+  "BID_ASTRAL_PRISM_CHAOS_LIFT_SPEED": [
+    {
+      "st": "ST_SPEED",
+      "ap": "OAT_ADD",
+      "v": 2,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_SPEED",
+      "ap": "OAT_ADD",
+      "v": 2,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    },
+    {
+      "st": "ST_SPEED",
+      "ap": "OAT_ADD",
+      "v": 3,
+      "combatOnly": true,
+      "type": "BT_STAT_CHAOS_LIFT"
+    }
+  ],
+  "BID_ASTRAL_PRISM_SINGULARITY_ATK": [
+    {
+      "st": "ST_ATK",
+      "ap": "OAT_RATE",
+      "v": 50,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_ATK",
+      "ap": "OAT_RATE",
+      "v": 62,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_ATK",
+      "ap": "OAT_RATE",
+      "v": 75,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    }
+  ],
+  "BID_ASTRAL_PRISM_SINGULARITY_DEF": [
+    {
+      "st": "ST_DEF",
+      "ap": "OAT_RATE",
+      "v": 50,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_DEF",
+      "ap": "OAT_RATE",
+      "v": 62,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_DEF",
+      "ap": "OAT_RATE",
+      "v": 75,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    }
+  ],
+  "BID_ASTRAL_PRISM_SINGULARITY_DMGUP": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 150,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 187,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 225,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    }
+  ],
+  "BID_ASTRAL_PRISM_SINGULARITY_DMGREDUCE": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 150,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 187,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 225,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    }
+  ],
+  "BID_ASTRAL_PRISM_SINGULARITY_HP": [
+    {
+      "st": "ST_HP",
+      "ap": "OAT_RATE",
+      "v": 50,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_HP",
+      "ap": "OAT_RATE",
+      "v": 62,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_HP",
+      "ap": "OAT_RATE",
+      "v": 75,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    }
+  ],
+  "BID_ASTRAL_PRISM_SINGULARITY_SPEED": [
+    {
+      "st": "ST_SPEED",
+      "ap": "OAT_ADD",
+      "v": 2,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_SPEED",
+      "ap": "OAT_ADD",
+      "v": 2,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    },
+    {
+      "st": "ST_SPEED",
+      "ap": "OAT_ADD",
+      "v": 3,
+      "combatOnly": true,
+      "type": "BT_STAT_SINGULARITY"
+    }
+  ],
+  "BID_ASTRAL_PRISM_WORLD_BOSS_ATK": [
+    {
+      "st": "ST_ATK",
+      "ap": "OAT_RATE",
+      "v": 50,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_ATK",
+      "ap": "OAT_RATE",
+      "v": 62,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_ATK",
+      "ap": "OAT_RATE",
+      "v": 75,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    }
+  ],
+  "BID_ASTRAL_PRISM_WORLD_BOSS_DEF": [
+    {
+      "st": "ST_DEF",
+      "ap": "OAT_RATE",
+      "v": 50,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_DEF",
+      "ap": "OAT_RATE",
+      "v": 62,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_DEF",
+      "ap": "OAT_RATE",
+      "v": 75,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    }
+  ],
+  "BID_ASTRAL_PRISM_WORLD_BOSS_DMGUP": [
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 150,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 187,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_DMG_BOOST",
+      "ap": "OAT_ADD",
+      "v": 225,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    }
+  ],
+  "BID_ASTRAL_PRISM_WORLD_BOSS_DMGREDUCE": [
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 150,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 187,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_DMG_REDUCE_RATE",
+      "ap": "OAT_ADD",
+      "v": 225,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    }
+  ],
+  "BID_ASTRAL_PRISM_WORLD_BOSS_HP": [
+    {
+      "st": "ST_HP",
+      "ap": "OAT_RATE",
+      "v": 50,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_HP",
+      "ap": "OAT_RATE",
+      "v": 62,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_HP",
+      "ap": "OAT_RATE",
+      "v": 75,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    }
+  ],
+  "BID_ASTRAL_PRISM_WORLD_BOSS_SPEED": [
+    {
+      "st": "ST_SPEED",
+      "ap": "OAT_ADD",
+      "v": 2,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_SPEED",
+      "ap": "OAT_ADD",
+      "v": 2,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
+    },
+    {
+      "st": "ST_SPEED",
+      "ap": "OAT_ADD",
+      "v": 3,
+      "combatOnly": true,
+      "type": "BT_STAT_WORLD_BOSS"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_ATK_4": [
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 80
+      "v": 80,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_ATK_5": [
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 100
+      "v": 100,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_ATK_6": [
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 120
+      "v": 120,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 123
+      "v": 123,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 126
+      "v": 126,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 129
+      "v": 129,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 132
+      "v": 132,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 135
+      "v": 135,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 138
+      "v": 138,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 141
+      "v": 141,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 144
+      "v": 144,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 147
+      "v": 147,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_ATK",
       "ap": "OAT_RATE",
-      "v": 150
+      "v": 150,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_DEF_4": [
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 80
+      "v": 80,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_DEF_5": [
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 100
+      "v": 100,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_DEF_6": [
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 120
+      "v": 120,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 123
+      "v": 123,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 126
+      "v": 126,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 129
+      "v": 129,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 132
+      "v": 132,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 135
+      "v": 135,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 138
+      "v": 138,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 141
+      "v": 141,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 144
+      "v": 144,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 147
+      "v": 147,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DEF",
       "ap": "OAT_RATE",
-      "v": 150
+      "v": 150,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_HP_4": [
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 100
+      "v": 100,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_HP_5": [
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 120
+      "v": 120,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_HP_6": [
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 140
+      "v": 140,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 143
+      "v": 143,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 146
+      "v": 146,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 149
+      "v": 149,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 152
+      "v": 152,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 155
+      "v": 155,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 159
+      "v": 159,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 163
+      "v": 163,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 167
+      "v": 167,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 171
+      "v": 171,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_HP",
       "ap": "OAT_RATE",
-      "v": 175
+      "v": 175,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_CRI_4": [
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 48
+      "v": 48,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_CRI_5": [
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 60
+      "v": 60,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_CRI_6": [
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 72
+      "v": 72,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 73
+      "v": 73,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 74
+      "v": 74,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 76
+      "v": 76,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 78
+      "v": 78,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 80
+      "v": 80,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 82
+      "v": 82,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 84
+      "v": 84,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 86
+      "v": 86,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 88
+      "v": 88,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_RATE",
       "ap": "OAT_ADD",
-      "v": 90
+      "v": 90,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_CRI_DMG_4": [
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 64
+      "v": 64,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_CRI_DMG_5": [
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 80
+      "v": 80,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_CRI_DMG_6": [
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 96
+      "v": 96,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 98
+      "v": 98,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 100
+      "v": 100,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 102
+      "v": 102,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 104
+      "v": 104,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 106
+      "v": 106,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 108
+      "v": 108,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 111
+      "v": 111,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 114
+      "v": 114,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 117
+      "v": 117,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_CRITICAL_DMG_RATE",
       "ap": "OAT_ADD",
-      "v": 120
+      "v": 120,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_DMG_REDUCE_4": [
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 77
+      "v": 77,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_DMG_REDUCE_5": [
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 96
+      "v": 96,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_DMG_REDUCE_6": [
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 115
+      "v": 115,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 118
+      "v": 118,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 120
+      "v": 120,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 122
+      "v": 122,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 125
+      "v": 125,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 127
+      "v": 127,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 130
+      "v": 130,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 133
+      "v": 133,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 137
+      "v": 137,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 140
+      "v": 140,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_REDUCE_RATE",
       "ap": "OAT_ADD",
-      "v": 144
+      "v": 144,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_DMG_4": [
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 64
+      "v": 64,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_DMG_5": [
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 80
+      "v": 80,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_DMG_6": [
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 96
+      "v": 96,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 98
+      "v": 98,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 100
+      "v": 100,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 102
+      "v": 102,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 104
+      "v": 104,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 106
+      "v": 106,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 108
+      "v": 108,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 111
+      "v": 111,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 114
+      "v": 114,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 117
+      "v": 117,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_DMG_BOOST",
       "ap": "OAT_ADD",
-      "v": 120
+      "v": 120,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_BUFF_CHANCE_4": [
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 48
+      "v": 48,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_BUFF_CHANCE_5": [
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 60
+      "v": 60,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_BUFF_CHANCE_6": [
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 72
+      "v": 72,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 73
+      "v": 73,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 74
+      "v": 74,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 76
+      "v": 76,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 78
+      "v": 78,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 80
+      "v": 80,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 82
+      "v": 82,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 84
+      "v": 84,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 86
+      "v": 86,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 88
+      "v": 88,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_CHANCE",
       "ap": "OAT_RATE",
-      "v": 90
+      "v": 90,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_BUF_RESIST_4": [
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 48
+      "v": 48,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_BUF_RESIST_5": [
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 60
+      "v": 60,
+      "target": "MY_TEAM"
     }
   ],
   "BID_ITEM_STAT_OOPARTS_BUF_RESIST_6": [
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 72
+      "v": 72,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 73
+      "v": 73,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 74
+      "v": 74,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 76
+      "v": 76,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 78
+      "v": 78,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 80
+      "v": 80,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 82
+      "v": 82,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 84
+      "v": 84,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 86
+      "v": 86,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 88
+      "v": 88,
+      "target": "MY_TEAM"
     },
     {
       "st": "ST_BUFF_RESIST",
       "ap": "OAT_RATE",
-      "v": 90
+      "v": 90,
+      "target": "MY_TEAM"
     }
   ]
 }

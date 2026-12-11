@@ -1421,7 +1421,7 @@
         "value": 400,
         "display": "40%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_1",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320122",
@@ -1433,7 +1433,7 @@
         "value": 360,
         "display": "36%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_2",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320123",
@@ -1445,7 +1445,7 @@
         "value": 320,
         "display": "32%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_3",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320124",
@@ -1457,7 +1457,7 @@
         "value": 280,
         "display": "28%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_4",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320125",
@@ -1469,7 +1469,7 @@
         "value": 240,
         "display": "24%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_5",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320126",
@@ -1481,7 +1481,7 @@
         "value": 200,
         "display": "20%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_6",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320127",
@@ -1493,7 +1493,7 @@
         "value": 160,
         "display": "16%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_7",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320128",
@@ -1505,7 +1505,7 @@
         "value": 120,
         "display": "12%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_8",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320129",
@@ -1517,7 +1517,7 @@
         "value": 80,
         "display": "8%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_9",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320130",
@@ -1529,7 +1529,7 @@
         "value": 40,
         "display": "4%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_10",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320131",
@@ -1541,7 +1541,7 @@
         "value": 400,
         "display": "40%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_1",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320132",
@@ -1553,7 +1553,7 @@
         "value": 360,
         "display": "36%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_2",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320133",
@@ -1565,7 +1565,7 @@
         "value": 320,
         "display": "32%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_3",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320134",
@@ -1577,7 +1577,7 @@
         "value": 280,
         "display": "28%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_4",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320135",
@@ -1589,7 +1589,7 @@
         "value": 240,
         "display": "24%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_5",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320136",
@@ -1601,7 +1601,7 @@
         "value": 200,
         "display": "20%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_6",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320137",
@@ -1613,7 +1613,7 @@
         "value": 160,
         "display": "16%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_7",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320138",
@@ -1625,7 +1625,7 @@
         "value": 120,
         "display": "12%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_8",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320139",
@@ -1637,7 +1637,7 @@
         "value": 80,
         "display": "8%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_9",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320140",
@@ -1649,7 +1649,7 @@
         "value": 40,
         "display": "4%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_10",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320141",
@@ -2021,7 +2021,7 @@
         "value": 400,
         "display": "40%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_1",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320172",
@@ -2033,7 +2033,7 @@
         "value": 360,
         "display": "36%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_2",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320173",
@@ -2045,7 +2045,7 @@
         "value": 320,
         "display": "32%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_3",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320174",
@@ -2057,7 +2057,7 @@
         "value": 280,
         "display": "28%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_4",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320175",
@@ -2069,7 +2069,7 @@
         "value": 240,
         "display": "24%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_5",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320176",
@@ -2081,7 +2081,7 @@
         "value": 200,
         "display": "20%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_6",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320177",
@@ -2093,7 +2093,7 @@
         "value": 160,
         "display": "16%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_7",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320178",
@@ -2105,7 +2105,7 @@
         "value": 120,
         "display": "12%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_8",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320179",
@@ -2117,7 +2117,7 @@
         "value": 80,
         "display": "8%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_9",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320180",
@@ -2129,7 +2129,7 @@
         "value": 40,
         "display": "4%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_10",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320181",
@@ -2141,7 +2141,7 @@
         "value": 400,
         "display": "40%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_1",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320182",
@@ -2153,7 +2153,7 @@
         "value": 360,
         "display": "36%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_2",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320183",
@@ -2165,7 +2165,7 @@
         "value": 320,
         "display": "32%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_3",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320184",
@@ -2177,7 +2177,7 @@
         "value": 280,
         "display": "28%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_4",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320185",
@@ -2189,7 +2189,7 @@
         "value": 240,
         "display": "24%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_5",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320186",
@@ -2201,7 +2201,7 @@
         "value": 200,
         "display": "20%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_6",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320187",
@@ -2213,7 +2213,7 @@
         "value": 160,
         "display": "16%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_7",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320188",
@@ -2225,7 +2225,7 @@
         "value": 120,
         "display": "12%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_8",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320189",
@@ -2237,7 +2237,7 @@
         "value": 80,
         "display": "8%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_9",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320190",
@@ -2249,7 +2249,7 @@
         "value": 40,
         "display": "4%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_10",
-        "element": "dark"
+        "element": "light"
       }
     ],
     "32100": [
@@ -2893,7 +2893,7 @@
         "value": 200,
         "display": "20%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_6",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320252",
@@ -2905,7 +2905,7 @@
         "value": 160,
         "display": "16%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_7",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320253",
@@ -2917,7 +2917,7 @@
         "value": 120,
         "display": "12%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_8",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320254",
@@ -2929,7 +2929,7 @@
         "value": 80,
         "display": "8%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_9",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320255",
@@ -2941,7 +2941,7 @@
         "value": 40,
         "display": "4%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_BOOST_10",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320256",
@@ -2953,7 +2953,7 @@
         "value": 200,
         "display": "20%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_6",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320257",
@@ -2965,7 +2965,7 @@
         "value": 160,
         "display": "16%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_7",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320258",
@@ -2977,7 +2977,7 @@
         "value": 120,
         "display": "12%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_8",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320259",
@@ -2989,7 +2989,7 @@
         "value": 80,
         "display": "8%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_9",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320260",
@@ -3001,7 +3001,7 @@
         "value": 40,
         "display": "4%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_BOOST_10",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320261",
@@ -3193,7 +3193,7 @@
         "value": 200,
         "display": "20%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_6",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320277",
@@ -3205,7 +3205,7 @@
         "value": 160,
         "display": "16%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_7",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320278",
@@ -3217,7 +3217,7 @@
         "value": 120,
         "display": "12%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_8",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320279",
@@ -3229,7 +3229,7 @@
         "value": 80,
         "display": "8%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_9",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320280",
@@ -3241,7 +3241,7 @@
         "value": 40,
         "display": "4%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_LIGHT_DMG_REDUCE_10",
-        "element": "light"
+        "element": "dark"
       },
       {
         "id": "320281",
@@ -3253,7 +3253,7 @@
         "value": 200,
         "display": "20%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_6",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320282",
@@ -3265,7 +3265,7 @@
         "value": 160,
         "display": "16%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_7",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320283",
@@ -3277,7 +3277,7 @@
         "value": 120,
         "display": "12%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_8",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320284",
@@ -3289,7 +3289,7 @@
         "value": 80,
         "display": "8%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_9",
-        "element": "dark"
+        "element": "light"
       },
       {
         "id": "320285",
@@ -3301,7 +3301,7 @@
         "value": 40,
         "display": "4%",
         "buffId": "BID_CHAOS_REACTOR_ELEMENT_DARK_DMG_REDUCE_10",
-        "element": "dark"
+        "element": "light"
       }
     ]
   }
