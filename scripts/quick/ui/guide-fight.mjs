@@ -261,8 +261,8 @@ export function guideFight(env) {
       if (!(t instanceof HTMLInputElement) || !t.matches('[data-fight-level]')) return;
       level = Number(t.value) || 0;
       draw();
-      el.querySelector('input[data-fight-level]') instanceof HTMLInputElement &&
-        /** @type {HTMLInputElement} */ (el.querySelector('input[data-fight-level]')).focus();
+      const range = el.querySelector('input[data-fight-level]');
+      if (range instanceof HTMLInputElement) range.focus();
     });
     el.addEventListener('click', (e) => {
       const t = e.target instanceof Element ? e.target : null;
