@@ -170326,13 +170326,13 @@
             "t": "2"
           }
         },
-        "tooltips": ["25"]
+        "tooltips": ["18"]
       }
     ],
     "desc": {
       "en": "Attacks all enemies and has a <color=#28d9ed>[Buff_C_2000007_2_1]</color> chance to reduce the target's <color=#28d9ed>Evasion</color> for <color=#28d9ed>[Buff_T_2000007_2_1] turn(s)</color>.",
       "jp": "敵全体をダメージを与え、<color=#28d9ed>[Buff_C_2000007_2_1]</color>の確率で対象の<color=#28d9ed>回避</color>を<color=#28d9ed>[Buff_T_2000007_2_1]ターン</color>の間DOWNさせる。",
-      "kr": "적 전체를 공격하고 <color=#28d9ed>[Buff_C_2000007_2_1]</color> 확률로 대상의 <color=#28d9ed>회피</color>를 <color=#28d9ed>[Buff_T_2000007_2_1]턴</color> 동안 감소시킵니다.",
+      "kr": "적 전체를 공격하고 <color=#28d9ed>[Buff_C_2000007_2_1]</color> 확률로 대상의 <color=#28d9ed>공격력</color>을 <color=#28d9ed>[Buff_T_2000007_2_1]턴</color> 동안 감소시킵니다.",
       "zh": "攻击全体敌人，并有<color=#28d9ed>[Buff_C_2000007_2_1]</color>的几率使目标的<color=#28d9ed>回避</color>降低，持续<color=#28d9ed>[Buff_T_2000007_2_1]回合</color>。",
       "fr": "attaque tous les ennemis and a une <color=#28d9ed>[Buff_C_2000007_2_1]</color> chance de reduce la cible's <color=#28d9ed>Evasion</color> durant <color=#28d9ed>[Buff_T_2000007_2_1] tour(s)</color>.",
       "es": "Ataca a todos los enemigos y, con <color=#28d9ed>[Buff_C_2000007_2_1]</color> de prob., reduce su <color=#28d9ed>Evasión</color> por <color=#28d9ed>[Buff_T_2000007_2_1] turno(s)</color>."
@@ -170780,7 +170780,7 @@
             "t": "1"
           }
         },
-        "tooltips": ["13"]
+        "tooltips": ["11"]
       }
     ],
     "desc": {
@@ -253253,7 +253253,7 @@
             "t": "4"
           }
         },
-        "tooltips": ["34"]
+        "tooltips": ["6"]
       }
     ],
     "desc": {
@@ -253509,8 +253509,7 @@
             "v": "50%",
             "t": "1"
           }
-        },
-        "tooltips": ["17"]
+        }
       }
     ],
     "desc": {
@@ -253563,7 +253562,7 @@
             "v": "2"
           }
         },
-        "tooltips": ["62"]
+        "tooltips": ["48"]
       }
     ],
     "desc": {
@@ -253854,7 +253853,7 @@
             "v": "50%"
           }
         },
-        "tooltips": ["8"]
+        "tooltips": ["61"]
       }
     ],
     "desc": {
@@ -254559,8 +254558,7 @@
             "v": "50%",
             "t": "1"
           }
-        },
-        "tooltips": ["67"]
+        }
       }
     ],
     "desc": {

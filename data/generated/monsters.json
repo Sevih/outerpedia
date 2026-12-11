@@ -283224,7 +283224,7 @@
       "fr": "Mage guérisseur Magnolia",
       "es": "Maga Sanadora de Magnolia"
     },
-    "type": "named",
+    "type": "monster",
     "race": "alien",
     "class": "healer",
     "element": "fire",
@@ -289965,7 +289965,7 @@
       "fr": "Escouade d'assassins démoniaque",
       "es": "Escuadrón asesino demoníaco"
     },
-    "type": "named",
+    "type": "monster",
     "race": "alien",
     "class": "ranger",
     "element": "fire",
@@ -290220,7 +290220,7 @@
       "fr": "Mutilateur bête de l'ombre",
       "es": "Mutilador bestia sombría"
     },
-    "type": "named",
+    "type": "monster",
     "race": "alien",
     "class": "defender",
     "element": "dark",
@@ -290297,7 +290297,7 @@
       "fr": "Cracheur d'acide de l'ombre",
       "es": "Bestia sombría ácida"
     },
-    "type": "named",
+    "type": "monster",
     "race": "alien",
     "class": "ranger",
     "element": "fire",

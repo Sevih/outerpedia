@@ -1,5 +1,5 @@
 {
-  "resVersion": "1.11.801",
+  "resVersion": "1.11.802",
   "targets": {
     "400101": {
       "id": "400101",
@@ -153983,11 +153983,6 @@
         }
       },
       "buffImmune": ["BT_AGGRO"],
-      "rage": {
-        "trigger": "NONE",
-        "steps": [],
-        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
-      },
       "skills": [
         {
           "slot": 1,
@@ -160331,11 +160326,6 @@
           "max": 1000
         }
       },
-      "rage": {
-        "trigger": "NONE",
-        "steps": [],
-        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
-      },
       "skills": [
         {
           "slot": 1,
@@ -160589,11 +160579,6 @@
           "max": 1000
         }
       },
-      "rage": {
-        "trigger": "NONE",
-        "steps": [],
-        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
-      },
       "skills": [
         {
           "slot": 1,
@@ -160661,11 +160646,6 @@
           "min": 1000,
           "max": 1000
         }
-      },
-      "rage": {
-        "trigger": "NONE",
-        "steps": [],
-        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
       },
       "skills": [
         {
@@ -161106,7 +161086,7 @@
         "BT_AGGRO"
       ],
       "rage": {
-        "trigger": "TURN_COUNT",
+        "trigger": "NONE",
         "steps": [],
         "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
       },
