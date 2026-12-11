@@ -38,18 +38,18 @@
       "characters": ["Primine"],
       "reason": {
         "en": "Her {B/DEBUFF_REMOVAL}, {B/IMMUNITY} and bonus {D/BT_WG_DMG} on her Skill Chain make her the best {C/Healer} option here.",
-        "jp": "彼女の{B/DEBUFF_REMOVAL}、{B/IMMUNITY}、そしてチェーンスキルによる{D/BT_WG_DMG}のボーナスにより、ここでは{C/Healer}として最適な選択肢となる。",
+        "jp": "彼女の{B/DEBUFF_REMOVAL}、{B/IMMUNITY}、そしてチェーンスキルによる{D/BT_WG_DMG}のボーナスにより、ここでは彼女が{C/Healer}として最適な選択肢となる。",
         "kr": "그녀의 {B/DEBUFF_REMOVAL}, {B/IMMUNITY}, 그리고 스킬 체인에서 발휘되는 추가 {D/BT_WG_DMG} 덕분에, 그녀는 이곳에서 최고의 {C/Healer} 선택지입니다.",
         "zh": "她{B/DEBUFF_REMOVAL}、{B/IMMUNITY}以及连携技能带来的额外{D/BT_WG_DMG}，使她成为此处最佳的{C/Healer}选择。",
         "fr": "Sa réduction d’{B/DEBUFF_REMOVAL}, son {B/IMMUNITY} et son bonus de {D/BT_WG_DMG} infligés à la Jauge de faiblesse dans sa chaîne de compétences font d’elle le meilleur choix de {C/Healer} dans ce contexte.",
-        "es": "Su {B/DEBUFF_REMOVAL}, su {B/IMMUNITY} y el {D/BT_WG_DMG} adicional que inflige en su cadena de habilidades la convierten en la mejor opción como {C/Healer} en este caso."
+        "es": "Su {B/DEBUFF_REMOVAL}, su {B/IMMUNITY} y el {D/BT_WG_DMG} adicional que inflige con su cadena de habilidades la convierten en la mejor opción como {C/Healer} en este caso."
       }
     },
     {
       "characters": ["Poolside Trickster Regina"],
       "reason": {
         "en": "{D/BT_WG_DMG} on her Skill Chain, good damage, and she can prevent Maxwell's resurrection with the {D/EXTINCTION} from her {SK/Poolside Trickster Regina|S1}.",
-        "jp": "{D/BT_WG_DMG}を与えるチェーンスキルを持ち、ダメージも高く、さらに{SK/Poolside Trickster Regina|S1}の{D/EXTINCTION}効果でマクスウェルの復活を防ぐことができる。",
+        "jp": "{D/BT_WG_DMG}によるチェーンスキルはダメージが高く、また{SK/Poolside Trickster Regina|S1}から発動する{D/EXTINCTION}でマクスウェルの復活を防ぐことができる。",
         "kr": "{D/BT_WG_DMG}를 유발하는 스킬 체인, 뛰어난 대미지, 그리고 {SK/Poolside Trickster Regina|S1}의 {D/EXTINCTION} 효과로 맥스웰의 부활을 막을 수 있습니다.",
         "zh": "她的连携技能具备{D/BT_WG_DMG}，伤害可观，而且她可以通过{SK/Poolside Trickster Regina|S1}的{D/EXTINCTION}效果阻止麦克斯威尔复活。",
         "fr": "Elle inflige des {D/BT_WG_DMG} grâce à sa chaîne de compétences, ses dégâts sont importants, et elle peut empêcher la résurrection de Maxwell grâce à l'{D/EXTINCTION} de sa {SK/Poolside Trickster Regina|S1}.",
@@ -59,23 +59,23 @@
     {
       "characters": ["Anarky", "Aisla"],
       "reason": {
-        "en": "Both provide a team-wide {B/COUNTERATTACK} buff. Anarky makes the team tankier with {B/BARRIER} and has access to {B/DUAL_ATTACK} on her {SK/Anarky|S1}, while Aisla reduces the boss's {S/PEN} with {EE/Aisla} and deals {D/FIXED_DAMAGE} on Skill Chains and Dual Attacks.",
-        "jp": "どちらもチーム全体に{B/COUNTERATTACK}バフを付与する。アナーキは{B/BARRIER}でチームの耐久力を高め、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動できる一方、アイスラはEE{EE/Aisla}でボスの{S/PEN}を低下させ、チェーン攻撃やデュアル攻撃で{D/FIXED_DAMAGE}を与える。",
-        "kr": "두 캐릭터 모두 팀 전체에 {B/COUNTERATTACK} 버프를 제공합니다. 아나키는 {B/BARRIER}로 팀의 내구력을 높여주고, {SK/Anarky|S1} 스킬을 통해 {B/DUAL_ATTACK}을 사용할 수 있는 반면, 아이슬라는 EE 스킬인 {EE/Aisla}로 보스의 {S/PEN}을 감소시키고, 연타 및 이중 공격 시 {D/FIXED_DAMAGE}을 입힙니다.",
-        "zh": "两者都能为全队提供{B/COUNTERATTACK}增益。阿娜奇通过{B/BARRIER}提升了队伍的抗伤能力，并能在{SK/Anarky|S1}技能中触发{B/DUAL_ATTACK}；而艾丝拉则能用她的EE技能{EE/Aisla}降低BOSS的{S/PEN}，并在连击和双重攻击时造成{D/FIXED_DAMAGE}。",
-        "fr": "Les deux confèrent à toute l'équipe un bonus de {B/COUNTERATTACK}. Anarky renforce la résistance de l'équipe grâce à {B/BARRIER} et peut bénéficier d'{B/DUAL_ATTACK} grâce à sa compétence {SK/Anarky|S1}, tandis qu'Aisla réduit la {S/PEN} du boss grâce à son EE {EE/Aisla} et inflige des {D/FIXED_DAMAGE} lors des attaques en chaîne et des attaques doubles.",
-        "es": "Ambas proporcionan una mejora de {B/COUNTERATTACK} a todo el equipo. Anarky aumenta la resistencia del equipo con {B/BARRIER} y puede usar {B/DUAL_ATTACK} con su {SK/Anarky|S1}, mientras que Aisla reduce la {S/PEN} del jefe con su EE {EE/Aisla} e inflige {D/FIXED_DAMAGE} en los ataques en cadena y duales."
+        "en": "Both provide a team-wide {B/COUNTERATTACK} buff. {P/Anarky} makes the team tankier with {B/BARRIER} and has access to {B/DUAL_ATTACK} on her {SK/Anarky|S1}, while {P/Aisla} reduces the boss's {S/PEN} with {EE/Aisla} and deals {D/FIXED_DAMAGE} on Skill Chains and Dual Attacks.",
+        "jp": "どちらもチーム全体に{B/COUNTERATTACK}バフを付与する。{P/Anarky}は{B/BARRIER}でチームの耐久力を高め、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動できる一方、{P/Aisla}は{EE/Aisla}でボスの{S/PEN}を低下させ、チェーンスキルやデュアルアタックで{D/FIXED_DAMAGE}を与える。",
+        "kr": "두 캐릭터 모두 팀 전체에 {B/COUNTERATTACK} 버프를 제공합니다. {P/Anarky}는 {B/BARRIER}로 팀의 내구력을 높여주고, {SK/Anarky|S1} 스킬을 통해 {B/DUAL_ATTACK}을 사용할 수 있는 반면, {P/Aisla}는 {EE/Aisla}로 보스의 {S/PEN}을 감소시키고, 스킬 체인 및 ‘듀얼 어택’ 시 {D/FIXED_DAMAGE}을 입힙니다.",
+        "zh": "两者都能为全队提供{B/COUNTERATTACK}增益效果。{P/Anarky}通过{B/BARRIER}提升了队伍的抗伤能力，并能在{SK/Anarky|S1}中触发{B/DUAL_ATTACK}；而{P/Aisla}则通过{EE/Aisla}降低BOSS的{S/PEN}，并在连携技能和双重攻击中造成{D/FIXED_DAMAGE}。",
+        "fr": "Les deux confèrent à toute l'équipe un bonus de {B/COUNTERATTACK}. {P/Anarky} renforce la résistance de l'équipe grâce à {B/BARRIER} et peut bénéficier d'{B/DUAL_ATTACK} grâce à sa compétence {SK/Anarky|S1}, tandis qu'{P/Aisla} réduit la {S/PEN} du boss avec {EE/Aisla} et inflige des {D/FIXED_DAMAGE} lors des enchaînements de compétences et des attaques doubles.",
+        "es": "Ambas proporcionan una mejora de {B/COUNTERATTACK} a todo el equipo. {P/Anarky} aumenta la resistencia del equipo con {B/BARRIER} y puede usar {B/DUAL_ATTACK} gracias a su habilidad {SK/Anarky|S1}, mientras que {P/Aisla} reduce la {S/PEN} del jefe con {EE/Aisla} e inflige {D/FIXED_DAMAGE} en las cadenas de habilidades y los ataques duales."
       }
     },
     {
       "characters": ["Resonance Rin", "Lambda", "Fatal"],
       "reason": {
-        "en": "{E/Water} DPS options for the last spot: Resonance Rin has bonus {D/BT_WG_DMG} on her Skill Chain, while Lambda gives {B/BARRIER} to the whole team and Fatal got access to {D/EXTINCTION}",
-        "jp": "最後の枠の{E/Water}DPS候補：レゾナンス リンはチェーンスキルに{D/BT_WG_DMG}のボーナス効果があり、ラムダはチーム全体に{B/BARRIER}を付与し、フェータルは{D/EXTINCTION}の能力を獲得した",
-        "kr": "마지막 자리를 채울 {E/Water} 딜러 후보: 레조넌스 린은 체인 공격에 {D/BT_WG_DMG} 보너스가 있고, 람다는 팀 전체에 {B/BARRIER} 효과를 부여하며, 페이탈은 {D/EXTINCTION} 효과를 사용할 수 있습니다.",
-        "zh": "最后一个位置的{E/Water}输出选择：共鸣 琳的连携技能带有额外{D/BT_WG_DMG}加成，而拉姆达能为全队提供{B/BARRIER}，法塔尔则拥有{D/EXTINCTION}",
-        "fr": "Options DPS {E/Water} pour la dernière place : Résonance Rin offre un bonus de {D/BT_WG_DMG} sur sa chaîne de compétences, tandis que Lambda confère une {B/BARRIER} à toute l'équipe et que Fatal a désormais accès à {D/EXTINCTION}.",
-        "es": "Opciones de DPS de {E/Water} para la última plaza: Resonancia Rin tiene un {D/BT_WG_DMG} adicional en su cadena de habilidades, mientras que Lambda otorga {B/BARRIER} a todo el equipo y Fatal tiene acceso a {D/EXTINCTION}."
+        "en": "{E/Water} DPS options for the last spot: {P/Resonance Rin} has bonus {D/BT_WG_DMG} on her Skill Chain, while {P/Lambda} gives {B/BARRIER} to the whole team and {P/Fatal} got access to {D/EXTINCTION}",
+        "jp": "最後の枠の{E/Water}DPS候補：{P/Resonance Rin}はチェーンスキルに{D/BT_WG_DMG}のボーナス効果があり、{P/Lambda}はチーム全体に{B/BARRIER}を付与し、{P/Fatal}は{D/EXTINCTION}不可の能力を獲得した",
+        "kr": "{E/Water} 마지막 자리를 채울 DPS 후보들: {P/Resonance Rin}는 {D/BT_WG_DMG}의 스킬 체인에 보너스를 제공하며, {P/Lambda}는 팀 전체에 {B/BARRIER}를 부여하고, {P/Fatal}는 {D/EXTINCTION}를 사용할 수 있게 되었습니다.",
+        "zh": "最后一个位置的{E/Water}输出选择：{P/Resonance Rin}的连携技能带有{D/BT_WG_DMG}加成，而{P/Lambda}能为全队提供{B/BARRIER}，{P/Fatal}则拥有{D/EXTINCTION}",
+        "fr": "Options DPS {E/Water} pour la dernière place : {P/Resonance Rin} offre un bonus de {D/BT_WG_DMG} sur sa chaîne de compétences, tandis que {P/Lambda} confère une {B/BARRIER} à toute l'équipe et que {P/Fatal} a désormais accès à {D/EXTINCTION}.",
+        "es": "Opciones de DPS de {E/Water} para la última plaza: {P/Resonance Rin} tiene un bonus de {D/BT_WG_DMG} en su Cadena de Habilidades, mientras que {P/Lambda} otorga {B/BARRIER} a todo el equipo y {P/Fatal} tiene acceso a {D/EXTINCTION}."
       }
     },
     {
