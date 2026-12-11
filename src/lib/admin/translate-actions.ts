@@ -128,6 +128,16 @@ interface DeeplXml {
 /** Une balise de `toDeeplXml` telle que DeepL la rend : vide, ou ouverte et refermée. */
 const DEEPL_PLACEHOLDER = /<x\s+i=["'](\d+)["']\s*(?:\/>|>[^<]*<\/x>)/g;
 
+/**
+ * Une marque de pluriel collée derrière une balise. DeepL lit le libellé d'un
+ * tag comme un nom commun (« Double attaque ») et, ne pouvant pas toucher au
+ * contenu d'une balise ignorée, colle l'accord juste après : fr « des
+ * {D/BT_WG_DMG}s », « d'{B/DUAL_ATTACK}s ». Un tag est un mot entier : rien ne
+ * s'y colle en fr ni en es.
+ */
+const GLUED_PLURAL = /(<x\s+i=["']\d+["']\s*(?:\/>|>[^<]*<\/x>))(?:es|s|x)(?![\p{L}\p{N}])/gu;
+const PLURAL_LANGS: ReadonlySet<Target> = new Set(['fr', 'es']);
+
 /** Le libellé lisible d'un tag résolu, comme le site l'affiche. */
 function segmentLabel(seg: InlineSegment | undefined): string {
   if (!seg) return '';
@@ -199,7 +209,8 @@ async function translateDeepL(
         return;
       }
       // Déséchappe la prose PUIS réinsère les tags bruts (qui contiennent des `<>`).
-      const restored = xmlUnescape(tr.text).replace(
+      const unglued = PLURAL_LANGS.has(l) ? tr.text.replace(GLUED_PLURAL, '$1') : tr.text;
+      const restored = xmlUnescape(unglued).replace(
         DEEPL_PLACEHOLDER,
         (_, n: string) => prepared[i].tokens[Number(n)] ?? '',
       );

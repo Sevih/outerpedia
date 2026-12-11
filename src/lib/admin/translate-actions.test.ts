@@ -232,6 +232,36 @@ describe('autoTranslate — libellés des tags et noms propres du jeu (R-032 bis
     expect(out.results[0].zh).toBe('闪电风暴由麦克斯威尔释放，攻击{D/BT_DOT_LIGHTNING}的目标。');
   });
 
+  it('fr, es : la marque de pluriel collée derrière une balise est retirée, pas ailleurs', async () => {
+    labelState.value = {
+      fr: { '{D/BT_WG_DMG}': 'Dégâts Jauge', '{B/DUAL_ATTACK}': 'Double attaque' },
+      es: { '{D/BT_WG_DMG}': 'Daño Indicador' },
+    };
+    fakeDeepl((xml) =>
+      xml.includes('chain')
+        ? 'Elle inflige des <x i="0">Dégâts Jauge</x>s et peut bénéficier d’<x i="1">Double attaque</x>s, dans les <x i="2"/>es.'
+        : 'Aporta <x i="0">Daño Indicador</x>es extra, <x i="1"/> sola.',
+    );
+    const fr = await autoTranslate(
+      ['Deals {D/BT_WG_DMG} and {B/DUAL_ATTACK} on her chain, in {E/Water}.'],
+      ['fr'],
+    );
+    expect(fr.results[0].fr).toBe(
+      'Elle inflige des {D/BT_WG_DMG} et peut bénéficier d’{B/DUAL_ATTACK}, dans les {E/Water}.',
+    );
+    const es = await autoTranslate(['Gives {D/BT_WG_DMG} extra, {E/Water} alone.'], ['es']);
+    expect(es.results[0].es).toBe('Aporta {D/BT_WG_DMG} extra, {E/Water} sola.');
+  });
+
+  it('un mot qui suit la balise après un blanc, ou une langue sans pluriel collé, reste tel quel', async () => {
+    fakeDeepl(() => '<x i="0"/> s’applique ; <x i="0"/>sion.');
+    const fr = await autoTranslate(['{E/Water} applies; {E/Water}.'], ['fr']);
+    expect(fr.results[0].fr).toBe('{E/Water} s’applique ; {E/Water}sion.');
+    fakeDeepl(() => '<x i="0"/>s');
+    const jp = await autoTranslate(['{E/Water}'], ['jp']);
+    expect(jp.results[0].jp).toBe('{E/Water}s');
+  });
+
   it('un nom perdu par DeepL : la traduction du champ est refusée, et le journal le dit (R-042)', async () => {
     glossaryState.value = { glossary };
     // DeepL rend le texte 1 sans la balise de Lightning Storm, le texte 2 intact.
