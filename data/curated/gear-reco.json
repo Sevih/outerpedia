@@ -8168,7 +8168,9 @@
           "preset": "p4"
         }
       ],
-      "substats": "ATK%>ATK>CHC>SPD>CHD>DMG UP%"
+      "substats": "ATK%>ATK>CHC>SPD>CHD>DMG UP%",
+      "reactor": "ATK%>CHD>DMG UP%>ELEM DMG UP%",
+      "module": ["UO_MODULE_ATTACKER_03"]
     },
     {
       "name": "Revenge",
