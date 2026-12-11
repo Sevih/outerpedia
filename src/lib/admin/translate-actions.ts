@@ -18,17 +18,24 @@
  * traduit la prose seule, on réinsère. DeepL utilise son mode XML `ignore_tags`
  * (robuste) ; Haiku reçoit des marqueurs `⟦n⟧` qu'on lui demande de préserver.
  *
+ * Noms propres du jeu (R-031, `translate-glossary.ts`) : DeepL reçoit le nom
+ * officiel de la langue cible dans une balise ignorée, Haiku la liste dans son
+ * prompt.
+ *
  * Garde `IS_DEV` : outil local. Clés `DEEPL_API_KEY` / `ANTHROPIC_API_KEY`
  * (env / SOPS).
  */
 import { type Lang } from '@/lib/i18n/config';
 import { IS_DEV } from '@/lib/admin/guard';
-import { syncDeeplGlossaries } from '@/lib/admin/deepl-glossary';
+import { resolveInlineBatch } from '@/lib/admin/inline-preview';
+import type { InlineSegment } from '@/lib/parse-text';
 import {
+  glossaryMatcher,
   glossaryTermsIn,
   loadGlossary,
   type Glossary,
   type GlossaryLang,
+  type GlossaryMatcher,
 } from '@/lib/admin/translate-glossary';
 
 type Target = Exclude<Lang, 'en'>;
@@ -56,31 +63,87 @@ const xmlUnescape = (s: string) =>
     .replace(/&#39;/g, "'")
     .replace(/&amp;/g, '&');
 
+/** Ce que DeepL lit à la place des fragments d'un texte, dans une langue cible. */
+interface XmlCtx {
+  /** Le libellé d'un tag dans la langue cible (`''` : balise vide). */
+  label: (fragment: string) => string;
+  /** Les noms propres du jeu à imposer, ou `null`. */
+  names: GlossaryMatcher | null;
+}
+
+const NO_CTX: XmlCtx = { label: () => '', names: null };
+
 /**
  * Construit le payload XML DeepL en un passage : la prose est échappée XML, chaque
- * fragment protégé devient une balise VIDE `<x i="n"/>` (ignorée par DeepL). Le
- * rang vit dans un attribut, jamais dans le texte : un `<x>2</x>` faisait lire
- * « 2 » à DeepL, qui accordait la prose au chiffre (R-032 : « {E/Water}e option »,
+ * fragment protégé devient une balise `<x i="n">` (ignorée par DeepL). Le rang vit
+ * dans un attribut, jamais dans le texte : un `<x>2</x>` faisait lire « 2 » à
+ * DeepL, qui accordait la prose au chiffre (R-032 : « {E/Water}e option »,
  * « {E/Water}つ », « {D/…}点伤害 »).
+ *
+ * La balise d'un tag porte son libellé dans la langue cible (« 감전 » pour
+ * `{D/BT_DOT_LIGHTNING}`) : vide, DeepL y voyait une case à remplir par une
+ * quantité (« hits {D/…} targets » → kr « {D/…}개의 대상 », zh « {D/…}个目标 »,
+ * R-032 bis, essais du 11/12). Un nom propre du jeu repéré dans la prose part de
+ * même, avec sa traduction officielle, qui revient telle quelle.
  */
-function toDeeplXml(text: string): { xml: string; tokens: string[] } {
+function toDeeplXml(text: string, ctx: XmlCtx = NO_CTX): { xml: string; tokens: string[] } {
   const tokens: string[] = [];
   let xml = '';
+  const put = (token: string, shown: string) => {
+    xml += shown ? `<x i="${tokens.length}">${xmlEscape(shown)}</x>` : `<x i="${tokens.length}"/>`;
+    tokens.push(token);
+  };
+  const prose = (s: string) => {
+    let last = 0;
+    for (const m of ctx.names ? s.matchAll(ctx.names.re) : []) {
+      const at = m.index ?? 0;
+      const official = ctx.names?.official.get(m[0]);
+      if (!official) continue;
+      if (at > last) xml += xmlEscape(s.slice(last, at));
+      put(official, official);
+      last = at + m[0].length;
+    }
+    if (last < s.length) xml += xmlEscape(s.slice(last));
+  };
   let last = 0;
   for (const m of text.matchAll(PROTECT)) {
     const at = m.index ?? 0;
-    if (at > last) xml += xmlEscape(text.slice(last, at));
-    const i = tokens.length;
-    tokens.push(m[0]);
-    xml += `<x i="${i}"/>`;
+    if (at > last) prose(text.slice(last, at));
+    put(m[0], ctx.label(m[0]));
     last = at + m[0].length;
   }
-  if (last < text.length) xml += xmlEscape(text.slice(last));
+  if (last < text.length) prose(text.slice(last));
   return { xml, tokens };
 }
 
 /** Une balise de `toDeeplXml` telle que DeepL la rend : vide, ou ouverte et refermée. */
-const DEEPL_PLACEHOLDER = /<x\s+i=["'](\d+)["']\s*(?:\/>|>\s*<\/x>)/g;
+const DEEPL_PLACEHOLDER = /<x\s+i=["'](\d+)["']\s*(?:\/>|>[^<]*<\/x>)/g;
+
+/** Le libellé lisible d'un tag résolu, comme le site l'affiche. */
+function segmentLabel(seg: InlineSegment | undefined): string {
+  if (!seg) return '';
+  if (seg.t === 'effect' || seg.t === 'icon') return seg.label;
+  if (seg.t === 'item' || seg.t === 'stat') return seg.name;
+  return '';
+}
+
+/**
+ * Les libellés des tags `{…}` des textes, dans une langue : ceux que le site
+ * affichera. Sans libellé (tag mort, couleur, lien) ou avec un chiffre (qui se
+ * lirait comme une quantité, R-032), la balise reste vide.
+ */
+async function tagLabels(texts: string[], lang: Target): Promise<(fragment: string) => string> {
+  const tags = [...new Set(texts.flatMap((t) => t.match(/\{[^}]+\}/g) ?? []))];
+  if (!tags.length) return () => '';
+  const segs = await resolveInlineBatch(tags, lang);
+  const labels = new Map(
+    tags.map((tag, i) => {
+      const label = segs[i]?.length === 1 ? segmentLabel(segs[i][0]).trim() : '';
+      return [tag, /\d/.test(label) ? '' : label];
+    }),
+  );
+  return (fragment) => labels.get(fragment) ?? '';
+}
 
 async function translateDeepL(
   texts: string[],
@@ -89,14 +152,18 @@ async function translateDeepL(
   glossary: Glossary | null,
 ): Promise<{ results: Translations[]; note: string[] }> {
   const host = key.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com';
-  const prepared = texts.map(toDeeplXml);
   const results: Translations[] = texts.map(() => ({}));
-  // Les noms propres du jeu, imposés par un glossaire par paire (R-031).
-  const sync = glossary ? await syncDeeplGlossaries(host, key, glossary) : null;
-  const note = sync ? [...sync.log, glossaryNote(glossary, tgt, sync.ids)] : [];
+  const imposed = new Set<string>();
 
-  // Un appel par langue cible (DeepL ne traduit que vers une langue à la fois).
+  // Un appel par langue cible (DeepL ne traduit que vers une langue à la fois) :
+  // libellés des tags et noms propres sont ceux de la langue.
   for (const l of tgt) {
+    const names = glossary ? glossaryMatcher(glossary, l) : null;
+    const ctx: XmlCtx = { label: await tagLabels(texts, l), names };
+    const prepared = texts.map((t) => toDeeplXml(t, ctx));
+    if (names)
+      for (const t of texts)
+        for (const p of PROTECT_SPLIT(t)) for (const [en] of p.matchAll(names.re)) imposed.add(en);
     const res = await fetch(`${host}/v2/translate`, {
       method: 'POST',
       headers: { Authorization: `DeepL-Auth-Key ${key}`, 'Content-Type': 'application/json' },
@@ -106,7 +173,6 @@ async function translateDeepL(
         target_lang: DEEPL_LANG[l],
         tag_handling: 'xml',
         ignore_tags: ['x'],
-        ...(sync?.ids[l] ? { glossary_id: sync.ids[l] } : {}),
       }),
     });
     if (res.status === 456) throw new DeeplQuotaError('Quota DeepL épuisé');
@@ -121,8 +187,16 @@ async function translateDeepL(
       results[i][l] = restored;
     });
   }
+  const note = glossary
+    ? [
+        `noms propres du jeu : ${imposed.size} imposé${imposed.size > 1 ? 's' : ''} avec la traduction officielle.`,
+      ]
+    : [];
   return { results, note };
 }
+
+/** La prose d'un texte, hors fragments protégés (un nom dans un tag n'est pas compté). */
+const PROTECT_SPLIT = (text: string): string[] => text.split(PROTECT);
 
 // --- Claude Haiku --------------------------------------------------------------
 
@@ -219,21 +293,6 @@ async function translateHaiku(
 /** Combien de noms propres le prompt de Haiku reçoit au plus. */
 const HAIKU_TERMS = 150;
 
-/** La ligne du journal : le glossaire appliqué, langue par langue. */
-function glossaryNote(
-  glossary: Glossary | null,
-  tgt: readonly Target[],
-  ids: Partial<Record<GlossaryLang, string>>,
-): string {
-  if (!glossary) return '';
-  const on = tgt.filter((l) => ids[l]);
-  const off = tgt.filter((l) => !ids[l]);
-  const n = glossary.entries.jp.length;
-  return on.length
-    ? `glossaire du jeu (${n} noms propres) appliqué en ${on.join(', ')}${off.length ? ` ; pas en ${off.join(', ')}` : ''}.`
-    : 'glossaire du jeu non appliqué : la traduction part sans lui.';
-}
-
 // --- Point d'entrée : DeepL puis fallback Haiku ---------------------------------
 
 /**
@@ -266,8 +325,8 @@ export async function autoTranslate(texts: string[], targets: Lang[]): Promise<T
 }
 
 /**
- * Ce que rend la traduction : un dict par texte, le moteur, et le journal du
- * glossaire des noms propres (créé, appliqué, ou pourquoi il ne l'est pas).
+ * Ce que rend la traduction : un dict par texte, le moteur, et le journal des
+ * noms propres du jeu (combien imposés, ou pourquoi aucun).
  */
 interface Translated {
   results: Translations[];
@@ -303,7 +362,7 @@ async function translateCores(texts: string[], targets: Lang[]): Promise<Transla
       return {
         results: out.results,
         provider: 'deepl',
-        glossary: [...unread, ...out.note].filter(Boolean),
+        glossary: [...unread, ...out.note],
       };
     } catch (e) {
       if (!(e instanceof DeeplQuotaError)) throw e;

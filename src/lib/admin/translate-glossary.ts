@@ -1,6 +1,11 @@
 /**
  * Glossaire de l'auto-traduction : les NOMS PROPRES du jeu, imposés à DeepL
- * (un glossaire par paire EN→langue) et rappelés à Haiku.
+ * (le nom officiel part dans une balise ignorée, voir `translate-actions.ts`)
+ * et rappelés à Haiku dans son prompt.
+ *
+ * Pas de glossaire DeepL (essais du 11/12) : le compte plafonne un glossaire à
+ * 1000 entrées, et même avec lui DeepL rendait Maxwell 麦克斯韦尔 en zh au lieu
+ * de 麦克斯威尔. Le nom placé dans la balise ignorée revient exact, sans plafond.
  *
  * Règle de sevih (11/12, R-012) : un nom propre qui existe dans les tables de
  * traduction du jeu prend la traduction du jeu ; on ne traduit que ce qui n'y
@@ -16,7 +21,6 @@
  * Écartés : un nom anglais traduit de plusieurs façons (ambigu), un terme
  * identique dans les six langues (rien à imposer), un texte balisé.
  */
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { GAME_LANGS, type LangDict } from '@datagen/lib/lang';
@@ -43,11 +47,20 @@ export interface Glossary {
   counts: Record<GlossaryCategory, number>;
   /** Termes écartés, par raison. */
   dropped: { ambiguous: number; identical: number; absent: number; rejected: number };
-  /** Empreinte du contenu : un glossaire DeepL se recrée quand elle change. */
-  hash: string;
 }
 
-/** Un texte qui ne peut pas entrer dans un glossaire DeepL (TSV) ni s'y apparier. */
+/**
+ * Noms de monstres et d'équipements qui sont aussi des mots anglais courants :
+ * en début de phrase (« Trust the healer », « King of the hill »), DeepL
+ * recevrait le nom du jeu à la place du mot. Relevés le 11/12 contre un
+ * dictionnaire ; les persos restent (un guide les cite comme persos).
+ */
+const COMMON_WORDS = new Set([
+  'Ambush', 'Annihilator', 'Bishop', 'Blockbuster', 'Desperate', 'Eclipse', 'Hound', 'Jackpot',
+  'King', 'Knight', 'Overdrive', 'Pike', 'Sidewinder', 'Tempest', 'Thunderer', 'Trust', 'Warrior',
+]); // prettier-ignore
+
+/** Un texte balisé ou sur plusieurs lignes : il ne s'apparie pas à la prose. */
 const UNFIT = /[\t\n\r<>{}[\]]/;
 
 /** Les six langues d'un terme, dans l'ordre de `GAME_LANGS`, ou `null` s'il en manque. */
@@ -78,6 +91,7 @@ export function buildGlossary(
     const t = tuple(c.name);
     if (!t) continue;
     if (c.category === 'skill' && !/\s/.test(t[0])) continue; // un seul mot : hors du contenu
+    if (c.category !== 'character' && COMMON_WORDS.has(t[0])) continue;
     if (t.some((s) => UNFIT.test(s))) {
       rejected += 1;
       continue;
@@ -115,13 +129,40 @@ export function buildGlossary(
     for (const l of GLOSSARY_LANGS) entries[l].push([t[0], t[GAME_LANGS.indexOf(l)]]);
   }
   for (const l of GLOSSARY_LANGS) entries[l].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-  const hash = createHash('sha1').update(JSON.stringify(entries)).digest('hex').slice(0, 12);
-  return { entries, counts, dropped, hash };
+  return { entries, counts, dropped };
 }
 
-/** Les paires d'une langue au format TSV de DeepL (`source\tcible` par ligne). */
-export const glossaryTsv = (pairs: ReadonlyArray<readonly [string, string]>): string =>
-  pairs.map(([en, tr]) => `${en}\t${tr}`).join('\n');
+/** Le repérage des noms d'une langue : une regex et la traduction officielle de chaque nom. */
+export interface GlossaryMatcher {
+  re: RegExp;
+  official: Map<string, string>;
+}
+
+const matchers = new WeakMap<Glossary, Map<GlossaryLang, GlossaryMatcher | null>>();
+
+/**
+ * Les noms du glossaire d'une langue, repérés en mot entier et casse respectée
+ * (« Rin » oui, « Rinse » non) ; le plus long l'emporte (« Lightning Storm »
+ * avant un « Storm » qui serait aussi un nom). `null` si la langue n'a aucun terme.
+ */
+export function glossaryMatcher(glossary: Glossary, lang: GlossaryLang): GlossaryMatcher | null {
+  let byLang = matchers.get(glossary);
+  if (!byLang) matchers.set(glossary, (byLang = new Map()));
+  if (byLang.has(lang)) return byLang.get(lang) ?? null;
+  const pairs = glossary.entries[lang];
+  const alts = pairs
+    .map(([en]) => en)
+    .sort((a, b) => b.length - a.length)
+    .map((en) => en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const m = alts.length
+    ? {
+        re: new RegExp(`(?<![\\p{L}\\p{N}])(?:${alts.join('|')})(?![\\p{L}\\p{N}])`, 'gu'),
+        official: new Map(pairs),
+      }
+    : null;
+  byLang.set(lang, m);
+  return m;
+}
 
 /**
  * Les termes du glossaire présents dans un texte anglais (mot entier, casse
@@ -135,16 +176,15 @@ export function glossaryTermsIn(
   const all = texts.join('\n');
   const found = new Map<string, { en: string } & Partial<Record<GlossaryLang, string>>>();
   for (const l of langs) {
-    for (const [en, tr] of glossary.entries[l]) {
-      if (!all.includes(en)) continue; // tri rapide avant la regex
-      const esc = en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      if (!new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`, 'u').test(all)) continue;
+    const m = glossaryMatcher(glossary, l);
+    if (!m) continue;
+    for (const [en] of all.matchAll(m.re)) {
       const row = found.get(en) ?? { en };
-      row[l] = tr;
+      row[l] = m.official.get(en);
       found.set(en, row);
     }
   }
-  return [...found.values()];
+  return [...found.values()].sort((a, b) => (a.en < b.en ? -1 : a.en > b.en ? 1 : 0));
 }
 
 // --- Lecture du disque -------------------------------------------------------

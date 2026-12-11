@@ -18,9 +18,19 @@ vi.mock('./translate-glossary', async (importOriginal) => ({
   loadGlossary: () => glossaryState.value,
 }));
 
+// Les libellés des tags (résolus comme le site) : aucun par défaut, la balise
+// reste vide ; posés par les tests de R-032 bis.
+const labelState = vi.hoisted(() => ({ value: {} as Record<string, Record<string, string>> }));
+vi.mock('@/lib/admin/inline-preview', () => ({
+  resolveInlineBatch: async (texts: string[], lang: string) =>
+    texts.map((t) => {
+      const label = labelState.value[lang]?.[t];
+      return label ? [{ t: 'effect', label, color: '', isDebuff: true }] : [];
+    }),
+}));
+
 const { autoTranslate } = await import('./translate-actions');
 const { buildGlossary } = await import('./translate-glossary');
-const { forgetDeeplGlossaries } = await import('./deepl-glossary');
 
 const LINE =
   '🔗 [Survey (Global)](https://t.co/KxxijqwJ0f) · see [the {I-I/Free Ether} guide](/guides/x)';
@@ -39,7 +49,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   glossaryState.value = { error: 'pas de glossaire en test' };
-  forgetDeeplGlossaries();
+  labelState.value = {};
 });
 
 describe('autoTranslate — la cible d’un lien markdown est protégée', () => {
@@ -163,7 +173,7 @@ describe('autoTranslate — les blancs du bord suivent l’anglais (R-032)', () 
   });
 });
 
-describe('autoTranslate — glossaire des noms propres du jeu (R-031)', () => {
+describe('autoTranslate — libellés des tags et noms propres du jeu (R-032 bis, R-031)', () => {
   const MAXWELL = {
     en: 'Maxwell',
     jp: 'マクスウェル',
@@ -172,52 +182,76 @@ describe('autoTranslate — glossaire des noms propres du jeu (R-031)', () => {
     fr: 'Maxwell',
     es: 'Maxwell',
   };
-  const glossary = buildGlossary([{ category: 'monster', name: MAXWELL }], [MAXWELL]);
+  const STORM = {
+    en: 'Lightning Storm',
+    jp: 'ライトニングストーム',
+    kr: '라이트닝 스톰',
+    zh: '闪电风暴',
+    fr: 'Foudre Temps de tempête',
+    es: 'Tormenta de Relámpagos',
+  };
+  const glossary = buildGlossary(
+    [
+      { category: 'monster', name: MAXWELL },
+      { category: 'skill', name: STORM },
+    ],
+    [MAXWELL, STORM],
+  );
+  // L'essai du 11/12 : vide, la balise se lisait comme une quantité (kr 개, zh 个).
+  const TEXT = 'Maxwell opens with Lightning Storm: it hits {D/BT_DOT_LIGHTNING} targets.';
 
-  it('DeepL : le glossaire de chaque langue accompagne sa traduction', async () => {
-    vi.stubEnv('DEEPL_API_KEY', 'test:fx');
+  it('DeepL lit le libellé du tag et le nom officiel dans la langue cible, sans glossaire DeepL', async () => {
     glossaryState.value = { glossary };
-    const calls: Array<{ url: string; method: string; body: Record<string, unknown> | null }> = [];
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async (url: string, init?: RequestInit) => {
-        const method = init?.method ?? 'GET';
-        const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : null;
-        calls.push({ url, method, body });
-        if (url.endsWith('/v2/glossaries') && method === 'GET')
-          return new Response(JSON.stringify({ glossaries: [] }), { status: 200 });
-        if (url.endsWith('/v2/glossaries'))
-          return new Response(JSON.stringify({ glossary_id: `g-${String(body?.target_lang)}` }), {
-            status: 201,
-          });
-        const text = (body?.text as string[]).map((t) => ({
-          text: t.replace('Maxwell', '麦克斯威尔'),
-        }));
-        return new Response(JSON.stringify({ translations: text }), { status: 200 });
-      }),
-    );
-    const out = await autoTranslate(['Maxwell revives allies.'], ['zh', 'kr']);
-    const translate = calls.filter((c) => c.url.endsWith('/v2/translate'));
-    expect(translate.map((c) => [c.body?.target_lang, c.body?.glossary_id])).toEqual([
-      ['ZH', 'g-zh'],
-      ['KO', 'g-ko'],
+    labelState.value = {
+      kr: { '{D/BT_DOT_LIGHTNING}': '감전' },
+      zh: { '{D/BT_DOT_LIGHTNING}': '触电' },
+    };
+    const fetchMock = fakeDeepl((xml) => xml);
+    const out = await autoTranslate([TEXT], ['kr', 'zh']);
+    expect(fetchMock.mock.calls.map((c) => String(c[0]))).toEqual([
+      'https://api-free.deepl.com/v2/translate',
+      'https://api-free.deepl.com/v2/translate',
     ]);
-    expect(out.results[0].zh).toBe('麦克斯威尔 revives allies.');
-    expect(out.glossary?.join('\n')).toMatch(/appliqué en zh, kr/);
+    expect((sent(fetchMock, 0).text as string[])[0]).toBe(
+      '<x i="0">맥스웰</x> opens with <x i="1">라이트닝 스톰</x>: it hits <x i="2">감전</x> targets.',
+    );
+    expect(sent(fetchMock, 1)).not.toHaveProperty('glossary_id');
+    // Le tag revient brut, le nom revient avec la traduction officielle.
+    expect(out.results[0].zh).toBe(
+      '麦克斯威尔 opens with 闪电风暴: it hits {D/BT_DOT_LIGHTNING} targets.',
+    );
+    expect(out.glossary).toEqual([
+      'noms propres du jeu : 2 imposés avec la traduction officielle.',
+    ]);
   });
 
-  it('sans glossaire lisible : la traduction part sans lui, et le dit', async () => {
-    vi.stubEnv('DEEPL_API_KEY', 'test:fx');
-    const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
-      const { text } = JSON.parse(String(init.body)) as { text: string[] };
-      return new Response(JSON.stringify({ translations: text.map((t) => ({ text: t })) }), {
-        status: 200,
-      });
-    });
-    vi.stubGlobal('fetch', fetchMock);
+  it('un nom déplacé et sa balise refermée reviennent à leur place', async () => {
+    glossaryState.value = { glossary };
+    fakeDeepl(() => '<x i="1">闪电风暴</x>由<x i="0">麦克斯威尔</x>释放，攻击<x i="2"/>的目标。');
+    const out = await autoTranslate([TEXT], ['zh']);
+    expect(out.results[0].zh).toBe('闪电风暴由麦克斯威尔释放，攻击{D/BT_DOT_LIGHTNING}的目标。');
+  });
+
+  it('un nom dans un tag ou dans un mot plus long n’est pas touché', async () => {
+    glossaryState.value = { glossary };
+    const fetchMock = fakeDeepl((xml) => xml);
+    await autoTranslate(['{P/Maxwell} and Maxwells, then Maxwell.'], ['kr']);
+    expect((sent(fetchMock).text as string[])[0]).toBe(
+      '<x i="0"/> and Maxwells, then <x i="1">맥스웰</x>.',
+    );
+  });
+
+  it('un libellé avec un chiffre laisse la balise vide (il se lirait comme une quantité)', async () => {
+    labelState.value = { fr: { '{SK/Rin|S2}': 'Compétence 2' } };
+    const fetchMock = fakeDeepl((xml) => xml);
+    await autoTranslate(['Use {SK/Rin|S2} first.'], ['fr']);
+    expect((sent(fetchMock).text as string[])[0]).toBe('Use <x i="0"/> first.');
+  });
+
+  it('sans glossaire lisible : la traduction part sans les noms, et le dit', async () => {
+    const fetchMock = fakeDeepl((xml) => xml);
     const out = await autoTranslate(['Maxwell.'], ['fr']);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(sent(fetchMock)).not.toHaveProperty('glossary_id');
+    expect((sent(fetchMock).text as string[])[0]).toBe('Maxwell.');
     expect(out.glossary).toEqual(['glossaire du jeu illisible : pas de glossaire en test']);
   });
 

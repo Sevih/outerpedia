@@ -8,7 +8,7 @@ import { gamedata } from '@datagen/lib/paths';
 import {
   buildGlossary,
   glossaryTermsIn,
-  glossaryTsv,
+  glossaryMatcher,
   loadGlossary,
   type GlossaryCandidate,
 } from './translate-glossary';
@@ -90,26 +90,35 @@ describe('buildGlossary', () => {
     const g = buildGlossary([c('monster', { ...MAXWELL, es: '' })], [MAXWELL]);
     expect(g.entries.es).toEqual([]);
   });
-
-  it('l’empreinte suit le contenu', () => {
-    const a = buildGlossary([c('monster', MAXWELL)], [MAXWELL]);
-    const b = buildGlossary([c('monster', MAXWELL)], [MAXWELL]);
-    const d = buildGlossary([c('monster', MAXWELL), c('skill', STORM)], [MAXWELL, STORM]);
-    expect(a.hash).toBe(b.hash);
-    expect(a.hash).not.toBe(d.hash);
-  });
 });
 
-describe('glossaryTsv et glossaryTermsIn', () => {
+describe('glossaryMatcher et glossaryTermsIn', () => {
   const g = buildGlossary(
     [c('monster', MAXWELL), c('skill', STORM), c('character', RIN)],
     [MAXWELL, STORM, RIN],
   );
 
-  it('une paire par ligne, séparée par une tabulation', () => {
-    expect(glossaryTsv(g.entries.zh)).toBe(
-      'Lightning Storm\t闪电风暴\nMaxwell\t麦克斯威尔\nRin\t琳',
+  it('repère le nom le plus long, en mot entier et casse respectée', () => {
+    const storm = {
+      ...STORM,
+      en: 'Storm',
+      zh: '风暴',
+      kr: '스톰',
+      jp: 'ストーム',
+      fr: 'Tempête',
+      es: 'Tormenta',
+    };
+    const g2 = buildGlossary(
+      [c('monster', MAXWELL), c('skill', STORM), c('character', RIN), c('monster', storm)],
+      [MAXWELL, STORM, RIN, storm],
     );
+    const m = glossaryMatcher(g2, 'zh');
+    const found = [...'Maxwell: Lightning Storm, then Storm. Rinse, maxwell.'.matchAll(m!.re)].map(
+      (x) => x[0],
+    );
+    expect(found).toEqual(['Maxwell', 'Lightning Storm', 'Storm']);
+    expect(m!.official.get('Lightning Storm')).toBe('闪电风暴');
+    expect(glossaryMatcher(g2, 'zh')).toBe(m);
   });
 
   it('les termes présents en mot entier, avec leurs traductions', () => {
@@ -141,6 +150,10 @@ describe.skipIf(!HAS_GAMEDATA)('loadGlossary — tables du jeu', () => {
     expect(kr.has('Barrier')).toBe(false);
     expect(kr.has('Shocked')).toBe(false);
     expect(kr.has('Speed')).toBe(false);
+    // Mot courant : un monstre ou un équipement n'entre pas, un perso si.
+    expect(kr.has('Trust')).toBe(false);
+    expect(kr.has('King')).toBe(false);
+    expect(kr.has('Snow')).toBe(true);
     expect(counts.character).toBeGreaterThan(90);
     expect(counts.monster).toBeGreaterThan(250);
     expect(counts.equipment).toBeGreaterThan(200);
