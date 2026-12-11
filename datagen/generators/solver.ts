@@ -47,6 +47,17 @@
  * `chaos-module-options.json` (ajout 1.4.23, 08/12/2026, `schema` inchangé) = les
  * options des Chaos Modules par `ID` de ligne d'`ItemSpecialOptionTemplet` (la
  * valeur de `WSItemData.SpecialOptionID`), cf. `chaosModuleOptionsOf`.
+ * `chaos-equipment.json` (ajout 11/12/2026, `schema` inchangé) = la liaison d'une
+ * pièce Chaos aux lignes servies par id : `reactors` (grade, `slots` = un groupe
+ * d'`ItemOptionTemplet` par emplacement), `reactorGroups` (id, `grade` =
+ * `OptionGrade` 1 = la plus forte, `weight`), `modules` (grade, `classLimit`,
+ * `group` de `chaos-module-options.json`), `prisms` (sous-option d'Astral Prism →
+ * objet, élément `CET_*`, buff), cf. `chaosEquipmentOf`. Même ajout dans
+ * `buffs.json` : les bonus d'élément du Reactor (`BID_CHAOS_REACTOR_ELEMENT_*`)
+ * et les buffs des prismes (`BID_ASTRAL_PRISM_*`, 3 niveaux), et sur toute
+ * entrée les champs de contexte bruts `type` (hors `BT_STAT_PREMIUM`), `trigger`
+ * (`BuffCreateType` hors `PASSIVE`), `target` (hors `ME`), `targetElement` /
+ * `ownerElement` (`CET_*` lu de `BuffConditionValue`, jamais du buffId).
  * `items.json` (ajout A83, `schema` inchangé) = tout objet d'`ItemTemplet` absent
  * d'`equipment.json` (matériaux, consommables, boîtes…) : nom EN, icône, type,
  * sous-type et grade bruts, vente (`solverItems`) — de quoi nommer un gain.
@@ -153,7 +164,8 @@ import {
   setBuffLevel,
 } from '../lib/buff';
 import { fillValuePlaceholders, type BuffValues } from '../lib/placeholders';
-import { bool, loadTable, singleValue, type Row } from '../lib/tables';
+import { bool, loadTable, singleValue, splitCsv, type Row } from '../lib/tables';
+import { cetOfValue } from '../lib/enums';
 import { loadTextIndex } from '../lib/text';
 import { kitScaling, loadKitScalingTables } from '../lib/kit-scaling';
 import { missingStatKeys, statKeysFile } from '../lib/stat-keys';
@@ -792,14 +804,31 @@ export function buildSolver(inputs: {
     return elLabel ? `${statLabel} vs ${elLabel}` : statLabel;
   }
 
-  const buffs: Record<
-    string,
-    ({ st: string; ap?: string; v: number; combatOnly?: true; name?: string } | undefined)[]
-  > = {};
+  interface BuffOut {
+    st: string;
+    ap?: string;
+    v: number;
+    combatOnly?: true;
+    name?: string;
+    type?: string;
+    trigger?: string;
+    target?: string;
+    targetElement?: string;
+    ownerElement?: string;
+  }
+  // Familles servies : mains d'EE, stats d'ooparts, et (ajout Chaos, 11/12/2026)
+  // les bonus d'élément du Reactor et les buffs des Astral Prisms.
+  const BUFF_PREFIXES = [
+    'BID_ITEM_STAT_OOPARTS_',
+    'BID_CEQUIP_MAIN_',
+    'BID_CHAOS_REACTOR_ELEMENT_',
+    'BID_ASTRAL_PRISM_',
+  ];
+  const buffs: Record<string, (BuffOut | undefined)[]> = {};
   for (const b of buffTemplet) {
     const bid = b.BuffID;
     if (!bid) continue;
-    if (!(bid.startsWith('BID_ITEM_STAT_OOPARTS_') || bid.startsWith('BID_CEQUIP_MAIN_'))) continue;
+    if (!BUFF_PREFIXES.some((p) => bid.startsWith(p))) continue;
     if (!b.StatType || b.StatType === 'ST_NONE') continue;
     const lv = Number(b.Level);
     if (!Number.isFinite(lv) || lv < 1) continue;
@@ -807,7 +836,7 @@ export function buildSolver(inputs: {
     // `isStatSheetBuff`), lu sur la ligne elle-même : une main conditionnée à un
     // élément, mais aussi un `BT_DMG_REDUCE` sans condition.
     const combatOnly = !isStatSheetBuff(b);
-    const entry: { st: string; ap?: string; v: number; combatOnly?: true; name?: string } = {
+    const entry: BuffOut = {
       st: b.StatType,
       ap: b.ApplyingType,
       v: Number(b.Value),
@@ -816,7 +845,22 @@ export function buildSolver(inputs: {
     if (bid.startsWith('BID_CEQUIP_MAIN_')) {
       const label = eeMainLabel(bid);
       if (label) entry.name = label;
+    } else if (bid.startsWith('BID_CHAOS_REACTOR_ELEMENT_')) {
+      const label = conditionalLabel(systemDict, b, bid)?.en;
+      if (label) entry.name = label;
     }
+    // Ajouts Chaos (11/12/2026), omis à leur valeur la plus courante : le
+    // contexte de la ligne, en enums bruts. L'élément d'une condition se lit
+    // TOUJOURS ici, jamais dans le buffId (Reactor : `…_DARK_…` vise CET_LIGHT).
+    if (b.Type && b.Type !== 'BT_STAT_PREMIUM') entry.type = b.Type;
+    if (b.BuffCreateType && b.BuffCreateType !== 'PASSIVE') entry.trigger = b.BuffCreateType;
+    if (b.TargetType && b.TargetType !== 'ME') entry.target = b.TargetType;
+    if (b.BuffConditionType === 'TARGET_ELEMENT')
+      entry.targetElement = cetOfValue(b.BuffConditionValue);
+    else if (b.BuffConditionType === 'OWNER_ELEMENT')
+      entry.ownerElement = cetOfValue(b.BuffConditionValue);
+    else if (b.BuffConditionType && b.BuffConditionType !== 'NONE')
+      throw new Error(`solver : buff ${bid} sous condition ${b.BuffConditionType} non portée`);
     (buffs[bid] ??= [])[lv - 1] = entry;
   }
   emit('buffs.json', buffs);
@@ -1097,6 +1141,60 @@ export function buildSolver(inputs: {
     }
     return out;
   }
+  // Équipement Chaos (ajout 11/12/2026, `schema` inchangé) : ce qui relie une
+  // pièce Chaos en jeu aux lignes déjà servies par id. Valeurs : `options.json`
+  // (Reactor : ids de `WSItemData.OptionList`, pas de facteur d'amélioration,
+  // aucune table d'enchant pour ces sous-types) et `buffs.json` ; effets de
+  // Module : `chaos-module-options.json`. Le client ignore tout en PvP et RTA.
+  function chaosEquipmentOf(items: Row[], optionRows: Row[]): Record<string, unknown> {
+    const reactors: Record<string, { grade: string; slots: string[] }> = {};
+    const modules: Record<string, { grade: string; classLimit: string; group: string }> = {};
+    for (const it of items) {
+      if (it.ItemSubType === 'ITS_EQUIP_CHAOS_REACTOR')
+        reactors[it.ID] = { grade: it.ItemGrade ?? '', slots: splitCsv(it.MainOptionGroupID) };
+      else if (it.ItemSubType === 'ITS_EQUIP_CHAOS_MODULE')
+        modules[it.ID] = {
+          grade: it.ItemGrade ?? '',
+          classLimit: it.ClassLimit ?? 'CCT_NONE',
+          group: it.SpecialOptionGroupID ?? '',
+        };
+    }
+    const wanted = new Set(Object.values(reactors).flatMap((r) => r.slots));
+    const reactorGroups: Record<string, { id: string; grade: number; weight: number }[]> = {};
+    for (const o of optionRows)
+      if (wanted.has(o.GroupID ?? ''))
+        (reactorGroups[o.GroupID ?? ''] ??= []).push({
+          id: o.ID,
+          grade: Number(o.OptionGrade),
+          weight: Number(o.Rate),
+        });
+    for (const g of wanted)
+      if (!reactorGroups[g]?.length) throw new Error(`solver : groupe de Reactor ${g} vide`);
+    // Astral Prisms : sous-option d'une pièce Chaos (`SubOptionList`, pièces à
+    // durabilité seulement) → objet prisme (`GetGemItemTempletBySubOptionID` :
+    // l'option est dans un `SubOptionGroupID` du prisme) → élément
+    // (`GetAstralPrismElement`). Niveau du buff (`GetPrismBuffLevel`) = nombre de
+    // prismes de CET élément sur la pièce, au moins 1.
+    const byGroup = new Map<string, Row[]>();
+    for (const o of optionRows)
+      (byGroup.get(o.GroupID ?? '') ?? byGroup.set(o.GroupID ?? '', []).get(o.GroupID ?? '')!).push(
+        o,
+      );
+    const prisms: Record<string, { item: string; element: string; buffId: string }> = {};
+    for (const it of items) {
+      const m = /^ITS_ASTRAL_PRISM_([A-Z]+)$/.exec(it.ItemSubType ?? '');
+      if (!m) continue;
+      for (const g of splitCsv(it.SubOptionGroupID))
+        for (const o of byGroup.get(g) ?? []) {
+          if (o.OptionType !== 'IOT_BUFF' || !o.BuffID)
+            throw new Error(`solver : option ${o.ID} du prisme ${it.ID} sans buff`);
+          if (!buffs[o.BuffID])
+            throw new Error(`solver : buff de prisme ${o.BuffID} absent de buffs.json`);
+          prisms[o.ID] = { item: it.ID, element: `CET_${m[1]}`, buffId: o.BuffID };
+        }
+    }
+    return { reactors, reactorGroups, modules, prisms };
+  }
   for (const s of specialOptRows) {
     const initialDesc = textItem.get(s.DescID ?? '') ?? textItem.get(s.SimpleDescID ?? '') ?? null;
     const g = (sets[s.GroupID ?? ''] ??= {
@@ -1202,6 +1300,7 @@ export function buildSolver(inputs: {
   emit('sets.json', sets);
   emit('singularity-options.json', singularityOptions);
   emit('chaos-module-options.json', chaosModuleOptionsOf(itemTemplet, specialOptRows));
+  emit('chaos-equipment.json', chaosEquipmentOf(itemTemplet, itemOptionRows));
   emit('ee-passives.json', eePassives);
 
   // ---- equipment-passives : texte du passif par palier de breakthrough ----

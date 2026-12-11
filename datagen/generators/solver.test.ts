@@ -361,7 +361,21 @@ const COMBAT_EFFECT: Shape = {
 const CONTRACT_SHAPE: Record<string, Shape> = {
   'archive-bonus.json': { arr: { obj: { requiredCount: '*', level: '*' } } },
   'buffs.json': {
-    rec: { arr: { obj: { st: '*', ap: '*', v: '*' }, opt: { combatOnly: '*', name: '*' } } },
+    rec: {
+      arr: {
+        obj: { st: '*', ap: '*', v: '*' },
+        opt: {
+          combatOnly: '*',
+          name: '*',
+          // Ajouts Chaos (11/12/2026) : contexte brut de la ligne.
+          type: '*',
+          trigger: '*',
+          target: '*',
+          targetElement: '*',
+          ownerElement: '*',
+        },
+      },
+    },
   },
   'characters.json': {
     rec: {
@@ -519,6 +533,14 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
       },
     },
   },
+  'chaos-equipment.json': {
+    obj: {
+      reactors: { rec: { obj: { grade: '*', slots: { arr: '*' } } } },
+      reactorGroups: { rec: { arr: { obj: { id: '*', grade: '*', weight: '*' } } } },
+      modules: { rec: { obj: { grade: '*', classLimit: '*', group: '*' } } },
+      prisms: { rec: { obj: { item: '*', element: '*', buffId: '*' } } },
+    },
+  },
   'chaos-module-options.json': {
     rec: {
       obj: {
@@ -594,9 +616,14 @@ const SHAPE_RULE =
  * Déclarés mais pas encore promus (`datagen:promote --apply`, geste de Sevih) :
  * absents du committé sans casser le test, vérifiés dès qu'ils y sont. A83 :
  * `items.json` (l'entrée peut partir une fois la table committée). 1.4.23 :
- * `chaos-module-options.json` (idem après la promotion du patch).
+ * `chaos-module-options.json` (idem après la promotion du patch). Chaos (11/12) :
+ * `chaos-equipment.json`.
  */
-const AWAITING_PROMOTION = new Set(['items.json', 'chaos-module-options.json']);
+const AWAITING_PROMOTION = new Set([
+  'items.json',
+  'chaos-module-options.json',
+  'chaos-equipment.json',
+]);
 
 describe('solver — forme du contrat (clés déclarées, règle (a) → (b) → (c))', () => {
   const dir = resolve('data/generated/solver');
@@ -1257,3 +1284,60 @@ describe('solver — règles émises (B62) : gemmes, reforge, évolution, combat
     );
   });
 });
+
+// ---- Chaos (11/12/2026) : chaos-equipment.json relie les pièces aux lignes servies ----
+describe.skipIf(!existsSync(resolve('data/generated/solver/chaos-equipment.json')))(
+  'solver — chaos-equipment.json : toute référence se résout',
+  () => {
+    const dir = resolve('data/generated/solver');
+    const read = <T>(f: string): T => JSON.parse(readFileSync(resolve(dir, f), 'utf8')) as T;
+    // Lu dans chaque `it` : le corps d'un `describe` sauté s'exécute quand même.
+    const load = () =>
+      read<{
+        reactors: Record<string, { slots: string[] }>;
+        reactorGroups: Record<string, { id: string }[]>;
+        modules: Record<string, { group: string }>;
+        prisms: Record<string, { element: string; buffId: string }>;
+      }>('chaos-equipment.json');
+    const options = optionsData as unknown as Record<string, { st?: string; buffId?: string }>;
+    const allBuffs = buffsData as unknown as Record<
+      string,
+      ({ targetElement?: string; type?: string } | null)[]
+    >;
+
+    it('Reactor : chaque emplacement a son groupe, chaque ligne son option, chaque bonus son élément', () => {
+      const chaos = load();
+      for (const [id, r] of Object.entries(chaos.reactors))
+        for (const g of r.slots)
+          expect(chaos.reactorGroups[g]?.length, `${id}/${g}`).toBeGreaterThan(0);
+      for (const line of Object.values(chaos.reactorGroups).flat()) {
+        const o = options[line.id];
+        expect(o, line.id).toBeDefined();
+        if (o.buffId)
+          expect(allBuffs[o.buffId]?.[0]?.targetElement, o.buffId).toMatch(/^CET_[A-Z]+$/);
+        else expect(o.st, line.id).toMatch(/^ST_/);
+      }
+    });
+
+    it('Module : chaque groupe a ses effets dans chaos-module-options.json', () => {
+      const chaos = load();
+      const groups = new Set(
+        Object.values(read<Record<string, { group: string }>>('chaos-module-options.json')).map(
+          (o) => o.group,
+        ),
+      );
+      for (const [id, m] of Object.entries(chaos.modules))
+        expect(groups.has(m.group), id).toBe(true);
+    });
+
+    it('Prismes : élément CET_* et buff à 3 niveaux limité à un contenu', () => {
+      const chaos = load();
+      expect(Object.keys(chaos.prisms).length).toBeGreaterThan(0);
+      for (const [id, p] of Object.entries(chaos.prisms)) {
+        expect(p.element, id).toMatch(/^CET_[A-Z]+$/);
+        expect(allBuffs[p.buffId]?.filter(Boolean).length, p.buffId).toBe(3);
+        expect(allBuffs[p.buffId]?.[0]?.type, p.buffId).toMatch(/^BT_STAT_/);
+      }
+    });
+  },
+);
