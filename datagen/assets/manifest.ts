@@ -1286,6 +1286,17 @@ export function buildAssetManifest(): AssetRequest[] {
         domain: 'guides',
       });
   }
+  // --- Very Hard (guides) : icône Regional Resonance des cartes de stage ------
+  // Sprite FIXE de l'UI (`CM_Story_Icon_Resonance`, 54×54, re_common) : aucune
+  // table ne le cite, d'où une entrée nommée et non dérivée de `very-hard.json`.
+  // Namespace `images/ui/very-hard/`, même famille que `chaos-rift/` (demande de
+  // sevih du 11/12/2026, clé proposée par guides).
+  push({
+    kind: 'image',
+    key: 'images/ui/very-hard/CM_Story_Icon_Resonance.webp',
+    candidates: ['CM_Story_Icon_Resonance'],
+    domain: 'guides',
+  });
   // Boss liés aux guides (`meta.json` → bossId, convention : le boss COURANT) :
   // portrait sous le namespace boss EXISTANT (même clé que les sources
   // d'équipement → jamais deux copies) + icônes de ses skills sous le
