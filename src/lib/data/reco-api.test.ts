@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { getRecoStatPriorities } from '@/lib/data/reco-api';
+import type { GearBuild } from '@contracts';
+import {
+  getRecoStatPriorities,
+  RECO_REACTOR_TOKENS,
+  toStructuredBuilds,
+} from '@/lib/data/reco-api';
+import { REACTOR_LINES } from '@/lib/stats';
 import { loadGearReco } from '@/lib/data/gear-reco';
 import { GET } from '@/app/api/reco/[id]/route';
 import charactersData from '@data/generated/characters.json';
@@ -290,5 +296,67 @@ describe('invariants sur les 90 personnages curés', () => {
         }
       }
     }
+  });
+});
+
+describe('pièces Chaos — Reactor et Module (ajouts au contrat)', () => {
+  const presets = { talismans: {}, sets: {}, substats: {} };
+
+  it('Reactor : tiers ordonnés en clés moteur, ligne élémentaire marquée', () => {
+    const [build] = Object.values(
+      toStructuredBuilds(
+        [{ name: 'DPS', reactor: 'ELEM DMG UP%>ATK%=CHD>EFF%' } as GearBuild],
+        presets,
+      ),
+    );
+    expect(build.Reactor).toEqual([
+      [{ stat: 'dmgUp', element: true }],
+      [
+        { stat: 'atkPct', element: false },
+        { stat: 'critDmg', element: false },
+      ],
+      [{ stat: 'eff', element: false }],
+    ]);
+  });
+
+  it('chaque jeton de REACTOR_LINES se traduit en une clé du vocabulaire moteur', () => {
+    expect([...RECO_REACTOR_TOKENS].sort()).toEqual(REACTOR_LINES.map((l) => l.key).sort());
+    const [build] = Object.values(
+      toStructuredBuilds(
+        [{ name: 'All', reactor: RECO_REACTOR_TOKENS.join('>') } as GearBuild],
+        presets,
+      ),
+    );
+    for (const [line] of build.Reactor!) expect(ENGINE_STATS.has(line.stat), line.stat).toBe(true);
+    // Les lignes élémentaires sont exactement celles que `REACTOR_LINES` dit telles.
+    const elem = REACTOR_LINES.filter((l) => l.kind === 'element').map((l) => l.key);
+    expect(RECO_REACTOR_TOKENS.filter((_, i) => build.Reactor![i][0].element).sort()).toEqual(
+      elem.sort(),
+    );
+  });
+
+  it('Module : effets dans l’ordre curé, texte EN au rang max sans balises ; inconnu → desc null', () => {
+    const [build] = Object.values(
+      toStructuredBuilds(
+        [
+          {
+            name: 'DPS',
+            module: ['UO_MODULE_ATTACKER_02', 'UO_MODULE_ATTACKER_01', 'UO_NOPE'],
+          } as GearBuild,
+        ],
+        presets,
+      ),
+    );
+    expect(build.Module).toEqual([
+      { effect: 'UO_MODULE_ATTACKER_02', desc: 'Increases Dual Attack damage by 50%.' },
+      { effect: 'UO_MODULE_ATTACKER_01', desc: 'Increases Ultimate Skill damage by 50%.' },
+      { effect: 'UO_NOPE', desc: null },
+    ]);
+  });
+
+  it('sans reactor ni module, les champs sont absents (contrat inchangé pour les builds existants)', () => {
+    const [build] = Object.values(toStructuredBuilds([{ name: 'X' } as GearBuild], presets));
+    expect('Reactor' in build).toBe(false);
+    expect('Module' in build).toBe(false);
   });
 });

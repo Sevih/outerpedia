@@ -33,6 +33,7 @@
 import type { GearBuild, GearPresets, LangDict, SetComboPiece } from '@contracts';
 import { loadGearPresets, loadGearReco } from '@/lib/data/gear-reco';
 import { withClassSuffix } from '@/lib/data/equipment';
+import { getChaosModuleFile } from '@/lib/data/equipment-chaos';
 import weaponsData from '@data/generated/equipment/weapon.json';
 import accessoryData from '@data/generated/equipment/accessory.json';
 import talismanData from '@data/generated/equipment/talisman.json';
@@ -71,6 +72,30 @@ export interface StructuredRecoBuild {
   Set?: RecoSetStat[][];
   /** Tiers ORDONNÉS, ex æquo dans un même tier. Tier 0 = priorité max. */
   SubstatPrio?: string[][];
+  /** Réacteur Chaos : priorité de ses lignes, tiers ORDONNÉS comme `SubstatPrio`. */
+  Reactor?: RecoReactorLine[][];
+  /** Module Chaos : OR-list ORDONNÉE d'effets visés (le premier préféré). Le
+   *  Module est celui de la classe du perso. */
+  Module?: RecoModuleEffect[];
+}
+
+/** Une ligne de Réacteur, dans le vocabulaire du solveur. */
+export interface RecoReactorLine {
+  /** Clé moteur, même vocabulaire que `SubstatPrio` (`atkPct`, `dmgUp`…). */
+  stat: string;
+  /** Ligne ÉLÉMENTAIRE (buff `TARGET_ELEMENT`, combat seulement) : elle vaut
+   *  contre une cible d'UN élément. La reco ne nomme pas l'élément : c'est
+   *  celui de la cible. Seules `dmgUp` et `dmgReduce` en ont une. */
+  element: boolean;
+}
+
+/** Un effet de Module visé. */
+export interface RecoModuleEffect {
+  /** Id d'effet du jeu sans niveau (`UO_MODULE_ATTACKER_01`). */
+  effect: string;
+  /** Informatif : texte EN du jeu au rang le plus fort, sans balises de
+   *  couleur. `null` si l'id est inconnu des tables. */
+  desc: string | null;
 }
 
 export interface StructuredCharacterReco {
@@ -139,6 +164,58 @@ export const RECO_STAT_LABELS: readonly string[] = Object.keys(STAT_KEY);
  *  solveur le rejettera bruyamment plutôt que de filtrer sur du faux). */
 function toStatKey(label: string): string {
   return STAT_KEY[label] ?? label;
+}
+
+/**
+ * Jetons des lignes de Réacteur (`REACTOR_LINES` de `src/lib/stats.ts`) →
+ * ligne du solveur. EFF% et RES% sont des taux sur le Réacteur : le solveur
+ * range ST_BUFF_CHANCE / ST_BUFF_RESIST sous `eff` / `effRes` quel que soit
+ * l'`ApplyingType` (son `GAME_STAT`). Garde en test : chaque jeton est couvert.
+ */
+const REACTOR_KEY: Record<string, RecoReactorLine> = {
+  'ATK%': { stat: 'atkPct', element: false },
+  'DEF%': { stat: 'defPct', element: false },
+  'HP%': { stat: 'hpPct', element: false },
+  'DMG UP%': { stat: 'dmgUp', element: false },
+  'DMG RED%': { stat: 'dmgReduce', element: false },
+  CHD: { stat: 'critDmg', element: false },
+  'CDMG RED%': { stat: 'critDmgReduce', element: false },
+  'EFF%': { stat: 'eff', element: false },
+  'RES%': { stat: 'effRes', element: false },
+  'ELEM DMG UP%': { stat: 'dmgUp', element: true },
+  'ELEM DMG RED%': { stat: 'dmgReduce', element: true },
+};
+
+/** Jetons que `REACTOR_KEY` traduit (garde de test contre `REACTOR_LINES`). */
+export const RECO_REACTOR_TOKENS: readonly string[] = Object.keys(REACTOR_KEY);
+
+/** « ELEM DMG UP%>ATK%=CHD » → tiers ordonnés ; un jeton inconnu passe brut. */
+function parseReactorPrio(value: string | undefined): RecoReactorLine[][] | undefined {
+  if (!value) return undefined;
+  const tiers = value
+    .split('>')
+    .map((tier) =>
+      tier
+        .split('=')
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((t) => REACTOR_KEY[t] ?? { stat: t, element: false }),
+    )
+    .filter((tier) => tier.length > 0);
+  return tiers.length > 0 ? tiers : undefined;
+}
+
+/** Texte EN au rang le plus fort de chaque effet de Module (`OptionGrade` 1 d'abord). */
+let moduleDesc: Map<string, string> | null = null;
+function moduleEffectDesc(effect: string): string | null {
+  if (!moduleDesc) {
+    moduleDesc = new Map();
+    const all = Object.values(getChaosModuleFile().groups).flat();
+    for (const o of [...all].sort((a, b) => a.level - b.level))
+      if (!moduleDesc.has(o.effect))
+        moduleDesc.set(o.effect, o.desc.en.replace(/<\/?color[^>]*>/g, ''));
+  }
+  return moduleDesc.get(effect) ?? null;
 }
 
 /** « PEN%/CHD » → `['pen', 'critDmg']` (alternatives acceptables). */
@@ -262,6 +339,10 @@ export function toStructuredBuilds(
         })),
       ),
       SubstatPrio: parseSubstatPrio(substats),
+      ...(build.reactor ? { Reactor: parseReactorPrio(build.reactor) } : {}),
+      ...(build.module?.length
+        ? { Module: build.module.map((effect) => ({ effect, desc: moduleEffectDesc(effect) })) }
+        : {}),
     };
   }
   return builds;
