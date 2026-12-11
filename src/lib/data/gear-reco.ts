@@ -27,6 +27,8 @@ import {
   type GearFamily,
   type ResolvedSource,
 } from '@/lib/data/equipment';
+import { getChaosModules, getChaosReactors, moduleEffects } from '@/lib/data/equipment-chaos';
+import { img } from '@/lib/images';
 import weaponsData from '@data/generated/equipment/weapon.json';
 import accessoryData from '@data/generated/equipment/accessory.json';
 import talismanData from '@data/generated/equipment/talisman.json';
@@ -89,6 +91,8 @@ export interface ResolvedGearItem {
   mainStat?: string;
   /** Lien vers la page détail (slug de famille). */
   slug?: string;
+  /** URL complète de la tuile (pièces Chaos : `images/items/`) — remplace `icon`. */
+  iconSrc?: string;
   /** Icône d'effet posée sur la tuile (passif). */
   overlayIcon?: string;
   /** Classe unique restreinte (icône sur la tuile). */
@@ -127,6 +131,34 @@ export interface ResolvedSetEffect {
   source?: ResolvedItemSource;
 }
 
+/**
+ * Réacteur Chaos d'un build : la tuile du Réacteur Legendary (celui qu'on
+ * farme et dont on vise les lignes) et la priorité de ses lignes, telle que
+ * curée (« ELEM DMG UP%>ATK%=CHD », jetons de `REACTOR_LINES`).
+ */
+export interface ResolvedReactorReco {
+  item: ResolvedGearItem;
+  prio: string;
+}
+
+/** Un effet de Module visé, au rang le plus fort (texte du jeu). */
+export interface ResolvedModuleEffect {
+  effect: string;
+  icon?: string;
+  desc: string;
+  /** Id d'effet inconnu des tables (à corriger dans l'admin). */
+  unresolved?: boolean;
+}
+
+/**
+ * Module Chaos d'un build : la tuile du Module Legendary de la classe (celui
+ * qui porte les effets visés) et les effets, liste OU ordonnée.
+ */
+export interface ResolvedModuleReco {
+  item?: ResolvedGearItem;
+  effects: ResolvedModuleEffect[];
+}
+
 export interface ResolvedBuild {
   name: string;
   weapons: ResolvedGearItem[];
@@ -136,6 +168,8 @@ export interface ResolvedBuild {
   setEffects: ResolvedSetEffect[];
   /** Priorité de substats résolue (« ATK>CHC=CHD>SPD »). */
   substats?: string;
+  reactor?: ResolvedReactorReco;
+  module?: ResolvedModuleReco;
   note?: string;
 }
 
@@ -314,6 +348,59 @@ function setBonus(
   return setEffectText(row?.[piece] ?? null, lang);
 }
 
+/** Tuile d'une pièce Chaos (images `items/`, sans famille ni passif). */
+function chaosTile(
+  piece: { id: string; slug: string; name: LangDict; icon: string; grade: string },
+  lang: Lang,
+  classType?: string,
+): ResolvedGearItem {
+  return {
+    id: piece.id,
+    name: lRec(piece.name, lang) || piece.name.en,
+    icon: piece.icon,
+    iconSrc: img.item(piece.icon),
+    grade: piece.grade,
+    slug: piece.slug,
+    ...(classType ? { classType } : {}),
+  };
+}
+
+/** Le Réacteur que vise une reco : le Legendary à lignes tirées. */
+function resolveReactor(prio: string, lang: Lang): ResolvedReactorReco | undefined {
+  if (!prio.trim()) return undefined;
+  const r = getChaosReactors().find((x) => x.grade === 'unique' && !x.fixed);
+  return {
+    item: r ? chaosTile(r, lang) : { id: 'reactor', name: 'Chaos Reactor', unresolved: true },
+    prio,
+  };
+}
+
+/**
+ * Effets visés → le Module Legendary (à effets tirés) qui les porte, et chaque
+ * effet au rang le plus fort. Le Module est celui de la classe : la saisie
+ * (quick) n'offre que ses effets ; il est retrouvé par le premier effet connu.
+ */
+function resolveModule(effects: string[], lang: Lang): ResolvedModuleReco | undefined {
+  if (!effects.length) return undefined;
+  const legendary = getChaosModules().filter((m) => m.grade === 'unique' && !m.fixed);
+  const holder = effects
+    .map((e) => legendary.find((m) => m.options.some((o) => o.effect === e)))
+    .find(Boolean);
+  // Rang 1 d'abord (`moduleEffects`) : le texte du jeu au rang le plus fort.
+  const strongest = new Map(
+    (holder ? moduleEffects(holder.options) : []).map((levels) => [levels[0].effect, levels[0]]),
+  );
+  return {
+    item: holder ? chaosTile(holder, lang, holder.class) : undefined,
+    effects: effects.map((e) => {
+      const o = strongest.get(e);
+      return o
+        ? { effect: e, icon: o.icon, desc: lRec(o.desc, lang) || o.desc.en }
+        : { effect: e, desc: e, unresolved: true };
+    }),
+  };
+}
+
 /** Builds d'un perso, presets résolus et équipements matérialisés. */
 export function getCharacterGearReco(charId: string, lang: Lang): ResolvedBuild[] | null {
   const builds = loadGearReco()[charId];
@@ -393,6 +480,8 @@ export function resolveGearBuilds(
       ),
       setEffects: [...legend.values()],
       substats,
+      ...(b.reactor ? { reactor: resolveReactor(b.reactor, lang) } : {}),
+      ...(b.module?.length ? { module: resolveModule(b.module, lang) } : {}),
       note: b.note ? lRec(b.note, lang) : undefined,
     };
   });

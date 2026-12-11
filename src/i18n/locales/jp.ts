@@ -1264,6 +1264,8 @@ const jp: Record<TranslationKey, string> = {
   'page.character.tier.pvp': 'PvP 評価',
   'page.character.gear.substat_prio': 'サブステ優先度',
   'page.character.gear.note': 'メモ',
+  'page.character.gear.reactor_elem':
+    '対象の属性に対応するステータス:火・水・地・光・闇属性の対象へのダメージUP/被ダメージDOWN',
   'page.character.gear.weapon': '武器',
   'page.character.gear.amulet': 'アクセサリー',
   'page.character.gear.set': 'セット装備',

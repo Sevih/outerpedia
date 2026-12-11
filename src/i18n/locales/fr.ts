@@ -1300,6 +1300,8 @@ const fr: Record<TranslationKey, string> = {
   'page.character.tier.pvp': 'Tier PvP',
   'page.character.gear.substat_prio': 'Priorité des sous-stats',
   'page.character.gear.note': 'Notes',
+  'page.character.gear.reactor_elem':
+    "La ligne de l'élément de la cible : augmentation ou réduction des dégâts contre les cibles de type Feu, Eau, Terre, Lumière ou Ténèbres",
   'page.character.gear.weapon': 'Arme',
   'page.character.gear.amulet': 'Accessoire',
   'page.character.gear.set': "Set d'armure",

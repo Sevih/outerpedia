@@ -1306,6 +1306,8 @@ const es: Record<TranslationKey, string> = {
   'page.character.tier.pvp': 'Tier PvP',
   'page.character.gear.substat_prio': 'Prioridad de Subestadística',
   'page.character.gear.note': 'Notas',
+  'page.character.gear.reactor_elem':
+    'La línea del elemento del objetivo: aumento o reducción de daño contra objetivos de Fuego, Agua, Tierra, Luz u Oscuridad',
   'page.character.gear.weapon': 'Arma',
   'page.character.gear.amulet': 'Accesorio',
   'page.character.gear.set': 'Conjunto de Armadura',

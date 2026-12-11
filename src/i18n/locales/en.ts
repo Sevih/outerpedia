@@ -1296,6 +1296,8 @@ const en = {
   'page.character.tier.pvp': 'PvP Tier',
   'page.character.gear.substat_prio': 'Substat Priority',
   'page.character.gear.note': 'Notes',
+  'page.character.gear.reactor_elem':
+    "The line of the target's element: Damage Increase or Reduction Against Fire, Water, Earth, Light or Dark Targets",
   'page.character.gear.weapon': 'Weapon',
   'page.character.gear.amulet': 'Accessory',
   'page.character.gear.set': 'Armor Set',

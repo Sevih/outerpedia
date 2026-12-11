@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import type { Route } from 'next';
-import { img, GRADE_TEXT } from '@/lib/images';
+import { ELEMENT_ORDER, img, GRADE_TEXT } from '@/lib/images';
 import { STAT_ICON } from '@/lib/stats';
 import { SkillDescription } from '@/components/character/SkillDescription';
 import { InlineTooltip } from '@/components/inline/InlineTooltip';
@@ -28,6 +28,8 @@ export interface GearItem {
   star?: number;
   /** Lien vers la page détail /equipment/<slug>. */
   slug?: string;
+  /** URL complète de la tuile (pièces Chaos : `images/items/`) — remplace `icon`. */
+  iconSrc?: string;
   overlayIcon?: string;
   classType?: string;
   mainStat?: string;
@@ -66,6 +68,18 @@ export interface GearSetEffect {
   source?: GearItem['source'];
 }
 
+/** Réacteur Chaos : sa tuile et la priorité de ses lignes (« ELEM DMG UP%>ATK%=CHD »). */
+export interface GearReactorView {
+  item: GearItem;
+  prio: string;
+}
+
+/** Module Chaos : sa tuile et les effets visés (liste OU ordonnée, rang max). */
+export interface GearModuleView {
+  item?: GearItem;
+  effects: { effect: string; icon?: string; desc: string; unresolved?: boolean }[];
+}
+
 /** Un build affichable ; la note arrive PRÉ-RENDUE (parse-text serveur). */
 export interface GearBuildView {
   name: string;
@@ -75,6 +89,8 @@ export interface GearBuildView {
   sets: GearSetPiece[][];
   setEffects: GearSetEffect[];
   substats?: string;
+  reactor?: GearReactorView;
+  module?: GearModuleView;
   noteNode?: ReactNode;
 }
 
@@ -89,6 +105,11 @@ export interface GearRecoLabels {
   piece2: string;
   piece4: string;
   source: string;
+  /** Rangées Chaos (« Chaos Reactor », « Chaos Module ») ; repli EN. */
+  reactor?: string;
+  module?: string;
+  /** Tooltip d'une ligne élémentaire du Réacteur (« ELEM »). */
+  reactorElem?: string;
 }
 
 /** Libellés des bonus de set, partagés avec le butin des guides. */
@@ -189,6 +210,7 @@ export function ItemRow({
       {item.icon && (
         <EquipmentIcon
           icon={item.icon}
+          src={item.iconSrc}
           grade={item.grade ?? 'normal'}
           size={44}
           stars={item.star}
@@ -224,6 +246,7 @@ export function ItemRow({
         {item.icon && (
           <EquipmentIcon
             icon={item.icon}
+            src={item.iconSrc}
             grade={item.grade ?? 'normal'}
             size={50}
             stars={item.star}
@@ -622,6 +645,109 @@ export function SubstatPrioBar({
   );
 }
 
+/** Préfixe des jetons élémentaires du Réacteur (`REACTOR_LINES`, kind element). */
+const ELEM_PREFIX = 'ELEM ';
+
+/**
+ * Priorité des lignes du Réacteur, en ligne : chips séparées par « › » (tier
+ * suivant) et « = » (ex æquo). Une ligne élémentaire (« ELEM DMG UP% ») se
+ * montre comme sur la fiche du Réacteur : la stat et les cinq éléments, le
+ * tooltip dit que c'est celle de l'élément de la cible.
+ */
+export function ReactorPrio({ prio, elemHint }: { prio: string; elemHint?: string }) {
+  const tiers = prio
+    .split('>')
+    .map((tier) =>
+      tier
+        .split('=')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    )
+    .filter((tier) => tier.length > 0);
+  const chip = (token: string) => {
+    if (!token.startsWith(ELEM_PREFIX)) return <StatChip abbr={token} />;
+    const stat = token.slice(ELEM_PREFIX.length);
+    const body = (
+      <span className="inline-flex items-center gap-1 text-xs text-zinc-300">
+        {STAT_ICON[token] && (
+          <img
+            src={img.statIcon(STAT_ICON[token])}
+            alt=""
+            aria-hidden
+            className="h-3.5 w-3.5"
+            width={14}
+            height={14}
+          />
+        )}
+        {stat}
+        <span className="inline-flex">
+          {ELEMENT_ORDER.map((el) => (
+            <img
+              key={el}
+              src={img.element(el)}
+              alt=""
+              aria-hidden
+              className="h-3 w-3"
+              width={12}
+              height={12}
+            />
+          ))}
+        </span>
+      </span>
+    );
+    return elemHint ? (
+      <InlineTooltip content={<span className="text-xs">{elemHint}</span>}>{body}</InlineTooltip>
+    ) : (
+      body
+    );
+  };
+  return (
+    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+      {tiers.map((tier, i) => (
+        <span key={i} className="inline-flex flex-wrap items-center gap-x-1.5">
+          {i > 0 && <span className="text-zinc-500">›</span>}
+          {tier.map((token, j) => (
+            <span key={token} className="inline-flex items-center gap-x-1.5">
+              {j > 0 && <span className="text-zinc-500">=</span>}
+              {chip(token)}
+            </span>
+          ))}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Effets de Module visés : liste ordonnée (le premier préféré), texte du jeu au rang max. */
+function ModuleEffects({ effects }: { effects: GearModuleView['effects'] }) {
+  return (
+    <ol className="flex flex-col gap-1.5">
+      {effects.map((e, i) => (
+        <li key={e.effect} className="flex items-start gap-2">
+          {effects.length > 1 && (
+            <span className="text-2xs pt-0.5 font-mono text-zinc-500">{i + 1}.</span>
+          )}
+          {e.icon && (
+            <img
+              src={img.equipment(e.icon)}
+              alt=""
+              aria-hidden
+              className="mt-0.5 h-4 w-4 shrink-0"
+              width={16}
+              height={16}
+            />
+          )}
+          {e.unresolved ? (
+            <span className="text-xs text-red-400">{e.desc}</span>
+          ) : (
+            <SkillDescription desc={e.desc} className="text-xs text-zinc-300" />
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** Étiquette de rangée / de bloc : la signature mono 10 px des cartes. */
 const ROW_LABEL = 'font-mono text-2xs font-semibold tracking-[0.18em] text-zinc-300 uppercase';
 
@@ -678,7 +804,13 @@ export function GearRecoSection({
   if (!builds.length) return null;
   const build = builds[Math.min(active, builds.length - 1)];
   const hasGear =
-    build.weapons.length + build.amulets.length + build.talismans.length + build.sets.length > 0;
+    build.weapons.length +
+      build.amulets.length +
+      build.talismans.length +
+      build.sets.length +
+      (build.reactor ? 1 : 0) +
+      (build.module ? 1 : 0) >
+    0;
 
   return (
     <div className="flex flex-col gap-4">
@@ -781,6 +913,24 @@ export function GearRecoSection({
                       ))}
                     </div>
                   )}
+                </div>
+              </GearRow>
+            )}
+            {/* Pièces Chaos : le Réacteur et l'ordre de ses lignes, le Module et
+                ses effets visés — un filet les sépare de l'équipement classique. */}
+            {build.reactor && (
+              <GearRow label={labels.reactor ?? 'Chaos Reactor'} divider>
+                <div className="flex flex-col gap-2">
+                  <ItemRow item={build.reactor.item} labels={labels} />
+                  <ReactorPrio prio={build.reactor.prio} elemHint={labels.reactorElem} />
+                </div>
+              </GearRow>
+            )}
+            {build.module && (
+              <GearRow label={labels.module ?? 'Chaos Module'} divider={!build.reactor}>
+                <div className="flex flex-col gap-2">
+                  {build.module.item && <ItemRow item={build.module.item} labels={labels} />}
+                  <ModuleEffects effects={build.module.effects} />
                 </div>
               </GearRow>
             )}

@@ -1250,6 +1250,8 @@ const kr: Record<TranslationKey, string> = {
   'page.character.tier.pvp': 'PvP 티어',
   'page.character.gear.substat_prio': '부옵 우선순위',
   'page.character.gear.note': '노트',
+  'page.character.gear.reactor_elem':
+    '대상의 속성에 해당하는 능력치: 화·수·지·명·암속성 대상에게 주는 피해 증가 / 받는 피해 감소',
   'page.character.gear.weapon': '무기',
   'page.character.gear.amulet': '악세서리',
   'page.character.gear.set': '세트',

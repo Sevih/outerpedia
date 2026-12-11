@@ -6,6 +6,7 @@
  * celles du jour, pour le lecteur.
  */
 import { describe, expect, it } from 'vitest';
+import type { GearBuild } from '@contracts';
 import { getEquipmentSets } from '@/lib/data/equipment-sets';
 import { setEffectText } from '@/lib/data/equipment';
 import {
@@ -68,5 +69,56 @@ describe('gear-reco — mains curées EFF / RES', () => {
     }
     expect(checked).toBeGreaterThan(0);
     expect(missing).toEqual([]);
+  });
+});
+
+describe('gear-reco — pièces Chaos', () => {
+  const presets = { talismans: {}, sets: {}, substats: {} };
+
+  it('Reactor : tuile du Legendary à lignes tirées, priorité telle que curée', () => {
+    const [b] = resolveGearBuilds(
+      [{ name: 'DPS', reactor: 'ELEM DMG UP%>ATK%=CHD' } as GearBuild],
+      presets,
+      'en',
+    );
+    expect(b.reactor?.prio).toBe('ELEM DMG UP%>ATK%=CHD');
+    expect(b.reactor?.item).toMatchObject({
+      slug: 'chaos-reactor-legendary',
+      grade: 'unique',
+      name: 'Chaos Reactor',
+    });
+    expect(b.reactor?.item.iconSrc).toMatch(/\/images\/items\/TI_Reactor_Attack\.webp$/);
+  });
+
+  it('Module : Legendary de la classe des effets, effets dans l’ordre au rang max', () => {
+    const [b] = resolveGearBuilds(
+      [{ name: 'DPS', module: ['UO_MODULE_MAGE_02', 'UO_MODULE_MAGE_01'] } as GearBuild],
+      presets,
+      'fr',
+    );
+    expect(b.module?.item).toMatchObject({
+      slug: 'chaos-module-mage-legendary',
+      classType: 'mage',
+    });
+    expect(b.module?.effects.map((e) => e.effect)).toEqual([
+      'UO_MODULE_MAGE_02',
+      'UO_MODULE_MAGE_01',
+    ]);
+    // Texte du jeu localisé, valeur du rang le plus fort.
+    expect(b.module?.effects[1].desc).toContain('50%');
+    expect(b.module?.effects[1].desc).toMatch(/zone/);
+    expect(b.module?.effects.every((e) => !e.unresolved && e.icon)).toBe(true);
+  });
+
+  it('effet inconnu : signalé, sans faire tomber le build', () => {
+    const [b] = resolveGearBuilds([{ name: 'X', module: ['UO_NOPE'] } as GearBuild], presets, 'en');
+    expect(b.module?.item).toBeUndefined();
+    expect(b.module?.effects).toEqual([{ effect: 'UO_NOPE', desc: 'UO_NOPE', unresolved: true }]);
+  });
+
+  it('build sans pièces Chaos : ni reactor ni module', () => {
+    const [b] = resolveGearBuilds([{ name: 'X' } as GearBuild], presets, 'en');
+    expect(b.reactor).toBeUndefined();
+    expect(b.module).toBeUndefined();
   });
 });
