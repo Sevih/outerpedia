@@ -2,13 +2,14 @@
 
 import type { Route } from 'next';
 import Link from 'next/link';
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { GameText } from '@/components/ui/GameText';
 import { HeatSlider } from '@/components/guides/HeatSlider';
 
 /**
- * HUB CHAOS RIFT, partie interactive : les cartes de boss en tête (petites, sans
- * niveau ni tier : sevih, 11/12 09:35), puis côte à côte la fenêtre « Set Rift
+ * HUB CHAOS RIFT, partie interactive : les cartes de boss en tête (sans niveau
+ * ni tier : sevih, 11/12 09:35 ; grises et sans lien tant que le guide est en
+ * rédaction, avec un bandeau : 09:48), puis côte à côte la fenêtre « Set Rift
  * Tier » du jeu et la section posée en `children` (les effets de boss).
  *
  * Tout arrive résolu du serveur (textes localisés, URLs d'images) : ce
@@ -28,8 +29,11 @@ export interface ChaosRiftHubCard {
    * coin haut gauche comme en jeu. Absente tant que le contrat ne la porte pas.
    */
   requirement?: { count: number; icon: string; label: string };
-  /** Guide encore `hidden` : carte montrée par l'aperçu de dev seulement. */
-  preview?: boolean;
+  /**
+   * Guide encore `hidden` (en rédaction) : carte en nuances de gris, sans lien
+   * (sevih, 11/12 09:48). Le guide lui-même reste caché.
+   */
+  pending?: boolean;
 }
 
 export interface ChaosRiftHubTier {
@@ -55,11 +59,14 @@ export interface ChaosRiftHubLabels {
   tier: string;
   prev: string;
   next: string;
-  preview: string;
+  /** Bandeau du haut, tant qu'au moins un guide est en rédaction. */
+  pendingBanner: string;
   soon: string;
 }
 
 const fill = (s: string, v: number | string) => s.replace('{0}', String(v));
+/** Largeur d'une rangée de `k` cartes w-28 séparées par gap-2. */
+const rowWidth = (k: number) => `${k * 7 + (k - 1) * 0.5}rem`;
 const signed = (n: number) => `${n > 0 ? '+' : ''}${n}%`;
 
 export default function ChaosRiftHub({
@@ -82,11 +89,24 @@ export default function ChaosRiftHub({
 
   return (
     <div className="space-y-6">
+      {cards.some((c) => c.pending) && (
+        <p role="note" className="panel-warning text-content px-4 py-3 text-center text-sm">
+          {labels.pendingBanner}
+        </p>
+      )}
       {cards.length > 0 ? (
-        <ul className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-11">
+        // Cartes de largeur fixe (w-28 : +20 % sur la grille de 11 du 11/12 09:35),
+        // centrées. Rangées ÉQUILIBRÉES (sevih, 11/12 09:51 : jamais 10 + 1) : la
+        // liste est bornée à 3 cartes par rangée en mobile, 4 en tablette, et en
+        // large à la moitié des cartes (11 → 6 + 5). Largeur de k cartes :
+        // k × 7rem + (k − 1) × 0.5rem (gap-2).
+        <ul
+          className="mx-auto flex max-w-[22rem] flex-wrap justify-center gap-2 sm:max-w-[29.5rem] lg:max-w-(--hub-row)"
+          style={{ '--hub-row': rowWidth(Math.ceil(cards.length / 2)) } as CSSProperties}
+        >
           {cards.map((c) => (
-            <li key={c.slug}>
-              <BossCard card={c} labels={labels} />
+            <li key={c.slug} className="w-28">
+              <BossCard card={c} />
             </li>
           ))}
         </ul>
@@ -190,16 +210,12 @@ function Row({ children, muted }: { children: React.ReactNode; muted?: boolean }
 /**
  * Carte de boss au format du jeu : portrait vertical, obligation d'élément en
  * haut à gauche (nombre sur banderole), élément du boss en haut à droite, nom
- * en bas.
+ * en bas. Un guide en rédaction donne une carte grise, sans lien.
  */
-function BossCard({ card, labels }: { card: ChaosRiftHubCard; labels: ChaosRiftHubLabels }) {
+function BossCard({ card }: { card: ChaosRiftHubCard }) {
   const req = card.requirement;
-  return (
-    <Link
-      href={card.href}
-      title={card.name}
-      className="group border-line-subtle hover:border-accent focus-visible:ring-ring relative block aspect-[1/2] overflow-hidden rounded-md border transition-colors focus-visible:ring-2 focus-visible:outline-none"
-    >
+  const body = (
+    <>
       <img
         src={card.image}
         alt=""
@@ -207,7 +223,9 @@ function BossCard({ card, labels }: { card: ChaosRiftHubCard; labels: ChaosRiftH
         loading="lazy"
         width={240}
         height={480}
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+        className={`absolute inset-0 h-full w-full object-cover transition-transform duration-200 ${
+          card.pending ? '' : 'group-hover:scale-[1.03]'
+        }`}
       />
       {req && (
         <span
@@ -229,14 +247,31 @@ function BossCard({ card, labels }: { card: ChaosRiftHubCard; labels: ChaosRiftH
           className="absolute top-1 right-1 h-5 w-5 object-contain drop-shadow"
         />
       )}
-      {card.preview && (
-        <span className="text-2xs bg-select text-accent-fg absolute top-7 left-1 rounded px-1 font-bold">
-          {labels.preview}
-        </span>
-      )}
-      <span className="from-scrim/90 via-scrim/60 text-on-vivid text-2xs absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent px-1 pt-6 pb-1.5 text-center leading-tight font-semibold break-words">
+      <span className="from-scrim/90 via-scrim/60 text-on-vivid absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent px-1 pt-6 pb-1.5 text-center text-xs leading-tight font-semibold break-words">
         {card.name}
       </span>
+    </>
+  );
+  const frame = 'relative block aspect-[1/2] overflow-hidden rounded-md border';
+  if (card.pending) {
+    return (
+      <div
+        data-pending
+        aria-disabled="true"
+        title={card.name}
+        className={`${frame} border-line-subtle cursor-default opacity-60 grayscale`}
+      >
+        {body}
+      </div>
+    );
+  }
+  return (
+    <Link
+      href={card.href}
+      title={card.name}
+      className={`${frame} group border-line-subtle hover:border-accent focus-visible:ring-ring transition-colors focus-visible:ring-2 focus-visible:outline-none`}
+    >
+      {body}
     </Link>
   );
 }

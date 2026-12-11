@@ -1,64 +1,93 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { listGuides, listGuidesByCategory } from '@/lib/data/guides';
-import { hubGuides } from './ChaosRiftView';
-import ChaosRiftHub, { type ChaosRiftHubLabels } from './ChaosRiftHub';
+import { listGuides } from '@/lib/data/guides';
+import { hubCards, hubGuides } from './ChaosRiftView';
+import ChaosRiftHub, { type ChaosRiftHubCard, type ChaosRiftHubLabels } from './ChaosRiftHub';
+
+const labels: ChaosRiftHubLabels = {
+  riftTier: 'Rift Tier: {0}',
+  monsterLevel: 'Monster Level: {0}',
+  tierRewards: 'Tier Rewards',
+  tierRewardsDesc: '',
+  rewardMultiplier: 'Reward Multiplier',
+  bossStats: '',
+  tier: 'Tier',
+  prev: 'Previous tier',
+  next: 'Next tier',
+  pendingBanner: 'Chaos Rift guides are being written.',
+  soon: 'Boss guides are coming soon.',
+};
+
+/** Les `<a>` du rendu, par slug (la carte porte `/guides/chaos-rift/<slug>`). */
+const linkedSlugs = (html: string) =>
+  [...html.matchAll(/<a [^>]*href="[^"]*\/guides\/chaos-rift\/([a-z0-9-]+)"/g)].map((m) => m[1]);
 
 /**
- * Hub Chaos Rift : un guide `hidden` n'a sa carte que dans l'aperçu de DEV
- * (R-022). Un build de production ne liste que les guides visibles.
+ * Hub Chaos Rift (R-022, règle de sevih du 11/12 09:48) : chaque guide de la
+ * catégorie a sa carte, en dev comme en production. Celle d'un guide `hidden`
+ * (en rédaction) est grise et SANS lien ; les autres sont cliquables.
  */
-describe('ChaosRiftView — cartes des guides hidden', () => {
+describe.each(['production', 'development'])('ChaosRiftView — NODE_ENV=%s', (env) => {
   afterEach(() => {
     vi.unstubAllEnvs();
   });
 
   const all = listGuides().filter((g) => g.category === 'chaos-rift');
-  const visible = listGuidesByCategory('chaos-rift');
 
-  it('les guides du Rift existent, et certains sont encore hidden', () => {
-    expect(all.length).toBeGreaterThan(0);
-    expect(all.some((g) => g.hidden)).toBe(true);
-  });
-
-  it('production : les seuls guides visibles, aucun hidden', () => {
-    vi.stubEnv('NODE_ENV', 'production');
-    const out = hubGuides('chaos-rift', visible);
-    expect(out).toEqual(visible);
-    expect(out.some((g) => g.hidden)).toBe(false);
-    expect(out.length).toBe(all.filter((g) => !g.hidden).length);
-  });
-
-  it('test (ni dev ni prod) : comme la production', () => {
-    vi.stubEnv('NODE_ENV', 'test');
-    expect(hubGuides('chaos-rift', visible)).toEqual(visible);
-  });
-
-  it('dev : tous les guides du Rift, hidden compris, dans l’ordre des meta', () => {
-    vi.stubEnv('NODE_ENV', 'development');
-    const out = hubGuides('chaos-rift', visible);
+  it('une carte par guide du Rift, hidden compris, dans l’ordre des meta', () => {
+    vi.stubEnv('NODE_ENV', env);
+    const out = hubGuides('chaos-rift');
     expect(out.map((g) => g.slug).sort()).toEqual(all.map((g) => g.slug).sort());
-    expect(out.every((g) => g.category === 'chaos-rift')).toBe(true);
     const orders = out.map((g) => g.order ?? Infinity);
     expect(orders).toEqual([...orders].sort((a, b) => a - b));
+  });
+
+  it('carte d’un guide hidden : grise et sans lien ; sinon cliquable', () => {
+    vi.stubEnv('NODE_ENV', env);
+    const cards = hubCards(hubGuides('chaos-rift'), 'en');
+    for (const c of cards) {
+      expect(c.pending === true, c.slug).toBe(all.find((g) => g.slug === c.slug)!.hidden === true);
+    }
+    const html = renderToStaticMarkup(<ChaosRiftHub cards={cards} tiers={[]} labels={labels} />);
+    expect(linkedSlugs(html).sort()).toEqual(
+      cards
+        .filter((c) => !c.pending)
+        .map((c) => c.slug)
+        .sort(),
+    );
+    expect(html.match(/data-pending/g)?.length ?? 0).toBe(cards.filter((c) => c.pending).length);
+  });
+});
+
+describe('ChaosRiftHub — cartes et bandeau', () => {
+  const card = (slug: string, pending?: boolean): ChaosRiftHubCard => ({
+    slug,
+    href: `/guides/chaos-rift/${slug}` as ChaosRiftHubCard['href'],
+    image: '/x.webp',
+    name: slug,
+    ...(pending ? { pending: true } : {}),
+  });
+
+  it('un guide en rédaction : carte grise sans lien, et le bandeau', () => {
+    const html = renderToStaticMarkup(
+      <ChaosRiftHub cards={[card('leo', true), card('ksai')]} tiers={[]} labels={labels} />,
+    );
+    expect(linkedSlugs(html)).toEqual(['ksai']);
+    expect(html).toMatch(/<div data-pending[^>]*aria-disabled="true"[^>]*grayscale/);
+    expect(html).toContain(labels.pendingBanner);
+  });
+
+  it('tous les guides publiés : pas de bandeau, toutes les cartes cliquables', () => {
+    const html = renderToStaticMarkup(
+      <ChaosRiftHub cards={[card('leo'), card('ksai')]} tiers={[]} labels={labels} />,
+    );
+    expect(linkedSlugs(html)).toEqual(['leo', 'ksai']);
+    expect(html).not.toContain(labels.pendingBanner);
+    expect(html).not.toContain('data-pending');
   });
 });
 
 describe('ChaosRiftHub — garde sans tiers (R-021)', () => {
-  const labels: ChaosRiftHubLabels = {
-    riftTier: 'Rift Tier: {0}',
-    monsterLevel: 'Monster Level: {0}',
-    tierRewards: 'Tier Rewards',
-    tierRewardsDesc: '',
-    rewardMultiplier: 'Reward Multiplier',
-    bossStats: '',
-    tier: 'Tier',
-    prev: 'Previous tier',
-    next: 'Next tier',
-    preview: 'Hidden',
-    soon: 'Boss guides are coming soon.',
-  };
-
   it('aucun tier : pas de fenêtre, le reste se rend', () => {
     const html = renderToStaticMarkup(
       <ChaosRiftHub cards={[]} tiers={[]} labels={labels}>

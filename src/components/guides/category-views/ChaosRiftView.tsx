@@ -1,6 +1,7 @@
 import type { LocalizedText } from '@contracts';
 import { getT } from '@/i18n';
 import { lRec } from '@/lib/i18n/localize';
+import type { Lang } from '@/lib/i18n/config';
 import { getChaosRift } from '@/lib/data/chaos-rift';
 import { GameText } from '@/components/ui/GameText';
 import { localePath } from '@/lib/navigation';
@@ -94,13 +95,13 @@ const TXT = {
     fr: 'Niveau suivant',
     es: 'Nivel siguiente',
   },
-  preview: {
-    en: 'Hidden',
-    jp: '非公開',
-    kr: '비공개',
-    zh: '未公开',
-    fr: 'Caché',
-    es: 'Oculto',
+  pendingBanner: {
+    en: 'Chaos Rift guides are being written. Greyed-out bosses will open once their guide is ready.',
+    jp: 'カオスリフトの攻略ガイドは現在作成中です。グレー表示のボスは、ガイドの完成後に閲覧できるようになります。',
+    kr: '카오스 리프트 공략은 현재 작성 중입니다. 회색으로 표시된 보스는 공략이 완성되면 열람할 수 있습니다.',
+    zh: '混沌裂隙攻略正在撰写中。灰色显示的首领将在攻略完成后开放查看。',
+    fr: 'Les guides de la Faille du chaos sont en cours de rédaction. Les boss grisés s’ouvriront quand leur guide sera prêt.',
+    es: 'Las guías de la Grieta del Caos están en redacción. Los jefes en gris se abrirán cuando su guía esté lista.',
   },
   bossEffects: {
     en: 'Boss Effects',
@@ -142,30 +143,20 @@ function pct(permille: number | undefined): string {
 }
 
 /**
- * Guides de la grille. En DEV seulement, les guides `hidden` y sont aussi, marqués
- * « Caché » : sevih relit ses cartes dans l'aperçu sans rien publier. Un build de
- * production ne voit que les guides visibles (`guides`, reçus de la page).
+ * Guides du hub : TOUS ceux de la catégorie, `hidden` compris, en dev comme en
+ * production (sevih, 11/12 09:48). Un guide `hidden` est en rédaction : sa
+ * carte est grise et sans lien (`pending`), sa page reste cachée des listes.
  */
-export function hubGuides(category: string, visible: Guide[]): Guide[] {
-  if (process.env.NODE_ENV !== 'development') return visible;
+export function hubGuides(category: string): Guide[] {
   return listGuides()
     .filter((g) => g.category === category)
     .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.slug.localeCompare(b.slug));
 }
 
-export default async function ChaosRiftView(props: CategoryViewProps) {
-  const { lang, category } = props;
-  const t = await getT(lang);
-  const rift = getChaosRift();
+/** Une carte par guide ; nom et élément lus sur le boss (`meta.bossId`). */
+export function hubCards(guides: Guide[], lang: Lang): ChaosRiftHubCard[] {
   const elements = getGlossaries().elements;
-  const stats = [
-    ['atk', 'ATK'],
-    ['def', 'DEF'],
-    ['hp', 'HP'],
-    ['spd', 'SPD'],
-  ] as const;
-
-  const cards: ChaosRiftHubCard[] = hubGuides(category, props.guides).map((g) => {
+  return guides.map((g) => {
     const boss = g.bossId ? getMonster(g.bossId) : undefined;
     const name = boss ? lRec(boss.name, lang) || boss.name.en : lRec(g.title, lang);
     return {
@@ -179,9 +170,23 @@ export default async function ChaosRiftView(props: CategoryViewProps) {
             elementLabel: lRec(elements?.[boss.element], lang) || undefined,
           }
         : {}),
-      ...(g.hidden ? { preview: true } : {}),
+      ...(g.hidden ? { pending: true } : {}),
     };
   });
+}
+
+export default async function ChaosRiftView(props: CategoryViewProps) {
+  const { lang, category } = props;
+  const t = await getT(lang);
+  const rift = getChaosRift();
+  const stats = [
+    ['atk', 'ATK'],
+    ['def', 'DEF'],
+    ['hp', 'HP'],
+    ['spd', 'SPD'],
+  ] as const;
+
+  const cards = hubCards(hubGuides(category), lang);
 
   const tiers: ChaosRiftHubTier[] = rift.tiers.map((tier) => ({
     tier: tier.tier,
@@ -209,7 +214,7 @@ export default async function ChaosRiftView(props: CategoryViewProps) {
           tier: lRec(TXT.tier, lang),
           prev: lRec(TXT.tierPrev, lang),
           next: lRec(TXT.tierNext, lang),
-          preview: lRec(TXT.preview, lang),
+          pendingBanner: lRec(TXT.pendingBanner, lang),
           soon: lRec(TXT.soon, lang),
         }}
       >
