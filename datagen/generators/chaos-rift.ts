@@ -40,16 +40,25 @@
  * +500 ‰) ; effet 5 = texte « Boss Speed +10% » mais buff
  * `chaos_random_speed_up` à 50 ‰ (+5 %). À constater en jeu par sevih.
  *
- * Hors tables (côté serveur) : le lien donjon → restrictions d'équipe
- * (`WSTempletDungeonTeamConditionData`), le tirage du groupe et des effets de
- * boss, la montée de la jauge des Depths, le plus haut tier terminé, les taux
- * de butin.
+ * Restrictions d'équipe (`dungeons[id].restrictions`) : dans les tables, comme
+ * pour les tours (`towers.ts`) : `DungeonPVEGroupTemplet.TeamConditionGroupID`
+ * → lignes de `DungeonTeamConditionTemplet` groupées par `_unknown_0`. Le
+ * serveur renvoie au client la condition résolue par donjon
+ * (`WSTempletDungeonTeamConditionData`), que `CUIChaosRiftReady.CheckTeamCondition`
+ * applique ; un groupe singleton ne laisse rien au tirage. En 1.4.23, chaque
+ * donjon a une seule obligation d'élément (Count 2 : au moins 2 héros de cet
+ * élément). Un groupe à plusieurs lignes (menu tiré, very hard des tours) lève :
+ * la forme serait à revoir avec les lecteurs.
+ *
+ * Hors tables (côté serveur) : le tirage du groupe et des effets de boss, la
+ * montée de la jauge des Depths, le plus haut tier terminé, les taux de butin.
  */
 import type { LangDict } from '../lib/lang';
 import { loadBuffIndex } from '../lib/buff';
 import { contentBuffOf, type ContentBuff } from '../lib/content-buffs';
-import { loadTable, num, splitCsv, type Row } from '../lib/tables';
+import { groupBy, indexBy, loadTable, num, splitCsv, type Row } from '../lib/tables';
 import { loadTextIndex, resolveText } from '../lib/text';
+import { teamRestrictionOf, type TowerRestriction } from './towers';
 
 export interface ChaosRiftMode {
   /** `AdventureChaosTemplet.ID` (= `ChaosGroupID` du pool). */
@@ -102,6 +111,15 @@ export interface ChaosRiftBossBuff {
   desc: LangDict;
 }
 
+/** Ce qui vaut pour un donjon du Rift quel que soit le groupe qui le propose. */
+export interface ChaosRiftDungeon {
+  /**
+   * Restrictions d'équipe fixes (forme de `towers.json`). En 1.4.23 : une
+   * obligation d'élément, `count` 2. Toujours présent (`[]` si rien).
+   */
+  restrictions: TowerRestriction[];
+}
+
 export interface ChaosRiftFile {
   title: LangDict;
   depthsTitle: LangDict;
@@ -132,6 +150,8 @@ export interface ChaosRiftFile {
     depthsRerolls: number;
   };
   groups: Record<string, { waves: { wave: number; choices: ChaosRiftChoice[] }[] }>;
+  /** Par donjon proposé (clé d'`encounters.json`), trié par id. */
+  dungeons: Record<string, ChaosRiftDungeon>;
   /** Les tiers (un seul groupe en 1.4.23 : `ChaosDungeonLevelGroupID` = 1 partout). */
   tiers: ChaosRiftTier[];
   /** Le pool d'effets de boss (un seul groupe : `ChaosBossBuffGroupID` = 1 partout). */
@@ -229,6 +249,23 @@ export function buildChaosRift(): ChaosRiftFile {
     for (const p of m.pool)
       if (!groups[p.group]) throw new Error(`chaos-rift : groupe ${p.group} du pool sans donjon`);
 
+  // Restrictions d'équipe, par donjon proposé.
+  const pveByDungeon = indexBy(loadTable('DungeonPVEGroupTemplet'), 'DungeonID');
+  const condByGroup = groupBy(loadTable('DungeonTeamConditionTemplet'), '_unknown_0');
+  const dungeons: ChaosRiftFile['dungeons'] = {};
+  for (const id of [...new Set(dungeonRows.map((r) => r.DungeonID ?? ''))].sort(byNum)) {
+    const restrictions: TowerRestriction[] = [];
+    for (const gid of splitCsv(pveByDungeon.get(id)?.TeamConditionGroupID ?? '')) {
+      if (gid === '0') continue;
+      const rows = condByGroup.get(gid);
+      if (!rows?.length) throw new Error(`chaos-rift : groupe de condition ${gid} absent (${id})`);
+      if (rows.length > 1)
+        throw new Error(`chaos-rift : groupe de condition ${gid} tiré au hasard (${id})`);
+      restrictions.push(teamRestrictionOf(tsys, rows[0]));
+    }
+    dungeons[id] = { restrictions };
+  }
+
   // Tiers, par groupe.
   const tiers: Record<string, ChaosRiftTier[]> = {};
   for (const r of loadTable('ChaosDungeonLevelTemplet')) {
@@ -323,6 +360,7 @@ export function buildChaosRift(): ChaosRiftFile {
       depthsRerolls: gameConfig('CHAOS_IN_DEPTH_CLEAR_REWARD_REROLL_COUNT'),
     },
     groups: sortedGroups,
+    dungeons,
     tiers: tierList,
     bossBuffs: bossBuffList,
     buffs: sortedBuffs,

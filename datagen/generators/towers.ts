@@ -103,6 +103,19 @@ export interface TowerRestriction {
   desc: LangDict;
 }
 
+/**
+ * Une ligne de `DungeonTeamConditionTemplet` → restriction typée. Partagée avec
+ * `chaos-rift.ts` (mêmes tables, même forme).
+ */
+export function teamRestrictionOf(tsys: Map<string, LangDict>, r: Row): TowerRestriction {
+  return {
+    type: slugEnum(r.ConditionType), // ELEMENT→element, CLASS→class, BASIC_STAR→star
+    subType: slugEnum(r.ConditionSubType), // CET_FIRE→fire, CCT_ATTACKER→attacker, '2'→'2'
+    count: num(r.Count),
+    desc: resolveText(tsys, r.ConditionDesc),
+  };
+}
+
 /** Un étage de tour. */
 export interface TowerFloor {
   /** Numéro d'étage joueur (suffixe du NameID : « …31F »). */
@@ -185,13 +198,7 @@ export function buildTowers(): TowersData {
   const pveByDungeon = indexBy(loadTable('DungeonPVEGroupTemplet'), 'DungeonID');
   const condByGroup = groupBy(loadTable('DungeonTeamConditionTemplet'), '_unknown_0');
 
-  /** Une ligne de condition → restriction typée. */
-  const restrictionOf = (r: Row): TowerRestriction => ({
-    type: slugEnum(r.ConditionType), // ELEMENT→element, CLASS→class, BASIC_STAR→star
-    subType: slugEnum(r.ConditionSubType), // CET_FIRE→fire, CCT_ATTACKER→attacker, '2'→'2'
-    count: num(r.Count),
-    desc: resolveText(tsys, r.ConditionDesc),
-  });
+  const restrictionOf = (r: Row): TowerRestriction => teamRestrictionOf(tsys, r);
 
   // Pool de restrictions par tour (very hard), dédupliqué par type|subType|count.
   const poolByTower = new Map<string, Map<string, TowerRestriction>>();

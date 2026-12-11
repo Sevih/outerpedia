@@ -197,6 +197,7 @@ export type {
   ChaosRiftChoice,
   ChaosRiftTier,
   ChaosRiftBossBuff,
+  ChaosRiftDungeon,
 } from '../generators/chaos-rift';
 export type { VeryHardFile, VeryHardArea, VeryHardStage } from '../generators/very-hard';
 export type { ContentBuff } from '../lib/content-buffs';

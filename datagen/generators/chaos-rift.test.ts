@@ -123,7 +123,12 @@ function checkChaosRift(c: ChaosRiftFile): void {
       for (const ch of w.choices) {
         expect(encounters[ch.dungeon]?.mode, `${gid}/${ch.id}`).toBe('chaos_rift');
         expect(ch.bossBuffCount).toBeLessThanOrEqual(c.bossBuffs.length);
+        expect(c.dungeons[ch.dungeon], `${gid}/${ch.id}`).toBeDefined();
       }
+  }
+  for (const [id, d] of Object.entries(c.dungeons)) {
+    expect(encounters[id]?.mode, id).toBe('chaos_rift');
+    for (const r of d.restrictions) expect(fullText(r.desc), id).toBe(true);
   }
   expect(c.tiers.map((t) => t.tier)).toEqual(c.tiers.map((_, i) => i + 1));
   for (const t of c.tiers) {
@@ -214,6 +219,28 @@ describe.skipIf(!HAS_TABLES)('chaos-rift — rejoint aux tables du jeu', () => {
     expect(c.modes.depths).not.toHaveProperty('tierSelect');
     for (const g of Object.values(c.groups))
       expect(g.waves.map((w) => w.choices.length)).toEqual([2, 2, 1]);
+  });
+
+  it('obligation d’élément : 2 héros de l’élément, un par donjon', () => {
+    const want: Record<string, string> = {
+      '76000101': 'water',
+      '76000102': 'water',
+      '76000103': 'fire',
+      '76000104': 'earth',
+      '76000105': 'fire',
+      '76000106': 'water',
+      '76000107': 'light',
+      '76000108': 'earth',
+      '76000109': 'light',
+      '76000110': 'dark',
+      '76000111': 'dark',
+    };
+    expect(Object.keys(c.dungeons)).toEqual(Object.keys(want));
+    for (const [id, el] of Object.entries(want))
+      expect(
+        c.dungeons[id].restrictions.map(({ type, subType, count }) => ({ type, subType, count })),
+        id,
+      ).toEqual([{ type: 'element', subType: el, count: 2 }]);
   });
 
   it('tiers : adv et buffs du tier 10 tels que la table les donne', () => {
