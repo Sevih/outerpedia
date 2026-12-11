@@ -37,7 +37,7 @@
         "jp": "チェーンアタックで{D/BT_WG_DMG}を与え、ダメージも高く、さらに{SK/Poolside Trickster Regina|S1}の{D/EXTINCTION}効果でマクスウェルの復活を阻止できる。",
         "kr": "연타 공격 시 {D/BT_WG_DMG}를 입히며, 피해량도 괜찮고, {SK/Poolside Trickster Regina|S1}의 {D/EXTINCTION} 효과로 맥스웰의 부활을 막을 수 있습니다.",
         "zh": "她的连击攻击具有{D/BT_WG_DMG}，伤害可观，而且她可以通过{SK/Poolside Trickster Regina|S1}的{D/EXTINCTION}效果阻止麦克斯威尔复活。",
-        "fr": "Elle inflige des {D/BT_WG_DMG}s lors de son attaque en chaîne, ses dégâts sont importants, et elle peut empêcher la résurrection de Maxwell grâce à l'{D/EXTINCTION} de sa {SK/Poolside Trickster Regina|S1}.",
+        "fr": "Elle inflige des {D/BT_WG_DMG} lors de son attaque en chaîne, ses dégâts sont importants, et elle peut empêcher la résurrection de Maxwell grâce à l'{D/EXTINCTION} de sa {SK/Poolside Trickster Regina|S1}.",
         "es": "{D/BT_WG_DMG} en su ataque en cadena, buen daño, y puede impedir la resurrección de Maxwell con la {D/EXTINCTION} de su {SK/Poolside Trickster Regina|S1}."
       }
     },
@@ -47,31 +47,31 @@
         "en": "Both provide a team-wide {B/COUNTERATTACK} buff. Anarky makes the team tankier with {B/BARRIER} and has access to {B/DUAL_ATTACK} on her {SK/Anarky|S1}, while Aisla reduces the boss's {S/PEN} with her EE {EE/Aisla} and deals {D/FIXED_DAMAGE} on chain and dual attacks.",
         "jp": "どちらもチーム全体に{B/COUNTERATTACK}バフを付与する。アナーキは{B/BARRIER}でチームの耐久力を高め、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動できる一方、アイスラはEE{EE/Aisla}でボスの{S/PEN}を低下させ、チェーン攻撃やデュアル攻撃で{D/FIXED_DAMAGE}を与える。",
         "kr": "두 캐릭터 모두 팀 전체에 {B/COUNTERATTACK} 버프를 제공합니다. 아나키는 {B/BARRIER}로 팀의 내구력을 높여주고, {SK/Anarky|S1} 스킬을 통해 {B/DUAL_ATTACK}을 사용할 수 있는 반면, 아이슬라는 EE 스킬인 {EE/Aisla}로 보스의 {S/PEN}을 감소시키고, 연타 및 이중 공격 시 {D/FIXED_DAMAGE}을 입힙니다.",
-        "zh": "两者都能为全队提供{B/COUNTERATTACK}增益。阿娜奇通过{B/BARRIER}提升了队伍的抗伤能力，并能在{SK/Anarky|S1}技能中触发{B/DUAL_ATTACK}；而艾丝拉则能用她的EE技能{EE/Aisla}降低BOSS的{S/PEN}，并在连击和双击时造成{D/FIXED_DAMAGE}。",
-        "fr": "Les deux confèrent à toute l'équipe un bonus de {B/COUNTERATTACK}. Anarky renforce la résistance de l'équipe grâce à {B/BARRIER} et peut bénéficier d'{B/DUAL_ATTACK}s lors de son {SK/Anarky|S1}, tandis qu'Aisla réduit la {S/PEN} du boss grâce à son EE {EE/Aisla} et inflige des {D/FIXED_DAMAGE}s lors des attaques en chaîne et des attaques doubles.",
+        "zh": "两者都能为全队提供{B/COUNTERATTACK}增益。阿娜奇通过{B/BARRIER}提升了队伍的抗伤能力，并能在{SK/Anarky|S1}技能中触发{B/DUAL_ATTACK}；而艾丝拉则能用她的EE技能{EE/Aisla}降低BOSS的{S/PEN}，并在连击和双重攻击时造成{D/FIXED_DAMAGE}。",
+        "fr": "Les deux confèrent à toute l'équipe un bonus de {B/COUNTERATTACK}. Anarky renforce la résistance de l'équipe grâce à {B/BARRIER} et peut bénéficier d'{B/DUAL_ATTACK}ur d'ATQ avec sa compétence {SK/Anarky|S1}, tandis qu'Aisla réduit la {S/PEN} du boss grâce à son EE {EE/Aisla} et inflige des {D/FIXED_DAMAGE} lors des attaques en chaîne et des attaques doubles.",
         "es": "Ambas proporcionan una mejora de {B/COUNTERATTACK} a todo el equipo. Anarky aumenta la resistencia del equipo con {B/BARRIER} y puede usar {B/DUAL_ATTACK} con su {SK/Anarky|S1}, mientras que Aisla reduce la {S/PEN} del jefe con su EE {EE/Aisla} e inflige {D/FIXED_DAMAGE} en los ataques en cadena y duales."
       }
     },
     {
-      "characters": ["Resonance Rin", "Lambda"],
+      "characters": ["Resonance Rin", "Lambda", "Fatal"],
       "reason": {
-        "en": "{E/Water} DPS options for the last spot: Resonance Rin has bonus {D/BT_WG_DMG} on her chain attack, while Lambda gives {B/BARRIER} to the whole team.",
-        "jp": "最後の枠の{E/Water}DPS候補：レゾナンスのリンはチェーン攻撃で{D/BT_WG_DMG}のボーナス効果があり、ラムダはチーム全体に{B/BARRIER}を付与する。",
-        "kr": "마지막 자리를 채울 DPS 옵션으로는 레조넌스 {E/Water}가 있습니다. 린는 연쇄 공격 시 {D/BT_WG_DMG} 보너스를 제공하며, 람다는 팀 전체에 {B/BARRIER}를 부여합니다.",
-        "zh": "{E/Water}最后一个位置的DPS选择：共鸣琳的连击攻击具有额外的{D/BT_WG_DMG}，而拉姆达则能为全队提供{B/BARRIER}。",
-        "fr": "Options DPS {E/Water} pour la dernière place : « Resonance Rin » offre un bonus de {D/BT_WG_DMG}s à la Jauge de faiblesse lors de son attaque en chaîne, tandis que Lambda confère une {B/BARRIER} à toute l'équipe.",
-        "es": "Opciones de DPS de {E/Water} para la última plaza: Resonance Rin aporta un {D/BT_WG_DMG} adicional en su ataque en cadena, mientras que Lambda proporciona {B/BARRIER} a todo el equipo."
+        "en": "{E/Water} DPS options for the last spot: Resonance Rin has bonus {D/BT_WG_DMG} on her chain attack, while Lambda gives {B/BARRIER} to the whole team and Fatal got access to {D/EXTINCTION}",
+        "jp": "最後の枠の{E/Water}DPS候補：レゾナンス リンはチェーンアタックで{D/BT_WG_DMG}のボーナスが付く一方、ラムダはチーム全体に{B/BARRIER}を付与し、フェータルは{D/EXTINCTION}の能力を獲得した",
+        "kr": "마지막 자리를 채울 {E/Water} 딜러 후보: 레조넌스 린은 체인 공격에 {D/BT_WG_DMG} 보너스가 있고, 람다는 팀 전체에 {B/BARRIER} 효과를 부여하며, 페이탈은 {D/EXTINCTION} 효과를 사용할 수 있습니다.",
+        "zh": "最后一个位置的{E/Water}DPS人选：共鸣 琳的连击攻击附带{D/BT_WG_DMG}加成，而拉姆达能为全队提供{B/BARRIER}，法塔尔则拥有{D/EXTINCTION}能力",
+        "fr": "Options DPS {E/Water} pour la dernière place : Résonance Rin offre un bonus de {D/BT_WG_DMG} lors de son attaque en chaîne, tandis que Lambda confère une {B/BARRIER} à toute l'équipe et que Fatal a désormais accès à {D/EXTINCTION}.",
+        "es": "Opciones de DPS de {E/Water} para la última plaza: Resonancia Rin tiene un {D/BT_WG_DMG} adicional en su ataque en cadena, mientras que Lambda otorga {B/BARRIER} a todo el equipo y Fatal tiene acceso a {D/EXTINCTION}."
       }
     },
     {
-      "characters": ["Demiurge Lambda", "Santa Sweetheart Luna", "Fatal"],
+      "characters": ["Demiurge Lambda", "Santa Sweetheart Luna"],
       "reason": {
-        "en": "Other DPS options. {P/Santa Sweetheart Luna} and {P/Fatal} also have access to {D/EXTINCTION}.",
-        "jp": "その他のDPSオプション。{P/Santa Sweetheart Luna}と{P/Fatal}も{D/EXTINCTION}を使用できる。",
-        "kr": "다른 DPS 옵션들. {P/Santa Sweetheart Luna}와 {P/Fatal} 역시 {D/EXTINCTION} 스킬을 사용할 수 있다.",
-        "zh": "其他DPS选择。{P/Santa Sweetheart Luna}和{P/Fatal}也拥有{D/EXTINCTION}的能力。",
-        "fr": "Autres options de DPS. {P/Santa Sweetheart Luna} et {P/Fatal} ont également accès à {D/EXTINCTION}.",
-        "es": "Otras opciones de DPS. {P/Santa Sweetheart Luna} y {P/Fatal} también tienen acceso a {D/EXTINCTION}."
+        "en": "Other DPS options. {P/Santa Sweetheart Luna} also have access to {D/EXTINCTION}.",
+        "jp": "その他のDPSの選択肢。{P/Santa Sweetheart Luna}も{D/EXTINCTION}を使用できる。",
+        "kr": "다른 DPS 옵션들. {P/Santa Sweetheart Luna} 역시 {D/EXTINCTION} 스킬을 사용할 수 있습니다.",
+        "zh": "其他DPS选项。{P/Santa Sweetheart Luna}也拥有{D/EXTINCTION}的能力。",
+        "fr": "Autres options de DPS. {P/Santa Sweetheart Luna} a également accès à {D/EXTINCTION}.",
+        "es": "Otras opciones de DPS. {P/Santa Sweetheart Luna} también tiene acceso a {D/EXTINCTION}."
       }
     }
   ]
