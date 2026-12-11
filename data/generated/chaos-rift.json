@@ -5856,6 +5856,195 @@
       ]
     }
   },
+  "dungeons": {
+    "76000101": {
+      "restrictions": [
+        {
+          "type": "element",
+          "subType": "water",
+          "count": 2,
+          "desc": {
+            "en": "{0} Water hero(es) must be deployed",
+            "jp": "水属性を{0}体以上編成",
+            "kr": "수속성 {0}명 편성 필요",
+            "zh": "需要配置水属性{0}名",
+            "fr": "{0} Le(s) héros eau doivent être dépl.",
+            "es": "Se necesitan {0} Héroes Agua"
+          }
+        }
+      ]
+    },
+    "76000102": {
+      "restrictions": [
+        {
+          "type": "element",
+          "subType": "water",
+          "count": 2,
+          "desc": {
+            "en": "{0} Water hero(es) must be deployed",
+            "jp": "水属性を{0}体以上編成",
+            "kr": "수속성 {0}명 편성 필요",
+            "zh": "需要配置水属性{0}名",
+            "fr": "{0} Le(s) héros eau doivent être dépl.",
+            "es": "Se necesitan {0} Héroes Agua"
+          }
+        }
+      ]
+    },
+    "76000103": {
+      "restrictions": [
+        {
+          "type": "element",
+          "subType": "fire",
+          "count": 2,
+          "desc": {
+            "en": "{0} Fire hero(es) must be deployed",
+            "jp": "火属性を{0}体以上編成",
+            "kr": "화속성 {0}명 편성 필요",
+            "zh": "需要配置火属性{0}名",
+            "fr": "{0} Un/plus. héros de pomp. doivent être dépl.",
+            "es": "Se necesitan {0} Héroes Fuego"
+          }
+        }
+      ]
+    },
+    "76000104": {
+      "restrictions": [
+        {
+          "type": "element",
+          "subType": "earth",
+          "count": 2,
+          "desc": {
+            "en": "{0} Earth hero(es) must be deployed",
+            "jp": "地属性を{0}体以上編成",
+            "kr": "지속성 {0}명 편성 필요",
+            "zh": "需要配置土属性{0}名",
+            "fr": "{0} Le(s) héros de Terre doivent être dépl.",
+            "es": "Se necesitan {0} Héroes Tierra"
+          }
+        }
+      ]
+    },
+    "76000105": {
+      "restrictions": [
+        {
+          "type": "element",
+          "subType": "fire",
+          "count": 2,
+          "desc": {
+            "en": "{0} Fire hero(es) must be deployed",
+            "jp": "火属性を{0}体以上編成",
+            "kr": "화속성 {0}명 편성 필요",
+            "zh": "需要配置火属性{0}名",
+            "fr": "{0} Un/plus. héros de pomp. doivent être dépl.",
+            "es": "Se necesitan {0} Héroes Fuego"
+          }
+        }
+      ]
+    },
+    "76000106": {
+      "restrictions": [
+        {
+          "type": "element",
+          "subType": "water",
+          "count": 2,
+          "desc": {
+            "en": "{0} Water hero(es) must be deployed",
+            "jp": "水属性を{0}体以上編成",
+            "kr": "수속성 {0}명 편성 필요",
+            "zh": "需要配置水属性{0}名",
+            "fr": "{0} Le(s) héros eau doivent être dépl.",
+            "es": "Se necesitan {0} Héroes Agua"
+          }
+        }
+      ]
+    },
+    "76000107": {
+      "restrictions": [
+        {
+          "type": "element",
+          "subType": "light",
+          "count": 2,
+          "desc": {
+            "en": "{0} Light hero(es) must be deployed",
+            "jp": "光属性を{0}体以上編成",
+            "kr": "명속성 {0}명 편성 필요",
+            "zh": "需要配置光属性{0}名",
+            "fr": "{0} Un/plus. héros de lumière doivent être dépl.",
+            "es": "{0} Héroes de Luz deben desplegarse"
+          }
+        }
+      ]
+    },
+    "76000108": {
+      "restrictions": [
+        {
+          "type": "element",
+          "subType": "earth",
+          "count": 2,
+          "desc": {
+            "en": "{0} Earth hero(es) must be deployed",
+            "jp": "地属性を{0}体以上編成",
+            "kr": "지속성 {0}명 편성 필요",
+            "zh": "需要配置土属性{0}名",
+            "fr": "{0} Le(s) héros de Terre doivent être dépl.",
+            "es": "Se necesitan {0} Héroes Tierra"
+          }
+        }
+      ]
+    },
+    "76000109": {
+      "restrictions": [
+        {
+          "type": "element",
+          "subType": "light",
+          "count": 2,
+          "desc": {
+            "en": "{0} Light hero(es) must be deployed",
+            "jp": "光属性を{0}体以上編成",
+            "kr": "명속성 {0}명 편성 필요",
+            "zh": "需要配置光属性{0}名",
+            "fr": "{0} Un/plus. héros de lumière doivent être dépl.",
+            "es": "{0} Héroes de Luz deben desplegarse"
+          }
+        }
+      ]
+    },
+    "76000110": {
+      "restrictions": [
+        {
+          "type": "element",
+          "subType": "dark",
+          "count": 2,
+          "desc": {
+            "en": "{0} Dark hero(es) must be deployed",
+            "jp": "闇属性を{0}体以上編成",
+            "kr": "암속성 {0}명 편성 필요",
+            "zh": "需要配置暗属性{0}名",
+            "fr": "{0} Un/plus. héros de ténè. doivent être dépl.",
+            "es": "{0} Héroes de Oscuridad deben ser despl."
+          }
+        }
+      ]
+    },
+    "76000111": {
+      "restrictions": [
+        {
+          "type": "element",
+          "subType": "dark",
+          "count": 2,
+          "desc": {
+            "en": "{0} Dark hero(es) must be deployed",
+            "jp": "闇属性を{0}体以上編成",
+            "kr": "암속성 {0}명 편성 필요",
+            "zh": "需要配置暗属性{0}名",
+            "fr": "{0} Un/plus. héros de ténè. doivent être dépl.",
+            "es": "{0} Héroes de Oscuridad deben ser despl."
+          }
+        }
+      ]
+    }
+  },
   "tiers": [
     {
       "tier": 1,
