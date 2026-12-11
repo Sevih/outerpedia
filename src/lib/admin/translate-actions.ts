@@ -51,8 +51,10 @@ const xmlUnescape = (s: string) =>
 
 /**
  * Construit le payload XML DeepL en un passage : la prose est échappée XML, chaque
- * fragment protégé devient une balise `<x>i</x>` (ignorée par DeepL). Pas de
- * marqueur intermédiaire → aucune collision possible avec les chiffres de la prose.
+ * fragment protégé devient une balise VIDE `<x i="n"/>` (ignorée par DeepL). Le
+ * rang vit dans un attribut, jamais dans le texte : un `<x>2</x>` faisait lire
+ * « 2 » à DeepL, qui accordait la prose au chiffre (R-032 : « {E/Water}e option »,
+ * « {E/Water}つ », « {D/…}点伤害 »).
  */
 function toDeeplXml(text: string): { xml: string; tokens: string[] } {
   const tokens: string[] = [];
@@ -63,12 +65,15 @@ function toDeeplXml(text: string): { xml: string; tokens: string[] } {
     if (at > last) xml += xmlEscape(text.slice(last, at));
     const i = tokens.length;
     tokens.push(m[0]);
-    xml += `<x>${i}</x>`;
+    xml += `<x i="${i}"/>`;
     last = at + m[0].length;
   }
   if (last < text.length) xml += xmlEscape(text.slice(last));
   return { xml, tokens };
 }
+
+/** Une balise de `toDeeplXml` telle que DeepL la rend : vide, ou ouverte et refermée. */
+const DEEPL_PLACEHOLDER = /<x\s+i=["'](\d+)["']\s*(?:\/>|>\s*<\/x>)/g;
 
 async function translateDeepL(
   texts: string[],
@@ -98,8 +103,8 @@ async function translateDeepL(
     data.translations.forEach((tr, i) => {
       // Déséchappe la prose PUIS réinsère les tags bruts (qui contiennent des `<>`).
       const restored = xmlUnescape(tr.text).replace(
-        /<x>\s*(\d+)\s*<\/x>/g,
-        (_, n) => prepared[i].tokens[Number(n)] ?? '',
+        DEEPL_PLACEHOLDER,
+        (_, n: string) => prepared[i].tokens[Number(n)] ?? '',
       );
       results[i][l] = restored;
     });
@@ -185,6 +190,34 @@ async function translateHaiku(
  * DeepL d'abord ; sur quota épuisé (456), bascule Haiku si sa clé est présente.
  */
 export async function autoTranslate(
+  texts: string[],
+  targets: Lang[],
+): Promise<{ results: Translations[]; provider: 'deepl' | 'haiku' | 'none' }> {
+  // Les blancs du bord (un `\n\n` final saisi) ne partent pas au moteur, qui
+  // les perd ou en ajoute (R-032) : chaque traduction reprend ceux de l'anglais.
+  const edges = texts.map((t) => {
+    const core = t.trim();
+    const at = core ? t.indexOf(core) : t.length;
+    return { lead: t.slice(0, at), core, trail: t.slice(at + core.length) };
+  });
+  const out = await translateCores(
+    edges.map((e) => e.core),
+    targets,
+  );
+  return {
+    ...out,
+    results: out.results.map((tr, i) => {
+      const { lead, trail } = edges[i];
+      const wrapped: Translations = {};
+      for (const [l, v] of Object.entries(tr) as [Lang, string][])
+        wrapped[l] = `${lead}${v.trim()}${trail}`;
+      return wrapped;
+    }),
+  };
+}
+
+/** `autoTranslate` sur des textes sans blancs au bord. */
+async function translateCores(
   texts: string[],
   targets: Lang[],
 ): Promise<{ results: Translations[]; provider: 'deepl' | 'haiku' | 'none' }> {
