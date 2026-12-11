@@ -1,0 +1,152 @@
+/**
+ * Contrat du glossaire de l'auto-traduction (R-031) : les noms propres retenus
+ * par sevih, avec la traduction du jeu, et seulement elle.
+ */
+import { existsSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { gamedata } from '@datagen/lib/paths';
+import {
+  buildGlossary,
+  glossaryTermsIn,
+  glossaryTsv,
+  loadGlossary,
+  type GlossaryCandidate,
+} from './translate-glossary';
+
+const MAXWELL = {
+  en: 'Maxwell',
+  jp: 'マクスウェル',
+  kr: '맥스웰',
+  zh: '麦克斯威尔',
+  fr: 'Maxwell',
+  es: 'Maxwell',
+};
+const STORM = {
+  en: 'Lightning Storm',
+  jp: 'ライトニングストーム',
+  kr: '라이트닝 스톰',
+  zh: '闪电风暴',
+  fr: 'Tempête d’éclairs',
+  es: 'Tormenta eléctrica',
+};
+const RIN = { en: 'Rin', jp: 'リン', kr: '린', zh: '琳', fr: 'Rin', es: 'Rin' };
+
+const c = (category: GlossaryCandidate['category'], name: GlossaryCandidate['name']) => ({
+  category,
+  name,
+});
+
+describe('buildGlossary', () => {
+  it('retient un nom dont les six langues sont sur une même ligne du jeu', () => {
+    const g = buildGlossary([c('monster', MAXWELL), c('skill', STORM)], [MAXWELL, STORM]);
+    expect(g.entries.zh).toEqual([
+      ['Lightning Storm', '闪电风暴'],
+      ['Maxwell', '麦克斯威尔'],
+    ]);
+    expect(g.entries.kr).toContainEqual(['Lightning Storm', '라이트닝 스톰']);
+    expect(g.counts).toMatchObject({ monster: 1, skill: 1, character: 0 });
+  });
+
+  it('écarte un nom absent des tables du jeu, ou que le jeu ne porte pas sur une même ligne', () => {
+    const half = { ...MAXWELL, zh: '麦克斯韦' }; // la traduction de DeepL, pas celle du jeu
+    const g = buildGlossary([c('monster', half), c('character', RIN)], [MAXWELL]);
+    expect(g.entries.zh).toEqual([]);
+    expect(g.dropped.absent).toBe(2);
+  });
+
+  it('écarte un nom anglais traduit de deux façons (ambigu), casse ignorée', () => {
+    const other = { ...MAXWELL, en: 'MAXWELL', kr: '맥스' };
+    const g = buildGlossary([c('monster', MAXWELL), c('monster', other)], [MAXWELL, other]);
+    expect(g.entries.kr).toEqual([]);
+    expect(g.dropped.ambiguous).toBe(1);
+  });
+
+  it('un même nom proposé deux fois à l’identique compte une fois, à la première catégorie', () => {
+    const g = buildGlossary([c('character', RIN), c('monster', RIN)], [RIN]);
+    expect(g.entries.jp).toEqual([['Rin', 'リン']]);
+    expect(g.counts).toMatchObject({ character: 1, monster: 0 });
+  });
+
+  it('écarte un skill d’un seul mot, un terme identique partout, un texte balisé', () => {
+    const one = {
+      en: 'Barrier',
+      jp: 'バリア',
+      kr: '배리어',
+      zh: '屏障',
+      fr: 'Barrière',
+      es: 'Barrera',
+    };
+    const same = { en: 'K', jp: 'K', kr: 'K', zh: 'K', fr: 'K', es: 'K' };
+    const tagged = { ...STORM, en: '<color=#fff>Storm</color> Two', jp: 'x' };
+    const g = buildGlossary(
+      [c('skill', one), c('character', same), c('skill', tagged)],
+      [one, same, tagged],
+    );
+    expect(Object.values(g.entries).every((e) => e.length === 0)).toBe(true);
+    expect(g.dropped).toMatchObject({ identical: 1, rejected: 1 });
+  });
+
+  it('une langue vide : le nom n’entre pas', () => {
+    const g = buildGlossary([c('monster', { ...MAXWELL, es: '' })], [MAXWELL]);
+    expect(g.entries.es).toEqual([]);
+  });
+
+  it('l’empreinte suit le contenu', () => {
+    const a = buildGlossary([c('monster', MAXWELL)], [MAXWELL]);
+    const b = buildGlossary([c('monster', MAXWELL)], [MAXWELL]);
+    const d = buildGlossary([c('monster', MAXWELL), c('skill', STORM)], [MAXWELL, STORM]);
+    expect(a.hash).toBe(b.hash);
+    expect(a.hash).not.toBe(d.hash);
+  });
+});
+
+describe('glossaryTsv et glossaryTermsIn', () => {
+  const g = buildGlossary(
+    [c('monster', MAXWELL), c('skill', STORM), c('character', RIN)],
+    [MAXWELL, STORM, RIN],
+  );
+
+  it('une paire par ligne, séparée par une tabulation', () => {
+    expect(glossaryTsv(g.entries.zh)).toBe(
+      'Lightning Storm\t闪电风暴\nMaxwell\t麦克斯威尔\nRin\t琳',
+    );
+  });
+
+  it('les termes présents en mot entier, avec leurs traductions', () => {
+    const found = glossaryTermsIn(
+      g,
+      ['Maxwell casts Lightning Storm. Rinse and repeat.'],
+      ['zh', 'kr'],
+    );
+    expect(found).toEqual([
+      { en: 'Lightning Storm', zh: '闪电风暴', kr: '라이트닝 스톰' },
+      { en: 'Maxwell', zh: '麦克斯威尔', kr: '맥스웰' },
+    ]);
+  });
+});
+
+// Sur les vraies tables, quand l'aire de travail du jeu est là.
+const HAS_GAMEDATA = existsSync(gamedata('parsed', 'TextCharacter.json'));
+
+describe.skipIf(!HAS_GAMEDATA)('loadGlossary — tables du jeu', () => {
+  it('les noms de R-031 prennent la traduction du jeu', () => {
+    const out = loadGlossary();
+    if (!('glossary' in out)) throw new Error(out.error);
+    const { entries, counts } = out.glossary;
+    const zh = new Map(entries.zh);
+    const kr = new Map(entries.kr);
+    expect(zh.get('Maxwell')).toBe('麦克斯威尔');
+    expect(kr.get('Lightning Storm')).toBe('라이트닝 스톰');
+    // Hors du contenu retenu : skill d'un seul mot, effet, stat.
+    expect(kr.has('Barrier')).toBe(false);
+    expect(kr.has('Shocked')).toBe(false);
+    expect(kr.has('Speed')).toBe(false);
+    expect(counts.character).toBeGreaterThan(90);
+    expect(counts.monster).toBeGreaterThan(250);
+    expect(counts.equipment).toBeGreaterThan(200);
+    expect(counts.set).toBeGreaterThan(15);
+    // Aucune entrée ne peut casser le TSV de DeepL.
+    for (const pairs of Object.values(entries))
+      for (const [en, tr] of pairs) expect(`${en}${tr}`).not.toMatch(/[\t\n\r]/);
+  });
+});
