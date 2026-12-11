@@ -3,7 +3,9 @@ import type { Lang } from '@/lib/i18n/config';
 import { lRec } from '@/lib/i18n/localize';
 import { localePath } from '@/lib/navigation';
 import { img } from '@/lib/images';
-import type { Guide } from '@/lib/data/guides';
+import type { LocalizedText } from '@contracts';
+import { listGuides, type Guide } from '@/lib/data/guides';
+import { getVeryHard, veryHardStageOf } from '@/lib/data/very-hard';
 import { encountersOfIds, storyFamilyOf } from '@/lib/data/encounters';
 import { getMonster, monsterThumb } from '@/lib/data/monsters';
 import { EmptyCategory } from './EmptyCategory';
@@ -24,15 +26,17 @@ import type { CategoryViewProps } from './types';
  * `guide-boss-map.json` : deux fichiers qui doublonnaient une donnée que le jeu
  * nous donne déjà.
  */
-export default async function AdventureSeasons({ lang, guides }: CategoryViewProps) {
+export default async function AdventureSeasons({ lang, category, guides }: CategoryViewProps) {
   const t = await getT(lang);
 
   // Deux onglets : Normal / Hard (l'histoire guidée jusqu'ici) et Very Hard
   // (patch 1.4.23). Le partage se lit sur le donjon le plus DUR du guide : un
   // stage origin_very_hard va dans l'onglet Very Hard. L'onglet Very Hard
-  // s'affiche même sans guide (décision de sevih du 10/12) : le mode et sa
-  // Regional Resonance en tête, « guides à venir » dessous.
-  const [veryHard, story] = partition(guides, isVeryHardGuide);
+  // s'affiche même sans guide (décision de sevih du 10/12). Disposition du hub
+  // Chaos Rift (sevih, 11/12 14:16) : les cartes d'abord, `hidden` comprises
+  // (grises, sans lien, avec le bandeau), le mode et sa Regional Resonance en bas.
+  const [, story] = partition(guides, isVeryHardGuide);
+  const veryHard = veryHardGuides(category);
   if (story.length === 0 && veryHard.length === 0 && !SHOW_EMPTY_VERY_HARD) {
     return <EmptyCategory lang={lang} />;
   }
@@ -57,9 +61,10 @@ export default async function AdventureSeasons({ lang, guides }: CategoryViewPro
           {
             key: 'very-hard',
             label: t('guides.difficulty.very_hard'),
-            header: <VeryHardInfo lang={lang} />,
+            footer: <VeryHardInfo lang={lang} />,
             sections: sectionsOf(veryHard),
             emptyText: t('guides.adventure.very_hard_soon'),
+            pendingBanner: lRec(PENDING_BANNER, lang),
           },
         ]
       : []),
@@ -81,6 +86,29 @@ export default async function AdventureSeasons({ lang, guides }: CategoryViewPro
  * (sevih, 10/12 10:43) : il montre le mode et la Regional Resonance.
  */
 const SHOW_EMPTY_VERY_HARD = true;
+
+const PENDING_BANNER: LocalizedText & { en: string } = {
+  en: 'Very Hard guides are being written. Greyed-out stages will open once their guide is ready.',
+  jp: 'ベリーハードの攻略ガイドは現在作成中です。グレー表示のステージは、ガイドの完成後に閲覧できるようになります。',
+  kr: '베리 하드 공략은 현재 작성 중입니다. 회색으로 표시된 스테이지는 공략이 완성되면 열람할 수 있습니다.',
+  zh: '极难攻略正在撰写中。灰色显示的关卡将在攻略完成后开放查看。',
+  fr: 'Les guides Très difficile sont en cours de rédaction. Les stages grisés s’ouvriront quand leur guide sera prêt.',
+  es: 'Las guías de Muy difícil están en redacción. Las fases en gris se abrirán cuando su guía esté lista.',
+};
+
+/** Icône de Regional Resonance du jeu (collectée par datagen). */
+const RESONANCE_ICON = img.asset('/images/ui/very-hard/CM_Story_Icon_Resonance.webp');
+
+/**
+ * Guides Very Hard de l'onglet : TOUS, `hidden` compris (carte grise), en dev
+ * comme en production — la règle du hub Chaos Rift. Même tri que
+ * `listGuidesByCategory` sur `order`, puis le slug.
+ */
+export function veryHardGuides(category: string): Guide[] {
+  return listGuides()
+    .filter((g) => g.category === category && isVeryHardGuide(g))
+    .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.slug.localeCompare(b.slug));
+}
 
 /** Le guide traite-t-il un stage Very Hard (son donjon le plus dur) ? */
 function isVeryHardGuide(guide: Guide): boolean {
@@ -114,7 +142,7 @@ function requireOrder(guide: Guide): number {
 }
 
 /** Une carte de stage : le meta pour l'art et le boss, le donjon pour le reste. */
-function stageCard(guide: Guide, lang: Lang, t: TFunction): StageCard {
+export function stageCard(guide: Guide, lang: Lang, t: TFunction): StageCard {
   const at = `${guide.category}/${guide.slug}`;
   if (!guide.dungeons?.length || !guide.bossId) {
     throw new Error(`AdventureSeasons : « ${at} » sans dungeons/bossId dans son meta.`);
@@ -141,6 +169,25 @@ function stageCard(guide: Guide, lang: Lang, t: TFunction): StageCard {
     area: (dungeon.area ? lRec(dungeon.area, lang) : '') || lRec(guide.title, lang),
     src: img.guideIcon(guide.icon),
     boss: { name: lRec(monster.name, lang) || monster.name.en, thumb: monsterThumb(monster) },
-    ...(guide.updating ? { updatingText: t('page.guide.updating_badge') } : {}),
+    ...(guide.hidden
+      ? { pending: true }
+      : guide.updating
+        ? { updatingText: t('page.guide.updating_badge') }
+        : {}),
+    ...resonanceOf(guide.dungeons[guide.dungeons.length - 1]!, lang),
+  };
+}
+
+/** La Regional Resonance d'un stage Very Hard (rien pour un stage Normal / Hard). */
+function resonanceOf(dungeon: string, lang: Lang): Pick<StageCard, 'resonance'> {
+  const vh = veryHardStageOf(dungeon);
+  if (!vh) return {};
+  return {
+    resonance: {
+      icon: RESONANCE_ICON,
+      title: lRec(getVeryHard().title, lang),
+      area: lRec(vh.area.name, lang),
+      lines: vh.area.buffs.map((b) => lRec(b.desc, lang)),
+    },
   };
 }

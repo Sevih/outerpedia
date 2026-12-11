@@ -6,6 +6,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { GameText } from '@/components/ui/GameText';
 import { HeatSlider } from '@/components/guides/HeatSlider';
 import { UpdatingBadge } from '@/components/guides/GuideCard';
+import { PendingBanner } from './PendingBanner';
 
 /**
  * HUB CHAOS RIFT, partie interactive : les cartes de boss en tête (sans niveau
@@ -95,11 +96,7 @@ export default function ChaosRiftHub({
 
   return (
     <div className="space-y-6">
-      {cards.some((c) => c.pending) && (
-        <p role="note" className="panel-warning text-content px-4 py-3 text-center text-sm">
-          {labels.pendingBanner}
-        </p>
-      )}
+      {cards.some((c) => c.pending) && <PendingBanner text={labels.pendingBanner} />}
       {cards.length > 0 ? (
         // Rangées ÉQUILIBRÉES, centrées (sevih, 11/12 09:51 : jamais 10 + 1).
         // Mobile : 3 cartes par rangée, en TIERS de la largeur (un 360 px ne laisse
