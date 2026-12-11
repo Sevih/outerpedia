@@ -228,7 +228,7 @@ export const GUIDE_CATEGORIES = {
   },
   'chaos-rift': {
     order: 4,
-    icon: 'CM_Adventure_Chaos_Lift',
+    icon: 'CM_Irregular_Annihilate',
     // Hub visible avant le premier guide publié (sevih, 11/12 10:15, R-024).
     hubWithoutGuides: true,
     /**
