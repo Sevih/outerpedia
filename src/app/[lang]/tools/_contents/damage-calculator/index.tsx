@@ -34,7 +34,7 @@ import {
   presetSpawnPremium,
   presetSpawnStats,
 } from '@/lib/damage/preset-target';
-import { monsterQuirkMods, quirkBossType } from '@/lib/monster-stats';
+import { monsterQuirkMods, quirkBossType, type SpawnContext } from '@/lib/monster-stats';
 import { familyMembersFor, talismanMainBuffs, uniqueGroupsOf } from '@/lib/damage/preset-gear';
 import { staticBossPassives } from '@/lib/damage/passives';
 import { buildEffectRefs } from './cond-names';
@@ -256,6 +256,20 @@ function statKeysFor(id: string): string[] {
  * 26/07/2026). Ids de `sets.json` : Revenge, Patience, Pulverization,
  * Swiftness, Weakness, Augmentation.
  */
+/** Libellé d'un spawn hors guild raid et tour : libellé de la donnée, sinon
+ *  « Rank n » (échelle par rangs), « Tier n » (paliers du Chaos Rift, R-017),
+ *  « #n » (stage), « #i » au-delà du premier spawn. */
+export function spawnLabel(
+  s: Pick<SpawnContext, 'stageLabel' | 'rank' | 'stage' | 'stageTerm'>,
+  i: number,
+  tier: (n: string) => string,
+): string {
+  if (s.stageLabel != null) return s.stageLabel;
+  if (s.rank) return `Rank ${s.rank}`;
+  if (s.stage) return s.stageTerm === 'tier' ? tier(String(s.stage)) : `#${s.stage}`;
+  return i ? `#${i + 1}` : '';
+}
+
 export const DAMAGE_SET_IDS = new Set(['15', '16', '17', '19', '20', '21']);
 
 /**
@@ -800,6 +814,10 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       // cumulés) vs par STAGES : le libellé du sélecteur du panneau cible
       // suit (Sevih 17/08/2026, « rank » quand ce n'est pas un stage).
       const ranked = spawnCtxs.some((s) => s.rank);
+      // Chaos Rift : les paliers sont des TIERS, pas des stages (R-017, comme
+      // la glissière de BossPanel, R-016) — `stageTerm` posé par
+      // encounterSpawnContexts.
+      const tiered = spawnCtxs.some((s) => s.stageTerm === 'tier');
       const spawns = spawnCtxs.map((s, i) => {
         // Stats EFFECTIVES au spawn — les défensives qui pèsent sur les dégâts
         // reçus : HP, DEF, DMG RED %, CDMG RED % (décision Sevih 27/07/2026).
@@ -816,8 +834,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
           ? t('guides.difficulty.stage', { n: String(s.stage ?? grStage) })
           : towerFloor != null
             ? floorTpl.replace('{n}', String(towerFloor)) + (i ? ` #${i + 1}` : '')
-            : (s.stageLabel ??
-              (s.rank ? `Rank ${s.rank}` : s.stage ? `#${s.stage}` : i ? `#${i + 1}` : ''));
+            : spawnLabel(s, i, (n) => t('guides.difficulty.tier', { n }));
         const stats: DcSpawn['stats'] = presetSpawnStats(monster, s);
         const premium = presetSpawnPremium(monster, s);
         // Stat de COMBAT affichée, celle de la page du boss (passif de fiche
@@ -891,6 +908,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
             }
           : {}),
         ...(ranked ? { ranked: true } : {}),
+        ...(tiered ? { tiered: true as const } : {}),
         ...(infil && ref.advLinked ? { advLinked: true as const } : {}),
         ...(monsterHasRage(mon.id) ? { hasRage: true } : {}),
         ...(quirkBossType(monster.type) ? { quirkBoss: true as const } : {}),
@@ -1070,6 +1088,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       lv: t(k('target.lv_prefix')),
       stage: t(k('target.stage')),
       rank: t(k('target.rank')),
+      tier: t(k('target.tier')),
       floor: t(k('target.floor')),
       advLinked: t(k('target.adv_linked')),
       fight: t(k('target.fight')),

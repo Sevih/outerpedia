@@ -605,6 +605,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.dungeon': 'Calabozo',
   'tools.damage-calculator.target.stage': 'Fase',
   'tools.damage-calculator.target.rank': 'Rango',
+  'tools.damage-calculator.target.tier': 'Nivel',
   'tools.damage-calculator.target.floor': 'Piso',
   'tools.damage-calculator.target.adv_linked':
     'Mayor mientras queden nodos vinculados sin despejar',

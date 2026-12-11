@@ -582,6 +582,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.dungeon': '던전',
   'tools.damage-calculator.target.stage': '스테이지',
   'tools.damage-calculator.target.rank': '랭크',
+  'tools.damage-calculator.target.tier': '단계',
   'tools.damage-calculator.target.floor': '층',
   'tools.damage-calculator.target.adv_linked': '연결된 노드를 클리어하기 전까지 상승',
   'tools.damage-calculator.target.fight': '전투 {n}',

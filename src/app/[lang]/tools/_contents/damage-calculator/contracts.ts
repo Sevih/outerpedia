@@ -232,6 +232,9 @@ export interface DcTarget {
    *  PENDANT le combat) : le sélecteur du panneau titre « Rank », pas
    *  « Stage ». */
   ranked?: boolean;
+  /** Paliers du Chaos Rift : des TIERS (`SpawnContext.stageTerm`, R-017) —
+   *  le sélecteur titre « Tier », chaque spawn « Tier n ». */
+  tiered?: true;
   /** Infiltration : l'adv appliquée est celle du nœud seul, elle monte tant
    *  que des nœuds liés restent à nettoyer (`DungeonRef.advLinked`). */
   advLinked?: true;
@@ -352,6 +355,8 @@ export interface DcLabels {
     stage: string;
     /** Titre du sélecteur des échelles par RANGS (world boss, Singularité). */
     rank: string;
+    /** Titre du sélecteur des paliers du Chaos Rift (cf. `DcTarget.tiered`). */
+    tier: string;
     /** Titre du sélecteur d'une ligne de TOUR (un monstre, ses étages). */
     floor: string;
     /** Note d'une cible d'infiltration à nœuds liés (cf. `DcTarget.advLinked`). */

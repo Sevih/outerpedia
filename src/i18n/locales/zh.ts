@@ -572,6 +572,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.dungeon': '副本',
   'tools.damage-calculator.target.stage': '关卡',
   'tools.damage-calculator.target.rank': '等级',
+  'tools.damage-calculator.target.tier': '阶段',
   'tools.damage-calculator.target.floor': '层',
   'tools.damage-calculator.target.adv_linked': '在关联节点未清除期间提高',
   'tools.damage-calculator.target.fight': '战斗 {n}',

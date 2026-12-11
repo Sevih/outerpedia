@@ -1335,7 +1335,11 @@ export function DamageCalculatorBrowser({
                         target.spawns.length > 1 && (
                           <label className="block space-y-1">
                             <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
-                              {target.ranked ? L.target.rank : L.target.stage}
+                              {target.ranked
+                                ? L.target.rank
+                                : target.tiered
+                                  ? L.target.tier
+                                  : L.target.stage}
                             </span>
                             <select
                               value={spawnIdx}
