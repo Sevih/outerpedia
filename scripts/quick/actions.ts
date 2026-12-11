@@ -6098,7 +6098,9 @@ function cleanGuideText(raw: unknown): LTextOut | undefined | string {
   for (const [lang, value] of Object.entries(raw as Record<string, unknown>)) {
     if (!isValidLang(lang)) return `langue inconnue : ${lang}`;
     if (typeof value !== 'string') return `${lang} : une chaîne attendue`;
-    if (value.trim()) out[lang] = value;
+    // Les blancs du bord (un `\n\n` final saisi) ne s'écrivent pas : le site
+    // les rendrait en lignes vides, et la traduction les recopierait (R-032).
+    if (value.trim()) out[lang] = value.trim();
   }
   if (!Object.keys(out).length) return undefined;
   const bad = localizedIssues(out as LocalizedText);
@@ -6387,8 +6389,12 @@ function raidText(raw: unknown, known: ReadonlySet<string>): { text?: LTextOut; 
     if (value.trim()) out[lang] = value;
   }
   if (!Object.keys(out).length) return {};
+  // Exception connue : reconnue telle que le disque la porte, blancs compris,
+  // puis écrite sans ses blancs du bord comme les autres (cf. `cleanGuideText`).
+  const asOnDisk = JSON.stringify(out);
+  for (const lang of Object.keys(out)) out[lang] = out[lang].trim();
   const text = out as LTextOut;
-  if (known.has(JSON.stringify(text))) return { text };
+  if (known.has(asOnDisk) || known.has(JSON.stringify(text))) return { text };
   const bad = localizedIssues(text);
   return { text, ...(bad.length ? { issue: bad.join(' ; ') } : {}) };
 }

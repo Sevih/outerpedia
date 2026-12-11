@@ -8546,6 +8546,23 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
       ]);
     });
 
+    it('les blancs du bord d’un texte ne s’écrivent pas, les sauts de ligne intérieurs restent (R-032)', async () => {
+      const { calls, fake } = deps({ dirty: [`${BASE}versions/2026-10/tips.json`] });
+      const draft = clone(JC_DRAFT);
+      draft.intro = { ...draft.intro, en: '  Intro line.\n\nSecond paragraph.\n\n' };
+      draft.versions[0].tipSections[0].tips[0] = {
+        en: 'Other DPS options.\n\n',
+        kr: '기타 DPS 옵션.\n\n',
+      };
+      const r = await saveGuide(CAT, SLUG, { draft, meta: metaOf(JC), was: wasOf(JC) }, fake);
+      expect(r).toMatchObject({ ok: true, written: true, refused: [] });
+      expect(calls.save[0].intro.en).toBe('Intro line.\n\nSecond paragraph.');
+      expect(calls.save[0].versions[0].tipSections[0].tips[0]).toEqual({
+        en: 'Other DPS options.',
+        kr: '기타 DPS 옵션.',
+      });
+    });
+
     it('écrit par le store, re-date le meta, et committe les fichiers qui ont bougé PLUS le meta', async () => {
       const { calls, fake } = deps({ dirty: [`${BASE}versions/2026-10/tips.json`] });
       const draft = clone(JC_DRAFT);
