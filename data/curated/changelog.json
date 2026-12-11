@@ -1,5 +1,42 @@
 [
   {
+    "id": "b8fd2161",
+    "date": "2026-12-11",
+    "type": "guide",
+    "title": {
+      "en": "Very Hard: Deckard & Maxwell",
+      "jp": "超難関：デカール＆マクスウェル",
+      "kr": "매우 어려움: 데카르 & 맥스웰",
+      "zh": "极难：德卡尔 & 麦克斯威尔",
+      "fr": "Très difficile : Deckard et Maxwell",
+      "es": "Muy difícil: Deckard y Maxwell"
+    },
+    "content": {
+      "en": [
+        "New Very Hard guide for Origin Story Season 1, Episode 6 (6-5): Deckard & Maxwell, with mechanics, Regional Resonance, recommended characters and boss stats."
+      ],
+      "jp": [
+        "『Origin Story』シーズン1 第6話（6-5）の「Very Hard」攻略ガイド：デカール＆マクスウェル。メカニクス、リージョナル・レゾナンス、推奨キャラクター、ボスステータスを掲載。"
+      ],
+      "kr": [
+        "‘오리진 스토리’ 시즌 1, 에피소드 6 (6-5)의 새로운 ‘매우 어려움’ 공략 가이드: 데카르 & 맥스웰 편. 메커니즘, 지역 공명, 추천 캐릭터 및 보스 스탯 정보가 포함되어 있습니다."
+      ],
+      "zh": [
+        "《起源故事》第一季第6集（6-5）全新“极难”难度攻略：德卡尔与麦克斯威尔，包含机制解析、区域共振、推荐角色及BOSS属性。"
+      ],
+      "fr": [
+        "Nouveau guide « Très difficile » pour « Origin Story », saison 1, épisode 6 (6-5) : Deckard et Maxwell, avec les mécanismes, la « Résonance régionale », les personnages recommandés et les statistiques des boss."
+      ],
+      "es": [
+        "Nueva guía del nivel «Muy difícil» para el episodio 6 (6-5) de la temporada 1 de «Origin Story»: Deckard y Maxwell, con mecánicas, «Resonancia regional», personajes recomendados y estadísticas de los jefes."
+      ]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/adventure/s1vh-6-5"
+    }
+  },
+  {
     "id": "930ea950",
     "date": "2026-12-08",
     "type": "feature",
