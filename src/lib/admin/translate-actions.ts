@@ -28,6 +28,7 @@
 import { type Lang } from '@/lib/i18n/config';
 import { IS_DEV } from '@/lib/admin/guard';
 import { resolveInlineBatch } from '@/lib/admin/inline-preview';
+import { fixKoreanParticles } from '@/lib/admin/korean-particles';
 import { getGlossaries } from '@/lib/data/glossaries';
 import type { InlineSegment } from '@/lib/parse-text';
 import {
@@ -254,12 +255,18 @@ async function translateDeepL(
         );
         return;
       }
+      // kr : la particule collée derrière un nom ou un libellé s'accorde à son
+      // mot, que DeepL ne lit pas dans la balise (« 람다은 » → « 람다는 »).
+      const agreed =
+        l === 'kr'
+          ? fixKoreanParticles(text, (n) => /^<\/color/i.test(prepared[i].tokens[n] ?? ''))
+          : text;
       // Déséchappe la prose PUIS réinsère les tags bruts (qui contiennent des `<>`).
       const unglued = PLURAL_LANGS.has(l)
-        ? text.replace(GLUED_PLURAL, (all, tag: string, n: string) =>
+        ? agreed.replace(GLUED_PLURAL, (all, tag: string, n: string) =>
             prepared[i].tokens[Number(n)]?.startsWith('{') ? tag : all,
           )
-        : text;
+        : agreed;
       results[i][l] = xmlUnescape(unglued).replace(
         DEEPL_PLACEHOLDER,
         (_, n: string) => prepared[i].tokens[Number(n)] ?? '',

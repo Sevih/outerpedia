@@ -274,6 +274,25 @@ describe('autoTranslate — libellés des tags et noms propres du jeu (R-032 bis
     );
   });
 
+  it('kr : la particule collée derrière un nom, une couleur ou un tag s’accorde à son mot', async () => {
+    glossaryState.value = { glossary };
+    labelState.value = { kr: { '{D/BT_DOT_LIGHTNING}': '감전' } };
+    // DeepL ne lit pas la balise : il accorde au nom qu'il suppose.
+    fakeDeepl(
+      () =>
+        '<x i="0">맥스웰</x>는 <x i="1">라이트닝 스톰</x>로 시작하고, <x i="2"/><x i="3">맥스웰</x><x i="4"/>가 <x i="5">감전</x>를 겁니다.',
+    );
+    const out = await autoTranslate(
+      [
+        'Maxwell opens with Lightning Storm, <color=#fff>Maxwell</color> applies {D/BT_DOT_LIGHTNING}.',
+      ],
+      ['kr'],
+    );
+    expect(out.results[0].kr).toBe(
+      '맥스웰은 라이트닝 스톰으로 시작하고, <color=#fff>맥스웰</color>이 {D/BT_DOT_LIGHTNING}을 겁니다.',
+    );
+  });
+
   it('un mot qui suit la balise après un blanc, ou une langue sans pluriel collé, reste tel quel', async () => {
     fakeDeepl(() => '<x i="0"/> s’applique ; <x i="1"/>sion.');
     const fr = await autoTranslate(['{E/Water} applies; {E/Water}.'], ['fr']);
