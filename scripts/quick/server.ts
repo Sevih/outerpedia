@@ -181,6 +181,7 @@ import {
   stopJob,
   type Planned,
 } from './patch';
+import { guideBattle } from './guide-battle';
 import { patchPostsReader } from './patch-posts';
 import {
   PORT_RETRY_MS,
@@ -948,6 +949,15 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     );
     if ('error' in out) return json(res, { error: out.error }, 404);
     json(res, out);
+    return;
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/guides/battle') {
+    // Le panneau « Combat » de l'éditeur : le boss et les monstres des donjons
+    // `?dungeons=a,b` (ceux du guide), la vue de la carte de boss du site, en
+    // lecture seule — rien ne s'écrit.
+    const ids = (url.searchParams.get('dungeons') ?? '').split(',').filter(Boolean);
+    json(res, guideBattle(ids.slice(0, 8)));
     return;
   }
 

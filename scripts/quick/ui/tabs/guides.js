@@ -19,6 +19,7 @@
 // versions), le `meta.json` re-daté avec lui.
 import { $, esc, getJson, log, post, sections, state, stateLoaded } from '../lib.js';
 import { noteHtml } from '../gear-view.mjs';
+import { guideFight } from '../guide-fight.mjs';
 import { heroFilters, openHeroPicker } from '../hero-picker.mjs';
 import { heroTile } from '../hero-tile.mjs';
 import { sortable } from '../sortable.mjs';
@@ -55,6 +56,8 @@ let withHidden = false; // la case « cachés »
 let query = ''; // la recherche de la vue d'ensemble
 let cat = null; // la catégorie dépliée de la vue d'ensemble (son slug)
 let sheet = null; // l'état du guide ouvert (`/api/guides/state`)
+// Le panneau « Combat » : le boss et les monstres du donjon d'un guide de stage.
+const fight = guideFight({ $, esc, getJson, state });
 let draft = null; // son brouillon, celui que la page retouche
 let meta = null; // ses textes de meta, retouchés
 let was = null; // le brouillon et le meta tels que le disque les portait au chargement
@@ -3074,6 +3077,8 @@ function render() {
   texts.clear();
   tokens.clear();
   renderOverview();
+  fight.wire();
+  fight.show(sheet && !gen && spec().monster === 'dungeons-meta' ? (v()?.dungeons ?? []) : []);
   if (!sheet) {
     panel.innerHTML = '';
     head();

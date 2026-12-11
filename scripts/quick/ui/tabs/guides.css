@@ -1352,3 +1352,171 @@
   border: 1px solid var(--line-subtle);
   border-radius: 10px;
 }
+
+/* ------------------------------------------------------- le panneau Combat */
+/* Le boss et les monstres du donjon (guide-fight.mjs), en lecture. Sur un
+   écran large, une colonne à droite qui reste en vue pendant la saisie ;
+   sinon, sous le panneau. */
+#tab-guides .gd-fight {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#tab-guides .gd-fight[hidden] {
+  display: none;
+}
+@media (min-width: 1500px) {
+  main:has(#gd-fight:not([hidden])) {
+    max-width: 1800px;
+  }
+  #tab-guides #gd-guide:has(> #gd-fight:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 34%);
+    align-items: start;
+  }
+  #tab-guides #gd-guide:has(> #gd-fight:not([hidden])) > * {
+    grid-column: 1;
+  }
+  #tab-guides #gd-guide:has(> #gd-fight:not([hidden])) > #gd-fight {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    position: sticky;
+    top: 8px;
+    max-height: calc(100vh - 16px);
+    overflow: auto;
+  }
+}
+#tab-guides .gd-fight-lv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#tab-guides .gd-fight-lv input {
+  flex: 1;
+}
+#tab-guides .gd-fight-name {
+  font-weight: 600;
+  margin: 0;
+}
+#tab-guides .gd-fight-dg,
+#tab-guides .gd-fight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#tab-guides .gd-fight-card {
+  background: var(--surface-sunken);
+  border: 1px solid var(--line-subtle);
+  border-radius: 8px;
+  padding: 10px;
+}
+#tab-guides .gd-fight-h {
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+#tab-guides .gd-fight-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#tab-guides .gd-fight-who img,
+#tab-guides .gd-fight-add img {
+  border-radius: 6px;
+}
+#tab-guides .gd-fight-fold > summary {
+  cursor: pointer;
+  color: var(--content-muted);
+}
+#tab-guides .gd-fight-sktabs,
+#tab-guides .gd-fight-adds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#tab-guides .gd-fight-sktab,
+#tab-guides .gd-fight-add {
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--content-muted);
+}
+#tab-guides .gd-fight-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: 76px;
+  font-size: 0.7rem;
+}
+#tab-guides .gd-fight-sktab[aria-selected='true'],
+#tab-guides .gd-fight-add[aria-selected='true'] {
+  border-color: var(--accent);
+  color: var(--content);
+}
+#tab-guides .gd-el[data-el='fire'] {
+  color: var(--fire);
+}
+#tab-guides .gd-el[data-el='water'] {
+  color: var(--water);
+}
+#tab-guides .gd-el[data-el='earth'] {
+  color: var(--earth);
+}
+#tab-guides .gd-el[data-el='light'] {
+  color: var(--light);
+}
+#tab-guides .gd-el[data-el='dark'] {
+  color: var(--dark-elem);
+}
+#tab-guides .gd-fight-stats {
+  display: grid;
+  grid-template-columns: repeat(2, max-content minmax(0, 1fr));
+  gap: 2px 10px;
+}
+#tab-guides .gd-fight-skill {
+  background: var(--surface-raised);
+  border: 1px solid var(--line-subtle);
+  border-radius: 8px;
+  padding: 8px;
+}
+#tab-guides .gd-fight-skhead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#tab-guides .gd-fight-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0;
+}
+#tab-guides .gd-fx {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: help;
+}
+#tab-guides .gd-fight-desc,
+#tab-guides .gd-fight-tier p,
+#tab-guides .gd-fight-be {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--content-muted);
+}
+#tab-guides .gd-fight-be {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#tab-guides .gd-fight-rule {
+  margin: 0;
+  color: var(--warn);
+}
+#tab-guides .gd-fight-err {
+  margin: 0;
+  color: var(--danger);
+}
