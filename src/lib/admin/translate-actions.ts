@@ -134,9 +134,10 @@ const DEEPL_PLACEHOLDER = /<x\s+i=["'](\d+)["']\s*(?:\/>|>[^<]*<\/x>)/g;
  * tag comme un nom commun (« Double attaque ») et, ne pouvant pas toucher au
  * contenu d'une balise ignorée, colle l'accord juste après : fr « des
  * {D/BT_WG_DMG}s », « d'{B/DUAL_ATTACK}s ». Un tag est un mot entier : rien ne
- * s'y colle en fr ni en es.
+ * s'y colle en fr ni en es. Derrière une autre balise (nom propre imposé,
+ * `</color>`, cible de lien), la lettre est du texte et reste (R-045).
  */
-const GLUED_PLURAL = /(<x\s+i=["']\d+["']\s*(?:\/>|>[^<]*<\/x>))(?:es|s|x)(?![\p{L}\p{N}])/gu;
+const GLUED_PLURAL = /(<x\s+i=["'](\d+)["']\s*(?:\/>|>[^<]*<\/x>))(?:es|s|x)(?![\p{L}\p{N}])/gu;
 const PLURAL_LANGS: ReadonlySet<Target> = new Set(['fr', 'es']);
 
 /** Le libellé lisible d'un tag résolu, comme le site l'affiche. */
@@ -254,7 +255,11 @@ async function translateDeepL(
         return;
       }
       // Déséchappe la prose PUIS réinsère les tags bruts (qui contiennent des `<>`).
-      const unglued = PLURAL_LANGS.has(l) ? text.replace(GLUED_PLURAL, '$1') : text;
+      const unglued = PLURAL_LANGS.has(l)
+        ? text.replace(GLUED_PLURAL, (all, tag: string, n: string) =>
+            prepared[i].tokens[Number(n)]?.startsWith('{') ? tag : all,
+          )
+        : text;
       results[i][l] = xmlUnescape(unglued).replace(
         DEEPL_PLACEHOLDER,
         (_, n: string) => prepared[i].tokens[Number(n)] ?? '',

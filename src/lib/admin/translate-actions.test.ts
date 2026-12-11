@@ -260,6 +260,20 @@ describe('autoTranslate — libellés des tags et noms propres du jeu (R-032 bis
     expect(es.results[0].es).toBe('Aporta {D/BT_WG_DMG} extra, {E/Water} sola.');
   });
 
+  it('derrière un nom imposé, une couleur ou un lien, la lettre collée reste (R-045)', async () => {
+    glossaryState.value = { glossary };
+    fakeDeepl(
+      () => 'Les <x i="0">Maxwell</x>s, un <x i="1"/>buff<x i="2"/>s, le [guide<x i="3"/>s.',
+    );
+    const out = await autoTranslate(
+      ['Maxwell, a <color=#fff>buff</color>, the [guide](/guides/x).'],
+      ['fr'],
+    );
+    expect(out.results[0].fr).toBe(
+      'Les Maxwells, un <color=#fff>buff</color>s, le [guide](/guides/x)s.',
+    );
+  });
+
   it('un mot qui suit la balise après un blanc, ou une langue sans pluriel collé, reste tel quel', async () => {
     fakeDeepl(() => '<x i="0"/> s’applique ; <x i="1"/>sion.');
     const fr = await autoTranslate(['{E/Water} applies; {E/Water}.'], ['fr']);
