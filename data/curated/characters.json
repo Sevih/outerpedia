@@ -4958,11 +4958,13 @@
     },
     "rankByTranscend": {
       "3": "B",
+      "4": "B",
       "6": "A",
       "9": "S"
     },
     "roleByTranscend": {
       "3": "dps",
+      "4": "dps",
       "6": "dps",
       "9": "dps"
     },
