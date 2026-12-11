@@ -1,5 +1,40 @@
 [
   {
+    "id": "89fb6d1c",
+    "date": "2026-12-11",
+    "type": "guide",
+    "title": {
+      "en": "Chaos Rift: Deckard & Maxwell",
+      "jp": "カオス・リフト：デカール＆マクスウェル",
+      "kr": "카오스 리프트: 데카르 & 맥스웰",
+      "zh": "《混沌裂隙》：德卡尔与麦克斯威尔",
+      "fr": "Chaos Rift : Deckard et Maxwell",
+      "es": "Chaos Rift: Deckard y Maxwell"
+    },
+    "content": {
+      "en": [
+        "New Chaos Rift guide for Deckard & Maxwell, with mechanics, recommended characters and boss stats."
+      ],
+      "jp": [
+        "デカールとマクスウェル向けの新しい「カオス・リフト」ガイド。ゲームメカニクス、おすすめキャラクター、ボスのステータスを掲載しています。"
+      ],
+      "kr": [
+        "데카르와 맥스웰를 위한 새로운 카오스 리프트 가이드로, 메커니즘, 추천 캐릭터 및 보스 스탯이 포함되어 있습니다."
+      ],
+      "zh": ["德卡尔与麦克斯威尔的全新“混沌裂隙”攻略，包含机制说明、推荐角色及首领数据。"],
+      "fr": [
+        "Nouveau guide sur « Chaos Rift » consacré à Deckard et Maxwell, avec les mécanismes du jeu, les personnages recommandés et les statistiques des boss."
+      ],
+      "es": [
+        "Nueva guía de Chaos Rift para Deckard y Maxwell, con mecánicas, personajes recomendados y estadísticas de los jefes."
+      ]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/chaos-rift/deckard"
+    }
+  },
+  {
     "id": "b8fd2161",
     "date": "2026-12-11",
     "type": "guide",
