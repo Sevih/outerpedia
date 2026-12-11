@@ -1415,6 +1415,8 @@ const jp: Record<TranslationKey, string> = {
   'progress.preciseCraft': '精密作成',
   'progress.preciseCraftItem': '精密作成（30日クールダウン）',
   'progress.preciseCraftTimerDesc': '最近作成した場合は残り日数を設定してください。',
+  'progress.showPreciseCraft': '精密作成の追跡を表示',
+  'progress.showPreciseCraftDesc': '月間タスクに精密作成（30日タイマー）を表示',
   'progress.daysRemaining': '日残り',
   'progress.availableIn': '利用可能まで',
   'progress.availableNow': '利用可能！',

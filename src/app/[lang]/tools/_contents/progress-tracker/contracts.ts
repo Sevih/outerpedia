@@ -97,6 +97,8 @@ export interface TrackerLabels {
   preciseCraft: string;
   preciseCraftItem: string;
   preciseCraftTimerDesc: string;
+  showPreciseCraft: string;
+  showPreciseCraftDesc: string;
   daysRemaining: string;
   availableIn: string;
   availableNow: string;

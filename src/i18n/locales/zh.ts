@@ -1368,6 +1368,8 @@ const zh: Record<TranslationKey, string> = {
   'progress.preciseCraft': '精密制作',
   'progress.preciseCraftItem': '精密制作（30天冷却）',
   'progress.preciseCraftTimerDesc': '如果您最近已制作，请设置剩余天数。',
+  'progress.showPreciseCraft': '显示精密制作追踪',
+  'progress.showPreciseCraftDesc': '在每月任务中显示精密制作（30天计时）',
   'progress.daysRemaining': '天剩余',
   'progress.availableIn': '可用时间',
   'progress.availableNow': '现在可用！',

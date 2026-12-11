@@ -1459,6 +1459,9 @@ const es: Record<TranslationKey, string> = {
   'progress.preciseCraft': 'Elaboración Precisa',
   'progress.preciseCraftItem': 'Elaboración Precisa (recarga de 30 días)',
   'progress.preciseCraftTimerDesc': 'Establece los días restantes si ya elaboraste recientemente.',
+  'progress.showPreciseCraft': 'Mostrar el seguimiento de Elaboración Precisa',
+  'progress.showPreciseCraftDesc':
+    'Sección Elaboración Precisa (temporizador de 30 días) en las tareas mensuales',
   'progress.daysRemaining': 'días restantes',
   'progress.availableIn': 'Disponible en',
   'progress.availableNow': '¡Disponible ahora!',

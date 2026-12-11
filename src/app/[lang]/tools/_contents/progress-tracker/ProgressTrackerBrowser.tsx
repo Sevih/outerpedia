@@ -119,7 +119,7 @@ export function ProgressTrackerBrowser({
     />
   );
 
-  const preciseCraftSection = (
+  const preciseCraftSection = settings.showPreciseCraft && (
     <PreciseCraftSection
       view={view}
       now={now}

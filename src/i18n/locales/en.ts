@@ -1447,6 +1447,8 @@ const en = {
   'progress.preciseCraft': 'Precise Craft',
   'progress.preciseCraftItem': 'Precise Craft (30-day cooldown)',
   'progress.preciseCraftTimerDesc': 'Set remaining days if you already crafted recently.',
+  'progress.showPreciseCraft': 'Show Precise Craft tracking',
+  'progress.showPreciseCraftDesc': 'Precise Craft section (30-day timer) in the monthly tasks',
   'progress.daysRemaining': 'days remaining',
   'progress.availableIn': 'Available in',
   'progress.availableNow': 'Available now!',

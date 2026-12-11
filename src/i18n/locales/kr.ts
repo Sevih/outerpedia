@@ -1399,6 +1399,8 @@ const kr: Record<TranslationKey, string> = {
   'progress.preciseCraft': '정밀 제작',
   'progress.preciseCraftItem': '정밀 제작 (30일 쿨다운)',
   'progress.preciseCraftTimerDesc': '최근에 제작한 경우 남은 일수를 설정하세요.',
+  'progress.showPreciseCraft': '정밀 제작 추적 표시',
+  'progress.showPreciseCraftDesc': '월간 과제에 정밀 제작(30일 타이머) 섹션 표시',
   'progress.daysRemaining': '일 남음',
   'progress.availableIn': '이용 가능까지',
   'progress.availableNow': '지금 이용 가능!',

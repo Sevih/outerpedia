@@ -113,6 +113,8 @@ export default async function ProgressTracker({ lang }: { lang: Lang }) {
     preciseCraft: t('progress.preciseCraft'),
     preciseCraftItem: t('progress.preciseCraftItem'),
     preciseCraftTimerDesc: t('progress.preciseCraftTimerDesc'),
+    showPreciseCraft: t('progress.showPreciseCraft'),
+    showPreciseCraftDesc: t('progress.showPreciseCraftDesc'),
     daysRemaining: t('progress.daysRemaining'),
     availableIn: t('progress.availableIn'),
     availableNow: t('progress.availableNow'),

@@ -1455,6 +1455,9 @@ const fr: Record<TranslationKey, string> = {
   'progress.preciseCraftItem': 'Precise Craft (cooldown de 30 jours)',
   'progress.preciseCraftTimerDesc':
     'Définissez les jours restants si vous avez déjà crafté récemment.',
+  'progress.showPreciseCraft': 'Afficher le suivi du Precise Craft',
+  'progress.showPreciseCraftDesc':
+    'Section Precise Craft (minuteur de 30 jours) dans les tâches mensuelles',
   'progress.daysRemaining': 'jours restants',
   'progress.availableIn': 'Disponible dans',
   'progress.availableNow': 'Disponible maintenant !',

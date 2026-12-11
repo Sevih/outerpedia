@@ -66,6 +66,8 @@ export interface UserSettings {
    * CALENDRIER du jeu plutôt qu'à la main. Activé par défaut.
    */
   autoSeasonalTasks: boolean;
+  /** Section Precise Craft (minuteur de 30 jours) affichée ; masquable (sevih, 11/12). */
+  showPreciseCraft: boolean;
   displayMode: 'tabs' | 'single-page';
 }
 
@@ -117,6 +119,8 @@ export function normalizeSettings(raw: unknown): UserSettings {
     // Défaut ACTIF, y compris pour un réglage stocké d'avant l'option : sans
     // elle, l'utilisateur devait cocher/décocher trois cases à chaque saison.
     autoSeasonalTasks: d.autoSeasonalTasks !== false,
+    // Défaut AFFICHÉ, y compris pour un réglage stocké d'avant l'option.
+    showPreciseCraft: d.showPreciseCraft !== false,
     displayMode: d.displayMode === 'single-page' ? 'single-page' : 'tabs',
   };
 }
@@ -510,7 +514,8 @@ export function getStats(
       isTaskCompleted(task, getTaskMaxCount(id, type, settings)),
     ).length;
     let total = Object.keys(progress[type]).length;
-    if (type === 'monthly') {
+    // Precise Craft masqué : hors du compte, comme de l'écran.
+    if (type === 'monthly' && settings.showPreciseCraft) {
       completed += isPreciseCraftAvailable(progress, now) ? 0 : 1;
       total += 1;
     }

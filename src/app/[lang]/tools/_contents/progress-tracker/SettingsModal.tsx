@@ -243,6 +243,14 @@ export function SettingsModal({
       {settingsTab === 'craft' && (
         <div className="space-y-6">
           <p className="text-content-muted text-sm">{labels.craftSettingsDesc}</p>
+          <SettingToggle
+            checked={settings.showPreciseCraft}
+            title={labels.showPreciseCraft}
+            desc={labels.showPreciseCraftDesc}
+            onChange={() =>
+              setSettings({ ...settings, showPreciseCraft: !settings.showPreciseCraft })
+            }
+          />
           <div className="rounded-lg border border-purple-500/30 bg-purple-900/20 p-4">
             <p className="mb-3 text-sm font-medium text-purple-400">{labels.preciseCraft}</p>
             <p className="text-content-muted mb-3 text-xs">{labels.preciseCraftTimerDesc}</p>

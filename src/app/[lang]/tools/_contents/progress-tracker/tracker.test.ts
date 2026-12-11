@@ -686,3 +686,24 @@ describe('Chaos Rift', () => {
     ).toBe(rules.dailyEntries + rules.buyableEntries);
   });
 });
+
+describe('Precise Craft masquable', () => {
+  it('affiché par défaut, y compris pour un réglage stocké sans le champ', () => {
+    expect(createDefaultSettings().showPreciseCraft).toBe(true);
+    expect(normalizeSettings({ hasTerminusSupportPack: true }).showPreciseCraft).toBe(true);
+    expect(normalizeSettings({ showPreciseCraft: false }).showPreciseCraft).toBe(false);
+  });
+
+  it("le choix suit l'export et l'import", () => {
+    const s = settingsWith({ showPreciseCraft: false });
+    const p = reconcileProgress(EMPTY_PROGRESS, createDefaultSettings(), WED);
+    expect(importState(exportState(p, s))!.settings!.showPreciseCraft).toBe(false);
+  });
+
+  it('masqué, il sort des stats mensuelles', () => {
+    const p = reconcileProgress(EMPTY_PROGRESS, createDefaultSettings(), WED);
+    const shown = getStats(p, createDefaultSettings(), WED).monthly;
+    const hidden = getStats(p, settingsWith({ showPreciseCraft: false }), WED).monthly;
+    expect(hidden.total).toBe(shown.total - 1);
+  });
+});
