@@ -23,6 +23,11 @@ veut pas mélanger avec le moteur de dégâts) aux clés que les guides citent. 
 retirée par le jeu = build rouge, pas un nombre faux sur le site. Recommandation : fichier frère
 `data/generated/game-config.json`, même forme, liste blanche à part, unités notées dans le registre du site (‰, min).
 
+**Fait (`84f0ec4a`)** : `datagen/generators/game-config.ts` écrit `data/generated/game-config.json` (`{ resVersion,
+config }`), liste blanche de quatre clés vérifiées dans les guides : `MAX_CHARACTER_LEVEL` (heroes-growth),
+`EXPLORATION_REQUIRE_STAMINA` (daily-stamina), `AETHER_BASIC_TIME` en minutes (ether-income),
+`CHAOS_EQUIP_MAX_DURABILITY` (gear). Une clé s'ajoute par une ligne avec son guide. Pas encore promu.
+
 ## 1. Plafonds et valeurs de base des stats
 
 | Fait du guide (`stats/labels.ts`)           | Source                                                                                                                     | Vérifié                                   | Nature                                |
