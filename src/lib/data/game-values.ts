@@ -37,9 +37,11 @@ function common(values: number[]): number | undefined {
 const breakFactors = () => Object.values(getBreakLimits()).map((b) => b.factors);
 
 export const GAME_VALUES: Record<string, GameValue> = {
-  // Pièces pour débloquer un héros 3★ sans le recruter (premier palier).
+  // --- Héros : transcendance, Limit Break, affinité ----------------------
+  // Pièces pour débloquer un héros 3★ sans le recruter (premier palier) :
+  // beginner-faq/content.ts:209 ; terminology/labels.ts:658.
   'transcend-3star-unlock-pieces': { get: () => star3()?.[0]?.materials, format: 'number' },
-  // Pièces des paliers suivants (4★ à 6★), le déblocage exclu.
+  // Pièces des paliers suivants (4★ à 6★), le déblocage exclu : beginner-faq/content.ts:217.
   'transcend-3star-steps-pieces': {
     get: () => {
       const steps = star3();
@@ -48,8 +50,25 @@ export const GAME_VALUES: Record<string, GameValue> = {
     },
     format: 'number',
   },
+  // Pièces d'un palier de transcendance après le déblocage (150, communes à tous) :
+  // terminology/labels.ts:658.
+  'transcend-3star-step-pieces': {
+    get: () => common((star3() ?? []).slice(1).map((s) => s.materials)),
+    format: 'number',
+  },
+  // Étoiles max (6★, l'étoile affichée du dernier palier) : terminology/labels.ts:250, :658, :885.
+  'transcend-max-star': { get: () => star3()?.at(-1)?.showStar, format: 'number' },
+  // Limit Break, niveau de départ et niveau max : heroes-growth/labels.ts:180 ;
+  // terminology/labels.ts:250, :666.
   'limit-break-from-level': { get: () => limitBreak()?.[0]?.fromLevel, format: 'number' },
   'limit-break-max-level': { get: () => limitBreak()?.at(-1)?.toLevel, format: 'number' },
+  // Niveau d'affinité max (longueur de la courbe, niveau 1 à n) : heroes-growth/labels.ts:281.
+  'affinity-max-level': {
+    get: () => getHeroGrowth().affinityCurve.length || undefined,
+    format: 'number',
+  },
+  // Points d'affinité cumulés pour le niveau 10 (déblocage de l'EE) : heroes-growth/labels.ts:256.
+  'affinity-points-level-10': { get: () => getHeroGrowth().affinityCurve[9], format: 'number' },
 
   // --- Équipement ---------------------------------------------------------
   // Niveau d'amélioration max : gear/labels.ts:154, :344, :571, :587, :619 ;
