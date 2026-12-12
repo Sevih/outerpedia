@@ -68,12 +68,9 @@ describe.skipIf(!existsSync(GENERATED))('game-config.json committé', () => {
     expect(Object.values(file.config).every(Number.isInteger)).toBe(true);
   });
 
-  it('valeurs citées par les guides (1.11.802)', () => {
-    expect(read().config).toMatchObject({
-      MAX_CHARACTER_LEVEL: 120,
-      EXPLORATION_REQUIRE_STAMINA: 30,
-      AETHER_BASIC_TIME: 720,
-      CHAOS_EQUIP_MAX_DURABILITY: 6,
-    });
+  // Pas de valeurs épinglées : le fichier suit les patchs (R-087). L'égalité
+  // avec la table est vérifiée par le test « rejoint à GameConfigTemplet ».
+  it('valeurs entières positives', () => {
+    expect(Object.values(read().config).every((v) => Number.isInteger(v) && v > 0)).toBe(true);
   });
 });
