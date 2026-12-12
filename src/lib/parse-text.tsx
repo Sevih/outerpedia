@@ -8,7 +8,9 @@
  * « Core-Fused Passive », core-fusion uniquement ; cf. SKILL_SHORTHAND), {EE/perso},
  * {L/label|/chemin}, {I-W|A|T/nom} (équipement par nom EN → lien vers la page
  * détail), {I-I/nom} (item générique du catalogue), {AS/nom} (set d'armure,
- * tooltip 2P/4P). Le tag restant ({SKB/…} — skills de boss) est rendu en texte
+ * tooltip 2P/4P), {U/ContentType} (condition de déblocage lue dans
+ * `unlock-content.json` : « S1H-1-5 "Gustav, Once Again" », suit les tables à
+ * chaque patch). Le tag restant ({SKB/…} — skills de boss) est rendu en texte
  * stylé neutre en attendant l'extraction du domaine monstres (portage guides).
  *
  * Une clé inconnue s'affiche en ROUGE (inchangé) : c'est un signal d'erreur
@@ -47,6 +49,7 @@ import type { PassiveRef, Skill, LangDict } from '@contracts';
 import { getSkills } from '@/lib/data/skills';
 import { getEquipmentEe } from '@/lib/data/equipment-ee';
 import { getCatalog } from '@/lib/data/items';
+import { unlockConditionText } from '@/lib/data/unlock-content';
 
 const SKILLS = getSkills();
 const EE: Record<string, { name: LangDict }> = getEquipmentEe();
@@ -573,6 +576,13 @@ const TAG_MAP: Record<string, TagHandler> = {
   'I-T': (v, ctx, k) => equipmentChip('talisman', v, ctx, k),
   'I-I': (v, ctx, k) => itemChip(v, ctx, k),
   AS: (v, ctx, k) => setChip(v, ctx, k),
+  // Condition de déblocage d'un contenu, en texte simple : elle se lit comme
+  // si elle était tapée, mais suit les tables à chaque patch.
+  U: (v, ctx, k) => {
+    const text = unlockConditionText(v, ctx.lang);
+    if (!text) return unknownRef(v, `{U/${v}}`, ctx, k);
+    return <span key={k}>{text}</span>;
+  },
   // Restant : différé (rendu neutre, pas une erreur de contenu) — les skills
   // de boss attendent l'extraction du domaine monstres (portage des guides).
   SKB: (v, _ctx, k) => pendingChip(v, k),
@@ -580,7 +590,7 @@ const TAG_MAP: Record<string, TagHandler> = {
 
 /** Forme d'une balise inline — exportée pour le test de parité entre langues
  * (`data/inline-tag-parity.test.ts`), qui doit compter ce que le rendu voit. */
-export const TAG_REGEX = /\{((?:[BDSCEPL])|EE|AS|SKB|SK|I-(?:W|A|T|I))\/([^}]+)\}/g;
+export const TAG_REGEX = /\{((?:[BDSCEPLU])|EE|AS|SKB|SK|I-(?:W|A|T|I))\/([^}]+)\}/g;
 
 // --- Contrôle des tags (outil admin) -------------------------------------------
 
@@ -667,6 +677,10 @@ function checkTag(
     }
     case 'AS':
       return findSet(v, 'en') ? { ok: true } : { ok: false, reason: 'set inconnu' };
+    case 'U':
+      return unlockConditionText(v, 'en')
+        ? { ok: true }
+        : { ok: false, reason: 'contenu de déblocage inconnu' };
     case 'SKB':
       return { ok: true }; // différé (domaine monstres) — rendu neutre, pas une erreur
     case 'I-W':
@@ -690,9 +704,16 @@ function checkTag(
  * quasi-totalité des cas (`{P/Delta}` → « Delta », `{L/label|/chemin}` →
  * « label », `{E/fire}` → « fire »). Approximation lisible et fidèle, sans
  * résolution : un schéma n'a pas besoin d'icônes ni de tooltips.
+ *
+ * Exception, `{U/ContentType}` : sa valeur est un code, pas un nom. Avec `lang`,
+ * il devient la condition en texte (« S1H-1-5 "Gustav, Once Again" ») ; sans
+ * langue, le code reste.
  */
-export function plainInlineText(text: string): string {
+export function plainInlineText(text: string, lang?: Lang): string {
   return text
+    .replace(/\{U\/([^}]+)\}/g, (...m: string[]) =>
+      lang ? (unlockConditionText(m[1], lang) ?? m[1]) : m[1],
+    )
     .replace(/\{[A-Z-]+\/([^}|]*)(?:\|[^}]*)?\}/g, '$1')
     .replace(/\s{2,}/g, ' ')
     .trim();
@@ -916,6 +937,10 @@ function resolveSegment(type: string, value: string, lang: Lang, t: TFunction): 
         href: localePath(lang, `/equipment/${set.slug}`),
       };
     }
+    case 'U': {
+      const text = unlockConditionText(value, lang);
+      return text ? { t: 'text', s: text } : unknown();
+    }
     case 'SKB':
       // Différé (skills de boss) : rendu neutre stylé, comme `pendingChip`.
       return { t: 'icon', label: value.split('|')[0], color: 'text-equipment', underline: true };
@@ -941,7 +966,9 @@ export function resolveInlineSegments(text: string, ctx: ParseCtx): InlineSegmen
     });
   };
   let last = 0;
-  for (const m of text.matchAll(/\{((?:[BDSCEPL])|EE|AS|SKB|SK|I-(?:W|A|T|I))\/([^}]+)\}/g)) {
+  // Même motif que le rendu (`TAG_REGEX`), copie neuve : `matchAll` sur une
+  // regex globale partagée dépendrait de son `lastIndex`.
+  for (const m of text.matchAll(new RegExp(TAG_REGEX.source, 'g'))) {
     const at = m.index ?? 0;
     if (at > last) pushText(text.slice(last, at));
     segments.push(resolveSegment(m[1], m[2], ctx.lang, ctx.t));

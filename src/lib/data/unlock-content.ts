@@ -3,6 +3,8 @@
  * Donnée générée → import statique figé (même choix que characters.ts).
  */
 import type { UnlockEntry } from '@contracts';
+import type { Lang } from '@/lib/i18n/config';
+import { lRec } from '@/lib/i18n/localize';
 import unlockData from '@data/generated/unlock-content.json';
 
 const ENTRIES = (unlockData as { entries: UnlockEntry[] }).entries;
@@ -19,4 +21,51 @@ export function getUnlockEntry(contentType: string): UnlockEntry | undefined {
     for (const e of ENTRIES) if (!byType.has(e.contentType)) byType.set(e.contentType, e);
   }
   return byType.get(contentType);
+}
+
+// --- Condition de déblocage en texte (tag `{U/<ContentType>}`) ---------------
+
+/** Guillemets d'un titre de stage, comme dans les guides de chaque langue. */
+const QUOTES: Record<Lang, [string, string]> = {
+  en: ['"', '"'],
+  fr: ['« ', ' »'],
+  es: ['«', '»'],
+  jp: ['「', '」'],
+  kr: ['「', '」'],
+  zh: ['「', '」'],
+};
+
+/** jp et zh collent le titre au code du stage ; les autres langues l'espacent. */
+const GLUE: Record<Lang, string> = { en: ' ', fr: ' ', es: ' ', jp: '', kr: ' ', zh: '' };
+
+/** Plusieurs lignes de condition = l'une OU l'autre (comme le guide Unlocking Content). */
+const OR: Record<Lang, string> = {
+  en: ' or ',
+  fr: ' ou ',
+  es: ' o ',
+  jp: ' または ',
+  kr: ' 또는 ',
+  zh: ' 或 ',
+};
+
+/**
+ * Condition de déblocage d'un ContentType en texte, dans la langue de la page :
+ * le code du stage puis son titre officiel entre les guillemets de la langue
+ * (« S1H-1-5 "Gustav, Once Again" »). Plusieurs conditions se lisent « A ou B ».
+ * Un stage sans code rend son titre seul. `undefined` : ContentType inconnu ou
+ * sans condition lisible (le tag s'affiche alors en rouge).
+ */
+export function unlockConditionText(contentType: string, lang: Lang): string | undefined {
+  const entry = getUnlockEntry(contentType.trim());
+  if (!entry) return undefined;
+  const [open, close] = QUOTES[lang];
+  const parts = entry.requirements
+    .map((r) => {
+      const name = lRec(r.dungeonName, lang);
+      const title = name ? `${open}${name}${close}` : '';
+      if (r.stage && title) return `${r.stage}${GLUE[lang]}${title}`;
+      return r.stage ?? title;
+    })
+    .filter(Boolean);
+  return parts.length ? parts.join(OR[lang]) : undefined;
 }
