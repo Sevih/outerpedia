@@ -365,6 +365,15 @@ describe('characters-list.json — invariants', () => {
     expect(entries.some(([, c]) => c.damageScaling === 'def')).toBe(true);
   });
 
+  // Régression 12/12 : filtre « Chain Passive » + « WG damage » vide alors que
+  // la chaîne de Monad Eva affiche la chip WG (BT_WG_REVERSE_HEAL sans texte,
+  // nommé par le pont curé par type).
+  it('Monad Eva (2000084) : WEAKNESS_GAUGE_DAMAGE en chainPassive', () => {
+    expect(list['2000084']?.effectsBySource.chainPassive?.debuff).toContain(
+      'WEAKNESS_GAUGE_DAMAGE',
+    );
+  });
+
   it('teamBonuses dans le vocabulaire STAT_ICON', () => {
     const bad: string[] = [];
     for (const [id, c] of entries) {

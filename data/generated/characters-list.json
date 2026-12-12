@@ -432,7 +432,7 @@
       "BT_STAT|ST_ATK",
       "BT_STAT|ST_PIERCE_POWER_RATE"
     ],
-    "debuff": ["BT_DOT_BLEED", "BT_REMOVE_BUFF", "DETONATE"],
+    "debuff": ["BT_DOT_BLEED", "BT_REMOVE_BUFF", "DETONATE", "WEAKNESS_GAUGE_DAMAGE"],
     "effectsBySource": {
       "s1": {
         "buff": ["BT_ACTION_GAUGE"],
@@ -455,6 +455,10 @@
       "dualAttack": {
         "buff": [],
         "debuff": ["BT_DOT_BLEED"]
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       },
       "exclusiveEquip": {
         "buff": ["BT_ADDITIVE_TURN"],
@@ -585,6 +589,10 @@
       },
       "dualAttack": {
         "buff": ["BT_ACTION_GAUGE"],
+        "debuff": []
+      },
+      "chainPassive": {
+        "buff": ["ELEMENTAL_ADVANTAGE"],
         "debuff": []
       }
     },
@@ -1314,7 +1322,7 @@
       "BT_REMOVE_DEBUFF",
       "BT_STAT|ST_BUFF_CHANCE"
     ],
-    "debuff": ["BT_STAT|ST_ATK", "BT_STAT|ST_SPEED"],
+    "debuff": ["BT_FIXED_DAMAGE", "BT_STAT|ST_ATK", "BT_STAT|ST_SPEED"],
     "effectsBySource": {
       "s1": {
         "buff": [],
@@ -1335,6 +1343,10 @@
       "exclusiveEquip": {
         "buff": ["BT_AP_CHARGE"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       }
     },
     "teamBonuses": ["CHC"]
@@ -1578,7 +1590,7 @@
       "GAIN_ACTION_POINTS",
       "SELFISH_GOD"
     ],
-    "debuff": ["BT_STONE", "INSTANT_DEATH"],
+    "debuff": ["BT_FIXED_DAMAGE", "BT_STONE", "INSTANT_DEATH"],
     "effectsBySource": {
       "s1": {
         "buff": ["BT_ADDITIVE_TURN", "BT_BARRIER", "BT_STAT|ST_DEF"],
@@ -1599,6 +1611,10 @@
       "exclusiveEquip": {
         "buff": ["BT_AP_CHARGE"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       }
     },
     "teamBonuses": ["DEF"]
@@ -1759,7 +1775,7 @@
       "DAMAGE_INCREASE",
       "DOLL_GARDENS_CARETAKER"
     ],
-    "debuff": ["BT_DEATH_IR"],
+    "debuff": ["BT_DEATH_IR", "WEAKNESS_GAUGE_DAMAGE"],
     "effectsBySource": {
       "s1": {
         "buff": [
@@ -1787,6 +1803,10 @@
       "exclusiveEquip": {
         "buff": ["BT_AP_CHARGE", "DOLL_GARDENS_CARETAKER"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
     "teamBonuses": ["CHC"]
@@ -1905,7 +1925,7 @@
       "BT_STAT|ST_PIERCE_POWER_RATE",
       "SHOW_YOUR_LOYALTY"
     ],
-    "debuff": ["BT_FIXED_DAMAGE", "EXTINCTION"],
+    "debuff": ["BT_FIXED_DAMAGE", "EXTINCTION", "WEAKNESS_GAUGE_DAMAGE"],
     "effectsBySource": {
       "s2": {
         "buff": [
@@ -1924,6 +1944,10 @@
       "ultimate": {
         "buff": [],
         "debuff": ["EXTINCTION"]
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
     "teamBonuses": [],
@@ -2126,7 +2150,7 @@
   },
   "2000069": {
     "buff": ["BT_STAT|ST_SPEED", "BT_UNDEAD"],
-    "debuff": ["BT_ACTION_GAUGE", "BT_STUN"],
+    "debuff": ["BT_ACTION_GAUGE", "BT_FIXED_DAMAGE", "BT_STUN"],
     "effectsBySource": {
       "s1": {
         "buff": [],
@@ -2143,6 +2167,10 @@
       "dualAttack": {
         "buff": [],
         "debuff": ["BT_ACTION_GAUGE"]
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       },
       "exclusiveEquip": {
         "buff": ["BT_UNDEAD"],
@@ -2338,7 +2366,13 @@
       "DESTROYERS_PUNISHMENT",
       "UNCOUNTERABLE"
     ],
-    "debuff": ["BT_COOL_CHARGE", "BT_REMOVE_BUFF", "BT_SEALED_RECEIVE_HEAL", "BT_STAT|ST_DEF"],
+    "debuff": [
+      "BT_COOL_CHARGE",
+      "BT_FIXED_DAMAGE",
+      "BT_REMOVE_BUFF",
+      "BT_SEALED_RECEIVE_HEAL",
+      "BT_STAT|ST_DEF"
+    ],
     "effectsBySource": {
       "s1": {
         "buff": [],
@@ -2355,6 +2389,10 @@
       "dualAttack": {
         "buff": [],
         "debuff": ["BT_COOL_CHARGE"]
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       }
     },
     "teamBonuses": ["ATK"]
@@ -2496,7 +2534,13 @@
   },
   "2000080": {
     "buff": ["BT_CONTINU_HEAL", "BT_COOL_CHARGE", "BT_CP_CHARGE", "BT_STAT|ST_COUNTER_RATE"],
-    "debuff": ["BT_COOL_CHARGE", "BT_REMOVE_BUFF", "BT_STAT|ST_BUFF_RESIST", "BT_STAT|ST_DEF"],
+    "debuff": [
+      "BT_COOL_CHARGE",
+      "BT_FIXED_DAMAGE",
+      "BT_REMOVE_BUFF",
+      "BT_STAT|ST_BUFF_RESIST",
+      "BT_STAT|ST_DEF"
+    ],
     "effectsBySource": {
       "s1": {
         "buff": ["BT_COOL_CHARGE"],
@@ -2509,6 +2553,10 @@
       "ultimate": {
         "buff": ["BT_CONTINU_HEAL", "BT_CP_CHARGE"],
         "debuff": ["BT_COOL_CHARGE"]
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       },
       "exclusiveEquip": {
         "buff": [],
@@ -2641,7 +2689,7 @@
       "DUAL_ATTACK_X2",
       "UNCOUNTERABLE"
     ],
-    "debuff": ["BT_SEAL_ADDITIVE_ATTACK"],
+    "debuff": ["BT_SEAL_ADDITIVE_ATTACK", "WEAKNESS_GAUGE_DAMAGE"],
     "effectsBySource": {
       "s2": {
         "buff": ["BT_AGILE_RESPONSE", "BT_EXTEND_DEBUFF", "UNCOUNTERABLE"],
@@ -2660,6 +2708,10 @@
           "DUAL_ATTACK_X2"
         ],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
     "teamBonuses": ["HP"]
@@ -2695,6 +2747,10 @@
       "dualAttack": {
         "buff": ["BT_ACTION_GAUGE"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
     "teamBonuses": []
@@ -2731,7 +2787,7 @@
         "debuff": ["BT_DOT_CURSE", "DETONATE", "DISCHARGE_AP"]
       },
       "chainPassive": {
-        "buff": [],
+        "buff": ["HEAVY_STRIKE"],
         "debuff": ["BT_DOT_CURSE"]
       },
       "dualAttack": {
@@ -2884,6 +2940,7 @@
     "debuff": [
       "BT_COOL_CHARGE",
       "BT_EXTEND_BUFF",
+      "BT_FIXED_DAMAGE",
       "BT_REMOVE_BUFF",
       "BT_SEALED",
       "BT_SILENCE",
@@ -2911,6 +2968,10 @@
       "exclusiveEquip": {
         "buff": ["BT_COOL_CHARGE"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": ["HEAVY_STRIKE"],
+        "debuff": ["BT_FIXED_DAMAGE"]
       }
     },
     "teamBonuses": ["EFF"],
@@ -3108,7 +3169,7 @@
   },
   "2000097": {
     "buff": ["BT_ACTION_GAUGE", "BT_ADDITIVE_ATTACK", "BT_COOL_CHARGE", "BT_STAT|ST_SPEED"],
-    "debuff": ["BT_SEALED"],
+    "debuff": ["BT_FIXED_DAMAGE", "BT_SEALED"],
     "effectsBySource": {
       "s1": {
         "buff": ["BT_ACTION_GAUGE", "BT_COOL_CHARGE"],
@@ -3121,6 +3182,10 @@
       "ultimate": {
         "buff": ["BT_ACTION_GAUGE"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       }
     },
     "teamBonuses": ["SPD"]
@@ -3195,7 +3260,7 @@
       "ETHER_BOOST",
       "INCREASED_RESILIENCE"
     ],
-    "debuff": [],
+    "debuff": ["WEAKNESS_GAUGE_DAMAGE"],
     "effectsBySource": {
       "s1": {
         "buff": ["BT_ACTION_GAUGE", "BT_AP_CHARGE", "BT_COOL_CHARGE", "BT_STAT|ST_BUFF_RESIST"],
@@ -3212,6 +3277,10 @@
       "exclusiveEquip": {
         "buff": ["BT_REMOVE_DEBUFF", "BT_STAT|ST_BUFF_RESIST"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
     "teamBonuses": ["SPD"]
@@ -3348,7 +3417,7 @@
       "BT_STAT|ST_SPEED",
       "UNCOUNTERABLE"
     ],
-    "debuff": ["BT_STAT|ST_DEF", "UNIQUE_RESOURCE_DOWN"],
+    "debuff": ["BT_FIXED_DAMAGE", "BT_STAT|ST_DEF", "UNIQUE_RESOURCE_DOWN"],
     "effectsBySource": {
       "s1": {
         "buff": ["BT_ACTION_GAUGE"],
@@ -3369,13 +3438,17 @@
       "exclusiveEquip": {
         "buff": ["BT_EXTEND_BUFF", "UNCOUNTERABLE"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       }
     },
     "teamBonuses": ["DMG UP%"]
   },
   "2000106": {
     "buff": ["BT_ACTION_GAUGE", "BT_COOL_CHARGE", "BT_STAT|ST_DEF", "BT_STAT|ST_PIERCE_POWER_RATE"],
-    "debuff": ["BT_FIXED_DAMAGE", "BT_REMOVE_BUFF"],
+    "debuff": ["BT_FIXED_DAMAGE", "BT_REMOVE_BUFF", "WEAKNESS_GAUGE_DAMAGE"],
     "effectsBySource": {
       "s1": {
         "buff": [],
@@ -3392,6 +3465,10 @@
       "dualAttack": {
         "buff": [],
         "debuff": ["BT_REMOVE_BUFF"]
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
     "teamBonuses": ["DMG RED%"],
@@ -3543,6 +3620,14 @@
         "buff": ["BT_ADDITIVE_TURN", "BT_CP_CHARGE"],
         "debuff": ["BT_AP_CHARGE", "BT_STAT|ST_DEF"]
       },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
+      },
+      "dualAttack": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
+      },
       "exclusiveEquip": {
         "buff": ["BT_ACTION_GAUGE"],
         "debuff": []
@@ -3620,7 +3705,8 @@
       "BT_ACTION_GAUGE",
       "BT_FIXED_DAMAGE",
       "BT_REDISTRIBUTE_BUFF",
-      "SPATIAL_DISTORTION_ENEMY"
+      "SPATIAL_DISTORTION_ENEMY",
+      "WEAKNESS_GAUGE_DAMAGE"
     ],
     "effectsBySource": {
       "s1": {
@@ -3634,6 +3720,14 @@
       "ultimate": {
         "buff": ["SPATIAL_DISTORTION_SELF", "UNCOUNTERABLE"],
         "debuff": ["BT_FIXED_DAMAGE", "BT_REDISTRIBUTE_BUFF", "SPATIAL_DISTORTION_ENEMY"]
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
+      },
+      "dualAttack": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       },
       "exclusiveEquip": {
         "buff": ["BT_ACTION_GAUGE"],
@@ -3653,7 +3747,7 @@
       "BT_IMMUNE",
       "BT_REMOVE_DEBUFF"
     ],
-    "debuff": ["BT_FREEZE", "BT_SILENCE"],
+    "debuff": ["BT_FREEZE", "BT_SILENCE", "WEAKNESS_GAUGE_DAMAGE"],
     "effectsBySource": {
       "s1": {
         "buff": ["BT_AP_CHARGE", "BT_CALL_BACKUP", "BT_IMMUNE", "BT_REMOVE_DEBUFF"],
@@ -3666,6 +3760,10 @@
       "ultimate": {
         "buff": ["BT_BARRIER", "BT_IMMUNE", "BT_REMOVE_DEBUFF"],
         "debuff": ["BT_SILENCE"]
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       },
       "exclusiveEquip": {
         "buff": ["BT_ACTION_GAUGE"],
@@ -3688,7 +3786,7 @@
       "RUSH",
       "UNCOUNTERABLE"
     ],
-    "debuff": ["BT_ACTION_GAUGE", "BT_EXTEND_BUFF", "WEAKNESS_GAUGE_DAMAGE"],
+    "debuff": ["BT_ACTION_GAUGE", "BT_EXTEND_BUFF", "BT_FIXED_DAMAGE", "WEAKNESS_GAUGE_DAMAGE"],
     "effectsBySource": {
       "s1": {
         "buff": ["DAMAGE_INCREASE", "UNCOUNTERABLE"],
@@ -3705,6 +3803,10 @@
       "dualAttack": {
         "buff": ["BT_ACTION_GAUGE"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": ["BT_ACTION_GAUGE"],
+        "debuff": ["BT_FIXED_DAMAGE"]
       },
       "exclusiveEquip": {
         "buff": ["BT_ACTION_GAUGE", "BT_EXTEND_DEBUFF"],
@@ -3778,6 +3880,10 @@
       "exclusiveEquip": {
         "buff": ["UNCOUNTERABLE"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
     "teamBonuses": ["CHD"]
@@ -3868,7 +3974,7 @@
       "BT_STAT|ST_ATK",
       "BT_STAT|ST_SPEED"
     ],
-    "debuff": ["BT_SEALED", "BT_SILENCE", "WEAKNESS_GAUGE_DAMAGE"],
+    "debuff": ["BT_FIXED_DAMAGE", "BT_SEALED", "BT_SILENCE", "WEAKNESS_GAUGE_DAMAGE"],
     "effectsBySource": {
       "s1": {
         "buff": ["BT_ACTION_GAUGE", "BT_COOL_CHARGE", "BT_STAT|ST_ATK"],
@@ -3881,6 +3987,10 @@
       "ultimate": {
         "buff": ["BT_ACTION_GAUGE", "BT_STAT|ST_ATK"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       }
     },
     "teamBonuses": ["SPD"]
@@ -3932,6 +4042,14 @@
       "s1": {
         "buff": ["BT_COOL_CHARGE"],
         "debuff": ["BT_FIXED_DAMAGE", "WEAKNESS_GAUGE_DAMAGE"]
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
+      },
+      "dualAttack": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       },
       "exclusiveEquip": {
         "buff": ["BT_STAT|ST_COUNTER_RATE"],
@@ -3988,6 +4106,10 @@
       "dualAttack": {
         "buff": ["BT_ACTION_GAUGE"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
     "teamBonuses": []
@@ -4021,6 +4143,10 @@
       "dualAttack": {
         "buff": ["BT_ACTION_GAUGE", "GIFT_BOX"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       },
       "exclusiveEquip": {
         "buff": ["BT_ACTION_GAUGE"],
@@ -4072,12 +4198,16 @@
       "dualAttack": {
         "buff": ["BT_ACTION_GAUGE"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       }
     },
     "teamBonuses": ["CHC", "PEN%"]
   },
   "2700003": {
-    "buff": ["BT_ACTION_GAUGE", "BT_COOL_CHARGE", "BT_STAT|ST_SPEED"],
+    "buff": ["BT_ACTION_GAUGE", "BT_COOL_CHARGE", "BT_STAT|ST_SPEED", "ELEMENTAL_ADVANTAGE"],
     "debuff": ["BT_ACTION_GAUGE", "BT_FREEZE", "WEAKNESS_GAUGE_DAMAGE"],
     "effectsBySource": {
       "s1": {
@@ -4091,6 +4221,14 @@
       "ultimate": {
         "buff": ["BT_STAT|ST_SPEED"],
         "debuff": ["BT_ACTION_GAUGE", "BT_FREEZE"]
+      },
+      "chainPassive": {
+        "buff": ["ELEMENTAL_ADVANTAGE"],
+        "debuff": []
+      },
+      "dualAttack": {
+        "buff": [],
+        "debuff": ["BT_ACTION_GAUGE"]
       }
     },
     "teamBonuses": []
@@ -4161,6 +4299,10 @@
       "dualAttack": {
         "buff": ["BT_STAT|ST_CRITICAL_DMG_RATE"],
         "debuff": []
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
     "teamBonuses": ["CHD"]
@@ -4175,7 +4317,13 @@
       "BT_STAT|ST_BUFF_RESIST",
       "UNCOUNTERABLE"
     ],
-    "debuff": ["BT_ACTION_GAUGE", "BT_SEALED", "BT_STEAL_BUFF", "INCREASED_DAMAGE_TAKEN"],
+    "debuff": [
+      "BT_ACTION_GAUGE",
+      "BT_FIXED_DAMAGE",
+      "BT_SEALED",
+      "BT_STEAL_BUFF",
+      "INCREASED_DAMAGE_TAKEN"
+    ],
     "effectsBySource": {
       "s1": {
         "buff": ["BT_ACTION_GAUGE", "BT_CALL_BACKUP"],
@@ -4192,6 +4340,10 @@
       "dualAttack": {
         "buff": [],
         "debuff": ["BT_STEAL_BUFF"]
+      },
+      "chainPassive": {
+        "buff": [],
+        "debuff": ["BT_FIXED_DAMAGE"]
       },
       "exclusiveEquip": {
         "buff": ["BT_ACTION_GAUGE"],
