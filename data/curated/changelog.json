@@ -1,5 +1,42 @@
 [
   {
+    "id": "ff1ce5e7",
+    "date": "2026-12-12",
+    "type": "guide",
+    "title": {
+      "en": "Very Hard: Gustav",
+      "jp": "超難：グスタフ",
+      "kr": "매우 어려움: 구스타프",
+      "zh": "极难：古斯塔夫",
+      "fr": "Très difficile : Gustav",
+      "es": "Muy difícil: Gustav"
+    },
+    "content": {
+      "en": [
+        "New Very Hard guide for Origin Story Season 1, Episode 1 (1-5): Gustav, with mechanics, Regional Resonance, recommended characters and boss stats."
+      ],
+      "jp": [
+        "『Origin Story』シーズン1、エピソード1（1-5）：グスタフの「Very Hard」攻略ガイド。メカニクス、リージョナル・レゾナンス、推奨キャラクター、ボスのステータスを掲載。"
+      ],
+      "kr": [
+        "‘오리진 스토리’ 시즌 1, 에피소드 1 (1-5): 구스타프에 대한 새로운 ‘매우 어려움’ 난이도 공략 가이드로, 메커니즘, 지역 공명, 추천 캐릭터 및 보스 스탯 정보가 포함되어 있습니다."
+      ],
+      "zh": [
+        "《起源故事》第一季第一集（1-5）全新“极难”难度攻略：古斯塔夫，包含机制说明、区域共鸣、推荐角色及BOSS属性。"
+      ],
+      "fr": [
+        "Nouveau guide « Très difficile » pour « Origin Story », saison 1, épisode 1 (1-5) : Gustav, avec les mécanismes, la « Résonance régionale », les personnages recommandés et les statistiques du boss."
+      ],
+      "es": [
+        "Nueva guía del nivel «Muy difícil» para «Origin Story», temporada 1, episodio 1 (1-5): Gustav, con mecánicas, «Resonancia regional», personajes recomendados y estadísticas del jefe."
+      ]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/adventure/s1vh-1-5"
+    }
+  },
+  {
     "id": "89fb6d1c",
     "date": "2026-12-11",
     "type": "guide",
