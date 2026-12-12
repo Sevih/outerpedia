@@ -1551,11 +1551,11 @@ export const LABELS = {
     es: 'Cómo obtener el Equipo del Caos',
   },
   chaos_obtainRift: {
-    en: 'Chaos Rift (unlocked by clearing Origin Story Season 1, Very Hard, S1H-10-5 "Because, I Wanted to See You."): clearing waves gives Chaos Reactors, Chaos Modules and Astral Prisms.',
-    jp: 'カオスリフト（オリジンストーリー シーズン1 ベリーハード S1H-10-5「あなたに会いたくて」をクリアすると解放）：ウェーブをクリアすると、カオスリアクター、カオスモジュール、アストラルプリズムを獲得できます。',
-    kr: '카오스 리프트(오리진 스토리 시즌 1 베리 하드 S1H-10-5 「당신을 만나고 싶어서」를 클리어하면 개방): 웨이브를 클리어하면 카오스 리액터, 카오스 모듈, 아스트럴 프리즘을 획득합니다.',
-    zh: '混沌裂隙（通关起源剧情第1季极难 S1H-10-5「因为想与你相见」后解锁）：通关波次可获得混沌反应器、混沌模块和星界棱镜。',
-    fr: "Faille du chaos (débloquée en terminant S1H-10-5 « Parce que je voulais te voir. » de l'Histoire Origin Saison 1 en Très difficile) : chaque vague terminée donne des Réacteurs, des Modules et des prismes astraux.",
-    es: 'Grieta del Caos (se desbloquea al completar S1H-10-5 «Porque quería verte.» de la Historia Origen Temporada 1 en Muy difícil): superar oleadas otorga Reactores, Módulos y prismas astrales.',
+    en: 'Chaos Rift (unlocked by clearing Origin Story Season 1, Very Hard, S1H-1-5 "Gustav, Once Again"): clearing waves gives Chaos Reactors, Chaos Modules and Astral Prisms.',
+    jp: 'カオスリフト（オリジンストーリー シーズン1 ベリーハード S1H-1-5「グスタフ、再会」をクリアすると解放）：ウェーブをクリアすると、カオスリアクター、カオスモジュール、アストラルプリズムを獲得できます。',
+    kr: '카오스 리프트(오리진 스토리 시즌 1 베리 하드 S1H-1-5 「구스타프, 다시」를 클리어하면 개방): 웨이브를 클리어하면 카오스 리액터, 카오스 모듈, 아스트럴 프리즘을 획득합니다.',
+    zh: '混沌裂隙（通关起源剧情第1季极难 S1H-1-5「再次，古斯塔夫」后解锁）：通关波次可获得混沌反应器、混沌模块和星界棱镜。',
+    fr: "Faille du chaos (débloquée en terminant S1H-1-5 « Gustav, encore une fois » de l'Histoire Origin Saison 1 en Très difficile) : chaque vague terminée donne des Réacteurs, des Modules et des prismes astraux.",
+    es: 'Grieta del Caos (se desbloquea al completar S1H-1-5 «Gustav, de Nuevo» de la Historia Origen Temporada 1 en Muy difícil): superar oleadas otorga Reactores, Módulos y prismas astrales.',
   },
 } satisfies Record<string, LocalizedText>;
