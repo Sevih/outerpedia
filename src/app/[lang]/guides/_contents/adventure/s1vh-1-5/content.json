@@ -10,10 +10,10 @@
   "tips": [
     {
       "en": "This boss hits like a truck, so a mono {E/Water} team is recommended.",
-      "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Water}の単一属性チームが推奨されます。",
+      "jp": "このボスの攻撃はトラックに轢かれたような衝撃なので、{E/Water}の単一属性チームが推奨されます。",
       "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Water}으로만 구성된 팀을 구성하는 것이 좋습니다.",
-      "zh": "这个BOSS的攻击力极强，因此建议使用纯{E/Water}队伍。",
-      "fr": "Ce boss frappe très fort, c'est pourquoi il est recommandé d'opter pour une équipe mono-{E/Water}.",
+      "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Water}队伍。",
+      "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Water}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo mono{E/Water}."
     },
     {
@@ -33,7 +33,12 @@
       "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Water}. El {D/BT_WG_DMG} adicional debería ayudarte."
     },
     {
-      "en": "Having a {E/Water} {C/Defender} as frontline will prevent the boss from {B/BT_COOL_CHARGE} its ult."
+      "en": "Having a {E/Water} {C/Defender} as frontline will prevent the boss from {B/BT_COOL_CHARGE} its ult.",
+      "jp": "{E/Water}の{C/Defender}を最前線に配置すれば、ボスがアルティメット{B/BT_COOL_CHARGE}させるのを防ぐことができます。",
+      "kr": "{E/Water}의 {C/Defender}을 전방에 배치하면 보스가 궁극기의 {B/BT_COOL_CHARGE}를 적용하지 못하게 됩니다.",
+      "zh": "让{E/Water}的{C/Defender}角色担任前排，可以防止BOSS的终极技能{B/BT_COOL_CHARGE}。",
+      "fr": "Placer un {E/Water} {C/Defender} en première ligne empêchera le boss de {B/BT_COOL_CHARGE}r la durée de recharge de son ultime.",
+      "es": "Tener un «{E/Water} de {C/Defender}» en primera línea impedirá que el jefe {B/BT_COOL_CHARGE}e su habilidad definitiva."
     }
   ],
   "recommended": [
