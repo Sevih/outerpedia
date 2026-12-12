@@ -1,15 +1,16 @@
 # Sources des faits du jeu écrits en dur (datagen, 12/12)
 
 Suite de [faits-du-jeu-en-dur.md](faits-du-jeu-en-dur.md), colonne « nouvelle table datagen ». Recherche en lecture
-seule dans `.gamedata/parsed` (804) et l'instantané 802 (`outerpedia-gamedata/parsed`), sans code ni build. Pour
+seule dans `.gamedata/parsed` (804) et l'instantané 802 (`outerpedia-gamedata/parsed`) ; deux générateurs en sont
+sortis ensuite (`game-config.json`, `ether-income.json`, sections marquées « Fait »). Pour
 chaque famille : table et colonnes, vérification sur un ou deux exemples, sortie `data/generated` qui pourrait
 l'accueillir, forme minimale pour le registre `{V/…}` du site ([tag-valeur-V.md](tag-valeur-V.md)).
 
 Écrit au fil de l'eau (quota court) : une famille sans section n'a pas encore été traitée.
 
-## Constat transversal : `GameConfigTemplet` a 200 clés, pas 18
+## Constat transversal : `GameConfigTemplet` a 214 clés, pas 18
 
-L'inventaire du site en voyait 18 (sans doute un parseur de colonnes). La table parsée en porte environ 200 (`ID`,
+L'inventaire du site en voyait 18 (sans doute un parseur de colonnes). La table parsée en porte 214 (`ID`,
 `ValueString`), dont beaucoup de faits des guides : `MAX_CHARACTER_LEVEL` 120, `MAX_USER_LEVEL` 70,
 `AETHER_BASIC_TIME` 720 (min), `EXPLORATION_REQUIRE_STAMINA` 30, `TOWER_SWEEP_STAMINA_COST` 500,
 `MAX_PLAY_COUNT_ELEMENTAL_TOWER` 10, `ADVENTURE_DUNGEON_ENTER_COUNT` 3, `NEED_STAMINA_LUCKY_BOX` 100,
@@ -56,16 +57,16 @@ Il n'y a pas de colonne « StaminaCost » : le coût d'un stage est `DungeonTemp
 `RequireValue` (5 252 lignes, mode dans `DungeonMode`). C'est déjà la règle de `very-hard.json` (`stamina` par stage,
 `datagen/generators/very-hard.ts:96`).
 
-| Fait du guide (`daily-stamina/labels.ts`)         | Source                                                                                      | Vérifié (804)                                                                          |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Terminus Isle « 30 Stamina/day »                  | `GameConfigTemplet.EXPLORATION_REQUIRE_STAMINA`                                             | 30 ✓                                                                                   |
-| Irregular « 20 Stamina/run (Pursuit, Very Hard) » | `IrregularChaseTemplet.OwnerStamina` (liste par `DungeonDifficult`), lignes de difficulté 3 | `0,14,20` : 20 ✓ (le 0 est le premier palier). `JoinStamina` `20,14,10` pour rejoindre |
-| Stage 12 « 36 Stamina per 3 bosses »              | `DungeonTemplet` `DM_RAID_1`, `RequireValue` des stages 12 (`5010x012`)                     | 12 × 3 = 36 ✓                                                                          |
-| Special Request stage 13 « 480 Stamina/day »      | `DM_RAID_1` / `DM_RAID_2` stage 13 (`50101013`, `50201013`…) : 16 par run                   | 16 ✓ ; le 480 est 16 × 30 runs, un choix du joueur, pas une table                      |
-| Story Hard « 50 Stamina/chapter »                 | `DM_NORMAL`, `RequireValue` 10 sur les stages de boss Hard                                  | non vérifié stage par stage (10 × 5 plausible)                                         |
-| Tower « 500+ Stamina/month »                      | `DM_TOWER*` 6 à 8 par étage ; `TOWER_SWEEP_STAMINA_COST` 500 (balayage)                     | estimation du guide, à laisser en dur                                                  |
-| Total « 510 (990 with Ecology Study) »            | somme 30 + 480 (+ 480)                                                                      | calcul du guide                                                                        |
-| Stamina max du compte (si cité)                   | `ExpAccountTemplet.MaxStamina` / `AddStamina` par niveau (Lv 70 : 200, +140)                | —                                                                                      |
+| Fait du guide (`daily-stamina/labels.ts`)         | Source                                                                                      | Vérifié (804)                                                                                                                    |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Terminus Isle « 30 Stamina/day »                  | `GameConfigTemplet.EXPLORATION_REQUIRE_STAMINA`                                             | 30 ✓                                                                                                                             |
+| Irregular « 20 Stamina/run (Pursuit, Very Hard) » | `IrregularChaseTemplet.OwnerStamina` (liste par `DungeonDifficult`), lignes de difficulté 3 | `0,14,20` : 20 ✓ (le 0 est le premier palier). `JoinStamina` `20,14,10` pour rejoindre                                           |
+| Stage 12 « 36 Stamina per 3 bosses »              | `DungeonTemplet` `DM_RAID_1` / `DM_RAID_2`, `RequireValue` des stages 12                    | **écart** : 12 en `DM_RAID_1` (36 pour 3 ✓), 14 en `DM_RAID_2` (42 pour 3) ; le guide parle des boss d'armure, mode à identifier |
+| Special Request stage 13 « 480 Stamina/day »      | `DM_RAID_1` / `DM_RAID_2` stage 13 (`50101013`, `50201013`…) : 16 par run                   | 16 ✓ ; le 480 est 16 × 30 runs, un choix du joueur, pas une table                                                                |
+| Story Hard « 50 Stamina/chapter »                 | `DM_NORMAL`, `RequireValue` 10 sur les stages de boss Hard                                  | non vérifié stage par stage (10 × 5 plausible)                                                                                   |
+| Tower « 500+ Stamina/month »                      | `DM_TOWER*` 6 à 8 par étage ; `TOWER_SWEEP_STAMINA_COST` 500 (balayage)                     | estimation du guide, à laisser en dur                                                                                            |
+| Total « 510 (990 with Ecology Study) »            | somme 30 + 480 (+ 480)                                                                      | calcul du guide                                                                                                                  |
+| Stamina max du compte (si cité)                   | `ExpAccountTemplet.MaxStamina` / `AddStamina` par niveau (Lv 70 : 200, +140)                | —                                                                                                                                |
 
 Sortie proposée : **nouveau fichier `data/generated/stamina-costs.json`**, petit, par contenu et pas par stage :
 
@@ -73,13 +74,18 @@ Sortie proposée : **nouveau fichier `data/generated/stamina-costs.json`**, peti
 {
   "resVersion": "1.11.802",
   "exploration": 30,
-  "specialRequest": { "byStage": { "12": 12, "13": 16 } },
+  "specialRequest": {
+    "DM_RAID_1": { "byStage": { "12": 12, "13": 16 } },
+    "DM_RAID_2": { "byStage": { "12": 14, "13": 16 } }
+  },
   "irregularChase": { "owner": [0, 14, 20], "join": [20, 14, 10] },
   "storyHardBoss": 10,
   "towerSweep": 500
 }
 ```
 
+Coût par mode puis par stage : les deux Special Requests n'ont pas le même barème (`DM_RAID_1` : 8, 8, 10 ×5, 12 ×5,
+16 ; `DM_RAID_2` : 8, 10 ×5, 12 ×3, 14 ×3, 16, stages 1 à 13), et le guide ne cite que le premier pour le stage 12.
 Chaque valeur est une constante sur toutes les lignes du groupe : le générateur LÈVE si deux stages d'un même groupe
 divergent (ex. un stage 13 à 18), au lieu de publier une moyenne. Les pursuits de `IrregularChaseTemplet` ont trois
 barèmes (`0,10,15` / `0,12,18` / `0,14,20`, par `DungeonDifficult` 1 à 3) : garder la ligne de difficulté 3 ou les
@@ -171,7 +177,7 @@ l'un disparaît ou ne donne plus d'Ether, au lieu de publier 0. Avant de coder, 
 (Mission Event 30 / 20, présence 750 / 800, antiparticules 78 / 72 à 120).
 
 **Fait (`c737c602`, décision de sevih 13/12 00:27 : « on s'aligne sur les tables »)** :
-`datagen/generators/ether-income.ts` écrit `data/generated/ether-income.json`, une entrée par id de `data.ts`, dans
+`datagen/generators/ether-income.ts` écrit `data/generated/ether-income.json`, une entrée par source d'Ether, dans
 l'unité de la table : `daily.missions` 50, `weekly.missions` 150, `daily.missionEvent` 20 (par palier complet),
 `daily/weekly/monthly.freePack` 15 / 75 / 150 (par achat), `weekly.guildCheckin` `{ cycleDays: 7, ether: 150 }`,
 `monthly.checkin` `{ cycleDays: 15, ether: 400 }`, `daily.antiparticle` `{ accountLevel: 70, basePerHour: 3,
@@ -180,14 +186,14 @@ tranchés en faveur des tables. Pas encore promu.
 
 ## 5. Plafonds d'équipement restants
 
-| Fait du guide (`gear/labels.ts`)                           | Source                                                                                                                                                                | Vérifié                                                                               | Déjà généré                                           |
-| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| « Upgrade Level: from 0 to +10 (or +15 with Singularity) » | `ItemEnchantTemplet` ; Singularity `SingularityEquipEnchantTemplet`                                                                                                   | `enhance.json` : `maxEnhance` 10, `singularity.addLevels` 5 ✓                         | oui : `equipment/enhance.json`                        |
-| « Breakthrough: from T0 to T4 »                            | `ItemBreakLimitTemplet` `Price1..4` / `Factor1..4`                                                                                                                    | 4 paliers par (étoile, grade) ✓                                                       | oui : `equipment/breakLimits.json` (`factors.length`) |
-| « Star Level 1★ to 6★ », « Reforge Level 1★ to 6★ »        | `ItemBreakLimitTemplet.BasicStar` (1 à 6) ; reforge : `singularity.addReforge` 3 en plus                                                                              | étoiles 1 à 6 ✓                                                                       | en partie (`breakLimits` clés `étoile                 | grade`) |
-| « max 3 yellow segments » (4 pour quelques sources)        | `ItemSubOptionLevelTemplet` (16 lignes, 4 groupes ; `GameConfig.SUB_OPTION_GROUP_ID` = 4) : `Level` 0 à 3 = 1 à 4 segments jaunes, `Rate` (sur 1 000 000), `MaxCount` | voir « Segments jaunes » ci-dessous : 4/3/3/3 au tirage, 4/4/3/3 par récompense fixée | non                                                   |
-| Dimensional Supply 4/3/2/2 et 4/4/3/2                      | voir famille 3 (`RecruitItemRecipeTemplet`)                                                                                                                           | ✓                                                                                     | non                                                   |
-| Coût d'activation, chips, cartouches                       | `enhance.json.singularity` (`activation`, `steps`, `reroll`)                                                                                                          | —                                                                                     | oui                                                   |
+| Fait du guide (`gear/labels.ts`)                           | Source                                                                                                                                                                | Vérifié                                                                               | Déjà généré                                            |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| « Upgrade Level: from 0 to +10 (or +15 with Singularity) » | `ItemEnchantTemplet` ; Singularity `SingularityEquipEnchantTemplet`                                                                                                   | `enhance.json` : `maxEnhance` 10, `singularity.addLevels` 5 ✓                         | oui : `equipment/enhance.json`                         |
+| « Breakthrough: from T0 to T4 »                            | `ItemBreakLimitTemplet` `Price1..4` / `Factor1..4`                                                                                                                    | 4 paliers par (étoile, grade) ✓                                                       | oui : `equipment/breakLimits.json` (`factors.length`)  |
+| « Star Level 1★ to 6★ », « Reforge Level 1★ to 6★ »        | `ItemBreakLimitTemplet.BasicStar` (1 à 6) ; reforge : `singularity.addReforge` 3 en plus                                                                              | étoiles 1 à 6 ✓                                                                       | en partie (`breakLimits`, une clé par étoile et grade) |
+| « max 3 yellow segments » (4 pour quelques sources)        | `ItemSubOptionLevelTemplet` (16 lignes, 4 groupes ; `GameConfig.SUB_OPTION_GROUP_ID` = 4) : `Level` 0 à 3 = 1 à 4 segments jaunes, `Rate` (sur 1 000 000), `MaxCount` | voir « Segments jaunes » ci-dessous : 4/3/3/3 au tirage, 4/4/3/3 par récompense fixée | non                                                    |
+| Dimensional Supply 4/3/2/2 et 4/4/3/2                      | voir famille 3 (`RecruitItemRecipeTemplet`)                                                                                                                           | ✓                                                                                     | non                                                    |
+| Coût d'activation, chips, cartouches                       | `enhance.json.singularity` (`activation`, `steps`, `reroll`)                                                                                                          | —                                                                                     | oui                                                    |
 
 Sortie : **`equipment/enhance.json` et `breakLimits.json` suffisent** pour +10 / +15 / T4 / 6★ : seules des clés du
 registre manquent (`{V/gear-max-enhance}` = `maxEnhance`, `{V/gear-max-enhance-singularity}` = `maxEnhance +
@@ -242,7 +248,12 @@ l'afficher).
 | 3. Recrutement et mileage      | `RecruitGroupTemplet` (pity), `ProductTemplet` (mileage)                 | champs ajoutés à `recruit.json`                                         |
 | 4. Ether                       | missions, packs gratuits, présence de guilde ✓ ; 3 écarts                | nouveau `ether-income.json`, écarts à trancher avant                    |
 | 5. Équipement                  | `enhance.json`, `breakLimits.json` ; segments : voir « Segments jaunes » | rien de nouveau, des clés de registre                                   |
-| Transversal                    | `GameConfigTemplet` (200 clés)                                           | `game-config.json` à liste blanche, forme de `damage/config.json`       |
+| Transversal                    | `GameConfigTemplet` (214 clés)                                           | `game-config.json` à liste blanche, forme de `damage/config.json`       |
 
-Manque : « 150 supplies → 100 High-Precision Chips », « 0-5 % de jauge de départ », les montants d'Ether de la tour, du Joint et de Singularity,
-le pack 4/4/4/4 (expansion 126) est ignoré, inconnu en jeu.
+Manque :
+
+- « 150 supplies → 100 High-Precision Chips » (Dimensional Supply) : non trouvé ;
+- « 0-5 % de jauge de départ » : non trouvé dans les tables, à lire dans le code ;
+- les montants d'Ether de la tour, du Joint et de Singularity : non suivis.
+
+Le pack 4/4/4/4 (expansion 126) est ignoré : inconnu en jeu.
