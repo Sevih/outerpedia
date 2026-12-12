@@ -166,11 +166,7 @@ registre manquent (`{V/gear-max-enhance}` = `maxEnhance`, `{V/gear-max-enhance-s
 singularity.addLevels`, `{V/gear-max-breakthrough}` = `factors.length` commun à toutes les entrées). Ce sont des faits
 « faciles » au sens du site, pas une nouvelle table.
 
-Pour les segments jaunes, ajout optionnel dans `enhance.json` une fois la divergence tranchée :
-
-```json
-"subOptionLevels": { "maxYellow": 4, "maxYellowCount": 1, "rates": [31.67, 31.67, 31.67, 5] }
-```
+Pour les segments jaunes, voir la section suivante (forme proposée en fin de section).
 
 ### Segments jaunes : règle de sevih et sources (12/12 23:25)
 
@@ -194,7 +190,7 @@ pièces (événement, bannière d'équipement, cash shop) vont à **4/4/3/3**. L
 - **Bannière d'équipement (Dimensional Supply)** : `RecruitItemRecipeTemplet.SubOptionLevel_MIN/MAX` (famille 3),
   plafond `3,3,2,1` = 4/4/3/2.
 
-Forme proposée pour `equipment/enhance.json` (remplace l'esquisse ci-dessus) :
+Forme proposée pour `equipment/enhance.json` :
 
 ```json
 "subOptionLevels": { "maxYellow": 4, "maxYellowSubstats": 1, "randomCap": [4, 3, 3, 3] }
@@ -208,14 +204,14 @@ l'afficher).
 
 ## Bilan
 
-| Famille                        | Source trouvée                                                     | Sortie                                                                  |
-| ------------------------------ | ------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| 1. Plafonds et bases des stats | bases : `CharacterTemplet` ; plafonds : code client (constantes)   | `damage/characters.json` (bases) ; plafonds en dur ou `clientConstants` |
-| 2. Stamina                     | `DungeonTemplet.RequireValue`, `IrregularChaseTemplet`, GameConfig | nouveau `stamina-costs.json`                                            |
-| 3. Recrutement et mileage      | `RecruitGroupTemplet` (pity), `ProductTemplet` (mileage)           | champs ajoutés à `recruit.json`                                         |
-| 4. Ether                       | pistes seulement (12 h confirmé)                                   | nouveau `ether-income.json`, après les chaînes de récompense            |
-| 5. Équipement                  | `enhance.json`, `breakLimits.json` ; segments : divergence         | rien de nouveau, des clés de registre                                   |
-| Transversal                    | `GameConfigTemplet` (200 clés)                                     | `game-config.json` à liste blanche, forme de `damage/config.json`       |
+| Famille                        | Source trouvée                                                           | Sortie                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| 1. Plafonds et bases des stats | bases : `CharacterTemplet` ; plafonds : code client (constantes)         | `damage/characters.json` (bases) ; plafonds en dur ou `clientConstants` |
+| 2. Stamina                     | `DungeonTemplet.RequireValue`, `IrregularChaseTemplet`, GameConfig       | nouveau `stamina-costs.json`                                            |
+| 3. Recrutement et mileage      | `RecruitGroupTemplet` (pity), `ProductTemplet` (mileage)                 | champs ajoutés à `recruit.json`                                         |
+| 4. Ether                       | pistes seulement (12 h confirmé)                                         | nouveau `ether-income.json`, après les chaînes de récompense            |
+| 5. Équipement                  | `enhance.json`, `breakLimits.json` ; segments : voir « Segments jaunes » | rien de nouveau, des clés de registre                                   |
+| Transversal                    | `GameConfigTemplet` (200 clés)                                           | `game-config.json` à liste blanche, forme de `damage/config.json`       |
 
 Manque : « 150 supplies → 100 High-Precision Chips », « 0-5 % de jauge de départ », la plupart des montants d'Ether,
 et le pack 4/4/4/4 (expansion 126) à vérifier.
