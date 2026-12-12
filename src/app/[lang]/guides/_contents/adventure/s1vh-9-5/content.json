@@ -6,5 +6,13 @@
     "zh": "雷欧为{E/Dark}：受到{E/Light}英雄造成的伤害提升50%，对其造成的伤害降低100%。与阿尔法一同作战。每回合获得{B/BT_BARRIER}，护盾存在期间无视30%的防御力；爱的正义潜行使敌人的强化效果持续时间缩短2回合，并使自身获得{B/BT_COUNTERATTACK}。普通攻击每次使用后伤害提升，并对生命值在30%以下的目标施加{D/BT_STUN}。生命值降至40%以下时进入狂暴化，永久提升攻击力和速度，并降低受到的伤害。崩塌的次元：每回合攻击力提高5%（破防时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。",
     "fr": "Leo est {E/Dark} : les Héros {E/Light} lui infligent 50 % de dégâts en plus, et il leur inflige 100 % de dégâts en moins. Il combat aux côtés de Alpha. Il gagne un {B/BT_BARRIER} à chaque tour et ignore 30 % de la Défense tant que la Barrière tient ; Loving Justice Dive réduit de 2 tours la durée de vos buffs et lui donne {B/BT_COUNTERATTACK}. Son attaque de base se renforce à chaque utilisation et inflige {D/BT_STUN} aux cibles à 30 % de PV ou moins. Sous 40 % de PV, il entre en Rage : son ATQ et sa Vitesse augmentent pour le reste du combat et il subit moins de dégâts. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand il est Brisé), tous les ennemis gagnent leur Priorité 40 % moins vite, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'il subit sont plafonnés à 20000 chacun.",
     "es": "Leo es {E/Dark}: los héroes {E/Light} le infligen un 50% más de daño y él les inflige un 100% menos de daño. Lucha junto a Alpha. Gana una {B/BT_BARRIER} cada turno e ignora el 30% de la Defensa mientras la Barrera aguante; Inmersión Justiciera Amorosa reduce en 2 turnos la duración de tus buffs y le otorga {B/BT_COUNTERATTACK}. Su ataque básico se refuerza con cada uso y aplica {D/BT_STUN} a los objetivos con un 30% de Vida o menos. Por debajo del 40% de Vida entra en Furia: su Ataque y Velocidad aumentan de forma permanente y recibe menos daño. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso."
-  }
+  },
+  "videos": [
+    {
+      "platform": "youtube",
+      "id": "eKT83feHi0U",
+      "title": "Demi Lambda Destroys Very Hard 9-5 Full Auto! [ Outerplane ]",
+      "author": "Adjen"
+    }
+  ]
 }
