@@ -6,3 +6,41 @@ chaque famille : table et colonnes, vérification sur un ou deux exemples, sorti
 l'accueillir, forme minimale pour le registre `{V/…}` du site ([tag-valeur-V.md](tag-valeur-V.md)).
 
 Écrit au fil de l'eau (quota court) : une famille sans section n'a pas encore été traitée.
+
+## Constat transversal : `GameConfigTemplet` a 200 clés, pas 18
+
+L'inventaire du site en voyait 18 (sans doute un parseur de colonnes). La table parsée en porte environ 200 (`ID`,
+`ValueString`), dont beaucoup de faits des guides : `MAX_CHARACTER_LEVEL` 120, `MAX_USER_LEVEL` 70,
+`AETHER_BASIC_TIME` 720 (min), `EXPLORATION_REQUIRE_STAMINA` 30, `TOWER_SWEEP_STAMINA_COST` 500,
+`MAX_PLAY_COUNT_ELEMENTAL_TOWER` 10, `ADVENTURE_DUNGEON_ENTER_COUNT` 3, `NEED_STAMINA_LUCKY_BOX` 100,
+`CHARACTER_PIECE_3` 150, `REALTIME_ARENA_UNLOCK_ACCOUNT_LEVEL` 50, `PRESET_MAX_COUNT` 30, `GEM_REMOVE_COST_1..6`,
+`CHAOS_EQUIP_MAX_DURABILITY` 6, etc.
+
+Une sortie existe déjà : `data/generated/damage/config.json` (`{ resVersion, config: { CLÉ: nombre | nombre[] } }`),
+par `datagen/damage/config.ts`, avec une liste blanche de 15 clés qui LÈVE si une clé disparaît. C'est la bonne forme
+pour le registre `{V/…}` : **élargir la liste blanche** (ou un fichier frère `game-config.json` de même forme si on ne
+veut pas mélanger avec le moteur de dégâts) aux clés que les guides citent. Une clé ajoutée = une ligne ; une clé
+retirée par le jeu = build rouge, pas un nombre faux sur le site. Recommandation : fichier frère
+`data/generated/game-config.json`, même forme, liste blanche à part, unités notées dans le registre du site (‰, min).
+
+## 1. Plafonds et valeurs de base des stats
+
+| Fait du guide (`stats/labels.ts`)           | Source                                                                                                                     | Vérifié                                   | Nature                                |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------- |
+| « base Crit Damage of 150% »                | `CharacterTemplet.CriticalDMGRate_Min/Max` (‰)                                                                             | 1500/1500 sur les 125 héros `2000*` (804) | table, par héros                      |
+| « low base Crit Chance »                    | `CharacterTemplet.CriticalRate_Min/Max` (‰)                                                                                | 50/50 sur les 125 : 5 %                   | table, par héros                      |
+| « Crit Chance is capped at 100% »           | `CheckProbabilityPermille(CriticalRate)` : au-delà de 1000 ‰, toujours                                                     | spec damage-formula § 5                   | **code client**, pas de table         |
+| « Penetration is capped at 100% »           | `ppRate = min(1000, PiercePowerRate)`                                                                                      | spec damage-formula l. 461, 720           | **code client**, pas de table         |
+| « floored at −70% (rate floor 0.30) »       | `if rate ≤ 299: rate = 300`                                                                                                | spec damage-formula l. 313                | **code client**                       |
+| « hidden random variation of 0-5% » (jauge) | non trouvé dans les tables ; le 50 ‰ de `MAX_ACTION_POINT` (3000) cité par la spec est celui du DoT 2000092, pas le départ | non                                       | à lire dans le code (départ de jauge) |
+| Bonus de Burst « +25 Action Points »        | voir `progression.json` (famille facile du site)                                                                           | —                                         | —                                     |
+
+Sortie : les deux valeurs de table sont **déjà dans** `data/generated/damage/characters.json` (stats min/max par
+héros, lu par le calculateur). Le registre peut dire « la valeur commune à tous les héros » et rendre `undefined` (donc
+rouge) si un héros diverge : `{V/base-crit-damage}` = 150 (‰ / 10). Pas de nouveau fichier.
+
+Les trois plafonds de code ne sont dans aucune table : ils ne bougent qu'avec un changement du client. Proposition :
+une entrée `clientConstants` écrite à la main dans datagen (`{ critRateCap: 1000, pierceRateCap: 1000,
+damageRateFloor: 300 }`, ‰) avec le listing C# en référence (`docs/specs/damage-formula-cs/`), et le contrôle au patch
+qui relit déjà les listings (relevé de 108 fichiers au 1.4.23) pour la tenir. Gain faible : à décider par le site ;
+laisser en dur est défendable.
