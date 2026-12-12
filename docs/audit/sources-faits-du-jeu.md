@@ -44,3 +44,39 @@ une entrée `clientConstants` écrite à la main dans datagen (`{ critRateCap: 1
 damageRateFloor: 300 }`, ‰) avec le listing C# en référence (`docs/specs/damage-formula-cs/`), et le contrôle au patch
 qui relit déjà les listings (relevé de 108 fichiers au 1.4.23) pour la tenir. Gain faible : à décider par le site ;
 laisser en dur est défendable.
+
+## 2. Coûts et revenus en stamina
+
+Il n'y a pas de colonne « StaminaCost » : le coût d'un stage est `DungeonTemplet.RequireTicket = TICKET_STAMINA` +
+`RequireValue` (5 252 lignes, mode dans `DungeonMode`). C'est déjà la règle de `very-hard.json` (`stamina` par stage,
+`datagen/generators/very-hard.ts:96`).
+
+| Fait du guide (`daily-stamina/labels.ts`)         | Source                                                                                      | Vérifié (804)                                                                          |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Terminus Isle « 30 Stamina/day »                  | `GameConfigTemplet.EXPLORATION_REQUIRE_STAMINA`                                             | 30 ✓                                                                                   |
+| Irregular « 20 Stamina/run (Pursuit, Very Hard) » | `IrregularChaseTemplet.OwnerStamina` (liste par `DungeonDifficult`), lignes de difficulté 3 | `0,14,20` : 20 ✓ (le 0 est le premier palier). `JoinStamina` `20,14,10` pour rejoindre |
+| Stage 12 « 36 Stamina per 3 bosses »              | `DungeonTemplet` `DM_RAID_1`, `RequireValue` des stages 12 (`5010x012`)                     | 12 × 3 = 36 ✓                                                                          |
+| Special Request stage 13 « 480 Stamina/day »      | `DM_RAID_1` / `DM_RAID_2` stage 13 (`50101013`, `50201013`…) : 16 par run                   | 16 ✓ ; le 480 est 16 × 30 runs, un choix du joueur, pas une table                      |
+| Story Hard « 50 Stamina/chapter »                 | `DM_NORMAL`, `RequireValue` 10 sur les stages de boss Hard                                  | non vérifié stage par stage (10 × 5 plausible)                                         |
+| Tower « 500+ Stamina/month »                      | `DM_TOWER*` 6 à 8 par étage ; `TOWER_SWEEP_STAMINA_COST` 500 (balayage)                     | estimation du guide, à laisser en dur                                                  |
+| Total « 510 (990 with Ecology Study) »            | somme 30 + 480 (+ 480)                                                                      | calcul du guide                                                                        |
+| Stamina max du compte (si cité)                   | `ExpAccountTemplet.MaxStamina` / `AddStamina` par niveau (Lv 70 : 200, +140)                | —                                                                                      |
+
+Sortie proposée : **nouveau fichier `data/generated/stamina-costs.json`**, petit, par contenu et pas par stage :
+
+```json
+{
+  "resVersion": "1.11.802",
+  "exploration": 30,
+  "specialRequest": { "byStage": { "12": 12, "13": 16 } },
+  "irregularChase": { "owner": [0, 14, 20], "join": [20, 14, 10] },
+  "storyHardBoss": 10,
+  "towerSweep": 500
+}
+```
+
+Chaque valeur est une constante sur toutes les lignes du groupe : le générateur LÈVE si deux stages d'un même groupe
+divergent (ex. un stage 13 à 18), au lieu de publier une moyenne. Les pursuits de `IrregularChaseTemplet` ont trois
+barèmes (`0,10,15` / `0,12,18` / `0,14,20`, par `DungeonDifficult` 1 à 3) : garder la ligne de difficulté 3 ou les
+trois, selon ce que le guide cite. Les faits « 480/day », « 510 », « 500+/month » sont des calculs ou des estimations
+du guide : `{V/…}` calculé dans le registre (`16 × 30`) ou laissé en dur.
