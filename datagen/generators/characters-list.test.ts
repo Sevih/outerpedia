@@ -236,6 +236,56 @@ describe('buildCharactersList — agrégation end-to-end (synthétique)', () => 
     } as unknown as CharactersListDeps;
     expect(buildCharactersList(d).C1.buff).toEqual(['BT_IMMUNE']); // variante → base
   });
+
+  // Régression 12/12 (Monad Eva, filtre « Chain Passive » + « WG damage » : 0) :
+  // un effet de strike_* SANS tooltip ni label (BT_WG_REVERSE_HEAL) n'est une
+  // chip que par le pont curé par TYPE de la fiche (`buildChainView`) ; la liste
+  // doit le voir sous la même source. Idem côté duo (backup_*).
+  it('chaîne et duo : effet sans texte résolu par le pont curé (WG de Monad Eva)', () => {
+    const wg = { type: 'BT_WG_REVERSE_HEAL', category: 'debuff', target: 'enemy' };
+    const d = {
+      characters: { C1: { id: 'C1', skills: ['CP', 'ST', 'BK'] } },
+      skills: {
+        CP: { id: 'CP', type: 'chain_passive', maxLevel: 1, levels: [{ level: 1 }] },
+        ST: { id: 'ST', type: 'strike_aerial', levels: [{ level: 1 }], effects: [wg] },
+        BK: { id: 'BK', type: 'backup_aerial', levels: [{ level: 1 }], effects: [wg] },
+      },
+      effects: new Map(),
+      byTooltip: new Map<string, string>(),
+      byLabel: new Map<string, string>(),
+      byKey: { buff: new Map<string, string>(), debuff: new Map<string, string>() },
+      effectFilters: { buff: {}, debuff: {} },
+      ee: {},
+      passives: {},
+    } as unknown as CharactersListDeps;
+    const out = buildCharactersList(d).C1;
+    expect(out.debuff).toContain('WEAKNESS_GAUGE_DAMAGE');
+    expect(out.effectsBySource.chainPassive?.debuff).toContain('WEAKNESS_GAUGE_DAMAGE');
+    expect(out.effectsBySource.dualAttack?.debuff).toContain('WEAKNESS_GAUGE_DAMAGE');
+  });
+
+  it('passif d’EE à caller résolu par le pont curé → exclusiveEquip, pas le skill', () => {
+    const d = {
+      characters: { C1: { id: 'C1', skills: ['S1'] } },
+      skills: { S1: { id: 'S1', type: 'first', levels: [{ level: 1 }], effects: [] } },
+      effects: new Map(),
+      byTooltip: new Map<string, string>(),
+      byLabel: new Map<string, string>(),
+      byKey: { buff: new Map<string, string>(), debuff: new Map<string, string>() },
+      effectFilters: { buff: {}, debuff: {} },
+      ee: { E1: { character: 'C1', passives: [{ id: 'p1', level: 10, isAdd: true }] } },
+      passives: {
+        p1: {
+          effects: [
+            { type: 'BT_WG_REVERSE_HEAL', category: 'debuff', target: 'enemy', caller: 'first' },
+          ],
+        },
+      },
+    } as unknown as CharactersListDeps;
+    const out = buildCharactersList(d).C1;
+    expect(out.effectsBySource.exclusiveEquip?.debuff).toEqual(['WEAKNESS_GAUGE_DAMAGE']);
+    expect(out.effectsBySource.s1).toBeUndefined();
+  });
 });
 
 // ─── 2. Invariants sur la donnée committée ───────────────────────────────────

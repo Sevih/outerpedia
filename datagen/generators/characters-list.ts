@@ -37,7 +37,12 @@ import type { EffectFiltersData } from '../curated/effect-filters';
 import type { ExclusiveItem, Passive } from './equipment';
 // LE constructeur de chips de la fiche (runtime) — réutilisé ici pour que
 // l'univers FILTRABLE = l'univers AFFICHÉ (cf. `addEffect`/`kit` plus bas).
-import { cardEffects, mainSkills } from '../../src/lib/skill-view';
+import {
+  buildChainView,
+  cardEffects,
+  mainSkills,
+  type EeKitEffect,
+} from '../../src/lib/skill-view';
 // Résolution FUSIONNÉE (curé inclus) — pour les statuts synthétiques de la carte
 // (bonus WG) absents du glossaire extrait ; même voie que la chip.
 import { getMergedEffect } from '../../src/lib/data/effects';
@@ -303,16 +308,43 @@ export function buildCharactersList(deps: CharactersListDeps): CharactersListDat
     const kit = char.skills.map((id) => skills[id]).filter(Boolean) as unknown as Parameters<
       typeof cardEffects
     >[0];
+    //
+    // Les passifs d'EE à `caller` rejoignent la carte de leur skill (badge EE),
+    // résolus par le pont curé par TYPE comme sur la fiche : une chip dont la
+    // source est l'EE compte pour `exclusiveEquip`, la base pour le skill.
+    const eeKit: EeKitEffect[] = (eeByChar.get(char.id) ?? []).flatMap((item) =>
+      item.passives.flatMap((ref) =>
+        (passives[ref.id]?.effects ?? []).map((e) => ({
+          effect: e as unknown as EeKitEffect['effect'],
+          level: ref.level,
+        })),
+      ),
+    );
     for (const s of mainSkills(kit)) {
       const source = SLOT_SOURCE[s.type];
-      for (const ce of cardEffects(kit, s) ?? [])
-        addEffect(ce as unknown as ResolvedEffect, source);
+      for (const ce of cardEffects(kit, s, undefined, undefined, eeKit) ?? []) {
+        const kinds = ce.source
+          ? [ce.source.kind, ...(ce.source.also ?? []).map((x) => x.kind)]
+          : [];
+        if (kinds.includes('ee')) addEffect(ce as unknown as ResolvedEffect, 'exclusiveEquip');
+        if (!kinds.length || kinds.some((k) => k !== 'ee'))
+          addEffect(ce as unknown as ResolvedEffect, source);
+      }
     }
+    // Même parité pour la carte chaîne & duo (`buildChainView`, le constructeur
+    // de la fiche) : les effets des strike_*/backup_* sans tooltip ni label
+    // (BT_WG_REVERSE_HEAL de Monad Eva…) n'y sont des chips que par le pont curé
+    // par type, que les effets bruts ci-dessus ne voient pas.
+    const chain = buildChainView(kit, 'en');
+    for (const ce of chain?.chainEffects ?? [])
+      addEffect(ce as unknown as ResolvedEffect, 'chainPassive');
+    for (const ce of chain?.dualEffects ?? [])
+      addEffect(ce as unknown as ResolvedEffect, 'dualAttack');
 
-    // Équipement exclusif : effets des passifs de l'EE → source `exclusiveEquip`.
-    for (const item of eeByChar.get(char.id) ?? [])
-      for (const ref of item.passives)
-        for (const e of passives[ref.id]?.effects ?? []) addEffect(e, 'exclusiveEquip');
+    // Équipement exclusif : effets des passifs de l'EE → source `exclusiveEquip`
+    // (la carte EE affiche les effets bruts, curation `chipAdd`/`chipHide` à part).
+    for (const { effect } of eeKit)
+      addEffect(effect as unknown as ResolvedEffect, 'exclusiveEquip');
 
     const effectsBySource: CharacterEffects['effectsBySource'] = {};
     for (const [source, sides] of Object.entries(bySource)) {
