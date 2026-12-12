@@ -142,7 +142,7 @@ export default async function BeginnerFaqGuide({ lang }: { lang: Lang }) {
   const faqLd = buildFaqJsonLd(
     FAQ_LD.map(({ q, a }) => ({
       question: L(LABELS[q]),
-      answer: a.map((k) => plainInlineText(lRec(LABELS[k], lang))).join(' '),
+      answer: a.map((k) => plainInlineText(lRec(LABELS[k], lang), lang)).join(' '),
     })),
   );
 
