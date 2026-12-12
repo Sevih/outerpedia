@@ -101,4 +101,30 @@ describe('{U/ContentType} — condition de déblocage lue dans les tables', () =
   it('TAG_REGEX le reconnaît (le test de parité entre langues le compte)', () => {
     expect('a {U/CHAOS_RIFT} b {B/x}'.match(TAG_REGEX)).toEqual(['{U/CHAOS_RIFT}', '{B/x}']);
   });
+
+  describe('{V/clé} — valeur du jeu (registre game-values)', () => {
+    const key = 'transcend-3star-steps-pieces';
+
+    it('rend le nombre en texte simple', () => {
+      expect(html(`for {V/${key}} pieces`, ctx)).toContain('900');
+    });
+
+    it('clé inconnue : rouge en tolérant, exception en strict', () => {
+      expect(html('{V/nope}', ctx)).toContain('text-red-500');
+      expect(() => parseText('{V/nope}', { ...ctx, strict: true })).toThrow(/\{V\/nope\}/);
+      expect(() => parseText(`{V/${key}}`, { ...ctx, strict: true })).not.toThrow();
+    });
+
+    it('checkText, aperçu admin et texte brut suivent la même résolution', () => {
+      expect(checkText(`{V/${key}} {V/nope}`).map((c) => c.ok)).toEqual([true, false]);
+      expect(resolveInlineSegments(`{V/${key}}`, fr)).toEqual([{ t: 'text', s: '900' }]);
+      expect(resolveInlineSegments('{V/nope}', fr)).toEqual([{ t: 'unknown', s: '{V/nope}' }]);
+      expect(plainInlineText(`{V/${key}} pièces`, 'fr')).toBe('900 pièces');
+      expect(plainInlineText(`{V/${key}} pièces`)).toBe(`${key} pièces`);
+    });
+
+    it('TAG_REGEX le reconnaît', () => {
+      expect(`a {V/${key}} b`.match(TAG_REGEX)).toEqual([`{V/${key}}`]);
+    });
+  });
 });
