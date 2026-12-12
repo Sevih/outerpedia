@@ -6,5 +6,13 @@
     "zh": "幼体泰兰特为{E/Water}：受到{E/Earth}英雄造成的伤害提升50%，对其造成的伤害降低100%。破灭的吐息对所有敌人施加{D/REDUCED_SPEED}（无法解除），随后绝望的地鸣对速度降低的目标施加{D/BT_FREEZE}；对冻结的目标造成100%额外伤害。受到速度低于自身的英雄造成的伤害降低100%。崩塌的次元：每回合攻击力提高5%（破防时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。每3回合进入狂暴化，狂暴化必杀技会解除所有敌人的全部强化效果并施加{D/BT_SEALED}（无视效果抵抗）。",
     "fr": "Le Petit Tyran est {E/Water} : les Héros {E/Earth} lui infligent 50 % de dégâts en plus, et il leur inflige 100 % de dégâts en moins. Respiration de destruction inflige {D/REDUCED_SPEED} à tous les ennemis (indissipable), puis Tremor of Despair inflige {D/BT_FREEZE} aux cibles ralenties ; il inflige 100 % de dégâts en plus aux cibles gelées. Il subit 100 % de dégâts en moins de la part des Héros plus lents que lui. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand il est Brisé), tous les ennemis gagnent leur Priorité 40 % moins vite, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'il subit sont plafonnés à 20000 chacun. Tous les 3 tours, il entre en Rage : sa compétence ultime en rage dissipe tous les buffs et inflige {D/BT_SEALED} à tous les ennemis, en ignorant la Résilience.",
     "es": "El Tyrant bebé es {E/Water}: los héroes {E/Earth} le infligen un 50% más de daño y él les inflige un 100% menos de daño. Aliento de la Destrucción aplica {D/REDUCED_SPEED} a todos los enemigos (no se puede disipar), y luego Temblor de la Desesperación aplica {D/BT_FREEZE} a los objetivos ralentizados; inflige un 100% más de daño a los objetivos congelados. Recibe un 100% menos de daño de los héroes más lentos que él. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia disipa todos los buffs y aplica {D/BT_SEALED} a todos los enemigos, ignorando la RES."
-  }
+  },
+  "videos": [
+    {
+      "platform": "youtube",
+      "id": "VgrxzwjDMS8",
+      "title": "Control is The Key! Very Hard 8-6! [ Outerplane ]",
+      "author": "Adjen"
+    }
+  ]
 }
