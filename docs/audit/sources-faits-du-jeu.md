@@ -119,36 +119,51 @@ générateur lève si deux bannières d'un même type divergent) :
 
 ## 4. Revenus d'Ether
 
-Les montants ne sont pas dans les `labels.ts` mais dans `general-guides/ether-income/data.ts` (une ligne par source :
-`{ id, amount, ranked?, monthsPerCycle? }`). Les sources classées (`ranked` : arena, guildRaid, worldBoss,
-singularity) lisent déjà `ether-rankings.json`. Le reste est tapé.
+Les montants sont dans `general-guides/ether-income/data.ts` (`{ id, amount, ranked?, monthsPerCycle? }`). Les sources
+classées lisent déjà `ether-rankings.json`. Dans les tables, l'Ether est `ASSET_TYPE` 1 (`AT_CRYSTAL`) ou 2
+(`AT_CRYSTAL_FREE`, « Free Ether », ce que donnent les récompenses gratuites), ou la colonne `RewardTemplet.Crystal`.
+Chaînes suivies (804) :
 
-| Source (`data.ts`)                                                                                                    | Montant tapé | Piste                                                                                                                                                                                                                         | Vérifié                                            |
-| --------------------------------------------------------------------------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| Antiparticle generator (2×12h)                                                                                        | 78/j         | `GameConfigTemplet.AETHER_BASIC_TIME` 720 min (le « 12h » ✓) ; `AetherTemplet` par niveau de compte (`BasicReward_0/1`, `SlotReward_0..5` → `RewardTemplet.StaticGroupID`, l'Ether est la colonne `Crystal` d'une récompense) | 12 h ✓ ; 78 non vérifié (groupe statique à suivre) |
-| Daily / Weekly Missions                                                                                               | 50 / 150     | `MissionTemplet` + `MissionTaskTemplet` (récompense → `RewardTemplet.Crystal`)                                                                                                                                                | non                                                |
-| Check-in mensuel                                                                                                      | 750          | `AttendanceRewardTemplet` / `AttendanceScheduleTemplet`                                                                                                                                                                       | non                                                |
-| Free Packs (daily 15, weekly 75, monthly 150)                                                                         | —            | `ProductTemplet` (`PriceValue` 0, `ProductResetType` jour/semaine/mois, `ProductGoodsType/ID/Value`)                                                                                                                          | non                                                |
-| Skyward Tower 500, Joint Mission 880, maintenance 400, Mission Event 30, Guild check-in 150, Singularity missions 250 | —            | tables de chaque contenu (Tower, mission d'événement, guilde) ; la maintenance n'est dans aucune table (courrier)                                                                                                             | non                                                |
-| « Held once every 2 months »                                                                                          | —            | `content-schedule.json` (guild raid, world boss) a déjà les cycles                                                                                                                                                            | —                                                  |
+| Source (`data.ts`)                                                           | Tapé          | Chaîne                                                                                                                                                                                                                                       | Table                                                  | Verdict                                                                                |
+| ---------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| `daily.missions`                                                             | 50            | `MissionTemplet` `MCT_DAILY` : `RewardID_0..4` → `RewardTemplet.Crystal` (paliers 5 + 15 + 30)                                                                                                                                               | 50, les 3 barèmes de niveau                            | ✓                                                                                      |
+| `weekly.missions`                                                            | 150           | `MissionTemplet` `MCT_WEEKLY`, palier 150 → `Crystal` 150                                                                                                                                                                                    | 150                                                    | ✓                                                                                      |
+| `daily.missionEvent`                                                         | 30            | `MissionTemplet` `MCT_EVENT_DAILY`, palier 5 → `Crystal` 20                                                                                                                                                                                  | 20                                                     | **écart** (l'événement en cours peut différer)                                         |
+| `daily.freePack`                                                             | 15            | `ProductTemplet` 100001 (`PRT_DAILY`, `PBT_CASH` sans prix) → `ProductPackageGroupTemplet` groupe 100001, `RIT_ASSET` 2                                                                                                                      | 15                                                     | ✓                                                                                      |
+| `weekly.freePack`                                                            | 75            | `ProductTemplet` 100191 (`PRT_WEEKLY`) → paquet 100191                                                                                                                                                                                       | 75                                                     | ✓                                                                                      |
+| `monthly.freePack`                                                           | 150           | `ProductTemplet` 100192 (`PRT_MONTHLY`) → paquet 100192                                                                                                                                                                                      | 150                                                    | ✓                                                                                      |
+| `weekly.guildCheckin`                                                        | 150           | `AttendanceScheduleTemplet` 4 (`ATT_GUILD`, 7 jours, `Loop`) → `AttendanceRewardTemplet.RewardID` → `RewardTemplet`                                                                                                                          | 150 par cycle de 7 jours                               | ✓                                                                                      |
+| `monthly.checkin`                                                            | 750           | `AttendanceScheduleTemplet` 3 (`ATT_NORMAL`, 15 jours, `Loop`)                                                                                                                                                                               | 400 par cycle de 15 jours (≈ 800 sur 30 jours)         | **écart** à faire relire                                                               |
+| `daily.antiparticle`                                                         | 78            | `AetherTemplet` par niveau de compte : `BasicReward_0` = Ether par heure (3 au niveau 70), + `FacilityTemplet` `FET_AETHER_BASIC_INCREASE` (+1, +1) ; accumulation max `AETHER_BASIC_TIME` 720 min + `FET_AETHER_TIME` (60 + 60 + 120 + 120) | 3 à 5 par heure, soit 72 à 120 par jour relevé à temps | **écart** : 78 ne se retrouve pas (3,25/h). Code : `CFacilityManager.GetRewardPerHour` |
+| `monthly.skywardTower`, `monthly.jointMission`, `weekly.singularityMissions` | 500, 880, 250 | tables de chaque contenu, non suivies                                                                                                                                                                                                        | —                                                      | à faire                                                                                |
+| `monthly.maintenance`                                                        | 400           | courrier, aucune table                                                                                                                                                                                                                       | —                                                      | reste tapé                                                                             |
 
-Faute de quota, cette famille est la moins avancée : une seule valeur confirmée (12 h). La plupart des montants
-passent par `RewardTemplet` (colonne `Crystal` ou groupe statique), que `reward-tables.json` sait déjà résoudre :
-c'est le bon socle.
+Le générateur d'antiparticules ne passe pas par ses `SlotReward_0..5` pour l'Ether (ce sont l'Effectium, l'EXP, les
+matériaux, l'or : `GetRewardID`) ; `BasicReward_1` est la production de points (`POINT`).
 
-Sortie proposée : **nouveau fichier `data/generated/ether-income.json`**, une entrée par `id` de `data.ts`, que le
-guide lirait à la place de `amount` (pas besoin de `{V/…}` : c'est une table de données, pas une phrase) :
+Sortie proposée : **nouveau fichier `data/generated/ether-income.json`**, une entrée par `id` de `data.ts` que le
+générateur sait résoudre, avec sa chaîne :
 
 ```json
 {
   "resVersion": "1.11.802",
-  "sources": { "daily.antiparticle": 78, "daily.missions": 50, "weekly.missions": 150 }
+  "sources": {
+    "daily.missions": 50,
+    "weekly.missions": 150,
+    "daily.freePack": 15,
+    "weekly.freePack": 75,
+    "monthly.freePack": 150,
+    "weekly.guildCheckin": 150,
+    "checkinCycle": { "days": 15, "ether": 400 },
+    "antiparticlePerHour": { "base": 3, "upgrades": 2, "maxHoursBase": 12 }
+  }
 }
 ```
 
-Une source qu'aucune table ne porte (maintenance, coupons, événements) reste tapée dans `data.ts` ; le générateur ne
-publie que ce qu'il résout et lève si une source connue disparaît. Avant de coder : suivre une à une les chaînes
-récompense → `Crystal`, en commençant par Antiparticle et les missions.
+Le guide lirait ces valeurs à la place de `amount` (c'est une table de données, pas une phrase : pas de `{V/…}`). Les
+produits et calendriers se désignent par leur ID (100001, 100191, 100192, présences 3 et 4) : le générateur lève si
+l'un disparaît ou ne donne plus d'Ether, au lieu de publier 0. Avant de coder, à trancher avec sevih : les trois écarts
+(Mission Event 30 / 20, présence 750 / 800, antiparticules 78 / 72 à 120).
 
 ## 5. Plafonds d'équipement restants
 
@@ -209,7 +224,7 @@ l'afficher).
 | 1. Plafonds et bases des stats | bases : `CharacterTemplet` ; plafonds : code client (constantes)         | `damage/characters.json` (bases) ; plafonds en dur ou `clientConstants` |
 | 2. Stamina                     | `DungeonTemplet.RequireValue`, `IrregularChaseTemplet`, GameConfig       | nouveau `stamina-costs.json`                                            |
 | 3. Recrutement et mileage      | `RecruitGroupTemplet` (pity), `ProductTemplet` (mileage)                 | champs ajoutés à `recruit.json`                                         |
-| 4. Ether                       | pistes seulement (12 h confirmé)                                         | nouveau `ether-income.json`, après les chaînes de récompense            |
+| 4. Ether                       | missions, packs gratuits, présence de guilde ✓ ; 3 écarts                | nouveau `ether-income.json`, après les chaînes de récompense            |
 | 5. Équipement                  | `enhance.json`, `breakLimits.json` ; segments : voir « Segments jaunes » | rien de nouveau, des clés de registre                                   |
 | Transversal                    | `GameConfigTemplet` (200 clés)                                           | `game-config.json` à liste blanche, forme de `damage/config.json`       |
 
