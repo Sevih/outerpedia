@@ -29,16 +29,22 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
 });
 
 describe('gameValueText', () => {
-  it('formate selon la langue', () => {
+  it('formate selon la langue (séparateurs alignés sur les guides, R-091)', () => {
     expect(gameValueText('transcend-3star-steps-pieces', 'en')).toBe('900');
     expect(gameValueText(' limit-break-max-level ', 'jp')).toBe('120');
-    expect(gameValueText('affinity-points-level-10', 'en')).toBe('170,000');
-    expect(gameValueText('affinity-points-level-10', 'fr')).toBe('170\u202f000');
+    const points = 'affinity-points-level-10';
+    expect(gameValueText(points, 'en')).toBe('170,000');
+    expect(gameValueText(points, 'fr')).toBe('170\u00a0000'); // espace insécable
+    expect(gameValueText(points, 'es')).toBe('170,000');
+    expect(gameValueText(points, 'jp')).toBe('170,000');
+    expect(gameValueText(points, 'kr')).toBe('170,000');
+    expect(gameValueText(points, 'zh')).toBe('170,000');
   });
 
-  it('pourcentage : espace de la langue', () => {
-    expect(gameValueText('gear-tier-main-stat-percent', 'en')).toBe('5%');
-    expect(gameValueText('gear-tier-main-stat-percent', 'fr')).toBe('5\u202f%');
+  it('pourcentage collé au nombre dans toutes les langues', () => {
+    for (const lang of ['en', 'fr', 'es', 'jp', 'kr', 'zh'] as const) {
+      expect(gameValueText('gear-tier-main-stat-percent', lang)).toBe('5%');
+    }
   });
 
   it('clé inconnue : undefined', () => {

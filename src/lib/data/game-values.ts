@@ -8,7 +8,6 @@
  * 12/12, guide `en`) qui écrit ce fait en dur.
  */
 import type { Lang } from '@/lib/i18n/config';
-import { LANGUAGES } from '@/lib/i18n/config';
 import { getTranscend } from '@/lib/data/transcend';
 import { getHeroGrowth } from '@/lib/data/hero-growth';
 import { getEnhanceRules } from '@/lib/data/equipment-enhance';
@@ -103,23 +102,39 @@ export const GAME_VALUES: Record<string, GameValue> = {
   },
 };
 
-const PERCENT_SPACE: Record<Lang, string> = {
-  en: '',
-  fr: ' ',
-  es: ' ',
-  jp: '',
-  kr: '',
-  zh: '',
+/**
+ * Séparateur de milliers de chaque langue, aligné sur l'usage majoritaire déjà
+ * tapé dans les guides (mesure du 13/12, R-091) pour qu'une page ne mélange pas
+ * deux styles : la virgule partout (es : 13 virgules contre 10 points), sauf fr,
+ * où les guides espacent. En fr, une espace insécable (U+00A0, déjà tapée 8 fois
+ * sur 26) plutôt qu'une espace simple, pour qu'un nombre ne se coupe pas en fin
+ * de ligne ; pas l'espace fine (U+202F) de `toLocaleString('fr')`.
+ */
+const THOUSANDS: Record<Lang, string> = {
+  en: ',',
+  fr: '\u00a0',
+  es: ',',
+  jp: ',',
+  kr: ',',
+  zh: ',',
 };
 
+/** Séparateur décimal : la virgule en fr, le point ailleurs (es groupe déjà par virgule). */
+const DECIMAL: Record<Lang, string> = { en: '.', fr: ',', es: '.', jp: '.', kr: '.', zh: '.' };
+
 /**
- * Valeur du jeu en texte, dans la langue de la page (séparateur de milliers de
- * la langue). `undefined` : clé inconnue ou table changée de forme.
+ * Valeur du jeu en texte, dans la langue de la page (séparateurs de `THOUSANDS`
+ * et `DECIMAL`). Le pourcentage est collé au nombre dans toutes les langues,
+ * comme dans les guides (« 5% »). `get()` est rappelé à chaque tag : les tables
+ * sont des imports figés, le calcul est léger. `undefined` : clé inconnue ou
+ * table changée de forme.
  */
 export function gameValueText(key: string, lang: Lang): string | undefined {
   const entry = GAME_VALUES[key.trim()];
   const value = entry?.get();
   if (entry === undefined || typeof value !== 'number' || !Number.isFinite(value)) return undefined;
-  const n = value.toLocaleString(LANGUAGES[lang].htmlLang);
-  return entry.format === 'percent' ? `${n}${PERCENT_SPACE[lang]}%` : n;
+  const n = value
+    .toLocaleString('en-US', { maximumFractionDigits: 2 })
+    .replace(/[,.]/g, (c) => (c === ',' ? THOUSANDS[lang] : DECIMAL[lang]));
+  return entry.format === 'percent' ? `${n}%` : n;
 }
