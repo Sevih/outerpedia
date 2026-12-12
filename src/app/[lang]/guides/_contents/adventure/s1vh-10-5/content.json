@@ -6,5 +6,13 @@
     "zh": "斯黛拉为{E/Light}：受到{E/Dark}英雄造成的伤害提升50%，对其造成的伤害降低100%。所有技能都会攻击全体敌人：去死吧施加{D/BT_DOT_CURSE}，神力将其引爆，每个自身回合还会对受诅咒的目标再次施加{D/BT_DOT_CURSE}；生命值在1%以下的目标会被即死。免疫除惩戒以外的持续伤害，受到攻击时行动值提升40%，且不会受到反击造成的WG伤害。免疫{D/BT_ACTION_GAUGE}。崩塌的次元：每回合攻击力提高5%（破防时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。每3回合进入狂暴化，狂暴化必杀技会解除所有敌人的全部强化效果并施加{D/BT_SEALED}（无视效果抵抗）。",
     "fr": "Stella est {E/Light} : les Héros {E/Dark} lui infligent 50 % de dégâts en plus, et elle leur inflige 100 % de dégâts en moins. Chaque compétence frappe tous les ennemis : Please Die inflige {D/BT_DOT_CURSE}, Voici la puissance d'Allah le fait exploser, et chacun de ses tours renouvelle {D/BT_DOT_CURSE} sur les cibles maudites ; une cible à 1 % de PV ou moins est éliminée sur le coup. Elle est immunisée aux dégâts sur la durée sauf Punition, gagne 40 % de Priorité quand elle est touchée, et ne subit aucun dégât de jauge de faiblesse des contre-attaques. Elle est immunisée à {D/BT_ACTION_GAUGE}. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand elle est Brisée), tous les ennemis gagnent leur Priorité 40 % moins vite, et elle gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'elle subit sont plafonnés à 20000 chacun. Tous les 3 tours, elle entre en Rage : sa compétence ultime en rage dissipe tous les buffs et inflige {D/BT_SEALED} à tous les ennemis, en ignorant la Résilience.",
     "es": "Stella es {E/Light}: los héroes {E/Dark} le infligen un 50% más de daño y ella les inflige un 100% menos de daño. Todas sus habilidades golpean a todos los enemigos: Por favor, muérase aplica {D/BT_DOT_CURSE}, He aquí el poder de Dios lo detona, y cada uno de sus turnos renueva {D/BT_DOT_CURSE} en los objetivos malditos; un objetivo con un 1% de Vida o menos es derrotado al instante. Es inmune al daño en el tiempo salvo Castigo, gana un 40% de Prioridad al ser golpeada y no recibe daño al medidor de debilidad de los contraataques. Es inmune a {D/BT_ACTION_GAUGE}. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia disipa todos los buffs y aplica {D/BT_SEALED} a todos los enemigos, ignorando la RES."
-  }
+  },
+  "videos": [
+    {
+      "platform": "youtube",
+      "id": "OijX7KQoFp0",
+      "title": "Very Hard 10-5 Boss Fight Clear Full Auto! [ Outerplane ]",
+      "author": "Adjen"
+    }
+  ]
 }
