@@ -1,0 +1,227 @@
+/**
+ * Tests de `ether-income.json` : revenus d'Ether du guide Ether Income lus
+ * dans les tables.
+ *
+ * - Cœur pur (`computeEtherIncome`) sur des tables minimales : tourne sans
+ *   `.gamedata` ; chaque source retirée doit faire lever.
+ * - Tables du jeu : toutes les sources se résolvent (ignoré sans `GAMEDATA_ROOT`).
+ * - Fichier committé : forme et valeurs du 1.11.802 (ignoré avant promote).
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { tablesStamp, type Row } from '../lib/tables';
+import {
+  buildEtherIncome,
+  CHECKINS,
+  computeEtherIncome,
+  FREE_PACKS,
+  MISSIONS,
+  type EtherIncomeFile,
+  type EtherTables,
+} from './ether-income';
+
+const HAS_TABLES = !tablesStamp([
+  'MissionTemplet',
+  'ProductTemplet',
+  'AttendanceScheduleTemplet',
+  'AetherTemplet',
+]).includes('absent');
+const GENERATED = resolve(__dirname, '../../data/generated/ether-income.json');
+
+/** Tables minimales : chaque source donne un Ether connu. */
+function fixture(): EtherTables {
+  const missions: Row[] = Object.values(MISSIONS).map((cat, i) => ({
+    ID: String(i),
+    MissionCategoryType: cat,
+    RewardID_0: '900',
+    RewardID_1: '901',
+  }));
+  const products: Row[] = Object.values(FREE_PACKS).map((p) => ({
+    ID: p.productId,
+    ProductResetType: p.reset,
+    ProductGoodsID: `pkg${p.productId}`,
+  }));
+  const packages: Row[] = Object.values(FREE_PACKS).flatMap((p) => [
+    { GroupID: `pkg${p.productId}`, Type: 'RIT_ASSET', TypeID: '2', Count: '15' },
+    { GroupID: `pkg${p.productId}`, Type: 'RIT_ITEM', TypeID: '2', Count: '999' },
+  ]);
+  const schedules: Row[] = Object.values(CHECKINS).map((type, i) => ({
+    ID: `s${i}`,
+    AttendanceType: type,
+    MaxDays: '2',
+  }));
+  const attendance: Row[] = schedules.flatMap((s) => [
+    { AttendanceScheduleID: s.ID, RewardID: '900' },
+    { AttendanceScheduleID: s.ID, RewardID: '0' },
+  ]);
+  return {
+    // 900 : Crystal 5 ; 901 : groupe statique avec 10 Free Ether et un objet.
+    RewardTemplet: [
+      { ID: '900', Crystal: '5' },
+      { ID: '901', StaticGroupID: 'g901' },
+    ],
+    RewardGroupTemplet: [
+      { GroupID: 'g901', Type: 'RIT_ASSET', TypeID: '2', MinCount: '10' },
+      { GroupID: 'g901', Type: 'RIT_ASSET', TypeID: '25', MinCount: '99' },
+    ],
+    MissionTemplet: missions,
+    ProductTemplet: products,
+    ProductPackageGroupTemplet: packages,
+    AttendanceScheduleTemplet: schedules,
+    AttendanceRewardTemplet: attendance,
+    AetherTemplet: [
+      { AccountLevel: '69', BasicReward_0: '2' },
+      { AccountLevel: '70', BasicReward_0: '3' },
+    ],
+    FacilityTemplet: [
+      {
+        FacilityEnchantType: 'FET_AETHER_BASIC_INCREASE',
+        FacilityEnchantStep: '2',
+        FacilityEnchantValue: '2',
+      },
+      {
+        FacilityEnchantType: 'FET_AETHER_BASIC_INCREASE',
+        FacilityEnchantStep: '1',
+        FacilityEnchantValue: '1',
+      },
+      {
+        FacilityEnchantType: 'FET_AETHER_TIME',
+        FacilityEnchantStep: '1',
+        FacilityEnchantValue: '60',
+      },
+    ],
+    GameConfigTemplet: [{ ID: 'MAX_USER_LEVEL', ValueString: '70' }],
+  };
+}
+
+describe('computeEtherIncome — cœur pur', () => {
+  it('résout chaque source dans son unité de table', () => {
+    const out = computeEtherIncome(fixture());
+    expect(out['daily.missions']).toBe(15); // 5 (Crystal) + 10 (groupe statique)
+    expect(out['weekly.missions']).toBe(15);
+    expect(out['daily.missionEvent']).toBe(15);
+    expect(out['daily.freePack']).toBe(15); // l'objet du paquet ne compte pas
+    expect(out['monthly.freePack']).toBe(15);
+    expect(out['weekly.guildCheckin']).toEqual({ cycleDays: 2, ether: 5 });
+    expect(out['monthly.checkin']).toEqual({ cycleDays: 2, ether: 5 });
+    expect(out['daily.antiparticle']).toEqual({
+      accountLevel: 70,
+      basePerHour: 3,
+      upgradesPerHour: [1, 2],
+    });
+  });
+
+  const without = (mutate: (t: EtherTables) => void): (() => unknown) => {
+    const t = fixture();
+    mutate(t);
+    return () => computeEtherIncome(t);
+  };
+
+  it('lève si une catégorie de mission disparaît', () => {
+    expect(
+      without((t) => {
+        t.MissionTemplet = t.MissionTemplet.filter(
+          (r) => r.MissionCategoryType !== 'MCT_EVENT_DAILY',
+        );
+      }),
+    ).toThrow(/MCT_EVENT_DAILY/);
+  });
+
+  it('lève si deux barèmes d’une même catégorie divergent', () => {
+    expect(
+      without((t) => {
+        t.MissionTemplet.push({ ID: 'x', MissionCategoryType: 'MCT_DAILY', RewardID_0: '900' });
+      }),
+    ).toThrow(/valeur unique/);
+  });
+
+  it('lève si un pack gratuit disparaît, change de réinitialisation ou ne donne plus d’Ether', () => {
+    expect(
+      without((t) => {
+        t.ProductTemplet = t.ProductTemplet.filter((r) => r.ID !== '100191');
+      }),
+    ).toThrow(/100191/);
+    expect(
+      without((t) => {
+        t.ProductTemplet[0].ProductResetType = 'PRT_WEEKLY';
+      }),
+    ).toThrow(/PRT_DAILY attendu/);
+    expect(
+      without((t) => {
+        t.ProductPackageGroupTemplet = t.ProductPackageGroupTemplet.filter(
+          (r) => r.GroupID !== 'pkg100192' || r.Type !== 'RIT_ASSET',
+        );
+      }),
+    ).toThrow(/monthly.freePack.*plus d'Ether/);
+  });
+
+  it('lève si une présence disparaît ou si son cycle est incomplet', () => {
+    expect(
+      without((t) => {
+        t.AttendanceScheduleTemplet = t.AttendanceScheduleTemplet.filter(
+          (r) => r.AttendanceType !== 'ATT_GUILD',
+        );
+      }),
+    ).toThrow(/0 présence\(s\) ATT_GUILD/);
+    expect(
+      without((t) => {
+        t.AttendanceRewardTemplet.pop();
+      }),
+    ).toThrow(/2 jours, 1 récompenses/);
+  });
+
+  it('lève sans le niveau de compte max ou sans sa ligne de générateur', () => {
+    expect(
+      without((t) => {
+        t.GameConfigTemplet = [];
+      }),
+    ).toThrow(/MAX_USER_LEVEL/);
+    expect(
+      without((t) => {
+        t.AetherTemplet = t.AetherTemplet.filter((r) => r.AccountLevel !== '70');
+      }),
+    ).toThrow(/niveau 70/);
+  });
+
+  it('lève sur une récompense référencée mais absente', () => {
+    expect(
+      without((t) => {
+        t.RewardTemplet = t.RewardTemplet.filter((r) => r.ID !== '901');
+      }),
+    ).toThrow(/RewardTemplet 901 absent/);
+  });
+});
+
+describe.skipIf(!HAS_TABLES)('ether-income — rejoint aux tables du jeu', () => {
+  it('toutes les sources se résolvent, avec de l’Ether', () => {
+    const { sources } = buildEtherIncome();
+    const ids = [
+      ...Object.keys(MISSIONS),
+      ...Object.keys(FREE_PACKS),
+      ...Object.keys(CHECKINS),
+      'daily.antiparticle',
+    ];
+    expect(Object.keys(sources).sort()).toEqual(ids.sort());
+    expect(sources['daily.antiparticle'].basePerHour).toBeGreaterThan(0);
+  });
+});
+
+describe.skipIf(!existsSync(GENERATED))('ether-income.json committé', () => {
+  // Lu dans les tests : le corps d'un describe ignoré s'exécute quand même.
+  const read = () => JSON.parse(readFileSync(GENERATED, 'utf8')) as EtherIncomeFile;
+
+  it('valeurs des tables 1.11.802', () => {
+    expect(read().sources).toEqual({
+      'daily.missions': 50,
+      'weekly.missions': 150,
+      'daily.missionEvent': 20,
+      'daily.freePack': 15,
+      'weekly.freePack': 75,
+      'monthly.freePack': 150,
+      'weekly.guildCheckin': { cycleDays: 7, ether: 150 },
+      'monthly.checkin': { cycleDays: 15, ether: 400 },
+      'daily.antiparticle': { accountLevel: 70, basePerHour: 3, upgradesPerHour: [1, 1] },
+    });
+  });
+});

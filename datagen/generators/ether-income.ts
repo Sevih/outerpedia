@@ -1,0 +1,195 @@
+/**
+ * `ether-income.json` — les revenus d'Ether que le guide « Ether Income »
+ * (`general-guides/ether-income/data.ts`) tapait à la main, lus dans les
+ * tables pour suivre les patchs (décision de sevih, 13/12 00:27).
+ *
+ * Une entrée par `id` de source de `data.ts`. Valeurs PAR UNITÉ DE LA TABLE
+ * (par palier de mission, par achat de pack, par cycle de présence, par heure
+ * de générateur) : aucun « par jour » ni « par mois » calculé ici, le site le
+ * fait s'il en a besoin.
+ *
+ * L'Ether d'une récompense : colonne `RewardTemplet.Crystal` + les `RIT_ASSET`
+ * 1 (`AT_CRYSTAL`) et 2 (`AT_CRYSTAL_FREE`) de son groupe statique. Une source
+ * introuvable, ambiguë ou qui ne donne plus d'Ether LÈVE : build rouge plutôt
+ * qu'un 0 publié.
+ *
+ * Recherche des chaînes : docs/audit/sources-faits-du-jeu.md, famille 4.
+ */
+import { groupBy, indexBy, loadTable, num, numf, singleValue, type Row } from '../lib/tables';
+
+/** `ASSET_TYPE` du client : 1 = AT_CRYSTAL, 2 = AT_CRYSTAL_FREE (Free Ether). */
+const ETHER_ASSETS = new Set(['1', '2']);
+
+/** Packs gratuits : `ProductTemplet.ID` → id de source. */
+export const FREE_PACKS = {
+  'daily.freePack': { productId: '100001', reset: 'PRT_DAILY' },
+  'weekly.freePack': { productId: '100191', reset: 'PRT_WEEKLY' },
+  'monthly.freePack': { productId: '100192', reset: 'PRT_MONTHLY' },
+} as const;
+
+/** Présences en boucle : `AttendanceScheduleTemplet.AttendanceType` → id de source. */
+export const CHECKINS = {
+  'weekly.guildCheckin': 'ATT_GUILD',
+  'monthly.checkin': 'ATT_NORMAL',
+} as const;
+
+/** Missions : `MissionTemplet.MissionCategoryType` → id de source (Ether des 5 paliers). */
+export const MISSIONS = {
+  'daily.missions': 'MCT_DAILY',
+  'weekly.missions': 'MCT_WEEKLY',
+  'daily.missionEvent': 'MCT_EVENT_DAILY',
+} as const;
+
+export interface CheckinCycle {
+  /** Longueur du cycle (`MaxDays`), en jours. */
+  cycleDays: number;
+  /** Ether sur un cycle complet. */
+  ether: number;
+}
+
+export interface AntiparticleRate {
+  /** Niveau de compte lu (`GameConfig.MAX_USER_LEVEL`). */
+  accountLevel: number;
+  /** Ether par heure sans amélioration (`AetherTemplet.BasicReward_0`). */
+  basePerHour: number;
+  /** Ether par heure ajouté par chaque palier `FET_AETHER_BASIC_INCREASE`, dans l'ordre. */
+  upgradesPerHour: number[];
+}
+
+export interface EtherIncomeFile {
+  resVersion?: string;
+  sources: Record<keyof typeof MISSIONS | keyof typeof FREE_PACKS, number> &
+    Record<keyof typeof CHECKINS, CheckinCycle> & { 'daily.antiparticle': AntiparticleRate };
+}
+
+/** Tables lues, injectables pour les tests. */
+export type EtherTables = Record<
+  | 'RewardTemplet'
+  | 'RewardGroupTemplet'
+  | 'MissionTemplet'
+  | 'ProductTemplet'
+  | 'ProductPackageGroupTemplet'
+  | 'AttendanceScheduleTemplet'
+  | 'AttendanceRewardTemplet'
+  | 'AetherTemplet'
+  | 'FacilityTemplet'
+  | 'GameConfigTemplet',
+  Row[]
+>;
+
+const etherOfAssets = (rows: Row[] | undefined, count: (r: Row) => number): number =>
+  (rows ?? [])
+    .filter((r) => r.Type === 'RIT_ASSET' && ETHER_ASSETS.has(r.TypeID ?? ''))
+    .reduce((acc, r) => acc + count(r), 0);
+
+/** Cœur pur : tables → sources. Lève sur une source absente, ambiguë ou sans Ether. */
+export function computeEtherIncome(t: EtherTables): EtherIncomeFile['sources'] {
+  const rewards = indexBy(t.RewardTemplet);
+  const rewardGroups = groupBy(t.RewardGroupTemplet, 'GroupID');
+  const etherOfReward = (id: string | undefined): number => {
+    if (!id || id === '0') return 0;
+    const r = rewards.get(id);
+    if (!r) throw new Error(`ether-income : RewardTemplet ${id} absent.`);
+    return (
+      num(r.Crystal) +
+      etherOfAssets(rewardGroups.get(r.StaticGroupID ?? ''), (x) => num(x.MinCount))
+    );
+  };
+  const positive = (id: string, v: number): number => {
+    if (!(v > 0)) throw new Error(`ether-income : « ${id} » ne donne plus d'Ether (${v}).`);
+    return v;
+  };
+
+  const out = {} as EtherIncomeFile['sources'];
+
+  // Missions : somme des 5 paliers ; plusieurs lignes d'une catégorie (barèmes
+  // par niveau) doivent donner le même total.
+  for (const [id, cat] of Object.entries(MISSIONS) as [keyof typeof MISSIONS, string][]) {
+    const rows = t.MissionTemplet.filter((r) => r.MissionCategoryType === cat);
+    if (!rows.length) throw new Error(`ether-income : aucune mission ${cat} (« ${id} »).`);
+    const totals = rows.map((r) =>
+      [0, 1, 2, 3, 4].reduce((acc, i) => acc + etherOfReward(r[`RewardID_${i}`]), 0),
+    );
+    out[id] = positive(id, singleValue(totals, `ether-income « ${id} » (${cat})`));
+  }
+
+  // Packs gratuits : contenu du paquet (`ProductGoodsID` → `ProductPackageGroupTemplet.GroupID`).
+  const products = indexBy(t.ProductTemplet);
+  const packages = groupBy(t.ProductPackageGroupTemplet, 'GroupID');
+  for (const [id, spec] of Object.entries(FREE_PACKS) as [
+    keyof typeof FREE_PACKS,
+    (typeof FREE_PACKS)[keyof typeof FREE_PACKS],
+  ][]) {
+    const p = products.get(spec.productId);
+    if (!p) throw new Error(`ether-income : produit ${spec.productId} absent (« ${id} »).`);
+    if (p.ProductResetType !== spec.reset)
+      throw new Error(
+        `ether-income : produit ${spec.productId} en ${p.ProductResetType}, ${spec.reset} attendu (« ${id} »).`,
+      );
+    out[id] = positive(
+      id,
+      etherOfAssets(packages.get(p.ProductGoodsID ?? ''), (x) => num(x.Count)),
+    );
+  }
+
+  // Présences en boucle : une seule planification du type, Ether sur le cycle.
+  const attendanceRewards = groupBy(t.AttendanceRewardTemplet, 'AttendanceScheduleID');
+  for (const [id, type] of Object.entries(CHECKINS) as [keyof typeof CHECKINS, string][]) {
+    const schedules = t.AttendanceScheduleTemplet.filter((r) => r.AttendanceType === type);
+    if (schedules.length !== 1)
+      throw new Error(
+        `ether-income : ${schedules.length} présence(s) ${type}, une seule attendue (« ${id} »).`,
+      );
+    const s = schedules[0];
+    const days = attendanceRewards.get(s.ID ?? '') ?? [];
+    const cycleDays = num(s.MaxDays);
+    if (!cycleDays || days.length !== cycleDays)
+      throw new Error(
+        `ether-income : présence ${type} de ${cycleDays} jours, ${days.length} récompenses (« ${id} »).`,
+      );
+    out[id] = {
+      cycleDays,
+      ether: positive(
+        id,
+        days.reduce((acc, d) => acc + etherOfReward(d.RewardID), 0),
+      ),
+    };
+  }
+
+  // Générateur d'antiparticules : Ether par heure au niveau de compte max
+  // (`CFacilityManager.GetRewardPerHour` : BasicReward_0 + améliorations).
+  const maxLevelRow = indexBy(t.GameConfigTemplet).get('MAX_USER_LEVEL');
+  const accountLevel = num(maxLevelRow?.ValueString);
+  if (!accountLevel) throw new Error('ether-income : GameConfigTemplet MAX_USER_LEVEL absent.');
+  const aether = t.AetherTemplet.find((r) => num(r.AccountLevel) === accountLevel);
+  if (!aether) throw new Error(`ether-income : AetherTemplet sans niveau ${accountLevel}.`);
+  const upgradesPerHour = t.FacilityTemplet.filter(
+    (r) => r.FacilityEnchantType === 'FET_AETHER_BASIC_INCREASE',
+  )
+    .sort((a, b) => num(a.FacilityEnchantStep) - num(b.FacilityEnchantStep))
+    .map((r) => num(r.FacilityEnchantValue));
+  out['daily.antiparticle'] = {
+    accountLevel,
+    basePerHour: positive('daily.antiparticle', numf(aether.BasicReward_0)),
+    upgradesPerHour,
+  };
+
+  return out;
+}
+
+export function buildEtherIncome(resVersion?: string): EtherIncomeFile {
+  const names: (keyof EtherTables)[] = [
+    'RewardTemplet',
+    'RewardGroupTemplet',
+    'MissionTemplet',
+    'ProductTemplet',
+    'ProductPackageGroupTemplet',
+    'AttendanceScheduleTemplet',
+    'AttendanceRewardTemplet',
+    'AetherTemplet',
+    'FacilityTemplet',
+    'GameConfigTemplet',
+  ];
+  const tables = Object.fromEntries(names.map((n) => [n, loadTable(n)])) as EtherTables;
+  return { resVersion, sources: computeEtherIncome(tables) };
+}

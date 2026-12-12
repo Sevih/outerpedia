@@ -52,6 +52,7 @@ import { buildItems } from './generators/items';
 import { buildAssetTypes, buildGoods } from './generators/goods';
 import { buildCostumes } from './generators/costumes';
 import { buildItemCatalog } from './generators/item-catalog';
+import { buildEtherIncome } from './generators/ether-income';
 import { buildGameConfig } from './generators/game-config';
 import { buildGameVersion } from './generators/game-version';
 import { buildBgmMapping } from './generators/bgm-mapping';
@@ -289,6 +290,9 @@ async function main(): Promise<void> {
   // Réglages de `GameConfigTemplet` cités par les guides (registre `{V/…}` du
   // site) : liste blanche, une clé disparue lève.
   await writeJson('game-config.json', buildGameConfig(gameVersion?.resVersion));
+  // Revenus d'Ether du guide Ether Income, lus dans les tables (par palier,
+  // par pack, par cycle, par heure) : une source disparue lève.
+  await writeJson('ether-income.json', buildEtherIncome(gameVersion?.resVersion));
   // Mapping de l'OST (jukebox /ost) : noms localisés + métadonnées, dérivés du
   // pool audio extrait (.gamedata/extracted/audio/bgm — cf. extract-audio) et des
   // tables lobby/textes. Suppose l'audio extrait en amont (extract → build).
