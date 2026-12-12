@@ -153,19 +153,23 @@ les preuves et les décisions vivent dans le tri consolidé de sevih-tool
 
 ## 📖 Guides : faits du jeu lus dans les tables
 
-- [ ] **Conditions de déblocage (et autres faits chiffrés) tirées des tables**
-      (sevih, 12/12) : les guides écrivent ces faits à la main, dans les six
-      langues. Exemple : la Faille du chaos, débloquée après S1H-10-5 jusqu'à la
-      802 puis après S1H-1-5 en 804 (`ContentLockTemplet`, `CHAOS_RIFT`). Le
-      changement n'a été vu que par un joueur, et corrigé à la main dans
-      beginner-faq et gear.
-      Piste : datagen produit une table « contenu → stage de déblocage »
-      (code S1H-x-y et titre officiel par langue, pris dans `DungeonTemplet` et
-      les `Text*`). Les guides la citent par un tag (du genre
-      `{U/CHAOS_RIFT}`) au lieu du texte.
-      Étendre ensuite aux coûts, maximums et récompenses déjà écrits en dur.
-      Touche datagen (table), site (tag et rendu) et guides (remplacer les
-      mentions) : chantier à cadrer avant de le découper.
+- [ ] **Conditions de déblocage par le tag `{U/ContentType}`** (sevih,
+      12/12) : le tag existe. Il lit `data/generated/unlock-content.json` et
+      rend le stage plus son titre officiel. Reste à faire au build sur le
+      patch corrigé (la 804 annulée) :
+
+  - vérifier que `CHAOS_RIFT` est passé à S1H-1-5 dans
+    `unlock-content.json` (R-080) ;
+  - remplacer les trois mentions tapées à la main : beginner-faq, gear
+    (labels) et l'encart Chaos Rift de `guide-categories.ts` ;
+  - passer la langue à `plainInlineText` dans `beginner-faq/index.tsx`
+    (R-082) ;
+  - ensuite, quick ajoute le tag à ses sélecteurs (fiche quick).
+
+- [ ] **Autres faits chiffrés tirés des tables** (sevih, 12/12) : coûts,
+      maximums et récompenses écrits en dur dans les guides, sur le modèle du
+      tag `{U/…}`. Touche datagen (tables), site (tags) et guides (remplacer
+      les mentions) : chantier à cadrer avant de le découper.
 
 ## 🔧 gear-solver
 
