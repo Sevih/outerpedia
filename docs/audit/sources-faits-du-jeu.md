@@ -207,6 +207,9 @@ pièces (événement, bannière d'équipement, cash shop) vont à **4/4/3/3**. L
     cristaux ;
   - `ProductPackageGroupTemplet` (packs) : 5 lignes, groupe 100405 (expansions 131 à 134) et 610020 (126) ;
   - `RewardGroupTemplet` (récompenses d'événement, de courrier, de boutique d'événement) : 179 lignes, ex. groupe 30522.
+- **Expansion 126 (4/4/4/4)** : sevih ne connaît pas ce pack en jeu (13/12 00:27, « le pack 4/4/4/4 ne me dit
+  rien ») : probablement une donnée morte (groupe `ProductPackageGroupTemplet` 610020). On l'ignore ; un
+  `fixedRewardCap` éventuel l'écarterait explicitement.
 - **Bannière d'équipement (Dimensional Supply)** : `RecruitItemRecipeTemplet.SubOptionLevel_MIN/MAX` (famille 3),
   plafond `3,3,2,1` = 4/4/3/2.
 
@@ -234,4 +237,4 @@ l'afficher).
 | Transversal                    | `GameConfigTemplet` (200 clés)                                           | `game-config.json` à liste blanche, forme de `damage/config.json`       |
 
 Manque : « 150 supplies → 100 High-Precision Chips », « 0-5 % de jauge de départ », les montants d'Ether de la tour, du Joint et de Singularity,
-et le pack 4/4/4/4 (expansion 126) à vérifier.
+le pack 4/4/4/4 (expansion 126) est ignoré, inconnu en jeu.
