@@ -17,17 +17,20 @@ fait partie de l'entrée du registre, pas du texte.
 
 ## Tables lisibles au départ (liste fermée)
 
-`transcend.json`, `hero-growth.json`. Les autres de la colonne « facile » (`reward-tables.json`, `progression.json`)
-entreront avec un premier fait réel. `unlock-content.json` a déjà son tag `{U/…}`.
+`transcend.json`, `hero-growth.json`, `equipment/enhance.json`, `equipment/breakLimits.json` (13 clés au 13/12, chacune
+avec le guide et la ligne qui citent le fait). Les autres de la colonne « facile » (`reward-tables.json`,
+`progression.json`) entreront avec un premier fait réel. `unlock-content.json` a déjà son tag `{U/…}`.
 
 ## Registre et rendu
 
 `src/lib/data/game-values.ts` : `GAME_VALUES: Record<clé, { get: () => number | undefined; format: 'number' |
 'percent' }>`.
 
-- `number` : `toLocaleString` de la langue de la page (`LANGUAGES[lang].htmlLang`, comme `seo.ts`) : 1,150 (en),
-  1 150 (fr), 1150 (es, l'espagnol ne groupe pas un nombre à quatre chiffres), 1,150 (jp, kr, zh).
-- `percent` : la valeur est déjà en points de pourcentage (25 → 25 %), suffixe selon la langue (25%, 25 %).
+- `number` : séparateurs alignés sur l'usage majoritaire déjà tapé dans les guides de chaque langue (mesure du 13/12,
+  R-091), pour qu'une page ne mélange pas deux styles : 170,000 en en, es, jp, kr et zh (es : 13 virgules contre
+  10 points), 170 000 en fr avec une espace insécable (U+00A0) ; décimale en virgule en fr, en point ailleurs.
+- `percent` : la valeur est déjà en points de pourcentage, collée au signe dans toutes les langues (5%), comme les
+  guides (fr : 401 collés contre 189 espacés). Choix provisoire de la coordination, que sevih peut reprendre.
 
 ## Erreurs
 
@@ -39,7 +42,7 @@ clé sans langue.
 
 Résolution là où `{U/…}` se résout, dans `parse-text` : les tables sont des imports statiques figés au build, déjà
 importées par d'autres accesseurs (`transcend.json` pèse peu ; `hero-growth.json` est déjà lu par la page Heroes
-Growth). Les valeurs sont calculées une fois au chargement du module.
+Growth). `get()` est rappelé à chaque tag rendu : le calcul est léger (un accès ou une petite somme).
 
 ## Trois exemples réels (aucun texte remplacé à ce stade)
 
