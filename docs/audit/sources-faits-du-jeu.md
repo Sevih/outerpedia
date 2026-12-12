@@ -170,6 +170,14 @@ produits et calendriers se désignent par leur ID (100001, 100191, 100192, prés
 l'un disparaît ou ne donne plus d'Ether, au lieu de publier 0. Avant de coder, à trancher avec sevih : les trois écarts
 (Mission Event 30 / 20, présence 750 / 800, antiparticules 78 / 72 à 120).
 
+**Fait (`c737c602`, décision de sevih 13/12 00:27 : « on s'aligne sur les tables »)** :
+`datagen/generators/ether-income.ts` écrit `data/generated/ether-income.json`, une entrée par id de `data.ts`, dans
+l'unité de la table : `daily.missions` 50, `weekly.missions` 150, `daily.missionEvent` 20 (par palier complet),
+`daily/weekly/monthly.freePack` 15 / 75 / 150 (par achat), `weekly.guildCheckin` `{ cycleDays: 7, ether: 150 }`,
+`monthly.checkin` `{ cycleDays: 15, ether: 400 }`, `daily.antiparticle` `{ accountLevel: 70, basePerHour: 3,
+upgradesPerHour: [1, 1] }`. Pas de « par jour » ni « par mois » : le site calcule. Les trois écarts ci-dessus sont
+tranchés en faveur des tables. Pas encore promu.
+
 ## 5. Plafonds d'équipement restants
 
 | Fait du guide (`gear/labels.ts`)                           | Source                                                                                                                                                                | Vérifié                                                                               | Déjà généré                                           |
