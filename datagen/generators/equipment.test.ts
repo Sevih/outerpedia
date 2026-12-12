@@ -4,7 +4,7 @@
  *   1. CŒURS PURS en synthétique : `usedValueKeys` (détecte les placeholders
  *      réellement présents dans un template — pilote quelles valeurs on garde),
  *      `optMode` (OAT_* → mode), `conditionalLabel` (bijection élément de
- *      condition `COND_ELEMENT` + clé `SYS_*` + aplatit les retours ligne) et
+ *      condition lu par `cetOfValue` + clé `SYS_*` + aplatit les retours ligne) et
  *      `sortByNumericKey`. Aucune table requise.
  *
  *   2. INVARIANTS RÉFÉRENTIELS sur `data/generated/equipment/` committé : chaque
@@ -102,7 +102,7 @@ describe('conditionalLabel — libellé de buff conditionnel par élément', () 
     expect(conditionalLabel(system, b, 'bid')?.en).toBe('Reduced DMG Taken vs Fire');
   });
 
-  it('COND_ELEMENT : la valeur de condition mappe le bon élément (0→EARTH)', () => {
+  it('cetOfValue : la valeur de condition mappe le bon élément (0→EARTH)', () => {
     const system = sys({ SYS_BT_DMG_REDUCE_OWNER_EARTH: 'Reduced DMG Taken vs Earth' });
     const b: Row = {
       BuffConditionType: 'OWNER_ELEMENT',
