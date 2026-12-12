@@ -6,5 +6,19 @@
     "zh": "奴隶角斗士蜥蜴人为{E/Earth}：受到{E/Fire}英雄造成的伤害提升50%，对其造成的伤害降低100%。受到的伤害降低150%，但所有敌人每拥有1个强化效果，造成的伤害提升30%。没有强化效果的英雄是它的目标：普通攻击无视其50%的防御力，愤怒一击对其施加2回合的{D/BT_STUN}。横扫先解除2个强化效果再攻击所有敌人。生命值降至80%以下时进入狂暴化，攻击力和速度提升，直到被破防。免疫持续伤害。崩塌的次元：每回合攻击力提高5%（破防时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。",
     "fr": "Le Roi de la forêt est {E/Earth} : les Héros {E/Fire} lui infligent 50 % de dégâts en plus, et il leur inflige 100 % de dégâts en moins. Il réduit les dégâts subis de 150 %, mais tous les ennemis infligent 30 % de dégâts en plus par buff qu'ils portent. Les Héros sans buff sont ses cibles : son attaque de base ignore 50 % de leur Défense et Enraged frappe leur inflige {D/BT_STUN} pendant 2 tours. Sweep dissipe 2 buffs avant de frapper tous les ennemis. Sous 80 % de PV, il entre en Rage, avec plus d'ATQ et de Vitesse jusqu'à ce qu'il soit Brisé. Il est immunisé aux dégâts sur la durée. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand il est Brisé), tous les ennemis gagnent leur Priorité 40 % moins vite, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'il subit sont plafonnés à 20000 chacun.",
     "es": "El Rey del bosque es {E/Earth}: los héroes {E/Fire} le infligen un 50% más de daño y él les inflige un 100% menos de daño. Reduce el daño recibido un 150%, pero todos los enemigos infligen un 30% más de daño por cada buff que llevan. Los héroes sin buffs son su objetivo: su ataque básico ignora el 50% de su Defensa y Golpe Furioso les aplica {D/BT_STUN} durante 2 turnos. Barrido disipa 2 buffs antes de golpear a todos los enemigos. Por debajo del 80% de Vida entra en Furia, con más Ataque y Velocidad hasta que es Roto. Es inmune al daño en el tiempo. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso."
-  }
+  },
+  "videos": [
+    {
+      "platform": "youtube",
+      "id": "r72Pw9YE81I",
+      "title": "Very Hard Story Mode: 3-5 (Regular heroes only)",
+      "author": "Jaego Sun"
+    },
+    {
+      "platform": "youtube",
+      "id": "8tp4ooyifAY",
+      "title": "Very Hard 3-5 Boss Fight Clear Full Auto! [ Outerplane ]",
+      "author": "Adjen"
+    }
+  ]
 }
