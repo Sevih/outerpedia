@@ -31,7 +31,7 @@ import {
 } from '../lib/tables';
 import { loadCuratedEffects } from '../curated/effects';
 import { loadTextIndex, resolveText } from '../lib/text';
-import { slugEnum } from '../lib/enums';
+import { cetOfValue, slugEnum } from '../lib/enums';
 import { isMain } from '../lib/is-main';
 import { resolveClass } from '../lib/class';
 import {
@@ -282,23 +282,6 @@ const optionStat = (statType: string | undefined): string =>
   statSlug(statType) ?? slugEnum(statType);
 
 /**
- * Élément de CONDITION d'un buff (`BuffConditionValue`) → nom d'enum.
- * ATTENTION : le suffixe du BuffID (`BID_CEQUIP_MAIN_DMG_REDUCE_FIRE`) est
- * l'élément du PORTEUR, pas celui de la condition — l'affichage suit la
- * condition. Mapping établi par bijection sur les 25 buffs CEQUIP
- * (suffixe EARTH → valeur 1, WATER → 2, DARK → 3, LIGHT → 4, FIRE → 0),
- * qui correspond à l'élément AVANTAGÉ du porteur (fire>earth>water>fire,
- * light↔dark) — validé contre l'affichage en jeu (K : « vs Earth »).
- */
-const COND_ELEMENT: Record<string, string> = {
-  '0': 'EARTH',
-  '1': 'WATER',
-  '2': 'FIRE',
-  '3': 'LIGHT',
-  '4': 'DARK',
-};
-
-/**
  * Libellé officiel d'un buff conditionnel par élément. Le jeu déclare la
  * condition (`BuffConditionType` TARGET/OWNER_ELEMENT + `BuffConditionValue`)
  * sur le buff et nomme l'affichage dans `TextSystem` :
@@ -311,7 +294,10 @@ export function conditionalLabel(
 ): LangDict | undefined {
   const cond = b?.BuffConditionType;
   if (!b || (cond !== 'TARGET_ELEMENT' && cond !== 'OWNER_ELEMENT')) return undefined;
-  const el = COND_ELEMENT[b.BuffConditionValue ?? '0'] ?? '';
+  // L'élément de la CONDITION (`BuffConditionValue`), pas le suffixe du
+  // BuffID : celui-ci nomme l'élément du porteur (`BID_CEQUIP_MAIN_DMG_REDUCE_FIRE`
+  // s'affiche « vs Earth », validé en jeu).
+  const el = cetOfValue(b.BuffConditionValue).replace(/^CET_/, '');
   const scope = cond === 'TARGET_ELEMENT' ? 'TARGET' : 'OWNER';
   const keys = [
     `SYS_${b.Type}_${scope}_${el}`,
