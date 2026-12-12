@@ -18,6 +18,38 @@
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help."
     }
   ],
+  "recommended": [
+    {
+      "characters": ["Primine", "Mene"],
+      "reason": {
+        "en": "With {B/DEBUFF_REMOVAL}, {B/IMMUNITY} and bonus {D/BT_WG_DMG} on her Skill Chain, {P/Primine} is the best {C/Healer} option here."
+      }
+    },
+    {
+      "characters": [
+        "Core Fusion Veronica",
+        "Aisla",
+        "Luna",
+        "Summer Knight's Dream Ember",
+        "Veronica"
+      ],
+      "reason": {
+        "en": "{E/Water} {C/Defender} options. {P/Aisla} is recommended because she reduces the boss's {S/PEN} with {EE/Aisla}, deals {D/FIXED_DAMAGE} on Skill Chains and Dual Attacks and provide a team-wide {B/COUNTERATTACK} buff."
+      }
+    },
+    {
+      "characters": ["Caren", "Resonance Rin", "Poolside Trickster Regina", "Lambda", "Laplace"],
+      "reason": {
+        "en": "{E/Water} DPS options: {P/Resonance Rin} is recommended because she deals bonus {D/BT_WG_DMG} on her Skill Chain."
+      }
+    },
+    {
+      "characters": ["Tamara"],
+      "reason": {
+        "en": "{E/Water} support. Thanks to her {SK/Tamara|S3}, she can inflict {D/BT_COOL_CHARGE} and reduce the number of times the boss uses its ultimate."
+      }
+    }
+  ],
   "videos": [
     {
       "platform": "youtube",
