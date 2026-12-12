@@ -249,12 +249,12 @@ export const GUIDE_CATEGORIES = {
         es: 'Una partida de la Grieta del Caos son 3 combates contra jefes, y cada victoria aumenta el Progreso. Al llegar al 100% de progreso se desbloquean las Profundidades de la Grieta del Caos: de nuevo 3 combates y, tras el tercero, eliges tu recompensa entre 3 (puedes volver a sortear las opciones 3 veces).',
       },
       unlock: {
-        en: 'Unlock condition: clear all of Origin Story Season 1 on Very Hard (last stage: 10-5 "Because, I Wanted to See You.").',
-        jp: '解放条件：オリジンストーリー シーズン1をベリーハードですべてクリア（最終ステージ：10-5「あなたに会いたくて」）。',
-        kr: '해금 조건: 오리진 스토리 시즌 1을 베리 하드 난이도로 모두 클리어(마지막 스테이지: 10-5 「당신을 만나고 싶어서」).',
-        zh: '解锁条件：通关起源剧情第1季的全部极难关卡（最终关卡：10-5「因为想与你相见」）。',
-        fr: "Condition de déblocage : terminer toute la saison 1 de l'Histoire d'origine en Très difficile (dernier stage : 10-5 « Parce que je voulais te voir. »).",
-        es: 'Condición de desbloqueo: completa toda la temporada 1 de Historia de Origen en Muy difícil (última fase: 10-5 «Porque quería verte.»).',
+        en: 'Unlock condition: clear stage S1H-1-5 "Gustav, Once Again" of Origin Story Season 1 on Very Hard.',
+        jp: '解放条件：オリジンストーリー シーズン1 ベリーハードのステージ S1H-1-5「グスタフ、再会」をクリア。',
+        kr: '해금 조건: 오리진 스토리 시즌 1 베리 하드 스테이지 S1H-1-5 「구스타프, 다시」 클리어.',
+        zh: '解锁条件：通关起源剧情第1季极难关卡 S1H-1-5「再次，古斯塔夫」。',
+        fr: "Condition de déblocage : terminer le stage S1H-1-5 « Gustav, encore une fois » de la saison 1 de l'Histoire d'origine en Très difficile.",
+        es: 'Condición de desbloqueo: completa la fase S1H-1-5 «Gustav, de Nuevo» de la temporada 1 de Historia de Origen en Muy difícil.',
       },
       schedule: {
         en: '1 run per day, plus 1 extra run for 250 Free Ether.',
