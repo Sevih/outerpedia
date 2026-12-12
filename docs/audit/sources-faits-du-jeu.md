@@ -152,14 +152,14 @@ récompense → `Crystal`, en commençant par Antiparticle et les missions.
 
 ## 5. Plafonds d'équipement restants
 
-| Fait du guide (`gear/labels.ts`)                           | Source                                                                                                                                                                | Vérifié                                                                                                                                                                                                                                                                                                                                                                                | Déjà généré                                           |
-| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| « Upgrade Level: from 0 to +10 (or +15 with Singularity) » | `ItemEnchantTemplet` ; Singularity `SingularityEquipEnchantTemplet`                                                                                                   | `enhance.json` : `maxEnhance` 10, `singularity.addLevels` 5 ✓                                                                                                                                                                                                                                                                                                                          | oui : `equipment/enhance.json`                        |
-| « Breakthrough: from T0 to T4 »                            | `ItemBreakLimitTemplet` `Price1..4` / `Factor1..4`                                                                                                                    | 4 paliers par (étoile, grade) ✓                                                                                                                                                                                                                                                                                                                                                        | oui : `equipment/breakLimits.json` (`factors.length`) |
-| « Star Level 1★ to 6★ », « Reforge Level 1★ to 6★ »        | `ItemBreakLimitTemplet.BasicStar` (1 à 6) ; reforge : `singularity.addReforge` 3 en plus                                                                              | étoiles 1 à 6 ✓                                                                                                                                                                                                                                                                                                                                                                        | en partie (`breakLimits` clés `étoile                 | grade`) |
-| « max 3 yellow segments » (4 pour quelques sources)        | `ItemSubOptionLevelTemplet` (16 lignes, 4 groupes ; `GameConfig.SUB_OPTION_GROUP_ID` = 4) : `Level` 0 à 3 = 1 à 4 segments jaunes, `Rate` (sur 1 000 000), `MaxCount` | **divergence** : chaque groupe donne le niveau 3 (4 jaunes) à 5 % (`Rate` 50000) avec `MaxCount` 1 (au plus une sous-option à 4 par objet), niveaux 0 à 2 à 31,67 % chacun. Le guide dit « max 3 sauf quelques sources ». À lire dans le code (`.gamedata/apk/dumped/`) : quels contenus tirent dans ce groupe, ou un plafond appliqué ailleurs. Rien à affirmer sans constat de sevih | non                                                   |
-| Dimensional Supply 4/3/2/2 et 4/4/3/2                      | voir famille 3 (`RecruitItemRecipeTemplet`)                                                                                                                           | ✓                                                                                                                                                                                                                                                                                                                                                                                      | non                                                   |
-| Coût d'activation, chips, cartouches                       | `enhance.json.singularity` (`activation`, `steps`, `reroll`)                                                                                                          | —                                                                                                                                                                                                                                                                                                                                                                                      | oui                                                   |
+| Fait du guide (`gear/labels.ts`)                           | Source                                                                                                                                                                | Vérifié                                                                               | Déjà généré                                           |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| « Upgrade Level: from 0 to +10 (or +15 with Singularity) » | `ItemEnchantTemplet` ; Singularity `SingularityEquipEnchantTemplet`                                                                                                   | `enhance.json` : `maxEnhance` 10, `singularity.addLevels` 5 ✓                         | oui : `equipment/enhance.json`                        |
+| « Breakthrough: from T0 to T4 »                            | `ItemBreakLimitTemplet` `Price1..4` / `Factor1..4`                                                                                                                    | 4 paliers par (étoile, grade) ✓                                                       | oui : `equipment/breakLimits.json` (`factors.length`) |
+| « Star Level 1★ to 6★ », « Reforge Level 1★ to 6★ »        | `ItemBreakLimitTemplet.BasicStar` (1 à 6) ; reforge : `singularity.addReforge` 3 en plus                                                                              | étoiles 1 à 6 ✓                                                                       | en partie (`breakLimits` clés `étoile                 | grade`) |
+| « max 3 yellow segments » (4 pour quelques sources)        | `ItemSubOptionLevelTemplet` (16 lignes, 4 groupes ; `GameConfig.SUB_OPTION_GROUP_ID` = 4) : `Level` 0 à 3 = 1 à 4 segments jaunes, `Rate` (sur 1 000 000), `MaxCount` | voir « Segments jaunes » ci-dessous : 4/3/3/3 au tirage, 4/4/3/3 par récompense fixée | non                                                   |
+| Dimensional Supply 4/3/2/2 et 4/4/3/2                      | voir famille 3 (`RecruitItemRecipeTemplet`)                                                                                                                           | ✓                                                                                     | non                                                   |
+| Coût d'activation, chips, cartouches                       | `enhance.json.singularity` (`activation`, `steps`, `reroll`)                                                                                                          | —                                                                                     | oui                                                   |
 
 Sortie : **`equipment/enhance.json` et `breakLimits.json` suffisent** pour +10 / +15 / T4 / 6★ : seules des clés du
 registre manquent (`{V/gear-max-enhance}` = `maxEnhance`, `{V/gear-max-enhance-singularity}` = `maxEnhance +
@@ -171,6 +171,40 @@ Pour les segments jaunes, ajout optionnel dans `enhance.json` une fois la diverg
 ```json
 "subOptionLevels": { "maxYellow": 4, "maxYellowCount": 1, "rates": [31.67, 31.67, 31.67, 5] }
 ```
+
+### Segments jaunes : règle de sevih et sources (12/12 23:25)
+
+sevih (23:21, relayé par coord) : 4 jaunes au maximum ; hors cas particuliers le plafond est **4/3/3/3**, certaines
+pièces (événement, bannière d'équipement, cash shop) vont à **4/4/3/3**. Les tables le disent ainsi :
+
+- **Tirage aléatoire (4/3/3/3)** : `ItemSubOptionLevelTemplet` se lit par sous-option. `Level` 0, 1, 2 (= 1, 2, 3
+  jaunes) ont `MaxCount` 4 : toutes les sous-options peuvent y être. `Level` 3 (= 4 jaunes) a `MaxCount` 1 : une seule
+  sous-option par objet, tirée à 5 % (`Rate` 50000 sur 1 000 000). D'où 4/3/3/3. La « divergence » plus haut n'en est
+  pas une : c'était une lecture fausse de `MaxCount`. Les 4 groupes (`GroupID` 1 à 4) sont identiques ; les objets ou
+  récompenses désignent leur groupe par `ItemTemplet.SubOptionGroupID`, `RewardGroupTemplet.RewardEquipSubOptionGroupID`
+  (1, 2, 3), `ItemCraftRewardTemplet` / `ItemOptionChangeTemplet` (4, = `GameConfig.SUB_OPTION_GROUP_ID`).
+- **Niveaux fixés par récompense (4/4/3/3 et plus)** : `RewardGroupExpansionTemplet` (`MainOptionID`, `SubOptionID`,
+  `SubOptionLevel`, base 0). 128 lignes en `3,3,2,2` (= 4/4/3/3), une en `3,3,3,3` (ID 126 = **4/4/4/4**, pack
+  `ProductPackageGroupTemplet` groupe 610020, à regarder). Elles sont désignées par la colonne `RewardGroupExpansionID`
+  de :
+  - `ProductTemplet` (cash shop) : 4 produits vers des 4/4/3/3, ex. 1200424 à 1200427, `PC_LIMITCRYSTAL`, 1500
+    cristaux ;
+  - `ProductPackageGroupTemplet` (packs) : 5 lignes, groupe 100405 (expansions 131 à 134) et 610020 (126) ;
+  - `RewardGroupTemplet` (récompenses d'événement, de courrier, de boutique d'événement) : 179 lignes, ex. groupe 30522.
+- **Bannière d'équipement (Dimensional Supply)** : `RecruitItemRecipeTemplet.SubOptionLevel_MIN/MAX` (famille 3),
+  plafond `3,3,2,1` = 4/4/3/2.
+
+Forme proposée pour `equipment/enhance.json` (remplace l'esquisse ci-dessus) :
+
+```json
+"subOptionLevels": { "maxYellow": 4, "maxYellowSubstats": 1, "randomCap": [4, 3, 3, 3] }
+```
+
+`randomCap` se calcule (niveau max de `MaxCount` ≥ 4 pour les autres, niveau 3 pour `MaxCount` sous-options) et lève
+si les 4 groupes divergent. Le 4/4/3/3 n'est pas une constante du jeu (c'est le contenu de récompenses précises) :
+pour le citer, soit le guide le garde en dur, soit le générateur publie `fixedRewardCap` = le plus haut
+`SubOptionLevel` trié rencontré dans les expansions (aujourd'hui 4/4/4/4 à cause de l'ID 126, à vérifier avant de
+l'afficher).
 
 ## Bilan
 
@@ -184,4 +218,4 @@ Pour les segments jaunes, ajout optionnel dans `enhance.json` une fois la diverg
 | Transversal                    | `GameConfigTemplet` (200 clés)                                     | `game-config.json` à liste blanche, forme de `damage/config.json`       |
 
 Manque : « 150 supplies → 100 High-Precision Chips », « 0-5 % de jauge de départ », la plupart des montants d'Ether,
-et la règle des segments jaunes.
+et le pack 4/4/4/4 (expansion 126) à vérifier.
