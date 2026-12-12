@@ -3,12 +3,16 @@
  * (cf. `docs/audit/tag-valeur-V.md`). Une clé par fait, mappée vers sa table de
  * `data/generated` et son calcul : le test parcourt toutes les clés, un rouge
  * dit qu'une table a changé de forme. Tables lisibles (liste fermée) :
- * `transcend.json`, `hero-growth.json`.
+ * `transcend.json`, `hero-growth.json`, `equipment/enhance.json`,
+ * `equipment/breakLimits.json`. Chaque clé cite le guide (et la ligne au
+ * 12/12, guide `en`) qui écrit ce fait en dur.
  */
 import type { Lang } from '@/lib/i18n/config';
 import { LANGUAGES } from '@/lib/i18n/config';
 import { getTranscend } from '@/lib/data/transcend';
 import { getHeroGrowth } from '@/lib/data/hero-growth';
+import { getEnhanceRules } from '@/lib/data/equipment-enhance';
+import { getBreakLimits } from '@/lib/data/equipment-break-limits';
 
 type GameValueFormat = 'number' | 'percent';
 
@@ -22,6 +26,15 @@ interface GameValue {
 const star3 = () => getTranscend().byStar['3'];
 /** Expansion de niveau 100 → 120 ; même barème pour les trois raretés. */
 const limitBreak = () => getHeroGrowth().limitBreak['1'];
+
+/** Valeur commune à toutes les lignes, `undefined` si elles divergent. */
+function common(values: number[]): number | undefined {
+  if (values.length === 0) return undefined;
+  return values.every((v) => v === values[0]) ? values[0] : undefined;
+}
+
+/** Paliers de Breakthrough (T1 à T4) : facteurs par palier, communs à toutes les pièces. */
+const breakFactors = () => Object.values(getBreakLimits()).map((b) => b.factors);
 
 export const GAME_VALUES: Record<string, GameValue> = {
   // Pièces pour débloquer un héros 3★ sans le recruter (premier palier).
@@ -37,6 +50,38 @@ export const GAME_VALUES: Record<string, GameValue> = {
   },
   'limit-break-from-level': { get: () => limitBreak()?.[0]?.fromLevel, format: 'number' },
   'limit-break-max-level': { get: () => limitBreak()?.at(-1)?.toLevel, format: 'number' },
+
+  // --- Équipement ---------------------------------------------------------
+  // Niveau d'amélioration max : gear/labels.ts:154, :344, :571, :587, :619 ;
+  // heroes-growth/labels.ts:503 ; terminology/labels.ts:544.
+  'gear-max-enhance': { get: () => getEnhanceRules().maxEnhance, format: 'number' },
+  // Max après Singularity Ascension (+10 + niveaux ajoutés) : gear/labels.ts:154,
+  // :344, :571, :627, :662, :679 ; heroes-growth/labels.ts:503 ; terminology/labels.ts:544, :885.
+  'gear-singularity-max-enhance': {
+    get: () => {
+      const r = getEnhanceRules();
+      const add = r.singularity?.addLevels;
+      return typeof add === 'number' ? r.maxEnhance + add : undefined;
+    },
+    format: 'number',
+  },
+  // Paliers d'amélioration ajoutés par l'Ascension (« across 5 steps ») : gear/labels.ts:662.
+  'gear-singularity-steps': {
+    get: () => getEnhanceRules().singularity?.steps.length,
+    format: 'number',
+  },
+  // Tier max de Breakthrough (T4) : gear/labels.ts:162, :476, :500 ;
+  // heroes-growth/labels.ts:535 ; terminology/labels.ts:560.
+  'gear-max-tier': { get: () => common(breakFactors().map((f) => f.length)), format: 'number' },
+  // Stat principale par tier (+5 %) : gear/labels.ts:500 ; heroes-growth/labels.ts:535 ;
+  // terminology/labels.ts:560.
+  'gear-tier-main-stat-percent': {
+    get: () => {
+      const f = common(breakFactors().flat());
+      return f === undefined ? undefined : Math.round(f * 10000) / 100;
+    },
+    format: 'percent',
+  },
 };
 
 const PERCENT_SPACE: Record<Lang, string> = {

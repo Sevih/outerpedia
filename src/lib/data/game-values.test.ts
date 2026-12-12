@@ -14,12 +14,25 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
     expect(GAME_VALUES['limit-break-from-level'].get()).toBe(100);
     expect(GAME_VALUES['limit-break-max-level'].get()).toBe(120);
   });
+
+  it('équipement', () => {
+    expect(GAME_VALUES['gear-max-enhance'].get()).toBe(10);
+    expect(GAME_VALUES['gear-singularity-max-enhance'].get()).toBe(15);
+    expect(GAME_VALUES['gear-singularity-steps'].get()).toBe(5);
+    expect(GAME_VALUES['gear-max-tier'].get()).toBe(4);
+    expect(GAME_VALUES['gear-tier-main-stat-percent'].get()).toBe(5);
+  });
 });
 
 describe('gameValueText', () => {
   it('formate selon la langue', () => {
     expect(gameValueText('transcend-3star-steps-pieces', 'en')).toBe('900');
     expect(gameValueText(' limit-break-max-level ', 'jp')).toBe('120');
+  });
+
+  it('pourcentage : espace de la langue', () => {
+    expect(gameValueText('gear-tier-main-stat-percent', 'en')).toBe('5%');
+    expect(gameValueText('gear-tier-main-stat-percent', 'fr')).toBe('5\u202f%');
   });
 
   it('clé inconnue : undefined', () => {
