@@ -1024,8 +1024,8 @@ export function buildChainView(
     src,
   );
   // Les niveaux ne disent pas à quelle moitié appartient un statut : c'est le
-  // texte qui le dit. Cité dans la moitié duo seule → duo (Priority, 2000114) ;
-  // cité dans les deux → les deux (Heavy Strike, 2000086) ; sinon chaîne.
+  // texte qui le dit, par le nom exact du statut. Cité dans la moitié duo seule
+  // → duo ; dans les deux → les deux (Heavy Strike, 2000086) ; sinon chaîne.
   const halves = splitChainDual((cp.desc?.en ?? '').replace(/\\n/g, ' '));
   const cites = (text: string, c: ClientEffect) => {
     const name = getMergedEffect(chipIdentity(c, src.g) ?? '', src.fx)?.name.en;

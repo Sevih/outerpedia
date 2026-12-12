@@ -663,9 +663,10 @@ describe('buildChainView — statuts de NIVEAU du chain passive (R-070, R-071)',
       c.tooltip ? (G.effectByTooltip[c.tooltip] ?? c.tooltip) : G.effectByLabel[c.label!],
     );
 
-  it('Skadi (2000114) : la Priority citée en duo seul va au duo, sans doublon de la chip à label', () => {
-    // Tooltips de niveau ['73', '61'] ; la desc ne cite « Priority » qu'en
-    // « Dual Attack Effect », où la chip SYS_BUFF_ACTION_GAUGE_UP la porte déjà.
+  it('Skadi (2000114) : le statut de niveau 61 est écarté par la chip duo à label de même effet', () => {
+    // Tooltips de niveau ['73', '61'] ; le nom « Priority Increase » n'est pas
+    // cité mot pour mot (« increases own Priority ») : c'est la dédup contre
+    // SYS_BUFF_ACTION_GAUGE_UP (qui résout 61) qui le retire de la chaîne.
     const view = chainOf('2000114');
     expect(ids(view.chainEffects)).not.toContain('61');
     expect(ids(view.dualEffects).filter((x) => x === '61')).toHaveLength(1);
@@ -683,6 +684,22 @@ describe('buildChainView — statuts de NIVEAU du chain passive (R-070, R-071)',
     const view = chainOf('2000091');
     expect(view.chainEffects.map((c) => c.tooltip)).toContain('87');
     expect(view.dualEffects.map((c) => c.tooltip)).toContain('87');
+  });
+
+  it('un statut de niveau cité dans la moitié duo seule va au duo', () => {
+    const cp = skill({
+      id: 'cp',
+      type: 'chain_passive',
+      name: NAME,
+      desc: {
+        ...emptyDict(),
+        en: `<color=#ffd732>A</color>: x.\\n\\n<color=#ffd732>B</color>: grants <color=#28d9ed>${ICON!.name}</color>.`,
+      },
+      levels: [{ level: 1, tooltips: [ICON!.tooltip] }],
+    });
+    const view = buildChainView([cp], 'en', {})!;
+    expect(view.dualEffects.map((c) => c.tooltip)).toContain(ICON!.tooltip);
+    expect(view.chainEffects.map((c) => c.tooltip)).not.toContain(ICON!.tooltip);
   });
 
   it('un statut de niveau non cité reste sur la chaîne', () => {
