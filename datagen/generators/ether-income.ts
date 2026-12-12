@@ -40,6 +40,13 @@ export const MISSIONS = {
   'daily.missionEvent': 'MCT_EVENT_DAILY',
 } as const;
 
+/**
+ * Sources FACULTATIVES : une mission d'événement peut manquer d'un patch à
+ * l'autre. Absente → `null` et un avertissement du build, pas d'échec (le site
+ * affiche alors du rouge à cet endroit, ce qui vaut alerte). Décision R-086.
+ */
+export const OPTIONAL_SOURCES: ReadonlySet<string> = new Set(['daily.missionEvent']);
+
 export interface CheckinCycle {
   /** Longueur du cycle (`MaxDays`), en jours. */
   cycleDays: number;
@@ -58,8 +65,15 @@ export interface AntiparticleRate {
 
 export interface EtherIncomeFile {
   resVersion?: string;
-  sources: Record<keyof typeof MISSIONS | keyof typeof FREE_PACKS, number> &
-    Record<keyof typeof CHECKINS, CheckinCycle> & { 'daily.antiparticle': AntiparticleRate };
+  sources: Record<
+    Exclude<keyof typeof MISSIONS, 'daily.missionEvent'> | keyof typeof FREE_PACKS,
+    number
+  > &
+    Record<keyof typeof CHECKINS, CheckinCycle> & {
+      /** `null` si le patch n'a pas de mission d'événement quotidienne (source facultative). */
+      'daily.missionEvent': number | null;
+      'daily.antiparticle': AntiparticleRate;
+    };
 }
 
 /** Tables lues, injectables pour les tests. */
@@ -82,7 +96,10 @@ const etherOfAssets = (rows: Row[] | undefined, count: (r: Row) => number): numb
     .filter((r) => r.Type === 'RIT_ASSET' && ETHER_ASSETS.has(r.TypeID ?? ''))
     .reduce((acc, r) => acc + count(r), 0);
 
-/** Cœur pur : tables → sources. Lève sur une source absente, ambiguë ou sans Ether. */
+/**
+ * Cœur pur : tables → sources. Lève sur une source absente, ambiguë ou sans
+ * Ether, sauf une source de `OPTIONAL_SOURCES` absente (null + avertissement).
+ */
 export function computeEtherIncome(t: EtherTables): EtherIncomeFile['sources'] {
   const rewards = indexBy(t.RewardTemplet);
   const rewardGroups = groupBy(t.RewardGroupTemplet, 'GroupID');
@@ -106,7 +123,14 @@ export function computeEtherIncome(t: EtherTables): EtherIncomeFile['sources'] {
   // par niveau) doivent donner le même total.
   for (const [id, cat] of Object.entries(MISSIONS) as [keyof typeof MISSIONS, string][]) {
     const rows = t.MissionTemplet.filter((r) => r.MissionCategoryType === cat);
-    if (!rows.length) throw new Error(`ether-income : aucune mission ${cat} (« ${id} »).`);
+    if (!rows.length) {
+      if (OPTIONAL_SOURCES.has(id)) {
+        console.warn(`⚠ ether-income : aucune mission ${cat}, « ${id} » publié à null.`);
+        (out as Record<string, unknown>)[id] = null;
+        continue;
+      }
+      throw new Error(`ether-income : aucune mission ${cat} (« ${id} »).`);
+    }
     const totals = rows.map((r) =>
       [0, 1, 2, 3, 4].reduce((acc, i) => acc + etherOfReward(r[`RewardID_${i}`]), 0),
     );

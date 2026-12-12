@@ -9,7 +9,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { tablesStamp, type Row } from '../lib/tables';
 import {
   buildEtherIncome,
@@ -17,6 +17,7 @@ import {
   computeEtherIncome,
   FREE_PACKS,
   MISSIONS,
+  OPTIONAL_SOURCES,
   type EtherIncomeFile,
   type EtherTables,
 } from './ether-income';
@@ -118,14 +119,28 @@ describe('computeEtherIncome — cœur pur', () => {
     return () => computeEtherIncome(t);
   };
 
-  it('lève si une catégorie de mission disparaît', () => {
+  it('lève si une catégorie de mission obligatoire disparaît', () => {
     expect(
       without((t) => {
+        t.MissionTemplet = t.MissionTemplet.filter((r) => r.MissionCategoryType !== 'MCT_DAILY');
+      }),
+    ).toThrow(/MCT_DAILY/);
+  });
+
+  it('mission d’événement absente : null et un avertissement, pas d’échec (R-086)', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const out = without((t) => {
         t.MissionTemplet = t.MissionTemplet.filter(
           (r) => r.MissionCategoryType !== 'MCT_EVENT_DAILY',
         );
-      }),
-    ).toThrow(/MCT_EVENT_DAILY/);
+      })() as ReturnType<typeof computeEtherIncome>;
+      expect(out['daily.missionEvent']).toBeNull();
+      expect(out['daily.missions']).toBe(15);
+      expect(warn).toHaveBeenCalledWith(expect.stringMatching(/MCT_EVENT_DAILY.*null/));
+    } finally {
+      warn.mockRestore();
+    }
   });
 
   it('lève si deux barèmes d’une même catégorie divergent', () => {
@@ -171,6 +186,14 @@ describe('computeEtherIncome — cœur pur', () => {
     ).toThrow(/2 jours, 1 récompenses/);
   });
 
+  it('lève si une présence a plus d’une planification de son type (R-088)', () => {
+    expect(
+      without((t) => {
+        t.AttendanceScheduleTemplet.push({ ID: 'dup', AttendanceType: 'ATT_NORMAL', MaxDays: '2' });
+      }),
+    ).toThrow(/2 présence\(s\) ATT_NORMAL, une seule attendue/);
+  });
+
   it('lève sans le niveau de compte max ou sans sa ligne de générateur', () => {
     expect(
       without((t) => {
@@ -211,17 +234,29 @@ describe.skipIf(!existsSync(GENERATED))('ether-income.json committé', () => {
   // Lu dans les tests : le corps d'un describe ignoré s'exécute quand même.
   const read = () => JSON.parse(readFileSync(GENERATED, 'utf8')) as EtherIncomeFile;
 
-  it('valeurs des tables 1.11.802', () => {
-    expect(read().sources).toEqual({
-      'daily.missions': 50,
-      'weekly.missions': 150,
-      'daily.missionEvent': 20,
-      'daily.freePack': 15,
-      'weekly.freePack': 75,
-      'monthly.freePack': 150,
-      'weekly.guildCheckin': { cycleDays: 7, ether: 150 },
-      'monthly.checkin': { cycleDays: 15, ether: 400 },
-      'daily.antiparticle': { accountLevel: 70, basePerHour: 3, upgradesPerHour: [1, 1] },
-    });
+  // Pas de valeurs épinglées : le fichier suit les patchs (R-087). L'égalité
+  // avec les tables est vérifiée par les tests du cœur et « rejoint aux tables ».
+  const posInt = (v: unknown): boolean => Number.isInteger(v) && (v as number) > 0;
+
+  it('chaque source est présente, en entiers positifs (missionEvent : entier ou null)', () => {
+    const s = read().sources;
+    const ids = [
+      ...Object.keys(MISSIONS),
+      ...Object.keys(FREE_PACKS),
+      ...Object.keys(CHECKINS),
+      'daily.antiparticle',
+    ];
+    expect(Object.keys(s).sort()).toEqual(ids.sort());
+    for (const id of [...Object.keys(MISSIONS), ...Object.keys(FREE_PACKS)] as (keyof typeof s)[]) {
+      const v = s[id];
+      if (v === null && OPTIONAL_SOURCES.has(id)) continue;
+      expect(posInt(v), id).toBe(true);
+    }
+    for (const id of Object.keys(CHECKINS) as (keyof typeof CHECKINS)[]) {
+      expect(posInt(s[id].cycleDays) && posInt(s[id].ether), id).toBe(true);
+    }
+    const a = s['daily.antiparticle'];
+    expect(posInt(a.accountLevel) && a.basePerHour > 0, 'daily.antiparticle').toBe(true);
+    expect(a.upgradesPerHour.every((v) => v >= 0)).toBe(true);
   });
 });
