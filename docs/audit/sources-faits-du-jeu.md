@@ -116,3 +116,36 @@ générateur lève si deux bannières d'un même type divergent) :
 ```
 
 `supplySubLevels` en niveaux affichés (base 1) pour que le registre n'ait pas de `+1` à faire.
+
+## 4. Revenus d'Ether
+
+Les montants ne sont pas dans les `labels.ts` mais dans `general-guides/ether-income/data.ts` (une ligne par source :
+`{ id, amount, ranked?, monthsPerCycle? }`). Les sources classées (`ranked` : arena, guildRaid, worldBoss,
+singularity) lisent déjà `ether-rankings.json`. Le reste est tapé.
+
+| Source (`data.ts`)                                                                                                    | Montant tapé | Piste                                                                                                                                                                                                                         | Vérifié                                            |
+| --------------------------------------------------------------------------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Antiparticle generator (2×12h)                                                                                        | 78/j         | `GameConfigTemplet.AETHER_BASIC_TIME` 720 min (le « 12h » ✓) ; `AetherTemplet` par niveau de compte (`BasicReward_0/1`, `SlotReward_0..5` → `RewardTemplet.StaticGroupID`, l'Ether est la colonne `Crystal` d'une récompense) | 12 h ✓ ; 78 non vérifié (groupe statique à suivre) |
+| Daily / Weekly Missions                                                                                               | 50 / 150     | `MissionTemplet` + `MissionTaskTemplet` (récompense → `RewardTemplet.Crystal`)                                                                                                                                                | non                                                |
+| Check-in mensuel                                                                                                      | 750          | `AttendanceRewardTemplet` / `AttendanceScheduleTemplet`                                                                                                                                                                       | non                                                |
+| Free Packs (daily 15, weekly 75, monthly 150)                                                                         | —            | `ProductTemplet` (`PriceValue` 0, `ProductResetType` jour/semaine/mois, `ProductGoodsType/ID/Value`)                                                                                                                          | non                                                |
+| Skyward Tower 500, Joint Mission 880, maintenance 400, Mission Event 30, Guild check-in 150, Singularity missions 250 | —            | tables de chaque contenu (Tower, mission d'événement, guilde) ; la maintenance n'est dans aucune table (courrier)                                                                                                             | non                                                |
+| « Held once every 2 months »                                                                                          | —            | `content-schedule.json` (guild raid, world boss) a déjà les cycles                                                                                                                                                            | —                                                  |
+
+Faute de quota, cette famille est la moins avancée : une seule valeur confirmée (12 h). La plupart des montants
+passent par `RewardTemplet` (colonne `Crystal` ou groupe statique), que `reward-tables.json` sait déjà résoudre :
+c'est le bon socle.
+
+Sortie proposée : **nouveau fichier `data/generated/ether-income.json`**, une entrée par `id` de `data.ts`, que le
+guide lirait à la place de `amount` (pas besoin de `{V/…}` : c'est une table de données, pas une phrase) :
+
+```json
+{
+  "resVersion": "1.11.802",
+  "sources": { "daily.antiparticle": 78, "daily.missions": 50, "weekly.missions": 150 }
+}
+```
+
+Une source qu'aucune table ne porte (maintenance, coupons, événements) reste tapée dans `data.ts` ; le générateur ne
+publie que ce qu'il résout et lève si une source connue disparaît. Avant de coder : suivre une à une les chaînes
+récompense → `Crystal`, en commençant par Antiparticle et les missions.
