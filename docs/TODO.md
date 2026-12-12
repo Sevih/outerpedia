@@ -167,9 +167,24 @@ les preuves et les décisions vivent dans le tri consolidé de sevih-tool
   - ensuite, quick ajoute le tag à ses sélecteurs (fiche quick).
 
 - [ ] **Autres faits chiffrés tirés des tables** (sevih, 12/12) : coûts,
-      maximums et récompenses écrits en dur dans les guides, sur le modèle du
-      tag `{U/…}`. Touche datagen (tables), site (tags) et guides (remplacer
-      les mentions) : chantier à cadrer avant de le découper.
+      maximums et récompenses écrits en dur dans les guides. État au 12/12 au
+      soir :
+
+  - inventaire fait (`docs/audit/faits-du-jeu-en-dur.md`) : de 60 à 80 faits
+    déjà couverts par `data/generated`, de 70 à 100 qui demandent une table
+    datagen ; les mécaniques de boss ne valent pas la peine ;
+  - tag `{V/clé}` (registre `src/lib/data/game-values.ts`, 4 clés) conçu et
+    codé sur `site/serie-1212b` (`853ab9ee`, `5ff17044`), à relire ;
+  - sources trouvées par datagen sur `datagen/serie-1212b`
+    (`docs/audit/sources-faits-du-jeu.md`, à relire avec le commit de code
+    R-058 de la même série) : `GameConfigTemplet` (environ 200 clés : stamina,
+    Ether, niveau max…), coûts en stamina, mileage, segments jaunes
+    (4/3/3/3 au tirage, confirmé par sevih) ; Ether à finir ;
+  - ensuite : la relecture, puis les tables datagen (`game-config.json` en
+    liste blanche, `stamina-costs.json`…), les clés du registre, et enfin le
+    remplacement des textes par chantier guides ;
+  - question à sevih : un pack d'équipement en 4/4/4/4 (groupe 610020)
+    existe-t-il en jeu ?
 
 ## 🔧 gear-solver
 
