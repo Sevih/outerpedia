@@ -454,6 +454,33 @@ export interface GeasNode {
   source: 'stat' | 'buff';
   levels: Record<string, StatBlock>;
 }
+/**
+ * Bonus cumulés d'un nœud d'éveil, par niveau (`CharacterAwakeningLevelTemplet`
+ * du groupe du nœud) ; `undefined` si aucun niveau ne porte de stat de fiche.
+ * Partagé Geas / Personal Gift (même calcul client : `CalcAwakeningNodeStats`).
+ */
+function awakeningNodeBonus(
+  node: Row,
+  awakLevelsByGroup: Map<string, Map<number, Row>>,
+  buffsByID: Map<string, Row[]>,
+): GeasNode | undefined {
+  const inner = awakLevelsByGroup.get(node.AwakeningLevelGroupID ?? '');
+  if (!inner) return undefined;
+  const perLevel: Record<string, StatBlock> = {};
+  let source: 'stat' | 'buff' | null = null;
+  for (const [lvl, lvlRow] of inner) {
+    const dest = zeroStats();
+    accumulateGeasBonus(dest, lvlRow, buffsByID);
+    if (!isEmpty(dest)) {
+      perLevel[String(lvl)] = dest;
+      if (source === null) source = lvlRow.OptionType === 'IOT_BUFF' ? 'buff' : 'stat';
+    }
+  }
+  return Object.keys(perLevel).length > 0
+    ? { source: source ?? 'stat', levels: perLevel }
+    : undefined;
+}
+
 // Geas (nœuds élément/classe/sous-classe) — valeur CUMULATIVE par niveau ;
 // l'app choisit la ligne du niveau possédé (capture /gift/info), sinon le max.
 function extractGeasByNode(
@@ -467,28 +494,37 @@ function extractGeasByNode(
   const subIdx = SUBCLASS_INDEX[row.SubClass ?? ''] ?? -1;
   const out: Record<string, GeasNode> = {};
   for (const node of awakNodes) {
-    const gid = node.AwakeningLevelGroupID;
-    if (!gid) continue;
+    if (!node.AwakeningLevelGroupID) continue;
     const v = num(node.AwakeningApplyTypeValue);
     let match = false;
     if (node.AwakeningApplyType === 'AAT_ELEMENTAL' && v === elemIdx) match = true;
     else if (node.AwakeningApplyType === 'AAT_CLASS' && v === classIdx) match = true;
     else if (node.AwakeningApplyType === 'AAT_SUBCLASS' && v === subIdx) match = true;
     if (!match) continue;
-    const inner = awakLevelsByGroup.get(gid);
-    if (!inner) continue;
-    const perLevel: Record<string, StatBlock> = {};
-    let source: 'stat' | 'buff' | null = null;
-    for (const [lvl, lvlRow] of inner) {
-      const dest = zeroStats();
-      accumulateGeasBonus(dest, lvlRow, buffsByID);
-      if (!isEmpty(dest)) {
-        perLevel[String(lvl)] = dest;
-        if (source === null) source = lvlRow.OptionType === 'IOT_BUFF' ? 'buff' : 'stat';
-      }
-    }
-    if (Object.keys(perLevel).length > 0)
-      out[node.ID] = { source: source ?? 'stat', levels: perLevel };
+    const bonus = awakeningNodeBonus(node, awakLevelsByGroup, buffsByID);
+    if (bonus) out[node.ID] = bonus;
+  }
+  return out;
+}
+
+/**
+ * Personal Gift (1.4.23) : nœuds d'éveil `AwakeningType = PERSONAL` (1001…), en
+ * `AAT_NONE`, communs à TOUS les persos (aucun filtre d'élément ni de classe).
+ * Le client les range avec les Geas (`GetApplicableAwakeningNodes`, hors PvP et
+ * RTA) : même forme et même calcul que `geasByNode`, valeurs cumulées par
+ * niveau. Les nœuds sans stat de fiche (nœuds principaux, `IOT_BUFF` de combat)
+ * sont omis.
+ */
+export function extractPersonalGiftByNode(
+  awakNodes: Row[],
+  awakLevelsByGroup: Map<string, Map<number, Row>>,
+  buffsByID: Map<string, Row[]>,
+): Record<string, GeasNode> {
+  const out: Record<string, GeasNode> = {};
+  for (const node of awakNodes) {
+    if (node.AwakeningType !== 'PERSONAL') continue;
+    const bonus = awakeningNodeBonus(node, awakLevelsByGroup, buffsByID);
+    if (bonus) out[node.ID] = bonus;
   }
   return out;
 }
@@ -524,6 +560,8 @@ export interface IngredientsTables {
 export function computeCharacterIngredients(tables: IngredientsTables): {
   codexByLevel: CodexLevel[];
   characters: Record<string, CharacterIngredients>;
+  /** Personal Gift, commun à tous les persos (`personal-gift.json`). */
+  personalGiftByNode: Record<string, GeasNode>;
 } {
   const {
     characterTemplet,
@@ -621,5 +659,6 @@ export function computeCharacterIngredients(tables: IngredientsTables): {
       ...(corePassiveByFusion ? { corePassiveByFusion } : {}),
     };
   }
-  return { codexByLevel, characters };
+  const personalGiftByNode = extractPersonalGiftByNode(awakNodes, awakLevelsByGroup, buffsByID);
+  return { codexByLevel, characters, personalGiftByNode };
 }

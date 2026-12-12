@@ -58,6 +58,10 @@
  * entrée les champs de contexte bruts `type` (hors `BT_STAT_PREMIUM`), `trigger`
  * (`BuffCreateType` hors `PASSIVE`), `target` (hors `ME`), `targetElement` /
  * `ownerElement` (`CET_*` lu de `BuffConditionValue`, jamais du buffId).
+ * `personal-gift.json` (ajout 12/12/2026, `schema` inchangé) = `{ byNode }` : les
+ * nœuds d'éveil Personal Gift (`AwakeningType = PERSONAL`, 1.4.23), communs à tous
+ * les persos, même forme que `geasByNode` de `characters.json` (`source`,
+ * `levels` cumulés 1…5) ; nœuds sans stat de fiche omis. Hors PvP et RTA (client).
  * `items.json` (ajout A83, `schema` inchangé) = tout objet d'`ItemTemplet` absent
  * d'`equipment.json` (matériaux, consommables, boîtes…) : nom EN, icône, type,
  * sous-type et grade bruts, vente (`solverItems`) — de quoi nommer un gain.
@@ -1534,6 +1538,7 @@ export function buildSolver(inputs: {
     fusionLevelTemplet: loadTable('CharacterFusionLevelTemplet'),
   });
   emit('codex-curve.json', ingredientsResult.codexByLevel satisfies CodexLevel[]);
+  emit('personal-gift.json', { byNode: ingredientsResult.personalGiftByNode });
 
   // ---- characters (+ dmgStat/dmgSec/noCrit re-dérivés des tables BRUTES) ----
   // L'ancien monde lisait `public/damage-calc/buffs/{id}.json` (dérivé,

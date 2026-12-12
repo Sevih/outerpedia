@@ -541,6 +541,9 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
       prisms: { rec: { obj: { item: '*', element: '*', buffId: '*' } } },
     },
   },
+  'personal-gift.json': {
+    obj: { byNode: { rec: { obj: { source: '*', levels: '*' } } } },
+  },
   'chaos-module-options.json': {
     rec: {
       obj: {
@@ -617,12 +620,13 @@ const SHAPE_RULE =
  * absents du committé sans casser le test, vérifiés dès qu'ils y sont. A83 :
  * `items.json` (l'entrée peut partir une fois la table committée). 1.4.23 :
  * `chaos-module-options.json` (idem après la promotion du patch). Chaos (11/12) :
- * `chaos-equipment.json`.
+ * `chaos-equipment.json`. Personal Gift (12/12) : `personal-gift.json`.
  */
 const AWAITING_PROMOTION = new Set([
   'items.json',
   'chaos-module-options.json',
   'chaos-equipment.json',
+  'personal-gift.json',
 ]);
 
 describe('solver — forme du contrat (clés déclarées, règle (a) → (b) → (c))', () => {

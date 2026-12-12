@@ -360,3 +360,63 @@ describe('applyStatBonus tenu contre stat-keys (L6)', () => {
     },
   );
 });
+
+describe('computeCharacterIngredients — personalGiftByNode (Personal Gift, 1.4.23)', () => {
+  const node = (id: string, gid: string, type = 'PERSONAL', apply = 'AAT_NONE'): Row => ({
+    ID: id,
+    AwakeningType: type,
+    AwakeningApplyType: apply,
+    AwakeningApplyTypeValue: '0',
+    AwakeningLevelGroupID: gid,
+  });
+  const level = (gid: string, lv: number, over: Row): Row => ({
+    AwakeningLevelGroupID: gid,
+    AwakeningLevel: String(lv),
+    OptionType: 'IOT_STAT',
+    ...over,
+  });
+  const out = computeCharacterIngredients(
+    tables({
+      awakNodes: [
+        node('1001', 'G0'), // nœud principal : niveaux vides
+        node('1002', 'G1'), // ST_DMG_BOOST OAT_ADD
+        node('1003', 'G2'), // IOT_BUFF de combat (condition) : pas de stat de fiche
+        node('1012', 'G3'), // ST_SPEED OAT_ADD
+        node('101', 'G1', 'ELEMENTAL', 'AAT_ELEMENTAL'), // un Geas : jamais ici
+      ],
+      awakLevels: [
+        ...[1, 2].map((lv) =>
+          level('G0', lv, { OptionType: 'IOT_BUFF', StatType: 'ST_NONE', BuffID: '' }),
+        ),
+        ...[1, 5].map((lv) =>
+          level('G1', lv, {
+            StatType: 'ST_DMG_BOOST',
+            ApplyingType: 'OAT_ADD',
+            OptionValue: String(lv * 100),
+          }),
+        ),
+        level('G2', 1, { OptionType: 'IOT_BUFF', BuffID: 'Awakening_Self_Break_1' }),
+        level('G3', 5, { StatType: 'ST_SPEED', ApplyingType: 'OAT_ADD', OptionValue: '10' }),
+      ],
+      buffs: [
+        {
+          BuffID: 'Awakening_Self_Break_1',
+          Level: '1',
+          Type: 'BT_STAT_PREMIUM',
+          StatType: 'ST_ATK',
+          ApplyingType: 'OAT_RATE',
+          Value: '100',
+          BuffConditionType: 'BCT_TARGET_BREAK',
+        },
+      ],
+    }),
+  ).personalGiftByNode;
+
+  it('nœuds PERSONAL à stat de fiche seulement, valeurs cumulées par niveau', () => {
+    expect(Object.keys(out).sort()).toEqual(['1002', '1012']);
+    expect(out['1002'].source).toBe('stat');
+    expect(out['1002'].levels['1'].dmgInc).toBe(10);
+    expect(out['1002'].levels['5'].dmgInc).toBe(50);
+    expect(out['1012'].levels['5'].spd).toBe(10);
+  });
+});
