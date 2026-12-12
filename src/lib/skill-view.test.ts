@@ -649,3 +649,66 @@ describe('cardEffects — source des chips', () => {
     expect(found?.source?.kind).toBe('ee');
   });
 });
+
+describe('buildChainView — statuts de NIVEAU du chain passive (R-070, R-071)', () => {
+  /** Vue chaîne d'un perso réel, règles pures (sans curation). */
+  const chainOf = (id: string) => {
+    const char = getCharacter(id)!;
+    const skills = dedupSkills(char.skills.map((k) => SKILLS[k]).filter(Boolean));
+    return buildChainView(skills, 'en', {})!;
+  };
+  /** Effet résolu de chaque chip (tooltip ou label), pour comparer les identités. */
+  const ids = (chips: { tooltip?: string; label?: string }[]) =>
+    chips.map((c) =>
+      c.tooltip ? (G.effectByTooltip[c.tooltip] ?? c.tooltip) : G.effectByLabel[c.label!],
+    );
+
+  it('Skadi (2000114) : la Priority citée en duo seul va au duo, sans doublon de la chip à label', () => {
+    // Tooltips de niveau ['73', '61'] ; la desc ne cite « Priority » qu'en
+    // « Dual Attack Effect », où la chip SYS_BUFF_ACTION_GAUGE_UP la porte déjà.
+    const view = chainOf('2000114');
+    expect(ids(view.chainEffects)).not.toContain('61');
+    expect(ids(view.dualEffects).filter((x) => x === '61')).toHaveLength(1);
+  });
+
+  it('Tamamo-no-Mae (2000086) : Heavy Strike cité dans les deux moitiés va aux deux', () => {
+    const view = chainOf('2000086');
+    expect(view.chainEffects.map((c) => c.tooltip)).toContain('87');
+    expect(view.dualEffects.map((c) => c.tooltip)).toContain('87');
+  });
+
+  it('Nella (2000091) : Heavy Strike aux deux moitiés, comme le dit son texte', () => {
+    // « Chain Starter Effect: … Applies Heavy Strike to this attack. » et
+    // « Dual Attack Effect: … and applies Heavy Strike. »
+    const view = chainOf('2000091');
+    expect(view.chainEffects.map((c) => c.tooltip)).toContain('87');
+    expect(view.dualEffects.map((c) => c.tooltip)).toContain('87');
+  });
+
+  it('un statut de niveau non cité reste sur la chaîne', () => {
+    const cp = skill({
+      id: 'cp',
+      type: 'chain_passive',
+      name: NAME,
+      desc: {
+        ...emptyDict(),
+        en: '<color=#ffd732>A</color>: x.\\n\\n<color=#ffd732>B</color>: y.',
+      },
+      levels: [{ level: 1, tooltips: [ICON!.tooltip] }],
+    });
+    const view = buildChainView([cp], 'en', {})!;
+    expect(view.chainEffects.map((c) => c.tooltip)).toContain(ICON!.tooltip);
+    expect(view.dualEffects.map((c) => c.tooltip)).not.toContain(ICON!.tooltip);
+  });
+});
+
+describe('cardEffects — statut de niveau contre chip à label de même effet', () => {
+  it('2000012 S2 : Extra Turn (label SYS_BUFF_ADDITIVE_TURN) ne revient pas par son tooltip 44', () => {
+    const char = getCharacter('2000012')!;
+    const skills = dedupSkills(char.skills.map((k) => SKILLS[k]).filter(Boolean));
+    const s2 = mainSkills(skills).find((s) => s.type === 'second')!;
+    const refs = (cardEffects(skills, s2, {}) ?? []).map((c) => c.tooltip ?? c.label);
+    expect(refs).toContain('SYS_BUFF_ADDITIVE_TURN');
+    expect(refs).not.toContain('44');
+  });
+});

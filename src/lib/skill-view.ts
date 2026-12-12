@@ -274,6 +274,22 @@ export function toClientEffects(
     .filter((e): e is ClientEffect => Boolean(e));
 }
 
+/**
+ * Identité d'une chip : l'effet canonique qu'elle résout, par tooltip ou par
+ * label. Une chip à label et un tooltip de niveau peuvent désigner le même
+ * statut (duo de 2000114 : SYS_BUFF_ACTION_GAUGE_UP et le tooltip 61, Priority).
+ */
+function chipIdentity(c: ClientEffect, g: Glossaries): string | undefined {
+  if (c.tooltip) return g.effectByTooltip[c.tooltip] ?? c.tooltip;
+  if (c.label) return g.effectByLabel[c.label] ?? c.label;
+  return undefined;
+}
+
+/** Réfs déjà représentées par des chips : tooltips bruts et identités résolues. */
+function chipRefs(chips: ClientEffect[], g: Glossaries): Set<string | undefined> {
+  return new Set(chips.flatMap((c) => [c.tooltip, chipIdentity(c, g)]));
+}
+
 /** Composite type|stat d'un effet brut — même clé que `Glossaries.tooltipKinds`. */
 function kindOf(e: RawEffect): string {
   return e.stat ? `${e.type}|${e.stat}` : e.type;
@@ -654,7 +670,8 @@ function levelTooltipEffects(
     .filter((t) => {
       // Déjà représenté par une chip du kit : même réf (chips de passifs
       // attribués — Pureblood's Dominion, 2000035)…
-      if (present.has(t) || ctx?.refs.has(t)) return false;
+      if (present.has(t) || ctx?.refs.has(t) || ctx?.refs.has(g.effectByTooltip[t] ?? t))
+        return false;
       const eff = getMergedEffect(g.effectByTooltip[t] ?? t, src.fx);
       if (!eff?.icon) return false;
       // …ou même TYPE de mécanique sous un statut custom : le générique est
@@ -848,7 +865,7 @@ export function cardEffects(
     ...passive.map((x) => x.e),
   ].filter((e) => toChipEffect(e, src));
   const ctx = {
-    refs: new Set(chips.map((c) => c.tooltip)),
+    refs: chipRefs(chips, src.g),
     kinds: new Set(rawChipped.map(kindOf)),
   };
   const levelChips = levelTooltipEffects(s, ctx, src).map((c) => sources.note(c));
@@ -991,9 +1008,9 @@ export function buildChainView(
       .filter(({ chip }) => chip.buff?.includes('_backup'))
       .map(({ chip, source }) => dualSources.note(chip, source)),
   ]);
-  // Statuts affichés par les NIVEAUX du chain passive (« Heavy Strike ») — le
-  // jeu les montre sur la chaîne, ils étaient déjà listés ; mêmes dédups que les
-  // cartes de skills (réfs + types des chips des deux moitiés).
+  // Statuts affichés par les NIVEAUX du chain passive (« Heavy Strike ») ; mêmes
+  // dédups que les cartes de skills (réfs, identités résolues et types des
+  // chips des deux moitiés).
   const rawChipped = [cp, ...strikes, ...backups]
     .flatMap((k) => (k.effects ?? []).filter((e) => !isTranscendUpgrade(k, e)))
     .concat(passiveKitRaw(skills, 'chain_passive', [cp, ...strikes, ...backups]))
@@ -1001,11 +1018,23 @@ export function buildChainView(
   const levelChips = levelTooltipEffects(
     cp,
     {
-      refs: new Set([...chainChips, ...dualChips].map((c) => c.tooltip)),
+      refs: chipRefs([...chainChips, ...dualChips], src.g),
       kinds: new Set(rawChipped.map(kindOf)),
     },
     src,
   );
+  // Les niveaux ne disent pas à quelle moitié appartient un statut : c'est le
+  // texte qui le dit. Cité dans la moitié duo seule → duo (Priority, 2000114) ;
+  // cité dans les deux → les deux (Heavy Strike, 2000086) ; sinon chaîne.
+  const halves = splitChainDual((cp.desc?.en ?? '').replace(/\\n/g, ' '));
+  const cites = (text: string, c: ClientEffect) => {
+    const name = getMergedEffect(chipIdentity(c, src.g) ?? '', src.fx)?.name.en;
+    if (!name || !text) return false;
+    const re = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(?<![\\w])${re}(?![\\w])`, 'i').test(text.replace(/<[^>]+>/g, ''));
+  };
+  const levelDual = levelChips.filter((c) => cites(halves.dual, c));
+  const levelChain = levelChips.filter((c) => cites(halves.chain, c) || !levelDual.includes(c));
   return {
     name: lRec(cp.name, lang),
     maxLevel: cp.maxLevel,
@@ -1015,13 +1044,13 @@ export function buildChainView(
     // Curation locale : la chaîne porte l'id du chain_passive, le duo son
     // suffixe dédié (même carte affichée, deux groupes de chips distincts).
     chainEffects: applyCardCuration(
-      chainSources.apply([...chainChips, ...levelChips.map((c) => chainSources.note(c))]),
+      chainSources.apply([...chainChips, ...levelChain.map((c) => chainSources.note(c))]),
       cp.id,
       curated,
       src,
     ),
     dualEffects: applyCardCuration(
-      dualSources.apply(dualChips),
+      dualSources.apply([...dualChips, ...levelDual.map((c) => dualSources.note(c))]),
       cp.id + DUAL_CARD_SUFFIX,
       curated,
       src,
