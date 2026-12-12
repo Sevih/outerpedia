@@ -24,7 +24,7 @@ veut pas mélanger avec le moteur de dégâts) aux clés que les guides citent. 
 retirée par le jeu = build rouge, pas un nombre faux sur le site. Recommandation : fichier frère
 `data/generated/game-config.json`, même forme, liste blanche à part, unités notées dans le registre du site (‰, min).
 
-**Fait (`84f0ec4a`)** : `datagen/generators/game-config.ts` écrit `data/generated/game-config.json` (`{ resVersion,
+**Fait (`623dc92b`)** : `datagen/generators/game-config.ts` écrit `data/generated/game-config.json` (`{ resVersion,
 config }`), liste blanche de quatre clés vérifiées dans les guides : `MAX_CHARACTER_LEVEL` (heroes-growth),
 `EXPLORATION_REQUIRE_STAMINA` (daily-stamina), `AETHER_BASIC_TIME` en minutes (ether-income),
 `CHAOS_EQUIP_MAX_DURABILITY` (gear). Une clé s'ajoute par une ligne avec son guide. Pas encore promu.
@@ -176,9 +176,10 @@ produits et calendriers se désignent par leur ID (100001, 100191, 100192, prés
 l'un disparaît ou ne donne plus d'Ether, au lieu de publier 0. Avant de coder, à trancher avec sevih : les trois écarts
 (Mission Event 30 / 20, présence 750 / 800, antiparticules 78 / 72 à 120).
 
-**Fait (`c737c602`, décision de sevih 13/12 00:27 : « on s'aligne sur les tables »)** :
+**Fait (`86c988a9`, décision de sevih 13/12 00:27 : « on s'aligne sur les tables »)** :
 `datagen/generators/ether-income.ts` écrit `data/generated/ether-income.json`, une entrée par source d'Ether, dans
-l'unité de la table : `daily.missions` 50, `weekly.missions` 150, `daily.missionEvent` 20 (par palier complet),
+l'unité de la table : `daily.missions` 50, `weekly.missions` 150, `daily.missionEvent` 20 (par palier complet ; `null` avec un avertissement du build si le patch n'a pas de mission
+d'événement quotidienne, R-086),
 `daily/weekly/monthly.freePack` 15 / 75 / 150 (par achat), `weekly.guildCheckin` `{ cycleDays: 7, ether: 150 }`,
 `monthly.checkin` `{ cycleDays: 15, ether: 400 }`, `daily.antiparticle` `{ accountLevel: 70, basePerHour: 3,
 upgradesPerHour: [1, 1] }`. Pas de « par jour » ni « par mois » : le site calcule. Les trois écarts ci-dessus sont
@@ -241,14 +242,14 @@ l'afficher).
 
 ## Bilan
 
-| Famille                        | Source trouvée                                                           | Sortie                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| 1. Plafonds et bases des stats | bases : `CharacterTemplet` ; plafonds : code client (constantes)         | `damage/characters.json` (bases) ; plafonds en dur ou `clientConstants` |
-| 2. Stamina                     | `DungeonTemplet.RequireValue`, `IrregularChaseTemplet`, GameConfig       | nouveau `stamina-costs.json`                                            |
-| 3. Recrutement et mileage      | `RecruitGroupTemplet` (pity), `ProductTemplet` (mileage)                 | champs ajoutés à `recruit.json`                                         |
-| 4. Ether                       | missions, packs gratuits, présence de guilde ✓ ; 3 écarts                | nouveau `ether-income.json`, écarts à trancher avant                    |
-| 5. Équipement                  | `enhance.json`, `breakLimits.json` ; segments : voir « Segments jaunes » | rien de nouveau, des clés de registre                                   |
-| Transversal                    | `GameConfigTemplet` (214 clés)                                           | `game-config.json` à liste blanche, forme de `damage/config.json`       |
+| Famille                        | Source trouvée                                                                             | Sortie                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| 1. Plafonds et bases des stats | bases : `CharacterTemplet` ; plafonds : code client (constantes)                           | `damage/characters.json` (bases) ; plafonds en dur ou `clientConstants` |
+| 2. Stamina                     | `DungeonTemplet.RequireValue`, `IrregularChaseTemplet`, GameConfig                         | nouveau `stamina-costs.json`                                            |
+| 3. Recrutement et mileage      | `RecruitGroupTemplet` (pity), `ProductTemplet` (mileage)                                   | champs ajoutés à `recruit.json`                                         |
+| 4. Ether                       | missions, packs gratuits, présences, antiparticules ✓ ; écarts tranchés par sevih (tables) | `ether-income.json` (fait, `86c988a9`)                                  |
+| 5. Équipement                  | `enhance.json`, `breakLimits.json` ; segments : voir « Segments jaunes »                   | rien de nouveau, des clés de registre                                   |
+| Transversal                    | `GameConfigTemplet` (214 clés)                                                             | `game-config.json` à liste blanche, forme de `damage/config.json`       |
 
 Manque :
 
