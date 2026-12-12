@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import type { Route } from 'next';
 import Link from 'next/link';
+import { useHashTab } from '@/hooks/useHashTab';
 import { Thumbnail, type MonsterThumb } from '@/components/ui/Thumbnail';
 import { UpdatingBadge } from '@/components/guides/GuideCard';
 import { PendingBanner } from './PendingBanner';
@@ -76,7 +77,11 @@ export function AdventureGrid({
   labels: { reveal: string; hide: string };
 }) {
   const [spoilers, setSpoilers] = useState(false);
-  const [active, setActive] = useState(tabs[0]?.key);
+  // Onglet dans le hash (`#tab=very-hard`) : rechargement et lien partagé.
+  const [active, setActive] = useHashTab(
+    tabs.map((x) => x.key),
+    'tab',
+  );
   const tab = tabs.find((x) => x.key === active) ?? tabs[0];
   if (!tab) return null;
   const hasStages = tab.sections.some((s) => s.stages.length > 0);

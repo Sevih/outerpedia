@@ -10,12 +10,15 @@ import { readHashParam, writeHashParam } from '@/lib/url-hash';
  * useUrlSlice est testé par ailleurs via les composants).
  */
 const fakeWindow = {
-  location: { hash: '' },
+  location: { hash: '', pathname: '/en/guides/adventure', search: '' },
   history: {
+    // Un hash vide s'écrit par le chemin seul (sans `#`) : on le garde pour le vérifier.
     replaceState: (_state: unknown, _title: string, url: string) => {
-      fakeWindow.location.hash = url;
+      fakeWindow.lastUrl = url;
+      fakeWindow.location.hash = url.startsWith('#') ? url : '';
     },
   },
+  lastUrl: '',
   dispatchEvent: () => true,
   addEventListener: () => {},
   removeEventListener: () => {},
@@ -81,5 +84,19 @@ describe('writeHashParam', () => {
   it('aller-retour : les caractères spéciaux survivent à l’encodage', () => {
     writeHashParam('q', 'a&b=c #é');
     expect(readHashParam('q')).toBe('a&b=c #é');
+  });
+
+  it('null retire le paramètre et garde les autres', () => {
+    fakeWindow.location.hash = '#version=jun2026&tab=very-hard';
+    writeHashParam('tab', null);
+    expect(readHashParam('tab')).toBeNull();
+    expect(readHashParam('version')).toBe('jun2026');
+  });
+
+  it('sans paramètre restant, l’URL perd son # (onglet par défaut : URL propre)', () => {
+    fakeWindow.location.hash = '#tab=very-hard';
+    writeHashParam('tab', null);
+    expect(fakeWindow.lastUrl).toBe('/en/guides/adventure');
+    expect(fakeWindow.location.hash).toBe('');
   });
 });

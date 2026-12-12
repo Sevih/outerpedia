@@ -4,6 +4,9 @@ import { useState } from 'react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { UpdatingBadge } from '@/components/guides/GuideCard';
+import { useHashTab } from '@/hooks/useHashTab';
+
+const LICENSE_TABS = ['weekly', 'promotion'] as const;
 
 /** Une carte de licence, préparée côté serveur (URLs complètes, nom localisé). */
 export interface LicenseCard {
@@ -35,7 +38,8 @@ export function LicenseTabs({
   promotion: LicenseCard[];
   labels: { weekly: string; promotion: string; reveal: string };
 }) {
-  const [tab, setTab] = useState<'weekly' | 'promotion'>('weekly');
+  // Onglet dans le hash (`#tab=promotion`) : rechargement et lien partagé.
+  const [tab, setTab] = useHashTab(LICENSE_TABS, 'tab');
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
   const reveal = (slug: string) => setRevealed((prev) => new Set(prev).add(slug));
 

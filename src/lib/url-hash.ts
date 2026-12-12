@@ -29,14 +29,20 @@ export function readHashParam(key: string): string | null {
   return parse(window.location.hash).get(key) ?? null;
 }
 
-/** Écrit un paramètre du hash en préservant les autres (sans rechargement). */
-export function writeHashParam(key: string, value: string): void {
+/**
+ * Écrit un paramètre du hash en préservant les autres (sans rechargement).
+ * `null` le retire ; sans paramètre restant, l'URL perd son `#` (onglet par
+ * défaut : URL propre).
+ */
+export function writeHashParam(key: string, value: string | null): void {
   writeUrl(() => {
     const map = parse(window.location.hash);
-    map.set(key, value);
+    if (value === null) map.delete(key);
+    else map.set(key, value);
     const next = [...map]
       .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
       .join('&');
-    window.history.replaceState(null, '', `#${next}`);
+    const { pathname, search } = window.location;
+    window.history.replaceState(null, '', next ? `#${next}` : `${pathname}${search}`);
   });
 }
