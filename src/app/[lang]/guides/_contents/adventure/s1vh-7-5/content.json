@@ -6,5 +6,13 @@
     "zh": "魔王弗洛森为{E/Dark}：受到{E/Light}英雄造成的伤害提升50%，对其造成的伤害降低100%。受到带有减益效果的敌人造成的伤害降低50%，而自身技能会对所有敌人施加{D/REDUCED_DEFENSE}、{D/REDUCED_ATTACK}和暴击率降低；普通攻击使所有技能冷却缩短1回合。自身回合开始时恢复3点WG。生命值降至50%以下时进入狂暴化，攻击力和速度提升，直到被破防。崩塌的次元：每回合攻击力提高5%（破防时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。",
     "fr": "L'Ombre de l'archidémon est {E/Dark} : les Héros {E/Light} lui infligent 50 % de dégâts en plus, et elle leur inflige 100 % de dégâts en moins. Elle subit 50 % de dégâts en moins de la part des ennemis qui ont un debuff, alors que ses propres compétences infligent {D/REDUCED_DEFENSE}, {D/REDUCED_ATTACK} et une baisse des Chances de critique à tous les ennemis ; son attaque de base réduit d'1 tour la recharge de toutes ses compétences. Elle récupère 3 points de jauge de faiblesse au début de ses tours. Sous 50 % de PV, elle entre en Rage, avec plus d'ATQ et de Vitesse jusqu'à ce qu'elle soit Brisée. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand elle est Brisée), tous les ennemis gagnent leur Priorité 40 % moins vite, et elle gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'elle subit sont plafonnés à 20000 chacun.",
     "es": "La Sombra del Archidemonio es {E/Dark}: los héroes {E/Light} le infligen un 50% más de daño y ella les inflige un 100% menos de daño. Recibe un 50% menos de daño de los enemigos con debuffs, mientras que sus propias habilidades aplican {D/REDUCED_DEFENSE}, {D/REDUCED_ATTACK} y una reducción de Probabilidad de crítico a todos los enemigos; su ataque básico reduce en 1 turno el enfriamiento de todas sus habilidades. Recupera 3 puntos del medidor de debilidad al comienzo de sus turnos. Por debajo del 50% de Vida entra en Furia, con más Ataque y Velocidad hasta que es Rota. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso."
-  }
+  },
+  "videos": [
+    {
+      "platform": "youtube",
+      "id": "Gn87KIHq9G4",
+      "title": "Very Hard 7-5 Boss Fight Clear Full Auto! [ Outerplane ]",
+      "author": "Adjen"
+    }
+  ]
 }
