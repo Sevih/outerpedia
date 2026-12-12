@@ -2,7 +2,7 @@
  * Accès aux CONDITIONS DE DÉBLOCAGE (`data/generated/unlock-content.json`).
  * Donnée générée → import statique figé (même choix que characters.ts).
  */
-import type { UnlockEntry } from '@contracts';
+import type { StoryMode, UnlockEntry } from '@contracts';
 import type { Lang } from '@/lib/i18n/config';
 import { lRec } from '@/lib/i18n/localize';
 import unlockData from '@data/generated/unlock-content.json';
@@ -38,6 +38,28 @@ const QUOTES: Record<Lang, [string, string]> = {
 /** jp et zh collent le titre au code du stage ; les autres langues l'espacent. */
 const GLUE: Record<Lang, string> = { en: ' ', fr: ' ', es: ' ', jp: '', kr: ' ', zh: '' };
 
+/**
+ * Noms des deux campagnes, ceux du guide Unlocking Content (`LABELS.modeStory`,
+ * `LABELS.modeOrigin`, transcrits des quêtes du jeu). Le texte ne les dit que
+ * quand une condition en histoire et une en origine coexistent : sinon deux
+ * « S1-1-3 » se suivraient sans qu'on sache lequel est lequel (R-081).
+ */
+const MODE_NAMES: Record<StoryMode, Record<Lang, string>> = {
+  story: { en: 'Story', jp: 'ストーリー', kr: '스토리', zh: '剧情', fr: 'Story', es: 'Historia' },
+  origin: {
+    en: 'Origin Story',
+    jp: 'オリジンストーリー',
+    kr: '오리진 스토리',
+    zh: '起源剧情',
+    fr: 'Origin Story',
+    es: 'Historia de Origen',
+  },
+};
+
+/** Parenthèses du mode : pleine largeur et collées en jp et zh. */
+const modeNote = (name: string, lang: Lang) =>
+  lang === 'jp' || lang === 'zh' ? `（${name}）` : ` (${name})`;
+
 /** Plusieurs lignes de condition = l'une OU l'autre (comme le guide Unlocking Content). */
 const OR: Record<Lang, string> = {
   en: ' or ',
@@ -52,19 +74,23 @@ const OR: Record<Lang, string> = {
  * Condition de déblocage d'un ContentType en texte, dans la langue de la page :
  * le code du stage puis son titre officiel entre les guillemets de la langue
  * (« S1H-1-5 "Gustav, Once Again" »). Plusieurs conditions se lisent « A ou B ».
- * Un stage sans code rend son titre seul. `undefined` : ContentType inconnu ou
+ * Un stage sans code rend son titre seul. Quand des conditions en histoire et en
+ * origine coexistent, chacune dit son mode entre parenthèses (« S1-1-3 "Securing
+ * Parts (2)" (Story) or S1-1-3 "A Knight Appears" (Origin Story) »).
+ * `undefined` : ContentType inconnu ou
  * sans condition lisible (le tag s'affiche alors en rouge).
  */
 export function unlockConditionText(contentType: string, lang: Lang): string | undefined {
   const entry = getUnlockEntry(contentType.trim());
   if (!entry) return undefined;
   const [open, close] = QUOTES[lang];
+  const mixed = new Set(entry.requirements.map((r) => r.mode).filter(Boolean)).size > 1;
   const parts = entry.requirements
     .map((r) => {
       const name = lRec(r.dungeonName, lang);
       const title = name ? `${open}${name}${close}` : '';
-      if (r.stage && title) return `${r.stage}${GLUE[lang]}${title}`;
-      return r.stage ?? title;
+      const text = r.stage && title ? `${r.stage}${GLUE[lang]}${title}` : (r.stage ?? title);
+      return text && mixed && r.mode ? text + modeNote(MODE_NAMES[r.mode][lang], lang) : text;
     })
     .filter(Boolean);
   return parts.length ? parts.join(OR[lang]) : undefined;

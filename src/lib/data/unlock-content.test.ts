@@ -51,9 +51,31 @@ describe('unlockConditionText — la condition en texte, pour le tag {U/…}', (
     );
   });
 
+  it('histoire et origine mêlées : chaque condition dit son mode (R-081)', () => {
+    const mixed = ENTRIES.find(
+      (e) => new Set(e.requirements.map((r) => r.mode)).size > 1 && e.requirements.length === 2,
+    )!;
+    const [a, b] = mixed.requirements;
+    const name = (m: string | undefined, lang: 'en' | 'jp') =>
+      ({
+        en: { story: 'Story', origin: 'Origin Story' },
+        jp: { story: 'ストーリー', origin: 'オリジンストーリー' },
+      })[lang][m as 'story'];
+    expect(unlockConditionText(mixed.contentType, 'en')).toBe(
+      `${a.stage} "${a.dungeonName!.en}" (${name(a.mode, 'en')}) or ${b.stage} "${b.dungeonName!.en}" (${name(b.mode, 'en')})`,
+    );
+    expect(unlockConditionText(mixed.contentType, 'jp')).toBe(
+      `${a.stage}「${a.dungeonName!.jp}」（${name(a.mode, 'jp')}） または ${b.stage}「${b.dungeonName!.jp}」（${name(b.mode, 'jp')}）`,
+    );
+  });
+
   it('plusieurs conditions : « A ou B », dans l’ordre de la table', () => {
+    // Un seul mode : pas de note de mode (cf. le test précédent).
     const multi = ENTRIES.find(
-      (e) => e.requirements.length > 1 && e.requirements.every((r) => r.stage),
+      (e) =>
+        e.requirements.length > 1 &&
+        e.requirements.every((r) => r.stage) &&
+        new Set(e.requirements.map((r) => r.mode)).size === 1,
     )!;
     const [a, b] = multi.requirements;
     expect(unlockConditionText(multi.contentType, 'fr')).toBe(
