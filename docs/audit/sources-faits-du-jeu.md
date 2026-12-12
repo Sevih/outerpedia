@@ -224,9 +224,9 @@ l'afficher).
 | 1. Plafonds et bases des stats | bases : `CharacterTemplet` ; plafonds : code client (constantes)         | `damage/characters.json` (bases) ; plafonds en dur ou `clientConstants` |
 | 2. Stamina                     | `DungeonTemplet.RequireValue`, `IrregularChaseTemplet`, GameConfig       | nouveau `stamina-costs.json`                                            |
 | 3. Recrutement et mileage      | `RecruitGroupTemplet` (pity), `ProductTemplet` (mileage)                 | champs ajoutés à `recruit.json`                                         |
-| 4. Ether                       | missions, packs gratuits, présence de guilde ✓ ; 3 écarts                | nouveau `ether-income.json`, après les chaînes de récompense            |
+| 4. Ether                       | missions, packs gratuits, présence de guilde ✓ ; 3 écarts                | nouveau `ether-income.json`, écarts à trancher avant                    |
 | 5. Équipement                  | `enhance.json`, `breakLimits.json` ; segments : voir « Segments jaunes » | rien de nouveau, des clés de registre                                   |
 | Transversal                    | `GameConfigTemplet` (200 clés)                                           | `game-config.json` à liste blanche, forme de `damage/config.json`       |
 
-Manque : « 150 supplies → 100 High-Precision Chips », « 0-5 % de jauge de départ », la plupart des montants d'Ether,
+Manque : « 150 supplies → 100 High-Precision Chips », « 0-5 % de jauge de départ », les montants d'Ether de la tour, du Joint et de Singularity,
 et le pack 4/4/4/4 (expansion 126) à vérifier.
