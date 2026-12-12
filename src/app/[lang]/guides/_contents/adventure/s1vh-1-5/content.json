@@ -7,6 +7,17 @@
     "fr": "Gustav est {E/Fire} : les Héros {E/Water} lui infligent 50 % de dégâts en plus, et il leur inflige 100 % de dégâts en moins. Son attaque de base frappe l'ennemi le plus en avant et réduit la recharge de Gluttony d'1 tour si la cible n'est pas {C/Defender}, et d'1 de plus si elle n'est pas {E/Water} ; Gluttony frappe tous les ennemis, inflige 100 % de dégâts en plus aux cibles non {E/Water} et se réinitialise quand il élimine un ennemi. À chaque tour, il inflige {D/BT_DOT_BURN} à l'ennemi qui a la plus haute ATQ. Tous les 4 tours, il entre en Rage, et la termine par une attaque sur tous les ennemis qui inflige {D/BT_DOT_BLEED} en ignorant la Résilience. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand il est Brisé), tous les ennemis gagnent leur Priorité 40 % moins vite, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'il subit sont plafonnés à 20000 chacun.",
     "es": "Gustav es {E/Fire}: los héroes {E/Water} le infligen un 50% más de daño y él les inflige un 100% menos de daño. Su ataque básico golpea al enemigo más adelantado y reduce el enfriamiento de Glotonería en 1 turno si el objetivo no es {C/Defender}, y en 1 más si no es {E/Water}; Glotonería golpea a todos los enemigos, inflige un 100% más de daño a los objetivos que no son {E/Water} y se reinicia al derrotar a un enemigo. Cada turno aplica {D/BT_DOT_BURN} al enemigo con mayor Ataque. Cada 4 turnos entra en Furia, y la termina con un ataque a todos los enemigos que aplica {D/BT_DOT_BLEED} ignorando la RES. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso."
   },
+  "tips": [
+    {
+      "en": "This boss hits like a truck, so a mono {E/Water} team is recommended."
+    },
+    {
+      "en": "{D/BURNED} ticks for around 4-5k damage, so be sure to bring some {B/DEBUFF_REMOVAL}."
+    },
+    {
+      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help."
+    }
+  ],
   "videos": [
     {
       "platform": "youtube",
