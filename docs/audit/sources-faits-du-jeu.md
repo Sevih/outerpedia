@@ -80,3 +80,39 @@ divergent (ex. un stage 13 à 18), au lieu de publier une moyenne. Les pursuits 
 barèmes (`0,10,15` / `0,12,18` / `0,14,20`, par `DungeonDifficult` 1 à 3) : garder la ligne de difficulté 3 ou les
 trois, selon ce que le guide cite. Les faits « 480/day », « 510 », « 500+/month » sont des calculs ou des estimations
 du guide : `{V/…}` calculé dans le registre (`16 × 30`) ou laissé en dur.
+
+## 3. Recrutement et mileage
+
+La piste `RecruitItemRecipeTemplet` de l'inventaire ne porte pas le seuil du mileage (c'est la recette de Dimensional
+Supply, voir plus bas). Les faits sont ailleurs :
+
+| Fait du guide (`banner-mileage/labels.ts`)                 | Source                                                                                             | Vérifié (804)                                                                                                                                                       |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| « guaranteed within 100 recruits »                         | `RecruitGroupTemplet.MaxPityRecruitCount` (+ `UsePity`)                                            | 100 sur toutes les bannières à garantie ✓                                                                                                                           |
+| « twice at most per banner » (Rate Up, Limited)            | `RecruitGroupTemplet.MaxPityCount`                                                                 | PICKUP, SEASONAL(_SELECTION), OUTER_FES(_SELECTION) : 2 ✓                                                                                                           |
+| Premium « once per Demiurge hero »                         | idem                                                                                               | DEMIURGE : 1 ✓                                                                                                                                                      |
+| Custom « repeats every 100 recruits, with no limit »       | idem                                                                                               | CUSTOM : `MaxPityCount` 0, 100 ✓ (0 = sans limite)                                                                                                                  |
+| « Start Dash … has no guarantee » ; Elemental, Normal      | idem                                                                                               | `UsePity` False ✓                                                                                                                                                   |
+| Seuil du mileage (« once you reach the required amount »)  | `ProductTemplet` `ProductCategory = PC_MILEAGE`, `PriceValue` selon `ProductBuyType`               | 200 (PBT_MILEAGE, CUSTOM_PICKUP, ELEMENTAL, DEMIURGE), **150** (PBT_OUTER_FES_MILEAGE) ; gear `PC_MILEAGE_EQUIP` 150                                                |
+| Échange du mileage saisonnier / fes en Star Memory         | `GameConfigTemplet.SEASONAL_MILEAGE_EXCHANGE_TO_STAR_MEMORY`, `OUTER_FES_…`                        | 5 et 5                                                                                                                                                              |
+| Dimensional Supply « 4/3/2/2 and 4/4/3/2 »                 | `RecruitItemRecipeTemplet` `SubOptionLevel_MIN/MAX` (le parseur les nomme `_unknown_0/1`), base 0  | `3,2,1,1` / `3,3,2,1` sur 154 lignes = 4/3/2/2 et 4/4/3/2 en affichage ✓ ; `SubOptionLevel_Mileage` `3,2,1,1` (le guide dit « entre … » pour le mileage : à relire) |
+| « 2% Rate-Up Gear »                                        | `RecruitGradeRecipeTemplet` (`NormalRate`, `ConfirmRate`) du groupe équipement                     | non vérifié ; `recruit.json` lit déjà ces taux pour les héros (`kinds[].rates`)                                                                                     |
+| « Recruit x 10 guarantees at least one 2★ »                | `ConfirmRate` de `RecruitGradeRecipeTemplet` (taux du 10e tirage)                                  | non vérifié                                                                                                                                                         |
+| « every 150 supplies also grant 100 High-Precision Chips » | non trouvé (ni GameConfig ni Product) ; piste : récompense de compteur du recrutement d'équipement | non trouvé                                                                                                                                                          |
+| Durées « 2 weeks », « 2 to 4 weeks »                       | `RecruitGroupTemplet.StartDate/EndDate`, déjà dans `recruit.json.banners` (`start`, `end`)         | constat statistique, pas une valeur : à laisser en dur                                                                                                              |
+
+Sortie : **`data/generated/recruit.json` peut l'accueillir** (le site le lit déjà ; ajout de champs optionnels, rien
+à prévenir). Forme minimale, une entrée par `RecruitType`, constante vérifiée sur toutes les bannières du type (le
+générateur lève si deux bannières d'un même type divergent) :
+
+```json
+"pity": {
+  "PICKUP": { "recruits": 100, "maxPerBanner": 2 },
+  "DEMIURGE": { "recruits": 100, "maxPerBanner": 1 },
+  "CUSTOM": { "recruits": 100, "maxPerBanner": 0 }
+},
+"mileage": { "PICKUP": 200, "CUSTOM_PICKUP": 200, "DEMIURGE": 200, "ELEMENTAL": 200, "OUTER_FES": 150, "EQUIP": 150 },
+"supplySubLevels": { "min": [4, 3, 2, 2], "max": [4, 4, 3, 2] }
+```
+
+`supplySubLevels` en niveaux affichés (base 1) pour que le registre n'ait pas de `+1` à faire.
