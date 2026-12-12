@@ -2791,7 +2791,7 @@
         "debuff": ["BT_DOT_CURSE"]
       },
       "dualAttack": {
-        "buff": [],
+        "buff": ["HEAVY_STRIKE"],
         "debuff": ["BT_DOT_CURSE"]
       },
       "exclusiveEquip": {
@@ -2962,7 +2962,7 @@
         "debuff": ["BT_REMOVE_BUFF", "BT_STUN"]
       },
       "dualAttack": {
-        "buff": ["BT_STAT|ST_BUFF_CHANCE"],
+        "buff": ["BT_STAT|ST_BUFF_CHANCE", "HEAVY_STRIKE"],
         "debuff": []
       },
       "exclusiveEquip": {
@@ -3805,7 +3805,7 @@
         "debuff": []
       },
       "chainPassive": {
-        "buff": ["BT_ACTION_GAUGE"],
+        "buff": [],
         "debuff": ["BT_FIXED_DAMAGE"]
       },
       "exclusiveEquip": {

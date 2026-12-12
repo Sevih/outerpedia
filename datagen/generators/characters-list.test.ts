@@ -374,6 +374,15 @@ describe('characters-list.json — invariants', () => {
     );
   });
 
+  // R-070/R-071 (12/12) : les statuts de niveau du chain passive vont à la
+  // moitié (chaîne ou duo) qui les cite, comme sur la fiche.
+  it('Skadi (2000114) sans BT_ACTION_GAUGE en chaîne, Nella (2000091) Heavy Strike en duo', () => {
+    expect(list['2000114']?.effectsBySource.chainPassive?.buff ?? []).not.toContain(
+      'BT_ACTION_GAUGE',
+    );
+    expect(list['2000091']?.effectsBySource.dualAttack?.buff).toContain('HEAVY_STRIKE');
+  });
+
   it('teamBonuses dans le vocabulaire STAT_ICON', () => {
     const bad: string[] = [];
     for (const [id, c] of entries) {
