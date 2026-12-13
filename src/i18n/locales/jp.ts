@@ -311,7 +311,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.pull-simulator.batch': 'バッチ',
   'tools.pull-simulator.ether_cost': 'エーテル / 1回',
   'tools.pull-simulator.mileage_cap': '仲間交換Pt上限',
-  'tools.pull-simulator.free_pull': '無料デイリースカウト',
+  'tools.pull-simulator.free_pull': '無料スカウト',
   'tools.pull-simulator.guarantee': '10回スカウトで★2以上確定',
   'tools.pull-simulator.focus_guarantee': 'ピックアップ確定',
   'tools.pull-simulator.yes': 'あり',

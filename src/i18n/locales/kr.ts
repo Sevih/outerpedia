@@ -307,7 +307,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.pull-simulator.batch': '배치',
   'tools.pull-simulator.ether_cost': '에테르 / 1회',
   'tools.pull-simulator.mileage_cap': '마일리지 상한',
-  'tools.pull-simulator.free_pull': '무료 데일리 영입',
+  'tools.pull-simulator.free_pull': '무료 영입',
   'tools.pull-simulator.guarantee': '10회 영입 시 2★ 이상 확정',
   'tools.pull-simulator.focus_guarantee': '픽업 확정',
   'tools.pull-simulator.yes': '있음',
