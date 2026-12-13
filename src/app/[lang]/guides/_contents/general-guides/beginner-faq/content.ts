@@ -564,12 +564,12 @@ export const LABELS = {
     es: 'Equipo del Caos',
   },
   chaosGearDesc: {
-    en: 'Since the 12/8 update, each hero can also equip one Chaos Reactor and one Chaos Module, fitted with Astral Prisms. Chaos Rift gives all three; it unlocks after clearing Origin Story Season 1, Very Hard, S1H-1-5 "Gustav, Once Again". Details in the {L/Chaos Gear|/guides/general-guides/gear#tab=chaos} tab of the Equipment Guide.',
-    jp: '12/8のアップデートで、各ヒーローはカオスリアクターとカオスモジュールを1つずつ装着できるようになり、どちらにもアストラルプリズムを装着できます。これらはすべてカオスリフトで獲得でき、カオスリフトはオリジンストーリー シーズン1 ベリーハード S1H-1-5「グスタフ、再会」をクリアすると解放されます。詳しくは装備ガイドの{L/カオス装備|/guides/general-guides/gear#tab=chaos}タブを参照してください。',
-    kr: '12/8 업데이트로 영웅마다 카오스 리액터와 카오스 모듈을 1개씩 장착할 수 있으며, 둘 다 아스트럴 프리즘을 장착할 수 있습니다. 셋 모두 카오스 리프트에서 얻을 수 있으며, 카오스 리프트는 오리진 스토리 시즌 1 베리 하드 S1H-1-5 「구스타프, 다시」를 클리어하면 개방됩니다. 자세한 내용은 장비 가이드의 {L/카오스 장비|/guides/general-guides/gear#tab=chaos} 탭을 참고하세요.',
-    zh: '12/8 更新后，每名英雄还可各装备1件混沌反应器和混沌模块，两者均可装配星界棱镜。这三者都能在混沌裂隙中获得；混沌裂隙在通关起源剧情第1季极难 S1H-1-5「再次，古斯塔夫」后解锁。详情请见装备指南的{L/混沌装备|/guides/general-guides/gear#tab=chaos}页签。',
-    fr: "Depuis la mise à jour du 12/8, chaque Héros peut aussi équiper un Réacteur du chaos et un Module du chaos, garnis de prismes astraux. La Faille du chaos donne les trois ; elle se débloque en terminant S1H-1-5 « Gustav, encore une fois » de la saison 1 de l'Histoire d'origine en Très difficile. Détails dans l'onglet {L/Équipement du chaos|/guides/general-guides/gear#tab=chaos} de l'Equipment Guide.",
-    es: 'Desde la actualización del 12/8, cada héroe también puede equipar un Reactor del Caos y un Módulo del Caos, con prismas astrales. La Grieta del Caos otorga los tres; se desbloquea al completar S1H-1-5 «Gustav, de Nuevo» de la temporada 1 de Historia de Origen en Muy difícil. Más detalles en la pestaña {L/Equipo del Caos|/guides/general-guides/gear#tab=chaos} de la Guía de equipo.',
+    en: 'Since the 12/8 update, each hero can also equip one Chaos Reactor and one Chaos Module, fitted with Astral Prisms. Chaos Rift gives all three; it unlocks after clearing Origin Story Season 1, Very Hard, {U/CHAOS_RIFT}. Details in the {L/Chaos Gear|/guides/general-guides/gear#tab=chaos} tab of the Equipment Guide.',
+    jp: '12/8のアップデートで、各ヒーローはカオスリアクターとカオスモジュールを1つずつ装着できるようになり、どちらにもアストラルプリズムを装着できます。これらはすべてカオスリフトで獲得でき、カオスリフトはオリジンストーリー シーズン1 ベリーハード {U/CHAOS_RIFT}をクリアすると解放されます。詳しくは装備ガイドの{L/カオス装備|/guides/general-guides/gear#tab=chaos}タブを参照してください。',
+    kr: '12/8 업데이트로 영웅마다 카오스 리액터와 카오스 모듈을 1개씩 장착할 수 있으며, 둘 다 아스트럴 프리즘을 장착할 수 있습니다. 셋 모두 카오스 리프트에서 얻을 수 있으며, 카오스 리프트는 오리진 스토리 시즌 1 베리 하드 {U/CHAOS_RIFT}를 클리어하면 개방됩니다. 자세한 내용은 장비 가이드의 {L/카오스 장비|/guides/general-guides/gear#tab=chaos} 탭을 참고하세요.',
+    zh: '12/8 更新后，每名英雄还可各装备1件混沌反应器和混沌模块，两者均可装配星界棱镜。这三者都能在混沌裂隙中获得；混沌裂隙在通关起源剧情第1季极难 {U/CHAOS_RIFT}后解锁。详情请见装备指南的{L/混沌装备|/guides/general-guides/gear#tab=chaos}页签。',
+    fr: "Depuis la mise à jour du 12/8, chaque Héros peut aussi équiper un Réacteur du chaos et un Module du chaos, garnis de prismes astraux. La Faille du chaos donne les trois ; elle se débloque en terminant {U/CHAOS_RIFT} de la saison 1 de l'Histoire d'origine en Très difficile. Détails dans l'onglet {L/Équipement du chaos|/guides/general-guides/gear#tab=chaos} de l'Equipment Guide.",
+    es: 'Desde la actualización del 12/8, cada héroe también puede equipar un Reactor del Caos y un Módulo del Caos, con prismas astrales. La Grieta del Caos otorga los tres; se desbloquea al completar {U/CHAOS_RIFT} de la temporada 1 de Historia de Origen en Muy difícil. Más detalles en la pestaña {L/Equipo del Caos|/guides/general-guides/gear#tab=chaos} de la Guía de equipo.',
   },
 
   /* Gear worth keeping */
