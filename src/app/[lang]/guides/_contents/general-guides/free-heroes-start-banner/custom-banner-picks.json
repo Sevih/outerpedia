@@ -45,7 +45,7 @@
       }
     },
     {
-      "names": ["Akari", "Tamamo-no-Mae", "Kuro"],
+      "names": ["Akari", "Tamamo-no-Mae", "Kuro", "Eternal"],
       "reason": {
         "en": "Reliable debuffers.",
         "jp": "信頼できるデバッファー。",
@@ -67,7 +67,17 @@
       }
     },
     {
-      "names": ["Kanon", "Eris", "Drakhan", "Regina", "Caren", "Vlada", "Maxie", "Fortuna"],
+      "names": [
+        "Kanon",
+        "Eris",
+        "Drakhan",
+        "Regina",
+        "Caren",
+        "Vlada",
+        "Maxie",
+        "Fortuna",
+        "Lambda"
+      ],
       "reason": {
         "en": "DPS with special use cases.",
         "jp": "特定用途向けDPS。",
@@ -87,7 +97,9 @@
         "Fran",
         "Luna",
         "Ember",
-        "Stella"
+        "Stella",
+        "Anarky",
+        "Kappa"
       ],
       "reason": {
         "en": "Niche but useful in specific content.",
@@ -99,7 +111,7 @@
       }
     },
     {
-      "names": ["Rin", "Epsilon"],
+      "names": ["Rin", "Epsilon", "Beth", "Aer", "Noa", "Laplace"],
       "reason": {
         "en": "Usable as DPS early on, but generally outscaled later.",
         "jp": "序盤はDPSとして使えるが、後半は他に劣る。",
@@ -122,7 +134,10 @@
         "Bryn",
         "Francesca",
         "Eliza",
-        "Mene"
+        "Mene",
+        "Resonance Hanbyul Lee",
+        "Fatal",
+        "Sigma"
       ],
       "reason": {
         "en": "Niche usage.",
