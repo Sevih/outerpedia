@@ -7,11 +7,16 @@ import { LANGS } from '@/lib/i18n/config';
 import { gameValueTagIssues } from '../game-value-tags';
 import { renderAllTabs } from '../render-all-tabs';
 import DailyStaminaGuide from './index';
-import { LABELS } from './labels';
+import { LABELS, SWEEP_OPTIONAL, SWEEP_ROWS } from './labels';
 
 describe('daily-stamina — tags V', () => {
   it('clés connues, mêmes tags dans les six langues', () => {
-    expect(gameValueTagIssues(LABELS)).toEqual([]);
+    const sweep = [...SWEEP_ROWS, SWEEP_OPTIONAL].flatMap((r, i) => [
+      [`sweep${i}.name`, r.name],
+      [`sweep${i}.cost`, r.cost],
+      [`sweep${i}.reason`, r.reason],
+    ]);
+    expect(gameValueTagIssues({ ...LABELS, ...Object.fromEntries(sweep) })).toEqual([]);
   });
 
   it.each(LANGS)('%s : la page se rend, aucun tag V en clair', async (lang) => {

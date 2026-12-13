@@ -150,6 +150,7 @@ export default async function DailyStaminaGuide({ lang }: { lang: Lang }) {
           LABELS.heading_irregularBosses,
           LABELS.cost_irregularBosses,
           <div className="space-y-1">
+            <p className="m-0">{P(LABELS.body_irregularBossesAttempts)}</p>
             <p className="m-0 whitespace-pre-line">{P(LABELS.body_irregularBossesCost)}</p>
             <ul className="m-0 list-disc space-y-1 pl-4">
               {GEAR_SOURCES.map(({ collection, bossIds }) => (
