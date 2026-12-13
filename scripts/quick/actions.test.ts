@@ -252,6 +252,7 @@ import {
   gitState,
   groupComics,
   guideDraftState,
+  customBannerAlert,
   guidesOverview,
   importContributionAction,
   itemsSearch,
@@ -8407,6 +8408,51 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
       expect(by['joint-challenge'].guides[0]).not.toHaveProperty('tier');
     });
 
+    it('l’alerte d’un guide (`alert` du disque) sur sa ligne, absente sinon', () => {
+      const { fake } = deps();
+      const general = [
+        guide('general-guides', 'free-heroes-start-banner'),
+        guide('general-guides', 'premium-limited'),
+      ];
+      const out = guidesOverview({
+        ...fake,
+        guides: () => general,
+        alert: (cat, slug) => (slug === 'free-heroes-start-banner' ? `${cat} à trier` : undefined),
+      });
+      const rows = out.categories.find((c) => c.slug === 'general-guides')?.guides ?? [];
+      expect(rows.map((g) => [g.slug, g.alert])).toEqual([
+        ['free-heroes-start-banner', 'general-guides à trier'],
+        ['premium-limited', undefined],
+      ]);
+      expect(rows[1]).not.toHaveProperty('alert');
+    });
+
+    it('customBannerAlert : les 3★ du pool non traités et les noms hors pool ; rien quand tout est trié', () => {
+      const pool = () => [
+        { name: 'Aer', rarity: 3 },
+        { name: 'Alice', rarity: 3 },
+        { name: 'Beth', rarity: 3 },
+        { name: 'Mene', rarity: 2 },
+      ];
+      const free = (picks: string[][], notRecommended: string[]) => () => ({
+        sources: [],
+        custom: { picks: picks.map((names) => ({ names, reason: { en: 'x' } })), notRecommended },
+      });
+      // Mene (2★) ne sonne pas ; Rin, recommandé, n'est plus dans le pool.
+      expect(customBannerAlert(pool, free([['Aer', 'Rin']], []))).toBe(
+        '2 héros 3★ du pool Custom non traités · 1 nom hors du pool',
+      );
+      expect(customBannerAlert(pool, free([['Aer']], ['Alice']))).toBe(
+        '1 héros 3★ du pool Custom non traité',
+      );
+      expect(customBannerAlert(pool, free([['Aer', 'Alice']], ['Beth']))).toBeUndefined();
+      expect(
+        customBannerAlert(pool, () => {
+          throw new Error('JSON cassé');
+        }),
+      ).toBe('Custom Banner illisible : JSON cassé');
+    });
+
     it('B66 : `updating` et le compte des versions cachées, par ligne', () => {
       const { fake } = deps();
       fake.guides = () => [
@@ -9326,6 +9372,7 @@ describe('generalGuideState, saveGeneralGuide, importContributionAction — les 
         ],
       },
     ],
+    custom: { picks: [{ names: ['Aer'], reason: { en: 'Fast' } }], notRecommended: ['Mene'] },
   };
   const SHOP_DATA: ShopPrioritiesEditData = {
     derived: [
@@ -9418,6 +9465,11 @@ describe('generalGuideState, saveGeneralGuide, importContributionAction — les 
       steps: (rarity) => STEPS[rarity] ?? [],
       buckets: () => ({ premium: ['Aer', 'Mene'], limited: ['Alice'] }),
       fusions: () => FUSIONS,
+      customPool: () => [
+        { name: 'Aer', rarity: 3 },
+        { name: 'Alice', rarity: 3 },
+        { name: 'Mene', rarity: 3 },
+      ],
       loadPremiumLimited: () => {
         if (over.loadThrows) throw new Error('premium-reviews.json illisible');
         return clone(PL_DATA);
@@ -9520,11 +9572,13 @@ describe('generalGuideState, saveGeneralGuide, importContributionAction — les 
     it('Free Heroes et Shop : leur forme sur leurs données ; pas de paliers', () => {
       const free = generalGuideState('free-heroes-start-banner', deps().fake);
       if ('error' in free) throw new Error(free.error);
-      expect(free.spec.tabs.map((t) => t.id)).toEqual(['sources']);
+      expect(free.spec.tabs.map((t) => t.id)).toEqual(['sources', 'custom']);
       expect(free.data).toEqual(FREE_DATA);
       expect(free.options.steps).toEqual({});
       expect(free.options.rosters).toEqual({});
       expect(free.options.levels).toEqual({});
+      // Le pool à trier de l'onglet Custom Banner (`pool` du bloc `heroes`).
+      expect(free.options.pools.custom?.map((h) => h.name)).toEqual(['Aer', 'Alice', 'Mene']);
       const shop = generalGuideState('shop-purchase-priorities', deps().fake);
       if ('error' in shop) throw new Error(shop.error);
       // La note de `joint` : son shop n'est pas dans les dérivés, elle a son onglet.
@@ -9751,7 +9805,43 @@ describe('generalGuideState, saveGeneralGuide, importContributionAction — les 
             ],
           },
         ],
+        custom: FREE_DATA.custom,
       });
+    });
+
+    it('Free Heroes, Custom Banner : groupes et écartés contrôlés, les refus du store situés', async () => {
+      const { calls, fake } = deps();
+      const data = clone(FREE_DATA);
+      data.custom.picks.push({ names: [], reason: { en: '' } });
+      data.custom.notRecommended.push('Nobody', 'Mene');
+      const r = await saveGeneralGuide(
+        'free-heroes-start-banner',
+        { data, was: clone(FREE_DATA) },
+        fake,
+      );
+      expect(r.refused).toEqual([
+        { tab: 'custom', key: 'custom.picks.1.names', reason: 'au moins un héros est requis' },
+        { tab: 'custom', key: 'custom.picks.1.reason', reason: 'Raison (anglais) : requis' },
+        { tab: 'custom', key: 'custom.notRecommended', reason: 'hors du roster : « Nobody »' },
+      ]);
+      expect(calls.saveFree).toEqual([]);
+
+      // Un doublon d'écarté ne s'écrit qu'une fois ; le refus du store revient à son groupe.
+      const store = deps({ errors: ['Custom group 1: unknown hero “Aer”.'] });
+      const good = clone(FREE_DATA);
+      good.custom.notRecommended.push('Mene', 'Alice');
+      const r2 = await saveGeneralGuide(
+        'free-heroes-start-banner',
+        { data: good, was: clone(FREE_DATA) },
+        store.fake,
+      );
+      expect((store.calls.saveFree[0] as FreeHeroesData).custom.notRecommended).toEqual([
+        'Mene',
+        'Alice',
+      ]);
+      expect(r2.refused).toEqual([
+        { tab: 'custom', key: 'custom.picks.0', reason: 'Custom group 1: unknown hero “Aer”.' },
+      ]);
     });
 
     it('Shop : l’overlay tiré des lignes (une ligne sans priorité ni note en sort), l’éditorial contrôlé, les TROIS fichiers dans le commit', async () => {

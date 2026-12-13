@@ -258,6 +258,7 @@ import {
 } from '@/lib/admin/general-guide-form';
 import {
   coreFusionRoster,
+  customPoolHeroes,
   loadCoreFusion,
   loadFreeHeroes,
   loadPremiumLimited,
@@ -272,6 +273,11 @@ import {
   type PremiumLimitedData,
 } from '@/lib/admin/general-guide-store';
 import { FUSION_TIERS, isFusionOp, normalizeFusionReview } from '@/lib/admin/core-fusion-shape';
+import {
+  CUSTOM_POOL_ALERT_RARITY,
+  triageCustomPool,
+  type PoolHero,
+} from '@/lib/admin/custom-banner';
 import {
   loadShopPriorities,
   saveShopPriorities,
@@ -5836,6 +5842,8 @@ export interface GuideOverviewRow {
   editable: boolean;
   /** Son palier (`meta.tier`, les guides généraux) : la page les range sous lui. */
   tier?: string;
+  /** Ce que la ligne signale (badge ambre) : les héros du pool Custom que Free Heroes ne traite pas. */
+  alert?: string;
   /**
    * La couverture vidéo d'un guide dimensional-singularity : ses combinaisons
    * boss × EX Buff (`GuideExSlot`) et, pour chacune, son nombre de vidéos — une
@@ -5919,6 +5927,8 @@ export interface GuidesDisk {
   pins: (draft: GuideDraft) => Promise<PinTarget[]>;
   /** Les geas qu'un sous-boss de guild raid débloque (son combat) ; vide sans table. */
   geas: (group: string) => RaidGeasChoice[];
+  /** Ce que la ligne d'un guide doit signaler (badge ambre de la vue d'ensemble) ; absent : rien. */
+  alert?: (category: string, slug: string) => string | undefined;
 }
 
 /** Les écritures de `saveGuide` et d'« ＋ version », injectées : les stores, le stamp, git. */
@@ -5953,6 +5963,8 @@ export const GUIDES_DEPS: GuidesDeps = {
   refs: buildInlineRefs,
   pins: buildPinTargets,
   geas: raidGeasChoices,
+  alert: (category, slug) =>
+    category === GENERAL_CATEGORY && slug === CUSTOM_BANNER_GUIDE ? customBannerAlert() : undefined,
   saveDraft: saveGuideDraft,
   patchMeta: patchGuideMetaFields,
   addVersion: addGuideVersion,
@@ -5989,6 +6001,37 @@ const byGuideOrder = (a: Guide, b: Guide): number =>
  * « cachés » — qui montre tout, badge « caché » à l'appui. Lu du disque à
  * chaque appel.
  */
+const withAlert = (alert: string | undefined) => (alert ? { alert } : {});
+
+/** Le guide dont l'onglet Custom Banner trie le pool du Custom Recruit. */
+const CUSTOM_BANNER_GUIDE = 'free-heroes-start-banner';
+
+/**
+ * Le badge de Free Heroes dans la vue d'ensemble : les 3★ du pool Custom
+ * qu'aucun groupe recommandé ni la liste « vus, pas recommandés » ne nomme, et
+ * les noms de ces listes sortis du pool. Données illisibles : dit tel quel.
+ */
+export function customBannerAlert(
+  pool: () => PoolHero[] = customPoolHeroes,
+  load: () => FreeHeroesData = loadFreeHeroes,
+): string | undefined {
+  let triage: ReturnType<typeof triageCustomPool>;
+  try {
+    triage = triageCustomPool(pool(), load().custom);
+  } catch (e: unknown) {
+    return `Custom Banner illisible : ${e instanceof Error ? e.message : String(e)}`;
+  }
+  const parts = [
+    triage.alert.length
+      ? `${triage.alert.length} héros ${CUSTOM_POOL_ALERT_RARITY}★ du pool Custom non traité${triage.alert.length > 1 ? 's' : ''}`
+      : '',
+    triage.stray.length
+      ? `${triage.stray.length} nom${triage.stray.length > 1 ? 's' : ''} hors du pool`
+      : '',
+  ].filter(Boolean);
+  return parts.length ? parts.join(' · ') : undefined;
+}
+
 export function guidesOverview(disk: GuidesDisk = GUIDES_DEPS, withHidden = false) {
   const all = disk.guides();
   const groupLabel = new Map(disk.groups().map((g) => [g.group, g.label]));
@@ -6024,6 +6067,7 @@ export function guidesOverview(disk: GuidesDisk = GUIDES_DEPS, withHidden = fals
     battle: battleOf(g),
     editable: editableRow(g),
     ...(g.tier ? { tier: g.tier } : {}),
+    ...withAlert(disk.alert?.(g.category, g.slug)),
     ...(guideSpec(g.category)?.exVideos
       ? { ex: guideExCoverage(disk.draft(g.category, g.slug)) }
       : {}),
@@ -6795,6 +6839,8 @@ export interface GeneralGuidesDeps {
   buckets: () => Record<string, string[]>;
   /** Les héros FUSION du jeu : les reviews attendues de Core Fusion, et les niveaux de fusion de chacun. */
   fusions: () => CoreFusionHero[];
+  /** Le pool du Custom Recruit (nom EN, rareté) : le tri de l'onglet Custom Banner de Free Heroes. */
+  customPool: () => PoolHero[];
   loadPremiumLimited: () => PremiumLimitedData;
   loadFreeHeroes: () => FreeHeroesData;
   loadShopPriorities: () => ShopPrioritiesEditData;
@@ -6823,6 +6869,7 @@ export const GENERAL_GUIDES_DEPS: GeneralGuidesDeps = {
     })),
   buckets: premiumLimitedRoster,
   fusions: coreFusionRoster,
+  customPool: customPoolHeroes,
   loadPremiumLimited,
   loadFreeHeroes,
   loadShopPriorities,
@@ -6909,6 +6956,8 @@ export function generalGuideState(slug: string, deps: GeneralGuidesDeps = GENERA
             : {},
       // Les niveaux de fusion de chaque héros fusion, par id (les cases de `levels`).
       levels: Object.fromEntries(fusions.map((f) => [f.id, f.levels])),
+      // Les pools à trier (`pool` d'un bloc `heroes`) : le Custom Recruit pour Free Heroes.
+      pools: kind === 'free-heroes' ? { custom: deps.customPool() } : {},
     },
     refs: deps.refs(),
     langs: {
@@ -7186,7 +7235,20 @@ function cleanGeneralData(
     for (const block of tab.blocks) {
       const key = block.path.join('.');
       const value = getAt(raw, block.path);
-      if (block.kind === 'text') {
+      if (block.kind === 'heroes') {
+        const names = cleanNames(value ?? []);
+        if (typeof names === 'string') {
+          ctx.refuse(key, names);
+          ok = false;
+          continue;
+        }
+        const stray = names.filter((n) => !ctx.names.has(n));
+        if (stray.length) {
+          ctx.refuse(key, `hors du roster : ${stray.map((n) => `« ${n} »`).join(', ')}`);
+          ok = false;
+        }
+        setAt(out, block.path, [...new Set(names)]);
+      } else if (block.kind === 'text') {
         const t = cleanGuideText(value);
         if (typeof t === 'string') {
           ctx.refuse(key, t);
@@ -7264,6 +7326,13 @@ function toStorePayload(
     }
     case 'free-heroes':
       return {
+        custom: {
+          picks: ((getAt(clean, ['custom', 'picks']) ?? []) as Rec[]).map((p) => ({
+            names: p.names as string[],
+            reason: (p.reason ?? { en: '' }) as LocalizedText,
+          })),
+          notRecommended: (getAt(clean, ['custom', 'notRecommended']) ?? []) as string[],
+        },
         sources: ((clean.sources ?? []) as Rec[]).map((s) => ({
           source: s.source as FreeHeroesData['sources'][number]['source'],
           entries: ((s.entries ?? []) as Rec[]).map((e) => ({
@@ -7330,6 +7399,9 @@ function situateStoreError(kind: GeneralGuideKind, error: string): Omit<GeneralR
         : { tab: 'reviews', key: `reviews.${i}` };
     }
   } else if (kind === 'free-heroes') {
+    const g = /^Custom group (\d+)/.exec(error);
+    if (g) return { tab: 'custom', key: `custom.picks.${Number(g[1]) - 1}` };
+    if (error.startsWith('Not recommended')) return { tab: 'custom', key: 'custom.notRecommended' };
     const m = /^Source (\d+)(?:, entry (\d+))?/.exec(error);
     if (m) {
       const i = Number(m[1]) - 1;

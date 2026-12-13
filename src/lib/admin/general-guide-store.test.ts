@@ -73,6 +73,7 @@ const {
 
 const GUIDES = 'src/app/[lang]/guides/_contents/general-guides';
 const FREE = `${GUIDES}/free-heroes-start-banner/free-heroes-sources.json`;
+const CUSTOM = `${GUIDES}/free-heroes-start-banner/custom-banner-picks.json`;
 const REVIEWS = `${GUIDES}/premium-limited/premium-reviews.json`;
 const PRIORITIES = `${GUIDES}/premium-limited/premium-priorities.json`;
 const CF_REVIEWS = `${GUIDES}/core-fusion/reviews.json`;
@@ -83,6 +84,9 @@ const source = (over: Partial<FreeHeroesData['sources'][number]> = {}) => ({
   entries: [{ names: ['Stella'], pickType: 'one' as const, reason: { en: 'Solide' } }],
   ...over,
 });
+
+const noCustom = (): FreeHeroesData['custom'] => ({ picks: [], notRecommended: [] });
+const pick = (names: string[], en = 'Crit buffers.') => ({ names, reason: { en } });
 
 const review = (over: Partial<ReviewEntryData> = {}): ReviewEntryData =>
   normalizeReview({ name: 'Stella', review: { en: 'Très bonne' }, ...over });
@@ -110,6 +114,7 @@ beforeEach(async () => {
   box.reset();
   // Les dossiers du guide doivent exister : le store écrit dedans sans les créer.
   await box.put(FREE, { sources: [] });
+  await box.put(CUSTOM, noCustom());
   await box.put(REVIEWS, { premium: [], limited: [] });
   await box.put(PRIORITIES, { premium: emptyOrder(), limited: emptyOrder() });
   await box.put(CF_REVIEWS, realFusionReviews);
@@ -119,23 +124,27 @@ afterAll(() => box.dispose());
 
 describe('saveFreeHeroes', () => {
   it('écrit des sources valides', async () => {
-    expect(await saveFreeHeroes({ sources: [source()] })).toEqual([]);
+    expect(await saveFreeHeroes({ custom: noCustom(), sources: [source()] })).toEqual([]);
     expect(box.read<FreeHeroesData>(FREE).sources).toHaveLength(1);
   });
 
   it('exige un libellé EN de source', async () => {
-    const errors = await saveFreeHeroes({ sources: [source({ source: { fr: 'Sans anglais' } })] });
+    const errors = await saveFreeHeroes({
+      custom: noCustom(),
+      sources: [source({ source: { fr: 'Sans anglais' } })],
+    });
     expect(errors.join()).toMatch(/Source 1: EN label is required/);
   });
 
   it('exige au moins une entrée par source', async () => {
-    expect((await saveFreeHeroes({ sources: [source({ entries: [] })] })).join()).toMatch(
-      /Source 1: at least one entry is required/,
-    );
+    expect(
+      (await saveFreeHeroes({ custom: noCustom(), sources: [source({ entries: [] })] })).join(),
+    ).toMatch(/Source 1: at least one entry is required/);
   });
 
   it('exige au moins un héros par entrée', async () => {
     const errors = await saveFreeHeroes({
+      custom: noCustom(),
       sources: [source({ entries: [{ names: [], pickType: 'one', reason: {} }] })],
     });
     expect(errors.join()).toMatch(/Source 1, entry 1: at least one hero is required/);
@@ -143,6 +152,7 @@ describe('saveFreeHeroes', () => {
 
   it('refuse un héros qui ne RÉSOUT pas (la garde du build, jouée avant)', async () => {
     const errors = await saveFreeHeroes({
+      custom: noCustom(),
       sources: [source({ entries: [{ names: ['Inconnu'], pickType: 'one', reason: {} }] })],
     });
     expect(errors.join()).toMatch(/Source 1, entry 1: unknown hero “Inconnu”/);
@@ -150,6 +160,7 @@ describe('saveFreeHeroes', () => {
 
   it('refuse un type de tirage hors « one »/« all »', async () => {
     const errors = await saveFreeHeroes({
+      custom: noCustom(),
       sources: [
         source({ entries: [{ names: ['Stella'], pickType: 'deux' as never, reason: {} }] }),
       ],
@@ -162,6 +173,7 @@ describe('saveFreeHeroes', () => {
     const before = box.raw(FREE);
 
     const errors = await saveFreeHeroes({
+      custom: noCustom(),
       sources: [source(), source({ source: { fr: 'Sans anglais' } })],
     });
     expect(errors.length).toBeGreaterThan(0);
@@ -170,8 +182,48 @@ describe('saveFreeHeroes', () => {
 
   it('REMPLACE la liste entière (ce n’est pas un merge)', async () => {
     await box.put(FREE, { sources: [source(), source(), source()] });
-    await saveFreeHeroes({ sources: [source()] });
+    await saveFreeHeroes({ custom: noCustom(), sources: [source()] });
     expect(box.read<FreeHeroesData>(FREE).sources).toHaveLength(1);
+  });
+});
+
+describe('saveFreeHeroes — Custom Banner', () => {
+  it('écrit les picks et les écartés dans custom-banner-picks.json, les sources à part', async () => {
+    const custom = { picks: [pick(['Stella'])], notRecommended: ['Vlada'] };
+    expect(await saveFreeHeroes({ sources: [source()], custom })).toEqual([]);
+    expect(box.read<FreeHeroesData['custom']>(CUSTOM)).toEqual(custom);
+    expect(box.read<FreeHeroesData>(FREE)).toEqual({ sources: [source()] });
+  });
+
+  it('exige un héros et une raison EN par groupe', async () => {
+    const errors = await saveFreeHeroes({
+      sources: [],
+      custom: { picks: [pick([]), pick(['Stella'], ' ')], notRecommended: [] },
+    });
+    expect(errors.join('\n')).toMatch(/Custom group 1: at least one hero is required/);
+    expect(errors.join('\n')).toMatch(/Custom group 2: EN reason is required/);
+  });
+
+  it('refuse un nom inconnu, et un héros à la fois recommandé et écarté', async () => {
+    const errors = await saveFreeHeroes({
+      sources: [],
+      custom: { picks: [pick(['Stella', 'Inconnu'])], notRecommended: ['Stella', 'Personne'] },
+    });
+    expect(errors).toEqual([
+      'Custom group 1: unknown hero “Inconnu”.',
+      'Not recommended: “Stella” is also in a recommended group.',
+      'Not recommended: unknown hero “Personne”.',
+    ]);
+  });
+
+  it('une faute de la Custom Banner n’écrit AUCUN des deux fichiers', async () => {
+    const before = [box.raw(FREE), box.raw(CUSTOM)];
+    const errors = await saveFreeHeroes({
+      sources: [source()],
+      custom: { picks: [pick(['Inconnu'])], notRecommended: [] },
+    });
+    expect(errors.length).toBeGreaterThan(0);
+    expect([box.raw(FREE), box.raw(CUSTOM)]).toEqual(before);
   });
 });
 

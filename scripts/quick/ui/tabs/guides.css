@@ -903,6 +903,36 @@
   overflow-wrap: anywhere;
 }
 
+/* ---------------------------------------------------- le pool à trier (`pool`)
+   En tête d'un onglet dont un bloc `heroes` porte un pool : les persos du pool
+   que l'onglet ne traite pas, une vignette chacun (rareté, « → groupe… »,
+   « Écarter ») ; ceux qui ne sonnent pas repliés dessous. */
+#tab-guides .gd-pool-card.warn {
+  border-left: 3px solid var(--warn);
+}
+#tab-guides .gd-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#tab-guides .gd-pool-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line-subtle);
+  border-radius: 10px;
+}
+#tab-guides .gd-pool-acts {
+  display: flex;
+  gap: 4px;
+}
+#tab-guides .gd-pool-quiet > summary {
+  cursor: pointer;
+  margin: 4px 0 8px;
+}
+
 /* ---------------------------------------------------- les paliers (`tiles`)
    Une rangée de vignettes par palier, l'ordre = le rang : chaque .gd-pick
    (déplaçable) porte son rang, la tuile de perso, le palier dessous, ↑ ↓ ✕ ;

@@ -13,6 +13,8 @@ import { readFileSync } from 'node:fs';
 import { writeJson } from '@datagen/lib/json';
 import type { LocalizedText } from '@contracts';
 import { normalizeReview, type ReviewEntryData } from './review-shape';
+import type { PoolHero } from './custom-banner';
+import { loadDataJson } from '@/lib/data/disk';
 export { normalizeReview };
 import {
   FUSION_CHANGE_KEYS,
@@ -44,8 +46,20 @@ export interface FreeHeroSourceData {
   source: LocalizedText;
   entries: FreeHeroEntryData[];
 }
+/** Un groupe de picks recommandés de la Custom Banner : ses héros, la raison. */
+export interface CustomBannerPickData {
+  names: string[];
+  reason: LocalizedText;
+}
+/** `custom-banner-picks.json` : les groupes recommandés, et les héros du pool vus et écartés. */
+export interface CustomBannerData {
+  picks: CustomBannerPickData[];
+  notRecommended: string[];
+}
+/** Le guide Free Heroes en entier : ses deux JSON, écrits ensemble. */
 export interface FreeHeroesData {
   sources: FreeHeroSourceData[];
+  custom: CustomBannerData;
 }
 
 /** Slugs de general-guides dont un fragment est éditable ici (+ libellé de liste). */
@@ -62,10 +76,31 @@ export function isEditableGeneralGuide(slug: string): boolean {
 const freeHeroesPath = () =>
   resolve(GENERAL_DIR, 'free-heroes-start-banner', 'free-heroes-sources.json');
 
-/** Lit les sources de héros gratuits dans leur JSON local. */
+const customBannerPath = () =>
+  resolve(GENERAL_DIR, 'free-heroes-start-banner', 'custom-banner-picks.json');
+
+/** Lit les deux JSON du guide : les sources de héros gratuits, les picks de la Custom Banner. */
 export function loadFreeHeroes(): FreeHeroesData {
-  const raw = JSON.parse(readFileSync(freeHeroesPath(), 'utf8')) as FreeHeroesData;
-  return { sources: raw.sources ?? [] };
+  const raw = JSON.parse(readFileSync(freeHeroesPath(), 'utf8')) as Partial<FreeHeroesData>;
+  const custom = JSON.parse(readFileSync(customBannerPath(), 'utf8')) as Partial<CustomBannerData>;
+  return {
+    sources: raw.sources ?? [],
+    custom: { picks: custom.picks ?? [], notRecommended: custom.notRecommended ?? [] },
+  };
+}
+
+/**
+ * Le pool de la Custom Banner (`recruit.json`, `customPool`), en héros du
+ * guide : nom d'affichage anglais et rareté. Relu du disque à chaque appel (un
+ * promote change le pool sans relancer quick).
+ */
+export function customPoolHeroes(): PoolHero[] {
+  const pool = new Set(
+    loadDataJson<{ customPool?: string[] }>('generated/recruit.json').customPool,
+  );
+  return getAllCharacters()
+    .filter((c) => pool.has(c.id))
+    .map((c) => ({ name: characterDisplayName(c, 'en'), rarity: c.rarity }));
 }
 
 /**
@@ -73,6 +108,9 @@ export function loadFreeHeroes(): FreeHeroesData {
  * (vide = OK) : chaque source doit avoir un libellé EN et au moins une entrée ;
  * chaque entrée au moins un héros ; chaque nom de héros doit RÉSOUDRE (même
  * garde que le build, mais sans casser — on remonte l'erreur à l'éditeur).
+ * Custom Banner : chaque groupe au moins un héros et sa raison EN ; un héros
+ * écarté (`notRecommended`) ne peut pas être aussi recommandé. Les deux JSON
+ * s'écrivent ensemble, après tous les contrôles.
  */
 export async function saveFreeHeroes(data: FreeHeroesData): Promise<string[]> {
   const errors: string[] = [];
@@ -91,9 +129,28 @@ export async function saveFreeHeroes(data: FreeHeroesData): Promise<string[]> {
       if (e.pickType !== 'one' && e.pickType !== 'all') errors.push(`${eat}: invalid pick type.`);
     });
   });
+  const custom = data.custom ?? { picks: [], notRecommended: [] };
+  const picked = new Set<string>();
+  (custom.picks ?? []).forEach((p, i) => {
+    const at = `Custom group ${i + 1}`;
+    if (!p.names?.length) errors.push(`${at}: at least one hero is required.`);
+    p.names?.forEach((n) => {
+      if (!findCharacterByName(n)) errors.push(`${at}: unknown hero “${n}”.`);
+      picked.add(n);
+    });
+    if (!p.reason?.en?.trim()) errors.push(`${at}: EN reason is required.`);
+  });
+  (custom.notRecommended ?? []).forEach((n) => {
+    if (!findCharacterByName(n)) errors.push(`Not recommended: unknown hero “${n}”.`);
+    else if (picked.has(n)) errors.push(`Not recommended: “${n}” is also in a recommended group.`);
+  });
   if (errors.length) return errors;
 
   await writeJson(freeHeroesPath(), { sources });
+  await writeJson(customBannerPath(), {
+    picks: custom.picks ?? [],
+    notRecommended: custom.notRecommended ?? [],
+  });
   return [];
 }
 

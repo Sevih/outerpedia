@@ -369,7 +369,9 @@ function rowHtml(cat, g) {
   const editable = g.editable ?? cat.editable;
   const badges = `${g.hidden ? '<span class="badge off">caché</span>' : ''}${
     g.updating ? '<span class="badge off">en mise à jour</span>' : ''
-  }${editable ? '' : '<span class="badge off">contenu en code</span>'}`;
+  }${editable ? '' : '<span class="badge off">contenu en code</span>'}${
+    g.alert ? `<span class="badge warn" title="${esc(g.alert)}">${esc(g.alert)}</span>` : ''
+  }`;
   const shy = g.hiddenVersions
     ? ` <span class="lbl">dont ${g.hiddenVersions} cachée${g.hiddenVersions > 1 ? 's' : ''}</span>`
     : '';
@@ -2128,6 +2130,7 @@ function genClean(d) {
     for (const block of tab.blocks) {
       const value = getAt(out, block.path);
       if (block.kind === 'text') setAt(out, block.path, optText(value));
+      else if (block.kind === 'heroes') setAt(out, block.path, [...new Set(value ?? [])]);
       else if (block.kind === 'texts')
         setAt(out, block.path, (value ?? []).filter(hasText).map(textOut));
       else {
@@ -2166,6 +2169,7 @@ function genTexts(tabId) {
   for (const tab of gen.form.tabs.filter((t) => !tabId || t.id === tabId))
     for (const block of tab.blocks) {
       const value = getAt(gen.data, block.path);
+      if (block.kind === 'heroes') continue;
       if (block.kind === 'text') {
         if (value) out.push(value);
       } else if (block.kind === 'texts') out.push(...(value ?? []));
@@ -2647,9 +2651,83 @@ const tiersHtml = (tab) =>
     .map(tierHtml)
     .join('')}</div></div>`;
 
+/* --- `pool` d'un bloc `heroes` : les persos d'un pool que l'onglet ne traite pas --- */
+/** Les noms que l'onglet traite : ceux de ses champs `hero` / `heroes` et de ses blocs `heroes`. */
+function treatedIn(tab) {
+  const out = new Set();
+  for (const block of tab.blocks) {
+    const value = getAt(gen.data, block.path) ?? [];
+    if (block.kind === 'heroes') for (const n of value) out.add(n);
+    else if (block.kind === 'list')
+      for (const e of value)
+        for (const f of block.fields ?? [])
+          if (f.kind === 'hero' && e[f.key]) out.add(e[f.key]);
+          else if (f.kind === 'heroes') for (const n of e[f.key] ?? []) out.add(n);
+  }
+  return out;
+}
+/** Le tri du pool d'un bloc : non traités (rareté décroissante, puis nom), ceux qui sonnent, les noms hors pool. */
+function poolTriage(tab, block) {
+  const pool = sheet.options.pools?.[block.pool ?? ''] ?? [];
+  const treated = treatedIn(tab);
+  const inPool = new Set(pool.map((h) => h.name));
+  const untreated = pool
+    .filter((h) => !treated.has(h.name))
+    .sort((a, b) => b.rarity - a.rarity || a.name.localeCompare(b.name));
+  const min = block.poolAlert ?? 0;
+  return {
+    total: pool.length,
+    alert: untreated.filter((h) => h.rarity >= min),
+    quiet: untreated.filter((h) => h.rarity < min),
+    stray: [...treated].filter((n) => !inPool.has(n)).sort((a, b) => a.localeCompare(b)),
+  };
+}
+/** Une vignette du pool à trier : le perso, sa rareté, « Écarter » et « → groupe… ». */
+const poolHeroHtml = (block, h) => {
+  const key = esc(block.path.join('.'));
+  return `<div class="gd-pool-hero" role="listitem">${heroFace(h.name)}<span class="badge off">${h.rarity}★</span><span class="gd-pool-acts"><button class="btn ghost sm" type="button" data-act="gen-pool-to" data-key="${key}" data-name="${esc(h.name)}" aria-haspopup="dialog" title="Ranger dans un groupe recommandé">→ groupe…</button><button class="btn ghost sm" type="button" data-act="gen-pool-skip" data-key="${key}" data-name="${esc(h.name)}" title="Vu, pas recommandé : il ne sonnera plus">Écarter</button></span></div>`;
+};
+/** La carte du pool à trier, en tête de l'onglet : les non traités qui sonnent, les autres repliés, les noms hors pool. */
+function poolHtml(tab, block) {
+  const t = poolTriage(tab, block);
+  const min = block.poolAlert ?? 0;
+  const row = (list) =>
+    `<div class="gd-pool" role="list">${list.map((h) => poolHeroHtml(block, h)).join('')}</div>`;
+  return `<div class="card gd-card gd-pool-card${t.alert.length ? ' warn' : ''}" data-pool="${esc(block.id)}">
+    <div class="card-head"><strong>Pool à trier</strong><span class="lbl">héros du pool dans aucun groupe recommandé ni écartés ; seuls les ${min}★ et plus sonnent</span>${
+      t.alert.length
+        ? `<span class="badge warn">${plural(t.alert.length, `${min}★ non traité`)}</span>`
+        : `<span class="badge ok">${min}★ : tout est trié</span>`
+    }<span class="badge off">${t.total} au pool</span></div>
+    <div class="gd-body">${t.alert.length ? row(t.alert) : ''}${
+      t.quiet.length
+        ? `<details class="gd-pool-quiet"><summary class="lbl">${plural(t.quiet.length, `héros sous ${min}★ non traité`)}, sans alerte</summary>${row(t.quiet)}</details>`
+        : ''
+    }${
+      t.stray.length
+        ? `<p class="lbl gd-missing">Hors du pool : ${esc(t.stray.join(', '))}</p>`
+        : ''
+    }</div>
+  </div>`;
+}
+
+/** Un bloc `heroes` : une rangée de vignettes, « ＋ héros » en multi-choix. */
+function heroesBlockHtml(block) {
+  const key = block.path.join('.');
+  const bad = refusedKey(key);
+  const list = ensureAt(gen.data, block.path, () => []);
+  return `<div class="card gd-card${bad.length ? ' ko' : ''}" data-block="${esc(block.id)}"><div class="card-head"><strong>${esc(block.label)}</strong>${block.hint ? `<span class="lbl">${esc(block.hint)}</span>` : ''}<span class="badge off">${list.length}</span></div><div class="gd-body">${heroesHtml(
+    list,
+    'gen-del-hero',
+    'gen-add-heroes',
+    `data-key="${esc(key)}"`,
+  )}${errHtml(bad)}</div></div>`;
+}
+
 /** Un bloc de la forme : un texte seul, des textes, ou une liste d'entrées, dans sa carte. */
 function genBlockHtml(block) {
   if (block.view === 'roster' && block.kind === 'list') return rosterBlockHtml(block);
+  if (block.kind === 'heroes') return heroesBlockHtml(block);
   const key = block.path.join('.');
   const bad = refusedKey(key);
   const add = (label) =>
@@ -2694,7 +2772,11 @@ function genTabHtml() {
     tab.blocks.length && tab.blocks.every((b) => b.view === 'tiles' && b.kind === 'list')
       ? tiersHtml(tab)
       : tab.blocks.map(genBlockHtml).join('');
-  return `<div class="gd-stack">${blocks}${errHtml(refusedIn(tab.id).filter((r) => !r.key))}${translateHtml()}</div>`;
+  const pools = tab.blocks
+    .filter((b) => b.kind === 'heroes' && b.pool)
+    .map((b) => poolHtml(tab, b))
+    .join('');
+  return `<div class="gd-stack">${pools}${blocks}${errHtml(refusedIn(tab.id).filter((r) => !r.key))}${translateHtml()}</div>`;
 }
 
 /** Le picker en choix unique : le nom du perso choisi. */
@@ -2883,6 +2965,49 @@ function genAct(el, act) {
       if (!Array.isArray(list) || j < 0 || j >= list.length) return;
       [list[i], list[j]] = [list[j], list[i]];
       return redo(`[data-act="${act}"][data-key="${key}"][data-i="${j}"]`);
+    }
+    // Le pool à trier : écarter un perso (le bloc `heroes` du pool), ou le ranger dans un groupe.
+    case 'gen-pool-skip': {
+      const list = ensureAt(gen.data, path, () => []);
+      const name = el.dataset.name ?? '';
+      if (name && !list.includes(name)) list.push(name);
+      return redo(
+        `[data-pool] [data-act="gen-pool-skip"], [data-block="${block?.id}"] [data-act="gen-add-heroes"]`,
+      );
+    }
+    case 'gen-pool-to': {
+      const name = el.dataset.name ?? '';
+      const tab = gen.form.tabs.find((t) => t.blocks.includes(block));
+      // La liste de l'onglet dont les entrées portent des héros : les groupes recommandés.
+      const target = tab?.blocks.find(
+        (b) => b.kind === 'list' && (b.fields ?? []).some((f) => f.kind === 'heroes'),
+      );
+      const field = target?.fields?.find((f) => f.kind === 'heroes');
+      if (!target || !field || !name) return;
+      const tkey = target.path.join('.');
+      const groups = ensureAt(gen.data, target.path, () => []);
+      const reason = (e) =>
+        e?.[target.fields.find((f) => f.kind === 'text')?.key ?? '']?.[def()] ?? '';
+      const options = [
+        ...groups.map((e, gi) => ({
+          id: String(gi + 1),
+          name: `${(e[field.key] ?? []).slice(0, 4).join(', ')}${(e[field.key] ?? []).length > 4 ? '…' : ''}${reason(e) ? ` — ${reason(e)}` : ''}`,
+        })),
+        { id: 'new', name: `＋ nouveau ${target.addLabel ?? 'groupe'}` },
+      ];
+      return pickRows({
+        title: `Ranger ${name}`,
+        options,
+        placeholder: 'Chercher un groupe…',
+        none: 'Aucun groupe.',
+        opener,
+        onPick: (id) => {
+          const gi = id === 'new' ? groups.push(blankEntry(target.fields)) - 1 : Number(id) - 1;
+          const names = ensureAt(groups[gi], [field.key], () => []);
+          if (!names.includes(name)) names.push(name);
+          redo(`[data-entry="${tkey}.${gi}"] [data-act="gen-add-heroes"]`);
+        },
+      });
     }
     case 'gen-add-heroes':
     case 'gen-del-hero': {

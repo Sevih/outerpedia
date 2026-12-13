@@ -17,6 +17,7 @@
  */
 import { STARS } from './review-shape';
 import { FUSION_TIERS } from './core-fusion-shape';
+import { CUSTOM_POOL_ALERT_RARITY } from './custom-banner';
 import {
   DERIVED_LABEL,
   DERIVED_ORDER,
@@ -106,8 +107,12 @@ export interface GeneralBlock {
   hint?: string;
   /** Où le bloc vit dans les données du store (`['reviews', 'premium']`). */
   path: string[];
-  /** `list` : des entrées à champs ; `texts` : des textes localisés ; `text` : un seul. */
-  kind: 'list' | 'texts' | 'text';
+  /**
+   * `list` : des entrées à champs ; `texts` : des textes localisés ; `text` : un
+   * seul ; `heroes` : une liste plate de noms de persos (des vignettes, « ＋ » en
+   * multi-choix).
+   */
+  kind: 'list' | 'texts' | 'text' | 'heroes';
   fields?: GeneralField[];
   /** `list` : une sous-liste par entrée (les entrées d'une source de héros gratuits). */
   nested?: { key: string; label: string; fields: GeneralField[] };
@@ -139,6 +144,16 @@ export interface GeneralBlock {
    * `tiles` du guide. Absent : la ligne dit seulement « pas de review ».
    */
   missing?: string;
+  /**
+   * `heroes` : la clé, dans `options.pools` de l'état, d'un POOL de persos à
+   * trier (`{ name, rarity }`). La page montre en tête de l'onglet ceux du pool
+   * qui ne sont dans aucun champ `heroes` de l'onglet ni dans ce bloc, avec deux
+   * gestes : les écarter (ce bloc) ou les ranger dans une entrée de l'onglet.
+   * Seuls ceux de rareté ≥ `poolAlert` comptent dans l'alerte ; les autres sont
+   * repliés.
+   */
+  pool?: string;
+  poolAlert?: number;
   /** `text`, `texts` : l'anglais est requis. */
   required?: boolean;
   /** Un shop dérivé : sa monnaie (le coût des lignes se lit avec son icône). */
@@ -382,6 +397,34 @@ function freeHeroesForm(slug: string): GeneralGuideForm {
                 text('reason', 'Raison'),
               ],
             },
+          },
+        ],
+      },
+      {
+        id: 'custom',
+        label: 'Custom Banner',
+        blocks: [
+          {
+            id: 'custom-picks',
+            label: 'Recommended picks',
+            hint: 'un groupe = une ligne du tableau ; ses héros (le site range à part ceux qui sont gratuits) et sa raison',
+            path: ['custom', 'picks'],
+            kind: 'list',
+            add: 'entry',
+            addLabel: 'groupe',
+            fields: [
+              { key: 'names', kind: 'heroes', label: 'Héros', required: true, default: [] },
+              text('reason', 'Raison', { required: true }),
+            ],
+          },
+          {
+            id: 'custom-not-recommended',
+            label: 'Vus, pas recommandés',
+            hint: 'héros du pool écartés exprès : ils ne sonnent plus ; le site ne les montre pas',
+            path: ['custom', 'notRecommended'],
+            kind: 'heroes',
+            pool: 'custom',
+            poolAlert: CUSTOM_POOL_ALERT_RARITY,
           },
         ],
       },

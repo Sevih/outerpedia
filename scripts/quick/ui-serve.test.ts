@@ -14397,6 +14397,7 @@ describe('Guides — la page, sur le vrai markup', () => {
             hidden: false,
             battle: '',
             editable: true,
+            alert: '1 héros 3★ du pool Custom non traité',
             tier: 'first-steps',
           },
           {
@@ -14521,6 +14522,7 @@ describe('Guides — la page, sur le vrai markup', () => {
           entries: [{ names: ['Aer'], pickType: 'one', reason: { en: 'Pick' } }],
         },
       ],
+      custom: { picks: [{ names: ['Aer'], reason: { en: 'Fast' } }], notRecommended: [] },
     },
     'shop-purchase-priorities': {
       derived: [
@@ -14732,6 +14734,17 @@ describe('Guides — la page, sur le vrai markup', () => {
                 : slug === 'core-fusion'
                   ? { 'core-fusion': ['Aer', 'Alice'] }
                   : {},
+            // Le pool Custom de Free Heroes : Aer et Alice (3★), Mene (2★, sans alerte).
+            pools:
+              slug === 'free-heroes-start-banner'
+                ? {
+                    custom: [
+                      { name: 'Aer', rarity: 3 },
+                      { name: 'Alice', rarity: 3 },
+                      { name: 'Mene', rarity: 2 },
+                    ],
+                  }
+                : {},
             // Dans ce faux, Aer et Alice sont les fusions du jeu : cinq niveaux chacune.
             levels:
               slug === 'core-fusion'
@@ -16277,6 +16290,53 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.all('#gd-panel [data-count]')[0].textContent).toBe('2 / 2 reviews');
   });
 
+  it('Free Heroes › Custom Banner : le badge de la liste, le pool à trier (3★ qui sonnent, 2★ repliés), « Écarter » et « → groupe… »', async () => {
+    const list = await guides();
+    await list.come();
+    expect(
+      list.all('#gd-list .gd-row[data-slug="free-heroes-start-banner"] .badge.warn')[0]
+        ?.textContent,
+    ).toBe('1 héros 3★ du pool Custom non traité');
+
+    const page = await guides({ hash: '#guides/general-guides/free-heroes-start-banner/custom' });
+    expect(page.all('#gd-tabs [aria-selected="true"]')[0].dataset.sub).toBe('custom');
+    const pool = () => page.all('#gd-panel .gd-pool-card')[0];
+    const names = (root: Element | undefined) =>
+      [...(root?.querySelectorAll('.gd-pool-hero .ht-n') ?? [])].map((n) => n.textContent);
+    // Aer est recommandé : Alice seule sonne ; Mene (2★) est replié, sans alerte.
+    expect(pool().querySelector('.card-head .badge.warn')?.textContent).toMatch(/^1 3★ non traité/);
+    expect(names(pool().querySelector('.gd-pool') ?? undefined)).toEqual(['Alice']);
+    expect(pool().querySelector('details.gd-pool-quiet')?.textContent).toMatch(/1 héros sous 3★/);
+    expect(page.count()).toBe('aucune modification');
+
+    // « Écarter » : Alice passe dans « Vus, pas recommandés », l'alerte s'éteint.
+    page.all('#gd-panel [data-act="gen-pool-skip"][data-name="Alice"]')[0].click();
+    await page.settle();
+    expect(pool().querySelector('.card-head .badge.ok')?.textContent).toBe('3★ : tout est trié');
+    expect(
+      [...page.all('#gd-panel [data-block="custom-not-recommended"] .gd-hero .ht-n')].map(
+        (n) => n.textContent,
+      ),
+    ).toEqual(['Alice']);
+    expect(page.count()).toBe('1 onglet modifié');
+
+    // Retirée des écartés, puis rangée dans le groupe 1 par « → groupe… ».
+    page.all('#gd-panel [data-act="gen-del-hero"][data-name="Alice"]')[0].click();
+    await page.settle();
+    expect(names(pool().querySelector('.gd-pool') ?? undefined)).toEqual(['Alice']);
+    page.all('#gd-panel [data-act="gen-pool-to"][data-name="Alice"]')[0].click();
+    expect(page.el('hp-modal').hidden).toBe(false);
+    expect(page.all('#hp-results .hp-tile').map((t) => t.dataset.id)).toEqual(['1', 'new']);
+    page.all('#hp-results .hp-tile[data-id="1"]')[0].click();
+    await page.settle();
+    expect(
+      [...page.all('#gd-panel [data-entry="custom.picks.0"] .gd-hero .ht-n')].map(
+        (n) => n.textContent,
+      ),
+    ).toEqual(['Aer', 'Alice']);
+    expect(pool().querySelector('.card-head .badge.ok')).not.toBeNull();
+  });
+
   it('Premium & Limited sur Limited › Reviews par le hash : « ＋ review » ouvre le picker sur les persos du roster sans review, le perso choisi ouvre sa review ; « ＋ pas encore sorti » ; « Traduire » ; « Enregistrer » envoie tout à sa route', async () => {
     const page = await guides({ hash: `${PL}/limited-reviews` });
     expect(page.all('#gd-tabs [aria-selected="true"]')[0].dataset.sub).toBe('limited-reviews');
@@ -16845,7 +16905,7 @@ describe('Guides — la page, sur le vrai markup', () => {
 
   it('Free Heroes : « ＋ source » pose une carte, « ＋ entrée » sa sous-liste, « ＋ héros » le picker en multi, le type de choix ; ce qui part', async () => {
     const page = await guides({ hash: '#guides/general-guides/free-heroes-start-banner' });
-    expect(page.subs()).toEqual(['sources']);
+    expect(page.subs()).toEqual(['sources', 'custom']);
     expect(page.all('#gd-panel .gd-entry')).toHaveLength(1);
     expect(page.all('#gd-panel .gd-nested .gd-hero .ht-n').map((s) => s.textContent)).toEqual([
       'Aer',

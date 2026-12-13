@@ -161,10 +161,10 @@ describe('generalGuideForm — Core Fusion (C13)', () => {
 });
 
 describe('generalGuideForm — Free Heroes', () => {
-  it('un onglet, une liste de sources, chacune ses entrées imbriquées : héros, choix, raison', () => {
+  it('Sources : une liste de sources, chacune ses entrées imbriquées : héros, choix, raison', () => {
     const form = generalGuideForm('free-heroes-start-banner', {})!;
     expect(form.kind).toBe('free-heroes');
-    expect(form.tabs.map((t) => t.id)).toEqual(['sources']);
+    expect(form.tabs.map((t) => t.id)).toEqual(['sources', 'custom']);
     const [block] = form.tabs[0].blocks;
     expect(block).toMatchObject({ path: ['sources'], kind: 'list', add: 'entry', title: 'source' });
     expect(block.fields!.map((f) => [f.key, f.kind, f.line, f.required])).toEqual([
@@ -178,6 +178,22 @@ describe('generalGuideForm — Free Heroes', () => {
     ]);
     expect(block.nested!.fields[1].options!.map((o) => o.value)).toEqual(['all', 'one']);
     expect(block.nested!.fields[1].default).toBe('all');
+  });
+
+  it('Custom Banner : les groupes recommandés (héros, raison requise) et les écartés, qui trient le pool Custom', () => {
+    const form = generalGuideForm('free-heroes-start-banner', {})!;
+    const [picks, skipped] = form.tabs[1].blocks;
+    expect(picks).toMatchObject({ path: ['custom', 'picks'], kind: 'list', add: 'entry' });
+    expect(picks.fields!.map((f) => [f.key, f.kind, f.required])).toEqual([
+      ['names', 'heroes', true],
+      ['reason', 'text', true],
+    ]);
+    expect(skipped).toMatchObject({
+      path: ['custom', 'notRecommended'],
+      kind: 'heroes',
+      pool: 'custom',
+      poolAlert: 3,
+    });
   });
 });
 
