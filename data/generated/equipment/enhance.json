@@ -22,6 +22,11 @@
       "base": 30
     }
   ],
+  "subOptionLevels": {
+    "maxYellow": 4,
+    "maxYellowSubstats": 1,
+    "randomCap": [4, 3, 3, 3]
+  },
   "singularity": {
     "minGrade": "unique",
     "minStar": 6,
