@@ -984,6 +984,8 @@ const es: Record<TranslationKey, string> = {
   'home.beginner.faq.desc': 'preguntas y respuestas frecuentes para nuevos jugadores.',
   'home.beginner.freeheroes': 'Héroes Gratis y Banners de Inicio',
   'home.beginner.freeheroes.desc': 'a quién invocar y cómo empezar eficientemente.',
+  'home.beginner.terminology': 'Terminología y TL;DR',
+  'home.beginner.terminology.desc': 'Outerplane en diez puntos y la jerga del chat.',
   'home.beginner.stats': 'Estadísticas y Conceptos de Combate',
   'home.beginner.stats.desc': 'comprende las estadísticas y cómo funciona el combate.',
   'home.beginner.gear': 'Equipo',

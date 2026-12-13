@@ -977,6 +977,8 @@ const en = {
   'home.beginner.faq.desc': 'common questions and answers for new players.',
   'home.beginner.freeheroes': 'Free Heroes & Starter Banners',
   'home.beginner.freeheroes.desc': 'who to pull and how to start efficiently.',
+  'home.beginner.terminology': 'Terminology & TL;DR',
+  'home.beginner.terminology.desc': 'Outerplane in ten points, then the chat jargon.',
   'home.beginner.stats': 'Statistics & Combat Basics',
   'home.beginner.stats.desc': 'understand stats and how combat works.',
   'home.beginner.gear': 'Gear',

@@ -5,7 +5,8 @@ import type { TranslationKey } from '@/i18n';
 import { localePath } from '@/lib/navigation';
 
 /**
- * Guides débutants — liste fixe des 5 entrées de `general-guides` (inchangée).
+ * Guides débutants — liste fixe des 6 entrées de `general-guides` (ordre du tier « first-steps »
+ * puis Stats, Gear et Heroes Growth).
  * Certaines cibles peuvent être en cours de portage : le lien existe, la page
  * s'allume quand le guide atterrit. Section purement statique (clés `home.beginner.*`).
  */
@@ -21,6 +22,12 @@ const GUIDES: { key: string; nameKey: TranslationKey; descKey: TranslationKey; s
     nameKey: 'home.beginner.freeheroes',
     descKey: 'home.beginner.freeheroes.desc',
     slug: 'free-heroes-start-banner',
+  },
+  {
+    key: 'terminology',
+    nameKey: 'home.beginner.terminology',
+    descKey: 'home.beginner.terminology.desc',
+    slug: 'terminology',
   },
   {
     key: 'stats',
@@ -52,7 +59,7 @@ export function BeginnerGuides({
     <section>
       <h2 className="text-content-strong mb-6 text-2xl font-bold">{title}</h2>
       <div className="border-line-subtle bg-surface-raised rounded-xl border">
-        <ol className="divide-line-subtle grid grid-cols-1 divide-y md:grid-cols-5 md:divide-x md:divide-y-0">
+        <ol className="divide-line-subtle grid grid-cols-1 divide-y md:grid-cols-6 md:divide-x md:divide-y-0">
           {GUIDES.map((guide, i) => (
             <li key={guide.key}>
               <Link

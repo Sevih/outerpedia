@@ -920,6 +920,8 @@ const zh: Record<TranslationKey, string> = {
   'home.beginner.faq.desc': '新玩家常见疑问解答。',
   'home.beginner.freeheroes': '免费同伴与抽卡招募',
   'home.beginner.freeheroes.desc': '抽取策略与高效开局。',
+  'home.beginner.terminology': '术语表与TL;DR',
+  'home.beginner.terminology.desc': '十点看懂Outerplane，再加聊天术语表。',
   'home.beginner.stats': '数值与战斗基础',
   'home.beginner.stats.desc': '了解能力值并学习战斗机制。',
   'home.beginner.gear': '装备',

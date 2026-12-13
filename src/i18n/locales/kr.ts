@@ -942,6 +942,8 @@ const kr: Record<TranslationKey, string> = {
   'home.beginner.faq.desc': '신규 플레이어를 위한 자주 묻는 질문과 답변.',
   'home.beginner.freeheroes': '무료 영웅 & 시작 배너',
   'home.beginner.freeheroes.desc': '누구를 뽑을지와 효율적으로 시작하는 방법.',
+  'home.beginner.terminology': '용어집 & TL;DR',
+  'home.beginner.terminology.desc': '열 가지로 보는 Outerplane, 그리고 채팅 용어집.',
   'home.beginner.stats': '스탯 & 전투 기본',
   'home.beginner.stats.desc': '스탯 이해와 전투 방식.',
   'home.beginner.gear': '장비',

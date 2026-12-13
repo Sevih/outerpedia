@@ -952,6 +952,8 @@ const jp: Record<TranslationKey, string> = {
   'home.beginner.faq.desc': '新規プレイヤーのよくある質問と回答。',
   'home.beginner.freeheroes': '無料ヒーロー & スタートバナー',
   'home.beginner.freeheroes.desc': '誰を引くべきか、効率的な始め方。',
+  'home.beginner.terminology': '用語集＆TL;DR',
+  'home.beginner.terminology.desc': 'Outerplaneを10項目で、続けてチャットの用語集。',
   'home.beginner.stats': 'ステータス & 戦闘の基本',
   'home.beginner.stats.desc': 'ステータスの理解と戦闘の仕組み。',
   'home.beginner.gear': '装備',
