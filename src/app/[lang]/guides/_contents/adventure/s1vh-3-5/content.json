@@ -54,22 +54,22 @@
       "characters": ["Holy Night's Blessing Dianne"],
       "reason": {
         "en": "Her {SK/Holy Night's Blessing Dianne|S3} uses {B/GIFT_OF_BUFFS} on all allies, and her {SK/Holy Night's Blessing Dianne|S2} extends her own buffs by 1 turn against {E/Earth} enemies. The best pick for this fight.",
-        "jp": "彼女の{SK/Holy Night's Blessing Dianne|S3}は、すべての味方に{B/GIFT_OF_BUFFS}を付与し、{SK/Holy Night's Blessing Dianne|S2}は、{E/Earth}の敵に対して自身のバフ効果を1ターン延長する。この戦いでは最適な選択だ。",
+        "jp": "彼女の{SK/Holy Night's Blessing Dianne|S3}は、すべての味方に{B/GIFT_OF_BUFFS}を付与し、{SK/Holy Night's Blessing Dianne|S2}は{E/Earth}の敵に対して、自身のバフ効果を1ターン延長する。この戦いでは最適な選択だ。",
         "kr": "그녀의 {SK/Holy Night's Blessing Dianne|S3}은 모든 아군에게 {B/GIFT_OF_BUFFS}을 부여하며, {SK/Holy Night's Blessing Dianne|S2}는 {E/Earth}을 가진 적을 상대로 자신의 버프 지속 시간을 1턴 연장합니다. 이번 전투에서 가장 좋은 선택입니다.",
         "zh": "她的{SK/Holy Night's Blessing Dianne|S3}会对所有队友施加{B/GIFT_OF_BUFFS}，而她的{SK/Holy Night's Blessing Dianne|S2}则能对{E/Earth}敌人延长自身增益效果1回合。这是本场战斗的最佳选择。",
         "fr": "Sa compétence {SK/Holy Night's Blessing Dianne|S3} applique {B/GIFT_OF_BUFFS} à tous ses alliés, et sa compétence {SK/Holy Night's Blessing Dianne|S2} prolonge ses propres buffs d'un tour contre les ennemis de type {E/Earth}. C'est le meilleur choix pour ce combat.",
-        "es": "Su habilidad {SK/Holy Night's Blessing Dianne|S3} aplica {B/GIFT_OF_BUFFS} a todos los aliados, y su {SK/Holy Night's Blessing Dianne|S2} prolonga sus propios buffs un turno más contra enemigos de tipo {E/Earth}. Es la mejor elección para esta batalla."
+        "es": "Su habilidad {SK/Holy Night's Blessing Dianne|S3} aplica {B/GIFT_OF_BUFFS} a todos los aliados, y su {SK/Holy Night's Blessing Dianne|S2} prolonga sus propios buffs un turno más contra los enemigos de tipo {E/Earth}. Es la mejor elección para esta batalla."
       }
     },
     {
       "characters": ["Valentine", "Mero"],
       "reason": {
-        "en": "More team-wide buffs: {P/Valentine} grants {B/BT_STAT|ST_CRITICAL_RATE} and {B/BT_STAT|ST_CRITICAL_DMG_RATE} to all allies and {B/BT_STAT|ST_ATK} to the other {E/Fire} allies with her {SK/Valentine|S2}, while {P/Mero} grants {B/BT_STAT|ST_VAMPIRIC} with her {SK/Mero|S2} and {B/BT_STAT|ST_ATK} with her {SK/Mero|S3}.",
-        "jp": "チーム全体へのバフをさらに追加：{P/Valentine}は{SK/Valentine|S2}で味方全体に{B/BT_STAT|ST_CRITICAL_RATE}と{B/BT_STAT|ST_CRITICAL_DMG_RATE}を、自身以外の{E/Fire}の味方に{B/BT_STAT|ST_ATK}を付与し、{P/Mero}は{SK/Mero|S2}で{B/BT_STAT|ST_VAMPIRIC}を、{SK/Mero|S3}で{B/BT_STAT|ST_ATK}を付与する。",
-        "kr": "팀 전체 버프 추가: {P/Valentine}은 {SK/Valentine|S2}로 아군 전체에 {B/BT_STAT|ST_CRITICAL_RATE}와 {B/BT_STAT|ST_CRITICAL_DMG_RATE}를, 자신을 제외한 {E/Fire} 아군에게 {B/BT_STAT|ST_ATK}를 부여하며, {P/Mero}는 {SK/Mero|S2}로 {B/BT_STAT|ST_VAMPIRIC}를, {SK/Mero|S3}로 {B/BT_STAT|ST_ATK}를 부여합니다.",
-        "zh": "更多全队增益效果：{P/Valentine}的{SK/Valentine|S2}可为全体友方提供{B/BT_STAT|ST_CRITICAL_RATE}和{B/BT_STAT|ST_CRITICAL_DMG_RATE}，并为自身以外的{E/Fire}友方提供{B/BT_STAT|ST_ATK}；{P/Mero}的{SK/Mero|S2}可提供{B/BT_STAT|ST_VAMPIRIC}，{SK/Mero|S3}可提供{B/BT_STAT|ST_ATK}。",
-        "fr": "D'autres bonus pour toute l'équipe : {P/Valentine} confère {B/BT_STAT|ST_CRITICAL_RATE} et {B/BT_STAT|ST_CRITICAL_DMG_RATE} à tous les alliés et {B/BT_STAT|ST_ATK} aux autres alliés {E/Fire} avec son {SK/Valentine|S2}, tandis que {P/Mero} confère {B/BT_STAT|ST_VAMPIRIC} avec son {SK/Mero|S2} et {B/BT_STAT|ST_ATK} avec son {SK/Mero|S3}.",
-        "es": "Más potenciadores para todo el equipo: {P/Valentine} otorga {B/BT_STAT|ST_CRITICAL_RATE} y {B/BT_STAT|ST_CRITICAL_DMG_RATE} a todos los aliados y {B/BT_STAT|ST_ATK} a los demás aliados de {E/Fire} con su {SK/Valentine|S2}, mientras que {P/Mero} otorga {B/BT_STAT|ST_VAMPIRIC} con su {SK/Mero|S2} y {B/BT_STAT|ST_ATK} con su {SK/Mero|S3}."
+        "en": "More team-wide buffs.",
+        "jp": "チーム全体へのバフがさらに追加されました。",
+        "kr": "팀 전체에 적용되는 추가 버프.",
+        "zh": "更多全队增益效果。",
+        "fr": "Encore plus d'améliorations pour toute l'équipe.",
+        "es": "Más mejoras para todo el equipo."
       }
     },
     {
@@ -77,10 +77,10 @@
       "reason": {
         "en": "{C/Healer} options: {P/Liselotte} grants {B/BT_BARRIER} and {B/BT_STAT|ST_DEF} to all allies whenever an ally uses an attack that hits all enemies, while {P/Astei} grants {B/BT_IMMUNE} to the whole team with her {SK/Astei|S3}.",
         "jp": "{C/Healer}のオプション：{P/Liselotte}は、味方が全敵に命中する攻撃を使用するたびに、すべての味方に{B/BT_BARRIER}と{B/BT_STAT|ST_DEF}UPを付与し、{P/Astei}は{SK/Astei|S3}でチーム全体に{B/BT_IMMUNE}を付与する。",
-        "kr": "{C/Healer} 옵션: {P/Liselotte}는 아군이 모든 적을 타격하는 공격을 사용할 때마다 모든 아군에게 {B/BT_BARRIER}와 {B/BT_STAT|ST_DEF} 증가 효과를 부여하며, {P/Astei}는 그녀의 {SK/Astei|S3} 스킬로 팀 전체에 {B/BT_IMMUNE} 효과를 부여합니다.",
+        "kr": "{C/Healer} 옵션: {P/Liselotte}는 아군이 모든 적을 타격하는 공격을 사용할 때마다 모든 아군에게 {B/BT_BARRIER}와 {B/BT_STAT|ST_DEF} 증가 효과를 부여하며, {P/Astei}는 {SK/Astei|S3} 스킬로 팀 전체에 {B/BT_IMMUNE} 효과를 부여합니다.",
         "zh": "{C/Healer}选项：每当有队友使用命中所有敌人的攻击时，{P/Liselotte}会为所有队友提供{B/BT_BARRIER}和{B/BT_STAT|ST_DEF}提升；而{P/Astei}则会通过她的{SK/Astei|S3}技能为全队提供{B/BT_IMMUNE}。",
         "fr": "Options de {C/Healer} : {P/Liselotte} confère {B/BT_BARRIER} et {B/BT_STAT|ST_DEF} à tous les alliés chaque fois qu'un allié utilise une attaque qui touche tous les ennemis, tandis qu'{P/Astei} confère {B/BT_IMMUNE} à toute l'équipe grâce à sa {SK/Astei|S3}.",
-        "es": "Opciones de {C/Healer}: {P/Liselotte} otorga {B/BT_BARRIER} y {B/BT_STAT|ST_DEF} a todos los aliados cada vez que un aliado utilice un ataque que afecte a todos los enemigos, mientras que {P/Astei} otorga {B/BT_IMMUNE} a todo el equipo con su habilidad {SK/Astei|S3}."
+        "es": "Opciones de {C/Healer}: {P/Liselotte} otorga {B/BT_BARRIER} y {B/BT_STAT|ST_DEF} a todos los aliados cada vez que un aliado utiliza un ataque que afecta a todos los enemigos, mientras que {P/Astei} otorga {B/BT_IMMUNE} a todo el equipo con su habilidad {SK/Astei|S3}."
       }
     },
     {
@@ -89,7 +89,7 @@
         "en": "{E/Fire} {C/Defender} option: her {SK/Christina|S2} reduces the damage taken by her {E/Fire} allies by 30%, and her Skill Chain generates extra Chain Points for the Enrage window.",
         "jp": "{E/Fire}・{C/Defender}のオプション：{SK/Christina|S2}は、{E/Fire}の味方が受けるダメージを30%軽減し、チェーンスキルは「エンレイジ」ウィンドウ中に追加のチェーンポイントを獲得する。",
         "kr": "{E/Fire} {C/Defender} 옵션: 그녀의 {SK/Christina|S2}은 {E/Fire} 아군의 받는 피해를 30% 감소시키며, 그녀의 스킬 체인은 ‘Enrage’ 기간 동안 추가 체인 포인트를 생성합니다.",
-        "zh": "{E/Fire}{C/Defender}选项：她的{SK/Christina|S2}技能可使{E/Fire}盟友所受伤害降低30%，且她的连携技能能在“狂暴”期间额外产生连锁点数。",
+        "zh": "{E/Fire}{C/Defender}选项：她的{SK/Christina|S2}技能可使{E/Fire}盟友所受伤害降低30%，且她的连携技能能在“狂暴”窗口期间额外产生连锁点数。",
         "fr": "Option {E/Fire} de {C/Defender} : « her {SK/Christina|S2} » réduit les dégâts subis par ses alliés {E/Fire} de 30 %, et sa chaîne de compétences génère des points de chaîne supplémentaires pendant la fenêtre « Enrage ».",
         "es": "Opción «{E/Fire} {C/Defender}»: su habilidad {SK/Christina|S2} reduce el daño recibido por sus aliados de {E/Fire} en un 30 %, y su «Cadena de habilidades» genera puntos de cadena adicionales durante el periodo de «Enfurecimiento»."
       }
@@ -98,10 +98,10 @@
       "characters": ["Midnight Rush Skadi", "Bell Cranel", "Titia", "Bryn"],
       "reason": {
         "en": "{E/Fire} DPS options. {P/Bryn} also grants {B/CHARISMA} and {B/BT_BARRIER} to all allies with her {SK/Bryn|S2}.",
-        "jp": "{E/Fire}のDPS選択肢。{P/Bryn}は{SK/Bryn|S2}で味方全体に{B/CHARISMA}と{B/BT_BARRIER}も付与する。",
-        "kr": "{E/Fire} DPS 선택지. {P/Bryn}은 {SK/Bryn|S2}로 아군 전체에 {B/CHARISMA}와 {B/BT_BARRIER}도 부여합니다.",
-        "zh": "{E/Fire}的输出职业选择。{P/Bryn}的{SK/Bryn|S2}还可为全体友方提供{B/CHARISMA}和{B/BT_BARRIER}。",
-        "fr": "Options de DPS {E/Fire}. {P/Bryn} confère aussi {B/CHARISMA} et {B/BT_BARRIER} à tous les alliés avec son {SK/Bryn|S2}.",
+        "jp": "{E/Fire}のDPS選択肢。{P/Bryn}は、{SK/Bryn|S2}で味方全員に{B/CHARISMA}と{B/BT_BARRIER}を付与する。",
+        "kr": "{E/Fire} DPS 옵션. {P/Bryn}은 또한 그녀의 {SK/Bryn|S2}를 통해 모든 아군에게 {B/CHARISMA}와 {B/BT_BARRIER}를 부여합니다.",
+        "zh": "{E/Fire}输出职业的选择。{P/Bryn}还能通过她的{SK/Bryn|S2}技能为所有队友提供{B/CHARISMA}和{B/BT_BARRIER}。",
+        "fr": "{E/Fire}r les options de DPS. {P/Bryn} confère également {B/CHARISMA} et {B/BT_BARRIER} à tous ses alliés {SK/Bryn|S2}",
         "es": "Opciones de DPS de {E/Fire}. {P/Bryn} también otorga {B/CHARISMA} y {B/BT_BARRIER} a todos los aliados con su {SK/Bryn|S2}."
       }
     }
