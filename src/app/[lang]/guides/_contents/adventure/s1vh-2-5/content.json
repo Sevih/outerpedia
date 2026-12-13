@@ -12,7 +12,7 @@
       "en": "This boss hits like a truck, so a mono {E/Water} team is recommended."
     },
     {
-      "en": "While his {B/BT_STAT|ST_DEF} is up he takes almost no damage, and his S2 deals 100% additional damage to enemies with lower Defense than him, so get rid of it as soon as you can with {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF}."
+      "en": "While his {B/BT_STAT|ST_DEF} is up he takes almost no damage, and his S2 deals 100% additional damage to enemies with lower Defense than him. He is immune to {D/BT_REMOVE_BUFF}, so use {D/BT_STEAL_BUFF} or prevent the buff with {D/BT_SEALED}."
     },
     {
       "en": "Avoid using {E/Light} and {E/Dark} characters, otherwise they will refresh the boss's {B/BT_STAT|ST_DEF} buff."
@@ -22,6 +22,44 @@
     },
     {
       "en": "Every 3 turns his Enraged Ultimate inflicts {D/BUFF_REMOVAL} then {D/BT_SEALED_IR}, which can't be cleansed: break him before it lands."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Primine", "Mene", "Astei"],
+      "reason": {
+        "en": "{P/Primine} is the best {C/Healer} option here thanks to the bonus {D/BT_WG_DMG} on her Skill Chain."
+      }
+    },
+    {
+      "characters": ["Luna"],
+      "reason": {
+        "en": "Her {SK/Luna|S3} inflicts {D/BT_SEALED} on the boss, which stops him from getting his {B/BT_STAT|ST_DEF} back."
+      }
+    },
+    {
+      "characters": ["Aisla"],
+      "reason": {
+        "en": "Provides a team-wide {B/COUNTERATTACK} buff, and her {SK/Aisla|S3} reduces the boss's {B/BT_STAT|ST_DEF}, which makes his S2 less of a threat."
+      }
+    },
+    {
+      "characters": ["Caren", "Poolside Trickster Regina"],
+      "reason": {
+        "en": "They can take the boss's {B/BT_STAT|ST_DEF} with the {D/BT_STEAL_BUFF} from their {SK/Poolside Trickster Regina|S2} and {SK/Caren|S2}. {P/Poolside Trickster Regina} also deals bonus {D/BT_WG_DMG}."
+      }
+    },
+    {
+      "characters": ["Tamara"],
+      "reason": {
+        "en": "Her {SK/Tamara|S3} can inflict {D/BT_COOL_CHARGE} on the boss, so he uses his skills less often, and the Dual Attacks from her {SK/Tamara|S1} generate a lot of Chain Points."
+      }
+    },
+    {
+      "characters": ["Resonance Rin", "Lambda", "Laplace"],
+      "reason": {
+        "en": "Other {E/Water} DPS options: {P/Resonance Rin} is recommended because she deals bonus {D/BT_WG_DMG} on her Skill Chain."
+      }
     }
   ],
   "videos": [
