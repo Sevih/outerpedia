@@ -171,21 +171,18 @@ les preuves et les décisions vivent dans le tri consolidé de sevih-tool
 
 ## 🔧 gear-solver
 
-- [ ] **Presets du jeu — restes** : le pool de gemmes d'EE des presets ignore
-      les réservations de la Worklist (relevé par G41) ; priorités par héros
-      en session (le Builder repart propre), l'onglet Presets replie sur la
-      build sauvegardée — à passer en localStorage si Sevih le demande ;
-      « Optimize preset → » = lot G47 (effets requis + sous-stats
-      prioritaires) ; restent en piste : exclure les pièces des autres
-      presets, figer celles du preset, les sets.
-- [ ] **Suivi en direct — restes (vus par G44)** : la Worklist garde
-      `toName` / `toMain` figés à la mise en file (la main d'un talisman ne
-      suit pas l'enchant) ; une pièce en file ou dans un preset mangée en jeu
-      ressort « absente », et le `PresetList` du snapshot garde son uid
-      jusqu'au lobby. `item/sell` et `item/lock` non suivis (la réponse ne
-      porte pas l'item). Si une dissolution ne retire pas la pièce sur le
-      fixe : journaliser la requête, le client n'applique pas le `ItemList`
-      de la réponse.
+- [ ] **Presets du jeu — reste ouvert (vérifié le 13/12 sur de2311f)** :
+      « Optimize preset → » ne sait pas figer des pièces du preset (garder
+      des emplacements pendant l'optimisation) ni imposer des sets (libres
+      depuis G47). Tout le reste est fait : réservations de la Worklist dans
+      le pool de gemmes d'EE (G53), filtres et priorités du Builder en
+      localStorage (G92), « Optimize preset → » (G47), pièces des autres
+      presets écartées et verrou par preset (G57).
+- [x] **Suivi en direct — restes (vus par G44)** : tout est fait (vérifié le
+      13/12 sur de2311f) : nom et main de la Worklist lus dans le snapshot
+      courant, pièce disparue dite « gone », PresetList vidé dès le retrait
+      (G54) ; vente et verrou suivis (G59, plugin 0.5.0) ; dissolution pliée
+      depuis la requête (G61, plugin 0.5.1), essayée sur le fixe le 28/10.
 
 ## 🧪 À jouer au prochain patch
 
