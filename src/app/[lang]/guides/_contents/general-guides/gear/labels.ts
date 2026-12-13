@@ -863,10 +863,10 @@ export const LABELS = {
   },
   obtaining_dropRateText_before: {
     en: 'Use Monad Gate titles that increase drop rates from Special Request stages. Some titles, like ',
-    jp: 'スペシャルリクエストステージのドロップ率を上げるモナドゲートの称号を使用しましょう。',
-    kr: '스페셜 리퀘스트 스테이지의 드롭률을 높이는 모나드 게이트 칭호를 사용하세요. ',
-    zh: '使用提高特殊请求关卡掉落率的莫纳德之门称号。像',
-    fr: 'Utilisez des titres Monad Gate qui augmentent les drop rates des Special Request stages. Certains titres, comme ',
+    jp: '特別依頼ステージのドロップ率を上げるモナドゲートの称号を使用しましょう。',
+    kr: '특별 의뢰 스테이지의 드롭률을 높이는 모나드 게이트 칭호를 사용하세요. ',
+    zh: '使用提高特别委托关卡掉落率的莫纳德之门称号。像',
+    fr: 'Utilisez des titres Monad Gate qui augmentent les drop rates des stages de Demande spéciale. Certains titres, comme ',
     es: 'Usa títulos de Puerta Monad que aumenten las tasas de drop en las etapas de Encargo Especial. Algunos títulos, como ',
   },
   obtaining_dropRateText_after: {
