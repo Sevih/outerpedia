@@ -171,7 +171,7 @@ les preuves et les décisions vivent dans le tri consolidé de sevih-tool
 
 ## 🔧 gear-solver
 
-- [ ] **Presets du jeu — sets dans « Optimize preset → »** (sevih, 13/12) :
+- [x] **Presets du jeu — sets dans « Optimize preset → »** (sevih, 13/12 ; publié en 2.5.0) :
       choisir les sets imposés, ceux de la tenue actuelle cochés par défaut
       (sets libres depuis G47). Figer des emplacements : non, le verrou par
       preset suffit (sevih, 13/12). Tout le reste est fait (vérifié le 13/12
