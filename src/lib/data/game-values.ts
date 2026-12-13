@@ -101,6 +101,12 @@ export const GAME_VALUES: Record<string, GameValue> = {
   },
   // Étoiles max (6★, l'étoile affichée du dernier palier) : terminology/labels.ts:250, :658, :885.
   'transcend-max-star': { get: () => star3()?.at(-1)?.showStar, format: 'number' },
+  // Pièces que rend un héros 3★ en double (GameConfigTemplet CHARACTER_PIECE_3) :
+  // terminology/labels.ts:658, :877.
+  'transcend-3star-dupe-pieces': {
+    get: () => getGameConfig('CHARACTER_PIECE_3'),
+    format: 'number',
+  },
   // Niveau à partir duquel le Limit Break s'ouvre (100) : heroes-growth/labels.ts:180 ;
   // terminology/labels.ts:250, :666. Pour le niveau max (120), voir `character-max-level`.
   // Aussi le niveau de l'Unlimited Restaurant Voucher (heroes-growth/labels.ts:170) : sa vraie

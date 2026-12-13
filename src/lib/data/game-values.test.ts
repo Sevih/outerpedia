@@ -27,6 +27,7 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
     expect(GAME_VALUES['transcend-max-star'].get()).toBe(6);
     expect(GAME_VALUES['affinity-max-level'].get()).toBe(100);
     expect(GAME_VALUES['affinity-points-level-10'].get()).toBe(170000);
+    expect(GAME_VALUES['transcend-3star-dupe-pieces'].get()).toBe(150);
   });
 
   it('équipement', () => {
