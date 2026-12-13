@@ -4460,7 +4460,7 @@
       },
       "desc": {
         "en": "Increases damage dealt by 20% per Gift Box (up to 10 boxes).\\nAdditional effects activate based on the number of Gift Boxes held.\\n\\n5 boxes: After each attack, deals Fixed Damage equal to 3% of the target's Max Health.\\n10 boxes: Damage dealt by all other allies +50%.",
-        "jp": "ギフトボックス1個につき、自分が与えるダメージが20%UPします（最大10個）。\\n所持数に応じて追加効果が発動します。\\n\\n5個：すべての攻撃後、対象の最大HPの3%分の固定ダメージを与えます。\\n10個：自分以外の味方全体の与ダメージ+50%。",
+        "jp": "1個につき自分の与ダメージ\\n+20%（最大10個）\\n5個：攻撃後に毎回固定ダメージ\\n（対象の最大HPの3%分）\\n10個：自分以外の味方全体の\\n与ダメージ+50%",
         "kr": "보유 개수 1개당 자신이 주는 피해가 20% 증가합니다.(최대 10개)\\n보유 개수에 따라 추가 효과가 발생합니다\\n\\n5개: 모든 공격 후 대상 최대 체력 3% 고정 피해\\n10개: 자신 제외 아군 전체 피해 +50%",
         "zh": "每持有1个礼物盒，自身造成的伤害提高20%（最多10个）。\\n根据持有数量触发额外效果。\\n\\n5个：每次攻击后，造成相当于目标最大生命值3%的固定伤害。\\n10个：自身以外的所有友军造成的伤害+50%。",
         "fr": "Augmente les dégâts infligés de 20 % par coffret cadeau (jusqu'à 10 coffrets).\\nDes effets supplémentaires s'activent selon le nombre de coffrets détenus.\\n\\n5 coffrets : Après chaque attaque, inflige des dégâts fixes équivalant à 3 % des PV max de la cible.\\n10 coffrets : Dégâts infligés par tous les autres alliés +50 %.",
