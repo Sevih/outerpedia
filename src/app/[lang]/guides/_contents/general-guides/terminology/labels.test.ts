@@ -13,6 +13,7 @@ import { GUIDE_CATEGORY_SLUGS } from '@/lib/data/guide-categories';
 import { getGuide } from '@/lib/data/guides';
 import { getToolMeta } from '@/lib/data/tools';
 import { TAG_REGEX, checkText } from '@/lib/parse-text';
+import { gameValueTagIssues } from '../game-value-tags';
 import { LABELS } from './labels';
 
 const entries = Object.entries(LABELS) as [string, Record<string, string>][];
@@ -125,5 +126,11 @@ describe('terminology — labels.ts', () => {
       expect(text, lang).toContain('{filter}');
       expect(text, lang).toContain('{advanced}');
     }
+  });
+});
+
+describe('terminology — tags V', () => {
+  it('clés connues, mêmes tags dans les six langues', () => {
+    expect(gameValueTagIssues(LABELS)).toEqual([]);
   });
 });
