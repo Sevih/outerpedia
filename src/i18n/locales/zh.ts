@@ -301,7 +301,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.pull-simulator.ether_cost': '以太 / 次',
   'tools.pull-simulator.mileage_cap': '招募积分上限',
   'tools.pull-simulator.free_pull': '免费招募',
-  'tools.pull-simulator.guarantee': '招募10次时，保证获得1名2★以上同伴',
+  'tools.pull-simulator.guarantee': '招募10次2★以上保证',
   'tools.pull-simulator.focus_guarantee': 'UP保底',
   'tools.pull-simulator.yes': '有',
   'tools.pull-simulator.no': '无',
