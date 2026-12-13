@@ -3,6 +3,11 @@
  * (mécanique du jeu) et doit rendre les mêmes héros que l'ancienne lecture des
  * textes EN du kit (`damageScaling` de characters-list.json), sur les données
  * promues. Un écart nomme le perso et les deux valeurs.
+ *
+ * Test d'ALARME, pas de vérité : un écart demande de regarder les deux
+ * lectures (kit rédigé autrement, mécanique nouvelle), pas de corriger
+ * `attackStat` pour le faire taire. Le test de concordance disparaît quand
+ * datagen retire `damageScaling` de characters-list.json.
  */
 import { describe, expect, it } from 'vitest';
 import { getCharacterListItems } from './characters';
