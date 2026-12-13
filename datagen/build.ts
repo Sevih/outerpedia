@@ -295,7 +295,7 @@ async function main(): Promise<void> {
   // par pack, par cycle, par heure) : une source disparue lève.
   await writeJson('ether-income.json', buildEtherIncome(gameVersion?.resVersion));
   // Coûts en Stamina cités par le guide Daily Stamina (Special Request par mode
-  // et stage, Irregular Pursuit, boss finaux de Story Hard) : un mode absent lève.
+  // et stage, Irregular Pursuit, boss limités de Story Hard) : un mode absent lève.
   await writeJson('stamina-costs.json', buildStaminaCosts(gameVersion?.resVersion));
   // Mapping de l'OST (jukebox /ost) : noms localisés + métadonnées, dérivés du
   // pool audio extrait (.gamedata/extracted/audio/bgm — cf. extract-audio) et des

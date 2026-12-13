@@ -10,8 +10,12 @@
  *    tentative sur un même boss (`CDungeonTemplet.GetRequireValue` : l'indice
  *    est le nombre de parties déjà jouées ; `owner` pour qui a trouvé le boss,
  *    `join` pour qui le rejoint) ;
- *  - boss finaux de Story Hard (`DM_NORMAL` d'une zone `AGT_HARD` avec une
- *    limite quotidienne) : coût et limite par saison.
+ *  - boss limités de Story Hard (`DM_NORMAL` d'une zone `AGT_HARD` avec une
+ *    limite quotidienne) : coût, limite et chapitres concernés, par saison.
+ *    Ce n'est pas un boss par chapitre (R-100) : en 1.11.802, deux chapitres
+ *    par saison en saisons 1 à 3 (épisodes 5 et 10, 5 et 9 en saison 3), les
+ *    quatre en saison 4. Le total par jour d'une saison est
+ *    `stamina × dailyLimit × episodes.length`, calculé par le site.
  * Terminus Isle (30) est dans `game-config.json` (`EXPLORATION_REQUIRE_STAMINA`).
  *
  * Coûts de table : une remise de contenu (`GetContentStaminaDiscountValue`,
@@ -34,10 +38,12 @@ export interface IrregularChaseCost {
   join: number[];
 }
 
-export interface StoryHardFinalBossCost {
+export interface StoryHardLimitedBossCost {
   stamina: number;
-  /** Entrées par jour (`LimitCount`). */
+  /** Entrées par jour et par boss (`LimitCount`). */
   dailyLimit: number;
+  /** Chapitres (`AreaTemplet.EpisodeNum`) qui ont un boss limité, un boss chacun, triés. */
+  episodes: number[];
 }
 
 export interface StaminaCostsFile {
@@ -46,8 +52,8 @@ export interface StaminaCostsFile {
   specialRequest: Record<SpecialRequestMode, Record<string, number>>;
   /** `DungeonDifficult` → coûts par tentative. */
   irregularChase: Record<string, IrregularChaseCost>;
-  /** Saison (`AreaTemplet.SeasonID`) → coût et limite du boss final de chapitre. */
-  storyHardFinalBoss: Record<string, StoryHardFinalBossCost>;
+  /** Saison (`AreaTemplet.SeasonID`) → coût, limite et chapitres des boss limités. */
+  storyHardLimitedBoss: Record<string, StoryHardLimitedBossCost>;
 }
 
 export type StaminaTables = Record<
@@ -124,35 +130,47 @@ export function computeStaminaCosts(t: StaminaTables): Omit<StaminaCostsFile, 'r
     };
   }
 
-  // Boss finaux de Story Hard : stage DM_NORMAL d'une zone AGT_HARD avec une
-  // limite d'entrées quotidienne.
+  // Boss limités de Story Hard : stage DM_NORMAL d'une zone AGT_HARD avec une
+  // limite d'entrées quotidienne. Un seul par chapitre (sinon le total par
+  // jour du site serait faux : lève).
   const areas = indexBy(t.AreaTemplet);
-  const bySeason = new Map<string, Row[]>();
+  const bySeason = new Map<string, { d: Row; episode: number }[]>();
   for (const d of t.DungeonTemplet) {
     if (d.DungeonMode !== 'DM_NORMAL' || !num(d.LimitCount)) continue;
     const area = areas.get(d.AreaID ?? '');
     if (area?.AreaGroupType !== 'AGT_HARD') continue;
     const season = area.SeasonID ?? '';
-    bySeason.set(season, [...(bySeason.get(season) ?? []), d]);
+    const episode = num(area.EpisodeNum);
+    if (!(episode > 0))
+      throw new Error(`stamina-costs : zone ${area.ID} (boss ${d.ID}) sans EpisodeNum.`);
+    bySeason.set(season, [...(bySeason.get(season) ?? []), { d, episode }]);
   }
   if (!bySeason.size)
-    throw new Error('stamina-costs : aucun boss final de Story Hard (AGT_HARD limité).');
-  const storyHardFinalBoss: StaminaCostsFile['storyHardFinalBoss'] = {};
+    throw new Error('stamina-costs : aucun boss limité de Story Hard (AGT_HARD limité).');
+  const storyHardLimitedBoss: StaminaCostsFile['storyHardLimitedBoss'] = {};
   for (const s of [...bySeason.keys()].sort((a, b) => Number(a) - Number(b))) {
-    const rows = bySeason.get(s)!;
+    const entries = bySeason.get(s)!;
+    const rows = entries.map((e) => e.d);
+    const episodes = entries.map((e) => e.episode).sort((a, b) => a - b);
+    const twice = episodes.filter((e, i) => episodes[i - 1] === e);
+    if (twice.length)
+      throw new Error(
+        `stamina-costs : Story Hard saison ${s}, plusieurs boss limités au chapitre ${[...new Set(twice)].join(', ')}.`,
+      );
     const stamina = singleValue(rows.map(staminaOf), `stamina-costs Story Hard saison ${s}`);
     if (!(stamina > 0))
-      throw new Error(`stamina-costs : boss finaux Story Hard saison ${s} sans Stamina.`);
-    storyHardFinalBoss[s] = {
+      throw new Error(`stamina-costs : boss limités Story Hard saison ${s} sans Stamina.`);
+    storyHardLimitedBoss[s] = {
       stamina,
       dailyLimit: singleValue(
         rows.map((d) => num(d.LimitCount)),
         `stamina-costs Story Hard saison ${s} (limite)`,
       ),
+      episodes,
     };
   }
 
-  return { specialRequest, irregularChase, storyHardFinalBoss };
+  return { specialRequest, irregularChase, storyHardLimitedBoss };
 }
 
 export function buildStaminaCosts(resVersion?: string): StaminaCostsFile {

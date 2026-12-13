@@ -63,7 +63,7 @@ Il n'y a pas de colonne « StaminaCost » : le coût d'un stage est `DungeonTemp
 | Irregular « 20 Stamina/run (Pursuit, Very Hard) » | `IrregularChaseTemplet.OwnerStamina` (liste par `DungeonDifficult`), lignes de difficulté 3 | `0,14,20` : 20 ✓ (le 0 est le premier palier). `JoinStamina` `20,14,10` pour rejoindre                                           |
 | Stage 12 « 36 Stamina per 3 bosses »              | `DungeonTemplet` `DM_RAID_1` / `DM_RAID_2`, `RequireValue` des stages 12                    | **écart** : 12 en `DM_RAID_1` (36 pour 3 ✓), 14 en `DM_RAID_2` (42 pour 3) ; le guide parle des boss d'armure, mode à identifier |
 | Special Request stage 13 « 480 Stamina/day »      | `DM_RAID_1` / `DM_RAID_2` stage 13 (`50101013`, `50201013`…) : 16 par run                   | 16 ✓ ; le 480 est 16 × 30 runs, un choix du joueur, pas une table                                                                |
-| Story Hard « 50 Stamina/chapter »                 | `DM_NORMAL`, `RequireValue` 10 sur les stages de boss Hard                                  | non vérifié stage par stage (10 × 5 plausible)                                                                                   |
+| Story Hard « 50 Stamina/chapter »                 | `DM_NORMAL` d'une zone `AGT_HARD` avec `LimitCount` (boss limités)                          | 10 × 5 entrées ✓ en saisons 1 à 3 (8 × 5 en saison 4), sur deux chapitres par saison seulement (R-100)                           |
 | Tower « 500+ Stamina/month »                      | `DM_TOWER*` 6 à 8 par étage ; `TOWER_SWEEP_STAMINA_COST` 500 (balayage)                     | estimation du guide, à laisser en dur                                                                                            |
 | Total « 510 (990 with Ecology Study) »            | somme 30 + 480 (+ 480)                                                                      | calcul du guide                                                                                                                  |
 | Stamina max du compte (si cité)                   | `ExpAccountTemplet.MaxStamina` / `AddStamina` par niveau (Lv 70 : 200, +140)                | —                                                                                                                                |
@@ -244,9 +244,12 @@ l'afficher).
 
 - `stamina-costs.json` (`12140011`) : Special Request par mode puis par stage, Irregular Pursuit par difficulté et
   par tentative (`owner`, `join` ; l'indice est le nombre de parties déjà jouées sur le boss, d'après
-  `CDungeonTemplet.GetRequireValue`), boss finaux de Story Hard par saison (`AGT_HARD` avec limite quotidienne :
-  10 Stamina et 5 entrées en saisons 1 à 3, 8 en saison 4 ; c'est le « 50 Stamina/chapter » du guide). Terminus Isle
-  reste dans `game-config.json`.
+  `CDungeonTemplet.GetRequireValue`), boss limités de Story Hard par saison, `storyHardLimitedBoss` (`AGT_HARD` avec
+  limite quotidienne : 10 Stamina et 5 entrées par boss en saisons 1 à 3, 8 en saison 4, et la liste des chapitres
+  concernés). R-100 : ce n'est pas un boss par chapitre. En saisons 1 à 3, seuls deux chapitres en ont un
+  (épisodes 5 et 10, 5 et 9 en saison 3) ; en saison 4, les quatre. Le « 50 Stamina/chapter » du guide (10 × 5) ne vaut
+  donc que pour ces chapitres, et 40 en saison 4 ; le total par jour d'une saison (`stamina × dailyLimit ×
+episodes.length`) est au site. Terminus Isle reste dans `game-config.json`.
 - `recruit.json` (`9ad0abb6`) : la garantie (`pity`) et le seuil du mileage (`mileageCost`) existaient déjà et le guide
   Banner & Mileage les lit ; le tarif est maintenant un tarif unique par famille au lieu d'un mode, et le build lève
   si les produits disparaissent. Fichier régénéré identique.

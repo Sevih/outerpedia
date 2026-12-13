@@ -50,7 +50,7 @@ function fixture(): StaminaTables {
         RequireTicket: 'TICKET_OTHER',
         RequireValue: '99',
       },
-      // Boss finaux Story Hard (saisons 1 et 4) ; un stage Hard sans limite et un Very Hard limité sont ignorés.
+      // Boss limités Story Hard (saisons 1 et 4) ; un stage Hard sans limite et un Very Hard limité sont ignorés.
       { ...stage('DM_NORMAL', '110505', '10'), AreaID: '15', LimitCount: '5' },
       { ...stage('DM_NORMAL', '111004', '10'), AreaID: '20', LimitCount: '5' },
       { ...stage('DM_NORMAL', '141110', '8'), AreaID: '60', LimitCount: '5' },
@@ -63,10 +63,10 @@ function fixture(): StaminaTables {
       { ID: '6', DungeonDifficult: '3', OwnerStamina: '0,14,20', JoinStamina: '20,14,10' },
     ],
     AreaTemplet: [
-      { ID: '15', AreaGroupType: 'AGT_HARD', SeasonID: '1' },
-      { ID: '20', AreaGroupType: 'AGT_HARD', SeasonID: '1' },
-      { ID: '60', AreaGroupType: 'AGT_HARD', SeasonID: '4' },
-      { ID: '1301', AreaGroupType: 'AGT_VERY_HARD', SeasonID: '1' },
+      { ID: '15', AreaGroupType: 'AGT_HARD', SeasonID: '1', EpisodeNum: '5' },
+      { ID: '20', AreaGroupType: 'AGT_HARD', SeasonID: '1', EpisodeNum: '10' },
+      { ID: '60', AreaGroupType: 'AGT_HARD', SeasonID: '4', EpisodeNum: '1' },
+      { ID: '1301', AreaGroupType: 'AGT_VERY_HARD', SeasonID: '1', EpisodeNum: '1' },
     ],
   };
 }
@@ -79,9 +79,9 @@ describe('computeStaminaCosts — cœur pur', () => {
         '1': { owner: [0, 10, 15], join: [15, 10, 7] },
         '3': { owner: [0, 14, 20], join: [20, 14, 10] },
       },
-      storyHardFinalBoss: {
-        '1': { stamina: 10, dailyLimit: 5 },
-        '4': { stamina: 8, dailyLimit: 5 },
+      storyHardLimitedBoss: {
+        '1': { stamina: 10, dailyLimit: 5, episodes: [5, 10] },
+        '4': { stamina: 8, dailyLimit: 5, episodes: [1] },
       },
     });
   });
@@ -126,17 +126,35 @@ describe('computeStaminaCosts — cœur pur', () => {
     ).toThrow(/JoinStamina 1 illisible/);
   });
 
-  it('lève sans boss final de Story Hard, ou si une saison a deux coûts', () => {
+  it('lève si deux boss limités tombent dans le même chapitre, ou sans EpisodeNum (R-100)', () => {
+    expect(
+      run((t) => {
+        t.DungeonTemplet.push({
+          ...stage('DM_NORMAL', '110506', '10'),
+          AreaID: '15',
+          LimitCount: '5',
+        });
+      }),
+    ).toThrow(/saison 1, plusieurs boss limités au chapitre 5/);
+    expect(
+      run((t) => {
+        delete t.AreaTemplet[2].EpisodeNum;
+      }),
+    ).toThrow(/zone 60 .*sans EpisodeNum/);
+  });
+
+  it('lève sans boss limité de Story Hard, ou si une saison a deux coûts', () => {
     expect(
       run((t) => {
         t.AreaTemplet = t.AreaTemplet.filter((a) => a.AreaGroupType !== 'AGT_HARD');
       }),
-    ).toThrow(/aucun boss final de Story Hard/);
+    ).toThrow(/aucun boss limité de Story Hard/);
     expect(
       run((t) => {
+        t.AreaTemplet.push({ ID: '19', AreaGroupType: 'AGT_HARD', SeasonID: '1', EpisodeNum: '9' });
         t.DungeonTemplet.push({
-          ...stage('DM_NORMAL', '111005', '12'),
-          AreaID: '20',
+          ...stage('DM_NORMAL', '110905', '12'),
+          AreaID: '19',
           LimitCount: '5',
         });
       }),
@@ -150,7 +168,7 @@ describe.skipIf(!HAS_TABLES)('stamina-costs — rejoint aux tables du jeu', () =
     for (const mode of SPECIAL_REQUEST_MODES)
       expect(Object.keys(f.specialRequest[mode]).length).toBeGreaterThan(0);
     expect(Object.keys(f.irregularChase).length).toBeGreaterThan(0);
-    expect(Object.keys(f.storyHardFinalBoss).length).toBeGreaterThan(0);
+    expect(Object.keys(f.storyHardLimitedBoss).length).toBeGreaterThan(0);
   });
 });
 
@@ -172,8 +190,16 @@ describe.skipIf(!existsSync(GENERATED))('stamina-costs.json promu', () => {
     expect(
       chase.every((c) => c.owner.length > 0 && c.owner.every(natInt) && c.join.every(natInt)),
     ).toBe(true);
-    const hard = Object.values(f.storyHardFinalBoss);
+    const hard = Object.values(f.storyHardLimitedBoss);
     expect(hard.length).toBeGreaterThan(0);
-    expect(hard.every((h) => posInt(h.stamina) && posInt(h.dailyLimit))).toBe(true);
+    expect(
+      hard.every(
+        (h) =>
+          posInt(h.stamina) &&
+          posInt(h.dailyLimit) &&
+          h.episodes.length > 0 &&
+          h.episodes.every(posInt),
+      ),
+    ).toBe(true);
   });
 });
