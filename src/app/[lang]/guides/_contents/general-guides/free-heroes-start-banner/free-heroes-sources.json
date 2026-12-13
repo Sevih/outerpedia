@@ -208,7 +208,7 @@
           "reason": {
             "en": "{E/Light} Starter — recommended choice. \n Get all heroes, mutually exclusive with {E/Dark} Starter.",
             "jp": "{E/Light}スターター — おすすめ。 \n 全員入手、{E/Dark}スターターとは排他。",
-            "kr": "{E/Light} 스타터 — 추천。 \n 모두 획득、{E/Dark} 스타터와 배타적。",
+            "kr": "{E/Light} 스타터 — 추천. \n 모두 획득, {E/Dark} 스타터와 배타적.",
             "zh": "{E/Light}新手包 - 推荐。 \n 获得全部角色，与{E/Dark}新手包互斥。",
             "fr": "Starter {E/Light} — choix recommandé. \n Obtenez tous les Héros, mutuellement exclusif avec le Starter {E/Dark}.",
             "es": "Inicial {E/Light} — elección recomendada. \n Consigue a todos los héroes, mutuamente excluyente con Inicial {E/Dark}."
@@ -220,7 +220,7 @@
           "reason": {
             "en": "{E/Dark} Starter. \n Get all heroes, mutually exclusive with {E/Light} Starter.",
             "jp": "{E/Dark}スターター。 \n 全員入手、{E/Light}スターターとは排他。",
-            "kr": "{E/Dark} 스타터。 \n 모두 획득、{E/Light} 스타터와 배타적。",
+            "kr": "{E/Dark} 스타터. \n 모두 획득, {E/Light} 스타터와 배타적.",
             "zh": "{E/Dark}新手包。 \n 获得全部角色，与{E/Light}新手包互斥。",
             "fr": "Starter {E/Dark}. \n Obtenez tous les Héros, mutuellement exclusif avec le Starter {E/Light}.",
             "es": "Inicial {E/Dark}. \n Consigue a todos los héroes, mutuamente excluyente con Inicial {E/Light}."
