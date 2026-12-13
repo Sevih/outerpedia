@@ -12,13 +12,16 @@
       "en": "This boss hits like a truck, so a mono {E/Water} team is recommended."
     },
     {
-      "en": "Boss S2 deals 100% additional damage to enemies with lower Defense than him so you need to get rid of his {B/BT_STAT|ST_DEF} as soon as you can."
+      "en": "While his {B/BT_STAT|ST_DEF} is up he takes almost no damage, and his S2 deals 100% additional damage to enemies with lower Defense than him, so get rid of it as soon as you can with {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF}."
     },
     {
-      "en": "Avoid using {E/Light} and {E/Dark} character otherwise they will refresh boss's {B/BT_STAT|ST_DEF} buff."
+      "en": "Avoid using {E/Light} and {E/Dark} characters, otherwise they will refresh the boss's {B/BT_STAT|ST_DEF} buff."
     },
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help."
+    },
+    {
+      "en": "Every 3 turns his Enraged Ultimate inflicts {D/BUFF_REMOVAL} then {D/BT_SEALED_IR}, which can't be cleansed: break him before it lands."
     }
   ],
   "videos": [
