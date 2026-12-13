@@ -514,7 +514,7 @@ export const REWARDS: Array<{ name: string; desc?: Text }> = [
       jp: '– 冒険/特別依頼/スカイウォードタワーのスタミナ消費1軽減',
       kr: '– 모험/특별 의뢰/스카이워드 타워 스태미나 1 감소',
       zh: '– 冒险/特别委托/空塔减少1体力消耗',
-      fr: '– 1 Stamina de moins dans Adventure / Special Request / Skyward Tower',
+      fr: '– 1 Stamina de moins dans Adventure / Demande spéciale / Skyward Tower',
       es: '– 1 Vigor menos en Aventura / Encargo Especial / Torre Skyward',
     },
   },
