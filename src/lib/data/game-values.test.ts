@@ -33,6 +33,8 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
     expect(GAME_VALUES['gear-max-enhance'].get()).toBe(10);
     expect(GAME_VALUES['gear-singularity-max-enhance'].get()).toBe(15);
     expect(GAME_VALUES['gear-singularity-steps'].get()).toBe(5);
+    expect(GAME_VALUES['gear-singularity-first-level'].get()).toBe(11);
+    expect(GAME_VALUES['gear-singularity-last-step-from'].get()).toBe(14);
     expect(GAME_VALUES['gear-max-tier'].get()).toBe(4);
     expect(GAME_VALUES['gear-tier-main-stat-percent'].get()).toBe(5);
   });

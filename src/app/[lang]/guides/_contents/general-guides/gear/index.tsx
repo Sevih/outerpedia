@@ -546,7 +546,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
 
       {/* Steps */}
       <Card>
-        <Heading n={2}>{L(LABELS.ascension_stepsTitle)}</Heading>
+        <Heading n={2}>{V(LABELS.ascension_stepsTitle)}</Heading>
         <Prose>{P(LABELS.ascension_stepsDesc)}</Prose>
         <TableShell
           head={
@@ -581,9 +581,9 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
       {/* Bonus +15 */}
       <Card>
         <Heading n={3}>{V(LABELS.ascension_bonusTitle)}</Heading>
-        <Prose>{L(LABELS.ascension_bonusDesc)}</Prose>
+        <Prose>{P(LABELS.ascension_bonusDesc)}</Prose>
         <Callout accent="cyan" label={L(LABELS.ascension_randomTitle)}>
-          {L(LABELS.ascension_randomText)}
+          {P(LABELS.ascension_randomText)}
         </Callout>
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-content-subtle text-xs">{L(LABELS.ascension_gradeLegend)}</span>

@@ -131,6 +131,18 @@ export const GAME_VALUES: Record<string, GameValue> = {
     get: () => getEnhanceRules().singularity?.steps.length,
     format: 'number',
   },
+  // Premier niveau gagné par l'Ascension (+11), titre « Enhancement +11 → +15 » : gear/labels.ts:651.
+  'gear-singularity-first-level': {
+    get: () => getEnhanceRules().singularity?.steps[0]?.to,
+    format: 'number',
+  },
+  // Niveau de départ du dernier palier (+14, « +14 → +15 ») : gear/labels.ts:687, :727. La table
+  // ne lie pas le bonus effect à un palier (bloc `bonuses` à part) : « le bonus tombe au dernier
+  // palier » reste ce que dit le guide.
+  'gear-singularity-last-step-from': {
+    get: () => getEnhanceRules().singularity?.steps.at(-2)?.to,
+    format: 'number',
+  },
   // Tier max de Breakthrough (T4) : gear/labels.ts:162, :476, :500 ;
   // heroes-growth/labels.ts:535 ; terminology/labels.ts:560.
   'gear-max-tier': { get: () => common(breakFactors().map((f) => f.length)), format: 'number' },
