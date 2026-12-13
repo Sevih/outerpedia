@@ -71,6 +71,23 @@ describe('tag-bar — insertion', () => {
     ];
     expect(matchRefs(unlock, 'tavern').map((o) => o.value)).toEqual(['PVP']);
     expect(matchRefs(unlock, 's1-3').map((o) => o.value)).toEqual(['AGIT_MAIN']);
+    // R-131 : trouvées par le nom ou la valeur d'abord, puis par l'aperçu seul.
+    const story = [
+      { value: 'AGIT_MAIN', label: 'Base', hint: 'S1-3-0 "Not in Great Shape" (Story)' },
+      { value: 'STORY_HARD', label: 'Story Hard', hint: 'S1-5-5 "A Cold Night"' },
+      {
+        value: 'PVE_FARMING_DUNGEON',
+        label: 'Ark Raid',
+        hint: 'S1-2-7 "For Luna\'s Sake" (Story)',
+      },
+      { value: 'STORY_MODE', label: 'Adventure', hint: 'Intro' },
+    ];
+    expect(matchRefs(story, 'story').map((o) => o.value)).toEqual([
+      'STORY_HARD',
+      'STORY_MODE',
+      'AGIT_MAIN',
+      'PVE_FARMING_DUNGEON',
+    ]);
     const many = Array.from({ length: 80 }, (_, i) => ({ value: `v${i}`, label: `l${i}` }));
     expect(matchRefs(many, '')).toHaveLength(60);
   });

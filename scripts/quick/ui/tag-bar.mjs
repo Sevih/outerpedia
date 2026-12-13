@@ -48,21 +48,23 @@ export const tagOf = (type, value, slot) =>
   `{${type}/${type === 'SK' ? `${value}|${slot}` : value}}`;
 
 /**
- * Les refs d'une liste qui répondent à la recherche (libellé, puis valeur), bornées.
+ * Les refs d'une liste qui répondent à la recherche, bornées : d'abord celles
+ * trouvées par le libellé ou la valeur, puis celles trouvées par l'aperçu
+ * (`hint`) seul — un mot courant des aperçus (« story », « or ») ne noie pas
+ * les noms (R-131). Chaque groupe garde l'ordre de la liste.
  * @param {RefItem[]} list
  * @param {string} query
  */
 export function matchRefs(list, query) {
   const q = query.trim().toLowerCase();
-  const out = q
-    ? list.filter(
-        (o) =>
-          o.label.toLowerCase().includes(q) ||
-          o.value.toLowerCase().includes(q) ||
-          Boolean(o.hint?.toLowerCase().includes(q)),
-      )
-    : list;
-  return out.slice(0, MAX_OPTIONS);
+  if (!q) return list.slice(0, MAX_OPTIONS);
+  const byName = [];
+  const byHint = [];
+  for (const o of list) {
+    if (o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q)) byName.push(o);
+    else if (o.hint?.toLowerCase().includes(q)) byHint.push(o);
+  }
+  return [...byName, ...byHint].slice(0, MAX_OPTIONS);
 }
 
 /**
