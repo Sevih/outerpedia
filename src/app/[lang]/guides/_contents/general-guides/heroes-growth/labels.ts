@@ -177,12 +177,12 @@ export const LABELS = {
 
   // ---- Limit Break
   limitBreakDesc: {
-    en: 'Once a hero reaches Lv. 100, you can extend the level cap up to Lv. 120 through Limit Break. Each expansion consumes Gold and Limit Break Factors. After expansion, regular Food is used to level up to the new cap.',
-    jp: 'ヒーローがLv.100に到達すると、限界突破でレベル上限をLv.120まで拡張できます。各拡張にはゴールドと限界突破因子が必要です。拡張後は通常のフードで新しい上限までレベルを上げます。',
-    kr: '영웅이 Lv.100에 도달하면 한계 돌파를 통해 레벨 상한을 Lv.120까지 확장할 수 있습니다. 각 확장에는 골드와 한계 돌파 인자가 필요합니다. 확장 후에는 일반 음식으로 새로운 상한까지 레벨을 올립니다.',
-    zh: '英雄达到Lv.100后，可通过极限突破将等级上限扩展至Lv.120。每次扩展需要消耗金币和极限突破因子。扩展后使用普通食物提升等级至新上限。',
-    fr: "Une fois qu'un Héros atteint Lv. 100, vous pouvez étendre le cap de niveau jusqu'au Lv. 120 via Limit Break. Chaque expansion consomme du Gold et des Limit Break Factors. Après l'expansion, la Food classique permet de level up jusqu'au nouveau cap.",
-    es: 'Una vez que un héroe alcanza el nivel 100, puedes extender el límite de nivel hasta el nivel 120 mediante Limit Break. Cada expansión consume Oro y Factores de Limit Break. Después de la expansión, se usa Comida normal para subir de nivel hasta el nuevo límite.',
+    en: 'Once a hero reaches Lv. {V/limit-break-from-level}, you can extend the level cap up to Lv. {V/character-max-level} through Limit Break. Each expansion consumes Gold and Limit Break Factors. After expansion, regular Food is used to level up to the new cap.',
+    jp: 'ヒーローがLv.{V/limit-break-from-level}に到達すると、限界突破でレベル上限をLv.{V/character-max-level}まで拡張できます。各拡張にはゴールドと限界突破因子が必要です。拡張後は通常のフードで新しい上限までレベルを上げます。',
+    kr: '영웅이 Lv.{V/limit-break-from-level}에 도달하면 한계 돌파를 통해 레벨 상한을 Lv.{V/character-max-level}까지 확장할 수 있습니다. 각 확장에는 골드와 한계 돌파 인자가 필요합니다. 확장 후에는 일반 음식으로 새로운 상한까지 레벨을 올립니다.',
+    zh: '英雄达到Lv.{V/limit-break-from-level}后，可通过极限突破将等级上限扩展至Lv.{V/character-max-level}。每次扩展需要消耗金币和极限突破因子。扩展后使用普通食物提升等级至新上限。',
+    fr: "Une fois qu'un Héros atteint Lv. {V/limit-break-from-level}, vous pouvez étendre le cap de niveau jusqu'au Lv. {V/character-max-level} via Limit Break. Chaque expansion consomme du Gold et des Limit Break Factors. Après l'expansion, la Food classique permet de level up jusqu'au nouveau cap.",
+    es: 'Una vez que un héroe alcanza el nivel {V/limit-break-from-level}, puedes extender el límite de nivel hasta el nivel {V/character-max-level} mediante Limit Break. Cada expansión consume Oro y Factores de Limit Break. Después de la expansión, se usa Comida normal para subir de nivel hasta el nuevo límite.',
   },
   limitBreakSource: {
     en: 'Limit Break Factors are obtained from Dimensional Singularity through the following trade chain:',
@@ -253,12 +253,12 @@ export const LABELS = {
 
   // ---- Affinity
   affinityDesc: {
-    en: "Increasing a hero's affinity level unlocks their Exclusive Equipment at level 10. You can give them any gift, but each hero has their preferred ones (check gift preference in Hero → Affinity Level, top-left box). 170,000 total affinity points are needed for level 10.",
-    jp: 'ヒーローの親密度レベルを上げると、レベル10で専用装備が解放されます。どのギフトでも渡せますが、各ヒーローには好みのギフトがあります（ヒーロー → 親密度レベルの左上ボックスで確認）。レベル10には合計170,000親密度ポイントが必要です。',
-    kr: '영웅의 친밀도 레벨을 올리면 레벨 10에서 전용장비가 해금됩니다. 어떤 선물이든 줄 수 있지만, 각 영웅에게는 선호하는 선물이 있습니다(영웅 → 친밀도 레벨 왼쪽 상단 박스에서 확인). 레벨 10에는 총 170,000 친밀도 포인트가 필요합니다.',
-    zh: '提升英雄的亲密度等级可以在10级时解锁其专属装备。你可以送给他们任何礼物，但每个英雄都有偏好的礼物（在英雄 → 亲密度等级左上角框中查看）。达到10级需要总共170,000亲密度点数。',
-    fr: "Augmenter l'Affinity d'un Héros débloque son Équipement exclusif au niveau 10. Vous pouvez lui offrir n'importe quel cadeau, mais chaque Héros a ses préférences (à vérifier dans Hero → Affinity Level, box en haut à gauche). 170 000 points d'Affinity au total sont nécessaires pour le niveau 10.",
-    es: 'Aumentar el nivel de afinidad de un héroe desbloquea su Equipo exclusivo en el nivel 10. Puedes darle cualquier regalo, pero cada héroe tiene sus preferidos (revisa la preferencia de regalos en Héroe → Nivel de Afinidad, casilla superior izquierda). Se necesitan 170,000 puntos de afinidad en total para el nivel 10.',
+    en: "Increasing a hero's affinity level unlocks their Exclusive Equipment at level 10. You can give them any gift, but each hero has their preferred ones (check gift preference in Hero → Affinity Level, top-left box). {V/affinity-points-level-10} total affinity points are needed for level 10.",
+    jp: 'ヒーローの親密度レベルを上げると、レベル10で専用装備が解放されます。どのギフトでも渡せますが、各ヒーローには好みのギフトがあります（ヒーロー → 親密度レベルの左上ボックスで確認）。レベル10には合計{V/affinity-points-level-10}親密度ポイントが必要です。',
+    kr: '영웅의 친밀도 레벨을 올리면 레벨 10에서 전용장비가 해금됩니다. 어떤 선물이든 줄 수 있지만, 각 영웅에게는 선호하는 선물이 있습니다(영웅 → 친밀도 레벨 왼쪽 상단 박스에서 확인). 레벨 10에는 총 {V/affinity-points-level-10} 친밀도 포인트가 필요합니다.',
+    zh: '提升英雄的亲密度等级可以在10级时解锁其专属装备。你可以送给他们任何礼物，但每个英雄都有偏好的礼物（在英雄 → 亲密度等级左上角框中查看）。达到10级需要总共{V/affinity-points-level-10}亲密度点数。',
+    fr: "Augmenter l'Affinity d'un Héros débloque son Équipement exclusif au niveau 10. Vous pouvez lui offrir n'importe quel cadeau, mais chaque Héros a ses préférences (à vérifier dans Hero → Affinity Level, box en haut à gauche). {V/affinity-points-level-10} points d'Affinity au total sont nécessaires pour le niveau 10.",
+    es: 'Aumentar el nivel de afinidad de un héroe desbloquea su Equipo exclusivo en el nivel 10. Puedes darle cualquier regalo, pero cada héroe tiene sus preferidos (revisa la preferencia de regalos en Héroe → Nivel de Afinidad, casilla superior izquierda). Se necesitan {V/affinity-points-level-10} puntos de afinidad en total para el nivel 10.',
   },
   bonus: { en: 'Bonus', jp: 'ボーナス', kr: '보너스', zh: '加成', fr: 'Bonus', es: 'Bono' },
   affinityMaxItem: {
@@ -278,12 +278,12 @@ export const LABELS = {
     es: 'Expansión del Nivel de Afinidad',
   },
   affinityExpansionDesc: {
-    en: 'The maximum Affinity Level is 100. Reaching certain levels grants additional milestone rewards:',
-    jp: '親密度レベルの上限は100です。特定のレベルに到達すると追加の達成報酬が得られます：',
-    kr: '친밀도 레벨 상한은 100입니다. 특정 레벨에 도달하면 추가 달성 보상을 받습니다:',
-    zh: '亲密度等级上限为100。达到特定等级可获得额外的里程碑奖励：',
-    fr: "Le niveau maximum d'Affinity est de 100. Atteindre certains niveaux octroie des récompenses de palier supplémentaires :",
-    es: 'El Nivel de Afinidad máximo es 100. Alcanzar ciertos niveles otorga recompensas adicionales por hito:',
+    en: 'The maximum Affinity Level is {V/affinity-max-level}. Reaching certain levels grants additional milestone rewards:',
+    jp: '親密度レベルの上限は{V/affinity-max-level}です。特定のレベルに到達すると追加の達成報酬が得られます：',
+    kr: '친밀도 레벨 상한은 {V/affinity-max-level}입니다. 특정 레벨에 도달하면 추가 달성 보상을 받습니다:',
+    zh: '亲密度等级上限为{V/affinity-max-level}。达到特定等级可获得额外的里程碑奖励：',
+    fr: "Le niveau maximum d'Affinity est de {V/affinity-max-level}. Atteindre certains niveaux octroie des récompenses de palier supplémentaires :",
+    es: 'El Nivel de Afinidad máximo es {V/affinity-max-level}. Alcanzar ciertos niveles otorga recompensas adicionales por hito:',
   },
   colReward: { en: 'Reward', jp: '報酬', kr: '보상', zh: '奖励', fr: 'Récompense', es: 'Premio' },
   rewardStats: {
@@ -500,12 +500,12 @@ export const LABELS = {
 /** Puces éditoriales du résumé Gear (7 points). */
 export const GEAR_POINTS: LocalizedText[] = [
   {
-    en: 'Gear comes in 4 rarities and can be upgraded up to +10 (or +15 with Singularity Ascension).',
-    jp: '装備は4つのレアリティがあり、+10まで（特異点活性化で+15まで）強化できます。',
-    kr: '장비는 4개의 레어리티가 있으며 +10까지(특이점 활성화로 +15까지) 강화할 수 있습니다.',
-    zh: '装备有4种稀有度，可以升级到+10（通过奇点激活可达+15）。',
-    fr: 'Le gear existe en 4 raretés et peut être upgrade jusqu’à +10 (ou +15 avec Singularity Ascension).',
-    es: 'El gear viene en 4 rarezas y puede mejorarse hasta +10 (o +15 con Ascensión de Singularidad).',
+    en: 'Gear comes in 4 rarities and can be upgraded up to +{V/gear-max-enhance} (or +{V/gear-singularity-max-enhance} with Singularity Ascension).',
+    jp: '装備は4つのレアリティがあり、+{V/gear-max-enhance}まで（特異点活性化で+{V/gear-singularity-max-enhance}まで）強化できます。',
+    kr: '장비는 4개의 레어리티가 있으며 +{V/gear-max-enhance}까지(특이점 활성화로 +{V/gear-singularity-max-enhance}까지) 강화할 수 있습니다.',
+    zh: '装备有4种稀有度，可以升级到+{V/gear-max-enhance}（通过奇点激活可达+{V/gear-singularity-max-enhance}）。',
+    fr: 'Le gear existe en 4 raretés et peut être upgrade jusqu’à +{V/gear-max-enhance} (ou +{V/gear-singularity-max-enhance} avec Singularity Ascension).',
+    es: 'El gear viene en 4 rarezas y puede mejorarse hasta +{V/gear-max-enhance} (o +{V/gear-singularity-max-enhance} con Ascensión de Singularidad).',
   },
   {
     en: 'Legendary Weapons and Accessories have class restrictions (e.g., only usable by Mages).',
@@ -532,12 +532,12 @@ export const GEAR_POINTS: LocalizedText[] = [
     es: 'El gear puede reforjarse para añadir sub-stats (hasta 4 en total) o mejorar los existentes si ya tiene 4.',
   },
   {
-    en: 'Breakthrough increases the main stat by 5% per tier (up to T4) and enhances skill/set effects.',
-    jp: '突破はティアごとにメインオプションを5%上昇させ（T4まで）、スキル/セット効果を強化します。',
-    kr: '돌파는 티어당 메인 옵션을 5% 증가시키며(T4까지) 스킬/세트 효과를 강화합니다.',
-    zh: '突破每阶段提升主属性5%（最高T4），并强化技能/套装效果。',
-    fr: 'Breakthrough augmente la main stat de 5% par tier (jusqu’à T4) et améliore les effets de skill/set.',
-    es: 'El Breakthrough aumenta la main stat en un 5% por nivel (hasta T4) y mejora los efectos de skill/conjunto.',
+    en: 'Breakthrough increases the main stat by {V/gear-tier-main-stat-percent} per tier (up to T{V/gear-max-tier}) and enhances skill/set effects.',
+    jp: '突破はティアごとにメインオプションを{V/gear-tier-main-stat-percent}上昇させ（T{V/gear-max-tier}まで）、スキル/セット効果を強化します。',
+    kr: '돌파는 티어당 메인 옵션을 {V/gear-tier-main-stat-percent} 증가시키며(T{V/gear-max-tier}까지) 스킬/세트 효과를 강화합니다.',
+    zh: '突破每阶段提升主属性{V/gear-tier-main-stat-percent}（最高T{V/gear-max-tier}），并强化技能/套装效果。',
+    fr: 'Breakthrough augmente la main stat de {V/gear-tier-main-stat-percent} par tier (jusqu’à T{V/gear-max-tier}) et améliore les effets de skill/set.',
+    es: 'El Breakthrough aumenta la main stat en un {V/gear-tier-main-stat-percent} por nivel (hasta T{V/gear-max-tier}) y mejora los efectos de skill/conjunto.',
   },
   {
     en: 'Main stats cannot be rerolled.',

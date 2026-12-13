@@ -153,7 +153,7 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
   const lbRanges = growth.limitBreak['1'] ?? [];
   const limitBreakPanel = (
     <div className="space-y-3 text-sm">
-      <Prose>{L(LABELS.limitBreakDesc)}</Prose>
+      <Prose>{parseText(L(LABELS.limitBreakDesc), ctx)}</Prose>
       <Prose>{L(LABELS.limitBreakSource)}</Prose>
       <div className="border-line bg-surface-sunken text-content flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border px-3 py-2">
         {chipById('30519')}
@@ -240,7 +240,7 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
     L(r === 'chat' ? LABELS.rewardChat : LABELS.rewardStats);
   const affinityPanel = (
     <div className="space-y-3 text-sm">
-      <Prose>{L(LABELS.affinityDesc)}</Prose>
+      <Prose>{parseText(L(LABELS.affinityDesc), ctx)}</Prose>
       <TableShell head={<tr />}>
         {AFFINITY_GIFTS.map((tier, i) => (
           <tr key={i} className="border-line-subtle border-t">
@@ -265,7 +265,7 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
       </p>
 
       <h3 className="text-content mt-4 font-semibold">{L(LABELS.affinityExpansionTitle)}</h3>
-      <Prose>{L(LABELS.affinityExpansionDesc)}</Prose>
+      <Prose>{parseText(L(LABELS.affinityExpansionDesc), ctx)}</Prose>
       <TableShell
         head={
           <tr>
@@ -487,7 +487,7 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
         </Link>
         {L(LABELS.gearIntro).split(L(LABELS.gearEquipmentGuide))[1]}
       </Prose>
-      <DotList accent="sky" items={GEAR_POINTS.map((p) => L(p))} />
+      <DotList accent="sky" items={GEAR_POINTS.map((p) => parseText(L(p), ctx))} />
     </div>
   );
 
