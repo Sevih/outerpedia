@@ -2270,5 +2270,6 @@
       ]
     }
   ],
-  "affinityStatLevels": [20, 40, 60, 80, 100]
+  "affinityStatLevels": [20, 40, 60, 80, 100],
+  "eeAffinityLevel": 10
 }
