@@ -45,7 +45,7 @@ export const LABELS = {
     jp: '以下はすべて「まとめてスキップ」画面からスキップできます。タブはコンテンツごと：特別依頼：正体究明、ストーリーハード、任意で特別依頼：生態調査。',
     kr: '아래 항목은 모두 일괄 소탕 창에서 소탕합니다. 콘텐츠마다 탭이 있습니다: 특별 의뢰 : 정체 규명, 스토리 하드, 선택으로 특별 의뢰 : 생태 조사.',
     zh: '以下内容都在批量扫荡窗口中扫荡，每项内容一个标签页：特别委托：查清身份、剧情困难，以及可选的特别委托：生态调查。',
-    fr: 'Tout ce qui suit se balaie depuis la fenêtre Tout balayer, un onglet par contenu : Special Request : Identification, Story Hard et, en option, Special Request : Ecology Study.',
+    fr: 'Tout ce qui suit se balaie depuis la fenêtre Tout balayer, un onglet par contenu : Demande spéciale : Identification, Story Hard et, en option, Requête spéciale : Étude écolo.',
     es: 'Todo lo de abajo se barre desde la ventana Barrido Total, una pestaña por contenido: Encargo esp.: Identificación, Hist. difícil y, opcionalmente, Encargo esp.: Estudio ecología.',
   },
   sweep_optional: {
@@ -157,8 +157,8 @@ export const LABELS = {
     jp: '{V/daily-stamina-baseline}{I-I/Stamina}/日（生態調査込みで{V/daily-stamina-baseline-with-ecology}）＋イレギュラーボス・塔。',
     kr: '{V/daily-stamina-baseline}{I-I/Stamina}/일 (생태 조사 포함 시 {V/daily-stamina-baseline-with-ecology}) + 이레귤러 보스, 탑.',
     zh: '{V/daily-stamina-baseline}{I-I/Stamina}/天（含生态调查为{V/daily-stamina-baseline-with-ecology}）+ 异常Boss、塔。',
-    fr: '{V/daily-stamina-baseline} {I-I/Stamina}/jour ({V/daily-stamina-baseline-with-ecology} avec Ecology Study) + Irregular Bosses et Tower.',
-    es: '{V/daily-stamina-baseline} {I-I/Stamina}/día ({V/daily-stamina-baseline-with-ecology} con Estudio de Ecología) + Jefes Irregulares y Torre.',
+    fr: '{V/daily-stamina-baseline} {I-I/Stamina}/jour ({V/daily-stamina-baseline-with-ecology} avec Étude écologique) + Irregular Bosses et Tower.',
+    es: '{V/daily-stamina-baseline} {I-I/Stamina}/día ({V/daily-stamina-baseline-with-ecology} con Estudio ecológico) + Jefes Irregulares y Torre.',
   },
   notYetEndgame: {
     en: 'Not yet endgame, or need to burn more Stamina? Other suggestions:',
@@ -266,7 +266,7 @@ export const SWEEP_ROWS: SweepRow[] = [
       jp: '特別依頼：正体究明（Lv.13）',
       kr: '특별 의뢰 : 정체 규명 (13단계)',
       zh: '特别委托：查清身份(第13关)',
-      fr: 'Special Request : Identification (Stage 13)',
+      fr: 'Demande spéciale : Identification (Stage 13)',
       es: 'Encargo esp.: Identificación (Etapa 13)',
     },
     cost: {
@@ -321,7 +321,7 @@ export const SWEEP_OPTIONAL: SweepRow = {
     jp: '特別依頼：生態調査（Lv.13）',
     kr: '특별 의뢰 : 생태 조사 (13단계)',
     zh: '特别委托：生态调查(第13关)',
-    fr: 'Special Request : Ecology Study (Stage 13)',
+    fr: 'Requête spéciale : Étude écolo. (Stage 13)',
     es: 'Encargo esp.: Estudio ecología (Etapa 13)',
   },
   cost: {
