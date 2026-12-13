@@ -51,28 +51,6 @@
   ],
   "recommended": [
     {
-      "characters": ["Astei", "Liselotte"],
-      "reason": {
-        "en": "{C/Healer} options: {P/Liselotte} grants {B/BT_BARRIER} and {B/BT_STAT|ST_DEF} to all allies whenever an ally uses an attack that hits all enemies, while {P/Astei} grants {B/BT_IMMUNE} to the whole team with her {SK/Astei|S3}.",
-        "jp": "{C/Healer}のオプション：{P/Liselotte}は、味方が全敵に命中する攻撃を使用するたびに、すべての味方に{B/BT_BARRIER}と{B/BT_STAT|ST_DEF}UPを付与し、{P/Astei}は{SK/Astei|S3}でチーム全体に{B/BT_IMMUNE}を付与する。",
-        "kr": "{C/Healer} 옵션: {P/Liselotte}는 아군이 모든 적을 타격하는 공격을 사용할 때마다 모든 아군에게 {B/BT_BARRIER}와 {B/BT_STAT|ST_DEF} 증가 효과를 부여하며, {P/Astei}는 그녀의 {SK/Astei|S3} 스킬로 팀 전체에 {B/BT_IMMUNE} 효과를 부여합니다.",
-        "zh": "{C/Healer}选项：每当有队友使用命中所有敌人的攻击时，{P/Liselotte}会为所有队友提供{B/BT_BARRIER}和{B/BT_STAT|ST_DEF}提升；而{P/Astei}则会通过她的{SK/Astei|S3}技能为全队提供{B/BT_IMMUNE}。",
-        "fr": "Options de {C/Healer} : {P/Liselotte} confère {B/BT_BARRIER} et {B/BT_STAT|ST_DEF} à tous les alliés chaque fois qu'un allié utilise une attaque qui touche tous les ennemis, tandis qu'{P/Astei} confère {B/BT_IMMUNE} à toute l'équipe grâce à sa {SK/Astei|S3}.",
-        "es": "Opciones de {C/Healer}: {P/Liselotte} otorga {B/BT_BARRIER} y {B/BT_STAT|ST_DEF} a todos los aliados cada vez que un aliado utilice un ataque que afecte a todos los enemigos, mientras que {P/Astei} otorga {B/BT_IMMUNE} a todo el equipo con su habilidad {SK/Astei|S3}."
-      }
-    },
-    {
-      "characters": ["Mero", "Bryn"],
-      "reason": {
-        "en": "More team-wide buffs: {P/Mero} grants {B/BT_STAT|ST_VAMPIRIC} with her {SK/Mero|S2} and {B/BT_STAT|ST_ATK} with her {SK/Mero|S3}, while {P/Bryn} grants {B/CHARISMA} and {B/BT_BARRIER} with her {SK/Bryn|S2}.",
-        "jp": "チーム全体へのバフがさらに追加：{P/Mero}は{B/BT_STAT|ST_VAMPIRIC}で{SK/Mero|S2}効果を、{B/BT_STAT|ST_ATK}で{SK/Mero|S3}効果を付与し、{P/Bryn}は{SK/Bryn|S2}で{B/CHARISMA}と{B/BT_BARRIER}を付与する。",
-        "kr": "팀 전체에 적용되는 추가 버프: {P/Mero}는 {B/BT_STAT|ST_VAMPIRIC}로 {SK/Mero|S2}를, {SK/Mero|S3}로 {B/BT_STAT|ST_ATK}를 부여하며, {P/Bryn}은 {SK/Bryn|S2}로 {B/CHARISMA}와 {B/BT_BARRIER}를 부여합니다.",
-        "zh": "更多全队增益效果：{P/Mero}的{SK/Mero|S2}技能可提供{B/BT_STAT|ST_VAMPIRIC}，而{SK/Mero|S3}技能则可提供{B/BT_STAT|ST_ATK}；{P/Bryn}的{SK/Bryn|S2}技能则可提供{B/CHARISMA}和{B/BT_BARRIER}。",
-        "fr": "D'autres bonus pour toute l'équipe : {P/Mero} confère {B/BT_STAT|ST_VAMPIRIC} avec son {SK/Mero|S2} et {B/BT_STAT|ST_ATK} avec son {SK/Mero|S3}, tandis que {P/Bryn} confère {B/CHARISMA} et {B/BT_BARRIER} avec son {SK/Bryn|S2}",
-        "es": "Más potenciadores para todo el equipo: {P/Mero} otorga {B/BT_STAT|ST_VAMPIRIC} con su {SK/Mero|S2} y {B/BT_STAT|ST_ATK} con su {SK/Mero|S3}, mientras que {P/Bryn} otorga {B/CHARISMA} y {B/BT_BARRIER} con su {SK/Bryn|S2}."
-      }
-    },
-    {
       "characters": ["Holy Night's Blessing Dianne"],
       "reason": {
         "en": "Her {SK/Holy Night's Blessing Dianne|S3} uses {B/GIFT_OF_BUFFS} on all allies, and her {SK/Holy Night's Blessing Dianne|S2} extends her own buffs by 1 turn against {E/Earth} enemies. The best pick for this fight.",
@@ -84,14 +62,25 @@
       }
     },
     {
-      "characters": ["Midnight Rush Skadi", "Bell Cranel", "Titia"],
+      "characters": ["Valentine", "Mero"],
       "reason": {
-        "en": "{E/Fire} DPS options.",
-        "jp": "{E/Fire}のDPS選択肢。",
-        "kr": "{E/Fire} DPS 선택지.",
-        "zh": "{E/Fire}的输出职业选择。",
-        "fr": "Options de DPS {E/Fire}.",
-        "es": "Opciones de DPS de {E/Fire}."
+        "en": "More team-wide buffs: {P/Valentine} grants {B/BT_STAT|ST_CRITICAL_RATE} and {B/BT_STAT|ST_CRITICAL_DMG_RATE} to all allies and {B/BT_STAT|ST_ATK} to the other {E/Fire} allies with her {SK/Valentine|S2}, while {P/Mero} grants {B/BT_STAT|ST_VAMPIRIC} with her {SK/Mero|S2} and {B/BT_STAT|ST_ATK} with her {SK/Mero|S3}.",
+        "jp": "チーム全体へのバフをさらに追加：{P/Valentine}は{SK/Valentine|S2}で味方全体に{B/BT_STAT|ST_CRITICAL_RATE}と{B/BT_STAT|ST_CRITICAL_DMG_RATE}を、自身以外の{E/Fire}の味方に{B/BT_STAT|ST_ATK}を付与し、{P/Mero}は{SK/Mero|S2}で{B/BT_STAT|ST_VAMPIRIC}を、{SK/Mero|S3}で{B/BT_STAT|ST_ATK}を付与する。",
+        "kr": "팀 전체 버프 추가: {P/Valentine}은 {SK/Valentine|S2}로 아군 전체에 {B/BT_STAT|ST_CRITICAL_RATE}와 {B/BT_STAT|ST_CRITICAL_DMG_RATE}를, 자신을 제외한 {E/Fire} 아군에게 {B/BT_STAT|ST_ATK}를 부여하며, {P/Mero}는 {SK/Mero|S2}로 {B/BT_STAT|ST_VAMPIRIC}를, {SK/Mero|S3}로 {B/BT_STAT|ST_ATK}를 부여합니다.",
+        "zh": "更多全队增益效果：{P/Valentine}的{SK/Valentine|S2}可为全体友方提供{B/BT_STAT|ST_CRITICAL_RATE}和{B/BT_STAT|ST_CRITICAL_DMG_RATE}，并为自身以外的{E/Fire}友方提供{B/BT_STAT|ST_ATK}；{P/Mero}的{SK/Mero|S2}可提供{B/BT_STAT|ST_VAMPIRIC}，{SK/Mero|S3}可提供{B/BT_STAT|ST_ATK}。",
+        "fr": "D'autres bonus pour toute l'équipe : {P/Valentine} confère {B/BT_STAT|ST_CRITICAL_RATE} et {B/BT_STAT|ST_CRITICAL_DMG_RATE} à tous les alliés et {B/BT_STAT|ST_ATK} aux autres alliés {E/Fire} avec son {SK/Valentine|S2}, tandis que {P/Mero} confère {B/BT_STAT|ST_VAMPIRIC} avec son {SK/Mero|S2} et {B/BT_STAT|ST_ATK} avec son {SK/Mero|S3}.",
+        "es": "Más potenciadores para todo el equipo: {P/Valentine} otorga {B/BT_STAT|ST_CRITICAL_RATE} y {B/BT_STAT|ST_CRITICAL_DMG_RATE} a todos los aliados y {B/BT_STAT|ST_ATK} a los demás aliados de {E/Fire} con su {SK/Valentine|S2}, mientras que {P/Mero} otorga {B/BT_STAT|ST_VAMPIRIC} con su {SK/Mero|S2} y {B/BT_STAT|ST_ATK} con su {SK/Mero|S3}."
+      }
+    },
+    {
+      "characters": ["Astei", "Liselotte"],
+      "reason": {
+        "en": "{C/Healer} options: {P/Liselotte} grants {B/BT_BARRIER} and {B/BT_STAT|ST_DEF} to all allies whenever an ally uses an attack that hits all enemies, while {P/Astei} grants {B/BT_IMMUNE} to the whole team with her {SK/Astei|S3}.",
+        "jp": "{C/Healer}のオプション：{P/Liselotte}は、味方が全敵に命中する攻撃を使用するたびに、すべての味方に{B/BT_BARRIER}と{B/BT_STAT|ST_DEF}UPを付与し、{P/Astei}は{SK/Astei|S3}でチーム全体に{B/BT_IMMUNE}を付与する。",
+        "kr": "{C/Healer} 옵션: {P/Liselotte}는 아군이 모든 적을 타격하는 공격을 사용할 때마다 모든 아군에게 {B/BT_BARRIER}와 {B/BT_STAT|ST_DEF} 증가 효과를 부여하며, {P/Astei}는 그녀의 {SK/Astei|S3} 스킬로 팀 전체에 {B/BT_IMMUNE} 효과를 부여합니다.",
+        "zh": "{C/Healer}选项：每当有队友使用命中所有敌人的攻击时，{P/Liselotte}会为所有队友提供{B/BT_BARRIER}和{B/BT_STAT|ST_DEF}提升；而{P/Astei}则会通过她的{SK/Astei|S3}技能为全队提供{B/BT_IMMUNE}。",
+        "fr": "Options de {C/Healer} : {P/Liselotte} confère {B/BT_BARRIER} et {B/BT_STAT|ST_DEF} à tous les alliés chaque fois qu'un allié utilise une attaque qui touche tous les ennemis, tandis qu'{P/Astei} confère {B/BT_IMMUNE} à toute l'équipe grâce à sa {SK/Astei|S3}.",
+        "es": "Opciones de {C/Healer}: {P/Liselotte} otorga {B/BT_BARRIER} y {B/BT_STAT|ST_DEF} a todos los aliados cada vez que un aliado utilice un ataque que afecte a todos los enemigos, mientras que {P/Astei} otorga {B/BT_IMMUNE} a todo el equipo con su habilidad {SK/Astei|S3}."
       }
     },
     {
@@ -103,6 +92,17 @@
         "zh": "{E/Fire}{C/Defender}选项：她的{SK/Christina|S2}技能可使{E/Fire}盟友所受伤害降低30%，且她的连携技能能在“狂暴”期间额外产生连锁点数。",
         "fr": "Option {E/Fire} de {C/Defender} : « her {SK/Christina|S2} » réduit les dégâts subis par ses alliés {E/Fire} de 30 %, et sa chaîne de compétences génère des points de chaîne supplémentaires pendant la fenêtre « Enrage ».",
         "es": "Opción «{E/Fire} {C/Defender}»: su habilidad {SK/Christina|S2} reduce el daño recibido por sus aliados de {E/Fire} en un 30 %, y su «Cadena de habilidades» genera puntos de cadena adicionales durante el periodo de «Enfurecimiento»."
+      }
+    },
+    {
+      "characters": ["Midnight Rush Skadi", "Bell Cranel", "Titia", "Bryn"],
+      "reason": {
+        "en": "{E/Fire} DPS options. {P/Bryn} also grants {B/CHARISMA} and {B/BT_BARRIER} to all allies with her {SK/Bryn|S2}.",
+        "jp": "{E/Fire}のDPS選択肢。{P/Bryn}は{SK/Bryn|S2}で味方全体に{B/CHARISMA}と{B/BT_BARRIER}も付与する。",
+        "kr": "{E/Fire} DPS 선택지. {P/Bryn}은 {SK/Bryn|S2}로 아군 전체에 {B/CHARISMA}와 {B/BT_BARRIER}도 부여합니다.",
+        "zh": "{E/Fire}的输出职业选择。{P/Bryn}的{SK/Bryn|S2}还可为全体友方提供{B/CHARISMA}和{B/BT_BARRIER}。",
+        "fr": "Options de DPS {E/Fire}. {P/Bryn} confère aussi {B/CHARISMA} et {B/BT_BARRIER} à tous les alliés avec son {SK/Bryn|S2}.",
+        "es": "Opciones de DPS de {E/Fire}. {P/Bryn} también otorga {B/CHARISMA} y {B/BT_BARRIER} a todos los aliados con su {SK/Bryn|S2}."
       }
     }
   ],
