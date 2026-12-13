@@ -1099,8 +1099,8 @@ export const PICKUP_GROUPS: Array<{ heading: Text; lines: Text[] }> = [
   {
     heading: {
       en: 'Premium Banner (Demiurge)',
-      jp: 'プレミアムスカウト（デミウルゴス）',
-      kr: '프리미엄 영입 (데미우르고스)',
+      jp: 'デミウルゴススカウト',
+      kr: '데미우르고스 동료 영입',
       zh: '创世之神招募',
       fr: 'Premium Banner (Demiurge)',
       es: 'Banner Premium (Demiurgo)',

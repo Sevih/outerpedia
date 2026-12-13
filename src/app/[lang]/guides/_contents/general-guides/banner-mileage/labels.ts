@@ -382,17 +382,17 @@ export const LABELS = {
   premium: {
     label: {
       en: 'Premium Banner',
-      jp: 'プレミアムスカウト',
-      kr: '프리미엄 영입',
-      zh: '精选招募',
+      jp: 'デミウルゴススカウト',
+      kr: '데미우르고스 동료 영입',
+      zh: '创世之神招募',
       fr: 'Premium Banner',
       es: 'Banner Premium',
     },
     heading: {
       en: 'Premium Banner',
-      jp: 'プレミアムスカウト',
-      kr: '프리미엄 영입',
-      zh: '精选招募',
+      jp: 'デミウルゴススカウト',
+      kr: '데미우르고스 동료 영입',
+      zh: '创世之神招募',
       fr: 'Premium Banner',
       es: 'Banner Premium',
     },

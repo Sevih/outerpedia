@@ -730,9 +730,9 @@ export const LABELS = {
   },
   eBanner: {
     en: 'A recruitment pool with its featured heroes. Not every banner is time-limited: Rate Up and Limited banners are temporary, while Custom Rate Up, Premium and Dimensional Supply are always open. See the {L/banner guide|/guides/general-guides/banner-mileage}.',
-    jp: '対象ヒーローが設定されたスカウト枠のこと。すべてが期間限定というわけではなく、ピックアップスカウトと限定スカウトは期間限定、カスタムピックアップ、プレミアムスカウト、次元物資召喚は常設です。{L/バナーガイド|/guides/general-guides/banner-mileage}を参照。',
-    kr: '대상 영웅이 정해진 영입 풀을 말합니다. 모두 기간 한정인 것은 아닙니다. 픽업 영입과 한정 영입은 기간 한정이고, 커스텀 픽업, 프리미엄 영입, 차원 물자 호출은 상시 열려 있습니다. {L/배너 가이드|/guides/general-guides/banner-mileage} 참고.',
-    zh: '带有目标英雄的招募池。并非所有卡池都限时：UP招募和限定招募是限时的，自选UP、精选招募和次元物资召唤则常驻。参见{L/卡池指南|/guides/general-guides/banner-mileage}。',
+    jp: '対象ヒーローが設定されたスカウト枠のこと。すべてが期間限定というわけではなく、ピックアップスカウトと限定スカウトは期間限定、カスタムピックアップ、デミウルゴススカウト、次元物資召喚は常設です。{L/バナーガイド|/guides/general-guides/banner-mileage}を参照。',
+    kr: '대상 영웅이 정해진 영입 풀을 말합니다. 모두 기간 한정인 것은 아닙니다. 픽업 영입과 한정 영입은 기간 한정이고, 커스텀 픽업, 데미우르고스 동료 영입, 차원 물자 호출은 상시 열려 있습니다. {L/배너 가이드|/guides/general-guides/banner-mileage} 참고.',
+    zh: '带有目标英雄的招募池。并非所有卡池都限时：UP招募和限定招募是限时的，自选UP、创世之神招募和次元物资召唤则常驻。参见{L/卡池指南|/guides/general-guides/banner-mileage}。',
     fr: 'Un pool de recrutement avec ses héros vedettes. Toutes les bannières ne sont pas temporaires : Rate Up et Limited le sont, alors que Custom Rate Up, Premium et Dimensional Supply restent ouvertes en permanence. Voir le {L/guide des bannières|/guides/general-guides/banner-mileage}.',
     es: 'Un grupo de reclutamiento con sus héroes destacados. No todos los banners son temporales: Rate Up y Limitado lo son, mientras que Custom Rate Up, Premium y Suministro Dimensional están siempre abiertos. Consulta la {L/guía de banners|/guides/general-guides/banner-mileage}.',
   },
@@ -762,8 +762,8 @@ export const LABELS = {
   },
   eTicket: {
     en: 'In Outerplane, recruitment tickets: one ticket, one recruit. {I-I/Special Recruitment Ticket} for Rate Up and Custom Rate Up, {I-I/Limited Recruitment Ticket} for Limited banners, {I-I/Dimensional Supply Ticket} for gear; a Premium recruit takes {callCost} × {I-I/Call of the Demiurge}. The “(Event)” versions give no mileage.',
-    jp: 'Outerplaneではスカウトチケットのこと。1枚でスカウト1回です。ピックアップスカウトとカスタムピックアップには{I-I/Special Recruitment Ticket}、限定スカウトには{I-I/Limited Recruitment Ticket}、装備には{I-I/Dimensional Supply Ticket}を使い、プレミアムスカウトは1回につき{I-I/Call of the Demiurge}が{callCost}個必要です。「(イベント)」版では仲間交換Ptが貯まりません。',
-    kr: 'Outerplane에서는 영입 티켓을 말합니다. 1장으로 영입 1회입니다. 픽업 영입과 커스텀 픽업에는 {I-I/Special Recruitment Ticket}, 한정 영입에는 {I-I/Limited Recruitment Ticket}, 장비에는 {I-I/Dimensional Supply Ticket}을 쓰고, 프리미엄 영입은 1회에 {I-I/Call of the Demiurge} {callCost}개가 듭니다. "(이벤트)" 버전은 마일리지를 주지 않습니다.',
+    jp: 'Outerplaneではスカウトチケットのこと。1枚でスカウト1回です。ピックアップスカウトとカスタムピックアップには{I-I/Special Recruitment Ticket}、限定スカウトには{I-I/Limited Recruitment Ticket}、装備には{I-I/Dimensional Supply Ticket}を使い、デミウルゴススカウトは1回につき{I-I/Call of the Demiurge}が{callCost}個必要です。「(イベント)」版では仲間交換Ptが貯まりません。',
+    kr: 'Outerplane에서는 영입 티켓을 말합니다. 1장으로 영입 1회입니다. 픽업 영입과 커스텀 픽업에는 {I-I/Special Recruitment Ticket}, 한정 영입에는 {I-I/Limited Recruitment Ticket}, 장비에는 {I-I/Dimensional Supply Ticket}을 쓰고, 데미우르고스 동료 영입은 1회에 {I-I/Call of the Demiurge} {callCost}개가 듭니다. "(이벤트)" 버전은 마일리지를 주지 않습니다.',
     zh: '在Outerplane里就是招募券：一张抽一次。概率提升招募和自选PICKUP用{I-I/Special Recruitment Ticket}，限定招募用{I-I/Limited Recruitment Ticket}，装备用{I-I/Dimensional Supply Ticket}；创世之神招募每次需要{callCost}个{I-I/Call of the Demiurge}。“(活动)”版本不给招募积分。',
     fr: 'Dans Outerplane, les tickets de recrutement : un ticket, un Recruit. {I-I/Special Recruitment Ticket} pour le Rate Up et le Custom Rate Up, {I-I/Limited Recruitment Ticket} pour les bannières Limited, {I-I/Dimensional Supply Ticket} pour le gear ; un Recruit Premium coûte {callCost} × {I-I/Call of the Demiurge}. Les versions « (Event) » ne donnent pas de mileage.',
     es: 'En Outerplane, los tickets de reclutamiento: un ticket, un reclutamiento. {I-I/Special Recruitment Ticket} para el Rate Up y el Custom Rate Up, {I-I/Limited Recruitment Ticket} para los banners Limitados, {I-I/Dimensional Supply Ticket} para el gear; un reclutamiento Premium cuesta {callCost} × {I-I/Call of the Demiurge}. Las versiones «(Evento)» no dan millaje.',
