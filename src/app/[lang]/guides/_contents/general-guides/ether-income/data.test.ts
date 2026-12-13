@@ -24,7 +24,7 @@ describe('ether-income — montants lus dans les tables', () => {
     ['weekly.guildCheckin', 'ether-weekly-guild-checkin'],
     ['monthly.freePack', 'ether-monthly-free-pack'],
     ['monthly.checkin', 'ether-monthly-checkin'],
-  ])('%s = {V/%s}', (id, key) => {
+  ])('%s = clé %s du registre', (id, key) => {
     expect(amount(id)).toBe(GAME_VALUES[key].get());
   });
 
