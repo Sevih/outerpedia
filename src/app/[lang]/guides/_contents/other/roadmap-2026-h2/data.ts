@@ -853,7 +853,7 @@ export const IMPROVEMENT_BLOCKS: ImprovementBlock[] = [
             jp: '新規プレイヤーを基準に、序盤の成長とプレイの利便性を担う装備報酬のレアリティ／星ランクを再点検\nガイドクエスト／メルシャフェスティバル／特別依頼ミッション／新規プレイヤーのログイン・ミッションなどで獲得できる装備水準の引き上げを検討し、対応',
             kr: '신규 플레이어를 기준으로, 초반 성장과 플레이 편의를 담당하는 장비 보상의 등급 / 성급 재점검\n가이드 퀘스트 / 메르샤 페스티벌 / 특별 의뢰 미션 / 신규 플레이어 출석 · 미션 등에서 획득 가능한 장비 수준의 상향을 검토하여 처리',
             zh: '以新玩家为基准，重新审视承担前期成长与游玩便利性的装备奖励的等级 / 星级\n正在商讨教学任务 / 弥乐沙节 / 特别委托任务 / 新玩家签到、任务等可获得的装备的水准并予以提升',
-            fr: "En prenant les nouveaux joueurs comme référence, la qualité et le rang d'étoiles des récompenses de Gear qui portent la progression du début de partie sont réexaminés\nGuide Quests / Mirsha Festival / missions de Special Request / connexion et missions des nouveaux joueurs, etc. : le niveau de Gear obtenu y sera relevé après examen",
+            fr: "En prenant les nouveaux joueurs comme référence, la qualité et le rang d'étoiles des récompenses de Gear qui portent la progression du début de partie sont réexaminés\nGuide Quests / Mirsha Festival / missions de Demande spéciale / connexion et missions des nouveaux joueurs, etc. : le niveau de Gear obtenu y sera relevé après examen",
             es: 'Basado en los nuevos jugadores, se revisará el grado / calificación de estrellas del Equipo que impulsa el crecimiento y la comodidad temprana\nMisión Guía / Festival Mirsha / Misión de Encargo Especial / asistencia de nuevo jugador · misiones y más: revisando y elevando el nivel del Equipo obtenible',
           },
           {
