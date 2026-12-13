@@ -10,35 +10,43 @@
   "tips": [
     {
       "en": "This boss hits like a truck, so a mono {E/Water} team is recommended.",
-      "jp": "このボスの攻撃はトラックに轢かれたような衝撃なので、{E/Water}の単一属性チームが推奨されます。",
+      "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Water}の単一属性チームが推奨されます。",
       "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Water}으로만 구성된 팀을 구성하는 것이 좋습니다.",
       "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Water}队伍。",
-      "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Water}.",
+      "fr": "Ce boss frappe très fort, c'est pourquoi il est recommandé d'opter pour une équipe mono-{E/Water}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo mono{E/Water}."
     },
     {
-      "en": "{D/BURNED} ticks for around 4-5k damage, so be sure to bring some {B/DEBUFF_REMOVAL}.",
-      "jp": "{D/BURNED}によるダメージは4,000～5,000程度なので、必ず{B/DEBUFF_REMOVAL}の手段を用意しておきましょう。",
-      "kr": "{D/BURNED}의 한 번 공격당 피해량은 약 4,000~5,000 정도이니, {B/DEBUFF_REMOVAL} 스킬을 꼭 챙겨가세요.",
-      "zh": "{D/BURNED}造成的伤害约为4-5k，所以一定要带上一些{B/DEBUFF_REMOVAL}的道具。",
-      "fr": "{D/BURNED} inflige environ 4 000 à 5 000 points de dégâts, alors pensez à emporter quelques objets {B/DEBUFF_REMOVAL}.",
-      "es": "{D/BURNED} inflige unos 4.000-5.000 de daño, así que asegúrate de llevar algo de {B/DEBUFF_REMOVAL}."
+      "en": "While his {B/BT_STAT|ST_DEF} is up he takes almost no damage, and his S2 deals 100% additional damage to enemies with lower Defense than him, so get rid of it as soon as you can with {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF}.",
+      "jp": "彼の{B/BT_STAT|ST_DEF}が発動している間は、ほとんどダメージを受けません。また、S2は自分より防御力が低い敵に対して100％の追加ダメージを与えるため、{D/BT_REMOVE_BUFF}や{D/BT_STEAL_BUFF}を使って、できるだけ早くこの効果を解除しましょう。",
+      "kr": "{B/BT_STAT|ST_DEF} 효과가 지속되는 동안 그는 거의 피해를 입지 않으며, 그의 S2 스킬은 자신보다 방어력이 낮은 적에게 100%의 추가 피해를 입히므로, {D/BT_REMOVE_BUFF}나 {D/BT_STEAL_BUFF}을 통해 가능한 한 빨리 이 효과를 제거해야 합니다.",
+      "zh": "在{B/BT_STAT|ST_DEF}生效期间，他几乎不会受到伤害，而且他的S2技能对防御力低于他的敌人可造成100%的额外伤害，因此请尽快使用{D/BT_REMOVE_BUFF}或{D/BT_STEAL_BUFF}来消除该效果。",
+      "fr": "Tant que son {B/BT_STAT|ST_DEF} est actif, il ne subit pratiquement aucun dégât, et son S2 inflige 100 % de dégâts supplémentaires aux ennemis dont la Défense est inférieure à la sienne ; il faut donc s'en débarrasser dès que possible avec {D/BT_REMOVE_BUFF} ou {D/BT_STEAL_BUFF}.",
+      "es": "Mientras tenga activa su {B/BT_STAT|ST_DEF}, apenas recibe daño, y su S2 inflige un 100 % de daño adicional a los enemigos cuya Defensa sea inferior a la suya, así que deshazte de ella lo antes posible con {D/BT_REMOVE_BUFF} o {D/BT_STEAL_BUFF}."
+    },
+    {
+      "en": "Avoid using {E/Light} and {E/Dark} characters, otherwise they will refresh the boss's {B/BT_STAT|ST_DEF} buff.",
+      "jp": "{E/Light}や{E/Dark}のキャラクターは使用しないでください。使用すると、ボスの{B/BT_STAT|ST_DEF}バフがリセットされてしまいます。",
+      "kr": "{E/Light}과 {E/Dark} 캐릭터의 사용을 피하십시오. 그렇지 않으면 보스의 {B/BT_STAT|ST_DEF} 버프가 갱신됩니다.",
+      "zh": "请避免使用{E/Light}和{E/Dark}角色，否则会刷新BOSS的{B/BT_STAT|ST_DEF}增益效果。",
+      "fr": "Évitez d'utiliser les personnages {E/Light} et {E/Dark}, sinon ils réactiveront le bonus {B/BT_STAT|ST_DEF} du boss.",
+      "es": "Evita utilizar personajes de {E/Light} y {E/Dark}, ya que, de lo contrario, renovarán el efecto de {B/BT_STAT|ST_DEF} del jefe."
     },
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help.",
       "jp": "ダメージは問題にならないが、ボスの体力を削り切ることが難しい場合は、{E/Water}のキャラクターには{I-T/Rogue's Charm}の代わりに{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
-      "kr": "데미지는 문제가 되지 않지만 보스의 방어력을 깰 수 없는 경우, {E/Water} 캐릭터에게는 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "kr": "데미지는 문제가 되지 않지만 보스의 방어력을 깰 수 없는 경우, {E/Water} 캐릭터에게는 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 주어지는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
       "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Water}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
       "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages de type {E/Water}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
       "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Water}. El {D/BT_WG_DMG} adicional debería ayudarte."
     },
     {
-      "en": "Having a {E/Water} {C/Defender} as frontline will prevent the boss from {B/BT_COOL_CHARGE} its ult.",
-      "jp": "{E/Water}の{C/Defender}を最前線に配置すれば、ボスがアルティメット{B/BT_COOL_CHARGE}させるのを防ぐことができます。",
-      "kr": "{E/Water}의 {C/Defender}을 전방에 배치하면 보스가 궁극기의 {B/BT_COOL_CHARGE}를 적용하지 못하게 됩니다.",
-      "zh": "让{E/Water}的{C/Defender}角色担任前排，可以防止BOSS的终极技能{B/BT_COOL_CHARGE}。",
-      "fr": "Placer un {E/Water} {C/Defender} en première ligne empêchera le boss de {B/BT_COOL_CHARGE}r la durée de recharge de son ultime.",
-      "es": "Tener un «{E/Water} de {C/Defender}» en primera línea impedirá que el jefe {B/BT_COOL_CHARGE}e su habilidad definitiva."
+      "en": "Every 3 turns his Enraged Ultimate inflicts {D/BUFF_REMOVAL} then {D/BT_SEALED_IR}, which can't be cleansed: break him before it lands.",
+      "jp": "3ターンごとに、彼の「激怒」アルティメットは{D/BUFF_REMOVAL}と{D/BT_SEALED_IR}を付与する。これらは浄化できないため、発動される前に彼を倒すこと。",
+      "kr": "3턴마다 발동하는 그의 ‘분노한’ 궁극기는 {D/BUFF_REMOVAL}와 {D/BT_SEALED_IR} 효과를 부여하며, 이 효과는 정화할 수 없습니다. 효과가 발동되기 전에 그를 제압하세요.",
+      "zh": "每3回合，他的“狂暴”终极技能会造成{D/BUFF_REMOVAL}，随后{D/BT_SEALED_IR}，且无法被净化：务必在他发动该技能前将其击溃。",
+      "fr": "Tous les 3 tours, son ultime « Enragé » inflige {D/BUFF_REMOVAL}, puis {D/BT_SEALED_IR}, qui ne peuvent pas être neutralisés : éliminez-le avant qu'il ne touche sa cible.",
+      "es": "Cada 3 turnos, su habilidad definitiva «Enfurecido» inflige primero el {D/BUFF_REMOVAL} y luego el {D/BT_SEALED_IR}, que no se pueden eliminar: derríbalo antes de que te afecten."
     }
   ],
   "recommended": [
