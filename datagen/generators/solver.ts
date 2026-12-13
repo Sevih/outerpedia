@@ -1113,7 +1113,12 @@ export function buildSolver(inputs: {
   // Options de Chaos Module (ajout 1.4.23, `schema` inchangé) : une entrée par
   // LIGNE d'`ItemSpecialOptionTemplet` des groupes portés par un Module
   // (`SpecialOptionGroupID`), clé = `ID` de ligne = `WSItemData.SpecialOptionID`
-  // d'un Module en jeu. `level` 1 = le plus fort ; `classLimit` = `CCT_*` brut ;
+  // d'un Module en jeu. `level` 1 = le plus fort ; `grade` = `OptionGrade`, le
+  // rang affiché (1 = SSS … 10 = E, `SYS_SPECIAL_EQUIP_OPTION_GRADE_n` ; ajout
+  // 13/12/2026, `schema` inchangé) : il diffère de `level` pour les Modules
+  // Rares (groupes 34000 à 34400 : niveau 1 à 5 = rang 6 à 10), 335001 (1 / 6)
+  // et les groupes 33601 à 33605 (2 / 7) ; égal seulement pour les Uniques
+  // (33000 à 33400), d'où un champ à part ; `classLimit` = `CCT_*` brut ;
   // `effect` = clé de l'effet commune à ses niveaux (`DescID` sans le niveau) ;
   // `combatOnly` = `!isStatSheetBuff` (aucun au 08/12/2026 : effets de combat) ;
   // `combatEffects` = le buff déplié comme ceux des sets. Le client les ignore
@@ -1130,11 +1135,17 @@ export function buildSolver(inputs: {
       const buff = s.BuffID ? buffByID.get(s.BuffID) : undefined;
       if (s.OptionType !== 'IOT_BUFF' || !s.BuffID || !buff)
         throw new Error(`solver : option de Chaos Module ${s.ID} sans buff résolu`);
+      const grade = Number(s.OptionGrade);
+      if (!Number.isInteger(grade) || grade < 1 || grade > 10)
+        throw new Error(
+          `solver : option de Chaos Module ${s.ID}, OptionGrade « ${s.OptionGrade} » hors 1 à 10`,
+        );
       out[s.ID] = {
         group: s.GroupID,
         classLimit,
         effect: String(s.DescID ?? '').replace(/_\d+$/, ''),
         level: Number(s.Level),
+        grade,
         weight: Number(s.Rate),
         buffId: s.BuffID,
         name: textSkill.get(s.NameID ?? '') ?? null,
