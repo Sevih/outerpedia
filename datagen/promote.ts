@@ -37,6 +37,7 @@ import { isUnreleasedCharacterAsset } from './lib/released';
 import { changedIntegratedIds, stageCharacterAssets } from './assets/stage-characters';
 import { stageEntityAssets, stagesEntityAssets } from './assets/stage-entities';
 import type { StageResult } from './assets/stage';
+import { carriedOverLines, type EtherIncomeFile } from './generators/ether-income';
 
 const SRC = resolve('data/extracted');
 const DST = resolve('data/generated');
@@ -440,6 +441,12 @@ export interface PromoteResult {
   changedEntities: Record<string, string[]>;
   /** Bilan du staging de ces entités, par fichier (apply avec `stageEntities` seulement). */
   entityAssets?: Record<string, StageResult>;
+  /**
+   * Valeurs de la proposition REPRISES d'un patch antérieur faute de source
+   * dans celui-ci (`ether-income` `missionEventSince` ≠ `resVersion`, R-105).
+   * Signalées à chaque promote, à blanc ou non, même si le fichier est identique.
+   */
+  carriedOver: string[];
 }
 
 /**
@@ -701,6 +708,13 @@ export async function promote(opts: PromoteOptions = {}): Promise<PromoteResult>
     console.log(
       `  ⛔ skill(s) sans perso promu, jamais promu(s) : ${strippedSkills.join(', ')} — ils partent avec l'intégration de leur perso`,
     );
+  // Valeurs reprises d'un patch antérieur (source absente de ce patch) : à
+  // regarder à chaque patch, un retrait définitif ne se voit qu'ici (R-105).
+  const etherProposal = join(src, 'ether-income.json');
+  const carriedOver = existsSync(etherProposal)
+    ? carriedOverLines(JSON.parse(readFileSync(etherProposal, 'utf8')) as EtherIncomeFile)
+    : [];
+  for (const line of carriedOver) console.log(`  ⚠ ${line}`);
 
   if (diffs.length) {
     console.log(
@@ -720,6 +734,7 @@ export async function promote(opts: PromoteOptions = {}): Promise<PromoteResult>
     assets,
     changedEntities,
     entityAssets,
+    carriedOver,
   };
 }
 

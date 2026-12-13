@@ -825,3 +825,34 @@ describe('promote — dry-run et entrées invalides', () => {
     await expect(promote({ src: join(src, 'nope'), dst })).rejects.toThrow(/absent/);
   });
 });
+
+describe('promote — valeurs reprises d’un patch antérieur (R-105)', () => {
+  const ether = (resVersion: string, since: string | null, value: number | null): unknown => ({
+    resVersion,
+    missionEventSince: since,
+    sources: { 'daily.missionEvent': value },
+  });
+  const logged = (): string[] => vi.mocked(console.log).mock.calls.map((c) => String(c[0]));
+
+  it('missionEventSince ≠ resVersion : une ligne dans le résumé, à blanc comme à l’apply', async () => {
+    await put(src, 'ether-income.json', ether('1.11.810', '1.11.802', 20));
+    for (const apply of [false, true]) {
+      vi.mocked(console.log).mockClear();
+      const res = await promote({ src, dst, apply });
+      const line = 'valeur reprise : ether-income daily.missionEvent = 20 (lue en 1.11.802)';
+      expect(res.carriedOver).toEqual([line]);
+      expect(logged()).toContain(`  ⚠ ${line}`);
+    }
+    // Toujours signalé, même quand le fichier promu est déjà identique.
+    const again = await promote({ src, dst });
+    expect(again.diffs).toEqual([]);
+    expect(again.carriedOver).toHaveLength(1);
+  });
+
+  it('valeur lue dans le patch, ou jamais lue (null) : aucune ligne', async () => {
+    await put(src, 'ether-income.json', ether('1.11.810', '1.11.810', 20));
+    expect((await promote({ src, dst })).carriedOver).toEqual([]);
+    await put(src, 'ether-income.json', ether('1.11.810', null, null));
+    expect((await promote({ src, dst })).carriedOver).toEqual([]);
+  });
+});

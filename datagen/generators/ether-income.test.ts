@@ -18,6 +18,8 @@ import {
   FREE_PACKS,
   MISSIONS,
   OPTIONAL_SOURCES,
+  PROMOTED_ETHER_INCOME,
+  carriedOverLines,
   withLastKnownMissionEvent,
   type EtherIncomeFile,
   type EtherTables,
@@ -324,5 +326,24 @@ describe('withLastKnownMissionEvent — dernière valeur connue (R-086 révisé,
     );
     expect(out.sources['daily.missionEvent']).toBeNull();
     expect(out.missionEventSince).toBeNull();
+  });
+});
+
+describe('dernière valeur connue : source et trace (R-105)', () => {
+  it('la reprise lit le fichier PROMU (data/generated), jamais la proposition (data/extracted)', () => {
+    expect(PROMOTED_ETHER_INCOME).toBe(resolve('data/generated/ether-income.json'));
+  });
+
+  it('carriedOverLines : une ligne seulement quand la valeur vient d’une autre version', () => {
+    const file = (since: string | null, v: number | null): EtherIncomeFile => ({
+      resVersion: '1.11.810',
+      missionEventSince: since,
+      sources: { ...computeEtherIncome(fixture()), 'daily.missionEvent': v },
+    });
+    expect(carriedOverLines(file('1.11.802', 20))).toEqual([
+      'valeur reprise : ether-income daily.missionEvent = 20 (lue en 1.11.802)',
+    ]);
+    expect(carriedOverLines(file('1.11.810', 20))).toEqual([]);
+    expect(carriedOverLines(file(null, null))).toEqual([]);
   });
 });

@@ -19,8 +19,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { groupBy, indexBy, loadTable, num, numf, singleValue, type Row } from '../lib/tables';
 
-/** Fichier promu, d'où l'on reprend la dernière valeur connue d'une source facultative. */
-const PROMOTED = resolve('data/generated/ether-income.json');
+/**
+ * Fichier PROMU (`data/generated`, jamais la proposition `data/extracted`),
+ * d'où l'on reprend la dernière valeur connue d'une source facultative.
+ * Chemin verrouillé par un test (R-105).
+ */
+export const PROMOTED_ETHER_INCOME = resolve('data/generated/ether-income.json');
 
 /** `ASSET_TYPE` du client : 1 = AT_CRYSTAL, 2 = AT_CRYSTAL_FREE (Free Ether). */
 const ETHER_ASSETS = new Set(['1', '2']);
@@ -242,10 +246,23 @@ export function withLastKnownMissionEvent(
   return { resVersion, missionEventSince: null, sources };
 }
 
+/**
+ * Lignes du résumé du promote pour les valeurs REPRISES d'un patch antérieur
+ * (R-105) : une reprise ne doit pas rester dans le seul avertissement du
+ * build, sinon un retrait définitif de la mission passerait inaperçu.
+ * Vide quand la valeur vient du patch (`missionEventSince` = `resVersion`).
+ */
+export function carriedOverLines(file: EtherIncomeFile): string[] {
+  const since = file.missionEventSince;
+  const value = file.sources?.['daily.missionEvent'];
+  if (!since || since === file.resVersion || typeof value !== 'number') return [];
+  return [`valeur reprise : ether-income daily.missionEvent = ${value} (lue en ${since})`];
+}
+
 /** Le fichier promu, s'il existe et se lit ; sinon `undefined` (premier build). */
 function readPromoted(): EtherIncomeFile | undefined {
-  if (!existsSync(PROMOTED)) return undefined;
-  return JSON.parse(readFileSync(PROMOTED, 'utf8')) as EtherIncomeFile;
+  if (!existsSync(PROMOTED_ETHER_INCOME)) return undefined;
+  return JSON.parse(readFileSync(PROMOTED_ETHER_INCOME, 'utf8')) as EtherIncomeFile;
 }
 
 export function buildEtherIncome(resVersion?: string): EtherIncomeFile {
