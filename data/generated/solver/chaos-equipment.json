@@ -2,19 +2,71 @@
   "reactors": {
     "300000": {
       "grade": "IG_UNIQUE",
-      "slots": ["32000", "32000", "32000"]
+      "slots": ["32000", "32000", "32000"],
+      "canSell": true,
+      "sellPrice": 20000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001003",
+            "min": 3,
+            "max": 3
+          }
+        ]
+      }
     },
     "300003": {
       "grade": "IG_UNIQUE",
-      "slots": ["30000", "30100", "30200"]
+      "slots": ["30000", "30100", "30200"],
+      "canSell": true,
+      "sellPrice": 20000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001003",
+            "min": 3,
+            "max": 3
+          }
+        ]
+      }
     },
     "301000": {
       "grade": "IG_RARE",
-      "slots": ["32100", "32100"]
+      "slots": ["32100", "32100"],
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     },
     "301001": {
       "grade": "IG_RARE",
-      "slots": ["30300", "30400"]
+      "slots": ["30300", "30400"],
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     }
   },
   "reactorGroups": {
@@ -1487,82 +1539,290 @@
     "310000": {
       "grade": "IG_UNIQUE",
       "classLimit": "CCT_ATTACKER",
-      "group": "33000"
+      "group": "33000",
+      "canSell": true,
+      "sellPrice": 20000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001003",
+            "min": 3,
+            "max": 3
+          }
+        ]
+      }
     },
     "310001": {
       "grade": "IG_UNIQUE",
       "classLimit": "CCT_DEFENDER",
-      "group": "33100"
+      "group": "33100",
+      "canSell": true,
+      "sellPrice": 20000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001003",
+            "min": 3,
+            "max": 3
+          }
+        ]
+      }
     },
     "310002": {
       "grade": "IG_UNIQUE",
       "classLimit": "CCT_RANGER",
-      "group": "33200"
+      "group": "33200",
+      "canSell": true,
+      "sellPrice": 20000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001003",
+            "min": 3,
+            "max": 3
+          }
+        ]
+      }
     },
     "310003": {
       "grade": "IG_UNIQUE",
       "classLimit": "CCT_MAGE",
-      "group": "33300"
+      "group": "33300",
+      "canSell": true,
+      "sellPrice": 20000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001003",
+            "min": 3,
+            "max": 3
+          }
+        ]
+      }
     },
     "310004": {
       "grade": "IG_UNIQUE",
       "classLimit": "CCT_PRIEST",
-      "group": "33400"
+      "group": "33400",
+      "canSell": true,
+      "sellPrice": 20000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001003",
+            "min": 3,
+            "max": 3
+          }
+        ]
+      }
     },
     "310005": {
       "grade": "IG_UNIQUE",
       "classLimit": "CCT_ATTACKER",
-      "group": "33500"
+      "group": "33500",
+      "canSell": true,
+      "sellPrice": 20000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001003",
+            "min": 3,
+            "max": 3
+          }
+        ]
+      }
     },
     "311000": {
       "grade": "IG_RARE",
       "classLimit": "CCT_ATTACKER",
-      "group": "34000"
+      "group": "34000",
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     },
     "311001": {
       "grade": "IG_RARE",
       "classLimit": "CCT_DEFENDER",
-      "group": "34100"
+      "group": "34100",
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     },
     "311002": {
       "grade": "IG_RARE",
       "classLimit": "CCT_RANGER",
-      "group": "34200"
+      "group": "34200",
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     },
     "311003": {
       "grade": "IG_RARE",
       "classLimit": "CCT_MAGE",
-      "group": "34300"
+      "group": "34300",
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     },
     "311004": {
       "grade": "IG_RARE",
       "classLimit": "CCT_PRIEST",
-      "group": "34400"
+      "group": "34400",
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     },
     "312000": {
       "grade": "IG_RARE",
       "classLimit": "CCT_ATTACKER",
-      "group": "33601"
+      "group": "33601",
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     },
     "312001": {
       "grade": "IG_RARE",
       "classLimit": "CCT_DEFENDER",
-      "group": "33602"
+      "group": "33602",
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     },
     "312002": {
       "grade": "IG_RARE",
       "classLimit": "CCT_RANGER",
-      "group": "33603"
+      "group": "33603",
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     },
     "312003": {
       "grade": "IG_RARE",
       "classLimit": "CCT_MAGE",
-      "group": "33604"
+      "group": "33604",
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     },
     "312004": {
       "grade": "IG_RARE",
       "classLimit": "CCT_PRIEST",
-      "group": "33605"
+      "group": "33605",
+      "canSell": true,
+      "sellPrice": 5000,
+      "canDissolve": true,
+      "dissolve": {
+        "assets": [],
+        "items": [
+          {
+            "id": "10001002",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
     }
   },
   "prisms": {

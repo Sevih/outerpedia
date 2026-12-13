@@ -215,8 +215,7 @@
         "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
-    "teamBonuses": ["DEF"],
-    "damageScaling": "hp"
+    "teamBonuses": ["DEF"]
   },
   "2000009": {
     "buff": ["BT_AP_CHARGE", "BT_BARRIER", "BT_COOL_CHARGE"],
@@ -1950,8 +1949,7 @@
         "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
-    "teamBonuses": [],
-    "damageScaling": "hp"
+    "teamBonuses": []
   },
   "2000064": {
     "buff": ["BT_STAT|ST_ATK", "UNCOUNTERABLE"],
@@ -2247,8 +2245,7 @@
         "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
-    "teamBonuses": ["DEF"],
-    "damageScaling": "def"
+    "teamBonuses": ["DEF"]
   },
   "2000072": {
     "buff": [
@@ -2452,8 +2449,7 @@
         "debuff": []
       }
     },
-    "teamBonuses": ["DMG RED%"],
-    "damageScaling": "def"
+    "teamBonuses": ["DMG RED%"]
   },
   "2000078": {
     "buff": [
@@ -2563,8 +2559,7 @@
         "debuff": ["BT_STAT|ST_DEF"]
       }
     },
-    "teamBonuses": ["EFF"],
-    "damageScaling": "hp"
+    "teamBonuses": ["EFF"]
   },
   "2000081": {
     "buff": [
@@ -2858,8 +2853,7 @@
         "debuff": []
       }
     },
-    "teamBonuses": ["DMG RED%"],
-    "damageScaling": "hp"
+    "teamBonuses": ["DMG RED%"]
   },
   "2000089": {
     "buff": ["BT_ACTION_GAUGE", "BT_COOL_CHARGE", "EXTRA_SKILL", "UNCOUNTERABLE"],
@@ -2882,8 +2876,7 @@
         "debuff": ["BT_STAT|ST_CRITICAL_DMG_RATE"]
       }
     },
-    "teamBonuses": ["DEF"],
-    "damageScaling": "def"
+    "teamBonuses": ["DEF"]
   },
   "2000090": {
     "buff": [
@@ -2974,8 +2967,7 @@
         "debuff": ["BT_FIXED_DAMAGE"]
       }
     },
-    "teamBonuses": ["EFF"],
-    "damageScaling": "hp"
+    "teamBonuses": ["EFF"]
   },
   "2000092": {
     "buff": ["BT_COOL_CHARGE", "BT_STEALTHED", "RETRIBUTIONS_DOMINION", "UNCOUNTERABLE"],
@@ -3245,8 +3237,7 @@
         "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
-    "teamBonuses": ["DEF"],
-    "damageScaling": "hp"
+    "teamBonuses": ["DEF"]
   },
   "2000100": {
     "buff": [
@@ -3365,8 +3356,7 @@
         "debuff": ["BT_STAT|ST_SPEED"]
       }
     },
-    "teamBonuses": ["RES"],
-    "damageScaling": "hp"
+    "teamBonuses": ["RES"]
   },
   "2000103": {
     "buff": [
@@ -3471,8 +3461,7 @@
         "debuff": ["WEAKNESS_GAUGE_DAMAGE"]
       }
     },
-    "teamBonuses": ["DMG RED%"],
-    "damageScaling": "hp"
+    "teamBonuses": ["DMG RED%"]
   },
   "2000107": {
     "buff": [
@@ -3583,8 +3572,7 @@
         "debuff": ["CORROSIVE_POISON"]
       }
     },
-    "teamBonuses": ["DEF"],
-    "damageScaling": "hp"
+    "teamBonuses": ["DEF"]
   },
   "2000110": {
     "buff": [
@@ -3734,8 +3722,7 @@
         "debuff": []
       }
     },
-    "teamBonuses": [],
-    "damageScaling": "def"
+    "teamBonuses": []
   },
   "2000113": {
     "buff": [
@@ -3813,8 +3800,7 @@
         "debuff": []
       }
     },
-    "teamBonuses": ["DEF"],
-    "damageScaling": "hp"
+    "teamBonuses": ["DEF"]
   },
   "2000116": {
     "buff": [
@@ -3848,8 +3834,7 @@
         "debuff": []
       }
     },
-    "teamBonuses": [],
-    "damageScaling": "def"
+    "teamBonuses": []
   },
   "2000117": {
     "buff": [
@@ -4056,8 +4041,7 @@
         "debuff": []
       }
     },
-    "teamBonuses": ["DMG RED%"],
-    "damageScaling": "def"
+    "teamBonuses": ["DMG RED%"]
   },
   "2000124": {
     "buff": [
@@ -4350,8 +4334,7 @@
         "debuff": ["BT_ACTION_GAUGE"]
       }
     },
-    "teamBonuses": ["RES"],
-    "damageScaling": "hp"
+    "teamBonuses": ["RES"]
   },
   "2700035": {
     "buff": ["BT_ACTION_GAUGE", "BT_COOL_CHARGE", "TRUE_PUREBLOODS_DOMINION", "UNCOUNTERABLE"],
@@ -4436,8 +4419,7 @@
         "debuff": []
       }
     },
-    "teamBonuses": ["DMG RED%"],
-    "damageScaling": "hp"
+    "teamBonuses": ["DMG RED%"]
   },
   "2700043": {
     "buff": [
@@ -4561,7 +4543,6 @@
         "debuff": []
       }
     },
-    "teamBonuses": ["DEF"],
-    "damageScaling": "def"
+    "teamBonuses": ["DEF"]
   }
 }
