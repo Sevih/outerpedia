@@ -8,23 +8,12 @@ import {
   type CharacterRow,
   type CharactersBrowserLabels,
 } from '@/components/character/CharactersBrowser';
-import {
-  characterBaseName,
-  characterNamePrefix,
-  characterSearchNames,
-  getCharacterListItems,
-  joinDisplayName,
-  slugForId,
-} from '@/lib/data/characters';
-import { releaseDateOf } from '@/lib/data/character-release';
-import { characterScaling } from '@/lib/data/damage-scaling';
-import { characterTags, loadCuratedCharacters } from '@/lib/data/curated';
-import { loadSearchAliases } from '@/lib/data/search-aliases';
-import { loadShortNames } from '@/lib/data/short-names';
+import { joinDisplayName } from '@/lib/data/characters';
+import { buildCharacterRows } from './rows';
 import { sortTags, tagLabel, tagsInGroup } from '@/lib/data/tags';
 import type { TagGroup } from '@contracts';
 import { lRec } from '@/lib/i18n/localize';
-import { buildEffectGroups, canonicalizeKeys } from '@/lib/data/effect-filters';
+import { buildEffectGroups } from '@/lib/data/effect-filters';
 import { img } from '@/lib/images';
 import { STAT_ICON } from '@/lib/stats';
 import { getGlossaries } from '@/lib/data/glossaries';
@@ -90,50 +79,6 @@ export async function generateMetadata({
     path: '/characters',
     title: t('page.characters.title'),
     description: t('page.characters.description'),
-  });
-}
-
-function buildRows(lang: Lang): CharacterRow[] {
-  const curated = loadCuratedCharacters();
-  const aliases = loadSearchAliases();
-  const shorts = loadShortNames();
-  return getCharacterListItems().map((c) => {
-    return {
-      id: c.id,
-      slug: slugForId(c.id) ?? c.id,
-      name: characterBaseName(c, lang),
-      prefix: characterNamePrefix(c, lang),
-      shortName: lRec(shorts[c.id] ?? {}, lang) || undefined,
-      searchNames: characterSearchNames(c, aliases[c.id]),
-      element: c.element,
-      class: c.class,
-      subClass: c.subClass ?? null,
-      scaling: characterScaling(c.id),
-      rarity: c.rarity,
-      chainType: c.chainType,
-      gift: c.gift,
-      role: curated[c.id]?.role,
-      isFusion: c.isFusion,
-      // Tags DÉRIVÉS DU JEU + le seul tag humain (`free`, curé).
-      tags: characterTags(c, curated),
-      // Effets repliés sur leurs clés CANONIQUES ici (serveur) — le client ne
-      // fait plus que de l'appartenance d'ensemble (glossaires hors bundle).
-      buff: canonicalizeKeys('buff', c.buff),
-      debuff: canonicalizeKeys('debuff', c.debuff),
-      effectsBySource: c.effectsBySource
-        ? Object.fromEntries(
-            Object.entries(c.effectsBySource).map(([src, v]) => [
-              src,
-              {
-                buff: canonicalizeKeys('buff', v.buff),
-                debuff: canonicalizeKeys('debuff', v.debuff),
-              },
-            ]),
-          )
-        : undefined,
-      teamBonuses: c.teamBonuses,
-      releaseDate: releaseDateOf(c.id),
-    };
   });
 }
 
@@ -329,7 +274,7 @@ export default async function CharactersPage({ params }: { params: Promise<{ lan
   const { lang: raw } = await params;
   const lang = normalizeLang(raw);
   const t = await getT(lang);
-  const rows = buildRows(lang);
+  const rows = buildCharacterRows(lang);
 
   const itemList = buildItemListJsonLd({
     name: t('page.characters.title'),
