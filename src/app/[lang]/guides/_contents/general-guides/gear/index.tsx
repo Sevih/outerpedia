@@ -224,9 +224,9 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
           </ul>
         </div>
         <Callout accent="amber" label={L(LABELS.basics_maxYellowTitle)}>
-          {L(LABELS.basics_maxYellowText)}
+          {P(LABELS.basics_maxYellowText)}
         </Callout>
-        <Prose>{L(LABELS.basics_segmentsSchemaNote)}</Prose>
+        <Prose>{P(LABELS.basics_segmentsSchemaNote)}</Prose>
       </Card>
     </div>
   );
