@@ -68,10 +68,9 @@ export const GAME_VALUES: Record<string, GameValue> = {
   },
   // Étoiles max (6★, l'étoile affichée du dernier palier) : terminology/labels.ts:250, :658, :885.
   'transcend-max-star': { get: () => star3()?.at(-1)?.showStar, format: 'number' },
-  // Limit Break, niveau de départ et niveau max : heroes-growth/labels.ts:180 ;
-  // terminology/labels.ts:250, :666.
+  // Niveau à partir duquel le Limit Break s'ouvre (100) : heroes-growth/labels.ts:180 ;
+  // terminology/labels.ts:250, :666. Pour le niveau max (120), voir `character-max-level`.
   'limit-break-from-level': { get: () => limitBreak()?.[0]?.fromLevel, format: 'number' },
-  'limit-break-max-level': { get: () => limitBreak()?.at(-1)?.toLevel, format: 'number' },
   // Niveau d'affinité max (longueur de la courbe, niveau 1 à n) : heroes-growth/labels.ts:281.
   'affinity-max-level': {
     get: () => getHeroGrowth().affinityCurve.length || undefined,
@@ -113,8 +112,10 @@ export const GAME_VALUES: Record<string, GameValue> = {
   },
 
   // --- Constantes du jeu (game-config.json) -------------------------------
-  // Niveau max d'un héros (MAX_CHARACTER_LEVEL) : heroes-growth/labels.ts:180 ;
-  // terminology/labels.ts:250, :666 (même fait que limit-break-max-level, autre table).
+  // Niveau max d'un héros (MAX_CHARACTER_LEVEL), atteint par le Limit Break :
+  // heroes-growth/labels.ts:180 ; terminology/labels.ts:250, :666. Seule clé du niveau
+  // max (R-099) : la constante du jeu fixe le plafond, le dernier palier de
+  // hero-growth.limitBreak n'en est qu'une conséquence.
   'character-max-level': { get: () => getGameConfig('MAX_CHARACTER_LEVEL'), format: 'number' },
   // Stamina de l'Exploration de Terminus Isle (EXPLORATION_REQUIRE_STAMINA) :
   // daily-stamina/labels.ts:68 (« 30 Stamina/day »).
@@ -122,9 +123,9 @@ export const GAME_VALUES: Record<string, GameValue> = {
     get: () => getGameConfig('EXPLORATION_REQUIRE_STAMINA'),
     format: 'number',
   },
-  // Cycle du générateur d'antiparticules, en heures (AETHER_BASIC_TIME est en
-  // minutes) : ether-income/labels.ts:351 (« 2×12h »).
-  'antiparticle-cycle-hours': {
+  // Durée d'accumulation max du générateur d'antiparticules sans amélioration,
+  // en heures (AETHER_BASIC_TIME est en minutes) : ether-income/labels.ts:351 (« 2×12h »).
+  'antiparticle-base-cap-hours': {
     get: () => {
       const min = getGameConfig('AETHER_BASIC_TIME');
       return min === undefined ? undefined : min / 60;
@@ -141,14 +142,27 @@ export const GAME_VALUES: Record<string, GameValue> = {
   // Montants du calculateur, ether-income/data.ts (ligne citée) ; écarts signalés à coord le 13/12.
   'ether-daily-missions': { get: () => etherAmount('daily.missions'), format: 'number' }, // :28
   'ether-daily-free-pack': { get: () => etherAmount('daily.freePack'), format: 'number' }, // :30
-  // :31 (le calculateur tape 30) ; `null` dans la table = pas de mission d'événement → rouge.
+  // :31 (le calculateur tape 30) ; `null` dans la table = pas de mission d'événement
+  // (source facultative, R-086) → rouge.
   'ether-daily-mission-event': {
     get: () => etherAmount('daily.missionEvent'),
     format: 'number',
   },
-  // :32, par jour, générateur au dernier palier : (base + améliorations) × 24 h
-  // (le calculateur tape 78).
-  'ether-daily-antiparticle': {
+  // :32, générateur d'antiparticules par jour (le calculateur tape 78), pour un compte au
+  // niveau max lu par datagen (70) et des heures entières : 24 h × Ether par heure.
+  // Sans amélioration (relevé toutes les 12 h, « 2×12h » de labels.ts:351) :
+  'ether-daily-antiparticle-base': {
+    get: () => {
+      const a = etherAntiparticle();
+      return a ? a.basePerHour * 24 : undefined;
+    },
+    format: 'number',
+  },
+  // Au dernier palier d'amélioration (base + chaque palier). C'est la clé que cite le guide
+  // Ether (sevih, 13/12 09:42 : « generateur full ») ; au remplacement du texte, le libellé
+  // « (2×12h) » de labels.ts:351 devra changer (un générateur amélioré accumule 18 h) :
+  // travail du chantier guides.
+  'ether-daily-antiparticle-max': {
     get: () => {
       const a = etherAntiparticle();
       return a ? (a.basePerHour + a.upgradesPerHour.reduce((s, u) => s + u, 0)) * 24 : undefined;

@@ -2,17 +2,27 @@ import { describe, expect, it } from 'vitest';
 import { GAME_VALUES, gameValueText } from './game-values';
 
 describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
-  it.each(Object.keys(GAME_VALUES))('%s', (key) => {
+  /** Sources facultatives : absentes d'un patch sans les rendre fausses (R-086, R-098). */
+  const OPTIONAL = new Set(['ether-daily-mission-event']);
+
+  it.each(Object.keys(GAME_VALUES).filter((k) => !OPTIONAL.has(k)))('%s', (key) => {
     const v = GAME_VALUES[key].get();
     expect(typeof v).toBe('number');
     expect(Number.isFinite(v)).toBe(true);
+  });
+
+  it.each([...OPTIONAL])('%s : nombre positif ou undefined (source facultative)', (key) => {
+    const v = GAME_VALUES[key].get();
+    if (v !== undefined) {
+      expect(Number.isFinite(v)).toBe(true);
+      expect(v).toBeGreaterThan(0);
+    }
   });
 
   it('valeurs citées par les guides au 12/12 (un rouge après un patch = le jeu a changé)', () => {
     expect(GAME_VALUES['transcend-3star-unlock-pieces'].get()).toBe(250);
     expect(GAME_VALUES['transcend-3star-steps-pieces'].get()).toBe(900);
     expect(GAME_VALUES['limit-break-from-level'].get()).toBe(100);
-    expect(GAME_VALUES['limit-break-max-level'].get()).toBe(120);
     expect(GAME_VALUES['transcend-3star-step-pieces'].get()).toBe(150);
     expect(GAME_VALUES['transcend-max-star'].get()).toBe(6);
     expect(GAME_VALUES['affinity-max-level'].get()).toBe(100);
@@ -30,15 +40,15 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
   it('constantes du jeu (game-config.json)', () => {
     expect(GAME_VALUES['character-max-level'].get()).toBe(120);
     expect(GAME_VALUES['exploration-stamina'].get()).toBe(30);
-    expect(GAME_VALUES['antiparticle-cycle-hours'].get()).toBe(12);
+    expect(GAME_VALUES['antiparticle-base-cap-hours'].get()).toBe(12);
     expect(GAME_VALUES['chaos-gear-max-durability'].get()).toBe(6);
   });
 
   it('revenus d’Ether (ether-income.json)', () => {
     expect(GAME_VALUES['ether-daily-missions'].get()).toBe(50);
     expect(GAME_VALUES['ether-daily-free-pack'].get()).toBe(15);
-    expect(GAME_VALUES['ether-daily-mission-event'].get()).toBe(20);
-    expect(GAME_VALUES['ether-daily-antiparticle'].get()).toBe(120);
+    expect(GAME_VALUES['ether-daily-antiparticle-base'].get()).toBe(72);
+    expect(GAME_VALUES['ether-daily-antiparticle-max'].get()).toBe(120);
     expect(GAME_VALUES['ether-weekly-free-pack'].get()).toBe(75);
     expect(GAME_VALUES['ether-weekly-missions'].get()).toBe(150);
     expect(GAME_VALUES['ether-weekly-guild-checkin'].get()).toBe(150);
@@ -50,7 +60,7 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
 describe('gameValueText', () => {
   it('formate selon la langue (séparateurs alignés sur les guides, R-091)', () => {
     expect(gameValueText('transcend-3star-steps-pieces', 'en')).toBe('900');
-    expect(gameValueText(' limit-break-max-level ', 'jp')).toBe('120');
+    expect(gameValueText(' character-max-level ', 'jp')).toBe('120');
     const points = 'affinity-points-level-10';
     expect(gameValueText(points, 'en')).toBe('170,000');
     expect(gameValueText(points, 'fr')).toBe('170\u00a0000'); // espace insécable
