@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { unlockConditionText } from '@/lib/data/unlock-content';
 import { gameValueText } from '@/lib/data/game-values';
+import { LANGS } from '@/lib/i18n/config';
 import BeginnerFaqGuide from './index';
 
 const TAGGED = vi.hoisted(
@@ -37,5 +38,22 @@ describe('beginner-faq — JSON-LD', () => {
     expect(first).toContain(`cost ${gameValueText('transcend-3star-steps-pieces', lang)} pieces`);
     expect(first).toContain(`after ${unlockConditionText('CHAOS_RIFT', lang)}.`);
     expect(first).not.toMatch(/\{[A-Z]+\//);
+  });
+});
+
+describe('beginner-faq — tags V des réponses', () => {
+  // Les réponses citent les pièces de transcendance et les paliers de
+  // Breakthrough par tag : rendues par parseText (strict), jamais en clair.
+  it.each(LANGS)('%s : aucun tag en clair, valeurs rendues', async (lang) => {
+    const html = renderToStaticMarkup(await BeginnerFaqGuide({ lang }));
+    expect(html).not.toMatch(/\{V\//);
+    for (const key of [
+      'transcend-3star-unlock-pieces',
+      'transcend-3star-step-pieces',
+      'transcend-3star-steps-pieces',
+      'gear-tier-main-stat-percent',
+    ]) {
+      expect(html, key).toContain(gameValueText(key, lang));
+    }
   });
 });

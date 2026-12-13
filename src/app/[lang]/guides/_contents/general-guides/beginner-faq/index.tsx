@@ -221,8 +221,8 @@ export default async function BeginnerFaqGuide({ lang }: { lang: Lang }) {
             </QACard>
 
             <QACard accent="violet" question={L(LABELS.pullForDupes)}>
-              <Prose>{L(LABELS.regularHeroesFarm)}</Prose>
-              <p className="text-content-subtle m-0 text-xs">{L(LABELS.transcendSteps)}</p>
+              <Prose>{P(LABELS.regularHeroesFarm)}</Prose>
+              <p className="text-content-subtle m-0 text-xs">{P(LABELS.transcendSteps)}</p>
               <DotList
                 accent="violet"
                 items={[
@@ -396,7 +396,7 @@ export default async function BeginnerFaqGuide({ lang }: { lang: Lang }) {
                 accent="amber"
                 items={[
                   L(LABELS.substatsAtSixStar),
-                  L(LABELS.breakthroughDesc),
+                  P(LABELS.breakthroughDesc),
                   L(LABELS.gemsForSpecialGear),
                 ]}
               />
