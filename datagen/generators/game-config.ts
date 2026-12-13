@@ -43,6 +43,21 @@ export const GAME_CONFIG_KEYS = {
     type: 'int',
     citedBy: 'general-guides/gear/labels.ts « a maximum Durability of 6 »',
   },
+  /** Pièces de héros données pour un doublon 1★, entier. */
+  CHARACTER_PIECE_1: {
+    type: 'int',
+    citedBy: 'general-guides/banner-mileage/index.tsx « { stars: 1, wildcard: 0, heroPiece: 5 } »',
+  },
+  /** Pièces de héros données pour un doublon 2★, entier. */
+  CHARACTER_PIECE_2: {
+    type: 'int',
+    citedBy: 'general-guides/banner-mileage/index.tsx « { stars: 2, wildcard: 1, heroPiece: 10 } »',
+  },
+  /** Pièces de héros données pour un doublon 3★, entier. */
+  CHARACTER_PIECE_3: {
+    type: 'int',
+    citedBy: 'general-guides/terminology/labels.ts « a duplicate 3★ (a dupe) converts into 150 »',
+  },
 } as const satisfies Record<string, GameConfigKeySpec>;
 
 export type GameConfigKey = keyof typeof GAME_CONFIG_KEYS;
