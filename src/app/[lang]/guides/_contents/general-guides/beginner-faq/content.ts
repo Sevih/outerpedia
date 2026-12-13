@@ -839,10 +839,10 @@ export const LABELS = {
   antiparticleGenerator: {
     en: 'Antiparticle Generator',
     jp: '反粒子ジェネレーター',
-    kr: '반입자 발생기',
-    zh: '反粒子发生器',
-    fr: 'Antiparticle Generator',
-    es: 'Antiparticle Generator',
+    kr: '반입자 생성기',
+    zh: '反粒子生成器',
+    fr: "Générateur d'antiparticules",
+    es: 'Generador de Antipartículas',
   },
   maxThisFirst: {
     en: 'Max this first!',
