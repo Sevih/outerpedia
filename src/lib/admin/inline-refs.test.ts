@@ -12,7 +12,18 @@
  * RÉELLE, qui est le seul à pouvoir attraper une clé nouvellement partagée.
  */
 import { describe, expect, it } from 'vitest';
-import { buildInlineRefs, effectRefsFromKeys, type InlineRefs } from './inline-refs';
+import {
+  buildInlineRefs,
+  effectRefsFromKeys,
+  gameValueRefs,
+  unlockRefs,
+  type InlineRefs,
+  type RefItem,
+} from './inline-refs';
+import { GAME_VALUES } from '@/lib/data/game-values';
+import { unlockConditionText } from '@/lib/data/unlock-content';
+import type { UnlockContentData } from '@contracts';
+import { loadDataJson } from '@/lib/data/disk';
 import { checkText, resolveInlineSegments } from '@/lib/parse-text';
 import { getT } from '@/i18n';
 import { gearDisplayNames, getAmuletFamilies, getWeaponFamilies } from '@/lib/data/equipment';
@@ -86,7 +97,7 @@ describe('buildInlineRefs — invariant sur la donnée réelle', () => {
   // Une seule construction : elle lit le glossaire, les persos, les items et les
   // guides sur disque.
   const refs = buildInlineRefs();
-  const lists = Object.entries(refs) as [keyof InlineRefs, { value: string }[]][];
+  const lists = Object.entries(refs) as [keyof InlineRefs, RefItem[]][];
 
   it('les listes ne tournent pas à vide', () => {
     // Sans ça, le test d'unicité passerait sur des listes vides.
@@ -125,9 +136,14 @@ describe('buildInlineRefs — invariant sur la donnée réelle', () => {
       set: 'AS',
       item: 'I-I',
       guide: 'L',
+      unlock: 'U',
+      gameValue: 'V',
     };
     const bad = lists.flatMap(([name, list]) =>
       list
+        // Une valeur du jeu absente du patch est proposée exprès, marquée
+        // « (absent) » (voir `gameValueRefs`) : elle seule peut ne pas rendre.
+        .filter((r) => !(name === 'gameValue' && r.label.endsWith('(absent)')))
         .flatMap((r) => checkText(`{${tag[name]}/${r.value}}`))
         .filter((c) => !c.ok)
         .map((c) => `${name}: {${c.type}/${c.value}} — ${c.reason}`),
@@ -194,6 +210,56 @@ describe('équipement à variantes de classe — une entrée par objet réel', (
         const [check] = checkText(`{${type}/${f.name.en}}`);
         expect(check.ok, `${f.name.en} : nom nu cassé`).toBe(true);
       }
+    }
+  });
+});
+
+/** `{U/…}` : un ContentType par entrée, ceux dont le tag rend une condition. */
+describe('unlockRefs — conditions de déblocage', () => {
+  const refs = unlockRefs();
+  const entries = loadDataJson<UnlockContentData>('generated/unlock-content.json').entries;
+
+  it('chaque ContentType à condition lisible est proposé, une seule fois', () => {
+    const readable = new Set(
+      entries.map((e) => e.contentType).filter((ct) => unlockConditionText(ct, 'en')),
+    );
+    expect(readable.size).toBeGreaterThan(20);
+    expect(new Set(refs.map((r) => r.value))).toEqual(readable);
+    expect(refs).toHaveLength(readable.size);
+  });
+
+  it('libellé : le nom officiel en, le ContentType quand il n’y en a pas', () => {
+    for (const r of refs) {
+      const e = entries.find((x) => x.contentType === r.value);
+      const name = e?.officialName?.en?.trim() || e?.lockScreenName?.en?.trim();
+      expect(r.label, r.value).toBe(name || r.value);
+    }
+  });
+});
+
+/** `{V/…}` : toutes les clés du registre, valeur rendue en en dans le libellé. */
+describe('gameValueRefs — nombres du jeu', () => {
+  it('une entrée par clé du registre, libellé « clé (valeur en) »', () => {
+    const refs = gameValueRefs();
+    expect(refs.map((r) => r.value).sort()).toEqual(Object.keys(GAME_VALUES).sort());
+    const max = refs.find((r) => r.value === 'character-max-level');
+    expect(max?.label).toMatch(/^character-max-level \(\d+\)$/);
+  });
+
+  it('une valeur absente du patch reste proposée, marquée « (absent) », sans planter', () => {
+    const key = 'ether-daily-mission-event';
+    const entry = GAME_VALUES[key];
+    expect(entry).toBeDefined();
+    const get = entry.get;
+    try {
+      entry.get = () => undefined;
+      expect(gameValueRefs().find((r) => r.value === key)?.label).toBe(`${key} (absent)`);
+      entry.get = () => {
+        throw new Error('table changée de forme');
+      };
+      expect(gameValueRefs().find((r) => r.value === key)?.label).toBe(`${key} (absent)`);
+    } finally {
+      entry.get = get;
     }
   });
 });

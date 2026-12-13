@@ -21,6 +21,9 @@ import {
   type GearFamily,
 } from '@/lib/data/equipment';
 import { listGuides } from '@/lib/data/guides';
+import { unlockConditionText } from '@/lib/data/unlock-content';
+import type { UnlockContentData } from '@contracts';
+import { GAME_VALUES, gameValueText } from '@/lib/data/game-values';
 import { STAT_ICON } from '@/lib/stats';
 import { ELEMENT_ORDER } from '@/lib/images';
 
@@ -46,6 +49,10 @@ export interface InlineRefs {
   item: RefItem[];
   /** Cibles de lien guide — `value` = `Titre|/guides/cat/slug`. */
   guide: RefItem[];
+  /** Conditions de déblocage `{U/…}` — `value` = ContentType (`CHAOS_RIFT`). */
+  unlock: RefItem[];
+  /** Nombres du jeu `{V/…}` — `value` = clé du registre `GAME_VALUES`. */
+  gameValue: RefItem[];
 }
 
 const byLabel = (a: RefItem, b: RefItem) => a.label.localeCompare(b.label);
@@ -117,6 +124,44 @@ function effectRefs(side: 'buff' | 'debuff'): RefItem[] {
     if (sk.slice(0, sep) === side) keys.add(sk.slice(sep + 1));
   }
   return effectRefsFromKeys(keys, (key) => resolveEffectKey(side, key));
+}
+
+/**
+ * Conditions de déblocage proposables : un ContentType par entrée, celles dont
+ * `unlockConditionText` rend un texte (le tag les accepte ; les autres
+ * s'afficheraient en rouge). Libellé : le nom officiel en (repli : écran de
+ * verrouillage, puis le ContentType) ; plusieurs ContentType partagent un nom
+ * (« Arena » : MAIN_MENU_PVP et PVP), le picker montre la `value` à côté.
+ */
+export function unlockRefs(): RefItem[] {
+  const out: RefItem[] = [];
+  for (const e of loadDataJson<UnlockContentData>('generated/unlock-content.json').entries) {
+    if (!unlockConditionText(e.contentType, 'en')) continue;
+    const label = e.officialName?.en?.trim() || e.lockScreenName?.en?.trim() || e.contentType;
+    out.push({ value: e.contentType, label });
+  }
+  return dedupeByValue(out).sort((a, b) => byLabel(a, b) || a.value.localeCompare(b.value));
+}
+
+/**
+ * Nombres du jeu proposables : TOUTES les clés du registre, libellé = la clé et
+ * la valeur rendue en en (« character-max-level (120) »), pour voir ce qu'on
+ * insère. Une valeur absente du patch (ex. `ether-daily-mission-event` sans
+ * mission d'événement) reste proposée, marquée « (absent) » : le tag existe,
+ * il rendra quand la table la reprendra.
+ */
+export function gameValueRefs(): RefItem[] {
+  return Object.keys(GAME_VALUES)
+    .map((key) => {
+      let text: string | undefined;
+      try {
+        text = gameValueText(key, 'en');
+      } catch {
+        text = undefined;
+      }
+      return { value: key, label: `${key} (${text ?? 'absent'})` };
+    })
+    .sort((a, b) => a.value.localeCompare(b.value));
 }
 
 /** Toutes les listes d'autocomplétion (clés EN). Server-only. */
@@ -199,5 +244,7 @@ export function buildInlineRefs(): InlineRefs {
       .sort(byLabel),
     item,
     guide,
+    unlock: unlockRefs(),
+    gameValue: gameValueRefs(),
   };
 }

@@ -26,6 +26,8 @@ export const TOKENS = [
   { type: 'I-T', label: 'Talisman', refsKey: 'talisman' },
   { type: 'AS', label: 'Set', refsKey: 'set' },
   { type: 'L', label: 'Link', refsKey: 'guide' },
+  { type: 'U', label: 'Unlock', refsKey: 'unlock' },
+  { type: 'V', label: 'Value', refsKey: 'gameValue' },
 ];
 export const SK_SLOTS = ['S1', 'S2', 'S3', 'Passive', 'Chain'];
 const MAX_OPTIONS = 60;
