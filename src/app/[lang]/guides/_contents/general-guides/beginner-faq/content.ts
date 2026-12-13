@@ -277,9 +277,9 @@ export const LABELS = {
   dps: { en: 'DPS', jp: 'DPS', kr: 'DPS', zh: 'DPS', fr: 'DPS', es: 'DPS' },
   dpsLine: {
     en: '{P/Ame} {P/Rey} {P/Rin} {P/Vlada} from the Start Dash banner, and {P/Demiurge Luna} from the Demiurge Contract or a Selector.',
-    jp: 'スタートダッシュバナーの{P/Ame} {P/Rey} {P/Rin} {P/Vlada}、そしてデミウルゴス契約やセレクターから入手できる{P/Demiurge Luna}。',
-    kr: '스타트 대시 배너의 {P/Ame} {P/Rey} {P/Rin} {P/Vlada}, 그리고 데미우르고스 계약이나 선택권으로 얻는 {P/Demiurge Luna}.',
-    zh: '来自新手冲刺卡池的{P/Ame} {P/Rey} {P/Rin} {P/Vlada}，以及通过创世之神契约或选择箱获得的{P/Demiurge Luna}。',
+    jp: '選抜スカウトの{P/Ame} {P/Rey} {P/Rin} {P/Vlada}、そしてデミウルゴス契約やセレクターから入手できる{P/Demiurge Luna}。',
+    kr: '선별 동료 영입의 {P/Ame} {P/Rey} {P/Rin} {P/Vlada}, 그리고 데미우르고스 계약이나 선택권으로 얻는 {P/Demiurge Luna}.',
+    zh: '来自甄选招募的{P/Ame} {P/Rey} {P/Rin} {P/Vlada}，以及通过创世之神契约或选择箱获得的{P/Demiurge Luna}。',
     fr: '{P/Ame} {P/Rey} {P/Rin} {P/Vlada} depuis la Start Dash Banner, et {P/Demiurge Luna} via le Demiurge Contract ou un sélecteur.',
     es: '{P/Ame} {P/Rey} {P/Rin} {P/Vlada} del banner Start Dash, y {P/Demiurge Luna} del Contrato Demiurgo o un Selector.',
   },
