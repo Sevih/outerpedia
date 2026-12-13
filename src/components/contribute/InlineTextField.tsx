@@ -133,7 +133,8 @@ export function InlineTextField({
   };
 
   const pick = (item: RefItem) => {
-    if (!picker) return;
+    // Une ref `disabled` (valeur du jeu absente de ce patch) se montre sans s'insérer (R-103).
+    if (!picker || item.disabled) return;
     // Skill : valeur = perso, on suffixe le slot choisi (Nom|S2).
     if (picker.type === 'SK') insert('SK', `${item.value}|${skSlot}`);
     else insert(picker.type, item.value);
@@ -209,7 +210,9 @@ export function InlineTextField({
                   key={o.value}
                   type="button"
                   onClick={() => pick(o)}
-                  className="hover:bg-surface-overlay text-content flex w-full items-center justify-between gap-2 rounded px-2 py-1 text-left text-xs"
+                  disabled={o.disabled}
+                  aria-disabled={o.disabled}
+                  className="enabled:hover:bg-surface-overlay text-content flex w-full items-center justify-between gap-2 rounded px-2 py-1 text-left text-xs disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <span className="truncate">{o.label}</span>
                   <span className="text-content-subtle text-2xs shrink-0 font-mono">{o.value}</span>
