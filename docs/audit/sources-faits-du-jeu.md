@@ -264,6 +264,17 @@ episodes.length`) est au site. Terminus Isle reste dans `game-config.json`.
   (subOptionLevels) ») : `subOptionLevels` `{ maxYellow: 4, maxYellowSubstats: 1, randomCap: [4, 3, 3,
 3] }`.
 
+## Étape 3 : derniers chiffres des guides (13/12, sevih 12:23 « Finir d'abord »)
+
+- `game-config.json` : `CHARACTER_PIECE_1`, `CHARACTER_PIECE_2`, `CHARACTER_PIECE_3` (5, 10 et 150 pièces pour un doublon
+  1★, 2★, 3★ ; guides banner-mileage et terminology). `CHARACTER_PIECE_PICKUP` (150) n'est pas pris : aucun guide ne
+  le cite.
+- `hero-growth.json` : `eeAffinityLevel`, le niveau d'affinité qui débloque l'EE (`ItemTemplet.TrustLevelLimit`,
+  commun aux 132 `ITS_EQUIP_EXCLUSIVE` : 10). Le build lève si les valeurs divergent.
+- `stamina-costs.json` : `specialRequestLimit`, mode → stage → `{ dailyLimit, bosses }` (`DungeonTemplet.LimitCount`
+  par boss, `LimitType` 1 = par jour). En 1.11.802, seul le stage 13 est limité : 6 entrées pour chacun des 5 boss, dans
+  les deux modes ; avec 16 Stamina, 5 × 6 × 16 = 480 par jour (« 480 Stamina/day » du guide), calcul laissé au site.
+
 ## Bilan
 
 | Famille                        | Source trouvée                                                                             | Sortie                                                                  |
