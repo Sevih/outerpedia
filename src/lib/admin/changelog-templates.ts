@@ -16,7 +16,10 @@
  *     full skills and stats. » — 8, plus 1 avec « …, stats and exclusive
  *     equipment. » ; le titre est le nom seul sur les 9.
  *   - `guide` (17) : « Dimensional Singularity Strategy Guide vs <Boss>. » — 14,
- *     titre = le boss.
+ *     titre = le boss. Depuis 12/2026, la catégorie se choisit d'abord (aucune
+ *     d'office, remarque de Sevih du 13/12) : le guide de cette catégorie pose
+ *     nom et slug, le chemin devient `/guides/<catégorie>/<slug>`, la puce suit
+ *     la catégorie (`guideLead`).
  *   - `update` (30) : « <Guide> <Mode> Guide updated for <Mois AAAA> version. »
  *     — 10 mot pour mot (6 Joint Challenge, 4 Guild Raid), 13 à la casse près
  *     (3 « world boss guide »), 28 dans la famille « updated for <mois> » ;
@@ -33,6 +36,11 @@
 import { LANGS, type Lang } from '@/lib/i18n/config';
 import type { LocalizedText } from '@contracts';
 import type { ChangelogEntry, ChangelogLink, ChangelogType } from '@/lib/data/changelog';
+import {
+  GUIDE_CATEGORIES,
+  GUIDE_CATEGORY_SLUGS,
+  type GuideCategorySlug,
+} from '@/lib/data/guide-categories';
 
 /** La sorte de lien d'une entrée ; vide = aucun lien. */
 export type ChangelogLinkKind = '' | ChangelogLink['kind'];
@@ -72,9 +80,10 @@ export interface TemplateOption {
  *   - `month`     : saisi, prérempli du mois courant (« October 2026 ») ;
  *   - `character` : un perso du roster — l'appelant en tire le nom par langue,
  *     le slug, et la présence d'un équipement exclusif ;
- *   - `guide`     : saisi comme un `text`, ou pris parmi les guides des modes
- *     du gabarit (`UPDATE_MODES`) que l'appelant propose — le choix pose
- *     aussi le mode et le slug.
+ *   - `guide`     : saisi comme un `text`, ou pris parmi les guides que
+ *     l'appelant propose — ceux des modes (`UPDATE_MODES`) pour « Mise à
+ *     jour », ceux de la catégorie choisie pour « Guide » ; le choix pose aussi
+ *     le mode (ou la catégorie) et le slug.
  */
 export interface TemplateField {
   key: string;
@@ -130,6 +139,31 @@ export const CHARACTER_SCOPE = {
   ee: 'skills, stats and exclusive equipment',
 } as const;
 
+/**
+ * La puce d'un nouveau guide, selon sa catégorie : la formule de l'historique
+ * pour la Singularité (« Dimensional Singularity Strategy Guide vs <Boss>. »,
+ * 14 entrées), sinon celle des entrées récentes (« New Chaos Rift guide for
+ * <Guide>… », 12/2026), au libellé anglais de la catégorie.
+ */
+export function guideLead(category: GuideCategorySlug): string {
+  return category === 'dimensional-singularity'
+    ? 'Dimensional Singularity Strategy Guide vs'
+    : `New ${GUIDE_CATEGORIES[category].label.en} guide for`;
+}
+
+/**
+ * Le champ Catégorie du gabarit « Guide » : les catégories du site
+ * (`GUIDE_CATEGORIES`, la source du site), dans l'ordre de la landing. Le choix
+ * pose la puce (`lead`) ; le chemin se bâtit de la catégorie et du slug.
+ */
+const GUIDE_CATEGORY_OPTIONS: readonly TemplateOption[] = [...GUIDE_CATEGORY_SLUGS]
+  .sort((a, b) => GUIDE_CATEGORIES[a].order - GUIDE_CATEGORIES[b].order)
+  .map((slug) => ({
+    value: slug,
+    label: GUIDE_CATEGORIES[slug].label.en,
+    set: { lead: guideLead(slug) },
+  }));
+
 /** Dans l'ordre des boutons de quick ; « Manuel » est l'entrée vierge. */
 export const CHANGELOG_TEMPLATES: readonly ChangelogTemplate[] = [
   {
@@ -157,10 +191,16 @@ export const CHANGELOG_TEMPLATES: readonly ChangelogTemplate[] = [
     label: 'Guide',
     type: 'guide',
     title: '{guide}',
-    content: ['Dimensional Singularity Strategy Guide vs {guide}.'],
-    link: { kind: 'guide', value: '/guides/dimensional-singularity/{slug}' },
+    content: ['{lead} {guide}.'],
+    link: { kind: 'guide', value: '/guides/{category}/{slug}' },
     fields: [
-      { key: 'guide', label: 'Boss', kind: 'text', placeholder: 'Chimera' },
+      {
+        key: 'category',
+        label: 'Catégorie',
+        kind: 'choice',
+        options: [{ value: '', label: '— choisir —' }, ...GUIDE_CATEGORY_OPTIONS],
+      },
+      { key: 'guide', label: 'Guide', kind: 'guide', placeholder: 'Chercher un guide…' },
       { key: 'slug', label: 'Slug du guide', kind: 'text', placeholder: 'chimera' },
     ],
   },

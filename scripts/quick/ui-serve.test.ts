@@ -10104,6 +10104,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     today: string;
     roster: { id: string; name: string; slug: string }[];
     guides: { name: string; mode: string; category: string; slug: string; hidden: boolean }[];
+    catalog?: { name: string; category: string; slug: string; hidden: boolean }[];
     templates: { id: string; label: string; type: string; fields: Field[] }[];
     types: { value: string; label: string }[];
     linkKinds: { value: string; label: string }[];
@@ -11016,6 +11017,104 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     await page.settle();
     expect(page.fills.at(-1)).toBe(
       'template=update&guide=Nouveau boss&mode=Joint Challenge&month=October 2026&slug=',
+    );
+  });
+
+  it('le gabarit « Guide » : la catégorie d’abord (aucune d’office), ses guides sous le champ Guide, le choix pose catégorie et slug', async () => {
+    const CATALOG = [
+      { name: 'S1 Very Hard 1-5 : Gustav', category: 'adventure', slug: 's1vh-1-5', hidden: false },
+      {
+        name: 'S1 Very Hard 6-5 : Deckard & Maxwell',
+        category: 'adventure',
+        slug: 's1vh-6-5',
+        hidden: true,
+      },
+      { name: 'Deckard & Maxwell', category: 'chaos-rift', slug: 'deckard-maxwell', hidden: false },
+      { name: 'Chimera', category: 'dimensional-singularity', slug: 'chimera', hidden: false },
+    ];
+    const GUIDE = {
+      id: 'guide',
+      label: 'Guide',
+      type: 'guide',
+      fields: [
+        field({
+          key: 'category',
+          label: 'Catégorie',
+          kind: 'choice',
+          value: '',
+          options: [
+            { value: '', label: '— choisir —' },
+            { value: 'adventure', label: 'Adventure' },
+            { value: 'chaos-rift', label: 'Chaos Rift' },
+            { value: 'dimensional-singularity', label: 'Dimensional Singularity' },
+          ],
+        }),
+        field({ key: 'guide', label: 'Guide', kind: 'guide', placeholder: 'Chercher un guide…' }),
+        field({ key: 'slug', label: 'Slug du guide', placeholder: 'chimera' }),
+      ],
+    };
+    const page = await journal({
+      state: { catalog: CATALOG, templates: [...disk().templates, GUIDE] },
+    });
+    page.template('Guide').click();
+    const form = page.el('j-form');
+    const category = form.querySelector('[data-v="category"]') as HTMLSelectElement;
+    const guide = form.querySelector('[data-v="guide"]') as HTMLInputElement;
+    const slug = form.querySelector('[data-v="slug"]') as HTMLInputElement;
+    const results = form.querySelector('.results') as HTMLElement;
+    const win = guide.ownerDocument.defaultView as unknown as typeof globalThis;
+    const names = () => page.texts(results, '[data-g] > span:first-child');
+
+    // Aucune catégorie d'office, plus de chemin figé.
+    expect(category.tagName).toBe('SELECT');
+    expect(category.value).toBe('');
+    expect(form.textContent).not.toMatch(/dimensional-singularity\//);
+
+    // Sans catégorie : la recherche porte sur tous les guides du site (le nom
+    // qui commence par la saisie d'abord).
+    page.type(guide, 'deck');
+    expect(names()).toEqual(['Deckard & Maxwell', 'S1 Very Hard 6-5 : Deckard & Maxwell']);
+
+    // La catégorie choisie : guide et slug se vident, la liste entière de ses guides s'ouvre.
+    slug.value = 'reste';
+    category.value = 'adventure';
+    category.dispatchEvent(new win.Event('change', { bubbles: true }));
+    expect(guide.value).toBe('');
+    expect(slug.value).toBe('');
+    expect(results.hidden).toBe(false);
+    expect(page.texts(results, '[data-g]')).toEqual([
+      'S1 Very Hard 1-5 : GustavAdventures1vh-1-5',
+      'S1 Very Hard 6-5 : Deckard & MaxwellAdventurecachés1vh-6-5',
+    ]);
+    // La saisie filtre dans la catégorie seulement.
+    page.type(guide, 'deck');
+    expect(names()).toEqual(['S1 Very Hard 6-5 : Deckard & Maxwell']);
+
+    // Un choix pose nom, catégorie et slug, et la liste se ferme.
+    (results.querySelector('[data-g]') as HTMLElement).click();
+    expect(results.hidden).toBe(true);
+    expect(
+      [...form.querySelectorAll<HTMLInputElement>('[data-v]')].map((f) => [f.dataset.v, f.value]),
+    ).toEqual([
+      ['category', 'adventure'],
+      ['guide', 'S1 Very Hard 6-5 : Deckard & Maxwell'],
+      ['slug', 's1vh-6-5'],
+    ]);
+
+    // Sans catégorie, un guide pris dans tout le site pose aussi sa catégorie.
+    page.template('Guide').click();
+    page.template('Guide').click();
+    const again = page.el('j-form').querySelector('[data-v="guide"]') as HTMLInputElement;
+    page.type(again, 'chim');
+    (page.el('j-form').querySelector('.results [data-g]') as HTMLElement).click();
+    expect(
+      (page.el('j-form').querySelector('[data-v="category"]') as HTMLSelectElement).value,
+    ).toBe('dimensional-singularity');
+    (page.el('j-form').querySelector('[data-act="pose"]') as HTMLElement).click();
+    await page.settle();
+    await page.settle();
+    expect(page.fills.at(-1)).toBe(
+      'template=guide&category=dimensional-singularity&guide=Chimera&slug=chimera',
     );
   });
 

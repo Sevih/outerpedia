@@ -163,6 +163,7 @@ import type {
 import type { ShopPrioritiesEditData } from '@/lib/admin/shop-priorities-store';
 import type { InlineRefs } from '@/lib/admin/inline-refs';
 import { listGuides, type Guide } from '@/lib/data/guides';
+import { GUIDE_CATEGORIES } from '@/lib/data/guide-categories';
 import { singularityExCombos } from '@/lib/data/singularity';
 import {
   monsterKitCards,
@@ -5082,7 +5083,7 @@ describe('changelogState — le fichier, le roster, les gabarits et les libellé
     const { templates } = changelogState(disk);
     expect(templates.map((t) => [t.id, t.label, t.type, t.fields.map((f) => f.key)])).toEqual([
       ['character', 'Perso', 'character', ['name', 'scope']],
-      ['guide', 'Guide', 'guide', ['guide', 'slug']],
+      ['guide', 'Guide', 'guide', ['category', 'guide', 'slug']],
       ['update', 'Mise à jour', 'update', ['guide', 'mode', 'month', 'slug']],
       ['feature', 'Page / outil', 'feature', []],
       ['news', 'News', 'news', []],
@@ -5135,6 +5136,38 @@ describe('changelogState — le fichier, le roster, les gabarits et les libellé
         .templates.find((t) => t.id === 'update')
         ?.fields.find((f) => f.key === 'month')?.value,
     ).toBe('January 2027');
+  });
+
+  it('les guides du gabarit « Guide » : tous ceux du site, par catégorie de la landing puis par nom, cachés compris', () => {
+    const { catalog } = changelogState(disk);
+    const all = listGuides();
+    expect(catalog).toHaveLength(all.length);
+    const order = (c: string) => GUIDE_CATEGORIES[c as keyof typeof GUIDE_CATEGORIES].order;
+    const orders = catalog.map((g) => order(g.category));
+    expect(orders).toEqual([...orders].sort((a, b) => a - b));
+    for (const c of new Set(catalog.map((g) => g.category))) {
+      const names = catalog.filter((g) => g.category === c).map((g) => g.name);
+      expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+    }
+    expect(
+      catalog.find((g) => g.slug === 'chimera' && g.category === 'dimensional-singularity'),
+    ).toEqual({
+      name: 'Chimera',
+      category: 'dimensional-singularity',
+      slug: 'chimera',
+      hidden: false,
+    });
+    expect(catalog.filter((g) => g.hidden).length).toBe(all.filter((g) => g.hidden).length);
+  });
+
+  it('le gabarit « Guide » : la catégorie d’abord, vide d’office, puis le guide et son slug', () => {
+    const guide = changelogState(disk).templates.find((t) => t.id === 'guide');
+    const category = guide?.fields.find((f) => f.key === 'category');
+    expect(category?.kind).toBe('choice');
+    expect(category?.value).toBe('');
+    expect(category?.options[0]).toEqual({ value: '', label: '— choisir —' });
+    expect(category?.options.map((o) => o.value)).toContain('dimensional-singularity');
+    expect(guide?.fields.find((f) => f.key === 'guide')?.kind).toBe('guide');
   });
 
   it('les guides du gabarit « Mise à jour » : ceux des trois modes, nom sans le suffixe, cachés compris', () => {
@@ -5281,6 +5314,25 @@ describe('fillChangelogTemplate — un gabarit rempli par le serveur', () => {
     // Ce qui n'est pas une chaîne est ignoré, pas écrit « [object Object] ».
     expect(filled('update', { guide: { en: 'x' }, slug: 7 }).title).toEqual({ en: '{guide}' });
     expect(filled('update', null).title).toEqual({ en: '{guide}' });
+  });
+
+  it('Guide : la catégorie choisie bâtit le chemin ; sans elle, le lien garde {category}', () => {
+    expect(
+      filled('guide', {
+        category: 'adventure',
+        guide: 'S1 Very Hard 1-5 : Gustav',
+        slug: 's1vh-1-5',
+      }),
+    ).toMatchObject({
+      type: 'guide',
+      title: { en: 'S1 Very Hard 1-5 : Gustav' },
+      link: { kind: 'guide', value: '/guides/adventure/s1vh-1-5' },
+      date: TODAY,
+    });
+    expect(filled('guide', { guide: 'Chimera', slug: 'chimera' }).link).toEqual({
+      kind: 'guide',
+      value: '/guides/{category}/chimera',
+    });
   });
 
   it('Manuel : une entrée vierge, datée du jour', () => {

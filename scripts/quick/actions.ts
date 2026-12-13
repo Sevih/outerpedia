@@ -1178,10 +1178,31 @@ function updateGuides() {
 }
 
 /**
+ * Les guides que le gabarit « Guide » propose sous son champ Guide, filtrés
+ * par la page sur la catégorie choisie : tous les guides du site, cachés
+ * compris et marqués (un guide neuf l'est souvent encore), dans l'ordre des
+ * catégories de la landing puis par nom. Le nom est le titre anglais du
+ * `meta.json` ; un choix pose nom, catégorie et slug.
+ */
+function changelogGuides() {
+  const order = (c: string) =>
+    GUIDE_CATEGORIES[c as keyof typeof GUIDE_CATEGORIES]?.order ?? Number.MAX_SAFE_INTEGER;
+  return listGuides()
+    .map((g) => ({
+      name: g.title[DEFAULT_LANG] ?? g.slug,
+      category: g.category,
+      slug: g.slug,
+      hidden: Boolean(g.hidden),
+    }))
+    .sort((a, b) => order(a.category) - order(b.category) || a.name.localeCompare(b.name));
+}
+
+/**
  * L'onglet « Journal du site » : `changelog.json` tel que le disque le porte,
  * dans l'ordre du fichier, le jour UTC, le roster (id, nom complet anglais,
  * slug — la recherche du gabarit Perso et du lien d'une entrée), les guides du
- * gabarit « Mise à jour » (`updateGuides`), les gabarits avec leurs champs
+ * gabarit « Mise à jour » (`updateGuides`) et ceux du gabarit « Guide »
+ * (`catalog`, `changelogGuides`), les gabarits avec leurs champs
  * préremplis au jour, et les libellés des types et des sortes de lien : la
  * page n'en recopie aucun.
  *
@@ -1198,6 +1219,7 @@ export function changelogState(disk: ChangelogDisk = CHANGELOG_DISK) {
       .map((c) => ({ id: c.id, name: characterDisplayName(c), slug: slugForId(c.id) ?? '' }))
       .sort((a, b) => a.name.localeCompare(b.name)),
     guides: updateGuides(),
+    catalog: changelogGuides(),
     templates: CHANGELOG_TEMPLATES.map((t) => {
       const defaults = templateDefaults(t, today);
       return {

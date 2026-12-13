@@ -6,12 +6,14 @@
 import { describe, expect, it } from 'vitest';
 import { LANGS } from '@/lib/i18n/config';
 import type { ChangelogEntry } from '@/lib/data/changelog';
+import { GUIDE_CATEGORIES, GUIDE_CATEGORY_SLUGS } from '@/lib/data/guide-categories';
 import {
   CHANGELOG_LINK_KINDS,
   CHANGELOG_TEMPLATES,
   CHANGELOG_TYPES,
   CHARACTER_SCOPE,
   fillTemplate,
+  guideLead,
   monthLabel,
   templateDefaults,
   unfilledFields,
@@ -107,7 +109,8 @@ describe('templateDefaults — ce que le formulaire montre prérempli', () => {
     expect(templateDefaults(template('character'), TODAY)).toEqual({
       scope: CHARACTER_SCOPE.base,
     });
-    expect(templateDefaults(template('guide'), TODAY)).toEqual({});
+    // « — choisir — » d'abord : aucune catégorie de guide d'office (Sevih, 13/12).
+    expect(templateDefaults(template('guide'), TODAY)).toEqual({ category: '' });
     expect(templateDefaults(template('manual'), TODAY)).toEqual({});
   });
 });
@@ -210,13 +213,55 @@ describe('fillTemplate — chaque gabarit se remplit', () => {
     ).toBe('/guides/world-boss/drakhan');
   });
 
-  it('Guide : le boss en titre, la puce de la Singularité, son chemin', () => {
-    expect(fillTemplate(template('guide'), { guide: ' Chimera ', slug: 'chimera' })).toEqual({
+  it('Guide : la Singularité garde sa puce, le chemin suit la catégorie', () => {
+    const t = template('guide');
+    expect(
+      fillTemplate(t, { category: 'dimensional-singularity', guide: ' Chimera ', slug: 'chimera' }),
+    ).toEqual({
       type: 'guide',
       title: { en: 'Chimera' },
       content: ['Dimensional Singularity Strategy Guide vs Chimera.'],
       link: { kind: 'guide', value: '/guides/dimensional-singularity/chimera' },
     });
+    expect(
+      fillTemplate(t, {
+        category: 'chaos-rift',
+        guide: 'Deckard & Maxwell',
+        slug: 'deckard-maxwell',
+      }),
+    ).toEqual({
+      type: 'guide',
+      title: { en: 'Deckard & Maxwell' },
+      content: [`New ${GUIDE_CATEGORIES['chaos-rift'].label.en} guide for Deckard & Maxwell.`],
+      link: { kind: 'guide', value: '/guides/chaos-rift/deckard-maxwell' },
+    });
+  });
+
+  it('Guide : le menu Catégorie est celui du site, dans l’ordre de la landing, sans choix d’office', () => {
+    const field = template('guide').fields.find((f) => f.key === 'category');
+    const slugs = [...GUIDE_CATEGORY_SLUGS].sort(
+      (a, b) => GUIDE_CATEGORIES[a].order - GUIDE_CATEGORIES[b].order,
+    );
+    expect(field?.kind).toBe('choice');
+    expect(field?.options?.map((o) => o.value)).toEqual(['', ...slugs]);
+    expect(field?.options?.slice(1).map((o) => o.label)).toEqual(
+      slugs.map((c) => GUIDE_CATEGORIES[c].label.en),
+    );
+    // Plus aucun chemin figé dans le gabarit.
+    expect(template('guide').link.value).toBe('/guides/{category}/{slug}');
+    for (const c of slugs) expect(guideLead(c)).not.toMatch(/\{/);
+  });
+
+  it('Guide : sans catégorie, rien ne se devine — le lien et la puce gardent leurs champs', () => {
+    const t = template('guide');
+    const filled = fillTemplate(t, {
+      ...templateDefaults(t, TODAY),
+      guide: 'Chimera',
+      slug: 'chimera',
+    });
+    expect(filled.link.value).toBe('/guides/{category}/chimera');
+    expect(filled.content).toEqual(['{lead} Chimera.']);
+    expect(unfilledFields(entryOf(filled))).toEqual(['lead', 'category']);
   });
 
   it('Page / outil, News, Correctif, Manuel : le type et la sorte de lien, sans texte', () => {

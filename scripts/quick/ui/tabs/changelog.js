@@ -6,7 +6,8 @@ import { heroTile } from '../hero-tile.mjs';
 
 // `/api/changelog/state` : le fichier curé dans son ordre, le jour UTC, le
 // roster (id, nom anglais, slug), les guides du gabarit « Mise à jour » (nom,
-// mode, catégorie, slug, caché), les gabarits et leurs champs préremplis, les
+// mode, catégorie, slug, caché), ceux du gabarit « Guide » (`catalog` : tous
+// les guides, nom, catégorie, slug, caché), les gabarits et leurs champs préremplis, les
 // libellés des types et des sortes de lien, les langues (`file` : l'ordre du
 // fichier ; `shown` : celui de l'écran).
 let data = {
@@ -14,6 +15,7 @@ let data = {
   today: '',
   roster: [],
   guides: [],
+  catalog: [],
   templates: [],
   types: [],
   linkKinds: [],
@@ -493,42 +495,72 @@ function suggest(input, on = true) {
   box.hidden = !hits.length;
 }
 
+/** Le menu Catégorie du formulaire ouvert (gabarit « Guide »), s'il en a un. */
+const categoryField = () => $('j-form').querySelector('select[data-v="category"]');
+
 /**
- * Les guides du gabarit « Mise à jour » dont un mot du nom (ou du slug)
- * commence par la saisie, ceux dont le nom commence par elle d'abord.
+ * Les guides que le champ Guide propose : avec un menu Catégorie (« Guide »),
+ * ceux du site (`catalog`) dans la catégorie choisie, tous tant qu'il n'y en a
+ * pas ; sinon ceux des modes de « Mise à jour » (`guides`).
  */
-function guideHits(q) {
-  const starts = (g) => Number(!g.name.toLowerCase().startsWith(q));
-  const words = (g) => [...g.name.toLowerCase().split(/[\s'’-]+/), ...g.slug.split('-')];
-  return q
-    ? data.guides
-        .filter((g) => words(g).some((w) => w.startsWith(q)) || g.name.toLowerCase().startsWith(q))
-        .sort((a, b) => starts(a) - starts(b))
-        .slice(0, MAX_HITS)
-    : [];
+function guidePool() {
+  const cat = categoryField();
+  if (!cat) return data.guides;
+  return cat.value ? data.catalog.filter((g) => g.category === cat.value) : data.catalog;
 }
 
-/** La liste de suggestions sous le champ Guide du gabarit « Mise à jour ». */
+/** Ce que la suggestion dit du guide : son mode, ou le libellé de sa catégorie. */
+const guideWhere = (g) =>
+  g.mode ??
+  form?.fields.find((f) => f.key === 'category')?.options.find((o) => o.value === g.category)
+    ?.label ??
+  g.category;
+
+/**
+ * Les guides proposés dont un mot du nom (ou du slug) commence par la saisie,
+ * ceux dont le nom commence par elle d'abord. Une catégorie choisie et rien de
+ * saisi : tous les guides de la catégorie, pour choisir dans la liste.
+ */
+function guideHits(q) {
+  const pool = guidePool();
+  const starts = (g) => Number(!g.name.toLowerCase().startsWith(q));
+  const words = (g) => [...g.name.toLowerCase().split(/[\s'’-]+/), ...g.slug.split('-')];
+  if (!q) return categoryField()?.value ? pool : [];
+  return pool
+    .filter((g) => words(g).some((w) => w.startsWith(q)) || g.name.toLowerCase().startsWith(q))
+    .sort((a, b) => starts(a) - starts(b))
+    .slice(0, MAX_HITS);
+}
+
+/** Un guide de la liste par sa clé `catégorie/slug` (celle de `data-g`). */
+const guideKey = (g) => `${g.category}/${g.slug}`;
+
+/** La liste de suggestions sous le champ Guide (« Mise à jour », « Guide »). */
 function suggestGuides(input, on = true) {
   const box = input.parentElement.querySelector('.results');
   const hits = on ? guideHits(input.value.trim().toLowerCase()) : [];
   box.innerHTML = hits
     .map(
       (g) =>
-        `<div data-g="${esc(data.guides.indexOf(g))}"><span>${esc(g.name)}</span><span class="lbl">${esc(g.mode)}</span>${g.hidden ? '<span class="badge off">caché</span>' : ''}<span class="lbl mono">${esc(g.slug)}</span></div>`,
+        `<div data-g="${esc(guideKey(g))}"><span>${esc(g.name)}</span><span class="lbl">${esc(guideWhere(g))}</span>${g.hidden ? '<span class="badge off">caché</span>' : ''}<span class="lbl mono">${esc(g.slug)}</span></div>`,
     )
     .join('');
   box.hidden = !hits.length;
 }
 
-/** Un guide choisi : il pose nom, mode et slug ; le mois garde sa valeur. */
+/**
+ * Un guide choisi : il pose nom, mode (« Mise à jour ») ou catégorie
+ * (« Guide ») et slug ; le mois garde sa valeur.
+ */
 function pickGuide(g) {
+  if (!g) return;
   const set = (key, value) => {
     const el = $('j-form').querySelector(`[data-v="${key}"]`);
-    if (el) el.value = value;
+    if (el && value !== undefined) el.value = value;
   };
   set('guide', g.name);
   set('mode', g.mode);
+  set('category', g.category);
   set('slug', g.slug);
   // Le focus revient au champ : Entrée pose alors l'entrée.
   const input = $('j-form').querySelector('[data-guide]');
@@ -692,9 +724,10 @@ async function translate(r) {
 /**
  * Le formulaire du gabarit choisi, sous les boutons : la recherche du roster
  * pour Perso (le choix pose l'entrée), sinon un champ par champ du gabarit,
- * préremplis par le serveur, et « Poser l'entrée ». Un champ `guide` (« Mise à
- * jour ») propose sous lui les guides servis : un choix pose nom, mode et slug,
- * une saisie libre reste possible.
+ * préremplis par le serveur, et « Poser l'entrée ». Un champ `guide` propose
+ * sous lui les guides servis — ceux des modes pour « Mise à jour », ceux de la
+ * catégorie choisie pour « Guide » : un choix pose nom, mode ou catégorie, et
+ * slug ; une saisie libre reste possible, le chemin aussi, dans l'entrée posée.
  */
 function renderForm() {
   for (const b of $('j-templates').children)
@@ -783,6 +816,25 @@ $('j-form').oninput = (e) => {
   if (e.target.hasAttribute('data-pick')) suggest(e.target);
   if (e.target.hasAttribute('data-guide')) suggestGuides(e.target);
 };
+// Une autre catégorie : le guide et le slug d'avant n'en sont plus, ils se
+// vident, et la liste de ses guides s'ouvre sous le champ Guide.
+$('j-form').onchange = (e) => {
+  if (e.target !== categoryField()) return;
+  const input = $('j-form').querySelector('[data-guide]');
+  const slug = $('j-form').querySelector('[data-v="slug"]');
+  if (input) input.value = '';
+  if (slug) slug.value = '';
+  if (!input) return;
+  input.focus();
+  suggestGuides(input);
+};
+// Le champ Guide VIDE d'une catégorie choisie montre ses guides dès le focus
+// (rempli, il vient d'un choix : `pickGuide` y rend le focus, liste fermée).
+$('j-form').addEventListener('focusin', (e) => {
+  const input = e.target;
+  if (input.hasAttribute?.('data-guide') && !input.value && categoryField()?.value)
+    suggestGuides(input);
+});
 $('j-form').onkeydown = (e) => {
   if (e.key !== 'Enter' || e.isComposing || !form) return;
   // Entrée : la première suggestion du roster, ou l'entrée posée. Dans le
@@ -806,7 +858,7 @@ $('j-form').onclick = (e) => {
   const hit = e.target.closest('.results [data-id]');
   const guide = e.target.closest('.results [data-g]');
   if (hit) pose(form.id, { character: hit.dataset.id });
-  else if (guide) pickGuide(data.guides[Number(guide.dataset.g)]);
+  else if (guide) pickGuide(guidePool().find((g) => guideKey(g) === guide.dataset.g));
   else if (e.target.closest('[data-act="pose"]')) poseForm();
 };
 
