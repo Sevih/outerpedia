@@ -153,18 +153,13 @@ les preuves et les décisions vivent dans le tri consolidé de sevih-tool
 
 ## 📖 Guides : faits du jeu lus dans les tables
 
-- [ ] **Conditions de déblocage par le tag `{U/ContentType}`** (sevih,
-      12/12) : le tag existe. Il lit `data/generated/unlock-content.json` et
-      rend le stage plus son titre officiel. Reste à faire au build sur le
-      patch corrigé (la 804 annulée) :
-
-  - vérifier que `CHAOS_RIFT` est passé à S1H-1-5 dans
-    `unlock-content.json` (R-080) ;
-  - remplacer les trois mentions tapées à la main : beginner-faq, gear
-    (labels) et l'encart Chaos Rift de `guide-categories.ts` ;
-  - passer la langue à `plainInlineText` dans `beginner-faq/index.tsx`
-    (R-082) ;
-  - ensuite, quick ajoute le tag à ses sélecteurs (fiche quick).
+- [x] **Conditions de déblocage par le tag `{U/ContentType}`** (sevih,
+      12/12 ; clos le 13/12) : le tag lit `data/generated/unlock-content.json`
+      et rend le stage plus son titre officiel. Les trois mentions de la Chaos
+      Rift (beginner-faq, gear, encart de `guide-categories.ts`) l'emploient
+      depuis le 13/12 (sevih : une coquille acceptée jusqu'au patch corrigé, le
+      802 rend encore S1H-10-5). Au build du patch corrigé, vérifier que
+      `CHAOS_RIFT` passe à S1H-1-5 (R-080).
 
 - [x] **Autres faits chiffrés tirés des tables** (sevih, 12/12 ; clos le
       13/12) : tag `{V/clé}` (50 clés, `src/lib/data/game-values.ts`), tables
