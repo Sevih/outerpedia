@@ -187,7 +187,7 @@ const jp: Record<TranslationKey, string> = {
   'tierlist.versus.tools_count': '{count}件のランキング',
   'page.tools.title': 'アウタープレーン ツール & ユーティリティ',
   'page.tools.description':
-    'アウタープレーンのツール：装備ソルバー、チームプランナー、ガチャシミュレーター、進捗トラッカーなど。',
+    'アウタープレーンのツール：装備ソルバー、チームプランナー、スカウトシミュレーター、進捗トラッカーなど。',
   'page.tool.meta_title': '{title} — Outerplaneツール',
   // ─── Tools page UI ──────────────────────────────────────────────────────
   'tools.featured': '注目のツール',
@@ -284,10 +284,10 @@ const jp: Record<TranslationKey, string> = {
   'tools.patch-history.legacy_en_only': 'Stove時代のコンテンツは英語のみです。',
   'tools.coupon-codes': 'クーポンコード',
   'tools.coupon-codes.desc': '有効・期限切れ・今後のプロモコードを一覧。随時更新。',
-  'tools.pull-simulator': 'ガチャシミュレーター',
-  'tools.pull-simulator.desc': '全バナーのガチャをシミュレート。仲間交換Ptシステム対応。',
+  'tools.pull-simulator': 'スカウトシミュレーター',
+  'tools.pull-simulator.desc': '全バナーのスカウトをシミュレート。仲間交換Ptシステム対応。',
   'tools.pull-simulator.meta_description':
-    'アウタープレーンのガチャをピックアップ、プレミアム、限定バナーでシミュレート。ピックアップキャラを選んで1回スカウトか10回スカウトを行い、仲間交換Pt、消費エーテル、結果を確認。',
+    'アウタープレーンのスカウトをピックアップ、プレミアム、限定バナーでシミュレート。ピックアップキャラを選んで1回スカウトか10回スカウトを行い、仲間交換Pt、消費エーテル、結果を確認。',
   'tools.pull-simulator.banner.custom': 'カスタムスカウト',
   'tools.pull-simulator.banner.rateup': 'ピックアップ',
   'tools.pull-simulator.banner.premium': 'プレミアム',

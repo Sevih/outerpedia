@@ -186,7 +186,7 @@ const kr: Record<TranslationKey, string> = {
   'tierlist.versus.tools_count': '랭킹 {count}개',
   'page.tools.title': '아우터플레인 도구 & 유틸리티',
   'page.tools.description':
-    '아우터플레인 도구: 장비 솔버, 팀 플래너, 뽑기 시뮬레이터, 진행 트래커 등.',
+    '아우터플레인 도구: 장비 솔버, 팀 플래너, 영입 시뮬레이터, 진행 트래커 등.',
   'page.tool.meta_title': '{title} — Outerplane 툴',
   // ─── Tools page UI ──────────────────────────────────────────────────────
   'tools.featured': '추천 도구',
@@ -280,10 +280,10 @@ const kr: Record<TranslationKey, string> = {
   'tools.patch-history.legacy_en_only': 'Stove 시대의 콘텐츠는 영어로만 제공됩니다.',
   'tools.coupon-codes': '쿠폰 코드',
   'tools.coupon-codes.desc': '유효, 만료, 예정된 프로모 코드를 모두 확인하세요. 정기 업데이트.',
-  'tools.pull-simulator': '뽑기 시뮬레이터',
-  'tools.pull-simulator.desc': '모든 배너의 가챠를 시뮬레이션하세요. 마일리지 시스템 포함.',
+  'tools.pull-simulator': '영입 시뮬레이터',
+  'tools.pull-simulator.desc': '모든 배너의 영입을 시뮬레이션하세요. 마일리지 시스템 포함.',
   'tools.pull-simulator.meta_description':
-    '아우터플레인 뽑기를 픽업, 프리미엄, 한정 배너에서 시뮬레이션하세요. 픽업 캐릭터를 고르고 1회 영입 또는 10회 영입을 진행하며 마일리지, 소모 에테르, 결과를 확인하세요.',
+    '아우터플레인 영입을 픽업, 프리미엄, 한정 배너에서 시뮬레이션하세요. 픽업 캐릭터를 고르고 1회 영입 또는 10회 영입을 진행하며 마일리지, 소모 에테르, 결과를 확인하세요.',
   'tools.pull-simulator.banner.custom': '커스텀 동료 영입',
   'tools.pull-simulator.banner.rateup': '픽업',
   'tools.pull-simulator.banner.premium': '프리미엄',

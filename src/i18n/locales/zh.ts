@@ -183,7 +183,7 @@ const zh: Record<TranslationKey, string> = {
   'tierlist.versus.view': '查看',
   'tierlist.versus.tools_count': '{count} 个排行榜',
   'page.tools.title': '异域战记 实用工具程序',
-  'page.tools.description': '异域战记工具：装备推荐器、队伍规划器、抽卡模拟器、进度追踪器等。',
+  'page.tools.description': '异域战记工具：装备推荐器、队伍规划器、招募模拟器、进度追踪器等。',
   'page.tool.meta_title': '{title} — Outerplane工具',
   // ─── Tools page UI ──────────────────────────────────────────────────────
   'tools.featured': '精选',
@@ -273,7 +273,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.patch-history.legacy_en_only': '笑门Stove时期的内容仅提供英文版。',
   'tools.coupon-codes': '兑换码（优惠券）',
   'tools.coupon-codes.desc': '定期更新所有有效、过期和即将推出的兑换码。',
-  'tools.pull-simulator': '抽卡模拟器',
+  'tools.pull-simulator': '招募模拟器',
   'tools.pull-simulator.desc': '模拟各卡池的抽卡。包含指定招募系统。',
   'tools.pull-simulator.meta_description':
     '模拟异域战记的概率提升招募、创世之神招募和限定卡池：选择目标角色，招募1次或招募10次，并查看指定招募进度、以太消耗和抽卡结果。',
@@ -300,7 +300,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.pull-simulator.batch': '批次',
   'tools.pull-simulator.ether_cost': '以太 / 次',
   'tools.pull-simulator.mileage_cap': '招募积分上限',
-  'tools.pull-simulator.free_pull': '每日免费抽',
+  'tools.pull-simulator.free_pull': '免费招募',
   'tools.pull-simulator.guarantee': '招募10次时，保证获得1名2★以上同伴',
   'tools.pull-simulator.focus_guarantee': 'UP保底',
   'tools.pull-simulator.yes': '有',
