@@ -379,14 +379,6 @@ export function solverItems(
 }
 
 /**
- * `enchantCostRate` d'une entrée d'`equipment.json` (A89) = `ItemTemplet.ItemEnchantCostRate`,
- * en ‰ du coût d'XP d'amélioration : `CItemEnchantTemplet.RequireExp` renvoie
- * `trunc(coût × taux × 0,001)` (float32), le coût brut quand le taux vaut ≤ 0.
- * Convention : OMIS quand 0 (colonne vide de la table, taux neutre du client) ;
- * un 1000 explicite serait émis tel quel (aucun au patch d'A89 : 300 sur les
- * Festival 5★ et les « Settlement » 6★, 500 sur l'arme débutant).
- */
-/**
  * Rang affiché d'une option de Chaos Module : `OptionGrade` (1 = SSS … 10 = E),
  * jamais `Level` (les deux diffèrent pour les Modules Rares, R-113). Lève hors
  * d'un entier de 1 à 10.
@@ -400,6 +392,14 @@ export function moduleOptionGradeOf(row: Row): number {
   return grade;
 }
 
+/**
+ * `enchantCostRate` d'une entrée d'`equipment.json` (A89) = `ItemTemplet.ItemEnchantCostRate`,
+ * en ‰ du coût d'XP d'amélioration : `CItemEnchantTemplet.RequireExp` renvoie
+ * `trunc(coût × taux × 0,001)` (float32), le coût brut quand le taux vaut ≤ 0.
+ * Convention : OMIS quand 0 (colonne vide de la table, taux neutre du client) ;
+ * un 1000 explicite serait émis tel quel (aucun au patch d'A89 : 300 sur les
+ * Festival 5★ et les « Settlement » 6★, 500 sur l'arme débutant).
+ */
 export function enchantCostRateOf(it: Row): { enchantCostRate?: number } {
   const raw = it.ItemEnchantCostRate;
   const rate = Number(raw ?? 0);
