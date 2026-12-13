@@ -17,6 +17,7 @@ import {
   slugForId,
 } from '@/lib/data/characters';
 import { releaseDateOf } from '@/lib/data/character-release';
+import { characterScaling } from '@/lib/data/damage-scaling';
 import { characterTags, loadCuratedCharacters } from '@/lib/data/curated';
 import { loadSearchAliases } from '@/lib/data/search-aliases';
 import { loadShortNames } from '@/lib/data/short-names';
@@ -107,7 +108,7 @@ function buildRows(lang: Lang): CharacterRow[] {
       element: c.element,
       class: c.class,
       subClass: c.subClass ?? null,
-      scaling: c.damageScaling ?? 'atk',
+      scaling: characterScaling(c.id),
       rarity: c.rarity,
       chainType: c.chainType,
       gift: c.gift,
