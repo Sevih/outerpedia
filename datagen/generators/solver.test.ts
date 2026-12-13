@@ -552,6 +552,8 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         classLimit: '*',
         effect: '*',
         level: '*',
+        // Ajout 13/12/2026 (demande de gear-solver), promu le 13/12 : requis.
+        grade: '*',
         weight: '*',
         buffId: '*',
         name: '*',
@@ -559,8 +561,6 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         combatOnly: '*',
         combatEffects: { arr: COMBAT_EFFECT },
       },
-      // Ajout 13/12/2026 (demande de gear-solver) : facultatif jusqu'au promote.
-      opt: { grade: '*' },
     },
   },
   'singularity-options.json': {
@@ -1342,14 +1342,13 @@ describe.skipIf(!existsSync(resolve('data/generated/solver/chaos-equipment.json'
       }
     });
 
-    it('Module : grade (OptionGrade, rang affiché), entier de 1 (SSS) à 10 (E) quand présent', () => {
-      const opts = read<Record<string, { grade?: number }>>('chaos-module-options.json');
-      for (const [id, o] of Object.entries(opts))
-        if (o.grade !== undefined) {
-          expect(Number.isInteger(o.grade), id).toBe(true);
-          expect(o.grade, id).toBeGreaterThanOrEqual(1);
-          expect(o.grade, id).toBeLessThanOrEqual(10);
-        }
+    it('Module : grade (OptionGrade, rang affiché), entier de 1 (SSS) à 10 (E) sur chaque option', () => {
+      const opts = read<Record<string, { grade: number }>>('chaos-module-options.json');
+      for (const [id, o] of Object.entries(opts)) {
+        expect(Number.isInteger(o.grade), id).toBe(true);
+        expect(o.grade, id).toBeGreaterThanOrEqual(1);
+        expect(o.grade, id).toBeLessThanOrEqual(10);
+      }
     });
 
     it('Module : chaque groupe a ses effets dans chaos-module-options.json', () => {
