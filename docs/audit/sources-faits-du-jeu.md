@@ -57,16 +57,16 @@ Il n'y a pas de colonne « StaminaCost » : le coût d'un stage est `DungeonTemp
 `RequireValue` (5 252 lignes, mode dans `DungeonMode`). C'est déjà la règle de `very-hard.json` (`stamina` par stage,
 `datagen/generators/very-hard.ts:96`).
 
-| Fait du guide (`daily-stamina/labels.ts`)         | Source                                                                                      | Vérifié (804)                                                                                                                    |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Terminus Isle « 30 Stamina/day »                  | `GameConfigTemplet.EXPLORATION_REQUIRE_STAMINA`                                             | 30 ✓                                                                                                                             |
-| Irregular « 20 Stamina/run (Pursuit, Very Hard) » | `IrregularChaseTemplet.OwnerStamina` (liste par `DungeonDifficult`), lignes de difficulté 3 | `0,14,20` : 20 ✓ (le 0 est le premier palier). `JoinStamina` `20,14,10` pour rejoindre                                           |
-| Stage 12 « 36 Stamina per 3 bosses »              | `DungeonTemplet` `DM_RAID_1` / `DM_RAID_2`, `RequireValue` des stages 12                    | **écart** : 12 en `DM_RAID_1` (36 pour 3 ✓), 14 en `DM_RAID_2` (42 pour 3) ; le guide parle des boss d'armure, mode à identifier |
-| Special Request stage 13 « 480 Stamina/day »      | `DM_RAID_1` / `DM_RAID_2` stage 13 (`50101013`, `50201013`…) : 16 par run                   | 16 ✓ ; le 480 est 16 × 30 runs, un choix du joueur, pas une table                                                                |
-| Story Hard « 50 Stamina/chapter »                 | `DM_NORMAL` d'une zone `AGT_HARD` avec `LimitCount` (boss limités)                          | 10 × 5 entrées ✓ en saisons 1 à 3 (8 × 5 en saison 4), sur deux chapitres par saison seulement (R-100)                           |
-| Tower « 500+ Stamina/month »                      | `DM_TOWER*` 6 à 8 par étage ; `TOWER_SWEEP_STAMINA_COST` 500 (balayage)                     | estimation du guide, à laisser en dur                                                                                            |
-| Total « 510 (990 with Ecology Study) »            | somme 30 + 480 (+ 480)                                                                      | calcul du guide                                                                                                                  |
-| Stamina max du compte (si cité)                   | `ExpAccountTemplet.MaxStamina` / `AddStamina` par niveau (Lv 70 : 200, +140)                | —                                                                                                                                |
+| Fait du guide (`daily-stamina/labels.ts`)         | Source                                                                                      | Vérifié (804)                                                                                                                        |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Terminus Isle « 30 Stamina/day »                  | `GameConfigTemplet.EXPLORATION_REQUIRE_STAMINA`                                             | 30 ✓                                                                                                                                 |
+| Irregular « 20 Stamina/run (Pursuit, Very Hard) » | `IrregularChaseTemplet.OwnerStamina` (liste par `DungeonDifficult`), lignes de difficulté 3 | `0,14,20` : 20 ✓ (le 0 est le premier palier). `JoinStamina` `20,14,10` pour rejoindre                                               |
+| Stage 12 « 36 Stamina per 3 bosses »              | `DungeonTemplet` `DM_RAID_1` / `DM_RAID_2`, `RequireValue` des stages 12                    | **écart** : 12 en `DM_RAID_1` (36 pour 3 ✓), 14 en `DM_RAID_2` (42 pour 3) ; le guide parle des boss d'armure, donc de `DM_RAID_1` ✓ |
+| Special Request stage 13 « 480 Stamina/day »      | `DM_RAID_1` / `DM_RAID_2` stage 13 (`50101013`, `50201013`…) : 16 par run                   | 16 ✓ ; le 480 est 16 × 30 runs, un choix du joueur, pas une table                                                                    |
+| Story Hard « 50 Stamina/chapter »                 | `DM_NORMAL` d'une zone `AGT_HARD` avec `LimitCount` (boss limités)                          | 10 × 5 entrées ✓ en saisons 1 à 3 (8 × 5 en saison 4), sur deux chapitres par saison seulement (R-100)                               |
+| Tower « 500+ Stamina/month »                      | `DM_TOWER*` 6 à 8 par étage ; `TOWER_SWEEP_STAMINA_COST` 500 (balayage)                     | estimation du guide, à laisser en dur                                                                                                |
+| Total « 510 (990 with Ecology Study) »            | somme 30 + 480 (+ 480)                                                                      | calcul du guide                                                                                                                      |
+| Stamina max du compte (si cité)                   | `ExpAccountTemplet.MaxStamina` / `AddStamina` par niveau (Lv 70 : 200, +140)                | —                                                                                                                                    |
 
 Sortie proposée : **nouveau fichier `data/generated/stamina-costs.json`**, petit, par contenu et pas par stage :
 
@@ -85,7 +85,9 @@ Sortie proposée : **nouveau fichier `data/generated/stamina-costs.json`**, peti
 ```
 
 Coût par mode puis par stage : les deux Special Requests n'ont pas le même barème (`DM_RAID_1` : 8, 8, 10 ×5, 12 ×5,
-16 ; `DM_RAID_2` : 8, 10 ×5, 12 ×3, 14 ×3, 16, stages 1 à 13), et le guide ne cite que le premier pour le stage 12.
+16 ; `DM_RAID_2` : 8, 10 ×5, 12 ×3, 14 ×3, 16, stages 1 à 13), et le guide ne cite que le premier pour le stage 12. Modes identifiés (R-107) : `DM_RAID_1` est « Special Request:
+Ecology Study » (`SYS_RAID_1_TITLE`), avec les boss d'armure (icônes `CLG_Raid_Armor_*`) ; `DM_RAID_2` est « Special
+Request: Identification », avec les boss d'arme.
 Chaque valeur est une constante sur toutes les lignes du groupe : le générateur LÈVE si deux stages d'un même groupe
 divergent (ex. un stage 13 à 18), au lieu de publier une moyenne. Les pursuits de `IrregularChaseTemplet` ont trois
 barèmes (`0,10,15` / `0,12,18` / `0,14,20`, par `DungeonDifficult` 1 à 3) : garder la ligne de difficulté 3 ou les
