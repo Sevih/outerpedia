@@ -4,7 +4,8 @@
  * `data/generated` et son calcul : le test parcourt toutes les clés, un rouge
  * dit qu'une table a changé de forme. Tables lisibles (liste fermée) :
  * `transcend.json`, `hero-growth.json`, `equipment/enhance.json`,
- * `equipment/breakLimits.json`, `game-config.json`, `ether-income.json`. Chaque clé cite le guide (et la ligne au
+ * `equipment/breakLimits.json`, `game-config.json`, `ether-income.json`,
+ * `stamina-costs.json`, `recruit.json`. Chaque clé cite le guide (et la ligne au
  * 12/12, guide `en`) qui écrit ce fait en dur.
  */
 import type { Lang } from '@/lib/i18n/config';
@@ -14,6 +15,12 @@ import { getEnhanceRules } from '@/lib/data/equipment-enhance';
 import { getBreakLimits } from '@/lib/data/equipment-break-limits';
 import { getGameConfig } from '@/lib/data/game-config';
 import { etherAmount, etherAntiparticle, etherCheckin } from '@/lib/data/ether-income';
+import {
+  irregularChaseStamina,
+  specialRequestStamina,
+  storyHardLimitedBoss,
+} from '@/lib/data/stamina-costs';
+import { getRecruitKind } from '@/lib/data/recruit';
 
 type GameValueFormat = 'number' | 'percent';
 
@@ -36,6 +43,32 @@ function common(values: number[]): number | undefined {
 
 /** Paliers de Breakthrough (T1 à T4) : facteurs par palier, communs à toutes les pièces. */
 const breakFactors = () => Object.values(getBreakLimits()).map((b) => b.factors);
+
+/** Saisons de Story Hard dont les boss limités ont un même barème (1 à 3) ; la 4 diffère (R-100). */
+const STORY_HARD_EARLY_SEASONS = [1, 2, 3];
+
+/** Stamina d'un chapitre de boss limités par jour : coût × limite quotidienne. */
+function storyHardChapter(season: number): number | undefined {
+  const b = storyHardLimitedBoss(season);
+  return b ? b.stamina * b.dailyLimit : undefined;
+}
+
+/** Stamina par jour d'une saison : coût × limite × chapitres concernés. */
+function storyHardDaily(season: number): number | undefined {
+  const b = storyHardLimitedBoss(season);
+  return b && b.episodes.length ? b.stamina * b.dailyLimit * b.episodes.length : undefined;
+}
+
+/** Common d'une liste où un `undefined` rend `undefined`. */
+function commonOf(values: (number | undefined)[]): number | undefined {
+  return values.every((v): v is number => v !== undefined) ? common(values) : undefined;
+}
+
+/** Tentative d'Irregular Pursuit en Very Hard (difficulté 3), daily-stamina/labels.ts:92. */
+const pursuitVeryHard = (role: 'owner' | 'join', attempt: number): GameValue => ({
+  get: () => irregularChaseStamina(3, role, attempt),
+  format: 'number',
+});
 
 /** Jours d'un mois, comme le guide Ether (« Monthly ≈×30 », ether-income/labels.ts:136). */
 const DAYS_PER_MONTH = 30;
@@ -180,6 +213,82 @@ export const GAME_VALUES: Record<string, GameValue> = {
   // :50, présence mensuelle (400 sur 15 jours) ramenée à 30 jours (le calculateur tape 750).
   'ether-monthly-checkin': {
     get: () => checkinOver('monthly.checkin', DAYS_PER_MONTH),
+    format: 'number',
+  },
+
+  // --- Coûts en Stamina (stamina-costs.json), guide daily-stamina/labels.ts ---
+  // Special Request : les modes sont nommés par leur identifiant de table, le nom
+  // de mode reste à identifier (docs/audit/sources-faits-du-jeu.md, famille 2).
+  // Stage 12 de DM_RAID_1, trois boss (« 36 Stamina per 3 bosses ») : :172.
+  'special-request-1-stage-12-stamina-3-runs': {
+    get: () => {
+      const v = specialRequestStamina('DM_RAID_1', 12);
+      return v === undefined ? undefined : v * 3;
+    },
+    format: 'number',
+  },
+  // Stage 13, par run, commun aux deux modes (16) : :257 et :312 (le « 480 Stamina/day »
+  // de :265 et :320 vaut 16 × 30 runs, un choix du joueur, pas une table).
+  'special-request-stage-13-stamina': {
+    get: () =>
+      commonOf([specialRequestStamina('DM_RAID_1', 13), specialRequestStamina('DM_RAID_2', 13)]),
+    format: 'number',
+  },
+  // Irregular Pursuit, Very Hard, par tentative sur un même boss : :92 (« 20 Stamina/run »
+  // ne vaut que pour une tentative sur trois, R-102). owner = qui a trouvé le boss.
+  'irregular-pursuit-very-hard-owner-1': pursuitVeryHard('owner', 0),
+  'irregular-pursuit-very-hard-owner-2': pursuitVeryHard('owner', 1),
+  'irregular-pursuit-very-hard-owner-3': pursuitVeryHard('owner', 2),
+  'irregular-pursuit-very-hard-join-1': pursuitVeryHard('join', 0),
+  'irregular-pursuit-very-hard-join-2': pursuitVeryHard('join', 1),
+  'irregular-pursuit-very-hard-join-3': pursuitVeryHard('join', 2),
+  // Boss limités de Story Hard, par chapitre et par jour (coût × limite) : :291
+  // (« 50 Stamina/chapter », faux en saison 4, R-100). Saisons 1 à 3, puis 4.
+  'story-hard-boss-chapter-stamina': {
+    get: () => commonOf(STORY_HARD_EARLY_SEASONS.map(storyHardChapter)),
+    format: 'number',
+  },
+  'story-hard-boss-chapter-stamina-s4': { get: () => storyHardChapter(4), format: 'number' },
+  // Total par jour d'une saison (coût × limite × chapitres) : pour :291 quand le texte changera.
+  'story-hard-boss-daily-stamina': {
+    get: () => commonOf(STORY_HARD_EARLY_SEASONS.map(storyHardDaily)),
+    format: 'number',
+  },
+  'story-hard-boss-daily-stamina-s4': { get: () => storyHardDaily(4), format: 'number' },
+
+  // --- Recrutement (recruit.json), guide banner-mileage/labels.ts ---------
+  // Le seuil du mileage (200, 150) est déjà lu par le guide (index.tsx, `mileageCost`) : pas de clé.
+  // Garantie tous les 100 recrutements, commune aux quatre bannières de héros :
+  // :180, :273, :348, :400, :467.
+  'recruit-pity-every': {
+    get: () =>
+      commonOf(
+        (['custom', 'pickup', 'premium', 'limited'] as const).map(
+          (k) => getRecruitKind(k).pity?.every,
+        ),
+      ),
+    format: 'number',
+  },
+  // Nombre de garanties par bannière (« twice at most ») : :348 (pickup), :467 (limited).
+  'recruit-pickup-pity-max': {
+    get: () => getRecruitKind('pickup').pity?.max ?? undefined,
+    format: 'number',
+  },
+  'recruit-limited-pity-max': {
+    get: () => getRecruitKind('limited').pity?.max ?? undefined,
+    format: 'number',
+  },
+
+  // --- Sous-stats (equipment/enhance.json, subOptionLevels), gear/labels.ts ---
+  // Segments jaunes max d'une sous-stat (4) : :244. Le 4/4/3/3 de certaines
+  // récompenses n'est pas une règle et reste tapé.
+  'gear-substat-max-yellow': {
+    get: () => getEnhanceRules().subOptionLevels?.maxYellow,
+    format: 'number',
+  },
+  // Plafond au tirage des autres sous-stats (4/3/3/3 → 3) : :244, :252.
+  'gear-substat-random-cap': {
+    get: () => getEnhanceRules().subOptionLevels?.randomCap.at(-1),
     format: 'number',
   },
 };

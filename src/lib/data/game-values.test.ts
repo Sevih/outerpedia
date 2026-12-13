@@ -55,6 +55,32 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
     expect(GAME_VALUES['ether-monthly-free-pack'].get()).toBe(150);
     expect(GAME_VALUES['ether-monthly-checkin'].get()).toBe(800);
   });
+
+  it('coûts en Stamina (stamina-costs.json)', () => {
+    expect(GAME_VALUES['special-request-1-stage-12-stamina-3-runs'].get()).toBe(36);
+    expect(GAME_VALUES['special-request-stage-13-stamina'].get()).toBe(16);
+    expect(GAME_VALUES['irregular-pursuit-very-hard-owner-1'].get()).toBe(0);
+    expect(GAME_VALUES['irregular-pursuit-very-hard-owner-2'].get()).toBe(14);
+    expect(GAME_VALUES['irregular-pursuit-very-hard-owner-3'].get()).toBe(20);
+    expect(GAME_VALUES['irregular-pursuit-very-hard-join-1'].get()).toBe(20);
+    expect(GAME_VALUES['irregular-pursuit-very-hard-join-2'].get()).toBe(14);
+    expect(GAME_VALUES['irregular-pursuit-very-hard-join-3'].get()).toBe(10);
+    expect(GAME_VALUES['story-hard-boss-chapter-stamina'].get()).toBe(50);
+    expect(GAME_VALUES['story-hard-boss-chapter-stamina-s4'].get()).toBe(40);
+    expect(GAME_VALUES['story-hard-boss-daily-stamina'].get()).toBe(100);
+    expect(GAME_VALUES['story-hard-boss-daily-stamina-s4'].get()).toBe(160);
+  });
+
+  it('recrutement (recruit.json)', () => {
+    expect(GAME_VALUES['recruit-pity-every'].get()).toBe(100);
+    expect(GAME_VALUES['recruit-pickup-pity-max'].get()).toBe(2);
+    expect(GAME_VALUES['recruit-limited-pity-max'].get()).toBe(2);
+  });
+
+  it('sous-stats (enhance.json, subOptionLevels)', () => {
+    expect(GAME_VALUES['gear-substat-max-yellow'].get()).toBe(4);
+    expect(GAME_VALUES['gear-substat-random-cap'].get()).toBe(3);
+  });
 });
 
 describe('gameValueText', () => {
