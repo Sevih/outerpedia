@@ -235,6 +235,12 @@ describe('unlockRefs — conditions de déblocage', () => {
       expect(r.label, r.value).toBe(name || r.value);
     }
   });
+
+  it('aperçu : le texte que le tag rendra en en — le stage et son titre officiel', () => {
+    for (const r of refs) expect(r.hint, r.value).toBe(unlockConditionText(r.value, 'en'));
+    // Un stage : son numéro et son titre entre guillemets.
+    expect(refs.some((r) => /S\d+-\d+-\d+ "[^"]+"/.test(r.hint ?? ''))).toBe(true);
+  });
 });
 
 /** `{V/…}` : toutes les clés du registre, valeur rendue en en dans le libellé. */

@@ -33,7 +33,7 @@ export const SK_SLOTS = ['S1', 'S2', 'S3', 'Passive', 'Chain'];
 const MAX_OPTIONS = 60;
 
 /**
- * @typedef {{ value: string, label: string, disabled?: true }} RefItem
+ * @typedef {{ value: string, label: string, disabled?: true, hint?: string }} RefItem
  * @typedef {Record<string, RefItem[]>} Refs
  * @typedef {HTMLInputElement | HTMLTextAreaElement} Field
  */
@@ -55,7 +55,12 @@ export const tagOf = (type, value, slot) =>
 export function matchRefs(list, query) {
   const q = query.trim().toLowerCase();
   const out = q
-    ? list.filter((o) => o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q))
+    ? list.filter(
+        (o) =>
+          o.label.toLowerCase().includes(q) ||
+          o.value.toLowerCase().includes(q) ||
+          Boolean(o.hint?.toLowerCase().includes(q)),
+      )
     : list;
   return out.slice(0, MAX_OPTIONS);
 }
@@ -137,10 +142,17 @@ export function installTagBar(env) {
       ? list
           .map(
             // Une ref `disabled` (valeur absente de ce patch, R-103) : montrée, grisée, pas insérable.
+            // Une ref avec `hint` (le stage et son titre d'un `{U/…}`) : l'aperçu sous le libellé.
             (o, i) =>
               `<button type="button" class="tag-bar-opt" data-i="${i}" data-v="${esc(o.value)}"${
-                o.disabled ? ' disabled title="Absente de ce patch : pas insérable"' : ''
-              }><span>${esc(o.label)}</span><span class="mono lbl">${esc(o.value)}</span></button>`,
+                o.disabled
+                  ? ' disabled title="Absente de ce patch : pas insérable"'
+                  : o.hint
+                    ? ` title="${esc(o.hint)}"`
+                    : ''
+              }><span><span>${esc(o.label)}</span>${
+                o.hint ? `<span class="tag-bar-hint lbl">${esc(o.hint)}</span>` : ''
+              }</span><span class="mono lbl">${esc(o.value)}</span></button>`,
           )
           .join('')
       : '<p class="lbl">Aucun résultat.</p>';

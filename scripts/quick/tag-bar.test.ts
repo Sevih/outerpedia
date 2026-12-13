@@ -64,6 +64,13 @@ describe('tag-bar — insertion', () => {
     ];
     expect(matchRefs(list, 'demi').map((o) => o.value)).toEqual(['Demiurge Stella']);
     expect(matchRefs(list, '  ')).toHaveLength(2);
+    // L'aperçu d'une ref (le stage d'un {U/…}) se cherche aussi.
+    const unlock = [
+      { value: 'PVP', label: 'Arena', hint: 'S1-1-6 "Commotion at the Tavern"' },
+      { value: 'AGIT_MAIN', label: 'Base', hint: 'S1-3-0 "Not in Great Shape"' },
+    ];
+    expect(matchRefs(unlock, 'tavern').map((o) => o.value)).toEqual(['PVP']);
+    expect(matchRefs(unlock, 's1-3').map((o) => o.value)).toEqual(['AGIT_MAIN']);
     const many = Array.from({ length: 80 }, (_, i) => ({ value: `v${i}`, label: `l${i}` }));
     expect(matchRefs(many, '')).toHaveLength(60);
   });

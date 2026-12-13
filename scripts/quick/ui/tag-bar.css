@@ -90,9 +90,18 @@
   background: var(--surface-overlay);
 }
 .tag-bar-opt > span:first-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tag-bar-opt > span:first-child > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* L'aperçu d'une ref (le stage et son titre d'un {U/…}), sous son libellé. */
+.tag-bar-hint {
+  font-size: 11px;
 }
 .tag-bar-err {
   color: var(--danger);

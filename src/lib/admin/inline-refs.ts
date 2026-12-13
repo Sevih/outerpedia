@@ -33,6 +33,12 @@ export interface RefItem {
   label: string;
   /** Montrée mais pas insérable (une valeur du jeu absente de ce patch, R-103). */
   disabled?: true;
+  /**
+   * L'aperçu de ce que le tag rendra, montré sous le libellé et cherché avec
+   * lui (le stage et son titre d'un `{U/…}`). Le sélecteur de quick l'affiche ;
+   * celui du site s'en passe.
+   */
+  hint?: string;
 }
 
 /** Listes d'autocomplétion par nature de référence (clés EN du contenu). */
@@ -134,13 +140,16 @@ function effectRefs(side: 'buff' | 'debuff'): RefItem[] {
  * s'afficheraient en rouge). Libellé : le nom officiel en (repli : écran de
  * verrouillage, puis le ContentType) ; plusieurs ContentType partagent un nom
  * (« Arena » : MAIN_MENU_PVP et PVP), le picker montre la `value` à côté.
+ * `hint` : le texte que le tag rendra en anglais — le stage et son titre
+ * officiel (« S1-1-6 "Commotion at the Tavern" or … »), l'aperçu du choix.
  */
 export function unlockRefs(): RefItem[] {
   const out: RefItem[] = [];
   for (const e of loadDataJson<UnlockContentData>('generated/unlock-content.json').entries) {
-    if (!unlockConditionText(e.contentType, 'en')) continue;
+    const hint = unlockConditionText(e.contentType, 'en');
+    if (!hint) continue;
     const label = e.officialName?.en?.trim() || e.lockScreenName?.en?.trim() || e.contentType;
-    out.push({ value: e.contentType, label });
+    out.push({ value: e.contentType, label, hint });
   }
   return dedupeByValue(out).sort((a, b) => byLabel(a, b) || a.value.localeCompare(b.value));
 }
