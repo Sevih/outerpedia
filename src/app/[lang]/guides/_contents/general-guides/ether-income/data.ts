@@ -1,11 +1,28 @@
 /**
- * Sources ÉDITORIALES de revenus d'Ether — montants repris verbatim (data.ts).
- * Les montants réguliers (missions, packs, check-in…) sont des estimations
- * éditoriales ; les récompenses PAR RANG (arène, guild raid, world boss,
- * singularity) ne vivent PLUS ici : elles dérivent des tables du jeu
- * (data/generated/ether-rankings.json) — les anciennes valeurs de guild raid et
- * world boss étaient d'ailleurs périmées (doublées par le jeu depuis).
+ * Sources ÉDITORIALES de revenus d'Ether.
+ * Les montants réguliers lus dans les tables (missions, packs gratuits,
+ * présences, générateur d'antiparticules) passent par le registre des valeurs
+ * du jeu (`game-values.ts`, mêmes clés que le tag `{V/…}`) : une table changée
+ * de forme casse le build au lieu d'afficher un montant faux. Les autres
+ * (arène, Skyward Tower, maintenance…) restent des estimations éditoriales.
+ * Les récompenses PAR RANG (arène, guild raid, world boss, singularity) ne
+ * vivent pas ici : elles dérivent des tables du jeu
+ * (data/generated/ether-rankings.json).
  */
+import { GAME_VALUES } from '@/lib/data/game-values';
+
+/** Montant d'une clé du registre ; jette si la table a changé de forme. */
+function gameAmount(key: string): number {
+  const v = GAME_VALUES[key]?.get();
+  if (v === undefined) throw new Error(`ether-income : valeur du jeu introuvable — {V/${key}}`);
+  return v;
+}
+
+/**
+ * Mission d'événement quotidienne : `null` dans la table quand le patch n'en a
+ * pas (source facultative, R-086) ; la ligne disparaît alors du calculateur.
+ */
+const missionEvent = GAME_VALUES['ether-daily-mission-event']?.get();
 
 /** Les quatre familles dont le montant vient du palier de rang sélectionné. */
 export type RankedFamily = 'arena' | 'guildRaid' | 'worldBoss' | 'singularity';
@@ -25,11 +42,12 @@ export interface EtherSource {
 }
 
 export const DAILY_SOURCES: EtherSource[] = [
-  { id: 'daily.missions', amount: 50 },
+  { id: 'daily.missions', amount: gameAmount('ether-daily-missions') },
   { id: 'daily.arena', amount: 20 },
-  { id: 'daily.freePack', amount: 15 },
-  { id: 'daily.missionEvent', amount: 30 },
-  { id: 'daily.antiparticle', amount: 78 },
+  { id: 'daily.freePack', amount: gameAmount('ether-daily-free-pack') },
+  ...(missionEvent !== undefined ? [{ id: 'daily.missionEvent', amount: missionEvent }] : []),
+  // Générateur amélioré au maximum (sevih, 13/12 09:42 : « generateur full »).
+  { id: 'daily.antiparticle', amount: gameAmount('ether-daily-antiparticle-max') },
   // Pas de `daysPerWeek` ici : les jours de combat de la Singularity viennent
   // des tables (`singularityBattleDays()`), posés côté serveur par `toRow`
   // (index.tsx).
@@ -37,17 +55,17 @@ export const DAILY_SOURCES: EtherSource[] = [
 ];
 
 export const WEEKLY_SOURCES: EtherSource[] = [
-  { id: 'weekly.freePack', amount: 75 },
+  { id: 'weekly.freePack', amount: gameAmount('ether-weekly-free-pack') },
   { id: 'weekly.arena', amount: 400, ranked: 'arena' },
-  { id: 'weekly.missions', amount: 150 },
-  { id: 'weekly.guildCheckin', amount: 150 },
+  { id: 'weekly.missions', amount: gameAmount('ether-weekly-missions') },
+  { id: 'weekly.guildCheckin', amount: gameAmount('ether-weekly-guild-checkin') },
   { id: 'weekly.singularityMissions', amount: 250 },
 ];
 
 export const MONTHLY_SOURCES: EtherSource[] = [
-  { id: 'monthly.freePack', amount: 150 },
+  { id: 'monthly.freePack', amount: gameAmount('ether-monthly-free-pack') },
   { id: 'monthly.skywardTower', amount: 500 },
-  { id: 'monthly.checkin', amount: 750 },
+  { id: 'monthly.checkin', amount: gameAmount('ether-monthly-checkin') },
   { id: 'monthly.maintenance', amount: 400 },
   { id: 'monthly.jointMission', amount: 880 },
   { id: 'monthly.guildRaid', amount: 200, ranked: 'guildRaid', monthsPerCycle: 2 },

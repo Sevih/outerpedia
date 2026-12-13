@@ -348,12 +348,12 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
     es: 'Evento de misión diaria',
   },
   'daily.antiparticle': {
-    en: 'Antiparticle generator (2×12h)',
-    jp: '反粒子発生器（2×12時間）',
-    kr: '반입자 발생기 (2×12시간)',
-    zh: '反粒子发生器（2×12小时）',
-    fr: 'Antiparticle Generator (2×12h)',
-    es: 'Generador de antipartículas (2×12h)',
+    en: 'Antiparticle Generator (fully enhanced)',
+    jp: '反粒子ジェネレーター（施設強化最大）',
+    kr: '반입자 생성기 (시설 강화 최대)',
+    zh: '反粒子生成器（设施强化至最高）',
+    fr: "Générateur d'antiparticules (amélioré au max)",
+    es: 'Generador de Antipartículas (mejorado al máximo)',
   },
   'weekly.freePack': {
     en: 'Weekly Free Pack',
