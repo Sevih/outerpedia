@@ -167,24 +167,22 @@ les preuves et les décisions vivent dans le tri consolidé de sevih-tool
   - ensuite, quick ajoute le tag à ses sélecteurs (fiche quick).
 
 - [ ] **Autres faits chiffrés tirés des tables** (sevih, 12/12) : coûts,
-      maximums et récompenses écrits en dur dans les guides. État au 12/12 au
-      soir :
+      maximums et récompenses écrits en dur dans les guides. État au 13/12 :
 
-  - inventaire fait (`docs/audit/faits-du-jeu-en-dur.md`) : de 60 à 80 faits
-    déjà couverts par `data/generated`, de 70 à 100 qui demandent une table
-    datagen ; les mécaniques de boss ne valent pas la peine ;
-  - tag `{V/clé}` (registre `src/lib/data/game-values.ts`, 4 clés) conçu et
-    codé sur `site/serie-1212b` (`853ab9ee`, `5ff17044`), à relire ;
-  - sources trouvées par datagen sur `datagen/serie-1212b`
-    (`docs/audit/sources-faits-du-jeu.md`, à relire avec le commit de code
-    R-058 de la même série) : `GameConfigTemplet` (environ 200 clés : stamina,
-    Ether, niveau max…), coûts en stamina, mileage, segments jaunes
-    (4/3/3/3 au tirage, confirmé par sevih) ; Ether à finir ;
-  - ensuite : la relecture, puis les tables datagen (`game-config.json` en
-    liste blanche, `stamina-costs.json`…), les clés du registre, et enfin le
-    remplacement des textes par chantier guides ;
-  - question à sevih : un pack d'équipement en 4/4/4/4 (groupe 610020)
-    existe-t-il en jeu ?
+  - fait (sur main, pas encore poussé) : inventaire
+    (`docs/audit/faits-du-jeu-en-dur.md`), tag `{V/clé}` et son registre
+    (`src/lib/data/game-values.ts`), tables datagen promues
+    (`game-config.json`, `ether-income.json`, `stamina-costs.json`,
+    `subOptionLevels` d'`equipment/enhance.json`), textes des guides passés
+    aux tags ; les sources des 4/4/3/3 et 4/4/3/2 sont citées dans le guide
+    gear ;
+  - laissés tapés, sans clé : gear « +11 → +15 » et « +14 → +15 », dupe 3★ =
+    150, affinité niveau 10, daily-stamina 480, 510 et 990, 4/4/3/3 et
+    4/4/3/2 ;
+  - ouvert : le nom fr du mode Origin Story (R-083 : le tag rend « Origin
+    Story », la FAQ et l'encart « Histoire d'origine » ; le jeu a les deux) ;
+    `MODE_NAMES` copie les libellés du guide Unlocking Content sans test qui
+    les lie (R-084).
 
 ## 🔧 gear-solver
 
