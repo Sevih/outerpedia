@@ -386,6 +386,20 @@ export function solverItems(
  * un 1000 explicite serait émis tel quel (aucun au patch d'A89 : 300 sur les
  * Festival 5★ et les « Settlement » 6★, 500 sur l'arme débutant).
  */
+/**
+ * Rang affiché d'une option de Chaos Module : `OptionGrade` (1 = SSS … 10 = E),
+ * jamais `Level` (les deux diffèrent pour les Modules Rares, R-113). Lève hors
+ * d'un entier de 1 à 10.
+ */
+export function moduleOptionGradeOf(row: Row): number {
+  const grade = Number(row.OptionGrade);
+  if (!row.OptionGrade || !Number.isInteger(grade) || grade < 1 || grade > 10)
+    throw new Error(
+      `solver : option de Chaos Module ${row.ID}, OptionGrade « ${row.OptionGrade} » hors 1 à 10`,
+    );
+  return grade;
+}
+
 export function enchantCostRateOf(it: Row): { enchantCostRate?: number } {
   const raw = it.ItemEnchantCostRate;
   const rate = Number(raw ?? 0);
@@ -1135,11 +1149,7 @@ export function buildSolver(inputs: {
       const buff = s.BuffID ? buffByID.get(s.BuffID) : undefined;
       if (s.OptionType !== 'IOT_BUFF' || !s.BuffID || !buff)
         throw new Error(`solver : option de Chaos Module ${s.ID} sans buff résolu`);
-      const grade = Number(s.OptionGrade);
-      if (!Number.isInteger(grade) || grade < 1 || grade > 10)
-        throw new Error(
-          `solver : option de Chaos Module ${s.ID}, OptionGrade « ${s.OptionGrade} » hors 1 à 10`,
-        );
+      const grade = moduleOptionGradeOf(s);
       out[s.ID] = {
         group: s.GroupID,
         classLimit,

@@ -55,6 +55,7 @@ import {
   dissolveOf,
   enchantCostRateOf,
   equipmentScrap,
+  moduleOptionGradeOf,
   reforgeMaxTicks,
   rewardTables,
   SOLVER_SCHEMA,
@@ -630,6 +631,22 @@ const AWAITING_PROMOTION = new Set([
   'chaos-equipment.json',
   'personal-gift.json',
 ]);
+
+describe('moduleOptionGradeOf — rang d’une option de Chaos Module (R-113)', () => {
+  it('lit OptionGrade, pas Level : un Rare de niveau 1 rend le rang 6 (A)', () => {
+    expect(moduleOptionGradeOf({ ID: '340001', Level: '1', OptionGrade: '6' })).toBe(6);
+    expect(moduleOptionGradeOf({ ID: '336011', Level: '2', OptionGrade: '7' })).toBe(7);
+    expect(moduleOptionGradeOf({ ID: '330001', Level: '1', OptionGrade: '1' })).toBe(1);
+  });
+
+  it('lève sans OptionGrade ou hors d’un entier de 1 à 10', () => {
+    expect(() => moduleOptionGradeOf({ ID: '340001', Level: '1' })).toThrow(/340001.*hors 1 à 10/);
+    for (const g of ['', '0', '11', '2.5', 'x'])
+      expect(() => moduleOptionGradeOf({ ID: '340001', Level: '1', OptionGrade: g }), g).toThrow(
+        /340001.*hors 1 à 10/,
+      );
+  });
+});
 
 describe('solver — forme du contrat (clés déclarées, règle (a) → (b) → (c))', () => {
   const dir = resolve('data/generated/solver');
