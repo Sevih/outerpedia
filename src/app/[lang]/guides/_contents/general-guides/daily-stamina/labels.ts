@@ -65,12 +65,12 @@ export const LABELS = {
     es: 'Terminus Isle',
   },
   cost_terminusIsle: {
-    en: '30 {I-I/Stamina}/day',
-    jp: '30{I-I/Stamina}/日',
-    kr: '30{I-I/Stamina}/일',
-    zh: '30{I-I/Stamina}/天',
-    fr: '30 {I-I/Stamina}/jour',
-    es: '30 {I-I/Stamina}/día',
+    en: '{V/exploration-stamina} {I-I/Stamina}/day',
+    jp: '{V/exploration-stamina}{I-I/Stamina}/日',
+    kr: '{V/exploration-stamina}{I-I/Stamina}/일',
+    zh: '{V/exploration-stamina}{I-I/Stamina}/天',
+    fr: '{V/exploration-stamina} {I-I/Stamina}/jour',
+    es: '{V/exploration-stamina} {I-I/Stamina}/día',
   },
   body_terminusIsle: {
     en: 'Various rewards, most notably {I-I/Effectium}, {I-I/Proof of Destiny}, {I-I/Token of Connection} and {I-I/Special Recruitment Ticket (Event)}.\nIf you bought the Terminus Isle Exploration Support Pack, you can run it twice for 20 {I-I/Stamina} each.',
