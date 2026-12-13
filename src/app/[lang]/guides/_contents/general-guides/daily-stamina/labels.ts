@@ -42,9 +42,9 @@ export const LABELS = {
   },
   body_dailySweep: {
     en: 'Everything below is swept from the Sweep All window, one tab per content: Special Request: Identification, Story Hard and, optionally, Special Request: Ecology Study.',
-    jp: '以下はすべて「まとめてスキップ」画面からスキップできます。タブはコンテンツごと：特別依頼:正体究明、ストーリーハード、任意で特別依頼:生態調査。',
-    kr: '아래 항목은 모두 일괄 소탕 창에서 소탕합니다. 콘텐츠마다 탭이 있습니다: 특별 의뢰 : 정체 규명, 스토리 하드, 선택으로 특별의뢰: 생태 조사.',
-    zh: '以下内容都在批量扫荡窗口中扫荡，每项内容一个标签页：特别委托:查清身份、剧情困难，以及可选的特别委托:生态调查。',
+    jp: '以下はすべて「まとめてスキップ」画面からスキップできます。タブはコンテンツごと：特別依頼：正体究明、ストーリーハード、任意で特別依頼：生態調査。',
+    kr: '아래 항목은 모두 일괄 소탕 창에서 소탕합니다. 콘텐츠마다 탭이 있습니다: 특별 의뢰 : 정체 규명, 스토리 하드, 선택으로 특별 의뢰 : 생태 조사.',
+    zh: '以下内容都在批量扫荡窗口中扫荡，每项内容一个标签页：特别委托：查清身份、剧情困难，以及可选的特别委托：生态调查。',
     fr: 'Tout ce qui suit se balaie depuis la fenêtre Tout balayer, un onglet par contenu : Special Request : Identification, Story Hard et, en option, Special Request : Ecology Study.',
     es: 'Todo lo de abajo se barre desde la ventana Barrido Total, una pestaña por contenido: Encargo esp.: Identificación, Hist. difícil y, opcionalmente, Encargo esp.: Estudio ecología.',
   },
@@ -263,9 +263,9 @@ export const SWEEP_ROWS: SweepRow[] = [
   {
     name: {
       en: 'Special Request: Identification (Stage 13)',
-      jp: '特別依頼:正体究明（Lv.13）',
+      jp: '特別依頼：正体究明（Lv.13）',
       kr: '특별 의뢰 : 정체 규명 (13단계)',
-      zh: '特别委托:查清身份(第13关)',
+      zh: '特别委托：查清身份(第13关)',
       fr: 'Special Request : Identification (Stage 13)',
       es: 'Encargo esp.: Identificación (Etapa 13)',
     },
@@ -318,9 +318,9 @@ export const SWEEP_ROWS: SweepRow[] = [
 export const SWEEP_OPTIONAL: SweepRow = {
   name: {
     en: 'Special Request: Ecology Study (Stage 13)',
-    jp: '特別依頼:生態調査（Lv.13）',
-    kr: '특별의뢰: 생태 조사 (13단계)',
-    zh: '特别委托:生态调查(第13关)',
+    jp: '特別依頼：生態調査（Lv.13）',
+    kr: '특별 의뢰 : 생태 조사 (13단계)',
+    zh: '特别委托：生态调查(第13关)',
     fr: 'Special Request : Ecology Study (Stage 13)',
     es: 'Encargo esp.: Estudio ecología (Etapa 13)',
   },
