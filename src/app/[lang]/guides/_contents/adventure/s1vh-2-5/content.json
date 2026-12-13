@@ -26,7 +26,7 @@
   ],
   "recommended": [
     {
-      "characters": ["Primine", "Mene", "Astei"],
+      "characters": ["Primine", "Mene"],
       "reason": {
         "en": "{P/Primine} is the best {C/Healer} option here thanks to the bonus {D/BT_WG_DMG} on her Skill Chain."
       }
