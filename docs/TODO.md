@@ -179,10 +179,9 @@ les preuves et les décisions vivent dans le tri consolidé de sevih-tool
   - laissés tapés, sans clé : gear « +11 → +15 » et « +14 → +15 », dupe 3★ =
     150, affinité niveau 10, daily-stamina 480, 510 et 990, 4/4/3/3 et
     4/4/3/2 ;
-  - ouvert : le nom fr du mode Origin Story (R-083 : le tag rend « Origin
-    Story », la FAQ et l'encart « Histoire d'origine » ; le jeu a les deux) ;
-    `MODE_NAMES` copie les libellés du guide Unlocking Content sans test qui
-    les lie (R-084).
+  - nom fr du mode : « Histoire d'origine » partout dans les textes écrits à
+    la main, « Story » garde son nom, les noms tirés du jeu restent tels quels
+    (sevih, 13/12) ; R-083 et R-084 clos.
 
 ## 🔧 gear-solver
 
