@@ -33,7 +33,7 @@ export const SK_SLOTS = ['S1', 'S2', 'S3', 'Passive', 'Chain'];
 const MAX_OPTIONS = 60;
 
 /**
- * @typedef {{ value: string, label: string }} RefItem
+ * @typedef {{ value: string, label: string, disabled?: true }} RefItem
  * @typedef {Record<string, RefItem[]>} Refs
  * @typedef {HTMLInputElement | HTMLTextAreaElement} Field
  */
@@ -136,10 +136,11 @@ export function installTagBar(env) {
     return list.length
       ? list
           .map(
+            // Une ref `disabled` (valeur absente de ce patch, R-103) : montrée, grisée, pas insérable.
             (o, i) =>
-              `<button type="button" class="tag-bar-opt" data-i="${i}" data-v="${esc(o.value)}"><span>${esc(
-                o.label,
-              )}</span><span class="mono lbl">${esc(o.value)}</span></button>`,
+              `<button type="button" class="tag-bar-opt" data-i="${i}" data-v="${esc(o.value)}"${
+                o.disabled ? ' disabled title="Absente de ce patch : pas insérable"' : ''
+              }><span>${esc(o.label)}</span><span class="mono lbl">${esc(o.value)}</span></button>`,
           )
           .join('')
       : '<p class="lbl">Aucun résultat.</p>';
@@ -275,7 +276,8 @@ export function installTagBar(env) {
       return;
     }
     const opt = t?.closest('[data-v]');
-    if (opt instanceof HTMLElement && opt.dataset.v !== undefined) insert(opt.dataset.v);
+    if (opt instanceof HTMLButtonElement && !opt.disabled && opt.dataset.v !== undefined)
+      insert(opt.dataset.v);
   });
   bar.addEventListener('input', (e) => {
     if (!(e.target instanceof HTMLInputElement) || !e.target.matches('.tag-bar-q')) return;
@@ -299,7 +301,7 @@ export function installTagBar(env) {
       e.target instanceof HTMLInputElement &&
       e.target.matches('.tag-bar-q')
     ) {
-      const first = bar.querySelector('.tag-bar-opt');
+      const first = bar.querySelector('.tag-bar-opt:not([disabled])');
       if (first instanceof HTMLElement && first.dataset.v !== undefined) insert(first.dataset.v);
       e.preventDefault();
     }

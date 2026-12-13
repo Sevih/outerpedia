@@ -31,6 +31,8 @@ import { ELEMENT_ORDER } from '@/lib/images';
 export interface RefItem {
   value: string;
   label: string;
+  /** Montrée mais pas insérable (une valeur du jeu absente de ce patch, R-103). */
+  disabled?: true;
 }
 
 /** Listes d'autocomplétion par nature de référence (clés EN du contenu). */
@@ -146,9 +148,9 @@ export function unlockRefs(): RefItem[] {
 /**
  * Nombres du jeu proposables : TOUTES les clés du registre, libellé = la clé et
  * la valeur rendue en en (« character-max-level (120) »), pour voir ce qu'on
- * insère. Une valeur absente du patch (ex. `ether-daily-mission-event` sans
- * mission d'événement) reste proposée, marquée « (absent) » : le tag existe,
- * il rendra quand la table la reprendra.
+ * insère. Une valeur absente du patch (`get()` rend undefined ou lève) reste
+ * VISIBLE mais `disabled`, « clé (absente de ce patch) » : posée dans un guide
+ * en mode strict, elle ferait tomber la page (R-103).
  */
 export function gameValueRefs(): RefItem[] {
   return Object.keys(GAME_VALUES)
@@ -159,7 +161,9 @@ export function gameValueRefs(): RefItem[] {
       } catch {
         text = undefined;
       }
-      return { value: key, label: `${key} (${text ?? 'absent'})` };
+      return text === undefined
+        ? { value: key, label: `${key} (absente de ce patch)`, disabled: true as const }
+        : { value: key, label: `${key} (${text})` };
     })
     .sort((a, b) => a.value.localeCompare(b.value));
 }

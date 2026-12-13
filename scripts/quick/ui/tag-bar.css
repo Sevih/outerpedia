@@ -81,7 +81,11 @@
   text-align: left;
   cursor: pointer;
 }
-.tag-bar-opt:hover,
+.tag-bar-opt:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.tag-bar-opt:not(:disabled):hover,
 .tag-bar-opt:focus-visible {
   background: var(--surface-overlay);
 }

@@ -141,9 +141,9 @@ describe('buildInlineRefs — invariant sur la donnée réelle', () => {
     };
     const bad = lists.flatMap(([name, list]) =>
       list
-        // Une valeur du jeu absente du patch est proposée exprès, marquée
-        // « (absent) » (voir `gameValueRefs`) : elle seule peut ne pas rendre.
-        .filter((r) => !(name === 'gameValue' && r.label.endsWith('(absent)')))
+        // Une ref `disabled` (valeur du jeu absente du patch) se montre sans
+        // s'insérer (R-103) : elle seule peut ne pas rendre.
+        .filter((r) => !r.disabled)
         .flatMap((r) => checkText(`{${tag[name]}/${r.value}}`))
         .filter((c) => !c.ok)
         .map((c) => `${name}: {${c.type}/${c.value}} — ${c.reason}`),
@@ -244,20 +244,29 @@ describe('gameValueRefs — nombres du jeu', () => {
     expect(refs.map((r) => r.value).sort()).toEqual(Object.keys(GAME_VALUES).sort());
     const max = refs.find((r) => r.value === 'character-max-level');
     expect(max?.label).toMatch(/^character-max-level \(\d+\)$/);
+    expect(max).not.toHaveProperty('disabled');
   });
 
-  it('une valeur absente du patch reste proposée, marquée « (absent) », sans planter', () => {
+  it('une valeur absente du patch reste visible, non insérable, sans planter (R-103)', () => {
     const key = 'ether-daily-mission-event';
     const entry = GAME_VALUES[key];
     expect(entry).toBeDefined();
     const get = entry.get;
     try {
       entry.get = () => undefined;
-      expect(gameValueRefs().find((r) => r.value === key)?.label).toBe(`${key} (absent)`);
+      expect(gameValueRefs().find((r) => r.value === key)).toEqual({
+        value: key,
+        label: `${key} (absente de ce patch)`,
+        disabled: true,
+      });
       entry.get = () => {
         throw new Error('table changée de forme');
       };
-      expect(gameValueRefs().find((r) => r.value === key)?.label).toBe(`${key} (absent)`);
+      expect(gameValueRefs().find((r) => r.value === key)).toEqual({
+        value: key,
+        label: `${key} (absente de ce patch)`,
+        disabled: true,
+      });
     } finally {
       entry.get = get;
     }
