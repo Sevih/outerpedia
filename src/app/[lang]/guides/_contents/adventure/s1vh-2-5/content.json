@@ -9,56 +9,111 @@
   },
   "tips": [
     {
-      "en": "This boss hits like a truck, so a mono {E/Water} team is recommended."
+      "en": "This boss hits like a truck, so a mono {E/Water} team is recommended.",
+      "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Water}の単一属性チームが推奨されます。",
+      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Water}으로만 구성된 팀을 구성하는 것이 좋습니다.",
+      "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Water}队伍。",
+      "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Water}.",
+      "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo mono{E/Water}."
     },
     {
-      "en": "While his {B/BT_STAT|ST_DEF} is up he takes almost no damage, and his S2 deals 100% additional damage to enemies with lower Defense than him. He is immune to {D/BT_REMOVE_BUFF}, so use {D/BT_STEAL_BUFF} or prevent the buff with {D/BT_SEALED}."
+      "en": "While his {B/BT_STAT|ST_DEF} is up he takes almost no damage, and his S2 deals 100% additional damage to enemies with lower Defense than him. He is immune to {D/BT_REMOVE_BUFF}, so use {D/BT_STEAL_BUFF} or prevent the buff with {D/BT_SEALED}.",
+      "jp": "{B/BT_STAT|ST_DEF}が発動している間は、ほぼダメージを受けず、S2は自分より防御力が低い敵に対して100％の追加ダメージを与える。彼は{D/BT_REMOVE_BUFF}の影響を受けないため、{D/BT_STEAL_BUFF}を使用するか、{D/BT_SEALED}でバフを無効化するようにしよう。",
+      "kr": "{B/BT_STAT|ST_DEF} 효과가 지속되는 동안 그는 거의 피해를 입지 않으며, 그의 S2 스킬은 자신보다 방어력이 낮은 적에게 100%의 추가 피해를 입힙니다. 그는 {D/BT_REMOVE_BUFF}에 면역이므로, {D/BT_STEAL_BUFF}을 사용하거나 {D/BT_SEALED}로 버프가 적용되지 않도록 막아야 합니다.",
+      "zh": "在{B/BT_STAT|ST_DEF}效果持续期间，他几乎不会受到伤害，且他的S2技能对防御力低于他的敌人可造成100%的额外伤害。他免疫{D/BT_REMOVE_BUFF}，因此请使用{D/BT_STEAL_BUFF}，或通过{D/BT_SEALED}来阻止该增益效果。",
+      "fr": "Tant que son {B/BT_STAT|ST_DEF} est actif, il ne subit pratiquement aucun dégât, et sa compétence S2 inflige 100 % de dégâts supplémentaires aux ennemis dont la Défense est inférieure à la sienne. Il est immunisé contre {D/BT_REMOVE_BUFF} ; utilisez donc {D/BT_STEAL_BUFF} ou empêchez l'application du buff avec {D/BT_SEALED}.",
+      "es": "Mientras tenga activa su {B/BT_STAT|ST_DEF}, apenas recibe daño, y su S2 inflige un 100 % de daño adicional a los enemigos cuya Defensa sea inferior a la suya. Es inmune a {D/BT_REMOVE_BUFF}, así que utiliza {D/BT_STEAL_BUFF} o evita el buff con {D/BT_SEALED}."
     },
     {
-      "en": "Avoid using {E/Light} and {E/Dark} characters, otherwise they will refresh the boss's {B/BT_STAT|ST_DEF} buff."
+      "en": "Avoid using {E/Light} and {E/Dark} characters, otherwise they will refresh the boss's {B/BT_STAT|ST_DEF} buff.",
+      "jp": "{E/Light}や{E/Dark}のキャラクターは使用しないでください。使用すると、ボスの{B/BT_STAT|ST_DEF}バフがリセットされてしまいます。",
+      "kr": "{E/Light}과 {E/Dark} 캐릭터의 사용을 피하십시오. 그렇지 않으면 보스의 {B/BT_STAT|ST_DEF} 버프가 갱신됩니다.",
+      "zh": "请避免使用{E/Light}和{E/Dark}角色，否则会刷新BOSS的{B/BT_STAT|ST_DEF}增益效果。",
+      "fr": "Évitez d'utiliser les personnages {E/Light} et {E/Dark}, sinon ils réactiveront le bonus {B/BT_STAT|ST_DEF} du boss.",
+      "es": "Evita utilizar personajes de {E/Light} y {E/Dark}, ya que, de lo contrario, renovarán el efecto de {B/BT_STAT|ST_DEF} del jefe."
     },
     {
-      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help."
+      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help.",
+      "jp": "ダメージは問題にならないが、ボスの体力を削り切ることが難しい場合は、{E/Water}のキャラクターには{I-T/Rogue's Charm}の代わりに{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
+      "kr": "데미지는 문제가 되지 않지만 보스의 방어력을 깰 수 없는 경우, {E/Water} 캐릭터에게는 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Water}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à briser la défense du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages de type {E/Water}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
+      "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Water}. El {D/BT_WG_DMG} adicional debería ayudarte."
     },
     {
-      "en": "Every 3 turns his Enraged Ultimate inflicts {D/BUFF_REMOVAL} then {D/BT_SEALED_IR}, which can't be cleansed: break him before it lands."
+      "en": "Every 3 turns his Enraged Ultimate inflicts {D/BUFF_REMOVAL} then {D/BT_SEALED_IR}, which can't be cleansed: break him before it lands.",
+      "jp": "3ターンごとに、彼の「激怒」アルティメットは{D/BUFF_REMOVAL}と{D/BT_SEALED_IR}を付与する。これらは浄化できないため、発動される前に彼を倒すこと。",
+      "kr": "3턴마다 발동하는 그의 ‘분노한’ 궁극기는 {D/BUFF_REMOVAL}와 {D/BT_SEALED_IR} 효과를 부여하며, 이 효과는 정화할 수 없으므로, 효과가 발동되기 전에 그를 제압해야 한다.",
+      "zh": "每3回合，他的“狂暴”终极技能会造成{D/BUFF_REMOVAL}效果，随后是{D/BT_SEALED_IR}效果，且无法被净化：务必在他发动该技能前将其击溃。",
+      "fr": "Tous les 3 tours, son ultime « Enragé » inflige {D/BUFF_REMOVAL}, puis {D/BT_SEALED_IR}, qui ne peuvent pas être neutralisés : éliminez-le avant qu'il ne touche sa cible.",
+      "es": "Cada 3 turnos, su habilidad definitiva «Enfurecido» inflige primero el {D/BUFF_REMOVAL} y luego el {D/BT_SEALED_IR}, que no se pueden eliminar: derríbalo antes de que te afecten."
     }
   ],
   "recommended": [
     {
       "characters": ["Primine", "Mene"],
       "reason": {
-        "en": "{P/Primine} is the best {C/Healer} option here thanks to the bonus {D/BT_WG_DMG} on her Skill Chain."
+        "en": "{P/Primine} is the best {C/Healer} option here thanks to the bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "{P/Primine}は、チェーンスキルに{D/BT_WG_DMG}のボーナスが付いているため、ここでは{C/Healer}として最適な選択肢です。",
+        "kr": "{P/Primine}는 스킬 체인에 {D/BT_WG_DMG} 보너스가 적용되기 때문에, 이곳에서 최고의 {C/Healer} 선택지입니다.",
+        "zh": "{P/Primine}是这里最优秀的{C/Healer}选择，这得益于她连携技能所提供的额外{D/BT_WG_DMG}加成。",
+        "fr": "{P/Primine} est la meilleure option de {C/Healer}e ici grâce au bonus de {D/BT_WG_DMG} que confère sa chaîne de compétences.",
+        "es": "{P/Primine} es la mejor opción de {C/Healer} aquí gracias a la bonificación de {D/BT_WG_DMG} que aporta su cadena de habilidades."
       }
     },
     {
       "characters": ["Luna"],
       "reason": {
-        "en": "Her {SK/Luna|S3} inflicts {D/BT_SEALED} on the boss, which stops him from getting his {B/BT_STAT|ST_DEF} back."
+        "en": "Her {SK/Luna|S3} inflicts {D/BT_SEALED} on the boss, which stops him from getting his {B/BT_STAT|ST_DEF} back.",
+        "jp": "彼女の{SK/Luna|S3}はボスに{D/BT_SEALED}の効果を与え、ボスが{B/BT_STAT|ST_DEF}の効果を取り戻せなくする。",
+        "kr": "그녀의 {SK/Luna|S3} 스킬은 보스에게 {D/BT_SEALED} 효과를 부여하여, 보스가 {B/BT_STAT|ST_DEF} 효과를 다시 얻지 못하게 합니다.",
+        "zh": "她的{SK/Luna|S3}技能会对BOSS施加{D/BT_SEALED}效果，使其无法恢复{B/BT_STAT|ST_DEF}。",
+        "fr": "Son attaque {SK/Luna|S3} inflige {D/BT_SEALED} au boss, ce qui l'empêche de récupérer sa {B/BT_STAT|ST_DEF}.",
+        "es": "Su habilidad {SK/Luna|S3} inflige {D/BT_SEALED} al jefe, lo que le impide recuperar su {B/BT_STAT|ST_DEF}."
       }
     },
     {
       "characters": ["Aisla"],
       "reason": {
-        "en": "Provides a team-wide {B/COUNTERATTACK} buff, and her {SK/Aisla|S3} inflicts {D/BT_STAT|ST_DEF}, which makes his S2 less of a threat."
+        "en": "Provides a team-wide {B/COUNTERATTACK} buff, and her {SK/Aisla|S3} inflicts {D/BT_STAT|ST_DEF}, which makes his S2 less of a threat.",
+        "jp": "チーム全体に{B/COUNTERATTACK}バフを付与し、彼女の{SK/Aisla|S3}は{D/BT_STAT|ST_DEF}効果を与えるため、彼のS2の脅威が軽減される。",
+        "kr": "팀 전체에 {B/COUNTERATTACK} 버프를 제공하며, 그녀의 {SK/Aisla|S3}은 {D/BT_STAT|ST_DEF} 효과를 부여하여, 그의 S2의 위협도를 낮춥니다.",
+        "zh": "为全队提供{B/COUNTERATTACK}增益效果，而她的{SK/Aisla|S3}会造成{D/BT_STAT|ST_DEF}效果，从而降低他S2技能的威胁。",
+        "fr": "Elle confère à toute l'équipe un bonus {B/COUNTERATTACK}, et son {SK/Aisla|S3} inflige un malus de {D/BT_STAT|ST_DEF}, ce qui rend sa S2 moins dangereuse.",
+        "es": "Otorga una mejora de {B/COUNTERATTACK} a todo el equipo, y su habilidad {SK/Aisla|S3} inflige {D/BT_STAT|ST_DEF}, lo que hace que su S2 resulte menos amenazante."
       }
     },
     {
       "characters": ["Caren", "Poolside Trickster Regina"],
       "reason": {
-        "en": "They can take the boss's {B/BT_STAT|ST_DEF} with the {D/BT_STEAL_BUFF} from their {SK/Poolside Trickster Regina|S2} and {SK/Caren|S2}. {P/Poolside Trickster Regina} also deals bonus {D/BT_WG_DMG}."
+        "en": "They can take the boss's {B/BT_STAT|ST_DEF} with the {D/BT_STEAL_BUFF} from their {SK/Poolside Trickster Regina|S2} and {SK/Caren|S2}. {P/Poolside Trickster Regina} also deals bonus {D/BT_WG_DMG}.",
+        "jp": "{SK/Poolside Trickster Regina|S2}と{SK/Caren|S2}の{D/BT_STEAL_BUFF}効果により、ボスの{B/BT_STAT|ST_DEF}を奪うことができる。また、{P/Poolside Trickster Regina}は追加の{D/BT_WG_DMG}を与える。",
+        "kr": "이들은 {SK/Poolside Trickster Regina|S2}과 {SK/Caren|S2}을 통해 {D/BT_STEAL_BUFF}로 보스의 {B/BT_STAT|ST_DEF}를 빼앗을 수 있습니다. 또한 {P/Poolside Trickster Regina}는 추가 {D/BT_WG_DMG}를 입힙니다.",
+        "zh": "他们可以利用{SK/Poolside Trickster Regina|S2}中的{D/BT_STEAL_BUFF}，将BOSS的{B/BT_STAT|ST_DEF}效果夺取并进行{SK/Caren|S2}。{P/Poolside Trickster Regina}还会造成额外的{D/BT_WG_DMG}。",
+        "fr": "Ils peuvent neutraliser la {B/BT_STAT|ST_DEF} du boss grâce au {D/BT_STEAL_BUFF} de leur {SK/Poolside Trickster Regina|S2} et à leur {SK/Caren|S2}. Le {P/Poolside Trickster Regina} inflige également des {D/BT_WG_DMG} supplémentaires.",
+        "es": "Pueden aprovechar la {B/BT_STAT|ST_DEF} del jefe gracias al {D/BT_STEAL_BUFF} de su {SK/Poolside Trickster Regina|S2} y al {SK/Caren|S2}. La {P/Poolside Trickster Regina} también inflige {D/BT_WG_DMG} adicional."
       }
     },
     {
       "characters": ["Tamara"],
       "reason": {
-        "en": "Her {SK/Tamara|S3} can inflict {D/BT_COOL_CHARGE} on the boss, so he uses his skills less often, and the Dual Attacks from her {SK/Tamara|S1} generate a lot of Chain Points."
+        "en": "Her {SK/Tamara|S3} can inflict {D/BT_COOL_CHARGE} on the boss, so he uses his skills less often, and the Dual Attacks from her {SK/Tamara|S1} generate a lot of Chain Points.",
+        "jp": "彼女の{SK/Tamara|S3}はボスに{D/BT_COOL_CHARGE}を付与できるため、ボスのスキル発動頻度が低下するほか、彼女の{SK/Tamara|S1}によるデュアルアタックで大量のチェーンポイントが獲得できる。",
+        "kr": "그녀의 {SK/Tamara|S3}은 보스에게 {D/BT_COOL_CHARGE} 효과를 부여할 수 있어, 보스가 기술을 덜 사용하게 되며, {SK/Tamara|S1}의 ‘이중 공격’은 많은 체인 포인트를 생성합니다.",
+        "zh": "她的{SK/Tamara|S3}可以使BOSS的{D/BT_COOL_CHARGE}，从而降低其技能使用频率；而她{SK/Tamara|S1}中的“双重攻击”则能产生大量连锁点数。",
+        "fr": "Son {SK/Tamara|S3} peut infliger un effet {D/BT_COOL_CHARGE} au boss, ce qui réduit la fréquence d'utilisation de ses compétences, tandis que les « Dual Attacks » issues de ses {SK/Tamara|S1} génèrent beaucoup de « Chain Points ».",
+        "es": "Su habilidad {SK/Tamara|S3} puede infligir {D/BT_COOL_CHARGE} al jefe, por lo que este utiliza sus habilidades con menos frecuencia, y los ataques dobles de su habilidad {SK/Tamara|S1} generan muchos puntos de cadena."
       }
     },
     {
       "characters": ["Resonance Rin", "Lambda", "Laplace"],
       "reason": {
-        "en": "Other {E/Water} DPS options: {P/Resonance Rin} is recommended because she deals bonus {D/BT_WG_DMG} on her Skill Chain."
+        "en": "Other {E/Water} DPS options: {P/Resonance Rin} is recommended because she deals bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "その他の{E/Water}DPSの選択肢：{P/Resonance Rin}は、チェーンスキルで{D/BT_WG_DMG}の追加ダメージを与えるため、おすすめだ。",
+        "kr": "기타 {E/Water} DPS 옵션: {P/Resonance Rin}은 스킬 체인 시 {D/BT_WG_DMG}를 추가로 입히기 때문에 추천합니다.",
+        "zh": "其他{E/Water}输出选择：推荐{P/Resonance Rin}，因为她的连携技能能造成额外的{D/BT_WG_DMG}。",
+        "fr": "Autres options DPS de type {E/Water} : {P/Resonance Rin} est recommandée car elle inflige des {D/BT_WG_DMG} supplémentaires lors de sa chaîne de compétences.",
+        "es": "Otras opciones de DPS de {E/Water}: se recomienda {P/Resonance Rin}, ya que inflige {D/BT_WG_DMG} adicional en su cadena de habilidades."
       }
     }
   ],
