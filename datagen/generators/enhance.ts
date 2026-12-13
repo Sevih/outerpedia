@@ -16,7 +16,7 @@
  *     (`<color=#27D054>C</color> … <color=#0D99DA>20%</color>`) — on les
  *     parse tels quels, zéro barème écrit main.
  */
-import { loadTable, num, numf, singleValue } from '../lib/tables';
+import { loadTable, num, numf, singleValue, type Row } from '../lib/tables';
 import { loadTextIndex, resolveText } from '../lib/text';
 import { slugEnum } from '../lib/enums';
 import { uniformDict, type LangDict } from '../lib/lang';
@@ -79,6 +79,64 @@ export interface EnhanceExample {
   base: number;
 }
 
+/**
+ * Segments jaunes des sous-stats au TIRAGE (`ItemSubOptionLevelTemplet`) :
+ * `Level` 0..3 = 1..4 segments, `MaxCount` = sous-stats au plus à ce niveau
+ * par objet. Règle confirmée par sevih (12/12 23:21) : 4/3/3/3 au tirage ;
+ * le 4/4/3/3 de certaines récompenses (niveaux fixés par
+ * `RewardGroupExpansionTemplet`) n'est pas une règle et reste dans le guide.
+ */
+export interface SubOptionLevels {
+  /** Segments jaunes max d'une sous-stat (niveau le plus haut + 1). */
+  maxYellow: number;
+  /** Sous-stats qui peuvent atteindre `maxYellow` sur un même objet. */
+  maxYellowSubstats: number;
+  /** Meilleur tirage possible, en segments, du plus haut au plus bas. */
+  randomCap: number[];
+}
+
+/**
+ * Cœur pur : lignes de `ItemSubOptionLevelTemplet` → `SubOptionLevels`. Par
+ * groupe, on remplit les `SubOptionCount` sous-stats du niveau le plus haut
+ * vers le bas, chaque niveau tiré (`Rate` > 0) limité à `MaxCount`. Tous les
+ * groupes doivent donner le même résultat ; table vide, groupe incomplet ou
+ * groupes divergents → lève.
+ */
+export function subOptionLevelsOf(rows: Row[]): SubOptionLevels {
+  if (!rows.length) throw new Error('ItemSubOptionLevelTemplet vide.');
+  const groups = new Map<string, Row[]>();
+  for (const r of rows) groups.set(r.GroupID ?? '', [...(groups.get(r.GroupID ?? '') ?? []), r]);
+  const results = [...groups.entries()].map(([g, levels]) => {
+    const slots = singleValue(
+      levels.map((r) => num(r.SubOptionCount)),
+      `ItemSubOptionLevelTemplet groupe ${g} (SubOptionCount)`,
+    );
+    const drawn = levels
+      .filter((r) => num(r.Rate) > 0)
+      .map((r) => ({ level: num(r.Level), max: num(r.MaxCount) }))
+      .sort((a, b) => b.level - a.level);
+    if (!drawn.length || !(slots > 0))
+      throw new Error(`ItemSubOptionLevelTemplet groupe ${g} : aucun niveau tiré.`);
+    const cap: number[] = [];
+    for (const { level, max } of drawn) {
+      for (let i = 0; i < max && cap.length < slots; i++) cap.push(level + 1);
+    }
+    if (cap.length < slots)
+      throw new Error(
+        `ItemSubOptionLevelTemplet groupe ${g} : ${cap.length} sous-stats couvertes sur ${slots}.`,
+      );
+    return {
+      maxYellow: drawn[0].level + 1,
+      maxYellowSubstats: Math.min(drawn[0].max, slots),
+      randomCap: cap,
+    };
+  });
+  const distinct = [...new Set(results.map((r) => JSON.stringify(r)))];
+  if (distinct.length !== 1)
+    throw new Error(`ItemSubOptionLevelTemplet : groupes divergents (${distinct.join(' | ')}).`);
+  return results[0];
+}
+
 export interface EnhanceRules {
   /** Croissance par niveau d'enchant (UpgradeFactorforOP). */
   enhanceFactor: number;
@@ -87,6 +145,8 @@ export interface EnhanceRules {
   tierFactor: number;
   /** Archétypes (grade, star) pour illustrer la comparaison d'enhancement. */
   examples: EnhanceExample[];
+  /** Segments jaunes des sous-stats au tirage (4/3/3/3 en 1.11.802). */
+  subOptionLevels: SubOptionLevels;
   singularity: {
     /** Conditions d'éligibilité (grade slug + étoiles mini). */
     minGrade: string;
@@ -313,6 +373,7 @@ export function buildEnhanceRules(): EnhanceRules {
       'ItemBreakLimitTemplet.Factor1..4',
     ),
     examples,
+    subOptionLevels: subOptionLevelsOf(loadTable('ItemSubOptionLevelTemplet')),
     singularity: {
       minGrade: 'unique',
       minStar: 6,
