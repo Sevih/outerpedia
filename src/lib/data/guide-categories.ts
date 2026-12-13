@@ -434,7 +434,7 @@ export const GUIDE_CATEGORIES = {
       jp: '特別依頼',
       kr: '특별 의뢰',
       zh: '特别委托',
-      fr: 'Special Request',
+      fr: 'Demande spéciale',
       es: 'Encargo Especial',
     },
     desc: {
@@ -442,8 +442,8 @@ export const GUIDE_CATEGORIES = {
       jp: '特別依頼ミッション徹底攻略：生態調査と正体究明。ボスメカニクス、チームシナジー、勝利のための重要戦術を解説。',
       kr: '특별 의뢰 미션 완벽 공략: 생태 조사 및 정체 규명. 보스 메커닉, 팀 시너지, 성공을 위한 핵심 전술을 소개합니다.',
       zh: '深入解析特别委托：生态调查/查清身份。 学习过关所需的首领机制、队伍配合和关键策略。',
-      fr: "Stratégies approfondies des missions Special Request, Ecology Study et Identification : mécaniques de Boss, synergies d'équipe et tactiques clés pour réussir.",
-      es: 'Estrategias detalladas para las misiones de Encargo Especial, Estudio de Ecología e Identificación: mecánicas de jefes, sinergias de equipo y tácticas clave.',
+      fr: "Stratégies approfondies des missions Demande spéciale, Étude écologique et Identification : mécaniques de Boss, synergies d'équipe et tactiques clés pour réussir.",
+      es: 'Estrategias detalladas para las misiones de Encargo Especial, Estudio ecológico e Identificación: mecánicas de jefes, sinergias de equipo y tácticas clave.',
     },
   },
   'irregular-extermination': {
