@@ -9,10 +9,10 @@
  * des héros limited avec release/rerun (`banner.json` était maintenu à la
  * main). Ne reste éditorial que le texte (labels.ts, verbatim) et le mapping
  * bannière → monnaie de mileage (aucune table ne le porte). Le SYSTÈME DE
- * GARANTIE du 25/08/2026 s'y raconte en prose (`LABELS.<onglet>.pity`), mais
- * ses chiffres sont dans les tables : `RecruitKindInfo.pity`, lu de
- * `UsePity` / `MaxPityRecruitCount` / `MaxPityCount` (`OpenRecruitCount` est
- * autre chose : le déblocage de la bannière).
+ * GARANTIE du 25/08/2026 s'y raconte en prose (`LABELS.<onglet>.pity`), ses
+ * chiffres par tags `{V/recruit-…}` lus dans les tables : `RecruitKindInfo.pity`,
+ * lu de `UsePity` / `MaxPityRecruitCount` / `MaxPityCount` (`OpenRecruitCount`
+ * est autre chose : le déblocage de la bannière).
  */
 import type { ReactNode } from 'react';
 import type { LocalizedText } from '@contracts';
@@ -20,7 +20,7 @@ import type { Lang } from '@/lib/i18n/config';
 import { getT } from '@/i18n';
 import { lRec } from '@/lib/i18n/localize';
 import { img } from '@/lib/images';
-import { parseText, type ParseCtx } from '@/lib/parse-text';
+import { parseText, plainInlineText, type ParseCtx } from '@/lib/parse-text';
 import { getRecruitKind } from '@/lib/data/recruit';
 import { Callout, Prose, SectionHeading } from '@/components/guides/editorial/blocks';
 import {
@@ -111,6 +111,8 @@ export default async function BannerMileageGuide({ lang }: { lang: Lang }) {
   const t = await getT(lang);
   const ctx: ParseCtx = { lang, t, strict: true };
   const L = (m: LocalizedText): string => lRec(m, lang);
+  /** Texte brut (prop chaîne, gras) : tags `{V/…}` résolus en nombre formaté. */
+  const V = (m: LocalizedText): string => plainInlineText(L(m), lang);
 
   /** Ressources d'un type : event ticket (éditorial) + ticket (généré) + éther. */
   const resourceRows = (kind: keyof typeof MILEAGE_OF, note?: string): ResourceRow[] => {
@@ -173,7 +175,7 @@ export default async function BannerMileageGuide({ lang }: { lang: Lang }) {
           <BannerRates
             info={getRecruitKind('custom')}
             lang={lang}
-            guarantee={L(LABELS.pickup.pity)}
+            guarantee={V(LABELS.pickup.pity)}
           />
           <div className="space-y-3">
             <Prose>{L(LABELS.pickup.desc)}</Prose>
@@ -215,7 +217,7 @@ export default async function BannerMileageGuide({ lang }: { lang: Lang }) {
           <BannerRates
             info={getRecruitKind('pickup')}
             lang={lang}
-            guarantee={L(LABELS.rateup.pity)}
+            guarantee={V(LABELS.rateup.pity)}
           />
           <div className={neutralBox}>
             <p className="text-content m-0 text-sm">
@@ -247,7 +249,7 @@ export default async function BannerMileageGuide({ lang }: { lang: Lang }) {
             info={getRecruitKind('premium')}
             lang={lang}
             subtext={L(LABELS.premium.subtext)}
-            guarantee={L(LABELS.premium.pity)}
+            guarantee={V(LABELS.premium.pity)}
           />
           <div className="border-ed-violet/25 bg-ed-violet/5 rounded-lg border p-3">
             <p className="text-ed-violet-soft m-0 text-sm">
@@ -277,7 +279,7 @@ export default async function BannerMileageGuide({ lang }: { lang: Lang }) {
           <BannerRates
             info={getRecruitKind('limited')}
             lang={lang}
-            guarantee={L(LABELS.limited.pity)}
+            guarantee={V(LABELS.limited.pity)}
           />
           <div className="space-y-3">
             <div className="border-ed-rose/25 bg-ed-rose/5 rounded-lg border p-3">
@@ -403,7 +405,7 @@ export default async function BannerMileageGuide({ lang }: { lang: Lang }) {
         {L(LABELS.intro_p5_before)}
         <span className="text-ed-violet underline">{L(LABELS.intro_p5_highlight)}</span>
         {L(LABELS.intro_p5_mid)}
-        <strong className="text-content-strong">{L(LABELS.intro_p5_bold)}</strong>
+        <strong className="text-content-strong">{V(LABELS.intro_p5_bold)}</strong>
         {L(LABELS.intro_p5_after)}
       </Prose>
       <Callout accent="violet" label={L(LABELS.guarantee_rules_label)}>
