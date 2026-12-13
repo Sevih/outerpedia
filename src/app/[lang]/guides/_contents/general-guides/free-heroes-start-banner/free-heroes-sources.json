@@ -243,9 +243,9 @@
           "pickType": "all",
           "reason": {
             "en": "Challenge! Special Request: Identification.",
-            "jp": "挑戦! 特別依頼:識別。",
-            "kr": "도전! 특별의뢰 : 식별。",
-            "zh": "挑战!特别委托:鉴定。",
+            "jp": "挑戦! 特別依頼：正体究明。",
+            "kr": "도전! 특별의뢰 : 정체 규명。",
+            "zh": "挑战！特别委托：查清身份。",
             "fr": "Challenge! Special Request : Identification.",
             "es": "¡Desafío! Encargo esp.: Identificación."
           }
@@ -255,9 +255,9 @@
           "pickType": "all",
           "reason": {
             "en": "Challenge! Special Request: Ecology Study.",
-            "jp": "挑戦! 特別依頼:生態調査。",
+            "jp": "挑戦! 特別依頼：生態調査。",
             "kr": "도전! 특별의뢰 : 생태 조사。",
-            "zh": "挑战!特别委托:生态调查。",
+            "zh": "挑战！特别委托：生态调查。",
             "fr": "Challenge! Special Request : Ecology Study.",
             "es": "¡Desafío! Encargo esp.: Estudio ecología."
           }
