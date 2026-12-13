@@ -1216,7 +1216,7 @@ const zh: Record<TranslationKey, string> = {
   'page.character.skill.priority_rule_2': '效果触发率、效果持续时间和冷却缩减',
   'page.character.skill.priority_rule_3': '伤害提升（仅限输出角色）',
   'page.character.skill.priority_rule_chain':
-    '连携被动可以保持2级，不升，直到其他技能完成。5级的WG伤害提升是唯一有价值的部分，在更重要的技能升满之前可以节省技能书。',
+    '连携被动可以保持2级，不升，直到其他技能完成。5级的WG伤害提升是唯一有价值的部分，在更重要的技能升满之前可以节省技能教材。',
   'page.character.ee.effect': '效果',
   'page.character.ee.effect_max': '效果（Lv.10）',
   'page.character.ee.main_stat': '主属性',

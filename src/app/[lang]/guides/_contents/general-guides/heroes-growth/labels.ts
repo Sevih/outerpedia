@@ -339,12 +339,12 @@ export const LABELS = {
 
   // ---- Skill Upgrade
   skillUpgradeDesc1: {
-    en: 'Each hero has 3 basic skills and 1 chain passive. Each can be upgraded 4 times for bonus effects. Upgrading is done in Hero → Skills using Skill Books found in events, shops, rewards, and Ark Raid.',
-    jp: '各ヒーローには3つの基本スキルと1つのチェーンパッシブがあります。それぞれ4回強化でき、ボーナス効果が得られます。強化はヒーロー → スキルで、イベント、ショップ、報酬、アークレイドで入手できるスキルブックを使用して行います。',
-    kr: '각 영웅에게는 3개의 기본 스킬과 1개의 체인 패시브가 있습니다. 각각 4번 강화하여 보너스 효과를 얻을 수 있습니다. 강화는 영웅 → 스킬에서 이벤트, 상점, 보상, 아크 레이드에서 얻은 스킬북을 사용하여 수행합니다.',
-    zh: '每个英雄有3个基础技能和1个连锁被动。每个都可以升级4次以获得加成效果。升级在英雄 → 技能中进行，使用从活动、商店、奖励和方舟突袭中获得的技能书。',
-    fr: "Chaque Héros a 3 skills de base et 1 Chain Passive. Chacun peut être upgrade 4 fois pour des effets bonus. L'upgrade se fait dans Hero → Skills avec des Skill Books obtenus via events, shops, rewards et Ark Raid.",
-    es: 'Cada héroe tiene 3 skills básicas y 1 pasiva de cadena. Cada una puede mejorarse 4 veces para obtener efectos adicionales. La mejora se realiza en Héroe → Skills usando Libros de Skill obtenidos en eventos, tiendas, recompensas y Ark Raid.',
+    en: 'Each hero has 3 basic skills and 1 chain passive. Each can be upgraded 4 times for bonus effects. Upgrading is done in Hero → Skills using Skill Manuals found in events, shops, rewards, and Ark Raid.',
+    jp: '各ヒーローには3つの基本スキルと1つのチェーンパッシブがあります。それぞれ4回強化でき、ボーナス効果が得られます。強化はヒーロー → スキルで、イベント、ショップ、報酬、アークレイドで入手できるスキル教本を使用して行います。',
+    kr: '각 영웅에게는 3개의 기본 스킬과 1개의 체인 패시브가 있습니다. 각각 4번 강화하여 보너스 효과를 얻을 수 있습니다. 강화는 영웅 → 스킬에서 이벤트, 상점, 보상, 아크 레이드에서 얻은 스킬 교본을 사용하여 수행합니다.',
+    zh: '每个英雄有3个基础技能和1个连锁被动。每个都可以升级4次以获得加成效果。升级在英雄 → 技能中进行，使用从活动、商店、奖励和方舟突袭中获得的技能教材。',
+    fr: "Chaque Héros a 3 skills de base et 1 Chain Passive. Chacun peut être upgrade 4 fois pour des effets bonus. L'upgrade se fait dans Hero → Skills avec des Skill Manuals obtenus via events, shops, rewards et Ark Raid.",
+    es: 'Cada héroe tiene 3 skills básicas y 1 pasiva de cadena. Cada una puede mejorarse 4 veces para obtener efectos adicionales. La mejora se realiza en Héroe → Skills usando manuales de habilidad obtenidos en eventos, tiendas, recompensas y Ark Raid.',
   },
   skillUpgradeDesc2: {
     en: 'The cost of a skill upgrade depends on the hero’s base rarity:',
