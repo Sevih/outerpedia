@@ -140,15 +140,25 @@ export const CHARACTER_SCOPE = {
 } as const;
 
 /**
- * La puce d'un nouveau guide, selon sa catégorie : la formule de l'historique
- * pour la Singularité (« Dimensional Singularity Strategy Guide vs <Boss>. »,
- * 14 entrées), sinon celle des entrées récentes (« New Chaos Rift guide for
- * <Guide>… », 12/2026), au libellé anglais de la catégorie.
+ * Le début de la puce d'un nouveau guide, selon sa catégorie : la formule de
+ * l'historique pour la Singularité (« Dimensional Singularity Strategy Guide vs
+ * <Boss>. », 14 entrées) ; pour les guides généraux et les autres, le choix de
+ * Sevih (13/12, R-129) — « New general guide: <Guide>. », « New guide:
+ * <Guide>. » — leur libellé (« General Guides », « Other Guides ») ne se lisant
+ * pas dans la phrase ; sinon celle des entrées récentes (« New Chaos Rift guide
+ * for <Guide>… », 12/2026), au libellé anglais de la catégorie.
  */
 export function guideLead(category: GuideCategorySlug): string {
-  return category === 'dimensional-singularity'
-    ? 'Dimensional Singularity Strategy Guide vs'
-    : `New ${GUIDE_CATEGORIES[category].label.en} guide for`;
+  switch (category) {
+    case 'dimensional-singularity':
+      return 'Dimensional Singularity Strategy Guide vs';
+    case 'general-guides':
+      return 'New general guide:';
+    case 'other':
+      return 'New guide:';
+    default:
+      return `New ${GUIDE_CATEGORIES[category].label.en} guide for`;
+  }
 }
 
 /**

@@ -252,6 +252,23 @@ describe('fillTemplate — chaque gabarit se remplit', () => {
     for (const c of slugs) expect(guideLead(c)).not.toMatch(/\{/);
   });
 
+  it('Guide : les guides généraux et les autres ont leur puce, sans « Guides guide » (R-129)', () => {
+    const t = template('guide');
+    expect(
+      fillTemplate(t, {
+        category: 'general-guides',
+        guide: 'Terminology & TL;DR',
+        slug: 'terminology',
+      }).content,
+    ).toEqual(['New general guide: Terminology & TL;DR.']);
+    expect(
+      fillTemplate(t, { category: 'other', guide: 'Roadmap 2026 H2', slug: 'roadmap-2026-h2' })
+        .content,
+    ).toEqual(['New guide: Roadmap 2026 H2.']);
+    // Aucune puce ne dit « Guides guide ».
+    for (const c of GUIDE_CATEGORY_SLUGS) expect(guideLead(c)).not.toMatch(/guides guide/i);
+  });
+
   it('Guide : sans catégorie, rien ne se devine — le lien et la puce gardent leurs champs', () => {
     const t = template('guide');
     const filled = fillTemplate(t, {
