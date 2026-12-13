@@ -14,7 +14,7 @@ import type { ReactNode } from 'react';
 import type { Lang } from '@/lib/i18n/config';
 import { getT, type TranslationKey } from '@/i18n';
 import { lRec } from '@/lib/i18n/localize';
-import { parseText, type ParseCtx } from '@/lib/parse-text';
+import { parseText, plainInlineText, type ParseCtx } from '@/lib/parse-text';
 import { img } from '@/lib/images';
 import { ItemInline } from '@/components/inline/ItemInline';
 import { itemChipByName } from '@/components/guides/editorial/banner/items';
@@ -100,6 +100,8 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
   const ctx: ParseCtx = { lang, t, strict: true };
   const L = (msg: LocalizedText): string => lRec(msg, lang) || msg.en || '';
   const P = (msg: LocalizedText): ReactNode => parseText(L(msg), ctx);
+  /** Texte brut (libellé, titre, gabarit) : tags `{V/…}` résolus en nombre formaté. */
+  const V = (msg: LocalizedText): string => plainInlineText(L(msg), lang);
   const fmt = (n: number): string => n.toLocaleString('en-US');
 
   // ── Dérivations de jeu ──
@@ -167,8 +169,8 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
     { key: 'stars', label: L(LABELS.prop_stars) },
     { key: 'reforge', label: L(LABELS.prop_reforge) },
     { key: 'rarity', label: L(LABELS.prop_rarity) },
-    { key: 'upgrade', label: L(LABELS.prop_upgrade) },
-    { key: 'tier', label: L(LABELS.prop_tier) },
+    { key: 'upgrade', label: V(LABELS.prop_upgrade) },
+    { key: 'tier', label: V(LABELS.prop_tier) },
     { key: 'set', label: L(LABELS.prop_set) },
     { key: 'class', label: L(LABELS.prop_class) },
   ];
@@ -263,7 +265,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
       {/* Enhance */}
       <Card>
         <Heading n={1}>{L(LABELS.method_enhance_title)}</Heading>
-        <Prose>{L(LABELS.enhanceText)}</Prose>
+        <Prose>{P(LABELS.enhanceText)}</Prose>
         {matList(HAMMER_ITEMS)}
         <Callout accent="emerald" label={L(LABELS.tip)}>
           <ul className="m-0 list-disc space-y-1 pl-4">
@@ -305,7 +307,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
               </div>
             ))}
           </div>
-          <p className="text-content-subtle text-xs italic">{L(LABELS.enhanceComparisonNote)}</p>
+          <p className="text-content-subtle text-xs italic">{P(LABELS.enhanceComparisonNote)}</p>
         </div>
       </Card>
 
@@ -327,7 +329,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
       {/* Breakthrough */}
       <Card>
         <Heading n={3}>{L(LABELS.method_breakthrough_title)}</Heading>
-        <Prose>{L(LABELS.breakthroughText)}</Prose>
+        <Prose>{P(LABELS.breakthroughText)}</Prose>
         {matList(GLUNITE_ITEMS)}
         <Callout accent="amber" label={L(LABELS.note)}>
           {L(LABELS.breakthroughTip)}
@@ -432,7 +434,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
               ),
           )}
         </div>
-        <p className="text-content-subtle text-xs italic">{L(LABELS.breakthroughExamplesNote)}</p>
+        <p className="text-content-subtle text-xs italic">{P(LABELS.breakthroughExamplesNote)}</p>
       </Card>
 
       {/* Change Stats */}
@@ -511,10 +513,10 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
 
   const ascensionPanel = (
     <div className="space-y-4 text-sm">
-      <Prose>{L(LABELS.ascension_intro)}</Prose>
+      <Prose>{P(LABELS.ascension_intro)}</Prose>
       <div className="grid gap-3 md:grid-cols-2">
         <MiniPanel accent="emerald" title={L(LABELS.ascension_prereqTitle)}>
-          {L(LABELS.ascension_prereqText)}
+          {P(LABELS.ascension_prereqText)}
         </MiniPanel>
         <Callout accent="amber" label={L(LABELS.ascension_warningTitle)}>
           {L(LABELS.ascension_warningText)}
@@ -524,13 +526,13 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
       {/* Activation */}
       <Card>
         <Heading n={1}>{L(LABELS.ascension_activationTitle)}</Heading>
-        <Prose>{L(LABELS.ascension_activationDesc)}</Prose>
+        <Prose>{P(LABELS.ascension_activationDesc)}</Prose>
         <DotList
           accent="emerald"
           items={[
-            L(LABELS.ascension_benefit_cap),
+            P(LABELS.ascension_benefit_cap),
             `${L(LABELS.ascension_benefit_reforge)} (+${rules.singularity.addReforge})`,
-            `${L(LABELS.ascension_benefit_mainStat)} (+${activationPct}%)`,
+            `${V(LABELS.ascension_benefit_mainStat)} (+${activationPct}%)`,
           ]}
         />
         <div className="border-line-subtle bg-surface-overlay/40 flex flex-wrap items-center gap-4 rounded-lg border p-3">
@@ -545,7 +547,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
       {/* Steps */}
       <Card>
         <Heading n={2}>{L(LABELS.ascension_stepsTitle)}</Heading>
-        <Prose>{L(LABELS.ascension_stepsDesc)}</Prose>
+        <Prose>{P(LABELS.ascension_stepsDesc)}</Prose>
         <TableShell
           head={
             <tr>
@@ -578,7 +580,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
 
       {/* Bonus +15 */}
       <Card>
-        <Heading n={3}>{L(LABELS.ascension_bonusTitle)}</Heading>
+        <Heading n={3}>{V(LABELS.ascension_bonusTitle)}</Heading>
         <Prose>{L(LABELS.ascension_bonusDesc)}</Prose>
         <Callout accent="cyan" label={L(LABELS.ascension_randomTitle)}>
           {L(LABELS.ascension_randomText)}
@@ -615,7 +617,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
       {/* Reroll */}
       <Card>
         <Heading n={4}>{L(LABELS.ascension_rerollTitle)}</Heading>
-        <Prose>{L(LABELS.ascension_rerollDesc)}</Prose>
+        <Prose>{P(LABELS.ascension_rerollDesc)}</Prose>
         <div className="border-line-subtle bg-surface-overlay/40 flex flex-wrap items-center gap-4 rounded-lg border p-3">
           <GoldAmount value={axWeapon.reroll.price} />
           {matTiles(axWeapon.reroll.materials)}
@@ -836,7 +838,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
           {P(LABELS.chaos_chainText)}
         </MiniPanel>
         <Callout accent="amber" label={L(LABELS.chaos_durabilityTitle)}>
-          {L(LABELS.chaos_durabilityText)}
+          {P(LABELS.chaos_durabilityText)}
         </Callout>
         <DotList
           accent="violet"
