@@ -748,7 +748,7 @@ export const LABELS = {
     en: 'The chance of pulling a given rarity or hero; each banner publishes its own. On a Rate Up banner a 3★ is {rate3}% of recruits, {rateFeatured}% for the featured hero alone, and a Recruit x10 guarantees at least one 2★. Rates per banner are in the {L/banner guide|/guides/general-guides/banner-mileage}.',
     jp: '特定のレアリティやヒーローが出る確率のこと。バナーごとに公開されています。ピックアップスカウトでは3★が{rate3}%、そのうち対象ヒーローが{rateFeatured}%で、10回スカウトでは2★以上が1体確定します。バナーごとの確率は{L/バナーガイド|/guides/general-guides/banner-mileage}にあります。',
     kr: '특정 등급이나 영웅이 나올 확률입니다. 배너마다 공개되어 있습니다. 픽업 영입에서는 3★이 {rate3}%, 그중 대상 영웅이 {rateFeatured}%이며, 10회 영입은 2★ 이상 1명을 확정합니다. 배너별 확률은 {L/배너 가이드|/guides/general-guides/banner-mileage}에 있습니다.',
-    zh: '抽到某个稀有度或某个英雄的概率，每个卡池都会公布。UP招募中3★为{rate3}%，其中目标英雄占{rateFeatured}%，十连必出至少一个2★。各卡池的概率见{L/卡池指南|/guides/general-guides/banner-mileage}。',
+    zh: '抽到某个稀有度或某个英雄的概率，每个卡池都会公布。UP招募中3★为{rate3}%，其中目标英雄占{rateFeatured}%，招募10次必出至少一个2★。各卡池的概率见{L/卡池指南|/guides/general-guides/banner-mileage}。',
     fr: 'La chance de tirer une rareté ou un héros donnés ; chaque bannière publie les siennes. Sur une bannière Rate Up, un 3★ fait {rate3} % des Recruits, dont {rateFeatured} % pour le héros vedette, et un Recruit x10 garantit au moins un 2★. Les taux par bannière sont dans le {L/guide des bannières|/guides/general-guides/banner-mileage}.',
     es: 'La probabilidad de sacar una rareza o un héroe concretos; cada banner publica las suyas. En un banner Rate Up, un 3★ es el {rate3} % de los reclutamientos, de los cuales el {rateFeatured} % corresponde al héroe destacado, y un reclutamiento x10 garantiza al menos un 2★. Las probabilidades por banner están en la {L/guía de banners|/guides/general-guides/banner-mileage}.',
   },
