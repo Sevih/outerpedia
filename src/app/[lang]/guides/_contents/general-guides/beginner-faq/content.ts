@@ -767,7 +767,7 @@ export const LABELS = {
     jp: '{I-I/Limit Break Memory}と{I-I/High-Precision Chip}は主に{L/Dimensional Singularity|/guides/dimensional-singularity}から入手します。高難度コンテンツで、オリジンストーリー シーズン2 ノーマルのエリア5をクリアすると開放されます。',
     kr: '{I-I/Limit Break Memory}와 {I-I/High-Precision Chip}은 주로 {L/Dimensional Singularity|/guides/dimensional-singularity}에서 얻습니다. 고난도 콘텐츠로, 오리진 스토리 시즌 2 노말 5지역을 클리어하면 해금됩니다.',
     zh: '{I-I/Limit Break Memory}和{I-I/High-Precision Chip}主要来自{L/Dimensional Singularity|/guides/dimensional-singularity}。这是高难度玩法，需要通关起源剧情第二季普通难度第5区域后解锁。',
-    fr: "{I-I/Limit Break Memory} et {I-I/High-Precision Chip} s'obtiennent principalement dans la {L/Dimensional Singularity|/guides/dimensional-singularity}. C'est un mode de haute difficulté, débloqué en clear l'Area 5 de l'Origin Story Season 2 en Normal.",
+    fr: "{I-I/Limit Break Memory} et {I-I/High-Precision Chip} s'obtiennent principalement dans la {L/Dimensional Singularity|/guides/dimensional-singularity}. C'est un mode de haute difficulté, débloqué en clear l'Area 5 de la saison 2 de l'Histoire d'origine en Normal.",
     es: '{I-I/Limit Break Memory} y {I-I/High-Precision Chip} se obtienen principalmente de {L/Dimensional Singularity|/guides/dimensional-singularity}. Este es un modo de juego de alta dificultad, que se desbloquea al completar Origin Story Season 2 Normal, Area 5.',
   },
   skillManualsFirst: {
