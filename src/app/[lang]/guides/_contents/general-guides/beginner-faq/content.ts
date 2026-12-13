@@ -421,7 +421,7 @@ export const LABELS = {
     kr: '초반에는 경험치 획득이 느립니다. 최면 개구리의 전당 스테이지를 진행해서 매일 더 많은 식량을 획득하세요.',
     zh: '初期经验获取较慢。推进催眠青蛙殿堂关卡来每天获得更多食物。',
     fr: "L'expérience est lente au début ; progressez dans les stages Hypnotic Frog Hall pour obtenir plus de food quotidiennement.",
-    es: 'La experiencia es lenta al principio, avanza por las etapas de la Sala de la Rana Hipnótica para obtener más comida diariamente.',
+    es: 'La experiencia es lenta al principio, avanza por las etapas del Salón de Ranas Hipnóticas para obtener más comida diariamente.',
   },
   skywardTowerLine: {
     en: '{L/Skyward Tower|/guides/skyward-tower} resets monthly, try to get as high as you can.',

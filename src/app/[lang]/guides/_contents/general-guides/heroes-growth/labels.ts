@@ -150,11 +150,11 @@ export const LABELS = {
   // ---- Leveling
   levelingDesc1: {
     en: 'Heroes gain experience by participating in battles or by consuming XP items. Most content grants XP, but not all. The Hypnotic Frog Hall challenge mode rewards you with consumable XP food.',
-    jp: 'ヒーローは戦闘に参加するか、経験値アイテムを消費することで経験値を得ます。ほとんどのコンテンツで経験値が得られますが、すべてではありません。催眠カエルホールのチャレンジモードでは消費可能な経験値フードが報酬として得られます。',
-    kr: '영웅은 전투에 참여하거나 경험치 아이템을 소비하여 경험치를 얻습니다. 대부분의 콘텐츠에서 경험치를 얻을 수 있지만, 모든 콘텐츠가 그런 것은 아닙니다. 최면 개구리 홀 챌린지 모드에서는 소비 가능한 경험치 음식을 보상으로 받습니다.',
-    zh: '英雄可以通过参与战斗或消耗经验道具来获得经验值。大多数内容都会给予经验值，但不是全部。催眠青蛙大厅挑战模式会奖励可消耗的经验食物。',
+    jp: 'ヒーローは戦闘に参加するか、経験値アイテムを消費することで経験値を得ます。ほとんどのコンテンツで経験値が得られますが、すべてではありません。催眠カエルの殿堂のチャレンジモードでは消費可能な経験値フードが報酬として得られます。',
+    kr: '영웅은 전투에 참여하거나 경험치 아이템을 소비하여 경험치를 얻습니다. 대부분의 콘텐츠에서 경험치를 얻을 수 있지만, 모든 콘텐츠가 그런 것은 아닙니다. 최면 개구리의 전당 챌린지 모드에서는 소비 가능한 경험치 음식을 보상으로 받습니다.',
+    zh: '英雄可以通过参与战斗或消耗经验道具来获得经验值。大多数内容都会给予经验值，但不是全部。催眠青蛙殿堂挑战模式会奖励可消耗的经验食物。',
     fr: "Les Héros gagnent de l'expérience en participant aux combats ou en consommant des items XP. La plupart des contenus donnent de l'XP, mais pas tous. Le mode challenge Hypnotic Frog Hall vous récompense avec de la nourriture XP consommable.",
-    es: 'Los héroes ganan experiencia participando en combates o consumiendo objetos de XP. La mayoría del contenido otorga XP, pero no todo. El modo desafío del Hypnotic Frog Hall te recompensa con comida de XP consumible.',
+    es: 'Los héroes ganan experiencia participando en combates o consumiendo objetos de XP. La mayoría del contenido otorga XP, pero no todo. El modo desafío del Salón de Ranas Hipnóticas te recompensa con comida de XP consumible.',
   },
   levelingDesc2: {
     en: 'You can use various items to grant XP:',

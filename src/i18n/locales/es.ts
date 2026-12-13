@@ -1507,7 +1507,7 @@ const es: Record<TranslationKey, string> = {
     'Comprar 1 entrada diaria adicional por {cost} {currency}: límite diario de 1 a 2',
   'progress.veronicaPremiumPack': 'Paquete Premium Veronica',
   'progress.veronicaPremiumPackDesc':
-    'Aumenta los límites diarios de 3 a 4 para Sala de la Rana Hipnótica y Pase Raid Ark; el vigor por anuncio se reclama automáticamente (tarea oculta)',
+    'Aumenta los límites diarios de 3 a 4 para el Salón de Ranas Hipnóticas y Pase Raid Ark; el vigor por anuncio se reclama automáticamente (tarea oculta)',
   'progress.elementalTowerCompleted': 'Torre Elemental Completada',
   'progress.elementalTowerCompletedDesc':
     'Oculta Torre Elemental de las tareas diarias (contenido permanente que nunca se reinicia)',
