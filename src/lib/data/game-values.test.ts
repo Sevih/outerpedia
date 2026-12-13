@@ -26,7 +26,8 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
     expect(GAME_VALUES['transcend-3star-step-pieces'].get()).toBe(150);
     expect(GAME_VALUES['transcend-max-star'].get()).toBe(6);
     expect(GAME_VALUES['affinity-max-level'].get()).toBe(100);
-    expect(GAME_VALUES['affinity-points-level-10'].get()).toBe(170000);
+    expect(GAME_VALUES['ee-affinity-level'].get()).toBe(10);
+    expect(GAME_VALUES['affinity-points-ee-unlock'].get()).toBe(170000);
     expect(GAME_VALUES['transcend-3star-dupe-pieces'].get()).toBe(150);
   });
 
@@ -90,7 +91,7 @@ describe('gameValueText', () => {
   it('formate selon la langue (séparateurs alignés sur les guides, R-091)', () => {
     expect(gameValueText('transcend-3star-steps-pieces', 'en')).toBe('900');
     expect(gameValueText(' character-max-level ', 'jp')).toBe('120');
-    const points = 'affinity-points-level-10';
+    const points = 'affinity-points-ee-unlock';
     expect(gameValueText(points, 'en')).toBe('170,000');
     expect(gameValueText(points, 'fr')).toBe('170\u00a0000'); // espace insécable
     expect(gameValueText(points, 'es')).toBe('170,000');

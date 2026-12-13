@@ -253,21 +253,21 @@ export const LABELS = {
 
   // ---- Affinity
   affinityDesc: {
-    en: "Increasing a hero's affinity level unlocks their Exclusive Equipment at level 10. You can give them any gift, but each hero has their preferred ones (check gift preference in Hero → Affinity Level, top-left box). {V/affinity-points-level-10} total affinity points are needed for level 10.",
-    jp: 'ヒーローの親密度レベルを上げると、レベル10で専用装備が解放されます。どのギフトでも渡せますが、各ヒーローには好みのギフトがあります（ヒーロー → 親密度レベルの左上ボックスで確認）。レベル10には合計{V/affinity-points-level-10}親密度ポイントが必要です。',
-    kr: '영웅의 친밀도 레벨을 올리면 레벨 10에서 전용장비가 해금됩니다. 어떤 선물이든 줄 수 있지만, 각 영웅에게는 선호하는 선물이 있습니다(영웅 → 친밀도 레벨 왼쪽 상단 박스에서 확인). 레벨 10에는 총 {V/affinity-points-level-10} 친밀도 포인트가 필요합니다.',
-    zh: '提升英雄的亲密度等级可以在10级时解锁其专属装备。你可以送给他们任何礼物，但每个英雄都有偏好的礼物（在英雄 → 亲密度等级左上角框中查看）。达到10级需要总共{V/affinity-points-level-10}亲密度点数。',
-    fr: "Augmenter l'Affinity d'un Héros débloque son Équipement exclusif au niveau 10. Vous pouvez lui offrir n'importe quel cadeau, mais chaque Héros a ses préférences (à vérifier dans Hero → Affinity Level, box en haut à gauche). {V/affinity-points-level-10} points d'Affinity au total sont nécessaires pour le niveau 10.",
-    es: 'Aumentar el nivel de afinidad de un héroe desbloquea su Equipo exclusivo en el nivel 10. Puedes darle cualquier regalo, pero cada héroe tiene sus preferidos (revisa la preferencia de regalos en Héroe → Nivel de Afinidad, casilla superior izquierda). Se necesitan {V/affinity-points-level-10} puntos de afinidad en total para el nivel 10.',
+    en: "Increasing a hero's affinity level unlocks their Exclusive Equipment at level {V/ee-affinity-level}. You can give them any gift, but each hero has their preferred ones (check gift preference in Hero → Affinity Level, top-left box). {V/affinity-points-ee-unlock} total affinity points are needed for level {V/ee-affinity-level}.",
+    jp: 'ヒーローの親密度レベルを上げると、レベル{V/ee-affinity-level}で専用装備が解放されます。どのギフトでも渡せますが、各ヒーローには好みのギフトがあります（ヒーロー → 親密度レベルの左上ボックスで確認）。レベル{V/ee-affinity-level}には合計{V/affinity-points-ee-unlock}親密度ポイントが必要です。',
+    kr: '영웅의 친밀도 레벨을 올리면 레벨 {V/ee-affinity-level}에서 전용장비가 해금됩니다. 어떤 선물이든 줄 수 있지만, 각 영웅에게는 선호하는 선물이 있습니다(영웅 → 친밀도 레벨 왼쪽 상단 박스에서 확인). 레벨 {V/ee-affinity-level}에는 총 {V/affinity-points-ee-unlock} 친밀도 포인트가 필요합니다.',
+    zh: '提升英雄的亲密度等级可以在{V/ee-affinity-level}级时解锁其专属装备。你可以送给他们任何礼物，但每个英雄都有偏好的礼物（在英雄 → 亲密度等级左上角框中查看）。达到{V/ee-affinity-level}级需要总共{V/affinity-points-ee-unlock}亲密度点数。',
+    fr: "Augmenter l'Affinity d'un Héros débloque son Équipement exclusif au niveau {V/ee-affinity-level}. Vous pouvez lui offrir n'importe quel cadeau, mais chaque Héros a ses préférences (à vérifier dans Hero → Affinity Level, box en haut à gauche). {V/affinity-points-ee-unlock} points d'Affinity au total sont nécessaires pour le niveau {V/ee-affinity-level}.",
+    es: 'Aumentar el nivel de afinidad de un héroe desbloquea su Equipo exclusivo en el nivel {V/ee-affinity-level}. Puedes darle cualquier regalo, pero cada héroe tiene sus preferidos (revisa la preferencia de regalos en Héroe → Nivel de Afinidad, casilla superior izquierda). Se necesitan {V/affinity-points-ee-unlock} puntos de afinidad en total para el nivel {V/ee-affinity-level}.',
   },
   bonus: { en: 'Bonus', jp: 'ボーナス', kr: '보너스', zh: '加成', fr: 'Bonus', es: 'Bono' },
   affinityMaxItem: {
-    en: 'maxes affinity to level 10 (event/cash shop only).',
-    jp: '親密度をレベル10まで最大化します（イベント/課金ショップ限定）。',
-    kr: '친밀도를 레벨 10까지 최대화합니다(이벤트/유료 상점 전용).',
-    zh: '将亲密度提升至10级（仅限活动/付费商店）。',
-    fr: "passe l'Affinity au niveau 10 (event/cash shop uniquement).",
-    es: 'maximiza la afinidad al nivel 10 (solo evento/tienda de pago).',
+    en: 'raises affinity to level {V/ee-affinity-level} at once (event/cash shop only).',
+    jp: '親密度を一度にレベル{V/ee-affinity-level}まで上げます（イベント/課金ショップ限定）。',
+    kr: '친밀도를 한 번에 레벨 {V/ee-affinity-level}까지 올립니다(이벤트/유료 상점 전용).',
+    zh: '一次性将亲密度提升至{V/ee-affinity-level}级（仅限活动/付费商店）。',
+    fr: "monte l'Affinity au niveau {V/ee-affinity-level} d'un coup (event/cash shop uniquement).",
+    es: 'sube la afinidad al nivel {V/ee-affinity-level} de una vez (solo evento/tienda de pago).',
   },
   affinityExpansionTitle: {
     en: 'Affinity Level Expansion',

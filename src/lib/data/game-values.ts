@@ -117,8 +117,17 @@ export const GAME_VALUES: Record<string, GameValue> = {
     get: () => getHeroGrowth().affinityCurve.length || undefined,
     format: 'number',
   },
-  // Points d'affinité cumulés pour le niveau 10 (déblocage de l'EE) : heroes-growth/labels.ts:256.
-  'affinity-points-level-10': { get: () => getHeroGrowth().affinityCurve[9], format: 'number' },
+  // Niveau d'affinité qui débloque l'EE (ItemTemplet.TrustLevelLimit, commun à tous les EE) :
+  // heroes-growth/labels.ts:256, :265 (niveau atteint d'un coup par l'objet d'affinité max).
+  'ee-affinity-level': { get: () => getHeroGrowth().eeAffinityLevel, format: 'number' },
+  // Points d'affinité cumulés pour ce niveau (courbe indexée du niveau 1) : heroes-growth/labels.ts:256.
+  'affinity-points-ee-unlock': {
+    get: () => {
+      const g = getHeroGrowth();
+      return g.eeAffinityLevel > 0 ? g.affinityCurve[g.eeAffinityLevel - 1] : undefined;
+    },
+    format: 'number',
+  },
 
   // --- Équipement ---------------------------------------------------------
   // Niveau d'amélioration max : gear/labels.ts:154, :344, :571, :587, :619 ;

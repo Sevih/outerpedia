@@ -262,7 +262,7 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
         ))}
       </TableShell>
       <p className="text-content flex flex-wrap items-center gap-1.5">
-        {chipById('20007')} <span>{L(LABELS.affinityMaxItem)}</span>
+        {chipById('20007')} <span>{parseText(L(LABELS.affinityMaxItem), ctx)}</span>
       </p>
 
       <h3 className="text-content mt-4 font-semibold">{L(LABELS.affinityExpansionTitle)}</h3>
