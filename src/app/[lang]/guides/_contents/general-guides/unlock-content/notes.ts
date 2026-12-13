@@ -236,8 +236,8 @@ export const ENTRIES: GuideEntry[] = [
     // suffixe (PVE_TOWER_HARD n'est pas montré, pas besoin de désambiguïser).
     modeName: {
       en: 'Skyward Tower',
-      jp: 'スカイワードタワー',
-      kr: '스카이워드 타워',
+      jp: '飛天の塔',
+      kr: '비천의 탑',
       zh: '飞天之塔',
       es: 'Torre Skyward',
       fr: 'Tour Skyward',

@@ -511,9 +511,9 @@ export const REWARDS: Array<{ name: string; desc?: Text }> = [
     name: '"New Beginning" Title',
     desc: {
       en: '– 1 less Stamina in Adventure / Special Request / Skyward Tower',
-      jp: '– 冒険/特別依頼/スカイウォードタワーの活力消費1軽減',
-      kr: '– 모험/특별 의뢰/스카이워드 타워 행동력 1 감소',
-      zh: '– 冒险/特别委托/空塔减少1行动力消耗',
+      jp: '– 冒険/特別依頼/飛天の塔の活力消費1軽減',
+      kr: '– 모험/특별 의뢰/비천의 탑 행동력 1 감소',
+      zh: '– 冒险/特别委托/飞天之塔减少1行动力消耗',
       fr: '– 1 Stamina de moins dans Adventure / Demande spéciale / Skyward Tower',
       es: '– 1 Vigor menos en Aventura / Encargo Especial / Torre Skyward',
     },
