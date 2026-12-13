@@ -582,7 +582,7 @@ export default async function StatsGuide({ lang }: { lang: Lang }) {
             P(LABELS.sf_gear),
             <span key="set">
               {P(LABELS.sf_set)}
-              {bullets([L(LABELS.sf_set0), L(LABELS.sf_set2), L(LABELS.sf_set4)])}
+              {bullets([L(LABELS.sf_set0), P(LABELS.sf_set2), P(LABELS.sf_set4)])}
             </span>,
           ])}
         </Collapse>
