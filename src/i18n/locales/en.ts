@@ -1013,7 +1013,7 @@ const en = {
   'buff.type.frog-gold': 'Gold +100%',
   'buff.type.frog-food': 'Food +100%',
   'buff.type.ark-raid': 'Ark Raid +100%',
-  'buff.type.special-ecology': 'Ecology +30%',
+  'buff.type.special-ecology': 'Ecology Study +30%',
   'buff.type.special-identification': 'Identification +30%',
   'buff.type.doppelganger': 'Pieces +1',
   'buff.type.kate-workshop': 'Craft Gold -30%',
