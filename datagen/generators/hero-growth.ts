@@ -49,7 +49,7 @@
  */
 import type { LangDict } from '../lib/lang';
 import { isMain } from '../lib/is-main';
-import { loadTable, num, type Row } from '../lib/tables';
+import { loadTable, num, singleValue, type Row } from '../lib/tables';
 import { buildItemCatalog, type CatalogEntry } from './item-catalog';
 
 /** Réf d'item prête au rendu (tuile à cadre de rareté). */
@@ -149,6 +149,12 @@ export interface HeroGrowthData {
    * garde `AFFINITY_REWARDS` (guide heroes-growth) et `AFFINITY_PRESETS` (hero tracker).
    */
   affinityStatLevels: number[];
+  /**
+   * Niveau d'affinité qui débloque l'EE : `ItemTemplet.TrustLevelLimit`,
+   * commun à tous les `ITS_EQUIP_EXCLUSIVE` (10 au 13/12/2026). Cité par le
+   * guide heroes-growth.
+   */
+  eeAffinityLevel: number;
 }
 
 /** Résout une réf d'item depuis le catalogue (jette si absent — SSG strict). */
@@ -418,6 +424,22 @@ export function buildAffinityStatLevels(rows: Row[]): number[] {
   return [...new Set([...byChar.values()].flatMap((s) => [...s]))].sort((a, b) => a - b);
 }
 
+/**
+ * Niveau d'affinité exigé par les EE (`TrustLevelLimit` des
+ * `ITS_EQUIP_EXCLUSIVE`) : une seule valeur attendue. Aucune EE, valeurs
+ * divergentes ou ≤ 0 → lève.
+ */
+export function eeAffinityLevelOf(items: Row[]): number {
+  const ee = items.filter((r) => r.ItemSubType === 'ITS_EQUIP_EXCLUSIVE');
+  if (!ee.length) throw new Error('hero-growth : aucun ITS_EQUIP_EXCLUSIVE dans ItemTemplet.');
+  const level = singleValue(
+    ee.map((r) => num(r.TrustLevelLimit)),
+    'hero-growth : TrustLevelLimit des EE',
+  );
+  if (!(level > 0)) throw new Error('hero-growth : TrustLevelLimit des EE nul.');
+  return level;
+}
+
 /** `catalog` fourni par `datagen:build` (construit une fois) ; sinon reconstruit ici. */
 export function buildHeroGrowth(inputs?: {
   catalog?: Record<string, CatalogEntry>;
@@ -438,6 +460,7 @@ export function buildHeroGrowth(inputs?: {
     preferredGiftBonus: buildPreferredGiftBonus(loadTable('GameConfigTemplet')),
     fusion: buildFusion(catalog),
     affinityStatLevels: buildAffinityStatLevels(loadTable('TrustRewardTemplet')),
+    eeAffinityLevel: eeAffinityLevelOf(loadTable('ItemTemplet')),
   };
 }
 

@@ -25,6 +25,7 @@ import {
   buildPreferredGiftBonus,
   costsFrom,
   cumulativeCurve,
+  eeAffinityLevelOf,
   itemRef,
   type HeroGrowthData,
 } from './hero-growth';
@@ -183,6 +184,32 @@ describe('buildGifts — points lus dans ItemEnchantExpTemplet', () => {
   });
 });
 
+describe('eeAffinityLevelOf — niveau d’affinité qui débloque l’EE', () => {
+  const ee = (id: string, trust: string): Row => ({
+    ID: id,
+    ItemSubType: 'ITS_EQUIP_EXCLUSIVE',
+    TrustLevelLimit: trust,
+  });
+
+  it('TrustLevelLimit commun aux EE, les autres objets ignorés', () => {
+    expect(
+      eeAffinityLevelOf([
+        ee('1', '10'),
+        ee('2', '10'),
+        { ID: '3', ItemSubType: 'ITS_EQUIP_OOPARTS', TrustLevelLimit: '30' },
+      ]),
+    ).toBe(10);
+  });
+
+  it('aucune EE, valeurs divergentes ou nulles → jette', () => {
+    expect(() => eeAffinityLevelOf([])).toThrow(/aucun ITS_EQUIP_EXCLUSIVE/);
+    expect(() => eeAffinityLevelOf([ee('1', '10'), ee('2', '20')])).toThrow(/TrustLevelLimit/);
+    expect(() => eeAffinityLevelOf([ee('1', ''), ee('2', '')])).toThrow(
+      /TrustLevelLimit des EE nul/,
+    );
+  });
+});
+
 describe('buildPreferredGiftBonus — GameConfig TRUST_ENCHANT_INCREASE_VALUE', () => {
   const cfg = (ValueString?: string): Row[] => [
     { ID: 'OTHER', ValueString: '7' },
@@ -209,6 +236,12 @@ const h = heroGrowthData as unknown as HeroGrowthData;
 const itemIds = new Set(Object.keys(itemsData as Record<string, unknown>));
 
 describe('hero-growth.json — invariants', () => {
+  // Ajout du 13/12 : vérifié dès que le fichier promu le porte.
+  it('eeAffinityLevel : entier positif quand présent', () => {
+    const v = (h as Partial<HeroGrowthData>).eeAffinityLevel;
+    if (v !== undefined) expect(Number.isInteger(v) && v > 0).toBe(true);
+  });
+
   it('limit break : paliers ordonnés (fromLevel croissant, toLevel > fromLevel)', () => {
     const bad: string[] = [];
     expect(Object.keys(h.limitBreak).length).toBeGreaterThan(0);
