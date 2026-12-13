@@ -39,19 +39,21 @@ const QUOTES: Record<Lang, [string, string]> = {
 const GLUE: Record<Lang, string> = { en: ' ', fr: ' ', es: ' ', jp: '', kr: ' ', zh: '' };
 
 /**
- * Noms des deux campagnes, ceux du guide Unlocking Content (`LABELS.modeStory`,
- * `LABELS.modeOrigin`, transcrits des quêtes du jeu). Le texte ne les dit que
- * quand une condition en histoire et une en origine coexistent : sinon deux
- * « S1-1-3 » se suivraient sans qu'on sache lequel est lequel (R-081).
+ * Noms des deux campagnes (patch 21/07), transcrits des chaînes de quête du jeu
+ * (SYS_GUIDE_QUEST_ORIGIN_* : « Clear Origin Story 1-4 ») ; en fr, « Histoire
+ * d'origine » (sevih, 13/12, R-083). Seule source : le guide Unlocking Content
+ * les reprend pour ses libellés de mode (R-084). Le texte de la condition ne les
+ * dit que quand une condition en histoire et une en origine coexistent : sinon
+ * deux « S1-1-3 » se suivraient sans qu'on sache lequel est lequel (R-081).
  */
-const MODE_NAMES: Record<StoryMode, Record<Lang, string>> = {
+export const STORY_MODE_NAMES: Record<StoryMode, Record<Lang, string>> = {
   story: { en: 'Story', jp: 'ストーリー', kr: '스토리', zh: '剧情', fr: 'Story', es: 'Historia' },
   origin: {
     en: 'Origin Story',
     jp: 'オリジンストーリー',
     kr: '오리진 스토리',
     zh: '起源剧情',
-    fr: 'Origin Story',
+    fr: "Histoire d'origine",
     es: 'Historia de Origen',
   },
 };
@@ -90,7 +92,7 @@ export function unlockConditionText(contentType: string, lang: Lang): string | u
       const name = lRec(r.dungeonName, lang);
       const title = name ? `${open}${name}${close}` : '';
       const text = r.stage && title ? `${r.stage}${GLUE[lang]}${title}` : (r.stage ?? title);
-      return text && mixed && r.mode ? text + modeNote(MODE_NAMES[r.mode][lang], lang) : text;
+      return text && mixed && r.mode ? text + modeNote(STORY_MODE_NAMES[r.mode][lang], lang) : text;
     })
     .filter(Boolean);
   return parts.length ? parts.join(OR[lang]) : undefined;

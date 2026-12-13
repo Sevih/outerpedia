@@ -10,7 +10,7 @@ import type { Lang } from '@/lib/i18n/config';
 import { getT } from '@/i18n';
 import { lRec } from '@/lib/i18n/localize';
 import { parseText, type ParseCtx } from '@/lib/parse-text';
-import { getUnlockEntry } from '@/lib/data/unlock-content';
+import { getUnlockEntry, STORY_MODE_NAMES } from '@/lib/data/unlock-content';
 import { CATEGORIES, CATEGORY_LABELS, ENTRIES, type Category, type GuideEntry } from './notes';
 
 const LABELS = {
@@ -47,24 +47,10 @@ const LABELS = {
     es: 'Descripción',
   },
   orSeparator: { en: 'or', jp: 'または', kr: '또는', zh: '或', fr: 'ou', es: 'o' },
-  // Noms officiels des deux campagnes (patch 21/07), transcrits des chaînes de
-  // quête du jeu (SYS_GUIDE_QUEST_ORIGIN_* : « Clear Origin Story 1-4 »).
-  modeStory: {
-    en: 'Story',
-    jp: 'ストーリー',
-    kr: '스토리',
-    zh: '剧情',
-    fr: 'Story',
-    es: 'Historia',
-  },
-  modeOrigin: {
-    en: 'Origin Story',
-    jp: 'オリジンストーリー',
-    kr: '오리진 스토리',
-    zh: '起源剧情',
-    fr: 'Origin Story',
-    es: 'Historia de Origen',
-  },
+  // Noms des deux campagnes : ceux de la condition de déblocage (tag {U/…}),
+  // une seule source (R-084).
+  modeStory: STORY_MODE_NAMES.story,
+  modeOrigin: STORY_MODE_NAMES.origin,
 } satisfies Record<string, LocalizedText>;
 
 // --- résolution données ↔ éditorial -----------------------------------------

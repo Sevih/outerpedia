@@ -67,6 +67,10 @@ describe('unlockConditionText — la condition en texte, pour le tag {U/…}', (
     expect(unlockConditionText(mixed.contentType, 'jp')).toBe(
       `${a.stage}「${a.dungeonName!.jp}」（${name(a.mode, 'jp')}） または ${b.stage}「${b.dungeonName!.jp}」（${name(b.mode, 'jp')}）`,
     );
+    // fr : « Histoire d'origine » (sevih, 13/12, R-083).
+    expect(unlockConditionText(mixed.contentType, 'fr')).toContain(
+      a.mode === 'origin' || b.mode === 'origin' ? "(Histoire d'origine)" : '(Story)',
+    );
   });
 
   it('plusieurs conditions : « A ou B », dans l’ordre de la table', () => {
