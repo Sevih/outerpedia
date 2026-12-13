@@ -405,9 +405,9 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
   },
   'monthly.skywardTower': {
     en: 'Skyward Tower',
-    jp: '昇天の塔',
-    kr: '승천의 탑',
-    zh: '升天之塔',
+    jp: '飛天の塔',
+    kr: '비천의 탑',
+    zh: '飞天之塔',
     fr: 'Skyward Tower',
     es: 'Torre Skyward',
   },
