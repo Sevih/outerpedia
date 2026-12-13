@@ -166,22 +166,13 @@ les preuves et les décisions vivent dans le tri consolidé de sevih-tool
     (R-082) ;
   - ensuite, quick ajoute le tag à ses sélecteurs (fiche quick).
 
-- [ ] **Autres faits chiffrés tirés des tables** (sevih, 12/12) : coûts,
-      maximums et récompenses écrits en dur dans les guides. État au 13/12 :
-
-  - fait (sur main, pas encore poussé) : inventaire
-    (`docs/audit/faits-du-jeu-en-dur.md`), tag `{V/clé}` et son registre
-    (`src/lib/data/game-values.ts`), tables datagen promues
-    (`game-config.json`, `ether-income.json`, `stamina-costs.json`,
-    `subOptionLevels` d'`equipment/enhance.json`), textes des guides passés
-    aux tags ; les sources des 4/4/3/3 et 4/4/3/2 sont citées dans le guide
-    gear ;
-  - laissés tapés, sans clé : gear « +11 → +15 » et « +14 → +15 », dupe 3★ =
-    150, affinité niveau 10, daily-stamina 480, 510 et 990, 4/4/3/3 et
-    4/4/3/2 ;
-  - nom fr du mode : « Histoire d'origine » partout dans les textes écrits à
-    la main, « Story » garde son nom, les noms tirés du jeu restent tels quels
-    (sevih, 13/12) ; R-083 et R-084 clos.
+- [x] **Autres faits chiffrés tirés des tables** (sevih, 12/12 ; clos le
+      13/12) : tag `{V/clé}` (50 clés, `src/lib/data/game-values.ts`), tables
+      datagen promues (`game-config.json`, `ether-income.json`,
+      `stamina-costs.json`, `hero-growth.json`, `equipment/enhance.json`),
+      textes des guides passés aux tags. Seuls 4/4/3/3 et 4/4/3/2 restent
+      tapés dans le guide gear (résumés de récompenses fixes, pas une règle du
+      jeu). Nom fr du mode : « Histoire d'origine » (R-083, R-084).
 
 ## 🔧 gear-solver
 
