@@ -21,6 +21,7 @@ import {
   storyHardLimitedBoss,
 } from '@/lib/data/stamina-costs';
 import { getRecruitKind } from '@/lib/data/recruit';
+import { getEquipmentSets } from '@/lib/data/equipment-sets';
 import staminaData from '@data/generated/stamina-costs.json';
 
 type GameValueFormat = 'number' | 'percent';
@@ -82,6 +83,24 @@ function sumOf(values: (number | undefined)[]): number | undefined {
   return values.every((v): v is number => v !== undefined)
     ? values.reduce((a, b) => a + b, 0)
     : undefined;
+}
+
+/**
+ * Speed Set (equipment/sets.json) : le seul set dont le bonus 4 pièces de base est une stat
+ * `speed` ; `undefined` s'il n'y en a pas exactement un. Paliers : 0 = base, 1 = amélioré
+ * (appliqué à partir du T4 de Breakthrough, EquipmentDetail).
+ */
+function speedSet() {
+  const found = Object.values(getEquipmentSets()).filter(
+    (s) => s.tiers[0]?.['4p']?.stat === 'speed' && !s.tiers[0]?.['4p']?.buff,
+  );
+  return found.length === 1 ? found[0] : undefined;
+}
+
+/** Valeur d'un effet de set formaté (« 13% ») en nombre, `undefined` sinon. */
+function setPercent(value: string | undefined): number | undefined {
+  const m = /^(\d+(?:\.\d+)?)%$/.exec(value ?? '');
+  return m ? Number(m[1]) : undefined;
 }
 
 /** Common d'une liste où un `undefined` rend `undefined`. */
@@ -338,6 +357,18 @@ export const GAME_VALUES: Record<string, GameValue> = {
     get: () =>
       storyHardSweepAll()?.reduce((n, b) => n + b.stamina * b.dailyLimit * b.episodes.length, 0),
     format: 'number',
+  },
+
+  // --- Sets d'armure (equipment/sets.json), guide stats/labels.ts -------
+  // Bonus 2 pièces du Speed Set au palier amélioré (13 %, pas de bonus 2 pièces au palier de
+  // base) : sf_set2 (:1818). Bonus 4 pièces au palier de base (25 %) : sf_set4 (:1826).
+  'speed-set-2p-upgraded-percent': {
+    get: () => setPercent(speedSet()?.tiers[1]?.['2p']?.value),
+    format: 'percent',
+  },
+  'speed-set-4p-percent': {
+    get: () => setPercent(speedSet()?.tiers[0]?.['4p']?.value),
+    format: 'percent',
   },
 
   // --- Recrutement (recruit.json), guide banner-mileage/labels.ts ---------

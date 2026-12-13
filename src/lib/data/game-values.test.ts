@@ -78,6 +78,11 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
     expect(GAME_VALUES['daily-stamina-baseline-with-ecology'].get()).toBe(1290);
   });
 
+  it('sets d’armure (equipment/sets.json)', () => {
+    expect(GAME_VALUES['speed-set-2p-upgraded-percent'].get()).toBe(13);
+    expect(GAME_VALUES['speed-set-4p-percent'].get()).toBe(25);
+  });
+
   it('recrutement (recruit.json)', () => {
     expect(GAME_VALUES['recruit-pity-every'].get()).toBe(100);
     expect(GAME_VALUES['recruit-pickup-pity-max'].get()).toBe(2);

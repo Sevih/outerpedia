@@ -18,7 +18,7 @@ fait partie de l'entrée du registre, pas du texte.
 ## Tables lisibles au départ (liste fermée)
 
 `transcend.json`, `hero-growth.json`, `equipment/enhance.json` (dont `subOptionLevels`), `equipment/breakLimits.json`,
-`game-config.json`, `ether-income.json`, `stamina-costs.json`, `recruit.json` (50 clés au 13/12, chacune avec le guide et
+`game-config.json`, `ether-income.json`, `stamina-costs.json`, `recruit.json`, `equipment/sets.json` (52 clés au 13/12, chacune avec le guide et
 la ligne qui citent le fait). Les autres de la colonne « facile » (`reward-tables.json`,
 `progression.json`) entreront avec un premier fait réel. `unlock-content.json` a déjà son tag `{U/…}`.
 
@@ -30,6 +30,9 @@ champ), les totaux `daily-stamina-baseline` et `daily-stamina-baseline-with-ecol
 clés et constantes, appelées au rendu), et le sweep Origin Hard `story-hard-sweep-bosses`, `-entries`, `-stamina` et
 `-daily-stamina`. `affinity-points-level-10` est renommée `affinity-points-ee-unlock` (courbe lue au niveau de l'EE) ;
 les quatre `story-hard-boss-*` sont retirées, plus rien ne les lisait.
+
+Puis (13/12, 50 → 52) : `equipment/sets.json` entre dans la liste avec `speed-set-2p-upgraded-percent` (bonus 2 pièces
+du Speed Set au palier amélioré) et `speed-set-4p-percent` (bonus 4 pièces de base), cités par le guide Stats.
 
 ## Registre et rendu
 
