@@ -44,19 +44,19 @@ function common(values: number[]): number | undefined {
 /** Paliers de Breakthrough (T1 à T4) : facteurs par palier, communs à toutes les pièces. */
 const breakFactors = () => Object.values(getBreakLimits()).map((b) => b.factors);
 
-/** Saisons de Story Hard dont les boss limités ont un même barème (1 à 3) ; la 4 diffère (R-100). */
-const STORY_HARD_EARLY_SEASONS = [1, 2, 3];
+/**
+ * Saisons de Story Hard dont les boss limités entrent dans le « Sweep All » de l'onglet Story Hard
+ * (SYS_ALL_CLEAR_SPECIAL_STORY_DUNGEON_01 : « the highest stages that grant points ») : 1 à 3, six
+ * boss au 802. La saison 4 n'y est pas (capture de sevih, 13/12 12:33).
+ */
+const STORY_HARD_SWEEP_SEASONS = [1, 2, 3];
 
-/** Stamina d'un chapitre de boss limités par jour : coût × limite quotidienne. */
-function storyHardChapter(season: number): number | undefined {
-  const b = storyHardLimitedBoss(season);
-  return b ? b.stamina * b.dailyLimit : undefined;
-}
+const storyHardSweep = () => STORY_HARD_SWEEP_SEASONS.map(storyHardLimitedBoss);
 
-/** Stamina par jour d'une saison : coût × limite × chapitres concernés. */
-function storyHardDaily(season: number): number | undefined {
-  const b = storyHardLimitedBoss(season);
-  return b && b.episodes.length ? b.stamina * b.dailyLimit * b.episodes.length : undefined;
+/** Les trois saisons du sweep, ou `undefined` si l'une manque à la table. */
+function storyHardSweepAll() {
+  const b = storyHardSweep().filter((x) => x !== undefined);
+  return b.length === STORY_HARD_SWEEP_SEASONS.length ? b : undefined;
 }
 
 /** Common d'une liste où un `undefined` rend `undefined`. */
@@ -257,19 +257,26 @@ export const GAME_VALUES: Record<string, GameValue> = {
   'irregular-pursuit-very-hard-joiner-attempt-1': pursuitVeryHard('join', 0),
   'irregular-pursuit-very-hard-joiner-attempt-2': pursuitVeryHard('join', 1),
   'irregular-pursuit-very-hard-joiner-attempt-3': pursuitVeryHard('join', 2),
-  // Boss limités de Story Hard, par chapitre et par jour (coût × limite) : :291
-  // (« 50 Stamina/chapter », faux en saison 4, R-100). Saisons 1 à 3, puis 4.
-  'story-hard-boss-chapter-stamina': {
-    get: () => commonOf(STORY_HARD_EARLY_SEASONS.map(storyHardChapter)),
+  // Sweep Origin Hard (« Sweep All », onglet Story Hard), ligne du sweep : :299. Boss des saisons
+  // 1 à 3 (un par chapitre listé), entrées par jour et Stamina par entrée, communes aux trois
+  // saisons, puis le total par jour (boss × entrées × coût).
+  'story-hard-sweep-bosses': {
+    get: () => storyHardSweepAll()?.reduce((n, b) => n + b.episodes.length, 0),
     format: 'number',
   },
-  'story-hard-boss-chapter-stamina-s4': { get: () => storyHardChapter(4), format: 'number' },
-  // Total par jour d'une saison (coût × limite × chapitres) : pour :291 quand le texte changera.
-  'story-hard-boss-daily-stamina-per-season': {
-    get: () => commonOf(STORY_HARD_EARLY_SEASONS.map(storyHardDaily)),
+  'story-hard-sweep-entries': {
+    get: () => commonOf(storyHardSweep().map((b) => b?.dailyLimit)),
     format: 'number',
   },
-  'story-hard-boss-daily-stamina-per-season-s4': { get: () => storyHardDaily(4), format: 'number' },
+  'story-hard-sweep-stamina': {
+    get: () => commonOf(storyHardSweep().map((b) => b?.stamina)),
+    format: 'number',
+  },
+  'story-hard-sweep-daily-stamina': {
+    get: () =>
+      storyHardSweepAll()?.reduce((n, b) => n + b.stamina * b.dailyLimit * b.episodes.length, 0),
+    format: 'number',
+  },
 
   // --- Recrutement (recruit.json), guide banner-mileage/labels.ts ---------
   // Le seuil du mileage (200, 150) est déjà lu par le guide (index.tsx, `mileageCost`) : pas de clé.

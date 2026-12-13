@@ -67,10 +67,10 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
     expect(GAME_VALUES['irregular-pursuit-very-hard-joiner-attempt-1'].get()).toBe(20);
     expect(GAME_VALUES['irregular-pursuit-very-hard-joiner-attempt-2'].get()).toBe(14);
     expect(GAME_VALUES['irregular-pursuit-very-hard-joiner-attempt-3'].get()).toBe(10);
-    expect(GAME_VALUES['story-hard-boss-chapter-stamina'].get()).toBe(50);
-    expect(GAME_VALUES['story-hard-boss-chapter-stamina-s4'].get()).toBe(40);
-    expect(GAME_VALUES['story-hard-boss-daily-stamina-per-season'].get()).toBe(100);
-    expect(GAME_VALUES['story-hard-boss-daily-stamina-per-season-s4'].get()).toBe(160);
+    expect(GAME_VALUES['story-hard-sweep-bosses'].get()).toBe(6);
+    expect(GAME_VALUES['story-hard-sweep-entries'].get()).toBe(5);
+    expect(GAME_VALUES['story-hard-sweep-stamina'].get()).toBe(10);
+    expect(GAME_VALUES['story-hard-sweep-daily-stamina'].get()).toBe(300);
   });
 
   it('recrutement (recruit.json)', () => {
