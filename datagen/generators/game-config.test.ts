@@ -51,13 +51,10 @@ describe('pickGameConfig — liste blanche', () => {
 
 /**
  * Clés déclarées mais pas encore promues (`datagen:promote --apply`, sur le
- * mot de sevih) ; à vider après le promote. 13/12 : pièces de doublon.
+ * mot de sevih) ; à vider après le promote. Vide depuis le promote du 13/12
+ * (pièces de doublon).
  */
-const AWAITING_PROMOTION = new Set<string>([
-  'CHARACTER_PIECE_1',
-  'CHARACTER_PIECE_2',
-  'CHARACTER_PIECE_3',
-]);
+const AWAITING_PROMOTION = new Set<string>([]);
 
 describe.skipIf(!HAS_TABLES)('game-config — rejoint à GameConfigTemplet', () => {
   it('toutes les clés de la liste blanche existent encore et sont entières', () => {

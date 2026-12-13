@@ -239,10 +239,8 @@ describe.skipIf(!existsSync(GENERATED))('stamina-costs.json promu', () => {
     ).toBe(true);
   });
 
-  // Ajout du 13/12 : vérifié dès que le fichier promu le porte.
   it('forme : specialRequestLimit, entiers positifs, sur des stages qui ont un coût', () => {
     const f = read();
-    if (!f.specialRequestLimit) return;
     for (const mode of SPECIAL_REQUEST_MODES) {
       const stages = Object.entries(f.specialRequestLimit[mode] ?? {});
       expect(stages.length, mode).toBeGreaterThan(0);

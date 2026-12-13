@@ -236,10 +236,8 @@ const h = heroGrowthData as unknown as HeroGrowthData;
 const itemIds = new Set(Object.keys(itemsData as Record<string, unknown>));
 
 describe('hero-growth.json — invariants', () => {
-  // Ajout du 13/12 : vérifié dès que le fichier promu le porte.
-  it('eeAffinityLevel : entier positif quand présent', () => {
-    const v = (h as Partial<HeroGrowthData>).eeAffinityLevel;
-    if (v !== undefined) expect(Number.isInteger(v) && v > 0).toBe(true);
+  it('eeAffinityLevel : entier positif', () => {
+    expect(Number.isInteger(h.eeAffinityLevel) && h.eeAffinityLevel > 0).toBe(true);
   });
 
   it('limit break : paliers ordonnés (fromLevel croissant, toLevel > fromLevel)', () => {
