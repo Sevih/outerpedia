@@ -518,6 +518,40 @@ function assetKeyOf(id: string): string {
   return key;
 }
 
+/**
+ * Type de bannière → `ProductTemplet.ProductBuyType` de ses produits de
+ * mileage (R-101 : la famille se lit sur le produit, pas sur la présence du
+ * héros dans une bannière limited). `limited` : les Outer Fes, seuls limited à
+ * avoir un produit de mileage en 1.11.802.
+ */
+export const MILEAGE_BUY_TYPE: Record<RecruitKind, string> = {
+  custom: 'PBT_CUSTOM_PICKUP_MILEAGE',
+  pickup: 'PBT_MILEAGE',
+  premium: 'PBT_DEMIURGE_MILEAGE',
+  limited: 'PBT_OUTER_FES_MILEAGE',
+  equipment: 'PBT_EQUIP_MILEAGE',
+};
+
+/**
+ * Cœur pur : coût mileage (`PriceValue`) par type de bannière. Chaque type
+ * doit avoir au moins un produit et un seul tarif : aucun produit ou tarifs
+ * divergents → lève (jamais de 0 ni de mode silencieux).
+ */
+export function mileageCostsOf(products: Row[]): Record<RecruitKind, number> {
+  const out = {} as Record<RecruitKind, number>;
+  for (const [kind, buyType] of Object.entries(MILEAGE_BUY_TYPE) as [RecruitKind, string][]) {
+    const prices = products
+      .filter((r) => r.ProductBuyType === buyType)
+      .map((r) => num(r.PriceValue));
+    if (!prices.length)
+      throw new Error(`recruit : aucun produit de mileage ${buyType} (type « ${kind} »).`);
+    const price = singleValue(prices, `recruit : tarif de mileage ${buyType}`);
+    if (!(price > 0)) throw new Error(`recruit : tarif de mileage ${buyType} nul.`);
+    out[kind] = price;
+  }
+  return out;
+}
+
 export function buildRecruit(): RecruitData {
   const tsys = loadTextIndex('TextSystem');
   const groups = loadTable('RecruitGroupTemplet');
@@ -563,38 +597,8 @@ export function buildRecruit(): RecruitData {
   );
 
   // --- coût mileage par famille ------------------------------------------------
-  // ProductTemplet PC_MILEAGE : un produit par perso échangeable (PriceValue =
-  // coût mileage). Les persos des bannières limited coûtent leur propre tarif
-  // (150 en 1.11.802, seuls les Outer Fes ont un produit), les autres un tarif
-  // commun (200). L'équipement a sa propre catégorie (PC_MILEAGE_EQUIP : un
-  // produit par pièce). Chaque famille doit avoir UN tarif : vide ou divergent
-  // lève (plus de mode silencieux, demande de coord du 13/12).
-  const limitedChars = new Set(banners.map((b) => b.characterId));
-  const mileageProducts = loadTable('ProductTemplet').filter(
-    (r) => r.ProductCategory === 'PC_MILEAGE' && r.ProductGoodsType === 'PGT_CHARACTER',
-  );
-  const tarifOf = (values: number[], what: string): number => {
-    if (!values.length) throw new Error(`recruit : aucun produit de mileage ${what}.`);
-    return singleValue(values, `recruit : tarif de mileage ${what}`);
-  };
-  const limitedMileage = tarifOf(
-    mileageProducts.filter((r) => limitedChars.has(r.ProductGoodsID)).map((r) => num(r.PriceValue)),
-    'limited',
-  );
-  const regularMileage = tarifOf(
-    mileageProducts
-      .filter((r) => !limitedChars.has(r.ProductGoodsID))
-      .map((r) => num(r.PriceValue)),
-    'régulier',
-  );
-  const equipMileage = tarifOf(
-    loadTable('ProductTemplet')
-      .filter((r) => r.ProductCategory === 'PC_MILEAGE_EQUIP')
-      .map((r) => num(r.PriceValue)),
-    'équipement',
-  );
-  const mileageOf = (kind: RecruitKind): number =>
-    kind === 'equipment' ? equipMileage : kind === 'limited' ? limitedMileage : regularMileage;
+  const mileageCosts = mileageCostsOf(loadTable('ProductTemplet'));
+  const mileageOf = (kind: RecruitKind): number => mileageCosts[kind];
 
   // --- fiche par type de bannière ----------------------------------------------
   // Le groupe le PLUS RÉCENT (StartDate) du type fait référence — les taux et

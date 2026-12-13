@@ -29,6 +29,8 @@ import {
   featuredTierOf,
   isoDate,
   pityOf,
+  mileageCostsOf,
+  MILEAGE_BUY_TYPE,
   poolOf,
   ratesOf,
   recruitWindows,
@@ -292,6 +294,57 @@ describe('pityOf — la garantie d’un groupe', () => {
   it('UsePity vrai sans compteur → lève (table cassée, pas une garantie à 0)', () => {
     expect(() => pityOf(group('True', '0', '2'))).toThrow(/UsePity sans MaxPityRecruitCount/);
     expect(() => pityOf(group('True', '', '2'))).toThrow(/UsePity sans MaxPityRecruitCount/);
+  });
+});
+
+describe('mileageCostsOf — tarif de mileage par type, lu sur ProductBuyType (R-101)', () => {
+  const product = (buyType: string, price: string): Row => ({
+    ProductBuyType: buyType,
+    PriceValue: price,
+  });
+  const all = (): Row[] => [
+    product('PBT_CUSTOM_PICKUP_MILEAGE', '200'),
+    product('PBT_MILEAGE', '200'),
+    product('PBT_MILEAGE', '200'),
+    product('PBT_DEMIURGE_MILEAGE', '200'),
+    product('PBT_OUTER_FES_MILEAGE', '150'),
+    product('PBT_EQUIP_MILEAGE', '150'),
+    // Bruit : autre famille de mileage, autre achat.
+    product('PBT_ELEMENTAL_MILEAGE', '999'),
+    product('PBT_CRYSTAL', '1500'),
+  ];
+
+  it('un tarif par type, d’après le type d’achat du produit', () => {
+    expect(mileageCostsOf(all())).toEqual({
+      custom: 200,
+      pickup: 200,
+      premium: 200,
+      limited: 150,
+      equipment: 150,
+    });
+  });
+
+  it('un saisonnier à 200 sous PBT_MILEAGE ne fait pas tomber le build', () => {
+    expect(mileageCostsOf([...all(), product('PBT_MILEAGE', '200')]).pickup).toBe(200);
+  });
+
+  it('aucun produit d’un type → lève, jamais 0', () => {
+    for (const buyType of Object.values(MILEAGE_BUY_TYPE)) {
+      const rows = all().filter((r) => r.ProductBuyType !== buyType);
+      expect(() => mileageCostsOf(rows), buyType).toThrow(
+        new RegExp(`aucun produit de mileage ${buyType}`),
+      );
+    }
+  });
+
+  it('tarifs divergents dans un type ou tarif nul → lève', () => {
+    expect(() => mileageCostsOf([...all(), product('PBT_MILEAGE', '250')])).toThrow(
+      /PBT_MILEAGE.*valeur unique/,
+    );
+    const zero = all().map((r) =>
+      r.ProductBuyType === 'PBT_EQUIP_MILEAGE' ? { ...r, PriceValue: '0' } : r,
+    );
+    expect(() => mileageCostsOf(zero)).toThrow(/PBT_EQUIP_MILEAGE nul/);
   });
 });
 

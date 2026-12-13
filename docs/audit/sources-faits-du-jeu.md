@@ -79,7 +79,7 @@ Sortie proposée : **nouveau fichier `data/generated/stamina-costs.json`**, peti
     "DM_RAID_2": { "byStage": { "12": 14, "13": 16 } }
   },
   "irregularChase": { "owner": [0, 14, 20], "join": [20, 14, 10] },
-  "storyHardBoss": 10,
+  "storyHardLimitedBoss": { "1": { "stamina": 10, "dailyLimit": 5, "episodes": [5, 10] } },
   "towerSweep": 500
 }
 ```
@@ -251,8 +251,10 @@ l'afficher).
   donc que pour ces chapitres, et 40 en saison 4 ; le total par jour d'une saison (`stamina × dailyLimit ×
 episodes.length`) est au site. Terminus Isle reste dans `game-config.json`.
 - `recruit.json` (`9ad0abb6`) : la garantie (`pity`) et le seuil du mileage (`mileageCost`) existaient déjà et le guide
-  Banner & Mileage les lit ; le tarif est maintenant un tarif unique par famille au lieu d'un mode, et le build lève
-  si les produits disparaissent. Fichier régénéré identique.
+  Banner & Mileage les lit ; le tarif se lit maintenant par type de bannière sur `ProductTemplet.ProductBuyType`
+  (`PBT_CUSTOM_PICKUP_MILEAGE`, `PBT_MILEAGE`, `PBT_DEMIURGE_MILEAGE`, `PBT_OUTER_FES_MILEAGE`, `PBT_EQUIP_MILEAGE` ;
+  R-101, plus de déduction par la présence du héros en bannière limited), un tarif unique par type, et le build lève
+  sans produit ou sur des tarifs divergents. Fichier régénéré identique.
 - `equipment/enhance.json` (`6236e0b2`) : `subOptionLevels` `{ maxYellow: 4, maxYellowSubstats: 1, randomCap: [4, 3, 3,
 3] }`.
 
