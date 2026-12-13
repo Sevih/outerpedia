@@ -167,12 +167,12 @@ export const LABELS = {
   grantsXP: { en: 'grants', jp: '付与', kr: '부여', zh: '给予', fr: 'donne', es: 'otorga' },
   xpUnit: { en: 'XP', jp: '経験値', kr: '경험치', zh: '经验值', fr: 'XP', es: 'XP' },
   instantLv100: {
-    en: 'instantly sets a hero to level 100 (event/cash shop only).',
-    jp: 'ヒーローを即座にレベル100にします（イベント/課金ショップ限定）。',
-    kr: '영웅을 즉시 레벨 100으로 설정합니다(이벤트/유료 상점 전용).',
-    zh: '立即将英雄设置为100级（仅限活动/付费商店）。',
-    fr: 'passe instantanément un Héros au niveau 100 (event/cash shop uniquement).',
-    es: 'sube instantáneamente a un héroe al nivel 100 (solo evento/tienda de pago).',
+    en: 'instantly sets a hero to level {V/limit-break-from-level} (event/cash shop only).',
+    jp: 'ヒーローを即座にレベル{V/limit-break-from-level}にします（イベント/課金ショップ限定）。',
+    kr: '영웅을 즉시 레벨 {V/limit-break-from-level}으로 설정합니다(이벤트/유료 상점 전용).',
+    zh: '立即将英雄设置为{V/limit-break-from-level}级（仅限活动/付费商店）。',
+    fr: 'passe instantanément un Héros au niveau {V/limit-break-from-level} (event/cash shop uniquement).',
+    es: 'sube instantáneamente a un héroe al nivel {V/limit-break-from-level} (solo evento/tienda de pago).',
   },
 
   // ---- Limit Break

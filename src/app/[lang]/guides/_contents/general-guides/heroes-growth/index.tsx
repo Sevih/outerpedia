@@ -144,7 +144,8 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
         ))}
       </ul>
       <p className="text-content flex flex-wrap items-center gap-1.5">
-        {chipByName('Unlimited Restaurant Voucher')} <span>{L(LABELS.instantLv100)}</span>
+        {chipByName('Unlimited Restaurant Voucher')}{' '}
+        <span>{parseText(L(LABELS.instantLv100), ctx)}</span>
       </p>
     </div>
   );

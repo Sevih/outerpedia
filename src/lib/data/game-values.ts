@@ -103,6 +103,8 @@ export const GAME_VALUES: Record<string, GameValue> = {
   'transcend-max-star': { get: () => star3()?.at(-1)?.showStar, format: 'number' },
   // Niveau à partir duquel le Limit Break s'ouvre (100) : heroes-growth/labels.ts:180 ;
   // terminology/labels.ts:250, :666. Pour le niveau max (120), voir `character-max-level`.
+  // Aussi le niveau de l'Unlimited Restaurant Voucher (heroes-growth/labels.ts:170) : sa vraie
+  // source est l'objet (ItemTemplet 20005, MaterialValue 100, non extrait), même valeur au 13/12.
   'limit-break-from-level': { get: () => limitBreak()?.[0]?.fromLevel, format: 'number' },
   // Niveau d'affinité max (longueur de la courbe, niveau 1 à n) : heroes-growth/labels.ts:281.
   'affinity-max-level': {
