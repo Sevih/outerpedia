@@ -24,7 +24,7 @@ veut pas mélanger avec le moteur de dégâts) aux clés que les guides citent. 
 retirée par le jeu = build rouge, pas un nombre faux sur le site. Recommandation : fichier frère
 `data/generated/game-config.json`, même forme, liste blanche à part, unités notées dans le registre du site (‰, min).
 
-**Fait (`623dc92b`)** : `datagen/generators/game-config.ts` écrit `data/generated/game-config.json` (`{ resVersion,
+**Fait (commit « feat(datagen): game-config.json, reglages de GameConfigTemplet cites par les guides »)** : `datagen/generators/game-config.ts` écrit `data/generated/game-config.json` (`{ resVersion,
 config }`), liste blanche de quatre clés vérifiées dans les guides : `MAX_CHARACTER_LEVEL` (heroes-growth),
 `EXPLORATION_REQUIRE_STAMINA` (daily-stamina), `AETHER_BASIC_TIME` en minutes (ether-income),
 `CHAOS_EQUIP_MAX_DURABILITY` (gear). Une clé s'ajoute par une ligne avec son guide. Pas encore promu.
@@ -176,10 +176,11 @@ produits et calendriers se désignent par leur ID (100001, 100191, 100192, prés
 l'un disparaît ou ne donne plus d'Ether, au lieu de publier 0. Avant de coder, à trancher avec sevih : les trois écarts
 (Mission Event 30 / 20, présence 750 / 800, antiparticules 78 / 72 à 120).
 
-**Fait (`86c988a9`, décision de sevih 13/12 00:27 : « on s'aligne sur les tables »)** :
+**Fait (commit « feat(datagen): ether-income.json, revenus d'Ether du guide lus dans les tables », décision de sevih 13/12 00:27 : « on s'aligne sur les tables »)** :
 `datagen/generators/ether-income.ts` écrit `data/generated/ether-income.json`, une entrée par source d'Ether, dans
-l'unité de la table : `daily.missions` 50, `weekly.missions` 150, `daily.missionEvent` 20 (par palier complet ; `null` avec un avertissement du build si le patch n'a pas de mission
-d'événement quotidienne, R-086),
+l'unité de la table : `daily.missions` 50, `weekly.missions` 150, `daily.missionEvent` 20 (par palier complet ; si le patch n'a pas de mission d'événement quotidienne, la dernière valeur promue est reprise avec
+un avertissement du build et `missionEventSince` dit de quelle version elle vient ; `null` seulement au premier build,
+R-086 révisé par sevih le 13/12 09:57),
 `daily/weekly/monthly.freePack` 15 / 75 / 150 (par achat), `weekly.guildCheckin` `{ cycleDays: 7, ether: 150 }`,
 `monthly.checkin` `{ cycleDays: 15, ether: 400 }`, `daily.antiparticle` `{ accountLevel: 70, basePerHour: 3,
 upgradesPerHour: [1, 1] }`. Pas de « par jour » ni « par mois » : le site calcule. Les trois écarts ci-dessus sont
@@ -242,7 +243,8 @@ l'afficher).
 
 ## Étape 2 de la TODO (13/12, accord de sevih 09:34)
 
-- `stamina-costs.json` (`12140011`) : Special Request par mode puis par stage, Irregular Pursuit par difficulté et
+- `stamina-costs.json` (commit « feat(datagen): stamina-costs.json, couts en Stamina cites par le guide Daily Stamina »,
+  puis R-100) : Special Request par mode puis par stage, Irregular Pursuit par difficulté et
   par tentative (`owner`, `join` ; l'indice est le nombre de parties déjà jouées sur le boss, d'après
   `CDungeonTemplet.GetRequireValue`), boss limités de Story Hard par saison, `storyHardLimitedBoss` (`AGT_HARD` avec
   limite quotidienne : 10 Stamina et 5 entrées par boss en saisons 1 à 3, 8 en saison 4, et la liste des chapitres
@@ -250,12 +252,14 @@ l'afficher).
   (épisodes 5 et 10, 5 et 9 en saison 3) ; en saison 4, les quatre. Le « 50 Stamina/chapter » du guide (10 × 5) ne vaut
   donc que pour ces chapitres, et 40 en saison 4 ; le total par jour d'une saison (`stamina × dailyLimit ×
 episodes.length`) est au site. Terminus Isle reste dans `game-config.json`.
-- `recruit.json` (`9ad0abb6`) : la garantie (`pity`) et le seuil du mileage (`mileageCost`) existaient déjà et le guide
+- `recruit.json` (commit « feat(datagen): recruit.json, garantie et seuil du mileage leves si la source disparait »,
+  puis R-101) : la garantie (`pity`) et le seuil du mileage (`mileageCost`) existaient déjà et le guide
   Banner & Mileage les lit ; le tarif se lit maintenant par type de bannière sur `ProductTemplet.ProductBuyType`
   (`PBT_CUSTOM_PICKUP_MILEAGE`, `PBT_MILEAGE`, `PBT_DEMIURGE_MILEAGE`, `PBT_OUTER_FES_MILEAGE`, `PBT_EQUIP_MILEAGE` ;
   R-101, plus de déduction par la présence du héros en bannière limited), un tarif unique par type, et le build lève
   sans produit ou sur des tarifs divergents. Fichier régénéré identique.
-- `equipment/enhance.json` (`6236e0b2`) : `subOptionLevels` `{ maxYellow: 4, maxYellowSubstats: 1, randomCap: [4, 3, 3,
+- `equipment/enhance.json` (commit « feat(datagen): enhance.json, segments jaunes des sous-stats au tirage
+  (subOptionLevels) ») : `subOptionLevels` `{ maxYellow: 4, maxYellowSubstats: 1, randomCap: [4, 3, 3,
 3] }`.
 
 ## Bilan
@@ -265,7 +269,7 @@ episodes.length`) est au site. Terminus Isle reste dans `game-config.json`.
 | 1. Plafonds et bases des stats | bases : `CharacterTemplet` ; plafonds : code client (constantes)                           | `damage/characters.json` (bases) ; plafonds en dur ou `clientConstants` |
 | 2. Stamina                     | `DungeonTemplet.RequireValue`, `IrregularChaseTemplet`, GameConfig                         | nouveau `stamina-costs.json`                                            |
 | 3. Recrutement et mileage      | `RecruitGroupTemplet` (pity), `ProductTemplet` (mileage)                                   | champs ajoutés à `recruit.json`                                         |
-| 4. Ether                       | missions, packs gratuits, présences, antiparticules ✓ ; écarts tranchés par sevih (tables) | `ether-income.json` (fait, `86c988a9`)                                  |
+| 4. Ether                       | missions, packs gratuits, présences, antiparticules ✓ ; écarts tranchés par sevih (tables) | `ether-income.json` (fait)                                              |
 | 5. Équipement                  | `enhance.json`, `breakLimits.json` ; segments : voir « Segments jaunes »                   | rien de nouveau, des clés de registre                                   |
 | Transversal                    | `GameConfigTemplet` (214 clés)                                                             | `game-config.json` à liste blanche, forme de `damage/config.json`       |
 
