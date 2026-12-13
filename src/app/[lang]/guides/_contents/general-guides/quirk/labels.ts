@@ -213,9 +213,9 @@ export const LABELS = {
   },
   priorityP3: {
     en: 'Finally, consider {ICON_U} quirks, which offer account-wide bonuses such as EXP gain, drop rate, crafting discounts — and most notably, an increase to your stamina cap. While the stamina cap boost is the most impactful perk in this category, Utility quirks as a whole still remain a lower priority early on.',
-    jp: '最後に、{ICON_U}ギフトを検討しましょう。経験値獲得、ドロップ率、製作割引などのアカウント全体のボーナスを提供し、特にスタミナ上限の増加が注目されます。スタミナ上限ブーストはこのカテゴリーで最も影響力のある特典ですが、実用関連ギフト全体としては序盤では優先度が低いままです。',
-    kr: '마지막으로 {ICON_U} 기프트를 고려하세요. 경험치 획득, 드롭률, 제작 할인 등 계정 전체 보너스를 제공하며, 특히 스태미나 상한 증가가 주목됩니다. 스태미나 상한 부스트가 이 카테고리에서 가장 영향력 있는 혜택이지만, 유틸리티 기프트 전체적으로는 초반에 우선순위가 낮습니다.',
-    zh: '最后考虑{ICON_U}天赋，提供全账户加成如经验获取、掉落率、制作折扣——最值得注意的是体力上限增加。虽然体力上限提升是该类别中最有价值的特权，但效益天赋整体在前期优先级仍然较低。',
+    jp: '最後に、{ICON_U}ギフトを検討しましょう。経験値獲得、ドロップ率、製作割引などのアカウント全体のボーナスを提供し、特に活力上限の増加が注目されます。活力上限ブーストはこのカテゴリーで最も影響力のある特典ですが、実用関連ギフト全体としては序盤では優先度が低いままです。',
+    kr: '마지막으로 {ICON_U} 기프트를 고려하세요. 경험치 획득, 드롭률, 제작 할인 등 계정 전체 보너스를 제공하며, 특히 행동력 상한 증가가 주목됩니다. 행동력 상한 부스트가 이 카테고리에서 가장 영향력 있는 혜택이지만, 유틸리티 기프트 전체적으로는 초반에 우선순위가 낮습니다.',
+    zh: '最后考虑{ICON_U}天赋，提供全账户加成如经验获取、掉落率、制作折扣——最值得注意的是行动力上限增加。虽然行动力上限提升是该类别中最有价值的特权，但效益天赋整体在前期优先级仍然较低。',
     fr: "Enfin, regardez les Quirks {ICON_U}, qui offrent des bonus à l'échelle du compte comme le gain d'EXP, drop rate, discounts de crafting et surtout une augmentation de votre stamina cap. Bien que le boost de stamina cap soit l'avantage le plus impactant de cette catégorie, les Utility Quirks dans leur ensemble restent une priorité moindre en early.",
     es: 'Finalmente, considera los quirks de {ICON_U}, que ofrecen bonificaciones a nivel de cuenta como ganancia de EXP, tasa de drop, descuentos de crafteo — y sobre todo, un aumento al límite de vigor. Aunque el aumento del límite de vigor es la ventaja más impactante de esta categoría, los quirks de Utilidad en general siguen siendo una prioridad baja al principio del juego.',
   },

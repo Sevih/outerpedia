@@ -1441,7 +1441,7 @@ const jp: Record<TranslationKey, string> = {
   'progress.task.story-hard': 'ストーリー(ハード)',
   'progress.task.elemental-tower': 'エレメンタルタワー',
   'progress.task.memorial-match': 'メモリアル対戦',
-  'progress.task.ad-stamina': '広告スタミナ',
+  'progress.task.ad-stamina': '広告活力',
   'progress.task.dimensional-singularity': '次元特異点 (水〜日)',
   'progress.task.chaos-rift': 'カオスリフト',
   'progress.task.guide_link': 'ガイド: {name}',
@@ -1464,7 +1464,7 @@ const jp: Record<TranslationKey, string> = {
     '{currency}{cost}でデイリー入場回数を1回購入：デイリー上限を1から2に増加',
   'progress.veronicaPremiumPack': 'ヴェロニカのプレミアムパック',
   'progress.veronicaPremiumPackDesc':
-    '催眠カエルの殿堂、アーク強襲のデイリー上限を3から4に増加。広告スタミナは自動受取（タスク非表示）',
+    '催眠カエルの殿堂、アーク強襲のデイリー上限を3から4に増加。広告活力は自動受取（タスク非表示）',
   'progress.elementalTowerCompleted': '元素の塔クリア済み',
   'progress.elementalTowerCompletedDesc':
     '元素の塔をデイリータスクから非表示にする（リセットしない永続コンテンツ）',

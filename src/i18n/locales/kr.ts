@@ -1425,7 +1425,7 @@ const kr: Record<TranslationKey, string> = {
   'progress.task.story-hard': '스토리 (하드)',
   'progress.task.elemental-tower': '엘레멘탈 타워',
   'progress.task.memorial-match': '메모리얼 대전',
-  'progress.task.ad-stamina': '광고 스태미나',
+  'progress.task.ad-stamina': '광고 행동력',
   'progress.task.dimensional-singularity': '차원 특이점 (수~일)',
   'progress.task.chaos-rift': '카오스 리프트',
   'progress.task.guide_link': '가이드: {name}',
@@ -1448,7 +1448,7 @@ const kr: Record<TranslationKey, string> = {
     '{currency} {cost}(으)로 일일 입장 횟수 1회 구매: 일일 한도를 1에서 2로 증가',
   'progress.veronicaPremiumPack': '베로니카 프리미엄 팩',
   'progress.veronicaPremiumPackDesc':
-    '최면 개구리의 전당, 방주 습격의 일일 한도를 3에서 4로 증가. 광고 스태미나는 자동 수령 (작업 숨김)',
+    '최면 개구리의 전당, 방주 습격의 일일 한도를 3에서 4로 증가. 광고 행동력은 자동 수령 (작업 숨김)',
   'progress.elementalTowerCompleted': '원소의 탑 완료',
   'progress.elementalTowerCompletedDesc':
     '원소의 탑을 일일 작업에서 숨김 (리셋되지 않는 영구 콘텐츠)',

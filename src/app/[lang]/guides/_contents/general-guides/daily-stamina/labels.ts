@@ -10,9 +10,9 @@ import type { LocalizedText } from '@contracts';
 export const LABELS = {
   intro: {
     en: 'Learn how to efficiently spend your stamina daily in Outerplane with this step-by-step guide.',
-    jp: 'この手順ガイドで、Outerplane の毎日のスタミナを効率よく使う方法を学びましょう。',
-    kr: '이 단계별 가이드로 Outerplane에서 매일 스태미나를 효율적으로 사용하는 법을 알아보세요.',
-    zh: '通过这份分步指南，了解每日如何在异域战记中高效地消耗体力',
+    jp: 'この手順ガイドで、Outerplane の毎日の活力を効率よく使う方法を学びましょう。',
+    kr: '이 단계별 가이드로 Outerplane에서 매일 행동력을 효율적으로 사용하는 법을 알아보세요.',
+    zh: '通过这份分步指南，了解每日如何在异域战记中高效地消耗行动力',
     fr: 'Apprenez à dépenser votre stamina quotidienne efficacement dans Outerplane avec ce guide pas à pas.',
     es: 'Aprende cómo gastar eficientemente tu vigor diario en Outerplane con esta guía paso a paso.',
   },
@@ -162,9 +162,9 @@ export const LABELS = {
   },
   notYetEndgame: {
     en: 'Not yet endgame, or need to burn more Stamina? Other suggestions:',
-    jp: 'まだエンドゲーム未到達、またはスタミナを消費したい場合：',
-    kr: '아직 엔드게임 미도달이거나 스태미나를 더 소비해야 한다면:',
-    zh: '还未到达终局，或需要消耗更多体力？其他建议：',
+    jp: 'まだエンドゲーム未到達、または活力を消費したい場合：',
+    kr: '아직 엔드게임 미도달이거나 행동력을 더 소비해야 한다면:',
+    zh: '还未到达终局，或需要消耗更多行动力？其他建议：',
     fr: 'Pas encore en endgame, ou besoin de brûler plus de Stamina ? Autres suggestions :',
     es: '¿Todavía no estás en endgame o necesitas quemar más Vigor? Otras sugerencias:',
   },
@@ -234,9 +234,9 @@ export const LABELS = {
   },
   body_avoidReceiveAll: {
     en: ': Stamina rewards stay for ~6 days. Let your bar regenerate naturally, then claim rewards as needed.',
-    jp: '：スタミナ報酬は約6日間保持。バーを自然に回復させ、必要に応じて受け取りましょう。',
-    kr: ': 스태미나 보상은 약 6일간 보관. 자연 회복 후 필요할 때 수령하세요.',
-    zh: '：体力奖励保留约6天。让体力条自然恢复，需要时再领取。',
+    jp: '：活力報酬は約6日間保持。バーを自然に回復させ、必要に応じて受け取りましょう。',
+    kr: ': 행동력 보상은 약 6일간 보관. 자연 회복 후 필요할 때 수령하세요.',
+    zh: '：行动力奖励保留约6天。让行动力条自然恢复，需要时再领取。',
     fr: ' : Les récompenses de Stamina restent environ 6 jours. Laissez votre barre se régénérer naturellement, puis récupérez-les selon vos besoins.',
     es: ': Las recompensas de Vigor permanecen ~6 días. Deja que tu barra se regenere naturalmente, luego reclama las recompensas según lo necesites.',
   },

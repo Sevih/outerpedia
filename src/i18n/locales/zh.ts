@@ -1394,7 +1394,7 @@ const zh: Record<TranslationKey, string> = {
   'progress.task.story-hard': '故事（困难）',
   'progress.task.elemental-tower': '元素之塔',
   'progress.task.memorial-match': '纪念赛',
-  'progress.task.ad-stamina': '广告体力',
+  'progress.task.ad-stamina': '广告行动力',
   'progress.task.dimensional-singularity': '次元奇点 (周三~周日)',
   'progress.task.chaos-rift': '混沌裂隙',
   'progress.task.guide_link': '攻略: {name}',
@@ -1417,7 +1417,7 @@ const zh: Record<TranslationKey, string> = {
     '消耗{cost}{currency}购买1次每日入场次数：每日限制从1次增加到2次',
   'progress.veronicaPremiumPack': '维罗妮卡豪华包',
   'progress.veronicaPremiumPackDesc':
-    '将催眠青蛙殿堂、方舟强袭的每日限制从3次增加到4次；广告体力自动领取（任务隐藏）',
+    '将催眠青蛙殿堂、方舟强袭的每日限制从3次增加到4次；广告行动力自动领取（任务隐藏）',
   'progress.elementalTowerCompleted': '元素之塔已完成',
   'progress.elementalTowerCompletedDesc': '从每日任务中隐藏元素之塔（已完成）',
   'progress.allRegularHeroesSixStar': '所有常驻英雄已6星',
