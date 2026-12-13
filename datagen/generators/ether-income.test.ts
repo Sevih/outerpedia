@@ -18,6 +18,7 @@ import {
   FREE_PACKS,
   MISSIONS,
   OPTIONAL_SOURCES,
+  withLastKnownMissionEvent,
   type EtherIncomeFile,
   type EtherTables,
 } from './ether-income';
@@ -127,20 +128,14 @@ describe('computeEtherIncome — cœur pur', () => {
     ).toThrow(/MCT_DAILY/);
   });
 
-  it('mission d’événement absente : null et un avertissement, pas d’échec (R-086)', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    try {
-      const out = without((t) => {
-        t.MissionTemplet = t.MissionTemplet.filter(
-          (r) => r.MissionCategoryType !== 'MCT_EVENT_DAILY',
-        );
-      })() as ReturnType<typeof computeEtherIncome>;
-      expect(out['daily.missionEvent']).toBeNull();
-      expect(out['daily.missions']).toBe(15);
-      expect(warn).toHaveBeenCalledWith(expect.stringMatching(/MCT_EVENT_DAILY.*null/));
-    } finally {
-      warn.mockRestore();
-    }
+  it('mission d’événement absente du patch : null au cœur, pas d’échec (R-086)', () => {
+    const out = without((t) => {
+      t.MissionTemplet = t.MissionTemplet.filter(
+        (r) => r.MissionCategoryType !== 'MCT_EVENT_DAILY',
+      );
+    })() as ReturnType<typeof computeEtherIncome>;
+    expect(out['daily.missionEvent']).toBeNull();
+    expect(out['daily.missions']).toBe(15);
   });
 
   it('lève si deux barèmes d’une même catégorie divergent', () => {
@@ -258,5 +253,76 @@ describe.skipIf(!existsSync(GENERATED))('ether-income.json committé', () => {
     const a = s['daily.antiparticle'];
     expect(posInt(a.accountLevel) && a.basePerHour > 0, 'daily.antiparticle').toBe(true);
     expect(a.upgradesPerHour.every((v) => v >= 0)).toBe(true);
+  });
+});
+
+describe('withLastKnownMissionEvent — dernière valeur connue (R-086 révisé, sevih 13/12 09:57)', () => {
+  const sourcesWith = (v: number | null): EtherIncomeFile['sources'] => ({
+    ...computeEtherIncome(fixture()),
+    'daily.missionEvent': v,
+  });
+  const promoted = (v: number | null, since?: string | null): EtherIncomeFile => ({
+    resVersion: '1.11.802',
+    ...(since !== undefined ? { missionEventSince: since } : {}),
+    sources: sourcesWith(v),
+  });
+  const quiet = <T>(fn: () => T): { out: T; warns: string[] } => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const out = fn();
+      return { out, warns: warn.mock.calls.map((c) => String(c[0])) };
+    } finally {
+      warn.mockRestore();
+    }
+  };
+
+  it('mission présente : valeur du patch, since = resVersion, sans avertissement', () => {
+    const { out, warns } = quiet(() =>
+      withLastKnownMissionEvent(sourcesWith(20), '1.11.810', promoted(30, '1.11.802')),
+    );
+    expect(out.sources['daily.missionEvent']).toBe(20);
+    expect(out.missionEventSince).toBe('1.11.810');
+    expect(warns).toEqual([]);
+  });
+
+  it('patch sans ligne, fichier promu : la valeur est reprise avec sa version, et le build avertit', () => {
+    const { out, warns } = quiet(() =>
+      withLastKnownMissionEvent(sourcesWith(null), '1.11.810', promoted(20, '1.11.802')),
+    );
+    expect(out.resVersion).toBe('1.11.810');
+    expect(out.sources['daily.missionEvent']).toBe(20);
+    expect(out.missionEventSince).toBe('1.11.802');
+    expect(warns).toEqual([expect.stringMatching(/MCT_EVENT_DAILY.*reprend 20.*1\.11\.802/)]);
+  });
+
+  it('fichier promu sans missionEventSince (avant ce champ) : since = son resVersion', () => {
+    const { out } = quiet(() =>
+      withLastKnownMissionEvent(sourcesWith(null), '1.11.810', promoted(20)),
+    );
+    expect(out.missionEventSince).toBe('1.11.802');
+  });
+
+  it('reprise d’une reprise : la version d’origine est conservée', () => {
+    const { out } = quiet(() =>
+      withLastKnownMissionEvent(sourcesWith(null), '1.11.820', promoted(20, '1.11.790')),
+    );
+    expect(out.missionEventSince).toBe('1.11.790');
+  });
+
+  it('patch sans ligne et aucun fichier promu (premier build) : null et un avertissement', () => {
+    const { out, warns } = quiet(() =>
+      withLastKnownMissionEvent(sourcesWith(null), '1.11.810', undefined),
+    );
+    expect(out.sources['daily.missionEvent']).toBeNull();
+    expect(out.missionEventSince).toBeNull();
+    expect(warns).toEqual([expect.stringMatching(/aucune valeur promue.*null/)]);
+  });
+
+  it('fichier promu dont la valeur est elle-même null : reste null', () => {
+    const { out } = quiet(() =>
+      withLastKnownMissionEvent(sourcesWith(null), '1.11.810', promoted(null, null)),
+    );
+    expect(out.sources['daily.missionEvent']).toBeNull();
+    expect(out.missionEventSince).toBeNull();
   });
 });

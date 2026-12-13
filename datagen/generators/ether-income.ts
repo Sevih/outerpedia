@@ -15,7 +15,12 @@
  *
  * Recherche des chaînes : docs/audit/sources-faits-du-jeu.md, famille 4.
  */
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { groupBy, indexBy, loadTable, num, numf, singleValue, type Row } from '../lib/tables';
+
+/** Fichier promu, d'où l'on reprend la dernière valeur connue d'une source facultative. */
+const PROMOTED = resolve('data/generated/ether-income.json');
 
 /** `ASSET_TYPE` du client : 1 = AT_CRYSTAL, 2 = AT_CRYSTAL_FREE (Free Ether). */
 const ETHER_ASSETS = new Set(['1', '2']);
@@ -42,8 +47,10 @@ export const MISSIONS = {
 
 /**
  * Sources FACULTATIVES : une mission d'événement peut manquer d'un patch à
- * l'autre. Absente → `null` et un avertissement du build, pas d'échec (le site
- * affiche alors du rouge à cet endroit, ce qui vaut alerte). Décision R-086.
+ * l'autre. Absente → pas d'échec ; le build reprend la DERNIÈRE VALEUR CONNUE
+ * (celle du fichier promu) avec un avertissement, et `missionEventSince` dit
+ * de quelle version elle vient (sevih, 13/12 09:57). `null` seulement si
+ * aucune valeur n'a jamais été promue. R-086 révisé.
  */
 export const OPTIONAL_SOURCES: ReadonlySet<string> = new Set(['daily.missionEvent']);
 
@@ -65,12 +72,18 @@ export interface AntiparticleRate {
 
 export interface EtherIncomeFile {
   resVersion?: string;
+  /**
+   * Version des ressources où `daily.missionEvent` a été lue dans les tables :
+   * `resVersion` quand le patch a la mission, une version antérieure quand la
+   * valeur est reprise du fichier promu, `null` si elle n'a jamais été lue.
+   */
+  missionEventSince?: string | null;
   sources: Record<
     Exclude<keyof typeof MISSIONS, 'daily.missionEvent'> | keyof typeof FREE_PACKS,
     number
   > &
     Record<keyof typeof CHECKINS, CheckinCycle> & {
-      /** `null` si le patch n'a pas de mission d'événement quotidienne (source facultative). */
+      /** Dernière valeur connue (voir `missionEventSince`) ; `null` si jamais lue. */
       'daily.missionEvent': number | null;
       'daily.antiparticle': AntiparticleRate;
     };
@@ -125,7 +138,7 @@ export function computeEtherIncome(t: EtherTables): EtherIncomeFile['sources'] {
     const rows = t.MissionTemplet.filter((r) => r.MissionCategoryType === cat);
     if (!rows.length) {
       if (OPTIONAL_SOURCES.has(id)) {
-        console.warn(`⚠ ether-income : aucune mission ${cat}, « ${id} » publié à null.`);
+        // La reprise de la dernière valeur connue se fait dans `withLastKnownMissionEvent`.
         (out as Record<string, unknown>)[id] = null;
         continue;
       }
@@ -201,6 +214,40 @@ export function computeEtherIncome(t: EtherTables): EtherIncomeFile['sources'] {
   return out;
 }
 
+/**
+ * Cœur pur : complète `daily.missionEvent` absente du patch par la dernière
+ * valeur connue du fichier promu (`previous`), avec un avertissement. Sans
+ * valeur promue : `null` et un avertissement (premier build seulement).
+ */
+export function withLastKnownMissionEvent(
+  sources: EtherIncomeFile['sources'],
+  resVersion: string | undefined,
+  previous: EtherIncomeFile | undefined,
+): EtherIncomeFile {
+  const id = 'daily.missionEvent';
+  if (sources[id] !== null) {
+    return { resVersion, missionEventSince: resVersion ?? null, sources };
+  }
+  const last = previous?.sources?.[id];
+  if (typeof last === 'number' && last > 0) {
+    const since = previous?.missionEventSince ?? previous?.resVersion ?? null;
+    console.warn(
+      `⚠ ether-income : pas de mission MCT_EVENT_DAILY dans ce patch, « ${id} » reprend ${last} (lu en ${since ?? 'version inconnue'}).`,
+    );
+    return { resVersion, missionEventSince: since, sources: { ...sources, [id]: last } };
+  }
+  console.warn(
+    `⚠ ether-income : pas de mission MCT_EVENT_DAILY et aucune valeur promue, « ${id} » publié à null.`,
+  );
+  return { resVersion, missionEventSince: null, sources };
+}
+
+/** Le fichier promu, s'il existe et se lit ; sinon `undefined` (premier build). */
+function readPromoted(): EtherIncomeFile | undefined {
+  if (!existsSync(PROMOTED)) return undefined;
+  return JSON.parse(readFileSync(PROMOTED, 'utf8')) as EtherIncomeFile;
+}
+
 export function buildEtherIncome(resVersion?: string): EtherIncomeFile {
   const names: (keyof EtherTables)[] = [
     'RewardTemplet',
@@ -215,5 +262,5 @@ export function buildEtherIncome(resVersion?: string): EtherIncomeFile {
     'GameConfigTemplet',
   ];
   const tables = Object.fromEntries(names.map((n) => [n, loadTable(n)])) as EtherTables;
-  return { resVersion, sources: computeEtherIncome(tables) };
+  return withLastKnownMissionEvent(computeEtherIncome(tables), resVersion, readPromoted());
 }
