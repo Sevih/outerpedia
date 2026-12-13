@@ -171,13 +171,14 @@ les preuves et les décisions vivent dans le tri consolidé de sevih-tool
 
 ## 🔧 gear-solver
 
-- [ ] **Presets du jeu — reste ouvert (vérifié le 13/12 sur de2311f)** :
-      « Optimize preset → » ne sait pas figer des pièces du preset (garder
-      des emplacements pendant l'optimisation) ni imposer des sets (libres
-      depuis G47). Tout le reste est fait : réservations de la Worklist dans
-      le pool de gemmes d'EE (G53), filtres et priorités du Builder en
-      localStorage (G92), « Optimize preset → » (G47), pièces des autres
-      presets écartées et verrou par preset (G57).
+- [ ] **Presets du jeu — sets dans « Optimize preset → »** (sevih, 13/12) :
+      choisir les sets imposés, ceux de la tenue actuelle cochés par défaut
+      (sets libres depuis G47). Figer des emplacements : non, le verrou par
+      preset suffit (sevih, 13/12). Tout le reste est fait (vérifié le 13/12
+      sur de2311f) : réservations de la Worklist dans le pool de gemmes d'EE
+      (G53), filtres et priorités du Builder en localStorage (G92),
+      « Optimize preset → » (G47), pièces des autres presets écartées et
+      verrou par preset (G57).
 - [x] **Suivi en direct — restes (vus par G44)** : tout est fait (vérifié le
       13/12 sur de2311f) : nom et main de la Worklist lus dans le snapshot
       courant, pièce disparue dite « gone », PresetList vidé dès le retrait
