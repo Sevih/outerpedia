@@ -933,6 +933,12 @@ export function buildSolver(inputs: {
       ...equipmentScrap(it, rewards, unresolvedDissolve, warnDissolve),
     };
   }
+  // Vente et désassemblage des pièces Chaos (carte « Scrap value » de Gear Solver, qui compte aussi les Reactors et Modules) :
+  // mêmes règles qu'`equipment.json`, servies dans `chaos-equipment.json`.
+  const chaosScrap = new Map<string, SolverScrap>();
+  for (const it of itemTemplet)
+    if (it.ItemSubType === 'ITS_EQUIP_CHAOS_REACTOR' || it.ItemSubType === 'ITS_EQUIP_CHAOS_MODULE')
+      chaosScrap.set(it.ID, equipmentScrap(it, rewards, unresolvedDissolve, warnDissolve));
   for (const id of [...unresolvedDissolve].sort()) {
     console.warn(`⚠ solver : DissolveRewardID ${id} absent de RewardTemplet — dissolve: null`);
   }
@@ -1171,17 +1177,33 @@ export function buildSolver(inputs: {
   // (Reactor : ids de `WSItemData.OptionList`, pas de facteur d'amélioration,
   // aucune table d'enchant pour ces sous-types) et `buffs.json` ; effets de
   // Module : `chaos-module-options.json`. Le client ignore tout en PvP et RTA.
+  // Ajout 13/12/2026 (carte « Scrap value » de Gear Solver, `schema` inchangé) : `canSell`, `sellPrice`,
+  // `canDissolve`, `dissolve` sur chaque Reactor et Module, comme une entrée
+  // d'`equipment.json` (`equipmentScrap`, `chaosScrap` plus haut).
   function chaosEquipmentOf(items: Row[], optionRows: Row[]): Record<string, unknown> {
-    const reactors: Record<string, { grade: string; slots: string[] }> = {};
-    const modules: Record<string, { grade: string; classLimit: string; group: string }> = {};
+    const reactors: Record<string, { grade: string; slots: string[] } & SolverScrap> = {};
+    const modules: Record<
+      string,
+      { grade: string; classLimit: string; group: string } & SolverScrap
+    > = {};
+    const scrapOf = (id: string): SolverScrap => {
+      const s = chaosScrap.get(id);
+      if (!s) throw new Error(`solver : pièce Chaos ${id} sans vente ni désassemblage calculés`);
+      return s;
+    };
     for (const it of items) {
       if (it.ItemSubType === 'ITS_EQUIP_CHAOS_REACTOR')
-        reactors[it.ID] = { grade: it.ItemGrade ?? '', slots: splitCsv(it.MainOptionGroupID) };
+        reactors[it.ID] = {
+          grade: it.ItemGrade ?? '',
+          slots: splitCsv(it.MainOptionGroupID),
+          ...scrapOf(it.ID),
+        };
       else if (it.ItemSubType === 'ITS_EQUIP_CHAOS_MODULE')
         modules[it.ID] = {
           grade: it.ItemGrade ?? '',
           classLimit: it.ClassLimit ?? 'CCT_NONE',
           group: it.SpecialOptionGroupID ?? '',
+          ...scrapOf(it.ID),
         };
     }
     const wanted = new Set(Object.values(reactors).flatMap((r) => r.slots));
