@@ -18,9 +18,18 @@ fait partie de l'entrée du registre, pas du texte.
 ## Tables lisibles au départ (liste fermée)
 
 `transcend.json`, `hero-growth.json`, `equipment/enhance.json` (dont `subOptionLevels`), `equipment/breakLimits.json`,
-`game-config.json`, `ether-income.json`, `stamina-costs.json`, `recruit.json` (43 clés au 13/12, chacune avec le guide et
+`game-config.json`, `ether-income.json`, `stamina-costs.json`, `recruit.json` (50 clés au 13/12, chacune avec le guide et
 la ligne qui citent le fait). Les autres de la colonne « facile » (`reward-tables.json`,
 `progression.json`) entreront avec un premier fait réel. `unlock-content.json` a déjà son tag `{U/…}`.
+
+Ajouts de la série guides 1312a (43 → 50 clés) : `transcend-3star-dupe-pieces` (`CHARACTER_PIECE_3`),
+`ee-affinity-level` (`hero-growth.eeAffinityLevel`), `gear-singularity-first-level` et
+`gear-singularity-last-step-from` (`singularity.steps`), `special-request-stage-13-daily-stamina`
+(`stamina-costs.specialRequestLimit`, lu par import direct du JSON : `stamina-costs.ts` n'a pas d'accesseur pour ce
+champ), les totaux `daily-stamina-baseline` et `daily-stamina-baseline-with-ecology` (sommes calculées à partir d'autres
+clés et constantes, appelées au rendu), et le sweep Origin Hard `story-hard-sweep-bosses`, `-entries`, `-stamina` et
+`-daily-stamina`. `affinity-points-level-10` est renommée `affinity-points-ee-unlock` (courbe lue au niveau de l'EE) ;
+les quatre `story-hard-boss-*` sont retirées, plus rien ne les lisait.
 
 ## Registre et rendu
 
