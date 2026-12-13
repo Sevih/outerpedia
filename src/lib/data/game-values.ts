@@ -21,6 +21,7 @@ import {
   storyHardLimitedBoss,
 } from '@/lib/data/stamina-costs';
 import { getRecruitKind } from '@/lib/data/recruit';
+import staminaData from '@data/generated/stamina-costs.json';
 
 type GameValueFormat = 'number' | 'percent';
 
@@ -57,6 +58,30 @@ const storyHardSweep = () => STORY_HARD_SWEEP_SEASONS.map(storyHardLimitedBoss);
 function storyHardSweepAll() {
   const b = storyHardSweep().filter((x) => x !== undefined);
   return b.length === STORY_HARD_SWEEP_SEASONS.length ? b : undefined;
+}
+
+/**
+ * Limite quotidienne d'un stage de Special Request (`specialRequestLimit` de
+ * stamina-costs.json, lu ici : l'accesseur `stamina-costs.ts` ne l'expose pas).
+ */
+const SR_LIMIT = (
+  staminaData as {
+    specialRequestLimit?: Record<string, Record<string, { dailyLimit: number; bosses: number }>>;
+  }
+).specialRequestLimit;
+
+/** Stamina par jour d'un stage de Special Request : boss × entrées par jour × coût. */
+function specialRequestDaily(mode: string, stage: number): number | undefined {
+  const l = SR_LIMIT?.[mode]?.[String(stage)];
+  const cost = specialRequestStamina(mode, stage);
+  return l && cost !== undefined ? l.bosses * l.dailyLimit * cost : undefined;
+}
+
+/** Somme d'une liste où un `undefined` rend `undefined`. */
+function sumOf(values: (number | undefined)[]): number | undefined {
+  return values.every((v): v is number => v !== undefined)
+    ? values.reduce((a, b) => a + b, 0)
+    : undefined;
 }
 
 /** Common d'une liste où un `undefined` rend `undefined`. */
@@ -256,11 +281,33 @@ export const GAME_VALUES: Record<string, GameValue> = {
     },
     format: 'number',
   },
-  // Stage 13, par run, commun aux deux modes (16) : :257 et :312 (le « 480 Stamina/day »
-  // de :265 et :320 vaut 16 × 30 runs, un choix du joueur, pas une table).
+  // Stage 13, par run, commun aux deux modes (16) : :273 et :328.
   'special-request-stage-13-stamina': {
     get: () =>
       commonOf([specialRequestStamina('DM_RAID_1', 13), specialRequestStamina('DM_RAID_2', 13)]),
+    format: 'number',
+  },
+  // Stage 13, par jour (boss × entrées × coût, 5 × 6 × 16), commun aux deux modes : :273, :328.
+  'special-request-stage-13-daily-stamina': {
+    get: () =>
+      commonOf([specialRequestDaily('DM_RAID_1', 13), specialRequestDaily('DM_RAID_2', 13)]),
+    format: 'number',
+  },
+  // Total de base du guide (:156) : Identification (DM_RAID_2, stage 13) + Exploration de
+  // Terminus Isle + sweep Origin Hard ; puis avec Ecology Study (DM_RAID_1, stage 13) en plus
+  // (sevih, 13/12 12:33 : « Oui, 810 et 1 290 »).
+  'daily-stamina-baseline': {
+    get: () =>
+      sumOf([
+        specialRequestDaily('DM_RAID_2', 13),
+        getGameConfig('EXPLORATION_REQUIRE_STAMINA'),
+        GAME_VALUES['story-hard-sweep-daily-stamina'].get(),
+      ]),
+    format: 'number',
+  },
+  'daily-stamina-baseline-with-ecology': {
+    get: () =>
+      sumOf([GAME_VALUES['daily-stamina-baseline'].get(), specialRequestDaily('DM_RAID_1', 13)]),
     format: 'number',
   },
   // Irregular Pursuit, Very Hard, par tentative sur un même boss : :92 (« 20 Stamina/run »

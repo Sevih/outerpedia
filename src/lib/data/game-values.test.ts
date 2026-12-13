@@ -73,6 +73,9 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
     expect(GAME_VALUES['story-hard-sweep-entries'].get()).toBe(5);
     expect(GAME_VALUES['story-hard-sweep-stamina'].get()).toBe(10);
     expect(GAME_VALUES['story-hard-sweep-daily-stamina'].get()).toBe(300);
+    expect(GAME_VALUES['special-request-stage-13-daily-stamina'].get()).toBe(480);
+    expect(GAME_VALUES['daily-stamina-baseline'].get()).toBe(810);
+    expect(GAME_VALUES['daily-stamina-baseline-with-ecology'].get()).toBe(1290);
   });
 
   it('recrutement (recruit.json)', () => {
