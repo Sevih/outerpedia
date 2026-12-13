@@ -409,11 +409,11 @@ export const LABELS = {
   },
   underChallengesLine: {
     en: 'Under Challenges, the {L/Special Requests|/guides/special-request} will let you unlock a strong starter pack of 6 heroes, along with gear and upgrade materials for them.',
-    jp: 'チャレンジの{L/スペシャルリクエスト|/guides/special-request}で、強力なスターターパックとして6体のヒーロー、装備、強化素材を解放できます。',
-    kr: '챌린지의 {L/스페셜 리퀘스트|/guides/special-request}에서 강력한 스타터 팩으로 6명의 영웅, 장비, 강화 재료를 해금할 수 있습니다.',
+    jp: 'チャレンジの{L/特別依頼|/guides/special-request}で、強力なスターターパックとして6体のヒーロー、装備、強化素材を解放できます。',
+    kr: '챌린지의 {L/특별 의뢰|/guides/special-request}에서 강력한 스타터 팩으로 6명의 영웅, 장비, 강화 재료를 해금할 수 있습니다.',
     zh: '在挑战的{L/特别委托|/guides/special-request}中，可以解锁强力新手包：6名英雄、装备和升级材料。',
-    fr: "Dans Challenges, les {L/Special Requests|/guides/special-request} vous permettent de débloquer un pack starter solide de 6 Héros, avec leur équipement et leurs matériaux d'upgrade.",
-    es: 'En Desafíos, el {L/Special Requests|/guides/special-request} te permitirá desbloquear un fuerte pack inicial de 6 héroes, junto con equipo y materiales de mejora para ellos.',
+    fr: "Dans Challenges, les {L/Demandes spéciales|/guides/special-request} vous permettent de débloquer un pack starter solide de 6 Héros, avec leur équipement et leurs matériaux d'upgrade.",
+    es: 'En Desafíos, el {L/Encargo Especial|/guides/special-request} te permitirá desbloquear un fuerte pack inicial de 6 héroes, junto con equipo y materiales de mejora para ellos.',
   },
   experienceSlow: {
     en: 'Experience is slow at the start, progress through the Hypnotic Frog Hall stages to get more food daily.',
@@ -443,10 +443,10 @@ export const LABELS = {
   },
   gearSourceDesc: {
     en: "Guide Quests, Mirsha Settlement Support, permanent Event Dungeons and Skyward Tower will sort this out while levelling, along with the Challenge! Special Request missions' 6-star legendary gear. When enough Survey Hub or Arena currency is available, these can also offer solid 6-star gear. Farming for gear isn't a big focus until you have cleared Stage 10 on the Special Request bosses, so they can only drop 6-star gear.",
-    jp: 'ガイドクエスト、メルシャ集落支援、常設イベントダンジョン、昇天の塔がレベリング中の装備を提供してくれます。また、チャレンジ！スペシャルリクエストミッションの6つ星レジェンダリー装備も入手できます。十分なサーベイハブやアリーナの通貨が貯まったら、これらも良い6つ星装備を提供してくれます。装備ファームは、スペシャルリクエストボスのステージ10をクリアして6つ星装備のみがドロップするようになるまでは、大きな焦点ではありません。',
-    kr: '가이드 퀘스트, 메르샤 정착지 지원, 상설 이벤트 던전, 승천의 탑이 레벨링 중 장비를 제공합니다. 또한 챌린지! 스페셜 리퀘스트 미션의 6성 레전더리 장비도 얻을 수 있습니다. 충분한 서베이 허브나 아레나 화폐가 모이면 이곳에서도 좋은 6성 장비를 얻을 수 있습니다. 장비 파밍은 스페셜 리퀘스트 보스의 스테이지 10을 클리어해서 6성 장비만 드롭되기 전까지는 큰 초점이 아닙니다.',
+    jp: 'ガイドクエスト、メルシャ集落支援、常設イベントダンジョン、昇天の塔がレベリング中の装備を提供してくれます。また、挑戦！特別依頼ミッションの6つ星レジェンダリー装備も入手できます。十分なサーベイハブやアリーナの通貨が貯まったら、これらも良い6つ星装備を提供してくれます。装備ファームは、特別依頼ボスのステージ10をクリアして6つ星装備のみがドロップするようになるまでは、大きな焦点ではありません。',
+    kr: '가이드 퀘스트, 메르샤 정착지 지원, 상설 이벤트 던전, 승천의 탑이 레벨링 중 장비를 제공합니다. 또한 도전! 특별 의뢰 미션의 6성 레전더리 장비도 얻을 수 있습니다. 충분한 서베이 허브나 아레나 화폐가 모이면 이곳에서도 좋은 6성 장비를 얻을 수 있습니다. 장비 파밍은 특별 의뢰 보스의 스테이지 10을 클리어해서 6성 장비만 드롭되기 전까지는 큰 초점이 아닙니다.',
     zh: '引导任务、弥乐沙定居地支援、常驻活动副本和升天之塔会在升级过程中提供装备，还有挑战！特别委托任务的6星传说装备。当积累足够的调查站或竞技场货币时，也能获得不错的6星装备。在特别委托BOSS的第10关通关、只掉落6星装备之前，装备刷取不是主要重点。',
-    fr: "Les Guide Quests, le Mirsha Settlement Support, les Event Dungeons permanents et la Skyward Tower vous fourniront de l'équipement pendant le leveling, tout comme les récompenses 6 étoiles légendaires des missions Challenge! Special Request. Avec assez de monnaie du Survey Hub ou de l'Arène, vous obtiendrez aussi du bon équipement 6 étoiles. Le farm d'équipement n'est pas une priorité tant que vous n'avez pas clear le Stage 10 des bosses Special Request, afin qu'ils ne droppent que de l'équipement 6 étoiles.",
+    fr: "Les Guide Quests, le Mirsha Settlement Support, les Event Dungeons permanents et la Skyward Tower vous fourniront de l'équipement pendant le leveling, tout comme les récompenses 6 étoiles légendaires des missions Défi ! Demande spéciale. Avec assez de monnaie du Survey Hub ou de l'Arène, vous obtiendrez aussi du bon équipement 6 étoiles. Le farm d'équipement n'est pas une priorité tant que vous n'avez pas clear le Stage 10 des bosses de Demande spéciale, afin qu'ils ne droppent que de l'équipement 6 étoiles.",
     es: 'Las Misiones Guía, el Soporte del Asentamiento Mirsha, las mazmorras de evento permanentes y la Torre Skyward se encargarán de esto mientras subes de nivel, junto con el equipo legendario de 6 estrellas de las misiones ¡Desafío! Encargo Especial. Cuando tengas suficiente moneda de Survey Hub o de Arena, estos también pueden ofrecer equipo sólido de 6 estrellas. Farmear equipo no es un gran foco hasta que hayas completado la Etapa 10 en los jefes de Encargo Especial, ya que solo así pueden soltar equipo de 6 estrellas.',
   },
   gearDimensionalSupply: {
@@ -549,10 +549,10 @@ export const LABELS = {
   },
   talismansDesc: {
     en: 'Skyward Tower is the primary source for Talismans. The Survey Hub and Star Memory shops offer one 6-star Selection Chest per month. Dimensional Supply can drop 6-star Talisman Selection Chests with a fixed main stat. You will also get six 6-star Talismans from the Challenge! Special Request missions.',
-    jp: '昇天の塔がタリスマンの主な入手源です。サーベイハブとスターメモリーのショップでは毎月1つの6つ星選択ボックスを提供しています。次元物資召喚では、メインオプションが固定された6つ星タリスマン選択ボックスが排出されることがあります。チャレンジ！スペシャルリクエストミッションからも6つ星タリスマンを6個入手できます。',
-    kr: '승천의 탑이 탈리스만의 주요 획득처입니다. 서베이 허브와 별의 기억 상점에서는 매월 6성 선택 상자 1개를 제공합니다. 차원 물자 호출에서는 메인 옵션이 고정된 6성 탈리스만 선택 상자가 나올 수 있습니다. 챌린지! 스페셜 리퀘스트 미션에서도 6성 탈리스만 6개를 얻을 수 있습니다.',
+    jp: '昇天の塔がタリスマンの主な入手源です。サーベイハブとスターメモリーのショップでは毎月1つの6つ星選択ボックスを提供しています。次元物資召喚では、メインオプションが固定された6つ星タリスマン選択ボックスが排出されることがあります。挑戦！特別依頼ミッションからも6つ星タリスマンを6個入手できます。',
+    kr: '승천의 탑이 탈리스만의 주요 획득처입니다. 서베이 허브와 별의 기억 상점에서는 매월 6성 선택 상자 1개를 제공합니다. 차원 물자 호출에서는 메인 옵션이 고정된 6성 탈리스만 선택 상자가 나올 수 있습니다. 도전! 특별 의뢰 미션에서도 6성 탈리스만 6개를 얻을 수 있습니다.',
     zh: '升天之塔是护符的主要来源。调查站和星之记忆商店每月提供一个6星选择箱。次元物资召唤可能掉落主属性固定的6星护符选择箱。挑战！特别委托任务还能获得6个6星护符。',
-    fr: 'La Skyward Tower est la source principale de Talismans. Les boutiques Survey Hub et Star Memory offrent un coffre de sélection 6 étoiles par mois. La Dimensional Supply peut donner des coffres de sélection de Talisman 6 étoiles au stat principal fixe. Vous obtenez aussi six Talismans 6 étoiles via les missions Challenge! Special Request.',
+    fr: 'La Skyward Tower est la source principale de Talismans. Les boutiques Survey Hub et Star Memory offrent un coffre de sélection 6 étoiles par mois. La Dimensional Supply peut donner des coffres de sélection de Talisman 6 étoiles au stat principal fixe. Vous obtenez aussi six Talismans 6 étoiles via les missions Défi ! Demande spéciale.',
     es: 'La Torre Skyward es la fuente principal de Talismanes. Las tiendas del Survey Hub y Star Memory ofrecen un Cofre de Selección de 6 estrellas por mes. El Dimensional Supply puede soltar Cofres de Selección de Talismanes de 6 estrellas con una estadística principal fija. También conseguirás seis Talismanes de 6 estrellas de las misiones ¡Desafío! del Encargo Especial.',
   },
   chaosGear: {
