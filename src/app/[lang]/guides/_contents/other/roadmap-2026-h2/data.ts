@@ -1055,7 +1055,7 @@ export const PICKUP_GROUPS: Array<{ heading: Text; lines: Text[] }> = [
   {
     heading: {
       en: 'Rate Up and Limited banners',
-      jp: 'ピックアップ募集・限定募集',
+      jp: 'ピックアップスカウト・限定スカウト',
       kr: '픽업 · 시즈널 한정 · 페스 한정 영입',
       zh: '概率提升招募・限定招募',
       fr: 'Rate Up Banner et Limited Banner',
@@ -1064,7 +1064,7 @@ export const PICKUP_GROUPS: Array<{ heading: Text; lines: Text[] }> = [
     lines: [
       {
         en: 'Covers Rate Up, Seasonal Limited and Festival Limited banners.',
-        jp: '対象はピックアップ募集、シーズナル限定、フェス限定です。',
+        jp: '対象はピックアップスカウト、シーズナル限定、フェス限定です。',
         kr: '대상은 픽업, 시즈널 한정, 페스 한정입니다.',
         zh: '适用于概率提升招募、季节限定与庆典限定。',
         fr: 'Concerne les banners Rate Up, Seasonal Limited et Festival Limited.',
@@ -1072,7 +1072,7 @@ export const PICKUP_GROUPS: Array<{ heading: Text; lines: Text[] }> = [
       },
       {
         en: 'The featured hero is guaranteed within 100 recruits, twice at most per banner.',
-        jp: 'ピックアップヒーローは100回の募集以内に確定します。1つのバナーにつき最大2回までです。',
+        jp: 'ピックアップヒーローは100回のスカウト以内に確定します。1つのバナーにつき最大2回までです。',
         kr: '픽업 영웅은 100회 영입 이내에 확정됩니다. 배너당 최대 2회까지입니다.',
         zh: '在100次招募以内必定获得当期同伴，每个卡池最多2次。',
         fr: 'Le Héros en focus est garanti en 100 Recruits maximum, deux fois au plus par banner.',
@@ -1099,7 +1099,7 @@ export const PICKUP_GROUPS: Array<{ heading: Text; lines: Text[] }> = [
   {
     heading: {
       en: 'Premium Banner (Demiurge)',
-      jp: 'プレミアム募集（デミウルゴス）',
+      jp: 'プレミアムスカウト（デミウルゴス）',
       kr: '프리미엄 영입 (데미우르고스)',
       zh: '创世之神招募',
       fr: 'Premium Banner (Demiurge)',
@@ -1108,7 +1108,7 @@ export const PICKUP_GROUPS: Array<{ heading: Text; lines: Text[] }> = [
     lines: [
       {
         en: 'The selected Demiurge hero is guaranteed within 100 recruits, once per Demiurge hero.',
-        jp: '選択中のデミウルゴスヒーローは100回の募集以内に確定し、ヒーロー1体につき1回までです。',
+        jp: '選択中のデミウルゴスヒーローは100回のスカウト以内に確定し、ヒーロー1体につき1回までです。',
         kr: '선택한 데미우르고스 영웅은 100회 영입 이내에 확정되며, 영웅 1명당 1회까지입니다.',
         zh: '在100次招募以内必定获得所选创世之神同伴。每名限1次。',
         fr: 'Le Héros Demiurge sélectionné est garanti en 100 Recruits maximum, une fois par Héros Demiurge.',
