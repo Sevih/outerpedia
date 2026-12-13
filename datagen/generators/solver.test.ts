@@ -550,11 +550,11 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
   },
   'chaos-equipment.json': {
     obj: {
-      // Carte « Scrap value » (13/12/2026, `schema` inchangé) : vente et désassemblage, facultatifs
-      // jusqu'au promote, puis requis.
-      reactors: { rec: { obj: { grade: '*', slots: { arr: '*' } }, opt: CHAOS_SCRAP } },
+      // Carte « Scrap value » (13/12/2026, `schema` inchangé) : vente et désassemblage,
+      // requis depuis le promote du 13/12.
+      reactors: { rec: { obj: { grade: '*', slots: { arr: '*' }, ...CHAOS_SCRAP } } },
       reactorGroups: { rec: { arr: { obj: { id: '*', grade: '*', weight: '*' } } } },
-      modules: { rec: { obj: { grade: '*', classLimit: '*', group: '*' }, opt: CHAOS_SCRAP } },
+      modules: { rec: { obj: { grade: '*', classLimit: '*', group: '*', ...CHAOS_SCRAP } } },
       prisms: { rec: { obj: { item: '*', element: '*', buffId: '*' } } },
     },
   },
@@ -1367,13 +1367,14 @@ describe.skipIf(!existsSync(resolve('data/generated/solver/chaos-equipment.json'
       }
     });
 
-    it('pièces Chaos : vente et désassemblage cohérents quand présents', () => {
+    it('pièces Chaos : vente et désassemblage présents et cohérents', () => {
       const chaos = load() as unknown as {
         reactors: Record<string, Partial<SolverScrap>>;
         modules: Record<string, Partial<SolverScrap>>;
       };
       for (const [id, p] of [...Object.entries(chaos.reactors), ...Object.entries(chaos.modules)]) {
-        if (p.canSell === undefined) continue;
+        expect(typeof p.canSell, id).toBe('boolean');
+        expect(typeof p.canDissolve, id).toBe('boolean');
         expect(Number.isInteger(p.sellPrice) && p.sellPrice! >= 0, id).toBe(true);
         if (!p.canSell) expect(p.sellPrice, id).toBe(0);
         if (!p.canDissolve) expect(p.dissolve, id).toBeNull();
