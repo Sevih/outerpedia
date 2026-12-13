@@ -240,6 +240,19 @@ pour le citer, soit le guide le garde en dur, soit le générateur publie `fixed
 `SubOptionLevel` trié rencontré dans les expansions (aujourd'hui 4/4/4/4 à cause de l'ID 126, à vérifier avant de
 l'afficher).
 
+## Étape 2 de la TODO (13/12, accord de sevih 09:34)
+
+- `stamina-costs.json` (`12140011`) : Special Request par mode puis par stage, Irregular Pursuit par difficulté et
+  par tentative (`owner`, `join` ; l'indice est le nombre de parties déjà jouées sur le boss, d'après
+  `CDungeonTemplet.GetRequireValue`), boss finaux de Story Hard par saison (`AGT_HARD` avec limite quotidienne :
+  10 Stamina et 5 entrées en saisons 1 à 3, 8 en saison 4 ; c'est le « 50 Stamina/chapter » du guide). Terminus Isle
+  reste dans `game-config.json`.
+- `recruit.json` (`9ad0abb6`) : la garantie (`pity`) et le seuil du mileage (`mileageCost`) existaient déjà et le guide
+  Banner & Mileage les lit ; le tarif est maintenant un tarif unique par famille au lieu d'un mode, et le build lève
+  si les produits disparaissent. Fichier régénéré identique.
+- `equipment/enhance.json` (`6236e0b2`) : `subOptionLevels` `{ maxYellow: 4, maxYellowSubstats: 1, randomCap: [4, 3, 3,
+3] }`.
+
 ## Bilan
 
 | Famille                        | Source trouvée                                                                             | Sortie                                                                  |
