@@ -17,12 +17,12 @@ import { getGameConfig } from '@/lib/data/game-config';
 import { etherAmount, etherAntiparticle, etherCheckin } from '@/lib/data/ether-income';
 import {
   irregularChaseStamina,
+  specialRequestLimit,
   specialRequestStamina,
   storyHardLimitedBoss,
 } from '@/lib/data/stamina-costs';
 import { getRecruitKind } from '@/lib/data/recruit';
 import { getEquipmentSets } from '@/lib/data/equipment-sets';
-import staminaData from '@data/generated/stamina-costs.json';
 
 type GameValueFormat = 'number' | 'percent';
 
@@ -61,19 +61,9 @@ function storyHardSweepAll() {
   return b.length === STORY_HARD_SWEEP_SEASONS.length ? b : undefined;
 }
 
-/**
- * Limite quotidienne d'un stage de Special Request (`specialRequestLimit` de
- * stamina-costs.json, lu ici : l'accesseur `stamina-costs.ts` ne l'expose pas).
- */
-const SR_LIMIT = (
-  staminaData as {
-    specialRequestLimit?: Record<string, Record<string, { dailyLimit: number; bosses: number }>>;
-  }
-).specialRequestLimit;
-
 /** Stamina par jour d'un stage de Special Request : boss × entrées par jour × coût. */
 function specialRequestDaily(mode: string, stage: number): number | undefined {
-  const l = SR_LIMIT?.[mode]?.[String(stage)];
+  const l = specialRequestLimit(mode, stage);
   const cost = specialRequestStamina(mode, stage);
   return l && cost !== undefined ? l.bosses * l.dailyLimit * cost : undefined;
 }
