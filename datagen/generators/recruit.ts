@@ -55,7 +55,7 @@ import { DUMP_PATH, assetTypeKeys } from '../lib/dump';
 import { isMain } from '../lib/is-main';
 import { readCuratedJson } from '../lib/json';
 import { loadTextIndex, resolveText } from '../lib/text';
-import { fileStamp, loadTable, num, splitCsv, type Row } from '../lib/tables';
+import { fileStamp, loadTable, num, singleValue, splitCsv, type Row } from '../lib/tables';
 
 /**
  * Un LOT d'un palier (Dimensional Supply) : ce que le palier peut rendre,
@@ -152,7 +152,9 @@ export interface RecruitKindInfo {
   ticketCost: number;
   /** Tirages gratuits par jour. */
   freeCount: number;
-  /** Coût mileage de l'échange du perso vedette (absent si non trouvé). */
+  /** Coût mileage de l'échange du perso vedette (`ProductTemplet` PC_MILEAGE ;
+   *  toujours présent depuis le 13/12, le build lève sans tarif). Optionnel
+   *  dans le type pour les lecteurs d'anciens fichiers. */
   mileageCost?: number;
   /** Sprite du bouton de bannière (BannerImageName — namespace ui/recruit). */
   bannerImage?: string;
@@ -363,8 +365,14 @@ export function tierCharacters(recipes: Row[], tier: Row): string[] {
 /** Garantie d'un groupe (`UsePity`) — `undefined` quand il n'en a pas. */
 export function pityOf(group: Row): RecruitPity | undefined {
   if (group.UsePity !== 'True') return undefined;
+  const every = num(group.MaxPityRecruitCount);
+  // Garantie active sans compteur : table cassée, pas « garantie à 0 tirage ».
+  if (!(every > 0))
+    throw new Error(
+      `recruit : groupe ${group.ID} — UsePity sans MaxPityRecruitCount (${group.MaxPityRecruitCount}).`,
+    );
   const max = num(group.MaxPityCount);
-  return { every: num(group.MaxPityRecruitCount), max: max > 0 ? max : null };
+  return { every, max: max > 0 ? max : null };
 }
 
 /**
@@ -556,33 +564,36 @@ export function buildRecruit(): RecruitData {
 
   // --- coût mileage par famille ------------------------------------------------
   // ProductTemplet PC_MILEAGE : un produit par perso échangeable (PriceValue =
-  // coût mileage). Les persos des bannières limited coûtent leur propre tarif ;
-  // pour les autres types on prend le MODE des tarifs restants. L'équipement a
-  // sa propre catégorie (PC_MILEAGE_EQUIP : un produit par pièce d'équipement).
+  // coût mileage). Les persos des bannières limited coûtent leur propre tarif
+  // (150 en 1.11.802, seuls les Outer Fes ont un produit), les autres un tarif
+  // commun (200). L'équipement a sa propre catégorie (PC_MILEAGE_EQUIP : un
+  // produit par pièce). Chaque famille doit avoir UN tarif : vide ou divergent
+  // lève (plus de mode silencieux, demande de coord du 13/12).
   const limitedChars = new Set(banners.map((b) => b.characterId));
   const mileageProducts = loadTable('ProductTemplet').filter(
     (r) => r.ProductCategory === 'PC_MILEAGE' && r.ProductGoodsType === 'PGT_CHARACTER',
   );
-  const modeOf = (values: number[]): number | undefined => {
-    if (!values.length) return undefined;
-    const counts = new Map<number, number>();
-    for (const v of values) counts.set(v, (counts.get(v) ?? 0) + 1);
-    return [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  const tarifOf = (values: number[], what: string): number => {
+    if (!values.length) throw new Error(`recruit : aucun produit de mileage ${what}.`);
+    return singleValue(values, `recruit : tarif de mileage ${what}`);
   };
-  const limitedMileage = modeOf(
+  const limitedMileage = tarifOf(
     mileageProducts.filter((r) => limitedChars.has(r.ProductGoodsID)).map((r) => num(r.PriceValue)),
+    'limited',
   );
-  const regularMileage = modeOf(
+  const regularMileage = tarifOf(
     mileageProducts
       .filter((r) => !limitedChars.has(r.ProductGoodsID))
       .map((r) => num(r.PriceValue)),
+    'régulier',
   );
-  const equipMileage = modeOf(
+  const equipMileage = tarifOf(
     loadTable('ProductTemplet')
       .filter((r) => r.ProductCategory === 'PC_MILEAGE_EQUIP')
       .map((r) => num(r.PriceValue)),
+    'équipement',
   );
-  const mileageOf = (kind: RecruitKind): number | undefined =>
+  const mileageOf = (kind: RecruitKind): number =>
     kind === 'equipment' ? equipMileage : kind === 'limited' ? limitedMileage : regularMileage;
 
   // --- fiche par type de bannière ----------------------------------------------
@@ -637,7 +648,7 @@ export function buildRecruit(): RecruitData {
       ...(ref.BannerImageName && ref.BannerImageName !== '0'
         ? { bannerImage: ref.BannerImageName }
         : {}),
-      ...(mileageOf(kind) !== undefined ? { mileageCost: mileageOf(kind) } : {}),
+      mileageCost: mileageOf(kind),
     });
   }
 

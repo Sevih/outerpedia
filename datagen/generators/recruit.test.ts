@@ -288,6 +288,11 @@ describe('pityOf — la garantie d’un groupe', () => {
     expect(pityOf(group('False', '0', '0'))).toBeUndefined();
     expect(pityOf(group('False', '100', '2'))).toBeUndefined();
   });
+
+  it('UsePity vrai sans compteur → lève (table cassée, pas une garantie à 0)', () => {
+    expect(() => pityOf(group('True', '0', '2'))).toThrow(/UsePity sans MaxPityRecruitCount/);
+    expect(() => pityOf(group('True', '', '2'))).toThrow(/UsePity sans MaxPityRecruitCount/);
+  });
 });
 
 describe('featuredTierOf — le palier vedette d’un groupe de référence', () => {
@@ -570,6 +575,13 @@ describe('recruit.json — fiches par type', () => {
       const sum = k.rates.reduce((s, r) => s + r.percent, 0);
       if (Math.abs(sum - 100) > 1) bad.push(`${k.kind} : somme ${sum}`);
     }
+    expect(bad).toEqual([]);
+  });
+
+  it('chaque type porte son tarif de mileage, entier positif (le build lève sans)', () => {
+    const bad = recruit.kinds
+      .filter((k) => !(Number.isInteger(k.mileageCost) && (k.mileageCost as number) > 0))
+      .map((k) => `${k.kind} : ${k.mileageCost}`);
     expect(bad).toEqual([]);
   });
 
