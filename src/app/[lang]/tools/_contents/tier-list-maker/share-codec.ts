@@ -3,9 +3,11 @@
  * IDENTIQUE : d'anciens liens `?z=` circulent, ils doivent se décoder ici).
  *
  * Le placement est l'essentiel du payload. Les items ne sont JAMAIS stockés en
- * clés : chaque item est une position dans une liste par type triée par id
- * numérique — liste en append-only (le nouveau contenu du jeu a un id plus
- * haut), donc les positions restent stables au fil des mises à jour.
+ * clés : chaque item est une position dans une liste par type. Cette liste est
+ * FIGÉE dans `canon-order.json` (ordre du 13/12/2026, tri par id) et ne fait
+ * que s'allonger : un nouvel item s'ajoute en queue, quel que soit son id. Un
+ * tri par id seul insérait un héros 2000xxx ou un costume 2010xxx devant
+ * Eliza (2700035), 2700019 et les fusions, et décalait leurs index.
  *
  * Pour le cas courant (liste mono-type), le placement est encodé en RANG DE
  * SÉLECTION : en parcourant les items dans l'ordre d'affichage, chacun stocke
@@ -13,10 +15,11 @@
  * `ceil(log2(restants))` bits. Les premiers coûtent ~7 bits, les derniers 0 :
  * proche du plancher d'information, loin devant un index fixe par item.
  *
- * Exception à l'ordre par id : les formes Core Fusion (`isFusion`, entrées le
- * 30/10/2026) sont classées APRÈS tous les autres items de leur type. Leurs ids
- * (2700003, 2700005…) passeraient sinon devant d'anciens persos (Eliza,
- * 2700035) et décaleraient leur index dans tous les liens déjà partagés.
+ * Un item présent dans les données mais pas encore dans `canon-order.json` se
+ * range après la liste figée, par (fusion après le reste, id numérique) : c'est
+ * l'ordre d'avant le gel. Le test `canon-order.test.ts` exige qu'il soit
+ * ajouté au fichier, pour que son index ne bouge plus. Une clé figée absente
+ * des données garde sa place (entrée vide, ignorée au décodage).
  *
  * Format du paramètre `z` :
  *   "1" + b64url(titre) + "," + (b64url(label) + "," + codeCouleur) par tier
@@ -25,6 +28,8 @@
  * "%" ni "+", la valeur survit à un aller-retour URLSearchParams. Les virgules
  * séparent les segments ; l'alphabet base64url n'en contient pas.
  */
+
+import canonOrder from './canon-order.json';
 
 export type Tier = {
   id: string;
@@ -58,25 +63,49 @@ function bitsFor(n: number): number {
   return n <= 1 ? 0 : 32 - Math.clz32(n - 1);
 }
 
-/**
- * Listes par type triées par (fusion après le reste, id numérique) — stable —
- * plus l'index inverse.
- */
+/** Listes par type dans l'ordre du canon (clé vide = item figé absent des données), plus l'index inverse. */
 export type Canon = {
   byType: { key: string }[][]; // [characters, ee, bosses]
   index: Map<string, { type: number; idx: number }>;
 };
 
-type CanonItem = { key: string; isFusion?: boolean };
+export type CanonItem = { key: string; isFusion?: boolean };
 
-export function buildCanon(characters: CanonItem[], ee: CanonItem[], bosses: CanonItem[]): Canon {
+/** Ordre figé des clés, par type (`canon-order.json`). */
+export type CanonOrder = { characters: string[]; ee: string[]; bosses: string[] };
+
+export const CANON_ORDER: CanonOrder = canonOrder;
+
+/** Aucun ordre figé : le tri d'avant le gel (tests du codec). */
+export const NO_CANON_ORDER: CanonOrder = { characters: [], ee: [], bosses: [] };
+
+/** Ordre d'avant le gel : fusions après le reste, puis id numérique. Stable. */
+export function sortUnfrozen(items: CanonItem[]): CanonItem[] {
   const numId = (k: string) => Number(k.slice(1)) || 0;
   const late = (it: CanonItem) => (it.isFusion ? 1 : 0);
-  const byType = [characters, ee, bosses].map((arr) =>
-    [...arr].sort((a, b) => late(a) - late(b) || numId(a.key) - numId(b.key)),
-  );
+  return [...items].sort((a, b) => late(a) - late(b) || numId(a.key) - numId(b.key));
+}
+
+export function buildCanon(
+  characters: CanonItem[],
+  ee: CanonItem[],
+  bosses: CanonItem[],
+  order: CanonOrder = CANON_ORDER,
+): Canon {
+  const frozen = [order.characters, order.ee, order.bosses];
+  const byType = [characters, ee, bosses].map((arr, type) => {
+    const present = new Set(arr.map((it) => it.key));
+    const fixed = new Set(frozen[type]);
+    const head = frozen[type].map((key) => ({ key: present.has(key) ? key : '' }));
+    const tail = sortUnfrozen(arr.filter((it) => !fixed.has(it.key))).map(({ key }) => ({ key }));
+    return [...head, ...tail];
+  });
   const index = new Map<string, { type: number; idx: number }>();
-  byType.forEach((list, type) => list.forEach((it, idx) => index.set(it.key, { type, idx })));
+  byType.forEach((list, type) =>
+    list.forEach((it, idx) => {
+      if (it.key) index.set(it.key, { type, idx });
+    }),
+  );
   return { byType, index };
 }
 

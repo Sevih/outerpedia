@@ -1,13 +1,11 @@
 import { getT, type TranslationKey } from '@/i18n';
 import type { Lang } from '@/lib/i18n/config';
 import { lRec } from '@/lib/i18n/localize';
-import { loadDataJson } from '@/lib/data/disk';
-import { monsterIconSrc } from '@/lib/data/monsters';
-import type { Monster } from '@contracts';
 import { img, CLASS_ORDER, ELEMENT_ORDER } from '@/lib/images';
 import { getEquipmentEe } from '@/lib/data/equipment-ee';
 import { characterDisplayName, getCharacter } from '@/lib/data/characters';
 import { TierListMakerBrowser } from './TierListMakerBrowser';
+import { buildBossItems } from './boss-items';
 import { buildCharacterItems } from './character-items';
 import type { TierItem, TlmLabels } from './contracts';
 import { buildSearchText } from './pool-filter';
@@ -18,47 +16,14 @@ import { buildSearchText } from './pool-filter';
  * localise rien) et URLs de sprites résolues. L'état vit côté client ; le
  * partage passe par `share-codec` + `/api/tierlist`.
  *
- * Canon d'encodage (compat des liens déjà partagés) : les formes Core Fusion
- * sont dans le pool perso (`isFusion`), mais `buildCanon` les range APRÈS tous
- * les autres — les positions des liens `?z=` d'avant leur arrivée ne bougent pas.
+ * Canon d'encodage (compat des liens déjà partagés) : l'ordre des items est
+ * figé dans `canon-order.json`, un nouvel item s'y ajoute en queue (cf.
+ * `buildCanon`) — les positions des liens `?z=` déjà partagés ne bougent pas.
  */
 
 interface EeEntry {
   name: Record<string, string>;
   character: string;
-}
-
-/**
- * Pool des boss : monstres `type: 'boss'` RÉFÉRENCÉS par au moins une
- * rencontre, dédupliqués par icône (même règle que la collecte de leurs
- * portraits dans datagen/assets/manifest.ts — garder les deux alignées).
- */
-function buildBossItems(lang: Lang): TierItem[] {
-  const monsters =
-    loadDataJson<Record<string, Monster & { type?: string }>>('generated/monsters.json');
-  const encounters = loadDataJson<Record<string, { monsters?: { id: string }[] }>>(
-    'generated/encounters.json',
-  );
-  const referenced = new Set<string>();
-  for (const enc of Object.values(encounters))
-    for (const mo of enc.monsters ?? []) referenced.add(mo.id);
-
-  const seen = new Set<string>();
-  const items: TierItem[] = [];
-  for (const [id, m] of Object.entries(monsters)) {
-    if (m.type !== 'boss' || !referenced.has(id) || seen.has(m.icon)) continue;
-    seen.add(m.icon);
-    const label = lRec(m.name, lang);
-    items.push({
-      key: `b${m.icon}`,
-      label,
-      img: monsterIconSrc(m),
-      element: m.element,
-      cls: m.class,
-      search: buildSearchText(label),
-    });
-  }
-  return items.sort((a, b) => a.label.localeCompare(b.label));
 }
 
 export default async function TierListMaker({ lang }: { lang: Lang }) {

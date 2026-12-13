@@ -4,12 +4,25 @@
  * le test d'épinglage octet-à-octet, qui doit casser si on touche au format.
  */
 import { describe, expect, it } from 'vitest';
-import { TIER_PALETTE, buildCanon, decodeState, encodeState, type Tier } from './share-codec';
+import {
+  NO_CANON_ORDER,
+  TIER_PALETTE,
+  buildCanon,
+  decodeState,
+  encodeState,
+  type CanonItem,
+  type Tier,
+} from './share-codec';
+
+// Données synthétiques : sans ordre figé, le canon suit le tri d'avant le gel
+// (le canon figé a ses tests dans canon-order.test.ts).
+const canonOf = (c: CanonItem[], e: CanonItem[], b: CanonItem[]) =>
+  buildCanon(c, e, b, NO_CANON_ORDER);
 
 const chars = ['c2000001', 'c2000002', 'c2000003', 'c2000010', 'c2010002'].map((key) => ({ key }));
 const ee = ['e2000001', 'e2000002', 'e2000003'].map((key) => ({ key }));
 const bosses = ['b4001801', 'b4013071'].map((key) => ({ key }));
-const canon = buildCanon(chars, ee, bosses);
+const canon = canonOf(chars, ee, bosses);
 
 function tier(label: string, items: string[], color = TIER_PALETTE[0]): Tier {
   return { id: `id-${label}`, label, color, items };
@@ -17,7 +30,7 @@ function tier(label: string, items: string[], color = TIER_PALETTE[0]): Tier {
 
 describe('buildCanon', () => {
   it('trie chaque type par id numérique et indexe en retour', () => {
-    const shuffled = buildCanon(
+    const shuffled = canonOf(
       [{ key: 'c2000010' }, { key: 'c2000001' }, { key: 'c2010002' }],
       [],
       [],
@@ -39,8 +52,8 @@ describe('buildCanon', () => {
       { key: 'c2700005', isFusion: true },
       { key: 'c2700003', isFusion: true },
     ];
-    const before = buildCanon(base, ee, bosses);
-    const after = buildCanon([...fusions, ...base], ee, bosses);
+    const before = canonOf(base, ee, bosses);
+    const after = canonOf([...fusions, ...base], ee, bosses);
     before.byType.forEach((list, type) =>
       expect(after.byType[type].slice(0, list.length).map((i) => i.key)).toEqual(
         list.map((i) => i.key),
@@ -108,8 +121,8 @@ describe('encode / decode', () => {
       tier('B', ['c2000010']),
     ];
     // Lien « d'avant » : encodé sur le canon SANS les fusions.
-    const z = encodeState('Avant', tiers, buildCanon(base, ee, bosses));
-    const decoded = decodeState(z, buildCanon(withFusions, ee, bosses))!;
+    const z = encodeState('Avant', tiers, canonOf(base, ee, bosses));
+    const decoded = decodeState(z, canonOf(withFusions, ee, bosses))!;
     expect(decoded.title).toBe('Avant');
     expect(decoded.tiers.map((t) => t.items)).toEqual(tiers.map((t) => t.items));
     expect(decoded.tiers[1].color).toBe('#0a1b2c');
