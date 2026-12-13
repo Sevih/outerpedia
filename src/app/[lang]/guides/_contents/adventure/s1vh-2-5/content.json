@@ -40,7 +40,7 @@
     {
       "characters": ["Aisla"],
       "reason": {
-        "en": "Provides a team-wide {B/COUNTERATTACK} buff, and her {SK/Aisla|S3} reduces the boss's {B/BT_STAT|ST_DEF}, which makes his S2 less of a threat."
+        "en": "Provides a team-wide {B/COUNTERATTACK} buff, and her {SK/Aisla|S3} inflicts {D/BT_STAT|ST_DEF}, which makes his S2 less of a threat."
       }
     },
     {
