@@ -9,44 +9,110 @@
   },
   "tips": [
     {
-      "en": "This boss hits like a truck, so a mono {E/Earth} team is recommended."
+      "en": "This boss hits like a truck, so a mono {E/Earth} team is recommended.",
+      "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Earth}の単一属性チームを組むことをお勧めします。",
+      "kr": "이 보스는 트럭에 치는 듯한 강력한 타격을 가하므로, 단일 {E/Earth} 팀을 구성하는 것이 좋습니다.",
+      "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Earth}队伍。",
+      "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Earth}.",
+      "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo compuesto exclusivamente por personajes de {E/Earth}."
     },
     {
-      "en": "He deals 20% more damage for each buff he carries, and his S1 grants him 50% Priority while he is buffed: remove his buffs with {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF}, or prevent them with {D/BT_SEALED}."
+      "en": "He deals 20% more damage for each buff he carries, every critical hit you land on him grant him {B/BT_STAT|ST_PIERCE_POWER_RATE}  and his S1 grants him 50% Priority while he is buffed: remove his buffs with {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF}, or prevent them with {D/BT_SEALED}.",
+      "jp": "このキャラクターは、付与されているバフ1つにつき与えるダメージが20%増加する。また、このキャラクターにクリティカルヒットを決めると、{B/BT_STAT|ST_PIERCE_POWER_RATE}が付与され、バフが付与されている間はS1の発動時に50%の優先度を得る。{D/BT_REMOVE_BUFF}や{D/BT_STEAL_BUFF}でバフを解除するか、{D/BT_SEALED}でバフの付与を防ぐこと。",
+      "kr": "이 적에게 적용된 버프 하나당 입히는 피해가 20% 증가하며, 적에게 치명타를 적중시킬 때마다 {B/BT_STAT|ST_PIERCE_POWER_RATE} 효과가 부여되고, 버프가 적용된 상태에서는 S1 스킬 사용 시 50%의 우선 공격권을 얻습니다. {D/BT_REMOVE_BUFF}나 {D/BT_STEAL_BUFF}로 버프를 제거하거나, {D/BT_SEALED}로 버프 적용을 막으세요.",
+      "zh": "他每拥有一个增益效果，造成的伤害就会增加20%；你对他造成的每次暴击都会使他获得{B/BT_STAT|ST_PIERCE_POWER_RATE}；当他处于增益状态时，他的S1技能会获得50%的优先级：可通过{D/BT_REMOVE_BUFF}或{D/BT_STEAL_BUFF}移除他的增益效果，或通过{D/BT_SEALED}来阻止其获得增益效果。",
+      "fr": "Il inflige 20 % de dégâts supplémentaires pour chaque bonus dont il bénéficie ; chaque coup critique que vous lui portez lui confère une {B/BT_STAT|ST_PIERCE_POWER_RATE} et son S1 lui confère 50 % de priorité tant qu’il bénéficie d’un bonus : supprimez ses bonus avec {D/BT_REMOVE_BUFF} ou {D/BT_STEAL_BUFF}, ou empêchez-les avec {D/BT_SEALED}.",
+      "es": "Inflige un 20 % más de daño por cada mejora que tenga; cada golpe crítico que le asestes le otorga {B/BT_STAT|ST_PIERCE_POWER_RATE}, y su S1 le otorga un 50 % de prioridad mientras tenga mejoras: elimina sus mejoras con {D/BT_REMOVE_BUFF} o {D/BT_STEAL_BUFF}, o evítalas con {D/BT_SEALED}."
     },
     {
-      "en": "Every critical hit you land on him increases his {B/BT_STAT|ST_PIERCE_POWER_RATE} for 2 turns, which also counts toward his damage bonus."
+      "en": "He takes 50% more damage while affected by {D/BT_DOT_CURSE}.",
+      "jp": "{D/BT_DOT_CURSE}の効果を受けている間、受けるダメージが50％増加する。",
+      "kr": "{D/BT_DOT_CURSE} 효과가 지속되는 동안 그는 받는 피해가 50% 증가합니다.",
+      "zh": "在受到{D/BT_DOT_CURSE}影响期间，他所受的伤害增加50%。",
+      "fr": "Il subit 50 % de dégâts supplémentaires lorsqu'il est sous l'effet de {D/BT_DOT_CURSE}.",
+      "es": "Recibe un 50 % más de daño mientras está bajo el efecto de {D/BT_DOT_CURSE}..."
     },
     {
-      "en": "He takes 50% more damage while affected by {D/BT_DOT_CURSE}."
-    },
-    {
-      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Earth} characters. The extra {D/BT_WG_DMG} should help."
+      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Earth} characters. The extra {D/BT_WG_DMG} should help.",
+      "jp": "ダメージは問題ではなく、ボスの体力を削り切ることが課題である場合は、{E/Earth}のキャラクターには{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
+      "kr": "데미지는 문제가 되지 않지만 보스를 처치하는 데 어려움을 겪는다면, {E/Earth} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Earth}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages de {E/Earth}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
+      "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Earth}. El {D/BT_WG_DMG} adicional debería ayudarte."
     }
   ],
   "recommended": [
     {
       "characters": ["Kitsune of Eternity Tamamo-no-Mae"],
       "reason": {
-        "en": "The best pick for this fight: she inflicts {D/BT_DOT_CURSE} with almost every skill, which makes the boss take 50% more damage, and her {EE/Kitsune of Eternity Tamamo-no-Mae} can inflict {D/BT_SEALED}."
+        "en": "The best pick for this fight: she inflicts {D/BT_DOT_CURSE} with almost every skill, which makes the boss take 50% more damage, and her {EE/Kitsune of Eternity Tamamo-no-Mae} can inflict {D/BT_SEALED}.",
+        "jp": "この戦いで最適な選択：彼女はほぼすべてのスキルで{D/BT_DOT_CURSE}を付与し、これによりボスが受けるダメージが50％増加するほか、彼女の{EE/Kitsune of Eternity Tamamo-no-Mae}は{D/BT_SEALED}状態を付与することができる。",
+        "kr": "이 전투에서 가장 좋은 선택: 그녀는 거의 모든 스킬로 {D/BT_DOT_CURSE} 효과를 부여하여 보스가 받는 피해를 50% 증가시키며, {EE/Kitsune of Eternity Tamamo-no-Mae} 스킬로 {D/BT_SEALED} 상태를 유발할 수 있습니다.",
+        "zh": "这场战斗的最佳选择：她几乎每个技能都会附加{D/BT_DOT_CURSE}效果，使BOSS承受的伤害增加50%，而她的{EE/Kitsune of Eternity Tamamo-no-Mae}技能还能附加{D/BT_SEALED}效果。",
+        "fr": "Le meilleur choix pour ce combat : elle inflige {D/BT_DOT_CURSE} avec presque toutes ses compétences, ce qui fait que le boss subit 50 % de dégâts supplémentaires, et sa compétence {EE/Kitsune of Eternity Tamamo-no-Mae} peut infliger {D/BT_SEALED}.",
+        "es": "La mejor elección para esta batalla: inflige {D/BT_DOT_CURSE} con casi todas sus habilidades, lo que hace que el jefe reciba un 50 % más de daño, y su {EE/Kitsune of Eternity Tamamo-no-Mae} puede infligir {D/BT_SEALED}."
       }
     },
     {
       "characters": ["Resonance Hanbyul Lee"],
       "reason": {
-        "en": "Her {SK/Resonance Hanbyul Lee|S3} {D/BT_STEAL_BUFF} from the enemy with the highest Attack and inflicts {D/BT_SEALED} on all enemies, and her Dual Attacks also applies {D/BT_STEAL_BUFF}."
+        "en": "Her {SK/Resonance Hanbyul Lee|S3} {D/BT_STEAL_BUFF} from the enemy with the highest Attack and inflicts {D/BT_SEALED} on all enemies, and her Dual Attacks also applies {D/BT_STEAL_BUFF}.",
+        "jp": "彼女の{SK/Resonance Hanbyul Lee|S3}は、攻撃力が最も高い敵から{D/BT_STEAL_BUFF}を行い、すべての敵に{D/BT_SEALED}を付与するほか、彼女の「デュアルアタック」も{D/BT_STEAL_BUFF}を適用する。",
+        "kr": "그녀의 {SK/Resonance Hanbyul Lee|S3}은 공격력이 가장 높은 적에게서 {D/BT_STEAL_BUFF}을 빼앗고 모든 적에게 {D/BT_SEALED}를 부여하며, 그녀의 ‘Dual Attacks’도 {D/BT_STEAL_BUFF}을 적용합니다.",
+        "zh": "她的{SK/Resonance Hanbyul Lee|S3}技能会从攻击力最高的敌人身上{D/BT_STEAL_BUFF}，并对所有敌人施加{D/BT_SEALED}；此外，她的“双重攻击”技能也会{D/BT_STEAL_BUFF}。",
+        "fr": "Son {SK/Resonance Hanbyul Lee|S3} vole le {D/BT_STEAL_BUFF} de l'ennemi ayant l'Attaque la plus élevée et inflige {D/BT_SEALED} à tous les ennemis ; ses « Dual Attacks » appliquent également le {D/BT_STEAL_BUFF}.",
+        "es": "Su {SK/Resonance Hanbyul Lee|S3} aplica el {D/BT_STEAL_BUFF} al enemigo con mayor Ataque e inflige {D/BT_SEALED} a todos los enemigos, y sus «Ataques dobles» también aplican el {D/BT_STEAL_BUFF}."
       }
     },
     {
       "characters": ["Kappa"],
       "reason": {
-        "en": "{SK/Kappa|S3} removes all of the boss's buffs, and since he is {E/Water} it also triggers {SK/Kappa|S2}, which grants {B/BT_STAT|ST_DEF} to all allies."
+        "en": "{SK/Kappa|S3} removes all of the boss's buffs, and since he is {E/Water} it also triggers {SK/Kappa|S2}, which grants {B/BT_STAT|ST_DEF} to all allies.",
+        "jp": "{SK/Kappa|S3}はボスのバフをすべて解除し、ボスが{E/Water}であるため、{SK/Kappa|S2}も発動し、これにより味方全員に{B/BT_STAT|ST_DEF}が与えられる。",
+        "kr": "{SK/Kappa|S3}는 보스의 모든 버프를 제거하며, 보스가 {E/Water}이기 때문에 {SK/Kappa|S2}도 발동되어 모든 아군에게 {B/BT_STAT|ST_DEF} 효과를 부여합니다.",
+        "zh": "{SK/Kappa|S3}会清除BOSS身上的所有增益效果，而且由于他是{E/Water}，还会触发{SK/Kappa|S2}，该效果会为所有队友提供{B/BT_STAT|ST_DEF}。",
+        "fr": "{SK/Kappa|S3} supprime tous les bonus du boss, et comme il est de type {E/Water}, cela déclenche également {SK/Kappa|S2}, qui confère une {B/BT_STAT|ST_DEF} à tous les alliés.",
+        "es": "{SK/Kappa|S3} elimina todas las mejoras del jefe y, dado que es de tipo {E/Water}, también activa {SK/Kappa|S2}, que otorga {B/BT_STAT|ST_DEF} a todos los aliados."
       }
     },
     {
       "characters": ["Alice"],
       "reason": {
-        "en": "Her {SK/Alice|S2} and her Skill Chain remove buffs from all enemies, and her {SK/Alice|S3} can inflict {D/BT_SEALED} and makes the boss take more damage from {E/Earth} enemies."
+        "en": "Her {SK/Alice|S2} and her Skill Chain remove buffs from all enemies, and her {SK/Alice|S3} can inflict {D/BT_SEALED} and makes the boss take more damage from {E/Earth} enemies.",
+        "jp": "彼女の{SK/Alice|S2}とチェーンスキルは、すべての敵からバフを解除し、{SK/Alice|S3}は{D/BT_SEALED}状態を付与し、ボスが{E/Earth}の敵から受けるダメージを増大させる。",
+        "kr": "그녀의 {SK/Alice|S2}과 스킬 체인은 모든 적의 버프를 제거하며, {SK/Alice|S3}는 {D/BT_SEALED} 상태를 부여하고 보스가 {E/Earth} 적들로부터 더 많은 피해를 입게 만듭니다.",
+        "zh": "她的{SK/Alice|S2}和连携技能能清除所有敌人的增益效果，而她的{SK/Alice|S3}可以施加{D/BT_SEALED}状态，并使BOSS受到{E/Earth}敌人的伤害增加。",
+        "fr": "Sa compétence {SK/Alice|S2} et sa « Skill Chain » suppriment les bonus de tous les ennemis, tandis que sa compétence {SK/Alice|S3} peut infliger des dégâts {D/BT_SEALED} et rend le boss plus vulnérable aux dégâts infligés par les ennemis de type {E/Earth}.",
+        "es": "Su {SK/Alice|S2} y su «Cadena de habilidades» eliminan los buffs de todos los enemigos, y su {SK/Alice|S3} puede infligir {D/BT_SEALED} y hace que el jefe reciba más daño de los enemigos de {E/Earth}."
+      }
+    },
+    {
+      "characters": ["Saeran", "Viella"],
+      "reason": {
+        "en": "{E/Earth} {C/Healer} options.",
+        "jp": "{E/Earth}の{C/Healer}の選択肢。",
+        "kr": "{E/Earth} {C/Healer} 옵션.",
+        "zh": "{E/Earth}的{C/Healer}选择。",
+        "fr": "Options de {E/Earth} {C/Healer}.",
+        "es": "Opciones de {E/Earth} {C/Healer}."
+      }
+    },
+    {
+      "characters": [
+        "Ame",
+        "Ryu Lion",
+        "Santa Sweetheart Luna",
+        "Rey",
+        "Rhona",
+        "Heatwave Cop Delta"
+      ],
+      "reason": {
+        "en": "{E/Earth} dps options",
+        "jp": "{E/Earth}のDPSオプション",
+        "kr": "{E/Earth} DPS 옵션",
+        "zh": "{E/Earth}的输出选择",
+        "fr": "Options de DPS pour {E/Earth}",
+        "es": "Opciones de DPS de {E/Earth}"
       }
     }
   ],
