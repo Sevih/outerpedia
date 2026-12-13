@@ -5,7 +5,10 @@
  *
  * Seuls les modes qu'un guide cite :
  *  - Special Request (`DM_RAID_1`, `DM_RAID_2`) : coût par mode puis par stage
- *    (les deux barèmes diffèrent, R-085 : stage 12 à 12 et à 14) ;
+ *    (les deux barèmes diffèrent, R-085 : stage 12 à 12 et à 14), et la limite
+ *    quotidienne des stages limités (`LimitType` 1, `LimitCount` par boss ;
+ *    en 1.11.802 le stage 13 seul, 6 entrées pour chacun des 5 boss : avec
+ *    16 Stamina, 5 × 6 × 16 = 480 par jour, calculé par le site) ;
  *  - Irregular Pursuit (`IrregularChaseTemplet`) : coût par difficulté et par
  *    tentative sur un même boss (`CDungeonTemplet.GetRequireValue` : l'indice
  *    est le nombre de parties déjà jouées ; `owner` pour qui a trouvé le boss,
@@ -46,10 +49,19 @@ export interface StoryHardLimitedBossCost {
   episodes: number[];
 }
 
+export interface SpecialRequestLimit {
+  /** Entrées par jour et par boss (`LimitCount`, `LimitType` 1 = par jour). */
+  dailyLimit: number;
+  /** Boss du stage qui portent cette limite (un donjon par boss). */
+  bosses: number;
+}
+
 export interface StaminaCostsFile {
   resVersion?: string;
   /** Mode → n° de stage → Stamina par combat. */
   specialRequest: Record<SpecialRequestMode, Record<string, number>>;
+  /** Mode → n° de stage → limite quotidienne ; seuls les stages limités y sont. */
+  specialRequestLimit: Record<SpecialRequestMode, Record<string, SpecialRequestLimit>>;
   /** `DungeonDifficult` → coûts par tentative. */
   irregularChase: Record<string, IrregularChaseCost>;
   /** Saison (`AreaTemplet.SeasonID`) → coût, limite et chapitres des boss limités. */
@@ -102,6 +114,48 @@ export function computeStaminaCosts(t: StaminaTables): Omit<StaminaCostsFile, 'r
       [...byStage.keys()]
         .sort((a, b) => a - b)
         .map((s) => [String(s), singleValue(byStage.get(s)!, `stamina-costs ${mode} stage ${s}`)]),
+    );
+  }
+
+  // Special Request, limite quotidienne : donjons à `LimitCount`, groupés par
+  // stage ; boss = chiffres 4 et 5 de l'id. `LimitType` autre que 1 (par jour)
+  // lève : le site multiplierait une limite qui n'est pas quotidienne.
+  const specialRequestLimit = {} as StaminaCostsFile['specialRequestLimit'];
+  for (const mode of SPECIAL_REQUEST_MODES) {
+    const limited = t.DungeonTemplet.filter((d) => d.DungeonMode === mode && num(d.LimitCount) > 0);
+    if (!limited.length) throw new Error(`stamina-costs : aucun stage ${mode} limité par jour.`);
+    const byStage = new Map<number, Row[]>();
+    for (const d of limited) {
+      if (d.LimitType !== '1')
+        throw new Error(
+          `stamina-costs : ${mode} ${d.ID}, LimitType « ${d.LimitType} » (seul 1 = par jour est connu).`,
+        );
+      const stage = Number((d.ID ?? '').slice(-3));
+      byStage.set(stage, [...(byStage.get(stage) ?? []), d]);
+    }
+    specialRequestLimit[mode] = Object.fromEntries(
+      [...byStage.keys()]
+        .sort((a, b) => a - b)
+        .map((s) => {
+          const rows = byStage.get(s)!;
+          const bosses = new Set(rows.map((d) => (d.ID ?? '').slice(-5, -3)));
+          if (!(String(s) in specialRequest[mode]))
+            throw new Error(`stamina-costs : ${mode} stage ${s} limité mais sans coût en Stamina.`);
+          if (bosses.size !== rows.length)
+            throw new Error(
+              `stamina-costs : ${mode} stage ${s}, deux donjons limités pour un même boss.`,
+            );
+          return [
+            String(s),
+            {
+              dailyLimit: singleValue(
+                rows.map((d) => num(d.LimitCount)),
+                `stamina-costs ${mode} stage ${s} (limite)`,
+              ),
+              bosses: bosses.size,
+            },
+          ];
+        }),
     );
   }
 
@@ -170,7 +224,7 @@ export function computeStaminaCosts(t: StaminaTables): Omit<StaminaCostsFile, 'r
     };
   }
 
-  return { specialRequest, irregularChase, storyHardLimitedBoss };
+  return { specialRequest, specialRequestLimit, irregularChase, storyHardLimitedBoss };
 }
 
 export function buildStaminaCosts(resVersion?: string): StaminaCostsFile {

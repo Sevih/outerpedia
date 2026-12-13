@@ -39,10 +39,12 @@ function fixture(): StaminaTables {
       // DM_RAID_1 : deux boss, stages 12 et 13.
       stage('DM_RAID_1', '50101012', '12'),
       stage('DM_RAID_1', '50102012', '12'),
-      stage('DM_RAID_1', '50101013', '16'),
+      // Stage 13 limité par jour (LimitType 1), 6 entrées par boss.
+      { ...stage('DM_RAID_1', '50101013', '16'), LimitType: '1', LimitCount: '6' },
+      { ...stage('DM_RAID_1', '50102013', '16'), LimitType: '1', LimitCount: '6' },
       // DM_RAID_2 : stage 12 à 14 (R-085).
       stage('DM_RAID_2', '50201012', '14'),
-      stage('DM_RAID_2', '50201013', '16'),
+      { ...stage('DM_RAID_2', '50201013', '16'), LimitType: '1', LimitCount: '6' },
       // Ticket autre que Stamina : ignoré.
       {
         ID: '50201099',
@@ -75,6 +77,10 @@ describe('computeStaminaCosts — cœur pur', () => {
   it('coût par mode puis par stage, par difficulté et tentative, par saison', () => {
     expect(computeStaminaCosts(fixture())).toEqual({
       specialRequest: { DM_RAID_1: { '12': 12, '13': 16 }, DM_RAID_2: { '12': 14, '13': 16 } },
+      specialRequestLimit: {
+        DM_RAID_1: { '13': { dailyLimit: 6, bosses: 2 } },
+        DM_RAID_2: { '13': { dailyLimit: 6, bosses: 1 } },
+      },
       irregularChase: {
         '1': { owner: [0, 10, 15], join: [15, 10, 7] },
         '3': { owner: [0, 14, 20], join: [20, 14, 10] },
@@ -126,6 +132,34 @@ describe('computeStaminaCosts — cœur pur', () => {
     ).toThrow(/JoinStamina 1 illisible/);
   });
 
+  it('limite des Special Requests : lève sans stage limité, sur un LimitType inconnu ou des limites divergentes', () => {
+    const limited = (t: StaminaTables, id: string) => t.DungeonTemplet.find((d) => d.ID === id)!;
+    expect(
+      run((t) => {
+        delete limited(t, '50201013').LimitCount;
+      }),
+    ).toThrow(/aucun stage DM_RAID_2 limité par jour/);
+    expect(
+      run((t) => {
+        limited(t, '50101013').LimitType = '2';
+      }),
+    ).toThrow(/50101013, LimitType « 2 »/);
+    expect(
+      run((t) => {
+        limited(t, '50102013').LimitCount = '7';
+      }),
+    ).toThrow(/DM_RAID_1 stage 13 \(limite\)/);
+    expect(
+      run((t) => {
+        t.DungeonTemplet.push({
+          ...stage('DM_RAID_2', '50201014', '0'),
+          LimitType: '1',
+          LimitCount: '6',
+        });
+      }),
+    ).toThrow(/DM_RAID_2 stage 14 limité mais sans coût/);
+  });
+
   it('lève si deux boss limités tombent dans le même chapitre, ou sans EpisodeNum (R-100)', () => {
     expect(
       run((t) => {
@@ -169,6 +203,8 @@ describe.skipIf(!HAS_TABLES)('stamina-costs — rejoint aux tables du jeu', () =
       expect(Object.keys(f.specialRequest[mode]).length).toBeGreaterThan(0);
     expect(Object.keys(f.irregularChase).length).toBeGreaterThan(0);
     expect(Object.keys(f.storyHardLimitedBoss).length).toBeGreaterThan(0);
+    for (const mode of SPECIAL_REQUEST_MODES)
+      expect(Object.keys(f.specialRequestLimit[mode]).length, mode).toBeGreaterThan(0);
   });
 });
 
@@ -201,5 +237,19 @@ describe.skipIf(!existsSync(GENERATED))('stamina-costs.json promu', () => {
           h.episodes.every(posInt),
       ),
     ).toBe(true);
+  });
+
+  // Ajout du 13/12 : vérifié dès que le fichier promu le porte.
+  it('forme : specialRequestLimit, entiers positifs, sur des stages qui ont un coût', () => {
+    const f = read();
+    if (!f.specialRequestLimit) return;
+    for (const mode of SPECIAL_REQUEST_MODES) {
+      const stages = Object.entries(f.specialRequestLimit[mode] ?? {});
+      expect(stages.length, mode).toBeGreaterThan(0);
+      for (const [stage, l] of stages) {
+        expect(posInt(l.dailyLimit) && posInt(l.bosses), `${mode} ${stage}`).toBe(true);
+        expect(posInt(f.specialRequest[mode][stage]), `${mode} ${stage} coût`).toBe(true);
+      }
+    }
   });
 });
