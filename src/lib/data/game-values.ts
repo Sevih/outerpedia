@@ -4,7 +4,7 @@
  * `data/generated` et son calcul : le test parcourt toutes les clés, un rouge
  * dit qu'une table a changé de forme. Tables lisibles (liste fermée) :
  * `transcend.json`, `hero-growth.json`, `equipment/enhance.json`,
- * `equipment/breakLimits.json`. Chaque clé cite le guide (et la ligne au
+ * `equipment/breakLimits.json`, `game-config.json`, `ether-income.json`. Chaque clé cite le guide (et la ligne au
  * 12/12, guide `en`) qui écrit ce fait en dur.
  */
 import type { Lang } from '@/lib/i18n/config';
@@ -12,6 +12,8 @@ import { getTranscend } from '@/lib/data/transcend';
 import { getHeroGrowth } from '@/lib/data/hero-growth';
 import { getEnhanceRules } from '@/lib/data/equipment-enhance';
 import { getBreakLimits } from '@/lib/data/equipment-break-limits';
+import { getGameConfig } from '@/lib/data/game-config';
+import { etherAmount, etherAntiparticle, etherCheckin } from '@/lib/data/ether-income';
 
 type GameValueFormat = 'number' | 'percent';
 
@@ -34,6 +36,15 @@ function common(values: number[]): number | undefined {
 
 /** Paliers de Breakthrough (T1 à T4) : facteurs par palier, communs à toutes les pièces. */
 const breakFactors = () => Object.values(getBreakLimits()).map((b) => b.factors);
+
+/** Jours d'un mois, comme le guide Ether (« Monthly ≈×30 », ether-income/labels.ts:136). */
+const DAYS_PER_MONTH = 30;
+
+/** Ether d'une présence ramené à `days` jours (400 sur 15 jours → 800 sur 30). */
+function checkinOver(id: string, days: number): number | undefined {
+  const c = etherCheckin(id);
+  return c ? Math.round((c.ether * days) / c.cycleDays) : undefined;
+}
 
 export const GAME_VALUES: Record<string, GameValue> = {
   // --- Héros : transcendance, Limit Break, affinité ----------------------
@@ -99,6 +110,63 @@ export const GAME_VALUES: Record<string, GameValue> = {
       return f === undefined ? undefined : Math.round(f * 10000) / 100;
     },
     format: 'percent',
+  },
+
+  // --- Constantes du jeu (game-config.json) -------------------------------
+  // Niveau max d'un héros (MAX_CHARACTER_LEVEL) : heroes-growth/labels.ts:180 ;
+  // terminology/labels.ts:250, :666 (même fait que limit-break-max-level, autre table).
+  'character-max-level': { get: () => getGameConfig('MAX_CHARACTER_LEVEL'), format: 'number' },
+  // Stamina de l'Exploration de Terminus Isle (EXPLORATION_REQUIRE_STAMINA) :
+  // daily-stamina/labels.ts:68 (« 30 Stamina/day »).
+  'exploration-stamina': {
+    get: () => getGameConfig('EXPLORATION_REQUIRE_STAMINA'),
+    format: 'number',
+  },
+  // Cycle du générateur d'antiparticules, en heures (AETHER_BASIC_TIME est en
+  // minutes) : ether-income/labels.ts:351 (« 2×12h »).
+  'antiparticle-cycle-hours': {
+    get: () => {
+      const min = getGameConfig('AETHER_BASIC_TIME');
+      return min === undefined ? undefined : min / 60;
+    },
+    format: 'number',
+  },
+  // Durabilité max d'un Reactor ou Module (CHAOS_EQUIP_MAX_DURABILITY) : gear/labels.ts:1514.
+  'chaos-gear-max-durability': {
+    get: () => getGameConfig('CHAOS_EQUIP_MAX_DURABILITY'),
+    format: 'number',
+  },
+
+  // --- Revenus d'Ether (ether-income.json) --------------------------------
+  // Montants du calculateur, ether-income/data.ts (ligne citée) ; écarts signalés à coord le 13/12.
+  'ether-daily-missions': { get: () => etherAmount('daily.missions'), format: 'number' }, // :28
+  'ether-daily-free-pack': { get: () => etherAmount('daily.freePack'), format: 'number' }, // :30
+  // :31 (le calculateur tape 30) ; `null` dans la table = pas de mission d'événement → rouge.
+  'ether-daily-mission-event': {
+    get: () => etherAmount('daily.missionEvent'),
+    format: 'number',
+  },
+  // :32, par jour, générateur au dernier palier : (base + améliorations) × 24 h
+  // (le calculateur tape 78).
+  'ether-daily-antiparticle': {
+    get: () => {
+      const a = etherAntiparticle();
+      return a ? (a.basePerHour + a.upgradesPerHour.reduce((s, u) => s + u, 0)) * 24 : undefined;
+    },
+    format: 'number',
+  },
+  'ether-weekly-free-pack': { get: () => etherAmount('weekly.freePack'), format: 'number' }, // :40
+  'ether-weekly-missions': { get: () => etherAmount('weekly.missions'), format: 'number' }, // :42
+  // :43, présence de guilde ramenée à 7 jours.
+  'ether-weekly-guild-checkin': {
+    get: () => checkinOver('weekly.guildCheckin', 7),
+    format: 'number',
+  },
+  'ether-monthly-free-pack': { get: () => etherAmount('monthly.freePack'), format: 'number' }, // :48
+  // :50, présence mensuelle (400 sur 15 jours) ramenée à 30 jours (le calculateur tape 750).
+  'ether-monthly-checkin': {
+    get: () => checkinOver('monthly.checkin', DAYS_PER_MONTH),
+    format: 'number',
   },
 };
 

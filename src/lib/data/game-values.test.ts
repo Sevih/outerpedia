@@ -26,6 +26,25 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
     expect(GAME_VALUES['gear-max-tier'].get()).toBe(4);
     expect(GAME_VALUES['gear-tier-main-stat-percent'].get()).toBe(5);
   });
+
+  it('constantes du jeu (game-config.json)', () => {
+    expect(GAME_VALUES['character-max-level'].get()).toBe(120);
+    expect(GAME_VALUES['exploration-stamina'].get()).toBe(30);
+    expect(GAME_VALUES['antiparticle-cycle-hours'].get()).toBe(12);
+    expect(GAME_VALUES['chaos-gear-max-durability'].get()).toBe(6);
+  });
+
+  it('revenus d’Ether (ether-income.json)', () => {
+    expect(GAME_VALUES['ether-daily-missions'].get()).toBe(50);
+    expect(GAME_VALUES['ether-daily-free-pack'].get()).toBe(15);
+    expect(GAME_VALUES['ether-daily-mission-event'].get()).toBe(20);
+    expect(GAME_VALUES['ether-daily-antiparticle'].get()).toBe(120);
+    expect(GAME_VALUES['ether-weekly-free-pack'].get()).toBe(75);
+    expect(GAME_VALUES['ether-weekly-missions'].get()).toBe(150);
+    expect(GAME_VALUES['ether-weekly-guild-checkin'].get()).toBe(150);
+    expect(GAME_VALUES['ether-monthly-free-pack'].get()).toBe(150);
+    expect(GAME_VALUES['ether-monthly-checkin'].get()).toBe(800);
+  });
 });
 
 describe('gameValueText', () => {
