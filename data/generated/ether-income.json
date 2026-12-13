@@ -1,0 +1,24 @@
+{
+  "resVersion": "1.11.802",
+  "sources": {
+    "daily.missions": 50,
+    "weekly.missions": 150,
+    "daily.missionEvent": 20,
+    "daily.freePack": 15,
+    "weekly.freePack": 75,
+    "monthly.freePack": 150,
+    "weekly.guildCheckin": {
+      "cycleDays": 7,
+      "ether": 150
+    },
+    "monthly.checkin": {
+      "cycleDays": 15,
+      "ether": 400
+    },
+    "daily.antiparticle": {
+      "accountLevel": 70,
+      "basePerHour": 3,
+      "upgradesPerHour": [1, 1]
+    }
+  }
+}

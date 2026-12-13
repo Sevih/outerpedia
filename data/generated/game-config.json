@@ -1,0 +1,9 @@
+{
+  "resVersion": "1.11.802",
+  "config": {
+    "MAX_CHARACTER_LEVEL": 120,
+    "EXPLORATION_REQUIRE_STAMINA": 30,
+    "AETHER_BASIC_TIME": 720,
+    "CHAOS_EQUIP_MAX_DURABILITY": 6
+  }
+}
