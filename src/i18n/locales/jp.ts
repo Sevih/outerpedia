@@ -287,7 +287,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.pull-simulator': 'ガチャシミュレーター',
   'tools.pull-simulator.desc': '全バナーのガチャをシミュレート。仲間交換Ptシステム対応。',
   'tools.pull-simulator.meta_description':
-    'アウタープレーンのガチャをピックアップ、プレミアム、限定バナーでシミュレート。ピックアップキャラを選んで単発か10連を引き、仲間交換Pt、消費エーテル、結果を確認。',
+    'アウタープレーンのガチャをピックアップ、プレミアム、限定バナーでシミュレート。ピックアップキャラを選んで1回スカウトか10回スカウトを行い、仲間交換Pt、消費エーテル、結果を確認。',
   'tools.pull-simulator.banner.custom': 'カスタムスカウト',
   'tools.pull-simulator.banner.rateup': 'ピックアップ',
   'tools.pull-simulator.banner.premium': 'プレミアム',
