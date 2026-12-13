@@ -55,6 +55,7 @@ import { buildItemCatalog } from './generators/item-catalog';
 import { buildEtherIncome } from './generators/ether-income';
 import { buildGameConfig } from './generators/game-config';
 import { buildGameVersion } from './generators/game-version';
+import { buildStaminaCosts } from './generators/stamina-costs';
 import { buildBgmMapping } from './generators/bgm-mapping';
 import { buildWallpapers } from './generators/wallpapers';
 import { buildCharactersList } from './generators/characters-list';
@@ -293,6 +294,9 @@ async function main(): Promise<void> {
   // Revenus d'Ether du guide Ether Income, lus dans les tables (par palier,
   // par pack, par cycle, par heure) : une source disparue lève.
   await writeJson('ether-income.json', buildEtherIncome(gameVersion?.resVersion));
+  // Coûts en Stamina cités par le guide Daily Stamina (Special Request par mode
+  // et stage, Irregular Pursuit, boss finaux de Story Hard) : un mode absent lève.
+  await writeJson('stamina-costs.json', buildStaminaCosts(gameVersion?.resVersion));
   // Mapping de l'OST (jukebox /ost) : noms localisés + métadonnées, dérivés du
   // pool audio extrait (.gamedata/extracted/audio/bgm — cf. extract-audio) et des
   // tables lobby/textes. Suppose l'audio extrait en amont (extract → build).

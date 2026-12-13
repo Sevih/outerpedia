@@ -1,0 +1,167 @@
+/**
+ * `stamina-costs.json` — les coûts en Stamina que le guide « Daily Stamina »
+ * (`general-guides/daily-stamina/labels.ts`) cite, lus dans les tables (règle
+ * de sevih, 13/12 00:27 : on s'aligne sur les tables).
+ *
+ * Seuls les modes qu'un guide cite :
+ *  - Special Request (`DM_RAID_1`, `DM_RAID_2`) : coût par mode puis par stage
+ *    (les deux barèmes diffèrent, R-085 : stage 12 à 12 et à 14) ;
+ *  - Irregular Pursuit (`IrregularChaseTemplet`) : coût par difficulté et par
+ *    tentative sur un même boss (`CDungeonTemplet.GetRequireValue` : l'indice
+ *    est le nombre de parties déjà jouées ; `owner` pour qui a trouvé le boss,
+ *    `join` pour qui le rejoint) ;
+ *  - boss finaux de Story Hard (`DM_NORMAL` d'une zone `AGT_HARD` avec une
+ *    limite quotidienne) : coût et limite par saison.
+ * Terminus Isle (30) est dans `game-config.json` (`EXPLORATION_REQUIRE_STAMINA`).
+ *
+ * Coûts de table : une remise de contenu (`GetContentStaminaDiscountValue`,
+ * buffs de compte) n'est pas appliquée. Tout mode absent, toute valeur qui
+ * diverge dans un groupe censé être constant LÈVE : build rouge plutôt
+ * qu'une moyenne ou un 0.
+ *
+ * Recherche des sources : docs/audit/sources-faits-du-jeu.md, famille 2.
+ */
+import { indexBy, loadTable, num, singleValue, type Row } from '../lib/tables';
+
+/** Modes Special Request cités par le guide. */
+export const SPECIAL_REQUEST_MODES = ['DM_RAID_1', 'DM_RAID_2'] as const;
+type SpecialRequestMode = (typeof SPECIAL_REQUEST_MODES)[number];
+
+export interface IrregularChaseCost {
+  /** Stamina du joueur qui a trouvé le boss, par tentative (0 = la première). */
+  owner: number[];
+  /** Stamina d'un joueur qui rejoint, par tentative. */
+  join: number[];
+}
+
+export interface StoryHardFinalBossCost {
+  stamina: number;
+  /** Entrées par jour (`LimitCount`). */
+  dailyLimit: number;
+}
+
+export interface StaminaCostsFile {
+  resVersion?: string;
+  /** Mode → n° de stage → Stamina par combat. */
+  specialRequest: Record<SpecialRequestMode, Record<string, number>>;
+  /** `DungeonDifficult` → coûts par tentative. */
+  irregularChase: Record<string, IrregularChaseCost>;
+  /** Saison (`AreaTemplet.SeasonID`) → coût et limite du boss final de chapitre. */
+  storyHardFinalBoss: Record<string, StoryHardFinalBossCost>;
+}
+
+export type StaminaTables = Record<
+  'DungeonTemplet' | 'IrregularChaseTemplet' | 'AreaTemplet',
+  Row[]
+>;
+
+const staminaOf = (d: Row): number =>
+  d.RequireTicket === 'TICKET_STAMINA' ? num(d.RequireValue) : 0;
+
+/** Liste d'entiers d'une cellule « 0,14,20 » ; vide ou non entière → lève. */
+function intList(what: string, raw: string | undefined): number[] {
+  const parts = (raw ?? '').split(',').map((s) => s.trim());
+  if (!parts.length || parts.some((p) => !/^\d+$/.test(p)))
+    throw new Error(`stamina-costs : ${what} illisible (${JSON.stringify(raw)}).`);
+  return parts.map(Number);
+}
+
+/** L'unique liste d'un groupe censé être constant. */
+function singleList(lists: number[][], what: string): number[] {
+  const distinct = [...new Set(lists.map((l) => l.join(',')))];
+  if (distinct.length !== 1)
+    throw new Error(
+      `stamina-costs : ${what} : une seule liste attendue, trouvé [${distinct.join(' | ')}].`,
+    );
+  return lists[0];
+}
+
+/** Cœur pur : tables → coûts. */
+export function computeStaminaCosts(t: StaminaTables): Omit<StaminaCostsFile, 'resVersion'> {
+  // Special Request : l'id porte le stage sur ses 3 derniers chiffres
+  // (50101013 = mode 501, boss 01, stage 13) ; le coût d'un stage doit être le
+  // même pour tous les boss du mode.
+  const specialRequest = {} as StaminaCostsFile['specialRequest'];
+  for (const mode of SPECIAL_REQUEST_MODES) {
+    const rows = t.DungeonTemplet.filter((d) => d.DungeonMode === mode && staminaOf(d) > 0);
+    if (!rows.length) throw new Error(`stamina-costs : aucun stage ${mode} payé en Stamina.`);
+    const byStage = new Map<number, number[]>();
+    for (const d of rows) {
+      const stage = Number((d.ID ?? '').slice(-3));
+      if (!Number.isInteger(stage) || stage < 1)
+        throw new Error(`stamina-costs : ${mode} ${d.ID} sans n° de stage lisible.`);
+      byStage.set(stage, [...(byStage.get(stage) ?? []), staminaOf(d)]);
+    }
+    specialRequest[mode] = Object.fromEntries(
+      [...byStage.keys()]
+        .sort((a, b) => a - b)
+        .map((s) => [String(s), singleValue(byStage.get(s)!, `stamina-costs ${mode} stage ${s}`)]),
+    );
+  }
+
+  // Irregular Pursuit : par difficulté, les groupes de boss doivent partager
+  // le même barème.
+  if (!t.IrregularChaseTemplet.length)
+    throw new Error('stamina-costs : IrregularChaseTemplet vide.');
+  const byDifficulty = new Map<string, Row[]>();
+  for (const r of t.IrregularChaseTemplet) {
+    const k = r.DungeonDifficult ?? '';
+    if (!k) throw new Error(`stamina-costs : IrregularChase ${r.ID} sans DungeonDifficult.`);
+    byDifficulty.set(k, [...(byDifficulty.get(k) ?? []), r]);
+  }
+  const irregularChase: StaminaCostsFile['irregularChase'] = {};
+  for (const k of [...byDifficulty.keys()].sort((a, b) => Number(a) - Number(b))) {
+    const rows = byDifficulty.get(k)!;
+    irregularChase[k] = {
+      owner: singleList(
+        rows.map((r) => intList(`OwnerStamina ${r.ID}`, r.OwnerStamina)),
+        `OwnerStamina difficulté ${k}`,
+      ),
+      join: singleList(
+        rows.map((r) => intList(`JoinStamina ${r.ID}`, r.JoinStamina)),
+        `JoinStamina difficulté ${k}`,
+      ),
+    };
+  }
+
+  // Boss finaux de Story Hard : stage DM_NORMAL d'une zone AGT_HARD avec une
+  // limite d'entrées quotidienne.
+  const areas = indexBy(t.AreaTemplet);
+  const bySeason = new Map<string, Row[]>();
+  for (const d of t.DungeonTemplet) {
+    if (d.DungeonMode !== 'DM_NORMAL' || !num(d.LimitCount)) continue;
+    const area = areas.get(d.AreaID ?? '');
+    if (area?.AreaGroupType !== 'AGT_HARD') continue;
+    const season = area.SeasonID ?? '';
+    bySeason.set(season, [...(bySeason.get(season) ?? []), d]);
+  }
+  if (!bySeason.size)
+    throw new Error('stamina-costs : aucun boss final de Story Hard (AGT_HARD limité).');
+  const storyHardFinalBoss: StaminaCostsFile['storyHardFinalBoss'] = {};
+  for (const s of [...bySeason.keys()].sort((a, b) => Number(a) - Number(b))) {
+    const rows = bySeason.get(s)!;
+    const stamina = singleValue(rows.map(staminaOf), `stamina-costs Story Hard saison ${s}`);
+    if (!(stamina > 0))
+      throw new Error(`stamina-costs : boss finaux Story Hard saison ${s} sans Stamina.`);
+    storyHardFinalBoss[s] = {
+      stamina,
+      dailyLimit: singleValue(
+        rows.map((d) => num(d.LimitCount)),
+        `stamina-costs Story Hard saison ${s} (limite)`,
+      ),
+    };
+  }
+
+  return { specialRequest, irregularChase, storyHardFinalBoss };
+}
+
+export function buildStaminaCosts(resVersion?: string): StaminaCostsFile {
+  return {
+    resVersion,
+    ...computeStaminaCosts({
+      DungeonTemplet: loadTable('DungeonTemplet'),
+      IrregularChaseTemplet: loadTable('IrregularChaseTemplet'),
+      AreaTemplet: loadTable('AreaTemplet'),
+    }),
+  };
+}
