@@ -339,7 +339,7 @@ export const GUIDE_CATEGORIES = {
         jp: '解放条件：オリジンストーリー シーズン2 ノーマル、エリア5の最終ステージ5-14「ノティアの手紙」をクリア。',
         kr: '해금 조건: 오리진 스토리 시즌 2 노말 5지역의 마지막 스테이지 5-14 「노티아의 편지」 클리어.',
         zh: '解锁条件：通关起源剧情第二季普通难度第5区域的最终关卡5-14「诺缇亚的信」。',
-        fr: "Condition de déblocage : clear le stage 5-14 (Lettre de Notia) de l'Origin Story Season 2 en Normal, dernier stage de l'Area 5.",
+        fr: "Condition de déblocage : clear le stage 5-14 (Lettre de Notia) de la saison 2 de l'Histoire d'origine en Normal, dernier stage de l'Area 5.",
         es: 'Condición de desbloqueo: completa la fase 5-14 (Carta de Notia) de Origin Story Season 2 Normal, la última fase del Area 5.',
       },
       schedule: {
