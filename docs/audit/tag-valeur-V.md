@@ -17,8 +17,9 @@ fait partie de l'entrée du registre, pas du texte.
 
 ## Tables lisibles au départ (liste fermée)
 
-`transcend.json`, `hero-growth.json`, `equipment/enhance.json`, `equipment/breakLimits.json` (13 clés au 13/12, chacune
-avec le guide et la ligne qui citent le fait). Les autres de la colonne « facile » (`reward-tables.json`,
+`transcend.json`, `hero-growth.json`, `equipment/enhance.json` (dont `subOptionLevels`), `equipment/breakLimits.json`,
+`game-config.json`, `ether-income.json`, `stamina-costs.json`, `recruit.json` (43 clés au 13/12, chacune avec le guide et
+la ligne qui citent le fait). Les autres de la colonne « facile » (`reward-tables.json`,
 `progression.json`) entreront avec un premier fait réel. `unlock-content.json` a déjà son tag `{U/…}`.
 
 ## Registre et rendu

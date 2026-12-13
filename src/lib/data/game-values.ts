@@ -217,10 +217,10 @@ export const GAME_VALUES: Record<string, GameValue> = {
   },
 
   // --- Coûts en Stamina (stamina-costs.json), guide daily-stamina/labels.ts ---
-  // Special Request : les modes sont nommés par leur identifiant de table, le nom
-  // de mode reste à identifier (docs/audit/sources-faits-du-jeu.md, famille 2).
-  // Stage 12 de DM_RAID_1, trois boss (« 36 Stamina per 3 bosses ») : :172.
-  'special-request-1-stage-12-stamina-3-runs': {
+  // Special Request : DM_RAID_1 = « Special Request: Ecology Study » (SYS_RAID_1_TITLE),
+  // les boss d'armure (CLG_Raid_Armor_*), R-107. Stage 12, trois boss
+  // (« Farm Stage 12 Armor Bosses… Costs 36 Stamina per 3 bosses ») : :164, :172.
+  'special-request-ecology-study-stage-12-stamina-3-runs': {
     get: () => {
       const v = specialRequestStamina('DM_RAID_1', 12);
       return v === undefined ? undefined : v * 3;
@@ -235,13 +235,14 @@ export const GAME_VALUES: Record<string, GameValue> = {
     format: 'number',
   },
   // Irregular Pursuit, Very Hard, par tentative sur un même boss : :92 (« 20 Stamina/run »
-  // ne vaut que pour une tentative sur trois, R-102). owner = qui a trouvé le boss.
-  'irregular-pursuit-very-hard-owner-1': pursuitVeryHard('owner', 0),
-  'irregular-pursuit-very-hard-owner-2': pursuitVeryHard('owner', 1),
-  'irregular-pursuit-very-hard-owner-3': pursuitVeryHard('owner', 2),
-  'irregular-pursuit-very-hard-join-1': pursuitVeryHard('join', 0),
-  'irregular-pursuit-very-hard-join-2': pursuitVeryHard('join', 1),
-  'irregular-pursuit-very-hard-join-3': pursuitVeryHard('join', 2),
+  // ne vaut que pour une tentative sur trois, R-102). finder = qui a trouvé le boss, sa
+  // première tentative est gratuite (finder-attempt-1 vaut 0) ; joiner = qui le rejoint.
+  'irregular-pursuit-very-hard-finder-attempt-1': pursuitVeryHard('owner', 0),
+  'irregular-pursuit-very-hard-finder-attempt-2': pursuitVeryHard('owner', 1),
+  'irregular-pursuit-very-hard-finder-attempt-3': pursuitVeryHard('owner', 2),
+  'irregular-pursuit-very-hard-joiner-attempt-1': pursuitVeryHard('join', 0),
+  'irregular-pursuit-very-hard-joiner-attempt-2': pursuitVeryHard('join', 1),
+  'irregular-pursuit-very-hard-joiner-attempt-3': pursuitVeryHard('join', 2),
   // Boss limités de Story Hard, par chapitre et par jour (coût × limite) : :291
   // (« 50 Stamina/chapter », faux en saison 4, R-100). Saisons 1 à 3, puis 4.
   'story-hard-boss-chapter-stamina': {
@@ -250,11 +251,11 @@ export const GAME_VALUES: Record<string, GameValue> = {
   },
   'story-hard-boss-chapter-stamina-s4': { get: () => storyHardChapter(4), format: 'number' },
   // Total par jour d'une saison (coût × limite × chapitres) : pour :291 quand le texte changera.
-  'story-hard-boss-daily-stamina': {
+  'story-hard-boss-daily-stamina-per-season': {
     get: () => commonOf(STORY_HARD_EARLY_SEASONS.map(storyHardDaily)),
     format: 'number',
   },
-  'story-hard-boss-daily-stamina-s4': { get: () => storyHardDaily(4), format: 'number' },
+  'story-hard-boss-daily-stamina-per-season-s4': { get: () => storyHardDaily(4), format: 'number' },
 
   // --- Recrutement (recruit.json), guide banner-mileage/labels.ts ---------
   // Le seuil du mileage (200, 150) est déjà lu par le guide (index.tsx, `mileageCost`) : pas de clé.
@@ -280,15 +281,15 @@ export const GAME_VALUES: Record<string, GameValue> = {
   },
 
   // --- Sous-stats (equipment/enhance.json, subOptionLevels), gear/labels.ts ---
-  // Segments jaunes max d'une sous-stat (4) : :244. Le 4/4/3/3 de certaines
+  // Plafond de segments jaunes au tirage (4/3/3/3) : 3 pour les sous-stats autres que la
+  // première (:244, :252) ; 4 pour une seule sous-stat (:244). Le 4/4/3/3 de certaines
   // récompenses n'est pas une règle et reste tapé.
-  'gear-substat-max-yellow': {
-    get: () => getEnhanceRules().subOptionLevels?.maxYellow,
+  'gear-substat-yellow-cap': {
+    get: () => getEnhanceRules().subOptionLevels?.randomCap.at(-1),
     format: 'number',
   },
-  // Plafond au tirage des autres sous-stats (4/3/3/3 → 3) : :244, :252.
-  'gear-substat-random-cap': {
-    get: () => getEnhanceRules().subOptionLevels?.randomCap.at(-1),
+  'gear-substat-yellow-cap-best': {
+    get: () => getEnhanceRules().subOptionLevels?.maxYellow,
     format: 'number',
   },
 };
