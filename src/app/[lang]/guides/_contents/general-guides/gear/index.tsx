@@ -852,7 +852,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
 
       <Card>
         <Heading n={4}>{L(LABELS.chaos_obtainTitle)}</Heading>
-        <Prose>{L(LABELS.chaos_obtainRift)}</Prose>
+        <Prose>{P(LABELS.chaos_obtainRift)}</Prose>
       </Card>
     </div>
   );
