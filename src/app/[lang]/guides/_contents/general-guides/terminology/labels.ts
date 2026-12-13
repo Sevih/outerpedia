@@ -1042,8 +1042,8 @@ export const LABELS = {
     jp: '装備を落とすボスで、生態調査と正体究明の2系統があります。ステージ10をクリアすると、6★装備だけが落ちるようになります。',
     kr: '장비를 주는 보스들로, 생태 조사와 정체 규명 두 계열이 있습니다. 스테이지 10을 클리어하면 6★ 장비만 드롭합니다.',
     zh: '掉落装备的首领，分为生态调查和查清身份两类。通关第10阶段后，只会掉落6★装备。',
-    fr: 'Les boss à gear, en deux familles : Ecology Study et Identification. Une fois leur stage 10 terminé, ils ne donnent plus que du gear 6★.',
-    es: 'Los jefes de gear, en dos familias: Estudio de ecología e Identificación. Una vez superado su stage 10, solo sueltan gear de 6★.',
+    fr: 'Les boss à gear, en deux familles : Étude écologique et Identification. Une fois leur stage 10 terminé, ils ne donnent plus que du gear 6★.',
+    es: 'Los jefes de gear, en dos familias: Estudio ecológico e Identificación. Una vez superado su stage 10, solo sueltan gear de 6★.',
   },
   mDs: {
     en: 'An endgame score mode: a different boss each day from Wednesday to Sunday, with no daily entry limit: each new daily best adds its gain to your total score. It is the main source of Limit Break and +{V/gear-singularity-max-enhance} gear materials.',
