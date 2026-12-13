@@ -46,7 +46,7 @@ export const LABELS = {
     kr: '아래 항목은 모두 일괄 소탕 창에서 소탕합니다. 콘텐츠마다 탭이 있습니다: 특별 의뢰 : 정체 규명, 스토리 하드, 선택으로 특별 의뢰 : 생태 조사.',
     zh: '以下内容都在批量扫荡窗口中扫荡，每项内容一个标签页：特别委托：查清身份、剧情困难，以及可选的特别委托：生态调查。',
     fr: 'Tout ce qui suit se balaie depuis la fenêtre Tout balayer, un onglet par contenu : Demande spéciale : Identification, Story Hard et, en option, Demande spéciale : Étude écologique.',
-    es: 'Todo lo de abajo se barre desde la ventana Barrido Total, una pestaña por contenido: Encargo esp.: Identificación, Hist. difícil y, opcionalmente, Encargo esp.: Estudio ecología.',
+    es: 'Todo lo de abajo se barre desde la ventana Barrido Total, una pestaña por contenido: Encargo especial: Identificación, Hist. difícil y, opcionalmente, Encargo especial: Estudio ecológico.',
   },
   sweep_optional: {
     en: 'Optional',
@@ -267,7 +267,7 @@ export const SWEEP_ROWS: SweepRow[] = [
       kr: '특별 의뢰 : 정체 규명 (13단계)',
       zh: '特别委托：查清身份(第13关)',
       fr: 'Demande spéciale : Identification (Stage 13)',
-      es: 'Encargo esp.: Identificación (Etapa 13)',
+      es: 'Encargo especial: Identificación (Etapa 13)',
     },
     cost: {
       en: '{V/special-request-stage-13-daily-stamina} {I-I/Stamina}/day ({V/special-request-stage-13-stamina}/run)',
@@ -322,7 +322,7 @@ export const SWEEP_OPTIONAL: SweepRow = {
     kr: '특별 의뢰 : 생태 조사 (13단계)',
     zh: '特别委托：生态调查(第13关)',
     fr: 'Demande spéciale : Étude écologique (Stage 13)',
-    es: 'Encargo esp.: Estudio ecología (Etapa 13)',
+    es: 'Encargo especial: Estudio ecológico (Etapa 13)',
   },
   cost: {
     en: '{V/special-request-stage-13-daily-stamina} {I-I/Stamina}/day ({V/special-request-stage-13-stamina}/run)',
