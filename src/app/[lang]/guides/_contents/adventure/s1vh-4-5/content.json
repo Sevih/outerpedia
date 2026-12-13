@@ -13,15 +13,15 @@
       "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Earth}の単一属性チームを組むことをお勧めします。",
       "kr": "이 보스는 트럭에 치는 듯한 강력한 타격을 가하므로, 단일 {E/Earth} 팀을 구성하는 것이 좋습니다.",
       "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Earth}队伍。",
-      "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Earth}.",
+      "fr": "Ce boss frappe très fort, c'est pourquoi il est recommandé d'opter pour une équipe mono-{E/Earth}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo compuesto exclusivamente por personajes de {E/Earth}."
     },
     {
-      "en": "He deals 20% more damage for each buff he carries, every critical hit you land on him grant him {B/BT_STAT|ST_PIERCE_POWER_RATE}  and his S1 grants him 50% Priority while he is buffed: remove his buffs with {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF}, or prevent them with {D/BT_SEALED}.",
-      "jp": "このキャラクターは、付与されているバフ1つにつき与えるダメージが20%増加する。また、このキャラクターにクリティカルヒットを決めると、{B/BT_STAT|ST_PIERCE_POWER_RATE}が付与され、バフが付与されている間はS1の発動時に50%の優先度を得る。{D/BT_REMOVE_BUFF}や{D/BT_STEAL_BUFF}でバフを解除するか、{D/BT_SEALED}でバフの付与を防ぐこと。",
-      "kr": "이 적에게 적용된 버프 하나당 입히는 피해가 20% 증가하며, 적에게 치명타를 적중시킬 때마다 {B/BT_STAT|ST_PIERCE_POWER_RATE} 효과가 부여되고, 버프가 적용된 상태에서는 S1 스킬 사용 시 50%의 우선 공격권을 얻습니다. {D/BT_REMOVE_BUFF}나 {D/BT_STEAL_BUFF}로 버프를 제거하거나, {D/BT_SEALED}로 버프 적용을 막으세요.",
-      "zh": "他每拥有一个增益效果，造成的伤害就会增加20%；你对他造成的每次暴击都会使他获得{B/BT_STAT|ST_PIERCE_POWER_RATE}；当他处于增益状态时，他的S1技能会获得50%的优先级：可通过{D/BT_REMOVE_BUFF}或{D/BT_STEAL_BUFF}移除他的增益效果，或通过{D/BT_SEALED}来阻止其获得增益效果。",
-      "fr": "Il inflige 20 % de dégâts supplémentaires pour chaque bonus dont il bénéficie ; chaque coup critique que vous lui portez lui confère une {B/BT_STAT|ST_PIERCE_POWER_RATE} et son S1 lui confère 50 % de priorité tant qu’il bénéficie d’un bonus : supprimez ses bonus avec {D/BT_REMOVE_BUFF} ou {D/BT_STEAL_BUFF}, ou empêchez-les avec {D/BT_SEALED}.",
+      "en": "He deals 20% more damage for each buff he carries, every critical hit you land on him grants him {B/BT_STAT|ST_PIERCE_POWER_RATE}, and his S1 grants him 50% Priority while he is buffed: remove his buffs with {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF}, or prevent them with {D/BT_SEALED}.",
+      "jp": "このキャラクターは、付与されているバフ1つにつき与えるダメージが20%増加し、彼にクリティカルヒットを決めると{B/BT_STAT|ST_PIERCE_POWER_RATE}が得られ、バフが付与されている間はS1の使用時に50%の優先度を獲得します。{D/BT_REMOVE_BUFF}や{D/BT_STEAL_BUFF}でバフを解除するか、{D/BT_SEALED}でバフの付与を防ぐ必要があります。",
+      "kr": "이 적에게 적용된 버프 하나당 입히는 피해가 20% 증가하며, 플레이어가 이 적에게 치명타를 적중시킬 때마다 {B/BT_STAT|ST_PIERCE_POWER_RATE} 효과가 부여됩니다. 또한 버프가 적용된 상태에서 S1을 사용하면 50%의 우선 공격권을 얻습니다. {D/BT_REMOVE_BUFF}나 {D/BT_STEAL_BUFF}로 버프를 제거하거나, {D/BT_SEALED}로 버프 적용을 막으세요.",
+      "zh": "他每拥有一个增益效果，造成的伤害就会增加20%；你对他造成的每次暴击都会使他的{B/BT_STAT|ST_PIERCE_POWER_RATE}提升；当他处于增益状态时，他的S1技能会获得50%的优先级：使用{D/BT_REMOVE_BUFF}或{D/BT_STEAL_BUFF}移除他的增益效果，或使用{D/BT_SEALED}阻止他获得增益效果。",
+      "fr": "Il inflige 20 % de dégâts supplémentaires pour chaque bonus dont il bénéficie ; chaque coup critique que vous lui portez lui confère une {B/BT_STAT|ST_PIERCE_POWER_RATE} ; et sa compétence S1 lui confère 50 % de priorité tant qu’il bénéficie d’un bonus : supprimez ses bonus avec {D/BT_REMOVE_BUFF} ou {D/BT_STEAL_BUFF}, ou empêchez-les avec {D/BT_SEALED}.",
       "es": "Inflige un 20 % más de daño por cada mejora que tenga; cada golpe crítico que le asestes le otorga {B/BT_STAT|ST_PIERCE_POWER_RATE}, y su S1 le otorga un 50 % de prioridad mientras tenga mejoras: elimina sus mejoras con {D/BT_REMOVE_BUFF} o {D/BT_STEAL_BUFF}, o evítalas con {D/BT_SEALED}."
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Earth} characters. The extra {D/BT_WG_DMG} should help.",
-      "jp": "ダメージは問題ではなく、ボスの体力を削り切ることが課題である場合は、{E/Earth}のキャラクターには{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
+      "jp": "ダメージは問題ではなく、ボスの体力を削り切ることが課題の場合は、{E/Earth}のキャラクターには{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
       "kr": "데미지는 문제가 되지 않지만 보스를 처치하는 데 어려움을 겪는다면, {E/Earth} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
       "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Earth}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
       "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages de {E/Earth}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
@@ -56,7 +56,7 @@
     {
       "characters": ["Resonance Hanbyul Lee"],
       "reason": {
-        "en": "Her {SK/Resonance Hanbyul Lee|S3} {D/BT_STEAL_BUFF} from the enemy with the highest Attack and inflicts {D/BT_SEALED} on all enemies, and her Dual Attacks also applies {D/BT_STEAL_BUFF}.",
+        "en": "Her {SK/Resonance Hanbyul Lee|S3} applies {D/BT_STEAL_BUFF} to the enemy with the highest Attack and inflicts {D/BT_SEALED} on all enemies, and her Dual Attacks also apply {D/BT_STEAL_BUFF}.",
         "jp": "彼女の{SK/Resonance Hanbyul Lee|S3}は、攻撃力が最も高い敵から{D/BT_STEAL_BUFF}を行い、すべての敵に{D/BT_SEALED}を付与するほか、彼女の「デュアルアタック」も{D/BT_STEAL_BUFF}を適用する。",
         "kr": "그녀의 {SK/Resonance Hanbyul Lee|S3}은 공격력이 가장 높은 적에게서 {D/BT_STEAL_BUFF}을 빼앗고 모든 적에게 {D/BT_SEALED}를 부여하며, 그녀의 ‘Dual Attacks’도 {D/BT_STEAL_BUFF}을 적용합니다.",
         "zh": "她的{SK/Resonance Hanbyul Lee|S3}技能会从攻击力最高的敌人身上{D/BT_STEAL_BUFF}，并对所有敌人施加{D/BT_SEALED}；此外，她的“双重攻击”技能也会{D/BT_STEAL_BUFF}。",
@@ -107,7 +107,7 @@
         "Heatwave Cop Delta"
       ],
       "reason": {
-        "en": "{E/Earth} dps options",
+        "en": "{E/Earth} DPS options.",
         "jp": "{E/Earth}のDPSオプション",
         "kr": "{E/Earth} DPS 옵션",
         "zh": "{E/Earth}的输出选择",
