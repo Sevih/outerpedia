@@ -19,7 +19,7 @@ export const LABELS = {
   introPara1: {
     en: 'Spending {I-I/Stamina} efficiently is one of the most important things you can do to progress in this game — especially if you plan to play long-term.',
     jp: '{I-I/Stamina}を効率的に使うことは、このゲームで進行する上で最も重要なことの一つです — 特に長期的にプレイする予定なら。',
-    kr: '{I-I/Stamina}를 효율적으로 사용하는 것은 이 게임에서 성장하는 데 가장 중요한 일 중 하나입니다 — 특히 장기 플레이를 계획한다면.',
+    kr: '{I-I/Stamina}을 효율적으로 사용하는 것은 이 게임에서 성장하는 데 가장 중요한 일 중 하나입니다 — 특히 장기 플레이를 계획한다면.',
     zh: '高效使用{I-I/Stamina}是游戏中最重要的事情之一 — 尤其是如果你计划长期游玩。',
     fr: "Dépenser la {I-I/Stamina} efficacement est l'une des choses les plus importantes pour progresser dans ce jeu, surtout si vous comptez jouer sur le long terme.",
     es: 'Gastar {I-I/Stamina} de manera eficiente es una de las cosas más importantes que puedes hacer para progresar en este juego, especialmente si planeas jugar a largo plazo.',
@@ -27,7 +27,7 @@ export const LABELS = {
   introPara2: {
     en: "Here's a list of daily priorities to help you spend your {I-I/Stamina} wisely and keep resources flowing into your account:",
     jp: '以下は{I-I/Stamina}を賢く使い、アカウントにリソースを流し続けるための毎日の優先事項リストです：',
-    kr: '다음은 {I-I/Stamina}를 현명하게 사용하고 계정에 지속적으로 자원을 확보하기 위한 일일 우선순위 목록입니다:',
+    kr: '다음은 {I-I/Stamina}을 현명하게 사용하고 계정에 지속적으로 자원을 확보하기 위한 일일 우선순위 목록입니다:',
     zh: '以下是帮助你明智使用{I-I/Stamina}并持续获取资源的每日优先事项列表：',
     fr: 'Voici une liste de priorités quotidiennes pour vous aider à dépenser votre {I-I/Stamina} judicieusement et à garder un flux constant de ressources sur votre compte :',
     es: 'Aquí tienes una lista de prioridades diarias para ayudarte a gastar tu {I-I/Stamina} sabiamente y mantener recursos fluyendo hacia tu cuenta:',
@@ -99,7 +99,7 @@ export const LABELS = {
   body_irregularBossesAttempts: {
     en: 'Pursuit, Very Hard: the 1st, 2nd and 3rd attempts on a boss cost {V/irregular-pursuit-very-hard-finder-attempt-1}, {V/irregular-pursuit-very-hard-finder-attempt-2} and {V/irregular-pursuit-very-hard-finder-attempt-3} {I-I/Stamina} for the player who found it, {V/irregular-pursuit-very-hard-joiner-attempt-1}, {V/irregular-pursuit-very-hard-joiner-attempt-2} and {V/irregular-pursuit-very-hard-joiner-attempt-3} for a player who joins.',
     jp: '追跡・ベリーハード：同じボスへの1回目・2回目・3回目の挑戦は、ボスを見つけたプレイヤーが{V/irregular-pursuit-very-hard-finder-attempt-1}・{V/irregular-pursuit-very-hard-finder-attempt-2}・{V/irregular-pursuit-very-hard-finder-attempt-3}{I-I/Stamina}、参加したプレイヤーが{V/irregular-pursuit-very-hard-joiner-attempt-1}・{V/irregular-pursuit-very-hard-joiner-attempt-2}・{V/irregular-pursuit-very-hard-joiner-attempt-3}{I-I/Stamina}を消費します。',
-    kr: '추적·베리 하드: 같은 보스에 대한 1회차·2회차·3회차 도전은 보스를 발견한 플레이어가 {V/irregular-pursuit-very-hard-finder-attempt-1}·{V/irregular-pursuit-very-hard-finder-attempt-2}·{V/irregular-pursuit-very-hard-finder-attempt-3}{I-I/Stamina}, 참여한 플레이어가 {V/irregular-pursuit-very-hard-joiner-attempt-1}·{V/irregular-pursuit-very-hard-joiner-attempt-2}·{V/irregular-pursuit-very-hard-joiner-attempt-3}{I-I/Stamina}를 소모합니다.',
+    kr: '추적·베리 하드: 같은 보스에 대한 1회차·2회차·3회차 도전은 보스를 발견한 플레이어가 {V/irregular-pursuit-very-hard-finder-attempt-1}·{V/irregular-pursuit-very-hard-finder-attempt-2}·{V/irregular-pursuit-very-hard-finder-attempt-3}{I-I/Stamina}, 참여한 플레이어가 {V/irregular-pursuit-very-hard-joiner-attempt-1}·{V/irregular-pursuit-very-hard-joiner-attempt-2}·{V/irregular-pursuit-very-hard-joiner-attempt-3}{I-I/Stamina}을 소모합니다.',
     zh: '追踪·超难：同一个Boss的第1、2、3次挑战，发现Boss的玩家分别消耗{V/irregular-pursuit-very-hard-finder-attempt-1}、{V/irregular-pursuit-very-hard-finder-attempt-2}、{V/irregular-pursuit-very-hard-finder-attempt-3}{I-I/Stamina}，参与的玩家分别消耗{V/irregular-pursuit-very-hard-joiner-attempt-1}、{V/irregular-pursuit-very-hard-joiner-attempt-2}、{V/irregular-pursuit-very-hard-joiner-attempt-3}{I-I/Stamina}。',
     fr: "Pursuit, Very Hard : les 1re, 2e et 3e tentatives sur un boss coûtent {V/irregular-pursuit-very-hard-finder-attempt-1}, {V/irregular-pursuit-very-hard-finder-attempt-2} et {V/irregular-pursuit-very-hard-finder-attempt-3} {I-I/Stamina} au joueur qui l'a trouvé, {V/irregular-pursuit-very-hard-joiner-attempt-1}, {V/irregular-pursuit-very-hard-joiner-attempt-2} et {V/irregular-pursuit-very-hard-joiner-attempt-3} à un joueur qui le rejoint.",
     es: 'Persecución, Muy Difícil: el 1.er, 2.º y 3.er intento contra un jefe cuestan {V/irregular-pursuit-very-hard-finder-attempt-1}, {V/irregular-pursuit-very-hard-finder-attempt-2} y {V/irregular-pursuit-very-hard-finder-attempt-3} {I-I/Stamina} al jugador que lo encontró, y {V/irregular-pursuit-very-hard-joiner-attempt-1}, {V/irregular-pursuit-very-hard-joiner-attempt-2} y {V/irregular-pursuit-very-hard-joiner-attempt-3} a un jugador que se une.',
