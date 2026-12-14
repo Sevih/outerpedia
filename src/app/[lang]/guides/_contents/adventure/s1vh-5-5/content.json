@@ -1,12 +1,108 @@
 {
   "intro": {
-    "en": "Chimera is {E/Earth}: {E/Fire} heroes deal 50% more damage to it, and it deals 100% less damage to them. I'm Fading inflicts {D/BT_DOT_POISON} on all enemies for 4 turns (cannot be dispelled), and it deals 100% more damage to Poisoned enemies while ignoring 40% of their Defense. Its skills restore its Health, and defeating an enemy resets Itchy Tasty. It is immune to damage over time. Collapsing Dimension: its Attack rises by 5% each turn (reset on Break), all enemies gain Priority 40% less efficiently, and it gains 5% Priority after each enemy action. At 40% Health or less, its attacks no longer trigger Counterattack, Revenge or Agile Response. Damage it takes from Curse and from Fixed Damage is capped at 20000 each. Every 3 turns it becomes Enraged: its Enraged Ultimate dispels all buffs and inflicts {D/BT_SEALED} on all enemies, ignoring Resilience.",
-    "jp": "キメラは{E/Earth}です。{E/Fire}のヒーローから受けるダメージが50%UPし、そのヒーローに与えるダメージは100%DOWNします。私が消えていくは敵全体に4ターンの{D/BT_DOT_POISON}を付与し（解除不可）、毒状態の敵には100%の追加ダメージを与え、防御力を40%無視します。スキルで自身のHPを回復し、敵を倒すとかゆイ、オいしイがリセットされます。持続ダメージを無効にします。崩壊する次元：毎ターン攻撃力が5%UPし（ブレイクでリセット）、敵全体の行動ゲージ増加効率が40%DOWNし、敵の行動終了時に自分の行動ゲージが5%UPします。自分のHPが40%以下の間、その攻撃で反撃・復讐・迅速対応が発動しません。呪いと固定ダメージで受けるダメージは、それぞれ20000が上限です。3ターンごとに狂暴化し、狂暴化必殺スキルで敵全体の強化効果をすべて解除して{D/BT_SEALED}を付与します（効果抵抗無視）。",
-    "kr": "키메라은(는) {E/Earth}입니다. {E/Fire} 영웅에게 받는 피해가 50% 증가하고, 그 영웅에게 주는 피해는 100% 감소합니다. 내가 사라져가는 적 전체에 4턴 동안 {D/BT_DOT_POISON}을 부여하며(해제 불가), 중독 상태의 적에게 100% 추가 피해를 주고 방어력을 40% 무시합니다. 스킬로 자신의 HP를 회복하며, 적을 처치하면 가려워맛있어가 초기화됩니다. 지속 피해에 면역입니다. 붕괴하는 차원: 매 턴 공격력이 5% 증가하고(브레이크 시 초기화), 적 전체의 행동 게이지 효율이 40% 감소하며, 적이 행동을 마칠 때마다 자신의 행동 게이지가 5% 증가합니다. 자신의 체력이 40% 이하인 동안에는 그 공격에 반격/복수/신속대응이 발생하지 않습니다. 저주 및 고정 피해로 받는 피해는 각각 20000을 넘지 않습니다. 3턴마다 광폭화하며, 광폭화 필살기로 적 전체의 강화 효과를 모두 해제하고 {D/BT_SEALED}를 부여합니다(효과 저항 무시).",
-    "zh": "奇美拉为{E/Earth}：受到{E/Fire}英雄造成的伤害提升50%，对其造成的伤害降低100%。我要消失了对所有敌人施加4回合的{D/BT_DOT_POISON}（无法解除），并对中毒的敌人造成100%额外伤害、无视其40%的防御力。技能会恢复自身生命值，击败敌人时好痒，真好吃冷却重置。免疫持续伤害。崩塌的次元：每回合攻击力提高5%（破防时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。每3回合进入狂暴化，狂暴化必杀技会解除所有敌人的全部强化效果并施加{D/BT_SEALED}（无视效果抵抗）。",
-    "fr": "La Chimère est {E/Earth} : les Héros {E/Fire} lui infligent 50 % de dégâts en plus, et elle leur inflige 100 % de dégâts en moins. Je suis Fading inflige {D/BT_DOT_POISON} à tous les ennemis pendant 4 tours (indissipable), et elle inflige 100 % de dégâts en plus aux ennemis empoisonnés en ignorant 40 % de leur Défense. Ses compétences lui rendent des PV, et éliminer un ennemi réinitialise - Démangeaisons. Elle est immunisée aux dégâts sur la durée. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand elle est Brisée), tous les ennemis gagnent leur Priorité 40 % moins vite, et elle gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'elle subit sont plafonnés à 20000 chacun. Tous les 3 tours, elle entre en Rage : sa compétence ultime en rage dissipe tous les buffs et inflige {D/BT_SEALED} à tous les ennemis, en ignorant la Résilience.",
-    "es": "La Quimera es {E/Earth}: los héroes {E/Fire} le infligen un 50% más de daño y ella les inflige un 100% menos de daño. Me desvanezco aplica {D/BT_DOT_POISON} a todos los enemigos durante 4 turnos (no se puede disipar), e inflige un 100% más de daño a los enemigos envenenados ignorando el 40% de su Defensa. Sus habilidades le restauran Vida, y derrotar a un enemigo reinicia Picazón Sabrosa. Es inmune al daño en el tiempo. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia disipa todos los buffs y aplica {D/BT_SEALED} a todos los enemigos, ignorando la RES."
+    "en": "Chimera is {E/Earth}: {E/Fire} heroes deal 50% more damage to it, and it deals 100% less damage to them. I'm Fading inflicts {D/BT_DOT_POISON} on all enemies for 4 turns (cannot be dispelled), and it deals 100% more damage to Poisoned enemies while ignoring 40% of their Defense. Its skills restore its Health, and defeating an enemy resets Itchy Tasty. It is immune to damage over time. Collapsing Dimension: its Attack rises by 5% each turn (reset on Break), all enemies gain Priority 40% less efficiently, and it gains 5% Priority after each enemy action. At 40% Health or less, its attacks no longer trigger Counterattack, Revenge or Agile Response. Damage it takes from Curse and from Fixed Damage is capped at 20000 each.",
+    "jp": "キメラは{E/Earth}です：火属性のヒーローは、この敵に対して50%追加のダメージを与え、この敵は{E/Fire}のヒーローに対して与えるダメージが100%減少します。私が消えていくは、すべての敵に4ターン間{D/BT_DOT_POISON}状態を付与し（解除不可）、中毒状態の敵に対しては100%追加のダメージを与え、その防御力の40%を無視します。 そのスキルはHPを回復させ、敵を倒すとかゆイ、オいしイがリセットされる。持続ダメージには耐性がある。崩壊する次元：毎ターン攻撃力が5%上昇し（ブレイク時にリセット）、すべての敵の優先度獲得効率が40%低下し、敵が行動するたびに自身の優先度が5%上昇する。 HPが40%以下になると、その攻撃は「カウンターアタック」「リベンジ」「アジャイル・レスポンス」を発動しなくなる。呪いと固定ダメージによる被ダメージは、それぞれ20000が上限となる。",
+    "kr": "키메라는 {E/Earth}을 가지고 있습니다: 화속성 영웅은 이 몬스터에게 50% 더 많은 피해를 입히며, 이 몬스터는 {E/Fire} 영웅에게 입히는 피해가 100% 감소합니다. 내가 사라져가는 모든 적에게 4턴 동안 중독 상태를 부여하며(해제 불가), {D/BT_DOT_POISON} 상태인 적에게는 100% 더 많은 피해를 입히고, 해당 적의 방어력의 40%를 무시합니다. 이 유닛의 스킬은 체력을 회복시키며, 적을 처치하면 가려워맛있어 효과가 초기화됩니다. 지속 피해에 면역입니다. 붕괴하는 차원: 매 턴 공격력이 5%씩 상승하며(브레이크 시 초기화), 모든 적의 우선순위 획득 효율이 40% 감소하고, 적의 행동이 끝날 때마다 이 유닛의 우선순위가 5% 증가합니다. 체력이 40% 이하일 때, 이 유닛의 공격은 더 이상 ‘반격’, ‘복수’ 또는 ‘민첩한 대응’을 발동시키지 않습니다. 저주와 고정 피해로 받는 피해는 각각 20,000으로 상한이 정해져 있습니다.",
+    "zh": "奇美拉属于{E/Earth}：火属性英雄对其造成的伤害提高50%，而它对{E/Fire}英雄造成的伤害降低100%。我要消失了会使所有敌人{D/BT_DOT_POISON}4回合（无法驱散），并对中毒敌人造成额外100%的伤害，同时无视其40%的防御值。 其技能可恢复生命值，击败敌人会重置好痒，真好吃效果。它对持续伤害免疫。崩塌的次元：每回合攻击力提升5%（破防时重置），所有敌人获得优先级的效率降低40%，且每当敌人行动一次，它便获得5%的优先级。 当生命值降至40%或以下时，其攻击将不再触发“反击”、“复仇”或“敏捷反击”。其受到的诅咒伤害和固定伤害上限均为20000。",
+    "fr": "Chimère est de {E/Earth} : les héros de {E/Fire} lui infligent 50 % de dégâts supplémentaires, et elle leur inflige 100 % de dégâts en moins. Je suis Fading. inflige l'effet {D/BT_DOT_POISON} à tous les ennemis pendant 4 tours (cet effet ne peut pas être dissipé), et elle inflige 100 % de dégâts supplémentaires aux ennemis empoisonnés tout en ignorant 40 % de leur Défense. Ses compétences restaurent sa Santé, et vaincre un ennemi réinitialise - Démangeaisons.. Elle est immunisée contre les dégâts sur la durée. Dimension en train de s'effondrer : son Attaque augmente de 5 % à chaque tour (réinitialisation lors d'une Rupture), tous les ennemis gagnent de la Priorité 40 % moins efficacement, et elle gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus « Contre-attaque », « Vengeance » ni « Réponse agile ». Les dégâts qu’il subit provenant des « Malédictions » et des « Dégâts fixes » sont plafonnés à 20 000 chacun.",
+    "es": "Quimera es {E/Earth}: los héroes de {E/Fire} le infligen un 50 % más de daño, y ella les inflige un 100 % menos de daño. Me desvanezco inflige {D/BT_DOT_POISON} a todos los enemigos durante 4 turnos (no se puede disipar), y le inflige un 100 % más de daño a los enemigos envenenados, al tiempo que ignora el 40 % de su Defensa. Sus habilidades le restauran la Salud, y al derrotar a un enemigo se reinicia Picazón Sabrosa. Es inmune al daño prolongado. Dimensión en colapso: su Ataque aumenta un 5 % cada turno (se reinicia al romperse), todos los enemigos obtienen Prioridad un 40 % menos eficazmente, y ella gana un 5 % de Prioridad tras cada acción enemiga. Con un 40 % de salud o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta ágil. El daño que recibe por maldición y por daño fijo tiene un límite de 20 000 en cada caso."
   },
+  "tips": [
+    {
+      "en": "This boss hits like a truck, so a mono {E/Fire} team is recommended.",
+      "jp": "このボスの攻撃はトラックのように強烈なので、{E/Fire}の単一属性チームが推奨されます。",
+      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, 단일{E/Fire} 팀을 구성하는 것이 좋습니다.",
+      "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Fire}队伍。",
+      "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Fire}.",
+      "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda formar un equipo compuesto exclusivamente por personajes de tipo {E/Fire}."
+    },
+    {
+      "en": "His S2 inflicts {D/BT_DOT_POISON_IR} on all your characters for 4 turns, and he deals 100% more damage to Poisoned enemies while ignoring 40% of their Defense: use {B/BT_IMMUNE} to keep it off your team.",
+      "jp": "彼のS2は、味方キャラクター全員に4ターン間「中毒」状態を付与し、{D/BT_DOT_POISON_IR}状態の敵に対してはダメージが100%増加し、その防御力の40%を無視して攻撃します。{B/BT_IMMUNE}効果を使って、味方チームにこの状態が付かないようにしましょう。",
+      "kr": "이 캐릭터의 S2 스킬은 아군 전원에 4턴 동안 ‘중독’ 상태를 부여하며, {D/BT_DOT_POISON_IR} 상태인 적에게 100% 추가 피해를 주고 해당 적의 방어력을 40% 무시합니다. 아군 팀에 이 상태가 걸리지 않도록 {B/BT_IMMUNE}을 사용하세요.",
+      "zh": "他的S2技能会使你方所有角色{D/BT_DOT_POISON_IR}4回合，且他对中毒的敌人造成的伤害增加100%，同时无视其40%的防御力：使用{B/BT_IMMUNE}技能来防止我方队伍中招。",
+      "fr": "Sa compétence S2 inflige l'effet {D/BT_DOT_POISON_IR} à tous vos personnages pendant 4 tours, et il inflige 100 % de dégâts supplémentaires aux ennemis empoisonnés tout en ignorant 40 % de leur Défense : utilisez {B/BT_IMMUNE} pour protéger votre équipe de cet effet.",
+      "es": "Su S2 inflige {D/BT_DOT_POISON_IR} a todos tus personajes durante 4 turnos, y causa un 100 % más de daño a los enemigos envenenados, al tiempo que ignora el 40 % de su defensa: utiliza {B/BT_IMMUNE} para evitar que afecte a tu equipo."
+    },
+    {
+      "en": "His S2 and S3 restore his Health: {D/BT_SEALED_RECEIVE_HEAL} stops it.",
+      "jp": "彼のS2とS3はHPを回復させるが、{D/BT_SEALED_RECEIVE_HEAL}の効果により、その回復は阻止される。",
+      "kr": "그의 S2와 S3는 체력을 회복시켜 주지만, {D/BT_SEALED_RECEIVE_HEAL} 상태일 때는 효과가 적용되지 않습니다.",
+      "zh": "他的S2和S3技能可以恢复生命值：{D/BT_SEALED_RECEIVE_HEAL}效果会阻止这一效果。",
+      "fr": "Ses compétences S2 et S3 lui redonnent des points de vie : {D/BT_SEALED_RECEIVE_HEAL} les empêche d'agir.",
+      "es": "Sus habilidades S2 y S3 le restauran la salud: {D/BT_SEALED_RECEIVE_HEAL} lo impide."
+    },
+    {
+      "en": "Each time one of your characters dies, the cooldown of his S3 is reset and he heals again right away: keep everyone alive.",
+      "jp": "キャラクターが1人死ぬたびに、そのキャラクターのS3のクールダウンがリセットされ、すぐに再び回復を行うようになる。全員を生き残らせておこう。",
+      "kr": "캐릭터 중 하나가 죽을 때마다 해당 캐릭터의 S3 재사용 대기시간이 초기화되어 즉시 다시 체력을 회복합니다. 따라서 모든 캐릭터를 살아남게 하세요.",
+      "zh": "每当你的一名角色死亡时，该角色的S3技能冷却时间就会重置，并立即再次恢复生命值：务必让所有人存活下来。",
+      "fr": "À chaque fois qu'un de vos personnages meurt, le temps de recharge de sa compétence S3 est réinitialisé et il se soigne immédiatement : veillez à ce que tout le monde reste en vie.",
+      "es": "Cada vez que muera uno de tus personajes, el tiempo de recarga de su S3 se reinicia y vuelve a curarse al instante: mantén a todos con vida."
+    },
+    {
+      "en": "Every 3 turns his Enraged Ultimate inflicts {D/BUFF_REMOVAL} then {D/BT_SEALED_IR}, which can't be cleansed: break him before it lands.",
+      "jp": "3ターンごとに、彼の「激怒」アルティメットは{D/BUFF_REMOVAL}と{D/BT_SEALED_IR}を付与する。これらは浄化できないため、発動される前に彼を倒すこと。",
+      "kr": "3턴마다 발동하는 그의 ‘분노한’ 궁극기는 {D/BUFF_REMOVAL}와 {D/BT_SEALED_IR} 효과를 부여하며, 이 효과는 정화할 수 없습니다. 효과가 발동되기 전에 그를 제압하세요.",
+      "zh": "每3回合，他的“狂暴”终极技能会造成{D/BUFF_REMOVAL}效果，随后触发{D/BT_SEALED_IR}效果，且无法被净化：务必在他发动该技能前将其击溃。",
+      "fr": "Tous les 3 tours, son ultime « Enragé » inflige {D/BUFF_REMOVAL}, puis {D/BT_SEALED_IR}, qui ne peuvent pas être neutralisés : éliminez-le avant qu'il ne touche sa cible.",
+      "es": "Cada 3 turnos, su habilidad definitiva «Enfurecido» inflige primero el {D/BUFF_REMOVAL} y luego el {D/BT_SEALED_IR}, que no se pueden eliminar: derríbalo antes de que te afecten."
+    },
+    {
+      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Fire} characters. The extra {D/BT_WG_DMG} should help.",
+      "jp": "ダメージは問題にならないが、ボスの体力を削り切ることが難しい場合は、{E/Fire}のキャラクターには{I-T/Rogue's Charm}の代わりに{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
+      "kr": "데미지는 문제가 되지 않지만 보스의 방어력을 깰 수 없는 경우, {E/Fire} 캐릭터에게는 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Fire}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à briser la défense du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages de type {E/Fire}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
+      "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Fire}. El {D/BT_WG_DMG} adicional debería ayudarte."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Astei"],
+      "reason": {
+        "en": "The best {E/Fire} {C/Healer} option here: her {SK/Astei|S3} heals the whole team and grants {B/BT_IMMUNE}, which keeps the boss's {D/BT_DOT_POISON_IR} away.",
+        "jp": "ここでの{E/Fire}{C/Healer}のベストチョイスはこれだ。{SK/Astei|S3}はチーム全員を回復させ、{B/BT_IMMUNE}を付与するため、ボスの{D/BT_DOT_POISON_IR}を回避できる。",
+        "kr": "이곳에서 가장 좋은 {E/Fire} {C/Healer} 옵션은 바로 이것입니다. 그녀의 {SK/Astei|S3} 스킬은 팀 전체를 치유하고 {B/BT_IMMUNE}을 부여하여, 보스의 {D/BT_DOT_POISON_IR} 효과를 막아줍니다.",
+        "zh": "这里最强的{E/Fire}{C/Healer}选择：她的{SK/Astei|S3}技能能为全队恢复生命值并提供{B/BT_IMMUNE}效果，从而避免受到BOSS的{D/BT_DOT_POISON_IR}影响。",
+        "fr": "Le meilleur choix de {E/Fire}-{C/Healer} ici : sa {SK/Astei|S3} soigne toute l'équipe et confère l'{B/BT_IMMUNE}, ce qui permet d'éviter l'effet {D/BT_DOT_POISON_IR} du boss.",
+        "es": "La mejor opción de {E/Fire} {C/Healer} aquí: su habilidad {SK/Astei|S3} cura a todo el equipo y otorga {B/BT_IMMUNE}, lo que mantiene a raya el {D/BT_DOT_POISON_IR} del jefe."
+      }
+    },
+    {
+      "characters": ["Core Fusion Eternal", "Eternal"],
+      "reason": {
+        "en": "Their {SK/Core Fusion Eternal|S3} and {SK/Eternal|S3} can inflict {D/BT_SEALED_RECEIVE_HEAL} on all enemies, which stops the boss from healing, along with reduced Defense and Speed.",
+        "jp": "彼らの{SK/Core Fusion Eternal|S3}や{SK/Eternal|S3}は、すべての敵に{D/BT_SEALED_RECEIVE_HEAL}状態を付与することができ、これによりボスの回復を阻止するとともに、防御力と素早さを低下させる。",
+        "kr": "이들의 {SK/Core Fusion Eternal|S3}와 {SK/Eternal|S3}는 모든 적에게 {D/BT_SEALED_RECEIVE_HEAL} 상태를 부여할 수 있으며, 이로 인해 보스의 체력 회복이 차단되고 방어력과 속도가 감소합니다.",
+        "zh": "他们的{SK/Core Fusion Eternal|S3}和{SK/Eternal|S3}技能可对所有敌人造成{D/BT_SEALED_RECEIVE_HEAL}效果，该效果不仅会阻止BOSS恢复生命值，还会降低其防御力和速度。",
+        "fr": "Leurs attaques {SK/Core Fusion Eternal|S3} et {SK/Eternal|S3} peuvent infliger {D/BT_SEALED_RECEIVE_HEAL} à tous les ennemis, ce qui empêche le boss de se soigner et réduit sa Défense et sa Vitesse.",
+        "es": "Sus habilidades {SK/Core Fusion Eternal|S3} y {SK/Eternal|S3} pueden infligir el estado {D/BT_SEALED_RECEIVE_HEAL} a todos los enemigos, lo que impide que el jefe se cure, además de reducir su Defensa y su Velocidad."
+      }
+    },
+    {
+      "characters": ["Holy Night's Blessing Dianne", "Valentine"],
+      "reason": {
+        "en": "Team-wide buffs to boost your damage: {B/GIFT_OF_BUFFS} from {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} and {B/BT_STAT|ST_ATK} from {P/Valentine}.",
+        "jp": "チーム全体のダメージをアップさせるバフ：{B/GIFT_OF_BUFFS}（{P/Holy Night's Blessing Dianne}）、{B/BT_STAT|ST_CRITICAL_RATE}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}、そして{B/BT_STAT|ST_ATK}（{P/Valentine}）。",
+        "kr": "팀 전체의 대미지를 높여주는 버프: {B/GIFT_OF_BUFFS} ({P/Holy Night's Blessing Dianne} 제공), {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_STAT|ST_ATK} ({P/Valentine} 제공).",
+        "zh": "全队增益效果，助你提升伤害：来自{P/Holy Night's Blessing Dianne}的{B/GIFT_OF_BUFFS}，以及来自{P/Valentine}的{B/BT_STAT|ST_CRITICAL_RATE}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}和{B/BT_STAT|ST_ATK}。",
+        "fr": "Des bonus applicables à toute l'équipe pour augmenter vos dégâts : {B/GIFT_OF_BUFFS} de la {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} et {B/BT_STAT|ST_ATK} de {P/Valentine}.",
+        "es": "Mejoras para todo el equipo que aumentan tu daño: {B/GIFT_OF_BUFFS} de {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} y {B/BT_STAT|ST_ATK} de {P/Valentine}."
+      }
+    },
+    {
+      "characters": ["Midnight Rush Skadi", "Bell Cranel", "Titia", "Eris", "Aer", "Bryn"],
+      "reason": {
+        "en": "{E/Fire} DPS options.",
+        "jp": "{E/Fire}のDPS選択肢。",
+        "kr": "{E/Fire} DPS 선택지.",
+        "zh": "{E/Fire}的输出职业选择。",
+        "fr": "Options de DPS {E/Fire}.",
+        "es": "Opciones de DPS de {E/Fire}."
+      }
+    }
+  ],
   "videos": [
     {
       "platform": "youtube",
