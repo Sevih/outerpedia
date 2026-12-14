@@ -1,5 +1,39 @@
 [
   {
+    "id": "de27d416",
+    "date": "2026-12-14",
+    "type": "guide",
+    "title": {
+      "en": "Very Hard : 2-5 to 5-5",
+      "jp": "「非常に難しい」：2-5 ～ 5-5",
+      "kr": "매우 어려움: 2-5 ~ 5-5",
+      "zh": "极难：2-5 至 5-5",
+      "fr": "Très difficile : 2-5 à 5-5",
+      "es": "Muy difícil: de 2-5 a 5-5"
+    },
+    "content": {
+      "en": ["New Adventure guide for for Origin Story Season 1 Very Hard : 2-5 to 5-5."],
+      "jp": [
+        "「オリジン・ストーリー」シーズン1の「ベリーハード」向け新アドベンチャーガイド：2-5～5-5。"
+      ],
+      "kr": [
+        "‘오리진 스토리’ 시즌 1 ‘매우 어려움’ 난이도의 새로운 어드벤처 가이드: 2-5부터 5-5까지."
+      ],
+      "zh": ["《起源故事》第一季“极难”难度的新冒险指南：2-5 至 5-5。"],
+      "fr": [
+        "Nouveau guide d'aventure pour la saison 1 de « Origin Story » en mode Très difficile : du niveau 2-5 au niveau 5-5."
+      ],
+      "es": [
+        "Nueva guía de aventuras para la temporada 1 de «Origin Story» en dificultad «Muy difícil»: de 2-5 a 5-5."
+      ]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/adventure#tab=very-hard"
+    },
+    "image": "/images/ui/very-hard/CM_Story_Icon_Resonance.webp"
+  },
+  {
     "id": "ff1ce5e7",
     "date": "2026-12-12",
     "type": "guide",
