@@ -7,6 +7,29 @@
     "fr": "Stella est {E/Light} : les héros de {E/Dark} lui infligent 50 % de dégâts supplémentaires, tandis qu'elle leur en inflige 100 % de moins. Toutes ses compétences touchent tous les ennemis : Please Die inflige {D/BT_DOT_CURSE}, Voici la puissance d'Allah. la fait exploser, et à chaque tour, elle renouvelle {D/BT_DOT_CURSE} sur les cibles maudites ; une cible dont la santé est inférieure ou égale à 1 % est immédiatement vaincue. Elle est immunisée contre les dégâts sur la durée, à l'exception de « Punishment », gagne 40 % de Priorité lorsqu'elle est touchée et ne subit aucun dégât sur la jauge de faiblesse lors des contre-attaques. Il est immunisé contre {D/BT_ACTION_GAUGE}. Dimension en train de s'effondrer : son attaque augmente de 5 % à chaque tour (réinitialisation lors d’une rupture), tous les ennemis gagnent de la priorité avec une efficacité réduite de 40 %, et il gagne 5 % de priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus « Contre-attaque », « Vengeance » ni « Réponse agile ». Les dégâts qu’il subit de la part de « Malédiction » et des « Dégâts fixes » sont plafonnés à 20 000 chacun.",
     "es": "Stella es {E/Light}: los héroes {E/Dark} le infligen un 50 % más de daño, y ella les inflige un 100 % menos de daño. Todas sus habilidades afectan a todos los enemigos: Por favor, muérase inflige {D/BT_DOT_CURSE}; He aquí el poder de Dios lo detona; y cada uno de sus turnos renueva {D/BT_DOT_CURSE} en los objetivos malditos; un objetivo con un 1 % de salud o menos es derrotado al instante. Es inmune al daño prolongado, excepto a «Castigo», gana un 40 % de Prioridad cuando recibe un golpe y no sufre daño en el medidor de Debilidad por los contraataques. Es inmune a {D/BT_ACTION_GAUGE}. Dimensión en colapso: su Ataque aumenta un 5 % cada turno (se reinicia al romperse), todos los enemigos obtienen Prioridad un 40 % menos eficazmente y gana un 5 % de Prioridad tras cada acción enemiga. Con un 40 % de salud o menos, sus ataques ya no activan «Contraataque», «Venganza» ni «Respuesta ágil». El daño que recibe por «Maldición» y por «Daño fijo» tiene un límite de 20 000 en cada caso."
   },
+  "tips": [
+    {
+      "en": "This boss hits like a truck, so a mono {E/Dark} team is recommended."
+    },
+    {
+      "en": "Her S1 inflicts {D/BT_DOT_CURSE} on all your characters, it renews itself at the start of each of her turns, and her S3 detonates it: prevent it with {B/IMMUNITY} or remove it with {B/DEBUFF_REMOVAL}."
+    },
+    {
+      "en": "Any character at 1% Health or less is instantly defeated."
+    },
+    {
+      "en": "Every hit she takes grants her 40% Priority, and she is immune to {D/BT_ACTION_GAUGE}: hard-hitting skills and priority gain reduction are your friends."
+    },
+    {
+      "en": "Her S2 reduces your Resilience by 100% and increases hers by 100% for 3 turns."
+    },
+    {
+      "en": "Counterattacks deal no Weakness Gauge damage to her."
+    },
+    {
+      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Dark} characters. The extra {D/BT_WG_DMG} should help."
+    }
+  ],
   "videos": [
     {
       "platform": "youtube",
