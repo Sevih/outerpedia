@@ -40,7 +40,7 @@
     {
       "characters": ["Demiurge Delta"],
       "reason": {
-        "en": "Another {C/Healer} option: her {SK/Demiurge Delta|S2} removes 2 debuffs from an ally, and her ultimate grants {B/REVIVAL} {B/INCREASED_RESILIENCE} to the whole team and {B/ETHER_BOOST} to the ally with the highest Attack."
+        "en": "Another {C/Healer} option: her {SK/Demiurge Delta|S2} removes 2 debuffs from an ally, she can grant {B/INCREASED_RESILIENCE} to counter the boss's S2, and her ultimate grants {B/REVIVAL} to the whole team and {B/ETHER_BOOST} to the ally with the highest Attack."
       }
     },
     {
@@ -58,7 +58,7 @@
     {
       "characters": ["Omega Nadja"],
       "reason": {
-        "en": "Provide team wide {B/BARRIER} also her {D/BT_UNIQUE_BUFF} will help to deal with boss' {D/CURSED}."
+        "en": "{E/Dark} {C/Defender} option: she grants {B/BARRIER} to the whole team, and her {D/BT_UNIQUE_BUFF} halves the boss's damage and shortens your debuffs, {D/CURSED} included, by 1 turn every turn."
       }
     },
     {
