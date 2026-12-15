@@ -83,23 +83,23 @@
     {
       "characters": ["Demiurge Lambda", "Stella", "Regina"],
       "reason": {
-        "en": "All 3 got an option ro remove Leo's buff : either {D/BT_STEAL_BUFF} for {P/Demiurge Lambda} and {P/Stella}, either {D/BUFF_REMOVAL} for {P/Regina}",
-        "jp": "3体すべてに、レオのバフを解除するオプションがある：{P/Demiurge Lambda}と{P/Stella}には{D/BT_STEAL_BUFF}、{P/Regina}には{D/BUFF_REMOVAL}だ。",
-        "kr": "세 명 모두 레오의 버프를 제거할 수 있는 옵션을 가지고 있습니다. {P/Demiurge Lambda}와 {P/Stella}의 경우 {D/BT_STEAL_BUFF}을, {P/Regina}의 경우 {D/BUFF_REMOVAL}를 사용할 수 있습니다.",
-        "zh": "这3位都拥有移除雷欧增益效果的选项：夺取强化效果、{P/Demiurge Lambda}和{P/Stella}可以选择{D/BT_STEAL_BUFF}，而{P/Regina}则可以选择{D/BUFF_REMOVAL}",
-        "fr": "Les trois disposent d'une option permettant de supprimer le buff de Leo : soit {D/BT_STEAL_BUFF} pour {P/Demiurge Lambda} et {P/Stella}, soit {D/BUFF_REMOVAL} pour {P/Regina}.",
-        "es": "Los tres tienen la opción de eliminar el beneficio de Leo: ya sea con {D/BT_STEAL_BUFF} para {P/Demiurge Lambda} y {P/Stella}, o con {D/BUFF_REMOVAL} para {P/Regina}."
+        "en": "All 3 can remove Leo's buffs: {P/Demiurge Lambda} and {P/Stella} with {D/BT_STEAL_BUFF}, {P/Regina} with {D/BUFF_REMOVAL}.",
+        "jp": "以下の3体はいずれもレオのバフを解除できます：{P/Demiurge Lambda}と{P/Stella}は{D/BT_STEAL_BUFF}で、{P/Regina}は{D/BUFF_REMOVAL}で解除します。",
+        "kr": "이 3명 모두 레오의 버프를 제거할 수 있습니다: {P/Demiurge Lambda}와 {P/Stella}는 {D/BT_STEAL_BUFF} 스킬로, {P/Regina}는 {D/BUFF_REMOVAL} 스킬로 제거합니다.",
+        "zh": "以下3位角色均可移除雷欧的增益效果：{P/Demiurge Lambda}和{P/Stella}拥有{D/BT_STEAL_BUFF}技能，{P/Regina}则拥有{D/BUFF_REMOVAL}技能。",
+        "fr": "Ces trois personnages peuvent supprimer les buffs de Leo : {P/Demiurge Lambda} et {P/Stella} grâce à {D/BT_STEAL_BUFF}, et {P/Regina} grâce à {D/BUFF_REMOVAL}.",
+        "es": "Los tres pueden eliminar los beneficios de Leo: {P/Demiurge Lambda} y {P/Stella} con {D/BT_STEAL_BUFF}, y {P/Regina} con {D/BUFF_REMOVAL}."
       }
     },
     {
       "characters": ["Anarky", "Demiurge Drakhan", "Leo"],
       "reason": {
-        "en": "{E/Light} {C/Defender} option: {P/Anarky} is recommended for her {B/BT_BARRIER} and {B/COUNTERATTACK} for the whole team.",
-        "jp": "{E/Light}・{C/Defender}の選択肢：チーム全体への{B/BT_BARRIER}と{B/COUNTERATTACK}の効果から、{P/Anarky}が推奨される。",
-        "kr": "{E/Light} {C/Defender} 옵션: {P/Anarky}는 그녀의 {B/BT_BARRIER}와 팀 전체를 위한 {B/COUNTERATTACK}을 위해 추천됩니다.",
-        "zh": "{E/Light}{C/Defender}方案：推荐选择{P/Anarky}，因为她能为全队提供{B/BT_BARRIER}和{B/COUNTERATTACK}。",
-        "fr": "Option {E/Light} pour le {C/Defender} : {P/Anarky} est recommandé pour sa compétence {B/BT_BARRIER} et {B/COUNTERATTACK} pour toute l'équipe.",
-        "es": "Opción de {E/Light} {C/Defender}: se recomienda {P/Anarky} para su {B/BT_BARRIER} y {B/COUNTERATTACK} para todo el equipo."
+        "en": "{E/Light} {C/Defender} options: {P/Anarky} is recommended for the {B/BT_BARRIER} and {B/COUNTERATTACK} she grants to the whole team.",
+        "jp": "{E/Light}・{C/Defender}の選択肢：チーム全体に{B/BT_BARRIER}と{B/COUNTERATTACK}を付与してくれるため、{P/Anarky}がおすすめだ。",
+        "kr": "{E/Light} {C/Defender} 옵션: {P/Anarky}는 팀 전체에 {B/BT_BARRIER}와 {B/COUNTERATTACK} 효과를 부여하므로 추천합니다.",
+        "zh": "{E/Light}{C/Defender}选项：推荐选择{P/Anarky}，因为她能为全队提供{B/BT_BARRIER}和{B/COUNTERATTACK}。",
+        "fr": "Options pour {E/Light} {C/Defender} : {P/Anarky} est recommandé pour la {B/BT_BARRIER} et le {B/COUNTERATTACK} qu'elle confère à toute l'équipe.",
+        "es": "Opciones de {E/Light} {C/Defender}: Se recomienda {P/Anarky} por las habilidades {B/BT_BARRIER} y {B/COUNTERATTACK} que otorga a todo el equipo."
       }
     }
   ],
