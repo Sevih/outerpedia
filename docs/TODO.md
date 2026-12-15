@@ -173,6 +173,17 @@ les preuves et les décisions vivent dans le tri consolidé de sevih-tool
       tapés dans le guide gear (résumés de récompenses fixes, pas une règle du
       jeu). Nom fr du mode : « Histoire d'origine » (R-083, R-084).
 
+- [ ] **Very Hard 10-5 (Stella) : guide repoussé** (sevih, 15/12) : le texte
+      d'« Element of Chaos (Light) » dit « +50 % des héros Dark, −100 % contre
+      eux », mais BuffTemplet conditionne les deux buffs
+      (`very_hard_common_7_5`, `very_hard_common_5_5`) sur la valeur 3 = Light ;
+      même inversion pour les boss Dark (`…_7_4`, `…_5_4`, valeur 4 = Dark :
+      7-5 Shadow of the Archdemon, 9-5 Leo). Fire, Water et Earth concordent.
+      En jeu, Stella frappe nettement plus fort les héros Dark (sevih). Signalé
+      aux devs du jeu. Selon leur réponse (ou le patch) : rédiger le 10-5,
+      revoir l'équipe des 7-5 et 9-5 (mono Light aujourd'hui) et les intros des
+      trois guides.
+
 ## 🔧 gear-solver
 
 - [x] **Presets du jeu — sets dans « Optimize preset → »** (sevih, 13/12 ; publié en 2.5.0) :
