@@ -60,6 +60,18 @@
       "reason": {
         "en": "Provide team wide {B/BARRIER} also her {D/BT_UNIQUE_BUFF} will help to deal with boss' {D/CURSED}."
       }
+    },
+    {
+      "characters": [
+        "Gnosis Dahlia",
+        "Gnosis Domine",
+        "Core Fusion Epsilon",
+        "Demiurge Astei",
+        "Maxwell"
+      ],
+      "reason": {
+        "en": "{E/Dark} DPS options."
+      }
     }
   ],
   "videos": [
