@@ -40,7 +40,7 @@
     {
       "characters": ["Demiurge Delta"],
       "reason": {
-        "en": "Another {C/Healer} option: her {SK/Demiurge Delta|S2} removes 2 debuffs from an ally, and her ultimate grants Revival to the whole team."
+        "en": "Another {C/Healer} option: her {SK/Demiurge Delta|S2} removes 2 debuffs from an ally, and her ultimate grants {B/REVIVAL} {B/INCREASED_RESILIENCE} to the whole team and {B/ETHER_BOOST} to the ally with the highest Attack."
       }
     },
     {
