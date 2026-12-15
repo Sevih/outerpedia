@@ -30,6 +30,26 @@
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Dark} characters. The extra {D/BT_WG_DMG} should help."
     }
   ],
+  "recommended": [
+    {
+      "characters": ["Nella"],
+      "reason": {
+        "en": "The best {C/Healer} option here: her {SK/Nella|S3} grants {B/IMMUNITY} to all allies and resurrects fallen ones."
+      }
+    },
+    {
+      "characters": ["Demiurge Delta"],
+      "reason": {
+        "en": "Another {C/Healer} option: her {SK/Demiurge Delta|S2} removes 2 debuffs from an ally, and her ultimate grants Revival to the whole team."
+      }
+    },
+    {
+      "characters": ["Demiurge Saeran"],
+      "reason": {
+        "en": "His {SK/Demiurge Saeran|S1} removes 1 debuff from all allies, and he inflicts {D/BT_DOT_2000092}, the only damage over time the boss isn't immune to."
+      }
+    }
+  ],
   "videos": [
     {
       "platform": "youtube",
