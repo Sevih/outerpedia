@@ -46,7 +46,7 @@
     {
       "characters": ["Demiurge Saeran"],
       "reason": {
-        "en": "She inflicts {D/PUNISHMENT}, reducing boss damage."
+        "en": "Her {SK/Demiurge Saeran|S1} removes 1 debuff from all allies, and she inflicts {D/PUNISHMENT}, the only damage over time the boss isn't immune to, which also reduces the boss's damage dealt by 30%."
       }
     }
   ],
