@@ -1,12 +1,111 @@
 {
   "intro": {
-    "en": "Tyrant Toddler is {E/Water}: {E/Earth} heroes deal 50% more damage to it, and it deals 100% less damage to them. Breath of Destruction inflicts {D/REDUCED_SPEED} on all enemies (cannot be dispelled), then Tremor of Despair inflicts {D/BT_FREEZE} on slowed targets; it deals 100% more damage to Frozen targets. It takes 100% less damage from heroes slower than itself. Collapsing Dimension: its Attack rises by 5% each turn (reset on Break), all enemies gain Priority 40% less efficiently, and it gains 5% Priority after each enemy action. At 40% Health or less, its attacks no longer trigger Counterattack, Revenge or Agile Response. Damage it takes from Curse and from Fixed Damage is capped at 20000 each. Every 3 turns it becomes Enraged: its Enraged Ultimate dispels all buffs and inflicts {D/BT_SEALED} on all enemies, ignoring Resilience.",
-    "jp": "タイラントの幼生は{E/Water}です。{E/Earth}のヒーローから受けるダメージが50%UPし、そのヒーローに与えるダメージは100%DOWNします。破滅の息吹で敵全体に{D/REDUCED_SPEED}を付与し（解除不可）、絶望の地鳴りはスピードが低下した対象に{D/BT_FREEZE}を付与します。凍結状態の対象には100%の追加ダメージを与えます。自分よりスピードが低いヒーローから受けるダメージは100%減少します。崩壊する次元：毎ターン攻撃力が5%UPし（ブレイクでリセット）、敵全体の行動ゲージ増加効率が40%DOWNし、敵の行動終了時に自分の行動ゲージが5%UPします。自分のHPが40%以下の間、その攻撃で反撃・復讐・迅速対応が発動しません。呪いと固定ダメージで受けるダメージは、それぞれ20000が上限です。3ターンごとに狂暴化し、狂暴化必殺スキルで敵全体の強化効果をすべて解除して{D/BT_SEALED}を付与します（効果抵抗無視）。",
-    "kr": "타일런트 유생체은(는) {E/Water}입니다. {E/Earth} 영웅에게 받는 피해가 50% 증가하고, 그 영웅에게 주는 피해는 100% 감소합니다. 파멸의 숨결로 적 전체에 {D/REDUCED_SPEED}를 부여하고(해제 불가), 절망의 땅울림는 속도가 감소한 대상에게 {D/BT_FREEZE}를 부여합니다. 빙결 상태의 대상에게 100% 추가 피해를 줍니다. 자신보다 속도가 낮은 영웅에게 받는 피해는 100% 감소합니다. 붕괴하는 차원: 매 턴 공격력이 5% 증가하고(브레이크 시 초기화), 적 전체의 행동 게이지 효율이 40% 감소하며, 적이 행동을 마칠 때마다 자신의 행동 게이지가 5% 증가합니다. 자신의 체력이 40% 이하인 동안에는 그 공격에 반격/복수/신속대응이 발생하지 않습니다. 저주 및 고정 피해로 받는 피해는 각각 20000을 넘지 않습니다. 3턴마다 광폭화하며, 광폭화 필살기로 적 전체의 강화 효과를 모두 해제하고 {D/BT_SEALED}를 부여합니다(효과 저항 무시).",
-    "zh": "幼体泰兰特为{E/Water}：受到{E/Earth}英雄造成的伤害提升50%，对其造成的伤害降低100%。破灭的吐息对所有敌人施加{D/REDUCED_SPEED}（无法解除），随后绝望的地鸣对速度降低的目标施加{D/BT_FREEZE}；对冻结的目标造成100%额外伤害。受到速度低于自身的英雄造成的伤害降低100%。崩塌的次元：每回合攻击力提高5%（破防时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。每3回合进入狂暴化，狂暴化必杀技会解除所有敌人的全部强化效果并施加{D/BT_SEALED}（无视效果抵抗）。",
-    "fr": "Le Petit Tyran est {E/Water} : les Héros {E/Earth} lui infligent 50 % de dégâts en plus, et il leur inflige 100 % de dégâts en moins. Respiration de destruction inflige {D/REDUCED_SPEED} à tous les ennemis (indissipable), puis Tremor of Despair inflige {D/BT_FREEZE} aux cibles ralenties ; il inflige 100 % de dégâts en plus aux cibles gelées. Il subit 100 % de dégâts en moins de la part des Héros plus lents que lui. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand il est Brisé), tous les ennemis gagnent leur Priorité 40 % moins vite, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'il subit sont plafonnés à 20000 chacun. Tous les 3 tours, il entre en Rage : sa compétence ultime en rage dissipe tous les buffs et inflige {D/BT_SEALED} à tous les ennemis, en ignorant la Résilience.",
-    "es": "El Tyrant bebé es {E/Water}: los héroes {E/Earth} le infligen un 50% más de daño y él les inflige un 100% menos de daño. Aliento de la Destrucción aplica {D/REDUCED_SPEED} a todos los enemigos (no se puede disipar), y luego Temblor de la Desesperación aplica {D/BT_FREEZE} a los objetivos ralentizados; inflige un 100% más de daño a los objetivos congelados. Recibe un 100% menos de daño de los héroes más lentos que él. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia disipa todos los buffs y aplica {D/BT_SEALED} a todos los enemigos, ignorando la RES."
+    "en": "Tyrant Toddler is {E/Water}: {E/Earth} heroes deal 50% more damage to it, and it deals 100% less damage to them. Breath of Destruction inflicts {D/REDUCED_SPEED} on all enemies (cannot be dispelled), then Tremor of Despair inflicts {D/BT_FREEZE} on slowed targets; it deals 100% more damage to Frozen targets. It takes 100% less damage from heroes slower than itself. Collapsing Dimension: its Attack rises by 5% each turn (reset on Break), all enemies gain Priority 40% less efficiently, and it gains 5% Priority after each enemy action. At 40% Health or less, its attacks no longer trigger Counterattack, Revenge or Agile Response. Damage it takes from Curse and from Fixed Damage is capped at 20000 each.",
+    "jp": "タイラントの幼生は{E/Water}です：地属性のヒーローは、この敵に対して50%追加のダメージを与え、この敵は{E/Earth}のヒーローに対して与えるダメージが100%減少します。破滅の息吹はすべての敵に{D/REDUCED_SPEED}を付与し（解除不可）、続いて絶望の地鳴りは凍結状態のターゲットに凍結を付与します。また、{D/BT_FREEZE}状態のターゲットに対して与えるダメージが100%増加します。 自身よりスピードが低いヒーローからの被ダメージは100％軽減される。崩壊する次元：毎ターン攻撃力が5％上昇し（ブレイク時にリセット）、すべての敵の優先度獲得効率が40％低下し、敵がアクションを行うたびに自身の優先度が5％上昇する。 HPが40%以下になると、その攻撃は「反撃」、「復讐」、「機敏な反応」を発動しなくなる。呪いおよび固定ダメージによる被ダメージは、それぞれ20000までしか受けない。",
+    "kr": "타일런트 유생체는 {E/Water}입니다: 지속성 영웅은 이 유생체에게 50% 더 많은 피해를 입히며, 이 유생체는 {E/Earth} 영웅에게 입히는 피해가 100% 감소합니다. 파멸의 숨결은 모든 적에게 {D/REDUCED_SPEED} 효과를 부여하고(해제 불가), 이어 절망의 땅울림은 빙결 상태의 대상에게 빙결 효과를 부여하며, {D/BT_FREEZE} 상태의 대상에게 100% 더 많은 피해를 입힙니다. 이 몬스터는 자신보다 속도가 느린 영웅에게서 받는 피해를 100% 덜 받습니다. 붕괴하는 차원: 매 턴 공격력이 5%씩 상승하며(브레이크 시 초기화), 모든 적의 우선순위 획득 효율이 40% 감소하고, 적의 행동이 끝날 때마다 이 몬스터의 우선순위가 5% 증가합니다. 체력이 40% 이하일 때, 공격으로 인해 반격, 복수 또는 민첩한 대응이 더 이상 발동되지 않습니다. 저주와 고정 피해로 받는 피해는 각각 20,000으로 상한이 정해집니다.",
+    "zh": "幼体泰兰特属于{E/Water}：土属性英雄对其造成的伤害提高50%，而它对{E/Earth}英雄造成的伤害降低100%。破灭的吐息会对所有敌人施加{D/REDUCED_SPEED}效果（无法驱散），随后绝望的地鸣会对减速目标施加冰冻效果；它对被{D/BT_FREEZE}的目标造成的伤害提高100%。 它受到速度低于自身的英雄造成的伤害减少100%。崩塌的次元：每回合其攻击力提升5%（破防时重置），所有敌人获得优先级的效率降低40%，且每当敌人行动一次后，它获得5%的优先级。 当生命值降至40%或以下时，其攻击将不再触发“反击”、“复仇”或“敏捷反应”。其受到的诅咒伤害和固定伤害上限均为20000。",
+    "fr": "Petit Tyran est de type {E/Water} : les héros de type {E/Earth} lui infligent 50 % de dégâts supplémentaires, et il leur inflige 100 % de dégâts en moins. Respiration de destruction inflige {D/REDUCED_SPEED} à tous les ennemis (ne peut pas être dissipé), puis Tremor of Despair inflige {D/BT_FREEZE} aux cibles ralenties ; il inflige 100 % de dégâts supplémentaires aux cibles gelées. Il subit 100 % de dégâts en moins de la part des héros plus lents que lui. Dimension en train de s'effondrer : son Attaque augmente de 5 % à chaque tour (réinitialisation lors d’une rupture), tous les ennemis gagnent de la Priorité 40 % moins efficacement, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus « Contre-attaque », « Vengeance » ni « Réaction agile ». Les dégâts qu’il subit provenant de « Malédiction » et de « Dégâts fixes » sont plafonnés à 20 000 chacun.",
+    "es": "Tyrant bebé es de tipo {E/Water}: los héroes de {E/Earth} le infligen un 50 % más de daño, y él les inflige un 100 % menos de daño. Aliento de la Destrucción inflige {D/REDUCED_SPEED} a todos los enemigos (no se puede disipar); a continuación, Temblor de la Desesperación inflige {D/BT_FREEZE} a los objetivos ralentizados; inflige un 100 % más de daño a los objetivos congelados. Recibe un 100 % menos de daño de los héroes más lentos que él. Dimensión en colapso: su ataque aumenta un 5 % cada turno (se reinicia al romperse), todos los enemigos ganan prioridad un 40 % menos eficazmente y él gana un 5 % de prioridad tras cada acción enemiga. Con un 40 % de salud o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta ágil. El daño que recibe por maldiciones y por daño fijo tiene un límite de 20 000 en cada caso."
   },
+  "tips": [
+    {
+      "en": "This boss hits like a truck, so a mono {E/Earth} team is recommended.",
+      "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Earth}の単一属性チームを組むことをお勧めします。",
+      "kr": "이 보스는 트럭에 치는 듯한 강력한 타격을 가하므로, 단일 {E/Earth} 팀을 구성하는 것이 좋습니다.",
+      "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Earth}队伍。",
+      "fr": "Ce boss frappe très fort, c'est pourquoi il est recommandé d'opter pour une équipe mono-{E/Earth}.",
+      "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo compuesto exclusivamente por personajes de {E/Earth}."
+    },
+    {
+      "en": "He takes 100% less damage from characters slower than him, so Speed is everything here: compare your Speed with his in the boss stats pannel, and remember that Enrage gives him 30% more Speed for 3 turns.",
+      "jp": "自分より移動速度が遅いキャラクターからの被ダメージが100％減少するため、ここでは移動速度がすべてです。ボスステータスパネルで自分の移動速度と相手の移動速度を比較し、「エンレイジ」発動時には3ターン間、移動速度が30％上昇することを忘れないでください。",
+      "kr": "자신보다 이동 속도가 느린 캐릭터에게서 받는 피해가 100% 감소하므로, 여기서 이동 속도가 가장 중요합니다. 보스 정보 창에서 자신의 이동 속도와 이 보스의 이동 속도를 비교해 보시고, ‘분노’ 상태가 발동되면 3턴 동안 이동 속도가 30% 증가한다는 점을 기억하세요.",
+      "zh": "他受到比自己速度更慢的角色造成的伤害会减少100%，因此速度在这里至关重要：请在BOSS属性面板中对比你与他的速度，并记住“狂暴”状态会使他的速度在3回合内提升30%。",
+      "fr": "Il subit 100 % de dégâts en moins de la part des personnages plus lents que lui ; la vitesse est donc primordiale ici : comparez votre vitesse à la sienne dans la fenêtre des statistiques du boss, et n'oubliez pas que l'effet « Enrage » lui confère 30 % de vitesse supplémentaire pendant 3 tours.",
+      "es": "Recibe un 100 % menos de daño de los personajes más lentos que él, así que la velocidad lo es todo en este caso: compara tu velocidad con la suya en el panel de estadísticas del jefe y recuerda que «Enfurecer» le otorga un 30 % más de velocidad durante 3 turnos."
+    },
+    {
+      "en": "His S3 inflicts {D/REDUCED_SPEED_IR} on all your characters for 3 turns, then his S2 inflicts {D/BT_FREEZE_IR} on every slowed character, and he deals 100% more damage to Frozen targets. Neither can be cleansed: grant {B/IMMUNITY} before his S3 lands.",
+      "jp": "彼のS3は、味方キャラクター全員に3ターン間{D/REDUCED_SPEED_IR}を付与し、その後、彼のS2は「凍結」状態になっているキャラクター全員に「凍結」を付与します。また、彼は{D/BT_FREEZE_IR}状態のターゲットに対して100％追加ダメージを与えます。どちらも解除できないため、彼のS3が発動する前に{B/IMMUNITY}を付与してください。",
+      "kr": "이 캐릭터의 S3는 아군 모든 캐릭터에게 3턴 동안 {D/REDUCED_SPEED_IR} 효과를 부여하고, 이어서 S2는 빙결 상태인 모든 캐릭터에게 빙결 효과를 부여하며, {D/BT_FREEZE_IR} 상태인 대상에게 100% 추가 피해를 입힙니다. 두 효과 모두 해제할 수 없으므로, S3가 발동되기 전에 {B/IMMUNITY}을 부여하십시오.",
+      "zh": "他的S3技能会对你方所有角色施加{D/REDUCED_SPEED_IR}效果，持续3回合；随后他的S2技能会对每个冰冻的角色施加冰冻效果，且他对处于{D/BT_FREEZE_IR}状态的目标造成的伤害会增加100%。这两种效果均无法被驱散：请在S3技能生效前赋予{B/IMMUNITY}效果。",
+      "fr": "Sa compétence S3 inflige un malus de V{D/REDUCED_SPEED_IR} à tous vos personnages pendant 3 tours, puis sa compétence S2 inflige l'effet {D/BT_FREEZE_IR} à chaque personnage ralenti, et il inflige 100 % de dégâts supplémentaires aux cibles gelées. Aucun de ces effets ne peut être levé : accordez l'{B/IMMUNITY} avant que sa compétence S3 ne touche sa cible.",
+      "es": "Su S3 inflige {D/REDUCED_SPEED_IR} a todos tus personajes durante 3 turnos; a continuación, su S2 inflige {D/BT_FREEZE_IR} a todos los personajes ralentizados, y causa un 100 % más de daño a los objetivos congelados. Ninguno de los dos efectos puede eliminarse: otorga {B/IMMUNITY} antes de que su S3 impacte."
+    },
+    {
+      "en": "{B/BT_STAT|ST_SPEED} on your team and {D/BT_STAT|ST_SPEED} on the boss both help you stay faster than him.",
+      "jp": "味方の{B/BT_STAT|ST_SPEED}とボスの{D/BT_STAT|ST_SPEED}の両方を使うことで、ボスよりも速い状態を維持できます。",
+      "kr": "팀원들의 {B/BT_STAT|ST_SPEED}와 보스의 {D/BT_STAT|ST_SPEED} 효과는 모두 여러분이 보스보다 더 빠르게 움직일 수 있게 해줍니다.",
+      "zh": "团队的{B/BT_STAT|ST_SPEED}和BOSS的{D/BT_STAT|ST_SPEED}都能帮助你保持比BOSS更快的速度。",
+      "fr": "La {B/BT_STAT|ST_SPEED} de votre équipe et la {D/BT_STAT|ST_SPEED} du boss vous aident tous deux à rester plus rapides que lui.",
+      "es": "Tanto la {B/BT_STAT|ST_SPEED} en tu equipo como la {D/BT_STAT|ST_SPEED} en el jefe te ayudan a mantenerte más rápido que él."
+    },
+    {
+      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Earth} characters. The extra {D/BT_WG_DMG} should help.",
+      "jp": "ダメージは問題ではなく、ボスの体力を削り切ることが課題の場合は、{E/Earth}のキャラクターには{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
+      "kr": "데미지는 문제가 되지 않지만 보스를 처치하는 데 어려움을 겪는다면, {E/Earth} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Earth}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages de {E/Earth}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
+      "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Earth}. El {D/BT_WG_DMG} adicional debería ayudarte."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Viella"],
+      "reason": {
+        "en": "The best {C/Healer} option here: her {SK/Viella|S3} grants {B/IMMUNITY} to all allies.",
+        "jp": "この状況で最適な{C/Healer}の選択肢は、彼女の{SK/Viella|S3}がすべての味方に{B/IMMUNITY}を与える点だ。",
+        "kr": "이곳에서 가장 좋은 {C/Healer} 옵션은 ‘그녀의 {SK/Viella|S3}’으로, 모든 아군에게 {B/IMMUNITY}을 부여합니다.",
+        "zh": "这里最好的{C/Healer}选择是：她的{SK/Viella|S3}技能能为所有队友提供{B/IMMUNITY}。",
+        "fr": "La meilleure option de {C/Healer} ici : sa compétence {SK/Viella|S3} confère l'{B/IMMUNITY} à tous les alliés.",
+        "es": "La mejor opción de {C/Healer} aquí: su habilidad {SK/Viella|S3} otorga {B/IMMUNITY} a todos los aliados."
+      }
+    },
+    {
+      "characters": ["Resonance Hanbyul Lee"],
+      "reason": {
+        "en": "Her {SK/Resonance Hanbyul Lee|S2} grants {B/IMMUNITY} to all allies, which prevents the boss's {D/REDUCED_SPEED_IR} and {D/BT_FREEZE_IR}.",
+        "jp": "彼女の{SK/Resonance Hanbyul Lee|S2}は、すべての味方に{B/IMMUNITY}効果を与え、ボスの{D/REDUCED_SPEED_IR}や{D/BT_FREEZE_IR}を防ぐ。",
+        "kr": "그녀의 {SK/Resonance Hanbyul Lee|S2}은 모든 아군에게 {B/IMMUNITY} 효과를 부여하여, 보스의 {D/REDUCED_SPEED_IR} 및 {D/BT_FREEZE_IR}을 막아줍니다.",
+        "zh": "她的{SK/Resonance Hanbyul Lee|S2}技能能使所有队友获得{B/IMMUNITY}，从而避免受到BOSS的{D/REDUCED_SPEED_IR}和{D/BT_FREEZE_IR}效果。",
+        "fr": "Son {SK/Resonance Hanbyul Lee|S2} confère l'{B/IMMUNITY} à tous les alliés, ce qui les protège contre les effets {D/REDUCED_SPEED_IR} et {D/BT_FREEZE_IR} du boss.",
+        "es": "Su {SK/Resonance Hanbyul Lee|S2} otorga {B/IMMUNITY} a todos los aliados, lo que evita que el jefe aplique {D/REDUCED_SPEED_IR} y {D/BT_FREEZE_IR}."
+      }
+    },
+    {
+      "characters": ["Fran", "Heatwave Cop Delta", "Ryu Lion"],
+      "reason": {
+        "en": "They grant {B/BT_STAT|ST_SPEED} to all allies ({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}), and the last two deal more damage the faster they are. Special mention to {P/Fran} who also bring {D/BT_STAT|ST_DEF}, a team-wide {{B/COUNTERATTACK} and {B/BARRIER}",
+        "jp": "これらはすべての味方に{B/BT_STAT|ST_SPEED}効果を付与します（{SK/Fran|S2}、{SK/Heatwave Cop Delta|S2}、{SK/Ryu Lion|S2}）。そのうち最後の2つは、速度が速いほど与えるダメージが増加します。特に{P/Fran}は、{D/BT_STAT|ST_DEF}効果に加え、チーム全体に{{B/COUNTERATTACK}と{B/BARRIER}も付与します。",
+        "kr": "이 스킬들은 모든 아군에게 {B/BT_STAT|ST_SPEED} 효과를 부여하며({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}), 그중 마지막 두 스킬은 이동 속도가 빠를수록 더 많은 피해를 입힙니다. 특히 {P/Fran}은 {D/BT_STAT|ST_DEF} 효과와 팀 전체에 적용되는 {{B/COUNTERATTACK}, {B/BARRIER} 효과도 함께 제공합니다.",
+        "zh": "它们能为所有队友提供速度提升（{SK/Fran|S2}、{SK/Heatwave Cop Delta|S2}、{SK/Ryu Lion|S2}），其中后两者在{B/BT_STAT|ST_SPEED}越快时造成的伤害越高。特别值得一提的是{P/Fran}，她还能带来{D/BT_STAT|ST_DEF}、全队范围的{{B/COUNTERATTACK}以及{B/BARRIER}",
+        "fr": "Ils confèrent une {B/BT_STAT|ST_SPEED} à tous les alliés ({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}), et les deux derniers infligent d'autant plus de dégâts que leur vitesse est élevée. Mention spéciale à {P/Fran}, qui apporte également une {D/BT_STAT|ST_DEF}, un {{B/COUNTERATTACK} applicable à toute l'équipe et une {B/BARRIER}.",
+        "es": "Otorgan {B/BT_STAT|ST_SPEED} a todos los aliados ({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}), y las dos últimas infligen más daño cuanto más rápidas son. Mención especial para {P/Fran}, que también aporta {D/BT_STAT|ST_DEF}, un {{B/COUNTERATTACK} para todo el equipo y {B/BARRIER}."
+      }
+    },
+    {
+      "characters": ["Alice"],
+      "reason": {
+        "en": "Her {SK/Alice|S2} inflicts {D/BT_STAT|ST_SPEED} on {E/Water} enemies, which makes it easier to stay faster than the boss.",
+        "jp": "彼女の{SK/Alice|S2}は、{D/BT_STAT|ST_SPEED}を{E/Water}の敵に付与するため、ボスよりも素早い状態を維持しやすくなります。",
+        "kr": "그녀의 {SK/Alice|S2}은 속도 감소을 가진 {E/Water} 적에게 {D/BT_STAT|ST_SPEED} 효과를 부여하여, 보스보다 더 빠른 속도를 유지하기 쉽게 해줍니다.",
+        "zh": "她的{SK/Alice|S2}会对{D/BT_STAT|ST_SPEED}的敌人造成{E/Water}效果，这使得她更容易保持比BOSS更快的速度。",
+        "fr": "Sa compétence {SK/Alice|S2} inflige une {D/BT_STAT|ST_SPEED} aux ennemis de type {E/Water}, ce qui permet de rester plus rapide que le boss plus facilement.",
+        "es": "Su {SK/Alice|S2} inflige {D/BT_STAT|ST_SPEED} a los enemigos de {E/Water}, lo que facilita mantener una velocidad superior a la del jefe."
+      }
+    },
+    {
+      "characters": ["Ame", "Santa Sweetheart Luna", "Rey", "Kitsune of Eternity Tamamo-no-Mae"],
+      "reason": {
+        "en": "Other {E/Earth} DPS options.",
+        "jp": "その他の{E/Earth}のDPS選択肢。",
+        "kr": "{E/Earth} DPS를 제공하는 다른 옵션들.",
+        "zh": "其他{E/Earth}的输出职业选择。",
+        "fr": "Autres options du DPS {E/Earth}.",
+        "es": "Otras opciones del DPS de {E/Earth}."
+      }
+    }
+  ],
   "videos": [
     {
       "platform": "youtube",
