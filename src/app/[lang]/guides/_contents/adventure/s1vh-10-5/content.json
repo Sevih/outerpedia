@@ -54,6 +54,12 @@
       "reason": {
         "en": "The MVP of this fight: at 5 stars, she reduces the efficiency of the boss's Priority increase effects by 50%, which counters the 40% Priority the boss gains every time she is hit. Her {SK/Demiurge Vlada|S1} and her Dual Attacks also inflict {D/BT_COOL_CHARGE} on the boss's ultimate, which delays the {D/BT_DOT_CURSE} detonation of her S3."
       }
+    },
+    {
+      "characters": ["Omega Nadja"],
+      "reason": {
+        "en": "Provide team wide {B/BARRIER} also her {D/BT_UNIQUE_BUFF} will help to deal with boss' {D/CURSED}."
+      }
     }
   ],
   "videos": [
