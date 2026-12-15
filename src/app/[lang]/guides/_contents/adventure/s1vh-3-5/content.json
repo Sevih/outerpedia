@@ -11,7 +11,7 @@
     {
       "en": "This boss hits like a truck, so a mono {E/Fire} team is recommended.",
       "jp": "このボスの攻撃はトラックのように強烈なので、{E/Fire}の単一属性チームが推奨されます。",
-      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, 단일{E/Fire} 팀을 구성하는 것이 좋습니다.",
+      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Fire}으로만 구성된 팀을 구성하는 것이 좋습니다.",
       "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Fire}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Fire}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda formar un equipo compuesto exclusivamente por personajes de tipo {E/Fire}."
@@ -29,24 +29,24 @@
       "jp": "バフを受けていないキャラクターが彼の標的となる。彼のS1は相手の防御力の50％を無視し、怒りの一撃は相手に2ターンの{D/BT_STUN_IR}状態を付与する。彼のS2は、2つのバフに対して{D/BT_REMOVE_BUFF}から始まるため、全員に2つ以上のバフを維持しておくようにしよう。",
       "kr": "버프를 받지 않은 캐릭터들이 그의 공격 대상입니다. 그의 S1은 상대의 방어력을 50% 무시하며, 분노의 일격은 상대를 2턴 동안 {D/BT_STUN_IR} 상태로 만듭니다. 그의 S2는 처음부터 버프 2개에 대해 {D/BT_REMOVE_BUFF}를 적용하므로, 모든 캐릭터에게 2개 이상의 버프를 유지해야 합니다.",
       "zh": "没有增益效果的角色是他的攻击目标：他的S1技能会无视对方50%的防御，而愤怒一击技能会使目标{D/BT_STUN_IR}2回合。他的S2技能会先{D/BT_REMOVE_BUFF}2个增益效果，因此请确保每个角色身上都保持2个以上的增益效果。",
-      "fr": "Les personnages sans buffs sont ses cibles : son S1 ignore 50 % de leur Défense et son Enraged frappe leur inflige l'effet {D/BT_STUN_IR} pendant 2 tours. Son S2 commence par {D/BT_REMOVE_BUFF} sur 2 buffs, veillez donc à ce que chacun conserve plus de 2 buffs.",
-      "es": "Sus objetivos son los personajes que no tienen potenciadores: su Habilidad 1 ignora el 50 % de su Defensa y su Golpe Furioso les inflige {D/BT_STUN_IR} durante 2 turnos. Su Habilidad 2 comienza con «{D/BT_REMOVE_BUFF}r» sobre 2 potenciadores, así que mantén más de 2 potenciadores en todos los personajes."
+      "fr": "Les personnages sans buffs sont ses cibles : sa S1 ignore 50 % de leur Défense et son Enraged frappe leur inflige {D/BT_STUN_IR} pendant 2 tours. Sa S2 commence par {D/BT_REMOVE_BUFF} sur 2 buffs : gardez plus de 2 buffs sur chacun de vos personnages.",
+      "es": "Sus objetivos son los personajes sin potenciadores: su S1 ignora el 50 % de su Defensa y su Golpe Furioso les inflige {D/BT_STUN_IR} durante 2 turnos. Su S2 empieza con {D/BT_REMOVE_BUFF} sobre 2 potenciadores, así que mantén más de 2 potenciadores en todos los personajes."
     },
     {
       "en": "Below 80% Health he becomes Enraged until he is broken. Entering Enrage grants him a {B/BT_SHIELD_BASED_CASTER}, but your Skill Chains deal greatly increased damage for 4 turns: save your Chain Points for that moment.",
-      "jp": "HPが80%を切ると、彼は「激怒」状態になり、その状態が解除されるまで続きます。激怒状態になると{B/BT_SHIELD_BASED_CASTER}が張られますが、その間4ターンにわたり、あなたのチェーンスキルの与ダメージが大幅に増加します。その瞬間のために、チェーンポイントを温存しておきましょう。",
-      "kr": "체력이 80% 미만으로 떨어지면, 그는 무너지기 전까지 ‘분노’ 상태가 됩니다. ‘분노’ 상태에 진입하면 그에게{B/BT_SHIELD_BASED_CASTER}가 생기지만, 4턴 동안 여러분의 스킬 체인이 주는 피해량이 크게 증가합니다. 그 순간을 위해 체인 포인트를 아껴 두세요.",
-      "zh": "当生命值低于80%时，他会进入“狂暴”状态，直到被击破为止。进入“狂暴”状态后，他会获得{B/BT_SHIELD_BASED_CASTER}，但你的连携技能在接下来的4回合内造成的伤害将大幅提升：请为那一刻积攒连击点数。",
-      "fr": "Lorsque sa santé passe sous la barre des 80 %, il entre en rage jusqu'à ce qu'il soit vaincu. Lorsqu'il entre en rage, il bénéficie d'une {B/BT_SHIELD_BASED_CASTER}, mais vos enchaînements de compétences infligent des dégâts considérablement accrus pendant 4 tours : gardez vos points d'enchaînement pour ce moment-là.",
-      "es": "Cuando su salud baja del 80 %, entra en estado de furia hasta que lo derrotes. Al entrar en estado de furia, obtiene una {B/BT_SHIELD_BASED_CASTER}, pero tus cadenas de habilidades infligen un daño mucho mayor durante 4 turnos: guarda tus puntos de cadena para ese momento."
+      "jp": "HPが80%を下回ると、ブレイクされるまで狂暴化する。狂暴化に入ると{B/BT_SHIELD_BASED_CASTER}を得るが、4ターンの間、味方のチェーンスキルのダメージが大幅にUPする。そのタイミングのためにチェーンポイントを温存しておこう。",
+      "kr": "체력이 80% 미만으로 떨어지면 브레이크될 때까지 광폭화합니다. 광폭화에 들어가면 {B/BT_SHIELD_BASED_CASTER}를 얻지만, 4턴 동안 아군의 스킬 체인 피해량이 크게 증가합니다. 그 순간을 위해 체인 포인트를 아껴 두세요.",
+      "zh": "生命值低于80%时，他会进入狂暴化，直到被破防为止。进入狂暴化时他会获得{B/BT_SHIELD_BASED_CASTER}，但接下来4回合内你的连携技能伤害会大幅提升：请为那一刻积攒连锁点数。",
+      "fr": "Sous 80 % de PV, il entre en Rage jusqu'à ce qu'il soit brisé. En entrant en Rage, il obtient un {B/BT_SHIELD_BASED_CASTER}, mais vos chaînes de compétences infligent beaucoup plus de dégâts pendant 4 tours : gardez vos points de chaîne pour ce moment.",
+      "es": "Por debajo del 80 % de salud entra en Furia hasta que provoques su Ruptura. Al entrar en Furia obtiene un {B/BT_SHIELD_BASED_CASTER}, pero tus Cadenas de Habilidades infligen mucho más daño durante 4 turnos: guarda tus puntos de cadena para ese momento."
     },
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Fire} characters. The extra {D/BT_WG_DMG} should help.",
-      "jp": "ダメージは問題にならないが、ボスの体力を削り切ることが難しい場合は、{E/Fire}のキャラクターには{I-T/Rogue's Charm}の代わりに{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
-      "kr": "데미지는 문제가 되지 않지만 보스의 방어력을 깰 수 없는 경우, {E/Fire} 캐릭터에게는 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 주어지는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Fire}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
-      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à briser la défense du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages de type {E/Fire}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
-      "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Fire}. El {D/BT_WG_DMG} adicional debería ayudarte."
+      "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Fire}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
+      "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Fire} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害足够但难以让BOSS破防，不妨让{E/Fire}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Fire}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
+      "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Fire}. El {D/BT_WG_DMG} adicional debería ayudarte."
     }
   ],
   "recommended": [
@@ -65,7 +65,7 @@
       "characters": ["Valentine", "Mero"],
       "reason": {
         "en": "More team-wide buffs.",
-        "jp": "チーム全体へのバフがさらに追加されました。",
+        "jp": "チーム全体へのバフをさらに追加できる。",
         "kr": "팀 전체에 적용되는 추가 버프.",
         "zh": "更多全队增益效果。",
         "fr": "Encore plus d'améliorations pour toute l'équipe.",
@@ -76,9 +76,9 @@
       "characters": ["Astei", "Liselotte"],
       "reason": {
         "en": "{C/Healer} options: {P/Liselotte} grants {B/BT_BARRIER} and {B/BT_STAT|ST_DEF} to all allies whenever an ally uses an attack that hits all enemies, while {P/Astei} grants {B/BT_IMMUNE} to the whole team with her {SK/Astei|S3}.",
-        "jp": "{C/Healer}のオプション：{P/Liselotte}は、味方が全敵に命中する攻撃を使用するたびに、すべての味方に{B/BT_BARRIER}と{B/BT_STAT|ST_DEF}UPを付与し、{P/Astei}は{SK/Astei|S3}でチーム全体に{B/BT_IMMUNE}を付与する。",
-        "kr": "{C/Healer} 옵션: {P/Liselotte}는 아군이 모든 적을 타격하는 공격을 사용할 때마다 모든 아군에게 {B/BT_BARRIER}와 {B/BT_STAT|ST_DEF} 증가 효과를 부여하며, {P/Astei}는 {SK/Astei|S3} 스킬로 팀 전체에 {B/BT_IMMUNE} 효과를 부여합니다.",
-        "zh": "{C/Healer}选项：每当有队友使用命中所有敌人的攻击时，{P/Liselotte}会为所有队友提供{B/BT_BARRIER}和{B/BT_STAT|ST_DEF}提升；而{P/Astei}则会通过她的{SK/Astei|S3}技能为全队提供{B/BT_IMMUNE}。",
+        "jp": "{C/Healer}の選択肢：{P/Liselotte}は、味方が敵全体を攻撃するスキルを使うたびに味方全体に{B/BT_BARRIER}と{B/BT_STAT|ST_DEF}を付与し、{P/Astei}は{SK/Astei|S3}でチーム全体に{B/BT_IMMUNE}を付与する。",
+        "kr": "{C/Healer} 선택지: {P/Liselotte}는 아군이 적 전체를 공격할 때마다 모든 아군에게 {B/BT_BARRIER}와 {B/BT_STAT|ST_DEF}를 부여하며, {P/Astei}는 {SK/Astei|S3}로 팀 전체에 {B/BT_IMMUNE}을 부여합니다.",
+        "zh": "{C/Healer}选择：每当有队友使用攻击全体敌人的技能时，{P/Liselotte}会为所有队友提供{B/BT_BARRIER}和{B/BT_STAT|ST_DEF}；而{P/Astei}会通过她的{SK/Astei|S3}为全队提供{B/BT_IMMUNE}。",
         "fr": "Options de {C/Healer} : {P/Liselotte} confère {B/BT_BARRIER} et {B/BT_STAT|ST_DEF} à tous les alliés chaque fois qu'un allié utilise une attaque qui touche tous les ennemis, tandis qu'{P/Astei} confère {B/BT_IMMUNE} à toute l'équipe grâce à sa {SK/Astei|S3}.",
         "es": "Opciones de {C/Healer}: {P/Liselotte} otorga {B/BT_BARRIER} y {B/BT_STAT|ST_DEF} a todos los aliados cada vez que un aliado utiliza un ataque que afecta a todos los enemigos, mientras que {P/Astei} otorga {B/BT_IMMUNE} a todo el equipo con su habilidad {SK/Astei|S3}."
       }
@@ -87,11 +87,11 @@
       "characters": ["Christina"],
       "reason": {
         "en": "{E/Fire} {C/Defender} option: her {SK/Christina|S2} reduces the damage taken by her {E/Fire} allies by 30%, and her Skill Chain generates extra Chain Points for the Enrage window.",
-        "jp": "{E/Fire}・{C/Defender}のオプション：{SK/Christina|S2}は、{E/Fire}の味方が受けるダメージを30%軽減し、チェーンスキルは「エンレイジ」ウィンドウ中に追加のチェーンポイントを獲得する。",
-        "kr": "{E/Fire} {C/Defender} 옵션: 그녀의 {SK/Christina|S2}은 {E/Fire} 아군의 받는 피해를 30% 감소시키며, 그녀의 스킬 체인은 ‘Enrage’ 기간 동안 추가 체인 포인트를 생성합니다.",
-        "zh": "{E/Fire}{C/Defender}选项：她的{SK/Christina|S2}技能可使{E/Fire}盟友所受伤害降低30%，且她的连携技能能在“狂暴”窗口期间额外产生连锁点数。",
-        "fr": "Option {E/Fire} de {C/Defender} : « her {SK/Christina|S2} » réduit les dégâts subis par ses alliés {E/Fire} de 30 %, et sa chaîne de compétences génère des points de chaîne supplémentaires pendant la fenêtre « Enrage ».",
-        "es": "Opción «{E/Fire} {C/Defender}»: su habilidad {SK/Christina|S2} reduce el daño recibido por sus aliados de {E/Fire} en un 30 %, y su «Cadena de habilidades» genera puntos de cadena adicionales durante el periodo de «Enfurecimiento»."
+        "jp": "{E/Fire}の{C/Defender}の選択肢：{SK/Christina|S2}は{E/Fire}の味方が受けるダメージを30%軽減し、チェーンスキルで狂暴化中に使う追加のチェーンポイントを獲得できる。",
+        "kr": "{E/Fire} {C/Defender} 선택지: 그녀의 {SK/Christina|S2}는 {E/Fire} 아군이 받는 피해를 30% 감소시키며, 그녀의 스킬 체인은 광폭화 동안 쓸 체인 포인트를 추가로 생성합니다.",
+        "zh": "{E/Fire}{C/Defender}的选择：她的{SK/Christina|S2}可使{E/Fire}队友所受伤害降低30%，她的连携技能还能额外产生连锁点数，供狂暴化期间使用。",
+        "fr": "Option de {C/Defender} {E/Fire} : sa {SK/Christina|S2} réduit de 30 % les dégâts subis par ses alliés {E/Fire}, et sa chaîne de compétences génère des points de chaîne supplémentaires pour la phase de Rage.",
+        "es": "Opción de {C/Defender} de {E/Fire}: su habilidad {SK/Christina|S2} reduce en un 30 % el daño que reciben sus aliados de {E/Fire}, y su Cadena de Habilidades genera puntos de cadena adicionales para la fase de Furia."
       }
     },
     {
@@ -101,7 +101,7 @@
         "jp": "{E/Fire}のDPS選択肢。{P/Bryn}は、{SK/Bryn|S2}で味方全員に{B/CHARISMA}と{B/BT_BARRIER}を付与する。",
         "kr": "{E/Fire} DPS 옵션. {P/Bryn}은 또한 그녀의 {SK/Bryn|S2}를 통해 모든 아군에게 {B/CHARISMA}와 {B/BT_BARRIER}를 부여합니다.",
         "zh": "{E/Fire}输出职业的选择。{P/Bryn}还能通过她的{SK/Bryn|S2}技能为所有队友提供{B/CHARISMA}和{B/BT_BARRIER}。",
-        "fr": "{E/Fire}r les options de DPS. {P/Bryn} confère également {B/CHARISMA} et {B/BT_BARRIER} à tous ses alliés {SK/Bryn|S2}",
+        "fr": "Options de DPS {E/Fire}. {P/Bryn} confère aussi {B/CHARISMA} et {B/BT_BARRIER} à tous ses alliés avec sa {SK/Bryn|S2}.",
         "es": "Opciones de DPS de {E/Fire}. {P/Bryn} también otorga {B/CHARISMA} y {B/BT_BARRIER} a todos los aliados con su {SK/Bryn|S2}."
       }
     }

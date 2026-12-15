@@ -18,10 +18,10 @@
     },
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help.",
-      "jp": "ダメージは問題ないがボスをブレイクするのが難しい場合は、{E/Water}のキャラクターに{I-T/Rogue's Charm}の代わりに{I-T/Sage's Charm}を装備させてみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
-      "kr": "대미지는 충분하지만 보스를 브레이크하기 어렵다면, {E/Water} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Water}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
-      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages de type {E/Water}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
+      "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Water}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
+      "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Water} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害足够但难以让BOSS破防，不妨让{E/Water}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Water}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
       "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Water}. El {D/BT_WG_DMG} adicional debería ayudarte."
     }
   ],
@@ -33,7 +33,7 @@
         "jp": "彼女の{B/DEBUFF_REMOVAL}、{B/IMMUNITY}、そしてチェーンスキルによる{D/BT_WG_DMG}のボーナスにより、ここでは{C/Healer}として最適な選択肢となる。",
         "kr": "그녀의 {B/DEBUFF_REMOVAL}, {B/IMMUNITY}, 그리고 스킬 체인에서 발휘되는 추가 {D/BT_WG_DMG} 덕분에, 그녀는 이곳에서 최고의 {C/Healer} 선택지입니다.",
         "zh": "她的{B/DEBUFF_REMOVAL}、{B/IMMUNITY}以及连携技能带来的额外{D/BT_WG_DMG}，使她成为此处最佳的{C/Healer}选择。",
-        "fr": "Sa réduction d’{B/DEBUFF_REMOVAL}, son {B/IMMUNITY} et son bonus de {D/BT_WG_DMG} infligés à la Jauge de faiblesse dans sa chaîne de compétences font d’elle le meilleur choix de {C/Healer} dans ce contexte.",
+        "fr": "Son {B/DEBUFF_REMOVAL}, son {B/IMMUNITY} et le bonus de {D/BT_WG_DMG} de sa chaîne de compétences font d'elle la meilleure option de {C/Healer} ici.",
         "es": "Su {B/DEBUFF_REMOVAL}, su {B/IMMUNITY} y el {D/BT_WG_DMG} adicional que inflige en su Cadena de Habilidades la convierten en la mejor opción como {C/Healer} en este caso."
       }
     },
@@ -55,18 +55,18 @@
         "jp": "どちらもチーム全体に{B/COUNTERATTACK}バフを付与する。{P/Anarky}は{B/BARRIER}でチームの耐久力を高め、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動できる一方、{P/Aisla}は{EE/Aisla}でボスの{S/PEN}を低下させ、チェーンスキルや連携で{D/FIXED_DAMAGE}を与える。",
         "kr": "두 캐릭터 모두 팀 전체에 {B/COUNTERATTACK} 버프를 제공합니다. {P/Anarky}는 {B/BARRIER}로 팀의 내구력을 높여주고 {SK/Anarky|S1} 스킬로 {B/DUAL_ATTACK}을 사용할 수 있으며, {P/Aisla}는 {EE/Aisla} 효과로 보스의 {S/PEN}을 감소시키고 스킬 체인 및 협공 시 {D/FIXED_DAMAGE}를 입힙니다.",
         "zh": "两者都能为全队提供{B/COUNTERATTACK}增益效果。{P/Anarky}通过{B/BARRIER}提升了队伍的抗伤能力，并能在{SK/Anarky|S1}中触发{B/DUAL_ATTACK}；而{P/Aisla}则通过{EE/Aisla}降低BOSS的{S/PEN}，并在连携技能和夹攻中造成{D/FIXED_DAMAGE}。",
-        "fr": "Les deux confèrent à toute l'équipe un bonus de {B/COUNTERATTACK}. {P/Anarky} renforce la résistance de l'équipe grâce à {B/BARRIER} et peut bénéficier d'{B/DUAL_ATTACK} grâce à sa compétence {SK/Anarky|S1}, tandis qu'{P/Aisla} réduit la {S/PEN} du boss avec {EE/Aisla} et inflige des {D/FIXED_DAMAGE} lors des enchaînements de compétences et des attaques doubles.",
-        "es": "Ambas proporcionan una mejora de {B/COUNTERATTACK} a todo el equipo. {P/Anarky} aumenta la resistencia del equipo con {B/BARRIER} y puede usar {B/DUAL_ATTACK} gracias a su habilidad {SK/Anarky|S1}, mientras que {P/Aisla} reduce la {S/PEN} del jefe con {EE/Aisla} e inflige {D/FIXED_DAMAGE} en las Cadenas de Habilidades y los ataques duales."
+        "fr": "Les deux confèrent {B/COUNTERATTACK} à toute l'équipe. {P/Anarky} rend l'équipe plus résistante avec {B/BARRIER} et dispose de {B/DUAL_ATTACK} sur sa {SK/Anarky|S1}, tandis qu'{P/Aisla} réduit la {S/PEN} du boss avec {EE/Aisla} et inflige des {D/FIXED_DAMAGE} lors des chaînes de compétences et des ATQ doubles.",
+        "es": "Ambas otorgan {B/COUNTERATTACK} a todo el equipo. {P/Anarky} aumenta la resistencia del equipo con {B/BARRIER} y puede usar {B/DUAL_ATTACK} gracias a su habilidad {SK/Anarky|S1}, mientras que {P/Aisla} reduce la {S/PEN} del jefe con {EE/Aisla} e inflige {D/FIXED_DAMAGE} en las Cadenas de Habilidades y los Ataques Duales."
       }
     },
     {
       "characters": ["Resonance Rin", "Fatal", "Lambda"],
       "reason": {
-        "en": "{E/Water} DPS options for the last spot: {P/Resonance Rin} has bonus {D/BT_WG_DMG} on her Skill Chain, while {P/Lambda} gives {B/BARRIER} to the whole team and {P/Fatal} got access to {D/EXTINCTION}",
+        "en": "{E/Water} DPS options for the last spot: {P/Resonance Rin} has bonus {D/BT_WG_DMG} on her Skill Chain, while {P/Lambda} gives {B/BARRIER} to the whole team and {P/Fatal} has access to {D/EXTINCTION}.",
         "jp": "最後の枠の{E/Water}DPS候補：{P/Resonance Rin}はチェーンスキルに{D/BT_WG_DMG}のボーナスがあり、{P/Lambda}はチーム全体に{B/BARRIER}を付与し、{P/Fatal}は{D/EXTINCTION}を使用できる。",
         "kr": "마지막 자리를 채울 {E/Water} DPS 후보: {P/Resonance Rin}은 스킬 체인에 추가 {D/BT_WG_DMG}가 있고, {P/Lambda}는 팀 전체에 {B/BARRIER}를 부여하며, {P/Fatal}은 {D/EXTINCTION}를 사용할 수 있습니다.",
-        "zh": "最后一个位置的{E/Water}输出选择：{P/Resonance Rin}的连携技能带有{D/BT_WG_DMG}加成，而{P/Lambda}能为全队提供{B/BARRIER}，{P/Fatal}则拥有{D/EXTINCTION}",
-        "fr": "Options DPS {E/Water} pour la dernière place : {P/Resonance Rin} offre un bonus de {D/BT_WG_DMG} sur sa chaîne de compétences, tandis que {P/Lambda} confère une {B/BARRIER} à toute l'équipe et que {P/Fatal} a désormais accès à {D/EXTINCTION}.",
+        "zh": "最后一个位置的{E/Water}输出选择：{P/Resonance Rin}的连携技能带有额外的{D/BT_WG_DMG}，{P/Lambda}能为全队提供{B/BARRIER}，{P/Fatal}则拥有{D/EXTINCTION}。",
+        "fr": "Options de DPS {E/Water} pour la dernière place : {P/Resonance Rin} a un bonus de {D/BT_WG_DMG} sur sa chaîne de compétences, {P/Lambda} confère {B/BARRIER} à toute l'équipe et {P/Fatal} a accès à {D/EXTINCTION}.",
         "es": "Opciones de DPS de {E/Water} para la última plaza: {P/Resonance Rin} tiene un bonus de {D/BT_WG_DMG} en su Cadena de Habilidades, mientras que {P/Lambda} otorga {B/BARRIER} a todo el equipo y {P/Fatal} tiene acceso a {D/EXTINCTION}."
       }
     },

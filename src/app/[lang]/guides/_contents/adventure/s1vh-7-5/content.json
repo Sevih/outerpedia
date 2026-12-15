@@ -11,14 +11,14 @@
     {
       "en": "This boss hits like a truck, so a mono {E/Light} team is recommended.",
       "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Light}の単一属性チームが推奨されます。",
-      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, 단일{E/Light} 팀을 구성하는 것이 좋습니다.",
+      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Light}으로만 구성된 팀을 구성하는 것이 좋습니다.",
       "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Light}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé de former une équipe entièrement composée de personnages de type {E/Light}.",
-      "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo compuesto exclusivamente por personajes de la {E/Light}."
+      "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo compuesto exclusivamente por personajes de {E/Light}."
     },
     {
       "en": "He takes 50% less damage from characters with debuffs, and his S2 and S3 inflict {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK} and {D/BT_STAT|ST_CRITICAL_RATE} on all your characters: bring {B/DEBUFF_REMOVAL} and {B/IMMUNITY}.",
-      "jp": "デバフを付与されたキャラクターからの被ダメージが50％軽減され、S2とS3は味方全キャラクターに{D/BT_STAT|ST_DEF}{D/BT_STAT|ST_ATK}{D/BT_STAT|ST_CRITICAL_RATE}を付与するため、{B/DEBUFF_REMOVAL}と{B/IMMUNITY}を用意しましょう。",
+      "jp": "弱体効果を受けているキャラクターからのダメージを50%軽減し、S2とS3で味方全員に{D/BT_STAT|ST_DEF}、{D/BT_STAT|ST_ATK}、{D/BT_STAT|ST_CRITICAL_RATE}を付与する。{B/DEBUFF_REMOVAL}と{B/IMMUNITY}を用意しよう。",
       "kr": "디버프가 걸린 캐릭터로부터 받는 피해가 50% 감소하며, 그의 S2와 S3는 아군 전 캐릭터에게 {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK}, {D/BT_STAT|ST_CRITICAL_RATE}를 부여하므로, {B/DEBUFF_REMOVAL}와 {B/IMMUNITY} 스킬을 준비하세요.",
       "zh": "他受到带有减益效果的角色造成的伤害降低50%，且他的S2和S3技能会对我方所有角色造成{D/BT_STAT|ST_DEF}、{D/BT_STAT|ST_ATK}和{D/BT_STAT|ST_CRITICAL_RATE}：请携带{B/DEBUFF_REMOVAL}和{B/IMMUNITY}技能。",
       "fr": "Il subit 50 % de dégâts en moins de la part des personnages affectés par des malus, et ses compétences S2 et S3 infligent {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK} et {D/BT_STAT|ST_CRITICAL_RATE} à tous vos personnages : prévoyez {B/DEBUFF_REMOVAL} et {B/IMMUNITY}.",
@@ -26,35 +26,35 @@
     },
     {
       "en": "His S1 reduces all his cooldowns by 1 turn, so his S2 and S3 come back quickly: {D/BT_COOL_CHARGE} helps keep them away.",
-      "jp": "彼のS1はすべてのクールダウンを1ターン短縮するため、S2とS3はすぐに再使用可能になります。{D/BT_COOL_CHARGE}効果により、敵を遠ざけておくことができます。",
-      "kr": "이 캐릭터의 S1은 모든 쿨타임을 1턴씩 줄여주므로, S2와 S3를 빠르게 다시 사용할 수 있습니다. {D/BT_COOL_CHARGE}는 상대가 이 기술을 사용하지 못하게 막는 데 도움이 됩니다.",
-      "zh": "他的S1技能会将所有技能的冷却时间减少1回合，因此他的S2和S3技能能很快冷却完毕：{D/BT_COOL_CHARGE}有助于将敌人击退。",
-      "fr": "Sa compétence S1 réduit tous ses temps de recharge d'un tour, ce qui permet à ses compétences S2 et S3 de se recharger rapidement : {D/BT_COOL_CHARGE} aide à les maintenir à distance.",
-      "es": "Su S1 reduce todos sus tiempos de recarga en 1 turno, por lo que su S2 y su S3 vuelven a estar disponibles rápidamente: {D/BT_COOL_CHARGE} ayuda a mantenerlos a raya."
+      "jp": "彼のS1は自身のスキルターンをすべて1ターン短縮するため、S2とS3がすぐに戻ってくる。{D/BT_COOL_CHARGE}で再使用を遅らせよう。",
+      "kr": "그의 S1은 자신의 모든 쿨타임을 1턴씩 줄이므로, S2와 S3가 빠르게 돌아옵니다. {D/BT_COOL_CHARGE}로 이 스킬들을 늦출 수 있습니다.",
+      "zh": "他的S1会使自身所有技能冷却时间减少1回合，因此S2和S3很快就会再次可用：{D/BT_COOL_CHARGE}有助于推迟它们。",
+      "fr": "Sa S1 réduit tous ses temps de recharge d'un tour, donc ses S2 et S3 reviennent vite : {D/BT_COOL_CHARGE} aide à retarder leur retour.",
+      "es": "Su S1 reduce todos sus tiempos de recarga en 1 turno, por lo que su S2 y su S3 vuelven a estar disponibles rápidamente: {D/BT_COOL_CHARGE} ayuda a retrasarlas."
     },
     {
       "en": "He restores 3 Weakness Gauge at the start of each of his turns, so breaking him takes longer than usual.",
-      "jp": "彼は自分のターン開始時に「弱点ゲージ」を3つ回復させるため、彼を倒すには通常より時間がかかる。",
-      "kr": "그는 자신의 턴이 시작될 때마다 약점 게이지를 3씩 회복하기 때문에, 그를 쓰러뜨리는 데 평소보다 더 오랜 시간이 걸립니다.",
-      "zh": "他在每个回合开始时都会恢复3点弱点槽，因此击败他所需的时间比平时更长。",
-      "fr": "Il régénère 3 points de la jauge de faiblesse au début de chacun de ses tours ; il faut donc plus de temps que d'habitude pour le vaincre.",
-      "es": "Recupera 3 puntos del medidor de debilidad al comienzo de cada uno de sus turnos, por lo que derrotarlo lleva más tiempo de lo habitual."
+      "jp": "自分のターン開始時にWGを3回復するため、ブレイクまで通常より時間がかかる。",
+      "kr": "자신의 턴이 시작될 때마다 WG를 3 회복하므로, 브레이크하는 데 평소보다 오래 걸립니다.",
+      "zh": "他在每个回合开始时都会恢复3点WG，因此使其破防比平时更费时间。",
+      "fr": "Il régénère 3 points de jauge de faiblesse au début de chacun de ses tours : le briser prend donc plus de temps que d'habitude.",
+      "es": "Recupera 3 puntos del medidor de debilidad al comienzo de cada uno de sus turnos, por lo que provocar su Ruptura lleva más tiempo de lo habitual."
     },
     {
       "en": "Below 50% Health he becomes Enraged until he is broken. When Enrage ends, he reduces your Priority, can inflict {D/BT_STAT|ST_DEF}, and grants himself {B/BT_STAT|ST_DEF} for 5 turns: remove it with {D/BT_REMOVE_BUFF}.",
-      "jp": "HPが50%を切ると、倒されるまで「激怒」状態になる。激怒状態が終了すると、敵の優先度を下げ、{D/BT_STAT|ST_DEF}を付与し、自身に5ターンの間{B/BT_STAT|ST_DEF}を付与する。{D/BT_REMOVE_BUFF}でこれを解除する。",
-      "kr": "체력이 50% 미만으로 떨어지면, 제압 상태가 풀릴 때까지 ‘분노’ 상태가 됩니다. ‘분노’ 상태가 끝나면, 이 적의 우선순위가 낮아지고, 플레이어에게 {D/BT_STAT|ST_DEF}를 입힐 수 있으며, 5턴 동안 자신에게 {B/BT_STAT|ST_DEF} 효과를 부여합니다. 이 효과는 {D/BT_REMOVE_BUFF}로 제거할 수 있습니다.",
-      "zh": "当生命值低于50%时，他会进入“狂暴”状态，直至被击破。狂暴状态结束时，他会降低你的优先级，可能造成{D/BT_STAT|ST_DEF}效果，并使自身获得持续5回合的{B/BT_STAT|ST_DEF}效果：使用{D/BT_REMOVE_BUFF}可消除该效果。",
-      "fr": "Lorsque sa santé passe sous la barre des 50 %, il entre en rage jusqu’à ce qu’il soit vaincu. À la fin de cet état de rage, il réduit votre priorité, peut vous infliger un effet {D/BT_STAT|ST_DEF} et s’octroie un effet {B/BT_STAT|ST_DEF} pendant 5 tours : supprimez-le avec {D/BT_REMOVE_BUFF}.",
-      "es": "Cuando su salud baja del 50 %, entra en estado de «Furia» hasta que se le derrota. Cuando termina el estado de «Furia», reduce tu prioridad, puede infligir {D/BT_STAT|ST_DEF} y se otorga a sí mismo {B/BT_STAT|ST_DEF} durante 5 turnos: elimínalo con {D/BT_REMOVE_BUFF}."
+      "jp": "HPが50%を下回ると、ブレイクされるまで狂暴化する。狂暴化が終わると、味方の行動ゲージを下げ、{D/BT_STAT|ST_DEF}を付与することがあり、自身に5ターンの{B/BT_STAT|ST_DEF}を付与する。{D/BT_REMOVE_BUFF}で解除しよう。",
+      "kr": "체력이 50% 미만으로 떨어지면 브레이크될 때까지 광폭화합니다. 광폭화가 끝나면 아군의 행동 게이지를 낮추고, {D/BT_STAT|ST_DEF}를 부여할 수 있으며, 5턴 동안 자신에게 {B/BT_STAT|ST_DEF}를 부여합니다. {D/BT_REMOVE_BUFF}로 제거하세요.",
+      "zh": "生命值低于50%时，他会进入狂暴化，直到被破防为止。狂暴化结束时，他会降低你的行动值，可能施加{D/BT_STAT|ST_DEF}，并为自身提供持续5回合的{B/BT_STAT|ST_DEF}：使用{D/BT_REMOVE_BUFF}将其移除。",
+      "fr": "Sous 50 % de PV, il entre en Rage jusqu'à ce qu'il soit brisé. À la fin de la Rage, il réduit votre Priorité, peut vous infliger {D/BT_STAT|ST_DEF} et s'octroie {B/BT_STAT|ST_DEF} pendant 5 tours : retirez-la avec {D/BT_REMOVE_BUFF}.",
+      "es": "Por debajo del 50 % de salud entra en Furia hasta que provoques su Ruptura. Cuando termina la Furia, reduce tu Prioridad, puede infligir {D/BT_STAT|ST_DEF} y se otorga {B/BT_STAT|ST_DEF} durante 5 turnos: elimínalo con {D/BT_REMOVE_BUFF}."
     },
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Light} characters. The extra {D/BT_WG_DMG} should help.",
-      "jp": "ダメージは問題にならないが、ボスの体力を削り切ることが難しい場合は、{E/Light}のキャラクターに{I-T/Rogue's Charm}の代わりに{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
-      "kr": "데미지는 문제가 되지 않지만 보스의 방어력을 깰 수 없는 경우, {E/Light} 캐릭터에게는 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Light}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Light}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
+      "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Light} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害足够但难以让BOSS破防，不妨让{E/Light}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
       "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Light}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
-      "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Light}. El {D/BT_WG_DMG} adicional debería ayudarte."
+      "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Light}. El {D/BT_WG_DMG} adicional debería ayudarte."
     }
   ],
   "recommended": [
@@ -62,10 +62,10 @@
       "characters": ["Dianne", "Viella", "Primine"],
       "reason": {
         "en": "The best {C/Healer} options here: they all provide {B/DEBUFF_REMOVAL} and {B/IMMUNITY} to your team.",
-        "jp": "ここで紹介する最高の{C/Healer}の選択肢：いずれも、チームに{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらします。",
+        "jp": "ここで最適な{C/Healer}の選択肢：いずれもチームに{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらす。",
         "kr": "여기서 가장 좋은 {C/Healer} 옵션은 다음과 같습니다. 이 옵션들은 모두 아군 팀원들에게 {B/DEBUFF_REMOVAL}와 {B/IMMUNITY}을 제공합니다.",
         "zh": "这里列出的最佳{C/Healer}选项：它们都能为你的队伍{B/DEBUFF_REMOVAL}并提供{B/IMMUNITY}。",
-        "fr": "Voici les meilleures options de {C/Healer} : elles offrent toutes une {B/DEBUFF_REMOVAL} et une {B/IMMUNITY} à votre équipe.",
+        "fr": "Les meilleures options de {C/Healer} ici : elles apportent toutes {B/DEBUFF_REMOVAL} et {B/IMMUNITY} à votre équipe.",
         "es": "Estas son las mejores opciones de {C/Healer}: todas proporcionan {B/DEBUFF_REMOVAL} y {B/IMMUNITY} a tu equipo."
       }
     },
@@ -76,8 +76,8 @@
         "jp": "もう1つの{C/Healer}の選択肢：彼女の{SK/Monad Eva|S2}は味方チームに{B/BT_EXTEND_DEBUFF}効果を付与し、彼女のチェーンスキルは追加の{D/BT_WG_DMG}を与える。5星になると、バースト3で{B/DEBUFF_REMOVAL}効果も得られる。",
         "kr": "또 다른 {C/Healer} 옵션: 그녀의 {SK/Monad Eva|S2}은 아군에게 {B/BT_EXTEND_DEBUFF} 효과를 부여하며, 스킬 체인은 추가 {D/BT_WG_DMG}를 입힙니다. 5성 등급에서는 버스트 3을 사용할 때 {B/DEBUFF_REMOVAL} 효과도 얻을 수 있습니다.",
         "zh": "另一种{C/Healer}选择：她的{SK/Monad Eva|S2}技能能为队伍提供{B/BT_EXTEND_DEBUFF}效果，而她的连携技能可造成额外的{D/BT_WG_DMG}。在5星时，她的爆发3还能{B/DEBUFF_REMOVAL}。",
-        "fr": "Autre option de {C/Healer} : sa compétence {SK/Monad Eva|S2} confère une {B/BT_EXTEND_DEBUFF} à votre équipe, et sa « Skill Chain » inflige des {D/BT_WG_DMG} supplémentaires. À 5 étoiles, son « burst 3 » lui confère également une {B/DEBUFF_REMOVAL}.",
-        "es": "Otra opción de {C/Healer}: su habilidad {SK/Monad Eva|S2} otorga {B/BT_EXTEND_DEBUFF} a tu equipo y su «Cadena de habilidades» inflige {D/BT_WG_DMG} adicional. A 5 estrellas, su «Burst 3» también le otorga {B/DEBUFF_REMOVAL}."
+        "fr": "Autre option de {C/Healer} : sa {SK/Monad Eva|S2} confère {B/BT_EXTEND_DEBUFF} à votre équipe, et sa chaîne de compétences inflige des {D/BT_WG_DMG} supplémentaires. À 5 étoiles, son Burst 3 lui donne aussi {B/DEBUFF_REMOVAL}.",
+        "es": "Otra opción de {C/Healer}: su habilidad {SK/Monad Eva|S2} otorga {B/BT_EXTEND_DEBUFF} a tu equipo y su Cadena de Habilidades inflige {D/BT_WG_DMG} adicional. Con 5 estrellas, su Burst 3 también le otorga {B/DEBUFF_REMOVAL}."
       }
     },
     {
@@ -88,7 +88,7 @@
         "kr": "신뢰할 수 있는 {E/Light} 디버퍼: {P/Akari}는 {D/BT_STAT|ST_ATK}와 {D/REDUCED_CRIT_HIT_CHANCE}로 보스의 대미지를 감소시키는 반면, {P/Gnosis Nella}의 주된 역할은 {SK/Gnosis Nella|S2}을 통해 보스의 쿨타임을 늘리는 것입니다. 두 캐릭터 모두 {D/BT_SEALED}로 보스의 {B/BT_STAT|ST_DEF}를 막을 수 있습니다.",
         "zh": "可靠的{E/Light}减益角色：{P/Akari}通过{D/BT_STAT|ST_ATK}和{D/REDUCED_CRIT_HIT_CHANCE}降低BOSS的伤害，而{P/Gnosis Nella}在此处的主要作用则是利用她的{SK/Gnosis Nella|S2}延长BOSS的技能冷却时间。两者都能通过{D/BT_SEALED}阻止BOSS的{B/BT_STAT|ST_DEF}。",
         "fr": "Des débuffeurs {E/Light} fiables : {P/Akari} réduit les dégâts infligés par le boss grâce à {D/BT_STAT|ST_ATK} et {D/REDUCED_CRIT_HIT_CHANCE}, tandis que le rôle principal de {P/Gnosis Nella} consiste ici à allonger les temps de recharge du boss grâce à sa compétence {SK/Gnosis Nella|S2}. Toutes deux peuvent empêcher la {B/BT_STAT|ST_DEF} du boss grâce à {D/BT_SEALED}.",
-        "es": "Personajes de {E/Light} fiables para aplicar debuffs: {P/Akari} reduce el daño del jefe con {D/BT_STAT|ST_ATK} y {D/REDUCED_CRIT_HIT_CHANCE}, mientras que el objetivo principal de {P/Gnosis Nella} aquí es aumentar los tiempos de recarga del jefe con su habilidad {SK/Gnosis Nella|S2}. Ambos pueden contrarrestar la {B/BT_STAT|ST_DEF} del jefe con {D/BT_SEALED}."
+        "es": "Personajes de {E/Light} fiables para aplicar debuffs: {P/Akari} reduce el daño del jefe con {D/BT_STAT|ST_ATK} y {D/REDUCED_CRIT_HIT_CHANCE}, mientras que el objetivo principal de {P/Gnosis Nella} aquí es aumentar los tiempos de recarga del jefe con su habilidad {SK/Gnosis Nella|S2}. Ambas pueden impedir la {B/BT_STAT|ST_DEF} del jefe con {D/BT_SEALED}."
       }
     },
     {
@@ -98,7 +98,7 @@
         "jp": "{E/Light}のDPS候補。特に{P/Regina}と{P/Demiurge Lambda}は、それぞれ{D/BUFF_REMOVAL}と{D/BT_STEAL_BUFF}でボスの{B/BT_STAT|ST_DEF}を解除できるため、特筆すべき存在だ。",
         "kr": "{E/Light} DPS 옵션. 특히 {P/Regina}와 {P/Demiurge Lambda}는 각각 {D/BUFF_REMOVAL}와 {D/BT_STEAL_BUFF}을 통해 보스의 {B/BT_STAT|ST_DEF}를 제거할 수 있다는 점에서 주목할 만합니다.",
         "zh": "{E/Light}的DPS选择。特别值得一提的是{P/Regina}和{P/Demiurge Lambda}，她们分别能通过{D/BUFF_REMOVAL}和{D/BT_STEAL_BUFF}技能消除BOSS的{B/BT_STAT|ST_DEF}。",
-        "fr": "Options DPS {E/Light}. Mention spéciale à {P/Regina} et {P/Demiurge Lambda}, qui peuvent respectivement supprimer la {B/BT_STAT|ST_DEF} du boss grâce à {D/BUFF_REMOVAL} et {D/BT_STEAL_BUFF}.",
+        "fr": "Options de DPS {E/Light}. Mention spéciale à {P/Regina} et {P/Demiurge Lambda}, qui peuvent respectivement retirer la {B/BT_STAT|ST_DEF} du boss avec {D/BUFF_REMOVAL} et {D/BT_STEAL_BUFF}.",
         "es": "Opciones de DPS de {E/Light}. Mención especial para {P/Regina} y {P/Demiurge Lambda}, que pueden eliminar la {B/BT_STAT|ST_DEF} del jefe con {D/BUFF_REMOVAL} y {D/BT_STEAL_BUFF}, respectivamente."
       }
     }

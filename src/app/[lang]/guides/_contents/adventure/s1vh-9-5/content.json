@@ -11,50 +11,50 @@
     {
       "en": "This boss hits like a truck, so a mono {E/Light} team is recommended.",
       "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Light}の単一属性チームが推奨されます。",
-      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, 단일{E/Light} 팀을 구성하는 것이 좋습니다.",
+      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Light}으로만 구성된 팀을 구성하는 것이 좋습니다.",
       "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Light}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé de former une équipe entièrement composée de personnages de type {E/Light}.",
-      "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo compuesto exclusivamente por personajes de la {E/Light}."
+      "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo compuesto exclusivamente por personajes de {E/Light}."
     },
     {
       "en": "He grants himself a {B/BT_SHIELD_BASED_CASTER} every turn and ignores 30% of your Defense while it holds: remove it with {D/BUFF_REMOVAL} or {D/BT_STEAL_BUFF}, or prevent it with {D/BT_SEALED}.",
       "jp": "彼は毎ターン、自身に{B/BT_SHIELD_BASED_CASTER}を付与し、それが持続している間は相手の防御力の30％を無視する。{D/BUFF_REMOVAL}や{D/BT_STEAL_BUFF}でこれを解除するか、{D/BT_SEALED}でこれを防ぐことができる。",
-      "kr": "이 유닛은 매 턴마다 자신에게 실드를 부여하며, {B/BT_SHIELD_BASED_CASTER}가 유지되는 동안 상대방의 방어력의 30%를 무시합니다. {D/BUFF_REMOVAL}나 {D/BT_STEAL_BUFF}로 이를 제거하거나, {D/BT_SEALED}로 이를 방지할 수 있습니다.",
-      "zh": "他每回合都会给自己施加一个护盾，在护盾生效期间，他将无视你30%的防御力：可通过{D/BUFF_REMOVAL}或{D/BT_STEAL_BUFF}移除该{B/BT_SHIELD_BASED_CASTER}，或通过{D/BT_SEALED}阻止其生效。",
-      "fr": "À chaque tour, il s'octroie une {B/BT_SHIELD_BASED_CASTER} et ignore 30 % de votre défense tant qu'elle est active : vous pouvez la supprimer avec {D/BUFF_REMOVAL} ou {D/BT_STEAL_BUFF}, ou l'empêcher avec {D/BT_SEALED}.",
-      "es": "Cada turno se otorga a sí mismo un {B/BT_SHIELD_BASED_CASTER} e ignora el 30 % de tu defensa mientras esté activo: elimínalo con {D/BUFF_REMOVAL} o {D/BT_STEAL_BUFF}, o evítalo con {D/BT_SEALED}."
+      "kr": "그는 매 턴 자신에게 {B/BT_SHIELD_BASED_CASTER}를 부여하며, 유지되는 동안 아군의 방어력을 30% 무시합니다. {D/BUFF_REMOVAL}나 {D/BT_STEAL_BUFF}로 제거하거나, {D/BT_SEALED}로 막으세요.",
+      "zh": "他每回合都会为自己提供{B/BT_SHIELD_BASED_CASTER}，生效期间无视你30%的防御力：可通过{D/BUFF_REMOVAL}或{D/BT_STEAL_BUFF}将其移除，或通过{D/BT_SEALED}阻止其生效。",
+      "fr": "À chaque tour, il s'octroie un {B/BT_SHIELD_BASED_CASTER} et ignore 30 % de votre Défense tant qu'il tient : retirez-le avec {D/BUFF_REMOVAL} ou {D/BT_STEAL_BUFF}, ou empêchez-le avec {D/BT_SEALED}.",
+      "es": "Cada turno se otorga un {B/BT_SHIELD_BASED_CASTER} e ignora el 30 % de tu Defensa mientras dure: elimínalo con {D/BUFF_REMOVAL} o {D/BT_STEAL_BUFF}, o evítalo con {D/BT_SEALED}."
     },
     {
       "en": "His S3 shortens your buffs by 2 turns and grants him {B/COUNTERATTACK} for 3 turns: remove it as well, or use skills that don't trigger Counterattack.",
-      "jp": "彼のS3は、味方のバフの持続時間を2ターン短縮し、自身に3ターンの反撃効果を付与します。この効果も解除するか、{B/COUNTERATTACK}を誘発しないスキルを使用してください。",
-      "kr": "그의 S3 스킬은 아군의 버프 지속 시간을 2턴 단축시키고, 본인에게 3턴 동안 ‘반격’ 효과를 부여합니다. 이 효과도 제거하거나, {B/COUNTERATTACK}을 발동시키지 않는 스킬을 사용하세요.",
-      "zh": "他的S3技能会将你的增益效果缩短2回合，并使他获得3回合的反击效果：请一并移除该效果，或者使用不会触发{B/COUNTERATTACK}的技能。",
-      "fr": "Sa compétence S3 réduit la durée de vos bonus de 2 tours et lui confère l'{B/COUNTERATTACK} pendant 3 tours : supprimez-la également, ou utilisez des compétences qui ne déclenchent pas la Contre-attaque.",
-      "es": "Su S3 reduce la duración de tus potenciadores en 2 turnos y le otorga «Contraataque» durante 3 turnos: elimínalo también o utiliza habilidades que no activen {B/COUNTERATTACK}."
+      "jp": "彼のS3は味方のバフを2ターン短縮し、自身に3ターンの{B/COUNTERATTACK}を付与する。これも解除するか、反撃を発動させないスキルを使おう。",
+      "kr": "그의 S3는 아군의 버프 지속 시간을 2턴 줄이고, 자신에게 3턴 동안 {B/COUNTERATTACK}을 부여합니다. 이것도 제거하거나, 반격을 발동시키지 않는 스킬을 사용하세요.",
+      "zh": "他的S3会使你的增益效果缩短2回合，并为自己提供3回合的{B/COUNTERATTACK}：请一并移除，或使用不会触发反击的技能。",
+      "fr": "Sa S3 réduit la durée de vos buffs de 2 tours et lui confère {B/COUNTERATTACK} pendant 3 tours : retirez-le aussi, ou utilisez des compétences qui ne déclenchent pas la contre-attaque.",
+      "es": "Su S3 reduce la duración de tus potenciadores en 2 turnos y le otorga {B/COUNTERATTACK} durante 3 turnos: elimínalo también o usa habilidades que no activen el contraataque."
     },
     {
       "en": "His S1 deals 20% more damage each time he uses it, and inflicts {D/BT_STUN_IR} on targets at 30% Health or less.",
       "jp": "彼のS1は、使用するたびに与えるダメージが20%増加し、HPが30%以下のターゲットには{D/BT_STUN_IR}状態を付与する。",
-      "kr": "이 영웅의 S1은 사용할 때마다 피해량이 20% 증가하며, 체력이 30% 이하인 대상에게는{D/BT_STUN_IR} 효과를 부여합니다.",
+      "kr": "그의 S1은 사용할 때마다 피해량이 20% 증가하며, 체력이 30% 이하인 대상에게 {D/BT_STUN_IR}를 부여합니다.",
       "zh": "每次使用他的S1技能时，造成的伤害会增加20%，并且当目标生命值低于或等于30%时，会使其{D/BT_STUN_IR}。",
       "fr": "Sa compétence S1 inflige 20 % de dégâts supplémentaires à chaque utilisation et provoque l'effet {D/BT_STUN_IR} sur les cibles dont la santé est inférieure ou égale à 30 %.",
       "es": "Su habilidad S1 inflige un 20 % más de daño cada vez que la utiliza y provoca {D/BT_STUN_IR} en los objetivos que tengan un 30 % o menos de salud."
     },
     {
       "en": "Below 40% Health he becomes Enraged for the rest of the fight: more Attack and Speed, and 40% less damage taken.",
-      "jp": "HPが40%を切ると、その戦闘の残り時間、彼は「激怒」状態になる：攻撃力と素早さが増加し、受けるダメージが40%減少する。",
-      "kr": "체력이 40% 미만으로 떨어지면, 남은 전투 시간 동안 ‘분노’ 상태가 되어 공격력과 이동 속도가 증가하고, 받는 피해가 40% 감소합니다.",
-      "zh": "当生命值低于40%时，他将在剩余战斗中进入“狂暴”状态：攻击力和速度提升，且所受伤害降低40%。",
-      "fr": "Lorsque ses points de vie descendent en dessous de 40 %, il entre en rage jusqu'à la fin du combat : ses attaques et sa vitesse augmentent, et il subit 40 % de dégâts en moins.",
-      "es": "Cuando su salud baja del 40 %, entra en estado de furia durante el resto del combate: aumenta su ataque y su velocidad, y recibe un 40 % menos de daño."
+      "jp": "HPが40%を下回ると、戦闘終了まで狂暴化する：攻撃力とスピードがUPし、受けるダメージが40%DOWNする。",
+      "kr": "체력이 40% 미만으로 떨어지면 전투가 끝날 때까지 광폭화합니다: 공격력과 속도가 증가하고, 받는 피해가 40% 감소합니다.",
+      "zh": "生命值低于40%时，他会在剩余战斗中进入狂暴化：攻击力和速度提升，所受伤害降低40%。",
+      "fr": "Sous 40 % de PV, il entre en Rage jusqu'à la fin du combat : son Attaque et sa Vitesse augmentent, et il subit 40 % de dégâts en moins.",
+      "es": "Por debajo del 40 % de salud entra en Furia durante el resto del combate: aumentan su Ataque y su Velocidad, y recibe un 40 % menos de daño."
     },
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Light} characters. The extra {D/BT_WG_DMG} should help.",
-      "jp": "ダメージは問題にならないが、ボスの体力を削り切ることが難しい場合は、{E/Light}のキャラクターに{I-T/Rogue's Charm}の代わりに{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
-      "kr": "데미지는 문제가 되지 않지만 보스의 방어력을 깰 수 없는 경우, {E/Light} 캐릭터에게는 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Light}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Light}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
+      "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Light} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害足够但难以让BOSS破防，不妨让{E/Light}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
       "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Light}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
-      "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Light}. El {D/BT_WG_DMG} adicional debería ayudarte."
+      "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Light}. El {D/BT_WG_DMG} adicional debería ayudarte."
     }
   ],
   "recommended": [
@@ -63,28 +63,28 @@
       "reason": {
         "en": "{C/Healer} options: keeping your team above 30% Health is what protects it from Leo's {D/BT_STUN_IR}.",
         "jp": "{C/Healer}の選択肢：チームのHPを30％以上に保つことが、レオの{D/BT_STUN_IR}からチームを守る鍵となります。",
-        "kr": "{C/Healer} 전략: 팀의 체력을 30% 이상으로 유지해야만 레오의 {D/BT_STUN_IR} 효과로부터 팀을 보호할 수 있습니다.",
-        "zh": "{C/Healer}策略：保持队伍生命值在30%以上，才能使其免受雷欧的{D/BT_STUN_IR}效果影响。",
-        "fr": "Options pour les {C/Healer} : maintenir la santé de votre équipe au-dessus de 30 % est le meilleur moyen de la protéger contre l'{D/BT_STUN_IR} de Leo.",
-        "es": "Opciones del {C/Healer}: mantener a tu equipo por encima del 30 % de salud es lo que lo protege del Leo de {D/BT_STUN_IR}."
+        "kr": "{C/Healer} 선택지: 팀의 체력을 30% 이상으로 유지하는 것이 레오의 {D/BT_STUN_IR}로부터 팀을 지키는 방법입니다.",
+        "zh": "{C/Healer}选择：保持队伍生命值在30%以上，才能使其免受雷欧的{D/BT_STUN_IR}。",
+        "fr": "Options de {C/Healer} : maintenir votre équipe au-dessus de 30 % de PV est ce qui la protège de l'{D/BT_STUN_IR} de Leo.",
+        "es": "Opciones de {C/Healer}: mantener a tu equipo por encima del 30 % de salud es lo que lo protege del {D/BT_STUN_IR} de Leo."
       }
     },
     {
       "characters": ["Akari", "Gnosis Nella"],
       "reason": {
         "en": "They can inflict {D/BT_SEALED} to stop Leo from getting his {B/BT_SHIELD_BASED_CASTER} and {B/COUNTERATTACK}, and their {SK/Gnosis Nella|S3} and {SK/Akari|S3} don't trigger Counterattack. {P/Gnosis Nella} can also remove a buff with her {SK/Gnosis Nella|S3}.",
-        "jp": "彼らは{D/BT_SEALED}を付与して、レオが{B/BT_SHIELD_BASED_CASTER}を獲得したり{B/COUNTERATTACK}を行ったりするのを阻止でき、また{SK/Gnosis Nella|S3}や{SK/Akari|S3}は「カウンターアタック」を発動させない。さらに、{P/Gnosis Nella}は{SK/Gnosis Nella|S3}の効果でバフを1つ解除することもできる。",
-        "kr": "이들은 {D/BT_SEALED} 효과를 부여해 레오가 {B/BT_SHIELD_BASED_CASTER}를 얻고 {B/COUNTERATTACK}하는 것을 막을 수 있으며, 이들의 {SK/Gnosis Nella|S3}와 {SK/Akari|S3}는 ‘카운터어택’을 발동시키지 않습니다. 또한 {P/Gnosis Nella}는 자신의 {SK/Gnosis Nella|S3}로 버프를 제거할 수도 있습니다.",
-        "zh": "他们可以施加{D/BT_SEALED}效果，阻止雷欧获得{B/BT_SHIELD_BASED_CASTER}和{B/COUNTERATTACK}，而且他们的{SK/Gnosis Nella|S3}和{SK/Akari|S3}不会触发“反击”。{P/Gnosis Nella}也可以用她的{SK/Gnosis Nella|S3}移除一个增益效果。",
-        "fr": "Ils peuvent infliger {D/BT_SEALED} pour empêcher Leo d'activer sa {B/BT_SHIELD_BASED_CASTER} et son {B/COUNTERATTACK}, et leurs capacités {SK/Gnosis Nella|S3} et {SK/Akari|S3} ne déclenchent pas de contre-attaque. {P/Gnosis Nella} peut également supprimer un bonus grâce à sa capacité {SK/Gnosis Nella|S3}.",
-        "es": "Pueden infligir {D/BT_SEALED} para impedir que Leo consiga su {B/BT_SHIELD_BASED_CASTER} y su «Contraataque», y sus habilidades {SK/Gnosis Nella|S3} y {SK/Akari|S3} no activan el {B/COUNTERATTACK}. {P/Gnosis Nella} también puede eliminar un «buff» con su {SK/Gnosis Nella|S3}."
+        "jp": "2人とも{D/BT_SEALED}を付与して、レオが{B/BT_SHIELD_BASED_CASTER}や{B/COUNTERATTACK}を得るのを防げる。また{SK/Gnosis Nella|S3}と{SK/Akari|S3}は反撃を発動させない。さらに{P/Gnosis Nella}は{SK/Gnosis Nella|S3}でバフを1つ解除できる。",
+        "kr": "두 캐릭터 모두 {D/BT_SEALED}를 부여해 레오가 {B/BT_SHIELD_BASED_CASTER}와 {B/COUNTERATTACK}을 얻지 못하게 막을 수 있으며, {SK/Gnosis Nella|S3}와 {SK/Akari|S3}는 반격을 발동시키지 않습니다. 또한 {P/Gnosis Nella}는 {SK/Gnosis Nella|S3}로 버프 1개를 제거할 수 있습니다.",
+        "zh": "她们可以施加{D/BT_SEALED}，阻止雷欧获得{B/BT_SHIELD_BASED_CASTER}和{B/COUNTERATTACK}，而且她们的{SK/Gnosis Nella|S3}和{SK/Akari|S3}不会触发反击。{P/Gnosis Nella}还能用她的{SK/Gnosis Nella|S3}移除一个增益效果。",
+        "fr": "Elles peuvent infliger {D/BT_SEALED} pour empêcher Leo d'obtenir son {B/BT_SHIELD_BASED_CASTER} et son {B/COUNTERATTACK}, et leurs compétences {SK/Gnosis Nella|S3} et {SK/Akari|S3} ne déclenchent pas la contre-attaque. {P/Gnosis Nella} peut aussi retirer un buff avec sa {SK/Gnosis Nella|S3}.",
+        "es": "Pueden infligir {D/BT_SEALED} para impedir que Leo consiga su {B/BT_SHIELD_BASED_CASTER} y su {B/COUNTERATTACK}, y sus habilidades {SK/Gnosis Nella|S3} y {SK/Akari|S3} no activan el contraataque. {P/Gnosis Nella} también puede eliminar un buff con su {SK/Gnosis Nella|S3}."
       }
     },
     {
       "characters": ["Demiurge Lambda", "Stella", "Regina"],
       "reason": {
         "en": "All 3 can remove Leo's buffs: {P/Demiurge Lambda} and {P/Stella} with {D/BT_STEAL_BUFF}, {P/Regina} with {D/BUFF_REMOVAL}.",
-        "jp": "以下の3体はいずれもレオのバフを解除できます：{P/Demiurge Lambda}と{P/Stella}は{D/BT_STEAL_BUFF}で、{P/Regina}は{D/BUFF_REMOVAL}で解除します。",
+        "jp": "3人ともレオのバフを解除できる：{P/Demiurge Lambda}と{P/Stella}は{D/BT_STEAL_BUFF}で、{P/Regina}は{D/BUFF_REMOVAL}で解除する。",
         "kr": "이 3명 모두 레오의 버프를 제거할 수 있습니다: {P/Demiurge Lambda}와 {P/Stella}는 {D/BT_STEAL_BUFF} 스킬로, {P/Regina}는 {D/BUFF_REMOVAL} 스킬로 제거합니다.",
         "zh": "以下3位角色均可移除雷欧的增益效果：{P/Demiurge Lambda}和{P/Stella}拥有{D/BT_STEAL_BUFF}技能，{P/Regina}则拥有{D/BUFF_REMOVAL}技能。",
         "fr": "Ces trois personnages peuvent supprimer les buffs de Leo : {P/Demiurge Lambda} et {P/Stella} grâce à {D/BT_STEAL_BUFF}, et {P/Regina} grâce à {D/BUFF_REMOVAL}.",
@@ -98,8 +98,8 @@
         "jp": "{E/Light}・{C/Defender}の選択肢：チーム全体に{B/BT_BARRIER}と{B/COUNTERATTACK}を付与してくれるため、{P/Anarky}がおすすめだ。",
         "kr": "{E/Light} {C/Defender} 옵션: {P/Anarky}는 팀 전체에 {B/BT_BARRIER}와 {B/COUNTERATTACK} 효과를 부여하므로 추천합니다.",
         "zh": "{E/Light}{C/Defender}选项：推荐选择{P/Anarky}，因为她能为全队提供{B/BT_BARRIER}和{B/COUNTERATTACK}。",
-        "fr": "Options pour {E/Light} {C/Defender} : {P/Anarky} est recommandé pour la {B/BT_BARRIER} et le {B/COUNTERATTACK} qu'elle confère à toute l'équipe.",
-        "es": "Opciones de {E/Light} {C/Defender}: Se recomienda {P/Anarky} por las habilidades {B/BT_BARRIER} y {B/COUNTERATTACK} que otorga a todo el equipo."
+        "fr": "Options de {C/Defender} {E/Light} : {P/Anarky} est recommandée pour la {B/BT_BARRIER} et le {B/COUNTERATTACK} qu'elle confère à toute l'équipe.",
+        "es": "Opciones de {C/Defender} de {E/Light}: se recomienda {P/Anarky} por la {B/BT_BARRIER} y el {B/COUNTERATTACK} que otorga a todo el equipo."
       }
     }
   ],

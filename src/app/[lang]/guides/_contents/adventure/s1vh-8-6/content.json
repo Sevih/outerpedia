@@ -11,25 +11,25 @@
     {
       "en": "This boss hits like a truck, so a mono {E/Earth} team is recommended.",
       "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Earth}の単一属性チームを組むことをお勧めします。",
-      "kr": "이 보스는 트럭에 치는 듯한 강력한 타격을 가하므로, 단일 {E/Earth} 팀을 구성하는 것이 좋습니다.",
+      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Earth}으로만 구성된 팀을 구성하는 것이 좋습니다.",
       "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Earth}队伍。",
       "fr": "Ce boss frappe très fort, c'est pourquoi il est recommandé d'opter pour une équipe mono-{E/Earth}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo compuesto exclusivamente por personajes de {E/Earth}."
     },
     {
       "en": "He takes 100% less damage from characters slower than him, so Speed is everything here: compare your Speed with his in the boss stats panel, and remember that Enrage gives him 30% more Speed for 3 turns.",
-      "jp": "自分より移動速度が遅いキャラクターからの被ダメージが100％減少するため、ここでは移動速度がすべてです。ボスステータスパネルで自分の移動速度と相手の移動速度を比較し、「エンレイジ」発動時には3ターン間、移動速度が30％上昇することを忘れないでください。",
-      "kr": "자신보다 이동 속도가 느린 캐릭터에게서 받는 피해가 100% 감소하므로, 여기서 이동 속도가 가장 중요합니다. 보스 정보 창에서 자신의 이동 속도와 이 보스의 이동 속도를 비교해 보시고, ‘분노’ 상태가 발동되면 3턴 동안 이동 속도가 30% 증가한다는 점을 기억하세요.",
-      "zh": "他受到比自己速度更慢的角色造成的伤害会减少100%，因此速度在这里至关重要：请在BOSS属性面板中对比你与他的速度，并记住“狂暴”状态会使他的速度在3回合内提升30%。",
-      "fr": "Il subit 100 % de dégâts en moins de la part des personnages plus lents que lui ; la vitesse est donc primordiale ici : comparez votre vitesse à la sienne dans la fenêtre des statistiques du boss, et n'oubliez pas que l'effet « Enrage » lui confère 30 % de vitesse supplémentaire pendant 3 tours.",
-      "es": "Recibe un 100 % menos de daño de los personajes más lentos que él, así que la velocidad lo es todo en este caso: compara tu velocidad con la suya en el panel de estadísticas del jefe y recuerda que «Enfurecer» le otorga un 30 % más de velocidad durante 3 turnos."
+      "jp": "自分よりスピードが遅いキャラクターからのダメージを100%軽減するため、ここではスピードがすべて。ボスのステータス画面で味方とボスのスピードを比べよう。狂暴化中は3ターンの間、ボスのスピードが30%UPすることも忘れずに。",
+      "kr": "자신보다 속도가 느린 캐릭터에게 받는 피해가 100% 감소하므로, 여기서는 속도가 전부입니다. 보스 정보 창에서 아군과 보스의 속도를 비교하고, 광폭화 시 3턴 동안 보스의 속도가 30% 증가한다는 점을 기억하세요.",
+      "zh": "他受到速度比他慢的角色造成的伤害降低100%，因此速度在这里至关重要：请在BOSS属性面板中对比你与他的速度，并记住狂暴化会使他的速度在3回合内提升30%。",
+      "fr": "Il subit 100 % de dégâts en moins de la part des personnages plus lents que lui : la Vitesse est donc primordiale ici. Comparez votre Vitesse à la sienne dans la fenêtre des statistiques du boss, et n'oubliez pas que la Rage lui donne 30 % de Vitesse en plus pendant 3 tours.",
+      "es": "Recibe un 100 % menos de daño de los personajes más lentos que él, así que la Velocidad lo es todo aquí: compara tu Velocidad con la suya en el panel de estadísticas del jefe y recuerda que la Furia le otorga un 30 % más de Velocidad durante 3 turnos."
     },
     {
       "en": "His S3 inflicts {D/REDUCED_SPEED_IR} on all your characters for 3 turns, then his S2 inflicts {D/BT_FREEZE_IR} on every slowed character, and he deals 100% more damage to Frozen targets. Neither can be cleansed: grant {B/IMMUNITY} before his S3 lands.",
-      "jp": "彼のS3は、味方キャラクター全員に3ターン間{D/REDUCED_SPEED_IR}を付与し、その後、彼のS2は「凍結」状態になっているキャラクター全員に「凍結」を付与します。また、彼は{D/BT_FREEZE_IR}状態のターゲットに対して100％追加ダメージを与えます。どちらも解除できないため、彼のS3が発動する前に{B/IMMUNITY}を付与してください。",
-      "kr": "이 캐릭터의 S3는 아군 모든 캐릭터에게 3턴 동안 {D/REDUCED_SPEED_IR} 효과를 부여하고, 이어서 S2는 빙결 상태인 모든 캐릭터에게 빙결 효과를 부여하며, {D/BT_FREEZE_IR} 상태인 대상에게 100% 추가 피해를 입힙니다. 두 효과 모두 해제할 수 없으므로, S3가 발동되기 전에 {B/IMMUNITY}을 부여하십시오.",
-      "zh": "他的S3技能会对你方所有角色施加{D/REDUCED_SPEED_IR}效果，持续3回合；随后他的S2技能会对每个冰冻的角色施加冰冻效果，且他对处于{D/BT_FREEZE_IR}状态的目标造成的伤害会增加100%。这两种效果均无法被驱散：请在S3技能生效前赋予{B/IMMUNITY}效果。",
-      "fr": "Sa compétence S3 inflige un malus de V{D/REDUCED_SPEED_IR} à tous vos personnages pendant 3 tours, puis sa compétence S2 inflige l'effet {D/BT_FREEZE_IR} à chaque personnage ralenti, et il inflige 100 % de dégâts supplémentaires aux cibles gelées. Aucun de ces effets ne peut être levé : accordez l'{B/IMMUNITY} avant que sa compétence S3 ne touche sa cible.",
+      "jp": "彼のS3は味方全員に3ターンの{D/REDUCED_SPEED_IR}を付与し、続くS2はスピードが下がった全キャラクターに{D/BT_FREEZE_IR}を付与する。さらに凍結状態の対象には100%の追加ダメージを与える。どちらも解除できないので、S3の前に{B/IMMUNITY}を付与しよう。",
+      "kr": "그의 S3는 아군 전원에게 3턴 동안 {D/REDUCED_SPEED_IR}를 부여하고, 이어서 S2는 속도가 감소한 모든 캐릭터에게 {D/BT_FREEZE_IR}를 부여하며, 빙결 상태인 대상에게 100% 추가 피해를 입힙니다. 두 효과 모두 해제할 수 없으므로, S3 전에 {B/IMMUNITY}을 부여하세요.",
+      "zh": "他的S3会对你方所有角色施加{D/REDUCED_SPEED_IR}，持续3回合；随后他的S2会对每个被减速的角色施加{D/BT_FREEZE_IR}，且他对冰冻目标造成的伤害增加100%。这两种效果都无法解除：请在他的S3命中前提供{B/IMMUNITY}。",
+      "fr": "Sa S3 inflige {D/REDUCED_SPEED_IR} à tous vos personnages pendant 3 tours, puis sa S2 inflige {D/BT_FREEZE_IR} à chaque personnage ralenti, et il inflige 100 % de dégâts supplémentaires aux cibles gelées. Aucun de ces effets ne peut être dissipé : accordez {B/IMMUNITY} avant que sa S3 ne frappe.",
       "es": "Su S3 inflige {D/REDUCED_SPEED_IR} a todos tus personajes durante 3 turnos; a continuación, su S2 inflige {D/BT_FREEZE_IR} a todos los personajes ralentizados, y causa un 100 % más de daño a los objetivos congelados. Ninguno de los dos efectos puede eliminarse: otorga {B/IMMUNITY} antes de que su S3 impacte."
     },
     {
@@ -37,16 +37,16 @@
       "jp": "味方の{B/BT_STAT|ST_SPEED}とボスの{D/BT_STAT|ST_SPEED}の両方を使うことで、ボスよりも速い状態を維持できます。",
       "kr": "팀원들의 {B/BT_STAT|ST_SPEED}와 보스의 {D/BT_STAT|ST_SPEED} 효과는 모두 여러분이 보스보다 더 빠르게 움직일 수 있게 해줍니다.",
       "zh": "团队的{B/BT_STAT|ST_SPEED}和BOSS的{D/BT_STAT|ST_SPEED}都能帮助你保持比BOSS更快的速度。",
-      "fr": "La {B/BT_STAT|ST_SPEED} de votre équipe et la {D/BT_STAT|ST_SPEED} du boss vous aident tous deux à rester plus rapides que lui.",
+      "fr": "La {B/BT_STAT|ST_SPEED} de votre équipe et la {D/BT_STAT|ST_SPEED} du boss vous aident toutes deux à rester plus rapides que lui.",
       "es": "Tanto la {B/BT_STAT|ST_SPEED} en tu equipo como la {D/BT_STAT|ST_SPEED} en el jefe te ayudan a mantenerte más rápido que él."
     },
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Earth} characters. The extra {D/BT_WG_DMG} should help.",
-      "jp": "ダメージは問題ではなく、ボスの体力を削り切ることが課題の場合は、{E/Earth}のキャラクターには{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
-      "kr": "데미지는 문제가 되지 않지만 보스를 처치하는 데 어려움을 겪는다면, {E/Earth} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Earth}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
-      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages de {E/Earth}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
-      "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Earth}. El {D/BT_WG_DMG} adicional debería ayudarte."
+      "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Earth}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
+      "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Earth} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害足够但难以让BOSS破防，不妨让{E/Earth}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Earth}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
+      "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Earth}. El {D/BT_WG_DMG} adicional debería ayudarte."
     }
   ],
   "recommended": [
@@ -54,10 +54,10 @@
       "characters": ["Viella"],
       "reason": {
         "en": "The best {C/Healer} option here: her {SK/Viella|S3} grants {B/IMMUNITY} to all allies.",
-        "jp": "この状況で最適な{C/Healer}の選択肢は、彼女の{SK/Viella|S3}がすべての味方に{B/IMMUNITY}を与える点だ。",
-        "kr": "이곳에서 가장 좋은 {C/Healer} 옵션은 ‘그녀의 {SK/Viella|S3}’으로, 모든 아군에게 {B/IMMUNITY}을 부여합니다.",
+        "jp": "ここで最適な{C/Healer}の選択肢。彼女の{SK/Viella|S3}は味方全体に{B/IMMUNITY}を付与する。",
+        "kr": "이곳에서 가장 좋은 {C/Healer} 선택지: 그녀의 {SK/Viella|S3}는 모든 아군에게 {B/IMMUNITY}을 부여합니다.",
         "zh": "这里最好的{C/Healer}选择是：她的{SK/Viella|S3}技能能为所有队友提供{B/IMMUNITY}。",
-        "fr": "La meilleure option de {C/Healer} ici : sa compétence {SK/Viella|S3} confère l'{B/IMMUNITY} à tous les alliés.",
+        "fr": "La meilleure option de {C/Healer} ici : sa {SK/Viella|S3} confère {B/IMMUNITY} à tous les alliés.",
         "es": "La mejor opción de {C/Healer} aquí: su habilidad {SK/Viella|S3} otorga {B/IMMUNITY} a todos los aliados."
       }
     },
@@ -79,7 +79,7 @@
         "jp": "味方全体に{B/BT_STAT|ST_SPEED}を付与する（{SK/Fran|S2}、{SK/Heatwave Cop Delta|S2}、{SK/Ryu Lion|S2}）。後の2人はスピードが高いほど与えるダメージが増加する。特に{P/Fran}は{D/BT_STAT|ST_DEF}に加え、味方全体に{B/COUNTERATTACK}と{B/BARRIER}も付与する。",
         "kr": "아군 전체에 {B/BT_STAT|ST_SPEED}를 부여합니다({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}). 뒤의 두 캐릭터는 속도가 높을수록 더 많은 피해를 입힙니다. 특히 {P/Fran}은 {D/BT_STAT|ST_DEF}와 함께 아군 전체에 {B/COUNTERATTACK}와 {B/BARRIER}도 부여합니다.",
         "zh": "为全体友方提供{B/BT_STAT|ST_SPEED}（{SK/Fran|S2}、{SK/Heatwave Cop Delta|S2}、{SK/Ryu Lion|S2}），后两者速度越快，造成的伤害越高。特别值得一提的是{P/Fran}，她还能施加{D/BT_STAT|ST_DEF}，并为全队提供{B/COUNTERATTACK}和{B/BARRIER}。",
-        "fr": "Ils confèrent une {B/BT_STAT|ST_SPEED} à tous les alliés ({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}), et les deux derniers infligent d'autant plus de dégâts que leur vitesse est élevée. Mention spéciale à {P/Fran}, qui apporte également une {D/BT_STAT|ST_DEF}, un {B/COUNTERATTACK} applicable à toute l'équipe et une {B/BARRIER}.",
+        "fr": "Elles confèrent {B/BT_STAT|ST_SPEED} à tous les alliés ({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}), et les deux dernières infligent d'autant plus de dégâts qu'elles sont rapides. Mention spéciale à {P/Fran}, qui apporte aussi {D/BT_STAT|ST_DEF}, {B/COUNTERATTACK} pour toute l'équipe et {B/BARRIER}.",
         "es": "Otorgan {B/BT_STAT|ST_SPEED} a todos los aliados ({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}), y las dos últimas infligen más daño cuanto más rápidas son. Mención especial para {P/Fran}, que también aporta {D/BT_STAT|ST_DEF}, un {B/COUNTERATTACK} para todo el equipo y {B/BARRIER}."
       }
     },
@@ -88,9 +88,9 @@
       "reason": {
         "en": "Her {SK/Alice|S2} inflicts {D/BT_STAT|ST_SPEED} on {E/Water} enemies, which makes it easier to stay faster than the boss.",
         "jp": "彼女の{SK/Alice|S2}は、{D/BT_STAT|ST_SPEED}を{E/Water}の敵に付与するため、ボスよりも素早い状態を維持しやすくなります。",
-        "kr": "그녀의 {SK/Alice|S2}은 속도 감소을 가진 {E/Water} 적에게 {D/BT_STAT|ST_SPEED} 효과를 부여하여, 보스보다 더 빠른 속도를 유지하기 쉽게 해줍니다.",
-        "zh": "她的{SK/Alice|S2}会对{D/BT_STAT|ST_SPEED}的敌人造成{E/Water}效果，这使得她更容易保持比BOSS更快的速度。",
-        "fr": "Sa compétence {SK/Alice|S2} inflige une {D/BT_STAT|ST_SPEED} aux ennemis de type {E/Water}, ce qui permet de rester plus rapide que le boss plus facilement.",
+        "kr": "그녀의 {SK/Alice|S2}는 {E/Water} 적에게 {D/BT_STAT|ST_SPEED}를 부여하여, 보스보다 빠른 속도를 유지하기 쉽게 해 줍니다.",
+        "zh": "她的{SK/Alice|S2}会对{E/Water}敌人施加{D/BT_STAT|ST_SPEED}，让你更容易保持比BOSS更快的速度。",
+        "fr": "Sa {SK/Alice|S2} inflige {D/BT_STAT|ST_SPEED} aux ennemis {E/Water}, ce qui aide à rester plus rapide que le boss.",
         "es": "Su {SK/Alice|S2} inflige {D/BT_STAT|ST_SPEED} a los enemigos de {E/Water}, lo que facilita mantener una velocidad superior a la del jefe."
       }
     },
@@ -99,10 +99,10 @@
       "reason": {
         "en": "Other {E/Earth} DPS options.",
         "jp": "その他の{E/Earth}のDPS選択肢。",
-        "kr": "{E/Earth} DPS를 제공하는 다른 옵션들.",
+        "kr": "그 밖의 {E/Earth} DPS 선택지.",
         "zh": "其他{E/Earth}的输出职业选择。",
-        "fr": "Autres options du DPS {E/Earth}.",
-        "es": "Otras opciones del DPS de {E/Earth}."
+        "fr": "Autres options de DPS {E/Earth}.",
+        "es": "Otras opciones de DPS de {E/Earth}."
       }
     }
   ],

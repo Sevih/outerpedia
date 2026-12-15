@@ -11,50 +11,50 @@
     {
       "en": "This boss hits like a truck, so a mono {E/Fire} team is recommended.",
       "jp": "このボスの攻撃はトラックのように強烈なので、{E/Fire}の単一属性チームが推奨されます。",
-      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, 단일{E/Fire} 팀을 구성하는 것이 좋습니다.",
+      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Fire}으로만 구성된 팀을 구성하는 것이 좋습니다.",
       "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Fire}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Fire}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda formar un equipo compuesto exclusivamente por personajes de tipo {E/Fire}."
     },
     {
       "en": "His S2 inflicts {D/BT_DOT_POISON_IR} on all your characters for 4 turns, and he deals 100% more damage to Poisoned enemies while ignoring 40% of their Defense: use {B/BT_IMMUNE} to keep it off your team.",
-      "jp": "彼のS2は、味方キャラクター全員に4ターン間「中毒」状態を付与し、{D/BT_DOT_POISON_IR}状態の敵に対してはダメージが100%増加し、その防御力の40%を無視して攻撃します。{B/BT_IMMUNE}効果を使って、味方チームにこの状態が付かないようにしましょう。",
-      "kr": "이 캐릭터의 S2 스킬은 아군 전원에 4턴 동안 ‘중독’ 상태를 부여하며, {D/BT_DOT_POISON_IR} 상태인 적에게 100% 추가 피해를 주고 해당 적의 방어력을 40% 무시합니다. 아군 팀에 이 상태가 걸리지 않도록 {B/BT_IMMUNE}을 사용하세요.",
-      "zh": "他的S2技能会使你方所有角色{D/BT_DOT_POISON_IR}4回合，且他对中毒的敌人造成的伤害增加100%，同时无视其40%的防御力：使用{B/BT_IMMUNE}技能来防止我方队伍中招。",
+      "jp": "彼のS2は味方全員に4ターンの{D/BT_DOT_POISON_IR}を付与し、中毒状態の敵には与えるダメージが100%UPし、防御力を40%無視する。{B/BT_IMMUNE}で付与を防ごう。",
+      "kr": "보스의 S2는 아군 전원에게 4턴 동안 {D/BT_DOT_POISON_IR}를 부여하며, 중독 상태인 적에게 100% 추가 피해를 주고 방어력을 40% 무시합니다. {B/BT_IMMUNE}으로 이 효과를 막으세요.",
+      "zh": "他的S2会对你方所有角色施加{D/BT_DOT_POISON_IR}，持续4回合，且他对中毒的敌人造成的伤害增加100%，同时无视其40%的防御力：使用{B/BT_IMMUNE}防止我方中招。",
       "fr": "Sa compétence S2 inflige l'effet {D/BT_DOT_POISON_IR} à tous vos personnages pendant 4 tours, et il inflige 100 % de dégâts supplémentaires aux ennemis empoisonnés tout en ignorant 40 % de leur Défense : utilisez {B/BT_IMMUNE} pour protéger votre équipe de cet effet.",
       "es": "Su S2 inflige {D/BT_DOT_POISON_IR} a todos tus personajes durante 4 turnos, y causa un 100 % más de daño a los enemigos envenenados, al tiempo que ignora el 40 % de su defensa: utiliza {B/BT_IMMUNE} para evitar que afecte a tu equipo."
     },
     {
       "en": "His S2 and S3 restore his Health: {D/BT_SEALED_RECEIVE_HEAL} stops it.",
       "jp": "彼のS2とS3はHPを回復させるが、{D/BT_SEALED_RECEIVE_HEAL}の効果により、その回復は阻止される。",
-      "kr": "그의 S2와 S3는 체력을 회복시켜 주지만, {D/BT_SEALED_RECEIVE_HEAL} 상태일 때는 효과가 적용되지 않습니다.",
+      "kr": "그의 S2와 S3는 체력을 회복시키지만, {D/BT_SEALED_RECEIVE_HEAL}로 막을 수 있습니다.",
       "zh": "他的S2和S3技能可以恢复生命值：{D/BT_SEALED_RECEIVE_HEAL}效果会阻止这一效果。",
-      "fr": "Ses compétences S2 et S3 lui redonnent des points de vie : {D/BT_SEALED_RECEIVE_HEAL} les empêche d'agir.",
+      "fr": "Ses compétences S2 et S3 lui rendent des PV : {D/BT_SEALED_RECEIVE_HEAL} l'en empêche.",
       "es": "Sus habilidades S2 y S3 le restauran la salud: {D/BT_SEALED_RECEIVE_HEAL} lo impide."
     },
     {
       "en": "Each time one of your characters dies, the cooldown of his S3 is reset and he heals again right away: keep everyone alive.",
-      "jp": "キャラクターが1人死ぬたびに、そのキャラクターのS3のクールダウンがリセットされ、すぐに再び回復を行うようになる。全員を生き残らせておこう。",
-      "kr": "캐릭터 중 하나가 죽을 때마다 해당 캐릭터의 S3 재사용 대기시간이 초기화되어 즉시 다시 체력을 회복합니다. 따라서 모든 캐릭터를 살아남게 하세요.",
-      "zh": "每当你的一名角色死亡时，该角色的S3技能冷却时间就会重置，并立即再次恢复生命值：务必让所有人存活下来。",
-      "fr": "À chaque fois qu'un de vos personnages meurt, le temps de recharge de sa compétence S3 est réinitialisé et il se soigne immédiatement : veillez à ce que tout le monde reste en vie.",
-      "es": "Cada vez que muera uno de tus personajes, el tiempo de recarga de su S3 se reinicia y vuelve a curarse al instante: mantén a todos con vida."
+      "jp": "味方のキャラクターが1人倒れるたびに、ボスのS3のスキルターンがリセットされ、すぐにまた回復する。全員を生存させよう。",
+      "kr": "아군 캐릭터가 한 명 쓰러질 때마다 보스의 S3 쿨타임이 초기화되어 곧바로 다시 회복합니다. 모두를 살려 두세요.",
+      "zh": "每当你的一名角色阵亡，BOSS的S3冷却时间就会重置，并立即再次恢复生命值：务必让所有人存活。",
+      "fr": "Chaque fois qu'un de vos personnages meurt, le temps de recharge de la S3 du boss est réinitialisé et il se soigne aussitôt : gardez tout le monde en vie.",
+      "es": "Cada vez que muere uno de tus personajes, el tiempo de recarga de la S3 del jefe se reinicia y vuelve a curarse al instante: mantén a todos con vida."
     },
     {
       "en": "Every 3 turns his Enraged Ultimate inflicts {D/BUFF_REMOVAL} then {D/BT_SEALED_IR}, which can't be cleansed: break him before it lands.",
-      "jp": "3ターンごとに、彼の「激怒」アルティメットは{D/BUFF_REMOVAL}と{D/BT_SEALED_IR}を付与する。これらは浄化できないため、発動される前に彼を倒すこと。",
-      "kr": "3턴마다 발동하는 그의 ‘분노한’ 궁극기는 {D/BUFF_REMOVAL}와 {D/BT_SEALED_IR} 효과를 부여하며, 이 효과는 정화할 수 없습니다. 효과가 발동되기 전에 그를 제압하세요.",
-      "zh": "每3回合，他的“狂暴”终极技能会造成{D/BUFF_REMOVAL}效果，随后触发{D/BT_SEALED_IR}效果，且无法被净化：务必在他发动该技能前将其击溃。",
-      "fr": "Tous les 3 tours, son ultime « Enragé » inflige {D/BUFF_REMOVAL}, puis {D/BT_SEALED_IR}, qui ne peuvent pas être neutralisés : éliminez-le avant qu'il ne touche sa cible.",
-      "es": "Cada 3 turnos, su habilidad definitiva «Enfurecido» inflige primero el {D/BUFF_REMOVAL} y luego el {D/BT_SEALED_IR}, que no se pueden eliminar: derríbalo antes de que te afecten."
+      "jp": "3ターンごとに、狂暴化必殺スキルで{D/BUFF_REMOVAL}のあと{D/BT_SEALED_IR}を付与する。これは解除できないので、発動前にブレイクしよう。",
+      "kr": "3턴마다 광폭화 필살기로 {D/BUFF_REMOVAL} 후 {D/BT_SEALED_IR}를 부여하며, 이 효과는 해제할 수 없습니다. 발동하기 전에 브레이크하세요.",
+      "zh": "每3回合，他的狂暴化必杀技会施加{D/BUFF_REMOVAL}，随后施加{D/BT_SEALED_IR}，且无法被解除：务必在他发动前使其破防。",
+      "fr": "Tous les 3 tours, son ultime en Rage inflige {D/BUFF_REMOVAL}, puis {D/BT_SEALED_IR}, qui ne peut pas être dissipé : brisez-le avant qu'il ne le lance.",
+      "es": "Cada 3 turnos, su habilidad definitiva en Furia inflige {D/BUFF_REMOVAL} y después {D/BT_SEALED_IR}, que no se puede eliminar: provoca su Ruptura antes de que la lance."
     },
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Fire} characters. The extra {D/BT_WG_DMG} should help.",
-      "jp": "ダメージは問題にならないが、ボスの体力を削り切ることが難しい場合は、{E/Fire}のキャラクターには{I-T/Rogue's Charm}の代わりに{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
-      "kr": "데미지는 문제가 되지 않지만 보스의 방어력을 깰 수 없는 경우, {E/Fire} 캐릭터에게는 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Fire}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
-      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à briser la défense du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages de type {E/Fire}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
-      "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Fire}. El {D/BT_WG_DMG} adicional debería ayudarte."
+      "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Fire}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
+      "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Fire} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害足够但难以让BOSS破防，不妨让{E/Fire}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Fire}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
+      "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Fire}. El {D/BT_WG_DMG} adicional debería ayudarte."
     }
   ],
   "recommended": [
@@ -62,11 +62,11 @@
       "characters": ["Astei"],
       "reason": {
         "en": "The best {E/Fire} {C/Healer} option here: her {SK/Astei|S3} heals the whole team and grants {B/BT_IMMUNE}, which keeps the boss's {D/BT_DOT_POISON_IR} away.",
-        "jp": "ここでの{E/Fire}{C/Healer}のベストチョイスはこれだ。{SK/Astei|S3}はチーム全員を回復させ、{B/BT_IMMUNE}を付与するため、ボスの{D/BT_DOT_POISON_IR}を回避できる。",
-        "kr": "이곳에서 가장 좋은 {E/Fire} {C/Healer} 옵션은 바로 이것입니다. 그녀의 {SK/Astei|S3} 스킬은 팀 전체를 치유하고 {B/BT_IMMUNE}을 부여하여, 보스의 {D/BT_DOT_POISON_IR} 효과를 막아줍니다.",
+        "jp": "ここで最適な{E/Fire}の{C/Healer}。{SK/Astei|S3}はチーム全体を回復し、{B/BT_IMMUNE}を付与するため、ボスの{D/BT_DOT_POISON_IR}を防げる。",
+        "kr": "이곳에서 가장 좋은 {E/Fire} {C/Healer} 선택지: 그녀의 {SK/Astei|S3}는 팀 전체를 치유하고 {B/BT_IMMUNE}을 부여하여, 보스의 {D/BT_DOT_POISON_IR}를 막아 줍니다.",
         "zh": "这里最强的{E/Fire}{C/Healer}选择：她的{SK/Astei|S3}技能能为全队恢复生命值并提供{B/BT_IMMUNE}效果，从而避免受到BOSS的{D/BT_DOT_POISON_IR}影响。",
-        "fr": "Le meilleur choix de {E/Fire}-{C/Healer} ici : sa {SK/Astei|S3} soigne toute l'équipe et confère l'{B/BT_IMMUNE}, ce qui permet d'éviter l'effet {D/BT_DOT_POISON_IR} du boss.",
-        "es": "La mejor opción de {E/Fire} {C/Healer} aquí: su habilidad {SK/Astei|S3} cura a todo el equipo y otorga {B/BT_IMMUNE}, lo que mantiene a raya el {D/BT_DOT_POISON_IR} del jefe."
+        "fr": "La meilleure option de {C/Healer} {E/Fire} ici : sa {SK/Astei|S3} soigne toute l'équipe et confère {B/BT_IMMUNE}, ce qui protège du {D/BT_DOT_POISON_IR} du boss.",
+        "es": "La mejor opción de {C/Healer} de {E/Fire} aquí: su habilidad {SK/Astei|S3} cura a todo el equipo y otorga {B/BT_IMMUNE}, lo que mantiene a raya el {D/BT_DOT_POISON_IR} del jefe."
       }
     },
     {
@@ -76,7 +76,7 @@
         "jp": "彼らの{SK/Core Fusion Eternal|S3}や{SK/Eternal|S3}は、すべての敵に{D/BT_SEALED_RECEIVE_HEAL}状態を付与することができ、これによりボスの回復を阻止するとともに、防御力と素早さを低下させる。",
         "kr": "이들의 {SK/Core Fusion Eternal|S3}와 {SK/Eternal|S3}는 모든 적에게 {D/BT_SEALED_RECEIVE_HEAL} 상태를 부여할 수 있으며, 이로 인해 보스의 체력 회복이 차단되고 방어력과 속도가 감소합니다.",
         "zh": "他们的{SK/Core Fusion Eternal|S3}和{SK/Eternal|S3}技能可对所有敌人造成{D/BT_SEALED_RECEIVE_HEAL}效果，该效果不仅会阻止BOSS恢复生命值，还会降低其防御力和速度。",
-        "fr": "Leurs attaques {SK/Core Fusion Eternal|S3} et {SK/Eternal|S3} peuvent infliger {D/BT_SEALED_RECEIVE_HEAL} à tous les ennemis, ce qui empêche le boss de se soigner et réduit sa Défense et sa Vitesse.",
+        "fr": "Leurs compétences {SK/Core Fusion Eternal|S3} et {SK/Eternal|S3} peuvent infliger {D/BT_SEALED_RECEIVE_HEAL} à tous les ennemis, ce qui empêche le boss de se soigner, et réduisent aussi sa Défense et sa Vitesse.",
         "es": "Sus habilidades {SK/Core Fusion Eternal|S3} y {SK/Eternal|S3} pueden infligir el estado {D/BT_SEALED_RECEIVE_HEAL} a todos los enemigos, lo que impide que el jefe se cure, además de reducir su Defensa y su Velocidad."
       }
     },
@@ -87,7 +87,7 @@
         "jp": "チーム全体のダメージをアップさせるバフ：{B/GIFT_OF_BUFFS}（{P/Holy Night's Blessing Dianne}）、{B/BT_STAT|ST_CRITICAL_RATE}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}、そして{B/BT_STAT|ST_ATK}（{P/Valentine}）。",
         "kr": "팀 전체의 대미지를 높여주는 버프: {B/GIFT_OF_BUFFS} ({P/Holy Night's Blessing Dianne} 제공), {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_STAT|ST_ATK} ({P/Valentine} 제공).",
         "zh": "全队增益效果，助你提升伤害：来自{P/Holy Night's Blessing Dianne}的{B/GIFT_OF_BUFFS}，以及来自{P/Valentine}的{B/BT_STAT|ST_CRITICAL_RATE}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}和{B/BT_STAT|ST_ATK}。",
-        "fr": "Des bonus applicables à toute l'équipe pour augmenter vos dégâts : {B/GIFT_OF_BUFFS} de la {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} et {B/BT_STAT|ST_ATK} de {P/Valentine}.",
+        "fr": "Des buffs pour toute l'équipe qui augmentent vos dégâts : {B/GIFT_OF_BUFFS} de {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} et {B/BT_STAT|ST_ATK} de {P/Valentine}.",
         "es": "Mejoras para todo el equipo que aumentan tu daño: {B/GIFT_OF_BUFFS} de {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} y {B/BT_STAT|ST_ATK} de {P/Valentine}."
       }
     },

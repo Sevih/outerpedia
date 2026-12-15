@@ -1,11 +1,11 @@
 {
   "intro": {
     "en": "Core Guardian is {E/Fire}: {E/Water} heroes deal 50% more damage to it, and it deals 100% less damage to them. While its Defense is increased, it reduces damage taken by 150% and ignores 50% of its targets' Defense: Guardian Cannon grants it {B/INCREASED_DEFENSE} for 4 turns, and every action of a {E/Light} or {E/Dark} enemy grants it again for 2 turns. Guardian Cutter deals 100% more damage to enemies with lower Defense than its own, and its basic attack gains an extra turn when it defeats an enemy. It is immune to damage over time. Collapsing Dimension: its Attack rises by 5% each turn (reset on Break), all enemies gain Priority 40% less efficiently, and it gains 5% Priority after each enemy action. At 40% Health or less, its attacks no longer trigger Counterattack, Revenge or Agile Response. Damage it takes from Curse and from Fixed Damage is capped at 20000 each.",
-    "jp": "コアガーディアンは{E/Fire}です：{E/Water}のヒーローは、この敵に対して50％多くのダメージを与え、逆にこの敵から受けるダメージは100％減少します。 防御力が上昇している間、受けるダメージを150％軽減し、対象の防御力の50％を無視する：ガーディアンキャノンは4ターン間{B/INCREASED_DEFENSE}効果を付与し、{E/Light}または{E/Dark}の敵が行動するたびに、さらに2ターン間この効果が付与される。 ガーディアンカッターは、自分より防御力の低い敵に対して100%追加ダメージを与え、敵を倒すたびに基本攻撃のターンを1ターン追加する。 持続ダメージを受けません。崩壊する次元：毎ターン、攻撃力が5%上昇し（ブレイク時にリセット）、すべての敵の優先度獲得効率が40%低下し、敵が行動するたびに自身の優先度が5%上昇します。 HPが40%以下になると、その攻撃は「カウンターアタック」、「リベンジ」、「アジャイル・レスポンス」を発動しなくなる。呪いおよび固定ダメージによる被ダメージは、それぞれ20000までしか受けない。",
-    "kr": "코어 가디언은 {E/Fire}입니다: 수속성 영웅은 이 몬스터에게 50% 더 많은 피해를 입히며, 이 몬스터는 {E/Water} 영웅에게 입히는 피해가 100% 감소합니다. 방어력이 증가해 있는 동안, 받는 피해를 150% 감소시키고 대상의 방어력의 50%를 무시합니다. 가디언 캐논은 4턴 동안 방어력 증가을 부여하며, {E/Light} 또는 {E/Dark} 적의 모든 행동마다 2턴 동안 다시 {B/INCREASED_DEFENSE}를 부여합니다. 가디언 커터는 자신보다 방어력이 낮은 적에게 100% 더 많은 피해를 주며, 적을 처치할 때마다 기본 공격 턴이 1턴 추가됩니다. 지속 피해에 면역입니다. 붕괴하는 차원: 매 턴 공격력이 5% 상승하며(브레이크 시 초기화), 모든 적의 우선순위 획득 효율이 40% 감소하고, 적의 행동이 끝날 때마다 5%의 우선순위를 얻습니다. 체력이 40% 이하일 때, 이 유닛의 공격은 더 이상 반격, 복수 또는 민첩한 대응을 유발하지 않습니다. 저주와 고정 피해로 받는 피해는 각각 20000으로 제한됩니다.",
-    "zh": "核心守护者属于{E/Fire}：水属性英雄对其造成的伤害提高50%，而它对{E/Water}英雄造成的伤害降低100%。 当其防御力提升提升时，它所承受的伤害减少150%，并无视目标50%的防御力提升：守护者加农炮可使其{B/INCREASED_DEFENSE}提升4回合，且每当{E/Light}或{E/Dark}敌人进行一次行动时，该效果将再次持续2回合。 守护者切割器对防御力低于自身的敌人造成的伤害增加100%，且当它击败敌人时，其普通攻击会额外获得一回合。 它对持续伤害免疫。崩塌的次元：每回合攻击力提升5%（破防时重置），所有敌人的优先级获取效率降低40%，且在每个敌人行动后，它获得5%的优先级。 当生命值降至40%或以下时，其攻击将不再触发“反击”、“复仇”或“敏捷反应”。其受到的诅咒伤害和固定伤害上限均为20000。",
-    "fr": "Le Gardien du noyau est de type {E/Fire} : les héros de type {E/Water} lui infligent 50 % de dégâts supplémentaires, et il leur inflige 100 % de dégâts en moins. Lorsque sa Défense est augmentée, il réduit les dégâts subis de 150 % et ignore 50 % de la Défense de ses cibles : le Tuteur Cannon lui confère une {B/INCREASED_DEFENSE} pendant 4 tours, et chaque action d’un ennemi de type {E/Light} ou {E/Dark} lui confère à nouveau cet effet pendant 2 tours. Guardian Cutter inflige 100 % de dégâts supplémentaires aux ennemis dont la Défense est inférieure à la sienne, et son attaque de base bénéficie d’un tour supplémentaire lorsqu’il vainc un ennemi. Il est immunisé contre les dégâts sur la durée. Dimension en train de s'effondrer : son Attaque augmente de 5 % à chaque tour (réinitialisation lors d’une rupture), tous les ennemis gagnent de la Priorité 40 % moins efficacement, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus « Contre-attaque », « Vengeance » ni « Réponse agile ». Les dégâts qu’il subit provenant des « Malédictions » et des « Dégâts fixes » sont plafonnés à 20 000 chacun.",
-    "es": "Guardián del núcleo es de {E/Fire}: los héroes de {E/Water} le infligen un 50 % más de daño, y él les inflige un 100 % menos de daño. Mientras su Defensa está aumentada, reduce el daño recibido en un 150 % e ignora el 50 % de la Defensa de sus objetivos: el Cañón Guardián le otorga {B/INCREASED_DEFENSE} durante 4 turnos, y cada acción de un enemigo de {E/Light} o {E/Dark} se la otorga de nuevo durante 2 turnos. El Cortador Guardián inflige un 100 % más de daño a los enemigos con una Defensa inferior a la suya, y su ataque básico gana un turno extra cuando derrota a un enemigo. Es inmune al daño prolongado. Dimensión en colapso: su Ataque aumenta un 5 % cada turno (se reinicia al romperse), todos los enemigos obtienen Prioridad un 40 % menos eficazmente, y él gana un 5 % de Prioridad tras cada acción enemiga. Con un 40 % de salud o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta ágil. El daño que recibe por maldición y por daño fijo tiene un límite de 20 000 en cada caso."
+    "jp": "コアガーディアンは{E/Fire}です。{E/Water}のヒーローから受けるダメージが50%UPし、そのヒーローに与えるダメージは100%DOWNします。防御力UP中は受けるダメージが150%減少し、対象の防御力を50%無視します。ガーディアンキャノンで4ターンの{B/INCREASED_DEFENSE}を得るほか、{E/Light}または{E/Dark}の敵が行動するたびに再び2ターン得ます。ガーディアンカッターは自分より防御力が低い敵に100%の追加ダメージを与え、通常攻撃で敵を倒すと追加ターンを得ます。持続ダメージを無効にします。崩壊する次元：毎ターン攻撃力が5%UPし（ブレイクでリセット）、敵全体の行動ゲージ増加効率が40%DOWNし、敵の行動終了時に自分の行動ゲージが5%UPします。自分のHPが40%以下の間、その攻撃で反撃・復讐・迅速対応が発動しません。呪いと固定ダメージで受けるダメージは、それぞれ20000が上限です。",
+    "kr": "코어 가디언은(는) {E/Fire}입니다. {E/Water} 영웅에게 받는 피해가 50% 증가하고, 그 영웅에게 주는 피해는 100% 감소합니다. 방어력 증가 상태에서는 받는 피해가 150% 감소하고 대상의 방어력을 50% 무시합니다. 가디언 캐논로 4턴 동안 {B/INCREASED_DEFENSE}를 얻고, {E/Light} 또는 {E/Dark} 적이 행동할 때마다 2턴 동안 다시 얻습니다. 가디언 커터는 자신보다 방어력이 낮은 적에게 100% 추가 피해를 주며, 기본 공격으로 적을 처치하면 추가 턴을 얻습니다. 지속 피해에 면역입니다. 붕괴하는 차원: 매 턴 공격력이 5% 증가하고(브레이크 시 초기화), 적 전체의 행동 게이지 효율이 40% 감소하며, 적이 행동을 마칠 때마다 자신의 행동 게이지가 5% 증가합니다. 자신의 체력이 40% 이하인 동안에는 그 공격에 반격/복수/신속대응이 발생하지 않습니다. 저주 및 고정 피해로 받는 피해는 각각 20000을 넘지 않습니다.",
+    "zh": "核心守护者为{E/Fire}：受到{E/Water}英雄造成的伤害提升50%，对其造成的伤害降低100%。防御力提升期间，受到的伤害降低150%，并无视目标50%的防御力：守护者加农炮使其获得4回合的{B/INCREASED_DEFENSE}，{E/Light}或{E/Dark}敌人每次行动后会再获得2回合。守护者切割器对防御力低于自身的敌人造成100%额外伤害，普通攻击击败敌人时获得额外回合。免疫持续伤害。崩塌的次元：每回合攻击力提高5%（破防时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。",
+    "fr": "Le Gardien du noyau est {E/Fire} : les Héros {E/Water} lui infligent 50 % de dégâts en plus, et il leur inflige 100 % de dégâts en moins. Tant que sa Défense est augmentée, il réduit les dégâts subis de 150 % et ignore 50 % de la Défense de ses cibles : Tuteur Cannon lui donne {B/INCREASED_DEFENSE} pour 4 tours, et chaque action d'un ennemi {E/Light} ou {E/Dark} la lui redonne pour 2 tours. Guardian Cutter inflige 100 % de dégâts en plus aux ennemis qui ont moins de Défense que lui, et son attaque de base lui donne un tour supplémentaire quand elle élimine un ennemi. Il est immunisé aux dégâts sur la durée. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand il est Brisé), tous les ennemis gagnent leur Priorité 40 % moins vite, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'il subit sont plafonnés à 20000 chacun.",
+    "es": "El Guardián del núcleo es {E/Fire}: los héroes {E/Water} le infligen un 50% más de daño y él les inflige un 100% menos de daño. Mientras tiene la Defensa aumentada, reduce el daño recibido un 150% e ignora el 50% de la Defensa de sus objetivos: Cañón Guardián le otorga {B/INCREASED_DEFENSE} durante 4 turnos, y cada acción de un enemigo {E/Light} u {E/Dark} se lo vuelve a otorgar durante 2 turnos. Cortador Guardián inflige un 100% más de daño a los enemigos con menos Defensa que él, y su ataque básico le da un turno extra al derrotar a un enemigo. Es inmune al daño en el tiempo. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso."
   },
   "tips": [
     {
@@ -14,11 +14,11 @@
       "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Water}으로만 구성된 팀을 구성하는 것이 좋습니다.",
       "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Water}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Water}.",
-      "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo mono{E/Water}."
+      "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo solo de {E/Water}."
     },
     {
       "en": "While his {B/BT_STAT|ST_DEF} is up he takes almost no damage, and his S2 deals 100% additional damage to enemies with lower Defense than him. He is immune to {D/BT_REMOVE_BUFF}, so use {D/BT_STEAL_BUFF} or prevent the buff with {D/BT_SEALED}.",
-      "jp": "{B/BT_STAT|ST_DEF}が発動している間は、ほぼダメージを受けず、S2は自分より防御力が低い敵に対して100％の追加ダメージを与える。彼は{D/BT_REMOVE_BUFF}の影響を受けないため、{D/BT_STEAL_BUFF}を使用するか、{D/BT_SEALED}でバフを無効化するようにしよう。",
+      "jp": "{B/BT_STAT|ST_DEF}が付いている間はほとんどダメージを受けず、S2は自分より防御力が低い敵に100%の追加ダメージを与える。{D/BT_REMOVE_BUFF}が効かないので、{D/BT_STEAL_BUFF}を使うか、{D/BT_SEALED}でバフの付与を防ごう。",
       "kr": "{B/BT_STAT|ST_DEF} 효과가 지속되는 동안 그는 거의 피해를 입지 않으며, 그의 S2 스킬은 자신보다 방어력이 낮은 적에게 100%의 추가 피해를 입힙니다. 그는 {D/BT_REMOVE_BUFF}에 면역이므로, {D/BT_STEAL_BUFF}을 사용하거나 {D/BT_SEALED}로 버프가 적용되지 않도록 막아야 합니다.",
       "zh": "在{B/BT_STAT|ST_DEF}效果持续期间，他几乎不会受到伤害，且他的S2技能对防御力低于他的敌人可造成100%的额外伤害。他免疫{D/BT_REMOVE_BUFF}，因此请使用{D/BT_STEAL_BUFF}，或通过{D/BT_SEALED}来阻止该增益效果。",
       "fr": "Tant que son {B/BT_STAT|ST_DEF} est actif, il ne subit pratiquement aucun dégât, et sa compétence S2 inflige 100 % de dégâts supplémentaires aux ennemis dont la Défense est inférieure à la sienne. Il est immunisé contre {D/BT_REMOVE_BUFF} ; utilisez donc {D/BT_STEAL_BUFF} ou empêchez l'application du buff avec {D/BT_SEALED}.",
@@ -26,27 +26,27 @@
     },
     {
       "en": "Avoid using {E/Light} and {E/Dark} characters, otherwise they will refresh the boss's {B/BT_STAT|ST_DEF} buff.",
-      "jp": "{E/Light}や{E/Dark}のキャラクターは使用しないでください。使用すると、ボスの{B/BT_STAT|ST_DEF}バフがリセットされてしまいます。",
+      "jp": "{E/Light}と{E/Dark}のキャラクターは避けよう。行動するたびにボスの{B/BT_STAT|ST_DEF}が再び付与されてしまう。",
       "kr": "{E/Light}과 {E/Dark} 캐릭터의 사용을 피하십시오. 그렇지 않으면 보스의 {B/BT_STAT|ST_DEF} 버프가 갱신됩니다.",
       "zh": "请避免使用{E/Light}和{E/Dark}角色，否则会刷新BOSS的{B/BT_STAT|ST_DEF}增益效果。",
-      "fr": "Évitez d'utiliser les personnages {E/Light} et {E/Dark}, sinon ils réactiveront le bonus {B/BT_STAT|ST_DEF} du boss.",
+      "fr": "Évitez les personnages {E/Light} et {E/Dark} : chacune de leurs actions renouvelle le buff {B/BT_STAT|ST_DEF} du boss.",
       "es": "Evita utilizar personajes de {E/Light} y {E/Dark}, ya que, de lo contrario, renovarán el efecto de {B/BT_STAT|ST_DEF} del jefe."
     },
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help.",
-      "jp": "ダメージは問題にならないが、ボスの体力を削り切ることが難しい場合は、{E/Water}のキャラクターには{I-T/Rogue's Charm}の代わりに{I-T/Sage's Charm}を使ってみてください。追加の{D/BT_WG_DMG}が役立つはずです。",
-      "kr": "데미지는 문제가 되지 않지만 보스의 방어력을 깰 수 없는 경우, {E/Water} 캐릭터에게는 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害不是问题，但难以击破BOSS，不妨尝试让{E/Water}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
-      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à briser la défense du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages de type {E/Water}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
-      "es": "Si el daño no es un problema, pero sí lo es acabar con el jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Water}. El {D/BT_WG_DMG} adicional debería ayudarte."
+      "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Water}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
+      "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Water} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害足够但难以让BOSS破防，不妨让{E/Water}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Water}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
+      "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Water}. El {D/BT_WG_DMG} adicional debería ayudarte."
     },
     {
       "en": "Every 3 turns his Enraged Ultimate inflicts {D/BUFF_REMOVAL} then {D/BT_SEALED_IR}, which can't be cleansed: break him before it lands.",
-      "jp": "3ターンごとに、彼の「激怒」アルティメットは{D/BUFF_REMOVAL}と{D/BT_SEALED_IR}を付与する。これらは浄化できないため、発動される前に彼を倒すこと。",
-      "kr": "3턴마다 발동하는 그의 ‘분노한’ 궁극기는 {D/BUFF_REMOVAL}와 {D/BT_SEALED_IR} 효과를 부여하며, 이 효과는 정화할 수 없으므로, 효과가 발동되기 전에 그를 제압해야 한다.",
-      "zh": "每3回合，他的“狂暴”终极技能会造成{D/BUFF_REMOVAL}效果，随后是{D/BT_SEALED_IR}效果，且无法被净化：务必在他发动该技能前将其击溃。",
-      "fr": "Tous les 3 tours, son ultime « Enragé » inflige {D/BUFF_REMOVAL}, puis {D/BT_SEALED_IR}, qui ne peuvent pas être neutralisés : éliminez-le avant qu'il ne touche sa cible.",
-      "es": "Cada 3 turnos, su habilidad definitiva «Enfurecido» inflige primero el {D/BUFF_REMOVAL} y luego el {D/BT_SEALED_IR}, que no se pueden eliminar: derríbalo antes de que te afecten."
+      "jp": "3ターンごとに、狂暴化必殺スキルで{D/BUFF_REMOVAL}のあと{D/BT_SEALED_IR}を付与する。これは解除できないので、発動前にブレイクしよう。",
+      "kr": "3턴마다 광폭화 필살기로 {D/BUFF_REMOVAL} 후 {D/BT_SEALED_IR}를 부여하며, 이 효과는 해제할 수 없습니다. 발동하기 전에 브레이크하세요.",
+      "zh": "每3回合，他的狂暴化必杀技会施加{D/BUFF_REMOVAL}，随后施加{D/BT_SEALED_IR}，且无法被解除：务必在他发动前使其破防。",
+      "fr": "Tous les 3 tours, son ultime en Rage inflige {D/BUFF_REMOVAL}, puis {D/BT_SEALED_IR}, qui ne peut pas être dissipé : brisez-le avant qu'il ne le lance.",
+      "es": "Cada 3 turnos, su habilidad definitiva en Furia inflige {D/BUFF_REMOVAL} y después {D/BT_SEALED_IR}, que no se puede eliminar: provoca su Ruptura antes de que la lance."
     }
   ],
   "recommended": [
@@ -57,7 +57,7 @@
         "jp": "{P/Primine}は、チェーンスキルに{D/BT_WG_DMG}のボーナスが付いているため、ここでは{C/Healer}として最適な選択肢です。",
         "kr": "{P/Primine}는 스킬 체인에 {D/BT_WG_DMG} 보너스가 적용되기 때문에, 이곳에서 최고의 {C/Healer} 선택지입니다.",
         "zh": "{P/Primine}是这里最优秀的{C/Healer}选择，这得益于她连携技能所提供的额外{D/BT_WG_DMG}加成。",
-        "fr": "{P/Primine} est la meilleure option de {C/Healer}e ici grâce au bonus de {D/BT_WG_DMG} que confère sa chaîne de compétences.",
+        "fr": "{P/Primine} est la meilleure option de {C/Healer} ici grâce au bonus de {D/BT_WG_DMG} de sa chaîne de compétences.",
         "es": "{P/Primine} es la mejor opción de {C/Healer} aquí gracias a la bonificación de {D/BT_WG_DMG} que aporta su cadena de habilidades."
       }
     },
@@ -68,7 +68,7 @@
         "jp": "彼女の{SK/Luna|S3}はボスに{D/BT_SEALED}の効果を与え、ボスが{B/BT_STAT|ST_DEF}の効果を取り戻せなくする。",
         "kr": "그녀의 {SK/Luna|S3} 스킬은 보스에게 {D/BT_SEALED} 효과를 부여하여, 보스가 {B/BT_STAT|ST_DEF} 효과를 다시 얻지 못하게 합니다.",
         "zh": "她的{SK/Luna|S3}技能会对BOSS施加{D/BT_SEALED}效果，使其无法恢复{B/BT_STAT|ST_DEF}。",
-        "fr": "Son attaque {SK/Luna|S3} inflige {D/BT_SEALED} au boss, ce qui l'empêche de récupérer sa {B/BT_STAT|ST_DEF}.",
+        "fr": "Sa compétence {SK/Luna|S3} inflige {D/BT_SEALED} au boss, ce qui l'empêche de récupérer sa {B/BT_STAT|ST_DEF}.",
         "es": "Su habilidad {SK/Luna|S3} inflige {D/BT_SEALED} al jefe, lo que le impide recuperar su {B/BT_STAT|ST_DEF}."
       }
     },
@@ -76,33 +76,33 @@
       "characters": ["Aisla"],
       "reason": {
         "en": "Provides a team-wide {B/COUNTERATTACK} buff, and her {SK/Aisla|S3} inflicts {D/BT_STAT|ST_DEF}, which makes his S2 less of a threat.",
-        "jp": "チーム全体に{B/COUNTERATTACK}バフを付与し、彼女の{SK/Aisla|S3}は{D/BT_STAT|ST_DEF}効果を与えるため、彼のS2の脅威が軽減される。",
-        "kr": "팀 전체에 {B/COUNTERATTACK} 버프를 제공하며, 그녀의 {SK/Aisla|S3}은 {D/BT_STAT|ST_DEF} 효과를 부여하여, 그의 S2의 위협도를 낮춥니다.",
-        "zh": "为全队提供{B/COUNTERATTACK}增益效果，而她的{SK/Aisla|S3}会造成{D/BT_STAT|ST_DEF}效果，从而降低他S2技能的威胁。",
-        "fr": "Elle confère à toute l'équipe un bonus {B/COUNTERATTACK}, et son {SK/Aisla|S3} inflige un malus de {D/BT_STAT|ST_DEF}, ce qui rend sa S2 moins dangereuse.",
-        "es": "Otorga una mejora de {B/COUNTERATTACK} a todo el equipo, y su habilidad {SK/Aisla|S3} inflige {D/BT_STAT|ST_DEF}, lo que hace que su S2 resulte menos amenazante."
+        "jp": "チーム全体に{B/COUNTERATTACK}を付与し、{SK/Aisla|S3}で{D/BT_STAT|ST_DEF}を付与するので、ボスのS2の脅威が下がる。",
+        "kr": "팀 전체에 {B/COUNTERATTACK}을 부여하며, 그녀의 {SK/Aisla|S3}는 {D/BT_STAT|ST_DEF}를 부여하여 보스의 S2 위협을 낮춥니다.",
+        "zh": "为全队提供{B/COUNTERATTACK}，她的{SK/Aisla|S3}还会施加{D/BT_STAT|ST_DEF}，从而降低BOSS的S2的威胁。",
+        "fr": "Elle confère {B/COUNTERATTACK} à toute l'équipe, et sa {SK/Aisla|S3} inflige {D/BT_STAT|ST_DEF}, ce qui rend la S2 du boss moins dangereuse.",
+        "es": "Otorga {B/COUNTERATTACK} a todo el equipo, y su habilidad {SK/Aisla|S3} inflige {D/BT_STAT|ST_DEF}, lo que hace que la S2 del jefe sea menos peligrosa."
       }
     },
     {
       "characters": ["Caren", "Poolside Trickster Regina"],
       "reason": {
         "en": "They can take the boss's {B/BT_STAT|ST_DEF} with the {D/BT_STEAL_BUFF} from their {SK/Poolside Trickster Regina|S2} and {SK/Caren|S2}. {P/Poolside Trickster Regina} also deals bonus {D/BT_WG_DMG}.",
-        "jp": "{SK/Poolside Trickster Regina|S2}と{SK/Caren|S2}の{D/BT_STEAL_BUFF}効果により、ボスの{B/BT_STAT|ST_DEF}を奪うことができる。また、{P/Poolside Trickster Regina}は追加の{D/BT_WG_DMG}を与える。",
-        "kr": "이들은 {SK/Poolside Trickster Regina|S2}과 {SK/Caren|S2}을 통해 {D/BT_STEAL_BUFF}로 보스의 {B/BT_STAT|ST_DEF}를 빼앗을 수 있습니다. 또한 {P/Poolside Trickster Regina}는 추가 {D/BT_WG_DMG}를 입힙니다.",
-        "zh": "他们可以利用{SK/Poolside Trickster Regina|S2}中的{D/BT_STEAL_BUFF}，将BOSS的{B/BT_STAT|ST_DEF}效果夺取并进行{SK/Caren|S2}。{P/Poolside Trickster Regina}还会造成额外的{D/BT_WG_DMG}。",
-        "fr": "Ils peuvent neutraliser la {B/BT_STAT|ST_DEF} du boss grâce au {D/BT_STEAL_BUFF} de leur {SK/Poolside Trickster Regina|S2} et à leur {SK/Caren|S2}. Le {P/Poolside Trickster Regina} inflige également des {D/BT_WG_DMG} supplémentaires.",
-        "es": "Pueden aprovechar la {B/BT_STAT|ST_DEF} del jefe gracias al {D/BT_STEAL_BUFF} de su {SK/Poolside Trickster Regina|S2} y al {SK/Caren|S2}. La {P/Poolside Trickster Regina} también inflige {D/BT_WG_DMG} adicional."
+        "jp": "{SK/Poolside Trickster Regina|S2}と{SK/Caren|S2}の{D/BT_STEAL_BUFF}で、ボスの{B/BT_STAT|ST_DEF}を奪える。さらに{P/Poolside Trickster Regina}は追加の{D/BT_WG_DMG}を与える。",
+        "kr": "{SK/Poolside Trickster Regina|S2}와 {SK/Caren|S2}의 {D/BT_STEAL_BUFF}로 보스의 {B/BT_STAT|ST_DEF}를 빼앗을 수 있습니다. 또한 {P/Poolside Trickster Regina}는 추가 {D/BT_WG_DMG}를 입힙니다.",
+        "zh": "她们可以通过{SK/Poolside Trickster Regina|S2}和{SK/Caren|S2}的{D/BT_STEAL_BUFF}夺取BOSS的{B/BT_STAT|ST_DEF}。{P/Poolside Trickster Regina}还会造成额外的{D/BT_WG_DMG}。",
+        "fr": "Elles peuvent voler la {B/BT_STAT|ST_DEF} du boss grâce au {D/BT_STEAL_BUFF} de {SK/Poolside Trickster Regina|S2} et de {SK/Caren|S2}. {P/Poolside Trickster Regina} inflige aussi des {D/BT_WG_DMG} supplémentaires.",
+        "es": "Pueden robar la {B/BT_STAT|ST_DEF} del jefe con el {D/BT_STEAL_BUFF} de {SK/Poolside Trickster Regina|S2} y de {SK/Caren|S2}. {P/Poolside Trickster Regina} también inflige {D/BT_WG_DMG} adicional."
       }
     },
     {
       "characters": ["Tamara"],
       "reason": {
         "en": "Her {SK/Tamara|S3} can inflict {D/BT_COOL_CHARGE} on the boss, so he uses his skills less often, and the Dual Attacks from her {SK/Tamara|S1} generate a lot of Chain Points.",
-        "jp": "彼女の{SK/Tamara|S3}はボスに{D/BT_COOL_CHARGE}を付与できるため、ボスのスキル発動頻度が低下するほか、彼女の{SK/Tamara|S1}によるデュアルアタックで大量のチェーンポイントが獲得できる。",
-        "kr": "그녀의 {SK/Tamara|S3}은 보스에게 {D/BT_COOL_CHARGE} 효과를 부여할 수 있어, 보스가 기술을 덜 사용하게 되며, {SK/Tamara|S1}의 ‘이중 공격’은 많은 체인 포인트를 생성합니다.",
-        "zh": "她的{SK/Tamara|S3}可以使BOSS的{D/BT_COOL_CHARGE}，从而降低其技能使用频率；而她{SK/Tamara|S1}中的“双重攻击”则能产生大量连锁点数。",
-        "fr": "Son {SK/Tamara|S3} peut infliger un effet {D/BT_COOL_CHARGE} au boss, ce qui réduit la fréquence d'utilisation de ses compétences, tandis que les « Dual Attacks » issues de ses {SK/Tamara|S1} génèrent beaucoup de « Chain Points ».",
-        "es": "Su habilidad {SK/Tamara|S3} puede infligir {D/BT_COOL_CHARGE} al jefe, por lo que este utiliza sus habilidades con menos frecuencia, y los ataques dobles de su habilidad {SK/Tamara|S1} generan muchos puntos de cadena."
+        "jp": "{SK/Tamara|S3}でボスに{D/BT_COOL_CHARGE}を付与できるため、ボスのスキル使用頻度が下がる。また{SK/Tamara|S1}による連携で大量のチェーンポイントを獲得できる。",
+        "kr": "그녀의 {SK/Tamara|S3}는 보스에게 {D/BT_COOL_CHARGE}를 부여할 수 있어 보스가 스킬을 덜 사용하게 되며, {SK/Tamara|S1}의 협공은 많은 체인 포인트를 생성합니다.",
+        "zh": "她的{SK/Tamara|S3}可对BOSS施加{D/BT_COOL_CHARGE}，从而降低其技能使用频率；她{SK/Tamara|S1}触发的夹攻还能产生大量连锁点数。",
+        "fr": "Sa {SK/Tamara|S3} peut infliger {D/BT_COOL_CHARGE} au boss, qui utilise donc ses compétences moins souvent, et les ATQ doubles déclenchées par sa {SK/Tamara|S1} génèrent beaucoup de points de chaîne.",
+        "es": "Su habilidad {SK/Tamara|S3} puede infligir {D/BT_COOL_CHARGE} al jefe, por lo que este usa sus habilidades con menos frecuencia, y los Ataques Duales de su {SK/Tamara|S1} generan muchos puntos de cadena."
       }
     },
     {
@@ -112,7 +112,7 @@
         "jp": "その他の{E/Water}DPSの選択肢：{P/Resonance Rin}は、チェーンスキルで{D/BT_WG_DMG}の追加ダメージを与えるため、おすすめだ。",
         "kr": "기타 {E/Water} DPS 옵션: {P/Resonance Rin}은 스킬 체인 시 {D/BT_WG_DMG}를 추가로 입히기 때문에 추천합니다.",
         "zh": "其他{E/Water}输出选择：推荐{P/Resonance Rin}，因为她的连携技能能造成额外的{D/BT_WG_DMG}。",
-        "fr": "Autres options DPS de type {E/Water} : {P/Resonance Rin} est recommandée car elle inflige des {D/BT_WG_DMG} supplémentaires lors de sa chaîne de compétences.",
+        "fr": "Autres options de DPS {E/Water} : {P/Resonance Rin} est recommandée car elle inflige des {D/BT_WG_DMG} supplémentaires lors de sa chaîne de compétences.",
         "es": "Otras opciones de DPS de {E/Water}: se recomienda {P/Resonance Rin}, ya que inflige {D/BT_WG_DMG} adicional en su cadena de habilidades."
       }
     }
