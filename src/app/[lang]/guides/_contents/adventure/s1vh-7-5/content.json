@@ -61,45 +61,45 @@
     {
       "characters": ["Dianne", "Viella", "Primine"],
       "reason": {
-        "en": "The best {C/Healer} options here: they {B/DEBUFF_REMOVAL} from your team and grant {B/IMMUNITY}.",
-        "jp": "ここで紹介する最高の{C/Healer}の選択肢：これらは味方の{B/DEBUFF_REMOVAL}を行い、{B/IMMUNITY}を付与します。",
-        "kr": "여기서 가장 좋은 {C/Healer} 옵션은 다음과 같습니다: 아군의 {B/DEBUFF_REMOVAL}를 해제하고 {B/IMMUNITY}을 부여합니다.",
-        "zh": "这里列出了最佳的{C/Healer}选项：它们能{B/DEBUFF_REMOVAL}，并赋予团队{B/IMMUNITY}。",
-        "fr": "Voici les meilleures options de {C/Healer} : elles {B/DEBUFF_REMOVAL} de votre équipe et confèrent l'{B/IMMUNITY}.",
-        "es": "Estas son las mejores opciones de {C/Healer}: {B/DEBUFF_REMOVAL} a tu equipo y otorgan {B/IMMUNITY}."
+        "en": "The best {C/Healer} options here: they all provide {B/DEBUFF_REMOVAL} and {B/IMMUNITY} to your team.",
+        "jp": "ここで紹介する最高の{C/Healer}の選択肢：いずれも、チームに{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらします。",
+        "kr": "여기서 가장 좋은 {C/Healer} 옵션은 다음과 같습니다. 이 옵션들은 모두 아군 팀원들에게 {B/DEBUFF_REMOVAL}와 {B/IMMUNITY}을 제공합니다.",
+        "zh": "这里列出的最佳{C/Healer}选项：它们都能为你的队伍{B/DEBUFF_REMOVAL}并提供{B/IMMUNITY}。",
+        "fr": "Voici les meilleures options de {C/Healer} : elles offrent toutes une {B/DEBUFF_REMOVAL} et une {B/IMMUNITY} à votre équipe.",
+        "es": "Estas son las mejores opciones de {C/Healer}: todas proporcionan {B/DEBUFF_REMOVAL} y {B/IMMUNITY} a tu equipo."
       }
     },
     {
       "characters": ["Monad Eva"],
       "reason": {
-        "en": "Other {C/Healer} option: her {SK/Monad Eva|S2} {B/BT_EXTEND_DEBUFF}, and her Skill Chain deals bonus {D/BT_WG_DMG}. If you got her 5 star, she can even {B/DEBUFF_REMOVAL} with her burst 3.",
-        "jp": "その他の{C/Healer}の選択肢：彼女の{SK/Monad Eva|S2}による{B/BT_EXTEND_DEBUFF}、そしてチェーンスキルによる{D/BT_WG_DMG}の追加ダメージ。5星に強化すれば、バースト3で{B/DEBUFF_REMOVAL}も可能になる。",
-        "kr": "다른 {C/Healer} 옵션: 그녀의 {SK/Monad Eva|S2} {B/BT_EXTEND_DEBUFF}가 점차 줄어들며, 스킬 체인 시 추가 {D/BT_WG_DMG}를 입힙니다. 5성 캐릭터로 육성하면 버스트 3을 통해 {B/DEBUFF_REMOVAL}까지 해제할 수 있습니다.",
-        "zh": "另一种{C/Healer}选择：她的{SK/Monad Eva|S2}{B/BT_EXTEND_DEBUFF}，且她的连携技能可造成额外{D/BT_WG_DMG}。若将其升至5星，她甚至能通过3号爆发技能{B/DEBUFF_REMOVAL}。",
-        "fr": "Autre option de {C/Healer} : sa compétence {SK/Monad Eva|S2} ({B/BT_EXTEND_DEBUFF}) et sa « Skill Chain » infligent des {D/BT_WG_DMG} supplémentaires. Si vous l'avez à 5 étoiles, elle peut même {B/DEBUFF_REMOVAL} grâce à son Burst 3.",
-        "es": "Otra opción de {C/Healer}: su {SK/Monad Eva|S2} {B/BT_EXTEND_DEBUFF}, y su «Cadena de habilidades» inflige {D/BT_WG_DMG} adicional. Si la tienes de 5 estrellas, incluso puede {B/DEBUFF_REMOVAL} con su «Burst 3»."
+        "en": "Another {C/Healer} option: her {SK/Monad Eva|S2} grants {B/BT_EXTEND_DEBUFF} to your team and her Skill Chain deals bonus {D/BT_WG_DMG}. At 5 stars, her burst 3 also gives her {B/DEBUFF_REMOVAL}.",
+        "jp": "もう1つの{C/Healer}の選択肢：彼女の{SK/Monad Eva|S2}は味方チームに{B/BT_EXTEND_DEBUFF}効果を付与し、彼女のチェーンスキルは追加の{D/BT_WG_DMG}を与える。5星になると、バースト3で{B/DEBUFF_REMOVAL}効果も得られる。",
+        "kr": "또 다른 {C/Healer} 옵션: 그녀의 {SK/Monad Eva|S2}은 아군에게 {B/BT_EXTEND_DEBUFF} 효과를 부여하며, 스킬 체인은 추가 {D/BT_WG_DMG}를 입힙니다. 5성 등급에서는 버스트 3을 사용할 때 {B/DEBUFF_REMOVAL} 효과도 얻을 수 있습니다.",
+        "zh": "另一种{C/Healer}选择：她的{SK/Monad Eva|S2}技能能为队伍提供{B/BT_EXTEND_DEBUFF}效果，而她的连携技能可造成额外的{D/BT_WG_DMG}。在5星时，她的爆发3还能{B/DEBUFF_REMOVAL}。",
+        "fr": "Autre option de {C/Healer} : sa compétence {SK/Monad Eva|S2} confère une {B/BT_EXTEND_DEBUFF} à votre équipe, et sa « Skill Chain » inflige des {D/BT_WG_DMG} supplémentaires. À 5 étoiles, son « burst 3 » lui confère également une {B/DEBUFF_REMOVAL}.",
+        "es": "Otra opción de {C/Healer}: su habilidad {SK/Monad Eva|S2} otorga {B/BT_EXTEND_DEBUFF} a tu equipo y su «Cadena de habilidades» inflige {D/BT_WG_DMG} adicional. A 5 estrellas, su «Burst 3» también le otorga {B/DEBUFF_REMOVAL}."
       }
     },
     {
       "characters": ["Akari", "Gnosis Nella"],
       "reason": {
-        "en": "Reliable {E/Light} debuffer : {P/Akari} will reduce boss damage with {D/BT_STAT|ST_ATK} and {D/REDUCED_CRIT_HIT_CHANCE} while {P/Gnosis Nella} main purpose here is to increase boss cooldown with {SK/Gnosis Nella|S2}. Both can prevent boss {B/BT_STAT|ST_DEF} with {D/BT_SEALED}.",
-        "jp": "頼りになる{E/Light}のデバフ役：{P/Akari}は{D/BT_STAT|ST_ATK}と{D/REDUCED_CRIT_HIT_CHANCE}でボスのダメージを軽減し、一方、{P/Gnosis Nella}の主な役割は{SK/Gnosis Nella|S2}でボスのクールダウンを延長することだ。両者とも{D/BT_SEALED}により、ボスの{B/BT_STAT|ST_DEF}を防ぐことができる。",
-        "kr": "신뢰할 수 있는 {E/Light} 디버퍼: {P/Akari}는 {D/BT_STAT|ST_ATK}와 {D/REDUCED_CRIT_HIT_CHANCE}를 통해 보스의 대미지를 감소시키며, {P/Gnosis Nella}의 주된 목적은 {SK/Gnosis Nella|S2}를 통해 보스의 재사용 대기시간을 늘리는 것입니다. 두 가지 모두 {D/BT_SEALED}를 통해 보스의 {B/BT_STAT|ST_DEF}를 막을 수 있습니다.",
-        "zh": "可靠的{E/Light}减益角色：{P/Akari}将通过{D/BT_STAT|ST_ATK}和{D/REDUCED_CRIT_HIT_CHANCE}降低BOSS的伤害，而{P/Gnosis Nella}在此的主要作用是通过{SK/Gnosis Nella|S2}延长BOSS的冷却时间。两者都能通过{D/BT_SEALED}阻止BOSS的{B/BT_STAT|ST_DEF}。",
-        "fr": "{E/Light}, un « debuffer » fiable : {P/Akari} réduira les dégâts infligés par le boss grâce à son {D/BT_STAT|ST_ATK} et à ses {D/REDUCED_CRIT_HIT_CHANCE}, tandis que l’objectif principal de {P/Gnosis Nella} est d’allonger le temps de recharge du boss grâce à ses {SK/Gnosis Nella|S2}. Tous deux peuvent empêcher le boss de bénéficier d’une {B/BT_STAT|ST_DEF} grâce à leur {D/BT_SEALED}.",
-        "es": "{E/Light}, una redujera de efectos fiables: {P/Akari} reducirá el daño del jefe con {D/BT_STAT|ST_ATK} y {D/REDUCED_CRIT_HIT_CHANCE}, mientras que el objetivo principal de {P/Gnosis Nella} es aumentar el tiempo de recarga del jefe con {SK/Gnosis Nella|S2}. Ambas pueden evitar la {B/BT_STAT|ST_DEF} del jefe con {D/BT_SEALED}."
+        "en": "Reliable {E/Light} debuffers: {P/Akari} reduces the boss's damage with {D/BT_STAT|ST_ATK} and {D/REDUCED_CRIT_HIT_CHANCE}, while {P/Gnosis Nella}'s main purpose here is to increase the boss's cooldowns with her {SK/Gnosis Nella|S2}. Both can prevent the boss's {B/BT_STAT|ST_DEF} with {D/BT_SEALED}.",
+        "jp": "信頼性の高い{E/Light}のデバッファー：{P/Akari}は{D/BT_STAT|ST_ATK}と{D/REDUCED_CRIT_HIT_CHANCE}でボスの与ダメージを低下させ、一方、{P/Gnosis Nella}の主な役割は{SK/Gnosis Nella|S2}でボスのクールダウン時間を延長することだ。両者とも{D/BT_SEALED}効果でボスの{B/BT_STAT|ST_DEF}を防ぐことができる。",
+        "kr": "신뢰할 수 있는 {E/Light} 디버퍼: {P/Akari}는 {D/BT_STAT|ST_ATK}와 {D/REDUCED_CRIT_HIT_CHANCE}로 보스의 대미지를 감소시키는 반면, {P/Gnosis Nella}의 주된 역할은 {SK/Gnosis Nella|S2}을 통해 보스의 재사용 대기시간을 늘리는 것입니다. 두 캐릭터 모두 {D/BT_SEALED}로 보스의 {B/BT_STAT|ST_DEF}를 막을 수 있습니다.",
+        "zh": "可靠的{E/Light}减益角色：{P/Akari}通过{D/BT_STAT|ST_ATK}和{D/REDUCED_CRIT_HIT_CHANCE}降低BOSS的伤害，而{P/Gnosis Nella}在此处的主要作用则是利用她的{SK/Gnosis Nella|S2}延长BOSS的技能冷却时间。两者都能通过{D/BT_SEALED}阻止BOSS的{B/BT_STAT|ST_DEF}。",
+        "fr": "Des réducteurs de {E/Light} fiables : {P/Akari} réduit les dégâts infligés par le boss grâce à {D/BT_STAT|ST_ATK} et {D/REDUCED_CRIT_HIT_CHANCE}, tandis que le rôle principal de {P/Gnosis Nella} consiste ici à allonger les temps de recharge du boss grâce à sa compétence {SK/Gnosis Nella|S2}. Toutes deux peuvent empêcher la {B/BT_STAT|ST_DEF} du boss grâce à {D/BT_SEALED}.",
+        "es": "Personajes fiables para reducir el {E/Light}: {P/Akari} reduce el daño del jefe con {D/BT_STAT|ST_ATK} y {D/REDUCED_CRIT_HIT_CHANCE}, mientras que el objetivo principal de {P/Gnosis Nella} aquí es aumentar los tiempos de recarga del jefe con su habilidad {SK/Gnosis Nella|S2}. Ambos pueden contrarrestar la {B/BT_STAT|ST_DEF} del jefe con {D/BT_SEALED}."
       }
     },
     {
       "characters": ["Demiurge Lambda", "Demiurge Luna", "Mystic Sage Ame", "Regina", "Drakhan"],
       "reason": {
-        "en": "{E/Light} DPS options. Special mention for {P/Regina} and {P/Demiurge Lambda} who can remove boss {B/BT_STAT|ST_DEF} (with respectively {D/BT_STEAL_BUFF} and {D/BUFF_REMOVAL})",
-        "jp": "{E/Light}のDPS候補。特に、ボスの{B/BT_STAT|ST_DEF}を解除できる{P/Regina}と{P/Demiurge Lambda}（それぞれ{D/BT_STEAL_BUFF}と{D/BUFF_REMOVAL}を持つ）は特筆すべき存在だ。",
-        "kr": "{E/Light} DPS 옵션. 특히 보스의 {B/BT_STAT|ST_DEF}를 제거할 수 있는 {P/Regina}와 {P/Demiurge Lambda}(각각 {D/BT_STEAL_BUFF}과 {D/BUFF_REMOVAL}를 통해)를 주목할 만합니다.",
-        "zh": "{E/Light}的DPS选择。特别值得一提的是{P/Regina}和{P/Demiurge Lambda}，它们能够消除BOSS的{B/BT_STAT|ST_DEF}（分别通过{D/BT_STEAL_BUFF}和{D/BUFF_REMOVAL}）",
-        "fr": "Options DPS {E/Light}. Mention spéciale à {P/Regina} et {P/Demiurge Lambda}, qui peuvent supprimer le buff {B/BT_STAT|ST_DEF} des boss (respectivement avec {D/BT_STEAL_BUFF} et {D/BUFF_REMOVAL}).",
-        "es": "Opciones de DPS de {E/Light}. Mención especial para {P/Regina} y {P/Demiurge Lambda}, que pueden eliminar la {B/BT_STAT|ST_DEF} de los jefes (con {D/BT_STEAL_BUFF} y {D/BUFF_REMOVAL}, respectivamente)."
+        "en": "{E/Light} DPS options. Special mention for {P/Regina} and {P/Demiurge Lambda}, who can remove the boss's {B/BT_STAT|ST_DEF} with {D/BUFF_REMOVAL} and {D/BT_STEAL_BUFF} respectively.",
+        "jp": "{E/Light}のDPS候補。特に{P/Regina}と{P/Demiurge Lambda}は、それぞれ{D/BUFF_REMOVAL}と{D/BT_STEAL_BUFF}でボスの{B/BT_STAT|ST_DEF}を解除できるため、特筆すべき存在だ。",
+        "kr": "{E/Light} DPS 옵션. 특히 {P/Regina}와 {P/Demiurge Lambda}는 각각 {D/BUFF_REMOVAL}와 {D/BT_STEAL_BUFF}을 통해 보스의 {B/BT_STAT|ST_DEF}를 제거할 수 있다는 점에서 주목할 만합니다.",
+        "zh": "{E/Light}的DPS选择。特别值得一提的是{P/Regina}和{P/Demiurge Lambda}，她们分别能通过{D/BUFF_REMOVAL}和{D/BT_STEAL_BUFF}技能消除BOSS的{B/BT_STAT|ST_DEF}。",
+        "fr": "Options DPS {E/Light}. Mention spéciale à {P/Regina} et {P/Demiurge Lambda}, qui peuvent respectivement supprimer la {B/BT_STAT|ST_DEF} du boss grâce à {D/BUFF_REMOVAL} et {D/BT_STEAL_BUFF}.",
+        "es": "Opciones de DPS de {E/Light}. Mención especial para {P/Regina} y {P/Demiurge Lambda}, que pueden eliminar la {B/BT_STAT|ST_DEF} del jefe con {D/BUFF_REMOVAL} y {D/BT_STEAL_BUFF}, respectivamente."
       }
     }
   ],
