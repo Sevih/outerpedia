@@ -598,6 +598,30 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
     arr: { obj: { tier: '*', buffId: '*', stat: '*', apply: '*', value: '*' } },
   },
   'trust-character.json': { arr: '*' },
+  'team-bosses.json': {
+    obj: {
+      modes: {
+        arr: {
+          obj: {
+            id: '*',
+            name: '*',
+            icon: '*',
+            bosses: {
+              arr: {
+                obj: {
+                  id: '*',
+                  name: '*',
+                  image: '*',
+                  windows: { arr: { obj: { start: '*', end: '*' } } },
+                },
+                opt: { element: '*' },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
   'version.json': { obj: { schema: '*', resVersion: '*', hash: '*', builtAt: '*' } },
 };
 
@@ -639,13 +663,15 @@ const SHAPE_RULE =
  * absents du committé sans casser le test, vérifiés dès qu'ils y sont. A83 :
  * `items.json` (l'entrée peut partir une fois la table committée). 1.4.23 :
  * `chaos-module-options.json` (idem après la promotion du patch). Chaos (11/12) :
- * `chaos-equipment.json`. Personal Gift (12/12) : `personal-gift.json`.
+ * `chaos-equipment.json`. Personal Gift (12/12) : `personal-gift.json`. Écran
+ * Teams de gear-solver (16/12) : `team-bosses.json`.
  */
 const AWAITING_PROMOTION = new Set([
   'items.json',
   'chaos-module-options.json',
   'chaos-equipment.json',
   'personal-gift.json',
+  'team-bosses.json',
 ]);
 
 describe('moduleOptionGradeOf — rang d’une option de Chaos Module (R-113)', () => {

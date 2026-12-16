@@ -1189,7 +1189,23 @@ export function buildAssetManifest(): AssetRequest[] {
   const guideIcons = guides
     .map((g) => g.icon)
     .flatMap((icon) => (icon.endsWith('_Lock') ? [icon, icon.replace(/_Lock$/, '_Open')] : [icon]));
-  for (const icon of new Set([...guideIcons, ...categoryArts])) {
+  // Bannières de l'écran Teams de gear-solver (`solver/team-bosses.json`, ajout
+  // du 16/12/2026) : même namespace que les icônes de guides, pour qu'un World
+  // Boss ou un raid SANS guide ait aussi la sienne sur R2. Fichier absent avant
+  // sa promotion : rien à collecter. Les icônes de mode sont celles des
+  // catégories, déjà poussées ci-dessus.
+  const teamBossesPath = resolve('data/generated/solver/team-bosses.json');
+  const teamBanners = existsSync(teamBossesPath)
+    ? (
+        JSON.parse(readFileSync(teamBossesPath, 'utf8')) as {
+          modes: { bosses: { image: string }[] }[];
+        }
+      ).modes
+        .flatMap((m) => m.bosses.map((b) => b.image))
+        .filter((p) => p.startsWith('ui/guides/'))
+        .map((p) => p.slice('ui/guides/'.length))
+    : [];
+  for (const icon of new Set([...guideIcons, ...categoryArts, ...teamBanners])) {
     const pooled = existsSync(resolve(editorialPool, `guides/${icon}.webp`));
     push(
       pooled

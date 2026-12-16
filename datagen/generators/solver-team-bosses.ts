@@ -1,0 +1,256 @@
+/**
+ * Générateur SOLVER — `team-bosses.json` : les boss des quatre modes de l'écran
+ * Teams de gear-solver (mode › boss › teams), et leurs fenêtres d'ouverture pour
+ * le badge « Live now ». Ajout du 16/12/2026, `schema` inchangé (fichier
+ * facultatif côté gear-solver : sans lui, l'écran n'a pas de boss).
+ *
+ * Tout vient des tables (un boss sans guide sur le site figure aussi) :
+ *   - World Boss : un boss par `WorldBossTemplet.BossID` (id stable : Ragnakeus
+ *     revient sept fois avec le même), nom du monstre, bannière
+ *     `RollingBannerImage` (celle des guides), une fenêtre par saison
+ *     (`StartDate` → `EndDate`, mêmes bornes que `content-schedule.json`) ;
+ *   - Guild Raid : un boss par raid, id = clé de titre `TitleStr`
+ *     (`SYS_GUILD_RAID_S3`…, stable d'une saison à l'autre), nom = ce titre,
+ *     bannière `BannerImage`, une fenêtre par saison (`StartDate` → `EndDate`) ;
+ *   - Dimensional Singularity : un boss par monstre (clair et sombre séparés,
+ *     même nom en jeu : `element` les distingue), vignette de la table, une
+ *     fenêtre par JOUR de combat (`singularityBossWindows`) ;
+ *   - Chaos Rift : un boss par donjon (le monstre `*_BOSS_*` qu'il fait
+ *     apparaître), image du bouton du donjon ; tirage aléatoire à chaque run,
+ *     donc `windows: []`.
+ *
+ * Images : chemins sous `images/` sans extension (`<R2>/images/<chemin>.webp`).
+ * La collecte d'assets lit ce fichier pour les bannières `ui/guides/` (même
+ * namespace que les icônes de guides) ; `ui/singularity/` et
+ * `ui/chaos-rift/boss/` sont collectés depuis singularity.json et
+ * chaos-rift.json, mêmes sprites.
+ */
+import type { ChaosRiftFile } from './chaos-rift';
+import type { SingularityData } from './singularity';
+import { buildBosses } from './bosses';
+import { isoUtc } from './content-schedule';
+import { dungeonSpawnedMonsters } from './encounters';
+import { groupBy, indexBy, loadTable } from '../lib/tables';
+import { loadTextIndex, resolveText } from '../lib/text';
+
+export interface TeamBossWindow {
+  /** ISO UTC. */
+  start: string;
+  /** ISO UTC, exclusive. */
+  end: string;
+}
+
+export interface TeamBoss {
+  /** Stable, unique DANS le mode. */
+  id: string;
+  name: string;
+  /** Élément du monstre (`light`, `dark`…), absent pour un raid. */
+  element?: string;
+  /** Chemin sous `images/`, sans extension. */
+  image: string;
+  /** Fenêtres connues, triées ; `[]` = pas de rotation. */
+  windows: TeamBossWindow[];
+}
+
+export type TeamBossModeId = 'world-boss' | 'guild-raid' | 'chaos-rift' | 'dimensional-singularity';
+
+export interface TeamBossMode {
+  /** Slug de la catégorie de guides du site. */
+  id: TeamBossModeId;
+  name: string;
+  /** Chemin sous `images/`, sans extension (icône de catégorie du site). */
+  icon: string;
+  bosses: TeamBoss[];
+}
+
+export interface TeamBossesFile {
+  modes: TeamBossMode[];
+}
+
+/** Modes de l'écran, icônes de catégorie du site (`GUIDE_CATEGORIES`, pool éditorial). */
+const MODES: Record<TeamBossModeId, { name: string; icon: string }> = {
+  'world-boss': { name: 'World Boss', icon: 'ui/guides/CM_Adventure_WorldBoss' },
+  'guild-raid': { name: 'Guild Raid', icon: 'ui/guides/CM_Lobby_Sub_Guild' },
+  'chaos-rift': { name: 'Chaos Rift', icon: 'ui/guides/CM_Irregular_Annihilate' },
+  'dimensional-singularity': {
+    name: 'Dimensional Singularity',
+    icon: 'ui/guides/CM_Gate_Icon_Monad',
+  },
+};
+
+/** Semaines de rotation Singularity déroulées depuis l'ancre (deux ans). */
+export const SINGULARITY_WEEKS = 104;
+
+const DAY_MS = 86_400_000;
+
+/**
+ * Boss de chaque jour de combat d'une semaine : MÊME règle que le site
+ * (`bossesByDay`, src/lib/data/singularity.ts, décision de sevih du 15/10) —
+ * dans l'ordre `order`, le dernier tient les jours restants.
+ */
+function bossesByDay<T extends { order: number }>(bosses: T[], battleDays: number): T[] {
+  const ordered = [...bosses].sort((a, b) => a.order - b.order);
+  if (!ordered.length) return [];
+  return Array.from({ length: battleDays }, (_, i) => ordered[Math.min(i, ordered.length - 1)]);
+}
+
+/**
+ * Jours de combat de chaque boss Singularity (clé : id du monstre), sur
+ * `weeks` semaines depuis l'ancre (jours UTC, comme le site). Deux jours
+ * consécutifs du même boss forment une seule fenêtre. Pur : exporté pour le test.
+ */
+export function singularityBossWindows(
+  data: Pick<SingularityData, 'schedule' | 'groups'>,
+  weeks = SINGULARITY_WEEKS,
+): Map<string, TeamBossWindow[]> {
+  const out = new Map<string, TeamBossWindow[]>();
+  const { anchor, battleDays } = data.schedule;
+  const groups = data.groups;
+  if (!anchor || !groups.length) return out;
+  const anchorIndex = groups.findIndex((g) => g.id === anchor.group);
+  if (anchorIndex < 0) {
+    throw new Error(`team-bosses : l'ancre Singularity désigne le groupe ${anchor.group}, absent`);
+  }
+  const anchorMs = Date.parse(`${anchor.date}T00:00:00Z`);
+  const iso = (ms: number): string => new Date(ms).toISOString().replace('.000Z', 'Z');
+  for (let w = 0; w < weeks; w++) {
+    const group = groups[(anchorIndex + w) % groups.length];
+    bossesByDay(group.bosses, battleDays).forEach((boss, i) => {
+      const id = boss.monsters[0];
+      if (!id) return;
+      const start = anchorMs + (w * 7 + i) * DAY_MS;
+      const list = out.get(id) ?? [];
+      const last = list[list.length - 1];
+      if (last && last.end === iso(start)) last.end = iso(start + DAY_MS);
+      else list.push({ start: iso(start), end: iso(start + DAY_MS) });
+      out.set(id, list);
+    });
+  }
+  return out;
+}
+
+/**
+ * Construit le fichier. `singularity` et `chaosRift` viennent des générateurs
+ * du MÊME build (mêmes ancre et groupes que les fichiers du site).
+ */
+export function buildTeamBosses(inputs: {
+  singularity: SingularityData;
+  chaosRift: ChaosRiftFile;
+}): TeamBossesFile {
+  const sys = loadTextIndex('TextSystem');
+  const byStart = (a: TeamBossWindow, b: TeamBossWindow): number => a.start.localeCompare(b.start);
+
+  // ---- World Boss ----
+  const wbRows = loadTable('WorldBossTemplet').filter((r) => r.BossID && r.StartDate);
+  const wbIds = [...new Set(wbRows.map((r) => r.BossID as string))];
+  const monsters = buildBosses([
+    ...wbIds,
+    ...inputs.singularity.groups.flatMap((g) => g.bosses.map((b) => b.monsters[0] ?? '')),
+  ]);
+  const wb = new Map<string, TeamBoss>();
+  for (const r of [...wbRows].sort((a, b) =>
+    isoUtc(a.StartDate).localeCompare(isoUtc(b.StartDate)),
+  )) {
+    const id = r.BossID as string;
+    const boss = wb.get(id) ?? {
+      id,
+      name: monsters[id]?.name.en ?? id,
+      ...(monsters[id]?.element ? { element: monsters[id].element } : {}),
+      image: '',
+      windows: [],
+    };
+    // La bannière de la saison la plus récente l'emporte.
+    if (r.RollingBannerImage) boss.image = `ui/guides/${r.RollingBannerImage}`;
+    boss.windows.push({ start: isoUtc(r.StartDate), end: isoUtc(r.EndDate) });
+    wb.set(id, boss);
+  }
+
+  // ---- Guild Raid ----
+  const gr = new Map<string, TeamBoss>();
+  const grRows = loadTable('GuildRaidTemplet').filter((r) => r.TitleStr && r.StartDate);
+  for (const r of [...grRows].sort((a, b) =>
+    isoUtc(a.StartDate).localeCompare(isoUtc(b.StartDate)),
+  )) {
+    const id = r.TitleStr as string;
+    const boss = gr.get(id) ?? { id, name: '', image: '', windows: [] };
+    const title = resolveText(sys, id).en;
+    if (title) boss.name = title;
+    if (r.BannerImage) boss.image = `ui/guides/${r.BannerImage}`;
+    boss.windows.push({ start: isoUtc(r.StartDate), end: isoUtc(r.EndDate) });
+    gr.set(id, boss);
+  }
+
+  // ---- Dimensional Singularity ----
+  const dsWindows = singularityBossWindows(inputs.singularity);
+  const ds = new Map<string, TeamBoss>();
+  for (const g of inputs.singularity.groups) {
+    for (const b of g.bosses) {
+      const id = b.monsters[0];
+      if (!id || ds.has(id)) continue;
+      ds.set(id, {
+        id,
+        name: monsters[id]?.name.en ?? id,
+        ...(monsters[id]?.element ? { element: monsters[id].element } : {}),
+        image: b.thumbnail ? `ui/singularity/${b.thumbnail}` : '',
+        windows: dsWindows.get(id) ?? [],
+      });
+    }
+  }
+
+  // ---- Chaos Rift ----
+  const dungeonById = indexBy(loadTable('DungeonTemplet'));
+  const spawnsByGroup = groupBy(loadTable('DungeonSpawnTemplet'), 'GroupID');
+  const monsterById = indexBy(loadTable('MonsterTemplet'));
+  const crImage = new Map<string, string>();
+  for (const g of Object.values(inputs.chaosRift.groups))
+    for (const w of g.waves)
+      for (const c of w.choices)
+        if (c.image && !crImage.has(c.dungeon)) crImage.set(c.dungeon, c.image);
+  const crBossOf = new Map<string, string>();
+  for (const dungeonId of Object.keys(inputs.chaosRift.dungeons)) {
+    const spawned = dungeonSpawnedMonsters(dungeonById.get(dungeonId), spawnsByGroup);
+    const boss = spawned.find((m) => /BOSS/.test(monsterById.get(m)?.Type ?? ''));
+    if (boss) crBossOf.set(dungeonId, boss);
+    else console.warn(`⚠ team-bosses : aucun boss dans le donjon du Chaos Rift ${dungeonId}`);
+  }
+  const crMonsters = buildBosses(crBossOf.values());
+  const cr: TeamBoss[] = Object.keys(inputs.chaosRift.dungeons)
+    .sort()
+    .map((dungeonId) => {
+      const m = crMonsters[crBossOf.get(dungeonId) ?? ''];
+      const image = crImage.get(dungeonId);
+      return {
+        id: dungeonId,
+        name: m?.name.en ?? dungeonId,
+        ...(m?.element ? { element: m.element } : {}),
+        image: image ? `ui/chaos-rift/boss/${image}` : '',
+        windows: [],
+      };
+    });
+
+  const missing = [...wb.values(), ...gr.values(), ...ds.values(), ...cr].filter(
+    (b) => !b.name || !b.image,
+  );
+  if (missing.length) {
+    throw new Error(
+      `team-bosses : boss sans nom ou sans image — ${missing.map((b) => b.id).join(', ')}`,
+    );
+  }
+
+  const mode = (id: TeamBossModeId, bosses: TeamBoss[]): TeamBossMode => ({
+    id,
+    ...MODES[id],
+    bosses: bosses.map((b) => ({ ...b, windows: [...b.windows].sort(byStart) })),
+  });
+  return {
+    modes: [
+      mode('world-boss', [...wb.values()]),
+      mode('guild-raid', [...gr.values()]),
+      mode('chaos-rift', cr),
+      mode(
+        'dimensional-singularity',
+        [...ds.values()].sort((a, b) => a.id.localeCompare(b.id)),
+      ),
+    ],
+  };
+}

@@ -99,6 +99,10 @@
  *       d'équipement ne porte d'asset au patch de G73 (29/10/2026).
  *   Jette sur un asset sans `ASSET_TYPE` (Stamina, GuildMedal, PVPLeaguePoint)
  *   et sur une ligne de groupe hors `RIT_ITEM` : le contrat ne sait pas les dire.
+ * `team-bosses.json` (ajout 16/12/2026, `schema` inchangé) = les boss des quatre
+ * modes de l'écran Teams (World Boss, Guild Raid, Chaos Rift, Dimensional
+ * Singularity), id stable par mode, image et fenêtres d'ouverture, cf.
+ * `solver-team-bosses.ts`.
  * Règles que gear-solver recopiait à la main, émises depuis B62 (ajouts, `schema`
  * inchangé ; le build jette quand la table ne porte plus ce qu'elles supposent) :
  *   - `enhance.json` › `gemSlots` = emplacements de gemme d'un talisman ou d'un
@@ -176,6 +180,9 @@ import { missingStatKeys, statKeysFile } from '../lib/stat-keys';
 import { buildDamageCharacters } from '../damage/characters';
 import { bestSkillOf } from './solver-best-skill';
 import { rotationOf } from './solver-rotation';
+import { buildTeamBosses } from './solver-team-bosses';
+import { buildSingularity } from './singularity';
+import { buildChaosRift } from './chaos-rift';
 import { conditionalLabel } from './equipment';
 import {
   computeCharacterIngredients,
@@ -1582,6 +1589,12 @@ export function buildSolver(inputs: {
   });
   emit('codex-curve.json', ingredientsResult.codexByLevel satisfies CodexLevel[]);
   emit('personal-gift.json', { byNode: ingredientsResult.personalGiftByNode });
+
+  // ---- team-bosses : boss par mode de l'écran Teams (ajout 16/12/2026) ----
+  emit(
+    'team-bosses.json',
+    buildTeamBosses({ singularity: buildSingularity(), chaosRift: buildChaosRift() }),
+  );
 
   // ---- characters (+ dmgStat/dmgSec/noCrit re-dérivés des tables BRUTES) ----
   // L'ancien monde lisait `public/damage-calc/buffs/{id}.json` (dérivé,
