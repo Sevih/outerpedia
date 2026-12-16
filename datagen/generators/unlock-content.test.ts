@@ -11,7 +11,12 @@
 import { describe, expect, it } from 'vitest';
 import unlockData from '../../data/generated/unlock-content.json';
 import type { Row } from '../lib/tables';
-import { buildSeasonDisplayMap, cleanLockText, type UnlockContentData } from './unlock-content';
+import {
+  buildSeasonDisplayMap,
+  cleanLockText,
+  RETIRED_CONTENT,
+  type UnlockContentData,
+} from './unlock-content';
 
 const area = (season: string, episode: string): Row => ({ SeasonID: season, EpisodeNum: episode });
 
@@ -73,6 +78,13 @@ describe('unlock-content.json — invariants', () => {
     const types = entries.map((e) => e.contentType);
     expect(types).toEqual([...types].sort((a, b) => a.localeCompare(b)));
     expect(types.every(Boolean)).toBe(true);
+  });
+
+  // Garde liée au promote qui livre `lockText` (série 1612a) : un fichier qui le
+  // porte vient du générateur qui écarte aussi les contenus retirés.
+  it('aucun contenu retiré du jeu (dès le fichier qui porte lockText)', () => {
+    if (!entries.some((e) => e.lockText)) return;
+    expect(entries.map((e) => e.contentType).filter((t) => RETIRED_CONTENT.has(t))).toEqual([]);
   });
 
   it('chaque prérequis : stage bien formé, mode connu, dicts renseignés si présents', () => {

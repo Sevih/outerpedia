@@ -71,7 +71,7 @@ export interface UnlockEntry {
    * Le client l'affiche À LA PLACE du stage quand il existe
    * (`CUIContentManager.GetLockText`) : c'est la seule condition lisible quand
    * le stage requis est le scénario de lobby 99999 « Monad Gate: Epilogue 2 »
-   * (ADVENTURE_LICENSE, MONADGATE, PVE_REMAINS…).
+   * (ADVENTURE_LICENSE).
    */
   lockText?: LangDict;
 }
@@ -104,8 +104,6 @@ const LOCK_SCREEN_OVERRIDES: Record<string, string> = {
   CHARACTER_FUSION: 'SYS_CHARACTER_FUSION_TITLE', // convention absente, TextID = clé morte
   // 2. Convention SYS_CONTENS_LOCK_* PÉRIMÉE — clé du nom actuel :
   PVE_EXP_DUNGEON: 'SYS_GOLD_DUNGEON', // « Bandit Pursuit » → « Hypnotic Frog Hall »
-  PVE_REMAINS: 'SYS_SHORTCUT_REMAINS_TYPE_01', // « Demon King's Ruins » → « Archdemon's Ruins: The Deeps »
-  PVE_REMAINS_LOOP: 'SYS_SHORTCUT_REMAINS_TYPE_02', // « Endless Corridor » → …: The Infinite Corridor » (= TextID de la ligne)
   PVE_EXPLORATION: 'SYS_RUIN_ISLAND', // « Isle of Ruin Exploration » → « Terminus Isle » (TextID a le suffixe « Exploration »)
   PIECE_DUNGEON: 'SYS_PIECE_DUNGEON', // « Doppelgänger Hunt » → « Defeat the Doppelgänger » (= TextID de la ligne)
   EVENT_DUNGEON: 'SYS_MENU_EVENT_DUNGEON', // « Event Story » → « Event Dungeon » (TextID vaut « Survey Hub »)
@@ -135,6 +133,20 @@ function cleanDict(d: LangDict): LangDict {
     Object.entries(d).map(([l, s]) => [l, s ? cleanLockText(s) : s]),
   ) as LangDict;
 }
+
+/**
+ * Contenus RETIRÉS du jeu mais encore présents dans ContentLockTemplet : pas
+ * d'entrée. Aucune colonne ne le dit (leur condition pointe le scénario de lobby
+ * 99999, l'écran de verrouillage de The Deeps dit « currently unavailable ») :
+ * constat de sevih. Adventure License, sur le même 99999, reste au jeu. Exporté pour le test.
+ */
+export const RETIRED_CONTENT: ReadonlySet<string> = new Set([
+  'PVE_REMAINS', // Archdemon's Ruins: The Deeps — retiré (sevih, 16/12/2026 12:02)
+  'PVE_REMAINS_LOOP', // Archdemon's Ruins: The Infinite Corridor — idem
+  // Monad Gate — idem (« idem pour la monad gate », sevih 16/12 12:02). La
+  // Dimensional Singularity reste : verrou à part (`SINGULARITY`, stage 120514).
+  'MONADGATE',
+]);
 
 /** Dict tout-vide → undefined (donnée absente, pas une valeur). */
 function nonEmpty(d: LangDict): LangDict | undefined {
@@ -228,7 +240,7 @@ export function buildUnlockContent(): UnlockContentData {
   const entries: UnlockEntry[] = [];
   for (const row of locks) {
     const contentType = row.ContentType;
-    if (!contentType) continue;
+    if (!contentType || RETIRED_CONTENT.has(contentType)) continue;
     const lockScreenKey = LOCK_SCREEN_OVERRIDES[contentType] ?? `SYS_CONTENS_LOCK_${contentType}`;
     const entry: UnlockEntry = { contentType, requirements: [] };
     const lockScreenName = nonEmpty(resolveText(tsys, lockScreenKey));
