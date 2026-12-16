@@ -32,6 +32,11 @@
  *   • SHOP_*, SUPPORT_SURVEY_SHOP* — boutiques (hors périmètre)
  *   • GUIDE_QUEST_*, GUILD, IVANEZ_FESTIVAL, DEMIURGE_MISSION,
  *     PVE_RAID_*_DARK/LIGHT — variantes / divers
+ *
+ * Retirés du jeu (16/12) et écartés par le générateur (RETIRED_CONTENT), donc
+ * absents du JSON : MONADGATE (Monad Gate), PVE_REMAINS (Archdemon's Ruins:
+ * The Deeps), PVE_REMAINS_LOOP (The Infinite Corridor). Ne pas les remettre :
+ * un ContentType inconnu casse le build (index.tsx).
  */
 import type { LocalizedText } from '@contracts';
 
@@ -102,20 +107,6 @@ export const ENTRIES: GuideEntry[] = [
       zh: '使用8名英雄战斗并与其他玩家排名',
       fr: 'Combattez avec 8 Héros et classez-vous contre les autres joueurs',
       es: 'Combate con 8 héroes y clasifícate contra otros jugadores',
-    },
-  },
-  {
-    source: 'auto',
-    category: 'gamemodes',
-    contentType: 'MONADGATE',
-    // lockScreenName: "Monad Gate"
-    description: {
-      en: 'Endgame depth-based dungeon with permanent buff rewards',
-      jp: '永続バフ報酬がある深度型エンドゲームダンジョン',
-      kr: '영구 버프 보상이 있는 심도형 엔드게임 던전',
-      zh: '提供永久增益奖励的深度型终局暗堡',
-      fr: 'Dungeon endgame par paliers avec récompenses de buff permanents',
-      es: 'Mazmorra de fin de juego basada en profundidad con recompensas de bonos permanentes',
     },
   },
   {
@@ -200,32 +191,6 @@ export const ENTRIES: GuideEntry[] = [
       zh: '刷装备强化道具、亲密度礼物、宝石、技能教材',
       fr: 'Farm de Gear Hammers, Affinity Gifts, Gems et Skill Manuals',
       es: 'Farmea Martillos de Gear, Regalos de Afinidad, Gemas y Manuales de Skill',
-    },
-  },
-  {
-    source: 'auto',
-    category: 'gamemodes',
-    contentType: 'PVE_REMAINS',
-    description: {
-      en: 'Dungeon with one-time clear rewards',
-      jp: '初回クリア報酬があるダンジョン',
-      kr: '1회 클리어 보상이 있는 던전',
-      zh: '首次通关奖励的暗堡',
-      fr: 'Dungeon avec des récompenses de clear unique',
-      es: 'Mazmorra con recompensas de clear únicas',
-    },
-  },
-  {
-    source: 'auto',
-    category: 'gamemodes',
-    contentType: 'PVE_REMAINS_LOOP',
-    description: {
-      en: 'Repeatable dungeon with 3-day cooldown rewards',
-      jp: '3日クールダウンで報酬を獲得できるダンジョン',
-      kr: '3일 쿨다운으로 보상을 받는 던전',
-      zh: '每3天冷却可获得奖励的暗堡',
-      fr: 'Dungeon répétable avec des récompenses en cooldown de 3 jours',
-      es: 'Mazmorra repetible con recompensas de reinicio cada 3 días',
     },
   },
   {
