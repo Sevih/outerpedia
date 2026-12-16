@@ -9,6 +9,8 @@
  *     → AreaTemplet (saison/épisode pour le libellé de stage, marqueur Hard)
  *   TextSystem["SYS_CONTENS_LOCK_<CT>"]     → lockScreenName (nom PRIMAIRE)
  *   ContentLockTemplet.TextID               → officialName   (repli)
+ *   ContentLockTemplet.LockTextID           → lockText (texte de l'écran de verrouillage)
+ *   IrregularInfiltrate{Node,Floor}Templet  → floor (stage requis = fin d'un Floor)
  *
  * Libellé de stage : « S<saison>[H]-<épisode>-<stage> ». La saison est le
  * numéro JOUEUR : le jeu découpe une saison en plusieurs SeasonID internes à
@@ -46,6 +48,13 @@ export interface UnlockRequirement {
   areaName?: LangDict;
   /** Campagne d'origine du stage — absent hors story (event, tutoriel). */
   mode?: StoryMode;
+  /**
+   * Le donjon requis est le nœud final d'un Floor d'Infiltration (son
+   * `ClearFloorNodeID`) : la condition se lit « finir ce Floor ». Le nom du
+   * donjon y est une coordonnée interne (« Search Coordinates: F01_A01_S14 »).
+   * `contentType` désigne l'entrée dont le nom est celui du mode.
+   */
+  floor?: { contentType: string; name: LangDict };
 }
 
 /** Une entrée de ContentLockTemplet, résolue. */
@@ -57,6 +66,14 @@ export interface UnlockEntry {
   officialName?: LangDict;
   /** Stages requis (conditions `DUNGEON_CLAER` — sic, typo du jeu). */
   requirements: UnlockRequirement[];
+  /**
+   * Texte de l'écran de verrouillage (`LockTextID`), nettoyé (`cleanLockText`).
+   * Le client l'affiche À LA PLACE du stage quand il existe
+   * (`CUIContentManager.GetLockText`) : c'est la seule condition lisible quand
+   * le stage requis est le scénario de lobby 99999 « Monad Gate: Epilogue 2 »
+   * (ADVENTURE_LICENSE, MONADGATE, PVE_REMAINS…).
+   */
+  lockText?: LangDict;
 }
 
 /** `data/generated/unlock-content.json` */
@@ -96,6 +113,28 @@ const LOCK_SCREEN_OVERRIDES: Record<string, string> = {
   IRREGULAR_INFILTRATE: 'SYS_IRR_INFILTREATE_NAME_01', // « Infiltration Operation »
   IRREGULAR_CHASE: 'SYS_IRR_CHASE_NAME_01', // « Pursuit Operation »
 };
+
+/**
+ * Texte d'écran de verrouillage → texte simple. Certaines langues ouvrent par un
+ * titre coloré (« <color=#FED434>[Licence d'aventure]</color>… ») qui
+ * redit le nom du mode : retiré. Les autres balises `<color>` sont ôtées, les
+ * retours à la ligne (réels, ou barre oblique + n littérale) deviennent des espaces.
+ * Exporté pour le test.
+ */
+export function cleanLockText(s: string): string {
+  return s
+    .replace(/^\s*<color=[^>]*>\s*\[[^\]]*\]\s*<\/color>/i, '')
+    .replace(/<\/?color[^>]*>/gi, '')
+    .replace(/\\n|\r?\n/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function cleanDict(d: LangDict): LangDict {
+  return Object.fromEntries(
+    Object.entries(d).map(([l, s]) => [l, s ? cleanLockText(s) : s]),
+  ) as LangDict;
+}
 
 /** Dict tout-vide → undefined (donnée absente, pas une valeur). */
 function nonEmpty(d: LangDict): LangDict | undefined {
@@ -143,6 +182,14 @@ export function buildUnlockContent(): UnlockContentData {
   };
   const seasonDisplay = buildSeasonDisplayMap(areas);
 
+  // Donjon → Floor d'Infiltration dont il est le nœud final (ClearFloorNodeID).
+  const nodeById = indexBy(loadTable('IrregularInfiltrateNodeTemplet'));
+  const floorByClearDungeon = new Map<string, Row>();
+  for (const floor of loadTable('IrregularInfiltrateFloorTemplet')) {
+    const dungeonId = nodeById.get(floor.ClearFloorNodeID ?? '')?.NodeDungeonID;
+    if (dungeonId) floorByClearDungeon.set(dungeonId, floor);
+  }
+
   // Le n° de stage (dans l'épisode) ne vit NULLE PART ailleurs que dans les 2
   // derniers chiffres de l'ID de donjon → SEULE exception à la règle d'en-tête
   // « jamais parser l'ID » : saison/épisode passent bien par AreaID, seul le
@@ -172,6 +219,9 @@ export function buildUnlockContent(): UnlockContentData {
     if (areaName) out.areaName = areaName;
     const mode = storyMode(dungeon.AreaID);
     if (mode) out.mode = mode;
+    const floor = floorByClearDungeon.get(dungeonId);
+    const floorName = floor ? nonEmpty(resolveText(tsys, floor.NameID)) : undefined;
+    if (floorName) out.floor = { contentType: 'IRREGULAR_INFILTRATE', name: floorName };
     return out;
   };
 
@@ -186,6 +236,11 @@ export function buildUnlockContent(): UnlockContentData {
     const officialName =
       row.TextID && row.TextID !== '0' ? nonEmpty(resolveText(tsys, row.TextID)) : undefined;
     if (officialName) entry.officialName = officialName;
+    const lockText =
+      row.LockTextID && row.LockTextID !== '0'
+        ? nonEmpty(cleanDict(resolveText(tsys, row.LockTextID)))
+        : undefined;
+    if (lockText) entry.lockText = lockText;
     // Conditions donjon (CSV possible : « 111007, 121511, 122010 »).
     if (row.UnLockConditionType === 'DUNGEON_CLAER' && row.UnLockConditionValue) {
       entry.requirements = splitCsv(row.UnLockConditionValue).map(resolveDungeon);

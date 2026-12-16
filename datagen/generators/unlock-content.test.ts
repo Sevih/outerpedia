@@ -11,7 +11,7 @@
 import { describe, expect, it } from 'vitest';
 import unlockData from '../../data/generated/unlock-content.json';
 import type { Row } from '../lib/tables';
-import { buildSeasonDisplayMap, type UnlockContentData } from './unlock-content';
+import { buildSeasonDisplayMap, cleanLockText, type UnlockContentData } from './unlock-content';
 
 const area = (season: string, episode: string): Row => ({ SeasonID: season, EpisodeNum: episode });
 
@@ -45,6 +45,24 @@ describe('buildSeasonDisplayMap — SeasonID interne → n° de saison joueur', 
   });
 });
 
+describe('cleanLockText — texte de l’écran de verrouillage', () => {
+  it('retire le titre coloré d’en-tête et les retours à la ligne littéraux', () => {
+    expect(
+      cleanLockText('<color=#FED434>[모험 라이선스]</color>\\n\\n[스토리]의 시즌1 클리어.'),
+    ).toBe('[스토리]의 시즌1 클리어.');
+    expect(cleanLockText("<color=#FED434>[Licence d'aventure]</color>Terminez tout.")).toBe(
+      'Terminez tout.',
+    );
+  });
+
+  it('garde un crochet qui n’est pas un en-tête, ôte les autres balises', () => {
+    expect(cleanLockText('Unlocks upon clearing Story [2-3. Knight Order Control (1)].')).toBe(
+      'Unlocks upon clearing Story [2-3. Knight Order Control (1)].',
+    );
+    expect(cleanLockText('Clear <color=#ffd133>Area 5</color>\nnow')).toBe('Clear Area 5 now');
+  });
+});
+
 describe('unlock-content.json — invariants', () => {
   const { entries } = unlockData as unknown as UnlockContentData;
   const STAGE_RE = /^S\d+H?-\d+-\d+$/;
@@ -68,7 +86,12 @@ describe('unlock-content.json — invariants', () => {
           bad.push(`${e.contentType} : mode « ${r.mode} »`);
         if (!dictOk(r.dungeonName)) bad.push(`${e.contentType} : dungeonName vide`);
         if (!dictOk(r.areaName)) bad.push(`${e.contentType} : areaName vide`);
+        if (r.floor && (!r.floor.contentType || !dictOk(r.floor.name)))
+          bad.push(`${e.contentType} : floor incomplet`);
       }
+      if (!dictOk(e.lockText)) bad.push(`${e.contentType} : lockText vide`);
+      if (e.lockText && /<\/?color|\\n/.test(Object.values(e.lockText).join(' ')))
+        bad.push(`${e.contentType} : lockText non nettoyé`);
     }
     expect(bad).toEqual([]);
   });
