@@ -29,6 +29,14 @@
         "zh": "冒险许可证",
         "fr": "Licence aventure",
         "es": "Licencia aventura"
+      },
+      "lockText": {
+        "en": "Clear all Hard stages of one season among Story Season 1, Season 2 Part 1, or Season 2 Part 2.",
+        "jp": "【ストーリー】のシーズン1、シーズン2 パート1、シーズン2 パート2のいずれか1シーズンのハード難易度を全てクリア。",
+        "kr": "[스토리]의 시즌1, 시즌2 파트1, 시즌2 파트2 중 한가지 시즌의 하드 난이도를 전부 클리어.",
+        "zh": "通关 [故事] 的第1季、第2季第1部或第2部中任意一季的所有困难难度。",
+        "fr": "Terminez tous les niveaux Difficile d'une des saisons de [Histoire] : saison 1, saison 2 partie 1 ou saison 2 partie 2.",
+        "es": "Supera todas las etapas en dificultad Difícil de una de estas temporadas de [Historia]: Temp. 1, Temp. 2 Parte 1 o Temp. 2 Parte 2."
       }
     },
     {
@@ -82,6 +90,14 @@
         "zh": "精密制作",
         "fr": "Fabrication de PRÉC",
         "es": "Creación Precisa"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [6-5. Passed].",
+        "jp": "オリジンストーリーシーズン1【6-5. 合格】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [6-5. 합격] 클리어 시 오픈됩니다.",
+        "zh": "通关起源故事第1季【6-5. 合格】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [6-5. Réussi]",
+        "es": "Se desbloquea al supera la Historia de Origen Temp. 1 [6-5. Aprobado]"
       }
     },
     {
@@ -135,6 +151,14 @@
         "zh": "礼物",
         "fr": "Cadeau",
         "es": "Regalo"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [6-5. Passed].",
+        "jp": "オリジンストーリーシーズン1【6-5. 合格】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [6-5. 합격] 클리어 시 오픈됩니다.",
+        "zh": "通关起源故事第1季【6-5. 合格】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [6-5. Réussi]",
+        "es": "Se desbloquea al supera la Historia de Origen Temp. 1 [6-5. Aprobado]"
       }
     },
     {
@@ -670,22 +694,22 @@
       "contentType": "CHAOS_RIFT",
       "requirements": [
         {
-          "stage": "S1H-10-5",
+          "stage": "S1H-1-5",
           "dungeonName": {
-            "en": "Because, I Wanted to See You.",
-            "jp": "あなたに会いたくて",
-            "kr": "당신을 만나고 싶어서",
-            "zh": "因为想与你相见",
-            "fr": "Parce que je voulais te voir.",
-            "es": "Porque quería verte."
+            "en": "Gustav, Once Again",
+            "jp": "グスタフ、再会",
+            "kr": "구스타프, 다시",
+            "zh": "再次，古斯塔夫",
+            "fr": "Gustav, encore une fois",
+            "es": "Gustav, de Nuevo"
           },
           "areaName": {
-            "en": "Conclusion",
-            "jp": "決着",
-            "kr": "결착",
-            "zh": "完结",
-            "fr": "Conclusion",
-            "es": "Conclusión"
+            "en": "Another Beginning",
+            "jp": "始まり、再び",
+            "kr": "시작, 다시",
+            "zh": "开始，再次",
+            "fr": "Un autre comme.",
+            "es": "Otro comienzo"
           }
         }
       ],
@@ -892,6 +916,14 @@
         "zh": "核心融合",
         "fr": "Fusion Core",
         "es": "Fusión Core"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 2 [10-12. Conqueror and Destroyer].",
+        "jp": "オリジンストーリーシーズン2【10-12. 征服者と破壊者】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 2 [10-12. 정복자와 파괴자] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第2季【10-12. 征服者与破坏者】时开放。",
+        "fr": "Débloqué après terminé la s. 2 de l'histoire d'origine [10-12. Conquérant et Destructeur]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 2 [10-12. Conquistador y Destructor]"
       }
     },
     {
@@ -1135,6 +1167,14 @@
         "zh": "联合挑战",
         "fr": "Défi commun",
         "es": "Desafío conjunto"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [4-6. The Commander's Sophistry].",
+        "jp": "オリジンストーリーシーズン1【4-6. 団長の詭弁】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [4-6. 단장의 궤변] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【4-6. 团长的诡辩】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [4-6. La sophistique du commandant]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [4-6. Sofística del Comandante]"
       }
     },
     {
@@ -1265,7 +1305,15 @@
           },
           "mode": "story"
         }
-      ]
+      ],
+      "lockText": {
+        "en": "Unlocks upon clearing Story [3-16. Part of the Plan].",
+        "jp": "ストーリー【3-16. 作戦の一部】クリア時に開放されます。",
+        "kr": "스토리 [3-16. 작전의 일부] 클리어 시 개방됩니다.",
+        "zh": "通关剧情【3-16. 计划的一部分】时开放。",
+        "fr": "Débloqué après terminé l'histoire [3-16. Une partie du plan]",
+        "es": "Se desbloquea al completar la Historia [3-16. Parte del plan]"
+      }
     },
     {
       "contentType": "GUIDE_QUEST_ORIGIN_HARD",
@@ -1323,7 +1371,15 @@
           },
           "mode": "story"
         }
-      ]
+      ],
+      "lockText": {
+        "en": "Unlocks upon clearing Story [2-3. Knight Order Control (1)].",
+        "jp": "ストーリー【2-3. 騎士団の制御（1）】クリア時に開放されます。",
+        "kr": "스토리 [2-3. 기사단의 통제 (1)] 클리어 시 개방됩니다.",
+        "zh": "通关剧情【2-3. 骑士团的管控（1）】时开放。",
+        "fr": "Débloqué en terminant l'histoire [2-3. Contrôle de l'ordre des chevaliers (1)]",
+        "es": "Se desbloquea al completar la Historia [2-3. Control de la Orden Caballeresca (1)]"
+      }
     },
     {
       "contentType": "GUIDE_QUEST_PVP",
@@ -1348,7 +1404,15 @@
           },
           "mode": "origin"
         }
-      ]
+      ],
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [1-6. Commotion at the Tavern].",
+        "jp": "オリジンストーリーシーズン1【1-6. 酒場での騒動】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [1-6. 주점에서의 소동] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【1-6. 酒馆里的骚动】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [1-6. Commotion à la taverne]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [1-6. Alboroto en la taberna]"
+      }
     },
     {
       "contentType": "GUIDE_QUEST_SEASON_1",
@@ -1606,6 +1670,17 @@
             "zh": "探索坐标：F01_A01_S14",
             "fr": "Coord. de recherche: F01_A01_S14",
             "es": "Coordenadas búsqueda: F01_A01_S14"
+          },
+          "floor": {
+            "contentType": "IRREGULAR_INFILTRATE",
+            "name": {
+              "en": "Floor 1",
+              "jp": "フロア1",
+              "kr": "플로어 1",
+              "zh": "第1层",
+              "fr": "1er étage",
+              "es": "Piso 1"
+            }
           }
         }
       ],
@@ -1665,6 +1740,14 @@
         "zh": "渗透歼灭战",
         "fr": "Op. d'infiltration",
         "es": "Op. de Infiltración"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 2 Normal difficulty.",
+        "jp": "オリジンストーリーシーズン2ノーマル難易度クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 2 노멀 난이도 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第2季普通难度时开放。",
+        "fr": "Débloqué après terminé le mode Normal de la s. 2 de l'histoire d'origine",
+        "es": "Se desbloquea al superar Historia Origen Temp. 2 Dificultad Normal"
       }
     },
     {
@@ -2060,6 +2143,14 @@
         "zh": "竞技场",
         "fr": "Arène",
         "es": "Arena"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [1-6. Commotion at the Tavern].",
+        "jp": "オリジンストーリーシーズン1【1-6. 酒場での騒動】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [1-6. 주점에서의 소동] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【1-6. 酒馆里的骚动】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [1-6. Commotion à la taverne]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [1-6. Alboroto en la taberna]"
       }
     },
     {
@@ -2181,6 +2272,14 @@
         "zh": "外传",
         "fr": "Annexe",
         "es": "Extra"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Story [1-6. Fixing the Circuit (2)].",
+        "jp": "ストーリー【1-6. 回路を直す（2）】クリア時に開放されます。",
+        "kr": "스토리 [1-6. 회로 고치기 (2)] 클리어 시 개방됩니다.",
+        "zh": "通关剧情【1-6. 修复电路（2）】时开放。",
+        "fr": "Débloqué après terminé l'histoire [1-6. Réparation du circuit (2)]",
+        "es": "Se desbloquea al completar la historia [1-6. Reparando el circuito (2)]"
       }
     },
     {
@@ -2228,37 +2327,6 @@
       ]
     },
     {
-      "contentType": "MONADGATE",
-      "requirements": [
-        {
-          "dungeonName": {
-            "en": "Monad Gate: Epilogue 2",
-            "jp": "モナド・ゲート：エピローグ 2",
-            "kr": "모나드 게이트 : 에필로그 2",
-            "zh": "单子门：后记 2",
-            "fr": "Porte de Monade: Épilogue 2",
-            "es": "Portal Monad: Epílogo 2"
-          }
-        }
-      ],
-      "lockScreenName": {
-        "en": "Monad Gate",
-        "jp": "モナドゲート",
-        "kr": "모나드 게이트",
-        "zh": "单子门",
-        "fr": "Porte Monad",
-        "es": "Puerta Monad"
-      },
-      "officialName": {
-        "en": "[Monad Gate]",
-        "jp": "【モナド・ゲート】",
-        "kr": "[모나드 게이트]",
-        "zh": "【单子门】",
-        "fr": "[Porte de la Monade]",
-        "es": "[Puerta Monad]"
-      }
-    },
-    {
       "contentType": "ORIGIN_STORY",
       "requirements": [
         {
@@ -2289,6 +2357,14 @@
         "zh": "起源剧情",
         "fr": "Hist. Origin",
         "es": "Hist. Origen"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Story [3-16. Part of the Plan].",
+        "jp": "ストーリー【3-16. 作戦の一部】クリア時に開放されます。",
+        "kr": "스토리 [3-16. 작전의 일부] 클리어 시 개방됩니다.",
+        "zh": "通关剧情【3-16. 计划的一部分】时开放。",
+        "fr": "Débloqué après terminé l'histoire [3-16. Une partie du plan]",
+        "es": "Se desbloquea al completar la Historia [3-16. Parte del plan]"
       }
     },
     {
@@ -2350,6 +2426,14 @@
         "zh": "击退二重身",
         "fr": "Vaincre le Doppelgänger",
         "es": "Vencer al Doppelgänger"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [3-5. Securing the Blacksmith].",
+        "jp": "オリジンストーリーシーズン1【3-5. 鍛冶屋の確保】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [3-5. 대장장이 확보] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【3-5. 确保铁匠】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [3-5. Sécuriser le forgeron]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [3-5. Aseguramiento del herrero]"
       }
     },
     {
@@ -2411,6 +2495,14 @@
         "zh": "挑战",
         "fr": "Défi",
         "es": "Desafío"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Story [2-3. Knight Order Control (1)].",
+        "jp": "ストーリー【2-3. 騎士団の制御（1）】クリア時に開放されます。",
+        "kr": "스토리 [2-3. 기사단의 통제 (1)] 클리어 시 개방됩니다.",
+        "zh": "通关剧情【2-3. 骑士团的管控（1）】时开放。",
+        "fr": "Débloqué en terminant l'histoire [2-3. Contrôle de l'ordre des chevaliers (1)]",
+        "es": "Se desbloquea al completar la Historia [2-3. Control de la Orden Caballeresca (1)]"
       }
     },
     {
@@ -2472,6 +2564,14 @@
         "zh": "探索灭亡之岛",
         "fr": "Exploration île Terminus",
         "es": "Explo. de Isla Terminus"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [6-5. Passed].",
+        "jp": "オリジンストーリーシーズン1【6-5. 合格】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [6-5. 합격] 클리어 시 오픈됩니다.",
+        "zh": "通关起源故事第1季【6-5. 合格】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [6-5. Réussi]",
+        "es": "Se desbloquea al supera la Historia de Origen Temp. 1 [6-5. Aprobado]"
       }
     },
     {
@@ -2533,6 +2633,14 @@
         "zh": "方舟强袭",
         "fr": "Raid Ark",
         "es": "Raid Ark"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Story [2-7. For Luna's Sake].",
+        "jp": "ストーリー【2-7. ルナのためならば】クリア時に開放されます。",
+        "kr": "스토리 [2-7. 루나를 위한다면] 클리어 시 개방됩니다.",
+        "zh": "通关剧情【2-7. 为了露娜】时开放。",
+        "fr": "Débloqué après terminé l'histoire [2-7. Pour l'amour de Luna]",
+        "es": "Se desbloquea al completar la Historia [2-7. Por el amor de Luna]"
       }
     },
     {
@@ -2586,6 +2694,14 @@
         "zh": "特别委托：生态调查",
         "fr": "Requête spéciale: Étude écologique",
         "es": "Encargo esp.: Estudio ecológico"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [2-5. Surprise Attack].",
+        "jp": "オリジンストーリーシーズン1【2-5. 奇襲】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [2-5. 기습] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【2-5. 突袭】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [2-5. Attaque surprise]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [2-5. Ataque sorpresa]"
       }
     },
     {
@@ -2639,6 +2755,14 @@
         "zh": "特别委托：生态调查",
         "fr": "Requête spéciale: Étude écologique",
         "es": "Encargo esp.: Estudio ecológico"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [2-5. Surprise Attack].",
+        "jp": "オリジンストーリーシーズン1【2-5. 奇襲】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [2-5. 기습] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【2-5. 突袭】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [2-5. Attaque surprise]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [2-5. Ataque sorpresa]"
       }
     },
     {
@@ -2692,6 +2816,14 @@
         "zh": "特别委托：生态调查",
         "fr": "Requête spéciale: Étude écologique",
         "es": "Encargo esp.: Estudio ecológico"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [2-5. Surprise Attack].",
+        "jp": "オリジンストーリーシーズン1【2-5. 奇襲】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [2-5. 기습] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【2-5. 突袭】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [2-5. Attaque surprise]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [2-5. Ataque sorpresa]"
       }
     },
     {
@@ -2753,6 +2885,14 @@
         "zh": "装备重铸/突破",
         "fr": "Reforge/Percée de l'équip",
         "es": "Refo./Trascendencia de equipo"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [2-5. Surprise Attack].",
+        "jp": "オリジンストーリーシーズン1【2-5. 奇襲】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [2-5. 기습] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【2-5. 突袭】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [2-5. Attaque surprise]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [2-5. Ataque sorpresa]"
       }
     },
     {
@@ -2806,6 +2946,14 @@
         "zh": "特别委托：身份查明",
         "fr": "Demande spéciale: Identification",
         "es": "Encargo esp.: Identificación"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [2-5. Surprise Attack].",
+        "jp": "オリジンストーリーシーズン1【2-5. 奇襲】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [2-5. 기습] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【2-5. 突袭】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [2-5. Attaque surprise]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [2-5. Ataque sorpresa]"
       }
     },
     {
@@ -2859,52 +3007,14 @@
         "zh": "特别委托：身份查明",
         "fr": "Demande spéciale: Identification",
         "es": "Encargo esp.: Identificación"
-      }
-    },
-    {
-      "contentType": "PVE_REMAINS",
-      "requirements": [
-        {
-          "dungeonName": {
-            "en": "Monad Gate: Epilogue 2",
-            "jp": "モナド・ゲート：エピローグ 2",
-            "kr": "모나드 게이트 : 에필로그 2",
-            "zh": "单子门：后记 2",
-            "fr": "Porte de Monade: Épilogue 2",
-            "es": "Portal Monad: Epílogo 2"
-          }
-        }
-      ],
-      "lockScreenName": {
-        "en": "The Archdemon's Ruins: The Deeps",
-        "jp": "魔王の遺跡：深界",
-        "kr": "마왕의 유적: 심계",
-        "zh": "魔王遗迹：深界",
-        "fr": "ruines archidémon: Profondeurs",
-        "es": "Ruinas de Archidemonio: Profundidades"
-      }
-    },
-    {
-      "contentType": "PVE_REMAINS_LOOP",
-      "requirements": [
-        {
-          "dungeonName": {
-            "en": "Monad Gate: Epilogue 2",
-            "jp": "モナド・ゲート：エピローグ 2",
-            "kr": "모나드 게이트 : 에필로그 2",
-            "zh": "单子门：后记 2",
-            "fr": "Porte de Monade: Épilogue 2",
-            "es": "Portal Monad: Epílogo 2"
-          }
-        }
-      ],
-      "lockScreenName": {
-        "en": "The Archdemon's Ruins: The Infinite Corridor",
-        "jp": "魔王の遺跡：無限の回廊",
-        "kr": "마왕의 유적: 무한의 회랑",
-        "zh": "魔王遗迹：无限回廊",
-        "fr": "Les ruines de l'archidémon: le couloir infini",
-        "es": "Ruinas del Archidemonio: Corredor Infinito"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [2-5. Surprise Attack].",
+        "jp": "オリジンストーリーシーズン1【2-5. 奇襲】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [2-5. 기습] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【2-5. 突袭】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [2-5. Attaque surprise]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [2-5. Ataque sorpresa]"
       }
     },
     {
@@ -2966,6 +3076,14 @@
         "zh": "飞天之塔",
         "fr": "Tour Skyward",
         "es": "Torre Skyward"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Story [3-8. Tree of Sephirot].",
+        "jp": "ストーリー【3-8. セフィロトの木】クリア時に開放されます。",
+        "kr": "스토리 [3-8. 세피로트의 나무] 클리어 시 오픈됩니다.",
+        "zh": "通关剧情【3-8. 生命之树·塞菲洛特】时开放。",
+        "fr": "Débloqué après terminé l'histoire [3-8. Arbre de Sephirot]",
+        "es": "Se desbloquea al completar la Historia [3-8. Árbol de Sephirot]"
       }
     },
     {
@@ -3027,6 +3145,14 @@
         "zh": "元素之塔",
         "fr": "Tour élémentaire",
         "es": "Elemental Tower"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [4-5. The Commander's Consideration].",
+        "jp": "オリジンストーリーシーズン1【4-5. 団長の配慮】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [4-5. 단장의 배려] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【4-5. 团长的体贴】时开放。",
+        "fr": "Débloqué après terminé la s. 1 de l'histoire d'origine [4-5. La considération du commandant]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [4-5. Consideración del Comandante]"
       }
     },
     {
@@ -3060,6 +3186,14 @@
         "zh": "飞天之塔 - 困难",
         "fr": "Tour Skyward - Diff.",
         "es": "Torre Skyward - Hard"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Skyward Tower 100F on Normal difficulty.",
+        "jp": "飛天の塔ノーマル難易度100階クリア時に開放されます。",
+        "kr": "비천의 탑 노멀 난이도 100층 클리어 시 개방됩니다.",
+        "zh": "通关飞天之塔普通难度第100层时开放。",
+        "fr": "Débloqué après terminé le nv. 100 de la Tour Skyward en mode Normal",
+        "es": "Se desbloquea al supera la Torre Skyward 100F en dificultad Normal"
       }
     },
     {
@@ -3280,6 +3414,14 @@
         "zh": "友谊赛",
         "fr": "Match amical",
         "es": "Partido amistoso"
+      },
+      "lockText": {
+        "en": "Unlocks upon clearing Origin Story Season 1 [1-11. Gift].",
+        "jp": "オリジンストーリーシーズン1【1-11. ギフト】クリア時に開放されます。",
+        "kr": "오리진 스토리 시즌 1 [1-11. 기프트] 클리어 시 개방됩니다.",
+        "zh": "通关起源剧情第1季【1-11. 天赋】时开放。",
+        "fr": "Débloqué en terminant la s. 1 de l'histoire d'origine [1-11. Cadeau]",
+        "es": "Se desbloquea al completar la Historia de Origen Temp. 1 [1-11. Regalo]"
       }
     },
     {
