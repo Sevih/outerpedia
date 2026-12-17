@@ -30,14 +30,6 @@ const REACTORS = getChaosReactors();
 const MODULES = getChaosModules();
 const POOLS = getChaosReactorFile().pools;
 
-/**
- * `grade` (rang affiché) ajouté aux options de Module le 17/12/2026 : les cas qui
- * le lisent attendent la promotion de `chaos-module.json`, puis tournent toujours.
- */
-const MODULE_GRADES = Object.values(getChaosModuleFile().groups)
-  .flat()
-  .every((o) => 'grade' in o);
-
 /** Lettre seule d'un libellé de rang (« <color=…>SSS</color> » → « SSS »). */
 const letter = (grade: string) => grade.replace(/<[^>]*>/g, '');
 
@@ -179,29 +171,26 @@ describe('Chaos — fiche Module', () => {
     }
   });
 
-  it.skipIf(!MODULE_GRADES)(
-    'Module Epic à effets tirés : de E à A, aux valeurs du Legendary',
-    () => {
-      for (const item of MODULES.filter((m) => m.grade === 'rare' && !m.fixed)) {
-        const legendary = MODULES.find(
-          (m) => m.grade === 'unique' && !m.fixed && m.class === item.class,
-        )!;
-        const strong = new Map(
-          detail(legendary.slug).moduleEffects!.map((e) => [e.effect, e.ranks] as const),
-        );
-        for (const e of detail(item.slug).moduleEffects!) {
-          expect(
-            e.ranks.map((r) => letter(r.grade)),
-            item.slug,
-          ).toEqual(['E', 'D', 'C', 'B', 'A']);
-          // Même rang, même valeur que sur le Legendary de la classe.
-          expect(e.ranks, item.slug).toEqual(strong.get(e.effect)!.slice(0, 5));
-        }
+  it('Module Epic à effets tirés : de E à A, aux valeurs du Legendary', () => {
+    for (const item of MODULES.filter((m) => m.grade === 'rare' && !m.fixed)) {
+      const legendary = MODULES.find(
+        (m) => m.grade === 'unique' && !m.fixed && m.class === item.class,
+      )!;
+      const strong = new Map(
+        detail(legendary.slug).moduleEffects!.map((e) => [e.effect, e.ranks] as const),
+      );
+      for (const e of detail(item.slug).moduleEffects!) {
+        expect(
+          e.ranks.map((r) => letter(r.grade)),
+          item.slug,
+        ).toEqual(['E', 'D', 'C', 'B', 'A']);
+        // Même rang, même valeur que sur le Legendary de la classe.
+        expect(e.ranks, item.slug).toEqual(strong.get(e.effect)!.slice(0, 5));
       }
-    },
-  );
+    }
+  });
 
-  it.skipIf(!MODULE_GRADES)('Module à effet fixe : un seul effet, à son rang du jeu', () => {
+  it('Module à effet fixe : un seul effet, à son rang du jeu', () => {
     const fixed = MODULES.filter((m) => m.fixed);
     expect(fixed.length).toBeGreaterThan(0);
     for (const item of fixed) {

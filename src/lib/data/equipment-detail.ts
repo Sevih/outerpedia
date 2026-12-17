@@ -5,7 +5,6 @@
  * dans `equipment/enhance.json`).
  */
 import type {
-  ChaosModuleOption,
   EffectShape,
   EnhanceRules,
   GearItem,
@@ -958,23 +957,18 @@ export function reactorLineBlocks(item: ChaosReactorView, lang: Lang): ReactorLi
 }
 
 /**
- * Rang affiché d'une option de Module : `grade` (`OptionGrade`), jamais `level`,
- * qui repart de 1 dans chaque groupe (Epic : niveau 1 à 5 = rang 6 à 10). Le repli
- * sur `level` ne sert que tant que `chaos-module.json` n'est pas promu avec `grade`.
+ * Effets d'un Module, valeur à chaque rang, du plus faible au plus fort. Le rang est
+ * `grade` (`OptionGrade`), jamais `level`, qui repart de 1 dans chaque groupe (Epic :
+ * niveau 1 à 5 = rang 6 à 10).
  */
-function moduleRank(o: ChaosModuleOption): number {
-  return (o as { grade?: number }).grade ?? o.level;
-}
-
-/** Effets d'un Module, valeur à chaque rang, du plus faible au plus fort. */
 export function moduleEffectViews(item: ChaosModuleView, lang: Lang): ModuleEffectView[] {
   return moduleEffects(item.options).map((levels) => {
     const text = (o: (typeof levels)[number]) => lRec(o.desc, lang) || o.desc.en;
     const ranks = [...levels]
-      .sort((a, b) => moduleRank(b) - moduleRank(a))
+      .sort((a, b) => b.grade - a.grade)
       .map((o) => ({
-        rank: moduleRank(o),
-        grade: optionGradeText(moduleRank(o)),
+        rank: o.grade,
+        grade: optionGradeText(o.grade),
         value: moduleEffectValue(text(o)),
       }));
     return {

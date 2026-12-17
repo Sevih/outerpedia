@@ -188,9 +188,8 @@ describe('fiches Chaos', () => {
     expect(html).not.toContain('→');
   });
 
-  // `grade` des options : attend la promotion de `chaos-module.json` (17/12/2026).
   const epic = getChaosModules().find((x) => x.grade === 'rare' && !x.fixed)!;
-  it.skipIf(!epic.options.every((o) => 'grade' in o))('Module Epic : 5 colonnes, E → A', () => {
+  it('Module Epic : 5 colonnes, E → A', () => {
     expect(cols(detailHtml(epic.slug))).toEqual([10, 9, 8, 7, 6]);
   });
 
