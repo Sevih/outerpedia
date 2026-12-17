@@ -20,6 +20,24 @@
   --text-3xs: 0.6875rem;
 }
 
+/* Repli de Paybooc, aux mesures que `next/font` calculait pour la police entière. */
+@font-face {
+  font-family: 'Paybooc Fallback';
+  src: local('Arial');
+  ascent-override: 81.81%;
+  descent-override: 27.68%;
+  line-gap-override: 0%;
+  size-adjust: 112.71%;
+}
+
+/* Paybooc, ses quatre fichiers bout à bout (root-document.tsx). Le repli reste le
+ * DERNIER : Arial a des flèches et du cyrillique, placé plus haut il les prendrait. */
+:root {
+  --font-game:
+    var(--font-game-latin), var(--font-game-kana), var(--font-game-hangul),
+    var(--font-game-symbols), 'Paybooc Fallback';
+}
+
 /* Utility explicite (auparavant, on s'appuyait sur le fallback de font-sans). */
 .font-game {
   font-family: var(--font-game), var(--font-geist-sans);
