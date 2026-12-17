@@ -1,7 +1,7 @@
 /**
  * monthly-report — l'onglet « Rapport mensuel » : ce que la page reçoit pour
- * composer le résumé du mois (les nouveautés du site et son trafic), et où
- * s'arrêtait le dernier envoi.
+ * composer le résumé du mois (les nouveautés du site, les guides mis à jour et
+ * son trafic), et où s'arrêtait le dernier envoi.
  *
  * Quick n'envoie rien : le texte se copie, puis « Marquer comme envoyé » retient
  * la période couverte. Cet état est LOCAL (`.quick/monthly-report.json`, hors de
@@ -15,6 +15,8 @@ import { changelogHref } from '@/components/changelog/presentation';
 import { loadChangelog } from '@/lib/admin/changelog-store';
 import { bulletSegments, isBulletLink } from '@/lib/changelog-bullets';
 import type { ChangelogEntry, ChangelogType } from '@/lib/data/changelog';
+import { listGuides, type Guide } from '@/lib/data/guides';
+import { veryHardStageOf } from '@/lib/data/very-hard';
 import { cloudflareMissing } from './cloudflare';
 import { mailIssues, plainText, type MailEntry, type MailSection } from './ui/monthly-report.mjs';
 
@@ -73,13 +75,19 @@ const flat = (line: string): string =>
     .map((s) => (isBulletLink(s) ? s.label.map((p) => p.text).join('') : s.text))
     .join('');
 
+/** Un texte du site sur une ligne de mail : ponctuation ASCII, sans espace avant « : ». */
+const clean = (s: string): string =>
+  plainText(s)
+    .replace(/\s+/g, ' ')
+    .replace(/ :(?= )/g, ':')
+    .trim();
+
 /**
  * La ligne d'une entrée, sans son lien : le titre anglais et TOUTES ses puces,
  * en phrases. Un guide n'a que son titre (sa puce le répète) ; un perso, son
  * titre et ce que la fiche contient ; un texte qui commence par le titre se suffit.
  */
 export function entryText(e: Pick<ChangelogEntry, 'type' | 'title' | 'content'>): string {
-  const clean = (s: string) => plainText(s).replace(/\s+/g, ' ').trim();
   const title = clean(e.title.en ?? '');
   const line = (e.content.en ?? [])
     .map((b) => clean(flat(b)))
@@ -95,32 +103,111 @@ export function entryText(e: Pick<ChangelogEntry, 'type' | 'title' | 'content'>)
   return line.toLowerCase().startsWith(title.toLowerCase()) ? line : `${title}: ${line}`;
 }
 
+/** Ce que la page lit d'un guide. */
+export type ReportGuide = Pick<
+  Guide,
+  'category' | 'slug' | 'title' | 'updated' | 'hidden' | 'order' | 'dungeons'
+>;
+
+const guideKey = (g: ReportGuide): string => `${g.category}/${g.slug}`;
+
+/**
+ * Les guides (`<catégorie>/<slug>`) qu'une entrée du journal annonce : ceux que
+ * visent son lien et ceux de ses puces. Une série Very Hard n'a qu'un lien, celui
+ * de l'onglet : il vaut pour tous les guides de cet onglet. Un lien vers une
+ * catégorie entière ne vise aucun guide.
+ */
+export function coveredGuides(
+  e: Pick<ChangelogEntry, 'link' | 'content'>,
+  guides: readonly ReportGuide[],
+): string[] {
+  const hrefs = [
+    changelogHref(e.link) ?? '',
+    ...(e.content.en ?? []).flatMap((b) =>
+      bulletSegments(b).flatMap((s) => (isBulletLink(s) ? [s.href] : [])),
+    ),
+  ].map((href) => new URL(href, SITE));
+  return guides
+    .filter((g) =>
+      hrefs.some(
+        ({ pathname, hash }) =>
+          pathname === `/guides/${guideKey(g)}` ||
+          (pathname === `/guides/${g.category}` &&
+            hash === '#tab=very-hard' &&
+            g.dungeons?.some((d) => veryHardStageOf(d))),
+      ),
+    )
+    .map(guideKey);
+}
+
+/**
+ * Une ligne par guide VISIBLE, à la date de sa dernière mise à jour (`meta.updated`,
+ * posée au commit). La date est dans l'id : un guide déjà parti dans un mail revient
+ * s'il est re-daté depuis.
+ */
+export function guideEntries(guides: readonly ReportGuide[]): MailEntry[] {
+  return guides
+    .filter((g) => !g.hidden && g.updated)
+    .sort(
+      (a, b) =>
+        a.category.localeCompare(b.category) ||
+        (a.order ?? Infinity) - (b.order ?? Infinity) ||
+        a.slug.localeCompare(b.slug),
+    )
+    .map((g) => {
+      const guide = guideKey(g);
+      const text = clean(g.title.en);
+      return {
+        id: `${guide}@${g.updated}`,
+        date: g.updated!,
+        type: 'update',
+        section: 'updated-guides',
+        keep: !mailIssues(text).forbidden.length,
+        text,
+        url: `${SITE}/guides/${guide}`,
+        guide,
+      };
+    });
+}
+
 /**
  * Les entrées PUBLIÉES au jour `today` (ni brouillon, ni date à venir), prêtes
  * pour le mail. Gardées d'office sauf les news, les correctifs, et une entrée
  * dont le texte porte un mot qui ne doit pas partir.
  */
-export function mailEntries(list: readonly ChangelogEntry[], today: string): MailEntry[] {
+export function mailEntries(
+  list: readonly ChangelogEntry[],
+  today: string,
+  guides: readonly ReportGuide[] = [],
+): MailEntry[] {
   return list
     .filter((e) => !e.draft && e.date <= today)
     .map((e) => {
       const text = entryText(e);
       const href = changelogHref(e.link);
+      const section = SECTION[e.type];
       return {
         id: e.id,
         date: e.date,
         type: e.type,
-        section: e.link?.kind === 'tool' ? 'tools' : SECTION[e.type],
+        section:
+          e.link?.kind === 'tool'
+            ? 'tools'
+            : section === 'pages' && e.link?.kind === 'guide'
+              ? 'updated-guides'
+              : section,
         keep: e.type !== 'news' && e.type !== 'fix' && !mailIssues(text).forbidden.length,
         text,
         url: href ? new URL(href, SITE).href : '',
+        covers: coveredGuides(e, guides),
       };
     });
 }
 
-/** Les lectures et l'écriture de l'onglet, injectées : le journal, le jour, le fichier local. */
+/** Les lectures et l'écriture de l'onglet, injectées : le journal, les guides, le jour, le fichier local. */
 export interface MonthlyReportDisk {
   loadChangelog: () => ChangelogEntry[];
+  listGuides: () => readonly ReportGuide[];
   today: () => string;
   readLocal: () => string | null;
   writeLocal: (text: string) => void;
@@ -128,6 +215,7 @@ export interface MonthlyReportDisk {
 
 export const MONTHLY_REPORT_DISK: MonthlyReportDisk = {
   loadChangelog,
+  listGuides,
   today: () => new Date().toISOString().slice(0, 10),
   readLocal: () => {
     try {
@@ -151,10 +239,11 @@ export function monthlyReportState(
   env: Record<string, string | undefined> = process.env,
 ) {
   const today = disk.today();
+  const guides = disk.listGuides();
   return {
     today,
     ...parseLocal(disk.readLocal()),
-    entries: mailEntries(disk.loadChangelog(), today),
+    entries: [...mailEntries(disk.loadChangelog(), today, guides), ...guideEntries(guides)],
     cloudflare: { missing: cloudflareMissing(env) },
   };
 }
@@ -178,10 +267,9 @@ export function markSent(
       ? { date: end, ids: [...new Set(ids)] }
       : { date: before.date, ids: [...new Set([...before.ids, ...ids])] };
   disk.writeLocal(`${JSON.stringify({ ...sent, ...(subject && { subject }) }, null, 2)}\n`);
-  const s = ids.length > 1 ? 's' : '';
   return {
     ok: true,
-    log: [`envoi marqué jusqu’au ${end} : ${ids.length} entrée${s} (local, rien à pousser)`],
+    log: [`envoi marqué jusqu’au ${end} (local, rien à pousser)`],
     sent,
   };
 }

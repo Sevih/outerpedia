@@ -107,9 +107,16 @@ async function page(
     const [check, text] = [...(li?.querySelectorAll('input') ?? [])];
     return { check, text } as unknown as { check: HTMLInputElement; text: HTMLInputElement };
   };
+  // Le téléchargement : compté, jamais suivi.
+  const downloads: (string | null)[] = [];
+  const link = el('mr-pdf-link');
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    downloads.push(link.getAttribute('href'));
+  });
   const ids = () =>
     [...document.querySelectorAll('#mr-list li')].map((li) => li.getAttribute('data-id'));
-  return { el, type, fire, row, ids, posts, gets, writeText, settle };
+  return { el, type, fire, row, ids, posts, gets, downloads, writeText, settle };
 }
 
 describe('Rapport mensuel — la page', () => {
@@ -211,7 +218,7 @@ describe('Rapport mensuel — la page', () => {
     expect(p.el('mr-body').value).toContain('- 5 visits and');
   });
 
-  it('le PDF : après une lecture seulement, avec les entrées gardées ; un changement retire le lien', async () => {
+  it('le PDF : un clic l’imprime et le télécharge, après une lecture seulement ; un changement le périme', async () => {
     const p = await page(STATE, {
       visits: 1,
       views: 2,
@@ -241,11 +248,7 @@ describe('Rapport mensuel — la page', () => {
         },
       },
     ]);
-    const link = p.el('mr-pdf-link');
-    expect([link.hidden, link.getAttribute('href')]).toEqual([
-      false,
-      '/api/monthly-report/pdf?month=2027-01',
-    ]);
+    expect(p.downloads).toEqual(['/api/monthly-report/pdf?month=2027-01']);
     // Le mail s'ouvre une fois le PDF fait ; une retouche du texte ne le périme pas.
     p.type(p.el('mr-body'), 'Hi');
     expect(p.el('mr-mail').disabled).toBe(false);
@@ -263,7 +266,7 @@ describe('Rapport mensuel — la page', () => {
     expect(p.el('mr-mail').disabled).toBe(true);
     p.el('mr-redo').click();
     p.type(p.row('new').text, 'Other');
-    expect([link.hidden, p.el('mr-mail').disabled]).toEqual([true, true]);
+    expect(p.el('mr-mail').disabled).toBe(true);
   });
 
   it('une entrée changée pendant l’impression : ce PDF ne part pas, et un seul à la fois (R-178)', async () => {
@@ -293,26 +296,26 @@ describe('Rapport mensuel — la page', () => {
     finish();
     await p.settle();
     expect(p.posts).toHaveLength(1);
-    expect([p.el('mr-pdf-link').hidden, p.el('mr-mail').disabled]).toEqual([true, true]);
-    expect(p.el('mr-pdf-note').textContent).toContain('refais le PDF');
+    expect([p.downloads.length, p.el('mr-mail').disabled]).toEqual([0, true]);
+    expect(p.el('mr-pdf-note').textContent).toContain('PDF non téléchargé');
 
     // Refait, il vaut pour l'écran ; le refaire encore éteint le mail le temps de l'impression.
     p.el('mr-pdf').click();
     await p.settle();
     finish();
     await p.settle();
-    expect([p.el('mr-pdf-link').hidden, p.el('mr-mail').disabled]).toEqual([false, false]);
+    expect([p.downloads.length, p.el('mr-mail').disabled]).toEqual([1, false]);
     p.el('mr-pdf').click();
     await p.settle();
-    expect([p.el('mr-pdf-link').hidden, p.el('mr-mail').disabled]).toEqual([true, true]);
+    expect([p.downloads.length, p.el('mr-mail').disabled]).toEqual([1, true]);
     finish();
     await p.settle();
-    expect(p.posts).toHaveLength(3);
+    expect([p.posts.length, p.downloads.length]).toEqual([3, 2]);
 
     // L'évolution décochée : le PDF fait ne vaut plus, le suivant part sans elle.
     p.el('mr-change').checked = false;
     p.fire(p.el('mr-change'), 'change');
-    expect([p.el('mr-pdf-link').hidden, p.el('mr-mail').disabled]).toEqual([true, true]);
+    expect(p.el('mr-mail').disabled).toBe(true);
     p.el('mr-pdf').click();
     await p.settle();
     finish();
@@ -332,6 +335,22 @@ describe('Rapport mensuel — la page', () => {
     const off = await page({ ...STATE, cloudflare: { missing: ['CLOUDFLARE_SITE_TAG'] } });
     expect(off.el('mr-read').disabled).toBe(true);
     expect(off.el('mr-read-note').textContent).toContain('CLOUDFLARE_SITE_TAG');
+  });
+
+  it('« Marquer comme envoyé » compte avec une entrée les guides qu’elle annonce', async () => {
+    const p = await page({
+      ...STATE,
+      entries: [
+        entry('new', '2027-01-10', { covers: ['chaos-rift/deckard'] }),
+        entry('stamp', '2027-01-12', { section: 'updated-guides', guide: 'chaos-rift/deckard' }),
+        entry('other', '2027-01-12', { section: 'updated-guides', guide: 'general-guides/stats' }),
+      ],
+    });
+    expect(p.ids()).toEqual(['other', 'new']);
+    expect(p.el('mr-body').value).toContain('\n\nUpdated guides\n- Guide other: ');
+    p.el('mr-sent').click();
+    await p.settle();
+    expect(p.posts[0].body).toEqual({ to: '2027-01-20', ids: ['other', 'new', 'stamp'] });
   });
 
   it('« Marquer comme envoyé » poste les entrées gardées et repart sur la période suivante', async () => {

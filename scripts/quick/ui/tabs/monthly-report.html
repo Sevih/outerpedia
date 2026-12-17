@@ -2,9 +2,9 @@
   <div class="head">
     <h2>Rapport mensuel</h2>
     <p class="hint">
-      Les nouveautés du site et son trafic, en un mail et un PDF. Quick n'envoie rien : ouvre le
-      mail dans Thunderbird (ou copie-le), envoie-le, puis « Marquer comme envoyé » : la période
-      suivante repart de là.
+      Les nouveautés du site, les guides mis à jour et le trafic, en un mail et un PDF. Quick
+      n'envoie rien : ouvre le mail dans Thunderbird (ou copie-le), envoie-le, puis « Marquer comme
+      envoyé » : la période suivante repart de là.
     </p>
   </div>
 
@@ -16,7 +16,7 @@
       <span class="mr-count" id="mr-count"></span>
     </div>
     <ul class="mr-list" id="mr-list"></ul>
-    <div class="empty" id="mr-empty" hidden>Aucune entrée publiée sur cette période.</div>
+    <div class="empty" id="mr-empty" hidden>Aucune nouveauté sur cette période.</div>
   </div>
 
   <div class="card pad" aria-label="Trafic du site">
@@ -49,8 +49,8 @@
       <label class="check"
         ><input id="mr-change" type="checkbox" checked /> évolution sur les 30 jours d'avant</label
       >
-      <button class="btn" id="mr-pdf" disabled>Faire le PDF</button>
-      <a class="btn ghost" id="mr-pdf-link" download hidden>Télécharger le PDF</a>
+      <button class="btn" id="mr-pdf" disabled>Télécharger le PDF</button>
+      <a id="mr-pdf-link" download hidden></a>
       <span class="hint" id="mr-pdf-note"></span>
     </div>
   </div>
@@ -68,7 +68,7 @@
     <p class="mr-ko" id="mr-forbidden" role="alert" hidden></p>
     <p class="hint" id="mr-exotic"></p>
     <div class="actions">
-      <button class="btn primary" id="mr-mail" title="PDF joint ; à faire d'abord" disabled>
+      <button class="btn primary" id="mr-mail" title="PDF joint ; télécharge-le d'abord" disabled>
         Ouvrir dans Thunderbird
       </button>
       <button class="btn ghost" id="mr-copy">Copier le texte</button>

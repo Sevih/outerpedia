@@ -11,9 +11,11 @@
  */
 
 /**
- * Une entrée du journal, prête pour le mail.
- * @typedef {'characters' | 'guides' | 'pages' | 'tools' | 'news'} MailSection
- * @typedef {{ id: string, date: string, type: string, section: MailSection, keep: boolean, text: string, url: string }} MailEntry
+ * Une entrée du journal, ou un guide mis à jour, prêts pour le mail. `guide` : le guide
+ * (`<catégorie>/<slug>`) d'une ligne tirée de sa date ; `covers` : les guides qu'une entrée du
+ * journal annonce déjà.
+ * @typedef {'characters' | 'guides' | 'updated-guides' | 'pages' | 'tools' | 'news'} MailSection
+ * @typedef {{ id: string, date: string, type: string, section: MailSection, keep: boolean, text: string, url: string, guide?: string, covers?: readonly string[] }} MailEntry
  * @typedef {{ visits?: string, views?: string, top?: string, lcp?: string, bots?: boolean }} Traffic — `bots` : les robots sont COMPRIS dans les chiffres
  */
 
@@ -24,6 +26,7 @@
 export const MAIL_SECTIONS = [
   { id: 'characters', title: 'New characters' },
   { id: 'guides', title: 'New guides' },
+  { id: 'updated-guides', title: 'Updated guides' },
   { id: 'pages', title: 'Updated pages' },
   { id: 'tools', title: 'Tools' },
   { id: 'news', title: 'News' },
@@ -194,16 +197,25 @@ export function composeMail(entries, traffic) {
  * Les entrées de la période (aucune sans début), récent → ancien, avec leur sort par défaut : une
  * entrée déjà partie dans un mail (`sent`) est écartée, comme celles dont le
  * type l'est d'office (`keep`).
+ *
+ * Un guide qu'une entrée gardée d'office annonce déjà n'a pas sa ligne : son id passe dans
+ * `absorbed` de cette entrée, pour partir avec elle dans « déjà envoyé » (sans quoi il
+ * reviendrait au mail suivant, dont la période reprend le dernier jour couvert).
  * @param {readonly MailEntry[]} entries
  * @param {{ from: string, to: string, sent: readonly string[] }} period
- * @returns {(MailEntry & { sent: boolean })[]}
+ * @returns {(MailEntry & { sent: boolean, absorbed: string[] })[]}
  */
 export function periodEntries(entries, { from, to, sent }) {
-  return entries
+  const list = entries
     .filter((e) => from && e.date >= from && (!to || e.date <= to))
     .map((e) => {
       const gone = sent.includes(e.id);
-      return { ...e, sent: gone, keep: e.keep && !gone };
+      return { ...e, sent: gone, keep: e.keep && !gone, absorbed: /** @type {string[]} */ ([]) };
     })
     .sort((a, b) => b.date.localeCompare(a.date));
+  return list.filter(({ id, guide }) => {
+    const by = guide && list.find((e) => e.keep && e.covers?.includes(guide));
+    if (by) by.absorbed.push(id);
+    return !by;
+  });
 }

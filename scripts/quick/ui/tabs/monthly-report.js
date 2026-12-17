@@ -23,6 +23,8 @@ let subjectTouched = false;
 // Le PDF reprend les chiffres LUS, pas les champs : sans lecture, pas de PDF.
 let reportRead = false;
 let printing = false;
+// Un PDF a été imprimé, et vaut encore pour ce qui est à l'écran.
+let pdfReady = false;
 // Augmenté à chaque changement de l'écran : un PDF imprimé avant l'un d'eux ne vaut plus (R-178).
 let screen = 0;
 
@@ -65,8 +67,8 @@ function renderMail() {
 /** Le PDF fait ne vaut plus pour ce qui est à l'écran. */
 function renderPdf() {
   screen++;
+  pdfReady = false;
   $('mr-pdf').disabled = !reportRead || printing;
-  $('mr-pdf-link').hidden = true;
   $('mr-pdf-note').textContent = reportRead
     ? 'Les chiffres lus et les entrées gardées : ce qui est retouché à la main dans les champs ou dans le mail n’y est pas.'
     : 'Lis d’abord les chiffres chez Cloudflare.';
@@ -82,7 +84,7 @@ function renderChecks() {
     : '';
   $('mr-copy').disabled = $('mr-copy-subject').disabled = forbidden.length > 0;
   // Le PDF part avec : il doit être fait, et valoir encore pour ce qui est à l'écran.
-  $('mr-mail').disabled = forbidden.length > 0 || $('mr-pdf-link').hidden;
+  $('mr-mail').disabled = forbidden.length > 0 || !pdfReady;
   $('mr-edited').hidden = $('mr-redo').hidden = !edited;
 }
 
@@ -90,7 +92,7 @@ function renderList() {
   const list = rows();
   $('mr-empty').hidden = list.length > 0;
   $('mr-empty').textContent = $('mr-from').value
-    ? 'Aucune entrée publiée sur cette période.'
+    ? 'Aucune nouveauté sur cette période.'
     : 'Aucun envoi connu sur ce poste : choisis le début de la période.';
   $('mr-list').innerHTML = list
     .map(
@@ -188,6 +190,7 @@ $('mr-read').onclick = async () => {
     btn.classList.remove('busy');
   }
 };
+/** Imprime le PDF puis le télécharge, d'un seul clic ; le mail l'a alors en pièce jointe. */
 $('mr-pdf').onclick = async () => {
   if (!data) return;
   const to = $('mr-to').value || data.today;
@@ -198,20 +201,24 @@ $('mr-pdf').onclick = async () => {
   renderPdf();
   renderChecks();
   const asked = screen;
+  $('mr-pdf').classList.add('busy');
   const out = await post('/api/monthly-report/pdf', {
     to,
     entries,
     change: $('mr-change').checked,
   });
   printing = false;
+  $('mr-pdf').classList.remove('busy');
   $('mr-pdf').disabled = !reportRead;
   if (!out.ok) return;
   if (asked !== screen) {
-    $('mr-pdf-note').textContent = 'Le contenu a changé pendant l’impression : refais le PDF.';
+    $('mr-pdf-note').textContent =
+      'Le contenu a changé pendant l’impression : PDF non téléchargé, reclique.';
     return;
   }
   $('mr-pdf-link').href = `/api/monthly-report/pdf?month=${out.month}`;
-  $('mr-pdf-link').hidden = false;
+  $('mr-pdf-link').click();
+  pdfReady = true;
   renderChecks();
 };
 $('mr-mail').onclick = async () => {
@@ -262,12 +269,11 @@ copyWire('mr-copy-subject', 'mr-subject');
 $('mr-sent').onclick = async () => {
   if (!data) return;
   const to = $('mr-to').value || data.today;
-  const ids = rows()
-    .filter((e) => e.keep)
-    .map((e) => e.id);
+  const chosen = rows().filter((e) => e.keep);
+  const ids = chosen.flatMap((e) => [e.id, ...e.absorbed]);
   if (
     !confirm(
-      `Marquer comme envoyé jusqu’au ${to}, avec ${ids.length} entrée(s) ? Le prochain mail repartira de ce jour.`,
+      `Marquer comme envoyé jusqu’au ${to}, avec ${chosen.length} entrée(s) ? Le prochain mail repartira de ce jour.`,
     )
   )
     return;

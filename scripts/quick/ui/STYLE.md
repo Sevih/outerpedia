@@ -964,17 +964,17 @@ recopié faute de composant commun), `.j-card` (la carte de `/changelog`).
 
 ### Rapport mensuel (1200 px, fait — 17/12)
 
-Les nouveautés du site et son trafic, en un mail composé d'après le journal et
-un PDF : quick n'envoie rien.
+Les nouveautés du site, les guides mis à jour et le trafic, en un mail et un PDF :
+quick n'envoie rien.
 
 ```
 .head  Rapport mensuel — … ouvre le mail dans Thunderbird (ou copie-le), envoie-le, puis « Marquer comme envoyé ».
 .card  card-head : Du [date] au [date] · « Dernier envoi : jusqu'au <date> » … « 6 gardées sur 8 »
-   ul.mr-list, récent → ancien : [☑] · badge de rubrique (New characters, New guides, Updated pages, Tools, News), badge off « déjà envoyée » · date · [texte de la ligne]
+   ul.mr-list, récent → ancien : [☑] · badge de rubrique (New characters, New guides, Updated guides, Updated pages, Tools, News), badge off « déjà envoyée » · date · [texte de la ligne]
         dessous l'adresse absolue (un lien), ou « sans lien »
-   .empty « Aucune entrée publiée sur cette période. », ou « Aucun envoi connu sur ce poste : choisis le début de la période. »
+   .empty « Aucune nouveauté sur cette période. », ou « Aucun envoi connu sur ce poste : choisis le début de la période. »
 .card.pad  « Site traffic (last 30 days) » [Lire chez Cloudflare] (ghost sm) : [Visites] [Pages vues] [Pages les plus vues…] [LCP P75] [☑ robots exclus] ; dessous d'où viennent les chiffres ; un champ vide est omis
-   [☑ évolution sur les 30 jours d'avant] (cochée d'office, PDF seulement) [Faire le PDF] [Télécharger le PDF] (ghost, une fois fait ; retiré au moindre changement) · une ligne : ce que le PDF reprend
+   [☑ évolution sur les 30 jours d'avant] (cochée d'office, PDF seulement) [Télécharger le PDF] (l'imprime puis le télécharge, sablier entre les deux) · une ligne : ce que le PDF reprend
 .card.pad  [Objet] [Copier l'objet] ; [Texte] (textarea, chasse fixe) ; rouge : « À retirer avant de copier : … » ; avis : les caractères hors ASCII
    [Ouvrir dans Thunderbird] (primary, éteint sans PDF à jour) [Copier le texte] (ghost) [Marquer comme envoyé] · badge warn « retouché à la main » [Refaire d'après les entrées]
 ```
@@ -985,7 +985,11 @@ et le dernier envoi ; la page filtre la période et compose le mail
 (`ui/monthly-report.mjs`, pur, testé). Écartées d'office : `news`, `fix`, une
 entrée déjà partie, une entrée qui porte un mot interdit. La période va du
 dernier jour couvert, COMPRIS, à aujourd'hui. Toutes les puces d'une entrée sont
-reprises. La ponctuation est ramenée à l'ASCII (tirets longs, apostrophes
+reprises. « Updated guides » : les entrées `update`, `feature` et `fix` qui visent un
+guide, et une ligne par guide visible re-daté dans la période (`updated` de son
+`meta.json`), titre anglais et lien. Un guide qu'une entrée gardée d'office annonce déjà
+(son lien, un lien d'une puce, ou l'onglet Very Hard pour toute une série) n'a pas
+sa ligne ; il part avec elle dans « déjà envoyé ». La ponctuation est ramenée à l'ASCII (tirets longs, apostrophes
 courbes), à la copie aussi. Un mot écarté des textes publics dans l'objet ou le
 texte éteint les deux boutons de copie. Le
 texte retouché à la main n'est plus réécrit par les entrées tant que
@@ -1002,8 +1006,8 @@ envoi.
 Le PDF (`POST /api/monthly-report/pdf`) reprend les chiffres de la dernière
 LECTURE, jamais les champs retouchés, et les entrées gardées : sans lecture, le
 bouton est éteint. Retouché à la main, le mail peut donc en différer : la page le
-dit. Un changement pendant l'impression périme le PDF, un seul s'imprime à la
-fois. Des pages A4 blanches (`report-html.ts`), deux d'ordinaire : bandeau du site,
+dit. Un changement pendant l'impression le périme (il n'est pas
+téléchargé), un seul s'imprime à la fois. Des pages A4 blanches (`report-html.ts`), deux d'ordinaire : bandeau du site,
 trois chiffres clés, la courbe des visites par jour, les pages vues par langue,
 pays et appareil, les pages les plus vues, les Web Vitals jugés, les nouveautés.
 Une seule teinte de données, `#0284c7` (l'accent du site est trop pâle sur du

@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import type { ChangelogEntry } from '@/lib/data/changelog';
 import {
+  coveredGuides,
+  guideEntries,
   monthlyReportState,
   entryText,
   mailEntries,
   markSent,
   parseLocal,
   type MonthlyReportDisk,
+  type ReportGuide,
 } from './monthly-report';
 import {
   composeMail,
@@ -68,6 +71,13 @@ const TOOL = entry({
 });
 const NEWS = entry({ id: '0000000e', type: 'news', title: { en: 'Survey' } });
 
+const guide = (
+  category: ReportGuide['category'],
+  slug: string,
+  updated: string,
+  over: Partial<ReportGuide> = {},
+): ReportGuide => ({ category, slug, updated, title: { en: `Guide : ${slug}` }, ...over });
+
 describe('mailEntries', () => {
   it('range par rubrique, absolutise le lien, écarte news et correctifs d’office', () => {
     const list = [LUNA, DECKARD, CHAOS, TOOL, NEWS, entry({ id: '0000000f', type: 'fix' })];
@@ -119,6 +129,78 @@ describe('mailEntries', () => {
     };
     expect(entryText(e)).toBe('Shichifuja Joint Challenge Guide updated');
     expect(entryText({ ...e, content: {} })).toBe('Shichifuja');
+  });
+});
+
+describe('guides mis à jour', () => {
+  const GUIDES = [
+    guide('general-guides', 'stats', '2026-12-13', { title: { en: 'Stats — Combat' } }),
+    guide('chaos-rift', 'deckard', '2026-12-13'),
+    guide('chaos-rift', 'stella', '2026-12-13', { hidden: true }),
+    guide('general-guides', 'gear', '2026-12-12'),
+    // Un donjon Very Hard, puis un stage de l'histoire.
+    guide('adventure', 's1vh-2-5', '2026-12-13', { dungeons: ['410205'] }),
+    guide('adventure', 'S2-3-10', '2026-12-13', { dungeons: ['120311', '121311'] }),
+  ];
+  const period = { from: '2026-12-01', to: '2026-12-20', sent: [] as string[] };
+  const all = (list: ChangelogEntry[], guides = GUIDES) => [
+    ...mailEntries(list, '2026-12-20', guides),
+    ...guideEntries(guides),
+  ];
+
+  it('une ligne par guide visible : titre anglais en ASCII, lien, date de mise à jour', () => {
+    const got = guideEntries(GUIDES);
+    expect(got).toHaveLength(5);
+    expect(got.at(-1)).toMatchObject({
+      id: 'general-guides/stats@2026-12-13',
+      date: '2026-12-13',
+      section: 'updated-guides',
+      keep: true,
+      text: 'Stats - Combat',
+      url: 'https://outerpedia.com/guides/general-guides/stats',
+    });
+    expect(got.find((e) => e.guide === 'chaos-rift/deckard')?.text).toBe('Guide: deckard');
+  });
+
+  it('une entrée vise par son lien, par ses puces, ou par l’onglet Very Hard', () => {
+    const covers = (over: Partial<ChangelogEntry>) => coveredGuides(entry(over), GUIDES);
+    expect(covers({ link: DECKARD.link })).toEqual(['chaos-rift/deckard']);
+    expect(
+      covers({ content: { en: ['A new [tab](/guides/general-guides/gear#tab=chaos).'] } }),
+    ).toEqual(['general-guides/gear']);
+    const hub = (href: string) => covers({ link: { kind: 'guide', href } });
+    expect(hub('/guides/adventure#tab=very-hard')).toEqual(['adventure/s1vh-2-5']);
+    expect(hub('/guides/adventure')).toEqual([]);
+    expect(covers({})).toEqual([]);
+  });
+
+  it('pas de doublon avec une entrée gardée de la période ; une entrée écartée n’annonce rien', () => {
+    const keys = (list: ChangelogEntry[], from = period.from) =>
+      periodEntries(all(list), { ...period, from }).map((e) => e.guide ?? e.id);
+    expect(keys([DECKARD])).not.toContain('chaos-rift/deckard');
+    expect(keys([DECKARD])).toContain(DECKARD.id);
+    expect(keys([{ ...DECKARD, type: 'fix' }])).toContain('chaos-rift/deckard');
+    // L'entrée est d'avant la période, la mise à jour est dedans.
+    expect(keys([DECKARD], '2026-12-12')).toContain('chaos-rift/deckard');
+  });
+
+  it('absorbé puis envoyé, il ne revient pas au mail suivant ; re-daté depuis, il revient', () => {
+    const first = periodEntries(all([DECKARD]), { ...period, to: '2026-12-13' });
+    const deckard = first.find((e) => e.id === DECKARD.id)!;
+    expect(deckard.absorbed).toEqual(['chaos-rift/deckard@2026-12-13']);
+    const next = { from: '2026-12-13', to: '2027-01-13', sent: [deckard.id, ...deckard.absorbed] };
+    const row = (guides: ReportGuide[]) =>
+      periodEntries(all([DECKARD], guides), next).find((e) => e.guide === 'chaos-rift/deckard');
+    expect(row(GUIDES)).toMatchObject({ sent: true, keep: false });
+    expect(row([guide('chaos-rift', 'deckard', '2027-01-04')])).toMatchObject({ keep: true });
+  });
+
+  it('une mise à jour du journal qui vise un guide rejoint « Updated guides »', () => {
+    const e = { ...DECKARD, type: 'update' as const, content: { en: ['Deckard guide updated.'] } };
+    const mail = composeMail(periodEntries(all([e]), period), {});
+    expect(mail).toContain('Updated guides\n- ');
+    expect(mail.match(/guides\/chaos-rift\/deckard/g)).toHaveLength(1);
+    expect(mail).not.toMatch(/New guides|Updated pages|\u2014/);
   });
 });
 
@@ -260,6 +342,7 @@ describe('dernier envoi', () => {
     file: null,
     today: () => today,
     loadChangelog: () => list,
+    listGuides: () => [],
     readLocal() {
       return this.file;
     },
