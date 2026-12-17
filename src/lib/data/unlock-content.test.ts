@@ -88,11 +88,49 @@ describe('unlockConditionText — la condition en texte, pour le tag {U/…}', (
   });
 
   it('stage sans code : le titre seul ; ContentType inconnu : undefined', () => {
-    const noStage = ENTRIES.find((e) => e.requirements.length === 1 && !e.requirements[0].stage)!;
+    const noStage = ENTRIES.find(
+      (e) =>
+        e.requirements.length === 1 &&
+        !e.requirements[0].stage &&
+        !e.requirements[0].floor &&
+        !e.lockText,
+    )!;
     expect(unlockConditionText(noStage.contentType, 'en')).toBe(
       `"${noStage.requirements[0].dungeonName!.en}"`,
     );
     expect(unlockConditionText('NOPE', 'en')).toBeUndefined();
+  });
+
+  it('ADVENTURE_LICENSE : la phrase de l’écran de verrouillage, sans point final', () => {
+    const { lockText } = getUnlockEntry('ADVENTURE_LICENSE')!;
+    for (const lang of ['en', 'fr', 'es', 'jp', 'kr', 'zh'] as const) {
+      const text = unlockConditionText('ADVENTURE_LICENSE', lang)!;
+      expect(text, lang).not.toMatch(/[.。]$/);
+      expect([`${text}.`, `${text}。`], lang).toContain(lockText![lang]);
+    }
+  });
+
+  it('un stage lisible l’emporte sur `lockText`', () => {
+    const both = ENTRIES.find((e) => e.lockText && e.requirements[0]?.stage)!;
+    expect(unlockConditionText(both.contentType, 'en')).toContain(both.requirements[0].stage);
+  });
+
+  it('IRREGULAR_CHASE : le Floor à finir, jamais la coordonnée du nœud', () => {
+    expect(
+      Object.fromEntries(
+        (['en', 'fr', 'es', 'jp', 'kr', 'zh'] as const).map((l) => [
+          l,
+          unlockConditionText('IRREGULAR_CHASE', l),
+        ]),
+      ),
+    ).toEqual({
+      en: 'Clear Floor 1 of Infiltration Operation',
+      fr: "Terminer le 1er étage de « Op. d'infiltration »",
+      es: 'Supera el Piso 1 de Op. de Infiltración',
+      jp: '侵入殲滅戦のフロア1をクリア',
+      kr: '침투 섬멸전 플로어 1 클리어',
+      zh: '通关渗透歼灭战第1层',
+    });
   });
 
   it('sans condition lisible : undefined (le tag passe en rouge)', async () => {

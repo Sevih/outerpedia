@@ -2,7 +2,7 @@
  * Accès aux CONDITIONS DE DÉBLOCAGE (`data/generated/unlock-content.json`).
  * Donnée générée → import statique figé (même choix que characters.ts).
  */
-import type { StoryMode, UnlockEntry } from '@contracts';
+import type { StoryMode, UnlockEntry, UnlockRequirement } from '@contracts';
 import type { Lang } from '@/lib/i18n/config';
 import { lRec } from '@/lib/i18n/localize';
 import unlockData from '@data/generated/unlock-content.json';
@@ -73,22 +73,59 @@ const OR: Record<Lang, string> = {
 };
 
 /**
+ * « Finir tel Floor de tel mode », tournure des missions du jeu
+ * (SYS_MISSION_FIRSTCLEAR_DMTOWER_* : « Clear Skyward Tower 10F », « Terminer
+ * Tour Skyward 10F »). Le Floor et le mode viennent des données.
+ */
+const CLEAR_FLOOR: Record<Lang, (floor: string, mode: string) => string> = {
+  en: (floor, mode) => `Clear ${floor} of ${mode}`,
+  fr: (floor, mode) => `Terminer le ${floor} de « ${mode} »`,
+  es: (floor, mode) => `Supera el ${floor} de ${mode}`,
+  jp: (floor, mode) => `${mode}の${floor}をクリア`,
+  kr: (floor, mode) => `${mode} ${floor} 클리어`,
+  zh: (floor, mode) => `通关${mode}${floor}`,
+};
+
+/** Floor requis en texte ; '' quand le donjon n'en finit pas un, ou sans nom. */
+function floorText(r: UnlockRequirement, lang: Lang): string {
+  if (!r.floor) return '';
+  const entry = getUnlockEntry(r.floor.contentType);
+  const mode = lRec(entry?.officialName ?? entry?.lockScreenName, lang);
+  const floor = lRec(r.floor.name, lang);
+  return mode && floor ? CLEAR_FLOOR[lang](floor, mode) : '';
+}
+
+/**
  * Condition de déblocage d'un ContentType en texte, dans la langue de la page :
  * le code du stage puis son titre officiel entre les guillemets de la langue
  * (« S1H-1-5 "Gustav, Once Again" »). Plusieurs conditions se lisent « A ou B ».
  * Un stage sans code rend son titre seul. Quand des conditions en histoire et en
  * origine coexistent, chacune dit son mode entre parenthèses (« S1-1-3 "Securing
  * Parts (2)" (Story) or S1-1-3 "A Knight Appears" (Origin Story) »).
- * `undefined` : ContentType inconnu ou
- * sans condition lisible (le tag s'affiche alors en rouge).
+ *
+ * Deux cas où le nom du donjon ne dit rien au joueur :
+ *  - `floor` (IRREGULAR_CHASE) : le Floor à finir, pas la coordonnée du nœud ;
+ *  - aucun stage ni Floor, mais un `lockText` (ADVENTURE_LICENSE, sur le scénario
+ *    de lobby « Monad Gate: Epilogue 2 ») : la phrase de l'écran de verrouillage,
+ *    sans son point final, le tag se lisant au milieu d'une phrase. Ailleurs
+ *    `lockText` est ignoré : le stage et son titre sont plus précis.
+ *
+ * `undefined` : ContentType inconnu ou sans condition lisible (le tag s'affiche
+ * alors en rouge).
  */
 export function unlockConditionText(contentType: string, lang: Lang): string | undefined {
   const entry = getUnlockEntry(contentType.trim());
   if (!entry) return undefined;
+  if (!entry.requirements.some((r) => r.stage || r.floor)) {
+    const lock = lRec(entry.lockText, lang).trim();
+    if (lock) return lock.replace(/[.。]$/, '');
+  }
   const [open, close] = QUOTES[lang];
   const mixed = new Set(entry.requirements.map((r) => r.mode).filter(Boolean)).size > 1;
   const parts = entry.requirements
     .map((r) => {
+      const floor = floorText(r, lang);
+      if (floor) return floor;
       const name = lRec(r.dungeonName, lang);
       const title = name ? `${open}${name}${close}` : '';
       const text = r.stage && title ? `${r.stage}${GLUE[lang]}${title}` : (r.stage ?? title);
