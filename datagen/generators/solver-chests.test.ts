@@ -157,6 +157,26 @@ describe('buildChests', () => {
     expect(warnings[0]).toMatch(/coffre 1 omis.*RIT_PIECE 2000008/);
     expect(warnings[1]).toMatch(/coffre 2 omis.*65000/);
   });
+
+  it('liste en un avertissement les coffres sans récompense en table', () => {
+    const { chests, warnings } = build(
+      [
+        box('30348', 'RANDOM', ''),
+        box('30347', 'RANDOM', 'None'),
+        box('5', 'RANDOM'),
+        box('6', 'RANDOM'),
+        // coffre de héros : une récompense en table, que le contrat ne porte pas
+        box('7', 'CHOICE_CHAR'),
+      ],
+      [{ ID: '5' }, { ID: '6', RandomGroupID: '60' }, { ID: '7', StaticGroupID: '70' }],
+      [line('70', 'RIT_CHARACTER', '2000008', '1')],
+      { '30347': 'Obtain 20 Steak Dish and 200,000 Gold.' },
+    );
+    expect(chests).toEqual({});
+    expect(warnings).toEqual([
+      '4 coffre(s) sans récompense en table, omis de chests.json : 5, 6, 30347, 30348',
+    ]);
+  });
 });
 
 const path = resolve('data/generated/solver/chests.json');

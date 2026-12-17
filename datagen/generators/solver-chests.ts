@@ -34,6 +34,16 @@
  * type (héros, fragments), ou or que sa description ne cite pas alors qu'il n'a aucun
  * groupe (30527, 510012 à 510024 : « Limit Break Memory x20 » sur une récompense qui
  * n'en porte pas).
+ *
+ * Un coffre SANS récompense en table (`MaterialValue` vide ou inconnu, récompense
+ * vide) est omis aussi : son contenu n'est que dans sa description (30347 « 20 Steak
+ * Dish and 200,000 Gold »). On ne peut pas dire s'il mène à un objet de progression,
+ * donc un seul avertissement les liste tous, cadres et tickets de tombola compris.
+ *
+ * Les coffres qui ne donnent que des héros, des pièces ou des décors de lobby sont
+ * écartés sans avertissement : rien à suivre ici. Cas limite, 51000 « Limit Break
+ * Memory [Resonance Rin] » donne un facteur de limit break à ce seul héros
+ * (`RIT_CHARACTER_BREAK_PIECE`, pas un objet) : il n'est pas dans le fichier.
  */
 import type { Row } from '../lib/tables';
 import { guaranteedAssets, idList, type RewardAsset, type RewardTables } from './solver-rewards';
@@ -94,7 +104,10 @@ const asLines = (l: { items: ChestItem[]; assets: RewardAsset[] }): ChestLines =
   ...(l.assets.length ? { assets: l.assets } : {}),
 });
 
-/** Un coffre résolu, ou `null` si sa récompense est vide ou absente de la table. */
+/**
+ * Un coffre résolu, ou `null` si la table ne lui donne aucune récompense. Un coffre de
+ * héros ou de décor en a une, que le contrat ne porte pas : il sort avec `unsupported`.
+ */
 export function chestOf(
   it: Row,
   t: RewardTables,
@@ -118,7 +131,10 @@ export function chestOf(
     items: statics.flatMap((g) => g.items),
     assets: statics.flatMap((g) => g.assets),
   };
-  if (!lines.items.length && !lines.assets.length && !randoms.length && !sure.length) return null;
+  const hasLines = [reward.StaticGroupID, reward.RandomGroupID].some((col) =>
+    idList(col).some((g) => t.groups.get(g)?.length),
+  );
+  if (!hasLines && !sure.length) return null;
 
   const withGold = (
     { mode, ...rest }: SolverChest,
@@ -172,10 +188,18 @@ export function buildChests(inputs: {
 }): Record<string, SolverChest> {
   const { progressionIds } = inputs;
   const boxes = new Map<string, { it: Row; chest: SolverChest; unsupported: string[] }>();
+  const empty: string[] = [];
   for (const it of inputs.items) {
     if (!it.ItemSubType?.startsWith('ITS_BOX_TYPE_') || progressionIds.has(it.ID)) continue;
     const c = chestOf(it, inputs.tables, inputs.assetTypes);
     if (c) boxes.set(it.ID, { it, ...c });
+    else empty.push(it.ID);
+  }
+  if (empty.length) {
+    inputs.warn(
+      `${empty.length} coffre(s) sans récompense en table, omis de chests.json : ` +
+        empty.sort((a, b) => Number(a) - Number(b)).join(', '),
+    );
   }
 
   // Point fixe : un coffre qui donne un coffre retenu est retenu à son tour.
