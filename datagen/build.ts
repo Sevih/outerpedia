@@ -358,6 +358,7 @@ async function main(): Promise<void> {
   const solver = buildSolver({
     setsView: equipment.sets as unknown as SolverSetsView,
     resVersion: gameVersion?.resVersion,
+    catalog,
   });
   for (const [name, data] of solver.files) await writeJson(`solver/${name}`, data);
   await writeJson('solver/version.json', solver.version);

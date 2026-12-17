@@ -103,6 +103,14 @@
  * modes de l'écran Teams (World Boss, Guild Raid, Chaos Rift, Dimensional
  * Singularity), id stable par mode, image et fenêtres d'ouverture, cf.
  * `solver-team-bosses.ts`.
+ * Suivi de progression des héros (ajout 17/12/2026, `schema` inchangé) :
+ *   - `hero-growth.json` = coûts de limit break, de skill, d'EE, de transcendance
+ *     et de Core Fusion, plats d'XP et cadeaux d'affinité, par ids, cf.
+ *     `solver-hero-growth.ts` ;
+ *   - `characters.json` › `gift` = cadeau préféré (`present_01`…), à comparer au
+ *     `presentType` des `gifts` d'`hero-growth.json` ;
+ *   - `chests.json` = contenu des coffres qui mènent à un objet de progression ou
+ *     à de l'or, cf. `solver-chests.ts`.
  * Règles que gear-solver recopiait à la main, émises depuis B62 (ajouts, `schema`
  * inchangé ; le build jette quand la table ne porte plus ce qu'elles supposent) :
  *   - `enhance.json` › `gemSlots` = emplacements de gemme d'un talisman ou d'un
@@ -174,6 +182,7 @@ import {
 import { fillValuePlaceholders, type BuffValues } from '../lib/placeholders';
 import { bool, loadTable, singleValue, splitCsv, type Row } from '../lib/tables';
 import { cetOfValue } from '../lib/enums';
+import { assetTypeNames } from '../lib/dump';
 import { loadTextIndex } from '../lib/text';
 import { kitScaling, loadKitScalingTables } from '../lib/kit-scaling';
 import { missingStatKeys, statKeysFile } from '../lib/stat-keys';
@@ -181,6 +190,18 @@ import { buildDamageCharacters } from '../damage/characters';
 import { bestSkillOf } from './solver-best-skill';
 import { rotationOf } from './solver-rotation';
 import { buildTeamBosses } from './solver-team-bosses';
+import {
+  guaranteedAssets,
+  idList,
+  rewardTables,
+  type RewardAsset,
+  type RewardTables,
+} from './solver-rewards';
+import { buildSolverHeroGrowth, presentTypeOf } from './solver-hero-growth';
+import { buildChests, progressionItemIds } from './solver-chests';
+import { buildHeroGrowth } from './hero-growth';
+import { buildTranscend } from '../extractor/transcend';
+import type { CatalogEntry } from './item-catalog';
 import { buildSingularity } from './singularity';
 import { moduleOptionGradeOf } from './chaos-equipment';
 import { buildChaosRift } from './chaos-rift';
@@ -408,7 +429,7 @@ export function enchantCostRateOf(it: Row): { enchantCostRate?: number } {
 
 /** `dissolve` d'une entrée d'`equipment.json` (G73) : assets puis objets, min / max. */
 export interface SolverDissolve {
-  assets: { type: string; min: number; max: number }[];
+  assets: RewardAsset[];
   items: { id: string; min: number; max: number }[];
 }
 
@@ -418,60 +439,6 @@ export interface SolverScrap {
   sellPrice: number;
   canDissolve: boolean;
   dissolve: SolverDissolve | null;
-}
-
-/**
- * Colonnes d'asset simple de `RewardTemplet`, dans l'ordre où
- * `GetDisplayItemListFromRewardID` les lit (après `CreditMin` / `CreditMax`),
- * avec le nom de l'enum `ASSET_TYPE` — l'inverse de
- * `CExtension.ConvertToUIAssetType`. `null` = colonne affichée sans
- * `ASSET_TYPE` correspondant (STAMINA, GUILD_MEDAL, PVP_LEAGUE_POINT) : le
- * contrat ne sait pas la nommer, `dissolveOf` jette. `CharacterEXP`,
- * `AccountEXP` et `WorldBossCoin` ne sont pas lus par le client : ignorés.
- */
-const REWARD_ASSET_COLUMNS: [string, string | null][] = [
-  ['Crystal', 'AT_CRYSTAL_FREE'],
-  ['Stamina', null],
-  ['FriendPoint', 'AT_FRIENDSHIP'],
-  ['FacilityPoint', 'AT_FACILITY'],
-  ['GuildCoin', 'AT_GUILD_COIN'],
-  ['GuildMedal', null],
-  ['EventCoin_1', 'AT_EVENT_COIN_1'],
-  ['EventCoin_2', 'AT_EVENT_COIN_2'],
-  ['EventCoin_3', 'AT_EVENT_COIN_3'],
-  ['EventCoin_4', 'AT_EVENT_COIN_4'],
-  ['EventCoin_5', 'AT_EVENT_COIN_5'],
-  ['EventCoin_6', 'AT_EVENT_COIN_6'],
-  ['PvPPoint', 'AT_PVP'],
-  ['ResearchCoin', 'AT_RESEARCH'],
-  ['PVPLeaguePoint', null],
-];
-
-/** Tables d'une récompense, indexées une fois par build. */
-export interface RewardTables {
-  rewards: Map<string, Row>;
-  /** `GroupID` → lignes de `RewardGroupTemplet`, dans l'ordre de la table. */
-  groups: Map<string, Row[]>;
-  itemIds: Set<string>;
-}
-
-export function rewardTables(rewardRows: Row[], groupRows: Row[], itemRows: Row[]): RewardTables {
-  const groups = new Map<string, Row[]>();
-  for (const g of groupRows) {
-    const list = groups.get(g.GroupID ?? '');
-    if (list) list.push(g);
-    else groups.set(g.GroupID ?? '', [g]);
-  }
-  return {
-    rewards: new Map(rewardRows.map((r) => [r.ID, r])),
-    groups,
-    itemIds: new Set(itemRows.map((i) => i.ID)),
-  };
-}
-
-/** Liste d'ids d'une colonne `CSplitter` (`"a,b,c"`), vide si la colonne l'est. */
-function idList(v: string | undefined): string[] {
-  return v ? v.split(',').map((s) => s.trim()) : [];
 }
 
 /**
@@ -488,21 +455,7 @@ export function dissolveOf(
 ): SolverDissolve | null {
   const r = t.rewards.get(rewardId);
   if (!r) return null;
-  const assets: SolverDissolve['assets'] = [];
-  const creditMin = Number(r.CreditMin || 0);
-  if (creditMin > 0)
-    assets.push({ type: 'AT_GOLD', min: creditMin, max: Number(r.CreditMax || 0) });
-  for (const [col, type] of REWARD_ASSET_COLUMNS) {
-    const v = Number(r[col] || 0);
-    if (v <= 0) continue;
-    if (!type) {
-      throw new Error(
-        `solver : RewardTemplet ${rewardId} porte ${col} ${v}, sans ASSET_TYPE côté client — ` +
-          `revoir equipment.json › dissolve.assets`,
-      );
-    }
-    assets.push({ type, min: v, max: v });
-  }
+  const assets = guaranteedAssets(r, 'equipment.json › dissolve.assets');
   const items: SolverDissolve['items'] = [];
   const groupItemId = r.GroupItemID && r.GroupItemID !== '0' ? r.GroupItemID : null;
   if (groupItemId) {
@@ -707,6 +660,8 @@ export function buildSolver(inputs: {
   setsView: SolverSetsView;
   /** Version des tables du jeu (`buildGameVersion()`) — pas de version.json sans elle. */
   resVersion: string | undefined;
+  /** Catalogue d'items du même build (`hero-growth.json`) ; reconstruit s'il manque. */
+  catalog?: Record<string, CatalogEntry>;
 }): SolverFiles {
   const { resVersion } = inputs;
   if (!resVersion) {
@@ -1583,6 +1538,27 @@ export function buildSolver(inputs: {
     buildTeamBosses({ singularity: buildSingularity(), chaosRift: buildChaosRift() }),
   );
 
+  // ---- hero-growth + chests : suivi de progression des héros (ajout 17/12/2026) ----
+  const heroGrowth = buildSolverHeroGrowth({
+    growth: buildHeroGrowth({ catalog: inputs.catalog }),
+    transcend: buildTranscend(),
+    maxLevel: loadTable('CharacterMaxLevelTemplet'),
+    items: itemTemplet,
+    enchantExp: loadTable('ItemEnchantExpTemplet'),
+  });
+  emit('hero-growth.json', heroGrowth);
+  emit(
+    'chests.json',
+    buildChests({
+      items: itemTemplet,
+      tables: rewards,
+      progressionIds: progressionItemIds(heroGrowth),
+      assetTypes: assetTypeNames(),
+      desc: (it) => textItem.get(it.DescID ?? '') ?? null,
+      warn: (line) => console.warn(`⚠ solver : ${line}`),
+    }),
+  );
+
   // ---- characters (+ dmgStat/dmgSec/noCrit re-dérivés des tables BRUTES) ----
   // L'ancien monde lisait `public/damage-calc/buffs/{id}.json` (dérivé,
   // disparu). Équivalences brutes, calibrées sur la référence gear-solver :
@@ -1667,6 +1643,9 @@ export function buildSolver(inputs: {
   const templetById = new Map(characterTemplet.map((r) => [r.ID, r]));
   const originOf = new Map(fusionTemplet.map((r) => [r.ChangeCharID, r.CharacterID]));
 
+  // Cadeau préféré : le client lit `TrustTemplet` à l'id du perso, fusionné compris.
+  const trustById = new Map(loadTable('TrustTemplet').map((r) => [r.ID, r]));
+
   const characters: Record<string, unknown> = {};
   const unreleased: string[] = [];
   for (const c of characterTemplet) {
@@ -1687,6 +1666,7 @@ export function buildSolver(inputs: {
     const bestSkill = dmgChar ? bestSkillOf(dmgChar, damage.skills) : undefined;
     const rotation = dmgChar ? rotationOf(dmgChar, damage.skills) : undefined;
     if (!bestSkill) withoutBestSkill.push(c.ID);
+    const liked = trustById.get(c.ID)?.PresentTypeLike;
     characters[c.ID] = {
       name: textChar.get(c.NameID ?? '') ?? null,
       nickname,
@@ -1696,6 +1676,7 @@ export function buildSolver(inputs: {
       ingredients: ing ?? null,
       recommendSetId:
         c.RecommandSetOptionID && c.RecommandSetOptionID !== '0' ? c.RecommandSetOptionID : null,
+      ...(liked ? { gift: presentTypeOf(liked) } : {}),
       ...deriveDmgScaling(c),
       ...(bestSkill ? { bestSkill } : {}),
       ...(rotation ? { rotation } : {}),

@@ -57,11 +57,11 @@ import {
   enchantCostRateOf,
   equipmentScrap,
   reforgeMaxTicks,
-  rewardTables,
   SOLVER_SCHEMA,
   solverItems,
   type SolverScrap,
 } from './solver';
+import { rewardTables } from './solver-rewards';
 
 const characters = charactersData as Record<
   string,
@@ -373,6 +373,11 @@ const CHAOS_SCRAP = {
   },
 } satisfies Record<string, Shape>;
 
+/** Coût en objets (`hero-growth.json`), lignes d'un coffre (`chests.json`). */
+const COSTS: Shape = { arr: { obj: { id: '*', count: '*' } } };
+const CHEST_ITEMS: Shape = { arr: { obj: { id: '*', min: '*', max: '*' } } };
+const CHEST_ASSETS: Shape = { arr: { obj: { type: '*', min: '*', max: '*' } } };
+
 const CONTRACT_SHAPE: Record<string, Shape> = {
   'archive-bonus.json': { arr: { obj: { requiredCount: '*', level: '*' } } },
   'buffs.json': {
@@ -422,6 +427,8 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         dmgSec: '*',
         noCrit: '*',
         bestSkill: { obj: { slot: '*', factor: '*' }, opt: { burst: '*', unresolvedHits: '*' } },
+        // Suivi de progression des héros (17/12/2026), à passer dans `obj` à la promotion.
+        gift: '*',
         // Ajout C28 (règle (a), `schema` inchangé).
         rotation: {
           obj: { factorPerTurn: '*', cycle: '*', uses: { obj: { S1: '*', S2: '*', S3: '*' } } },
@@ -622,6 +629,51 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
       },
     },
   },
+  // Suivi de progression des héros (17/12/2026, `schema` inchangé).
+  'hero-growth.json': {
+    obj: {
+      limitBreak: {
+        rec: {
+          arr: {
+            obj: { step: '*', fromLevel: '*', maxLevel: '*', itemId: '*', count: '*', gold: '*' },
+          },
+        },
+      },
+      skillUpgrade: { rec: { arr: { obj: { level: '*', gold: '*', items: COSTS } } } },
+      ee: { arr: { obj: { level: '*', gold: '*', items: COSTS } } },
+      transcend: {
+        obj: {
+          byStar: { rec: { arr: { obj: { star: '*', pieces: '*', gold: '*' } } } },
+          overrides: { rec: { arr: { obj: { star: '*', pieces: '*', gold: '*' } } } },
+        },
+      },
+      fusion: {
+        arr: {
+          obj: {
+            baseId: '*',
+            fusionId: '*',
+            requiredStar: '*',
+            levels: { arr: { obj: { level: '*', items: COSTS } } },
+          },
+        },
+      },
+      xpFood: { arr: { obj: { id: '*', xp: '*' } } },
+      gifts: {
+        arr: { obj: { id: '*', points: '*', presentType: '*' }, opt: { characterId: '*' } },
+      },
+      preferredGiftBonus: '*',
+    },
+  },
+  'chests.json': {
+    rec: {
+      obj: { mode: '*', items: CHEST_ITEMS },
+      opt: {
+        gold: { obj: { min: '*', max: '*' } },
+        assets: CHEST_ASSETS,
+        draws: { arr: { obj: { items: CHEST_ITEMS }, opt: { assets: CHEST_ASSETS } } },
+      },
+    },
+  },
   'version.json': { obj: { schema: '*', resVersion: '*', hash: '*', builtAt: '*' } },
 };
 
@@ -660,19 +712,10 @@ const SHAPE_RULE =
 
 /**
  * Déclarés mais pas encore promus (`datagen:promote --apply`, geste de Sevih) :
- * absents du committé sans casser le test, vérifiés dès qu'ils y sont. A83 :
- * `items.json` (l'entrée peut partir une fois la table committée). 1.4.23 :
- * `chaos-module-options.json` (idem après la promotion du patch). Chaos (11/12) :
- * `chaos-equipment.json`. Personal Gift (12/12) : `personal-gift.json`. Écran
- * Teams de gear-solver (16/12) : `team-bosses.json`.
+ * absents du committé sans casser le test, vérifiés dès qu'ils y sont ; l'entrée
+ * part une fois le fichier committé. Suivi de progression des héros (17/12/2026).
  */
-const AWAITING_PROMOTION = new Set([
-  'items.json',
-  'chaos-module-options.json',
-  'chaos-equipment.json',
-  'personal-gift.json',
-  'team-bosses.json',
-]);
+const AWAITING_PROMOTION = new Set(['hero-growth.json', 'chests.json']);
 
 describe('moduleOptionGradeOf — rang d’une option de Chaos Module (R-113)', () => {
   it('lit OptionGrade, pas Level : un Rare de niveau 1 rend le rang 6 (A)', () => {

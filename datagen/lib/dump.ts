@@ -84,3 +84,15 @@ export function assetTypeKeys(dump: string = readDump()): Map<string, string> {
   if (!out.size) throw new Error(`ASSET_TYPE introuvable dans ${DUMP_PATH}`);
   return out;
 }
+
+/**
+ * `ASSET_TYPE` du client : id numérique de monnaie → nom brut (`0` → `AT_GOLD`),
+ * pour le contrat solver, qui porte les enums du moteur tels quels.
+ */
+export function assetTypeNames(dump: string = readDump()): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const [name, id] of readEnum(dump, 'ASSET_TYPE'))
+    if (name.startsWith('AT_') && name !== 'AT_MAX') out.set(String(id), name);
+  if (!out.size) throw new Error(`ASSET_TYPE introuvable dans ${DUMP_PATH}`);
+  return out;
+}
