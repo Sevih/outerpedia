@@ -190,6 +190,7 @@ describe('Rapport mensuel — la page', () => {
       pages: [{ name: 'Home' }, { name: 'Tier List' }],
       vitals: { lcp: 1900 },
       botsExcluded: false,
+      previous: { visits: null, views: null },
       from: '2026-12-21',
       to: '2027-01-19',
     });
@@ -204,6 +205,8 @@ describe('Rapport mensuel — la page', () => {
     expect(p.el('mr-read-note').textContent).toContain(
       'du 2026-12-21 au 2027-01-19, robots COMPRIS',
     );
+    // Période d'avant illisible : la case cochée n'y peut rien, la page le dit.
+    expect(p.el('mr-read-note').textContent).toContain('sans évolution');
     p.type(p.el('mr-visits'), '5');
     expect(p.el('mr-body').value).toContain('- 5 visits and');
   });
@@ -215,12 +218,14 @@ describe('Rapport mensuel — la page', () => {
       pages: [],
       vitals: { lcp: null },
       botsExcluded: true,
+      previous: { visits: 1, views: 2 },
       from: '2026-12-21',
       to: '2027-01-19',
     });
     expect([p.el('mr-pdf').disabled, p.el('mr-mail').disabled]).toEqual([true, true]);
     p.el('mr-read').click();
     await p.settle();
+    expect(p.el('mr-read-note').textContent).not.toContain('sans évolution');
     expect(p.el('mr-pdf').disabled).toBe(false);
     p.el('mr-pdf').click();
     await p.settle();
@@ -271,6 +276,7 @@ describe('Rapport mensuel — la page', () => {
         pages: [],
         vitals: { lcp: null },
         botsExcluded: true,
+        previous: { visits: 1, views: 2 },
         from: '2026-12-21',
         to: '2027-01-19',
       },

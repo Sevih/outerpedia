@@ -176,7 +176,10 @@ $('mr-read').onclick = async () => {
       (read.botsExcluded
         ? 'robots exclus'
         : 'robots COMPRIS (l’API a refusé de les exclure : le mail ne dit plus « bots excluded »)') +
-      '. Des estimations, Cloudflare échantillonne.';
+      '. Des estimations, Cloudflare échantillonne.' +
+      (read.previous.visits === null && read.previous.views === null
+        ? ' Les 30 jours d’avant n’ont pas pu être lus : le PDF sortira sans évolution.'
+        : '');
     renderMail();
   } catch (e) {
     $('mr-read-note').textContent = e.message;
