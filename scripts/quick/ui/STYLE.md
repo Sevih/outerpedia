@@ -1008,7 +1008,8 @@ reprend les chiffres, jamais les champs retouchés, avec les entrées gardées. 
 la main, le mail peut donc en différer : la page le dit. « Télécharger le PDF » et
 « Ouvrir dans Thunderbird » ne servent que le PDF qui dit l'écran : une entrée, la
 période ou la case de l'évolution changée depuis, ils le refont d'abord (`freshPdf`),
-une impression à la fois, reprise si l'écran change pendant qu'elle tourne.
+une impression à la fois, reprise si l'écran change pendant qu'elle tourne. Une
+impression ratée laisse la page sans PDF, et la ligne en dit la raison.
 Des pages A4 blanches (`report-html.ts`), deux d'ordinaire : bandeau du site,
 trois chiffres clés, la courbe des visites par jour, les pages vues par langue,
 pays et appareil, les pages les plus vues, les Web Vitals jugés, les nouveautés.

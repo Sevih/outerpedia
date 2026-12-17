@@ -26,6 +26,8 @@ let reads = 0;
 // Le dernier PDF imprimé : son mois et ce qu'il contient. Il ne vaut que si l'écran demande
 // encore la même chose (R-178) ; sinon `freshPdf` le refait avant de s'en servir.
 let pdf = null;
+// Pourquoi la dernière impression a échoué ; vide sinon.
+let pdfError = '';
 let printing = null;
 
 const TRAFFIC = { visits: 'mr-visits', views: 'mr-views', top: 'mr-top', lcp: 'mr-lcp' };
@@ -66,8 +68,14 @@ async function freshPdf() {
       while (reportRead && !pdfFresh()) {
         const content = pdfContent();
         const key = pdfKey(content);
+        // Le fichier du mois va être remplacé : même si la réponse se perd, l'ancien ne vaut plus (R-182).
+        pdf = null;
+        pdfError = '';
         const out = await post('/api/monthly-report/pdf', content);
-        if (!out.ok) return '';
+        if (!out.ok) {
+          pdfError = out.log?.at(-1) || 'voir le journal';
+          return '';
+        }
         pdf = { key, month: out.month };
       }
       return reportRead ? pdf.month : '';
@@ -113,7 +121,9 @@ function renderPdf() {
       ? 'Impression du PDF…'
       : pdfFresh()
         ? 'PDF prêt : les chiffres lus et les entrées gardées. Ce qui est retouché à la main dans les champs ou dans le mail n’y est pas.'
-        : 'PDF pas à jour : il sera refait au clic.';
+        : pdfError
+          ? `Le PDF n’a pas pu être fait (${pdfError}). Le clic réessaie.`
+          : 'PDF pas à jour : il sera refait au clic.';
 }
 
 /** Ce qui interdit la copie, ce qui n'est qu'un avis, et l'état « retouché ». */

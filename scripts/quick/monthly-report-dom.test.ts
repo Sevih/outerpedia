@@ -40,7 +40,7 @@ async function page(
   state: typeof STATE = STATE,
   traffic: unknown = null,
   printing: () => Promise<void> = async () => {},
-  printed = true,
+  printed: () => boolean = () => true,
 ) {
   vi.resetModules();
   const window = new Window({ url: 'http://localhost:4747/#monthly-report' });
@@ -85,7 +85,7 @@ async function page(
       if (path === '/api/monthly-report/pdf') {
         await printing();
         return answer(
-          printed ? { ok: true, log: ['écrit'], month: '2027-01' } : { ok: false, log: ['raté'] },
+          printed() ? { ok: true, log: ['écrit'], month: '2027-01' } : { ok: false, log: ['raté'] },
         );
       }
       return answer({});
@@ -326,16 +326,35 @@ describe('Rapport mensuel — la page', () => {
   });
 
   it('une impression refusée ne télécharge rien et n’ouvre pas le mail', async () => {
-    const p = await page(STATE, READ, undefined, false);
+    const p = await page(STATE, READ, undefined, () => false);
     p.el('mr-read').click();
     await p.settle();
-    expect(p.el('mr-pdf-note').textContent).toContain('pas à jour');
+    // Aucun PDF n'existe : la page le dit, avec la raison (R-183).
+    expect(p.el('mr-pdf-note').textContent).toContain('n’a pas pu être fait (raté)');
     p.el('mr-pdf').click();
     await p.settle();
     p.el('mr-mail').click();
     await p.settle();
     expect(p.posts.map((r) => r.path)).toEqual([PDF, PDF, PDF]);
     expect(p.downloads).toEqual([]);
+  });
+
+  it('une réimpression ratée : l’ancien PDF ne vaut plus, même l’écran remis comme avant (R-182)', async () => {
+    let ok = true;
+    const p = await page(STATE, READ, undefined, () => ok);
+    p.el('mr-read').click();
+    await p.settle();
+    ok = false;
+    p.type(p.row('new').text, 'Other');
+    p.el('mr-pdf').click();
+    await p.settle();
+    p.type(p.row('new').text, 'Guide new');
+    expect(p.el('mr-pdf-note').textContent).toContain('n’a pas pu être fait');
+    ok = true;
+    p.el('mr-pdf').click();
+    await p.settle();
+    expect([p.posts.length, p.downloads.length]).toEqual([3, 1]);
+    expect(p.el('mr-pdf-note').textContent).toContain('PDF prêt');
   });
 
   it('une lecture refusée le dit et laisse la saisie ; sans jeton, le bouton est éteint', async () => {
