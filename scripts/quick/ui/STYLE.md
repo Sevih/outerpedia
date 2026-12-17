@@ -974,7 +974,7 @@ un PDF : quick n'envoie rien.
         dessous l'adresse absolue (un lien), ou « sans lien »
    .empty « Aucune entrée publiée sur cette période. », ou « Aucun envoi connu sur ce poste : choisis le début de la période. »
 .card.pad  « Site traffic (last 30 days) » [Lire chez Cloudflare] (ghost sm) : [Visites] [Pages vues] [Pages les plus vues…] [LCP P75] [☑ robots exclus] ; dessous d'où viennent les chiffres ; un champ vide est omis
-   [Faire le PDF] [Télécharger le PDF] (ghost, une fois fait ; retiré au moindre changement) · une ligne : ce que le PDF reprend
+   [☑ évolution sur les 30 jours d'avant] (cochée d'office, PDF seulement) [Faire le PDF] [Télécharger le PDF] (ghost, une fois fait ; retiré au moindre changement) · une ligne : ce que le PDF reprend
 .card.pad  [Objet] [Copier l'objet] ; [Texte] (textarea, chasse fixe) ; rouge : « À retirer avant de copier : … » ; avis : les caractères hors ASCII
    [Ouvrir dans Thunderbird] (primary, éteint sans PDF à jour) [Copier le texte] (ghost) [Marquer comme envoyé] · badge warn « retouché à la main » [Refaire d'après les entrées]
 ```

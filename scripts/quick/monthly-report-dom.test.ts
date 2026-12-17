@@ -232,6 +232,7 @@ describe('Rapport mensuel — la page', () => {
           entries: [
             { section: 'guides', text: 'Guide new', url: 'https://outerpedia.com/guides/new' },
           ],
+          change: true,
         },
       },
     ]);
@@ -301,6 +302,16 @@ describe('Rapport mensuel — la page', () => {
     finish();
     await p.settle();
     expect(p.posts).toHaveLength(3);
+
+    // L'évolution décochée : le PDF fait ne vaut plus, le suivant part sans elle.
+    p.el('mr-change').checked = false;
+    p.fire(p.el('mr-change'), 'change');
+    expect([p.el('mr-pdf-link').hidden, p.el('mr-mail').disabled]).toEqual([true, true]);
+    p.el('mr-pdf').click();
+    await p.settle();
+    finish();
+    await p.settle();
+    expect(p.posts[3].body).toMatchObject({ change: false });
   });
 
   it('une lecture refusée le dit et laisse la saisie ; sans jeton, le bouton est éteint', async () => {

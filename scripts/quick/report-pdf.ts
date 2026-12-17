@@ -84,11 +84,12 @@ export function parseEntries(raw: unknown): ReportEntry[] {
 
 /**
  * `POST /api/monthly-report/pdf` : le rapport du mois de `to`. Refusé si un mot
- * écarté des textes publics y figure, comme la copie du mail.
+ * écarté des textes publics y figure, comme la copie du mail. `change: false` :
+ * sans l'évolution sur les 30 jours d'avant.
  */
 export async function makeReport(
   report: Report | null,
-  { to, entries }: { to?: unknown; entries?: unknown },
+  { to, entries, change }: { to?: unknown; entries?: unknown; change?: unknown },
   print: (html: string, target: string) => Promise<void> = printPdf,
 ): Promise<{ ok: boolean; log: string[]; month?: string }> {
   const month = typeof to === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(to) ? to.slice(0, 7) : '';
@@ -96,7 +97,8 @@ export async function makeReport(
   if (!target) return { ok: false, log: ['rapport : fin de période illisible'] };
   if (!report) return { ok: false, log: ['rapport : lis d’abord les chiffres chez Cloudflare'] };
   const list = parseEntries(entries);
-  const render = (logo: string) => reportHtml(report, list, { date: `${month}-01`, logo });
+  const shown = change === false ? { ...report, previous: { visits: null, views: null } } : report;
+  const render = (logo: string) => reportHtml(shown, list, { date: `${month}-01`, logo });
   const { forbidden } = mailIssues(render(''));
   if (forbidden.length)
     return { ok: false, log: [`rapport : à retirer d’abord : ${forbidden.join(', ')}`] };

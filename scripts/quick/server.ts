@@ -710,7 +710,7 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
   if (req.method === 'POST' && url.pathname === '/api/monthly-report/pdf') {
     // N'écrit que `.quick/reports/` ; les chiffres sont ceux de la dernière
     // lecture, jamais ceux que la page enverrait.
-    const b = await body<{ to?: unknown; entries?: unknown } | null>(req).catch(() => null);
+    const b = await body<Record<string, unknown> | null>(req).catch(() => null);
     json(res, await makeReport(lastReport, b ?? {}));
     return;
   }

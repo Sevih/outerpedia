@@ -192,6 +192,17 @@ describe('makeReport', () => {
     expect(target).toBe(reportPath('2026-12'));
   });
 
+  it('l’évolution est là d’office, absente si on la refuse', async () => {
+    const print = vi.fn(async () => {});
+    const html = async (over: object) => {
+      await makeReport(REPORT, { to: '2026-12-31', ...over }, print);
+      return (print.mock.lastCall as unknown as [string])[0];
+    };
+    expect(await html({})).toContain('-20.0% vs previous 30 days');
+    expect(await html({ change: true })).toContain('-20.0% vs previous 30 days');
+    expect(await html({ change: false })).not.toContain('previous 30 days');
+  });
+
   it('refuse sans lecture, sans date, avec un mot écarté ; dit une impression ratée', async () => {
     const print = vi.fn(async () => {
       throw new Error('navigateur introuvable');

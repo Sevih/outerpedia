@@ -155,6 +155,11 @@ for (const id of ['mr-from', 'mr-to'])
   };
 for (const id of Object.values(TRAFFIC)) $(id).oninput = () => data && renderMail();
 $('mr-nobots').onchange = () => data && renderMail();
+// Dans le PDF seulement : le mail ne compare pas.
+$('mr-change').onchange = () => {
+  renderPdf();
+  renderChecks();
+};
 
 /** Les chiffres de Cloudflare, sur demande ; ils remplissent les champs, qui restent à retoucher. */
 $('mr-read').onclick = async () => {
@@ -190,7 +195,11 @@ $('mr-pdf').onclick = async () => {
   renderPdf();
   renderChecks();
   const asked = screen;
-  const out = await post('/api/monthly-report/pdf', { to, entries });
+  const out = await post('/api/monthly-report/pdf', {
+    to,
+    entries,
+    change: $('mr-change').checked,
+  });
   printing = false;
   $('mr-pdf').disabled = !reportRead;
   if (!out.ok) return;
@@ -269,7 +278,7 @@ $('mr-sent').onclick = async () => {
   texts.clear();
   periodTouched = edited = subjectTouched = reportRead = false;
   for (const id of Object.values(TRAFFIC)) $(id).value = '';
-  $('mr-nobots').checked = true;
+  $('mr-nobots').checked = $('mr-change').checked = true;
   $('mr-read-note').textContent = '';
   render();
 };
