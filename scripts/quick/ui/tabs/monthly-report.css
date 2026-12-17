@@ -1,37 +1,53 @@
 /* Onglet « Rapport mensuel » : les entrées de la période, une par ligne, et le mail. */
+/* Le `display` de `.btn` et de `.badge` l'emporterait sur `hidden`. */
+#tab-monthly-report [hidden] {
+  display: none;
+}
 #tab-monthly-report .mr-count {
   margin-left: auto;
+}
+#tab-monthly-report .mr-period {
+  border-bottom: 0;
 }
 #tab-monthly-report .mr-list {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 3fr) minmax(0, 2fr);
 }
+/* Une ligne par entrée, les colonnes alignées d'une entrée à l'autre. */
 #tab-monthly-report .mr-list li {
   display: grid;
-  grid-template-columns: auto auto 11ch minmax(0, 1fr);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 4px 12px;
-  padding: 10px 20px;
+  column-gap: 12px;
+  padding: 4px 20px;
   border-bottom: 1px solid var(--line-subtle);
 }
 #tab-monthly-report .mr-list li:last-child {
   border-bottom: 0;
 }
-#tab-monthly-report .mr-list .mr-badges {
+#tab-monthly-report .mr-list .badge {
+  justify-self: start;
+  white-space: nowrap;
+}
+#tab-monthly-report .mr-end {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 #tab-monthly-report .mr-list li.off .mr-text {
   color: var(--content-muted);
 }
 #tab-monthly-report .mr-text {
   width: 100%;
+  height: 28px;
+  text-overflow: ellipsis;
 }
 #tab-monthly-report .mr-url {
-  grid-column: 4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -48,11 +64,13 @@
   color: var(--danger);
 }
 @media (max-width: 700px) {
-  #tab-monthly-report .mr-list li {
-    grid-template-columns: auto auto minmax(0, 1fr);
+  /* Le titre avant tout : la rubrique, la date et le lien laissent leur place. */
+  #tab-monthly-report .mr-list {
+    grid-template-columns: auto minmax(0, 1fr);
   }
-  #tab-monthly-report .mr-text,
-  #tab-monthly-report .mr-url {
-    grid-column: 1 / -1;
+  #tab-monthly-report .mr-list li > .badge,
+  #tab-monthly-report .mr-list li > .mono,
+  #tab-monthly-report .mr-end {
+    display: none;
   }
 }

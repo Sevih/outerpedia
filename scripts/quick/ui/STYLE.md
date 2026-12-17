@@ -969,14 +969,14 @@ quick n'envoie rien.
 
 ```
 .head  Rapport mensuel — … ouvre le mail dans Thunderbird (ou copie-le), envoie-le, puis « Marquer comme envoyé ».
-.card  card-head : Du [date] au [date] · « Dernier envoi : jusqu'au <date> » … « 6 gardées sur 8 »
-   ul.mr-list, récent → ancien : [☑] · badge de rubrique (New characters, New guides, Updated guides, Updated pages, Tools, News), badge off « déjà envoyée » · date · [texte de la ligne]
-        dessous l'adresse absolue (un lien), ou « sans lien »
-   .empty « Aucune nouveauté sur cette période. », ou « Aucun envoi connu sur ce poste : choisis le début de la période. »
-.card.pad  « Site traffic (last 30 days) » [Lire chez Cloudflare] (ghost sm) : [Visites] [Pages vues] [Pages les plus vues…] [LCP P75] [☑ robots exclus] ; dessous d'où viennent les chiffres ; un champ vide est omis
-   [☑ évolution sur les 30 jours d'avant] (cochée d'office, PDF seulement) [Télécharger le PDF] (l'imprime puis le télécharge, sablier entre les deux) · une ligne : ce que le PDF reprend
+.card  card-head : Du [date] au [date] · « Dernier envoi : jusqu'au <date> », ou « Aucun envoi connu sur ce poste : choisis le début de la période. »
+.card.pad  « Site traffic (last 30 days) » [Lire chez Cloudflare et faire le PDF] (ghost sm) : [Visites] [Pages vues] [Pages les plus vues…] [LCP P75] [☑ robots exclus] ; dessous d'où viennent les chiffres ; un champ vide est omis
+   [☑ évolution sur les 30 jours d'avant] (cochée d'office, PDF seulement) [Télécharger le PDF] (ghost, sablier pendant l'impression) · une ligne : où en est le PDF
 .card.pad  [Objet] [Copier l'objet] ; [Texte] (textarea, chasse fixe) ; rouge : « À retirer avant de copier : … » ; avis : les caractères hors ASCII
-   [Ouvrir dans Thunderbird] (primary, éteint sans PDF à jour) [Copier le texte] (ghost) [Marquer comme envoyé] · badge warn « retouché à la main » [Refaire d'après les entrées]
+   [Ouvrir dans Thunderbird] (primary, éteint sans chiffres lus) [Copier le texte] (ghost) [Marquer comme envoyé] · badge warn « retouché à la main » [Refaire d'après les entrées]
+.card  card-head : Entrées du mail et du PDF … « 6 gardées sur 8 »
+   ul.mr-list, récent → ancien, UNE ligne par entrée, colonnes alignées (subgrid) : [☑] · badge de rubrique (New characters, New guides, Updated guides, Updated pages, Tools, News) · date · [texte, coupé par « … », entier en infobulle] · badge off « déjà envoyée » · chemin (un lien), ou « sans lien » ; sous 700 px, la case et le texte seuls
+   .empty « Aucune nouveauté sur cette période. », ou « Choisis le début de la période, en haut. »
 ```
 
 `GET /api/monthly-report/state` rend toutes les entrées publiées (ni brouillon,
@@ -1003,11 +1003,13 @@ FIN de la période (« au », pas le jour du clic) et les entrées gardées dans
 `.quick/monthly-report.json` (local à chaque PC, hors de git) : ni commit, ni
 envoi.
 
-Le PDF (`POST /api/monthly-report/pdf`) reprend les chiffres de la dernière
-LECTURE, jamais les champs retouchés, et les entrées gardées : sans lecture, le
-bouton est éteint. Retouché à la main, le mail peut donc en différer : la page le
-dit. Un changement pendant l'impression le périme (il n'est pas
-téléchargé), un seul s'imprime à la fois. Des pages A4 blanches (`report-html.ts`), deux d'ordinaire : bandeau du site,
+Le PDF (`POST /api/monthly-report/pdf`) se fait avec la lecture de Cloudflare et en
+reprend les chiffres, jamais les champs retouchés, avec les entrées gardées. Retouché à
+la main, le mail peut donc en différer : la page le dit. « Télécharger le PDF » et
+« Ouvrir dans Thunderbird » ne servent que le PDF qui dit l'écran : une entrée, la
+période ou la case de l'évolution changée depuis, ils le refont d'abord (`freshPdf`),
+une impression à la fois, reprise si l'écran change pendant qu'elle tourne.
+Des pages A4 blanches (`report-html.ts`), deux d'ordinaire : bandeau du site,
 trois chiffres clés, la courbe des visites par jour, les pages vues par langue,
 pays et appareil, les pages les plus vues, les Web Vitals jugés, les nouveautés.
 Une seule teinte de données, `#0284c7` (l'accent du site est trop pâle sur du

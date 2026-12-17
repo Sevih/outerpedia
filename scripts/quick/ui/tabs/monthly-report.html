@@ -8,21 +8,20 @@
     </p>
   </div>
 
-  <div class="card" aria-label="Entrées du mail">
-    <div class="card-head">
+  <div class="card" aria-label="Période">
+    <div class="card-head mr-period">
       <label for="mr-from">Du</label><input id="mr-from" class="w-date" type="date" />
       <label for="mr-to">au</label><input id="mr-to" class="w-date" type="date" />
       <span class="lbl" id="mr-last"></span>
-      <span class="mr-count" id="mr-count"></span>
     </div>
-    <ul class="mr-list" id="mr-list"></ul>
-    <div class="empty" id="mr-empty" hidden>Aucune nouveauté sur cette période.</div>
   </div>
 
   <div class="card pad" aria-label="Trafic du site">
     <div class="actions">
       <strong>Site traffic (last 30 days)</strong>
-      <button class="btn ghost sm" id="mr-read" disabled>Lire chez Cloudflare</button>
+      <button class="btn ghost sm" id="mr-read" disabled>
+        Lire chez Cloudflare et faire le PDF
+      </button>
     </div>
     <div class="form">
       <div class="field">
@@ -49,9 +48,9 @@
       <label class="check"
         ><input id="mr-change" type="checkbox" checked /> évolution sur les 30 jours d'avant</label
       >
-      <button class="btn" id="mr-pdf" disabled>Télécharger le PDF</button>
+      <button class="btn ghost" id="mr-pdf" disabled>Télécharger le PDF</button>
       <a id="mr-pdf-link" download hidden></a>
-      <span class="hint" id="mr-pdf-note"></span>
+      <span class="lbl" id="mr-pdf-note"></span>
     </div>
   </div>
 
@@ -68,7 +67,12 @@
     <p class="mr-ko" id="mr-forbidden" role="alert" hidden></p>
     <p class="hint" id="mr-exotic"></p>
     <div class="actions">
-      <button class="btn primary" id="mr-mail" title="PDF joint ; télécharge-le d'abord" disabled>
+      <button
+        class="btn primary"
+        id="mr-mail"
+        title="PDF joint ; lis d'abord les chiffres"
+        disabled
+      >
         Ouvrir dans Thunderbird
       </button>
       <button class="btn ghost" id="mr-copy">Copier le texte</button>
@@ -76,5 +80,14 @@
       <span class="badge warn" id="mr-edited" hidden>retouché à la main</span>
       <button class="btn ghost sm" id="mr-redo" hidden>Refaire d'après les entrées</button>
     </div>
+  </div>
+
+  <div class="card" aria-label="Entrées du mail">
+    <div class="card-head">
+      <strong>Entrées du mail et du PDF</strong>
+      <span class="mr-count" id="mr-count"></span>
+    </div>
+    <ul class="mr-list" id="mr-list"></ul>
+    <div class="empty" id="mr-empty" hidden>Aucune nouveauté sur cette période.</div>
   </div>
 </section>

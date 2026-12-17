@@ -22,11 +22,11 @@ let edited = false;
 let subjectTouched = false;
 // Le PDF reprend les chiffres LUS, pas les champs : sans lecture, pas de PDF.
 let reportRead = false;
-let printing = false;
-// Un PDF a été imprimé, et vaut encore pour ce qui est à l'écran.
-let pdfReady = false;
-// Augmenté à chaque changement de l'écran : un PDF imprimé avant l'un d'eux ne vaut plus (R-178).
-let screen = 0;
+let reads = 0;
+// Le dernier PDF imprimé : son mois et ce qu'il contient. Il ne vaut que si l'écran demande
+// encore la même chose (R-178) ; sinon `freshPdf` le refait avant de s'en servir.
+let pdf = null;
+let printing = null;
 
 const TRAFFIC = { visits: 'mr-visits', views: 'mr-views', top: 'mr-top', lcp: 'mr-lcp' };
 const sectionTitle = (id) => MAIL_SECTIONS.find((s) => s.id === id)?.title ?? id;
@@ -42,6 +42,45 @@ const rows = () =>
     keep: kept.get(e.id) ?? e.keep,
     text: texts.get(e.id) ?? e.text,
   }));
+
+/** Ce que le PDF de cet écran doit contenir. */
+const pdfContent = () => ({
+  to: $('mr-to').value || data.today,
+  entries: rows()
+    .filter((e) => e.keep)
+    .map(({ section, text, url }) => ({ section, text, url })),
+  change: $('mr-change').checked,
+});
+// `reads` : les chiffres relus en font un autre PDF.
+const pdfKey = (content) => JSON.stringify([reads, content]);
+const pdfFresh = () => reportRead && pdf?.key === pdfKey(pdfContent());
+
+/**
+ * Le mois d'un PDF conforme à l'écran, imprimé s'il le faut ; vide s'il n'a pas pu l'être.
+ * Une seule impression à la fois, refaite si l'écran change pendant qu'elle tourne.
+ */
+async function freshPdf() {
+  if (pdfFresh()) return pdf.month;
+  printing ??= (async () => {
+    try {
+      while (reportRead && !pdfFresh()) {
+        const content = pdfContent();
+        const key = pdfKey(content);
+        const out = await post('/api/monthly-report/pdf', content);
+        if (!out.ok) return '';
+        pdf = { key, month: out.month };
+      }
+      return reportRead ? pdf.month : '';
+    } finally {
+      printing = null;
+      renderPdf();
+      renderChecks();
+    }
+  })();
+  renderPdf();
+  renderChecks();
+  return printing;
+}
 
 function renderMail() {
   const list = rows();
@@ -64,14 +103,17 @@ function renderMail() {
   renderChecks();
 }
 
-/** Le PDF fait ne vaut plus pour ce qui est à l'écran. */
+/** Où en est le PDF. */
 function renderPdf() {
-  screen++;
-  pdfReady = false;
-  $('mr-pdf').disabled = !reportRead || printing;
-  $('mr-pdf-note').textContent = reportRead
-    ? 'Les chiffres lus et les entrées gardées : ce qui est retouché à la main dans les champs ou dans le mail n’y est pas.'
-    : 'Lis d’abord les chiffres chez Cloudflare.';
+  $('mr-pdf').disabled = !reportRead || printing !== null;
+  $('mr-pdf').classList.toggle('busy', printing !== null);
+  $('mr-pdf-note').textContent = !reportRead
+    ? 'Lis d’abord les chiffres chez Cloudflare : le PDF se fait avec.'
+    : printing
+      ? 'Impression du PDF…'
+      : pdfFresh()
+        ? 'PDF prêt : les chiffres lus et les entrées gardées. Ce qui est retouché à la main dans les champs ou dans le mail n’y est pas.'
+        : 'PDF pas à jour : il sera refait au clic.';
 }
 
 /** Ce qui interdit la copie, ce qui n'est qu'un avis, et l'état « retouché ». */
@@ -83,8 +125,8 @@ function renderChecks() {
     ? `Caractères qui peuvent arriver illisibles : ${exotic.join(' ')}`
     : '';
   $('mr-copy').disabled = $('mr-copy-subject').disabled = forbidden.length > 0;
-  // Le PDF part avec : il doit être fait, et valoir encore pour ce qui est à l'écran.
-  $('mr-mail').disabled = forbidden.length > 0 || !pdfReady;
+  // Le PDF part avec : il faut des chiffres lus.
+  $('mr-mail').disabled = forbidden.length > 0 || !reportRead || printing !== null;
   $('mr-edited').hidden = $('mr-redo').hidden = !edited;
 }
 
@@ -93,17 +135,18 @@ function renderList() {
   $('mr-empty').hidden = list.length > 0;
   $('mr-empty').textContent = $('mr-from').value
     ? 'Aucune nouveauté sur cette période.'
-    : 'Aucun envoi connu sur ce poste : choisis le début de la période.';
+    : 'Choisis le début de la période, en haut.';
+  $('mr-last').textContent = data.sent
+    ? `Dernier envoi : jusqu’au ${data.sent.date}`
+    : `Aucun envoi connu sur ce poste${$('mr-from').value ? '' : ' : choisis le début de la période'}.`;
   $('mr-list').innerHTML = list
     .map(
       (e) => `<li data-id="${esc(e.id)}" class="${e.keep ? '' : 'off'}">
         <input type="checkbox" ${e.keep ? 'checked' : ''} aria-label="Garder ${esc(e.text)}" />
-        <span class="mr-badges"><span class="badge">${esc(sectionTitle(e.section))}</span>${
-          e.sent ? '<span class="badge off">déjà envoyée</span>' : ''
-        }</span>
+        <span class="badge">${esc(sectionTitle(e.section))}</span>
         <span class="mono">${esc(e.date)}</span>
-        <input class="mr-text" value="${esc(e.text)}" aria-label="Texte de l’entrée" autocomplete="off" />
-        ${e.url ? `<a class="mr-url" href="${esc(e.url)}" target="_blank" rel="noreferrer">${esc(e.url)}</a>` : '<span class="mr-url lbl">sans lien</span>'}
+        <input class="mr-text" value="${esc(e.text)}" title="${esc(e.text)}" aria-label="Texte de l’entrée" autocomplete="off" />
+        <span class="mr-end">${e.sent ? '<span class="badge off">déjà envoyée</span>' : ''}${e.url ? `<a class="mr-url" href="${esc(e.url)}" title="${esc(e.url)}" target="_blank" rel="noreferrer">${esc(e.url.replace(/^https:\/\/[^/]+/, ''))}</a>` : '<span class="mr-url lbl">sans lien</span>'}</span>
       </li>`,
     )
     .join('');
@@ -116,6 +159,7 @@ function renderList() {
     };
     text.oninput = () => {
       texts.set(li.dataset.id, text.value);
+      text.title = text.value;
       renderMail();
     };
   }
@@ -128,7 +172,6 @@ function render() {
     $('mr-from').value = data.sent?.date ?? '';
     $('mr-to').value = data.today;
   }
-  $('mr-last').textContent = data.sent ? `Dernier envoi : jusqu’au ${data.sent.date}` : '';
   const { missing } = data.cloudflare;
   $('mr-read').disabled = missing.length > 0;
   if (missing.length)
@@ -163,7 +206,10 @@ $('mr-change').onchange = () => {
   renderChecks();
 };
 
-/** Les chiffres de Cloudflare, sur demande ; ils remplissent les champs, qui restent à retoucher. */
+/**
+ * Les chiffres de Cloudflare, sur demande : ils remplissent les champs, qui restent à retoucher,
+ * et le PDF se fait avec.
+ */
 $('mr-read').onclick = async () => {
   const btn = $('mr-read');
   btn.disabled = true;
@@ -171,6 +217,7 @@ $('mr-read').onclick = async () => {
   try {
     const read = await getJson('/api/monthly-report/traffic');
     reportRead = true;
+    reads++;
     for (const [k, v] of Object.entries(trafficFields(read))) $(TRAFFIC[k]).value = v;
     $('mr-nobots').checked = read.botsExcluded;
     $('mr-read-note').textContent =
@@ -183,6 +230,7 @@ $('mr-read').onclick = async () => {
         ? ' Les 30 jours d’avant n’ont pas pu être lus : le PDF sortira sans évolution.'
         : '');
     renderMail();
+    void freshPdf();
   } catch (e) {
     $('mr-read-note').textContent = e.message;
   } finally {
@@ -190,39 +238,14 @@ $('mr-read').onclick = async () => {
     btn.classList.remove('busy');
   }
 };
-/** Imprime le PDF puis le télécharge, d'un seul clic ; le mail l'a alors en pièce jointe. */
 $('mr-pdf').onclick = async () => {
-  if (!data) return;
-  const to = $('mr-to').value || data.today;
-  const entries = rows()
-    .filter((e) => e.keep)
-    .map(({ section, text, url }) => ({ section, text, url }));
-  printing = true;
-  renderPdf();
-  renderChecks();
-  const asked = screen;
-  $('mr-pdf').classList.add('busy');
-  const out = await post('/api/monthly-report/pdf', {
-    to,
-    entries,
-    change: $('mr-change').checked,
-  });
-  printing = false;
-  $('mr-pdf').classList.remove('busy');
-  $('mr-pdf').disabled = !reportRead;
-  if (!out.ok) return;
-  if (asked !== screen) {
-    $('mr-pdf-note').textContent =
-      'Le contenu a changé pendant l’impression : PDF non téléchargé, reclique.';
-    return;
-  }
-  $('mr-pdf-link').href = `/api/monthly-report/pdf?month=${out.month}`;
+  const month = await freshPdf();
+  if (!month) return;
+  $('mr-pdf-link').href = `/api/monthly-report/pdf?month=${month}`;
   $('mr-pdf-link').click();
-  pdfReady = true;
-  renderChecks();
 };
 $('mr-mail').onclick = async () => {
-  if (!data) return;
+  if (!(await freshPdf())) return;
   $('mr-mail').disabled = true;
   await post('/api/monthly-report/mail', {
     to: $('mr-to').value || data.today,

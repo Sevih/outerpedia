@@ -40,6 +40,7 @@ async function page(
   state: typeof STATE = STATE,
   traffic: unknown = null,
   printing: () => Promise<void> = async () => {},
+  printed = true,
 ) {
   vi.resetModules();
   const window = new Window({ url: 'http://localhost:4747/#monthly-report' });
@@ -83,7 +84,9 @@ async function page(
         return answer({ ok: true, log: ['fait'], sent: { date: '2027-01-20', ids: ['new'] } });
       if (path === '/api/monthly-report/pdf') {
         await printing();
-        return answer({ ok: true, log: ['écrit'], month: '2027-01' });
+        return answer(
+          printed ? { ok: true, log: ['écrit'], month: '2027-01' } : { ok: false, log: ['raté'] },
+        );
       }
       return answer({});
     }),
@@ -140,7 +143,7 @@ describe('Rapport mensuel — la page', () => {
     const p = await page({ ...STATE, sent: null, subject: 'My start' });
     expect(p.el('mr-from').value).toBe('');
     expect(p.ids()).toEqual([]);
-    expect(p.el('mr-empty').textContent).toContain('choisis le début');
+    expect(p.el('mr-last').textContent).toContain('choisis le début');
     expect(p.el('mr-subject').value).toBe('My start (January 2027)');
     p.type(p.el('mr-from'), '2027-01-01', 'change');
     expect(p.ids()).toEqual(['new', 'news']);
@@ -218,109 +221,121 @@ describe('Rapport mensuel — la page', () => {
     expect(p.el('mr-body').value).toContain('- 5 visits and');
   });
 
-  it('le PDF : un clic l’imprime et le télécharge, après une lecture seulement ; un changement le périme', async () => {
-    const p = await page(STATE, {
-      visits: 1,
-      views: 2,
-      pages: [],
-      vitals: { lcp: null },
-      botsExcluded: true,
-      previous: { visits: 1, views: 2 },
-      from: '2026-12-21',
-      to: '2027-01-19',
-    });
+  const READ = {
+    visits: 1,
+    views: 2,
+    pages: [],
+    vitals: { lcp: null },
+    botsExcluded: true,
+    previous: { visits: 1, views: 2 },
+    from: '2026-12-21',
+    to: '2027-01-19',
+  };
+  const PDF = '/api/monthly-report/pdf';
+
+  it('la lecture fait le PDF ; « Télécharger » ne fait que télécharger, le mail part avec', async () => {
+    const p = await page(STATE, READ);
     expect([p.el('mr-pdf').disabled, p.el('mr-mail').disabled]).toEqual([true, true]);
     p.el('mr-read').click();
     await p.settle();
     expect(p.el('mr-read-note').textContent).not.toContain('sans évolution');
-    expect(p.el('mr-pdf').disabled).toBe(false);
+    const printed = {
+      path: PDF,
+      body: {
+        to: '2027-01-20',
+        entries: [
+          { section: 'guides', text: 'Guide new', url: 'https://outerpedia.com/guides/new' },
+        ],
+        change: true,
+      },
+    };
+    expect(p.posts).toEqual([printed]);
+    expect(p.downloads).toEqual([]);
+    expect(p.el('mr-pdf-note').textContent).toContain('PDF prêt');
     p.el('mr-pdf').click();
     await p.settle();
-    expect(p.posts).toEqual([
+    expect(p.posts).toEqual([printed]);
+    expect(p.downloads).toEqual([`${PDF}?month=2027-01`]);
+    // Une retouche du texte du mail ne périme pas le PDF.
+    p.type(p.el('mr-body'), 'Hi');
+    p.el('mr-mail').click();
+    await p.settle();
+    expect(p.posts.slice(1)).toEqual([
       {
-        path: '/api/monthly-report/pdf',
+        path: '/api/monthly-report/mail',
         body: {
           to: '2027-01-20',
-          entries: [
-            { section: 'guides', text: 'Guide new', url: 'https://outerpedia.com/guides/new' },
-          ],
-          change: true,
+          subject: 'Outerpedia: monthly update (January 2027)',
+          body: 'Hi',
         },
       },
     ]);
-    expect(p.downloads).toEqual(['/api/monthly-report/pdf?month=2027-01']);
-    // Le mail s'ouvre une fois le PDF fait ; une retouche du texte ne le périme pas.
-    p.type(p.el('mr-body'), 'Hi');
-    expect(p.el('mr-mail').disabled).toBe(false);
-    p.el('mr-mail').click();
-    await p.settle();
-    expect(p.posts[1]).toEqual({
-      path: '/api/monthly-report/mail',
-      body: {
-        to: '2027-01-20',
-        subject: 'Outerpedia: monthly update (January 2027)',
-        body: 'Hi',
-      },
-    });
     p.type(p.el('mr-body'), 'templets');
-    expect(p.el('mr-mail').disabled).toBe(true);
-    p.el('mr-redo').click();
-    p.type(p.row('new').text, 'Other');
     expect(p.el('mr-mail').disabled).toBe(true);
   });
 
-  it('une entrée changée pendant l’impression : ce PDF ne part pas, et un seul à la fois (R-178)', async () => {
-    let finish = () => {};
-    const p = await page(
-      STATE,
-      {
-        visits: 1,
-        views: 2,
-        pages: [],
-        vitals: { lcp: null },
-        botsExcluded: true,
-        previous: { visits: 1, views: 2 },
-        from: '2026-12-21',
-        to: '2027-01-19',
-      },
-      () => new Promise<void>((done) => (finish = done)),
-    );
+  it('un PDF qui ne dit plus l’écran est refait avant de servir ; revenu en arrière, il vaut encore', async () => {
+    const p = await page(STATE, READ);
     p.el('mr-read').click();
     await p.settle();
+    const tick = (checked: boolean) => {
+      p.row('new').check.checked = checked;
+      p.fire(p.row('new').check, 'change');
+    };
+    tick(false);
+    expect(p.el('mr-pdf-note').textContent).toContain('pas à jour');
+    tick(true);
+    expect(p.el('mr-pdf-note').textContent).toContain('PDF prêt');
+    p.type(p.row('new').text, 'Other');
     p.el('mr-pdf').click();
     await p.settle();
-    p.row('new').check.checked = false;
-    p.fire(p.row('new').check, 'change');
-    expect(p.el('mr-pdf').disabled).toBe(true);
-    p.el('mr-pdf').click();
-    finish();
-    await p.settle();
-    expect(p.posts).toHaveLength(1);
-    expect([p.downloads.length, p.el('mr-mail').disabled]).toEqual([0, true]);
-    expect(p.el('mr-pdf-note').textContent).toContain('PDF non téléchargé');
-
-    // Refait, il vaut pour l'écran ; le refaire encore éteint le mail le temps de l'impression.
-    p.el('mr-pdf').click();
-    await p.settle();
-    finish();
-    await p.settle();
-    expect([p.downloads.length, p.el('mr-mail').disabled]).toEqual([1, false]);
-    p.el('mr-pdf').click();
-    await p.settle();
-    expect([p.downloads.length, p.el('mr-mail').disabled]).toEqual([1, true]);
-    finish();
-    await p.settle();
-    expect([p.posts.length, p.downloads.length]).toEqual([3, 2]);
-
-    // L'évolution décochée : le PDF fait ne vaut plus, le suivant part sans elle.
+    expect(p.posts[1].body).toMatchObject({ entries: [{ text: 'Other' }] });
+    expect([p.posts.length, p.downloads.length]).toEqual([2, 1]);
     p.el('mr-change').checked = false;
     p.fire(p.el('mr-change'), 'change');
+    expect(p.el('mr-pdf-note').textContent).toContain('pas à jour');
+    p.el('mr-mail').click();
+    await p.settle();
+    expect(p.posts.slice(2).map((r) => r.path)).toEqual([PDF, '/api/monthly-report/mail']);
+    expect(p.posts[2].body).toMatchObject({ change: false });
+    // Des chiffres relus : le PDF est refait.
+    p.el('mr-read').click();
+    await p.settle();
+    expect([p.posts.length, p.posts[4].path]).toEqual([5, PDF]);
+  });
+
+  it('une entrée changée pendant l’impression : réimprimé, une impression à la fois (R-178)', async () => {
+    const finish: (() => void)[] = [];
+    const p = await page(STATE, READ, () => new Promise<void>((done) => finish.push(done)));
+    p.el('mr-read').click();
+    await p.settle();
+    expect([p.el('mr-pdf').disabled, p.el('mr-mail').disabled]).toEqual([true, true]);
+    p.type(p.row('new').text, 'Other');
+    expect(p.el('mr-pdf').disabled).toBe(true);
+    expect(p.posts).toHaveLength(1);
+    finish[0]();
+    await p.settle();
+    expect(p.posts[1].body).toMatchObject({ entries: [{ text: 'Other' }] });
     expect(p.el('mr-mail').disabled).toBe(true);
+    finish[1]();
+    await p.settle();
+    expect(p.posts).toHaveLength(2);
+    expect([p.el('mr-pdf').disabled, p.el('mr-mail').disabled]).toEqual([false, false]);
+    expect(p.el('mr-pdf-note').textContent).toContain('PDF prêt');
+    expect(p.downloads).toEqual([]);
+  });
+
+  it('une impression refusée ne télécharge rien et n’ouvre pas le mail', async () => {
+    const p = await page(STATE, READ, undefined, false);
+    p.el('mr-read').click();
+    await p.settle();
+    expect(p.el('mr-pdf-note').textContent).toContain('pas à jour');
     p.el('mr-pdf').click();
     await p.settle();
-    finish();
+    p.el('mr-mail').click();
     await p.settle();
-    expect(p.posts[3].body).toMatchObject({ change: false });
+    expect(p.posts.map((r) => r.path)).toEqual([PDF, PDF, PDF]);
+    expect(p.downloads).toEqual([]);
   });
 
   it('une lecture refusée le dit et laisse la saisie ; sans jeton, le bouton est éteint', async () => {
