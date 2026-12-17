@@ -31,6 +31,9 @@ const MONSTER_SLOT_BY_TYPE: Record<string, string> = {
 /** Fond de vignette PERSO — indexé sur la rareté, cf. `img.characterSlot`. */
 const CHARACTER_SLOT_BY_RARITY: Record<number, string> = { 1: 'Magic', 2: 'Rare', 3: 'Unique' };
 
+/** Largeurs de la bannière d'accueil sur R2 (mêmes valeurs dans `datagen/assets/manifest.ts`). */
+export const HOME_BANNER_WIDTHS = [1280, 1920, 2560] as const;
+
 export const img = {
   /** Portrait cadré (vignette/header). */
   portrait: (id: string) => `${BASE}/images/characters/portrait/CT_${id}.webp`,
@@ -138,8 +141,12 @@ export const img = {
    * `ogImage` explicite étaient donc mortes.
    */
   ogDefault: () => `${BASE}/images/ui/og_default.jpg`,
-  /** Bannière du bandeau d'accueil (artwork retravaillé, chrome du site). */
-  homeBanner: () => `${BASE}/images/croped_banner.webp`,
+  /**
+   * Bannière du bandeau d'accueil (artwork retravaillé, chrome du site), à l'une
+   * de ses largeurs (`HOME_BANNER_WIDTHS`), tirées de `croped_banner.webp`.
+   */
+  homeBanner: (width: (typeof HOME_BANNER_WIDTHS)[number]) =>
+    `${BASE}/images/croped_banner-${width}.webp`,
   /** Icône du serveur Discord (encart d'accueil). */
   discord: () => `${BASE}/images/discord.webp`,
   /** Icône d'un type de buff (widget Daily Buff — nom de sprite retravaillé). */

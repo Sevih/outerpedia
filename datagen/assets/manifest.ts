@@ -1581,6 +1581,14 @@ export function buildAssetManifest(): AssetRequest[] {
     source: 'croped_banner.webp',
     domain: 'editorial',
   });
+  // Ses largeurs servies (`img.homeBanner`) : l'original fait 5120 px et 435 Ko.
+  for (const w of [1280, 1920, 2560])
+    push({
+      kind: 'editorial',
+      key: `images/croped_banner-${w}.webp`,
+      source: `croped_banner-${w}.webp`,
+      domain: 'editorial',
+    });
   push({
     kind: 'editorial',
     key: 'images/discord.webp',

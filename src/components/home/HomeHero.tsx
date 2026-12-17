@@ -1,7 +1,7 @@
 'use client';
 
 import { FaSearch } from 'react-icons/fa';
-import { img } from '@/lib/images';
+import { HOME_BANNER_WIDTHS, img } from '@/lib/images';
 
 /**
  * Bandeau d'accueil : bannière du site (chrome, `img.homeBanner`) assombrie pour
@@ -21,7 +21,13 @@ export function HomeHero({ strings }: { strings: HeroStrings }) {
   return (
     <section className="relative isolate min-h-44 overflow-hidden md:min-h-52 lg:min-h-60">
       <img
-        src={img.homeBanner()}
+        src={img.homeBanner(2560)}
+        srcSet={HOME_BANNER_WIDTHS.map((w) => `${img.homeBanner(w)} ${w}w`).join(', ')}
+        // `object-cover` : sur un écran étroit, c'est la HAUTEUR du bandeau (176 px)
+        // qui fixe la taille de l'image, soit 700 px de large et non 100vw.
+        sizes="max(100vw, 700px)"
+        // Le LCP de l'accueil : sans priorité, il passait après les icônes du menu.
+        fetchPriority="high"
         alt={strings.title}
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
