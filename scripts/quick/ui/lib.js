@@ -44,6 +44,7 @@ export const GROUPS = [
       { id: 'banners', label: 'Bannières' },
       { id: 'events', label: 'Événements', wide: true },
       { id: 'changelog', label: 'Journal du site' },
+      { id: 'monthly-report', label: 'Rapport mensuel' },
       { id: 'comics', label: '4-comics' },
       { id: 'discord', label: 'Discord', wide: true },
     ],

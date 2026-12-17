@@ -95,7 +95,7 @@ pastille.
   `<!-- @tab id -->`, son `<link>` et son `import` dans `index.html`. Seule
   la première section du premier groupe est sans `hidden` dans son HTML.
   Les sections vivent dans UN document : chacune préfixe ses `id` et ses
-  classes d'une lettre à elle (`b-` Bannières, `c-` Codes promo, `d-` et
+  classes d'une lettre à elle (`b-` Bannières, `c-` Codes promo, `mr-` Rapport mensuel, `d-` et
   `e-` Discord, `ev-` Événements, `g-` Gear reco (sous-onglet de Fiche perso), `h-` Tableau de bord, `i-` Items, `j-` Journal du site,
   `k-` 4-comics, `m-` Monstres, `n-` Noms, `p-` Patch, `r-` Rangs, `t-` Tables du jeu, `ex-` Extraction,
   `x-` Effets, `gd-` Guides) — une lettre reprise et `$('c-list')` rend l'élément de l'autre
@@ -961,6 +961,43 @@ dans `tabs/changelog.css` : `.j-line`, `.j-sheet`, `.j-more`, `.j-grid`,
 `.j-badge` et ses teintes `.j-t-<type>` (les jetons `--cat-*-fg` du site,
 recopiés sous les mêmes noms), `.j-chip`, `.j-seg` (le segmenté de Gear reco,
 recopié faute de composant commun), `.j-card` (la carte de `/changelog`).
+
+### Rapport mensuel (1200 px, fait — 17/12)
+
+Les nouveautés du site et son trafic, en un mail composé d'après le journal et
+copié à la main : quick n'envoie rien.
+
+```
+.head  Rapport mensuel — … copie l'objet et le texte, envoie-les, puis « Marquer comme envoyé ».
+.card  card-head : Du [date] au [date] · « Dernier envoi : jusqu'au <date> » … « 6 gardées sur 8 »
+   ul.mr-list, récent → ancien : [☑] · badge de rubrique (New characters, New guides, Updated pages, Tools, News), badge off « déjà envoyée » · date · [texte de la ligne]
+        dessous l'adresse absolue (un lien), ou « sans lien »
+   .empty « Aucune entrée publiée sur cette période. », ou « Aucun envoi connu sur ce poste : choisis le début de la période. »
+.card.pad  « Site traffic (last 30 days) » [Lire chez Cloudflare] (ghost sm) : [Visites] [Pages vues] [Pages les plus vues…] [LCP P75] [☑ robots exclus] ; dessous d'où viennent les chiffres ; un champ vide est omis
+.card.pad  [Objet] [Copier l'objet] ; [Texte] (textarea, chasse fixe) ; rouge : « À retirer avant de copier : … » ; avis : les caractères hors ASCII
+   [Copier le texte] (primary) [Marquer comme envoyé] · badge warn « retouché à la main » [Refaire d'après les entrées]
+```
+
+`GET /api/monthly-report/state` rend toutes les entrées publiées (ni brouillon,
+ni date à venir) avec leur texte, leur rubrique et leur adresse, le jour UTC
+et le dernier envoi ; la page filtre la période et compose le mail
+(`ui/monthly-report.mjs`, pur, testé). Écartées d'office : `news`, `fix`, une
+entrée déjà partie, une entrée qui porte un mot interdit. La période va du
+dernier jour couvert, COMPRIS, à aujourd'hui. Toutes les puces d'une entrée sont
+reprises. La ponctuation est ramenée à l'ASCII (tirets longs, apostrophes
+courbes), à la copie aussi. Un mot écarté des textes publics dans l'objet ou le
+texte éteint les deux boutons de copie. Le
+texte retouché à la main n'est plus réécrit par les entrées tant que
+« Refaire » n'est pas cliqué. « Lire chez Cloudflare »
+(`GET /api/monthly-report/traffic`, une lecture réelle, sur ce clic seulement)
+remplit les champs, qui restent à retoucher ; éteint, avec les noms de ce qui
+manque, sans les trois `CLOUDFLARE_*` de `.env.local`. Robots compris (l'API a
+refusé de les exclure), la case se décoche et le mail ne dit plus « bots
+excluded ». « Marquer comme envoyé » confirme, puis écrit la
+FIN de la période (« au », pas le jour du clic) et les entrées gardées dans
+`.quick/monthly-report.json` (local à chaque PC, hors de git) : ni commit, ni
+envoi. Une clé `subject` posée à la main dans ce fichier remplace le début de
+l'objet.
 
 ## Le picker de héros (`ui/hero-picker.mjs`, lot C11)
 

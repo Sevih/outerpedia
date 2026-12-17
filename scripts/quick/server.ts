@@ -11,7 +11,8 @@
  * un effet (son nom, sa description, son icône, sa famille — ou en créer un),
  * tenir la fiche d'un perso (rangs, rôle, paliers, priorité de skills, tags),
  * câbler les chips de skills d'un monstre (ceux des guides d'abord), tenir
- * le journal du site (le changelog, par gabarits), lire une table brute du jeu
+ * le journal du site (le changelog, par gabarits), composer d'après lui le
+ * rapport mensuel (à copier, rien ne part), lire une table brute du jeu
  * (« Tables du jeu »), éditer un guide de boss (« Guides » : ses textes
  * dans les six langues, son combat, ses versions — la date du guide re-datée
  * avant le commit), relire l'extraction cible par cible et l'accepter
@@ -36,7 +37,8 @@
  * YOUTUBE_API_KEY l'ajout d'une vidéo (Fiche perso, Guides) ne cherche ni ne résout plus rien, sans DISCORD_BOT_TOKEN
  * l'onglet Discord rédige et prévisualise mais n'envoie pas, et n'importe pas
  * les anciens résumés (cf. `discord.ts`), sans DEEPL_API_KEY ni ANTHROPIC_API_KEY
- * « Traduire » (Gear reco, Journal du site) répond qu'il n'a pas de clé.
+ * « Traduire » (Gear reco, Journal du site) répond qu'il n'a pas de clé, sans
+ * CLOUDFLARE_* le trafic du rapport mensuel se saisit à la main.
  *
  * DÉJÀ LANCÉ : le port est tenu par l'instance précédente, on se contente
  * d'ouvrir le navigateur dessus. Double-cliquer l'icône deux fois ne crée donc
@@ -185,6 +187,8 @@ import { guideBattle } from './guide-battle';
 import { BENCH_MESSAGE, benchRefusal, isBench, withBench } from './bench';
 import { buildInlineRefs } from '@/lib/admin/inline-refs';
 import { patchPostsReader } from './patch-posts';
+import { monthlyReportState, markSent } from './monthly-report';
+import { cloudflareConfig, siteTraffic } from './cloudflare';
 import {
   PORT_RETRY_MS,
   createGestures,
@@ -675,6 +679,29 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     await stream(res, (report) =>
       withGit(saveChangelogList(list, strings(changed), CHANGELOG_DEPS, report)),
     );
+    return;
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/monthly-report/state') {
+    // Les entrées publiées du journal, prêtes pour le mail, et le dernier envoi.
+    json(res, monthlyReportState());
+    return;
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/monthly-report/traffic') {
+    // Une lecture RÉELLE chez Cloudflare, sur un clic seulement. Jamais le jeton.
+    try {
+      json(res, await siteTraffic(cloudflareConfig(process.env)));
+    } catch (e: unknown) {
+      json(res, { error: e instanceof Error ? e.message : String(e) }, 502);
+    }
+    return;
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/monthly-report/sent') {
+    // N'écrit que `.quick/monthly-report.json` : ni commit, ni envoi.
+    const b = await body<{ to?: unknown; ids?: unknown } | null>(req).catch(() => null);
+    json(res, markSent(b?.to, strings(b?.ids)));
     return;
   }
 

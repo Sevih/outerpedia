@@ -4,7 +4,14 @@
  * le quick de sevih ne change en rien.
  */
 import { describe, expect, it } from 'vitest';
-import { BENCH_BLOCKED, BENCH_MESSAGE, benchRefusal, isBench, withBench } from './bench';
+import {
+  BENCH_BLOCKED,
+  BENCH_BLOCKED_READS,
+  BENCH_MESSAGE,
+  benchRefusal,
+  isBench,
+  withBench,
+} from './bench';
 
 const BENCH = { QUICK_BENCH: '1' };
 
@@ -59,6 +66,14 @@ describe('bench — quick de banc', () => {
     }
     expect(benchRefusal('GET', '/api/push', BENCH)).toBeNull();
     expect(benchRefusal(undefined, '/api/push', BENCH)).toBeNull();
+  });
+
+  it('refuse les lectures réelles chez Cloudflare, des GET (R-174)', () => {
+    for (const path of Object.keys(BENCH_BLOCKED_READS)) {
+      expect(benchRefusal('GET', path, BENCH), path).toMatch(/Cloudflare/);
+      expect(benchRefusal('GET', path, {}), path).toBeNull();
+    }
+    expect(benchRefusal('GET', '/api/monthly-report/state', BENCH)).toBeNull();
   });
 
   it('sans la variable, rien n’est refusé', () => {

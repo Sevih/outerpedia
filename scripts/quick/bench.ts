@@ -11,6 +11,8 @@
  *   coupons (la liste vit sur R2), bannières et événements (publiés à
  *   l'enregistrement), BD (originaux et staging poussés au dépôt) ;
  * - l'envoi et la modification d'un message Discord.
+ * Les lectures chez Cloudflare (`BENCH_BLOCKED_READS`) y sont refusées aussi : des
+ * GET, mais des appels réels, sous le vrai jeton (R-174).
  * La garde ne suppose rien des clés : quick lit le `.env.local` du dossier d'où
  * il est lancé (`loadEnvLocal`). Un worktree de chantier n'en a pas, mais un
  * banc lancé depuis le dépôt principal lit le sien, vraies clés comprises (R2,
@@ -44,6 +46,11 @@ export const BENCH_BLOCKED: Readonly<Record<string, string>> = {
   '/api/discord/edit': `${PREFIX} : rien ne part sur Discord d’ici — ${FROM_MAIN}`,
 };
 
+/** Les GET refusés de même : ils appellent un service réel. */
+export const BENCH_BLOCKED_READS: Readonly<Record<string, string>> = {
+  '/api/monthly-report/traffic': `${PREFIX} : pas de lecture réelle chez Cloudflare d’ici — ${FROM_MAIN}`,
+};
+
 /** Le quick tourne-t-il en banc ? `1` seulement : une valeur vide ou `0` ne l'active pas. */
 export const isBench = (env: BenchEnv = process.env): boolean => env.QUICK_BENCH?.trim() === '1';
 
@@ -53,9 +60,10 @@ export function benchRefusal(
   pathname: string,
   env: BenchEnv = process.env,
 ): string | null {
-  if (!isBench(env) || method !== 'POST') return null;
+  const blocked = method === 'POST' ? BENCH_BLOCKED : method === 'GET' ? BENCH_BLOCKED_READS : null;
+  if (!isBench(env) || !blocked) return null;
   const path = pathname.replace(/\/+$/, '');
-  return Object.hasOwn(BENCH_BLOCKED, path) ? BENCH_BLOCKED[path] : null;
+  return Object.hasOwn(blocked, path) ? blocked[path] : null;
 }
 
 /**

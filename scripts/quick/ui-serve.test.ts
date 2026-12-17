@@ -17,6 +17,7 @@ const TABS = [
   'banners',
   'events',
   'changelog',
+  'monthly-report',
   'comics',
   'ranks',
   'gamedata',
@@ -39,7 +40,7 @@ const shell = (): string => readFileSync(resolve(UI, 'index.html'), 'utf8');
 
 /**
  * Les fenêtres happy-dom qu'un test ouvre, FERMÉES après lui : ce fichier
- * tourne dans UN processus, et une page assemblée (dix-sept onglets) reste en
+ * tourne dans UN processus, et une page assemblée (dix-huit onglets) reste en
  * mémoire tant que sa fenêtre est ouverte — à la trois-centième page, le tas
  * de Node (4 Go) débordait (12/10, lot F23 : sept pages de plus suffisaient).
  */
@@ -123,7 +124,7 @@ describe('assemblePage — la coquille et ses onglets', () => {
     expect(() => assemblePage('<!-- @tab a -->', () => '<!-- @tab b -->')).toThrow(/illisible/);
   });
 
-  it('assemble la vraie page : dix-sept sections, plus aucun marqueur', () => {
+  it('assemble la vraie page : dix-huit sections, plus aucun marqueur', () => {
     expect(tabsOf(shell())).toEqual(TABS);
     const page = assemblePage(shell(), readTab);
     expect(page).not.toContain('@tab');
@@ -407,6 +408,7 @@ describe('shot — la page que le banc de captures photographie', () => {
       '/api/banners',
       '/api/events',
       '/api/changelog',
+      '/api/monthly-report/sent',
       '/api/translate',
       '/api/gear-reco/translate',
       '/api/comics',
@@ -9127,6 +9129,7 @@ describe('Bannières — la page, sur le vrai markup', () => {
       ['banners', 'Bannières'],
       ['events', 'Événements'],
       ['changelog', 'Journal du site'],
+      ['monthly-report', 'Rapport mensuel'],
       ['comics', '4-comics'],
       ['discord', 'Discord'],
     ]);
@@ -9783,6 +9786,7 @@ describe('Événements — la page, sur le vrai markup', () => {
       ['banners', 'Bannières'],
       ['events', 'Événements'],
       ['changelog', 'Journal du site'],
+      ['monthly-report', 'Rapport mensuel'],
       ['comics', '4-comics'],
       ['discord', 'Discord'],
     ]);
@@ -10499,6 +10503,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
       ['banners', 'Bannières'],
       ['events', 'Événements'],
       ['changelog', 'Journal du site'],
+      ['monthly-report', 'Rapport mensuel'],
       ['comics', '4-comics'],
       ['discord', 'Discord'],
     ]);

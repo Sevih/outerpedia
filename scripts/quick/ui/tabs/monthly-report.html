@@ -1,0 +1,68 @@
+<section id="tab-monthly-report" hidden>
+  <div class="head">
+    <h2>Rapport mensuel</h2>
+    <p class="hint">
+      Les nouveautés du site et son trafic, en un mail à copier. Quick n'envoie rien : copie l'objet
+      et le texte, envoie-les, puis « Marquer comme envoyé » : la période suivante repart de là.
+    </p>
+  </div>
+
+  <div class="card" aria-label="Entrées du mail">
+    <div class="card-head">
+      <label for="mr-from">Du</label><input id="mr-from" class="w-date" type="date" />
+      <label for="mr-to">au</label><input id="mr-to" class="w-date" type="date" />
+      <span class="lbl" id="mr-last"></span>
+      <span class="mr-count" id="mr-count"></span>
+    </div>
+    <ul class="mr-list" id="mr-list"></ul>
+    <div class="empty" id="mr-empty" hidden>Aucune entrée publiée sur cette période.</div>
+  </div>
+
+  <div class="card pad" aria-label="Trafic du site">
+    <div class="actions">
+      <strong>Site traffic (last 30 days)</strong>
+      <button class="btn ghost sm" id="mr-read" disabled>Lire chez Cloudflare</button>
+    </div>
+    <div class="form">
+      <div class="field">
+        <label for="mr-visits">Visites</label
+        ><input id="mr-visits" class="w-code" placeholder="42.5k" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="mr-views">Pages vues</label
+        ><input id="mr-views" class="w-code" placeholder="251,000" autocomplete="off" />
+      </div>
+      <div class="field grow">
+        <label for="mr-top">Pages les plus vues (séparées par des virgules)</label
+        ><input id="mr-top" placeholder="Tier List, Characters" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="mr-lcp">LCP P75 (s)</label
+        ><input id="mr-lcp" class="w-qty" placeholder="1.9" autocomplete="off" />
+      </div>
+      <label class="check"><input id="mr-nobots" type="checkbox" checked /> robots exclus</label>
+    </div>
+    <p class="hint" id="mr-read-note"></p>
+    <p class="hint" id="mr-traffic-note"></p>
+  </div>
+
+  <div class="card pad" aria-label="Le mail">
+    <div class="form">
+      <div class="field grow">
+        <label for="mr-subject">Objet</label><input id="mr-subject" autocomplete="off" />
+      </div>
+      <button class="btn ghost" id="mr-copy-subject">Copier l'objet</button>
+    </div>
+    <div class="field">
+      <label for="mr-body">Texte</label><textarea id="mr-body" spellcheck="false"></textarea>
+    </div>
+    <p class="mr-ko" id="mr-forbidden" role="alert" hidden></p>
+    <p class="hint" id="mr-exotic"></p>
+    <div class="actions">
+      <button class="btn primary" id="mr-copy">Copier le texte</button>
+      <button class="btn ghost" id="mr-sent">Marquer comme envoyé</button>
+      <span class="badge warn" id="mr-edited" hidden>retouché à la main</span>
+      <button class="btn ghost sm" id="mr-redo" hidden>Refaire d'après les entrées</button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+/* Onglet « Rapport mensuel » : les entrées de la période, une par ligne, et le mail. */
+#tab-monthly-report .mr-count {
+  margin-left: auto;
+}
+#tab-monthly-report .mr-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#tab-monthly-report .mr-list li {
+  display: grid;
+  grid-template-columns: auto auto 11ch minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+#tab-monthly-report .mr-list li:last-child {
+  border-bottom: 0;
+}
+#tab-monthly-report .mr-list .mr-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+#tab-monthly-report .mr-list li.off .mr-text {
+  color: var(--content-muted);
+}
+#tab-monthly-report .mr-text {
+  width: 100%;
+}
+#tab-monthly-report .mr-url {
+  grid-column: 4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+#tab-monthly-report #mr-body {
+  width: 100%;
+  min-height: 420px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+#tab-monthly-report .mr-ko {
+  margin: 0;
+  color: var(--danger);
+}
+@media (max-width: 700px) {
+  #tab-monthly-report .mr-list li {
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+  #tab-monthly-report .mr-text,
+  #tab-monthly-report .mr-url {
+    grid-column: 1 / -1;
+  }
+}
