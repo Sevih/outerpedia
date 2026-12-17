@@ -1001,7 +1001,9 @@ envoi.
 
 Le PDF (`POST /api/monthly-report/pdf`) reprend les chiffres de la dernière
 LECTURE, jamais les champs retouchés, et les entrées gardées : sans lecture, le
-bouton est éteint. Une page A4 blanche (`report-html.ts`) : bandeau du site,
+bouton est éteint. Retouché à la main, le mail peut donc en différer : la page le
+dit. Un changement pendant l'impression périme le PDF, un seul s'imprime à la
+fois. Des pages A4 blanches (`report-html.ts`), deux d'ordinaire : bandeau du site,
 trois chiffres clés, la courbe des visites par jour, les pages vues par langue,
 pays et appareil, les pages les plus vues, les Web Vitals jugés, les nouveautés.
 Une seule teinte de données, `#0284c7` (l'accent du site est trop pâle sur du

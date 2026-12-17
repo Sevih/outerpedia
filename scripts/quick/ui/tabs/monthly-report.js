@@ -22,6 +22,9 @@ let edited = false;
 let subjectTouched = false;
 // Le PDF reprend les chiffres LUS, pas les champs : sans lecture, pas de PDF.
 let reportRead = false;
+let printing = false;
+// Augmenté à chaque changement de l'écran : un PDF imprimé avant l'un d'eux ne vaut plus (R-178).
+let screen = 0;
 
 const TRAFFIC = { visits: 'mr-visits', views: 'mr-views', top: 'mr-top', lcp: 'mr-lcp' };
 const sectionTitle = (id) => MAIL_SECTIONS.find((s) => s.id === id)?.title ?? id;
@@ -61,10 +64,11 @@ function renderMail() {
 
 /** Le PDF fait ne vaut plus pour ce qui est à l'écran. */
 function renderPdf() {
-  $('mr-pdf').disabled = !reportRead;
+  screen++;
+  $('mr-pdf').disabled = !reportRead || printing;
   $('mr-pdf-link').hidden = true;
   $('mr-pdf-note').textContent = reportRead
-    ? 'Les chiffres lus, pas les champs retouchés ; les entrées gardées.'
+    ? 'Les chiffres lus et les entrées gardées : ce qui est retouché à la main dans les champs ou dans le mail n’y est pas.'
     : 'Lis d’abord les chiffres chez Cloudflare.';
 }
 
@@ -182,11 +186,18 @@ $('mr-pdf').onclick = async () => {
   const entries = rows()
     .filter((e) => e.keep)
     .map(({ section, text, url }) => ({ section, text, url }));
-  const btn = $('mr-pdf');
-  btn.disabled = true;
+  printing = true;
+  renderPdf();
+  renderChecks();
+  const asked = screen;
   const out = await post('/api/monthly-report/pdf', { to, entries });
-  btn.disabled = false;
+  printing = false;
+  $('mr-pdf').disabled = !reportRead;
   if (!out.ok) return;
+  if (asked !== screen) {
+    $('mr-pdf-note').textContent = 'Le contenu a changé pendant l’impression : refais le PDF.';
+    return;
+  }
   $('mr-pdf-link').href = `/api/monthly-report/pdf?month=${out.month}`;
   $('mr-pdf-link').hidden = false;
   renderChecks();
