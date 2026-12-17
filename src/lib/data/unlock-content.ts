@@ -86,6 +86,9 @@ const CLEAR_FLOOR: Record<Lang, (floor: string, mode: string) => string> = {
   zh: (floor, mode) => `通关${mode}${floor}`,
 };
 
+/** Stage cité par un `lockText`, dans toutes les langues : « [3-8. Tree of Sephirot] ». */
+const CITES_STAGE = /\d+-\d+/;
+
 /** Floor requis en texte ; '' quand le donjon n'en finit pas un, ou sans nom. */
 function floorText(r: UnlockRequirement, lang: Lang): string {
   if (!r.floor) return '';
@@ -103,12 +106,14 @@ function floorText(r: UnlockRequirement, lang: Lang): string {
  * origine coexistent, chacune dit son mode entre parenthèses (« S1-1-3 "Securing
  * Parts (2)" (Story) or S1-1-3 "A Knight Appears" (Origin Story) »).
  *
- * Deux cas où le nom du donjon ne dit rien au joueur :
+ * Deux cas où le donjon de la table ne dit pas la condition au joueur :
  *  - `floor` (IRREGULAR_CHASE) : le Floor à finir, pas la coordonnée du nœud ;
- *  - aucun stage ni Floor, mais un `lockText` (ADVENTURE_LICENSE, sur le scénario
- *    de lobby « Monad Gate: Epilogue 2 ») : la phrase de l'écran de verrouillage,
- *    sans son point final, le tag se lisant au milieu d'une phrase. Ailleurs
- *    `lockText` est ignoré : le stage et son titre sont plus précis.
+ *  - un `lockText` qui ne cite AUCUN stage : c'est lui qui énonce la condition
+ *    (PVE_TOWER_HARD : finir Skyward Tower 100F, alors que la table pointe
+ *    S1-3-11, R-184 ; ADVENTURE_LICENSE : son scénario de lobby « Monad Gate:
+ *    Epilogue 2 »). On rend la phrase de l'écran de verrouillage, sans son point
+ *    final, le tag se lisant au milieu d'une phrase. Un `lockText` qui cite un
+ *    stage est ignoré : il ne donne que la première des conditions.
  *
  * `undefined` : ContentType inconnu ou sans condition lisible (le tag s'affiche
  * alors en rouge).
@@ -116,10 +121,8 @@ function floorText(r: UnlockRequirement, lang: Lang): string {
 export function unlockConditionText(contentType: string, lang: Lang): string | undefined {
   const entry = getUnlockEntry(contentType.trim());
   if (!entry) return undefined;
-  if (!entry.requirements.some((r) => r.stage || r.floor)) {
-    const lock = lRec(entry.lockText, lang).trim();
-    if (lock) return lock.replace(/[.。]$/, '');
-  }
+  const lock = lRec(entry.lockText, lang).trim();
+  if (lock && !CITES_STAGE.test(lock)) return lock.replace(/[.。]$/, '');
   const [open, close] = QUOTES[lang];
   const mixed = new Set(entry.requirements.map((r) => r.mode).filter(Boolean)).size > 1;
   const parts = entry.requirements

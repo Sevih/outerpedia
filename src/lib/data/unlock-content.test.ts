@@ -101,18 +101,31 @@ describe('unlockConditionText — la condition en texte, pour le tag {U/…}', (
     expect(unlockConditionText('NOPE', 'en')).toBeUndefined();
   });
 
-  it('ADVENTURE_LICENSE : la phrase de l’écran de verrouillage, sans point final', () => {
-    const { lockText } = getUnlockEntry('ADVENTURE_LICENSE')!;
-    for (const lang of ['en', 'fr', 'es', 'jp', 'kr', 'zh'] as const) {
-      const text = unlockConditionText('ADVENTURE_LICENSE', lang)!;
-      expect(text, lang).not.toMatch(/[.。]$/);
-      expect([`${text}.`, `${text}。`], lang).toContain(lockText![lang]);
-    }
+  it.each(['ADVENTURE_LICENSE', 'PVE_TOWER_HARD'])(
+    '%s : la phrase de l’écran de verrouillage, sans point final',
+    (type) => {
+      const { lockText } = getUnlockEntry(type)!;
+      for (const lang of ['en', 'fr', 'es', 'jp', 'kr', 'zh'] as const) {
+        const text = unlockConditionText(type, lang)!;
+        expect(text, lang).not.toMatch(/[.。]$/);
+        // Le jeu oublie parfois le point final (fr et es de PVE_TOWER_HARD).
+        expect([text, `${text}.`, `${text}。`], lang).toContain(lockText![lang]);
+      }
+    },
+  );
+
+  it('PVE_TOWER_HARD : Skyward Tower 100F, pas le stage de la table (R-184)', () => {
+    expect(getUnlockEntry('PVE_TOWER_HARD')!.requirements[0].stage).toBeTruthy();
+    expect(unlockConditionText('PVE_TOWER_HARD', 'en')).toBe(
+      'Unlocks upon clearing Skyward Tower 100F on Normal difficulty',
+    );
   });
 
-  it('un stage lisible l’emporte sur `lockText`', () => {
-    const both = ENTRIES.find((e) => e.lockText && e.requirements[0]?.stage)!;
-    expect(unlockConditionText(both.contentType, 'en')).toContain(both.requirements[0].stage);
+  it('un `lockText` qui cite un stage cède la place aux conditions de la table', () => {
+    for (const lang of ['en', 'jp'] as const) {
+      const text = unlockConditionText('PVE_TOWER', lang);
+      for (const r of getUnlockEntry('PVE_TOWER')!.requirements) expect(text).toContain(r.stage);
+    }
   });
 
   it('IRREGULAR_CHASE : le Floor à finir, jamais la coordonnée du nœud', () => {
