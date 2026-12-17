@@ -20,6 +20,8 @@ let periodTouched = false;
 // Le mail retouché à la main n'est plus réécrit : « Refaire » le rend aux entrées.
 let edited = false;
 let subjectTouched = false;
+// Le PDF reprend les chiffres LUS, pas les champs : sans lecture, pas de PDF.
+let reportRead = false;
 
 const TRAFFIC = { visits: 'mr-visits', views: 'mr-views', top: 'mr-top', lcp: 'mr-lcp' };
 const sectionTitle = (id) => MAIL_SECTIONS.find((s) => s.id === id)?.title ?? id;
@@ -53,7 +55,17 @@ function renderMail() {
   $('mr-traffic-note').textContent = unread.length
     ? `Nombre illisible, omis du mail : ${unread.map(([label]) => label).join(', ')}.`
     : 'Un champ vide est omis du mail.';
+  renderPdf();
   renderChecks();
+}
+
+/** Le PDF fait ne vaut plus pour ce qui est à l'écran. */
+function renderPdf() {
+  $('mr-pdf').disabled = !reportRead;
+  $('mr-pdf-link').hidden = true;
+  $('mr-pdf-note').textContent = reportRead
+    ? 'Les chiffres lus, pas les champs retouchés ; les entrées gardées.'
+    : 'Lis d’abord les chiffres chez Cloudflare.';
 }
 
 /** Ce qui interdit la copie, ce qui n'est qu'un avis, et l'état « retouché ». */
@@ -145,10 +157,11 @@ $('mr-read').onclick = async () => {
   btn.classList.add('busy');
   try {
     const read = await getJson('/api/monthly-report/traffic');
+    reportRead = true;
     for (const [k, v] of Object.entries(trafficFields(read))) $(TRAFFIC[k]).value = v;
     $('mr-nobots').checked = read.botsExcluded;
     $('mr-read-note').textContent =
-      'Lu chez Cloudflare : 30 derniers jours, ' +
+      `Lu chez Cloudflare : du ${read.from} au ${read.to}, ` +
       (read.botsExcluded
         ? 'robots exclus'
         : 'robots COMPRIS (l’API a refusé de les exclure : le mail ne dit plus « bots excluded »)') +
@@ -160,6 +173,20 @@ $('mr-read').onclick = async () => {
     btn.disabled = false;
     btn.classList.remove('busy');
   }
+};
+$('mr-pdf').onclick = async () => {
+  if (!data) return;
+  const to = $('mr-to').value || data.today;
+  const entries = rows()
+    .filter((e) => e.keep)
+    .map(({ section, text, url }) => ({ section, text, url }));
+  const btn = $('mr-pdf');
+  btn.disabled = true;
+  const out = await post('/api/monthly-report/pdf', { to, entries });
+  btn.disabled = false;
+  if (!out.ok) return;
+  $('mr-pdf-link').href = `/api/monthly-report/pdf?month=${out.month}`;
+  $('mr-pdf-link').hidden = false;
 };
 $('mr-subject').oninput = () => {
   subjectTouched = true;
@@ -216,7 +243,7 @@ $('mr-sent').onclick = async () => {
   data.sent = out.sent;
   kept.clear();
   texts.clear();
-  periodTouched = edited = subjectTouched = false;
+  periodTouched = edited = subjectTouched = reportRead = false;
   for (const id of Object.values(TRAFFIC)) $(id).value = '';
   $('mr-nobots').checked = true;
   $('mr-read-note').textContent = '';

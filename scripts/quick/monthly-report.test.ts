@@ -202,17 +202,17 @@ describe('chiffres lus chez Cloudflare', () => {
     const f = trafficFields({
       visits: 42500,
       views: 251000,
-      top: ['/', '/characters'],
-      lcpMs: 1940,
+      pages: [{ name: 'Home' }, { name: 'Rock, Paper' }],
+      vitals: { lcp: 1940 },
     });
     expect(f).toEqual({
       visits: '42,500',
       views: '251,000',
-      top: 'Home, /characters',
+      top: 'Home, Rock Paper',
       lcp: '1.9',
     });
     expect(trafficLines(f)).toHaveLength(3);
-    expect(trafficFields({ visits: null, views: null, top: [], lcpMs: null })).toEqual({
+    expect(trafficFields({ visits: null, views: null, pages: [], vitals: { lcp: null } })).toEqual({
       visits: '',
       views: '',
       top: '',

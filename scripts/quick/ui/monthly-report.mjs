@@ -123,14 +123,18 @@ export function trafficLines({ visits = '', views = '', top = '', lcp = '' }) {
 /**
  * Les chiffres lus chez Cloudflare, tels qu'on les taperait dans les champs ;
  * vide pour ce qui n'a pas été mesuré.
- * @param {{ visits: number | null, views: number | null, top: string[], lcpMs: number | null }} read
+ * @param {{ visits: number | null, views: number | null, pages: readonly { name: string }[], vitals: { lcp: number | null } }} read
  */
-export function trafficFields({ visits, views, top, lcpMs }) {
+export function trafficFields({ visits, views, pages, vitals }) {
   return {
     visits: visits === null ? '' : count(visits),
     views: views === null ? '' : count(views),
-    top: top.map((path) => (path === '/' ? 'Home' : path)).join(', '),
-    lcp: lcpMs === null ? '' : (lcpMs / 1000).toFixed(1),
+    // La virgule sépare les pages dans le champ : un nom qui en porte une la perd.
+    top: pages
+      .slice(0, 5)
+      .map((p) => p.name.replace(/,/g, ''))
+      .join(', '),
+    lcp: vitals.lcp === null ? '' : (vitals.lcp / 1000).toFixed(1),
   };
 }
 
@@ -140,12 +144,19 @@ export function trafficFields({ visits, views, top, lcpMs }) {
  * @param {string} [start]
  */
 export function mailSubject(date, start) {
-  const month = new Intl.DateTimeFormat('en-US', {
+  return `${start || 'Outerpedia: monthly update'} (${monthLabel(date)})`;
+}
+
+/**
+ * `2026-12-31` : « December 2026 ».
+ * @param {string} date
+ */
+export function monthLabel(date) {
+  return new Intl.DateTimeFormat('en-US', {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${date}T00:00:00Z`));
-  return `${start || 'Outerpedia: monthly update'} (${month})`;
 }
 
 /**

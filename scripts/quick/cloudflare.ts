@@ -148,35 +148,3 @@ export async function rumRead(
     return { data: await run(''), botsExcluded: false };
   }
 }
-
-/** Le trafic des 30 derniers jours, pour le rapport mensuel. */
-export interface SiteTraffic {
-  visits: number | null;
-  views: number | null;
-  /** Les chemins les plus vus, toutes langues confondues (la langue est un sous-domaine). */
-  top: string[];
-  lcpMs: number | null;
-  botsExcluded: boolean;
-}
-
-export async function siteTraffic(
-  config: CloudflareConfig,
-  opts?: { now?: Date; fetcher?: Fetch },
-): Promise<SiteTraffic> {
-  const { data, botsExcluded } = await rumRead(
-    config,
-    (filter) => `
-      total: rumPageloadEventsAdaptiveGroups(limit: 1, filter: ${filter(30)}) { count sum { visits } }
-      top: rumPageloadEventsAdaptiveGroups(limit: 5, orderBy: [count_DESC], filter: ${filter(30)}) { count dimensions { requestPath } }
-      vitals: rumWebVitalsEventsAdaptiveGroups(limit: 1, filter: ${filter(30)}) { quantiles { largestContentfulPaintP75 } }`,
-    opts,
-  );
-  const total = data.total?.[0];
-  return {
-    visits: num(total?.sum?.visits),
-    views: num(total?.count),
-    top: (data.top ?? []).map((r) => String(r.dimensions?.requestPath ?? '')).filter(Boolean),
-    lcpMs: micros(data.vitals?.[0]?.quantiles?.largestContentfulPaintP75),
-    botsExcluded,
-  };
-}

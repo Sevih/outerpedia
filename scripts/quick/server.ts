@@ -189,7 +189,9 @@ import { BENCH_MESSAGE, benchRefusal, isBench, withBench } from './bench';
 import { buildInlineRefs } from '@/lib/admin/inline-refs';
 import { patchPostsReader } from './patch-posts';
 import { monthlyReportState, markSent } from './monthly-report';
-import { cloudflareConfig, cloudflareMissing, siteTraffic } from './cloudflare';
+import { cloudflareConfig, cloudflareMissing } from './cloudflare';
+import { siteReport, type Report as TrafficReport } from './report-data';
+import { makeReport, reportPath } from './report-pdf';
 import { parseVitalsQuery, webVitals } from './web-vitals';
 import {
   PORT_RETRY_MS,
@@ -335,6 +337,9 @@ const json = (res: ServerResponse, data: unknown, status = 200): void => {
   res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(data));
 };
+
+/** Les chiffres du rapport mensuel, tels que lus en dernier : le PDF dit les mêmes que le mail. */
+let lastReport: TrafficReport | null = null;
 
 /**
  * Les gestes en cours : chaque `stream()` y compte le sien, sous sa route.
@@ -693,10 +698,32 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
   if (req.method === 'GET' && url.pathname === '/api/monthly-report/traffic') {
     // Une lecture RÉELLE chez Cloudflare, sur un clic seulement. Jamais le jeton.
     try {
-      json(res, await siteTraffic(cloudflareConfig(process.env)));
+      lastReport = await siteReport(cloudflareConfig(process.env));
+      json(res, lastReport);
     } catch (e: unknown) {
       json(res, { error: e instanceof Error ? e.message : String(e) }, 502);
     }
+    return;
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/monthly-report/pdf') {
+    // N'écrit que `.quick/reports/` ; les chiffres sont ceux de la dernière
+    // lecture, jamais ceux que la page enverrait.
+    const b = await body<{ to?: unknown; entries?: unknown } | null>(req).catch(() => null);
+    json(res, await makeReport(lastReport, b ?? {}));
+    return;
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/monthly-report/pdf') {
+    const month = url.searchParams.get('month') ?? '';
+    const file = reportPath(month);
+    if (!file || !existsSync(file)) return json(res, { error: 'rapport inconnu' }, 404);
+    res.writeHead(200, {
+      'content-type': 'application/pdf',
+      'content-disposition': `attachment; filename="outerpedia-report-${month}.pdf"`,
+      'cache-control': 'no-store',
+    });
+    res.end(readFileSync(file));
     return;
   }
 

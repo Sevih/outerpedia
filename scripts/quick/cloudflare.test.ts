@@ -4,7 +4,7 @@ import {
   cloudflareConfig,
   cloudflareGraphql,
   cloudflareMissing,
-  siteTraffic,
+  rumRead,
   type Fetch,
 } from './cloudflare';
 
@@ -87,54 +87,33 @@ describe('cloudflareGraphql', () => {
   });
 });
 
-describe('siteTraffic', () => {
-  const DATA = {
-    total: [{ count: 251000, sum: { visits: '42500' } }],
-    top: [
-      { count: 9, dimensions: { requestPath: '/' } },
-      { count: 5, dimensions: { requestPath: '/characters' } },
-    ],
-    vitals: [{ quantiles: { largestContentfulPaintP75: 1_912_345 } }],
-  };
+describe('rumRead', () => {
+  const read = (fetcher: Fetch) =>
+    rumRead(CONFIG, (filter) => `total: X(filter: ${filter(30)}) { count }`, { now: NOW, fetcher });
 
-  it('30 jours pleins, robots exclus, les microsecondes en millisecondes', async () => {
-    const fetcher = server(account(DATA));
-    expect(await siteTraffic(CONFIG, { now: NOW, fetcher })).toEqual({
-      visits: 42500,
-      views: 251000,
-      top: ['/', '/characters'],
-      lcpMs: 1912,
-      botsExcluded: true,
-    });
+  it('filtre le site, la période et les robots ; le jeton n’est pas dans la requête', async () => {
+    const fetcher = server(account({ total: [{ count: 1 }] }));
+    expect(await read(fetcher)).toEqual({ data: { total: [{ count: 1 }] }, botsExcluded: true });
     const { query, variables } = sent(fetcher);
     expect(variables).toEqual({ account: 'acc', site: 'tag' });
-    expect(query.match(/bot: 0/g)).toHaveLength(3);
-    expect(query).toContain('datetime_geq: "2026-11-20T08:00:00Z"');
-    expect(query).toContain('datetime_leq: "2026-12-20T08:00:00Z"');
+    expect(query).toContain(
+      'siteTag: $site, datetime_geq: "2026-11-20T08:00:00Z", datetime_leq: "2026-12-20T08:00:00Z", bot: 0 }',
+    );
     expect(query).not.toContain('SECRET');
   });
 
   it('filtre des robots refusé : relu sans, et le dit ; un autre refus remonte', async () => {
-    const fetcher = server(refusal('unknown arg bot'), account(DATA));
-    expect((await siteTraffic(CONFIG, { now: NOW, fetcher })).botsExcluded).toBe(false);
+    const fetcher = server(refusal('unknown arg bot'), account({}));
+    expect((await read(fetcher)).botsExcluded).toBe(false);
     expect(sent(fetcher, 1).query).not.toContain('bot');
 
     const denied = server(refusal('not authorized for that account'));
-    await expect(siteTraffic(CONFIG, { fetcher: denied })).rejects.toThrow(/not authorized/);
+    await expect(read(denied)).rejects.toThrow(/not authorized/);
     expect(denied).toHaveBeenCalledTimes(1);
   });
 
-  it('rien de mesuré : des nuls, pas des zéros ; compte inconnu : une erreur', async () => {
-    const empty = server(
-      account({ total: [], top: [], vitals: [{ quantiles: { largestContentfulPaintP75: -1 } }] }),
-    );
-    expect(await siteTraffic(CONFIG, { fetcher: empty })).toMatchObject({
-      visits: null,
-      views: null,
-      top: [],
-      lcpMs: null,
-    });
+  it('compte inconnu : une erreur', async () => {
     const none = server(reply({ data: { viewer: { accounts: [] } } }));
-    await expect(siteTraffic(CONFIG, { fetcher: none })).rejects.toThrow(/compte introuvable/);
+    await expect(read(none)).rejects.toThrow(/compte introuvable/);
   });
 });

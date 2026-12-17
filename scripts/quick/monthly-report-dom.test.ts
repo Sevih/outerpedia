@@ -77,6 +77,8 @@ async function page(state: typeof STATE = STATE, traffic: unknown = null) {
       if (path === '/api/monthly-report/state') return answer(state);
       if (path === '/api/monthly-report/sent')
         return answer({ ok: true, log: ['fait'], sent: { date: '2027-01-20', ids: ['new'] } });
+      if (path === '/api/monthly-report/pdf')
+        return answer({ ok: true, log: ['écrit'], month: '2027-01' });
       return answer({});
     }),
   );
@@ -179,21 +181,61 @@ describe('Rapport mensuel — la page', () => {
     const p = await page(STATE, {
       visits: 42500,
       views: 251000,
-      top: ['/', '/tier-list'],
-      lcpMs: 1900,
+      pages: [{ name: 'Home' }, { name: 'Tier List' }],
+      vitals: { lcp: 1900 },
       botsExcluded: false,
+      from: '2026-12-21',
+      to: '2027-01-19',
     });
     expect(p.gets).not.toContain('/api/monthly-report/traffic');
     p.el('mr-read').click();
     await p.settle();
     expect(p.el('mr-visits').value).toBe('42,500');
-    expect(p.el('mr-top').value).toBe('Home, /tier-list');
+    expect(p.el('mr-top').value).toBe('Home, Tier List');
     expect(p.el('mr-body').value).toContain(
       'Site traffic (last 30 days)\n- 42,500 visits and 251,000 page views',
     );
-    expect(p.el('mr-read-note').textContent).toContain('robots COMPRIS');
+    expect(p.el('mr-read-note').textContent).toContain(
+      'du 2026-12-21 au 2027-01-19, robots COMPRIS',
+    );
     p.type(p.el('mr-visits'), '5');
     expect(p.el('mr-body').value).toContain('- 5 visits and');
+  });
+
+  it('le PDF : après une lecture seulement, avec les entrées gardées ; un changement retire le lien', async () => {
+    const p = await page(STATE, {
+      visits: 1,
+      views: 2,
+      pages: [],
+      vitals: { lcp: null },
+      botsExcluded: true,
+      from: '2026-12-21',
+      to: '2027-01-19',
+    });
+    expect(p.el('mr-pdf').disabled).toBe(true);
+    p.el('mr-read').click();
+    await p.settle();
+    expect(p.el('mr-pdf').disabled).toBe(false);
+    p.el('mr-pdf').click();
+    await p.settle();
+    expect(p.posts).toEqual([
+      {
+        path: '/api/monthly-report/pdf',
+        body: {
+          to: '2027-01-20',
+          entries: [
+            { section: 'guides', text: 'Guide new', url: 'https://outerpedia.com/guides/new' },
+          ],
+        },
+      },
+    ]);
+    const link = p.el('mr-pdf-link');
+    expect([link.hidden, link.getAttribute('href')]).toEqual([
+      false,
+      '/api/monthly-report/pdf?month=2027-01',
+    ]);
+    p.type(p.row('new').text, 'Other');
+    expect(link.hidden).toBe(true);
   });
 
   it('une lecture refusée le dit et laisse la saisie ; sans jeton, le bouton est éteint', async () => {

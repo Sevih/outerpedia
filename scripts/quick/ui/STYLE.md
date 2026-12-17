@@ -974,6 +974,7 @@ copié à la main : quick n'envoie rien.
         dessous l'adresse absolue (un lien), ou « sans lien »
    .empty « Aucune entrée publiée sur cette période. », ou « Aucun envoi connu sur ce poste : choisis le début de la période. »
 .card.pad  « Site traffic (last 30 days) » [Lire chez Cloudflare] (ghost sm) : [Visites] [Pages vues] [Pages les plus vues…] [LCP P75] [☑ robots exclus] ; dessous d'où viennent les chiffres ; un champ vide est omis
+   [Faire le PDF] [Télécharger le PDF] (ghost, une fois fait ; retiré au moindre changement) · une ligne : ce que le PDF reprend
 .card.pad  [Objet] [Copier l'objet] ; [Texte] (textarea, chasse fixe) ; rouge : « À retirer avant de copier : … » ; avis : les caractères hors ASCII
    [Copier le texte] (primary) [Marquer comme envoyé] · badge warn « retouché à la main » [Refaire d'après les entrées]
 ```
@@ -996,7 +997,18 @@ refusé de les exclure), la case se décoche et le mail ne dit plus « bots
 excluded ». « Marquer comme envoyé » confirme, puis écrit la
 FIN de la période (« au », pas le jour du clic) et les entrées gardées dans
 `.quick/monthly-report.json` (local à chaque PC, hors de git) : ni commit, ni
-envoi. Une clé `subject` posée à la main dans ce fichier remplace le début de
+envoi.
+
+Le PDF (`POST /api/monthly-report/pdf`) reprend les chiffres de la dernière
+LECTURE, jamais les champs retouchés, et les entrées gardées : sans lecture, le
+bouton est éteint. Une page A4 blanche (`report-html.ts`) : bandeau du site,
+trois chiffres clés, la courbe des visites par jour, les pages vues par langue,
+pays et appareil, les pages les plus vues, les Web Vitals jugés, les nouveautés.
+Une seule teinte de données, `#0284c7` (l'accent du site est trop pâle sur du
+blanc). Imprimé par le navigateur installé, sans tête, dans
+`.quick/reports/<AAAA-MM>.pdf`.
+
+Une clé `subject` posée à la main dans ce fichier remplace le début de
 l'objet.
 
 ## Le picker de héros (`ui/hero-picker.mjs`, lot C11)

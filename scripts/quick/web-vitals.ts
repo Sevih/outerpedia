@@ -7,12 +7,12 @@
  * et les pages les plus vues. La page trie ces pages par lenteur
  * (`ui/web-vitals.mjs`) : trier à la source ferait remonter celles vues une fois.
  */
-import { LANGUAGES, LANGS } from '@/lib/i18n/config';
+import { LANGUAGES, LANGS, type Lang } from '@/lib/i18n/config';
 import { micros, num, rumRead, type CloudflareConfig, type Fetch, type RumRow } from './cloudflare';
 import type { VitalsRow } from './ui/web-vitals.mjs';
 
 const DATASET = 'rumWebVitalsEventsAdaptiveGroups';
-const P75 =
+export const P75 =
   'count quantiles { largestContentfulPaintP75 interactionToNextPaintP75 cumulativeLayoutShiftP75 }';
 /** Les pages lues, les plus vues d'abord. */
 const PAGES = 500;
@@ -35,15 +35,20 @@ export function parseVitalsQuery(params: URLSearchParams): VitalsQuery | null {
   return days === '7' || days === '30' ? { days: days === '7' ? 7 : 30, device, host } : null;
 }
 
-/** La langue d'un hôte : son sous-domaine, l'anglais sur le domaine nu ; sinon l'hôte tel quel. */
-export function hostLabel(host: string): string {
-  const lang = LANGS.find(
+/** La langue d'un hôte du site : son sous-domaine, l'anglais sur le domaine nu ; `null` ailleurs. */
+export const hostLang = (host: string): Lang | null =>
+  LANGS.find(
     (l) => host === [LANGUAGES[l].subdomain, 'outerpedia.com'].filter(Boolean).join('.'),
-  );
+  ) ?? null;
+
+/** Le libellé d'un hôte : sa langue, sinon l'hôte tel quel. */
+export function hostLabel(host: string): string {
+  const lang = hostLang(host);
   return lang ? LANGUAGES[lang].abbrev : host;
 }
 
-const vitalsRow = (row: RumRow | undefined, dimension = ''): VitalsRow => {
+/** Une ligne de Web Vitals, unités converties ; `key` = sa valeur de `dimension`. */
+export const vitalsRow = (row: RumRow | undefined, dimension = ''): VitalsRow => {
   const cls = num(row?.quantiles?.cumulativeLayoutShiftP75);
   return {
     key: dimension ? String(row?.dimensions?.[dimension] ?? '') : '',
