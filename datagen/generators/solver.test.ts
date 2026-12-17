@@ -405,6 +405,8 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         cls: '*',
         element: '*',
         star: '*',
+        // Cadeau préféré (suivi de progression des héros, 17/12/2026).
+        gift: '*',
         ingredients: {
           obj: {
             base: '*',
@@ -427,8 +429,6 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         dmgSec: '*',
         noCrit: '*',
         bestSkill: { obj: { slot: '*', factor: '*' }, opt: { burst: '*', unresolvedHits: '*' } },
-        // Suivi de progression des héros (17/12/2026), à passer dans `obj` à la promotion.
-        gift: '*',
         // Ajout C28 (règle (a), `schema` inchangé).
         rotation: {
           obj: { factorPerTurn: '*', cycle: '*', uses: { obj: { S1: '*', S2: '*', S3: '*' } } },
@@ -713,9 +713,9 @@ const SHAPE_RULE =
 /**
  * Déclarés mais pas encore promus (`datagen:promote --apply`, geste de Sevih) :
  * absents du committé sans casser le test, vérifiés dès qu'ils y sont ; l'entrée
- * part une fois le fichier committé. Suivi de progression des héros (17/12/2026).
+ * part une fois le fichier committé. Vide quand rien n'attend.
  */
-const AWAITING_PROMOTION = new Set(['hero-growth.json', 'chests.json']);
+const AWAITING_PROMOTION = new Set<string>();
 
 describe('moduleOptionGradeOf — rang d’une option de Chaos Module (R-113)', () => {
   it('lit OptionGrade, pas Level : un Rare de niveau 1 rend le rang 6 (A)', () => {

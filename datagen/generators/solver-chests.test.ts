@@ -2,10 +2,10 @@
  * Tests de `chests.json` (contenu des coffres, suivi de progression de gear-solver) :
  *   1. cœurs purs en synthétique : les trois modes, l'or donné contre l'or tiré, les
  *      tirages en plus, la remontée d'un coffre à l'autre, les coffres omis ;
- *   2. invariants sur le fichier committé, dès sa promotion.
+ *   2. invariants sur le fichier committé.
  * Tourne sans `.gamedata`.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import solverEquipment from '../../data/generated/solver/equipment.json';
@@ -180,7 +180,7 @@ describe('buildChests', () => {
 });
 
 const path = resolve('data/generated/solver/chests.json');
-describe.runIf(existsSync(path))('chests.json — invariants (dès sa promotion)', () => {
+describe('chests.json — invariants', () => {
   const chests = (): Record<string, SolverChest> =>
     JSON.parse(readFileSync(path, 'utf8')) as Record<string, SolverChest>;
 

@@ -1,11 +1,11 @@
 /**
  * Tests de `hero-growth.json` (suivi de progression de gear-solver) :
  *   1. cœurs purs en synthétique : limit break, cadeaux réservés ;
- *   2. invariants sur le fichier committé, dès sa promotion, contre les fichiers du
+ *   2. invariants sur le fichier committé, contre les fichiers du
  *      site qui disent la même chose (mêmes tables, même build).
  * Tourne sans `.gamedata`.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import siteGrowth from '../../data/generated/hero-growth.json';
@@ -92,7 +92,7 @@ describe('solverGifts', () => {
 });
 
 const path = resolve('data/generated/solver/hero-growth.json');
-describe.runIf(existsSync(path))('hero-growth.json — invariants (dès sa promotion)', () => {
+describe('hero-growth.json — invariants', () => {
   const file = (): SolverHeroGrowthFile =>
     JSON.parse(readFileSync(path, 'utf8')) as SolverHeroGrowthFile;
   const heroes = Object.entries(

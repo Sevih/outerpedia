@@ -667,6 +667,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,7",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S2",
       "burst": 1,
@@ -1535,6 +1536,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S2",
       "factor": 2140
@@ -2402,6 +2404,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_02",
     "dmgSec": [
       {
         "stat": "spd",
@@ -3090,6 +3093,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S3",
       "factor": 1640
@@ -3772,6 +3776,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S3",
       "factor": 1630
@@ -4639,6 +4644,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S3",
       "factor": 2730
@@ -5321,6 +5327,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -6204,6 +6211,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,3,7",
+    "gift": "present_05",
     "dmgStat": "hp",
     "noCrit": true,
     "bestSkill": {
@@ -6889,6 +6897,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S1",
       "factor": 1650
@@ -7756,6 +7765,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,3,7",
+    "gift": "present_04",
     "dmgSec": [
       {
         "stat": "def",
@@ -8637,6 +8647,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S2",
       "factor": 1750
@@ -9520,6 +9531,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S1",
       "factor": 1502
@@ -10202,6 +10214,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S3",
       "factor": 1670
@@ -10884,6 +10897,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S2",
       "factor": 2038
@@ -11767,6 +11781,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -12634,6 +12649,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,3,7",
+    "gift": "present_04",
     "dmgSec": [
       {
         "stat": "def",
@@ -13403,6 +13419,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S3",
       "factor": 1530
@@ -14085,6 +14102,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S3",
       "factor": 2860
@@ -14968,6 +14986,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S1",
       "factor": 2000
@@ -15666,6 +15685,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -16365,6 +16385,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,13",
+    "gift": "present_05",
     "dmgSec": [
       {
         "stat": "def",
@@ -17256,6 +17277,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S1",
       "factor": 1900
@@ -17954,6 +17976,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "factor": 1550
@@ -18636,6 +18659,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,7",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S2",
       "factor": 2150
@@ -19519,6 +19543,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -20209,6 +20234,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,13",
+    "gift": "present_05",
     "dmgSec": [
       {
         "stat": "hp",
@@ -20897,6 +20923,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S1",
       "factor": 1550
@@ -21595,6 +21622,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S3",
       "factor": 3150
@@ -22462,6 +22490,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S2",
       "factor": 1700
@@ -23144,6 +23173,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,13",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S3",
       "factor": 2490
@@ -24011,6 +24041,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_02",
     "dmgSec": [
       {
         "stat": "spd",
@@ -24884,6 +24915,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S3",
       "factor": 2830
@@ -25751,6 +25783,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S1",
       "factor": 1850
@@ -26618,6 +26651,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,3,7",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S3",
       "factor": 2430
@@ -27501,6 +27535,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -28183,6 +28218,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S1",
       "factor": 1598
@@ -28881,6 +28917,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,7",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S3",
       "factor": 2420
@@ -29571,6 +29608,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S1",
       "factor": 1510
@@ -30454,6 +30492,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,1,7",
+    "gift": "present_02",
     "dmgSec": [
       {
         "stat": "spd",
@@ -31343,6 +31382,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -32210,6 +32250,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,1,7",
+    "gift": "present_03",
     "dmgSec": [
       {
         "stat": "spd",
@@ -32914,6 +32955,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,13",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -33612,6 +33654,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -34311,6 +34354,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S3",
       "factor": 3180
@@ -35001,6 +35045,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S3",
       "factor": 2720
@@ -35876,6 +35921,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S3",
       "factor": 2470
@@ -36558,6 +36604,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "factor": 1650
@@ -37240,6 +37287,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,13",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S3",
       "factor": 1290
@@ -38115,6 +38163,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S3",
       "factor": 2600
@@ -38805,6 +38854,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S1",
       "factor": 1508
@@ -39680,6 +39730,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,3,7",
+    "gift": "present_05",
     "dmgSec": [
       {
         "stat": "hp",
@@ -40569,6 +40620,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,1,7",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -41453,6 +41505,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,3,7",
+    "gift": "present_01",
     "dmgSec": [
       {
         "stat": "hp",
@@ -42157,6 +42210,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "factor": 1700
@@ -43040,6 +43094,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S3",
       "factor": 2950
@@ -43923,6 +43978,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,1,7",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -44622,6 +44678,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,7",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -45321,6 +45378,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "factor": 1598
@@ -46019,6 +46077,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S1",
       "factor": 2730
@@ -46902,6 +46961,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S2",
       "factor": 1350
@@ -47600,6 +47660,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,13",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S3",
       "factor": 1520
@@ -48483,6 +48544,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -49126,6 +49188,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,7",
+    "gift": "present_01",
     "dmgStat": "hp",
     "bestSkill": {
       "slot": "S3",
@@ -50010,6 +50073,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -50799,6 +50863,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S3",
       "factor": 3864
@@ -51682,6 +51747,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -52380,6 +52446,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_04",
     "dmgSec": [
       {
         "stat": "crc",
@@ -53084,6 +53151,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -53782,6 +53850,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S3",
       "factor": 1540
@@ -54665,6 +54734,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,3,7",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -55549,6 +55619,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "2,16,7",
+    "gift": "present_03",
     "dmgStat": "def",
     "bestSkill": {
       "slot": "S3",
@@ -56433,6 +56504,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_04",
     "dmgSec": [
       {
         "stat": "hp",
@@ -57323,6 +57395,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S3",
       "factor": 1770
@@ -58021,6 +58094,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S1",
       "factor": 1180
@@ -58904,6 +58978,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,1,7",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -59603,6 +59678,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -60301,6 +60377,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,7",
+    "gift": "present_01",
     "dmgStat": "def",
     "bestSkill": {
       "slot": "S3",
@@ -61185,6 +61262,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,1,7",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S3",
       "factor": 2100
@@ -61883,6 +61961,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "factor": 1550
@@ -62581,6 +62660,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,13",
+    "gift": "present_03",
     "dmgStat": "hp",
     "bestSkill": {
       "slot": "S2",
@@ -63465,6 +63545,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,1,7",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S2",
       "factor": 1950
@@ -64163,6 +64244,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -64862,6 +64944,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -65561,6 +65644,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -66445,6 +66529,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S2",
       "factor": 3237
@@ -67143,6 +67228,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,5,13",
+    "gift": "present_02",
     "noCrit": true,
     "bestSkill": {
       "slot": "S3",
@@ -68027,6 +68113,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -68726,6 +68813,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,13",
+    "gift": "present_04",
     "dmgStat": "hp",
     "bestSkill": {
       "slot": "S3",
@@ -69610,6 +69698,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,3,7",
+    "gift": "present_01",
     "dmgStat": "def",
     "bestSkill": {
       "slot": "S2",
@@ -70494,6 +70583,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S1",
       "factor": 2220
@@ -71192,6 +71282,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_03",
     "dmgStat": "hp",
     "dmgSec": [
       {
@@ -72065,6 +72156,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,5,20",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -72912,6 +73004,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,1,7",
+    "gift": "present_02",
     "dmgSec": [
       {
         "stat": "spd",
@@ -73617,6 +73710,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,7",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "factor": 1820
@@ -74370,6 +74464,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -75236,6 +75331,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -76084,6 +76180,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,1,7",
+    "gift": "present_01",
     "dmgSec": [
       {
         "stat": "spd",
@@ -76788,6 +76885,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -77671,6 +77769,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,3,7",
+    "gift": "present_01",
     "dmgStat": "hp",
     "bestSkill": {
       "slot": "S3",
@@ -78352,6 +78451,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -79235,6 +79335,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S2",
       "factor": 1353
@@ -79933,6 +80034,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,13",
+    "gift": "present_05",
     "dmgStat": "hp",
     "bestSkill": {
       "slot": "S1",
@@ -80633,6 +80735,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,13",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S1",
       "factor": 1885
@@ -81516,6 +81619,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S3",
       "factor": 2250
@@ -82214,6 +82318,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,7",
+    "gift": "present_05",
     "dmgStat": "hp",
     "bestSkill": {
       "slot": "S1",
@@ -82859,6 +82964,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S3",
       "factor": 2460
@@ -83557,6 +83663,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -84440,6 +84547,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,1,11",
+    "gift": "present_05",
     "dmgStat": "hp",
     "bestSkill": {
       "slot": "S2",
@@ -85269,6 +85377,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,1,11",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S1",
       "factor": 1700
@@ -86097,6 +86206,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S3",
       "factor": 1894
@@ -86795,6 +86905,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "2,11,7",
+    "gift": "present_03",
     "dmgStat": "def",
     "bestSkill": {
       "slot": "S1",
@@ -87495,6 +87606,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,13,9",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "factor": 860
@@ -88378,6 +88490,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,11,10",
+    "gift": "present_02",
     "dmgStat": "hp",
     "bestSkill": {
       "slot": "S3",
@@ -89077,6 +89190,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "2,3,7",
+    "gift": "present_04",
     "dmgStat": "def",
     "bestSkill": {
       "slot": "S3",
@@ -89961,6 +90075,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S3",
       "factor": 2560
@@ -90659,6 +90774,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -91358,6 +91474,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_01",
     "bestSkill": {
       "slot": "S3",
       "factor": 3600
@@ -92205,6 +92322,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,1,7",
+    "gift": "present_02",
     "dmgSec": [
       {
         "stat": "spd",
@@ -92909,6 +93027,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -93607,6 +93726,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,7",
+    "gift": "present_02",
     "dmgStat": "def",
     "bestSkill": {
       "slot": "S1",
@@ -94474,6 +94594,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,3,7",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S3",
       "factor": 2200
@@ -95339,6 +95460,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S3",
       "factor": 2500
@@ -96222,6 +96344,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_05",
     "dmgSec": [
       {
         "stat": "spd",
@@ -97185,6 +97308,7 @@
       }
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_02",
     "dmgSec": [
       {
         "stat": "spd",
@@ -97962,6 +98086,7 @@
       }
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_03",
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -98846,6 +98971,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "1,12,13",
+    "gift": "present_04",
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -99545,6 +99671,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "3,2,13",
+    "gift": "present_05",
     "dmgStat": "hp",
     "bestSkill": {
       "slot": "S3",
@@ -100374,6 +100501,7 @@
       "s3ByLevel": {}
     },
     "recommendSetId": "13,3,5",
+    "gift": "present_02",
     "bestSkill": {
       "slot": "S1",
       "factor": 1650
@@ -101169,6 +101297,7 @@
       }
     },
     "recommendSetId": "3,2,7",
+    "gift": "present_04",
     "dmgStat": "hp",
     "bestSkill": {
       "slot": "S3",
@@ -101965,6 +102094,7 @@
       }
     },
     "recommendSetId": "5,13,1",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -102946,6 +103076,7 @@
       }
     },
     "recommendSetId": "13,1,7",
+    "gift": "present_05",
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -103927,6 +104058,7 @@
       }
     },
     "recommendSetId": "1,3,7",
+    "gift": "present_02",
     "dmgStat": "def",
     "bestSkill": {
       "slot": "S3",
