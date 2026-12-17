@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Route } from 'next';
 import { img, RECRUIT_TAG_SPRITE } from '@/lib/images';
-import { joinDisplayName } from '@/lib/data/characters';
+import { joinDisplayName } from '@/lib/character-name';
 import { CardPortrait } from '@/components/character/SettingsPortrait';
 import { fitsOnTwoLines } from '@/components/character/CharacterPortrait';
 

@@ -8,7 +8,7 @@ import {
   type CharacterRow,
   type CharactersBrowserLabels,
 } from '@/components/character/CharactersBrowser';
-import { joinDisplayName } from '@/lib/data/characters';
+import { joinDisplayName } from '@/lib/character-name';
 import { buildCharacterRows } from './rows';
 import { sortTags, tagLabel, tagsInGroup } from '@/lib/data/tags';
 import type { TagGroup } from '@contracts';

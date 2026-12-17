@@ -1,6 +1,7 @@
 import type { Lang } from '@/lib/i18n/config';
 import { lRec } from '@/lib/i18n/localize';
-import { characterNamePrefix, getAllCharacters, joinDisplayName } from '@/lib/data/characters';
+import { joinDisplayName } from '@/lib/character-name';
+import { characterNamePrefix, getAllCharacters } from '@/lib/data/characters';
 import { loadShortNames } from '@/lib/data/short-names';
 import { characterTags, loadCuratedCharacters } from '@/lib/data/curated';
 import { img } from '@/lib/images';

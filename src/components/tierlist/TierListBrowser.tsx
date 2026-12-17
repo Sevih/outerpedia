@@ -4,7 +4,7 @@ import { useEffect, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { img, CLASS_ORDER, ELEMENT_ORDER, inOrder } from '@/lib/images';
 import { CharacterCard } from '@/components/character/CharacterCard';
-import { joinDisplayName } from '@/lib/data/characters';
+import { joinDisplayName } from '@/lib/character-name';
 import { normalizeSearchText } from '@/lib/search-text';
 import {
   CharactersFiltersBar,

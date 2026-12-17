@@ -17,6 +17,7 @@ import type {
   Glossaries,
   LangDict,
 } from '@contracts';
+import { joinDisplayName } from '@/lib/character-name';
 import { DEFAULT_LANG, type Lang } from '@/lib/i18n/config';
 import { localePath } from '@/lib/navigation';
 import { normalizeSearchText } from '@/lib/search-text';
@@ -54,7 +55,8 @@ type Named = {
  *
  * Composer est sûr, décomposer ne l'est pas : c'est donc le nom NU qui circule
  * dans les rangées d'affichage, et le complet qui se reconstruit là où on en a
- * besoin (tri, JSON-LD, `title`) — via `joinDisplayName`.
+ * besoin (tri, JSON-LD, `title`) — via `joinDisplayName`
+ * (`lib/character-name.ts`).
  */
 export function characterBaseName(c: Named, lang: string = DEFAULT_LANG): string {
   return ((c.name as Record<string, string>)[lang] ?? c.name.en) as string;
@@ -66,11 +68,6 @@ export function characterNamePrefix(c: Named, lang: string = DEFAULT_LANG): stri
   if (c.originalCharacter) return pick(FUSION_TITLE);
   if (c.showNickName && c.nickname) return pick(c.nickname);
   return null;
-}
-
-/** Recolle un titre et un nom nu — la SEULE façon d'obtenir le nom complet. */
-export function joinDisplayName(prefix: string | null | undefined, base: string): string {
-  return prefix ? `${prefix} ${base}` : base;
 }
 
 /**

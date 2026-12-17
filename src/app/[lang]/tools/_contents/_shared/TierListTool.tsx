@@ -2,9 +2,9 @@ import { getT, type TFunction, type TranslationKey } from '@/i18n';
 import type { Lang } from '@/lib/i18n/config';
 import { buildItemListJsonLd, buildUrl, getMonthYear } from '@/lib/seo';
 import JsonLd from '@/components/seo/JsonLd';
+import { joinDisplayName } from '@/lib/character-name';
 import {
   characterBaseName,
-  joinDisplayName,
   characterNamePrefix,
   characterSearchNames,
   getCharacterListItems,
