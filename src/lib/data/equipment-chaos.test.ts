@@ -13,6 +13,7 @@ import {
   getChaosTabView,
   getGemsTabView,
   getEquipmentDetail,
+  moduleEffectViews,
 } from '@/lib/data/equipment-detail';
 import {
   getAstralPrisms,
@@ -28,6 +29,14 @@ import {
 const REACTORS = getChaosReactors();
 const MODULES = getChaosModules();
 const POOLS = getChaosReactorFile().pools;
+
+/**
+ * `grade` (rang affiché) ajouté aux options de Module le 17/12/2026 : les cas qui
+ * le lisent attendent la promotion de `chaos-module.json`, puis tournent toujours.
+ */
+const MODULE_GRADES = Object.values(getChaosModuleFile().groups)
+  .flat()
+  .every((o) => 'grade' in o);
 
 /** Lettre seule d'un libellé de rang (« <color=…>SSS</color> » → « SSS »). */
 const letter = (grade: string) => grade.replace(/<[^>]*>/g, '');
@@ -146,7 +155,7 @@ describe('Chaos — fiche Module', () => {
     const effects = chaos.moduleEffects!;
     expect(effects).toHaveLength(new Set(group.map((o) => o.effect)).size);
     for (const e of effects) {
-      // `level` du jeu = rang (`OptionGrade`) : 1 = le plus fort ET le plus rare.
+      // Legendary : `level` = rang (`OptionGrade`), 1 = le plus fort ET le plus rare.
       const lines = group.filter((o) => o.effect === e.effect).sort((a, b) => b.level - a.level);
       expect(e.ranks.map((r) => r.rank)).toEqual(lines.map((o) => o.level));
       expect(e.ranks.map((r) => r.value)).toEqual(lines.map((o) => moduleEffectValue(o.desc.en)));
@@ -161,15 +170,56 @@ describe('Chaos — fiche Module', () => {
     expect(w(1).weight).toBeLessThan(w(10).weight);
   });
 
-  it('Module Epic à effet fixe : un seul effet, à son rang du jeu, texte inchangé', () => {
-    const item = MODULES.find((m) => m.fixed && m.grade === 'rare')!;
-    const [opt] = getChaosModuleFile().groups[item.optionGroup];
-    const effects = detail(item.slug).moduleEffects!;
-    expect(effects).toHaveLength(1);
-    expect(effects[0].ranks).toEqual([
-      { rank: opt.level, grade: optionGradeText(opt.level), value: moduleEffectValue(opt.desc.en) },
-    ]);
-    expect(effects[0].desc).toBe(opt.desc.en);
+  it('le rang affiché vient de `grade`, pas de `level`', () => {
+    const item = MODULES.find((m) => m.grade === 'rare' && !m.fixed)!;
+    const options = item.options.map((o) => ({ ...o, grade: o.level + 5 }));
+    for (const e of moduleEffectViews({ ...item, options }, 'en')) {
+      expect(e.ranks.map((r) => r.rank)).toEqual([10, 9, 8, 7, 6]);
+      expect(e.ranks.map((r) => letter(r.grade))).toEqual(['E', 'D', 'C', 'B', 'A']);
+    }
+  });
+
+  it.skipIf(!MODULE_GRADES)(
+    'Module Epic à effets tirés : de E à A, aux valeurs du Legendary',
+    () => {
+      for (const item of MODULES.filter((m) => m.grade === 'rare' && !m.fixed)) {
+        const legendary = MODULES.find(
+          (m) => m.grade === 'unique' && !m.fixed && m.class === item.class,
+        )!;
+        const strong = new Map(
+          detail(legendary.slug).moduleEffects!.map((e) => [e.effect, e.ranks] as const),
+        );
+        for (const e of detail(item.slug).moduleEffects!) {
+          expect(
+            e.ranks.map((r) => letter(r.grade)),
+            item.slug,
+          ).toEqual(['E', 'D', 'C', 'B', 'A']);
+          // Même rang, même valeur que sur le Legendary de la classe.
+          expect(e.ranks, item.slug).toEqual(strong.get(e.effect)!.slice(0, 5));
+        }
+      }
+    },
+  );
+
+  it.skipIf(!MODULE_GRADES)('Module à effet fixe : un seul effet, à son rang du jeu', () => {
+    const fixed = MODULES.filter((m) => m.fixed);
+    expect(fixed.length).toBeGreaterThan(0);
+    for (const item of fixed) {
+      const [opt] = getChaosModuleFile().groups[item.optionGroup];
+      const effects = detail(item.slug).moduleEffects!;
+      expect(effects, item.slug).toHaveLength(1);
+      expect(effects[0].ranks, item.slug).toEqual([
+        {
+          rank: opt.grade,
+          grade: optionGradeText(opt.grade),
+          value: moduleEffectValue(opt.desc.en),
+        },
+      ]);
+      expect(effects[0].desc, item.slug).toBe(opt.desc.en);
+    }
+    // Aujourd'hui : Starter Module rang 6 (A), Modules Epic fixes rang 7 (B).
+    const starter = fixed.find((m) => m.grade === 'unique')!;
+    expect(letter(detail(starter.slug).moduleEffects![0].ranks[0].grade)).toBe('A');
   });
 
   it('moduleEffectValue lit le premier segment coloré, sinon rend le texte', () => {

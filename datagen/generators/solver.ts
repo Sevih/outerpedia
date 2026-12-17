@@ -182,6 +182,7 @@ import { bestSkillOf } from './solver-best-skill';
 import { rotationOf } from './solver-rotation';
 import { buildTeamBosses } from './solver-team-bosses';
 import { buildSingularity } from './singularity';
+import { moduleOptionGradeOf } from './chaos-equipment';
 import { buildChaosRift } from './chaos-rift';
 import { conditionalLabel } from './equipment';
 import {
@@ -383,20 +384,6 @@ export function solverItems(
       },
     ]),
   );
-}
-
-/**
- * Rang affiché d'une option de Chaos Module : `OptionGrade` (1 = SSS … 10 = E),
- * jamais `Level` (les deux diffèrent pour les Modules Rares, R-113). Lève hors
- * d'un entier de 1 à 10.
- */
-export function moduleOptionGradeOf(row: Row): number {
-  const grade = Number(row.OptionGrade);
-  if (!row.OptionGrade || !Number.isInteger(grade) || grade < 1 || grade > 10)
-    throw new Error(
-      `solver : option de Chaos Module ${row.ID}, OptionGrade « ${row.OptionGrade} » hors 1 à 10`,
-    );
-  return grade;
 }
 
 /**

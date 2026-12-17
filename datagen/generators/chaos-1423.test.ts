@@ -13,7 +13,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildChaosReactor, type ChaosModuleFile, type ChaosReactorFile } from './chaos-equipment';
+import {
+  buildChaosModule,
+  buildChaosReactor,
+  type ChaosModuleFile,
+  type ChaosReactorFile,
+} from './chaos-equipment';
 import { gamedata } from '../lib/paths';
 import type { AstralPrismsFile } from './astral-prisms';
 import type { PersonalGiftFile } from './personal-gift';
@@ -68,6 +73,27 @@ describe.skipIf(!existsSync(gamedata('files/bundles/manifest.dat')))(
         .filter((o) => o.kind === 'element');
       expect(lines.length).toBeGreaterThan(0);
       for (const o of lines) expect(o.element, o.buffId).toBe(expected[named.exec(o.buffId!)![1]]);
+    });
+  },
+);
+
+// Le rang affiché est `OptionGrade`, pas `Level` (17/12/2026 : les Modules Epic
+// s'affichaient SSS…AA au lieu de A…E). Un Legendary tire les dix rangs, un Epic
+// les cinq derniers.
+describe.skipIf(!existsSync(gamedata('files/bundles/manifest.dat')))(
+  'chaos-module (tables) : rang de chaque option',
+  () => {
+    it('Legendary à effets tirés : rangs 1 à 10 ; Epic : 6 à 10', () => {
+      const f = buildChaosModule();
+      const drawn = f.items.filter((i) => f.groups[i.optionGroup].length > 1);
+      expect(new Set(drawn.map((i) => i.grade))).toEqual(new Set(['unique', 'rare']));
+      for (const i of drawn) {
+        const ranks = [...new Set(f.groups[i.optionGroup].map((o) => o.grade))];
+        expect(
+          ranks.sort((a, b) => a - b),
+          i.id,
+        ).toEqual(i.grade === 'unique' ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] : [6, 7, 8, 9, 10]);
+      }
     });
   },
 );

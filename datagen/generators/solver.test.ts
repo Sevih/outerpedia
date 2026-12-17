@@ -48,6 +48,7 @@ import progressionData from '../../data/generated/solver/progression.json';
 import { singleValue, type Row } from '../lib/tables';
 import { missingStatKeys, statKeysFile } from '../lib/stat-keys';
 import { formatStatValue, statSlug } from '../lib/stats';
+import { moduleOptionGradeOf } from './chaos-equipment';
 import {
   evoUnlockLevels,
   gemSlotRules,
@@ -55,7 +56,6 @@ import {
   dissolveOf,
   enchantCostRateOf,
   equipmentScrap,
-  moduleOptionGradeOf,
   reforgeMaxTicks,
   rewardTables,
   SOLVER_SCHEMA,

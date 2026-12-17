@@ -18,7 +18,9 @@
  *     forte et la plus rare (`Rate` = poids de tirage).
  *   - Module (`ITS_EQUIP_CHAOS_MODULE`, `ClassLimit` = la classe) :
  *     `SpecialOptionGroupID` → `ItemSpecialOptionTemplet` par `GroupID` ; une
- *     ligne = un effet à un niveau (`Level` = `OptionGrade`, 1 = le plus fort),
+ *     ligne = un effet à un niveau (`Level` 1 = le plus fort DU GROUPE), son rang
+ *     affiché est `OptionGrade` (1 = SSS … 10 = E) : égal à `Level` pour les
+ *     Legendary seulement (Epic 34x00 : niveau 1 à 5 = rang 6 à 10),
  *     `BuffID` = un vrai buff de combat (`BID_CHAOS_MODULE_*`), texte
  *     `DescID` dans TextSkill. L'`ID` de ligne est ce que porte un objet en jeu
  *     (`WSItemData.SpecialOptionID`).
@@ -76,8 +78,10 @@ export interface ChaosModuleOption {
   id: string;
   /** Clé de l'effet (`DescID` sans le niveau), commune à ses niveaux. */
   effect: string;
-  /** `Level` / `OptionGrade` : 1 = le plus fort. */
+  /** `Level` : 1 = le plus fort de son groupe (pas le rang affiché). */
   level: number;
+  /** `OptionGrade` : le rang affiché par le jeu, 1 (SSS) à 10 (E). */
+  grade: number;
   weight: number;
   buffId: string;
   icon: string;
@@ -179,6 +183,20 @@ export function buildChaosReactor(): ChaosReactorFile {
   return { items, pools };
 }
 
+/**
+ * Rang affiché d'une option de Chaos Module : `OptionGrade` (1 = SSS … 10 = E),
+ * jamais `Level` (les deux diffèrent pour les Modules Rares, R-113). Lève hors
+ * d'un entier de 1 à 10.
+ */
+export function moduleOptionGradeOf(row: Row): number {
+  const grade = Number(row.OptionGrade);
+  if (!row.OptionGrade || !Number.isInteger(grade) || grade < 1 || grade > 10)
+    throw new Error(
+      `chaos-module : option ${row.ID}, OptionGrade « ${row.OptionGrade} » hors 1 à 10`,
+    );
+  return grade;
+}
+
 export function buildChaosModule(): ChaosModuleFile {
   const textItem = loadTextIndex('TextItem');
   const textSkill = loadTextIndex('TextSkill');
@@ -205,6 +223,7 @@ export function buildChaosModule(): ChaosModuleFile {
       id: s.ID,
       effect: (s.DescID ?? '').replace(/_\d+$/, ''),
       level: num(s.Level),
+      grade: moduleOptionGradeOf(s),
       weight: num(s.Rate),
       buffId: s.BuffID,
       icon: s.IconName ?? '',
