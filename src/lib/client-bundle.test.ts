@@ -7,11 +7,16 @@
  * compressés sur `/characters`, les tier lists et toutes les pages d'outils
  * (17/12/2026). Elle vit depuis dans `character-name.ts`, sans données.
  *
- * On suit les imports de valeur depuis chaque fichier `'use client'`. Un module
- * `'use server'` arrête la marche : le client n'en reçoit qu'une référence.
+ * On suit, depuis chaque fichier `'use client'`, les imports et ré-exports de
+ * valeur, et les `import()` au chemin écrit en toutes lettres (chunk à part, mais
+ * le navigateur le télécharge). Un module `'use server'` arrête la marche : le
+ * client n'en reçoit qu'une référence.
+ *
+ * NON couvert : un `import()` au chemin calculé (`./locales/${lang}.ts`).
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = resolve(__dirname, '../..');
@@ -51,13 +56,34 @@ function resolveImport(spec: string, from: string): string | undefined {
     .find((p) => existsSync(p) && statSync(p).isFile());
 }
 
-/** Imports et ré-exports STATIQUES de valeur (`import type` est effacé au build). */
-const IMPORT = /^(?:import|export)\s+(?!type\b)(?:[^;'"]*?\sfrom\s+)?['"]([^'"]+)['"]/gm;
+/**
+ * Chemins importés par un source, lus par le parseur de TypeScript : une regex
+ * s'arrêtait sur l'apostrophe d'un commentaire entre les accolades (R-188).
+ * `import type` est effacé au build, donc ignoré.
+ */
+function importSpecs(text: string, file = 'x.tsx'): string[] {
+  const specs: string[] = [];
+  const add = (node?: ts.Node) => {
+    if (node && ts.isStringLiteralLike(node)) specs.push(node.text);
+  };
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest);
+  for (const node of source.statements) {
+    if (ts.isImportDeclaration(node) && !node.importClause?.isTypeOnly) add(node.moduleSpecifier);
+    if (ts.isExportDeclaration(node) && !node.isTypeOnly) add(node.moduleSpecifier);
+  }
+  const visit = (node: ts.Node): void => {
+    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword)
+      add(node.arguments[0]);
+    ts.forEachChild(node, visit);
+  };
+  if (/\bimport\s*[(/]/.test(text)) visit(source);
+  return specs;
+}
 
 const importsOf = once((file): string[] => {
   if (file.endsWith('.json')) return [];
-  return [...read(file).matchAll(IMPORT)]
-    .map((m) => resolveImport(m[1], file))
+  return importSpecs(read(file), file)
+    .map((spec) => resolveImport(spec, file))
     .filter((p): p is string => p !== undefined);
 });
 
@@ -89,8 +115,24 @@ const clientFiles = (readdirSync(SRC, { recursive: true }) as string[])
 describe('paquet client — sans les tables de persos', () => {
   it('la marche voit les composants client et suit un import jusqu’aux tables', () => {
     expect(clientFiles.length).toBeGreaterThan(100);
-    // Témoin : sans lui, une regex d'import cassée rendrait le test suivant vert.
+    // Témoin : sans lui, une lecture d'imports cassée rendrait le test suivant vert.
     expect(pathToForbidden(join(SRC, 'lib/data/characters.ts'))).toHaveLength(2);
+  });
+
+  it('lit un import malgré ses commentaires, et les `import()` (R-188)', () => {
+    expect(
+      importSpecs(`
+        import { // l'utilitaire ; un commentaire
+          joinDisplayName } from '@/a';
+        import type { T } from '@/type';
+        // import { x } from '@/commentaire';
+        export { /* d'ici */ y } from '@/b';
+        import '@/c';
+        const url = 'https://x/*';
+        const Lazy = dynamic(() => import(/* l'autre */ '@/d').then((m) => m.Lazy));
+        const calcule = import(\`./locales/\${lang}.ts\`);
+      `),
+    ).toEqual(['@/a', '@/b', '@/c', '@/d']);
   });
 
   it('aucun composant client n’atteint characters.json ni characters-list.json', () => {
