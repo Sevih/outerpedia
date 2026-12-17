@@ -10,7 +10,8 @@
  * - les publications DIRECTES sur R2, qui n'attendent pas « Pousser » (R-034) :
  *   coupons (la liste vit sur R2), bannières et événements (publiés à
  *   l'enregistrement), BD (originaux et staging poussés au dépôt) ;
- * - l'envoi et la modification d'un message Discord.
+ * - l'envoi et la modification d'un message Discord ;
+ * - l'ouverture du mail du rapport mensuel dans la vraie messagerie.
  * Les lectures chez Cloudflare (`BENCH_BLOCKED_READS`) y sont refusées aussi : des
  * GET, mais des appels réels, sous le vrai jeton (R-174).
  * La garde ne suppose rien des clés : quick lit le `.env.local` du dossier d'où
@@ -44,6 +45,7 @@ export const BENCH_BLOCKED: Readonly<Record<string, string>> = {
   '/api/comics': `${PREFIX} : le dépôt de BD pousse sur R2, en production — ${FROM_MAIN}`,
   '/api/discord/send': `${PREFIX} : rien ne part sur Discord d’ici — ${FROM_MAIN}`,
   '/api/discord/edit': `${PREFIX} : rien ne part sur Discord d’ici — ${FROM_MAIN}`,
+  '/api/monthly-report/mail': `${PREFIX} : la messagerie ne s’ouvre pas d’ici — ${FROM_MAIN}`,
 };
 
 /** Les GET refusés de même : ils appellent un service réel. */

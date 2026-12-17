@@ -42,6 +42,7 @@ describe('bench — quick de banc', () => {
         '/api/comics',
         '/api/discord/send',
         '/api/discord/edit',
+        '/api/monthly-report/mail',
       ].sort(),
     );
     expect(benchRefusal('POST', '/api/banners', BENCH)).toMatch(/bannières.*R2.*production/);

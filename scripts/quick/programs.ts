@@ -1,6 +1,6 @@
 /**
  * programs — trouver un programme du poste que quick lance (le navigateur qui
- * imprime le rapport). Rien n'est installé ni téléchargé : une variable de
+ * imprime le rapport mensuel, Thunderbird qui ouvre son mail). Rien n'est installé ni téléchargé : une variable de
  * `.env.local` donne son chemin, sinon les emplacements d'usage.
  */
 import { existsSync } from 'node:fs';
@@ -29,6 +29,13 @@ export const BROWSER: Program = {
     'microsoft-edge',
   ],
   windows: ['Google\\Chrome\\Application\\chrome.exe', 'Microsoft\\Edge\\Application\\msedge.exe'],
+};
+
+export const THUNDERBIRD: Program = {
+  label: 'Thunderbird',
+  variable: 'QUICK_THUNDERBIRD',
+  commands: ['thunderbird'],
+  windows: ['Mozilla Thunderbird\\thunderbird.exe'],
 };
 
 /** Le chemin du programme ; introuvable, une erreur qui dit quoi poser. */

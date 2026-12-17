@@ -77,6 +77,8 @@ function renderChecks() {
     ? `Caractères qui peuvent arriver illisibles : ${exotic.join(' ')}`
     : '';
   $('mr-copy').disabled = $('mr-copy-subject').disabled = forbidden.length > 0;
+  // Le PDF part avec : il doit être fait, et valoir encore pour ce qui est à l'écran.
+  $('mr-mail').disabled = forbidden.length > 0 || $('mr-pdf-link').hidden;
   $('mr-edited').hidden = $('mr-redo').hidden = !edited;
 }
 
@@ -187,6 +189,17 @@ $('mr-pdf').onclick = async () => {
   if (!out.ok) return;
   $('mr-pdf-link').href = `/api/monthly-report/pdf?month=${out.month}`;
   $('mr-pdf-link').hidden = false;
+  renderChecks();
+};
+$('mr-mail').onclick = async () => {
+  if (!data) return;
+  $('mr-mail').disabled = true;
+  await post('/api/monthly-report/mail', {
+    to: $('mr-to').value || data.today,
+    subject: $('mr-subject').value,
+    body: $('mr-body').value,
+  });
+  renderChecks();
 };
 $('mr-subject').oninput = () => {
   subjectTouched = true;

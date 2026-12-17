@@ -2,8 +2,9 @@
   <div class="head">
     <h2>Rapport mensuel</h2>
     <p class="hint">
-      Les nouveautés du site et son trafic, en un mail à copier. Quick n'envoie rien : copie l'objet
-      et le texte, envoie-les, puis « Marquer comme envoyé » : la période suivante repart de là.
+      Les nouveautés du site et son trafic, en un mail et un PDF. Quick n'envoie rien : ouvre le
+      mail dans Thunderbird (ou copie-le), envoie-le, puis « Marquer comme envoyé » : la période
+      suivante repart de là.
     </p>
   </div>
 
@@ -64,7 +65,10 @@
     <p class="mr-ko" id="mr-forbidden" role="alert" hidden></p>
     <p class="hint" id="mr-exotic"></p>
     <div class="actions">
-      <button class="btn primary" id="mr-copy">Copier le texte</button>
+      <button class="btn primary" id="mr-mail" title="PDF joint ; à faire d'abord" disabled>
+        Ouvrir dans Thunderbird
+      </button>
+      <button class="btn ghost" id="mr-copy">Copier le texte</button>
       <button class="btn ghost" id="mr-sent">Marquer comme envoyé</button>
       <span class="badge warn" id="mr-edited" hidden>retouché à la main</span>
       <button class="btn ghost sm" id="mr-redo" hidden>Refaire d'après les entrées</button>

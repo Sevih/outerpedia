@@ -212,7 +212,7 @@ describe('Rapport mensuel — la page', () => {
       from: '2026-12-21',
       to: '2027-01-19',
     });
-    expect(p.el('mr-pdf').disabled).toBe(true);
+    expect([p.el('mr-pdf').disabled, p.el('mr-mail').disabled]).toEqual([true, true]);
     p.el('mr-read').click();
     await p.settle();
     expect(p.el('mr-pdf').disabled).toBe(false);
@@ -234,8 +234,24 @@ describe('Rapport mensuel — la page', () => {
       false,
       '/api/monthly-report/pdf?month=2027-01',
     ]);
+    // Le mail s'ouvre une fois le PDF fait ; une retouche du texte ne le périme pas.
+    p.type(p.el('mr-body'), 'Hi');
+    expect(p.el('mr-mail').disabled).toBe(false);
+    p.el('mr-mail').click();
+    await p.settle();
+    expect(p.posts[1]).toEqual({
+      path: '/api/monthly-report/mail',
+      body: {
+        to: '2027-01-20',
+        subject: 'Outerpedia: monthly update (January 2027)',
+        body: 'Hi',
+      },
+    });
+    p.type(p.el('mr-body'), 'templets');
+    expect(p.el('mr-mail').disabled).toBe(true);
+    p.el('mr-redo').click();
     p.type(p.row('new').text, 'Other');
-    expect(link.hidden).toBe(true);
+    expect([link.hidden, p.el('mr-mail').disabled]).toEqual([true, true]);
   });
 
   it('une lecture refusée le dit et laisse la saisie ; sans jeton, le bouton est éteint', async () => {

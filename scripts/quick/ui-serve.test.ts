@@ -411,6 +411,7 @@ describe('shot — la page que le banc de captures photographie', () => {
       '/api/changelog',
       '/api/monthly-report/sent',
       '/api/monthly-report/pdf',
+      '/api/monthly-report/mail',
       '/api/translate',
       '/api/gear-reco/translate',
       '/api/comics',

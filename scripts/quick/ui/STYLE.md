@@ -965,10 +965,10 @@ recopié faute de composant commun), `.j-card` (la carte de `/changelog`).
 ### Rapport mensuel (1200 px, fait — 17/12)
 
 Les nouveautés du site et son trafic, en un mail composé d'après le journal et
-copié à la main : quick n'envoie rien.
+un PDF : quick n'envoie rien.
 
 ```
-.head  Rapport mensuel — … copie l'objet et le texte, envoie-les, puis « Marquer comme envoyé ».
+.head  Rapport mensuel — … ouvre le mail dans Thunderbird (ou copie-le), envoie-le, puis « Marquer comme envoyé ».
 .card  card-head : Du [date] au [date] · « Dernier envoi : jusqu'au <date> » … « 6 gardées sur 8 »
    ul.mr-list, récent → ancien : [☑] · badge de rubrique (New characters, New guides, Updated pages, Tools, News), badge off « déjà envoyée » · date · [texte de la ligne]
         dessous l'adresse absolue (un lien), ou « sans lien »
@@ -976,7 +976,7 @@ copié à la main : quick n'envoie rien.
 .card.pad  « Site traffic (last 30 days) » [Lire chez Cloudflare] (ghost sm) : [Visites] [Pages vues] [Pages les plus vues…] [LCP P75] [☑ robots exclus] ; dessous d'où viennent les chiffres ; un champ vide est omis
    [Faire le PDF] [Télécharger le PDF] (ghost, une fois fait ; retiré au moindre changement) · une ligne : ce que le PDF reprend
 .card.pad  [Objet] [Copier l'objet] ; [Texte] (textarea, chasse fixe) ; rouge : « À retirer avant de copier : … » ; avis : les caractères hors ASCII
-   [Copier le texte] (primary) [Marquer comme envoyé] · badge warn « retouché à la main » [Refaire d'après les entrées]
+   [Ouvrir dans Thunderbird] (primary, éteint sans PDF à jour) [Copier le texte] (ghost) [Marquer comme envoyé] · badge warn « retouché à la main » [Refaire d'après les entrées]
 ```
 
 `GET /api/monthly-report/state` rend toutes les entrées publiées (ni brouillon,
@@ -1007,6 +1007,10 @@ pays et appareil, les pages les plus vues, les Web Vitals jugés, les nouveauté
 Une seule teinte de données, `#0284c7` (l'accent du site est trop pâle sur du
 blanc). Imprimé par le navigateur installé, sans tête, dans
 `.quick/reports/<AAAA-MM>.pdf`.
+
+« Ouvrir dans Thunderbird » (`POST /api/monthly-report/mail`) ouvre une fenêtre
+de rédaction sur le poste où quick tourne, PDF joint : elle se relit et s'envoie
+à la main. Le destinataire vient de `QUICK_REPORT_TO` (`.env.local`).
 
 Une clé `subject` posée à la main dans ce fichier remplace le début de
 l'objet.

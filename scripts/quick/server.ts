@@ -191,6 +191,7 @@ import { patchPostsReader } from './patch-posts';
 import { monthlyReportState, markSent } from './monthly-report';
 import { cloudflareConfig, cloudflareMissing } from './cloudflare';
 import { siteReport, type Report as TrafficReport } from './report-data';
+import { openMail } from './report-mail';
 import { makeReport, reportPath } from './report-pdf';
 import { parseVitalsQuery, webVitals } from './web-vitals';
 import {
@@ -711,6 +712,13 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     // lecture, jamais ceux que la page enverrait.
     const b = await body<{ to?: unknown; entries?: unknown } | null>(req).catch(() => null);
     json(res, await makeReport(lastReport, b ?? {}));
+    return;
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/monthly-report/mail') {
+    // Ouvre une fenêtre de rédaction sur CE poste : rien ne part d'ici.
+    const b = await body<Record<string, unknown> | null>(req).catch(() => null);
+    json(res, await openMail(b ?? {}));
     return;
   }
 

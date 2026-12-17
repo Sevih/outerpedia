@@ -4,6 +4,7 @@ import type { Fetch } from './cloudflare';
 import { BROWSER, findProgram } from './programs';
 import { pageName, siteReport, type Report } from './report-data';
 import { change, reportHtml, ticks } from './report-html';
+import { composeArgs, openMail } from './report-mail';
 import { makeReport, parseEntries, printArgs, reportPath } from './report-pdf';
 
 const CONFIG = { token: 'SECRET-TOKEN', account: 'acc', site: 'tag' };
@@ -259,5 +260,65 @@ describe('findProgram', () => {
     expect(() => findProgram(BROWSER, {}, 'linux', () => false)).toThrow(
       /introuvable.*QUICK_BROWSER/,
     );
+  });
+});
+
+describe('openMail', () => {
+  const RAW = {
+    to: '2026-12-31',
+    subject: "It's done, \u2014 100% (December)",
+    body: "Hi,\n\nHere's a 'quote', a=b & é\n\nThanks!",
+  };
+  /** Ce que Thunderbird lit d'une valeur sans guillemets : coupée aux virgules, puis décodée. */
+  const parsed = (args: string[]) =>
+    Object.fromEntries(
+      args[1].split(',').map((pair) => {
+        const at = pair.indexOf('=');
+        return [pair.slice(0, at), decodeURIComponent(pair.slice(at + 1))];
+      }),
+    );
+
+  it('un mail prêt, PDF joint, en texte brut ; rien que de l’ASCII sans guillemet', async () => {
+    const open = vi.fn(async () => {});
+    const env = { QUICK_REPORT_TO: ' someone@example.com ' };
+    const out = await openMail(RAW, { env, exists: () => true, open });
+    expect(out.ok).toBe(true);
+    const [args] = open.mock.calls[0] as unknown as [string[]];
+    expect(args).toHaveLength(2);
+    expect(args[0]).toBe('-compose');
+    expect(args[1]).toMatch(/^[\w.!~*()%=,-]+$/);
+    expect(parsed(args)).toEqual({
+      to: 'someone@example.com',
+      subject: "It's done, - 100% (December)",
+      body: RAW.body,
+      attachment: expect.stringMatching(/^file:\/\/\/.*2026-12\.pdf$/),
+      format: 'text',
+    });
+  });
+
+  it('sans destinataire configuré, le champ reste vide et le journal le dit', async () => {
+    const open = vi.fn(async () => {});
+    const out = await openMail(RAW, { env: {}, exists: () => true, open });
+    expect(out.log[0]).toMatch(/QUICK_REPORT_TO/);
+    expect(parsed((open.mock.calls[0] as unknown as [string[]])[0])).not.toHaveProperty('to');
+  });
+
+  it('un chemin à espaces et virgules reste une seule pièce jointe', () => {
+    const [, arg] = composeArgs({ to: '', subject: 's', body: 'b', attachment: '/a b/c,d.pdf' });
+    expect(parsed(['', arg]).attachment).toBe('file:///a%20b/c,d.pdf');
+  });
+
+  it('refuse un mot écarté, un texte vide, un PDF absent ; dit un lancement raté', async () => {
+    const open = vi.fn(async () => {
+      throw new Error('Thunderbird introuvable');
+    });
+    const say = async (raw: object, exists = true) =>
+      (await openMail({ ...RAW, ...raw }, { env: {}, exists: () => exists, open })).log[0];
+    expect(await say({ body: 'some templets' })).toMatch(/templets/);
+    expect(await say({ subject: ' ' })).toMatch(/vide/);
+    expect(await say({}, false)).toMatch(/PDF/);
+    expect(await say({ to: '../x' })).toMatch(/PDF/);
+    expect(open).not.toHaveBeenCalled();
+    expect(await say({})).toMatch(/introuvable/);
   });
 });
