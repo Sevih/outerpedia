@@ -1,6 +1,36 @@
 {
   "posts": [
     {
+      "id": 12829,
+      "date": "2026-12-17",
+      "modified": "2026-12-17T04:46:55",
+      "slug": "notice-incorrect-description-for-the-prism-blueprint-selection-chest",
+      "lang": "en",
+      "type": "notice",
+      "title": "[Notice] Incorrect Description for the Prism Blueprint Selection Chest",
+      "content": "<figure class=\"size-full\"><img width=\"658\" height=\"200\" src=\"/images/patch-notes/6751a61933da5e30.webp\" alt=\"\"></figure>\n\n\n\n<p>Dear Masters,</p>\n\n\n\n<p>The name and description of the [Prism Blueprint Selection Chest] included in [Winter Step-Up III–V] and [Sweetheart Special II] incorrectly state that you can choose one Prism Blueprint.</p>\n\n\n\n<p>Each chest grants 10 Prism Blueprints as intended, one of each type.</p>\n\n\n\n<p>We apologize for the confusion caused by the incorrect information.</p>\n\n\n\n<p>You can continue to use any chests you own and any blueprints you’ve already received. We’ll update the chest’s name and description to reflect what it contains.</p>\n\n\n\n<p>Thank you.</p>\n"
+    },
+    {
+      "id": 12828,
+      "date": "2026-12-17",
+      "modified": "2026-12-17T04:46:55",
+      "slug": "%ea%b3%b5%ec%a7%80-%ed%94%84%eb%a6%ac%ec%a6%98-%ec%84%a4%ea%b3%84%eb%8f%84-%ec%84%a0%ed%83%9d-%ec%83%81%ec%9e%90-%ec%84%a4%eb%aa%85-%ec%98%a4%eb%a5%98-%ec%95%88%eb%82%b4",
+      "lang": "kr",
+      "type": "notice",
+      "title": "[공지] 프리즘 설계도 선택 상자 설명 오류 안내",
+      "content": "<figure class=\"size-full\"><img width=\"658\" height=\"200\" src=\"/images/patch-notes/90db829624102f79.webp\" alt=\"\"></figure>\n\n\n\n<p>안녕하세요, 오너 여러분.<br>GM 아메입니다.</p>\n\n\n\n<p>[겨울 스텝업 III~V]와 [걸프렌드 스페셜 II]에 포함된 [프리즘 설계도 선택 상자]의 이름과 설명에 설계도 1종을 선택해 받을 수 있다고 잘못 안내되어 있습니다.</p>\n\n\n\n<p>해당 상자를 1개 사용하면 프리즘 설계도 각각 1개씩 총 10종의 프리즘 설계도가 정상적으로 지급됩니다.</p>\n\n\n\n<p>잘못된 상품 안내로 오너 여러분께 혼란을 드려 죄송합니다.</p>\n\n\n\n<p>보유 중인 상자와 이미 획득하신 설계도는 그대로 사용하실 수 있습니다. 상자 이름과 설명은 실제 지급 구성에 맞게 변경할 예정입니다.</p>\n\n\n\n<p>감사합니다.</p>\n"
+    },
+    {
+      "id": 12825,
+      "date": "2026-12-17",
+      "modified": "2026-12-17T04:46:54",
+      "slug": "%e3%80%90%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b%e3%80%91%e3%83%97%e3%83%aa%e3%82%ba%e3%83%a0%e8%a8%ad%e8%a8%88%e5%9b%b3%e9%81%b8%e6%8a%9e%e3%83%9c%e3%83%83%e3%82%af%e3%82%b9%e3%81%ae%e8%aa%ac%e6%98%8e",
+      "lang": "jp",
+      "type": "notice",
+      "title": "【お知らせ】プリズム設計図選択ボックスの説明誤りについて",
+      "content": "<figure class=\"size-full\"><img width=\"658\" height=\"200\" src=\"/images/patch-notes/3819f5f7ab09ef1b.webp\" alt=\"\"></figure>\n\n\n\n<p>マスターの皆様、こんにちは。<br>GMあめです。</p>\n\n\n\n<p>【冬のステップアップ III～V】および【彼女スペシャル II】に含まれる【プリズム設計図選択ボックス】の名称および説明において、設計図を1種類選択して獲得できる旨が誤って記載されております。</p>\n\n\n\n<p>該当のボックスを1個使用すると、【次元特異点】用のプリズム設計図5種類と【カオスリフト】用のプリズム設計図5種類、計10種類の設計図を各1個ずつ正常に獲得できます。</p>\n\n\n\n<p>誤った商品案内により、マスターの皆様にご迷惑をおかけし、誠に申し訳ございません。</p>\n\n\n\n<p>現在お持ちのボックスおよびすでに獲得された設計図は、そのままご使用いただけます。<br>ボックスの名称および説明は、実際の獲得内容に合わせて修正する予定です。</p>\n\n\n\n<p>今後とも『アウタープレーン』をよろしくお願いいたします。</p>\n"
+    },
+    {
       "id": 12771,
       "date": "2026-12-11",
       "modified": "2026-12-11T01:57:26",
