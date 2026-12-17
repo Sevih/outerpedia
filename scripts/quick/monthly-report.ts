@@ -114,11 +114,12 @@ const guideKey = (g: ReportGuide): string => `${g.category}/${g.slug}`;
 /**
  * Les guides (`<catégorie>/<slug>`) qu'une entrée du journal annonce : ceux que
  * visent son lien et ceux de ses puces. Une série Very Hard n'a qu'un lien, celui
- * de l'onglet : il vaut pour tous les guides de cet onglet. Un lien vers une
- * catégorie entière ne vise aucun guide.
+ * de l'onglet : il vaut pour les guides de cet onglet datés au plus tard du jour de
+ * l'entrée, pas pour un guide publié après elle (R-180). Un lien vers une catégorie
+ * entière ne vise aucun guide.
  */
 export function coveredGuides(
-  e: Pick<ChangelogEntry, 'link' | 'content'>,
+  e: Pick<ChangelogEntry, 'date' | 'link' | 'content'>,
   guides: readonly ReportGuide[],
 ): string[] {
   const hrefs = [
@@ -134,6 +135,7 @@ export function coveredGuides(
           pathname === `/guides/${guideKey(g)}` ||
           (pathname === `/guides/${g.category}` &&
             hash === '#tab=very-hard' &&
+            (g.updated ?? '') <= e.date &&
             g.dungeons?.some((d) => veryHardStageOf(d))),
       ),
     )

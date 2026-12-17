@@ -988,7 +988,7 @@ dernier jour couvert, COMPRIS, à aujourd'hui. Toutes les puces d'une entrée so
 reprises. « Updated guides » : les entrées `update`, `feature` et `fix` qui visent un
 guide, et une ligne par guide visible re-daté dans la période (`updated` de son
 `meta.json`), titre anglais et lien. Un guide qu'une entrée gardée d'office annonce déjà
-(son lien, un lien d'une puce, ou l'onglet Very Hard pour toute une série) n'a pas
+(son lien, un lien d'une puce, ou l'onglet Very Hard pour une série : les guides datés au plus tard de l'entrée) n'a pas
 sa ligne ; il part avec elle dans « déjà envoyé ». La ponctuation est ramenée à l'ASCII (tirets longs, apostrophes
 courbes), à la copie aussi. Un mot écarté des textes publics dans l'objet ou le
 texte éteint les deux boutons de copie. Le

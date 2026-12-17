@@ -169,7 +169,8 @@ describe('guides mis à jour', () => {
       covers({ content: { en: ['A new [tab](/guides/general-guides/gear#tab=chaos).'] } }),
     ).toEqual(['general-guides/gear']);
     const hub = (href: string) => covers({ link: { kind: 'guide', href } });
-    expect(hub('/guides/adventure#tab=very-hard')).toEqual(['adventure/s1vh-2-5']);
+    const tab = { kind: 'guide' as const, href: '/guides/adventure#tab=very-hard' };
+    expect(covers({ date: '2026-12-13', link: tab })).toEqual(['adventure/s1vh-2-5']);
     expect(hub('/guides/adventure')).toEqual([]);
     expect(covers({})).toEqual([]);
   });
@@ -182,6 +183,20 @@ describe('guides mis à jour', () => {
     expect(keys([{ ...DECKARD, type: 'fix' }])).toContain('chaos-rift/deckard');
     // L'entrée est d'avant la période, la mise à jour est dedans.
     expect(keys([DECKARD], '2026-12-12')).toContain('chaos-rift/deckard');
+  });
+
+  it('un guide Very Hard publié après l’entrée de la série a sa ligne (R-180)', () => {
+    const late = guide('adventure', 's1vh-10-5', '2026-12-18', { dungeons: ['411005'] });
+    const series = entry({
+      date: '2026-12-15',
+      type: 'guide',
+      link: { kind: 'guide', href: '/guides/adventure#tab=very-hard' },
+    });
+    const got = periodEntries(all([series], [...GUIDES, late]), period);
+    expect(got.find((e) => e.guide === 'adventure/s1vh-10-5')).toMatchObject({ keep: true });
+    expect(got.find((e) => e.id === series.id)?.absorbed).toEqual([
+      'adventure/s1vh-2-5@2026-12-13',
+    ]);
   });
 
   it('absorbé puis envoyé, il ne revient pas au mail suivant ; re-daté depuis, il revient', () => {
