@@ -38,7 +38,8 @@
  * l'onglet Discord rédige et prévisualise mais n'envoie pas, et n'importe pas
  * les anciens résumés (cf. `discord.ts`), sans DEEPL_API_KEY ni ANTHROPIC_API_KEY
  * « Traduire » (Gear reco, Journal du site) répond qu'il n'a pas de clé, sans
- * CLOUDFLARE_* le trafic du rapport mensuel se saisit à la main.
+ * CLOUDFLARE_* le trafic du rapport mensuel se saisit à la main et
+ * « Web Vitals » ne lit rien.
  *
  * DÉJÀ LANCÉ : le port est tenu par l'instance précédente, on se contente
  * d'ouvrir le navigateur dessus. Double-cliquer l'icône deux fois ne crée donc
@@ -188,7 +189,8 @@ import { BENCH_MESSAGE, benchRefusal, isBench, withBench } from './bench';
 import { buildInlineRefs } from '@/lib/admin/inline-refs';
 import { patchPostsReader } from './patch-posts';
 import { monthlyReportState, markSent } from './monthly-report';
-import { cloudflareConfig, siteTraffic } from './cloudflare';
+import { cloudflareConfig, cloudflareMissing, siteTraffic } from './cloudflare';
+import { parseVitalsQuery, webVitals } from './web-vitals';
 import {
   PORT_RETRY_MS,
   createGestures,
@@ -692,6 +694,24 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     // Une lecture RÉELLE chez Cloudflare, sur un clic seulement. Jamais le jeton.
     try {
       json(res, await siteTraffic(cloudflareConfig(process.env)));
+    } catch (e: unknown) {
+      json(res, { error: e instanceof Error ? e.message : String(e) }, 502);
+    }
+    return;
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/web-vitals/state') {
+    // Ce qui manque pour lire Cloudflare ; rien n'est demandé.
+    json(res, { missing: cloudflareMissing(process.env) });
+    return;
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/web-vitals') {
+    // Une lecture RÉELLE chez Cloudflare, sur un geste seulement. Jamais le jeton.
+    const query = parseVitalsQuery(url.searchParams);
+    if (!query) return json(res, { error: 'filtre illisible' }, 400);
+    try {
+      json(res, await webVitals(cloudflareConfig(process.env), query));
     } catch (e: unknown) {
       json(res, { error: e instanceof Error ? e.message : String(e) }, 502);
     }

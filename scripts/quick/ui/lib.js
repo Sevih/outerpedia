@@ -69,7 +69,14 @@ export const GROUPS = [
     ],
   },
   { id: 'guides', label: 'Guides', sections: [{ id: 'guides', label: 'Guides', wide: true }] },
-  { id: 'tools', label: 'Outils', sections: [{ id: 'names', label: 'Noms' }] },
+  {
+    id: 'tools',
+    label: 'Outils',
+    sections: [
+      { id: 'names', label: 'Noms' },
+      { id: 'web-vitals', label: 'Web Vitals' },
+    ],
+  },
 ];
 
 /**

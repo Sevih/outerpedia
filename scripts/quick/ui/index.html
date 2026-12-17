@@ -36,6 +36,7 @@
     <link rel="stylesheet" href="/ui/tabs/guides.css" />
     <link rel="stylesheet" href="/ui/tabs/discord.css" />
     <link rel="stylesheet" href="/ui/tabs/names.css" />
+    <link rel="stylesheet" href="/ui/tabs/web-vitals.css" />
   </head>
   <body>
     <!-- Menu à deux niveaux : les GROUPES dans l'en-tête, les SECTIONS du groupe
@@ -113,6 +114,7 @@
       <!-- @tab guides -->
       <!-- @tab discord -->
       <!-- @tab names -->
+      <!-- @tab web-vitals -->
     </main>
 
     <!-- Chaque section s'inscrit auprès de `lib.js` en se chargeant ; l'ordre des
@@ -138,6 +140,7 @@
       import '/ui/tabs/guides.js';
       import '/ui/tabs/discord.js';
       import '/ui/tabs/names.js';
+      import '/ui/tabs/web-vitals.js';
 
       sections.start();
       installTagBar({ getJson, esc });

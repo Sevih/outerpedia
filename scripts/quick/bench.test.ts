@@ -74,6 +74,7 @@ describe('bench — quick de banc', () => {
       expect(benchRefusal('GET', path, {}), path).toBeNull();
     }
     expect(benchRefusal('GET', '/api/monthly-report/state', BENCH)).toBeNull();
+    expect(benchRefusal('GET', '/api/web-vitals/state', BENCH)).toBeNull();
   });
 
   it('sans la variable, rien n’est refusé', () => {

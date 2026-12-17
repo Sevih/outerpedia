@@ -29,6 +29,7 @@ const TABS = [
   'guides',
   'discord',
   'names',
+  'web-vitals',
 ];
 
 /** Comme `server.ts` : `tabs/<nom>.html`, ou `null` s'il manque. */
@@ -40,7 +41,7 @@ const shell = (): string => readFileSync(resolve(UI, 'index.html'), 'utf8');
 
 /**
  * Les fenêtres happy-dom qu'un test ouvre, FERMÉES après lui : ce fichier
- * tourne dans UN processus, et une page assemblée (dix-huit onglets) reste en
+ * tourne dans UN processus, et une page assemblée (dix-neuf onglets) reste en
  * mémoire tant que sa fenêtre est ouverte — à la trois-centième page, le tas
  * de Node (4 Go) débordait (12/10, lot F23 : sept pages de plus suffisaient).
  */
@@ -124,7 +125,7 @@ describe('assemblePage — la coquille et ses onglets', () => {
     expect(() => assemblePage('<!-- @tab a -->', () => '<!-- @tab b -->')).toThrow(/illisible/);
   });
 
-  it('assemble la vraie page : dix-huit sections, plus aucun marqueur', () => {
+  it('assemble la vraie page : dix-neuf sections, plus aucun marqueur', () => {
     expect(tabsOf(shell())).toEqual(TABS);
     const page = assemblePage(shell(), readTab);
     expect(page).not.toContain('@tab');

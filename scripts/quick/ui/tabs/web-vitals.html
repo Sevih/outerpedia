@@ -1,0 +1,72 @@
+<section id="tab-web-vitals" hidden>
+  <div class="head">
+    <h2>Web Vitals</h2>
+    <p class="hint">
+      Ce que les visiteurs mesurent, au P75 (Cloudflare Web Analytics) : trois visites sur quatre
+      font mieux. Les pages les plus lentes d'abord, pour savoir quoi optimiser. Rien ne s'écrit.
+    </p>
+  </div>
+
+  <div class="card pad" aria-label="Lecture">
+    <div class="form">
+      <div class="field">
+        <label for="wv-days">Période du détail</label
+        ><select id="wv-days">
+          <option value="30">30 jours</option>
+          <option value="7">7 jours</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="wv-device">Appareil</label
+        ><select id="wv-device"></select>
+      </div>
+      <div class="field">
+        <label for="wv-host">Langue</label
+        ><select id="wv-host"></select>
+      </div>
+      <div class="field">
+        <label for="wv-min">Vues minimum</label
+        ><input id="wv-min" class="w-qty" type="number" min="0" step="50" value="500" />
+      </div>
+      <button class="btn primary" id="wv-read" disabled>Lire chez Cloudflare</button>
+    </div>
+    <p class="hint" id="wv-note"></p>
+  </div>
+
+  <div id="wv-out" class="wv-out" hidden>
+    <div class="card scroll" aria-label="Mesures au P75">
+      <table>
+        <thead>
+          <tr>
+            <th>P75</th>
+            <th>LCP</th>
+            <th>INP</th>
+            <th>CLS</th>
+            <th class="wv-n">Vues mesurées</th>
+          </tr>
+        </thead>
+        <tbody id="wv-totals"></tbody>
+      </table>
+    </div>
+    <div class="card" aria-label="Pages les plus lentes au LCP">
+      <div class="card-head">
+        <strong>Les plus lentes à s'afficher (LCP)</strong>
+      </div>
+      <div class="scroll">
+        <table>
+          <tbody id="wv-lcp"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" aria-label="Pages les plus lentes à l'INP">
+      <div class="card-head">
+        <strong>Les plus lentes à répondre (INP)</strong>
+      </div>
+      <div class="scroll">
+        <table>
+          <tbody id="wv-inp"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

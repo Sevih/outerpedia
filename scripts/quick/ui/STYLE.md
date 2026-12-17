@@ -97,7 +97,7 @@ pastille.
   Les sections vivent dans UN document : chacune préfixe ses `id` et ses
   classes d'une lettre à elle (`b-` Bannières, `c-` Codes promo, `mr-` Rapport mensuel, `d-` et
   `e-` Discord, `ev-` Événements, `g-` Gear reco (sous-onglet de Fiche perso), `h-` Tableau de bord, `i-` Items, `j-` Journal du site,
-  `k-` 4-comics, `m-` Monstres, `n-` Noms, `p-` Patch, `r-` Rangs, `t-` Tables du jeu, `ex-` Extraction,
+  `k-` 4-comics, `m-` Monstres, `n-` Noms, `p-` Patch, `r-` Rangs, `t-` Tables du jeu, `wv-` Web Vitals, `ex-` Extraction,
   `x-` Effets, `gd-` Guides) — une lettre reprise et `$('c-list')` rend l'élément de l'autre
   onglet, sans erreur. Fiche perso PARTAGE `c-` avec Codes promo (décision du
   lot C11) : aucun id de l'un n'est repris par l'autre, et un test le garde
@@ -1750,3 +1750,26 @@ pour le disque (la liste et les badges d'état ne bougent donc qu'après
 requête, gardés par texte. Le point d'une ligne et le badge « modifié » suivent
 la saisie aussitôt. Quitter l'onglet avec des persos en attente demande
 confirmation (`canLeave`), comme la Fiche perso.
+
+### Web Vitals (1200 px, fait — 17/12)
+
+LCP, INP et CLS au P75, mesurés chez les visiteurs (Cloudflare Web
+Analytics), et les pages à optimiser d'abord. Rien ne s'écrit.
+
+```
+.head  Web Vitals — Ce que les visiteurs mesurent, au P75…
+.card.pad  .form [Période du détail ▾ 30 | 7 jours] [Appareil ▾] [Langue ▾] [Vues minimum 500] [Lire chez Cloudflare] (primary) ; dessous : robots exclus ou compris, ou ce qui manque
+.card  table : P75 | LCP | INP | CLS | Vues mesurées — 7 jours, 30 jours, puis « Par appareil », « Par langue » sur la période du détail
+.card  « Les plus lentes à s'afficher (LCP) » : badge · la page (un lien) · vues — 20 au plus
+.card  « Les plus lentes à répondre (INP) » : de même
+```
+
+Les badges suivent les seuils de Google : `ok` jusqu'à 2,5 s / 200 ms / 0,1,
+`ko` au-delà de 4 s / 500 ms / 0,25, `warn` entre les deux, `off` sans mesure.
+`GET /api/web-vitals/state` dit ce qui manque dans `.env.local`, sans rien
+demander à Cloudflare ; `GET /api/web-vitals?days=&device=&host=` est une
+lecture réelle : le premier clic sur le bouton, puis chaque changement de
+filtre. Les 500 pages les plus vues sont lues, la page les trie et retire
+celles sous « Vues minimum » (`ui/web-vitals.mjs`) : 500 d'office, soit une
+cinquantaine de mesures réelles, Cloudflare n'en gardant qu'une sur dix environ. Un chemin est compté
+toutes langues confondues, sauf langue choisie (la langue est un sous-domaine).

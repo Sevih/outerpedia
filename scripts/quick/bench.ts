@@ -49,6 +49,7 @@ export const BENCH_BLOCKED: Readonly<Record<string, string>> = {
 /** Les GET refusés de même : ils appellent un service réel. */
 export const BENCH_BLOCKED_READS: Readonly<Record<string, string>> = {
   '/api/monthly-report/traffic': `${PREFIX} : pas de lecture réelle chez Cloudflare d’ici — ${FROM_MAIN}`,
+  '/api/web-vitals': `${PREFIX} : pas de lecture réelle chez Cloudflare d’ici — ${FROM_MAIN}`,
 };
 
 /** Le quick tourne-t-il en banc ? `1` seulement : une valeur vide ou `0` ne l'active pas. */

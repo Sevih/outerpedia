@@ -1,0 +1,21 @@
+/* Onglet « Web Vitals » : les mesures au P75, puis les pages les plus lentes. */
+#tab-web-vitals .wv-out {
+  display: grid;
+  gap: 18px;
+}
+#tab-web-vitals .wv-out[hidden] {
+  display: none;
+}
+#tab-web-vitals .wv-n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#tab-web-vitals .wv-page {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+#tab-web-vitals .wv-group td {
+  padding-top: 14px;
+  color: var(--content-muted);
+  font-size: 12px;
+}
