@@ -2042,5 +2042,981 @@
       "characterId": "2000040"
     }
   ],
-  "preferredGiftBonus": 0.5
+  "preferredGiftBonus": 0.5,
+  "personalGift": {
+    "nodes": [
+      {
+        "id": "1001",
+        "name": "Main Node",
+        "tree": "attack",
+        "main": true,
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1002",
+        "name": "Sub: Amplify",
+        "tree": "attack",
+        "main": false,
+        "limitedBy": "1001",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1003",
+        "name": "Sub: Overpower",
+        "tree": "attack",
+        "main": false,
+        "limitedBy": "1001",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1004",
+        "name": "Sub: Destroy",
+        "tree": "attack",
+        "main": false,
+        "limitedBy": "1001",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1005",
+        "name": "Sub: Pierce",
+        "tree": "attack",
+        "main": false,
+        "limitedBy": "1001",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1006",
+        "name": "Main Node",
+        "tree": "defense",
+        "main": true,
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1007",
+        "name": "Sub: Defy",
+        "tree": "defense",
+        "main": false,
+        "limitedBy": "1006",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1008",
+        "name": "Sub: Resist",
+        "tree": "defense",
+        "main": false,
+        "limitedBy": "1006",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1009",
+        "name": "Sub: Cushion",
+        "tree": "defense",
+        "main": false,
+        "limitedBy": "1006",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1010",
+        "name": "Sub: Endure",
+        "tree": "defense",
+        "main": false,
+        "limitedBy": "1006",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1011",
+        "name": "Main Node",
+        "tree": "assistance",
+        "main": true,
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 100000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 20
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1012",
+        "name": "Sub: Haste",
+        "tree": "assistance",
+        "main": false,
+        "limitedBy": "1011",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1013",
+        "name": "Sub: Recover",
+        "tree": "assistance",
+        "main": false,
+        "limitedBy": "1011",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1014",
+        "name": "Sub: Aim",
+        "tree": "assistance",
+        "main": false,
+        "limitedBy": "1011",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      },
+      {
+        "id": "1015",
+        "name": "Sub: Finesse",
+        "tree": "assistance",
+        "main": false,
+        "limitedBy": "1011",
+        "requireMainLevel": 0,
+        "levels": [
+          {
+            "level": 1,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 2,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 3,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 4,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          },
+          {
+            "level": 5,
+            "gold": 50000,
+            "items": [
+              {
+                "id": "24004",
+                "count": 10
+              }
+            ],
+            "personalAsset": 0
+          }
+        ]
+      }
+    ]
+  }
 }

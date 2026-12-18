@@ -663,6 +663,28 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
       },
       preferredGiftBonus: '*',
     },
+    opt: {
+      // Ajout du 18/12/2026 : coût des nœuds du Personal Gift (solver-hero-growth.ts).
+      personalGift: {
+        obj: {
+          nodes: {
+            arr: {
+              obj: {
+                id: '*',
+                name: '*',
+                tree: '*',
+                main: '*',
+                requireMainLevel: '*',
+                levels: {
+                  arr: { obj: { level: '*', gold: '*', items: COSTS, personalAsset: '*' } },
+                },
+              },
+              opt: { limitedBy: '*' },
+            },
+          },
+        },
+      },
+    },
   },
   'chests.json': {
     rec: {
