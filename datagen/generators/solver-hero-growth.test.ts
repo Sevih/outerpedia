@@ -14,8 +14,11 @@ import siteCharacters from '../../data/generated/characters.json';
 import solverCharacters from '../../data/generated/solver/characters.json';
 import solverItems from '../../data/generated/solver/items.json';
 import { progressionItemIds } from './solver-chests';
+import sitePersonalGift from '../../data/generated/personal-gift.json';
+import solverPersonalGift from '../../data/generated/solver/personal-gift.json';
 import {
   limitBreakCosts,
+  personalGiftCosts,
   presentTypeOf,
   solverGifts,
   type SolverHeroGrowthFile,
@@ -91,6 +94,97 @@ describe('solverGifts', () => {
   it('presentTypeOf', () => expect(presentTypeOf('ITS_PRESENT_03')).toBe('present_03'));
 });
 
+describe('personalGiftCosts', () => {
+  const groups = [
+    { AwakeningGroupID: '1', AwakeningType: 'PVE' },
+    { AwakeningGroupID: '6', AwakeningType: 'PERSONAL' },
+  ];
+  const node = (ID: string, main: boolean, sub: string, lg: string, over = {}) => ({
+    ID,
+    AwakeningGroupID: '6',
+    AwakeningNodeType: main ? 'ANT_MAIN' : 'ANT_NORMAL',
+    AwakeningSubTypeValue: sub,
+    RequireMainNodeID: main ? '0' : String(Number(ID) - (Number(ID) % 5 || 5) + 1),
+    RequireMainNodeLevel: '0',
+    AwakeningLevelGroupID: lg,
+    NodeNameID: `n${ID}`,
+    ...over,
+  });
+  const level = (
+    lg: string,
+    l: number,
+    ids: string,
+    counts: string,
+    gold: string,
+    asset = '0',
+  ) => ({
+    AwakeningLevelGroupID: lg,
+    AwakeningLevel: String(l),
+    RequireItemID: ids,
+    RequireItemValue: counts,
+    RequireGold: gold,
+    RequirePersonalGiftAssetValue: asset,
+  });
+  const nodes = [
+    node('1002', false, '0', '50310', { RequireMainNodeLevel: '2' }),
+    node('1006', true, '1', '50400'),
+    node('1001', true, '0', '50300'),
+    { ...node('9', true, '0', '50300'), AwakeningGroupID: '1' },
+  ];
+  const levels = [
+    level('50300', 2, '24004', '20', '100000', '3'),
+    level('50300', 1, '24004', '20', '100000'),
+    level('50310', 1, '24004,0', '10,0', '50000'),
+    level('50400', 1, '24004', '20', '100000'),
+  ];
+
+  const name = (id: string | undefined) => id ?? '';
+
+  it('par arbre, principal d’abord, borne et coût par niveau atteint', () => {
+    expect(personalGiftCosts(groups, nodes, levels, name).nodes).toEqual([
+      {
+        id: '1001',
+        name: 'n1001',
+        tree: 'attack',
+        main: true,
+        requireMainLevel: 0,
+        levels: [
+          { level: 1, gold: 100000, items: [{ id: '24004', count: 20 }], personalAsset: 0 },
+          { level: 2, gold: 100000, items: [{ id: '24004', count: 20 }], personalAsset: 3 },
+        ],
+      },
+      {
+        id: '1002',
+        name: 'n1002',
+        tree: 'attack',
+        main: false,
+        limitedBy: '1001',
+        requireMainLevel: 2,
+        levels: [{ level: 1, gold: 50000, items: [{ id: '24004', count: 10 }], personalAsset: 0 }],
+      },
+      {
+        id: '1006',
+        name: 'n1006',
+        tree: 'defense',
+        main: true,
+        requireMainLevel: 0,
+        levels: [{ level: 1, gold: 100000, items: [{ id: '24004', count: 20 }], personalAsset: 0 }],
+      },
+    ]);
+  });
+
+  it('jette sur un niveau manquant, des listes qui divergent, un groupe absent', () => {
+    const one = [node('1001', true, '0', '50300')];
+    expect(() =>
+      personalGiftCosts(groups, one, [level('50300', 2, '24004', '20', '1')], name),
+    ).toThrow(/niveau 1 absent/);
+    expect(() =>
+      personalGiftCosts(groups, one, [level('50300', 1, '24004,24005', '20', '1')], name),
+    ).toThrow(/divergent/);
+    expect(() => personalGiftCosts([groups[0]], one, [], name)).toThrow(/PERSONAL/);
+  });
+});
+
 const path = resolve('data/generated/solver/hero-growth.json');
 describe('hero-growth.json — invariants', () => {
   const file = (): SolverHeroGrowthFile =>
@@ -131,6 +225,36 @@ describe('hero-growth.json — invariants', () => {
       expect(f.transcend.byStar[star]).toEqual(
         steps.map((s) => ({ star: s.star, pieces: s.materials, gold: s.price })),
       );
+  });
+
+  // Absent d'un hero-growth.json promu avant le 18/12.
+  it.skipIf(!file().personalGift)('Personal Gift : les nœuds du site et de byNode', () => {
+    const f = file();
+    const site = sitePersonalGift.trees.flatMap((t) =>
+      t.nodes.map((n) => ({
+        id: String(n.id),
+        name: n.name.en,
+        tree: t.key,
+        main: n.type === 'main',
+      })),
+    );
+    const mine = f.personalGift.nodes;
+    expect(mine.map(({ id, name, tree, main }) => ({ id, name, tree, main }))).toEqual(site);
+    expect(
+      Object.keys(solverPersonalGift.byNode).filter((id) => !mine.some((n) => n.id === id)),
+    ).toEqual([]);
+    const mains = new Set(mine.filter((n) => n.main).map((n) => n.id));
+    for (const n of mine) {
+      expect(n.main ? n.limitedBy : mains.has(n.limitedBy ?? '')).toBe(n.main ? undefined : true);
+      expect(n.levels.map((l) => l.level)).toEqual(n.levels.map((_, i) => i + 1));
+    }
+    // Mêmes coûts que la page du site (mêmes tables, même build).
+    const siteLevels = sitePersonalGift.trees.flatMap((t) =>
+      t.nodes.flatMap((n) => n.levels.map((l) => ({ gold: l.gold, items: l.items }))),
+    );
+    expect(mine.flatMap((n) => n.levels.map((l) => ({ gold: l.gold, items: l.items })))).toEqual(
+      siteLevels,
+    );
   });
 
   it('chaque objet cité est dans items.json', () => {

@@ -74,6 +74,8 @@ export function progressionItemIds(g: SolverHeroGrowthFile): Set<string> {
     ...Object.values(g.skillUpgrade).flat(),
     ...g.ee,
     ...g.fusion.flatMap((f) => f.levels),
+    // Absent d'un hero-growth.json promu avant le 18/12.
+    ...(g.personalGift?.nodes ?? []).flatMap((n) => n.levels),
   ])
     for (const c of row.items) ids.add(c.id);
   for (const x of [...g.xpFood, ...g.gifts]) ids.add(x.id);

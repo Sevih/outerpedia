@@ -106,7 +106,8 @@
  * Suivi de progression des héros (ajout 17/12/2026, `schema` inchangé) :
  *   - `hero-growth.json` = coûts de limit break, de skill, d'EE, de transcendance
  *     et de Core Fusion, plats d'XP et cadeaux d'affinité, par ids, cf.
- *     `solver-hero-growth.ts` ;
+ *     `solver-hero-growth.ts` ; `personalGift` (ajout 18/12/2026) = coût par
+ *     niveau des nœuds du Personal Gift, borne du principal comprise ;
  *   - `characters.json` › `gift` = cadeau préféré (`present_01`…), à comparer au
  *     `presentType` des `gifts` d'`hero-growth.json` ;
  *   - `chests.json` = contenu des coffres qui mènent à un objet de progression ou
@@ -183,7 +184,7 @@ import { fillValuePlaceholders, type BuffValues } from '../lib/placeholders';
 import { bool, loadTable, singleValue, splitCsv, type Row } from '../lib/tables';
 import { cetOfValue } from '../lib/enums';
 import { assetTypeNames } from '../lib/dump';
-import { loadTextIndex } from '../lib/text';
+import { loadTextIndex, resolveText } from '../lib/text';
 import { kitScaling, loadKitScalingTables } from '../lib/kit-scaling';
 import { missingStatKeys, statKeysFile } from '../lib/stat-keys';
 import { buildDamageCharacters } from '../damage/characters';
@@ -1545,6 +1546,12 @@ export function buildSolver(inputs: {
     maxLevel: loadTable('CharacterMaxLevelTemplet'),
     items: itemTemplet,
     enchantExp: loadTable('ItemEnchantExpTemplet'),
+    awakening: {
+      groups: loadTable('CharacterAwakeningTemplet'),
+      nodes: loadTable('CharacterAwakeningNodeTemplet'),
+      levels: loadTable('CharacterAwakeningLevelTemplet'),
+      nameOf: (id) => resolveText(loadTextIndex('TextSystem'), id).en,
+    },
   });
   emit('hero-growth.json', heroGrowth);
   emit(

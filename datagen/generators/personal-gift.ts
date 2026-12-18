@@ -19,7 +19,7 @@ import { loadTable, num } from '../lib/tables';
 import { makeQuirkNodeBuilder, type QuirkTree } from './quirks';
 
 /** `AwakeningSubTypeValue` du main → clé lisible de l'arbre. */
-const TREE_KEYS = ['attack', 'defense', 'assistance'];
+export const TREE_KEYS = ['attack', 'defense', 'assistance'];
 
 export interface PersonalGiftFile {
   resetPrice: number;
