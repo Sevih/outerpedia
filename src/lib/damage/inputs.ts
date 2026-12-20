@@ -497,6 +497,24 @@ export function modifierAfter100For(
  * et sa polarité — le renfort STAT_BUFF/DEBUFF_ENHANCE du porteur s'y
  * applique (§ 14.1).
  */
+/** Famille `IsBuffStat` du client (`CBuff`) : immunité jugée sur la stat. */
+const STAT_BUFF_TYPES: ReadonlySet<string> = new Set([
+  'BT_STAT',
+  'BT_STACK_STAT',
+  'BT_STAT_PREMIUM',
+  'BT_STAT_TOWER_CONTENT',
+  'BT_STAT_WORLD_BOSS',
+  'BT_STAT_SINGULARITY',
+  'BT_STAT_GUILD_RAID',
+  'BT_STAT_CHAOS_LIFT',
+]);
+
+/** L'immunité de la cible vise ses débuffs et ses NEUTRAL2 (`CBuff`,
+ *  `IsDebuff || IsNeutral2`), jamais un buff ni un NEUTRAL. */
+function immunityApplies(buffDebuffType: string | undefined): boolean {
+  return isDebuffType(buffDebuffType) || buffDebuffType === 'NEUTRAL2';
+}
+
 export const FX_CATALOG: Record<string, ActiveBuff | null> = {
   // Attaquant — buffs.
   atk: { type: 'BT_STAT', stat: 'ST_ATK', applyingType: 'OAT_RATE', value: 300, tooltipId: 7 },
@@ -1525,14 +1543,16 @@ export function buildDamageReport(
   // Immunités de la cible (`CBuff.CheckResist` : un débuff de stat se juge sur
   // la stat, les autres sur leur type) — un effet qu'elle refuse ne compte pas.
   const tgtKit = target.monsterId ? data.targets?.targets[target.monsterId] : undefined;
+  // Le client juge sur la stat toute la famille `IsBuffStat`, et l'immunité
+  // vise les débuffs ET les NEUTRAL2 (`IsDebuff || IsNeutral2`, R-270).
   const isImmuneTo = (row: { type: string; stat?: string }): boolean =>
-    row.type === 'BT_STAT'
+    STAT_BUFF_TYPES.has(row.type)
       ? row.stat !== undefined && tgtKit?.statBuffImmune?.includes(row.stat) === true
       : tgtKit?.buffImmune?.includes(row.type) === true;
   for (const info of gatedInfos())
     for (const e of [...(info?.entries ?? [])]) {
       if (e.side !== 'defender' || !isImmuneTo(e.buff)) continue;
-      if (!isDebuffType(data.buffs.buffs[e.buffId]?.[0]?.buffDebuffType)) continue;
+      if (!immunityApplies(data.buffs.buffs[e.buffId]?.[0]?.buffDebuffType)) continue;
       info!.entries.splice(info!.entries.indexOf(e), 1);
       info!.unresolved.push({
         source: e.source,
@@ -1608,7 +1628,14 @@ export function buildDamageReport(
   // Buffs actifs des deux côtés : affinité (donnée) + chips (catalogue) +
   // passifs de boss et d'équipement (donnée, évalués ci-dessus).
   const atkFx = resolveFx(attacker.fx ?? []);
-  const tgtFx = resolveFx(target.fx ?? []);
+  // Débuff coché à la main sur une cible qui y est immunisée (R-270) : il ne
+  // tient pas en jeu, contribution 0, signalé.
+  const tgtImmune = (target.fx ?? []).filter((key) => {
+    const b = FX_CATALOG[key];
+    return b?.debuff === true && isImmuneTo(b);
+  });
+  const tgtFx = resolveFx((target.fx ?? []).filter((key) => !tgtImmune.includes(key)));
+  tgtFx.unresolved.push(...tgtImmune.map((key) => `${key} — cible immunisée`));
   const buildAttackerBuffs = (): ActiveBuff[] => [
     ...trustBuffs(attacker.affinityLevel, char, data.buffs, target.mode),
     ...atkFx.buffs,
@@ -2055,7 +2082,8 @@ export function buildDamageReport(
         piercePowerRate: g.attacker.piercePowerRate,
         piercePower: g.attacker.piercePower,
         dmgReduceRate: g.defender.dmgReduceRate,
-        createRatePermille: isImmuneTo(row) ? 0 : (row.createRate ?? 1000),
+        createRatePermille:
+          immunityApplies(row.buffDebuffType) && isImmuneTo(row) ? 0 : (row.createRate ?? 1000),
         // La POSE, elle, a lieu PENDANT le skill : buff chance de la ligne.
         buffChancePermille: slotScenario.additionalContext?.attackerStat?.('ST_BUFF_CHANCE') ?? 0,
         buffResistPermille: slotScenario.additionalContext?.defenderStat?.('ST_BUFF_RESIST') ?? 0,

@@ -294,4 +294,29 @@ describe('cible immunisée au débuff que le skill pose', () => {
         .totalDamage;
     expect(s3(immune([], ['ST_DEF']))).toBeLessThan(s3(immune([])));
   });
+
+  it('DEF −50 % cochée à la main : refusée par la même cible, signalée (R-270)', () => {
+    const run = (d: DamageData, fx: string[]) =>
+      buildDamageReport(
+        {
+          id: ERIS,
+          level: 120,
+          affinityLevel: 0,
+          codexLevel: 0,
+          skillLevels: {},
+          sheet: { atk: 10000, hp: 50000 },
+        },
+        { element: 'fire', stats: { def: 2000 }, boss: true, monsterId: 'immune-test', fx },
+        d,
+      );
+    const s1 = (r: DamageReportResult) =>
+      r.slots.find((s) => s.slot === 'S1')!.report.states[0].branches[0].totalDamage;
+    const free = immune([]);
+    const hard = immune([], ['ST_DEF']);
+    expect(s1(run(free, ['t_def_down']))).toBeGreaterThan(s1(run(free, [])));
+    expect(s1(run(hard, ['t_def_down']))).toBe(s1(run(hard, [])));
+    expect(run(hard, ['t_def_down']).unresolvedFx).toEqual(['t_def_down — cible immunisée']);
+    // Un buff de la cible n'est jamais refusé par son immunité.
+    expect(s1(run(hard, ['t_def']))).toBeLessThan(s1(run(hard, [])));
+  });
 });
