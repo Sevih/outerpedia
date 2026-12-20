@@ -100,6 +100,10 @@ export interface LaunchPenTables {
   buffs: Map<string, Row[]>;
   groups: Map<string, BuffGroup>;
   effectName: (tooltipId: string) => string;
+  /** `ToolTipGroupTemplet` : groupe → `ToolTipID` membres. Une condition `*_HAS_BUFF`
+   *  nomme un GROUPE : le client cherche un buff porté de l'un de ses membres
+   *  (`CCharacterBattle.IsCheckHasBuff`). */
+  tooltipGroups: Map<string, string[]>;
 }
 
 /** Le kit lu : celui du héros, ou de sa forme de combat. */
@@ -301,10 +305,11 @@ export function kitPenOf(
    * L'attaque pose-t-elle elle-même l'état que lit ce buff ? Le client crée les buffs
    * de lancement dans l'ordre, ceux de l'attaque puis ceux des passifs, et vérifie
    * chaque condition à la création (`CSkillManager.GetBuffList`, `CreateBuffList`) ;
-   * un buff permanent la vérifie au coup.
+   * un buff permanent la vérifie au coup. La condition nomme un groupe d'effets.
    */
-  const selfPosed = (slot: LaunchSkill, b: Row): boolean =>
-    kit.some((sk) => {
+  const selfPosed = (slot: LaunchSkill, b: Row): boolean => {
+    const members = t.tooltipGroups.get(String(num(b.BuffConditionValue))) ?? [];
+    return kit.some((sk) => {
       if (SLOT_OF[sk.type] !== slot) return false;
       const top = sk.levels.at(-1);
       const ids = top?.buffIds ?? [];
@@ -314,7 +319,7 @@ export function kitPenOf(
         const callers = splitCsv(p?.CallerSkillType);
         return (
           p?.BuffCreateType === 'SKILL_START' &&
-          num(p.ToolTipID) === num(b.BuffConditionValue) &&
+          members.some((m) => num(m) === num(p.ToolTipID)) &&
           (p.BuffConditionType || 'NONE') === 'NONE' &&
           num(p.CreateRate) === 1000 &&
           (p.TargetType === 'ME' || p.TargetType === 'MY_TEAM') &&
@@ -322,6 +327,7 @@ export function kitPenOf(
         );
       });
     });
+  };
   const split = (pen: KitPen, level: number): KitPen[] => {
     const b = buffRowAtLevel(t.buffs, pen.id, level);
     if (!b || !pen.state || !/^(OWNER|CASTER)_HAS_BUFF$/.test(b.BuffConditionType)) return [pen];

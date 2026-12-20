@@ -20,7 +20,14 @@ import type { DamageData } from '../../src/lib/damage/inputs';
 import { Element } from '../../src/lib/damage/types';
 import type { Row } from '../lib/tables';
 import type { Advantage } from './solver-launch-dmg';
-import { launchPenOf, type EePen, type KitPen, type LaunchSkill } from './solver-launch-pen';
+import {
+  kitPenOf,
+  launchPenOf,
+  type EePen,
+  type KitPen,
+  type LaunchSkill,
+} from './solver-launch-pen';
+import type { DamageSkill } from '../damage/characters';
 
 const data = {
   characters: charactersData,
@@ -325,6 +332,7 @@ describe('launchPenOf — règles', () => {
       buffs: new Map([['x', [row(over)]]]),
       groups: new Map(),
       effectName: (id) => `#${id}`,
+      tooltipGroups: new Map(),
     });
 
   it('écarte ce qui ne pèse pas sur le coup, et les attaques de soutien', () => {
@@ -347,5 +355,82 @@ describe('launchPenOf — règles', () => {
     expect(run({ BuffConditionType: 'OWNER_ELEMENT', BuffConditionValue: '2' })).toEqual([]);
     expect(() => run({ BuffConditionType: 'OWNER_FOO' })).toThrow(/OWNER_FOO/);
     expect(() => run({ CreateRate: '500' })).toThrow(/tiré au hasard/);
+  });
+});
+
+describe('kitPenOf — état que l’attaque pose elle-même avant de frapper', () => {
+  // Le S3 pose l'effet 82 ; la PEN lit un état. Groupes réels : 45 = { 82 },
+  // 40 = { 45, 1045 } (`ToolTipGroupTemplet`).
+  const run = (group: string) =>
+    kitPenOf(
+      {
+        class: 'CCT_MAGE',
+        element: 'CET_WATER',
+        skills: [{ id: 's3' }, { id: 'passive' }],
+      } as Parameters<typeof kitPenOf>[0],
+      {
+        s3: { type: 'SKT_ULTIMATE', levels: [{ level: 1, buffIds: ['pose'] }] },
+        passive: { type: 'SKT_CLASS_PASSIVE', levels: [{ level: 1, buffIds: ['pen'] }] },
+      } as unknown as Record<string, DamageSkill>,
+      { stars: () => 0, fusion: () => 0 },
+      {
+        buffs: new Map<string, Row[]>([
+          [
+            'pose',
+            [
+              {
+                BuffID: 'pose',
+                Level: '1',
+                Type: 'BT_STAT',
+                StatType: 'ST_ATK',
+                TargetType: 'ME',
+                BuffCreateType: 'SKILL_START',
+                CallerSkillType: 'SKT_ULTIMATE',
+                CreateRate: '1000',
+                ToolTipID: '82',
+              },
+            ],
+          ],
+          [
+            'pen',
+            [
+              {
+                BuffID: 'pen',
+                Level: '1',
+                Type: 'BT_STAT',
+                StatType: 'ST_PIERCE_POWER_RATE',
+                ApplyingType: 'OAT_ADD',
+                TargetType: 'ME',
+                BuffCreateType: 'PASSIVE',
+                CreateRate: '1000',
+                Value: '300',
+                IsTypeOverlap: 'True',
+                BuffConditionType: 'OWNER_HAS_BUFF',
+                BuffConditionValue: group,
+              },
+            ],
+          ],
+        ]),
+        groups: new Map(),
+        effectName: (id) => `#${id}`,
+        tooltipGroups: new Map([
+          ['40', ['45', '1045']],
+          ['45', ['82']],
+        ]),
+      },
+    );
+
+  it('la condition nomme un groupe : l’effet posé doit en être membre', () => {
+    expect(run('45')).toEqual([
+      { id: 'pen', value: 300, skills: ['S3'] },
+      {
+        id: 'pen',
+        value: 300,
+        skills: ['S1', 'S2', 'B1', 'B2', 'B3'],
+        state: { en: 'Self has #45' },
+      },
+    ]);
+    // L'effet 82 n'est pas dans le groupe 40, même si 45 en est : état gardé partout.
+    expect(run('40')).toEqual([{ id: 'pen', value: 300, state: { en: 'Self has #40' } }]);
   });
 });

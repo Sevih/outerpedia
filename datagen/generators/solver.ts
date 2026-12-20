@@ -1862,6 +1862,9 @@ export function buildSolver(inputs: {
       if (!effect?.name.en) throw new Error(`solver : effet ${id} sans nom`);
       return effect.name.en;
     },
+    tooltipGroups: new Map(
+      loadTable('ToolTipGroupTemplet').map((g) => [g.ID, splitCsv(g.ToolTipMember)]),
+    ),
   };
   // trust : une seule stat par perso, en plat (`trust-buffs.json`).
   const trustBuffById = new Map(trustBuffs.map((b) => [b.buffId, b as TrustBuffRow]));
