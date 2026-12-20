@@ -478,11 +478,16 @@ export function gearConditionMet(
     'attacker',
   );
   if (element !== undefined) return element;
-  if (condition === 'TARGET_IS_BOSS') return fight?.isBoss;
+  // `CheckIsBoss` : la valeur dit l'état attendu, 1 = boss, absente (0) = PAS un
+  // boss (Monad Iota : +30 % de pénétration hors boss).
+  const wantsBoss = conditionValue === 1;
+  if (condition === 'TARGET_IS_BOSS')
+    return fight?.isBoss === undefined ? undefined : fight.isBoss === wantsBoss;
   if (condition === 'TARGET_BREAK') return fight?.broken;
   if (condition === 'TARGET_CLASS')
     return fight?.class !== undefined ? CLASS_ENUM[fight.class] === conditionValue : undefined;
-  if (condition === 'OWNER_IS_BOSS') return ownerIsBoss;
+  if (condition === 'OWNER_IS_BOSS')
+    return ownerIsBoss === undefined ? undefined : ownerIsBoss === wantsBoss;
   if (condition === 'OWNER_ELEMENT')
     return ownerElement !== undefined
       ? ownerElement === ((conditionValue ?? 0) as Element)

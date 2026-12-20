@@ -99,6 +99,13 @@ describe('gear — conditions', () => {
     expect(gearConditionMet('ATTACKER_ELEMENT_WIN', undefined, Element.Fire, Element.Earth)).toBe(
       true,
     );
+    // Boss : 1 = en est un, absent = n'en est pas un (Monad Iota).
+    for (const isBoss of [true, false]) {
+      const met = (value?: number) =>
+        gearConditionMet('TARGET_IS_BOSS', value, Element.Fire, Element.Earth, { isBoss });
+      expect(met(1)).toBe(isBoss);
+      expect(met()).toBe(!isBoss);
+    }
     // Non évaluable (§ 12.1) : undefined — l'appelant signale, jamais deviné.
     expect(gearConditionMet('OWNER_HAS_BUFF', undefined, Element.Fire, Element.Earth)).toBe(
       undefined,
@@ -782,6 +789,7 @@ describe('buffs restreints par slot — Noa (donnée réelle, fixture 10/08/2026
             createType: 'SKILL_START',
             callerSkillType: 'SKT_SECOND',
             conditionType: 'TARGET_IS_BOSS',
+            conditionValue: 1,
           },
         ],
         proc_finish: [
