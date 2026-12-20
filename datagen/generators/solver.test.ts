@@ -403,7 +403,7 @@ const PEN_SHAPE: { obj: Record<string, Shape>; opt: Record<string, Shape> } = {
     shared: '*',
     target: {
       obj: {},
-      opt: { boss: '*', element: '*', class: '*', weak: '*', singularity: '*' },
+      opt: { boss: '*', element: '*', class: '*', weak: '*', singularity: '*', broken: '*' },
     },
     state: { obj: { en: '*' } },
   },
@@ -485,6 +485,8 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         // Ajout 20/12/2026 (règle (a), `schema` inchangé).
         kitPen: { arr: { obj: PEN_SHAPE.obj, opt: { ...PEN_SHAPE.opt, minStars: '*' } } },
         eePen: { arr: { obj: { ...PEN_SHAPE.obj, levelThreshold: '*' }, opt: PEN_SHAPE.opt } },
+        kitDmg: { arr: { obj: PEN_SHAPE.obj, opt: { ...PEN_SHAPE.opt, minStars: '*' } } },
+        eeDmg: { arr: { obj: { ...PEN_SHAPE.obj, levelThreshold: '*' }, opt: PEN_SHAPE.opt } },
         // Ajout 20/12/2026 (règle (a), `schema` inchangé).
         trust: { obj: { stat: '*', steps: '*' } },
         giftInfusion: '*',

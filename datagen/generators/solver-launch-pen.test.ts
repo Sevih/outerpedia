@@ -1,8 +1,8 @@
 /**
- * `kitPen` / `eePen` contre le MOTEUR du calculateur du site : pour chaque héros,
- * un lecteur du champ (ce que fait gear-solver) et `resolveKitPassives` /
- * `resolveGearPassives` doivent donner la même PEN par attaque, boss ou non, avec
- * et sans conditions remplies.
+ * `kitPen` / `eePen` et `kitDmg` / `eeDmg` contre le MOTEUR du calculateur du site :
+ * pour chaque héros, un lecteur du champ (ce que fait gear-solver) et
+ * `resolveKitPassives` / `resolveGearPassives` doivent donner le même bonus par
+ * attaque, boss ou non, avec et sans conditions remplies.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -28,13 +28,19 @@ const data = {
   equipment: equipmentData,
 } as unknown as DamageData;
 
-type Hero = { kitPen?: KitPen[]; eePen?: EePen[]; ingredients: { transcendByStar: object } };
+type Hero = {
+  kitPen?: KitPen[];
+  eePen?: EePen[];
+  kitDmg?: KitPen[];
+  eeDmg?: EePen[];
+  teamPassives?: { from: string; effect: string; value: number; inSheet?: true }[];
+};
 const load = (path: string): Record<string, Hero> | undefined => {
   if (!existsSync(resolve(path))) return undefined;
   const all = JSON.parse(readFileSync(resolve(path), 'utf8')) as Record<string, Hero>;
-  return Object.values(all).some((h) => h.kitPen) ? all : undefined;
+  return Object.values(all).some((h) => h.kitDmg) ? all : undefined;
 };
-// Le build local tient lieu de fichier committé jusqu'à la promotion du champ.
+// Le build local tient lieu de fichier committé jusqu'à la promotion des champs.
 const heroes =
   load('data/generated/solver/characters.json') ?? load('data/extracted/solver/characters.json');
 
@@ -77,7 +83,8 @@ function read(pens: KitPen[], element: string, skill: LaunchSkill, s: Scenario):
     if (t.element !== undefined && t.element !== s.element.key) continue;
     if (t.weak && BEATS[element] !== s.element.key) continue;
     if ((p.state || t.singularity) && !s.declared) continue;
-    best.set(p.id, Math.max(best.get(p.id) ?? 0, p.value));
+    // Une seule entrée par id, la plus forte ; un malus (valeur négative) reste.
+    best.set(p.id, Math.max(best.get(p.id) ?? -Infinity, p.value));
   }
   return [...best.values()].reduce((a, b) => a + b, 0);
 }
@@ -96,25 +103,51 @@ const GAPS = new Set([
     .map(([id]) => id),
 ]);
 
-function engine(info: GearPassivesInfo, skill: LaunchSkill): number {
+const isPen = (b: Entry['buff']): boolean =>
+  b.type === 'BT_STAT' && b.stat === 'ST_PIERCE_POWER_RATE';
+const isDmg =
+  (boss: boolean) =>
+  (b: Entry['buff']): boolean =>
+    (b.type === 'BT_STAT' && b.stat === 'ST_DMG_BOOST') ||
+    b.type === 'BT_DMG' ||
+    (b.type === 'BT_DMG_TO_BOSS' && boss);
+
+/** Ids posés à l'ÉQUIPE en permanence : `teamPassives`, jamais `kitDmg`. */
+const TEAM = new Set(
+  Object.entries(data.buffs.buffs)
+    .filter(([, rows]) =>
+      rows.some((b) => b.targetType?.startsWith('MY_TEAM') && b.createType?.startsWith('PASSIVE')),
+    )
+    .map(([id]) => id),
+);
+
+type Entry = GearPassivesInfo['entries'][number];
+function engine(
+  info: GearPassivesInfo,
+  skill: LaunchSkill,
+  is: (b: Entry['buff']) => boolean,
+  skip: ReadonlySet<string> = new Set(),
+): number {
   return info.entries
     .filter(
       (e) =>
         e.active &&
         !GAPS.has(e.buffId) &&
         e.side === 'attacker' &&
-        e.buff.type === 'BT_STAT' &&
-        e.buff.stat === 'ST_PIERCE_POWER_RATE' &&
+        !skip.has(e.buffId) &&
+        // Ligne principale de l'EE : servie par options.json et buffs.json.
+        !e.buffId.startsWith('BID_CEQUIP_MAIN_') &&
+        is(e.buff) &&
         (!e.callers || e.callers.includes(SKILLS[skill])),
     )
     .reduce((sum, e) => sum + (e.buff.value ?? 0), 0);
 }
 
-describe.skipIf(!heroes)('kitPen / eePen — parité avec le calculateur', () => {
-  it('même PEN par attaque que le moteur, pour chaque héros', () => {
+describe.skipIf(!heroes)('kitPen, eePen, kitDmg, eeDmg — parité avec le calculateur', () => {
+  it('même bonus par attaque que le moteur, pour chaque héros', () => {
     const declared = new Set(Object.keys(data.buffs.buffs));
     const bad: string[] = [];
-    let seen = 0;
+    const seen = { kitPen: 0, eePen: 0, kitDmg: 0, eeDmg: 0 };
     for (const [id, hero] of Object.entries(heroes!)) {
       const char = data.characters.characters[id];
       if (!char) continue;
@@ -149,9 +182,11 @@ describe.skipIf(!heroes)('kitPen / eePen — parité avec le calculateur', () =>
                 fight,
               );
               for (const skill of Object.keys(SKILLS) as LaunchSkill[])
-                for (const [what, pens, info] of [
-                  ['kitPen', hero.kitPen ?? [], kit],
-                  ['eePen', hero.eePen ?? [], ee],
+                for (const [what, pens, want] of [
+                  ['kitPen', hero.kitPen ?? [], engine(kit, skill, isPen)],
+                  ['eePen', hero.eePen ?? [], engine(ee, skill, isPen)],
+                  ['kitDmg', hero.kitDmg ?? [], engine(kit, skill, isDmg(boss), TEAM)],
+                  ['eeDmg', hero.eeDmg ?? [], engine(ee, skill, isDmg(boss), TEAM)],
                 ] as const) {
                   const got = read(
                     pens.filter((p) => !GAPS.has(p.id)),
@@ -159,8 +194,7 @@ describe.skipIf(!heroes)('kitPen / eePen — parité avec le calculateur', () =>
                     skill,
                     s,
                   );
-                  const want = engine(info, skill);
-                  if (want) seen++;
+                  if (want) seen[what]++;
                   if (got !== want)
                     bad.push(
                       `${id} ${what} ${skill} boss=${boss} ${element.key} ${cls} déclaré=${all} : champ ${got}, moteur ${want}`,
@@ -169,7 +203,35 @@ describe.skipIf(!heroes)('kitPen / eePen — parité avec le calculateur', () =>
             }
     }
     expect(bad.slice(0, 10)).toEqual([]);
-    expect(seen).toBeGreaterThan(1000);
+    for (const n of Object.values(seen)) expect(n).toBeGreaterThan(500);
+  });
+
+  it('kitDmg / eeDmg ne reprennent ni teamPassives ni une stat convertie en dégâts', () => {
+    const bad: string[] = [];
+    for (const [id, hero] of Object.entries(heroes!))
+      for (const d of [...(hero.kitDmg ?? []), ...(hero.eeDmg ?? [])])
+        for (const b of data.buffs.buffs[d.id]) {
+          // Les deux autres champs ne portent pas d'id : leurs lignes se
+          // reconnaissent à leur cible et à leur type.
+          if (TEAM.has(d.id) || b.targetType !== 'ME') bad.push(`${id} ${d.id} : donné à l'équipe`);
+          if (/_STAT$/.test(b.type) && b.type !== 'BT_STAT') bad.push(`${id} ${d.id} : ${b.type}`);
+          if (b.type === 'BT_STAT_PREMIUM') bad.push(`${id} ${d.id} : déjà sur la fiche`);
+        }
+    expect(bad).toEqual([]);
+    // L'EE d'Ame sert toute l'équipe, lui compris : compté là, et là seulement.
+    expect(heroes!['2000110'].teamPassives).toContainEqual(
+      expect.objectContaining({ from: 'ee', effect: 'dmg_boss', value: 500 }),
+    );
+    expect(heroes!['2000110'].eeDmg).toBeUndefined();
+  });
+
+  // Mesuré le 20/12/2026 (Dimensional Singularity), quatre attaques au point près.
+  it('Demiurge Saeran : 50 % contre un boss, 30 % au burst 1, 50 % aux bursts 2 et 3', () => {
+    expect(heroes!['2000129'].kitDmg).toEqual([
+      { id: 'trancendent_8_2000129_1', value: 500, target: { boss: true }, minStars: 6 },
+      { id: '2000129_U_1_1', value: 300, skills: ['B1'] },
+      { id: '2000129_U_2_1', value: 500, skills: ['B2', 'B3'] },
+    ]);
   });
 
   it('témoins lus sur les descriptions du jeu', () => {
@@ -232,6 +294,6 @@ describe('launchPenOf — règles', () => {
     ]);
     expect(run({ BuffConditionType: 'OWNER_ELEMENT', BuffConditionValue: '2' })).toEqual([]);
     expect(() => run({ BuffConditionType: 'OWNER_FOO' })).toThrow(/OWNER_FOO/);
-    expect(() => run({ CreateRate: '500' })).toThrow(/application/);
+    expect(() => run({ CreateRate: '500' })).toThrow(/tiré au hasard/);
   });
 });

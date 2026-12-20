@@ -43,6 +43,8 @@ export interface LaunchPenTarget {
   class?: string;
   weak?: true;
   singularity?: true;
+  /** `kitDmg` / `eeDmg` seulement : la cible est en Break. */
+  broken?: true;
 }
 
 export interface LaunchPen {
@@ -70,8 +72,16 @@ const ELEMENTS = ['CET_EARTH', 'CET_WATER', 'CET_FIRE', 'CET_LIGHT', 'CET_DARK']
 const AT_LAUNCH = new Set(['SKILL_START', 'PASSIVE', 'PASSIVE2']);
 /** Marqueur que portent les boss de Dimensional Singularity (`Singularity_check`). */
 const SINGULARITY_MARK = 4089003;
+/** Marqueur des ennemis Irregular (`common_monster_passive_irregular_check`). */
+const IRREGULAR_MARK = 4089002;
+/**
+ * `ToolTipGroupTemplet` 2300121 = deux marqueurs sans nom, celui de Delta (Heatwave
+ * Cop) et celui que Ryu Lion pose sur les alliés Terre (`2000097_2_4`) : les deux
+ * héros dans la même équipe.
+ */
+const DELTA_WITH_RYU_LION = 2300121;
 /** `STAT_TYPE` comparés (`GetStatValue` : les PV y sont les PV MAX). */
-const COMPARED_STATS: Record<number, string> = { 1: 'Max Health', 5: 'Defense' };
+const COMPARED_STATS: Record<number, string> = { 1: 'Max Health', 3: 'Speed', 5: 'Defense' };
 
 export interface LaunchPenTables {
   /** `BuffTemplet` par `BuffID`. */
@@ -80,7 +90,31 @@ export interface LaunchPenTables {
   effectName: (tooltipId: string) => string;
 }
 
-type Gate = Pick<LaunchPen, 'target' | 'state'>;
+export type Gate = Pick<LaunchPen, 'target' | 'state'>;
+
+/** Un bonus servi par cette mécanique : la PEN ici, les dégâts dans `solver-launch-dmg.ts`. */
+export interface LaunchBonusKind {
+  /** La ligne en est-elle un, pour le héros ? (type et stat ; le reste est commun) */
+  serves(b: Row): boolean;
+  /** `TargetType` retenus ; les autres ne servent pas le héros. */
+  targets: readonly string[];
+  /** Jette sur une application que le champ ne sait pas dire. */
+  check(b: Row): void;
+  /** Condition que porte le type lui-même (`BT_DMG_TO_BOSS`). */
+  gate(b: Row): Gate;
+}
+
+/** `BT_STAT` seul : le PREMIUM est dans la fiche, `BT_STAT_TOWER_CONTENT` ne vaut
+ *  que dans une tour. */
+const PEN: LaunchBonusKind = {
+  serves: (b) => b.Type === 'BT_STAT' && b.StatType === 'ST_PIERCE_POWER_RATE',
+  targets: ['ME', 'MY_TEAM'],
+  check: (b) => {
+    if (b.ApplyingType !== 'OAT_ADD' || num(b.Value) < 0)
+      throw new Error(`launch-pen : buff ${b.BuffID}, application non prévue`);
+  },
+  gate: () => ({}),
+};
 
 /** Condition d'une ligne ; `false` = jamais vraie pour ce héros. */
 function gateOf(
@@ -100,6 +134,8 @@ function gateOf(
       return {};
     case 'TARGET_IS_BOSS':
       return { target: { boss: value === 1 } };
+    case 'TARGET_BREAK':
+      return { target: { broken: true } };
     case 'TARGET_ELEMENT':
       return { target: { element: ELEMENTS[value] } };
     case 'TARGET_CLASS':
@@ -116,15 +152,27 @@ function gateOf(
     case 'OWNER_ALONE':
       // Porté par la cible (groupe d'Edelweiss) : un seul ennemi en face.
       if (b.TargetType === 'ENEMY') return state('cond.target_alone');
-      break;
+      return state('cond.owner_alone');
     case 'TARGET_HAS_BUFF':
       if (value === SINGULARITY_MARK) return { target: { singularity: true } };
+      if (value === IRREGULAR_MARK) return { state: { en: 'Target is an Irregular Monster' } };
       break;
+    case 'OWNER_HAS_ALL_BUFF':
+      if (value === DELTA_WITH_RYU_LION) return { state: { en: 'Ryu Lion is in the team' } };
+      break;
+    case 'CASTER_ENEMY_TEAM_HAS_BUFF':
+      if (value === IRREGULAR_MARK) return { state: { en: 'Target is an Irregular Monster' } };
+      break;
+    case 'OWNER_RUN_COUNTER':
+      return state('cond.owner_run_counter');
+    case 'TARGET_OVER_COMPARE_TO_STAT_CASTER':
     case 'TARGET_UNDER_COMPARE_TO_STAT_CASTER':
       if (COMPARED_STATS[value])
         return state(`cond.${condition.toLowerCase()}`, { stat: COMPARED_STATS[value] });
       break;
   }
+  // 9996 à 9999 : « un buff » ou « un débuff », quel qu'il soit.
+  if (value >= 9996 && value <= 9999) return state(`cond.${condition.toLowerCase()}`);
   const ref = conditionBuffRef(condition, value);
   if (ref !== undefined)
     return state(`cond_ref.${condition.toLowerCase()}`, { buff: effectName(ref) });
@@ -142,8 +190,10 @@ function both(a: Gate, b: Gate, id: string): Gate {
 }
 
 /**
- * PEN qu'un buff ajoute au coup du héros ; `refs` = attaques qui portent le buff
- * (absent : il vient d'un passif, son `CallerSkillType` décide).
+ * Ce qu'un buff ajoute au coup du héros. Attaques servies : celles de son
+ * `CallerSkillType`. Posé à `SKILL_START`, il ne l'est que par les attaques qui le
+ * portent, `refs` (absent : il vient d'un passif) ; permanent, il agit dès le début du
+ * combat, quelle que soit la compétence qui le porte.
  */
 export function launchPenOf(
   buffId: string,
@@ -151,6 +201,7 @@ export function launchPenOf(
   refs: LaunchSkill[] | undefined,
   hero: { class: string; element: string },
   t: LaunchPenTables,
+  kind: LaunchBonusKind = PEN,
   outer: Gate = {},
 ): LaunchPen[] {
   const b = buffRowAtLevel(t.buffs, buffId, level);
@@ -159,24 +210,25 @@ export function launchPenOf(
   if (isGroup) {
     const group = t.groups.get(b.Value ?? '');
     const kids = group?.kids ?? [];
-    if (!kids.some((k) => launchPenRow(t, k, level))) return [];
+    if (!kids.some((k) => servedRow(t, k, level, kind))) return [];
     if (!group?.all && kids.length > 1)
       throw new Error(`launch-pen : groupe ${buffId} tiré au hasard`);
     const gate = gateOf(b, hero, t.effectName);
     if (!gate) return [];
-    return kids.flatMap((k) => launchPenOf(k, level, refs, hero, t, both(outer, gate, k)));
+    return kids.flatMap((k) => launchPenOf(k, level, refs, hero, t, kind, both(outer, gate, k)));
   }
-  if (!launchPenRow(t, buffId, level)) return [];
-  if (b.TargetType !== 'ME' && b.TargetType !== 'MY_TEAM') return [];
-  if (b.ApplyingType !== 'OAT_ADD' || num(b.CreateRate) !== 1000 || num(b.Value) <= 0)
-    throw new Error(`launch-pen : buff ${buffId}, application non prévue`);
+  if (!servedRow(t, buffId, level, kind)) return [];
+  if (!kind.targets.includes(b.TargetType)) return [];
   const callers = splitCsv(b.CallerSkillType);
-  const own =
-    refs ??
-    (!callers.length || callers.includes('SKT_ALL')
+  const called =
+    !callers.length || callers.includes('SKT_ALL')
       ? SLOTS
-      : callers.flatMap((c) => SLOT_OF[c] ?? []));
+      : callers.flatMap((c) => SLOT_OF[c] ?? []);
+  const own =
+    refs && b.BuffCreateType === 'SKILL_START' ? called.filter((s) => refs.includes(s)) : called;
   if (!own.length) return [];
+  kind.check(b);
+  if (num(b.CreateRate) !== 1000) throw new Error(`launch-pen : buff ${buffId}, tiré au hasard`);
   const gate = gateOf(b, hero, t.effectName);
   if (!gate) return [];
   const skills = SLOTS.filter((s) => own.includes(s));
@@ -186,21 +238,20 @@ export function launchPenOf(
       value: num(b.Value),
       ...(skills.length < SLOTS.length ? { skills } : {}),
       ...(bool(b.IsTypeOverlap) ? {} : { shared: true as const }),
-      ...both(outer, gate, buffId),
+      ...both(outer, both(kind.gate(b), gate, buffId), buffId),
     },
   ];
 }
 
-/** La ligne est-elle un bonus de PEN au lancement ? (`BT_STAT` seul : le PREMIUM
- *  est dans la fiche, `BT_STAT_TOWER_CONTENT` ne vaut que dans une tour.) */
-function launchPenRow(t: LaunchPenTables, buffId: string, level: number): boolean {
+/** Le buff porte-t-il ce bonus au lancement ? */
+function servedRow(
+  t: LaunchPenTables,
+  buffId: string,
+  level: number,
+  kind: LaunchBonusKind,
+): boolean {
   const b = buffRowAtLevel(t.buffs, buffId, level);
-  return (
-    b?.Type === 'BT_STAT' &&
-    b.StatType === 'ST_PIERCE_POWER_RATE' &&
-    AT_LAUNCH.has(b.BuffCreateType) &&
-    num(b.Value) !== 0
-  );
+  return !!b && AT_LAUNCH.has(b.BuffCreateType) && num(b.Value) !== 0 && kind.serves(b);
 }
 
 /** Le kit d'un héros ; `starsOf` traduit un niveau de transcendance en palier. */
@@ -209,6 +260,7 @@ export function kitPenOf(
   skills: Record<string, DamageSkill>,
   starsOf: (level: number) => number,
   t: LaunchPenTables,
+  kind: LaunchBonusKind = PEN,
 ): KitPen[] {
   const kit = char.skills.flatMap(({ id }) => skills[id] ?? []);
   const refs = new Map<string, LaunchSkill[]>();
@@ -227,13 +279,15 @@ export function kitPenOf(
     if (sk.type === 'SKT_UNIQUE_PASSIVE') {
       const before = new Set<string>();
       sk.levels.forEach((l, i) => {
-        const now = l.buffIds.filter((b) => launchPenOf(b, l.level, undefined, char, t).length > 0);
+        const now = l.buffIds.filter(
+          (b) => launchPenOf(b, l.level, undefined, char, t, kind).length > 0,
+        );
         for (const b of before)
           if (!now.includes(b)) throw new Error(`launch-pen : ${b} perdu au niveau ${l.level}`);
         for (const b of now) {
           if (before.has(b)) continue;
           before.add(b);
-          for (const pen of launchPenOf(b, l.level, refs.get(b), char, t))
+          for (const pen of launchPenOf(b, l.level, refs.get(b), char, t, kind))
             add({ ...pen, ...(i > 0 ? { minStars: starsOf(l.level) } : {}) });
         }
       });
@@ -243,7 +297,7 @@ export function kitPenOf(
       continue;
     const top = sk.levels.at(-1);
     for (const b of top?.buffIds ?? [])
-      for (const pen of launchPenOf(b, top!.level, refs.get(b), char, t)) add(pen);
+      for (const pen of launchPenOf(b, top!.level, refs.get(b), char, t, kind)) add(pen);
   }
   return [...out.values()];
 }
@@ -254,6 +308,7 @@ export function eePens(
   options: Row[],
   heroOf: (id: string) => { class: string; element: string } | undefined,
   t: LaunchPenTables,
+  kind: LaunchBonusKind = PEN,
 ): Map<string, EePen[]> {
   const optionById = indexBy(options);
   const out = new Map<string, EePen[]>();
@@ -261,13 +316,16 @@ export function eePens(
     if (it.ItemSubType !== 'ITS_EQUIP_EXCLUSIVE' || !it.CharacterLimit) continue;
     const hero = heroOf(it.CharacterLimit);
     if (!hero) continue;
+    // `OptionType` n'est pas lu : le client pose le buff de toute option unique
+    // (`CItemSpecialOption`), et trois lignes +10 sont en `IOT_STAT` avec un buff
+    // (Sigma 2100052 : +50 % contre les boss).
     const rows = splitCsv(it.UniqueOptionID).flatMap((id) => {
       const o = optionById.get(id);
-      return o?.OptionType === 'IOT_BUFF' ? [o] : [];
+      return o ? [o] : [];
     });
     const found = rows.flatMap((o) =>
       splitCsv(o.BuffID).flatMap((b) =>
-        launchPenOf(b, 1, undefined, hero, t).map((pen) => {
+        launchPenOf(b, 1, undefined, hero, t, kind).map((pen) => {
           const levelThreshold = num(o.Level) || 1;
           // Une ligne plus haute non `IsAdd` remplacerait celle-ci.
           if (rows.some((r) => (num(r.Level) || 1) > levelThreshold && !bool(r.IsAdd)))

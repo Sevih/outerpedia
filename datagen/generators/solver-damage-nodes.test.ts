@@ -110,6 +110,20 @@ describe.skipIf(!nodes)('damage-nodes.json — parité avec le calculateur', () 
     expect(seen).toBeGreaterThan(1000);
   });
 
+  it('aucun nœud déjà sur la fiche : geasByNode et personal-gift.json portent les autres', () => {
+    const gift = load<{ byNode: object }>('personal-gift.json', () => true)!.byNode;
+    expect(Object.keys(nodes!.personalGift).filter((id) => id in gift)).toEqual([]);
+    const all = load<Record<string, { ingredients: { geasByNode?: object } }>>(
+      'characters.json',
+      () => true,
+    )!;
+    const onSheet = new Set(
+      Object.values(all).flatMap((h) => Object.keys(h.ingredients.geasByNode ?? {})),
+    );
+    expect(onSheet.size).toBeGreaterThan(0);
+    expect(Object.keys(nodes!.geas).filter((id) => onSheet.has(id))).toEqual([]);
+  });
+
   it('Personal Gift : les deux nœuds mesurés en jeu le 20/12/2026', () => {
     expect(nodes!.personalGift).toEqual({
       '1003': { values: [150, 300, 450, 600, 750], when: 'advantage' },

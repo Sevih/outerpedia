@@ -157,6 +157,9 @@
  * Pénétration posée au lancement d'une attaque, `characters.json` › `kitPen` et
  * `eePen` (20/12/2026, `schema` inchangé ; absent = aucune) : ‰ à ajouter à la PEN de
  * la fiche pour les attaques servies, cf. `solver-launch-pen.ts`.
+ * Bonus de dégâts que le héros se donne, `characters.json` › `kitDmg` et `eeDmg`
+ * (20/12/2026, `schema` inchangé ; absent = aucun) : ‰ à ajouter au taux de dégâts,
+ * même forme que `kitPen` / `eePen`, cf. `solver-launch-dmg.ts`.
  * Affinité, `characters.json` › `trust` (20/12/2026, `schema` inchangé ; absent =
  * aucune) : `stat` (clé du contrat), `steps` = [niveau d'affinité requis, plat ajouté
  * EN COMBAT], les paliers atteints s'ajoutent. Hors fiche, multiplié par les taux de
@@ -255,6 +258,7 @@ import { buildDamageNodes } from './solver-damage-nodes';
 import { rotationOf } from './solver-rotation';
 import { buildBossTargets } from './solver-boss-targets';
 import { buildEffectGlossary } from '../lib/effects';
+import { LAUNCH_DMG } from './solver-launch-dmg';
 import { eePens, kitPenOf } from './solver-launch-pen';
 import { buildTeamBosses } from './solver-team-bosses';
 import {
@@ -1826,6 +1830,14 @@ export function buildSolver(inputs: {
     return Number(b.Value);
   };
   const eePenOf = eePens(itemTemplet, specialOptRows, (id) => damage.characters[id], penTables);
+  // kitDmg / eeDmg : bonus de dégâts propres, même mécanique, cf. solver-launch-dmg.ts.
+  const eeDmgOf = eePens(
+    itemTemplet,
+    specialOptRows,
+    (id) => damage.characters[id],
+    penTables,
+    LAUNCH_DMG,
+  );
 
   // Étoile de base d'un Core Fusion : celle de son ORIGINE — le client y lit
   // transcendance et limit break (`transcendByStar` suit la même règle).
@@ -1857,14 +1869,11 @@ export function buildSolver(inputs: {
     if (!bestSkill) withoutBestSkill.push(c.ID);
     const eeDmgSec = eeDmgSecOf(c.ID);
     const teamPassives = teamPassivesField(c);
-    const kitPen = dmgChar
-      ? kitPenOf(
-          dmgChar,
-          damage.skills,
-          (level) => firstOf(starsOfSkill8(c.ID, level), `${c.ID} Skill_8 niveau ${level}`),
-          penTables,
-        )
-      : [];
+    const starsOf = (level: number): number =>
+      firstOf(starsOfSkill8(c.ID, level), `${c.ID} Skill_8 niveau ${level}`);
+    const kitPen = dmgChar ? kitPenOf(dmgChar, damage.skills, starsOf, penTables) : [];
+    const kitDmg = dmgChar ? kitPenOf(dmgChar, damage.skills, starsOf, penTables, LAUNCH_DMG) : [];
+    const eeDmg = eeDmgOf.get(c.ID);
     const eePen = eePenOf.get(c.ID);
     const giftInfusion = dmgChar?.dailyGiftBuffId && giftInfusionOf(dmgChar.dailyGiftBuffId);
     const trust = dmgChar?.trust && trustOf(c.ID, dmgChar.trust);
@@ -1884,6 +1893,8 @@ export function buildSolver(inputs: {
       ...(teamPassives.length ? { teamPassives } : {}),
       ...(kitPen.length ? { kitPen } : {}),
       ...(eePen ? { eePen } : {}),
+      ...(kitDmg.length ? { kitDmg } : {}),
+      ...(eeDmg ? { eeDmg } : {}),
       ...(trust ? { trust } : {}),
       ...(giftInfusion ? { giftInfusion } : {}),
       ...(bestSkill ? { bestSkill } : {}),
