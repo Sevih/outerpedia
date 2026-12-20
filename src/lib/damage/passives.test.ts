@@ -144,7 +144,7 @@ describe('passives — Ars Nova (raid_2), donnée réelle', () => {
 });
 
 describe('passives — Starving Devil (Chimera stage 12), donnée réelle', () => {
-  it('extraction statique : 8 entrées classées (dont l’enrage et 2 WG), 1 WG signalé', () => {
+  it('extraction statique : 9 entrées classées (dont l’enrage et 3 WG)', () => {
     const s = staticBossPassives(CHIMERA_12, data.targets!, data.buffs)!;
     expect(s).toBeDefined();
     const byId = (id: string) => s.entries.filter((e) => e.buffId === id);
@@ -196,14 +196,17 @@ describe('passives — Starving Devil (Chimera stage 12), donnée réelle', () =
       buff: { type: 'BT_WG_DMG_REDUCE', value: lv('armor_common_1') },
     });
     expect(byId('armor_common_2')[0]).toMatchObject({ condition: 'ATTACKER_ELEMENT_LOSE' });
-    expect(s.entries).toHaveLength(8);
+    expect(s.entries).toHaveLength(9);
     // BT_DMG sortants du boss (4/5/6) : jamais calculés — absents, pas signalés.
     expect(byId('4')).toHaveLength(0);
     // Boucliers/WG heal/ATK du skill d'enrage : hors périmètre, absents aussi.
     expect(byId('common_rage_buff_atk_turn')).toHaveLength(0);
-    // Le WG_DMG_REDUCE du bouclier de rage (OWNER_HAS_BUFF) : signalé.
-    expect(s.unresolved.map((u) => u.buffId)).toEqual(['4076007_15_3_1']);
-    expect(s.unresolved[0].reason).toContain('OWNER_HAS_BUFF');
+    // Le WG_DMG_REDUCE du bouclier de rage (OWNER_HAS_BUFF) : à déclarer.
+    expect(byId('4076007_15_3_1')[0]).toMatchObject({
+      condition: 'OWNER_HAS_BUFF',
+      stateful: true,
+    });
+    expect(s.unresolved).toEqual([]);
   });
 
   it('jauge : l’armure du boss mord sur les dégâts de jauge (désavantage seulement)', () => {
@@ -282,7 +285,7 @@ describe('passives — Starving Devil (Chimera stage 12), donnée réelle', () =
     expect(r.bossPassives).toBeDefined();
     const active = r.bossPassives!.entries.filter((e) => e.active).map((e) => e.buffId);
     expect(active.sort()).toEqual(['1', '4076007_15_1', '4076007_15_2']);
-    expect(r.bossPassives!.unresolved).toHaveLength(1);
+    expect(r.bossPassives!.unresolved).toEqual([]);
   });
 
   it('sans monsterId : aucun passif, rien ne bouge', () => {
@@ -461,13 +464,17 @@ describe('passives — avantage forcé dans le moteur (même drapeau que le taux
     }
     for (const e of equal) expect(e.bySkill?.SKT_SECOND).toBe(false);
     // § 9.2 de la ligne S2 = la somme du cas WIN, celle du S1 = le cas neutre.
+    // `tower_hard_mob_18_07` ne joue que sur les skills de zone.
     const sum = (list: typeof entries) =>
       list
-        .filter((e) => e.side === 'defender' && e.buff.type === 'BT_DMG_REDUCE')
+        .filter((e) => e.side === 'defender' && e.buff.type === 'BT_DMG_REDUCE' && !e.callers)
         .reduce((acc, e) => acc + (e.buff.value ?? 0), 0);
+    const total = (list: typeof entries) => list.reduce((acc, e) => acc + (e.buff.value ?? 0), 0);
     const plain = entries.filter((e) => e.side === 'defender' && e.condition === undefined);
-    expect(reduceOn(r, 'S2')).toBe(sum([...plain, ...win]));
-    expect(reduceOn(r, 'S1')).toBe(sum([...plain, ...equal]));
+    const area = (skill: string) =>
+      total(entries.filter((e) => e.active && e.callers?.includes(skill)));
+    expect(reduceOn(r, 'S2')).toBe(sum([...plain, ...win]) + area('SKT_SECOND'));
+    expect(reduceOn(r, 'S1')).toBe(sum([...plain, ...equal]) + area('SKT_FIRST'));
     expect(reduceOn(r, 'S2')).not.toBe(reduceOn(r, 'S1'));
     expect(reduceOn(r, 'S2', 1)).toBe(reduceOn(r, 'S2'));
   });

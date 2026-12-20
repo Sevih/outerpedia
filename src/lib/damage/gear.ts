@@ -56,7 +56,7 @@
  */
 
 import { isDebuffType, LIMIT_FAMILIES, STAT_ENHANCE_TYPES, type ActiveBuff } from './aggregate';
-import { elementConditionMet, TEAM_CLASS_TARGETS } from './passives';
+import { CLASS_ENUM, elementConditionMet, TEAM_CLASS_TARGETS } from './passives';
 import { Element } from './types';
 import type {
   DamageBuffsData,
@@ -392,6 +392,9 @@ export function gearConditionMet(
    *  OWNER_IS_BOSS) : actif contre un boss — PROUVÉ par la mesure EE on/off
    *  du 24/08/2026 (tick ×2,0 → ×1,5). Absent = non évaluable. */
   ownerIsBoss?: boolean,
+  /** Élément du PORTEUR du buff — évalue `OWNER_ELEMENT` (`CheckElementEqual`,
+   *  valeur absente = 0 = Earth) ; absent = non évaluable. */
+  ownerElement?: Element,
 ): boolean | undefined {
   if (condition === undefined) return true;
   // Élémentaires et TARGET_ELEMENT (CET_* de la CIBLE, cf. en-tête) : la
@@ -405,6 +408,10 @@ export function gearConditionMet(
   if (element !== undefined) return element;
   if (condition === 'TARGET_IS_BOSS') return targetIsBoss;
   if (condition === 'OWNER_IS_BOSS') return ownerIsBoss;
+  if (condition === 'OWNER_ELEMENT')
+    return ownerElement !== undefined
+      ? ownerElement === ((conditionValue ?? 0) as Element)
+      : undefined;
   if (condition === 'OWNER_CLASS')
     return ownerClass !== undefined ? CLASS_ENUM[ownerClass] === conditionValue : undefined;
   return undefined;
@@ -816,6 +823,9 @@ function makeCollector(
             // OWNER_IS_BOSS : porteur = la CIBLE pour un débuff ENEMY_*
             // (boss du scénario), un héros sinon (jamais boss).
             target.startsWith('ENEMY') ? targetIsBoss : false,
+            // OWNER_ELEMENT : même porteur — l'attaquant reçoit un buff
+            // d'équipe (« +30 % de dégâts aux alliés Earth »).
+            target.startsWith('ENEMY') ? defenderElement : attackerElement,
           );
     if (met === undefined) {
       // Condition d'ÉTAT DE COMBAT (STATE_CONDITIONS) : entrée `stateful`,
@@ -1089,14 +1099,8 @@ export interface QuirkNode {
   levels: { level: number; optionType: string; buffId?: string }[];
 }
 
-/** Enums du binaire (dump.cs) — portée d'un nœud par classe/sous-classe. */
-const CLASS_ENUM: Record<string, number> = {
-  CCT_DEFENDER: 1,
-  CCT_ATTACKER: 2,
-  CCT_RANGER: 3,
-  CCT_MAGE: 4,
-  CCT_PRIEST: 5,
-};
+/** Enum du binaire (dump.cs) — portée d'un nœud par sous-classe (classe :
+ *  CLASS_ENUM, passives.ts). */
 const SUBCLASS_ENUM: Record<string, number> = {
   ATTACKER: 1,
   BRUISER: 2,

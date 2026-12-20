@@ -32,9 +32,24 @@
  * le calculateur (supériorité FORCÉE de l'attaquant comprise : elle se lit
  * par coup, cf. `bossPassiveActive`). `OWNER_RAGE` et les buffs des skills
  * d'ENRAGE (`SKT_RAGE_ENTER*`) sont gatés par la DÉCLARATION du scénario
- * (coche « Enragé », z `en` — 17/08/2026), jamais devinés. Toute autre
- * condition (`OWNER_HAS_BUFF`…) dépend de l'état du combat : le buff est
- * REMONTÉ `unresolved`, contribution 0.
+ * (coche « Enragé », z `en` — 17/08/2026), jamais devinés.
+ *
+ * Autres conditions (20/12/2026) — pour une ligne sur `ME`, `OWNER`/`CASTER`
+ * est le boss et `TARGET` l'attaquant ; sur `ENEMY_TEAM`, `OWNER` est
+ * l'attaquant, `TARGET`/`CASTER` le boss (`CBuff.CheckCondition`) :
+ *   - élément, classe, PV actuels d'un combattant, nombre EXACT de membres
+ *     d'un élément ou d'une classe dans l'équipe du joueur (`CheckTeamElement
+ *     Count` : `==`) : évalués par le scénario ;
+ *   - skill du coup (`TARGET_SKILL_123`, `TARGET_SKILL_RANGE_*`,
+ *     `CallerSkillType`) : `callers`, versé aux seules lignes concernées ;
+ *   - état du combat (`BOSS_STATE_CONDITIONS` : buff porté, comparaison de
+ *     stats, contre-attaque, CP) : `stateful`, inactif tant que le scénario ne
+ *     le déclare pas (z `cs`) — sauf un buff référencé que les chips portent
+ *     déjà (`tooltipId`). Une paire « a le buff X / n'a pas le buff X » se lit
+ *     sur une seule déclaration (`unless`) ;
+ *   - buff qui MONTE en combat (`StackCount` > 1, permanent) : stacks déclarés
+ *     (z `ab`), comme les procs du kit ;
+ *   - toute autre condition : `unresolved`, contribution 0.
  *
  * Buffs AJOUTÉS au kit (`addedBossPassives`, en queue des entrées) : les
  * options du RANG et l'EX Buff de la Dimensional Singularity (singularity.ts),
@@ -52,14 +67,16 @@
  *   - `BT_DMG*` sur `ME` : les dégâts SORTANTS du boss — le rapport ne
  *     calcule jamais les dégâts de la cible (report-inputs § 1) → ignoré
  *     silencieusement ;
- *   - `BT_STAT` sur `ME` : les stats défensives du preset viennent des stats
- *     de spawn → unresolved (aucun cas statique en donnée) — SAUF les lignes
- *     d'ENRAGE sur une stat que le rapport consomme (DEFENDER_STAT_CHANNEL),
- *     appliquées par inputs.ts aux stats de la cible via l'identité § 16.1 ;
- *   - créations dynamiques (`ON_TURN`, `SKILL_FINISH`…) : boucliers, stacks,
- *     drains — état de combat, pas des passifs statiques → ignorés (les types
- *     damage-pertinents partent en unresolved) ; les lignes du skill d'enrage
- *     échappent à ce filtre (posées AU CAST de l'enrage, cf. `rage`).
+ *   - `BT_STAT` sur `ME` : compté quand il est PERMANENT (`TurnDuration` −1)
+ *     ou posé par l'enrage, sur une stat que le rapport consomme
+ *     (DEFENDER_STAT_CHANNEL) — inputs.ts l'applique aux stats de la cible par
+ *     l'identité § 16.1 ; à durée limitée (« +50 % DEF, 2 tours ») → unresolved,
+ *     il se déclare par la chip ;
+ *   - créations dynamiques (`ON_TURN`, `SKILL_FINISH`…) : boucliers, drains —
+ *     état de combat, pas des passifs statiques → ignorés, sauf un buff posé à
+ *     l'entrée en combat ou permanent (`isStandingRow`) et les stacks
+ *     ci-dessus ; les lignes du skill d'enrage échappent à ce filtre (posées
+ *     AU CAST de l'enrage, cf. `rage`).
  */
 
 import { isDebuffType, STAT_ENHANCE_TYPES, type ActiveBuff } from './aggregate';
@@ -88,6 +105,17 @@ export interface BossPassiveEntry {
   targetElement?: Element;
   /** Provenance d'un buff AJOUTÉ au kit (cf. en-tête) — absente = kit. */
   added?: AddedBuffOrigin;
+  /** Skills (`SKT_*`) de l'attaquant sur lesquels l'entrée joue — absent =
+   *  toutes les lignes du rapport. */
+  callers?: string[];
+  /** Condition d'ÉTAT DE COMBAT : active seulement si le scénario la déclare
+   *  remplie (z `cs`) ou porte déjà le buff qu'elle teste. */
+  stateful?: true;
+  /** Condition « n'a PAS le buff » dont le contraire est une autre entrée du
+   *  boss (son buffId) : vraie tant que celle-ci n'est pas remplie. */
+  unless?: string;
+  /** Buff qui monte en combat : plafond des stacks déclarés (z `ab`). */
+  maxStacks?: number;
   /**
    * Buff posé par le skill d'ENRAGE du boss (`SKT_RAGE_ENTER*`) — actif
    * seulement quand le scénario déclare le boss enragé (coche, z `en`).
@@ -124,6 +152,9 @@ export interface BossPassiveApplied extends BossPassiveEntry {
    * élémentaire sur leurs lignes (inputs.ts, évaluation par coup).
    */
   bySkill?: Record<string, boolean>;
+  /** `stateful` ou `maxStacks` dont tout le reste est rempli (classe, nombre
+   *  d'alliés…) : la déclaration du joueur suffirait — l'UI la propose. */
+  declarable?: true;
 }
 
 export interface BossPassivesInfo {
@@ -166,6 +197,15 @@ export const TEAM_CLASS_TARGETS: Record<string, string> = {
   MY_TEAM_PRIEST: 'CCT_PRIEST',
 };
 
+/** `CHARACTER_CLASS_TYPE` du client — valeur d'une condition de classe. */
+export const CLASS_ENUM: Record<string, number> = {
+  CCT_DEFENDER: 1,
+  CCT_ATTACKER: 2,
+  CCT_RANGER: 3,
+  CCT_MAGE: 4,
+  CCT_PRIEST: 5,
+};
+
 /** Classe `CCT_*` d'une cible `MY_TEAM_<CLASSE>` ou `ENEMY_TEAM_<CLASSE>`. */
 export function teamClassOf(target: string): string | undefined {
   if (target.startsWith('ENEMY_TEAM_'))
@@ -194,6 +234,116 @@ const DEFENDER_TYPES = new Set([
   // Jauge (CalcDamageWG § 11) : retranché des dégâts de jauge du coup.
   'BT_WG_DMG_REDUCE',
 ]);
+
+/** Renforts de DoT lus chez le boss qui les subit (§ 11). */
+const DOT_ENHANCE_TYPES = new Set([
+  'BT_BURN_ENHANCE',
+  'BT_BLEED_ENHANCE',
+  'BT_POISON_ENHANCE',
+  'BT_LIGHTNING_ENHANCE',
+  'BT_CURSE_ENHANCE',
+  'BT_2000092_ENHANCE',
+  'BT_PUNISH_ENHANCE',
+  'BT_ENHANCE_COMMON',
+  'BT_ENHANCE_ALL',
+]);
+
+/** Bonus de dégâts posés sur l'ÉQUIPE du joueur : ceux que lit
+ *  `findBuffAdditionalDamage` (§ 9.1) chez l'attaquant. */
+const TEAM_DAMAGE_TYPES = new Set([
+  'BT_DMG',
+  'BT_DMG_OWNER_STAT',
+  'BT_DMG_TARGET_STAT',
+  'BT_DMG_OWNER_BUFF',
+  'BT_DMG_OWNER_DEBUFF',
+  'BT_DMG_TARGET_BUFF',
+  'BT_DMG_TARGET_DEBUFF',
+  'BT_DMG_TO_BOSS',
+  'BT_DMG_TARGET_BREAK',
+  'BT_DMG_NOT_CRITICAL',
+]);
+
+/** Conditions d'ÉTAT DE COMBAT qu'un scénario peut déclarer remplies. */
+const BOSS_STATE_CONDITIONS = new Set([
+  'OWNER_HAS_BUFF',
+  'OWNER_HAS_ALL_BUFF',
+  'OWNER_HAS_NOT_BUFF',
+  'OWNER_ALONE',
+  'OWNER_TOGETHER',
+  'OWNER_RUN_COUNTER',
+  'OWNER_OVER_COMPARE_TO_STAT_CASTER',
+  'OWNER_UNDER_COMPARE_TO_STAT_CASTER',
+  'CASTER_HAS_BUFF',
+  'CASTER_HAS_NOT_BUFF',
+  'TARGET_HAS_BUFF',
+  'TARGET_HAS_NOT_BUFF',
+  'TARGET_RUN_COUNTER',
+  'TARGET_OVER_COMPARE_TO_STAT_CASTER',
+  'TARGET_UNDER_COMPARE_TO_STAT_CASTER',
+  'TARGET_CP_OVER',
+]);
+
+/** Conditions sur le SKILL du coup → skills qui les remplissent : `S123`
+ *  compare `SkillType <= SKT_ULTIMATE` (un burst s'enregistre sous son propre
+ *  type, plus loin dans l'enum : `SkillRecord.SkillType = UsingSkill.Type`),
+ *  les autres la portée du skill. */
+const SKILL_CONDITIONS: Record<string, 'S123' | 'ALL' | 'SINGLE'> = {
+  TARGET_SKILL_123: 'S123',
+  TARGET_SKILL_RANGE_ALL: 'ALL',
+  TARGET_SKILL_RANGE_SINGLE: 'SINGLE',
+};
+const S123 = ['SKT_FIRST', 'SKT_SECOND', 'SKT_ULTIMATE'];
+/** Skills que le rapport aligne : un buff réservé à d'autres (Chain, Dual
+ *  Attack) ne pèse sur aucune ligne. */
+const REPORT_SKILLS = new Set([...S123, 'SKT_BURST_1', 'SKT_BURST_2', 'SKT_BURST_3']);
+
+/** `<OWNER|TARGET>_TEAM_<ELEMENT|CLASS>_<X>_COUNT`. */
+const TEAM_COUNT = /^(OWNER|TARGET)_TEAM_(ELEMENT|CLASS)_([A-Z]+)_COUNT$/;
+const COUNT_ELEMENTS: Record<string, Element> = {
+  EARTH: Element.Earth,
+  WATER: Element.Water,
+  FIRE: Element.Fire,
+  LIGHT: Element.Light,
+  DARK: Element.Dark,
+};
+
+/** Le combattant dont parle une condition : un buff sur `ME` est porté par le
+ *  boss (sa cible est l'attaquant), un buff sur l'équipe par l'attaquant. */
+function conditionSubject(
+  condition: string,
+  side: BossPassiveEntry['side'],
+): 'attacker' | 'boss' | undefined {
+  if (condition.startsWith('CASTER_')) return 'boss';
+  if (condition.startsWith('OWNER_')) return side === 'attacker' ? 'attacker' : 'boss';
+  if (condition.startsWith('TARGET_')) return side === 'attacker' ? 'boss' : 'attacker';
+  return undefined;
+}
+
+/** Condition de NOMBRE dans l'équipe du joueur, ou `undefined` (autre
+ *  condition, ou équipe du boss, hors du scénario). */
+function teamCountOf(
+  condition: string,
+  side: BossPassiveEntry['side'],
+): { element: Element } | { class: string } | undefined {
+  const m = TEAM_COUNT.exec(condition);
+  if (!m || conditionSubject(condition, side) !== 'attacker') return undefined;
+  if (m[2] === 'ELEMENT') {
+    const element = COUNT_ELEMENTS[m[3]];
+    return element !== undefined ? { element } : undefined;
+  }
+  const cls = TEAM_CLASS_TARGETS[`MY_TEAM_${m[3]}`];
+  return cls !== undefined ? { class: cls } : undefined;
+}
+
+/** Condition que le scénario sait trancher seul (hors `OWNER_RAGE`). */
+function isEvaluable(condition: string, side: BossPassiveEntry['side']): boolean {
+  return (
+    ELEMENT_CONDITIONS.has(condition) ||
+    /^(OWNER|TARGET|CASTER)_(ELEMENT|CLASS|HPRATE_OVER|HPRATE_UNDER)$/.test(condition) ||
+    SKILL_CONDITIONS[condition] !== undefined ||
+    teamCountOf(condition, side) !== undefined
+  );
+}
 
 /** Types damage-pertinents SANS chemin d'application → unresolved, par raison. */
 const UNRESOLVED_REASONS: Record<string, string> = {
@@ -249,7 +399,6 @@ function classifyRow(
   row: BuffRow,
   opts: { rage?: boolean; added?: AddedBuffOrigin } = {},
 ): { entry?: BossPassiveEntry; reason?: string } {
-  const condition = row.conditionType;
   const target = row.targetType ?? '';
   const { rage, added } = opts;
   // Option de rang en `BT_STAT_PREMIUM` (réduction de dégâts de la
@@ -263,10 +412,12 @@ function classifyRow(
     targetElement?: Element;
   } => {
     if (target.startsWith('ENEMY_TEAM')) {
-      // Équipe du JOUEUR : seuls les canaux de stats § 16.1 (et leur
-      // renfort ENHANCE § 14.1) jouent sur les dégâts — soins/CP/boucliers
-      // sur l'équipe : hors périmètre.
-      if (row.type !== 'BT_STAT' && !STAT_ENHANCE_TYPES.has(row.type)) return {};
+      // Équipe du JOUEUR : les canaux de stats § 16.1 (et leur renfort
+      // ENHANCE § 14.1) et les bonus de dégâts § 9.1 jouent sur les coups —
+      // soins/CP/boucliers sur l'équipe : hors périmètre. Un BT_STAT sans stat
+      // est un marqueur d'état.
+      if (row.type === 'BT_STAT' ? row.stat === undefined : !STAT_ENHANCE_TYPES.has(row.type))
+        if (!TEAM_DAMAGE_TYPES.has(row.type)) return {};
       if (target === 'ENEMY_TEAM') return { side: 'attacker' };
       // ENEMY_TEAM_<CLASSE> : l'attaquant seulement s'il est de la classe.
       const targetClass = teamClassOf(target);
@@ -280,11 +431,13 @@ function classifyRow(
       if (added === undefined && statPremiumCovered(row)) return {};
       if (DEFENDER_TYPES.has(row.type) || STAT_ENHANCE_TYPES.has(row.type))
         return { side: 'defender' };
-      // Rangs EX de la Singularity : DoT subis réduits (§ 11).
-      if (added === 'rank' && row.type === 'BT_ENHANCE_ALL') return { side: 'defender' };
-      // EN COMBAT : un BT_STAT sur une stat que le rapport consomme côté cible
-      // devient une entrée (inputs.ts l'applique par l'identité § 16.1).
-      if ((rage || added !== undefined) && isStat && row.stat !== undefined) {
+      // DoT subis renforcés ou réduits (§ 11), ex. rangs EX de la Singularity.
+      if (DOT_ENHANCE_TYPES.has(row.type)) return { side: 'defender' };
+      // Un BT_STAT permanent ou posé en combat, sur une stat que le rapport
+      // consomme côté cible, devient une entrée (inputs.ts l'applique par
+      // l'identité § 16.1).
+      const standing = row.type === 'BT_STAT' && row.turnDuration === -1;
+      if ((rage || added !== undefined || standing) && isStat && row.stat !== undefined) {
         const read =
           DEFENDER_STAT_CHANNEL.has(row.stat) ||
           // Break : RES à 0, lue par le jet de pose des débuffs (§ 5).
@@ -296,21 +449,43 @@ function classifyRow(
       const known = UNRESOLVED_REASONS[row.type];
       if (known !== undefined) return { reason: known };
       if (row.type === 'BT_STAT')
-        return { reason: 'stat du défenseur — canal non consommé par le pipeline' };
+        return { reason: 'stat du défenseur à durée limitée — contribution 0' };
       return {}; // BT_DMG* sortants du boss : jamais calculés (§ 1)
     }
     return {};
   };
   const { side, reason: typeReason, targetClass, targetElement } = classify();
-  const conditionOk =
-    condition === undefined || ELEMENT_CONDITIONS.has(condition) || condition === 'OWNER_RAGE';
-  const reason =
-    typeReason ??
-    (side !== undefined && !conditionOk
-      ? `condition ${condition} non évaluable statiquement`
-      : undefined);
-  if (reason !== undefined) return { reason };
+  if (typeReason !== undefined) return { reason: typeReason };
   if (side === undefined) return {};
+
+  // Buff qui MONTE : sa condition est l'ÉVÉNEMENT qui pose un stack (le joueur
+  // déclare les stacks) — sauf un nombre d'alliés, qui se vérifie.
+  const maxStacks = isStackingRow(row) ? row.stackCount : undefined;
+  const condition =
+    maxStacks !== undefined &&
+    row.conditionType !== undefined &&
+    teamCountOf(row.conditionType, side) === undefined
+      ? undefined
+      : row.conditionType;
+  const stateful = condition !== undefined && BOSS_STATE_CONDITIONS.has(condition);
+  if (
+    condition !== undefined &&
+    !stateful &&
+    condition !== 'OWNER_RAGE' &&
+    !isEvaluable(condition, side)
+  )
+    return { reason: `condition ${condition} non évaluable statiquement` };
+
+  // Skill du coup — sur une ligne d'ENRAGE, le champ nomme le skill du boss qui
+  // la pose (`SKT_RAGE_ENTER1`), pas une restriction.
+  let callers: string[] | undefined;
+  if (!rage && row.callerSkillType !== undefined && row.callerSkillType !== 'SKT_ALL') {
+    callers = row.callerSkillType.split(',').filter((c) => REPORT_SKILLS.has(c.trim()));
+    if (!callers.length)
+      return {
+        reason: `réservé à ${row.callerSkillType} (hors des lignes du rapport) — contribution 0`,
+      };
+  }
   return {
     entry: {
       skillId,
@@ -331,8 +506,34 @@ function classifyRow(
       ...(targetElement !== undefined ? { targetElement } : {}),
       ...(rage ? { rage: true as const } : {}),
       ...(added !== undefined ? { added } : {}),
+      ...(callers !== undefined ? { callers } : {}),
+      ...(stateful ? { stateful: true as const } : {}),
+      ...(maxStacks !== undefined ? { maxStacks } : {}),
     },
   };
+}
+
+/** Ligne de passif qui MONTE en combat sur l'équipe du joueur : permanente et
+ *  empilable. */
+function isStackingRow(row: BuffRow): row is BuffRow & { stackCount: number } {
+  return (
+    row.createType !== 'PASSIVE' &&
+    row.createType !== 'PASSIVE2' &&
+    row.turnDuration === -1 &&
+    (row.stackCount ?? 1) > 1 &&
+    (row.targetType ?? '').startsWith('ENEMY_TEAM')
+  );
+}
+
+/** Ligne d'un passif en place pendant tout le combat : chargée avec le kit,
+ *  posée à l'entrée en combat sur l'équipe, ou posée une fois pour toutes
+ *  (`TurnDuration` −1) à l'entrée ou au premier skill. */
+function isStandingRow(row: BuffRow): boolean {
+  if (row.createType === 'PASSIVE' || row.createType === 'PASSIVE2') return true;
+  if ((row.stackCount ?? 1) > 1) return false;
+  const spawn = row.createType === 'ON_SPAWN' || row.createType === 'ON_SPAWN2';
+  if (spawn && (row.targetType ?? '').startsWith('ENEMY_TEAM')) return true;
+  return (spawn || row.createType === 'SKILL_START') && row.turnDuration === -1;
 }
 
 /**
@@ -413,14 +614,26 @@ export function staticBossPassives(
       if (fed.has(buffId) && !rows.some((r) => r.isIdOverlap === true)) continue;
       fed.add(buffId);
       for (const row of rows) {
-        // Passif : seules les lignes PASSIVE/PASSIVE2 sont permanentes (le
-        // reste est dynamique — état de combat). Enrage : les lignes sont
-        // posées au cast du skill d'enrage, quel que soit leur createType.
-        if (isPassive && !isRage && row.createType !== 'PASSIVE' && row.createType !== 'PASSIVE2')
-          continue;
+        // Passif : seules les lignes en place tout le combat ou empilables
+        // comptent (le reste est dynamique — état de combat). Enrage : les
+        // lignes sont posées au cast du skill d'enrage, quel que soit leur
+        // createType.
+        if (isPassive && !isRage && !isStandingRow(row) && !isStackingRow(row)) continue;
         feedRow(ref.id, buffId, row, isRage);
       }
     }
+  }
+  // « N'a pas le buff X » dont le contraire est une autre entrée du boss : une
+  // seule déclaration pour les deux, sinon aucune ne serait remplie.
+  for (const e of entries) {
+    if (!e.condition?.endsWith('_HAS_NOT_BUFF')) continue;
+    const has = e.condition.replace('_HAS_NOT_BUFF', '_HAS_BUFF');
+    const twin = entries.find(
+      (o) => o.side === e.side && o.condition === has && o.conditionValue === e.conditionValue,
+    );
+    if (!twin) continue;
+    e.unless = twin.buffId;
+    delete e.stateful;
   }
   return { entries, unresolved };
 }
@@ -512,18 +725,97 @@ export interface BossPassiveContext extends ElementConditionContext {
   enraged?: boolean;
   /** Cible déclarée en break (coche, z `bk`). */
   broken?: boolean;
+  /** Équipe du joueur, attaquant COMPRIS — absente = l'attaquant seul. */
+  team?: readonly { element: Element; class?: string }[];
+  /** PV actuels en % (100 par défaut). */
+  attackerHpPct?: number;
+  defenderHpPct?: number;
+  /** Conditions d'état déclarées remplies (buffIds, z `cs`). */
+  metConditions?: ReadonlySet<string>;
+  /** Stacks déclarés par buffId (z `ab`). */
+  buffStacks?: Readonly<Record<string, number>>;
+  /** Buffs (`ToolTipID`) que les chips posent sur chaque combattant. */
+  attackerTooltips?: ReadonlySet<number>;
+  defenderTooltips?: ReadonlySet<number>;
+  /** Portée (`SINGLE`, `ALL`…) des skills de l'attaquant, par type `SKT_*`. */
+  skillRanges?: Readonly<Record<string, string | undefined>>;
 }
 
-/** Un passif de boss est-il actif sur ce coup ? `OWNER_RAGE` et les buffs
- *  des skills d'enrage ne sont JAMAIS devinés (coche) ; une condition hors
- *  élémentaires n'arrive pas ici (unresolved) — jamais « active par défaut ». */
-export function bossPassiveActive(e: BossPassiveEntry, ctx: BossPassiveContext): boolean {
+/** La condition est-elle remplie, la déclaration du joueur mise à part ?
+ *  `undefined` = état de combat, à lui de le dire. */
+function conditionMet(e: BossPassiveEntry, ctx: BossPassiveContext): boolean | undefined {
+  const { condition, side } = e;
+  if (condition === undefined) return true;
+  if (condition === 'OWNER_RAGE') return ctx.enraged === true;
+  if (SKILL_CONDITIONS[condition] !== undefined) return true; // porté par `callers`
+  const value = e.conditionValue ?? 0;
+  if (condition.startsWith('ATTACKER_ELEMENT_'))
+    return elementConditionMet(condition, value, ctx, 'defender') ?? false;
+  const attacker = conditionSubject(condition, side) === 'attacker';
+  const count = teamCountOf(condition, side);
+  if (count !== undefined) {
+    const team = ctx.team ?? [{ element: ctx.attackerElement, class: ctx.attackerClass }];
+    // `==`, jamais « au moins » : 4 Fire ne remplit pas « 3 Fire ».
+    return (
+      team.filter((m) =>
+        'element' in count ? m.element === count.element : m.class === count.class,
+      ).length === value
+    );
+  }
+  if (condition.endsWith('_HAS_BUFF')) {
+    const worn = attacker ? ctx.attackerTooltips : ctx.defenderTooltips;
+    return worn?.has(value) === true ? true : undefined;
+  }
+  if (condition.endsWith('_ELEMENT'))
+    return (attacker ? ctx.attackerElement : ctx.defenderElement) === (value as Element);
+  if (condition.endsWith('_CLASS'))
+    return attacker && ctx.attackerClass !== undefined && CLASS_ENUM[ctx.attackerClass] === value;
+  if (/_HPRATE_(OVER|UNDER)$/.test(condition)) {
+    const permille = ((attacker ? ctx.attackerHpPct : ctx.defenderHpPct) ?? 100) * 10;
+    return condition.endsWith('_OVER') ? permille > value : permille <= value;
+  }
+  return undefined;
+}
+
+/** Les conditions qui ne dépendent pas d'une déclaration : enrage, classe et
+ *  élément visés. */
+function inScope(e: BossPassiveEntry, ctx: BossPassiveContext): boolean {
   if (e.rage === true && ctx.enraged !== true) return false;
   if (e.targetElement !== undefined && e.targetElement !== ctx.attackerElement) return false;
-  if (e.targetClass !== undefined && e.targetClass !== ctx.attackerClass) return false;
-  if (e.condition === undefined) return true;
-  if (e.condition === 'OWNER_RAGE') return ctx.enraged === true;
-  return elementConditionMet(e.condition, e.conditionValue, ctx, 'defender') ?? false;
+  return e.targetClass === undefined || e.targetClass === ctx.attackerClass;
+}
+
+/** Un passif de boss est-il actif sur ce coup ? L'enrage, un état de combat et
+ *  des stacks ne sont JAMAIS devinés : sans déclaration, l'entrée est tue. */
+export function bossPassiveActive(
+  e: BossPassiveEntry,
+  ctx: BossPassiveContext,
+  entries: readonly BossPassiveEntry[] = [],
+): boolean {
+  if (!inScope(e, ctx)) return false;
+  if (e.maxStacks !== undefined && (ctx.buffStacks?.[e.buffId] ?? 0) < 1) return false;
+  if (e.unless !== undefined) {
+    const twin = entries.find((o) => o.buffId === e.unless);
+    return twin === undefined || !bossPassiveActive(twin, ctx);
+  }
+  return conditionMet(e, ctx) ?? ctx.metConditions?.has(e.buffId) === true;
+}
+
+/**
+ * Une condition vue de l'ATTAQUANT, pour l'affichage : `OWNER_…` parle de lui,
+ * `TARGET_…` du boss, quel que soit le porteur du buff (les libellés du
+ * calculateur disent « Self » et « Target » dans ce sens).
+ */
+export function conditionForAttacker(
+  e: Pick<BossPassiveEntry, 'condition' | 'side'>,
+): string | undefined {
+  const { condition, side } = e;
+  if (condition === undefined || condition === 'OWNER_RAGE') return condition;
+  // Le coup de l'attaquant, quel que soit celui chez qui le client le lit.
+  if (condition.endsWith('_RUN_COUNTER')) return 'OWNER_RUN_COUNTER';
+  const subject = conditionSubject(condition, side);
+  if (subject === undefined) return condition;
+  return condition.replace(/^[A-Z]+_/, subject === 'attacker' ? 'OWNER_' : 'TARGET_');
 }
 
 /**
@@ -562,7 +854,35 @@ export function evaluateBossPassives(
   ctx: BossPassiveContext,
 ): BossPassivesInfo {
   return {
-    entries: stat.entries.map((e) => ({ ...e, active: bossPassiveActive(e, ctx) })),
+    entries: stat.entries.map((e) => {
+      const n = e.maxStacks !== undefined ? (ctx.buffStacks?.[e.buffId] ?? 0) : 0;
+      const callers = callersOf(e, ctx);
+      const open =
+        (e.stateful === true || e.maxStacks !== undefined) &&
+        inScope(e, ctx) &&
+        conditionMet(e, ctx) !== false;
+      return {
+        ...e,
+        ...(n > 0 ? { buff: { ...e.buff, stacks: Math.min(n, e.maxStacks!) } } : {}),
+        ...(callers !== undefined ? { callers } : {}),
+        ...(open ? { declarable: true as const } : {}),
+        active: callers?.length !== 0 && bossPassiveActive(e, ctx, stat.entries),
+      };
+    }),
     unresolved: stat.unresolved,
   };
+}
+
+/** Skills de l'attaquant sur lesquels l'entrée joue (`CallerSkillType` ∩
+ *  condition de skill) — `undefined` = tous. */
+function callersOf(e: BossPassiveEntry, ctx: BossPassiveContext): string[] | undefined {
+  const kind = e.condition !== undefined ? SKILL_CONDITIONS[e.condition] : undefined;
+  if (kind === undefined) return e.callers;
+  const matching =
+    kind === 'S123'
+      ? S123
+      : Object.entries(ctx.skillRanges ?? {})
+          .filter(([, range]) => range === kind)
+          .map(([type]) => type);
+  return e.callers ? matching.filter((c) => e.callers!.includes(c)) : matching;
 }

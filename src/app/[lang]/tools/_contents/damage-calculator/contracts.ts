@@ -176,8 +176,8 @@ export interface DcBossPassive {
   /** Enum `ST_*` du BT_STAT — côté attaquant, la chip est TUE quand la stat
    *  ne pèse aucun MONTANT pour le kit courant (`attackerAmountStats`). */
   stat?: string;
-  /** `ATTACKER_ELEMENT_WIN/EQUAL/LOSE`, `TARGET_ELEMENT` ou `OWNER_RAGE` —
-   *  absent = toujours actif (hors gate d'enrage). */
+  /** Condition de la ligne (passives.ts) — absent = toujours actif (hors
+   *  gate d'enrage et stacks). */
   condition?: string;
   /** `ConditionValue` de la ligne (élément CET_* pour `TARGET_ELEMENT`). */
   conditionValue?: number;
@@ -188,6 +188,8 @@ export interface DcBossPassive {
   cond?: string;
   /** Buff du skill d'ENRAGE du boss — actif seulement coche « Enragé ». */
   rage?: true;
+  /** Buff qui monte en combat : plafond des stacks à déclarer (z `ab`). */
+  maxStacks?: number;
 }
 
 export interface DcTarget {
@@ -422,6 +424,8 @@ export interface DcLabels {
      *  (steppers de stacks, z `ab`). */
     stackBuffs: string;
     stackBuffsHint: string;
+    /** Titre des conditions et stacks que pose le BOSS, à déclarer. */
+    bossMechanics: string;
     /** « dégâts » — famille BT_DMG (§ 9.1) sans stat ni tooltip. */
     dmgWord: string;
     /** Noms de CLASSES localisés par enum `CCT_*` (cibles `MY_TEAM_<CLASSE>`

@@ -303,6 +303,32 @@ export function ContentRulesNote({
   ) : null;
 }
 
+/** Nombre de stacks déclaré, borné à `max`. */
+export function StackField({
+  value,
+  max,
+  onChange,
+}: {
+  value: number;
+  max: number;
+  onChange: (next: number) => void;
+}) {
+  return (
+    <span className="border-line-subtle bg-surface-sunken/70 focus-within:border-accent flex h-7 w-16 shrink-0 items-center rounded-lg border px-2">
+      <input
+        type="text"
+        inputMode="numeric"
+        value={String(value)}
+        onChange={(e) => {
+          const v = Number(e.target.value);
+          onChange(Number.isFinite(v) ? Math.min(Math.max(Math.round(v), 0), max) : 0);
+        }}
+        className="text-content w-full min-w-0 bg-transparent text-right font-mono text-sm font-bold tabular-nums outline-none"
+      />
+    </span>
+  );
+}
+
 /** RES de la cible dans `ApplyChancePair` : saisie en manuel, valeur de combat
  *  du spawn en preset (la fiche, quand elle diffère, en infobulle). */
 export type ApplyChanceRes =

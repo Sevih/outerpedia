@@ -36,7 +36,8 @@ import {
 } from '@/lib/damage/preset-target';
 import { monsterQuirkMods, quirkBossType, type SpawnContext } from '@/lib/monster-stats';
 import { familyMembersFor, talismanMainBuffs, uniqueGroupsOf } from '@/lib/damage/preset-gear';
-import { staticBossPassives } from '@/lib/damage/passives';
+import { conditionBuffRef } from '@/lib/damage/gear';
+import { CLASS_ENUM, conditionForAttacker, staticBossPassives } from '@/lib/damage/passives';
 import { singularityExChoice } from '@/lib/damage/singularity';
 import { singularityExBuffs, singularityRules } from '@/lib/data/singularity';
 import { buildEffectRefs } from './cond-names';
@@ -628,9 +629,23 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
   const passiveLabel = (b: ActiveBuff): string => {
     const v = b.value ?? 0;
     const pct = (x: number) => `${x > 0 ? '+' : ''}${x / 10}%`;
+    const effect = (id: string): string | undefined => {
+      const name = GLOSS.effects[id]?.name;
+      return name && (lRec(name, lang) || name.en);
+    };
+    const option = (key: string): string =>
+      t(`guides.boss_display.rank_option_${key}` as Parameters<typeof t>[0]);
     if (b.type === 'BT_STAT' && b.stat) {
+      // Réductions de dégâts du boss : stats en ‰, sans équivalent de fiche.
+      if (b.stat === 'ST_DMG_REDUCE_RATE') return `${statName('dmg_reduce', lang)} ${pct(v)}`;
+      if (b.stat === 'ST_E_CRI_DMG_REDUCE')
+        return `${statName('enemy_critical_dmg_reduce', lang)} ${pct(v)}`;
       const slug = sheetSlugOfStat(b.stat);
-      const label = slug ? statName(slug, lang) : b.stat;
+      const label = slug
+        ? statName(slug, lang)
+        : b.stat === 'ST_BUFF_RESIST'
+          ? statName('buff_resist', lang)
+          : b.stat;
       const percent = SHEET_FIELDS.find((f) => f.slug === slug)?.percent === true;
       return `${label} ${b.applyingType === 'OAT_RATE' || percent ? pct(v) : `${v > 0 ? '+' : ''}${v}`}`;
     }
@@ -643,8 +658,36 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
         : b.type === 'BT_STAT_DEBUFF_ENHANCE'
           ? '1094'
           : '';
-    const enhanceName = enhanceEffect ? GLOSS.effects[enhanceEffect]?.name : undefined;
-    if (enhanceName) return `${lRec(enhanceName, lang) || enhanceName.en} ${pct(v)}`;
+    const enhanceName = enhanceEffect ? effect(enhanceEffect) : undefined;
+    if (enhanceName) return `${enhanceName} ${pct(v)}`;
+    if (b.type === 'BT_DMG_REDUCE_FINAL') return `${option('final_dmg_reduce')} ${pct(v)}`;
+    // Jauge : réduite d'un taux, ou intouchable (§ 11).
+    if (b.type === 'BT_WG_DMG_REDUCE') return `${option('wg_dmg_reduce')} ${pct(v)}`;
+    if (b.type === 'BT_WG_INVINCIBLE') return `${option('wg_dmg_reduce')} 100%`;
+    if (b.type === 'BT_INVINCIBLE') return effect('27') ?? b.type;
+    if (b.type === 'BT_STEALTHED') return effect('98') ?? b.type;
+    // Dégâts infligés, au besoin par buff ou débuff porté (§ 9.1).
+    const perCount = {
+      BT_DMG_OWNER_BUFF: 'own_buffs',
+      BT_DMG_OWNER_DEBUFF: 'own_debuffs',
+      BT_DMG_TARGET_BUFF: 'tgt_buffs',
+      BT_DMG_TARGET_DEBUFF: 'tgt_debuffs',
+    }[b.type];
+    if (perCount) return `${t(k('context.dmg_word'))} ${pct(v)} × ${t(k(`context.${perCount}`))}`;
+    if (b.type === 'BT_DMG' || b.type === 'BT_DMG_TO_BOSS')
+      return `${t(k('context.dmg_word'))} ${pct(v)}`;
+    if (b.type === 'BT_DMG_NOT_CRITICAL')
+      return `${t(k('context.dmg_word'))} (${t(k('result.no_crit'))}) ${pct(v)}`;
+    if (b.type === 'BT_DMG_OWNER_STAT' && b.stat) {
+      const slug = sheetSlugOfStat(b.stat);
+      return `${t(k('context.dmg_word'))} ${pct(v)} × ${slug ? statName(slug, lang) : b.stat}`;
+    }
+    // Renfort des DoT subis (§ 14), de tous ou d'un seul.
+    const dot = { BT_CURSE_ENHANCE: '2', BT_BLEED_ENHANCE: '3' }[b.type];
+    if (b.type === 'BT_ENHANCE_ALL' || dot !== undefined) {
+      const only = dot === undefined ? undefined : effect(dot);
+      return `${option('dot_dmg_taken')}${only ? ` (${only})` : ''} ${pct(v)}`;
+    }
     return `${b.type} ${pct(v)}`;
   };
   // Libellés LISIBLES des conditions (Sevih 17/08/2026 — « histoire de
@@ -667,6 +710,20 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
     'TARGET_HPRATE_OVER',
     'TARGET_HPRATE_UNDER',
     'TARGET_RUN_COUNTER',
+    // Conditions des passifs de BOSS, vues de l'attaquant
+    // (`conditionForAttacker`).
+    'OWNER_HPRATE_OVER',
+    'OWNER_HPRATE_UNDER',
+    'OWNER_HAS_DEBUFF',
+    'OWNER_HAS_NOT_DEBUFF',
+    'TARGET_HAS_DEBUFF',
+    'TARGET_HAS_NOT_DEBUFF',
+    'OWNER_SKILL_123',
+    'OWNER_SKILL_RANGE_ALL',
+    'OWNER_SKILL_RANGE_SINGLE',
+    'OWNER_CP_OVER',
+    'TARGET_ALONE',
+    'TARGET_TOGETHER',
     'ATTACKER_ELEMENT_WIN',
     'ATTACKER_ELEMENT_LOSE',
     'ATTACKER_ELEMENT_EQUAL',
@@ -702,6 +759,24 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
     CCT_MAGE: t('sys.class.mage'),
     CCT_PRIEST: t('sys.class.healer'),
   };
+  const fill = (tpl: string, v: Record<string, string | number>): string =>
+    tpl.replace(/\{(\w+)\}/g, (m, key: string) => String(v[key] ?? m));
+  const ELEMENT_SLUGS = ['earth', 'water', 'fire', 'light', 'dark'];
+  const elementName = (slug: string | undefined): string =>
+    slug ? t(`sys.element.${slug}` as Parameters<typeof t>[0]) : '?';
+  const CLASS_SLUGS = Object.keys(CLASS_ENUM);
+  /** Stats que comparent les passifs de boss (`STAT_TYPE` du client) ; les
+   *  autres numéros ne sont pas des stats de combat. */
+  const COMPARED_STATS: Record<number, string> = {
+    1: 'ST_HP',
+    3: 'ST_SPEED',
+    4: 'ST_ATK',
+    5: 'ST_DEF',
+    15: 'ST_BUFF_CHANCE',
+    16: 'ST_BUFF_RESIST',
+  };
+  const slotOfSkillType = (type: string): string =>
+    ({ SKT_FIRST: 'S1', SKT_SECOND: 'S2', SKT_ULTIMATE: 'S3' })[type] ?? 'Burst';
   const passivesCache = new Map<string, DcBossPassive[]>();
   const bossPassiveChips = (bossId: string): DcBossPassive[] => {
     const hit = passivesCache.get(bossId);
@@ -715,20 +790,59 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       // gabarit `{el}` rempli avec l'élément CET_* de `ConditionValue`
       // (égalité stricte, binaire `CheckElementEqual` — 24/08/2026 ; valeur
       // absente = 0 = Terre, l'extracteur omet les zéros).
-      const ELEMENT_SLUGS = ['earth', 'water', 'fire', 'light', 'dark'];
       const condLabel = (): string | undefined => {
-        if (e.condition === undefined || e.condition === 'OWNER_RAGE') return undefined;
-        if (e.condition === 'TARGET_ELEMENT') {
-          const slug = ELEMENT_SLUGS[e.conditionValue ?? 0];
-          const el = slug ? t(`sys.element.${slug}` as Parameters<typeof t>[0]) : '?';
-          return t(k('context.cond.target_element')).replace('{el}', el);
+        const cond = conditionForAttacker(e);
+        if (cond === undefined || cond === 'OWNER_RAGE') return undefined;
+        const value = e.conditionValue ?? 0;
+        if (cond === 'OWNER_ELEMENT')
+          return t(k('context.cond.target_element')).replace(
+            '{el}',
+            elementName(ELEMENT_SLUGS[value]),
+          );
+        if (cond === 'OWNER_CLASS')
+          return classNames[CLASS_SLUGS.find((c) => CLASS_ENUM[c] === value) ?? ''] ?? cond;
+        // Nombre exact de membres d'un élément ou d'une classe dans l'équipe.
+        const count = /^OWNER_TEAM_(ELEMENT|CLASS)_([A-Z]+)_COUNT$/.exec(cond);
+        if (count) {
+          const who =
+            count[1] === 'ELEMENT'
+              ? elementName(count[2].toLowerCase())
+              : (classNames[`CCT_${count[2]}`] ?? count[2]);
+          return fill(t(k('context.cond.owner_team_count')), { n: value, who });
         }
-        return condLabels[e.condition] ?? e.condition;
+        // Comparaison d'une stat des deux combattants (`STAT_TYPE` du client).
+        const compare = /^OWNER_(OVER|UNDER)_COMPARE_TO_STAT_CASTER$/.exec(cond);
+        if (compare) {
+          const slug = sheetSlugOfStat(COMPARED_STATS[value] ?? '');
+          // Stat hors combat (compteur propre à un boss) : dite « ressource ».
+          return slug === undefined
+            ? condLabels.OWNER_RESOURCE
+            : fill(
+                t(
+                  k(
+                    compare[1] === 'OVER'
+                      ? 'context.cond.owner_stat_over'
+                      : 'context.cond.owner_stat_under',
+                  ),
+                ),
+                { stat: statName(slug, lang) },
+              );
+        }
+        // Buff précis : son nom ; sinon une catégorie (9997 et 9999 = débuffs).
+        const ref = conditionBuffRef(cond, e.conditionValue);
+        const refName = ref !== undefined ? effectRefs[ref]?.name : undefined;
+        if (refName !== undefined && condRefLabels[cond] !== undefined)
+          return condRefLabels[cond].replace('{buff}', refName);
+        const key = value === 9997 || value === 9999 ? cond.replace('_BUFF', '_DEBUFF') : cond;
+        return fill(condLabels[key] ?? cond, {
+          n: cond.includes('HPRATE') ? value / 10 : value,
+        });
       };
       const condText = condLabel();
       const condParts = [
         ...(e.rage ? [condLabels.OWNER_RAGE] : []),
         ...(e.targetClass !== undefined ? [classNames[e.targetClass] ?? e.targetClass] : []),
+        ...(e.callers ? [[...new Set(e.callers.map(slotOfSkillType))].join(' / ')] : []),
         ...(condText !== undefined ? [condText] : []),
       ];
       out.push({
@@ -746,6 +860,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
         ...(e.targetClass !== undefined ? { targetClass: e.targetClass } : {}),
         ...(condParts.length ? { cond: condParts.join(' · ') } : {}),
         ...(e.rage ? { rage: true as const } : {}),
+        ...(e.maxStacks !== undefined ? { maxStacks: e.maxStacks } : {}),
       });
     }
     passivesCache.set(bossId, out);
@@ -1166,6 +1281,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       countersHint: t(k('context.counters_hint')),
       stackBuffs: t(k('context.stack_buffs')),
       stackBuffsHint: t(k('context.stack_buffs_hint')),
+      bossMechanics: t(k('target.boss_mechanics')),
       dmgWord: t(k('context.dmg_word')),
       classNames,
       stackMax: t(k('context.stack_max')),

@@ -627,7 +627,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.cond.owner_has_not_buff': 'No tienes bono',
   'tools.damage-calculator.context.cond.owner_alone': 'Solo en el campo de batalla',
   'tools.damage-calculator.context.cond.owner_together': 'Con aliados en el campo de batalla',
-  'tools.damage-calculator.context.cond.owner_run_counter': 'Condición de conteo de acciones',
+  'tools.damage-calculator.context.cond.owner_run_counter': 'Cuando este golpe es un Contraataque',
   'tools.damage-calculator.context.cond.caster_has_buff': 'El lanzador tiene un bono',
   'tools.damage-calculator.context.cond.caster_has_not_buff': 'El lanzador no tiene bono',
   'tools.damage-calculator.context.cond.caster_enemy_team_has_buff':
@@ -647,8 +647,25 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.cond_ref.target_has_not_buff': 'El objetivo no tiene {buff}',
   'tools.damage-calculator.context.cond.target_hprate_over': 'Vida del objetivo superior al {n} %',
   'tools.damage-calculator.context.cond.target_hprate_under': 'Vida del objetivo inferior al {n} %',
-  'tools.damage-calculator.context.cond.target_run_counter':
-    'Condición de número de acciones del objetivo',
+  'tools.damage-calculator.context.cond.owner_hprate_over': 'Vida superior al {n} %',
+  'tools.damage-calculator.context.cond.owner_hprate_under': 'Vida del {n} % o menos',
+  'tools.damage-calculator.context.cond.owner_has_debuff': 'Uno mismo tiene un debuff',
+  'tools.damage-calculator.context.cond.owner_has_not_debuff': 'Uno mismo no tiene debuffs',
+  'tools.damage-calculator.context.cond.target_has_debuff': 'El objetivo tiene un debuff',
+  'tools.damage-calculator.context.cond.target_has_not_debuff': 'El objetivo no tiene debuffs',
+  'tools.damage-calculator.context.cond.owner_skill_123': 'Solo S1, S2 o S3',
+  'tools.damage-calculator.context.cond.owner_skill_range_all':
+    'Habilidades que golpean a todos los enemigos',
+  'tools.damage-calculator.context.cond.owner_skill_range_single':
+    'Habilidades de un solo objetivo',
+  'tools.damage-calculator.context.cond.owner_cp_over': 'El equipo tiene más de {n} PC',
+  'tools.damage-calculator.context.cond.owner_stat_over': '{stat}: más que el objetivo',
+  'tools.damage-calculator.context.cond.owner_stat_under': '{stat}: no más que el objetivo',
+  'tools.damage-calculator.context.cond.owner_team_count': 'Exactamente {n} {who} en el equipo',
+  'tools.damage-calculator.context.cond.target_alone': 'El objetivo está solo',
+  'tools.damage-calculator.context.cond.target_together':
+    'El objetivo tiene aliados en el campo de batalla',
+  'tools.damage-calculator.context.cond.target_run_counter': 'Cuando este golpe es un Contraataque',
   'tools.damage-calculator.context.cond.attacker_element_win':
     'El atacante tiene ventaja elemental',
   'tools.damage-calculator.context.cond.attacker_element_lose':

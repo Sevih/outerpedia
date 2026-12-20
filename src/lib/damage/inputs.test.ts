@@ -930,10 +930,14 @@ describe('inputs — renfort ENHANCE (§ 14.1, revue M4)', () => {
     expect(applyStatEnhance([up], [enh.buff])[0].value).toBe(-2 * up.value!);
   });
 
-  it('ENHANCE d’un boss sur ENEMY_TEAM (4500347_4_2) : côté attaquant ; OWNER_ELEMENT non résolu', () => {
+  it('ENHANCE d’un boss sur ENEMY_TEAM (4500347_4_2) : côté attaquant ; OWNER_ELEMENT évalué', () => {
     expect(bossEntry('4500347', '4500347_4_2').side).toBe('attacker');
     const st = staticBossPassives('4086031', dataAll.targets!, data.buffs)!;
-    expect(st.unresolved.some((u) => u.buffId === '4086031_6_3')).toBe(true);
+    expect(st.entries.find((e) => e.buffId === '4086031_6_3')).toMatchObject({
+      side: 'attacker',
+      condition: 'OWNER_ELEMENT',
+      conditionValue: 2,
+    });
   });
 
   it('S3 de Demiurge Saeran alliée, coché : les buffs visibles de l’attaquant doublent', () => {

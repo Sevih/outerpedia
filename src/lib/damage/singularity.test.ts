@@ -32,32 +32,10 @@ import {
 const FIRE_BUFF = 'singularity_passive_ex_up_fire';
 const STRIKER_BUFF = 'singularity_passive_ex_up_attack';
 
-/** Les lignes d'EX Buff, au format de buffs.json (valeurs du client 1.4.23) —
- *  posées ici : le moteur se teste sans attendre leur arrivée en donnée. */
-const exRow = (targetType: string) => [
-  {
-    level: 1,
-    type: 'BT_STAT',
-    stat: 'ST_DMG_BOOST',
-    applyingType: 'OAT_ADD',
-    value: 2000,
-    targetType,
-    createType: 'PASSIVE',
-    isTypeOverlap: true,
-  },
-];
-
 const data = {
   characters: charactersData,
   growth: growthData,
-  buffs: {
-    ...buffsData,
-    buffs: {
-      ...buffsData.buffs,
-      [FIRE_BUFF]: exRow('ENEMY_TEAM_ELEMENT_FIRE_ALL'),
-      [STRIKER_BUFF]: exRow('ENEMY_TEAM_ATTACKER'),
-    },
-  },
+  buffs: buffsData,
   targets: targetsData,
 } as unknown as DamageData;
 

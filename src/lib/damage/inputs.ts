@@ -1005,17 +1005,46 @@ export function buildDamageReport(
     throw new Error(`buildDamageReport: élément inconnu (${char.element} / ${target.element})`);
   }
 
+  // Conditions d'ÉTAT déclarées remplies (z `cs`) — consommées par les
+  // entrées `stateful` des collecteurs (mécaniques perso, gear.ts) et des
+  // passifs de boss.
+  const metConditions = attacker.metConditions?.length
+    ? new Set(attacker.metConditions)
+    : undefined;
+  const fxTooltips = (keys: string[] | undefined): Set<number> =>
+    new Set(resolveFx(keys ?? []).buffs.flatMap((b) => (b.tooltipId ? [b.tooltipId] : [])));
+
   // Passifs de BOSS du preset (passives.ts) : « un débuff comme un autre »
   // (Sevih 05/08) — ils traversent les MÊMES canaux que les chips, jamais les
-  // stats saisies. Conditions élémentaires, classe et enrage évalués ici (la
-  // supériorité forcée de l'attaquant plus bas, une fois ses buffs connus) ;
-  // le reste est signalé.
+  // stats saisies. Conditions évaluées ici (la supériorité forcée de
+  // l'attaquant plus bas, une fois ses buffs connus) ou déclarées ; le reste
+  // est signalé.
   const bossCtx: BossPassiveContext = {
     attackerElement,
     defenderElement,
     ...(char.class !== undefined ? { attackerClass: char.class } : {}),
     enraged: target.enraged === true,
     broken: target.broken === true,
+    team: [
+      { element: attackerElement, class: char.class },
+      ...(attacker.allies ?? []).flatMap((al) => {
+        const ally = data.characters.characters[al.id];
+        const element = ally ? elementOf(ally.element) : undefined;
+        return element !== undefined ? [{ element, class: ally.class }] : [];
+      }),
+    ],
+    attackerHpPct: attacker.hpPct,
+    defenderHpPct: target.hpPct,
+    metConditions,
+    buffStacks: attacker.buffStacks,
+    attackerTooltips: fxTooltips(attacker.fx),
+    defenderTooltips: fxTooltips(target.fx),
+    skillRanges: Object.fromEntries(
+      char.skills.flatMap(({ id }) => {
+        const sk = data.characters.skills[id];
+        return sk ? [[sk.type, sk.rangeType]] : [];
+      }),
+    ),
   };
   const added: BossAddedBuffs = {
     ...(target.rankOptions ? { rankOptions: target.rankOptions } : {}),
@@ -1049,15 +1078,13 @@ export function buildDamageReport(
       // Les BT_STAT défenseur (enrage) ne passent PAS en buff de scénario :
       // ils s'appliquent aux STATS de la cible (canal § 16.1, ci-dessous).
       .filter(
-        (e) => e.side === side && e.active && !(side === 'defender' && e.buff.type === 'BT_STAT'),
+        (e) =>
+          e.side === side &&
+          e.active &&
+          !e.callers &&
+          !(side === 'defender' && e.buff.type === 'BT_STAT'),
       )
       .map((e) => e.buff);
-
-  // Conditions d'ÉTAT déclarées remplies (z `cs`) — consommées par les
-  // entrées `stateful` des trois collecteurs (mécaniques perso, gear.ts).
-  const metConditions = attacker.metConditions?.length
-    ? new Set(attacker.metConditions)
-    : undefined;
 
   // Passifs d'ÉQUIPEMENT § 15 (gear.ts) : mêmes canaux que les chips — le
   // porteur reçoit les entrées actives côté attaquant, les débuffs permanents
@@ -1296,7 +1323,7 @@ export function buildDamageReport(
   // familles à canal de stat gatées sont signalées, pas des entrées).
   const gatedInfos = () => [gearPassives, kitPassives, quirkPassives, allyPassives];
   const gatedBuffs = (side: 'attacker' | 'defender', skillType: string): ActiveBuff[] =>
-    gatedInfos().flatMap((i) =>
+    [...gatedInfos(), bossPassives].flatMap((i) =>
       (i?.entries ?? [])
         .filter((e) => e.side === side && e.active && e.callers?.includes(skillType))
         .map((e) => e.buff),
@@ -1430,7 +1457,7 @@ export function buildDamageReport(
   const defenderStatBuffs = [
     ...tgtFx.buffs.filter((b) => b.type === 'BT_STAT'),
     ...(bossPassives?.entries ?? [])
-      .filter((e) => e.side === 'defender' && e.active && e.buff.type === 'BT_STAT')
+      .filter((e) => e.side === 'defender' && e.active && !e.callers && e.buff.type === 'BT_STAT')
       .map((e) => e.buff),
     ...gatedInfos().flatMap((i) =>
       (i?.entries ?? [])

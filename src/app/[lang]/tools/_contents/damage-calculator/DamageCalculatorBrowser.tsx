@@ -76,6 +76,7 @@ import { DEV_BUILD, SCENARIOS_STORE, scnKey, type SavedScenario } from './stores
 import {
   AdvLinkedNote,
   ContentRulesNote,
+  StackField,
   ApplyChancePair,
   type ApplyChanceRes,
   Card,
@@ -396,12 +397,28 @@ export function DamageCalculatorBrowser({
   const bossPassiveActive = (p: DcBossPassive): boolean => {
     const e = report?.bossPassives?.entries[p.entry];
     if (!e || e.buffId !== p.buffId)
-      return p.condition === undefined && p.targetClass === undefined && !p.rage;
+      return (
+        p.condition === undefined &&
+        p.targetClass === undefined &&
+        p.maxStacks === undefined &&
+        !p.rage
+      );
     return e.active || Object.values(e.bySkill ?? {}).some(Boolean);
   };
   const bossPassiveShown = (p: DcBossPassive): boolean =>
     bossPassiveActive(p) &&
     (p.side !== 'attacker' || p.stat === undefined || amountStats.has(p.stat));
+
+  // Mécaniques du BOSS que le joueur déclare : états de combat (« la cible est
+  // gelée », z `cs`) et buffs qui montent à chaque tour (z `ab`). Le moteur dit
+  // lesquelles sont proposables (`declarable` : classe, équipe… remplies) ; un
+  // état que les chips portent déjà sort coché d'office.
+  const bossMechanics = (target?.passives ?? []).flatMap((p) => {
+    const e = report?.bossPassives?.entries[p.entry];
+    if (!e || e.buffId !== p.buffId || !e.declarable) return [];
+    if (p.side === 'attacker' && p.stat !== undefined && !amountStats.has(p.stat)) return [];
+    return [{ p, active: e.active }];
+  });
 
   // Mécaniques perso : entrées `stateful` du rapport (kit/EE/quirks + passifs
   // d'ALLIÉS) — leur condition d'ÉTAT de combat (ressource, buffs posés… —
@@ -412,6 +429,16 @@ export function DamageCalculatorBrowser({
         (i) => (i?.entries ?? []).filter((e) => e.stateful),
       )
     : [];
+
+  const declareStacks = (buffId: string, next: number): void =>
+    setStackDecls((all) => {
+      if (next === 0) {
+        const rest = { ...all };
+        delete rest[buffId];
+        return rest;
+      }
+      return { ...all, [buffId]: next };
+    });
 
   // Procs dynamiques DÉCLARABLES (« ce perso a cette méca stackée N fois »,
   // Sevih 23/08/2026) : procs damage-pertinents côté attaquant — de son
@@ -590,7 +617,11 @@ export function DamageCalculatorBrowser({
       const tpl = L.context.conds[e.condition] ?? e.condition;
       return { pre: `${tpl} : #${refId}` };
     }
-    const tpl = L.context.conds[e.condition];
+    // 9997 et 9999 = « un débuff », 9996 et 9998 = « un buff ».
+    const tpl =
+      (e.conditionValue === 9997 || e.conditionValue === 9999
+        ? L.context.conds[e.condition.replace('_BUFF', '_DEBUFF')]
+        : undefined) ?? L.context.conds[e.condition];
     if (!tpl) return { pre: e.condition };
     const n =
       e.conditionValue !== undefined
@@ -1847,6 +1878,54 @@ export function DamageCalculatorBrowser({
                     </div>
                   )}
 
+                  {bossMechanics.length > 0 && (
+                    <div className="space-y-1">
+                      <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                        {L.context.bossMechanics}
+                      </span>
+                      <p className="text-content-subtle text-2xs">{L.context.mechanicsHint}</p>
+                      {bossMechanics.map(({ p, active }) => {
+                        const n = stackDecls[p.buffId] ?? 0;
+                        const declared = metConds.includes(p.buffId);
+                        return (
+                          <label
+                            key={p.buffId}
+                            className="flex items-center justify-between gap-2 text-xs"
+                          >
+                            <span
+                              className={`flex min-w-0 flex-wrap items-center gap-1.5 ${active ? 'text-content' : 'text-content-muted'}`}
+                            >
+                              {p.name}
+                              <span className="font-mono">{p.label}</span>
+                              <span className="text-content-subtle text-2xs">
+                                {p.cond ? `— ${p.cond}` : ''}
+                                {p.maxStacks !== undefined
+                                  ? ` ${vars(L.context.stackMax, { n: p.maxStacks })}`
+                                  : ''}
+                              </span>
+                            </span>
+                            {p.maxStacks !== undefined ? (
+                              <StackField
+                                value={n}
+                                max={p.maxStacks}
+                                onChange={(next) => declareStacks(p.buffId, next)}
+                              />
+                            ) : (
+                              <input
+                                type="checkbox"
+                                checked={active}
+                                // Rempli par une chip : rien à déclarer.
+                                disabled={active && !declared}
+                                onChange={() => toggleFx(setMetConds, p.buffId)}
+                                className="accent-accent shrink-0"
+                              />
+                            )}
+                          </label>
+                        );
+                      })}
+                    </div>
+                  )}
+
                   {/* Procs dynamiques à STACKS (kit/EE/quirks du porteur +
                     alliés) qui atteignent l'attaquant : jamais simulés — le
                     stepper déclare les stacks posés EN JEU (z `ab`, plafond
@@ -1865,15 +1944,7 @@ export function DamageCalculatorBrowser({
                         const n = stackDecls[d.buffId] ?? 0;
                         const max = d.maxStacks ?? 1;
                         const toggle = STAT_ENHANCE_TYPES.has(d.buff.type);
-                        const declare = (next: number): void =>
-                          setStackDecls((all) => {
-                            if (next === 0) {
-                              const rest = { ...all };
-                              delete rest[d.buffId];
-                              return rest;
-                            }
-                            return { ...all, [d.buffId]: next };
-                          });
+                        const declare = (next: number): void => declareStacks(d.buffId, next);
                         const m = dynLabel(d);
                         const eff = dynEffect(d);
                         return (
@@ -1907,22 +1978,7 @@ export function DamageCalculatorBrowser({
                                 className="accent-accent"
                               />
                             ) : (
-                              <span className="border-line-subtle bg-surface-sunken/70 focus-within:border-accent flex h-7 w-16 items-center rounded-lg border px-2">
-                                <input
-                                  type="text"
-                                  inputMode="numeric"
-                                  value={String(n)}
-                                  onChange={(e) => {
-                                    const v = Number(e.target.value);
-                                    declare(
-                                      Number.isFinite(v)
-                                        ? Math.min(Math.max(Math.round(v), 0), max)
-                                        : 0,
-                                    );
-                                  }}
-                                  className="text-content w-full min-w-0 bg-transparent text-right font-mono text-sm font-bold tabular-nums outline-none"
-                                />
-                              </span>
+                              <StackField value={n} max={max} onChange={declare} />
                             )}
                           </label>
                         );
