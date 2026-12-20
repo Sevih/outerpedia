@@ -22491,6 +22491,13 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_05",
+    "eeDmgSec": [
+      {
+        "stat": "spd",
+        "ratio": 1,
+        "levelThreshold": 1
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "factor": 1700
@@ -24046,6 +24053,14 @@
       {
         "stat": "spd",
         "ratio": 1
+      }
+    ],
+    "eeDmgSec": [
+      {
+        "stat": "spd",
+        "ratio": 1.5,
+        "levelThreshold": 10,
+        "skills": ["S3", "burst"]
       }
     ],
     "bestSkill": {
@@ -28918,6 +28933,13 @@
     },
     "recommendSetId": "3,2,7",
     "gift": "present_04",
+    "eeDmgSec": [
+      {
+        "stat": "hp",
+        "ratio": 0.02,
+        "levelThreshold": 1
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2420
@@ -61263,6 +61285,13 @@
     },
     "recommendSetId": "13,1,7",
     "gift": "present_04",
+    "eeDmgSec": [
+      {
+        "stat": "spd",
+        "ratio": 0.5,
+        "levelThreshold": 1
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2100
@@ -67230,6 +67259,13 @@
     "recommendSetId": "1,5,13",
     "gift": "present_02",
     "noCrit": true,
+    "eeDmgSec": [
+      {
+        "stat": "eff",
+        "ratio": 1.2,
+        "levelThreshold": 1
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2490
