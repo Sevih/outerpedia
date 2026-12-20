@@ -611,6 +611,8 @@ const en = {
   'tools.damage-calculator.target.adv_linked': 'Higher while linked nodes remain uncleared',
   'tools.damage-calculator.target.content_rules':
     "{mode}: the damage shown can be much higher than in game. This content's own rules (boss Damage Reduction and special buffs) are not counted yet.",
+  'tools.damage-calculator.target.content_unchecked':
+    '{mode}: rank rules and the EX Buff are counted, but not yet checked against a real fight, and some effects specific to each boss are missing. Take these results as estimates.',
   'tools.damage-calculator.target.fight': 'Fight {n}',
   'tools.damage-calculator.target.boss_flag': 'Boss',
   'tools.damage-calculator.target.break_flag': 'Target broken (weakness gauge destroyed)',

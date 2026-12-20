@@ -264,25 +264,41 @@ export function AdvLinkedNote({
  * d'ici le jour où son calcul les compte.
  */
 export const UNCOUNTED_RULES_MODES: ReadonlySet<string> = new Set([
-  'monad_battle_2', // Dimensional Singularity
   'origin_very_hard', // Story Very Hard
   'chaos_rift',
+]);
+
+/**
+ * Contenus dont les règles sont comptées mais pas encore contrôlées par un
+ * combat en jeu, ou à qui il manque des effets propres au boss. Retirer un mode
+ * d'ici quand une mesure confirme son calcul.
+ */
+export const UNCHECKED_RULES_MODES: ReadonlySet<string> = new Set([
+  'monad_battle_2', // Dimensional Singularity
 ]);
 
 /** Avertissement au-dessus des résultats pour une cible de ces contenus. */
 export function ContentRulesNote({
   target,
   label,
+  uncheckedLabel,
 }: {
   target: Pick<DcTarget, 'mode' | 'modeSlug'> | null | undefined;
   label: string;
+  uncheckedLabel: string;
 }) {
-  return target && UNCOUNTED_RULES_MODES.has(target.modeSlug) ? (
+  if (!target) return null;
+  const text = UNCOUNTED_RULES_MODES.has(target.modeSlug)
+    ? label
+    : UNCHECKED_RULES_MODES.has(target.modeSlug)
+      ? uncheckedLabel
+      : undefined;
+  return text !== undefined ? (
     <p
       role="note"
       className="border-warn/30 bg-warn/10 text-warn rounded-lg border px-4 py-2.5 text-sm"
     >
-      {vars(label, { mode: target.mode })}
+      {vars(text, { mode: target.mode })}
     </p>
   ) : null;
 }

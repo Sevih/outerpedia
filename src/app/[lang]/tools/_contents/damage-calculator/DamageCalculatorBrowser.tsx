@@ -2192,6 +2192,7 @@ export function DamageCalculatorBrowser({
             <ContentRulesNote
               target={targetTab === 'preset' ? target : null}
               label={L.target.contentRules}
+              uncheckedLabel={L.target.contentUnchecked}
             />
 
             <ResultTable

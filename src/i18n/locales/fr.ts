@@ -614,6 +614,8 @@ const fr: Record<TranslationKey, string> = {
     'Plus forte tant que des nœuds liés restent à nettoyer',
   'tools.damage-calculator.target.content_rules':
     "{mode} : les dégâts affichés peuvent être bien plus élevés qu'en jeu. Les règles propres à ce contenu (réduction des dégâts du boss et buffs spéciaux) ne sont pas encore prises en compte.",
+  'tools.damage-calculator.target.content_unchecked':
+    "{mode} : les règles de rang et l'EX Buff sont comptés, mais pas encore vérifiés par un vrai combat, et il manque certains effets propres à chaque boss. Prenez ces résultats comme des estimations.",
   'tools.damage-calculator.target.fight': 'Combat {n}',
   'tools.damage-calculator.target.boss_flag': 'Boss',
   'tools.damage-calculator.target.break_flag': 'Cible en break (jauge détruite)',

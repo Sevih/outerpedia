@@ -571,12 +571,14 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.episode': '剧情',
   'tools.damage-calculator.target.dungeon': '副本',
   'tools.damage-calculator.target.stage': '关卡',
-  'tools.damage-calculator.target.rank': '等级',
+  'tools.damage-calculator.target.rank': '评级',
   'tools.damage-calculator.target.tier': '阶段',
   'tools.damage-calculator.target.floor': '层',
   'tools.damage-calculator.target.adv_linked': '在关联节点未清除期间提高',
   'tools.damage-calculator.target.content_rules':
     '{mode}：显示的伤害可能远高于游戏内数值。该内容的专属规则（首领伤害减免与特殊增益）尚未计入。',
+  'tools.damage-calculator.target.content_unchecked':
+    '{mode}：评级规则和EX增益已计入，但尚未经过实战验证，且缺少部分首领专属效果。结果仅供参考。',
   'tools.damage-calculator.target.fight': '战斗 {n}',
   'tools.damage-calculator.target.boss_flag': '首领',
   'tools.damage-calculator.target.break_flag': '目标处于击破状态（弱点槽已破坏）',

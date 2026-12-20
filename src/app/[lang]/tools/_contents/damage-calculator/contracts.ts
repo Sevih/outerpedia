@@ -372,6 +372,9 @@ export interface DcLabels {
     /** Avertissement d'un contenu dont les règles ne sont pas comptées, `{mode}`
      *  remplacé (cf. `UNCOUNTED_RULES_MODES`). */
     contentRules: string;
+    /** Le même pour un contenu compté mais pas encore contrôlé en jeu
+     *  (cf. `UNCHECKED_RULES_MODES`). */
+    contentUnchecked: string;
     fight: string;
     bossFlag: string;
     breakFlag: string;

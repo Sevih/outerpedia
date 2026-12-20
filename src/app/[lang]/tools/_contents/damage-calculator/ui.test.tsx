@@ -5,7 +5,13 @@
  */
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { AdvLinkedNote, ApplyChancePair, ContentRulesNote, UNCOUNTED_RULES_MODES } from './ui';
+import {
+  AdvLinkedNote,
+  ApplyChancePair,
+  ContentRulesNote,
+  UNCHECKED_RULES_MODES,
+  UNCOUNTED_RULES_MODES,
+} from './ui';
 import { getEncounters } from '@/lib/data/encounters';
 
 const LABEL = 'Higher while linked nodes remain uncleared';
@@ -23,27 +29,36 @@ describe('AdvLinkedNote', () => {
 
 /** Avertissement des contenus dont les règles ne sont pas encore comptées. */
 describe('ContentRulesNote', () => {
-  const label = '{mode}: too high';
+  const labels = { label: '{mode}: too high', uncheckedLabel: '{mode}: not checked' };
 
   it('nomme le contenu de la cible', () => {
     const html = renderToStaticMarkup(
-      <ContentRulesNote target={{ modeSlug: 'chaos_rift', mode: 'Chaos Rift' }} label={label} />,
+      <ContentRulesNote target={{ modeSlug: 'chaos_rift', mode: 'Chaos Rift' }} {...labels} />,
     );
     expect(html).toContain('Chaos Rift: too high');
+  });
+
+  it('un contenu compté mais pas contrôlé en jeu a sa propre note', () => {
+    const html = renderToStaticMarkup(
+      <ContentRulesNote target={{ modeSlug: 'monad_battle_2', mode: 'DS' }} {...labels} />,
+    );
+    expect(html).toContain('DS: not checked');
   });
 
   it('absent pour un autre contenu et sans cible', () => {
     expect(
       renderToStaticMarkup(
-        <ContentRulesNote target={{ modeSlug: 'raid_2', mode: 'Raid' }} label={label} />,
+        <ContentRulesNote target={{ modeSlug: 'raid_2', mode: 'Raid' }} {...labels} />,
       ),
     ).toBe('');
-    expect(renderToStaticMarkup(<ContentRulesNote target={null} label={label} />)).toBe('');
+    expect(renderToStaticMarkup(<ContentRulesNote target={null} {...labels} />)).toBe('');
   });
 
   it('ne vise que des modes qui existent', () => {
     const modes = new Set(Object.values(getEncounters()).map((e) => e.mode));
-    for (const m of UNCOUNTED_RULES_MODES) expect(modes).toContain(m);
+    for (const m of [...UNCOUNTED_RULES_MODES, ...UNCHECKED_RULES_MODES])
+      expect(modes).toContain(m);
+    for (const m of UNCHECKED_RULES_MODES) expect(UNCOUNTED_RULES_MODES).not.toContain(m);
   });
 });
 
