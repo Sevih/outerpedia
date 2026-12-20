@@ -104,6 +104,22 @@ describe('Chaos Module', () => {
   });
 });
 
+describe('Gift Infusion', () => {
+  const boost = (a: string, z: Partial<CalculatorUrlState> = {}) =>
+    report({ a, ...z }).combatStats.damage_boost ?? 0;
+
+  it('+40 % ou +20 % selon le héros, rien pour les autres', () => {
+    const ids = Object.entries(data.characters.characters);
+    const of = (buff?: string) => ids.find(([, c]) => c.dailyGiftBuffId === buff)![0];
+    for (const [id, gain] of [
+      [of('Interacion_DMG_Boost_01'), 400],
+      [of('Interacion_DMG_Boost_02'), 200],
+      [of(undefined), 0],
+    ] as const)
+      expect(boost(id, { gi: 1 }) - boost(id)).toBe(gain);
+  });
+});
+
 describe('bonus +15 (Singularity Ascension)', () => {
   it('« dans la Singularity » : l’arme et l’accessoire s’ajoutent, rien ailleurs', () => {
     const z = { ab15: ['singularity_15', 'singularity_15'] };

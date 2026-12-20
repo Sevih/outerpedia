@@ -28,6 +28,10 @@ import carenHarshnaDS1 from './caren-harshna-d-s1.json';
 import carenHarshnaDplusS3 from './caren-harshna-dplus-s3.json';
 import carenHarshnaCS1 from './caren-harshna-c-s1.json';
 import carenHarshnaCplusS1b1 from './caren-harshna-cplus-s1b1.json';
+import saeranUrdExS1 from './saeran-urd-ex-s1.json';
+import saeranUrdExS3 from './saeran-urd-ex-s3.json';
+import saeranUrdExplusS1b2 from './saeran-urd-explus-s1b2.json';
+import saeranUrdExplusS1b2Crit from './saeran-urd-explus-s1b2-crit.json';
 import erisMeteosS2 from './eris-meteos-s2.json';
 import erisMeteosS3 from './eris-meteos-s3.json';
 import hdianneMeteos from './hdianne-meteos.json';
@@ -78,6 +82,13 @@ export const FIXTURES: DamageFixture[] = [
   carenHarshnaDplusS3 as DamageFixture,
   carenHarshnaCS1 as DamageFixture,
   carenHarshnaCplusS1b1 as DamageFixture,
+  // Demiurge Saeran transformée et seule contre Urd, rangs EX et EX+ : Personal
+  // Gift, prismes, bonus +15, Punishment qui réduit le coup, buff sans icône
+  // compté, DoT réduits par rang — attaques et tics au point près.
+  saeranUrdExS1 as DamageFixture,
+  saeranUrdExS3 as DamageFixture,
+  saeranUrdExplusS1b2 as DamageFixture,
+  saeranUrdExplusS1b2Crit as DamageFixture,
   // Skadi (attaque sur les PV) : PV de combat depuis la fiche, Chaos Module,
   // Rush posée par le S3 et bonus contre un boss de Singularity.
   skadiHarshnaS3 as DamageFixture,
