@@ -612,7 +612,7 @@ const en = {
   'tools.damage-calculator.target.content_rules':
     "{mode}: the damage shown can be much higher than in game. This content's own rules (boss Damage Reduction and special buffs) are not counted yet.",
   'tools.damage-calculator.target.content_unchecked':
-    '{mode}: rank rules and the EX Buff are counted, but not yet checked against a real fight, and some effects specific to each boss are missing. Take these results as estimates.',
+    "{mode}: rank rules, the EX Buff and the boss's own effects are counted, but not yet checked against a real fight. Take these results as estimates.",
   'tools.damage-calculator.target.fight': 'Fight {n}',
   'tools.damage-calculator.target.boss_flag': 'Boss',
   'tools.damage-calculator.target.break_flag': 'Target broken (weakness gauge destroyed)',
@@ -644,8 +644,8 @@ const en = {
   'tools.damage-calculator.context.cond_ref.target_has_not_buff': 'Target does not have {buff}',
   'tools.damage-calculator.context.cond.target_hprate_over': 'Target HP above {n}%',
   'tools.damage-calculator.context.cond.target_hprate_under': 'Target HP below {n}%',
-  'tools.damage-calculator.context.cond.owner_hprate_over': 'HP above {n}%',
-  'tools.damage-calculator.context.cond.owner_hprate_under': 'HP at {n}% or below',
+  'tools.damage-calculator.context.cond.owner_hprate_over': 'Attacker HP above {n}%',
+  'tools.damage-calculator.context.cond.owner_hprate_under': 'Attacker HP at {n}% or below',
   'tools.damage-calculator.context.cond.owner_has_debuff': 'Self has a debuff',
   'tools.damage-calculator.context.cond.owner_has_not_debuff': 'Self has no debuff',
   'tools.damage-calculator.context.cond.target_has_debuff': 'Target has a debuff',
@@ -667,6 +667,13 @@ const en = {
   'tools.damage-calculator.context.cond.attacker_element_equal': 'No elemental advantage',
   'tools.damage-calculator.context.cond.target_element': 'Attacker is {el}',
   'tools.damage-calculator.context.cond.owner_rage': 'While enraged',
+  'tools.damage-calculator.context.boss_cond.owner_has_buff_ref': 'Attacker has {buff}',
+  'tools.damage-calculator.context.boss_cond.owner_has_not_buff_ref':
+    'Attacker does not have {buff}',
+  'tools.damage-calculator.context.boss_cond.owner_has_buff': 'Attacker has a buff',
+  'tools.damage-calculator.context.boss_cond.owner_has_not_buff': 'Attacker has no buff',
+  'tools.damage-calculator.context.boss_cond.owner_has_debuff': 'Attacker has a debuff',
+  'tools.damage-calculator.context.boss_cond.owner_has_not_debuff': 'Attacker has no debuff',
   'tools.damage-calculator.toolbar.reset': 'Reset scenario',
   'tools.damage-calculator.toolbar.copy_link': 'Copy link',
   'tools.damage-calculator.toolbar.copied': 'Copied!',

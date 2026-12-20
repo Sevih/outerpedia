@@ -765,6 +765,14 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
   const elementName = (slug: string | undefined): string =>
     slug ? t(`sys.element.${slug}` as Parameters<typeof t>[0]) : '?';
   const CLASS_SLUGS = Object.keys(CLASS_ENUM);
+  const bossCondLabels: Record<string, string> = Object.fromEntries(
+    ['HAS_BUFF', 'HAS_NOT_BUFF', 'HAS_DEBUFF', 'HAS_NOT_DEBUFF', 'HAS_BUFF_REF', 'HAS_NOT_BUFF_REF']
+      .map((c) => `OWNER_${c}`)
+      .map((c) => [c, t(k(`context.boss_cond.${c.toLowerCase()}`))]),
+  );
+  /** 9997 et 9999 = « un débuff », 9996 et 9998 = « un buff ». */
+  const debuffKey = (cond: string, value: number): string =>
+    value === 9997 || value === 9999 ? cond.replace('_BUFF', '_DEBUFF') : cond;
   /** Stats que comparent les passifs de boss (`STAT_TYPE` du client) ; les
    *  autres numéros ne sont pas des stats de combat. */
   const COMPARED_STATS: Record<number, string> = {
@@ -831,10 +839,12 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
         // Buff précis : son nom ; sinon une catégorie (9997 et 9999 = débuffs).
         const ref = conditionBuffRef(cond, e.conditionValue);
         const refName = ref !== undefined ? effectRefs[ref]?.name : undefined;
+        // « Self » désignerait le boss ici : l'attaquant est nommé.
+        const own = bossCondLabels[refName !== undefined ? `${cond}_REF` : debuffKey(cond, value)];
+        if (own !== undefined) return refName !== undefined ? own.replace('{buff}', refName) : own;
         if (refName !== undefined && condRefLabels[cond] !== undefined)
           return condRefLabels[cond].replace('{buff}', refName);
-        const key = value === 9997 || value === 9999 ? cond.replace('_BUFF', '_DEBUFF') : cond;
-        return fill(condLabels[key] ?? cond, {
+        return fill(condLabels[debuffKey(cond, value)] ?? cond, {
           n: cond.includes('HPRATE') ? value / 10 : value,
         });
       };

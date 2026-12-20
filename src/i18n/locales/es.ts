@@ -612,7 +612,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.content_rules':
     '{mode}: el daño mostrado puede ser mucho mayor que en el juego. Las reglas propias de este contenido (reducción de daño del jefe y mejoras especiales) aún no se tienen en cuenta.',
   'tools.damage-calculator.target.content_unchecked':
-    '{mode}: las reglas de rango y el EX Buff ya se cuentan, pero aún no se han comprobado en un combate real, y faltan algunos efectos propios de cada jefe. Toma estos resultados como estimaciones.',
+    '{mode}: las reglas de rango, el EX Buff y los efectos propios del jefe ya se cuentan, pero aún no se han comprobado en un combate real. Toma estos resultados como estimaciones.',
   'tools.damage-calculator.target.fight': 'Combate {n}',
   'tools.damage-calculator.target.boss_flag': 'Jefe',
   'tools.damage-calculator.target.break_flag':
@@ -647,8 +647,8 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.cond_ref.target_has_not_buff': 'El objetivo no tiene {buff}',
   'tools.damage-calculator.context.cond.target_hprate_over': 'Vida del objetivo superior al {n} %',
   'tools.damage-calculator.context.cond.target_hprate_under': 'Vida del objetivo inferior al {n} %',
-  'tools.damage-calculator.context.cond.owner_hprate_over': 'Vida superior al {n} %',
-  'tools.damage-calculator.context.cond.owner_hprate_under': 'Vida del {n} % o menos',
+  'tools.damage-calculator.context.cond.owner_hprate_over': 'Vida del atacante superior al {n} %',
+  'tools.damage-calculator.context.cond.owner_hprate_under': 'Vida del atacante del {n} % o menos',
   'tools.damage-calculator.context.cond.owner_has_debuff': 'Uno mismo tiene un debuff',
   'tools.damage-calculator.context.cond.owner_has_not_debuff': 'Uno mismo no tiene debuffs',
   'tools.damage-calculator.context.cond.target_has_debuff': 'El objetivo tiene un debuff',
@@ -673,6 +673,12 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.cond.attacker_element_equal': 'Sin ventaja elemental',
   'tools.damage-calculator.context.cond.target_element': 'El atacante es {el}',
   'tools.damage-calculator.context.cond.owner_rage': 'Mientras estás enfurecido',
+  'tools.damage-calculator.context.boss_cond.owner_has_buff_ref': 'El atacante tiene {buff}',
+  'tools.damage-calculator.context.boss_cond.owner_has_not_buff_ref': 'El atacante no tiene {buff}',
+  'tools.damage-calculator.context.boss_cond.owner_has_buff': 'El atacante tiene un bono',
+  'tools.damage-calculator.context.boss_cond.owner_has_not_buff': 'El atacante no tiene bonos',
+  'tools.damage-calculator.context.boss_cond.owner_has_debuff': 'El atacante tiene un debuff',
+  'tools.damage-calculator.context.boss_cond.owner_has_not_debuff': 'El atacante no tiene debuffs',
   'tools.damage-calculator.toolbar.reset': 'Restablecer escenario',
   'tools.damage-calculator.toolbar.copy_link': 'Copiar enlace',
   'tools.damage-calculator.toolbar.copied': '¡Copiado!',

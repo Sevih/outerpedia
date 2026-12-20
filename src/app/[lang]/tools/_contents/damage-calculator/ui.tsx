@@ -270,8 +270,7 @@ export const UNCOUNTED_RULES_MODES: ReadonlySet<string> = new Set([
 
 /**
  * Contenus dont les règles sont comptées mais pas encore contrôlées par un
- * combat en jeu, ou à qui il manque des effets propres au boss. Retirer un mode
- * d'ici quand une mesure confirme son calcul.
+ * combat en jeu. Retirer un mode d'ici quand une mesure confirme son calcul.
  */
 export const UNCHECKED_RULES_MODES: ReadonlySet<string> = new Set([
   'monad_battle_2', // Dimensional Singularity

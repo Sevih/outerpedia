@@ -1885,13 +1885,22 @@ export function DamageCalculatorBrowser({
                       </span>
                       <p className="text-content-subtle text-2xs">{L.context.mechanicsHint}</p>
                       {bossMechanics.map(({ p, active }) => {
-                        const n = stackDecls[p.buffId] ?? 0;
-                        const declared = metConds.includes(p.buffId);
+                        const stacks = p.maxStacks;
                         return (
                           <label
                             key={p.buffId}
-                            className="flex items-center justify-between gap-2 text-xs"
+                            className={`flex items-center gap-2 text-xs ${stacks !== undefined ? 'justify-between' : 'cursor-pointer'}`}
                           >
+                            {stacks === undefined && (
+                              <input
+                                type="checkbox"
+                                checked={active}
+                                // Rempli par une chip : rien à déclarer.
+                                disabled={active && !metConds.includes(p.buffId)}
+                                onChange={() => toggleFx(setMetConds, p.buffId)}
+                                className="accent-accent shrink-0"
+                              />
+                            )}
                             <span
                               className={`flex min-w-0 flex-wrap items-center gap-1.5 ${active ? 'text-content' : 'text-content-muted'}`}
                             >
@@ -1899,25 +1908,16 @@ export function DamageCalculatorBrowser({
                               <span className="font-mono">{p.label}</span>
                               <span className="text-content-subtle text-2xs">
                                 {p.cond ? `— ${p.cond}` : ''}
-                                {p.maxStacks !== undefined
-                                  ? ` ${vars(L.context.stackMax, { n: p.maxStacks })}`
+                                {stacks !== undefined
+                                  ? ` ${vars(L.context.stackMax, { n: stacks })}`
                                   : ''}
                               </span>
                             </span>
-                            {p.maxStacks !== undefined ? (
+                            {stacks !== undefined && (
                               <StackField
-                                value={n}
-                                max={p.maxStacks}
+                                value={stackDecls[p.buffId] ?? 0}
+                                max={stacks}
                                 onChange={(next) => declareStacks(p.buffId, next)}
-                              />
-                            ) : (
-                              <input
-                                type="checkbox"
-                                checked={active}
-                                // Rempli par une chip : rien à déclarer.
-                                disabled={active && !declared}
-                                onChange={() => toggleFx(setMetConds, p.buffId)}
-                                className="accent-accent shrink-0"
                               />
                             )}
                           </label>
@@ -1963,7 +1963,11 @@ export function DamageCalculatorBrowser({
                                 </span>
                               )}
                               <span className="text-content-subtle text-2xs flex items-center gap-1">
-                                —{d.targetClass && (L.context.classNames[d.targetClass] ?? '')}
+                                <span>
+                                  —
+                                  {d.targetClass &&
+                                    ` ${L.context.classNames[d.targetClass] ?? d.targetClass}`}
+                                </span>
                                 {eff.ref && <EffectRefTag r={eff.ref} />}
                                 {eff.what}
                                 <span className="font-mono">{eff.amount}</span>
