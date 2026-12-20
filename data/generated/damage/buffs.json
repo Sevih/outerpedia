@@ -2786,7 +2786,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 17
+        "tooltipId": 17,
+        "noIcon": true
       }
     ],
     "2000008_chain_1_1": [
@@ -26162,7 +26163,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2100076
+        "tooltipId": 2100076,
+        "noIcon": true
       }
     ],
     "2000076_3_1": [
@@ -27392,7 +27394,8 @@
         "removeType": "ON_SKILL_FINISH",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2000079
+        "tooltipId": 2000079,
+        "noIcon": true
       }
     ],
     "2000079_2_8": [
@@ -34825,7 +34828,8 @@
         "removeType": "ON_SKILL_FINISH",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2000097
+        "tooltipId": 2000097,
+        "noIcon": true
       }
     ],
     "2000097_1_2": [
@@ -34844,7 +34848,8 @@
         "removeType": "ON_SKILL_FINISH",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2000097
+        "tooltipId": 2000097,
+        "noIcon": true
       }
     ],
     "2000097_1_3": [
@@ -35070,7 +35075,8 @@
         "turnDuration": -1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2100097
+        "tooltipId": 2100097,
+        "noIcon": true
       }
     ],
     "2000097_2_5": [
@@ -35089,7 +35095,8 @@
         "turnDuration": -1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2100097
+        "tooltipId": 2100097,
+        "noIcon": true
       }
     ],
     "2000097_3_1": [
@@ -36864,7 +36871,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2100102
+        "tooltipId": 2100102,
+        "noIcon": true
       }
     ],
     "2000102_2_4": [
@@ -36882,7 +36890,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2100102
+        "tooltipId": 2100102,
+        "noIcon": true
       }
     ],
     "2000102_2_5": [
@@ -38176,7 +38185,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2000106
+        "tooltipId": 2000106,
+        "noIcon": true
       }
     ],
     "2000106_2_2": [
@@ -38387,7 +38397,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2100106
+        "tooltipId": 2100106,
+        "noIcon": true
       }
     ],
     "2000106_3_3": [
@@ -44817,7 +44828,8 @@
         "removeType": "ON_SKILL_FINISH",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2000121
+        "tooltipId": 2000121,
+        "noIcon": true
       }
     ],
     "2000121_1_3": [
@@ -44836,7 +44848,8 @@
         "removeType": "ON_SKILL_FINISH",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2000121
+        "tooltipId": 2000121,
+        "noIcon": true
       }
     ],
     "2000121_1_4": [
@@ -44918,7 +44931,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2100121
+        "tooltipId": 2100121,
+        "noIcon": true
       }
     ],
     "2000121_2_2": [
@@ -45836,7 +45850,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000124
+        "tooltipId": 2000124,
+        "noIcon": true
       },
       {
         "level": 3,
@@ -45853,7 +45868,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000124
+        "tooltipId": 2000124,
+        "noIcon": true
       },
       {
         "level": 5,
@@ -45870,7 +45886,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000124
+        "tooltipId": 2000124,
+        "noIcon": true
       }
     ],
     "2000124_1_2": [
@@ -46040,7 +46057,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000124
+        "tooltipId": 2000124,
+        "noIcon": true
       }
     ],
     "2000124_2_3": [
@@ -46092,7 +46110,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000124
+        "tooltipId": 2000124,
+        "noIcon": true
       }
     ],
     "2000124_2_6": [
@@ -46301,7 +46320,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000124
+        "tooltipId": 2000124,
+        "noIcon": true
       }
     ],
     "2000124_U_2_2": [
@@ -46403,7 +46423,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000125
+        "tooltipId": 2000125,
+        "noIcon": true
       },
       {
         "level": 3,
@@ -46420,7 +46441,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000125
+        "tooltipId": 2000125,
+        "noIcon": true
       },
       {
         "level": 5,
@@ -46437,7 +46459,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000125
+        "tooltipId": 2000125,
+        "noIcon": true
       }
     ],
     "2000125_1_2": [
@@ -46589,7 +46612,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000125
+        "tooltipId": 2000125,
+        "noIcon": true
       }
     ],
     "2000125_2_2": [
@@ -46644,7 +46668,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000125
+        "tooltipId": 2000125,
+        "noIcon": true
       }
     ],
     "2000125_3_2": [
@@ -46732,7 +46757,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000125
+        "tooltipId": 2000125,
+        "noIcon": true
       }
     ],
     "2000125_backup_1_1_2": [
@@ -46783,7 +46809,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000125
+        "tooltipId": 2000125,
+        "noIcon": true
       }
     ],
     "2000125_u_2": [
@@ -47492,7 +47519,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2700003
+        "tooltipId": 2700003,
+        "noIcon": true
       }
     ],
     "2700003_1_1": [
@@ -53410,7 +53438,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11010
+        "tooltipId": 11010,
+        "noIcon": true
       }
     ],
     "4014005_4_7": [
@@ -55732,7 +55761,8 @@
         "isIdOverlap": true,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 4044006
+        "tooltipId": 4044006,
+        "noIcon": true
       }
     ],
     "4044006_12_3": [
@@ -56162,7 +56192,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40440081
+        "tooltipId": 40440081,
+        "noIcon": true
       }
     ],
     "4044008_4_3": [
@@ -56196,7 +56227,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40440082
+        "tooltipId": 40440082,
+        "noIcon": true
       }
     ],
     "4044008_4_5": [
@@ -62135,7 +62167,8 @@
         "isIdOverlap": true,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40860153
+        "tooltipId": 40860153,
+        "noIcon": true
       }
     ],
     "4086013_4_10_2": [
@@ -62193,7 +62226,8 @@
         "isIdOverlap": true,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40860153
+        "tooltipId": 40860153,
+        "noIcon": true
       }
     ],
     "4086013_4_11_2": [
@@ -62251,7 +62285,8 @@
         "isIdOverlap": true,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40860153
+        "tooltipId": 40860153,
+        "noIcon": true
       }
     ],
     "4086013_4_12_2": [
@@ -62309,7 +62344,8 @@
         "isIdOverlap": true,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40860153
+        "tooltipId": 40860153,
+        "noIcon": true
       }
     ],
     "4086013_4_13_2": [
@@ -62452,7 +62488,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 40860138
+        "tooltipId": 40860138,
+        "noIcon": true
       }
     ],
     "4086013_4_2": [
@@ -62610,7 +62647,8 @@
         "isIdOverlap": true,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40860153
+        "tooltipId": 40860153,
+        "noIcon": true
       }
     ],
     "4086013_4_9_2": [
@@ -62698,7 +62736,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 40860138
+        "tooltipId": 40860138,
+        "noIcon": true
       }
     ],
     "4086013_5_12": [
@@ -62734,7 +62773,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 40860139
+        "tooltipId": 40860139,
+        "noIcon": true
       }
     ],
     "4086013_5_1_1": [
@@ -62756,7 +62796,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40860151
+        "tooltipId": 40860151,
+        "noIcon": true
       }
     ],
     "4086013_5_2": [
@@ -62796,7 +62837,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40860152
+        "tooltipId": 40860152,
+        "noIcon": true
       }
     ],
     "4086013_5_3": [
@@ -63575,7 +63617,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 40860148
+        "tooltipId": 40860148,
+        "noIcon": true
       }
     ],
     "4086014_5_12": [
@@ -63611,7 +63654,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 40860149
+        "tooltipId": 40860149,
+        "noIcon": true
       }
     ],
     "4086014_5_13": [
@@ -63707,7 +63751,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40860161
+        "tooltipId": 40860161,
+        "noIcon": true
       }
     ],
     "4086014_5_2": [
@@ -63747,7 +63792,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40860162
+        "tooltipId": 40860162,
+        "noIcon": true
       }
     ],
     "4086014_5_3": [
@@ -64390,7 +64436,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11010
+        "tooltipId": 11010,
+        "noIcon": true
       }
     ],
     "4086019_6_6_2": [
@@ -64641,7 +64688,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 4086025
+        "tooltipId": 4086025,
+        "noIcon": true
       }
     ],
     "4086025_13_3": [
@@ -65974,7 +66022,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 11010
+        "tooltipId": 11010,
+        "noIcon": true
       }
     ],
     "4086032_1_3": [
@@ -66067,7 +66116,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 11010
+        "tooltipId": 11010,
+        "noIcon": true
       }
     ],
     "4086032_3_4": [
@@ -68928,7 +68978,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 4510277
+        "tooltipId": 4510277,
+        "noIcon": true
       }
     ],
     "4500277_4_2": [
@@ -68981,7 +69032,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 4510277
+        "tooltipId": 4510277,
+        "noIcon": true
       }
     ],
     "4500277_4_6": [
@@ -68999,7 +69051,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 4520277
+        "tooltipId": 4520277,
+        "noIcon": true
       }
     ],
     "4500277_5_1": [
@@ -69864,7 +69917,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 8
+        "tooltipId": 8,
+        "noIcon": true
       }
     ],
     "4500350_4_5": [
@@ -69883,7 +69937,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 8
+        "tooltipId": 8,
+        "noIcon": true
       }
     ],
     "4500350_5_1": [
@@ -76968,7 +77023,8 @@
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 2100095
+        "tooltipId": 2100095,
+        "noIcon": true
       }
     ],
     "BID_CEQUIP_2000095_ADD": [
@@ -76986,7 +77042,8 @@
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 2200095
+        "tooltipId": 2200095,
+        "noIcon": true
       }
     ],
     "BID_CEQUIP_2000096": [
@@ -77950,7 +78007,8 @@
         "removeOnCasterDie": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 2100114
+        "tooltipId": 2100114,
+        "noIcon": true
       }
     ],
     "BID_CEQUIP_2000114_ADD_2": [
@@ -78406,7 +78464,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000129
+        "tooltipId": 2000129,
+        "noIcon": true
       }
     ],
     "BID_CEQUIP_2700003": [
@@ -108483,7 +108542,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 4089003
+        "tooltipId": 4089003,
+        "noIcon": true
       }
     ],
     "Singularity_equip_dmg_common_1": [
@@ -120646,7 +120706,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11011
+        "tooltipId": 11011,
+        "noIcon": true
       }
     ],
     "common_check_buff_cct_defender": [
@@ -120663,7 +120724,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11010
+        "tooltipId": 11010,
+        "noIcon": true
       }
     ],
     "common_check_buff_cct_mage": [
@@ -120680,7 +120742,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11013
+        "tooltipId": 11013,
+        "noIcon": true
       }
     ],
     "common_check_buff_cct_priest": [
@@ -120697,7 +120760,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11014
+        "tooltipId": 11014,
+        "noIcon": true
       }
     ],
     "common_check_buff_cct_ranger": [
@@ -120714,7 +120778,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11012
+        "tooltipId": 11012,
+        "noIcon": true
       }
     ],
     "common_check_buff_cet_fire": [
@@ -120733,7 +120798,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11002
+        "tooltipId": 11002,
+        "noIcon": true
       }
     ],
     "common_check_buff_cet_water": [
@@ -120752,7 +120818,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11001
+        "tooltipId": 11001,
+        "noIcon": true
       }
     ],
     "common_check_unify_element": [
@@ -124448,7 +124515,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 40013041
+        "tooltipId": 40013041,
+        "noIcon": true
       }
     ],
     "common_monster_buff_98_2_2": [
@@ -124467,7 +124535,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 40013042
+        "tooltipId": 40013042,
+        "noIcon": true
       }
     ],
     "common_monster_buff_98_2_3": [
@@ -124486,7 +124555,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 40013043
+        "tooltipId": 40013043,
+        "noIcon": true
       }
     ],
     "common_monster_buff_98_2_4": [
@@ -124505,7 +124575,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 40013044
+        "tooltipId": 40013044,
+        "noIcon": true
       }
     ],
     "common_monster_buff_98_3": [
@@ -125529,7 +125600,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 4089002
+        "tooltipId": 4089002,
+        "noIcon": true
       }
     ],
     "common_monster_passive_true_dmg": [
@@ -128691,7 +128763,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 4044027
+        "tooltipId": 4044027,
+        "noIcon": true
       }
     ],
     "event_monster_buff_443": [
@@ -129024,7 +129097,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11114
+        "tooltipId": 11114,
+        "noIcon": true
       }
     ],
     "event_monster_buff_472": [
@@ -131354,7 +131428,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 4000000
+        "tooltipId": 4000000,
+        "noIcon": true
       }
     ],
     "geis_dmg_dark": [
@@ -141829,7 +141904,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 4044017
+        "tooltipId": 4044017,
+        "noIcon": true
       }
     ],
     "new_guild_raid_32": [
@@ -142788,7 +142864,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 11010
+        "tooltipId": 11010,
+        "noIcon": true
       }
     ],
     "singularity_passive_ks_a_2": [
@@ -142826,7 +142903,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11010
+        "tooltipId": 11010,
+        "noIcon": true
       }
     ],
     "singularity_passive_ks_a_3": [
@@ -155143,7 +155221,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 11010
+        "tooltipId": 11010,
+        "noIcon": true
       }
     ],
     "tower_element_52779": [
@@ -155164,7 +155243,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 11011
+        "tooltipId": 11011,
+        "noIcon": true
       }
     ],
     "tower_element_52780": [
@@ -155185,7 +155265,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 11012
+        "tooltipId": 11012,
+        "noIcon": true
       }
     ],
     "tower_element_52780_1": [
@@ -155228,7 +155309,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 11013
+        "tooltipId": 11013,
+        "noIcon": true
       }
     ],
     "tower_element_52781_1": [
@@ -155271,7 +155353,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 11014
+        "tooltipId": 11014,
+        "noIcon": true
       }
     ],
     "tower_element_52782_1": [
@@ -163690,7 +163773,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "additiveAttack": true,
-        "tooltipId": 40103020
+        "tooltipId": 40103020,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000052_4_6": [
@@ -163762,7 +163846,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "additiveAttack": true,
-        "tooltipId": 401030201
+        "tooltipId": 401030201,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000052_4_9": [
@@ -163797,7 +163882,8 @@
         "createType": "ON_BREAK",
         "turnDuration": -1,
         "additiveAttack": true,
-        "tooltipId": 40103020
+        "tooltipId": 40103020,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000052_6_1": [
@@ -163954,7 +164040,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40103017
+        "tooltipId": 40103017,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000053_4_2": [
@@ -163990,7 +164077,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40790021
+        "tooltipId": 40790021,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000053_4_3": [
@@ -164030,7 +164118,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40103017
+        "tooltipId": 40103017,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000053_5_2": [
@@ -164107,7 +164196,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40103017
+        "tooltipId": 40103017,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000053_6_3": [
@@ -164329,7 +164419,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40790021
+        "tooltipId": 40790021,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000063_4_2": [
@@ -164997,7 +165088,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "additiveAttack": true,
-        "tooltipId": 40103021
+        "tooltipId": 40103021,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000069_4_4": [
@@ -165053,7 +165145,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "additiveAttack": true,
-        "tooltipId": 401030201
+        "tooltipId": 401030201,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000069_5_1": [
@@ -165068,7 +165161,8 @@
         "createType": "ON_BREAK",
         "turnDuration": -1,
         "additiveAttack": true,
-        "tooltipId": 40103021
+        "tooltipId": 40103021,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000069_6_1": [
@@ -165144,7 +165238,8 @@
         "isIdOverlap": true,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 401030051
+        "tooltipId": 401030051,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000073_2_2": [
@@ -165267,7 +165362,8 @@
         "isIdOverlap": true,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 401030052
+        "tooltipId": 401030052,
+        "noIcon": true
       }
     ],
     "tower_very_hard_boss_2000073_4_2": [
@@ -167194,7 +167290,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40103056
+        "tooltipId": 40103056,
+        "noIcon": true
       }
     ],
     "tower_very_hard_monster_2000070_4_2": [
@@ -167215,7 +167312,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40103056
+        "tooltipId": 40103056,
+        "noIcon": true
       }
     ],
     "tower_very_hard_monster_2000070_4_3": [
@@ -167230,7 +167328,8 @@
         "createType": "SKILL_FINISH",
         "removeType": "IMMEDIATELY",
         "additiveAttack": true,
-        "tooltipId": 40103020
+        "tooltipId": 40103020,
+        "noIcon": true
       }
     ],
     "tower_very_hard_monster_2000071_1_1": [
@@ -167555,7 +167654,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40103057
+        "tooltipId": 40103057,
+        "noIcon": true
       }
     ],
     "tower_very_hard_monster_2000077_4_2": [
@@ -167576,7 +167676,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40103057
+        "tooltipId": 40103057,
+        "noIcon": true
       }
     ],
     "tower_very_hard_monster_2000079_1_1": [
@@ -167907,7 +168008,8 @@
         "isIdOverlap": true,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 40790021
+        "tooltipId": 40790021,
+        "noIcon": true
       }
     ],
     "tower_very_hard_monster_core_4_2": [
@@ -168563,7 +168665,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2100100
+        "tooltipId": 2100100,
+        "noIcon": true
       }
     ],
     "trancendent_8_2000100_1_2": [
@@ -168633,7 +168736,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2200100
+        "tooltipId": 2200100,
+        "noIcon": true
       }
     ],
     "trancendent_8_2000100_3_1": [
@@ -168688,7 +168792,8 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 11014
+        "tooltipId": 11014,
+        "noIcon": true
       }
     ],
     "trancendent_8_2000102_1": [
@@ -168835,7 +168940,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2200106
+        "tooltipId": 2200106,
+        "noIcon": true
       }
     ],
     "trancendent_8_2000106_2_2": [
@@ -168853,7 +168959,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2200106
+        "tooltipId": 2200106,
+        "noIcon": true
       }
     ],
     "trancendent_8_2000106_3_1": [
@@ -168941,7 +169048,8 @@
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
         "additiveAttack": true,
-        "tooltipId": 2300106
+        "tooltipId": 2300106,
+        "noIcon": true
       }
     ],
     "trancendent_8_2000109_1_1": [
@@ -169159,7 +169267,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000111
+        "tooltipId": 2000111,
+        "noIcon": true
       }
     ],
     "trancendent_8_2000111_3_1": [
@@ -169495,7 +169604,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000124
+        "tooltipId": 2000124,
+        "noIcon": true
       }
     ],
     "trancendent_8_2000124_3_2": [
@@ -169604,7 +169714,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000125
+        "tooltipId": 2000125,
+        "noIcon": true
       }
     ],
     "trancendent_8_2000129_1": [
@@ -169963,7 +170074,8 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 2000091
+        "tooltipId": 2000091,
+        "noIcon": true
       }
     ],
     "trancendent_8_allrange_dmgreduce": [

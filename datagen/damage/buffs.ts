@@ -74,6 +74,10 @@ export interface DamageBuffLevel {
    *  icône et description (ex. lignes DoT du résultat). Pas un champ visuel :
    *  c'est la clé de résolution, le visuel vit dans le glossaire. */
   tooltipId?: number;
+  /** Une infobulle (`tooltipId`) mais AUCUNE icône : le joueur ne le voit pas
+   *  au-dessus du personnage, alors que `GetBuffCount` du client le compte (sauf
+   *  `NEUTRAL` et `NEUTRAL2`, jamais comptés, icône ou pas). */
+  noIcon?: true;
 }
 
 /**
@@ -158,6 +162,7 @@ function buffLevel(r: Row): DamageBuffLevel {
     ...opt(bool(r.IsIgnoreImmune), 'isIgnoreImmune', true),
     ...opt(bool(r.IsIgnoreResist), 'isIgnoreResist', true),
     ...opt(!!r.ToolTipID && r.ToolTipID !== '0', 'tooltipId', num(r.ToolTipID)),
+    ...opt(!!r.ToolTipID && r.ToolTipID !== '0' && !r.IconName, 'noIcon', true),
   };
 }
 

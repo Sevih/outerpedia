@@ -677,6 +677,14 @@ describe('damage/growth.json — canaux de CalcFinalStat', () => {
     expect(valueAt5('1005')).toMatchObject({ stat: 'ST_PIERCE_POWER_RATE', value: 100 });
   });
 
+  it('noIcon : une infobulle sans icône, compté par le client sans être vu', () => {
+    for (const l of buffsFile.buffs['BID_CEQUIP_2000129_ADD'])
+      expect(l).toMatchObject({ noIcon: true, tooltipId: expect.any(Number) });
+    expect(buffsFile.buffs['2000130_1_1'][0].noIcon).toBeUndefined();
+    for (const [id, levels] of Object.entries(buffsFile.buffs))
+      for (const l of levels) if (l.noIcon) expect(l.tooltipId, id).toBeDefined();
+  });
+
   it('Astral Prisms : les lignes de buff valent celles du wiki, trois niveaux chacune', () => {
     const wiki = Object.entries(astralPrismsData.buffs);
     expect(wiki.length).toBeGreaterThan(0);
