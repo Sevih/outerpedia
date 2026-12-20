@@ -387,6 +387,14 @@ const COSTS: Shape = { arr: { obj: { id: '*', count: '*' } } };
 const CHEST_ITEMS: Shape = { arr: { obj: { id: '*', min: '*', max: '*' } } };
 const CHEST_ASSETS: Shape = { arr: { obj: { type: '*', min: '*', max: '*' } } };
 
+/** Les deux familles de `damage-nodes.json`. */
+const DAMAGE_NODES: Shape = {
+  rec: {
+    obj: { values: '*' },
+    opt: { hero: { obj: {}, opt: { element: '*', class: '*' } }, when: '*' },
+  },
+};
+
 /** Entrée commune de `kitPen` et `eePen`. */
 const PEN_SHAPE: { obj: Record<string, Shape>; opt: Record<string, Shape> } = {
   obj: { id: '*', value: '*' },
@@ -477,6 +485,9 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         // Ajout 20/12/2026 (règle (a), `schema` inchangé).
         kitPen: { arr: { obj: PEN_SHAPE.obj, opt: { ...PEN_SHAPE.opt, minStars: '*' } } },
         eePen: { arr: { obj: { ...PEN_SHAPE.obj, levelThreshold: '*' }, opt: PEN_SHAPE.opt } },
+        // Ajout 20/12/2026 (règle (a), `schema` inchangé).
+        trust: { obj: { stat: '*', steps: '*' } },
+        giftInfusion: '*',
         noCrit: '*',
         bestSkill: { obj: { slot: '*', factor: '*' }, opt: { burst: '*', unresolvedHits: '*' } },
         // Ajout C28 (règle (a), `schema` inchangé).
@@ -618,6 +629,13 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
   },
   'personal-gift.json': {
     obj: { byNode: { rec: { obj: { source: '*', levels: '*' } } } },
+  },
+  // Ajout 20/12/2026 (`schema` inchangé), attend sa promotion.
+  'damage-nodes.json': {
+    obj: {
+      geas: DAMAGE_NODES,
+      personalGift: DAMAGE_NODES,
+    },
   },
   'chaos-module-options.json': {
     rec: {
@@ -840,7 +858,7 @@ const SHAPE_RULE =
  * absents du committé sans casser le test, vérifiés dès qu'ils y sont ; l'entrée
  * part une fois le fichier committé. Vide quand rien n'attend.
  */
-const AWAITING_PROMOTION = new Set<string>();
+const AWAITING_PROMOTION = new Set<string>(['damage-nodes.json']);
 
 describe('moduleOptionGradeOf — rang d’une option de Chaos Module (R-113)', () => {
   it('lit OptionGrade, pas Level : un Rare de niveau 1 rend le rang 6 (A)', () => {

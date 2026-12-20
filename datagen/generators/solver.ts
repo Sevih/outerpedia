@@ -157,6 +157,15 @@
  * Pénétration posée au lancement d'une attaque, `characters.json` › `kitPen` et
  * `eePen` (20/12/2026, `schema` inchangé ; absent = aucune) : ‰ à ajouter à la PEN de
  * la fiche pour les attaques servies, cf. `solver-launch-pen.ts`.
+ * Affinité, `characters.json` › `trust` (20/12/2026, `schema` inchangé ; absent =
+ * aucune) : `stat` (clé du contrat), `steps` = [niveau d'affinité requis, plat ajouté
+ * EN COMBAT], les paliers atteints s'ajoutent. Hors fiche, multiplié par les taux de
+ * combat ; rien en PvP ni en Monad Gate.
+ * Gift Infusion, `characters.json` › `giftInfusion` (20/12/2026, `schema` inchangé ;
+ * absent = le héros n'en a pas) : ‰ de DMG Increase, hors fiche, pour le SEUL héros
+ * choisi du jour ; rien en PvP.
+ * `damage-nodes.json` (ajout 20/12/2026, `schema` inchangé) = les nœuds geas et
+ * Personal Gift qui s'ajoutent au taux de dégâts, cf. `solver-damage-nodes.ts`.
  * Règles que gear-solver recopiait à la main, émises depuis B62 (ajouts, `schema`
  * inchangé ; le build jette quand la table ne porte plus ce qu'elles supposent) :
  *   - `enhance.json` › `gemSlots` = emplacements de gemme d'un talisman ou d'un
@@ -238,9 +247,11 @@ import {
   type KitBonus,
   type ScalingSkill,
 } from '../lib/kit-scaling';
-import { missingStatKeys, statKeysFile } from '../lib/stat-keys';
-import { buildDamageCharacters } from '../damage/characters';
+import { missingStatKeys, STAT_KEYS, statKeysFile } from '../lib/stat-keys';
+import { buildDamageCharacters, type DamageTrustLine } from '../damage/characters';
+import { buildDamageGrowth } from '../damage/growth';
 import { bestSkillOf } from './solver-best-skill';
+import { buildDamageNodes } from './solver-damage-nodes';
 import { rotationOf } from './solver-rotation';
 import { buildBossTargets } from './solver-boss-targets';
 import { buildEffectGlossary } from '../lib/effects';
@@ -666,6 +677,19 @@ export function reforgeBudgets(
     }
   }
   return { countByStar: { ...REFORGE_COUNT_BY_STAR }, ascendedBonus };
+}
+
+/** Ligne de `trust-buffs.json`. */
+interface TrustBuffRow {
+  stat: string;
+  apply: string;
+  value: number;
+}
+
+/** `characters.json` › `trust`. */
+interface HeroTrust {
+  stat: string;
+  steps: [level: number, flat: number][];
 }
 
 /**
@@ -1594,6 +1618,9 @@ export function buildSolver(inputs: {
   // ---- boss-targets : boss comme cible de dégâts (ajout 20/12/2026) ----
   emit('boss-targets.json', buildBossTargets(singularity));
 
+  // ---- damage-nodes : nœuds qui s'ajoutent au taux de dégâts (ajout 20/12/2026) ----
+  emit('damage-nodes.json', buildDamageNodes(buildDamageGrowth(), loadBuffIndex()));
+
   // ---- hero-growth + chests : suivi de progression des héros (ajout 17/12/2026) ----
   const heroGrowth = buildSolverHeroGrowth({
     growth: buildHeroGrowth({ catalog: inputs.catalog }),
@@ -1779,6 +1806,25 @@ export function buildSolver(inputs: {
       return effect.name.en;
     },
   };
+  // trust : une seule stat par perso, en plat (`trust-buffs.json`).
+  const trustBuffById = new Map(trustBuffs.map((b) => [b.buffId, b as TrustBuffRow]));
+  const trustOf = (id: string, lines: DamageTrustLine[]): HeroTrust => {
+    const rows = lines.map((l) => ({ level: l.level, buff: trustBuffById.get(l.buffId) }));
+    const st = rows[0].buff?.stat;
+    const stat = STAT_KEYS[st ?? '']?.OAT_ADD;
+    const steps = rows.map(({ level, buff }): [number, number] => {
+      if (!stat || buff?.stat !== st || buff?.apply !== 'OAT_ADD')
+        throw new Error(`solver : affinité de ${id}, palier ${level} non prévu`);
+      return [level, buff.value];
+    });
+    return { stat, steps };
+  };
+  const giftInfusionOf = (buffId: string): number => {
+    const b = buffRowAtLevel(kitTables.buffs, buffId, 1);
+    if (b?.StatType !== 'ST_DMG_BOOST' || b.ApplyingType !== 'OAT_ADD' || b.TargetType !== 'ME')
+      throw new Error(`solver : Gift Infusion ${buffId} non prévue`);
+    return Number(b.Value);
+  };
   const eePenOf = eePens(itemTemplet, specialOptRows, (id) => damage.characters[id], penTables);
 
   // Étoile de base d'un Core Fusion : celle de son ORIGINE — le client y lit
@@ -1820,6 +1866,8 @@ export function buildSolver(inputs: {
         )
       : [];
     const eePen = eePenOf.get(c.ID);
+    const giftInfusion = dmgChar?.dailyGiftBuffId && giftInfusionOf(dmgChar.dailyGiftBuffId);
+    const trust = dmgChar?.trust && trustOf(c.ID, dmgChar.trust);
     const liked = trustById.get(c.ID)?.PresentTypeLike;
     characters[c.ID] = {
       name: textChar.get(c.NameID ?? '') ?? null,
@@ -1836,6 +1884,8 @@ export function buildSolver(inputs: {
       ...(teamPassives.length ? { teamPassives } : {}),
       ...(kitPen.length ? { kitPen } : {}),
       ...(eePen ? { eePen } : {}),
+      ...(trust ? { trust } : {}),
+      ...(giftInfusion ? { giftInfusion } : {}),
       ...(bestSkill ? { bestSkill } : {}),
       ...(rotation ? { rotation } : {}),
     };
