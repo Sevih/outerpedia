@@ -101,3 +101,36 @@ describe('damageScalingOf — formes de combat', () => {
     expect(scaling['2000129']?.bonusStats).toContain('speed');
   });
 });
+
+describe("damageScalingOf — stats lues par l'EE", () => {
+  const kit: KitScalingTables = {
+    levelsBySkill: new Map([['1', [{ SkillID: '1', SkillLevel: '1', BuffID: 'spd' }]]]),
+    buffs: new Map([
+      [
+        'spd',
+        [
+          {
+            BuffID: 'spd',
+            Level: '1',
+            Type: 'BT_DMG_OWNER_STAT',
+            TargetType: 'ME',
+            StatType: 'ST_SPEED',
+            Value: '1000',
+          },
+        ],
+      ],
+    ]),
+    groups: new Map(),
+    formsByBase: new Map(),
+  };
+
+  it("l'EE seul suffit à demander la stat (Veronica)", () => {
+    expect(damageScalingOf({ ID: '2000037' }, kit, ['ST_HP'])).toEqual({ bonusStats: ['hp'] });
+  });
+
+  it("une stat lue par le kit ET l'EE n'apparaît qu'une fois (Cindy)", () => {
+    expect(damageScalingOf({ ID: '2000031', Skill_1: '1' }, kit, ['ST_SPEED'])).toEqual({
+      bonusStats: ['speed'],
+    });
+  });
+});
