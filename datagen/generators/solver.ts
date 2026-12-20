@@ -126,6 +126,31 @@
  *     d'EE requis comme `ee-passives.json` (1 = dès +0) ;
  *   - `skills`, des deux côtés = compétences servies (absent = toutes ; S1 à S3 =
  *     le skill de base seul ; `burst` = les trois états burst).
+ * Passifs donnés à l'équipe, `characters.json` › `teamPassives` (20/12/2026, `schema`
+ * inchangé ; absent = aucun), cf. `lib/team-passives.ts`. Tous permanents.
+ *   - Provenance et palier : `transcend` + `minStars` (clé de `transcendByStar`),
+ *     `skill` + `skill` + `level` (niveau de FUSION pour `fusion` ; `class` n'en a
+ *     pas), `ee` + `eeLevel` (0 ou 10). `minStars` / `level` absents = toujours ;
+ *   - REMPLACEMENT : deux lignes du même héros de mêmes `from`, `skill`, `effect`,
+ *     `ap`, `to`, `class`, `element`, `when` et `dualOnly` se remplacent, le plus
+ *     haut palier atteint l'emporte ; toutes les autres s'ajoutent, d'un héros à
+ *     l'autre aussi (le build jette si une table sort de cette règle) ;
+ *   - `value` = `Value` brute, en ‰, sauf `spd`, `eff`, `res` en `ap: add` (points) ;
+ *     `ap: rate` multiplie la stat (`m_nBuffValueRate`), `add` s'y ajoute ;
+ *   - `dmg_taken` : valeur POSITIVE = MOINS de dégâts subis (`BT_DMG_REDUCE`) ;
+ *     `dmg_red` = la stat de réduction (`ST_DMG_REDUCE_RATE`), positive de même ;
+ *   - `to` : `team` = porteur compris, `others` = sauf lui ; `class` / `element` =
+ *     receveurs servis, aux valeurs de `cls` / `element` ;
+ *   - `inSheet` = déjà compté dans la fiche du porteur, jamais dans celle des
+ *     autres ; n'accompagne jamais `to: others` ;
+ *   - `when`, liste fermée : `target_burned`, `target_bleeding`, `target_poisoned`
+ *     (la cible porte l'état), `owner_barrier`, `owner_def_up` (le receveur le
+ *     porte), `hit_by_aoe`, `hit_by_counter` (coup subi), `bearer_stacks` (stacks
+ *     du porteur) ;
+ *   - `dualOnly` = Dual Attacks seulement ; `endsOnDeath` = perdu à la mort du
+ *     porteur (absent = reste).
+ *   Écartés : PV perdus du porteur (Mero), débuffs de la cible (Ember), compteur de
+ *   Kuro, dégâts de break.
  * Règles que gear-solver recopiait à la main, émises depuis B62 (ajouts, `schema`
  * inchangé ; le build jette quand la table ne porte plus ce qu'elles supposent) :
  *   - `enhance.json` › `gemSlots` = emplacements de gemme d'un talisman ou d'un
@@ -200,6 +225,7 @@ import { cetOfValue } from '../lib/enums';
 import { assetTypeNames } from '../lib/dump';
 import { loadTextIndex, resolveText } from '../lib/text';
 import { eeScalings } from '../lib/ee-scaling';
+import { teamPassiveReader } from '../lib/team-passives';
 import {
   kitScaling,
   loadKitScalingTables,
@@ -1631,14 +1657,45 @@ export function buildSolver(inputs: {
       if (!key) throw new Error(`solver : EE de ${id}, stat de dégâts sans clé (${stat})`);
       return { stat: key, ...rest };
     });
+  // teamPassives : cf. lib/team-passives.ts. Un passif de Core Fusion suit le
+  // niveau de FUSION, dont `Skill_23_Level` donne le niveau du passif.
+  const teamPassivesOf = teamPassiveReader({
+    levelsBySkill: kitTables.levelsBySkill,
+    buffs: kitTables.buffs,
+    groups: kitTables.groups,
+    items: itemTemplet,
+    options: specialOptRows,
+  });
+  const fusionLevels = loadTable('CharacterFusionLevelTemplet');
+  function firstOf(values: number[], what: string): number {
+    if (!values.length) throw new Error(`solver : teamPassives, ${what} sans palier connu`);
+    return Math.min(...values);
+  }
+  function teamPassivesField(c: Row) {
+    const group = fusionTemplet.find((r) => r.ChangeCharID === c.ID)?.FusionGroupID;
+    return teamPassivesOf(
+      c,
+      (level) => firstOf(starsOfSkill8(c.ID, level), `${c.ID} Skill_8 niveau ${level}`),
+      (level) =>
+        firstOf(
+          fusionLevels
+            .filter((r) => r.FusionGroupID === group && Number(r.Skill_23_Level) >= level)
+            .map((r) => Number(r.FusionLevel)),
+          `${c.ID} Skill_23 niveau ${level}`,
+        ),
+    );
+  }
   const ALL_SKILL_COLS = Array.from({ length: 23 }, (_, i) => `Skill_${i + 1}`);
   // Palier de transcendance (clé de `transcendByStar`) qui débloque un niveau de
   // Skill_8. Un buff conditionné au niveau d'un AUTRE skill jette : le contrat
   // n'a pas de champ pour le dire (aucun cas au 20/12/2026).
-  function minStarsOf(id: string, from: NonNullable<KitBonus['from']>): number {
-    const stars = Object.entries(ingredientsResult.characters[id]?.transcendByStar ?? {})
-      .filter(([, t]) => from.col === 'Skill_8' && t.skillLevel >= from.level)
+  function starsOfSkill8(id: string, level: number): number[] {
+    return Object.entries(ingredientsResult.characters[id]?.transcendByStar ?? {})
+      .filter(([, t]) => t.skillLevel >= level)
       .map(([star]) => Number(star));
+  }
+  function minStarsOf(id: string, from: NonNullable<KitBonus['from']>): number {
+    const stars = from.col === 'Skill_8' ? starsOfSkill8(id, from.level) : [];
     if (!stars.length)
       throw new Error(
         `solver : kitDmgSec de ${id} actif au niveau ${from.level} de ${from.col}, sans palier connu`,
@@ -1731,6 +1788,7 @@ export function buildSolver(inputs: {
     const rotation = dmgChar ? rotationOf(dmgChar, damage.skills) : undefined;
     if (!bestSkill) withoutBestSkill.push(c.ID);
     const eeDmgSec = eeDmgSecOf(c.ID);
+    const teamPassives = teamPassivesField(c);
     const liked = trustById.get(c.ID)?.PresentTypeLike;
     characters[c.ID] = {
       name: textChar.get(c.NameID ?? '') ?? null,
@@ -1744,6 +1802,7 @@ export function buildSolver(inputs: {
       ...(liked ? { gift: presentTypeOf(liked) } : {}),
       ...deriveDmgScaling(c),
       ...(eeDmgSec ? { eeDmgSec } : {}),
+      ...(teamPassives.length ? { teamPassives } : {}),
       ...(bestSkill ? { bestSkill } : {}),
       ...(rotation ? { rotation } : {}),
     };

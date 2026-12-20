@@ -442,6 +442,24 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         eeDmgSec: {
           arr: { obj: { stat: '*', ratio: '*', levelThreshold: '*' }, opt: { skills: '*' } },
         },
+        // Ajout 20/12/2026 (règle (a), `schema` inchangé).
+        teamPassives: {
+          arr: {
+            obj: { from: '*', effect: '*', ap: '*', value: '*', to: '*' },
+            opt: {
+              minStars: '*',
+              skill: '*',
+              level: '*',
+              eeLevel: '*',
+              class: '*',
+              element: '*',
+              when: '*',
+              dualOnly: '*',
+              inSheet: '*',
+              endsOnDeath: '*',
+            },
+          },
+        },
         noCrit: '*',
         bestSkill: { obj: { slot: '*', factor: '*' }, opt: { burst: '*', unresolvedHits: '*' } },
         // Ajout C28 (règle (a), `schema` inchangé).
