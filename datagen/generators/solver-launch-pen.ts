@@ -19,7 +19,10 @@
  *     d'élément, forcé compris (`advantage`) ; `singularity` : boss de Dimensional
  *     Singularity ; `irregular` : monstre Irregular ;
  *   - `state` = à déclarer par le joueur, libellés du calculateur du site ; un même
- *     état = un même texte (« Self has … » pour tout ce que le héros porte) ;
+ *     état = un même texte (« Self has … » pour tout ce que le héros porte). Un buff
+ *     que l'attaque pose à coup sûr sur le héros AVANT de frapper n'est pas à
+ *     déclarer : deux entrées de même `id`, sans attaque commune, l'une sans `state`
+ *     pour cette attaque, l'autre avec pour le reste (Rush et le S3 de Skadi, mesuré) ;
  *   - `minStars` (kit) = clé de `transcendByStar` ; `minFusion` (kit, Core Fusion) =
  *     niveau de fusion requis, absent = dès 1. Un même `id` à deux paliers : la plus
  *     forte des entrées ouvertes ; `levelThreshold` (EE) = niveau
@@ -294,6 +297,43 @@ export function kitPenOf(
     if (!slot) continue;
     for (const b of sk.levels.at(-1)?.buffIds ?? []) refs.set(b, [...(refs.get(b) ?? []), slot]);
   }
+  /**
+   * L'attaque pose-t-elle elle-même l'état que lit ce buff ? Le client crée les buffs
+   * de lancement dans l'ordre, ceux de l'attaque puis ceux des passifs, et vérifie
+   * chaque condition à la création (`CSkillManager.GetBuffList`, `CreateBuffList`) ;
+   * un buff permanent la vérifie au coup.
+   */
+  const selfPosed = (slot: LaunchSkill, b: Row): boolean =>
+    kit.some((sk) => {
+      if (SLOT_OF[sk.type] !== slot) return false;
+      const top = sk.levels.at(-1);
+      const ids = top?.buffIds ?? [];
+      const at = b.BuffCreateType === 'SKILL_START' ? ids.indexOf(b.BuffID) : -1;
+      return (at < 0 ? ids : ids.slice(0, at)).some((id) => {
+        const p = buffRowAtLevel(t.buffs, id, top!.level);
+        const callers = splitCsv(p?.CallerSkillType);
+        return (
+          p?.BuffCreateType === 'SKILL_START' &&
+          num(p.ToolTipID) === num(b.BuffConditionValue) &&
+          (p.BuffConditionType || 'NONE') === 'NONE' &&
+          num(p.CreateRate) === 1000 &&
+          (p.TargetType === 'ME' || p.TargetType === 'MY_TEAM') &&
+          (!callers.length || callers.includes('SKT_ALL') || callers.includes(sk.type))
+        );
+      });
+    });
+  const split = (pen: KitPen, level: number): KitPen[] => {
+    const b = buffRowAtLevel(t.buffs, pen.id, level);
+    if (!b || !pen.state || !/^(OWNER|CASTER)_HAS_BUFF$/.test(b.BuffConditionType)) return [pen];
+    const { state, skills = SLOTS, ...rest } = pen;
+    const sure = skills.filter((s) => selfPosed(s, b));
+    if (!sure.length) return [pen];
+    const others = skills.filter((s) => !sure.includes(s));
+    return [
+      { ...rest, ...(others.length || pen.skills ? { skills: sure } : {}) },
+      ...(others.length ? [{ ...rest, skills: others, state }] : []),
+    ];
+  };
   const out = new Map<string, KitPen>();
   const add = (pen: KitPen): void => {
     // Même buff sous deux conditions (Delta) : deux entrées ; mêmes faits : une.
@@ -323,7 +363,7 @@ export function kitPenOf(
           const facts = JSON.stringify(pens);
           if (before.get(b) === facts) continue;
           before.set(b, facts);
-          for (const pen of pens) add({ ...pen, ...tier });
+          for (const pen of pens) for (const p of split({ ...pen, ...tier }, l.level)) add(p);
         }
       });
       continue;
@@ -331,7 +371,8 @@ export function kitPenOf(
     if (!SLOT_OF[sk.type] && sk.type !== 'SKT_CLASS_PASSIVE') continue;
     const top = sk.levels.at(-1);
     for (const b of top?.buffIds ?? [])
-      for (const pen of launchPenOf(b, top!.level, refs.get(b), char, t, kind)) add(pen);
+      for (const pen of launchPenOf(b, top!.level, refs.get(b), char, t, kind))
+        for (const p of split(pen, top!.level)) add(p);
   }
   return [...out.values()];
 }

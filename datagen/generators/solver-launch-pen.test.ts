@@ -92,11 +92,14 @@ function read(pens: KitPen[], element: string, skill: LaunchSkill, s: Scenario):
 }
 
 /**
- * Deux écarts connus du moteur (signalés au site le 20/12/2026), tenus hors de la
+ * Écarts connus du moteur (signalés au site le 20/12/2026), tenus hors de la
  * comparaison des deux côtés : il ne lit pas les enfants d'un `BT_GROUP`, et prend
  * `TARGET_IS_BOSS` à 0 (« pas un boss ») pour « est un boss ».
  */
 const GAPS = new Set([
+  // PEN créée au lancement par la transcendance de Skadi : le moteur ne voit pas le Rush
+  // que le S3 vient de poser (site prévenu le 20/12/2026) ; témoin plus bas.
+  'trancendent_8_2000114_4',
   ...Object.values(buffsData.groups).flatMap((g) => g.buffIds),
   ...Object.entries(data.buffs.buffs)
     .filter(([, rows]) =>
@@ -258,13 +261,20 @@ describe.skipIf(!heroes)('kitPen, eePen, kitDmg, eeDmg — parité avec le calcu
   // Mesuré le 20/12/2026 (Harshna, Dimensional Singularity) : les trois ensemble.
   it('Skadi S3 : Rush, boss de Singularity et boss se cumulent ; avantage forcé partout', () => {
     const s3 = heroes!['2000114'].kitDmg!.filter((d) => d.skills?.join() === 'S3');
+    // Le S3 pose Rush avant de frapper : acquis, sans état à déclarer.
     expect(s3.map(({ value, target, state }) => [value, target ?? state])).toEqual([
-      [1000, { en: 'Self has Rush' }],
+      [1000, undefined],
       [500, { boss: true }],
       [1000, { irregular: true }],
       [1000, { singularity: true }],
     ]);
     expect(heroes!['2000114'].advantage).toEqual([{ id: '2000114_0_2' }]);
+    // Sa PEN de transcendance lit le même Rush : sûre au S3, à déclarer ailleurs.
+    const pen = { id: 'trancendent_8_2000114_4', value: 300, minStars: 9 };
+    expect(heroes!['2000114'].kitPen!.filter((p) => p.id === pen.id)).toEqual([
+      { ...pen, skills: ['S3'] },
+      { ...pen, skills: ['S1', 'S2', 'B1', 'B2', 'B3'], state: { en: 'Self has Rush' } },
+    ]);
   });
 
   it('un même état a un seul texte : jamais « Caster has »', () => {
