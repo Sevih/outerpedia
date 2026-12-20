@@ -16,8 +16,11 @@
  * nœuds dont un niveau pose un buff au LANCEMENT de l'attaque, pour le compte « par
  * buff de l'équipe » (`BT_DMG_OWNER_TEAM_BUFF` lit `GetBuffList` : tout buff non neutre
  * aux tours restants > 0, sans exiger d'infobulle ; règle du site, mesurée sur
- * H. Dianne). `buff` = BuffID sans son niveau (un même buff compte une fois),
- * `hero` et `when: advantage` comme ci-dessus. Retenus : `SKILL_START`, buff, sur le
+ * H. Dianne). `buff` = BuffID sans son niveau, `hero` et `when: advantage` comme
+ * ci-dessus. Le client ajoute un exemplaire par nœud pris
+ * (`GetAwakeningBuffTempletList`) : deux nœuds au même buff comptent deux fois s'il se
+ * cumule (`IsIDOverlap`, Awakening_Element_Dark_Light_ACCURACY : 67 et 69, 87 et 93),
+ * une fois sinon (Awakening_Element_Normal_ACCURACY, un seul nœud par élément). Retenus : `SKILL_START`, buff, sur le
  * héros, au moins un tour, sûr, pas `ON_HIT_OVER`, toutes attaques.
  *
  * Pas ici : les stats de fiche (`IOT_STAT`), les réductions de dégâts, les bonus
