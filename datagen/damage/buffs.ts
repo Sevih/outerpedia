@@ -103,6 +103,11 @@ export interface DamageBuffsData {
   groups: Record<string, DamageBuffGroup>;
   /** Paliers d'affinité (`TrustBuffTemplet`, ordre de la table) → `BuffID`. */
   trust: { id: string; buffId: string }[];
+  /** `ToolTipGroupTemplet` : groupe → `ToolTipID` membres. Une condition `*_HAS_BUFF`
+   *  lit sa valeur comme un groupe et cherche ses membres (`IsCheckHasBuff`). Seuls
+   *  les groupes qui ne se réduisent pas à leur propre id ; ailleurs, groupe = son id.
+   *  Absent d'un fichier antérieur au 20/12/2026. */
+  tooltipGroups?: Record<string, number[]>;
   /** Refs collectées mais ABSENTES de `BuffTemplet` (réfs mortes du jeu). */
   unresolved: string[];
 }
@@ -244,7 +249,28 @@ export function buildDamageBuffs(
     .map((t) => ({ id: t.ID, buffId: t.BuffID ?? '' }))
     .sort((a, b) => num(a.id) - num(b.id));
 
-  return { buffs, groups, trust, unresolved };
+  return {
+    buffs,
+    groups,
+    trust,
+    tooltipGroups: tooltipGroupsOf(loadTable('ToolTipGroupTemplet')),
+    unresolved,
+  };
+}
+
+/** Groupes de `ToolTipGroupTemplet` qui ne se réduisent pas à leur propre id. */
+export function tooltipGroupsOf(rows: Row[]): Record<string, number[]> {
+  const out: Record<string, number[]> = {};
+  for (const r of [...rows].sort((a, b) => num(a.ID) - num(b.ID))) {
+    const members = splitCsv(r.ToolTipMember ?? '').map((m) => {
+      if (!/^\d+$/.test(m))
+        throw new Error(`ToolTipGroupTemplet ${r.ID} : membre « ${m} » non numérique`);
+      return Number(m);
+    });
+    if (members.length === 1 && String(members[0]) === r.ID) continue;
+    out[r.ID] = members;
+  }
+  return out;
 }
 
 /** Types dont `Value` désigne un `BuffGroupTemplet` à poser. */
