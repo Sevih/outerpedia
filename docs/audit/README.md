@@ -16,6 +16,9 @@
 > - [damage-calculator.md](./damage-calculator.md) — calculateur de dégâts
 >   `src/lib/damage/` + `tools/_contents/damage-calculator/` (constats **D1–D5**,
 >   2026-08-07).
+> - [damage-calculator-inventaire.md](./damage-calculator-inventaire.md) — ce que
+>   le calculateur compte et ne compte pas, objet par objet, héros par héros, boss
+>   par boss, avec l'ordre de travail (2026-12-20).
 > - [plateforme.md](./plateforme.md) — socle public : routes API publiques,
 >   limitation de débit, socle de partage MySQL, couche d'accès aux données,
 >   i18n, `next.config.ts` (constats **S1–S9**, 2026-08-28). Un seul constat
