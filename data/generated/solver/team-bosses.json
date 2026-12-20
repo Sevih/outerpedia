@@ -2647,6 +2647,41 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pursuit-operation",
+      "name": "Pursuit Operation",
+      "icon": "ui/guides/CM_Irregular_Infiltrate",
+      "bosses": [
+        {
+          "id": "1",
+          "name": "Iron Stretcher",
+          "element": "fire",
+          "image": "ui/boss/MT_4013071",
+          "windows": []
+        },
+        {
+          "id": "2",
+          "name": "Blockbuster",
+          "element": "water",
+          "image": "ui/boss/MT_4013072",
+          "windows": []
+        },
+        {
+          "id": "3",
+          "name": "Mutated Wyvre",
+          "element": "light",
+          "image": "ui/boss/MT_4014003",
+          "windows": []
+        },
+        {
+          "id": "4",
+          "name": "Irregular Queen",
+          "element": "dark",
+          "image": "ui/boss/MT_4089001",
+          "windows": []
+        }
+      ]
     }
   ],
   "lineups": {
@@ -6046,61 +6081,85 @@
     },
     "pursuit": {
       "1": {
+        "boss": "1",
+        "difficulty": "Normal",
         "name": "Iron Stretcher (Normal)",
         "element": "fire",
         "image": "ui/boss/MT_4013071"
       },
       "2": {
+        "boss": "1",
+        "difficulty": "Hard",
         "name": "Iron Stretcher (Hard)",
         "element": "fire",
         "image": "ui/boss/MT_4013071"
       },
       "3": {
+        "boss": "1",
+        "difficulty": "Very Hard",
         "name": "Iron Stretcher (Very Hard)",
         "element": "fire",
         "image": "ui/boss/MT_4013071"
       },
       "4": {
+        "boss": "2",
+        "difficulty": "Normal",
         "name": "Blockbuster (Normal)",
         "element": "water",
         "image": "ui/boss/MT_4013072"
       },
       "5": {
+        "boss": "2",
+        "difficulty": "Hard",
         "name": "Blockbuster (Hard)",
         "element": "water",
         "image": "ui/boss/MT_4013072"
       },
       "6": {
+        "boss": "2",
+        "difficulty": "Very Hard",
         "name": "Blockbuster (Very Hard)",
         "element": "water",
         "image": "ui/boss/MT_4013072"
       },
       "7": {
+        "boss": "3",
+        "difficulty": "Normal",
         "name": "Mutated Wyvre (Normal)",
         "element": "light",
         "image": "ui/boss/MT_4014003"
       },
       "8": {
+        "boss": "3",
+        "difficulty": "Hard",
         "name": "Mutated Wyvre (Hard)",
         "element": "light",
         "image": "ui/boss/MT_4014003"
       },
       "9": {
+        "boss": "3",
+        "difficulty": "Very Hard",
         "name": "Mutated Wyvre (Very Hard)",
         "element": "light",
         "image": "ui/boss/MT_4014003"
       },
       "10": {
+        "boss": "4",
+        "difficulty": "Normal",
         "name": "Irregular Queen (Normal)",
         "element": "dark",
         "image": "ui/boss/MT_4089001"
       },
       "11": {
+        "boss": "4",
+        "difficulty": "Hard",
         "name": "Irregular Queen (Hard)",
         "element": "dark",
         "image": "ui/boss/MT_4089001"
       },
       "12": {
+        "boss": "4",
+        "difficulty": "Very Hard",
         "name": "Irregular Queen (Very Hard)",
         "element": "dark",
         "image": "ui/boss/MT_4089001"

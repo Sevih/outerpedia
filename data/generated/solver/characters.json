@@ -4687,6 +4687,17 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_04",
+    "teamPassives": [
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 200,
+        "to": "team",
+        "dualOnly": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2730
@@ -6266,6 +6277,26 @@
     "gift": "present_05",
     "dmgStat": "hp",
     "noCrit": true,
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "def",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "def",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -9611,6 +9642,35 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 20,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 10,
+        "effect": "spd",
+        "ap": "add",
+        "value": 10,
+        "to": "team",
+        "element": "CET_FIRE"
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1502
@@ -11876,6 +11936,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chd",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chd",
+        "ap": "add",
+        "value": 80,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -15118,6 +15198,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_04",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chd",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chd",
+        "ap": "add",
+        "value": 80,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 2000
@@ -15822,6 +15922,26 @@
     },
     "recommendSetId": "5,13,1",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -16538,6 +16658,26 @@
         "stat": "def",
         "ratio": 0.2,
         "skills": ["S1", "S3"]
+      }
+    ],
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "res",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "res",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
       }
     ],
     "bestSkill": {
@@ -17431,6 +17571,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chd",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chd",
+        "ap": "add",
+        "value": 80,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1900
@@ -18135,6 +18295,26 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "hp",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "hp",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1550
@@ -19712,6 +19892,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chd",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chd",
+        "ap": "add",
+        "value": 80,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -21813,6 +22013,44 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chc",
+        "ap": "add",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chc",
+        "ap": "add",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 300,
+        "to": "others",
+        "class": "CCT_MAGE"
+      },
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "def",
+        "ap": "rate",
+        "value": 300,
+        "to": "others",
+        "class": "CCT_MAGE"
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 3150
@@ -27783,6 +28021,35 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 20,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "skill",
+        "skill": "class",
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 300,
+        "to": "team",
+        "endsOnDeath": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -29180,6 +29447,26 @@
         "stat": "hp",
         "ratio": 0.02,
         "levelThreshold": 1
+      }
+    ],
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 24,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 48,
+        "to": "team",
+        "inSheet": true
       }
     ],
     "bestSkill": {
@@ -30779,6 +31066,26 @@
         "ratio": 1.5
       }
     ],
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2500
@@ -31668,6 +31975,35 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 20,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 10,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 200,
+        "to": "team",
+        "dualOnly": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -33258,6 +33594,26 @@
     },
     "recommendSetId": "3,2,13",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "res",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "res",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -33962,6 +34318,26 @@
     },
     "recommendSetId": "5,13,1",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -34667,6 +35043,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chc",
+        "ap": "add",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chc",
+        "ap": "add",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 3180
@@ -36932,6 +37328,37 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "skill",
+        "skill": "S2",
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "when": "hit_by_aoe"
+      },
+      {
+        "from": "skill",
+        "skill": "S2",
+        "level": 3,
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "when": "hit_by_aoe"
+      },
+      {
+        "from": "skill",
+        "skill": "S2",
+        "level": 5,
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 150,
+        "to": "team",
+        "when": "hit_by_aoe"
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1650
@@ -37620,6 +38047,43 @@
     },
     "recommendSetId": "3,2,13",
     "gift": "present_04",
+    "teamPassives": [
+      {
+        "from": "skill",
+        "skill": "S2",
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 25,
+        "to": "team"
+      },
+      {
+        "from": "skill",
+        "skill": "S2",
+        "level": 3,
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 50,
+        "to": "team"
+      },
+      {
+        "from": "skill",
+        "skill": "S2",
+        "level": 4,
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 75,
+        "to": "team"
+      },
+      {
+        "from": "skill",
+        "skill": "S2",
+        "level": 5,
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 100,
+        "to": "team"
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 1290
@@ -40980,6 +41444,26 @@
     },
     "recommendSetId": "13,1,7",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -41882,6 +42366,26 @@
         "ratio": 0.03
       }
     ],
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "def",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "def",
+        "ap": "rate",
+        "value": 200,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2400
@@ -42586,6 +43090,26 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "spd",
+        "ap": "add",
+        "value": 5,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "spd",
+        "ap": "add",
+        "value": 10,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1700
@@ -43475,6 +43999,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chd",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chd",
+        "ap": "add",
+        "value": 80,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2950
@@ -44364,6 +44908,26 @@
     },
     "recommendSetId": "13,1,7",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -45069,6 +45633,56 @@
     },
     "recommendSetId": "3,2,7",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "skill",
+        "skill": "S2",
+        "level": 3,
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "when": "hit_by_counter"
+      },
+      {
+        "from": "skill",
+        "skill": "S2",
+        "level": 4,
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 200,
+        "to": "team",
+        "when": "hit_by_counter"
+      },
+      {
+        "from": "skill",
+        "skill": "S2",
+        "level": 5,
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 300,
+        "to": "team",
+        "when": "hit_by_counter"
+      },
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 24,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 48,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -45774,6 +46388,26 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "hp",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "hp",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1598
@@ -46478,6 +47112,17 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chc",
+        "ap": "add",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 2730
@@ -47367,6 +48012,26 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_04",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 20,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "factor": 1350
@@ -48071,6 +48736,43 @@
     },
     "recommendSetId": "3,2,13",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "skill",
+        "skill": "S2",
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 100,
+        "to": "team"
+      },
+      {
+        "from": "skill",
+        "skill": "S2",
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 200,
+        "to": "team",
+        "element": "CET_FIRE"
+      },
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "res",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "res",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 1520
@@ -48960,6 +49662,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chd",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chd",
+        "ap": "add",
+        "value": 80,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -49610,6 +50332,16 @@
     "recommendSetId": "3,2,7",
     "gift": "present_01",
     "dmgStat": "hp",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 300,
+        "to": "team",
+        "when": "hit_by_aoe"
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 3150
@@ -50499,6 +51231,26 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 20,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -51294,6 +52046,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chc",
+        "ap": "add",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chc",
+        "ap": "add",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 3864
@@ -52183,6 +52955,26 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_04",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 20,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -52899,6 +53691,26 @@
         "ratio": 0.5
       }
     ],
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chc",
+        "ap": "add",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chc",
+        "ap": "add",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2956
@@ -53603,6 +54415,26 @@
     },
     "recommendSetId": "5,13,1",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -54307,6 +55139,26 @@
     },
     "recommendSetId": "5,13,1",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 1540
@@ -55196,6 +56048,26 @@
     },
     "recommendSetId": "1,3,7",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "def",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "def",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -56087,6 +56959,26 @@
     "recommendSetId": "2,16,7",
     "gift": "present_03",
     "dmgStat": "def",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "def",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "def",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2305
@@ -56989,6 +57881,26 @@
         "skills": ["S1", "S3", "burst"]
       }
     ],
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 20,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -57879,6 +58791,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chd",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chd",
+        "ap": "add",
+        "value": 80,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 1770
@@ -58583,6 +59515,26 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "spd",
+        "ap": "add",
+        "value": 5,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "spd",
+        "ap": "add",
+        "value": 10,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1180
@@ -59472,6 +60424,26 @@
     },
     "recommendSetId": "13,1,7",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 200,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -60177,6 +61149,44 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chc",
+        "ap": "add",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chc",
+        "ap": "add",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 300,
+        "to": "team",
+        "when": "owner_barrier"
+      },
+      {
+        "from": "ee",
+        "eeLevel": 10,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 600,
+        "to": "team",
+        "when": "owner_barrier"
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -60882,6 +61892,35 @@
     "recommendSetId": "3,2,7",
     "gift": "present_01",
     "dmgStat": "def",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 24,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 48,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 300,
+        "to": "team",
+        "element": "CET_EARTH"
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 3546
@@ -61778,6 +62817,26 @@
         "levelThreshold": 1
       }
     ],
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2100
@@ -62482,6 +63541,26 @@
     },
     "recommendSetId": "5,13,1",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1550
@@ -63187,6 +64266,35 @@
     "recommendSetId": "3,2,13",
     "gift": "present_03",
     "dmgStat": "hp",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "dmg_boss",
+        "ap": "rate",
+        "value": 500,
+        "to": "team",
+        "element": "CET_FIRE"
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "factor": 2004
@@ -64076,6 +65184,26 @@
     },
     "recommendSetId": "13,1,7",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "factor": 1950
@@ -64780,6 +65908,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chc",
+        "ap": "add",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chc",
+        "ap": "add",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -65485,6 +66633,26 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "hp",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "hp",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -66190,6 +67358,17 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "hp",
+        "ap": "rate",
+        "value": 200,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -68681,6 +69860,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chd",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chd",
+        "ap": "add",
+        "value": 80,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -69387,6 +70586,35 @@
     "recommendSetId": "3,2,13",
     "gift": "present_04",
     "dmgStat": "hp",
+    "teamPassives": [
+      {
+        "from": "skill",
+        "skill": "S2",
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 150,
+        "to": "team",
+        "when": "hit_by_aoe"
+      },
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 24,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 48,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2100
@@ -70277,6 +71505,26 @@
     "recommendSetId": "1,3,7",
     "gift": "present_01",
     "dmgStat": "def",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "def",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "def",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "factor": 1950
@@ -71166,6 +72414,17 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chd",
+        "ap": "add",
+        "value": 80,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 2220
@@ -71890,6 +73149,17 @@
       }
     ],
     "noCrit": true,
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 1480
@@ -72761,6 +74031,17 @@
     },
     "recommendSetId": "13,5,20",
     "gift": "present_04",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 6,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -74332,6 +75613,26 @@
     },
     "recommendSetId": "3,2,7",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 24,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 48,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1820
@@ -75091,6 +76392,17 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_04",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 500,
+        "to": "team",
+        "when": "target_burned"
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -75963,6 +77275,17 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 6,
+        "effect": "def",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -77533,6 +78856,44 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "spd",
+        "ap": "add",
+        "value": 5,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "spd",
+        "ap": "add",
+        "value": 10,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 300,
+        "to": "team",
+        "when": "owner_barrier"
+      },
+      {
+        "from": "ee",
+        "eeLevel": 10,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 300,
+        "to": "team",
+        "when": "owner_barrier"
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -78423,6 +79784,26 @@
     "recommendSetId": "1,3,7",
     "gift": "present_01",
     "dmgStat": "hp",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "def",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "def",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2830
@@ -79109,6 +80490,17 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 6,
+        "effect": "spd",
+        "ap": "add",
+        "value": 10,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -79998,6 +81390,26 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_04",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 20,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "factor": 1353
@@ -80703,6 +82115,26 @@
     "recommendSetId": "3,2,13",
     "gift": "present_05",
     "dmgStat": "hp",
+    "teamPassives": [
+      {
+        "from": "skill",
+        "skill": "S2",
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 300,
+        "to": "team",
+        "when": "owner_barrier"
+      },
+      {
+        "from": "transcend",
+        "minStars": 6,
+        "effect": "res",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -81408,6 +82840,35 @@
     },
     "recommendSetId": "3,2,13",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "res",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "res",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 10,
+        "effect": "hp",
+        "ap": "rate",
+        "value": 300,
+        "to": "others",
+        "element": "CET_WATER"
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1885
@@ -82297,6 +83758,26 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 20,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2250
@@ -83002,6 +84483,34 @@
     "recommendSetId": "3,2,7",
     "gift": "present_05",
     "dmgStat": "hp",
+    "teamPassives": [
+      {
+        "from": "skill",
+        "skill": "S2",
+        "effect": "dmg_taken",
+        "ap": "rate",
+        "value": 100,
+        "to": "team"
+      },
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 48,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "dmg_boss",
+        "ap": "rate",
+        "value": 500,
+        "to": "team",
+        "element": "CET_WATER"
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -83652,6 +85161,17 @@
     },
     "recommendSetId": "5,13,1",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 500,
+        "to": "team",
+        "when": "target_bleeding"
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2460
@@ -84356,6 +85876,44 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "spd",
+        "ap": "add",
+        "value": 5,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "spd",
+        "ap": "add",
+        "value": 10,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "hp",
+        "ap": "rate",
+        "value": 300,
+        "to": "others",
+        "element": "CET_EARTH"
+      },
+      {
+        "from": "ee",
+        "eeLevel": 10,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 300,
+        "to": "team",
+        "when": "target_poisoned"
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -85246,6 +86804,17 @@
     "recommendSetId": "3,1,11",
     "gift": "present_05",
     "dmgStat": "hp",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "def",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "factor": 2800
@@ -86080,6 +87649,16 @@
     },
     "recommendSetId": "13,1,11",
     "gift": "present_04",
+    "teamPassives": [
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "dmg_boss",
+        "ap": "rate",
+        "value": 500,
+        "to": "team"
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 1700
@@ -86914,6 +88493,36 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "skill",
+        "skill": "S1",
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 500,
+        "to": "team",
+        "element": "CET_DARK",
+        "dualOnly": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "spd",
+        "ap": "add",
+        "value": 15,
+        "to": "team",
+        "element": "CET_DARK"
+      },
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "chd",
+        "ap": "add",
+        "value": 500,
+        "to": "team",
+        "element": "CET_DARK"
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 1894
@@ -88324,6 +89933,35 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "hp",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "hp",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 300,
+        "to": "team",
+        "when": "owner_barrier"
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "factor": 860
@@ -89214,6 +90852,17 @@
     "recommendSetId": "3,11,10",
     "gift": "present_02",
     "dmgStat": "hp",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "def",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 3100
@@ -89919,6 +91568,16 @@
     "recommendSetId": "2,3,7",
     "gift": "present_04",
     "dmgStat": "def",
+    "teamPassives": [
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "def",
+        "ap": "rate",
+        "value": 200,
+        "to": "others"
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2500
@@ -90808,6 +92467,35 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chd",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chd",
+        "ap": "add",
+        "value": 80,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "chd",
+        "ap": "add",
+        "value": 500,
+        "to": "others",
+        "class": "CCT_ATTACKER"
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2560
@@ -91512,6 +93200,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chc",
+        "ap": "add",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chc",
+        "ap": "add",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -92217,6 +93925,17 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_01",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chc",
+        "ap": "add",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 3600
@@ -93082,6 +94801,25 @@
         "ratio": 2.5
       }
     ],
+    "teamPassives": [
+      {
+        "from": "skill",
+        "skill": "S2",
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 300,
+        "to": "team"
+      },
+      {
+        "from": "skill",
+        "skill": "S2",
+        "level": 5,
+        "effect": "dmg_up",
+        "ap": "add",
+        "value": 500,
+        "to": "team"
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 3000
@@ -93786,6 +95524,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_04",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chc",
+        "ap": "add",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "chc",
+        "ap": "add",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -94491,6 +96249,26 @@
     "recommendSetId": "3,2,7",
     "gift": "present_02",
     "dmgStat": "def",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 24,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 48,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -96234,6 +98012,17 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_02",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 500,
+        "to": "others",
+        "when": "bearer_stacks",
+        "endsOnDeath": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2500
@@ -97133,6 +98922,17 @@
       {
         "stat": "spd",
         "ratio": 2.5
+      }
+    ],
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "pen",
+        "ap": "add",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
       }
     ],
     "bestSkill": {
@@ -98887,6 +100687,17 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_03",
+    "teamPassives": [
+      {
+        "from": "ee",
+        "eeLevel": 0,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 500,
+        "to": "others",
+        "class": "CCT_MAGE"
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -99777,6 +101588,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_04",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "chd",
+        "ap": "add",
+        "value": 40,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 6,
+        "effect": "chd",
+        "ap": "add",
+        "value": 80,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -100483,6 +102314,35 @@
     "recommendSetId": "3,2,13",
     "gift": "present_05",
     "dmgStat": "hp",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "res",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 6,
+        "effect": "res",
+        "ap": "add",
+        "value": 150,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "res",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 1580
@@ -102119,6 +103979,36 @@
     "recommendSetId": "3,2,7",
     "gift": "present_04",
     "dmgStat": "hp",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 24,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "dmg_red",
+        "ap": "add",
+        "value": 48,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "skill",
+        "skill": "fusion",
+        "level": 5,
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 500,
+        "to": "team",
+        "when": "owner_def_up"
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2420
@@ -102920,6 +104810,26 @@
     },
     "recommendSetId": "5,13,1",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 30,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "eff",
+        "ap": "rate",
+        "value": 60,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -103907,6 +105817,26 @@
     },
     "recommendSetId": "13,1,7",
     "gift": "present_05",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "atk",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -104895,6 +106825,26 @@
     "recommendSetId": "1,3,7",
     "gift": "present_02",
     "dmgStat": "def",
+    "teamPassives": [
+      {
+        "from": "transcend",
+        "minStars": 4,
+        "effect": "def",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "inSheet": true
+      },
+      {
+        "from": "transcend",
+        "minStars": 9,
+        "effect": "def",
+        "ap": "rate",
+        "value": 100,
+        "to": "team",
+        "inSheet": true
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
