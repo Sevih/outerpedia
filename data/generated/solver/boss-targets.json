@@ -1,0 +1,1094 @@
+{
+  "modes": {
+    "dimensional-singularity": {
+      "exBuffs": {
+        "1": {
+          "value": 2000,
+          "element": "CET_FIRE"
+        },
+        "2": {
+          "value": 2000,
+          "element": "CET_WATER"
+        },
+        "3": {
+          "value": 2000,
+          "element": "CET_EARTH"
+        },
+        "4": {
+          "value": 2000,
+          "element": "CET_DARK"
+        },
+        "5": {
+          "value": 2000,
+          "element": "CET_LIGHT"
+        },
+        "6": {
+          "value": 2000,
+          "class": "CCT_RANGER"
+        },
+        "7": {
+          "value": 2000,
+          "class": "CCT_ATTACKER"
+        },
+        "8": {
+          "value": 2000,
+          "class": "CCT_MAGE"
+        }
+      },
+      "bosses": {
+        "60000001": {
+          "element": "CET_FIRE",
+          "tiers": {
+            "SSS": {
+              "def": 2926,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3108,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "2"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_Bel_SS_1",
+              "effect": "dmg",
+              "value": 1000,
+              "state": {
+                "en": "Target has Frozen"
+              }
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000002": {
+          "element": "CET_FIRE",
+          "tiers": {
+            "SSS": {
+              "def": 3175,
+              "dmgRed": 3500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3373,
+              "dmgRed": 3500,
+              "offElement": 700,
+              "exBuff": "6"
+            }
+          },
+          "passives": [
+            {
+              "id": "singularity_passive_ks_a_1",
+              "effect": "dmg",
+              "value": 500,
+              "class": "CCT_DEFENDER"
+            },
+            {
+              "id": "singularity_passive_ks_a_2",
+              "effect": "dmg",
+              "value": 250,
+              "team": {
+                "count": 1,
+                "element": "CET_WATER"
+              }
+            },
+            {
+              "id": "singularity_passive_ks_a_3",
+              "effect": "dmg",
+              "value": 500,
+              "team": {
+                "count": 2,
+                "element": "CET_WATER"
+              }
+            },
+            {
+              "id": "singularity_passive_ks_a_4",
+              "effect": "dmg",
+              "value": 750,
+              "team": {
+                "count": 3,
+                "element": "CET_WATER"
+              }
+            },
+            {
+              "id": "singularity_passive_ks_a_5",
+              "effect": "dmg",
+              "value": 1000,
+              "team": {
+                "count": 4,
+                "element": "CET_WATER"
+              }
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -800,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000003": {
+          "element": "CET_FIRE",
+          "tiers": {
+            "SSS": {
+              "def": 3175,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3373,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "2"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_Mete_A_1",
+              "effect": "dmg",
+              "value": 1000,
+              "state": {
+                "en": "Attacker has Barrier"
+              }
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000004": {
+          "element": "CET_WATER",
+          "tiers": {
+            "SSS": {
+              "def": 3810,
+              "dmgRed": 3500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 4048,
+              "dmgRed": 3500,
+              "offElement": 700,
+              "exBuff": "3"
+            }
+          },
+          "passives": [
+            {
+              "id": "singularity_passive_td_a_1",
+              "effect": "dmg",
+              "value": 1000,
+              "state": {
+                "en": "Higher Speed than the target's"
+              }
+            },
+            {
+              "id": "singularity_passive_td_b_1",
+              "effect": "def",
+              "value": -500,
+              "team": {
+                "count": 1,
+                "class": "CCT_RANGER"
+              }
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000005": {
+          "element": "CET_WATER",
+          "tiers": {
+            "SSS": {
+              "def": 3175,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3373,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "3"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_HS_A_2",
+              "effect": "dmg",
+              "value": 1000,
+              "state": {
+                "en": "Attacker has Increased Critical Damage"
+              }
+            },
+            {
+              "id": "singularity_passive_dmg_earth4",
+              "effect": "dmg",
+              "value": 1500,
+              "team": {
+                "count": 4,
+                "element": "CET_EARTH"
+              }
+            },
+            {
+              "id": "singularity_passive_dmg_earth3",
+              "effect": "dmg",
+              "value": 700,
+              "team": {
+                "count": 3,
+                "element": "CET_EARTH"
+              }
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000006": {
+          "element": "CET_WATER",
+          "tiers": {
+            "SSS": {
+              "def": 2926,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3108,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "3"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_SP_B_2",
+              "effect": "dmg",
+              "value": 1000,
+              "state": {
+                "en": "Target has Poisoned"
+              }
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "Singularity_RAGE_SP",
+              "effect": "crit_dmg",
+              "value": -500,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000007": {
+          "element": "CET_EARTH",
+          "tiers": {
+            "SSS": {
+              "def": 2934,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3118,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "8"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_CHI_PASSIVE_1_1",
+              "effect": "dmg",
+              "value": 500,
+              "team": {
+                "count": 3,
+                "element": "CET_FIRE"
+              }
+            },
+            {
+              "id": "Singularity_CHI_PASSIVE_1_2",
+              "effect": "dmg",
+              "value": 1200,
+              "team": {
+                "count": 4,
+                "element": "CET_FIRE"
+              }
+            },
+            {
+              "id": "Singularity_CHI_PASSIVE_1_3",
+              "effect": "dmg",
+              "value": 500,
+              "state": {
+                "en": "Attacker has Increased Penetration"
+              }
+            },
+            {
+              "id": "Singularity_CHI_PASSIVE_1_4",
+              "effect": "dmg",
+              "value": -500,
+              "unless": "Singularity_CHI_PASSIVE_1_3"
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_1",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000008": {
+          "element": "CET_EARTH",
+          "tiers": {
+            "SSS": {
+              "def": 2926,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3108,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "8"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_SHA_A_1",
+              "effect": "dmg",
+              "value": -500
+            },
+            {
+              "id": "Singularity_Passive_SHA_A_2",
+              "effect": "dmg",
+              "value": 2000,
+              "state": {
+                "en": "When this hit is a Counterattack"
+              }
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000009": {
+          "element": "CET_EARTH",
+          "tiers": {
+            "SSS": {
+              "def": 2876,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3056,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "7"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_SPIDER_A_1",
+              "effect": "chc",
+              "value": -500
+            },
+            {
+              "id": "Singularity_Passive_SPIDER_A_2",
+              "effect": "crit_dmg",
+              "value": -1000
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000010": {
+          "element": "CET_LIGHT",
+          "tiers": {
+            "SSS": {
+              "def": 2926,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3108,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "4"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_OLD_A_1",
+              "effect": "dmg",
+              "value": 100,
+              "per": "hero_buffs"
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000011": {
+          "element": "CET_LIGHT",
+          "tiers": {
+            "SSS": {
+              "def": 2876,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3056,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "7"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_VER_SS_3",
+              "effect": "dmg",
+              "value": 100,
+              "per": "hero_debuffs"
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000012": {
+          "element": "CET_LIGHT",
+          "tiers": {
+            "SSS": {
+              "def": 2926,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3108,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "4"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_SKD_SS_3",
+              "effect": "dmg",
+              "value": 500,
+              "state": {
+                "en": "Speed no higher than the target's"
+              }
+            },
+            {
+              "id": "Singularity_Passive_SKD_A_1",
+              "effect": "dmg",
+              "value": 500,
+              "state": {
+                "en": "Attacker HP at 90.1% or below"
+              }
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000013": {
+          "element": "CET_DARK",
+          "tiers": {
+            "SSS": {
+              "def": 2926,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3108,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "5"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_OLD_A_1",
+              "effect": "dmg",
+              "value": 100,
+              "per": "hero_buffs"
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000014": {
+          "element": "CET_DARK",
+          "tiers": {
+            "SSS": {
+              "def": 3175,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3373,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "6"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_VER_SS_3",
+              "effect": "dmg",
+              "value": 100,
+              "per": "hero_debuffs"
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "60000015": {
+          "element": "CET_DARK",
+          "tiers": {
+            "SSS": {
+              "def": 2876,
+              "dmgRed": 2500,
+              "offElement": 700
+            },
+            "EX": {
+              "def": 3056,
+              "dmgRed": 2500,
+              "offElement": 700,
+              "exBuff": "5"
+            }
+          },
+          "passives": [
+            {
+              "id": "Singularity_Passive_SKD_SS_3",
+              "effect": "dmg",
+              "value": 500,
+              "state": {
+                "en": "Speed no higher than the target's"
+              }
+            },
+            {
+              "id": "Singularity_Passive_SKD_A_1",
+              "effect": "dmg",
+              "value": 500,
+              "state": {
+                "en": "Attacker HP at 90.1% or below"
+              }
+            },
+            {
+              "id": "singularity_passive_enemy_1_attacker",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_MAGE",
+              "team": {
+                "count": 1,
+                "class": "CCT_ATTACKER"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "singularity_passive_enemy_1_mage",
+              "effect": "dmg",
+              "value": 80,
+              "class": "CCT_ATTACKER",
+              "team": {
+                "count": 1,
+                "class": "CCT_MAGE"
+              },
+              "stacks": 10
+            },
+            {
+              "id": "Common_Rage_Buff_101",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
