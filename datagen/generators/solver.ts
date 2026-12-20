@@ -108,6 +108,9 @@
  * `boss-targets.json` (ajout 20/12/2026, `schema` inchangé) = les boss de Dimensional
  * Singularity comme cibles de dégâts : DEF et réduction par rang, EX Buff, passifs et
  * leurs conditions, aux règles du calculateur du site, cf. `solver-boss-targets.ts`.
+ * `gear-effects.json` (ajout 20/12/2026, `schema` inchangé) = ce que l'effet unique
+ * d'une arme ou d'un accessoire change à un coup, par id d'effet (`setId` des pièces
+ * d'`equipment.json`), cf. `solver-gear-effects.ts`.
  * Suivi de progression des héros (ajout 17/12/2026, `schema` inchangé) :
  *   - `hero-growth.json` = coûts de limit break, de skill, d'EE, de transcendance
  *     et de Core Fusion, plats d'XP et cadeaux d'affinité, par ids, cf.
@@ -270,6 +273,7 @@ import {
 import { buildDamageGrowth } from '../damage/growth';
 import { bestSkillOf, skillMaxFactor } from './solver-best-skill';
 import { buildDamageNodes } from './solver-damage-nodes';
+import { buildGearEffects } from './solver-gear-effects';
 import { rotationOf } from './solver-rotation';
 import { buildBossTargets } from './solver-boss-targets';
 import { buildEffectGlossary } from '../lib/effects';
@@ -1866,6 +1870,8 @@ export function buildSolver(inputs: {
       loadTable('ToolTipGroupTemplet').map((g) => [g.ID, splitCsv(g.ToolTipMember)]),
     ),
   };
+  // ---- gear-effects : effets uniques d'armes et d'accessoires (ajout 20/12/2026) ----
+  emit('gear-effects.json', buildGearEffects(itemTemplet, specialOptRows, penTables));
   // trust : une seule stat par perso, en plat (`trust-buffs.json`).
   const trustBuffById = new Map(trustBuffs.map((b) => [b.buffId, b as TrustBuffRow]));
   const trustOf = (id: string, lines: DamageTrustLine[]): HeroTrust => {

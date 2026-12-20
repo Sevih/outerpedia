@@ -86,6 +86,8 @@ function read(pens: KitPen[], element: string, skill: LaunchSkill, s: Scenario):
   const best = new Map<string, number>();
   for (const p of pens) {
     if (p.skills && !p.skills.includes(skill)) continue;
+    // Compté par allié ou ennemi manquant : témoins dans solver-attack-context.test.ts.
+    if (p.per) continue;
     const t = p.target ?? {};
     if (t.boss !== undefined && t.boss !== s.boss) continue;
     if (t.class !== undefined && t.class !== s.class) continue;
@@ -229,7 +231,9 @@ describe.skipIf(!heroes)('kitPen, eePen, kitDmg, eeDmg — parité avec le calcu
           // Les deux autres champs ne portent pas d'id : leurs lignes se
           // reconnaissent à leur cible et à leur type.
           if (TEAM.has(d.id) || b.targetType !== 'ME') bad.push(`${id} ${d.id} : donné à l'équipe`);
-          if (/_STAT$/.test(b.type) && b.type !== 'BT_STAT') bad.push(`${id} ${d.id} : ${b.type}`);
+          // `BT_STACK_STAT` : DMG Increase par stack (`per: 'own_stack'`), pas une conversion.
+          if (/_STAT$/.test(b.type) && b.type !== 'BT_STAT' && d.per !== 'own_stack')
+            bad.push(`${id} ${d.id} : ${b.type}`);
           if (b.type === 'BT_STAT_PREMIUM') bad.push(`${id} ${d.id} : déjà sur la fiche`);
         }
     expect(bad).toEqual([]);

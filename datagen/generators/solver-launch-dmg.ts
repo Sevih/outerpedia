@@ -14,6 +14,15 @@
  * `per: 'missing_ally'` (`BT_DMG_MY_TEAM_DECREASE`) : `value` vaut pour un allié
  * manquant, mort ou place vide, donc × 3 pour un héros seul (mesuré sur Demiurge Luna).
  *
+ * `per: 'own_stack'` (`BT_STACK_STAT`, stat DMG Increase comme les `BT_STAT` d'ici) :
+ * `value` par stack de la ressource propre du héros, `max` stacks au plus, à déclarer
+ * par le joueur (mesuré sur Lambda : +50 par stack de Light of the Deep Sea).
+ *
+ * `per: 'missing_enemy'` (`BT_DMG_ENEMY_TEAM_DECREASE`) : `value` × (4 − ennemis
+ * présents), ajouté APRÈS le plancher de 300 ‰ du taux, et aux seules attaques de
+ * portée ALL (`attackRange`), critiques et ratées comprises (calculateur du site,
+ * `addCheckEnemyTeamDecreaseDamageRate` ; mesuré sur Noa contre un ennemi seul).
+ *
  * Pas ici :
  *   - ce qu'il donne à l'ÉQUIPE, lui compris : `teamPassives`, jamais les deux ;
  *   - le DMG Increase permanent de transcendance (`BT_STAT_PREMIUM`), sur la fiche ;
@@ -32,6 +41,7 @@ const SERVED = new Set([
   'BT_DMG_TO_BOSS',
   'BT_DMG_TARGET_BREAK',
   'BT_DMG_MY_TEAM_DECREASE',
+  'BT_DMG_ENEMY_TEAM_DECREASE',
 ]);
 
 /** Types de dégâts écartés exprès. */
@@ -43,7 +53,7 @@ const NOT_SERVED = new Set([
   'BT_DMG_OWNER_STAT',
   'BT_DMG_CASTER_STAT',
   'BT_DMG_TARGET_STAT',
-  // PV perdus, nombre de buffs, de débuffs ou d'ennemis.
+  // PV perdus, nombre de buffs ou de débuffs.
   'BT_DMG_OWNER_LOST_HP_RATE',
   'BT_DMG_CASTER_LOST_HP_RATE',
   'BT_DMG_TARGET_LOST_HP_RATE',
@@ -51,7 +61,6 @@ const NOT_SERVED = new Set([
   'BT_DMG_TARGET_BUFF',
   'BT_DMG_TARGET_DEBUFF',
   'BT_DMG_TARGET_DEBUFF_LIMIT',
-  'BT_DMG_ENEMY_TEAM_DECREASE',
   'BT_DMG_KILL_COUNT_STACK',
   // Tours seulement.
   'BT_DMG_TOWER_CONTENT',
@@ -61,7 +70,7 @@ const NOT_SERVED = new Set([
 
 export const LAUNCH_DMG: LaunchBonusKind = {
   serves: (b: Row) => {
-    if (b.Type === 'BT_STAT') return b.StatType === 'ST_DMG_BOOST';
+    if (b.Type === 'BT_STAT' || b.Type === 'BT_STACK_STAT') return b.StatType === 'ST_DMG_BOOST';
     if (SERVED.has(b.Type)) return true;
     if (b.Type?.startsWith('BT_DMG') && !NOT_SERVED.has(b.Type))
       throw new Error(`launch-dmg : buff ${b.BuffID}, type ${b.Type} non prévu`);
@@ -69,7 +78,7 @@ export const LAUNCH_DMG: LaunchBonusKind = {
   },
   targets: ['ME'],
   check: (b) => {
-    const ap = b.Type === 'BT_STAT' ? 'OAT_ADD' : 'OAT_RATE';
+    const ap = b.StatType === 'ST_DMG_BOOST' ? 'OAT_ADD' : 'OAT_RATE';
     const malus = num(b.Value) < 0 && (b.BuffConditionType || 'NONE') === 'NONE';
     if (b.ApplyingType !== ap || malus)
       throw new Error(`launch-dmg : buff ${b.BuffID}, application non prévue`);
@@ -80,7 +89,14 @@ export const LAUNCH_DMG: LaunchBonusKind = {
       : b.Type === 'BT_DMG_TARGET_BREAK'
         ? { target: { broken: true } }
         : {},
-  per: (b) => (b.Type === 'BT_DMG_MY_TEAM_DECREASE' ? 'missing_ally' : undefined),
+  per: (b) =>
+    b.Type === 'BT_DMG_MY_TEAM_DECREASE'
+      ? 'missing_ally'
+      : b.Type === 'BT_DMG_ENEMY_TEAM_DECREASE'
+        ? 'missing_enemy'
+        : b.Type === 'BT_STACK_STAT'
+          ? 'own_stack'
+          : undefined,
 };
 
 /**

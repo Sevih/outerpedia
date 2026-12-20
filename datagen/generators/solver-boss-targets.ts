@@ -20,6 +20,10 @@
  *     comparent une stat de la cible à celle du héros (`condStat` de
  *     `chaos-module-options.json`). Sans les hausses temporaires du boss (+30 % d'ATK
  *     après certains skills) ni l'effet des alliés ;
+ *   - `hp` (tiers, ajout du 20/12/2026) : PV max, pour un bonus proportionnel aux PV
+ *     de la cible (`gear-effects.json` › `scale`) ;
+ *   - `enemies` (ajout du 20/12/2026) : ennemis présents avec le boss, lui compris,
+ *     pour `per: 'missing_enemy'` de `kitDmg` / `eeDmg` ;
  *   - taux de dégâts = 1000 ‰ + bonus du héros + `dmg` − `dmgRed`, jamais sous 300 ‰ :
  *     sans ce plancher la somme serait négative (`dmgRed` vaut 2500 ou 3500) ;
  *   - `passives` : ce qui change les dégâts que les héros infligent. Sans aucune
@@ -73,6 +77,7 @@ export interface BossTargetPassive {
 }
 
 export interface BossTargetTier {
+  hp: number;
   atk: number;
   eff: number;
   def: number;
@@ -83,6 +88,7 @@ export interface BossTargetTier {
 
 export interface BossTarget {
   element: string;
+  enemies: number;
   tiers: Record<string, BossTargetTier>;
   passives: BossTargetPassive[];
 }
@@ -309,6 +315,7 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       const own = singularityExChoice(singularity, dungeon, ref.ranks, rank)?.default;
       const exBuff = Object.entries(singularity.exBuffs ?? {}).find(([, x]) => x.option === own);
       tiers[rank] = {
+        hp: stat('hp'),
         atk: stat('atk'),
         eff: stat('buff_chance'),
         def: stat('def'),
@@ -328,7 +335,11 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       }
     for (const what of [...lost, ...kit.unresolved.map((u) => `${u.buffId} : ${u.reason}`)])
       console.warn(`⚠ boss-targets : boss ${id}, passif absent du fichier : ${what}`);
-    bosses[id] = { element: `CET_${monster.element.toUpperCase()}`, tiers, passives };
+    // Ennemis de la même vague, le boss compris.
+    const enemies = ref
+      .monsters!.filter((m) => m.wave === spawn.wave)
+      .reduce((n, m) => n + (m.count ?? 1), 0);
+    bosses[id] = { element: `CET_${monster.element.toUpperCase()}`, enemies, tiers, passives };
   }
   return { modes: { 'dimensional-singularity': { exBuffs, bosses } } };
 }

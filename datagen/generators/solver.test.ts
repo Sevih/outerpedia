@@ -423,7 +423,13 @@ const PEN_SHAPE: { obj: Record<string, Shape>; opt: Record<string, Shape> } = {
 };
 const KIT_PEN = {
   obj: PEN_SHAPE.obj,
-  opt: { ...PEN_SHAPE.opt, per: '*' as const, minStars: '*' as const, minFusion: '*' as const },
+  opt: {
+    ...PEN_SHAPE.opt,
+    per: '*' as const,
+    max: '*' as const,
+    minStars: '*' as const,
+    minFusion: '*' as const,
+  },
 };
 
 const CONTRACT_SHAPE: Record<string, Shape> = {
@@ -521,7 +527,12 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
             ].map((k) => [k, '*' as const]),
           ),
         },
-        eeDmg: { arr: { obj: { ...PEN_SHAPE.obj, levelThreshold: '*' }, opt: PEN_SHAPE.opt } },
+        eeDmg: {
+          arr: {
+            obj: { ...PEN_SHAPE.obj, levelThreshold: '*' },
+            opt: { ...PEN_SHAPE.opt, per: '*' },
+          },
+        },
         // Ajout 20/12/2026 (règle (a), `schema` inchangé).
         trust: { obj: { stat: '*', steps: '*' } },
         giftInfusion: '*',
@@ -668,6 +679,32 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
     obj: { byNode: { rec: { obj: { source: '*', levels: '*' } } } },
   },
   // Ajout 20/12/2026 (`schema` inchangé), attend sa promotion.
+  'gear-effects.json': {
+    rec: {
+      arr: {
+        obj: { buff: '*', effect: '*', apply: '*', values: '*' },
+        opt: Object.fromEntries(
+          [
+            'skills',
+            'range',
+            'to',
+            'scale',
+            'per',
+            'notCritical',
+            'target',
+            'state',
+            'trigger',
+            'turns',
+            'chances',
+            'cooldowns',
+            'stacks',
+            'tooltipId',
+          ].map((k) => [k, '*' as const]),
+        ),
+      },
+    },
+  },
+  // Ajout 20/12/2026 (`schema` inchangé), attend sa promotion.
   'damage-nodes.json': {
     obj: {
       geas: DAMAGE_NODES,
@@ -765,8 +802,8 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
                   tiers: {
                     rec: {
                       obj: { def: '*', dmgRed: '*' },
-                      // `atk`, `eff` : ajout 20/12/2026, pas encore promus.
-                      opt: { atk: '*', eff: '*', offElement: '*', exBuff: '*' },
+                      // `atk`, `eff`, `hp` : ajout 20/12/2026, pas encore promus.
+                      opt: { hp: '*', atk: '*', eff: '*', offElement: '*', exBuff: '*' },
                     },
                   },
                   passives: {
@@ -784,6 +821,8 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
                     },
                   },
                 },
+                // `enemies` : ajout 20/12/2026, pas encore promu.
+                opt: { enemies: '*' },
               },
             },
           },
@@ -899,7 +938,7 @@ const SHAPE_RULE =
  * absents du committé sans casser le test, vérifiés dès qu'ils y sont ; l'entrée
  * part une fois le fichier committé. Vide quand rien n'attend.
  */
-const AWAITING_PROMOTION = new Set<string>(['damage-nodes.json']);
+const AWAITING_PROMOTION = new Set<string>(['damage-nodes.json', 'gear-effects.json']);
 
 describe('moduleOptionGradeOf — rang d’une option de Chaos Module (R-113)', () => {
   it('lit OptionGrade, pas Level : un Rare de niveau 1 rend le rang 6 (A)', () => {

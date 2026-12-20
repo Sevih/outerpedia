@@ -60,8 +60,12 @@ export interface LaunchPenTarget {
 export interface LaunchPen {
   id: string;
   value: number;
-  /** `kitDmg` seulement : `value` vaut pour UN allié manquant, place vide comprise. */
-  per?: 'missing_ally';
+  /** Dégâts seulement : `value` vaut pour UN allié manquant, place vide comprise
+   *  (`missing_ally`), pour UN ennemi de moins que quatre (`missing_enemy`), ou
+   *  pour UN stack de la ressource du héros (`own_stack`, jusqu'à `max`). */
+  per?: 'missing_ally' | 'missing_enemy' | 'own_stack';
+  /** `own_stack` : stacks au plus (`StackCount` de la ressource). */
+  max?: number;
   skills?: LaunchSkill[];
   shared?: true;
   target?: LaunchPenTarget;
@@ -142,7 +146,7 @@ const PEN: LaunchBonusKind = {
 };
 
 /** Condition d'une ligne ; `false` = jamais vraie pour ce héros. */
-function gateOf(b: Row, hero: LaunchHero, effectName: (id: string) => string): Gate | false {
+export function gateOf(b: Row, hero: LaunchHero, effectName: (id: string) => string): Gate | false {
   const condition = b.BuffConditionType || 'NONE';
   const value = num(b.BuffConditionValue);
   const state = (key: string, vars: Record<string, string> = {}): Gate => ({
@@ -189,6 +193,9 @@ function gateOf(b: Row, hero: LaunchHero, effectName: (id: string) => string): G
       break;
     case 'OWNER_RUN_COUNTER':
       return state('cond.owner_run_counter');
+    // Le lanceur est le héros ; strictement au-dessus (`CBuff.CheckCondition`).
+    case 'CASTER_HPRATE_OVER':
+      return state('cond.owner_hprate_over', { n: String(value / 10) });
     case 'TARGET_OVER_COMPARE_TO_STAT_CASTER':
     case 'TARGET_UNDER_COMPARE_TO_STAT_CASTER':
       if (COMPARED_STATS[value])
@@ -254,7 +261,10 @@ export function launchPenOf(
   if (!own.length) return [];
   kind.check(b);
   if (num(b.CreateRate) !== 1000) throw new Error(`launch-pen : buff ${buffId}, tiré au hasard`);
-  const gate = gateOf(b, hero, t.effectName);
+  // Stat par stack de la ressource : la condition nomme la ressource elle-même,
+  // `value` × stacks dès le seuil (`CBuff.RefreshStackStat`).
+  const stack = b.Type === 'BT_STACK_STAT' ? stackOf(b, t) : undefined;
+  const gate = stack ? {} : gateOf(b, hero, t.effectName);
   if (!gate) return [];
   const skills = SLOTS.filter((s) => own.includes(s));
   const per = kind.per?.(b);
@@ -263,11 +273,29 @@ export function launchPenOf(
       id: buffId,
       value: num(b.Value),
       ...(per ? { per } : {}),
+      ...(stack ? { max: stack } : {}),
       ...(skills.length < SLOTS.length ? { skills } : {}),
       ...(bool(b.IsTypeOverlap) ? {} : { shared: true as const }),
       ...both(outer, both(kind.gate(b), gate, buffId), buffId),
     },
   ];
+}
+
+/** Plafond de la ressource que lit un `BT_STACK_STAT` ; jette hors de la forme sue. */
+function stackOf(b: Row, t: LaunchPenTables): number {
+  const ref = num(b.BuffConditionValue);
+  const stacks = [...t.buffs.values()].flatMap((rows) =>
+    rows.filter((r) => r.Type === 'BT_STACK' && num(r.ToolTipID) === ref),
+  );
+  const max = new Set(stacks.map((r) => num(r.StackCount)));
+  if (
+    b.BuffConditionType !== 'CASTER_HAS_BUFF' ||
+    num(b.BuffConditionValue2) > 1 ||
+    max.size !== 1 ||
+    [...max][0] < 2
+  )
+    throw new Error(`launch-pen : buff ${b.BuffID}, ressource ${ref} non prévue`);
+  return [...max][0];
 }
 
 /** Le buff porte-t-il ce bonus au lancement ? */

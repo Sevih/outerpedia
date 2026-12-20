@@ -1,7 +1,8 @@
 /**
  * Ce que gear-solver lit pour appliquer un Chaos Module ou jouer une forme de
  * combat : `attackRange` et `form` (`characters.json`), `skills` / `dualOnly` /
- * `condStat` (`chaos-module-options.json`), `atk` / `eff` (`boss-targets.json`).
+ * `condStat` (`chaos-module-options.json`), `atk` / `eff` / `hp` / `enemies`
+ * (`boss-targets.json`), les `per` de `kitDmg` / `eeDmg`.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,7 +24,8 @@ interface Kit {
   bestSkill?: { slot: string; burst?: number };
   rotation?: { uses: Record<string, number>; factors: Record<string, number> };
   attackRange?: Record<string, string>;
-  kitDmg?: { id: string; value: number; per?: string }[];
+  kitDmg?: { id: string; value: number; per?: string; max?: number; skills?: string[] }[];
+  eeDmg?: { id: string; value: number; per?: string; max?: number; skills?: string[] }[];
 }
 type Heroes = Record<string, Kit & { form?: Kit & { id: string } }>;
 const heroes = load<Heroes>('characters.json', (d) => Object.values(d).some((h) => h.attackRange));
@@ -76,10 +78,56 @@ it.skipIf(!withPer)(
       value: 500,
       per: 'missing_ally',
     });
-    const per = Object.entries(withPer!).filter(([, h]) => h.kitDmg?.some((k) => k.per));
+    const per = Object.entries(withPer!).filter(([, h]) =>
+      h.kitDmg?.some((k) => k.per === 'missing_ally'),
+    );
     expect(per).toEqual([]);
   },
 );
+
+const perOf = (h: Kit, per: string) =>
+  [...(h.kitDmg ?? []), ...(h.eeDmg ?? [])]
+    .filter((k) => k.per === per)
+    .map(({ id, value, skills, max }) => ({
+      id,
+      value,
+      ...(skills ? { skills } : {}),
+      ...(max ? { max } : {}),
+    }));
+const withEnemy = load<Heroes>('characters.json', (d) =>
+  Object.values(d).some((h) => h.kitDmg?.some((k) => k.per === 'missing_enemy')),
+);
+it.skipIf(!withEnemy)('par ennemi manquant : les sept bonus du jeu, et eux seuls', () => {
+  const found = Object.fromEntries(
+    Object.entries(withEnemy!).flatMap(([id, h]) => {
+      const p = perOf(h, 'missing_enemy');
+      return p.length ? [[id, p]] : [];
+    }),
+  );
+  expect(found).toEqual({
+    '2000005': [{ id: 'BID_CEQUIP_2000005', value: 100, skills: ['S3'] }],
+    '2000008': [{ id: '2000008_1_2', value: 150, skills: ['S2', 'S3', 'B1', 'B2', 'B3'] }],
+    '2000022': [{ id: 'BID_CEQUIP_2000022', value: 150, skills: ['S3'] }],
+    '2000028': [{ id: '2000028_1_3', value: 100 }],
+    '2000033': [{ id: 'BID_CEQUIP_2000033', value: 100, skills: ['S3'] }],
+    '2000059': [{ id: '2000059_3_2', value: 200, skills: ['S3'] }],
+    '2000075': [{ id: '2000075_3_3', value: 200, skills: ['S3'] }],
+  });
+});
+
+// Mesuré le 20/12/2026 sur Lambda : + 50 par stack de Light of the Deep Sea.
+it.skipIf(!withEnemy)('par stack de la ressource du héros : Lambda et Luna', () => {
+  const found = Object.fromEntries(
+    Object.entries(withEnemy!).flatMap(([id, h]) => {
+      const p = perOf(h, 'own_stack');
+      return p.length ? [[id, p]] : [];
+    }),
+  );
+  expect(found).toEqual({
+    '2000124': [{ id: '2000124_2_8', value: 50, max: 10 }],
+    '2000125': [{ id: '2000125_2_0_2', value: 200, max: 10 }],
+  });
+});
 
 type Modules = Record<
   string,
@@ -113,9 +161,12 @@ it.skipIf(!modules)('Chaos Modules : attaques servies et stat comparée, à tous
       ).toEqual(want[o.effect] ?? {});
 });
 
-type Tier = { atk?: number; eff?: number };
+type Tier = { atk?: number; eff?: number; hp?: number };
 interface Bosses {
-  modes: Record<string, { bosses: Record<string, { tiers: Record<string, Tier> }> }>;
+  modes: Record<
+    string,
+    { bosses: Record<string, { enemies?: number; tiers: Record<string, Tier> }> }
+  >;
 }
 const tiersOf = (d: Bosses): Tier[] =>
   Object.values(d.modes['dimensional-singularity'].bosses).flatMap((b) => Object.values(b.tiers));
@@ -126,4 +177,12 @@ it.skipIf(!bosses)('boss-targets : ATK et Effectiveness à chaque rang', () => {
     expect(t.atk).toBeGreaterThan(0);
     expect(t.eff).toBeGreaterThan(0);
   }
+});
+
+const withHp = load<Bosses>('boss-targets.json', (d) => tiersOf(d).some((t) => t.hp));
+it.skipIf(!withHp)('boss-targets : PV de combat du rang, boss seul en Singularity', () => {
+  // `CCustomBossData.CalcBasicStatHp` : la largeur de la tranche du rang.
+  for (const t of tiersOf(withHp!)) expect(t.hp).toBeGreaterThanOrEqual(99999);
+  for (const b of Object.values(withHp!.modes['dimensional-singularity'].bosses))
+    expect(b.enemies).toBe(1);
 });
