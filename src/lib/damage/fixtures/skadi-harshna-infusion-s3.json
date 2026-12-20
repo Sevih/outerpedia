@@ -1,6 +1,6 @@
 {
   "name": "Skadi infusee vs Harshna (Dimensional Singularity) - S3 crit, rang E",
-  "z": "N4IghiBcIEwAwIIyICwgDQgB5QJybADMpEFMBrKUAZUSgFZNqYGmBmBgX0wBcBLKCADs9BHFL1IANjFj6GEAGcBkOJgBuVcD0rQUiXFIUALAA6CUMmB0wATAKbFobeoiOYAxgCc+-D2AAbAH0vMB57QVwWTx8-QKDbAFsAc0E2eAVTPnsvD3sg0wB7AHcckLCI6CkUADo0OxSggCNCwsUeQWqFRVN7e1tBITpuEB5EwTMFStJMUy8oAG0QMxtl01WVk3Wtje2AXU9x6ABBABVT44BhAGkAUQAlILg2IPdwJsR5SCXlADtkgCuATAsQAnkE3N0+P8gSDfODEEIQAcQB5FItRqFfnlfg5fjwggAOILwJCoIJoFHJFSIThAA",
+  "z": "N4IghiBcIEwAwIIyICwgDQgB5QJybADMpEFMBrKUAZUSgFZNqYGmBmBgX0wBcBLKCADs9BHFL1IANjFj6GEAGcBkOJgBuVcD0rQUiXFIUALAA6CUMmB0wATAKbFobeoiOYAxgCc+-D2AAbAH0vMB57QVwWTx8-QKDbAFsAc0E2eAVTPnsvD3sg0wB7AHcckLCI6CkUADo0OxSggCNCwsUeQWqFRVN7e1tBITpuEB5EwTMFStJMUy8oAG0QMxtl01WVk3Wtje2AXU9x6ABBABVT44BhAGkAUQAlILg2IPdwJsR5SCXlADtkgCuATAsQAnkE3N0+P8gSDfODEEIQAcQMkVIhOEA",
   "codex": 11,
   "guild": 10,
   "quirks": {
@@ -221,5 +221,5 @@
     }
   ],
   "tolerance": 0.01,
-  "notes": "Releve de sevih 20/12/2026, Skadi SEULE, APRES Gift Infusion. Penetration = fiche 58,4 + 3 par stack de Death s Hold ; Rush cochee (+30). PV de combat calcules depuis la fiche : 67353 (talisman PV compte deux fois pour le heros infuse). Gift Infusion : +20 % de DMG Increase."
+  "notes": "Releve de sevih 20/12/2026, Skadi SEULE, APRES Gift Infusion. Penetration = fiche 58,4 + 3 par stack de Death s Hold ; Rush : pose par le S3 lui-meme (compte d office, +30 de penetration), encore la au S1 suivant (coche). PV de combat calcules depuis la fiche : 67353 (talisman PV compte deux fois pour le heros infuse). Gift Infusion : +20 % de DMG Increase."
 }

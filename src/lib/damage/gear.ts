@@ -428,8 +428,10 @@ export interface FightFacts {
    *  `SKT_*`, bascule de portée déclarée comprise — `CASTER_SKILL_RANGE_*`. */
   skillRanges?: Readonly<Record<string, string | undefined>>;
   /** Buffs que chaque skill pose sur son lanceur AVANT de frapper, par type
-   *  `SKT_*` (`ToolTipID`) : une condition du même coup les voit. */
-  selfPosed?: ReadonlyMap<string, ReadonlySet<number>>;
+   *  `SKT_*` : `ToolTipID` → rang dans la liste de l'attaque. */
+  selfPosed?: ReadonlyMap<string, ReadonlyMap<number, number>>;
+  /** Liste des buffs de chaque attaque (`SKT_*`), dans l'ordre de création. */
+  attackBuffs?: ReadonlyMap<string, readonly string[]>;
   /** Marqueurs que le kit porte en permanence (`ToolTipID` : Polar Night de
    *  Demiurge Luna transformée). */
   ownMarks?: ReadonlySet<number>;
@@ -968,14 +970,22 @@ export function makeCollector(
         (c) => ranges[c] === range && (!isSkillStart || fight?.baseSkillRanges?.[c] === range),
       );
     // Buff que le skill vient de poser lui-même (Rush de Skadi, au début de son
-    // S3) : un passif le lit au moment du coup, la condition est remplie.
+    // S3) : un passif le lit au moment du coup, la condition est remplie. Les
+    // buffs créés au lancement le sont un par un (`CSkillManager.GetBuffList` :
+    // ceux de l'attaque d'abord, dans leur ordre, puis ceux des passifs) : un
+    // buff de passif voit tous ceux de l'attaque, un buff de l'attaque ceux
+    // placés avant lui (pénétration de la transcendance de Skadi).
+    const posedBefore = (c: string): boolean => {
+      const at = fight?.selfPosed?.get(c)?.get(row.conditionValue ?? 0);
+      if (at === undefined) return false;
+      if (!isSkillStart || procCallers === undefined) return true;
+      return (fight?.attackBuffs?.get(c)?.indexOf(buffId) ?? -1) > at;
+    };
     const selfMet =
-      !isSkillStart &&
       !allyReceiver &&
       (condition === 'OWNER_HAS_BUFF' || condition === 'CASTER_HAS_BUFF') &&
       (fight?.ownMarks?.has(row.conditionValue ?? 0) === true ||
-        (callers !== undefined &&
-          callers.every((c) => fight?.selfPosed?.get(c)?.has(row.conditionValue ?? 0))));
+        (callers !== undefined && callers.every(posedBefore)));
     // `allies` : jamais appliqué au porteur — affiché inactif, pas de condition.
     const met =
       side === 'allies'
@@ -1006,6 +1016,29 @@ export function makeCollector(
       // Condition d'ÉTAT DE COMBAT (STATE_CONDITIONS) : entrée `stateful`,
       // active seulement si le scénario la déclare remplie — jamais devinée.
       if (condition !== undefined && STATE_CONDITIONS.has(condition)) {
+        // Remplie d'office sur les attaques qui posent elles-mêmes le buff
+        // attendu (S3 de Skadi), à déclarer sur les autres.
+        const self =
+          !allyReceiver &&
+          (condition === 'OWNER_HAS_BUFF' || condition === 'CASTER_HAS_BUFF') &&
+          callers !== undefined
+            ? callers.filter(posedBefore)
+            : [];
+        if (self.length) {
+          info.entries.push({
+            source,
+            sourceId,
+            buffId,
+            side,
+            buff: toActiveBuff(row, buffId),
+            condition,
+            ...(row.conditionValue !== undefined ? { conditionValue: row.conditionValue } : {}),
+            callers: self,
+            ...(isSkillStart ? { proc: true as const } : {}),
+            active: true,
+          });
+          callers = callers!.filter((c) => !self.includes(c));
+        }
         info.entries.push({
           source,
           sourceId,
@@ -1442,14 +1475,15 @@ export function resolveKitPassives(
    *  saisie UI pour les alliés). */
   allyReceiver?: { class?: string },
 ): GearPassivesInfo {
-  const selfPosed = new Map<string, Set<number>>();
+  const selfPosed = new Map<string, Map<number, number>>();
+  const attackBuffs = new Map<string, string[]>();
   const ownMarks = new Set<number>();
   const { info, feedBuff } = makeCollector(
     buffs,
     attackerElement,
     defenderElement,
     metConditions,
-    { ...fight, selfPosed, ownMarks },
+    { ...fight, selfPosed, attackBuffs, ownMarks },
     allyReceiver,
     char.class,
   );
@@ -1504,7 +1538,8 @@ export function resolveKitPassives(
     const sk = own;
     if (!sk || !REPORT_SKILL_TYPES.has(sk.type)) continue;
     const { lv } = levelOf(sk);
-    for (const b of lv?.buffIds ?? []) {
+    attackBuffs.set(sk.type, lv?.buffIds ?? []);
+    for (const [at, b] of (lv?.buffIds ?? []).entries()) {
       let refs = activeRefs.get(b);
       if (!refs) activeRefs.set(b, (refs = new Set()));
       refs.add(sk.type);
@@ -1515,8 +1550,11 @@ export function resolveKitPassives(
         row.conditionType === undefined &&
         (row.createRate ?? 1000) >= 1000 &&
         (row.targetType === 'ME' || row.targetType === 'MY_TEAM')
-      )
-        selfPosed.set(sk.type, (selfPosed.get(sk.type) ?? new Set()).add(row.tooltipId));
+      ) {
+        const posed = selfPosed.get(sk.type) ?? new Map<number, number>();
+        if (!posed.has(row.tooltipId)) posed.set(row.tooltipId, at);
+        selfPosed.set(sk.type, posed);
+      }
     }
   }
   // Un buff référencé par PLUSIEURS skills (CSV caller « S2,B1..B3 » : le même
