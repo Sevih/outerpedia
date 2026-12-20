@@ -138,6 +138,9 @@ export interface CalculatorUrlState {
   ob?: number;
   od?: number;
   ot?: number;
+  /** Alliés tombés (0..3) · tours finis par une victime (0..98). */
+  fa?: number;
+  kn?: number;
   db?: number;
   dd?: number;
 }
@@ -281,6 +284,8 @@ export function buildInputsFromZ(
       ...(typeof st.ob === 'number' && st.ob > 0 ? { buffCount: clamp(st.ob, 0, 20) } : {}),
       ...(typeof st.od === 'number' && st.od > 0 ? { debuffCount: clamp(st.od, 0, 20) } : {}),
       ...(typeof st.ot === 'number' && st.ot > 0 ? { teamBuffCount: clamp(st.ot, 0, 40) } : {}),
+      ...(typeof st.fa === 'number' && st.fa > 0 ? { fallenAllies: clamp(st.fa, 0, 3) } : {}),
+      ...(typeof st.kn === 'number' && st.kn > 0 ? { killCount: clamp(st.kn, 0, 98) } : {}),
       ...(opts.guildLevel ? { guildLevel: clamp(opts.guildLevel, 0, 10) } : {}),
       ...(opts.premiumHp ? { premiumHp: true } : {}),
       ...(opts.quirks && Object.keys(opts.quirks).length ? { quirks: opts.quirks } : {}),

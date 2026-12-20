@@ -218,6 +218,33 @@ describe('passifs de boss — états déclarés', () => {
     expect(e.declarable).toBeUndefined();
   });
 
+  it('« n’a pas le buff » : compté d’office, levé par la chip ou par la déclaration', () => {
+    const holder = (buffId: string): string =>
+      Object.keys(data.targets!.targets).find((m) =>
+        staticBossPassives(m, data.targets!, data.buffs)!.entries.some((e) => e.buffId === buffId),
+      )!;
+    const entry = (
+      buffId: string,
+      over: Partial<AttackerBuildInput> = {},
+      tgt: Partial<TargetBuildInput> = {},
+    ) =>
+      run(holder(buffId), one('earth', 'CCT_MAGE'), over, tgt).bossPassives!.entries.find(
+        (e) => e.buffId === buffId,
+      )!;
+    // Boss de tour : dégâts réduits tant que l'attaquant n'a pas Increased
+    // Effectiveness.
+    const tower = 'tower_very_hard_boss_2000068_4_3';
+    expect(entry(tower)).toMatchObject({ active: true, declarable: true, assumed: true });
+    expect(entry(tower, { metConditions: [tower] }).active).toBe(false);
+    expect(entry(tower, { fx: ['eff'] }).active).toBe(false);
+    expect(entry(tower, { fx: ['atk'] }).active).toBe(true);
+    // « un débuff » (groupe 9999) : toute chip de débuff sur la cible le lève.
+    const any = '4500350_4_1';
+    expect(entry(any).active).toBe(true);
+    expect(entry(any, {}, { fx: ['t_marked'] }).active).toBe(false);
+    expect(entry(any, {}, { fx: ['t_def'] }).active).toBe(true);
+  });
+
   it('Shichifuja : +200 % en contre-attaque ; le Dual Attack est signalé', () => {
     const id = 'Singularity_Passive_SHA_A_2';
     expect(active(run(SHICHIFUJA, striker), 'BT_DMG')).toBe(0);

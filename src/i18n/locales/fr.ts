@@ -646,6 +646,7 @@ const fr: Record<TranslationKey, string> = {
     "L'équipe ennemie a {buff}",
   'tools.damage-calculator.context.cond_ref.target_has_buff': 'La cible a {buff}',
   'tools.damage-calculator.context.cond_ref.target_has_not_buff': "La cible n'a pas {buff}",
+  'tools.damage-calculator.context.cond_ref.caster_stack_over': 'Assez de stacks de {buff}',
   'tools.damage-calculator.context.cond.target_hprate_over': 'PV de la cible au-dessus de {n} %',
   'tools.damage-calculator.context.cond.target_hprate_under': 'PV de la cible en dessous de {n} %',
   'tools.damage-calculator.context.cond.owner_hprate_over': "PV de l'attaquant au-dessus de {n} %",
@@ -665,6 +666,12 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.cond.target_alone': 'La cible est seule',
   'tools.damage-calculator.context.cond.target_together': 'La cible a des alliés sur le terrain',
   'tools.damage-calculator.context.cond.target_run_counter': 'Quand ce coup est une Contre-attaque',
+  'tools.damage-calculator.context.cond.target_class': 'La cible est {who}',
+  'tools.damage-calculator.context.cond.target_over_compare_to_stat_caster':
+    '{stat} : la cible a plus',
+  'tools.damage-calculator.context.cond.target_under_compare_to_stat_caster':
+    "{stat} : la cible n'a pas plus",
+  'tools.damage-calculator.context.cond.caster_stack_over': 'Assez de stacks',
   'tools.damage-calculator.context.cond.attacker_element_win': "Attaquant avantagé par l'élément",
   'tools.damage-calculator.context.cond.attacker_element_lose':
     "Attaquant désavantagé par l'élément",
@@ -807,6 +814,11 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.own_buffs': "Buffs sur l'attaquant",
   'tools.damage-calculator.context.own_debuffs': "Débuffs sur l'attaquant",
   'tools.damage-calculator.context.team_buffs': "Buffs sur toute l'équipe (lanceur inclus)",
+  'tools.damage-calculator.context.range_all': 'touche tous les ennemis',
+  'tools.damage-calculator.context.range_single': 'cible unique',
+  'tools.damage-calculator.context.on_target': 'sur la cible :',
+  'tools.damage-calculator.context.fallen_allies': 'Alliés morts',
+  'tools.damage-calculator.context.kills': 'Tours finis par une victime',
   'tools.damage-calculator.context.tgt_buffs': 'Buffs sur la cible',
   'tools.damage-calculator.context.tgt_debuffs': 'Débuffs sur la cible',
   'tools.damage-calculator.buffs.from_kits': '+ Depuis les kits',

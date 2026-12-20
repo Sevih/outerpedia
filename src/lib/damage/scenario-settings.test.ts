@@ -1,0 +1,240 @@
+/**
+ * Réglages de scénario que lisent les passifs des héros : lieu du combat
+ * (tour), classe de la cible, comparaison de stats, marqueurs à stacks,
+ * alliés tombés, victimes, débuffs de cible à valeur propre. Valeurs attendues
+ * tirées des tables (buffs.json) et des descriptions du jeu.
+ */
+import { describe, expect, it } from 'vitest';
+import charactersData from '../../../data/generated/damage/characters.json';
+import growthData from '../../../data/generated/damage/growth.json';
+import buffsData from '../../../data/generated/damage/buffs.json';
+import targetsData from '../../../data/generated/damage/targets.json';
+import equipmentData from '../../../data/generated/damage/equipment.json';
+import {
+  buildDamageReport,
+  type AttackerBuildInput,
+  type DamageData,
+  type DamageReportResult,
+  type TargetBuildInput,
+} from './inputs';
+
+const data = {
+  characters: charactersData,
+  growth: growthData,
+  buffs: buffsData,
+  targets: targetsData,
+  equipment: equipmentData,
+} as unknown as DamageData;
+
+const run = (
+  id: string,
+  over: Partial<AttackerBuildInput> = {},
+  tgt: Partial<TargetBuildInput> = {},
+): DamageReportResult =>
+  buildDamageReport(
+    {
+      id,
+      level: 120,
+      affinityLevel: 0,
+      codexLevel: 0,
+      skillLevels: {},
+      sheet: { atk: 10000, def: 5000, hp: 20000, critical_rate: 500, critical_dmg: 2000 },
+      ...over,
+    },
+    { element: 'fire', stats: { hp: 5_000_000, def: 2000, dmgRed: 500 }, boss: true, ...tgt },
+    data,
+    { trace: true },
+  );
+/** Somme ‰ d'un paragraphe de la formule sur une ligne (§ 9.1 infligés, § 9.2
+ *  réductions de la cible). */
+const sum = (r: DamageReportResult, ref: string, slot = 'S3'): number =>
+  r.slots
+    .find((s) => s.slot === slot && s.burst === undefined)!
+    .report.states[0].branches[0].trace!.find((t) => t.ref === ref)!.out;
+const dealt = (r: DamageReportResult, slot?: string) => sum(r, '§ 9.1', slot);
+
+const SIGMA = '2000052';
+const REY = '2000087';
+const ANARKY = '2000116';
+const DOMINE = '2000112';
+const LAMBDA = '2000124';
+const ASTEI = '2000059';
+const DEMIURGE_LUNA = '2000119';
+const SAERAN = '2000129';
+const ALICE = '2000020';
+const TITIA = '2000122';
+
+describe('lieu du combat : tour', () => {
+  it('Sigma : +150 % de dégâts et taux critique +20 % en tour seulement', () => {
+    const field = run(SIGMA);
+    for (const mode of ['tower', 'tower_hard', 'tower_element']) {
+      const tower = run(SIGMA, {}, { mode });
+      expect(dealt(tower) - dealt(field)).toBe(1500);
+      expect(tower.combatStats.critical_rate - field.combatStats.critical_rate).toBe(200);
+    }
+    expect(dealt(run(SIGMA, {}, { mode: 'world_boss' }))).toBe(dealt(field));
+  });
+});
+
+describe('cible : classe et comparaison de stats', () => {
+  const healer = Object.values(data.targets!.targets).find((t) => t.class === 'CCT_PRIEST')!.id;
+  const striker = Object.values(data.targets!.targets).find((t) => t.class === 'CCT_ATTACKER')!.id;
+  const ee = { gear: { ee: { enchant: 10 } } };
+
+  it('Rey : bonus contre un Healer, jugé sur la classe du monstre choisi', () => {
+    const on = (monsterId: string) =>
+      run(REY, ee, { monsterId }).gearPassives!.entries.find(
+        (e) => e.buffId === 'BID_CEQUIP_2000087_1',
+      )!;
+    expect(on(healer)).toMatchObject({ active: true, condition: 'TARGET_CLASS' });
+    expect(on(striker).active).toBe(false);
+  });
+
+  it('Rey : cible manuelle, classe inconnue, la condition se déclare', () => {
+    const id = 'BID_CEQUIP_2000087_1';
+    const e = (over = {}) =>
+      run(REY, { ...ee, ...over }).gearPassives!.entries.find((x) => x.buffId === id)!;
+    expect(e()).toMatchObject({ stateful: true, active: false, conditionValue: 5 });
+    expect(e({ metConditions: [id] }).active).toBe(true);
+  });
+
+  it('Anarky (DEF) et Gnosis Domine (VIT) : déclarées, jamais devinées', () => {
+    const pierce = (metConditions: string[]) =>
+      run(ANARKY, { ...ee, metConditions }).gearPassives!.entries.find(
+        (e) => e.buffId === 'BID_CEQUIP_2000116_ADD',
+      )!;
+    expect(pierce([])).toMatchObject({ stateful: true, active: false, conditionValue: 5 });
+    expect(pierce(['BID_CEQUIP_2000116_ADD']).active).toBe(true);
+    const id = 'trancendent_8_2000112_5';
+    expect(dealt(run(DOMINE, { metConditions: [id] })) - dealt(run(DOMINE))).toBe(500);
+  });
+});
+
+describe('compteurs et marqueurs', () => {
+  it('Demiurge Lambda : ses stacks donnent des stats, et +100 % contre un boss au plafond', () => {
+    const at = (n: number, ee = false) =>
+      run(LAMBDA, {
+        buffStacks: { '2000124_2_1': n },
+        ...(ee ? { gear: { ee: { enchant: 10 } } } : {}),
+      });
+    const boost = (n: number) => at(n).combatStats.damage_boost ?? 0;
+    expect(boost(4) - boost(0)).toBe(200);
+    expect(boost(99)).toBe(boost(10));
+    expect(dealt(at(9))).toBe(dealt(at(0)));
+    expect(dealt(at(10)) - dealt(at(9))).toBe(1000);
+    // EE : +5 % d'ATK par stack.
+    expect(at(10, true).combatStats.atk / at(0, true).combatStats.atk).toBeCloseTo(1.5, 3);
+    // Le compteur se déclare sous le nom du skill, sans case en double.
+    expect(at(0).kitPassives!.dynamic.find((d) => d.buffId === '2000124_2_1')).toMatchObject({
+      side: 'attacker',
+      maxStacks: 10,
+    });
+    expect(at(0).kitPassives!.entries.some((e) => e.stateful)).toBe(false);
+  });
+
+  it('Santa Sweetheart Luna alliée : ses stacks sont les siens, l’état se déclare', () => {
+    const id = '2000125_2_0_4';
+    const e = (metConditions: string[]) =>
+      run(ALICE, { allies: [{ id: '2000125' }], metConditions }).allyPassives!.entries.find(
+        (x) => x.buffId === id,
+      )!;
+    expect(e([])).toMatchObject({ stateful: true, active: false });
+    expect(e([id]).active).toBe(true);
+  });
+
+  it('Demiurge Astei : 1 stack d’office, un de plus par tour avec victime', () => {
+    const at = (killCount?: number) => dealt(run(ASTEI, killCount ? { killCount } : {}));
+    expect(at(1) - at()).toBe(50);
+    expect(at(10) - at()).toBe(500);
+  });
+
+  it('Demiurge Luna : +50 % par allié tombé', () => {
+    const at = (fallenAllies: number) =>
+      dealt(run(DEMIURGE_LUNA, { fallenAllies, metConditions: ['2000120_2_2'] }));
+    expect(at(3) - at(0)).toBe(1500);
+    expect(at(1) - at(0)).toBe(500);
+  });
+
+  it('Demiurge Saeran : +20 % par débuff de la cible, +200 % au plus', () => {
+    const at = (debuffCount: number) => dealt(run(SAERAN, {}, { debuffCount }), 'S1');
+    expect(at(5) - at(0)).toBe(1000);
+    expect(at(20) - at(0)).toBe(2000);
+  });
+});
+
+describe('débuffs de cible à valeur propre, déclarés par leur skill', () => {
+  it('Alice : −20 % de réduction de dégâts sur la cible', () => {
+    const id = '2000020_3_3';
+    const at = (n: number) => sum(run(ALICE, { buffStacks: { [id]: n } }), '§ 9.2');
+    expect(at(1) - at(0)).toBe(-200);
+    expect(at(9)).toBe(at(1));
+  });
+
+  it('Titia : −15 % par stack sur la stat de la cible, 5 au plus', () => {
+    const id = '2000122_3_1';
+    const red = (n: number) => run(TITIA, { buffStacks: { [id]: n } }).targetStats.dmgRed;
+    expect(red(0)).toBe(500);
+    expect(red(2)).toBe(200);
+    expect(red(9)).toBe(red(5));
+  });
+});
+
+describe('portée du skill', () => {
+  const range = (id: string, type: string) =>
+    data.characters.characters[id].skills
+      .map((s) => data.characters.skills[s.id])
+      .find((s) => s.type === type)!.rangeType;
+  const AIS = '2000096';
+  const SWITCH = '2000096_3_4';
+  const BRIAREOS = ['1031', 'BID_IRREGULAR_UO_WEAPON_4'];
+  const SUREFIRE = ['1001', 'BID_ITEM_UO_WEAPON_01'];
+  const weapon = (group: string): Partial<AttackerBuildInput> => ({
+    gear: { weapon: { groups: [group], tier: 4 } },
+  });
+
+  it('Ais Wallenstein : S3 monocible, sur toute l’équipe une fois sa case cochée', () => {
+    expect(range(AIS, 'SKT_ULTIMATE')).toBe('SINGLE');
+    const e = run(AIS).kitPassives!.entries.find((x) => x.buffId === SWITCH)!;
+    expect(e).toMatchObject({ stateful: true, active: false, callers: ['SKT_ULTIMATE'] });
+  });
+
+  it('les armes à portée ne jouent que sur les skills de cette portée', () => {
+    const callers = ([group, buffId]: string[], metConditions: string[] = [], id = AIS) =>
+      run(id, { ...weapon(group), metConditions }).gearPassives!.entries.find(
+        (e) => e.buffId === buffId,
+      )!.callers;
+    expect(callers(SUREFIRE)).toContain('SKT_ULTIMATE');
+    expect(callers(SUREFIRE, [SWITCH])).not.toContain('SKT_ULTIMATE');
+    // Core Fusion Lisha : S2 sur deux cibles, monocible une fois le buff là —
+    // trop tard pour un buff de début de skill.
+    expect(callers(SUREFIRE, ['2700005_2_2'], '2700005')).not.toContain('SKT_SECOND');
+    expect(callers(BRIAREOS)).not.toContain('SKT_ULTIMATE');
+    expect(callers(BRIAREOS, [SWITCH])).toContain('SKT_ULTIMATE');
+    const s3 = (metConditions: string[]) =>
+      dealt(run(AIS, { ...weapon(BRIAREOS[0]), metConditions }));
+    expect(s3([SWITCH]) - s3([])).toBe(400);
+  });
+});
+
+describe('buffs d’équipe réservés à un élément', () => {
+  const declared = (id: string, ally: string, buffId: string) =>
+    run(id, { allies: [{ id: ally, ee: { enchant: 10 } }] }).allyPassives!.dynamic.find(
+      (d) => d.buffId === buffId,
+    );
+
+  it('EE de Titia : +15 % de DMG Boost par stack aux Fire, rien aux autres', () => {
+    const id = 'BID_CEQUIP_2000122_ADD';
+    const fire = Object.values(data.characters.characters).find(
+      (c) => c.element === 'CET_FIRE' && c.id !== TITIA,
+    )!.id;
+    expect(declared(fire, TITIA, id)).toMatchObject({ side: 'attacker', maxStacks: 4 });
+    expect(declared(ALICE, TITIA, id)).toBeUndefined();
+  });
+
+  it('le porteur en profite aussi', () => {
+    const r = run(TITIA, { gear: { ee: { enchant: 10 } } });
+    expect(
+      r.gearPassives!.dynamic.find((d) => d.buffId === 'BID_CEQUIP_2000122_ADD'),
+    ).toMatchObject({ side: 'attacker', maxStacks: 4 });
+  });
+});

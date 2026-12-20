@@ -642,6 +642,7 @@ const en = {
   'tools.damage-calculator.context.cond_ref.caster_enemy_team_has_buff': 'Enemy team has {buff}',
   'tools.damage-calculator.context.cond_ref.target_has_buff': 'Target has {buff}',
   'tools.damage-calculator.context.cond_ref.target_has_not_buff': 'Target does not have {buff}',
+  'tools.damage-calculator.context.cond_ref.caster_stack_over': 'Enough stacks of {buff}',
   'tools.damage-calculator.context.cond.target_hprate_over': 'Target HP above {n}%',
   'tools.damage-calculator.context.cond.target_hprate_under': 'Target HP below {n}%',
   'tools.damage-calculator.context.cond.owner_hprate_over': 'Attacker HP above {n}%',
@@ -660,6 +661,12 @@ const en = {
   'tools.damage-calculator.context.cond.target_alone': 'Target is alone',
   'tools.damage-calculator.context.cond.target_together': 'Target has allies on the battlefield',
   'tools.damage-calculator.context.cond.target_run_counter': 'When this hit is a Counterattack',
+  'tools.damage-calculator.context.cond.target_class': 'Target is a {who}',
+  'tools.damage-calculator.context.cond.target_over_compare_to_stat_caster':
+    "The target's {stat} is higher",
+  'tools.damage-calculator.context.cond.target_under_compare_to_stat_caster':
+    "The target's {stat} is not higher",
+  'tools.damage-calculator.context.cond.caster_stack_over': 'Enough stacks',
   'tools.damage-calculator.context.cond.attacker_element_win':
     'Attacker has the elemental advantage',
   'tools.damage-calculator.context.cond.attacker_element_lose':
@@ -804,6 +811,11 @@ const en = {
   'tools.damage-calculator.context.own_buffs': 'Buffs on the attacker',
   'tools.damage-calculator.context.own_debuffs': 'Debuffs on the attacker',
   'tools.damage-calculator.context.team_buffs': 'Buffs across the team (caster included)',
+  'tools.damage-calculator.context.range_all': 'hits all enemies',
+  'tools.damage-calculator.context.range_single': 'hits a single enemy',
+  'tools.damage-calculator.context.on_target': 'on the target:',
+  'tools.damage-calculator.context.fallen_allies': 'Dead allies',
+  'tools.damage-calculator.context.kills': 'Turns ended with a kill',
   'tools.damage-calculator.context.tgt_buffs': 'Buffs on the target',
   'tools.damage-calculator.context.tgt_debuffs': 'Debuffs on the target',
   'tools.damage-calculator.buffs.from_kits': '+ From kits',

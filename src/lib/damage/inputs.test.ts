@@ -145,7 +145,7 @@ describe('inputs — affinité et chips', () => {
     const { buffs, unresolved } = resolveFx(['atk', 't_marked', 't_dmg_taken', 'def_down']);
     expect(buffs).toEqual([
       { type: 'BT_STAT', stat: 'ST_ATK', applyingType: 'OAT_RATE', value: 300, tooltipId: 7 },
-      { type: 'BT_MARKING' },
+      { type: 'BT_MARKING', tooltipId: 36, debuff: true },
       {
         type: 'BT_STAT',
         stat: 'ST_DEF',

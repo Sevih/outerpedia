@@ -336,11 +336,11 @@ describe('gear — sets ENCHANTÉS : niveau de buff = BuffLevel_xP + 1 (client)'
   it('Immunity (18) 4P enchanté : sa seule ligne (niveau 2) est trouvée, sans repli', () => {
     const only = buffs.buffs['BID_ITEM_UO_SET_18_1'];
     expect(Math.min(...only.map((r) => r.level))).toBe(2);
+    // Réduction des dégâts SUBIS par le porteur : sans effet sur les dégâts
+    // qu'il inflige, donc ni comptée ni signalée — et la ligne est trouvée.
     const info = setPassives('18', true);
-    // Réduction des dégâts SUBIS : signalée hors pipeline, mais bien LUE — une
-    // ligne introuvable ne laisserait aucune trace.
-    const seen = [...info.entries, ...info.unresolved, ...info.dynamic].map((e) => e.buffId);
-    expect(seen).toContain('BID_ITEM_UO_SET_18_1');
+    expect(only[0].type).toBe('BT_DMG_REDUCE');
+    expect([...info.entries, ...info.unresolved, ...info.dynamic]).toEqual([]);
   });
 
   it('IgnoreLowSet (ligne fabriquée) : un buff 4P posé retire le 2P ; à 2 pièces le 2P reste', () => {
@@ -819,7 +819,7 @@ describe('buffs restreints par slot — Noa (donnée réelle, fixture 10/08/2026
         Element.Earth,
         {},
         undefined,
-        targetIsBoss,
+        { isBoss: targetIsBoss },
       );
     const vsBoss = resolve(true);
     // Porté par S1 ET S3 (actifs) : lanceurs = les référents, pas le CSV.

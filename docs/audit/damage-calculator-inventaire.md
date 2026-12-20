@@ -21,7 +21,7 @@
 - **La case « break » ne fait que la moitié du travail** : elle active nos bonus
   contre une cible en break, pas les dégâts subis en plus par la cible (+8 % en
   général, +40 % et plus chez quelques boss).
-- **52 héros sur 132** ont au moins une ligne non comptée, surtout des DoT posés
+- **40 héros sur 132** ont au moins une ligne non comptée, surtout des DoT posés
   par un passif et des pertes de PV en %.
 
 ## Méthode
@@ -55,28 +55,30 @@ Chaque objet est rangé dans sa case la moins bonne.
 
 | Famille             | Total | Compté seul | Avec un réglage | **Non compté** | Alliés ou hors périmètre | Sans effet sur les dégâts |
 | ------------------- | ----: | ----------: | --------------: | -------------: | -----------------------: | ------------------------: |
-| Armes               |    59 |           3 |              15 |         **10** |                        3 |                        28 |
-| Accessoires         |    55 |           5 |              19 |          **3** |                        3 |                        25 |
+| Armes               |    59 |           5 |              17 |          **6** |                        3 |                        28 |
+| Accessoires         |    55 |           5 |              22 |              0 |                        3 |                        25 |
 | Talismans           |    15 |           0 |               1 |              0 |                        0 |                        14 |
-| Sets, 2 pièces      |    21 |           0 |               3 |          **1** |                        0 |                        17 |
-| Sets, 4 pièces      |    21 |           0 |               3 |          **3** |                        0 |                        15 |
-| EE +10              |   132 |          60 |              23 |         **24** |                        1 |                        24 |
+| Sets, 2 pièces      |    21 |           0 |               4 |              0 |                        0 |                        17 |
+| Sets, 4 pièces      |    21 |           0 |               6 |              0 |                        0 |                        15 |
+| EE +10              |   132 |          67 |              34 |         **11** |                        0 |                        20 |
 | Bonus +15 offensifs |     8 |           0 |               0 |          **7** |                        0 |    1 (déjà dans la fiche) |
 | Réacteurs Chaos     |    10 |           0 |               0 |          **5** |                        0 |                         5 |
 | Modules Chaos       |    20 |           0 |               0 |          **7** |                 1 chaîne |                        12 |
 
+Compté depuis le 20/12 : les PV max sont demandés dès qu'un objet ou un passif les
+lit (Revenge, Violent Sledgehammer, Dancer's Necklace, EE de Sterope et de Mero) ;
+la portée du skill lancé (Surefire Greatsword, Briareos's Recklessness) ; les auras
+par élément ; la classe de la cible (Rey) ; la comparaison de stats (Anarky, à
+cocher) ; les stacks de Demiurge Lambda.
+
 ### Ce qui manque
 
-| Trou                                                        | Objets                                                                                                                                                                                                | Effet sur un coup                                           | Solution                                                                                                                    |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **Bonus +15** (arme et accessoire), absent de nos données   | 7 des 8 bonus offensifs : dégâts contre un élément (+40 à +100 %), contre un boss de Singularity (+90 à +150 %), S3 contre un boss de Singularity (+100 à +200 %)                                     | jusqu'à **+40 %**, +60 % et +71 % par pièce                 | datagen ajoute les lignes, puis deux sélecteurs à l'écran (bonus, valeur). Le moteur sait déjà les calculer                 |
-| **Pièces Chaos**, absentes de nos données                   | 5 réacteurs (+40 % contre un élément), 7 modules                                                                                                                                                      | +16 % par ligne de réacteur, **+18 à +32 %** par module     | même travail ; 4 modules demandent en plus la portée du skill ou une comparaison de stats                                   |
-| **PV max jamais demandés** quand un OBJET lit les PV perdus | Revenge, Violent Sledgehammer, Dancer's Necklace, EE de Sterope et de Mero (les autres objets touchés ne changent que la VIT, la DEF ou l'EFF)                                                        | Revenge 4 pièces **+156 %**, Sterope +55 %, 14 à 17 % sinon | écran : montrer le champ PV dès qu'un passif du rapport lit les PV. Aujourd'hui l'objet est accepté et vaut 0, sans le dire |
-| DoT posés par une arme ou un EE                             | 6 armes (Heartunder's Blade, Noblewoman's Guile, Bloody Edge, Sacreed Edge, Radiant Spear of Dawn, Film Industry Unfair Contract) ; EE de Marian, Philia, Eliza, Drakhan, Vlada, Maxie, Gnosis Viella | un tick vaut 15 à 25 % d'un coup                            | moteur : ajouter ces DoT aux lignes déjà affichées pour les skills                                                          |
-| Portée du skill (monocible ou zone)                         | Surefire Greatsword, Briareos's Recklessness (mage)                                                                                                                                                   | +40 % et +16 %                                              | moteur : la portée est déjà connue                                                                                          |
-| Aura limitée à un élément de l'équipe                       | EE de Tamamo-no-Mae, Summer Knight's Dream Ember, Monad Iota, Kappa                                                                                                                                   | +12 à +20 %                                                 | moteur : l'élément de l'attaquant est connu                                                                                 |
-| Conditions propres à un EE                                  | Rey (classe de la cible), Anarky (comparaison de stats), Demiurge Lambda (stacks)                                                                                                                     | +17 %, +43 %, +5 %                                          | Rey : donnée déjà là. Anarky : sens de la comparaison à relire dans le client                                               |
-| Groupes de buffs                                            | EE de Lisha, Noa, Maxwell, Adelie                                                                                                                                                                     | non chiffré                                                 | datagen : sortir les membres des groupes                                                                                    |
+| Trou                                                      | Objets                                                                                                                                                                                                | Effet sur un coup                                       | Solution                                                                                                    |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Bonus +15** (arme et accessoire), absent de nos données | 7 des 8 bonus offensifs : dégâts contre un élément (+40 à +100 %), contre un boss de Singularity (+90 à +150 %), S3 contre un boss de Singularity (+100 à +200 %)                                     | jusqu'à **+40 %**, +60 % et +71 % par pièce             | datagen ajoute les lignes, puis deux sélecteurs à l'écran (bonus, valeur). Le moteur sait déjà les calculer |
+| **Pièces Chaos**, absentes de nos données                 | 5 réacteurs (+40 % contre un élément), 7 modules                                                                                                                                                      | +16 % par ligne de réacteur, **+18 à +32 %** par module | même travail ; 4 modules demandent en plus la portée du skill ou une comparaison de stats                   |
+| DoT posés par une arme ou un EE                           | 6 armes (Heartunder's Blade, Noblewoman's Guile, Bloody Edge, Sacreed Edge, Radiant Spear of Dawn, Film Industry Unfair Contract) ; EE de Marian, Philia, Eliza, Drakhan, Vlada, Maxie, Gnosis Viella | un tick vaut 15 à 25 % d'un coup                        | moteur : ajouter ces DoT aux lignes déjà affichées pour les skills                                          |
+| Groupes de buffs                                          | EE de Lisha, Noa, Maxwell, Adelie                                                                                                                                                                     | non chiffré                                             | datagen : sortir les membres des groupes                                                                    |
 
 À part : 32 EE baissent la RES de la cible pour un élément donné. Cela ne change
 aucun montant, seulement la chance de poser un DoT. Les PV pour Veronica et
@@ -84,28 +86,26 @@ la VIT pour Laine et Fatal sont demandés depuis le 20/12 : ces trois EE sont co
 
 ## 2. Kits des héros
 
-2647 lignes lues pour 132 héros : 363 comptées seules, 292 avec un réglage,
-138 déjà dans la fiche, 17 qui ne servent qu'aux alliés, 132 hors périmètre (chaînes,
-duos, ripostes), 1563 sans effet sur les dégâts, et **142 non comptées chez 52 héros**.
+2642 lignes lues pour 132 héros : 368 comptées seules, 314 avec un réglage,
+138 déjà dans la fiche, 16 qui ne servent qu'aux alliés, 132 hors périmètre (chaînes,
+duos, ripostes), 1563 sans effet sur les dégâts, et **111 non comptées chez 40 héros**
+(142 chez 52 héros avant le 20/12).
 
-| Trou                                            | Héros | Lesquels                                                                                                                                                                                                                                | Effet                                                                          | Solution                                                                     |
-| ----------------------------------------------- | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| DoT posés par un passif, ou sous condition      |    22 | Iris, Marian, Francesca, Philia, Parti, Eliza, Guizam, Sigma, Notia, Astei, Vlada, Roxie, Kitsune Tamamo-no-Mae, Gnosis Beth, Ember, Bell Cranel, Fortuna, Gnosis Viella, Eris, Resonance Eliza, Core Fusion Eternal, Core Fusion Notia | médiane 18 % d'un coup par tick                                                | moteur, avec les DoT d'équipement                                            |
-| Perte de PV en %                                |    12 | Beth, Demiurge Drakhan, Kappa, Kuro, Omega Nadja, Summer Knight's Dream Ember, Mystic Sage Ame, Gnosis Domine, Aisla, Demiurge Lambda, Santa Sweetheart Luna, Demiurge Saeran                                                           | dépend des PV du boss et de son plafond                                        | une ligne à part dans le rapport ; la règle est connue (spec formule § 14.5) |
-| Détonation de DoT                               |     9 | Francesca, Parti, Vlada, Kitsune Tamamo-no-Mae, Gnosis Beth, Gnosis Viella, Eris, Resonance Eliza, Core Fusion Notia                                                                                                                    | les ticks restants d'un coup                                                   | réglage « DoT présents et tours restants » ; règle connue (§ 14.6)           |
-| **Actif en tour seulement**                     |     2 | Core Fusion Snow, Sigma                                                                                                                                                                                                                 | **+63 %**, +60 %                                                               | moteur : la cible choisie dit déjà si c'est une tour                         |
-| PV max non demandés                             |     2 | Ais Wallenstein, Bleu                                                                                                                                                                                                                   | +68 %, +19 %                                                                   | écran, avec les objets                                                       |
-| Alliés tombés                                   |     1 | Demiurge Luna                                                                                                                                                                                                                           | +60 %                                                                          | réglage « alliés en vie »                                                    |
-| Stacks de ressource propre                      |     2 | Demiurge Lambda, Santa Sweetheart Luna                                                                                                                                                                                                  | +40 % et +20 % au palier, +2 à +8 % par les stacks                             | réglage « N stacks » (le point en attente du TODO)                           |
-| Compteur de débuffs de la cible, jamais affiché |     1 | Demiurge Saeran (transcendance)                                                                                                                                                                                                         | +33 % à 5 débuffs                                                              | écran : une ligne de plus dans la liste des compteurs                        |
-| Aura d'équipe par élément                       |     2 | Fortuna, Monad Iota                                                                                                                                                                                                                     | +30 %                                                                          | moteur, avec les EE                                                          |
-| Condition sur la cible                          |     2 | Rey (classe), Gnosis Domine (comparaison de stats)                                                                                                                                                                                      | +30 %, +20 %                                                                   | Rey : donnée déjà là ; Gnosis Domine : client à relire                       |
-| Victimes comptées                               |     1 | Demiurge Astei                                                                                                                                                                                                                          | +12 % à 10 victimes                                                            | réglage « N victimes »                                                       |
-| Débuff de cible à valeur propre                 |     4 | Mystic Sage Ame, Resonance Eliza, Titia, Resonance Hanbyul Lee                                                                                                                                                                          | +18 %, +14 % ; les deux autres seulement si la cible a une réduction de dégâts | ces débuffs deviennent des cases à cocher                                    |
-| Dégâts subis en plus par la cible               |     1 | Alice                                                                                                                                                                                                                                   | +8 %                                                                           | le bouton est affiché mais ne fait rien                                      |
-| Portée du skill changée en combat               |     4 | Lisha, Core Fusion Lisha, Ame, Ais Wallenstein                                                                                                                                                                                          | non chiffré                                                                    | case à cocher                                                                |
-| Groupes de buffs, mécaniques propres            |     9 | Edelweiss, Gnosis Beth, Holy Night's Blessing Dianne, Delta, Midnight Rush Skadi, Ame, Ember, Kuro, Omega Nadja                                                                                                                         | non chiffré                                                                    | au cas par cas, client à relire                                              |
-| Skill sans coups extraits                       |     1 | Hanbyul Lee                                                                                                                                                                                                                             | lignes sans dégâts                                                             | datagen                                                                      |
+Réglages ajoutés le 20/12 : PV max (Ais Wallenstein, Bleu), alliés morts (Demiurge
+Luna), tours finis par une victime (Demiurge Astei), stacks propres (Demiurge Lambda,
+Santa Sweetheart Luna), débuffs de la cible (Demiurge Saeran), débuffs à valeur propre
+(Alice, Mystic Sage Ame, Resonance Eliza, Titia, Resonance Hanbyul Lee), portée changée
+en combat (Lisha, Core Fusion Lisha, Ame, Ais Wallenstein). En automatique : la tour
+(Sigma, Core Fusion Snow), la classe de la cible (Rey), les buffs d'équipe par élément.
+Gnosis Domine compare deux stats en plein combat : case à cocher.
+
+| Trou                                       | Héros | Lesquels                                                                                                                                                                                                                                | Effet                                   | Solution                                                                     |
+| ------------------------------------------ | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------- |
+| DoT posés par un passif, ou sous condition |    22 | Iris, Marian, Francesca, Philia, Parti, Eliza, Guizam, Sigma, Notia, Astei, Vlada, Roxie, Kitsune Tamamo-no-Mae, Gnosis Beth, Ember, Bell Cranel, Fortuna, Gnosis Viella, Eris, Resonance Eliza, Core Fusion Eternal, Core Fusion Notia | médiane 18 % d'un coup par tick         | moteur, avec les DoT d'équipement                                            |
+| Perte de PV en %                           |    12 | Beth, Demiurge Drakhan, Kappa, Kuro, Omega Nadja, Summer Knight's Dream Ember, Mystic Sage Ame, Gnosis Domine, Aisla, Demiurge Lambda, Santa Sweetheart Luna, Demiurge Saeran                                                           | dépend des PV du boss et de son plafond | une ligne à part dans le rapport ; la règle est connue (spec formule § 14.5) |
+| Détonation de DoT                          |     9 | Francesca, Parti, Vlada, Kitsune Tamamo-no-Mae, Gnosis Beth, Gnosis Viella, Eris, Resonance Eliza, Core Fusion Notia                                                                                                                    | les ticks restants d'un coup            | réglage « DoT présents et tours restants » ; règle connue (§ 14.6)           |
+| Groupes de buffs, mécaniques propres       |     9 | Edelweiss, Gnosis Beth, Holy Night's Blessing Dianne, Delta, Midnight Rush Skadi, Ame, Ember, Kuro, Omega Nadja                                                                                                                         | non chiffré                             | au cas par cas, client à relire                                              |
+| Skill sans coups extraits                  |     1 | Hanbyul Lee                                                                                                                                                                                                                             | lignes sans dégâts                      | datagen                                                                      |
 
 ## 3. Boss et contenus
 
@@ -149,15 +149,27 @@ Chimera, Tyrant Toddler et les sous-boss de Guild Raid), boss qui porte un buff
 précis (21, dont les 10 niveaux de Planetary Control Unit Epsilon), boss seul (14
 niveaux de Glicys), comparaison de stats (14, dont les 10 niveaux de Gornolf).
 
-## 4. Ce que le moteur sait calculer et que l'écran ne permet pas
+## 4. Ce que le moteur sait calculer et que l'écran ne permettait pas
 
-1. Les PV max, quand un objet ou un passif les lit.
-2. Le compteur de débuffs de la cible, pour Demiurge Saeran.
-3. Le lieu du combat : le moteur connaît la tour, l'écran ne la lui dit jamais.
-4. Le nombre d'alliés en vie.
-5. Les boutons « dégâts subis » de la cible : affichés, sans effet.
-6. Les règles de rang de Singularity, présentes dans la cible mais jamais lues
-   (comptées depuis le 20/12).
+Réglé le 20/12 : PV max, compteur de débuffs pour Demiurge Saeran, tour, alliés morts.
+Les boutons « dégâts subis » de la cible n'avaient pas d'effet : ils sont retirés, et
+chaque débuff de ce genre se déclare sous le nom du skill qui le pose.
+
+### À contrôler en jeu
+
+- **Shichifuja, +200 %** : la donnée dit que la condition lit le boss (`TARGET`), le
+  texte du jeu parle de la contre-attaque de l'attaquant. Le site suit le texte. La
+  case n'est jamais cochée d'office ; à mesurer avec un héros qui contre-attaque.
+- **Seuil des stacks** de Demiurge Lambda et de Santa Sweetheart Luna : 10, le
+  plafond, pour les trois lignes du jeu. Le nombre exact n'est pas dans nos données.
+
+### « Un buff », « un débuff »
+
+Les conditions de boss 9996 à 9999 visent de vrais groupes : 9997 et 9999 contiennent
+Burned, Poisoned, Stunned et tous les autres débuffs, pas seulement ceux de stats
+(`ToolTipGroupTemplet`, 60 et 105 membres). 9996 et 9997 laissent de côté les
+variantes qu'on ne peut pas retirer. Les conditions « n'a pas le buff » sont comptées
+d'office depuis le 20/12 (vraies au début du combat) ; la case reste modifiable.
 
 ## 5. Ordre de travail proposé
 

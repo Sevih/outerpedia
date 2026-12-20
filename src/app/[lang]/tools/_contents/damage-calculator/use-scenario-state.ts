@@ -114,6 +114,8 @@ export function useScenarioState({
   const [atkBuffN, setAtkBuffN] = useState(0);
   const [atkDebuffN, setAtkDebuffN] = useState(0);
   const [atkTeamBuffN, setAtkTeamBuffN] = useState(0);
+  const [fallenAllies, setFallenAllies] = useState(0);
+  const [killN, setKillN] = useState(0);
   const [tgtBuffN, setTgtBuffN] = useState(0);
   const [tgtDebuffN, setTgtDebuffN] = useState(0);
   // PV actuels de l'attaquant (%) — ne sert qu'aux sets « missing Health ».
@@ -179,6 +181,8 @@ export function useScenarioState({
     setAtkBuffN(0);
     setAtkDebuffN(0);
     setAtkTeamBuffN(0);
+    setFallenAllies(0);
+    setKillN(0);
     setTgtBuffN(0);
     setTgtDebuffN(0);
     // Cycle de capture (dev) : un nouveau scénario repart d'observés vides.
@@ -245,6 +249,8 @@ export function useScenarioState({
       if (typeof st.ob === 'number') setAtkBuffN(Math.min(Math.max(st.ob, 0), 20));
       if (typeof st.od === 'number') setAtkDebuffN(Math.min(Math.max(st.od, 0), 20));
       if (typeof st.ot === 'number') setAtkTeamBuffN(Math.min(Math.max(st.ot, 0), 40));
+      if (typeof st.fa === 'number') setFallenAllies(Math.min(Math.max(st.fa, 0), 3));
+      if (typeof st.kn === 'number') setKillN(Math.min(Math.max(st.kn, 0), 98));
     }
     if (st.g) setTargetTab('manual');
     if (st.ti && targets.some((tg) => tg.id === st.ti)) {
@@ -402,6 +408,8 @@ export function useScenarioState({
       if (atkBuffN > 0) z.ob = atkBuffN;
       if (atkDebuffN > 0) z.od = atkDebuffN;
       if (atkTeamBuffN > 0) z.ot = atkTeamBuffN;
+      if (fallenAllies > 0) z.fa = fallenAllies;
+      if (killN > 0) z.kn = killN;
     }
     if (targetTab === 'manual') z.g = 1;
     if (targetId) {
@@ -565,6 +573,10 @@ export function useScenarioState({
     setAtkDebuffN,
     atkTeamBuffN,
     setAtkTeamBuffN,
+    fallenAllies,
+    setFallenAllies,
+    killN,
+    setKillN,
     tgtBuffN,
     setTgtBuffN,
     tgtDebuffN,

@@ -31,6 +31,7 @@
 import {
   applyStatEnhance,
   collectStatChannels,
+  effectiveValue,
   STAT_ENHANCE_TYPES,
   type ActiveBuff,
 } from './aggregate';
@@ -45,6 +46,9 @@ import {
   resolveQuirkPassives,
   type GearDynamicEntry,
   type GearPassivesInfo,
+  type FightFacts,
+  RESOURCE_TYPE,
+  SKILL_RANGE_SWITCHES,
   type GearSelection,
 } from './gear';
 import {
@@ -275,6 +279,8 @@ export interface DataTargetSkill {
 export interface DataTarget {
   id: string;
   element: string;
+  /** Classe `CCT_*` du monstre. */
+  class?: string;
   skills: { slot: number; id: string }[];
   /** `breakBuffIds` : buffs que la cible porte tant qu'elle est en break. */
   rage?: { breakBuffIds?: string[] };
@@ -554,8 +560,10 @@ export const FX_CATALOG: Record<string, ActiveBuff | null> = {
     tooltipId: 21,
     debuff: true,
   },
-  t_marked: { type: 'BT_MARKING' },
-  // Magnitude non standardisée par le jeu — jamais devinée.
+  t_marked: { type: 'BT_MARKING', tooltipId: 36, debuff: true },
+  // Magnitude propre à chaque skill : plus de chip (20/12/2026), l'effet se
+  // déclare sous le nom du skill (`isDeclarableTargetDebuff`). Les clés restent
+  // pour les anciens liens, signalées non résolues.
   t_dmg_red: null,
   t_dmg_taken: null,
 };
@@ -579,6 +587,28 @@ export const FX_CHIP_TOOLTIPS: Record<number, string> = {
   12: 'chd',
   15: 'spd',
 };
+
+/** Tooltips des débuffs STANDARD de la cible (chips `t_*`) : déclarés par leur
+ *  chip, jamais par un stepper. */
+const TARGET_CHIP_TOOLTIPS: ReadonlySet<number> = new Set(
+  Object.entries(FX_CATALOG).flatMap(([key, b]) =>
+    key.startsWith('t_') && b?.tooltipId !== undefined ? [b.tooltipId] : [],
+  ),
+);
+
+/**
+ * Débuff à valeur PROPRE qu'un skill laisse sur la cible (Alice : −200 ‰ de
+ * réduction de dégâts ; Mystic Sage Ame : −5 % de DEF par stack, 5 au plus) :
+ * le scénario le déclare comme un effet à stacks. Les débuffs standard gardent
+ * leur chip, les stats que la cible du scénario ne porte pas ne pèsent rien.
+ */
+export function isDeclarableTargetDebuff(d: GearDynamicEntry): boolean {
+  if (d.side !== 'defender') return false;
+  if (d.tooltipId !== undefined && TARGET_CHIP_TOOLTIPS.has(d.tooltipId)) return false;
+  if (d.buff.type === 'BT_DMG_REDUCE') return true;
+  const key = d.buff.type === 'BT_STAT' ? TARGET_STAT_MAP[d.buff.stat ?? ''] : undefined;
+  return key === 'def' || key === 'dmgRed' || key === 'cdmgRed';
+}
 
 /** Chips → buffs actifs ; les clés sans magnitude standard partent en `unresolved`. */
 export function resolveFx(keys: string[]): { buffs: ActiveBuff[]; unresolved: string[] } {
@@ -661,6 +691,10 @@ export interface AttackerBuildInput {
   debuffCount?: number;
   /** Σ des buffs positifs de l'ÉQUIPE (§ 9.1 BT_DMG_OWNER_TEAM_BUFF). */
   teamBuffCount?: number;
+  /** Alliés tombés (0..3) — `BT_DMG_MY_TEAM_DECREASE` (Demiurge Luna). */
+  fallenAllies?: number;
+  /** Tours finis par une victime — `BT_DMG_KILL_COUNT_STACK` (Demiurge Astei). */
+  killCount?: number;
   /** ALLIÉS déclarés (z `al`) — leurs passifs d'équipe `MY_TEAM*` et leurs
    *  auras `ENEMY*` atteignent le scénario (resolveAllyPassives). */
   allies?: AllyBuildInput[];
@@ -905,8 +939,8 @@ function applyTargetStatChannel(
     const key = b.stat !== undefined ? TARGET_STAT_MAP[b.stat] : undefined;
     if (key === undefined) continue;
     const slot = (acc[key] ??= { add: 0, rate: 0 });
-    if (b.applyingType === 'OAT_RATE') slot.rate += b.value ?? 0;
-    else slot.add += b.value ?? 0;
+    if (b.applyingType === 'OAT_RATE') slot.rate += effectiveValue(b);
+    else slot.add += effectiveValue(b);
   }
   const out = { ...base };
   for (const [key, agg] of Object.entries(acc) as [
@@ -1011,8 +1045,50 @@ export function buildDamageReport(
   const metConditions = attacker.metConditions?.length
     ? new Set(attacker.metConditions)
     : undefined;
+  const targetClass =
+    target.monsterId !== undefined ? data.targets?.targets[target.monsterId]?.class : undefined;
+  // Portée de chaque skill, bascule déclarée comprise (`BT_SKILL_RANGE_*`, case
+  // « Skill mechanics », z `cs`) : elle décide du compte de cibles (§ 7, § 9.1)
+  // et des buffs réservés à une portée.
+  const skillRanges: Record<string, string> = {};
+  for (const { id } of char.skills) {
+    const sk = data.characters.skills[id];
+    if (sk) skillRanges[sk.type] = sk.rangeType;
+  }
+  const baseSkillRanges = { ...skillRanges };
+  for (const { id } of char.skills)
+    for (const buffId of data.characters.skills[id]?.levels[0]?.buffIds ?? [])
+      for (const row of data.buffs.buffs[buffId] ?? []) {
+        const to = SKILL_RANGE_SWITCHES[row.type];
+        if (to === undefined || !metConditions?.has(buffId)) continue;
+        for (const type of row.callerSkillType?.split(',') ?? [])
+          if (skillRanges[type] !== undefined) skillRanges[type] = to;
+      }
+  const resources: Record<number, { stacks: number; max: number }> = {};
+  for (const { id } of char.skills)
+    for (const buffId of data.characters.skills[id]?.levels[0]?.buffIds ?? [])
+      for (const row of data.buffs.buffs[buffId] ?? []) {
+        if (row.type !== RESOURCE_TYPE || row.tooltipId === undefined) continue;
+        const max = row.stackCount ?? 1;
+        const stacks = Math.min(attacker.buffStacks?.[buffId] ?? 0, max);
+        resources[row.tooltipId] = { stacks, max };
+      }
+  const fight: FightFacts = {
+    resources,
+    skillRanges,
+    baseSkillRanges,
+    isBoss: target.boss === true,
+    ...(targetClass !== undefined ? { class: targetClass } : {}),
+    tower: target.mode?.startsWith('tower') === true,
+  };
+  // Une chip porte aussi les groupes « un buff » (9996, 9998) ou « un débuff »
+  // (9997, 9999) que testent les conditions (`IsCheckHasBuff`).
   const fxTooltips = (keys: string[] | undefined): Set<number> =>
-    new Set(resolveFx(keys ?? []).buffs.flatMap((b) => (b.tooltipId ? [b.tooltipId] : [])));
+    new Set(
+      resolveFx(keys ?? []).buffs.flatMap((b) =>
+        b.tooltipId ? [b.tooltipId, ...(b.debuff ? [9997, 9999] : [9996, 9998])] : [],
+      ),
+    );
 
   // Passifs de BOSS du preset (passives.ts) : « un débuff comme un autre »
   // (Sevih 05/08) — ils traversent les MÊMES canaux que les chips, jamais les
@@ -1039,12 +1115,7 @@ export function buildDamageReport(
     buffStacks: attacker.buffStacks,
     attackerTooltips: fxTooltips(attacker.fx),
     defenderTooltips: fxTooltips(target.fx),
-    skillRanges: Object.fromEntries(
-      char.skills.flatMap(({ id }) => {
-        const sk = data.characters.skills[id];
-        return sk ? [[sk.type, sk.rangeType]] : [];
-      }),
-    ),
+    skillRanges,
   };
   const added: BossAddedBuffs = {
     ...(target.rankOptions ? { rankOptions: target.rankOptions } : {}),
@@ -1101,7 +1172,7 @@ export function buildDamageReport(
           attackerElement,
           defenderElement,
           metConditions,
-          target.boss === true,
+          fight,
           undefined,
           char.class,
         )
@@ -1150,8 +1221,13 @@ export function buildDamageReport(
     defenderElement,
     attacker.skillLevels,
     metConditions,
-    target.boss === true,
+    fight,
   );
+  // Compteur de victimes : le buff naît à 1 stack et en gagne un à la fin de
+  // chaque tour où l'équipe a fait une victime (`CBuff.SetStack`).
+  for (const e of kitPassives.entries)
+    if (e.buff.type === 'BT_DMG_KILL_COUNT_STACK')
+      e.buff = { ...e.buff, stacks: 1 + (attacker.killCount ?? 0) };
   // Suites additionnelles (`BT_ADDITIVE_ATTACK_ON_EVENT`, gear.ts) : comptées
   // dans la ligne quand leur buff est déclaré rempli (z `cs`) ou évalué
   // actif par le scénario (condition statique — cible boss pour Poolside
@@ -1179,7 +1255,7 @@ export function buildDamageReport(
       data.buffs,
       defenderElement,
       metConditions,
-      target.boss === true,
+      fight,
     );
   }
   const quirkBuffs = (side: 'attacker' | 'defender'): ActiveBuff[] =>
@@ -1220,7 +1296,7 @@ export function buildDamageReport(
           defenderElement,
           {},
           metConditions,
-          target.boss === true,
+          fight,
           receiver,
         ),
       ];
@@ -1243,7 +1319,7 @@ export function buildDamageReport(
             attackerElement,
             defenderElement,
             metConditions,
-            target.boss === true,
+            fight,
             receiver,
           ),
         );
@@ -1300,6 +1376,7 @@ export function buildDamageReport(
   // NB : cette collecte lit gearPassives/kitPassives/quirkPassives déclarés
   // PLUS HAUT — allyPassives ferme la liste.
   const declaredDynamicBuffs: ActiveBuff[] = [];
+  const declaredTargetDebuffs: ActiveBuff[] = [];
   // Provenance de chaque proc déclaré — le conflit d'ENHANCE (plus bas) le
   // renvoie dans les non-résolus de SA source.
   const declaredFrom = new Map<ActiveBuff, { info: GearPassivesInfo; d: GearDynamicEntry }>();
@@ -1307,11 +1384,17 @@ export function buildDamageReport(
     const served = new Set<string>();
     for (const i of [kitPassives, gearPassives, quirkPassives, allyPassives]) {
       for (const d of i?.dynamic ?? []) {
-        if (d.side !== 'attacker' || served.has(d.buffId)) continue;
+        if (d.buff.type === RESOURCE_TYPE) continue; // compteur : lu par `resources`
+        const onTarget = isDeclarableTargetDebuff(d);
+        if ((d.side !== 'attacker' && !onTarget) || served.has(d.buffId)) continue;
         const n = attacker.buffStacks[d.buffId] ?? 0;
         if (n < 1) continue;
         served.add(d.buffId);
         const b = { ...d.buff, stacks: Math.min(n, d.maxStacks ?? 1) };
+        if (onTarget) {
+          declaredTargetDebuffs.push(b);
+          continue;
+        }
         declaredDynamicBuffs.push(b);
         declaredFrom.set(b, { info: i!, d });
       }
@@ -1446,6 +1529,7 @@ export function buildDamageReport(
     ...kitBuffs('defender'),
     ...quirkBuffs('defender'),
     ...allyBuffs('defender'),
+    ...declaredTargetDebuffs.filter((b) => b.type !== 'BT_STAT'),
   ];
 
   // Stats effectives de la CIBLE (canal § 16.1, A = 0) : chips de cible et
@@ -1464,6 +1548,7 @@ export function buildDamageReport(
         .filter((e) => e.side === 'defender' && e.active && !e.callers && e.buff.type === 'BT_STAT')
         .map((e) => e.buff),
     ),
+    ...declaredTargetDebuffs.filter((b) => b.type === 'BT_STAT'),
   ];
   const tgtPermanent: TargetStatChannel = {};
   for (const [key, p] of Object.entries(target.premium ?? {}) as [
@@ -1668,7 +1753,8 @@ export function buildDamageReport(
         : {}),
       ...(target.buffCount !== undefined ? { defenderBuffCount: target.buffCount } : {}),
       ...(target.debuffCount !== undefined ? { defenderDebuffCount: target.debuffCount } : {}),
-      scene: 'pve',
+      casterAliveAllies: MAX_USER_TEAM_MEMBER - (attacker.fallenAllies ?? 0),
+      scene: fight.tower ? 'tower' : 'pve',
     },
   };
 
@@ -1965,9 +2051,9 @@ export function buildDamageReport(
         skillFactor: lv.damageFactor,
         wgReduce: lv.wgReduce,
         isFirstSkill: slot === 'S1',
-        monoTarget: sk.rangeType === 'SINGLE',
+        monoTarget: skillRanges[sk.type] === 'SINGLE',
         // BT_DMG_ENEMY_TEAM_DECREASE ne vaut que pour la portée ALL (§ 7).
-        rangeAll: sk.rangeType === 'ALL',
+        rangeAll: skillRanges[sk.type] === 'ALL',
         // Un état par VARIANTE quand l'affectation est résolue (suite
         // additionnelle comptée si prouvée ou déclarée), repli § 12.4 sinon.
         states: buildReportStates(sk.hits, sk.variants, sk.clipsUnresolvedChains, additiveMet),

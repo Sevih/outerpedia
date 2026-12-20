@@ -56,7 +56,12 @@
  */
 
 import { isDebuffType, LIMIT_FAMILIES, STAT_ENHANCE_TYPES, type ActiveBuff } from './aggregate';
-import { CLASS_ENUM, elementConditionMet, TEAM_CLASS_TARGETS } from './passives';
+import {
+  CLASS_ENUM,
+  elementConditionMet,
+  TEAM_CLASS_TARGETS,
+  TEAM_ELEMENT_TARGETS,
+} from './passives';
 import { Element } from './types';
 import type {
   DamageBuffsData,
@@ -324,6 +329,16 @@ const STATE_CONDITIONS = new Set([
   'TARGET_HPRATE_OVER',
   'TARGET_HPRATE_UNDER',
   'TARGET_RUN_COUNTER',
+  // Stacks du marqueur propre au héros (Demiurge Lambda, Santa Sweetheart
+  // Luna) : `Caster.GetBuffStackByToolTipID(valeur) >= BuffConditionValue2`.
+  'CASTER_STACK_OVER',
+  // Stat de la cible contre celle du porteur, au moment du coup (`STAT_TYPE` :
+  // DEF pour l'EE d'Anarky, VIT pour Gnosis Domine) — buffs des deux côtés
+  // compris, donc lue en jeu et déclarée.
+  'TARGET_OVER_COMPARE_TO_STAT_CASTER',
+  'TARGET_UNDER_COMPARE_TO_STAT_CASTER',
+  // Évaluée quand la cible vient du picker ; sans classe connue, déclarée.
+  'TARGET_CLASS',
 ]);
 
 /**
@@ -341,6 +356,7 @@ const BUFF_REF_CONDITIONS = new Set([
   'CASTER_ENEMY_TEAM_HAS_BUFF',
   'TARGET_HAS_BUFF',
   'TARGET_HAS_NOT_BUFF',
+  'CASTER_STACK_OVER',
 ]);
 
 /**
@@ -371,6 +387,39 @@ const REPORT_SKILL_TYPES = new Set([
   'SKT_BURST_3',
 ]);
 
+/** Ce que le scénario sait du combat : la cible, le lieu, les skills. */
+export interface FightFacts {
+  isBoss?: boolean;
+  /** Classe `CCT_*` du monstre — évalue `TARGET_CLASS` ; absente (cible
+   *  manuelle) : la condition se déclare. */
+  class?: string;
+  /** Combat dans une tour (`IsTowerModes` : tours normales et élémentaires). */
+  tower?: boolean;
+  /** Portée (`SINGLE`, `DOUBLE`, `ALL`…) des skills de l'attaquant, par type
+   *  `SKT_*`, bascule de portée déclarée comprise — `CASTER_SKILL_RANGE_*`. */
+  skillRanges?: Readonly<Record<string, string | undefined>>;
+  /** Les mêmes SANS la bascule : le client ne l'applique qu'après avoir créé
+   *  les buffs de début de skill, qui vérifient donc les deux portées. */
+  baseSkillRanges?: Readonly<Record<string, string | undefined>>;
+  /** Stacks déclarés des ressources propres de l'attaquant (`BT_STACK` :
+   *  Demiurge Lambda, Santa Sweetheart Luna), par `ToolTipID`. */
+  resources?: Readonly<Record<number, { stacks: number; max: number }>>;
+}
+
+/** `CheckUseSkillRange` : la portée du skill LANCÉ, donc une restriction par
+ *  ligne du rapport. */
+const SKILL_RANGE_CONDITIONS: Record<string, string> = {
+  CASTER_SKILL_RANGE_ALL: 'ALL',
+  CASTER_SKILL_RANGE_SINGLE: 'SINGLE',
+};
+
+/** Bascule de portée d'un skill (Lisha, Core Fusion Lisha, Sakura Ame, Ais
+ *  Wallenstein) : portée obtenue tant que sa condition est remplie. */
+export const SKILL_RANGE_SWITCHES: Record<string, string> = {
+  BT_SKILL_RANGE_ALL: 'ALL',
+  BT_SKILL_RANGE_SINGLE: 'SINGLE',
+};
+
 /** Une condition d'équipement est-elle satisfaite ? `undefined` = non
  *  évaluable statiquement (§ 12.1) → l'appelant remonte `unresolved`. */
 export function gearConditionMet(
@@ -378,9 +427,10 @@ export function gearConditionMet(
   conditionValue: number | undefined,
   attackerElement: Element,
   defenderElement: Element,
-  /** Cible boss du scénario — évalue `TARGET_IS_BOSS` (preuve runtime : le
-   *  +300 ‰ pierce de Rhona, fixture 18/08/2026) ; absent = non évaluable. */
-  targetIsBoss?: boolean,
+  /** La cible : boss — évalue `TARGET_IS_BOSS` (preuve runtime : le +300 ‰
+   *  pierce de Rhona, fixture 18/08/2026) — et classe (`TARGET_CLASS`) ;
+   *  absent = non évaluable. */
+  fight?: FightFacts,
   /** Classe `CCT_*` du PORTEUR du buff — évalue `OWNER_CLASS`
    *  (`BuffConditionValue` = enum CLASS_ENUM du binaire, même table que les
    *  quirks AAT_CLASS) ; absente = non évaluable. */
@@ -406,7 +456,9 @@ export function gearConditionMet(
     'attacker',
   );
   if (element !== undefined) return element;
-  if (condition === 'TARGET_IS_BOSS') return targetIsBoss;
+  if (condition === 'TARGET_IS_BOSS') return fight?.isBoss;
+  if (condition === 'TARGET_CLASS')
+    return fight?.class !== undefined ? CLASS_ENUM[fight.class] === conditionValue : undefined;
   if (condition === 'OWNER_IS_BOSS') return ownerIsBoss;
   if (condition === 'OWNER_ELEMENT')
     return ownerElement !== undefined
@@ -445,6 +497,9 @@ function activeSpecialRows(rows: DataSpecialOption[], level: number): DataSpecia
 // ── Résolution ──────────────────────────────────────────────────────────────
 
 /** Un buff est-il pertinent pour les dégâts du hit (signalement des procs) ? */
+/** Ressource propre à un héros : un compteur, sans montant à lui seul. */
+export const RESOURCE_TYPE = 'BT_STACK';
+
 function damageRelevant(row: DataBuffLevel): boolean {
   return ATTACKER_TYPES.has(row.type) || DEFENDER_TYPES.has(row.type);
 }
@@ -474,7 +529,7 @@ function makeCollector(
   attackerElement: Element,
   defenderElement: Element,
   metConditions?: ReadonlySet<string>,
-  targetIsBoss?: boolean,
+  fight?: FightFacts,
   /** Mode ALLIÉ (resolveAllyPassives) : les lignes viennent du kit/EE d'un
    *  AUTRE membre de l'équipe et le RECEVEUR est l'attaquant — seules les
    *  cibles `MY_TEAM*` qui l'atteignent (et les auras `ENEMY*`) comptent.
@@ -510,9 +565,35 @@ function makeCollector(
     source: GearSource,
     sourceId: string,
     buffId: string,
-    row: DataBuffLevel,
+    tableRow: DataBuffLevel,
     procCallers?: string[],
   ): void => {
+    // Stat de TOUR (`BT_STAT_TOWER_CONTENT` : trans_8 de Core Fusion Snow,
+    // transcendance de Sigma) : un BT_STAT que le client n'ajoute que dans une
+    // tour (`IsTowerModes`).
+    if (tableRow.type === 'BT_STAT_TOWER_CONTENT' && !fight?.tower) return;
+    // Buff d'équipe réservé à un ÉLÉMENT (Demiurge Lambda, EE de Titia) : le
+    // receveur est toujours l'attaquant, son élément est connu — un buff
+    // d'équipe ordinaire s'il correspond, rien sinon.
+    const toElement = tableRow.targetType?.startsWith('MY_TEAM_ELEMENT_')
+      ? TEAM_ELEMENT_TARGETS[tableRow.targetType.replace('MY_TEAM', 'ENEMY_TEAM')]
+      : undefined;
+    if (toElement !== undefined && toElement !== attackerElement) return;
+    // Ressource propre du porteur : `BT_STACK_STAT` vaut stat × stacks
+    // (`CBuff.RefreshStackStat`), `CASTER_STACK_OVER` se lit sur le même compte.
+    // Son seuil (`BuffConditionValue2`) n'est pas dans nos données : 10 pour les
+    // trois lignes du jeu, le plafond de la ressource (1.4.23).
+    const resource =
+      !allyReceiver && tableRow.conditionValue !== undefined
+        ? fight?.resources?.[tableRow.conditionValue]
+        : undefined;
+    const resourceStat = tableRow.type === 'BT_STACK_STAT' && resource !== undefined;
+    const row = {
+      ...tableRow,
+      ...(resourceStat ? { type: 'BT_STAT' } : {}),
+      ...(tableRow.type === 'BT_STAT_TOWER_CONTENT' ? { type: 'BT_STAT' } : {}),
+      ...(toElement !== undefined ? { targetType: 'MY_TEAM' } : {}),
+    };
     const ct = row.createType;
     // ── Mode ALLIÉ : sélection de cible AVANT tout — la ligne ne compte que
     // si elle ATTEINT le receveur (MY_TEAM*) ou l'ennemi (auras ENEMY*).
@@ -587,15 +668,18 @@ function makeCollector(
         }
         return;
       }
-      // Passif restreint par skill LANCEUR : les lanceurs sont ceux de
-      // l'ALLIÉ (auras de soutien SKT_BACKUP_*) — jamais une ligne du
-      // rapport du receveur. Contribution 0, signalé.
-      if (row.callerSkillType !== undefined && row.callerSkillType !== 'SKT_ALL') {
+      // Passif restreint par skill : celui du RECEVEUR (auras de duo
+      // SKT_BACKUP_*) — hors des lignes du rapport, contribution 0, signalé.
+      if (
+        row.callerSkillType !== undefined &&
+        row.callerSkillType !== 'SKT_ALL' &&
+        !row.callerSkillType.split(',').some((c) => REPORT_SKILL_TYPES.has(c.trim()))
+      ) {
         info.unresolved.push({
           source,
           sourceId,
           buffId,
-          reason: `réservé aux skills de l'allié (${row.callerSkillType}) — contribution 0`,
+          reason: `ne joue que sur ${row.callerSkillType} (hors des lignes du rapport) — contribution 0`,
         });
         return;
       }
@@ -610,7 +694,12 @@ function makeCollector(
     const isSkillStart = ct === 'SKILL_START';
     if (ct !== 'PASSIVE' && ct !== 'PASSIVE2' && !isSkillStart) {
       // Proc — jamais simulé ; signalé seulement s'il peut peser sur le hit.
-      if (damageRelevant(row) || row.type === 'BT_MARKING' || row.type.startsWith('BT_GROUP')) {
+      if (
+        damageRelevant(row) ||
+        row.type === RESOURCE_TYPE ||
+        row.type === 'BT_MARKING' ||
+        row.type.startsWith('BT_GROUP')
+      ) {
         // Côté du proc, pour la DÉCLARATION : seuls les procs à valeur
         // (damageRelevant) qui atteignent le PORTEUR sont déclarables —
         // cibles ME/MY_TEAM, ou MY_TEAM_<CLASSE> si sa classe matche
@@ -620,7 +709,7 @@ function makeCollector(
         // par les chips cible) restent signalés non déclarables.
         let side: GearDynamicEntry['side'];
         let targetClass: string | undefined;
-        if (damageRelevant(row)) {
+        if (damageRelevant(row) || row.type === RESOURCE_TYPE) {
           const tgt = row.targetType ?? '';
           const cls = TEAM_CLASS_TARGETS[tgt];
           if (tgt === '' || tgt === 'ME' || tgt === 'MY_TEAM') side = 'attacker';
@@ -702,7 +791,9 @@ function makeCollector(
       if (
         ATTACKER_TYPES.has(row.type) ||
         row.type === 'BT_STAT_PREMIUM' ||
-        (row.type === ADDITIVE_ATTACK_TYPE && !allyReceiver)
+        (row.type === ADDITIVE_ATTACK_TYPE && !allyReceiver) ||
+        // Sans montant propre : lue par `buildDamageReport` (portée du skill).
+        (SKILL_RANGE_SWITCHES[row.type] !== undefined && !allyReceiver)
       )
         side = 'attacker';
       else if (row.type.startsWith('BT_WG_')) {
@@ -712,6 +803,10 @@ function makeCollector(
           buffId,
           reason: 'agrégation jauge non désassemblée (§ 12.3)',
         });
+        return;
+      } else if (DEFENDER_TYPES.has(row.type)) {
+        // Réduction des dégâts SUBIS par le héros ou son équipe : rien à voir
+        // avec les dégâts qu'il inflige.
         return;
       } else if (row.type.startsWith('BT_DMG')) {
         // Famille DAMAGE hors référentiel — typiquement un BT inédit d'un
@@ -807,26 +902,39 @@ function makeCollector(
     }
 
     const condition = row.conditionType;
+    // Portée du skill lancé : le buff ne joue que sur les lignes de cette
+    // portée. D'un allié, elle parlerait de SON skill : non évaluable ici.
+    const range = condition !== undefined ? SKILL_RANGE_CONDITIONS[condition] : undefined;
+    const ranges = allyReceiver ? undefined : fight?.skillRanges;
+    const byRange = range !== undefined && ranges !== undefined;
+    if (byRange)
+      callers = (callers ?? [...REPORT_SKILL_TYPES]).filter(
+        (c) => ranges[c] === range && (!isSkillStart || fight?.baseSkillRanges?.[c] === range),
+      );
     // `allies` : jamais appliqué au porteur — affiché inactif, pas de condition.
     const met =
       side === 'allies'
         ? false
-        : gearConditionMet(
-            condition,
-            row.conditionValue,
-            attackerElement,
-            defenderElement,
-            targetIsBoss,
-            // OWNER_CLASS : le porteur du buff est le RECEVEUR (mode allié) —
-            // évaluable ; côté porteur classique, la classe n'est pas fournie.
-            allyReceiver?.class,
-            // OWNER_IS_BOSS : porteur = la CIBLE pour un débuff ENEMY_*
-            // (boss du scénario), un héros sinon (jamais boss).
-            target.startsWith('ENEMY') ? targetIsBoss : false,
-            // OWNER_ELEMENT : même porteur — l'attaquant reçoit un buff
-            // d'équipe (« +30 % de dégâts aux alliés Earth »).
-            target.startsWith('ENEMY') ? defenderElement : attackerElement,
-          );
+        : byRange
+          ? callers!.length > 0
+          : resource !== undefined && (resourceStat || condition === 'CASTER_STACK_OVER')
+            ? resource.stacks >= (resourceStat ? 1 : resource.max)
+            : gearConditionMet(
+                condition,
+                row.conditionValue,
+                attackerElement,
+                defenderElement,
+                fight,
+                // OWNER_CLASS : le porteur du buff est le RECEVEUR (mode allié) —
+                // évaluable ; côté porteur classique, la classe n'est pas fournie.
+                allyReceiver?.class,
+                // OWNER_IS_BOSS : porteur = la CIBLE pour un débuff ENEMY_*
+                // (boss du scénario), un héros sinon (jamais boss).
+                target.startsWith('ENEMY') ? fight?.isBoss : false,
+                // OWNER_ELEMENT : même porteur — l'attaquant reçoit un buff
+                // d'équipe (« +30 % de dégâts aux alliés Earth »).
+                target.startsWith('ENEMY') ? defenderElement : attackerElement,
+              );
     if (met === undefined) {
       // Condition d'ÉTAT DE COMBAT (STATE_CONDITIONS) : entrée `stateful`,
       // active seulement si le scénario la déclare remplie — jamais devinée.
@@ -859,7 +967,10 @@ function makeCollector(
       sourceId,
       buffId,
       side,
-      buff: toActiveBuff(row, buffId),
+      buff: {
+        ...toActiveBuff(row, buffId),
+        ...(resourceStat ? { stacks: resource.stacks } : {}),
+      },
       ...(condition !== undefined ? { condition } : {}),
       ...(condition === 'TARGET_ELEMENT'
         ? { conditionElement: (row.conditionValue ?? 0) as Element }
@@ -902,7 +1013,7 @@ export function resolveGearPassives(
   attackerElement: Element,
   defenderElement: Element,
   metConditions?: ReadonlySet<string>,
-  targetIsBoss?: boolean,
+  fight?: FightFacts,
   /** Mode ALLIÉ : `attackerId` est l'ALLIÉ porteur, le receveur est
    *  l'attaquant du scénario (cf. makeCollector). */
   allyReceiver?: { class?: string },
@@ -914,7 +1025,7 @@ export function resolveGearPassives(
     attackerElement,
     defenderElement,
     metConditions,
-    targetIsBoss,
+    fight,
     allyReceiver,
     wearerClass,
   );
@@ -1175,14 +1286,14 @@ export function resolveQuirkPassives(
   buffs: DamageBuffsData,
   defenderElement: Element,
   metConditions?: ReadonlySet<string>,
-  targetIsBoss?: boolean,
+  fight?: FightFacts,
 ): GearPassivesInfo {
   const { info, feedBuff } = makeCollector(
     buffs,
     char.element,
     defenderElement,
     metConditions,
-    targetIsBoss,
+    fight,
     undefined,
     char.class,
   );
@@ -1259,7 +1370,7 @@ export function resolveKitPassives(
    *  ACTIFS ; absent = niveau max (défaut UI). */
   skillLevels: Partial<Record<'S1' | 'S2' | 'S3', number>> = {},
   metConditions?: ReadonlySet<string>,
-  targetIsBoss?: boolean,
+  fight?: FightFacts,
   /** Mode ALLIÉ : `char` est le kit de l'ALLIÉ, le receveur est l'attaquant
    *  du scénario (cf. makeCollector) — niveaux de skill au max (pas de
    *  saisie UI pour les alliés). */
@@ -1270,7 +1381,7 @@ export function resolveKitPassives(
     attackerElement,
     defenderElement,
     metConditions,
-    targetIsBoss,
+    fight,
     allyReceiver,
     char.class,
   );

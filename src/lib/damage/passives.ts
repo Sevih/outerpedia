@@ -114,6 +114,10 @@ export interface BossPassiveEntry {
   /** Condition « n'a PAS le buff » dont le contraire est une autre entrée du
    *  boss (son buffId) : vraie tant que celle-ci n'est pas remplie. */
   unless?: string;
+  /** Condition « n'a PAS le buff » sans contraire chez le boss : vraie au début
+   *  du combat, donc comptée d'office sauf si une chip pose le buff. La
+   *  déclaration (z `cs`) dit alors l'inverse : le buff est là. */
+  assumed?: true;
   /** Buff qui monte en combat : plafond des stacks déclarés (z `ab`). */
   maxStacks?: number;
   /**
@@ -197,6 +201,17 @@ export const TEAM_CLASS_TARGETS: Record<string, string> = {
   MY_TEAM_PRIEST: 'CCT_PRIEST',
 };
 
+/** Stats comparées par les conditions `*_COMPARE_TO_STAT_CASTER` (`STAT_TYPE`
+ *  du client) ; les autres numéros ne sont pas des stats de combat. */
+export const COMPARED_STATS: Record<number, string> = {
+  1: 'ST_HP',
+  3: 'ST_SPEED',
+  4: 'ST_ATK',
+  5: 'ST_DEF',
+  15: 'ST_BUFF_CHANCE',
+  16: 'ST_BUFF_RESIST',
+};
+
 /** `CHARACTER_CLASS_TYPE` du client — valeur d'une condition de classe. */
 export const CLASS_ENUM: Record<string, number> = {
   CCT_DEFENDER: 1,
@@ -213,8 +228,9 @@ export function teamClassOf(target: string): string | undefined {
   return TEAM_CLASS_TARGETS[target];
 }
 
-/** Élément d'une cible `ENEMY_TEAM_ELEMENT_<ÉLÉMENT>_ALL`. */
-const TEAM_ELEMENT_TARGETS: Record<string, Element> = {
+/** Élément d'une cible `ENEMY_TEAM_ELEMENT_<ÉLÉMENT>_ALL` — celle d'un boss.
+ *  Les buffs d'équipe des héros disent `MY_TEAM_ELEMENT_…` (gear.ts). */
+export const TEAM_ELEMENT_TARGETS: Record<string, Element> = {
   ENEMY_TEAM_ELEMENT_EARTH_ALL: Element.Earth,
   ENEMY_TEAM_ELEMENT_WATER_ALL: Element.Water,
   ENEMY_TEAM_ELEMENT_FIRE_ALL: Element.Fire,
@@ -631,7 +647,10 @@ export function staticBossPassives(
     const twin = entries.find(
       (o) => o.side === e.side && o.condition === has && o.conditionValue === e.conditionValue,
     );
-    if (!twin) continue;
+    if (!twin) {
+      e.assumed = true;
+      continue;
+    }
     e.unless = twin.buffId;
     delete e.stateful;
   }
@@ -766,6 +785,10 @@ function conditionMet(e: BossPassiveEntry, ctx: BossPassiveContext): boolean | u
     const worn = attacker ? ctx.attackerTooltips : ctx.defenderTooltips;
     return worn?.has(value) === true ? true : undefined;
   }
+  if (condition.endsWith('_HAS_NOT_BUFF')) {
+    const worn = attacker ? ctx.attackerTooltips : ctx.defenderTooltips;
+    return worn?.has(value) === true ? false : undefined;
+  }
   if (condition.endsWith('_ELEMENT'))
     return (attacker ? ctx.attackerElement : ctx.defenderElement) === (value as Element);
   if (condition.endsWith('_CLASS'))
@@ -798,7 +821,9 @@ export function bossPassiveActive(
     const twin = entries.find((o) => o.buffId === e.unless);
     return twin === undefined || !bossPassiveActive(twin, ctx);
   }
-  return conditionMet(e, ctx) ?? ctx.metConditions?.has(e.buffId) === true;
+  return (
+    conditionMet(e, ctx) ?? (ctx.metConditions?.has(e.buffId) === true) !== (e.assumed === true)
+  );
 }
 
 /**

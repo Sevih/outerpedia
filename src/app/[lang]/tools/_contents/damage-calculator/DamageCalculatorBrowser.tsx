@@ -46,13 +46,14 @@ import {
 import {
   buildDamageReport,
   FX_CHIP_TOOLTIPS,
+  isDeclarableTargetDebuff,
   sheetSlugOfStat,
   type DamageReportResult,
 } from '@/lib/damage/inputs';
 import { STAT_ENHANCE_TYPES } from '@/lib/damage/aggregate';
-import { BASE_AMOUNT_STATS } from '@/lib/damage/passives';
+import { BASE_AMOUNT_STATS, CLASS_ENUM, COMPARED_STATS } from '@/lib/damage/passives';
 import { pickExBuff } from '@/lib/damage/singularity';
-import { conditionBuffRef } from '@/lib/damage/gear';
+import { conditionBuffRef, RESOURCE_TYPE, SKILL_RANGE_SWITCHES } from '@/lib/damage/gear';
 import { ENGINE_GAME_VERSION, type DamageBranch, type DamageFixture } from '@/lib/damage/harness';
 import dynamic from 'next/dynamic';
 
@@ -217,6 +218,10 @@ export function DamageCalculatorBrowser({
     setAtkDebuffN,
     atkTeamBuffN,
     setAtkTeamBuffN,
+    fallenAllies,
+    setFallenAllies,
+    killN,
+    setKillN,
     tgtBuffN,
     setTgtBuffN,
     tgtDebuffN,
@@ -287,13 +292,6 @@ export function DamageCalculatorBrowser({
   const amulet = amuletSlug ? amulets.find((a) => a.slug === amuletSlug) : undefined;
   const talisman = talismans[0];
 
-  // Saisie/stats finales : SEULES les stats qui pilotent les dégâts de CE perso
-  // (`statKeys`, dérivé des kits par damage-scaling.json). Le select des buffs
-  // garde la liste complète : il sert aussi la CIBLE (DEF down…).
-  const sheetFields = attacker
-    ? statFields.filter((f) => attacker.statKeys.includes(f.key))
-    : statFields;
-
   // Cibles : modes distincts (ordre du jeu) — pastilles de filtre du picker.
   const modes = useMemo(() => {
     const seen = new Set<string>();
@@ -323,7 +321,7 @@ export function DamageCalculatorBrowser({
 
   // Chips proposés : même filtre de pertinence que la saisie des stats.
   const relevantFx = (options: DcBuffOption[]) =>
-    options.filter((o) => !o.stat || !attacker || attacker.statKeys.includes(o.stat));
+    options.filter((o) => !o.stat || !attacker || askedStats.has(o.stat));
   const toggleFx = (set: (fn: (prev: string[]) => string[]) => void, key: string) =>
     set((prev) => (prev.includes(key) ? prev.filter((x) => x !== key) : [...prev, key]));
 
@@ -389,6 +387,18 @@ export function DamageCalculatorBrowser({
   // scénario — la crit chance de l'équipe ne s'affiche que si le kit la LIT
   // (§ 9.1, ex. 2000067) ; sans rapport, repli sur la base (Sevih 17/08/2026).
   const amountStats = new Set(report?.attackerAmountStats ?? BASE_AMOUNT_STATS);
+  // Saisie/stats finales : SEULES les stats qui pilotent les dégâts de CE perso
+  // (`statKeys`, dérivé des kits par damage-scaling.json), plus celles que LIT
+  // un passif actif du scénario — les PV max pour le Revenge Set ou l'EE de
+  // Sterope : sans la saisie, il compterait 0 sans le dire. Le select des buffs
+  // garde la liste complète : il sert aussi la CIBLE (DEF down…).
+  const askedStats = new Set([
+    ...(attacker?.statKeys ?? []),
+    ...[...amountStats]
+      .filter((st) => !BASE_AMOUNT_STATS.includes(st))
+      .flatMap((st) => sheetSlugOfStat(st) ?? []),
+  ]);
+  const sheetFields = attacker ? statFields.filter((f) => askedStats.has(f.key)) : statFields;
   // État d'une chip : celui du MOTEUR (`report.bossPassives` — éléments,
   // classe, enrage, avantage forcé), aucune règle de condition ici. Active
   // si elle pèse sur au moins une ligne (`bySkill` : l'avantage forcé d'un
@@ -417,7 +427,7 @@ export function DamageCalculatorBrowser({
     const e = report?.bossPassives?.entries[p.entry];
     if (!e || e.buffId !== p.buffId || !e.declarable) return [];
     if (p.side === 'attacker' && p.stat !== undefined && !amountStats.has(p.stat)) return [];
-    return [{ p, active: e.active }];
+    return [{ p, active: e.active, assumed: e.assumed === true }];
   });
 
   // Mécaniques perso : entrées `stateful` du rapport (kit/EE/quirks + passifs
@@ -457,7 +467,12 @@ export function DamageCalculatorBrowser({
       ? [report.kitPassives, report.gearPassives, report.quirkPassives, report.allyPassives]
           .flatMap((i) => i?.dynamic ?? [])
           .filter((d) => {
-            if (d.side !== 'attacker' || seen.has(d.buffId)) return false;
+            if (seen.has(d.buffId)) return false;
+            if (isDeclarableTargetDebuff(d)) {
+              seen.add(d.buffId);
+              return true;
+            }
+            if (d.side !== 'attacker') return false;
             if (d.tooltipId !== undefined && FX_CHIP_TOOLTIPS[d.tooltipId] !== undefined)
               return false;
             if (d.buff.type === 'BT_STAT' && (!d.buff.stat || !amountStats.has(d.buff.stat)))
@@ -481,6 +496,7 @@ export function DamageCalculatorBrowser({
     if (d.source === 'kit') {
       const row = kit.find((r) => r.id === d.sourceId || r.burstIds?.includes(d.sourceId));
       if (row) return { name: row.name, slot: row.slot };
+      if (attacker) return { name: attacker.label };
     }
     if (d.source === 'ee' && ee) return { name: ee.name };
     if (d.source === 'quirk') {
@@ -496,15 +512,21 @@ export function DamageCalculatorBrowser({
   // de la stat visée (fiche), sinon « dégâts » pour la famille BT_DMG (§ 9.1)
   // — la magnitude vient de la donnée (OAT_RATE et stats-% : affichage en %).
   const dynEffect = (
-    d: (typeof stackableDynamics)[number],
+    d: Pick<(typeof stackableDynamics)[number], 'buff' | 'tooltipId'>,
   ): { ref?: DcEffectRef; what?: string; amount: string } => {
     const ref = d.tooltipId !== undefined ? effectRefs[String(d.tooltipId)] : undefined;
     const v = d.buff.value ?? 0;
     const slug = d.buff.stat !== undefined ? sheetSlugOfStat(d.buff.stat) : undefined;
     const field = slug !== undefined ? statFields.find((f) => f.key === slug) : undefined;
-    const pct = d.buff.applyingType === 'OAT_RATE' || field?.percent === true;
+    // Débuff de la cible : stat de monstre, en ‰ pour ses réductions de dégâts.
+    const reduces = d.buff.type === 'BT_DMG_REDUCE' || d.buff.stat === 'ST_DMG_REDUCE_RATE';
+    const pct = reduces || d.buff.applyingType === 'OAT_RATE' || field?.percent === true;
     const amount = `${v >= 0 ? '+' : ''}${pct ? `${v / 10}%` : v}`;
+    // Ressource propre (Light of the Deep Sea…) : un nombre de stacks, sans montant.
+    if (d.buff.type === RESOURCE_TYPE) return { ...(ref ? { ref } : {}), amount: '' };
     if (ref) return { ref, amount };
+    if (reduces)
+      return { what: targetStatFields.find((f) => f.key === 'dmgRed')?.label ?? '', amount };
     const what =
       field?.label ?? d.buff.stat ?? (d.buff.type === 'BT_DMG' ? L.context.dmgWord : undefined);
     return { ...(what !== undefined ? { what } : {}), amount };
@@ -527,7 +549,8 @@ export function DamageCalculatorBrowser({
           ...(report.bossPassives?.entries ?? []),
         ]
           .filter((e) => e.side === 'attacker')
-          .map((e) => e.buff.type)
+          // Les familles plafonnées lisent le même compte.
+          .map((e) => e.buff.type.replace(/_LIMIT$/, ''))
       : [],
   );
   const counterInputs = (
@@ -555,6 +578,20 @@ export function DamageCalculatorBrowser({
         value: tgtDebuffN,
         set: setTgtDebuffN,
       },
+      {
+        type: 'BT_DMG_MY_TEAM_DECREASE',
+        label: L.context.fallenAllies,
+        value: fallenAllies,
+        set: setFallenAllies,
+        max: 3,
+      },
+      {
+        type: 'BT_DMG_KILL_COUNT_STACK',
+        label: L.context.kills,
+        value: killN,
+        set: setKillN,
+        max: 98,
+      },
     ] as const
   ).filter((c) => counterTypes.has(c.type));
   // Libellé d'une mécanique : le NOM du jeu de sa source (skill du kit via le
@@ -571,6 +608,16 @@ export function DamageCalculatorBrowser({
   const kitBurstSlot = kit.find((r) => r.burstIds?.length)?.slot;
   const slotOfCaller = (c: string): string | undefined =>
     SLOT_OF_CALLER[c] ?? (c.startsWith('SKT_BURST_') ? kitBurstSlot : undefined);
+  /** Montant d'une mécanique simple (« +50% ») — distingue deux lignes du même
+   *  skill et de la même condition (Demiurge Astei). */
+  const mechAmount = (e: (typeof statefulPassives)[number]): string | undefined => {
+    const range = SKILL_RANGE_SWITCHES[e.buff.type];
+    if (range !== undefined) return L.context.ranges[range];
+    if (!['BT_STAT', 'BT_DMG', 'BT_DMG_TO_BOSS'].includes(e.buff.type)) return undefined;
+    if (e.buff.value === undefined) return undefined;
+    const { what, amount } = dynEffect(e);
+    return e.buff.type === 'BT_STAT' && what !== undefined ? `${what} ${amount}` : amount;
+  };
   const mechLabel = (e: (typeof statefulPassives)[number]): { name: string; slot?: string } => {
     // Entrée d'ALLIÉ : sa source (skill/EE) vit dans le kit de l'ALLIÉ, hors
     // des props — le NOM du personnage allié situe la mécanique.
@@ -582,6 +629,13 @@ export function DamageCalculatorBrowser({
     if (e.source === 'kit' && slot) {
       const nm = kit.find((r) => r.slot === slot)?.name;
       if (nm) return { name: nm, slot };
+    }
+    if (e.source === 'kit') {
+      // Passif sans restriction de skill : le skill qui le porte. Passifs unique
+      // et de classe (sans carte de skill) : le nom du perso.
+      const row = kit.find((r) => r.id === e.sourceId || r.burstIds?.includes(e.sourceId));
+      if (row) return { name: row.name, slot: row.slot };
+      if (attacker) return { name: attacker.label, ...(slot ? { slot } : {}) };
     }
     if (e.source === 'ee' && ee) return { name: ee.name, ...(slot ? { slot } : {}) };
     if (e.source === 'quirk') {
@@ -616,6 +670,17 @@ export function DamageCalculatorBrowser({
       }
       const tpl = L.context.conds[e.condition] ?? e.condition;
       return { pre: `${tpl} : #${refId}` };
+    }
+    // Stat de la cible contre celle du porteur : `{stat}` = la stat comparée.
+    const st = COMPARED_STATS[e.conditionValue ?? 0];
+    if (e.condition.endsWith('_COMPARE_TO_STAT_CASTER') && st !== undefined) {
+      const label = statFields.find((f) => f.key === sheetSlugOfStat(st))?.label ?? st;
+      return { pre: vars(L.context.conds[e.condition] ?? e.condition, { stat: label }) };
+    }
+    if (e.condition === 'TARGET_CLASS') {
+      const cls = Object.keys(CLASS_ENUM).find((c) => CLASS_ENUM[c] === e.conditionValue) ?? '';
+      const who = L.context.classNames[cls] ?? cls;
+      return { pre: vars(L.context.conds[e.condition] ?? '{who}', { who }) };
     }
     // 9997 et 9999 = « un débuff », 9996 et 9998 = « un buff ».
     const tpl =
@@ -1844,6 +1909,7 @@ export function DamageCalculatorBrowser({
                       {statefulPassives.map((e) => {
                         const m = mechLabel(e);
                         const cond = mechCond(e);
+                        const amount = mechAmount(e);
                         const on = metConds.includes(e.buffId);
                         return (
                           <label
@@ -1860,6 +1926,7 @@ export function DamageCalculatorBrowser({
                             <span className={on ? 'text-content' : 'text-content-muted'}>
                               {m.name}
                             </span>
+                            {amount && <span className="text-2xs font-mono">{amount}</span>}
                             {m.slot && (
                               <span className="text-content-subtle font-mono text-[9px]">
                                 {m.slot}
@@ -1884,7 +1951,7 @@ export function DamageCalculatorBrowser({
                         {L.context.bossMechanics}
                       </span>
                       <p className="text-content-subtle text-2xs">{L.context.mechanicsHint}</p>
-                      {bossMechanics.map(({ p, active }) => {
+                      {bossMechanics.map(({ p, active, assumed }) => {
                         const stacks = p.maxStacks;
                         return (
                           <label
@@ -1896,7 +1963,7 @@ export function DamageCalculatorBrowser({
                                 type="checkbox"
                                 checked={active}
                                 // Rempli par une chip : rien à déclarer.
-                                disabled={active && !metConds.includes(p.buffId)}
+                                disabled={active && !assumed && !metConds.includes(p.buffId)}
                                 onChange={() => toggleFx(setMetConds, p.buffId)}
                                 className="accent-accent shrink-0"
                               />
@@ -1964,7 +2031,7 @@ export function DamageCalculatorBrowser({
                               )}
                               <span className="text-content-subtle text-2xs flex items-center gap-1">
                                 <span>
-                                  —
+                                  —{d.side === 'defender' && ` ${L.context.onTarget}`}
                                   {d.targetClass &&
                                     ` ${L.context.classNames[d.targetClass] ?? d.targetClass}`}
                                 </span>
@@ -2023,10 +2090,14 @@ export function DamageCalculatorBrowser({
                     jamais à la place du joueur. */}
                   {counterInputs.length > 0 && (
                     <div className="space-y-1">
-                      <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
-                        {L.context.counters}
-                      </span>
-                      <p className="text-content-subtle text-2xs">{L.context.countersHint}</p>
+                      {counterInputs.some((c) => !('max' in c)) && (
+                        <>
+                          <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                            {L.context.counters}
+                          </span>
+                          <p className="text-content-subtle text-2xs">{L.context.countersHint}</p>
+                        </>
+                      )}
                       {counterInputs.map((c) => (
                         <label
                           key={c.type}
@@ -2035,23 +2106,11 @@ export function DamageCalculatorBrowser({
                           <span className={c.value > 0 ? 'text-content' : 'text-content-muted'}>
                             {c.label}
                           </span>
-                          <span className="border-line-subtle bg-surface-sunken/70 focus-within:border-accent flex h-7 w-16 items-center rounded-lg border px-2">
-                            <input
-                              type="text"
-                              inputMode="numeric"
-                              value={String(c.value)}
-                              onChange={(e) => {
-                                const n = Number(e.target.value);
-                                const max = 'max' in c ? c.max : 20;
-                                c.set(
-                                  Number.isFinite(n)
-                                    ? Math.min(Math.max(Math.round(n), 0), max)
-                                    : 0,
-                                );
-                              }}
-                              className="text-content w-full min-w-0 bg-transparent text-right font-mono text-sm font-bold tabular-nums outline-none"
-                            />
-                          </span>
+                          <StackField
+                            value={c.value}
+                            max={'max' in c ? c.max : 20}
+                            onChange={c.set}
+                          />
                         </label>
                       ))}
                     </div>

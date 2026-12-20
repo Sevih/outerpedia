@@ -645,6 +645,8 @@ const es: Record<TranslationKey, string> = {
     'El equipo enemigo tiene {buff}',
   'tools.damage-calculator.context.cond_ref.target_has_buff': 'El objetivo tiene {buff}',
   'tools.damage-calculator.context.cond_ref.target_has_not_buff': 'El objetivo no tiene {buff}',
+  'tools.damage-calculator.context.cond_ref.caster_stack_over':
+    'Suficientes acumulaciones de {buff}',
   'tools.damage-calculator.context.cond.target_hprate_over': 'Vida del objetivo superior al {n} %',
   'tools.damage-calculator.context.cond.target_hprate_under': 'Vida del objetivo inferior al {n} %',
   'tools.damage-calculator.context.cond.owner_hprate_over': 'Vida del atacante superior al {n} %',
@@ -666,6 +668,12 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.cond.target_together':
     'El objetivo tiene aliados en el campo de batalla',
   'tools.damage-calculator.context.cond.target_run_counter': 'Cuando este golpe es un Contraataque',
+  'tools.damage-calculator.context.cond.target_class': 'El objetivo es {who}',
+  'tools.damage-calculator.context.cond.target_over_compare_to_stat_caster':
+    '{stat}: el objetivo tiene más',
+  'tools.damage-calculator.context.cond.target_under_compare_to_stat_caster':
+    '{stat}: el objetivo no tiene más',
+  'tools.damage-calculator.context.cond.caster_stack_over': 'Suficientes acumulaciones',
   'tools.damage-calculator.context.cond.attacker_element_win':
     'El atacante tiene ventaja elemental',
   'tools.damage-calculator.context.cond.attacker_element_lose':
@@ -809,6 +817,11 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.own_buffs': 'Bonos en el atacante',
   'tools.damage-calculator.context.own_debuffs': 'Debuffs en el atacante',
   'tools.damage-calculator.context.team_buffs': 'Bonos en el equipo (incluido el lanzador)',
+  'tools.damage-calculator.context.range_all': 'golpea a todos los enemigos',
+  'tools.damage-calculator.context.range_single': 'un solo objetivo',
+  'tools.damage-calculator.context.on_target': 'en el objetivo:',
+  'tools.damage-calculator.context.fallen_allies': 'Aliados caídos',
+  'tools.damage-calculator.context.kills': 'Turnos terminados con una baja',
   'tools.damage-calculator.context.tgt_buffs': 'Bonos en el objetivo',
   'tools.damage-calculator.context.tgt_debuffs': 'Debuffs en el objetivo',
   'tools.damage-calculator.buffs.from_kits': '+ De kits',

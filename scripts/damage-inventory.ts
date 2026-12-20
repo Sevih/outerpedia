@@ -316,12 +316,7 @@ const groupEffects = (id: number | undefined): string[] =>
 
 /** Types écartés en silence qui pèsent pourtant sur des dégâts. */
 const SILENT: Record<string, { cls: Class; why: string; as?: string }> = {
-  BT_STACK_STAT: {
-    cls: 'trou',
-    why: 'stat par stack de ressource propre (BT_STACK_STAT)',
-    as: 'BT_STAT',
-  },
-  BT_STAT_TOWER_CONTENT: { cls: 'trou', why: 'stat active en tour seulement', as: 'BT_STAT' },
+  BT_STAT_TOWER_CONTENT: { cls: 'compté', why: 'en tour, selon la cible choisie', as: 'BT_STAT' },
   BT_KILL_UNDER_HP_RATE: { cls: 'hors périmètre', why: 'exécution sous un seuil de PV' },
   BT_SKILL_RANGE_ALL: { cls: 'trou', why: 'portée du skill changée en combat' },
   BT_SKILL_RANGE_SINGLE: { cls: 'trou', why: 'portée du skill changée en combat' },
@@ -373,12 +368,17 @@ function fates(
   },
 ): Fate[] {
   const asked = screenStats(scn.id);
+  // L'écran demande aussi toute stat lue par un passif actif (PV max compris).
+  for (const st of opt.base.attackerAmountStats) {
+    const slug = sheetSlugOfStat(st);
+    if (slug !== undefined) asked.add(slug);
+  }
   const amount = new Set([...BASE_STATS, ...opt.base.attackerAmountStats]);
   const out: Fate[] = [];
   const counterShown = new Set(
     [...(opt.base.kitPassives?.entries ?? []), ...(opt.base.gearPassives?.entries ?? [])]
       .filter((e) => e.side === 'attacker')
-      .map((e) => e.buff.type),
+      .map((e) => e.buff.type.replace(/_LIMIT$/, '')),
   );
   for (const f of fed) {
     const { row: r, buffId } = f;
@@ -455,6 +455,11 @@ function fates(
       continue;
     }
     const e = info.entries.find((x) => x.buffId === buffId);
+    if (e && r.type === 'BT_STACK_STAT') {
+      const read = r.stat !== undefined && amount.has(r.stat);
+      push(read ? 'réglage' : 'sans effet', read ? 'stacks de la ressource' : 'stat sans effet');
+      continue;
+    }
     if (e) {
       if (e.side === 'allies') {
         push('allié', 'profite aux alliés seulement');
@@ -471,11 +476,11 @@ function fates(
       }
       if (t === 'BT_DMG_PVP_CONTENT') push('hors périmètre', 'PvP');
       else if (t === 'BT_DMG_TOWER_CONTENT')
-        push('trou', 'dégâts actifs en tour seulement (scène jamais transmise)', { as: 'BT_DMG' });
+        push('compté', 'en tour, selon la cible choisie', { as: 'BT_DMG' });
       else if (t === 'BT_DMG_MY_TEAM_DECREASE')
-        push('trou', "nombre d'alliés en vie jamais demandé", { as: 'BT_DMG', stacks: 3 });
+        push('réglage', 'alliés morts', { as: 'BT_DMG', stacks: 3 });
       else if (t === 'BT_DMG_KILL_COUNT_STACK')
-        push('trou', 'stacks figés à 1 (compteur de victimes absent)', {
+        push('réglage', 'tours finis par une victime', {
           as: 'BT_DMG',
           stacks: 10,
         });
@@ -521,9 +526,8 @@ function fates(
           if (!TARGET_STATS.has(r.stat ?? '')) push('sans effet', 'stat de la cible sans effet');
           else if (TARGET_CHIPS[r.stat!]?.includes(r.value ?? 0))
             push('réglage', 'bouton de débuff standard');
-          else push('trou', 'débuff de cible à valeur propre, non saisissable');
-        } else if (r.type === 'BT_DMG_REDUCE')
-          push('écran', 'bouton « dégâts subis » affiché, effet nul');
+          else push('réglage', 'débuff de la cible à déclarer');
+        } else if (r.type === 'BT_DMG_REDUCE') push('réglage', 'débuff de la cible à déclarer');
         else push('sans effet', 'sans effet sur le coup');
       } else if (tgt.startsWith('MY_TEAM'))
         push('allié', "buff d'équipe à cible choisie par le jeu");

@@ -436,6 +436,13 @@ export interface DcLabels {
     ownBuffs: string;
     ownDebuffs: string;
     teamBuffs: string;
+    /** « cible : » — effet à stacks posé sur la cible. */
+    onTarget: string;
+    /** Portée du skill changée en combat, par portée obtenue. */
+    ranges: Record<string, string>;
+    /** Alliés tombés · tours finis par une victime (familles § 9.1). */
+    fallenAllies: string;
+    kills: string;
     tgtBuffs: string;
     tgtDebuffs: string;
     /** Gabarits des conditions à buff RÉFÉRENCÉ (placeholder `{buff}` → tag

@@ -37,7 +37,12 @@ import {
 import { monsterQuirkMods, quirkBossType, type SpawnContext } from '@/lib/monster-stats';
 import { familyMembersFor, talismanMainBuffs, uniqueGroupsOf } from '@/lib/damage/preset-gear';
 import { conditionBuffRef } from '@/lib/damage/gear';
-import { CLASS_ENUM, conditionForAttacker, staticBossPassives } from '@/lib/damage/passives';
+import {
+  CLASS_ENUM,
+  COMPARED_STATS,
+  conditionForAttacker,
+  staticBossPassives,
+} from '@/lib/damage/passives';
 import { singularityExChoice } from '@/lib/damage/singularity';
 import { singularityExBuffs, singularityRules } from '@/lib/data/singularity';
 import { buildEffectRefs } from './cond-names';
@@ -190,13 +195,12 @@ const ATTACKER_DEBUFFS: FxKey[] = [
 // la Résilience ne sert qu'aux kits qui POSENT des debuffs (EFF).
 const TARGET_BUFFS: FxKey[] = [
   { key: 't_def', from: 'BT_STAT|ST_DEF' },
-  { key: 't_dmg_red', from: 'REDUCED_DAMAGE_TAKEN' },
   { key: 't_res', from: 'BT_STAT|ST_BUFF_RESIST', stat: 'buff_chance' },
 ];
 const TARGET_DEBUFFS: FxKey[] = [
   { key: 't_def_down', from: 'BT_STAT|ST_DEF' },
-  { key: 't_dmg_taken', from: 'BT_DMG_REDUCE' },
-  // Marked : « takes increased damage » — même famille d'impact.
+  // « Dégâts subis » n'a pas de valeur standard : l'effet se déclare sous le nom
+  // du skill qui le pose (Alice, Titia…), pas par un bouton.
   { key: 't_marked', from: 'BT_MARKING' },
   { key: 't_res_down', from: 'BT_STAT|ST_BUFF_RESIST', stat: 'buff_chance' },
 ];
@@ -724,6 +728,9 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
     'OWNER_CP_OVER',
     'TARGET_ALONE',
     'TARGET_TOGETHER',
+    'TARGET_CLASS',
+    'TARGET_OVER_COMPARE_TO_STAT_CASTER',
+    'TARGET_UNDER_COMPARE_TO_STAT_CASTER',
     'ATTACKER_ELEMENT_WIN',
     'ATTACKER_ELEMENT_LOSE',
     'ATTACKER_ELEMENT_EQUAL',
@@ -743,6 +750,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
     'CASTER_ENEMY_TEAM_HAS_BUFF',
     'TARGET_HAS_BUFF',
     'TARGET_HAS_NOT_BUFF',
+    'CASTER_STACK_OVER',
   ] as const;
   const condRefLabels: Record<string, string> = Object.fromEntries(
     BUFF_REF_ENUMS.map((c) => [c, t(k(`context.cond_ref.${c.toLowerCase()}` as never))]),
@@ -773,16 +781,6 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
   /** 9997 et 9999 = « un débuff », 9996 et 9998 = « un buff ». */
   const debuffKey = (cond: string, value: number): string =>
     value === 9997 || value === 9999 ? cond.replace('_BUFF', '_DEBUFF') : cond;
-  /** Stats que comparent les passifs de boss (`STAT_TYPE` du client) ; les
-   *  autres numéros ne sont pas des stats de combat. */
-  const COMPARED_STATS: Record<number, string> = {
-    1: 'ST_HP',
-    3: 'ST_SPEED',
-    4: 'ST_ATK',
-    5: 'ST_DEF',
-    15: 'ST_BUFF_CHANCE',
-    16: 'ST_BUFF_RESIST',
-  };
   const slotOfSkillType = (type: string): string =>
     ({ SKT_FIRST: 'S1', SKT_SECOND: 'S2', SKT_ULTIMATE: 'S3' })[type] ?? 'Burst';
   const passivesCache = new Map<string, DcBossPassive[]>();
@@ -1298,6 +1296,10 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       ownBuffs: t(k('context.own_buffs')),
       ownDebuffs: t(k('context.own_debuffs')),
       teamBuffs: t(k('context.team_buffs')),
+      onTarget: t(k('context.on_target')),
+      ranges: { ALL: t(k('context.range_all')), SINGLE: t(k('context.range_single')) },
+      fallenAllies: t(k('context.fallen_allies')),
+      kills: t(k('context.kills')),
       tgtBuffs: t(k('context.tgt_buffs')),
       tgtDebuffs: t(k('context.tgt_debuffs')),
     },
