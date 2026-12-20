@@ -1,6 +1,6 @@
 {
   "name": "Gnosis Beth SANS EE + buff EFF de Sterope · tick Eternal Bleeding",
-  "z": "N4IghiBcIEwAwLgThiANCAHlAbBsAZlAIwIYDWUoAysVAKwbWqSMjUDMDAvhgC4BbKCABGAVwIEA+gGMAFmAB2MgKboQKgPZQ4GNZF0gAblXB9K0YkjgB2dTIBOASz5OZYADZSAJgIDmwsQAHHDqAA5OKg6qUmGaAO5RUg5gfPogoRjikrIKyulWmSC+flIimpoAznyBobyiUADaGpIgALr8TsIwpKQwkAAsxAMccAOo+B5NzfCI9HZoeCDopGjEaHAdzeiGK7rrxFvLGxh7a2ttbdxAA",
+  "z": "N4IghiBcIEwAwLgThiANCAHlAbBsAZlAIwIYDWUoAysVAKwbWqSMjUDMDAvhgKYB7KHH7CMANyrgALpWjEkcAOzoQAYwBOAS2la1YADYB9ACYBbAOZQQxABxxVABy18NavkccCA7q6MawaT5rBwwAIwBXAgIjNQALMAA7d2sFUJBzCyMwgQEAZ2lUh14QMKgAbRA+aJAAXQxdaxhSUhhIABZido44dtR8AwrK+ER6FTQ8EHRSNGI0OHrK9BEp2ZE54kXVlen12dra7iA",
   "codex": 11,
   "guild": 10,
   "quirks": {
@@ -46,5 +46,5 @@
       "damage": 3990
     }
   ],
-  "notes": "Capture Sevih 24/08/2026 — l experience LIVE : Beth sans EE (EFF fiche 190), premier tick a 1995, puis Sterope lance son S3 (+100 pour cent EFF sur l equipe, 2000057_3_2), tick suivant 3990. Deux preuves d un coup : (1) la stat du tick est LUE EN DIRECT a chaque tick (pas capturee a la pose — le buff arrive APRES la pose et double le tick) ; (2) le buff OAT_RATE multiplie la fiche COMPLETE, main de talisman incluse : 190 x 2 = 380 tout rond (tick 380 x 700 pour cent x 1,5 = 3990 EXACT) — la defactorisation premium de la main de talisman aurait donne 365 (calc 3832). La main de talisman est une stat d ITEM dans l assiette, contrairement aux premiums skill_8/EE (defactorisation prouvee par Caren 18/08)."
+  "notes": "Capture Sevih 24/08/2026 — l experience LIVE : Beth sans EE (EFF fiche 190), premier tick a 1995, puis Sterope lance son S3 (+100 pour cent EFF sur l equipe, 2000057_3_2), tick suivant 3990. Deux preuves d un coup : (1) la stat du tick est LUE EN DIRECT a chaque tick (pas capturee a la pose — le buff arrive APRES la pose et double le tick) ; (2) le buff OAT_RATE double la fiche (190 x 2 = 380, tick 3990 EXACT). CORRIGE le 20/12/2026 : le scenario declarait un talisman Effectiveness que cette fiche ne porte pas (190 x 1,09 = 207, la fiche des captures avec talisman ; l EE de Beth ne touche pas a l Effectiveness)."
 }

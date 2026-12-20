@@ -15,6 +15,9 @@ import rhonaMeteos from './rhona-meteos.json';
 import rhonaMeteosHeavyStrike from './rhona-meteos-heavy-strike.json';
 import carenMeteos from './caren-meteos.json';
 import carenAmadeus from './caren-amadeus.json';
+import carenBelialS3 from './caren-belial-s3.json';
+import carenBelialS1 from './caren-belial-s1.json';
+import carenBelialS1b1 from './caren-belial-s1b1.json';
 import erisMeteosS2 from './eris-meteos-s2.json';
 import erisMeteosS3 from './eris-meteos-s3.json';
 import hdianneMeteos from './hdianne-meteos.json';
@@ -52,6 +55,11 @@ export const FIXTURES: DamageFixture[] = [
   rhonaMeteosHeavyStrike as DamageFixture,
   carenMeteos as DamageFixture,
   carenAmadeus as DamageFixture,
+  // 20/12/2026 — première mesure en Dimensional Singularity (rangs E à E++,
+  // sans règle de rang) : au point près ; prouve la main de talisman premium.
+  carenBelialS3 as DamageFixture,
+  carenBelialS1 as DamageFixture,
+  carenBelialS1b1 as DamageFixture,
   // Captures du 19/08/2026 (Sevih) — compteurs § 9.1 : débuffs de la cible
   // validés à dd=1 (S2) et dd=3 (S3) chez Eris ; scaling vitesse du burst de
   // H. Dianne (le S2b1 ne lit PAS le compteur de buffs d'équipe).

@@ -502,6 +502,12 @@ rattrapage vaut PAR CLIP (§ 8.1) : le dernier event du clip atteint
 propre cascade — c'est la séquence RÉELLE des events (rejeux compris) qui décide qui
 est « dernier », pas les tables.
 
+Le TAUX (`SkillRecord.DamageRate` : critique, DMG Increase, réduction du défenseur) est
+fixé une fois par attaque (`CheckDamageRate`), la DEF est relue à chaque hit. Mesuré le
+20/12/2026 en Dimensional Singularity, boss passé du rang E++ au rang D après le 1er hit :
+24500, puis 24279 (DEF du rang D, sans sa réduction de 5 %), puis 32888, qui complète le
+total du 1er hit (81667). Garder le rang du lancement donne donc le bon total.
+
 Limite de dégâts par tour (world boss) : voir § 8.5 — calculée AVANT l'accumulation,
 dans le même appel.
 
@@ -1416,14 +1422,13 @@ createType, ref list)` ([`CSkillManager_GetBuffList.cs`](./damage-formula-cs/CSk
 >   est appliquée de base sur la fiche du perso qui le porte ; celle d'un
 >   autre membre n'apparaît pas » (Aer porte tal DCC → sa fiche montre le
 >   total ; Eris porte tal ATK → la fiche d'Eris l'inclut, celle d'Aer non).
->   ET la main du porteur reste dans l'ASSIETTE que les buffs multiplient —
->   stat d'ITEM, PAS un premium défactorisé § 16.4 : l'expérience Sterope
->   +100 % EFF (fixture `gnosisbeth-scrapmetal-effbuff`) donne fiche × 2
->   TOUT ROND (190 → 380, tick 3990 EXACT) là où la défactorisation aurait
->   rendu 365. Donc : pour le PORTEUR, rien à collecter (la fiche saisie
->   suffit) ; pour un ALLIÉ, canal buff du receveur (doctrine premium
->   d'allié prouvée le 23/08). Les premiums skill_8/EE, eux, restent
->   défactorisés (preuve Caren 18/08 intacte — deux familles distinctes).
+>   Pour le PORTEUR, la main est un premium comme les autres (§ 16.4) : son
+>   taux se défactorise de la fiche et multiplie les plats d'affinité
+>   (`SetBuffPremiumValue`). PROUVÉ le 20/12/2026 : Caren, DEF 9050 → 9340
+>   avec Rp = 100 + 200 + 150 (fixtures `caren-belial-*`, exactes). La
+>   lecture contraire du 24/08 (« stat d'ITEM ») venait d'une Beth dont la
+>   fiche, 190, ne portait pas le talisman (190 × 1,09 = 207). Pour un
+>   ALLIÉ : canal buff du receveur (prouvé le 23/08).
 > - **NON-CUMUL par stat — MESURÉ (Sevih, 24/08/2026)** : les mains de
 >   talisman ne se cumulent pas sur la même stat, la PLUS FORTE l'emporte
 >   dans l'équipe. Le moteur (inputs.ts, bloc allyPassives) : le porteur

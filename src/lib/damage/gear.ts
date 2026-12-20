@@ -754,18 +754,13 @@ function makeCollector(
     // En mode ALLIÉ, un premium N'EST PAS dans la fiche saisie du receveur
     // (la fiche est celle de la VILLE, sans équipe) : il descend le canal
     // buff normal — § 16.4 : le premium EST (une part de) buffVal/buffRate.
-    // Source 'talisman' (main stat) : dans la fiche du porteur, MAIS PAS dans
-    // le multiplicateur défactorisé — MESURÉ le 24/08/2026 (Sterope +100 %
-    // EFF sur la Beth au talisman buff_chance : tick 1995 → 3990 = fiche 190
-    // × 2 TOUT ROND, assiette PLEINE ; la défactorisation aurait donné 365).
-    // La main de talisman se comporte comme une stat d'ITEM (l'assiette que
-    // les buffs multiplient), à la différence des premiums skill_8/EE
-    // (défactorisation PROUVÉE par Caren 18/08/2026, ci-dessus) : rien à
-    // collecter, la fiche saisie suffit.
+    // La main de talisman suit la MÊME règle (`SetBuffPremiumValue` : un seul
+    // `m_nBuffValueRate`), PROUVÉE le 20/12/2026 sur Caren (DEF 9050 → 9340
+    // avec Rp = 100 + 200 + 150, sept coups exacts). L'exception posée le
+    // 24/08 lisait une Beth dont la fiche (190) ne portait pas ce talisman.
     if (row.type === 'BT_STAT_PREMIUM' && !allyReceiver) {
       const tgt = row.targetType ?? '';
       if (tgt !== 'ME' && tgt !== 'MY_TEAM') return; // apport aux alliés : resolveAllyPassives
-      if (source === 'talisman') return;
       if (row.conditionType !== undefined || isSkillStart) {
         info.unresolved.push({
           source,
@@ -1061,8 +1056,7 @@ export function resolveGearPassives(
   // niveau de ligne = enchant + 1 (pickBuffRow replie les paliers sans lignes
   // hautes, ex. 4★/5★ mono-niveau). En mode ALLIÉ : canal buff du receveur
   // (même doctrine PROUVÉE que l'EE premium d'Eris, 23/08/2026). En mode
-  // PORTEUR : doctrine fiche (branche premium du collecteur) — extension au
-  // talisman NON mesurée à ce jour, cf. le commentaire de la branche.
+  // PORTEUR : déjà dans la fiche, taux PREMIUM collecté comme les autres.
   if (gear.talismanMain) {
     const { buffId, enchant } = gear.talismanMain;
     feedBuff('talisman', buffId, buffId, Math.max(enchant, 0) + 1);

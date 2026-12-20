@@ -810,19 +810,18 @@ describe('inputs — équipement d’ÉQUIPE (talisman / arme / accessoire, 24/0
     expect(dmg(withAlly)).toBeGreaterThan(dmg(without));
   });
 
-  it('talisman du PORTEUR : dans la fiche, assiette PLEINE — ni premium défactorisé, ni buff', () => {
-    // MESURÉ (Sevih 24/08/2026) : « la stat est appliquée de base sur la
-    // fiche du perso qui le porte », ET la mesure Sterope +100 % EFF du même
-    // jour (tick 1995 → 3990 = fiche × 2 TOUT ROND) prouve que le buff
-    // multiplie la fiche COMPLÈTE, main de talisman incluse — une stat
-    // d'ITEM, pas un premium du multiplicateur (fixture
-    // gnosisbeth-scrapmetal-effbuff). Rien à collecter.
+  it('talisman du PORTEUR : dans la fiche, taux PREMIUM défactorisé — jamais un buff de plus', () => {
+    // MESURÉ 20/12/2026 (Caren, fixtures caren-belial-*) : le taux du talisman
+    // s'ajoute aux autres premiums et multiplie les plats d'affinité.
     const r = buildDamageReport(
       { ...attackerBase(), gear: { talismanMain: { buffId: TAL_ATK, enchant: 10 } } },
       target(),
       dataEq,
     );
-    expect(r.gearPassives?.premium.some((p) => p.source === 'talisman')).toBe(false);
+    expect(r.gearPassives?.premium.find((p) => p.source === 'talisman')).toMatchObject({
+      buffId: TAL_ATK,
+      valueRate: lv(TAL_ATK, 11),
+    });
     expect(r.gearPassives?.entries.some((e) => e.buffId === TAL_ATK)).toBe(false);
   });
 
