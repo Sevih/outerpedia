@@ -1,0 +1,282 @@
+/**
+ * Générateur SOLVER — PÉNÉTRATION POSÉE AU LANCEMENT d'une attaque :
+ * `characters.json` › `kitPen` (compétences, transcendance, passif de classe) et
+ * `eePen` (EE porté). Ajout du 20/12/2026, `schema` inchangé.
+ *
+ * Retenu : les `BT_STAT ST_PIERCE_POWER_RATE` créés à `SKILL_START` (posés avant
+ * le coup, retirés après : ils pèsent sur CE coup, mesuré en jeu sur Rhona et
+ * Caren, cf. src/lib/damage/gear.ts) ou `PASSIVE`, quand le héros les reçoit.
+ *
+ * Lecture :
+ *   - `value` = ‰ de PEN à AJOUTER à celle de la fiche ; le client borne le total
+ *     à 1000 (`CFormula`). Au niveau MAX des compétences, comme `bestSkill` ;
+ *   - `id` = buff : deux entrées de même `id` ne s'ajoutent pas (Delta : boss, OU
+ *     PV max de la cible sous les siens) ;
+ *   - `skills` = attaques servies, les trois bursts séparés (absent = toutes) ;
+ *   - `shared` = c'est l'effet Increased Penetration du jeu : deux ne s'ajoutent
+ *     pas (`IsTypeOverlap` faux), y compris avec celui d'un allié ;
+ *   - `target` = ce que la cible doit être. `weak` : le héros a l'avantage
+ *     d'élément ; `singularity` : boss de Dimensional Singularity ;
+ *   - `state` = à déclarer par le joueur, libellés du calculateur du site ;
+ *   - `minStars` (kit) = clé de `transcendByStar` ; `levelThreshold` (EE) = niveau
+ *     d'EE requis, comme `ee-passives.json` (1 = dès +0).
+ *
+ * Pas ici : la PEN permanente de transcendance (`BT_STAT_PREMIUM`, déjà dans
+ * `ingredients.skill8ByLevel`), les bonus posés APRÈS l'attaque pour des tours
+ * (`SKILL_FINISH`…), les chaînes et Dual Attacks, la PEN réservée aux tours.
+ * Une baisse de DEF de la cible n'est pas de la PEN (Rhona S3).
+ *
+ * Un type ou une condition non prévus jettent : les taire fausserait le calcul.
+ */
+import { conditionBuffRef } from '../../src/lib/damage/gear';
+import { CLASS_ENUM } from '../../src/lib/damage/passives';
+import type { DamageCharacter, DamageSkill } from '../damage/characters';
+import { buffRowAtLevel, type BuffGroup } from '../lib/buff';
+import { bool, indexBy, num, splitCsv, type Row } from '../lib/tables';
+import { calculatorLabel } from './solver-boss-targets';
+
+export type LaunchSkill = 'S1' | 'S2' | 'S3' | 'B1' | 'B2' | 'B3';
+
+export interface LaunchPenTarget {
+  boss?: boolean;
+  element?: string;
+  class?: string;
+  weak?: true;
+  singularity?: true;
+}
+
+export interface LaunchPen {
+  id: string;
+  value: number;
+  skills?: LaunchSkill[];
+  shared?: true;
+  target?: LaunchPenTarget;
+  state?: { en: string };
+}
+export type KitPen = LaunchPen & { minStars?: number };
+export type EePen = LaunchPen & { levelThreshold: number };
+
+const SLOT_OF: Record<string, LaunchSkill> = {
+  SKT_FIRST: 'S1',
+  SKT_SECOND: 'S2',
+  SKT_ULTIMATE: 'S3',
+  SKT_BURST_1: 'B1',
+  SKT_BURST_2: 'B2',
+  SKT_BURST_3: 'B3',
+};
+const SLOTS = Object.values(SLOT_OF);
+const ELEMENTS = ['CET_EARTH', 'CET_WATER', 'CET_FIRE', 'CET_LIGHT', 'CET_DARK'];
+/** Créations qui pèsent sur le coup lancé. */
+const AT_LAUNCH = new Set(['SKILL_START', 'PASSIVE', 'PASSIVE2']);
+/** Marqueur que portent les boss de Dimensional Singularity (`Singularity_check`). */
+const SINGULARITY_MARK = 4089003;
+/** `STAT_TYPE` comparés (`GetStatValue` : les PV y sont les PV MAX). */
+const COMPARED_STATS: Record<number, string> = { 1: 'Max Health', 5: 'Defense' };
+
+export interface LaunchPenTables {
+  /** `BuffTemplet` par `BuffID`. */
+  buffs: Map<string, Row[]>;
+  groups: Map<string, BuffGroup>;
+  effectName: (tooltipId: string) => string;
+}
+
+type Gate = Pick<LaunchPen, 'target' | 'state'>;
+
+/** Condition d'une ligne ; `false` = jamais vraie pour ce héros. */
+function gateOf(
+  b: Row,
+  hero: { class: string; element: string },
+  effectName: (id: string) => string,
+): Gate | false {
+  const condition = b.BuffConditionType || 'NONE';
+  const value = num(b.BuffConditionValue);
+  const state = (key: string, vars: Record<string, string> = {}): Gate => ({
+    state: {
+      en: Object.entries(vars).reduce((s, [k, v]) => s.replace(`{${k}}`, v), calculatorLabel(key)),
+    },
+  });
+  switch (condition) {
+    case 'NONE':
+      return {};
+    case 'TARGET_IS_BOSS':
+      return { target: { boss: value === 1 } };
+    case 'TARGET_ELEMENT':
+      return { target: { element: ELEMENTS[value] } };
+    case 'TARGET_CLASS':
+      return { target: { class: Object.keys(CLASS_ENUM).find((c) => CLASS_ENUM[c] === value) } };
+    case 'ATTACKER_ELEMENT_WIN':
+      return { target: { weak: true } };
+    // Le porteur est le héros lui-même : connu d'avance.
+    case 'OWNER_ELEMENT':
+      return hero.element === ELEMENTS[value] ? {} : false;
+    case 'OWNER_CLASS':
+      return CLASS_ENUM[hero.class] === value ? {} : false;
+    case 'OWNER_RESOURCE':
+      return state('cond.owner_resource');
+    case 'OWNER_ALONE':
+      // Porté par la cible (groupe d'Edelweiss) : un seul ennemi en face.
+      if (b.TargetType === 'ENEMY') return state('cond.target_alone');
+      break;
+    case 'TARGET_HAS_BUFF':
+      if (value === SINGULARITY_MARK) return { target: { singularity: true } };
+      break;
+    case 'TARGET_UNDER_COMPARE_TO_STAT_CASTER':
+      if (COMPARED_STATS[value])
+        return state(`cond.${condition.toLowerCase()}`, { stat: COMPARED_STATS[value] });
+      break;
+  }
+  const ref = conditionBuffRef(condition, value);
+  if (ref !== undefined)
+    return state(`cond_ref.${condition.toLowerCase()}`, { buff: effectName(ref) });
+  throw new Error(`launch-pen : buff ${b.BuffID}, condition ${condition} ${value} non prévue`);
+}
+
+/** Deux conditions à remplir ensemble : celle du groupe et celle de l'enfant. */
+function both(a: Gate, b: Gate, id: string): Gate {
+  if (a.state && b.state) throw new Error(`launch-pen : buff ${id}, deux états à la fois`);
+  const target = { ...a.target, ...b.target };
+  return {
+    ...(Object.keys(target).length ? { target } : {}),
+    ...(a.state || b.state ? { state: a.state ?? b.state } : {}),
+  };
+}
+
+/**
+ * PEN qu'un buff ajoute au coup du héros ; `refs` = attaques qui portent le buff
+ * (absent : il vient d'un passif, son `CallerSkillType` décide).
+ */
+export function launchPenOf(
+  buffId: string,
+  level: number,
+  refs: LaunchSkill[] | undefined,
+  hero: { class: string; element: string },
+  t: LaunchPenTables,
+  outer: Gate = {},
+): LaunchPen[] {
+  const b = buffRowAtLevel(t.buffs, buffId, level);
+  if (!b || !AT_LAUNCH.has(b.BuffCreateType)) return [];
+  const isGroup = b.Type === 'BT_GROUP' || b.Type === 'BT_GROUP_CASTER_TOOLTIP_CHECK';
+  if (isGroup) {
+    const group = t.groups.get(b.Value ?? '');
+    const kids = group?.kids ?? [];
+    if (!kids.some((k) => launchPenRow(t, k, level))) return [];
+    if (!group?.all && kids.length > 1)
+      throw new Error(`launch-pen : groupe ${buffId} tiré au hasard`);
+    const gate = gateOf(b, hero, t.effectName);
+    if (!gate) return [];
+    return kids.flatMap((k) => launchPenOf(k, level, refs, hero, t, both(outer, gate, k)));
+  }
+  if (!launchPenRow(t, buffId, level)) return [];
+  if (b.TargetType !== 'ME' && b.TargetType !== 'MY_TEAM') return [];
+  if (b.ApplyingType !== 'OAT_ADD' || num(b.CreateRate) !== 1000 || num(b.Value) <= 0)
+    throw new Error(`launch-pen : buff ${buffId}, application non prévue`);
+  const callers = splitCsv(b.CallerSkillType);
+  const own =
+    refs ??
+    (!callers.length || callers.includes('SKT_ALL')
+      ? SLOTS
+      : callers.flatMap((c) => SLOT_OF[c] ?? []));
+  if (!own.length) return [];
+  const gate = gateOf(b, hero, t.effectName);
+  if (!gate) return [];
+  const skills = SLOTS.filter((s) => own.includes(s));
+  return [
+    {
+      id: buffId,
+      value: num(b.Value),
+      ...(skills.length < SLOTS.length ? { skills } : {}),
+      ...(bool(b.IsTypeOverlap) ? {} : { shared: true as const }),
+      ...both(outer, gate, buffId),
+    },
+  ];
+}
+
+/** La ligne est-elle un bonus de PEN au lancement ? (`BT_STAT` seul : le PREMIUM
+ *  est dans la fiche, `BT_STAT_TOWER_CONTENT` ne vaut que dans une tour.) */
+function launchPenRow(t: LaunchPenTables, buffId: string, level: number): boolean {
+  const b = buffRowAtLevel(t.buffs, buffId, level);
+  return (
+    b?.Type === 'BT_STAT' &&
+    b.StatType === 'ST_PIERCE_POWER_RATE' &&
+    AT_LAUNCH.has(b.BuffCreateType) &&
+    num(b.Value) !== 0
+  );
+}
+
+/** Le kit d'un héros ; `starsOf` traduit un niveau de transcendance en palier. */
+export function kitPenOf(
+  char: Pick<DamageCharacter, 'class' | 'element' | 'skills'>,
+  skills: Record<string, DamageSkill>,
+  starsOf: (level: number) => number,
+  t: LaunchPenTables,
+): KitPen[] {
+  const kit = char.skills.flatMap(({ id }) => skills[id] ?? []);
+  const refs = new Map<string, LaunchSkill[]>();
+  for (const sk of kit) {
+    const slot = SLOT_OF[sk.type];
+    if (!slot) continue;
+    for (const b of sk.levels.at(-1)?.buffIds ?? []) refs.set(b, [...(refs.get(b) ?? []), slot]);
+  }
+  const out = new Map<string, KitPen>();
+  const add = (pen: KitPen): void => {
+    // Même buff sous deux conditions (Delta) : deux entrées ; mêmes faits : une.
+    const key = JSON.stringify([pen.id, pen.target, pen.state]);
+    if (!out.has(key)) out.set(key, pen);
+  };
+  for (const sk of kit) {
+    if (sk.type === 'SKT_UNIQUE_PASSIVE') {
+      const before = new Set<string>();
+      sk.levels.forEach((l, i) => {
+        const now = l.buffIds.filter((b) => launchPenOf(b, l.level, undefined, char, t).length > 0);
+        for (const b of before)
+          if (!now.includes(b)) throw new Error(`launch-pen : ${b} perdu au niveau ${l.level}`);
+        for (const b of now) {
+          if (before.has(b)) continue;
+          before.add(b);
+          for (const pen of launchPenOf(b, l.level, refs.get(b), char, t))
+            add({ ...pen, ...(i > 0 ? { minStars: starsOf(l.level) } : {}) });
+        }
+      });
+      continue;
+    }
+    if (!SLOT_OF[sk.type] && sk.type !== 'SKT_CLASS_PASSIVE' && sk.type !== 'SKT_FUSION_PASSIVE')
+      continue;
+    const top = sk.levels.at(-1);
+    for (const b of top?.buffIds ?? [])
+      for (const pen of launchPenOf(b, top!.level, refs.get(b), char, t)) add(pen);
+  }
+  return [...out.values()];
+}
+
+/** Id de héros → PEN que donne son EE porté. */
+export function eePens(
+  items: Row[],
+  options: Row[],
+  heroOf: (id: string) => { class: string; element: string } | undefined,
+  t: LaunchPenTables,
+): Map<string, EePen[]> {
+  const optionById = indexBy(options);
+  const out = new Map<string, EePen[]>();
+  for (const it of items) {
+    if (it.ItemSubType !== 'ITS_EQUIP_EXCLUSIVE' || !it.CharacterLimit) continue;
+    const hero = heroOf(it.CharacterLimit);
+    if (!hero) continue;
+    const rows = splitCsv(it.UniqueOptionID).flatMap((id) => {
+      const o = optionById.get(id);
+      return o?.OptionType === 'IOT_BUFF' ? [o] : [];
+    });
+    const found = rows.flatMap((o) =>
+      splitCsv(o.BuffID).flatMap((b) =>
+        launchPenOf(b, 1, undefined, hero, t).map((pen) => {
+          const levelThreshold = num(o.Level) || 1;
+          // Une ligne plus haute non `IsAdd` remplacerait celle-ci.
+          if (rows.some((r) => (num(r.Level) || 1) > levelThreshold && !bool(r.IsAdd)))
+            throw new Error(`launch-pen : EE ${it.ID}, ${b} remplacé à un niveau supérieur`);
+          return { ...pen, levelThreshold };
+        }),
+      ),
+    );
+    if (found.length) out.set(it.CharacterLimit, [...(out.get(it.CharacterLimit) ?? []), ...found]);
+  }
+  return out;
+}

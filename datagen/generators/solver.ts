@@ -154,6 +154,9 @@
  *     porteur (absent = reste).
  *   Écartés : PV perdus du porteur (Mero), débuffs de la cible (Ember), compteur de
  *   Kuro, dégâts de break.
+ * Pénétration posée au lancement d'une attaque, `characters.json` › `kitPen` et
+ * `eePen` (20/12/2026, `schema` inchangé ; absent = aucune) : ‰ à ajouter à la PEN de
+ * la fiche pour les attaques servies, cf. `solver-launch-pen.ts`.
  * Règles que gear-solver recopiait à la main, émises depuis B62 (ajouts, `schema`
  * inchangé ; le build jette quand la table ne porte plus ce qu'elles supposent) :
  *   - `enhance.json` › `gemSlots` = emplacements de gemme d'un talisman ou d'un
@@ -240,6 +243,8 @@ import { buildDamageCharacters } from '../damage/characters';
 import { bestSkillOf } from './solver-best-skill';
 import { rotationOf } from './solver-rotation';
 import { buildBossTargets } from './solver-boss-targets';
+import { buildEffectGlossary } from '../lib/effects';
+import { eePens, kitPenOf } from './solver-launch-pen';
 import { buildTeamBosses } from './solver-team-bosses';
 import {
   guaranteedAssets,
@@ -1672,7 +1677,7 @@ export function buildSolver(inputs: {
   });
   const fusionLevels = loadTable('CharacterFusionLevelTemplet');
   function firstOf(values: number[], what: string): number {
-    if (!values.length) throw new Error(`solver : teamPassives, ${what} sans palier connu`);
+    if (!values.length) throw new Error(`solver : ${what} sans palier connu`);
     return Math.min(...values);
   }
   function teamPassivesField(c: Row) {
@@ -1762,6 +1767,19 @@ export function buildSolver(inputs: {
   // comblé ici : c'est gear-solver qui replie (1000 ‰) et l'affiche.
   const damage = buildDamageCharacters();
   const withoutBestSkill: string[] = [];
+  // kitPen / eePen : PEN posée au lancement, cf. solver-launch-pen.ts.
+  const effects = buildEffectGlossary();
+  const penTables = {
+    buffs: kitTables.buffs,
+    groups: kitTables.groups,
+    effectName: (id: string): string => {
+      const effect =
+        effects.effects.get(id) ?? effects.effects.get(effects.byTooltip.get(id) ?? '');
+      if (!effect?.name.en) throw new Error(`solver : effet ${id} sans nom`);
+      return effect.name.en;
+    },
+  };
+  const eePenOf = eePens(itemTemplet, specialOptRows, (id) => damage.characters[id], penTables);
 
   // Étoile de base d'un Core Fusion : celle de son ORIGINE — le client y lit
   // transcendance et limit break (`transcendByStar` suit la même règle).
@@ -1793,6 +1811,15 @@ export function buildSolver(inputs: {
     if (!bestSkill) withoutBestSkill.push(c.ID);
     const eeDmgSec = eeDmgSecOf(c.ID);
     const teamPassives = teamPassivesField(c);
+    const kitPen = dmgChar
+      ? kitPenOf(
+          dmgChar,
+          damage.skills,
+          (level) => firstOf(starsOfSkill8(c.ID, level), `${c.ID} Skill_8 niveau ${level}`),
+          penTables,
+        )
+      : [];
+    const eePen = eePenOf.get(c.ID);
     const liked = trustById.get(c.ID)?.PresentTypeLike;
     characters[c.ID] = {
       name: textChar.get(c.NameID ?? '') ?? null,
@@ -1807,6 +1834,8 @@ export function buildSolver(inputs: {
       ...deriveDmgScaling(c),
       ...(eeDmgSec ? { eeDmgSec } : {}),
       ...(teamPassives.length ? { teamPassives } : {}),
+      ...(kitPen.length ? { kitPen } : {}),
+      ...(eePen ? { eePen } : {}),
       ...(bestSkill ? { bestSkill } : {}),
       ...(rotation ? { rotation } : {}),
     };

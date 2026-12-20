@@ -387,6 +387,20 @@ const COSTS: Shape = { arr: { obj: { id: '*', count: '*' } } };
 const CHEST_ITEMS: Shape = { arr: { obj: { id: '*', min: '*', max: '*' } } };
 const CHEST_ASSETS: Shape = { arr: { obj: { type: '*', min: '*', max: '*' } } };
 
+/** Entrée commune de `kitPen` et `eePen`. */
+const PEN_SHAPE: { obj: Record<string, Shape>; opt: Record<string, Shape> } = {
+  obj: { id: '*', value: '*' },
+  opt: {
+    skills: '*',
+    shared: '*',
+    target: {
+      obj: {},
+      opt: { boss: '*', element: '*', class: '*', weak: '*', singularity: '*' },
+    },
+    state: { obj: { en: '*' } },
+  },
+};
+
 const CONTRACT_SHAPE: Record<string, Shape> = {
   'archive-bonus.json': { arr: { obj: { requiredCount: '*', level: '*' } } },
   'buffs.json': {
@@ -460,6 +474,9 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
             },
           },
         },
+        // Ajout 20/12/2026 (règle (a), `schema` inchangé).
+        kitPen: { arr: { obj: PEN_SHAPE.obj, opt: { ...PEN_SHAPE.opt, minStars: '*' } } },
+        eePen: { arr: { obj: { ...PEN_SHAPE.obj, levelThreshold: '*' }, opt: PEN_SHAPE.opt } },
         noCrit: '*',
         bestSkill: { obj: { slot: '*', factor: '*' }, opt: { burst: '*', unresolvedHits: '*' } },
         // Ajout C28 (règle (a), `schema` inchangé).

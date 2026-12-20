@@ -97,7 +97,8 @@ const ELEMENTS = ['CET_EARTH', 'CET_WATER', 'CET_FIRE', 'CET_LIGHT', 'CET_DARK']
 /** `STAT_TYPE` du client comparé par un passif de Singularity. */
 const COMPARED_STATS: Record<number, string> = { 3: 'Speed' };
 
-const text = (key: string): string => {
+/** Libellé anglais du calculateur du site (`tools.damage-calculator.context.*`). */
+export const calculatorLabel = (key: string): string => {
   const s = (en as Record<string, string>)[`tools.damage-calculator.context.${key}`];
   if (!s) throw new Error(`boss-targets : libellé ${key} absent du calculateur`);
   return s;
@@ -171,20 +172,25 @@ function gateOf(e: BossPassiveEntry, effectName: (id: string) => string): Gate |
     return cls === undefined ? undefined : { ...out, class: cls };
   }
   if (condition === 'OWNER_ELEMENT') return { ...out, element: ELEMENTS[value] };
-  if (condition === 'OWNER_RUN_COUNTER') return label(text('cond.owner_run_counter'));
+  if (condition === 'OWNER_RUN_COUNTER') return label(calculatorLabel('cond.owner_run_counter'));
   if (condition === 'OWNER_HPRATE_UNDER' || condition === 'OWNER_HPRATE_OVER')
-    return label(text(`cond.${condition.toLowerCase()}`).replace('{n}', String(value / 10)));
+    return label(
+      calculatorLabel(`cond.${condition.toLowerCase()}`).replace('{n}', String(value / 10)),
+    );
   const compare = /^OWNER_(OVER|UNDER)_COMPARE_TO_STAT_CASTER$/.exec(condition);
   if (compare && COMPARED_STATS[value])
     return label(
-      text(`cond.owner_stat_${compare[1].toLowerCase()}`).replace('{stat}', COMPARED_STATS[value]),
+      calculatorLabel(`cond.owner_stat_${compare[1].toLowerCase()}`).replace(
+        '{stat}',
+        COMPARED_STATS[value],
+      ),
     );
   const ref = conditionBuffRef(condition, value);
   if (ref !== undefined) {
     const key = condition.startsWith('OWNER_')
       ? `boss_cond.${condition.toLowerCase()}_ref`
       : `cond_ref.${condition.toLowerCase()}`;
-    return label(text(key).replace('{buff}', effectName(ref)));
+    return label(calculatorLabel(key).replace('{buff}', effectName(ref)));
   }
   return undefined;
 }
