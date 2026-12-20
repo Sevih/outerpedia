@@ -70,6 +70,7 @@ import { buildGearIcons, buildShopPriorities } from './generators/shop-prioritie
 import { buildTimegateResources } from './generators/timegate-resources';
 import { buildHeroGrowth } from './generators/hero-growth';
 import { buildChaosModule, buildChaosReactor } from './generators/chaos-equipment';
+import { buildSingularityOptions } from './generators/singularity-options';
 import { buildAstralPrisms } from './generators/astral-prisms';
 import { buildPersonalGift } from './generators/personal-gift';
 import { buildChaosRift } from './generators/chaos-rift';
@@ -337,6 +338,8 @@ async function main(): Promise<void> {
   // part (le moteur damage ne les modélise pas encore, cf. en-têtes).
   await writeJson('equipment/chaos-reactor.json', buildChaosReactor());
   await writeJson('equipment/chaos-module.json', buildChaosModule());
+  // Bonus +15 des pièces éveillées (ajout 20/12/2026, demandé par le calculateur).
+  await writeJson('equipment/singularity-options.json', buildSingularityOptions());
   await writeJson('astral-prisms.json', buildAstralPrisms());
   await writeJson('personal-gift.json', buildPersonalGift());
   // Combats du Chaos Rift et Regional Resonance du Very Hard (ajouts 1.4.23).

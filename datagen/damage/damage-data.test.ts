@@ -588,7 +588,9 @@ describe('damage/growth.json — canaux de CalcFinalStat', () => {
 
   // 1.4.23 (08/12/2026) : Personal Gift et équipement Chaos hors modèle —
   // un build qui les remettrait les ferait compter par le calculateur.
-  it('hors modèle : aucun nœud Personal Gift, aucune pièce ni buff Chaos', () => {
+  // Leurs lignes de buff sont émises depuis le 20/12/2026 (le site les applique
+  // quand l'utilisateur déclare l'option) : aucune pièce ne doit les porter.
+  it('hors modèle : aucun nœud Personal Gift, aucune pièce ni option Chaos', () => {
     expect(
       growth.awakening.filter((n) => UNMODELED_AWAKENING_TYPES.has(n.groupType)).map((n) => n.id),
     ).toEqual([]);
@@ -597,9 +599,11 @@ describe('damage/growth.json — canaux de CalcFinalStat', () => {
         .filter((p) => isUnmodeledEquipSubType(p.subType))
         .map((p) => p.id),
     ).toEqual([]);
-    expect(
-      Object.keys(buffsFile.buffs).filter((id) => /^BID_CHAOS_(REACTOR|MODULE)_/.test(id)),
-    ).toEqual([]);
+    const optionBuffs = [
+      ...Object.values(equipment.optionGroups).flatMap((g) => g.flatMap((o) => o.buffId ?? [])),
+      ...Object.values(equipment.specialGroups).flatMap((g) => g.flatMap((s) => s.buffIds ?? [])),
+    ];
+    expect(optionBuffs.filter((id) => /^BID_CHAOS_(REACTOR|MODULE)_/.test(id))).toEqual([]);
   });
 
   it('équipement : références de groupes résolues (3 groupes morts connus tolérés)', () => {

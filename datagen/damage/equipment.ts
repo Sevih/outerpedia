@@ -34,8 +34,9 @@
  * HORS MODÈLE (08/12/2026, patch 1.4.23) : l'équipement Chaos (Reactor et
  * Module, `ITS_EQUIP_CHAOS_*`) n'est PAS émis — le moteur ne sait pas encore
  * l'appliquer (exclu en PvP/RTA, `IsChaosGrowthExcludedContent`), et une pièce
- * émise serait proposée au calculateur. Ses groupes d'options et ses buffs
- * tombent avec lui (on n'émet que ce que les pièces émises référencent). Le
+ * émise serait proposée au calculateur. Ses groupes d'options tombent avec lui
+ * (on n'émet que ce que les pièces émises référencent) ; ses lignes de buff sont
+ * émises depuis le 20/12/2026 (`buffs.ts` › `wikiOptionBuffRefs`). Le
  * wiki le sert à part : `equipment/chaos-reactor.json`, `equipment/chaos-module.json`.
  */
 import { groupBy, loadTable, num, numf, bool, splitCsv, type Row } from '../lib/tables';

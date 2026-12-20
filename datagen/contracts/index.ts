@@ -185,6 +185,7 @@ export type {
   ChaosModuleItem,
   ChaosModuleOption,
 } from '../generators/chaos-equipment';
+export type { SingularityOption, SingularityOptionsFile } from '../generators/singularity-options';
 export type {
   AstralPrismsFile,
   AstralPrism,

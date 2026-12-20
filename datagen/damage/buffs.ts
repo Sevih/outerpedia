@@ -20,7 +20,8 @@
 import { loadTable, num, bool, splitCsv, type Row } from '../lib/tables';
 import type { DamageCharactersData } from './characters';
 import type { DamageGrowthData } from './growth';
-import type { DamageEquipmentData } from './equipment';
+import { isUnmodeledEquipSubType, type DamageEquipmentData } from './equipment';
+import { singularityOptionGroups } from '../generators/singularity-options';
 import type { DamageTargetsData } from './targets';
 
 /** Une ligne de `BuffTemplet` (un niveau d'un buff), champs bruts non vides. */
@@ -138,6 +139,31 @@ function buffLevel(r: Row): DamageBuffLevel {
   };
 }
 
+/**
+ * Buffs d'options DÉCRITES par le wiki et absentes des pièces du moteur : bonus
+ * +15 de la Singularity (`equipment/singularity-options.json`), Chaos Reactor et
+ * Chaos Module (`equipment/chaos-{reactor,module}.json`). Le calculateur lit ces
+ * fichiers pour proposer l'option, et la ligne ici pour la calculer.
+ */
+export function wikiOptionBuffRefs(): Set<string> {
+  const special = singularityOptionGroups();
+  const main = new Set<string>();
+  for (const i of loadTable('ItemTemplet')) {
+    if (!isUnmodeledEquipSubType(i.ItemSubType ?? '')) continue;
+    for (const g of splitCsv(i.MainOptionGroupID)) main.add(g);
+    for (const g of splitCsv(i.SpecialOptionGroupID)) special.add(g);
+  }
+  const refs = new Set<string>();
+  const take = (table: string, groups: Set<string>): void => {
+    for (const r of loadTable(table))
+      if (groups.has(r.GroupID ?? ''))
+        for (const b of splitCsv(r.BuffID)) if (b !== '0') refs.add(b);
+  };
+  take('ItemSpecialOptionTemplet', special);
+  take('ItemOptionTemplet', main);
+  return refs;
+}
+
 /** Toutes les refs `BuffID` portées par les artefacts damage émis (CSV éclatés). */
 export function collectBuffRefs(
   characters: DamageCharactersData,
@@ -167,6 +193,7 @@ export function collectBuffRefs(
     }
   for (const a of equipment.artifacts) for (const b of a.buffIds) add(b);
   for (const t of loadTable('TrustBuffTemplet')) add(t.BuffID);
+  for (const b of wikiOptionBuffRefs()) add(b);
   return refs;
 }
 
