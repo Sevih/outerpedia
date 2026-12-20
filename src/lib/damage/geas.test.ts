@@ -286,10 +286,19 @@ describe('World Boss : Ragnakeus', () => {
 describe('effets temporaires du boss sur sa défense', () => {
   const TIMED = [
     ['5050150', 'tower_element_52797'],
-    ['4500288', '4500288_2_3'],
-    ['4500293', '4500288_2_3'],
     ['4500258', '2000077_2_5'],
   ] as const;
+
+  it.each(['4500288', '4500293'])(
+    '%s : le −300 % de Regina, réservé à son S2, ne compte jamais quand on la frappe',
+    (monsterId) => {
+      const r = run(LIGHT, { metConditions: ['4500288_2_3'] }, { monsterId });
+      expect(r.bossPassives!.entries.some((x) => x.buffId === '4500288_2_3')).toBe(false);
+      expect(r.bossPassives!.unresolved.find((u) => u.buffId === '4500288_2_3')?.reason).toMatch(
+        /ne compte jamais/,
+      );
+    },
+  );
 
   it.each(TIMED)('%s, %s : inactif sans déclaration, actif coché (R-257)', (monsterId, id) => {
     const e = (atk = {}) =>

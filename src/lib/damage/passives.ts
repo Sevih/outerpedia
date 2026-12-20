@@ -436,6 +436,18 @@ const DEFENDER_STAT_CHANNEL = new Set([
 
 type BuffRow = NonNullable<DamageBuffsData['buffs'][string]>[number];
 
+/** Effets du porteur lus au coup avec `CheckAvailable()` sans skill (client,
+ *  `CCharacterBattle` : réductions de dégâts, réduction finale, jauge). */
+const READ_ON_HIT_TYPES: ReadonlySet<string> = new Set([
+  'BT_DMG_REDUCE',
+  'BT_DMG_REDUCE_MY_TEAM_INCREASE',
+  'BT_DOT_PUNISH',
+  'BT_DMG_REDUCE_FINAL',
+  'BT_DMG_REDUCE_FINAL_MY_TEAM_INCREASE',
+  'BT_WG_DMG_REDUCE',
+  'BT_WG_INVINCIBLE',
+]);
+
 /**
  * Une ligne de buff → entrée classée, raison de non-application, ou rien
  * (hors périmètre). Le canal de STAT du défenseur n'est ouvert qu'aux lignes
@@ -538,6 +550,21 @@ function classifyRow(
   )
     return { reason: `condition ${condition} non évaluable statiquement` };
 
+  // Réduction portée par le BOSS et lue quand on le frappe (`FindBuffDamageReduce`,
+  // `GetBuffDamgeFinalReduce`, jauge) : `CheckAvailable` teste le skill EN COURS
+  // du porteur, toujours SKT_NONE quand il est frappé (`OnReturnFinishAll`).
+  // Réservée à un de ses skills, elle ne compte donc jamais (Regina
+  // `4500288_2_3`, −300 % au S2 ; inventaire datagen du 20/12/2026).
+  if (
+    side === 'defender' &&
+    READ_ON_HIT_TYPES.has(row.type) &&
+    row.callerSkillType !== undefined &&
+    row.callerSkillType !== 'SKT_ALL' &&
+    row.callerSkillType !== 'SKT_NONE'
+  )
+    return {
+      reason: `réservé à ${row.callerSkillType} du boss, lu quand il est frappé (sans skill en cours) — ne compte jamais`,
+    };
   // Skill du coup — sur une ligne d'ENRAGE, le champ nomme le skill du boss qui
   // la pose (`SKT_RAGE_ENTER1`), pas une restriction. De même un effet
   // temporaire : une fois posé, il vaut pour tous les coups reçus.
