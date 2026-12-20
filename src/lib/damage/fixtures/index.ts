@@ -45,8 +45,13 @@ import saeranUrdTeamExplusCounter0411 from './saeran-urd-team-explus-counter-041
 import erisMeteosS2 from './eris-meteos-s2.json';
 import erisMeteosS3 from './eris-meteos-s3.json';
 import hdianneMeteos from './hdianne-meteos.json';
-import hdianneS3crit from './hdianne-meteos-s3-crit.json';
-import hdianneS3 from './hdianne-meteos-s3.json';
+import hdianneHarshnaES1 from './hdianne-harshna-e-s1-crit.json';
+import hdianneHarshnaES3 from './hdianne-harshna-e-s3-crit.json';
+import hdianneHarshnaEplusS2b2 from './hdianne-harshna-eplus-s2b2-crit.json';
+import hdianneHarshnaDplusplusS1 from './hdianne-harshna-dplusplus-s1-crit.json';
+import hdianneVieES3 from './hdianne-vie-e-s3.json';
+import hdianneVieEplusplusS2b2 from './hdianne-vie-eplusplus-s2b2-crit.json';
+import hdianneVieCplusplusS1 from './hdianne-vie-cplusplus-s1-crit.json';
 import francescaS3 from './francesca-s3.json';
 import francescaS2crit from './francesca-s2-crit.json';
 import francescaS2 from './francesca-s2.json';
@@ -125,12 +130,20 @@ export const FIXTURES: DamageFixture[] = [
   erisMeteosS2 as DamageFixture,
   erisMeteosS3 as DamageFixture,
   hdianneMeteos as DamageFixture,
-  // S3 de H. Dianne SEULE (recapturés proprement avec ot=2 déclaré,
-  // 19/08/2026) — le compteur de buffs d'équipe se lit AU MOMENT du hit
-  // (les poses du S3 lui-même ne comptent pas), inclut le LANCEUR et les
-  // buffs sans effet sur le montant du hit.
-  hdianneS3crit as DamageFixture,
-  hdianneS3 as DamageFixture,
+  // H. Dianne SEULE en Dimensional Singularity (20/12/2026, deux boss, rangs
+  // E à C++) : stat principale ATK du talisman en premium (`tm`), prismes,
+  // Personal Gift. Le S3 compte les buffs vus (ot 2) plus ceux que Dianne se
+  // pose au lancement (bonus +15 de Singularity, quirk 53 en avantage
+  // d'élément) : 4 contre Harshna, 5 contre VI=E-11-A. Les poses du S3
+  // lui-même (SKILL_FINISH) ne comptent pas. Remplacent les S3 du 19/08
+  // contre Meteos, périmés par le patch du 20/11.
+  hdianneHarshnaES1 as DamageFixture,
+  hdianneHarshnaES3 as DamageFixture,
+  hdianneHarshnaEplusS2b2 as DamageFixture,
+  hdianneHarshnaDplusplusS1 as DamageFixture,
+  hdianneVieES3 as DamageFixture,
+  hdianneVieEplusplusS2b2 as DamageFixture,
+  hdianneVieCplusplusS1 as DamageFixture,
   // Francesca (22/08/2026) — condition d'état TARGET_HAS_BUFF déclarée
   // (coche 2000015_3 : S3 exact AVEC, faux SANS) et étanchéité des callers
   // (la coche du S3 ne fuit pas sur le S2).
