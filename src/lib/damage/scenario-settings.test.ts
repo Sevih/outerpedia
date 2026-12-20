@@ -443,6 +443,18 @@ describe('buffs cachés à condition (inventaire datagen du 20/12/2026)', () => 
       'boss_skill',
     );
   });
+
+  it('rejetés : marqueurs de stack posés en fin de skill ou à chaque tour, buffs à condition de fin de skill', () => {
+    // Lambda : seul le marqueur posé au spawn compte, pas ceux de fin de skill.
+    const lambda = hidden(run('2000124'));
+    expect(lambda).toEqual(['trancendent_8_2000124_3_1']);
+    // Luna 2000125 : marqueurs de fin ou de début de skill et de début de tour.
+    expect(hidden(run('2000125'))).toEqual([]);
+    // 2000102 : BT_STAT de fin de skill à condition, ni compté ni signalé.
+    const r = run('2000102');
+    expect(hidden(r)).toEqual([]);
+    expect(r.hiddenBuffHints ?? []).toEqual([]);
+  });
 });
 
 describe('buffs posés au lancement, comptés par « par buff de l’équipe »', () => {
