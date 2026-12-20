@@ -104,9 +104,6 @@ function read(pens: KitPen[], element: string, skill: LaunchSkill, s: Scenario):
  * `TARGET_IS_BOSS` à 0 (« pas un boss ») pour « est un boss ».
  */
 const GAPS = new Set([
-  // PEN créée au lancement par la transcendance de Skadi : le moteur ne voit pas le Rush
-  // que le S3 vient de poser (site prévenu le 20/12/2026) ; témoin plus bas.
-  'trancendent_8_2000114_4',
   ...Object.values(buffsData.groups).flatMap((g) => g.buffIds),
   ...Object.entries(data.buffs.buffs)
     .filter(([, rows]) =>
@@ -276,6 +273,12 @@ describe.skipIf(!heroes)('kitPen, eePen, kitDmg, eeDmg — parité avec le calcu
       [1000, { singularity: true }],
     ]);
     expect(heroes!['2000114'].advantage).toEqual([{ id: '2000114_0_2' }]);
+    // Dahlia porte Hubris's Dominion tout le combat dès le palier de transcendance
+    // qui pose son marqueur permanent : sans état à partir de lui, sous état avant.
+    expect(heroes!['2000090'].kitDmg!.filter((p) => p.id === '2000090_2_3')).toEqual([
+      { id: '2000090_2_3', value: 300, state: { en: "Self has Hubris's Dominion" } },
+      { id: '2000090_2_3', value: 300, minStars: 9 },
+    ]);
     // Sa PEN de transcendance lit le même Rush : sûre au S3, à déclarer ailleurs.
     const pen = { id: 'trancendent_8_2000114_4', value: 300, minStars: 9 };
     expect(heroes!['2000114'].kitPen!.filter((p) => p.id === pen.id)).toEqual([

@@ -22,7 +22,9 @@
  *     état = un même texte (« Self has … » pour tout ce que le héros porte). Un buff
  *     que l'attaque pose à coup sûr sur le héros AVANT de frapper n'est pas à
  *     déclarer : deux entrées de même `id`, sans attaque commune, l'une sans `state`
- *     pour cette attaque, l'autre avec pour le reste (Rush et le S3 de Skadi, mesuré) ;
+ *     pour cette attaque, l'autre avec pour le reste (Rush et le S3 de Skadi, mesuré).
+ *     Un état que le héros porte tout le combat dès un palier de son kit (marqueur
+ *     permanent) : une entrée de plus, sans `state`, avec ce palier (Dahlia) ;
  *   - `minStars` (kit) = clé de `transcendByStar` ; `minFusion` (kit, Core Fusion) =
  *     niveau de fusion requis, absent = dès 1. Un même `id` à deux paliers : la plus
  *     forte des entrées ouvertes ; `levelThreshold` (EE) = niveau
@@ -328,10 +330,48 @@ export function kitPenOf(
       });
     });
   };
+  /**
+   * Palier à partir duquel le héros porte l'état pour tout le combat : un marqueur
+   * permanent de son kit (`PASSIVE`, sans condition ni fin, sûr). `undefined` = jamais.
+   */
+  const permanent = (b: Row): Pick<KitPen, 'minStars' | 'minFusion'> | undefined => {
+    const members = t.tooltipGroups.get(String(num(b.BuffConditionValue))) ?? [];
+    const marks = (id: string, level: number): boolean => {
+      const p = buffRowAtLevel(t.buffs, id, level);
+      return (
+        !!p &&
+        p.BuffCreateType === 'PASSIVE' &&
+        (p.BuffConditionType || 'NONE') === 'NONE' &&
+        num(p.CreateRate) === 1000 &&
+        p.TargetType === 'ME' &&
+        num(p.TurnDuration) === -1 &&
+        members.some((m) => num(m) === num(p.ToolTipID))
+      );
+    };
+    for (const sk of kit) {
+      const tiered = sk.type === 'SKT_UNIQUE_PASSIVE' || sk.type === 'SKT_FUSION_PASSIVE';
+      const levels = tiered ? sk.levels : sk.levels.slice(-1);
+      const i = levels.findIndex((l) => l.buffIds.some((id) => marks(id, l.level)));
+      if (i < 0) continue;
+      if (!tiered || i === 0) return {};
+      return sk.type === 'SKT_FUSION_PASSIVE'
+        ? { minFusion: tiers.fusion(levels[i].level) }
+        : { minStars: tiers.stars(levels[i].level) };
+    }
+    return undefined;
+  };
   const split = (pen: KitPen, level: number): KitPen[] => {
     const b = buffRowAtLevel(t.buffs, pen.id, level);
     if (!b || !pen.state || !/^(OWNER|CASTER)_HAS_BUFF$/.test(b.BuffConditionType)) return [pen];
     const { state, skills = SLOTS, ...rest } = pen;
+    // Porté en permanence dès un palier : sans état à partir de lui, sous état avant.
+    const always = permanent(b);
+    if (always) {
+      if (rest.minStars !== undefined || rest.minFusion !== undefined)
+        throw new Error(`launch-pen : buff ${pen.id}, état permanent sous un palier`);
+      const free = { ...rest, ...(pen.skills ? { skills } : {}), ...always };
+      return Object.keys(always).length ? [pen, free] : [free];
+    }
     const sure = skills.filter((s) => selfPosed(s, b));
     if (!sure.length) return [pen];
     const others = skills.filter((s) => !sure.includes(s));
