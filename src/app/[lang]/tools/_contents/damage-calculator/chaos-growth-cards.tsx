@@ -14,6 +14,7 @@ const PER_PIECE = PRISM_SLOTS / 2;
 
 export function ChaosGrowthCards({
   data,
+  heroId,
   cls,
   showPrisms,
   pick,
@@ -21,6 +22,7 @@ export function ChaosGrowthCards({
   labels: L,
 }: {
   data: DcChaos;
+  heroId: string;
   cls: string;
   showPrisms: boolean;
   pick: ChaosPick;
@@ -28,6 +30,9 @@ export function ChaosGrowthCards({
   labels: DcLabels['chaos'];
 }) {
   const modules = data.modules[cls] ?? [];
+  const infusion = data.infusion[heroId];
+  const setAscension = (slot: number, code: string) =>
+    onChange({ ...pick, ascension: pick.ascension.map((a, i) => (i === slot ? code : a)) });
   const setPrism = (slot: number, code: string) =>
     onChange({ ...pick, prisms: pick.prisms.map((p, i) => (i === slot ? code : p)) });
   return (
@@ -50,7 +55,66 @@ export function ChaosGrowthCards({
               />
             </div>
           ))}
+          {infusion !== undefined && (
+            <label
+              className={`${wellClass} text-2xs flex cursor-pointer items-center gap-2 p-2 ${pick.infusion ? 'text-content-muted' : 'text-content-subtle'}`}
+            >
+              <input
+                type="checkbox"
+                checked={pick.infusion}
+                onChange={() => onChange({ ...pick, infusion: !pick.infusion })}
+                className="accent-accent h-3.5 w-3.5 cursor-pointer"
+              />
+              {L.infusion} · {infusion}
+            </label>
+          )}
         </div>
+      </Card>
+
+      <Card title={L.ascension}>
+        {[L.weapon, L.accessory].map((piece, slot) => {
+          const code = pick.ascension[slot];
+          const effect = data.ascension.find((o) => o.values.some((v) => v.code === code));
+          return (
+            <div key={slot} className="space-y-1">
+              <Eyebrow>{piece}</Eyebrow>
+              <div className={effect ? 'grid grid-cols-[minmax(0,1fr)_7rem] gap-1.5' : ''}>
+                <select
+                  value={effect?.key ?? ''}
+                  onChange={(e) =>
+                    setAscension(
+                      slot,
+                      data.ascension.find((o) => o.key === e.target.value)?.values[0].code ?? '',
+                    )
+                  }
+                  className={`${SELECT_CLASS} min-w-0`}
+                  aria-label={`${L.ascension} · ${piece}`}
+                >
+                  <option value="">—</option>
+                  {data.ascension.map((o) => (
+                    <option key={o.key} value={o.key}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+                {effect && (
+                  <select
+                    value={code}
+                    onChange={(e) => setAscension(slot, e.target.value)}
+                    className={SELECT_CLASS}
+                    aria-label={`${L.ascension} · ${piece} (%)`}
+                  >
+                    {effect.values.map((v) => (
+                      <option key={v.code} value={v.code}>
+                        {v.label}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </Card>
 
       {(modules.length > 0 || showPrisms) && (

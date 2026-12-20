@@ -728,6 +728,8 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.attacker.cond.kill_stacks': 'キルスタック',
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': 'パーソナルギフト',
+  'tools.damage-calculator.gift_infusion': 'ギフト注入',
+  'tools.damage-calculator.transformed': '変身後',
   'tools.damage-calculator.equipment.title': '装備パッシブ',
   'tools.damage-calculator.equipment.empty': '未装備 — クリックで選択',
   'tools.damage-calculator.equipment.accessory': 'アクセサリー',
@@ -788,7 +790,7 @@ const jp: Record<TranslationKey, string> = {
     '戦闘中の状態条件 — 実際に満たしたものをチェック',
   'tools.damage-calculator.context.counters': 'バフの数',
   'tools.damage-calculator.context.counters_hint':
-    'パッシブがこの数に比例します — ヒット直前のアイコン数を数えてください（スキル自身が付与するバフはヒット後に付きます）',
+    'パッシブがこの数に比例します — スキル使用前のアイコン数を数えてください（スキルがヒット前に必ず付与するデバフは自動で加算されます）',
   'tools.damage-calculator.context.stack_buffs': 'スキルバフ（スタック）',
   'tools.damage-calculator.context.dmg_word': '与ダメージ',
   'tools.damage-calculator.context.turns': '{n}ターン',
@@ -803,6 +805,8 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.range_all': '敵全体に攻撃',
   'tools.damage-calculator.context.range_single': '敵単体に攻撃',
   'tools.damage-calculator.context.on_target': '対象に：',
+  'tools.damage-calculator.context.punishments':
+    'このダメージを下げる対象の裁きの数（1つにつき−30%：ボスが最後に使ったスキルと同じ枠のもの）',
   'tools.damage-calculator.context.fallen_allies': '倒れた味方の数',
   'tools.damage-calculator.context.kills': '敵を倒したターン数',
   'tools.damage-calculator.context.tgt_buffs': '対象のバフ数',

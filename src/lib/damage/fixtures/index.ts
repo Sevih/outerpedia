@@ -8,6 +8,9 @@
  */
 
 import type { DamageFixture } from '../harness';
+import skadiHarshnaS3 from './skadi-harshna-s3.json';
+import skadiHarshnaCplusplusS1 from './skadi-harshna-cplusplus-s1.json';
+import skadiHarshnaAS1 from './skadi-harshna-a-s1.json';
 import valentineRhona from './valentine-rhona.json';
 import noaRhona from './noa-rhona.json';
 import noaChimera from './noa-chimera.json';
@@ -75,6 +78,11 @@ export const FIXTURES: DamageFixture[] = [
   carenHarshnaDplusS3 as DamageFixture,
   carenHarshnaCS1 as DamageFixture,
   carenHarshnaCplusS1b1 as DamageFixture,
+  // Skadi (attaque sur les PV) : PV de combat depuis la fiche, Chaos Module,
+  // Rush posée par le S3 et bonus contre un boss de Singularity.
+  skadiHarshnaS3 as DamageFixture,
+  skadiHarshnaCplusplusS1 as DamageFixture,
+  skadiHarshnaAS1 as DamageFixture,
   // Captures du 19/08/2026 (Sevih) — compteurs § 9.1 : débuffs de la cible
   // validés à dd=1 (S2) et dd=3 (S3) chez Eris ; scaling vitesse du burst de
   // H. Dianne (le S2b1 ne lit PAS le compteur de buffs d'équipe).

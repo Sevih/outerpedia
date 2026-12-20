@@ -173,6 +173,10 @@ export function DamageCalculatorBrowser({
     setEeOwned,
     eeLevel,
     setEeLevel,
+    transformed,
+    setTransformed,
+    punishN,
+    setPunishN,
     chaos,
     setChaos,
     affinityLvl,
@@ -311,7 +315,7 @@ export function DamageCalculatorBrowser({
   const [importTxt, setImportTxt] = useState('');
 
   const attacker = attackerId ? chars.find((c) => c.id === attackerId) : undefined;
-  const kit = attackerId ? (kits[attackerId] ?? []) : [];
+  const kit = attackerId ? (kits[(transformed && attacker?.formId) || attackerId] ?? []) : [];
   const ee = attackerId ? ees[attackerId] : undefined;
   const weapon = weaponSlug ? weapons.find((w) => w.slug === weaponSlug) : undefined;
   const amulet = amuletSlug ? amulets.find((a) => a.slug === amuletSlug) : undefined;
@@ -616,8 +620,20 @@ export function DamageCalculatorBrowser({
         set: setKillN,
         max: 99,
       },
+      {
+        type: 'BT_DOT_PUNISH',
+        label: L.context.punishments,
+        value: punishN,
+        set: setPunishN,
+      },
     ] as const
-  ).filter((c) => counterTypes.has(c.type));
+  ).filter((c) =>
+    c.type === 'BT_DOT_PUNISH'
+      ? [attackerId, ...allies.map((a) => a.id)].some(
+          (id) => id && chars.find((x) => x.id === id)?.punishes,
+        )
+      : counterTypes.has(c.type),
+  );
   // Libellé d'une mécanique : le NOM du jeu de sa source (skill du kit via le
   // slot lanceur, EE, nœud d'éveil) — jamais de texte écrit main ; repli sur
   // le buffId brut (identifiant stable) si la source ne se résout pas.
@@ -1065,6 +1081,18 @@ export function DamageCalculatorBrowser({
                 }
               />
 
+              {attacker?.formId !== undefined && (
+                <label className="text-content-muted flex cursor-pointer items-center gap-2 text-xs">
+                  <input
+                    type="checkbox"
+                    checked={transformed}
+                    onChange={() => setTransformed(!transformed)}
+                    className="accent-accent h-3.5 w-3.5 cursor-pointer"
+                  />
+                  {L.transformed}
+                </label>
+              )}
+
               {/* Niveau (1..120, défaut 120) : requis par le terme Codex de la
                 reconstruction fiche → combat (spec § 16.1 — Sevih 03/08/2026).
                 Aux plafonds 105 et 110, la percée suivante est supposée NON
@@ -1388,6 +1416,7 @@ export function DamageCalculatorBrowser({
             {attacker && (
               <ChaosGrowthCards
                 data={chaosOptions}
+                heroId={attacker.id}
                 cls={attacker.cls}
                 showPrisms={
                   targetTab === 'preset' &&

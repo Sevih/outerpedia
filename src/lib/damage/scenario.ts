@@ -10,6 +10,7 @@
 
 import type { DamageBranch } from './harness';
 import {
+  ascensionBuffId,
   moduleBuffId,
   parsePrismCode,
   PERSONAL_GIFT_MAX,
@@ -105,10 +106,17 @@ export interface CalculatorUrlState {
   tml?: number;
   /** Personal Gift ([avantage d'élément, cible en break], niveaux 0..5) ·
    *  prismes (codes `atk3` ; 3 du Reactor puis 3 du Module, vide = '') · option
-   *  du Chaos Module — codes courts, cf. chaos-growth.ts. */
+   *  du Chaos Module — codes courts, cf. chaos-growth.ts · Gift Infusion du
+   *  jour sur ce héros. */
   pg?: [number, number];
   pr?: string[];
   cm?: string;
+  gi?: 1;
+  /** Bonus +15 de l'arme et de l'accessoire (codes de chaos-growth.ts). */
+  ab15?: string[];
+  /** Héros transformé · Punishments de la cible qui réduisent le coup. */
+  fm?: 1;
+  pn?: number;
   /** Stats saisies · PV actuels (%). */
   v?: Record<string, string>;
   h?: string;
@@ -257,7 +265,7 @@ export function upgradeUrlState(st: CalculatorUrlState): CalculatorUrlState {
   return out;
 }
 
-/** Croissance Chaos saisie (z `pg`/`pr`/`cm`), revalidée. */
+/** Croissance Chaos saisie (z `pg`/`pr`/`cm`/`gi`), revalidée. */
 function chaosOf(st: CalculatorUrlState): ChaosGrowthInput | undefined {
   const giftLevel = (v: unknown): number =>
     typeof v === 'number' ? clamp(Math.round(v), 0, PERSONAL_GIFT_MAX) : 0;
@@ -267,11 +275,18 @@ function chaosOf(st: CalculatorUrlState): ChaosGrowthInput | undefined {
     .map(parsePrismCode)
     .filter((p) => p !== undefined);
   const moduleId = moduleBuffId(st.cm);
-  if (!win && !brk && !prisms.length && moduleId === undefined) return undefined;
+  const ascension = (Array.isArray(st.ab15) ? st.ab15 : [])
+    .slice(0, 2)
+    .map(ascensionBuffId)
+    .filter((id) => id !== undefined);
+  if (!win && !brk && !prisms.length && !ascension.length && moduleId === undefined && st.gi !== 1)
+    return undefined;
   return {
     ...(win || brk ? { personalGift: { win, break: brk } } : {}),
     ...(prisms.length ? { prisms } : {}),
     ...(moduleId !== undefined ? { moduleBuffId: moduleId } : {}),
+    ...(ascension.length ? { ascensionBuffIds: ascension } : {}),
+    ...(st.gi === 1 ? { infusion: true } : {}),
   };
 }
 
@@ -323,6 +338,7 @@ export function buildInputsFromZ(
       ...(typeof st.ot === 'number' && st.ot > 0 ? { teamBuffCount: clamp(st.ot, 0, 40) } : {}),
       ...(typeof st.fa === 'number' && st.fa > 0 ? { fallenAllies: clamp(st.fa, 0, 3) } : {}),
       ...(typeof st.kn === 'number' && st.kn > 0 ? { killCount: clamp(st.kn, 0, 99) } : {}),
+      ...(st.fm === 1 ? { transformed: true } : {}),
       ...(opts.guildLevel ? { guildLevel: clamp(opts.guildLevel, 0, 10) } : {}),
       ...(opts.premiumHp ? { premiumHp: true } : {}),
       ...(opts.quirks && Object.keys(opts.quirks).length ? { quirks: opts.quirks } : {}),
@@ -433,6 +449,7 @@ export function buildInputsFromZ(
     ...(st.en === 1 ? { enraged: true } : {}),
     // Compteurs § 9.1 côté cible (ex. Eris 2000117_2_4 : +20 % par débuff).
     ...(typeof st.db === 'number' && st.db > 0 ? { buffCount: clamp(st.db, 0, 20) } : {}),
+    ...(typeof st.pn === 'number' && st.pn > 0 ? { punishments: clamp(st.pn, 0, 20) } : {}),
     ...(typeof st.dd === 'number' && st.dd > 0 ? { debuffCount: clamp(st.dd, 0, 20) } : {}),
   };
   if (st.g) {

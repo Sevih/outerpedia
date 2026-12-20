@@ -748,6 +748,8 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.attacker.cond.kill_stacks': 'Stacks de kills',
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': 'Don personnel',
+  'tools.damage-calculator.gift_infusion': 'Infusion de Cadeau',
+  'tools.damage-calculator.transformed': 'Après transformation',
   'tools.damage-calculator.equipment.title': "Passifs d'équipement",
   'tools.damage-calculator.equipment.empty': 'Vide — cliquez pour choisir',
   'tools.damage-calculator.equipment.accessory': 'Accessoire',
@@ -810,7 +812,7 @@ const fr: Record<TranslationKey, string> = {
     "conditions d'état de combat — cochez celles remplies en jeu",
   'tools.damage-calculator.context.counters': 'Nombre de buffs',
   'tools.damage-calculator.context.counters_hint':
-    'un passif dépend de ces nombres — comptez les icônes juste avant que le coup parte (les buffs posés par le skill lui-même arrivent après)',
+    'un passif dépend de ces nombres — comptez les icônes avant de lancer le skill (les débuffs qu’il pose toujours avant de frapper sont ajoutés tout seuls)',
   'tools.damage-calculator.context.stack_buffs': 'Buffs de skill (stacks)',
   'tools.damage-calculator.context.dmg_word': 'dégâts infligés',
   'tools.damage-calculator.context.turns': '{n} tour(s)',
@@ -825,6 +827,8 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.range_all': 'touche tous les ennemis',
   'tools.damage-calculator.context.range_single': 'cible unique',
   'tools.damage-calculator.context.on_target': 'sur la cible :',
+  'tools.damage-calculator.context.punishments':
+    'Punitions de la cible qui réduisent ce coup (−30 % chacune : celles du même emplacement que le dernier skill du boss)',
   'tools.damage-calculator.context.fallen_allies': 'Alliés morts',
   'tools.damage-calculator.context.kills': 'Tours finis par une victime',
   'tools.damage-calculator.context.tgt_buffs': 'Buffs sur la cible',

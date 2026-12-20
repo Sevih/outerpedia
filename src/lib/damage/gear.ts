@@ -115,10 +115,13 @@ export type GearSource =
   | 'ee'
   | 'kit'
   | 'quirk'
-  // Croissance Chaos (chaos-growth.ts) : Personal Gift, prisme, Chaos Module.
+  // Croissance Chaos (chaos-growth.ts) : Personal Gift, prisme, Chaos Module,
+  // Gift Infusion.
   | 'gift'
   | 'prism'
-  | 'module';
+  | 'module'
+  | 'infusion'
+  | 'ascension';
 
 export interface GearPassiveEntry {
   source: GearSource;
@@ -215,6 +218,9 @@ export interface GearPremiumEntry {
 }
 
 export interface GearPassivesInfo {
+  /** Buffs permanents du porteur que le jeu COMPTE (`GetBuffCount`) sans leur
+   *  donner d'icône : le joueur ne peut pas les voir, donc pas les saisir. */
+  hiddenBuffs?: string[];
   entries: GearPassiveApplied[];
   dynamic: GearDynamicEntry[];
   /** Taux premium par stat, déjà dans la fiche — cf. `GearPremiumEntry`. */
@@ -399,10 +405,17 @@ const REPORT_SKILL_TYPES = new Set([
 ]);
 
 /** Ce que le scénario sait du combat : la cible, le lieu, les skills. */
+/** Marque (`ToolTipID`) que portent les boss de Dimensional Singularity : c'est
+ *  elle que cherchent les bonus « dans la Dimensional Singularity ». */
+const SINGULARITY_MARK = 4089003;
+
 export interface FightFacts {
   isBoss?: boolean;
   /** Cible en break — évalue `TARGET_BREAK`. */
   broken?: boolean;
+  /** Combat de Dimensional Singularity — évalue `TARGET_HAS_BUFF` sur la
+   *  marque de ses boss ; absent (cible manuelle) : la condition se déclare. */
+  singularity?: boolean;
   /** Classe `CCT_*` du monstre — évalue `TARGET_CLASS` ; absente (cible
    *  manuelle) : la condition se déclare. */
   class?: string;
@@ -411,6 +424,9 @@ export interface FightFacts {
   /** Portée (`SINGLE`, `DOUBLE`, `ALL`…) des skills de l'attaquant, par type
    *  `SKT_*`, bascule de portée déclarée comprise — `CASTER_SKILL_RANGE_*`. */
   skillRanges?: Readonly<Record<string, string | undefined>>;
+  /** Buffs que chaque skill pose sur son lanceur AVANT de frapper, par type
+   *  `SKT_*` (`ToolTipID`) : une condition du même coup les voit. */
+  selfPosed?: ReadonlyMap<string, ReadonlySet<number>>;
   /** Les mêmes SANS la bascule : le client ne l'applique qu'après avoir créé
    *  les buffs de début de skill, qui vérifient donc les deux portées. */
   baseSkillRanges?: Readonly<Record<string, string | undefined>>;
@@ -484,6 +500,8 @@ export function gearConditionMet(
   if (condition === 'TARGET_IS_BOSS')
     return fight?.isBoss === undefined ? undefined : fight.isBoss === wantsBoss;
   if (condition === 'TARGET_BREAK') return fight?.broken;
+  if (condition === 'TARGET_HAS_BUFF' && conditionValue === SINGULARITY_MARK)
+    return fight?.singularity;
   if (condition === 'TARGET_CLASS')
     return fight?.class !== undefined ? CLASS_ENUM[fight.class] === conditionValue : undefined;
   if (condition === 'OWNER_IS_BOSS')
@@ -607,6 +625,15 @@ export function makeCollector(
       ? TEAM_ELEMENT_TARGETS[tableRow.targetType.replace('MY_TEAM', 'ENEMY_TEAM')]
       : undefined;
     if (toElement !== undefined && toElement !== attackerElement) return;
+    if (
+      tableRow.noIcon &&
+      !allyReceiver &&
+      tableRow.createType === 'PASSIVE' &&
+      tableRow.targetType === 'ME' &&
+      tableRow.conditionType === undefined &&
+      tableRow.buffDebuffType === 'BUFF'
+    )
+      (info.hiddenBuffs ??= []).push(buffId);
     // Ressource propre du porteur : `BT_STACK_STAT` vaut stat × stacks
     // (`CBuff.RefreshStackStat`), `CASTER_STACK_OVER` se lit sur le même compte.
     // Sans seuil dans la donnée (`conditionValue2`), le plafond de la ressource.
@@ -933,30 +960,40 @@ export function makeCollector(
       callers = (callers ?? [...REPORT_SKILL_TYPES]).filter(
         (c) => ranges[c] === range && (!isSkillStart || fight?.baseSkillRanges?.[c] === range),
       );
+    // Buff que le skill vient de poser lui-même (Rush de Skadi, au début de son
+    // S3) : un passif le lit au moment du coup, la condition est remplie.
+    const selfMet =
+      !isSkillStart &&
+      !allyReceiver &&
+      (condition === 'OWNER_HAS_BUFF' || condition === 'CASTER_HAS_BUFF') &&
+      callers !== undefined &&
+      callers.every((c) => fight?.selfPosed?.get(c)?.has(row.conditionValue ?? 0));
     // `allies` : jamais appliqué au porteur — affiché inactif, pas de condition.
     const met =
       side === 'allies'
         ? false
-        : byRange
-          ? callers!.length > 0
-          : resource !== undefined && (resourceStat || condition === 'CASTER_STACK_OVER')
-            ? resource.stacks >= (resourceStat ? 1 : (row.conditionValue2 ?? resource.max))
-            : gearConditionMet(
-                condition,
-                row.conditionValue,
-                attackerElement,
-                defenderElement,
-                fight,
-                // OWNER_CLASS : le porteur du buff est le RECEVEUR (mode allié) —
-                // évaluable ; côté porteur classique, la classe n'est pas fournie.
-                allyReceiver?.class,
-                // OWNER_IS_BOSS : porteur = la CIBLE pour un débuff ENEMY_*
-                // (boss du scénario), un héros sinon (jamais boss).
-                target.startsWith('ENEMY') ? fight?.isBoss : false,
-                // OWNER_ELEMENT : même porteur — l'attaquant reçoit un buff
-                // d'équipe (« +30 % de dégâts aux alliés Earth »).
-                target.startsWith('ENEMY') ? defenderElement : attackerElement,
-              );
+        : selfMet
+          ? true
+          : byRange
+            ? callers!.length > 0
+            : resource !== undefined && (resourceStat || condition === 'CASTER_STACK_OVER')
+              ? resource.stacks >= (resourceStat ? 1 : (row.conditionValue2 ?? resource.max))
+              : gearConditionMet(
+                  condition,
+                  row.conditionValue,
+                  attackerElement,
+                  defenderElement,
+                  fight,
+                  // OWNER_CLASS : le porteur du buff est le RECEVEUR (mode allié) —
+                  // évaluable ; côté porteur classique, la classe n'est pas fournie.
+                  allyReceiver?.class,
+                  // OWNER_IS_BOSS : porteur = la CIBLE pour un débuff ENEMY_*
+                  // (boss du scénario), un héros sinon (jamais boss).
+                  target.startsWith('ENEMY') ? fight?.isBoss : false,
+                  // OWNER_ELEMENT : même porteur — l'attaquant reçoit un buff
+                  // d'équipe (« +30 % de dégâts aux alliés Earth »).
+                  target.startsWith('ENEMY') ? defenderElement : attackerElement,
+                );
     if (met === undefined) {
       // Condition d'ÉTAT DE COMBAT (STATE_CONDITIONS) : entrée `stateful`,
       // active seulement si le scénario la déclare remplie — jamais devinée.
@@ -1397,12 +1434,13 @@ export function resolveKitPassives(
    *  saisie UI pour les alliés). */
   allyReceiver?: { class?: string },
 ): GearPassivesInfo {
+  const selfPosed = new Map<string, Set<number>>();
   const { info, feedBuff } = makeCollector(
     buffs,
     attackerElement,
     defenderElement,
     metConditions,
-    fight,
+    { ...fight, selfPosed },
     allyReceiver,
     char.class,
   );
@@ -1448,6 +1486,15 @@ export function resolveKitPassives(
       let refs = activeRefs.get(b);
       if (!refs) activeRefs.set(b, (refs = new Set()));
       refs.add(sk.type);
+      const row = buffs.buffs[b]?.[0];
+      if (
+        row?.createType === 'SKILL_START' &&
+        row.tooltipId !== undefined &&
+        row.conditionType === undefined &&
+        (row.createRate ?? 1000) >= 1000 &&
+        (row.targetType === 'ME' || row.targetType === 'MY_TEAM')
+      )
+        selfPosed.set(sk.type, (selfPosed.get(sk.type) ?? new Set()).add(row.tooltipId));
     }
   }
   // Un buff référencé par PLUSIEURS skills (CSV caller « S2,B1..B3 » : le même

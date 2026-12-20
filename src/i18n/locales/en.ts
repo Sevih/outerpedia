@@ -745,6 +745,8 @@ const en = {
   'tools.damage-calculator.attacker.cond.kill_stacks': 'Kill stacks',
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': 'Personal Gift',
+  'tools.damage-calculator.gift_infusion': 'Gift Infusion',
+  'tools.damage-calculator.transformed': 'Transformed',
   'tools.damage-calculator.equipment.title': 'Equipment passives',
   'tools.damage-calculator.equipment.empty': 'Empty — click to pick',
   'tools.damage-calculator.equipment.accessory': 'Accessory',
@@ -807,7 +809,7 @@ const en = {
     'combat-state conditions — check the ones met in battle',
   'tools.damage-calculator.context.counters': 'Buff counts',
   'tools.damage-calculator.context.counters_hint':
-    'a passive scales with these counts — count the icons right before the hit lands (buffs the skill itself applies land after)',
+    'a passive scales with these counts — count the icons before using the skill (debuffs it always lands before hitting are added for you)',
   'tools.damage-calculator.context.stack_buffs': 'Skill buffs (stacks)',
   'tools.damage-calculator.context.dmg_word': 'damage dealt',
   'tools.damage-calculator.context.turns': '{n} turn(s)',
@@ -822,6 +824,8 @@ const en = {
   'tools.damage-calculator.context.range_all': 'hits all enemies',
   'tools.damage-calculator.context.range_single': 'hits a single enemy',
   'tools.damage-calculator.context.on_target': 'on the target:',
+  'tools.damage-calculator.context.punishments':
+    'Target’s Punishments cutting this hit (−30% each: those from the skill slot the boss used last)',
   'tools.damage-calculator.context.fallen_allies': 'Dead allies',
   'tools.damage-calculator.context.kills': 'Turns ended with a kill',
   'tools.damage-calculator.context.tgt_buffs': 'Buffs on the target',

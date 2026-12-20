@@ -1,6 +1,6 @@
 {
   "name": "Caren vs Harshna (Dimensional Singularity) - S3 crit, rang E",
-  "z": "N4IghiBcIEwAwLgDgJwgDQgB5QGybADMoBGBTAaylAGUSoBWTGmR5gZkYF9MAXAWyggAJgFNimAG7VwvKtAAscEkgwgAFgAchJXA1ydMAYwBOAS15mjYADYB9YfwDmQ9mTWazok0dF3NAPYA7t52JmC8okIMDAB0CmqOTnYARgEBAM68QjBIcIniQihwDPk8IJZCAOylCGQMkLiIiAxqGWZQcFxAA",
+  "z": "N4IghiBcIEwAwLgDgJwgDQgB5QGybADMoBGBTAaylAGUSoBWTGmR5gZkYF9MAXAWyggAJgFNimAG7VwvKtAAscEkgwgAFgAchJXA1ydMAYwBOAS15mjYADYB9YfwDmQ9mTWazok0dF3NAPYA7t52JmC8okIMDAB0CmqOTnYARgEBAM68QjCsmGLE0ChwDHAgPCCWQgDspQhkDJC4iIgMahlmUHAEKSRtkADaIB0Adk4ArjZg5rwAnnZ97WZjk9MW8yScALpcQA",
   "codex": 11,
   "guild": 10,
   "quirks": {
@@ -47,5 +47,5 @@
     }
   ],
   "tolerance": 0.01,
-  "notes": "Video Sevih 20/12/2026, mode entrainement, Caren SEULE, element neutre. DMG Increase 280 = fiche 22 + bonus +15 de Singularity (132 arme, 126 accessoire), pas encore geres par l ecran ; penetration = fiche 52,4 + 3 par stack de Death s Hold. Talisman DEF +10 : DEF de combat 9340. Quirks repris des captures d aout. 1 stack."
+  "notes": "Video Sevih 20/12/2026, mode entrainement, Caren SEULE, element neutre. DMG Increase 22 a la fiche, bonus +15 de Singularity saisis a part (132 arme, 126 accessoire) ; penetration = fiche 52,4 + 3 par stack de Death s Hold. Talisman DEF +10 : DEF de combat 9340. Quirks repris des captures d aout. 1 stack."
 }

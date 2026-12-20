@@ -1,6 +1,6 @@
 {
   "name": "Caren vs Abomination Hunter Belial (Dimensional Singularity) - S1 crit, rang E+",
-  "z": "N4IghiBcIEwAwLgDgJwgDQgB5QGybADMoBGBTAaylAGUSoBWTGmR5gZkYF9MAXAWyggAJgFNimAG7VwvKtAAscEkgwgAFgAchJXA1ydMAYwBOAS15mjYADYB9YfwDmQ9mTWazok0dF3NAPYA7t52JmC8okIMSAB0CmqOTnYARgEBAM68QjBIcIniQihwDPk8IJZCAOylCGQkkLiIiPSYGWakXEA",
+  "z": "N4IghiBcIEwAwLgDgJwgDQgB5QGybADMoBGBTAaylAGUSoBWTGmR5gZkYF9MAXAWyggAJgFNimAG7VwvKtAAscEkgwgAFgAchJXA1ydMAYwBOAS15mjYADYB9YfwDmQ9mTWazok0dF3NAPYA7t52JmC8okIMSAB0CmqOTnYARgEBAM68QjCsmGLE0ChwDHAgPCCWQgDspQhkJJC4iIj0mBlmpAQpJAxQANogHQB2TgCuNmDmvACedr1qI+OT03MknAC6XEA",
   "codex": 11,
   "guild": 10,
   "quirks": {
@@ -47,5 +47,5 @@
     }
   ],
   "tolerance": 0.01,
-  "notes": "Video Sevih 20/12/2026, mode entrainement, Caren SEULE. DMG Increase 280 = fiche 22 + bonus +15 de Singularity (132 arme, 126 accessoire), pas encore geres par l ecran ; penetration = fiche 52,4 + 3 par stack de Death s Hold. Talisman DEF +10 : DEF de combat 9340. Quirks repris des captures d aout. 2 stacks. Coups 22817, 22817, 30424."
+  "notes": "Video Sevih 20/12/2026, mode entrainement, Caren SEULE. DMG Increase 22 a la fiche, bonus +15 de Singularity saisis a part (132 arme, 126 accessoire) ; penetration = fiche 52,4 + 3 par stack de Death s Hold. Talisman DEF +10 : DEF de combat 9340. Quirks repris des captures d aout. 2 stacks. Coups 22817, 22817, 30424."
 }

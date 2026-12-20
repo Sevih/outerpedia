@@ -4,13 +4,24 @@
  *     d'élément, cible en break) ; les nœuds de stat sont dans la fiche ;
  *   - Astral Prisms (Reactor et Module, trois par pièce) : des stats que le jeu
  *     n'ajoute que dans leur contenu, Dimensional Singularity ou Chaos Rift ;
+ *   - Gift Infusion : +20 ou +40 % de dégâts pour la journée, un seul héros du
+ *     compte par jour ;
  *   - option du Chaos Module : dégâts d'un skill, d'une portée, ou sous
- *     condition de stat.
+ *     condition de stat ;
+ *   - bonus +15 de l'arme et de l'accessoire : dégâts contre un élément, ou
+ *     dans la Dimensional Singularity. Celui qui vaut partout est déjà dans la
+ *     fiche, il ne se choisit pas.
  *
  * Rien n'est en dur hors des ids : montants et conditions viennent de
  * buffs.json, classés par le collecteur commun (gear.ts).
  */
-import { makeCollector, type FightFacts, type GearPassivesInfo, type QuirkNode } from './gear';
+import {
+  makeCollector,
+  pickBuffRow,
+  type FightFacts,
+  type GearPassivesInfo,
+  type QuirkNode,
+} from './gear';
 import type { DamageBuffsData } from './inputs';
 import type { Element } from './types';
 
@@ -49,9 +60,14 @@ export interface ChaosGrowthInput {
   prisms?: PrismPick[];
   /** Option du Chaos Module (id de buffs.json). */
   moduleBuffId?: string;
+  /** Bonus +15 de l'arme et de l'accessoire (ids de buffs.json). */
+  ascensionBuffIds?: string[];
+  /** Gift Infusion active sur ce héros aujourd'hui. */
+  infusion?: boolean;
 }
 
 const MODULE_PREFIX = 'BID_CHAOS_MODULE_';
+const ASCENSION_PREFIX = 'Singularity_equip_dmg_';
 
 /** Code court d'un prisme dans z : stat puis niveau (`atk3`). */
 export const prismCode = (p: PrismPick): string => `${p.stat}${p.level}`;
@@ -71,18 +87,25 @@ export const moduleBuffId = (code: unknown): string | undefined =>
     ? `${MODULE_PREFIX}${code}`
     : undefined;
 
+/** Code court d'un bonus +15 dans z (`singularity_19`, `earth_3`), et retour. */
+export const ascensionCode = (buffId: string): string => buffId.replace(ASCENSION_PREFIX, '');
+export const ascensionBuffId = (code: unknown): string | undefined =>
+  typeof code === 'string' && /^(?!common|reduce)[a-z]+(_skill03)?_\d{1,2}$/.test(code)
+    ? `${ASCENSION_PREFIX}${code}`
+    : undefined;
+
 /** Les buffs de la croissance Chaos, classés contre ce scénario. */
 export function resolveChaosGrowth(
   growth: ChaosGrowthInput,
   giftNodes: readonly QuirkNode[],
   buffs: DamageBuffsData,
-  char: { element: Element; class?: string },
+  char: { element: Element; class?: string; dailyGiftBuffId?: string },
   defenderElement: Element,
   mode: string | undefined,
   metConditions?: ReadonlySet<string>,
   fight?: FightFacts,
 ): GearPassivesInfo {
-  const { info, feedBuff } = makeCollector(
+  const { info, feed, feedBuff } = makeCollector(
     buffs,
     char.element,
     defenderElement,
@@ -114,5 +137,12 @@ export function resolveChaosGrowth(
     }
   if (growth.moduleBuffId !== undefined)
     feedBuff('module', growth.moduleBuffId, growth.moduleBuffId, 1);
+  for (const id of growth.ascensionBuffIds ?? []) feedBuff('ascension', id, id, 1);
+  const infusionId = growth.infusion ? char.dailyGiftBuffId : undefined;
+  if (infusionId !== undefined) {
+    const row = pickBuffRow(buffs.buffs[infusionId] ?? [], 1);
+    // Un premium que la fiche du héros ne montre pas : versé comme un BT_STAT.
+    if (row) feed('infusion', infusionId, infusionId, { ...row, type: 'BT_STAT' });
+  }
   return info;
 }

@@ -29,13 +29,14 @@
  */
 
 import {
+  isDebuffType,
   applyStatEnhance,
   collectStatChannels,
   effectiveValue,
   STAT_ENHANCE_TYPES,
   type ActiveBuff,
 } from './aggregate';
-import { resolveChaosGrowth, type ChaosGrowthInput } from './chaos-growth';
+import { resolveChaosGrowth, type ChaosGrowthInput, PRISM_CONTENT } from './chaos-growth';
 import { calcBaseStat } from './formula';
 import {
   ADDITIVE_ATTACK_TYPE,
@@ -130,10 +131,14 @@ export interface DataCharacter {
   /** Chaîne d'affinité du perso (`TrustRewardTemplet` → `TrustBuffTemplet`,
    *  origine pour un fusionné sans lignes) — absente : aucun bonus. */
   trust?: { level: number; buffId: string }[];
+  /** Buff de la Gift Infusion du héros — absent : il n'en a pas. */
+  dailyGiftBuffId?: string;
 }
 
 export interface DamageCharactersData {
   characters: Record<string, DataCharacter>;
+  /** Héros TRANSFORMÉS (Demiurge Saeran, Demiurge Luna), par id de forme. */
+  forms?: Record<string, DataCharacter & { baseId: string }>;
   skills: Record<string, DataSkill>;
 }
 
@@ -213,6 +218,8 @@ export interface DataBuffLevel {
   /** `IsTypeOverlap` — coexiste avec un buff du même type et d'un autre
    *  `BuffID` ; sinon il le remplace (`heldRankOptions`, singularity.ts). */
   isTypeOverlap?: boolean;
+  /** Compté par le jeu comme buff ou débuff, mais sans icône en combat. */
+  noIcon?: true;
   /** Pose sans jet de résistance § 5 si `isIgnoreResist` (dont
    *  `DEBUFF_IGNORE_RESIST`, `DEBUFF_IGNORE_ALL`) ; ≥ DEBUFF = débuff
    *  (`IsDebuff`, polarité du renfort ENHANCE § 14.1). */
@@ -693,6 +700,8 @@ export interface AttackerBuildInput {
   gear?: GearSelection;
   /** QUIRKS du compte (nœud d'éveil → niveau) — réglage hors z, comme Codex. */
   quirks?: Record<string, number>;
+  /** Héros transformé : le kit de sa forme remplace le sien. */
+  transformed?: boolean;
   /** Personal Gift, prismes et Chaos Module portés (chaos-growth.ts). */
   chaos?: ChaosGrowthInput;
   /** Conditions d'ÉTAT DE COMBAT déclarées REMPLIES (z `cs`, buffIds) —
@@ -797,6 +806,10 @@ export interface TargetBuildInput {
   /** Boss ENRAGÉ (coche, z `en`) : active les buffs de son skill d'enrage et
    *  les passifs conditionnés `OWNER_RAGE` (passives.ts) — jamais deviné. */
   enraged?: boolean;
+  /** Punishments portés par la cible qui réduisent ce coup : 300 ‰ chacun, pour
+   *  ceux dont le skill d'origine a l'emplacement du DERNIER skill de la cible
+   *  (`FindBuffDamageReduce`, `CBuff.CheckAvailable` lit celui du porteur). */
+  punishments?: number;
   /** Nb de BUFFS positifs de la cible en jeu (§ 9.1 BT_DMG_TARGET_BUFF). */
   buffCount?: number;
   /** Nb de DÉBUFFS de la cible en jeu (§ 9.1 BT_DMG_TARGET_DEBUFF — ex. Eris
@@ -1049,8 +1062,13 @@ export function buildDamageReport(
   data: DamageData,
   options?: BuildReportOptions,
 ): DamageReportResult {
-  const char = data.characters.characters[attacker.id];
-  if (!char) throw new Error(`buildDamageReport: personnage inconnu ${attacker.id}`);
+  const base = data.characters.characters[attacker.id];
+  if (!base) throw new Error(`buildDamageReport: personnage inconnu ${attacker.id}`);
+  // La forme garde stats, équipement (EE compris) et transcendance du héros.
+  const char =
+    (attacker.transformed &&
+      Object.values(data.characters.forms ?? {}).find((f) => f.baseId === attacker.id)) ||
+    base;
 
   const attackerElement = elementOf(char.element);
   const defenderElement = elementOf(target.element);
@@ -1100,6 +1118,9 @@ export function buildDamageReport(
     ...(targetClass !== undefined ? { class: targetClass } : {}),
     tower: target.mode?.startsWith('tower') === true,
     broken: target.broken === true,
+    ...(target.mode !== undefined
+      ? { singularity: PRISM_CONTENT[target.mode] === 'SINGULARITY' }
+      : {}),
   };
   // Une chip porte aussi les groupes « un buff » (9996, 9998) ou « un débuff »
   // (9997, 9999) que testent les conditions (`IsCheckHasBuff`).
@@ -1291,7 +1312,11 @@ export function buildDamageReport(
         attacker.chaos,
         data.growth.personalGift ?? [],
         data.buffs,
-        { element: attackerElement, class: char.class },
+        {
+          element: attackerElement,
+          class: char.class,
+          dailyGiftBuffId: char.dailyGiftBuffId,
+        },
         defenderElement,
         target.mode,
         metConditions,
@@ -1445,12 +1470,20 @@ export function buildDamageReport(
   // au slot dont le skill lanceur matche — jamais aux stats de combat (les
   // familles à canal de stat gatées sont signalées, pas des entrées).
   const gatedInfos = () => [gearPassives, kitPassives, quirkPassives, chaosPassives, allyPassives];
-  const gatedBuffs = (side: 'attacker' | 'defender', skillType: string): ActiveBuff[] =>
-    [...gatedInfos(), bossPassives].flatMap((i) =>
+  // Un buff standard que le skill pose AU LANCEMENT (ATK, DEF −50 %…) et que le
+  // joueur a déjà coché n'est qu'UN buff en jeu (`IsTypeOverlap` à faux : le
+  // nouveau remplace l'ancien) — mesuré sur le burst 2 de Demiurge Saeran.
+  const gatedBuffs = (side: 'attacker' | 'defender', skillType: string): ActiveBuff[] => {
+    const ticked = new Set(
+      (side === 'attacker' ? atkFx : tgtFx).buffs.map((b) => b.tooltipId).filter(Boolean),
+    );
+    return [...gatedInfos(), bossPassives].flatMap((i) =>
       (i?.entries ?? [])
         .filter((e) => e.side === side && e.active && e.callers?.includes(skillType))
+        .filter((e) => e.buff.type !== 'BT_STAT' || !ticked.has(e.buff.tooltipId))
         .map((e) => e.buff),
     );
+  };
 
   // Renfort ENHANCE (§ 14.1) : le client prend le PREMIER
   // STAT_BUFF/DEBUFF_ENHANCE trouvé chez le porteur. Deux de même polarité
@@ -1572,6 +1605,7 @@ export function buildDamageReport(
     ...chaosBuffs('defender'),
     ...allyBuffs('defender'),
     ...declaredTargetDebuffs.filter((b) => b.type !== 'BT_STAT'),
+    ...Array.from({ length: target.punishments ?? 0 }, () => ({ type: 'BT_DOT_PUNISH' })),
   ];
 
   // Stats effectives de la CIBLE (canal § 16.1, A = 0) : chips de cible et
@@ -1739,6 +1773,9 @@ export function buildDamageReport(
     return key !== undefined ? (tgtStats[key] ?? 0) : 0;
   };
 
+  // Buffs saisis (les icônes que le joueur voit) plus ceux sans icône.
+  const ownBuffCount =
+    (attacker.buffCount ?? 0) + new Set(gatedInfos().flatMap((i) => i?.hiddenBuffs ?? [])).size;
   const attackerMaxHP = combatStats.hp ?? 0;
   const defenderMaxHP = tgtStats.hp ?? 0;
   const scenario: ReportScenario = {
@@ -1788,7 +1825,7 @@ export function buildDamageReport(
       ...(target.broken !== undefined ? { targetIsBreak: target.broken } : {}),
       // Compteurs § 9.1 — DÉCLARÉS par le scénario (steppers UI, z), jamais
       // dérivés des chips : absents = 0, la famille contribue 0.
-      ...(attacker.buffCount !== undefined ? { attackerBuffCount: attacker.buffCount } : {}),
+      ...(ownBuffCount > 0 ? { attackerBuffCount: ownBuffCount } : {}),
       ...(attacker.debuffCount !== undefined ? { attackerDebuffCount: attacker.debuffCount } : {}),
       ...(attacker.teamBuffCount !== undefined
         ? { casterTeamBuffCount: attacker.teamBuffCount }
@@ -2088,6 +2125,36 @@ export function buildDamageReport(
         },
       };
     }
+    // Débuffs cumulables que l'attaque pose AVANT de frapper (Punishment de
+    // Demiurge Saeran) : ils comptent dès ce coup, en plus de ceux que le joueur
+    // a comptés. Seulement ceux qui ne peuvent pas rater.
+    const ownDebuffs = lv.buffIds.filter((id) => {
+      const row = pickBuffRow(data.buffs.buffs[id] ?? [], lv.level);
+      return (
+        row?.createType === 'SKILL_START' &&
+        row.targetType?.startsWith('ENEMY') === true &&
+        row.isIdOverlap === true &&
+        row.isTypeOverlap === true &&
+        row.tooltipId !== undefined &&
+        (row.createRate ?? 1000) >= 1000 &&
+        isDebuffType(row.buffDebuffType) &&
+        isIgnoreResist(row.buffDebuffType) &&
+        (row.callerSkillType ?? 'SKT_ALL')
+          .split(',')
+          .some((c) => c === 'SKT_ALL' || c === sk.type) &&
+        (row.conditionType === undefined ||
+          (row.conditionType === 'OWNER_IS_BOSS' &&
+            (row.conditionValue === 1) === (target.boss === true)))
+      );
+    }).length;
+    if (ownDebuffs > 0)
+      slotScenario = {
+        ...slotScenario,
+        additionalContext: {
+          ...slotScenario.additionalContext,
+          defenderDebuffCount: (target.debuffCount ?? 0) + ownDebuffs,
+        },
+      };
     const report = buildSkillReport(
       {
         skillFactor: lv.damageFactor,

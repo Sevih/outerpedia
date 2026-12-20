@@ -39,6 +39,8 @@ import { monsterQuirkMods, quirkBossType, type SpawnContext } from '@/lib/monste
 import { familyMembersFor, talismanMainBuffs, uniqueGroupsOf } from '@/lib/damage/preset-gear';
 import { conditionBuffRef } from '@/lib/damage/gear';
 import {
+  ascensionBuffId,
+  ascensionCode,
   moduleCode,
   PERSONAL_GIFT_NODES,
   PRISM_STATS,
@@ -60,7 +62,12 @@ import { guildRaidGeas, guildRaidSeason } from '@/lib/damage/geas';
 import { singularityExChoice } from '@/lib/damage/singularity';
 import { singularityExBuffs, singularityRules } from '@/lib/data/singularity';
 import { buildEffectRefs } from './cond-names';
-import { sheetSlugOfStat, type DamageBuffsData, type DamageTargetsData } from '@/lib/damage/inputs';
+import {
+  sheetSlugOfStat,
+  type DamageBuffsData,
+  type DamageCharactersData,
+  type DamageTargetsData,
+} from '@/lib/damage/inputs';
 import type { ActiveBuff } from '@/lib/damage/aggregate';
 import { loadDataJson } from '@/lib/data/disk';
 import { burstSkills, dedupSkills } from '@/lib/skill-view';
@@ -112,8 +119,8 @@ const SCALING = getDamageScaling();
 const DUNGEONS = getEncounters();
 const QUIRKS = getQuirks();
 
-// Les QUATRE gros JSON (skills 5,9 Mo, monster-skills 9 Mo, damage/targets,
-// damage/buffs — ~23 Mo au total) sont lus au DISQUE (`loadDataJson`, cache
+// Les gros JSON (skills 5,9 Mo, monster-skills 9 Mo, damage/targets, buffs et
+// characters) sont lus au DISQUE (`loadDataJson`, cache
 // par mtime) et non importés statiquement : un import les mettrait dans le
 // graphe de modules, et chaque « Enregistrer » de l'admin qui les réécrit
 // recompilait la route (10-40 s de « Compiling… ») — audit D3, 07/08/2026,
@@ -125,6 +132,14 @@ const loadMonsterSkills = () =>
   );
 const loadDamageTargets = () => loadDataJson<DamageTargetsData>('generated/damage/targets.json');
 const loadDamageBuffs = () => loadDataJson<DamageBuffsData>('generated/damage/buffs.json');
+const loadAscensionOptions = () =>
+  loadDataJson<{
+    groups: Record<string, { grade: string; buffId: string; desc: Record<string, string> }[]>;
+  }>('generated/equipment/singularity-options.json');
+/** Groupe des bonus +15 d'arme et d'accessoire (les autres sont défensifs). */
+const WEAPON_ASCENSION_GROUP = '30000';
+const loadDamageCharacters = () =>
+  loadDataJson<DamageCharactersData>('generated/damage/characters.json');
 
 interface PassiveEntry {
   name: LangDict;
@@ -352,6 +367,16 @@ function weighsOnReport(buffId: string): boolean {
   );
 }
 
+/** Ce kit pose-t-il des Punishments ? */
+function posesPunishment(skills: { id: string }[]): boolean {
+  const { skills: all } = loadDamageCharacters();
+  return skills.some((r) =>
+    all[r.id]?.levels
+      .at(-1)
+      ?.buffIds.some((b) => loadDamageBuffs().buffs[b]?.[0]?.type === 'BT_DOT_PUNISH'),
+  );
+}
+
 /** Choix du Personal Gift et de l'équipement Chaos, textes du jeu. */
 function chaosOptions(lang: Lang): DcChaos {
   const nodes = getPersonalGift().trees.flatMap((tr) => tr.nodes);
@@ -379,7 +404,30 @@ function chaosOptions(lang: Lang): DcChaos {
       label: `+${l.display} ${statName(stat, lang)}`,
     })),
   );
-  return { gift, modules, prisms };
+  const infusion: DcChaos['infusion'] = {};
+  for (const [id, c] of Object.entries(loadDamageCharacters().characters)) {
+    const value = c.dailyGiftBuffId
+      ? loadDamageBuffs().buffs[c.dailyGiftBuffId]?.[0]?.value
+      : undefined;
+    if (value !== undefined) infusion[id] = `+${value / 10}% ${statName('damage_boost', lang)}`;
+  }
+  const ascension: DcChaos['ascension'] = [];
+  for (const o of loadAscensionOptions().groups[WEAPON_ASCENSION_GROUP] ?? []) {
+    const code = ascensionCode(o.buffId);
+    const value = loadDamageBuffs().buffs[o.buffId]?.[0]?.value;
+    if (value === undefined || ascensionBuffId(code) === undefined) continue;
+    const key = code.replace(/_\d+$/, '');
+    let effect = ascension.find((x) => x.key === key);
+    if (!effect) {
+      // Le texte du jeu sans son rang ni son montant, choisis à côté.
+      const label = (lRec(o.desc, lang) || o.desc.en)
+        .replace(/^<[^>]+>[^<]*<[^>]+>[\s:：]*/, '')
+        .replace(/<[^>]+>[^<]*<[^>]+>/, '…');
+      ascension.push((effect = { key, label, values: [] }));
+    }
+    effect.values.push({ code, label: `${o.grade} · +${value / 10}%` });
+  }
+  return { gift, modules, prisms, infusion, ascension };
 }
 
 export default async function DamageCalculator({ lang }: { lang: Lang }) {
@@ -390,8 +438,9 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
   const SKILLS = loadSkills();
   const chars: DcChar[] = [];
   const kits: Record<string, DcSkillRow[]> = {};
-  for (const c of getAllCharacters()) {
-    const skills = dedupSkills(c.skills.map((id) => SKILLS[id]).filter(Boolean));
+  /** Skills S1 à S3 d'un kit, en rangées de saisie. */
+  const rowsOf = (skillIds: string[]): DcSkillRow[] => {
+    const skills = dedupSkills(skillIds.map((id) => SKILLS[id]).filter(Boolean));
     // Déclinaisons burst_1..3 du kit (règle partagée avec la fiche perso) :
     // leurs descs vont au popover du skill burstable, en vert/bleu/rouge.
     const burstIds = burstSkills(skills).map((b) => b.id);
@@ -414,8 +463,15 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
         maxLevel: sk.maxLevel,
       });
     }
+    return rows;
+  };
+  const forms = Object.entries(loadDamageCharacters().forms ?? {});
+  for (const c of getAllCharacters()) {
+    const rows = rowsOf(c.skills);
     if (!rows.length) continue;
     kits[c.id] = rows;
+    const form = forms.find(([, f]) => f.baseId === c.id);
+    if (form) kits[form[0]] = rowsOf(form[1].skills.map((r) => r.id));
     chars.push({
       id: c.id,
       label: characterDisplayName(c, lang),
@@ -423,6 +479,8 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       cls: c.class,
       rarity: c.rarity,
       statKeys: statKeysFor(c.id),
+      ...(form ? { formId: form[0] } : {}),
+      ...(form && posesPunishment(form[1].skills) ? { punishes: true as const } : {}),
       // Paliers de transcendance RÉELS du perso (barème de sa rareté ou
       // override), forme compacte — le client reconstruit la rangée d'étoiles
       // via `transcendStarRow` (même slider que la fiche perso, Sevih
@@ -1336,12 +1394,17 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       p2: t(k('equipment.tier_2pc')),
       p4: t(k('equipment.tier_4pc')),
     },
+    transformed: t(k('transformed')),
     chaos: {
       title: t('equip.tab.chaos'),
       personalGift: t(k('personal_gift')),
       reactor: t('page.equipment.kind.reactor'),
       module: t('page.equipment.kind.module'),
       prisms: t('equip.chaos.prisms'),
+      infusion: t(k('gift_infusion')),
+      ascension: `${t('equip.detail.ascension')} +15`,
+      weapon: t('page.equipment.kind.weapon'),
+      accessory: t(k('equipment.accessory')),
     },
     stats: {
       title: t(k('stat.label')),
@@ -1431,6 +1494,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       kills: t(k('context.kills')),
       tgtBuffs: t(k('context.tgt_buffs')),
       tgtDebuffs: t(k('context.tgt_debuffs')),
+      punishments: t(k('context.punishments')),
     },
     team: {
       emptySlot: t(k('team.empty')),

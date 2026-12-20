@@ -1,6 +1,6 @@
 {
   "name": "Eris vs Blazing Knight Meteos (raid) - S3 normal, 3 debuffs cible",
-  "z": "N4IghiBcIEwAwIIyIOwgDQgB5QGyYGspQBlRKAVkxJkuoGZKBfTAN2PABcjoZ7+MIAMYAnAJacxQsABsA+gBMAtgHMosegA5BABzEBTEUP1ydAewDuhuSLCd96uIOUq5AIzNmAzp0eC3AK4AZkFyQgAWYAB2xuqI8CAsIJLqFHDw9HCIcJAALHAouAgwFACczgpQ9ExAA",
+  "z": "N4IghiBcIEwAwIIyIOwgDQgB5QGyYGspQBlRKAVkxJkuoGZKBfTAN2PABcjoZ7+MIAMYAnAJacxQsABsA+gBMAtgHMosegA5BABzEBTEUP1ydAewDuhuSLCd96uIOUq5AIzNmAzp0eC3AK4AZkFyQgAWYAB2xuqI8CAsIJLqFHDw9HCIcJAALHAouAgwFACczgpQiExAA",
   "codex": 11,
   "guild": 10,
   "quirks": {
@@ -46,5 +46,5 @@
       "damage": 2898
     }
   ],
-  "notes": "Capture Sevih 19/08/2026 - un combat par mesure, pas de break. VALIDE le compteur de debuffs de la cible (dd=3) : 2000117_2_4 = +20 % par debuff sur S2/S3. Delta 0.00 %."
+  "notes": "Capture Sevih 19/08/2026 - un combat par mesure, pas de break. VALIDE le compteur de debuffs de la cible (dd=3) : 2000117_2_4 = +20 % par debuff sur S2/S3. Delta 0.00 %. 20/12/2026 : le S3 pose Burn et Bleed AVANT de frapper, le moteur les ajoute desormais lui-meme ; les 3 debuffs comptes dans le coup deviennent donc 1 debuff deja present (dd=1, deduit, non revu en jeu) + 2 poses par le S3."
 }

@@ -29,6 +29,10 @@ export interface DcChar {
    *  L'EFF (`buff_chance`) y est pour tous depuis le 19/10/2026 (pose des
    *  DOT, montrée face à la RES de la cible). */
   statKeys: string[];
+  /** Forme transformée du héros (clé de `kits`). */
+  formId?: string;
+  /** Sa forme pose des Punishments sur la cible. */
+  punishes?: true;
   /** Paliers de transcendance réels (barème de la rareté ou override). */
   transcend: DcTranscendTier[];
 }
@@ -373,12 +377,17 @@ export interface DcLabels {
     p2: string;
     p4: string;
   };
+  transformed: string;
   chaos: {
     title: string;
     personalGift: string;
     reactor: string;
     module: string;
     prisms: string;
+    infusion: string;
+    ascension: string;
+    weapon: string;
+    accessory: string;
   };
   stats: { title: string; sheetNote: string; final: string; finalNote: string };
   target: {
@@ -480,6 +489,7 @@ export interface DcLabels {
     kills: string;
     tgtBuffs: string;
     tgtDebuffs: string;
+    punishments: string;
     /** Gabarits des conditions à buff RÉFÉRENCÉ (placeholder `{buff}` → tag
      *  inline icône + nom) — « Target has {buff} » (Sevih 22/08/2026). */
     condsRef: Record<string, string>;
@@ -573,6 +583,10 @@ export interface DcChaos {
   /** Options de Chaos Module qui pèsent sur les dégâts, par classe. */
   modules: Record<string, { code: string; label: string }[]>;
   prisms: { code: string; label: string }[];
+  /** Effet de la Gift Infusion, par héros qui en a une. */
+  infusion: Record<string, string>;
+  /** Bonus +15 saisissables : un effet, puis ses valeurs. */
+  ascension: { key: string; label: string; values: { code: string; label: string }[] }[];
 }
 
 /** Saisie du Personal Gift et de l'équipement Chaos (prisme vide = ''). */
@@ -580,11 +594,16 @@ export interface ChaosPick {
   gift: Record<PersonalGiftNode, number>;
   module: string | null;
   prisms: string[];
+  infusion: boolean;
+  /** Bonus +15 de l'arme, puis de l'accessoire ('' = aucun). */
+  ascension: string[];
 }
 export const EMPTY_CHAOS: ChaosPick = {
   gift: { win: 0, break: 0 },
   module: null,
   prisms: Array.from({ length: PRISM_SLOTS }, () => ''),
+  infusion: false,
+  ascension: ['', ''],
 };
 
 /** Un set choisi : le nombre de picks décide des pièces (1 → 4P, 2 → 2P+2P). */

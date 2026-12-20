@@ -706,6 +706,8 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.attacker.cond.kill_stacks': '击杀层数',
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': '个人天赋',
+  'tools.damage-calculator.gift_infusion': '礼物注入',
+  'tools.damage-calculator.transformed': '变身后',
   'tools.damage-calculator.equipment.title': '装备被动',
   'tools.damage-calculator.equipment.empty': '空 —— 点击选择',
   'tools.damage-calculator.equipment.accessory': '饰品',
@@ -764,7 +766,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.mechanics_hint': '战斗状态条件——勾选实战中满足的条件',
   'tools.damage-calculator.context.counters': '增益数量',
   'tools.damage-calculator.context.counters_hint':
-    '被动效果按数量加成——请统计命中前一刻的图标数（技能自身施加的增益在命中后才生效）',
+    '被动效果按数量加成——请统计使用技能前的图标数（技能在命中前必定施加的减益会自动计入）',
   'tools.damage-calculator.context.stack_buffs': '技能增益（层数）',
   'tools.damage-calculator.context.dmg_word': '造成的伤害',
   'tools.damage-calculator.context.turns': '{n}回合',
@@ -779,6 +781,8 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.range_all': '攻击全体敌人',
   'tools.damage-calculator.context.range_single': '攻击单体敌人',
   'tools.damage-calculator.context.on_target': '目标：',
+  'tools.damage-calculator.context.punishments':
+    '降低本次伤害的目标惩戒数（每个−30%：与首领上次使用技能同栏位的惩戒）',
   'tools.damage-calculator.context.fallen_allies': '死亡的友军数',
   'tools.damage-calculator.context.kills': '击败敌人的回合数',
   'tools.damage-calculator.context.tgt_buffs': '目标增益数',

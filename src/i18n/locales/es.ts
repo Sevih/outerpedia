@@ -751,6 +751,8 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.attacker.cond.kill_stacks': 'Pilas de muertes',
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': 'Don personal',
+  'tools.damage-calculator.gift_infusion': 'Infusión de Regalo',
+  'tools.damage-calculator.transformed': 'Tras la transformación',
   'tools.damage-calculator.equipment.title': 'Pasivas de equipo',
   'tools.damage-calculator.equipment.empty': 'Vacío — haz clic para elegir',
   'tools.damage-calculator.equipment.accessory': 'Accesorio',
@@ -813,7 +815,7 @@ const es: Record<TranslationKey, string> = {
     'condiciones de estado de combate — marca las que se cumplen en batalla',
   'tools.damage-calculator.context.counters': 'Contador de bonos',
   'tools.damage-calculator.context.counters_hint':
-    'una pasiva escala con estos contadores — cuenta los iconos justo antes de que el golpe impacte (los bonos que la habilidad aplica llegan después)',
+    'una pasiva escala con estos contadores — cuenta los iconos antes de usar la habilidad (las penalizaciones que aplica siempre antes del golpe se suman solas)',
   'tools.damage-calculator.context.stack_buffs': 'Bonos de habilidad (capas)',
   'tools.damage-calculator.context.dmg_word': 'daño infligido',
   'tools.damage-calculator.context.turns': '{n} turno(s)',
@@ -828,6 +830,8 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.range_all': 'golpea a todos los enemigos',
   'tools.damage-calculator.context.range_single': 'un solo objetivo',
   'tools.damage-calculator.context.on_target': 'en el objetivo:',
+  'tools.damage-calculator.context.punishments':
+    'Castigos del objetivo que reducen este golpe (−30 % cada uno: los de la misma ranura que la última habilidad del jefe)',
   'tools.damage-calculator.context.fallen_allies': 'Aliados caídos',
   'tools.damage-calculator.context.kills': 'Turnos terminados con una baja',
   'tools.damage-calculator.context.tgt_buffs': 'Bonos en el objetivo',

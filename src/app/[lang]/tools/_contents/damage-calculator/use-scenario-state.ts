@@ -65,6 +65,9 @@ export function useScenarioState({
   const [eeOwned, setEeOwned] = useState(true);
   // Niveau d'enchant de l'EE (+0..+10) — ne sert qu'aux mains « dégâts vs élément ».
   const [eeLevel, setEeLevel] = useState(10);
+  // Héros transformé (z `fm`) · Punishments de la cible qui réduisent le coup.
+  const [transformed, setTransformed] = useState(false);
+  const [punishN, setPunishN] = useState(0);
   // Personal Gift, Chaos Module et prismes : propres au héros, hors fiche.
   const [chaos, setChaos] = useState<ChaosPick>(EMPTY_CHAOS);
   // Affinité (Trust) : la SAISIE est le niveau 0..100 (paliers tous les 20 —
@@ -155,6 +158,7 @@ export function useScenarioState({
     setEeOwned(true);
     setEeLevel(10);
     setChaos(EMPTY_CHAOS);
+    setTransformed(false);
   };
 
   // Reset du SCÉNARIO (Sevih 27/07/2026) — les quirks (réglage de COMPTE) et
@@ -176,6 +180,8 @@ export function useScenarioState({
     setEeOwned(true);
     setEeLevel(10);
     setChaos(EMPTY_CHAOS);
+    setTransformed(false);
+    setPunishN(0);
     setStatVals({});
     setHpPct('100');
     setTargetTab('preset');
@@ -254,6 +260,7 @@ export function useScenarioState({
         if (typeof st.tml === 'number') setTalisMainLv(Math.min(Math.max(st.tml, 0), 10));
       }
       if (st.eo === 0) setEeOwned(false);
+      setTransformed(st.fm === 1 && char.formId !== undefined);
       const giftLevel = (v: unknown) =>
         typeof v === 'number' ? Math.min(Math.max(Math.round(v), 0), PERSONAL_GIFT_MAX) : 0;
       setChaos({
@@ -264,6 +271,13 @@ export function useScenarioState({
         prisms: EMPTY_CHAOS.prisms.map((_, i) => {
           const code = Array.isArray(st.pr) ? st.pr[i] : undefined;
           return chaosOptions.prisms.some((p) => p.code === code) ? (code as string) : '';
+        }),
+        infusion: st.gi === 1 && chaosOptions.infusion[char.id] !== undefined,
+        ascension: EMPTY_CHAOS.ascension.map((_, i) => {
+          const code = Array.isArray(st.ab15) ? st.ab15[i] : undefined;
+          return chaosOptions.ascension.some((o) => o.values.some((v) => v.code === code))
+            ? (code as string)
+            : '';
         }),
       });
       if (typeof st.e === 'number') setEeLevel(Math.min(Math.max(st.e, 0), 10));
@@ -302,6 +316,7 @@ export function useScenarioState({
     if (st.pb) setTgtTitleBuff(true);
     if (typeof st.th === 'string') setTgtHpPct(st.th);
     if (typeof st.db === 'number') setTgtBuffN(Math.min(Math.max(st.db, 0), 20));
+    if (typeof st.pn === 'number') setPunishN(Math.min(Math.max(st.pn, 0), 20));
     if (typeof st.dd === 'number') setTgtDebuffN(Math.min(Math.max(st.dd, 0), 20));
     if (typeof st.n === 'number') setTargetsHit(Math.min(Math.max(st.n, 1), 4));
     if (Array.isArray(st.al))
@@ -432,6 +447,9 @@ export function useScenarioState({
       if (chaos.gift.win || chaos.gift.break) z.pg = [chaos.gift.win, chaos.gift.break];
       if (chaos.prisms.some(Boolean)) z.pr = chaos.prisms;
       if (chaos.module) z.cm = chaos.module;
+      if (chaos.infusion) z.gi = 1;
+      if (chaos.ascension.some(Boolean)) z.ab15 = chaos.ascension;
+      if (transformed) z.fm = 1;
       if (!eeOwned) z.eo = 0;
       if (eeLevel !== 10) z.e = eeLevel;
       const vals = Object.fromEntries(Object.entries(statVals).filter(([, v]) => v !== ''));
@@ -464,6 +482,7 @@ export function useScenarioState({
     if (tgtHpPct !== '100') z.th = tgtHpPct;
     if (tgtBuffN > 0) z.db = tgtBuffN;
     if (tgtDebuffN > 0) z.dd = tgtDebuffN;
+    if (punishN > 0) z.pn = punishN;
     if (targetsHit > 1) z.n = targetsHit;
     if (allies.some((a) => a.id))
       z.al = allies.map((a) => {
@@ -548,6 +567,10 @@ export function useScenarioState({
     setEeOwned,
     eeLevel,
     setEeLevel,
+    transformed,
+    setTransformed,
+    punishN,
+    setPunishN,
     chaos,
     setChaos,
     affinityLvl,

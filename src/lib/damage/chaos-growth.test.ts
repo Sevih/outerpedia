@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import charactersData from '../../../data/generated/damage/characters.json';
 import growthData from '../../../data/generated/damage/growth.json';
 import buffsData from '../../../data/generated/damage/buffs.json';
-import { moduleBuffId, parsePrismCode } from './chaos-growth';
+import { ascensionBuffId, moduleBuffId, parsePrismCode } from './chaos-growth';
 import { buildDamageReport, type DamageData } from './inputs';
 import { buildInputsFromZ, type CalculatorUrlState } from './scenario';
 
@@ -101,5 +101,56 @@ describe('Chaos Module', () => {
   it('un code hors format est écarté', () => {
     expect(moduleBuffId('MAGE_06')).toBe('BID_CHAOS_MODULE_MAGE_06');
     expect(moduleBuffId('../x')).toBeUndefined();
+  });
+});
+
+describe('bonus +15 (Singularity Ascension)', () => {
+  it('« dans la Singularity » : l’arme et l’accessoire s’ajoutent, rien ailleurs', () => {
+    const z = { ab15: ['singularity_15', 'singularity_15'] };
+    const gain = (mode: string) => rate(report(z, { mode })) - rate(report({}, { mode }));
+    expect(gain('monad_battle_2')).toBe(2 * 1320);
+    expect(gain('raid_1')).toBe(0);
+  });
+
+  it('contre un élément : seulement face à cet élément', () => {
+    const z = { ab15: ['fire_21', ''] };
+    const gain = (element: string) => rate(report(z, { element })) - rate(report({}, { element }));
+    expect(gain('CET_FIRE')).toBe(1000);
+    expect(gain('CET_LIGHT')).toBe(0);
+  });
+
+  it('refuse le bonus déjà dans la fiche et les bonus défensifs', () => {
+    expect(ascensionBuffId('common_21')).toBeUndefined();
+    expect(ascensionBuffId('reduce__fire_1')).toBeUndefined();
+  });
+});
+
+describe('héros transformé (Demiurge Saeran)', () => {
+  const saeran = (z: Partial<CalculatorUrlState>, target = {}) =>
+    buildDamageReport(
+      buildInputsFromZ({ a: '2000129', eo: 0, x: 0, v: { atk: '10000', hp: '20000' }, ...z })
+        .attacker!,
+      { element: 'CET_FIRE', stats: { def: 1000 }, boss: true, ...target },
+      data,
+    );
+  const dmg = (r: ReturnType<typeof report>, slot: string, burst?: number) =>
+    r.slots
+      .find((s) => s.slot === slot && s.burst === burst)!
+      .report.states[0].branches.find((b) => b.branch === 'normal')!;
+
+  it('prend le kit de la forme, dont les Punishments', () => {
+    const dots = (r: ReturnType<typeof report>) => r.slots.flatMap((s) => s.dots ?? []);
+    expect(dots(saeran({})).some((d) => d.type === 'BT_DOT_PUNISH')).toBe(false);
+    expect(dots(saeran({ fm: 1 })).some((d) => d.type === 'BT_DOT_PUNISH')).toBe(true);
+  });
+
+  it('chaque Punishment déclaré retire 300 ‰', () => {
+    const r = (punishments: number) => dmg(saeran({ fm: 1 }, { punishments }), 'S1').damageRate;
+    expect(r(0) - r(2)).toBe(600);
+  });
+
+  it('l’ATK posée par le burst 2 ne s’ajoute pas à l’ATK déjà cochée', () => {
+    const b2 = (b: string[]) => dmg(saeran({ fm: 1, b }), 'S1', 2).totalDamage;
+    expect(b2(['atk'])).toBe(b2([]));
   });
 });

@@ -718,6 +718,8 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.attacker.cond.kill_stacks': '처치 스택',
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': '퍼스널 기프트',
+  'tools.damage-calculator.gift_infusion': '기프트 주입',
+  'tools.damage-calculator.transformed': '변신 후',
   'tools.damage-calculator.equipment.title': '장비 패시브',
   'tools.damage-calculator.equipment.empty': '비어있음 — 클릭하여 선택',
   'tools.damage-calculator.equipment.accessory': '악세서리',
@@ -778,7 +780,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.mechanics_hint': '전투 상태 조건 — 실전에서 충족한 항목을 체크',
   'tools.damage-calculator.context.counters': '버프 개수',
   'tools.damage-calculator.context.counters_hint':
-    '패시브가 이 개수에 비례합니다 — 타격 직전의 아이콘 수를 세어 입력하세요 (스킬 자체가 부여하는 버프는 타격 후에 적용)',
+    '패시브가 이 개수에 비례합니다 — 스킬 사용 전의 아이콘 수를 세어 입력하세요 (스킬이 타격 전에 반드시 부여하는 디버프는 자동으로 더해집니다)',
   'tools.damage-calculator.context.stack_buffs': '스킬 버프 (스택)',
   'tools.damage-calculator.context.dmg_word': '주는 피해',
   'tools.damage-calculator.context.turns': '{n}턴',
@@ -793,6 +795,8 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.range_all': '적 전체 공격',
   'tools.damage-calculator.context.range_single': '단일 대상 공격',
   'tools.damage-calculator.context.on_target': '대상에게:',
+  'tools.damage-calculator.context.punishments':
+    '이 피해를 줄이는 대상의 응징 수 (하나당 −30%: 보스가 마지막으로 사용한 스킬과 같은 슬롯의 응징)',
   'tools.damage-calculator.context.fallen_allies': '사망한 아군 수',
   'tools.damage-calculator.context.kills': '적을 처치한 턴 수',
   'tools.damage-calculator.context.tgt_buffs': '대상의 버프 수',
