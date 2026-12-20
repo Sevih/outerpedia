@@ -22,6 +22,7 @@ import { combatStatAt, quirkBossType, statAt, type SpawnContext } from '@/lib/mo
 import { guildRaidGeas } from './geas';
 import type { DamageData, TargetStatKey } from './inputs';
 import type { ResolvedPresetTarget } from './scenario';
+import type { TargetOwnStatKey } from './types';
 import { heldRankOptions, singularityExChoice, type SingularityData } from './singularity';
 
 const dungeons = (): EncountersFile => loadDataJson<EncountersFile>('generated/encounters.json');
@@ -69,6 +70,32 @@ const PRESET_STAT_SLUGS: readonly (readonly [TargetStatKey, string])[] = [
   ['res', 'buff_resist'],
 ];
 
+/** Stats que la cible n'oppose pas aux coups, lues par quelques effets. */
+const PRESET_OWN_SLUGS: readonly (readonly [TargetOwnStatKey, string])[] = [
+  ['atk', 'atk'],
+  ['speed', 'speed'],
+  ['eff', 'buff_chance'],
+];
+
+/** ATK, SPD et EFF de FICHE d'un monstre à un spawn, zéros omis. */
+export function presetOwnStats(monster: Monster, ctx: SpawnContext): ResolvedPresetTarget['stats'] {
+  return statsAt(PRESET_OWN_SLUGS, monster, ctx);
+}
+
+function statsAt(
+  slugs: readonly (readonly [TargetStatKey, string])[],
+  monster: Monster,
+  ctx: SpawnContext,
+): ResolvedPresetTarget['stats'] {
+  const stats: ResolvedPresetTarget['stats'] = {};
+  for (const [key, slug] of slugs) {
+    const r = monster.stats[slug];
+    const v = r ? statAt(slug, r, ctx) : 0;
+    if (v) stats[key] = v;
+  }
+  return stats;
+}
+
 /**
  * Stats de FICHE d'un monstre à un spawn — celles qui pèsent sur les dégâts
  * reçus (décision Sevih 27/07/2026) et la RES de la pose des débuffs. Les
@@ -78,13 +105,7 @@ export function presetSpawnStats(
   monster: Monster,
   ctx: SpawnContext,
 ): ResolvedPresetTarget['stats'] {
-  const stats: ResolvedPresetTarget['stats'] = {};
-  for (const [key, slug] of PRESET_STAT_SLUGS) {
-    const r = monster.stats[slug];
-    const v = r ? statAt(slug, r, ctx) : 0;
-    if (v) stats[key] = v;
-  }
-  return stats;
+  return statsAt(PRESET_STAT_SLUGS, monster, ctx);
 }
 
 /**
@@ -98,7 +119,7 @@ export function presetSpawnPremium(
   ctx: SpawnContext,
 ): ResolvedPresetTarget['premium'] {
   const out: NonNullable<ResolvedPresetTarget['premium']> = {};
-  for (const [key, slug] of PRESET_STAT_SLUGS) {
+  for (const [key, slug] of [...PRESET_STAT_SLUGS, ...PRESET_OWN_SLUGS]) {
     const p = monster.statPremium?.[slug];
     if (!p || (key === 'hp' && (ctx.bossHp || ctx.overGrade))) continue;
     out[key] = { ...p };
@@ -166,7 +187,7 @@ export function resolvePresetTarget(
   const geas = guildRaidGeas(ref, dungeons(), geasPool());
   return {
     element: monster.element,
-    stats: presetSpawnStats(monster, ctx),
+    stats: { ...presetSpawnStats(monster, ctx), ...presetOwnStats(monster, ctx) },
     ...(premium ? { premium } : {}),
     ...(quirkBossType(monster.type) ? { quirkBoss: true as const } : {}),
     mode: ref.mode,

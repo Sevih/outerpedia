@@ -358,6 +358,9 @@ describe('liens `?z=` d’avant C27 — ancien slug de stat traduit', () => {
       'dmg_reduce',
       'enemy_critical_dmg_reduce',
       'buff_resist',
+      'atk',
+      'speed',
+      'buff_chance',
     ]);
   });
 });
@@ -381,6 +384,7 @@ describe('flattenReport', () => {
       targetStats: {},
       unresolvedFx: [],
       attackerAmountStats: [],
+      targetStatsRead: [],
       slots: [
         {
           slot: 'S1',

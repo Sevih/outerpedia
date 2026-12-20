@@ -153,12 +153,21 @@ export function resolveChaosGrowth(
  * Mesuré le 20/12/2026 sur Skadi : 62 042 PV en combat sans infusion, 67 353
  * avec. Sans doute un oubli du jeu : s'il le corrige, retirer cette fonction et
  * son appel suffit.
+ *
+ * Après un changement de forme (`changeType`), le jeu retire les bonus d'équipe
+ * de la nouvelle forme : plus rien n'est doublé. Seuls les PV max de Demiurge
+ * Luna (`ON_ACTIVE_SKILL_2`) restent ceux de l'ancienne forme, donc doublés.
+ * Lu dans le client, PAS mesuré en jeu.
  */
 export function addInfusedTeamBonuses(
   info: GearPassivesInfo,
   wearer: readonly (GearPassivesInfo | undefined)[],
+  changeType?: string,
 ): void {
-  for (const { sourceId, buffId, row } of wearer.flatMap((i) => i?.teamPremium ?? []))
+  for (const { sourceId, buffId, row } of wearer.flatMap((i) => i?.teamPremium ?? [])) {
+    const kept =
+      changeType === undefined || (changeType === 'ON_ACTIVE_SKILL_2' && row.stat === 'ST_HP');
+    if (!kept) continue;
     info.entries.push({
       source: 'infusion',
       sourceId,
@@ -172,4 +181,5 @@ export function addInfusedTeamBonuses(
       },
       active: true,
     });
+  }
 }

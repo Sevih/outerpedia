@@ -170,3 +170,29 @@ describe('héros transformé (Demiurge Saeran)', () => {
     expect(b2(['atk'])).toBe(b2([]));
   });
 });
+
+// Seul Skadi sans transformation est mesuré (relevés `skadi-harshna-infusion-*`) ;
+// les deux formes sont lues dans le client, pas encore vues en jeu.
+describe('Gift Infusion et changement de forme', () => {
+  const gain = (a: string, stat: string, fm: boolean) => {
+    const z = { a, tm: 'atk', cs: [], ...(fm ? { fm: 1 as const } : {}) };
+    const target = { element: 'CET_EARTH' };
+    return report({ ...z, gi: 1 }, target).combatStats[stat] - report(z, target).combatStats[stat];
+  };
+
+  it('avant transformation, les bonus d’équipe du héros comptent deux fois', () => {
+    const r = (z: Partial<CalculatorUrlState>) =>
+      report({ a: '2000114', ...z }).chaosPassives?.entries.filter((e) => e.source === 'infusion');
+    expect(r({ gi: 1 })!.length).toBeGreaterThan(1);
+    expect(r({})).toBeUndefined();
+  });
+
+  it('Demiurge Saeran transformée : plus rien n’est doublé', () => {
+    for (const stat of ['atk', 'hp', 'def']) expect(gain('2000129', stat, true), stat).toBe(0);
+  });
+
+  it('Demiurge Luna transformée : seuls ses PV max restent ceux d’avant', () => {
+    for (const stat of ['atk', 'def']) expect(gain('2000119', stat, true), stat).toBe(0);
+    expect(gain('2000119', 'hp', true)).toBe(gain('2000119', 'hp', false));
+  });
+});

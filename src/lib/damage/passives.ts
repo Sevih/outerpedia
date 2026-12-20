@@ -91,7 +91,7 @@
 
 import { isDebuffType, STAT_ENHANCE_TYPES, type ActiveBuff } from './aggregate';
 import { getElementSuperiority } from './formula';
-import { Element, ElementSuperiority } from './types';
+import { Element, ElementSuperiority, TARGET_OWN_STATS } from './types';
 import type { DamageBuffsData, DamageTargetsData } from './inputs';
 
 /** Un buff passif STATIQUE du boss, classé et prêt à évaluer. */
@@ -430,6 +430,8 @@ const DEFENDER_STAT_CHANNEL = new Set([
   'ST_DEF',
   'ST_DMG_REDUCE_RATE',
   'ST_E_CRI_DMG_REDUCE',
+  // ATK, SPD, EFF du boss : lues par `BT_DMG_TARGET_STAT` seulement.
+  ...Object.keys(TARGET_OWN_STATS),
 ]);
 
 type BuffRow = NonNullable<DamageBuffsData['buffs'][string]>[number];
@@ -706,14 +708,17 @@ export const BASE_AMOUNT_STATS: readonly string[] = [
  * 2000067) : le moteur GARDE l'entrée (la crit chance du scénario nourrit
  * P(crit) § 4), seul l'affichage la tait. `amountStats` = les stats lues par
  * le scénario COURANT (`attackerAmountStats` du rapport, base sans rapport).
- * Côté défenseur, feedRow ne laisse déjà passer que les canaux consommés.
+ * Côté défenseur, feedRow ne laisse passer que les canaux consommés ; l'ATK, la
+ * SPD et l'EFF du boss ne pèsent que si un buff les lit (`targetStatsRead`).
  */
 export function passiveAffectsDamageAmount(
   e: BossPassiveEntry,
   amountStats: ReadonlySet<string>,
+  targetStatsRead: ReadonlySet<string> = new Set(),
 ): boolean {
-  if (e.side === 'defender') return true;
   if (e.buff.type !== 'BT_STAT') return true;
+  if (e.side === 'defender')
+    return !((e.buff.stat ?? '') in TARGET_OWN_STATS) || targetStatsRead.has(e.buff.stat ?? '');
   return e.buff.stat !== undefined && amountStats.has(e.buff.stat);
 }
 

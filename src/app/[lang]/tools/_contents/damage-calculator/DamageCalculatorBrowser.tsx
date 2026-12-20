@@ -41,6 +41,7 @@ import { SkillIconTip } from './SkillTip';
 import {
   buildInputsFromZ,
   flattenReport,
+  ownStatsOf,
   type CalculatorUrlState as UrlState,
 } from '@/lib/damage/scenario';
 import {
@@ -51,6 +52,7 @@ import {
   type DamageReportResult,
 } from '@/lib/damage/inputs';
 import { STAT_ENHANCE_TYPES } from '@/lib/damage/aggregate';
+import { TARGET_OWN_STATS } from '@/lib/damage/types';
 import { BASE_AMOUNT_STATS, CLASS_ENUM, COMPARED_STATS } from '@/lib/damage/passives';
 import { PRISM_CONTENT } from '@/lib/damage/chaos-growth';
 import { ChaosGrowthCards } from './chaos-growth-cards';
@@ -334,6 +336,7 @@ export function DamageCalculatorBrowser({
   }, [targets]);
   const target = targetId ? targets.find((tg) => tg.id === targetId) : undefined;
   const spawn = target?.spawns[Math.min(spawnIdx, target.spawns.length - 1)];
+  const ownTargetStats = ownStatsOf(spawn?.own);
   // Les buffs/débuffs de scénario attendent les DEUX combattants (Sevih
   // 27/07/2026) — en manuel, la cible « existe » dès l'onglet.
   const targetReady = targetTab === 'manual' || Boolean(target);
@@ -429,6 +432,17 @@ export function DamageCalculatorBrowser({
       .flatMap((st) => sheetSlugOfStat(st) ?? []),
   ]);
   const sheetFields = attacker ? statFields.filter((f) => askedStats.has(f.key)) : statFields;
+  // ATK, SPD, EFF de la cible : affichées et saisies seulement si un effet du
+  // scénario les lit (Thumping Odyssey : 10 % de l'ATK du boss).
+  const targetReads = new Set(report?.targetStatsRead);
+  const isUnreadTargetStat = (st: string | undefined): boolean =>
+    st !== undefined && st in TARGET_OWN_STATS && !targetReads.has(st);
+  const unreadKeys = new Set<string>(
+    Object.keys(TARGET_OWN_STATS)
+      .filter(isUnreadTargetStat)
+      .map((st) => TARGET_OWN_STATS[st]),
+  );
+  const targetFields = targetStatFields.filter((f) => !unreadKeys.has(f.key));
   // État d'une chip : celui du MOTEUR (`report.bossPassives` — éléments,
   // classe, enrage, avantage forcé), aucune règle de condition ici. Active
   // si elle pèse sur au moins une ligne (`bySkill` : l'avantage forcé d'un
@@ -452,7 +466,9 @@ export function DamageCalculatorBrowser({
   };
   const bossPassiveShown = (p: DcBossPassive): boolean =>
     bossPassiveActive(p) &&
-    (p.side !== 'attacker' || p.stat === undefined || amountStats.has(p.stat));
+    (p.side === 'attacker'
+      ? p.stat === undefined || amountStats.has(p.stat)
+      : !isUnreadTargetStat(p.stat));
 
   // Mécaniques du BOSS que le joueur déclare : états de combat (« la cible est
   // gelée », z `cs`) et buffs qui montent à chaque tour (z `ab`). Le moteur dit
@@ -462,6 +478,7 @@ export function DamageCalculatorBrowser({
     const e = report?.bossPassives?.entries[p.entry];
     if (!e || e.buffId !== p.buffId || !e.declarable) return [];
     if (p.side === 'attacker' && p.stat !== undefined && !amountStats.has(p.stat)) return [];
+    if (p.side === 'target' && isUnreadTargetStat(p.stat)) return [];
     return [{ p, active: e.active, assumed: e.assumed === true }];
   });
 
@@ -1558,6 +1575,8 @@ export function DamageCalculatorBrowser({
                                   g.stats.some(
                                     (s) =>
                                       amountStats.has(s) ||
+                                      (s.startsWith('target:') &&
+                                        targetReads.has(s.slice('target:'.length))) ||
                                       s === 'ST_CRITICAL_RATE' ||
                                       s === 'ST_BUFF_CHANCE',
                                   ))),
@@ -1581,14 +1600,17 @@ export function DamageCalculatorBrowser({
                         // La RES vit dans le groupe de pose, sous la grille.
                         <>
                           <div className="grid grid-cols-2 gap-1.5">
-                            {targetStatFields
+                            {targetFields
                               .filter((f) => f.key !== 'res')
                               .map((f) => {
                                 const key = f.key as keyof DcSpawn['stats'];
-                                const sheet = spawn.stats[key] ?? 0;
-                                const combat = spawn.combat?.[key];
+                                const sheet = spawn.stats[key] ?? ownTargetStats[key] ?? 0;
+                                const combat =
+                                  f.key in ownTargetStats
+                                    ? report?.targetStats[key]
+                                    : spawn.combat?.[key];
                                 const sheetNote =
-                                  combat !== undefined
+                                  combat !== undefined && combat !== sheet
                                     ? vars(L.target.sheetStat, { value: fmtStat(sheet, f.percent) })
                                     : undefined;
                                 return (
@@ -1679,7 +1701,7 @@ export function DamageCalculatorBrowser({
                   )}
 
                   <div className="grid grid-cols-2 gap-2">
-                    {targetStatFields
+                    {targetFields
                       .filter((f) => f.key !== 'res')
                       .map((f) => (
                         <label key={f.key} className="min-w-0 space-y-1">
@@ -1721,7 +1743,12 @@ export function DamageCalculatorBrowser({
                             // La stat AFFICHÉE (combat) : une cible manuelle
                             // porte des stats effectives.
                             const key = f.key as keyof DcSpawn['stats'];
-                            const v = spawn.combat?.[key] ?? spawn.stats[key] ?? 0;
+                            const own = ownTargetStats[key] ?? 0;
+                            const p = spawn.premium?.[key];
+                            const v =
+                              spawn.combat?.[key] ??
+                              spawn.stats[key] ??
+                              Math.trunc(((own + (p?.flat ?? 0)) * (1000 + (p?.rate ?? 0))) / 1000);
                             return [f.key, String(f.percent ? v / 10 : v)];
                           }),
                         ),
@@ -2369,7 +2396,7 @@ export function DamageCalculatorBrowser({
                           },
                           {
                             title: L.panels.target,
-                            fields: targetStatFields,
+                            fields: targetFields,
                             values: (report?.targetStats ??
                               scenarioInputs.target?.stats ??
                               {}) as Record<string, number | undefined>,

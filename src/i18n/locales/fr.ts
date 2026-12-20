@@ -831,7 +831,7 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.on_target': 'sur la cible :',
   'tools.damage-calculator.context.punishments':
     'Punitions de la cible qui réduisent ce coup (−30 % chacune : celles du même emplacement que le dernier skill du boss)',
-  'tools.damage-calculator.context.fallen_allies': 'Alliés morts',
+  'tools.damage-calculator.context.fallen_allies': 'Alliés morts ou places vides',
   'tools.damage-calculator.context.kills': 'Tours finis par une victime',
   'tools.damage-calculator.context.tgt_buffs': 'Buffs sur la cible',
   'tools.damage-calculator.context.tgt_debuffs': 'Débuffs sur la cible',

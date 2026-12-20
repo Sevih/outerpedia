@@ -152,9 +152,9 @@ describe('compteurs et marqueurs', () => {
     expect(at(10) - at()).toBe(500);
   });
 
-  it('Demiurge Luna : +50 % par allié tombé', () => {
+  it('Demiurge Luna transformée : +50 % par allié en moins, sans rien déclarer', () => {
     const at = (fallenAllies: number) =>
-      dealt(run(DEMIURGE_LUNA, { fallenAllies, metConditions: ['2000120_2_2'] }));
+      dealt(run(DEMIURGE_LUNA, { fallenAllies, transformed: true }));
     expect(at(3) - at(0)).toBe(1500);
     expect(at(1) - at(0)).toBe(500);
   });
@@ -240,5 +240,58 @@ describe('buffs d’équipe réservés à un élément', () => {
     expect(
       r.gearPassives!.dynamic.find((d) => d.buffId === 'BID_CEQUIP_2000122_ADD'),
     ).toMatchObject({ side: 'attacker', maxStacks: 4 });
+  });
+});
+
+describe('stats de la cible lues par un effet du héros', () => {
+  const REGINA = '2000085'; // EE : +10 % de l'ATK de la cible
+  const ee = { gear: { ee: { enchant: 10 } } } satisfies Partial<AttackerBuildInput>;
+  const at = (atk?: number, fx: Partial<TargetBuildInput> = {}) =>
+    run(REGINA, ee, { stats: { hp: 5_000_000, def: 2000, ...(atk ? { atk } : {}) }, ...fx });
+
+  it('ATK de la cible : 10 % en plus aux dégâts, signalée comme lue', () => {
+    expect(at().targetStatsRead).toContain('ST_ATK');
+    expect(dealt(at(4464)) - dealt(at())).toBe(446);
+    expect(run(SIGMA).targetStatsRead).toEqual([]);
+  });
+});
+
+describe('cible immunisée au débuff que le skill pose', () => {
+  const ERIS = '2000117'; // S3 : Burn et Bleed avant de frapper, +20 % par débuff
+  const immune = (types: string[], stats: string[] = []) => {
+    const id = 'immune-test';
+    const kit = { id, element: 'CET_FIRE', skills: [], buffImmune: types, statBuffImmune: stats };
+    return { ...data, targets: { targets: { [id]: kit }, skills: {} } } as unknown as DamageData;
+  };
+  const eris = (d: DamageData, id = ERIS) =>
+    buildDamageReport(
+      {
+        id,
+        level: 120,
+        affinityLevel: 0,
+        codexLevel: 0,
+        skillLevels: {},
+        sheet: { atk: 10000, hp: 50000 },
+      },
+      { element: 'fire', stats: { def: 2000 }, boss: true, monsterId: 'immune-test' },
+      d,
+      { trace: true },
+    );
+
+  it('Eris S3 : le Burn refusé ne compte pas, et sa ligne tombe à 0 %', () => {
+    const free = eris(immune([]));
+    const fireproof = eris(immune(['BT_DOT_BURN']));
+    expect(dealt(free) - dealt(fireproof)).toBe(200);
+    const burn = (r: DamageReportResult) =>
+      r.slots.find((s) => s.slot === 'S3')!.dots!.find((l) => l.type === 'BT_DOT_BURN')!;
+    expect(burn(free).applyProbability).toBeGreaterThan(0);
+    expect(burn(fireproof).applyProbability).toBe(0);
+  });
+
+  it('Rhona S3 : pas de DEF −50 % sur un boss dont la DEF ne baisse pas', () => {
+    const s3 = (d: DamageData) =>
+      eris(d, '2000008').slots.find((s) => s.slot === 'S3')!.report.states[0].branches[0]
+        .totalDamage;
+    expect(s3(immune([], ['ST_DEF']))).toBeLessThan(s3(immune([])));
   });
 });

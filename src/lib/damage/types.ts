@@ -239,3 +239,12 @@ export interface SharedDamageResult {
   /** Part du porteur unique de BT_SHARE_DMG (0 si absent). */
   singleShared: number;
 }
+
+/** Stats que la cible n'oppose pas aux coups, mais que certains effets du héros
+ *  lisent : utiles seulement si `targetStatsRead` les nomme. */
+export type TargetOwnStatKey = 'atk' | 'speed' | 'eff';
+export const TARGET_OWN_STATS: Readonly<Record<string, TargetOwnStatKey>> = {
+  ST_ATK: 'atk',
+  ST_SPEED: 'speed',
+  ST_BUFF_CHANCE: 'eff',
+};

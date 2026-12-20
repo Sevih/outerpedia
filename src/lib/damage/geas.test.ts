@@ -22,7 +22,12 @@ import {
   type DamageData,
   type TargetBuildInput,
 } from './inputs';
-import { geasEntries, staticBossPassives, type GeasBuffs } from './passives';
+import {
+  geasEntries,
+  passiveAffectsDamageAmount,
+  staticBossPassives,
+  type GeasBuffs,
+} from './passives';
 import { resolvePresetTarget } from './preset-target';
 import { buildInputsFromZ } from './scenario';
 
@@ -196,9 +201,16 @@ describe('geas : effets', () => {
     expect(at(geas('53')) - at()).toBe(5000);
   });
 
-  it('sans effet sur les montants : soins, CP, DoT, stats offensives du boss', () => {
-    for (const id of ['5', '13', '25', '49', '64', '75', '84', '90', '91', '93'])
+  it('sans effet sur les montants : soins, CP, DoT', () => {
+    for (const id of ['13', '25', '49', '64', '75', '84', '90', '91'])
       expect(geasEntries(geas(id)[0], data.buffs), id).toEqual([]);
+  });
+
+  it('ATK du boss : une entrée, qui ne pèse que si un effet du héros la lit', () => {
+    const [e] = geasEntries(geas('5')[0], data.buffs);
+    expect(e).toMatchObject({ side: 'defender', buff: { stat: 'ST_ATK' } });
+    expect(passiveAffectsDamageAmount(e, new Set(['ST_ATK']))).toBe(false);
+    expect(passiveAffectsDamageAmount(e, new Set(), new Set(['ST_ATK']))).toBe(true);
   });
 });
 

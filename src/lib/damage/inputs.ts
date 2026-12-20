@@ -82,7 +82,7 @@ import {
   type SkillReportOptions,
 } from './report';
 import { sheetToCombatStat } from './sheet';
-import { Element, MAX_USER_TEAM_MEMBER } from './types';
+import { Element, MAX_USER_TEAM_MEMBER, TARGET_OWN_STATS, type TargetOwnStatKey } from './types';
 
 // ── Types structurels des JSON `data/generated/damage/` ─────────────────────
 // (miroirs minimaux — la vérité est produite par datagen/damage/*)
@@ -124,6 +124,12 @@ export interface DataSkill {
   clipsUnresolvedChains?: string[];
 }
 
+/** Forme obtenue en combat : `changeType` = ce qui la déclenche. */
+export interface DataForm extends DataCharacter {
+  baseId: string;
+  changeType?: string;
+}
+
 export interface DataCharacter {
   id: string;
   element: string;
@@ -143,7 +149,7 @@ export interface DataCharacter {
 export interface DamageCharactersData {
   characters: Record<string, DataCharacter>;
   /** Héros TRANSFORMÉS (Demiurge Saeran, Demiurge Luna), par id de forme. */
-  forms?: Record<string, DataCharacter & { baseId: string }>;
+  forms?: Record<string, DataForm>;
   skills: Record<string, DataSkill>;
 }
 
@@ -306,6 +312,10 @@ export interface DataTarget {
   element: string;
   /** Classe `CCT_*` du monstre. */
   class?: string;
+  /** Immunités : types `BT_*` qui ne prennent pas, stats `ST_*` qu'aucun
+   *  débuff ne baisse (`IsImmune`, `IsImmuneStat`). */
+  buffImmune?: string[];
+  statBuffImmune?: string[];
   skills: { slot: number; id: string }[];
   /** `breakBuffIds` : buffs que la cible porte tant qu'elle est en break. */
   rage?: { breakBuffIds?: string[] };
@@ -376,6 +386,8 @@ const TARGET_STAT_MAP: Record<string, TargetStatKey> = {
   ST_E_CRI_DMG_REDUCE: 'cdmgRed',
   // RES : le jet de pose des débuffs (§ 5, `CFormula.CheckResist`).
   ST_BUFF_RESIST: 'res',
+  // Lues par `BT_DMG_TARGET_STAT` (Thumping Odyssey : 10 % de l'ATK du boss).
+  ...TARGET_OWN_STATS,
 };
 
 /** Taux Codex par stat (‰ CUMULÉS au niveau du compte) — seuls ATK/DEF/HP. */
@@ -764,7 +776,7 @@ export interface AllyBuildInput {
 }
 
 /** Clés des stats de la cible du scénario. */
-export type TargetStatKey = 'hp' | 'def' | 'dmgRed' | 'cdmgRed' | 'res';
+export type TargetStatKey = 'hp' | 'def' | 'dmgRed' | 'cdmgRed' | 'res' | TargetOwnStatKey;
 
 /** Canal de buff PERMANENT d'une stat de la cible : plats et taux ‰ sommés. */
 export type TargetStatChannel = Partial<Record<TargetStatKey, { flat?: number; rate?: number }>>;
@@ -914,6 +926,8 @@ export interface DamageReportResult {
    *  lectures des buffs actifs : § 9.1, § 10.1, § 14) — filtre des chips de
    *  passifs de boss (`passiveAffectsDamageAmount`). */
   attackerAmountStats: string[];
+  /** Stats `ST_*` de la CIBLE que lit un buff actif (`BT_DMG_TARGET_STAT`). */
+  targetStatsRead: string[];
   /** Anomalies de DONNÉES rencontrées à la construction (jamais tues) — ex.
    *  bursts présents sans marqueur `burstAP` : lignes burst omises. */
   dataIssues?: string[];
@@ -1070,10 +1084,10 @@ export function buildDamageReport(
   const base = data.characters.characters[attacker.id];
   if (!base) throw new Error(`buildDamageReport: personnage inconnu ${attacker.id}`);
   // La forme garde stats, équipement (EE compris) et transcendance du héros.
-  const char =
-    (attacker.transformed &&
-      Object.values(data.characters.forms ?? {}).find((f) => f.baseId === attacker.id)) ||
-    base;
+  const form = attacker.transformed
+    ? Object.values(data.characters.forms ?? {}).find((f) => f.baseId === attacker.id)
+    : undefined;
+  const char = form ?? base;
 
   const attackerElement = elementOf(char.element);
   const defenderElement = elementOf(target.element);
@@ -1329,7 +1343,11 @@ export function buildDamageReport(
       )
     : undefined;
   if (chaosPassives && attacker.chaos?.infusion && char.dailyGiftBuffId !== undefined)
-    addInfusedTeamBonuses(chaosPassives, [gearPassives, kitPassives, quirkPassives]);
+    addInfusedTeamBonuses(
+      chaosPassives,
+      [gearPassives, kitPassives, quirkPassives],
+      form && (form.changeType ?? ''),
+    );
   const chaosBuffs = (side: 'attacker' | 'defender'): ActiveBuff[] =>
     (chaosPassives?.entries ?? [])
       .filter((e) => scenarioSide(e, side) && e.active && !e.callers)
@@ -1477,6 +1495,26 @@ export function buildDamageReport(
   // au slot dont le skill lanceur matche — jamais aux stats de combat (les
   // familles à canal de stat gatées sont signalées, pas des entrées).
   const gatedInfos = () => [gearPassives, kitPassives, quirkPassives, chaosPassives, allyPassives];
+  // Immunités de la cible (`CBuff.CheckResist` : un débuff de stat se juge sur
+  // la stat, les autres sur leur type) — un effet qu'elle refuse ne compte pas.
+  const tgtKit = target.monsterId ? data.targets?.targets[target.monsterId] : undefined;
+  const isImmuneTo = (row: { type: string; stat?: string }): boolean =>
+    row.type === 'BT_STAT'
+      ? row.stat !== undefined && tgtKit?.statBuffImmune?.includes(row.stat) === true
+      : tgtKit?.buffImmune?.includes(row.type) === true;
+  for (const info of gatedInfos())
+    for (const e of [...(info?.entries ?? [])]) {
+      if (e.side !== 'defender' || !isImmuneTo(e.buff)) continue;
+      if (!isDebuffType(data.buffs.buffs[e.buffId]?.[0]?.buffDebuffType)) continue;
+      info!.entries.splice(info!.entries.indexOf(e), 1);
+      info!.unresolved.push({
+        source: e.source,
+        sourceId: e.sourceId,
+        buffId: e.buffId,
+        reason: 'cible immunisée — contribution 0',
+        ...(e.ally !== undefined ? { ally: e.ally } : {}),
+      });
+    }
   // Un buff standard que le skill pose AU LANCEMENT (ATK, DEF −50 %…) et que le
   // joueur a déjà coché n'est qu'UN buff en jeu (`IsTypeOverlap` à faux : le
   // nouveau remplace l'ancien) — mesuré sur le burst 2 de Demiurge Saeran.
@@ -1644,7 +1682,7 @@ export function buildDamageReport(
       bossQuirkRates(attacker.quirks, data.growth.awakening, data.buffs),
     )) {
       const key = TARGET_STAT_MAP[st];
-      if (key === undefined) continue; // EFF du boss : sans lecture côté cible
+      if (key === undefined) continue;
       const slot = (tgtPermanent[key] ??= {});
       slot.rate = (slot.rate ?? 0) + rate;
     }
@@ -1661,6 +1699,7 @@ export function buildDamageReport(
   // +50 % du taux CRIT en dégâts), swap d'attaque § 10.1, contexte PV § 14 et
   // familles PV-perdus. Les entrées gatées par slot (`callers`) lisent aussi.
   const attackerAmountStats = new Set<string>(BASE_AMOUNT_STATS);
+  const targetStatsRead = new Set<string>();
   {
     const reading = [
       ...attackerBuffs,
@@ -1676,6 +1715,7 @@ export function buildDamageReport(
         b.type === 'BT_DMG_CASTER_STAT' ||
         b.type === 'BT_SWAP_STAT_ATTACK';
       if (readsStat && b.stat !== undefined) attackerAmountStats.add(b.stat);
+      if (b.type === 'BT_DMG_TARGET_STAT' && b.stat !== undefined) targetStatsRead.add(b.stat);
       const readsHp =
         b.type === 'BT_DMG_OWNER_LOST_HP_RATE' ||
         b.type === 'BT_DMG_CASTER_LOST_HP_RATE' ||
@@ -1988,7 +2028,7 @@ export function buildDamageReport(
         piercePowerRate: g.attacker.piercePowerRate,
         piercePower: g.attacker.piercePower,
         dmgReduceRate: g.defender.dmgReduceRate,
-        createRatePermille: row.createRate ?? 1000,
+        createRatePermille: isImmuneTo(row) ? 0 : (row.createRate ?? 1000),
         // La POSE, elle, a lieu PENDANT le skill : buff chance de la ligne.
         buffChancePermille: slotScenario.additionalContext?.attackerStat?.('ST_BUFF_CHANCE') ?? 0,
         buffResistPermille: slotScenario.additionalContext?.defenderStat?.('ST_BUFF_RESIST') ?? 0,
@@ -2134,7 +2174,8 @@ export function buildDamageReport(
     }
     // Débuffs cumulables que l'attaque pose AVANT de frapper (Punishment de
     // Demiurge Saeran) : ils comptent dès ce coup, en plus de ceux que le joueur
-    // a comptés. Seulement ceux qui ne peuvent pas rater.
+    // a comptés. Seulement ceux qui ne peuvent pas rater, sur une cible qui n'y
+    // est pas immunisée.
     const ownDebuffs = lv.buffIds.filter((id) => {
       const row = pickBuffRow(data.buffs.buffs[id] ?? [], lv.level);
       return (
@@ -2146,6 +2187,7 @@ export function buildDamageReport(
         (row.createRate ?? 1000) >= 1000 &&
         isDebuffType(row.buffDebuffType) &&
         isIgnoreResist(row.buffDebuffType) &&
+        !isImmuneTo(row) &&
         (row.callerSkillType ?? 'SKT_ALL')
           .split(',')
           .some((c) => c === 'SKT_ALL' || c === sk.type) &&
@@ -2218,6 +2260,7 @@ export function buildDamageReport(
     ...(maxHpBuff ? { maxHpBuff } : {}),
     ...(bossPassives ? { bossPassives } : {}),
     attackerAmountStats: [...attackerAmountStats],
+    targetStatsRead: [...targetStatsRead],
     ...(dataIssues.length ? { dataIssues } : {}),
     ...(gearPassives ? { gearPassives } : {}),
     kitPassives,

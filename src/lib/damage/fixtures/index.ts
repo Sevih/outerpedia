@@ -14,6 +14,10 @@ import skadiHarshnaAS1 from './skadi-harshna-a-s1.json';
 import skadiInfusionS3 from './skadi-harshna-infusion-s3.json';
 import skadiInfusionBS1 from './skadi-harshna-infusion-b-s1.json';
 import skadiInfusionAS1 from './skadi-harshna-infusion-a-s1.json';
+import lunaES1 from './luna-harshna-e-s1.json';
+import lunaES1Crit from './luna-harshna-e-s1-crit.json';
+import lunaEPlusS1 from './luna-harshna-eplus-s1.json';
+import lunaDS1 from './luna-harshna-d-s1.json';
 import valentineRhona from './valentine-rhona.json';
 import noaRhona from './noa-rhona.json';
 import noaChimera from './noa-chimera.json';
@@ -101,6 +105,11 @@ export const FIXTURES: DamageFixture[] = [
   skadiInfusionS3 as DamageFixture,
   skadiInfusionBS1 as DamageFixture,
   skadiInfusionAS1 as DamageFixture,
+  // Demiurge Luna avant et après transformation : ATK du boss lue par l'arme.
+  lunaES1 as DamageFixture,
+  lunaES1Crit as DamageFixture,
+  lunaEPlusS1 as DamageFixture,
+  lunaDS1 as DamageFixture,
   // Captures du 19/08/2026 (Sevih) — compteurs § 9.1 : débuffs de la cible
   // validés à dd=1 (S2) et dd=3 (S3) chez Eris ; scaling vitesse du burst de
   // H. Dianne (le S2b1 ne lit PAS le compteur de buffs d'équipe).

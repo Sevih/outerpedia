@@ -27,11 +27,13 @@ import { getTranscendTiers } from '@/lib/data/char-progression';
 import { getProgression } from '@/lib/data/progression';
 import { getDamageGrowth } from '@/lib/data/damage-growth';
 import { statName } from '@/lib/data/stat-glossary';
-import { SHEET_FIELDS, TARGET_FIELDS } from '@/lib/damage/scenario';
+import { TARGET_OWN_STATS } from '@/lib/damage/types';
+import { SHEET_FIELDS, TARGET_FIELDS, TARGET_OWN_KEYS } from '@/lib/damage/scenario';
 import {
   infiltrationOrder,
   presetSpawnCombat,
   presetRankOptions,
+  presetOwnStats,
   presetSpawnPremium,
   presetSpawnStats,
 } from '@/lib/damage/preset-target';
@@ -1033,7 +1035,13 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       const src = GLOSS.geas?.[g.id];
       if (!entries.length || !src) return [];
       const stats = entries.flatMap((e) =>
-        e.side === 'attacker' && e.buff.type === 'BT_STAT' ? [e.buff.stat ?? ''] : [],
+        e.buff.type !== 'BT_STAT'
+          ? []
+          : e.side === 'attacker'
+            ? [e.buff.stat ?? '']
+            : (e.buff.stat ?? '') in TARGET_OWN_STATS
+              ? [`target:${e.buff.stat}`]
+              : [],
       );
       // Une seule condition partagée : l'élément ou la classe de l'attaquant.
       const only = entries.map((e) =>
@@ -1150,6 +1158,8 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
             ? floorTpl.replace('{n}', String(towerFloor)) + (i ? ` #${i + 1}` : '')
             : spawnLabel(s, i, (n) => t('guides.difficulty.tier', { n }));
         const stats: DcSpawn['stats'] = presetSpawnStats(monster, s);
+        const ownStats = presetOwnStats(monster, s);
+        const own = TARGET_OWN_KEYS.map((key) => ownStats[key] ?? 0);
         const premium = presetSpawnPremium(monster, s);
         // Stat de COMBAT affichée, celle de la page du boss (passif de fiche
         // et quirks « boss » au complet) — le moteur, lui, compose la fiche,
@@ -1168,6 +1178,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
           ...(label ? { label } : {}),
           level: s.level,
           stats,
+          ...(own.some(Boolean) ? { own } : {}),
           ...(premium ? { premium } : {}),
           ...(combat ? { combat } : {}),
           ...(rankOpts ? { opts: rankOptionsIndex(rankOpts) } : {}),

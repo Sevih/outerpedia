@@ -828,7 +828,7 @@ const en = {
   'tools.damage-calculator.context.on_target': 'on the target:',
   'tools.damage-calculator.context.punishments':
     'Target’s Punishments cutting this hit (−30% each: those from the skill slot the boss used last)',
-  'tools.damage-calculator.context.fallen_allies': 'Dead allies',
+  'tools.damage-calculator.context.fallen_allies': 'Dead allies or empty slots',
   'tools.damage-calculator.context.kills': 'Turns ended with a kill',
   'tools.damage-calculator.context.tgt_buffs': 'Buffs on the target',
   'tools.damage-calculator.context.tgt_debuffs': 'Debuffs on the target',

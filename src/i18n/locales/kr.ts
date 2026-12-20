@@ -799,7 +799,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.on_target': '대상에게:',
   'tools.damage-calculator.context.punishments':
     '이 피해를 줄이는 대상의 응징 수 (하나당 −30%: 보스가 마지막으로 사용한 스킬과 같은 슬롯의 응징)',
-  'tools.damage-calculator.context.fallen_allies': '사망한 아군 수',
+  'tools.damage-calculator.context.fallen_allies': '사망한 아군과 빈자리 수',
   'tools.damage-calculator.context.kills': '적을 처치한 턴 수',
   'tools.damage-calculator.context.tgt_buffs': '대상의 버프 수',
   'tools.damage-calculator.context.tgt_debuffs': '대상의 디버프 수',

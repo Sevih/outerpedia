@@ -28,7 +28,7 @@ import {
 import { pickGeas } from './geas';
 import type { GeasBuffs } from './passives';
 import { pickExBuff, type SingularityExChoice } from './singularity';
-import { MAX_USER_TEAM_MEMBER } from './types';
+import { MAX_USER_TEAM_MEMBER, TARGET_OWN_STATS, type TargetOwnStatKey } from './types';
 import { currentStatSlug } from '@/lib/stats';
 
 // ── Référentiels de saisie (l'UI et le pont lisent LA même table) ───────────
@@ -66,7 +66,18 @@ export const TARGET_FIELDS: {
   { key: 'dmgRed', statSlug: 'dmg_reduce', percent: true },
   { key: 'cdmgRed', statSlug: 'enemy_critical_dmg_reduce', percent: true },
   { key: 'res', statSlug: 'buff_resist', percent: false },
+  { key: 'atk', statSlug: 'atk', percent: false },
+  { key: 'speed', statSlug: 'speed', percent: false },
+  { key: 'eff', statSlug: 'buff_chance', percent: false },
 ];
+
+/** Ordre de la liste compacte ATK, SPD, EFF d'un spawn (props de l'écran). */
+export const TARGET_OWN_KEYS: readonly TargetOwnStatKey[] = Object.values(TARGET_OWN_STATS);
+
+/** Liste compacte → stats de la cible, zéros omis. */
+export function ownStatsOf(own: readonly number[] | undefined): TargetBuildInput['stats'] {
+  return Object.fromEntries(TARGET_OWN_KEYS.flatMap((k, i) => (own?.[i] ? [[k, own[i]]] : [])));
+}
 
 /** Saisie texte → valeur moteur : `%` saisi → ‰ (×10), vide/invalide → 0. */
 export function parseStatInput(raw: string | undefined, percent: boolean): number {

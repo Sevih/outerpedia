@@ -430,6 +430,9 @@ export interface FightFacts {
   /** Buffs que chaque skill pose sur son lanceur AVANT de frapper, par type
    *  `SKT_*` (`ToolTipID`) : une condition du même coup les voit. */
   selfPosed?: ReadonlyMap<string, ReadonlySet<number>>;
+  /** Marqueurs que le kit porte en permanence (`ToolTipID` : Polar Night de
+   *  Demiurge Luna transformée). */
+  ownMarks?: ReadonlySet<number>;
   /** Les mêmes SANS la bascule : le client ne l'applique qu'après avoir créé
    *  les buffs de début de skill, qui vérifient donc les deux portées. */
   baseSkillRanges?: Readonly<Record<string, string | undefined>>;
@@ -970,8 +973,9 @@ export function makeCollector(
       !isSkillStart &&
       !allyReceiver &&
       (condition === 'OWNER_HAS_BUFF' || condition === 'CASTER_HAS_BUFF') &&
-      callers !== undefined &&
-      callers.every((c) => fight?.selfPosed?.get(c)?.has(row.conditionValue ?? 0));
+      (fight?.ownMarks?.has(row.conditionValue ?? 0) === true ||
+        (callers !== undefined &&
+          callers.every((c) => fight?.selfPosed?.get(c)?.has(row.conditionValue ?? 0))));
     // `allies` : jamais appliqué au porteur — affiché inactif, pas de condition.
     const met =
       side === 'allies'
@@ -1439,12 +1443,13 @@ export function resolveKitPassives(
   allyReceiver?: { class?: string },
 ): GearPassivesInfo {
   const selfPosed = new Map<string, Set<number>>();
+  const ownMarks = new Set<number>();
   const { info, feedBuff } = makeCollector(
     buffs,
     attackerElement,
     defenderElement,
     metConditions,
-    { ...fight, selfPosed },
+    { ...fight, selfPosed, ownMarks },
     allyReceiver,
     char.class,
   );
@@ -1483,7 +1488,20 @@ export function resolveKitPassives(
   // CSV `CallerSkillType` du buff décide (feed).
   const activeRefs = new Map<string, Set<string>>();
   for (const ref of char.skills) {
-    const sk = skills[ref.id];
+    const own = skills[ref.id];
+    for (const b of (own && levelOf(own).lv?.buffIds) ?? []) {
+      const row = buffs.buffs[b]?.[0];
+      if (
+        row?.type === 'BT_NONE' &&
+        row.createType === 'PASSIVE' &&
+        row.targetType === 'ME' &&
+        row.turnDuration === -1 &&
+        row.conditionType === undefined &&
+        row.tooltipId !== undefined
+      )
+        ownMarks.add(row.tooltipId);
+    }
+    const sk = own;
     if (!sk || !REPORT_SKILL_TYPES.has(sk.type)) continue;
     const { lv } = levelOf(sk);
     for (const b of lv?.buffIds ?? []) {

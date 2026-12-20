@@ -785,7 +785,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.on_target': '目标：',
   'tools.damage-calculator.context.punishments':
     '降低本次伤害的目标惩戒数（每个−30%：与首领上次使用技能同栏位的惩戒）',
-  'tools.damage-calculator.context.fallen_allies': '死亡的友军数',
+  'tools.damage-calculator.context.fallen_allies': '死亡的友军与空位数',
   'tools.damage-calculator.context.kills': '击败敌人的回合数',
   'tools.damage-calculator.context.tgt_buffs': '目标增益数',
   'tools.damage-calculator.context.tgt_debuffs': '目标减益数',

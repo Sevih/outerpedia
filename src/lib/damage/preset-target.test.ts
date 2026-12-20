@@ -50,6 +50,13 @@ describe('resolvePresetTarget (node)', () => {
     expect(Object.values(r?.stats ?? {}).some((v) => (v ?? 0) > 0)).toBe(true);
   });
 
+  it('ATK, SPD et EFF du monstre suivent le rang (lues par quelques effets)', () => {
+    const atk = (si: number) => resolvePresetTarget('75000105:60000005', si)!.stats;
+    expect([0, 1, 3].map((si) => Math.floor(atk(si).atk! / 10))).toEqual([446, 460, 489]);
+    expect(atk(0).speed).toBeGreaterThan(0);
+    expect(atk(0).eff).toBeGreaterThan(0);
+  });
+
   it('index de spawn hors bornes → clampé au dernier (comme l’UI)', () => {
     expect(resolvePresetTarget(ti as string, 9999)).toBeDefined();
   });

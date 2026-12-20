@@ -834,7 +834,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.on_target': 'en el objetivo:',
   'tools.damage-calculator.context.punishments':
     'Castigos del objetivo que reducen este golpe (−30 % cada uno: los de la misma ranura que la última habilidad del jefe)',
-  'tools.damage-calculator.context.fallen_allies': 'Aliados caídos',
+  'tools.damage-calculator.context.fallen_allies': 'Aliados caídos o puestos vacíos',
   'tools.damage-calculator.context.kills': 'Turnos terminados con una baja',
   'tools.damage-calculator.context.tgt_buffs': 'Bonos en el objetivo',
   'tools.damage-calculator.context.tgt_debuffs': 'Debuffs en el objetivo',

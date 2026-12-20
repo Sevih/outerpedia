@@ -10,6 +10,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { type DamageData } from '@/lib/damage/inputs';
+import { ownStatsOf } from '@/lib/damage/scenario';
 import { loadDamageTables } from '@/lib/data/damage-tables';
 import type { Props } from './contracts';
 
@@ -64,7 +65,7 @@ export function useDamageTables({
     return tg && sp
       ? {
           element: tg.element,
-          stats: sp.stats,
+          stats: { ...sp.stats, ...ownStatsOf(sp.own) },
           ...(sp.premium ? { premium: sp.premium } : {}),
           ...(tg.quirkBoss ? { quirkBoss: true as const } : {}),
           ...(sp.opts !== undefined ? { rankOptions: rankOptions[sp.opts] } : {}),

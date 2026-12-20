@@ -153,6 +153,9 @@ export interface DcSpawn {
   /** Passif de fiche du monstre (`presetSpawnPremium`) — le moteur le verse
    *  au canal de stat de la cible. */
   premium?: TargetStatChannel;
+  /** ATK, SPD et EFF de fiche (`presetOwnStats`, ordre `TARGET_OWN_KEYS`), lues
+   *  par quelques effets seulement : à part, en liste, pour le poids. */
+  own?: number[];
   /** Stats de COMBAT AFFICHÉES, celles de la page du boss (`combatStatAt` :
    *  passif de fiche et quirks « boss » au complet) — seulement les clés qui
    *  diffèrent de `stats`, dont l'infobulle donne alors la fiche. */
@@ -208,8 +211,8 @@ export interface DcGeas extends GeasBuffs {
   positive?: true;
   /** Ajustement du score, en ‰. */
   points: number;
-  /** Ne change que des stats de l'attaquant : tu quand le calcul n'en lit
-   *  aucune. */
+  /** Ne change que des stats de l'attaquant, ou l'ATK, la SPD, l'EFF du boss
+   *  (`target:ST_…`) : tu quand le calcul n'en lit aucune. */
   stats?: string[];
   /** Réservé aux héros d'un élément ou d'une classe (slugs de `DcChar`) : tu
    *  quand ce n'est pas l'attaquant. */

@@ -144,7 +144,7 @@ describe('passives — Ars Nova (raid_2), donnée réelle', () => {
 });
 
 describe('passives — Starving Devil (Chimera stage 12), donnée réelle', () => {
-  it('extraction statique : 9 entrées classées (dont l’enrage et 3 WG)', () => {
+  it('extraction statique : 10 entrées classées (dont 2 d’enrage et 3 WG)', () => {
     const s = staticBossPassives(CHIMERA_12, data.targets!, data.buffs)!;
     expect(s).toBeDefined();
     const byId = (id: string) => s.entries.filter((e) => e.buffId === id);
@@ -196,11 +196,15 @@ describe('passives — Starving Devil (Chimera stage 12), donnée réelle', () =
       buff: { type: 'BT_WG_DMG_REDUCE', value: lv('armor_common_1') },
     });
     expect(byId('armor_common_2')[0]).toMatchObject({ condition: 'ATTACKER_ELEMENT_LOSE' });
-    expect(s.entries).toHaveLength(9);
+    expect(s.entries).toHaveLength(10);
     // BT_DMG sortants du boss (4/5/6) : jamais calculés — absents, pas signalés.
     expect(byId('4')).toHaveLength(0);
-    // Boucliers/WG heal/ATK du skill d'enrage : hors périmètre, absents aussi.
-    expect(byId('common_rage_buff_atk_turn')).toHaveLength(0);
+    // ATK de l'enrage : lue seulement par un effet du héros (Thumping Odyssey).
+    expect(byId('common_rage_buff_atk_turn')[0]).toMatchObject({
+      side: 'defender',
+      rage: true,
+      buff: { stat: 'ST_ATK' },
+    });
     // Le WG_DMG_REDUCE du bouclier de rage (OWNER_HAS_BUFF) : à déclarer.
     expect(byId('4076007_15_3_1')[0]).toMatchObject({
       condition: 'OWNER_HAS_BUFF',
