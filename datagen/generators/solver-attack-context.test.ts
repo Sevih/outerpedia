@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import charactersData from '../../data/generated/damage/characters.json';
+import { scoredBossHp } from './solver-boss-targets';
 
 /** Fichier committé, sinon le build local tant que le champ n'est pas promu. */
 function load<T>(file: string, has: (data: T) => boolean): T | undefined {
@@ -182,7 +183,20 @@ it.skipIf(!bosses)('boss-targets : ATK et Effectiveness à chaque rang', () => {
 const withHp = load<Bosses>('boss-targets.json', (d) => tiersOf(d).some((t) => t.hp));
 it.skipIf(!withHp)('boss-targets : PV de combat du rang, boss seul en Singularity', () => {
   // `CCustomBossData.CalcBasicStatHp` : la largeur de la tranche du rang.
-  for (const t of tiersOf(withHp!)) expect(t.hp).toBeGreaterThanOrEqual(99999);
+  for (const b of Object.values(withHp!.modes['dimensional-singularity'].bosses)) {
+    expect(b.tiers.SSS.hp).toBe(300000);
+    expect(b.tiers.EX.hp).toBe(5000000);
+  }
   for (const b of Object.values(withHp!.modes['dimensional-singularity'].bosses))
     expect(b.enemies).toBe(1);
+});
+
+it('PV d’un boss à score : la tranche, une de moins au premier rang', () => {
+  // SingularityGradeTemplet, rangs E, E+, D, SSS et EX.
+  expect(scoredBossHp({ min: 1, max: 100000 }, true)).toBe(99999);
+  expect(scoredBossHp({ min: 100001, max: 150000 }, false)).toBe(50000);
+  expect(scoredBossHp({ min: 200001, max: 250000 }, false)).toBe(50000);
+  expect(scoredBossHp({ min: 3000001, max: 3300000 }, false)).toBe(300000);
+  expect(scoredBossHp({ min: 5000001, max: 10000000 }, false)).toBe(5000000);
+  expect(() => scoredBossHp(undefined, false)).toThrow(/tranche/);
 });

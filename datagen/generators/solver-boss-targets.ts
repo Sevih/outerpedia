@@ -20,8 +20,9 @@
  *     comparent une stat de la cible à celle du héros (`condStat` de
  *     `chaos-module-options.json`). Sans les hausses temporaires du boss (+30 % d'ATK
  *     après certains skills) ni l'effet des alliés ;
- *   - `hp` (tiers, ajout du 20/12/2026) : PV max, pour un bonus proportionnel aux PV
- *     de la cible (`gear-effects.json` › `scale`) ;
+ *   - `hp` (tiers, ajout du 20/12/2026) : PV max de combat, pour un bonus proportionnel
+ *     aux PV de la cible (`gear-effects.json` › `scale`). Boss à score : la largeur de
+ *     la tranche du rang, cf. `scoredBossHp` ;
  *   - `enemies` (ajout du 20/12/2026) : ennemis présents avec le boss, lui compris,
  *     pour `per: 'missing_enemy'` de `kitDmg` / `eeDmg` ;
  *   - taux de dégâts = 1000 ‰ + bonus du héros + `dmg` − `dmgRed`, jamais sous 300 ‰ :
@@ -237,6 +238,20 @@ export function projectPassives(
   return { passives, lost };
 }
 
+/**
+ * PV max d'un boss à score (`CCustomBossData.CalcBasicStatHp` →
+ * `CCustomBossStatValue.SetBaseValue`) : `MaxDamage` − début de tranche, sans bonus
+ * de PV (`GetFinalValue` rend la base). Le début vaut `MinDamage` au premier rang,
+ * `MinDamage` − 1 après un changement de rang (`ChangeNextLevelData`).
+ */
+export function scoredBossHp(
+  damage: { min?: number; max?: number } | undefined,
+  first: boolean,
+): number {
+  if (!damage?.min || !damage.max) throw new Error('boss-targets : rang sans tranche de dégâts');
+  return damage.max - damage.min + (first ? 0 : 1);
+}
+
 export function buildBossTargets(singularity: SingularityData): BossTargetsFile {
   const { dungeons } = buildEncounters();
   const { monsters } = buildMonsters();
@@ -315,7 +330,7 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       const own = singularityExChoice(singularity, dungeon, ref.ranks, rank)?.default;
       const exBuff = Object.entries(singularity.exBuffs ?? {}).find(([, x]) => x.option === own);
       tiers[rank] = {
-        hp: stat('hp'),
+        hp: scoredBossHp(ctx.damage, contexts.indexOf(ctx) === 0),
         atk: stat('atk'),
         eff: stat('buff_chance'),
         def: stat('def'),
