@@ -975,16 +975,22 @@ export function makeCollector(
     // ceux de l'attaque d'abord, dans leur ordre, puis ceux des passifs) : un
     // buff de passif voit tous ceux de l'attaque, un buff de l'attaque ceux
     // placés avant lui (pénétration de la transcendance de Skadi).
+    // La condition nomme un GROUPE d'effets (`ToolTipGroupTemplet`, R-269) :
+    // remplie par un buff dont le tooltip en est membre.
+    const group = row.conditionValue ?? 0;
+    const members = buffs.tooltipGroups?.[String(group)] ?? [group];
     const posedBefore = (c: string): boolean => {
-      const at = fight?.selfPosed?.get(c)?.get(row.conditionValue ?? 0);
-      if (at === undefined) return false;
+      const posed = fight?.selfPosed?.get(c);
+      const ranks = members.flatMap((m) => posed?.get(m) ?? []);
+      if (!ranks.length) return false;
+      const at = Math.min(...ranks);
       if (!isSkillStart || procCallers === undefined) return true;
       return (fight?.attackBuffs?.get(c)?.indexOf(buffId) ?? -1) > at;
     };
     const selfMet =
       !allyReceiver &&
       (condition === 'OWNER_HAS_BUFF' || condition === 'CASTER_HAS_BUFF') &&
-      (fight?.ownMarks?.has(row.conditionValue ?? 0) === true ||
+      (members.some((m) => fight?.ownMarks?.has(m) === true) ||
         (callers !== undefined && callers.every(posedBefore)));
     // `allies` : jamais appliqué au porteur — affiché inactif, pas de condition.
     const met =

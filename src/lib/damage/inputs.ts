@@ -247,6 +247,11 @@ export interface DamageBuffsData {
   /** Buffs posés par une ligne `BT_GROUP` (`Value` = id du groupe) : tous
    *  (`all`), sinon un seul, tiré au sort quand il y en a plusieurs. */
   groups?: Record<string, { buffIds: string[]; all?: boolean }>;
+  /** `ToolTipGroupTemplet` : groupe → `ToolTipID` membres, pour les groupes qui
+   *  ne se réduisent pas à leur propre id. Une condition `*_HAS_BUFF` nomme un
+   *  GROUPE : le client cherche un buff porté dont le tooltip en est membre
+   *  (R-269). Absent : chaque groupe vaut son seul id. */
+  tooltipGroups?: Record<string, number[]>;
 }
 
 // ── Miroirs minimaux d'equipment.json (la vérité : datagen/damage/equipment.ts) ──

@@ -320,3 +320,28 @@ describe('cible immunisée au débuff que le skill pose', () => {
     expect(s1(run(hard, ['t_def']))).toBeLessThan(s1(run(hard, [])));
   });
 });
+
+describe('condition *_HAS_BUFF lue par groupe d’effets (R-269)', () => {
+  // Skadi : son S3 pose Rush (tooltip 2000114) et +100 % de dégâts sous
+  // OWNER_HAS_BUFF 2000114 — un GROUPE de ToolTipGroupTemplet.
+  const s3 = (tooltipGroups?: Record<string, number[]>) => {
+    const d = { ...data, buffs: { ...data.buffs, tooltipGroups } } as DamageData;
+    return buildDamageReport(
+      {
+        id: '2000114',
+        level: 120,
+        affinityLevel: 0,
+        codexLevel: 0,
+        skillLevels: {},
+        sheet: { atk: 10000, hp: 50000 },
+      },
+      { element: 'fire', stats: { def: 2000 }, boss: true },
+      d,
+    ).slots.find((s) => s.slot === 'S3')!.report.states[0].branches[0].totalDamage;
+  };
+
+  it('remplie quand le tooltip posé est membre du groupe, pas sinon', () => {
+    expect(s3({ '2000114': [2000114] })).toBe(s3());
+    expect(s3({ '2000114': [1, 1001] })).toBeLessThan(s3());
+  });
+});
