@@ -4887,7 +4887,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_01"
     },
     "2000020": {
       "id": "2000020",
@@ -8995,7 +8996,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_01"
     },
     "2000036": {
       "id": "2000036",
@@ -17731,7 +17733,8 @@
           "level": 100,
           "buffId": "trust_level_HP_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_01"
     },
     "2000070": {
       "id": "2000070",
@@ -21583,7 +21586,8 @@
           "level": 100,
           "buffId": "trust_level_HP_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02"
     },
     "2000085": {
       "id": "2000085",
@@ -25381,7 +25385,8 @@
           "level": 100,
           "buffId": "trust_level_HP_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_01"
     },
     "2000100": {
       "id": "2000100",
@@ -25641,7 +25646,8 @@
           "level": 100,
           "buffId": "trust_level_HP_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02"
     },
     "2000101": {
       "id": "2000101",
@@ -26417,7 +26423,8 @@
           "level": 100,
           "buffId": "trust_level_HP_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_01"
     },
     "2000105": {
       "id": "2000105",
@@ -27441,7 +27448,8 @@
           "level": 100,
           "buffId": "trust_level_HP_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_01"
     },
     "2000109": {
       "id": "2000109",
@@ -27697,7 +27705,8 @@
           "level": 100,
           "buffId": "trust_level_HP_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02"
     },
     "2000110": {
       "id": "2000110",
@@ -27957,7 +27966,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02"
     },
     "2000111": {
       "id": "2000111",
@@ -28213,7 +28223,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02"
     },
     "2000112": {
       "id": "2000112",
@@ -28981,7 +28992,8 @@
           "level": 100,
           "buffId": "trust_level_HP_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02"
     },
     "2000116": {
       "id": "2000116",
@@ -29749,7 +29761,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_01"
     },
     "2000119": {
       "id": "2000119",
@@ -30005,7 +30018,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02"
     },
     "2000121": {
       "id": "2000121",
@@ -30261,7 +30275,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02"
     },
     "2000122": {
       "id": "2000122",
@@ -30517,7 +30532,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_01"
     },
     "2000123": {
       "id": "2000123",
@@ -31029,7 +31045,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02"
     },
     "2000125": {
       "id": "2000125",
@@ -31541,7 +31558,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02"
     },
     "2700003": {
       "id": "2700003",
@@ -32047,7 +32065,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_01"
     },
     "2700021": {
       "id": "2700021",
@@ -32563,7 +32582,8 @@
           "level": 100,
           "buffId": "trust_level_ATK_5"
         }
-      ]
+      ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_01"
     },
     "2700037": {
       "id": "2700037",
@@ -33318,6 +33338,7 @@
           "buffId": "trust_level_ATK_5"
         }
       ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02",
       "baseId": "2000119",
       "changeType": "ON_ACTIVE_SKILL_2"
     },
@@ -33576,6 +33597,7 @@
           "buffId": "trust_level_ATK_5"
         }
       ],
+      "dailyGiftBuffId": "Interacion_DMG_Boost_02",
       "baseId": "2000129",
       "changeType": "ON_DIE"
     }

@@ -203,6 +203,7 @@ export function collectBuffRefs(
   };
   for (const s of Object.values(characters.skills))
     for (const l of s.levels) for (const b of l.buffIds) add(b);
+  for (const c of Object.values(characters.characters)) add(c.dailyGiftBuffId);
   for (const s of Object.values(targets.skills))
     for (const l of s.levels) for (const b of l.buffIds) add(b);
   for (const t of Object.values(targets.targets))

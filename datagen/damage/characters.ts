@@ -41,6 +41,10 @@
  * prend les siennes, celles de son origine (`CharacterFusionTemplet`) s'il
  * n'en a pas. Une chaîne par perso au 15/10/2026 : PV, ATK OU DEF.
  *
+ * Gift Infusion (`dailyGiftBuffId`) : le buff que le perso choisi du jour porte
+ * en PvE, hors fiche. Le client lit la PREMIÈRE ligne `EmotionConnectTemplet` du
+ * perso (`CSkillManager.SetDailyGiftBuffTempletList`).
+ *
  * FORMES DE COMBAT (`forms`) : la forme que le jeu met à la place du perso en
  * combat (`lib/character-forms.ts`) — Demiurge Luna 2000119 → 2000120, Demiurge
  * Saeran 2000129 → 2000130. Mêmes champs qu'un perso, dans une table À PART :
@@ -171,6 +175,8 @@ export interface DamageCharacter {
   skills: { slot: number; id: string }[];
   /** Chaîne d'affinité du perso (cf. l'en-tête) — absente : aucune ligne. */
   trust?: DamageTrustLine[];
+  /** Buff de Gift Infusion (cf. l'en-tête) — absent : le perso n'en a pas. */
+  dailyGiftBuffId?: string;
 }
 
 /** Une forme de combat : elle remplace `baseId` (cf. l'en-tête). */
@@ -311,6 +317,12 @@ export function buildDamageCharacters(): DamageCharactersData {
     return lines.sort((a, b) => a.level - b.level || ord(a.buffId, b.buffId));
   };
 
+  // Gift Infusion : première ligne de chaque perso.
+  const dailyGiftOf = new Map<string, string>();
+  for (const r of loadTable('EmotionConnectTemplet'))
+    if (r.CharacterID && r.BuffID && !dailyGiftOf.has(r.CharacterID))
+      dailyGiftOf.set(r.CharacterID, r.BuffID);
+
   // PORTEUR de chaque skill (id + `ModelID`, cf. clips.ts) : un skill à hits
   // porté par des persos d'animators différents n'a pas d'animator unique —
   // la donnée le dira, jamais un choix silencieux.
@@ -449,6 +461,8 @@ export function buildDamageCharacters(): DamageCharactersData {
     const origin = fusionOrigin.get(c.ID);
     if (!trust.length && origin !== undefined) trust = trustLinesOf(origin);
 
+    const dailyGiftBuffId = dailyGiftOf.get(form?.baseId ?? c.ID);
+
     const entry: DamageCharacter = {
       id: c.ID,
       element: c.Element ?? '',
@@ -460,6 +474,7 @@ export function buildDamageCharacters(): DamageCharactersData {
       evolution,
       skills: charSkills,
       ...(trust.length ? { trust } : {}),
+      ...(dailyGiftBuffId ? { dailyGiftBuffId } : {}),
     };
     if (form) forms[c.ID] = { ...entry, ...form };
     else characters[c.ID] = entry;

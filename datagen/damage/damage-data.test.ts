@@ -298,6 +298,29 @@ describe('damage/characters.json — affinité par perso (revue H1, 15/10/2026)'
     expect(bad).toEqual([]);
   });
 
+  it('Gift Infusion : +40 % ou +20 % de DMG Increase, la forme garde celui de sa base', () => {
+    const value = (id: string): number | undefined => {
+      const buff = buffsFile.buffs[characters[id].dailyGiftBuffId ?? '']?.[0];
+      if (buff)
+        expect(buff).toMatchObject({
+          type: 'BT_STAT_PREMIUM',
+          stat: 'ST_DMG_BOOST',
+          targetType: 'ME',
+        });
+      return buff?.value;
+    };
+    // Iota, Core Fusion Rin, Demiurge Saeran ; Sterope n'en a pas.
+    expect(['2000069', '2700019', '2000129', '2000057'].map(value)).toEqual([
+      400,
+      400,
+      200,
+      undefined,
+    ]);
+    for (const c of Object.values(characters))
+      if (c.dailyGiftBuffId) expect(value(c.id), c.id).toBeGreaterThan(0);
+    expect(forms['2000130'].dailyGiftBuffId).toBe(characters['2000129'].dailyGiftBuffId);
+  });
+
   it('Snow PV, Snow fusionné ATK ; les fusionnés du calculateur ont leur chaîne', () => {
     expect(statOf('2000003')).toEqual(new Set(['ST_HP']));
     expect(statOf('2700003')).toEqual(new Set(['ST_ATK']));
