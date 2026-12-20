@@ -45248,6 +45248,7 @@
         "createType": "ON_TURN_END_DEFENDER",
         "conditionType": "CASTER_STACK_OVER",
         "conditionValue": 2000124,
+        "conditionValue2": 5,
         "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
@@ -45266,6 +45267,7 @@
         "createType": "PASSIVE",
         "conditionType": "CASTER_STACK_OVER",
         "conditionValue": 2000124,
+        "conditionValue2": 10,
         "turnDuration": -1,
         "isIdOverlap": true,
         "isTypeOverlap": true,
@@ -45358,6 +45360,7 @@
         "createType": "SKILL_FINISH",
         "conditionType": "CASTER_STACK_OVER",
         "conditionValue": 2000124,
+        "conditionValue2": 5,
         "removeType": "IMMEDIATELY",
         "additiveAttack": true,
         "isEquip": true
@@ -45377,6 +45380,7 @@
         "createType": "SKILL_FINISH",
         "conditionType": "CASTER_STACK_OVER",
         "conditionValue": 2000124,
+        "conditionValue2": 10,
         "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
@@ -45489,6 +45493,7 @@
         "createType": "SKILL_START",
         "conditionType": "CASTER_STACK_OVER",
         "conditionValue": 2000124,
+        "conditionValue2": 5,
         "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
@@ -45506,6 +45511,7 @@
         "createType": "PASSIVE",
         "conditionType": "CASTER_STACK_OVER",
         "conditionValue": 2000124,
+        "conditionValue2": 10,
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true
@@ -45699,6 +45705,7 @@
         "createType": "PASSIVE",
         "conditionType": "CASTER_STACK_OVER",
         "conditionValue": 2000125,
+        "conditionValue2": 10,
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true
@@ -45775,6 +45782,7 @@
         "createType": "SKILL_FINISH",
         "conditionType": "CASTER_STACK_OVER",
         "conditionValue": 2000125,
+        "conditionValue2": 5,
         "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
@@ -45793,6 +45801,7 @@
         "createType": "PASSIVE",
         "conditionType": "CASTER_STACK_OVER",
         "conditionValue": 2000125,
+        "conditionValue2": 10,
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true
@@ -164386,6 +164395,7 @@
         "createType": "SKILL_FINISH",
         "conditionType": "CASTER_STACK_OVER",
         "conditionValue": 2000124,
+        "conditionValue2": 10,
         "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
@@ -164456,6 +164466,7 @@
         "createType": "PASSIVE",
         "conditionType": "CASTER_STACK_OVER",
         "conditionValue": 2000125,
+        "conditionValue2": 10,
         "turnDuration": -1,
         "additiveAttack": true
       }

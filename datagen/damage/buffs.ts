@@ -48,6 +48,9 @@ export interface DamageBuffLevel {
   createType?: string;
   conditionType?: string;
   conditionValue?: number;
+  /** Second seuil : nombre de stacks de `CASTER_STACK_OVER`, dont
+   *  `conditionValue` est l'effet compté. */
+  conditionValue2?: number;
   startCool?: number;
   cool?: number;
   turnDuration?: number;
@@ -118,6 +121,7 @@ function buffLevel(r: Row): DamageBuffLevel {
       'conditionValue',
       num(r.BuffConditionValue),
     ),
+    ...opt(num(r.BuffConditionValue2) !== 0, 'conditionValue2', num(r.BuffConditionValue2)),
     ...opt(num(r.BuffStartCool) !== 0, 'startCool', num(r.BuffStartCool)),
     ...opt(num(r.BuffCool) !== 0, 'cool', num(r.BuffCool)),
     ...opt(num(r.TurnDuration) !== 0, 'turnDuration', num(r.TurnDuration)),
