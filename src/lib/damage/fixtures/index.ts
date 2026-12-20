@@ -52,6 +52,8 @@ import hdianneHarshnaDplusplusS1 from './hdianne-harshna-dplusplus-s1-crit.json'
 import hdianneVieES3 from './hdianne-vie-e-s3.json';
 import hdianneVieEplusplusS2b2 from './hdianne-vie-eplusplus-s2b2-crit.json';
 import hdianneVieCplusplusS1 from './hdianne-vie-cplusplus-s1-crit.json';
+import hdianneChimeraES3 from './hdianne-chimera-e-s3-crit.json';
+import hdianneUrdES3 from './hdianne-urd-e-s3-crit.json';
 import francescaS3 from './francesca-s3.json';
 import francescaS2crit from './francesca-s2-crit.json';
 import francescaS2 from './francesca-s2.json';
@@ -144,6 +146,10 @@ export const FIXTURES: DamageFixture[] = [
   hdianneVieES3 as DamageFixture,
   hdianneVieEplusplusS2b2 as DamageFixture,
   hdianneVieCplusplusS1 as DamageFixture,
+  // S3 en ouverture (21/12/2026) : quirk 53 contre Chimera (Terre) ; contre
+  // Urd, son +10 % par buff porté par l'attaquant lit les buffs vus (ob).
+  hdianneChimeraES3 as DamageFixture,
+  hdianneUrdES3 as DamageFixture,
   // Francesca (22/08/2026) — condition d'état TARGET_HAS_BUFF déclarée
   // (coche 2000015_3 : S3 exact AVEC, faux SANS) et étanchéité des callers
   // (la coche du S3 ne fuit pas sur le S2).
