@@ -1402,6 +1402,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       module: t('page.equipment.kind.module'),
       prisms: t('equip.chaos.prisms'),
       infusion: t(k('gift_infusion')),
+      infusionTeam: t(k('gift_infusion_team')),
       ascension: `${t('equip.detail.ascension')} +15`,
       weapon: t('page.equipment.kind.weapon'),
       accessory: t(k('equipment.accessory')),

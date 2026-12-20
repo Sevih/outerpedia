@@ -221,6 +221,9 @@ export interface GearPassivesInfo {
   /** Buffs permanents du porteur que le jeu COMPTE (`GetBuffCount`) sans leur
    *  donner d'icône : le joueur ne peut pas les voir, donc pas les saisir. */
   hiddenBuffs?: string[];
+  /** Premiums que le porteur donne à toute l'équipe (`MY_TEAM`) : déjà dans sa
+   *  fiche, mais que la Gift Infusion lui compte deux fois. */
+  teamPremium?: { sourceId: string; buffId: string; row: DataBuffLevel }[];
   entries: GearPassiveApplied[];
   dynamic: GearDynamicEntry[];
   /** Taux premium par stat, déjà dans la fiche — cf. `GearPremiumEntry`. */
@@ -825,6 +828,7 @@ export function makeCollector(
         });
         return;
       }
+      if (tgt === 'MY_TEAM') (info.teamPremium ??= []).push({ sourceId, buffId, row });
       if (row.applyingType === 'OAT_RATE' && row.stat !== undefined) {
         info.premium.push({ source, sourceId, buffId, stat: row.stat, valueRate: row.value ?? 0 });
       }

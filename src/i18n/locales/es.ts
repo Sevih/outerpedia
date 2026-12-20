@@ -752,6 +752,8 @@ const es: Record<TranslationKey, string> = {
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': 'Don personal',
   'tools.damage-calculator.gift_infusion': 'Infusión de Regalo',
+  'tools.damage-calculator.gift_infusion_team':
+    'Las bonificaciones de estadísticas que este héroe da al equipo (talismán, trascendencia, EE) cuentan dos veces para él.',
   'tools.damage-calculator.transformed': 'Tras la transformación',
   'tools.damage-calculator.equipment.title': 'Pasivas de equipo',
   'tools.damage-calculator.equipment.empty': 'Vacío — haz clic para elegir',

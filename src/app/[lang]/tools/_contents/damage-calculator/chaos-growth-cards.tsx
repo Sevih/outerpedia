@@ -65,7 +65,10 @@ export function ChaosGrowthCards({
                 onChange={() => onChange({ ...pick, infusion: !pick.infusion })}
                 className="accent-accent h-3.5 w-3.5 cursor-pointer"
               />
-              {L.infusion} · {infusion}
+              <span>
+                {L.infusion} · {infusion}
+                <span className="text-content-subtle block">{L.infusionTeam}</span>
+              </span>
             </label>
           )}
         </div>

@@ -746,6 +746,8 @@ const en = {
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': 'Personal Gift',
   'tools.damage-calculator.gift_infusion': 'Gift Infusion',
+  'tools.damage-calculator.gift_infusion_team':
+    'The team stat bonuses this hero gives (talisman, transcendence, EE) count twice for them.',
   'tools.damage-calculator.transformed': 'Transformed',
   'tools.damage-calculator.equipment.title': 'Equipment passives',
   'tools.damage-calculator.equipment.empty': 'Empty — click to pick',

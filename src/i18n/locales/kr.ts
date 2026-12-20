@@ -719,6 +719,8 @@ const kr: Record<TranslationKey, string> = {
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': '퍼스널 기프트',
   'tools.damage-calculator.gift_infusion': '기프트 주입',
+  'tools.damage-calculator.gift_infusion_team':
+    '이 캐릭터가 아군 전체에게 주는 능력치 보너스(탈리스만·초월·전용장비)는 본인에게 두 번 적용됩니다.',
   'tools.damage-calculator.transformed': '변신 후',
   'tools.damage-calculator.equipment.title': '장비 패시브',
   'tools.damage-calculator.equipment.empty': '비어있음 — 클릭하여 선택',

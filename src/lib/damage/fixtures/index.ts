@@ -11,6 +11,9 @@ import type { DamageFixture } from '../harness';
 import skadiHarshnaS3 from './skadi-harshna-s3.json';
 import skadiHarshnaCplusplusS1 from './skadi-harshna-cplusplus-s1.json';
 import skadiHarshnaAS1 from './skadi-harshna-a-s1.json';
+import skadiInfusionS3 from './skadi-harshna-infusion-s3.json';
+import skadiInfusionBS1 from './skadi-harshna-infusion-b-s1.json';
+import skadiInfusionAS1 from './skadi-harshna-infusion-a-s1.json';
 import valentineRhona from './valentine-rhona.json';
 import noaRhona from './noa-rhona.json';
 import noaChimera from './noa-chimera.json';
@@ -94,6 +97,10 @@ export const FIXTURES: DamageFixture[] = [
   skadiHarshnaS3 as DamageFixture,
   skadiHarshnaCplusplusS1 as DamageFixture,
   skadiHarshnaAS1 as DamageFixture,
+  // La même après Gift Infusion : ses bonus d'équipe comptent deux fois.
+  skadiInfusionS3 as DamageFixture,
+  skadiInfusionBS1 as DamageFixture,
+  skadiInfusionAS1 as DamageFixture,
   // Captures du 19/08/2026 (Sevih) — compteurs § 9.1 : débuffs de la cible
   // validés à dd=1 (S2) et dd=3 (S3) chez Eris ; scaling vitesse du burst de
   // H. Dianne (le S2b1 ne lit PAS le compteur de buffs d'équipe).

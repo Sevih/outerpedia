@@ -729,6 +729,8 @@ const jp: Record<TranslationKey, string> = {
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': 'パーソナルギフト',
   'tools.damage-calculator.gift_infusion': 'ギフト注入',
+  'tools.damage-calculator.gift_infusion_team':
+    'このキャラクターが味方全体に与えるステータス上昇（タリスマン・超越・専用装備）は、本人には2回分適用されます。',
   'tools.damage-calculator.transformed': '変身後',
   'tools.damage-calculator.equipment.title': '装備パッシブ',
   'tools.damage-calculator.equipment.empty': '未装備 — クリックで選択',

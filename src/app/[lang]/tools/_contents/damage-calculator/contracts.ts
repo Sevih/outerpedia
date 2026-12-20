@@ -385,6 +385,7 @@ export interface DcLabels {
     module: string;
     prisms: string;
     infusion: string;
+    infusionTeam: string;
     ascension: string;
     weapon: string;
     accessory: string;

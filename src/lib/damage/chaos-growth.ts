@@ -146,3 +146,30 @@ export function resolveChaosGrowth(
   }
   return info;
 }
+
+/**
+ * Le héros infusé compte DEUX FOIS les bonus de stats qu'il donne à l'équipe
+ * (stat principale du talisman, transcendance, EE) ; ses alliés, une seule.
+ * Mesuré le 20/12/2026 sur Skadi : 62 042 PV en combat sans infusion, 67 353
+ * avec. Sans doute un oubli du jeu : s'il le corrige, retirer cette fonction et
+ * son appel suffit.
+ */
+export function addInfusedTeamBonuses(
+  info: GearPassivesInfo,
+  wearer: readonly (GearPassivesInfo | undefined)[],
+): void {
+  for (const { sourceId, buffId, row } of wearer.flatMap((i) => i?.teamPremium ?? []))
+    info.entries.push({
+      source: 'infusion',
+      sourceId,
+      buffId,
+      side: 'attacker',
+      buff: {
+        type: 'BT_STAT',
+        stat: row.stat,
+        applyingType: row.applyingType,
+        value: row.value,
+      },
+      active: true,
+    });
+}

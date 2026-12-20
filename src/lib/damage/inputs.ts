@@ -36,7 +36,12 @@ import {
   STAT_ENHANCE_TYPES,
   type ActiveBuff,
 } from './aggregate';
-import { resolveChaosGrowth, type ChaosGrowthInput, PRISM_CONTENT } from './chaos-growth';
+import {
+  addInfusedTeamBonuses,
+  resolveChaosGrowth,
+  type ChaosGrowthInput,
+  PRISM_CONTENT,
+} from './chaos-growth';
 import { calcBaseStat } from './formula';
 import {
   ADDITIVE_ATTACK_TYPE,
@@ -1323,6 +1328,8 @@ export function buildDamageReport(
         fight,
       )
     : undefined;
+  if (chaosPassives && attacker.chaos?.infusion && char.dailyGiftBuffId !== undefined)
+    addInfusedTeamBonuses(chaosPassives, [gearPassives, kitPassives, quirkPassives]);
   const chaosBuffs = (side: 'attacker' | 'defender'): ActiveBuff[] =>
     (chaosPassives?.entries ?? [])
       .filter((e) => scenarioSide(e, side) && e.active && !e.callers)

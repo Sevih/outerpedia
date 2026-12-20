@@ -707,6 +707,8 @@ const zh: Record<TranslationKey, string> = {
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': '个人天赋',
   'tools.damage-calculator.gift_infusion': '礼物注入',
+  'tools.damage-calculator.gift_infusion_team':
+    '该角色提供给全队的属性加成（护身符、超越、专属装备）对其自身会计算两次。',
   'tools.damage-calculator.transformed': '变身后',
   'tools.damage-calculator.equipment.title': '装备被动',
   'tools.damage-calculator.equipment.empty': '空 —— 点击选择',
