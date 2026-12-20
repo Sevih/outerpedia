@@ -1,5 +1,5 @@
 /**
- * Générateur SOLVER — `team-bosses.json` : les boss des quatre modes de l'écran
+ * Générateur SOLVER — `team-bosses.json` : les boss des cinq modes de l'écran
  * Teams de gear-solver (mode › boss › teams), et leurs fenêtres d'ouverture pour
  * le badge « Live now ». Ajout du 16/12/2026, `schema` inchangé (fichier
  * facultatif côté gear-solver : sans lui, l'écran n'a pas de boss).
@@ -17,7 +17,9 @@
  *     fenêtre par JOUR de combat (`singularityBossWindows`) ;
  *   - Chaos Rift : un boss par donjon (le monstre `*_BOSS_*` qu'il fait
  *     apparaître), image du bouton du donjon ; tirage aléatoire à chaque run,
- *     donc `windows: []`.
+ *     donc `windows: []` ;
+ *   - Pursuit Operation (ajout 20/12/2026) : un boss par groupe de difficultés
+ *     (`IrregularChaseTemplet.GroupID`), ouvert à la demande, donc `windows: []`.
  *
  * `lineups` (ajout 20/12/2026) : nomme le boss d'une équipe ENREGISTRÉE en jeu
  * (Lineup Record). Le jeu ne garde qu'un numéro par équipe, propre au mode :
@@ -28,10 +30,10 @@
  *     Sentinel (55100001…) désigne celui de Harshna sur ses saisons récentes ;
  *   - `guildRaid` : `GuildRaidGradeID` ; le grade dit le raid, le boss affronté
  *     (principal ou secondaire) et son palier ;
- *   - `pursuit` : `IrregularChaseTemplet.ID`, qui n'est pas un mode de l'écran
- *     Teams ; nom du donjon, difficulté comprise, comme le titre du jeu. Élément
- *     et portrait du monstre que le donjon fait apparaître : `BossID` de la table
- *     est le modèle d'affichage, d'un autre élément.
+ *   - `pursuit` : `IrregularChaseTemplet.ID` ; nom du donjon, difficulté
+ *     comprise, comme le titre du jeu. Élément et portrait du monstre que le
+ *     donjon fait apparaître : `BossID` de la table est le modèle d'affichage,
+ *     d'un autre élément.
  * `boss` = `id` d'un boss du mode ; un numéro sans boss jette.
  *
  * Images : chemins sous `images/` sans extension (`<R2>/images/<chemin>.webp`).
@@ -67,10 +69,11 @@ export interface TeamBoss {
   windows: TeamBossWindow[];
 }
 
-export type TeamBossModeId = 'world-boss' | 'guild-raid' | 'chaos-rift' | 'dimensional-singularity';
+export type TeamBossModeId =
+  'world-boss' | 'guild-raid' | 'chaos-rift' | 'dimensional-singularity' | 'pursuit-operation';
 
 export interface TeamBossMode {
-  /** Slug de la catégorie de guides du site. */
+  /** Slug de la catégorie de guides du site ; Pursuit Operation n'en est qu'une partie. */
   id: TeamBossModeId;
   name: string;
   /** Chemin sous `images/`, sans extension (icône de catégorie du site). */
@@ -86,7 +89,7 @@ export interface TeamBossLineups {
   /** `name` = boss affronté, `boss` = le raid. */
   guildRaid: Record<string, { boss: string; name: string; grade: number }>;
   /** `image` : chemin sous `images/`, sans extension. */
-  pursuit: Record<string, { name: string; element: string; image: string }>;
+  pursuit: Record<string, { boss: string; name: string; element: string; image: string }>;
 }
 
 export interface TeamBossesFile {
@@ -102,6 +105,10 @@ const MODES: Record<TeamBossModeId, { name: string; icon: string }> = {
   'dimensional-singularity': {
     name: 'Dimensional Singularity',
     icon: 'ui/guides/CM_Gate_Icon_Monad',
+  },
+  'pursuit-operation': {
+    name: 'Pursuit Operation',
+    icon: 'ui/guides/CM_Irregular_Infiltrate',
   },
 };
 
@@ -285,15 +292,6 @@ export function buildTeamBosses(inputs: {
       };
     });
 
-  const missing = [...wb.values(), ...gr.values(), ...ds.values(), ...cr].filter(
-    (b) => !b.name || !b.image,
-  );
-  if (missing.length) {
-    throw new Error(
-      `team-bosses : boss sans nom ou sans image — ${missing.map((b) => b.id).join(', ')}`,
-    );
-  }
-
   // ---- Équipes enregistrées en jeu ----
   const bossOfDungeon = (dungeonId: string): string => {
     const spawned = dungeonSpawnedMonsters(dungeonById.get(dungeonId), spawnsByGroup);
@@ -333,13 +331,35 @@ export function buildTeamBosses(inputs: {
       name: lineupMonsters[bossOfDungeon(g.BossDungeonID ?? '')]?.name.en ?? '',
       grade: num(g.Grade),
     };
+  const po = new Map<string, TeamBoss>();
   for (const c of chases) {
     const monster = lineupMonsters[bossOfDungeon(c.DungeonID ?? '')];
+    const id = c.GroupID ?? '';
+    const boss: TeamBoss = {
+      id,
+      name: monster?.name.en ?? '',
+      ...(monster?.element ? { element: monster.element } : {}),
+      image: monster ? `ui/boss/MT_${monster.icon}` : '',
+      windows: [],
+    };
+    const known = po.get(id);
+    if (known && (known.name !== boss.name || known.element !== boss.element))
+      throw new Error(`team-bosses : groupe Pursuit Operation ${id} à deux boss`);
+    if (!known) po.set(id, boss);
     lineups.pursuit[c.ID] = {
+      boss: id,
       name: resolveText(sys, dungeonById.get(c.DungeonID ?? '')?.NameID ?? '').en,
       element: monster?.element ?? '',
       image: monster ? `ui/boss/MT_${monster.icon}` : '',
     };
+  }
+  const missing = [...wb.values(), ...gr.values(), ...ds.values(), ...cr, ...po.values()].filter(
+    (b) => !b.id || !b.name || !b.image,
+  );
+  if (missing.length) {
+    throw new Error(
+      `team-bosses : boss sans nom ou sans image — ${missing.map((b) => b.id).join(', ')}`,
+    );
   }
   const orphans = [
     ...Object.entries(lineups.singularity).filter(([, l]) => !ds.has(l.boss)),
@@ -366,6 +386,7 @@ export function buildTeamBosses(inputs: {
         'dimensional-singularity',
         [...ds.values()].sort((a, b) => a.id.localeCompare(b.id)),
       ),
+      mode('pursuit-operation', [...po.values()]),
     ],
     lineups,
   };

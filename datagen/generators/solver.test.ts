@@ -651,7 +651,7 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
           singularity: { rec: { obj: { boss: '*' } } },
           worldBoss: { rec: { obj: { boss: '*', league: '*' } } },
           guildRaid: { rec: { obj: { boss: '*', name: '*', grade: '*' } } },
-          pursuit: { rec: { obj: { name: '*', element: '*', image: '*' } } },
+          pursuit: { rec: { obj: { name: '*', element: '*', image: '*' }, opt: { boss: '*' } } },
         },
       },
     },

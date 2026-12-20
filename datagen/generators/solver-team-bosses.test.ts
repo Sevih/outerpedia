@@ -128,7 +128,7 @@ describe('worldBossLineups — boss et ligue par donjon', () => {
 describe('team-bosses.json — invariants (dès sa promotion)', () => {
   const path = resolve('data/generated/solver/team-bosses.json');
   it.runIf(existsSync(path))(
-    'quatre modes, ids uniques par mode, images et fenêtres bien formées',
+    'modes attendus, ids uniques par mode, images et fenêtres bien formées',
     () => {
       const file = JSON.parse(readFileSync(path, 'utf8')) as TeamBossesFile;
       expect(file.modes.map((m) => m.id)).toEqual([
@@ -136,6 +136,8 @@ describe('team-bosses.json — invariants (dès sa promotion)', () => {
         'guild-raid',
         'chaos-rift',
         'dimensional-singularity',
+        // Ajout 20/12/2026, absent du fichier promu avant.
+        ...(file.modes.length > 4 ? ['pursuit-operation'] : []),
       ]);
       const bad: string[] = [];
       for (const m of file.modes) {
@@ -158,11 +160,13 @@ describe('team-bosses.json — invariants (dès sa promotion)', () => {
         singularity: 'dimensional-singularity',
         worldBoss: 'world-boss',
         guildRaid: 'guild-raid',
+        pursuit: 'pursuit-operation',
       } as const;
-      for (const key of ['singularity', 'worldBoss', 'guildRaid'] as const) {
+      for (const key of ['singularity', 'worldBoss', 'guildRaid', 'pursuit'] as const) {
         const ids = new Set(file.modes.find((m) => m.id === modeOf[key])?.bosses.map((b) => b.id));
         for (const [id, l] of Object.entries(lineups?.[key] ?? {}))
-          if (!ids.has(l.boss)) bad.push(`lineups/${key}/${id} : boss ${l.boss} hors du mode`);
+          if (l.boss !== undefined && !ids.has(l.boss))
+            bad.push(`lineups/${key}/${id} : boss ${l.boss} hors du mode`);
       }
       expect(bad).toEqual([]);
     },
