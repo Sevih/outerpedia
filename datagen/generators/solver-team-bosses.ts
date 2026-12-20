@@ -89,7 +89,10 @@ export interface TeamBossLineups {
   /** `name` = boss affronté, `boss` = le raid. */
   guildRaid: Record<string, { boss: string; name: string; grade: number }>;
   /** `image` : chemin sous `images/`, sans extension. */
-  pursuit: Record<string, { boss: string; name: string; element: string; image: string }>;
+  pursuit: Record<
+    string,
+    { boss: string; difficulty: string; name: string; element: string; image: string }
+  >;
 }
 
 export interface TeamBossesFile {
@@ -110,6 +113,13 @@ const MODES: Record<TeamBossModeId, { name: string; icon: string }> = {
     name: 'Pursuit Operation',
     icon: 'ui/guides/CM_Irregular_Infiltrate',
   },
+};
+
+/** Nom des difficultés de Pursuit Operation (`DungeonDifficult`). */
+const PURSUIT_DIFFICULTY: Record<string, string> = {
+  '1': 'SYS_DUNGEON_DIFFICULTY_NORMAL',
+  '2': 'SYS_DUNGEON_DIFFICULTY_HARD',
+  '3': 'SYS_TAP_DIFFICULTY_VERY_HARD',
 };
 
 /** Semaines de rotation Singularity déroulées depuis l'ancre (deux ans). */
@@ -348,6 +358,7 @@ export function buildTeamBosses(inputs: {
     if (!known) po.set(id, boss);
     lineups.pursuit[c.ID] = {
       boss: id,
+      difficulty: resolveText(sys, PURSUIT_DIFFICULTY[c.DungeonDifficult ?? ''] ?? '').en,
       name: resolveText(sys, dungeonById.get(c.DungeonID ?? '')?.NameID ?? '').en,
       element: monster?.element ?? '',
       image: monster ? `ui/boss/MT_${monster.icon}` : '',
@@ -365,7 +376,9 @@ export function buildTeamBosses(inputs: {
     ...Object.entries(lineups.singularity).filter(([, l]) => !ds.has(l.boss)),
     ...Object.entries(lineups.worldBoss).filter(([, l]) => !wb.has(l.boss) || !l.league),
     ...Object.entries(lineups.guildRaid).filter(([, l]) => !gr.has(l.boss) || !l.name || !l.grade),
-    ...Object.entries(lineups.pursuit).filter(([, l]) => !l.name || !l.element || !l.image),
+    ...Object.entries(lineups.pursuit).filter(
+      ([, l]) => !l.difficulty || !l.name.endsWith(`(${l.difficulty})`) || !l.element || !l.image,
+    ),
   ];
   if (orphans.length)
     throw new Error(
