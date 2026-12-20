@@ -152,11 +152,14 @@ function run(data: DamageData, s: Scn): DamageReportResult {
     { targetsHit: 1 },
   );
 }
-/** Dégâts critiques par ligne du rapport (premier état). */
-function crits(r: DamageReportResult): Map<string, number> {
+/** Dégâts par ligne du rapport (premier état), critiques sauf demande contraire. */
+function crits(
+  r: DamageReportResult,
+  branch: 'critical' | 'normal' = 'critical',
+): Map<string, number> {
   const out = new Map<string, number>();
   for (const s of r.slots) {
-    const b = s.report.states[0]?.branches.find((x) => x.branch === 'critical');
+    const b = s.report.states[0]?.branches.find((x) => x.branch === branch);
     if (b) out.set(`${s.slot}${s.burst ? `b${s.burst}` : ''}`, b.totalDamage);
     for (const d of s.dots ?? []) out.set(`${s.slot}:${d.buffId}`, d.damagePerTick);
   }
@@ -1032,7 +1035,18 @@ for (const mid of monsters.keys()) {
 
 // ── 3 bis. Buffs du CONTENU (jamais transmis au moteur) ─────────────────────
 
-const content: { mode: string; what: string; before: number; after: number; note: string }[] = [];
+const content: {
+  mode: string;
+  what: string;
+  before: number;
+  after: number;
+  /** Les mêmes, sur un coup NON critique : le plancher est atteint de moins haut. */
+  beforeNormal: number;
+  afterNormal: number;
+  note: string;
+}[] = [];
+const mainHit = (r: DamageReportResult, branch: 'critical' | 'normal'): number =>
+  crits(r, branch).get('S3') ?? crits(r, branch).get('S1') ?? 0;
 {
   const buffs = DATA.buffs.buffs;
   const sample = (
@@ -1118,8 +1132,10 @@ const content: { mode: string; what: string; before: number; after: number; note
       content.push({
         mode,
         what: `${label}, ${rel}`,
-        before: crits(b).get('S3') ?? crits(b).get('S1') ?? 0,
-        after: crits(a).get('S3') ?? crits(a).get('S1') ?? 0,
+        before: mainHit(b, 'critical'),
+        after: mainHit(a, 'critical'),
+        beforeNormal: mainHit(b, 'normal'),
+        afterNormal: mainHit(a, 'normal'),
         note: ids.join(' '),
       });
     }

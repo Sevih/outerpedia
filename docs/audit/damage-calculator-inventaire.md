@@ -10,11 +10,12 @@
 ## En bref
 
 - **Les objets déjà dans nos données sont bien couverts** : sur 303 entrées (armes,
-  accessoires, talismans, sets, EE), 44 ont un effet sur les dégâts que le moteur ne
+  accessoires, talismans, sets, EE), 41 ont un effet sur les dégâts que le moteur ne
   compte pas.
 - **Le plus gros trou est le contenu, pas les objets.** Les réductions de dégâts
   de Singularity, de Story Very Hard et du Chaos Rift n'arrivent jamais au moteur :
-  il affiche **3 à 25 fois trop**.
+  il affiche **3 à 25 fois trop sur un coup critique** de la fiche de référence
+  (230 % de dégâts critiques), et de 1 à 8 fois trop sur un coup non critique.
 - **Deux familles d'objets manquent en entier** : le bonus obtenu au +15 (arme et
   accessoire, jusqu'à +40 % de dégâts par pièce) et les pièces Chaos (+16 à +32 %).
 - **La case « break » ne fait que la moitié du travail** : elle active nos bonus
@@ -59,7 +60,7 @@ Chaque objet est rangé dans sa case la moins bonne.
 | Talismans           |    15 |           0 |               1 |              0 |                        0 |                        14 |
 | Sets, 2 pièces      |    21 |           0 |               3 |          **1** |                        0 |                        17 |
 | Sets, 4 pièces      |    21 |           0 |               3 |          **3** |                        0 |                        15 |
-| EE +10              |   132 |          57 |              23 |         **27** |                        1 |                        24 |
+| EE +10              |   132 |          60 |              23 |         **24** |                        1 |                        24 |
 | Bonus +15 offensifs |     8 |           0 |               0 |          **7** |                        0 |    1 (déjà dans la fiche) |
 | Réacteurs Chaos     |    10 |           0 |               0 |          **5** |                        0 |                         5 |
 | Modules Chaos       |    20 |           0 |               0 |          **7** |                 1 chaîne |                        12 |
@@ -78,8 +79,8 @@ Chaque objet est rangé dans sa case la moins bonne.
 | Groupes de buffs                                            | EE de Lisha, Noa, Maxwell, Adelie                                                                                                                                                                     | non chiffré                                                 | datagen : sortir les membres des groupes                                                                                    |
 
 À part : 32 EE baissent la RES de la cible pour un élément donné. Cela ne change
-aucun montant, seulement la chance de poser un DoT. L'ajout des PV pour Veronica et
-de la VIT pour Laine et Fatal est déjà fait côté datagen et n'est pas repris ici.
+aucun montant, seulement la chance de poser un DoT. Les PV pour Veronica et
+la VIT pour Laine et Fatal sont demandés depuis le 20/12 : ces trois EE sont comptés.
 
 ## 2. Kits des héros
 
@@ -114,13 +115,17 @@ Irregular, événements, tours difficiles, Origin Very Hard).
 
 ### 3.1 Règles du contenu : le moteur ne les reçoit pas
 
-| Contenu              | Ce que dit le jeu                                                                                                                      | Affiché aujourd'hui, par rapport au calcul avec la règle                         | Solution                                                              |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| **Singularity**      | réduction de dégâts de +5 % (rang D) à +200 % (rang SSS et au-delà), et −70 % de dégâts finaux sans l'avantage d'élément dès le rang S | au dernier rang, **3 à 8 fois trop** avec l'avantage, **11 à 25 fois trop** sans | les rangs portent déjà la liste ; la passer au moteur                 |
-| Singularity, EX Buff | +200 % de dégâts pour un élément ou une classe                                                                                         | annule exactement la réduction du dernier rang                                   | un sélecteur : 8 buffs                                                |
-| **Story Very Hard**  | « Boss Damage Reduction +300 % » et plus, 10 épisodes                                                                                  | **3 à 11 fois trop**                                                             | donnée déjà publiée sur le site (`very-hard.json`)                    |
-| **Chaos Rift**       | « Boss Damage Reduction » +300 % (tier 1) à +600 % (tier 10), plus 15 buffs de boss tirés au sort                                      | **8 fois trop**                                                                  | tiers : automatique ; buffs tirés au sort : cases à cocher (3 utiles) |
-| Guild Raid, geas     | 107 geas, dont 39 changent les dégâts (ex. +35 % de dégâts Light)                                                                      | +14 à +50 % par geas                                                             | datagen sort leurs lignes, l'écran propose une liste                  |
+| Contenu              | Ce que dit le jeu                                                                                                                      | Affiché aujourd'hui, par rapport au calcul avec la règle                                                                   | Solution                                                              |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Singularity**      | réduction de dégâts de +5 % (rang D) à +200 % (rang SSS et au-delà), et −70 % de dégâts finaux sans l'avantage d'élément dès le rang S | au dernier rang, **3 à 8 fois trop** avec l'avantage, **11 à 25 fois trop** sans ; non critique : 1 à 2 fois et 3 à 8 fois | les rangs portent déjà la liste ; la passer au moteur                 |
+| Singularity, EX Buff | +200 % de dégâts pour un élément ou une classe                                                                                         | annule exactement la réduction du dernier rang                                                                             | un sélecteur : 8 buffs                                                |
+| **Story Very Hard**  | « Boss Damage Reduction +300 % » et plus, 10 épisodes                                                                                  | **3 à 11 fois trop** ; non critique : 1 à 6 fois                                                                           | donnée déjà publiée sur le site (`very-hard.json`)                    |
+| **Chaos Rift**       | « Boss Damage Reduction » +300 % (tier 1) à +600 % (tier 10), plus 15 buffs de boss tirés au sort                                      | **8 fois trop** ; non critique : 4 fois                                                                                    | tiers : automatique ; buffs tirés au sort : cases à cocher (3 utiles) |
+| Guild Raid, geas     | 107 geas, dont 39 changent les dégâts (ex. +35 % de dégâts Light)                                                                      | +14 à +50 % par geas                                                                                                       | datagen sort leurs lignes, l'écran propose une liste                  |
+
+Les multiples en gras valent pour un coup critique à 230 % de dégâts critiques. Sans
+critique, le taux de départ est plus bas et le plancher de 30 % arrive plus vite :
+l'écart est donc plus petit, et nul quand le coup est déjà au plancher.
 
 ### 3.2 Mécaniques des boss
 
