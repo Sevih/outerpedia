@@ -19,6 +19,21 @@
  *     apparaître), image du bouton du donjon ; tirage aléatoire à chaque run,
  *     donc `windows: []`.
  *
+ * `lineups` (ajout 20/12/2026) : nomme le boss d'une équipe ENREGISTRÉE en jeu
+ * (Lineup Record). Le jeu ne garde qu'un numéro par équipe, propre au mode :
+ *   - `singularity` : `SingularBossGroupID` (`WSSingularitySaveDeckData.BossGroupID`) ;
+ *   - `worldBoss` : `DungeonID` de la ligue ; son boss se lit par la SAISON
+ *     (`WorldBossID` → `WorldBossTemplet.BossID`), pas par la colonne `BossID` de
+ *     la ligue : elle porte le monstre de la ligue, et celle du Primordial
+ *     Sentinel (55100001…) désigne celui de Harshna sur ses saisons récentes ;
+ *   - `guildRaid` : `GuildRaidGradeID` ; le grade dit le raid, le boss affronté
+ *     (principal ou secondaire) et son palier ;
+ *   - `pursuit` : `IrregularChaseTemplet.ID`, qui n'est pas un mode de l'écran
+ *     Teams ; nom du donjon, difficulté comprise, comme le titre du jeu. Élément
+ *     et portrait du monstre que le donjon fait apparaître : `BossID` de la table
+ *     est le modèle d'affichage, d'un autre élément.
+ * `boss` = `id` d'un boss du mode ; un numéro sans boss jette.
+ *
  * Images : chemins sous `images/` sans extension (`<R2>/images/<chemin>.webp`).
  * La collecte d'assets lit ce fichier pour les bannières `ui/guides/` (même
  * namespace que les icônes de guides) ; `ui/singularity/` et
@@ -30,7 +45,7 @@ import type { SingularityData } from './singularity';
 import { buildBosses } from './bosses';
 import { isoUtc } from './content-schedule';
 import { dungeonSpawnedMonsters } from './encounters';
-import { groupBy, indexBy, loadTable } from '../lib/tables';
+import { groupBy, indexBy, loadTable, num, type Row } from '../lib/tables';
 import { loadTextIndex, resolveText } from '../lib/text';
 
 export interface TeamBossWindow {
@@ -63,8 +78,20 @@ export interface TeamBossMode {
   bosses: TeamBoss[];
 }
 
+/** Boss d'une équipe enregistrée en jeu, par numéro du jeu (cf. en-tête). */
+export interface TeamBossLineups {
+  singularity: Record<string, { boss: string }>;
+  /** `league` = nom de la ligue, saison la plus récente. */
+  worldBoss: Record<string, { boss: string; league: string }>;
+  /** `name` = boss affronté, `boss` = le raid. */
+  guildRaid: Record<string, { boss: string; name: string; grade: number }>;
+  /** `image` : chemin sous `images/`, sans extension. */
+  pursuit: Record<string, { name: string; element: string; image: string }>;
+}
+
 export interface TeamBossesFile {
   modes: TeamBossMode[];
+  lineups: TeamBossLineups;
 }
 
 /** Modes de l'écran, icônes de catégorie du site (`GUIDE_CATEGORIES`, pool éditorial). */
@@ -125,6 +152,36 @@ export function singularityBossWindows(
       else list.push({ start: iso(start), end: iso(start + DAY_MS) });
       out.set(id, list);
     });
+  }
+  return out;
+}
+
+/**
+ * Boss et ligue de chaque donjon de World Boss. Un donjon revient d'une saison à
+ * l'autre : toujours le même boss, sinon le numéro ne suffit plus à le nommer et
+ * le build jette ; la ligue est celle de la saison la plus récente (les ligues
+ * ont été renommées). Pur : exporté pour le test.
+ */
+export function worldBossLineups(
+  seasons: Row[],
+  leagues: Row[],
+  leagueName: (key: string) => string,
+): TeamBossLineups['worldBoss'] {
+  const seasonById = indexBy(seasons);
+  const rows = leagues
+    .flatMap((l) => {
+      const season = seasonById.get(l.WorldBossID ?? '');
+      return season?.BossID && season.StartDate && l.DungeonID
+        ? [{ dungeon: l.DungeonID, boss: season.BossID, start: isoUtc(season.StartDate), l }]
+        : [];
+    })
+    .sort((a, b) => a.start.localeCompare(b.start));
+  const out: TeamBossLineups['worldBoss'] = {};
+  for (const { dungeon, boss, l } of rows) {
+    const known = out[dungeon];
+    if (known && known.boss !== boss)
+      throw new Error(`team-bosses : donjon ${dungeon} partagé par ${known.boss} et ${boss}`);
+    out[dungeon] = { boss, league: leagueName(l.LeagueName ?? '') };
   }
   return out;
 }
@@ -237,6 +294,64 @@ export function buildTeamBosses(inputs: {
     );
   }
 
+  // ---- Équipes enregistrées en jeu ----
+  const bossOfDungeon = (dungeonId: string): string => {
+    const spawned = dungeonSpawnedMonsters(dungeonById.get(dungeonId), spawnsByGroup);
+    const boss = spawned.find((m) => /BOSS/.test(monsterById.get(m)?.Type ?? ''));
+    if (!boss) throw new Error(`team-bosses : aucun boss dans le donjon ${dungeonId}`);
+    return boss;
+  };
+  const raidById = indexBy(loadTable('GuildRaidTemplet'));
+  const grades = loadTable('GuildRaidGradeTemplet');
+  const chases = loadTable('IrregularChaseTemplet');
+  const lineupMonsters = buildBosses(
+    [...grades.map((g) => g.BossDungeonID), ...chases.map((c) => c.DungeonID)].map((d) =>
+      bossOfDungeon(d ?? ''),
+    ),
+  );
+  const lineups: TeamBossLineups = {
+    singularity: {},
+    worldBoss: worldBossLineups(
+      loadTable('WorldBossTemplet'),
+      loadTable('WorldBossLeagueTemplet'),
+      (key) => resolveText(sys, key).en,
+    ),
+    guildRaid: {},
+    pursuit: {},
+  };
+  for (const g of loadTable('SingularityDungeonGroupTemplet')) {
+    if (!g.SingularBossGroupID) continue;
+    const boss = dungeonSpawnedMonsters(dungeonById.get(g.DungeonID ?? ''), spawnsByGroup)[0] ?? '';
+    const known = lineups.singularity[g.SingularBossGroupID];
+    if (known && known.boss !== boss)
+      throw new Error(`team-bosses : groupe Singularity ${g.SingularBossGroupID} à deux boss`);
+    lineups.singularity[g.SingularBossGroupID] = { boss };
+  }
+  for (const g of grades)
+    lineups.guildRaid[g.ID] = {
+      boss: raidById.get(g.GuildRaidID ?? '')?.TitleStr ?? '',
+      name: lineupMonsters[bossOfDungeon(g.BossDungeonID ?? '')]?.name.en ?? '',
+      grade: num(g.Grade),
+    };
+  for (const c of chases) {
+    const monster = lineupMonsters[bossOfDungeon(c.DungeonID ?? '')];
+    lineups.pursuit[c.ID] = {
+      name: resolveText(sys, dungeonById.get(c.DungeonID ?? '')?.NameID ?? '').en,
+      element: monster?.element ?? '',
+      image: monster ? `ui/boss/MT_${monster.icon}` : '',
+    };
+  }
+  const orphans = [
+    ...Object.entries(lineups.singularity).filter(([, l]) => !ds.has(l.boss)),
+    ...Object.entries(lineups.worldBoss).filter(([, l]) => !wb.has(l.boss) || !l.league),
+    ...Object.entries(lineups.guildRaid).filter(([, l]) => !gr.has(l.boss) || !l.name || !l.grade),
+    ...Object.entries(lineups.pursuit).filter(([, l]) => !l.name || !l.element || !l.image),
+  ];
+  if (orphans.length)
+    throw new Error(
+      `team-bosses : équipe enregistrée sans boss ou sans nom — ${orphans.map(([id]) => id).join(', ')}`,
+    );
+
   const mode = (id: TeamBossModeId, bosses: TeamBoss[]): TeamBossMode => ({
     id,
     ...MODES[id],
@@ -252,5 +367,6 @@ export function buildTeamBosses(inputs: {
         [...ds.values()].sort((a, b) => a.id.localeCompare(b.id)),
       ),
     ],
+    lineups,
   };
 }

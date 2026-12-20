@@ -103,7 +103,8 @@
  * `team-bosses.json` (ajout 16/12/2026, `schema` inchangé) = les boss des quatre
  * modes de l'écran Teams (World Boss, Guild Raid, Chaos Rift, Dimensional
  * Singularity), id stable par mode, image et fenêtres d'ouverture, cf.
- * `solver-team-bosses.ts`.
+ * `solver-team-bosses.ts` ; `lineups` (ajout 20/12/2026) = le boss d'une équipe
+ * enregistrée en jeu, par numéro du jeu.
  * Suivi de progression des héros (ajout 17/12/2026, `schema` inchangé) :
  *   - `hero-growth.json` = coûts de limit break, de skill, d'EE, de transcendance
  *     et de Core Fusion, plats d'XP et cadeaux d'affinité, par ids, cf.

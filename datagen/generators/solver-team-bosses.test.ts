@@ -15,7 +15,11 @@ import { describe, expect, it } from 'vitest';
 import singularityData from '../../data/generated/singularity.json';
 import { singularityStateAt } from '@/lib/data/singularity';
 import type { SingularityData } from './singularity';
-import { singularityBossWindows, type TeamBossesFile } from './solver-team-bosses';
+import {
+  singularityBossWindows,
+  worldBossLineups,
+  type TeamBossesFile,
+} from './solver-team-bosses';
 
 const boss = (order: number, monster: string) => ({ order, dungeon: 'd', monsters: [monster] });
 const group = (id: number, bosses: ReturnType<typeof boss>[]) => ({
@@ -98,6 +102,29 @@ describe('singularityBossWindows — parité avec la rotation du site', () => {
   });
 });
 
+describe('worldBossLineups — boss et ligue par donjon', () => {
+  const seasons = [
+    { ID: '22', BossID: '4086007', StartDate: '2026-03-12 0:00:00' },
+    { ID: '3', BossID: '4086007', StartDate: '2024-07-02 0:00:00' },
+  ];
+
+  it('boss de la saison, pas la colonne BossID de la ligue ; ligue la plus récente', () => {
+    const leagues = [
+      { WorldBossID: '22', DungeonID: '55100001', BossID: '4086025', LeagueName: 'NORMAL' },
+      { WorldBossID: '3', DungeonID: '55100001', BossID: '4086007', LeagueName: 'BEGINNER' },
+    ];
+    expect(worldBossLineups(seasons, leagues, (k) => k)).toEqual({
+      '55100001': { boss: '4086007', league: 'NORMAL' },
+    });
+  });
+
+  it('un donjon partagé par deux boss jette', () => {
+    const two = [...seasons, { ID: '9', BossID: '4086031', StartDate: '2024-12-17 0:00:00' }];
+    const leagues = ['3', '9'].map((WorldBossID) => ({ WorldBossID, DungeonID: '1' }));
+    expect(() => worldBossLineups(two, leagues, (k) => k)).toThrow(/partagé/);
+  });
+});
+
 describe('team-bosses.json — invariants (dès sa promotion)', () => {
   const path = resolve('data/generated/solver/team-bosses.json');
   it.runIf(existsSync(path))(
@@ -124,6 +151,18 @@ describe('team-bosses.json — invariants (dès sa promotion)', () => {
               bad.push(`${m.id}/${b.id} : fenêtres non triées`);
           }
         }
+      }
+      // `lineups` : ajout 20/12/2026, absent du fichier promu avant.
+      const lineups = (file as Partial<TeamBossesFile>).lineups;
+      const modeOf = {
+        singularity: 'dimensional-singularity',
+        worldBoss: 'world-boss',
+        guildRaid: 'guild-raid',
+      } as const;
+      for (const key of ['singularity', 'worldBoss', 'guildRaid'] as const) {
+        const ids = new Set(file.modes.find((m) => m.id === modeOf[key])?.bosses.map((b) => b.id));
+        for (const [id, l] of Object.entries(lineups?.[key] ?? {}))
+          if (!ids.has(l.boss)) bad.push(`lineups/${key}/${id} : boss ${l.boss} hors du mode`);
       }
       expect(bad).toEqual([]);
     },

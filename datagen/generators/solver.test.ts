@@ -644,6 +644,17 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         },
       },
     },
+    // Ajout 20/12/2026 (règle (a)).
+    opt: {
+      lineups: {
+        obj: {
+          singularity: { rec: { obj: { boss: '*' } } },
+          worldBoss: { rec: { obj: { boss: '*', league: '*' } } },
+          guildRaid: { rec: { obj: { boss: '*', name: '*', grade: '*' } } },
+          pursuit: { rec: { obj: { name: '*', element: '*', image: '*' } } },
+        },
+      },
+    },
   },
   // Suivi de progression des héros (17/12/2026, `schema` inchangé).
   'hero-growth.json': {
