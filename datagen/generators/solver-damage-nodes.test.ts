@@ -124,6 +124,29 @@ describe.skipIf(!nodes)('damage-nodes.json — parité avec le calculateur', () 
     expect(Object.keys(nodes!.geas).filter((id) => onSheet.has(id))).toEqual([]);
   });
 
+  // Demande de gear-solver (21/12/2026) : « par buff de l'équipe » de H. Dianne compte
+  // l'Effectiveness que ces nœuds posent au lancement (mesuré par le site, nœud 53).
+  it.skipIf(!nodes?.launch)('launch : les sept nœuds qui posent un buff au lancement', () => {
+    const normal = (element: string) => ({
+      buff: 'Awakening_Element_Normal_ACCURACY',
+      hero: { element },
+      when: 'advantage',
+    });
+    const darkLight = (element: string) => ({
+      buff: 'Awakening_Element_Dark_Light_ACCURACY',
+      hero: { element },
+    });
+    expect(nodes!.launch).toEqual({
+      '12': normal('CET_EARTH'),
+      '31': normal('CET_WATER'),
+      '53': normal('CET_FIRE'),
+      '67': darkLight('CET_LIGHT'),
+      '69': darkLight('CET_LIGHT'),
+      '87': darkLight('CET_DARK'),
+      '93': darkLight('CET_DARK'),
+    });
+  });
+
   it('Personal Gift : les deux nœuds mesurés en jeu le 20/12/2026', () => {
     expect(nodes!.personalGift).toEqual({
       '1003': { values: [150, 300, 450, 600, 750], when: 'advantage' },

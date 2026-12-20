@@ -711,6 +711,13 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
   'damage-nodes.json': {
     obj: {
       geas: DAMAGE_NODES,
+      // Ajout 21/12/2026 (demande de gear-solver).
+      launch: {
+        rec: {
+          obj: { buff: '*' },
+          opt: { hero: { obj: {}, opt: { element: '*', class: '*' } }, when: '*' },
+        },
+      },
       personalGift: DAMAGE_NODES,
     },
   },

@@ -12,6 +12,14 @@
  *     `boss` = la cible est un boss, `break` = elle est en Break ;
  *   - Personal Gift : niveaux propres à chaque héros, PvE seulement.
  *
+ * `launch` (ajout du 21/12/2026, demande de gear-solver), indexé comme `geas` : les
+ * nœuds dont un niveau pose un buff au LANCEMENT de l'attaque, pour le compte « par
+ * buff de l'équipe » (`BT_DMG_OWNER_TEAM_BUFF` lit `GetBuffList` : tout buff non neutre
+ * aux tours restants > 0, sans exiger d'infobulle ; règle du site, mesurée sur
+ * H. Dianne). `buff` = BuffID sans son niveau (un même buff compte une fois),
+ * `hero` et `when: advantage` comme ci-dessus. Retenus : `SKILL_START`, buff, sur le
+ * héros, au moins un tour, sûr, pas `ON_HIT_OVER`, toutes attaques.
+ *
  * Pas ici : les stats de fiche (`IOT_STAT`), les réductions de dégâts, les bonus
  * réservés aux attaques en chaîne, l'arbre `ADVENTURE_LICENSE`, que le client
  * n'applique plus (`CCharacterData.CheckNodeApply`).
@@ -30,8 +38,15 @@ export interface DamageNode {
   when?: 'advantage' | 'boss' | 'break';
 }
 
+export interface LaunchNode {
+  buff: string;
+  hero?: { element?: string; class?: string };
+  when?: 'advantage';
+}
+
 export interface DamageNodesFile {
   geas: Record<string, DamageNode>;
+  launch: Record<string, LaunchNode>;
   personalGift: Record<string, DamageNode>;
 }
 
@@ -94,6 +109,42 @@ export function damageNodeOf(
   };
 }
 
+/** Le buff qu'un nœud pose au lancement, ou `undefined` s'il n'en pose pas. */
+export function launchNodeOf(
+  n: DamageAwakeningNode,
+  buffs: Map<string, Row[]>,
+): LaunchNode | undefined {
+  if (n.groupType === 'ADVENTURE_LICENSE') return undefined;
+  const rows = n.levels.map((l) => (l.buffId ? buffRowAtLevel(buffs, l.buffId, 1) : undefined));
+  const hits = rows.filter(
+    (b) => b?.BuffCreateType === 'SKILL_START' && b.BuffDebuffType === 'BUFF',
+  ) as Row[];
+  if (!hits.length) return undefined;
+  const sure = (b: Row): boolean =>
+    hits.length === rows.length &&
+    b.TargetType === 'ME' &&
+    b.CallerSkillType === 'SKT_ALL' &&
+    num(b.TurnDuration) >= 1 &&
+    num(b.CreateRate) >= 1000 &&
+    b.BuffRemoveType !== 'ON_HIT_OVER';
+  if (!hits.every(sure))
+    throw new Error(`damage-nodes : nœud ${n.id}, buff de lancement non prévu`);
+  const bases = new Set(hits.map((b, i) => b.BuffID.replace(new RegExp(`_${i + 1}$`), '')));
+  const conditions = new Set(hits.map((b) => b.BuffConditionType || 'NONE'));
+  const [buff] = bases;
+  const [condition] = conditions;
+  if (bases.size !== 1 || buff === hits[0].BuffID || conditions.size !== 1)
+    throw new Error(`damage-nodes : nœud ${n.id}, niveaux de lancement différents`);
+  if (condition !== 'NONE' && condition !== 'ATTACKER_ELEMENT_WIN')
+    throw new Error(`damage-nodes : nœud ${n.id}, condition ${condition} au lancement`);
+  const hero = heroOf(n);
+  return {
+    buff,
+    ...(hero ? { hero } : {}),
+    ...(condition === 'ATTACKER_ELEMENT_WIN' ? { when: 'advantage' as const } : {}),
+  };
+}
+
 export function buildDamageNodes(
   growth: Pick<DamageGrowthData, 'awakening' | 'personalGift'>,
   buffs: Map<string, Row[]>,
@@ -105,5 +156,13 @@ export function buildDamageNodes(
         return node ? [[n.id, node] as const] : [];
       }),
     );
-  return { geas: of(growth.awakening), personalGift: of(growth.personalGift) };
+  const launch = Object.fromEntries(
+    growth.awakening.flatMap((n) => {
+      const node = launchNodeOf(n, buffs);
+      return node ? [[n.id, node] as const] : [];
+    }),
+  );
+  if (growth.personalGift.some((n) => launchNodeOf(n, buffs)))
+    throw new Error('damage-nodes : un Personal Gift pose un buff au lancement, à servir');
+  return { geas: of(growth.awakening), launch, personalGift: of(growth.personalGift) };
 }
