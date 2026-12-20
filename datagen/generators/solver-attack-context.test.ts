@@ -44,6 +44,11 @@ describe.skipIf(!heroes)('solver — portée des attaques et forme de combat', (
     expect(bad).toEqual([]);
   });
 
+  it('aucune portée hors des quatre que documente solver.ts', () => {
+    const seen = new Set(Object.values(heroes!).flatMap((h) => Object.values(h.attackRange ?? {})));
+    expect([...seen].sort()).toEqual(['ALL', 'DOUBLE', 'DOUBLE_SPEED', 'SINGLE']);
+  });
+
   it('les deux formes de combat, et elles seules', () => {
     const forms = Object.entries(heroes!).flatMap(([id, h]) => (h.form ? [[id, h.form.id]] : []));
     expect(forms).toEqual(

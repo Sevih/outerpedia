@@ -163,9 +163,10 @@
  * Avantage d'élément forcé, `characters.json` › `advantage` (20/12/2026, `schema`
  * inchangé ; absent = aucun) : même forme que `kitPen`, sans `value`.
  * Portée des attaques, `characters.json` › `attackRange` (20/12/2026, `schema`
- * inchangé) : par attaque qui fait des dégâts (S1 à S3, B1 à B3), `ALL`, `SINGLE` ou
- * `DOUBLE` (deux cibles : ni l'un ni l'autre pour un Chaos Module). Portée de base :
- * quelques attaques en changent sous un buff du héros.
+ * inchangé) : par attaque qui fait des dégâts (S1 à S3, B1 à B3), `ALL`, `SINGLE`,
+ * `DOUBLE` (deux cibles) ou `DOUBLE_SPEED` (deux cibles, la seconde étant l'ennemi le
+ * plus rapide). À deux cibles, une attaque n'est ni `ALL` ni `SINGLE` pour un Chaos
+ * Module. Portée de base : quelques attaques en changent sous un buff du héros.
  * Forme de combat, `characters.json` › `form` (20/12/2026, `schema` inchangé ; absent =
  * aucune) : `id` et le kit de la transformation, aux mêmes champs que le héros. Elle
  * remplace ceux de la base, un champ absent = rien. Le reste (stats, élément, classe,
