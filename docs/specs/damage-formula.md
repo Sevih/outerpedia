@@ -772,6 +772,12 @@ if cible.HP == 0 && IsAlive && !IsNotDie: SetDie() (+ BossKill si boss ennemi)  
   62→76) + `BT_ENHANCE_COMMON` (78 — **DoT standard 56..60 seulement**,
   `IsCommonDotEnhanceTarget`, le code exclut 61 et 62) + `BT_ENHANCE_ALL` (79),
   `buff.CheckCondition(cible)` évalué par buff dans `BuffList` de la cible.
+  Un renfort NÉGATIF réduit le tick : c'est ainsi que la Dimensional
+  Singularity baisse les DoT aux rangs EX (−200 à −500 ‰). Chemin :
+  l'option de rang pose un `BT_ENHANCE_ALL` sur le boss (`ME`),
+  `CCharacterBattle.GetDotDamageIncreaseBuffValue` le somme, et
+  `CBattleManager` (une branche par DoT) calcule le taux par
+  `CCommonDefine.ApplyRate` : `valeur × (1000 + Σ) / 1000`.
   Les débuffs passifs `ENEMY_TEAM` du kit joueur (trans_8 de Gnosis Beth :
   +500 sans condition dès la transcendance 4★) et de son EE
   (`BID_CEQUIP_2000092` : +500 `OWNER_IS_BOSS` — le porteur du débuff est la

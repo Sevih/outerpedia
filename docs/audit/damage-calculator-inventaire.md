@@ -113,15 +113,15 @@ L'écran propose 4999 cibles, soit 2237 monstres différents, dont **494 boss de
 contenus de fin de jeu** (World Boss, Guild Raid, raids, Singularity, Chaos Rift,
 Irregular, événements, tours difficiles, Origin Very Hard).
 
-### 3.1 Règles du contenu : le moteur ne les reçoit pas
+### 3.1 Règles du contenu : comptées en Singularity, pas ailleurs
 
-| Contenu              | Ce que dit le jeu                                                                                                                      | Affiché aujourd'hui, par rapport au calcul avec la règle                                                                          | Solution                                                              |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| **Singularity**      | réduction de dégâts de +5 % (rang D) à +200 % (rang SSS et au-delà), et −70 % de dégâts finaux sans l'avantage d'élément dès le rang S | au dernier rang, **3 à 8 fois trop** avec l'avantage, **11 à 25 fois trop** sans ; non critique : 1 à 2 fois et 3 à 8 fois        | les rangs portent déjà la liste ; la passer au moteur                 |
-| Singularity, EX Buff | +200 % de dégâts pour un élément ou une classe                                                                                         | compense la réduction du dernier rang, pas celle de la fiche du boss (50 %, ou 150 % pour Ksai et Tyrant Toddler), qui s'y ajoute | un sélecteur : 8 buffs                                                |
-| **Story Very Hard**  | « Boss Damage Reduction +300 % » et plus, 10 épisodes                                                                                  | **3 à 11 fois trop** ; non critique : 1 à 6 fois                                                                                  | donnée déjà publiée sur le site (`very-hard.json`)                    |
-| **Chaos Rift**       | « Boss Damage Reduction » +300 % (tier 1) à +600 % (tier 10), plus 15 buffs de boss tirés au sort                                      | **8 fois trop** ; non critique : 4 fois                                                                                           | tiers : automatique ; buffs tirés au sort : cases à cocher (3 utiles) |
-| Guild Raid, geas     | 107 geas, dont 39 changent les dégâts (ex. +35 % de dégâts Light)                                                                      | +14 à +50 % par geas                                                                                                              | datagen sort leurs lignes, l'écran propose une liste                  |
+| Contenu              | Ce que dit le jeu                                                                                                                      | Affiché aujourd'hui, par rapport au calcul avec la règle                                                                                                          | Solution                                                              |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Singularity**      | réduction de dégâts de +5 % (rang D) à +200 % (rang SSS et au-delà), et −70 % de dégâts finaux sans l'avantage d'élément dès le rang S | les règles de rang sont **comptées** depuis le 20/12 ; avant, au dernier rang : 3 à 8 fois trop avec l'avantage, 11 à 25 fois trop sans                           | **fait**, à contrôler en jeu ; l'écran le signale                     |
+| Singularity, EX Buff | +200 % de dégâts pour un élément ou une classe                                                                                         | **compté** depuis le 20/12 ; il compense la réduction du dernier rang, pas celle de la fiche du boss (50 %, ou 150 % pour Ksai et Tyrant Toddler), qui s'y ajoute | **fait** : un sélecteur, 8 buffs, dès le rang EX                      |
+| **Story Very Hard**  | « Boss Damage Reduction +300 % » et plus, 10 épisodes                                                                                  | **3 à 11 fois trop** ; non critique : 1 à 6 fois                                                                                                                  | donnée déjà publiée sur le site (`very-hard.json`)                    |
+| **Chaos Rift**       | « Boss Damage Reduction » +300 % (tier 1) à +600 % (tier 10), plus 15 buffs de boss tirés au sort                                      | **8 fois trop** ; non critique : 4 fois                                                                                                                           | tiers : automatique ; buffs tirés au sort : cases à cocher (3 utiles) |
+| Guild Raid, geas     | 107 geas, dont 39 changent les dégâts (ex. +35 % de dégâts Light)                                                                      | +14 à +50 % par geas                                                                                                                                              | datagen sort leurs lignes, l'écran propose une liste                  |
 
 Les multiples en gras valent pour un coup critique à 230 % de dégâts critiques. Sans
 critique, le taux de départ est plus bas et le plancher de 30 % arrive plus vite :
@@ -156,7 +156,8 @@ niveaux de Glicys), comparaison de stats (14, dont les 10 niveaux de Gornolf).
 3. Le lieu du combat : le moteur connaît la tour, l'écran ne la lui dit jamais.
 4. Le nombre d'alliés en vie.
 5. Les boutons « dégâts subis » de la cible : affichés, sans effet.
-6. Les règles de rang de Singularity, présentes dans la cible mais jamais lues.
+6. Les règles de rang de Singularity, présentes dans la cible mais jamais lues
+   (comptées depuis le 20/12).
 
 ## 5. Ordre de travail proposé
 
