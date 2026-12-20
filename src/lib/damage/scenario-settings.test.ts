@@ -345,3 +345,27 @@ describe('condition *_HAS_BUFF lue par groupe d’effets (R-269)', () => {
     expect(s3({ '2000114': [1, 1001] })).toBeLessThan(s3());
   });
 });
+
+describe('buffs que le jeu compte sans icône', () => {
+  it('le marqueur des boss de Dimensional Singularity compte pour « par buff de la cible »', () => {
+    // 2000062 : ultime +20 % par buff de la cible. Urd (60000010) porte
+    // Singularity_check, sans icône, compté par GetBuffCount.
+    const s3 = (monsterId?: string) =>
+      buildDamageReport(
+        {
+          id: '2000062',
+          level: 120,
+          affinityLevel: 0,
+          codexLevel: 0,
+          skillLevels: {},
+          sheet: { atk: 10000, hp: 50000 },
+        },
+        { element: 'fire', stats: { def: 2000 }, boss: true, ...(monsterId ? { monsterId } : {}) },
+        data,
+        { trace: true },
+      )
+        .slots.find((s) => s.slot === 'S3')!
+        .report.states[0].branches[0].trace!.find((t) => t.ref === '§ 9.1')!.out as number;
+    expect(s3('60000010') - s3()).toBe(200);
+  });
+});

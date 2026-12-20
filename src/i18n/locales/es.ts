@@ -817,7 +817,7 @@ const es: Record<TranslationKey, string> = {
     'condiciones de estado de combate — marca las que se cumplen en batalla',
   'tools.damage-calculator.context.counters': 'Contador de bonos',
   'tools.damage-calculator.context.counters_hint':
-    'una pasiva escala con estos contadores — cuenta los iconos antes de usar la habilidad (las penalizaciones que aplica siempre antes del golpe se suman solas)',
+    'una pasiva escala con estos contadores — cuenta los iconos antes de usar la habilidad. Se suman solas: las penalizaciones que aplica siempre antes del golpe y las bonificaciones que el juego cuenta sin mostrar icono (algunos efectos de EE y de trascendencia, un marcador oculto del jefe). Los iconos neutros y el icono de recurso de la habilidad definitiva no cuentan',
   'tools.damage-calculator.context.stack_buffs': 'Bonos de habilidad (capas)',
   'tools.damage-calculator.context.dmg_word': 'daño infligido',
   'tools.damage-calculator.context.turns': '{n} turno(s)',

@@ -814,7 +814,7 @@ const fr: Record<TranslationKey, string> = {
     "conditions d'état de combat — cochez celles remplies en jeu",
   'tools.damage-calculator.context.counters': 'Nombre de buffs',
   'tools.damage-calculator.context.counters_hint':
-    'un passif dépend de ces nombres — comptez les icônes avant de lancer le skill (les débuffs qu’il pose toujours avant de frapper sont ajoutés tout seuls)',
+    'un passif dépend de ces nombres — comptez les icônes avant de lancer le skill. Ajoutés tout seuls : les débuffs qu’il pose toujours avant de frapper, et les buffs que le jeu compte sans afficher d’icône (certains effets d’EE et de transcendance, un marqueur caché du boss). Les icônes neutres et l’icône de ressource de l’ultime ne comptent pas',
   'tools.damage-calculator.context.stack_buffs': 'Buffs de skill (stacks)',
   'tools.damage-calculator.context.dmg_word': 'dégâts infligés',
   'tools.damage-calculator.context.turns': '{n} tour(s)',

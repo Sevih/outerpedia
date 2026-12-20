@@ -811,7 +811,7 @@ const en = {
     'combat-state conditions — check the ones met in battle',
   'tools.damage-calculator.context.counters': 'Buff counts',
   'tools.damage-calculator.context.counters_hint':
-    'a passive scales with these counts — count the icons before using the skill (debuffs it always lands before hitting are added for you)',
+    'a passive scales with these counts — count the icons before using the skill. Added for you: debuffs it always lands before hitting, and buffs the game counts without showing an icon (some EE and transcendence effects, a hidden boss marker). Neutral icons and the ultimate’s resource icon don’t count',
   'tools.damage-calculator.context.stack_buffs': 'Skill buffs (stacks)',
   'tools.damage-calculator.context.dmg_word': 'damage dealt',
   'tools.damage-calculator.context.turns': '{n} turn(s)',

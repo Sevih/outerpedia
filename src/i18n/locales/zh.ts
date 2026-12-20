@@ -768,7 +768,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.mechanics_hint': '战斗状态条件——勾选实战中满足的条件',
   'tools.damage-calculator.context.counters': '增益数量',
   'tools.damage-calculator.context.counters_hint':
-    '被动效果按数量加成——请统计使用技能前的图标数（技能在命中前必定施加的减益会自动计入）',
+    '被动效果按数量加成——请统计使用技能前的图标数。自动计入：技能在命中前必定施加的减益，以及游戏计数但不显示图标的增益（部分专属装备、超越效果，首领的隐藏标记）。中立图标和必杀技资源图标不计入',
   'tools.damage-calculator.context.stack_buffs': '技能增益（层数）',
   'tools.damage-calculator.context.dmg_word': '造成的伤害',
   'tools.damage-calculator.context.turns': '{n}回合',

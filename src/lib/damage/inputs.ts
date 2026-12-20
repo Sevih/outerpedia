@@ -1880,6 +1880,25 @@ export function buildDamageReport(
   };
 
   // Buffs saisis (les icônes que le joueur voit) plus ceux sans icône.
+  // Buffs sans icône que la cible porte tout le combat et que le jeu compte
+  // (`GetBuffCount`) : `Singularity_check` des boss de Dimensional Singularity.
+  const tgtHiddenBuffs = new Set(
+    (tgtKit?.skills ?? []).flatMap((ref) => {
+      const sk = data.targets?.skills[ref.id];
+      if (sk?.subType !== 'PASSIVE') return [];
+      return (sk.levels[0]?.buffIds ?? []).filter((id) =>
+        (data.buffs.buffs[id] ?? []).some(
+          (r) =>
+            r.noIcon === true &&
+            (r.tooltipId ?? 0) > 0 &&
+            r.buffDebuffType === 'BUFF' &&
+            r.targetType === 'ME' &&
+            r.createType === 'PASSIVE' &&
+            r.conditionType === undefined,
+        ),
+      );
+    }),
+  ).size;
   const ownBuffCount =
     (attacker.buffCount ?? 0) + new Set(gatedInfos().flatMap((i) => i?.hiddenBuffs ?? [])).size;
   const attackerMaxHP = combatStats.hp ?? 0;
@@ -1936,7 +1955,9 @@ export function buildDamageReport(
       ...(attacker.teamBuffCount !== undefined
         ? { casterTeamBuffCount: attacker.teamBuffCount }
         : {}),
-      ...(target.buffCount !== undefined ? { defenderBuffCount: target.buffCount } : {}),
+      ...(target.buffCount !== undefined || tgtHiddenBuffs > 0
+        ? { defenderBuffCount: (target.buffCount ?? 0) + tgtHiddenBuffs }
+        : {}),
       ...(target.debuffCount !== undefined ? { defenderDebuffCount: target.debuffCount } : {}),
       casterAliveAllies: MAX_USER_TEAM_MEMBER - (attacker.fallenAllies ?? 0),
       scene: fight.tower ? 'tower' : 'pve',

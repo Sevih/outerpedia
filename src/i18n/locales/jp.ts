@@ -792,7 +792,7 @@ const jp: Record<TranslationKey, string> = {
     '戦闘中の状態条件 — 実際に満たしたものをチェック',
   'tools.damage-calculator.context.counters': 'バフの数',
   'tools.damage-calculator.context.counters_hint':
-    'パッシブがこの数に比例します — スキル使用前のアイコン数を数えてください（スキルがヒット前に必ず付与するデバフは自動で加算されます）',
+    'パッシブがこの数に比例します — スキル使用前のアイコン数を数えてください。自動で加算：スキルがヒット前に必ず付与するデバフと、アイコンなしでゲームが数えるバフ（一部の専用装備・超越効果、ボスの隠しマーカー）。中立アイコンと必殺スキルのリソースアイコンは数えません',
   'tools.damage-calculator.context.stack_buffs': 'スキルバフ（スタック）',
   'tools.damage-calculator.context.dmg_word': '与ダメージ',
   'tools.damage-calculator.context.turns': '{n}ターン',

@@ -575,6 +575,15 @@ function toActiveBuff(row: DataBuffLevel, buffId: string): ActiveBuff {
   };
 }
 
+/** Poses permanentes dès l'entrée en combat : un buff sans icône ainsi posé
+ *  est compté par le jeu (`GetBuffCount`) sans que le joueur le voie. */
+const HIDDEN_CREATE_TYPES: ReadonlySet<string> = new Set([
+  'PASSIVE',
+  'PASSIVE2',
+  'ON_SPAWN',
+  'ON_SPAWN2',
+]);
+
 /** Collecteur partagé équipement/kit : classe et range les lignes de buff.
  *  `metConditions` : buffIds dont la condition d'ÉTAT est déclarée remplie
  *  par le scénario (z `cs`) — consommé par la branche `stateful`. */
@@ -633,10 +642,13 @@ export function makeCollector(
       ? TEAM_ELEMENT_TARGETS[tableRow.targetType.replace('MY_TEAM', 'ENEMY_TEAM')]
       : undefined;
     if (toElement !== undefined && toElement !== attackerElement) return;
+    // `GetBuffCount` compte tout effet non neutre à ToolTipID, icône ou non ;
+    // posé au spawn (Monad Iota) comme en passif.
     if (
       tableRow.noIcon &&
+      (tableRow.tooltipId ?? 0) > 0 &&
       !allyReceiver &&
-      tableRow.createType === 'PASSIVE' &&
+      HIDDEN_CREATE_TYPES.has(tableRow.createType ?? '') &&
       tableRow.targetType === 'ME' &&
       tableRow.conditionType === undefined &&
       tableRow.buffDebuffType === 'BUFF'
