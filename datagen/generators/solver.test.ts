@@ -435,7 +435,9 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
       },
       opt: {
         dmgStat: '*',
-        dmgSec: '*',
+        dmgSec: { arr: { obj: { stat: '*', ratio: '*' } } },
+        // Ajout 20/12/2026 (règle (a)) : `dmgSec` garde sa forme.
+        kitDmgSec: { arr: { obj: { stat: '*', ratio: '*' }, opt: { skills: '*', minStars: '*' } } },
         // Ajout 20/12/2026 (règle (a), `schema` inchangé).
         eeDmgSec: {
           arr: { obj: { stat: '*', ratio: '*', levelThreshold: '*' }, opt: { skills: '*' } },

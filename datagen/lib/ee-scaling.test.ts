@@ -3,7 +3,8 @@
  * réduites aux colonnes lues. Tourne SANS `.gamedata`.
  */
 import { describe, expect, it } from 'vitest';
-import { eeScalings, skillsOfCaller } from './ee-scaling';
+import { eeScalings } from './ee-scaling';
+import { skillsOfCaller } from './kit-scaling';
 import type { Row } from './tables';
 
 const ee = (id: string, buffs: string, upgrade?: string): { item: Row; options: Row[] } => ({

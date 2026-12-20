@@ -182,3 +182,41 @@ describe('kitScaling — formes de combat', () => {
     });
   });
 });
+
+describe('kitScaling — une entrée par buff', () => {
+  it('Snow : trois buffs de même stat, chacun pour ses compétences', () => {
+    const t = tables({ '1': 'a', '2': 'b', '3': 'c' }, [
+      ownerStat('a', 'ST_SPEED', '1000', { CallerSkillType: 'SKT_FIRST' }),
+      ownerStat('b', 'ST_SPEED', '1000', {
+        CallerSkillType: 'SKT_SECOND,SKT_BURST_1,SKT_BURST_2,SKT_BURST_3',
+      }),
+      ownerStat('c', 'ST_SPEED', '1000', { CallerSkillType: 'SKT_ULTIMATE' }),
+    ]);
+    expect(kitScaling({ ID: 'X', Skill_1: '1', Skill_2: '2', Skill_3: '3' }, t).bonus).toEqual([
+      { stat: 'ST_SPEED', ratio: 1, skills: ['S1'] },
+      { stat: 'ST_SPEED', ratio: 1, skills: ['S2', 'burst'] },
+      { stat: 'ST_SPEED', ratio: 1, skills: ['S3'] },
+    ]);
+  });
+
+  it('Nella : deux buffs actifs ensemble, chacun à partir de son niveau de Skill_8', () => {
+    const t = tables({}, [
+      ownerStat('dmg_1', 'ST_BUFF_CHANCE', '1200'),
+      ownerStat('dmg_2', 'ST_BUFF_CHANCE', '1200'),
+    ]);
+    t.levelsBySkill.set('9108', [
+      { SkillID: '9108', SkillLevel: '1', BuffID: '' },
+      { SkillID: '9108', SkillLevel: '2', BuffID: 'dmg_1' },
+      { SkillID: '9108', SkillLevel: '3', BuffID: 'dmg_1,dmg_2' },
+    ]);
+    expect(kitScaling({ ID: '2000091', Skill_8: '9108' }, t).bonus).toEqual([
+      { stat: 'ST_BUFF_CHANCE', ratio: 1.2, from: { col: 'Skill_8', level: 2 } },
+      { stat: 'ST_BUFF_CHANCE', ratio: 1.2, from: { col: 'Skill_8', level: 3 } },
+    ]);
+  });
+
+  it('un buff du kit principal réservé au soutien ne compte pas', () => {
+    const t = tables({ '1': 'a' }, [ownerStat('a', 'ST_HP', '20', BACKUP)]);
+    expect(kitScaling({ ID: 'X', Skill_1: '1' }, t).bonus).toEqual([]);
+  });
+});

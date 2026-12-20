@@ -19,42 +19,8 @@
  * référencés par les options : lire depuis l'ITEM les écarte d'office.
  */
 import { expandBuffIds, type BuffGroup } from './buff';
+import { SELF_STAT_TYPES, skillsOfCaller, type ScalingSkill } from './kit-scaling';
 import { indexBy, splitCsv, type Row } from './tables';
-
-/** Compétence servie par un buff, au vocabulaire de `bestSkill` du solver. */
-export type ScalingSkill = 'S1' | 'S2' | 'S3' | 'burst';
-
-const ALL_SKILLS: ScalingSkill[] = ['S1', 'S2', 'S3', 'burst'];
-
-const SKILL_OF_CALLER: Record<string, ScalingSkill> = {
-  SKT_FIRST: 'S1',
-  SKT_SECOND: 'S2',
-  SKT_ULTIMATE: 'S3',
-  SKT_BURST_1: 'burst',
-  SKT_BURST_2: 'burst',
-  SKT_BURST_3: 'burst',
-};
-
-const BURST_CALLERS = ['SKT_BURST_1', 'SKT_BURST_2', 'SKT_BURST_3'];
-
-const SELF_STAT_TYPES = new Set(['BT_DMG_OWNER_STAT', 'BT_DMG_CASTER_STAT']);
-
-/**
- * Compétences d'un `CallerSkillType` (CSV) : `undefined` = toutes, `[]` =
- * aucune du kit principal (soutien, chaîne). Les trois états burst vont
- * ensemble : un buff qui n'en servirait qu'une partie jette, le contrat ne
- * sait pas le dire.
- */
-export function skillsOfCaller(caller: string | undefined): ScalingSkill[] | undefined {
-  const callers = splitCsv(caller);
-  if (!callers.length || callers.includes('SKT_ALL')) return undefined;
-  const bursts = BURST_CALLERS.filter((c) => callers.includes(c)).length;
-  if (bursts && bursts < BURST_CALLERS.length)
-    throw new Error(`ee-scaling : CallerSkillType ${caller} ne sert qu'une partie des bursts`);
-  const served = new Set(callers.map((c) => SKILL_OF_CALLER[c]));
-  const skills = ALL_SKILLS.filter((s) => served.has(s));
-  return skills.length === ALL_SKILLS.length ? undefined : skills;
-}
 
 export interface EeScaling {
   /** `ST_*` du porteur. */

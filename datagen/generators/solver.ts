@@ -113,12 +113,18 @@
  *     `presentType` des `gifts` d'`hero-growth.json` ;
  *   - `chests.json` = contenu des coffres qui mènent à un objet de progression ou
  *     à de l'or, cf. `solver-chests.ts`.
- * `characters.json` › `eeDmgSec` (ajout 20/12/2026, `schema` inchangé) = les
- * stats du porteur que son EE convertit en dégâts, cf. `lib/ee-scaling.ts`. Une
- * entrée par buff (plafond client de 1000 ‰ PAR BUFF, à ne pas sommer entre elles
- * ni avec `dmgSec`) : `stat` et `ratio` comme `dmgSec`, `levelThreshold` = niveau
- * d'EE requis comme `ee-passives.json` (1 = dès +0), `skills` = compétences
- * servies (absent = toutes ; `burst` = les trois états burst).
+ * Stats du porteur converties en dégâts, `characters.json` (20/12/2026, `schema`
+ * inchangé). UNE entrée par buff, à ne jamais sommer avant le plafond : le client
+ * borne CHAQUE buff à 1000 ‰.
+ *   - `kitDmgSec` = le kit, cf. `lib/kit-scaling.ts` ; `minStars` = clé de
+ *     `transcendByStar` à partir de laquelle le buff agit (absent = toujours).
+ *     `dmgSec`, l'ancien champ, reste tel quel (plus haut ratio par stat, sans
+ *     `skills`) : les versions installées somment ses entrées, trois pour Snow y
+ *     tripleraient le bonus. Le retirer = étape (c) de la règle ci-dessous ;
+ *   - `eeDmgSec` = l'EE porté, cf. `lib/ee-scaling.ts` ; `levelThreshold` = niveau
+ *     d'EE requis comme `ee-passives.json` (1 = dès +0) ;
+ *   - `skills`, des deux côtés = compétences servies (absent = toutes ; S1 à S3 =
+ *     le skill de base seul ; `burst` = les trois états burst).
  * Règles que gear-solver recopiait à la main, émises depuis B62 (ajouts, `schema`
  * inchangé ; le build jette quand la table ne porte plus ce qu'elles supposent) :
  *   - `enhance.json` › `gemSlots` = emplacements de gemme d'un talisman ou d'un
@@ -193,7 +199,12 @@ import { cetOfValue } from '../lib/enums';
 import { assetTypeNames } from '../lib/dump';
 import { loadTextIndex, resolveText } from '../lib/text';
 import { eeScalings } from '../lib/ee-scaling';
-import { kitScaling, loadKitScalingTables } from '../lib/kit-scaling';
+import {
+  kitScaling,
+  loadKitScalingTables,
+  type KitBonus,
+  type ScalingSkill,
+} from '../lib/kit-scaling';
 import { missingStatKeys, statKeysFile } from '../lib/stat-keys';
 import { buildDamageCharacters } from '../damage/characters';
 import { bestSkillOf } from './solver-best-skill';
@@ -1578,7 +1589,8 @@ export function buildSolver(inputs: {
   // L'ancien monde lisait `public/damage-calc/buffs/{id}.json` (dérivé,
   // disparu). Équivalences brutes, calibrées sur la référence gear-solver :
   //   - dmgStat : BT_SWAP_STAT_ATTACK (ST_DEF/ST_HP) sur un skill du kit ;
-  //   - dmgSec  : BT_DMG_OWNER_STAT, ratio = Value/1000 (> 0), max par stat ;
+  //   - dmgSec  : BT_DMG_OWNER_STAT, ratio = Value/1000 (> 0), plus haut par stat ;
+  //     kitDmgSec = les mêmes buffs, une entrée chacun ;
   //   - noCrit  : ST_CRITICAL_RATE ≤ −1000 sur ME — le jeu l'encode en buff
   //     `_passive` réappliqué à CHAQUE SKILL_START (Turn=1), donc toujours
   //     actif en pratique (Rhona, K.Tamamo, G.Nella).
@@ -1619,18 +1631,40 @@ export function buildSolver(inputs: {
       return { stat: key, ...rest };
     });
   const ALL_SKILL_COLS = Array.from({ length: 23 }, (_, i) => `Skill_${i + 1}`);
+  // Palier de transcendance (clé de `transcendByStar`) qui débloque un niveau de
+  // Skill_8. Un buff conditionné au niveau d'un AUTRE skill jette : le contrat
+  // n'a pas de champ pour le dire (aucun cas au 20/12/2026).
+  function minStarsOf(id: string, from: NonNullable<KitBonus['from']>): number {
+    const stars = Object.entries(ingredientsResult.characters[id]?.transcendByStar ?? {})
+      .filter(([, t]) => from.col === 'Skill_8' && t.skillLevel >= from.level)
+      .map(([star]) => Number(star));
+    if (!stars.length)
+      throw new Error(
+        `solver : kitDmgSec de ${id} actif au niveau ${from.level} de ${from.col}, sans palier connu`,
+      );
+    return Math.min(...stars);
+  }
   function deriveDmgScaling(c: Row): {
     dmgStat?: string;
     dmgSec?: { stat: string; ratio: number }[];
+    kitDmgSec?: { stat: string; ratio: number; skills?: ScalingSkill[]; minStars?: number }[];
     noCrit?: boolean;
   } {
     const scaling = kitScaling(c, kitTables);
     const swapKey = SCALING_STAT_TO_KEY[scaling.attackStat ?? ''];
     const dmgStat = swapKey === 'def' || swapKey === 'hp' ? swapKey : null;
-    const dmgSec = scaling.bonus.flatMap(({ stat, ratio }) => {
+    const kitDmgSec = scaling.bonus.flatMap(({ stat, ratio, skills, from }) => {
       const key = SCALING_STAT_TO_KEY[stat];
-      return key ? [{ stat: key, ratio }] : [];
+      if (!key) return [];
+      const minStars = from && minStarsOf(c.ID, from);
+      return [
+        { stat: key, ratio, ...(skills ? { skills } : {}), ...(minStars ? { minStars } : {}) },
+      ];
     });
+    const topRatio = new Map<string, number>();
+    for (const { stat, ratio } of kitDmgSec)
+      topRatio.set(stat, Math.max(topRatio.get(stat) ?? 0, ratio));
+    const dmgSec = [...topRatio].map(([stat, ratio]) => ({ stat, ratio }));
     let noCrit = false;
     const forEachBuff = (cols: string[], fn: (b: Row) => void): void => {
       for (const col of cols) {
@@ -1654,7 +1688,7 @@ export function buildSolver(inputs: {
     });
     return {
       ...(dmgStat ? { dmgStat } : {}),
-      ...(dmgSec.length ? { dmgSec } : {}),
+      ...(dmgSec.length ? { dmgSec, kitDmgSec } : {}),
       ...(noCrit ? { noCrit: true } : {}),
     };
   }
