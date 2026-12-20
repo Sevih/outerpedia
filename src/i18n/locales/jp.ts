@@ -727,6 +727,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.attacker.cond.target_lost_hp': '対象の失ったHP',
   'tools.damage-calculator.attacker.cond.kill_stacks': 'キルスタック',
   // Equipment panel labels
+  'tools.damage-calculator.personal_gift': 'パーソナルギフト',
   'tools.damage-calculator.equipment.title': '装備パッシブ',
   'tools.damage-calculator.equipment.empty': '未装備 — クリックで選択',
   'tools.damage-calculator.equipment.accessory': 'アクセサリー',

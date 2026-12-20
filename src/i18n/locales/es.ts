@@ -750,6 +750,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.attacker.cond.target_lost_hp': 'Vida perdida del objetivo',
   'tools.damage-calculator.attacker.cond.kill_stacks': 'Pilas de muertes',
   // Equipment panel labels
+  'tools.damage-calculator.personal_gift': 'Don personal',
   'tools.damage-calculator.equipment.title': 'Pasivas de equipo',
   'tools.damage-calculator.equipment.empty': 'Vacío — haz clic para elegir',
   'tools.damage-calculator.equipment.accessory': 'Accesorio',

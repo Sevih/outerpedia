@@ -424,6 +424,9 @@ export function ApplyChancePair({
 
 export const ROW_CLASS =
   'hover:bg-surface-raised/80 flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition';
+/** Puits d'une case de saisie. */
+export const wellClass = 'border-line-subtle bg-surface-sunken/70 rounded-lg border';
+
 export const SELECT_CLASS =
   'border-line-subtle bg-surface-sunken/70 text-content focus:border-accent h-8 w-full cursor-pointer rounded-lg border px-2 text-xs focus:outline-none';
 

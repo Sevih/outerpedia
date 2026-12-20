@@ -744,6 +744,7 @@ const en = {
   'tools.damage-calculator.attacker.cond.target_lost_hp': 'Target lost HP',
   'tools.damage-calculator.attacker.cond.kill_stacks': 'Kill stacks',
   // Equipment panel labels
+  'tools.damage-calculator.personal_gift': 'Personal Gift',
   'tools.damage-calculator.equipment.title': 'Equipment passives',
   'tools.damage-calculator.equipment.empty': 'Empty — click to pick',
   'tools.damage-calculator.equipment.accessory': 'Accessory',

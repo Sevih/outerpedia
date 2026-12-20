@@ -4,6 +4,7 @@
  * (`SetPick`, `AllyPick`). Extrait de `DamageCalculatorBrowser.tsx` le
  * 25/08/2026 (découpage mécanique, contenu inchangé).
  */
+import { PRISM_SLOTS, type PersonalGiftNode } from '@/lib/damage/chaos-growth';
 import type { Lang } from '@/lib/i18n/config';
 import type { StoryDifficulty } from '@/lib/data/encounters';
 import type { TargetStatChannel, TargetStatKey } from '@/lib/damage/inputs';
@@ -372,6 +373,13 @@ export interface DcLabels {
     p2: string;
     p4: string;
   };
+  chaos: {
+    title: string;
+    personalGift: string;
+    reactor: string;
+    module: string;
+    prisms: string;
+  };
   stats: { title: string; sheetNote: string; final: string; finalNote: string };
   target: {
     preset: string;
@@ -555,7 +563,29 @@ export interface Props {
   exBuffLabels: Record<string, string>;
   /** Geas de Guild Raid par saison (`DcTarget.geas`). */
   geas: Record<string, DcGeas[]>;
+  chaos: DcChaos;
 }
+
+/** Choix offerts pour le Personal Gift et l'équipement Chaos. */
+export interface DcChaos {
+  /** Nœuds saisis, texte de l'effet par niveau (index 0 = Lv1). */
+  gift: { key: PersonalGiftNode; texts: string[] }[];
+  /** Options de Chaos Module qui pèsent sur les dégâts, par classe. */
+  modules: Record<string, { code: string; label: string }[]>;
+  prisms: { code: string; label: string }[];
+}
+
+/** Saisie du Personal Gift et de l'équipement Chaos (prisme vide = ''). */
+export interface ChaosPick {
+  gift: Record<PersonalGiftNode, number>;
+  module: string | null;
+  prisms: string[];
+}
+export const EMPTY_CHAOS: ChaosPick = {
+  gift: { win: 0, break: 0 },
+  module: null,
+  prisms: Array.from({ length: PRISM_SLOTS }, () => ''),
+};
 
 /** Un set choisi : le nombre de picks décide des pièces (1 → 4P, 2 → 2P+2P). */
 export interface SetPick {

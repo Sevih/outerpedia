@@ -705,6 +705,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.attacker.cond.target_lost_hp': '目标已损失生命',
   'tools.damage-calculator.attacker.cond.kill_stacks': '击杀层数',
   // Equipment panel labels
+  'tools.damage-calculator.personal_gift': '个人天赋',
   'tools.damage-calculator.equipment.title': '装备被动',
   'tools.damage-calculator.equipment.empty': '空 —— 点击选择',
   'tools.damage-calculator.equipment.accessory': '饰品',

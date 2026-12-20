@@ -35,6 +35,7 @@ import {
   STAT_ENHANCE_TYPES,
   type ActiveBuff,
 } from './aggregate';
+import { resolveChaosGrowth, type ChaosGrowthInput } from './chaos-growth';
 import { calcBaseStat } from './formula';
 import {
   ADDITIVE_ATTACK_TYPE,
@@ -150,6 +151,8 @@ export interface DamageGrowthData {
     applyTypeValue: number;
     levels: { level: number; optionType: string; value?: number; buffId?: string }[];
   }[];
+  /** Nœuds du Personal Gift, propres à chaque héros (chaos-growth.ts). */
+  personalGift?: DamageGrowthData['awakening'];
   maxLevelSteps: {
     basicStar: number;
     element: string;
@@ -690,6 +693,8 @@ export interface AttackerBuildInput {
   gear?: GearSelection;
   /** QUIRKS du compte (nœud d'éveil → niveau) — réglage hors z, comme Codex. */
   quirks?: Record<string, number>;
+  /** Personal Gift, prismes et Chaos Module portés (chaos-growth.ts). */
+  chaos?: ChaosGrowthInput;
   /** Conditions d'ÉTAT DE COMBAT déclarées REMPLIES (z `cs`, buffIds) —
    *  mécaniques perso (STATE_CONDITIONS, gear.ts) : active les entrées
    *  `stateful` (ex. `2000022_3_3` = 5 Kaizer Energy au S3 de Noa). */
@@ -903,6 +908,8 @@ export interface DamageReportResult {
   /** QUIRKS du compte (nœuds d'éveil à buff) — présent dès qu'un niveau > 0
    *  est fourni. */
   quirkPassives?: GearPassivesInfo;
+  /** Personal Gift, prismes et Chaos Module — présent dès qu'un est saisi. */
+  chaosPassives?: GearPassivesInfo;
   /** Passifs d'ALLIÉS (kit + EE des membres déclarés, cibles `MY_TEAM*` qui
    *  atteignent l'attaquant + auras `ENEMY*`) — présent dès qu'un allié est
    *  déclaré ; chaque entrée porte son `ally` (id du personnage). */
@@ -1092,6 +1099,7 @@ export function buildDamageReport(
     isBoss: target.boss === true,
     ...(targetClass !== undefined ? { class: targetClass } : {}),
     tower: target.mode?.startsWith('tower') === true,
+    broken: target.broken === true,
   };
   // Une chip porte aussi les groupes « un buff » (9996, 9998) ou « un débuff »
   // (9997, 9999) que testent les conditions (`IsCheckHasBuff`).
@@ -1277,6 +1285,24 @@ export function buildDamageReport(
       .filter((e) => scenarioSide(e, side) && e.active && !e.callers)
       .map((e) => e.buff);
 
+  // Croissance Chaos du porteur : hors de la fiche affichée (chaos-growth.ts).
+  const chaosPassives = attacker.chaos
+    ? resolveChaosGrowth(
+        attacker.chaos,
+        data.growth.personalGift ?? [],
+        data.buffs,
+        { element: attackerElement, class: char.class },
+        defenderElement,
+        target.mode,
+        metConditions,
+        fight,
+      )
+    : undefined;
+  const chaosBuffs = (side: 'attacker' | 'defender'): ActiveBuff[] =>
+    (chaosPassives?.entries ?? [])
+      .filter((e) => scenarioSide(e, side) && e.active && !e.callers)
+      .map((e) => e.buff);
+
   // Passifs d'ALLIÉS (lot « buffs d'alliés ») : pour chaque membre déclaré,
   // son kit (niveaux de skill au MAX — pas de saisie UI) et son EE passent
   // par les MÊMES résolveurs en mode allié — seules les cibles `MY_TEAM*`
@@ -1396,7 +1422,7 @@ export function buildDamageReport(
   const declaredFrom = new Map<ActiveBuff, { info: GearPassivesInfo; d: GearDynamicEntry }>();
   if (attacker.buffStacks) {
     const served = new Set<string>();
-    for (const i of [kitPassives, gearPassives, quirkPassives, allyPassives]) {
+    for (const i of [kitPassives, gearPassives, quirkPassives, chaosPassives, allyPassives]) {
       for (const d of i?.dynamic ?? []) {
         if (d.buff.type === RESOURCE_TYPE) continue; // compteur : lu par `resources`
         const onTarget = isDeclarableTargetDebuff(d);
@@ -1418,7 +1444,7 @@ export function buildDamageReport(
   // Buffs restreints par slot (`CallerSkillType`, gear.ts) : versés SEULEMENT
   // au slot dont le skill lanceur matche — jamais aux stats de combat (les
   // familles à canal de stat gatées sont signalées, pas des entrées).
-  const gatedInfos = () => [gearPassives, kitPassives, quirkPassives, allyPassives];
+  const gatedInfos = () => [gearPassives, kitPassives, quirkPassives, chaosPassives, allyPassives];
   const gatedBuffs = (side: 'attacker' | 'defender', skillType: string): ActiveBuff[] =>
     [...gatedInfos(), bossPassives].flatMap((i) =>
       (i?.entries ?? [])
@@ -1485,6 +1511,7 @@ export function buildDamageReport(
     ...gearBuffs('attacker'),
     ...kitBuffs('attacker'),
     ...quirkBuffs('attacker'),
+    ...chaosBuffs('attacker'),
     ...allyBuffs('attacker'),
     ...declaredDynamicBuffs,
   ];
@@ -1542,6 +1569,7 @@ export function buildDamageReport(
     ...gearBuffs('defender'),
     ...kitBuffs('defender'),
     ...quirkBuffs('defender'),
+    ...chaosBuffs('defender'),
     ...allyBuffs('defender'),
     ...declaredTargetDebuffs.filter((b) => b.type !== 'BT_STAT'),
   ];
@@ -2120,6 +2148,7 @@ export function buildDamageReport(
     ...(gearPassives ? { gearPassives } : {}),
     kitPassives,
     ...(quirkPassives ? { quirkPassives } : {}),
+    ...(chaosPassives ? { chaosPassives } : {}),
     ...(allyPassives ? { allyPassives } : {}),
   };
 }

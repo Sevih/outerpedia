@@ -1,0 +1,118 @@
+/**
+ * CROISSANCE CHAOS du héros — ce que la fiche affichée ne montre pas :
+ *   - Personal Gift : les deux nœuds qui pèsent sur le coup (avantage
+ *     d'élément, cible en break) ; les nœuds de stat sont dans la fiche ;
+ *   - Astral Prisms (Reactor et Module, trois par pièce) : des stats que le jeu
+ *     n'ajoute que dans leur contenu, Dimensional Singularity ou Chaos Rift ;
+ *   - option du Chaos Module : dégâts d'un skill, d'une portée, ou sous
+ *     condition de stat.
+ *
+ * Rien n'est en dur hors des ids : montants et conditions viennent de
+ * buffs.json, classés par le collecteur commun (gear.ts).
+ */
+import { makeCollector, type FightFacts, type GearPassivesInfo, type QuirkNode } from './gear';
+import type { DamageBuffsData } from './inputs';
+import type { Element } from './types';
+
+/** Nœuds du Personal Gift saisis : avantage d'élément, cible en break. */
+export const PERSONAL_GIFT_NODES = { win: '1003', break: '1004' } as const;
+export type PersonalGiftNode = keyof typeof PERSONAL_GIFT_NODES;
+export const PERSONAL_GIFT_MAX = 5;
+
+/** Prismes portés : trois dans le Reactor, trois dans le Module. */
+export const PRISM_SLOTS = 6;
+/** Stats de prisme qui peuvent peser sur un coup → fin de leur id de buff. */
+export const PRISM_STATS = {
+  atk: 'ATK',
+  damage_boost: 'DMGUP',
+  def: 'DEF',
+  hp: 'HP',
+  speed: 'SPEED',
+} as const;
+export type PrismStat = keyof typeof PRISM_STATS;
+/** Niveau d'un prisme = nombre de prismes de son élément dans sa pièce. */
+export const PRISM_MAX_LEVEL = 3;
+
+/** Contenu des prismes par mode d'encounters — ailleurs, ils ne comptent pas. */
+export const PRISM_CONTENT: Record<string, 'SINGULARITY' | 'CHAOS_LIFT'> = {
+  monad_battle_2: 'SINGULARITY',
+  chaos_rift: 'CHAOS_LIFT',
+};
+
+export interface PrismPick {
+  stat: PrismStat;
+  level: number;
+}
+
+export interface ChaosGrowthInput {
+  personalGift?: Partial<Record<PersonalGiftNode, number>>;
+  prisms?: PrismPick[];
+  /** Option du Chaos Module (id de buffs.json). */
+  moduleBuffId?: string;
+}
+
+const MODULE_PREFIX = 'BID_CHAOS_MODULE_';
+
+/** Code court d'un prisme dans z : stat puis niveau (`atk3`). */
+export const prismCode = (p: PrismPick): string => `${p.stat}${p.level}`;
+
+/** Prisme d'un code de z ; `undefined` si la stat ou le niveau n'existe pas. */
+export function parsePrismCode(code: unknown): PrismPick | undefined {
+  const m = typeof code === 'string' ? /^([a-z_]+)([1-9])$/.exec(code) : null;
+  if (!m || !Object.hasOwn(PRISM_STATS, m[1])) return undefined;
+  const level = Number(m[2]);
+  return level <= PRISM_MAX_LEVEL ? { stat: m[1] as PrismStat, level } : undefined;
+}
+
+/** Code court d'une option de module dans z, et retour. */
+export const moduleCode = (buffId: string): string => buffId.replace(MODULE_PREFIX, '');
+export const moduleBuffId = (code: unknown): string | undefined =>
+  typeof code === 'string' && /^[A-Z]+(_\d{1,2}){1,2}$/.test(code)
+    ? `${MODULE_PREFIX}${code}`
+    : undefined;
+
+/** Les buffs de la croissance Chaos, classés contre ce scénario. */
+export function resolveChaosGrowth(
+  growth: ChaosGrowthInput,
+  giftNodes: readonly QuirkNode[],
+  buffs: DamageBuffsData,
+  char: { element: Element; class?: string },
+  defenderElement: Element,
+  mode: string | undefined,
+  metConditions?: ReadonlySet<string>,
+  fight?: FightFacts,
+): GearPassivesInfo {
+  const { info, feedBuff } = makeCollector(
+    buffs,
+    char.element,
+    defenderElement,
+    metConditions,
+    fight,
+    undefined,
+    char.class,
+  );
+  for (const [key, id] of Object.entries(PERSONAL_GIFT_NODES)) {
+    const level = growth.personalGift?.[key as PersonalGiftNode] ?? 0;
+    if (level < 1) continue;
+    const buffId = giftNodes
+      .find((n) => n.id === id)
+      ?.levels.find((l) => l.level === level)?.buffId;
+    if (buffId) feedBuff('gift', id, buffId, 1);
+    else
+      info.unresolved.push({
+        source: 'gift',
+        sourceId: id,
+        buffId: id,
+        reason: 'nœud absent des tables',
+      });
+  }
+  const content = mode !== undefined ? PRISM_CONTENT[mode] : undefined;
+  if (content !== undefined)
+    for (const p of growth.prisms ?? []) {
+      const buffId = `BID_ASTRAL_PRISM_${content}_${PRISM_STATS[p.stat]}`;
+      feedBuff('prism', prismCode(p), buffId, p.level);
+    }
+  if (growth.moduleBuffId !== undefined)
+    feedBuff('module', growth.moduleBuffId, growth.moduleBuffId, 1);
+  return info;
+}

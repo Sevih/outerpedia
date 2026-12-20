@@ -21,7 +21,15 @@ import LZString from 'lz-string';
 import { ELEMENT_ORDER } from '@/lib/images';
 import { useStoredState } from '@/lib/client-storage';
 import { type CalculatorUrlState as UrlState, upgradeUrlState } from '@/lib/damage/scenario';
-import { EMPTY_ALLY, type AllyPick, type Props, type SetPick } from './contracts';
+import { PERSONAL_GIFT_MAX } from '@/lib/damage/chaos-growth';
+import {
+  EMPTY_ALLY,
+  EMPTY_CHAOS,
+  type AllyPick,
+  type ChaosPick,
+  type Props,
+  type SetPick,
+} from './contracts';
 import { CODEX_STORE, DEV_BUILD, GUILD_STORE, PREMIUM_STORE, QUIRKS_STORE } from './stores';
 
 export function useScenarioState({
@@ -32,7 +40,11 @@ export function useScenarioState({
   sets,
   talismanMains,
   targets,
-}: Pick<Props, 'chars' | 'kits' | 'weapons' | 'amulets' | 'sets' | 'talismanMains' | 'targets'>) {
+  chaos: chaosOptions,
+}: Pick<
+  Props,
+  'chars' | 'kits' | 'weapons' | 'amulets' | 'sets' | 'talismanMains' | 'targets' | 'chaos'
+>) {
   const [attackerId, setAttackerId] = useState<string | null>(null);
   // INDEX dans les paliers de transcendance du perso (défaut : palier max).
   const [transcend, setTranscend] = useState(0);
@@ -53,6 +65,8 @@ export function useScenarioState({
   const [eeOwned, setEeOwned] = useState(true);
   // Niveau d'enchant de l'EE (+0..+10) — ne sert qu'aux mains « dégâts vs élément ».
   const [eeLevel, setEeLevel] = useState(10);
+  // Personal Gift, Chaos Module et prismes : propres au héros, hors fiche.
+  const [chaos, setChaos] = useState<ChaosPick>(EMPTY_CHAOS);
   // Affinité (Trust) : la SAISIE est le niveau 0..100 (paliers tous les 20 —
   // Sevih 03/08/2026), servi tel quel au moteur (z `af`) qui le compare au
   // niveau requis de chaque ligne de la chaîne du perso ; le palier 0..5
@@ -140,6 +154,7 @@ export function useScenarioState({
     setAmuletSlug(null);
     setEeOwned(true);
     setEeLevel(10);
+    setChaos(EMPTY_CHAOS);
   };
 
   // Reset du SCÉNARIO (Sevih 27/07/2026) — les quirks (réglage de COMPTE) et
@@ -160,6 +175,7 @@ export function useScenarioState({
     setTalisMainLv(10);
     setEeOwned(true);
     setEeLevel(10);
+    setChaos(EMPTY_CHAOS);
     setStatVals({});
     setHpPct('100');
     setTargetTab('preset');
@@ -238,6 +254,18 @@ export function useScenarioState({
         if (typeof st.tml === 'number') setTalisMainLv(Math.min(Math.max(st.tml, 0), 10));
       }
       if (st.eo === 0) setEeOwned(false);
+      const giftLevel = (v: unknown) =>
+        typeof v === 'number' ? Math.min(Math.max(Math.round(v), 0), PERSONAL_GIFT_MAX) : 0;
+      setChaos({
+        gift: { win: giftLevel(st.pg?.[0]), break: giftLevel(st.pg?.[1]) },
+        module: (chaosOptions.modules[char.cls] ?? []).some((m) => m.code === st.cm)
+          ? (st.cm as string)
+          : null,
+        prisms: EMPTY_CHAOS.prisms.map((_, i) => {
+          const code = Array.isArray(st.pr) ? st.pr[i] : undefined;
+          return chaosOptions.prisms.some((p) => p.code === code) ? (code as string) : '';
+        }),
+      });
       if (typeof st.e === 'number') setEeLevel(Math.min(Math.max(st.e, 0), 10));
       if (st.v && typeof st.v === 'object')
         setStatVals(
@@ -401,6 +429,9 @@ export function useScenarioState({
         z.tm = talisMain;
         if (talisMainLv !== 10) z.tml = talisMainLv;
       }
+      if (chaos.gift.win || chaos.gift.break) z.pg = [chaos.gift.win, chaos.gift.break];
+      if (chaos.prisms.some(Boolean)) z.pr = chaos.prisms;
+      if (chaos.module) z.cm = chaos.module;
       if (!eeOwned) z.eo = 0;
       if (eeLevel !== 10) z.e = eeLevel;
       const vals = Object.fromEntries(Object.entries(statVals).filter(([, v]) => v !== ''));
@@ -517,6 +548,8 @@ export function useScenarioState({
     setEeOwned,
     eeLevel,
     setEeLevel,
+    chaos,
+    setChaos,
     affinityLvl,
     setAffinityLvl,
     affinityTier,

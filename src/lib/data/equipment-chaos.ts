@@ -1,8 +1,9 @@
 /**
  * Accès à l'ÉQUIPEMENT CHAOS (patch 1.4.23) : Chaos Reactor, Chaos Module
  * (`data/generated/equipment/chaos-{reactor,module}.json`) et Astral Prisms
- * (`data/generated/astral-prisms.json`). Le site les DÉCRIT seulement : ni
- * damage calc, ni builds, ni source d'obtention pour l'instant.
+ * (`data/generated/astral-prisms.json`). Le site les décrit, et le
+ * calculateur de dégâts les prend en saisie (lib/damage/chaos-growth.ts) ; ni
+ * builds, ni source d'obtention pour l'instant.
  *
  * Slugs : le nom EN (`slugifyEquipment`, règle du site), DÉPARTAGÉ quand
  * plusieurs objets portent le même nom — le jeu en a trois « Chaos Reactor »

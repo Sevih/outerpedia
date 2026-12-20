@@ -39,6 +39,16 @@ import { monsterQuirkMods, quirkBossType, type SpawnContext } from '@/lib/monste
 import { familyMembersFor, talismanMainBuffs, uniqueGroupsOf } from '@/lib/damage/preset-gear';
 import { conditionBuffRef } from '@/lib/damage/gear';
 import {
+  moduleCode,
+  PERSONAL_GIFT_NODES,
+  PRISM_STATS,
+  prismCode,
+  type PersonalGiftNode,
+  type PrismStat,
+} from '@/lib/damage/chaos-growth';
+import { getAstralPrisms, getChaosModules, moduleEffects } from '@/lib/data/equipment-chaos';
+import { getPersonalGift } from '@/lib/data/personal-gift';
+import {
   CLASS_ENUM,
   COMPARED_STATS,
   conditionForAttacker,
@@ -73,6 +83,7 @@ import {
   type DcGear,
   type DcLabels,
   type DcSet,
+  type DcChaos,
   type DcQuirkGroup,
   type DcSkillRow,
   type DcSpawn,
@@ -330,6 +341,46 @@ const QUIRK_CATEGORY_KEY: Record<string, string> = {
 // Damage » (majuscule) est la stat plate de la fiche, qui ne doit PAS matcher.
 const OFFENSIVE_QUIRK_DESC =
   /[Ii]ncreases [^.]*damage|Reduces Resilience of the Boss|[Rr]educes miss chance|[Ii]ncreases (Attack|Effectiveness) of <color=[^>]+>\w+<\/color> heroes/;
+
+/** Options de module lues par une ligne du rapport : dégâts du porteur, hors
+ *  celles réservées aux attaques duo. */
+function weighsOnReport(buffId: string): boolean {
+  const row = loadDamageBuffs().buffs[buffId]?.[0];
+  return (
+    row?.type === 'BT_DMG' &&
+    !row.callerSkillType?.split(',').every((c) => c.startsWith('SKT_BACKUP'))
+  );
+}
+
+/** Choix du Personal Gift et de l'équipement Chaos, textes du jeu. */
+function chaosOptions(lang: Lang): DcChaos {
+  const nodes = getPersonalGift().trees.flatMap((tr) => tr.nodes);
+  const gift = (Object.keys(PERSONAL_GIFT_NODES) as PersonalGiftNode[]).flatMap((key) => {
+    const n = nodes.find((x) => String(x.id) === PERSONAL_GIFT_NODES[key]);
+    if (!n) return [];
+    const desc = lRec(n.desc, lang) || n.desc.en;
+    return [{ key, texts: n.levels.map((l) => desc.replace('{0}', l.value ?? '')) }];
+  });
+  const modules: DcChaos['modules'] = {};
+  for (const m of getChaosModules()) {
+    const list = (modules[m.class] ??= []);
+    for (const o of moduleEffects(m.options).flat()) {
+      const code = moduleCode(o.buffId);
+      if (list.some((x) => x.code === code) || !weighsOnReport(o.buffId)) continue;
+      const label = (lRec(o.desc, lang) || o.desc.en).replace(/<[^>]+>/g, '');
+      list.push({ code, label });
+    }
+  }
+  const levels = getAstralPrisms().buffs;
+  const prisms = (Object.keys(PRISM_STATS) as PrismStat[]).flatMap((stat) =>
+    (levels[`BID_ASTRAL_PRISM_SINGULARITY_${PRISM_STATS[stat]}`] ?? []).map((l) => ({
+      code: prismCode({ stat, level: l.level }),
+      // Valeur d'abord : la case est étroite.
+      label: `+${l.display} ${statName(stat, lang)}`,
+    })),
+  );
+  return { gift, modules, prisms };
+}
 
 export default async function DamageCalculator({ lang }: { lang: Lang }) {
   const t = await getT(lang);
@@ -1285,6 +1336,13 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       p2: t(k('equipment.tier_2pc')),
       p4: t(k('equipment.tier_4pc')),
     },
+    chaos: {
+      title: t('equip.tab.chaos'),
+      personalGift: t(k('personal_gift')),
+      reactor: t('page.equipment.kind.reactor'),
+      module: t('page.equipment.kind.module'),
+      prisms: t('equip.chaos.prisms'),
+    },
     stats: {
       title: t(k('stat.label')),
       sheetNote: t(k('stats.sheet_note')),
@@ -1447,6 +1505,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       rankOptions={rankOptions}
       exBuffLabels={exBuffLabels}
       geas={geasBySeason}
+      chaos={chaosOptions(lang)}
     />
   );
 }

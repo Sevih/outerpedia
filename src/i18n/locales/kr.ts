@@ -717,6 +717,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.attacker.cond.target_lost_hp': '대상 잃은 체력',
   'tools.damage-calculator.attacker.cond.kill_stacks': '처치 스택',
   // Equipment panel labels
+  'tools.damage-calculator.personal_gift': '퍼스널 기프트',
   'tools.damage-calculator.equipment.title': '장비 패시브',
   'tools.damage-calculator.equipment.empty': '비어있음 — 클릭하여 선택',
   'tools.damage-calculator.equipment.accessory': '악세서리',

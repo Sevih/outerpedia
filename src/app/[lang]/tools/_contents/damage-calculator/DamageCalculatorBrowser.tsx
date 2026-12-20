@@ -52,6 +52,8 @@ import {
 } from '@/lib/damage/inputs';
 import { STAT_ENHANCE_TYPES } from '@/lib/damage/aggregate';
 import { BASE_AMOUNT_STATS, CLASS_ENUM, COMPARED_STATS } from '@/lib/damage/passives';
+import { PRISM_CONTENT } from '@/lib/damage/chaos-growth';
+import { ChaosGrowthCards } from './chaos-growth-cards';
 import { GeasPicker } from './geas-picker';
 import { pickExBuff } from '@/lib/damage/singularity';
 import { conditionBuffRef, RESOURCE_TYPE, SKILL_RANGE_SWITCHES } from '@/lib/damage/gear';
@@ -92,6 +94,7 @@ import {
   Stepper,
   TranscendSlider,
   vars,
+  wellClass,
 } from './ui';
 import { GearSlot, SetsSlot, TargetPicker } from './target-pickers';
 import { useScenarioState } from './use-scenario-state';
@@ -105,6 +108,12 @@ import { ScenariosPanel } from './ScenariosPanel';
 // fixtures lisent LA même définition que ce composant.
 
 // ── Composant principal ────────────────────────────────────────────────────
+
+/** Passifs du rapport côté attaquant, toutes sources (hors boss). */
+const attackerInfos = (r: DamageReportResult) =>
+  [r.kitPassives, r.gearPassives, r.quirkPassives, r.chaosPassives, r.allyPassives].filter(
+    (i) => i !== undefined,
+  );
 
 export function DamageCalculatorBrowser({
   chars,
@@ -129,6 +138,7 @@ export function DamageCalculatorBrowser({
   rankOptions,
   exBuffLabels,
   geas,
+  chaos: chaosOptions,
 }: Props) {
   const [tab, setTab] = useState<'calc' | 'settings'>('calc');
   // Feedback du bouton « copier le lien » (l'URL porte déjà tout le scénario).
@@ -163,6 +173,8 @@ export function DamageCalculatorBrowser({
     setEeOwned,
     eeLevel,
     setEeLevel,
+    chaos,
+    setChaos,
     affinityLvl,
     setAffinityLvl,
     affinityTier,
@@ -241,7 +253,16 @@ export function DamageCalculatorBrowser({
     buildZ,
     packZ,
     flushShareUrl,
-  } = useScenarioState({ chars, kits, weapons, amulets, sets, talismanMains, targets });
+  } = useScenarioState({
+    chars,
+    kits,
+    weapons,
+    amulets,
+    sets,
+    talismanMains,
+    targets,
+    chaos: chaosOptions,
+  });
 
   // ── Cycle de capture (harnais) : saisie « en jeu » dans la table Résultat,
   // un scénario = UNE ligne sauvée d'un `+` (Sevih 05/08/2026). ──
@@ -445,9 +466,7 @@ export function DamageCalculatorBrowser({
   // CheckAvailable § 12.1) n'est jamais évaluée par le moteur ; la coche du
   // panneau Contexte la déclare remplie (z `cs`).
   const statefulPassives = report
-    ? [report.kitPassives, report.gearPassives, report.quirkPassives, report.allyPassives].flatMap(
-        (i) => (i?.entries ?? []).filter((e) => e.stateful),
-      )
+    ? attackerInfos(report).flatMap((i) => i.entries.filter((e) => e.stateful))
     : [];
 
   const declareStacks = (buffId: string, next: number): void =>
@@ -474,8 +493,8 @@ export function DamageCalculatorBrowser({
   const stackableDynamics = (() => {
     const seen = new Set<string>();
     return report
-      ? [report.kitPassives, report.gearPassives, report.quirkPassives, report.allyPassives]
-          .flatMap((i) => i?.dynamic ?? [])
+      ? attackerInfos(report)
+          .flatMap((i) => i.dynamic)
           .filter((d) => {
             if (seen.has(d.buffId)) return false;
             if (isDeclarableTargetDebuff(d)) {
@@ -550,12 +569,7 @@ export function DamageCalculatorBrowser({
   const counterTypes = new Set(
     report
       ? [
-          ...[
-            report.kitPassives,
-            report.gearPassives,
-            report.quirkPassives,
-            report.allyPassives,
-          ].flatMap((i) => i?.entries ?? []),
+          ...attackerInfos(report).flatMap((i) => i.entries),
           ...(report.bossPassives?.entries ?? []),
         ]
           .filter((e) => e.side === 'attacker')
@@ -648,6 +662,7 @@ export function DamageCalculatorBrowser({
       if (attacker) return { name: attacker.label, ...(slot ? { slot } : {}) };
     }
     if (e.source === 'ee' && ee) return { name: ee.name, ...(slot ? { slot } : {}) };
+    if (e.source === 'module') return { name: L.chaos.module, ...(slot ? { slot } : {}) };
     if (e.source === 'quirk') {
       for (const g of quirks) {
         const n = g.nodes.find((x) => String(x.id) === e.sourceId);
@@ -879,8 +894,6 @@ export function DamageCalculatorBrowser({
 
   const offensiveSkills = kit.filter((s) => s.offensive);
   const supportSkills = kit.filter((s) => !s.offensive);
-
-  const wellClass = 'border-line-subtle bg-surface-sunken/70 rounded-lg border';
 
   // Pose des débuffs (décision Sevih 19/10/2026) : l'EFF de l'attaquant et la
   // RES de la cible groupées dans la carte cible, en preset comme en manuel —
@@ -1370,6 +1383,21 @@ export function DamageCalculatorBrowser({
                   </div>
                 </div>
               </Card>
+            )}
+
+            {attacker && (
+              <ChaosGrowthCards
+                data={chaosOptions}
+                cls={attacker.cls}
+                showPrisms={
+                  targetTab === 'preset' &&
+                  target !== undefined &&
+                  PRISM_CONTENT[target.modeSlug] !== undefined
+                }
+                pick={chaos}
+                onChange={setChaos}
+                labels={L.chaos}
+              />
             )}
           </div>
 

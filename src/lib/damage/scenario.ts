@@ -10,6 +10,13 @@
 
 import type { DamageBranch } from './harness';
 import {
+  moduleBuffId,
+  parsePrismCode,
+  PERSONAL_GIFT_MAX,
+  PRISM_SLOTS,
+  type ChaosGrowthInput,
+} from './chaos-growth';
+import {
   distinctDots,
   type AllyBuildInput,
   type AttackerBuildInput,
@@ -96,6 +103,12 @@ export interface CalculatorUrlState {
    *  0..10 (omis à 10) — buff d'équipe `BID_ITEM_STAT_OOPARTS_*` (§ 15). */
   tm?: string;
   tml?: number;
+  /** Personal Gift ([avantage d'élément, cible en break], niveaux 0..5) ·
+   *  prismes (codes `atk3` ; 3 du Reactor puis 3 du Module, vide = '') · option
+   *  du Chaos Module — codes courts, cf. chaos-growth.ts. */
+  pg?: [number, number];
+  pr?: string[];
+  cm?: string;
   /** Stats saisies · PV actuels (%). */
   v?: Record<string, string>;
   h?: string;
@@ -244,6 +257,24 @@ export function upgradeUrlState(st: CalculatorUrlState): CalculatorUrlState {
   return out;
 }
 
+/** Croissance Chaos saisie (z `pg`/`pr`/`cm`), revalidée. */
+function chaosOf(st: CalculatorUrlState): ChaosGrowthInput | undefined {
+  const giftLevel = (v: unknown): number =>
+    typeof v === 'number' ? clamp(Math.round(v), 0, PERSONAL_GIFT_MAX) : 0;
+  const [win, brk] = Array.isArray(st.pg) ? st.pg.map(giftLevel) : [0, 0];
+  const prisms = (Array.isArray(st.pr) ? st.pr : [])
+    .slice(0, PRISM_SLOTS)
+    .map(parsePrismCode)
+    .filter((p) => p !== undefined);
+  const moduleId = moduleBuffId(st.cm);
+  if (!win && !brk && !prisms.length && moduleId === undefined) return undefined;
+  return {
+    ...(win || brk ? { personalGift: { win, break: brk } } : {}),
+    ...(prisms.length ? { prisms } : {}),
+    ...(moduleId !== undefined ? { moduleBuffId: moduleId } : {}),
+  };
+}
+
 /**
  * L'état `?z=` (décompressé) → entrées de `buildDamageReport`. Un champ
  * absent garde la valeur par défaut de l'UI (niveau 120, PV 100 %…) — les
@@ -341,6 +372,8 @@ export function buildInputsFromZ(
     // EE : porté par défaut (`eo: 0` = absent), enchant par défaut +10.
     if (st.eo !== 0) gear.ee = { enchant: clamp(st.e ?? 10, 0, 10) };
     if (Object.keys(gear).length) attacker.gear = gear;
+    const chaos = chaosOf(st);
+    if (chaos) attacker.chaos = chaos;
     // ALLIÉS déclarés → passifs d'équipe (kit + EE + talisman + arme +
     // accessoire, mode allié de resolveGearPassives — 24/08/2026 : la main
     // de talisman est un buff d'équipe, le sondage du 23/08 était mal cadré).

@@ -228,6 +228,13 @@ export function DebugHarness({
     }
   };
 
+  const extra = (
+    [
+      ['quirks du compte', result?.quirkPassives],
+      ['Personal Gift et équipement Chaos', result?.chaosPassives],
+    ] as const
+  ).flatMap(([title, info]) => (info ? [[title, info] as const] : []));
+
   return (
     <section className="border-line-subtle bg-surface-raised/60 space-y-3.5 rounded-xl border p-3.5">
       {/* ── En-tête : titre + badge DEV ONLY ── */}
@@ -458,13 +465,13 @@ export function DebugHarness({
           </div>
         )}
 
-        {/* QUIRKS du compte (nœuds d'éveil à buff — gear.ts). */}
-        {result?.quirkPassives && (
-          <div className={`${WELL} px-3 py-2`}>
+        {/* Quirks du compte (gear.ts) ; Personal Gift et équipement Chaos. */}
+        {extra.map(([title, info]) => (
+          <div key={title} className={`${WELL} px-3 py-2`}>
             <p className="text-content-subtle mb-1 font-mono text-[9px] tracking-wide uppercase">
-              quirks du compte
+              {title}
             </p>
-            {result.quirkPassives.entries.map((e, i) => (
+            {info.entries.map((e, i) => (
               <p
                 key={`${e.buffId}:${i}`}
                 className={`text-2xs font-mono leading-relaxed ${
@@ -480,18 +487,18 @@ export function DebugHarness({
                 {e.active ? '' : ' — inactif (condition)'}
               </p>
             ))}
-            {result.quirkPassives.dynamic.map((d, i) => (
+            {info.dynamic.map((d, i) => (
               <p key={`d:${d.buffId}:${i}`} className="text-content-subtle text-2xs font-mono">
                 ⏱ [nœud {d.sourceId}] {d.buffId} · {d.buff.type} · proc {d.createType} — non simulé
               </p>
             ))}
-            {result.quirkPassives.unresolved.map((u, i) => (
+            {info.unresolved.map((u, i) => (
               <p key={`u:${u.buffId}:${i}`} className="text-warn text-2xs font-mono">
                 ⚠ [nœud {u.sourceId}] {u.buffId} : {u.reason} — contribution 0
               </p>
             ))}
           </div>
-        )}
+        ))}
 
         {/* Un accordéon par slot du rapport ; dedans : états × branches. */}
         {result &&

@@ -107,7 +107,18 @@ export interface GearSelection {
 
 // ── Sorties ─────────────────────────────────────────────────────────────────
 
-export type GearSource = 'weapon' | 'amulet' | 'set' | 'talisman' | 'ee' | 'kit' | 'quirk';
+export type GearSource =
+  | 'weapon'
+  | 'amulet'
+  | 'set'
+  | 'talisman'
+  | 'ee'
+  | 'kit'
+  | 'quirk'
+  // Croissance Chaos (chaos-growth.ts) : Personal Gift, prisme, Chaos Module.
+  | 'gift'
+  | 'prism'
+  | 'module';
 
 export interface GearPassiveEntry {
   source: GearSource;
@@ -390,6 +401,8 @@ const REPORT_SKILL_TYPES = new Set([
 /** Ce que le scénario sait du combat : la cible, le lieu, les skills. */
 export interface FightFacts {
   isBoss?: boolean;
+  /** Cible en break — évalue `TARGET_BREAK`. */
+  broken?: boolean;
   /** Classe `CCT_*` du monstre — évalue `TARGET_CLASS` ; absente (cible
    *  manuelle) : la condition se déclare. */
   class?: string;
@@ -405,6 +418,15 @@ export interface FightFacts {
    *  Demiurge Lambda, Santa Sweetheart Luna), par `ToolTipID`. */
   resources?: Readonly<Record<number, { stacks: number; max: number }>>;
 }
+
+/** Stats d'un seul contenu, un BT_STAT une fois dedans : la tour (filtrée par le
+ *  collecteur), la Singularity et le Chaos Rift (prismes, posés par
+ *  chaos-growth.ts dans leur contenu seulement). */
+const CONTENT_STAT_TYPES: ReadonlySet<string> = new Set([
+  'BT_STAT_TOWER_CONTENT',
+  'BT_STAT_SINGULARITY',
+  'BT_STAT_CHAOS_LIFT',
+]);
 
 /** `CheckUseSkillRange` : la portée du skill LANCÉ, donc une restriction par
  *  ligne du rapport. */
@@ -457,6 +479,7 @@ export function gearConditionMet(
   );
   if (element !== undefined) return element;
   if (condition === 'TARGET_IS_BOSS') return fight?.isBoss;
+  if (condition === 'TARGET_BREAK') return fight?.broken;
   if (condition === 'TARGET_CLASS')
     return fight?.class !== undefined ? CLASS_ENUM[fight.class] === conditionValue : undefined;
   if (condition === 'OWNER_IS_BOSS') return ownerIsBoss;
@@ -524,7 +547,7 @@ function toActiveBuff(row: DataBuffLevel, buffId: string): ActiveBuff {
 /** Collecteur partagé équipement/kit : classe et range les lignes de buff.
  *  `metConditions` : buffIds dont la condition d'ÉTAT est déclarée remplie
  *  par le scénario (z `cs`) — consommé par la branche `stateful`. */
-function makeCollector(
+export function makeCollector(
   buffs: DamageBuffsData,
   attackerElement: Element,
   defenderElement: Element,
@@ -590,7 +613,7 @@ function makeCollector(
     const row = {
       ...tableRow,
       ...(resourceStat ? { type: 'BT_STAT' } : {}),
-      ...(tableRow.type === 'BT_STAT_TOWER_CONTENT' ? { type: 'BT_STAT' } : {}),
+      ...(CONTENT_STAT_TYPES.has(tableRow.type) ? { type: 'BT_STAT' } : {}),
       ...(toElement !== undefined ? { targetType: 'MY_TEAM' } : {}),
     };
     const ct = row.createType;
