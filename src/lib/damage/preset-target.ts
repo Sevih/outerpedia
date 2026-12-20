@@ -20,15 +20,32 @@ import { encounterSpawnContexts, type Encounter } from '@/lib/data/encounters';
 import { getMonster } from '@/lib/data/monsters';
 import { combatStatAt, quirkBossType, statAt, type SpawnContext } from '@/lib/monster-stats';
 import { guildRaidGeas } from './geas';
-import type { TargetStatKey } from './inputs';
+import type { DamageData, TargetStatKey } from './inputs';
 import type { ResolvedPresetTarget } from './scenario';
-import { singularityExChoice, type SingularityData } from './singularity';
+import { heldRankOptions, singularityExChoice, type SingularityData } from './singularity';
 
 const dungeons = (): EncountersFile => loadDataJson<EncountersFile>('generated/encounters.json');
 const geasPool = (): NonNullable<Glossaries['geas']> =>
   loadDataJson<Glossaries>('generated/glossaries.json').geas ?? {};
 const singularity = (): SingularityData =>
   loadDataJson<SingularityData>('generated/singularity.json');
+
+const buffs = (): DamageData['buffs'] =>
+  loadDataJson<DamageData['buffs']>('generated/damage/buffs.json');
+
+/** Options de rang d'un spawn de Singularity, celles des rangs passés comprises
+ *  (`heldRankOptions`) ; ailleurs, celles du spawn. */
+export function presetRankOptions(
+  ref: EncountersFile[string],
+  ctx: SpawnContext,
+): string[] | undefined {
+  if (ref.mode !== 'monad_battle_2') return ctx.options?.length ? ctx.options : undefined;
+  return heldRankOptions(
+    ref.ranks ?? [],
+    ctx.rank,
+    (id) => buffs().buffs[id]?.[0]?.isTypeOverlap === true,
+  );
+}
 
 /**
  * Clé de tri d'une cible d'Infiltration Operation (`DungeonRef.infiltration`),
@@ -145,6 +162,7 @@ export function resolvePresetTarget(
     ref.mode === 'monad_battle_2'
       ? singularityExChoice(singularity(), encounterId, ref.ranks ?? [], ctx.rank)
       : undefined;
+  const rankOptions = presetRankOptions(ref, ctx);
   const geas = guildRaidGeas(ref, dungeons(), geasPool());
   return {
     element: monster.element,
@@ -154,7 +172,7 @@ export function resolvePresetTarget(
     mode: ref.mode,
     // La cible du preset EST le monstre : ses passifs s'activent (passives.ts).
     monsterId,
-    ...(ctx.options?.length ? { rankOptions: ctx.options } : {}),
+    ...(rankOptions ? { rankOptions } : {}),
     ...(exBuffs ? { exBuffs } : {}),
     ...(geas ? { geas } : {}),
   };

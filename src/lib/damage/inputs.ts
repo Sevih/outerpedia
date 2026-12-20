@@ -207,6 +207,9 @@ export interface DataBuffLevel {
   /** `IsIDOverlap` — deux poses du même `BuffID` coexistent ; sinon la
    *  seconde retrouve la première (`CBuff`, `FindBuff(BuffID)`). */
   isIdOverlap?: boolean;
+  /** `IsTypeOverlap` — coexiste avec un buff du même type et d'un autre
+   *  `BuffID` ; sinon il le remplace (`heldRankOptions`, singularity.ts). */
+  isTypeOverlap?: boolean;
   /** Pose sans jet de résistance § 5 si `isIgnoreResist` (dont
    *  `DEBUFF_IGNORE_RESIST`, `DEBUFF_IGNORE_ALL`) ; ≥ DEBUFF = débuff
    *  (`IsDebuff`, polarité du renfort ENHANCE § 14.1). */

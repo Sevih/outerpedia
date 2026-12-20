@@ -171,6 +171,37 @@ describe('Singularity — règle d’élément à partir de S (−70 % au final)
   });
 });
 
+describe('Singularity — DoT réduits, une réduction par rang, qui se cumulent', () => {
+  // Gnosis Beth : l'Eternal Bleeding de son S1, sans le renfort de sa transcendance.
+  const tick = (rank: string): number => {
+    const r = buildDamageReport(
+      {
+        ...attacker('2000092'),
+        transcendIndex: 0,
+        sheet: { ...attacker('2000092').sheet, buff_chance: 3000 },
+      },
+      target(rank),
+      data,
+    );
+    return r.slots[0].dots![0].damagePerTick;
+  };
+
+  it('EX −20 %, EX+ −50 %, plus rien dès EX++', () => {
+    const full = tick('SSS++');
+    expect(full).toBeGreaterThan(0);
+    expect(tick('EX') / full).toBeCloseTo(0.8, 2);
+    expect(tick('EX+') / full).toBeCloseTo(0.5, 2);
+    expect(tick('EX++')).toBeLessThanOrEqual(1);
+    expect(tick('EX+++')).toBeLessThanOrEqual(1);
+  });
+
+  it('la réduction de dégâts directs, elle, n’est portée qu’une fois', () => {
+    const held = target('EX+').rankOptions!;
+    expect(held.filter((o) => /limit_dot/.test(o))).toHaveLength(2);
+    expect(new Set(held).size).toBe(held.length);
+  });
+});
+
 describe('Singularity — EX Buff', () => {
   const boost = (id: string, exBuff: string): number =>
     run(id, target('EX', { exBuff })).critical!.damageRate -

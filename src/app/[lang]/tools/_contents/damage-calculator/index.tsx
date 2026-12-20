@@ -31,6 +31,7 @@ import { SHEET_FIELDS, TARGET_FIELDS } from '@/lib/damage/scenario';
 import {
   infiltrationOrder,
   presetSpawnCombat,
+  presetRankOptions,
   presetSpawnPremium,
   presetSpawnStats,
 } from '@/lib/damage/preset-target';
@@ -1053,13 +1054,14 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
           ref.mode === 'monad_battle_2'
             ? singularityExChoice(singularityRules(), id, ref.ranks ?? [], s.rank)
             : undefined;
+        const rankOpts = presetRankOptions(ref, s);
         return {
           ...(label ? { label } : {}),
           level: s.level,
           stats,
           ...(premium ? { premium } : {}),
           ...(combat ? { combat } : {}),
-          ...(s.options?.length ? { opts: rankOptionsIndex(s.options) } : {}),
+          ...(rankOpts ? { opts: rankOptionsIndex(rankOpts) } : {}),
           ...(ex ? { ex } : {}),
         };
       });

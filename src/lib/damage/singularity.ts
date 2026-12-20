@@ -5,7 +5,8 @@
  * Le RANG monte pendant le combat avec les dégâts cumulés. À chaque passage,
  * le jeu recalcule niveau et stats, puis pose les buffs du rang atteint
  * (`DungeonRank.options`) : réduction de dégâts, règle d'élément à partir de
- * S, DoT réduits en EX. La réduction d'un rang REMPLACE celle du précédent.
+ * S, DoT réduits en EX. La réduction d'un rang REMPLACE celle du précédent ;
+ * celles des DoT, d'ids différents, se CUMULENT (`heldRankOptions`).
  * Dès le rang de l'EX Buff, les héros d'un élément ou d'une classe gagnent un
  * bonus de dégâts : celui du boss, ou celui choisi au Mock Battle.
  *
@@ -62,6 +63,26 @@ export function singularityExChoice(
   if (!options.length) return undefined;
   const own = singularityExBuffOf(data, dungeonId);
   return { ...(own !== undefined && options.includes(own) ? { default: own } : {}), options };
+}
+
+/**
+ * Options PORTÉES à un rang atteint en combat. Au passage de rang, le jeu pose
+ * les buffs du nouveau sans retirer ceux d'avant : `IsTypeOverlap` décide. À
+ * faux (réduction de dégâts directs), le nouveau remplace l'ancien ; à vrai, les
+ * deux restent — DoT −20 % en EX, −50 % en EX+, −100 % dès EX++ (tics de
+ * Punishment mesurés contre Urd, 20/12/2026).
+ */
+export function heldRankOptions(
+  ranks: readonly { name?: string; options?: string[] }[],
+  rank: string | undefined,
+  overlaps: (buffId: string) => boolean,
+): string[] | undefined {
+  const at = rank === undefined ? -1 : ranks.findIndex((r) => r.name === rank);
+  if (at < 0) return undefined;
+  const own = ranks[at].options ?? [];
+  const before = ranks.slice(0, at).flatMap((r) => r.options ?? []);
+  const held = [...new Set([...before.filter(overlaps), ...own])];
+  return held.length ? held : undefined;
 }
 
 /** L'EX Buff du scénario : le choix DÉCLARÉ s'il est offert, sinon celui du
