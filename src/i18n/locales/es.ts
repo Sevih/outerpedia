@@ -829,6 +829,9 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.own_buffs': 'Bonos en el atacante',
   'tools.damage-calculator.context.own_debuffs': 'Debuffs en el atacante',
   'tools.damage-calculator.context.team_buffs': 'Bonos en el equipo (incluido el lanzador)',
+  'tools.damage-calculator.context.own_buffs_hint': 'Solo bonos visibles',
+  'tools.damage-calculator.context.team_buffs_hint':
+    'Solo bonos visibles; los que se aplican al usar la habilidad se suman automáticamente',
   'tools.damage-calculator.context.range_all': 'golpea a todos los enemigos',
   'tools.damage-calculator.context.range_single': 'un solo objetivo',
   'tools.damage-calculator.context.on_target': 'en el objetivo:',

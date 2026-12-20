@@ -804,6 +804,9 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.own_buffs': '攻撃側のバフ数',
   'tools.damage-calculator.context.own_debuffs': '攻撃側のデバフ数',
   'tools.damage-calculator.context.team_buffs': 'チーム全体のバフ数（使用者を含む）',
+  'tools.damage-calculator.context.own_buffs_hint': '表示されているバフのみ',
+  'tools.damage-calculator.context.team_buffs_hint':
+    '表示されているバフのみ。スキル使用時に付与されるバフは自動で加算されます',
   'tools.damage-calculator.context.range_all': '敵全体に攻撃',
   'tools.damage-calculator.context.range_single': '敵単体に攻撃',
   'tools.damage-calculator.context.on_target': '対象に：',

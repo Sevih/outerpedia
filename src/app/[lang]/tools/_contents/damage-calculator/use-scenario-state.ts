@@ -129,11 +129,12 @@ export function useScenarioState({
   // (entrées `stateful` de gear.ts) ; toggles dans le harnais.
   const [metConds, setMetConds] = useState<string[]>([]);
   // Compteurs § 9.1 DÉCLARÉS (« ×N buffs/débuffs » — z `ob`/`od`/`ot`/`db`/
-  // `dd`) : jamais dérivés des chips (elles ne couvrent pas tous les états du
-  // jeu) ; steppers visibles seulement quand un passif LIT la famille.
-  const [atkBuffN, setAtkBuffN] = useState(0);
+  // `dd`) ; steppers visibles seulement quand un passif LIT la famille.
+  // `ob`/`ot` : null = préremplis par les buffs cochés (`checkedBuffCount`),
+  // un nombre = saisi à la main (0 compris).
+  const [atkBuffN, setAtkBuffN] = useState<number | null>(null);
   const [atkDebuffN, setAtkDebuffN] = useState(0);
-  const [atkTeamBuffN, setAtkTeamBuffN] = useState(0);
+  const [atkTeamBuffN, setAtkTeamBuffN] = useState<number | null>(null);
   const [fallenAllies, setFallenAllies] = useState(0);
   const [killN, setKillN] = useState(0);
   const [tgtBuffN, setTgtBuffN] = useState(0);
@@ -205,9 +206,9 @@ export function useScenarioState({
     setAtkFx([]);
     setTgtFx([]);
     setMetConds([]);
-    setAtkBuffN(0);
+    setAtkBuffN(null);
     setAtkDebuffN(0);
-    setAtkTeamBuffN(0);
+    setAtkTeamBuffN(null);
     setFallenAllies(0);
     setKillN(0);
     setTgtBuffN(0);
@@ -461,9 +462,9 @@ export function useScenarioState({
       if (atkFx.length) z.b = atkFx;
       if (tgtFx.length) z.d = tgtFx;
       if (metConds.length) z.cs = metConds;
-      if (atkBuffN > 0) z.ob = atkBuffN;
+      if (atkBuffN !== null) z.ob = atkBuffN;
       if (atkDebuffN > 0) z.od = atkDebuffN;
-      if (atkTeamBuffN > 0) z.ot = atkTeamBuffN;
+      if (atkTeamBuffN !== null) z.ot = atkTeamBuffN;
       if (fallenAllies > 0) z.fa = fallenAllies;
       if (killN > 0) z.kn = killN;
     }

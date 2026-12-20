@@ -1511,6 +1511,8 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       hiddenAfterAttack: t(k('context.hidden_after_attack')),
       hiddenFullResource: t(k('context.hidden_full_resource')),
       hiddenBossSkill: t(k('context.hidden_boss_skill')),
+      ownBuffsHint: t(k('context.own_buffs_hint')),
+      teamBuffsHint: t(k('context.team_buffs_hint')),
     },
     team: {
       emptySlot: t(k('team.empty')),

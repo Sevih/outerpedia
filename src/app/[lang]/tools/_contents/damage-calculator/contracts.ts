@@ -500,6 +500,8 @@ export interface DcLabels {
     hiddenAfterAttack: string;
     hiddenFullResource: string;
     hiddenBossSkill: string;
+    ownBuffsHint: string;
+    teamBuffsHint: string;
     /** Gabarits des conditions à buff RÉFÉRENCÉ (placeholder `{buff}` → tag
      *  inline icône + nom) — « Target has {buff} » (Sevih 22/08/2026). */
     condsRef: Record<string, string>;

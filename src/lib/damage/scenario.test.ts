@@ -52,10 +52,28 @@ describe('buildInputsFromZ — attaquant', () => {
       sheet: { atk: 10000, critical_rate: 505, speed: 0 },
       hpPct: 75,
       fx: ['atk', 't_marked'],
+      // Compteurs absents : le buff coché (atk ; t_marked est sur la cible).
+      buffCount: 1,
+      teamBuffCount: 1,
       // EE porté à +10 par défaut (miroir de l'UI) — sans effet pour un perso
       // sans EE (gear.ts ne trouve pas de pièce liée).
       gear: { ee: { enchant: 10 } },
     });
+  });
+
+  it('buffs de l’attaquant et de l’équipe : préremplis par les buffs cochés, corrigeables', () => {
+    const at = (over: Partial<CalculatorUrlState>) => buildInputsFromZ({ ...z, ...over }).attacker!;
+    // Débuffs du lanceur et chips de la cible exclus ; clé inconnue ignorée.
+    const b = ['atk', 'chd', 'spd', 'atk_down', 't_def_down', 'crit'];
+    expect(at({ b }).buffCount).toBe(3);
+    expect(at({ b }).teamBuffCount).toBe(3);
+    // Saisie à la main : l'emporte, 0 compris.
+    expect(at({ b, ob: 5, ot: 7 })).toMatchObject({ buffCount: 5, teamBuffCount: 7 });
+    expect(at({ b, ob: 0, ot: 0 }).buffCount).toBeUndefined();
+    expect(at({ b, ob: 0, ot: 0 }).teamBuffCount).toBeUndefined();
+    // Rien de coché : rien.
+    expect(at({ b: [] }).buffCount).toBeUndefined();
+    expect(at({ b: [] }).teamBuffCount).toBeUndefined();
   });
 
   it('codexLevel/guildLevel/premiumHp viennent des options (HORS z — réglages de compte)', () => {

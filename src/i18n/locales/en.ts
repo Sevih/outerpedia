@@ -823,6 +823,9 @@ const en = {
   'tools.damage-calculator.context.own_buffs': 'Buffs on the attacker',
   'tools.damage-calculator.context.own_debuffs': 'Debuffs on the attacker',
   'tools.damage-calculator.context.team_buffs': 'Buffs across the team (caster included)',
+  'tools.damage-calculator.context.own_buffs_hint': 'Visible buffs only',
+  'tools.damage-calculator.context.team_buffs_hint':
+    'Visible buffs only; those applied when the skill is used are added automatically',
   'tools.damage-calculator.context.range_all': 'hits all enemies',
   'tools.damage-calculator.context.range_single': 'hits a single enemy',
   'tools.damage-calculator.context.on_target': 'on the target:',

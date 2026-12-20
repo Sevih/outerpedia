@@ -40,6 +40,7 @@ import { GameText } from '@/components/ui/GameText';
 import { SkillIconTip } from './SkillTip';
 import {
   buildInputsFromZ,
+  checkedBuffCount,
   flattenReport,
   ownStatsOf,
   type CalculatorUrlState as UrlState,
@@ -600,9 +601,17 @@ export function DamageCalculatorBrowser({
           .map((e) => e.buff.type.replace(/_LIMIT$/, ''))
       : [],
   );
+  const checkedBuffs = checkedBuffCount(atkFx);
   const counterInputs = (
     [
-      { type: 'BT_DMG_OWNER_BUFF', label: L.context.ownBuffs, value: atkBuffN, set: setAtkBuffN },
+      {
+        type: 'BT_DMG_OWNER_BUFF',
+        label: L.context.ownBuffs,
+        // Prérempli par les buffs cochés tant que rien n'est saisi (pont).
+        value: atkBuffN ?? checkedBuffs,
+        set: setAtkBuffN,
+        hint: L.context.ownBuffsHint,
+      },
       {
         type: 'BT_DMG_OWNER_DEBUFF',
         label: L.context.ownDebuffs,
@@ -612,8 +621,9 @@ export function DamageCalculatorBrowser({
       {
         type: 'BT_DMG_OWNER_TEAM_BUFF',
         label: L.context.teamBuffs,
-        value: atkTeamBuffN,
+        value: atkTeamBuffN ?? checkedBuffs,
         set: setAtkTeamBuffN,
+        hint: L.context.teamBuffsHint,
         // Σ sur l'ÉQUIPE entière — plafond plus large que les compteurs mono-
         // entité (même borne que le pont scenario.ts).
         max: 40,
@@ -2221,19 +2231,20 @@ export function DamageCalculatorBrowser({
                         </>
                       )}
                       {counterInputs.map((c) => (
-                        <label
-                          key={c.type}
-                          className="flex items-center justify-between gap-2 text-xs"
-                        >
-                          <span className={c.value > 0 ? 'text-content' : 'text-content-muted'}>
-                            {c.label}
-                          </span>
-                          <StackField
-                            value={c.value}
-                            max={'max' in c ? c.max : 20}
-                            onChange={c.set}
-                          />
-                        </label>
+                        <div key={c.type}>
+                          <label className="flex items-center justify-between gap-2 text-xs">
+                            <span className={c.value > 0 ? 'text-content' : 'text-content-muted'}>
+                              {c.label}
+                            </span>
+                            <StackField
+                              value={c.value}
+                              max={'max' in c ? c.max : 20}
+                              onChange={c.set}
+                            />
+                          </label>
+                          {/* Compteurs préremplis par les buffs cochés. */}
+                          {'hint' in c && <p className="text-content-subtle text-2xs">{c.hint}</p>}
+                        </div>
                       ))}
                       {/* Buffs sans icône que le jeu compte après une action
                         que le scénario ne connaît pas : à ajouter soi-même. */}

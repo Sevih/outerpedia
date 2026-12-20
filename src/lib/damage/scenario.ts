@@ -19,6 +19,7 @@ import {
 } from './chaos-growth';
 import {
   distinctDots,
+  FX_CATALOG,
   type AllyBuildInput,
   type AttackerBuildInput,
   type DamageReportResult,
@@ -172,7 +173,9 @@ export interface CalculatorUrlState {
   /** Compteurs § 9.1 DÉCLARÉS (steppers du panneau Contexte, omis à 0) :
    *  buffs/débuffs de l'attaquant (`ob`/`od`), Σ buffs de son équipe (`ot`),
    *  buffs/débuffs de la cible (`db`/`dd`) — familles BT_DMG_OWNER_BUFF,
-   *  OWNER_DEBUFF, OWNER_TEAM_BUFF, TARGET_BUFF, TARGET_DEBUFF. */
+   *  OWNER_DEBUFF, OWNER_TEAM_BUFF, TARGET_BUFF, TARGET_DEBUFF. `ob` et `ot`
+   *  ABSENTS valent le nombre de buffs cochés sur l'attaquant
+   *  (`checkedBuffCount`) ; un nombre saisi, 0 compris, l'emporte. */
   ob?: number;
   od?: number;
   ot?: number;
@@ -304,6 +307,20 @@ function chaosOf(st: CalculatorUrlState): ChaosGrowthInput | undefined {
 }
 
 /**
+ * Buffs VISIBLES cochés sur l'attaquant (chips de `b` hors débuffs) : valeur
+ * par défaut de « buffs de l'attaquant » (`ob`) et de « buffs de l'équipe »
+ * (`ot`, qui comprend le lanceur). Les buffs que les chips ne couvrent pas
+ * (chance de crit…) se corrigent à la main.
+ */
+export function checkedBuffCount(b: readonly unknown[] | undefined): number {
+  return (b ?? []).filter((k) => {
+    if (typeof k !== 'string' || k.startsWith('t_')) return false;
+    const fx = FX_CATALOG[k];
+    return fx != null && fx.debuff !== true;
+  }).length;
+}
+
+/**
  * L'état `?z=` (décompressé) → entrées de `buildDamageReport`. Un champ
  * absent garde la valeur par défaut de l'UI (niveau 120, PV 100 %…) — les
  * deux consommateurs restent d'accord par construction.
@@ -314,6 +331,9 @@ export function buildInputsFromZ(
 ): ScenarioBuildResult {
   const st = upgradeUrlState(raw);
   const ignored: string[] = [];
+  const checked = checkedBuffCount(st.b);
+  const ownBuffs = typeof st.ob === 'number' ? st.ob : checked;
+  const teamBuffs = typeof st.ot === 'number' ? st.ot : checked;
 
   let attacker: AttackerBuildInput | undefined;
   if (st.a) {
@@ -346,9 +366,9 @@ export function buildInputsFromZ(
         ? { metConditions: st.cs.filter((x): x is string => typeof x === 'string') }
         : {}),
       // Compteurs § 9.1 côté attaquant — déclarés, bornés (0 = famille à 0).
-      ...(typeof st.ob === 'number' && st.ob > 0 ? { buffCount: clamp(st.ob, 0, 20) } : {}),
+      ...(ownBuffs > 0 ? { buffCount: clamp(ownBuffs, 0, 20) } : {}),
       ...(typeof st.od === 'number' && st.od > 0 ? { debuffCount: clamp(st.od, 0, 20) } : {}),
-      ...(typeof st.ot === 'number' && st.ot > 0 ? { teamBuffCount: clamp(st.ot, 0, 40) } : {}),
+      ...(teamBuffs > 0 ? { teamBuffCount: clamp(teamBuffs, 0, 40) } : {}),
       ...(typeof st.fa === 'number' && st.fa > 0 ? { fallenAllies: clamp(st.fa, 0, 3) } : {}),
       ...(typeof st.kn === 'number' && st.kn > 0 ? { killCount: clamp(st.kn, 0, 99) } : {}),
       ...(st.fm === 1 ? { transformed: true } : {}),
