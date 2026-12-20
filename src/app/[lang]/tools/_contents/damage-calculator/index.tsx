@@ -41,8 +41,11 @@ import {
   CLASS_ENUM,
   COMPARED_STATS,
   conditionForAttacker,
+  geasEntries,
   staticBossPassives,
+  type BossPassiveEntry,
 } from '@/lib/damage/passives';
+import { guildRaidGeas, guildRaidSeason } from '@/lib/damage/geas';
 import { singularityExChoice } from '@/lib/damage/singularity';
 import { singularityExBuffs, singularityRules } from '@/lib/data/singularity';
 import { buildEffectRefs } from './cond-names';
@@ -51,7 +54,7 @@ import type { ActiveBuff } from '@/lib/damage/aggregate';
 import { loadDataJson } from '@/lib/data/disk';
 import { burstSkills, dedupSkills } from '@/lib/skill-view';
 import { img } from '@/lib/images';
-import type { BuffValues, EncountersFile, LangDict, Skill } from '@contracts';
+import type { BuffValues, EncountersFile, Glossaries, LangDict, Skill } from '@contracts';
 import { getDamageScaling } from '@/lib/data/damage-scaling';
 import { getEquipmentPassives } from '@/lib/data/equipment-passives';
 import { getEquipmentEe } from '@/lib/data/equipment-ee';
@@ -62,6 +65,7 @@ import { getQuirks } from '@/lib/data/quirks';
 import { DamageCalculatorBrowser } from './DamageCalculatorBrowser';
 import {
   type DcBossPassive,
+  type DcGeas,
   type DcBuffOption,
   type DcChar,
   type DcEE,
@@ -156,6 +160,8 @@ const GLOSS: {
   /** Titres officiels des saisons de guild raid (n° → « The Frost Legion »…)
    *  — cartes de saison du picker de cible. */
   guildRaidSeasons?: Record<string, LangDict>;
+  /** Geas du Guild Raid (id → texte, icône, buffs). */
+  geas?: Glossaries['geas'];
   /** Titres localisés des modes (repli si une famille manquait au glossaire). */
   modes?: Record<string, LangDict>;
   /** Quirks « boss » du compte au complet — la stat de COMBAT affichée, comme
@@ -575,12 +581,6 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
     tower_hard: t('guides.difficulty.hard'),
     tower_very_hard: t('guides.difficulty.very_hard'),
   };
-  /** N° de saison du guild raid — extrait de la CLÉ STABLE du groupe
-   *  (`guild_raid:SYS_TITLE_GUILD_RAID_SEASON4_MAIN`), jamais d'un libellé. */
-  const grSeasonOf = (ref: EncountersFile[string]): number | undefined => {
-    const m = /SEASON(\d+)_/.exec(ref.group ?? '');
-    return m ? Number(m[1]) : undefined;
-  };
   const cascadeOf = (
     ref: EncountersFile[string],
     posterName: string,
@@ -599,7 +599,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
     // « Season {n} », puis la clé brute — jamais d'entrée sans chemin dans
     // un mode qui en a, sinon elle devient inatteignable.
     if (ref.mode === 'guild_raid_main_boss' || ref.mode === 'guild_raid_sub_boss') {
-      const n = grSeasonOf(ref);
+      const n = guildRaidSeason(ref);
       const rec = n != null ? GLOSS.guildRaidSeasons?.[String(n)] : undefined;
       const name = rec && (lRec(rec, lang) || rec.en);
       return [name || (n != null ? seasonTpl.replace('{n}', String(n)) : (ref.group ?? ref.mode))];
@@ -667,6 +667,8 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
     if (b.type === 'BT_DMG_REDUCE_FINAL') return `${option('final_dmg_reduce')} ${pct(v)}`;
     // Jauge : réduite d'un taux, ou intouchable (§ 11).
     if (b.type === 'BT_WG_DMG_REDUCE') return `${option('wg_dmg_reduce')} ${pct(v)}`;
+    if (b.type === 'BT_WG_DMG') return `${t(k('context.wg_dmg'))} ${pct(v)}`;
+    if (b.type === 'BT_DMG_ELEMENT_SUPERIORITY') return t(k('context.element_advantage'));
     if (b.type === 'BT_WG_INVINCIBLE') return `${option('wg_dmg_reduce')} 100%`;
     if (b.type === 'BT_INVINCIBLE') return effect('27') ?? b.type;
     if (b.type === 'BT_STEALTHED') return effect('98') ?? b.type;
@@ -783,6 +785,87 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
     value === 9997 || value === 9999 ? cond.replace('_BUFF', '_DEBUFF') : cond;
   const slotOfSkillType = (type: string): string =>
     ({ SKT_FIRST: 'S1', SKT_SECOND: 'S2', SKT_ULTIMATE: 'S3' })[type] ?? 'Burst';
+  /** Qui donne un buff `perTeam`, ou déclenche un effet temporaire. */
+  const memberName = (who: { element?: number; class?: string }): string =>
+    who.element !== undefined
+      ? elementName(ELEMENT_SLUGS[who.element])
+      : (classNames[who.class ?? ''] ?? '?');
+  // Condition en clair sur la chip : celle de la ligne, précédée du gate
+  // d'enrage quand le buff vient du skill d'enrage. `TARGET_ELEMENT` :
+  // gabarit `{el}` rempli avec l'élément CET_* de `ConditionValue`
+  // (égalité stricte, binaire `CheckElementEqual` — 24/08/2026 ; valeur
+  // absente = 0 = Terre, l'extracteur omet les zéros).
+  const entryCond = (e: BossPassiveEntry): string | undefined => {
+    const condLabel = (): string | undefined => {
+      // Effet temporaire : ce qui le pose, quand c'est une classe, et sa durée.
+      if (e.turns !== undefined) {
+        const cls = CLASS_SLUGS.find((c) => CLASS_ENUM[c] === e.conditionValue);
+        return [
+          ...(e.condition === 'TARGET_TEAM_ACTIVED_CLASS'
+            ? [fill(t(k('context.cond.member_acted')), { who: memberName({ class: cls }) })]
+            : []),
+          fill(t(k('context.turns')), { n: e.turns }),
+        ].join(' · ');
+      }
+      if (e.perTeam) return fill(t(k('context.cond.per_member')), { who: memberName(e.perTeam) });
+      const cond = conditionForAttacker(e);
+      if (cond === undefined || cond === 'OWNER_RAGE') return undefined;
+      const value = e.conditionValue ?? 0;
+      if (cond === 'OWNER_ELEMENT')
+        return t(k('context.cond.target_element')).replace(
+          '{el}',
+          elementName(ELEMENT_SLUGS[value]),
+        );
+      if (cond === 'OWNER_CLASS')
+        return classNames[CLASS_SLUGS.find((c) => CLASS_ENUM[c] === value) ?? ''] ?? cond;
+      // Nombre exact de membres d'un élément ou d'une classe dans l'équipe.
+      const count = /^OWNER_TEAM_(ELEMENT|CLASS)_([A-Z]+)_COUNT$/.exec(cond);
+      if (count) {
+        const who =
+          count[1] === 'ELEMENT'
+            ? elementName(count[2].toLowerCase())
+            : (classNames[`CCT_${count[2]}`] ?? count[2]);
+        return fill(t(k('context.cond.owner_team_count')), { n: value, who });
+      }
+      // Comparaison d'une stat des deux combattants (`STAT_TYPE` du client).
+      const compare = /^OWNER_(OVER|UNDER)_COMPARE_TO_STAT_CASTER$/.exec(cond);
+      if (compare) {
+        const slug = sheetSlugOfStat(COMPARED_STATS[value] ?? '');
+        // Stat hors combat (compteur propre à un boss) : dite « ressource ».
+        return slug === undefined
+          ? condLabels.OWNER_RESOURCE
+          : fill(
+              t(
+                k(
+                  compare[1] === 'OVER'
+                    ? 'context.cond.owner_stat_over'
+                    : 'context.cond.owner_stat_under',
+                ),
+              ),
+              { stat: statName(slug, lang) },
+            );
+      }
+      // Buff précis : son nom ; sinon une catégorie (9997 et 9999 = débuffs).
+      const ref = conditionBuffRef(cond, e.conditionValue);
+      const refName = ref !== undefined ? effectRefs[ref]?.name : undefined;
+      // « Self » désignerait le boss ici : l'attaquant est nommé.
+      const own = bossCondLabels[refName !== undefined ? `${cond}_REF` : debuffKey(cond, value)];
+      if (own !== undefined) return refName !== undefined ? own.replace('{buff}', refName) : own;
+      if (refName !== undefined && condRefLabels[cond] !== undefined)
+        return condRefLabels[cond].replace('{buff}', refName);
+      return fill(condLabels[debuffKey(cond, value)] ?? cond, {
+        n: cond.includes('HPRATE') ? value / 10 : value,
+      });
+    };
+    const condText = condLabel();
+    const condParts = [
+      ...(e.rage ? [condLabels.OWNER_RAGE] : []),
+      ...(e.targetClass !== undefined ? [classNames[e.targetClass] ?? e.targetClass] : []),
+      ...(e.callers ? [[...new Set(e.callers.map(slotOfSkillType))].join(' / ')] : []),
+      ...(condText !== undefined ? [condText] : []),
+    ];
+    return condParts.length ? condParts.join(' · ') : undefined;
+  };
   const passivesCache = new Map<string, DcBossPassive[]>();
   const bossPassiveChips = (bossId: string): DcBossPassive[] => {
     const hit = passivesCache.get(bossId);
@@ -791,68 +874,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
     const entries = staticBossPassives(bossId, DMG_TARGETS, DMG_BUFFS)?.entries ?? [];
     for (const [entry, e] of entries.entries()) {
       const nameRec = MONSTER_SKILLS[e.skillId]?.name;
-      // Condition en clair sur la chip : celle de la ligne, précédée du gate
-      // d'enrage quand le buff vient du skill d'enrage. `TARGET_ELEMENT` :
-      // gabarit `{el}` rempli avec l'élément CET_* de `ConditionValue`
-      // (égalité stricte, binaire `CheckElementEqual` — 24/08/2026 ; valeur
-      // absente = 0 = Terre, l'extracteur omet les zéros).
-      const condLabel = (): string | undefined => {
-        const cond = conditionForAttacker(e);
-        if (cond === undefined || cond === 'OWNER_RAGE') return undefined;
-        const value = e.conditionValue ?? 0;
-        if (cond === 'OWNER_ELEMENT')
-          return t(k('context.cond.target_element')).replace(
-            '{el}',
-            elementName(ELEMENT_SLUGS[value]),
-          );
-        if (cond === 'OWNER_CLASS')
-          return classNames[CLASS_SLUGS.find((c) => CLASS_ENUM[c] === value) ?? ''] ?? cond;
-        // Nombre exact de membres d'un élément ou d'une classe dans l'équipe.
-        const count = /^OWNER_TEAM_(ELEMENT|CLASS)_([A-Z]+)_COUNT$/.exec(cond);
-        if (count) {
-          const who =
-            count[1] === 'ELEMENT'
-              ? elementName(count[2].toLowerCase())
-              : (classNames[`CCT_${count[2]}`] ?? count[2]);
-          return fill(t(k('context.cond.owner_team_count')), { n: value, who });
-        }
-        // Comparaison d'une stat des deux combattants (`STAT_TYPE` du client).
-        const compare = /^OWNER_(OVER|UNDER)_COMPARE_TO_STAT_CASTER$/.exec(cond);
-        if (compare) {
-          const slug = sheetSlugOfStat(COMPARED_STATS[value] ?? '');
-          // Stat hors combat (compteur propre à un boss) : dite « ressource ».
-          return slug === undefined
-            ? condLabels.OWNER_RESOURCE
-            : fill(
-                t(
-                  k(
-                    compare[1] === 'OVER'
-                      ? 'context.cond.owner_stat_over'
-                      : 'context.cond.owner_stat_under',
-                  ),
-                ),
-                { stat: statName(slug, lang) },
-              );
-        }
-        // Buff précis : son nom ; sinon une catégorie (9997 et 9999 = débuffs).
-        const ref = conditionBuffRef(cond, e.conditionValue);
-        const refName = ref !== undefined ? effectRefs[ref]?.name : undefined;
-        // « Self » désignerait le boss ici : l'attaquant est nommé.
-        const own = bossCondLabels[refName !== undefined ? `${cond}_REF` : debuffKey(cond, value)];
-        if (own !== undefined) return refName !== undefined ? own.replace('{buff}', refName) : own;
-        if (refName !== undefined && condRefLabels[cond] !== undefined)
-          return condRefLabels[cond].replace('{buff}', refName);
-        return fill(condLabels[debuffKey(cond, value)] ?? cond, {
-          n: cond.includes('HPRATE') ? value / 10 : value,
-        });
-      };
-      const condText = condLabel();
-      const condParts = [
-        ...(e.rage ? [condLabels.OWNER_RAGE] : []),
-        ...(e.targetClass !== undefined ? [classNames[e.targetClass] ?? e.targetClass] : []),
-        ...(e.callers ? [[...new Set(e.callers.map(slotOfSkillType))].join(' / ')] : []),
-        ...(condText !== undefined ? [condText] : []),
-      ];
+      const cond = entryCond(e);
       out.push({
         entry,
         buffId: e.buffId,
@@ -866,7 +888,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
         ...(e.condition !== undefined ? { condition: e.condition } : {}),
         ...(e.conditionValue !== undefined ? { conditionValue: e.conditionValue } : {}),
         ...(e.targetClass !== undefined ? { targetClass: e.targetClass } : {}),
-        ...(condParts.length ? { cond: condParts.join(' · ') } : {}),
+        ...(cond !== undefined ? { cond } : {}),
         ...(e.rage ? { rage: true as const } : {}),
         ...(e.maxStacks !== undefined ? { maxStacks: e.maxStacks } : {}),
       });
@@ -887,6 +909,49 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
   const rankOptionsIndex = (options: string[]): number => {
     const at = rankOptions.findIndex((o) => o.join() === options.join());
     return at >= 0 ? at : rankOptions.push(options) - 1;
+  };
+  /** `CHARACTER_CLASS_TYPE` → classe des persos (`DcChar.cls`). */
+  const UI_CLASSES = [undefined, 'defender', 'striker', 'ranger', 'mage', 'healer'];
+  // Geas de Guild Raid, par saison : ceux qui changent quelque chose au calcul.
+  const geasBySeason: Record<string, DcGeas[]> = {};
+  const geasSeasonOf = (ref: EncountersFile[string]): string | undefined => {
+    const offered = guildRaidGeas(ref, DUNGEONS, GLOSS.geas ?? {});
+    const season = guildRaidSeason(ref);
+    if (!offered || season === undefined) return undefined;
+    geasBySeason[season] ??= offered.flatMap((g): DcGeas[] => {
+      const entries = geasEntries(g, DMG_BUFFS);
+      const src = GLOSS.geas?.[g.id];
+      if (!entries.length || !src) return [];
+      const stats = entries.flatMap((e) =>
+        e.side === 'attacker' && e.buff.type === 'BT_STAT' ? [e.buff.stat ?? ''] : [],
+      );
+      // Une seule condition partagée : l'élément ou la classe de l'attaquant.
+      const only = entries.map((e) =>
+        e.side !== 'attacker'
+          ? undefined
+          : e.condition === 'OWNER_ELEMENT'
+            ? ELEMENT_SLUGS[e.conditionValue ?? 0]
+            : e.condition === 'OWNER_CLASS'
+              ? UI_CLASSES[e.conditionValue ?? 0]
+              : undefined,
+      );
+      const conds = entries
+        .filter((e) => e.stateful)
+        .map((e) => [e.buffId, entryCond(e) ?? e.buffId] as const);
+      return [
+        {
+          ...g,
+          desc: (lRec(src.desc, lang) || src.desc.en).replace(/\s*(\\n|\n)\s*/g, ' '),
+          ...(src.icon ? { icon: src.icon } : {}),
+          ...(src.positive ? { positive: true as const } : {}),
+          points: src.points,
+          ...(stats.length === entries.length ? { stats } : {}),
+          ...(only[0] !== undefined && only.every((o) => o === only[0]) ? { only: only[0] } : {}),
+          ...(conds.length ? { conds: Object.fromEntries(conds) } : {}),
+        },
+      ];
+    });
+    return geasBySeason[season].length ? String(season) : undefined;
   };
   const exBuffLabels: Record<string, string> = Object.fromEntries(
     Object.values(singularityExBuffs()).map((x) => [
@@ -1003,7 +1068,8 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       const infil = ref.mode === 'irregular_infiltrate' ? ref.infiltration : undefined;
       if (infil) infilOrder.set(`${id}:${mon.id}`, infiltrationOrder(ref));
       if (ref.mode === 'guild_raid_main_boss' || ref.mode === 'guild_raid_sub_boss')
-        grOrder.set(`${id}:${mon.id}`, grSeasonOf(ref) ?? Number.MAX_SAFE_INTEGER);
+        grOrder.set(`${id}:${mon.id}`, guildRaidSeason(ref) ?? Number.MAX_SAFE_INTEGER);
+      const geasSeason = geasSeasonOf(ref);
       const passives = bossPassiveChips(mon.id);
       // Story : le libellé porte le NUMÉRO du stage comme en jeu
       // (« 3-16. Part of the Plan ») — il nomme la carte du picker visuel et
@@ -1052,6 +1118,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
               floors: true,
             }
           : {}),
+        ...(geasSeason !== undefined ? { geas: geasSeason } : {}),
         ...(ranked ? { ranked: true } : {}),
         ...(tiered ? { tiered: true as const } : {}),
         ...(infil && ref.advLinked ? { advLinked: true as const } : {}),
@@ -1234,6 +1301,8 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       stage: t(k('target.stage')),
       rank: t(k('target.rank')),
       exBuff: t('guides.singularity.ex_buff.label'),
+      geas: t('guildraid.geas'),
+      geasNote: t(k('target.geas_note')),
       tier: t(k('target.tier')),
       floor: t(k('target.floor')),
       advLinked: t(k('target.adv_linked')),
@@ -1375,6 +1444,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       labels={labels}
       rankOptions={rankOptions}
       exBuffLabels={exBuffLabels}
+      geas={geasBySeason}
     />
   );
 }

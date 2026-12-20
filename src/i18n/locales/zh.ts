@@ -574,6 +574,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.rank': '评级',
   'tools.damage-calculator.target.tier': '阶段',
   'tools.damage-calculator.target.floor': '层',
+  'tools.damage-calculator.target.geas_note': '仅显示会影响此计算的吉亚斯，右侧数值为分数修正。',
   'tools.damage-calculator.target.adv_linked': '在关联节点未清除期间提高',
   'tools.damage-calculator.target.content_rules':
     '{mode}：显示的伤害可能远高于游戏内数值。该内容的专属规则（首领伤害减免与特殊增益）尚未计入。',
@@ -636,6 +637,8 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.cond.attacker_element_lose': '攻击方属性被克',
   'tools.damage-calculator.context.cond.attacker_element_equal': '无属性克制',
   'tools.damage-calculator.context.cond.target_element': '攻击方为{el}属性',
+  'tools.damage-calculator.context.cond.per_member': '队伍中每有1名{who}',
+  'tools.damage-calculator.context.cond.member_acted': '{who}行动后',
   'tools.damage-calculator.context.cond.owner_rage': '激怒期间',
   'tools.damage-calculator.context.boss_cond.owner_has_buff_ref': '攻击方拥有{buff}',
   'tools.damage-calculator.context.boss_cond.owner_has_not_buff_ref': '攻击方没有{buff}',
@@ -763,6 +766,9 @@ const zh: Record<TranslationKey, string> = {
     '被动效果按数量加成——请统计命中前一刻的图标数（技能自身施加的增益在命中后才生效）',
   'tools.damage-calculator.context.stack_buffs': '技能增益（层数）',
   'tools.damage-calculator.context.dmg_word': '造成的伤害',
+  'tools.damage-calculator.context.turns': '{n}回合',
+  'tools.damage-calculator.context.element_advantage': '优势属性',
+  'tools.damage-calculator.context.wg_dmg': '弱点槽伤害',
   'tools.damage-calculator.context.stack_max': '（最多{n}层）',
   'tools.damage-calculator.context.stack_buffs_hint':
     '隐藏或角色专属的技能增益——攻击者自身或队友的都算。请输入命中时刻实际存在的层数（攻击、穿透等常规可见增益请改用增益标签声明）',

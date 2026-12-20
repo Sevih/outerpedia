@@ -24,9 +24,17 @@ export function useDamageTables({
   talismanMains,
   targets,
   rankOptions,
+  geas,
 }: Pick<
   Props,
-  'chars' | 'weapons' | 'amulets' | 'talismans' | 'talismanMains' | 'targets' | 'rankOptions'
+  | 'chars'
+  | 'weapons'
+  | 'amulets'
+  | 'talismans'
+  | 'talismanMains'
+  | 'targets'
+  | 'rankOptions'
+  | 'geas'
 > & {
   attackerId: string | null;
   devMode: boolean;
@@ -61,6 +69,7 @@ export function useDamageTables({
           ...(tg.quirkBoss ? { quirkBoss: true as const } : {}),
           ...(sp.opts !== undefined ? { rankOptions: rankOptions[sp.opts] } : {}),
           ...(sp.ex ? { exBuffs: sp.ex } : {}),
+          ...(tg.geas !== undefined ? { geas: geas[tg.geas] } : {}),
           mode: tg.modeSlug,
           // `id` = `${encounterId}:${bossId}` — même découpe que le resolver
           // node (preset-target.ts).

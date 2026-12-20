@@ -594,6 +594,8 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.rank': 'ランク',
   'tools.damage-calculator.target.tier': '段階',
   'tools.damage-calculator.target.floor': '階',
+  'tools.damage-calculator.target.geas_note':
+    'この計算に影響するゲアスのみ表示します。右の数値はスコア補正です。',
   'tools.damage-calculator.target.adv_linked': '連結ノードが未クリアの間は上昇',
   'tools.damage-calculator.target.content_rules':
     '{mode}：表示されるダメージは、ゲーム内より大幅に高くなる場合があります。このコンテンツ固有のルール（ボスの被ダメージ軽減や特殊バフ）は、まだ計算に含まれていません。',
@@ -657,6 +659,8 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.cond.attacker_element_lose': '攻撃側が不利属性',
   'tools.damage-calculator.context.cond.attacker_element_equal': '属性の有利なし',
   'tools.damage-calculator.context.cond.target_element': '攻撃側が{el}属性',
+  'tools.damage-calculator.context.cond.per_member': '編成の{who}1人につき',
+  'tools.damage-calculator.context.cond.member_acted': '{who}の行動後',
   'tools.damage-calculator.context.cond.owner_rage': '激怒中',
   'tools.damage-calculator.context.boss_cond.owner_has_buff_ref': '攻撃側に{buff}がある',
   'tools.damage-calculator.context.boss_cond.owner_has_not_buff_ref': '攻撃側に{buff}がない',
@@ -786,6 +790,9 @@ const jp: Record<TranslationKey, string> = {
     'パッシブがこの数に比例します — ヒット直前のアイコン数を数えてください（スキル自身が付与するバフはヒット後に付きます）',
   'tools.damage-calculator.context.stack_buffs': 'スキルバフ（スタック）',
   'tools.damage-calculator.context.dmg_word': '与ダメージ',
+  'tools.damage-calculator.context.turns': '{n}ターン',
+  'tools.damage-calculator.context.element_advantage': '有利属性',
+  'tools.damage-calculator.context.wg_dmg': '弱点ゲージダメージ',
   'tools.damage-calculator.context.stack_max': '（最大{n}スタック）',
   'tools.damage-calculator.context.stack_buffs_hint':
     '非表示・キャラ固有のスキルバフ — 攻撃者自身のものも味方のものも。ヒット時点のスタック数を入力してください（攻撃力・貫通などの通常の可視バフはバフチップで指定します）',

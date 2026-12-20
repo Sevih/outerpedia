@@ -52,6 +52,7 @@ import {
 } from '@/lib/damage/inputs';
 import { STAT_ENHANCE_TYPES } from '@/lib/damage/aggregate';
 import { BASE_AMOUNT_STATS, CLASS_ENUM, COMPARED_STATS } from '@/lib/damage/passives';
+import { GeasPicker } from './geas-picker';
 import { pickExBuff } from '@/lib/damage/singularity';
 import { conditionBuffRef, RESOURCE_TYPE, SKILL_RANGE_SWITCHES } from '@/lib/damage/gear';
 import { ENGINE_GAME_VERSION, type DamageBranch, type DamageFixture } from '@/lib/damage/harness';
@@ -127,6 +128,7 @@ export function DamageCalculatorBrowser({
   labels: L,
   rankOptions,
   exBuffLabels,
+  geas,
 }: Props) {
   const [tab, setTab] = useState<'calc' | 'settings'>('calc');
   // Feedback du bouton « copier le lien » (l'URL porte déjà tout le scénario).
@@ -198,6 +200,8 @@ export function DamageCalculatorBrowser({
     setTgtEnraged,
     exBuff,
     setExBuff,
+    geasPicks,
+    setGeasPicks,
     tgtHpPct,
     setTgtHpPct,
     targetsHit,
@@ -347,6 +351,7 @@ export function DamageCalculatorBrowser({
       talismanMains,
       targets,
       rankOptions,
+      geas,
     });
 
   // Entrées + rapport du scénario COURANT — recalculés au rendu (quelques ms
@@ -414,6 +419,11 @@ export function DamageCalculatorBrowser({
         !p.rage
       );
     return e.active || Object.values(e.bySkill ?? {}).some(Boolean);
+  };
+  /** Stacks d'un buff donné par chaque héros d'une classe ou d'un élément. */
+  const bossPassiveTimes = (p: DcBossPassive): number => {
+    const e = report?.bossPassives?.entries[p.entry];
+    return e?.buffId === p.buffId && e.perTeam ? (e.buff.stacks ?? 1) : 1;
   };
   const bossPassiveShown = (p: DcBossPassive): boolean =>
     bossPassiveActive(p) &&
@@ -1478,6 +1488,32 @@ export function DamageCalculatorBrowser({
                           </select>
                         </label>
                       )}
+                      {target.geas !== undefined && (
+                        <GeasPicker
+                          geas={(geas[target.geas] ?? []).filter(
+                            (g) =>
+                              geasPicks.includes(g.id) ||
+                              ((g.only === undefined ||
+                                !attacker ||
+                                g.only === attacker.element ||
+                                g.only === attacker.cls) &&
+                                (!g.stats ||
+                                  g.stats.some(
+                                    (s) =>
+                                      amountStats.has(s) ||
+                                      s === 'ST_CRITICAL_RATE' ||
+                                      s === 'ST_BUFF_CHANCE',
+                                  ))),
+                          )}
+                          picks={geasPicks}
+                          onToggle={(id) => toggleFx(setGeasPicks, id)}
+                          entries={report?.bossPassives?.entries ?? []}
+                          declared={metConds}
+                          onDeclare={(id) => toggleFx(setMetConds, id)}
+                          title={L.target.geas}
+                          note={L.target.geasNote}
+                        />
+                      )}
                       <AdvLinkedNote target={target} label={L.target.advLinked} />
                       {spawn && (
                         // Stats de COMBAT du spawn (adv/bossHp appliqués, passif
@@ -2226,7 +2262,10 @@ export function DamageCalculatorBrowser({
                                   }`}
                                 >
                                   <span className="font-semibold">{p.name}</span>
-                                  <span>{p.label}</span>
+                                  <span>
+                                    {p.label}
+                                    {bossPassiveTimes(p) > 1 && ` × ${bossPassiveTimes(p)}`}
+                                  </span>
                                   {p.cond && (
                                     <span className="text-2xs opacity-75">· {p.cond}</span>
                                   )}

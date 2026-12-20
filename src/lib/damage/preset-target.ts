@@ -14,16 +14,19 @@
  * le barrel le tirerait dans les bundles client qui l'importent.
  */
 
-import type { EncountersFile, Monster } from '@contracts';
+import type { EncountersFile, Glossaries, Monster } from '@contracts';
 import { loadDataJson } from '@/lib/data/disk';
 import { encounterSpawnContexts, type Encounter } from '@/lib/data/encounters';
 import { getMonster } from '@/lib/data/monsters';
 import { combatStatAt, quirkBossType, statAt, type SpawnContext } from '@/lib/monster-stats';
+import { guildRaidGeas } from './geas';
 import type { TargetStatKey } from './inputs';
 import type { ResolvedPresetTarget } from './scenario';
 import { singularityExChoice, type SingularityData } from './singularity';
 
 const dungeons = (): EncountersFile => loadDataJson<EncountersFile>('generated/encounters.json');
+const geasPool = (): NonNullable<Glossaries['geas']> =>
+  loadDataJson<Glossaries>('generated/glossaries.json').geas ?? {};
 const singularity = (): SingularityData =>
   loadDataJson<SingularityData>('generated/singularity.json');
 
@@ -142,6 +145,7 @@ export function resolvePresetTarget(
     ref.mode === 'monad_battle_2'
       ? singularityExChoice(singularity(), encounterId, ref.ranks ?? [], ctx.rank)
       : undefined;
+  const geas = guildRaidGeas(ref, dungeons(), geasPool());
   return {
     element: monster.element,
     stats: presetSpawnStats(monster, ctx),
@@ -152,5 +156,6 @@ export function resolvePresetTarget(
     monsterId,
     ...(ctx.options?.length ? { rankOptions: ctx.options } : {}),
     ...(exBuffs ? { exBuffs } : {}),
+    ...(geas ? { geas } : {}),
   };
 }

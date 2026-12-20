@@ -584,6 +584,8 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.rank': '랭크',
   'tools.damage-calculator.target.tier': '단계',
   'tools.damage-calculator.target.floor': '층',
+  'tools.damage-calculator.target.geas_note':
+    '이 계산에 영향을 주는 게아스만 표시합니다. 오른쪽 수치는 점수 보정입니다.',
   'tools.damage-calculator.target.adv_linked': '연결된 노드를 클리어하기 전까지 상승',
   'tools.damage-calculator.target.content_rules':
     '{mode}: 표시된 피해량이 게임 내 수치보다 크게 높을 수 있습니다. 이 콘텐츠의 고유 규칙(보스 피해 감소 및 특수 버프)은 아직 계산에 반영되지 않습니다.',
@@ -647,6 +649,8 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.cond.attacker_element_lose': '공격자가 불리 속성',
   'tools.damage-calculator.context.cond.attacker_element_equal': '속성 우위 없음',
   'tools.damage-calculator.context.cond.target_element': '공격자가 {el} 속성',
+  'tools.damage-calculator.context.cond.per_member': '편성의 {who} 1명마다',
+  'tools.damage-calculator.context.cond.member_acted': '{who} 행동 후',
   'tools.damage-calculator.context.cond.owner_rage': '격노 중',
   'tools.damage-calculator.context.boss_cond.owner_has_buff_ref': '공격자에게 {buff} 있음',
   'tools.damage-calculator.context.boss_cond.owner_has_not_buff_ref': '공격자에게 {buff} 없음',
@@ -776,6 +780,9 @@ const kr: Record<TranslationKey, string> = {
     '패시브가 이 개수에 비례합니다 — 타격 직전의 아이콘 수를 세어 입력하세요 (스킬 자체가 부여하는 버프는 타격 후에 적용)',
   'tools.damage-calculator.context.stack_buffs': '스킬 버프 (스택)',
   'tools.damage-calculator.context.dmg_word': '주는 피해',
+  'tools.damage-calculator.context.turns': '{n}턴',
+  'tools.damage-calculator.context.element_advantage': '유리한 속성',
+  'tools.damage-calculator.context.wg_dmg': '약점 게이지 피해',
   'tools.damage-calculator.context.stack_max': '(최대 {n}스택)',
   'tools.damage-calculator.context.stack_buffs_hint':
     '숨겨진·캐릭터 고유 스킬 버프 — 공격자 자신의 것도, 아군의 것도. 타격 시점에 쌓여 있는 스택 수를 입력하세요 (공격력·관통 등 일반 가시 버프는 버프 칩으로 지정합니다)',

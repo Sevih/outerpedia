@@ -607,6 +607,8 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.rank': 'Rango',
   'tools.damage-calculator.target.tier': 'Nivel',
   'tools.damage-calculator.target.floor': 'Piso',
+  'tools.damage-calculator.target.geas_note':
+    'Solo se muestran los Geas que cambian este cálculo, con su efecto en la puntuación.',
   'tools.damage-calculator.target.adv_linked':
     'Mayor mientras queden nodos vinculados sin despejar',
   'tools.damage-calculator.target.content_rules':
@@ -680,6 +682,8 @@ const es: Record<TranslationKey, string> = {
     'El atacante tiene desventaja elemental',
   'tools.damage-calculator.context.cond.attacker_element_equal': 'Sin ventaja elemental',
   'tools.damage-calculator.context.cond.target_element': 'El atacante es {el}',
+  'tools.damage-calculator.context.cond.per_member': 'por cada {who} en el equipo',
+  'tools.damage-calculator.context.cond.member_acted': 'tras actuar un {who}',
   'tools.damage-calculator.context.cond.owner_rage': 'Mientras estás enfurecido',
   'tools.damage-calculator.context.boss_cond.owner_has_buff_ref': 'El atacante tiene {buff}',
   'tools.damage-calculator.context.boss_cond.owner_has_not_buff_ref': 'El atacante no tiene {buff}',
@@ -811,6 +815,9 @@ const es: Record<TranslationKey, string> = {
     'una pasiva escala con estos contadores — cuenta los iconos justo antes de que el golpe impacte (los bonos que la habilidad aplica llegan después)',
   'tools.damage-calculator.context.stack_buffs': 'Bonos de habilidad (capas)',
   'tools.damage-calculator.context.dmg_word': 'daño infligido',
+  'tools.damage-calculator.context.turns': '{n} turno(s)',
+  'tools.damage-calculator.context.element_advantage': 'Ventaja Elemental',
+  'tools.damage-calculator.context.wg_dmg': 'Daño al medidor de debilidad',
   'tools.damage-calculator.context.stack_max': '(máx {n} acumulaciones)',
   'tools.damage-calculator.context.stack_buffs_hint':
     'bonos de habilidad ocultos o específicos del personaje — del atacante o de un aliado. Establece las acumulaciones presentes cuando el golpe llega (los bonos visibles estándar como ATK/penetración se declaran mediante los chips de bono)',

@@ -610,6 +610,8 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.rank': 'Rang',
   'tools.damage-calculator.target.tier': 'Niveau',
   'tools.damage-calculator.target.floor': 'Étage',
+  'tools.damage-calculator.target.geas_note':
+    'Seuls les Geas qui changent ce calcul sont listés, avec leur effet sur le score.',
   'tools.damage-calculator.target.adv_linked':
     'Plus forte tant que des nœuds liés restent à nettoyer',
   'tools.damage-calculator.target.content_rules':
@@ -677,6 +679,8 @@ const fr: Record<TranslationKey, string> = {
     "Attaquant désavantagé par l'élément",
   'tools.damage-calculator.context.cond.attacker_element_equal': 'Sans avantage élémentaire',
   'tools.damage-calculator.context.cond.target_element': 'Attaquant {el}',
+  'tools.damage-calculator.context.cond.per_member': "par {who} dans l'équipe",
+  'tools.damage-calculator.context.cond.member_acted': "après l'action d'un {who}",
   'tools.damage-calculator.context.cond.owner_rage': "Pendant l'enrage",
   'tools.damage-calculator.context.boss_cond.owner_has_buff_ref': "L'attaquant a {buff}",
   'tools.damage-calculator.context.boss_cond.owner_has_not_buff_ref': "L'attaquant n'a pas {buff}",
@@ -808,6 +812,9 @@ const fr: Record<TranslationKey, string> = {
     'un passif dépend de ces nombres — comptez les icônes juste avant que le coup parte (les buffs posés par le skill lui-même arrivent après)',
   'tools.damage-calculator.context.stack_buffs': 'Buffs de skill (stacks)',
   'tools.damage-calculator.context.dmg_word': 'dégâts infligés',
+  'tools.damage-calculator.context.turns': '{n} tour(s)',
+  'tools.damage-calculator.context.element_advantage': 'Avantage élémentaire',
+  'tools.damage-calculator.context.wg_dmg': 'Dégâts de jauge de faiblesse',
   'tools.damage-calculator.context.stack_max': '(max {n} stacks)',
   'tools.damage-calculator.context.stack_buffs_hint':
     "mécaniques de skill masquées ou spécifiques — celles de l'attaquant comme celles d'un allié. Indiquez les stacks présents au moment du coup (les buffs standards visibles, ATK/pénétration…, se déclarent via les chips de buffs)",

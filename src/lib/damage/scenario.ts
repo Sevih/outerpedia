@@ -17,6 +17,8 @@ import {
   type TargetBuildInput,
   type TargetStatKey,
 } from './inputs';
+import { pickGeas } from './geas';
+import type { GeasBuffs } from './passives';
 import { pickExBuff, type SingularityExChoice } from './singularity';
 import { MAX_USER_TEAM_MEMBER } from './types';
 import { currentStatSlug } from '@/lib/stats';
@@ -111,6 +113,8 @@ export interface CalculatorUrlState {
   /** EX Buff CHOISI (option de singularity.json, Mock Battle) — absent =
    *  celui du boss. */
   xb?: string;
+  /** Geas choisis (ids de `glossaries.geas`), boss principal de Guild Raid. */
+  gs?: string[];
   /** Coches « buff de guilde actif » / « buff de titre actif » (cible
    *  MANUELLE — en preset le MODE décide, spec formule § 16.2). */
   gb?: 1;
@@ -166,6 +170,8 @@ export interface ResolvedPresetTarget {
   rankOptions?: string[];
   /** EX Buffs au choix à ce rang (Dimensional Singularity). */
   exBuffs?: SingularityExChoice;
+  /** Geas offerts contre ce boss (Guild Raid, geas.ts). */
+  geas?: GeasBuffs[];
 }
 
 export interface ScenarioBuildOptions {
@@ -423,6 +429,7 @@ export function buildInputsFromZ(
     // monstre ; le MODE porte l'éligibilité du buff de guilde (§ 16.2).
     const resolved = opts.resolvePreset(st.ti, st.si ?? 0);
     const exBuff = pickExBuff(resolved?.exBuffs, typeof st.xb === 'string' ? st.xb : undefined);
+    const geas = pickGeas(resolved?.geas, st.gs);
     if (resolved)
       target = {
         element: resolved.element,
@@ -434,6 +441,7 @@ export function buildInputsFromZ(
         ...(resolved.quirkBoss ? { quirkBoss: true } : {}),
         ...(resolved.rankOptions ? { rankOptions: resolved.rankOptions } : {}),
         ...(exBuff !== undefined ? { exBuff } : {}),
+        ...(geas ? { geas } : {}),
         ...tgtCommon,
       };
   }

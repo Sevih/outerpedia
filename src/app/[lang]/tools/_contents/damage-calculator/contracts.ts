@@ -7,6 +7,7 @@
 import type { Lang } from '@/lib/i18n/config';
 import type { StoryDifficulty } from '@/lib/data/encounters';
 import type { TargetStatChannel, TargetStatKey } from '@/lib/damage/inputs';
+import type { GeasBuffs } from '@/lib/damage/passives';
 import type { SingularityExChoice } from '@/lib/damage/singularity';
 
 /** Palier de transcendance (forme compacte de `TranscendTierView`) — la rangée
@@ -192,6 +193,26 @@ export interface DcBossPassive {
   maxStacks?: number;
 }
 
+/** Geas de Guild Raid à choisir (lib geas.ts), prêt à afficher. */
+export interface DcGeas extends GeasBuffs {
+  /** Description localisée, sur une ligne. */
+  desc: string;
+  /** Nom BRUT d'icône — l'URL est dérivée client. */
+  icon?: string;
+  /** Aide au combat (`positive` du jeu) : teinte de l'icône. */
+  positive?: true;
+  /** Ajustement du score, en ‰. */
+  points: number;
+  /** Ne change que des stats de l'attaquant : tu quand le calcul n'en lit
+   *  aucune. */
+  stats?: string[];
+  /** Réservé aux héros d'un élément ou d'une classe (slugs de `DcChar`) : tu
+   *  quand ce n'est pas l'attaquant. */
+  only?: string;
+  /** Conditions à déclarer (z `cs`) : buffId → libellé. */
+  conds?: Record<string, string>;
+}
+
 export interface DcTarget {
   id: string;
   /** Libellé de MODE localisé (glossaire du jeu) — premier niveau du picker. */
@@ -236,6 +257,9 @@ export interface DcTarget {
   /** La ligne est celle d'une TOUR : un monstre replié sur ses étages (mode →
    *  monstre → étage, Sevih 04/10/2026) — le sélecteur titre « Floor ». */
   floors?: boolean;
+  /** Saison de Guild Raid dont les geas s'appliquent (prop `geas`) — boss
+   *  principal seulement. */
+  geas?: string;
   /** Échelle par RANGS (world boss, Singularité — paliers de dégâts cumulés
    *  PENDANT le combat) : le sélecteur du panneau titre « Rank », pas
    *  « Stage ». */
@@ -365,6 +389,9 @@ export interface DcLabels {
     rank: string;
     /** Titre du sélecteur d'EX Buff (Dimensional Singularity, rangs EX). */
     exBuff: string;
+    /** Titre et note des geas (boss principal de Guild Raid). */
+    geas: string;
+    geasNote: string;
     /** Titre du sélecteur des paliers du Chaos Rift (cf. `DcTarget.tiered`). */
     tier: string;
     /** Titre du sélecteur d'une ligne de TOUR (un monstre, ses étages). */
@@ -526,6 +553,8 @@ export interface Props {
   rankOptions: string[][];
   /** Texte localisé de chaque EX Buff, par option (`DcSpawn.ex`). */
   exBuffLabels: Record<string, string>;
+  /** Geas de Guild Raid par saison (`DcTarget.geas`). */
+  geas: Record<string, DcGeas[]>;
 }
 
 /** Un set choisi : le nombre de picks décide des pièces (1 → 4P, 2 → 2P+2P). */

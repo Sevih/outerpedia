@@ -581,8 +581,7 @@ function makeCollector(
     if (toElement !== undefined && toElement !== attackerElement) return;
     // Ressource propre du porteur : `BT_STACK_STAT` vaut stat × stacks
     // (`CBuff.RefreshStackStat`), `CASTER_STACK_OVER` se lit sur le même compte.
-    // Son seuil (`BuffConditionValue2`) n'est pas dans nos données : 10 pour les
-    // trois lignes du jeu, le plafond de la ressource (1.4.23).
+    // Sans seuil dans la donnée (`conditionValue2`), le plafond de la ressource.
     const resource =
       !allyReceiver && tableRow.conditionValue !== undefined
         ? fight?.resources?.[tableRow.conditionValue]
@@ -918,7 +917,7 @@ function makeCollector(
         : byRange
           ? callers!.length > 0
           : resource !== undefined && (resourceStat || condition === 'CASTER_STACK_OVER')
-            ? resource.stacks >= (resourceStat ? 1 : resource.max)
+            ? resource.stacks >= (resourceStat ? 1 : (row.conditionValue2 ?? resource.max))
             : gearConditionMet(
                 condition,
                 row.conditionValue,

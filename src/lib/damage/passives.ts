@@ -49,11 +49,22 @@
  *     sur une seule déclaration (`unless`) ;
  *   - buff qui MONTE en combat (`StackCount` > 1, permanent) : stacks déclarés
  *     (z `ab`), comme les procs du kit ;
+ *   - effet TEMPORAIRE du boss sur sa propre défense (« −50 % DEF, 4 tours »,
+ *     posé par un événement du combat) : `turns`, à déclarer (z `cs`) ;
  *   - toute autre condition : `unresolved`, contribution 0.
+ *
+ * Buff de GROUPE sur l'équipe du joueur (`BT_GROUP`, World Boss) : la ligne
+ * teste chaque héros (sa classe, son élément) et pose son buff ENFANT sur
+ * toute l'équipe, au nom du boss. L'effet suit donc la COMPOSITION (`perTeam` :
+ * Venion donne +500 % CRIT DMG à tous par Striker, 4 stacks au plus).
  *
  * Buffs AJOUTÉS au kit (`addedBossPassives`, en queue des entrées) : les
  * options du RANG et l'EX Buff de la Dimensional Singularity (singularity.ts),
- * et les buffs de BREAK de la cible (`breakBuffIds`, coche « Break »).
+ * les GEAS du boss principal de Guild Raid, et les buffs de BREAK de la cible
+ * (`breakBuffIds`, coche « Break »). Un geas `buff_boss` est posé sur le boss,
+ * un geas `buff_character` sur CHAQUE héros (`CDungeonScene`,
+ * `SetGuildRaidBuffTempletList`) : dans ce second cas `ME` est le héros et
+ * `ENEMY_TEAM` le boss (`heroRow`).
  *
  * HORS périmètre (documenté, jamais tu quand c'est damage-pertinent) :
  *   - `BT_LIMIT_DMG_TURN` (plafond de dégâts par tour) : non simulé →
@@ -67,11 +78,10 @@
  *   - `BT_DMG*` sur `ME` : les dégâts SORTANTS du boss — le rapport ne
  *     calcule jamais les dégâts de la cible (report-inputs § 1) → ignoré
  *     silencieusement ;
- *   - `BT_STAT` sur `ME` : compté quand il est PERMANENT (`TurnDuration` −1)
- *     ou posé par l'enrage, sur une stat que le rapport consomme
- *     (DEFENDER_STAT_CHANNEL) — inputs.ts l'applique aux stats de la cible par
- *     l'identité § 16.1 ; à durée limitée (« +50 % DEF, 2 tours ») → unresolved,
- *     il se déclare par la chip ;
+ *   - `BT_STAT` sur `ME` : compté quand il est PERMANENT (`TurnDuration` −1),
+ *     posé par l'enrage ou déclaré (`turns`), sur une stat que le rapport
+ *     consomme (DEFENDER_STAT_CHANNEL) — inputs.ts l'applique aux stats de la
+ *     cible par l'identité § 16.1 ;
  *   - créations dynamiques (`ON_TURN`, `SKILL_FINISH`…) : boucliers, drains —
  *     état de combat, pas des passifs statiques → ignorés, sauf un buff posé à
  *     l'entrée en combat ou permanent (`isStandingRow`) et les stacks
@@ -120,6 +130,12 @@ export interface BossPassiveEntry {
   assumed?: true;
   /** Buff qui monte en combat : plafond des stacks déclarés (z `ab`). */
   maxStacks?: number;
+  /** Buff donné par CHAQUE héros d'un élément ou d'une classe (attaquant
+   *  compris), jusqu'à `max` fois. */
+  perTeam?: { element?: Element; class?: string; max: number };
+  /** Effet temporaire posé par un événement du combat, en tours : actif
+   *  seulement déclaré (`stateful`). */
+  turns?: number;
   /**
    * Buff posé par le skill d'ENRAGE du boss (`SKT_RAGE_ENTER*`) — actif
    * seulement quand le scénario déclare le boss enragé (coche, z `en`).
@@ -129,13 +145,21 @@ export interface BossPassiveEntry {
 }
 
 /** D'où vient un buff que le kit du boss ne porte pas : option de son rang,
- *  EX Buff (équipe du joueur), buff de break (actif cible en break). */
-export type AddedBuffOrigin = 'rank' | 'ex_buff' | 'break';
+ *  EX Buff (équipe du joueur), geas, buff de break (actif cible en break). */
+export type AddedBuffOrigin = 'rank' | 'ex_buff' | 'geas' | 'break';
+
+/** Buffs d'un geas (`glossaries.geas`) et qui les porte. */
+export interface GeasBuffs {
+  id: string;
+  holder: 'boss' | 'hero';
+  buffIds: readonly string[];
+}
 
 /** Buffs (ids de buffs.json) ajoutés au kit d'une cible par le contenu. */
 export interface BossAddedBuffs {
   rankOptions?: readonly string[];
   exBuff?: string;
+  geas?: readonly GeasBuffs[];
 }
 
 export interface BossPassivesStatic {
@@ -208,6 +232,7 @@ export const COMPARED_STATS: Record<number, string> = {
   3: 'ST_SPEED',
   4: 'ST_ATK',
   5: 'ST_DEF',
+  13: 'ST_ACCURACY',
   15: 'ST_BUFF_CHANCE',
   16: 'ST_BUFF_RESIST',
 };
@@ -277,6 +302,11 @@ const TEAM_DAMAGE_TYPES = new Set([
   'BT_DMG_TO_BOSS',
   'BT_DMG_TARGET_BREAK',
   'BT_DMG_NOT_CRITICAL',
+  'BT_DMG_KILL_COUNT_STACK',
+  // Avantage élémentaire forcé (§ 6) et dégâts de jauge (§ 11) : mêmes
+  // collecteurs que les buffs d'équipement et de kit.
+  'BT_DMG_ELEMENT_SUPERIORITY',
+  'BT_WG_DMG',
 ]);
 
 /** Conditions d'ÉTAT DE COMBAT qu'un scénario peut déclarer remplies. */
@@ -413,10 +443,15 @@ function classifyRow(
   skillId: string,
   buffId: string,
   row: BuffRow,
-  opts: { rage?: boolean; added?: AddedBuffOrigin } = {},
+  opts: {
+    rage?: boolean;
+    added?: AddedBuffOrigin;
+    perTeam?: BossPassiveEntry['perTeam'];
+  } = {},
 ): { entry?: BossPassiveEntry; reason?: string } {
   const target = row.targetType ?? '';
-  const { rage, added } = opts;
+  const { rage, added, perTeam } = opts;
+  const turns = rage || added !== undefined ? undefined : timedTurns(row);
   // Option de rang en `BT_STAT_PREMIUM` (réduction de dégâts de la
   // Singularity) : posée par `CBuffManager.CreateBuff` au passage de rang,
   // elle entre au canal de stat comme un BT_STAT — jamais dans la fiche.
@@ -453,11 +488,16 @@ function classifyRow(
       // consomme côté cible, devient une entrée (inputs.ts l'applique par
       // l'identité § 16.1).
       const standing = row.type === 'BT_STAT' && row.turnDuration === -1;
-      if ((rage || added !== undefined || standing) && isStat && row.stat !== undefined) {
+      if (
+        (rage || added !== undefined || standing || turns !== undefined) &&
+        isStat &&
+        row.stat !== undefined
+      ) {
         const read =
           DEFENDER_STAT_CHANNEL.has(row.stat) ||
-          // Break : RES à 0, lue par le jet de pose des débuffs (§ 5).
-          (added === 'break' && row.stat === 'ST_BUFF_RESIST');
+          // RES, lue par le jet de pose des débuffs (§ 5) : à 0 en break,
+          // changée par un geas.
+          ((added === 'break' || added === 'geas') && row.stat === 'ST_BUFF_RESIST');
         return read ? { side: 'defender' } : {}; // stat hors rapport (SPD…) : sans effet sur les dégâts reçus
       }
       // Break sans stat ni valeur : marqueur d'état, sans effet propre.
@@ -477,13 +517,17 @@ function classifyRow(
   // Buff qui MONTE : sa condition est l'ÉVÉNEMENT qui pose un stack (le joueur
   // déclare les stacks) — sauf un nombre d'alliés, qui se vérifie.
   const maxStacks = isStackingRow(row) ? row.stackCount : undefined;
+  // `perTeam` : la condition a déjà trié les héros qui donnent le buff.
   const condition =
-    maxStacks !== undefined &&
-    row.conditionType !== undefined &&
-    teamCountOf(row.conditionType, side) === undefined
+    perTeam !== undefined ||
+    (maxStacks !== undefined &&
+      row.conditionType !== undefined &&
+      teamCountOf(row.conditionType, side) === undefined)
       ? undefined
       : row.conditionType;
-  const stateful = condition !== undefined && BOSS_STATE_CONDITIONS.has(condition);
+  // Effet temporaire : sa condition est l'ÉVÉNEMENT qui le pose, déclaré.
+  const stateful =
+    turns !== undefined || (condition !== undefined && BOSS_STATE_CONDITIONS.has(condition));
   if (
     condition !== undefined &&
     !stateful &&
@@ -525,6 +569,81 @@ function classifyRow(
       ...(callers !== undefined ? { callers } : {}),
       ...(stateful ? { stateful: true as const } : {}),
       ...(maxStacks !== undefined ? { maxStacks } : {}),
+      ...(perTeam !== undefined ? { perTeam } : {}),
+      ...(turns !== undefined ? { turns } : {}),
+    },
+  };
+}
+
+/** Durée d'un effet TEMPORAIRE que le boss pose sur sa propre défense, sans
+ *  stacks — `undefined` pour toute autre ligne. */
+function timedTurns(row: BuffRow): number | undefined {
+  if (row.createType === 'PASSIVE' || row.createType === 'PASSIVE2') return undefined;
+  if ((row.turnDuration ?? -1) <= 0 || (row.stackCount ?? 1) > 1) return undefined;
+  if (row.targetType !== 'ME' && row.targetType !== 'MY_TEAM') return undefined;
+  const defends =
+    row.type === 'BT_STAT'
+      ? DEFENDER_STAT_CHANNEL.has(row.stat ?? '')
+      : row.type.startsWith('BT_DMG_REDUCE') && DEFENDER_TYPES.has(row.type);
+  return defends ? row.turnDuration : undefined;
+}
+
+/** Élément ou classe testé par une condition `OWNER_ELEMENT`/`OWNER_CLASS`
+ *  (`CASTER_…` pour un geas, posé par le héros sur lui-même). */
+function memberOf(row: BuffRow): { element: Element } | { class: string } | undefined {
+  const value = row.conditionValue ?? 0;
+  if (/^(OWNER|CASTER)_ELEMENT$/.test(row.conditionType ?? ''))
+    return { element: value as Element };
+  if (!/^(OWNER|CASTER)_CLASS$/.test(row.conditionType ?? '')) return undefined;
+  const cls = Object.keys(CLASS_ENUM).find((c) => CLASS_ENUM[c] === value);
+  return cls !== undefined ? { class: cls } : undefined;
+}
+
+/**
+ * Les buffs enfants d'un `BT_GROUP` posé sur l'équipe du joueur, quand ils
+ * visent TOUTE l'équipe : un par héros qui remplit la condition du groupe. Le
+ * boss en est le lanceur (`CBuffManager.CreateBuff(enfant, Caster, Owner)`) et
+ * sa condition propre (`CASTER_HAS_BUFF` : marqueur d'un tour du boss) n'est
+ * lue qu'à la POSE — `CStatValue.SetBuffValue` additionne ensuite sans la
+ * retester —, elle ne dit donc que « une seule distribution ». Vide pour tout
+ * autre groupe.
+ */
+function teamGroupRows(
+  row: BuffRow,
+  buffs: DamageBuffsData,
+): { buffId: string; row: BuffRow; perTeam: NonNullable<BossPassiveEntry['perTeam']> }[] {
+  if (row.type !== 'BT_GROUP' || row.targetType !== 'ENEMY_TEAM') return [];
+  const member = memberOf(row);
+  const group = buffs.groups?.[String(row.value ?? '')];
+  if (!member || !group || (group.buffIds.length > 1 && group.all !== true)) return [];
+  return group.buffIds.flatMap((buffId) => {
+    const child = buffs.buffs[buffId]?.[0];
+    if (child?.targetType !== 'ENEMY_TEAM' || child.value === undefined) return [];
+    return [{ buffId, row: child, perTeam: { ...member, max: child.stackCount ?? 1 } }];
+  });
+}
+
+/**
+ * Une ligne de geas posée sur les HÉROS, vue du boss comme les autres : `ME`
+ * est l'attaquant (chaque héros a le sien), `CASTER` aussi. Sur `ENEMY_TEAM`,
+ * chaque héros qui remplit la condition l'ajoute au boss (`perTeam`).
+ */
+function heroRow(row: BuffRow): { row: BuffRow; perTeam?: BossPassiveEntry['perTeam'] } {
+  if (row.targetType === 'ENEMY_TEAM') {
+    const member = memberOf(row);
+    return {
+      row: { ...row, targetType: 'ME' },
+      ...(member ? { perTeam: { ...member, max: row.stackCount ?? 1 } } : {}),
+    };
+  }
+  const { conditionType } = row;
+  return {
+    row: {
+      ...row,
+      ...(row.targetType === 'ME' ? { targetType: 'ENEMY_TEAM' } : {}),
+      ...(conditionType !== undefined
+        ? { conditionType: conditionType.replace(/^CASTER_/, 'OWNER_') }
+        : {}),
     },
   };
 }
@@ -543,13 +662,19 @@ function isStackingRow(row: BuffRow): row is BuffRow & { stackCount: number } {
 
 /** Ligne d'un passif en place pendant tout le combat : chargée avec le kit,
  *  posée à l'entrée en combat sur l'équipe, ou posée une fois pour toutes
- *  (`TurnDuration` −1) à l'entrée ou au premier skill. */
+ *  (`TurnDuration` −1) à l'entrée, au premier tour ou au premier skill. */
 function isStandingRow(row: BuffRow): boolean {
   if (row.createType === 'PASSIVE' || row.createType === 'PASSIVE2') return true;
   if ((row.stackCount ?? 1) > 1) return false;
+  // Sans valeur, une ligne d'équipe ne fait qu'EFFACER le buff d'une phase
+  // précédente (Venion, même groupe de priorité).
+  if (row.type === 'BT_STAT' && row.stat !== undefined && row.value === undefined) return false;
   const spawn = row.createType === 'ON_SPAWN' || row.createType === 'ON_SPAWN2';
   if (spawn && (row.targetType ?? '').startsWith('ENEMY_TEAM')) return true;
-  return (spawn || row.createType === 'SKILL_START') && row.turnDuration === -1;
+  return (
+    (spawn || row.createType === 'SKILL_START' || row.createType === 'ON_TURN') &&
+    row.turnDuration === -1
+  );
 }
 
 /**
@@ -602,8 +727,17 @@ export function staticBossPassives(
 
   const entries: BossPassiveEntry[] = [];
   const unresolved: BossPassivesStatic['unresolved'] = [];
-  const feedRow = (skillId: string, buffId: string, row: BuffRow, rage: boolean): void => {
-    const { entry, reason } = classifyRow(skillId, buffId, row, { rage });
+  const feedRow = (
+    skillId: string,
+    buffId: string,
+    row: BuffRow,
+    rage: boolean,
+    perTeam?: BossPassiveEntry['perTeam'],
+  ): void => {
+    const { entry, reason } = classifyRow(skillId, buffId, row, {
+      rage,
+      ...(perTeam ? { perTeam } : {}),
+    });
     if (reason !== undefined) unresolved.push({ buffId, reason });
     if (entry) entries.push(entry);
   };
@@ -630,11 +764,18 @@ export function staticBossPassives(
       if (fed.has(buffId) && !rows.some((r) => r.isIdOverlap === true)) continue;
       fed.add(buffId);
       for (const row of rows) {
-        // Passif : seules les lignes en place tout le combat ou empilables
-        // comptent (le reste est dynamique — état de combat). Enrage : les
+        // Passif : seules comptent les lignes en place tout le combat, celles
+        // qui s'empilent, et l'effet temporaire du boss sur sa défense (le
+        // reste est dynamique — état de combat). Enrage : les
         // lignes sont posées au cast du skill d'enrage, quel que soit leur
         // createType.
-        if (isPassive && !isRage && !isStandingRow(row) && !isStackingRow(row)) continue;
+        if (!isRage) {
+          const given = teamGroupRows(row, buffs);
+          for (const g of given) feedRow(ref.id, g.buffId, g.row, false, g.perTeam);
+          if (given.length) continue;
+          const counted = isStandingRow(row) || isStackingRow(row);
+          if (!counted && (timedTurns(row) === undefined || row !== rows[0])) continue;
+        }
         feedRow(ref.id, buffId, row, isRage);
       }
     }
@@ -675,18 +816,33 @@ export function addedBossPassives(
 ): BossPassivesStatic {
   const entries: BossPassiveEntry[] = [];
   const unresolved: BossPassivesStatic['unresolved'] = [];
-  const feed = (buffId: string, origin: AddedBuffOrigin): void => {
+  const feed = (buffId: string, origin: AddedBuffOrigin, hero = false): void => {
     const rows = buffs.buffs[buffId];
     if (!rows?.length) {
       unresolved.push({ buffId, reason: 'buff absent des tables — contribution 0' });
       return;
     }
-    const { entry, reason } = classifyRow(origin, buffId, rows[0], { added: origin });
+    const { row, perTeam } = hero ? heroRow(rows[0]) : { row: rows[0], perTeam: undefined };
+    // Geas à retardement (soins, CP, DoT posés en combat) : hors des montants.
+    if (origin === 'geas' && !isStandingRow(rows[0])) return;
+    const { entry, reason } = classifyRow(origin, buffId, row, {
+      added: origin,
+      ...(perTeam ? { perTeam } : {}),
+    });
     if (reason !== undefined) unresolved.push({ buffId, reason });
     if (entry) entries.push(entry);
   };
   for (const id of added?.rankOptions ?? []) feed(id, 'rank');
   if (added?.exBuff !== undefined) feed(added.exBuff, 'ex_buff');
+  // Deux geas peuvent porter le même buff (35 et 81) : il n'est posé qu'une
+  // fois, sauf `IsIDOverlap`.
+  const geasFed = new Set<string>();
+  for (const g of added?.geas ?? [])
+    for (const id of g.buffIds) {
+      if (geasFed.has(id) && buffs.buffs[id]?.[0]?.isIdOverlap !== true) continue;
+      geasFed.add(id);
+      feed(id, 'geas', g.holder === 'hero');
+    }
   for (const id of breakBuffIds) feed(id, 'break');
   return { entries, unresolved };
 }
@@ -756,14 +912,33 @@ export interface BossPassiveContext extends ElementConditionContext {
   /** Buffs (`ToolTipID`) que les chips posent sur chaque combattant. */
   attackerTooltips?: ReadonlySet<number>;
   defenderTooltips?: ReadonlySet<number>;
+  /** Tours finis par une victime — `BT_DMG_KILL_COUNT_STACK`. */
+  killCount?: number;
   /** Portée (`SINGLE`, `ALL`…) des skills de l'attaquant, par type `SKT_*`. */
   skillRanges?: Readonly<Record<string, string | undefined>>;
+}
+
+/** L'équipe du joueur, à défaut l'attaquant seul. */
+const teamOf = (ctx: BossPassiveContext): readonly { element: Element; class?: string }[] =>
+  ctx.team ?? [{ element: ctx.attackerElement, class: ctx.attackerClass }];
+
+/** Nombre de héros d'un élément ou d'une classe. */
+function membersLike(ctx: BossPassiveContext, who: { element?: Element; class?: string }): number {
+  return teamOf(ctx).filter((m) =>
+    who.element !== undefined ? m.element === who.element : m.class === who.class,
+  ).length;
 }
 
 /** La condition est-elle remplie, la déclaration du joueur mise à part ?
  *  `undefined` = état de combat, à lui de le dire. */
 function conditionMet(e: BossPassiveEntry, ctx: BossPassiveContext): boolean | undefined {
   const { condition, side } = e;
+  if (e.turns !== undefined) {
+    // Posé quand un héros d'une classe agit : sans elle, il n'arrive jamais.
+    if (condition !== 'TARGET_TEAM_ACTIVED_CLASS') return undefined;
+    const cls = e.conditionValue;
+    return teamOf(ctx).some((m) => CLASS_ENUM[m.class ?? ''] === cls) ? undefined : false;
+  }
   if (condition === undefined) return true;
   if (condition === 'OWNER_RAGE') return ctx.enraged === true;
   if (SKILL_CONDITIONS[condition] !== undefined) return true; // porté par `callers`
@@ -773,13 +948,8 @@ function conditionMet(e: BossPassiveEntry, ctx: BossPassiveContext): boolean | u
   const attacker = conditionSubject(condition, side) === 'attacker';
   const count = teamCountOf(condition, side);
   if (count !== undefined) {
-    const team = ctx.team ?? [{ element: ctx.attackerElement, class: ctx.attackerClass }];
     // `==`, jamais « au moins » : 4 Fire ne remplit pas « 3 Fire ».
-    return (
-      team.filter((m) =>
-        'element' in count ? m.element === count.element : m.class === count.class,
-      ).length === value
-    );
+    return membersLike(ctx, count) === value;
   }
   if (condition.endsWith('_HAS_BUFF')) {
     const worn = attacker ? ctx.attackerTooltips : ctx.defenderTooltips;
@@ -805,6 +975,7 @@ function conditionMet(e: BossPassiveEntry, ctx: BossPassiveContext): boolean | u
 function inScope(e: BossPassiveEntry, ctx: BossPassiveContext): boolean {
   if (e.rage === true && ctx.enraged !== true) return false;
   if (e.targetElement !== undefined && e.targetElement !== ctx.attackerElement) return false;
+  if (e.perTeam !== undefined && membersLike(ctx, e.perTeam) < 1) return false;
   return e.targetClass === undefined || e.targetClass === ctx.attackerClass;
 }
 
@@ -841,6 +1012,13 @@ export function conditionForAttacker(
   const subject = conditionSubject(condition, side);
   if (subject === undefined) return condition;
   return condition.replace(/^[A-Z]+_/, subject === 'attacker' ? 'OWNER_' : 'TARGET_');
+}
+
+/** Ce qu'un geas change au rapport — les DoT renforcés n'y sont pas comptés. */
+export function geasEntries(geas: GeasBuffs, buffs: DamageBuffsData): BossPassiveEntry[] {
+  return addedBossPassives([], { geas: [geas] }, buffs).entries.filter(
+    (e) => !DOT_ENHANCE_TYPES.has(e.buff.type),
+  );
 }
 
 /**
@@ -880,7 +1058,7 @@ export function evaluateBossPassives(
 ): BossPassivesInfo {
   return {
     entries: stat.entries.map((e) => {
-      const n = e.maxStacks !== undefined ? (ctx.buffStacks?.[e.buffId] ?? 0) : 0;
+      const n = stacksOf(e, ctx);
       const callers = callersOf(e, ctx);
       const open =
         (e.stateful === true || e.maxStacks !== undefined) &&
@@ -888,7 +1066,7 @@ export function evaluateBossPassives(
         conditionMet(e, ctx) !== false;
       return {
         ...e,
-        ...(n > 0 ? { buff: { ...e.buff, stacks: Math.min(n, e.maxStacks!) } } : {}),
+        ...(n !== undefined ? { buff: { ...e.buff, stacks: n } } : {}),
         ...(callers !== undefined ? { callers } : {}),
         ...(open ? { declarable: true as const } : {}),
         active: callers?.length !== 0 && bossPassiveActive(e, ctx, stat.entries),
@@ -896,6 +1074,17 @@ export function evaluateBossPassives(
     }),
     unresolved: stat.unresolved,
   };
+}
+
+/** Stacks d'une entrée dans ce scénario — `undefined` = elle n'en a pas, ou
+ *  aucun n'est déclaré (elle est alors inactive, son montant dit un stack). */
+function stacksOf(e: BossPassiveEntry, ctx: BossPassiveContext): number | undefined {
+  if (e.maxStacks !== undefined)
+    return Math.min(ctx.buffStacks?.[e.buffId] ?? 0, e.maxStacks) || undefined;
+  if (e.perTeam !== undefined)
+    return Math.min(membersLike(ctx, e.perTeam), e.perTeam.max) || undefined;
+  // Le seul buff qui naît à 0 stack (`CBuff.Initialize`).
+  return e.buff.type === 'BT_DMG_KILL_COUNT_STACK' ? (ctx.killCount ?? 0) : undefined;
 }
 
 /** Skills de l'attaquant sur lesquels l'entrée joue (`CallerSkillType` ∩

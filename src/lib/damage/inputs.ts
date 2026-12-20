@@ -60,6 +60,7 @@ import {
   addedBossPassives,
   COMMON_BREAK_BUFFS,
   evaluateBossPassives,
+  type GeasBuffs,
   type BossAddedBuffs,
   type BossPassiveContext,
   type BossPassivesInfo,
@@ -191,6 +192,9 @@ export interface DataBuffLevel {
   /** `BuffConditionValue` — pour `TARGET_ELEMENT` : CET_* de la CIBLE
    *  (absent = 0 = terre, preuve gear.ts). */
   conditionValue?: number;
+  /** Seuil de stacks de `CASTER_STACK_OVER` (`>=`) ; `conditionValue` dit alors
+   *  l'effet compté. */
+  conditionValue2?: number;
   /** `TargetSkillType` (`SKT_*`) — buff restreint à UN skill. */
   targetSkillType?: string;
   /** `CallerSkillType` (`SKT_*`, CSV) — buff restreint aux skills LANCEURS
@@ -216,6 +220,9 @@ export interface DataBuffLevel {
 
 export interface DamageBuffsData {
   buffs: Record<string, DataBuffLevel[]>;
+  /** Buffs posés par une ligne `BT_GROUP` (`Value` = id du groupe) : tous
+   *  (`all`), sinon un seul, tiré au sort quand il y en a plusieurs. */
+  groups?: Record<string, { buffIds: string[]; all?: boolean }>;
 }
 
 // ── Miroirs minimaux d'equipment.json (la vérité : datagen/damage/equipment.ts) ──
@@ -773,6 +780,8 @@ export interface TargetBuildInput {
   rankOptions?: string[];
   /** EX Buff actif (id de buffs.json) — Dimensional Singularity. */
   exBuff?: string;
+  /** Geas choisis (boss principal de Guild Raid), cf. passives.ts. */
+  geas?: GeasBuffs[];
   /** Coche MANUELLE « buff de guilde actif » (cible sans mode connu). */
   guildBuffOn?: boolean;
   /** Coche MANUELLE « buff de titre actif » (cible sans mode connu). */
@@ -1116,10 +1125,12 @@ export function buildDamageReport(
     attackerTooltips: fxTooltips(attacker.fx),
     defenderTooltips: fxTooltips(target.fx),
     skillRanges,
+    killCount: attacker.killCount ?? 0,
   };
   const added: BossAddedBuffs = {
     ...(target.rankOptions ? { rankOptions: target.rankOptions } : {}),
     ...(target.exBuff !== undefined ? { exBuff: target.exBuff } : {}),
+    ...(target.geas ? { geas: target.geas } : {}),
   };
   let bossPassives: BossPassivesInfo | undefined;
   if (target.monsterId !== undefined) {

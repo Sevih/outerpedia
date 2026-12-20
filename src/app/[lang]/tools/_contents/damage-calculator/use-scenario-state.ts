@@ -93,6 +93,8 @@ export function useScenarioState({
   const [tgtEnraged, setTgtEnraged] = useState(false);
   // EX Buff CHOISI (z `xb`, Dimensional Singularity) — absent = celui du boss.
   const [exBuff, setExBuff] = useState<string | null>(null);
+  // Geas CHOISIS (z `gs`, boss principal de Guild Raid) — ids du glossaire.
+  const [geasPicks, setGeasPicks] = useState<string[]>([]);
   // PV actuels de la cible (%) — skills qui tapent sur PV max/actuels/manquants.
   const [tgtHpPct, setTgtHpPct] = useState('100');
   const [targetsHit, setTargetsHit] = useState(1);
@@ -169,6 +171,7 @@ export function useScenarioState({
     setTgtBroken(false);
     setTgtEnraged(false);
     setExBuff(null);
+    setGeasPicks([]);
     setTgtGuildBuff(false);
     setTgtTitleBuff(false);
     setTgtHpPct('100');
@@ -266,6 +269,7 @@ export function useScenarioState({
     if (st.bk) setTgtBroken(true);
     if (st.en) setTgtEnraged(true);
     if (typeof st.xb === 'string') setExBuff(st.xb);
+    if (Array.isArray(st.gs)) setGeasPicks(st.gs.filter((g) => typeof g === 'string'));
     if (st.gb) setTgtGuildBuff(true);
     if (st.pb) setTgtTitleBuff(true);
     if (typeof st.th === 'string') setTgtHpPct(st.th);
@@ -423,6 +427,7 @@ export function useScenarioState({
     if (tgtBroken) z.bk = 1;
     if (tgtEnraged) z.en = 1;
     if (exBuff && z.ti) z.xb = exBuff;
+    if (geasPicks.length && z.ti) z.gs = geasPicks;
     if (tgtGuildBuff) z.gb = 1;
     if (tgtTitleBuff) z.pb = 1;
     if (tgtHpPct !== '100') z.th = tgtHpPct;
@@ -530,8 +535,11 @@ export function useScenarioState({
     targetTab,
     setTargetTab,
     targetId,
-    // Changer de cible rend l'EX Buff à celui du nouveau boss.
+    // Changer de cible rend l'EX Buff à celui du nouveau boss ; les geas
+    // restent d'un stage à l'autre, pas d'une saison à l'autre.
     setTargetId: (id: string | null) => {
+      const seasonOf = (tid: string | null) => targets.find((x) => x.id === tid)?.geas;
+      if (seasonOf(id) !== seasonOf(targetId)) setGeasPicks([]);
       setTargetId(id);
       setExBuff(null);
     },
@@ -553,6 +561,8 @@ export function useScenarioState({
     setTgtEnraged,
     exBuff,
     setExBuff,
+    geasPicks,
+    setGeasPicks,
     tgtHpPct,
     setTgtHpPct,
     targetsHit,

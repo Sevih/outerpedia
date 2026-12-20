@@ -608,6 +608,8 @@ const en = {
   'tools.damage-calculator.target.rank': 'Rank',
   'tools.damage-calculator.target.tier': 'Tier',
   'tools.damage-calculator.target.floor': 'Floor',
+  'tools.damage-calculator.target.geas_note':
+    'Only the Geas that change this calculation are listed, with their effect on the score.',
   'tools.damage-calculator.target.adv_linked': 'Higher while linked nodes remain uncleared',
   'tools.damage-calculator.target.content_rules':
     "{mode}: the damage shown can be much higher than in game. This content's own rules (boss Damage Reduction and special buffs) are not counted yet.",
@@ -673,6 +675,8 @@ const en = {
     'Attacker at elemental disadvantage',
   'tools.damage-calculator.context.cond.attacker_element_equal': 'No elemental advantage',
   'tools.damage-calculator.context.cond.target_element': 'Attacker is {el}',
+  'tools.damage-calculator.context.cond.per_member': 'per {who} in the team',
+  'tools.damage-calculator.context.cond.member_acted': 'after a {who} acts',
   'tools.damage-calculator.context.cond.owner_rage': 'While enraged',
   'tools.damage-calculator.context.boss_cond.owner_has_buff_ref': 'Attacker has {buff}',
   'tools.damage-calculator.context.boss_cond.owner_has_not_buff_ref':
@@ -805,6 +809,9 @@ const en = {
     'a passive scales with these counts — count the icons right before the hit lands (buffs the skill itself applies land after)',
   'tools.damage-calculator.context.stack_buffs': 'Skill buffs (stacks)',
   'tools.damage-calculator.context.dmg_word': 'damage dealt',
+  'tools.damage-calculator.context.turns': '{n} turn(s)',
+  'tools.damage-calculator.context.element_advantage': 'Elemental Advantage',
+  'tools.damage-calculator.context.wg_dmg': 'Weakness Gauge damage dealt',
   'tools.damage-calculator.context.stack_max': '(max {n} stacks)',
   'tools.damage-calculator.context.stack_buffs_hint':
     'hidden or character-specific skill buffs — the attacker’s own or an ally’s. Set the stacks present when the hit lands (standard visible buffs like ATK/penetration are declared via the buff chips instead)',
