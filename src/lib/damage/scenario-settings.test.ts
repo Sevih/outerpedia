@@ -10,6 +10,9 @@ import growthData from '../../../data/generated/damage/growth.json';
 import buffsData from '../../../data/generated/damage/buffs.json';
 import targetsData from '../../../data/generated/damage/targets.json';
 import equipmentData from '../../../data/generated/damage/equipment.json';
+import { resolveGearGroups, resolveTalismanMainBuff } from './preset-gear';
+import { resolvePresetTarget } from './preset-target';
+import { buildInputsFromZ, type CalculatorUrlState } from './scenario';
 import {
   buildDamageReport,
   type AttackerBuildInput,
@@ -439,5 +442,58 @@ describe('buffs cachés à condition (inventaire datagen du 20/12/2026)', () => 
     expect(hints(run('2000114', { boss: true, monsterId: '60000002' }))).not.toContain(
       'boss_skill',
     );
+  });
+});
+
+describe('buffs posés au lancement, comptés par « par buff de l’équipe »', () => {
+  // Le compteur de BT_DMG_OWNER_TEAM_BUFF (GetBuffList, CCharacterBattle
+  // l. 4694) prend les buffs non neutres aux tours restants > 0, infobulle
+  // ou pas : ceux que H. Dianne se pose au lancement de son S3 (bonus +15 de
+  // Singularity, quirk 53 en avantage d'élément) s'ajoutent aux buffs saisis.
+  // Les passifs permanents (durée −1) et les débuffs n'y entrent pas.
+  const s3 = (z: Partial<CalculatorUrlState>, quirks: Record<string, number> = {}) => {
+    const { attacker, target } = buildInputsFromZ(
+      {
+        a: '2000093',
+        x: 9,
+        af: 100,
+        k: { S1: 5, S2: 5, S3: 5 },
+        v: { atk: '8555', critical_rate: '100', critical_dmg: '304' },
+        ti: '75000105:60000005',
+        ...z,
+      },
+      {
+        codexLevel: 0,
+        guildLevel: 0,
+        quirks,
+        resolvePreset: resolvePresetTarget,
+        resolveGear: resolveGearGroups,
+        resolveTalismanMain: resolveTalismanMainBuff,
+      },
+    );
+    const r = buildDamageReport(attacker!, target!, data, { trace: true });
+    return (slot: string) =>
+      r.slots
+        .find((s) => s.slot === slot && s.burst === undefined)!
+        .report.states[0].branches[0].trace!.find((t) => t.ref === '§ 9.1')!.out as number;
+  };
+  const SINGULARITY = { ab15: ['singularity_16', 'singularity_13'] };
+  const EARTH = { ti: '75000109:60000009' };
+
+  it('les deux bonus +15 de Singularity : +2 buffs au S3, rien au S1', () => {
+    const without = s3({});
+    const withBonus = s3(SINGULARITY);
+    expect(withBonus('S3') - without('S3')).toBe(200);
+    expect(withBonus('S1')).toBe(without('S1'));
+  });
+
+  it('s’ajoutent aux buffs saisis', () => {
+    expect(s3({ ...SINGULARITY, ot: 2 })('S3') - s3({ ot: 2 })('S3')).toBe(200);
+  });
+
+  it('le quirk 53 ne compte qu’en avantage d’élément', () => {
+    const q53 = { '53': 2 };
+    expect(s3(EARTH, q53)('S3') - s3(EARTH)('S3')).toBe(100);
+    expect(s3({}, q53)('S3')).toBe(s3({})('S3'));
   });
 });

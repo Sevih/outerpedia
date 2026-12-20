@@ -1590,6 +1590,38 @@ export function buildDamageReport(
     );
   };
 
+  // Buffs que l'attaquant se pose AU LANCEMENT du skill (SKILL_START, 1 tour au
+  // moins) : le compteur de BT_DMG_OWNER_TEAM_BUFF (`GetBuffList`,
+  // CCharacterBattle l. 4694) prend tout buff non neutre aux tours restants
+  // > 0, infobulle ou pas, alors que le joueur ne les voit pas avant le coup
+  // (bonus +15 de Singularity, quirk Awakening_Element_Normal_ACCURACY_2). Un
+  // passif permanent (durée −1) n'y entre pas. Ce n'est PAS la règle de
+  // GetBuffCount (BT_DMG_OWNER_BUFF, infobulle exigée). Un BT_STAT déjà coché
+  // remplace le buff porté (`IsTypeOverlap` à faux) : rien de plus. Mesuré sur
+  // H. Dianne : S3 contre Harshna (2 vus + 2) et contre VI=E-11-A (2 vus + 3).
+  const launchSelfBuffCount = (skillType: string, removed: Set<ActiveBuff>): number => {
+    const ticked = new Set(atkFx.buffs.map((b) => b.tooltipId).filter(Boolean));
+    const ids = new Set<string>();
+    for (const info of gatedInfos())
+      for (const e of info?.entries ?? []) {
+        if (e.ally || e.side !== 'attacker' || !e.active || !e.proc || removed.has(e.buff))
+          continue;
+        if (!e.callers?.includes(skillType)) continue;
+        if (e.buff.type === 'BT_STAT' && ticked.has(e.buff.tooltipId)) continue;
+        const row = (data.buffs.buffs[e.buffId] ?? []).at(-1);
+        if (
+          row?.createType !== 'SKILL_START' ||
+          row.buffDebuffType !== 'BUFF' ||
+          (row.turnDuration ?? 0) < 1 ||
+          row.removeType === 'ON_HIT_OVER' ||
+          (row.createRate ?? 1000) < 1000
+        )
+          continue;
+        ids.add(e.buffId);
+      }
+    return ids.size;
+  };
+
   // Renfort ENHANCE (§ 14.1) : le client prend le PREMIER
   // STAT_BUFF/DEBUFF_ENHANCE trouvé chez le porteur. Deux de même polarité
   // sur un même porteur (ex. le T8 de Bell Cranel et le S3 déclaré de
@@ -2318,6 +2350,15 @@ export function buildDamageReport(
         additionalContext: {
           ...slotScenario.additionalContext,
           defenderDebuffCount: (target.debuffCount ?? 0) + ownDebuffs,
+        },
+      };
+    const launchBuffs = launchSelfBuffCount(sk.type, removed);
+    if (launchBuffs > 0)
+      slotScenario = {
+        ...slotScenario,
+        additionalContext: {
+          ...slotScenario.additionalContext,
+          casterTeamBuffCount: (attacker.teamBuffCount ?? 0) + launchBuffs,
         },
       };
     const report = buildSkillReport(
