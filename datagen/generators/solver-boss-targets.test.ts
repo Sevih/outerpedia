@@ -49,9 +49,32 @@ const ranksOf = (dungeon: string): string[] =>
   );
 
 const hero = (id: string) => data.characters.characters[id];
+/**
+ * Le kit pose-t-il un buff permanent compté sans icône (Rhona `2000008_3_4`) ? Le
+ * moteur le compte dans « par buff de l'attaquant », le fichier ne le connaît pas :
+ * ces héros sortent des scénarios (le site le compte depuis sa série du 20/12/2026).
+ */
+const hidden = (c: (typeof data.characters.characters)[string]): boolean =>
+  c.skills.some(({ id }) =>
+    (data.characters.skills[id]?.levels ?? []).some((l) =>
+      l.buffIds.some((b) =>
+        (data.buffs.buffs[b] ?? []).some(
+          (r) =>
+            r.noIcon &&
+            ['PASSIVE', 'PASSIVE2', 'ON_SPAWN', 'ON_SPAWN2'].includes(r.createType ?? '') &&
+            !['NEUTRAL', 'NEUTRAL2'].includes(r.buffDebuffType ?? ''),
+        ),
+      ),
+    ),
+  );
+
 const find = (element: string, cls: string, not: string[] = []): string =>
   Object.values(data.characters.characters).find(
-    (c) => c.element === `CET_${element}` && c.class === `CCT_${cls}` && !not.includes(c.id),
+    (c) =>
+      c.element === `CET_${element}` &&
+      c.class === `CCT_${cls}` &&
+      !not.includes(c.id) &&
+      !hidden(c),
   )!.id;
 
 interface Scenario {
