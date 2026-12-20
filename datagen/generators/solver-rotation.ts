@@ -56,6 +56,10 @@ export interface Rotation {
   cycle: number;
   /** Lancers par slot sur la période (Σ = `cycle`). */
   uses: Record<BestSkillSlot, number>;
+  /** ‰ d'UN lancer par slot, 0 si le slot n'est pas joué dans la période :
+   *  Σ `uses` × `factors` / `cycle` = `factorPerTurn` avant arrondi. Dit la part
+   *  de chaque skill, pour un bonus limité à certains skills (`eeDmgSec`). */
+  factors: Record<BestSkillSlot, number>;
   /** Un skill joué a une chaîne de hits irrésolue (compté 1000 ‰). */
   approx?: true;
 }
@@ -158,18 +162,21 @@ export function rotationOf(
 
   const period = played.slice(start, end);
   const uses: Record<BestSkillSlot, number> = { S1: 0, S2: 0, S3: 0 };
+  const factors: Record<BestSkillSlot, number> = { S1: 0, S2: 0, S3: 0 };
   let sum = 0;
   let approx = false;
   for (const s of period) {
     uses[s]++;
     const k = kit.get(s);
-    sum += k?.factor ?? 0;
+    factors[s] = k?.factor ?? 0;
+    sum += factors[s];
     if (k?.unresolvedHits) approx = true;
   }
   return {
     factorPerTurn: Math.round(sum / period.length),
     cycle: period.length,
     uses,
+    factors,
     ...(approx ? { approx: true as const } : {}),
   };
 }

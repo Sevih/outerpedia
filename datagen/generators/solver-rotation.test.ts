@@ -68,7 +68,12 @@ describe('rotationOf — rotation par tour pondérée par les cooldowns', () => 
     // reviendrait au tour 5 mais le S3 passe devant : il glisse au tour 6.
     expect(turns).toEqual(['S3', 'S2', 'S1', 'S1', 'S3', 'S2', 'S1', 'S1', 'S3', 'S2', 'S1', 'S1']);
     // (2490 + 1880 + 1500 + 1500) / 4 = 1842,5 → 1843.
-    expect(rotation).toEqual({ factorPerTurn: 1843, cycle: 4, uses: { S1: 2, S2: 1, S3: 1 } });
+    expect(rotation).toEqual({
+      factorPerTurn: 1843,
+      cycle: 4,
+      uses: { S1: 2, S2: 1, S3: 1 },
+      factors: { S1: 1500, S2: 1880, S3: 2490 },
+    });
   });
 
   it('la période exclut le préambule du tour 1 (S2 cool 2 / S3 cool 4)', () => {
@@ -83,7 +88,12 @@ describe('rotationOf — rotation par tour pondérée par les cooldowns', () => 
     // t1 2/4 S3 · t2 2/1 S2 · t3 1/2 S1 · t4 2/3 S2 · t5 1/4 S3 · t6 2/1 (= t2) …
     expect(turns).toEqual(['S3', 'S2', 'S1', 'S2', 'S3', 'S2', 'S1', 'S2', 'S3']);
     // Période t2..t5 : (1500 + 1000 + 1500 + 2000) / 4 = 1500.
-    expect(rotation).toEqual({ factorPerTurn: 1500, cycle: 4, uses: { S1: 1, S2: 2, S3: 1 } });
+    expect(rotation).toEqual({
+      factorPerTurn: 1500,
+      cycle: 4,
+      uses: { S1: 1, S2: 2, S3: 1 },
+      factors: { S1: 1000, S2: 1500, S3: 2000 },
+    });
   });
 
   it('pas de S2/S3 offensif (soin, buff) → S1 seul, à chaque tour', () => {
@@ -96,7 +106,12 @@ describe('rotationOf — rotation par tour pondérée par les cooldowns', () => 
       4,
     );
     expect(turns).toEqual(['S1', 'S1', 'S1', 'S1']);
-    expect(rotation).toEqual({ factorPerTurn: 1600, cycle: 1, uses: { S1: 1, S2: 0, S3: 0 } });
+    expect(rotation).toEqual({
+      factorPerTurn: 1600,
+      cycle: 1,
+      uses: { S1: 1, S2: 0, S3: 0 },
+      factors: { S1: 1600, S2: 0, S3: 0 },
+    });
   });
 
   it('cool 0 → le plus fort à chaque tour', () => {
@@ -109,7 +124,12 @@ describe('rotationOf — rotation par tour pondérée par les cooldowns', () => 
       3,
     );
     expect(turns).toEqual(['S3', 'S3', 'S3']);
-    expect(rotation).toEqual({ factorPerTurn: 2490, cycle: 1, uses: { S1: 0, S2: 0, S3: 1 } });
+    expect(rotation).toEqual({
+      factorPerTurn: 2490,
+      cycle: 1,
+      uses: { S1: 0, S2: 0, S3: 1 },
+      factors: { S1: 0, S2: 0, S3: 2490 },
+    });
   });
 
   it('un skill joué à chaîne irrésolue compte 1000 ‰ de hits et pose approx', () => {
@@ -120,6 +140,7 @@ describe('rotationOf — rotation par tour pondérée par les cooldowns', () => 
       factorPerTurn: 1800,
       cycle: 2,
       uses: { S1: 1, S2: 0, S3: 1 },
+      factors: { S1: 1200, S2: 0, S3: 2400 },
       approx: true,
     });
   });

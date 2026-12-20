@@ -75,6 +75,7 @@ const characters = charactersData as Record<
       factorPerTurn: number;
       cycle: number;
       uses: Record<'S1' | 'S2' | 'S3', number>;
+      factors?: Record<'S1' | 'S2' | 'S3', number>;
       approx?: true;
     };
   }
@@ -324,6 +325,14 @@ describe('solver — rotation (colonnes par tour de gear-solver)', () => {
       expect(r.uses.S1 + r.uses.S2 + r.uses.S3, id).toBe(r.cycle);
       expect(Number.isInteger(r.factorPerTurn) && r.factorPerTurn > 0, id).toBe(true);
       expect(r.factorPerTurn, id).toBeLessThanOrEqual(c.bestSkill!.factor);
+      // Facteurs par skill : ils recomposent la moyenne.
+      if (r.factors) {
+        const sum = (['S1', 'S2', 'S3'] as const).reduce(
+          (a, s) => a + r.uses[s] * r.factors![s],
+          0,
+        );
+        expect(Math.round(sum / r.cycle), id).toBe(r.factorPerTurn);
+      }
     }
   });
 });
@@ -436,7 +445,8 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         // Ajout C28 (règle (a), `schema` inchangé).
         rotation: {
           obj: { factorPerTurn: '*', cycle: '*', uses: { obj: { S1: '*', S2: '*', S3: '*' } } },
-          opt: { approx: '*' },
+          // `factors` : ajout 20/12/2026 (règle (a)).
+          opt: { approx: '*', factors: { obj: { S1: '*', S2: '*', S3: '*' } } },
         },
       },
     },

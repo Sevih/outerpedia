@@ -25,7 +25,8 @@
  *   - `rotation` (ajout C28, 22/10/2026, `schema` inchangé) : facteur moyen
  *     par tour quand le perso lance à chaque tour le skill prêt le plus fort
  *     (S3 > S2 > S1, cooldowns du jeu, ni burst ni AP ni DoT) — même kit que
- *     `bestSkill`, cf. solver-rotation.ts. Absent dans les mêmes cas.
+ *     `bestSkill`, cf. solver-rotation.ts. Absent dans les mêmes cas. `factors`
+ *     (ajout 20/12/2026) = ‰ d'un lancer par slot, 0 si la rotation ne le joue pas ;
  *
  * ⚠ CONTRAT app externe : enums moteur BRUTS (`ST_*`, `OAT_*`, `CCT_*`, slots
  * `weapon…boots/exclusive/ooparts`), textes EN en string simple. Aucun slug wiki.
