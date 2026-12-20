@@ -136,6 +136,30 @@ describe('Singularity — réduction de dégâts du rang', () => {
     expect(bare.critical!.damageRate - s1(r).critical!.damageRate).toBe(reduce);
   });
 
+  // `CFormula.CalcFinalStat` : (base + buffs) — fiche et rang se cumulent, sans
+  // plafond en Singularity. L'EX Buff ne rend donc que la part du rang.
+  it.each([
+    ['Belial', '75000101:60000001', 500],
+    ['Ksai', '75000102:60000002', 1500],
+    ['Tyrant Toddler', '75000104:60000004', 1500],
+  ])('%s : réduction de la fiche + celle du rang EX', (_name, id, base) => {
+    const at = (rank: string) => {
+      const r = resolvePresetTarget(id, rankIdx(rank))!;
+      return buildDamageReport(
+        attacker(CAREN),
+        {
+          element: r.element,
+          stats: r.stats,
+          monsterId: r.monsterId,
+          ...(r.rankOptions ? { rankOptions: r.rankOptions } : {}),
+        },
+        data,
+      ).targetStats.dmgRed;
+    };
+    expect(at('E')).toBe(base);
+    expect(at('EX')).toBe(base + 2000);
+  });
+
   it('coup normal en SSS : le taux tombe au plancher de 300 ‰', () => {
     expect(run(CAREN, target('SSS')).normal!.damageRate).toBe(300);
   });
