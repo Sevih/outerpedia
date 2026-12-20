@@ -16,6 +16,8 @@
  *     quirks du compte ; `dmgRed` (‰) = fiche + réduction du rang. `offElement` =
  *     ‰ retirés des dégâts FINAUX d'un héros sans avantage d'élément. `exBuff` =
  *     clé d'`exBuffs` que le jeu applique à ce rang ;
+ *   - taux de dégâts = 1000 ‰ + bonus du héros + `dmg` − `dmgRed`, jamais sous 300 ‰ :
+ *     sans ce plancher la somme serait négative (`dmgRed` vaut 2500 ou 3500) ;
  *   - `passives` : ce qui change les dégâts que les héros infligent. Sans aucune
  *     condition = toujours actif. `effect` :
  *       `dmg`      ‰ ajoutés au taux de dégâts (positif = le héros tape plus fort) ;
