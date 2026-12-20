@@ -1,0 +1,51 @@
+{
+  "name": "Caren vs Harshna (Dimensional Singularity) - S1 crit, rang E",
+  "z": "N4IghiBcIEwAwLgDgJwgDQgB5QGybADMoBGBTAaylAGUSoBWTGmR5gZkYF9MAXAWyggAJgFNimAG7VwvKtAAscEkgwgAFgAchJXA1ydMAYwBOAS15mjYADYB9YfwDmQ9mTWazok0dF3NAPYA7t52JmC8okIMSAB0CmqOTnYARgEBAM68QjBIcIniQihwDPk8IJZCAOylCGQMkLiIiAxqGWZQcFxAA",
+  "codex": 11,
+  "guild": 10,
+  "quirks": {
+    "1": 10,
+    "12": 2,
+    "21": 10,
+    "31": 2,
+    "41": 10,
+    "53": 2,
+    "61": 10,
+    "67": 1,
+    "69": 1,
+    "81": 10,
+    "87": 1,
+    "93": 1,
+    "121": 10,
+    "231": 10,
+    "232": 1,
+    "233": 1,
+    "234": 1,
+    "236": 1,
+    "237": 1,
+    "238": 1,
+    "240": 1,
+    "242": 1,
+    "243": 1,
+    "244": 1,
+    "245": 1,
+    "246": 1,
+    "251": 10,
+    "252": 1,
+    "257": 1,
+    "262": 1,
+    "264": 1,
+    "267": 1,
+    "268": 1
+  },
+  "gameVersion": "1.4.23",
+  "observed": [
+    {
+      "slot": "S1",
+      "branch": "critical",
+      "damage": 56685
+    }
+  ],
+  "tolerance": 0.01,
+  "notes": "Video Sevih 20/12/2026, mode entrainement, Caren SEULE, element neutre. DMG Increase 280 = fiche 22 + bonus +15 de Singularity (132 arme, 126 accessoire), pas encore geres par l ecran ; penetration = fiche 52,4 + 3 par stack de Death s Hold. Talisman DEF +10 : DEF de combat 9340. Quirks repris des captures d aout. 2 stacks. Coups 17005, 16830, 22850 : rang E+ apres le 1er coup, le 2e lit la DEF du rang E+, le dernier complete le total du 1er coup."
+}
