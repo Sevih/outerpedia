@@ -794,9 +794,10 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.own_buffs': '공격자의 버프 수',
   'tools.damage-calculator.context.own_debuffs': '공격자의 디버프 수',
   'tools.damage-calculator.context.team_buffs': '팀 전체 버프 수 (시전자 포함)',
-  'tools.damage-calculator.context.own_buffs_hint': '표시된 버프만 입력합니다',
+  'tools.damage-calculator.context.own_buffs_hint':
+    '표시된 버프만 입력합니다. 체크 항목이 없는 버프(치명 확률 등)도 포함하세요',
   'tools.damage-calculator.context.team_buffs_hint':
-    '표시된 버프만 입력합니다. 스킬 사용 시 부여되는 버프는 자동으로 더해집니다',
+    '표시된 버프만 입력합니다. 체크 항목이 없는 버프(치명 확률 등)도 포함하세요. 스킬 사용 시 부여되는 버프는 자동으로 더해집니다',
   'tools.damage-calculator.context.range_all': '적 전체 공격',
   'tools.damage-calculator.context.range_single': '단일 대상 공격',
   'tools.damage-calculator.context.on_target': '대상에게:',

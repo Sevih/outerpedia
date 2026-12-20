@@ -826,9 +826,10 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.own_buffs': "Buffs sur l'attaquant",
   'tools.damage-calculator.context.own_debuffs': "Débuffs sur l'attaquant",
   'tools.damage-calculator.context.team_buffs': "Buffs sur toute l'équipe (lanceur inclus)",
-  'tools.damage-calculator.context.own_buffs_hint': 'Buffs visibles seulement',
+  'tools.damage-calculator.context.own_buffs_hint':
+    'Buffs visibles seulement. Comptez aussi ceux sans case à cocher (Taux CRIT…)',
   'tools.damage-calculator.context.team_buffs_hint':
-    'Buffs visibles seulement ; ceux posés au lancement du skill sont ajoutés d’office',
+    'Buffs visibles seulement. Comptez aussi ceux sans case à cocher (Taux CRIT…) ; ceux posés au lancement du skill sont ajoutés d’office',
   'tools.damage-calculator.context.range_all': 'touche tous les ennemis',
   'tools.damage-calculator.context.range_single': 'cible unique',
   'tools.damage-calculator.context.on_target': 'sur la cible :',

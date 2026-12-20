@@ -780,9 +780,10 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.own_buffs': '攻击方增益数',
   'tools.damage-calculator.context.own_debuffs': '攻击方减益数',
   'tools.damage-calculator.context.team_buffs': '全队增益数（含施放者）',
-  'tools.damage-calculator.context.own_buffs_hint': '仅计可见的增益',
+  'tools.damage-calculator.context.own_buffs_hint':
+    '仅计可见的增益，没有勾选项的增益（暴击率等）也要算上',
   'tools.damage-calculator.context.team_buffs_hint':
-    '仅计可见的增益；施放技能时施加的增益会自动计入',
+    '仅计可见的增益，没有勾选项的增益（暴击率等）也要算上；施放技能时施加的增益会自动计入',
   'tools.damage-calculator.context.range_all': '攻击全体敌人',
   'tools.damage-calculator.context.range_single': '攻击单体敌人',
   'tools.damage-calculator.context.on_target': '目标：',
