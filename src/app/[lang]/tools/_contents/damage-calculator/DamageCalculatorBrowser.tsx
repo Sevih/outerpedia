@@ -590,7 +590,7 @@ export function DamageCalculatorBrowser({
         label: L.context.kills,
         value: killN,
         set: setKillN,
-        max: 98,
+        max: 99,
       },
     ] as const
   ).filter((c) => counterTypes.has(c.type));

@@ -1223,11 +1223,11 @@ export function buildDamageReport(
     metConditions,
     fight,
   );
-  // Compteur de victimes : le buff naît à 1 stack et en gagne un à la fin de
-  // chaque tour où l'équipe a fait une victime (`CBuff.SetStack`).
+  // Compteur de victimes : le seul buff qui naît à 0 stack (`CBuff.Initialize`),
+  // il en gagne un à la fin de chaque tour où l'équipe a fait une victime.
   for (const e of kitPassives.entries)
     if (e.buff.type === 'BT_DMG_KILL_COUNT_STACK')
-      e.buff = { ...e.buff, stacks: 1 + (attacker.killCount ?? 0) };
+      e.buff = { ...e.buff, stacks: attacker.killCount ?? 0 };
   // Suites additionnelles (`BT_ADDITIVE_ATTACK_ON_EVENT`, gear.ts) : comptées
   // dans la ligne quand leur buff est déclaré rempli (z `cs`) ou évalué
   // actif par le scénario (condition statique — cible boss pour Poolside

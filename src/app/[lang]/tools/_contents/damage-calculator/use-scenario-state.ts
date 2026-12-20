@@ -250,7 +250,7 @@ export function useScenarioState({
       if (typeof st.od === 'number') setAtkDebuffN(Math.min(Math.max(st.od, 0), 20));
       if (typeof st.ot === 'number') setAtkTeamBuffN(Math.min(Math.max(st.ot, 0), 40));
       if (typeof st.fa === 'number') setFallenAllies(Math.min(Math.max(st.fa, 0), 3));
-      if (typeof st.kn === 'number') setKillN(Math.min(Math.max(st.kn, 0), 98));
+      if (typeof st.kn === 'number') setKillN(Math.min(Math.max(st.kn, 0), 99));
     }
     if (st.g) setTargetTab('manual');
     if (st.ti && targets.some((tg) => tg.id === st.ti)) {

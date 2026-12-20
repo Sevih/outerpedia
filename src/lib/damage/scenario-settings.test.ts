@@ -142,8 +142,12 @@ describe('compteurs et marqueurs', () => {
     expect(e([id]).active).toBe(true);
   });
 
-  it('Demiurge Astei : 1 stack d’office, un de plus par tour avec victime', () => {
+  it('Demiurge Astei : rien sans victime, un stack par tour avec victime', () => {
     const at = (killCount?: number) => dealt(run(ASTEI, killCount ? { killCount } : {}));
+    const row = run(ASTEI, {}).kitPassives!.entries.find(
+      (e) => e.buff.type === 'BT_DMG_KILL_COUNT_STACK',
+    )!;
+    expect(row.buff.stacks).toBe(0);
     expect(at(1) - at()).toBe(50);
     expect(at(10) - at()).toBe(500);
   });
