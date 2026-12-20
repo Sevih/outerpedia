@@ -408,10 +408,22 @@ const PEN_SHAPE: { obj: Record<string, Shape>; opt: Record<string, Shape> } = {
     shared: '*',
     target: {
       obj: {},
-      opt: { boss: '*', element: '*', class: '*', weak: '*', singularity: '*', broken: '*' },
+      opt: {
+        boss: '*',
+        element: '*',
+        class: '*',
+        weak: '*',
+        singularity: '*',
+        broken: '*',
+        irregular: '*',
+      },
     },
     state: { obj: { en: '*' } },
   },
+};
+const KIT_PEN = {
+  obj: PEN_SHAPE.obj,
+  opt: { ...PEN_SHAPE.opt, minStars: '*' as const, minFusion: '*' as const },
 };
 
 const CONTRACT_SHAPE: Record<string, Shape> = {
@@ -488,9 +500,27 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
           },
         },
         // Ajout 20/12/2026 (règle (a), `schema` inchangé).
-        kitPen: { arr: { obj: PEN_SHAPE.obj, opt: { ...PEN_SHAPE.opt, minStars: '*' } } },
+        kitPen: { arr: KIT_PEN },
         eePen: { arr: { obj: { ...PEN_SHAPE.obj, levelThreshold: '*' }, opt: PEN_SHAPE.opt } },
-        kitDmg: { arr: { obj: PEN_SHAPE.obj, opt: { ...PEN_SHAPE.opt, minStars: '*' } } },
+        kitDmg: { arr: KIT_PEN },
+        advantage: { arr: { obj: { id: '*' }, opt: KIT_PEN.opt } },
+        attackRange: '*',
+        form: {
+          obj: { id: '*', attackRange: '*' },
+          opt: Object.fromEntries(
+            [
+              'dmgStat',
+              'dmgSec',
+              'kitDmgSec',
+              'noCrit',
+              'kitPen',
+              'kitDmg',
+              'advantage',
+              'bestSkill',
+              'rotation',
+            ].map((k) => [k, '*' as const]),
+          ),
+        },
         eeDmg: { arr: { obj: { ...PEN_SHAPE.obj, levelThreshold: '*' }, opt: PEN_SHAPE.opt } },
         // Ajout 20/12/2026 (règle (a), `schema` inchangé).
         trust: { obj: { stat: '*', steps: '*' } },

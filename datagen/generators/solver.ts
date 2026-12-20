@@ -160,6 +160,8 @@
  * Bonus de dégâts que le héros se donne, `characters.json` › `kitDmg` et `eeDmg`
  * (20/12/2026, `schema` inchangé ; absent = aucun) : ‰ à ajouter au taux de dégâts,
  * même forme que `kitPen` / `eePen`, cf. `solver-launch-dmg.ts`.
+ * Avantage d'élément forcé, `characters.json` › `advantage` (20/12/2026, `schema`
+ * inchangé ; absent = aucun) : même forme que `kitPen`, sans `value`.
  * Portée des attaques, `characters.json` › `attackRange` (20/12/2026, `schema`
  * inchangé) : par attaque qui fait des dégâts (S1 à S3, B1 à B3), `ALL`, `SINGLE` ou
  * `DOUBLE` (deux cibles : ni l'un ni l'autre pour un Chaos Module). Portée de base :
@@ -270,8 +272,8 @@ import { buildDamageNodes } from './solver-damage-nodes';
 import { rotationOf } from './solver-rotation';
 import { buildBossTargets } from './solver-boss-targets';
 import { buildEffectGlossary } from '../lib/effects';
-import { LAUNCH_DMG } from './solver-launch-dmg';
-import { eePens, kitPenOf, SLOT_OF, type LaunchSkill } from './solver-launch-pen';
+import { ADVANTAGE, advantageOf, LAUNCH_DMG } from './solver-launch-dmg';
+import { eePens, kitPenOf, SLOT_OF, type KitTiers, type LaunchSkill } from './solver-launch-pen';
 import { buildTeamBosses } from './solver-team-bosses';
 import {
   guaranteedAssets,
@@ -1755,19 +1757,21 @@ export function buildSolver(inputs: {
     if (!values.length) throw new Error(`solver : ${what} sans palier connu`);
     return Math.min(...values);
   }
-  function teamPassivesField(c: Row) {
-    const group = fusionTemplet.find((r) => r.ChangeCharID === c.ID)?.FusionGroupID;
-    return teamPassivesOf(
-      c,
-      (level) => firstOf(starsOfSkill8(c.ID, level), `${c.ID} Skill_8 niveau ${level}`),
-      (level) =>
+  function kitTiersOf(id: string): KitTiers {
+    const group = fusionTemplet.find((r) => r.ChangeCharID === id)?.FusionGroupID;
+    return {
+      stars: (level) => firstOf(starsOfSkill8(id, level), `${id} Skill_8 niveau ${level}`),
+      fusion: (level) =>
         firstOf(
           fusionLevels
             .filter((r) => r.FusionGroupID === group && Number(r.Skill_23_Level) >= level)
             .map((r) => Number(r.FusionLevel)),
-          `${c.ID} Skill_23 niveau ${level}`,
+          `${id} Skill_23 niveau ${level}`,
         ),
-    );
+    };
+  }
+  function teamPassivesField(c: Row, tiers = kitTiersOf(c.ID)) {
+    return teamPassivesOf(c, tiers.stars, tiers.fusion);
   }
   const ALL_SKILL_COLS = Array.from({ length: 23 }, (_, i) => `Skill_${i + 1}`);
   // Palier de transcendance (clé de `transcendByStar`) qui débloque un niveau de
@@ -1887,6 +1891,9 @@ export function buildSolver(inputs: {
     LAUNCH_DMG,
   );
 
+  if (eePens(itemTemplet, specialOptRows, (id) => damage.characters[id], penTables, ADVANTAGE).size)
+    throw new Error('solver : un EE force l’avantage d’élément, champ eeAdvantage à servir');
+
   // Étoile de base d'un Core Fusion : celle de son ORIGINE — le client y lit
   // transcendance et limit break (`transcendByStar` suit la même règle).
   const templetById = new Map(characterTemplet.map((r) => [r.ID, r]));
@@ -1903,14 +1910,13 @@ export function buildSolver(inputs: {
     if (other) throw new Error(`solver : ${id} a plusieurs formes de combat`);
     const row = templetById.get(form.id);
     if (!row) throw new Error(`solver : forme ${form.id} sans ligne de table`);
-    const starsOf = (level: number): number =>
-      firstOf(starsOfSkill8(id, level), `${id} Skill_8 niveau ${level}`);
-    const team = (c: Row) =>
-      JSON.stringify(teamPassivesOf(c, starsOf, (level) => firstOf([], `${c.ID} fusion ${level}`)));
+    const tiers = kitTiersOf(id);
+    const team = (c: Row) => JSON.stringify(teamPassivesField(c, tiers));
     if (team(row) !== team(templetById.get(id)!))
       throw new Error(`solver : ${form.id}, passifs d'équipe différents de ceux de ${id}`);
-    const kitPen = kitPenOf(form, damage.skills, starsOf, penTables);
-    const kitDmg = kitPenOf(form, damage.skills, starsOf, penTables, LAUNCH_DMG);
+    const kitPen = kitPenOf(form, damage.skills, tiers, penTables);
+    const kitDmg = kitPenOf(form, damage.skills, tiers, penTables, LAUNCH_DMG);
+    const advantage = advantageOf(kitPenOf(form, damage.skills, tiers, penTables, ADVANTAGE));
     const bestSkill = bestSkillOf(form, damage.skills);
     const rotation = rotationOf(form, damage.skills);
     return {
@@ -1918,6 +1924,7 @@ export function buildSolver(inputs: {
       ...deriveDmgScaling(row, id),
       ...(kitPen.length ? { kitPen } : {}),
       ...(kitDmg.length ? { kitDmg } : {}),
+      ...(advantage.length ? { advantage } : {}),
       ...(bestSkill ? { bestSkill } : {}),
       ...(rotation ? { rotation } : {}),
       attackRange: attackRangeOf(form),
@@ -1956,11 +1963,13 @@ export function buildSolver(inputs: {
     if (!bestSkill) withoutBestSkill.push(c.ID);
     const eeDmgSec = eeDmgSecOf(c.ID);
     const teamPassives = teamPassivesField(c);
-    const starsOf = (level: number): number =>
-      firstOf(starsOfSkill8(c.ID, level), `${c.ID} Skill_8 niveau ${level}`);
-    const kitPen = dmgChar ? kitPenOf(dmgChar, damage.skills, starsOf, penTables) : [];
-    const kitDmg = dmgChar ? kitPenOf(dmgChar, damage.skills, starsOf, penTables, LAUNCH_DMG) : [];
+    const tiers = kitTiersOf(c.ID);
+    const kitPen = dmgChar ? kitPenOf(dmgChar, damage.skills, tiers, penTables) : [];
+    const kitDmg = dmgChar ? kitPenOf(dmgChar, damage.skills, tiers, penTables, LAUNCH_DMG) : [];
     const eeDmg = eeDmgOf.get(c.ID);
+    const advantage = dmgChar
+      ? advantageOf(kitPenOf(dmgChar, damage.skills, tiers, penTables, ADVANTAGE))
+      : [];
     const eePen = eePenOf.get(c.ID);
     const giftInfusion = dmgChar?.dailyGiftBuffId && giftInfusionOf(dmgChar.dailyGiftBuffId);
     const trust = dmgChar?.trust && trustOf(c.ID, dmgChar.trust);
@@ -1983,6 +1992,7 @@ export function buildSolver(inputs: {
       ...(eePen ? { eePen } : {}),
       ...(kitDmg.length ? { kitDmg } : {}),
       ...(eeDmg ? { eeDmg } : {}),
+      ...(advantage.length ? { advantage } : {}),
       ...(trust ? { trust } : {}),
       ...(giftInfusion ? { giftInfusion } : {}),
       ...(bestSkill ? { bestSkill } : {}),

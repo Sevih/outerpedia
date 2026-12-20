@@ -16,9 +16,13 @@
  *   - `shared` = c'est l'effet Increased Penetration du jeu : deux ne s'ajoutent
  *     pas (`IsTypeOverlap` faux), y compris avec celui d'un allié ;
  *   - `target` = ce que la cible doit être. `weak` : le héros a l'avantage
- *     d'élément ; `singularity` : boss de Dimensional Singularity ;
- *   - `state` = à déclarer par le joueur, libellés du calculateur du site ;
- *   - `minStars` (kit) = clé de `transcendByStar` ; `levelThreshold` (EE) = niveau
+ *     d'élément, forcé compris (`advantage`) ; `singularity` : boss de Dimensional
+ *     Singularity ; `irregular` : monstre Irregular ;
+ *   - `state` = à déclarer par le joueur, libellés du calculateur du site ; un même
+ *     état = un même texte (« Self has … » pour tout ce que le héros porte) ;
+ *   - `minStars` (kit) = clé de `transcendByStar` ; `minFusion` (kit, Core Fusion) =
+ *     niveau de fusion requis, absent = dès 1. Un même `id` à deux paliers : la plus
+ *     forte des entrées ouvertes ; `levelThreshold` (EE) = niveau
  *     d'EE requis, comme `ee-passives.json` (1 = dès +0).
  *
  * Pas ici : la PEN permanente de transcendance (`BT_STAT_PREMIUM`, déjà dans
@@ -43,6 +47,7 @@ export interface LaunchPenTarget {
   class?: string;
   weak?: true;
   singularity?: true;
+  irregular?: true;
   /** `kitDmg` / `eeDmg` seulement : la cible est en Break. */
   broken?: true;
 }
@@ -55,7 +60,7 @@ export interface LaunchPen {
   target?: LaunchPenTarget;
   state?: { en: string };
 }
-export type KitPen = LaunchPen & { minStars?: number };
+export type KitPen = LaunchPen & { minStars?: number; minFusion?: number };
 export type EePen = LaunchPen & { levelThreshold: number };
 
 export const SLOT_OF: Record<string, LaunchSkill> = {
@@ -102,6 +107,8 @@ export interface LaunchBonusKind {
   check(b: Row): void;
   /** Condition que porte le type lui-même (`BT_DMG_TO_BOSS`). */
   gate(b: Row): Gate;
+  /** L'effet n'a pas de valeur (avantage d'élément forcé). */
+  valueless?: true;
 }
 
 /** `BT_STAT` seul : le PREMIUM est dans la fiche, `BT_STAT_TOWER_CONTENT` ne vaut
@@ -155,13 +162,13 @@ function gateOf(
       return state('cond.owner_alone');
     case 'TARGET_HAS_BUFF':
       if (value === SINGULARITY_MARK) return { target: { singularity: true } };
-      if (value === IRREGULAR_MARK) return { state: { en: 'Target is an Irregular Monster' } };
+      if (value === IRREGULAR_MARK) return { target: { irregular: true } };
       break;
     case 'OWNER_HAS_ALL_BUFF':
       if (value === DELTA_WITH_RYU_LION) return { state: { en: 'Ryu Lion is in the team' } };
       break;
     case 'CASTER_ENEMY_TEAM_HAS_BUFF':
-      if (value === IRREGULAR_MARK) return { state: { en: 'Target is an Irregular Monster' } };
+      if (value === IRREGULAR_MARK) return { target: { irregular: true } };
       break;
     case 'OWNER_RUN_COUNTER':
       return state('cond.owner_run_counter');
@@ -171,11 +178,12 @@ function gateOf(
         return state(`cond.${condition.toLowerCase()}`, { stat: COMPARED_STATS[value] });
       break;
   }
+  // Le lanceur est le héros : même état, donc même texte que `OWNER_`.
+  const label = condition.replace(/^CASTER_(HAS_(NOT_)?BUFF)$/, 'OWNER_$1').toLowerCase();
   // 9996 à 9999 : « un buff » ou « un débuff », quel qu'il soit.
-  if (value >= 9996 && value <= 9999) return state(`cond.${condition.toLowerCase()}`);
+  if (value >= 9996 && value <= 9999) return state(`cond.${label}`);
   const ref = conditionBuffRef(condition, value);
-  if (ref !== undefined)
-    return state(`cond_ref.${condition.toLowerCase()}`, { buff: effectName(ref) });
+  if (ref !== undefined) return state(`cond_ref.${label}`, { buff: effectName(ref) });
   throw new Error(`launch-pen : buff ${b.BuffID}, condition ${condition} ${value} non prévue`);
 }
 
@@ -251,14 +259,21 @@ function servedRow(
   kind: LaunchBonusKind,
 ): boolean {
   const b = buffRowAtLevel(t.buffs, buffId, level);
-  return !!b && AT_LAUNCH.has(b.BuffCreateType) && num(b.Value) !== 0 && kind.serves(b);
+  if (!b || !AT_LAUNCH.has(b.BuffCreateType) || !kind.serves(b)) return false;
+  return !!kind.valueless || num(b.Value) !== 0;
 }
 
-/** Le kit d'un héros ; `starsOf` traduit un niveau de transcendance en palier. */
+/** Palier qui ouvre un niveau du passif de transcendance, ou de celui de fusion. */
+export interface KitTiers {
+  stars(level: number): number;
+  fusion(level: number): number;
+}
+
+/** Le kit d'un héros. */
 export function kitPenOf(
   char: Pick<DamageCharacter, 'class' | 'element' | 'skills'>,
   skills: Record<string, DamageSkill>,
-  starsOf: (level: number) => number,
+  tiers: KitTiers,
   t: LaunchPenTables,
   kind: LaunchBonusKind = PEN,
 ): KitPen[] {
@@ -272,29 +287,38 @@ export function kitPenOf(
   const out = new Map<string, KitPen>();
   const add = (pen: KitPen): void => {
     // Même buff sous deux conditions (Delta) : deux entrées ; mêmes faits : une.
-    const key = JSON.stringify([pen.id, pen.target, pen.state]);
+    const key = JSON.stringify([pen.id, pen.target, pen.state, pen.value]);
     if (!out.has(key)) out.set(key, pen);
   };
   for (const sk of kit) {
-    if (sk.type === 'SKT_UNIQUE_PASSIVE') {
-      const before = new Set<string>();
+    if (sk.type === 'SKT_UNIQUE_PASSIVE' || sk.type === 'SKT_FUSION_PASSIVE') {
+      // Passif à paliers : une entrée au niveau où le bonus arrive ou change.
+      const before = new Map<string, string>();
       sk.levels.forEach((l, i) => {
-        const now = l.buffIds.filter(
-          (b) => launchPenOf(b, l.level, undefined, char, t, kind).length > 0,
+        const now = new Map(
+          l.buffIds.flatMap((b) => {
+            const pens = launchPenOf(b, l.level, refs.get(b), char, t, kind);
+            return pens.length ? [[b, pens] as const] : [];
+          }),
         );
-        for (const b of before)
-          if (!now.includes(b)) throw new Error(`launch-pen : ${b} perdu au niveau ${l.level}`);
-        for (const b of now) {
-          if (before.has(b)) continue;
-          before.add(b);
-          for (const pen of launchPenOf(b, l.level, refs.get(b), char, t, kind))
-            add({ ...pen, ...(i > 0 ? { minStars: starsOf(l.level) } : {}) });
+        for (const b of before.keys())
+          if (!now.has(b)) throw new Error(`launch-pen : ${b} perdu au niveau ${l.level}`);
+        const tier =
+          i === 0
+            ? {}
+            : sk.type === 'SKT_FUSION_PASSIVE'
+              ? { minFusion: tiers.fusion(l.level) }
+              : { minStars: tiers.stars(l.level) };
+        for (const [b, pens] of now) {
+          const facts = JSON.stringify(pens);
+          if (before.get(b) === facts) continue;
+          before.set(b, facts);
+          for (const pen of pens) add({ ...pen, ...tier });
         }
       });
       continue;
     }
-    if (!SLOT_OF[sk.type] && sk.type !== 'SKT_CLASS_PASSIVE' && sk.type !== 'SKT_FUSION_PASSIVE')
-      continue;
+    if (!SLOT_OF[sk.type] && sk.type !== 'SKT_CLASS_PASSIVE') continue;
     const top = sk.levels.at(-1);
     for (const b of top?.buffIds ?? [])
       for (const pen of launchPenOf(b, top!.level, refs.get(b), char, t, kind)) add(pen);

@@ -15,13 +15,14 @@
  *   - ce qu'il donne à l'ÉQUIPE, lui compris : `teamPassives`, jamais les deux ;
  *   - le DMG Increase permanent de transcendance (`BT_STAT_PREMIUM`), sur la fiche ;
  *   - la stat convertie en dégâts : `dmgSec`, `kitDmgSec`, `eeDmgSec` ;
+ *   - l'avantage d'élément forcé : `advantage` (kit), ci-dessous ;
  *   - `NOT_SERVED` ci-dessous : ce qui dépend d'un compte ou d'une jauge en combat ;
  *   - la ligne principale de l'EE (`options.json`, `buffs.json`).
  *
  * Un type, une cible ou une condition non prévus jettent.
  */
 import { num, type Row } from '../lib/tables';
-import type { LaunchBonusKind } from './solver-launch-pen';
+import type { KitPen, LaunchBonusKind } from './solver-launch-pen';
 
 const SERVED = new Set(['BT_DMG', 'BT_DMG_TO_BOSS', 'BT_DMG_TARGET_BREAK']);
 
@@ -47,7 +48,7 @@ const NOT_SERVED = new Set([
   'BT_DMG_KILL_COUNT_STACK',
   // Tours seulement.
   'BT_DMG_TOWER_CONTENT',
-  // Compte le coup comme ayant l'avantage d'élément : pas un bonus chiffré.
+  // Avantage d'élément forcé : pas un bonus chiffré, cf. `ADVANTAGE`.
   'BT_DMG_ELEMENT_SUPERIORITY',
 ]);
 
@@ -73,3 +74,27 @@ export const LAUNCH_DMG: LaunchBonusKind = {
         ? { target: { broken: true } }
         : {},
 };
+
+/**
+ * `characters.json` › `advantage` : le coup compte comme ayant l'avantage d'élément
+ * (`BT_DMG_ELEMENT_SUPERIORITY`), taux d'élément, conditions `weak` et geas
+ * d'avantage compris. Mesuré le 20/12/2026 sur Skadi. Aucun EE n'en porte.
+ */
+export const ADVANTAGE: LaunchBonusKind = {
+  serves: (b) => b.Type === 'BT_DMG_ELEMENT_SUPERIORITY',
+  targets: ['ME'],
+  check: () => {},
+  gate: () => ({}),
+  valueless: true,
+};
+
+export type Advantage = Omit<KitPen, 'value' | 'shared'>;
+export const advantageOf = (found: KitPen[]): Advantage[] =>
+  found.map(({ id, skills, target, state, minStars, minFusion }) => ({
+    id,
+    ...(skills ? { skills } : {}),
+    ...(target ? { target } : {}),
+    ...(state ? { state } : {}),
+    ...(minStars !== undefined ? { minStars } : {}),
+    ...(minFusion !== undefined ? { minFusion } : {}),
+  }));

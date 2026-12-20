@@ -19,6 +19,7 @@ import {
 import type { DamageData } from '../../src/lib/damage/inputs';
 import { Element } from '../../src/lib/damage/types';
 import type { Row } from '../lib/tables';
+import type { Advantage } from './solver-launch-dmg';
 import { launchPenOf, type EePen, type KitPen, type LaunchSkill } from './solver-launch-pen';
 
 const data = {
@@ -33,12 +34,13 @@ type Hero = {
   eePen?: EePen[];
   kitDmg?: KitPen[];
   eeDmg?: EePen[];
+  advantage?: Advantage[];
   teamPassives?: { from: string; effect: string; value: number; inSheet?: true }[];
 };
 const load = (path: string): Record<string, Hero> | undefined => {
   if (!existsSync(resolve(path))) return undefined;
   const all = JSON.parse(readFileSync(resolve(path), 'utf8')) as Record<string, Hero>;
-  return Object.values(all).some((h) => h.kitDmg) ? all : undefined;
+  return Object.values(all).some((h) => h.advantage) ? all : undefined;
 };
 // Le build local tient lieu de fichier committé jusqu'à la promotion des champs.
 const heroes =
@@ -82,7 +84,7 @@ function read(pens: KitPen[], element: string, skill: LaunchSkill, s: Scenario):
     if (t.class !== undefined && t.class !== s.class) continue;
     if (t.element !== undefined && t.element !== s.element.key) continue;
     if (t.weak && BEATS[element] !== s.element.key) continue;
-    if ((p.state || t.singularity) && !s.declared) continue;
+    if ((p.state || t.singularity || t.irregular) && !s.declared) continue;
     // Une seule entrée par id, la plus forte ; un malus (valeur négative) reste.
     best.set(p.id, Math.max(best.get(p.id) ?? -Infinity, p.value));
   }
@@ -105,6 +107,7 @@ const GAPS = new Set([
 
 const isPen = (b: Entry['buff']): boolean =>
   b.type === 'BT_STAT' && b.stat === 'ST_PIERCE_POWER_RATE';
+const isAdvantage = (b: Entry['buff']): boolean => b.type === 'BT_DMG_ELEMENT_SUPERIORITY';
 const isDmg =
   (boss: boolean) =>
   (b: Entry['buff']): boolean =>
@@ -140,14 +143,14 @@ function engine(
         is(e.buff) &&
         (!e.callers || e.callers.includes(SKILLS[skill])),
     )
-    .reduce((sum, e) => sum + (e.buff.value ?? 0), 0);
+    .reduce((sum, e) => sum + (isAdvantage(e.buff) ? 1 : (e.buff.value ?? 0)), 0);
 }
 
 describe.skipIf(!heroes)('kitPen, eePen, kitDmg, eeDmg — parité avec le calculateur', () => {
   it('même bonus par attaque que le moteur, pour chaque héros', () => {
     const declared = new Set(Object.keys(data.buffs.buffs));
     const bad: string[] = [];
-    const seen = { kitPen: 0, eePen: 0, kitDmg: 0, eeDmg: 0 };
+    const seen = { kitPen: 0, eePen: 0, kitDmg: 0, eeDmg: 0, advantage: 0 };
     for (const [id, hero] of Object.entries(heroes!)) {
       const char = data.characters.characters[id];
       if (!char) continue;
@@ -187,6 +190,11 @@ describe.skipIf(!heroes)('kitPen, eePen, kitDmg, eeDmg — parité avec le calcu
                   ['eePen', hero.eePen ?? [], engine(ee, skill, isPen)],
                   ['kitDmg', hero.kitDmg ?? [], engine(kit, skill, isDmg(boss), TEAM)],
                   ['eeDmg', hero.eeDmg ?? [], engine(ee, skill, isDmg(boss), TEAM)],
+                  [
+                    'advantage',
+                    (hero.advantage ?? []).map((a) => ({ ...a, value: 1 })),
+                    engine(kit, skill, isAdvantage),
+                  ],
                 ] as const) {
                   const got = read(
                     pens.filter((p) => !GAPS.has(p.id)),
@@ -232,6 +240,40 @@ describe.skipIf(!heroes)('kitPen, eePen, kitDmg, eeDmg — parité avec le calcu
       { id: '2000129_U_1_1', value: 300, skills: ['B1'] },
       { id: '2000129_U_2_1', value: 500, skills: ['B2', 'B3'] },
     ]);
+  });
+
+  it('passif de Core Fusion : le bonus du second niveau demande la fusion 5', () => {
+    for (const id of ['2700003', '2700005']) {
+      const core = heroes![id].kitDmg!.filter((d) => d.id.startsWith('core_passive_'));
+      expect(core, id).toEqual([
+        { id: 'core_passive_element_dmg', value: 500, target: { weak: true } },
+        { id: 'core_passive_boss_dmg', value: 500, target: { boss: true }, minFusion: 5 },
+      ]);
+    }
+    expect(heroes!['2700070'].advantage).toEqual([
+      { id: 'core_passive_element_super', minFusion: 5 },
+    ]);
+  });
+
+  // Mesuré le 20/12/2026 (Harshna, Dimensional Singularity) : les trois ensemble.
+  it('Skadi S3 : Rush, boss de Singularity et boss se cumulent ; avantage forcé partout', () => {
+    const s3 = heroes!['2000114'].kitDmg!.filter((d) => d.skills?.join() === 'S3');
+    expect(s3.map(({ value, target, state }) => [value, target ?? state])).toEqual([
+      [1000, { en: 'Self has Rush' }],
+      [500, { boss: true }],
+      [1000, { irregular: true }],
+      [1000, { singularity: true }],
+    ]);
+    expect(heroes!['2000114'].advantage).toEqual([{ id: '2000114_0_2' }]);
+  });
+
+  it('un même état a un seul texte : jamais « Caster has »', () => {
+    const texts = Object.values(heroes!).flatMap((h) =>
+      [...(h.kitPen ?? []), ...(h.eePen ?? []), ...(h.kitDmg ?? []), ...(h.eeDmg ?? [])].map(
+        (p) => p.state?.en ?? '',
+      ),
+    );
+    expect(texts.filter((t) => t.startsWith('Caster'))).toEqual([]);
   });
 
   it('témoins lus sur les descriptions du jeu', () => {
