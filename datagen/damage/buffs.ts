@@ -76,9 +76,27 @@ export interface DamageBuffLevel {
   tooltipId?: number;
 }
 
+/**
+ * Enfants d'un groupe de buffs (`BuffGroupTemplet`), posés au niveau du parent,
+ * une fois par PORTEUR du parent. Chaque pose refait le ciblage avec le
+ * `targetType` de l'ENFANT (`CBuffManager.CreateBuff`) : un parent réservé aux
+ * Strikers dont l'enfant vise `ENEMY_TEAM` sert toute l'équipe, une fois par Striker.
+ */
+export interface DamageBuffGroup {
+  buffIds: string[];
+  /** `IsAllCreate` : tous posés. Absent = un seul, tiré selon `rates`. */
+  all?: true;
+  /** Poids du tirage (‰), ordre de `buffIds` ; absent quand rien n'est tiré
+   *  (`all`, ou un enfant unique à 1000). */
+  rates?: number[];
+}
+
 export interface DamageBuffsData {
   /** `BuffID` → ses niveaux (toutes les lignes du templet, triées). */
   buffs: Record<string, DamageBuffLevel[]>;
+  /** Groupes cités par les buffs `BT_GROUP*` émis : clé = leur `value`. Les lignes
+   *  des enfants sont dans `buffs`. */
+  groups: Record<string, DamageBuffGroup>;
   /** Paliers d'affinité (`TrustBuffTemplet`, ordre de la table) → `BuffID`. */
   trust: { id: string; buffId: string }[];
   /** Refs collectées mais ABSENTES de `BuffTemplet` (réfs mortes du jeu). */
@@ -207,7 +225,7 @@ export function buildDamageBuffs(
   equipment: DamageEquipmentData,
   targets: DamageTargetsData,
 ): DamageBuffsData {
-  const { buffs, unresolved } = damageBuffRows(
+  const { buffs, groups, unresolved } = damageBuffRows(
     collectBuffRefs(characters, growth, equipment, targets),
   );
 
@@ -215,25 +233,60 @@ export function buildDamageBuffs(
     .map((t) => ({ id: t.ID, buffId: t.BuffID ?? '' }))
     .sort((a, b) => num(a.id) - num(b.id));
 
-  return { buffs, trust, unresolved };
+  return { buffs, groups, trust, unresolved };
 }
 
-/** Lignes de `BuffTemplet` des ids demandés, niveaux triés ; `unresolved` = absents. */
+/** Types dont `Value` désigne un `BuffGroupTemplet` à poser. */
+const GROUP_TYPES = new Set(['BT_GROUP', 'BT_GROUP_CASTER_TOOLTIP_CHECK']);
+
+function buffGroup(r: Row): DamageBuffGroup {
+  const kids: { id: string; rate: number }[] = [];
+  for (let i = 1; i <= 10; i++) {
+    const id = r[`Child${i}_BID`];
+    if (id) kids.push({ id, rate: num(r[`Child${i}_Rate`]) });
+  }
+  const all = bool(r.IsAllCreate);
+  const drawn = !all && !(kids.length === 1 && kids[0].rate === 1000);
+  return {
+    buffIds: kids.map((k) => k.id),
+    ...(all ? { all: true as const } : {}),
+    ...(drawn ? { rates: kids.map((k) => k.rate) } : {}),
+  };
+}
+
+/**
+ * Lignes de `BuffTemplet` des ids demandés, niveaux triés, et des enfants de leurs
+ * groupes (groupes imbriqués compris) ; `unresolved` = absents de la table.
+ */
 export function damageBuffRows(
   refs: ReadonlySet<string>,
-): Pick<DamageBuffsData, 'buffs' | 'unresolved'> {
+): Pick<DamageBuffsData, 'buffs' | 'groups' | 'unresolved'> {
   const rowsById = new Map<string, Row[]>();
   for (const r of loadTable('BuffTemplet')) {
     const id = r.BuffID;
-    if (!id || !refs.has(id)) continue;
+    if (!id) continue;
     const bucket = rowsById.get(id);
     if (bucket) bucket.push(r);
     else rowsById.set(id, [r]);
   }
+  const groupRows = new Map(loadTable('BuffGroupTemplet').map((g) => [g.ID, g]));
+
+  const wanted = new Set(refs);
+  const groups: Record<string, DamageBuffGroup> = {};
+  // Un Set se parcourt jusqu'aux ids ajoutés en route : la descente suit seule.
+  for (const id of wanted)
+    for (const r of rowsById.get(id) ?? []) {
+      const key = r.Value ?? '';
+      if (!GROUP_TYPES.has(r.Type ?? '') || groups[key]) continue;
+      const row = groupRows.get(key);
+      if (!row) throw new Error(`damage/buffs : groupe ${key} du buff ${id} introuvable`);
+      groups[key] = buffGroup(row);
+      for (const kid of groups[key].buffIds) wanted.add(kid);
+    }
 
   const buffs: Record<string, DamageBuffLevel[]> = {};
   const unresolved: string[] = [];
-  for (const id of [...refs].sort()) {
+  for (const id of [...wanted].sort()) {
     const rows = rowsById.get(id);
     if (!rows) {
       unresolved.push(id);
@@ -241,5 +294,5 @@ export function damageBuffRows(
     }
     buffs[id] = rows.map(buffLevel).sort((a, b) => a.level - b.level);
   }
-  return { buffs, unresolved };
+  return { buffs, groups, unresolved };
 }

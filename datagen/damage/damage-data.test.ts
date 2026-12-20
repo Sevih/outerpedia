@@ -823,6 +823,38 @@ describe('damage/growth.json — canaux de CalcFinalStat', () => {
   });
 });
 
+describe('damage/buffs.json — groupes de buffs', () => {
+  it('chaque BT_GROUP* a son groupe, chaque enfant sa ligne, et aucun groupe orphelin', () => {
+    const cited = new Set(
+      Object.values(buffsFile.buffs)
+        .flat()
+        .filter((b) => b.type === 'BT_GROUP' || b.type === 'BT_GROUP_CASTER_TOOLTIP_CHECK')
+        .map((b) => String(b.value)),
+    );
+    expect(cited.size).toBeGreaterThan(100);
+    expect(Object.keys(buffsFile.groups).sort()).toEqual([...cited].sort());
+    const known = new Set([...Object.keys(buffsFile.buffs), ...buffsFile.unresolved]);
+    for (const [id, g] of Object.entries(buffsFile.groups)) {
+      expect(g.buffIds.length, id).toBeGreaterThan(0);
+      expect(
+        g.buffIds.filter((b) => !known.has(b)),
+        id,
+      ).toEqual([]);
+      if (g.rates) expect(g.rates.length, id).toBe(g.buffIds.length);
+    }
+  });
+
+  it('World Boss Venion : CRIT DMG par Striker, ATK par Mage', () => {
+    expect(buffsFile.groups['51']).toEqual({ buffIds: ['4086014_5_1_1'] });
+    expect(buffsFile.buffs['4086014_5_1_1'][0]).toMatchObject({
+      targetType: 'ENEMY_TEAM',
+      stat: 'ST_CRITICAL_DMG_RATE',
+      value: 5000,
+    });
+    expect(buffsFile.buffs['4086014_5_2_1'][0]).toMatchObject({ stat: 'ST_ATK', value: 1250 });
+  });
+});
+
 describe('damage/targets.json — cibles de preset (monstres des rencontres vivantes)', () => {
   it('versionné, et la garde de sortie tient (monstres des presets, jamais le templet brut)', () => {
     expect((targetsData as { resVersion: string }).resVersion).toMatch(/^\d+\.\d+/);

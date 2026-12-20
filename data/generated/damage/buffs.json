@@ -22625,6 +22625,50 @@
         "additiveAttack": true
       }
     ],
+    "2000067_2_5": [
+      {
+        "level": 1,
+        "type": "BT_DMG_REDUCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ACCURACY",
+        "applyingType": "OAT_RATE",
+        "value": 3000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_SPAWN",
+        "conditionType": "TARGET_HAS_NOT_BUFF",
+        "conditionValue": 9,
+        "turnDuration": 1,
+        "removeType": "ON_HIT_OVER",
+        "hitOverCount": 1,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 2000067
+      },
+      {
+        "level": 5,
+        "type": "BT_DMG_REDUCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ACCURACY",
+        "applyingType": "OAT_RATE",
+        "value": 3000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_SPAWN",
+        "conditionType": "TARGET_HAS_NOT_BUFF",
+        "conditionValue": 9,
+        "turnDuration": 2,
+        "removeType": "ON_HIT_OVER",
+        "hitOverCount": 2,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 2000067
+      }
+    ],
     "2000067_2_6": [
       {
         "level": 1,
@@ -22727,6 +22771,50 @@
         "additiveAttack": true
       }
     ],
+    "2000067_3_4": [
+      {
+        "level": 1,
+        "type": "BT_DMG_REDUCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ACCURACY",
+        "applyingType": "OAT_RATE",
+        "value": 3000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "conditionType": "TARGET_HAS_NOT_BUFF",
+        "conditionValue": 9,
+        "turnDuration": 1,
+        "removeType": "ON_HIT_OVER",
+        "hitOverCount": 1,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 2000067
+      },
+      {
+        "level": 4,
+        "type": "BT_DMG_REDUCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ACCURACY",
+        "applyingType": "OAT_RATE",
+        "value": 3000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "conditionType": "TARGET_HAS_NOT_BUFF",
+        "conditionValue": 9,
+        "turnDuration": 2,
+        "removeType": "ON_HIT_OVER",
+        "hitOverCount": 2,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 2000067
+      }
+    ],
     "2000067_backup_1_1": [
       {
         "level": 1,
@@ -22793,6 +22881,29 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "2000067_u_1_3": [
+      {
+        "level": 1,
+        "type": "BT_DMG_REDUCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ACCURACY",
+        "applyingType": "OAT_RATE",
+        "value": 3000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "conditionType": "TARGET_HAS_NOT_BUFF",
+        "conditionValue": 9,
+        "turnDuration": 1,
+        "removeType": "ON_HIT_OVER",
+        "hitOverCount": 1,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 2000067
       }
     ],
     "2000067_u_2": [
@@ -24418,6 +24529,59 @@
         "additiveAttack": true
       }
     ],
+    "2000072_3_4": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_PIERCE_POWER_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 200,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      },
+      {
+        "level": 3,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_PIERCE_POWER_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 450,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      },
+      {
+        "level": 5,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_PIERCE_POWER_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 700,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "2000072_3_5": [
       {
         "level": 1,
@@ -24434,6 +24598,24 @@
         "turnDuration": 1,
         "removeType": "ON_SKILL_FINISH",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "2000072_3_6": [
+      {
+        "level": 1,
+        "type": "BT_STEAL_BUFF",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_IMMUNE",
+        "applyingType": "OAT_ADD",
+        "value": 99,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_FINISH",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 9996,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -25893,6 +26075,22 @@
         "additiveAttack": true
       }
     ],
+    "2000076_2_6_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 150,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_CHANGE",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "2000076_2_7": [
       {
         "level": 1,
@@ -25909,6 +26107,25 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "2000076_2_7_1": [
+      {
+        "level": 1,
+        "type": "BT_SHIELD_BASED_CASTER",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 150,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_CHANGE",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 29
       }
     ],
     "2000076_2_8": [
@@ -27161,6 +27378,23 @@
         "additiveAttack": true
       }
     ],
+    "2000079_2_7_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 2000079
+      }
+    ],
     "2000079_2_8": [
       {
         "level": 1,
@@ -28072,6 +28306,25 @@
         "additiveAttack": true
       }
     ],
+    "2000081_2_1_1": [
+      {
+        "level": 1,
+        "type": "BT_RUN_PASSIVE_SKILL_ON_TURN_END_TEAM",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "value": 1000,
+        "callerSkillType": "SKT_ALL",
+        "targetSkillType": "SKT_SECOND",
+        "createType": "ON_TURN_END_ATTACKER_TEAM",
+        "conditionType": "CASTER_TEAM_ATTACK",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true
+      }
+    ],
     "2000081_2_2": [
       {
         "level": 1,
@@ -28155,6 +28408,25 @@
         "conditionValue": 4,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "2000081_2_5_1": [
+      {
+        "level": 1,
+        "type": "BT_RUN_PASSIVE_SKILL_ON_TURN_END_DEFENDER",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "value": 1000,
+        "callerSkillType": "SKT_ALL",
+        "targetSkillType": "SKT_SECOND",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "CASTER_TEAM_ATTACK",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
         "additiveAttack": true
       }
     ],
@@ -28451,6 +28723,25 @@
         "conditionValue": 3,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "2000082_2_1_1": [
+      {
+        "level": 1,
+        "type": "BT_RUN_PASSIVE_SKILL_ON_TURN_END_TEAM",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "value": 1000,
+        "callerSkillType": "SKT_ALL",
+        "targetSkillType": "SKT_SECOND",
+        "createType": "ON_TURN_END_ATTACKER_TEAM",
+        "conditionType": "CASTER_TEAM_ATTACK",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
         "additiveAttack": true
       }
     ],
@@ -33001,6 +33292,82 @@
         "additiveAttack": true
       }
     ],
+    "2000093_passive_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 7
+      }
+    ],
+    "2000093_passive_2": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_DMG_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 12
+      }
+    ],
+    "2000093_passive_3": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 11
+      }
+    ],
+    "2000093_passive_4": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_SPEED",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 15
+      }
+    ],
     "2000093_trancendent": [
       {
         "level": 1,
@@ -33566,6 +33933,56 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "2000095_2_3_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 1000,
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
+    "2000095_2_3_2": [
+      {
+        "level": 1,
+        "type": "BT_COOL3_CHARGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "value": 99,
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
+    "2000095_2_3_3": [
+      {
+        "level": 1,
+        "type": "BT_HEAL_BASED_CASTER",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 1000,
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true,
+        "removeOnCasterDie": true
       }
     ],
     "2000095_2_4": [
@@ -35414,6 +35831,25 @@
         "tooltipId": 45
       }
     ],
+    "2000099_child": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_PIERCE_POWER_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "2000099_u_1": [
       {
         "level": 1,
@@ -36360,6 +36796,40 @@
         "additiveAttack": true
       }
     ],
+    "2000102_2_1_1": [
+      {
+        "level": 1,
+        "type": "BT_RUN_FIRST_SKILL_ON_TURN_END_DEFENDER",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "value": 800,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH_OTHER",
+        "conditionType": "CASTER_DAMAGED",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "additiveAttack": true
+      }
+    ],
+    "2000102_2_1_2": [
+      {
+        "level": 1,
+        "type": "BT_RUN_FIRST_SKILL_ON_TURN_END_DEFENDER",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "value": 1000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH_OTHER",
+        "conditionType": "CASTER_DAMAGED",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "additiveAttack": true
+      }
+    ],
     "2000102_2_2": [
       {
         "level": 1,
@@ -36632,6 +37102,24 @@
         "additiveAttack": true
       }
     ],
+    "2000102_buff_1_1_1": [
+      {
+        "level": 1,
+        "type": "BT_EXTEND_BUFF",
+        "targetType": "TURN_OWNER",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_IMMUNE",
+        "applyingType": "OAT_ADD",
+        "value": -1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_CHANGE",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 2000102,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "2000102_buff_1_2": [
       {
         "level": 1,
@@ -36647,6 +37135,24 @@
         "conditionValue": 2000102,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "2000102_buff_1_2_1": [
+      {
+        "level": 1,
+        "type": "BT_EXTEND_DEBUFF",
+        "targetType": "MY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "value": -1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_CHANGE",
+        "conditionType": "TARGET_HAS_BUFF",
+        "conditionValue": 2000102,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -36668,6 +37174,24 @@
         "additiveAttack": true
       }
     ],
+    "2000102_buff_2_1_1": [
+      {
+        "level": 1,
+        "type": "BT_EXTEND_BUFF",
+        "targetType": "TURN_OWNER",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_IMMUNE",
+        "applyingType": "OAT_ADD",
+        "value": -2,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_CHANGE",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 2000102,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "2000102_buff_2_2": [
       {
         "level": 1,
@@ -36683,6 +37207,24 @@
         "conditionValue": 2000102,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "2000102_buff_2_2_1": [
+      {
+        "level": 1,
+        "type": "BT_EXTEND_DEBUFF",
+        "targetType": "MY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "value": -2,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_CHANGE",
+        "conditionType": "TARGET_HAS_BUFF",
+        "conditionValue": 2000102,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -37621,6 +38163,22 @@
         "additiveAttack": true
       }
     ],
+    "2000106_2_1_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE2",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 2000106
+      }
+    ],
     "2000106_2_2": [
       {
         "level": 1,
@@ -37968,6 +38526,25 @@
         "additiveAttack": true
       }
     ],
+    "2000106_3_5_1": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 80,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_FINISH",
+        "conditionType": "CASTER_HAS_NOT_BUFF",
+        "conditionValue": 2100106,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "2000106_3_6": [
       {
         "level": 1,
@@ -37983,6 +38560,25 @@
         "conditionValue": 1,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "2000106_3_6_1": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 160,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_FINISH",
+        "conditionType": "CASTER_HAS_BUFF",
+        "conditionValue": 2100106,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -54724,6 +55320,24 @@
         "additiveAttack": true
       }
     ],
+    "4044006_12_2": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "turnDuration": 2,
+        "removeType": "ON_SKILL_FINISH",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 4044006
+      }
+    ],
     "4044006_12_3": [
       {
         "level": 1,
@@ -54740,6 +55354,82 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "4044006_12_4": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": -300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 18
+      }
+    ],
+    "4044006_12_5": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_CRITICAL_RATE",
+        "applyingType": "OAT_ADD",
+        "value": -500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 22
+      }
+    ],
+    "4044006_12_6": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_SPEED",
+        "applyingType": "OAT_RATE",
+        "value": -300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 26
+      }
+    ],
+    "4044006_12_7": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_DEF",
+        "applyingType": "OAT_RATE",
+        "value": -500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 17
       }
     ],
     "4044006_1_1": [
@@ -55060,6 +55750,24 @@
         "additiveAttack": true
       }
     ],
+    "4044008_4_1_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_SPAWN",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40440081
+      }
+    ],
     "4044008_4_3": [
       {
         "level": 1,
@@ -55074,6 +55782,24 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "4044008_4_3_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40440082
       }
     ],
     "4044008_4_5": [
@@ -56057,6 +56783,24 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "4076003_14_3": [
+      {
+        "level": 1,
+        "type": "BT_DMG_REDUCE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_ALL",
+        "applyingType": "OAT_RATE",
+        "value": -200,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 1070
       }
     ],
     "4076003_1_1": [
@@ -58535,6 +59279,117 @@
         "tooltipId": 40760091
       }
     ],
+    "4076009_group_1_1": [
+      {
+        "level": 1,
+        "type": "BT_STUN",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_IMMUNE",
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "ccType": "BLOCK_TURN",
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 34
+      }
+    ],
+    "4076009_group_1_2": [
+      {
+        "level": 1,
+        "type": "BT_FREEZE",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_IMMUNE",
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "ccType": "BLOCK_TURN_ANI",
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 33
+      }
+    ],
+    "4076009_group_1_3": [
+      {
+        "level": 1,
+        "type": "BT_STONE",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_IMMUNE",
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "ccType": "BLOCK_TURN_ANI_KNOCK",
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 35
+      }
+    ],
+    "4076009_group_1_4": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_IMMUNE",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": -300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 18
+      }
+    ],
+    "4076009_group_1_5": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_IMMUNE",
+        "stat": "ST_CRITICAL_RATE",
+        "applyingType": "OAT_ADD",
+        "value": -500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 22
+      }
+    ],
+    "4076009_group_1_6": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_IMMUNE",
+        "stat": "ST_SPEED",
+        "applyingType": "OAT_RATE",
+        "value": -300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 26
+      }
+    ],
     "4079001_1_1": [
       {
         "level": 1,
@@ -59533,6 +60388,23 @@
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860013
+      }
+    ],
+    "4086001_5_5": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE_ENHANCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "value": -400,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "additiveAttack": true,
+        "removeOnCasterDie": true
       }
     ],
     "4086001_5_5_1": [
@@ -60599,6 +61471,42 @@
         "additiveAttack": true
       }
     ],
+    "4086013_2_1_1": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 3,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40860136
+      }
+    ],
+    "4086013_2_1_2": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 3,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40860137
+      }
+    ],
     "4086013_3_1": [
       {
         "level": 1,
@@ -60614,6 +61522,23 @@
         "conditionValue": 40860136,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086013_3_1_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": -200,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_FINISH",
+        "conditionType": "OWNER_ELEMENT",
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -60635,6 +61560,24 @@
         "additiveAttack": true
       }
     ],
+    "4086013_3_2_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": -200,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_FINISH",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 1,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "4086013_3_3": [
       {
         "level": 1,
@@ -60650,6 +61593,24 @@
         "conditionValue": 40860136,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086013_3_3_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": -200,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_FINISH",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 2,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -60671,6 +61632,24 @@
         "additiveAttack": true
       }
     ],
+    "4086013_3_4_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": -200,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_FINISH",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 3,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "4086013_3_5": [
       {
         "level": 1,
@@ -60686,6 +61665,24 @@
         "conditionValue": 40860137,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086013_3_5_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": -200,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_FINISH",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 4,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -60722,6 +61719,46 @@
         "additiveAttack": true
       }
     ],
+    "4086013_4_10_1": [
+      {
+        "level": 1,
+        "type": "BT_DMG",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "applyingType": "OAT_RATE",
+        "value": 700,
+        "callerSkillType": "SKT_STRIKE_AERIAL,SKT_STRIKE_GROUND,SKT_STRIKE_FINISH",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 1,
+        "turnDuration": 33,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40860153
+      }
+    ],
+    "4086013_4_10_2": [
+      {
+        "level": 1,
+        "type": "BT_GROUP",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "value": 58,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 1,
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "4086013_4_11": [
       {
         "level": 1,
@@ -60735,6 +61772,46 @@
         "createType": "ON_TURN",
         "conditionType": "CASTER_HAS_BUFF",
         "conditionValue": 40860138,
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086013_4_11_1": [
+      {
+        "level": 1,
+        "type": "BT_DMG",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 2,
+        "buffDebuffType": "NEUTRAL2",
+        "applyingType": "OAT_RATE",
+        "value": 700,
+        "callerSkillType": "SKT_STRIKE_AERIAL,SKT_STRIKE_GROUND,SKT_STRIKE_FINISH",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 2,
+        "turnDuration": 33,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40860153
+      }
+    ],
+    "4086013_4_11_2": [
+      {
+        "level": 1,
+        "type": "BT_GROUP",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "value": 59,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 2,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
@@ -60758,6 +61835,46 @@
         "additiveAttack": true
       }
     ],
+    "4086013_4_12_1": [
+      {
+        "level": 1,
+        "type": "BT_DMG",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "applyingType": "OAT_RATE",
+        "value": 700,
+        "callerSkillType": "SKT_STRIKE_AERIAL,SKT_STRIKE_GROUND,SKT_STRIKE_FINISH",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 3,
+        "turnDuration": 33,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40860153
+      }
+    ],
+    "4086013_4_12_2": [
+      {
+        "level": 1,
+        "type": "BT_GROUP",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "value": 60,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 3,
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "4086013_4_13": [
       {
         "level": 1,
@@ -60771,6 +61888,46 @@
         "createType": "ON_TURN",
         "conditionType": "CASTER_HAS_BUFF",
         "conditionValue": 40860138,
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086013_4_13_1": [
+      {
+        "level": 1,
+        "type": "BT_DMG",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "applyingType": "OAT_RATE",
+        "value": 700,
+        "callerSkillType": "SKT_STRIKE_AERIAL,SKT_STRIKE_GROUND,SKT_STRIKE_FINISH",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 4,
+        "turnDuration": 33,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40860153
+      }
+    ],
+    "4086013_4_13_2": [
+      {
+        "level": 1,
+        "type": "BT_GROUP",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "value": 61,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 4,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
@@ -60881,6 +62038,24 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "4086013_4_19_1": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40860138
       }
     ],
     "4086013_4_2": [
@@ -61020,6 +62195,44 @@
         "additiveAttack": true
       }
     ],
+    "4086013_4_9_1": [
+      {
+        "level": 1,
+        "type": "BT_DMG",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "applyingType": "OAT_RATE",
+        "value": 700,
+        "callerSkillType": "SKT_STRIKE_AERIAL,SKT_STRIKE_GROUND,SKT_STRIKE_FINISH",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "turnDuration": 33,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40860153
+      }
+    ],
+    "4086013_4_9_2": [
+      {
+        "level": 1,
+        "type": "BT_GROUP",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "value": 57,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "4086013_5_1": [
       {
         "level": 1,
@@ -61073,6 +62286,24 @@
         "additiveAttack": true
       }
     ],
+    "4086013_5_11_1": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40860138
+      }
+    ],
     "4086013_5_12": [
       {
         "level": 1,
@@ -61089,6 +62320,46 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "4086013_5_12_1": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40860139
+      }
+    ],
+    "4086013_5_1_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 4,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_DMG_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 600,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "CASTER_HAS_BUFF",
+        "conditionValue": 40860138,
+        "turnDuration": 33,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40860151
       }
     ],
     "4086013_5_2": [
@@ -61109,6 +62380,28 @@
         "additiveAttack": true
       }
     ],
+    "4086013_5_2_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 4,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 150,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "CASTER_HAS_BUFF",
+        "conditionValue": 40860139,
+        "turnDuration": 33,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40860152
+      }
+    ],
     "4086013_5_3": [
       {
         "level": 1,
@@ -61127,6 +62420,25 @@
         "additiveAttack": true
       }
     ],
+    "4086013_5_3_1": [
+      {
+        "level": 1,
+        "type": "BT_SHIELD_BASED_TARGET",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 50,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 29
+      }
+    ],
     "4086013_5_4": [
       {
         "level": 1,
@@ -61142,6 +62454,23 @@
         "conditionValue": 1,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086013_5_4_1": [
+      {
+        "level": 1,
+        "type": "BT_HEAL_BASED_TARGET",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 30,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -61261,6 +62590,42 @@
         "additiveAttack": true
       }
     ],
+    "4086014_2_1_1": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 3,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40860146
+      }
+    ],
+    "4086014_2_1_2": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 3,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40860147
+      }
+    ],
     "4086014_2_2": [
       {
         "level": 1,
@@ -61295,6 +62660,24 @@
         "additiveAttack": true
       }
     ],
+    "4086014_3_1_1": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 9999,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "conditionType": "OWNER_ELEMENT",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "4086014_3_2": [
       {
         "level": 1,
@@ -61310,6 +62693,25 @@
         "conditionValue": 40860146,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086014_3_2_1": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 9999,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 1,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -61331,6 +62733,25 @@
         "additiveAttack": true
       }
     ],
+    "4086014_3_3_1": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 9999,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 2,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "4086014_3_4": [
       {
         "level": 1,
@@ -61349,6 +62770,25 @@
         "additiveAttack": true
       }
     ],
+    "4086014_3_4_1": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 9999,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 3,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "4086014_3_5": [
       {
         "level": 1,
@@ -61364,6 +62804,25 @@
         "conditionValue": 40860147,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086014_3_5_1": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 9999,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 4,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -61490,6 +62949,24 @@
         "additiveAttack": true
       }
     ],
+    "4086014_4_5_1": [
+      {
+        "level": 1,
+        "type": "BT_COOL_CHARGE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "applyingType": "OAT_ADD",
+        "value": -1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 3,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "4086014_4_6": [
       {
         "level": 1,
@@ -61505,6 +62982,24 @@
         "conditionValue": 40860146,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086014_4_6_1": [
+      {
+        "level": 1,
+        "type": "BT_COOL_CHARGE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "applyingType": "OAT_ADD",
+        "value": -1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 4,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -61526,6 +63021,23 @@
         "additiveAttack": true
       }
     ],
+    "4086014_4_7_1": [
+      {
+        "level": 1,
+        "type": "BT_COOL_CHARGE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "applyingType": "OAT_ADD",
+        "value": -1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "4086014_4_8": [
       {
         "level": 1,
@@ -61544,6 +63056,24 @@
         "additiveAttack": true
       }
     ],
+    "4086014_4_8_1": [
+      {
+        "level": 1,
+        "type": "BT_COOL_CHARGE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "applyingType": "OAT_ADD",
+        "value": -1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 1,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "4086014_4_9": [
       {
         "level": 1,
@@ -61559,6 +63089,24 @@
         "conditionValue": 40860147,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086014_4_9_1": [
+      {
+        "level": 1,
+        "type": "BT_COOL_CHARGE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "applyingType": "OAT_ADD",
+        "value": -1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 2,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -61615,6 +63163,24 @@
         "additiveAttack": true
       }
     ],
+    "4086014_5_11_1": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40860148
+      }
+    ],
     "4086014_5_12": [
       {
         "level": 1,
@@ -61631,6 +63197,24 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "4086014_5_12_1": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40860149
       }
     ],
     "4086014_5_13": [
@@ -61707,6 +63291,28 @@
         "additiveAttack": true
       }
     ],
+    "4086014_5_1_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 4,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_DMG_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 5000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "CASTER_HAS_BUFF",
+        "conditionValue": 40860148,
+        "turnDuration": 33,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40860161
+      }
+    ],
     "4086014_5_2": [
       {
         "level": 1,
@@ -61723,6 +63329,28 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "4086014_5_2_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 4,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 1250,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "CASTER_HAS_BUFF",
+        "conditionValue": 40860149,
+        "turnDuration": 33,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40860162
       }
     ],
     "4086014_5_3": [
@@ -61743,6 +63371,25 @@
         "additiveAttack": true
       }
     ],
+    "4086014_5_3_1": [
+      {
+        "level": 1,
+        "type": "BT_SHIELD_BASED_TARGET",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 100,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 29
+      }
+    ],
     "4086014_5_4": [
       {
         "level": 1,
@@ -61758,6 +63405,23 @@
         "conditionValue": 1,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086014_5_4_1": [
+      {
+        "level": 1,
+        "type": "BT_HEAL_BASED_TARGET",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 50,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -62315,6 +63979,23 @@
         "additiveAttack": true
       }
     ],
+    "4086019_6_6_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 11010
+      }
+    ],
     "4086019_6_6_2": [
       {
         "level": 1,
@@ -62428,6 +64109,23 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "4086020_4_1_1": [
+      {
+        "level": 1,
+        "type": "BT_INVINCIBLE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "CASTER_DAMAGED_CRITICAL",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 27
       }
     ],
     "4086020_4_2": [
@@ -62583,6 +64281,26 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "4086025_14_2": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_SPEED",
+        "applyingType": "OAT_RATE",
+        "value": -300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "CASTER_TEAM_DEBUFFED",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 26
       }
     ],
     "4086025_1_1": [
@@ -64299,6 +66017,24 @@
         "tooltipId": 40860319
       }
     ],
+    "4086032_6_1_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_DMG_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE2",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "4086032_6_2": [
       {
         "level": 1,
@@ -64313,6 +66049,24 @@
         "conditionType": "OWNER_ELEMENT",
         "conditionValue": 1,
         "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086032_6_2_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_SPEED",
+        "applyingType": "OAT_RATE",
+        "value": 100,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE2",
+        "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true
       }
@@ -64335,6 +66089,22 @@
         "additiveAttack": true
       }
     ],
+    "4086032_6_3_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT_BUFF_ENHANCE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 700,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE2",
+        "turnDuration": -1,
+        "additiveAttack": true
+      }
+    ],
     "4086032_6_4": [
       {
         "level": 1,
@@ -64353,6 +66123,23 @@
         "additiveAttack": true
       }
     ],
+    "4086032_6_4_1": [
+      {
+        "level": 1,
+        "type": "BT_WG_DMG",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE2",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "4086032_6_5": [
       {
         "level": 1,
@@ -64367,6 +66154,24 @@
         "conditionType": "OWNER_ELEMENT",
         "conditionValue": 4,
         "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4086032_6_5_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE2",
+        "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true
       }
@@ -65363,6 +67168,27 @@
         "additiveAttack": true
       }
     ],
+    "4500141_4_2_1": [
+      {
+        "level": 1,
+        "type": "BT_DOT_CURSE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_ALL",
+        "applyingType": "OAT_RATE",
+        "value": 30,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 2
+      }
+    ],
     "4500141_4_3": [
       {
         "level": 1,
@@ -65381,6 +67207,23 @@
         "additiveAttack": true
       }
     ],
+    "4500141_4_3_1": [
+      {
+        "level": 1,
+        "type": "BT_HEAL_BASED_TARGET",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 1000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "4500141_4_4": [
       {
         "level": 1,
@@ -65396,6 +67239,24 @@
         "conditionValue": 2,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4500141_4_4_1": [
+      {
+        "level": 1,
+        "type": "BT_EXTEND_DEBUFF",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 9997,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -65475,6 +67336,25 @@
         "additiveAttack": true
       }
     ],
+    "4500143_4_1_1": [
+      {
+        "level": 1,
+        "type": "BT_HEAL_BASED_TARGET",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 100,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 9998,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "4500143_4_2": [
       {
         "level": 1,
@@ -65489,6 +67369,25 @@
         "conditionType": "CASTER_DAMAGED",
         "startCool": 1,
         "cool": 1,
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4500143_4_2_1": [
+      {
+        "level": 1,
+        "type": "BT_WG_HEAL",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 100,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 9998,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
@@ -65574,6 +67473,24 @@
         "additiveAttack": true
       }
     ],
+    "4500144_4_1_1": [
+      {
+        "level": 1,
+        "type": "BT_REMOVE_DEBUFF",
+        "targetType": "MY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "value": 999,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 9997,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "4500144_4_2": [
       {
         "level": 1,
@@ -65610,6 +67527,22 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "4500145_4_1_1": [
+      {
+        "level": 1,
+        "type": "BT_INVINCIBLE",
+        "targetType": "MY_TEAM_1",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 27
       }
     ],
     "4500151_5_1": [
@@ -65690,6 +67623,22 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "4500151_5_4_1": [
+      {
+        "level": 1,
+        "type": "BT_UNDEAD",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 90
       }
     ],
     "4500152_1_1": [
@@ -66600,6 +68549,23 @@
         "conditionValue": 4510277,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4500277_4_2_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 400,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "CASTER_DAMAGED",
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -69571,6 +71537,27 @@
         "isEquipBuff": true
       }
     ],
+    "BID_CEQUIP_2000005_2_ADD": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_PIERCE_POWER_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 300,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true
+      }
+    ],
     "BID_CEQUIP_2000006": [
       {
         "level": 1,
@@ -70296,6 +72283,27 @@
         "isEquipBuff": true
       }
     ],
+    "BID_CEQUIP_2000022_2_ADD": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_PIERCE_POWER_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 300,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true
+      }
+    ],
     "BID_CEQUIP_2000023": [
       {
         "level": 1,
@@ -70546,6 +72554,27 @@
         "isEquipBuff": true
       }
     ],
+    "BID_CEQUIP_2000028_2_ADD": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_PIERCE_POWER_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 300,
+        "callerSkillType": "SKT_FIRST,SKT_SECOND,SKT_ULTIMATE,SKT_BURST_1,SKT_BURST_2,SKT_BURST_3,SKT_STRIKE_AERIAL,SKT_STRIKE_GROUND,SKT_STRIKE_FINISH",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true
+      }
+    ],
     "BID_CEQUIP_2000028_3": [
       {
         "level": 1,
@@ -70625,6 +72654,24 @@
         "conditionValue": 4,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true
+      }
+    ],
+    "BID_CEQUIP_2000029_ADD_1": [
+      {
+        "level": 1,
+        "type": "BT_EXTEND_BUFF",
+        "targetType": "MY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -70780,6 +72827,27 @@
         "createType": "SKILL_START",
         "conditionType": "OWNER_ALONE",
         "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true
+      }
+    ],
+    "BID_CEQUIP_2000033_2_ADD": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_PIERCE_POWER_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 300,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
         "isTypeOverlap": true,
         "additiveAttack": true,
         "isEquip": true,
@@ -72354,6 +74422,48 @@
         "callerSkillType": "SKT_ALL",
         "createType": "SKILL_FINISH",
         "conditionType": "OWNER_NONMISS",
+        "startCool": 1,
+        "cool": 1,
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true
+      }
+    ],
+    "BID_CEQUIP_2000074_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "MY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 50,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "startCool": 1,
+        "cool": 1,
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true
+      }
+    ],
+    "BID_CEQUIP_2000074_1_CHANGE": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "MY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 80,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
         "startCool": 1,
         "cool": 1,
         "removeType": "IMMEDIATELY",
@@ -96870,6 +98980,90 @@
         "isEquipBuff": true
       }
     ],
+    "BID_ITEM_UO_SET_23_1": [
+      {
+        "level": 1,
+        "type": "BT_DMG_REDUCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 400,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_SPAWN",
+        "turnDuration": 1,
+        "removeType": "ON_HIT_OVER",
+        "hitOverCount": 1,
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true,
+        "tooltipId": 998
+      }
+    ],
+    "BID_ITEM_UO_SET_23_2": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_ALL",
+        "stat": "ST_SPEED",
+        "applyingType": "OAT_RATE",
+        "value": -300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_SPAWN",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true,
+        "tooltipId": 1026
+      }
+    ],
+    "BID_ITEM_UO_SET_23_3": [
+      {
+        "level": 1,
+        "type": "BT_DMG_REDUCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 400,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_SPAWN",
+        "turnDuration": 2,
+        "removeType": "ON_HIT_OVER",
+        "hitOverCount": 2,
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true,
+        "tooltipId": 999
+      }
+    ],
+    "BID_ITEM_UO_SET_23_4": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_ALL",
+        "stat": "ST_SPEED",
+        "applyingType": "OAT_RATE",
+        "value": -300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_SPAWN",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true,
+        "tooltipId": 1026
+      }
+    ],
     "BID_ITEM_UO_SET_23_GROUP_1": [
       {
         "level": 1,
@@ -116957,6 +119151,24 @@
         "additiveAttack": true
       }
     ],
+    "common_check_unique_element_1_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_GET_CHARACTER_EXP_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "common_check_unique_element_2": [
       {
         "level": 1,
@@ -116971,6 +119183,24 @@
         "conditionType": "OWNER_ELEMENT",
         "conditionValue": 1,
         "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "common_check_unique_element_2_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_GET_CHARACTER_EXP_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true
       }
@@ -116993,6 +119223,24 @@
         "additiveAttack": true
       }
     ],
+    "common_check_unique_element_3_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_GET_CHARACTER_EXP_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "common_check_unique_element_4": [
       {
         "level": 1,
@@ -117011,6 +119259,24 @@
         "additiveAttack": true
       }
     ],
+    "common_check_unique_element_4_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_GET_CHARACTER_EXP_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "common_check_unique_element_5": [
       {
         "level": 1,
@@ -117025,6 +119291,24 @@
         "conditionType": "OWNER_ELEMENT",
         "conditionValue": 4,
         "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "common_check_unique_element_5_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_GET_CHARACTER_EXP_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true
       }
@@ -120507,6 +122791,82 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "common_monster_buff_98_2": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40013041
+      }
+    ],
+    "common_monster_buff_98_2_2": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40013042
+      }
+    ],
+    "common_monster_buff_98_2_3": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40013043
+      }
+    ],
+    "common_monster_buff_98_2_4": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 40013044
       }
     ],
     "common_monster_buff_98_3": [
@@ -124599,6 +126959,27 @@
         "additiveAttack": true
       }
     ],
+    "event_monster_buff_439_1": [
+      {
+        "level": 1,
+        "type": "BT_DOT_CURSE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_ALL",
+        "applyingType": "OAT_RATE",
+        "value": 30,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 9,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 1002
+      }
+    ],
     "event_monster_buff_440": [
       {
         "level": 1,
@@ -124653,6 +127034,25 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "event_monster_buff_442_1": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 4044027
       }
     ],
     "event_monster_buff_443": [
@@ -125197,6 +127597,24 @@
         "additiveAttack": true
       }
     ],
+    "event_monster_buff_477_1": [
+      {
+        "level": 1,
+        "type": "BT_CP_CHARGE",
+        "targetType": "ENEMY_TEAM_ONE_RANDOM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_ALL",
+        "applyingType": "OAT_ADD",
+        "value": -30,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "CASTER_DAMAGED",
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "event_monster_buff_478": [
       {
         "level": 1,
@@ -125670,6 +128088,25 @@
         "createType": "SKILL_FINISH_OTHER",
         "conditionType": "TARGET_SKILL_123",
         "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "event_monster_buff_516_child": [
+      {
+        "level": 1,
+        "type": "BT_DMG",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 99,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "conditionType": "OWNER_ELEMENT",
+        "conditionValue": 4,
+        "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true
       }
@@ -127961,6 +130398,23 @@
         "buffDebuffType": "BUFF",
         "value": 29,
         "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH",
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "geis_mage_cool_charge_1": [
+      {
+        "level": 1,
+        "type": "BT_COOL_CHARGE",
+        "targetType": "ENEMY_TEAM_MAGE",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "value": 99,
+        "callerSkillType": "SKT_ALL",
         "createType": "SKILL_FINISH",
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
@@ -130636,6 +133090,23 @@
         "additiveAttack": true
       }
     ],
+    "guild_raid_sub_02_10": [
+      {
+        "level": 1,
+        "type": "BT_DMG",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "value": -20000,
+        "callerSkillType": "SKT_SECOND",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "guild_raid_sub_02_11": [
       {
         "level": 1,
@@ -131129,6 +133600,44 @@
         "tooltipId": 10002
       }
     ],
+    "irregular_12_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 5,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 7
+      }
+    ],
+    "irregular_12_10": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_PIERCE_POWER_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 5,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 8
+      }
+    ],
     "irregular_12_2": [
       {
         "level": 1,
@@ -131165,6 +133674,82 @@
         "removeType": "ON_TURN_END",
         "additiveAttack": true,
         "tooltipId": 15
+      }
+    ],
+    "irregular_12_4": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 5,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 11
+      }
+    ],
+    "irregular_12_5": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_DMG_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 5,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 12
+      }
+    ],
+    "irregular_12_6": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_BUFF_CHANCE",
+        "applyingType": "OAT_RATE",
+        "value": 1000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 5,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 9
+      }
+    ],
+    "irregular_12_7": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_BUFF_RESIST",
+        "applyingType": "OAT_RATE",
+        "value": 1000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 5,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 10
       }
     ],
     "irregular_13": [
@@ -134056,6 +136641,91 @@
         "additiveAttack": true
       }
     ],
+    "licence_week_24": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "DIE",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
+    "licence_week_25": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 400,
+        "callerSkillType": "SKT_ALL",
+        "createType": "DIE",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
+    "licence_week_26": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "DIE",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
+    "licence_week_27": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 600,
+        "callerSkillType": "SKT_ALL",
+        "createType": "DIE",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
+    "licence_week_28": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_TARGET",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 700,
+        "callerSkillType": "SKT_ALL",
+        "createType": "DIE",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "licence_week_29": [
       {
         "level": 1,
@@ -135713,6 +138383,23 @@
         "additiveAttack": true
       }
     ],
+    "monad_gate_monster_24_1": [
+      {
+        "level": 1,
+        "type": "BT_HEAL_BASED_TARGET",
+        "targetType": "MY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "monad_gate_monster_25": [
       {
         "level": 1,
@@ -135949,6 +138636,21 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "monad_gate_monster_37_1": [
+      {
+        "level": 1,
+        "type": "BT_SEALED",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF_IGNORE_ALL",
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "additiveAttack": true,
+        "tooltipId": 1039
       }
     ],
     "monad_gate_monster_38": [
@@ -136326,6 +139028,46 @@
         "additiveAttack": true
       }
     ],
+    "monad_gate_upgrade_2000055_3_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 3,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 150,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 12002,
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "monad_gate_upgrade_2000055_3_2": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 3,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_DMG_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 200,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 12002,
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "monad_gate_upgrade_2000055_3_GROUP": [
       {
         "level": 1,
@@ -136381,6 +139123,48 @@
         "conditionValue": 12001,
         "removeType": "IMMEDIATELY",
         "additiveAttack": true
+      }
+    ],
+    "monad_gate_upgrade_2000065_3_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 12001,
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 7
+      }
+    ],
+    "monad_gate_upgrade_2000065_3_2": [
+      {
+        "level": 1,
+        "type": "BT_SHIELD_BASED_TARGET",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 200,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 12001,
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 29
       }
     ],
     "monad_gate_upgrade_2000065_3_GROUP": [
@@ -136461,6 +139245,39 @@
         "tooltipId": 33
       }
     ],
+    "monad_gate_upgrade_2000069_1_1": [
+      {
+        "level": 1,
+        "type": "BT_UNDEAD",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_SPAWN",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 90
+      }
+    ],
+    "monad_gate_upgrade_2000069_1_2": [
+      {
+        "level": 1,
+        "type": "BT_REVERSE_HEAL_BASED_CASTER",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "stat": "ST_HP",
+        "applyingType": "OAT_RATE",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_SPAWN",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "monad_gate_upgrade_2000069_1_GROUP": [
       {
         "level": 1,
@@ -136500,6 +139317,42 @@
         "tooltipId": 11
       }
     ],
+    "monad_gate_upgrade_2000069_3_1": [
+      {
+        "level": 1,
+        "type": "BT_UNDEAD",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_START",
+        "conditionType": "CASTER_HAS_BUFF",
+        "conditionValue": 12005,
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 90
+      }
+    ],
+    "monad_gate_upgrade_2000069_3_2": [
+      {
+        "level": 1,
+        "type": "BT_ADDITIVE_TURN",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "value": 1000,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_START",
+        "conditionType": "CASTER_HAS_BUFF",
+        "conditionValue": 12005,
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
     "monad_gate_upgrade_2000069_3_GROUP": [
       {
         "level": 1,
@@ -136535,6 +139388,47 @@
         "createType": "ON_SPAWN",
         "removeType": "IMMEDIATELY",
         "additiveAttack": true
+      }
+    ],
+    "monad_gate_upgrade_2000079_2_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 500,
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_START",
+        "conditionType": "CASTER_HAS_BUFF",
+        "conditionValue": 12005,
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 11
+      }
+    ],
+    "monad_gate_upgrade_2000079_2_2": [
+      {
+        "level": 1,
+        "type": "BT_INVINCIBLE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_START",
+        "conditionType": "CASTER_HAS_BUFF",
+        "conditionValue": 12005,
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 27
       }
     ],
     "monad_gate_upgrade_2000079_2_GROUP": [
@@ -137280,6 +140174,25 @@
         "additiveAttack": true
       }
     ],
+    "new_guild_raid_31_2": [
+      {
+        "level": 1,
+        "type": "BT_NONE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_START",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 4044017
+      }
+    ],
     "new_guild_raid_32": [
       {
         "level": 1,
@@ -137403,6 +140316,96 @@
         "conditionType": "OWNER_CLASS",
         "conditionValue": 5,
         "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "new_guild_raid_34_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_GET_CHARACTER_EXP_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "new_guild_raid_34_2": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_GET_CHARACTER_EXP_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "new_guild_raid_34_3": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_GET_CHARACTER_EXP_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "new_guild_raid_34_4": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_GET_CHARACTER_EXP_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "new_guild_raid_34_5": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_GET_CHARACTER_EXP_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true
       }
@@ -157881,6 +160884,27 @@
         "additiveAttack": true
       }
     ],
+    "tower_very_hard_boss_2000008_4_6_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_CRITICAL_RATE",
+        "applyingType": "OAT_ADD",
+        "value": -500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "CASTER_DAMAGED_CRITICAL",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 1022
+      }
+    ],
     "tower_very_hard_boss_2000012_1_1": [
       {
         "level": 1,
@@ -159012,6 +162036,24 @@
         "additiveAttack": true
       }
     ],
+    "tower_very_hard_boss_2000052_4_5_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 5,
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 40103020
+      }
+    ],
     "tower_very_hard_boss_2000052_4_6": [
       {
         "level": 1,
@@ -159045,6 +162087,23 @@
         "conditionValue": 401030201,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "tower_very_hard_boss_2000052_4_7_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "MY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "applyingType": "OAT_RATE",
+        "value": -500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "CASTER_TEAM_DEBUFFED",
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -159275,6 +162334,24 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "tower_very_hard_boss_2000053_4_2_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "MY_TEAM_WITHOUT_ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL2",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "CASTER_DAMAGED",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40790021
       }
     ],
     "tower_very_hard_boss_2000053_4_3": [
@@ -159869,6 +162946,101 @@
         "additiveAttack": true
       }
     ],
+    "tower_very_hard_boss_2000065_4_2_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 7
+      }
+    ],
+    "tower_very_hard_boss_2000065_4_2_2": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_DEF",
+        "applyingType": "OAT_RATE",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 6
+      }
+    ],
+    "tower_very_hard_boss_2000065_4_2_3": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_SPEED",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 15
+      }
+    ],
+    "tower_very_hard_boss_2000065_4_2_4": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 11
+      }
+    ],
+    "tower_very_hard_boss_2000065_4_2_5": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_CRITICAL_DMG_RATE",
+        "applyingType": "OAT_ADD",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 12
+      }
+    ],
     "tower_very_hard_boss_2000068_2_1": [
       {
         "level": 1,
@@ -159955,6 +163127,25 @@
         "callerSkillType": "SKT_ALL",
         "createType": "ON_TURN_END_DEFENDER",
         "conditionType": "CASTER_DAMAGED",
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "tower_very_hard_boss_2000068_4_1_1": [
+      {
+        "level": 1,
+        "type": "BT_WG_HEAL",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 200,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "TARGET_HAS_NOT_BUFF",
+        "conditionValue": 13,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
@@ -160120,6 +163311,21 @@
         "additiveAttack": true
       }
     ],
+    "tower_very_hard_boss_2000069_4_2_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "tower_very_hard_boss_2000069_4_3": [
       {
         "level": 1,
@@ -160135,6 +163341,24 @@
         "conditionValue": 34,
         "removeType": "IMMEDIATELY",
         "additiveAttack": true
+      }
+    ],
+    "tower_very_hard_boss_2000069_4_3_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 40103057,
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 40103021
       }
     ],
     "tower_very_hard_boss_2000069_4_4": [
@@ -160266,6 +163490,24 @@
         "additiveAttack": true
       }
     ],
+    "tower_very_hard_boss_2000073_2_1_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 401030051
+      }
+    ],
     "tower_very_hard_boss_2000073_2_2": [
       {
         "level": 1,
@@ -160369,6 +163611,24 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "tower_very_hard_boss_2000073_4_1_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "callerSkillType": "SKT_FIRST,SKT_ULTIMATE",
+        "createType": "SKILL_FINISH",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 401030052
       }
     ],
     "tower_very_hard_boss_2000073_4_2": [
@@ -161364,6 +164624,27 @@
         "additiveAttack": true
       }
     ],
+    "tower_very_hard_monster_2000028_4_6_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "OWNER_HAS_NOT_BUFF",
+        "conditionValue": 9998,
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 1007
+      }
+    ],
     "tower_very_hard_monster_2000028_4_7": [
       {
         "level": 1,
@@ -161376,6 +164657,25 @@
         "callerSkillType": "SKT_ALL",
         "createType": "ON_TURN_END_DEFENDER",
         "conditionType": "CASTER_DAMAGED",
+        "removeType": "IMMEDIATELY",
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "tower_very_hard_monster_2000028_4_7_1": [
+      {
+        "level": 1,
+        "type": "BT_COOL_CHARGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "value": 1,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 9998,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
@@ -161618,6 +164918,22 @@
         "conditionValue": 40103017,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "tower_very_hard_monster_2000059_2_2_1": [
+      {
+        "level": 1,
+        "type": "BT_COOL_CHARGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_ADD",
+        "value": 99,
+        "callerSkillType": "SKT_SECOND",
+        "createType": "SKILL_FINISH",
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -162937,6 +166253,24 @@
         "additiveAttack": true
       }
     ],
+    "tower_very_hard_monster_core_4_1_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "NEUTRAL",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "turnDuration": 1,
+        "removeType": "ON_SKILL_FINISH",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 40790021
+      }
+    ],
     "tower_very_hard_monster_core_4_2": [
       {
         "level": 1,
@@ -163516,6 +166850,30 @@
         "additiveAttack": true
       }
     ],
+    "trancendent_8_2000092_5_2": [
+      {
+        "level": 1,
+        "type": "BT_DOT_2000092",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_BUFF_CHANCE",
+        "applyingType": "OAT_RATE",
+        "value": 7000,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "conditionType": "CASTER_HAS_BUFF",
+        "conditionValue": 2000092,
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 2100092
+      }
+    ],
     "trancendent_8_2000096_4": [
       {
         "level": 1,
@@ -163552,6 +166910,23 @@
         "additiveAttack": true
       }
     ],
+    "trancendent_8_2000100_1_1_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 2100100
+      }
+    ],
     "trancendent_8_2000100_1_2": [
       {
         "level": 1,
@@ -163567,6 +166942,24 @@
         "conditionValue": 2100100,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "trancendent_8_2000100_1_2_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 400,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "CASTER_HAS_NOT_BUFF",
+        "conditionValue": 2200100,
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -163587,6 +166980,23 @@
         "additiveAttack": true
       }
     ],
+    "trancendent_8_2000100_1_3_1": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "tooltipId": 2200100
+      }
+    ],
     "trancendent_8_2000100_3_1": [
       {
         "level": 1,
@@ -163603,6 +167013,26 @@
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
+      }
+    ],
+    "trancendent_8_2000100_3_1_1": [
+      {
+        "level": 1,
+        "type": "BT_AP_DECREASE",
+        "targetType": "MY_TEAM_ONE",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 1000,
+        "callerSkillType": "SKT_ULTIMATE",
+        "createType": "SKILL_FINISH",
+        "conditionType": "OWNER_HAS_NOT_BUFF",
+        "conditionValue": 11014,
+        "turnDuration": 1,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 2000100
       }
     ],
     "trancendent_8_2000100_3_2": [
@@ -163715,6 +167145,22 @@
         "additiveAttack": true
       }
     ],
+    "trancendent_8_2000106_1_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "trancendent_8_2000106_2": [
       {
         "level": 1,
@@ -163785,6 +167231,22 @@
         "conditionType": "OWNER_RUN_COUNTER",
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "trancendent_8_2000106_3_1_1": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 700,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -163916,6 +167378,22 @@
         "conditionValue": 2010109,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "trancendent_8_2000109_1_5_2": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 200,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_CHANGE",
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -164810,6 +168288,23 @@
         "conditionValue": 2000091,
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "trancendent_8_allrange_dmg_action_gauge_2": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 400,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "CASTER_DAMAGED_ALL_RANGE",
+        "removeType": "IMMEDIATELY",
         "additiveAttack": true
       }
     ],
@@ -168863,6 +172358,507 @@
         "tooltipId": 1039
       }
     ]
+  },
+  "groups": {
+    "1": {
+      "buffIds": [
+        "4076009_group_1_1",
+        "4076009_group_1_2",
+        "4076009_group_1_3",
+        "4076009_group_1_4",
+        "4076009_group_1_5",
+        "4076009_group_1_6"
+      ],
+      "rates": [30, 30, 30, 410, 250, 250]
+    },
+    "2": {
+      "buffIds": ["4076003_14_3"]
+    },
+    "3": {
+      "buffIds": ["2000067_2_5"]
+    },
+    "4": {
+      "buffIds": ["2000067_3_4"]
+    },
+    "5": {
+      "buffIds": ["2000067_u_1_3"]
+    },
+    "6": {
+      "buffIds": ["4086001_5_5"]
+    },
+    "11": {
+      "buffIds": ["2000072_3_4"]
+    },
+    "12": {
+      "buffIds": ["2000072_3_6"]
+    },
+    "13": {
+      "buffIds": ["BID_CEQUIP_2000074_1"]
+    },
+    "15": {
+      "buffIds": ["4044006_12_2"]
+    },
+    "17": {
+      "buffIds": ["4500143_4_1_1"]
+    },
+    "18": {
+      "buffIds": ["4500143_4_2_1"]
+    },
+    "19": {
+      "buffIds": ["4500144_4_1_1"]
+    },
+    "20": {
+      "buffIds": ["4500145_4_1_1"]
+    },
+    "21": {
+      "buffIds": ["4500141_4_2_1"]
+    },
+    "22": {
+      "buffIds": ["4500141_4_3_1"]
+    },
+    "23": {
+      "buffIds": ["4500141_4_4_1"]
+    },
+    "24": {
+      "buffIds": ["4500151_5_4_1"]
+    },
+    "25": {
+      "buffIds": ["4044006_12_4", "4044006_12_5", "4044006_12_6", "4044006_12_7"],
+      "rates": [250, 250, 250, 250]
+    },
+    "26": {
+      "buffIds": ["2000079_2_7_1"]
+    },
+    "27": {
+      "buffIds": ["tower_very_hard_boss_2000068_4_1_1"]
+    },
+    "28": {
+      "buffIds": ["trancendent_8_allrange_dmg_action_gauge_2"]
+    },
+    "29": {
+      "buffIds": ["geis_mage_cool_charge_1"]
+    },
+    "30": {
+      "buffIds": ["tower_very_hard_monster_core_4_1_1"]
+    },
+    "31": {
+      "buffIds": ["tower_very_hard_boss_2000073_2_1_1"]
+    },
+    "32": {
+      "buffIds": ["tower_very_hard_boss_2000073_4_1_1"]
+    },
+    "33": {
+      "buffIds": [
+        "tower_very_hard_boss_2000065_4_2_1",
+        "tower_very_hard_boss_2000065_4_2_2",
+        "tower_very_hard_boss_2000065_4_2_3",
+        "tower_very_hard_boss_2000065_4_2_4",
+        "tower_very_hard_boss_2000065_4_2_5"
+      ],
+      "rates": [200, 200, 200, 200, 200]
+    },
+    "35": {
+      "buffIds": ["tower_very_hard_monster_2000028_4_6_1"]
+    },
+    "36": {
+      "buffIds": ["tower_very_hard_monster_2000028_4_7_1"]
+    },
+    "37": {
+      "buffIds": ["tower_very_hard_boss_2000053_4_2_1"]
+    },
+    "38": {
+      "buffIds": ["tower_very_hard_monster_2000059_2_2_1"]
+    },
+    "39": {
+      "buffIds": ["tower_very_hard_boss_2000008_4_6_1"]
+    },
+    "40": {
+      "buffIds": [
+        "licence_week_24",
+        "licence_week_25",
+        "licence_week_26",
+        "licence_week_27",
+        "licence_week_28"
+      ],
+      "rates": [200, 350, 250, 150, 50]
+    },
+    "41": {
+      "buffIds": ["tower_very_hard_boss_2000052_4_5_1"]
+    },
+    "42": {
+      "buffIds": ["tower_very_hard_boss_2000052_4_7_1"]
+    },
+    "43": {
+      "buffIds": ["tower_very_hard_boss_2000069_4_2_1"]
+    },
+    "44": {
+      "buffIds": ["tower_very_hard_boss_2000069_4_3_1"]
+    },
+    "45": {
+      "buffIds": ["2000081_2_1_1"]
+    },
+    "46": {
+      "buffIds": ["2000081_2_5_1"]
+    },
+    "47": {
+      "buffIds": ["2000082_2_1_1"]
+    },
+    "49": {
+      "buffIds": ["4086013_5_1_1"]
+    },
+    "50": {
+      "buffIds": ["4086013_5_2_1"]
+    },
+    "51": {
+      "buffIds": ["4086014_5_1_1"]
+    },
+    "52": {
+      "buffIds": ["4086014_5_2_1"]
+    },
+    "53": {
+      "buffIds": ["common_monster_buff_98_2"]
+    },
+    "54": {
+      "buffIds": ["common_monster_buff_98_2_2"]
+    },
+    "55": {
+      "buffIds": ["common_monster_buff_98_2_3"]
+    },
+    "56": {
+      "buffIds": ["common_monster_buff_98_2_4"]
+    },
+    "57": {
+      "buffIds": ["4086013_4_9_1"]
+    },
+    "58": {
+      "buffIds": ["4086013_4_10_1"]
+    },
+    "59": {
+      "buffIds": ["4086013_4_11_1"]
+    },
+    "60": {
+      "buffIds": ["4086013_4_12_1"]
+    },
+    "61": {
+      "buffIds": ["4086013_4_13_1"]
+    },
+    "62": {
+      "buffIds": ["4086013_2_1_1", "4086013_2_1_2"],
+      "rates": [500, 500]
+    },
+    "63": {
+      "buffIds": ["4086013_3_1_1"]
+    },
+    "64": {
+      "buffIds": ["4086013_3_2_1"]
+    },
+    "65": {
+      "buffIds": ["4086013_3_3_1"]
+    },
+    "66": {
+      "buffIds": ["4086013_3_4_1"]
+    },
+    "67": {
+      "buffIds": ["4086013_3_5_1"]
+    },
+    "68": {
+      "buffIds": ["4086014_2_1_1", "4086014_2_1_2"],
+      "rates": [500, 500]
+    },
+    "69": {
+      "buffIds": ["4086014_3_1_1"]
+    },
+    "70": {
+      "buffIds": ["4086014_3_2_1"]
+    },
+    "71": {
+      "buffIds": ["4086014_3_3_1"]
+    },
+    "72": {
+      "buffIds": ["4086014_3_4_1"]
+    },
+    "73": {
+      "buffIds": ["4086014_3_5_1"]
+    },
+    "74": {
+      "buffIds": ["4086013_5_3_1"]
+    },
+    "75": {
+      "buffIds": ["4086013_5_4_1"]
+    },
+    "76": {
+      "buffIds": ["4086013_5_11_1"]
+    },
+    "77": {
+      "buffIds": ["4086013_5_12_1"]
+    },
+    "78": {
+      "buffIds": ["4086014_5_3_1"]
+    },
+    "79": {
+      "buffIds": ["4086014_5_4_1"]
+    },
+    "80": {
+      "buffIds": ["4086014_5_11_1"]
+    },
+    "81": {
+      "buffIds": ["4086014_5_12_1"]
+    },
+    "82": {
+      "buffIds": ["4086014_4_5_1"]
+    },
+    "83": {
+      "buffIds": ["4086014_4_6_1"]
+    },
+    "84": {
+      "buffIds": ["4086014_4_7_1"]
+    },
+    "85": {
+      "buffIds": ["4086014_4_8_1"]
+    },
+    "86": {
+      "buffIds": ["4086014_4_9_1"]
+    },
+    "87": {
+      "buffIds": ["4086013_4_19_1"]
+    },
+    "88": {
+      "buffIds": ["4086013_4_9_2"]
+    },
+    "89": {
+      "buffIds": ["4086013_4_10_2"]
+    },
+    "90": {
+      "buffIds": ["4086013_4_11_2"]
+    },
+    "91": {
+      "buffIds": ["4086013_4_12_2"]
+    },
+    "92": {
+      "buffIds": ["4086013_4_13_2"]
+    },
+    "93": {
+      "buffIds": ["2000076_2_6_1"]
+    },
+    "94": {
+      "buffIds": ["2000076_2_7_1"]
+    },
+    "95": {
+      "buffIds": ["BID_CEQUIP_2000074_1_CHANGE"]
+    },
+    "96": {
+      "buffIds": ["BID_CEQUIP_2000005_2_ADD"]
+    },
+    "97": {
+      "buffIds": ["BID_CEQUIP_2000022_2_ADD"]
+    },
+    "98": {
+      "buffIds": ["BID_CEQUIP_2000028_2_ADD"]
+    },
+    "99": {
+      "buffIds": ["BID_CEQUIP_2000033_2_ADD"]
+    },
+    "100": {
+      "buffIds": ["4044008_4_1_1"]
+    },
+    "101": {
+      "buffIds": ["4044008_4_3_1"]
+    },
+    "103": {
+      "buffIds": [
+        "2000093_passive_1",
+        "2000093_passive_2",
+        "2000093_passive_3",
+        "2000093_passive_4"
+      ],
+      "rates": [250, 250, 250, 250]
+    },
+    "104": {
+      "buffIds": [
+        "irregular_12_1",
+        "irregular_12_2",
+        "irregular_12_3",
+        "irregular_12_4",
+        "irregular_12_5",
+        "irregular_12_6",
+        "irregular_12_7",
+        "irregular_12_10"
+      ],
+      "rates": [125, 125, 125, 125, 125, 125, 125, 125]
+    },
+    "105": {
+      "buffIds": ["4086032_6_1_1"]
+    },
+    "106": {
+      "buffIds": ["4086032_6_2_1"]
+    },
+    "107": {
+      "buffIds": ["4086032_6_3_1"]
+    },
+    "108": {
+      "buffIds": ["4086032_6_4_1"]
+    },
+    "109": {
+      "buffIds": ["4086032_6_5_1"]
+    },
+    "110": {
+      "buffIds": ["trancendent_8_2000092_5_2"]
+    },
+    "112": {
+      "buffIds": ["new_guild_raid_31_2"]
+    },
+    "113": {
+      "buffIds": ["new_guild_raid_34_1"]
+    },
+    "114": {
+      "buffIds": ["new_guild_raid_34_2"]
+    },
+    "115": {
+      "buffIds": ["new_guild_raid_34_3"]
+    },
+    "116": {
+      "buffIds": ["new_guild_raid_34_4"]
+    },
+    "117": {
+      "buffIds": ["new_guild_raid_34_5"]
+    },
+    "118": {
+      "buffIds": ["4500277_4_2_1"]
+    },
+    "121": {
+      "buffIds": ["2000099_child"]
+    },
+    "122": {
+      "buffIds": ["event_monster_buff_439_1"]
+    },
+    "123": {
+      "buffIds": ["event_monster_buff_442_1"]
+    },
+    "124": {
+      "buffIds": ["trancendent_8_2000100_1_2_1"]
+    },
+    "125": {
+      "buffIds": ["trancendent_8_2000100_3_1_1"]
+    },
+    "126": {
+      "buffIds": ["2000106_2_1_1"]
+    },
+    "128": {
+      "buffIds": ["guild_raid_sub_02_10"]
+    },
+    "129": {
+      "buffIds": ["2000095_2_3_1", "2000095_2_3_2", "2000095_2_3_3"],
+      "rates": [333, 333, 334]
+    },
+    "130": {
+      "buffIds": ["trancendent_8_2000100_1_1_1"]
+    },
+    "131": {
+      "buffIds": ["trancendent_8_2000100_1_3_1"]
+    },
+    "133": {
+      "buffIds": ["4086025_14_2"]
+    },
+    "134": {
+      "buffIds": ["event_monster_buff_477_1"]
+    },
+    "135": {
+      "buffIds": ["2000102_buff_1_1_1"]
+    },
+    "136": {
+      "buffIds": ["2000102_buff_1_2_1"]
+    },
+    "137": {
+      "buffIds": ["2000102_buff_2_1_1"]
+    },
+    "138": {
+      "buffIds": ["2000102_buff_2_2_1"]
+    },
+    "139": {
+      "buffIds": ["2000102_2_1_1"]
+    },
+    "140": {
+      "buffIds": ["2000102_2_1_2"]
+    },
+    "143": {
+      "buffIds": ["monad_gate_monster_24_1"]
+    },
+    "144": {
+      "buffIds": ["monad_gate_monster_37_1"]
+    },
+    "146": {
+      "buffIds": ["BID_CEQUIP_2000029_ADD_1"]
+    },
+    "147": {
+      "buffIds": ["4086019_6_6_1"]
+    },
+    "148": {
+      "buffIds": ["event_monster_buff_516_child"]
+    },
+    "149": {
+      "buffIds": ["4086020_4_1_1"]
+    },
+    "152": {
+      "buffIds": ["2000106_3_5_1"]
+    },
+    "153": {
+      "buffIds": ["2000106_3_6_1"]
+    },
+    "154": {
+      "buffIds": ["trancendent_8_2000106_1_1"]
+    },
+    "155": {
+      "buffIds": ["trancendent_8_2000106_3_1_1"]
+    },
+    "156": {
+      "buffIds": ["trancendent_8_2000109_1_5_2"]
+    },
+    "159": {
+      "buffIds": ["2000114_1_2_2"]
+    },
+    "998": {
+      "buffIds": ["BID_ITEM_UO_SET_23_1", "BID_ITEM_UO_SET_23_2"],
+      "all": true
+    },
+    "999": {
+      "buffIds": ["BID_ITEM_UO_SET_23_3", "BID_ITEM_UO_SET_23_4"],
+      "all": true
+    },
+    "1101": {
+      "buffIds": ["monad_gate_upgrade_2000065_3_1", "monad_gate_upgrade_2000065_3_2"],
+      "all": true
+    },
+    "1102": {
+      "buffIds": ["monad_gate_upgrade_2000055_3_1", "monad_gate_upgrade_2000055_3_2"],
+      "all": true
+    },
+    "1103": {
+      "buffIds": ["monad_gate_upgrade_2000069_1_1", "monad_gate_upgrade_2000069_1_2"],
+      "all": true
+    },
+    "1104": {
+      "buffIds": ["monad_gate_upgrade_2000069_3_1", "monad_gate_upgrade_2000069_3_2"],
+      "all": true
+    },
+    "1105": {
+      "buffIds": ["monad_gate_upgrade_2000079_2_1", "monad_gate_upgrade_2000079_2_2"],
+      "all": true
+    },
+    "9990": {
+      "buffIds": ["common_check_unique_element_1_1"]
+    },
+    "9991": {
+      "buffIds": ["common_check_unique_element_2_1"]
+    },
+    "9992": {
+      "buffIds": ["common_check_unique_element_3_1"]
+    },
+    "9993": {
+      "buffIds": ["common_check_unique_element_4_1"]
+    },
+    "9994": {
+      "buffIds": ["common_check_unique_element_5_1"]
+    }
   },
   "trust": [
     {
