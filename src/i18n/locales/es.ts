@@ -751,7 +751,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.attacker.cond.kill_stacks': 'Pilas de muertes',
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': 'Don personal',
-  'tools.damage-calculator.gift_infusion': 'Infusión de Regalo',
+  'tools.damage-calculator.gift_infusion': 'Inyección de Quirk',
   'tools.damage-calculator.gift_infusion_team':
     'Las bonificaciones de estadísticas que este héroe da al equipo (talismán, trascendencia, EE) cuentan dos veces para él.',
   'tools.damage-calculator.transformed': 'Tras la transformación',

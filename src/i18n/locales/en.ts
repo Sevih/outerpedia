@@ -745,7 +745,7 @@ const en = {
   'tools.damage-calculator.attacker.cond.kill_stacks': 'Kill stacks',
   // Equipment panel labels
   'tools.damage-calculator.personal_gift': 'Personal Gift',
-  'tools.damage-calculator.gift_infusion': 'Gift Infusion',
+  'tools.damage-calculator.gift_infusion': 'Quirk Infusion',
   'tools.damage-calculator.gift_infusion_team':
     'The team stat bonuses this hero gives (talisman, transcendence, EE) count twice for them.',
   'tools.damage-calculator.transformed': 'Transformed',
