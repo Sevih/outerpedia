@@ -28,7 +28,8 @@
  * les presets (`encounters.json`, champ `options` des rangs). Depuis le
  * 1.4.23 s'y ajoutent les buffs de CONTENU (tiers et effets de boss du Chaos
  * Rift, Regional Resonance du Very Hard), décrits par `chaos-rift.json` et
- * `very-hard.json`.
+ * `very-hard.json`, et depuis le 20/12/2026 les EX Buff de la Singularity
+ * (`SingularityBossRankBuffTemplet`), décrits par `singularity.json`.
  *
  * KIT SANS CHAÎNES DE HITS : la jointure `SkillID` des persos n'existe pas
  * côté monstres (`MonsterDamageTemplet` : 0 ligne sur 961 ne la porte — les
@@ -225,6 +226,11 @@ export function buildDamageTargets(): DamageTargetsData {
     for (const b of splitCsv(r.OptionID)) if (b !== '0') rankRefs.add(b);
   for (const r of loadTable('AreaBuffTemplet'))
     for (const b of splitCsv(r.BuffID)) if (b !== '0') rankRefs.add(b);
+  // EX Buff de Dimensional Singularity : porté par le boss, il vise l'équipe
+  // adverse d'un élément ou d'une classe (`ENEMY_TEAM_*`). Lequel à quel boss :
+  // `singularity.json` (`effectiveExBuff`).
+  for (const r of loadTable('SingularityBossRankBuffTemplet'))
+    for (const b of splitCsv(r.OptionID)) if (b !== '0') rankRefs.add(b);
   // Tri ORDINAL : sortie canonique committée, indépendante de la locale.
   const rankBuffIds = [...rankRefs].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
