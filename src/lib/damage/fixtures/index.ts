@@ -21,6 +21,10 @@ import carenBelialS1b1 from './caren-belial-s1b1.json';
 import carenHarshnaS3 from './caren-harshna-s3.json';
 import carenHarshnaS1 from './caren-harshna-s1.json';
 import carenHarshnaS1b1 from './caren-harshna-s1b1.json';
+import carenHarshnaDS1 from './caren-harshna-d-s1.json';
+import carenHarshnaDplusS3 from './caren-harshna-dplus-s3.json';
+import carenHarshnaCS1 from './caren-harshna-c-s1.json';
+import carenHarshnaCplusS1b1 from './caren-harshna-cplus-s1b1.json';
 import erisMeteosS2 from './eris-meteos-s2.json';
 import erisMeteosS3 from './eris-meteos-s3.json';
 import hdianneMeteos from './hdianne-meteos.json';
@@ -66,6 +70,11 @@ export const FIXTURES: DamageFixture[] = [
   carenHarshnaS3 as DamageFixture,
   carenHarshnaS1 as DamageFixture,
   carenHarshnaS1b1 as DamageFixture,
+  // Rangs D à C++ : réductions de dégâts directs du rang.
+  carenHarshnaDS1 as DamageFixture,
+  carenHarshnaDplusS3 as DamageFixture,
+  carenHarshnaCS1 as DamageFixture,
+  carenHarshnaCplusS1b1 as DamageFixture,
   // Captures du 19/08/2026 (Sevih) — compteurs § 9.1 : débuffs de la cible
   // validés à dd=1 (S2) et dd=3 (S3) chez Eris ; scaling vitesse du burst de
   // H. Dianne (le S2b1 ne lit PAS le compteur de buffs d'équipe).
