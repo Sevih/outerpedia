@@ -427,6 +427,10 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
       opt: {
         dmgStat: '*',
         dmgSec: '*',
+        // Ajout 20/12/2026 (règle (a), `schema` inchangé).
+        eeDmgSec: {
+          arr: { obj: { stat: '*', ratio: '*', levelThreshold: '*' }, opt: { skills: '*' } },
+        },
         noCrit: '*',
         bestSkill: { obj: { slot: '*', factor: '*' }, opt: { burst: '*', unresolvedHits: '*' } },
         // Ajout C28 (règle (a), `schema` inchangé).

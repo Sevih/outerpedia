@@ -112,6 +112,12 @@
  *     `presentType` des `gifts` d'`hero-growth.json` ;
  *   - `chests.json` = contenu des coffres qui mènent à un objet de progression ou
  *     à de l'or, cf. `solver-chests.ts`.
+ * `characters.json` › `eeDmgSec` (ajout 20/12/2026, `schema` inchangé) = les
+ * stats du porteur que son EE convertit en dégâts, cf. `lib/ee-scaling.ts`. Une
+ * entrée par buff (plafond client de 1000 ‰ PAR BUFF, à ne pas sommer entre elles
+ * ni avec `dmgSec`) : `stat` et `ratio` comme `dmgSec`, `levelThreshold` = niveau
+ * d'EE requis comme `ee-passives.json` (1 = dès +0), `skills` = compétences
+ * servies (absent = toutes ; `burst` = les trois états burst).
  * Règles que gear-solver recopiait à la main, émises depuis B62 (ajouts, `schema`
  * inchangé ; le build jette quand la table ne porte plus ce qu'elles supposent) :
  *   - `enhance.json` › `gemSlots` = emplacements de gemme d'un talisman ou d'un
@@ -185,6 +191,7 @@ import { bool, loadTable, singleValue, splitCsv, type Row } from '../lib/tables'
 import { cetOfValue } from '../lib/enums';
 import { assetTypeNames } from '../lib/dump';
 import { loadTextIndex, resolveText } from '../lib/text';
+import { eeScalings } from '../lib/ee-scaling';
 import { kitScaling, loadKitScalingTables } from '../lib/kit-scaling';
 import { missingStatKeys, statKeysFile } from '../lib/stat-keys';
 import { buildDamageCharacters } from '../damage/characters';
@@ -1596,6 +1603,20 @@ export function buildSolver(inputs: {
   // Skill_* (le `_passive` de Rhona vit hors S1-S3), de la ligne de base
   // seulement : les formes n'y sont pas lues.
   const kitTables = loadKitScalingTables();
+  // eeDmgSec : même projection, pour les stats que l'EE PORTÉ convertit en
+  // dégâts. Une stat sans clé jette : la taire cacherait un scaling au solveur.
+  const eeScalingOf = eeScalings({
+    items: itemTemplet,
+    options: specialOptRows,
+    buffs: kitTables.buffs,
+    groups: kitTables.groups,
+  });
+  const eeDmgSecOf = (id: string) =>
+    eeScalingOf.get(id)?.map(({ stat, ...rest }) => {
+      const key = SCALING_STAT_TO_KEY[stat];
+      if (!key) throw new Error(`solver : EE de ${id}, stat de dégâts sans clé (${stat})`);
+      return { stat: key, ...rest };
+    });
   const ALL_SKILL_COLS = Array.from({ length: 23 }, (_, i) => `Skill_${i + 1}`);
   function deriveDmgScaling(c: Row): {
     dmgStat?: string;
@@ -1673,6 +1694,7 @@ export function buildSolver(inputs: {
     const bestSkill = dmgChar ? bestSkillOf(dmgChar, damage.skills) : undefined;
     const rotation = dmgChar ? rotationOf(dmgChar, damage.skills) : undefined;
     if (!bestSkill) withoutBestSkill.push(c.ID);
+    const eeDmgSec = eeDmgSecOf(c.ID);
     const liked = trustById.get(c.ID)?.PresentTypeLike;
     characters[c.ID] = {
       name: textChar.get(c.NameID ?? '') ?? null,
@@ -1685,6 +1707,7 @@ export function buildSolver(inputs: {
         c.RecommandSetOptionID && c.RecommandSetOptionID !== '0' ? c.RecommandSetOptionID : null,
       ...(liked ? { gift: presentTypeOf(liked) } : {}),
       ...deriveDmgScaling(c),
+      ...(eeDmgSec ? { eeDmgSec } : {}),
       ...(bestSkill ? { bestSkill } : {}),
       ...(rotation ? { rotation } : {}),
     };
