@@ -217,7 +217,9 @@ export function fillPlaceholders(template: string, v: BuffValues, color = false)
 // Les niveaux d'un buff de skill sont creux (1,3,5…) : on retombe sur le niveau
 // défini le plus proche INFÉRIEUR ou égal à celui demandé.
 
-/** Ligne d'un buff au niveau ≤ demandé le plus proche (`undefined` si aucune). */
+/** Ligne d'un buff au niveau ≤ demandé le plus proche (`undefined` si aucune) ; à
+ *  égalité de niveau la DERNIÈRE, comme `CBuffTempletContainer.GetBuffTemplet`
+ *  (Sigma `2000052_u_3`). */
 export function buffRowAtLevel(
   buffsByID: Map<string, Row[]>,
   buffId: string,
@@ -229,7 +231,7 @@ export function buffRowAtLevel(
   let bestLv = -1;
   for (const r of rows) {
     const lv = num(r.Level) || 1;
-    if (lv <= level && lv > bestLv) {
+    if (lv <= level && lv >= bestLv) {
       best = r;
       bestLv = lv;
     }

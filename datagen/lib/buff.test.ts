@@ -104,6 +104,14 @@ const skillBuff: Row[] = [
 const skillIndex = new Map<string, Row[]>([['2000001_3_1', skillBuff]]);
 
 describe('buffRowAtLevel', () => {
+  it('à égalité de niveau, la dernière ligne (règle du client)', () => {
+    const rows = [
+      { Level: '1', BuffCreateType: 'SKILL_START' },
+      { Level: '1', BuffCreateType: 'SKILL_FINISH' },
+    ];
+    expect(buffRowAtLevel(new Map([['x', rows]]), 'x', 1)?.BuffCreateType).toBe('SKILL_FINISH');
+  });
+
   it('niveau exact', () => {
     expect(buffRowAtLevel(skillIndex, '2000001_3_1', 3)?.CreateRate).toBe('850');
   });
