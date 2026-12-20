@@ -15,6 +15,7 @@ import { resolvePresetTarget } from './preset-target';
 import { buildInputsFromZ, type CalculatorUrlState } from './scenario';
 import {
   buildDamageReport,
+  countLaunchSelfBuffs,
   type AttackerBuildInput,
   type DamageData,
   type DamageReportResult,
@@ -501,6 +502,32 @@ describe('buffs posés au lancement, comptés par « par buff de l’équipe »'
 
   it('s’ajoutent aux buffs saisis', () => {
     expect(s3({ ...SINGULARITY, ot: 2 })('S3') - s3({ ot: 2 })('S3')).toBe(200);
+  });
+
+  it('le même +15 sur l’arme et l’accessoire compte deux fois (IsIDOverlap, R-274)', () => {
+    const twice = s3({ ab15: ['singularity_16', 'singularity_16'] });
+    expect(twice('S3') - s3({})('S3')).toBe(200);
+  });
+
+  it('un exemplaire par nœud pris : 67 et 69 comptent deux, un buff non cumulable une fois', () => {
+    const entry = (buffId: string) =>
+      ({
+        buffId,
+        buff: { type: 'BT_STAT', stat: 'ST_ACCURACY', applyingType: 'OAT_ADD', value: 0 },
+        side: 'attacker',
+        active: true,
+        proc: true,
+        callers: ['SKT_ULTIMATE'],
+      }) as unknown as Parameters<typeof countLaunchSelfBuffs>[0][number];
+    const darkLight = 'Awakening_Element_Dark_Light_ACCURACY_1';
+    const normal = 'Awakening_Element_Normal_ACCURACY_2';
+    expect(
+      countLaunchSelfBuffs([entry(darkLight), entry(darkLight)], data.buffs, 'SKT_ULTIMATE'),
+    ).toBe(2);
+    expect(countLaunchSelfBuffs([entry(normal), entry(normal)], data.buffs, 'SKT_ULTIMATE')).toBe(
+      1,
+    );
+    expect(countLaunchSelfBuffs([entry(darkLight)], data.buffs, 'SKT_FIRST')).toBe(0);
   });
 
   it('le quirk 53 ne compte qu’en avantage d’élément', () => {

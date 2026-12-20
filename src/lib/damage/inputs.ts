@@ -52,6 +52,7 @@ import {
   resolveKitPassives,
   resolveQuirkPassives,
   type GearDynamicEntry,
+  type GearPassiveApplied,
   type GearPassivesInfo,
   type HiddenBuffHint,
   type FightFacts,
@@ -675,6 +676,56 @@ export function isDeclarableTargetDebuff(d: GearDynamicEntry): boolean {
 }
 
 /** Chips → buffs actifs ; les clés sans magnitude standard partent en `unresolved`. */
+/**
+ * Buffs que l'attaquant se pose AU LANCEMENT du skill (SKILL_START, 1 tour au
+ * moins) : le compteur de BT_DMG_OWNER_TEAM_BUFF (`GetBuffList`,
+ * CCharacterBattle l. 4694) prend tout buff non neutre aux tours restants
+ * > 0, infobulle ou pas, alors que le joueur ne les voit pas avant le coup
+ * (bonus +15 de Singularity, quirk Awakening_Element_Normal_ACCURACY_2). Un
+ * passif permanent (durée −1) n'y entre pas. Ce n'est PAS la règle de
+ * GetBuffCount (BT_DMG_OWNER_BUFF, infobulle exigée). Un BT_STAT déjà coché
+ * remplace le buff porté (`IsTypeOverlap` à faux) : rien de plus. Mesuré sur
+ * H. Dianne : S3 contre Harshna (2 vus + 2) et contre VI=E-11-A (2 vus + 3).
+ *
+ * Un exemplaire par SOURCE (pièce, nœud) quand le buff se cumule avec
+ * lui-même (`IsIDOverlap`) : le même +15 sur l'arme et l'accessoire, les
+ * nœuds 67 et 69 (Awakening_Element_Dark_Light_ACCURACY_1) comptent deux
+ * fois (GetAwakeningBuffTempletList ne dédoublonne pas, R-273/R-274).
+ * Dédoublonné par buffId sinon.
+ */
+export function countLaunchSelfBuffs(
+  entries: readonly GearPassiveApplied[],
+  buffs: DamageBuffsData,
+  skillType: string,
+  tickedTooltips: ReadonlySet<number> = new Set(),
+  removed: ReadonlySet<ActiveBuff> = new Set(),
+): number {
+  const single = new Set<string>();
+  let stacked = 0;
+  for (const e of entries) {
+    if (e.ally || e.side !== 'attacker' || !e.active || !e.proc || removed.has(e.buff)) continue;
+    if (!e.callers?.includes(skillType)) continue;
+    if (
+      e.buff.type === 'BT_STAT' &&
+      e.buff.tooltipId !== undefined &&
+      tickedTooltips.has(e.buff.tooltipId)
+    )
+      continue;
+    const row = (buffs.buffs[e.buffId] ?? []).at(-1);
+    if (
+      row?.createType !== 'SKILL_START' ||
+      row.buffDebuffType !== 'BUFF' ||
+      (row.turnDuration ?? 0) < 1 ||
+      row.removeType === 'ON_HIT_OVER' ||
+      (row.createRate ?? 1000) < 1000
+    )
+      continue;
+    if (row.isIdOverlap === true) stacked++;
+    else single.add(e.buffId);
+  }
+  return stacked + single.size;
+}
+
 export function resolveFx(keys: string[]): { buffs: ActiveBuff[]; unresolved: string[] } {
   const buffs: ActiveBuff[] = [];
   const unresolved: string[] = [];
@@ -1590,37 +1641,14 @@ export function buildDamageReport(
     );
   };
 
-  // Buffs que l'attaquant se pose AU LANCEMENT du skill (SKILL_START, 1 tour au
-  // moins) : le compteur de BT_DMG_OWNER_TEAM_BUFF (`GetBuffList`,
-  // CCharacterBattle l. 4694) prend tout buff non neutre aux tours restants
-  // > 0, infobulle ou pas, alors que le joueur ne les voit pas avant le coup
-  // (bonus +15 de Singularity, quirk Awakening_Element_Normal_ACCURACY_2). Un
-  // passif permanent (durée −1) n'y entre pas. Ce n'est PAS la règle de
-  // GetBuffCount (BT_DMG_OWNER_BUFF, infobulle exigée). Un BT_STAT déjà coché
-  // remplace le buff porté (`IsTypeOverlap` à faux) : rien de plus. Mesuré sur
-  // H. Dianne : S3 contre Harshna (2 vus + 2) et contre VI=E-11-A (2 vus + 3).
-  const launchSelfBuffCount = (skillType: string, removed: Set<ActiveBuff>): number => {
-    const ticked = new Set(atkFx.buffs.map((b) => b.tooltipId).filter(Boolean));
-    const ids = new Set<string>();
-    for (const info of gatedInfos())
-      for (const e of info?.entries ?? []) {
-        if (e.ally || e.side !== 'attacker' || !e.active || !e.proc || removed.has(e.buff))
-          continue;
-        if (!e.callers?.includes(skillType)) continue;
-        if (e.buff.type === 'BT_STAT' && ticked.has(e.buff.tooltipId)) continue;
-        const row = (data.buffs.buffs[e.buffId] ?? []).at(-1);
-        if (
-          row?.createType !== 'SKILL_START' ||
-          row.buffDebuffType !== 'BUFF' ||
-          (row.turnDuration ?? 0) < 1 ||
-          row.removeType === 'ON_HIT_OVER' ||
-          (row.createRate ?? 1000) < 1000
-        )
-          continue;
-        ids.add(e.buffId);
-      }
-    return ids.size;
-  };
+  const launchSelfBuffCount = (skillType: string, removed: Set<ActiveBuff>): number =>
+    countLaunchSelfBuffs(
+      gatedInfos().flatMap((info) => info?.entries ?? []),
+      data.buffs,
+      skillType,
+      new Set(atkFx.buffs.map((b) => b.tooltipId).filter((t): t is number => t !== undefined)),
+      removed,
+    );
 
   // Renfort ENHANCE (§ 14.1) : le client prend le PREMIER
   // STAT_BUFF/DEBUFF_ENHANCE trouvé chez le porteur. Deux de même polarité
