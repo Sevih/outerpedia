@@ -537,9 +537,15 @@ function classifyRow(
     return { reason: `condition ${condition} non évaluable statiquement` };
 
   // Skill du coup — sur une ligne d'ENRAGE, le champ nomme le skill du boss qui
-  // la pose (`SKT_RAGE_ENTER1`), pas une restriction.
+  // la pose (`SKT_RAGE_ENTER1`), pas une restriction. De même un effet
+  // temporaire : une fois posé, il vaut pour tous les coups reçus.
   let callers: string[] | undefined;
-  if (!rage && row.callerSkillType !== undefined && row.callerSkillType !== 'SKT_ALL') {
+  if (
+    !rage &&
+    turns === undefined &&
+    row.callerSkillType !== undefined &&
+    row.callerSkillType !== 'SKT_ALL'
+  ) {
     callers = row.callerSkillType.split(',').filter((c) => REPORT_SKILLS.has(c.trim()));
     if (!callers.length)
       return {
@@ -783,10 +789,16 @@ export function staticBossPassives(
   // « N'a pas le buff X » dont le contraire est une autre entrée du boss : une
   // seule déclaration pour les deux, sinon aucune ne serait remplie.
   for (const e of entries) {
-    if (!e.condition?.endsWith('_HAS_NOT_BUFF')) continue;
+    // Un effet temporaire se DÉCLARE (`turns`) : jamais supposé, ni contraire
+    // d'une autre entrée.
+    if (e.turns !== undefined || !e.condition?.endsWith('_HAS_NOT_BUFF')) continue;
     const has = e.condition.replace('_HAS_NOT_BUFF', '_HAS_BUFF');
     const twin = entries.find(
-      (o) => o.side === e.side && o.condition === has && o.conditionValue === e.conditionValue,
+      (o) =>
+        o.turns === undefined &&
+        o.side === e.side &&
+        o.condition === has &&
+        o.conditionValue === e.conditionValue,
     );
     if (!twin) {
       e.assumed = true;
@@ -992,9 +1004,11 @@ export function bossPassiveActive(
     const twin = entries.find((o) => o.buffId === e.unless);
     return twin === undefined || !bossPassiveActive(twin, ctx);
   }
-  return (
-    conditionMet(e, ctx) ?? (ctx.metConditions?.has(e.buffId) === true) !== (e.assumed === true)
-  );
+  const declared = ctx.metConditions?.has(e.buffId) === true;
+  // Effet temporaire : sa condition est celle de la POSE, remplie ou non au
+  // moment du coup — seule la déclaration dit qu'il est en place.
+  if (e.turns !== undefined) return declared && conditionMet(e, ctx) !== false;
+  return conditionMet(e, ctx) ?? declared !== (e.assumed === true);
 }
 
 /**

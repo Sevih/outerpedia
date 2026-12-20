@@ -144,6 +144,13 @@ Nombre de boss de fin de jeu touchés, une ligne par mécanique.
 | Plafond de dégâts par tour                                                                                    |        0 | aucun boss proposé n'en a                                                                                                                                                                                                  |                                                                                                        |
 | Boucliers                                                                                                     |        — | sans effet sur le montant affiché                                                                                                                                                                                          |                                                                                                        |
 
+Le bonus de Venion par Striker ou Mage est compté dès le premier coup. Dans le jeu, il
+n'arrive qu'au premier tour du boss, puis tient 33 tours : un coup porté avant ce tour est
+surestimé.
+
+Un effet temporaire du boss (25 lignes) ne compte que déclaré, et vaut alors pour tous les
+coups reçus, quel que soit le skill du boss qui l'a posé.
+
 Les passifs sous condition les plus répandus : classe de l'attaquant (27 boss, dont
 Chimera, Tyrant Toddler et les sous-boss de Guild Raid), boss qui porte un buff
 précis (21, dont les 10 niveaux de Planetary Control Unit Epsilon), boss seul (14

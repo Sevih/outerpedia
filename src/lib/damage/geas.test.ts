@@ -270,3 +270,43 @@ describe('World Boss : Ragnakeus', () => {
     expect(on.targetStats.def).toBe(run(LIGHT, { team }, boss).targetStats.def! / 2);
   });
 });
+
+describe('effets temporaires du boss sur sa défense', () => {
+  const TIMED = [
+    ['5050150', 'tower_element_52797'],
+    ['4500288', '4500288_2_3'],
+    ['4500293', '4500288_2_3'],
+    ['4500258', '2000077_2_5'],
+  ] as const;
+
+  it.each(TIMED)('%s, %s : inactif sans déclaration, actif coché (R-257)', (monsterId, id) => {
+    const e = (atk = {}) =>
+      run(LIGHT, atk, { monsterId }).bossPassives!.entries.find((x) => x.buffId === id);
+    expect(e()).toMatchObject({ active: false, declarable: true });
+    expect(e()!.assumed).toBeUndefined();
+    expect(e({ metConditions: [id] })!.active).toBe(true);
+  });
+
+  it('aucun effet temporaire d’aucun boss n’est compté sans déclaration', () => {
+    const early = Object.keys(data.targets!.targets).flatMap((monsterId) =>
+      run(LIGHT, {}, { monsterId })
+        .bossPassives!.entries.filter((x) => x.turns !== undefined && x.active)
+        .map((x) => `${monsterId} ${x.buffId}`),
+    );
+    expect(early).toEqual([]);
+  }, 60_000);
+
+  it('posé par le S2 du boss, il vaut pour TOUS les coups reçus (R-258)', () => {
+    const id = '2000077_2_5';
+    const totals = (atk = {}) =>
+      run(LIGHT, atk, { monsterId: '4500258' }).slots.map(
+        (s) => s.report.states[0]?.branches[0].totalDamage ?? 0,
+      );
+    const off = totals();
+    const on = totals({ metConditions: [id] });
+    expect(off.filter((d) => d > 0).length).toBeGreaterThan(2);
+    off.forEach((d, i) => {
+      if (d > 0) expect(on[i]).toBeLessThan(d);
+    });
+  });
+});
