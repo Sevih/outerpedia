@@ -133,8 +133,9 @@ export function presetMonsterIds(): Set<string> | null {
   }
 }
 
-export function buildDamageTargets(): DamageTargetsData {
-  const gate = presetMonsterIds();
+/** `only` : ces monstres seulement, au lieu de tous ceux des rencontres committées. */
+export function buildDamageTargets(only?: ReadonlySet<string>): DamageTargetsData {
+  const gate = only ?? presetMonsterIds();
   const templet = loadTable('MonsterTemplet').filter((m) => !gate || gate.has(m.ID));
   const skillTemplet = indexBy(loadTable('MonsterSkillTemplet'));
   const levelsBySkill = groupBy(loadTable('MonsterSkillLevelTemplet'), 'SkillID');

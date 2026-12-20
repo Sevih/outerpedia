@@ -105,6 +105,9 @@
  * Singularity), id stable par mode, image et fenêtres d'ouverture, cf.
  * `solver-team-bosses.ts` ; `lineups` (ajout 20/12/2026) = le boss d'une équipe
  * enregistrée en jeu, par numéro du jeu.
+ * `boss-targets.json` (ajout 20/12/2026, `schema` inchangé) = les boss de Dimensional
+ * Singularity comme cibles de dégâts : DEF et réduction par rang, EX Buff, passifs et
+ * leurs conditions, aux règles du calculateur du site, cf. `solver-boss-targets.ts`.
  * Suivi de progression des héros (ajout 17/12/2026, `schema` inchangé) :
  *   - `hero-growth.json` = coûts de limit break, de skill, d'EE, de transcendance
  *     et de Core Fusion, plats d'XP et cadeaux d'affinité, par ids, cf.
@@ -236,6 +239,7 @@ import { missingStatKeys, statKeysFile } from '../lib/stat-keys';
 import { buildDamageCharacters } from '../damage/characters';
 import { bestSkillOf } from './solver-best-skill';
 import { rotationOf } from './solver-rotation';
+import { buildBossTargets } from './solver-boss-targets';
 import { buildTeamBosses } from './solver-team-bosses';
 import {
   guaranteedAssets,
@@ -1580,10 +1584,10 @@ export function buildSolver(inputs: {
   emit('personal-gift.json', { byNode: ingredientsResult.personalGiftByNode });
 
   // ---- team-bosses : boss par mode de l'écran Teams (ajout 16/12/2026) ----
-  emit(
-    'team-bosses.json',
-    buildTeamBosses({ singularity: buildSingularity(), chaosRift: buildChaosRift() }),
-  );
+  const singularity = buildSingularity();
+  emit('team-bosses.json', buildTeamBosses({ singularity, chaosRift: buildChaosRift() }));
+  // ---- boss-targets : boss comme cible de dégâts (ajout 20/12/2026) ----
+  emit('boss-targets.json', buildBossTargets(singularity));
 
   // ---- hero-growth + chests : suivi de progression des héros (ajout 17/12/2026) ----
   const heroGrowth = buildSolverHeroGrowth({

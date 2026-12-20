@@ -203,8 +203,21 @@ export function buildDamageBuffs(
   equipment: DamageEquipmentData,
   targets: DamageTargetsData,
 ): DamageBuffsData {
-  const refs = collectBuffRefs(characters, growth, equipment, targets);
+  const { buffs, unresolved } = damageBuffRows(
+    collectBuffRefs(characters, growth, equipment, targets),
+  );
 
+  const trust = loadTable('TrustBuffTemplet')
+    .map((t) => ({ id: t.ID, buffId: t.BuffID ?? '' }))
+    .sort((a, b) => num(a.id) - num(b.id));
+
+  return { buffs, trust, unresolved };
+}
+
+/** Lignes de `BuffTemplet` des ids demandés, niveaux triés ; `unresolved` = absents. */
+export function damageBuffRows(
+  refs: ReadonlySet<string>,
+): Pick<DamageBuffsData, 'buffs' | 'unresolved'> {
   const rowsById = new Map<string, Row[]>();
   for (const r of loadTable('BuffTemplet')) {
     const id = r.BuffID;
@@ -224,10 +237,5 @@ export function buildDamageBuffs(
     }
     buffs[id] = rows.map(buffLevel).sort((a, b) => a.level - b.level);
   }
-
-  const trust = loadTable('TrustBuffTemplet')
-    .map((t) => ({ id: t.ID, buffId: t.BuffID ?? '' }))
-    .sort((a, b) => num(a.id) - num(b.id));
-
-  return { buffs, trust, unresolved };
+  return { buffs, unresolved };
 }

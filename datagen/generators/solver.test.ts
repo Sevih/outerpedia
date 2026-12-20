@@ -679,6 +679,42 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
       },
     },
   },
+  // Ajout 20/12/2026 (`schema` inchangé), attend sa promotion.
+  'boss-targets.json': {
+    obj: {
+      modes: {
+        rec: {
+          obj: {
+            exBuffs: { rec: { obj: { value: '*' }, opt: { class: '*', element: '*' } } },
+            bosses: {
+              rec: {
+                obj: {
+                  element: '*',
+                  tiers: {
+                    rec: { obj: { def: '*', dmgRed: '*' }, opt: { offElement: '*', exBuff: '*' } },
+                  },
+                  passives: {
+                    arr: {
+                      obj: { id: '*', effect: '*', value: '*' },
+                      opt: {
+                        class: '*',
+                        element: '*',
+                        team: { obj: { count: '*' }, opt: { class: '*', element: '*' } },
+                        state: { obj: { en: '*' } },
+                        unless: '*',
+                        stacks: '*',
+                        per: '*',
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
   // Suivi de progression des héros (17/12/2026, `schema` inchangé).
   'hero-growth.json': {
     obj: {
@@ -787,7 +823,7 @@ const SHAPE_RULE =
  * absents du committé sans casser le test, vérifiés dès qu'ils y sont ; l'entrée
  * part une fois le fichier committé. Vide quand rien n'attend.
  */
-const AWAITING_PROMOTION = new Set<string>();
+const AWAITING_PROMOTION = new Set<string>(['boss-targets.json']);
 
 describe('moduleOptionGradeOf — rang d’une option de Chaos Module (R-113)', () => {
   it('lit OptionGrade, pas Level : un Rare de niveau 1 rend le rang 6 (A)', () => {
