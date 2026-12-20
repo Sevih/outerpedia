@@ -17,6 +17,7 @@ import {
   type TargetBuildInput,
   type TargetStatKey,
 } from './inputs';
+import { pickExBuff, type SingularityExChoice } from './singularity';
 import { MAX_USER_TEAM_MEMBER } from './types';
 import { currentStatSlug } from '@/lib/stats';
 
@@ -107,6 +108,9 @@ export interface CalculatorUrlState {
   bk?: 1;
   /** Boss ENRAGÉ (buffs du skill d'enrage + passifs `OWNER_RAGE` actifs). */
   en?: 1;
+  /** EX Buff CHOISI (option de singularity.json, Mock Battle) — absent =
+   *  celui du boss. */
+  xb?: string;
   /** Coches « buff de guilde actif » / « buff de titre actif » (cible
    *  MANUELLE — en preset le MODE décide, spec formule § 16.2). */
   gb?: 1;
@@ -155,6 +159,10 @@ export interface ResolvedPresetTarget {
   mode?: string;
   /** ID de MONSTRE du boss — active ses passifs (passives.ts). */
   monsterId?: string;
+  /** Options du rang choisi (Dimensional Singularity). */
+  rankOptions?: string[];
+  /** EX Buffs au choix à ce rang (Dimensional Singularity). */
+  exBuffs?: SingularityExChoice;
 }
 
 export interface ScenarioBuildOptions {
@@ -409,6 +417,7 @@ export function buildInputsFromZ(
     // boss » (décision produit), les quirks « boss » suivent le TYPE du
     // monstre ; le MODE porte l'éligibilité du buff de guilde (§ 16.2).
     const resolved = opts.resolvePreset(st.ti, st.si ?? 0);
+    const exBuff = pickExBuff(resolved?.exBuffs, typeof st.xb === 'string' ? st.xb : undefined);
     if (resolved)
       target = {
         element: resolved.element,
@@ -418,6 +427,8 @@ export function buildInputsFromZ(
         ...(resolved.monsterId !== undefined ? { monsterId: resolved.monsterId } : {}),
         ...(resolved.premium ? { premium: resolved.premium } : {}),
         ...(resolved.quirkBoss ? { quirkBoss: true } : {}),
+        ...(resolved.rankOptions ? { rankOptions: resolved.rankOptions } : {}),
+        ...(exBuff !== undefined ? { exBuff } : {}),
         ...tgtCommon,
       };
   }

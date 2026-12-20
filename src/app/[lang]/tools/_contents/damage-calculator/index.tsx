@@ -37,6 +37,8 @@ import {
 import { monsterQuirkMods, quirkBossType, type SpawnContext } from '@/lib/monster-stats';
 import { familyMembersFor, talismanMainBuffs, uniqueGroupsOf } from '@/lib/damage/preset-gear';
 import { staticBossPassives } from '@/lib/damage/passives';
+import { singularityExChoice } from '@/lib/damage/singularity';
+import { singularityExBuffs, singularityRules } from '@/lib/data/singularity';
 import { buildEffectRefs } from './cond-names';
 import { sheetSlugOfStat, type DamageBuffsData, type DamageTargetsData } from '@/lib/damage/inputs';
 import type { ActiveBuff } from '@/lib/damage/aggregate';
@@ -756,6 +758,20 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       DMG_TARGETS.skills[s.id]?.type.startsWith('SKT_RAGE_ENTER'),
     );
 
+  // Options de rang (Dimensional Singularity) : listes partagées d'un boss à
+  // l'autre, le spawn n'en porte que l'index.
+  const rankOptions: string[][] = [];
+  const rankOptionsIndex = (options: string[]): number => {
+    const at = rankOptions.findIndex((o) => o.join() === options.join());
+    return at >= 0 ? at : rankOptions.push(options) - 1;
+  };
+  const exBuffLabels: Record<string, string> = Object.fromEntries(
+    Object.values(singularityExBuffs()).map((x) => [
+      x.option,
+      lRec(x.desc, lang) || x.desc.en || x.option,
+    ]),
+  );
+
   const targets: DcTarget[] = [];
   /** Cible d'Infiltration Operation → clé de tri (étage, zone, nœud) : l'ID
    *  de donjon ne suit pas cet ordre, on remet les cartes en ordre après. */
@@ -845,12 +861,18 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
           s,
           monsterQuirkMods(monster.type, GLOSS.bossQuirkMods),
         );
+        const ex =
+          ref.mode === 'monad_battle_2'
+            ? singularityExChoice(singularityRules(), id, ref.ranks ?? [], s.rank)
+            : undefined;
         return {
           ...(label ? { label } : {}),
           level: s.level,
           stats,
           ...(premium ? { premium } : {}),
           ...(combat ? { combat } : {}),
+          ...(s.options?.length ? { opts: rankOptionsIndex(s.options) } : {}),
+          ...(ex ? { ex } : {}),
         };
       });
       if (!spawns.length) continue;
@@ -1088,6 +1110,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       lv: t(k('target.lv_prefix')),
       stage: t(k('target.stage')),
       rank: t(k('target.rank')),
+      exBuff: t('guides.singularity.ex_buff.label'),
       tier: t(k('target.tier')),
       floor: t(k('target.floor')),
       advLinked: t(k('target.adv_linked')),
@@ -1221,6 +1244,8 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       effectRefs={effectRefs}
       lang={lang}
       labels={labels}
+      rankOptions={rankOptions}
+      exBuffLabels={exBuffLabels}
     />
   );
 }

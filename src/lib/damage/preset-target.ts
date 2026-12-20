@@ -21,8 +21,11 @@ import { getMonster } from '@/lib/data/monsters';
 import { combatStatAt, quirkBossType, statAt, type SpawnContext } from '@/lib/monster-stats';
 import type { TargetStatKey } from './inputs';
 import type { ResolvedPresetTarget } from './scenario';
+import { singularityExChoice, type SingularityData } from './singularity';
 
 const dungeons = (): EncountersFile => loadDataJson<EncountersFile>('generated/encounters.json');
+const singularity = (): SingularityData =>
+  loadDataJson<SingularityData>('generated/singularity.json');
 
 /**
  * Clé de tri d'une cible d'Infiltration Operation (`DungeonRef.infiltration`),
@@ -135,6 +138,10 @@ export function resolvePresetTarget(
   const ctx = contexts[Math.min(Math.max(spawnIdx, 0), contexts.length - 1)];
   if (!ctx) return undefined;
   const premium = presetSpawnPremium(monster, ctx);
+  const exBuffs =
+    ref.mode === 'monad_battle_2'
+      ? singularityExChoice(singularity(), encounterId, ref.ranks ?? [], ctx.rank)
+      : undefined;
   return {
     element: monster.element,
     stats: presetSpawnStats(monster, ctx),
@@ -143,5 +150,7 @@ export function resolvePresetTarget(
     mode: ref.mode,
     // La cible du preset EST le monstre : ses passifs s'activent (passives.ts).
     monsterId,
+    ...(ctx.options?.length ? { rankOptions: ctx.options } : {}),
+    ...(exBuffs ? { exBuffs } : {}),
   };
 }

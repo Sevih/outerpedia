@@ -7,6 +7,7 @@
 import type { Lang } from '@/lib/i18n/config';
 import type { StoryDifficulty } from '@/lib/data/encounters';
 import type { TargetStatChannel, TargetStatKey } from '@/lib/damage/inputs';
+import type { SingularityExChoice } from '@/lib/damage/singularity';
 
 /** Palier de transcendance (forme compacte de `TranscendTierView`) — la rangée
  *  d'étoiles se reconstruit via `transcendStarRow` de `@/lib/images`. */
@@ -150,6 +151,11 @@ export interface DcSpawn {
    *  passif de fiche et quirks « boss » au complet) — seulement les clés qui
    *  diffèrent de `stats`, dont l'infobulle donne alors la fiche. */
   combat?: Partial<Record<TargetStatKey, number>>;
+  /** Options du RANG (Dimensional Singularity) : index dans la prop
+   *  `rankOptions`, les mêmes listes reviennent d'un boss à l'autre. */
+  opts?: number;
+  /** EX Buffs actifs à ce rang (`SingularityExChoice`, lib singularity.ts). */
+  ex?: SingularityExChoice;
 }
 
 /** Passif de BOSS (lib passives.ts) — chip AUTO de la section buff/débuff :
@@ -355,6 +361,8 @@ export interface DcLabels {
     stage: string;
     /** Titre du sélecteur des échelles par RANGS (world boss, Singularité). */
     rank: string;
+    /** Titre du sélecteur d'EX Buff (Dimensional Singularity, rangs EX). */
+    exBuff: string;
     /** Titre du sélecteur des paliers du Chaos Rift (cf. `DcTarget.tiered`). */
     tier: string;
     /** Titre du sélecteur d'une ligne de TOUR (un monstre, ses étages). */
@@ -500,6 +508,10 @@ export interface Props {
    *  dictionnaires complets, tout le reste vient pré-localisé du wrapper). */
   lang: Lang;
   labels: DcLabels;
+  /** Listes d'options de rang (ids de buffs), indexées par `DcSpawn.opts`. */
+  rankOptions: string[][];
+  /** Texte localisé de chaque EX Buff, par option (`DcSpawn.ex`). */
+  exBuffLabels: Record<string, string>;
 }
 
 /** Un set choisi : le nombre de picks décide des pièces (1 → 4P, 2 → 2P+2P). */

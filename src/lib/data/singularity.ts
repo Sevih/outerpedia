@@ -26,6 +26,7 @@
  */
 import singularityData from '@data/generated/singularity.json';
 import type { LocalizedText } from '@contracts';
+import type { SingularityData } from '@/lib/damage/singularity';
 
 /** Un combat de boss dans un groupe (position `order` = jour de la semaine). */
 export interface SingularityBoss {
@@ -260,6 +261,11 @@ export function singularityExBuffs(): Record<string, SingularityExBuff> {
 export function singularityExBuffOf(boss: SingularityBoss): SingularityExBuff | undefined {
   const id = boss.effectiveExBuff ?? boss.exBuff;
   return id ? singularityExBuffs()[id] : undefined;
+}
+
+/** Groupes et buffs EX tels que le calculateur les lit (lib damage, pure). */
+export function singularityRules(): SingularityData {
+  return raw;
 }
 
 /** Ce que vise un buff EX : un élément ou une classe (slugs de `img.element` / `img.klass`). */

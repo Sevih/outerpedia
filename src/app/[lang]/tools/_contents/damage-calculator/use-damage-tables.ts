@@ -23,7 +23,11 @@ export function useDamageTables({
   talismans,
   talismanMains,
   targets,
-}: Pick<Props, 'chars' | 'weapons' | 'amulets' | 'talismans' | 'talismanMains' | 'targets'> & {
+  rankOptions,
+}: Pick<
+  Props,
+  'chars' | 'weapons' | 'amulets' | 'talismans' | 'talismanMains' | 'targets' | 'rankOptions'
+> & {
   attackerId: string | null;
   devMode: boolean;
   /** Nombre de scénarios sauvés du harnais — leur Δ attend les tables. */
@@ -55,6 +59,8 @@ export function useDamageTables({
           stats: sp.stats,
           ...(sp.premium ? { premium: sp.premium } : {}),
           ...(tg.quirkBoss ? { quirkBoss: true as const } : {}),
+          ...(sp.opts !== undefined ? { rankOptions: rankOptions[sp.opts] } : {}),
+          ...(sp.ex ? { exBuffs: sp.ex } : {}),
           mode: tg.modeSlug,
           // `id` = `${encounterId}:${bossId}` — même découpe que le resolver
           // node (preset-target.ts).

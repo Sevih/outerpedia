@@ -36,6 +36,10 @@
  * condition (`OWNER_HAS_BUFF`…) dépend de l'état du combat : le buff est
  * REMONTÉ `unresolved`, contribution 0.
  *
+ * Buffs AJOUTÉS au kit (`addedBossPassives`, en queue des entrées) : les
+ * options du RANG et l'EX Buff de la Dimensional Singularity (singularity.ts),
+ * et les buffs de BREAK de la cible (`breakBuffIds`, coche « Break »).
+ *
  * HORS périmètre (documenté, jamais tu quand c'est damage-pertinent) :
  *   - `BT_LIMIT_DMG_TURN` (plafond de dégâts par tour) : non simulé →
  *     unresolved ;
@@ -79,12 +83,27 @@ export interface BossPassiveEntry {
   conditionValue?: number;
   /** Cible `ENEMY_TEAM_<CLASSE>` : classe `CCT_*` du seul attaquant touché. */
   targetClass?: string;
+  /** Cible `ENEMY_TEAM_ELEMENT_<ÉLÉMENT>_ALL` : élément du seul attaquant
+   *  touché (EX Buff de la Singularity). */
+  targetElement?: Element;
+  /** Provenance d'un buff AJOUTÉ au kit (cf. en-tête) — absente = kit. */
+  added?: AddedBuffOrigin;
   /**
    * Buff posé par le skill d'ENRAGE du boss (`SKT_RAGE_ENTER*`) — actif
    * seulement quand le scénario déclare le boss enragé (coche, z `en`).
    * Les durées de tour ne sont pas simulées : enragé = buffs d'enrage actifs.
    */
   rage?: true;
+}
+
+/** D'où vient un buff que le kit du boss ne porte pas : option de son rang,
+ *  EX Buff (équipe du joueur), buff de break (actif cible en break). */
+export type AddedBuffOrigin = 'rank' | 'ex_buff' | 'break';
+
+/** Buffs (ids de buffs.json) ajoutés au kit d'une cible par le contenu. */
+export interface BossAddedBuffs {
+  rankOptions?: readonly string[];
+  exBuff?: string;
 }
 
 export interface BossPassivesStatic {
@@ -154,6 +173,15 @@ export function teamClassOf(target: string): string | undefined {
   return TEAM_CLASS_TARGETS[target];
 }
 
+/** Élément d'une cible `ENEMY_TEAM_ELEMENT_<ÉLÉMENT>_ALL`. */
+const TEAM_ELEMENT_TARGETS: Record<string, Element> = {
+  ENEMY_TEAM_ELEMENT_EARTH_ALL: Element.Earth,
+  ENEMY_TEAM_ELEMENT_WATER_ALL: Element.Water,
+  ENEMY_TEAM_ELEMENT_FIRE_ALL: Element.Fire,
+  ENEMY_TEAM_ELEMENT_LIGHT_ALL: Element.Light,
+  ENEMY_TEAM_ELEMENT_DARK_ALL: Element.Dark,
+};
+
 /** Types côté DÉFENSEUR réellement consommés par le pipeline (§ 9.2/9.3, drapeaux). */
 const DEFENDER_TYPES = new Set([
   'BT_DMG_REDUCE',
@@ -208,6 +236,105 @@ const DEFENDER_STAT_CHANNEL = new Set([
   'ST_E_CRI_DMG_REDUCE',
 ]);
 
+type BuffRow = NonNullable<DamageBuffsData['buffs'][string]>[number];
+
+/**
+ * Une ligne de buff → entrée classée, raison de non-application, ou rien
+ * (hors périmètre). Le canal de STAT du défenseur n'est ouvert qu'aux lignes
+ * posées EN COMBAT (enrage, rang, break) : celles du kit sont de la fiche.
+ */
+function classifyRow(
+  skillId: string,
+  buffId: string,
+  row: BuffRow,
+  opts: { rage?: boolean; added?: AddedBuffOrigin } = {},
+): { entry?: BossPassiveEntry; reason?: string } {
+  const condition = row.conditionType;
+  const target = row.targetType ?? '';
+  const { rage, added } = opts;
+  // Option de rang en `BT_STAT_PREMIUM` (réduction de dégâts de la
+  // Singularity) : posée par `CBuffManager.CreateBuff` au passage de rang,
+  // elle entre au canal de stat comme un BT_STAT — jamais dans la fiche.
+  const isStat = row.type === 'BT_STAT' || (added === 'rank' && row.type === 'BT_STAT_PREMIUM');
+  const classify = (): {
+    side?: BossPassiveEntry['side'];
+    reason?: string;
+    targetClass?: string;
+    targetElement?: Element;
+  } => {
+    if (target.startsWith('ENEMY_TEAM')) {
+      // Équipe du JOUEUR : seuls les canaux de stats § 16.1 (et leur
+      // renfort ENHANCE § 14.1) jouent sur les dégâts — soins/CP/boucliers
+      // sur l'équipe : hors périmètre.
+      if (row.type !== 'BT_STAT' && !STAT_ENHANCE_TYPES.has(row.type)) return {};
+      if (target === 'ENEMY_TEAM') return { side: 'attacker' };
+      // ENEMY_TEAM_<CLASSE> : l'attaquant seulement s'il est de la classe.
+      const targetClass = teamClassOf(target);
+      if (targetClass !== undefined) return { side: 'attacker', targetClass };
+      const targetElement = TEAM_ELEMENT_TARGETS[target];
+      if (targetElement !== undefined) return { side: 'attacker', targetElement };
+      return { reason: `cible ${target} — sélection d'équipe situationnelle, non attribuable` };
+    }
+    if (target === 'ME' || target === 'MY_TEAM') {
+      // Passif de fiche : versé par le moteur depuis `Monster.statPremium`.
+      if (added === undefined && statPremiumCovered(row)) return {};
+      if (DEFENDER_TYPES.has(row.type) || STAT_ENHANCE_TYPES.has(row.type))
+        return { side: 'defender' };
+      // Rangs EX de la Singularity : DoT subis réduits (§ 11).
+      if (added === 'rank' && row.type === 'BT_ENHANCE_ALL') return { side: 'defender' };
+      // EN COMBAT : un BT_STAT sur une stat que le rapport consomme côté cible
+      // devient une entrée (inputs.ts l'applique par l'identité § 16.1).
+      if ((rage || added !== undefined) && isStat && row.stat !== undefined) {
+        const read =
+          DEFENDER_STAT_CHANNEL.has(row.stat) ||
+          // Break : RES à 0, lue par le jet de pose des débuffs (§ 5).
+          (added === 'break' && row.stat === 'ST_BUFF_RESIST');
+        return read ? { side: 'defender' } : {}; // stat hors rapport (SPD…) : sans effet sur les dégâts reçus
+      }
+      // Break sans stat ni valeur : marqueur d'état, sans effet propre.
+      if (added === 'break' && row.type === 'BT_STAT') return {};
+      const known = UNRESOLVED_REASONS[row.type];
+      if (known !== undefined) return { reason: known };
+      if (row.type === 'BT_STAT')
+        return { reason: 'stat du défenseur — canal non consommé par le pipeline' };
+      return {}; // BT_DMG* sortants du boss : jamais calculés (§ 1)
+    }
+    return {};
+  };
+  const { side, reason: typeReason, targetClass, targetElement } = classify();
+  const conditionOk =
+    condition === undefined || ELEMENT_CONDITIONS.has(condition) || condition === 'OWNER_RAGE';
+  const reason =
+    typeReason ??
+    (side !== undefined && !conditionOk
+      ? `condition ${condition} non évaluable statiquement`
+      : undefined);
+  if (reason !== undefined) return { reason };
+  if (side === undefined) return {};
+  return {
+    entry: {
+      skillId,
+      buffId,
+      side,
+      buff: {
+        type: isStat ? 'BT_STAT' : row.type,
+        ...(row.stat !== undefined ? { stat: row.stat } : {}),
+        ...(row.applyingType !== undefined ? { applyingType: row.applyingType } : {}),
+        ...(row.value !== undefined ? { value: row.value } : {}),
+        // Buff VISIBLE et polarité : ce que lit le renfort ENHANCE (§ 14.1).
+        ...(row.tooltipId ? { tooltipId: row.tooltipId } : {}),
+        ...(isDebuffType(row.buffDebuffType) ? { debuff: true } : {}),
+      },
+      ...(condition !== undefined ? { condition } : {}),
+      ...(row.conditionValue !== undefined ? { conditionValue: row.conditionValue } : {}),
+      ...(targetClass !== undefined ? { targetClass } : {}),
+      ...(targetElement !== undefined ? { targetElement } : {}),
+      ...(rage ? { rage: true as const } : {}),
+      ...(added !== undefined ? { added } : {}),
+    },
+  };
+}
+
 /**
  * Stats ATTAQUANT que le pipeline consomme TOUJOURS pour un MONTANT : ATK
  * (facteurs § 8), CDMG (branche crit § 7.5), pierce/damage_boost (agrégats § 9).
@@ -258,83 +385,10 @@ export function staticBossPassives(
 
   const entries: BossPassiveEntry[] = [];
   const unresolved: BossPassivesStatic['unresolved'] = [];
-  // Une ligne de buff → entrée classée, ou raison, ou rien (hors périmètre).
-  // `rage` : ligne d'un skill d'ENRAGE — le canal de STAT défenseur s'ouvre
-  // (cf. DEFENDER_STAT_CHANNEL) et l'entrée est gatée par la coche enrage.
-  const feedRow = (
-    skillId: string,
-    buffId: string,
-    row: NonNullable<DamageBuffsData['buffs'][string]>[number],
-    rage: boolean,
-  ): void => {
-    const condition = row.conditionType;
-    const target = row.targetType ?? '';
-    // Classement par cible (cf. en-tête) : côté du scénario, ou raison de
-    // non-application quand le type est damage-pertinent sans chemin.
-    const classify = (): {
-      side?: BossPassiveEntry['side'];
-      reason?: string;
-      targetClass?: string;
-    } => {
-      if (target.startsWith('ENEMY_TEAM')) {
-        // Équipe du JOUEUR : seuls les canaux de stats § 16.1 (et leur
-        // renfort ENHANCE § 14.1) jouent sur les dégâts — soins/CP/boucliers
-        // sur l'équipe : hors périmètre.
-        if (row.type !== 'BT_STAT' && !STAT_ENHANCE_TYPES.has(row.type)) return {};
-        if (target === 'ENEMY_TEAM') return { side: 'attacker' };
-        // ENEMY_TEAM_<CLASSE> : l'attaquant seulement s'il est de la classe.
-        const targetClass = teamClassOf(target);
-        if (targetClass !== undefined) return { side: 'attacker', targetClass };
-        return { reason: `cible ${target} — sélection d'équipe situationnelle, non attribuable` };
-      }
-      if (target === 'ME' || target === 'MY_TEAM') {
-        // Passif de fiche : versé par le moteur depuis `Monster.statPremium`.
-        if (statPremiumCovered(row)) return {};
-        if (DEFENDER_TYPES.has(row.type) || STAT_ENHANCE_TYPES.has(row.type))
-          return { side: 'defender' };
-        // ENRAGE : un BT_STAT sur une stat que le rapport consomme côté cible
-        // devient une entrée (inputs.ts l'applique par l'identité § 16.1).
-        if (rage && row.type === 'BT_STAT' && row.stat !== undefined)
-          return DEFENDER_STAT_CHANNEL.has(row.stat) ? { side: 'defender' } : {}; // stat hors rapport (SPD…) : sans effet sur les dégâts reçus
-        const known = UNRESOLVED_REASONS[row.type];
-        if (known !== undefined) return { reason: known };
-        if (row.type === 'BT_STAT')
-          return { reason: 'stat du défenseur — canal non consommé par le pipeline' };
-        return {}; // BT_DMG* sortants du boss : jamais calculés (§ 1)
-      }
-      return {};
-    };
-    const { side, reason: typeReason, targetClass } = classify();
-    const conditionOk =
-      condition === undefined || ELEMENT_CONDITIONS.has(condition) || condition === 'OWNER_RAGE';
-    const reason =
-      typeReason ??
-      (side !== undefined && !conditionOk
-        ? `condition ${condition} non évaluable statiquement`
-        : undefined);
-    if (reason !== undefined) {
-      unresolved.push({ buffId, reason });
-      return;
-    }
-    if (side === undefined) return;
-    entries.push({
-      skillId,
-      buffId,
-      side,
-      buff: {
-        type: row.type,
-        ...(row.stat !== undefined ? { stat: row.stat } : {}),
-        ...(row.applyingType !== undefined ? { applyingType: row.applyingType } : {}),
-        ...(row.value !== undefined ? { value: row.value } : {}),
-        // Buff VISIBLE et polarité : ce que lit le renfort ENHANCE (§ 14.1).
-        ...(row.tooltipId ? { tooltipId: row.tooltipId } : {}),
-        ...(isDebuffType(row.buffDebuffType) ? { debuff: true } : {}),
-      },
-      ...(condition !== undefined ? { condition } : {}),
-      ...(row.conditionValue !== undefined ? { conditionValue: row.conditionValue } : {}),
-      ...(targetClass !== undefined ? { targetClass } : {}),
-      ...(rage ? { rage: true as const } : {}),
-    });
+  const feedRow = (skillId: string, buffId: string, row: BuffRow, rage: boolean): void => {
+    const { entry, reason } = classifyRow(skillId, buffId, row, { rage });
+    if (reason !== undefined) unresolved.push({ buffId, reason });
+    if (entry) entries.push(entry);
   };
   // Un même BuffID listé deux fois (ex. `guild_raid_common_10` dans le
   // passif 170057 des raids de guilde) ne fait qu'UNE instance sans
@@ -368,6 +422,40 @@ export function staticBossPassives(
       }
     }
   }
+  return { entries, unresolved };
+}
+
+/** Buffs de break COMMUNS (dégâts subis, esquive, RES) — ceux d'une cible sans
+ *  kit connu (saisie manuelle) ; un monstre porte les siens (`rage`). */
+export const COMMON_BREAK_BUFFS = ['BID_BREAK_1', 'BID_BREAK_2', 'BID_BREAK_3'];
+
+/**
+ * Les buffs que le CONTENU et le break ajoutent au kit (cf. en-tête) —
+ * `breakBuffIds` : ceux d'une cible EN BREAK, vide sinon. Une option absente de
+ * buffs.json est signalée, jamais tue. Les buffs d'un rang
+ * remplacent ceux du précédent (`CBuff`, recouvrement par type) : seules les
+ * options du rang CHOISI comptent, jamais la somme des rangs franchis.
+ */
+export function addedBossPassives(
+  breakBuffIds: readonly string[],
+  added: BossAddedBuffs | undefined,
+  buffs: DamageBuffsData,
+): BossPassivesStatic {
+  const entries: BossPassiveEntry[] = [];
+  const unresolved: BossPassivesStatic['unresolved'] = [];
+  const feed = (buffId: string, origin: AddedBuffOrigin): void => {
+    const rows = buffs.buffs[buffId];
+    if (!rows?.length) {
+      unresolved.push({ buffId, reason: 'buff absent des tables — contribution 0' });
+      return;
+    }
+    const { entry, reason } = classifyRow(origin, buffId, rows[0], { added: origin });
+    if (reason !== undefined) unresolved.push({ buffId, reason });
+    if (entry) entries.push(entry);
+  };
+  for (const id of added?.rankOptions ?? []) feed(id, 'rank');
+  if (added?.exBuff !== undefined) feed(added.exBuff, 'ex_buff');
+  for (const id of breakBuffIds) feed(id, 'break');
   return { entries, unresolved };
 }
 
@@ -422,6 +510,8 @@ export interface BossPassiveContext extends ElementConditionContext {
   attackerClass?: string;
   /** Boss déclaré enragé (coche, z `en`). */
   enraged?: boolean;
+  /** Cible déclarée en break (coche, z `bk`). */
+  broken?: boolean;
 }
 
 /** Un passif de boss est-il actif sur ce coup ? `OWNER_RAGE` et les buffs
@@ -429,23 +519,48 @@ export interface BossPassiveContext extends ElementConditionContext {
  *  élémentaires n'arrive pas ici (unresolved) — jamais « active par défaut ». */
 export function bossPassiveActive(e: BossPassiveEntry, ctx: BossPassiveContext): boolean {
   if (e.rage === true && ctx.enraged !== true) return false;
+  if (e.targetElement !== undefined && e.targetElement !== ctx.attackerElement) return false;
   if (e.targetClass !== undefined && e.targetClass !== ctx.attackerClass) return false;
   if (e.condition === undefined) return true;
   if (e.condition === 'OWNER_RAGE') return ctx.enraged === true;
   return elementConditionMet(e.condition, e.conditionValue, ctx, 'defender') ?? false;
 }
 
-/** Les passifs ÉVALUÉS contre le scénario (éléments, classe, enrage,
- *  supériorité forcée GLOBALE de l'attaquant) — la réévaluation par coup
- *  (supériorité forcée d'un seul skill) est faite par inputs.ts. */
+/**
+ * Les passifs ÉVALUÉS contre le scénario (éléments, classe, enrage, break,
+ * supériorité forcée GLOBALE de l'attaquant) — la réévaluation par coup
+ * (supériorité forcée d'un seul skill) est faite par inputs.ts. Les buffs
+ * ajoutés au kit suivent ceux du kit : l'index des entrées de
+ * `staticBossPassives` reste celui des chips de l'UI.
+ */
 export function resolveBossPassives(
   monsterId: string,
   targets: DamageTargetsData,
   buffs: DamageBuffsData,
   ctx: BossPassiveContext,
+  added?: BossAddedBuffs,
 ): BossPassivesInfo | undefined {
   const stat = staticBossPassives(monsterId, targets, buffs);
   if (!stat) return undefined;
+  const more = addedBossPassives(
+    ctx.broken === true ? (targets.targets[monsterId]?.rage?.breakBuffIds ?? []) : [],
+    added,
+    buffs,
+  );
+  return evaluateBossPassives(
+    {
+      entries: [...stat.entries, ...more.entries],
+      unresolved: [...stat.unresolved, ...more.unresolved],
+    },
+    ctx,
+  );
+}
+
+/** Entrées statiques → entrées évaluées contre le scénario. */
+export function evaluateBossPassives(
+  stat: BossPassivesStatic,
+  ctx: BossPassiveContext,
+): BossPassivesInfo {
   return {
     entries: stat.entries.map((e) => ({ ...e, active: bossPassiveActive(e, ctx) })),
     unresolved: stat.unresolved,

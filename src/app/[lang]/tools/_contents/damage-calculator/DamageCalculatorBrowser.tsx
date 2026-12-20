@@ -51,6 +51,7 @@ import {
 } from '@/lib/damage/inputs';
 import { STAT_ENHANCE_TYPES } from '@/lib/damage/aggregate';
 import { BASE_AMOUNT_STATS } from '@/lib/damage/passives';
+import { pickExBuff } from '@/lib/damage/singularity';
 import { conditionBuffRef } from '@/lib/damage/gear';
 import { ENGINE_GAME_VERSION, type DamageBranch, type DamageFixture } from '@/lib/damage/harness';
 import dynamic from 'next/dynamic';
@@ -122,6 +123,8 @@ export function DamageCalculatorBrowser({
   effectRefs,
   lang,
   labels: L,
+  rankOptions,
+  exBuffLabels,
 }: Props) {
   const [tab, setTab] = useState<'calc' | 'settings'>('calc');
   // Feedback du bouton « copier le lien » (l'URL porte déjà tout le scénario).
@@ -191,6 +194,8 @@ export function DamageCalculatorBrowser({
     setTgtBroken,
     tgtEnraged,
     setTgtEnraged,
+    exBuff,
+    setExBuff,
     tgtHpPct,
     setTgtHpPct,
     targetsHit,
@@ -342,6 +347,7 @@ export function DamageCalculatorBrowser({
       talismans,
       talismanMains,
       targets,
+      rankOptions,
     });
 
   // Entrées + rapport du scénario COURANT — recalculés au rendu (quelques ms
@@ -1356,6 +1362,25 @@ export function DamageCalculatorBrowser({
                             </select>
                           </label>
                         )
+                      )}
+                      {spawn?.ex && (
+                        <label className="block space-y-1">
+                          <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                            {L.target.exBuff}
+                          </span>
+                          <select
+                            value={pickExBuff(spawn.ex, exBuff ?? undefined) ?? ''}
+                            onChange={(e) => setExBuff(e.target.value || null)}
+                            className={SELECT_CLASS}
+                          >
+                            {spawn.ex.default === undefined && <option value="">—</option>}
+                            {spawn.ex.options.map((o) => (
+                              <option key={o} value={o}>
+                                {exBuffLabels[o] ?? o}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
                       )}
                       <AdvLinkedNote target={target} label={L.target.advLinked} />
                       {spawn && (

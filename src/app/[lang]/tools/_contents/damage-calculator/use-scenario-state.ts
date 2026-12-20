@@ -91,6 +91,8 @@ export function useScenarioState({
   // actifs (moteur passives.ts) — coche visible quand le preset a un skill
   // d'enrage (`hasRage`), jamais deviné.
   const [tgtEnraged, setTgtEnraged] = useState(false);
+  // EX Buff CHOISI (z `xb`, Dimensional Singularity) — absent = celui du boss.
+  const [exBuff, setExBuff] = useState<string | null>(null);
   // PV actuels de la cible (%) — skills qui tapent sur PV max/actuels/manquants.
   const [tgtHpPct, setTgtHpPct] = useState('100');
   const [targetsHit, setTargetsHit] = useState(1);
@@ -164,6 +166,7 @@ export function useScenarioState({
     setTgtBoss(false);
     setTgtBroken(false);
     setTgtEnraged(false);
+    setExBuff(null);
     setTgtGuildBuff(false);
     setTgtTitleBuff(false);
     setTgtHpPct('100');
@@ -256,6 +259,7 @@ export function useScenarioState({
     if (st.tb) setTgtBoss(true);
     if (st.bk) setTgtBroken(true);
     if (st.en) setTgtEnraged(true);
+    if (typeof st.xb === 'string') setExBuff(st.xb);
     if (st.gb) setTgtGuildBuff(true);
     if (st.pb) setTgtTitleBuff(true);
     if (typeof st.th === 'string') setTgtHpPct(st.th);
@@ -410,6 +414,7 @@ export function useScenarioState({
     if (tgtBoss) z.tb = 1;
     if (tgtBroken) z.bk = 1;
     if (tgtEnraged) z.en = 1;
+    if (exBuff && z.ti) z.xb = exBuff;
     if (tgtGuildBuff) z.gb = 1;
     if (tgtTitleBuff) z.pb = 1;
     if (tgtHpPct !== '100') z.th = tgtHpPct;
@@ -517,7 +522,11 @@ export function useScenarioState({
     targetTab,
     setTargetTab,
     targetId,
-    setTargetId,
+    // Changer de cible rend l'EX Buff à celui du nouveau boss.
+    setTargetId: (id: string | null) => {
+      setTargetId(id);
+      setExBuff(null);
+    },
     spawnIdx,
     setSpawnIdx,
     tgtElement,
@@ -534,6 +543,8 @@ export function useScenarioState({
     setTgtBroken,
     tgtEnraged,
     setTgtEnraged,
+    exBuff,
+    setExBuff,
     tgtHpPct,
     setTgtHpPct,
     targetsHit,

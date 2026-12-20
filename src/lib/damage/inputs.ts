@@ -53,6 +53,10 @@ import {
   elementConditionMet,
   isForcedSensitiveCondition,
   resolveBossPassives,
+  addedBossPassives,
+  COMMON_BREAK_BUFFS,
+  evaluateBossPassives,
+  type BossAddedBuffs,
   type BossPassiveContext,
   type BossPassivesInfo,
 } from './passives';
@@ -272,6 +276,8 @@ export interface DataTarget {
   id: string;
   element: string;
   skills: { slot: number; id: string }[];
+  /** `breakBuffIds` : buffs que la cible porte tant qu'elle est en break. */
+  rage?: { breakBuffIds?: string[] };
 }
 
 export interface DamageTargetsData {
@@ -717,7 +723,8 @@ export interface TargetBuildInput {
   /** Cible boss (presets : toujours vrai). */
   boss?: boolean;
   /** Cible en BREAK (jauge détruite) — contexte § 9.1 (BT_DMG_TARGET_BREAK :
-   *  Rogue's Charm +10, set Pulverization, EE…). */
+   *  Rogue's Charm +10, set Pulverization, EE…) et buffs de break de la cible
+   *  (`breakBuffIds` : dégâts subis, RES). */
   broken?: boolean;
   /** PV actuels en % (défaut 100). */
   hpPct?: number;
@@ -727,6 +734,11 @@ export interface TargetBuildInput {
   mode?: string;
   /** ID de MONSTRE du preset — active ses passifs de boss (passives.ts). */
   monsterId?: string;
+  /** Options du RANG choisi (ids de buffs.json, `DungeonRank.options`) —
+   *  Dimensional Singularity, cf. singularity.ts. */
+  rankOptions?: string[];
+  /** EX Buff actif (id de buffs.json) — Dimensional Singularity. */
+  exBuff?: string;
   /** Coche MANUELLE « buff de guilde actif » (cible sans mode connu). */
   guildBuffOn?: boolean;
   /** Coche MANUELLE « buff de titre actif » (cible sans mode connu). */
@@ -1003,11 +1015,16 @@ export function buildDamageReport(
     defenderElement,
     ...(char.class !== undefined ? { attackerClass: char.class } : {}),
     enraged: target.enraged === true,
+    broken: target.broken === true,
+  };
+  const added: BossAddedBuffs = {
+    ...(target.rankOptions ? { rankOptions: target.rankOptions } : {}),
+    ...(target.exBuff !== undefined ? { exBuff: target.exBuff } : {}),
   };
   let bossPassives: BossPassivesInfo | undefined;
   if (target.monsterId !== undefined) {
     bossPassives = data.targets
-      ? resolveBossPassives(target.monsterId, data.targets, data.buffs, bossCtx)
+      ? resolveBossPassives(target.monsterId, data.targets, data.buffs, bossCtx, added)
       : undefined;
     bossPassives ??= {
       entries: [],
@@ -1021,6 +1038,12 @@ export function buildDamageReport(
       ],
     };
   }
+  // Cible MANUELLE en break : son kit est inconnu, les buffs communs jouent.
+  if (target.monsterId === undefined && target.broken === true)
+    bossPassives = evaluateBossPassives(
+      addedBossPassives(COMMON_BREAK_BUFFS, undefined, data.buffs),
+      bossCtx,
+    );
   const passiveBuffs = (side: 'attacker' | 'defender'): ActiveBuff[] =>
     (bossPassives?.entries ?? [])
       // Les BT_STAT défenseur (enrage) ne passent PAS en buff de scénario :
