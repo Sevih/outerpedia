@@ -369,3 +369,75 @@ describe('buffs que le jeu compte sans icône', () => {
     expect(s3('60000010') - s3()).toBe(200);
   });
 });
+
+describe('buffs cachés à condition (inventaire datagen du 20/12/2026)', () => {
+  const PRIEST = '2000009';
+  const DEFENDER = '2000001';
+  const run = (
+    id: string,
+    tgt: { boss?: boolean; monsterId?: string } = { boss: true },
+    allies?: string[],
+  ) =>
+    buildDamageReport(
+      {
+        id,
+        level: 120,
+        affinityLevel: 0,
+        codexLevel: 0,
+        skillLevels: {},
+        sheet: { atk: 10000, hp: 50000 },
+        ...(allies ? { allies: allies.map((a) => ({ id: a })) } : {}),
+      },
+      { element: 'fire', stats: { def: 2000 }, ...tgt },
+      data,
+    );
+  const hidden = (r: ReturnType<typeof run>) => [
+    ...(r.kitPassives?.hiddenBuffs ?? []),
+    ...(r.allyPassives?.hiddenBuffs ?? []),
+  ];
+  const hints = (r: ReturnType<typeof run>) => (r.hiddenBuffHints ?? []).map((h) => h.when);
+
+  it('Rhona : posé en passif sans tester sa condition, compté contre tout le monde', () => {
+    expect(hidden(run('2000008'))).toContain('2000008_3_4');
+    expect(hidden(run('2000008', { boss: false }))).toContain('2000008_3_4');
+  });
+
+  it('Ryu Lion : un buff à toute l’équipe, qu’il attaque ou soit allié ; un de plus après une attaque sur un boss', () => {
+    expect(hidden(run('2000097'))).toEqual(expect.arrayContaining(['2000097_2_4']));
+    expect(hidden(run('2000097'))).not.toContain('2000097_2_5');
+    expect(hidden(run('2000114', { boss: true }, ['2000097']))).toContain('2000097_2_4');
+    expect(hints(run('2000097'))).toEqual(['after_attack']);
+    expect(hints(run('2000097', { boss: false }))).toEqual([]);
+  });
+
+  it('Heatwave Cop Delta : un permanent, un de plus après une attaque sur un boss', () => {
+    expect(hidden(run('2000121'))).toContain('2000121_2_1');
+    expect(hints(run('2000121'))).toEqual(['after_attack']);
+  });
+
+  it('Demiurge Delta : aux Priests de l’équipe, lui compris, jamais aux autres classes', () => {
+    expect(hidden(run('2000100'))).toContain('trancendent_8_2000100_3_2');
+    expect(hidden(run(PRIEST, { boss: true }, ['2000100']))).toContain('trancendent_8_2000100_3_2');
+    expect(hidden(run('2000114', { boss: true }, ['2000100']))).not.toContain(
+      'trancendent_8_2000100_3_2',
+    );
+  });
+
+  it('Summer Knight’s Dream Ember : pendant un ultime lancé avec la ressource pleine, signalé', () => {
+    const h = run('2000106').hiddenBuffHints ?? [];
+    expect(h).toEqual([
+      { buffId: '2000106_3_2', when: 'full_resource', callers: ['SKT_ULTIMATE'] },
+    ]);
+  });
+
+  it('Monad Iota : posé au spawn, compté', () => {
+    expect(hidden(run('2000111'))).toContain('trancendent_8_2000111_2');
+  });
+
+  it('Planet Purification Unit : signalé pour un Defender seulement', () => {
+    expect(hints(run(DEFENDER, { boss: true, monsterId: '60000002' }))).toContain('boss_skill');
+    expect(hints(run('2000114', { boss: true, monsterId: '60000002' }))).not.toContain(
+      'boss_skill',
+    );
+  });
+});

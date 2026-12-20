@@ -786,6 +786,12 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.punishments':
     '降低本次伤害的目标惩戒数（每个−30%：仅限回合开始时施加的2回合惩戒）',
   'tools.damage-calculator.context.counter_attack': '此S1为反击（其施加的惩戒尚不计入）',
+  'tools.damage-calculator.context.hidden_after_attack':
+    '对首领第二次攻击起，「攻击方增益数」+1：保留到下一个技能的隐藏增益',
+  'tools.damage-calculator.context.hidden_full_resource':
+    '资源满时施放的必杀技，「攻击方增益数」+1：隐藏增益',
+  'tools.damage-calculator.context.hidden_boss_skill':
+    '首领使用技能后，「攻击方增益数」+1：首领施加给防御型队友的隐藏增益',
   'tools.damage-calculator.context.fallen_allies': '死亡的友军与空位数',
   'tools.damage-calculator.context.kills': '击败敌人的回合数',
   'tools.damage-calculator.context.tgt_buffs': '目标增益数',

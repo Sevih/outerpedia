@@ -2235,6 +2235,20 @@ export function DamageCalculatorBrowser({
                           />
                         </label>
                       ))}
+                      {/* Buffs sans icône que le jeu compte après une action
+                        que le scénario ne connaît pas : à ajouter soi-même. */}
+                      {counterInputs.some((c) => c.type === 'BT_DMG_OWNER_BUFF') &&
+                        [...new Set((report?.hiddenBuffHints ?? []).map((h) => h.when))].map(
+                          (when) => (
+                            <p key={when} className="text-content-subtle text-2xs">
+                              {when === 'after_attack'
+                                ? L.context.hiddenAfterAttack
+                                : when === 'full_resource'
+                                  ? L.context.hiddenFullResource
+                                  : L.context.hiddenBossSkill}
+                            </p>
+                          ),
+                        )}
                       {/* Contre-attaque (z `ca`) : le Punishment qu'elle pose
                         au début ne compte pas encore (mesuré contre Urd) —
                         visible avec le compteur de Punishments. */}

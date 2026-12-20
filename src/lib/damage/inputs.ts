@@ -53,6 +53,7 @@ import {
   resolveQuirkPassives,
   type GearDynamicEntry,
   type GearPassivesInfo,
+  type HiddenBuffHint,
   type FightFacts,
   RESOURCE_TYPE,
   SKILL_RANGE_SWITCHES,
@@ -71,6 +72,7 @@ import {
   type BossAddedBuffs,
   type BossPassiveContext,
   type BossPassivesInfo,
+  TEAM_CLASS_TARGETS,
 } from './passives';
 import {
   buildDotLine,
@@ -229,6 +231,8 @@ export interface DataBuffLevel {
   /** `IsTypeOverlap` — coexiste avec un buff du même type et d'un autre
    *  `BuffID` ; sinon il le remplace (`heldRankOptions`, singularity.ts). */
   isTypeOverlap?: boolean;
+  /** `BuffRemoveType` (`ON_SKILL_FINISH`, `ON_TURN_END`…). */
+  removeType?: string;
   /** Compté par le jeu comme buff ou débuff, mais sans icône en combat. */
   noIcon?: true;
   /** Pose sans jet de résistance § 5 si `isIgnoreResist` (dont
@@ -980,6 +984,9 @@ export interface DamageReportResult {
    *  atteignent l'attaquant + auras `ENEMY*`) — présent dès qu'un allié est
    *  déclaré ; chaque entrée porte son `ally` (id du personnage). */
   allyPassives?: GearPassivesInfo;
+  /** Buffs sans icône de l'attaquant que le jeu compte après une action que
+   *  le scénario ne connaît pas : la consigne des compteurs les nomme. */
+  hiddenBuffHints?: HiddenBuffHint[];
 }
 
 // ── Construction ─────────────────────────────────────────────────────────────
@@ -1452,6 +1459,7 @@ export function buildDamageReport(
         allyPassives.entries.push(...i.entries.map((e) => ({ ...e, ally: al.id })));
         allyPassives.dynamic.push(...i.dynamic.map((e) => ({ ...e, ally: al.id })));
         allyPassives.unresolved.push(...i.unresolved.map((e) => ({ ...e, ally: al.id })));
+        if (i.hiddenBuffs?.length) (allyPassives.hiddenBuffs ??= []).push(...i.hiddenBuffs);
       }
     }
     // NON-CUMUL des mains de talisman (MESURÉ, Sevih 24/08/2026) : par stat,
@@ -1893,12 +1901,36 @@ export function buildDamageReport(
             (r.tooltipId ?? 0) > 0 &&
             r.buffDebuffType === 'BUFF' &&
             r.targetType === 'ME' &&
-            r.createType === 'PASSIVE' &&
-            r.conditionType === undefined,
+            // Posé sans tester sa condition (`CBuff` l. 197).
+            (r.createType === 'PASSIVE' || r.createType === 'ON_SPAWN'),
         ),
       );
     }),
   ).size;
+  // Buff sans icône que la cible pose sur notre équipe à son premier skill et
+  // garde tout le combat (Planet Purification Unit, sur nos Defenders) : le
+  // scénario ne sait pas si elle a déjà joué, la consigne le nomme.
+  const bossHiddenHints: HiddenBuffHint[] = (tgtKit?.skills ?? []).flatMap((ref) =>
+    (data.targets?.skills[ref.id]?.levels[0]?.buffIds ?? []).flatMap((buffId) =>
+      (data.buffs.buffs[buffId] ?? []).some((r) => {
+        const cls = TEAM_CLASS_TARGETS[(r.targetType ?? '').replace('ENEMY_TEAM', 'MY_TEAM')];
+        return (
+          r.noIcon === true &&
+          (r.tooltipId ?? 0) > 0 &&
+          r.buffDebuffType === 'BUFF' &&
+          r.createType === 'SKILL_START' &&
+          r.turnDuration === -1 &&
+          (r.targetType === 'ENEMY_TEAM' || (cls !== undefined && cls === char.class))
+        );
+      })
+        ? [{ buffId, when: 'boss_skill' as const }]
+        : [],
+    ),
+  );
+  const hiddenBuffHints = [
+    ...gatedInfos().flatMap((i) => i?.hiddenBuffHints ?? []),
+    ...bossHiddenHints,
+  ].filter((h, i, all) => all.findIndex((o) => o.buffId === h.buffId) === i);
   const ownBuffCount =
     (attacker.buffCount ?? 0) + new Set(gatedInfos().flatMap((i) => i?.hiddenBuffs ?? [])).size;
   const attackerMaxHP = combatStats.hp ?? 0;
@@ -2351,5 +2383,6 @@ export function buildDamageReport(
     ...(quirkPassives ? { quirkPassives } : {}),
     ...(chaosPassives ? { chaosPassives } : {}),
     ...(allyPassives ? { allyPassives } : {}),
+    ...(hiddenBuffHints.length ? { hiddenBuffHints } : {}),
   };
 }

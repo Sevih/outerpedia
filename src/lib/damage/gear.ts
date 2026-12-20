@@ -217,10 +217,23 @@ export interface GearPremiumEntry {
   valueRate: number;
 }
 
+export interface HiddenBuffHint {
+  buffId: string;
+  /** `after_attack` : après une attaque sur un boss, jusqu'au skill suivant ;
+   *  `full_resource` : skill lancé avec la ressource pleine ; `boss_skill` :
+   *  posé par la cible dès son premier skill. */
+  when: 'after_attack' | 'full_resource' | 'boss_skill';
+  /** Skills qui le portent (absent = tous). */
+  callers?: string[];
+}
+
 export interface GearPassivesInfo {
   /** Buffs permanents du porteur que le jeu COMPTE (`GetBuffCount`) sans leur
    *  donner d'icône : le joueur ne peut pas les voir, donc pas les saisir. */
   hiddenBuffs?: string[];
+  /** Buffs sans icône que le jeu compte, mais seulement après une action que
+   *  le scénario ne connaît pas : la consigne les nomme, le joueur les compte. */
+  hiddenBuffHints?: HiddenBuffHint[];
   /** Premiums que le porteur donne à toute l'équipe (`MY_TEAM`) : déjà dans sa
    *  fiche, mais que la Gift Infusion lui compte deux fois. */
   teamPremium?: { sourceId: string; buffId: string; row: DataBuffLevel }[];
@@ -575,15 +588,6 @@ function toActiveBuff(row: DataBuffLevel, buffId: string): ActiveBuff {
   };
 }
 
-/** Poses permanentes dès l'entrée en combat : un buff sans icône ainsi posé
- *  est compté par le jeu (`GetBuffCount`) sans que le joueur le voie. */
-const HIDDEN_CREATE_TYPES: ReadonlySet<string> = new Set([
-  'PASSIVE',
-  'PASSIVE2',
-  'ON_SPAWN',
-  'ON_SPAWN2',
-]);
-
 /** Collecteur partagé équipement/kit : classe et range les lignes de buff.
  *  `metConditions` : buffIds dont la condition d'ÉTAT est déclarée remplie
  *  par le scénario (z `cs`) — consommé par la branche `stateful`. */
@@ -642,18 +646,53 @@ export function makeCollector(
       ? TEAM_ELEMENT_TARGETS[tableRow.targetType.replace('MY_TEAM', 'ENEMY_TEAM')]
       : undefined;
     if (toElement !== undefined && toElement !== attackerElement) return;
-    // `GetBuffCount` compte tout effet non neutre à ToolTipID, icône ou non ;
-    // posé au spawn (Monad Iota) comme en passif.
-    if (
-      tableRow.noIcon &&
-      (tableRow.tooltipId ?? 0) > 0 &&
-      !allyReceiver &&
-      HIDDEN_CREATE_TYPES.has(tableRow.createType ?? '') &&
-      tableRow.targetType === 'ME' &&
-      tableRow.conditionType === undefined &&
-      tableRow.buffDebuffType === 'BUFF'
-    )
-      (info.hiddenBuffs ??= []).push(buffId);
+    // `GetBuffCount` compte tout effet non neutre à ToolTipID, icône ou non.
+    // Un PASSIVE ou un ON_SPAWN se pose sans tester sa condition (`CBuff`
+    // l. 197) : Rhona (TARGET_IS_BOSS), Ryu Lion (OWNER_ELEMENT) l'ont toujours.
+    if (tableRow.noIcon && (tableRow.tooltipId ?? 0) > 0 && tableRow.buffDebuffType === 'BUFF') {
+      const tgt = tableRow.targetType ?? '';
+      const cls = TEAM_CLASS_TARGETS[tgt];
+      const receiverClass = allyReceiver ? allyReceiver.class : wearerClass;
+      const reaches =
+        (!allyReceiver && tgt === 'ME') ||
+        tgt === 'MY_TEAM' ||
+        (allyReceiver !== undefined && tgt === 'MY_TEAM_WITHOUT_ME') ||
+        (cls !== undefined && receiverClass === cls);
+      const ct0 = tableRow.createType ?? '';
+      if (reaches && (ct0 === 'PASSIVE' || ct0 === 'ON_SPAWN'))
+        (info.hiddenBuffs ??= []).push(buffId);
+      else if (
+        reaches &&
+        (ct0 === 'PASSIVE2' || ct0 === 'ON_SPAWN2') &&
+        tableRow.conditionType === undefined
+      )
+        (info.hiddenBuffs ??= []).push(buffId);
+      // Posé à la fin d'une attaque sur un boss, retiré à la fin du skill
+      // suivant (Ryu Lion, Heatwave Cop Delta) : présent dès la deuxième
+      // attaque, ce que le scénario ne sait pas.
+      else if (
+        !allyReceiver &&
+        tgt === 'ME' &&
+        ct0 === 'SKILL_FINISH' &&
+        tableRow.removeType === 'ON_SKILL_FINISH' &&
+        tableRow.conditionType === 'TARGET_IS_BOSS' &&
+        (tableRow.conditionValue === 1) === (fight?.isBoss === true)
+      )
+        (info.hiddenBuffHints ??= []).push({ buffId, when: 'after_attack' });
+      // Posé au lancement d'un skill, sous la ressource pleine (Summer
+      // Knight's Dream Ember, ultime).
+      else if (
+        !allyReceiver &&
+        tgt === 'ME' &&
+        ct0 === 'SKILL_START' &&
+        tableRow.conditionType === 'OWNER_RESOURCE'
+      )
+        (info.hiddenBuffHints ??= []).push({
+          buffId,
+          when: 'full_resource',
+          callers: (tableRow.callerSkillType ?? 'SKT_ALL').split(','),
+        });
+    }
     // Ressource propre du porteur : `BT_STACK_STAT` vaut stat × stacks
     // (`CBuff.RefreshStackStat`), `CASTER_STACK_OVER` se lit sur le même compte.
     // Sans seuil dans la donnée (`conditionValue2`), le plafond de la ressource.

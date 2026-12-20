@@ -810,6 +810,12 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.punishments':
     'このダメージを下げる対象の裁きの数（1つにつき−30%：ターン開始時に付与された2ターンのもののみ）',
   'tools.damage-calculator.context.counter_attack': 'このS1は反撃（付与する裁きはまだ数えない）',
+  'tools.damage-calculator.context.hidden_after_attack':
+    'ボスへの2回目の攻撃から「攻撃側のバフ数」+1：次のスキルまで残る隠しバフ',
+  'tools.damage-calculator.context.hidden_full_resource':
+    'リソース最大で使う必殺スキルでは「攻撃側のバフ数」+1：隠しバフ',
+  'tools.damage-calculator.context.hidden_boss_skill':
+    'ボスがスキルを使った後は「攻撃側のバフ数」+1：ボスが防御型の味方に付与する隠しバフ',
   'tools.damage-calculator.context.fallen_allies': '倒れた味方と空き枠の数',
   'tools.damage-calculator.context.kills': '敵を倒したターン数',
   'tools.damage-calculator.context.tgt_buffs': '対象のバフ数',

@@ -496,6 +496,10 @@ export interface DcLabels {
     punishments: string;
     /** Coche « ce coup est une Contre-attaque » (z `ca`). */
     counterAttack: string;
+    /** Buffs cachés à compter soi-même, par cas (`HiddenBuffHint.when`). */
+    hiddenAfterAttack: string;
+    hiddenFullResource: string;
+    hiddenBossSkill: string;
     /** Gabarits des conditions à buff RÉFÉRENCÉ (placeholder `{buff}` → tag
      *  inline icône + nom) — « Target has {buff} » (Sevih 22/08/2026). */
     condsRef: Record<string, string>;

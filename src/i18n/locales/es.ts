@@ -836,6 +836,12 @@ const es: Record<TranslationKey, string> = {
     'Castigos del objetivo que reducen este golpe (−30 % cada uno: solo los de 2 turnos aplicados al inicio del turno)',
   'tools.damage-calculator.context.counter_attack':
     'Este S1 es un Contraataque (el Castigo que aplica aún no cuenta)',
+  'tools.damage-calculator.context.hidden_after_attack':
+    '+1 a «Bonos en el atacante» desde su segundo ataque a un jefe: un bono oculto que conserva hasta su siguiente habilidad',
+  'tools.damage-calculator.context.hidden_full_resource':
+    '+1 a «Bonos en el atacante» en una habilidad definitiva usada con el recurso lleno: un bono oculto',
+  'tools.damage-calculator.context.hidden_boss_skill':
+    '+1 a «Bonos en el atacante» en cuanto el jefe ha usado una habilidad: un bono oculto que pone a tus Defensores',
   'tools.damage-calculator.context.fallen_allies': 'Aliados caídos o puestos vacíos',
   'tools.damage-calculator.context.kills': 'Turnos terminados con una baja',
   'tools.damage-calculator.context.tgt_buffs': 'Bonos en el objetivo',

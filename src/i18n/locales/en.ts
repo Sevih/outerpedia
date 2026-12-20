@@ -830,6 +830,12 @@ const en = {
     'Target’s Punishments cutting this hit (−30% each: only the 2-turn ones placed at the start of a turn)',
   'tools.damage-calculator.context.counter_attack':
     'This S1 is a Counterattack (the Punishment it places doesn’t count yet)',
+  'tools.damage-calculator.context.hidden_after_attack':
+    '+1 to “Buffs on the attacker” from its second attack on a boss: a hidden buff it keeps until its next skill',
+  'tools.damage-calculator.context.hidden_full_resource':
+    '+1 to “Buffs on the attacker” for an ultimate used at full resource: a hidden buff',
+  'tools.damage-calculator.context.hidden_boss_skill':
+    '+1 to “Buffs on the attacker” once the boss has used a skill: a hidden buff it places on your Defenders',
   'tools.damage-calculator.context.fallen_allies': 'Dead allies or empty slots',
   'tools.damage-calculator.context.kills': 'Turns ended with a kill',
   'tools.damage-calculator.context.tgt_buffs': 'Buffs on the target',

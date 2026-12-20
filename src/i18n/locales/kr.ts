@@ -800,6 +800,12 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.punishments':
     '이 피해를 줄이는 대상의 응징 수 (하나당 −30%: 턴 시작 시 부여된 2턴짜리만)',
   'tools.damage-calculator.context.counter_attack': '이 S1은 반격 (부여하는 응징은 아직 세지 않음)',
+  'tools.damage-calculator.context.hidden_after_attack':
+    '보스에 대한 두 번째 공격부터 「공격자의 버프 수」 +1: 다음 스킬까지 유지되는 숨은 버프',
+  'tools.damage-calculator.context.hidden_full_resource':
+    '자원이 가득 찬 상태로 쓰는 필살기에서 「공격자의 버프 수」 +1: 숨은 버프',
+  'tools.damage-calculator.context.hidden_boss_skill':
+    '보스가 스킬을 사용한 뒤로 「공격자의 버프 수」 +1: 보스가 방어형 아군에게 부여하는 숨은 버프',
   'tools.damage-calculator.context.fallen_allies': '사망한 아군과 빈자리 수',
   'tools.damage-calculator.context.kills': '적을 처치한 턴 수',
   'tools.damage-calculator.context.tgt_buffs': '대상의 버프 수',
