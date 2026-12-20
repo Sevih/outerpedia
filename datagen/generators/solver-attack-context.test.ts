@@ -23,6 +23,7 @@ interface Kit {
   bestSkill?: { slot: string; burst?: number };
   rotation?: { uses: Record<string, number>; factors: Record<string, number> };
   attackRange?: Record<string, string>;
+  kitDmg?: { id: string; value: number; per?: string }[];
 }
 type Heroes = Record<string, Kit & { form?: Kit & { id: string } }>;
 const heroes = load<Heroes>('characters.json', (d) => Object.values(d).some((h) => h.attackRange));
@@ -61,6 +62,24 @@ describe.skipIf(!heroes)('solver — portée des attaques et forme de combat', (
     expect(heroes!['2000119'].form?.attackRange?.S3).toBe('ALL');
   });
 });
+
+// Mesuré le 20/12/2026 (Harshna, Dimensional Singularity) : + 150 % seule en combat.
+const withPer = load<Heroes>('characters.json', (d) =>
+  Object.values(d).some((h) => h.form?.kitDmg?.some((k) => k.per)),
+);
+it.skipIf(!withPer)(
+  'Demiurge Luna en Polar Night : + 50 % par allié manquant, et là seulement',
+  () => {
+    const luna = withPer!['2000119'];
+    expect(luna.form?.kitDmg).toContainEqual({
+      id: '2000120_2_2',
+      value: 500,
+      per: 'missing_ally',
+    });
+    const per = Object.entries(withPer!).filter(([, h]) => h.kitDmg?.some((k) => k.per));
+    expect(per).toEqual([]);
+  },
+);
 
 type Modules = Record<
   string,

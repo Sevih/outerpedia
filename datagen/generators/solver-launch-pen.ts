@@ -55,6 +55,8 @@ export interface LaunchPenTarget {
 export interface LaunchPen {
   id: string;
   value: number;
+  /** `kitDmg` seulement : `value` vaut pour UN allié manquant, place vide comprise. */
+  per?: 'missing_ally';
   skills?: LaunchSkill[];
   shared?: true;
   target?: LaunchPenTarget;
@@ -85,6 +87,8 @@ const IRREGULAR_MARK = 4089002;
  * héros dans la même équipe.
  */
 const DELTA_WITH_RYU_LION = 2300121;
+/** Marqueurs de Demiurge Luna, White Night et Polar Night : l'id du kit qui joue. */
+const LUNA_FORMS = new Set([2000119, 2000120]);
 /** `STAT_TYPE` comparés (`GetStatValue` : les PV y sont les PV MAX). */
 const COMPARED_STATS: Record<number, string> = { 1: 'Max Health', 3: 'Speed', 5: 'Defense' };
 
@@ -94,6 +98,9 @@ export interface LaunchPenTables {
   groups: Map<string, BuffGroup>;
   effectName: (tooltipId: string) => string;
 }
+
+/** Le kit lu : celui du héros, ou de sa forme de combat. */
+export type LaunchHero = Pick<DamageCharacter, 'class' | 'element'> & { id?: string };
 
 export type Gate = Pick<LaunchPen, 'target' | 'state'>;
 
@@ -107,6 +114,8 @@ export interface LaunchBonusKind {
   check(b: Row): void;
   /** Condition que porte le type lui-même (`BT_DMG_TO_BOSS`). */
   gate(b: Row): Gate;
+  /** Ce qui multiplie la valeur. */
+  per?(b: Row): LaunchPen['per'];
   /** L'effet n'a pas de valeur (avantage d'élément forcé). */
   valueless?: true;
 }
@@ -124,11 +133,7 @@ const PEN: LaunchBonusKind = {
 };
 
 /** Condition d'une ligne ; `false` = jamais vraie pour ce héros. */
-function gateOf(
-  b: Row,
-  hero: { class: string; element: string },
-  effectName: (id: string) => string,
-): Gate | false {
+function gateOf(b: Row, hero: LaunchHero, effectName: (id: string) => string): Gate | false {
   const condition = b.BuffConditionType || 'NONE';
   const value = num(b.BuffConditionValue);
   const state = (key: string, vars: Record<string, string> = {}): Gate => ({
@@ -154,6 +159,9 @@ function gateOf(
       return hero.element === ELEMENTS[value] ? {} : false;
     case 'OWNER_CLASS':
       return CLASS_ENUM[hero.class] === value ? {} : false;
+    case 'OWNER_HAS_BUFF':
+      if (LUNA_FORMS.has(value)) return hero.id === String(value) ? {} : false;
+      break;
     case 'OWNER_RESOURCE':
       return state('cond.owner_resource');
     case 'OWNER_ALONE':
@@ -207,7 +215,7 @@ export function launchPenOf(
   buffId: string,
   level: number,
   refs: LaunchSkill[] | undefined,
-  hero: { class: string; element: string },
+  hero: LaunchHero,
   t: LaunchPenTables,
   kind: LaunchBonusKind = PEN,
   outer: Gate = {},
@@ -240,10 +248,12 @@ export function launchPenOf(
   const gate = gateOf(b, hero, t.effectName);
   if (!gate) return [];
   const skills = SLOTS.filter((s) => own.includes(s));
+  const per = kind.per?.(b);
   return [
     {
       id: buffId,
       value: num(b.Value),
+      ...(per ? { per } : {}),
       ...(skills.length < SLOTS.length ? { skills } : {}),
       ...(bool(b.IsTypeOverlap) ? {} : { shared: true as const }),
       ...both(outer, both(kind.gate(b), gate, buffId), buffId),
@@ -271,7 +281,7 @@ export interface KitTiers {
 
 /** Le kit d'un héros. */
 export function kitPenOf(
-  char: Pick<DamageCharacter, 'class' | 'element' | 'skills'>,
+  char: LaunchHero & Pick<DamageCharacter, 'skills'>,
   skills: Record<string, DamageSkill>,
   tiers: KitTiers,
   t: LaunchPenTables,
@@ -330,7 +340,7 @@ export function kitPenOf(
 export function eePens(
   items: Row[],
   options: Row[],
-  heroOf: (id: string) => { class: string; element: string } | undefined,
+  heroOf: (id: string) => LaunchHero | undefined,
   t: LaunchPenTables,
   kind: LaunchBonusKind = PEN,
 ): Map<string, EePen[]> {

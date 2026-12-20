@@ -11,6 +11,9 @@
  * Retenu : `BT_DMG`, `BT_DMG_TO_BOSS`, `BT_DMG_TARGET_BREAK`, et la stat DMG
  * Increase posée au lancement (`BT_STAT ST_DMG_BOOST`, hors fiche).
  *
+ * `per: 'missing_ally'` (`BT_DMG_MY_TEAM_DECREASE`) : `value` vaut pour un allié
+ * manquant, mort ou place vide, donc × 3 pour un héros seul (mesuré sur Demiurge Luna).
+ *
  * Pas ici :
  *   - ce qu'il donne à l'ÉQUIPE, lui compris : `teamPassives`, jamais les deux ;
  *   - le DMG Increase permanent de transcendance (`BT_STAT_PREMIUM`), sur la fiche ;
@@ -24,7 +27,12 @@
 import { num, type Row } from '../lib/tables';
 import type { KitPen, LaunchBonusKind } from './solver-launch-pen';
 
-const SERVED = new Set(['BT_DMG', 'BT_DMG_TO_BOSS', 'BT_DMG_TARGET_BREAK']);
+const SERVED = new Set([
+  'BT_DMG',
+  'BT_DMG_TO_BOSS',
+  'BT_DMG_TARGET_BREAK',
+  'BT_DMG_MY_TEAM_DECREASE',
+]);
 
 /** Types de dégâts écartés exprès. */
 const NOT_SERVED = new Set([
@@ -35,7 +43,7 @@ const NOT_SERVED = new Set([
   'BT_DMG_OWNER_STAT',
   'BT_DMG_CASTER_STAT',
   'BT_DMG_TARGET_STAT',
-  // PV perdus, nombre de buffs, de débuffs, d'alliés ou d'ennemis.
+  // PV perdus, nombre de buffs, de débuffs ou d'ennemis.
   'BT_DMG_OWNER_LOST_HP_RATE',
   'BT_DMG_CASTER_LOST_HP_RATE',
   'BT_DMG_TARGET_LOST_HP_RATE',
@@ -43,7 +51,6 @@ const NOT_SERVED = new Set([
   'BT_DMG_TARGET_BUFF',
   'BT_DMG_TARGET_DEBUFF',
   'BT_DMG_TARGET_DEBUFF_LIMIT',
-  'BT_DMG_MY_TEAM_DECREASE',
   'BT_DMG_ENEMY_TEAM_DECREASE',
   'BT_DMG_KILL_COUNT_STACK',
   // Tours seulement.
@@ -73,6 +80,7 @@ export const LAUNCH_DMG: LaunchBonusKind = {
       : b.Type === 'BT_DMG_TARGET_BREAK'
         ? { target: { broken: true } }
         : {},
+  per: (b) => (b.Type === 'BT_DMG_MY_TEAM_DECREASE' ? 'missing_ally' : undefined),
 };
 
 /**

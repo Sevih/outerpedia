@@ -423,7 +423,7 @@ const PEN_SHAPE: { obj: Record<string, Shape>; opt: Record<string, Shape> } = {
 };
 const KIT_PEN = {
   obj: PEN_SHAPE.obj,
-  opt: { ...PEN_SHAPE.opt, minStars: '*' as const, minFusion: '*' as const },
+  opt: { ...PEN_SHAPE.opt, per: '*' as const, minStars: '*' as const, minFusion: '*' as const },
 };
 
 const CONTRACT_SHAPE: Record<string, Shape> = {
