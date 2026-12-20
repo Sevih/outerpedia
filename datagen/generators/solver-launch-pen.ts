@@ -58,7 +58,7 @@ export interface LaunchPen {
 export type KitPen = LaunchPen & { minStars?: number };
 export type EePen = LaunchPen & { levelThreshold: number };
 
-const SLOT_OF: Record<string, LaunchSkill> = {
+export const SLOT_OF: Record<string, LaunchSkill> = {
   SKT_FIRST: 'S1',
   SKT_SECOND: 'S2',
   SKT_ULTIMATE: 'S3',

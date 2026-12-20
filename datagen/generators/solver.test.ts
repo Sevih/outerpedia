@@ -369,6 +369,11 @@ const COMBAT_EFFECT: Shape = {
   obj: { buffId: '*', type: '*', target: '*' },
   opt: { st: '*', ap: '*', v: '*', cond: '*' },
 };
+/** Ajout 20/12/2026 (règle (a)) : attaques servies et stat comparée d'un Chaos Module. */
+const MODULE_EFFECT: Shape = {
+  obj: COMBAT_EFFECT.obj,
+  opt: { ...COMBAT_EFFECT.opt, skills: '*', dualOnly: '*', condStat: '*' },
+};
 /** Vente et désassemblage d'une pièce Chaos (carte « Scrap value »), mêmes champs qu'une entrée d'`equipment.json`. */
 const CHAOS_SCRAP = {
   canSell: '*',
@@ -653,7 +658,7 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         name: '*',
         desc: '*',
         combatOnly: '*',
-        combatEffects: { arr: COMBAT_EFFECT },
+        combatEffects: { arr: MODULE_EFFECT },
       },
     },
   },
@@ -728,7 +733,11 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
                 obj: {
                   element: '*',
                   tiers: {
-                    rec: { obj: { def: '*', dmgRed: '*' }, opt: { offElement: '*', exBuff: '*' } },
+                    rec: {
+                      obj: { def: '*', dmgRed: '*' },
+                      // `atk`, `eff` : ajout 20/12/2026, pas encore promus.
+                      opt: { atk: '*', eff: '*', offElement: '*', exBuff: '*' },
+                    },
                   },
                   passives: {
                     arr: {

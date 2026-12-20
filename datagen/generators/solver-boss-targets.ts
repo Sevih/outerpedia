@@ -16,6 +16,10 @@
  *     quirks du compte ; `dmgRed` (‰) = fiche + réduction du rang. `offElement` =
  *     ‰ retirés des dégâts FINAUX d'un héros sans avantage d'élément. `exBuff` =
  *     clé d'`exBuffs` que le jeu applique à ce rang ;
+ *   - `atk` et `eff` (tiers, ajout du 20/12/2026) : pour les Chaos Modules qui
+ *     comparent une stat de la cible à celle du héros (`condStat` de
+ *     `chaos-module-options.json`). Sans les hausses temporaires du boss (+30 % d'ATK
+ *     après certains skills) ni l'effet des alliés ;
  *   - taux de dégâts = 1000 ‰ + bonus du héros + `dmg` − `dmgRed`, jamais sous 300 ‰ :
  *     sans ce plancher la somme serait négative (`dmgRed` vaut 2500 ou 3500) ;
  *   - `passives` : ce qui change les dégâts que les héros infligent. Sans aucune
@@ -69,6 +73,8 @@ export interface BossTargetPassive {
 }
 
 export interface BossTargetTier {
+  atk: number;
+  eff: number;
   def: number;
   dmgRed: number;
   offElement?: number;
@@ -303,6 +309,8 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       const own = singularityExChoice(singularity, dungeon, ref.ranks, rank)?.default;
       const exBuff = Object.entries(singularity.exBuffs ?? {}).find(([, x]) => x.option === own);
       tiers[rank] = {
+        atk: stat('atk'),
+        eff: stat('buff_chance'),
         def: stat('def'),
         dmgRed: stat('dmg_reduce') + rankReduce,
         ...(lose ? { offElement: lose } : {}),

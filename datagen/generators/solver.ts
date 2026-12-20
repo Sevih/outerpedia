@@ -160,6 +160,14 @@
  * Bonus de dégâts que le héros se donne, `characters.json` › `kitDmg` et `eeDmg`
  * (20/12/2026, `schema` inchangé ; absent = aucun) : ‰ à ajouter au taux de dégâts,
  * même forme que `kitPen` / `eePen`, cf. `solver-launch-dmg.ts`.
+ * Portée des attaques, `characters.json` › `attackRange` (20/12/2026, `schema`
+ * inchangé) : par attaque qui fait des dégâts (S1 à S3, B1 à B3), `ALL`, `SINGLE` ou
+ * `DOUBLE` (deux cibles : ni l'un ni l'autre pour un Chaos Module). Portée de base :
+ * quelques attaques en changent sous un buff du héros.
+ * Forme de combat, `characters.json` › `form` (20/12/2026, `schema` inchangé ; absent =
+ * aucune) : `id` et le kit de la transformation, aux mêmes champs que le héros. Elle
+ * remplace ceux de la base, un champ absent = rien. Le reste (stats, élément, classe,
+ * affinité, EE, passifs d'équipe) est celui du héros.
  * Affinité, `characters.json` › `trust` (20/12/2026, `schema` inchangé ; absent =
  * aucune) : `stat` (clé du contrat), `steps` = [niveau d'affinité requis, plat ajouté
  * EN COMBAT], les paliers atteints s'ajoutent. Hors fiche, multiplié par les taux de
@@ -251,15 +259,19 @@ import {
   type ScalingSkill,
 } from '../lib/kit-scaling';
 import { missingStatKeys, STAT_KEYS, statKeysFile } from '../lib/stat-keys';
-import { buildDamageCharacters, type DamageTrustLine } from '../damage/characters';
+import {
+  buildDamageCharacters,
+  type DamageCharacter,
+  type DamageTrustLine,
+} from '../damage/characters';
 import { buildDamageGrowth } from '../damage/growth';
-import { bestSkillOf } from './solver-best-skill';
+import { bestSkillOf, skillMaxFactor } from './solver-best-skill';
 import { buildDamageNodes } from './solver-damage-nodes';
 import { rotationOf } from './solver-rotation';
 import { buildBossTargets } from './solver-boss-targets';
 import { buildEffectGlossary } from '../lib/effects';
 import { LAUNCH_DMG } from './solver-launch-dmg';
-import { eePens, kitPenOf } from './solver-launch-pen';
+import { eePens, kitPenOf, SLOT_OF, type LaunchSkill } from './solver-launch-pen';
 import { buildTeamBosses } from './solver-team-bosses';
 import {
   guaranteedAssets,
@@ -1097,6 +1109,10 @@ export function buildSolver(inputs: {
     v?: number;
     target: string;
     cond?: string;
+    /** Chaos Modules seulement, cf. `moduleGateOf`. */
+    skills?: LaunchSkill[];
+    dualOnly?: true;
+    condStat?: string;
   }
   const setBuffRows = loadBuffIndex();
   const setBuffGroups = loadBuffGroups();
@@ -1176,6 +1192,31 @@ export function buildSolver(inputs: {
   // `combatOnly` = `!isStatSheetBuff` (aucun au 08/12/2026 : effets de combat) ;
   // `combatEffects` = le buff déplié comme ceux des sets. Le client les ignore
   // en PvP et en RTA (`IsChaosGrowthExcludedContent`).
+  // Ajout 20/12/2026 (`schema` inchangé), sur l'entrée de `combatEffects` :
+  // `skills` = attaques servies (absent : toutes) ; `dualOnly` = la Dual Attack
+  // seulement ; `condStat` = stat comparée par `cond` (`ST_*`, la cible au plus égale
+  // au porteur pour `TARGET_UNDER_COMPARE_TO_STAT_CASTER`).
+  const COMPARED_STAT_TYPE: Record<number, string> = {
+    4: 'ST_ATK',
+    15: 'ST_BUFF_CHANCE',
+    16: 'ST_BUFF_RESIST',
+  };
+  function moduleGateOf(b: Row): Pick<CombatEffect, 'skills' | 'dualOnly' | 'condStat'> {
+    const callers = splitCsv(b.CallerSkillType).filter((c) => c !== 'SKT_ALL');
+    const dual = callers.length > 0 && callers.every((c) => c.startsWith('SKT_BACKUP_'));
+    const skills = dual ? [] : callers.map((c) => SLOT_OF[c]);
+    if (skills.some((s) => !s))
+      throw new Error(`solver : Chaos Module ${b.BuffID}, attaques ${b.CallerSkillType}`);
+    const compares = b.BuffConditionType?.endsWith('_COMPARE_TO_STAT_CASTER');
+    const condStat = compares ? COMPARED_STAT_TYPE[Number(b.BuffConditionValue)] : undefined;
+    if (compares && !condStat)
+      throw new Error(`solver : Chaos Module ${b.BuffID}, stat ${b.BuffConditionValue} comparée`);
+    return {
+      ...(skills.length ? { skills } : {}),
+      ...(dual ? { dualOnly: true } : {}),
+      ...(condStat ? { condStat } : {}),
+    };
+  }
   function chaosModuleOptionsOf(items: Row[], rows: Row[]): Record<string, unknown> {
     const classOfGroup = new Map<string, string>();
     for (const it of items)
@@ -1200,7 +1241,10 @@ export function buildSolver(inputs: {
         name: textSkill.get(s.NameID ?? '') ?? null,
         desc: textSkill.get(s.DescID ?? '') ?? null,
         combatOnly: !isStatSheetBuff(buff),
-        combatEffects: combatEffectsOf(s.BuffID, 1),
+        combatEffects: combatEffectsOf(s.BuffID, 1).map((e) => {
+          const b = setBuffRowAt(e.buffId, 1);
+          return b ? { ...e, ...moduleGateOf(b) } : e;
+        }),
       };
     }
     return out;
@@ -1742,7 +1786,11 @@ export function buildSolver(inputs: {
       );
     return Math.min(...stars);
   }
-  function deriveDmgScaling(c: Row): {
+  /** `heroId` : le héros dont on lit les paliers (celui de base, pour une forme de combat). */
+  function deriveDmgScaling(
+    c: Row,
+    heroId = c.ID,
+  ): {
     dmgStat?: string;
     dmgSec?: { stat: string; ratio: number }[];
     kitDmgSec?: { stat: string; ratio: number; skills?: ScalingSkill[]; minStars?: number }[];
@@ -1754,7 +1802,7 @@ export function buildSolver(inputs: {
     const kitDmgSec = scaling.bonus.flatMap(({ stat, ratio, skills, from }) => {
       const key = SCALING_STAT_TO_KEY[stat];
       if (!key) return [];
-      const minStars = from && minStarsOf(c.ID, from);
+      const minStars = from && minStarsOf(heroId, from);
       return [
         { stat: key, ratio, ...(skills ? { skills } : {}), ...(minStars ? { minStars } : {}) },
       ];
@@ -1847,6 +1895,45 @@ export function buildSolver(inputs: {
   // Cadeau préféré : le client lit `TrustTemplet` à l'id du perso, fusionné compris.
   const trustById = new Map(loadTable('TrustTemplet').map((r) => [r.ID, r]));
 
+  // form : le kit d'une transformation en combat. Stats, élément, classe, affinité
+  // et EE restent ceux du héros de base, et le jeu ne lui donne pas de nom propre.
+  const formOf = (id: string) => {
+    const [form, other] = Object.values(damage.forms).filter((f) => f.baseId === id);
+    if (!form) return undefined;
+    if (other) throw new Error(`solver : ${id} a plusieurs formes de combat`);
+    const row = templetById.get(form.id);
+    if (!row) throw new Error(`solver : forme ${form.id} sans ligne de table`);
+    const starsOf = (level: number): number =>
+      firstOf(starsOfSkill8(id, level), `${id} Skill_8 niveau ${level}`);
+    const team = (c: Row) =>
+      JSON.stringify(teamPassivesOf(c, starsOf, (level) => firstOf([], `${c.ID} fusion ${level}`)));
+    if (team(row) !== team(templetById.get(id)!))
+      throw new Error(`solver : ${form.id}, passifs d'équipe différents de ceux de ${id}`);
+    const kitPen = kitPenOf(form, damage.skills, starsOf, penTables);
+    const kitDmg = kitPenOf(form, damage.skills, starsOf, penTables, LAUNCH_DMG);
+    const bestSkill = bestSkillOf(form, damage.skills);
+    const rotation = rotationOf(form, damage.skills);
+    return {
+      id: form.id,
+      ...deriveDmgScaling(row, id),
+      ...(kitPen.length ? { kitPen } : {}),
+      ...(kitDmg.length ? { kitDmg } : {}),
+      ...(bestSkill ? { bestSkill } : {}),
+      ...(rotation ? { rotation } : {}),
+      attackRange: attackRangeOf(form),
+    };
+  };
+
+  // attackRange : portée de chaque attaque qui fait des dégâts, hors bascule sous condition.
+  const attackRangeOf = (char: Pick<DamageCharacter, 'skills'>) =>
+    Object.fromEntries(
+      char.skills.flatMap(({ id }) => {
+        const sk = damage.skills[id];
+        const slot = sk && SLOT_OF[sk.type];
+        return slot && skillMaxFactor(sk) ? [[slot, sk.rangeType]] : [];
+      }),
+    );
+
   const characters: Record<string, unknown> = {};
   const unreleased: string[] = [];
   for (const c of characterTemplet) {
@@ -1877,6 +1964,7 @@ export function buildSolver(inputs: {
     const eePen = eePenOf.get(c.ID);
     const giftInfusion = dmgChar?.dailyGiftBuffId && giftInfusionOf(dmgChar.dailyGiftBuffId);
     const trust = dmgChar?.trust && trustOf(c.ID, dmgChar.trust);
+    const form = formOf(c.ID);
     const liked = trustById.get(c.ID)?.PresentTypeLike;
     characters[c.ID] = {
       name: textChar.get(c.NameID ?? '') ?? null,
@@ -1899,6 +1987,8 @@ export function buildSolver(inputs: {
       ...(giftInfusion ? { giftInfusion } : {}),
       ...(bestSkill ? { bestSkill } : {}),
       ...(rotation ? { rotation } : {}),
+      ...(dmgChar ? { attackRange: attackRangeOf(dmgChar) } : {}),
+      ...(form ? { form } : {}),
     };
   }
   if (unreleased.length) {
