@@ -808,7 +808,8 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.range_single': '敵単体に攻撃',
   'tools.damage-calculator.context.on_target': '対象に：',
   'tools.damage-calculator.context.punishments':
-    'このダメージを下げる対象の裁きの数（1つにつき−30%：ボスが最後に使ったスキルと同じ枠のもの）',
+    'このダメージを下げる対象の裁きの数（1つにつき−30%：ターン開始時に付与された2ターンのもののみ）',
+  'tools.damage-calculator.context.counter_attack': 'このS1は反撃（付与する裁きはまだ数えない）',
   'tools.damage-calculator.context.fallen_allies': '倒れた味方と空き枠の数',
   'tools.damage-calculator.context.kills': '敵を倒したターン数',
   'tools.damage-calculator.context.tgt_buffs': '対象のバフ数',

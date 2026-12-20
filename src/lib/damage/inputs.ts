@@ -823,10 +823,21 @@ export interface TargetBuildInput {
   /** Boss ENRAGÉ (coche, z `en`) : active les buffs de son skill d'enrage et
    *  les passifs conditionnés `OWNER_RAGE` (passives.ts) — jamais deviné. */
   enraged?: boolean;
-  /** Punishments portés par la cible qui réduisent ce coup : 300 ‰ chacun, pour
-   *  ceux dont le skill d'origine a l'emplacement du DERNIER skill de la cible
-   *  (`FindBuffDamageReduce`, `CBuff.CheckAvailable` lit celui du porteur). */
+  /** Punishments portés par la cible qui réduisent ce coup : 300 ‰ chacun.
+   *  `FindBuffDamageReduce` ne garde que ceux que `CBuff.CheckAvailable`
+   *  accepte pour le skill EN COURS du porteur ; quand on le frappe, il n'en a
+   *  plus (`OnReturnFinishAll` le remet à SKT_NONE avant toute contre-attaque).
+   *  Seuls ceux dont le skill d'origine est SKT_ALL comptent donc : chez
+   *  Demiurge Saeran, celui de 2 tours posé au début de son tour (`2000130_2_4`).
+   *  Vérifié sur neuf contre-attaques contre Urd (20/12/2026). */
   punishments?: number;
+  /** Ce coup est une Contre-attaque (S1 hors du tour de l'attaquant, z `ca`) :
+   *  les débuffs qu'il pose au début (`SKILL_START`) ne comptent pas encore
+   *  dans le nombre de débuffs de la cible. Mesuré contre Urd sur neuf
+   *  contre-attaques de Demiurge Saeran ; dans son propre tour, son S1 et son
+   *  ultime comptent les leurs (mesures de Saeran seule). Cause non trouvée
+   *  dans le client. */
+  counter?: boolean;
   /** Nb de BUFFS positifs de la cible en jeu (§ 9.1 BT_DMG_TARGET_BUFF). */
   buffCount?: number;
   /** Nb de DÉBUFFS de la cible en jeu (§ 9.1 BT_DMG_TARGET_DEBUFF — ex. Eris
@@ -1453,6 +1464,22 @@ export function buildDamageReport(
       }
       e.buff = { ...e.buff, value: v - prev };
       bestMainBy.set(stat, v);
+    }
+    // UN SEUL exemplaire d'un même buff sans `IsIDOverlap` (`CBuff`, création :
+    // `FindBuff(BuffID)` retrouve le premier et le remplace) — ex. Absolute
+    // Music porté par deux alliées : +20 % une fois (mesuré contre Urd,
+    // 20/12/2026). Le porteur passe d'abord, puis les alliés dans l'ordre ;
+    // deux paliers différents : on garde le premier, non mesuré.
+    const posed = new Set<string>();
+    for (const i of [gearPassives, kitPassives, quirkPassives, chaosPassives])
+      for (const e of i?.entries ?? []) if (e.active) posed.add(e.buffId);
+    for (const e of allyPassives.entries) {
+      if (!e.active || e.source === 'talisman') continue;
+      const rows = data.buffs.buffs[e.buffId] ?? [];
+      if (rows.some((r) => r.isIdOverlap === true || (r.stackCount ?? 1) > 1)) continue;
+      const key = `${e.ally}|${e.buffId}`;
+      if (posed.has(e.buffId) && !posed.has(key)) e.active = false;
+      else posed.add(e.buffId).add(key);
     }
   }
   const allyBuffs = (side: 'attacker' | 'defender'): ActiveBuff[] =>
@@ -2175,8 +2202,11 @@ export function buildDamageReport(
     // Débuffs cumulables que l'attaque pose AVANT de frapper (Punishment de
     // Demiurge Saeran) : ils comptent dès ce coup, en plus de ceux que le joueur
     // a comptés. Seulement ceux qui ne peuvent pas rater, sur une cible qui n'y
-    // est pas immunisée.
+    // est pas immunisée. Pas pour une Contre-attaque (S1 seulement) : ceux
+    // qu'elle pose ne comptent pas encore (mesuré, voir `counter`).
+    const isCounter = target.counter === true && sk.type === 'SKT_FIRST';
     const ownDebuffs = lv.buffIds.filter((id) => {
+      if (isCounter) return false;
       const row = pickBuffRow(data.buffs.buffs[id] ?? [], lv.level);
       return (
         row?.createType === 'SKILL_START' &&

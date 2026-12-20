@@ -494,6 +494,8 @@ export interface DcLabels {
     tgtBuffs: string;
     tgtDebuffs: string;
     punishments: string;
+    /** Coche « ce coup est une Contre-attaque » (z `ca`). */
+    counterAttack: string;
     /** Gabarits des conditions à buff RÉFÉRENCÉ (placeholder `{buff}` → tag
      *  inline icône + nom) — « Target has {buff} » (Sevih 22/08/2026). */
     condsRef: Record<string, string>;

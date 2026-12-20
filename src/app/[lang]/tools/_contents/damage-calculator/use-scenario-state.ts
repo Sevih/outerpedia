@@ -68,6 +68,7 @@ export function useScenarioState({
   // Héros transformé (z `fm`) · Punishments de la cible qui réduisent le coup.
   const [transformed, setTransformed] = useState(false);
   const [punishN, setPunishN] = useState(0);
+  const [counterAtk, setCounterAtk] = useState(false);
   // Personal Gift, Chaos Module et prismes : propres au héros, hors fiche.
   const [chaos, setChaos] = useState<ChaosPick>(EMPTY_CHAOS);
   // Affinité (Trust) : la SAISIE est le niveau 0..100 (paliers tous les 20 —
@@ -182,6 +183,7 @@ export function useScenarioState({
     setChaos(EMPTY_CHAOS);
     setTransformed(false);
     setPunishN(0);
+    setCounterAtk(false);
     setStatVals({});
     setHpPct('100');
     setTargetTab('preset');
@@ -317,6 +319,7 @@ export function useScenarioState({
     if (typeof st.th === 'string') setTgtHpPct(st.th);
     if (typeof st.db === 'number') setTgtBuffN(Math.min(Math.max(st.db, 0), 20));
     if (typeof st.pn === 'number') setPunishN(Math.min(Math.max(st.pn, 0), 20));
+    if (st.ca === 1) setCounterAtk(true);
     if (typeof st.dd === 'number') setTgtDebuffN(Math.min(Math.max(st.dd, 0), 20));
     if (typeof st.n === 'number') setTargetsHit(Math.min(Math.max(st.n, 1), 4));
     if (Array.isArray(st.al))
@@ -483,6 +486,7 @@ export function useScenarioState({
     if (tgtBuffN > 0) z.db = tgtBuffN;
     if (tgtDebuffN > 0) z.dd = tgtDebuffN;
     if (punishN > 0) z.pn = punishN;
+    if (counterAtk) z.ca = 1;
     if (targetsHit > 1) z.n = targetsHit;
     if (allies.some((a) => a.id))
       z.al = allies.map((a) => {
@@ -571,6 +575,8 @@ export function useScenarioState({
     setTransformed,
     punishN,
     setPunishN,
+    counterAtk,
+    setCounterAtk,
     chaos,
     setChaos,
     affinityLvl,

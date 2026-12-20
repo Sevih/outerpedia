@@ -39,6 +39,9 @@ import saeranUrdExS1 from './saeran-urd-ex-s1.json';
 import saeranUrdExS3 from './saeran-urd-ex-s3.json';
 import saeranUrdExplusS1b2 from './saeran-urd-explus-s1b2.json';
 import saeranUrdExplusS1b2Crit from './saeran-urd-explus-s1b2-crit.json';
+import saeranUrdTeamExCounter0303 from './saeran-urd-team-ex-counter-0303.json';
+import saeranUrdTeamExCounter0326 from './saeran-urd-team-ex-counter-0326.json';
+import saeranUrdTeamExplusCounter0411 from './saeran-urd-team-explus-counter-0411.json';
 import erisMeteosS2 from './eris-meteos-s2.json';
 import erisMeteosS3 from './eris-meteos-s3.json';
 import hdianneMeteos from './hdianne-meteos.json';
@@ -96,6 +99,12 @@ export const FIXTURES: DamageFixture[] = [
   saeranUrdExS3 as DamageFixture,
   saeranUrdExplusS1b2 as DamageFixture,
   saeranUrdExplusS1b2Crit as DamageFixture,
+  // La même en équipe, en contre-attaque : seul le Punishment de 2 tours
+  // retire 300 ‰, celui que la contre-attaque pose ne compte pas encore, et
+  // Absolute Music porté par deux alliées compte une fois.
+  saeranUrdTeamExCounter0303 as DamageFixture,
+  saeranUrdTeamExCounter0326 as DamageFixture,
+  saeranUrdTeamExplusCounter0411 as DamageFixture,
   // Skadi (attaque sur les PV) : PV de combat depuis la fiche, Chaos Module,
   // Rush posée par le S3 et bonus contre un boss de Singularity.
   skadiHarshnaS3 as DamageFixture,

@@ -798,7 +798,8 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.range_single': '단일 대상 공격',
   'tools.damage-calculator.context.on_target': '대상에게:',
   'tools.damage-calculator.context.punishments':
-    '이 피해를 줄이는 대상의 응징 수 (하나당 −30%: 보스가 마지막으로 사용한 스킬과 같은 슬롯의 응징)',
+    '이 피해를 줄이는 대상의 응징 수 (하나당 −30%: 턴 시작 시 부여된 2턴짜리만)',
+  'tools.damage-calculator.context.counter_attack': '이 S1은 반격 (부여하는 응징은 아직 세지 않음)',
   'tools.damage-calculator.context.fallen_allies': '사망한 아군과 빈자리 수',
   'tools.damage-calculator.context.kills': '적을 처치한 턴 수',
   'tools.damage-calculator.context.tgt_buffs': '대상의 버프 수',

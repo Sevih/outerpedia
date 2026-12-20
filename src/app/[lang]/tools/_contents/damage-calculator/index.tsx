@@ -1507,6 +1507,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       tgtBuffs: t(k('context.tgt_buffs')),
       tgtDebuffs: t(k('context.tgt_debuffs')),
       punishments: t(k('context.punishments')),
+      counterAttack: t(k('context.counter_attack')),
     },
     team: {
       emptySlot: t(k('team.empty')),

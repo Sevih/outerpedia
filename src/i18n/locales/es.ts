@@ -833,7 +833,9 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.range_single': 'un solo objetivo',
   'tools.damage-calculator.context.on_target': 'en el objetivo:',
   'tools.damage-calculator.context.punishments':
-    'Castigos del objetivo que reducen este golpe (−30 % cada uno: los de la misma ranura que la última habilidad del jefe)',
+    'Castigos del objetivo que reducen este golpe (−30 % cada uno: solo los de 2 turnos aplicados al inicio del turno)',
+  'tools.damage-calculator.context.counter_attack':
+    'Este S1 es un Contraataque (el Castigo que aplica aún no cuenta)',
   'tools.damage-calculator.context.fallen_allies': 'Aliados caídos o puestos vacíos',
   'tools.damage-calculator.context.kills': 'Turnos terminados con una baja',
   'tools.damage-calculator.context.tgt_buffs': 'Bonos en el objetivo',

@@ -784,7 +784,8 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.range_single': '攻击单体敌人',
   'tools.damage-calculator.context.on_target': '目标：',
   'tools.damage-calculator.context.punishments':
-    '降低本次伤害的目标惩戒数（每个−30%：与首领上次使用技能同栏位的惩戒）',
+    '降低本次伤害的目标惩戒数（每个−30%：仅限回合开始时施加的2回合惩戒）',
+  'tools.damage-calculator.context.counter_attack': '此S1为反击（其施加的惩戒尚不计入）',
   'tools.damage-calculator.context.fallen_allies': '死亡的友军与空位数',
   'tools.damage-calculator.context.kills': '击败敌人的回合数',
   'tools.damage-calculator.context.tgt_buffs': '目标增益数',

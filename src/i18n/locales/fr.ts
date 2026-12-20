@@ -830,7 +830,9 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.range_single': 'cible unique',
   'tools.damage-calculator.context.on_target': 'sur la cible :',
   'tools.damage-calculator.context.punishments':
-    'Punitions de la cible qui réduisent ce coup (−30 % chacune : celles du même emplacement que le dernier skill du boss)',
+    'Punitions de la cible qui réduisent ce coup (−30 % chacune : seulement celles de 2 tours posées en début de tour)',
+  'tools.damage-calculator.context.counter_attack':
+    'Ce S1 est une Contre-attaque (la Punition qu’il pose ne compte pas encore)',
   'tools.damage-calculator.context.fallen_allies': 'Alliés morts ou places vides',
   'tools.damage-calculator.context.kills': 'Tours finis par une victime',
   'tools.damage-calculator.context.tgt_buffs': 'Buffs sur la cible',
