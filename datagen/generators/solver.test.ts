@@ -679,7 +679,7 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
       },
     },
   },
-  // Ajout 20/12/2026 (`schema` inchangé), attend sa promotion.
+  // Ajout 20/12/2026 (`schema` inchangé).
   'boss-targets.json': {
     obj: {
       modes: {
@@ -823,7 +823,7 @@ const SHAPE_RULE =
  * absents du committé sans casser le test, vérifiés dès qu'ils y sont ; l'entrée
  * part une fois le fichier committé. Vide quand rien n'attend.
  */
-const AWAITING_PROMOTION = new Set<string>(['boss-targets.json']);
+const AWAITING_PROMOTION = new Set<string>();
 
 describe('moduleOptionGradeOf — rang d’une option de Chaos Module (R-113)', () => {
   it('lit OptionGrade, pas Level : un Rare de niveau 1 rend le rang 6 (A)', () => {
