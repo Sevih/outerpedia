@@ -74,6 +74,7 @@ import {
 import { DEV_BUILD, SCENARIOS_STORE, scnKey, type SavedScenario } from './stores';
 import {
   AdvLinkedNote,
+  ContentRulesNote,
   ApplyChancePair,
   type ApplyChanceRes,
   Card,
@@ -2161,6 +2162,12 @@ export function DamageCalculatorBrowser({
                 </>
               )}
             </Card>
+
+            {/* Cible PRESET seulement : en saisie manuelle, aucun contenu n'est choisi. */}
+            <ContentRulesNote
+              target={targetTab === 'preset' ? target : null}
+              label={L.target.contentRules}
+            />
 
             <ResultTable
               attacker={attacker}

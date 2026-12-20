@@ -361,6 +361,9 @@ export interface DcLabels {
     floor: string;
     /** Note d'une cible d'infiltration à nœuds liés (cf. `DcTarget.advLinked`). */
     advLinked: string;
+    /** Avertissement d'un contenu dont les règles ne sont pas comptées, `{mode}`
+     *  remplacé (cf. `UNCOUNTED_RULES_MODES`). */
+    contentRules: string;
     fight: string;
     bossFlag: string;
     breakFlag: string;

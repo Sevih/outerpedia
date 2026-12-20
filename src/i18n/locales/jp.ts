@@ -595,6 +595,8 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.tier': '段階',
   'tools.damage-calculator.target.floor': '階',
   'tools.damage-calculator.target.adv_linked': '連結ノードが未クリアの間は上昇',
+  'tools.damage-calculator.target.content_rules':
+    '{mode}：表示されるダメージは、ゲーム内より大幅に高くなる場合があります。このコンテンツ固有のルール（ボスの被ダメージ軽減や特殊バフ）は、まだ計算に含まれていません。',
   'tools.damage-calculator.target.fight': '戦闘 {n}',
   'tools.damage-calculator.target.boss_flag': 'ボス',
   'tools.damage-calculator.target.break_flag': '対象がブレイク状態（弱点ゲージ破壊）',

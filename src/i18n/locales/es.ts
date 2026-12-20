@@ -609,6 +609,8 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.floor': 'Piso',
   'tools.damage-calculator.target.adv_linked':
     'Mayor mientras queden nodos vinculados sin despejar',
+  'tools.damage-calculator.target.content_rules':
+    '{mode}: el daño mostrado puede ser mucho mayor que en el juego. Las reglas propias de este contenido (reducción de daño del jefe y mejoras especiales) aún no se tienen en cuenta.',
   'tools.damage-calculator.target.fight': 'Combate {n}',
   'tools.damage-calculator.target.boss_flag': 'Jefe',
   'tools.damage-calculator.target.break_flag':

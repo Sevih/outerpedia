@@ -257,6 +257,36 @@ export function AdvLinkedNote({
   return target.advLinked ? <p className="text-content-subtle text-xs">{label}</p> : null;
 }
 
+/**
+ * Contenus dont les règles propres (réduction de dégâts du boss par rang, par
+ * épisode ou par tier) n'arrivent pas encore au moteur : les dégâts y sortent
+ * trop haut (docs/audit/damage-calculator-inventaire.md § 3.1). Retirer un mode
+ * d'ici le jour où son calcul les compte.
+ */
+export const UNCOUNTED_RULES_MODES: ReadonlySet<string> = new Set([
+  'monad_battle_2', // Dimensional Singularity
+  'origin_very_hard', // Story Very Hard
+  'chaos_rift',
+]);
+
+/** Avertissement au-dessus des résultats pour une cible de ces contenus. */
+export function ContentRulesNote({
+  target,
+  label,
+}: {
+  target: Pick<DcTarget, 'mode' | 'modeSlug'> | null | undefined;
+  label: string;
+}) {
+  return target && UNCOUNTED_RULES_MODES.has(target.modeSlug) ? (
+    <p
+      role="note"
+      className="border-warn/30 bg-warn/10 text-warn rounded-lg border px-4 py-2.5 text-sm"
+    >
+      {vars(label, { mode: target.mode })}
+    </p>
+  ) : null;
+}
+
 /** RES de la cible dans `ApplyChancePair` : saisie en manuel, valeur de combat
  *  du spawn en preset (la fiche, quand elle diffère, en infobulle). */
 export type ApplyChanceRes =

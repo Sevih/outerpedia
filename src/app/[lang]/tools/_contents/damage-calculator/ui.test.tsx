@@ -5,7 +5,8 @@
  */
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { AdvLinkedNote, ApplyChancePair } from './ui';
+import { AdvLinkedNote, ApplyChancePair, ContentRulesNote, UNCOUNTED_RULES_MODES } from './ui';
+import { getEncounters } from '@/lib/data/encounters';
 
 const LABEL = 'Higher while linked nodes remain uncleared';
 
@@ -17,6 +18,32 @@ describe('AdvLinkedNote', () => {
 
   it('absente pour une autre cible', () => {
     expect(renderToStaticMarkup(<AdvLinkedNote target={{}} label={LABEL} />)).toBe('');
+  });
+});
+
+/** Avertissement des contenus dont les règles ne sont pas encore comptées. */
+describe('ContentRulesNote', () => {
+  const label = '{mode}: too high';
+
+  it('nomme le contenu de la cible', () => {
+    const html = renderToStaticMarkup(
+      <ContentRulesNote target={{ modeSlug: 'chaos_rift', mode: 'Chaos Rift' }} label={label} />,
+    );
+    expect(html).toContain('Chaos Rift: too high');
+  });
+
+  it('absent pour un autre contenu et sans cible', () => {
+    expect(
+      renderToStaticMarkup(
+        <ContentRulesNote target={{ modeSlug: 'raid_2', mode: 'Raid' }} label={label} />,
+      ),
+    ).toBe('');
+    expect(renderToStaticMarkup(<ContentRulesNote target={null} label={label} />)).toBe('');
+  });
+
+  it('ne vise que des modes qui existent', () => {
+    const modes = new Set(Object.values(getEncounters()).map((e) => e.mode));
+    for (const m of UNCOUNTED_RULES_MODES) expect(modes).toContain(m);
   });
 });
 

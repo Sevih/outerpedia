@@ -1091,6 +1091,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       tier: t(k('target.tier')),
       floor: t(k('target.floor')),
       advLinked: t(k('target.adv_linked')),
+      contentRules: t(k('target.content_rules')),
       fight: t(k('target.fight')),
       bossFlag: t(k('target.boss_flag')),
       breakFlag: t(k('target.break_flag')),
