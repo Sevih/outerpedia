@@ -78,7 +78,7 @@ export async function buildDamageArtifacts(
   }
 
   const charactersData = buildDamageCharacters();
-  const { characters, skills } = charactersData;
+  const { characters, forms, skills } = charactersData;
   const growth = buildDamageGrowth();
   const equipment = buildDamageEquipment();
   const targetsData = buildDamageTargets();
@@ -89,7 +89,7 @@ export async function buildDamageArtifacts(
     await writeJson(path, { resVersion: version.resVersion, ...(data as object) });
     console.log(`  ${name}`);
   };
-  await write('characters.json', { characters, skills });
+  await write('characters.json', { characters, forms, skills });
   await write('growth.json', growth);
   await write('equipment.json', equipment);
   await write('targets.json', targetsData);
@@ -110,7 +110,7 @@ export async function buildDamageArtifacts(
 
   const unresolved = Object.values(skills).filter((s) => s.hitsUnresolved).length;
   console.log(
-    `\nOK — ${Object.keys(characters).length} persos, ${Object.keys(skills).length} skills ` +
+    `\nOK — ${Object.keys(characters).length} persos, ${Object.keys(forms).length} formes, ${Object.keys(skills).length} skills ` +
       `(${unresolved} offensifs sans chaîne de hits — affectation AnimationEvents, spec § 12.4), ` +
       `${growth.awakening.length} nœuds d'éveil, ${growth.monad.length} nœuds monad, ` +
       `${Object.keys(equipment.pieces).length} pièces (${Object.keys(equipment.optionGroups).length} groupes d'options, ` +

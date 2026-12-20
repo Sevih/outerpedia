@@ -18,11 +18,11 @@
 import { indexBy, loadTable, num, splitCsv, type Row } from '../lib/tables';
 
 /**
- * Types de groupe d'éveil que le moteur damage ne modélise pas encore : le
- * Personal Gift (`PERSONAL`, patch 1.4.23 — PvE seulement, exclu en PvP/RTA
- * par `IsChaosGrowthExcludedContent`). Ses nœuds ne sont PAS émis, sinon le
- * calculateur les compterait comme les autres nœuds ; le wiki le sert à part
- * (`personal-gift.json`).
+ * Types de groupe d'éveil gardés HORS de `awakening` : le Personal Gift
+ * (`PERSONAL`, patch 1.4.23). Ses nœuds ont la même forme, mais chaque perso a
+ * ses propres niveaux, et le jeu les ignore en PvP et en RTA
+ * (`IsChaosGrowthExcludedContent`) : ils sortent à part, dans `personalGift`,
+ * pour qu'un lecteur de `awakening` ne les compte pas comme des Quirks.
  */
 export const UNMODELED_AWAKENING_TYPES: ReadonlySet<string> = new Set(['PERSONAL']);
 
@@ -143,6 +143,10 @@ export interface DamageGrowthData {
   archive: DamageArchiveTier[];
   maxLevelSteps: DamageMaxLevelStep[];
   awakening: DamageAwakeningNode[];
+  /** Nœuds du Personal Gift, communs à tous les persos (niveaux propres à chacun,
+   *  PvE seulement). Un nœud secondaire ne dépasse pas le niveau de son principal
+   *  (`requireMainNodeId`), qui n'a pas d'effet. */
+  personalGift: DamageAwakeningNode[];
   monad: DamageMonadNode[];
   guildMaxHp: DamageGuildBuffTier[];
   titleMaxHp: DamageTitleMaxHpBuff[];
@@ -219,21 +223,24 @@ export function buildDamageGrowth(): DamageGrowthData {
   }
   const groupTypeOf = (n: Row): string =>
     groups.get(n.AwakeningGroupID ?? '')?.AwakeningType ?? n.AwakeningType ?? '';
-  const awakening: DamageAwakeningNode[] = loadTable('CharacterAwakeningNodeTemplet')
+  const awakeningNode = (n: Row): DamageAwakeningNode => ({
+    id: n.ID,
+    groupId: n.AwakeningGroupID ?? '',
+    groupType: groupTypeOf(n),
+    nodeType: n.AwakeningNodeType ?? '',
+    applyType: n.AwakeningApplyType ?? '',
+    applyTypeValue: num(n.AwakeningApplyTypeValue),
+    requireMainNodeId: n.RequireMainNodeID ?? '',
+    requireMainNodeLevel: num(n.RequireMainNodeLevel),
+    levels: (levelsByGroup.get(n.AwakeningLevelGroupID ?? '') ?? [])
+      .map((l) => ({ level: num(l.AwakeningLevel), ...nodeEffect(l) }))
+      .sort((a, b) => a.level - b.level),
+  });
+  const nodeRows = loadTable('CharacterAwakeningNodeTemplet');
+  const awakening = nodeRows
     .filter((n) => !UNMODELED_AWAKENING_TYPES.has(groupTypeOf(n)))
-    .map((n) => ({
-      id: n.ID,
-      groupId: n.AwakeningGroupID ?? '',
-      groupType: groupTypeOf(n),
-      nodeType: n.AwakeningNodeType ?? '',
-      applyType: n.AwakeningApplyType ?? '',
-      applyTypeValue: num(n.AwakeningApplyTypeValue),
-      requireMainNodeId: n.RequireMainNodeID ?? '',
-      requireMainNodeLevel: num(n.RequireMainNodeLevel),
-      levels: (levelsByGroup.get(n.AwakeningLevelGroupID ?? '') ?? [])
-        .map((l) => ({ level: num(l.AwakeningLevel), ...nodeEffect(l) }))
-        .sort((a, b) => a.level - b.level),
-    }));
+    .map(awakeningNode);
+  const personalGift = nodeRows.filter((n) => groupTypeOf(n) === 'PERSONAL').map(awakeningNode);
 
   const monad: DamageMonadNode[] = loadTable('MonadGateEnchantNodeTemplet').map((m) => ({
     id: m.ID,
@@ -287,5 +294,14 @@ export function buildDamageGrowth(): DamageGrowthData {
     })
     .sort((a, b) => a.group - b.group);
 
-  return { transcend, archive, maxLevelSteps, awakening, monad, guildMaxHp, titleMaxHp };
+  return {
+    transcend,
+    archive,
+    maxLevelSteps,
+    awakening,
+    personalGift,
+    monad,
+    guildMaxHp,
+    titleMaxHp,
+  };
 }

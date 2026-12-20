@@ -164,13 +164,17 @@ function buffLevel(r: Row): DamageBuffLevel {
 /**
  * Buffs d'options DÉCRITES par le wiki et absentes des pièces du moteur : bonus
  * +15 de la Singularity (`equipment/singularity-options.json`), Chaos Reactor et
- * Chaos Module (`equipment/chaos-{reactor,module}.json`). Le calculateur lit ces
- * fichiers pour proposer l'option, et la ligne ici pour la calculer.
+ * Chaos Module (`equipment/chaos-{reactor,module}.json`), Astral Prisms
+ * (`astral-prisms.json`). Le calculateur lit ces fichiers pour proposer l'option,
+ * et la ligne ici pour la calculer.
  */
 export function wikiOptionBuffRefs(): Set<string> {
   const special = singularityOptionGroups();
   const main = new Set<string>();
   for (const i of loadTable('ItemTemplet')) {
+    // Un prisme est une gemme : son unique option est un groupe de `ItemOptionTemplet`.
+    if (i.ItemSubType?.startsWith('ITS_ASTRAL_PRISM_'))
+      for (const g of splitCsv(i.SubOptionGroupID)) main.add(g);
     if (!isUnmodeledEquipSubType(i.ItemSubType ?? '')) continue;
     for (const g of splitCsv(i.MainOptionGroupID)) main.add(g);
     for (const g of splitCsv(i.SpecialOptionGroupID)) special.add(g);
@@ -204,7 +208,8 @@ export function collectBuffRefs(
   for (const t of Object.values(targets.targets))
     for (const b of t.rage?.breakBuffIds ?? []) add(b);
   for (const b of targets.rankBuffIds) add(b);
-  for (const n of growth.awakening) for (const l of n.levels) add(l.buffId);
+  for (const n of [...growth.awakening, ...growth.personalGift])
+    for (const l of n.levels) add(l.buffId);
   for (const m of growth.monad) add(m.effect.buffId);
   for (const g of Object.values(equipment.optionGroups)) for (const o of g) add(o.buffId);
   for (const g of Object.values(equipment.specialGroups))

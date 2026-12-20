@@ -41,10 +41,17 @@
  * prend les siennes, celles de son origine (`CharacterFusionTemplet`) s'il
  * n'en a pas. Une chaîne par perso au 15/10/2026 : PV, ATK OU DEF.
  *
+ * FORMES DE COMBAT (`forms`) : la forme que le jeu met à la place du perso en
+ * combat (`lib/character-forms.ts`) — Demiurge Luna 2000119 → 2000120, Demiurge
+ * Saeran 2000129 → 2000130. Mêmes champs qu'un perso, dans une table À PART :
+ * ce n'est pas un perso de plus, et qui parcourt `characters` ne la rencontre pas.
+ * Ses skills sont dans `skills`, avec les autres.
+ *
  * GARDE DE SORTIE : seuls les persos du roster validé sont émis — cf.
- * `roster.ts` (commun aux extracteurs damage).
+ * `roster.ts` (commun aux extracteurs damage) — et les formes de ceux-là.
  */
 import { burstAPCosts } from '../lib/burst';
+import { loadFormsByBase } from '../lib/character-forms';
 import { groupBy, indexBy, loadTable, num, bool, splitCsv, type Row } from '../lib/tables';
 import {
   buildClipIndex,
@@ -166,8 +173,17 @@ export interface DamageCharacter {
   trust?: DamageTrustLine[];
 }
 
+/** Une forme de combat : elle remplace `baseId` (cf. l'en-tête). */
+export interface DamageCharacterForm extends DamageCharacter {
+  baseId: string;
+  /** `CharacterChangeType` : `ON_DIE`, `ON_ACTIVE_SKILL_2`. */
+  changeType: string;
+}
+
 export interface DamageCharactersData {
   characters: Record<string, DamageCharacter>;
+  /** Id de la forme → sa fiche. */
+  forms: Record<string, DamageCharacterForm>;
   skills: Record<string, DamageSkill>;
 }
 
@@ -217,9 +233,23 @@ export function chainOf(id: string): { chain: string; hit: number } {
 
 export function buildDamageCharacters(): DamageCharactersData {
   const roster = integratedIds();
-  const templet = loadTable('CharacterTemplet').filter(
+  const playable = loadTable('CharacterTemplet').filter(
     (c) => c.Type === 'CT_PC' && (!roster || roster.has(c.ID)),
   );
+  // Formes des seuls persos émis, celle du perso lui-même : les skins déclarent
+  // la leur (2010120), au même kit.
+  const changes = loadTable('CharacterChangeTemplet');
+  const formsByBase = loadFormsByBase();
+  const formOf = new Map<string, Pick<DamageCharacterForm, 'baseId' | 'changeType'>>();
+  const formRows: Row[] = [];
+  for (const c of playable)
+    for (const f of formsByBase.get(c.ID) ?? []) {
+      const change = changes.find((x) => x.ID === c.ID && x.ChangeCharacterID === f.ID);
+      if (!change) continue;
+      formOf.set(f.ID, { baseId: c.ID, changeType: change.CharacterChangeType ?? '' });
+      formRows.push(f);
+    }
+  const templet = [...playable, ...formRows];
   const skillTemplet = indexBy(loadTable('CharacterSkillTemplet'));
   const levelsBySkill = groupBy(loadTable('CharacterSkillLevelTemplet'), 'SkillID');
   const evolutionByChar = groupBy(loadTable('CharacterEvolutionStatTemplet'), 'CharacterID');
@@ -383,6 +413,7 @@ export function buildDamageCharacters(): DamageCharactersData {
   };
 
   const characters: Record<string, DamageCharacter> = {};
+  const forms: Record<string, DamageCharacterForm> = {};
   const skills: Record<string, DamageSkill> = {};
   for (const c of templet) {
     const baseStats: Record<string, DamageStatPair> = {};
@@ -412,12 +443,13 @@ export function buildDamageCharacters(): DamageCharactersData {
     }
 
     // Fusionné sans lignes propres : celles de son origine (client :
-    // `CTrustData.GetRewardTempletList(_bFusion)`).
-    let trust = trustLinesOf(c.ID);
+    // `CTrustData.GetRewardTempletList(_bFusion)`). Forme : celles de sa base.
+    const form = formOf.get(c.ID);
+    let trust = trustLinesOf(form?.baseId ?? c.ID);
     const origin = fusionOrigin.get(c.ID);
     if (!trust.length && origin !== undefined) trust = trustLinesOf(origin);
 
-    characters[c.ID] = {
+    const entry: DamageCharacter = {
       id: c.ID,
       element: c.Element ?? '',
       class: c.Class ?? '',
@@ -429,10 +461,12 @@ export function buildDamageCharacters(): DamageCharactersData {
       skills: charSkills,
       ...(trust.length ? { trust } : {}),
     };
+    if (form) forms[c.ID] = { ...entry, ...form };
+    else characters[c.ID] = entry;
   }
 
   guardAdditiveSuites(skills);
-  return { characters, skills };
+  return { characters, forms, skills };
 }
 
 /**

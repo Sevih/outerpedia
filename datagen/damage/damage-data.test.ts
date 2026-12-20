@@ -14,6 +14,7 @@ import charactersData from '../../data/generated/damage/characters.json';
 import growthData from '../../data/generated/damage/growth.json';
 import equipmentData from '../../data/generated/damage/equipment.json';
 import targetsData from '../../data/generated/damage/targets.json';
+import astralPrismsData from '../../data/generated/astral-prisms.json';
 import buffsData from '../../data/generated/damage/buffs.json';
 import configData from '../../data/generated/damage/config.json';
 import animEventsData from './anim-events.json';
@@ -35,7 +36,7 @@ import {
   GUILD_RAID_OVERGRADE_RATES,
 } from '../../src/lib/monster-stats';
 
-const { characters, skills } = charactersData as unknown as DamageCharactersData & {
+const { characters, forms, skills } = charactersData as unknown as DamageCharactersData & {
   resVersion: string;
 };
 const growth = growthData as unknown as DamageGrowthData & { resVersion: string };
@@ -91,10 +92,63 @@ describe('damage/characters.json — forme', () => {
 
   it('toutes les références de slots résolvent dans la map skills', () => {
     const bad: string[] = [];
-    for (const [id, c] of Object.entries(characters))
+    for (const [id, c] of Object.entries({ ...characters, ...forms }))
       for (const { slot, id: sid } of c.skills)
         if (!skills[sid]) bad.push(`${id} slot ${slot} → ${sid} absent`);
     expect(bad).toEqual([]);
+  });
+
+  it('formes de combat : à part des persos, chacune rattachée à une base émise', () => {
+    expect(forms['2000120']).toMatchObject({ baseId: '2000119', changeType: 'ON_ACTIVE_SKILL_2' });
+    expect(forms['2000130']).toMatchObject({ baseId: '2000129', changeType: 'ON_DIE' });
+    for (const [id, f] of Object.entries(forms)) {
+      expect(characters[id], id).toBeUndefined();
+      expect(characters[f.baseId], id).toBeDefined();
+      expect(f.trust, id).toEqual(characters[f.baseId].trust);
+    }
+  });
+
+  // Coups lus en jeu le 20/12/2026 (Dimensional Singularity) : S1 = 15 % du total,
+  // puis 4 × 10 % et 3 × 15 % ; burst 3 = 25 %, 35 %, 4 × 10 %.
+  it('Demiurge Saeran, forme démon : facteurs et coups mesurés en jeu', () => {
+    const hits = (id: string): [number, number][] =>
+      skills[id].hits.map((h) => [h.damageFactor, h.maxHitCount || 1]);
+    const factor = (id: string): number => skills[id].levels.at(-1)!.damageFactor;
+    expect(forms['2000130'].skills.slice(0, 3).map((s) => s.id)).toEqual([
+      '13001',
+      '13002',
+      '13003',
+    ]);
+    expect([factor('13001'), factor('13003'), factor('13021')]).toEqual([1550, 2680, 1950]);
+    for (const id of ['13001', '13019', '13020'])
+      expect(hits(id), id).toEqual([
+        [150, 1],
+        [100, 4],
+        [150, 3],
+      ]);
+    expect(hits('13021')).toEqual([
+      [250, 1],
+      [350, 1],
+      [100, 4],
+    ]);
+    expect(buffsFile.buffs['2000130_2_1'][0]).toMatchObject({
+      type: 'BT_DMG_OWNER_STAT',
+      stat: 'ST_SPEED',
+      value: 2500,
+    });
+    // Les Punishment : 40 % de l'ATK ; celui du S2 est permanent, avec sa propre infobulle.
+    for (const id of ['2000130_1_1', '2000130_2_3', '2000130_2_4', '2000130_3_1', '2000130_3_2'])
+      for (const l of buffsFile.buffs[id]) {
+        const permanent = id === '2000130_2_3';
+        expect(l, id).toMatchObject({
+          type: 'BT_DOT_PUNISH',
+          stat: 'ST_ATK',
+          value: 400,
+          buffDebuffType: permanent ? 'DEBUFF_IGNORE_ALL' : 'DEBUFF_IGNORE_RESIST',
+          tooltipId: permanent ? 1106 : 106,
+        });
+        if (permanent) expect(l.turnDuration).toBe(-1);
+      }
   });
 
   it('un skill offensif a des hits OU est marqué hitsUnresolved — jamais ni l’un ni l’autre', () => {
@@ -256,7 +310,7 @@ describe('damage/characters.json — affinité par perso (revue H1, 15/10/2026)'
 describe('damage/characters.json — clips chez le porteur (revue R15, 17/10/2026)', () => {
   const anim = animEventsData as unknown as Record<string, { clips: Record<string, string[]> }>;
   const carrierOf = new Map<string, string>();
-  for (const [id, c] of Object.entries(characters))
+  for (const [id, c] of Object.entries({ ...characters, ...forms }))
     for (const r of c.skills) if (!carrierOf.has(r.id)) carrierOf.set(r.id, id);
   const played = (id: string): Set<string> =>
     new Set(
@@ -574,7 +628,9 @@ describe('damage/growth.json — canaux de CalcFinalStat', () => {
 
   it('éveil : chaque nœud a des niveaux, IOT_STAT complet, IOT_BUFF référencé', () => {
     const bad: string[] = [];
-    for (const n of growth.awakening) {
+    for (const n of [...growth.awakening, ...growth.personalGift]) {
+      // Le nœud principal du Personal Gift n'a pas d'effet : il borne les autres.
+      if (n.groupType === 'PERSONAL' && n.nodeType === 'ANT_MAIN') continue;
       if (!n.levels.length) bad.push(`${n.id} : sans niveaux`);
       for (const l of n.levels) {
         if (l.optionType === 'IOT_STAT' && (!l.stat || !l.applyingType || !l.value))
@@ -584,6 +640,28 @@ describe('damage/growth.json — canaux de CalcFinalStat', () => {
       }
     }
     expect(bad).toEqual([]);
+  });
+
+  it('Personal Gift : trois arbres de cinq nœuds, à part des Quirks', () => {
+    expect(growth.personalGift.map((n) => n.groupType)).toEqual(Array(15).fill('PERSONAL'));
+    const valueAt5 = (id: string): unknown => {
+      const l = growth.personalGift.find((n) => n.id === id)!.levels.at(-1)!;
+      return l.buffId ? buffsFile.buffs[l.buffId][0] : l;
+    };
+    // Les deux bonus retrouvés dans les mesures du 20/12/2026 : +75 % chacun.
+    expect(valueAt5('1003')).toMatchObject({ value: 750, conditionType: 'ATTACKER_ELEMENT_WIN' });
+    expect(valueAt5('1004')).toMatchObject({ value: 750, conditionType: 'TARGET_BREAK' });
+    expect(valueAt5('1005')).toMatchObject({ stat: 'ST_PIERCE_POWER_RATE', value: 100 });
+  });
+
+  it('Astral Prisms : les lignes de buff valent celles du wiki, trois niveaux chacune', () => {
+    const wiki = Object.entries(astralPrismsData.buffs);
+    expect(wiki.length).toBeGreaterThan(0);
+    for (const [id, levels] of wiki)
+      expect(
+        buffsFile.buffs[id]?.map((l) => [l.level, l.applyingType, l.value]),
+        id,
+      ).toEqual(levels.map((l) => [l.level, l.applying, l.value]));
   });
 
   // 1.4.23 (08/12/2026) : Personal Gift et équipement Chaos hors modèle —
@@ -716,7 +794,8 @@ describe('damage/growth.json — canaux de CalcFinalStat', () => {
     for (const t of Object.values(targetsFile.targets))
       for (const b of t.rage?.breakBuffIds ?? []) add(b);
     for (const b of targetsFile.rankBuffIds) add(b);
-    for (const n of growth.awakening) for (const l of n.levels) add(l.buffId);
+    for (const n of [...growth.awakening, ...growth.personalGift])
+      for (const l of n.levels) add(l.buffId);
     for (const m of growth.monad) add(m.effect.buffId);
     for (const g of Object.values(equipment.optionGroups)) for (const o of g) add(o.buffId);
     for (const g of Object.values(equipment.specialGroups))
