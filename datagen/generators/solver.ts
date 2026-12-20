@@ -163,6 +163,11 @@
  * Bonus de dégâts que le héros se donne, `characters.json` › `kitDmg` et `eeDmg`
  * (20/12/2026, `schema` inchangé ; absent = aucun) : ‰ à ajouter au taux de dégâts,
  * même forme que `kitPen` / `eePen`, cf. `solver-launch-dmg.ts`.
+ *   `per` par compte de buffs ou de débuffs et `cap` (plafond) : cf. `solver-launch-dmg.ts`.
+ * Débuffs posés avant le coup, `characters.json` › `ownDebuffs` (20/12/2026, `schema`
+ * inchangé ; absent = aucun, aussi dans `form`) : par attaque (`S1`…`B3`), les types des
+ * débuffs que l'attaque pose elle-même et qui comptent dès ce coup dans un
+ * `per: target_debuffs`, contre un boss, sauf ceux de son `immune` (`ownDebuffsOf`).
  * Avantage d'élément forcé, `characters.json` › `advantage` (20/12/2026, `schema`
  * inchangé ; absent = aucun) : même forme que `kitPen`, sans `value`.
  * Portée des attaques, `characters.json` › `attackRange` (20/12/2026, `schema`
@@ -277,7 +282,7 @@ import { buildGearEffects } from './solver-gear-effects';
 import { rotationOf } from './solver-rotation';
 import { buildBossTargets } from './solver-boss-targets';
 import { buildEffectGlossary } from '../lib/effects';
-import { ADVANTAGE, advantageOf, LAUNCH_DMG } from './solver-launch-dmg';
+import { ADVANTAGE, advantageOf, LAUNCH_DMG, ownDebuffsOf } from './solver-launch-dmg';
 import { eePens, kitPenOf, SLOT_OF, type KitTiers, type LaunchSkill } from './solver-launch-pen';
 import { buildTeamBosses } from './solver-team-bosses';
 import {
@@ -1929,11 +1934,13 @@ export function buildSolver(inputs: {
     const advantage = advantageOf(kitPenOf(form, damage.skills, tiers, penTables, ADVANTAGE));
     const bestSkill = bestSkillOf(form, damage.skills);
     const rotation = rotationOf(form, damage.skills);
+    const ownDebuffs = ownDebuffsOf(form, damage.skills, penTables.buffs);
     return {
       id: form.id,
       ...deriveDmgScaling(row, id),
       ...(kitPen.length ? { kitPen } : {}),
       ...(kitDmg.length ? { kitDmg } : {}),
+      ...(Object.keys(ownDebuffs).length ? { ownDebuffs } : {}),
       ...(advantage.length ? { advantage } : {}),
       ...(bestSkill ? { bestSkill } : {}),
       ...(rotation ? { rotation } : {}),
@@ -1977,6 +1984,7 @@ export function buildSolver(inputs: {
     const kitPen = dmgChar ? kitPenOf(dmgChar, damage.skills, tiers, penTables) : [];
     const kitDmg = dmgChar ? kitPenOf(dmgChar, damage.skills, tiers, penTables, LAUNCH_DMG) : [];
     const eeDmg = eeDmgOf.get(c.ID);
+    const ownDebuffs = dmgChar ? ownDebuffsOf(dmgChar, damage.skills, penTables.buffs) : {};
     const advantage = dmgChar
       ? advantageOf(kitPenOf(dmgChar, damage.skills, tiers, penTables, ADVANTAGE))
       : [];
@@ -2002,6 +2010,7 @@ export function buildSolver(inputs: {
       ...(eePen ? { eePen } : {}),
       ...(kitDmg.length ? { kitDmg } : {}),
       ...(eeDmg ? { eeDmg } : {}),
+      ...(Object.keys(ownDebuffs).length ? { ownDebuffs } : {}),
       ...(advantage.length ? { advantage } : {}),
       ...(trust ? { trust } : {}),
       ...(giftInfusion ? { giftInfusion } : {}),

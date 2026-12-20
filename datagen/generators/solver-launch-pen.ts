@@ -61,11 +61,22 @@ export interface LaunchPen {
   id: string;
   value: number;
   /** Dégâts seulement : `value` vaut pour UN allié manquant, place vide comprise
-   *  (`missing_ally`), pour UN ennemi de moins que quatre (`missing_enemy`), ou
-   *  pour UN stack de la ressource du héros (`own_stack`, jusqu'à `max`). */
-  per?: 'missing_ally' | 'missing_enemy' | 'own_stack';
+   *  (`missing_ally`), pour UN ennemi de moins que quatre (`missing_enemy`), pour
+   *  UN stack de la ressource du héros (`own_stack`, jusqu'à `max`), ou pour UN
+   *  buff ou débuff compté, cf. `solver-launch-dmg.ts`. */
+  per?:
+    | 'missing_ally'
+    | 'missing_enemy'
+    | 'own_stack'
+    | 'hero_buffs'
+    | 'hero_debuffs'
+    | 'team_buffs'
+    | 'target_buffs'
+    | 'target_debuffs';
   /** `own_stack` : stacks au plus (`StackCount` de la ressource). */
   max?: number;
+  /** Plafond du total de l'entrée en ‰ (`LimitValue`), quel que soit le compte. */
+  cap?: number;
   skills?: LaunchSkill[];
   shared?: true;
   target?: LaunchPenTarget;
@@ -129,6 +140,8 @@ export interface LaunchBonusKind {
   gate(b: Row): Gate;
   /** Ce qui multiplie la valeur. */
   per?(b: Row): LaunchPen['per'];
+  /** Plafond du total, en ‰. */
+  cap?(b: Row): number | undefined;
   /** L'effet n'a pas de valeur (avantage d'élément forcé). */
   valueless?: true;
 }
@@ -268,12 +281,14 @@ export function launchPenOf(
   if (!gate) return [];
   const skills = SLOTS.filter((s) => own.includes(s));
   const per = kind.per?.(b);
+  const cap = kind.cap?.(b);
   return [
     {
       id: buffId,
       value: num(b.Value),
       ...(per ? { per } : {}),
       ...(stack ? { max: stack } : {}),
+      ...(cap !== undefined ? { cap } : {}),
       ...(skills.length < SLOTS.length ? { skills } : {}),
       ...(bool(b.IsTypeOverlap) ? {} : { shared: true as const }),
       ...both(outer, both(kind.gate(b), gate, buffId), buffId),

@@ -427,6 +427,7 @@ const KIT_PEN = {
     ...PEN_SHAPE.opt,
     per: '*' as const,
     max: '*' as const,
+    cap: '*' as const,
     minStars: '*' as const,
     minFusion: '*' as const,
   },
@@ -509,6 +510,7 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         kitPen: { arr: KIT_PEN },
         eePen: { arr: { obj: { ...PEN_SHAPE.obj, levelThreshold: '*' }, opt: PEN_SHAPE.opt } },
         kitDmg: { arr: KIT_PEN },
+        ownDebuffs: '*',
         advantage: { arr: { obj: { id: '*' }, opt: KIT_PEN.opt } },
         attackRange: '*',
         form: {
@@ -521,6 +523,7 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
               'noCrit',
               'kitPen',
               'kitDmg',
+              'ownDebuffs',
               'advantage',
               'bestSkill',
               'rotation',
@@ -530,7 +533,7 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         eeDmg: {
           arr: {
             obj: { ...PEN_SHAPE.obj, levelThreshold: '*' },
-            opt: { ...PEN_SHAPE.opt, per: '*' },
+            opt: { ...PEN_SHAPE.opt, per: '*', cap: '*' },
           },
         },
         // Ajout 20/12/2026 (règle (a), `schema` inchangé).
@@ -822,7 +825,7 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
                   },
                 },
                 // `enemies` : ajout 20/12/2026, pas encore promu.
-                opt: { enemies: '*' },
+                opt: { enemies: '*', buffs: '*', immune: '*' },
               },
             },
           },

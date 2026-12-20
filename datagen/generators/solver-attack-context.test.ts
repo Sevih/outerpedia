@@ -25,8 +25,18 @@ interface Kit {
   bestSkill?: { slot: string; burst?: number };
   rotation?: { uses: Record<string, number>; factors: Record<string, number> };
   attackRange?: Record<string, string>;
-  kitDmg?: { id: string; value: number; per?: string; max?: number; skills?: string[] }[];
-  eeDmg?: { id: string; value: number; per?: string; max?: number; skills?: string[] }[];
+  kitDmg?: Dmg[];
+  eeDmg?: Dmg[];
+  ownDebuffs?: Record<string, string[]>;
+}
+interface Dmg {
+  id: string;
+  value: number;
+  per?: string;
+  max?: number;
+  cap?: number;
+  skills?: string[];
+  minStars?: number;
 }
 type Heroes = Record<string, Kit & { form?: Kit & { id: string } }>;
 const heroes = load<Heroes>('characters.json', (d) => Object.values(d).some((h) => h.attackRange));
@@ -130,6 +140,78 @@ it.skipIf(!withEnemy)('par stack de la ressource du héros : Lambda et Luna', ()
   });
 });
 
+// FindBuffAdditionalDamage : un compte de buffs ou de débuffs au coup (demande de
+// gear-solver, 20/12/2026). Ember (à l'équipe) reste hors de kitDmg.
+const COUNTED = ['hero_buffs', 'hero_debuffs', 'team_buffs', 'target_buffs', 'target_debuffs'];
+const withCount = load<Heroes>('characters.json', (d) =>
+  Object.values(d).some((h) => h.kitDmg?.some((k) => COUNTED.includes(k.per ?? ''))),
+);
+it.skipIf(!withCount)('par buff ou débuff compté : les bonus des kits, et eux seuls', () => {
+  const found = Object.fromEntries(
+    Object.entries(withCount!).flatMap(([id, h]) =>
+      [
+        [id, h],
+        [`${id} form`, h.form],
+      ].flatMap(([what, kit]) => {
+        const p = [...((kit as Kit)?.kitDmg ?? []), ...((kit as Kit)?.eeDmg ?? [])].filter((k) =>
+          COUNTED.includes(k.per ?? ''),
+        );
+        return p.length ? [[what as string, p]] : [];
+      }),
+    ),
+  );
+  const saeran = {
+    id: 'trancendent_8_2000129_2',
+    value: 200,
+    per: 'target_debuffs',
+    cap: 2000,
+    minStars: 6,
+  };
+  expect(found).toEqual({
+    '2000044': [{ id: '2000044_3_1', value: 300, per: 'target_debuffs', skills: ['S3'] }],
+    '2000062': [
+      { id: '2000062_1_1', value: 70, per: 'target_debuffs', skills: ['S1'] },
+      { id: '2000062_3_2', value: 200, per: 'target_debuffs', skills: ['S3'] },
+      { id: '2000062_3_3', value: 200, per: 'target_buffs', skills: ['S3'] },
+    ],
+    '2000082': [{ id: '2000082_3_3', value: 200, per: 'target_debuffs', skills: ['S3'] }],
+    '2000093': [{ id: '2000093_3_1', value: 100, per: 'team_buffs', skills: ['S3'] }],
+    '2000107': [{ id: '2000107_3_5', value: 200, per: 'target_debuffs', skills: ['S3'] }],
+    '2000117': [{ id: '2000117_2_4', value: 200, per: 'target_debuffs', skills: ['S2', 'S3'] }],
+    '2000129': [saeran],
+    '2000129 form': [saeran],
+  });
+});
+
+// Débuffs que l'attaque pose avant de frapper (règle du site, mesurée sur Saeran).
+const withOwn = load<Heroes>('characters.json', (d) =>
+  Object.values(d).some((h) => h.ownDebuffs || h.form?.ownDebuffs),
+);
+it.skipIf(!withOwn)(
+  'débuffs posés avant le coup : par attaque, Saeran transformée comprise',
+  () => {
+    const found = Object.fromEntries(
+      Object.entries(withOwn!).flatMap(([id, h]) => [
+        ...(h.ownDebuffs ? [[id, h.ownDebuffs]] : []),
+        ...(h.form?.ownDebuffs ? [[`${id} form`, h.form.ownDebuffs]] : []),
+      ]),
+    );
+    expect(found).toEqual({
+      '2000032': { B3: ['BT_DOT_BURN'] },
+      '2000109': { S3: ['BT_DOT_POISON'] },
+      '2000117': { S3: ['BT_DOT_BURN', 'BT_DOT_BLEED'] },
+      // 2000130_1_1 au S1 et aux bursts ; 2000130_3_1 et _3_2 (contre un boss) à l'ultime.
+      '2000129 form': {
+        S1: ['BT_DOT_PUNISH'],
+        S3: ['BT_DOT_PUNISH', 'BT_DOT_PUNISH'],
+        B1: ['BT_DOT_PUNISH'],
+        B2: ['BT_DOT_PUNISH'],
+        B3: ['BT_DOT_PUNISH'],
+      },
+    });
+  },
+);
+
 type Modules = Record<
   string,
   { effect: string; combatEffects: { skills?: string[]; dualOnly?: true; condStat?: string }[] }
@@ -166,7 +248,12 @@ type Tier = { atk?: number; eff?: number; hp?: number };
 interface Bosses {
   modes: Record<
     string,
-    { bosses: Record<string, { enemies?: number; tiers: Record<string, Tier> }> }
+    {
+      bosses: Record<
+        string,
+        { enemies?: number; buffs?: number; immune?: string[]; tiers: Record<string, Tier> }
+      >;
+    }
   >;
 }
 const tiersOf = (d: Bosses): Tier[] =>
@@ -189,6 +276,29 @@ it.skipIf(!withHp)('boss-targets : PV de combat du rang, boss seul en Singularit
   }
   for (const b of Object.values(withHp!.modes['dimensional-singularity'].bosses))
     expect(b.enemies).toBe(1);
+});
+
+const withBuffs = load<Bosses>('boss-targets.json', (d) =>
+  Object.values(d.modes['dimensional-singularity'].bosses).some((b) => b.buffs),
+);
+it.skipIf(!withBuffs)('boss-targets : buffs permanents comptés, invisibles compris', () => {
+  // Singularity_check (sans icône) et la pénétration de rang (Singularity_Pasive_S_1) ;
+  // Planet Purification Unit porte en plus singularity_passive_ks_b_1.
+  const counts = Object.fromEntries(
+    Object.entries(withBuffs!.modes['dimensional-singularity'].bosses).map(([id, b]) => [
+      id,
+      b.buffs,
+    ]),
+  );
+  expect(Object.keys(counts)).toHaveLength(15);
+  for (const [id, n] of Object.entries(counts)) expect(n, id).toBe(id === '60000002' ? 3 : 2);
+  // Immunisés aux DoT : les débuffs que posent Saeran, Eris… ne comptent pas contre eux.
+  const all = withBuffs!.modes['dimensional-singularity'].bosses;
+  for (const id of ['60000002', '60000007'])
+    expect(all[id].immune, id).toEqual(
+      expect.arrayContaining(['BT_DOT_PUNISH', 'BT_DOT_BURN', 'BT_DOT_BLEED', 'BT_DOT_POISON']),
+    );
+  expect(all['60000010'].immune).not.toContain('BT_DOT_PUNISH');
 });
 
 it('PV d’un boss à score : la tranche, une de moins au premier rang', () => {

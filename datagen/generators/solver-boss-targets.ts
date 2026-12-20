@@ -25,6 +25,12 @@
  *     la tranche du rang, cf. `scoredBossHp` ;
  *   - `enemies` (ajout du 20/12/2026) : ennemis présents avec le boss, lui compris,
  *     pour `per: 'missing_enemy'` de `kitDmg` / `eeDmg` ;
+ *   - `buffs` (ajout du 20/12/2026) : buffs que le boss porte tout le combat et que le
+ *     jeu compte (`GetBuffCount` : `ToolTipID` > 0, hors neutres), invisibles compris,
+ *     pour `per: 'target_buffs'` de `kitDmg` / `eeDmg`. Kit et options de rang ; le
+ *     même aux rangs servis (le build jette sinon). Absent = aucun ;
+ *   - `immune` (ajout du 20/12/2026) : types d'effets auxquels le boss est immunisé
+ *     (`buffImmune`), pour `ownDebuffs` de `characters.json`. Absent = aucun ;
  *   - taux de dégâts = 1000 ‰ + bonus du héros + `dmg` − `dmgRed`, jamais sous 300 ‰ :
  *     sans ce plancher la somme serait négative (`dmgRed` vaut 2500 ou 3500) ;
  *   - `passives` : ce qui change les dégâts que les héros infligent. Sans aucune
@@ -56,7 +62,7 @@ import {
 } from '../../src/lib/damage/passives';
 import { singularityExChoice } from '../../src/lib/damage/singularity';
 import { combatStatAt, expandRankContexts } from '../../src/lib/monster-stats';
-import { damageBuffRows } from '../damage/buffs';
+import { damageBuffRows, type DamageBuffLevel } from '../damage/buffs';
 import { buildDamageTargets } from '../damage/targets';
 import { buildMonsters } from '../extractor/specs/monster';
 import { buildEffectGlossary } from '../lib/effects';
@@ -90,6 +96,8 @@ export interface BossTargetTier {
 export interface BossTarget {
   element: string;
   enemies: number;
+  buffs?: number;
+  immune?: string[];
   tiers: Record<string, BossTargetTier>;
   passives: BossTargetPassive[];
 }
@@ -102,6 +110,26 @@ export interface BossTargetsFile {
       bosses: Record<string, BossTarget>;
     }
   >;
+}
+
+/**
+ * Buffs permanents comptés que posent ces ids sur le boss lui-même : passifs sans
+ * condition ni fin, sûrs, `ToolTipID` > 0, ni débuff ni neutres. Un id une fois.
+ */
+export function permanentBuffs(ids: string[], rows: Record<string, DamageBuffLevel[]>): number {
+  return [...new Set(ids)].filter((b) => {
+    const r = rows[b]?.at(-1);
+    return (
+      !!r &&
+      r.targetType === 'ME' &&
+      ['PASSIVE', 'PASSIVE2', 'ON_SPAWN', 'ON_SPAWN2'].includes(r.createType ?? '') &&
+      r.conditionType === undefined &&
+      r.turnDuration === -1 &&
+      (r.tooltipId ?? 0) > 0 &&
+      r.createRate >= 1000 &&
+      r.buffDebuffType === 'BUFF'
+    );
+  }).length;
 }
 
 /** Rangs servis (demande du lecteur). */
@@ -309,6 +337,10 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       spawn.role,
     );
     const tiers: BossTarget['tiers'] = {};
+    const kitIds = (targets.targets[id].skills ?? []).flatMap(
+      (s) => targets.skills[s.id]?.levels.at(-1)?.buffIds ?? [],
+    );
+    const counted = new Set<number>();
     for (const rank of TIERS) {
       const ctx = contexts.find((c) => c.rank === rank);
       if (!ctx) throw new Error(`boss-targets : boss ${id} sans rang ${rank}`);
@@ -327,6 +359,7 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       const lose = offElement('ATTACKER_ELEMENT_LOSE');
       if (lose !== offElement('ATTACKER_ELEMENT_EQUAL') || offElement('ATTACKER_ELEMENT_WIN'))
         throw new Error(`boss-targets : boss ${id}, règle d'élément de ${rank} non prévue`);
+      counted.add(permanentBuffs([...kitIds, ...(ctx.options ?? [])], buffs.buffs));
       const own = singularityExChoice(singularity, dungeon, ref.ranks, rank)?.default;
       const exBuff = Object.entries(singularity.exBuffs ?? {}).find(([, x]) => x.option === own);
       tiers[rank] = {
@@ -354,7 +387,19 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
     const enemies = ref
       .monsters!.filter((m) => m.wave === spawn.wave)
       .reduce((n, m) => n + (m.count ?? 1), 0);
-    bosses[id] = { element: `CET_${monster.element.toUpperCase()}`, enemies, tiers, passives };
+    if (counted.size !== 1)
+      throw new Error(`boss-targets : boss ${id}, buffs permanents différents selon le rang`);
+    const [count] = counted;
+    bosses[id] = {
+      element: `CET_${monster.element.toUpperCase()}`,
+      enemies,
+      ...(count ? { buffs: count } : {}),
+      ...(targets.targets[id].buffImmune?.length
+        ? { immune: [...targets.targets[id].buffImmune!] }
+        : {}),
+      tiers,
+      passives,
+    };
   }
   return { modes: { 'dimensional-singularity': { exBuffs, bosses } } };
 }

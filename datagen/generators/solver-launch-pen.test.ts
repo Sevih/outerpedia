@@ -246,7 +246,8 @@ describe.skipIf(!heroes)('kitPen, eePen, kitDmg, eeDmg — parité avec le calcu
 
   // Mesuré le 20/12/2026 (Dimensional Singularity), quatre attaques au point près.
   it('Demiurge Saeran : 50 % contre un boss, 30 % au burst 1, 50 % aux bursts 2 et 3', () => {
-    expect(heroes!['2000129'].kitDmg).toEqual([
+    // Le bonus par débuff de la cible (`per`) a son test dans solver-attack-context.
+    expect(heroes!['2000129'].kitDmg!.filter((d) => !d.per)).toEqual([
       { id: 'trancendent_8_2000129_1', value: 500, target: { boss: true }, minStars: 6 },
       { id: '2000129_U_1_1', value: 300, skills: ['B1'] },
       { id: '2000129_U_2_1', value: 500, skills: ['B2', 'B3'] },
