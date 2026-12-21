@@ -71,6 +71,7 @@ export function ResultTable({
   dmgData,
   dmgErr,
   missingTarget,
+  statLabelOf,
   labels: L,
 }: {
   attacker: DcChar | undefined;
@@ -98,6 +99,8 @@ export function ResultTable({
   dmgErr: string | null;
   /** Pourquoi il n'y a pas de cible (le rapport reste vide sinon sans un mot). */
   missingTarget: 'element' | 'target' | null;
+  /** Libellé d'une stat `ST_*` (DoT sans tick faute de sa stat). */
+  statLabelOf: (st: string) => string;
   labels: Props['labels'];
 }) {
   return (
@@ -345,7 +348,9 @@ export function ResultTable({
               {(() => {
                 const distinct = distinctDots(report?.slots ?? []);
                 const passive = report?.passiveDots ?? [];
-                if (!distinct.length && !passive.length) return null;
+                // Un DoT dont la stat est vide garde sa place : on la demande.
+                const missing = report?.dotMissingStats ?? [];
+                if (!distinct.length && !passive.length && !missing.length) return null;
                 const triggerLabel: Record<string, string> = {
                   ON_SPAWN: L.report.dotOnSpawn,
                   ON_TURN: L.report.dotOnTurn,
@@ -421,6 +426,28 @@ export function ResultTable({
                               </button>
                             </span>
                           )}
+                        </div>
+                      );
+                    })}
+                    {missing.map((m) => {
+                      const ref =
+                        m.tooltipId !== undefined ? effectRefs[String(m.tooltipId)] : undefined;
+                      return (
+                        <div
+                          key={`need:${m.buffId}`}
+                          className="flex flex-wrap items-center gap-1.5 text-xs"
+                        >
+                          {ref ? (
+                            <EffectRefTag r={ref} />
+                          ) : (
+                            <span className="text-content-subtle font-mono">{m.buffId}</span>
+                          )}
+                          <span className="text-warn text-2xs">
+                            {vars(L.report.dotNeed, {
+                              stat: statLabelOf(m.stat),
+                              side: m.side === 'target' ? L.panels.target : L.panels.attacker,
+                            })}
+                          </span>
                         </div>
                       );
                     })}

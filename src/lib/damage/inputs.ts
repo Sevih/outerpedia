@@ -1126,6 +1126,19 @@ export interface DamageReportResult {
   dotConditions?: GearPassiveApplied[];
   /** DoT posés par les passifs du kit hors de ses skills (§ 11). */
   passiveDots?: PassiveDotLine[];
+  /** DoT que le kit pose mais dont le tick lit une stat vide (efficacité de
+   *  l'attaquant pour BT_DOT_2000092, PV max de la cible pour le Curse) : la
+   *  ligne n'a pas de dégâts, l'écran demande la saisie. Un par effet. */
+  dotMissingStats?: DotMissingStat[];
+}
+
+/** Un DoT sans tick faute de sa stat (`dotMissingStats`). */
+export interface DotMissingStat {
+  buffId: string;
+  tooltipId?: number;
+  /** Côté de la stat manquante et son enum `ST_*`. */
+  side: 'attacker' | 'target';
+  stat: string;
 }
 
 // ── Construction ─────────────────────────────────────────────────────────────
@@ -2009,6 +2022,7 @@ export function buildDamageReport(
   // familles PV-perdus. Les entrées gatées par slot (`callers`) lisent aussi.
   const attackerAmountStats = new Set<string>(BASE_AMOUNT_STATS);
   const targetStatsRead = new Set<string>();
+  const dotMissingStats: DotMissingStat[] = [];
   {
     const reading = [
       ...attackerBuffs,
@@ -2484,18 +2498,39 @@ export function buildDamageReport(
     // Stat du TICK : lue sur le scénario GLOBAL (jamais les procs de slot).
     const g = globalScenario;
     let statValue = 0;
-    if (tick.stat === 'atk') statValue = g.attacker.attackStat;
+    // Stat que lit le tick : côté et enum, pour la demander si elle est vide.
+    let read: Pick<DotMissingStat, 'side' | 'stat'> | undefined;
+    if (tick.stat === 'atk') {
+      statValue = g.attacker.attackStat;
+      read = { side: 'attacker', stat: 'ST_ATK' };
+    }
     // CURSE : `_Defender.CharacterData.GetStatValuePermille(ST_HP, taux)` — les
     // PV max de la CIBLE (le C# l'a tranché le 26/08/2026 ; l'ASM disait le poseur).
-    else if (tick.stat === 'maxhp') statValue = g.additionalContext?.defender?.maxHP ?? 0;
-    else if (tick.stat === 'buff_chance')
+    else if (tick.stat === 'maxhp') {
+      statValue = g.additionalContext?.defender?.maxHP ?? 0;
+      read = { side: 'target', stat: 'ST_HP' };
+    } else if (tick.stat === 'buff_chance') {
       statValue = g.additionalContext?.attackerStat?.('ST_BUFF_CHANCE') ?? 0;
-    else if (row.stat !== undefined)
+      read = { side: 'attacker', stat: 'ST_BUFF_CHANCE' };
+    } else if (row.stat !== undefined) {
       statValue =
         row.stat === 'ST_ATK'
           ? g.attacker.attackStat
           : (g.additionalContext?.attackerStat?.(row.stat) ?? 0);
-    if (statValue <= 0) return undefined;
+      read = { side: 'attacker', stat: row.stat };
+    }
+    // Le tick tire son MONTANT de cette stat : la saisie la demande.
+    if (read?.side === 'attacker') attackerAmountStats.add(read.stat);
+    if (statValue <= 0) {
+      const key = row.tooltipId ?? id;
+      if (read && !dotMissingStats.some((m) => (m.tooltipId ?? m.buffId) === key))
+        dotMissingStats.push({
+          buffId: id,
+          ...(row.tooltipId !== undefined ? { tooltipId: row.tooltipId } : {}),
+          ...read,
+        });
+      return undefined;
+    }
     // ENHANCE et cap CURSE : lus sur les buffs ACTIFS de la CIBLE.
     const enhancePermille = (g.defenderBuffs ?? [])
       .filter((b) => DOT_ENHANCE_OF[row.type].includes(b.type))
@@ -3028,5 +3063,6 @@ export function buildDamageReport(
     ...(hiddenBuffHints.length ? { hiddenBuffHints } : {}),
     ...(dotConditions.length ? { dotConditions } : {}),
     ...(passiveDots.length ? { passiveDots } : {}),
+    ...(dotMissingStats.length ? { dotMissingStats } : {}),
   };
 }

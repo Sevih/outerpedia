@@ -1215,7 +1215,10 @@ export function DamageCalculatorBrowser({
               >
                 <div className="grid grid-cols-2 gap-2">
                   {sheetFields
-                    .filter((f) => f.key !== 'buff_chance')
+                    // L'EFF vit face à la RES dans la carte cible (19/10) ;
+                    // elle revient ici quand le kit en tire un MONTANT (tick
+                    // de Beth Gnosis, bonus d'efficacité) : même valeur.
+                    .filter((f) => f.key !== 'buff_chance' || amountStats.has('ST_BUFF_CHANCE'))
                     .map((f) => (
                       <label key={f.key} className="min-w-0 space-y-1">
                         <span className="text-content-subtle block truncate font-mono text-[9px] tracking-wide uppercase">
@@ -2565,6 +2568,9 @@ export function DamageCalculatorBrowser({
               dmgErr={dmgErr}
               missingTarget={
                 targetTab === 'manual' ? (tgtElement ? null : 'element') : target ? null : 'target'
+              }
+              statLabelOf={(st) =>
+                statFields.find((f) => f.key === sheetSlugOfStat(st))?.label ?? st
               }
               labels={L}
             />

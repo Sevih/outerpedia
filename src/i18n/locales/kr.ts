@@ -828,6 +828,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.tables_error':
     '계산 테이블을 불러오지 못했습니다 — 페이지를 새로고침해 주세요',
   'tools.damage-calculator.report.dot': '지속 피해',
+  'tools.damage-calculator.report.dot_need': '{side}의 {stat}을(를) 입력하여 지속 피해 계산',
   'tools.damage-calculator.report.dot_tick': '틱당 {n}',
   'tools.damage-calculator.report.dot_apply': '부여 확률 {p}%',
   'tools.damage-calculator.report.dot_on_spawn': '전투 시작 시',

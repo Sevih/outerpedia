@@ -866,6 +866,8 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.tables_error':
     'las tablas de daño no se cargaron — actualiza la página para reintentar',
   'tools.damage-calculator.report.dot': 'Daño por turno',
+  'tools.damage-calculator.report.dot_need':
+    'Introduce {stat} ({side}) para calcular este daño por turno.',
   'tools.damage-calculator.report.dot_tick': '{n} por turno',
   'tools.damage-calculator.report.dot_apply': 'probabilidad de aplicar {p}%',
   'tools.damage-calculator.report.dot_on_spawn': 'al inicio del combate',

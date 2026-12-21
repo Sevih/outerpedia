@@ -538,6 +538,8 @@ export interface DcLabels {
     needTarget: string;
     /** Lignes DoT (§ 11) — pied de la table Résultat : effet + tick. */
     dot: string;
+    /** DoT sans tick faute de sa stat : « {stat} ({side}) » à saisir. */
+    dotNeed: string;
     dotTick: string;
     dotApply: string;
     /** Pertes de PV (§ 14.5) — pied de la table Résultat : skill + montant. */

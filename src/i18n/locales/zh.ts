@@ -813,6 +813,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.loading': '正在加载计算数据…',
   'tools.damage-calculator.report.tables_error': '计算数据加载失败 — 请刷新页面重试',
   'tools.damage-calculator.report.dot': '持续伤害',
+  'tools.damage-calculator.report.dot_need': '填写{side}的{stat}以计算持续伤害',
   'tools.damage-calculator.report.dot_tick': '每跳{n}',
   'tools.damage-calculator.report.dot_apply': '施加概率{p}%',
   'tools.damage-calculator.report.dot_on_spawn': '战斗开始时',

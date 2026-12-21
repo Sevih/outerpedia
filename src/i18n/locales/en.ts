@@ -858,6 +858,8 @@ const en = {
   'tools.damage-calculator.report.tables_error':
     'damage tables failed to load — refresh the page to retry',
   'tools.damage-calculator.report.dot': 'Damage over time',
+  'tools.damage-calculator.report.dot_need':
+    'Enter {stat} ({side}) to compute this damage over time.',
   'tools.damage-calculator.report.dot_tick': '{n} per tick',
   'tools.damage-calculator.report.dot_apply': 'apply chance {p}%',
   'tools.damage-calculator.report.dot_on_spawn': 'at battle start',

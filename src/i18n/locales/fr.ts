@@ -863,6 +863,8 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.tables_error':
     'échec du chargement des tables — recharger la page',
   'tools.damage-calculator.report.dot': 'Dégâts sur la durée',
+  'tools.damage-calculator.report.dot_need':
+    'Saisissez {stat} ({side}) pour calculer ces dégâts sur la durée.',
   'tools.damage-calculator.report.dot_tick': '{n} par tick',
   'tools.damage-calculator.report.dot_apply': 'chance de pose {p} %',
   'tools.damage-calculator.report.dot_on_spawn': 'au début du combat',

@@ -1552,6 +1552,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       needElement: t(k('report.need_element')),
       needTarget: t(k('report.need_target')),
       dot: t(k('report.dot')),
+      dotNeed: t(k('report.dot_need')),
       dotTick: t(k('report.dot_tick')),
       dotApply: t(k('report.dot_apply')),
       dotOnSpawn: t(k('report.dot_on_spawn')),

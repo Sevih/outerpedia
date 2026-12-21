@@ -439,6 +439,51 @@ describe('inputs — procs SKILL_START au lanceur (captures 18/08/2026)', () => 
     expect(withAlly![0].damagePerTick).toBe(solo![0].damagePerTick);
   });
 
+  it('Gnosis Beth sans efficacité : le DoT demande la stat au lieu de disparaître', () => {
+    // Le tick BT_DOT_2000092 vaut l'efficacité de l'attaquant : vide, pas de
+    // tick, mais l'écran doit la demander, et la carte Stats la montrer.
+    const beth = (buff_chance?: number) => ({
+      ...attackerBase(),
+      id: '2000092',
+      sheet: { atk: 4580, ...(buff_chance !== undefined ? { buff_chance } : {}) },
+    });
+    const empty = buildDamageReport(beth(), target(true), data);
+    expect(distinctDots(empty.slots).filter((d) => d.type === 'BT_DOT_2000092')).toEqual([]);
+    expect(empty.dotMissingStats?.length).toBeGreaterThan(0);
+    for (const m of empty.dotMissingStats ?? [])
+      expect(m).toMatchObject({ side: 'attacker', stat: 'ST_BUFF_CHANCE' });
+    expect(empty.attackerAmountStats).toContain('ST_BUFF_CHANCE');
+    const filled = buildDamageReport(beth(300), target(true), data);
+    expect(filled.dotMissingStats).toBeUndefined();
+    const tick = distinctDots(filled.slots).find((d) => d.type === 'BT_DOT_2000092');
+    expect(tick?.damagePerTick).toBeGreaterThan(0);
+    expect(filled.attackerAmountStats).toContain('ST_BUFF_CHANCE');
+  });
+
+  it('Curse sans PV max de la cible : demandés côté cible', () => {
+    const atk = { ...attackerBase(), id: '2000014', sheet: { atk: 4000, buff_chance: 300 } };
+    const noHp = { element: 'earth', stats: { def: 2000, dmgRed: 0, cdmgRed: 0 }, boss: true };
+    const curses = (r: ReturnType<typeof buildDamageReport>) =>
+      distinctDots(r.slots).filter((d) => d.type === 'BT_DOT_CURSE');
+    const empty = buildDamageReport(atk, noHp, data);
+    expect(curses(empty)).toEqual([]);
+    expect(empty.dotMissingStats?.some((m) => m.side === 'target' && m.stat === 'ST_HP')).toBe(
+      true,
+    );
+    const withHp = buildDamageReport(atk, target(true), data);
+    expect(curses(withHp).length).toBeGreaterThan(0);
+    expect(withHp.dotMissingStats).toBeUndefined();
+  });
+
+  it("2000091 tire des dégâts de l'efficacité (transcendance) : la stat est lue pour un montant", () => {
+    const r = buildDamageReport(
+      { ...attackerBase(), id: '2000091', sheet: { hp: 20000 } },
+      target(true),
+      data,
+    );
+    expect(r.attackerAmountStats).toContain('ST_BUFF_CHANCE');
+  });
+
   it('débuff au LANCEMENT côté cible (Rhona 2000008_3_3 : DEF -50 % au S3) — le canal par slot baisse la DEF de SA ligne', () => {
     // Même scénario, S3 vs S1 : la ligne S3 se calcule contre une DEF
     // réduite de moitié — un ratio S3/S1 nettement au-dessus du seul écart

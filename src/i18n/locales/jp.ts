@@ -838,6 +838,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.tables_error':
     '計算テーブルの読み込みに失敗しました — ページを再読み込みしてください',
   'tools.damage-calculator.report.dot': '継続ダメージ',
+  'tools.damage-calculator.report.dot_need': '{side}の{stat}を入力して継続ダメージを計算',
   'tools.damage-calculator.report.dot_tick': '1回あたり{n}',
   'tools.damage-calculator.report.dot_apply': '付与率{p}%',
   'tools.damage-calculator.report.dot_on_spawn': '戦闘開始時',
