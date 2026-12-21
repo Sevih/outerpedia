@@ -108,6 +108,32 @@ describe('PatchHistoryBrowser — texte à la demande', () => {
     expect(urls()).toEqual(['/api/patch-notes?lang=jp']);
   });
 
+  it('texte de la langue en échec : pas de « Loading… » sans fin, redemandé à la frappe suivante (R-290)', async () => {
+    let fail = true;
+    const ok = fetchMock.getMockImplementation() as (url: string) => Promise<Response>;
+    fetchMock.mockImplementation(async (url: string) =>
+      fail ? new Response('', { status: 502 }) : ok(url),
+    );
+    await render();
+    const input = host.querySelector('input')!;
+    const type = async (v: string) =>
+      act(async () => {
+        const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+        set.call(input, v);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    await type('kumq');
+    expect(urls()).toEqual(['/api/patch-notes?lang=jp']);
+    expect(host.textContent).not.toContain('Loading…');
+    expect(titles().some((t) => t.includes('Maintenance'))).toBe(false);
+    fail = false;
+    await type('kumquat');
+    expect(urls()).toEqual(['/api/patch-notes?lang=jp', '/api/patch-notes?lang=jp']);
+    expect(titles().some((t) => t.includes('Maintenance'))).toBe(true);
+    await type('kumqua');
+    expect(urls()).toHaveLength(2);
+  });
+
   it('un texte introuvable : un tiret, pas « Loading… » sans fin', async () => {
     const lone: PatchPost = {
       id: 9,

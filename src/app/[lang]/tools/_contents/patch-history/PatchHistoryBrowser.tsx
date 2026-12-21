@@ -173,20 +173,24 @@ export function PatchHistoryBrowser({
   }, [era, expandedId, contents, postsLang]);
 
   // Recherche : titres tout de suite, texte dès que toute la langue est reçue
-  // (une seule demande ; refaite à la frappe suivante si elle a échoué).
+  // (une seule demande ; refaite à la frappe suivante si elle a échoué, d'où
+  // `query` dans les dépendances). Après un échec, plus de « chargement » :
+  // la recherche porte sur les titres jusqu'à la reprise.
   const searching = query.trim() !== '';
+  const [allFailed, setAllFailed] = useState(false);
   useEffect(() => {
-    if (era !== 'major9' || !searching || allRequested.current) return;
+    if (era !== 'major9' || !searching || allContents || allRequested.current) return;
     allRequested.current = true;
     void fetchContents(postsLang).then((got) => {
       if (!got) {
         allRequested.current = false;
+        setAllFailed(true);
         return;
       }
       setContents((c) => ({ ...c, ...got }));
       setAllContents(true);
     });
-  }, [era, searching, postsLang]);
+  }, [era, searching, query, allContents, postsLang]);
 
   const updateUrl = (newEra: Era, newType: string | null, hash?: string) => {
     const params = new URLSearchParams();
@@ -290,7 +294,7 @@ export function PatchHistoryBrowser({
         className="border-line-subtle bg-surface-sunken/70 text-content placeholder:text-content-subtle focus:border-accent w-full rounded-lg border px-4 py-2.5 text-sm focus:outline-none"
       />
 
-      {era === 'major9' && searching && !allContents && (
+      {era === 'major9' && searching && !allContents && !allFailed && (
         <p className="text-content-subtle -mt-3 text-xs">{labels.loading}</p>
       )}
 
