@@ -228,6 +228,10 @@ export interface HiddenBuffHint {
 }
 
 export interface GearPassivesInfo {
+  /** `ToolTipID` des marqueurs que le porteur garde tout le combat (buff
+   *  PASSIVE sur lui-même, sans durée ni condition : les deux marqueurs de l'EE
+   *  de Bell Cranel) — lus par les conditions `CASTER_HAS_BUFF` des DoT. */
+  marks?: number[];
   /** Buffs permanents du porteur que le jeu COMPTE (`GetBuffCount`) sans leur
    *  donner d'icône : le joueur ne peut pas les voir, donc pas les saisir. */
   hiddenBuffs?: string[];
@@ -571,7 +575,7 @@ function damageRelevant(row: DataBuffLevel): boolean {
   return ATTACKER_TYPES.has(row.type) || DEFENDER_TYPES.has(row.type);
 }
 
-function toActiveBuff(row: DataBuffLevel, buffId: string): ActiveBuff {
+export function toActiveBuff(row: DataBuffLevel, buffId: string): ActiveBuff {
   return {
     type: row.type,
     ...(row.stat !== undefined ? { stat: row.stat } : {}),
@@ -1152,6 +1156,16 @@ export function makeCollector(
       return;
     }
     const row = pickBuffRow(rows, level);
+    if (
+      row &&
+      !allyReceiver &&
+      row.createType === 'PASSIVE' &&
+      row.targetType === 'ME' &&
+      row.turnDuration === -1 &&
+      row.conditionType === undefined &&
+      row.tooltipId !== undefined
+    )
+      (info.marks ??= []).push(row.tooltipId);
     if (row) feed(source, sourceId, buffId, row, procCallers);
   };
 
@@ -1643,5 +1657,6 @@ export function resolveKitPassives(
       MAIN_SLOT_OF[sk.type] ?? (sk.type.startsWith('SKT_BURST_') ? burstSlot : undefined);
     if (slot !== undefined) d.slot = slot;
   }
+  if (ownMarks.size) info.marks = [...new Set([...(info.marks ?? []), ...ownMarks])];
   return info;
 }

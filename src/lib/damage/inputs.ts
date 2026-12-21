@@ -47,6 +47,7 @@ import {
   ADDITIVE_ATTACK_TYPE,
   bossQuirkRates,
   burstableSlotOf,
+  gearConditionMet,
   pickBuffRow,
   resolveGearPassives,
   resolveKitPassives,
@@ -58,6 +59,7 @@ import {
   type FightFacts,
   RESOURCE_TYPE,
   SKILL_RANGE_SWITCHES,
+  toActiveBuff,
   type GearSelection,
 } from './gear';
 import {
@@ -236,6 +238,8 @@ export interface DataBuffLevel {
   removeType?: string;
   /** Compté par le jeu comme buff ou débuff, mais sans icône en combat. */
   noIcon?: true;
+  /** `IsEquip` — buff porté par un équipement (EE, set…), pas par le kit. */
+  isEquip?: boolean;
   /** Pose sans jet de résistance § 5 si `isIgnoreResist` (dont
    *  `DEBUFF_IGNORE_RESIST`, `DEBUFF_IGNORE_ALL`) ; ≥ DEBUFF = débuff
    *  (`IsDebuff`, polarité du renfort ENHANCE § 14.1). */
@@ -1038,6 +1042,11 @@ export interface DamageReportResult {
   /** Buffs sans icône de l'attaquant que le jeu compte après une action que
    *  le scénario ne connaît pas : la consigne des compteurs les nomme. */
   hiddenBuffHints?: HiddenBuffHint[];
+  /** DoT des skills posés sous une condition d'état de combat que le moteur
+   *  ne voit pas (« la cible porte … », « le lanceur porte … ») : une case à
+   *  cocher chacun (z `cs`), comme les mécaniques `stateful` du kit. Jamais
+   *  des buffs du hit : seulement la ligne de DoT. */
+  dotConditions?: GearPassiveApplied[];
 }
 
 // ── Construction ─────────────────────────────────────────────────────────────
@@ -2141,11 +2150,157 @@ export function buildDamageReport(
   // Signalements de DONNÉE (remontés au rapport) — remplis par pushSlot et
   // les gardes burst plus bas.
   const dataIssues: string[] = [];
+  // Conditions des DoT. Le porteur (`OWNER`) d'un DoT est la CIBLE : `OWNER_IS_BOSS`
+  // = « la cible est un boss » (Bleed du S1 de Francesca), `OWNER_HAS_BUFF` =
+  // « la cible porte … ». Évaluées : les conditions statiques (boss, éléments,
+  // classe), la portée du skill, `OWNER_ALONE` (cible seule, vraie dans le modèle
+  // duel), les buffs que le lanceur garde tout le combat (marqueurs de l'EE de
+  // Bell Cranel), ceux des chips et ceux que l'attaque pose elle-même avant le
+  // DoT. Le reste se déclare (z `cs`) : la case du DoT, ou celle d'une mécanique
+  // du même skill qui attend le même buff (S2 de Notia).
+  const casterMarks = new Set<number>([
+    ...(kitPassives.marks ?? []),
+    ...(gearPassives?.marks ?? []),
+    ...(chaosPassives?.marks ?? []),
+    ...(bossCtx.attackerTooltips ?? []),
+  ]);
+  const targetMarks: ReadonlySet<number> = bossCtx.defenderTooltips ?? new Set();
+  const dotConditions: GearPassiveApplied[] = [];
+  // `ToolTipID` posés seulement par des équipements, en permanence (index
+  // construit à la première demande).
+  let equipMarks: Map<number, boolean> | undefined;
+  const equipOnlyMark = (tooltip: number): boolean => {
+    if (!equipMarks) {
+      equipMarks = new Map();
+      for (const rows of Object.values(data.buffs.buffs))
+        for (const r of rows) {
+          if (r.tooltipId === undefined) continue;
+          const mark = r.isEquip === true && r.createType === 'PASSIVE' && r.turnDuration === -1;
+          equipMarks.set(r.tooltipId, (equipMarks.get(r.tooltipId) ?? true) && mark);
+        }
+    }
+    return equipMarks.get(tooltip) === true;
+  };
+  const sameCondDeclared = (
+    buffIds: string[],
+    cond: string,
+    value: number | undefined,
+    level: number,
+  ): boolean =>
+    buffIds.some((b) => {
+      if (metConditions?.has(b) !== true) return false;
+      const r = pickBuffRow(data.buffs.buffs[b] ?? [], level);
+      return r?.conditionType === cond && r.conditionValue === value;
+    });
+  const dotConditionMet = (
+    id: string,
+    row: DataBuffLevel,
+    buffIds: string[],
+    level: number,
+    skType: string,
+    skillId: string,
+  ): boolean => {
+    const cond = row.conditionType;
+    if (cond === undefined || cond === 'OWNER_ALONE') return true;
+    if (cond.startsWith('CASTER_SKILL_RANGE_')) {
+      const range = cond.slice('CASTER_SKILL_RANGE_'.length);
+      return (
+        skillRanges[skType] === range &&
+        (row.createType !== 'SKILL_START' || baseSkillRanges[skType] === range)
+      );
+    }
+    const value = row.conditionValue;
+    const members =
+      value !== undefined ? (data.buffs.tooltipGroups?.[String(value)] ?? [value]) : [];
+    // Buff posé par l'attaque avant ce DoT, à coup sûr : sur le lanceur, ou sur
+    // la cible quand il ne peut pas être résisté.
+    const at = buffIds.indexOf(id);
+    const posedBefore = (onEnemy: boolean): boolean =>
+      buffIds.some((b, i) => {
+        if (b === id) return false;
+        const r = pickBuffRow(data.buffs.buffs[b] ?? [], level);
+        if (r?.tooltipId === undefined || !members.includes(r.tooltipId)) return false;
+        if (r.conditionType !== undefined || (r.createRate ?? 1000) < 1000) return false;
+        const before =
+          (r.createType === 'SKILL_START' && row.createType !== 'SKILL_START') ||
+          (r.createType === row.createType && i < at);
+        if (!before) return false;
+        return onEnemy
+          ? r.targetType?.startsWith('ENEMY') === true &&
+              isIgnoreResist(r.buffDebuffType) &&
+              !isImmuneTo(r)
+          : r.targetType === 'ME' || r.targetType === 'MY_TEAM';
+      });
+    let positive: string | undefined;
+    let sure = false;
+    if (cond === 'CASTER_HAS_BUFF' || cond === 'CASTER_HAS_NOT_BUFF') {
+      positive = 'CASTER_HAS_BUFF';
+      sure = members.some((m) => casterMarks.has(m)) || posedBefore(false);
+    } else if (cond === 'OWNER_HAS_BUFF' || cond === 'OWNER_HAS_NOT_BUFF') {
+      positive = 'OWNER_HAS_BUFF';
+      sure = members.some((m) => targetMarks.has(m)) || posedBefore(true);
+    } else {
+      const met = gearConditionMet(
+        cond,
+        value,
+        attackerElement,
+        defenderElement,
+        fight,
+        undefined,
+        target.boss === true,
+        defenderElement,
+      );
+      if (met !== undefined) return met;
+    }
+    // Forme négative : vraie tant que le buff n'est ni certain ni déclaré par
+    // la case d'une ligne positive du même skill (Bell Cranel : la Burn qui
+    // peut être résistée, puis l'autre une fois le buff obtenu).
+    if (positive !== undefined && cond !== positive)
+      return !sure && !sameCondDeclared(buffIds, positive, value, level);
+    if (sure) return true;
+    // Buff que seul un équipement porte (marqueurs de l'EE de Bell Cranel) :
+    // l'équipement saisi en décide, rien à déclarer.
+    if (positive !== undefined && members.length && members.every(equipOnlyMark)) return false;
+    // Condition d'état : la case la déclare remplie, celle du DoT ou celle
+    // d'une mécanique du même skill qui attend la même chose.
+    const declared = sameCondDeclared(buffIds, cond, value, level);
+    // Une mécanique du kit attend déjà ce buff sur ce skill : sa case suffit.
+    const covered = [...kitPassives.entries, ...(gearPassives?.entries ?? [])].some(
+      (e) =>
+        e.stateful === true &&
+        e.buffId !== id &&
+        buffIds.includes(e.buffId) &&
+        e.condition === cond &&
+        e.conditionValue === value,
+    );
+    if (!covered) {
+      const shown = dotConditions.find((e) => e.buffId === id);
+      if (shown) {
+        if (!shown.callers?.includes(skType)) shown.callers = [...(shown.callers ?? []), skType];
+      } else
+        dotConditions.push({
+          source: 'kit',
+          sourceId: skillId,
+          buffId: id,
+          side: 'defender',
+          buff: toActiveBuff(row, id),
+          // Le porteur est la cible : libellé « la cible porte … ».
+          condition: cond.startsWith('OWNER_') ? `TARGET_${cond.slice(6)}` : cond,
+          ...(value !== undefined ? { conditionValue: value } : {}),
+          callers: [skType],
+          stateful: true,
+          active: declared,
+        });
+    }
+    return declared;
+  };
   const collectSlotDots = (
     buffIds: string[],
     buffLevel: number,
     slotScenario: ReportScenario,
     globalScenario: ReportScenario,
+    skType: string,
+    skillId: string,
   ): SlotDotLine[] => {
     const out: SlotDotLine[] = [];
     for (const id of buffIds) {
@@ -2155,12 +2310,7 @@ export function buildDamageReport(
       if (!row || !row.type.startsWith('BT_DOT_')) continue;
       if (row.type === 'BT_DOT_CURSE_CAP') continue; // plafond, pas un DoT
       if (!row.targetType?.startsWith('ENEMY')) continue;
-      // Conditions : `OWNER_ALONE` = cible seule, vraie dans le modèle duel
-      // (voir le bloc au-dessus de collectSlotDots) ; toute autre row
-      // conditionnelle = inactive par défaut (contexte absent = 0, § 12.1) —
-      // ex. le Bleed OWNER_IS_BOSS du S1 de Francesca (version monstre du
-      // kit) : jamais posé par un attaquant joueur.
-      if (row.conditionType !== undefined && row.conditionType !== 'OWNER_ALONE') continue;
+      if (!dotConditionMet(id, row, buffIds, buffLevel, skType, skillId)) continue;
       if (row.applyingType !== 'OAT_RATE' || row.value === undefined) continue;
       const tick = DOT_TICK[row.type];
       if (!tick) {
@@ -2220,7 +2370,12 @@ export function buildDamageReport(
       const twin = out.find(
         (d) => d.type === row.type && (d.tooltipId ?? d.buffId) === (row.tooltipId ?? id),
       );
-      if (twin) continue;
+      // Deux lignes du même effet, chacune avec son jet (Vlada en avantage
+      // élémentaire : deux Burn à 70 %) : l'effet est là si l'une passe.
+      if (twin) {
+        twin.applyProbability = 1 - (1 - twin.applyProbability) * (1 - line.applyProbability);
+        continue;
+      }
       out.push({
         buffId: id,
         type: row.type,
@@ -2404,7 +2559,7 @@ export function buildDamageReport(
       slotScenario,
       options,
     );
-    const dots = collectSlotDots(lv.buffIds, lv.level, slotScenario, scenario);
+    const dots = collectSlotDots(lv.buffIds, lv.level, slotScenario, scenario, sk.type, sk.id);
     slots.push({
       slot,
       skillId: sk.id,
@@ -2453,5 +2608,6 @@ export function buildDamageReport(
     ...(chaosPassives ? { chaosPassives } : {}),
     ...(allyPassives ? { allyPassives } : {}),
     ...(hiddenBuffHints.length ? { hiddenBuffHints } : {}),
+    ...(dotConditions.length ? { dotConditions } : {}),
   };
 }

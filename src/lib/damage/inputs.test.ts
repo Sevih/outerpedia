@@ -1127,3 +1127,91 @@ describe('inputs — cible : passif de fiche, RES, quirks « boss », IsIgnoreRe
     ).toBe(1);
   });
 });
+
+describe('DoT des skills sous condition', () => {
+  const dataEq = { ...data, equipment: equipmentData } as unknown as DamageData;
+  const target = (element: string, boss: boolean) => ({
+    element,
+    stats: { hp: 500000, def: 2000, dmgRed: 0, cdmgRed: 0 },
+    boss,
+  });
+  const dotsOf = (r: ReturnType<typeof buildDamageReport>, slot: string) =>
+    r.slots.find((x) => x.slot === slot && x.burst === undefined)!.dots ?? [];
+
+  it('cible boss : le Poison du S1 de Gnosis Viella (OWNER_IS_BOSS) ne vaut que contre un boss', () => {
+    // Poison en % des PV du lanceur (ST_HP) : sans PV sur la fiche, pas de tick.
+    const atk = { ...attackerBase(), id: '2000109', sheet: { atk: 3000, hp: 20000 } };
+    // Deux Poison du même effet (1_2 à la fin du skill, 1_3 au début contre un
+    // boss) : une seule ligne, dont la chance cumule les deux jets.
+    const poison = (boss: boolean) => {
+      const d = dotsOf(buildDamageReport(atk, target('earth', boss), data), 'S1');
+      expect(d.map((x) => x.buffId)).toEqual(['2000109_1_2']);
+      return d[0].applyProbability;
+    };
+    const normal = poison(false);
+    expect(normal).toBeLessThan(1);
+    expect(poison(true)).toBeGreaterThan(normal);
+  });
+
+  it('élément : la Burn du S1 de Vlada (ATTACKER_ELEMENT_WIN) suit l’avantage élémentaire', () => {
+    const atk = { ...attackerBase(), id: '2000073' }; // Fire
+    // Deux Burn identiques à 70 % en avantage (une seule ligne, l'effet ne se
+    // cumule pas) : présente si l'une des deux passe.
+    const burn = (element: string) => {
+      const d = dotsOf(buildDamageReport(atk, target(element, false), data), 'S1');
+      expect(d).toHaveLength(1);
+      return d[0].applyProbability;
+    };
+    const one = burn('water');
+    expect(one).toBeLessThan(1);
+    expect(burn('earth')).toBeCloseTo(1 - (1 - one) ** 2, 10);
+  });
+
+  it('« la cible porte … » : le Lightning du S3 de Sigma se déclare par sa propre case', () => {
+    const atk = { ...attackerBase(), id: '2000052' };
+    const off = buildDamageReport(atk, target('earth', true), data);
+    expect(dotsOf(off, 'S3').map((d) => d.buffId)).not.toContain('2000052_3_3');
+    const entry = off.dotConditions?.find((e) => e.buffId === '2000052_3_3');
+    expect(entry?.condition).toBe('TARGET_HAS_BUFF');
+    expect(entry?.callers).toEqual(['SKT_ULTIMATE']);
+    expect(entry?.active).toBe(false);
+    const on = buildDamageReport(
+      { ...atk, metConditions: ['2000052_3_3'] },
+      target('earth', true),
+      data,
+    );
+    expect(dotsOf(on, 'S3').map((d) => d.buffId)).toContain('2000052_3_3');
+    expect(on.dotConditions?.find((e) => e.buffId === '2000052_3_3')?.active).toBe(true);
+  });
+
+  it('« le lanceur porte … » : le Poison du S2 de Notia suit la case de la mécanique du même skill', () => {
+    const atk = { ...attackerBase(), id: '2000056' };
+    const off = buildDamageReport(atk, target('earth', true), data);
+    expect(dotsOf(off, 'S2').map((d) => d.buffId)).not.toContain('2000056_2_3');
+    // La mécanique 2000056_2_4 attend le même buff : pas de seconde case.
+    expect(off.kitPassives?.entries.some((e) => e.buffId === '2000056_2_4' && e.stateful)).toBe(
+      true,
+    );
+    expect(off.dotConditions?.some((e) => e.buffId === '2000056_2_3') ?? false).toBe(false);
+    const on = buildDamageReport(
+      { ...atk, metConditions: ['2000056_2_4'] },
+      target('earth', true),
+      data,
+    );
+    expect(dotsOf(on, 'S2').map((d) => d.buffId)).toContain('2000056_2_3');
+  });
+
+  it('marqueur de l’EE : la Burn du S1 de Bell Cranel ne peut plus être résistée avec l’EE +10', () => {
+    const atk = { ...attackerBase(), id: '2000095' };
+    const s1 = (gear?: AttackerBuildInput['gear']) =>
+      dotsOf(
+        buildDamageReport({ ...atk, ...(gear ? { gear } : {}) }, target('earth', true), dataEq),
+        'S1',
+      );
+    expect(s1().map((d) => d.buffId)).toEqual(['2000095_1_1']);
+    expect(s1({ ee: { enchant: 10 } }).map((d) => d.buffId)).toEqual(['2000095_1_2']);
+    // Sans EE, aucune case : le buff vient de l'équipement, pas du combat.
+    const r = buildDamageReport(atk, target('earth', true), dataEq);
+    expect(r.dotConditions?.some((e) => e.buffId.startsWith('2000095_1_')) ?? false).toBe(false);
+  });
+});

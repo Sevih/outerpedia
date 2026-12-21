@@ -489,8 +489,13 @@ export function DamageCalculatorBrowser({
   // d'ALLIÉS) — leur condition d'ÉTAT de combat (ressource, buffs posés… —
   // CheckAvailable § 12.1) n'est jamais évaluée par le moteur ; la coche du
   // panneau Contexte la déclare remplie (z `cs`).
+  // + les DoT des skills posés sous une condition d'état (« si la cible porte
+  // … ») : même coche, la ligne de DoT n'apparaît que déclarée.
   const statefulPassives = report
-    ? attackerInfos(report).flatMap((i) => i.entries.filter((e) => e.stateful))
+    ? [
+        ...attackerInfos(report).flatMap((i) => i.entries.filter((e) => e.stateful)),
+        ...(report.dotConditions ?? []),
+      ]
     : [];
 
   const declareStacks = (buffId: string, next: number): void =>
@@ -2042,6 +2047,10 @@ export function DamageCalculatorBrowser({
                         const m = mechLabel(e);
                         const cond = mechCond(e);
                         const amount = mechAmount(e);
+                        const dotRef =
+                          e.buff.type.startsWith('BT_DOT_') && e.buff.tooltipId !== undefined
+                            ? effectRefs[String(e.buff.tooltipId)]
+                            : undefined;
                         const on = metConds.includes(e.buffId);
                         return (
                           <label
@@ -2059,6 +2068,7 @@ export function DamageCalculatorBrowser({
                               {m.name}
                             </span>
                             {amount && <span className="text-2xs font-mono">{amount}</span>}
+                            {dotRef && <EffectRefTag r={dotRef} />}
                             {m.slot && (
                               <span className="text-content-subtle font-mono text-[9px]">
                                 {m.slot}
