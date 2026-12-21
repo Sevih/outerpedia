@@ -15,7 +15,7 @@
  * pas la seule.
  */
 import { revalidatePath } from 'next/cache';
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { refreshCdnHtml, type CdnHtmlPath } from '@/lib/cdn-html';
 import { refuseUnlessBearer } from '@/lib/internal-auth';
 
@@ -61,12 +61,23 @@ export async function POST(request: Request): Promise<Response> {
   if (refused) return refused;
 
   for (const route of TIME_SENSITIVE_ROUTES) revalidatePath(route, 'page');
-  const cdn = await refreshCdnHtml(TIME_SENSITIVE_CDN_PATHS);
-  if (!cdn.purged && cdn.error !== undefined) console.warn(`[revalidate] ${cdn.error}`);
+  // Chauffe et purge Cloudflare APRÈS la réponse (R-293) : `revalidatePath` ne
+  // fait que mettre l'invalidation en file, Next l'applique au retour du
+  // handler (app-route `finalizeResponse` → `resolvePendingRevalidations`,
+  // Next 16.4.6 ; le cache ISR en mémoire marque la page expirée dans ce même
+  // passage, avant l'envoi de la réponse). Chauffée dans le handler, la page
+  // serait encore celle de la veille, et une visite entre la purge et le
+  // retour la remettrait chez Cloudflare pour tout son `s-maxage`. Le résultat
+  // va donc aux journaux du conteneur, plus dans la réponse (le cron ne la
+  // lit pas : `wget -O /dev/null`).
+  after(async () => {
+    const cdn = await refreshCdnHtml(TIME_SENSITIVE_CDN_PATHS);
+    if (cdn.purged) console.info('[revalidate] HTML purgé chez Cloudflare.');
+    else if (cdn.error !== undefined) console.warn(`[revalidate] ${cdn.error}`);
+  });
 
   return NextResponse.json({
     revalidated: TIME_SENSITIVE_ROUTES,
-    cdnPurged: cdn.purged,
     at: new Date().toISOString(),
   });
 }
