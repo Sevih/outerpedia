@@ -1034,6 +1034,11 @@ export function distinctHpLosses(slots: SlotReport[]): SlotHpLossLine[] {
   return out;
 }
 
+/** Clé de dédup d'un DoT : effet + tick + proba (la durée ne compte pas). */
+export function dotKey(d: SlotDotLine): string {
+  return `${d.tooltipId ?? d.buffId}|${d.damagePerTick}|${d.applyProbability}`;
+}
+
 /**
  * DoT DISTINCTS d'un rapport — dédup par EFFET + tick + proba, pas par slot
  * ni par buffId : les poses jumelles (les Bleeds du S1/S2 de Francesca)
@@ -1047,7 +1052,7 @@ export function distinctDots(slots: SlotReport[]): SlotDotLine[] {
   const out: SlotDotLine[] = [];
   for (const s of slots) {
     for (const d of s.dots ?? []) {
-      const key = `${d.tooltipId ?? d.buffId}|${d.damagePerTick}|${d.applyProbability}`;
+      const key = dotKey(d);
       if (seen.has(key)) continue;
       seen.add(key);
       out.push(d);

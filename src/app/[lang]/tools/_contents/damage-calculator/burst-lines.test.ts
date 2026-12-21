@@ -7,7 +7,8 @@ import { describe, expect, it } from 'vitest';
 import { buildDamageReport } from '@/lib/damage/inputs';
 import { buildInputsFromZ, type CalculatorUrlState } from '@/lib/damage/scenario';
 import { loadDamageTables } from '@/lib/data/damage-tables';
-import { mergeByBurst } from './ResultTable';
+import { dotSources, mergeByBurst } from './ResultTable';
+import { distinctDots, dotKey } from '@/lib/damage/inputs';
 
 describe('mergeByBurst', () => {
   const pick = (sr: { hpLosses?: { buffId: string; amount: number }[] }) =>
@@ -37,4 +38,31 @@ describe('mergeByBurst', () => {
     );
     expect(lines).toEqual(['S2:1', 'S2 · Burst 2/3:2']);
   });
+});
+
+describe('dotSources', () => {
+  it('Sigma : le Shock dit « S2 », puis « S2, S3 » avec la case du S3, même nombre', async () => {
+    const data = await loadDamageTables();
+    const run = (cs?: string[]) => {
+      const st = {
+        a: '2000052',
+        g: 1,
+        te: 'earth',
+        tv: { hp: '500000' },
+        ...(cs ? { cs } : {}),
+      } as CalculatorUrlState;
+      const { attacker, target } = buildInputsFromZ(st, { codexLevel: 0, guildLevel: 0 });
+      const atk = { ...attacker!, sheet: { atk: 5000, hp: 20000 } };
+      const report = buildDamageReport(atk, target!, data, {});
+      const sources = dotSources(report.slots, 'Burst');
+      return distinctDots(report.slots).map(
+        (d) => `${(sources.get(dotKey(d)) ?? []).join(', ')} ${d.buffId} ${d.damagePerTick}`,
+      );
+    };
+    const off = run();
+    const on = run(['2000052_3_3']);
+    expect(off).toHaveLength(1);
+    expect(off[0]).toMatch(/^S2 2000052_2_1 \d+$/);
+    expect(on).toEqual([off[0].replace(/^S2 /, 'S2, S3 ')]);
+  }, 60_000);
 });

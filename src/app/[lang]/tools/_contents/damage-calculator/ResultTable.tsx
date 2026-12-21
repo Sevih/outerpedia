@@ -9,7 +9,12 @@
  * rapport restent au parent).
  */
 import { Fragment } from 'react';
-import { distinctDots, type DamageData, type DamageReportResult } from '@/lib/damage/inputs';
+import {
+  distinctDots,
+  dotKey,
+  type DamageData,
+  type DamageReportResult,
+} from '@/lib/damage/inputs';
 import type { DamageBranch } from '@/lib/damage/harness';
 import type { Lang } from '@/lib/i18n/config';
 import type { DcChar, DcEffectRef, DcSkillRow, Props } from './contracts';
@@ -52,6 +57,25 @@ export function mergeByBurst<T>(
     const tag = lv.length === all ? burstLabel : `${burstLabel} ${lv.join('/')}`;
     return { slot: `${g.slot} · ${tag}`, item: g.item };
   });
+}
+
+/**
+ * Skills qui posent chaque ligne DoT DISTINCTE (clé `dotKey`) : « S2 », « S2 ·
+ * Burst » (rangés avec leur skill, comme `mergeByBurst`), dans l'ordre des
+ * slots. Une pose sous condition (case « la cible porte … ») ajoute son skill à
+ * la ligne qu'elle rejoint sans en changer le nombre (Sigma : « S2, S3 »,
+ * demande de sevih du 21/12 : « aucune ref à S2 ou S3 »).
+ */
+export function dotSources(
+  slots: DamageReportResult['slots'],
+  burstLabel: string,
+): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  const lines = mergeByBurst(slots, burstLabel, (sr) =>
+    (sr.dots ?? []).map((d) => ({ key: dotKey(d), item: dotKey(d) })),
+  );
+  for (const { slot, item } of lines) out.set(item, [...(out.get(item) ?? []), slot]);
+  return out;
 }
 
 export function ResultTable({
@@ -347,6 +371,7 @@ export function ResultTable({
                       les cellules de branches (dépannage d'un tick § 11). */}
               {(() => {
                 const distinct = distinctDots(report?.slots ?? []);
+                const sources = dotSources(report?.slots ?? [], L.report.burst);
                 const passive = report?.passiveDots ?? [];
                 // Un DoT dont la stat est vide garde sa place : on la demande.
                 const missing = report?.dotMissingStats ?? [];
@@ -374,6 +399,9 @@ export function ResultTable({
                           key={`${d.buffId}:${di}`}
                           className="flex flex-wrap items-center gap-1.5 text-xs"
                         >
+                          <span className="text-content-subtle font-mono">
+                            {(sources.get(dotKey(d)) ?? []).join(', ')}
+                          </span>
                           {ref ? (
                             <EffectRefTag r={ref} />
                           ) : (
