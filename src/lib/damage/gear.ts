@@ -378,6 +378,9 @@ const STATE_CONDITIONS = new Set([
   'OWNER_HAS_NOT_BUFF',
   'OWNER_ALONE',
   'OWNER_TOGETHER',
+  // Groupe posé sur l'ennemi, enfant sur le lanceur (`groupChildren`).
+  'TARGET_ALONE',
+  'TARGET_TOGETHER',
   'OWNER_RUN_COUNTER',
   'CASTER_HAS_BUFF',
   'CASTER_HAS_NOT_BUFF',
@@ -575,6 +578,53 @@ export function gearConditionMet(
 export function pickBuffRow(rows: DataBuffLevel[], level: number): DataBuffLevel | undefined {
   for (let i = rows.length - 1; i >= 0; i--) if (rows[i].level <= level) return rows[i];
   return undefined;
+}
+
+/**
+ * Les buffs qu'une ligne `BT_GROUP` pose (`Value` = id du groupe), au niveau
+ * de la ligne. Chaque enfant prend le MOMENT de la ligne de groupe (création,
+ * skills lanceurs) et sa condition quand elle en a une ; une condition
+ * `OWNER_*` d'un groupe posé sur l'ennemi parle de la CIBLE (Edelweiss S3 :
+ * « si la cible est seule ») et se lit `TARGET_*` sur un enfant qui vise le
+ * lanceur. Groupe à TIRAGE (un enfant au hasard, Holy Night's Blessing
+ * Dianne) : non développé, la ligne reste signalée — ses enfants sont des
+ * buffs ordinaires (ATK, dégâts crit…) que les chips représentent déjà.
+ * `undefined` : groupe absent ou non développé.
+ */
+export function groupChildren(
+  row: DataBuffLevel,
+  buffs: DamageBuffsData,
+  level: number,
+): { id: string; row: DataBuffLevel; own: DataBuffLevel }[] | undefined {
+  const group = buffs.groups?.[String(row.value ?? '')];
+  if (!group?.buffIds.length) return undefined;
+  if (group.buffIds.length > 1 && group.all !== true) return undefined;
+  const onEnemy = row.targetType?.startsWith('ENEMY') === true;
+  const out: { id: string; row: DataBuffLevel; own: DataBuffLevel }[] = [];
+  for (const id of group.buffIds) {
+    const own = pickBuffRow(buffs.buffs[id] ?? [], level);
+    // Marqueur sans stat (2000106, 2000079 S2) : rien pour le coup.
+    if (!own || (own.type === 'BT_STAT' && own.stat === undefined)) continue;
+    const cond = row.conditionType;
+    const toTarget = onEnemy && own.targetType?.startsWith('ENEMY') !== true;
+    out.push({
+      id,
+      own,
+      row: {
+        ...own,
+        createType: row.createType,
+        callerSkillType: row.callerSkillType,
+        ...(cond !== undefined
+          ? {
+              conditionType: toTarget ? cond.replace(/^OWNER_/, 'TARGET_') : cond,
+              conditionValue: row.conditionValue,
+              conditionValue2: row.conditionValue2,
+            }
+          : {}),
+      },
+    });
+  }
+  return out.length ? out : undefined;
 }
 
 /** Lignes spéciales actives au niveau donné : la plus haute `IsAdd=false`
@@ -1188,7 +1238,30 @@ export function makeCollector(
       row.tooltipId !== undefined
     )
       (info.marks ??= []).push(row.tooltipId);
-    if (row) feed(source, sourceId, buffId, row, procCallers);
+    if (!row) return;
+    const expanded = row.type.startsWith('BT_GROUP') ? groupChildren(row, buffs, level) : undefined;
+    if (!expanded) {
+      feed(source, sourceId, buffId, row, procCallers);
+      return;
+    }
+    // Ligne `BT_GROUP` : elle pose les buffs de son groupe — un buff posé par
+    // deux chemins (deux lignes du même skill vers le même enfant : Delta
+    // contre un boss OU une cible plus lente) reste UN buff, compté une fois.
+    for (const { id, row: child } of expanded) {
+      const before = { entries: info.entries.length, dynamic: info.dynamic.length };
+      feed(source, sourceId, id, child, procCallers);
+      const added = info.entries.splice(before.entries);
+      const known = info.entries.filter((e) => e.buffId === id);
+      if (known.some((e) => e.active)) {
+        // déjà posé par un autre chemin : rien de plus
+      } else if (added.some((e) => e.active)) {
+        info.entries = info.entries.filter((e) => e.buffId !== id);
+        info.entries.push(...added);
+      } else info.entries.push(...added);
+      const dyn = info.dynamic.splice(before.dynamic);
+      for (const d of dyn)
+        if (!info.dynamic.some((o) => o.buffId === d.buffId)) info.dynamic.push(d);
+    }
   };
 
   return { info, feed, feedBuff };
@@ -1668,20 +1741,37 @@ export function resolveKitPassives(
       served.add(b);
       const refs = activeRefs.get(b);
       feedBuff('kit', sk.id, b, wanted, refs ? [...refs] : undefined);
-      const dotRow = pickBuffRow(buffs.buffs[b] ?? [], wanted);
-      if (
-        !allyReceiver &&
-        dotRow?.type.startsWith('BT_DOT_') &&
-        dotRow.type !== 'BT_DOT_CURSE_CAP' &&
-        dotRow.targetType?.startsWith('ENEMY') &&
-        PASSIVE_DOT_TRIGGERS.has(dotRow.createType ?? '')
-      ) {
+      const own = pickBuffRow(buffs.buffs[b] ?? [], wanted);
+      // L'enfant d'un groupe déjà servi ne l'est pas une seconde fois par sa
+      // propre référence (Midnight Rush Skadi S1 : groupe 159 et son enfant).
+      if (own?.type.startsWith('BT_GROUP'))
+        for (const c of groupChildren(own, buffs, wanted) ?? []) served.add(c.id);
+      // Un DoT peut venir d'un groupe (Gnosis Beth, trans_8 : frappée, elle
+      // pose son DoT) : moment du groupe, conditions de l'enfant lues au tick.
+      const dotRows = own?.type.startsWith('BT_GROUP')
+        ? (groupChildren(own, buffs, wanted) ?? []).map((c) => ({
+            id: c.id,
+            row: c.own,
+            trigger: own.createType ?? '',
+          }))
+        : own
+          ? [{ id: b, row: own, trigger: own.createType ?? '' }]
+          : [];
+      for (const { id, row: dotRow, trigger } of dotRows) {
+        if (
+          allyReceiver ||
+          !dotRow.type.startsWith('BT_DOT_') ||
+          dotRow.type === 'BT_DOT_CURSE_CAP' ||
+          dotRow.targetType?.startsWith('ENEMY') !== true ||
+          !PASSIVE_DOT_TRIGGERS.has(trigger)
+        )
+          continue;
         const slot =
           MAIN_SLOT_OF[sk.type] ?? (sk.type.startsWith('SKT_BURST_') ? burstSlot : undefined);
         (info.passiveDots ??= []).push({
-          buffId: b,
+          buffId: id,
           level: wanted,
-          trigger: dotRow.createType!,
+          trigger,
           ...(slot !== undefined ? { slot } : {}),
         });
       }

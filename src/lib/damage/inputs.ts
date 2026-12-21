@@ -2769,7 +2769,13 @@ export function buildDamageReport(
     const row = pickBuffRow(data.buffs.buffs[ref.buffId] ?? [], ref.level);
     if (!isEnemyDot(row)) continue;
     const cond = row.conditionType;
-    if (cond !== undefined && !cond.startsWith('CASTER_DAMAGED')) {
+    // Marqueur que le porteur garde tout le combat (Gnosis Beth, 2000092).
+    const marked =
+      cond === 'CASTER_HAS_BUFF' &&
+      (
+        data.buffs.tooltipGroups?.[String(row.conditionValue ?? 0)] ?? [row.conditionValue ?? 0]
+      ).some((m) => casterMarks.has(m));
+    if (cond !== undefined && !cond.startsWith('CASTER_DAMAGED') && !marked) {
       const met = gearConditionMet(
         cond,
         row.conditionValue,

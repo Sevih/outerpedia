@@ -1017,3 +1017,90 @@ describe('quirks « boss » (lignes 198 à 201, `CheckNodeApply`) : la CIBLE seu
     expect(bossQuirkRates({ [bossNodes[0]]: 0, '101': 10 }, awakening, buffs)).toEqual({});
   });
 });
+
+describe('groupes de buffs (BT_GROUP) : la ligne pose les buffs de son groupe', () => {
+  const hero = (
+    id: string,
+    gear?: AttackerBuildInput['gear'],
+    met?: string[],
+  ): AttackerBuildInput => ({
+    id,
+    level: 120,
+    affinityLevel: 0,
+    codexLevel: 0,
+    skillLevels: {},
+    sheet: { atk: 5000, hp: 20000, critical_rate: 500, critical_dmg: 1500, buff_chance: 1000 },
+    ...(gear ? { gear } : {}),
+    ...(met ? { metConditions: met } : {}),
+  });
+  const total = (r: ReturnType<typeof buildDamageReport>, slot: string): number =>
+    r.slots.find((s) => s.slot === slot && s.burst === undefined)!.report.states[0].branches[0]
+      .totalDamage;
+
+  it('Edelweiss S3 : pénétration si la cible est seule (groupe posé sur la cible)', () => {
+    const r = buildDamageReport(hero('2000072'), target(), data);
+    const e = r.kitPassives?.entries.find((x) => x.buffId === '2000072_3_4');
+    expect(e).toMatchObject({
+      condition: 'TARGET_ALONE',
+      callers: ['SKT_ULTIMATE'],
+      stateful: true,
+      active: false,
+      buff: { type: 'BT_STAT', value: lv('2000072_3_4', 5) },
+    });
+    const alone = buildDamageReport(hero('2000072', undefined, ['2000072_3_4']), target(), data);
+    expect(total(alone, 'S3')).toBeGreaterThan(total(r, 'S3'));
+    expect(total(alone, 'S1')).toBe(total(r, 'S1'));
+  });
+
+  it('Delta : deux lignes vers le même enfant, un seul buff', () => {
+    const boss = buildDamageReport(hero('2000099'), target(), data);
+    const onBoss = boss.kitPassives!.entries.filter((x) => x.buffId === '2000099_child');
+    expect(onBoss).toHaveLength(1);
+    expect(onBoss[0]).toMatchObject({ condition: 'TARGET_IS_BOSS', active: true });
+    // Les deux conditions remplies : toujours un seul buff, même total.
+    const both = buildDamageReport(hero('2000099', undefined, ['2000099_child']), target(), data);
+    expect(both.kitPassives!.entries.filter((x) => x.buffId === '2000099_child')).toHaveLength(1);
+    expect(total(both, 'S1')).toBe(total(boss, 'S1'));
+    const mob = buildDamageReport(hero('2000099'), { ...target(), boss: false }, data);
+    const onMob = mob.kitPassives!.entries.filter((x) => x.buffId === '2000099_child');
+    expect(onMob.filter((x) => x.active)).toHaveLength(0);
+    expect(onMob.some((x) => x.condition === 'TARGET_UNDER_COMPARE_TO_STAT_CASTER')).toBe(true);
+  });
+
+  it('Gnosis Beth : le DoT de sa transcendance, posé quand elle est frappée', () => {
+    const r = buildDamageReport(hero('2000092'), target(), data);
+    const d = r.passiveDots?.find((x) => x.buffId === 'trancendent_8_2000092_5_2');
+    expect(d).toMatchObject({ trigger: 'ON_TURN_END_DEFENDER', type: 'BT_DOT_2000092' });
+    expect(d!.damagePerTick).toBeGreaterThan(0);
+  });
+
+  it('Midnight Rush Skadi : l’enfant aussi référencé par le skill compte une fois', () => {
+    const r = buildDamageReport(hero('2000114'), target(), data);
+    expect(r.kitPassives!.dynamic.filter((x) => x.buffId === '2000114_1_2_2')).toHaveLength(1);
+  });
+
+  it('EE de Noa +10 : pénétration du S3 si la cible est seule', () => {
+    const info = resolveGearPassives(
+      '2000022',
+      { ee: { enchant: 10 } },
+      equipment,
+      buffs,
+      Element.Earth,
+      Element.Earth,
+    );
+    expect(info.entries.find((e) => e.buffId === 'BID_CEQUIP_2000022_2_ADD')).toMatchObject({
+      source: 'ee',
+      condition: 'TARGET_ALONE',
+      callers: ['SKT_ULTIMATE'],
+      stateful: true,
+      active: false,
+    });
+  });
+
+  it('groupe à tirage (Holy Night’s Blessing Dianne) : signalé, pas développé', () => {
+    const r = buildDamageReport(hero(DIANNE), target(), data);
+    const ids = r.kitPassives!.dynamic.map((d) => d.buffId);
+    expect(ids).toContain('2000093_passive');
+    expect(ids.some((x) => x.startsWith('2000093_passive_'))).toBe(false);
+  });
+});
