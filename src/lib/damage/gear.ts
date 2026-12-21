@@ -330,6 +330,27 @@ const ATTACKER_TYPES = new Set([
  */
 export const ADDITIVE_ATTACK_TYPE = 'BT_ADDITIVE_ATTACK_ON_EVENT';
 
+/**
+ * Buffs qui CHOISISSENT la variante d'un lancer (`CCharacterBattle.
+ * GetUseTriggerName`, spec damage-clips-joues § 1.1) : `BT_SECOND_TRIGGER`
+ * (index 1 : Ember, Demiurge Astei, Ais) et les deux buffs d'Ame (index 1 et
+ * 2 de son S3 et de son S1). Sans montant, collectés comme la suite
+ * additionnelle, pour leur condition : `inputs.ts` met en tête la variante dont
+ * le buff est actif. Un `BT_SECOND_TRIGGER` à moins de 1000 ‰
+ * (`FindBuffSecondTrigger` tire `Templet.Value`) n'est pas collecté : la
+ * variante reste un tirage, dans l'infobulle.
+ */
+export const TRIGGER_GATE_TYPES: ReadonlySet<string> = new Set([
+  'BT_SECOND_TRIGGER',
+  'BT_2000065_A',
+  'BT_2000065_B',
+]);
+
+/** Un buff de variante tiré au sort (`BT_SECOND_TRIGGER` sous 1000 ‰). */
+function isRandomTriggerGate(row: { type: string; value?: number }): boolean {
+  return row.type === 'BT_SECOND_TRIGGER' && (row.value ?? 1000) < 1000;
+}
+
 /** Types côté DÉFENSEUR consommés (mêmes que passives.ts § 9.2/9.3). */
 const DEFENDER_TYPES = new Set([
   'BT_DMG_REDUCE',
@@ -483,6 +504,9 @@ export interface FightFacts {
   /** Stacks déclarés des ressources propres de l'attaquant (`BT_STACK` :
    *  Demiurge Lambda, Santa Sweetheart Luna), par `ToolTipID`. */
   resources?: Readonly<Record<number, { stacks: number; max: number }>>;
+  /** PV de la cible en % (réglage du scénario) — évalue `TARGET_HPRATE_*` des
+   *  buffs de variante posés au lancement (Ame S3), seulement eux. */
+  targetHpPct?: number;
 }
 
 /** Stats d'un seul contenu, un BT_STAT une fois dedans : la tour (filtrée par le
@@ -977,6 +1001,7 @@ export function makeCollector(
         ATTACKER_TYPES.has(row.type) ||
         row.type === 'BT_STAT_PREMIUM' ||
         (row.type === ADDITIVE_ATTACK_TYPE && !allyReceiver) ||
+        (TRIGGER_GATE_TYPES.has(row.type) && !allyReceiver && !isRandomTriggerGate(row)) ||
         // Sans montant propre : lue par `buildDamageReport` (portée du skill).
         (SKILL_RANGE_SWITCHES[row.type] !== undefined && !allyReceiver)
       )
@@ -1114,6 +1139,17 @@ export function makeCollector(
       if (!isSkillStart || procCallers === undefined) return true;
       return (fight?.attackBuffs?.get(c)?.indexOf(buffId) ?? -1) > at;
     };
+    // Variante d'Ame : son S3 pose A ou B au lancement, d'après les PV de la
+    // cible à cet instant (`CheckAvailable`, `HP * 1000 > MaxHP * valeur` pour
+    // OVER, `<=` pour UNDER) — le réglage des PV de la cible les donne.
+    const gateHp =
+      TRIGGER_GATE_TYPES.has(row.type) &&
+      isSkillStart &&
+      (condition === 'TARGET_HPRATE_OVER' || condition === 'TARGET_HPRATE_UNDER')
+        ? condition === 'TARGET_HPRATE_OVER'
+          ? (fight?.targetHpPct ?? 100) * 10 > (row.conditionValue ?? 0)
+          : (fight?.targetHpPct ?? 100) * 10 <= (row.conditionValue ?? 0)
+        : undefined;
     const selfMet =
       !allyReceiver &&
       (condition === 'OWNER_HAS_BUFF' || condition === 'CASTER_HAS_BUFF') &&
@@ -1123,28 +1159,30 @@ export function makeCollector(
     const met =
       side === 'allies'
         ? false
-        : selfMet
-          ? true
-          : byRange
-            ? callers!.length > 0
-            : resource !== undefined && (resourceStat || condition === 'CASTER_STACK_OVER')
-              ? resource.stacks >= (resourceStat ? 1 : (row.conditionValue2 ?? resource.max))
-              : gearConditionMet(
-                  condition,
-                  row.conditionValue,
-                  attackerElement,
-                  defenderElement,
-                  fight,
-                  // OWNER_CLASS : le porteur du buff est le RECEVEUR (mode allié) —
-                  // évaluable ; côté porteur classique, la classe n'est pas fournie.
-                  allyReceiver?.class,
-                  // OWNER_IS_BOSS : porteur = la CIBLE pour un débuff ENEMY_*
-                  // (boss du scénario), un héros sinon (jamais boss).
-                  target.startsWith('ENEMY') ? fight?.isBoss : false,
-                  // OWNER_ELEMENT : même porteur — l'attaquant reçoit un buff
-                  // d'équipe (« +30 % de dégâts aux alliés Earth »).
-                  target.startsWith('ENEMY') ? defenderElement : attackerElement,
-                );
+        : gateHp !== undefined
+          ? gateHp
+          : selfMet
+            ? true
+            : byRange
+              ? callers!.length > 0
+              : resource !== undefined && (resourceStat || condition === 'CASTER_STACK_OVER')
+                ? resource.stacks >= (resourceStat ? 1 : (row.conditionValue2 ?? resource.max))
+                : gearConditionMet(
+                    condition,
+                    row.conditionValue,
+                    attackerElement,
+                    defenderElement,
+                    fight,
+                    // OWNER_CLASS : le porteur du buff est le RECEVEUR (mode allié) —
+                    // évaluable ; côté porteur classique, la classe n'est pas fournie.
+                    allyReceiver?.class,
+                    // OWNER_IS_BOSS : porteur = la CIBLE pour un débuff ENEMY_*
+                    // (boss du scénario), un héros sinon (jamais boss).
+                    target.startsWith('ENEMY') ? fight?.isBoss : false,
+                    // OWNER_ELEMENT : même porteur — l'attaquant reçoit un buff
+                    // d'équipe (« +30 % de dégâts aux alliés Earth »).
+                    target.startsWith('ENEMY') ? defenderElement : attackerElement,
+                  );
     if (met === undefined) {
       // Condition d'ÉTAT DE COMBAT (STATE_CONDITIONS) : entrée `stateful`,
       // active seulement si le scénario la déclare remplie — jamais devinée.

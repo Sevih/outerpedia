@@ -434,6 +434,24 @@ describe('report — buildReportStates : un état par VARIANTE, suite additionne
     ]);
   });
 
+  it('variante gatée active (gateMet) : passe en tête, l’ordre des autres est gardé', () => {
+    const variants = [
+      { key: 'base', trigger: 'Skill2', clip: clipA },
+      {
+        key: 'second',
+        trigger: 'Skill2_1',
+        gate: { type: 'BT_SECOND_TRIGGER', buffIds: ['X'] },
+        clip: clipB,
+      },
+    ];
+    const on = buildReportStates(hits, variants, ['F_Skill_2_UP'], undefined, (ids) =>
+      ids.includes('X'),
+    );
+    expect(on.map((s) => s.chain)).toEqual(['second', 'base', 'F_Skill_2_UP']);
+    const off = buildReportStates(hits, variants, ['F_Skill_2_UP'], undefined, () => false);
+    expect(off.map((s) => s.chain)).toEqual(['base', 'second', 'F_Skill_2_UP']);
+  });
+
   it('buildSkillReport : TOUS les hits du clip forment la ligne, variante et chaînes portées', () => {
     const scenario = {
       attacker: {

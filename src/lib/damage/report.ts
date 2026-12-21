@@ -180,6 +180,10 @@ export function buildReportStates(
   variants?: ReportVariantInput[],
   unresolvedChains?: string[],
   additiveMet: (buffIds: string[]) => boolean = () => false,
+  /** Le buff qui choisit une variante (`gate`) est-il actif pour ce lancer ?
+   *  La première variante remplie passe en tête : c'est elle que la cellule
+   *  montre ; les autres restent dans l'ordre. */
+  gateMet: (buffIds: string[]) => boolean = () => false,
 ): ReportState[] {
   const byChain = groupHitsByChain(hits);
   if (!variants?.length) return byChain;
@@ -212,6 +216,8 @@ export function buildReportStates(
       },
     };
   });
+  const lead = variants.findIndex((v) => v.gate !== undefined && gateMet(v.gate.buffIds));
+  if (lead > 0) states.unshift(...states.splice(lead, 1));
   for (const s of byChain) {
     if (unresolved.has(s.chain) || !s.hits.some((h) => played.has(h.id))) states.push(s);
   }

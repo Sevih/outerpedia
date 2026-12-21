@@ -45,6 +45,7 @@ import {
 import { applyRate, calcBaseStat } from './formula';
 import {
   ADDITIVE_ATTACK_TYPE,
+  TRIGGER_GATE_TYPES,
   bossQuirkRates,
   burstableSlotOf,
   gearConditionMet,
@@ -1314,6 +1315,7 @@ export function buildDamageReport(
     ...(target.mode !== undefined
       ? { singularity: PRISM_CONTENT[target.mode] === 'SINGULARITY' }
       : {}),
+    targetHpPct: target.hpPct ?? 100,
   };
   // Une chip porte aussi les groupes « un buff » (9996, 9998) ou « un débuff »
   // (9997, 9999) que testent les conditions (`IsCheckHasBuff`).
@@ -1475,6 +1477,24 @@ export function buildDamageReport(
   );
   const additiveMet = (buffIds: string[]): boolean =>
     buffIds.some((id) => metConditions?.has(id) === true || additiveActive.has(id));
+  // Variantes choisies par un buff (`TRIGGER_GATE_TYPES`, gear.ts) : la
+  // variante passe en tête quand son buff est actif POUR CE LANCER (lanceurs de
+  // l'entrée) ou déclaré (z `cs`). Le S1 d'Ame lit le buff d'un S3 précédent :
+  // l'entrée n'a que le S3 pour lanceur, son S1 garde la base (même clip).
+  const gateMet =
+    (skillType: string) =>
+    (buffIds: string[]): boolean =>
+      buffIds.some(
+        (id) =>
+          metConditions?.has(id) === true ||
+          kitPassives.entries.some(
+            (e) =>
+              e.buffId === id &&
+              TRIGGER_GATE_TYPES.has(e.buff.type) &&
+              e.active &&
+              (e.callers === undefined || e.callers.includes(skillType)),
+          ),
+      );
   const kitBuffs = (side: 'attacker' | 'defender'): ActiveBuff[] =>
     kitPassives.entries
       .filter((e) => scenarioSide(e, side) && e.active && !e.callers)
@@ -2752,7 +2772,13 @@ export function buildDamageReport(
         rangeAll: skillRanges[sk.type] === 'ALL',
         // Un état par VARIANTE quand l'affectation est résolue (suite
         // additionnelle comptée si prouvée ou déclarée), repli § 12.4 sinon.
-        states: buildReportStates(sk.hits, sk.variants, sk.clipsUnresolvedChains, additiveMet),
+        states: buildReportStates(
+          sk.hits,
+          sk.variants,
+          sk.clipsUnresolvedChains,
+          additiveMet,
+          gateMet(sk.type),
+        ),
       },
       slotScenario,
       options,

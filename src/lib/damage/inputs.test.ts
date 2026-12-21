@@ -1296,6 +1296,46 @@ describe('DoT des passifs du kit (début du combat, chaque tour, frappé)', () =
   });
 });
 
+describe('Variantes choisies par un buff (BT_SECOND_TRIGGER, BT_2000065_A/B)', () => {
+  const lead = (id: string, slot: string, hpPct?: number, metConditions?: string[]) => {
+    const r = buildDamageReport(
+      { ...attackerBase(), id, sheet: { atk: 5000, hp: 20000 }, metConditions },
+      { element: 'earth', stats: { hp: 500000, def: 2000, dmgRed: 0, cdmgRed: 0 }, hpPct },
+      data,
+    );
+    const s = r.slots.find((x) => x.slot === slot && x.burst === undefined)!;
+    return s.report.states[0];
+  };
+  const factor = (st: ReturnType<typeof lead>) => st.totalFactor;
+
+  it('Ame S3 : cible au-dessus de 90 % → variante A (« second »)', () => {
+    const st = lead('2000065', 'S3', 100);
+    expect(st.chain).toBe('second');
+    expect(factor(st)).toBe(1000);
+  });
+
+  it('Ame S3 : cible à 90 % ou moins → variante B (« third »), 90 % compris', () => {
+    for (const hp of [90, 50]) {
+      const st = lead('2000065', 'S3', hp);
+      expect(st.chain, `PV ${hp} %`).toBe('third');
+      expect(factor(st)).toBe(1200);
+    }
+  });
+
+  it('Ame S1 : A et B viennent d’un S3 précédent, la base reste en tête', () => {
+    expect(lead('2000065', 'S1', 50).chain).toBe('base');
+  });
+
+  it('Ember S1 : « second » en tête quand 2000094_1_3 est déclaré, base sinon', () => {
+    expect(lead('2000094', 'S1', 100, ['2000094_1_3']).chain).toBe('second');
+    expect(lead('2000094', 'S1', 100).chain).toBe('base');
+  });
+
+  it('S1 de 2000090 : gate aléatoire, jamais en tête', () => {
+    expect(lead('2000090', 'S1', 100).chain).toBe('base');
+  });
+});
+
 describe('Détonations des DoT du kit (§ 14.6)', () => {
   const reportOf = (id: string, element = 'earth') =>
     buildDamageReport(

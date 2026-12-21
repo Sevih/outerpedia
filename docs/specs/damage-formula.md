@@ -425,7 +425,10 @@ base et sa suite ; « Burst1 » → clip `Skill_2_Upgrade` : le burst du S2 refa
 la même chaîne en UNE cascade de 1000 ‰ ; `TriggerNameSkip[i]` remplace
 l'index i dans l'état SKIP. `datagen/damage/clips.ts` assemble le tout dans
 `characters.json` (`DamageSkill.variants` : une variante = son clip, le buff
-qui la choisit, sa suite conditionnelle). L'animator scanné est celui de l'ATTAQUANT, donc du
+qui la choisit, sa suite conditionnelle). La cellule montre la variante dont le
+buff est actif pour ce lancer, la base sinon (21/12/2026 : les PV de la cible pour
+Ame S3, la case de la mécanique pour Ember, Demiurge Astei et Ais ; le gate
+aléatoire de 2000090 jamais). L'animator scanné est celui de l'ATTAQUANT, donc du
 perso qui PORTE le skill (son `ModelID`, `CharacterTemplet`) — pas le préfixe
 des templets que la jointure `SkillID` lui rattache (elle ne sert qu'au
 simulateur et sert aussi des templets d'autres persos : le fusionné, un
