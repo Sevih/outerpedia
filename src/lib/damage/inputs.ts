@@ -1003,7 +1003,11 @@ export interface SlotDetonationLine {
   perTurn: number;
   /** Durée du DoT posé : la détonation qui suit sa pose en vide tous les tours. */
   turns?: number;
-  /** `perTurn × turns`, sous les plafonds IMMEDIATELY de la cible. */
+  /** Instances du DoT qu'un même lancer du kit pose (> 1 seulement) : la
+   *  détonation les vide toutes (Vlada S3, Francesca S1 contre un boss). */
+  instances?: number;
+  /** Somme sur les instances de `perTurn × tours de l'instance`, chacune
+   *  sous les plafonds IMMEDIATELY de la cible. */
   total?: number;
   /** Plafond `BT_IMMEDIATELY_*_CAP` de la cible appliqué au total. */
   capped?: true;
@@ -2430,6 +2434,32 @@ export function buildDamageReport(
   };
   // DoT que le kit pose vraiment (skills et passifs) : ce qu'une détonation consomme.
   const kitDotRows = new Map<string, DataBuffLevel>();
+  // Instances d'un même DoT (type + tooltip) posées par UN lancer : le client
+  // les garde toutes (IsIDOverlap, CBuff.cs:315) et la détonation les vide
+  // toutes (Vlada S3 « applied twice », Francesca S1 contre un boss).
+  // On garde le lancer qui en pose le plus : la durée de chaque instance
+  // (0 = sans durée), Francesca burst = Bleed 2 tours + Bleed 1 tour.
+  const kitDotInstances = new Map<string, number[]>();
+  const dotInstanceKey = (id: string, row: DataBuffLevel) => `${row.type}|${row.tooltipId ?? id}`;
+  const countDotInstances = (lines: { id: string; row: DataBuffLevel }[]) => {
+    const perCast = new Map<string, number[]>();
+    for (const { id, row } of lines) {
+      const key = dotInstanceKey(id, row);
+      const turns = perCast.get(key) ?? [];
+      turns.push(row.turnDuration !== undefined && row.turnDuration > 0 ? row.turnDuration : 0);
+      perCast.set(key, turns);
+    }
+    const sum = (t: number[]) => t.reduce((a, b) => a + b, 0);
+    for (const [key, turns] of perCast) {
+      const best = kitDotInstances.get(key);
+      if (
+        !best ||
+        turns.length > best.length ||
+        (turns.length === best.length && sum(turns) > sum(best))
+      )
+        kitDotInstances.set(key, turns);
+    }
+  };
   const isEnemyDot = (row: DataBuffLevel | undefined): row is DataBuffLevel =>
     row !== undefined &&
     row.type.startsWith('BT_DOT_') &&
@@ -2444,6 +2474,7 @@ export function buildDamageReport(
     skillId: string,
   ): SlotDotLine[] => {
     const out: SlotDotLine[] = [];
+    const posed: { id: string; row: DataBuffLevel }[] = [];
     for (const id of buffIds) {
       const row = pickBuffRow(data.buffs.buffs[id] ?? [], buffLevel);
       if (!isEnemyDot(row)) continue;
@@ -2451,6 +2482,7 @@ export function buildDamageReport(
       const line = dotLineOf(id, row, slotScenario, globalScenario);
       if (!line) continue;
       kitDotRows.set(id, row);
+      posed.push({ id, row });
       // Poses MULTIPLES du même effet par le même skill (ex. les 2 lignes
       // d'Eternal Bleeding du S1 de Beth) : le tick observé ne les cumule
       // PAS — un popup = UN tick unitaire × enhance. PROUVÉ le 24/08/2026
@@ -2472,6 +2504,7 @@ export function buildDamageReport(
       }
       out.push(line);
     }
+    countDotInstances(posed);
     return out;
   };
 
@@ -2765,6 +2798,7 @@ export function buildDamageReport(
   // condition « frappé » (`CASTER_DAMAGED…`) ; une autre condition doit être
   // statique et remplie.
   const passiveDots: PassiveDotLine[] = [];
+  const passivePosed = new Map<string, { id: string; row: DataBuffLevel }[]>();
   for (const ref of kitPassives.passiveDots ?? []) {
     const row = pickBuffRow(data.buffs.buffs[ref.buffId] ?? [], ref.level);
     if (!isEnemyDot(row)) continue;
@@ -2792,6 +2826,9 @@ export function buildDamageReport(
     if (!line) continue;
     kitDotRows.set(ref.buffId, row);
     const trigger = ref.trigger === 'ON_SPAWN2' ? 'ON_SPAWN' : ref.trigger;
+    const sameTrigger = passivePosed.get(trigger) ?? [];
+    sameTrigger.push({ id: ref.buffId, row });
+    passivePosed.set(trigger, sameTrigger);
     const twin = passiveDots.find(
       (d) =>
         d.trigger === trigger &&
@@ -2804,6 +2841,7 @@ export function buildDamageReport(
     }
     passiveDots.push({ ...line, trigger, ...(ref.slot !== undefined ? { slot: ref.slot } : {}) });
   }
+  for (const lines of passivePosed.values()) countDotInstances(lines);
 
   // Détonations (§ 14.6) : un détonateur du skill consomme les DoT de son
   // type que le kit pose. Un DoT posé par un allié n'est pas compté.
@@ -2830,22 +2868,27 @@ export function buildDamageReport(
         if (!line || line.damagePerTick <= 0) continue;
         const turns =
           row.turnDuration !== undefined && row.turnDuration > 0 ? row.turnDuration : undefined;
-        const raw = turns !== undefined ? line.damagePerTick * turns : undefined;
-        const cap = caps.length ? Math.min(...caps) : undefined;
-        const total = raw !== undefined && cap !== undefined ? Math.min(raw, cap) : raw;
         const key = `${row.tooltipId ?? dotId}|${line.damagePerTick}`;
         if (seen.has(key)) continue;
         seen.add(key);
+        // Chaque instance détone ses tours restants ; plafond appliqué à
+        // chacune (le client les détone une à une), non mesuré.
+        const cap = caps.length ? Math.min(...caps) : undefined;
+        const posed = kitDotInstances.get(dotInstanceKey(dotId, row)) ?? [turns ?? 0];
+        const instances = posed.length;
+        const raws = posed.map((t) => line.damagePerTick * t);
+        const eaches = raws.map((r) => (cap !== undefined ? Math.min(r, cap) : r));
+        const capped = eaches.some((e, i) => e < raws[i]);
+        const total = posed.every((t) => t > 0) ? eaches.reduce((a, b) => a + b, 0) : undefined;
         out.push({
           buffId: id,
           dotType,
           ...(row.tooltipId !== undefined ? { tooltipId: row.tooltipId } : {}),
           perTurn: line.damagePerTick,
           ...(turns !== undefined ? { turns } : {}),
+          ...(instances > 1 ? { instances } : {}),
           ...(total !== undefined ? { total } : {}),
-          ...(raw !== undefined && total !== undefined && total < raw
-            ? { capped: true as const }
-            : {}),
+          ...(capped ? { capped: true as const } : {}),
         });
       }
     }

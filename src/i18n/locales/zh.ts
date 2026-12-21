@@ -820,6 +820,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.detonation': '爆炸',
   'tools.damage-calculator.report.detonation_per_turn': '每剩余回合{n}',
   'tools.damage-calculator.report.detonation_total': '最多{n}（{d}回合）',
+  'tools.damage-calculator.report.detonation_instances': '每次施放附加{k}次',
   'tools.damage-calculator.report.critical': '暴击',
   'tools.damage-calculator.report.miss': '闪避',
   'tools.damage-calculator.report.support_skills': '辅助技能（无卡片）：{names}',

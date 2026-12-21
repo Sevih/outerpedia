@@ -1316,8 +1316,72 @@ describe('Détonations des DoT du kit (§ 14.6)', () => {
     // Détonateur sans valeur : taux du DoT inchangé.
     expect(d.perTurn).toBe(bleed.damagePerTick);
     expect(d.turns).toBe(bleed.turnDuration);
-    expect(d.total).toBe(d.perTurn * d.turns!);
+    // Hors boss, le lancer qui pose le plus de Bleed est le burst : 2 tours + 1 tour.
+    expect(d.instances).toBe(2);
+    expect(d.total).toBe(d.perTurn * 3);
     expect(d.capped).toBeUndefined();
+  });
+
+  it('Francesca contre un boss : le S1 pose deux Bleed de 2 tours, la détonation vide les deux (R-276)', () => {
+    const r = buildDamageReport(
+      { ...attackerBase(), id: '2000015', sheet: { atk: 5000, hp: 20000, buff_chance: 1000 } },
+      { element: 'earth', stats: { hp: 500000, def: 2000, dmgRed: 0, cdmgRed: 0 }, boss: true },
+      data,
+    );
+    const [d] = r.slots.find((s) => s.slot === 'S3')!.detonations!;
+    expect(d.instances).toBe(2);
+    expect(d.total).toBe(d.perTurn * 4);
+  });
+
+  it('Vlada : le S3 pose deux Burn, le S2 qui suit les fait détoner toutes les deux (R-276)', () => {
+    const [d] = detOf('2000073', 'S2', 'earth');
+    expect(d.instances).toBe(2);
+    expect(d.turns).toBe(2);
+    expect(d.total).toBe(d.perTurn * 2 * 2);
+  });
+
+  it('plafond de détonation de la cible : appliqué à chaque instance (R-278)', () => {
+    const capData = {
+      ...data,
+      equipment: equipmentData,
+      targets: targetsData,
+      buffs: {
+        ...data.buffs,
+        buffs: {
+          ...data.buffs.buffs,
+          TEST_IMMEDIATELY_CAP: [
+            {
+              level: 1,
+              type: 'BT_IMMEDIATELY_ALL_CAP',
+              targetType: 'ME',
+              createRate: 1000,
+              stackCount: 1,
+              buffDebuffType: 'BUFF',
+              applyingType: 'OAT_ADD',
+              value: 1000,
+              callerSkillType: 'SKT_ALL',
+              createType: 'PASSIVE',
+              turnDuration: -1,
+            },
+          ],
+        },
+      },
+    } as unknown as DamageData;
+    const r = buildDamageReport(
+      { ...attackerBase(), id: '2000015', sheet: { atk: 5000, hp: 20000, buff_chance: 1000 } },
+      {
+        element: 'water',
+        stats: { hp: 50_000_000, def: 2000, dmgRed: 0, cdmgRed: 0 },
+        monsterId: '4214003',
+        boss: true,
+        rankOptions: ['TEST_IMMEDIATELY_CAP'],
+      },
+      capData,
+    );
+    const [d] = r.slots.find((s) => s.slot === 'S3')!.detonations!;
+    expect(d.perTurn).toBeGreaterThan(1000);
+    expect(d.capped).toBe(true);
+    expect(d.total).toBe(1000 * d.instances!);
   });
 
   it('Vlada : la valeur du détonateur suit l’élément, un seul détonateur par skill', () => {

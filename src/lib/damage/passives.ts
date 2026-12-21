@@ -277,11 +277,19 @@ const DEFENDER_TYPES = new Set([
 ]);
 
 /** Renforts de DoT lus chez le boss qui les subit (§ 11), et ses plafonds :
- *  tick de CURSE (`BT_DOT_CURSE_CAP`) et perte de PV (`BT_REVERSE_HEAL_CAP`,
- *  § 14.5). */
+ *  tick de CURSE (`BT_DOT_CURSE_CAP`), perte de PV (`BT_REVERSE_HEAL_CAP`,
+ *  § 14.5) et détonation (`BT_IMMEDIATELY_*_CAP`, § 14.6). */
 const DOT_ENHANCE_TYPES = new Set([
   'BT_DOT_CURSE_CAP',
   'BT_REVERSE_HEAL_CAP',
+  // Plafonds de détonation (§ 14.6) : par type, ou tous types.
+  'BT_IMMEDIATELY_ALL_CAP',
+  'BT_IMMEDIATELY_BURN_CAP',
+  'BT_IMMEDIATELY_BLEED_CAP',
+  'BT_IMMEDIATELY_POISON_CAP',
+  'BT_IMMEDIATELY_LIGHTNING_CAP',
+  'BT_IMMEDIATELY_CURSE_CAP',
+  'BT_IMMEDIATELY_2000092_CAP',
   'BT_BURN_ENHANCE',
   'BT_BLEED_ENHANCE',
   'BT_POISON_ENHANCE',

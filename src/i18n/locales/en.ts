@@ -865,6 +865,7 @@ const en = {
   'tools.damage-calculator.report.detonation': 'Detonation',
   'tools.damage-calculator.report.detonation_per_turn': '{n} per remaining turn',
   'tools.damage-calculator.report.detonation_total': 'up to {n} over {d} turns',
+  'tools.damage-calculator.report.detonation_instances': 'applied {k} times per cast',
   'tools.damage-calculator.report.critical': 'Critical',
   'tools.damage-calculator.report.miss': 'Miss',
   'tools.damage-calculator.report.support_skills': 'Support skills (no card): {names}',

@@ -822,9 +822,11 @@ if cible.HP == 0 && IsAlive && !IsNotDie: SetDie() (+ BossKill si boss ennemi)  
   de 2 tours SIMULTANÉS, chacun tick SÉPARÉMENT au même montant (mêmes règles à
   la pose, même stat live au tick) — un re-cast n'est ni un refresh ni un cumul
   dans un même popup. Le moteur affiche le tick d'UNE instance (une ligne par
-  type/tooltip) et c'est le bon contrat : la 2ᵉ ligne `_1_2` d'un même cast ne
-  produit pas de 2ᵉ instance côté joueur (comme le `_1_2` `OWNER_IS_BOSS` de
-  Francesca — variante monstre du kit ; § 12.17).
+  type/tooltip) et c'est le bon contrat pour le tick. Deux lignes du même DoT
+  dans un même cast posent DEUX instances (`IsIDOverlap`, CBuff.cs:315 ; le
+  texte du jeu le dit : Francesca S1 contre un boss, `_1_2` `OWNER_IS_BOSS`,
+  « inflicts Bleeding 1 additional time » ; Vlada S3 « applied twice » ;
+  2000004 S2 « Burned 2 times ») : la détonation les compte toutes (§ 12.17).
 - **DÉTONATION (`BT_IMMEDIATELY_<TYPE>`, 63–69) — LUE en clair, branchée le 21/12/2026
   en affichage** (ligne « Détonation » du rapport, `SlotReport.detonations`, sur les DoT
   que le kit pose ; mesure en jeu encore à faire). À la création du
@@ -1052,7 +1054,14 @@ return restant
     25/08/2026 (obs Sevih en jeu) : les instances d'un même DoT COEXISTENT —
     deux CASTS successifs du S1 = deux DoT simultanés qui tickent CHACUN au
     même montant (ni refresh ni cumul de popup, § 11). Reste ouvert : le sort
-    de la 2ᵉ LIGNE (`_1_2`) d'un même cast. (`_nCount` est tranché par le C#
+    de la 2ᵉ LIGNE (`_1_2`) d'un même cast. Le texte du jeu dit « une instance
+    de plus » pour les kits qui en ont deux (Francesca S1 contre un boss,
+    Vlada S3, 2000004 S2) : depuis le 21/12/2026 le moteur compte les instances
+    qu'un même lancer pose pour la DÉTONATION (`SlotDetonationLine.instances`,
+    total = somme des tours de chaque instance), la ligne de tick restant
+    celle d'une instance. Relevé Francesca prévu (page « À tester en jeu »).
+    Les lignes jumelles d'un même cast gardent une probabilité « au moins une
+    pose » (1 − Π(1 − p)) : ne pas sommer les DoT sur cette base. (`_nCount` est tranché par le C#
     le 26/08/2026 : 1 au tick périodique, tours restants à la détonation ;
     `StackCount` multiplie `Value`, § 14.1.) Le moteur garde une
     ligne de tick par (type, tooltip) — le tick d'UNE instance, le bon

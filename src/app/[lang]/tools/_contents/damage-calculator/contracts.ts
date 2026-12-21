@@ -545,6 +545,7 @@ export interface DcLabels {
     detonation: string;
     detonationPerTurn: string;
     detonationTotal: string;
+    detonationInstances: string;
   };
 }
 

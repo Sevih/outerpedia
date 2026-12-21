@@ -845,6 +845,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.detonation': '破裂',
   'tools.damage-calculator.report.detonation_per_turn': '残りターンごとに{n}',
   'tools.damage-calculator.report.detonation_total': '最大{n}（{d}ターン）',
+  'tools.damage-calculator.report.detonation_instances': '1回の使用で{k}回付与',
   'tools.damage-calculator.report.critical': 'クリティカル',
   'tools.damage-calculator.report.miss': '回避',
   'tools.damage-calculator.report.support_skills': 'サポートスキル（カードなし）：{names}',

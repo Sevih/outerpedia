@@ -872,6 +872,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.detonation': 'Detonación',
   'tools.damage-calculator.report.detonation_per_turn': '{n} por turno restante',
   'tools.damage-calculator.report.detonation_total': 'hasta {n} en {d} turnos',
+  'tools.damage-calculator.report.detonation_instances': 'aplicado {k} veces por uso',
   'tools.damage-calculator.report.critical': 'Crítico',
   'tools.damage-calculator.report.miss': 'Fallo',
   'tools.damage-calculator.report.support_skills': 'Habilidades de apoyo (sin carta): {names}',

@@ -835,6 +835,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.detonation': '폭발',
   'tools.damage-calculator.report.detonation_per_turn': '남은 턴당 {n}',
   'tools.damage-calculator.report.detonation_total': '최대 {n} ({d}턴)',
+  'tools.damage-calculator.report.detonation_instances': '1회 사용 시 {k}회 부여',
   'tools.damage-calculator.report.critical': '치명타',
   'tools.damage-calculator.report.miss': '회피',
   'tools.damage-calculator.report.support_skills': '서포트 스킬(카드 없음): {names}',

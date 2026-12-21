@@ -517,6 +517,11 @@ export function ResultTable({
                               })}
                             </span>
                           )}
+                          {d.instances !== undefined && (
+                            <span className="text-content-subtle text-2xs">
+                              {vars(L.report.detonationInstances, { k: d.instances })}
+                            </span>
+                          )}
                           {d.capped && (
                             <span className="text-content-subtle text-2xs">
                               {L.report.hpLossCapped}

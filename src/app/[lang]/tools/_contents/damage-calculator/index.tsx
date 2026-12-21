@@ -1560,6 +1560,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       detonation: t(k('report.detonation')),
       detonationPerTurn: t(k('report.detonation_per_turn')),
       detonationTotal: t(k('report.detonation_total')),
+      detonationInstances: t(k('report.detonation_instances')),
     },
   };
 
