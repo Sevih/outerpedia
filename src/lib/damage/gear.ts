@@ -227,11 +227,33 @@ export interface HiddenBuffHint {
   callers?: string[];
 }
 
+/** Déclencheurs des DoT de passif (`passiveDots`). */
+export const PASSIVE_DOT_TRIGGERS = new Set([
+  'ON_SPAWN',
+  'ON_SPAWN2',
+  'ON_TURN',
+  'ON_TURN_END_DEFENDER',
+]);
+
+export interface PassiveDotRef {
+  buffId: string;
+  /** Niveau de buff servi (celui du skill source). */
+  level: number;
+  /** `CreateType` de la ligne (`PASSIVE_DOT_TRIGGERS`). */
+  trigger: string;
+  /** Slot UI du skill source quand c'est un skill de la fiche. */
+  slot?: 'S1' | 'S2' | 'S3';
+}
+
 export interface GearPassivesInfo {
   /** `ToolTipID` des marqueurs que le porteur garde tout le combat (buff
    *  PASSIVE sur lui-même, sans durée ni condition : les deux marqueurs de l'EE
    *  de Bell Cranel) — lus par les conditions `CASTER_HAS_BUFF` des DoT. */
   marks?: number[];
+  /** DoT que les passifs du kit posent hors de ses skills : au début du
+   *  combat (`ON_SPAWN`), à chaque tour (`ON_TURN`), quand le porteur est
+   *  frappé (`ON_TURN_END_DEFENDER`). Le rapport en calcule le tick. */
+  passiveDots?: PassiveDotRef[];
   /** Buffs permanents du porteur que le jeu COMPTE (`GetBuffCount`) sans leur
    *  donner d'icône : le joueur ne peut pas les voir, donc pas les saisir. */
   hiddenBuffs?: string[];
@@ -1646,6 +1668,23 @@ export function resolveKitPassives(
       served.add(b);
       const refs = activeRefs.get(b);
       feedBuff('kit', sk.id, b, wanted, refs ? [...refs] : undefined);
+      const dotRow = pickBuffRow(buffs.buffs[b] ?? [], wanted);
+      if (
+        !allyReceiver &&
+        dotRow?.type.startsWith('BT_DOT_') &&
+        dotRow.type !== 'BT_DOT_CURSE_CAP' &&
+        dotRow.targetType?.startsWith('ENEMY') &&
+        PASSIVE_DOT_TRIGGERS.has(dotRow.createType ?? '')
+      ) {
+        const slot =
+          MAIN_SLOT_OF[sk.type] ?? (sk.type.startsWith('SKT_BURST_') ? burstSlot : undefined);
+        (info.passiveDots ??= []).push({
+          buffId: b,
+          level: wanted,
+          trigger: dotRow.createType!,
+          ...(slot !== undefined ? { slot } : {}),
+        });
+      }
     }
   }
   // Slot UI du skill SOURCE des procs signalés (affichage « Pilgrimage S2 »,

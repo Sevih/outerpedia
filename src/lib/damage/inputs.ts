@@ -943,6 +943,13 @@ export interface BuildReportOptions extends SkillReportOptions {
  *  dégâts PAR TICK § 11 + proba de pose § 5. Le tick périodique lui-même
  *  (ordre, cumul sur tours) n'est pas désassemblé (§ 12.8) : la ligne montre
  *  le tick et la durée, jamais une somme inventée. */
+/** DoT d'un passif du kit : la ligne, son déclencheur et le slot source. */
+export interface PassiveDotLine extends SlotDotLine {
+  /** `ON_SPAWN` (début du combat), `ON_TURN`, `ON_TURN_END_DEFENDER` (frappé). */
+  trigger: string;
+  slot?: 'S1' | 'S2' | 'S3';
+}
+
 export interface SlotDotLine {
   buffId: string;
   /** `BT_DOT_*` (BLEED, BURN, POISON…). */
@@ -1084,6 +1091,8 @@ export interface DamageReportResult {
    *  cocher chacun (z `cs`), comme les mécaniques `stateful` du kit. Jamais
    *  des buffs du hit : seulement la ligne de DoT. */
   dotConditions?: GearPassiveApplied[];
+  /** DoT posés par les passifs du kit hors de ses skills (§ 11). */
+  passiveDots?: PassiveDotLine[];
 }
 
 // ── Construction ─────────────────────────────────────────────────────────────
@@ -2331,6 +2340,74 @@ export function buildDamageReport(
     }
     return declared;
   };
+  // Une ligne de DoT (tick + chance de pose), skill ou passif.
+  const dotLineOf = (
+    id: string,
+    row: DataBuffLevel,
+    slotScenario: ReportScenario,
+    globalScenario: ReportScenario,
+  ): SlotDotLine | undefined => {
+    if (row.applyingType !== 'OAT_RATE' || row.value === undefined) return undefined;
+    const tick = DOT_TICK[row.type];
+    if (!tick) {
+      dataIssues.push(`DoT ${row.type} (${id}) hors jump table 1.4.14 — tick non calcule`);
+      return undefined;
+    }
+    // Stat du TICK : lue sur le scénario GLOBAL (jamais les procs de slot).
+    const g = globalScenario;
+    let statValue = 0;
+    if (tick.stat === 'atk') statValue = g.attacker.attackStat;
+    // CURSE : `_Defender.CharacterData.GetStatValuePermille(ST_HP, taux)` — les
+    // PV max de la CIBLE (le C# l'a tranché le 26/08/2026 ; l'ASM disait le poseur).
+    else if (tick.stat === 'maxhp') statValue = g.additionalContext?.defender?.maxHP ?? 0;
+    else if (tick.stat === 'buff_chance')
+      statValue = g.additionalContext?.attackerStat?.('ST_BUFF_CHANCE') ?? 0;
+    else if (row.stat !== undefined)
+      statValue =
+        row.stat === 'ST_ATK'
+          ? g.attacker.attackStat
+          : (g.additionalContext?.attackerStat?.(row.stat) ?? 0);
+    if (statValue <= 0) return undefined;
+    // ENHANCE et cap CURSE : lus sur les buffs ACTIFS de la CIBLE.
+    const enhancePermille = (g.defenderBuffs ?? [])
+      .filter((b) => DOT_ENHANCE_OF[row.type].includes(b.type))
+      .reduce((s, b) => s + (b.value ?? 0), 0);
+    const caps = (g.defenderBuffs ?? [])
+      .filter((b) => b.type === 'BT_DOT_CURSE_CAP')
+      .map((b) => b.value ?? 0);
+    const capValue = row.type === 'BT_DOT_CURSE' && caps.length ? Math.min(...caps) : undefined;
+    const line = buildDotLine({
+      attackRate: row.value,
+      statValue,
+      formula: tick.formula,
+      ...(enhancePermille !== 0 ? { enhancePermille } : {}),
+      ...(capValue !== undefined ? { capValue } : {}),
+      defense: g.defender.defense,
+      piercePowerRate: g.attacker.piercePowerRate,
+      piercePower: g.attacker.piercePower,
+      dmgReduceRate: g.defender.dmgReduceRate,
+      createRatePermille:
+        immunityApplies(row.buffDebuffType) && isImmuneTo(row) ? 0 : (row.createRate ?? 1000),
+      // La POSE, elle, a lieu PENDANT le skill : buff chance de la ligne.
+      buffChancePermille: slotScenario.additionalContext?.attackerStat?.('ST_BUFF_CHANCE') ?? 0,
+      buffResistPermille: slotScenario.additionalContext?.defenderStat?.('ST_BUFF_RESIST') ?? 0,
+      ignoreResist: isIgnoreResist(row.buffDebuffType),
+    });
+    return {
+      buffId: id,
+      type: row.type,
+      ...(row.tooltipId !== undefined ? { tooltipId: row.tooltipId } : {}),
+      damagePerTick: line.damagePerTick,
+      applyProbability: line.applyProbability,
+      ...(row.turnDuration !== undefined ? { turnDuration: row.turnDuration } : {}),
+      ...(row.stackCount !== undefined && row.stackCount > 1 ? { stackCount: row.stackCount } : {}),
+    };
+  };
+  const isEnemyDot = (row: DataBuffLevel | undefined): row is DataBuffLevel =>
+    row !== undefined &&
+    row.type.startsWith('BT_DOT_') &&
+    row.type !== 'BT_DOT_CURSE_CAP' && // plafond, pas un DoT
+    row.targetType?.startsWith('ENEMY') === true;
   const collectSlotDots = (
     buffIds: string[],
     buffLevel: number,
@@ -2341,59 +2418,11 @@ export function buildDamageReport(
   ): SlotDotLine[] => {
     const out: SlotDotLine[] = [];
     for (const id of buffIds) {
-      const rows = data.buffs.buffs[id];
-      if (!rows?.length) continue;
-      const row = pickBuffRow(rows, buffLevel);
-      if (!row || !row.type.startsWith('BT_DOT_')) continue;
-      if (row.type === 'BT_DOT_CURSE_CAP') continue; // plafond, pas un DoT
-      if (!row.targetType?.startsWith('ENEMY')) continue;
+      const row = pickBuffRow(data.buffs.buffs[id] ?? [], buffLevel);
+      if (!isEnemyDot(row)) continue;
       if (!dotConditionMet(id, row, buffIds, buffLevel, skType, skillId)) continue;
-      if (row.applyingType !== 'OAT_RATE' || row.value === undefined) continue;
-      const tick = DOT_TICK[row.type];
-      if (!tick) {
-        dataIssues.push(`DoT ${row.type} (${id}) hors jump table 1.4.14 — tick non calcule`);
-        continue;
-      }
-      // Stat du TICK : lue sur le scénario GLOBAL (jamais les procs de slot).
-      const g = globalScenario;
-      let statValue = 0;
-      if (tick.stat === 'atk') statValue = g.attacker.attackStat;
-      // CURSE : `_Defender.CharacterData.GetStatValuePermille(ST_HP, taux)` — les
-      // PV max de la CIBLE (le C# l'a tranché le 26/08/2026 ; l'ASM disait le poseur).
-      else if (tick.stat === 'maxhp') statValue = g.additionalContext?.defender?.maxHP ?? 0;
-      else if (tick.stat === 'buff_chance')
-        statValue = g.additionalContext?.attackerStat?.('ST_BUFF_CHANCE') ?? 0;
-      else if (row.stat !== undefined)
-        statValue =
-          row.stat === 'ST_ATK'
-            ? g.attacker.attackStat
-            : (g.additionalContext?.attackerStat?.(row.stat) ?? 0);
-      if (statValue <= 0) continue;
-      // ENHANCE et cap CURSE : lus sur les buffs ACTIFS de la CIBLE.
-      const enhancePermille = (g.defenderBuffs ?? [])
-        .filter((b) => DOT_ENHANCE_OF[row.type].includes(b.type))
-        .reduce((s, b) => s + (b.value ?? 0), 0);
-      const caps = (g.defenderBuffs ?? [])
-        .filter((b) => b.type === 'BT_DOT_CURSE_CAP')
-        .map((b) => b.value ?? 0);
-      const capValue = row.type === 'BT_DOT_CURSE' && caps.length ? Math.min(...caps) : undefined;
-      const line = buildDotLine({
-        attackRate: row.value,
-        statValue,
-        formula: tick.formula,
-        ...(enhancePermille !== 0 ? { enhancePermille } : {}),
-        ...(capValue !== undefined ? { capValue } : {}),
-        defense: g.defender.defense,
-        piercePowerRate: g.attacker.piercePowerRate,
-        piercePower: g.attacker.piercePower,
-        dmgReduceRate: g.defender.dmgReduceRate,
-        createRatePermille:
-          immunityApplies(row.buffDebuffType) && isImmuneTo(row) ? 0 : (row.createRate ?? 1000),
-        // La POSE, elle, a lieu PENDANT le skill : buff chance de la ligne.
-        buffChancePermille: slotScenario.additionalContext?.attackerStat?.('ST_BUFF_CHANCE') ?? 0,
-        buffResistPermille: slotScenario.additionalContext?.defenderStat?.('ST_BUFF_RESIST') ?? 0,
-        ignoreResist: isIgnoreResist(row.buffDebuffType),
-      });
+      const line = dotLineOf(id, row, slotScenario, globalScenario);
+      if (!line) continue;
       // Poses MULTIPLES du même effet par le même skill (ex. les 2 lignes
       // d'Eternal Bleeding du S1 de Beth) : le tick observé ne les cumule
       // PAS — un popup = UN tick unitaire × enhance. PROUVÉ le 24/08/2026
@@ -2413,17 +2442,7 @@ export function buildDamageReport(
         twin.applyProbability = 1 - (1 - twin.applyProbability) * (1 - line.applyProbability);
         continue;
       }
-      out.push({
-        buffId: id,
-        type: row.type,
-        ...(row.tooltipId !== undefined ? { tooltipId: row.tooltipId } : {}),
-        damagePerTick: line.damagePerTick,
-        applyProbability: line.applyProbability,
-        ...(row.turnDuration !== undefined ? { turnDuration: row.turnDuration } : {}),
-        ...(row.stackCount !== undefined && row.stackCount > 1
-          ? { stackCount: row.stackCount }
-          : {}),
-      });
+      out.push(line);
     }
     return out;
   };
@@ -2710,6 +2729,44 @@ export function buildDamageReport(
     });
   }
 
+  // DoT des passifs du kit (début du combat, chaque tour, quand le porteur
+  // est frappé) : même tick que ceux des skills. Le déclencheur porte la
+  // condition « frappé » (`CASTER_DAMAGED…`) ; une autre condition doit être
+  // statique et remplie.
+  const passiveDots: PassiveDotLine[] = [];
+  for (const ref of kitPassives.passiveDots ?? []) {
+    const row = pickBuffRow(data.buffs.buffs[ref.buffId] ?? [], ref.level);
+    if (!isEnemyDot(row)) continue;
+    const cond = row.conditionType;
+    if (cond !== undefined && !cond.startsWith('CASTER_DAMAGED')) {
+      const met = gearConditionMet(
+        cond,
+        row.conditionValue,
+        attackerElement,
+        defenderElement,
+        fight,
+        undefined,
+        target.boss === true,
+        defenderElement,
+      );
+      if (met !== true) continue;
+    }
+    const line = dotLineOf(ref.buffId, row, scenario, scenario);
+    if (!line) continue;
+    const trigger = ref.trigger === 'ON_SPAWN2' ? 'ON_SPAWN' : ref.trigger;
+    const twin = passiveDots.find(
+      (d) =>
+        d.trigger === trigger &&
+        d.type === line.type &&
+        (d.tooltipId ?? d.buffId) === (line.tooltipId ?? line.buffId),
+    );
+    if (twin) {
+      twin.applyProbability = 1 - (1 - twin.applyProbability) * (1 - line.applyProbability);
+      continue;
+    }
+    passiveDots.push({ ...line, trigger, ...(ref.slot !== undefined ? { slot: ref.slot } : {}) });
+  }
+
   return {
     combatStats,
     targetStats: tgtStats,
@@ -2727,5 +2784,6 @@ export function buildDamageReport(
     ...(allyPassives ? { allyPassives } : {}),
     ...(hiddenBuffHints.length ? { hiddenBuffHints } : {}),
     ...(dotConditions.length ? { dotConditions } : {}),
+    ...(passiveDots.length ? { passiveDots } : {}),
   };
 }

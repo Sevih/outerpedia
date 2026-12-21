@@ -535,6 +535,10 @@ export interface DcLabels {
     dotTick: string;
     dotApply: string;
     /** Pertes de PV (§ 14.5) — pied de la table Résultat : skill + montant. */
+    /** Déclencheurs des DoT de passif (début du combat, chaque tour, frappé). */
+    dotOnSpawn: string;
+    dotOnTurn: string;
+    dotOnHit: string;
     hpLoss: string;
     hpLossCapped: string;
   };

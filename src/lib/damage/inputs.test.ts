@@ -1264,3 +1264,34 @@ describe('pertes de PV des skills (reverse heal § 14.5)', () => {
     expect(lossesOf(r, 'S2').some((x) => x.source === 'module')).toBe(false);
   });
 });
+
+describe('DoT des passifs du kit (début du combat, chaque tour, frappé)', () => {
+  const tgt = { element: 'earth', stats: { hp: 500000, def: 2000, dmgRed: 0, cdmgRed: 0 } };
+  const dotsOf = (id: string) =>
+    buildDamageReport({ ...attackerBase(), id, sheet: { atk: 5000, hp: 20000 } }, tgt, data)
+      .passiveDots ?? [];
+
+  it('Eliza : un Bleed au début du combat, le même à chaque tour', () => {
+    const d = dotsOf('2000035');
+    expect(d.map((x) => [x.buffId, x.trigger])).toEqual([
+      ['2000035_2_4', 'ON_SPAWN'],
+      ['2000035_2_7', 'ON_TURN'],
+    ]);
+    expect(d[0].damagePerTick).toBe(d[1].damagePerTick);
+    expect(d[0].damagePerTick).toBeGreaterThan(0);
+  });
+
+  it('Tamamo : les deux Curse aléatoires de la transcendance font une ligne', () => {
+    const d = dotsOf('2000086').filter((x) => x.trigger === 'ON_TURN');
+    expect(d.map((x) => x.buffId)).toEqual(['trancendent_8_random_curse_1']);
+  });
+
+  it('Ember : la Burn posée quand elle est frappée, condition portée par le déclencheur', () => {
+    const d = dotsOf('2000094');
+    expect(d.map((x) => [x.buffId, x.trigger])).toEqual([['2000094_2_1', 'ON_TURN_END_DEFENDER']]);
+  });
+
+  it('un perso sans DoT de passif n’en a pas', () => {
+    expect(dotsOf('2000123')).toEqual([]);
+  });
+});

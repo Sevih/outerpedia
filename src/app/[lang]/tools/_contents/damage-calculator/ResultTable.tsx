@@ -297,7 +297,13 @@ export function ResultTable({
                       les cellules de branches (dépannage d'un tick § 11). */}
               {(() => {
                 const distinct = distinctDots(report?.slots ?? []);
-                if (!distinct.length) return null;
+                const passive = report?.passiveDots ?? [];
+                if (!distinct.length && !passive.length) return null;
+                const triggerLabel: Record<string, string> = {
+                  ON_SPAWN: L.report.dotOnSpawn,
+                  ON_TURN: L.report.dotOnTurn,
+                  ON_TURN_END_DEFENDER: L.report.dotOnHit,
+                };
                 return (
                   <div className="bg-surface-raised/60 col-span-4 space-y-1 px-3 py-1.5">
                     <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
@@ -366,6 +372,38 @@ export function ResultTable({
                               >
                                 +
                               </button>
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                    {passive.map((d, di) => {
+                      const ref =
+                        d.tooltipId !== undefined ? effectRefs[String(d.tooltipId)] : undefined;
+                      return (
+                        <div
+                          key={`p:${d.buffId}:${di}`}
+                          className="flex flex-wrap items-center gap-1.5 text-xs"
+                        >
+                          {d.slot && (
+                            <span className="text-content-subtle font-mono">{d.slot}</span>
+                          )}
+                          {ref ? (
+                            <EffectRefTag r={ref} />
+                          ) : (
+                            <span className="text-content-subtle font-mono">{d.buffId}</span>
+                          )}
+                          <span className="text-content font-mono font-bold tabular-nums">
+                            {vars(L.report.dotTick, { n: d.damagePerTick.toLocaleString() })}
+                          </span>
+                          <span className="text-content-subtle text-2xs">
+                            {triggerLabel[d.trigger] ?? d.trigger}
+                          </span>
+                          {d.applyProbability < 1 && (
+                            <span className="text-content-subtle text-2xs">
+                              {vars(L.report.dotApply, {
+                                p: Math.round(d.applyProbability * 100),
+                              })}
                             </span>
                           )}
                         </div>
