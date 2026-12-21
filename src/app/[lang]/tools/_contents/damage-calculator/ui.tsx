@@ -271,10 +271,11 @@ export const UNCOUNTED_RULES_MODES: ReadonlySet<string> = new Set([
 /**
  * Contenus dont les règles sont comptées mais pas encore contrôlées par un
  * combat en jeu. Retirer un mode d'ici quand une mesure confirme son calcul.
+ * Vide depuis le 21/12 : Dimensional Singularity (`monad_battle_2`) est mesurée
+ * de E à EX+ (sevih, 21/12 19:06). Un mode qui sort d'`UNCOUNTED_RULES_MODES`
+ * avant d'être mesuré passe ici.
  */
-export const UNCHECKED_RULES_MODES: ReadonlySet<string> = new Set([
-  'monad_battle_2', // Dimensional Singularity
-]);
+export const UNCHECKED_RULES_MODES: ReadonlySet<string> = new Set<string>([]);
 
 /** Avertissement au-dessus des résultats pour une cible de ces contenus. */
 export function ContentRulesNote({

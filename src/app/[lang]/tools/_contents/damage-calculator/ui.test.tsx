@@ -38,11 +38,19 @@ describe('ContentRulesNote', () => {
     expect(html).toContain('Chaos Rift: too high');
   });
 
+  it('plus de note pour Dimensional Singularity, mesurée de E à EX+', () => {
+    expect(
+      renderToStaticMarkup(
+        <ContentRulesNote target={{ modeSlug: 'monad_battle_2', mode: 'DS' }} {...labels} />,
+      ),
+    ).toBe('');
+  });
+
   it('un contenu compté mais pas contrôlé en jeu a sa propre note', () => {
-    const html = renderToStaticMarkup(
-      <ContentRulesNote target={{ modeSlug: 'monad_battle_2', mode: 'DS' }} {...labels} />,
-    );
-    expect(html).toContain('DS: not checked');
+    for (const m of UNCHECKED_RULES_MODES)
+      expect(
+        renderToStaticMarkup(<ContentRulesNote target={{ modeSlug: m, mode: 'X' }} {...labels} />),
+      ).toContain('X: not checked');
   });
 
   it('absent pour un autre contenu et sans cible', () => {
