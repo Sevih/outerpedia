@@ -1560,6 +1560,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       dotOnHit: t(k('report.dot_on_hit')),
       hpLoss: t(k('report.hp_loss')),
       hpLossCapped: t(k('report.hp_loss_capped')),
+      burst: t(k('attacker.burst_label')),
       detonation: t(k('report.detonation')),
       detonationPerTurn: t(k('report.detonation_per_turn')),
       detonationTotal: t(k('report.detonation_total')),

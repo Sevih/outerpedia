@@ -17,6 +17,43 @@ import { DEFAULT_TOLERANCE } from './stores';
 import { EffectRefTag, Eyebrow, vars } from './ui';
 import { SkillIconTip } from './SkillTip';
 
+/**
+ * Lignes d'effet (perte de PV, détonation) d'un rapport, dédoublonnées par
+ * slot : une ligne par `key` et par slot, étiquetée « S1 » quand l'état de
+ * base la pose, « S1 · Burst » quand seuls les états burst la posent (tous
+ * les paliers), « S1 · Burst 2/3 » quand une partie seulement (demande de
+ * sevih du 21/12 : rien ne disait que la ligne à 5 % d'Aisla vient du Burst).
+ */
+export function mergeByBurst<T>(
+  slots: DamageReportResult['slots'],
+  burstLabel: string,
+  pick: (sr: DamageReportResult['slots'][number]) => { key: string; item: T }[],
+): { slot: string; item: T }[] {
+  const groups = new Map<string, { slot: string; item: T; base: boolean; bursts: Set<number> }>();
+  const slotBursts = new Map<string, Set<number>>();
+  for (const sr of slots) {
+    if (sr.burst !== undefined) {
+      const all = slotBursts.get(sr.slot) ?? new Set<number>();
+      all.add(sr.burst);
+      slotBursts.set(sr.slot, all);
+    }
+    for (const { key, item } of pick(sr)) {
+      const k = `${sr.slot}|${key}`;
+      const g = groups.get(k) ?? { slot: sr.slot, item, base: false, bursts: new Set<number>() };
+      if (sr.burst === undefined) g.base = true;
+      else g.bursts.add(sr.burst);
+      groups.set(k, g);
+    }
+  }
+  return [...groups.values()].map((g) => {
+    if (g.base || !g.bursts.size) return { slot: g.slot, item: g.item };
+    const all = slotBursts.get(g.slot)?.size ?? 0;
+    const lv = [...g.bursts].sort((a, b) => a - b);
+    const tag = lv.length === all ? burstLabel : `${burstLabel} ${lv.join('/')}`;
+    return { slot: `${g.slot} · ${tag}`, item: g.item };
+  });
+}
+
 export function ResultTable({
   attacker,
   kit,
@@ -427,17 +464,12 @@ export function ResultTable({
                       module de Chaos ne suit que son type de skill). Montant
                       après le plafond du boss (BT_REVERSE_HEAL_CAP). */}
               {(() => {
-                const seen = new Set<string>();
-                const lines = (report?.slots ?? []).flatMap((sr) =>
-                  (sr.hpLosses ?? [])
-                    .filter((h) => {
-                      const key = `${sr.slot}|${h.buffId}|${h.amount}|${h.applyProbability}`;
-                      if (seen.has(key)) return false;
-                      seen.add(key);
-                      return true;
-                    })
-                    .map((h) => ({ slot: sr.slot, h })),
-                );
+                const lines = mergeByBurst(report?.slots ?? [], L.report.burst, (sr) =>
+                  (sr.hpLosses ?? []).map((h) => ({
+                    key: `${h.buffId}|${h.amount}|${h.applyProbability}`,
+                    item: h,
+                  })),
+                ).map(({ slot, item }) => ({ slot, h: item }));
                 if (!lines.length) return null;
                 const ref = effectRefs['75'];
                 return (
@@ -483,17 +515,12 @@ export function ResultTable({
                       son type que le kit pose — montant par tour restant, et
                       le total quand la détonation suit la pose. */}
               {(() => {
-                const seen = new Set<string>();
-                const lines = (report?.slots ?? []).flatMap((sr) =>
-                  (sr.detonations ?? [])
-                    .filter((d) => {
-                      const key = `${sr.slot}|${d.buffId}|${d.tooltipId ?? d.dotType}|${d.perTurn}`;
-                      if (seen.has(key)) return false;
-                      seen.add(key);
-                      return true;
-                    })
-                    .map((d) => ({ slot: sr.slot, d })),
-                );
+                const lines = mergeByBurst(report?.slots ?? [], L.report.burst, (sr) =>
+                  (sr.detonations ?? []).map((d) => ({
+                    key: `${d.buffId}|${d.tooltipId ?? d.dotType}|${d.perTurn}`,
+                    item: d,
+                  })),
+                ).map(({ slot, item }) => ({ slot, d: item }));
                 if (!lines.length) return null;
                 const det = effectRefs['56'];
                 return (
