@@ -38,6 +38,37 @@ describe('fixParticle', () => {
     expect(fixParticle('린', '랑 ')).toEqual({ from: '랑', to: '이랑' });
   });
 
+  it('les paires du 11/12 au soir : 이며, 이라는/이라고, 로부터, 과는/와도, 아/야', () => {
+    expect(fixParticle('람다', '이며 ')).toEqual({ from: '이며', to: '며' });
+    expect(fixParticle('린', '며,')).toEqual({ from: '며', to: '이며' });
+    expect(fixParticle('람다', '이라는 ')).toEqual({ from: '이라', to: '라' });
+    expect(fixParticle('린', '라는 ')).toEqual({ from: '라', to: '이라' });
+    expect(fixParticle('린', '라고 ')).toEqual({ from: '라', to: '이라' });
+    expect(fixParticle('카일', '라고 ')).toEqual({ from: '라', to: '이라' });
+    expect(fixParticle('람다', '이라고 ')).toEqual({ from: '이라', to: '라' });
+    expect(fixParticle('린', '로부터 ')).toEqual({ from: '로', to: '으로' });
+    expect(fixParticle('람다', '으로부터 ')).toEqual({ from: '으로', to: '로' });
+    expect(fixParticle('카일', '으로부터 ')).toEqual({ from: '으로', to: '로' });
+    expect(fixParticle('린', '와는 ')).toEqual({ from: '와', to: '과' });
+    expect(fixParticle('람다', '과도 ')).toEqual({ from: '과', to: '와' });
+    expect(fixParticle('린', '야!')).toEqual({ from: '야', to: '아' });
+    expect(fixParticle('람다', '아,')).toEqual({ from: '아', to: '야' });
+  });
+
+  it('les nouvelles formes, justes ou suivies d’un autre mot, ne bougent pas', () => {
+    expect(fixParticle('람다', '며 ')).toBeNull();
+    expect(fixParticle('린', '이라는 ')).toBeNull();
+    expect(fixParticle('람다', '라고 ')).toBeNull();
+    expect(fixParticle('린', '으로부터 ')).toBeNull();
+    expect(fixParticle('린', '아 ')).toBeNull();
+    // « 이라면 », « 라면 », « 아니 », « 야간 » : pas la particule.
+    expect(fixParticle('린', '라면 ')).toBeNull();
+    expect(fixParticle('람다', '이라면 ')).toBeNull();
+    expect(fixParticle('람다', '아니다')).toBeNull();
+    expect(fixParticle('린', '야간 ')).toBeNull();
+    expect(fixParticle('린', '로마 ')).toBeNull();
+  });
+
   it('juste, ou suivie d’une autre syllabe (un autre mot), rien ne change', () => {
     expect(fixParticle('람다', '는 ')).toBeNull();
     expect(fixParticle('카일', '로 ')).toBeNull();
@@ -65,6 +96,17 @@ describe('fixKoreanParticles', () => {
     expect(fixKoreanParticles(`${x(0, '람다')}<x i="2"/>은`, transparent)).toBe(
       `${x(0, '람다')}<x i="2"/>은`,
     );
+  });
+
+  it('une balise vide dont le tag a un mot (libellé non montré à DeepL) : la particule s’y accorde', () => {
+    const wordOf = (n: number) => (n === 0 ? '공격력 30% 증가' : n === 1 ? '감전' : '');
+    expect(fixKoreanParticles('<x i="0"/>은 남고, <x i="1"/>를 건다', none, wordOf)).toBe(
+      '<x i="0"/>는 남고, <x i="1"/>을 건다',
+    );
+    // Sans mot (tag mort, couleur) : rien.
+    expect(fixKoreanParticles('<x i="2"/>은 남는다', none, wordOf)).toBe('<x i="2"/>은 남는다');
+    // Un mot dans la balise l'emporte sur `wordOf`.
+    expect(fixKoreanParticles(`${x(1, '람다')}은`, none, wordOf)).toBe(`${x(1, '람다')}는`);
   });
 
   it('la prose et un texte sans balise restent tels quels', () => {

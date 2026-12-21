@@ -5,8 +5,8 @@
  * balise que DeepL ignore : il ne lit pas le mot et accorde la particule collée
  * derrière à un nom qu'il suppose (« 람다은 », « 데카르은 », « 린는 »). La forme
  * d'une particule dépend de la dernière syllabe du mot : avec consonne finale
- * (batchim) 은, 이, 을, 과, 으로, 이나, 이랑 ; sans, 는, 가, 를, 와, 로, 나, 랑 ;
- * 로 aussi après un ㄹ final (« 카일로 »).
+ * (batchim) 은, 이, 을, 과, 으로, 이나, 이랑, 이며, 이라는, 아 ; sans, 는, 가, 를,
+ * 와, 로, 나, 랑, 며, 라는, 야 ; 로 aussi après un ㄹ final (« 카일로 »).
  *
  * Ici, la particule collée derrière une balise qui porte son mot est choisie au
  * retour, d'après ce mot. Prudence : la particule ne doit être suivie d'aucune
@@ -20,10 +20,17 @@ const PAIRS: Array<{ cons: string; vowel: string; next: string; rieulVowel?: boo
   { cons: '은', vowel: '는', next: '' },
   { cons: '이', vowel: '가', next: '' },
   { cons: '을', vowel: '를', next: '' },
-  { cons: '과', vowel: '와', next: '의' },
-  { cons: '으로', vowel: '로', next: '는도서써의만', rieulVowel: true },
+  { cons: '과', vowel: '와', next: '의는도' },
+  // 로부터 : « 린으로부터 », « 람다로부터 ».
+  { cons: '으로', vowel: '로', next: '는도서써의만부', rieulVowel: true },
   { cons: '이나', vowel: '나', next: '' },
   { cons: '이랑', vowel: '랑', next: '은도의' },
+  // La copule : « 린이며 », « 람다며 ».
+  { cons: '이며', vowel: '며', next: '' },
+  // La copule citée : « 린이라는 », « 람다라고 ».
+  { cons: '이라', vowel: '라', next: '는고' },
+  // Le vocatif : « 린아 », « 람다야 ».
+  { cons: '아', vowel: '야', next: '' },
 ];
 
 /** Chaque forme, la plus longue d'abord (« 이나 » avant « 이 »). */
@@ -75,8 +82,17 @@ const PLACEHOLDER = /<x\s+i=["'](\d+)["']\s*(?:\/>|>([^<]*)<\/x>)/y;
  * particule collée derrière une balise qui porte son mot. Les balises vides qui
  * ne se lisent pas (`</color>` : `transparent(n)` vrai) sont sautées : « <color>
  * nom</color>은 » s'accorde au nom.
+ *
+ * Une balise VIDE peut avoir un mot quand même : un tag dont le libellé n'est pas
+ * montré à DeepL (un chiffre s'y lirait comme une quantité, R-032 ; texte relancé
+ * sans libellés) s'affichera avec ce libellé sur le site. `wordOf(n)` le donne,
+ * et la particule s'y accorde ; `''` : rien à accorder.
  */
-export function fixKoreanParticles(xml: string, transparent: (n: number) => boolean): string {
+export function fixKoreanParticles(
+  xml: string,
+  transparent: (n: number) => boolean,
+  wordOf: (n: number) => string = () => '',
+): string {
   let out = '';
   let pos = 0;
   while (pos < xml.length) {
@@ -91,7 +107,7 @@ export function fixKoreanParticles(xml: string, transparent: (n: number) => bool
     }
     out += xml.slice(pos, PLACEHOLDER.lastIndex);
     pos = PLACEHOLDER.lastIndex;
-    const word = m[2];
+    const word = m[2] || wordOf(Number(m[1]));
     if (!word) continue;
     // Les balises transparentes qui suivent le mot passent telles quelles.
     for (;;) {

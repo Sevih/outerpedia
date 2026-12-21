@@ -151,8 +151,9 @@ function segmentLabel(seg: InlineSegment | undefined): string {
 
 /**
  * Les libellés des tags `{…}` des textes, dans une langue : ceux que le site
- * affichera. Sans libellé (tag mort, couleur, lien) ou avec un chiffre (qui se
- * lirait comme une quantité, R-032), la balise reste vide.
+ * affichera (`''` : tag mort, couleur, lien). Le libellé MONTRÉ à DeepL en est
+ * un sous-ensemble (`shownLabel`) ; celui-ci reste le mot du tag, auquel une
+ * particule coréenne s'accorde.
  */
 async function tagLabels(texts: string[], lang: Target): Promise<(fragment: string) => string> {
   const tags = [...new Set(texts.flatMap((t) => t.match(/\{[^}]+\}/g) ?? []))];
@@ -169,11 +170,19 @@ async function tagLabels(texts: string[], lang: Target): Promise<(fragment: stri
         : segs[i]?.length === 1
           ? segmentLabel(segs[i][0]).trim()
           : '';
-      return [tag, /\d/.test(label) ? '' : label];
+      return [tag, label];
     }),
   );
   return (fragment) => labels.get(fragment) ?? '';
 }
+
+/** Le libellé montré à DeepL : vide avec un chiffre, qui se lirait comme une quantité (R-032). */
+const shownLabel =
+  (label: (fragment: string) => string) =>
+  (fragment: string): string => {
+    const l = label(fragment);
+    return /\d/.test(l) ? '' : l;
+  };
 
 async function translateDeepL(
   texts: string[],
@@ -210,7 +219,8 @@ async function translateDeepL(
 
   for (const l of tgt) {
     const names = glossary ? glossaryMatcher(glossary, l) : null;
-    const ctx: XmlCtx = { label: await tagLabels(texts, l), names };
+    const labelOf = await tagLabels(texts, l);
+    const ctx: XmlCtx = { label: shownLabel(labelOf), names };
     let prepared = texts.map((t) => toDeeplXml(t, ctx));
     for (const p of prepared) for (const n of p.names) imposed.add(n.en);
     let out = await call(
@@ -256,10 +266,16 @@ async function translateDeepL(
         return;
       }
       // kr : la particule collée derrière un nom ou un libellé s'accorde à son
-      // mot, que DeepL ne lit pas dans la balise (« 람다은 » → « 람다는 »).
+      // mot, que DeepL ne lit pas dans la balise (« 람다은 » → « 람다는 ») ;
+      // derrière un tag à balise vide, au libellé que le site affichera.
+      const tokenOf = (n: number) => prepared[i].tokens[n] ?? '';
       const agreed =
         l === 'kr'
-          ? fixKoreanParticles(text, (n) => /^<\/color/i.test(prepared[i].tokens[n] ?? ''))
+          ? fixKoreanParticles(
+              text,
+              (n) => /^<\/color/i.test(tokenOf(n)),
+              (n) => (tokenOf(n).startsWith('{') ? labelOf(tokenOf(n)) : ''),
+            )
           : text;
       // Déséchappe la prose PUIS réinsère les tags bruts (qui contiennent des `<>`).
       const unglued = PLURAL_LANGS.has(l)

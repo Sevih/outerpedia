@@ -293,6 +293,16 @@ describe('autoTranslate — libellés des tags et noms propres du jeu (R-032 bis
     );
   });
 
+  it('kr : derrière un tag dont le libellé a un chiffre (balise vide), la particule s’accorde à ce libellé', async () => {
+    labelState.value = { kr: { '{B/BT_STAT|ST_ATK}': '공격력 30% 증가', '{C/X}': '' } };
+    const fetchMock = fakeDeepl(() => '<x i="0"/>은 남고 <x i="1"/>를 건다.');
+    const out = await autoTranslate(['{B/BT_STAT|ST_ATK} stays, applies {C/X}.'], ['kr']);
+    // Le libellé à chiffre ne part pas à DeepL (R-032)…
+    expect((sent(fetchMock).text as string[])[0]).toBe('<x i="0"/> stays, applies <x i="1"/>.');
+    // … mais la particule s'y accorde ; sans libellé du tout, rien ne bouge.
+    expect(out.results[0].kr).toBe('{B/BT_STAT|ST_ATK}는 남고 {C/X}를 건다.');
+  });
+
   it('un mot qui suit la balise après un blanc, ou une langue sans pluriel collé, reste tel quel', async () => {
     fakeDeepl(() => '<x i="0"/> s’applique ; <x i="1"/>sion.');
     const fr = await autoTranslate(['{E/Water} applies; {E/Water}.'], ['fr']);
