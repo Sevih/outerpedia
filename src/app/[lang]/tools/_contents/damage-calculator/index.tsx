@@ -1550,6 +1550,8 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       unsupportedHint: t(k('report.unsupported_hint')),
       loading: t(k('report.loading')),
       tablesError: t(k('report.tables_error')),
+      needElement: t(k('report.need_element')),
+      needTarget: t(k('report.need_target')),
       dot: t(k('report.dot')),
       dotTick: t(k('report.dot_tick')),
       dotApply: t(k('report.dot_apply')),

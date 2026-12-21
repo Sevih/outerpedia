@@ -856,6 +856,9 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.engine_wip':
     'Les procs d’équipement déclenchés en combat ne sont pas simulés — utilisez les buffs/débuffs pour refléter leur état (les buffs de skill ont leurs propres saisies de stacks).',
   'tools.damage-calculator.report.branches_note': 'branches énumérées · probabilités exactes',
+  'tools.damage-calculator.report.need_element':
+    "Choisissez l'élément de la cible pour calculer les dégâts.",
+  'tools.damage-calculator.report.need_target': 'Choisissez une cible pour calculer les dégâts.',
   'tools.damage-calculator.report.loading': 'chargement des tables de calcul…',
   'tools.damage-calculator.report.tables_error':
     'échec du chargement des tables — recharger la page',

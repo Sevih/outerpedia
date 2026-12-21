@@ -822,6 +822,8 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.engine_wip':
     '전투 중 발동하는 장비 효과는 시뮬레이션되지 않습니다. 버프/디버프로 해당 상태를 반영하세요(스킬 버프는 전용 스택 입력이 있습니다).',
   'tools.damage-calculator.report.branches_note': '분기 열거 · 정확한 확률',
+  'tools.damage-calculator.report.need_element': '타겟의 속성을 선택하여 데미지 계산',
+  'tools.damage-calculator.report.need_target': '타겟을 선택하여 데미지 계산',
   'tools.damage-calculator.report.loading': '계산 테이블 불러오는 중…',
   'tools.damage-calculator.report.tables_error':
     '계산 테이블을 불러오지 못했습니다 — 페이지를 새로고침해 주세요',

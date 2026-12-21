@@ -852,6 +852,8 @@ const en = {
   'tools.damage-calculator.report.engine_wip':
     'Equipment procs that trigger during combat are not simulated — use the buff/debuff toggles to reflect their state (skill buffs have their own stack inputs).',
   'tools.damage-calculator.report.branches_note': 'enumerated branches · exact probabilities',
+  'tools.damage-calculator.report.need_element': "Pick the target's element to compute damage.",
+  'tools.damage-calculator.report.need_target': 'Pick a target to compute damage.',
   'tools.damage-calculator.report.loading': 'loading damage tables…',
   'tools.damage-calculator.report.tables_error':
     'damage tables failed to load — refresh the page to retry',

@@ -532,6 +532,10 @@ export interface DcLabels {
     unsupportedHint: string;
     loading: string;
     tablesError: string;
+    /** Cible manuelle sans élément : pas de cible, pas de rapport. */
+    needElement: string;
+    /** Onglet preset sans cible choisie. */
+    needTarget: string;
     /** Lignes DoT (§ 11) — pied de la table Résultat : effet + tick. */
     dot: string;
     dotTick: string;

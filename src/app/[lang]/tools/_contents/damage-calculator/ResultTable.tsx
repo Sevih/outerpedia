@@ -33,6 +33,7 @@ export function ResultTable({
   effectRefs,
   dmgData,
   dmgErr,
+  missingTarget,
   labels: L,
 }: {
   attacker: DcChar | undefined;
@@ -58,6 +59,8 @@ export function ResultTable({
   effectRefs: Record<string, DcEffectRef>;
   dmgData: DamageData | null;
   dmgErr: string | null;
+  /** Pourquoi il n'y a pas de cible (le rapport reste vide sinon sans un mot). */
+  missingTarget: 'element' | 'target' | null;
   labels: Props['labels'];
 }) {
   return (
@@ -70,6 +73,12 @@ export function ResultTable({
       {attacker && !dmgData && (
         <p className={`text-3xs text-center ${dmgErr ? 'text-danger' : 'text-content-subtle'}`}>
           {dmgErr ? L.report.tablesError : L.report.loading}
+        </p>
+      )}
+
+      {attacker && missingTarget && (
+        <p className="text-warn text-3xs text-center">
+          {missingTarget === 'element' ? L.report.needElement : L.report.needTarget}
         </p>
       )}
 

@@ -859,6 +859,9 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.engine_wip':
     'Los procesos de equipo que se activan durante el combate no se simulan — usa los controles de bono/debuff para reflejar su estado (los bonos de habilidad tienen sus propias entradas de acumulaciones).',
   'tools.damage-calculator.report.branches_note': 'ramas enumeradas · probabilidades exactas',
+  'tools.damage-calculator.report.need_element':
+    'Elige el elemento del objetivo para calcular el daño.',
+  'tools.damage-calculator.report.need_target': 'Elige un objetivo para calcular el daño.',
   'tools.damage-calculator.report.loading': 'cargando tablas de daño…',
   'tools.damage-calculator.report.tables_error':
     'las tablas de daño no se cargaron — actualiza la página para reintentar',

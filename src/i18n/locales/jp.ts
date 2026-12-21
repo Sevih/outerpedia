@@ -832,6 +832,8 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.engine_wip':
     '戦闘中に発動する装備効果はシミュレートされません。バフ／デバフでその状態を反映してください（スキルのバフには専用のスタック入力があります）。',
   'tools.damage-calculator.report.branches_note': '分岐を列挙・正確な確率',
+  'tools.damage-calculator.report.need_element': 'ターゲットの属性を選択してダメージを計算',
+  'tools.damage-calculator.report.need_target': 'ターゲットを選択してダメージを計算',
   'tools.damage-calculator.report.loading': '計算テーブルを読み込み中…',
   'tools.damage-calculator.report.tables_error':
     '計算テーブルの読み込みに失敗しました — ページを再読み込みしてください',

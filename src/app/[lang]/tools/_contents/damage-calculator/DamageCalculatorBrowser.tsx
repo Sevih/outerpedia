@@ -2558,6 +2558,9 @@ export function DamageCalculatorBrowser({
               effectRefs={effectRefs}
               dmgData={dmgData}
               dmgErr={dmgErr}
+              missingTarget={
+                targetTab === 'manual' ? (tgtElement ? null : 'element') : target ? null : 'target'
+              }
               labels={L}
             />
           </div>

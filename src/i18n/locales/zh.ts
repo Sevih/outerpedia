@@ -808,6 +808,8 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.engine_wip':
     '战斗中触发的装备效果不做模拟——请用增益/减益来反映其状态（技能增益有专门的层数输入）。',
   'tools.damage-calculator.report.branches_note': '枚举分支 · 精确概率',
+  'tools.damage-calculator.report.need_element': '选择目标的属性以计算伤害',
+  'tools.damage-calculator.report.need_target': '选择目标以计算伤害',
   'tools.damage-calculator.report.loading': '正在加载计算数据…',
   'tools.damage-calculator.report.tables_error': '计算数据加载失败 — 请刷新页面重试',
   'tools.damage-calculator.report.dot': '持续伤害',
