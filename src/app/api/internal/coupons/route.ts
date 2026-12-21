@@ -1,5 +1,5 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { runtimeJsonTag } from '@/lib/data/runtime-json';
 import { refuseUnlessBearer } from '@/lib/internal-auth';
 import { refreshCdnHtml } from '@/lib/cdn-html';
@@ -117,8 +117,13 @@ export async function POST(request: Request) {
   revalidateTag(runtimeJsonTag('coupons.json'), { expire: 0 });
   for (const page of COUPON_PAGES) revalidatePath(page, 'page');
   // L'accueil est aussi en cache chez Cloudflare (`CDN_HTML_PATHS`) ; `/coupons`
-  // ne l'est pas encore. Échec non bloquant : le `s-maxage` de 600 s le borne.
-  const html = await refreshCdnHtml(['/']);
-  if (!html.purged && html.error !== undefined) console.warn(`[coupons] ${html.error}`);
+  // ne l'est pas encore. APRÈS la réponse (R-289) : chauffe et purge peuvent
+  // dépasser les 15 s du bot, qui afficherait un échec pour un coupon
+  // enregistré (et un second essai ferait un doublon). Échec non bloquant :
+  // le `s-maxage` de 600 s le borne.
+  after(async () => {
+    const html = await refreshCdnHtml(['/']);
+    if (!html.purged && html.error !== undefined) console.warn(`[coupons] ${html.error}`);
+  });
   return NextResponse.json({ ok: true, purged: res.purged });
 }
