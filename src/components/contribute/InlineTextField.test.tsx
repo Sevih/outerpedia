@@ -63,4 +63,26 @@ describe('InlineTextField — une valeur absente de ce patch (R-103)', () => {
     act(() => opts[1].click());
     expect(onChange).toHaveBeenCalledWith('{V/character-max-level}');
   });
+
+  it('la garde de `pick` tient seule, sans l’attribut `disabled` du bouton (R-106)', () => {
+    // Un clic sur un bouton `disabled` n'arrive jamais à React : le test du
+    // dessus passerait sans la garde. On appelle donc le gestionnaire du bouton
+    // lui-même, comme le ferait une option rendue sans l'attribut.
+    const onChange = vi.fn();
+    act(() => root.render(<InlineTextField value="" onChange={onChange} refs={REFS} lang="en" />));
+    const token = [...host.querySelectorAll('button')].find((b) => b.textContent === '+Value');
+    act(() => token!.click());
+    const handler = (b: HTMLButtonElement) => {
+      const key = Object.keys(b).find((k) => k.startsWith('__reactProps$'));
+      return (b as unknown as Record<string, { onClick: () => void }>)[key!].onClick;
+    };
+    const opts = [...host.querySelectorAll('button')].filter((b) =>
+      /ether-daily-mission-event|character-max-level/.test(b.textContent ?? ''),
+    );
+    act(() => handler(opts[0])());
+    expect(onChange).not.toHaveBeenCalled();
+    // La contre-épreuve : le même chemin insère une valeur présente.
+    act(() => handler(opts[1])());
+    expect(onChange).toHaveBeenCalledWith('{V/character-max-level}');
+  });
 });
