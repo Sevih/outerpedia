@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useUrlFiltersReveal } from '@/hooks/useUrlFiltersReveal';
+import { URL_FILTERED_CLASS } from '@/lib/url-filters-gate';
 import { usePathname } from 'next/navigation';
 import { CharacterCard } from './CharacterCard';
 import { CharactersFiltersBar, type FiltersBarLabels } from './filters/CharactersFiltersBar';
@@ -149,6 +151,9 @@ export function CharactersBrowser({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { copy, copied } = useCopyToClipboard(1200);
   const hydrated = useRef(false);
+  // Filtres de l'URL lus et rendus : la grille masquée (lien partagé) se montre.
+  const [urlRead, setUrlRead] = useState(false);
+  useUrlFiltersReveal(urlRead);
   const lastUrl = useRef('');
 
   // ── Options distinctes (dérivées des lignes) ──
@@ -216,6 +221,7 @@ export function CharactersBrowser({
     const s = p.get('sort');
     setSort(s === 'release' || s === 'release-asc' ? 'release' : 'name');
     setReleaseDesc(s !== 'release-asc');
+    setUrlRead(true);
   }, []);
 
   // ── Sync filtres → URL (débattu) ──
@@ -573,7 +579,9 @@ export function CharactersBrowser({
           {...panelProps}
         />
 
-        <div className="min-w-0 flex-1 space-y-3">
+        {/* Bandeau et grille : masqués tant que les filtres d'un lien partagé
+            ne sont pas appliqués. */}
+        <div className={`min-w-0 flex-1 space-y-3 ${URL_FILTERED_CLASS}`}>
           <ActiveFiltersStrip
             items={chips}
             matchCount={filtered.length}

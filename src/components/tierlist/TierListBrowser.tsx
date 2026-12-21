@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useDeferredValue, useMemo, useRef, useState } from 'react';
+import { useUrlFiltersReveal } from '@/hooks/useUrlFiltersReveal';
+import { URL_FILTERED_CLASS } from '@/lib/url-filters-gate';
 import { usePathname } from 'next/navigation';
 import { img, CLASS_ORDER, ELEMENT_ORDER, inOrder } from '@/lib/images';
 import { CharacterCard } from '@/components/character/CharacterCard';
@@ -148,6 +150,10 @@ export function TierListBrowser({
   const [transcend, setTranscend] = useState(TOP_STEP);
 
   const hydrated = useRef(false);
+  // Filtres de l'URL lus : la grille masquée (lien partagé) peut se montrer
+  // dès que la recherche différée a rattrapé la saisie.
+  const [urlRead, setUrlRead] = useState(false);
+  useUrlFiltersReveal(urlRead && query === q);
   const lastUrl = useRef('');
 
   const elements = useMemo(
@@ -193,6 +199,7 @@ export function TierListBrowser({
     setRole(list('role'));
     const tr = Number(p.get('tr'));
     setTranscend(TRANSCEND_STEPS.includes(tr) ? tr : TOP_STEP);
+    setUrlRead(true);
     // (`tr` n'est écrit que si `withTranscend` — le lire sans est inoffensif.)
     // `tr` porte désormais un PALIER et non un compte d'étoiles : un vieux lien
     // `tr=5` disait 5★ et dit maintenant 4★+. Les deux valeurs restent valides,
@@ -338,8 +345,9 @@ export function TierListBrowser({
         </div>
       )}
 
-      {/* Rangées de tiers */}
-      <div className="mt-6 space-y-4">
+      {/* Rangées de tiers (et compteur) : masquées tant que les filtres d'un
+          lien partagé ne sont pas appliqués. */}
+      <div className={`mt-6 space-y-4 ${URL_FILTERED_CLASS}`}>
         {TIERS.map((tier) => {
           const chars = grouped.get(tier);
           if (!chars || chars.length === 0) return null;
@@ -394,7 +402,7 @@ export function TierListBrowser({
       </div>
 
       {/* Compteur */}
-      <p className="text-content-subtle text-center text-xs">
+      <p className={`text-content-subtle text-center text-xs ${URL_FILTERED_CLASS}`}>
         {labels.charactersCount.replace('{count}', String(filtered.length))}
       </p>
     </div>

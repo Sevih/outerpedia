@@ -789,3 +789,15 @@ body::before {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+/* Listes filtrées par l'URL : masquées jusqu'à l'application des filtres
+   (src/lib/url-filters-gate.ts) ; sans JavaScript, montrées au bout de 3 s. */
+[data-url-filters] .url-filtered {
+  visibility: hidden;
+  animation: url-filters-reveal 0s linear 3s forwards;
+}
+@keyframes url-filters-reveal {
+  to {
+    visibility: visible;
+  }
+}

@@ -6,6 +6,7 @@ import { getBaseUrl, buildSiteJsonLd } from '@/lib/seo';
 import { SITE_INDEXABLE } from '@/lib/site';
 import JsonLd from '@/components/seo/JsonLd';
 import { Analytics } from '@/components/seo/Analytics';
+import { URL_FILTERS_SCRIPT } from '@/lib/url-filters-gate';
 import { Header } from '@/components/layout/Header';
 import { EventBanner } from '@/components/layout/EventBanner';
 import { Footer } from '@/components/layout/Footer';
@@ -73,6 +74,9 @@ export default async function LangLayout({
 
   return (
     <RootDocument lang={lang}>
+      {/* EN PREMIER dans <body> : doit tourner avant que la grille ne soit
+          peinte (lien partagé avec filtres, cf. url-filters-gate). */}
+      <script dangerouslySetInnerHTML={{ __html: URL_FILTERS_SCRIPT }} />
       <JsonLd id="ld-site" data={buildSiteJsonLd(lang, t('page.home.description'))} />
       <Header />
       <EventBanner lang={lang} />
