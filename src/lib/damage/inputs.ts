@@ -40,6 +40,7 @@ import {
   addInfusedTeamBonuses,
   resolveChaosGrowth,
   type ChaosGrowthInput,
+  moduleFitsClass,
   PRISM_CONTENT,
 } from './chaos-growth';
 import { applyRate, calcBaseStat } from './formula';
@@ -2612,7 +2613,10 @@ export function buildDamageReport(
   // petit `BT_REVERSE_HEAL_CAP` de la cible (sauf `_ABLE_KILL`), jamais plus
   // que PV − 1 hors branche létale. La scène n'est pas connue : jamais
   // létale ici. Sources : les buffs du skill et l'option de module Chaos.
-  const moduleBuffId = attacker.chaos?.moduleBuffId;
+  // Un module d'une autre classe (code arrivé par l'URL) ne pose rien.
+  const chaosModule = attacker.chaos?.moduleBuffId;
+  const moduleBuffId =
+    chaosModule !== undefined && moduleFitsClass(chaosModule, char.class) ? chaosModule : undefined;
   const collectSlotHpLosses = (
     buffIds: string[],
     buffLevel: number,

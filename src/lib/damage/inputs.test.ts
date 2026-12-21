@@ -1253,9 +1253,10 @@ describe('pertes de PV des skills (reverse heal § 14.5)', () => {
   });
 
   it('module Chaos Ranger : sa perte de PV suit le S1 seulement', () => {
+    // Eliza (Archdemon of Pure Blood) est Ranger : le module est le sien.
     const atk = {
       ...attackerBase(),
-      id: AISLA,
+      id: '2000035',
       chaos: { moduleBuffId: 'BID_CHAOS_MODULE_RANGER_03_1' },
     };
     const tgt = { element: 'earth', stats: { hp: 500000, def: 2000, dmgRed: 0, cdmgRed: 0 } };
@@ -1263,6 +1264,19 @@ describe('pertes de PV des skills (reverse heal § 14.5)', () => {
     const mod = lossesOf(r, 'S1').find((x) => x.source === 'module');
     expect(mod?.amount).toBe(Math.trunc((500000 * rate('BID_CHAOS_MODULE_RANGER_03_1')) / 1000));
     expect(lossesOf(r, 'S2').some((x) => x.source === 'module')).toBe(false);
+  });
+
+  it('module d’une autre classe (code venu de l’URL) : rien ne passe', () => {
+    // Aisla est Defender : le module Ranger ne se porte pas (sevih, 21/12).
+    const atk = {
+      ...attackerBase(),
+      id: AISLA,
+      chaos: { moduleBuffId: 'BID_CHAOS_MODULE_RANGER_03_1' },
+    };
+    const tgt = { element: 'earth', stats: { hp: 500000, def: 2000, dmgRed: 0, cdmgRed: 0 } };
+    const r = buildDamageReport(atk, tgt, data);
+    for (const slot of ['S1', 'S2', 'S3'])
+      expect(lossesOf(r, slot).some((x) => x.source === 'module')).toBe(false);
   });
 });
 

@@ -6,7 +6,13 @@ import { describe, expect, it } from 'vitest';
 import charactersData from '../../../data/generated/damage/characters.json';
 import growthData from '../../../data/generated/damage/growth.json';
 import buffsData from '../../../data/generated/damage/buffs.json';
-import { ascensionBuffId, moduleBuffId, parsePrismCode } from './chaos-growth';
+import {
+  ascensionBuffId,
+  moduleBuffId,
+  moduleFitsClass,
+  moduleOptionWeighs,
+  parsePrismCode,
+} from './chaos-growth';
 import { buildDamageReport, type DamageData } from './inputs';
 import { buildInputsFromZ, type CalculatorUrlState } from './scenario';
 
@@ -98,9 +104,26 @@ describe('Chaos Module', () => {
     ).toBe(500);
   });
 
+  it('un module d’une autre classe ne pèse pas (code venu de l’URL)', () => {
+    // 2000089 est Striker (CCT_ATTACKER) : son module pose, ceux des autres non.
+    expect(report({ cm: 'ATTACKER_03_1' }).chaosPassives?.entries.length).toBeGreaterThan(0);
+    for (const cm of ['RANGER_02_1', 'MAGE_02_1', 'DEFENDER_02_1', 'PRIEST_02_1']) {
+      const p = report({ cm }).chaosPassives;
+      expect(p?.entries.filter((e) => e.source === 'module')).toEqual([]);
+      expect(p?.unresolved.map((u) => u.reason)).toEqual(["module d'une autre classe"]);
+    }
+  });
+
   it('un code hors format est écarté', () => {
     expect(moduleBuffId('MAGE_06')).toBe('BID_CHAOS_MODULE_MAGE_06');
     expect(moduleBuffId('../x')).toBeUndefined();
+  });
+
+  it('classe du module lue dans son code', () => {
+    expect(moduleFitsClass('BID_CHAOS_MODULE_RANGER_03_1', 'CCT_RANGER')).toBe(true);
+    expect(moduleFitsClass('BID_CHAOS_MODULE_RANGER_03_1', 'CCT_DEFENDER')).toBe(false);
+    expect(moduleFitsClass('BID_CHAOS_MODULE_PRIEST_07', 'CCT_PRIEST')).toBe(true);
+    expect(moduleFitsClass('BID_CHAOS_MODULE_MAGE_07', undefined)).toBe(true);
   });
 });
 
@@ -194,5 +217,26 @@ describe('Gift Infusion et changement de forme', () => {
   it('Demiurge Luna transformée : seuls ses PV max restent ceux d’avant', () => {
     for (const stat of ['atk', 'def']) expect(gain('2000119', stat, true), stat).toBe(0);
     expect(gain('2000119', 'hp', true)).toBe(gain('2000119', 'hp', false));
+  });
+});
+
+describe("options de module proposées à l'écran", () => {
+  // Celles que le rapport lit : dégâts du porteur et perte de PV du Ranger.
+  // Les autres (priorité, soins, réductions subies, débuffs prolongés) ne
+  // changent aucune ligne.
+  it('les dégâts et la perte de PV, pas le reste', () => {
+    const buffs = (buffsData as unknown as DamageData['buffs']).buffs;
+    const kept = Object.keys(buffs)
+      .filter((id) => /^BID_CHAOS_MODULE_[A-Z]+_\d+_1$/.test(id))
+      .filter((id) => moduleOptionWeighs(buffs[id]?.[0]))
+      .sort();
+    expect(kept).toEqual([
+      'BID_CHAOS_MODULE_ATTACKER_01_1',
+      'BID_CHAOS_MODULE_ATTACKER_03_1',
+      'BID_CHAOS_MODULE_ATTACKER_04_1',
+      'BID_CHAOS_MODULE_MAGE_02_1',
+      'BID_CHAOS_MODULE_MAGE_03_1',
+      'BID_CHAOS_MODULE_RANGER_03_1',
+    ]);
   });
 });

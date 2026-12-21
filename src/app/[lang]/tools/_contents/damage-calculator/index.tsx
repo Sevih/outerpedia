@@ -44,6 +44,7 @@ import {
   ascensionBuffId,
   ascensionCode,
   moduleCode,
+  moduleOptionWeighs,
   PERSONAL_GIFT_NODES,
   PRISM_STATS,
   prismCode,
@@ -359,14 +360,9 @@ const QUIRK_CATEGORY_KEY: Record<string, string> = {
 const OFFENSIVE_QUIRK_DESC =
   /[Ii]ncreases [^.]*damage|Reduces Resilience of the Boss|[Rr]educes miss chance|[Ii]ncreases (Attack|Effectiveness) of <color=[^>]+>\w+<\/color> heroes/;
 
-/** Options de module lues par une ligne du rapport : dégâts du porteur, hors
- *  celles réservées aux attaques duo. */
+/** Options de module lues par une ligne du rapport (`moduleOptionWeighs`). */
 function weighsOnReport(buffId: string): boolean {
-  const row = loadDamageBuffs().buffs[buffId]?.[0];
-  return (
-    row?.type === 'BT_DMG' &&
-    !row.callerSkillType?.split(',').every((c) => c.startsWith('SKT_BACKUP'))
-  );
+  return moduleOptionWeighs(loadDamageBuffs().buffs[buffId]?.[0]);
 }
 
 /** Ce kit pose-t-il des Punishments ? */

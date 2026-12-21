@@ -87,6 +87,38 @@ export const moduleBuffId = (code: unknown): string | undefined =>
     ? `${MODULE_PREFIX}${code}`
     : undefined;
 
+/**
+ * Une option de module pèse-t-elle sur le rapport ? Les mêmes lectures que le
+ * moteur : un `BT_DMG` du porteur (hors celui des seules attaques duo), ou une
+ * perte de PV posée à l'ennemi au lancement d'un skill (Ranger, § 14.5, lue par
+ * `collectSlotHpLosses`). Le reste (priorité, soins, réductions subies,
+ * prolongation de débuffs) ne change aucune ligne.
+ */
+export function moduleOptionWeighs(
+  row: DamageBuffsData['buffs'][string][number] | undefined,
+): boolean {
+  if (!row) return false;
+  if (row.type === 'BT_DMG')
+    return !(row.callerSkillType ?? 'SKT_ALL').split(',').every((c) => c.startsWith('SKT_BACKUP'));
+  return (
+    row.type.startsWith('BT_REVERSE_HEAL_BASED_') &&
+    (row.targetType ?? '').startsWith('ENEMY') &&
+    (row.createType === 'SKILL_START' || row.createType === 'SKILL_FINISH')
+  );
+}
+
+/**
+ * Le Chaos Module est réservé à SA classe (un objet par classe,
+ * `chaos-module.json`) : le code de l'option la porte
+ * (`BID_CHAOS_MODULE_RANGER_…` ↔ `CCT_RANGER`). Classe du porteur inconnue :
+ * rien n'est retiré.
+ */
+export function moduleFitsClass(buffId: string, cls: string | undefined): boolean {
+  if (cls === undefined) return true;
+  const m = /^BID_CHAOS_MODULE_([A-Z]+)_/.exec(buffId);
+  return !m || `CCT_${m[1]}` === cls;
+}
+
 /** Code court d'un bonus +15 dans z (`singularity_19`, `earth_3`), et retour. */
 export const ascensionCode = (buffId: string): string => buffId.replace(ASCENSION_PREFIX, '');
 export const ascensionBuffId = (code: unknown): string | undefined =>
@@ -135,8 +167,17 @@ export function resolveChaosGrowth(
       const buffId = `BID_ASTRAL_PRISM_${content}_${PRISM_STATS[p.stat]}`;
       feedBuff('prism', prismCode(p), buffId, p.level);
     }
-  if (growth.moduleBuffId !== undefined)
-    feedBuff('module', growth.moduleBuffId, growth.moduleBuffId, 1);
+  if (growth.moduleBuffId !== undefined) {
+    if (moduleFitsClass(growth.moduleBuffId, char.class))
+      feedBuff('module', growth.moduleBuffId, growth.moduleBuffId, 1);
+    else
+      info.unresolved.push({
+        source: 'module',
+        sourceId: growth.moduleBuffId,
+        buffId: growth.moduleBuffId,
+        reason: "module d'une autre classe",
+      });
+  }
   for (const id of growth.ascensionBuffIds ?? []) feedBuff('ascension', id, id, 1);
   const infusionId = growth.infusion ? char.dailyGiftBuffId : undefined;
   if (infusionId !== undefined) {
