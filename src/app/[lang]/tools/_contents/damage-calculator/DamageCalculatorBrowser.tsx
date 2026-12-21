@@ -348,6 +348,11 @@ export function DamageCalculatorBrowser({
   // Les buffs/débuffs de scénario attendent les DEUX combattants (Sevih
   // 27/07/2026) — en manuel, la cible « existe » dès l'onglet.
   const targetReady = targetTab === 'manual' || Boolean(target);
+  // La cible EN JEU : le preset choisi ne compte que sous l'onglet Preset. En
+  // Manuel il reste en mémoire (retour au Preset, bouton « pré-remplir ») mais
+  // ne s'affiche plus nulle part (cadre Contexte, passifs, scénarios sauvés).
+  const activeTarget = targetTab === 'preset' ? target : undefined;
+  const activeSpawn = targetTab === 'preset' ? spawn : undefined;
 
   // Armes/accessoires filtrés par la classe de l'attaquant (classLimit du jeu).
   // Pas de useMemo : le React Compiler mémoïse seul (et refuse de préserver une
@@ -368,7 +373,7 @@ export function DamageCalculatorBrowser({
   // Passifs de BOSS du preset — chips AUTO (jamais togglables : en jeu ils
   // sont permanents et indélébiles).
   const bossPassivesFor = (s: DcBossPassive['side']): DcBossPassive[] =>
-    (target?.passives ?? []).filter((p) => p.side === s);
+    (activeTarget?.passives ?? []).filter((p) => p.side === s);
 
   // ── MOTEUR BRANCHÉ (05/08/2026) : tables + resolvers dans useDamageTables
   // (chargées à la première sélection d'attaquant — ou dès l'hydratation si
@@ -481,7 +486,7 @@ export function DamageCalculatorBrowser({
   // gelée », z `cs`) et buffs qui montent à chaque tour (z `ab`). Le moteur dit
   // lesquelles sont proposables (`declarable` : classe, équipe… remplies) ; un
   // état que les chips portent déjà sort coché d'office.
-  const bossMechanics = (target?.passives ?? []).flatMap((p) => {
+  const bossMechanics = (activeTarget?.passives ?? []).flatMap((p) => {
     const e = report?.bossPassives?.entries[p.entry];
     if (!e || e.buffId !== p.buffId || !e.declarable) return [];
     if (p.side === 'attacker' && p.stat !== undefined && !amountStats.has(p.stat)) return [];
@@ -803,7 +808,7 @@ export function DamageCalculatorBrowser({
   const saveCell = (slot: string, branch: DamageBranch, real: number) => {
     const entry: SavedScenario = {
       atk: attacker?.label ?? '?',
-      tgt: target ? target.name : `${tgtElement ?? '?'} (${L.target.manual})`,
+      tgt: activeTarget ? activeTarget.name : `${tgtElement ?? '?'} (${L.target.manual})`,
       slot,
       branch,
       real,
@@ -2043,7 +2048,7 @@ export function DamageCalculatorBrowser({
                     (ex. Chimera : DMG Reduce +40 pts) et ses passifs
                     `OWNER_RAGE` s'activent — coche visible seulement quand le
                     preset a un skill d'enrage, jamais deviné. */}
-                  {target?.hasRage && (
+                  {activeTarget?.hasRage && (
                     <label className="flex cursor-pointer items-center gap-2 text-xs">
                       <input
                         type="checkbox"
@@ -2358,13 +2363,13 @@ export function DamageCalculatorBrowser({
                         },
                         {
                           key: 'tgt',
-                          portrait: target ? (
+                          portrait: activeTarget ? (
                             // Le MÊME composant portrait que le picker et la
                             // tuile de cible (fond de rareté + overlays, rôle
                             // de la donnée — un renfort n'a pas le badge boss).
                             <MonsterPortrait
-                              tg={target}
-                              level={spawn?.level}
+                              tg={activeTarget}
+                              level={activeSpawn?.level}
                               className="h-16 w-16"
                             />
                           ) : tgtElement ? (
@@ -2380,7 +2385,7 @@ export function DamageCalculatorBrowser({
                               ?
                             </span>
                           ),
-                          name: target ? target.name : L.target.manual,
+                          name: activeTarget ? activeTarget.name : L.target.manual,
                           groups: [
                             { title: L.buffs.tgtBuff, options: buffOptions.tgtBuff },
                             { title: L.buffs.tgtDebuff, options: buffOptions.tgtDebuff },
