@@ -6,7 +6,8 @@
  * derrière à un nom qu'il suppose (« 람다은 », « 데카르은 », « 린는 »). La forme
  * d'une particule dépend de la dernière syllabe du mot : avec consonne finale
  * (batchim) 은, 이, 을, 과, 으로, 이나, 이랑, 이며, 이라는, 아 ; sans, 는, 가, 를,
- * 와, 로, 나, 랑, 며, 라는, 야 ; 로 aussi après un ㄹ final (« 카일로 »).
+ * 와, 로, 나, 랑, 며, 라는, 야 ; 로 aussi après un ㄹ final (« 카일로 »). Le
+ * vocatif 아/야 ne se corrige que vers 야 (R-286).
  *
  * Ici, la particule collée derrière une balise qui porte son mot est choisie au
  * retour, d'après ce mot. Prudence : la particule ne doit être suivie d'aucune
@@ -16,7 +17,14 @@
  */
 
 /** Les paires [après consonne, après voyelle], et les syllabes qui peuvent suivre la particule. */
-const PAIRS: Array<{ cons: string; vowel: string; next: string; rieulVowel?: boolean }> = [
+const PAIRS: Array<{
+  cons: string;
+  vowel: string;
+  next: string;
+  rieulVowel?: boolean;
+  /** Ne réécrit que vers la forme après voyelle : l'autre sens est ambigu. */
+  vowelOnly?: boolean;
+}> = [
   { cons: '은', vowel: '는', next: '' },
   { cons: '이', vowel: '가', next: '' },
   { cons: '을', vowel: '를', next: '' },
@@ -29,8 +37,11 @@ const PAIRS: Array<{ cons: string; vowel: string; next: string; rieulVowel?: boo
   { cons: '이며', vowel: '며', next: '' },
   // La copule citée : « 린이라는 », « 람다라고 ».
   { cons: '이라', vowel: '라', next: '는고' },
-  // Le vocatif : « 린아 », « 람다야 ».
-  { cons: '아', vowel: '야', next: '' },
+  // Le vocatif : « 린아 », « 람다야 ». Dans un seul sens (R-286) : après une
+  // consonne, « 린야 » peut être la copule familière (« 린이야 », « c'est Rin »),
+  // et « 린아 » (« hé, Rin ») en changerait le sens ; « 람다아 » → « 람다야 » est
+  // juste dans les deux lectures.
+  { cons: '아', vowel: '야', next: '', vowelOnly: true },
 ];
 
 /** Chaque forme, la plus longue d'abord (« 이나 » avant « 이 »). */
@@ -69,6 +80,7 @@ export function fixParticle(word: string, after: string): { from: string; to: st
     const next = after.slice(form.length)[0];
     if (isSyllable(next) && !pair.next.includes(next)) return null;
     const want = fin === 'vowel' || (fin === 'rieul' && pair.rieulVowel) ? pair.vowel : pair.cons;
+    if (pair.vowelOnly && want !== pair.vowel) return null;
     return want === form ? null : { from: form, to: want };
   }
   return null;

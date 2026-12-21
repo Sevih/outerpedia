@@ -51,8 +51,15 @@ describe('fixParticle', () => {
     expect(fixParticle('카일', '으로부터 ')).toEqual({ from: '으로', to: '로' });
     expect(fixParticle('린', '와는 ')).toEqual({ from: '와', to: '과' });
     expect(fixParticle('람다', '과도 ')).toEqual({ from: '과', to: '와' });
-    expect(fixParticle('린', '야!')).toEqual({ from: '야', to: '아' });
     expect(fixParticle('람다', '아,')).toEqual({ from: '아', to: '야' });
+  });
+
+  it('아/야 dans un seul sens : « 린야 » peut être la copule (« 린이야 »), on n’en fait pas un vocatif (R-286)', () => {
+    expect(fixParticle('린', '야.')).toBeNull();
+    expect(fixParticle('린', '야!')).toBeNull();
+    expect(fixParticle('카일', '야 ')).toBeNull();
+    expect(fixKoreanParticles(`${x(0, '린')}야.`, none)).toBe(`${x(0, '린')}야.`);
+    expect(fixKoreanParticles(`${x(0, '람다')}아,`, none)).toBe(`${x(0, '람다')}야,`);
   });
 
   it('les nouvelles formes, justes ou suivies d’un autre mot, ne bougent pas', () => {
