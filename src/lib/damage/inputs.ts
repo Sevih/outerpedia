@@ -995,7 +995,8 @@ export interface SlotHpLossLine {
 /** Détonation d'un DoT du kit (§ 14.6, `BT_IMMEDIATELY_<TYPE>`) : chaque DoT
  *  du type sur la cible inflige d'un coup ses tours restants, au taux du DoT
  *  relevé par la valeur du détonateur, puis disparaît. Calcul lu dans le
- *  code, pas encore mesuré en jeu. */
+ *  code, confirmé en jeu sur une pile de Bleed de Francesca à 1 tour
+ *  (21/12/2026) ; le facteur des tours restants reste à mesurer. */
 export interface SlotDetonationLine {
   /** Ligne du détonateur. */
   buffId: string;
