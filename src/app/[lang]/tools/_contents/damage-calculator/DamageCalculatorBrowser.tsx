@@ -379,7 +379,6 @@ export function DamageCalculatorBrowser({
     useDamageTables({
       attackerId,
       devMode,
-      savedScnsLen: savedScns.length,
       chars,
       weapons,
       amulets,

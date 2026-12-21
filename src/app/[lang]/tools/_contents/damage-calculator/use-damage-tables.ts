@@ -6,7 +6,8 @@
  * resolvers LOCAUX du pont z → moteur (preset, gear, main de talisman) — le
  * même contrat que les resolvers node de fixtures.test.ts. Extrait du
  * composant principal (découpage du 25/08/2026 — déplacement mécanique ;
- * seule adaptation : `savedScns.length` devient le paramètre `savedScnsLen`).
+ * le paramètre `savedScnsLen` d'origine a disparu le 21/12 : en mode dev, les
+ * tables se chargent toujours pour le banc).
  */
 import { useEffect, useRef, useState } from 'react';
 import { type DamageData } from '@/lib/damage/inputs';
@@ -17,7 +18,6 @@ import type { Props } from './contracts';
 export function useDamageTables({
   attackerId,
   devMode,
-  savedScnsLen,
   chars,
   weapons,
   amulets,
@@ -39,23 +39,23 @@ export function useDamageTables({
 > & {
   attackerId: string | null;
   devMode: boolean;
-  /** Nombre de scénarios sauvés du harnais — leur Δ attend les tables. */
-  savedScnsLen: number;
 }) {
   const [dmgData, setDmgData] = useState<DamageData | null>(null);
   const [dmgErr, setDmgErr] = useState<string | null>(null);
   const dmgLoading = useRef(false);
   useEffect(() => {
-    const scnsWaiting = devMode && savedScnsLen > 0;
-    if ((!attackerId && !scnsWaiting) || dmgData || dmgErr || dmgLoading.current) return;
+    // Mode dev : le banc liste TOUJOURS les fixtures committées (et les
+    // scénarios sauvegardés) — tables chargées même sans attaquant choisi.
+    // Avant le 21/12, seuls les scénarios comptaient : sans attaquant, la
+    // colonne « Calculé » des fixtures restait vide.
+    if ((!attackerId && !devMode) || dmgData || dmgErr || dmgLoading.current) return;
     dmgLoading.current = true;
     void loadDamageTables()
       .then(setDmgData)
       .catch((e: unknown) => setDmgErr(e instanceof Error ? e.message : String(e)));
-    // `savedScnsLen` : les scénarios arrivent APRÈS montage (hydratation
-    // localStorage de useStoredState) — l'effet doit re-tirer à ce moment-là.
-    // `devMode` aussi : `?dev=1` est lu dans un effet, après le premier rendu.
-  }, [attackerId, dmgData, dmgErr, devMode, savedScnsLen]);
+    // `devMode` dans les dépendances : `?dev=1` est lu dans un effet, après
+    // le premier rendu — l'effet doit re-tirer à ce moment-là.
+  }, [attackerId, dmgData, dmgErr, devMode]);
 
   // Cible preset → stats effectives au spawn — partagé entre le rapport
   // public et le harnais (même closure, mêmes stats que l'affichage).

@@ -197,15 +197,15 @@ export function DebugHarness({
   const nameOf = (slot: string) => skills.find((s) => s.slot === slot)?.name;
 
   // Rejeu d'une fixture (même pont, même amont — sans trace) → calculés par
-  // clé `slot|branch`. Null tant que les tables ne sont pas chargées ou si le
-  // scénario ne se rejoue pas (z corrompu, perso hors tables…).
-  const replay = (f: DamageFixture): Map<string, number> | null => {
-    if (!data) return null;
+  // clé `slot|branch`, ou la RAISON de l'échec (affichée dans la colonne
+  // « Calculé » : un « — » muet a déjà caché des tables non chargées, 21/12).
+  const replay = (f: DamageFixture): Map<string, number> | string => {
+    if (!data) return dataErr ? 'tables en erreur' : 'tables non chargées';
     try {
       const st = JSON.parse(
         LZString.decompressFromEncodedURIComponent(f.z) || 'null',
       ) as CalculatorUrlState | null;
-      if (!st) return null;
+      if (!st) return 'z illisible';
       const inp = buildInputsFromZ(st, {
         codexLevel: f.codex ?? 0,
         guildLevel: f.guild ?? 0,
@@ -215,7 +215,8 @@ export function DebugHarness({
         resolveGear,
         resolveTalismanMain,
       });
-      if (!inp.attacker || !inp.target) return null;
+      if (!inp.attacker) return 'attaquant non résolu';
+      if (!inp.target) return 'cible non résolue';
       // Un miss observé force sa branche — même règle que fixtures.test.ts.
       const wantMiss = f.observed.some((o) => o.branch === 'miss');
       const r = buildDamageReport(inp.attacker, inp.target, data, {
@@ -223,8 +224,8 @@ export function DebugHarness({
         ...(inp.targetsHit !== undefined ? { targetsHit: inp.targetsHit } : {}),
       });
       return new Map(flattenReport(r).map((l) => [`${l.slot}|${l.branch}`, l.damage]));
-    } catch {
-      return null;
+    } catch (e) {
+      return e instanceof Error ? e.message : String(e);
     }
   };
 
@@ -630,10 +631,14 @@ export function DebugHarness({
             </div>
             {FIXTURES.length ? (
               FIXTURES.flatMap((f) => {
-                const calc = replay(f);
+                const replayed = replay(f);
+                const calc = typeof replayed === 'string' ? undefined : replayed;
+                const why = typeof replayed === 'string' ? replayed : undefined;
                 const tol = f.tolerance ?? 0.5;
                 return f.observed.map((o, i) => {
                   const computed = calc?.get(`${o.slot}|${o.branch}`);
+                  // Rejeu passé mais ligne absente du rapport : le dire aussi.
+                  const missing = why ?? (calc ? 'ligne absente du rapport' : undefined);
                   const delta =
                     computed !== undefined && o.damage > 0
                       ? ((computed - o.damage) / o.damage) * 100
@@ -677,9 +682,18 @@ export function DebugHarness({
                       <span className="text-content-muted text-right">
                         {o.damage.toLocaleString()}
                       </span>
-                      <span className="text-content-muted text-right">
-                        {computed !== undefined ? computed.toLocaleString() : '—'}
-                      </span>
+                      {computed !== undefined ? (
+                        <span className="text-content-muted text-right">
+                          {computed.toLocaleString()}
+                        </span>
+                      ) : (
+                        <span
+                          className="text-warn truncate text-right font-sans text-[9px]"
+                          title={missing}
+                        >
+                          {missing ?? '—'}
+                        </span>
+                      )}
                       <span className={`text-right ${cls}`}>
                         {delta !== undefined ? delta.toFixed(3) : '—'}
                       </span>
