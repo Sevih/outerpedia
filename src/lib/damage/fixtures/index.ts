@@ -71,6 +71,12 @@ import francescaDotScrapmetal from './francesca-dot-scrapmetal.json';
 import francescaDotScrapmetalAtkbuff from './francesca-dot-scrapmetal-atkbuff.json';
 import gnosisbethArsnovaS1crit from './gnosisbeth-arsnova-s1-crit.json';
 import gnosisbethArsnovaS1 from './gnosisbeth-arsnova-s1.json';
+import francescaArsnova12S3 from './francesca-arsnova12-s3-crit.json';
+import francescaArsnova9S3 from './francesca-arsnova9-s3-crit.json';
+import francescaHarshnaNoChaos from './francesca-harshna-e-s3-crit-nochaos.json';
+import francescaHarshnaReactor from './francesca-harshna-e-s3-crit-reactor.json';
+import francescaHarshnaModule from './francesca-harshna-e-s3-crit-module.json';
+import francescaHarshnaChaos from './francesca-harshna-e-s3-crit-chaos.json';
 
 export const FIXTURES: DamageFixture[] = [
   valentineRhona as DamageFixture,
@@ -211,4 +217,15 @@ export const FIXTURES: DamageFixture[] = [
   // encore bumpée dans l'UI au moment du ⧉ (bump 1.4.15 le jour même).
   gnosisbethArsnovaS1crit as DamageFixture,
   gnosisbethArsnovaS1 as DamageFixture,
+  // Francesca seule (21/12/2026), saisie complète : EE +0, affinité 100,
+  // arbre de quirks complet, talisman ATK +10. Ars Nova 9 et 12, puis
+  // Harshna de Singularity sans Chaos, Reactor seul, Module seul et les deux :
+  // prismes niveau 3, option du Module à 25 % sur l'ultime (le texte anglais
+  // du jeu dit 15 %), pas de ×1,5 de chaîne dans les dégâts. Au point près.
+  francescaArsnova12S3 as DamageFixture,
+  francescaArsnova9S3 as DamageFixture,
+  francescaHarshnaNoChaos as DamageFixture,
+  francescaHarshnaReactor as DamageFixture,
+  francescaHarshnaModule as DamageFixture,
+  francescaHarshnaChaos as DamageFixture,
 ];

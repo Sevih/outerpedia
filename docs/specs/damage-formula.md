@@ -1661,6 +1661,22 @@ du scénario. (Re-vérification du 27/07/2026 depuis l'ASM, puis du 26/08/2026 d
 > NB pour l'amont : le terme Codex exige la stat de BASE, donc le NIVEAU de
 > l'attaquant — l'UI ne le demande pas encore (défaut 120 à prévoir).
 
+> MESURÉ (21/12/2026, Francesca seule, six relevés au point près, fixtures
+> `francesca-arsnova*` et `francesca-harshna-e-*`) : l'ATK de combat suit
+> l'identité ci-dessus avec `Rp` = 300 ‰ et `buffVal` = +300. Les 300 ‰ sont
+> le nœud de quirk 101 au niveau 10 (`ATTACKER_PASSIVE_3_10`, 150 ‰) et la
+> stat principale ATK du talisman à +10 (`BID_ITEM_STAT_OOPARTS_ATK_6`
+> niveau 11, 150 ‰) ; les +300 sont les cinq paliers d'affinité de
+> Francesca (5 × 60). Un relevé faux de ×1,057 venait de la saisie (EE +0,
+> affinité, quirks, talisman), pas du moteur. Dans la même série : prismes de
+> Singularity niveau 3 en taux s'ajoutant à `buffRate`, option du Module
+> `BID_CHAOS_MODULE_ATTACKER_01_6` à 250 ‰ sur l'ultime (le texte anglais du
+> jeu annonce 15 %), aucun ×1,5 de chaîne dans les dégâts. Durée vérifiée au
+> même moment : la Pénétration +30 % que le S2 de Francesca se pose
+> (`2000015_2_4`, `SKILL_FINISH`, `turnDuration` 1) tient jusqu'à la fin de
+> son tour SUIVANT — elle compte sur le skill de ce tour et sur les tics
+> de DoT entre les deux ; le calculateur la déclare à la main (case `pen`).
+
 ### 16.2 Buff de guilde (event buff MAX_HP) — get_MaxHP, 04/08/2026
 
 Signalé par Sevih (le « buff de guilde » n'est pas actif dans tous les modes) ;
