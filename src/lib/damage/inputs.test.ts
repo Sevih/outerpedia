@@ -21,6 +21,7 @@ import { calcBaseStat } from './formula';
 import {
   buildCombatStats,
   buildDamageReport,
+  kitStateGroups,
   distinctDots,
   FX_CATALOG,
   dungeonModeOf,
@@ -1365,6 +1366,29 @@ describe('Variantes choisies par un buff (BT_SECOND_TRIGGER, BT_2000065_A/B)', (
     expect(fra.get('2000015_2_5')).toBeDefined();
     expect(fra.get('2000015_3')).toBeDefined();
     expect(fra.get('2000015_2_5')).not.toBe(fra.get('2000015_3'));
+  });
+
+  it('ni les bursts communs ni une ligne qui n’est pas une case ne relient deux lancers (R-280)', () => {
+    const kit = (cid: string) => kitStateGroups(data.characters.characters[cid].skills, data);
+    // Fenrir : S2 et S3 (« la cible porte 29 ») partagent leurs bursts, deux cases.
+    const fenrir = kit('2000034');
+    expect(fenrir.get('2000034_2_1')).toBeDefined();
+    expect(fenrir.get('2000034_3_1')).toBeDefined();
+    expect(fenrir.get('2000034_2_1')).not.toBe(fenrir.get('2000034_3_1'));
+    // Kuro : S1 (et burst 1) et bursts 2-3, sans lanceur commun ; le BT_GROUP
+    // SKT_ALL du S2 (marqueur sans stat, pas une case) ne les relie pas.
+    const kuro = kit('2000079');
+    expect(kuro.has('2000079_2_7')).toBe(false);
+    expect(kuro.get('2000079_1_2')).toBeDefined();
+    expect(kuro.get('2000079_u_2_1')).toBeDefined();
+    expect(kuro.get('2000079_1_2')).not.toBe(kuro.get('2000079_u_2_1'));
+    // Les liens voulus tiennent : Ais S3, Demiurge Astei (SKT_ALL du S2), Ember.
+    const ais = kit('2000096');
+    expect(ais.get('2000096_3_3')).toBe(ais.get('2000096_3_2'));
+    const astei = kit('2000059');
+    expect(astei.get('2000059_2_6_2')).toBe(astei.get('2000059_1_1'));
+    const ember = kit('2000094');
+    expect(ember.get('2000094_3_2')).toBe(ember.get('2000094_1_3'));
   });
 });
 

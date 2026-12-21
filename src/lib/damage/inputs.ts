@@ -51,6 +51,7 @@ import {
   burstableSlotOf,
   gearConditionMet,
   pickBuffRow,
+  groupChildren,
   resolveGearPassives,
   resolveKitPassives,
   resolveQuirkPassives,
@@ -1253,8 +1254,17 @@ export function buildCombatStats(
  * `SKT_ALL` ou absent = tous) — le fait vaut au moment d'un lancer : la cible
  * saignée au S3 de Francesca ne l'est pas à son S2 (fixture du 1.4.14).
  * Composantes connexes : une ligne `SKT_ALL` relie les lignes de chaque skill.
+ * Seules les lignes qui sont elles-mêmes des cases relient (R-280) : une ligne
+ * `BT_GROUP` n'en est pas une, ses enfants (`groupChildren`, condition et
+ * lanceurs du groupe) le sont — le marqueur sans stat du S2 de Kuro n'a pas
+ * d'enfant et ne relie donc pas son S1 à ses bursts. Les bursts ne comptent
+ * pas comme lanceur commun entre deux skills (Fenrir : S2 et S3, mêmes bursts,
+ * deux cases) ; une ligne réservée aux bursts se compare par ses bursts.
  */
-function kitStateGroups(skills: readonly { id: string }[], data: DamageData): Map<string, string> {
+export function kitStateGroups(
+  skills: readonly { id: string }[],
+  data: DamageData,
+): Map<string, string> {
   const rows: { id: string; fact: string; callers: string[] | undefined }[] = [];
   const seen = new Set<string>();
   for (const { id } of skills)
@@ -1263,10 +1273,21 @@ function kitStateGroups(skills: readonly { id: string }[], data: DamageData): Ma
         if (seen.has(b)) continue;
         seen.add(b);
         const r = data.buffs.buffs[b]?.[0];
-        const fact = r && stateGroupKey(r.conditionType, r.conditionValue, r.targetType);
-        if (!fact) continue;
-        const csv = r.callerSkillType?.split(',');
-        rows.push({ id: b, fact, callers: !csv || csv.includes('SKT_ALL') ? undefined : csv });
+        if (!r) continue;
+        const cases = r.type.startsWith('BT_GROUP')
+          ? (groupChildren(r, data.buffs, r.level) ?? []).map((c) => ({ id: c.id, row: c.row }))
+          : [{ id: b, row: r }];
+        for (const { id: caseId, row } of cases) {
+          const fact = stateGroupKey(row.conditionType, row.conditionValue, row.targetType);
+          if (!fact || rows.some((o) => o.id === caseId)) continue;
+          const csv = row.callerSkillType?.split(',');
+          const own = csv?.filter((c) => !c.startsWith('SKT_BURST'));
+          rows.push({
+            id: caseId,
+            fact,
+            callers: !csv || csv.includes('SKT_ALL') ? undefined : own?.length ? own : csv,
+          });
+        }
       }
   const parent = rows.map((_, i) => i);
   const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
