@@ -1494,6 +1494,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       // skill/EE/quirk vient du jeu, seul l'habillage passe par les locales.
       mechanics: t(k('context.mechanics')),
       mechanicsHint: t(k('context.mechanics_hint')),
+      mechVariant: t(k('context.mech_variant')),
       conds: condLabels,
       condsRef: condRefLabels,
       // Compteurs § 9.1 (« ×N buffs/débuffs ») — steppers contextuels.

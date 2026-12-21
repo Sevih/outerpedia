@@ -790,6 +790,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.mechanics': 'キット固有ギミック',
   'tools.damage-calculator.context.mechanics_hint':
     '戦闘中の状態条件 — 実際に満たしたものをチェック',
+  'tools.damage-calculator.context.mech_variant': '発動する攻撃が変化',
   'tools.damage-calculator.context.counters': 'バフの数',
   'tools.damage-calculator.context.counters_hint':
     'パッシブがこの数に比例します — スキル使用前のアイコン数を数えてください。自動で加算：スキルがヒット前に必ず付与するデバフと、アイコンなしでゲームが数えるバフ（一部の専用装備・超越効果、ボスの隠しマーカー）。中立アイコンと必殺スキルのリソースアイコンは数えません',

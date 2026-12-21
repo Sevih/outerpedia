@@ -461,6 +461,8 @@ export interface DcLabels {
     /** Mécaniques PERSO (conditions d'état de combat — entrées `stateful`). */
     mechanics: string;
     mechanicsHint: string;
+    /** Marque d'une case qui change le coup joué (variante du skill, R-279). */
+    mechVariant: string;
     /** Libellés LISIBLES des conditions (enum brut → gabarit localisé,
      *  `{n}` = seuil — HPRATE en %). Partagés mécaniques perso / chips boss. */
     conds: Record<string, string>;

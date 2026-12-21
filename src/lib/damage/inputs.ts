@@ -46,6 +46,7 @@ import { applyRate, calcBaseStat } from './formula';
 import {
   ADDITIVE_ATTACK_TYPE,
   TRIGGER_GATE_TYPES,
+  stateGroupKey,
   bossQuirkRates,
   burstableSlotOf,
   gearConditionMet,
@@ -1246,6 +1247,49 @@ export function buildCombatStats(
 }
 
 /**
+ * Cases partagées des mécaniques du kit (R-279) : buffId → groupe. Deux lignes
+ * partagent une case quand elles déclarent le même fait (`stateGroupKey` :
+ * même porteur, même buff) pour au moins un lanceur commun (`CallerSkillType`,
+ * `SKT_ALL` ou absent = tous) — le fait vaut au moment d'un lancer : la cible
+ * saignée au S3 de Francesca ne l'est pas à son S2 (fixture du 1.4.14).
+ * Composantes connexes : une ligne `SKT_ALL` relie les lignes de chaque skill.
+ */
+function kitStateGroups(skills: readonly { id: string }[], data: DamageData): Map<string, string> {
+  const rows: { id: string; fact: string; callers: string[] | undefined }[] = [];
+  const seen = new Set<string>();
+  for (const { id } of skills)
+    for (const l of data.characters.skills[id]?.levels ?? [])
+      for (const b of l.buffIds ?? []) {
+        if (seen.has(b)) continue;
+        seen.add(b);
+        const r = data.buffs.buffs[b]?.[0];
+        const fact = r && stateGroupKey(r.conditionType, r.conditionValue, r.targetType);
+        if (!fact) continue;
+        const csv = r.callerSkillType?.split(',');
+        rows.push({ id: b, fact, callers: !csv || csv.includes('SKT_ALL') ? undefined : csv });
+      }
+  const parent = rows.map((_, i) => i);
+  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  for (let i = 0; i < rows.length; i++)
+    for (let j = i + 1; j < rows.length; j++) {
+      const a = rows[i];
+      const b = rows[j];
+      if (a.fact !== b.fact) continue;
+      const overlap =
+        a.callers === undefined ||
+        b.callers === undefined ||
+        a.callers.some((c) => b.callers!.includes(c));
+      if (overlap) parent[find(j)] = find(i);
+    }
+  const out = new Map<string, string>();
+  rows.forEach((r, i) => {
+    const root = rows[find(i)];
+    out.set(r.id, `${root.fact}#${root.id}`);
+  });
+  return out;
+}
+
+/**
  * L'ENTRÉE du moteur (contrat harnais § 1) : fabrique les stats de combat,
  * le scénario et les lignes par skill (S1/S2/S3 + sous-lignes burst du S2),
  * et appelle `buildSkillReport` pour chacune.
@@ -1273,8 +1317,19 @@ export function buildDamageReport(
   // Conditions d'ÉTAT déclarées remplies (z `cs`) — consommées par les
   // entrées `stateful` des collecteurs (mécaniques perso, gear.ts) et des
   // passifs de boss.
+  // Une case par fait de jeu (R-279) : un buffId déclaré déclare aussi les
+  // lignes du kit au même fait (`kitStateGroups`) — l'interface les coche
+  // ensemble, un ancien lien qui n'en porte qu'une les retrouve toutes.
+  const stateGroups = kitStateGroups(char.skills, data);
   const metConditions = attacker.metConditions?.length
-    ? new Set(attacker.metConditions)
+    ? (() => {
+        const declared = new Set(attacker.metConditions);
+        const groups = new Set(
+          [...declared].map((id) => stateGroups.get(id)).filter((g) => g !== undefined),
+        );
+        for (const [id, g] of stateGroups) if (groups.has(g)) declared.add(id);
+        return declared;
+      })()
     : undefined;
   const targetClass =
     target.monsterId !== undefined ? data.targets?.targets[target.monsterId]?.class : undefined;
@@ -2919,6 +2974,12 @@ export function buildDamageReport(
       }
     }
     if (out.length) slots[d.slotIndex].detonations = out;
+  }
+
+  // Case partagée de chaque mécanique du kit (R-279), pour l'interface.
+  for (const e of [...kitPassives.entries, ...dotConditions]) {
+    const g = e.stateful ? stateGroups.get(e.buffId) : undefined;
+    if (g !== undefined) e.stateGroup = g;
   }
 
   return {

@@ -809,6 +809,7 @@ const en = {
   'tools.damage-calculator.context.mechanics': 'Kit mechanics',
   'tools.damage-calculator.context.mechanics_hint':
     'combat-state conditions — check the ones met in battle',
+  'tools.damage-calculator.context.mech_variant': 'changes the attack played',
   'tools.damage-calculator.context.counters': 'Buff counts',
   'tools.damage-calculator.context.counters_hint':
     'a passive scales with these counts — count the icons before using the skill. Added for you: debuffs it always lands before hitting, and buffs the game counts without showing an icon (some EE and transcendence effects, a hidden boss marker). Neutral icons and the ultimate’s resource icon don’t count',

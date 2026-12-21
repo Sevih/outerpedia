@@ -815,6 +815,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.mechanics': 'Mecánicas del kit',
   'tools.damage-calculator.context.mechanics_hint':
     'condiciones de estado de combate — marca las que se cumplen en batalla',
+  'tools.damage-calculator.context.mech_variant': 'cambia el ataque ejecutado',
   'tools.damage-calculator.context.counters': 'Contador de bonos',
   'tools.damage-calculator.context.counters_hint':
     'una pasiva escala con estos contadores — cuenta los iconos antes de usar la habilidad. Se suman solas: las penalizaciones que aplica siempre antes del golpe y las bonificaciones que el juego cuenta sin mostrar icono (algunos efectos de EE y de trascendencia, un marcador oculto del jefe). Los iconos neutros y el icono de recurso de la habilidad definitiva no cuentan',

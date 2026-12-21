@@ -165,8 +165,9 @@ export function ResultTable({
                         sr !== null && sr.hitsUnresolved === true && states.length === 0;
                       const branch = states[0]?.branches.find((b) => b.branch === br);
                       // Plusieurs états : la cellule montre le PREMIER — la
-                      // variante de base (avec ou sans sa suite additionnelle
-                      // selon sa condition), ou la chaîne de base en repli —,
+                      // variante dont le buff est actif pour ce lancer, la
+                      // base sinon (avec ou sans sa suite additionnelle selon
+                      // sa condition), ou la chaîne de base en repli —,
                       // le tooltip les autres : clé, trigger, condition
                       // (buffs qui choisissent l'index ou enchaînent la
                       // suite, ✓ comptée), total, et les chaînes jouées.

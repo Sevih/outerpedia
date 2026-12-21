@@ -812,6 +812,7 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.mechanics': 'Mécaniques du kit',
   'tools.damage-calculator.context.mechanics_hint':
     "conditions d'état de combat — cochez celles remplies en jeu",
+  'tools.damage-calculator.context.mech_variant': "change l'attaque jouée",
   'tools.damage-calculator.context.counters': 'Nombre de buffs',
   'tools.damage-calculator.context.counters_hint':
     'un passif dépend de ces nombres — comptez les icônes avant de lancer le skill. Ajoutés tout seuls : les débuffs qu’il pose toujours avant de frapper, et les buffs que le jeu compte sans afficher d’icône (certains effets d’EE et de transcendance, un marqueur caché du boss). Les icônes neutres et l’icône de ressource de l’ultime ne comptent pas',

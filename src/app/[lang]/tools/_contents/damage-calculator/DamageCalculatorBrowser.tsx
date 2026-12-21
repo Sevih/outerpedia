@@ -59,7 +59,12 @@ import { PRISM_CONTENT } from '@/lib/damage/chaos-growth';
 import { ChaosGrowthCards } from './chaos-growth-cards';
 import { GeasPicker } from './geas-picker';
 import { pickExBuff } from '@/lib/damage/singularity';
-import { conditionBuffRef, RESOURCE_TYPE, SKILL_RANGE_SWITCHES } from '@/lib/damage/gear';
+import {
+  conditionBuffRef,
+  RESOURCE_TYPE,
+  SKILL_RANGE_SWITCHES,
+  TRIGGER_GATE_TYPES,
+} from '@/lib/damage/gear';
 import { ENGINE_GAME_VERSION, type DamageBranch, type DamageFixture } from '@/lib/damage/harness';
 import dynamic from 'next/dynamic';
 
@@ -497,6 +502,27 @@ export function DamageCalculatorBrowser({
         ...(report.dotConditions ?? []),
       ]
     : [];
+  // Une case par fait de jeu (R-279) : les entrées au même `stateGroup` (même
+  // porteur, même buff, même allié) partagent la case, qui les coche toutes.
+  const mechGroups = (() => {
+    const out: { key: string; members: typeof statefulPassives }[] = [];
+    for (const e of statefulPassives) {
+      const key = e.stateGroup
+        ? `${e.ally ?? ''}|${e.stateGroup}`
+        : `${e.source}:${e.sourceId}:${e.buffId}`;
+      const g = out.find((x) => x.key === key);
+      if (g) {
+        if (!g.members.some((m) => m.buffId === e.buffId)) g.members.push(e);
+      } else out.push({ key, members: [e] });
+    }
+    return out;
+  })();
+  const toggleMechGroup = (ids: string[], on: boolean): void =>
+    setMetConds((prev) =>
+      on
+        ? prev.filter((x) => !ids.includes(x))
+        : [...prev, ...ids.filter((x) => !prev.includes(x))],
+    );
 
   const declareStacks = (buffId: string, next: number): void =>
     setStackDecls((all) => {
@@ -2043,37 +2069,64 @@ export function DamageCalculatorBrowser({
                         {L.context.mechanics}
                       </span>
                       <p className="text-content-subtle text-2xs">{L.context.mechanicsHint}</p>
-                      {statefulPassives.map((e) => {
-                        const m = mechLabel(e);
+                      {mechGroups.map(({ key, members }) => {
+                        const e = members[0];
+                        const ids = members.map((x) => x.buffId);
+                        // Noms distincts (Astei : S1 et S2 sous le même buff).
+                        const labels = members
+                          .map(mechLabel)
+                          .filter(
+                            (m, i, all) =>
+                              all.findIndex((x) => x.name === m.name && x.slot === m.slot) === i,
+                          );
                         const cond = mechCond(e);
-                        const amount = mechAmount(e);
-                        const dotRef =
-                          e.buff.type.startsWith('BT_DOT_') && e.buff.tooltipId !== undefined
-                            ? effectRefs[String(e.buff.tooltipId)]
-                            : undefined;
-                        const on = metConds.includes(e.buffId);
+                        const amounts = members
+                          .map(mechAmount)
+                          .filter((a): a is string => a !== undefined);
+                        const variant = members.some((x) => TRIGGER_GATE_TYPES.has(x.buff.type));
+                        const dotRefs = members
+                          .map((x) =>
+                            x.buff.type.startsWith('BT_DOT_') && x.buff.tooltipId !== undefined
+                              ? effectRefs[String(x.buff.tooltipId)]
+                              : undefined,
+                          )
+                          .filter((r) => r !== undefined);
+                        const on = ids.some((id) => metConds.includes(id));
                         return (
                           <label
-                            key={`${e.source}:${e.sourceId}:${e.buffId}`}
-                            title={`${e.buffId}${e.condition ? ` · ${e.condition}` : ''}`}
+                            key={key}
+                            title={`${ids.join(', ')}${e.condition ? ` · ${e.condition}` : ''}`}
                             className="flex cursor-pointer items-center gap-2 text-xs"
                           >
                             <input
                               type="checkbox"
                               checked={on}
-                              onChange={() => toggleFx(setMetConds, e.buffId)}
+                              onChange={() => toggleMechGroup(ids, on)}
                               className="accent-accent"
                             />
-                            <span className={on ? 'text-content' : 'text-content-muted'}>
-                              {m.name}
-                            </span>
-                            {amount && <span className="text-2xs font-mono">{amount}</span>}
-                            {dotRef && <EffectRefTag r={dotRef} />}
-                            {m.slot && (
-                              <span className="text-content-subtle font-mono text-[9px]">
-                                {m.slot}
+                            {labels.map((m) => (
+                              <span key={`${m.name}:${m.slot ?? ''}`} className="contents">
+                                <span className={on ? 'text-content' : 'text-content-muted'}>
+                                  {m.name}
+                                </span>
+                                {m.slot && (
+                                  <span className="text-content-subtle font-mono text-[9px]">
+                                    {m.slot}
+                                  </span>
+                                )}
+                              </span>
+                            ))}
+                            {amounts.length > 0 && (
+                              <span className="text-2xs font-mono">{amounts.join(' · ')}</span>
+                            )}
+                            {variant && (
+                              <span className="text-2xs text-content-muted">
+                                {L.context.mechVariant}
                               </span>
                             )}
+                            {dotRefs.map((r, i) => (
+                              <EffectRefTag key={i} r={r} />
+                            ))}
                             {cond && (
                               <span className="text-content-subtle text-2xs flex flex-wrap items-center gap-1">
                                 — {cond.pre}

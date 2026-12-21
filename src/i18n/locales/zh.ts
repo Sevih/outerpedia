@@ -766,6 +766,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.target_hp': '目标当前生命值',
   'tools.damage-calculator.context.mechanics': '角色专属机制',
   'tools.damage-calculator.context.mechanics_hint': '战斗状态条件——勾选实战中满足的条件',
+  'tools.damage-calculator.context.mech_variant': '改变施放的攻击',
   'tools.damage-calculator.context.counters': '增益数量',
   'tools.damage-calculator.context.counters_hint':
     '被动效果按数量加成——请统计使用技能前的图标数。自动计入：技能在命中前必定施加的减益，以及游戏计数但不显示图标的增益（部分专属装备、超越效果，首领的隐藏标记）。中立图标和必杀技资源图标不计入',

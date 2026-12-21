@@ -155,6 +155,9 @@ export interface GearPassiveEntry {
    * (z `cs` : condition remplie en jeu). Défaut : inactive.
    */
   stateful?: boolean;
+  /** Case partagée d'une entrée `stateful` du kit (`kitStateGroups` d'inputs.ts,
+   *  R-279) : les entrées du même groupe se cochent ensemble. */
+  stateGroup?: string;
   /**
    * Proc `SKILL_START` : posé AU LANCEMENT du skill, il pèse sur le hit du
    * lanceur (PROUVÉ par fixture : Rhona S1 vs boss exact au point près avec
@@ -423,6 +426,28 @@ const STATE_CONDITIONS = new Set([
   // Évaluée quand la cible vient du picker ; sans classe connue, déclarée.
   'TARGET_CLASS',
 ]);
+
+/**
+ * Fait de jeu qu'une condition d'état déclare : « tel porteur porte tel buff ».
+ * Deux lignes du même kit au même fait, pour un lanceur commun, partagent une
+ * case (R-279, `kitStateGroups` d'inputs.ts : variante, pénétration et portée
+ * du S3 d'Ais sous le même buff). Porteur : `CASTER_*`
+ * = l'attaquant ; `OWNER_*` = le receveur du buff (l'attaquant sous `ME`, la
+ * cible sous `ENEMY*`) ; `TARGET_*` = la cible. Hors conditions de buff :
+ * `undefined`, chaque entrée garde sa case.
+ */
+export function stateGroupKey(
+  condition: string | undefined,
+  value: number | undefined,
+  targetType: string | undefined,
+): string | undefined {
+  const m = condition
+    ? /^(CASTER|OWNER|TARGET)_(HAS_BUFF|HAS_NOT_BUFF|HAS_ALL_BUFF)$/.exec(condition)
+    : null;
+  if (!m || value === undefined) return undefined;
+  const who = m[1] !== 'OWNER' ? m[1] : targetType?.startsWith('ENEMY') ? 'TARGET' : 'CASTER';
+  return `${who}_${m[2]}:${value}`;
+}
 
 /**
  * Conditions dont `conditionValue` référence un BUFF précis (id de tooltip du

@@ -1334,6 +1334,38 @@ describe('Variantes choisies par un buff (BT_SECOND_TRIGGER, BT_2000065_A/B)', (
   it('S1 de 2000090 : gate aléatoire, jamais en tête', () => {
     expect(lead('2000090', 'S1', 100).chain).toBe('base');
   });
+
+  it('une case par fait de jeu (R-279) : un ancien lien qui coche une voisine allume la variante', () => {
+    // Ais S3 : pénétration 2000096_3_3 seule cochée → variante comprise.
+    expect(lead('2000096', 'S3', 100, ['2000096_3_3']).chain).toBe('second');
+    // Ember : la ligne du S3 2000094_3_2 (même buff, même porteur) → S1 en « second ».
+    expect(lead('2000094', 'S1', 100, ['2000094_3_2']).chain).toBe('second');
+  });
+
+  it('les entrées du même fait partagent leur stateGroup (Ais S3, Demiurge Astei)', () => {
+    const groups = (id: string) => {
+      const r = buildDamageReport(
+        { ...attackerBase(), id, sheet: { atk: 5000, hp: 20000 } },
+        { element: 'earth', stats: { hp: 500000, def: 2000, dmgRed: 0, cdmgRed: 0 } },
+        data,
+      );
+      return new Map(
+        r.kitPassives!.entries.filter((e) => e.stateful).map((e) => [e.buffId, e.stateGroup]),
+      );
+    };
+    const ais = groups('2000096');
+    expect(ais.get('2000096_3_2')).toMatch(/^CASTER_HAS_BUFF:2000096#/);
+    expect(ais.get('2000096_3_4')).toBe(ais.get('2000096_3_2'));
+    const astei = groups('2000059');
+    // OWNER_HAS_BUFF sur ME = le lanceur : même fait que CASTER_HAS_BUFF.
+    expect(astei.get('2000059_1_1')).toMatch(/^CASTER_HAS_BUFF:53#/);
+    expect(astei.get('2000059_2_6')).toBe(astei.get('2000059_1_1'));
+    // Francesca : « la cible saigne » au S2 et au S3, lanceurs disjoints → deux cases.
+    const fra = groups('2000015');
+    expect(fra.get('2000015_2_5')).toBeDefined();
+    expect(fra.get('2000015_3')).toBeDefined();
+    expect(fra.get('2000015_2_5')).not.toBe(fra.get('2000015_3'));
+  });
 });
 
 describe('Détonations des DoT du kit (§ 14.6)', () => {

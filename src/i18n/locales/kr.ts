@@ -780,6 +780,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.target_hp': '대상 현재 HP',
   'tools.damage-calculator.context.mechanics': '킷 고유 메커니즘',
   'tools.damage-calculator.context.mechanics_hint': '전투 상태 조건 — 실전에서 충족한 항목을 체크',
+  'tools.damage-calculator.context.mech_variant': '사용되는 공격이 바뀜',
   'tools.damage-calculator.context.counters': '버프 개수',
   'tools.damage-calculator.context.counters_hint':
     '패시브가 이 개수에 비례합니다 — 스킬 사용 전의 아이콘 수를 세어 입력하세요. 자동으로 더해지는 것: 스킬이 타격 전에 반드시 부여하는 디버프, 그리고 아이콘 없이 게임이 세는 버프(일부 전용장비·초월 효과, 보스의 숨은 표식). 중립 아이콘과 필살기 자원 아이콘은 세지 않습니다',
