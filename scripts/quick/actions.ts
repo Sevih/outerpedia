@@ -5942,7 +5942,8 @@ export interface GuidesDisk {
   /** Le `config.json` d'une version — son combat, pour la vue d'ensemble. */
   config: (guide: Guide, version: string) => RawConfig | undefined;
   groups: (modes?: readonly string[]) => GroupChoice[];
-  dungeons: () => { id: string; label: string }[];
+  /** Les donjons d'un sélecteur ; `modes` restreint à ceux-là (`CatSpec.dungeonModes`). */
+  dungeons: (modes?: readonly string[]) => { id: string; label: string }[];
   monsters: () => { id: string; label: string }[];
   roster: () => SheetRosterRow[];
   refs: () => InlineRefs;
@@ -5979,7 +5980,13 @@ export const GUIDES_DEPS: GuidesDeps = {
   draft: loadGuideDraft,
   config: (guide, version) => readGuideVersionFile<RawConfig>(guide, version, 'config.json'),
   groups: (modes) => listGroups(DEFAULT_LANG, modes),
-  dungeons: () => listDungeons(DEFAULT_LANG),
+  dungeons: (modes) => {
+    const all = listDungeons(DEFAULT_LANG);
+    if (!modes?.length) return all;
+    const keep = new Set(modes);
+    const enc = getEncounters();
+    return all.filter((d) => keep.has(enc[d.id]?.mode ?? ''));
+  },
   monsters: () => listMonsters(DEFAULT_LANG),
   roster: () => characterRoster().roster,
   refs: buildInlineRefs,
@@ -6187,7 +6194,7 @@ export async function guideDraftState(
     meta: guideMetaState(guide),
     options: {
       groups: usesGroup ? disk.groups(spec.groupModes) : [],
-      dungeons: spec.monster === 'dungeons-meta' ? disk.dungeons() : [],
+      dungeons: spec.monster === 'dungeons-meta' ? disk.dungeons(spec.dungeonModes) : [],
       monsters: spec.monster === 'bossId-meta' ? disk.monsters() : [],
       // Les combinaisons boss × EX Buff de chaque boss de la rotation : la page
       // suit le boss choisi au Combat sans relire le serveur.

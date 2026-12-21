@@ -8271,6 +8271,7 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
   ) {
     const calls = {
       groups: [] as (readonly string[] | undefined)[],
+      dungeons: [] as (readonly string[] | undefined)[],
       pins: 0,
       save: [] as GuideDraft[],
       meta: [] as unknown[],
@@ -8318,10 +8319,13 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
           bonus: id !== '1',
           positive: id === '1',
         })),
-      dungeons: () => [
-        { id: '100805', label: 'S1 8-5 · Normal' },
-        { id: '100806', label: 'S1 8-5 · Hard' },
-      ],
+      dungeons: (modes) => {
+        calls.dungeons.push(modes);
+        return [
+          { id: '100805', label: 'S1 8-5 · Normal' },
+          { id: '100806', label: 'S1 8-5 · Hard' },
+        ];
+      },
       monsters: () => [{ id: '4318062', label: 'Annihilator' }],
       roster: () => [
         { id: '2000055', name: 'Aer', element: 'fire', class: 'striker', subClass: '', rarity: 3 },
@@ -8587,6 +8591,7 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
       expect(calls.groups).toEqual([['event_boss']]);
       expect(out.options.groups.length).toBe(5);
       expect(out.options.dungeons).toEqual([]);
+      expect(calls.dungeons).toEqual([]);
       expect(out.options.monsters).toEqual([]);
       expect(out.options.roster.map((c) => c.name)).toEqual(['Aer', 'Alice']);
       expect(calls.pins).toBe(1);
@@ -8608,6 +8613,8 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
       if ('error' in adv) throw new Error(adv.error);
       expect(adv.options.groups).toEqual([]);
       expect(adv.options.dungeons.map((d) => d.id)).toEqual(['100805', '100806']);
+      // Les donjons de SES modes (Origin Story), pas les 2 428 du jeu.
+      expect(calls.dungeons).toEqual([['origin', 'origin_hard', 'origin_very_hard']]);
       expect(adv.guide.hidden).toBe(false);
     });
 

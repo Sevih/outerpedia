@@ -13,7 +13,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { listGuides, readGuideVersionFile, type Guide } from '@/lib/data/guides';
-import { encountersOfGroup, listGroups } from '@/lib/data/encounters';
+import { encountersOfGroup, getEncounters, listGroups } from '@/lib/data/encounters';
 import { veryHardStageOf } from '@/lib/data/very-hard';
 import { GUIDE_SPECS } from './guide-draft';
 
@@ -94,6 +94,60 @@ describe('groupModes — la spec dit ce que le contenu fait', () => {
       const some = listGroups('en', spec.groupModes);
       expect(some.length, `${category} : aucun combat proposé`).toBeGreaterThan(0);
       expect(some.length, `${category} : le filtre ne retire rien`).toBeLessThan(all.length);
+    }
+  });
+});
+
+/** Modes des DONJONS (`meta.dungeons`) réellement désignés, par catégorie. */
+const dungeonsByCategory = new Map<string, Set<string>>();
+for (const g of listGuides()) {
+  for (const id of g.dungeons ?? []) {
+    const mode = getEncounters()[id]?.mode;
+    if (!mode) continue;
+    const modes = dungeonsByCategory.get(g.category) ?? new Set<string>();
+    modes.add(mode);
+    dungeonsByCategory.set(g.category, modes);
+  }
+}
+
+/** Les donjons peuplés d'un ensemble de modes — ce que le sélecteur propose. */
+const populated = (modes?: readonly string[]) =>
+  Object.values(getEncounters()).filter(
+    (d) => d.monsters?.length && (!modes || modes.includes(d.mode)),
+  ).length;
+
+describe('dungeonModes — même garde pour les sélecteurs de donjons', () => {
+  const metaCats = Object.entries(GUIDE_SPECS).filter(([, s]) => s.monster === 'dungeons-meta');
+
+  it('le scan trouve des donjons dans chaque catégorie à donjons', () => {
+    for (const [category] of metaCats) {
+      expect(dungeonsByCategory.get(category)?.size ?? 0, category).toBeGreaterThan(0);
+    }
+  });
+
+  it('chaque catégorie à donjons déclare EXACTEMENT les modes que ses guides utilisent', () => {
+    // Les deux sens d'un coup : un mode utilisé non déclaré ne se choisirait
+    // plus, un mode déclaré inutilisé ne restreindrait rien.
+    for (const [category, spec] of metaCats) {
+      expect([...(spec.dungeonModes ?? [])].sort(), category).toEqual(
+        [...(dungeonsByCategory.get(category) ?? [])].sort(),
+      );
+    }
+  });
+
+  it('seules les catégories à donjons déclarent des modes de donjons', () => {
+    const stray = Object.entries(GUIDE_SPECS)
+      .filter(([, s]) => s.dungeonModes && s.monster !== 'dungeons-meta')
+      .map(([c]) => c);
+    expect(stray).toEqual([]);
+  });
+
+  it('le filtre RESTREINT vraiment — et laisse de quoi choisir', () => {
+    const all = populated();
+    for (const [category, spec] of metaCats) {
+      const some = populated(spec.dungeonModes);
+      expect(some, `${category} : aucun donjon proposé`).toBeGreaterThan(0);
+      expect(some, `${category} : le filtre ne retire rien`).toBeLessThan(all);
     }
   });
 });

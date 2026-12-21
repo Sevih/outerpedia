@@ -62,6 +62,14 @@ export interface CatSpec {
    * confrontant à ce que les guides utilisent réellement.
    */
   groupModes?: readonly string[];
+  /**
+   * Pendant de `groupModes` pour `monster: 'dungeons-meta'` : les modes
+   * (`DungeonRef.mode`) des DONJONS que le sélecteur propose. Sans lui, il
+   * offrait les 2 428 donjons peuplés du jeu (tours, Monad, histoire courante…)
+   * à des guides qui n'en désignent que d'un mode ou trois. Même garde
+   * d'ergonomie, même confrontation au contenu dans `guide-specs.test.ts`.
+   */
+  dungeonModes?: readonly string[];
   /** Forme des équipes. */
   teams: TeamKind;
   /** Persos recommandés EN SECTIONS titrées (dimensional-singularity). */
@@ -159,6 +167,8 @@ export const GUIDE_SPECS: Record<string, CatSpec> = {
     contentFile: true,
     contentShape: 'story',
     monster: 'dungeons-meta',
+    // Les stages d'histoire des guides : Origin Story (S1-S4), trois difficultés.
+    dungeonModes: ['origin', 'origin_hard', 'origin_very_hard'],
     teams: 'none',
     videos: true, // `content.videos` — Very Hard seulement (`videosSlug`)
     videosSlug: '^s\\d+vh-',
@@ -174,6 +184,7 @@ export const GUIDE_SPECS: Record<string, CatSpec> = {
     contentFile: true,
     contentShape: 'story',
     monster: 'dungeons-meta',
+    dungeonModes: ['chaos_rift'],
     teams: 'none',
     videos: true,
     notes: true,
