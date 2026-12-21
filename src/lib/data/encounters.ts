@@ -475,6 +475,16 @@ export function encounterSpawnContexts(
      * templetés.
      */
     overgrade?: boolean;
+    /**
+     * PV max du boss de WORLD BOSS = ceux du RANG (`CCharacterData.MaxHP` :
+     * en scène world boss, un `Templet.IsBoss()` lit
+     * `Hud.GetBossGauge().WorldBossMaxHP`, posé par `CHudBossGauge` depuis
+     * `WorldBossGradeTemplet.MaxHP` du rang courant — spec damage § 16.2).
+     * La colonne vaut largeur−1 de la tranche : `bar − 1`. Demandé par le
+     * CALCULATEUR (les pourcentages de PV max, perte de PV § 14.5, partent de
+     * là) ; les cartes de guide gardent la barre et les PV de fiche.
+     */
+    worldBossMaxHp?: boolean;
   },
 ): SpawnContext[] {
   const d = e.ref;
@@ -494,6 +504,9 @@ export function encounterSpawnContexts(
     ranksOfMonster(e.ref, m.id),
     m.role,
   );
+  if (opts?.worldBossMaxHp && d.mode === 'world_boss' && m.role === 'boss') {
+    for (const c of contexts) if (c.bar) c.bossHp = c.bar - 1;
+  }
   if (opts?.overgrade && d.overgrade && m.role === 'boss' && contexts.length === 1) {
     const lastStage = Number(/^stage_(\d+)$/.exec(d.difficulty?.key ?? '')?.[1] ?? 0);
     if (lastStage > 0) {

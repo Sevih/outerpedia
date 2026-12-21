@@ -1707,6 +1707,18 @@ CCharacterData.MaxHP (get):
   return FloorToInt((float)hp × MaxHPRate)        // float 32 bits, exact tant que hp < 2^24
 ```
 
+**PV max du boss de world boss** (relu le 21/12/2026, `CHudBossGauge`) :
+`WorldBossMaxHP` = `WorldBossGradeTemplet.MaxHP` du rang COURANT — posé à
+l'ouverture au rang 0 (`GetWorldBossGradeTemplet(league, 0)`), puis à chaque
+passage de rang (`SetBossGaugeLevelUp`, dégâts cumulés) et au changement de
+boss (`SetWorldBossChangeBoss`). La stat `ST_HP` du monstre n'y entre pas :
+au rang SS de la ligue Extreme de Harshna (monstre 4086030), PV max =
+3 999 999, pas les 102 836 de la fiche. La colonne vaut largeur−1 de la
+tranche, d'où `bar − 1` côté site (`encounterSpawnContexts`, option
+`worldBossMaxHp`, calculateur seulement). Les autres modes à paliers
+(guild dungeon, event challenge, singularity) n'ont pas cette substitution :
+leur boss garde ses PV de fiche ou `bossHp`.
+
 **La donnée** (`BuffSystemTemplet` via `GuildBuffTemplet.BuffGroupID` →
 `BuffSystemTemplet.GroupID`) : chaque niveau de guilde 1..10 accorde 3 buffs
 système — GOLD et CHAR_EXP (économie, sans effet combat) et **EBT_MAX_HP**, le

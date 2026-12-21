@@ -175,7 +175,10 @@ export function resolvePresetTarget(
   // La langue ne teinte que les LIBELLÉS des contextes — jamais les stats.
   // `overgrade` : les stages au-delà du dernier templeté du main boss de
   // guild raid sont des contextes de spawn du MÊME donjon (si = index).
-  const contexts = encounterSpawnContexts(e, entry, 'en', { overgrade: true });
+  const contexts = encounterSpawnContexts(e, entry, 'en', {
+    overgrade: true,
+    worldBossMaxHp: true,
+  });
   const ctx = contexts[Math.min(Math.max(spawnIdx, 0), contexts.length - 1)];
   if (!ctx) return undefined;
   const premium = presetSpawnPremium(monster, ctx);

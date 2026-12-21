@@ -1139,7 +1139,10 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       // monstre (dans son mode, et son élément pour les tours élémentaires),
       // le sélecteur du panneau cible choisit l'étage (Sevih 04/10/2026).
       const towerFloor = ref.mode.startsWith('tower') && ref.floor != null ? ref.floor : undefined;
-      const spawnCtxs = encounterSpawnContexts(e, mon, lang, { overgrade: true });
+      const spawnCtxs = encounterSpawnContexts(e, mon, lang, {
+        overgrade: true,
+        worldBossMaxHp: true,
+      });
       // Échelle par RANGS (world boss, Singularité… — paliers de dégâts
       // cumulés) vs par STAGES : le libellé du sélecteur du panneau cible
       // suit (Sevih 17/08/2026, « rank » quand ce n'est pas un stage).
