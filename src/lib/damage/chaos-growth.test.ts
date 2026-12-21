@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import charactersData from '../../../data/generated/damage/characters.json';
 import growthData from '../../../data/generated/damage/growth.json';
 import buffsData from '../../../data/generated/damage/buffs.json';
+import chaosModuleData from '../../../data/generated/equipment/chaos-module.json';
 import {
   ascensionBuffId,
   moduleBuffId,
@@ -223,20 +224,28 @@ describe('Gift Infusion et changement de forme', () => {
 describe("options de module proposées à l'écran", () => {
   // Celles que le rapport lit : dégâts du porteur et perte de PV du Ranger.
   // Les autres (priorité, soins, réductions subies, débuffs prolongés) ne
-  // changent aucune ligne.
+  // changent aucune ligne. Un code par effet, pris dans les options du module
+  // (certains codes ont un seul numéro, `BID_CHAOS_MODULE_MAGE_01`, d'autres
+  // deux, `…_MAGE_02_1`).
   it('les dégâts et la perte de PV, pas le reste', () => {
     const buffs = (buffsData as unknown as DamageData['buffs']).buffs;
-    const kept = Object.keys(buffs)
-      .filter((id) => /^BID_CHAOS_MODULE_[A-Z]+_\d+_1$/.test(id))
-      .filter((id) => moduleOptionWeighs(buffs[id]?.[0]))
+    const byEffect = new Map<string, string>();
+    for (const rows of Object.values(chaosModuleData.groups))
+      for (const r of rows) if (!byEffect.has(r.effect)) byEffect.set(r.effect, r.buffId);
+    expect(byEffect.size).toBe(20);
+    for (const id of byEffect.values()) expect(buffs[id], id).toBeDefined();
+    const kept = [...byEffect]
+      .filter(([, id]) => moduleOptionWeighs(buffs[id]?.[0]))
+      .map(([effect]) => effect)
       .sort();
     expect(kept).toEqual([
-      'BID_CHAOS_MODULE_ATTACKER_01_1',
-      'BID_CHAOS_MODULE_ATTACKER_03_1',
-      'BID_CHAOS_MODULE_ATTACKER_04_1',
-      'BID_CHAOS_MODULE_MAGE_02_1',
-      'BID_CHAOS_MODULE_MAGE_03_1',
-      'BID_CHAOS_MODULE_RANGER_03_1',
+      'UO_MODULE_ATTACKER_01',
+      'UO_MODULE_ATTACKER_03',
+      'UO_MODULE_ATTACKER_04',
+      'UO_MODULE_MAGE_01',
+      'UO_MODULE_MAGE_02',
+      'UO_MODULE_MAGE_03',
+      'UO_MODULE_RANGER_03',
     ]);
   });
 });
