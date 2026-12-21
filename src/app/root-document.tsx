@@ -112,6 +112,10 @@ export function RootDocument({ lang, children }: { lang: Lang; children: React.R
       className={`${geistSans.variable} ${geistMono.variable} ${payboocLatin.variable} ${payboocKana.variable} ${payboocHangul.variable} ${payboocSymbols.variable} ${suitExtraBold.variable} ${suitBold.variable}`}
       // Fonds décoratifs → base R2 (globals.css les lit en var — cf. cssBackgroundVars).
       style={cssBackgroundVars as React.CSSProperties}
+      // `data-url-filters` est posé sur <html> AVANT l'hydratation par le script
+      // inline de `[lang]/layout` (url-filters-gate) : écart voulu, attributs de
+      // cet élément seulement (R-291).
+      suppressHydrationWarning
     >
       <body className="antialiased">
         {children}
