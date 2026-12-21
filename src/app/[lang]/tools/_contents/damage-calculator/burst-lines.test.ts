@@ -83,4 +83,38 @@ describe('dotSources', () => {
     }
     expect(checked).toBeGreaterThan(0);
   }, 60_000);
+
+  it('poses par lancer : « ×N » sur chaque source, séparé quand le nombre diffère (Bell Cranel)', async () => {
+    const data = await loadDamageTables();
+    const run = (e: number) => {
+      const st = {
+        a: '2000095',
+        g: 1,
+        te: 'earth',
+        tv: { hp: '500000', res: '1000' },
+        e,
+      } as CalculatorUrlState;
+      const { attacker, target } = buildInputsFromZ(st, { codexLevel: 0, guildLevel: 0 });
+      const atk = { ...attacker!, sheet: { atk: 4000 } };
+      const report = buildDamageReport(atk, target!, data, {});
+      const sources = dotSources(report.slots, 'Burst');
+      return distinctDots(report.slots).map(
+        (d) =>
+          `${(sources.get(dotKey(d)) ?? []).join(', ')} | ${d.tooltipId} ${Math.round(d.applyProbability * 100)}%`,
+      );
+    };
+    // EE +9 : jets contre la RES, 2 poses (S1, Burst 1) puis 3 (Bursts 2 et 3).
+    expect(run(9)).toEqual([
+      'S1 ×2 | 1 17%',
+      'S3 ×2 | 1 100%',
+      'S1 · Burst 2 ×3 | 1 25%',
+      'S1 · Burst 3 ×3 | 1001 25%',
+    ]);
+    // EE +10 : résistance ignorée, tout à 100 % : la ligne de l'infobulle 1
+    // fusionne des sources ×2 et ×3, chacune garde son compte.
+    expect(run(10)).toEqual([
+      'S1 ×2, S1 · Burst 2 ×3, S3 ×2 | 1 100%',
+      'S1 · Burst 3 ×3 | 1001 100%',
+    ]);
+  }, 60_000);
 });

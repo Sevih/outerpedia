@@ -974,6 +974,10 @@ export interface SlotDotLine {
   turnDuration?: number;
   /** Stacks posés d'un coup (`StackCount` > 1). */
   stackCount?: number;
+  /** Poses de cet effet par UN lancer (> 1 seulement), chacune avec son jet :
+   *  `applyProbability` est déjà la chance qu'au moins une tienne (Bell S1
+   *  niveau 5 ×2, Bursts 2 et 3 ×3 ; Vlada contre Earth ×2). Affichage seul. */
+  poses?: number;
 }
 
 /** Perte de PV posée par un skill (reverse heal § 14.5) : un montant brut,
@@ -2640,6 +2644,7 @@ export function buildDamageReport(
       // élémentaire : deux Burn à 70 %) : l'effet est là si l'une passe.
       if (twin) {
         twin.applyProbability = 1 - (1 - twin.applyProbability) * (1 - line.applyProbability);
+        twin.poses = (twin.poses ?? 1) + 1;
         continue;
       }
       out.push(line);
@@ -2986,6 +2991,7 @@ export function buildDamageReport(
     );
     if (twin) {
       twin.applyProbability = 1 - (1 - twin.applyProbability) * (1 - line.applyProbability);
+      twin.poses = (twin.poses ?? 1) + 1;
       continue;
     }
     passiveDots.push({ ...line, trigger, ...(ref.slot !== undefined ? { slot: ref.slot } : {}) });

@@ -63,19 +63,29 @@ export function mergeByBurst<T>(
  * Skills qui posent chaque ligne DoT DISTINCTE (clé `dotKey`) : « S2 », « S2 ·
  * Burst » (rangés avec leur skill, comme `mergeByBurst`), triés par slot. Une pose sous condition (case « la cible porte … ») ajoute son skill à
  * la ligne qu'elle rejoint sans en changer le nombre (Sigma : « S2, S3 »,
- * demande de sevih du 21/12 : « aucune ref à S2 ou S3 »).
+ * demande de sevih du 21/12 : « aucune ref à S2 ou S3 »). « ×N » : poses du
+ * même effet par lancer, chacune avec son jet (sevih, 21/12 : « ajoute le ×2
+ * ×3 »).
  */
 export function dotSources(
   slots: DamageReportResult['slots'],
   burstLabel: string,
 ): Map<string, string[]> {
   const out = new Map<string, string[]>();
+  // Le nombre de poses par lancer entre dans la clé : un skill qui pose ×2 en
+  // base et ×3 en Burst garde deux étiquettes (« S1 ×2, S1 · Burst 2/3 ×3 »).
   const lines = mergeByBurst(slots, burstLabel, (sr) =>
-    (sr.dots ?? []).map((d) => ({ key: dotKey(d), item: dotKey(d) })),
+    (sr.dots ?? []).map((d) => ({
+      key: `${dotKey(d)}|${d.poses ?? 1}`,
+      item: { key: dotKey(d), poses: d.poses ?? 1 },
+    })),
   );
-  for (const { slot, item } of lines) out.set(item, [...(out.get(item) ?? []), slot]);
+  for (const { slot, item } of lines) {
+    const label = item.poses > 1 ? `${slot} ×${item.poses}` : slot;
+    out.set(item.key, [...(out.get(item.key) ?? []), label]);
+  }
   // Le rapport range les états Burst après S3 : on retrie par slot (R-284),
-  // « S1 · Burst, S2, S3 ». Un slot n'a qu'une étiquette (base ou Burst).
+  // « S1 · Burst, S2, S3 » ; tri stable, la base avant ses Bursts.
   for (const [k, v] of out)
     out.set(
       k,
@@ -493,8 +503,12 @@ export function ResultTable({
                           key={`p:${d.buffId}:${di}`}
                           className="flex flex-wrap items-center gap-1.5 text-xs"
                         >
-                          {d.slot && (
-                            <span className="text-content-subtle font-mono">{d.slot}</span>
+                          {(d.slot || (d.poses ?? 1) > 1) && (
+                            <span className="text-content-subtle font-mono">
+                              {[d.slot, (d.poses ?? 1) > 1 ? `×${d.poses}` : undefined]
+                                .filter(Boolean)
+                                .join(' ')}
+                            </span>
                           )}
                           {ref ? (
                             <EffectRefTag r={ref} />
