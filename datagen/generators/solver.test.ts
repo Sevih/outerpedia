@@ -681,7 +681,7 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
   'personal-gift.json': {
     obj: { byNode: { rec: { obj: { source: '*', levels: '*' } } } },
   },
-  // Ajout 20/12/2026 (`schema` inchangé), attend sa promotion.
+  // Ajout 20/12/2026 (`schema` inchangé), promu le 21/12.
   'gear-effects.json': {
     rec: {
       arr: {
@@ -707,7 +707,7 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
       },
     },
   },
-  // Ajout 20/12/2026 (`schema` inchangé), attend sa promotion.
+  // Ajout 20/12/2026 (`schema` inchangé), promu le 21/12.
   'damage-nodes.json': {
     obj: {
       geas: DAMAGE_NODES,
@@ -809,11 +809,13 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
               rec: {
                 obj: {
                   element: '*',
+                  // `enemies` : ajout 20/12/2026, promu le 21/12 : requis.
+                  enemies: '*',
                   tiers: {
                     rec: {
-                      obj: { def: '*', dmgRed: '*' },
-                      // `atk`, `eff`, `hp` : ajout 20/12/2026, pas encore promus.
-                      opt: { hp: '*', atk: '*', eff: '*', offElement: '*', exBuff: '*' },
+                      // `atk`, `eff`, `hp` : ajout 20/12/2026, promus le 21/12 : requis.
+                      obj: { def: '*', dmgRed: '*', hp: '*', atk: '*', eff: '*' },
+                      opt: { offElement: '*', exBuff: '*' },
                     },
                   },
                   passives: {
@@ -831,8 +833,7 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
                     },
                   },
                 },
-                // `enemies` : ajout 20/12/2026, pas encore promu.
-                opt: { enemies: '*', buffs: '*', immune: '*' },
+                opt: { buffs: '*', immune: '*' },
               },
             },
           },
@@ -948,7 +949,7 @@ const SHAPE_RULE =
  * absents du committé sans casser le test, vérifiés dès qu'ils y sont ; l'entrée
  * part une fois le fichier committé. Vide quand rien n'attend.
  */
-const AWAITING_PROMOTION = new Set<string>(['damage-nodes.json', 'gear-effects.json']);
+const AWAITING_PROMOTION = new Set<string>([]);
 
 describe('moduleOptionGradeOf — rang d’une option de Chaos Module (R-113)', () => {
   it('lit OptionGrade, pas Level : un Rare de niveau 1 rend le rang 6 (A)', () => {

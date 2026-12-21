@@ -38,13 +38,22 @@
       "bosses": {
         "60000001": {
           "element": "CET_FIRE",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": ["BT_GOLDEN_CURSE", "BT_STUN", "BT_STONE", "BT_SILENCE", "BT_AGGRO"],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 9065,
+              "eff": 392,
               "def": 2926,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9840,
+              "eff": 409,
               "def": 3108,
               "dmgRed": 2500,
               "offElement": 700,
@@ -102,13 +111,37 @@
         },
         "60000002": {
           "element": "CET_FIRE",
+          "enemies": 1,
+          "buffs": 3,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_REMOVE_BUFF",
+            "BT_DOT_BURN",
+            "BT_DOT_CURSE",
+            "BT_DOT_BLEED",
+            "BT_DOT_POISON",
+            "BT_DOT_LIGHTNING",
+            "BT_DOT_2000092",
+            "BT_DOT_PUNISH"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 4390,
+              "eff": 392,
               "def": 3175,
               "dmgRed": 3500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 4766,
+              "eff": 409,
               "def": 3373,
               "dmgRed": 3500,
               "offElement": 700,
@@ -200,13 +233,29 @@
         },
         "60000003": {
           "element": "CET_FIRE",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 8781,
+              "eff": 392,
               "def": 3175,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9533,
+              "eff": 409,
               "def": 3373,
               "dmgRed": 2500,
               "offElement": 700,
@@ -264,13 +313,29 @@
         },
         "60000004": {
           "element": "CET_WATER",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 5708,
+              "eff": 392,
               "def": 3810,
               "dmgRed": 3500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 6196,
+              "eff": 409,
               "def": 4048,
               "dmgRed": 3500,
               "offElement": 700,
@@ -337,13 +402,29 @@
         },
         "60000005": {
           "element": "CET_WATER",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 8781,
+              "eff": 392,
               "def": 3175,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9533,
+              "eff": 409,
               "def": 3373,
               "dmgRed": 2500,
               "offElement": 700,
@@ -419,13 +500,30 @@
         },
         "60000006": {
           "element": "CET_WATER",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_REMOVE_BUFF"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 9065,
+              "eff": 392,
               "def": 2926,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9840,
+              "eff": 409,
               "def": 3108,
               "dmgRed": 2500,
               "offElement": 700,
@@ -491,13 +589,39 @@
         },
         "60000007": {
           "element": "CET_EARTH",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_SEALED",
+            "BT_REMOVE_BUFF",
+            "BT_DOT_BURN",
+            "BT_DOT_CURSE",
+            "BT_DOT_BLEED",
+            "BT_DOT_POISON",
+            "BT_DOT_LIGHTNING",
+            "BT_DOT_2000092",
+            "BT_DOT_PUNISH",
+            "BT_ACTION_GAUGE"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 8541,
+              "eff": 485,
               "def": 2934,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9222,
+              "eff": 509,
               "def": 3118,
               "dmgRed": 2500,
               "offElement": 700,
@@ -579,13 +703,29 @@
         },
         "60000008": {
           "element": "CET_EARTH",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 9065,
+              "eff": 392,
               "def": 2926,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9840,
+              "eff": 409,
               "def": 3108,
               "dmgRed": 2500,
               "offElement": 700,
@@ -648,13 +788,29 @@
         },
         "60000009": {
           "element": "CET_EARTH",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 8922,
+              "eff": 392,
               "def": 2876,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9686,
+              "eff": 409,
               "def": 3056,
               "dmgRed": 2500,
               "offElement": 700,
@@ -714,13 +870,31 @@
         },
         "60000010": {
           "element": "CET_LIGHT",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_REMOVE_BUFF",
+            "BT_ACTION_GAUGE"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 9065,
+              "eff": 392,
               "def": 2926,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9840,
+              "eff": 409,
               "def": 3108,
               "dmgRed": 2500,
               "offElement": 700,
@@ -768,13 +942,30 @@
         },
         "60000011": {
           "element": "CET_LIGHT",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_ACTION_GAUGE"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 8922,
+              "eff": 392,
               "def": 2876,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9686,
+              "eff": 409,
               "def": 3056,
               "dmgRed": 2500,
               "offElement": 700,
@@ -830,13 +1021,30 @@
         },
         "60000012": {
           "element": "CET_LIGHT",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_ACTION_GAUGE"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 9060,
+              "eff": 392,
               "def": 2926,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9835,
+              "eff": 409,
               "def": 3108,
               "dmgRed": 2500,
               "offElement": 700,
@@ -902,13 +1110,31 @@
         },
         "60000013": {
           "element": "CET_DARK",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_REMOVE_BUFF",
+            "BT_ACTION_GAUGE"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 9065,
+              "eff": 392,
               "def": 2926,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9840,
+              "eff": 409,
               "def": 3108,
               "dmgRed": 2500,
               "offElement": 700,
@@ -956,13 +1182,30 @@
         },
         "60000014": {
           "element": "CET_DARK",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_ACTION_GAUGE"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 8781,
+              "eff": 392,
               "def": 3175,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9533,
+              "eff": 409,
               "def": 3373,
               "dmgRed": 2500,
               "offElement": 700,
@@ -1018,13 +1261,30 @@
         },
         "60000015": {
           "element": "CET_DARK",
+          "enemies": 1,
+          "buffs": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_STUN",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_ACTION_GAUGE"
+          ],
           "tiers": {
             "SSS": {
+              "hp": 300000,
+              "atk": 8916,
+              "eff": 392,
               "def": 2876,
               "dmgRed": 2500,
               "offElement": 700
             },
             "EX": {
+              "hp": 5000000,
+              "atk": 9679,
+              "eff": 409,
               "def": 3056,
               "dmgRed": 2500,
               "offElement": 700,

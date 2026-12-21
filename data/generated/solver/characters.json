@@ -668,6 +668,26 @@
     },
     "recommendSetId": "3,2,7",
     "gift": "present_01",
+    "kitDmg": [
+      {
+        "id": "2000001_3_2",
+        "value": 500,
+        "skills": ["S3"],
+        "target": {
+          "irregular": true
+        }
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "burst": 1,
@@ -686,6 +706,14 @@
         "S2": 1840,
         "S3": 1500
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000002": {
@@ -1542,6 +1570,28 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_01",
+    "kitDmg": [
+      {
+        "id": "2000002_u_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000002_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 2140
@@ -1559,6 +1609,14 @@
         "S2": 2140,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000003": {
@@ -2438,6 +2496,23 @@
         "skills": ["S3"]
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000003_u_3",
+        "value": 700,
+        "skills": ["B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 1750
@@ -2455,6 +2530,14 @@
         "S2": 1750,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000004": {
@@ -3126,6 +3209,34 @@
     },
     "recommendSetId": "5,13,1",
     "gift": "present_03",
+    "kitDmg": [
+      {
+        "id": "2000004_3_1",
+        "value": 300,
+        "skills": ["S3"],
+        "state": {
+          "en": "Target has Burned"
+        }
+      },
+      {
+        "id": "2000004_u_3",
+        "value": 1000,
+        "skills": ["B3"],
+        "state": {
+          "en": "Target has Burned"
+        }
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 1640
@@ -3143,6 +3254,14 @@
         "S2": 0,
         "S3": 1640
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000005": {
@@ -3814,6 +3933,63 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_03",
+    "kitPen": [
+      {
+        "id": "2000005_u_3",
+        "value": 300,
+        "skills": ["B3"]
+      }
+    ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000005_2_ADD",
+        "value": 300,
+        "skills": ["S3"],
+        "state": {
+          "en": "Target is alone"
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000005_3_2",
+        "value": 200,
+        "skills": ["S3"],
+        "target": {
+          "element": "CET_EARTH"
+        }
+      },
+      {
+        "id": "2000005_u_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000005_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000005",
+        "value": 100,
+        "per": "missing_enemy",
+        "skills": ["S3"],
+        "levelThreshold": 1
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 1630
@@ -3831,6 +4007,14 @@
         "S2": 1574,
         "S3": 1630
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "DOUBLE",
+      "S3": "ALL",
+      "B1": "DOUBLE",
+      "B2": "DOUBLE",
+      "B3": "ALL"
     }
   },
   "2000006": {
@@ -4698,6 +4882,28 @@
         "dualOnly": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000006_u_2",
+        "value": 500,
+        "skills": ["B2"]
+      },
+      {
+        "id": "2000006_u_3",
+        "value": 700,
+        "skills": ["B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2730
@@ -4715,6 +4921,14 @@
         "S2": 2040,
         "S3": 2730
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000007": {
@@ -5386,6 +5600,16 @@
     },
     "recommendSetId": "5,13,1",
     "gift": "present_01",
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -5403,6 +5627,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000008": {
@@ -6297,6 +6529,64 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000008_passive_3",
+        "value": 300,
+        "target": {
+          "boss": true
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000008_1_4",
+        "value": 500,
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "2000008_1_2",
+        "value": 150,
+        "per": "missing_enemy",
+        "skills": ["S2", "S3", "B1", "B2", "B3"]
+      },
+      {
+        "id": "2000008_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      },
+      {
+        "id": "2000008_passive_2",
+        "value": 1000
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000008_1",
+        "value": 200,
+        "levelThreshold": 1
+      },
+      {
+        "id": "BID_CEQUIP_2000008_ADD",
+        "value": 500,
+        "target": {
+          "element": "CET_WATER"
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -6315,6 +6605,14 @@
         "S2": 0,
         "S3": 1750
       }
+    },
+    "attackRange": {
+      "S1": "DOUBLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000009": {
@@ -6986,6 +7284,16 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_01",
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1650
@@ -7003,6 +7311,9 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE"
     }
   },
   "2000010": {
@@ -7872,6 +8183,28 @@
         "skills": ["S1", "burst"]
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000010_u_2",
+        "value": 500,
+        "skills": ["B2"]
+      },
+      {
+        "id": "2000010_u_3",
+        "value": 700,
+        "skills": ["B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2430
@@ -7889,6 +8222,14 @@
         "S2": 1900,
         "S3": 2430
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000011": {
@@ -8753,6 +9094,23 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_04",
+    "kitDmg": [
+      {
+        "id": "2000011_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 1750
@@ -8770,6 +9128,14 @@
         "S2": 1750,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000012": {
@@ -9671,6 +10037,23 @@
         "element": "CET_FIRE"
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000012_u_2",
+        "value": 100,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1502
@@ -9688,6 +10071,13 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000013": {
@@ -10359,6 +10749,16 @@
     },
     "recommendSetId": "5,13,1",
     "gift": "present_05",
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 1670
@@ -10376,6 +10776,13 @@
         "S2": 0,
         "S3": 1670
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000014": {
@@ -11047,6 +11454,16 @@
     },
     "recommendSetId": "5,13,1",
     "gift": "present_04",
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 2038
@@ -11064,6 +11481,14 @@
         "S2": 2038,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000015": {
@@ -11956,6 +12381,50 @@
         "inSheet": true
       }
     ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000015_ADD",
+        "value": 300,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000015_2_5",
+        "value": 400,
+        "skills": ["S2", "B1", "B2", "B3"],
+        "state": {
+          "en": "Target has Bleeding"
+        }
+      },
+      {
+        "id": "2000015_3",
+        "value": 400,
+        "skills": ["S3"],
+        "state": {
+          "en": "Target has Bleeding"
+        }
+      },
+      {
+        "id": "2000015_u_2",
+        "value": 1000,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -11973,6 +12442,14 @@
         "S2": 2200,
         "S3": 2800
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000016": {
@@ -12852,6 +13329,23 @@
         "skills": ["S3"]
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000016_u_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1610
@@ -12869,6 +13363,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000017": {
@@ -13621,6 +14123,16 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_03",
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 1530
@@ -13638,6 +14150,10 @@
         "S2": 0,
         "S3": 1530
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL"
     }
   },
   "2000018": {
@@ -14309,6 +14825,36 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_01",
+    "kitDmg": [
+      {
+        "id": "2000018_2_1",
+        "value": 300,
+        "skills": ["S2", "B1", "B2", "B3"],
+        "state": {
+          "en": "Target has Shocked"
+        }
+      },
+      {
+        "id": "2000018_u_2",
+        "value": 500,
+        "skills": ["B2"]
+      },
+      {
+        "id": "2000018_u_3",
+        "value": 700,
+        "skills": ["B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2860
@@ -14326,6 +14872,14 @@
         "S2": 1990,
         "S3": 2860
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000019": {
@@ -15218,6 +15772,66 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000019_u_1_2",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000019_u_2",
+        "value": 500,
+        "skills": ["B2"]
+      },
+      {
+        "id": "2000019_u_3_1",
+        "value": 600,
+        "skills": ["B3"]
+      },
+      {
+        "id": "2000019_u_3_2",
+        "value": 300,
+        "skills": ["B3"],
+        "target": {
+          "element": "CET_FIRE"
+        }
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000019",
+        "value": 500,
+        "target": {
+          "element": "CET_FIRE"
+        },
+        "levelThreshold": 1
+      },
+      {
+        "id": "BID_CEQUIP_2000019_ADD",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "advantage": [
+      {
+        "id": "2000019_2_1",
+        "skills": ["S2", "B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 400,
     "bestSkill": {
       "slot": "S1",
       "factor": 2000
@@ -15235,6 +15849,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000020": {
@@ -15942,6 +16564,23 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000020_u_1_2",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -15960,6 +16599,14 @@
         "S2": 0,
         "S3": 1340
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000021": {
@@ -16680,6 +17327,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "def",
+      "steps": [
+        [20, 40],
+        [40, 40],
+        [60, 40],
+        [80, 40],
+        [100, 40]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "burst": 1,
@@ -16699,6 +17356,13 @@
         "S2": 0,
         "S3": 1380
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000022": {
@@ -17591,6 +18255,36 @@
         "inSheet": true
       }
     ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000022_2_ADD",
+        "value": 300,
+        "skills": ["S3"],
+        "state": {
+          "en": "Target is alone"
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000022",
+        "value": 150,
+        "per": "missing_enemy",
+        "skills": ["S3"],
+        "levelThreshold": 1
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1900
@@ -17608,6 +18302,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000023": {
@@ -18315,6 +19017,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1550
@@ -18332,6 +19044,9 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE"
     }
   },
   "2000024": {
@@ -19003,6 +19718,28 @@
     },
     "recommendSetId": "3,2,7",
     "gift": "present_04",
+    "kitDmg": [
+      {
+        "id": "2000024_u_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000024_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 2150
@@ -19020,6 +19757,13 @@
         "S2": 2150,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000025": {
@@ -19912,6 +20656,44 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000025_2_2",
+        "value": 300,
+        "skills": ["S2", "B1", "B2", "B3"],
+        "state": {
+          "en": "Self has Increased Penetration"
+        }
+      },
+      {
+        "id": "2000025_3_2",
+        "value": 500,
+        "skills": ["S3"],
+        "state": {
+          "en": "Self has Increased Penetration"
+        }
+      },
+      {
+        "id": "2000025_u_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000025_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -19929,6 +20711,14 @@
         "S2": 0,
         "S3": 2800
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "SINGLE",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000026": {
@@ -20621,6 +21411,23 @@
         "skills": ["S1"]
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000026_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 1840
@@ -20638,6 +21445,13 @@
         "S2": 1840,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000027": {
@@ -21309,6 +22123,16 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_04",
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1550
@@ -21326,6 +22150,9 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE"
     }
   },
   "2000028": {
@@ -22051,6 +22878,50 @@
         "class": "CCT_MAGE"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000028_3_3",
+        "value": 300,
+        "skills": ["S3"]
+      }
+    ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000028_2_ADD",
+        "value": 300,
+        "state": {
+          "en": "Target is alone"
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000028_1_3",
+        "value": 100,
+        "per": "missing_enemy"
+      },
+      {
+        "id": "2000028_u_1_2",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000028_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 3150
@@ -22068,6 +22939,14 @@
         "S2": 0,
         "S3": 3150
       }
+    },
+    "attackRange": {
+      "S1": "ALL",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000029": {
@@ -22931,6 +23810,23 @@
         "levelThreshold": 1
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000029_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 1700
@@ -22948,6 +23844,14 @@
         "S2": 1700,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000030": {
@@ -23619,6 +24523,23 @@
     },
     "recommendSetId": "3,2,13",
     "gift": "present_01",
+    "kitDmg": [
+      {
+        "id": "2000030_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2490
@@ -23636,6 +24557,13 @@
         "S2": 0,
         "S3": 2490
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000031": {
@@ -24513,6 +25441,23 @@
         "skills": ["S3", "burst"]
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000031_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1560
@@ -24530,6 +25475,13 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000032": {
@@ -25386,6 +26338,26 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_05",
+    "kitDmg": [
+      {
+        "id": "2000032_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "ownDebuffs": {
+      "B3": ["BT_DOT_BURN"]
+    },
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2830
@@ -25403,6 +26375,14 @@
         "S2": 2782,
         "S3": 2830
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000033": {
@@ -26259,6 +27239,55 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_02",
+    "kitPen": [
+      {
+        "id": "2000033_u_3",
+        "value": 300,
+        "skills": ["B3"]
+      }
+    ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000033_2_ADD",
+        "value": 300,
+        "skills": ["S3"],
+        "state": {
+          "en": "Target is alone"
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000033_u_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000033_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000033",
+        "value": 100,
+        "per": "missing_enemy",
+        "skills": ["S3"],
+        "levelThreshold": 1
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1850
@@ -26276,6 +27305,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000034": {
@@ -27132,6 +28169,51 @@
     },
     "recommendSetId": "1,3,7",
     "gift": "present_02",
+    "kitPen": [
+      {
+        "id": "2000034_u_3",
+        "value": 300,
+        "skills": ["B3"]
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000034_2_1",
+        "value": 700,
+        "skills": ["S2", "B1", "B2", "B3"],
+        "state": {
+          "en": "Target has Barrier"
+        }
+      },
+      {
+        "id": "2000034_3_1",
+        "value": 700,
+        "skills": ["S3", "B1", "B2", "B3"],
+        "state": {
+          "en": "Target has Barrier"
+        }
+      },
+      {
+        "id": "2000034_u_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000034_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2430
@@ -27149,6 +28231,14 @@
         "S2": 2000,
         "S3": 2430
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000035": {
@@ -28050,6 +29140,37 @@
         "endsOnDeath": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000035_3_1",
+        "value": 500,
+        "skills": ["S3"],
+        "state": {
+          "en": "Target has Bleeding"
+        }
+      },
+      {
+        "id": "2000035_u_1_2",
+        "value": 300,
+        "skills": ["B1", "B2"]
+      },
+      {
+        "id": "2000035_u_3",
+        "value": 1200,
+        "skills": ["B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 400,
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -28067,6 +29188,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000036": {
@@ -28738,6 +29867,16 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_04",
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1598
@@ -28755,6 +29894,9 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE"
     }
   },
   "2000037": {
@@ -29469,6 +30611,23 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000037_u_1_2",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2420
@@ -29486,6 +30645,13 @@
         "S2": 0,
         "S3": 2420
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000038": {
@@ -30165,6 +31331,16 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_02",
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1510
@@ -30182,6 +31358,12 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000039": {
@@ -31086,6 +32268,41 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000039_u_3",
+        "value": 300,
+        "skills": ["B3"]
+      },
+      {
+        "id": "2000039_u_3_3",
+        "value": 300,
+        "skills": ["B3"],
+        "shared": true
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000039_u_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000039_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2500
@@ -31103,6 +32320,14 @@
         "S2": 1130,
         "S3": 2500
       }
+    },
+    "attackRange": {
+      "S1": "DOUBLE_SPEED",
+      "S2": "ALL",
+      "S3": "SINGLE",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000040": {
@@ -32004,6 +33229,16 @@
         "dualOnly": true
       }
     ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -32021,6 +33256,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000041": {
@@ -32890,6 +34133,23 @@
         "skills": ["S3", "burst"]
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000041_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2420
@@ -32907,6 +34167,14 @@
         "S2": 1990,
         "S3": 2420
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000042": {
@@ -33614,6 +34882,23 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000042_u_1_2",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "def",
+      "steps": [
+        [20, 40],
+        [40, 40],
+        [60, 40],
+        [80, 40],
+        [100, 40]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -33631,6 +34916,13 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000043": {
@@ -34338,6 +35630,28 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000043_u_1",
+        "value": 500,
+        "skills": ["B1", "B2", "B3"]
+      },
+      {
+        "id": "2000043_u_2",
+        "value": 300,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -34356,6 +35670,14 @@
         "S2": 1500,
         "S3": 1872
       }
+    },
+    "attackRange": {
+      "S1": "DOUBLE",
+      "S2": "DOUBLE",
+      "S3": "DOUBLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000044": {
@@ -35063,6 +36385,34 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000044_3_1",
+        "value": 300,
+        "per": "target_debuffs",
+        "skills": ["S3"]
+      },
+      {
+        "id": "2000044_u_1_2",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000044_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 3180
@@ -35080,6 +36430,14 @@
         "S2": 2200,
         "S3": 3180
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000045": {
@@ -35759,6 +37117,36 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_03",
+    "kitDmg": [
+      {
+        "id": "2000045_1_1",
+        "value": 300,
+        "skills": ["S1"],
+        "state": {
+          "en": "Self has Barrier"
+        }
+      },
+      {
+        "id": "2000045_u_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000045_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2720
@@ -35776,6 +37164,13 @@
         "S2": 0,
         "S3": 2720
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000046": {
@@ -36640,6 +38035,16 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_02",
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2470
@@ -36657,6 +38062,13 @@
         "S2": 0,
         "S3": 2470
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000047": {
@@ -37359,6 +38771,16 @@
         "when": "hit_by_aoe"
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1650
@@ -37376,6 +38798,9 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE"
     }
   },
   "2000048": {
@@ -38084,6 +39509,28 @@
         "to": "team"
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000048_u_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000048_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 1290
@@ -38101,6 +39548,13 @@
         "S2": 0,
         "S3": 1290
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000049": {
@@ -38965,6 +40419,54 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_02",
+    "kitPen": [
+      {
+        "id": "2000049_u_3",
+        "value": 300,
+        "skills": ["B3"]
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000049_u_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000049_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000049",
+        "value": 400,
+        "skills": ["S3", "B1", "B2", "B3"],
+        "state": {
+          "en": "Target has Bleeding"
+        },
+        "levelThreshold": 1
+      },
+      {
+        "id": "BID_CEQUIP_2000049_ADD",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2600
@@ -38982,6 +40484,14 @@
         "S2": 0,
         "S3": 2600
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000050": {
@@ -39661,6 +41171,16 @@
     },
     "recommendSetId": "3,13,9",
     "gift": "present_03",
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1508
@@ -39678,6 +41198,9 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE"
     }
   },
   "2000051": {
@@ -40555,6 +42078,30 @@
         "skills": ["S1", "S3", "burst"]
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000051_u_3",
+        "value": 300,
+        "skills": ["B3"]
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000051_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 1540
@@ -40572,6 +42119,13 @@
         "S2": 0,
         "S3": 1540
       }
+    },
+    "attackRange": {
+      "S1": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000052": {
@@ -41464,6 +43018,53 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000052_u_3_2",
+        "value": 300,
+        "skills": ["B3"]
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000052_1_3",
+        "value": 300,
+        "skills": ["S1"],
+        "state": {
+          "en": "Target has Shocked"
+        }
+      },
+      {
+        "id": "2000052_u_1_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000052_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000052_ADD",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -41482,6 +43083,14 @@
         "S2": 0,
         "S3": 1600
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000053": {
@@ -42386,6 +43995,54 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000053_1_5",
+        "value": 100,
+        "skills": ["S1", "S3", "B1", "B2", "B3"]
+      },
+      {
+        "id": "2000053_3_5",
+        "value": 500,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000053_1_3",
+        "value": 1000,
+        "skills": ["S1", "B1", "B2", "B3"],
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "2000053_3_4",
+        "value": 3000,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "2000053_u_2",
+        "value": 700,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2400
@@ -42403,6 +44060,14 @@
         "S2": 0,
         "S3": 2400
       }
+    },
+    "attackRange": {
+      "S1": "ALL",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000054": {
@@ -43110,6 +44775,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1700
@@ -43127,6 +44802,12 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000055": {
@@ -44019,6 +45700,67 @@
         "inSheet": true
       }
     ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000055",
+        "value": 200,
+        "skills": ["S2", "B1", "B2", "B3"],
+        "levelThreshold": 1
+      },
+      {
+        "id": "BID_CEQUIP_2000055_ADD",
+        "value": 200,
+        "skills": ["S3"],
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000055_3_2",
+        "value": 500,
+        "skills": ["S3"],
+        "state": {
+          "en": "Target has a buff"
+        }
+      },
+      {
+        "id": "2000055_3_4",
+        "value": 400,
+        "skills": ["S3"],
+        "target": {
+          "boss": true,
+          "element": "CET_EARTH"
+        }
+      },
+      {
+        "id": "2000055_u_1_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000055_u_1_2",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"],
+        "target": {
+          "element": "CET_EARTH"
+        }
+      },
+      {
+        "id": "2000055_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2950
@@ -44036,6 +45778,14 @@
         "S2": 2250,
         "S3": 2950
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000056": {
@@ -44928,6 +46678,30 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000056_2_4",
+        "value": 300,
+        "state": {
+          "en": "Self has Buff Duration Reduction"
+        }
+      },
+      {
+        "id": "2000056_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -44946,6 +46720,14 @@
         "S2": 0,
         "S3": 1610
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000057": {
@@ -45683,6 +47465,23 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000057_u_1_2",
+        "value": 150,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "def",
+      "steps": [
+        [20, 40],
+        [40, 40],
+        [60, 40],
+        [80, 40],
+        [100, 40]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -45701,6 +47500,12 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000058": {
@@ -46408,6 +48213,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1598
@@ -46425,6 +48240,9 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE"
     }
   },
   "2000059": {
@@ -47123,6 +48941,58 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000059_3_1",
+        "value": 300,
+        "skills": ["S3"]
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000059_2_6",
+        "value": 300,
+        "state": {
+          "en": "Self has Debuff Duration Reduction"
+        }
+      },
+      {
+        "id": "2000059_2_6_2",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "state": {
+          "en": "Self has Debuff Duration Reduction"
+        }
+      },
+      {
+        "id": "2000059_3_2",
+        "value": 200,
+        "per": "missing_enemy",
+        "skills": ["S3"]
+      },
+      {
+        "id": "2000059_u_1_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000059_u_2",
+        "value": 1000,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 2730
@@ -47140,6 +49010,13 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000060": {
@@ -48032,6 +49909,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 1350
@@ -48049,6 +49936,14 @@
         "S2": 1350,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000061": {
@@ -48773,6 +50668,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 1520
@@ -48790,6 +50695,13 @@
         "S2": 0,
         "S3": 1520
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000062": {
@@ -49682,6 +51594,49 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000062_1_1",
+        "value": 70,
+        "per": "target_debuffs",
+        "skills": ["S1"]
+      },
+      {
+        "id": "2000062_3_2",
+        "value": 200,
+        "per": "target_debuffs",
+        "skills": ["S3"]
+      },
+      {
+        "id": "2000062_3_3",
+        "value": 200,
+        "per": "target_buffs",
+        "skills": ["S3"]
+      },
+      {
+        "id": "2000062_u_3_1",
+        "value": 1200,
+        "skills": ["B3"]
+      },
+      {
+        "id": "2000062_u_3_2",
+        "value": 300,
+        "skills": ["B3"],
+        "target": {
+          "element": "CET_DARK"
+        }
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -49699,6 +51654,14 @@
         "S2": 2100,
         "S3": 2800
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000063": {
@@ -50342,6 +52305,28 @@
         "when": "hit_by_aoe"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000063_3_3",
+        "value": 300,
+        "skills": ["S3"]
+      },
+      {
+        "id": "2000063_u_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 3150
@@ -50359,6 +52344,13 @@
         "S2": 0,
         "S3": 3150
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000064": {
@@ -51251,6 +53243,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -51268,6 +53270,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000065": {
@@ -52066,6 +54076,68 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000065_u_3",
+        "value": 300,
+        "skills": ["B3"]
+      }
+    ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000065_ADD",
+        "value": 200,
+        "skills": ["S3"],
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000065_2_4",
+        "value": 500,
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "2000065_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000065",
+        "value": 500,
+        "target": {
+          "element": "CET_WATER"
+        },
+        "levelThreshold": 1
+      }
+    ],
+    "advantage": [
+      {
+        "id": "2000065_1_4",
+        "skills": ["S1"],
+        "state": {
+          "en": "Self has Resurrection (Greater)"
+        }
+      },
+      {
+        "id": "2000065_u_1_3",
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 3864
@@ -52083,6 +54155,13 @@
         "S2": 0,
         "S3": 3864
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000066": {
@@ -52975,6 +55054,23 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000066_u_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -52992,6 +55088,13 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000067": {
@@ -53711,6 +55814,35 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000067_3_2",
+        "value": 300,
+        "skills": ["S3"]
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000067_u_1_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000067_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2956
@@ -53728,6 +55860,14 @@
         "S2": 0,
         "S3": 2956
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000068": {
@@ -54435,6 +56575,58 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000068_2_1",
+        "value": 400,
+        "skills": ["S2", "B1", "B2"],
+        "state": {
+          "en": "Target has Frozen"
+        }
+      },
+      {
+        "id": "2000068_3_1",
+        "value": 500,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "2000068_u_2_2",
+        "value": 500,
+        "skills": ["B2", "B3"],
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "2000068_u_3_1",
+        "value": 400,
+        "skills": ["B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000068_ADD",
+        "value": 300,
+        "skills": ["S1"],
+        "state": {
+          "en": "Target has Frozen"
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -54452,6 +56644,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000069": {
@@ -55159,6 +57359,24 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000069_u_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
+    "giftInfusion": 400,
     "bestSkill": {
       "slot": "S3",
       "factor": 1540
@@ -55176,6 +57394,14 @@
         "S2": 0,
         "S3": 1540
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000070": {
@@ -56068,6 +58294,35 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000070_1_2",
+        "value": 700,
+        "state": {
+          "en": "Target has Barrier"
+        }
+      },
+      {
+        "id": "2000070_u_1_2",
+        "value": 300,
+        "skills": ["B1", "B2"]
+      },
+      {
+        "id": "2000070_u_3_1",
+        "value": 1200,
+        "skills": ["B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -56086,6 +58341,14 @@
         "S2": 0,
         "S3": 1570
       }
+    },
+    "attackRange": {
+      "S1": "DOUBLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000071": {
@@ -56979,6 +59242,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "def",
+      "steps": [
+        [20, 40],
+        [40, 40],
+        [60, 40],
+        [80, 40],
+        [100, 40]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2305
@@ -56996,6 +59269,14 @@
         "S2": 1900,
         "S3": 2305
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000072": {
@@ -57901,6 +60182,31 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000072_3_4",
+        "value": 700,
+        "skills": ["S3"],
+        "state": {
+          "en": "Target is alone"
+        }
+      },
+      {
+        "id": "2000072_3_5",
+        "value": 300,
+        "skills": ["S3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -57919,6 +60225,13 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000073": {
@@ -58811,6 +61124,23 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000073_u_1_2",
+        "value": 500,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 1770
@@ -58828,6 +61158,14 @@
         "S2": 0,
         "S3": 1770
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000074": {
@@ -59535,6 +61873,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1180
@@ -59552,6 +61900,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000075": {
@@ -60444,6 +62800,59 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "trancendent_8_2000075_1",
+        "value": 300,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        },
+        "minStars": 6
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000075_2_2",
+        "value": 100,
+        "state": {
+          "en": "Self has Priority Decrease"
+        }
+      },
+      {
+        "id": "2000075_2_5",
+        "value": 500,
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "2000075_3_3",
+        "value": 200,
+        "per": "missing_enemy",
+        "skills": ["S3"]
+      },
+      {
+        "id": "2000075_u_1_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000075_u_2_1",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -60462,6 +62871,14 @@
         "S2": 0,
         "S3": 1350
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000076": {
@@ -61187,6 +63604,30 @@
         "when": "owner_barrier"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000076_3_5",
+        "value": 300,
+        "skills": ["S3"]
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000076_u_1_2",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -61204,6 +63645,13 @@
         "S2": 0,
         "S3": 2800
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000077": {
@@ -61921,6 +64369,23 @@
         "element": "CET_EARTH"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000077_u_3",
+        "value": 300,
+        "skills": ["B3"]
+      }
+    ],
+    "trust": {
+      "stat": "def",
+      "steps": [
+        [20, 40],
+        [40, 40],
+        [60, 40],
+        [80, 40],
+        [100, 40]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 3546
@@ -61938,6 +64403,14 @@
         "S2": 0,
         "S3": 3546
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000078": {
@@ -62837,6 +65310,46 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000078_3_2",
+        "value": 1000,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "2000078_u_3_1",
+        "value": 300,
+        "skills": ["B3"]
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000078_1_2",
+        "value": 200,
+        "skills": ["S1"],
+        "state": {
+          "en": "Self has Stealth"
+        }
+      },
+      {
+        "id": "2000078_u_1_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2100
@@ -62854,6 +65367,14 @@
         "S2": 1800,
         "S3": 2100
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000079": {
@@ -63561,6 +66082,23 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000079_u_1_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1550
@@ -63578,6 +66116,13 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000080": {
@@ -64295,6 +66840,16 @@
         "element": "CET_FIRE"
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 2004
@@ -64312,6 +66867,14 @@
         "S2": 2004,
         "S3": 1480
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000081": {
@@ -65204,6 +67767,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 1950
@@ -65221,6 +67794,14 @@
         "S2": 1950,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000082": {
@@ -65928,6 +68509,38 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000082_1_2",
+        "value": 200,
+        "skills": ["S1", "B1", "B2", "B3"],
+        "state": {
+          "en": "Self has a buff"
+        }
+      },
+      {
+        "id": "2000082_3_3",
+        "value": 200,
+        "per": "target_debuffs",
+        "skills": ["S3"]
+      }
+    ],
+    "advantage": [
+      {
+        "id": "2000082_3_2",
+        "skills": ["S3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -65946,6 +68559,14 @@
         "S2": 2050,
         "S3": 1630
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000083": {
@@ -66653,6 +69274,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -66671,6 +69302,12 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000084": {
@@ -67369,6 +70006,17 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
+    "giftInfusion": 200,
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -67387,6 +70035,12 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000085": {
@@ -68259,6 +70913,38 @@
     },
     "recommendSetId": "1,12,13",
     "gift": "present_04",
+    "kitPen": [
+      {
+        "id": "2000085_3_1",
+        "value": 300,
+        "skills": ["S3"]
+      },
+      {
+        "id": "trancendent_8_2000085_1",
+        "value": 300,
+        "target": {
+          "element": "CET_FIRE"
+        },
+        "minStars": 9
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000085_u_1_2",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 3237
@@ -68276,6 +70962,14 @@
         "S2": 3237,
         "S3": 3050
       }
+    },
+    "attackRange": {
+      "S1": "ALL",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000086": {
@@ -68971,6 +71665,31 @@
         "levelThreshold": 1
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000086_passive_3",
+        "value": 300,
+        "target": {
+          "boss": true
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000086_passive_2",
+        "value": 1000
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2490
@@ -68988,6 +71707,14 @@
         "S2": 1880,
         "S3": 2490
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000087": {
@@ -69880,6 +72607,100 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000087_2_2",
+        "value": 300,
+        "skills": ["S2", "B1", "B2", "B3"],
+        "target": {
+          "class": "CCT_PRIEST"
+        }
+      },
+      {
+        "id": "2000087_2_3",
+        "value": 300,
+        "skills": ["S2", "B1", "B2", "B3"],
+        "target": {
+          "element": "CET_WATER"
+        }
+      },
+      {
+        "id": "2000087_3_5",
+        "value": 300,
+        "skills": ["S3"],
+        "state": {
+          "en": "Unique resource condition"
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000087_2_4",
+        "value": 300,
+        "skills": ["S2", "B1", "B2", "B3"],
+        "target": {
+          "irregular": true
+        }
+      },
+      {
+        "id": "2000087_3_9",
+        "value": 300,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "2000087_3_11",
+        "value": 300,
+        "skills": ["S3"],
+        "target": {
+          "irregular": true
+        }
+      },
+      {
+        "id": "2000087_u_1_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000087_1",
+        "value": 500,
+        "target": {
+          "class": "CCT_PRIEST"
+        },
+        "levelThreshold": 1
+      },
+      {
+        "id": "BID_CEQUIP_2000087_2",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "levelThreshold": 1
+      },
+      {
+        "id": "BID_CEQUIP_2000087_3",
+        "value": -500,
+        "target": {
+          "boss": true,
+          "class": "CCT_PRIEST"
+        },
+        "levelThreshold": 1
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -69898,6 +72719,14 @@
         "S2": 2300,
         "S3": 2900
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000088": {
@@ -70615,6 +73444,31 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000088_3_2",
+        "value": 300,
+        "skills": ["S3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000088_ADD",
+        "value": 500,
+        "skills": ["S3"],
+        "levelThreshold": 10
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2100
@@ -70632,6 +73486,14 @@
         "S2": 1850,
         "S3": 2100
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000089": {
@@ -71525,6 +74387,43 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000089_3_1",
+        "value": 300,
+        "skills": ["S3", "B2", "B3"]
+      }
+    ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000089",
+        "value": 300,
+        "skills": ["S2"],
+        "levelThreshold": 1
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000089_u_1_2",
+        "value": 300,
+        "skills": ["B1", "B2"]
+      },
+      {
+        "id": "2000089_u_3_1",
+        "value": 700,
+        "skills": ["B3"]
+      }
+    ],
+    "trust": {
+      "stat": "def",
+      "steps": [
+        [20, 40],
+        [40, 40],
+        [60, 40],
+        [80, 40],
+        [100, 40]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 1950
@@ -71542,6 +74441,14 @@
         "S2": 1950,
         "S3": 1720
       }
+    },
+    "attackRange": {
+      "S1": "DOUBLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "DOUBLE",
+      "B2": "DOUBLE",
+      "B3": "ALL"
     }
   },
   "2000090": {
@@ -72425,6 +75332,58 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000090_u_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000090_2_3",
+        "value": 300,
+        "state": {
+          "en": "Self has Hubris's Dominion"
+        }
+      },
+      {
+        "id": "2000090_2_3",
+        "value": 300,
+        "minStars": 9
+      },
+      {
+        "id": "trancendent_8_2000090_BossDMG",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "minStars": 9
+      },
+      {
+        "id": "2000090_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000090_ADD",
+        "value": 300,
+        "skills": ["S3"],
+        "levelThreshold": 10
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 2220
@@ -72442,6 +75401,14 @@
         "S2": 2220,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000091": {
@@ -73160,6 +76127,41 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000091_passive_3",
+        "value": 300,
+        "target": {
+          "boss": true
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000091_passive_2",
+        "value": 1000
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000091_2",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "levelThreshold": 1
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 1480
@@ -73177,6 +76179,14 @@
         "S2": 0,
         "S3": 1480
       }
+    },
+    "attackRange": {
+      "S1": "DOUBLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000092": {
@@ -74042,6 +77052,23 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000092_u_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -74059,6 +77086,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000093": {
@@ -74908,6 +77943,55 @@
         "skills": ["S2", "S3", "burst"]
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000093_u_3_2",
+        "value": 300,
+        "skills": ["B3"],
+        "shared": true
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000093_1_2",
+        "value": 300,
+        "skills": ["S1"],
+        "state": {
+          "en": "Alone on the battlefield"
+        }
+      },
+      {
+        "id": "2000093_3_1",
+        "value": 100,
+        "per": "team_buffs",
+        "skills": ["S3"]
+      },
+      {
+        "id": "2000093_u_2_1",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000093_ADD",
+        "value": 1000,
+        "target": {
+          "boss": true
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -74926,6 +78010,14 @@
         "S2": 2360,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000094": {
@@ -75633,6 +78725,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1820
@@ -75650,6 +78752,13 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000095": {
@@ -76403,6 +79512,18 @@
         "when": "target_burned"
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000095_u_1_1",
+        "value": 300,
+        "skills": ["B1", "B2"]
+      },
+      {
+        "id": "2000095_u_3_1",
+        "value": 700,
+        "skills": ["B3"]
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -76421,6 +79542,13 @@
         "S2": 0,
         "S3": 2090
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000096": {
@@ -77286,6 +80414,38 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000096_3_3",
+        "value": 300,
+        "skills": ["S3"],
+        "state": {
+          "en": "Self has Ariel"
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000096_2_3",
+        "value": 500,
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "trancendent_8_dmg_to_boss_50",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "minStars": 9
+      },
+      {
+        "id": "2000096_u_3_2",
+        "value": 700,
+        "skills": ["B3"]
+      }
+    ],
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -77304,6 +80464,13 @@
         "S2": 0,
         "S3": 1730
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000097": {
@@ -78152,6 +81319,33 @@
         "ratio": 2.5
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000097_1_3",
+        "value": 300,
+        "skills": ["S1", "B1", "B2", "B3"]
+      },
+      {
+        "id": "2000097_3_3",
+        "value": 300,
+        "skills": ["S3"]
+      }
+    ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000097_ADD",
+        "value": 300,
+        "skills": ["S2"],
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000097_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
     "bestSkill": {
       "slot": "S3",
       "factor": 3000
@@ -78169,6 +81363,14 @@
         "S2": 2000,
         "S3": 3000
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000098": {
@@ -78894,6 +82096,16 @@
         "when": "owner_barrier"
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -78911,6 +82123,12 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000099": {
@@ -79804,6 +83022,57 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000099_child",
+        "value": 300,
+        "skills": ["S1", "S3", "B1", "B2", "B3"],
+        "state": {
+          "en": "The target's Max Health is not higher"
+        }
+      },
+      {
+        "id": "2000099_child",
+        "value": 300,
+        "skills": ["S1", "S3", "B1", "B2", "B3"],
+        "target": {
+          "boss": true
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000099_u_1",
+        "value": 300,
+        "skills": ["B1", "B2"]
+      },
+      {
+        "id": "2000099_u_3_2",
+        "value": 700,
+        "skills": ["B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000099_ADD",
+        "value": 500,
+        "state": {
+          "en": "When this hit is a Counterattack"
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
+    "giftInfusion": 400,
     "bestSkill": {
       "slot": "S3",
       "factor": 2830
@@ -79821,6 +83090,14 @@
         "S2": 2200,
         "S3": 2830
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000100": {
@@ -80501,6 +83778,17 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
+    "giftInfusion": 200,
     "bestSkill": {
       "slot": "S1",
       "factor": 1500
@@ -80518,6 +83806,12 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000101": {
@@ -81410,6 +84704,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "factor": 1353
@@ -81427,6 +84731,14 @@
         "S2": 1353,
         "S3": 1285
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000102": {
@@ -82135,6 +85447,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -82153,6 +85475,14 @@
         "S2": 0,
         "S3": 1100
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000103": {
@@ -82869,6 +86199,17 @@
         "element": "CET_WATER"
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
+    "giftInfusion": 400,
     "bestSkill": {
       "slot": "S1",
       "factor": 1885
@@ -82886,6 +86227,13 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000105": {
@@ -83778,6 +87126,23 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000105_u_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2250
@@ -83795,6 +87160,14 @@
         "S2": 1800,
         "S3": 2250
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000106": {
@@ -84511,6 +87884,31 @@
         "element": "CET_WATER"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000106_2_3",
+        "value": 300,
+        "skills": ["S2"],
+        "shared": true
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000106_u_2_2",
+        "value": 300,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -84529,6 +87927,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000107": {
@@ -85172,6 +88578,32 @@
         "when": "target_bleeding"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000107_2_4",
+        "value": 300,
+        "skills": ["S2"],
+        "shared": true
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000107_3_5",
+        "value": 200,
+        "per": "target_debuffs",
+        "skills": ["S3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2460
@@ -85189,6 +88621,14 @@
         "S2": 2050,
         "S3": 2460
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000108": {
@@ -85914,6 +89354,17 @@
         "when": "target_poisoned"
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
+    "giftInfusion": 400,
     "bestSkill": {
       "slot": "S1",
       "factor": 1600
@@ -85931,6 +89382,13 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000109": {
@@ -86815,6 +90273,41 @@
         "inSheet": true
       }
     ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000109_ADD",
+        "value": 300,
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000109_2_4",
+        "value": 1000,
+        "state": {
+          "en": "Target has Corrosive Poison"
+        }
+      },
+      {
+        "id": "2000109_u_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "ownDebuffs": {
+      "S3": ["BT_DOT_POISON"]
+    },
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
+    "giftInfusion": 200,
     "bestSkill": {
       "slot": "S2",
       "factor": 2800
@@ -86832,6 +90325,14 @@
         "S2": 2800,
         "S3": 1650
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000110": {
@@ -87659,6 +91160,24 @@
         "to": "team"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000110_3_5",
+        "value": 300,
+        "skills": ["S3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 200,
     "bestSkill": {
       "slot": "S1",
       "factor": 1700
@@ -87676,6 +91195,10 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL"
     }
   },
   "2000111": {
@@ -88523,6 +92046,48 @@
         "element": "CET_DARK"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000111_2_3",
+        "value": 300,
+        "skills": ["S2", "B1", "B2", "B3"],
+        "shared": true
+      },
+      {
+        "id": "2000111_3_3",
+        "value": 300,
+        "skills": ["S3"],
+        "target": {
+          "boss": false
+        }
+      },
+      {
+        "id": "2000111_3_4",
+        "value": 1000,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000111_u_2_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 200,
     "bestSkill": {
       "slot": "S3",
       "factor": 1894
@@ -88540,6 +92105,14 @@
         "S2": 0,
         "S3": 1894
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000112": {
@@ -89228,6 +92801,46 @@
     "recommendSetId": "2,11,7",
     "gift": "present_03",
     "dmgStat": "def",
+    "kitPen": [
+      {
+        "id": "2000112_3_2",
+        "value": 300,
+        "skills": ["S3"]
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000112_3_3",
+        "value": 500,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "trancendent_8_2000112_5",
+        "value": 500,
+        "state": {
+          "en": "The target's Speed is higher"
+        },
+        "minStars": 9
+      },
+      {
+        "id": "2000112_U_1_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "def",
+      "steps": [
+        [20, 40],
+        [40, 40],
+        [60, 40],
+        [80, 40],
+        [100, 40]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -89246,6 +92859,14 @@
         "S2": 0,
         "S3": 2130
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000113": {
@@ -89962,6 +93583,16 @@
         "when": "owner_barrier"
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "factor": 860
@@ -89979,6 +93610,12 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000114": {
@@ -90863,6 +94500,86 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "trancendent_8_2000114_4",
+        "value": 300,
+        "minStars": 9,
+        "skills": ["S3"]
+      },
+      {
+        "id": "trancendent_8_2000114_4",
+        "value": 300,
+        "minStars": 9,
+        "skills": ["S1", "S2", "B1", "B2", "B3"],
+        "state": {
+          "en": "Self has Rush"
+        }
+      },
+      {
+        "id": "2000114_U_2_2",
+        "value": 300,
+        "skills": ["B2", "B3"],
+        "shared": true
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000114_3_2",
+        "value": 1000,
+        "skills": ["S3"]
+      },
+      {
+        "id": "2000114_3_3",
+        "value": 500,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "2000114_3_5",
+        "value": 1000,
+        "skills": ["S3"],
+        "target": {
+          "irregular": true
+        }
+      },
+      {
+        "id": "2000114_3_6",
+        "value": 1000,
+        "skills": ["S3"],
+        "target": {
+          "singularity": true
+        }
+      },
+      {
+        "id": "2000114_U_1",
+        "value": 150,
+        "skills": ["B1", "B2", "B3"]
+      },
+      {
+        "id": "2000114_U_2_1",
+        "value": 300,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "advantage": [
+      {
+        "id": "2000114_0_2"
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
+    "giftInfusion": 200,
     "bestSkill": {
       "slot": "S3",
       "factor": 3100
@@ -90880,6 +94597,14 @@
         "S2": 0,
         "S3": 3100
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "SINGLE",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2000116": {
@@ -91578,6 +95303,45 @@
         "to": "others"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000116_u_3",
+        "value": 300,
+        "skills": ["B3"]
+      }
+    ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000116_ADD",
+        "value": 300,
+        "state": {
+          "en": "The target's Defense is not higher"
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000116_u_1_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      },
+      {
+        "id": "2000116_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "def",
+      "steps": [
+        [20, 40],
+        [40, 40],
+        [60, 40],
+        [80, 40],
+        [100, 40]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2500
@@ -91595,6 +95359,14 @@
         "S2": 0,
         "S3": 2500
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000117": {
@@ -92496,6 +96268,44 @@
         "class": "CCT_ATTACKER"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000117_3_3",
+        "value": 300,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000117_2_4",
+        "value": 200,
+        "per": "target_debuffs",
+        "skills": ["S2", "S3"]
+      },
+      {
+        "id": "2000117_2_3",
+        "value": 500,
+        "target": {
+          "irregular": true
+        }
+      }
+    ],
+    "ownDebuffs": {
+      "S3": ["BT_DOT_BURN", "BT_DOT_BLEED"]
+    },
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2560
@@ -92513,6 +96323,14 @@
         "S2": 2200,
         "S3": 2560
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2000118": {
@@ -93220,6 +97038,52 @@
         "inSheet": true
       }
     ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000118_ADD",
+        "value": 300,
+        "target": {
+          "boss": true
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000118_3_2",
+        "value": 500,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      },
+      {
+        "id": "2000118_U_2",
+        "value": 300,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000118",
+        "value": 1000,
+        "target": {
+          "element": "CET_FIRE"
+        },
+        "levelThreshold": 1
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 400,
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -93238,6 +97102,14 @@
         "S2": 0,
         "S3": 1850
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000119": {
@@ -93936,6 +97808,37 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000119_3_1",
+        "value": 300,
+        "skills": ["S3"]
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "trancendent_8_team_dmg_skill_3",
+        "value": 1000,
+        "skills": ["S3"],
+        "minStars": 9
+      },
+      {
+        "id": "2000119_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 200,
     "bestSkill": {
       "slot": "S3",
       "factor": 3600
@@ -93952,6 +97855,60 @@
         "S1": 2100,
         "S2": 0,
         "S3": 3600
+      }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
+    },
+    "form": {
+      "id": "2000120",
+      "kitDmg": [
+        {
+          "id": "2000120_2_2",
+          "value": 500,
+          "per": "missing_ally"
+        },
+        {
+          "id": "trancendent_8_team_dmg_skill_3",
+          "value": 1000,
+          "skills": ["S3"],
+          "minStars": 9
+        },
+        {
+          "id": "2000119_u_2",
+          "value": 500,
+          "skills": ["B2", "B3"]
+        }
+      ],
+      "bestSkill": {
+        "slot": "S1",
+        "burst": 3,
+        "factor": 2625
+      },
+      "rotation": {
+        "factorPerTurn": 2148,
+        "cycle": 6,
+        "uses": {
+          "S1": 5,
+          "S2": 0,
+          "S3": 1
+        },
+        "factors": {
+          "S1": 2100,
+          "S2": 0,
+          "S3": 2390
+        }
+      },
+      "attackRange": {
+        "S1": "SINGLE",
+        "S3": "ALL",
+        "B1": "SINGLE",
+        "B2": "SINGLE",
+        "B3": "ALL"
       }
     }
   },
@@ -94820,6 +98777,59 @@
         "to": "team"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000121_1_1",
+        "value": 300,
+        "skills": ["S1", "B1", "B2", "B3"]
+      },
+      {
+        "id": "2000121_3_3",
+        "value": 300,
+        "skills": ["S3"]
+      }
+    ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2000121_ADD",
+        "value": 300,
+        "skills": ["S2"],
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000121_2_3",
+        "value": -1500,
+        "state": {
+          "en": "Ryu Lion is in the team"
+        }
+      },
+      {
+        "id": "trancendent_8_2000121_3",
+        "value": 500,
+        "target": {
+          "singularity": true
+        },
+        "minStars": 9
+      },
+      {
+        "id": "2000121_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 200,
     "bestSkill": {
       "slot": "S3",
       "factor": 3000
@@ -94837,6 +98847,14 @@
         "S2": 2002,
         "S3": 3000
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000122": {
@@ -95544,6 +99562,49 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000122_3_2",
+        "value": 300,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000122_U_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      },
+      {
+        "id": "2000122_U_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2000122",
+        "value": 500,
+        "target": {
+          "element": "CET_EARTH"
+        },
+        "levelThreshold": 1
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 400,
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -95561,6 +99622,14 @@
         "S2": 1650,
         "S3": 2800
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000123": {
@@ -96269,6 +100338,33 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2000123_1_2",
+        "value": 500,
+        "skills": ["S1", "B1", "B2", "B3"],
+        "target": {
+          "element": "CET_FIRE"
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2000123_U_2",
+        "value": 300,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "def",
+      "steps": [
+        [20, 40],
+        [40, 40],
+        [60, 40],
+        [80, 40],
+        [100, 40]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -96287,6 +100383,14 @@
         "S2": 0,
         "S3": 2000
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000124": {
@@ -97141,6 +101245,48 @@
     },
     "recommendSetId": "1,3,7",
     "gift": "present_04",
+    "kitDmg": [
+      {
+        "id": "2000124_2_8",
+        "value": 50,
+        "per": "own_stack",
+        "max": 10
+      },
+      {
+        "id": "2000124_2_14",
+        "value": 1000,
+        "target": {
+          "boss": true
+        },
+        "state": {
+          "en": "Enough stacks of Light of the Deep Sea"
+        }
+      },
+      {
+        "id": "2000124_U_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "advantage": [
+      {
+        "id": "2000124_2_12",
+        "target": {
+          "element": "CET_LIGHT"
+        }
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 200,
     "bestSkill": {
       "slot": "S3",
       "factor": 2200
@@ -97158,6 +101304,14 @@
         "S2": 0,
         "S3": 2200
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000125": {
@@ -98023,6 +102177,48 @@
         "endsOnDeath": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2000125_1_2",
+        "value": 500,
+        "skills": ["S1", "B1", "B2", "B3"],
+        "state": {
+          "en": "Enough stacks of Gift Box"
+        }
+      },
+      {
+        "id": "2000125_2_0_2",
+        "value": 200,
+        "per": "own_stack",
+        "max": 10
+      }
+    ],
+    "advantage": [
+      {
+        "id": "trancendent_8_2000125_5_1",
+        "target": {
+          "element": "CET_LIGHT"
+        },
+        "minStars": 6
+      },
+      {
+        "id": "trancendent_8_2000125_5_2",
+        "target": {
+          "element": "CET_DARK"
+        },
+        "minStars": 6
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2500
@@ -98040,6 +102236,14 @@
         "S2": 1630,
         "S3": 2500
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2000129": {
@@ -98935,6 +103139,44 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "trancendent_8_2000129_2",
+        "value": 200,
+        "per": "target_debuffs",
+        "cap": 2000,
+        "minStars": 6
+      },
+      {
+        "id": "trancendent_8_2000129_1",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "minStars": 6
+      },
+      {
+        "id": "2000129_U_1_1",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2000129_U_2_1",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 200,
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -98952,6 +103194,87 @@
         "S1": 1550,
         "S2": 0,
         "S3": 0
+      }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
+    },
+    "form": {
+      "id": "2000130",
+      "dmgSec": [
+        {
+          "stat": "spd",
+          "ratio": 2.5
+        }
+      ],
+      "kitDmgSec": [
+        {
+          "stat": "spd",
+          "ratio": 2.5
+        }
+      ],
+      "kitDmg": [
+        {
+          "id": "trancendent_8_2000129_1",
+          "value": 500,
+          "target": {
+            "boss": true
+          },
+          "minStars": 6
+        },
+        {
+          "id": "trancendent_8_2000129_2",
+          "value": 200,
+          "per": "target_debuffs",
+          "cap": 2000,
+          "minStars": 6
+        },
+        {
+          "id": "2000129_U_1_1",
+          "value": 300,
+          "skills": ["B1"]
+        },
+        {
+          "id": "2000129_U_2_1",
+          "value": 500,
+          "skills": ["B2", "B3"]
+        }
+      ],
+      "ownDebuffs": {
+        "S1": ["BT_DOT_PUNISH"],
+        "S3": ["BT_DOT_PUNISH", "BT_DOT_PUNISH"],
+        "B1": ["BT_DOT_PUNISH"],
+        "B2": ["BT_DOT_PUNISH"],
+        "B3": ["BT_DOT_PUNISH"]
+      },
+      "bestSkill": {
+        "slot": "S3",
+        "factor": 2680
+      },
+      "rotation": {
+        "factorPerTurn": 1833,
+        "cycle": 4,
+        "uses": {
+          "S1": 3,
+          "S2": 0,
+          "S3": 1
+        },
+        "factors": {
+          "S1": 1550,
+          "S2": 0,
+          "S3": 2680
+        }
+      },
+      "attackRange": {
+        "S1": "ALL",
+        "S2": "ALL",
+        "S3": "ALL",
+        "B1": "ALL",
+        "B2": "ALL",
+        "B3": "ALL"
       }
     }
   },
@@ -99910,6 +104233,56 @@
         "ratio": 1
       }
     ],
+    "eePen": [
+      {
+        "id": "BID_CEQUIP_2700003_ADD",
+        "value": 300,
+        "target": {
+          "boss": true
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2700003_2_3",
+        "value": 500,
+        "skills": ["S2", "B1", "B2", "B3"],
+        "state": {
+          "en": "Target has Frozen"
+        }
+      },
+      {
+        "id": "2700003_u_1",
+        "value": 500,
+        "skills": ["B1", "B2", "B3"]
+      },
+      {
+        "id": "core_passive_element_dmg",
+        "value": 500,
+        "target": {
+          "weak": true
+        }
+      },
+      {
+        "id": "core_passive_boss_dmg",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "minFusion": 5
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 3100
@@ -99927,6 +104300,14 @@
         "S2": 1915,
         "S3": 3100
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "SINGLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2700005": {
@@ -100698,6 +105079,61 @@
         "class": "CCT_MAGE"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2700005_3_2",
+        "value": 200,
+        "skills": ["S3"],
+        "state": {
+          "en": "Self has Increased Penetration"
+        }
+      },
+      {
+        "id": "2700005_3_3",
+        "value": 300,
+        "skills": ["S3"],
+        "target": {
+          "weak": true
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2700005_u_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      },
+      {
+        "id": "2700005_u_2",
+        "value": 500,
+        "skills": ["B2", "B3"]
+      },
+      {
+        "id": "core_passive_element_dmg",
+        "value": 500,
+        "target": {
+          "weak": true
+        }
+      },
+      {
+        "id": "core_passive_boss_dmg",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "minFusion": 5
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -100716,6 +105152,14 @@
         "S2": 1620,
         "S3": 1740
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "DOUBLE",
+      "S3": "ALL",
+      "B1": "DOUBLE",
+      "B2": "DOUBLE",
+      "B3": "ALL"
     }
   },
   "2700019": {
@@ -101608,6 +106052,68 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "2700019_3_1",
+        "value": 300,
+        "skills": ["S3"],
+        "shared": true
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2700019_u_1_2",
+        "value": 300,
+        "skills": ["B1"]
+      },
+      {
+        "id": "2700019_u_2",
+        "value": 500,
+        "skills": ["B2"]
+      },
+      {
+        "id": "2700019_u_3_1",
+        "value": 500,
+        "skills": ["B3"]
+      },
+      {
+        "id": "2700019_u_3_2",
+        "value": 500,
+        "skills": ["B3"],
+        "target": {
+          "element": "CET_FIRE"
+        }
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2700019",
+        "value": 500,
+        "target": {
+          "boss": true
+        },
+        "levelThreshold": 1
+      },
+      {
+        "id": "BID_CEQUIP_2700019_ADD",
+        "value": 750,
+        "target": {
+          "element": "CET_FIRE"
+        },
+        "levelThreshold": 10
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 400,
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -101626,6 +106132,14 @@
         "S2": 1600,
         "S3": 1950
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2700021": {
@@ -102343,6 +106857,16 @@
         "inSheet": true
       }
     ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 1580
@@ -102360,6 +106884,10 @@
         "S2": 0,
         "S3": 1580
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S3": "ALL"
     }
   },
   "2700035": {
@@ -103177,6 +107705,24 @@
     },
     "recommendSetId": "13,3,5",
     "gift": "present_02",
+    "kitDmg": [
+      {
+        "id": "2700035_u_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
+    "giftInfusion": 400,
     "bestSkill": {
       "slot": "S1",
       "factor": 1650
@@ -103194,6 +107740,14 @@
         "S2": 0,
         "S3": 0
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   },
   "2700037": {
@@ -104009,6 +108563,41 @@
         "when": "owner_def_up"
       }
     ],
+    "kitPen": [
+      {
+        "id": "2700037_3_4",
+        "value": 300,
+        "skills": ["S3"],
+        "target": {
+          "boss": true
+        }
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2700037_u_1",
+        "value": 300,
+        "skills": ["B1", "B2", "B3"]
+      }
+    ],
+    "eeDmg": [
+      {
+        "id": "BID_CEQUIP_2700037",
+        "value": 300,
+        "skills": ["S2"],
+        "levelThreshold": 1
+      }
+    ],
+    "trust": {
+      "stat": "hp",
+      "steps": [
+        [20, 300],
+        [40, 300],
+        [60, 300],
+        [80, 300],
+        [100, 300]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2420
@@ -104026,6 +108615,14 @@
         "S2": 0,
         "S3": 2420
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "SINGLE",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2700043": {
@@ -104830,6 +109427,28 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2700043_u_1",
+        "value": 1000,
+        "skills": ["B1", "B2", "B3"]
+      },
+      {
+        "id": "2700043_u_2_2",
+        "value": 300,
+        "skills": ["B2", "B3"]
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S2",
       "burst": 3,
@@ -104848,6 +109467,14 @@
         "S2": 1500,
         "S3": 1870
       }
+    },
+    "attackRange": {
+      "S1": "DOUBLE",
+      "S2": "DOUBLE",
+      "S3": "DOUBLE",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "SINGLE"
     }
   },
   "2700056": {
@@ -105837,6 +110464,32 @@
         "inSheet": true
       }
     ],
+    "kitDmg": [
+      {
+        "id": "2700056_2_4",
+        "value": 300,
+        "state": {
+          "en": "Self has Buff Duration Reduction"
+        }
+      },
+      {
+        "id": "core_passive_element_dmg",
+        "value": 500,
+        "target": {
+          "weak": true
+        }
+      }
+    ],
+    "trust": {
+      "stat": "atk",
+      "steps": [
+        [20, 60],
+        [40, 60],
+        [60, 60],
+        [80, 60],
+        [100, 60]
+      ]
+    },
     "bestSkill": {
       "slot": "S1",
       "burst": 3,
@@ -105855,6 +110508,14 @@
         "S2": 0,
         "S3": 1610
       }
+    },
+    "attackRange": {
+      "S1": "SINGLE",
+      "S2": "ALL",
+      "S3": "ALL",
+      "B1": "SINGLE",
+      "B2": "SINGLE",
+      "B3": "ALL"
     }
   },
   "2700070": {
@@ -106845,6 +111506,58 @@
         "inSheet": true
       }
     ],
+    "kitPen": [
+      {
+        "id": "trancendent_8_2700070_1",
+        "value": 300,
+        "target": {
+          "singularity": true
+        },
+        "minStars": 6
+      }
+    ],
+    "kitDmg": [
+      {
+        "id": "2700070_u_2",
+        "value": 300,
+        "skills": ["B2", "B3"]
+      },
+      {
+        "id": "2700070_u_3_1",
+        "value": 500,
+        "skills": ["B3"]
+      },
+      {
+        "id": "2700070_0_1",
+        "value": 500,
+        "state": {
+          "en": "Self has Increased Defense"
+        }
+      },
+      {
+        "id": "core_passive_element_dmg",
+        "value": 500,
+        "target": {
+          "weak": true
+        }
+      }
+    ],
+    "advantage": [
+      {
+        "id": "core_passive_element_super",
+        "minFusion": 5
+      }
+    ],
+    "trust": {
+      "stat": "def",
+      "steps": [
+        [20, 40],
+        [40, 40],
+        [60, 40],
+        [80, 40],
+        [100, 40]
+      ]
+    },
     "bestSkill": {
       "slot": "S3",
       "factor": 2800
@@ -106862,6 +111575,14 @@
         "S2": 0,
         "S3": 2800
       }
+    },
+    "attackRange": {
+      "S1": "DOUBLE",
+      "S2": "ALL",
+      "S3": "SINGLE",
+      "B1": "ALL",
+      "B2": "ALL",
+      "B3": "ALL"
     }
   }
 }
