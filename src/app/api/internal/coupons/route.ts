@@ -2,6 +2,7 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { runtimeJsonTag } from '@/lib/data/runtime-json';
 import { refuseUnlessBearer } from '@/lib/internal-auth';
+import { refreshCdnHtml } from '@/lib/cdn-html';
 import { applyLiveCouponOp, readLiveCoupons } from '@/lib/data/live-coupons';
 import { getItemEntry } from '@/lib/data/item-catalog';
 import type { CouponOp, PromoCode } from '@/lib/data/promo-rules';
@@ -115,5 +116,9 @@ export async function POST(request: Request) {
     );
   revalidateTag(runtimeJsonTag('coupons.json'), { expire: 0 });
   for (const page of COUPON_PAGES) revalidatePath(page, 'page');
+  // L'accueil est aussi en cache chez Cloudflare (`CDN_HTML_PATHS`) ; `/coupons`
+  // ne l'est pas encore. Échec non bloquant : le `s-maxage` de 600 s le borne.
+  const html = await refreshCdnHtml(['/']);
+  if (!html.purged && html.error !== undefined) console.warn(`[coupons] ${html.error}`);
   return NextResponse.json({ ok: true, purged: res.purged });
 }

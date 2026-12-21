@@ -16,6 +16,7 @@
  */
 import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
+import { refreshCdnHtml, type CdnHtmlPath } from '@/lib/cdn-html';
 import { refuseUnlessBearer } from '@/lib/internal-auth';
 
 /**
@@ -42,15 +43,30 @@ const TIME_SENSITIVE_ROUTES = [
   '/[lang]/event/[slug]',
 ] as const;
 
+/**
+ * Celles de ces pages que Cloudflare garde en cache (`CDN_HTML_PATHS`) : après
+ * la purge de Next, il faut aussi vider leur copie chez Cloudflare, sinon
+ * l'accueil et les tier lists d'hier y restent jusqu'à leur `s-maxage`.
+ */
+const TIME_SENSITIVE_CDN_PATHS: readonly CdnHtmlPath[] = [
+  '/',
+  '/tierlist',
+  '/tierlistpve',
+  '/tierlistpvp',
+];
+
 export async function POST(request: Request): Promise<Response> {
   // Pas de secret = pas de revalidation. On ne dégrade PAS en route ouverte.
   const refused = refuseUnlessBearer(request, 'REVALIDATE_SECRET');
   if (refused) return refused;
 
   for (const route of TIME_SENSITIVE_ROUTES) revalidatePath(route, 'page');
+  const cdn = await refreshCdnHtml(TIME_SENSITIVE_CDN_PATHS);
+  if (!cdn.purged && cdn.error !== undefined) console.warn(`[revalidate] ${cdn.error}`);
 
   return NextResponse.json({
     revalidated: TIME_SENSITIVE_ROUTES,
+    cdnPurged: cdn.purged,
     at: new Date().toISOString(),
   });
 }
