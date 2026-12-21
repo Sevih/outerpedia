@@ -306,7 +306,9 @@ export const ENTRIES: GuideEntry[] = [
     contentType: 'IRREGULAR_CHASE',
     // lockScreenName via l'override SYS_IRR_CHASE_NAME_01 du générateur.
     // La condition auto (« Search Coordinates: F01_A01_S14 ») est une
-    // coordonnée interne du système Irregular, pas un vrai stage → customNote.
+    // coordonnée interne du système Irregular, pas un vrai stage → customNote,
+    // qui passe par parseText : le tag rend le Floor à finir, tiré des données
+    // (R-185).
     description: {
       en: 'Co-op mode for exclusive weapons, accessories, and other rewards',
       jp: '限定武器・アクセサリーなどが手に入る協力モード',
@@ -316,12 +318,12 @@ export const ENTRIES: GuideEntry[] = [
       es: 'Modo cooperativo para armas, accesorios y otras recompensas exclusivas',
     },
     customNote: {
-      en: 'Clear Floor 1 of Infiltration Operation',
-      jp: '侵入殲滅戦のフロア1をクリア',
-      kr: '침투 섬멸전의 플로어 1을 클리어',
-      zh: '通关渗透歼灭战第1层',
-      fr: "Clear le Floor 1 de l'Infiltration Operation",
-      es: 'Completa el Piso 1 de Op. de Infiltración',
+      en: '{U/IRREGULAR_CHASE}',
+      jp: '{U/IRREGULAR_CHASE}',
+      kr: '{U/IRREGULAR_CHASE}',
+      zh: '{U/IRREGULAR_CHASE}',
+      fr: '{U/IRREGULAR_CHASE}',
+      es: '{U/IRREGULAR_CHASE}',
     },
   },
   {
