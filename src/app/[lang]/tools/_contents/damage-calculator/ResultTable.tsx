@@ -61,8 +61,7 @@ export function mergeByBurst<T>(
 
 /**
  * Skills qui posent chaque ligne DoT DISTINCTE (clé `dotKey`) : « S2 », « S2 ·
- * Burst » (rangés avec leur skill, comme `mergeByBurst`), dans l'ordre des
- * slots. Une pose sous condition (case « la cible porte … ») ajoute son skill à
+ * Burst » (rangés avec leur skill, comme `mergeByBurst`), triés par slot. Une pose sous condition (case « la cible porte … ») ajoute son skill à
  * la ligne qu'elle rejoint sans en changer le nombre (Sigma : « S2, S3 »,
  * demande de sevih du 21/12 : « aucune ref à S2 ou S3 »).
  */
@@ -75,6 +74,13 @@ export function dotSources(
     (sr.dots ?? []).map((d) => ({ key: dotKey(d), item: dotKey(d) })),
   );
   for (const { slot, item } of lines) out.set(item, [...(out.get(item) ?? []), slot]);
+  // Le rapport range les états Burst après S3 : on retrie par slot (R-284),
+  // « S1 · Burst, S2, S3 ». Un slot n'a qu'une étiquette (base ou Burst).
+  for (const [k, v] of out)
+    out.set(
+      k,
+      [...v].sort((a, b) => a.slice(0, 2).localeCompare(b.slice(0, 2))),
+    );
   return out;
 }
 

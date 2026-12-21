@@ -65,4 +65,22 @@ describe('dotSources', () => {
     expect(off[0]).toMatch(/^S2 2000052_2_1 \d+$/);
     expect(on).toEqual([off[0].replace(/^S2 /, 'S2, S3 ')]);
   }, 60_000);
+
+  it('sources triées par slot, Burst compris (R-284)', async () => {
+    const data = await loadDamageTables();
+    const order = (label: string) => Number(label.slice(1, 2));
+    let checked = 0;
+    for (const a of ['2000014', '2000073', '2000081', '2000082', '2000117', '2700056']) {
+      const st = { a, g: 1, te: 'earth', tv: { hp: '500000' } } as CalculatorUrlState;
+      const { attacker, target } = buildInputsFromZ(st, { codexLevel: 0, guildLevel: 0 });
+      const atk = { ...attacker!, sheet: { atk: 5000, hp: 20000, buff_chance: 300 } };
+      const report = buildDamageReport(atk, target!, data, {});
+      for (const labels of dotSources(report.slots, 'Burst').values()) {
+        const slots = labels.map(order);
+        expect(slots).toEqual([...slots].sort((x, y) => x - y));
+        if (labels.length > 1 && labels.some((l) => l.includes('Burst'))) checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  }, 60_000);
 });
