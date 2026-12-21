@@ -52,6 +52,7 @@ import {
   gearConditionMet,
   pickBuffRow,
   groupChildren,
+  givesStateCase,
   resolveGearPassives,
   resolveKitPassives,
   resolveQuirkPassives,
@@ -1254,10 +1255,11 @@ export function buildCombatStats(
  * `SKT_ALL` ou absent = tous) — le fait vaut au moment d'un lancer : la cible
  * saignée au S3 de Francesca ne l'est pas à son S2 (fixture du 1.4.14).
  * Composantes connexes : une ligne `SKT_ALL` relie les lignes de chaque skill.
- * Seules les lignes qui sont elles-mêmes des cases relient (R-280) : une ligne
- * `BT_GROUP` n'en est pas une, ses enfants (`groupChildren`, condition et
- * lanceurs du groupe) le sont — le marqueur sans stat du S2 de Kuro n'a pas
- * d'enfant et ne relie donc pas son S1 à ses bursts. Les bursts ne comptent
+ * Seules les lignes qui sont elles-mêmes des cases relient (R-280, R-281,
+ * `givesStateCase` de gear.ts) : ni une jauge d'action, un silence ou une
+ * recharge, ni une ligne `BT_GROUP` — ses enfants (`groupChildren`, condition
+ * et lanceurs du groupe) comptent à sa place ; le marqueur sans stat du S2 de
+ * Kuro n'en a pas et ne relie donc pas son S1 à ses bursts. Les bursts ne comptent
  * pas comme lanceur commun entre deux skills (Fenrir : S2 et S3, mêmes bursts,
  * deux cases) ; une ligne réservée aux bursts se compare par ses bursts.
  */
@@ -1279,7 +1281,7 @@ export function kitStateGroups(
           : [{ id: b, row: r }];
         for (const { id: caseId, row } of cases) {
           const fact = stateGroupKey(row.conditionType, row.conditionValue, row.targetType);
-          if (!fact || rows.some((o) => o.id === caseId)) continue;
+          if (!fact || !givesStateCase(row) || rows.some((o) => o.id === caseId)) continue;
           const csv = row.callerSkillType?.split(',');
           const own = csv?.filter((c) => !c.startsWith('SKT_BURST'));
           rows.push({

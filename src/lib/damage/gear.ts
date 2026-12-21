@@ -428,6 +428,32 @@ const STATE_CONDITIONS = new Set([
 ]);
 
 /**
+ * La ligne peut-elle porter une case de mécanique (R-281) ? Types que le
+ * collecteur range en entrée (`ATTACKER_TYPES`, `DEFENDER_TYPES`, renforts de
+ * DoT, suite additionnelle, variante non tirée, bascule de portée) ou que le
+ * rapport montre en condition de DoT (`BT_DOT_*`, `BT_REVERSE_HEAL_BASED_*`),
+ * lancée par au moins un skill du rapport. Les autres (jauge d'action,
+ * silence, aggro, recharge…) n'ont pas de case : elles ne relient pas deux
+ * cases dans `kitStateGroups`.
+ */
+export function givesStateCase(row: DataBuffLevel): boolean {
+  const typed =
+    ATTACKER_TYPES.has(row.type) ||
+    DEFENDER_TYPES.has(row.type) ||
+    DOT_ENHANCE_TYPES.has(row.type) ||
+    row.type === ADDITIVE_ATTACK_TYPE ||
+    (TRIGGER_GATE_TYPES.has(row.type) && !isRandomTriggerGate(row)) ||
+    row.type in SKILL_RANGE_SWITCHES ||
+    row.type.startsWith('BT_DOT_') ||
+    row.type.startsWith('BT_REVERSE_HEAL_BASED_');
+  const callers = row.callerSkillType?.split(',').map((c) => c.trim());
+  return (
+    typed &&
+    (!callers || callers.includes('SKT_ALL') || callers.some((c) => REPORT_SKILL_TYPES.has(c)))
+  );
+}
+
+/**
  * Fait de jeu qu'une condition d'état déclare : « tel porteur porte tel buff ».
  * Deux lignes du même kit au même fait, pour un lanceur commun, partagent une
  * case (R-279, `kitStateGroups` d'inputs.ts : variante, pénétration et portée

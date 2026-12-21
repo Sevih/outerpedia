@@ -1390,6 +1390,46 @@ describe('Variantes choisies par un buff (BT_SECOND_TRIGGER, BT_2000065_A/B)', (
     const ember = kit('2000094');
     expect(ember.get('2000094_3_2')).toBe(ember.get('2000094_1_3'));
   });
+
+  it('une ligne sans case au même fait ne relie pas deux cases (R-281, kit fictif)', () => {
+    const row = (type: string, callers: string) => [
+      {
+        level: 1,
+        type,
+        conditionType: 'CASTER_HAS_BUFF',
+        conditionValue: 777,
+        targetType: 'ME',
+        callerSkillType: callers,
+      },
+    ];
+    const fake = {
+      characters: {
+        characters: {},
+        skills: {
+          s1: { levels: [{ buffIds: ['f_1'] }] },
+          s2: { levels: [{ buffIds: ['f_2'] }] },
+          s3: { levels: [{ buffIds: ['f_3'] }] },
+        },
+      },
+      buffs: {
+        buffs: {
+          f_1: row('BT_DMG', 'SKT_FIRST'),
+          // Même fait, tous lanceurs, mais une jauge d'action : pas de case.
+          f_2: row('BT_ACTION_GAUGE', 'SKT_ALL'),
+          f_3: row('BT_DMG', 'SKT_ULTIMATE'),
+        },
+      },
+    } as unknown as DamageData;
+    const m = kitStateGroups([{ id: 's1' }, { id: 's2' }, { id: 's3' }], fake);
+    expect(m.has('f_2')).toBe(false);
+    expect(m.get('f_1')).toBeDefined();
+    expect(m.get('f_3')).toBeDefined();
+    expect(m.get('f_1')).not.toBe(m.get('f_3'));
+    // La même ligne en BT_DMG (une case) les relie : la règle SKT_ALL tient.
+    (fake.buffs.buffs as Record<string, unknown>).f_2 = row('BT_DMG', 'SKT_ALL');
+    const linked = kitStateGroups([{ id: 's1' }, { id: 's2' }, { id: 's3' }], fake);
+    expect(linked.get('f_1')).toBe(linked.get('f_3'));
+  });
 });
 
 describe('Détonations des DoT du kit (§ 14.6)', () => {
