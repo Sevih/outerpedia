@@ -1,10 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useUrlFiltersReveal } from '@/hooks/useUrlFiltersReveal';
 import { URL_FILTERED_CLASS } from '@/lib/url-filters-gate';
 import { usePathname } from 'next/navigation';
-import { CharacterCard } from './CharacterCard';
+import { MemoCharacterCard } from './MemoCharacterCard';
 import { CharactersFiltersBar, type FiltersBarLabels } from './filters/CharactersFiltersBar';
 import { CharactersFiltersSidebar } from './filters/CharactersFiltersSidebar';
 import { CharactersFiltersDrawer, type DrawerLabels } from './filters/CharactersFiltersDrawer';
@@ -153,7 +153,6 @@ export function CharactersBrowser({
   const hydrated = useRef(false);
   // Filtres de l'URL lus et rendus : la grille masquée (lien partagé) se montre.
   const [urlRead, setUrlRead] = useState(false);
-  useUrlFiltersReveal(urlRead);
   const lastUrl = useRef('');
 
   // ── Options distinctes (dérivées des lignes) ──
@@ -284,8 +283,12 @@ export function CharactersBrowser({
   ]);
 
   // ── Filtrage ── (fonction pure, cf. `filters/filter-rows.ts`)
-  const filtered = useMemo(() => {
-    const state: FilterState = {
+  // La LISTE suit l'état en différé (recherche, facettes, tri) : un clic met le
+  // filtre à jour tout de suite, la grille suit dans un rendu interruptible
+  // (diagnostic perf du 17/12, point 7 : INP autour de 200 ms, 120 ms par
+  // frappe dans la recherche au banc).
+  const filterState = useMemo<FilterState>(
+    () => ({
       q,
       element,
       klass,
@@ -303,29 +306,39 @@ export function CharactersBrowser({
       sources,
       showUnique,
       teamBonuses,
-    };
-    return filterCharacterRows(rows, state, labels.tagGroups);
-  }, [
-    rows,
-    q,
-    element,
-    klass,
-    subClass,
-    scaling,
-    rarity,
-    chain,
-    gift,
-    role,
-    tags,
-    tagLogic,
-    labels.tagGroups,
-    buffs,
-    debuffs,
-    effectLogic,
-    sources,
-    showUnique,
-    teamBonuses,
-  ]);
+    }),
+    [
+      q,
+      element,
+      klass,
+      subClass,
+      scaling,
+      rarity,
+      chain,
+      gift,
+      role,
+      tags,
+      tagLogic,
+      buffs,
+      debuffs,
+      effectLogic,
+      sources,
+      showUnique,
+      teamBonuses,
+    ],
+  );
+  const listView = useMemo(
+    () => ({ filterState, sort, releaseDesc }),
+    [filterState, sort, releaseDesc],
+  );
+  const shownView = useDeferredValue(listView);
+  // Lien partagé : la grille masquée se montre une fois la liste rattrapée.
+  useUrlFiltersReveal(urlRead && shownView === listView);
+
+  const filtered = useMemo(
+    () => filterCharacterRows(rows, shownView.filterState, labels.tagGroups),
+    [rows, shownView.filterState, labels.tagGroups],
+  );
 
   // ── Tri ──
   // `rows` arrive DÉJÀ trié par le serveur (rareté décroissante puis A→Z) : le
@@ -333,12 +346,12 @@ export function CharactersBrowser({
   // conserve cet ordre serveur pour les ex æquo — et ils sont nombreux (46
   // persos partagent la date du lancement global).
   const shown = useMemo(() => {
-    if (sort !== 'release') return filtered;
-    const dir = releaseDesc ? -1 : 1;
+    if (shownView.sort !== 'release') return filtered;
+    const dir = shownView.releaseDesc ? -1 : 1;
     return [...filtered].sort(
       (a, b) => dir * (a.releaseDate ?? '').localeCompare(b.releaseDate ?? ''),
     );
-  }, [filtered, sort, releaseDesc]);
+  }, [filtered, shownView.sort, shownView.releaseDesc]);
 
   /** Re-cliquer le tri actif inverse son sens (rien à inverser sur `name`). */
   const changeSort = (key: SortKey) => {
@@ -608,7 +621,7 @@ export function CharactersBrowser({
           ) : (
             <div className="flex flex-wrap justify-center gap-4 lg:gap-6">
               {shown.map((row, i) => (
-                <CharacterCard
+                <MemoCharacterCard
                   key={row.id}
                   starAriaLabel={labels.bar.starAria}
                   id={row.id}

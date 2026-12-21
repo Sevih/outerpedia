@@ -5,7 +5,7 @@ import { useUrlFiltersReveal } from '@/hooks/useUrlFiltersReveal';
 import { URL_FILTERED_CLASS } from '@/lib/url-filters-gate';
 import { usePathname } from 'next/navigation';
 import { img, CLASS_ORDER, ELEMENT_ORDER, inOrder } from '@/lib/images';
-import { CharacterCard } from '@/components/character/CharacterCard';
+import { MemoCharacterCard } from '@/components/character/MemoCharacterCard';
 import { joinDisplayName } from '@/lib/character-name';
 import { normalizeSearchText } from '@/lib/search-text';
 import {
@@ -142,7 +142,6 @@ export function TierListBrowser({
   const pathname = usePathname();
 
   const [q, setQ] = useState('');
-  const query = useDeferredValue(q);
   const [element, setElement] = useState<string[]>([]);
   const [klass, setKlass] = useState<string[]>([]);
   const [rarity, setRarity] = useState<number[]>([]);
@@ -153,7 +152,6 @@ export function TierListBrowser({
   // Filtres de l'URL lus : la grille masquée (lien partagé) peut se montrer
   // dès que la recherche différée a rattrapé la saisie.
   const [urlRead, setUrlRead] = useState(false);
-  useUrlFiltersReveal(urlRead && query === q);
   const lastUrl = useRef('');
 
   const elements = useMemo(
@@ -230,26 +228,38 @@ export function TierListBrowser({
     return () => clearTimeout(handle);
   }, [q, element, klass, rarity, role, transcend, withTranscend, pathname]);
 
+  // La LISTE suit les filtres en différé (recherche comprise) : un clic met la
+  // pastille à jour tout de suite, la grille suit dans un rendu interruptible
+  // (diagnostic perf du 17/12, point 7 : INP autour de 200 ms).
+  const filters = useMemo(
+    () => ({ query: q, element, klass, rarity, role, transcend }),
+    [q, element, klass, rarity, role, transcend],
+  );
+  const shownFilters = useDeferredValue(filters);
+  const { query } = shownFilters;
+  // Lien partagé : la grille masquée se montre une fois la liste rattrapée.
+  useUrlFiltersReveal(urlRead && shownFilters === filters);
+
   /** Le palier auquel la liste se lit — choisi (PvE), imposé (PvP) ou aucun (EE). */
-  const step = withTranscend ? transcend : fixedTranscend;
+  const step = withTranscend ? shownFilters.transcend : fixedTranscend;
 
   // ── Rang/rôle résolus au palier de transcendance courant ──
   const resolved = useMemo(() => {
     if (!withTranscend) return rows;
     return rows.map((r) => ({
       ...r,
-      rank: atStep(r.rankByTranscend, transcend, r.rank),
-      role: atStep(r.roleByTranscend, transcend, r.role),
+      rank: atStep(r.rankByTranscend, shownFilters.transcend, r.rank),
+      role: atStep(r.roleByTranscend, shownFilters.transcend, r.role),
     }));
-  }, [rows, withTranscend, transcend]);
+  }, [rows, withTranscend, shownFilters.transcend]);
 
   // ── Filtrage ──
   const filtered = useMemo(() => {
     const needle = normalizeSearchText(query);
-    const elS = new Set(element);
-    const clS = new Set(klass);
-    const rS = new Set(rarity);
-    const roS = new Set(role);
+    const elS = new Set(shownFilters.element);
+    const clS = new Set(shownFilters.klass);
+    const rS = new Set(shownFilters.rarity);
+    const roS = new Set(shownFilters.role);
     return resolved.filter((row) => {
       if (needle && !row.searchNames.some((n) => n.includes(needle))) return false;
       if (elS.size && !elS.has(row.element)) return false;
@@ -258,7 +268,7 @@ export function TierListBrowser({
       if (roS.size && (!row.role || !roS.has(row.role))) return false;
       return true;
     });
-  }, [resolved, query, element, klass, rarity, role]);
+  }, [resolved, query, shownFilters]);
 
   // ── Groupement par tier (tri alphabétique dans chaque rangée) ──
   const grouped = useMemo(() => {
@@ -371,7 +381,7 @@ export function TierListBrowser({
                 {/* Grille de personnages */}
                 <div className="flex flex-wrap gap-2 py-3 pr-3 lg:gap-3">
                   {chars.map((row, index) => (
-                    <CharacterCard
+                    <MemoCharacterCard
                       key={row.id}
                       id={row.id}
                       name={row.name}
