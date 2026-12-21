@@ -7,14 +7,17 @@ import { loadLegacyPosts } from '@/lib/data/patch-legacy';
 
 export type Era = 'major9' | 'smilegate';
 
-/** Un post scrapé (major9 : getNews ; legacy : archive Stove figée). */
+/**
+ * Un post scrapé (major9 : getNews ; legacy : archive Stove figée). Les posts
+ * major9 arrivent SANS `content` : il se demande à `/api/patch-notes`.
+ */
 export interface PatchPost {
   id: number | string;
   date: string;
   slug: string;
   type: string;
   title: string;
-  content: string;
+  content?: string;
 }
 
 export interface PatchHistoryLabels {
@@ -67,6 +70,23 @@ function loadLegacy(): Promise<PatchPost[]> {
   return legacyPromise;
 }
 
+/** Texte des posts major9 : un post (ouverture) ou toute la langue (recherche). */
+async function fetchContents(
+  lang: string,
+  id?: PatchPost['id'],
+): Promise<Record<string, string> | null> {
+  const qs = new URLSearchParams({ lang });
+  if (id !== undefined) qs.set('id', String(id));
+  try {
+    const r = await fetch(`/api/patch-notes?${qs}`);
+    if (!r.ok) return null;
+    const body = (await r.json()) as { content?: string; contents?: Record<string, string> };
+    return id !== undefined ? { [String(id)]: body.content ?? '' } : (body.contents ?? null);
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Historique des patch notes (porté tel quel) : deux ères — Major9 (scrape getNews,
  * langue courante) et Smilegate (archive Stove EN, chargée à la demande) —
@@ -76,12 +96,15 @@ function loadLegacy(): Promise<PatchPost[]> {
  */
 export function PatchHistoryBrowser({
   posts,
+  postsLang,
   labels,
   fallbackToEn,
   isEn,
 }: {
-  /** Posts major9 de la langue courante (déjà filtrés côté serveur). */
+  /** Posts major9 de la langue courante (déjà filtrés côté serveur), sans texte. */
   posts: PatchPost[];
+  /** Langue de ces posts (en, jp ou kr), pour en demander le texte. */
+  postsLang: string;
   labels: PatchHistoryLabels;
   /** La langue du site n'a pas de posts (zh, fr) : on sert l'anglais. */
   fallbackToEn: boolean;
@@ -94,6 +117,11 @@ export function PatchHistoryBrowser({
   const query = useDeferredValue(q);
   const [page, setPage] = useState(1);
   const [expandedId, setExpandedId] = useState<number | string | null>(null);
+  // Texte des posts major9 déjà reçus, par id ; `allContents` dit si toute la
+  // langue l'est (recherche dans le texte possible).
+  const [contents, setContents] = useState<Record<string, string>>({});
+  const [allContents, setAllContents] = useState(false);
+  const allRequested = useRef(false);
 
   // Hydratation depuis l'URL (?era=&type= + #slug) : le rendu serveur part de
   // l'état par défaut, l'état partagé s'applique au montage (une seule fois —
@@ -128,6 +156,38 @@ export function PatchHistoryBrowser({
     });
   }, [posts]);
 
+  // Texte du post ouvert (clic ou `#slug`), s'il manque : un seul post demandé.
+  const [contentError, setContentError] = useState<PatchPost['id'] | null>(null);
+  useEffect(() => {
+    if (era !== 'major9' || expandedId === null || contents[String(expandedId)] !== undefined)
+      return;
+    let live = true;
+    void fetchContents(postsLang, expandedId).then((got) => {
+      if (!live) return;
+      if (got) setContents((c) => ({ ...c, ...got }));
+      else setContentError(expandedId);
+    });
+    return () => {
+      live = false;
+    };
+  }, [era, expandedId, contents, postsLang]);
+
+  // Recherche : titres tout de suite, texte dès que toute la langue est reçue
+  // (une seule demande ; refaite à la frappe suivante si elle a échoué).
+  const searching = query.trim() !== '';
+  useEffect(() => {
+    if (era !== 'major9' || !searching || allRequested.current) return;
+    allRequested.current = true;
+    void fetchContents(postsLang).then((got) => {
+      if (!got) {
+        allRequested.current = false;
+        return;
+      }
+      setContents((c) => ({ ...c, ...got }));
+      setAllContents(true);
+    });
+  }, [era, searching, postsLang]);
+
   const updateUrl = (newEra: Era, newType: string | null, hash?: string) => {
     const params = new URLSearchParams();
     if (newEra !== 'major9') params.set('era', newEra);
@@ -159,6 +219,7 @@ export function PatchHistoryBrowser({
 
   const toggleExpand = (post: PatchPost) => {
     const collapsing = expandedId === post.id;
+    setContentError(null); // réessai à la réouverture
     setExpandedId(collapsing ? null : post.id);
     updateUrl(era, typeFilter, collapsing ? '' : `#${post.slug}`);
   };
@@ -167,17 +228,16 @@ export function PatchHistoryBrowser({
   const legacyLoading = era === 'smilegate' && legacy === null;
 
   // Texte nu par post, calculé UNE fois par liste : le strip HTML sur 2,8 Mo
-  // (archive legacy) se refaisait à chaque frappe de la recherche.
+  // (archive legacy) se refaisait à chaque frappe de la recherche. Un post
+  // major9 dont le texte n'est pas encore là se cherche sur son titre.
   const plainText = useMemo(() => {
     const m = new Map<PatchPost['id'], string>();
-    for (const p of [...posts, ...(legacy ?? [])])
-      m.set(
-        p.id,
-        `${p.title}
-${p.content.replace(/<[^>]*>/g, '')}`.toLowerCase(),
-      );
+    for (const p of [...posts, ...(legacy ?? [])]) {
+      const html = p.content ?? contents[String(p.id)] ?? '';
+      m.set(p.id, `${p.title}\n${html.replace(/<[^>]*>/g, '')}`.toLowerCase());
+    }
     return m;
-  }, [posts, legacy]);
+  }, [posts, legacy, contents]);
 
   const filtered = useMemo(() => {
     let list = era === 'major9' ? posts : (legacy ?? []);
@@ -230,6 +290,10 @@ ${p.content.replace(/<[^>]*>/g, '')}`.toLowerCase(),
         className="border-line-subtle bg-surface-sunken/70 text-content placeholder:text-content-subtle focus:border-accent w-full rounded-lg border px-4 py-2.5 text-sm focus:outline-none"
       />
 
+      {era === 'major9' && searching && !allContents && (
+        <p className="text-content-subtle -mt-3 text-xs">{labels.loading}</p>
+      )}
+
       {/* Types */}
       <div className="flex flex-wrap justify-center gap-2">
         <FilterPill
@@ -254,48 +318,57 @@ ${p.content.replace(/<[^>]*>/g, '')}`.toLowerCase(),
       {/* Liste */}
       <div className="space-y-3">
         {legacyLoading && <p className="text-content-subtle py-12 text-center">{labels.loading}</p>}
-        {pagePosts.map((post) => (
-          <article
-            key={post.id}
-            className="border-line-subtle bg-surface-raised/50 rounded-lg border"
-          >
-            <button
-              type="button"
-              onClick={() => toggleExpand(post)}
-              className="hover:bg-surface-overlay/30 flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition"
+        {pagePosts.map((post) => {
+          const html = post.content ?? contents[String(post.id)];
+          return (
+            <article
+              key={post.id}
+              className="border-line-subtle bg-surface-raised/50 rounded-lg border"
             >
-              <span
-                className={`shrink-0 rounded border px-2 py-0.5 text-xs font-medium ${
-                  TYPE_COLORS[post.type] ??
-                  'bg-surface-sunken/50 text-content-muted border-line-subtle'
-                }`}
+              <button
+                type="button"
+                onClick={() => toggleExpand(post)}
+                className="hover:bg-surface-overlay/30 flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition"
               >
-                {labels.types[post.type] ?? post.type}
-              </span>
-              <span className="text-content min-w-0 flex-1 truncate text-sm">{post.title}</span>
-              <time className="text-content-subtle shrink-0 text-xs">{post.date}</time>
-              <svg
-                className={`text-content-subtle h-4 w-4 shrink-0 transition-transform ${expandedId === post.id ? 'rotate-180' : ''}`}
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-            {expandedId === post.id && (
-              <div className="border-line-subtle border-t px-4 py-4">
-                <div
-                  className="patch-note-content"
-                  // HTML WordPress scrapé par NOS scripts (donnée committée du
-                  // repo) ; les `src` relatifs pointent la base d'assets.
-                  dangerouslySetInnerHTML={{ __html: prefixAssetSrcs(post.content) }}
-                />
-              </div>
-            )}
-          </article>
-        ))}
+                <span
+                  className={`shrink-0 rounded border px-2 py-0.5 text-xs font-medium ${
+                    TYPE_COLORS[post.type] ??
+                    'bg-surface-sunken/50 text-content-muted border-line-subtle'
+                  }`}
+                >
+                  {labels.types[post.type] ?? post.type}
+                </span>
+                <span className="text-content min-w-0 flex-1 truncate text-sm">{post.title}</span>
+                <time className="text-content-subtle shrink-0 text-xs">{post.date}</time>
+                <svg
+                  className={`text-content-subtle h-4 w-4 shrink-0 transition-transform ${expandedId === post.id ? 'rotate-180' : ''}`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              {expandedId === post.id && (
+                <div className="border-line-subtle border-t px-4 py-4">
+                  {html !== undefined ? (
+                    <div
+                      className="patch-note-content"
+                      // HTML WordPress scrapé par NOS scripts (donnée committée du
+                      // repo) ; les `src` relatifs pointent la base d'assets.
+                      dangerouslySetInnerHTML={{ __html: prefixAssetSrcs(html) }}
+                    />
+                  ) : (
+                    <p className="text-content-subtle text-center text-sm">
+                      {contentError === post.id ? '—' : labels.loading}
+                    </p>
+                  )}
+                </div>
+              )}
+            </article>
+          );
+        })}
         {!legacyLoading && filtered.length === 0 && (
           <p className="text-content-subtle py-12 text-center">—</p>
         )}

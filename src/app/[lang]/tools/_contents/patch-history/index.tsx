@@ -1,6 +1,6 @@
 import { getT, type TranslationKey } from '@/i18n';
 import type { Lang } from '@/lib/i18n/config';
-import { getPatchPosts } from '@/lib/data/patch-posts';
+import { getPatchPostsFor, patchPostsLang } from '@/lib/data/patch-posts';
 import { PatchHistoryBrowser, type PatchHistoryLabels } from './PatchHistoryBrowser';
 
 const TYPES = [
@@ -22,15 +22,21 @@ const TYPES = [
  * Patch & Dev Notes — wrapper SERVEUR : sert les posts major9 de la langue
  * courante (`posts.json`, scrape getNews — en/jp/kr seulement : zh ET fr
  * retombent sur en, bandeau `zh_fallback` reformulé par locale) + les
- * libellés. L'archive Smilegate (EN, figée) n'est PAS embarquée ici : le
- * client la charge en chunk séparé à la demande.
+ * libellés. Sans leur texte : titre, date, type et slug seulement (le texte
+ * pesait 4,6 Mo de HTML) ; le client le demande à `/api/patch-notes` à
+ * l'ouverture d'un post ou à la première recherche. L'archive Smilegate (EN,
+ * figée) n'est PAS embarquée ici non plus : chunk séparé à la demande.
  */
 export default async function PatchHistory({ lang }: { lang: Lang }) {
   const t = await getT(lang);
-  const effectiveLang = (['en', 'jp', 'kr'] as Lang[]).includes(lang) ? lang : 'en';
-  const posts = getPatchPosts()
-    .filter((p) => p.lang === effectiveLang)
-    .map(({ id, date, slug, type, title, content }) => ({ id, date, slug, type, title, content }));
+  const effectiveLang = patchPostsLang(lang);
+  const posts = getPatchPostsFor(effectiveLang).map(({ id, date, slug, type, title }) => ({
+    id,
+    date,
+    slug,
+    type,
+    title,
+  }));
 
   const labels: PatchHistoryLabels = {
     eras: {
@@ -50,6 +56,7 @@ export default async function PatchHistory({ lang }: { lang: Lang }) {
   return (
     <PatchHistoryBrowser
       posts={posts}
+      postsLang={effectiveLang}
       labels={labels}
       fallbackToEn={lang !== effectiveLang}
       isEn={lang === 'en'}
