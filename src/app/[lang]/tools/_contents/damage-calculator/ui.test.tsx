@@ -47,10 +47,21 @@ describe('ContentRulesNote', () => {
   });
 
   it('un contenu compté mais pas contrôlé en jeu a sa propre note', () => {
-    for (const m of UNCHECKED_RULES_MODES)
-      expect(
-        renderToStaticMarkup(<ContentRulesNote target={{ modeSlug: m, mode: 'X' }} {...labels} />),
-      ).toContain('X: not checked');
+    // L'ensemble est vide depuis le 21/12 : on y place un mode le temps du test
+    // pour garder la branche `uncheckedLabel` couverte (R-285).
+    const modes = UNCHECKED_RULES_MODES as Set<string>;
+    const forced = UNCHECKED_RULES_MODES.has('raid_2') ? [] : ['raid_2'];
+    for (const m of forced) modes.add(m);
+    try {
+      for (const m of UNCHECKED_RULES_MODES)
+        expect(
+          renderToStaticMarkup(
+            <ContentRulesNote target={{ modeSlug: m, mode: 'X' }} {...labels} />,
+          ),
+        ).toContain('X: not checked');
+    } finally {
+      for (const m of forced) modes.delete(m);
+    }
   });
 
   it('absent pour un autre contenu et sans cible', () => {
