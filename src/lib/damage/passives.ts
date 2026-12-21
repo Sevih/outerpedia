@@ -276,8 +276,12 @@ const DEFENDER_TYPES = new Set([
   'BT_WG_DMG_REDUCE',
 ]);
 
-/** Renforts de DoT lus chez le boss qui les subit (§ 11). */
+/** Renforts de DoT lus chez le boss qui les subit (§ 11), et ses plafonds :
+ *  tick de CURSE (`BT_DOT_CURSE_CAP`) et perte de PV (`BT_REVERSE_HEAL_CAP`,
+ *  § 14.5). */
 const DOT_ENHANCE_TYPES = new Set([
+  'BT_DOT_CURSE_CAP',
+  'BT_REVERSE_HEAL_CAP',
   'BT_BURN_ENHANCE',
   'BT_BLEED_ENHANCE',
   'BT_POISON_ENHANCE',

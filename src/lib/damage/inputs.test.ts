@@ -1215,3 +1215,52 @@ describe('DoT des skills sous condition', () => {
     expect(r.dotConditions?.some((e) => e.buffId.startsWith('2000095_1_')) ?? false).toBe(false);
   });
 });
+
+describe('pertes de PV des skills (reverse heal § 14.5)', () => {
+  const dataAll = {
+    ...data,
+    equipment: equipmentData,
+    targets: targetsData,
+  } as unknown as DamageData;
+  const AISLA = '2000123'; // S1 `2000123_1_1` : 3 % des PV max de la cible
+  const lossesOf = (r: ReturnType<typeof buildDamageReport>, slot: string) =>
+    r.slots.find((x) => x.slot === slot && x.burst === undefined)!.hpLosses ?? [];
+  const rate = (id: string) => data.buffs.buffs[id].at(-1)!.value!;
+
+  it('S1 d’Aisla : un % des PV max de la cible, sans jet de résistance', () => {
+    const atk = { ...attackerBase(), id: AISLA };
+    const tgt = { element: 'earth', stats: { hp: 500000, def: 2000, dmgRed: 0, cdmgRed: 0 } };
+    const l = lossesOf(buildDamageReport(atk, tgt, data), 'S1');
+    expect(l.map((x) => x.buffId)).toEqual(['2000123_1_1']);
+    expect(l[0].amount).toBe(Math.trunc((500000 * rate('2000123_1_1')) / 1000));
+    expect(l[0].applyProbability).toBe(1);
+    expect(l[0].capped).toBeUndefined();
+  });
+
+  it('plafond du boss : BT_REVERSE_HEAL_CAP de ses passifs borne la perte', () => {
+    // 4214003 : passif `4086007_4_29`, perte de PV plafonnée à 30 000.
+    const atk = { ...attackerBase(), id: AISLA };
+    const tgt = {
+      element: 'water',
+      stats: { hp: 50_000_000, def: 2000, dmgRed: 0, cdmgRed: 0 },
+      monsterId: '4214003',
+      boss: true,
+    };
+    const l = lossesOf(buildDamageReport(atk, tgt, dataAll), 'S1');
+    expect(l[0].amount).toBe(rate('4086007_4_29'));
+    expect(l[0].capped).toBe(true);
+  });
+
+  it('module Chaos Ranger : sa perte de PV suit le S1 seulement', () => {
+    const atk = {
+      ...attackerBase(),
+      id: AISLA,
+      chaos: { moduleBuffId: 'BID_CHAOS_MODULE_RANGER_03_1' },
+    };
+    const tgt = { element: 'earth', stats: { hp: 500000, def: 2000, dmgRed: 0, cdmgRed: 0 } };
+    const r = buildDamageReport(atk, tgt, data);
+    const mod = lossesOf(r, 'S1').find((x) => x.source === 'module');
+    expect(mod?.amount).toBe(Math.trunc((500000 * rate('BID_CHAOS_MODULE_RANGER_03_1')) / 1000));
+    expect(lossesOf(r, 'S2').some((x) => x.source === 'module')).toBe(false);
+  });
+});

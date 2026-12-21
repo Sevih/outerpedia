@@ -821,6 +821,7 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.element_advantage': 'Avantage élémentaire',
   'tools.damage-calculator.context.wg_dmg': 'Dégâts de jauge de faiblesse',
   'tools.damage-calculator.context.stack_max': '(max {n} stacks)',
+  'tools.damage-calculator.context.dot_cap': '{e} plafonné à {n}',
   'tools.damage-calculator.context.stack_buffs_hint':
     "mécaniques de skill masquées ou spécifiques — celles de l'attaquant comme celles d'un allié. Indiquez les stacks présents au moment du coup (les buffs standards visibles, ATK/pénétration…, se déclarent via les chips de buffs)",
   'tools.damage-calculator.context.own_buffs': "Buffs sur l'attaquant",
@@ -860,6 +861,8 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.dot': 'Dégâts sur la durée',
   'tools.damage-calculator.report.dot_tick': '{n} par tick',
   'tools.damage-calculator.report.dot_apply': 'chance de pose {p} %',
+  'tools.damage-calculator.report.hp_loss': 'Perte de PV',
+  'tools.damage-calculator.report.hp_loss_capped': 'plafonnée par la cible',
   'tools.damage-calculator.report.critical': 'Critique',
   'tools.damage-calculator.report.miss': 'Esquivé',
   'tools.damage-calculator.report.support_skills': 'Skills de soutien (sans carte) : {names}',

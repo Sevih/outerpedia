@@ -374,6 +374,63 @@ export function ResultTable({
                   </div>
                 );
               })()}
+              {/* Pertes de PV posées par les skills (§ 14.5, reverse heal) :
+                      une ligne par skill et par montant — le slot compte (le
+                      module de Chaos ne suit que son type de skill). Montant
+                      après le plafond du boss (BT_REVERSE_HEAL_CAP). */}
+              {(() => {
+                const seen = new Set<string>();
+                const lines = (report?.slots ?? []).flatMap((sr) =>
+                  (sr.hpLosses ?? [])
+                    .filter((h) => {
+                      const key = `${sr.slot}|${h.buffId}|${h.amount}|${h.applyProbability}`;
+                      if (seen.has(key)) return false;
+                      seen.add(key);
+                      return true;
+                    })
+                    .map((h) => ({ slot: sr.slot, h })),
+                );
+                if (!lines.length) return null;
+                const ref = effectRefs['75'];
+                return (
+                  <div className="bg-surface-raised/60 col-span-4 space-y-1 px-3 py-1.5">
+                    <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                      {L.report.hpLoss}
+                    </span>
+                    {lines.map(({ slot, h }, hi) => (
+                      <div
+                        key={`${slot}:${h.buffId}:${hi}`}
+                        className="flex flex-wrap items-center gap-1.5 text-xs"
+                      >
+                        <span className="text-content-subtle font-mono">{slot}</span>
+                        {ref ? (
+                          <EffectRefTag r={ref} />
+                        ) : (
+                          <span className="text-content-subtle font-mono">{h.buffId}</span>
+                        )}
+                        <span className="text-content font-mono font-bold tabular-nums">
+                          {h.amount.toLocaleString()}
+                        </span>
+                        {h.capped && (
+                          <span className="text-content-subtle text-2xs">
+                            {L.report.hpLossCapped}
+                          </span>
+                        )}
+                        {h.applyProbability < 1 && (
+                          <span className="text-content-subtle text-2xs">
+                            {vars(L.report.dotApply, {
+                              p: Math.round(h.applyProbability * 100),
+                            })}
+                          </span>
+                        )}
+                        {h.source === 'module' && (
+                          <span className="text-content-subtle text-2xs">{L.chaos.module}</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
           </div>
 

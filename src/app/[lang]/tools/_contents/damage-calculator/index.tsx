@@ -800,6 +800,14 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       const slug = sheetSlugOfStat(b.stat);
       return `${t(k('context.dmg_word'))} ${pct(v)} × ${slug ? statName(slug, lang) : b.stat}`;
     }
+    // Plafonds en valeur FIXE (pas un taux) : tick de Curse et perte de PV
+    // (« Fixed Damage », § 14.5).
+    const capOf = { BT_DOT_CURSE_CAP: '2', BT_REVERSE_HEAL_CAP: '75' }[b.type];
+    if (capOf !== undefined)
+      return t(k('context.dot_cap'), {
+        e: effect(capOf) ?? '',
+        n: v.toLocaleString(),
+      });
     // Renfort des DoT subis (§ 14), de tous ou d'un seul.
     const dot = { BT_CURSE_ENHANCE: '2', BT_BLEED_ENHANCE: '3' }[b.type];
     if (b.type === 'BT_ENHANCE_ALL' || dot !== undefined) {
@@ -1544,6 +1552,8 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       dot: t(k('report.dot')),
       dotTick: t(k('report.dot_tick')),
       dotApply: t(k('report.dot_apply')),
+      hpLoss: t(k('report.hp_loss')),
+      hpLossCapped: t(k('report.hp_loss_capped')),
     },
   };
 

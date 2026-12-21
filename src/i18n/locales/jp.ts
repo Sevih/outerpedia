@@ -799,6 +799,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.element_advantage': '有利属性',
   'tools.damage-calculator.context.wg_dmg': '弱点ゲージダメージ',
   'tools.damage-calculator.context.stack_max': '（最大{n}スタック）',
+  'tools.damage-calculator.context.dot_cap': '{e}上限{n}',
   'tools.damage-calculator.context.stack_buffs_hint':
     '非表示・キャラ固有のスキルバフ — 攻撃者自身のものも味方のものも。ヒット時点のスタック数を入力してください（攻撃力・貫通などの通常の可視バフはバフチップで指定します）',
   'tools.damage-calculator.context.own_buffs': '攻撃側のバフ数',
@@ -836,6 +837,8 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.dot': '継続ダメージ',
   'tools.damage-calculator.report.dot_tick': '1回あたり{n}',
   'tools.damage-calculator.report.dot_apply': '付与率{p}%',
+  'tools.damage-calculator.report.hp_loss': 'HP減少',
+  'tools.damage-calculator.report.hp_loss_capped': '対象の上限で制限',
   'tools.damage-calculator.report.critical': 'クリティカル',
   'tools.damage-calculator.report.miss': '回避',
   'tools.damage-calculator.report.support_skills': 'サポートスキル（カードなし）：{names}',

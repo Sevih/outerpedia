@@ -824,6 +824,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.element_advantage': 'Ventaja Elemental',
   'tools.damage-calculator.context.wg_dmg': 'Daño al medidor de debilidad',
   'tools.damage-calculator.context.stack_max': '(máx {n} acumulaciones)',
+  'tools.damage-calculator.context.dot_cap': '{e} limitado a {n}',
   'tools.damage-calculator.context.stack_buffs_hint':
     'bonos de habilidad ocultos o específicos del personaje — del atacante o de un aliado. Establece las acumulaciones presentes cuando el golpe llega (los bonos visibles estándar como ATK/penetración se declaran mediante los chips de bono)',
   'tools.damage-calculator.context.own_buffs': 'Bonos en el atacante',
@@ -863,6 +864,8 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.dot': 'Daño por turno',
   'tools.damage-calculator.report.dot_tick': '{n} por turno',
   'tools.damage-calculator.report.dot_apply': 'probabilidad de aplicar {p}%',
+  'tools.damage-calculator.report.hp_loss': 'Pérdida de Vida',
+  'tools.damage-calculator.report.hp_loss_capped': 'limitada por el objetivo',
   'tools.damage-calculator.report.critical': 'Crítico',
   'tools.damage-calculator.report.miss': 'Fallo',
   'tools.damage-calculator.report.support_skills': 'Habilidades de apoyo (sin carta): {names}',

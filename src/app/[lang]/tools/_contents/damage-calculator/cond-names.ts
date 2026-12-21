@@ -65,5 +65,8 @@ export function buildEffectRefs(
       if (r.tooltipId !== undefined) add(String(r.tooltipId));
     }
   }
+  // « Fixed Damage » (statut 75) : tag des pertes de PV (§ 14.5), dont
+  // les lignes reverse-heal ne portent aucun ToolTipID.
+  add('75');
   return out;
 }

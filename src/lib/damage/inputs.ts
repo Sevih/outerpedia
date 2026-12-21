@@ -81,11 +81,14 @@ import {
   buildDotLine,
   buildReportStates,
   buildSkillReport,
+  permilleSuccessProbability,
+  resistProbability,
   type ReportScenario,
   type ReportVariantInput,
   type SkillReport,
   type SkillReportOptions,
 } from './report';
+import { calcReverseHealValue, statOrFlatValue } from './recovery';
 import { sheetToCombatStat } from './sheet';
 import { Element, MAX_USER_TEAM_MEMBER, TARGET_OWN_STATS, type TargetOwnStatKey } from './types';
 
@@ -961,6 +964,38 @@ export interface SlotDotLine {
   stackCount?: number;
 }
 
+/** Perte de PV posée par un skill (reverse heal § 14.5) : un montant brut,
+ *  hors défense, élément, crit et réduction de dégâts. */
+export interface SlotHpLossLine {
+  buffId: string;
+  /** `BT_REVERSE_HEAL_BASED_CASTER` / `_TARGET` (`_ABLE_KILL` compris). */
+  type: string;
+  /** PV retirés à la pose (stat de la source × taux ‰, ou plat). */
+  amount: number;
+  /** P(pose) = P‰(CreateRate) × (1 − P(résist § 5)) ; NEUTRAL2 : sans jet de
+   *  résistance, mais l'immunité de la cible l'arrête. */
+  applyProbability: number;
+  /** Plafond `BT_REVERSE_HEAL_CAP` de la cible appliqué. */
+  capped?: true;
+  /** Source hors du skill : l'option de module Chaos. */
+  source?: 'module';
+}
+
+/** Pertes de PV DISTINCTES d'un rapport (même dédup que les DoT). */
+export function distinctHpLosses(slots: SlotReport[]): SlotHpLossLine[] {
+  const seen = new Set<string>();
+  const out: SlotHpLossLine[] = [];
+  for (const s of slots) {
+    for (const d of s.hpLosses ?? []) {
+      const key = `${d.buffId}|${d.amount}|${d.applyProbability}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(d);
+    }
+  }
+  return out;
+}
+
 /**
  * DoT DISTINCTS d'un rapport — dédup par EFFET + tick + proba, pas par slot
  * ni par buffId : les poses jumelles (les Bleeds du S1/S2 de Francesca)
@@ -996,6 +1031,8 @@ export interface SlotReport {
   report: SkillReport;
   /** DoT posés par ce skill (dégâts par tick § 11) — absents si aucun. */
   dots?: SlotDotLine[];
+  /** Pertes de PV posées par ce skill (§ 14.5) — absentes si aucune. */
+  hpLosses?: SlotHpLossLine[];
 }
 
 export interface DamageReportResult {
@@ -2391,6 +2428,85 @@ export function buildDamageReport(
     return out;
   };
 
+  // Pertes de PV des skills (reverse heal § 14.5) : `GetStatValuePermille` sur
+  // le lanceur (…_CASTER) ou sur la cible (…_TARGET), plafonnée par le plus
+  // petit `BT_REVERSE_HEAL_CAP` de la cible (sauf `_ABLE_KILL`), jamais plus
+  // que PV − 1 hors branche létale. La scène n'est pas connue : jamais
+  // létale ici. Sources : les buffs du skill et l'option de module Chaos.
+  const moduleBuffId = attacker.chaos?.moduleBuffId;
+  const collectSlotHpLosses = (
+    buffIds: string[],
+    buffLevel: number,
+    slotScenario: ReportScenario,
+    skType: string,
+    skillId: string,
+  ): SlotHpLossLine[] => {
+    const out: SlotHpLossLine[] = [];
+    const defBuffs = slotScenario.defenderBuffs ?? [];
+    if (defBuffs.some((b) => b.type === 'BT_INVINCIBLE')) return out;
+    const caps = defBuffs
+      .filter((b) => b.type === 'BT_REVERSE_HEAL_CAP')
+      .map((b) => (b.value ?? 0) * (b.stacks ?? 1));
+    const cap = caps.length ? Math.min(...caps) : undefined;
+    const sources: { id: string; level: number; module: boolean }[] = [
+      ...buffIds.map((id) => ({ id, level: buffLevel, module: false })),
+      ...(moduleBuffId !== undefined ? [{ id: moduleBuffId, level: 1, module: true }] : []),
+    ];
+    for (const src of sources) {
+      const row = pickBuffRow(data.buffs.buffs[src.id] ?? [], src.level);
+      if (!row?.type.startsWith('BT_REVERSE_HEAL_BASED_')) continue;
+      if (!row.targetType?.startsWith('ENEMY')) continue;
+      if (row.createType !== 'SKILL_START' && row.createType !== 'SKILL_FINISH') continue;
+      if (src.module) {
+        const callers = (row.callerSkillType ?? 'SKT_ALL').split(',');
+        if (!callers.includes('SKT_ALL') && !callers.includes(skType)) continue;
+      } else if (!dotConditionMet(src.id, row, buffIds, buffLevel, skType, skillId)) continue;
+      if (row.value === undefined) continue;
+      const onCaster = row.type.startsWith('BT_REVERSE_HEAL_BASED_CASTER');
+      let sourceStat: number | undefined;
+      if (row.stat !== undefined) {
+        sourceStat = onCaster
+          ? statOf(row.stat)
+          : row.stat === 'ST_HP'
+            ? defenderMaxHP
+            : defenderStatOf(row.stat);
+        if (sourceStat <= 0) continue; // stat absente de la saisie : rien de deviné
+      }
+      const ableKill = row.type.endsWith('_ABLE_KILL');
+      const hp = Math.floor((defenderMaxHP * (target.hpPct ?? 100)) / 100);
+      const raw = statOrFlatValue(row.value * (row.stackCount ?? 1), sourceStat);
+      const amount = calcReverseHealValue({
+        value: row.value * (row.stackCount ?? 1),
+        ...(sourceStat !== undefined ? { sourceStatValue: sourceStat } : {}),
+        ...(cap !== undefined ? { capValue: cap } : {}),
+        // PV de la cible inconnus : seule la protection létale est sautée.
+        hp: defenderMaxHP > 0 ? hp : Number.MAX_SAFE_INTEGER,
+        shieldHP: 0,
+        ableKill,
+      });
+      if (amount <= 0) continue;
+      const pCreate =
+        immunityApplies(row.buffDebuffType) && isImmuneTo(row)
+          ? 0
+          : permilleSuccessProbability(row.createRate ?? 1000);
+      const pResist = isIgnoreResist(row.buffDebuffType)
+        ? 0
+        : resistProbability(
+            slotScenario.additionalContext?.attackerStat?.('ST_BUFF_CHANCE') ?? 0,
+            slotScenario.additionalContext?.defenderStat?.('ST_BUFF_RESIST') ?? 0,
+          );
+      out.push({
+        buffId: src.id,
+        type: row.type,
+        amount,
+        applyProbability: pCreate * (1 - pResist),
+        ...(!ableKill && cap !== undefined && cap < raw ? { capped: true as const } : {}),
+        ...(src.module ? { source: 'module' as const } : {}),
+      });
+    }
+    return out;
+  };
+
   const slots: SlotReport[] = [];
   const pushSlot = (slot: 'S1' | 'S2' | 'S3', sk: DataSkill, burst?: number) => {
     const wanted = attacker.skillLevels[slot] ?? sk.levels.length;
@@ -2560,6 +2676,7 @@ export function buildDamageReport(
       options,
     );
     const dots = collectSlotDots(lv.buffIds, lv.level, slotScenario, scenario, sk.type, sk.id);
+    const hpLosses = collectSlotHpLosses(lv.buffIds, lv.level, slotScenario, sk.type, sk.id);
     slots.push({
       slot,
       skillId: sk.id,
@@ -2568,6 +2685,7 @@ export function buildDamageReport(
       ...(sk.hitsUnresolved ? { hitsUnresolved: true } : {}),
       report,
       ...(dots.length ? { dots } : {}),
+      ...(hpLosses.length ? { hpLosses } : {}),
     });
   };
 

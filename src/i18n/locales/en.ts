@@ -818,6 +818,7 @@ const en = {
   'tools.damage-calculator.context.element_advantage': 'Elemental Advantage',
   'tools.damage-calculator.context.wg_dmg': 'Weakness Gauge damage dealt',
   'tools.damage-calculator.context.stack_max': '(max {n} stacks)',
+  'tools.damage-calculator.context.dot_cap': '{e} capped at {n}',
   'tools.damage-calculator.context.stack_buffs_hint':
     'hidden or character-specific skill buffs — the attacker’s own or an ally’s. Set the stacks present when the hit lands (standard visible buffs like ATK/penetration are declared via the buff chips instead)',
   'tools.damage-calculator.context.own_buffs': 'Buffs on the attacker',
@@ -856,6 +857,8 @@ const en = {
   'tools.damage-calculator.report.dot': 'Damage over time',
   'tools.damage-calculator.report.dot_tick': '{n} per tick',
   'tools.damage-calculator.report.dot_apply': 'apply chance {p}%',
+  'tools.damage-calculator.report.hp_loss': 'HP loss',
+  'tools.damage-calculator.report.hp_loss_capped': 'capped by the target',
   'tools.damage-calculator.report.critical': 'Critical',
   'tools.damage-calculator.report.miss': 'Miss',
   'tools.damage-calculator.report.support_skills': 'Support skills (no card): {names}',

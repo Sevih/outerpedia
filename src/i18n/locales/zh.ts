@@ -775,6 +775,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.element_advantage': '优势属性',
   'tools.damage-calculator.context.wg_dmg': '弱点槽伤害',
   'tools.damage-calculator.context.stack_max': '（最多{n}层）',
+  'tools.damage-calculator.context.dot_cap': '{e}上限{n}',
   'tools.damage-calculator.context.stack_buffs_hint':
     '隐藏或角色专属的技能增益——攻击者自身或队友的都算。请输入命中时刻实际存在的层数（攻击、穿透等常规可见增益请改用增益标签声明）',
   'tools.damage-calculator.context.own_buffs': '攻击方增益数',
@@ -811,6 +812,8 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.dot': '持续伤害',
   'tools.damage-calculator.report.dot_tick': '每跳{n}',
   'tools.damage-calculator.report.dot_apply': '施加概率{p}%',
+  'tools.damage-calculator.report.hp_loss': 'HP损失',
+  'tools.damage-calculator.report.hp_loss_capped': '受目标上限限制',
   'tools.damage-calculator.report.critical': '暴击',
   'tools.damage-calculator.report.miss': '闪避',
   'tools.damage-calculator.report.support_skills': '辅助技能（无卡片）：{names}',

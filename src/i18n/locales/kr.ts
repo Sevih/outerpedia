@@ -789,6 +789,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.element_advantage': '유리한 속성',
   'tools.damage-calculator.context.wg_dmg': '약점 게이지 피해',
   'tools.damage-calculator.context.stack_max': '(최대 {n}스택)',
+  'tools.damage-calculator.context.dot_cap': '{e} 상한 {n}',
   'tools.damage-calculator.context.stack_buffs_hint':
     '숨겨진·캐릭터 고유 스킬 버프 — 공격자 자신의 것도, 아군의 것도. 타격 시점에 쌓여 있는 스택 수를 입력하세요 (공격력·관통 등 일반 가시 버프는 버프 칩으로 지정합니다)',
   'tools.damage-calculator.context.own_buffs': '공격자의 버프 수',
@@ -826,6 +827,8 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.dot': '지속 피해',
   'tools.damage-calculator.report.dot_tick': '틱당 {n}',
   'tools.damage-calculator.report.dot_apply': '부여 확률 {p}%',
+  'tools.damage-calculator.report.hp_loss': 'HP 감소',
+  'tools.damage-calculator.report.hp_loss_capped': '대상 상한 적용',
   'tools.damage-calculator.report.critical': '치명타',
   'tools.damage-calculator.report.miss': '회피',
   'tools.damage-calculator.report.support_skills': '서포트 스킬(카드 없음): {names}',

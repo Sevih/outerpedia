@@ -534,6 +534,9 @@ export interface DcLabels {
     dot: string;
     dotTick: string;
     dotApply: string;
+    /** Pertes de PV (§ 14.5) — pied de la table Résultat : skill + montant. */
+    hpLoss: string;
+    hpLossCapped: string;
   };
 }
 
