@@ -825,8 +825,9 @@ if cible.HP == 0 && IsAlive && !IsNotDie: SetDie() (+ BossKill si boss ennemi)  
   type/tooltip) et c'est le bon contrat : la 2ᵉ ligne `_1_2` d'un même cast ne
   produit pas de 2ᵉ instance côté joueur (comme le `_1_2` `OWNER_IS_BOSS` de
   Francesca — variante monstre du kit ; § 12.17).
-- **DÉTONATION (`BT_IMMEDIATELY_<TYPE>`, 63–69) — LUE en clair, PAS branchée**
-  (décision Sevih 25/08/2026 : pas une priorité bloquante). À la création du
+- **DÉTONATION (`BT_IMMEDIATELY_<TYPE>`, 63–69) — LUE en clair, branchée le 21/12/2026
+  en affichage** (ligne « Détonation » du rapport, `SlotReport.detonations`, sur les DoT
+  que le kit pose ; mesure en jeu encore à faire). À la création du
   buff détonateur (`CBuff.OnCreate`, § 14.6) : pour CHAQUE DoT du type converti
   présent sur la cible, `ProcessDamageOverTime(dot, ApplyRate(dot.Value,
 détonateur.Templet.Value), dot.RemainTurnCont, caster)` puis
@@ -838,7 +839,8 @@ détonateur.Templet.Value), dot.RemainTurnCont, caster)` puis
   S3 (`2000092_3_2`, 500/750/1000 ‰ par niveau, gate `CASTER_HAS_BUFF`), Vlada
   S2 + burst (`2000073_2_*`/`_u_1_1`, BURN 700/500/1000 ‰), Tamamo Eternity S3
   (`2000086_3_2`, CURSE), Francesca S3 (`2000015_3_2`, BLEED), et
-  2000032/200005299/2000109/2000117/2700056. À MESURER avant tout branchement.
+  2000032/200005299/2000109/2000117/2700056. À MESURER : une capture de détonation
+  validera le montant affiché.
 - **Effet de jauge du DoT 2000092** (hors dégâts) : chaque tick donne à chaque
   membre de l'équipe du POSEUR `AddActionPoint(GetDot2000092ActionGaugeEnhanceValue() × count)`
   — 50 ‰ de `MAX_ACTION_POINT`, × `(1000 + Σ BT_ACTION_GAUGE_ENHANCE (51)) / 1000`

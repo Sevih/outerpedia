@@ -469,6 +469,65 @@ export function ResultTable({
                   </div>
                 );
               })()}
+              {/* Détonations (§ 14.6) : le skill vide d'un coup les DoT de
+                      son type que le kit pose — montant par tour restant, et
+                      le total quand la détonation suit la pose. */}
+              {(() => {
+                const seen = new Set<string>();
+                const lines = (report?.slots ?? []).flatMap((sr) =>
+                  (sr.detonations ?? [])
+                    .filter((d) => {
+                      const key = `${sr.slot}|${d.buffId}|${d.tooltipId ?? d.dotType}|${d.perTurn}`;
+                      if (seen.has(key)) return false;
+                      seen.add(key);
+                      return true;
+                    })
+                    .map((d) => ({ slot: sr.slot, d })),
+                );
+                if (!lines.length) return null;
+                const det = effectRefs['56'];
+                return (
+                  <div className="bg-surface-raised/60 col-span-4 space-y-1 px-3 py-1.5">
+                    <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                      {L.report.detonation}
+                    </span>
+                    {lines.map(({ slot, d }, di) => {
+                      const ref =
+                        d.tooltipId !== undefined ? effectRefs[String(d.tooltipId)] : undefined;
+                      return (
+                        <div
+                          key={`${slot}:${d.buffId}:${di}`}
+                          className="flex flex-wrap items-center gap-1.5 text-xs"
+                        >
+                          <span className="text-content-subtle font-mono">{slot}</span>
+                          {det && <EffectRefTag r={det} />}
+                          {ref ? (
+                            <EffectRefTag r={ref} />
+                          ) : (
+                            <span className="text-content-subtle font-mono">{d.dotType}</span>
+                          )}
+                          <span className="text-content font-mono font-bold tabular-nums">
+                            {vars(L.report.detonationPerTurn, { n: d.perTurn.toLocaleString() })}
+                          </span>
+                          {d.total !== undefined && d.turns !== undefined && (
+                            <span className="text-content-subtle text-2xs">
+                              {vars(L.report.detonationTotal, {
+                                n: d.total.toLocaleString(),
+                                d: d.turns,
+                              })}
+                            </span>
+                          )}
+                          {d.capped && (
+                            <span className="text-content-subtle text-2xs">
+                              {L.report.hpLossCapped}
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
             </div>
           </div>
 

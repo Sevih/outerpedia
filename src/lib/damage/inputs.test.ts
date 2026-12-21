@@ -1295,3 +1295,46 @@ describe('DoT des passifs du kit (début du combat, chaque tour, frappé)', () =
     expect(dotsOf('2000123')).toEqual([]);
   });
 });
+
+describe('Détonations des DoT du kit (§ 14.6)', () => {
+  const reportOf = (id: string, element = 'earth') =>
+    buildDamageReport(
+      { ...attackerBase(), id, sheet: { atk: 5000, hp: 20000, buff_chance: 1000 } },
+      { element, stats: { hp: 500000, def: 2000, dmgRed: 0, cdmgRed: 0 } },
+      data,
+    );
+  const detOf = (id: string, slot: string, element = 'earth') =>
+    reportOf(id, element).slots.find((s) => s.slot === slot && s.burst === undefined)
+      ?.detonations ?? [];
+
+  it('Francesca : le S3 vide le Bleed du kit, tick inchangé × tours restants', () => {
+    const r = reportOf('2000015');
+    const bleed = distinctDots(r.slots).find((d) => d.type === 'BT_DOT_BLEED')!;
+    const [d] = r.slots.find((s) => s.slot === 'S3')!.detonations!;
+    expect(d.buffId).toBe('2000015_3_2');
+    expect(d.dotType).toBe('BT_DOT_BLEED');
+    // Détonateur sans valeur : taux du DoT inchangé.
+    expect(d.perTurn).toBe(bleed.damagePerTick);
+    expect(d.turns).toBe(bleed.turnDuration);
+    expect(d.total).toBe(d.perTurn * d.turns!);
+    expect(d.capped).toBeUndefined();
+  });
+
+  it('Vlada : la valeur du détonateur suit l’élément, un seul détonateur par skill', () => {
+    const win = detOf('2000073', 'S2', 'earth');
+    const equal = detOf('2000073', 'S2', 'fire');
+    expect(win.map((d) => d.buffId)).toEqual(['2000073_2_1']);
+    expect(equal.map((d) => d.buffId)).toEqual(['2000073_2_2']);
+    expect(win[0].perTurn).toBeGreaterThan(equal[0].perTurn);
+  });
+
+  it('Gnosis Beth : le S3 fait détoner son DoT, gate levé par sa marque de transcendance', () => {
+    const d = detOf('2000092', 'S3');
+    expect(d.map((x) => [x.buffId, x.dotType])).toEqual([['2000092_3_2', 'BT_DOT_2000092']]);
+    expect(d[0].perTurn).toBeGreaterThan(0);
+  });
+
+  it('un kit sans détonateur n’en a pas', () => {
+    expect(reportOf('2000123').slots.flatMap((s) => s.detonations ?? [])).toEqual([]);
+  });
+});

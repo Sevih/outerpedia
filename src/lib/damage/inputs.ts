@@ -42,7 +42,7 @@ import {
   type ChaosGrowthInput,
   PRISM_CONTENT,
 } from './chaos-growth';
-import { calcBaseStat } from './formula';
+import { applyRate, calcBaseStat } from './formula';
 import {
   ADDITIVE_ATTACK_TYPE,
   bossQuirkRates,
@@ -988,6 +988,27 @@ export interface SlotHpLossLine {
   source?: 'module';
 }
 
+/** Détonation d'un DoT du kit (§ 14.6, `BT_IMMEDIATELY_<TYPE>`) : chaque DoT
+ *  du type sur la cible inflige d'un coup ses tours restants, au taux du DoT
+ *  relevé par la valeur du détonateur, puis disparaît. Calcul lu dans le
+ *  code, pas encore mesuré en jeu. */
+export interface SlotDetonationLine {
+  /** Ligne du détonateur. */
+  buffId: string;
+  /** DoT consommé (`BT_DOT_*`). */
+  dotType: string;
+  /** Tooltip du DoT consommé (icône + nom UI). */
+  tooltipId?: number;
+  /** Dégâts par tour restant du DoT (tick au taux relevé, enhance compris). */
+  perTurn: number;
+  /** Durée du DoT posé : la détonation qui suit sa pose en vide tous les tours. */
+  turns?: number;
+  /** `perTurn × turns`, sous les plafonds IMMEDIATELY de la cible. */
+  total?: number;
+  /** Plafond `BT_IMMEDIATELY_*_CAP` de la cible appliqué au total. */
+  capped?: true;
+}
+
 /** Pertes de PV DISTINCTES d'un rapport (même dédup que les DoT). */
 export function distinctHpLosses(slots: SlotReport[]): SlotHpLossLine[] {
   const seen = new Set<string>();
@@ -1040,6 +1061,8 @@ export interface SlotReport {
   dots?: SlotDotLine[];
   /** Pertes de PV posées par ce skill (§ 14.5) — absentes si aucune. */
   hpLosses?: SlotHpLossLine[];
+  /** Détonations des DoT du kit par ce skill (§ 14.6) — absentes si aucune. */
+  detonations?: SlotDetonationLine[];
 }
 
 export interface DamageReportResult {
@@ -2346,6 +2369,7 @@ export function buildDamageReport(
     row: DataBuffLevel,
     slotScenario: ReportScenario,
     globalScenario: ReportScenario,
+    detonatorValue?: number,
   ): SlotDotLine | undefined => {
     if (row.applyingType !== 'OAT_RATE' || row.value === undefined) return undefined;
     const tick = DOT_TICK[row.type];
@@ -2377,7 +2401,8 @@ export function buildDamageReport(
       .map((b) => b.value ?? 0);
     const capValue = row.type === 'BT_DOT_CURSE' && caps.length ? Math.min(...caps) : undefined;
     const line = buildDotLine({
-      attackRate: row.value,
+      // Détonation : `ApplyRate(dot.Value, détonateur.Templet.Value)` avant l'enhance.
+      attackRate: detonatorValue !== undefined ? applyRate(row.value, detonatorValue) : row.value,
       statValue,
       formula: tick.formula,
       ...(enhancePermille !== 0 ? { enhancePermille } : {}),
@@ -2403,6 +2428,8 @@ export function buildDamageReport(
       ...(row.stackCount !== undefined && row.stackCount > 1 ? { stackCount: row.stackCount } : {}),
     };
   };
+  // DoT que le kit pose vraiment (skills et passifs) : ce qu'une détonation consomme.
+  const kitDotRows = new Map<string, DataBuffLevel>();
   const isEnemyDot = (row: DataBuffLevel | undefined): row is DataBuffLevel =>
     row !== undefined &&
     row.type.startsWith('BT_DOT_') &&
@@ -2423,6 +2450,7 @@ export function buildDamageReport(
       if (!dotConditionMet(id, row, buffIds, buffLevel, skType, skillId)) continue;
       const line = dotLineOf(id, row, slotScenario, globalScenario);
       if (!line) continue;
+      kitDotRows.set(id, row);
       // Poses MULTIPLES du même effet par le même skill (ex. les 2 lignes
       // d'Eternal Bleeding du S1 de Beth) : le tick observé ne les cumule
       // PAS — un popup = UN tick unitaire × enhance. PROUVÉ le 24/08/2026
@@ -2527,6 +2555,8 @@ export function buildDamageReport(
   };
 
   const slots: SlotReport[] = [];
+  // Skills servis, relus après tous les slots pour leurs détonateurs.
+  const detonators: { slotIndex: number; buffIds: string[]; level: number; sk: DataSkill }[] = [];
   const pushSlot = (slot: 'S1' | 'S2' | 'S3', sk: DataSkill, burst?: number) => {
     const wanted = attacker.skillLevels[slot] ?? sk.levels.length;
     const level = Math.min(Math.max(wanted, 1), sk.levels.length);
@@ -2696,6 +2726,7 @@ export function buildDamageReport(
     );
     const dots = collectSlotDots(lv.buffIds, lv.level, slotScenario, scenario, sk.type, sk.id);
     const hpLosses = collectSlotHpLosses(lv.buffIds, lv.level, slotScenario, sk.type, sk.id);
+    detonators.push({ slotIndex: slots.length, buffIds: lv.buffIds, level: lv.level, sk });
     slots.push({
       slot,
       skillId: sk.id,
@@ -2753,6 +2784,7 @@ export function buildDamageReport(
     }
     const line = dotLineOf(ref.buffId, row, scenario, scenario);
     if (!line) continue;
+    kitDotRows.set(ref.buffId, row);
     const trigger = ref.trigger === 'ON_SPAWN2' ? 'ON_SPAWN' : ref.trigger;
     const twin = passiveDots.find(
       (d) =>
@@ -2765,6 +2797,53 @@ export function buildDamageReport(
       continue;
     }
     passiveDots.push({ ...line, trigger, ...(ref.slot !== undefined ? { slot: ref.slot } : {}) });
+  }
+
+  // Détonations (§ 14.6) : un détonateur du skill consomme les DoT de son
+  // type que le kit pose. Un DoT posé par un allié n'est pas compté.
+  for (const d of detonators) {
+    const out: SlotDetonationLine[] = [];
+    const seen = new Set<string>();
+    // Le premier détonateur d'un type vide les DoT : un second n'a plus rien.
+    const spent = new Set<string>();
+    for (const id of d.buffIds) {
+      const det = pickBuffRow(data.buffs.buffs[id] ?? [], d.level);
+      if (!det?.type.startsWith('BT_IMMEDIATELY_') || det.type.endsWith('_CAP')) continue;
+      if (det.targetType?.startsWith('ENEMY') !== true) continue;
+      if (!dotConditionMet(id, det, d.buffIds, d.level, d.sk.type, d.sk.id)) continue;
+      const dotType = `BT_DOT_${det.type.slice('BT_IMMEDIATELY_'.length)}`;
+      if (spent.has(dotType)) continue;
+      spent.add(dotType);
+      const capType = `${det.type}_CAP`;
+      const caps = (scenario.defenderBuffs ?? [])
+        .filter((b) => b.type === capType || b.type === 'BT_IMMEDIATELY_ALL_CAP')
+        .map((b) => b.value ?? 0);
+      for (const [dotId, row] of kitDotRows) {
+        if (row.type !== dotType) continue;
+        const line = dotLineOf(dotId, row, scenario, scenario, det.value ?? 0);
+        if (!line || line.damagePerTick <= 0) continue;
+        const turns =
+          row.turnDuration !== undefined && row.turnDuration > 0 ? row.turnDuration : undefined;
+        const raw = turns !== undefined ? line.damagePerTick * turns : undefined;
+        const cap = caps.length ? Math.min(...caps) : undefined;
+        const total = raw !== undefined && cap !== undefined ? Math.min(raw, cap) : raw;
+        const key = `${row.tooltipId ?? dotId}|${line.damagePerTick}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({
+          buffId: id,
+          dotType,
+          ...(row.tooltipId !== undefined ? { tooltipId: row.tooltipId } : {}),
+          perTurn: line.damagePerTick,
+          ...(turns !== undefined ? { turns } : {}),
+          ...(total !== undefined ? { total } : {}),
+          ...(raw !== undefined && total !== undefined && total < raw
+            ? { capped: true as const }
+            : {}),
+        });
+      }
+    }
+    if (out.length) slots[d.slotIndex].detonations = out;
   }
 
   return {

@@ -541,6 +541,10 @@ export interface DcLabels {
     dotOnHit: string;
     hpLoss: string;
     hpLossCapped: string;
+    /** Détonations (§ 14.6) : titre, montant par tour restant, total. */
+    detonation: string;
+    detonationPerTurn: string;
+    detonationTotal: string;
   };
 }
 

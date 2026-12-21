@@ -68,5 +68,7 @@ export function buildEffectRefs(
   // « Fixed Damage » (statut 75) : tag des pertes de PV (§ 14.5), dont
   // les lignes reverse-heal ne portent aucun ToolTipID.
   add('75');
+  // Détonation (§ 14.6) : pied de la table Résultat.
+  add('56');
   return out;
 }
