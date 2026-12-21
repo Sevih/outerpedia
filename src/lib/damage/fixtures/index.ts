@@ -77,6 +77,9 @@ import francescaHarshnaNoChaos from './francesca-harshna-e-s3-crit-nochaos.json'
 import francescaHarshnaReactor from './francesca-harshna-e-s3-crit-reactor.json';
 import francescaHarshnaModule from './francesca-harshna-e-s3-crit-module.json';
 import francescaHarshnaChaos from './francesca-harshna-e-s3-crit-chaos.json';
+import francescaArsnova9NogearS2 from './francesca-arsnova9-nogear-s2-crit.json';
+import francescaArsnova9NogearS1Pen from './francesca-arsnova9-nogear-s1-crit-pen.json';
+import francescaArsnova9NogearS3 from './francesca-arsnova9-nogear-s3-crit.json';
 
 export const FIXTURES: DamageFixture[] = [
   valentineRhona as DamageFixture,
@@ -228,4 +231,10 @@ export const FIXTURES: DamageFixture[] = [
   francescaHarshnaReactor as DamageFixture,
   francescaHarshnaModule as DamageFixture,
   francescaHarshnaChaos as DamageFixture,
+  // Même saisie, Ars Nova 9 sans arme ni accessoire (21/12/2026) : S2, S1 sous
+  // le buff Pen du S2, tics avec et sans Pen, S3 sur cible qui saigne. La
+  // détonation qui suit (8 800 aux PV) vaut tic × tours restants de chaque Bleed.
+  francescaArsnova9NogearS2 as DamageFixture,
+  francescaArsnova9NogearS1Pen as DamageFixture,
+  francescaArsnova9NogearS3 as DamageFixture,
 ];

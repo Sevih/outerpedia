@@ -832,7 +832,7 @@ if cible.HP == 0 && IsAlive && !IsNotDie: SetDie() (+ BossKill si boss ennemi)  
   2000004 S2 « Burned 2 times ») : la détonation les compte toutes (§ 12.17).
 - **DÉTONATION (`BT_IMMEDIATELY_<TYPE>`, 63–69) — LUE en clair, branchée le 21/12/2026
   en affichage** (ligne « Détonation » du rapport, `SlotReport.detonations`, sur les DoT
-  que le kit pose ; mesure en jeu encore à faire). À la création du
+  que le kit pose ; mesurée en jeu le 21/12/2026, voir la fin du point). À la création du
   buff détonateur (`CBuff.OnCreate`, § 14.6) : pour CHAQUE DoT du type converti
   présent sur la cible, `ProcessDamageOverTime(dot, ApplyRate(dot.Value,
 détonateur.Templet.Value), dot.RemainTurnCont, caster)` puis
@@ -844,8 +844,10 @@ détonateur.Templet.Value), dot.RemainTurnCont, caster)` puis
   S3 (`2000092_3_2`, 500/750/1000 ‰ par niveau, gate `CASTER_HAS_BUFF`), Vlada
   S2 + burst (`2000073_2_*`/`_u_1_1`, BURN 700/500/1000 ‰), Tamamo Eternity S3
   (`2000086_3_2`, CURSE), Francesca S3 (`2000015_3_2`, BLEED), et
-  2000032/200005299/2000109/2000117/2700056. À MESURER : une capture de détonation
-  validera le montant affiché.
+  2000032/200005299/2000109/2000117/2700056. MESURÉ (21/12/2026, Francesca S3) : contre
+  Shichifuja's Shadow, une pile à 1 tour vaut un tic ; contre Ars Nova 9, deux Bleed du S1
+  à 2 tours et un du S2 à 1 tour font 8 800 = 2 × 3 520 + 1 760, tic à 1 760 (5 tics). Le
+  « +50 % » du texte du S3 n'existe pas dans la donnée (`2000015_3_2` sans valeur) ni en jeu.
 - **Effet de jauge du DoT 2000092** (hors dégâts) : chaque tick donne à chaque
   membre de l'équipe du POSEUR `AddActionPoint(GetDot2000092ActionGaugeEnhanceValue() × count)`
   — 50 ‰ de `MAX_ACTION_POINT`, × `(1000 + Σ BT_ACTION_GAUGE_ENHANCE (51)) / 1000`
