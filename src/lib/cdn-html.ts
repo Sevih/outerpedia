@@ -52,25 +52,55 @@ export function cdnHtmlUrls(paths: readonly CdnHtmlPath[], hosts = cdnHtmlHosts(
  * ne la serve plus périmée. Sans ça, après `revalidatePath`, la première visite
  * qui suit la purge pourrait recevoir l'ancienne version (servie pendant la
  * régénération) et Cloudflare la garderait pour tout son `s-maxage`.
+ * Exportée pour les tests (port, délais).
  */
-async function warm(host: string, path: string): Promise<void> {
-  const port = Number(process.env.PORT ?? 3000);
+export async function warm(
+  host: string,
+  path: string,
+  { port = Number(process.env.PORT ?? 3000), timeoutMs = 15_000, pauseMs = 1500 } = {},
+): Promise<void> {
   for (let i = 0; i < 4; i++) {
-    const state = await new Promise<string | undefined>((resolve) => {
-      const req = request(
-        { host: '127.0.0.1', port, path, method: 'GET', headers: { host }, timeout: 15_000 },
-        (res) => {
-          res.resume();
-          res.on('end', () => resolve(String(res.headers['x-nextjs-cache'] ?? '')));
-        },
-      );
-      req.on('timeout', () => req.destroy());
-      req.on('error', () => resolve(undefined));
-      req.end();
-    });
+    const state = await cacheState(host, path, port, timeoutMs);
     if (state !== 'STALE') return;
-    await new Promise((r) => setTimeout(r, 1500));
+    await new Promise((r) => setTimeout(r, pauseMs));
   }
+}
+
+/**
+ * Un GET local, résolu dans TOUS les cas (R-288) : réponse lue jusqu'au bout,
+ * coupée en plein corps, corps qui cale (le délai détruit la requête), refus
+ * de connexion. Une fois les en-têtes reçus, Node ne signale plus une coupure
+ * que par « error » / « close » de la RÉPONSE : écouter « end » seul laissait
+ * la promesse en attente, et `/api/revalidate` avec.
+ */
+function cacheState(
+  host: string,
+  path: string,
+  port: number,
+  timeoutMs: number,
+): Promise<string | undefined> {
+  return new Promise((resolve) => {
+    let done = false;
+    const settle = (v: string | undefined) => {
+      if (done) return;
+      done = true;
+      resolve(v);
+    };
+    const req = request(
+      { host: '127.0.0.1', port, path, method: 'GET', headers: { host }, timeout: timeoutMs },
+      (res) => {
+        const state = String(res.headers['x-nextjs-cache'] ?? '');
+        res.on('end', () => settle(state));
+        res.on('error', () => settle(undefined));
+        res.on('close', () => settle(res.complete ? state : undefined));
+        res.resume();
+      },
+    );
+    req.on('timeout', () => req.destroy());
+    req.on('error', () => settle(undefined));
+    req.on('close', () => settle(undefined));
+    req.end();
+  });
 }
 
 /**
