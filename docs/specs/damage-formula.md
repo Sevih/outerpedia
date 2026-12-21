@@ -1709,7 +1709,9 @@ CCharacterData.MaxHP (get):
 
 **PV max du boss de world boss** (relu le 21/12/2026, `CHudBossGauge`) :
 `WorldBossMaxHP` = `WorldBossGradeTemplet.MaxHP` du rang COURANT — posé à
-l'ouverture au rang 0 (`GetWorldBossGradeTemplet(league, 0)`), puis à chaque
+l'ouverture sur le premier rang (`GetWorldBossGradeTemplet(league, 0)` : le
+second argument est un CUMUL DE DÉGÂTS, ici 0, et la fonction rend le dernier
+rang dont `MinDamage` ≤ ce cumul), puis à chaque
 passage de rang (`SetBossGaugeLevelUp`, dégâts cumulés) et au changement de
 boss (`SetWorldBossChangeBoss`). La stat `ST_HP` du monstre n'y entre pas :
 au rang SS de la ligue Extreme de Harshna (monstre 4086030), PV max =
