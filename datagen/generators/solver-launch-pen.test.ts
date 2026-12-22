@@ -156,13 +156,17 @@ function engine(
 }
 
 describe.skipIf(!heroes)('kitPen, eePen, kitDmg, eeDmg — parité avec le calculateur', () => {
-  it('même bonus par attaque que le moteur, pour chaque héros', () => {
-    const declared = new Set(Object.keys(data.buffs.buffs));
-    const bad: string[] = [];
-    const seen = { kitPen: 0, eePen: 0, kitDmg: 0, eeDmg: 0, advantage: 0 };
-    for (const [id, hero] of Object.entries(heroes!)) {
+  const declared = new Set(Object.keys(data.buffs.buffs));
+  const compared = Object.entries(heroes ?? {}).filter(([id]) => data.characters.characters[id]);
+  const seen = { kitPen: 0, eePen: 0, kitDmg: 0, eeDmg: 0, advantage: 0 };
+  let done = 0;
+
+  // Un test PAR héros : tous dans un seul, la boucle dépassait le délai sous charge.
+  it.each(compared.map(([id, hero]) => ({ id, hero })))(
+    'même bonus par attaque que le moteur : $id',
+    ({ id, hero }) => {
       const char = data.characters.characters[id];
-      if (!char) continue;
+      const bad: string[] = [];
       const own = ELEMENTS.find((e) => e.key === char.element)!.value;
       for (const boss of [true, false])
         for (const element of ELEMENTS)
@@ -218,8 +222,14 @@ describe.skipIf(!heroes)('kitPen, eePen, kitDmg, eeDmg — parité avec le calcu
                     );
                 }
             }
-    }
-    expect(bad.slice(0, 10)).toEqual([]);
+      done++;
+      expect(bad.slice(0, 10)).toEqual([]);
+    },
+  );
+
+  it('la comparaison a bien porté sur les cinq champs', ({ skip }) => {
+    // Un seul héros choisi par `-t` : le compte ne veut rien dire.
+    if (done < compared.length) skip();
     for (const n of Object.values(seen)) expect(n).toBeGreaterThan(500);
   });
 
