@@ -400,6 +400,26 @@ describe.skipIf(!served && !tables)('boss-targets.json — World Boss et Guild R
     }
   });
 
+  it('non compté : dit pour Drakhan et Dahlia, nulle part ailleurs', () => {
+    const said = Object.values(file.modes).flatMap((m) =>
+      Object.entries(m.bosses as Record<string, BossTarget>).flatMap(([id, b]) =>
+        (b.uncounted ?? []).map((u) => [id, u.element, u.what.en]),
+      ),
+    );
+    const buffs = 'stat buffs on this hero are 70% stronger';
+    const cap = "this hero's damage is capped at 1,000 per turn";
+    expect(said).toEqual([
+      ['4086023', 'CET_DARK', cap],
+      ['4086024', 'CET_DARK', cap],
+      ['4086031', 'CET_FIRE', buffs],
+      ['4086032', undefined, `${buffs} with a Fire hero in the team`],
+      ['4086033', 'CET_FIRE', buffs],
+      ['4086034', undefined, `${buffs} with a Fire hero in the team`],
+      ['4086035', 'CET_FIRE', buffs],
+      ['4086036', undefined, `${buffs} with a Fire hero in the team`],
+    ]);
+  });
+
   it('passifs et geas : même effet que le moteur sur un S1', () => {
     const CLASSES = ['ATTACKER', 'MAGE', 'DEFENDER', 'RANGER', 'PRIEST'];
     const ELEMENTS = ['EARTH', 'WATER', 'FIRE', 'LIGHT', 'DARK'];

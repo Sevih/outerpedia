@@ -64,7 +64,9 @@
  *     `range` : seulement les skills de cette portée ; `when` : relation d'élément du
  *     héros face au boss (un avantage forcé vaut `advantage`) ; `needs` : la case de
  *     `state` n'a de sens qu'avec un membre de cette classe ; `turns` : durée de
- *     l'effet que `state` déclare.
+ *     l'effet que `state` déclare ;
+ *   - `uncounted` (ajout du 22/12/2026) : ce qui change les dégâts du héros concerné
+ *     sans que `passives` sache le dire. Texte à afficher, jamais compté.
  *
  * Écarté : ce qui ne change pas un coup (SPD, DoT, dégâts de break, dégâts reçus)
  * et ce qui ne sert que les attaques de soutien. Un effet ou une condition que
@@ -95,6 +97,7 @@ import { damageBuffRows, type DamageBuffLevel } from '../damage/buffs';
 import { buildDamageTargets } from '../damage/targets';
 import { buildMonsters } from '../extractor/specs/monster';
 import { buildEffectGlossary } from '../lib/effects';
+import { slugEnum } from '../lib/enums';
 import { indexBy, loadTable } from '../lib/tables';
 import { buildEncounters, type DungeonMonster, type DungeonRef } from './encounters';
 import type { SingularityData } from './singularity';
@@ -142,6 +145,12 @@ export interface BossTargetTier {
   exBuff?: string;
 }
 
+export interface BossTargetUncounted {
+  element?: string;
+  class?: string;
+  what: { en: string };
+}
+
 export interface BossTarget {
   element: string;
   enemies: number;
@@ -149,6 +158,7 @@ export interface BossTarget {
   immune?: string[];
   tiers: Record<string, BossTargetTier>;
   passives: BossTargetPassive[];
+  uncounted?: BossTargetUncounted[];
 }
 
 export interface WorldBossTarget extends BossTarget {
@@ -412,18 +422,31 @@ export function projectPassives(
   effectName: (id: string) => string,
   /** `StackCount` d'un buff : plafond de `BT_DMG_KILL_COUNT_STACK`. */
   stackCap: (id: string) => number | undefined = () => undefined,
-): { passives: BossTargetPassive[]; lost: string[] } {
+): { passives: BossTargetPassive[]; lost: string[]; uncounted: BossTargetUncounted[] } {
   // Renfort des stats visibles du boss (§ 14.1), comme le moteur : Ksai double
   // la réduction de son enrage.
   const holder = entries.filter((e) => e.side === 'defender').map((e) => e.buff);
   const passives: BossTargetPassive[] = [];
   const lost: string[] = [];
+  const uncounted: BossTargetUncounted[] = [];
   for (const raw of entries) {
     const e =
       raw.side === 'defender' ? { ...raw, buff: applyStatEnhance([raw.buff], holder)[0] } : raw;
     const effect = effectOf(e);
     if (effect === null) continue;
     const gate = effect && gateOf(e, effectName);
+    if (!effect && e.side === 'attacker' && e.buff.type === 'BT_STAT_BUFF_ENHANCE') {
+      const who = enhanceTarget(e, effectName);
+      if (who) {
+        const { team, ...target } = who;
+        const rate = `${(e.buff.value ?? 0) / 10}%`;
+        uncounted.push({
+          ...target,
+          what: { en: `stat buffs on this hero are ${rate} stronger${team}` },
+        });
+        continue;
+      }
+    }
     if (!effect || !gate) {
       lost.push(`${e.buffId} (${e.buff.type}, ${e.condition ?? 'sans condition'})`);
       continue;
@@ -436,7 +459,22 @@ export function projectPassives(
       ...(stacks !== undefined ? { stacks } : {}),
     });
   }
-  return { passives, lost };
+  return { passives, lost, uncounted };
+}
+
+/** Héros que vise un renfort de buffs de stats ; `undefined` = condition imprévue. */
+function enhanceTarget(
+  e: BossPassiveEntry,
+  effectName: (id: string) => string,
+): { element?: string; class?: string; team: string } | undefined {
+  const { each, element, class: cls, ...rest } = gateOf(e, effectName) ?? { when: 'equal' };
+  if (Object.keys(rest).length) return undefined;
+  const target = { ...(element ? { element } : {}), ...(cls ? { class: cls } : {}) };
+  if (!each) return { ...target, team: '' };
+  // Donné à toute l'équipe par un membre : au-delà d'un, le taux ne serait plus le bon.
+  if (!each.element || each.max !== 1) return undefined;
+  const name = (en as Record<string, string>)[`sys.element.${slugEnum(each.element)}`];
+  return name ? { ...target, team: ` with a ${name} hero in the team` } : undefined;
 }
 
 /**
@@ -527,10 +565,10 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       buffs.buffs,
     );
   /** Passifs du kit et du break ; signale ce que la forme ne sait pas dire. */
-  const passivesOf = (id: string): BossTargetPassive[] => {
+  const passivesOf = (id: string): Pick<BossTarget, 'passives' | 'uncounted'> => {
     const kit = staticBossPassives(id, targets, buffs);
     if (!kit) throw new Error(`boss-targets : boss ${id} sans kit`);
-    const { passives, lost } = project(kit.entries);
+    const { passives, lost, uncounted } = project(kit.entries);
     const { entries } = addedBossPassives(
       targets.targets[id].rage?.breakBuffIds ?? [],
       undefined,
@@ -543,6 +581,19 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
     // Jauge, DoT, vitesse, Chain et Dual Attack : hors du fichier, rien à signaler.
     const unresolved = kit.unresolved.filter(({ buffId }) => {
       const row = buffs.buffs[buffId]?.[0];
+      // Plafond des dégâts reçus par tour (`InitTurnLimitDamage`, total du tour).
+      if (
+        row?.type === 'BT_LIMIT_DMG_TURN' &&
+        row.applyingType === 'OAT_ADD' &&
+        row.conditionType === 'TARGET_ELEMENT'
+      ) {
+        const cap = (row.value ?? 0).toLocaleString('en-US');
+        uncounted.push({
+          element: ELEMENTS[row.conditionValue ?? 0],
+          what: { en: `this hero's damage is capped at ${cap} per turn` },
+        });
+        return false;
+      }
       return (
         !IGNORED_TYPES.test(row?.type ?? '') &&
         row?.stat !== 'ST_SPEED' &&
@@ -551,7 +602,7 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
     });
     for (const what of [...lost, ...unresolved.map((u) => `${u.buffId} : ${u.reason}`)])
       console.warn(`⚠ boss-targets : boss ${id}, passif absent du fichier : ${what}`);
-    return passives;
+    return { passives, ...(uncounted.length ? { uncounted } : {}) };
   };
   const immuneOf = (id: string): Pick<BossTarget, 'immune'> =>
     targets.targets[id].buffImmune?.length ? { immune: [...targets.targets[id].buffImmune!] } : {};
@@ -618,7 +669,6 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       };
     }
 
-    const passives = passivesOf(id);
     const enemies = enemiesOf(ref, spawn);
     if (counted.size !== 1)
       throw new Error(`boss-targets : boss ${id}, buffs permanents différents selon le rang`);
@@ -629,7 +679,7 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       ...(count ? { buffs: count } : {}),
       ...immuneOf(id),
       tiers,
-      passives,
+      ...passivesOf(id),
     };
   }
 
@@ -653,7 +703,7 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       enemies: enemiesOf(ref, spawn),
       ...(count ? { buffs: count } : {}),
       ...immuneOf(spawn.id),
-      passives: passivesOf(spawn.id),
+      ...passivesOf(spawn.id),
     };
   };
 
