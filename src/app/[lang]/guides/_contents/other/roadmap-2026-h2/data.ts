@@ -755,7 +755,7 @@ export const IMPROVEMENT_BLOCKS: ImprovementBlock[] = [
             jp: '次元特異点 — 第2次',
             kr: '차원 특이점 - 2차',
             zh: '次元奇点 — 第2阶段',
-            fr: 'Dimensional Singularity – phase 2',
+            fr: 'Singularité dimensionnelle – phase 2',
             es: 'Singularidad Dimensional – Fase 2',
           },
           {
@@ -781,7 +781,7 @@ export const IMPROVEMENT_BLOCKS: ImprovementBlock[] = [
             jp: 'テルミナス島 改編',
             kr: '멸망의 섬 개편',
             zh: '灭亡之岛 改版',
-            fr: 'Refonte de Terminus Isle',
+            fr: "Refonte de l'Île Terminus",
             es: 'Renovación de Isla Terminus',
           },
           {
@@ -890,7 +890,7 @@ export const IMPROVEMENT_BLOCKS: ImprovementBlock[] = [
             jp: 'モナドゲート 終了',
             kr: '모나드 게이트 종료',
             zh: '单子门关闭',
-            fr: 'Fermeture de Monad Gate',
+            fr: 'Fermeture de la Porte Monad',
             es: 'Cierre de Puerta Monad',
           },
           {
@@ -916,7 +916,7 @@ export const IMPROVEMENT_BLOCKS: ImprovementBlock[] = [
             jp: '冒険者ライセンス 終了',
             kr: '모험 라이선스 종료',
             zh: '冒险执照 关闭',
-            fr: "Fermeture de l'Adventure License",
+            fr: 'Fermeture de la Licence aventure',
             es: 'Cierre de Licencia aventura',
           },
           {
@@ -1229,7 +1229,7 @@ export const MONTHLY_UPDATES: MonthlyUpdate[] = [
         jp: '次元特異点改善',
         kr: '차원 특이점 개선',
         zh: '次元奇点改进',
-        fr: 'Améliorations Dimensional Singularity',
+        fr: 'Améliorations de la Singularité dimensionnelle',
         es: 'Mejoras de Singularidad Dimensional',
       },
       {
@@ -1237,7 +1237,7 @@ export const MONTHLY_UPDATES: MonthlyUpdate[] = [
         jp: 'テルミナス島改編',
         kr: '멸망의 섬 개편',
         zh: '灭亡之岛改版',
-        fr: 'Refonte de Terminus Isle',
+        fr: "Refonte de l'Île Terminus",
         es: 'Renovación de Isla Terminus',
       },
       {
@@ -1315,7 +1315,7 @@ export const MONTHLY_UPDATES: MonthlyUpdate[] = [
         jp: 'モナドゲート終了',
         kr: '모나드 게이트 종료',
         zh: '单子门关闭',
-        fr: 'Fermeture de Monad Gate',
+        fr: 'Fermeture de la Porte Monad',
         es: 'Cierre de Puerta Monad',
       },
     ],
@@ -1339,7 +1339,7 @@ export const MONTHLY_UPDATES: MonthlyUpdate[] = [
         jp: '冒険者ライセンス終了',
         kr: '모험 라이선스 종료',
         zh: '冒险家执照终止',
-        fr: "Fermeture de l'Adventure License",
+        fr: 'Fermeture de la Licence aventure',
         es: 'Cierre de Licencia aventura',
       },
       {

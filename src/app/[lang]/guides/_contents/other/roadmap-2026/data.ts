@@ -102,15 +102,15 @@ export const LABELS = {
     jp: '新PVEコンテンツ: 次元特異点',
     kr: '신규 PVE 콘텐츠: 차원 특이점',
     zh: '新PVE内容：次元奇点',
-    fr: 'Nouveau contenu PVE : Dimensional Singularity',
+    fr: 'Nouveau contenu PVE : Singularité dimensionnelle',
     es: 'Nuevo contenido PvE: Dimension Singularity',
   },
   rta: {
     en: 'RTA (Real-Time Arena)',
     jp: 'RTA（リアルタイムアリーナ）',
-    kr: 'RTA (실시간 아레나)',
+    kr: 'RTA (실시간 대전)',
     zh: 'RTA（实时竞技场）',
-    fr: 'RTA (Real-Time Arena)',
+    fr: 'RTA (Arène en direct)',
     es: 'RTA (Arena en Tiempo Real)',
   },
   demiurgePlans: {
@@ -254,7 +254,7 @@ export const LABELS = {
     jp: '次元特異点',
     kr: '차원 특이점',
     zh: '次元奇点',
-    fr: 'Dimensional Singularity',
+    fr: 'Singularité dimensionnelle',
     es: 'Singularidad Dimensional',
   },
   rtaOverview: {
@@ -587,10 +587,10 @@ export const MONTHLY_UPDATES: MonthlyUpdate[] = [
       },
       {
         en: 'Elemental Tower Light/Dark 100 floor expansion',
-        jp: '属性の塔 光/闇 100階拡張',
-        kr: '속성의 탑 빛/어둠 100층 확장',
+        jp: 'エレメンタルタワー 光/闇 100階拡張',
+        kr: '엘레멘탈 타워 빛/어둠 100층 확장',
         zh: '元素塔光/暗100层扩展',
-        fr: 'Extension du Elemental Tower Light/Dark à 100 étages',
+        fr: 'Extension de la Tour élémentaire Light/Dark à 100 étages',
         es: 'Expansión de 100 pisos de la Elemental Tower Luz/Oscuro',
       },
       {
@@ -724,7 +724,7 @@ export const MONTHLY_UPDATES: MonthlyUpdate[] = [
         jp: '新PVEコンテンツ: 次元特異点',
         kr: '신규 PVE 콘텐츠: 차원 특이점',
         zh: '新PVE内容：次元奇点',
-        fr: 'Nouveau contenu PVE : Dimensional Singularity',
+        fr: 'Nouveau contenu PVE : Singularité dimensionnelle',
         es: 'Nuevo contenido PvE: Dimension Singularity',
       },
       {
@@ -991,7 +991,7 @@ export const NEW_CHARACTERS: NewCharacterData[] = [
       en: 'VS Irregular Monsters char, Many debuffs and debuff number count DMG increase, Fire Type Attacker allies buff',
       jp: 'VS不規則モンスター特化、多数のデバフとデバフ数に応じたダメージ増加、火属性アタッカー味方へのバフ',
       kr: 'VS 불규칙 몬스터 특화, 다수의 디버프 및 디버프 수에 따른 데미지 증가, 화 속성 공격수 아군 버프',
-      zh: '对战异形怪特化角色，多重减益和靠减益数量叠加的伤害加成，火属性攻击型队友增益',
+      zh: '对战异型怪特化角色，多重减益和靠减益数量叠加的伤害加成，火属性攻击型队友增益',
       fr: 'Personnage spécialisé contre les Irregular Monsters, nombreux debuffs avec dégâts augmentés selon le nombre de debuffs, buff aux alliés Attacker Fire',
       es: 'Personaje contra Monstruos Irregulares, muchos debuffs y aumento de daño según el número de debuffs, bono a aliados Atacantes de tipo Fuego',
     },
@@ -1062,7 +1062,7 @@ export const DIMENSION_SINGULARITY_FEATURES: Text[] = [
     jp: 'モナドゲートから観測された特異点',
     kr: '모나드 게이트에서 관측된 특이점',
     zh: '从单子门观测到的奇点',
-    fr: 'Une singularité observée depuis le Monad Gate',
+    fr: 'Une singularité observée depuis la Porte Monad',
     es: 'Una singularidad observada desde la Puerta Monad',
   },
   {

@@ -354,7 +354,7 @@ export const LABELS = {
     jp: '{I-I/Proof of Destiny} — 主にテルミヌス島で入手',
     kr: '{I-I/Proof of Destiny} — 주로 종착지 섬에서 획득',
     zh: '{I-I/Proof of Destiny} — 主要通过终点岛获取',
-    fr: '{I-I/Proof of Destiny} — principalement obtenu via Terminus Isle',
+    fr: "{I-I/Proof of Destiny} — principalement obtenu via l'Île Terminus",
     es: '{I-I/Proof of Destiny} — se obtiene principalmente en Terminus Isle',
   },
   faqMaterialTokenConnection: {
@@ -362,7 +362,7 @@ export const LABELS = {
     jp: '{I-I/Token of Connection} — 主にテルミヌス島で入手',
     kr: '{I-I/Token of Connection} — 주로 종착지 섬에서 획득',
     zh: '{I-I/Token of Connection} — 主要通过终点岛获取',
-    fr: '{I-I/Token of Connection} — principalement obtenu via Terminus Isle',
+    fr: "{I-I/Token of Connection} — principalement obtenu via l'Île Terminus",
     es: '{I-I/Token of Connection} — se obtiene principalmente en Terminus Isle',
   },
 

@@ -126,7 +126,7 @@
         "jp": "飛天の塔100階",
         "kr": "비천의 탑 100층",
         "zh": "飞天之塔100层",
-        "fr": "Skyward Tower 100F",
+        "fr": "Tour Skyward 100F",
         "es": "Torre Skyward 100F"
       },
       "entries": [
@@ -138,7 +138,7 @@
             "jp": "飛天の塔100階クリア。",
             "kr": "비천의 탑 100층 클리어.",
             "zh": "通关飞天之塔100层。",
-            "fr": "Clear le Floor 100 de la Skyward Tower.",
+            "fr": "Clear le Floor 100 de la Tour Skyward.",
             "es": "Completa el piso 100 de la Torre Skyward."
           }
         }

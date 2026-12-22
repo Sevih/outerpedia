@@ -572,7 +572,7 @@ export const LABELS = {
     jp: '特異点活性化は、+{V/gear-max-enhance}かつ再鍛造最大の装備の強化上限を+{V/gear-max-enhance}から+{V/gear-singularity-max-enhance}まで拡張します。次元特異点（モナドゲート）で解放され、装備の強化画面で行います。+{V/gear-max-enhance}までの強化、再鍛造、活性化、昇華、オプション再算定を同じ画面で続けて行えます。',
     kr: '특이점 활성화는 +{V/gear-max-enhance}이며 재련이 최대인 장비의 강화 상한을 +{V/gear-max-enhance}에서 +{V/gear-singularity-max-enhance}까지 확장합니다. 차원 특이점(모나드 게이트)에서 해방되며, 장비 강화 화면에서 수행합니다. +{V/gear-max-enhance} 강화, 재련, 활성화, 승화, 옵션 재산정을 한 화면에서 이어서 진행할 수 있습니다.',
     zh: '奇点激活可将已达到+{V/gear-max-enhance}且重铸已满的装备强化上限从+{V/gear-max-enhance}扩展至+{V/gear-singularity-max-enhance}。通过次元奇点（莫纳德之门）解锁，并在装备强化界面进行：强化至+{V/gear-max-enhance}、重铸、激活、升华与选项重算可在同一界面依次完成。',
-    fr: "La Singularity Ascension étend le cap d'enhancement d'un gear +{V/gear-max-enhance} / max-Reforge de +{V/gear-max-enhance} à +{V/gear-singularity-max-enhance}. Elle se débloque via Dimensional Singularity (Monad Gate) et se fait depuis l'écran d'enhancement du gear, où l'enhancement jusqu'à +{V/gear-max-enhance}, le reforge, l'activation, l'ascension et le recalcul des options s'enchaînent sur un seul écran.",
+    fr: "La Singularity Ascension étend le cap d'enhancement d'un gear +{V/gear-max-enhance} / max-Reforge de +{V/gear-max-enhance} à +{V/gear-singularity-max-enhance}. Elle se débloque via la Singularité dimensionnelle (Porte Monad) et se fait depuis l'écran d'enhancement du gear, où l'enhancement jusqu'à +{V/gear-max-enhance}, le reforge, l'activation, l'ascension et le recalcul des options s'enchaînent sur un seul écran.",
     es: 'La Ascensión de Singularidad extiende el límite de mejora de un gear +{V/gear-max-enhance} / Reforge máximo de +{V/gear-max-enhance} a +{V/gear-singularity-max-enhance}. Se desbloquea a través de Singularidad Dimensional (Puerta Monad) y se realiza en la pantalla de Mejora de Gear, donde mejorar a +{V/gear-max-enhance}, reforzar, activar, ascender y recalcular opciones se realizan todas en una sola pantalla.',
   },
   ascension_prereqTitle: {
@@ -866,7 +866,7 @@ export const LABELS = {
     jp: '特別依頼ステージのドロップ率を上げるモナドゲートの称号を使用しましょう。',
     kr: '특별 의뢰 스테이지의 드롭률을 높이는 모나드 게이트 칭호를 사용하세요. ',
     zh: '使用提高特别委托关卡掉落率的莫纳德之门称号。像',
-    fr: 'Utilisez des titres Monad Gate qui augmentent les drop rates des stages de Demande spéciale. Certains titres, comme ',
+    fr: 'Utilisez des titres de la Porte Monad qui augmentent les drop rates des stages de Demande spéciale. Certains titres, comme ',
     es: 'Usa títulos de Puerta Monad que aumenten las tasas de drop en las etapas de Encargo Especial. Algunos títulos, como ',
   },
   obtaining_dropRateText_after: {
@@ -1201,11 +1201,11 @@ export const LABELS = {
   },
   presets_intro: {
     en: 'A preset saves a gear loadout so you can put it back on in one step. It is the easiest way to keep one build per content (Guild Raid, Joint Challenge, Arena…) without rebuilding a hero by hand every time.',
-    jp: 'プリセットは装備構成を保存し、まとめて装着し直せる機能です。コンテンツごと（ギルドレイド、共同作戦、アリーナ…）に編成を用意しておけば、毎回手作業で装備を組み直す必要がありません。',
-    kr: '프리셋은 장비 구성을 저장해 한 번에 다시 장착할 수 있게 해 줍니다. 콘텐츠별(길드 레이드, 합동 챌린지, 아레나…)로 빌드를 하나씩 유지하면서 매번 손으로 장비를 다시 맞출 필요가 없습니다.',
-    zh: '装备预设可以保存一套装备构成，之后一键重新配戴。为每个玩法（公会突袭、联合挑战、竞技场……）各保留一套配装，就不必每次手动重新搭配。',
-    fr: "Un preset enregistre une tenue pour la remettre en une seule fois. C'est le moyen le plus simple de garder un build par contenu (Guild Raid, Joint Challenge, Arena…) sans rééquiper un Héros à la main à chaque fois.",
-    es: 'Un preset guarda un conjunto de gear para volver a equiparlo de una vez. Es la forma más sencilla de mantener un build por contenido (Guild Raid, Desafío conjunto, Arena…) sin reequipar a mano a un héroe cada vez.',
+    jp: 'プリセットは装備構成を保存し、まとめて装着し直せる機能です。コンテンツごと（ギルド連合戦、共同作戦、アリーナ…）に編成を用意しておけば、毎回手作業で装備を組み直す必要がありません。',
+    kr: '프리셋은 장비 구성을 저장해 한 번에 다시 장착할 수 있게 해 줍니다. 콘텐츠별(길드 연합전, 합동 챌린지, 결투장…)로 빌드를 하나씩 유지하면서 매번 손으로 장비를 다시 맞출 필요가 없습니다.',
+    zh: '装备预设可以保存一套装备构成，之后一键重新配戴。为每个玩法（公会联合战、联合挑战、竞技场……）各保留一套配装，就不必每次手动重新搭配。',
+    fr: "Un preset enregistre une tenue pour la remettre en une seule fois. C'est le moyen le plus simple de garder un build par contenu (Raid de guilde, Défi commun, Arène…) sans rééquiper un Héros à la main à chaque fois.",
+    es: 'Un preset guarda un conjunto de gear para volver a equiparlo de una vez. Es la forma más sencilla de mantener un build por contenido (Incursión de Gremio, Desafío conjunto, Arena…) sin reequipar a mano a un héroe cada vez.',
   },
   presets_whatTitle: {
     en: 'How presets work',

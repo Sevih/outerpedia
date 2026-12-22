@@ -13,10 +13,10 @@ import type { LocalizedText } from '@contracts';
 export const LABELS = {
   intro: {
     en: "This guide organizes your income into Daily, Weekly, and Monthly sources. Use the Advanced rank adjustments (Arena, Guild Raid, World Boss) to match your account—totals and the date projection update instantly. Event/seasonal rewards are listed separately and aren't counted in the totals.",
-    jp: 'このガイドでは収入を日次、週次、月次に分類しています。詳細設定（アリーナ、ギルドレイド、ワールドボス）でアカウントに合わせると、合計と日付予測が即座に更新されます。イベント/シーズン報酬は別途記載され、合計には含まれません。',
-    kr: '이 가이드는 수입을 일간, 주간, 월간으로 분류합니다. 고급 랭크 설정(아레나, 길드 레이드, 월드 보스)을 조정하면 합계와 날짜 예측이 즉시 업데이트됩니다. 이벤트/시즌 보상은 별도로 표시되며 합계에 포함되지 않습니다.',
-    zh: '本指南将收入分为日常、每周和每月来源。使用高级排名设置（竞技场、公会副本、世界Boss）来匹配您的账号——总计和日期预测会即时更新。活动/季节奖励单独列出，不计入总计。',
-    fr: "Ce guide organise vos revenus en sources Daily, Weekly et Monthly. Utilisez les ajustements de rank avancés (Arena, Guild Raid, World Boss) pour les adapter à votre compte. Les totaux et la projection de date se mettent à jour instantanément. Les récompenses d'event/seasonal sont listées à part et ne sont pas comptées dans les totaux.",
+    jp: 'このガイドでは収入を日次、週次、月次に分類しています。詳細設定（アリーナ、ギルド連合戦、ワールドボス）でアカウントに合わせると、合計と日付予測が即座に更新されます。イベント/シーズン報酬は別途記載され、合計には含まれません。',
+    kr: '이 가이드는 수입을 일간, 주간, 월간으로 분류합니다. 고급 랭크 설정(결투장, 길드 연합전, 월드 보스)을 조정하면 합계와 날짜 예측이 즉시 업데이트됩니다. 이벤트/시즌 보상은 별도로 표시되며 합계에 포함되지 않습니다.',
+    zh: '本指南将收入分为日常、每周和每月来源。使用高级排名设置（竞技场、公会联合战、世界首领）来匹配您的账号——总计和日期预测会即时更新。活动/季节奖励单独列出，不计入总计。',
+    fr: "Ce guide organise vos revenus en sources Daily, Weekly et Monthly. Utilisez les ajustements de rank avancés (Arène, Raid de guilde, Boss mondial) pour les adapter à votre compte. Les totaux et la projection de date se mettent à jour instantanément. Les récompenses d'event/seasonal sont listées à part et ne sont pas comptées dans les totaux.",
     es: 'Esta guía organiza tus ingresos en fuentes Diarias, Semanales y Mensuales. Usa los ajustes de rango Avanzado (Arena, Incu. Gremio, Jefe mundial) para que coincidan con tu cuenta: los totales y la proyección de fecha se actualizan al instante. Las recompensas de eventos/temporada se listan por separado y no se incluyen en los totales.',
   },
 
@@ -79,9 +79,9 @@ export const LABELS = {
   arena: {
     en: 'Arena',
     jp: 'アリーナ',
-    kr: '아레나',
+    kr: '결투장',
     zh: '竞技场',
-    fr: 'Arena',
+    fr: 'Arène',
     es: 'Arena',
   },
   guild: {
@@ -97,7 +97,7 @@ export const LABELS = {
     jp: '特異点',
     kr: '특이점',
     zh: '奇点',
-    fr: 'Singularity',
+    fr: 'Singularité',
     es: 'Singularidad',
   },
   tableDaily: {
@@ -326,9 +326,9 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
   'daily.arena': {
     en: 'Daily Arena',
     jp: 'デイリーアリーナ',
-    kr: '일일 아레나',
+    kr: '일일 결투장',
     zh: '每日竞技场',
-    fr: 'Daily Arena',
+    fr: 'Arène quotidienne',
     es: 'Arena diaria',
   },
   'daily.freePack': {
@@ -366,9 +366,9 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
   'weekly.arena': {
     en: 'Weekly Arena Ranking',
     jp: 'ウィークリーアリーナランキング',
-    kr: '주간 아레나 랭킹',
+    kr: '주간 결투장 랭킹',
     zh: '每周竞技场排名',
-    fr: 'Classement Arena Hebdomadaire',
+    fr: 'Classement Arène Hebdomadaire',
     es: 'Clasificación de Arena semanal',
   },
   'weekly.missions': {
@@ -392,7 +392,7 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
     jp: '次元特異点 ウィークリーミッション',
     kr: '차원 특이점 주간 미션',
     zh: '次元奇点每周任务',
-    fr: 'Missions Hebdomadaires Dimensional Singularity',
+    fr: 'Missions Hebdomadaires de la Singularité dimensionnelle',
     es: 'Misiones semanales de Singularidad Dimensional',
   },
   'monthly.freePack': {
@@ -408,7 +408,7 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
     jp: '飛天の塔',
     kr: '비천의 탑',
     zh: '飞天之塔',
-    fr: 'Skyward Tower',
+    fr: 'Tour Skyward',
     es: 'Torre Skyward',
   },
   'monthly.checkin': {
@@ -437,18 +437,18 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
   },
   'monthly.guildRaid': {
     en: 'Guild Raid Ranking Reward',
-    jp: 'ギルドレイドランキング報酬',
-    kr: '길드 레이드 랭킹 보상',
-    zh: '公会副本排名奖励',
-    fr: 'Récompense de Classement Guild Raid',
+    jp: 'ギルド連合戦ランキング報酬',
+    kr: '길드 연합전 랭킹 보상',
+    zh: '公会联合战排名奖励',
+    fr: 'Récompense de Classement Raid de guilde',
     es: 'Recompensa de clasificación de Incu. Gremio',
   },
   'monthly.worldBoss': {
     en: 'World Boss Ranking Reward',
     jp: 'ワールドボスランキング報酬',
     kr: '월드 보스 랭킹 보상',
-    zh: '世界Boss排名奖励',
-    fr: 'Récompense de Classement World Boss',
+    zh: '世界首领排名奖励',
+    fr: 'Récompense de Classement Boss mondial',
     es: 'Recompensa de clasificación del Boss mundial',
   },
   'daily.singularityRanking': {
@@ -456,7 +456,7 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
     jp: '次元特異点 デイリーランキング (水〜日)',
     kr: '차원 특이점 일일 랭킹 (수~일)',
     zh: '次元奇点每日排名 (周三~周日)',
-    fr: 'Classement Quotidien Dimensional Singularity (Mer-Dim)',
+    fr: 'Classement Quotidien de la Singularité dimensionnelle (Mer-Dim)',
     es: 'Clasificación diaria de Singularidad Dimensional (miércoles-domingo)',
   },
 };

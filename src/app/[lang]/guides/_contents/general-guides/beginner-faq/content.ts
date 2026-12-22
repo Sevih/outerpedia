@@ -428,8 +428,8 @@ export const LABELS = {
     jp: '{L/飛天の塔|/guides/skyward-tower}は毎月リセットされます。できるだけ高い階層を目指しましょう。',
     kr: '{L/비천의 탑|/guides/skyward-tower}은 매월 리셋됩니다. 최대한 높은 층까지 올라가세요.',
     zh: '{L/飞天之塔|/guides/skyward-tower}每月重置，尽可能爬到更高层。',
-    fr: 'La {L/Skyward Tower|/guides/skyward-tower} se réinitialise tous les mois ; essayez de monter le plus haut possible.',
-    es: '{L/Skyward Tower|/guides/skyward-tower} se reinicia mensualmente, intenta llegar lo más alto posible.',
+    fr: 'La {L/Tour Skyward|/guides/skyward-tower} se réinitialise tous les mois ; essayez de monter le plus haut possible.',
+    es: 'La {L/Torre Skyward|/guides/skyward-tower} se reinicia mensualmente, intenta llegar lo más alto posible.',
   },
 
   /* ═══ Gear & Equipment ═══ */
@@ -444,9 +444,9 @@ export const LABELS = {
   gearSourceDesc: {
     en: "Guide Quests, Mirsha Settlement Support, permanent Event Dungeons and Skyward Tower will sort this out while levelling, along with the Challenge! Special Request missions' 6-star legendary gear. When enough Survey Hub or Arena currency is available, these can also offer solid 6-star gear. Farming for gear isn't a big focus until you have cleared Stage 10 on the Special Request bosses, so they can only drop 6-star gear.",
     jp: 'ガイドクエスト、メルシャ集落支援、常設イベントダンジョン、飛天の塔がレベリング中の装備を提供してくれます。また、挑戦! 特別依頼ミッションの6つ星レジェンダリー装備も入手できます。十分なサーベイハブやアリーナの通貨が貯まったら、これらも良い6つ星装備を提供してくれます。装備ファームは、特別依頼ボスのステージ10をクリアして6つ星装備のみがドロップするようになるまでは、大きな焦点ではありません。',
-    kr: '가이드 퀘스트, 메르샤 정착지 지원, 상설 이벤트 던전, 비천의 탑이 레벨링 중 장비를 제공합니다. 또한 도전! 특별의뢰 미션의 6성 레전더리 장비도 얻을 수 있습니다. 충분한 서베이 허브나 아레나 화폐가 모이면 이곳에서도 좋은 6성 장비를 얻을 수 있습니다. 장비 파밍은 특별 의뢰 보스의 스테이지 10을 클리어해서 6성 장비만 드롭되기 전까지는 큰 초점이 아닙니다.',
+    kr: '가이드 퀘스트, 메르샤 정착지 지원, 상설 이벤트 던전, 비천의 탑이 레벨링 중 장비를 제공합니다. 또한 도전! 특별의뢰 미션의 6성 레전더리 장비도 얻을 수 있습니다. 충분한 서베이 허브나 결투장 화폐가 모이면 이곳에서도 좋은 6성 장비를 얻을 수 있습니다. 장비 파밍은 특별 의뢰 보스의 스테이지 10을 클리어해서 6성 장비만 드롭되기 전까지는 큰 초점이 아닙니다.',
     zh: '引导任务、弥乐沙定居地支援、常驻活动副本和飞天之塔会在升级过程中提供装备，还有挑战！特别委托任务的6星传说装备。当积累足够的调查站或竞技场货币时，也能获得不错的6星装备。在特别委托BOSS的第10关通关、只掉落6星装备之前，装备刷取不是主要重点。',
-    fr: "Les Guide Quests, le Mirsha Settlement Support, les Event Dungeons permanents et la Skyward Tower vous fourniront de l'équipement pendant le leveling, tout comme les récompenses 6 étoiles légendaires des missions Défi ! Demande spéciale. Avec assez de monnaie du Survey Hub ou de l'Arène, vous obtiendrez aussi du bon équipement 6 étoiles. Le farm d'équipement n'est pas une priorité tant que vous n'avez pas clear le Stage 10 des bosses de Demande spéciale, afin qu'ils ne droppent que de l'équipement 6 étoiles.",
+    fr: "Les Guide Quests, le Mirsha Settlement Support, les Event Dungeons permanents et la Tour Skyward vous fourniront de l'équipement pendant le leveling, tout comme les récompenses 6 étoiles légendaires des missions Défi ! Demande spéciale. Avec assez de monnaie du Survey Hub ou de l'Arène, vous obtiendrez aussi du bon équipement 6 étoiles. Le farm d'équipement n'est pas une priorité tant que vous n'avez pas clear le Stage 10 des bosses de Demande spéciale, afin qu'ils ne droppent que de l'équipement 6 étoiles.",
     es: 'Las Misiones Guía, el Soporte del Asentamiento Mirsha, las mazmorras de evento permanentes y la Torre Skyward se encargarán de esto mientras subes de nivel, junto con el equipo legendario de 6 estrellas de las misiones ¡Desafío! Encargo Especial. Cuando tengas suficiente moneda de Survey Hub o de Arena, estos también pueden ofrecer equipo sólido de 6 estrellas. Farmear equipo no es un gran foco hasta que hayas completado la Etapa 10 en los jefes de Encargo Especial, ya que solo así pueden soltar equipo de 6 estrellas.',
   },
   gearDimensionalSupply: {
@@ -536,7 +536,7 @@ export const LABELS = {
     jp: 'ヒーローの専用装備は信頼度レベル10で入手できます。ギフトは基地のブラックマーケット探検で入手でき、デイリー入場制限のあるストーリーボスステージでファームできます。イレギュラー殲滅作戦：追跡オペレーションでもボスクリア時にギフトが手に入ります。特定のイベントで誓いの決意を入手して、信頼度を即座に最大にすることもできます。',
     kr: '영웅의 전용 장비는 신뢰도 레벨 10에서 획득합니다. 선물은 기지의 블랙마켓 탐험에서 얻을 수 있고, 일일 입장 제한이 있는 스토리 보스 스테이지에서 파밍할 수 있습니다. 이레귤러 섬멸 작전: 추적 오퍼레이션에서도 보스 클리어 시 선물을 얻을 수 있습니다. 특정 이벤트에서 맹세의 결의를 얻어 신뢰도를 즉시 최대로 올릴 수도 있습니다.',
     zh: '英雄的专属装备在信赖度10级时获得。礼物可以从基地的黑市探险获得，也可以在有每日入场限制的故事BOSS关卡刷取。异常歼灭作战：追击行动中击败BOSS也能获得礼物。某些活动可以获得誓约决心，立即将信赖度提升到满级。',
-    fr: "L'Exclusive Equipment des Héros s'obtient en atteignant le niveau d'Affinity 10. Les cadeaux peuvent être obtenus via la Black Market Expedition dans la base, et farmés dans les stages Story Boss avec une limité d'entrée quotidienne. Irregular Extermination: Pursuit Operations donné aussi des cadeaux lors du clear des bosses. Vous pouvez obtenir un Oath of Determination via certains événements pour maxer l'Affinity instantanément.",
+    fr: "L'Exclusive Equipment des Héros s'obtient en atteignant le niveau d'Affinity 10. Les cadeaux peuvent être obtenus via la Black Market Expedition dans la base, et farmés dans les stages Story Boss avec une limité d'entrée quotidienne. Le Projet d'extermination Irregular (Opérations de poursuite) donne aussi des cadeaux lors du clear des bosses. Vous pouvez obtenir un Oath of Determination via certains événements pour maxer l'Affinity instantanément.",
     es: 'El Equipo Exclusivo de los héroes se obtiene al alcanzar el nivel 10 de Afinidad. Los regalos se pueden obtener mediante la Expedición del Mercado Negro en la base, y se pueden farmear en las etapas de jefes de Historia marcadas con un límite diario de entradas. El Proyecto de Exterminio Irregular: Op. persecución también otorga regalos al derrotar jefes. Puedes conseguir un Juramento de Determinación para maximizar instantáneamente la Afinidad mediante ciertos eventos.',
   },
   talismansAndCharms: {
@@ -552,7 +552,7 @@ export const LABELS = {
     jp: '飛天の塔がタリスマンの主な入手源です。サーベイハブとスターメモリーのショップでは毎月1つの6つ星選択ボックスを提供しています。次元物資召喚では、メインオプションが固定された6つ星タリスマン選択ボックスが排出されることがあります。挑戦! 特別依頼ミッションからも6つ星タリスマンを6個入手できます。',
     kr: '비천의 탑이 탈리스만의 주요 획득처입니다. 서베이 허브와 별의 기억 상점에서는 매월 6성 선택 상자 1개를 제공합니다. 차원 물자 호출에서는 메인 옵션이 고정된 6성 탈리스만 선택 상자가 나올 수 있습니다. 도전! 특별의뢰 미션에서도 6성 탈리스만 6개를 얻을 수 있습니다.',
     zh: '飞天之塔是护符的主要来源。调查站和星之记忆商店每月提供一个6星选择箱。次元物资召唤可能掉落主属性固定的6星护符选择箱。挑战！特别委托任务还能获得6个6星护符。',
-    fr: 'La Skyward Tower est la source principale de Talismans. Les boutiques Survey Hub et Star Memory offrent un coffre de sélection 6 étoiles par mois. La Dimensional Supply peut donner des coffres de sélection de Talisman 6 étoiles au stat principal fixe. Vous obtenez aussi six Talismans 6 étoiles via les missions Défi ! Demande spéciale.',
+    fr: 'La Tour Skyward est la source principale de Talismans. Les boutiques Survey Hub et Star Memory offrent un coffre de sélection 6 étoiles par mois. La Dimensional Supply peut donner des coffres de sélection de Talisman 6 étoiles au stat principal fixe. Vous obtenez aussi six Talismans 6 étoiles via les missions Défi ! Demande spéciale.',
     es: 'La Torre Skyward es la fuente principal de Talismanes. Las tiendas del Survey Hub y Star Memory ofrecen un Cofre de Selección de 6 estrellas por mes. El Dimensional Supply puede soltar Cofres de Selección de Talismanes de 6 estrellas con una estadística principal fija. También conseguirás seis Talismanes de 6 estrellas de las misiones ¡Desafío! del Encargo Especial.',
   },
   chaosGear: {
@@ -764,11 +764,11 @@ export const LABELS = {
   },
   limitBreakDesc: {
     en: '{I-I/Limit Break Memory} and {I-I/High-Precision Chip} are mainly obtained from {L/Dimensional Singularity|/guides/dimensional-singularity}. This is a high difficulty game mode, unlocked by clearing Origin Story Season 2 Normal, Area 5.',
-    jp: '{I-I/Limit Break Memory}と{I-I/High-Precision Chip}は主に{L/Dimensional Singularity|/guides/dimensional-singularity}から入手します。高難度コンテンツで、オリジンストーリー シーズン2 ノーマルのエリア5をクリアすると開放されます。',
-    kr: '{I-I/Limit Break Memory}와 {I-I/High-Precision Chip}은 주로 {L/Dimensional Singularity|/guides/dimensional-singularity}에서 얻습니다. 고난도 콘텐츠로, 오리진 스토리 시즌 2 노말 5지역을 클리어하면 해금됩니다.',
-    zh: '{I-I/Limit Break Memory}和{I-I/High-Precision Chip}主要来自{L/Dimensional Singularity|/guides/dimensional-singularity}。这是高难度玩法，需要通关起源剧情第二季普通难度第5区域后解锁。',
-    fr: "{I-I/Limit Break Memory} et {I-I/High-Precision Chip} s'obtiennent principalement dans la {L/Dimensional Singularity|/guides/dimensional-singularity}. C'est un mode de haute difficulté, débloqué en clear l'Area 5 de la saison 2 de l'Histoire d'origine en Normal.",
-    es: '{I-I/Limit Break Memory} y {I-I/High-Precision Chip} se obtienen principalmente de {L/Dimensional Singularity|/guides/dimensional-singularity}. Este es un modo de juego de alta dificultad, que se desbloquea al completar Origin Story Season 2 Normal, Area 5.',
+    jp: '{I-I/Limit Break Memory}と{I-I/High-Precision Chip}は主に{L/次元特異点|/guides/dimensional-singularity}から入手します。高難度コンテンツで、オリジンストーリー シーズン2 ノーマルのエリア5をクリアすると開放されます。',
+    kr: '{I-I/Limit Break Memory}와 {I-I/High-Precision Chip}은 주로 {L/차원 특이점|/guides/dimensional-singularity}에서 얻습니다. 고난도 콘텐츠로, 오리진 스토리 시즌 2 노말 5지역을 클리어하면 해금됩니다.',
+    zh: '{I-I/Limit Break Memory}和{I-I/High-Precision Chip}主要来自{L/次元奇点|/guides/dimensional-singularity}。这是高难度玩法，需要通关起源剧情第二季普通难度第5区域后解锁。',
+    fr: "{I-I/Limit Break Memory} et {I-I/High-Precision Chip} s'obtiennent principalement dans la {L/Singularité dimensionnelle|/guides/dimensional-singularity}. C'est un mode de haute difficulté, débloqué en clear l'Area 5 de la saison 2 de l'Histoire d'origine en Normal.",
+    es: '{I-I/Limit Break Memory} y {I-I/High-Precision Chip} se obtienen principalmente de la {L/Singularidad Dimensional|/guides/dimensional-singularity}. Este es un modo de juego de alta dificultad, que se desbloquea al completar la temporada 2 de Historia de Origen en Normal, Area 5.',
   },
   skillManualsFirst: {
     en: 'Where do I use skill manuals first?',
@@ -938,10 +938,10 @@ export const LABELS = {
   },
   guildDesc: {
     en: 'It is a source of weekly skill manuals, and you can get hero pieces for Aer, Ame, Dahlia, Drakhan and Epsilon through it. Look for a guild with a level 5 guild shop. The monthly Guild Raid is also an important source of gems and ether.',
-    jp: '週間スキルマニュアルの入手源であり、Aer、Ame、Dahlia、Drakhan、Epsilonのヒーローピースも入手できます。レベル5のギルドショップを持つギルドを探しましょう。月間ギルドレイドもジェムとエーテルの重要な入手源です。',
-    kr: '주간 스킬 매뉴얼 획득처이며, Aer, Ame, Dahlia, Drakhan, Epsilon의 영웅 피스도 얻을 수 있습니다. 레벨 5 길드 상점을 가진 길드를 찾으세요. 월간 길드 레이드도 젬과 에테르의 중요한 획득처입니다.',
-    zh: '是每周技能教材的来源，还能获得Aer、Ame、Dahlia、Drakhan、Epsilon的英雄碎片。找一个有5级公会商店的公会。每月公会副本也是宝石和以太的重要来源。',
-    fr: "C'est une source de Skill Manuals hebdomadaires, et vous pouvez y obtenir des hero pièces pour Aer, Ame, Dahlia, Drakhan et Epsilon. Cherchez une guilde avec un Guild Shop niveau 5. Le Guild Raid mensuel est aussi une source importante de gems et d'Ether.",
+    jp: '週間スキルマニュアルの入手源であり、Aer、Ame、Dahlia、Drakhan、Epsilonのヒーローピースも入手できます。レベル5のギルドショップを持つギルドを探しましょう。月間ギルド連合戦もジェムとエーテルの重要な入手源です。',
+    kr: '주간 스킬 매뉴얼 획득처이며, Aer, Ame, Dahlia, Drakhan, Epsilon의 영웅 피스도 얻을 수 있습니다. 레벨 5 길드 상점을 가진 길드를 찾으세요. 월간 길드 연합전도 젬과 에테르의 중요한 획득처입니다.',
+    zh: '是每周技能教材的来源，还能获得Aer、Ame、Dahlia、Drakhan、Epsilon的英雄碎片。找一个有5级公会商店的公会。每月公会联合战也是宝石和以太的重要来源。',
+    fr: "C'est une source de Skill Manuals hebdomadaires, et vous pouvez y obtenir des hero pièces pour Aer, Ame, Dahlia, Drakhan et Epsilon. Cherchez une guilde avec un Guild Shop niveau 5. Le Raid de guilde mensuel est aussi une source importante de gems et d'Ether.",
     es: 'Es una fuente de manuales de skill semanales, y puedes conseguir piezas de héroe para Aer, Ame, Dahlia, Drakhan y Epsilon a través de él. Busca un gremio con una tienda de gremio de nivel 5. El Incu. Gremio mensual también es una fuente importante de gemas y éter.',
   },
 
@@ -1015,7 +1015,7 @@ export const LABELS = {
     jp: '{S/ATK}を0にするボス（飛天の塔ハードのシチフジャの影など）に対して：{P/Delta}は通常通りダメージを与えられます。{P/Demiurge Stella}のダメージは一桁まで減少します。',
     kr: '{S/ATK}를 0으로 만드는 보스(비천의 탑 하드의 시치후자의 그림자 등)에 대해: {P/Delta}는 정상적으로 데미지를 줄 수 있습니다. {P/Demiurge Stella}의 데미지는 한 자릿수까지 감소합니다.',
     zh: '对于将{S/ATK}设为0的BOSS（如飞天之塔困难的七伏影）：{P/Delta}可以正常造成伤害。{P/Demiurge Stella}的伤害会降到个位数。',
-    fr: "Contre les bosses qui mettent votre {S/ATK} à 0 (comme Shichifuja's Shadow dans Skyward Tower Hard) : {P/Delta} peut infliger des dégâts normalement. Les dégâts de {P/Demiurge Stella} tombent à un chiffre.",
+    fr: "Contre les bosses qui mettent votre {S/ATK} à 0 (comme Shichifuja's Shadow dans la Tour Skyward Difficile) : {P/Delta} peut infliger des dégâts normalement. Les dégâts de {P/Demiurge Stella} tombent à un chiffre.",
     es: 'Contra jefes que ponen tu {S/ATK} en 0 (como la Sombra de Shichifuja en Torre Skyward Difícil): {P/Delta} puede infligir daño normalmente. El daño de {P/Demiurge Stella} se reducirá a un solo dígito.',
   },
 } as const satisfies Record<string, LocalizedText>;

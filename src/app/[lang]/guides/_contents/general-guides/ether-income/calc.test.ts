@@ -110,7 +110,7 @@ describe('etherProjection — en jours UTC, le jour en cours compté', () => {
 describe('World Boss — la tâche dit « récompense du jour », le guide le nom seul', () => {
   const TASK: Record<Lang, string> = {
     en: 'World Boss (daily reward)',
-    fr: 'World Boss (récompense du jour)',
+    fr: 'Boss mondial (récompense du jour)',
     es: 'Jefe Mundial (recompensa diaria)',
     jp: 'ワールドボス (日次報酬)',
     kr: '월드 보스 (일일 보상)',
@@ -118,7 +118,7 @@ describe('World Boss — la tâche dit « récompense du jour », le guide le no
   };
   const MODE: Record<Lang, string> = {
     en: 'World Boss',
-    fr: 'World Boss',
+    fr: 'Boss mondial',
     es: 'Jefe Mundial',
     jp: 'ワールドボス',
     kr: '월드 보스',

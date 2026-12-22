@@ -189,7 +189,7 @@ export const LABELS = {
     jp: '限界突破因子は次元特異点で以下の交換の流れで入手できます：',
     kr: '한계 돌파 인자는 차원 특이점에서 다음과 같은 교환 순서로 획득합니다:',
     zh: '极限突破因子可在次元奇点通过以下兑换流程获得：',
-    fr: "Les Limit Break Factors s'obtiennent via Dimensional Singularity dans la chaîne d'échanges suivante :",
+    fr: "Les Limit Break Factors s'obtiennent via la Singularité dimensionnelle dans la chaîne d'échanges suivante :",
     es: 'Los Factores de Limit Break se obtienen de la Singularidad Dimensional mediante la siguiente cadena de intercambio:',
   },
   limitBreakChainElementChoice: {
@@ -433,8 +433,8 @@ export const LABELS = {
     jp: 'これらの素材は主にイレギュラー討伐とイベントで入手できます。',
     kr: '이러한 재료는 주로 이레귤러 토벌과 이벤트에서 얻을 수 있습니다.',
     zh: '这些材料主要通过异形讨伐和活动获得。',
-    fr: 'Ces matériaux s’obtiennent principalement via Irregular Extermination et les events.',
-    es: 'Esos materiales se obtienen principalmente mediante Exterminio Irregular y eventos.',
+    fr: "Ces matériaux s’obtiennent principalement via le Projet d'extermination Irregular et les events.",
+    es: 'Esos materiales se obtienen principalmente mediante el Proyecto de Exterminio Irregular y eventos.',
   },
   gemsTitle: { en: 'Gems', jp: 'ジェム', kr: '보석', zh: '宝石', fr: 'Gems', es: 'Gemas' },
   gemsDesc1: {

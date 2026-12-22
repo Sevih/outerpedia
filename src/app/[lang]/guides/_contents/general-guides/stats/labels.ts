@@ -1306,7 +1306,7 @@ export const LABELS = {
   sm_arena_title: {
     en: 'Arena Field Skills',
     jp: 'アリーナフィールドスキル',
-    kr: '아레나 필드 스킬',
+    kr: '결투장 필드 스킬',
     zh: '竞技场场地技能',
     fr: 'Arena Field Skills',
     es: 'Field Skills de Arena',
@@ -1314,7 +1314,7 @@ export const LABELS = {
   sm_arena_intro: {
     en: 'In arena, field skills are applied. These change every season — here is an example:',
     jp: 'アリーナではフィールドスキルが適用されます。これらはシーズンごとに変わります — 以下は一例です：',
-    kr: '아레나에서는 필드 스킬이 적용됩니다. 이것들은 시즌마다 바뀝니다 — 다음은 예시입니다:',
+    kr: '결투장에서는 필드 스킬이 적용됩니다. 이것들은 시즌마다 바뀝니다 — 다음은 예시입니다:',
     zh: '竞技场有场地技能生效。这些每赛季更换——以下为示例：',
     fr: 'En arène, des field skills sont appliquées. Elles changent à chaque saison — voici un exemple :',
     es: 'En arena, se aplican field skills. Estas cambian cada temporada — aquí hay un ejemplo:',

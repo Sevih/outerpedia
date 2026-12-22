@@ -12,12 +12,12 @@
     "jp": "冒険者ライセンスの昇級チャレンジ「モナド エヴァ」攻略 — 昇級戦のギミックと対策、おすすめヒーローと編成を紹介。",
     "kr": "모험 라이선스 승급 챌린지 모나드 에바 공략 — 승급전 기믹과 대처법, 추천 영웅과 팀 편성을 정리했습니다.",
     "zh": "冒险许可证·晋升挑战：单子 艾娃攻略 — 晋升战机制与应对思路、推荐角色与队伍编成。",
-    "fr": "Guide Promotion Challenge (Adventure License) : Monade Eva — mécaniques du combat de promotion, héros recommandés et compositions d'équipe.",
+    "fr": "Guide Défi de promotion (Licence aventure) : Monade Eva — mécaniques du combat de promotion, héros recommandés et compositions d'équipe.",
     "es": "Guía del Desafío de ascenso (Licencia aventura): Monad Eva — mecánicas del combate, héroes recomendados y composiciones de equipo."
   },
   "icon": "T_Licence_2000084_Lock",
   "author": "Sevih",
-  "updated": "2026-10-05",
+  "updated": "2026-12-22",
   "hidden": true,
   "bossId": "50000008",
   "group": "adventure_challenge:70600104"

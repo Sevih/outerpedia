@@ -61,7 +61,7 @@ export const LABELS = {
     jp: 'ターミナルアイル',
     kr: '터미널 아일',
     zh: '终点岛',
-    fr: 'Terminus Isle',
+    fr: 'Île Terminus',
     es: 'Terminus Isle',
   },
   cost_terminusIsle: {
@@ -77,7 +77,7 @@ export const LABELS = {
     jp: '報酬多数、特に{I-I/Effectium}、{I-I/Proof of Destiny}、{I-I/Token of Connection}、{I-I/Special Recruitment Ticket (Event)}。\nテルミナス島探査応援パック購入済みの場合、20{I-I/Stamina}で2回実行可能。',
     kr: '다양한 보상, 특히 {I-I/Effectium}, {I-I/Proof of Destiny}, {I-I/Token of Connection}, {I-I/Special Recruitment Ticket (Event)}.\n멸망의 섬 탐사 지원팩 구매 시 20{I-I/Stamina}씩 2회 실행 가능.',
     zh: '奖励丰富，最重要的有{I-I/Effectium}、{I-I/Proof of Destiny}、{I-I/Token of Connection}和{I-I/Special Recruitment Ticket (Event)}。\n购买灭亡之岛探索支援包后，可以每次20{I-I/Stamina}运行两次。',
-    fr: 'Récompenses variées, notamment {I-I/Effectium}, {I-I/Proof of Destiny}, {I-I/Token of Connection} et {I-I/Special Recruitment Ticket (Event)}.\nSi vous avez acheté le Terminus Isle Exploration Support Pack, vous pouvez le lancer deux fois pour 20 {I-I/Stamina} chacun.',
+    fr: "Récompenses variées, notamment {I-I/Effectium}, {I-I/Proof of Destiny}, {I-I/Token of Connection} et {I-I/Special Recruitment Ticket (Event)}.\nSi vous avez acheté le Pack de soutien à l'exploration de l'Île Terminus, vous pouvez le lancer deux fois pour 20 {I-I/Stamina} chacun.",
     es: 'Varias recompensas, principalmente {I-I/Effectium}, {I-I/Proof of Destiny}, {I-I/Token of Connection} y {I-I/Special Recruitment Ticket (Event)}.\nSi compraste el Pack de Apoyo de Exploración de Terminus Isle, puedes ejecutarlo dos veces por 20 {I-I/Stamina} cada una.',
   },
   heading_irregularBosses: {

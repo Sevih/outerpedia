@@ -364,7 +364,7 @@ export const ENTRIES: GuideEntry[] = [
       jp: 'レーティングに影響しないリアルタイムアリーナの練習試合',
       kr: '레이팅에 영향이 없는 실시간 결투장 연습 경기',
       zh: '不影响等级的实时竞技场练习对战',
-      fr: "Matchs d'entraînement de Real-Time Arena sans impact sur le classement",
+      fr: "Matchs d'entraînement d'Arène en direct sans impact sur le classement",
       es: 'Practica combates de Arena en Tiempo Real sin afectar tu clasificación',
     },
   },
