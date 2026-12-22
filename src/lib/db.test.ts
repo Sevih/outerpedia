@@ -30,17 +30,19 @@ it('requête bloquée : rejetée après le délai, connexion coupée', async () 
   configured();
   vi.useFakeTimers();
   const destroy = vi.fn();
-  createConnection.mockResolvedValue({
-    execute: () => new Promise(() => {}),
-    end: async () => {},
-    destroy,
-  });
+  const end = vi.fn(() => new Promise(() => {}));
+  const execute = vi.fn(() => new Promise(() => {}));
+  createConnection.mockResolvedValue({ execute, end, destroy });
   const conn = (await getDbConnection())!;
   const failed = expect(conn.execute('SELECT 1')).rejects.toThrow('pas de réponse');
   await vi.advanceTimersByTimeAsync(SQL_TIMEOUT_MS);
   await failed;
   expect(destroy).toHaveBeenCalledOnce();
+  // La suite (purge, fermeture) n'attend pas un second délai.
+  await expect(conn.execute('DELETE')).rejects.toThrow('déjà coupée');
   await conn.end();
+  expect(execute).toHaveBeenCalledOnce();
+  expect(end).not.toHaveBeenCalled();
 });
 
 it('plafond de connexions : refus au-delà, place rendue à la fermeture', async () => {

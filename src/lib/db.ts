@@ -38,27 +38,31 @@ let open = 0;
  * `timeout` de mysql2 : après elle, `end()` attendrait encore la file bloquée.
  */
 function bounded(raw: mysql.Connection): DbConnection {
-  const within = <T>(run: Promise<T>): Promise<T> => {
+  // Socket coupée par un délai dépassé : plus rien à attendre d'elle.
+  let dead = false;
+  const within = <T>(start: () => Promise<T>): Promise<T> => {
+    if (dead) return Promise.reject(new Error('MySQL : connexion déjà coupée'));
     let timer: ReturnType<typeof setTimeout>;
     const late = new Promise<never>((_, reject) => {
       timer = setTimeout(() => {
+        dead = true;
         raw.destroy();
         reject(new Error(`MySQL : pas de réponse en ${SQL_TIMEOUT_MS} ms`));
       }, SQL_TIMEOUT_MS);
     });
-    return Promise.race([run, late]).finally(() => clearTimeout(timer));
+    return Promise.race([start(), late]).finally(() => clearTimeout(timer));
   };
   let closed = false;
   return {
     execute: ((...args: Parameters<mysql.Connection['execute']>) =>
-      within(raw.execute(...args))) as mysql.Connection['execute'],
+      within(() => raw.execute(...args))) as mysql.Connection['execute'],
     query: ((...args: Parameters<mysql.Connection['query']>) =>
-      within(raw.query(...args))) as mysql.Connection['query'],
+      within(() => raw.query(...args))) as mysql.Connection['query'],
     end: async () => {
       if (closed) return;
       closed = true;
       try {
-        await within(raw.end());
+        if (!dead) await within(() => raw.end());
       } finally {
         open -= 1;
       }
