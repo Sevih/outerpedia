@@ -228,6 +228,15 @@ export const LABELS = {
       fr: 'Mission hebdomadaire',
       es: 'Misión Semanal',
     },
+    // Check-in normal (boucle de 15 jours), dérivé des tables : libellés du guide Ether Income.
+    checkin: {
+      en: 'Check-in',
+      jp: 'チェックイン',
+      kr: '체크인',
+      zh: '签到',
+      fr: 'Check-in',
+      es: 'Registro',
+    },
     'singularity-rank': {
       en: 'Dimensional Singularity — Rank Rewards (E to EX+++)',
       jp: '次元特異点 ランク報酬 (E〜EX+++)',

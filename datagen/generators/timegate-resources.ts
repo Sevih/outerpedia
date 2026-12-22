@@ -34,7 +34,7 @@
  * Le panel d'items ET leur regroupement en onglets sont eux aussi curés (choix
  * éditorial « quelles ressources comptent »). Le générateur ne fait que : (1)
  * dériver les lignes de shop par item, (2) fusionner les lignes non-shop curées,
- * (3) dériver les lignes de Singularité, (4) calculer les totaux (mensuel
+ * (3) dériver les lignes de Singularité et du check-in normal, (4) calculer les totaux (mensuel
  * global = mensuel + hebdo sur 30 jours, `grandMonthlyOf`).
  */
 import type { LangDict } from '../lib/lang';
@@ -95,7 +95,14 @@ const NON_SHOP_BADGE: Record<string, SourceType> = {
   'singularity-daily-run': 'mission',
   'singularity-daily-ranking': 'mission',
   'kates-workshop': 'craft',
+  checkin: 'mission',
 };
+
+/** Le check-in normal, DÉRIVÉ (`checkinSources`) : même interdit dans le curé. */
+const CHECKIN_KEY = 'checkin';
+
+/** Un mois vaut 30 jours PARTOUT (décision de sevih, 15/10/2026). */
+const MONTH_DAYS = 30;
 
 /**
  * Sources de Singularité DÉRIVÉES des tables (`singularitySources`), dans
@@ -131,7 +138,7 @@ export interface TimegateSource {
   /** Clé de source : clé de shop (`guild`…) ou clé curée (`kates-workshop`…). */
   sourceKey: string;
   /**
-   * Origine (shop dérivé, tables de récompense de Singularité, éditorial curé)
+   * Origine (shop dérivé, tables de récompense de Singularité et du check-in, éditorial curé)
    * — utile au diagnostic ; le badge, lui, vient de `type`.
    */
   origin: 'shop' | 'reward' | 'cured';
@@ -150,12 +157,11 @@ export interface TimegateSource {
 }
 
 /**
- * Total d'un mois, l'hebdo compris. Un mois vaut 30 jours PARTOUT (décision de
- * sevih, 15/10/2026), comme dans le guide Ether Income : l'hebdo passe au mois par
+ * Total d'un mois, l'hebdo compris (`MONTH_DAYS`), comme dans le guide Ether Income : l'hebdo passe au mois par
  * × 30 / 7, plus par 4 semaines.
  */
 export const grandMonthlyOf = (t: { weekly: number; monthly: number }): number =>
-  t.monthly + Math.round((t.weekly * 30) / 7);
+  t.monthly + Math.round((t.weekly * MONTH_DAYS) / 7);
 
 export interface TimegateItem {
   id: string;
@@ -365,6 +371,64 @@ export function singularitySources(t: SingularityTables): Map<string, TimegateSo
   return out;
 }
 
+/** Tables lues par `checkinSources` (lignes brutes de `.gamedata/parsed`). */
+export interface CheckinTables {
+  schedules: Row[];
+  rewards: Row[];
+  /** `RewardTemplet` indexé par `ID`. */
+  rewardById: Map<string, Row>;
+  /** `RewardGroupTemplet` groupé par `GroupID`. */
+  rewardGroups: Map<string, Row[]>;
+}
+
+/**
+ * Le check-in normal (`ATT_NORMAL`, en boucle de `MaxDays` jours, sans dates) : ce
+ * que chaque item du guide (`panel`) y gagne, ramené au mois. Le client prend LA
+ * ligne de ce type (`GetAttendanceScheduleTemplet`) : zéro ou plusieurs lignes, une
+ * ligne qui ne boucle plus ou un jour sans récompense jettent. Jette aussi si un
+ * item du guide y arrive en tirage ou en quantité variable ; le reste est ignoré
+ * (jour 8 : un cadeau tiré au sort).
+ */
+export function checkinSources(
+  t: CheckinTables,
+  panel: ReadonlySet<string>,
+): Map<string, TimegateSource> {
+  const schedules = t.schedules.filter((r) => r.AttendanceType === 'ATT_NORMAL');
+  const [s] = schedules;
+  if (schedules.length !== 1 || s.Loop !== '1')
+    throw new Error(
+      `timegate : check-in ATT_NORMAL en boucle attendu, ${schedules.length} ligne(s)`,
+    );
+  const cycle = num(s.MaxDays);
+  const days = t.rewards.filter((r) => r.AttendanceScheduleID === s.ID);
+  if (!cycle || days.length !== cycle)
+    throw new Error(`timegate : check-in de ${cycle} jours, ${days.length} récompense(s)`);
+  const perCycle = new Map<string, number>();
+  for (const d of days) {
+    const row = t.rewardById.get(d.RewardID ?? '');
+    if (!row) throw new Error(`timegate : RewardID ${d.RewardID} introuvable (check-in ${d.Day})`);
+    for (const e of readRewardRow(row, t.rewardGroups).table.entries ?? []) {
+      if (e.kind !== 'item' || !panel.has(e.id)) continue;
+      if (e.random || e.min !== e.max)
+        throw new Error(
+          `timegate : check-in ${d.Day} donne ${e.id} en tirage ou quantité variable`,
+        );
+      perCycle.set(e.id, (perCycle.get(e.id) ?? 0) + e.max);
+    }
+  }
+  return new Map(
+    [...perCycle].map(([id, n]) => [
+      id,
+      {
+        sourceKey: CHECKIN_KEY,
+        origin: 'reward',
+        type: NON_SHOP_BADGE[CHECKIN_KEY],
+        monthly: Math.round((n * MONTH_DAYS) / cycle),
+      },
+    ]),
+  );
+}
+
 /** Lit les tables de Singularité sur disque (cf. `singularitySources`). */
 function loadSingularityTables(): SingularityTables {
   return {
@@ -389,7 +453,17 @@ export function buildTimegateResources(inputs?: {
   if (!curated) throw new Error('timegate : data/curated/timegate-resources.json absent');
 
   const { asOf, maxYear } = computeAsOf(products);
-  const singularity = singularitySources(loadSingularityTables());
+  const singularityTables = loadSingularityTables();
+  const singularity = singularitySources(singularityTables);
+  const checkin = checkinSources(
+    {
+      schedules: loadTable('AttendanceScheduleTemplet'),
+      rewards: loadTable('AttendanceRewardTemplet'),
+      rewardById: singularityTables.rewardById,
+      rewardGroups: singularityTables.rewardGroups,
+    },
+    new Set(curated.tabs.flatMap((t) => t.items)),
+  );
 
   // Pré-indexe les produits par shop retenu (une seule passe sur ProductTemplet).
   const byShop = new Map<string, Row[]>(SHOPS.map((s) => [s.key, []]));
@@ -417,7 +491,7 @@ export function buildTimegateResources(inputs?: {
       const type = NON_SHOP_BADGE[cs.source];
       if (!type)
         throw new Error(`timegate : source curée « ${cs.source} » (item ${id}) non déclarée`);
-      if ((SINGULARITY_KEYS as readonly string[]).includes(cs.source))
+      if ([...SINGULARITY_KEYS, CHECKIN_KEY].includes(cs.source))
         throw new Error(
           `timegate : source « ${cs.source} » (item ${id}) dérivée des tables, à retirer du curé`,
         );
@@ -445,6 +519,13 @@ export function buildTimegateResources(inputs?: {
     for (const src of singularity.get(id) ?? []) {
       if (src.weekly) totals.weekly += src.weekly;
       sources.push(src);
+    }
+
+    // 4. Check-in normal.
+    const daily = checkin.get(id);
+    if (daily) {
+      totals.monthly += daily.monthly ?? 0;
+      sources.push(daily);
     }
 
     if (!sources.length) throw new Error(`timegate : item ${id} (${name.en}) sans aucune source`);

@@ -13,6 +13,8 @@ import { describe, expect, it } from 'vitest';
 import timegateData from '../../data/generated/timegate-resources.json';
 import type { Row } from '../lib/tables';
 import {
+  checkinSources,
+  type CheckinTables,
   grandMonthlyOf,
   shopSourcesFor,
   singularitySources,
@@ -85,6 +87,52 @@ describe('shopSourcesFor — quantité par achat', () => {
   it('valeur absente ou à 0 → 1 par achat, MaxBuyCount inchangé', () => {
     expect(weeklyOf(pack(undefined))).toBe(3);
     expect(weeklyOf(pack('0'))).toBe(3);
+  });
+});
+
+describe('checkinSources — check-in normal ramené au mois', () => {
+  const item = (id: string, min: string, max = min): Row => ({
+    Type: 'RIT_ITEM',
+    TypeID: id,
+    MinCount: min,
+    MaxCount: max,
+  });
+  // Boucle de 3 jours : A deux fois, B une fois, C tiré au sort.
+  const tables = (over: Partial<CheckinTables> = {}): CheckinTables => ({
+    schedules: [
+      { ID: '1', AttendanceType: 'ATT_NEW', MaxDays: '7', Loop: '0' },
+      { ID: '3', AttendanceType: 'ATT_NORMAL', MaxDays: '3', Loop: '1' },
+    ],
+    rewards: ['R_A', 'R_A', 'R_BC'].map((RewardID, i) => ({
+      AttendanceScheduleID: '3',
+      Day: String(i + 1),
+      RewardID,
+    })),
+    rewardById: new Map<string, Row>([
+      ['R_A', { ID: 'R_A', StaticGroupID: 'G_A' }],
+      ['R_BC', { ID: 'R_BC', StaticGroupID: 'G_B', RandomGroupID: 'G_C' }],
+    ]),
+    rewardGroups: new Map([
+      ['G_A', [item('A', '5')]],
+      ['G_B', [item('B', '1')]],
+      ['G_C', [item('C', '15')]],
+    ]),
+    ...over,
+  });
+  const monthly = (t: CheckinTables, ...panel: string[]) =>
+    Object.fromEntries([...checkinSources(t, new Set(panel))].map(([id, s]) => [id, s.monthly]));
+
+  it('somme de la boucle × 30 / durée, items du guide seulement', () => {
+    expect(monthly(tables(), 'A', 'B')).toEqual({ A: 100, B: 10 });
+    expect(monthly(tables(), 'B')).toEqual({ B: 10 });
+  });
+
+  it('item du guide tiré au sort, planification absente, double ou sans boucle, jour manquant : jette', () => {
+    expect(() => monthly(tables(), 'C')).toThrow(/tirage/);
+    const normal = { ID: '3', AttendanceType: 'ATT_NORMAL', MaxDays: '3', Loop: '1' };
+    for (const schedules of [[], [normal, normal], [{ ...normal, Loop: '0' }]])
+      expect(() => monthly(tables({ schedules }), 'A')).toThrow(/ATT_NORMAL/);
+    expect(() => monthly(tables({ rewards: tables().rewards.slice(1) }), 'A')).toThrow(/3 jours/);
   });
 });
 
