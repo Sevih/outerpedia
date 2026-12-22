@@ -1,5 +1,5 @@
 // Onglet « Codes promo ».
-import { $, itemIcon, log, post, sections, state, stateLoaded } from '../lib.js';
+import { $, getJson, itemIcon, log, post, sections, state, stateLoaded } from '../lib.js';
 
 let pending = []; // récompenses du code en cours de saisie
 
@@ -46,11 +46,7 @@ function renderCoupons() {
     })
     .join('');
   for (const b of $('c-list').querySelectorAll('[data-del]'))
-    b.onclick = () => {
-      state.coupons = state.coupons.filter((c) => c.code !== b.dataset.del);
-      renderCoupons();
-      save();
-    };
+    b.onclick = () => save(state.coupons.filter((c) => c.code !== b.dataset.del));
 }
 
 function renderChips() {
@@ -102,13 +98,32 @@ $('c-add-reward').onclick = () => {
   renderChips();
 };
 
-// La liste vit sur R2 (le staff en ajoute depuis Discord) : l'écriture est
-// conditionnelle à `couponsEtag`. Refusée si la liste a changé → recharger.
-async function save() {
+/**
+ * Envoie `list`, la liste qu'on VEUT, et ne l'adopte que si R2 l'a prise — ce
+ * que dit `etag`, rendu même quand le commit a raté ensuite. Refusée (dates
+ * fausses, liste changée depuis Discord), rien ne bouge ici : ni la liste
+ * montrée, ni la saisie. La liste vit sur R2 et l'écriture est conditionnelle à
+ * `couponsEtag` : après un refus elle est relue, pour que l'essai suivant parte
+ * de la bonne. Rend vrai si elle est passée.
+ */
+async function save(list) {
   $('c-add').disabled = true;
-  const data = await post('/api/coupons', { list: state.coupons, etag: state.couponsEtag });
-  if (data.etag) state.couponsEtag = data.etag;
+  const data = await post('/api/coupons', { list, etag: state.couponsEtag });
+  if (data.etag) {
+    state.coupons = list;
+    state.couponsEtag = data.etag;
+  } else await reread();
   $('c-add').disabled = !state.couponsEtag;
+  renderCoupons();
+  return Boolean(data.etag);
+}
+
+/** La liste vivante, si elle se lit : sinon celle qu'on avait reste, avec son jeton. */
+async function reread() {
+  const live = await getJson('/api/state').catch(() => null);
+  if (!live?.couponsEtag) return;
+  state.coupons = live.coupons;
+  state.couponsEtag = live.couponsEtag;
 }
 
 $('c-add').onclick = async () => {
@@ -116,20 +131,16 @@ $('c-add').onclick = async () => {
   if (!code || !$('c-start').value || !$('c-end').value)
     return log(['Code, début et fin sont requis.'], false);
   if (!pending.length) return log(['Au moins une récompense est requise.'], false);
-  state.coupons = [
-    {
-      code,
-      start: $('c-start').value,
-      end: $('c-end').value,
-      description: Object.fromEntries(pending.map((p) => [p.id, String(p.qty)])),
-    },
-    ...state.coupons.filter((c) => c.code !== code),
-  ];
+  const added = {
+    code,
+    start: $('c-start').value,
+    end: $('c-end').value,
+    description: Object.fromEntries(pending.map((p) => [p.id, String(p.qty)])),
+  };
+  if (!(await save([added, ...state.coupons.filter((c) => c.code !== code)]))) return;
   pending = [];
   $('c-code').value = '';
   renderChips();
-  renderCoupons();
-  await save();
 };
 
 sections.register('coupons', {
