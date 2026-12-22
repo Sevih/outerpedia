@@ -38,6 +38,19 @@ export function useSectionJump(ids: string[]): (id: string) => void {
     if (id && key.split(' ').includes(id)) arrived.current = scrollToSection(id, 'auto');
   }, [key]);
 
+  // Onglet quitté : ses sections ne sont plus dans la page, le hash n'en garde
+  // pas la trace (sinon le retour sur l'onglet redéfilerait tout seul). Le test
+  // sur le DOM épargne le double montage du mode strict.
+  useEffect(
+    () => () => {
+      const id = readHashParam(HASH_KEY);
+      if (id && key.split(' ').includes(id) && !document.getElementById(id)) {
+        writeHashParam(HASH_KEY, null);
+      }
+    },
+    [key],
+  );
+
   return useCallback((id: string) => {
     arrived.current = true;
     if (scrollToSection(id, 'smooth')) writeHashParam(HASH_KEY, id);
