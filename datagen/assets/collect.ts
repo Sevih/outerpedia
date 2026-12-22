@@ -14,7 +14,7 @@ import { isMain } from '../lib/is-main';
 import { RUNTIME_DATA_FILES } from '../../src/lib/admin/runtime-publish';
 import { buildAssetManifest } from './manifest';
 import { buildImageIndex, GAME_IMAGES_DIR } from './source';
-import { stageAssets, STAGING_DIR } from './stage';
+import { produceAtomically, stageAssets, STAGING_DIR } from './stage';
 
 /**
  * Convertit en webp les rasters NOUVELLEMENT déposés dans le pool éditorial
@@ -108,7 +108,9 @@ async function main(): Promise<void> {
     existsSync(bg) &&
     (!existsSync(bgPortrait) || statSync(bgPortrait).mtimeMs < statSync(bg).mtimeMs)
   ) {
-    await sharp(bg).rotate(90).webp({ quality: 90 }).toFile(bgPortrait);
+    await produceAtomically(bgPortrait, (tmp) =>
+      sharp(bg).rotate(90).webp({ quality: 90 }).toFile(tmp),
+    );
     console.log('  fond portrait généré (rotation 90°)');
   }
 

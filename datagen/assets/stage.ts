@@ -22,6 +22,8 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  renameSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
@@ -33,6 +35,7 @@ import { makePieceIcon } from './piece-icon';
 import type { AssetRequest } from './manifest';
 import { findImage, type ImageIndex } from './source';
 import { hasRect, paddingFor, SPRITE_RECT } from './sprite-rect';
+import { writeTextAtomic } from '../lib/json';
 import { archiveFullArtBeforeRestage } from './wallpaper-versions';
 
 export const STAGING_DIR = resolve('.assets-staging');
@@ -84,7 +87,8 @@ function saveState(): void {
     Object.entries(stateCache).sort(([a], [b]) => a.localeCompare(b)),
   );
   mkdirSync(STAGING_DIR, { recursive: true });
-  writeFileSync(STATE_FILE, JSON.stringify(sorted, null, 2) + '\n');
+  // Atomique : un état tronqué se relit vide, et tout le staging serait ADOPTÉ.
+  writeTextAtomic(STATE_FILE, JSON.stringify(sorted, null, 2) + '\n');
 }
 
 /** Signature taille+mtime : comparable sans rien lire. */
@@ -135,6 +139,27 @@ function check(key: string, dest: string, sources: string[], recipe: string): Fr
   return { fresh, commit };
 }
 
+/**
+ * Produit `dest` d'un bloc : écrit à côté, puis renomme. Une image coupée par un
+ * Ctrl-C resterait sinon à la destination, sans état, et le passage suivant
+ * l'ADOPTERAIT (cf. `check`) jusque sur R2. Le temporaire vit à la racine du
+ * staging sous un nom en `.` : `assets:push` ignore ces noms.
+ */
+export async function produceAtomically(
+  dest: string,
+  write: (tmp: string) => unknown,
+): Promise<void> {
+  const tmp = resolve(STAGING_DIR, `.stage-${process.pid}.tmp`);
+  mkdirSync(dirname(dest), { recursive: true });
+  mkdirSync(STAGING_DIR, { recursive: true });
+  try {
+    await write(tmp);
+    renameSync(tmp, dest);
+  } finally {
+    rmSync(tmp, { force: true });
+  }
+}
+
 // --- staging --------------------------------------------------------------------
 
 export interface StageResult {
@@ -177,9 +202,9 @@ export async function stageAssets(
           result.present++;
           continue;
         }
-        mkdirSync(dirname(dest), { recursive: true });
-        if (toPng) await sharp(src).png().toFile(dest);
-        else copyFileSync(src, dest);
+        await produceAtomically(dest, (tmp) =>
+          toPng ? sharp(src).png().toFile(tmp) : copyFileSync(src, tmp),
+        );
         commit();
         produced();
         continue;
@@ -212,8 +237,7 @@ export async function stageAssets(
           result.missing.push({ key: req.key, reason: `layout FaceIcon absent pour ${req.id}` });
           continue;
         }
-        mkdirSync(dirname(dest), { recursive: true });
-        writeFileSync(dest, buf);
+        await produceAtomically(dest, (tmp) => writeFileSync(tmp, buf));
         commit();
         produced();
         continue;
@@ -270,8 +294,7 @@ export async function stageAssets(
           });
           continue;
         }
-        mkdirSync(dirname(dest), { recursive: true });
-        writeFileSync(dest, buf);
+        await produceAtomically(dest, (tmp) => writeFileSync(tmp, buf));
         commit();
         produced();
         continue;
@@ -294,8 +317,7 @@ export async function stageAssets(
               result.present++;
               continue;
             }
-            mkdirSync(dirname(dest), { recursive: true });
-            copyFileSync(fb, dest);
+            await produceAtomically(dest, (tmp) => copyFileSync(fb, tmp));
             commit();
             produced();
             continue;
@@ -326,7 +348,6 @@ export async function stageAssets(
       }
       const archived = await archiveFullArtBeforeRestage(req.key, dest, src);
       if (archived) console.log(`  full-art remplacé par le jeu → archivé : ${archived}`);
-      mkdirSync(dirname(dest), { recursive: true });
       // Sprite rogné par le packer d'atlas : on repose les marges transparentes
       // AVANT conversion, pour que l'asset servi ait la taille que le jeu lui
       // donne. Sans ça, tout consommateur qui l'étire le décale.
@@ -343,9 +364,10 @@ export async function stageAssets(
       if (pad) {
         pipeline = pipeline.extend({ ...pad, background: { r: 0, g: 0, b: 0, alpha: 0 } });
       }
-      if (png) await pipeline.png().toFile(dest);
-      else if (req.lossless) await pipeline.webp({ lossless: true, effort: 6 }).toFile(dest);
-      else await pipeline.webp({ quality: 90 }).toFile(dest);
+      const output = png
+        ? pipeline.png()
+        : pipeline.webp(req.lossless ? { lossless: true, effort: 6 } : { quality: 90 });
+      await produceAtomically(dest, (tmp) => output.toFile(tmp));
       commit();
       produced();
     } catch (e) {

@@ -28,7 +28,7 @@ import { join, resolve } from 'node:path';
 // sharp 0.35 : typings en `export =` — le type `Sharp` s'importe nommé, l'accès
 // namespace `sharp.Sharp` ne compile plus.
 import sharp, { type Sharp } from 'sharp';
-import { STAGING_DIR } from './stage';
+import { produceAtomically, STAGING_DIR } from './stage';
 import { buildComics, removedStems, toNfc } from '../generators/comics';
 import { isMain } from '../lib/is-main';
 import { writeJson } from '../lib/json';
@@ -78,7 +78,7 @@ async function collectLang(lang: string): Promise<{ made: number; skipped: numbe
         skipped++;
         continue;
       }
-      await make().toFile(to);
+      await produceAtomically(to, (tmp) => make().toFile(tmp));
       made++;
     }
   }
