@@ -411,14 +411,6 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
     fr: 'Pack Gratuit Mensuel',
     es: 'Paquete gratis mensual',
   },
-  'monthly.skywardTower': {
-    en: 'Skyward Tower',
-    jp: '飛天の塔',
-    kr: '비천의 탑',
-    zh: '飞天之塔',
-    fr: 'Tour Skyward',
-    es: 'Torre Skyward',
-  },
   'monthly.surveyHub': {
     en: 'Survey Hub shop',
     jp: '調査支援所ショップ',

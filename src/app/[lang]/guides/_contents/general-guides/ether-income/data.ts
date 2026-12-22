@@ -4,7 +4,7 @@
  * présences, générateur d'antiparticules) passent par le registre des valeurs
  * du jeu (`game-values.ts`, mêmes clés que le tag `{V/…}`) : une table changée
  * de forme casse le build au lieu d'afficher un montant faux. Les autres
- * (arène, Skyward Tower, maintenance…) restent des estimations éditoriales.
+ * (arène, maintenance…) restent des estimations éditoriales.
  * Les récompenses PAR RANG (arène, guild raid, world boss, singularity) ne
  * vivent pas ici : elles dérivent des tables du jeu
  * (data/generated/ether-rankings.json).
@@ -66,7 +66,8 @@ export const WEEKLY_SOURCES: EtherSource[] = [
 
 export const MONTHLY_SOURCES: EtherSource[] = [
   { id: 'monthly.freePack', amount: gameAmount('ether-monthly-free-pack') },
-  { id: 'monthly.skywardTower', amount: 500 },
+  // Pas de ligne pour la Skyward Tower : les 500 Ether de l'étage 100 ne se
+  // donnent qu'une fois (sevih, 22/12).
   // Boutique du Survey Hub : 1 Ether pour 10 Survey Points, 500 par mois au plus.
   { id: 'monthly.surveyHub', amount: 500 },
   { id: 'monthly.checkin', amount: gameAmount('ether-monthly-checkin') },
