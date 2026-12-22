@@ -26,6 +26,17 @@ export interface RetryOptions {
   onRetry?: (info: { attempt: number; reason: string; url: string }) => void;
 }
 
+/**
+ * Réglage patient, pour un appel dont l'échec arrête tout le script : 5 essais,
+ * 110 s d'attente en tout (plus la durée des essais). Le 22/12/2026, pendant une
+ * maintenance du jeu, 3 essais en 40 s ont échoué ; le serveur répondait une
+ * minute plus tard.
+ */
+export const PATIENT_RETRY = {
+  attempts: 5,
+  delaysMs: [5_000, 15_000, 30_000, 60_000],
+} satisfies RetryOptions;
+
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /** Un statut qui vaut la peine d'un nouvel essai. PUR. */

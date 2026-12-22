@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fetchRetry, isRetryableStatus } from './fetch-retry';
+import { fetchRetry, isRetryableStatus, PATIENT_RETRY } from './fetch-retry';
 
 const ok = (status = 200) => new Response('{}', { status });
 const netErr = () =>
@@ -57,6 +57,16 @@ describe('fetchRetry', () => {
     );
     expect(fetchImpl).toHaveBeenCalledTimes(3);
     expect(sleep.mock.calls.map((c) => c[0])).toEqual([2_000, 5_000]);
+  });
+
+  it('réglage patient : réussit au cinquième essai, après 110 s d’attente', async () => {
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(ok());
+    for (let i = 0; i < 4; i++) fetchImpl.mockRejectedValueOnce(netErr());
+    const sleep = vi.fn(noSleep);
+    const res = await fetchRetry('u', {}, { fetchImpl, sleep, ...PATIENT_RETRY });
+    expect(res.status).toBe(200);
+    expect(fetchImpl).toHaveBeenCalledTimes(5);
+    expect(sleep.mock.calls.reduce((sum, [ms]) => sum + ms, 0)).toBe(110_000);
   });
 
   it('rend le 5xx du dernier essai au lieu de jeter', async () => {
