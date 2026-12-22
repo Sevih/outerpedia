@@ -1,9 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
-import { readHashParam, writeHashParam } from '@/lib/url-hash';
 import { EDITORIAL_ACCENT, type EditorialAccent } from './accents';
+import { useSectionJump } from './useSectionJump';
 
 export interface TocSection {
   /** Ancre (`id` de la section dans la page) — stable, jamais localisé. */
@@ -13,34 +13,17 @@ export interface TocSection {
   label: string;
 }
 
-/** Décalage de visée : header sticky du site + la barre elle-même. */
-const SCROLL_OFFSET = 110;
-
-/** Paramètre du hash qui porte la section : `#section=combat`, à côté de `tab=`. */
-const HASH_KEY = 'section';
-
-function scrollToSection(id: string, behavior: ScrollBehavior): boolean {
-  const el = document.getElementById(id);
-  if (!el) return false;
-  window.scrollTo({
-    top: el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET,
-    behavior,
-  });
-  return true;
-}
-
 /**
  * Sommaire sticky horizontal avec scroll-spy — pills accentuées, la section
  * courante s'allume. Seule brique CLIENTE des primitives éditoriales : le
  * repérage de section et le saut adouci exigent le DOM.
  *
  * Les sections cibles doivent porter `scroll-mt-28` (ancres natives correctes
- * même sans JS). Le clic écrit `#section=<id>` : le lien se partage, et l'arrivée
- * sur la page y défile. Un paramètre nommé, pas `#<id>` : le hash porte déjà
- * l'onglet du guide (`tab=`).
+ * même sans JS). Le lien d'une section se partage : cf. `useSectionJump`.
  */
 export function TocBar({ ariaLabel, sections }: { ariaLabel: string; sections: TocSection[] }) {
   const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? '');
+  const jump = useSectionJump(sections.map((s) => s.id));
 
   useEffect(() => {
     const ids = sections.map((s) => s.id);
@@ -62,16 +45,6 @@ export function TocBar({ ariaLabel, sections }: { ariaLabel: string; sections: T
       window.removeEventListener('resize', onScroll);
     };
   }, [sections]);
-
-  // Arrivée par un lien partagé : une fois, au montage.
-  useEffect(() => {
-    const id = readHashParam(HASH_KEY);
-    if (id) scrollToSection(id, 'auto');
-  }, []);
-
-  const jump = useCallback((id: string) => {
-    if (scrollToSection(id, 'smooth')) writeHashParam(HASH_KEY, id);
-  }, []);
 
   return (
     <nav

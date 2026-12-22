@@ -32,7 +32,10 @@ export async function HeroReviewCard({
   const slug = slugForId(character.id);
   const tag = (character.tags ?? []).find((t) => TAG_SPRITES.has(t));
   return (
-    <section className="border-line bg-surface-raised/60 rounded-xl border p-5">
+    <section
+      id={character.id}
+      className="border-line bg-surface-raised/60 scroll-mt-28 rounded-xl border p-5"
+    >
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-content-strong m-0 flex items-center gap-3 text-xl font-semibold">
           <img

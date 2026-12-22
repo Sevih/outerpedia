@@ -10,14 +10,16 @@ import { Fragment, type ReactNode } from 'react';
 import type { Lang } from '@/lib/i18n/config';
 import { getT } from '@/i18n';
 import { lRec } from '@/lib/i18n/localize';
+import { img } from '@/lib/images';
 import { parseText, type ParseCtx } from '@/lib/parse-text';
-import { characterDisplayName } from '@/lib/data/characters';
+import { characterDisplayName, resolveGuideCharacter } from '@/lib/data/characters';
 import {
   fusionSkillRenames,
   getCoreFusionPairs,
   type CoreFusionPair,
 } from '@/lib/data/core-fusion';
 import { Callout, Prose } from '@/components/guides/editorial/blocks';
+import { HeroJumpBar } from '@/components/guides/editorial/HeroJumpBar';
 import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import { HeroReviewCard } from '@/components/guides/editorial/reviews/HeroReviewCard';
 import { PriorityTiers } from '@/components/guides/editorial/reviews/PriorityTiers';
@@ -151,9 +153,18 @@ export default async function CoreFusionGuide({ lang }: { lang: Lang }) {
   // Un seul palier rempli = pas besoin de le titrer.
   const showTitles = tiers.length > 1;
 
+  const reviews = [...fusionReviews].sort((a, b) => a.name.localeCompare(b.name));
+
   return (
     <>
       <Prose>{withLineBreaks(L(LABELS.intro), ctx)}</Prose>
+      <HeroJumpBar
+        ariaLabel={t('page.character.toc.on_this_page')}
+        heroes={reviews.map((r) => {
+          const { character, name } = resolveGuideCharacter(r.name, lang, WHERE);
+          return { id: character.id, name, iconSrc: img.atb(character.id) };
+        })}
+      />
       <section className="border-line bg-surface-raised/60 space-y-6 rounded-2xl border p-6">
         <h2 className="text-content-strong m-0 text-center text-xl font-semibold">
           {L(LABELS.unlockPriority)}
@@ -164,7 +175,7 @@ export default async function CoreFusionGuide({ lang }: { lang: Lang }) {
           where={WHERE}
         />
       </section>
-      {[...fusionReviews].sort((a, b) => a.name.localeCompare(b.name)).map(card)}
+      {reviews.map(card)}
       <div className="mt-12">
         <RelatedGuides
           lang={lang}

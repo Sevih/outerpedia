@@ -4,9 +4,10 @@
  * éditoriales ; les sweetspots DÉRIVENT des paliers officiels du jeu
  * (char-progression) — ces textes étaient rechargés côté client par perso.
  */
-import type { Character } from '@contracts';
+import type { Character, LocalizedText } from '@contracts';
 import type { Lang } from '@/lib/i18n/config';
 import type { TFunction } from '@/i18n';
+import { lRec } from '@/lib/i18n/localize';
 import { img } from '@/lib/images';
 import { cn } from '@/lib/cn';
 import { getTranscendSweetspots } from '@/lib/data/char-progression';
@@ -28,13 +29,25 @@ function StarRow({ count, t, size = 14 }: { count: number; t: TFunction; size?: 
   );
 }
 
+/** Mots des cibles éditoriales (saisies en anglais), affichés dans la langue de la page. */
+const TARGET_WORDS: Record<string, LocalizedText> = {
+  Any: { en: 'Any', jp: 'どれでも', kr: '상관없음', zh: '均可', fr: 'Au choix', es: 'Cualquiera' },
+  to: { en: 'to', jp: '～', kr: '~', zh: '至', fr: 'à', es: 'a' },
+};
+
 /**
  * Valeur de cible éditoriale → étoiles (« 4 to 5 », « Any »,
  * « 5 (support) 6 (dps) ») — découpage inchangé : chaque nombre devient
  * une rangée d'étoiles, le texte restant est rendu tel quel.
  */
-function TargetDisplay({ value, t }: { value: string; t: TFunction }) {
+function TargetDisplay({ value, lang, t }: { value: string; lang: Lang; t: TFunction }) {
   if (!value) return <span>—</span>;
+  const word = (text: string): string => {
+    const known = TARGET_WORDS[text];
+    return known ? lRec(known, lang) : text;
+  };
+  const role = (text: string): string =>
+    text.replace('support', t('filters.roles.support')).replace('dps', t('filters.roles.dps'));
   const parts = value.match(/\d+(?:\s*\([^)]*\))?|[^\d]+/g) ?? [];
   return (
     <div className="text-content space-y-1 text-center text-sm">
@@ -44,18 +57,28 @@ function TargetDisplay({ value, t }: { value: string; t: TFunction }) {
           const extra = part.replace(/^\d+\s*/, '');
           return (
             <div key={i}>
-              <StarRow count={num} t={t} /> {extra}
+              <StarRow count={num} t={t} /> {role(extra)}
             </div>
           );
         }
-        return <div key={i}>{part.trim()}</div>;
+        return <div key={i}>{word(part.trim())}</div>;
       })}
     </div>
   );
 }
 
 /** Cibles recommandées PvE / PvP (deux colonnes, icônes de nav du jeu). */
-export function RecoTargets({ pve, pvp, t }: { pve: string; pvp: string; t: TFunction }) {
+export function RecoTargets({
+  pve,
+  pvp,
+  lang,
+  t,
+}: {
+  pve: string;
+  pvp: string;
+  lang: Lang;
+  t: TFunction;
+}) {
   const cols = [
     { title: 'PvE', icon: img.navIcon('pve'), ring: 'border-ed-sky-deep/40', value: pve },
     { title: 'PvP', icon: img.navIcon('pvp'), ring: 'border-ed-rose-deep/40', value: pvp },
@@ -73,7 +96,7 @@ export function RecoTargets({ pve, pvp, t }: { pve: string; pvp: string; t: TFun
             <img src={icon} alt="" aria-hidden className="h-full w-full object-contain p-2" />
           </span>
           <span className="text-content-strong text-sm font-semibold">{title}</span>
-          <TargetDisplay value={value || '—'} t={t} />
+          <TargetDisplay value={value || '—'} lang={lang} t={t} />
         </div>
       ))}
     </div>

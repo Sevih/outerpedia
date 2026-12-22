@@ -14,6 +14,7 @@ import { parseText, type ParseCtx } from '@/lib/parse-text';
 import { findCharacterByName, resolveGuideCharacter } from '@/lib/data/characters';
 import { SegmentedTabs } from '@/components/guides/SegmentedTabs';
 import { Prose } from '@/components/guides/editorial/blocks';
+import { HeroJumpBar } from '@/components/guides/editorial/HeroJumpBar';
 import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import { HeroReviewCard } from '@/components/guides/editorial/reviews/HeroReviewCard';
 import {
@@ -83,41 +84,60 @@ export default async function PremiumLimitedGuide({ lang }: { lang: Lang }) {
     );
   };
 
-  const reviewCards = (entries: HeroReviewEntry[]): ReactNode =>
+  /** Fiches affichées, dans l'ordre de la page. */
+  const shownReviews = (entries: HeroReviewEntry[]): HeroReviewEntry[] =>
     [...entries]
       .sort((a, b) => a.name.localeCompare(b.name))
       // Perso « unreleased » pas encore dans la data → on saute (il apparaîtra
       // à sa sortie). Un nom inconnu NON marqué unreleased reste une erreur de
       // build (garde-fou anti-typo), via `resolveGuideCharacter`.
-      .filter((entry) => !(entry.unreleased && !findCharacterByName(entry.name)))
-      .map((entry) => {
-        const g = resolveGuideCharacter(entry.name, lang, WHERE);
-        return (
-          <HeroReviewCard key={entry.name} character={g.character} lang={lang}>
-            <p className="text-content text-sm whitespace-pre-line">
-              {parseText(lRec(entry.review, lang), ctx)}
-            </p>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="border-line-subtle rounded-md border p-3">
-                <div className="text-content-strong mb-2 text-center text-sm font-semibold">
-                  {L(LABELS.recommendedTargets)}
-                </div>
-                <RecoTargets pve={entry.recommendedPve} pvp={entry.recommendedPvp} t={t} />
+      .filter((entry) => !(entry.unreleased && !findCharacterByName(entry.name)));
+
+  const jumpBar = (entries: HeroReviewEntry[]): ReactNode => (
+    <HeroJumpBar
+      ariaLabel={t('page.character.toc.on_this_page')}
+      heroes={shownReviews(entries).map((entry) => {
+        const { character, name } = resolveGuideCharacter(entry.name, lang, WHERE);
+        return { id: character.id, name, iconSrc: img.atb(character.id) };
+      })}
+    />
+  );
+
+  const reviewCards = (entries: HeroReviewEntry[]): ReactNode =>
+    shownReviews(entries).map((entry) => {
+      const g = resolveGuideCharacter(entry.name, lang, WHERE);
+      return (
+        <HeroReviewCard key={entry.name} character={g.character} lang={lang}>
+          <p className="text-content text-sm whitespace-pre-line">
+            {parseText(lRec(entry.review, lang), ctx)}
+          </p>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="border-line-subtle rounded-md border p-3">
+              <div className="text-content-strong mb-2 text-center text-sm font-semibold">
+                {L(LABELS.recommendedTargets)}
               </div>
-              <div className="border-line-subtle rounded-md border p-3">
-                <div className="text-content-strong mb-2 text-center text-sm font-semibold">
-                  {L(LABELS.transcendImpact)}
-                </div>
-                <ImpactTable impact={entry.impact} starLabel={L(LABELS.colStar)} t={t} />
-              </div>
+              <RecoTargets
+                pve={entry.recommendedPve}
+                pvp={entry.recommendedPvp}
+                lang={lang}
+                t={t}
+              />
             </div>
-            <TranscendSweetspots character={g.character} lang={lang} />
-          </HeroReviewCard>
-        );
-      });
+            <div className="border-line-subtle rounded-md border p-3">
+              <div className="text-content-strong mb-2 text-center text-sm font-semibold">
+                {L(LABELS.transcendImpact)}
+              </div>
+              <ImpactTable impact={entry.impact} starLabel={L(LABELS.colStar)} t={t} />
+            </div>
+          </div>
+          <TranscendSweetspots character={g.character} lang={lang} />
+        </HeroReviewCard>
+      );
+    });
 
   const tabContent = (order: PriorityOrder, entries: HeroReviewEntry[]): ReactNode => (
     <div className="space-y-6">
+      {jumpBar(entries)}
       {priorityPanel(order)}
       {reviewCards(entries)}
     </div>
