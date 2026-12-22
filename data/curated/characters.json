@@ -5005,12 +5005,7 @@
   },
   "2700003": {
     "rank": "C",
-    "role": "support",
-    "skillPriority": {
-      "first": 0,
-      "second": 0,
-      "ultimate": 0
-    }
+    "role": "support"
   },
   "2700005": {
     "prosCons": {
@@ -5085,12 +5080,7 @@
     },
     "rank": "A",
     "role": "dps",
-    "tags": ["free"],
-    "skillPriority": {
-      "first": 0,
-      "second": 0,
-      "ultimate": 0
-    }
+    "tags": ["free"]
   },
   "2700019": {
     "rank": "S",
@@ -5159,22 +5149,12 @@
     "rank": "A",
     "rankPvp": "A",
     "role": "sustain",
-    "tags": ["free"],
-    "skillPriority": {
-      "first": 0,
-      "second": 0,
-      "ultimate": 0
-    }
+    "tags": ["free"]
   },
   "2700043": {
     "rank": "A",
     "rankPvp": "B",
     "role": "support",
-    "skillPriority": {
-      "first": 1,
-      "second": 2,
-      "ultimate": 3
-    },
     "prosCons": {
       "pros": [
         {
@@ -5250,11 +5230,6 @@
     "rank": "A",
     "rankPvp": "A",
     "role": "dps",
-    "skillPriority": {
-      "first": 1,
-      "second": 2,
-      "ultimate": 3
-    },
     "videos": [
       {
         "platform": "youtube",
@@ -5267,11 +5242,6 @@
   "2700070": {
     "rank": "A",
     "rankPvp": "A",
-    "role": "dps",
-    "skillPriority": {
-      "first": 3,
-      "second": 2,
-      "ultimate": 1
-    }
+    "role": "dps"
   }
 }
