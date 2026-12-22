@@ -383,7 +383,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.hero-tracker.reset': 'リセット',
   'tools.hero-tracker.resetConfirm': '記録中のヒーローをすべて削除しますか？',
   'tools.hero-tracker.importConfirm':
-    'インポートすると追跡中のヒーローがすべて置き換えられます。続けますか？',
+    'インポートすると記録中のヒーローがすべて置き換えられます。続けますか？',
   'tools.hero-tracker.trackedCount': '{count}体を記録中',
   'tools.hero-tracker.shoppingList': '必要素材リスト',
   'tools.hero-tracker.myHeroes': '育成中のヒーロー',

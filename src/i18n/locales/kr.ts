@@ -375,7 +375,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.hero-tracker.giftNoteBonus': '선물 개수는 선호 선물 기준입니다(애정도 +50%).',
   'tools.hero-tracker.reset': '초기화',
   'tools.hero-tracker.resetConfirm': '기록 중인 영웅을 모두 삭제할까요?',
-  'tools.hero-tracker.importConfirm': '가져오면 추적 중인 모든 영웅이 교체됩니다. 계속할까요?',
+  'tools.hero-tracker.importConfirm': '가져오면 기록 중인 영웅이 모두 교체됩니다. 계속할까요?',
   'tools.hero-tracker.trackedCount': '{count}명 기록 중',
   'tools.hero-tracker.shoppingList': '필요 재료 목록',
   'tools.hero-tracker.myHeroes': '내 영웅',

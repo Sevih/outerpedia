@@ -368,7 +368,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.hero-tracker.giftNoteBonus': '礼物数量已按英雄喜爱的礼物计算（亲密度 +50%）。',
   'tools.hero-tracker.reset': '重置',
   'tools.hero-tracker.resetConfirm': '要清除所有追踪中的英雄吗？',
-  'tools.hero-tracker.importConfirm': '导入将替换所有已追踪的英雄，是否继续？',
+  'tools.hero-tracker.importConfirm': '导入将替换所有追踪中的英雄，是否继续？',
   'tools.hero-tracker.trackedCount': '已追踪 {count} 位',
   'tools.hero-tracker.shoppingList': '材料清单',
   'tools.hero-tracker.myHeroes': '我的英雄',
