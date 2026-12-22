@@ -24,6 +24,7 @@
  */
 import { execFile as execFileCb } from 'node:child_process';
 import { readdirSync, statSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import { parse as parsePath, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { loadTable } from '../lib/tables';
@@ -77,6 +78,23 @@ async function getDuration(ffprobe: string, filePath: string): Promise<number | 
   } catch {
     return null;
   }
+}
+
+/**
+ * Durées de tous les fichiers, dans l'ordre reçu. Un `ffprobe` par fichier, lancés
+ * en parallèle : l'un après l'autre, leur attente prenait un tiers de tout le build.
+ */
+async function getDurations(ffprobe: string, paths: string[]): Promise<(number | null)[]> {
+  const out = new Array<number | null>(paths.length).fill(null);
+  let next = 0;
+  const worker = async (): Promise<void> => {
+    while (next < paths.length) {
+      const i = next++;
+      out[i] = await getDuration(ffprobe, paths[i]);
+    }
+  };
+  await Promise.all(Array.from({ length: availableParallelism() }, worker));
+  return out;
 }
 
 /**
@@ -157,14 +175,16 @@ export async function buildBgmMapping(): Promise<BgmTrack[]> {
   const names = bgmNameIndex();
   const ffprobe = ffprobeBin(); // résolu une fois (surcharge FFPROBE ou fetch R2)
   const tracks: BgmTrack[] = [];
-  for (const stem of kept.sort(byFileNameCI)) {
+  kept.sort(byFileNameCI);
+  const paths = kept.map((stem) => resolve(AUDIO_DIR, `${stem}.mp3`));
+  const durations = await getDurations(ffprobe, paths);
+  for (const [i, stem] of kept.entries()) {
     const dict = names.get(stem.toLowerCase());
-    const path = resolve(AUDIO_DIR, `${stem}.mp3`);
     const track: BgmTrack = {
       file: stem,
       name: dict?.en || formatFilenameAsName(stem),
-      size: Math.round((statSync(path).size / (1024 * 1024)) * 100) / 100,
-      duration: (await getDuration(ffprobe, path)) ?? 0,
+      size: Math.round((statSync(paths[i]).size / (1024 * 1024)) * 100) / 100,
+      duration: durations[i] ?? 0,
     };
     // Langues secondaires : émises seulement si distinctes de l'anglais (le jeu
     // laisse souvent le nom anglais en repli) — JSON lisible, consommateur `l()`
