@@ -68,16 +68,6 @@ const EDITORIAL = resolve('.editorial/wallpapers');
 const PROMOTED = resolve('data/generated/wallpapers.json');
 
 /**
- * AMORCE : les nouveautés du 22/12/2026 ont été promues juste avant que `since`
- * existe, le promu les connaît donc sans version. À retirer une fois un
- * `wallpapers.json` portant leur `since` promu.
- */
-const SINCE_SEED: Record<string, string> = {
-  T_Event_Banner_Full_078: '1.11.902',
-  T_ScenarioBG_MF04A05E12S_01: '1.11.902',
-};
-
-/**
  * Pose `since` sur les entrées du JEU (jamais Outerpedia, faite main, ni une
  * version archivée). Connue du promu → sa version reprise telle quelle, absente
  * comprise, quelle que soit sa catégorie ; inconnue → `resVersion`. Une catégorie
@@ -88,12 +78,11 @@ export function stampSince(
   data: WallpapersData,
   promoted: WallpapersData | undefined,
   resVersion: string | undefined,
-  seed: Record<string, string> = SINCE_SEED,
 ): WallpapersData {
   const known = new Map(
     Object.values(promoted ?? {})
       .flat()
-      .map((w) => [w.f, w.since ?? seed[w.f]]),
+      .map((w) => [w.f, w.since]),
   );
   return Object.fromEntries(
     Object.entries(data).map(([cat, list]) => [
