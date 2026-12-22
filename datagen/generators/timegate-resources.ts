@@ -35,7 +35,7 @@
  * éditorial « quelles ressources comptent »). Le générateur ne fait que : (1)
  * dériver les lignes de shop par item, (2) fusionner les lignes non-shop curées,
  * (3) dériver les lignes de Singularité, (4) calculer les totaux (mensuel
- * global = mensuel + hebdo×4, règle héritée).
+ * global = mensuel + hebdo sur 30 jours, `grandMonthlyOf`).
  */
 import type { LangDict } from '../lib/lang';
 import { isMain } from '../lib/is-main';
