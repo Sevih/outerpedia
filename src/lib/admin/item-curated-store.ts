@@ -7,11 +7,10 @@
  * (`bakeItemCatalogEntry`) : pas de `datagen:regen` à rejouer pour la voir
  * sur le site — même esprit que l'intégration ciblée d'un perso.
  */
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { validateItemCurated, type ItemCurated } from '@datagen/curated/items';
 import { integrateItemData } from '@datagen/generators/item-catalog';
-import { writeJson } from '@datagen/lib/json';
+import { readCuratedJson, writeJson } from '@datagen/lib/json';
 import { withStoreLock } from '@/lib/admin/store-lock';
 
 // Contrat + validation : source UNIQUE dans `datagen/curated/items.ts` (audit
@@ -23,11 +22,7 @@ export type { ItemCurated };
 const PATH = resolve(process.cwd(), 'data/curated/items.json');
 
 export function loadItemCurated(): Record<string, ItemCurated> {
-  try {
-    return JSON.parse(readFileSync(PATH, 'utf8')) as Record<string, ItemCurated>;
-  } catch {
-    return {};
-  }
+  return readCuratedJson<Record<string, ItemCurated>>(PATH) ?? {};
 }
 
 /** Valide puis enregistre l'override d'un item. Entrée vide → supprime la clé. */

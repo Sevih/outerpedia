@@ -9,9 +9,8 @@
  * limité aux cartes du perso édité : la liste envoyée pour une carte REMPLACE
  * celle du fichier (vide = suppression de la clé).
  */
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { writeJson } from '@datagen/lib/json';
+import { readCuratedJson, writeJson } from '@datagen/lib/json';
 import { withStoreLock } from '@/lib/admin/store-lock';
 
 const CURATED_PATH = resolve(process.cwd(), 'data/curated/character-skills.json');
@@ -32,11 +31,7 @@ export interface CharacterKitPatch {
 }
 
 function readFile(): CuratedFile {
-  try {
-    return JSON.parse(readFileSync(CURATED_PATH, 'utf8')) as CuratedFile;
-  } catch {
-    return {};
-  }
+  return readCuratedJson<CuratedFile>(CURATED_PATH) ?? {};
 }
 
 /** Sections de curation, lues FRAÎCHES du disque (l'éditeur vient d'écrire). */

@@ -8,7 +8,6 @@
  * les champs inconnus d'une entrée (`source`) sont PRÉSERVÉS ; la section `ee`
  * est triée pour des diffs git stables ; une entrée vidée supprime la clé.
  */
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   EMPTY_EQUIPMENT_CURATED,
@@ -16,7 +15,7 @@ import {
   type EquipmentCurated,
   type EquipmentCuratedEntry,
 } from '@datagen/curated/equipment';
-import { writeJson } from '@datagen/lib/json';
+import { readCuratedJson, writeJson } from '@datagen/lib/json';
 import { withStoreLock } from '@/lib/admin/store-lock';
 
 const CURATED_PATH = resolve(process.cwd(), 'data/curated/equipment.json');
@@ -30,14 +29,7 @@ export interface EeCuratedPatch {
 }
 
 function readAll(): EquipmentCurated {
-  try {
-    return {
-      ...EMPTY_EQUIPMENT_CURATED,
-      ...(JSON.parse(readFileSync(CURATED_PATH, 'utf8')) as EquipmentCurated),
-    };
-  } catch {
-    return { ...EMPTY_EQUIPMENT_CURATED };
-  }
+  return { ...EMPTY_EQUIPMENT_CURATED, ...readCuratedJson<EquipmentCurated>(CURATED_PATH) };
 }
 
 /** Entrée curée EE d'un perso (vide si absente) — lecture fraîche du disque. */

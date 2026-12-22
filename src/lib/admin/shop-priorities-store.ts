@@ -15,7 +15,7 @@
  */
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
-import { writeJson } from '@datagen/lib/json';
+import { readCuratedJson, writeJson } from '@datagen/lib/json';
 import { buildShopPriorities } from '@datagen/generators/shop-priorities';
 import { withStoreLock } from '@/lib/admin/store-lock';
 import type { LocalizedText, ShopSection } from '@contracts';
@@ -83,11 +83,7 @@ export interface ShopPrioritiesSaveData {
 }
 
 function readCurated(): Record<string, OverlayEntry & { _doc?: string }> {
-  try {
-    return JSON.parse(readFileSync(CURATED_PATH, 'utf8').replace(/^﻿/, ''));
-  } catch {
-    return {};
-  }
+  return readCuratedJson<Record<string, OverlayEntry & { _doc?: string }>>(CURATED_PATH) ?? {};
 }
 
 function readEditorial(): ShopEditorial {
@@ -204,9 +200,5 @@ export async function saveShopPriorities(data: ShopPrioritiesSaveData): Promise<
 
 /** `_doc` de l'éditorial, préservé à la réécriture. */
 function readEditorialDoc(): string | undefined {
-  try {
-    return JSON.parse(readFileSync(EDITORIAL_PATH, 'utf8').replace(/^﻿/, ''))._doc;
-  } catch {
-    return undefined;
-  }
+  return readCuratedJson<{ _doc?: string }>(EDITORIAL_PATH)?._doc;
 }

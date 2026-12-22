@@ -20,7 +20,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import type { LocalizedText } from '@contracts';
-import { writeJson } from '@datagen/lib/json';
+import { readCuratedJson, writeJson } from '@datagen/lib/json';
 import { getGuide, readGuideFile, readGuideVersionFile } from '@/lib/data/guides';
 import {
   fromContentDraft,
@@ -263,13 +263,8 @@ export async function addVersionPin(
  */
 function withKeptPin(vdir: string, config: RawConfig | null): RawConfig | null {
   const path = resolve(vdir, 'config.json');
-  if (!existsSync(path)) return config;
-  let pinned: unknown;
-  try {
-    pinned = (JSON.parse(readFileSync(path, 'utf8')) as { pinned?: unknown }).pinned;
-  } catch {
-    return config; // config illisible : on n'a rien à préserver
-  }
+  // Illisible : lève, plutôt que d'écraser un fichier dont on ignore ce qu'il porte.
+  const pinned = readCuratedJson<{ pinned?: unknown }>(path)?.pinned;
   if (!Array.isArray(pinned) || !pinned.length) return config;
   return { ...(config ?? {}), pinned: pinned as string[] };
 }

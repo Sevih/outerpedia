@@ -2,21 +2,16 @@
  * Écriture de la couche curée des EFFETS — réservée à l'ADMIN local.
  * Read-merge-write avec validation + clés triées (diffs git stables).
  */
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { EffectCurated } from '@contracts';
 import { compactEffect, validateEffectCurated } from '@datagen/curated/effects';
-import { writeJson } from '@datagen/lib/json';
+import { readCuratedJson, writeJson } from '@datagen/lib/json';
 import { withStoreLock } from '@/lib/admin/store-lock';
 
 const PATH = resolve(process.cwd(), 'data/curated/effects.json');
 
 function readAll(): Record<string, EffectCurated> {
-  try {
-    return JSON.parse(readFileSync(PATH, 'utf8')) as Record<string, EffectCurated>;
-  } catch {
-    return {};
-  }
+  return readCuratedJson<Record<string, EffectCurated>>(PATH) ?? {};
 }
 
 // Format CANONIQUE (`writeJson`) — sinon chaque édition reformate tout le fichier.

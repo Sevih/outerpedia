@@ -216,3 +216,14 @@ describe('dupliquer une version — `hidden` RESTE derrière', () => {
     expect(readVersion('2026-08')).toEqual({ label });
   });
 });
+
+describe('config.json illisible', () => {
+  it('l’enregistrement lève au lieu de l’écraser : l’épinglage qu’il porte serait perdu', async () => {
+    const path = join(versions, '2026-03', 'config.json');
+    const broken = `<<<<<<< HEAD\n${JSON.stringify({ group: GROUP, pinned: PINS })}\n=======\n`;
+    writeConfig('2026-03', {});
+    writeFileSync(path, broken, 'utf8');
+    await expect(saveGuideDraft(CAT, SLUG, draft('2026-03'))).rejects.toThrow('config.json');
+    expect(readFileSync(path, 'utf8')).toBe(broken);
+  });
+});

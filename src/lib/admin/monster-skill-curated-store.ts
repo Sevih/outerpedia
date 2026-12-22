@@ -12,9 +12,8 @@
  *   - `chipHide`/`chipAdd` sont par skill : la liste envoyée REMPLACE celle du
  *     skill (vide = suppression de la clé).
  */
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { writeJson } from '@datagen/lib/json';
+import { readCuratedJson, writeJson } from '@datagen/lib/json';
 import { withStoreLock } from '@/lib/admin/store-lock';
 
 const CURATED_PATH = resolve(process.cwd(), 'data/curated/monster-skills.json');
@@ -38,11 +37,7 @@ export interface KitCurationPatch {
 }
 
 function readFile(): CuratedFile {
-  try {
-    return JSON.parse(readFileSync(CURATED_PATH, 'utf8')) as CuratedFile;
-  } catch {
-    return {};
-  }
+  return readCuratedJson<CuratedFile>(CURATED_PATH) ?? {};
 }
 
 /** Sections de curation, lues FRAÎCHES du disque (l'éditeur vient d'écrire). */

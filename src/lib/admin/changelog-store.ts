@@ -8,25 +8,17 @@
  * 22/07 ; la fonction d'import retirée vit dans git si besoin d'archéologie).
  */
 import { randomBytes } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { writeJson } from '@datagen/lib/json';
+import { readCuratedArray } from '@/lib/admin/curated-array';
 import type { ChangelogEntry, ChangelogType, UnsavedChangelogEntry } from '@/lib/data/changelog';
 
 const CHANGELOG_PATH = resolve(process.cwd(), 'data/curated/changelog.json');
 
 const TYPES: ChangelogType[] = ['guide', 'update', 'feature', 'character', 'news', 'fix'];
 
-function readArray<T>(path: string): T[] {
-  try {
-    const data = JSON.parse(readFileSync(path, 'utf8'));
-    return Array.isArray(data) ? (data as T[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-export const loadChangelog = (): ChangelogEntry[] => readArray<ChangelogEntry>(CHANGELOG_PATH);
+export const loadChangelog = (): ChangelogEntry[] =>
+  readCuratedArray<ChangelogEntry>(CHANGELOG_PATH);
 
 /** Forme d'un id d'entrée : 8 caractères hexadécimaux (`randomBytes(4)`). */
 export const CHANGELOG_ID_RE = /^[0-9a-f]{8}$/;

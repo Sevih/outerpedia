@@ -2,11 +2,10 @@
  * Écriture des RECOS D'ÉQUIPEMENT curées — réservée à l'ADMIN local.
  * Read-merge-write avec validation + clés triées (diffs git stables).
  */
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { GearBuild } from '@contracts';
 import { validateGearBuilds } from '@datagen/curated/gear-reco';
-import { writeJson } from '@datagen/lib/json';
+import { readCuratedJson, writeJson } from '@datagen/lib/json';
 import { loadGearPresets } from '@/lib/data/gear-reco';
 import { collapseBuild } from '@/lib/admin/gear-preset-resolve';
 import { withStoreLock } from '@/lib/admin/store-lock';
@@ -15,11 +14,7 @@ import { normalizeReactor } from '@/lib/stats';
 const PATH = resolve(process.cwd(), 'data/curated/gear-reco.json');
 
 function readAll(): Record<string, GearBuild[]> {
-  try {
-    return JSON.parse(readFileSync(PATH, 'utf8')) as Record<string, GearBuild[]>;
-  } catch {
-    return {};
-  }
+  return readCuratedJson<Record<string, GearBuild[]>>(PATH) ?? {};
 }
 
 /** Valide puis enregistre les builds d'un perso. Liste vide → supprime la clé. */

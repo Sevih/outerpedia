@@ -10,9 +10,9 @@
  * `validateEvents` est le cœur PUR (testé) : il décrit ce qui rend un événement
  * publiable. Tout le reste (rendu, admin) suppose ces invariants tenus.
  */
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { writeJson } from '@datagen/lib/json';
+import { readCuratedArray } from '@/lib/admin/curated-array';
 import {
   EVENT_TYPES,
   EVENT_VIDEO_PLATFORMS,
@@ -26,14 +26,7 @@ const EVENTS_PATH = resolve(process.cwd(), 'data/curated/events.json');
 const SLUG_RE = /^_?[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HTTP_RE = /^https?:\/\/\S+$/;
 
-export function loadEventsForAdmin(): EventEntry[] {
-  try {
-    const data = JSON.parse(readFileSync(EVENTS_PATH, 'utf8')) as unknown;
-    return Array.isArray(data) ? (data as EventEntry[]) : [];
-  } catch {
-    return [];
-  }
-}
+export const loadEventsForAdmin = (): EventEntry[] => readCuratedArray<EventEntry>(EVENTS_PATH);
 
 const isIso = (s: string | undefined): boolean => !!s && !Number.isNaN(Date.parse(s));
 const hasEn = (m: { en?: string } | undefined): boolean => !!m?.en?.trim();

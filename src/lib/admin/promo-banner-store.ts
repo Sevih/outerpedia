@@ -12,9 +12,9 @@
  * jusqu'à l'audit F10 — elles étaient les seules des 16 stores dans ce cas,
  * alors même que leur sauvegarde publie sur R2.
  */
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { writeJson } from '@datagen/lib/json';
+import { readCuratedArray } from '@/lib/admin/curated-array';
 import { readLiveCoupons, writeLiveCoupons, type WriteResult } from '@/lib/data/live-coupons';
 import {
   normalizeCouponCode,
@@ -31,22 +31,13 @@ export { validateBanners, validateCoupons, type Banner, type PromoCode };
 const COUPONS_PATH = resolve(process.cwd(), 'data/curated/coupons.json');
 const BANNER_PATH = resolve(process.cwd(), 'data/curated/banner.json');
 
-function readArray<T>(path: string): T[] {
-  try {
-    const data = JSON.parse(readFileSync(path, 'utf8'));
-    return Array.isArray(data) ? (data as T[]) : [];
-  } catch {
-    return [];
-  }
-}
-
 // Format CANONIQUE (`writeJson`) — sinon chaque édition reformate tout le fichier.
 function writeArray(path: string, data: unknown): Promise<void> {
   return writeJson(path, data);
 }
 
-export const loadCoupons = (): PromoCode[] => readArray<PromoCode>(COUPONS_PATH);
-export const loadBanners = (): Banner[] => readArray<Banner>(BANNER_PATH);
+export const loadCoupons = (): PromoCode[] => readCuratedArray<PromoCode>(COUPONS_PATH);
+export const loadBanners = (): Banner[] => readCuratedArray<Banner>(BANNER_PATH);
 
 /**
  * Liste VIVANTE (R2) pour l'éditer, avec son jeton de version. Rafraîchit au
