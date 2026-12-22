@@ -112,6 +112,8 @@ export default async function TierListMaker({ lang }: { lang: Lang }) {
     exportJson: t('tools.tier-list-maker.export_json'),
     importJson: t('tools.tier-list-maker.import_json'),
     importError: t('tools.tier-list-maker.import_error'),
+    loadError: t('tools.tier-list-maker.load_error'),
+    loadRetry: t('tools.tier-list-maker.load_retry'),
     exportBlocked: t('tools.tier-list-maker.export_blocked'),
     sort: t('tools.tier-list-maker.sort'),
   };

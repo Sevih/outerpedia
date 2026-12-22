@@ -46,29 +46,48 @@ export function useTierListState({ canon }: { canon: Canon }) {
   // première édition pour que la barre d'adresse garde le lien compact.
   const shareBaselineRef = useRef<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  // Lien court dont la lecture a ÉCHOUÉ (réseau, stockage en panne) : son id,
+  // pour réessayer. Un lien mort (404) n'y passe pas : rien à réessayer.
+  const [failedShortId, setFailedShortId] = useState<string | null>(null);
+  const isPristine = !title && tiers.every((t) => t.items.length === 0);
 
-  useEffect(() => {
-    if (didHydrate.current) return;
-    didHydrate.current = true;
-
-    const apply = (z: string | null, fromShortLink = false) => {
+  const apply = useCallback(
+    (z: string | null, fromShortLink = false) => {
       const decoded = decodeState(z, canon);
       if (decoded && decoded.tiers.length) {
         setTitle(decoded.title);
         setTiers(decoded.tiers);
         if (fromShortLink && z) shareBaselineRef.current = z;
       }
-    };
+    },
+    [canon],
+  );
+
+  const loadShortLink = useCallback(
+    async (shortId: string) => {
+      try {
+        const r = await fetch(`/api/tierlist/${encodeURIComponent(shortId)}`);
+        if (!r.ok && r.status !== 404 && r.status !== 400) throw new Error(String(r.status));
+        const data = r.ok ? ((await r.json()) as { z?: unknown } | null) : null;
+        if (typeof data?.z === 'string') apply(data.z, true);
+        setFailedShortId(null);
+      } catch {
+        setFailedShortId(shortId);
+      }
+    },
+    [apply],
+  );
+
+  useEffect(() => {
+    if (didHydrate.current) return;
+    didHydrate.current = true;
 
     const params = new URLSearchParams(window.location.search);
     const shortId = params.get('s');
     if (shortId) {
-      fetch(`/api/tierlist/${encodeURIComponent(shortId)}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data: { z?: unknown } | null) => {
-          if (typeof data?.z === 'string') apply(data.z, true);
-        })
-        .catch(() => {})
+      // En microtâche, comme `?z=` ci-dessous : pas de setState dans l'effet.
+      void Promise.resolve()
+        .then(() => loadShortLink(shortId))
         .finally(() => setHydrated(true));
     } else {
       const z = params.get('z');
@@ -84,12 +103,14 @@ export function useTierListState({ canon }: { canon: Canon }) {
 
   useEffect(() => {
     if (!hydrated) return;
+    // Lien court pas encore lu : l'adresse le garde tant que rien n'est saisi,
+    // recharger la page suffit alors à réessayer.
+    if (failedShortId && isPristine) return;
     const handle = setTimeout(() => {
       const z = encodeState(title, tiers, canon);
       // Liste inchangée encore sous son lien court → ne pas toucher l'URL.
       if (shareBaselineRef.current === z) return;
       const path = window.location.pathname;
-      const isPristine = !title && tiers.every((t) => t.items.length === 0);
       const next = isPristine ? path : `${path}?z=${z}`;
       if (lastUrlRef.current !== next) {
         lastUrlRef.current = next;
@@ -99,7 +120,7 @@ export function useTierListState({ canon }: { canon: Canon }) {
       }
     }, 400);
     return () => clearTimeout(handle);
-  }, [hydrated, title, tiers, canon]);
+  }, [hydrated, title, tiers, canon, failedShortId, isPristine]);
 
   // ── Glisser-déposer (pointer events, souris + tactile) ──
   const startRef = useRef<{ x: number; y: number; key: string } | null>(null);
@@ -288,6 +309,8 @@ export function useTierListState({ canon }: { canon: Canon }) {
     'sr-only focus:not-sr-only focus:rounded focus:bg-amber-400 focus:px-2 focus:py-1 focus:text-xs focus:font-semibold focus:text-[#1a1a1a]';
 
   return {
+    /** Relit le lien court en échec ; `null` s'il n'y en a pas, ou plus (liste modifiée). */
+    retryShortLink: failedShortId && isPristine ? () => void loadShortLink(failedShortId) : null,
     title,
     setTitle,
     tiers,

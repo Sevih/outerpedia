@@ -476,6 +476,8 @@ const zh: Record<TranslationKey, string> = {
   'tools.tier-list-maker.export_json': '导出 JSON',
   'tools.tier-list-maker.import_json': '导入 JSON',
   'tools.tier-list-maker.import_error': '无法读取该文件。',
+  'tools.tier-list-maker.load_error': '无法加载分享的梯队表。',
+  'tools.tier-list-maker.load_retry': '重试',
   'tools.tier-list-maker.export_blocked':
     '你的浏览器拦截了图片导出——可能是隐私/防指纹设置或显卡驱动问题。请尝试其他浏览器，或为本站允许 canvas。',
   'tools.tier-list-maker.sort': '排序',

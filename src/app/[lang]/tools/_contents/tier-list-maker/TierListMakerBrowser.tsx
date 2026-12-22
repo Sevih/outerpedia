@@ -80,6 +80,7 @@ export function TierListMakerBrowser({
   // (découpage du 03/10/2026) — destructuré sous les MÊMES noms que les anciens
   // useState / useCallback.
   const {
+    retryShortLink,
     title,
     setTitle,
     tiers,
@@ -307,6 +308,22 @@ export function TierListMakerBrowser({
           e.target.value = '';
         }}
       />
+
+      {retryShortLink && (
+        <p
+          role="alert"
+          className="border-warn/40 bg-warn/10 text-warn mb-3 flex flex-wrap items-center justify-center gap-3 rounded-lg border px-3 py-2 text-sm"
+        >
+          {L.loadError}
+          <button
+            type="button"
+            onClick={retryShortLink}
+            className="border-warn/40 hover:bg-warn/10 cursor-pointer rounded border px-3 py-1 font-semibold"
+          >
+            {L.loadRetry}
+          </button>
+        </p>
+      )}
 
       <p className="text-content-subtle mb-3 text-center text-xs">{L.hint}</p>
 

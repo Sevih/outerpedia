@@ -102,6 +102,9 @@ export interface TlmLabels {
   exportJson: string;
   importJson: string;
   importError: string;
+  /** Lien court `?s=` illisible (réseau, stockage) et son bouton. */
+  loadError: string;
+  loadRetry: string;
   exportBlocked: string;
   sort: string;
 }

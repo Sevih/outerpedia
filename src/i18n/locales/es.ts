@@ -504,6 +504,8 @@ const es: Record<TranslationKey, string> = {
   'tools.tier-list-maker.export_json': 'Exportar JSON',
   'tools.tier-list-maker.import_json': 'Importar JSON',
   'tools.tier-list-maker.import_error': 'No se pudo leer ese archivo.',
+  'tools.tier-list-maker.load_error': 'No se pudo cargar esta tier list compartida.',
+  'tools.tier-list-maker.load_retry': 'Reintentar',
   'tools.tier-list-maker.export_blocked':
     'Tu navegador bloqueó la exportación de imagen — probablemente por una configuración de privacidad / anti-fingerprinting o un problema de controlador gráfico. Intenta con otro navegador o permite canvas en este sitio.',
   'tools.tier-list-maker.sort': 'Ordenar',
