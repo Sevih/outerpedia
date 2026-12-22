@@ -791,7 +791,7 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.sub.promotion': 'Promotion',
   'tools.damage-calculator.sub.normal': 'Normal',
   'tools.damage-calculator.sub.hard': 'Difficile',
-  'tools.damage-calculator.sub.very_hard': 'Très Difficile',
+  'tools.damage-calculator.sub.very_hard': 'Très difficile',
   'tools.damage-calculator.sub.pursuit': 'Poursuite',
   'tools.damage-calculator.sub.infiltration': 'Infiltration',
   // Transcend slider (TranscendControl)
