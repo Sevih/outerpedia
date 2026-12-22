@@ -6,6 +6,10 @@
  * même `id` sont deux DoT qui vivent et tapent à part (Vlada S3, damage-formula § 11).
  *   - tick = `stat` × `rate` ‰, lu EN DIRECT à chaque tour (hors bonus du lancement),
  *     relevé par Σ `dotBoost` ; `ignoresDef` : ni défense, ni PEN, ni réduction ;
+ *   - un tick ne prend NI critique, NI taux de dégâts (DMG Increase de la fiche, `kitDmg`,
+ *     `eeDmg`, `teamPassives` › `dmg`, `damage-nodes.json`), NI taux d'élément. Hors
+ *     `ignoresDef`, seules jouent la DEF de la cible, la PEN de la fiche et la STAT de
+ *     réduction de dégâts de la cible, bornée à 900 ‰ (`CFormula.CalcDamageDOT`) ;
  *   - `stat` : `atk`, `hp`, `eff` du héros, ou `targetHp` (Curse, PV max de la cible) ;
  *   - `turns` : -1 = sans fin ; `stacks` : poids du taux, absent = 1 ;
  *   - `chance` : ‰, avant la résistance ; `ignoreResist` : pas de jet de résistance ;
