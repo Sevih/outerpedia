@@ -258,48 +258,17 @@ import {
   findBuff,
   formatRowValue,
   isStatSheetBuff,
-  loadBuffGroups,
   loadBuffIndex,
-  setBuffId,
-  setBuffLevel,
 } from '../lib/buff';
 import { fillValuePlaceholders, type BuffValues } from '../lib/placeholders';
-import { bool, loadTable, singleValue, splitCsv, type Row } from '../lib/tables';
+import { bool, loadTable, singleValue, type Row } from '../lib/tables';
 import { cetOfValue } from '../lib/enums';
 import { assetTypeNames } from '../lib/dump';
 import { loadTextIndex, resolveText } from '../lib/text';
-import { eeScalings } from '../lib/ee-scaling';
-import { teamPassiveReader } from '../lib/team-passives';
-import {
-  kitScaling,
-  loadKitScalingTables,
-  type KitBonus,
-  type ScalingSkill,
-} from '../lib/kit-scaling';
-import { missingStatKeys, STAT_KEYS, statKeysFile } from '../lib/stat-keys';
-import {
-  buildDamageCharacters,
-  type DamageCharacter,
-  type DamageTrustLine,
-} from '../damage/characters';
+import { missingStatKeys, statKeysFile } from '../lib/stat-keys';
 import { buildDamageGrowth } from '../damage/growth';
-import { bestSkillOf, skillMaxFactor } from './solver-best-skill';
 import { buildDamageNodes } from './solver-damage-nodes';
-import { effectNamer } from './solver-effect-name';
-import { buildGearEffects } from './solver-gear-effects';
-import { rotationOf } from './solver-rotation';
 import { buildBossTargets } from './solver-boss-targets';
-import { buildEffectGlossary } from '../lib/effects';
-import { DOT_BOOST, dotsOf, eeDotBoosts, eeMarksByHero, kitDotBoosts } from './solver-dots';
-import { ADVANTAGE, advantageOf, LAUNCH_DMG, ownDebuffsOf } from './solver-launch-dmg';
-import {
-  eePens,
-  kitPenOf,
-  SLOT_OF,
-  type KitTiers,
-  type LaunchHero,
-  type LaunchSkill,
-} from './solver-launch-pen';
 import { buildTeamBosses } from './solver-team-bosses';
 import {
   guaranteedAssets,
@@ -308,69 +277,24 @@ import {
   type RewardAsset,
   type RewardTables,
 } from './solver-rewards';
-import { buildSolverHeroGrowth, presentTypeOf } from './solver-hero-growth';
+import { buildSolverHeroGrowth } from './solver-hero-growth';
 import { buildChests, progressionItemIds } from './solver-chests';
 import { buildHeroGrowth } from './hero-growth';
 import { buildTranscend } from '../extractor/transcend';
 import type { CatalogEntry } from './item-catalog';
 import { buildSingularity } from './singularity';
-import { moduleOptionGradeOf } from './chaos-equipment';
 import { buildChaosRift } from './chaos-rift';
 import { buildSolverChaosRift } from './solver-chaos-rift';
 import { conditionalLabel } from './equipment';
-import {
-  computeCharacterIngredients,
-  type CharacterIngredients,
-  type CodexLevel,
-} from './solver-ingredients';
+import { buildSolverCharacters } from './solver-characters';
+import { buildSolverSets, type SolverSetsView } from './solver-sets';
+import { computeCharacterIngredients, type CodexLevel } from './solver-ingredients';
 
 const lang = 'English';
 
 /** Forme du contrat — ne monte que pour un changement mal lu par une ancienne app (cf. en-tête, (a)→(b)→(c)). */
 export const SOLVER_SCHEMA = 2;
 
-// ---- vue « sets » injectée depuis buildEquipment() (même build, source unique) --
-interface SetsViewEffect {
-  desc?: { en?: string };
-  stat?: string;
-  value?: string;
-}
-export interface SolverSetsView {
-  [groupId: string]: {
-    icon?: string;
-    tiers: ({ '2p'?: SetsViewEffect | null; '4p'?: SetsViewEffect | null } | null)[];
-  };
-}
-
-// Prose des bonus de set : desc du JEU quand la vue en a une (sets à buff —
-// Revenge…), sinon SYNTHÈSE « <Label> +<valeur> » depuis le {stat, value} de
-// la vue — le libellé historique exact (contrat de la référence gear-solver).
-const SET_STAT_LABEL: Record<string, string> = {
-  atk: 'Attack',
-  def: 'Defense',
-  hp: 'Health',
-  critical_rate: 'Crit Chance',
-  buff_chance: 'Effectiveness',
-  buff_resist: 'Resilience',
-  counter_rate: 'Counterattack Chance',
-  enemy_critical_dmg_reduce: 'Crit DMG Reduc',
-  vampiric: 'Lifesteal',
-  pierce_power_rate: 'Penetration',
-  critical_dmg: 'Crit DMG',
-  speed: 'Speed',
-  enter_bp: 'Gains AP at the start of battle',
-};
-function setProse(e: SetsViewEffect | null | undefined): string | null {
-  if (!e) return null;
-  if (e.desc?.en) return e.desc.en;
-  if (e.stat && e.value != null) {
-    const label = SET_STAT_LABEL[e.stat];
-    if (label) return `${label} +${e.value}`;
-  }
-  return null;
-}
-
-// ---- helpers fidèles à l'ancien build.mjs ---------------------------------------
 const SLOT: Record<string, string> = {
   ITS_EQUIP_WEAPON: 'weapon',
   ITS_EQUIP_HELMET: 'helmet',
@@ -725,18 +649,6 @@ export function reforgeBudgets(
 }
 
 /** Ligne de `trust-buffs.json`. */
-interface TrustBuffRow {
-  stat: string;
-  apply: string;
-  value: number;
-}
-
-/** `characters.json` › `trust`. */
-interface HeroTrust {
-  stat: string;
-  steps: [level: number, flat: number][];
-}
-
 /**
  * Niveau du perso qui débloque chaque palier d'évolution. Client :
  * `CTempletManager.GetCharacterEvolutionLevelCurrentLevel(Element, BasicStar, Level)`
@@ -774,11 +686,98 @@ export function evoUnlockLevels(rows: Row[]): Record<string, number> {
   );
 }
 
+export type { SolverSetsView };
+
 export interface SolverFiles {
   /** nom de fichier (sans dossier) → contenu, dans l'ORDRE d'émission de l'ancien build.mjs. */
   files: [string, unknown][];
   /** `{schema, resVersion, hash, builtAt}` — `builtAt` idempotent contre le version.json COMMITTÉ. */
   version: { schema: number; resVersion: string; hash: string; builtAt: string };
+}
+
+/**
+ * sub-ticks : recomposé depuis ItemOptionTemplet (item-stats-detail est mort).
+ * Pool de subs par palier d'étoiles : le SubOptionGroupID MAJORITAIRE des
+ * gears unique 5★/6★ (105/106 aujourd'hui — dérivé dynamiquement, robuste au
+ * drift). step : flat = OptionValue brut ; % = OptionValue per-mille ÷10.
+ */
+function subTicksOf(
+  itemTemplet: Row[],
+  itemOptionRows: Row[],
+): Record<string, Record<string, { step: number; percent: boolean }>> {
+  const SUB_STAT_KEY: Record<string, { flat: string; pct: string }> = {
+    ST_ATK: { flat: 'atk', pct: 'atkPct' },
+    ST_DEF: { flat: 'def', pct: 'defPct' },
+    ST_HP: { flat: 'hp', pct: 'hpPct' },
+  };
+  const subGroupByStar = new Map<number, string>();
+  for (const star of [5, 6]) {
+    const counts = new Map<string, number>();
+    for (const it of itemTemplet) {
+      const slot = SLOT[it.ItemSubType ?? ''];
+      if (!slot || slot === 'exclusive' || slot === 'ooparts') continue;
+      if (Number(it.BasicStar) !== star || !it.SubOptionGroupID) continue;
+      counts.set(it.SubOptionGroupID, (counts.get(it.SubOptionGroupID) ?? 0) + 1);
+    }
+    const top = [...counts].sort((a, b) => b[1] - a[1])[0];
+    if (top) subGroupByStar.set(star, top[0]);
+  }
+  const subTicks: Record<string, Record<string, { step: number; percent: boolean }>> = {};
+  for (const [star, groupId] of subGroupByStar) {
+    const row: Record<string, { step: number; percent: boolean }> = {};
+    for (const o of itemOptionRows) {
+      if (o.GroupID !== groupId || o.OptionType !== 'IOT_STAT') continue;
+      const keys = SUB_STAT_KEY[o.StatType ?? ''];
+      if (!keys) continue;
+      const pct = o.ApplyingType === 'OAT_RATE';
+      const key = pct ? keys.pct : keys.flat;
+      const raw = Number(o.OptionValue);
+      // Le client (`CItemSubOptionData`) part d'`OptionValue` et ajoute `OptionFactor`
+      // par niveau : prendre `OptionValue` pour le pas d'un tick ne tient que tant
+      // que les deux sont égaux (vrai sur 105/106 au 15/10/2026). Un patch qui les
+      // sépare doit casser ICI, pas servir des ticks faux en silence.
+      if (Number(o.OptionFactor) !== raw) {
+        throw new Error(
+          `solver : sub-tick ${o.ID} (groupe ${groupId}, ${o.StatType} ${o.ApplyingType}) — ` +
+            `OptionFactor ${o.OptionFactor} ≠ OptionValue ${o.OptionValue} : le pas d'un tick ` +
+            `n'est plus OptionValue, revoir sub-ticks.json et sa lecture par gear-solver`,
+        );
+      }
+      row[key] = { step: pct ? raw / 10 : raw, percent: pct };
+    }
+    if (Object.keys(row).length) subTicks[String(star)] = row;
+  }
+  return subTicks;
+}
+
+/** version.json : hash de contenu + `builtAt` idempotent contre le COMMITTÉ. */
+function versionOf(files: SolverFiles['files'], resVersion: string): SolverFiles['version'] {
+  // Hash = sha256 cumulé `nom + JSON compact` dans l'ordre d'émission ci-dessus
+  // (stable ssi le CONTENU est stable, indépendant du format d'écriture disque).
+  const digest = createHash('sha256');
+  for (const [name, data] of files) {
+    digest.update(name);
+    digest.update(JSON.stringify(data));
+  }
+  const hash = digest.digest('hex').slice(0, 12);
+  // `builtAt` = millésime du DERNIER vrai changement : si le hash committé est
+  // identique, on reprend son builtAt — un rebuild no-op ne salit pas git.
+  const committedPath = resolve('data/generated/solver/version.json');
+  let builtAt = new Date().toISOString();
+  if (existsSync(committedPath)) {
+    try {
+      const prior = JSON.parse(readFileSync(committedPath, 'utf8')) as {
+        hash?: string;
+        builtAt?: string;
+      };
+      if (prior.hash === hash && prior.builtAt) builtAt = prior.builtAt;
+    } catch {
+      /* malformé → re-stamp */
+    }
+  }
+  // `schema` et `resVersion` hors du hash : un patch du jeu sans changement des
+  // tables ne doit pas faire re-télécharger toutes les installations.
+  return { schema: SOLVER_SCHEMA, resVersion, hash, builtAt };
 }
 
 export function buildSolver(inputs: {
@@ -1103,379 +1102,23 @@ export function buildSolver(inputs: {
     },
   });
 
-  // ---- sets + singularity-options + ee-passives (une passe ItemSpecialOption) ----
-  const buffByID = new Map<string, Row>();
-  for (const b of buffTemplet) {
-    const cur = buffByID.get(b.BuffID ?? '');
-    if (!cur || Number(b.Level) > Number(cur.Level)) buffByID.set(b.BuffID ?? '', b);
-  }
-  // `p2` / `p4` = stat de FICHE du palier, `null` quand il n'en a pas. Seul un
-  // effet `IOT_STAT` en est une : le client verse les `IOT_BUFF` de set dans
-  // `m_ItemSetBuffTempletList` (`CCharacterData.CreateBuffSetItem`), que
-  // `GetStatPremiumBuffList` ne lit pas, et `CStatValue.SetSetItemValue` ignore
-  // tout ce qui n'est pas `IOT_STAT`. Les effets de combat des sets
-  // (Pulverization, Weakness, Augmentation, Immunity, Revenge…) n'ont donc
-  // aucun `p2` / `p4` ; ils sont dans `combatEffects`, pour l'affichage
-  // seulement. La prose `p2_desc` / `p4_desc` les décrit.
-  function resolveSetEffectEntry(
-    optionType: string | undefined,
-    stat: string | undefined,
-    ap: string | undefined,
-    value: string | undefined,
-  ): { st: string; ap?: string; v: number } | null {
-    if (optionType !== 'IOT_STAT' || !stat || stat === 'ST_NONE') return null;
-    return { st: stat, ap, v: Number(value) };
-  }
-  // `combatEffects` : effets `IOT_BUFF` d'un palier, pour l'affichage seulement
-  // (cf. en-tête). Ligne du client : niveau = `BuffLevel_xP + 1`, ligne de plus
-  // haut `Level` ≤ ce niveau (à égalité, la dernière) ; `BT_GROUP` déplié comme
-  // `resolveBuffEffects` (equipment.ts).
-  interface CombatEffect {
-    buffId: string;
-    type: string;
-    st?: string;
-    ap?: string;
-    v?: number;
-    target: string;
-    cond?: string;
-    /** Chaos Modules seulement, cf. `moduleGateOf`. */
-    skills?: LaunchSkill[];
-    dualOnly?: true;
-    condStat?: string;
-  }
-  const setBuffRows = loadBuffIndex();
-  const setBuffGroups = loadBuffGroups();
-  function setBuffRowAt(buffId: string, level: number): Row | undefined {
-    let best: Row | undefined;
-    for (const r of setBuffRows.get(buffId) ?? []) {
-      const lv = Number(r.Level);
-      if (lv <= level && (!best || lv >= Number(best.Level))) best = r;
-    }
-    return best;
-  }
-  function combatEffectsOf(buffId: string, level: number, depth = 0): CombatEffect[] {
-    if (depth > 4) throw new Error(`solver : BT_GROUP trop profond sous ${buffId}`);
-    const b = setBuffRowAt(buffId, level);
-    if (!b) throw new Error(`solver : buff de set ${buffId} sans ligne de niveau ≤ ${level}`);
-    if (b.Type === 'BT_GROUP') {
-      const grp = setBuffGroups.get(b.Value ?? '');
-      if (!grp) throw new Error(`solver : groupe ${b.Value} du buff de set ${buffId} absent`);
-      return grp.kids.flatMap((kid) => combatEffectsOf(kid, level, depth + 1));
-    }
-    return [
-      {
-        buffId: b.BuffID,
-        type: b.Type,
-        ...(b.StatType && b.StatType !== 'ST_NONE' ? { st: b.StatType } : {}),
-        ...(b.ApplyingType ? { ap: b.ApplyingType } : {}),
-        ...(b.Value ? { v: Number(b.Value) } : {}),
-        target: b.TargetType,
-        ...(b.BuffConditionType && b.BuffConditionType !== 'NONE'
-          ? { cond: b.BuffConditionType }
-          : {}),
-      },
-    ];
-  }
-  function setCombatEffects(s: Row, piece: '2P' | '4P'): CombatEffect[] | null {
-    const buffId = setBuffId(s, piece);
-    if (s[`OptionType_${piece}`] !== 'IOT_BUFF' || !buffId) return null;
-    return combatEffectsOf(buffId.trim(), setBuffLevel(s, piece));
-  }
-  // GroupIDs des EE : la 1re part de l'UniqueOptionID d'un item EXCLUSIVE.
-  const eeGroupIds = new Set<string>();
-  for (const it of itemTemplet) {
-    if (it.ItemSubType !== 'ITS_EQUIP_EXCLUSIVE') continue;
-    for (const g of String(it.UniqueOptionID ?? '').split(',')) if (g) eeGroupIds.add(g);
-  }
-
-  interface SetOut {
-    name: string | null;
-    desc: string | null;
-    levels: {
-      level: number;
-      p2: { st: string; ap?: string; v: number } | null;
-      p4: { st: string; ap?: string; v: number } | null;
-      p2_desc: string | null;
-      p4_desc: string | null;
-      breakLimitCounts: number[];
-      ignoreLowSet: boolean;
-      combatEffects: { p2: CombatEffect[] | null; p4: CombatEffect[] | null };
-    }[];
-  }
-  const sets: Record<string, SetOut> = {};
-  const singularityOptions: Record<string, unknown> = {};
-  const eePassives: Record<
-    string,
-    { levelThreshold: number; st?: string; ap?: string; v: number }[]
-  > = {};
-  // Options de Chaos Module (ajout 1.4.23, `schema` inchangé) : une entrée par
-  // LIGNE d'`ItemSpecialOptionTemplet` des groupes portés par un Module
-  // (`SpecialOptionGroupID`), clé = `ID` de ligne = `WSItemData.SpecialOptionID`
-  // d'un Module en jeu. `level` 1 = le plus fort ; `grade` = `OptionGrade`, le
-  // rang affiché (1 = SSS … 10 = E, `SYS_SPECIAL_EQUIP_OPTION_GRADE_n` ; ajout
-  // 13/12/2026, `schema` inchangé) : il diffère de `level` pour les Modules
-  // Rares (groupes 34000 à 34400 : niveau 1 à 5 = rang 6 à 10), 335001 (1 / 6)
-  // et les groupes 33601 à 33605 (2 / 7) ; égal seulement pour les Uniques
-  // (33000 à 33400), d'où un champ à part ; `classLimit` = `CCT_*` brut ;
-  // `effect` = clé de l'effet commune à ses niveaux (`DescID` sans le niveau) ;
-  // `combatOnly` = `!isStatSheetBuff` (aucun au 08/12/2026 : effets de combat) ;
-  // `combatEffects` = le buff déplié comme ceux des sets. Le client les ignore
-  // en PvP et en RTA (`IsChaosGrowthExcludedContent`).
-  // Ajout 20/12/2026 (`schema` inchangé), sur l'entrée de `combatEffects` :
-  // `skills` = attaques servies (absent : toutes) ; `dualOnly` = la Dual Attack
-  // seulement ; `condStat` = stat comparée par `cond` (`ST_*`, la cible au plus égale
-  // au porteur pour `TARGET_UNDER_COMPARE_TO_STAT_CASTER`).
-  const COMPARED_STAT_TYPE: Record<number, string> = {
-    4: 'ST_ATK',
-    15: 'ST_BUFF_CHANCE',
-    16: 'ST_BUFF_RESIST',
-  };
-  function moduleGateOf(b: Row): Pick<CombatEffect, 'skills' | 'dualOnly' | 'condStat'> {
-    const callers = splitCsv(b.CallerSkillType).filter((c) => c !== 'SKT_ALL');
-    const dual = callers.length > 0 && callers.every((c) => c.startsWith('SKT_BACKUP_'));
-    const skills = dual ? [] : callers.map((c) => SLOT_OF[c]);
-    if (skills.some((s) => !s))
-      throw new Error(`solver : Chaos Module ${b.BuffID}, attaques ${b.CallerSkillType}`);
-    const compares = b.BuffConditionType?.endsWith('_COMPARE_TO_STAT_CASTER');
-    const condStat = compares ? COMPARED_STAT_TYPE[Number(b.BuffConditionValue)] : undefined;
-    if (compares && !condStat)
-      throw new Error(`solver : Chaos Module ${b.BuffID}, stat ${b.BuffConditionValue} comparée`);
-    return {
-      ...(skills.length ? { skills } : {}),
-      ...(dual ? { dualOnly: true } : {}),
-      ...(condStat ? { condStat } : {}),
-    };
-  }
-  function chaosModuleOptionsOf(items: Row[], rows: Row[]): Record<string, unknown> {
-    const classOfGroup = new Map<string, string>();
-    for (const it of items)
-      if (it.ItemSubType === 'ITS_EQUIP_CHAOS_MODULE' && it.SpecialOptionGroupID)
-        classOfGroup.set(it.SpecialOptionGroupID, it.ClassLimit ?? 'CCT_NONE');
-    // Une option qu'aucun Module ne tire plus reste servie : les pièces déjà possédées
-    // la portent encore (335001, Starter 310005 d'avant le patch du 22/12/2026). Sa
-    // classe est celle des options tirées du même effet.
-    const effectOf = (s: Row): string => String(s.DescID ?? '').replace(/_\d+$/, '');
-    const classOfEffect = new Map<string, string>();
-    for (const s of rows) {
-      const cls = classOfGroup.get(s.GroupID ?? '');
-      if (cls) classOfEffect.set(effectOf(s), cls);
-    }
-    const out: Record<string, unknown> = {};
-    for (const s of rows) {
-      let classLimit = classOfGroup.get(s.GroupID ?? '');
-      if (!classLimit) {
-        if (!s.BuffID?.startsWith('BID_CHAOS_MODULE_')) continue;
-        classLimit = classOfEffect.get(effectOf(s));
-        if (!classLimit)
-          throw new Error(`solver : option de Chaos Module ${s.ID} plus tirée, classe inconnue`);
-      }
-      const buff = s.BuffID ? buffByID.get(s.BuffID) : undefined;
-      if (s.OptionType !== 'IOT_BUFF' || !s.BuffID || !buff)
-        throw new Error(`solver : option de Chaos Module ${s.ID} sans buff résolu`);
-      const grade = moduleOptionGradeOf(s);
-      out[s.ID] = {
-        group: s.GroupID,
-        classLimit,
-        effect: effectOf(s),
-        level: Number(s.Level),
-        grade,
-        weight: Number(s.Rate),
-        buffId: s.BuffID,
-        name: textSkill.get(s.NameID ?? '') ?? null,
-        desc: textSkill.get(s.DescID ?? '') ?? null,
-        combatOnly: !isStatSheetBuff(buff),
-        combatEffects: combatEffectsOf(s.BuffID, 1).map((e) => {
-          const b = setBuffRowAt(e.buffId, 1);
-          return b ? { ...e, ...moduleGateOf(b) } : e;
-        }),
-      };
-    }
-    return out;
-  }
-  // Équipement Chaos (ajout 11/12/2026, `schema` inchangé) : ce qui relie une
-  // pièce Chaos en jeu aux lignes déjà servies par id. Valeurs : `options.json`
-  // (Reactor : ids de `WSItemData.OptionList`, pas de facteur d'amélioration,
-  // aucune table d'enchant pour ces sous-types) et `buffs.json` ; effets de
-  // Module : `chaos-module-options.json`. Le client ignore tout en PvP et RTA.
-  // Ajout 13/12/2026 (carte « Scrap value » de Gear Solver, `schema` inchangé) : `canSell`, `sellPrice`,
-  // `canDissolve`, `dissolve` sur chaque Reactor et Module, comme une entrée
-  // d'`equipment.json` (`equipmentScrap`, `chaosScrap` plus haut).
-  function chaosEquipmentOf(items: Row[], optionRows: Row[]): Record<string, unknown> {
-    const reactors: Record<string, { grade: string; slots: string[] } & SolverScrap> = {};
-    const modules: Record<
-      string,
-      { grade: string; classLimit: string; group: string } & SolverScrap
-    > = {};
-    const scrapOf = (id: string): SolverScrap => {
-      const s = chaosScrap.get(id);
-      if (!s) throw new Error(`solver : pièce Chaos ${id} sans vente ni désassemblage calculés`);
-      return s;
-    };
-    for (const it of items) {
-      if (it.ItemSubType === 'ITS_EQUIP_CHAOS_REACTOR')
-        reactors[it.ID] = {
-          grade: it.ItemGrade ?? '',
-          slots: splitCsv(it.MainOptionGroupID),
-          ...scrapOf(it.ID),
-        };
-      else if (it.ItemSubType === 'ITS_EQUIP_CHAOS_MODULE')
-        modules[it.ID] = {
-          grade: it.ItemGrade ?? '',
-          classLimit: it.ClassLimit ?? 'CCT_NONE',
-          group: it.SpecialOptionGroupID ?? '',
-          ...scrapOf(it.ID),
-        };
-    }
-    const wanted = new Set(Object.values(reactors).flatMap((r) => r.slots));
-    // Servis sans être dans un `slots` : le rang des lignes des pièces déjà possédées.
-    // Un groupe qu'un patch retire du tirage reste en table, dans le même millier
-    // d'ids que les groupes tirés, que les Reactors sont seuls à occuper (30000,
-    // 30100 et 30200 du Starter 300003, retirés le 22/12/2026).
-    const blockOf = (g: string | undefined): number => Math.floor(Number(g) / 1000);
-    const blocks = new Set([...wanted].map(blockOf));
-    for (const o of optionRows) if (blocks.has(blockOf(o.GroupID))) wanted.add(o.GroupID!);
-    const reactorGroups: Record<string, { id: string; grade: number; weight: number }[]> = {};
-    for (const o of optionRows)
-      if (wanted.has(o.GroupID ?? ''))
-        (reactorGroups[o.GroupID ?? ''] ??= []).push({
-          id: o.ID,
-          grade: Number(o.OptionGrade),
-          weight: Number(o.Rate),
-        });
-    for (const g of wanted)
-      if (!reactorGroups[g]?.length) throw new Error(`solver : groupe de Reactor ${g} vide`);
-    // Astral Prisms : sous-option d'une pièce Chaos (`SubOptionList`, pièces à
-    // durabilité seulement) → objet prisme (`GetGemItemTempletBySubOptionID` :
-    // l'option est dans un `SubOptionGroupID` du prisme) → élément
-    // (`GetAstralPrismElement`). Niveau du buff (`GetPrismBuffLevel`) = nombre de
-    // prismes de CET élément sur la pièce, au moins 1.
-    const byGroup = new Map<string, Row[]>();
-    for (const o of optionRows)
-      (byGroup.get(o.GroupID ?? '') ?? byGroup.set(o.GroupID ?? '', []).get(o.GroupID ?? '')!).push(
-        o,
-      );
-    const prisms: Record<string, { item: string; element: string; buffId: string }> = {};
-    for (const it of items) {
-      const m = /^ITS_ASTRAL_PRISM_([A-Z]+)$/.exec(it.ItemSubType ?? '');
-      if (!m) continue;
-      for (const g of splitCsv(it.SubOptionGroupID))
-        for (const o of byGroup.get(g) ?? []) {
-          if (o.OptionType !== 'IOT_BUFF' || !o.BuffID)
-            throw new Error(`solver : option ${o.ID} du prisme ${it.ID} sans buff`);
-          if (!buffs[o.BuffID])
-            throw new Error(`solver : buff de prisme ${o.BuffID} absent de buffs.json`);
-          prisms[o.ID] = { item: it.ID, element: `CET_${m[1]}`, buffId: o.BuffID };
-        }
-    }
-    return { reactors, reactorGroups, modules, prisms };
-  }
-  for (const s of specialOptRows) {
-    const initialDesc = textItem.get(s.DescID ?? '') ?? textItem.get(s.SimpleDescID ?? '') ?? null;
-    const g = (sets[s.GroupID ?? ''] ??= {
-      name: textItem.get(s.NameID ?? '') ?? null,
-      desc: initialDesc,
-      levels: [],
-    });
-    g.desc ??= initialDesc;
-    const setLevel = Number(s.Level);
-    // setLevel 1 = palier 4★ (tiers[0] de la vue equipment), 2 = palier 6★ (tiers[1]).
-    const tierView = setsView[s.GroupID ?? '']?.tiers?.[setLevel - 1];
-    g.levels.push({
-      level: setLevel,
-      p2: resolveSetEffectEntry(
-        s.OptionType_2P,
-        s.StatType_2P,
-        s.ApplyingType_2P,
-        s.OptionValue_2P,
-      ),
-      p4: resolveSetEffectEntry(
-        s.OptionType_4P,
-        s.StatType_4P,
-        s.ApplyingType_4P,
-        s.OptionValue_4P,
-      ),
-      p2_desc: setProse(tierView?.['2p']),
-      p4_desc: setProse(tierView?.['4p']),
-      // Règle d'agrégation par pièce : en-tête du fichier (outerpedia est la source).
-      breakLimitCounts: String(s.BreakLimitCount ?? '')
-        .split(',')
-        .map((x) => x.trim())
-        .filter(Boolean)
-        .map(Number),
-      ignoreLowSet: bool(s.IgnoreLowSet),
-      combatEffects: { p2: setCombatEffects(s, '2P'), p4: setCombatEffects(s, '4P') },
-    });
-    // Options Singularité (groupes 30000/31000) — TOUTES émises ; seules les
-    // inconditionnelles BT_STAT_PREMIUM comptent hors combat (combatOnly sinon).
-    if (
-      s.OptionType === 'IOT_BUFF' &&
-      s.BuffID &&
-      (s.GroupID === '30000' || s.GroupID === '31000')
-    ) {
-      const buff = buffByID.get(s.BuffID);
-      if (buff && buff.StatType && buff.StatType !== 'ST_NONE') {
-        const unconditional =
-          buff.Type === 'BT_STAT_PREMIUM' &&
-          (!buff.BuffConditionType || buff.BuffConditionType === 'NONE');
-        singularityOptions[s.ID] = {
-          st: buff.StatType,
-          ap: buff.ApplyingType,
-          v: Number(buff.Value),
-          name: textSkill.get(s.NameID ?? '') ?? null,
-          desc: textSkill.get(s.DescID ?? '') ?? null,
-          combatOnly: !unconditional,
-        };
-      }
-    }
-    // Passif EE à palier de niveau — split des BuffID à VIRGULES (bug Eris :
-    // le lookup de la chaîne entière perdait aussi le passif SELF ; 7 EE touchés).
-    // Filtre = celui du client (`isStatSheetBuff`), pas de condition ni de durée.
-    if (s.BuffID && eeGroupIds.has(s.GroupID ?? '')) {
-      for (const bid of String(s.BuffID).split(',')) {
-        if (!bid) continue;
-        const buff = buffByID.get(bid);
-        if (buff && isStatSheetBuff(buff)) {
-          (eePassives[s.GroupID ?? ''] ??= []).push({
-            levelThreshold: Number(s.Level),
-            st: buff.StatType,
-            ap: buff.ApplyingType,
-            v: Number(buff.Value),
-          });
-        }
-      }
-    }
-    // Option unique `IOT_STAT` d'un EE (seul cas au 15/10 : 2100078, Fatal, CHD
-    // +300 à +10) : le client la verse par `CStatValue.SetItemOptionsValue`
-    // (branche `ITS_EQUIP_EXCLUSIVE`) dans `m_nItemOptionValue`, pas en buff.
-    // gear-solver range toute entrée d'`ee-passives` dans le canal buff ; pour
-    // un `OAT_ADD` les deux canaux s'additionnent au même endroit de
-    // `CFormula.CalcFinalStat`, pas pour un `OAT_RATE`.
-    if (
-      eeGroupIds.has(s.GroupID ?? '') &&
-      s.OptionType === 'IOT_STAT' &&
-      s.StatType &&
-      s.StatType !== 'ST_NONE'
-    ) {
-      if (s.ApplyingType !== 'OAT_ADD') {
-        throw new Error(
-          `solver : option unique IOT_STAT ${s.ID} de l'EE ${s.GroupID} en ${s.ApplyingType} — ` +
-            `une version installée de gear-solver la lirait dans le canal buff, faux hors ` +
-            `OAT_ADD : il faut d'abord un champ qui dise le canal (étape (a) de l'en-tête)`,
-        );
-      }
-      (eePassives[s.GroupID ?? ''] ??= []).push({
-        levelThreshold: Number(s.Level),
-        st: s.StatType,
-        ap: s.ApplyingType,
-        v: Number(s.OptionValue),
-      });
-    }
-  }
-  emit('sets.json', sets);
-  emit('singularity-options.json', singularityOptions);
-  emit('chaos-module-options.json', chaosModuleOptionsOf(itemTemplet, specialOptRows));
-  emit('chaos-equipment.json', chaosEquipmentOf(itemTemplet, itemOptionRows));
-  emit('ee-passives.json', eePassives);
+  // ---- sets, options de Singularité, équipement Chaos, passifs d'EE : solver-sets.ts ----
+  const sets = buildSolverSets({
+    itemTemplet,
+    specialOptRows,
+    itemOptionRows,
+    buffTemplet,
+    setsView,
+    textItem,
+    textSkill,
+    buffs,
+    chaosScrap,
+  });
+  emit('sets.json', sets.sets);
+  emit('singularity-options.json', sets.singularityOptions);
+  emit('chaos-module-options.json', sets.chaosModuleOptions);
+  emit('chaos-equipment.json', sets.chaosEquipment);
+  emit('ee-passives.json', sets.eePassives);
 
   // ---- equipment-passives : texte du passif par palier de breakthrough ----
   const specialOptByID = new Map<string, Row>();
@@ -1752,399 +1395,23 @@ export function buildSolver(inputs: {
     }),
   );
 
-  // ---- characters (+ dmgStat/dmgSec/noCrit re-dérivés des tables BRUTES) ----
-  // L'ancien monde lisait `public/damage-calc/buffs/{id}.json` (dérivé,
-  // disparu). Équivalences brutes, calibrées sur la référence gear-solver :
-  //   - dmgStat : BT_SWAP_STAT_ATTACK (ST_DEF/ST_HP) sur un skill du kit ;
-  //   - dmgSec  : BT_DMG_OWNER_STAT, ratio = Value/1000 (> 0), plus haut par stat ;
-  //     kitDmgSec = les mêmes buffs, une entrée chacun ;
-  //   - noCrit  : ST_CRITICAL_RATE ≤ −1000 sur ME — le jeu l'encode en buff
-  //     `_passive` réappliqué à CHAQUE SKILL_START (Turn=1), donc toujours
-  //     actif en pratique (Rhona, K.Tamamo, G.Nella).
-  const skillRowsBySkillId = new Map<string, Row[]>();
-  for (const r of skillLevels) {
-    const arr = skillRowsBySkillId.get(r.SkillID ?? '') ?? [];
-    arr.push(r);
-    skillRowsBySkillId.set(r.SkillID ?? '', arr);
-  }
-  const SCALING_STAT_TO_KEY: Record<string, string> = {
-    ST_ATK: 'atk',
-    ST_DEF: 'def',
-    ST_HP: 'hp',
-    ST_SPEED: 'spd',
-    ST_BUFF_CHANCE: 'eff',
-    ST_CRITICAL_RATE: 'crc',
-  };
-  // dmgStat/dmgSec : la règle vit dans lib/kit-scaling.ts, PARTAGÉE avec
-  // damage-scaling (kit principal, buffs posés sur soi) ; ici on ne fait que
-  // projeter dans les clés du contrat — une stat hors de SCALING_STAT_TO_KEY
-  // n'a pas de clé chez gear-solver, elle tombe. kitScaling lit aussi les
-  // FORMES de combat (Demiurge Saeran). noCrit, lui, se cherche sur TOUS les
-  // Skill_* (le `_passive` de Rhona vit hors S1-S3), de la ligne de base
-  // seulement : les formes n'y sont pas lues.
-  const kitTables = loadKitScalingTables();
-  // eeDmgSec : même projection, pour les stats que l'EE PORTÉ convertit en
-  // dégâts. Une stat sans clé jette : la taire cacherait un scaling au solveur.
-  const eeScalingOf = eeScalings({
-    items: itemTemplet,
-    options: specialOptRows,
-    buffs: kitTables.buffs,
-    groups: kitTables.groups,
-  });
-  const eeDmgSecOf = (id: string) =>
-    eeScalingOf.get(id)?.map(({ stat, ...rest }) => {
-      const key = SCALING_STAT_TO_KEY[stat];
-      if (!key) throw new Error(`solver : EE de ${id}, stat de dégâts sans clé (${stat})`);
-      return { stat: key, ...rest };
-    });
-  // teamPassives : cf. lib/team-passives.ts. Un passif de Core Fusion suit le
-  // niveau de FUSION, dont `Skill_23_Level` donne le niveau du passif.
-  const teamPassivesOf = teamPassiveReader({
-    levelsBySkill: kitTables.levelsBySkill,
-    buffs: kitTables.buffs,
-    groups: kitTables.groups,
-    items: itemTemplet,
-    options: specialOptRows,
-  });
-  const fusionLevels = loadTable('CharacterFusionLevelTemplet');
-  function firstOf(values: number[], what: string): number {
-    if (!values.length) throw new Error(`solver : ${what} sans palier connu`);
-    return Math.min(...values);
-  }
-  function kitTiersOf(id: string): KitTiers {
-    const group = fusionTemplet.find((r) => r.ChangeCharID === id)?.FusionGroupID;
-    return {
-      stars: (level) => firstOf(starsOfSkill8(id, level), `${id} Skill_8 niveau ${level}`),
-      fusion: (level) =>
-        firstOf(
-          fusionLevels
-            .filter((r) => r.FusionGroupID === group && Number(r.Skill_23_Level) >= level)
-            .map((r) => Number(r.FusionLevel)),
-          `${id} Skill_23 niveau ${level}`,
-        ),
-    };
-  }
-  function teamPassivesField(c: Row, tiers = kitTiersOf(c.ID)) {
-    return teamPassivesOf(c, tiers.stars, tiers.fusion);
-  }
-  const ALL_SKILL_COLS = Array.from({ length: 23 }, (_, i) => `Skill_${i + 1}`);
-  // Palier de transcendance (clé de `transcendByStar`) qui débloque un niveau de
-  // Skill_8. Un buff conditionné au niveau d'un AUTRE skill jette : le contrat
-  // n'a pas de champ pour le dire (aucun cas au 20/12/2026).
-  function starsOfSkill8(id: string, level: number): number[] {
-    return Object.entries(ingredientsResult.characters[id]?.transcendByStar ?? {})
-      .filter(([, t]) => t.skillLevel >= level)
-      .map(([star]) => Number(star));
-  }
-  function minStarsOf(id: string, from: NonNullable<KitBonus['from']>): number {
-    const stars = from.col === 'Skill_8' ? starsOfSkill8(id, from.level) : [];
-    if (!stars.length)
-      throw new Error(
-        `solver : kitDmgSec de ${id} actif au niveau ${from.level} de ${from.col}, sans palier connu`,
-      );
-    return Math.min(...stars);
-  }
-  /** `heroId` : le héros dont on lit les paliers (celui de base, pour une forme de combat). */
-  function deriveDmgScaling(
-    c: Row,
-    heroId = c.ID,
-  ): {
-    dmgStat?: string;
-    dmgSec?: { stat: string; ratio: number }[];
-    kitDmgSec?: { stat: string; ratio: number; skills?: ScalingSkill[]; minStars?: number }[];
-    noCrit?: boolean;
-  } {
-    const scaling = kitScaling(c, kitTables);
-    const swapKey = SCALING_STAT_TO_KEY[scaling.attackStat ?? ''];
-    const dmgStat = swapKey === 'def' || swapKey === 'hp' ? swapKey : null;
-    const kitDmgSec = scaling.bonus.flatMap(({ stat, ratio, skills, from }) => {
-      const key = SCALING_STAT_TO_KEY[stat];
-      if (!key) return [];
-      const minStars = from && minStarsOf(heroId, from);
-      return [
-        { stat: key, ratio, ...(skills ? { skills } : {}), ...(minStars ? { minStars } : {}) },
-      ];
-    });
-    const topRatio = new Map<string, number>();
-    for (const { stat, ratio } of kitDmgSec)
-      topRatio.set(stat, Math.max(topRatio.get(stat) ?? 0, ratio));
-    const dmgSec = [...topRatio].map(([stat, ratio]) => ({ stat, ratio }));
-    let noCrit = false;
-    const forEachBuff = (cols: string[], fn: (b: Row) => void): void => {
-      for (const col of cols) {
-        const sid = c[col];
-        if (!sid) continue;
-        const seen = new Set<string>();
-        for (const row of skillRowsBySkillId.get(String(sid)) ?? []) {
-          for (const bid of String(row.BuffID ?? '').split(',')) {
-            if (!bid || seen.has(bid)) continue;
-            seen.add(bid);
-            for (const b of buffLevelsByID.get(bid) ?? []) {
-              if (b.TargetType !== 'ME') continue;
-              fn(b);
-            }
-          }
-        }
-      }
-    };
-    forEachBuff(ALL_SKILL_COLS, (b) => {
-      if (b.StatType === 'ST_CRITICAL_RATE' && Number(b.Value) <= -1000) noCrit = true;
-    });
-    return {
-      ...(dmgStat ? { dmgStat } : {}),
-      ...(dmgSec.length ? { dmgSec, kitDmgSec } : {}),
-      ...(noCrit ? { noCrit: true } : {}),
-    };
-  }
-
-  // ---- bestSkill : « meilleur hit » (S1/S2/S3 + bursts, niveau max) ----
-  // Kit offensif de l'extracteur damage (mêmes tables, même build — pas de
-  // lecture d'un artefact committé potentiellement périmé) ; la sélection
-  // vit dans solver-best-skill.ts. Un perso sans donnée est SIGNALÉ, jamais
-  // comblé ici : c'est gear-solver qui replie (1000 ‰) et l'affiche.
-  const damage = buildDamageCharacters();
-  const withoutBestSkill: string[] = [];
-  // kitPen / eePen : PEN posée au lancement, cf. solver-launch-pen.ts.
-  const effects = buildEffectGlossary();
-  const tooltipGroups = new Map(
-    loadTable('ToolTipGroupTemplet').map((g) => [g.ID, splitCsv(g.ToolTipMember)]),
-  );
-  const penTables = {
-    buffs: kitTables.buffs,
-    groups: kitTables.groups,
-    effectName: effectNamer(effects, tooltipGroups),
-    tooltipGroups,
-  };
-  // ---- gear-effects : effets uniques d'armes et d'accessoires (ajout 20/12/2026) ----
-  emit('gear-effects.json', buildGearEffects(itemTemplet, specialOptRows, penTables));
-  // trust : une seule stat par perso, en plat (`trust-buffs.json`).
-  const trustBuffById = new Map(trustBuffs.map((b) => [b.buffId, b as TrustBuffRow]));
-  const trustOf = (id: string, lines: DamageTrustLine[]): HeroTrust => {
-    const rows = lines.map((l) => ({ level: l.level, buff: trustBuffById.get(l.buffId) }));
-    const st = rows[0].buff?.stat;
-    const stat = STAT_KEYS[st ?? '']?.OAT_ADD;
-    const steps = rows.map(({ level, buff }): [number, number] => {
-      if (!stat || buff?.stat !== st || buff?.apply !== 'OAT_ADD')
-        throw new Error(`solver : affinité de ${id}, palier ${level} non prévu`);
-      return [level, buff.value];
-    });
-    return { stat, steps };
-  };
-  const giftInfusionOf = (buffId: string): number => {
-    const b = buffRowAtLevel(kitTables.buffs, buffId, 1);
-    if (b?.StatType !== 'ST_DMG_BOOST' || b.ApplyingType !== 'OAT_ADD' || b.TargetType !== 'ME')
-      throw new Error(`solver : Gift Infusion ${buffId} non prévue`);
-    return Number(b.Value);
-  };
-  const eePenOf = eePens(itemTemplet, specialOptRows, (id) => damage.characters[id], penTables);
-  // kitDmg / eeDmg : bonus de dégâts propres, même mécanique, cf. solver-launch-dmg.ts.
-  const eeDmgOf = eePens(
+  // ---- gear-effects + characters : solver-characters.ts ----
+  const { gearEffects, characters } = buildSolverCharacters({
     itemTemplet,
     specialOptRows,
-    (id) => damage.characters[id],
-    penTables,
-    LAUNCH_DMG,
-  );
-
-  if (eePens(itemTemplet, specialOptRows, (id) => damage.characters[id], penTables, ADVANTAGE).size)
-    throw new Error('solver : un EE force l’avantage d’élément, champ eeAdvantage à servir');
-
-  // dots / dotBoost : DoT posés par le kit et leurs renforts, cf. solver-dots.ts.
-  const eeMarks = eeMarksByHero(itemTemplet, specialOptRows, penTables.buffs);
-  const eeBoostOf = eePens(
-    itemTemplet,
-    specialOptRows,
-    (id) => damage.characters[id],
-    penTables,
-    DOT_BOOST,
-  );
-  // `kit` : celui du héros ou de sa forme ; l'EE et les paliers restent ceux du héros.
-  const dotFields = (id: string, kit: LaunchHero & Pick<DamageCharacter, 'skills'>) => {
-    const dots = dotsOf(kit, damage.skills, penTables, eeMarks.get(id));
-    const dotBoost = [
-      ...kitDotBoosts(kit, damage.skills, kitTiersOf(id), penTables),
-      ...eeDotBoosts(eeBoostOf.get(id) ?? [], penTables),
-    ];
-    return {
-      ...(Object.keys(dots).length ? { dots } : {}),
-      ...(dotBoost.length ? { dotBoost } : {}),
-    };
-  };
-
-  // Étoile de base d'un Core Fusion : celle de son ORIGINE — le client y lit
-  // transcendance et limit break (`transcendByStar` suit la même règle).
-  const templetById = new Map(characterTemplet.map((r) => [r.ID, r]));
-  const originOf = new Map(fusionTemplet.map((r) => [r.ChangeCharID, r.CharacterID]));
-
-  // Cadeau préféré : le client lit `TrustTemplet` à l'id du perso, fusionné compris.
-  const trustById = new Map(loadTable('TrustTemplet').map((r) => [r.ID, r]));
-
-  // form : le kit d'une transformation en combat. Stats, élément, classe, affinité
-  // et EE restent ceux du héros de base, et le jeu ne lui donne pas de nom propre.
-  const formOf = (id: string) => {
-    const [form, other] = Object.values(damage.forms).filter((f) => f.baseId === id);
-    if (!form) return undefined;
-    if (other) throw new Error(`solver : ${id} a plusieurs formes de combat`);
-    const row = templetById.get(form.id);
-    if (!row) throw new Error(`solver : forme ${form.id} sans ligne de table`);
-    const tiers = kitTiersOf(id);
-    const team = (c: Row) => JSON.stringify(teamPassivesField(c, tiers));
-    if (team(row) !== team(templetById.get(id)!))
-      throw new Error(`solver : ${form.id}, passifs d'équipe différents de ceux de ${id}`);
-    const kitPen = kitPenOf(form, damage.skills, tiers, penTables);
-    const kitDmg = kitPenOf(form, damage.skills, tiers, penTables, LAUNCH_DMG);
-    const advantage = advantageOf(kitPenOf(form, damage.skills, tiers, penTables, ADVANTAGE));
-    const bestSkill = bestSkillOf(form, damage.skills);
-    const rotation = rotationOf(form, damage.skills);
-    const ownDebuffs = ownDebuffsOf(form, damage.skills, penTables.buffs);
-    return {
-      id: form.id,
-      ...deriveDmgScaling(row, id),
-      ...(kitPen.length ? { kitPen } : {}),
-      ...(kitDmg.length ? { kitDmg } : {}),
-      ...(Object.keys(ownDebuffs).length ? { ownDebuffs } : {}),
-      ...(advantage.length ? { advantage } : {}),
-      ...(bestSkill ? { bestSkill } : {}),
-      ...(rotation ? { rotation } : {}),
-      attackRange: attackRangeOf(form),
-      ...dotFields(id, form),
-    };
-  };
-
-  // attackRange : portée de chaque attaque qui fait des dégâts, hors bascule sous condition.
-  const attackRangeOf = (char: Pick<DamageCharacter, 'skills'>) =>
-    Object.fromEntries(
-      char.skills.flatMap(({ id }) => {
-        const sk = damage.skills[id];
-        const slot = sk && SLOT_OF[sk.type];
-        return slot && skillMaxFactor(sk) ? [[slot, sk.rangeType]] : [];
-      }),
-    );
-
-  const characters: Record<string, unknown> = {};
-  const unreleased: string[] = [];
-  for (const c of characterTemplet) {
-    if (c.Type !== 'CT_PC') continue;
-    if (c.NameID !== `${c.ID}_Name`) continue;
-    // Un CT_PC sans nom localisable est un perso PAS ENCORE SORTI, présent
-    // dans les tables en avance de phase (constat 22/09/2026 : 2400015 dans
-    // les tables 1.11.301 sans entrée TextCharacter) : gear-solver ne peut
-    // rien afficher d'une ligne sans nom, et elle n'a pas de bestSkill (le
-    // roster damage ne connaît que l'intégré). Émis à sa sortie, comme le wiki.
-    if (!textChar.has(c.NameID ?? '')) {
-      unreleased.push(c.ID);
-      continue;
-    }
-    const ing: CharacterIngredients | undefined = ingredientsResult.characters[c.ID];
-    const nickname = showNickName.has(c.ID) ? (textChar.get(c.NickNameID ?? '') ?? null) : null;
-    const dmgChar = damage.characters[c.ID];
-    const bestSkill = dmgChar ? bestSkillOf(dmgChar, damage.skills) : undefined;
-    const rotation = dmgChar ? rotationOf(dmgChar, damage.skills) : undefined;
-    if (!bestSkill) withoutBestSkill.push(c.ID);
-    const eeDmgSec = eeDmgSecOf(c.ID);
-    const teamPassives = teamPassivesField(c);
-    const tiers = kitTiersOf(c.ID);
-    const kitPen = dmgChar ? kitPenOf(dmgChar, damage.skills, tiers, penTables) : [];
-    const kitDmg = dmgChar ? kitPenOf(dmgChar, damage.skills, tiers, penTables, LAUNCH_DMG) : [];
-    const eeDmg = eeDmgOf.get(c.ID);
-    const ownDebuffs = dmgChar ? ownDebuffsOf(dmgChar, damage.skills, penTables.buffs) : {};
-    const advantage = dmgChar
-      ? advantageOf(kitPenOf(dmgChar, damage.skills, tiers, penTables, ADVANTAGE))
-      : [];
-    const eePen = eePenOf.get(c.ID);
-    const giftInfusion = dmgChar?.dailyGiftBuffId && giftInfusionOf(dmgChar.dailyGiftBuffId);
-    const trust = dmgChar?.trust && trustOf(c.ID, dmgChar.trust);
-    const form = formOf(c.ID);
-    const liked = trustById.get(c.ID)?.PresentTypeLike;
-    characters[c.ID] = {
-      name: textChar.get(c.NameID ?? '') ?? null,
-      nickname,
-      cls: c.Class ?? null,
-      element: c.Element ?? null,
-      star: Number((templetById.get(originOf.get(c.ID) ?? '') ?? c).BasicStar) || null,
-      ingredients: ing ?? null,
-      recommendSetId:
-        c.RecommandSetOptionID && c.RecommandSetOptionID !== '0' ? c.RecommandSetOptionID : null,
-      ...(liked ? { gift: presentTypeOf(liked) } : {}),
-      ...deriveDmgScaling(c),
-      ...(eeDmgSec ? { eeDmgSec } : {}),
-      ...(teamPassives.length ? { teamPassives } : {}),
-      ...(kitPen.length ? { kitPen } : {}),
-      ...(eePen ? { eePen } : {}),
-      ...(kitDmg.length ? { kitDmg } : {}),
-      ...(eeDmg ? { eeDmg } : {}),
-      ...(Object.keys(ownDebuffs).length ? { ownDebuffs } : {}),
-      ...(advantage.length ? { advantage } : {}),
-      ...(trust ? { trust } : {}),
-      ...(giftInfusion ? { giftInfusion } : {}),
-      ...(bestSkill ? { bestSkill } : {}),
-      ...(rotation ? { rotation } : {}),
-      ...(dmgChar ? { attackRange: attackRangeOf(dmgChar) } : {}),
-      ...(dmgChar ? dotFields(c.ID, dmgChar) : {}),
-      ...(form ? { form } : {}),
-    };
-  }
-  if (unreleased.length) {
-    console.warn(
-      `⚠ solver : ${unreleased.length} CT_PC sans nom TextCharacter (pas encore sortis), ` +
-        `écartés : ${unreleased.join(', ')}`,
-    );
-  }
-  if (withoutBestSkill.length) {
-    console.warn(
-      `⚠ solver : ${withoutBestSkill.length} perso(s) sans bestSkill (absents de l'extracteur ` +
-        `damage ou kit sans dégâts en S1/S2/S3) : ${withoutBestSkill.join(', ')}`,
-    );
-  }
+    characterTemplet,
+    skillLevels,
+    fusionTemplet,
+    ingredients: ingredientsResult.characters,
+    buffLevelsByID,
+    trustBuffs,
+    textChar,
+    showNickName,
+  });
+  emit('gear-effects.json', gearEffects);
   emit('characters.json', characters);
 
-  // ---- sub-ticks : recomposé depuis ItemOptionTemplet (item-stats-detail est mort) --
-  // Pool de subs par palier d'étoiles : le SubOptionGroupID MAJORITAIRE des
-  // gears unique 5★/6★ (105/106 aujourd'hui — dérivé dynamiquement, robuste au
-  // drift). step : flat = OptionValue brut ; % = OptionValue per-mille ÷10.
-  const SUB_STAT_KEY: Record<string, { flat: string; pct: string }> = {
-    ST_ATK: { flat: 'atk', pct: 'atkPct' },
-    ST_DEF: { flat: 'def', pct: 'defPct' },
-    ST_HP: { flat: 'hp', pct: 'hpPct' },
-  };
-  const subGroupByStar = new Map<number, string>();
-  for (const star of [5, 6]) {
-    const counts = new Map<string, number>();
-    for (const it of itemTemplet) {
-      const slot = SLOT[it.ItemSubType ?? ''];
-      if (!slot || slot === 'exclusive' || slot === 'ooparts') continue;
-      if (Number(it.BasicStar) !== star || !it.SubOptionGroupID) continue;
-      counts.set(it.SubOptionGroupID, (counts.get(it.SubOptionGroupID) ?? 0) + 1);
-    }
-    const top = [...counts].sort((a, b) => b[1] - a[1])[0];
-    if (top) subGroupByStar.set(star, top[0]);
-  }
-  const subTicks: Record<string, Record<string, { step: number; percent: boolean }>> = {};
-  for (const [star, groupId] of subGroupByStar) {
-    const row: Record<string, { step: number; percent: boolean }> = {};
-    for (const o of loadTable('ItemOptionTemplet')) {
-      if (o.GroupID !== groupId || o.OptionType !== 'IOT_STAT') continue;
-      const keys = SUB_STAT_KEY[o.StatType ?? ''];
-      if (!keys) continue;
-      const pct = o.ApplyingType === 'OAT_RATE';
-      const key = pct ? keys.pct : keys.flat;
-      const raw = Number(o.OptionValue);
-      // Le client (`CItemSubOptionData`) part d'`OptionValue` et ajoute `OptionFactor`
-      // par niveau : prendre `OptionValue` pour le pas d'un tick ne tient que tant
-      // que les deux sont égaux (vrai sur 105/106 au 15/10/2026). Un patch qui les
-      // sépare doit casser ICI, pas servir des ticks faux en silence.
-      if (Number(o.OptionFactor) !== raw) {
-        throw new Error(
-          `solver : sub-tick ${o.ID} (groupe ${groupId}, ${o.StatType} ${o.ApplyingType}) — ` +
-            `OptionFactor ${o.OptionFactor} ≠ OptionValue ${o.OptionValue} : le pas d'un tick ` +
-            `n'est plus OptionValue, revoir sub-ticks.json et sa lecture par gear-solver`,
-        );
-      }
-      row[key] = { step: pct ? raw / 10 : raw, percent: pct };
-    }
-    if (Object.keys(row).length) subTicks[String(star)] = row;
-  }
-  emit('sub-ticks.json', subTicks);
+  emit('sub-ticks.json', subTicksOf(itemTemplet, itemOptionRows));
 
   // ---- stat-keys : vocabulaire des stats du contrat (L6), garde avant le hash --
   emit('stat-keys.json', statKeysFile());
@@ -2157,31 +1424,5 @@ export function buildSolver(inputs: {
     );
   }
 
-  // ---- version.json : hash de contenu + builtAt idempotent contre le COMMITTÉ ----
-  // Hash = sha256 cumulé `nom + JSON compact` dans l'ordre d'émission ci-dessus
-  // (stable ssi le CONTENU est stable, indépendant du format d'écriture disque).
-  const digest = createHash('sha256');
-  for (const [name, data] of files) {
-    digest.update(name);
-    digest.update(JSON.stringify(data));
-  }
-  const hash = digest.digest('hex').slice(0, 12);
-  // `builtAt` = millésime du DERNIER vrai changement : si le hash committé est
-  // identique, on reprend son builtAt — un rebuild no-op ne salit pas git.
-  const committedPath = resolve('data/generated/solver/version.json');
-  let builtAt = new Date().toISOString();
-  if (existsSync(committedPath)) {
-    try {
-      const prior = JSON.parse(readFileSync(committedPath, 'utf8')) as {
-        hash?: string;
-        builtAt?: string;
-      };
-      if (prior.hash === hash && prior.builtAt) builtAt = prior.builtAt;
-    } catch {
-      /* malformé → re-stamp */
-    }
-  }
-  // `schema` et `resVersion` hors du hash : un patch du jeu sans changement des
-  // tables ne doit pas faire re-télécharger toutes les installations.
-  return { files, version: { schema: SOLVER_SCHEMA, resVersion, hash, builtAt } };
+  return { files, version: versionOf(files, resVersion) };
 }
