@@ -285,6 +285,7 @@ import {
 import { buildDamageGrowth } from '../damage/growth';
 import { bestSkillOf, skillMaxFactor } from './solver-best-skill';
 import { buildDamageNodes } from './solver-damage-nodes';
+import { effectNamer } from './solver-effect-name';
 import { buildGearEffects } from './solver-gear-effects';
 import { rotationOf } from './solver-rotation';
 import { buildBossTargets } from './solver-boss-targets';
@@ -1908,25 +1909,10 @@ export function buildSolver(inputs: {
   const tooltipGroups = new Map(
     loadTable('ToolTipGroupTemplet').map((g) => [g.ID, splitCsv(g.ToolTipMember)]),
   );
-  const nameOf = (id: string): string | undefined =>
-    (effects.effects.get(id) ?? effects.effects.get(effects.byTooltip.get(id) ?? ''))?.name.en;
   const penTables = {
     buffs: kitTables.buffs,
     groups: kitTables.groups,
-    // `id` = `BuffConditionValue`, un GROUPE : son numéro peut être aussi celui d'un
-    // effet sans rapport (51 = Fierce Offensive de Notia, pas l'effet 51).
-    effectName: (id: string): string => {
-      const members = tooltipGroups.get(id);
-      if (!members || members.includes(id)) {
-        const name = nameOf(id);
-        if (name) return name;
-      } else {
-        const names = new Set(members.map(nameOf));
-        const [name] = names;
-        if (names.size === 1 && name) return name;
-      }
-      throw new Error(`solver : effet ${id} sans nom`);
-    },
+    effectName: effectNamer(effects, tooltipGroups),
     tooltipGroups,
   };
   // ---- gear-effects : effets uniques d'armes et d'accessoires (ajout 20/12/2026) ----

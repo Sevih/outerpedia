@@ -98,9 +98,10 @@ import { buildDamageTargets } from '../damage/targets';
 import { buildMonsters } from '../extractor/specs/monster';
 import { buildEffectGlossary } from '../lib/effects';
 import { slugEnum } from '../lib/enums';
-import { indexBy, loadTable } from '../lib/tables';
+import { indexBy, loadTable, splitCsv } from '../lib/tables';
 import { buildEncounters, type DungeonMonster, type DungeonRef } from './encounters';
 import type { SingularityData } from './singularity';
+import { effectNamer } from './solver-effect-name';
 
 export interface BossTargetPassive {
   /** Id du buff. */
@@ -510,12 +511,10 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
   const { dungeons, geas: geasPool } = buildEncounters();
   const { monsters } = buildMonsters();
   const glossary = buildEffectGlossary();
-  const effectName = (id: string): string => {
-    const effect =
-      glossary.effects.get(id) ?? glossary.effects.get(glossary.byTooltip.get(id) ?? '');
-    if (!effect?.name.en) throw new Error(`boss-targets : effet ${id} sans nom`);
-    return effect.name.en;
-  };
+  const effectName = effectNamer(
+    glossary,
+    new Map(loadTable('ToolTipGroupTemplet').map((g) => [g.ID, splitCsv(g.ToolTipMember)])),
+  );
 
   // Un boss = un donjon (une ligne par créneau de la rotation).
   const dungeonOf = new Map<string, string>();
