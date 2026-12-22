@@ -429,7 +429,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.team-planner.no_effects': '添加角色以查看队伍效果。',
   'tools.team-planner.chain_effects': '连携效果',
   'tools.team-planner.burst_effects': '爆发效果',
-  'tools.team-planner.dual_attack_effects': '夹击效果',
+  'tools.team-planner.dual_attack_effects': '夹攻效果',
   'tools.team-planner.team_name': '队伍名称',
   'tools.team-planner.team_name.placeholder': '例如：公会联合战火属队',
   'tools.team-planner.wip': '此工具正在开发中。部分功能可能不完整或会有变更。',

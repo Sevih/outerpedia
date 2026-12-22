@@ -2918,9 +2918,9 @@
         },
         {
           "en": "Consistently triggers Dual Attacks from the ally with the highest {S/ATK} using {SK/Bryn|S1}, provided she is protected by a {B/BT_BARRIER}",
-          "jp": "{B/BT_BARRIER}で保護されている限り、{SK/Bryn|S1}により{S/ATK}が最も高い味方によるデュアルアタックを安定して発動させる",
-          "kr": "{B/BT_BARRIER}로 보호받고 있는 한, {SK/Bryn|S1}로 {S/ATK}가 가장 높은 아군의 듀얼 어택을 꾸준히 발동시킴",
-          "zh": "在拥有{B/BT_BARRIER}保护的情况下，使用{SK/Bryn|S1}可稳定触发{S/ATK}最高的友军发动双重攻击",
+          "jp": "{B/BT_BARRIER}で保護されている限り、{SK/Bryn|S1}により{S/ATK}が最も高い味方による連携を安定して発動させる",
+          "kr": "{B/BT_BARRIER}로 보호받고 있는 한, {SK/Bryn|S1}로 {S/ATK}가 가장 높은 아군의 협공을 꾸준히 발동시킴",
+          "zh": "在拥有{B/BT_BARRIER}保护的情况下，使用{SK/Bryn|S1}可稳定触发{S/ATK}最高的友军发动夹攻",
           "fr": "Déclenche régulièrement des Dual Attacks de l'allié avec la plus haute {S/ATK} grâce à {SK/Bryn|S1}, à condition d'être protégée par un {B/BT_BARRIER}",
           "es": "Activa consistentemente Ataques Duales desde el aliado con mayor {S/ATK} usando {SK/Bryn|S1}, siempre que esté protegida por un {B/BT_BARRIER}"
         },
@@ -3779,9 +3779,9 @@
         },
         {
           "en": "excels at manipulating enemy aggro, as her Dual Attack inflicts {D/BT_MARKING} on herself to force enemies to attack her and trigger her passive burns",
-          "jp": "デュアルアタックが自身に{D/BT_MARKING}を付与して敵に自分を攻撃させ、パッシブの火傷を誘発するため、敵のヘイト操作に長けている",
-          "kr": "듀얼 어택이 자신에게 {D/BT_MARKING}을 부여하여 적이 자신을 공격하도록 유도하고 패시브 화상을 유발하므로, 적의 어그로 조작에 능함",
-          "zh": "擅长操控敌方仇恨，其协同攻击会为自身施加{D/BT_MARKING}以迫使敌人攻击她，从而触发其被动灼烧",
+          "jp": "連携が自身に{D/BT_MARKING}を付与して敵に自分を攻撃させ、パッシブの火傷を誘発するため、敵のヘイト操作に長けている",
+          "kr": "협공이 자신에게 {D/BT_MARKING}을 부여하여 적이 자신을 공격하도록 유도하고 패시브 화상을 유발하므로, 적의 어그로 조작에 능함",
+          "zh": "擅长操控敌方仇恨，其夹攻会为自身施加{D/BT_MARKING}以迫使敌人攻击她，从而触发其被动灼烧",
           "fr": "excelle dans la manipulation de l'aggro ennemie, car sa Dual Attack s'inflige {D/BT_MARKING} à elle-même pour forcer les ennemis à l'attaquer et déclencher ses brûlures passives",
           "es": "destaca en manipular el aggro enemigo, ya que su Dual Attack le inflige {D/BT_MARKING} a sí misma para forzar a los enemigos a atacarla y activar sus quemaduras pasivas"
         }
