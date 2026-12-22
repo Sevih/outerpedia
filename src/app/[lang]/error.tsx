@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { DEFAULT_LANG } from '@/lib/i18n/config';
+import { DEFAULT_LANG, type LANGUAGES, type Lang } from '@/lib/i18n/config';
 import { localePath } from '@/lib/navigation';
 
 /**
@@ -18,7 +18,7 @@ import { localePath } from '@/lib/navigation';
  * TRADUCTION — un `error.tsx` est forcément un Client Component (il reçoit
  * `reset`), donc pas de `getT`/`getRequestLang`, tous deux serveur. On N'importe
  * PAS `@/i18n` pour autant : aucun composant client du projet ne le fait, et ce
- * serait tirer les ~1 170 clés des 5 locales dans le bundle pour trois phrases.
+ * serait tirer les ~1 170 clés de chaque locale dans le bundle pour trois phrases.
  * D'où ce dictionnaire local, saisi sur `<html lang>` — que le layout pose déjà
  * à la vraie langue. Le premier rendu est en anglais (le DOM n'existe pas encore
  * côté serveur), puis il se localise au montage : acceptable pour un écran qui
@@ -26,7 +26,10 @@ import { localePath } from '@/lib/navigation';
  */
 
 /** Clé = `htmlLang` (`LANGUAGES[l].htmlLang`), pas la clé de langue interne. */
-const STRINGS: Record<string, { title: string; message: string; retry: string; home: string }> = {
+type HtmlLang = (typeof LANGUAGES)[Lang]['htmlLang'];
+type ErrorStrings = { title: string; message: string; retry: string; home: string };
+
+const STRINGS: Record<HtmlLang, ErrorStrings> = {
   en: {
     title: 'Something went wrong',
     message: 'This page could not be displayed. Try again, or head back home.',
@@ -57,6 +60,12 @@ const STRINGS: Record<string, { title: string; message: string; retry: string; h
     retry: '重试',
     home: '返回首页',
   },
+  es: {
+    title: 'Algo ha salido mal',
+    message: 'No se ha podido mostrar esta página. Inténtalo de nuevo o vuelve al inicio.',
+    retry: 'Reintentar',
+    home: 'Volver al inicio',
+  },
 };
 
 /**
@@ -77,7 +86,7 @@ const getServerLang = () => 'en';
 
 export default function Error({ error, reset }: { error: Error; reset: () => void }) {
   const htmlLang = useSyncExternalStore(subscribe, getLang, getServerLang);
-  const s = STRINGS[htmlLang] ?? STRINGS.en;
+  const s = Object.hasOwn(STRINGS, htmlLang) ? STRINGS[htmlLang as HtmlLang] : STRINGS.en;
 
   useEffect(() => {
     // Sans ça, l'erreur ne laisse AUCUNE trace : Next l'a déjà interceptée, et

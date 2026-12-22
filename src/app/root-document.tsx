@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono } from 'next/font/google';
 import localFont from 'next/font/local';
 import { cssBackgroundVars } from '@/lib/images';
-import type { Lang } from '@/lib/i18n/config';
+import { LANGUAGES, type Lang } from '@/lib/i18n/config';
 import './globals.css';
 
 // preload: false sur les SECONDAIRES seulement. Le latin de Paybooc (police par
@@ -108,7 +108,9 @@ export function RootDocument({ lang, children }: { lang: Lang; children: React.R
   // Thème unique (sombre, apparence historique) — pas de provider de thème.
   return (
     <html
-      lang={lang}
+      // Code BCP 47 (`ja`, `ko`), pas la clé interne (`jp`, `kr`) : lecteurs d'écran,
+      // choix des glyphes CJK, moteurs de recherche, et `error.tsx` qui le relit.
+      lang={LANGUAGES[lang].htmlLang}
       className={`${geistSans.variable} ${geistMono.variable} ${payboocLatin.variable} ${payboocKana.variable} ${payboocHangul.variable} ${payboocSymbols.variable} ${suitExtraBold.variable} ${suitBold.variable}`}
       // Fonds décoratifs → base R2 (globals.css les lit en var — cf. cssBackgroundVars).
       style={cssBackgroundVars as React.CSSProperties}
