@@ -18,9 +18,10 @@
  *
  * PRODUIT COURANT — sans horloge (déterministe, « ne bouge que quand la donnée
  * bouge ») : on ancre le « maintenant » sur `asOf`, la StartDate réelle la plus
- * récente de la table. « Réelle » = dans le cluster d'années CONTIGU depuis le
- * minimum (on coupe au 1er trou > 1 an : ça élimine les sentinelles « forever »
- * 2034/2224/2999). Un produit est courant si `StartDate ≤ asOf < EndDate`.
+ * récente de la table. « Réelle » = dans le cluster d'années CONTIGU le plus
+ * fourni (on coupe à chaque trou > 1 an : ça élimine les sentinelles « forever »
+ * 2034/2224/2999, et une coquille du jeu comme « 2000-12-22 » au patch du
+ * 22/12/2026). Un produit est courant si `StartDate ≤ asOf < EndDate`.
  *
  * SLUG STABLE — le `productId` (ID de ligne) ET le `ProductNameID` changent à
  * chaque rotation (vérifié : NAME_04→NAME_14, ID 26xxx→29xxx). Le seul invariant
@@ -126,22 +127,31 @@ const day = (s: string | undefined): string => (s ?? '').slice(0, 10);
 
 /**
  * Ancre `asOf` = StartDate réelle max, « réelle » = dans le cluster d'années
- * contigu depuis le min (coupe au 1er trou > 1 an → écarte les sentinelles).
+ * contigu qui compte le plus de lignes (coupe à chaque trou > 1 an → écarte les
+ * sentinelles lointaines et les années fautives, avant comme après).
  * Partagé avec `timegate-resources` (même règle « produit courant »).
  */
 export function computeAsOf(rows: Row[]): { asOf: string; maxYear: number } {
-  const years = [...new Set(rows.filter((r) => r.StartDate).map((r) => year(r.StartDate)))].sort(
-    (a, b) => a - b,
-  );
-  if (!years.length) throw new Error('shop-priorities : aucune StartDate dans ProductTemplet');
-  let maxYear = years[0];
-  for (const y of years.slice(1)) {
-    if (y - maxYear > 1) break;
-    maxYear = y;
+  const count = new Map<number, number>();
+  for (const r of rows) {
+    if (r.StartDate) count.set(year(r.StartDate), (count.get(year(r.StartDate)) ?? 0) + 1);
   }
+  const years = [...count.keys()].sort((a, b) => a - b);
+  if (!years.length) throw new Error('shop-priorities : aucune StartDate dans ProductTemplet');
+  let best = { from: 0, to: 0, rows: 0 };
+  let run = best;
+  for (const y of years) {
+    const n = count.get(y) ?? 0;
+    run =
+      run.rows && y - run.to <= 1
+        ? { ...run, to: y, rows: run.rows + n }
+        : { from: y, to: y, rows: n };
+    if (run.rows > best.rows) best = run;
+  }
+  const maxYear = best.to;
   let asOf = '';
   for (const r of rows) {
-    if (r.StartDate && year(r.StartDate) <= maxYear) {
+    if (r.StartDate && year(r.StartDate) >= best.from && year(r.StartDate) <= maxYear) {
       const d = day(r.StartDate);
       if (d > asOf) asOf = d;
     }

@@ -26,6 +26,16 @@ describe('computeAsOf — ancre temporelle déterministe', () => {
     expect(computeAsOf(rows)).toEqual({ asOf: '2026-08-01', maxYear: 2026 });
   });
 
+  it('ignore une année fautive AVANT le cluster (« 2000 » au patch du 22/12/2026)', () => {
+    const rows = [
+      { StartDate: '2000-12-22 0:00:00' },
+      { StartDate: '2025-05-01 00:00:00' },
+      { StartDate: '2026-12-22 0:00:00' },
+      { StartDate: '2999-01-01 00:00:00' },
+    ];
+    expect(computeAsOf(rows)).toEqual({ asOf: '2026-12-22', maxYear: 2026 });
+  });
+
   it('jette si aucune StartDate', () => {
     expect(() => computeAsOf([{}, {}])).toThrow();
   });
