@@ -127,11 +127,9 @@ export interface CalculatorUrlState {
   gi?: 1;
   /** Bonus +15 de l'arme et de l'accessoire (codes de chaos-growth.ts). */
   ab15?: string[];
-  /** Héros transformé · Punishments de la cible qui réduisent le coup ·
-   *  coup en Contre-attaque. */
+  /** Héros transformé · Punishments de la cible qui réduisent le coup. */
   fm?: 1;
   pn?: number;
-  ca?: 1;
   /** Stats saisies · PV actuels (%). */
   v?: Record<string, string>;
   h?: string;
@@ -488,7 +486,6 @@ export function buildInputsFromZ(
     // Compteurs § 9.1 côté cible (ex. Eris 2000117_2_4 : +20 % par débuff).
     ...(typeof st.db === 'number' && st.db > 0 ? { buffCount: clamp(st.db, 0, 20) } : {}),
     ...(typeof st.pn === 'number' && st.pn > 0 ? { punishments: clamp(st.pn, 0, 20) } : {}),
-    ...(st.ca === 1 ? { counter: true } : {}),
     ...(typeof st.dd === 'number' && st.dd > 0 ? { debuffCount: clamp(st.dd, 0, 20) } : {}),
   };
   if (st.g) {

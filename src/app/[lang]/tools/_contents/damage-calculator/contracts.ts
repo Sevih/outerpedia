@@ -518,8 +518,6 @@ export interface DcLabels {
     tgtBuffs: string;
     tgtDebuffs: string;
     punishments: string;
-    /** Coche « ce coup est une Contre-attaque » (z `ca`). */
-    counterAttack: string;
     /** Buffs cachés à compter soi-même, par cas (`HiddenBuffHint.when`). */
     hiddenAfterAttack: string;
     hiddenFullResource: string;

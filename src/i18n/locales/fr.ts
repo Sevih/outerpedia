@@ -845,8 +845,6 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.on_target': 'sur la cible :',
   'tools.damage-calculator.context.punishments':
     'Punitions de la cible qui réduisent ce coup (−30 % chacune : seulement celles de 2 tours posées en début de tour)',
-  'tools.damage-calculator.context.counter_attack':
-    'Ce S1 est une Contre-attaque (la Punition qu’il pose ne compte pas encore)',
   'tools.damage-calculator.context.hidden_after_attack':
     '+1 à « Buffs sur l’attaquant » dès sa deuxième attaque sur un boss : un buff caché qu’il garde jusqu’à son skill suivant',
   'tools.damage-calculator.context.hidden_full_resource':

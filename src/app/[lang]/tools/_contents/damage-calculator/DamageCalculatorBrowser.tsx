@@ -195,8 +195,6 @@ export function DamageCalculatorBrowser({
     setTransformed,
     punishN,
     setPunishN,
-    counterAtk,
-    setCounterAtk,
     chaos,
     setChaos,
     affinityLvl,
@@ -2366,22 +2364,6 @@ export function DamageCalculatorBrowser({
                             </p>
                           ),
                         )}
-                      {/* Contre-attaque (z `ca`) : le Punishment qu'elle pose
-                        au début ne compte pas encore (mesuré contre Urd) —
-                        visible avec le compteur de Punishments. */}
-                      {counterInputs.some((c) => c.type === 'BT_DOT_PUNISH') && (
-                        <label className="flex cursor-pointer items-center gap-2 text-xs">
-                          <input
-                            type="checkbox"
-                            checked={counterAtk}
-                            onChange={() => setCounterAtk(!counterAtk)}
-                            className="accent-accent"
-                          />
-                          <span className={counterAtk ? 'text-content' : 'text-content-muted'}>
-                            {L.context.counterAttack}
-                          </span>
-                        </label>
-                      )}
                     </div>
                   )}
 

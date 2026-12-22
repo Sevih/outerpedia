@@ -856,6 +856,36 @@ describe('inputs — équipement d’ÉQUIPE (talisman / arme / accessoire, 24/0
     expect(dmg(withAlly)).toBeGreaterThan(dmg(without));
   });
 
+  it('forme prise en mourant (Demiurge Saeran) : des alliés, seuls les buffs visant toute l’équipe', () => {
+    // MESURÉ 20/12/2026 (fixtures saeran-urd-team-*) : Absolute Music vise
+    // l'équipe SAUF son porteur, la forme ne la reçoit pas.
+    const active = (id: string, transformed: boolean) => {
+      const { allyPassives } = buildDamageReport(
+        {
+          ...attackerBase(),
+          id,
+          transformed,
+          allies: [
+            {
+              id: '2000117',
+              talisman: { buffId: TAL_ATK, enchant: 10 },
+              amulet: { groups: ['2025'], tier: 4 },
+            },
+          ],
+        },
+        target(),
+        dataEq,
+      );
+      return ['BID_ITEM_UO_ACC_25', TAL_ATK].map(
+        (b) => allyPassives?.entries.find((e) => e.buffId === b)?.active,
+      );
+    };
+    expect(active('2000129', true)).toEqual([false, true]);
+    expect(active('2000129', false)).toEqual([true, true]);
+    // Demiurge Luna se transforme par un skill : elle garde ses buffs.
+    expect(active('2000119', true)).toEqual([true, true]);
+  });
+
   it('talisman du PORTEUR : dans la fiche, taux PREMIUM défactorisé — jamais un buff de plus', () => {
     // MESURÉ 20/12/2026 (Caren, fixtures caren-belial-*) : le taux du talisman
     // s'ajoute aux autres premiums et multiplie les plats d'affinité.

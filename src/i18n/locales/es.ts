@@ -848,8 +848,6 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.on_target': 'en el objetivo:',
   'tools.damage-calculator.context.punishments':
     'Castigos del objetivo que reducen este golpe (−30 % cada uno: solo los de 2 turnos aplicados al inicio del turno)',
-  'tools.damage-calculator.context.counter_attack':
-    'Este S1 es un Contraataque (el Castigo que aplica aún no cuenta)',
   'tools.damage-calculator.context.hidden_after_attack':
     '+1 a «Bonos en el atacante» desde su segundo ataque a un jefe: un bono oculto que conserva hasta su siguiente habilidad',
   'tools.damage-calculator.context.hidden_full_resource':

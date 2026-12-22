@@ -799,7 +799,6 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.on_target': '目标：',
   'tools.damage-calculator.context.punishments':
     '降低本次伤害的目标惩戒数（每个−30%：仅限回合开始时施加的2回合惩戒）',
-  'tools.damage-calculator.context.counter_attack': '此S1为反击（其施加的惩戒尚不计入）',
   'tools.damage-calculator.context.hidden_after_attack':
     '对首领第二次攻击起，「攻击方增益数」+1：保留到下一个技能的隐藏增益',
   'tools.damage-calculator.context.hidden_full_resource':

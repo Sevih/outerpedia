@@ -813,7 +813,6 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.on_target': '대상에게:',
   'tools.damage-calculator.context.punishments':
     '이 피해를 줄이는 대상의 응징 수 (하나당 −30%: 턴 시작 시 부여된 2턴짜리만)',
-  'tools.damage-calculator.context.counter_attack': '이 S1은 반격 (부여하는 응징은 아직 세지 않음)',
   'tools.damage-calculator.context.hidden_after_attack':
     '보스에 대한 두 번째 공격부터 「공격자의 버프 수」 +1: 다음 스킬까지 유지되는 숨은 버프',
   'tools.damage-calculator.context.hidden_full_resource':

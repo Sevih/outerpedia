@@ -39,6 +39,8 @@ import saeranUrdExS1 from './saeran-urd-ex-s1.json';
 import saeranUrdExS3 from './saeran-urd-ex-s3.json';
 import saeranUrdExplusS1b2 from './saeran-urd-explus-s1b2.json';
 import saeranUrdExplusS1b2Crit from './saeran-urd-explus-s1b2-crit.json';
+import saeranUrdDplusplusCounter from './saeran-urd-dplusplus-counter.json';
+import saeranUrdCplusS1Crit from './saeran-urd-cplus-s1-crit.json';
 import saeranUrdTeamExCounter0303 from './saeran-urd-team-ex-counter-0303.json';
 import saeranUrdTeamExCounter0326 from './saeran-urd-team-ex-counter-0326.json';
 import saeranUrdTeamExplusCounter0411 from './saeran-urd-team-explus-counter-0411.json';
@@ -123,9 +125,13 @@ export const FIXTURES: DamageFixture[] = [
   saeranUrdExS3 as DamageFixture,
   saeranUrdExplusS1b2 as DamageFixture,
   saeranUrdExplusS1b2Crit as DamageFixture,
-  // La même en équipe, en contre-attaque : seul le Punishment de 2 tours
-  // retire 300 ‰, celui que la contre-attaque pose ne compte pas encore, et
-  // Absolute Music porté par deux alliées compte une fois.
+  // La même seule, rangs D++ et C+ : une contre-attaque compte le Punishment
+  // qu'elle pose, puis son S1 les compte tous ; seul celui de 2 tours retire
+  // 300 ‰.
+  saeranUrdDplusplusCounter as DamageFixture,
+  saeranUrdCplusS1Crit as DamageFixture,
+  // En équipe, en contre-attaque : transformée en mourant, elle n'a pas
+  // Absolute Music, porté par deux alliées (« l'équipe sauf moi »).
   saeranUrdTeamExCounter0303 as DamageFixture,
   saeranUrdTeamExCounter0326 as DamageFixture,
   saeranUrdTeamExplusCounter0411 as DamageFixture,

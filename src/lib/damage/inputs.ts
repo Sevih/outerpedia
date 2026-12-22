@@ -923,13 +923,6 @@ export interface TargetBuildInput {
    *  Demiurge Saeran, celui de 2 tours posé au début de son tour (`2000130_2_4`).
    *  Vérifié sur neuf contre-attaques contre Urd (20/12/2026). */
   punishments?: number;
-  /** Ce coup est une Contre-attaque (S1 hors du tour de l'attaquant, z `ca`) :
-   *  les débuffs qu'il pose au début (`SKILL_START`) ne comptent pas encore
-   *  dans le nombre de débuffs de la cible. Mesuré contre Urd sur neuf
-   *  contre-attaques de Demiurge Saeran ; dans son propre tour, son S1 et son
-   *  ultime comptent les leurs (mesures de Saeran seule). Cause non trouvée
-   *  dans le client. */
-  counter?: boolean;
   /** Nb de BUFFS positifs de la cible en jeu (§ 9.1 BT_DMG_TARGET_BUFF). */
   buffCount?: number;
   /** Nb de DÉBUFFS de la cible en jeu (§ 9.1 BT_DMG_TARGET_DEBUFF — ex. Eris
@@ -1646,6 +1639,19 @@ export function buildDamageReport(
   if (attacker.allies?.length) {
     allyPassives = { entries: [], dynamic: [], premium: [], unresolved: [] };
     const receiver = { class: char.class };
+    // Une forme prise EN MOURANT (Demiurge Saeran) est un personnage neuf : le
+    // client efface les buffs de l'ancien, puis chaque allié vivant lui repose
+    // ses seuls passifs visant toute l'équipe (`CreateBuffListToTarget`). Ceux
+    // des autres alliés (« sauf moi », par classe) et du spawn sont perdus, ex.
+    // Absolute Music (neuf contre-attaques contre Urd, 20/12/2026). Une forme
+    // prise par un skill garde ses buffs.
+    const reborn = form?.changeType === 'ON_DIE';
+    const lost = (buffId: string): boolean => {
+      const row = data.buffs.buffs[buffId]?.[0];
+      if (!reborn || !row?.targetType?.startsWith('MY_TEAM')) return false;
+      if (row.createType?.startsWith('ON_SPAWN')) return true;
+      return row.createType?.startsWith('PASSIVE') === true && row.targetType !== 'MY_TEAM';
+    };
     for (const al of attacker.allies) {
       const ac = data.characters.characters[al.id];
       if (!ac) {
@@ -1698,10 +1704,17 @@ export function buildDamageReport(
         );
       }
       for (const i of infos) {
-        allyPassives.entries.push(...i.entries.map((e) => ({ ...e, ally: al.id })));
+        allyPassives.entries.push(
+          ...i.entries.map((e) => ({
+            ...e,
+            ally: al.id,
+            ...(lost(e.buffId) ? { active: false } : {}),
+          })),
+        );
         allyPassives.dynamic.push(...i.dynamic.map((e) => ({ ...e, ally: al.id })));
         allyPassives.unresolved.push(...i.unresolved.map((e) => ({ ...e, ally: al.id })));
-        if (i.hiddenBuffs?.length) (allyPassives.hiddenBuffs ??= []).push(...i.hiddenBuffs);
+        const hidden = i.hiddenBuffs?.filter((id) => !lost(id));
+        if (hidden?.length) (allyPassives.hiddenBuffs ??= []).push(...hidden);
       }
     }
     // NON-CUMUL des mains de talisman (MESURÉ, Sevih 24/08/2026) : par stat,
@@ -1740,8 +1753,7 @@ export function buildDamageReport(
     }
     // UN SEUL exemplaire d'un même buff sans `IsIDOverlap` (`CBuff`, création :
     // `FindBuff(BuffID)` retrouve le premier et le remplace) — ex. Absolute
-    // Music porté par deux alliées : +20 % une fois (mesuré contre Urd,
-    // 20/12/2026). Le porteur passe d'abord, puis les alliés dans l'ordre ;
+    // Music porté par deux alliées : +20 % une fois (lu dans le client). Le porteur passe d'abord, puis les alliés dans l'ordre ;
     // deux paliers différents : on garde le premier, non mesuré.
     const posed = new Set<string>();
     for (const i of [gearPassives, kitPassives, quirkPassives, chaosPassives])
@@ -2828,11 +2840,9 @@ export function buildDamageReport(
     // Débuffs cumulables que l'attaque pose AVANT de frapper (Punishment de
     // Demiurge Saeran) : ils comptent dès ce coup, en plus de ceux que le joueur
     // a comptés. Seulement ceux qui ne peuvent pas rater, sur une cible qui n'y
-    // est pas immunisée. Pas pour une Contre-attaque (S1 seulement) : ceux
-    // qu'elle pose ne comptent pas encore (mesuré, voir `counter`).
-    const isCounter = target.counter === true && sk.type === 'SKT_FIRST';
+    // est pas immunisée. En Contre-attaque aussi (Demiurge Saeran seule contre
+    // Urd, 22/12/2026, au point près).
     const ownDebuffs = lv.buffIds.filter((id) => {
-      if (isCounter) return false;
       const row = pickBuffRow(data.buffs.buffs[id] ?? [], lv.level);
       return (
         row?.createType === 'SKILL_START' &&

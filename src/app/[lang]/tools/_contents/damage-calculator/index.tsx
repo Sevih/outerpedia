@@ -751,7 +751,6 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       tgtBuffs: t(k('context.tgt_buffs')),
       tgtDebuffs: t(k('context.tgt_debuffs')),
       punishments: t(k('context.punishments')),
-      counterAttack: t(k('context.counter_attack')),
       hiddenAfterAttack: t(k('context.hidden_after_attack')),
       hiddenFullResource: t(k('context.hidden_full_resource')),
       hiddenBossSkill: t(k('context.hidden_boss_skill')),
