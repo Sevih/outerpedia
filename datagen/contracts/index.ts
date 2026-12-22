@@ -201,6 +201,11 @@ export type {
   ChaosRiftDungeon,
 } from '../generators/chaos-rift';
 export type { VeryHardFile, VeryHardArea, VeryHardStage } from '../generators/very-hard';
+export type {
+  WorldBossFile,
+  WorldBossLeague,
+  WorldBossSupportBonus,
+} from '../generators/world-boss';
 export type { ContentBuff } from '../lib/content-buffs';
 export type {
   MonadNode,
