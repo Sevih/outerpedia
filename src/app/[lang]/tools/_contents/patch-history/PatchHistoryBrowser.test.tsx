@@ -24,6 +24,19 @@ const CONTENTS: Record<string, string> = {
   '2': '<p>Rare word kumquat</p>',
 };
 
+vi.mock('@/lib/data/patch-legacy', () => ({
+  loadLegacyPosts: async () => [
+    {
+      id: 'l1',
+      date: '2024-01-01',
+      slug: 'archived',
+      type: 'patchnotes',
+      title: 'Archived one',
+      content: '<p>Old</p>',
+    },
+  ],
+}));
+
 const LABELS: PatchHistoryLabels = {
   eras: { major9: 'Major9', smilegate: 'Smilegate' },
   types: { update: 'Update', notice: 'Notice' },
@@ -83,6 +96,13 @@ describe('PatchHistoryBrowser — texte à la demande', () => {
     await act(async () => (row('Patch one') as HTMLElement).click());
     expect(urls()).toEqual(['/api/patch-notes?lang=jp&id=1']);
     expect(host.textContent).toContain('Body of one');
+  });
+
+  it('un lien ?era=smilegate charge l’archive, sans « Loading… » sans fin', async () => {
+    history.replaceState(null, '', '/patch-history?era=smilegate');
+    await render();
+    expect(host.textContent).not.toContain('Loading…');
+    expect(titles().some((t) => t.includes('Archived one'))).toBe(true);
   });
 
   it('un lien #slug ouvre le post et en demande le texte', async () => {

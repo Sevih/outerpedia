@@ -67,7 +67,10 @@ const POSTS_PER_PAGE = 10;
 // qui y pointe). Promesse mémoïsée — un seul fetch quoi qu'il arrive.
 let legacyPromise: Promise<PatchPost[]> | null = null;
 function loadLegacy(): Promise<PatchPost[]> {
-  legacyPromise ??= loadLegacyPosts();
+  legacyPromise ??= loadLegacyPosts().catch((err: unknown) => {
+    legacyPromise = null; // réseau coupé : redemandée au prochain passage sur l'ère
+    throw err;
+  });
   return legacyPromise;
 }
 
@@ -157,6 +160,12 @@ export function PatchHistoryBrowser({
     });
   }, [posts]);
 
+  // Archive Smilegate, dès que son ère est ouverte : clic, lien partagé
+  // `?era=smilegate` ou rechargement.
+  useEffect(() => {
+    if (era === 'smilegate' && legacy === null) void loadLegacy().then(setLegacy, () => {});
+  }, [era, legacy]);
+
   // Texte du post ouvert (clic ou `#slug`), s'il manque : un seul post demandé.
   const [contentError, setContentError] = useState<PatchPost['id'] | null>(null);
   useEffect(() => {
@@ -212,7 +221,6 @@ export function PatchHistoryBrowser({
     setExpandedId(null);
     setPage(1);
     updateUrl(e, null, '');
-    if (e === 'smilegate' && !legacy) void loadLegacy().then(setLegacy);
   };
 
   const toggleType = (type: string | null) => {
