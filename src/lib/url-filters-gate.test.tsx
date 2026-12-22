@@ -8,6 +8,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { URL_FILTERS_ATTR, URL_FILTERS_SCRIPT } from '@/lib/url-filters-gate';
+import { UrlFiltersScript } from '@/components/seo/UrlFiltersScript';
 import { TierListBrowser, type TierListRow } from '@/components/tierlist/TierListBrowser';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/tierlistpvp' }));
@@ -36,6 +37,28 @@ describe('script du masque', () => {
       runScript(url);
       expect(html.hasAttribute(URL_FILTERS_ATTR), url).toBe(false);
     }
+  });
+});
+
+describe('UrlFiltersScript', () => {
+  it('servi, c’est un script exécutable', () => {
+    // `window` absent, comme au rendu serveur.
+    vi.stubGlobal('window', undefined);
+    const served = UrlFiltersScript();
+    vi.unstubAllGlobals();
+    expect(served.props.type).toBe('text/javascript');
+    expect(served.props.dangerouslySetInnerHTML.__html).toBe(URL_FILTERS_SCRIPT);
+  });
+
+  it('rendu par le navigateur, il est inerte et React n’avertit pas', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const host = document.createElement('div');
+    const root = createRoot(host);
+    act(() => root.render(<UrlFiltersScript />));
+    expect(host.querySelector('script')!.type).toBe('text/plain');
+    expect(error).not.toHaveBeenCalled();
+    act(() => root.unmount());
+    vi.restoreAllMocks();
   });
 });
 
