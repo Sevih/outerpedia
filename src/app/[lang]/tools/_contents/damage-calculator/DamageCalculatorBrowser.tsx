@@ -37,6 +37,7 @@ import { EquipmentIcon } from '@/components/equipment/EquipmentIcon';
 import { EffectIconTile } from '@/components/character/EffectChips';
 import { ElementIconPill } from '@/components/character/filters/FilterAtoms';
 import { GameText } from '@/components/ui/GameText';
+import { condRefKey } from './cond-names';
 import { SkillIconTip } from './SkillTip';
 import {
   buildInputsFromZ,
@@ -772,7 +773,7 @@ export function DamageCalculatorBrowser({
     if (!e.condition) return undefined;
     const refId = conditionBuffRef(e.condition, e.conditionValue);
     if (refId !== undefined) {
-      const ref = effectRefs[refId];
+      const ref = effectRefs[condRefKey(refId)];
       const tplRef = L.context.condsRef[e.condition];
       if (ref && tplRef !== undefined) {
         const [pre, post] = tplRef.split('{buff}');

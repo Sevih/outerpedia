@@ -67,7 +67,7 @@ import { guildRaidGeas, guildRaidSeason } from '@/lib/damage/geas';
 import { singularityExChoice } from '@/lib/damage/singularity';
 import { getChaosRift } from '@/lib/data/chaos-rift';
 import { singularityExBuffs, singularityRules } from '@/lib/data/singularity';
-import { buildEffectRefs } from './cond-names';
+import { buildEffectRefs, condRefKey } from './cond-names';
 import {
   sheetSlugOfStat,
   type DamageBuffsData,
@@ -967,7 +967,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       }
       // Buff précis : son nom ; sinon une catégorie (9997 et 9999 = débuffs).
       const ref = conditionBuffRef(cond, e.conditionValue);
-      const refName = ref !== undefined ? effectRefs[ref]?.name : undefined;
+      const refName = ref !== undefined ? effectRefs[condRefKey(ref)]?.name : undefined;
       // « Self » désignerait le boss ici : l'attaquant est nommé.
       const own = bossCondLabels[refName !== undefined ? `${cond}_REF` : debuffKey(cond, value)];
       if (own !== undefined) return refName !== undefined ? own.replace('{buff}', refName) : own;

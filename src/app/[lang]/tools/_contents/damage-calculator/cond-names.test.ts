@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { getDamageBuffs } from '@/lib/data/damage-buffs';
 import { getGlossaries } from '@/lib/data/glossaries';
 import type { DamageBuffsData } from '@/lib/damage/inputs';
-import { buildEffectRefs, type CondNameGlossary } from './cond-names';
+import { buildEffectRefs, condRefKey, type CondNameGlossary } from './cond-names';
 
 /**
  * Les RÈGLES se jouent sur une fixture : les ids et les noms du jeu (« 1 »
@@ -58,16 +58,16 @@ describe('buildEffectRefs — règles (fixture)', () => {
   const refs = buildEffectRefs(FIXTURE_BUFFS, FIXTURE_GLOSS, 'en');
 
   it('résout en direct ET via le pont effectByTooltip', () => {
-    expect(refs['1']?.name).toBe('Burned');
+    expect(refs[condRefKey('1')]?.name).toBe('Burned');
     // Pont effectByTooltip : « 66 » n'est pas une clé d'effet mais une réf de
     // tooltip — perdue avant la revue du 18/08/2026.
-    expect(refs['66']?.name).toBe('Cooldown Increase');
+    expect(refs[condRefKey('66')]?.name).toBe('Cooldown Increase');
   });
 
   it('localise le nom, avec repli sur l’anglais', () => {
     const fr = buildEffectRefs(FIXTURE_BUFFS, FIXTURE_GLOSS, 'fr');
-    expect(fr['1']?.name).toBe('Brûlure');
-    expect(fr['66']?.name).toBe('Cooldown Increase');
+    expect(fr[condRefKey('1')]?.name).toBe('Brûlure');
+    expect(fr[condRefKey('66')]?.name).toBe('Cooldown Increase');
   });
 
   it('porte icône, desc et sens (tag inline) — y compris pour un tooltipId de DoT', () => {
@@ -77,19 +77,69 @@ describe('buildEffectRefs — règles (fixture)', () => {
       desc: 'Takes damage based on Attack.',
       debuff: true,
     });
-    expect(refs['66']?.debuff).toBe(false);
+    expect(refs[condRefKey('66')]?.debuff).toBe(false);
   });
 
   it('la famille HAS_NOT_BUFF est collectée aussi', () => {
     // L'ancienne regex /HAS_(ALL_)?BUFF/ laissait la famille négative anonyme.
-    expect(refs['40']?.name).toBe('Dual Attack');
+    expect(refs[condRefKey('40')]?.name).toBe('Dual Attack');
   });
 
   it('sentinelles, marqueurs sans nom et conditions hors buff restent hors de la map', () => {
-    expect(refs['9997']).toBeUndefined();
+    expect(refs[condRefKey('9997')]).toBeUndefined();
     // Marqueur au NameID vide (4089002 des Irréguliers) — jamais un nom inventé.
-    expect(refs['4089002']).toBeUndefined();
-    expect(refs['7']).toBeUndefined();
+    expect(refs[condRefKey('4089002')]).toBeUndefined();
+    expect(refs[condRefKey('7')]).toBeUndefined();
+  });
+});
+
+describe('buildEffectRefs — le numéro d’une condition est un groupe', () => {
+  const refs = buildEffectRefs(
+    {
+      buffs: {
+        lone: [row({ conditionType: 'CASTER_HAS_BUFF', conditionValue: 51 })],
+        several: [row({ conditionType: 'OWNER_HAS_NOT_BUFF', conditionValue: 69 })],
+        member: [row({ conditionType: 'TARGET_HAS_BUFF', conditionValue: 1 })],
+        nameless: [row({ conditionType: 'CASTER_HAS_BUFF', conditionValue: 66 })],
+        effect: [row({ type: 'BT_BUFFDURATION', tooltipId: 51 })],
+      },
+      tooltipGroups: { '51': [2000056], '69': [17, 1017, 18], '1': [1, 3], '66': [4044006] },
+    },
+    {
+      effects: {
+        '1': { name: { en: 'Burned' } },
+        '3': { name: { en: 'Bleeding' } },
+        '17': { name: { en: 'Reduced Attack' }, isDebuff: true },
+        '1017': { name: { en: 'Reduced Attack' }, isDebuff: true },
+        '18': { name: { en: 'Reduced Speed' }, isDebuff: true },
+        '51': { name: { en: 'Buff Duration Reduction' } },
+        '64': { name: { en: 'Cooldown Increase' } },
+        '2000056': { name: { en: 'Fierce Offensive' }, icon: 'IG_Buff_2000056' },
+      },
+      effectByTooltip: { '66': '64' },
+    },
+    'en',
+  );
+
+  it('nomme le membre du groupe, pas l’effet du même numéro', () => {
+    expect(refs[condRefKey('51')]).toMatchObject({
+      name: 'Fierce Offensive',
+      icon: 'IG_Buff_2000056',
+    });
+    expect(refs['51']?.name).toBe('Buff Duration Reduction');
+  });
+
+  it('garde le nom du numéro quand il est membre de son groupe', () => {
+    expect(refs[condRefKey('1')]?.name).toBe('Burned');
+  });
+
+  it('plusieurs effets : tous les noms, une fois chacun ; aucun nom : hors de la map', () => {
+    expect(refs[condRefKey('69')]).toMatchObject({
+      name: 'Reduced Attack / Reduced Speed',
+      icon: '',
+      debuff: true,
+    });
+    expect(refs[condRefKey('66')]).toBeUndefined();
   });
 });
 
@@ -102,6 +152,6 @@ describe('buildEffectRefs — invariants sur la donnée réelle', () => {
   });
 
   it('aucune sentinelle de catégorie n’y entre', () => {
-    for (const s of ['9996', '9997', '9998', '9999']) expect(refs[s]).toBeUndefined();
+    for (const s of ['9996', '9997', '9998', '9999']) expect(refs[condRefKey(s)]).toBeUndefined();
   });
 });

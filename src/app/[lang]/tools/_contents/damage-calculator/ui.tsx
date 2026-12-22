@@ -39,7 +39,7 @@ export function EffectRefTag({ r }: { r: DcEffectRef }) {
       title={r.desc || r.name}
       className="border-line-subtle bg-surface-sunken/70 text-content inline-flex cursor-help items-center gap-1 rounded border px-1 py-0.5"
     >
-      <EffectIconTile icon={r.icon} isDebuff={r.debuff} className="h-3.5 w-3.5" />
+      {r.icon && <EffectIconTile icon={r.icon} isDebuff={r.debuff} className="h-3.5 w-3.5" />}
       <span>{r.name}</span>
     </span>
   );

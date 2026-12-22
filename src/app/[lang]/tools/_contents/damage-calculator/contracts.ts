@@ -610,8 +610,9 @@ export interface Props {
   /** `% de PV max` du buff de titre « Premium Body » (growth.titleMaxHp). */
   titleHpPct: number;
   /** Références d'effets LOCALISÉES (nom + icône + desc, glossaire du jeu),
-   *  clés = ids de tooltip : buffs référencés par les conditions `*HAS_BUFF*`
-   *  (tag inline des mécaniques) ET DoT des skills (lignes du Résultat).
+   *  clés = `condRefKey(groupe)` pour les buffs référencés par les conditions
+   *  `*HAS_BUFF*` (tag inline des mécaniques), id de tooltip pour les DoT des
+   *  skills (lignes du Résultat).
    *  Id absent = sans nom dans le jeu (le client montre l'id brut). */
   effectRefs: Record<string, DcEffectRef>;
   /** Langue rendue — localise les DESCS du catalogue de skills chargé à la
