@@ -41,8 +41,10 @@ import { img } from '@/lib/images';
 // `_contents` (~11700 fichiers) dans le bundle serveur (« Overly broad patterns
 // … over bundling »). Sans risque runtime : la sortie standalone tient ces JSON
 // de `outputFileTracingIncludes` (next.config.ts), pas de ce bundling.
+// Même raison pour les `turbopackIgnore` des `resolve` de ce fichier : sans eux,
+// le build suivait jusqu'à 51 000 fichiers du projet.
 const CONTENTS_SUBDIR = process.env.GUIDES_CONTENTS_DIR ?? 'src/app/[lang]/guides/_contents';
-const CONTENTS_DIR = resolve(process.cwd(), CONTENTS_SUBDIR);
+const CONTENTS_DIR = resolve(/* turbopackIgnore: true */ process.cwd(), CONTENTS_SUBDIR);
 
 /** `meta.json` d'un guide (validé au scan — champs inconnus refusés). */
 export interface GuideMeta {
@@ -339,7 +341,7 @@ function parseMeta(raw: unknown, at: string, issues: string[]): GuideMeta | null
 
 /** Découvre les versions datées d'un guide (la plus récente d'abord). */
 function scanVersions(guideDir: string, at: string, issues: string[]): GuideVersion[] {
-  const dir = resolve(guideDir, 'versions');
+  const dir = resolve(/* turbopackIgnore: true */ guideDir, 'versions');
   if (!existsSync(dir)) return [];
   const versions: GuideVersion[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -353,7 +355,7 @@ function scanVersions(guideDir: string, at: string, issues: string[]): GuideVers
     }
     let label: LocalizedText | undefined;
     let hidden = false;
-    const vjson = resolve(dir, entry.name, 'version.json');
+    const vjson = resolve(/* turbopackIgnore: true */ dir, entry.name, 'version.json');
     if (existsSync(vjson)) {
       const raw = readJson(vjson, issues) as { label?: LocalizedText; hidden?: unknown } | null;
       if (raw?.label && typeof raw.label === 'object') label = raw.label;
@@ -386,7 +388,7 @@ function scan(): Guide[] {
       );
       continue;
     }
-    const catDir = resolve(CONTENTS_DIR, category);
+    const catDir = resolve(/* turbopackIgnore: true */ CONTENTS_DIR, category);
     for (const slugEntry of readdirSync(catDir, { withFileTypes: true })) {
       if (!slugEntry.isDirectory()) continue;
       const slug = slugEntry.name;
@@ -395,13 +397,13 @@ function scan(): Guide[] {
         issues.push(`${at} : slug non kebab-case`);
         continue;
       }
-      const guideDir = resolve(catDir, slug);
-      const metaPath = resolve(guideDir, 'meta.json');
+      const guideDir = resolve(/* turbopackIgnore: true */ catDir, slug);
+      const metaPath = resolve(/* turbopackIgnore: true */ guideDir, 'meta.json');
       if (!existsSync(metaPath)) {
         issues.push(`${at} : meta.json manquant`);
         continue;
       }
-      if (!existsSync(resolve(guideDir, 'index.tsx'))) {
+      if (!existsSync(resolve(/* turbopackIgnore: true */ guideDir, 'index.tsx'))) {
         issues.push(`${at} : index.tsx manquant (le meta existe mais pas le contenu)`);
         continue;
       }
@@ -528,7 +530,14 @@ export function readGuideVersionFile<T>(
   versionKey: string,
   file: string,
 ): T | undefined {
-  const p = resolve(CONTENTS_DIR, guide.category, guide.slug, 'versions', versionKey, file);
+  const p = resolve(
+    /* turbopackIgnore: true */ CONTENTS_DIR,
+    guide.category,
+    guide.slug,
+    'versions',
+    versionKey,
+    file,
+  );
   if (!existsSync(p)) return undefined;
   return JSON.parse(readFileSync(p, 'utf8')) as T;
 }
@@ -545,7 +554,7 @@ export function readGuideFile<T>(
   guide: Pick<Guide, 'category' | 'slug'>,
   file: string,
 ): T | undefined {
-  const p = resolve(CONTENTS_DIR, guide.category, guide.slug, file);
+  const p = resolve(/* turbopackIgnore: true */ CONTENTS_DIR, guide.category, guide.slug, file);
   if (!existsSync(p)) return undefined;
   return JSON.parse(readFileSync(p, 'utf8')) as T;
 }
