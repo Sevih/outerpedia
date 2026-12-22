@@ -389,8 +389,8 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
   },
   'weekly.guildCheckin': {
     en: 'Guild Check-in',
-    jp: 'ギルドチェックイン',
-    kr: '길드 체크인',
+    jp: 'ギルドログイン',
+    kr: '길드 출석',
     zh: '公会签到',
     fr: 'Check-in Guild',
     es: 'Registro de Gremio',
@@ -421,8 +421,8 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
   },
   'monthly.checkin': {
     en: 'Check-in',
-    jp: 'チェックイン',
-    kr: '체크인',
+    jp: 'ログインボーナス',
+    kr: '출석 체크',
     zh: '签到',
     fr: 'Check-in',
     es: 'Registro',
