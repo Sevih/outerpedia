@@ -5,11 +5,18 @@ import {
   skillPlaceholderIds,
   unsignedValueIds,
   type SkillBuffVars,
+  type BuffValues,
 } from './placeholders';
+import passivesData from '../../data/generated/equipment/passives.json';
 import { fillPlaceholders as fillDatagen } from './buff';
 
 const vars: Record<string, SkillBuffVars> = { x: { c: '70%', v: '-50', t: '2' } };
 const varsOf = (id: string) => vars[id];
+
+const passives = passivesData as unknown as Record<
+  string,
+  { desc: Record<string, string>; values: BuffValues[] }
+>;
 
 describe('fillSkillPlaceholders', () => {
   it('crochet insensible à la casse, comme le client : [buff_v_x] = [Buff_V_x]', () => {
@@ -90,5 +97,26 @@ describe('fillValuePlaceholders', () => {
     expect(fillDatagen(tpl, v)).toBe(fillValuePlaceholders(tpl, v, false));
     expect(fillDatagen(tpl, v, true)).toBe(fillValuePlaceholders(tpl, v, true));
     expect(fillValuePlaceholders('[+Turn] [-Value]', v, false)).toBe('1 -2%');
+  });
+});
+
+describe('fillValuePlaceholders — placeholders traduits par le jeu', () => {
+  const v = { turn: '2', turn2: '3' };
+
+  it('`[tour]` (fr) et `[turno]` (es) valent `[Turn]`, variantes comprises', () => {
+    expect(fillValuePlaceholders('pendant [tour] tour(s)', v, false)).toBe('pendant 2 tour(s)');
+    expect(fillValuePlaceholders('por [turno]/[+turno]/[+Turno1]', v, false)).toBe('por 2/2/2');
+    expect(fillValuePlaceholders('[Turn2] [tour2] [turno2]', v, false)).toBe('3 3 3');
+  });
+
+  it('aucun crochet ne reste dans un passif d’équipement, quelle que soit la langue', () => {
+    const left: string[] = [];
+    for (const [id, p] of Object.entries(passives))
+      for (const [lang, desc] of Object.entries(p.desc))
+        for (const values of p.values) {
+          const m = /\[[^\]]*\]/.exec(fillValuePlaceholders(desc, values, false));
+          if (m) left.push(`${id} ${lang} ${m[0]}`);
+        }
+    expect([...new Set(left)]).toEqual([]);
   });
 });

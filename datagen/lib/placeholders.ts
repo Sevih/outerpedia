@@ -69,10 +69,14 @@ export function fillValuePlaceholders(template: string, v: BuffValues, color: bo
       // « pendant N tours », et « pendant +2 tours » se lit mal. Écart de
       // lisibilité assumé (décision de Sevih, 15/10/2026). (`[-Turn]`
       // n'apparaît nulle part dans les tables : défensif.)
-      .replace(/\[\+Turn1?\]/gi, f(v.turn))
-      .replace(/\[-Turn\]/gi, fs(v.turn, '-'))
-      .replace(/\[Turn2\]/gi, f(v.turn2))
-      .replace(/\[Turn\]/gi, f(v.turn))
+      //
+      // `[tour]` en français, `[turno]` en espagnol : le jeu a traduit le nom du
+      // placeholder dans ces deux langues. Son client lit `turno` (il cherche
+      // « turn ») et n'affiche RIEN pour `tour` ; on remplit les deux.
+      .replace(/\[\+(?:turno?|tour)1?\]/gi, f(v.turn))
+      .replace(/\[-(?:turno?|tour)\]/gi, fs(v.turn, '-'))
+      .replace(/\[(?:turno?|tour)2\]/gi, f(v.turn2))
+      .replace(/\[(?:turno?|tour)\]/gi, f(v.turn))
   );
 }
 
