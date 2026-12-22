@@ -30,7 +30,7 @@
         "jp": "新規ミッション",
         "kr": "신규 미션",
         "zh": "新手任务",
-        "fr": "New User Mission",
+        "fr": "Mission de nouvel utilisateur",
         "es": "Misión de Nuevo Usuario"
       },
       "entries": [
@@ -54,7 +54,7 @@
         "jp": "新規ミッション \n メルシャ大陸冒険 I",
         "kr": "신규 미션 \n 메르샤 대륙모험 I",
         "zh": "新手任务 \n 弥乐沙大陆冒险I",
-        "fr": "New User Mission \n Cross-Mirsha Adventure I",
+        "fr": "Mission de nouvel utilisateur \n Aventure via Mirsha I",
         "es": "Misión de nuevo usuario \n Aventura Cruce-Mirsha I"
       },
       "entries": [
@@ -78,7 +78,7 @@
         "jp": "メルシャ大陸冒険 I",
         "kr": "메르샤 대륙모험 I",
         "zh": "弥乐沙大陆冒险I",
-        "fr": "Cross-Mirsha Adventure I",
+        "fr": "Aventure via Mirsha I",
         "es": "Aventura Cruce-Mirsha I"
       },
       "entries": [
@@ -102,7 +102,7 @@
         "jp": "ストーリー",
         "kr": "스토리",
         "zh": "故事",
-        "fr": "Story",
+        "fr": "Histoire",
         "es": "Historia"
       },
       "entries": [
@@ -114,7 +114,7 @@
             "jp": "シーズン3 1-13クリア：遺物の正体。",
             "kr": "시즌 3 1-13 클리어: 유물의 정체.",
             "zh": "通关第3季1-13：遗物的真面目。",
-            "fr": "Clear Season 3 1-13 : The Identity of the Relic.",
+            "fr": "Terminer la Saison 3 1-13 : L'identité de la relique.",
             "es": "Completa la Temporada 3 1-13: La identidad de la reliquia."
           }
         }
@@ -150,7 +150,7 @@
         "jp": "フレンドPtショップ",
         "kr": "우정 포인트 상점",
         "zh": "友情点数商店",
-        "fr": "Friendship Point Shop",
+        "fr": "Boutique de points d'amitié",
         "es": "Tienda de puntos de amistad"
       },
       "entries": [
@@ -174,7 +174,7 @@
         "jp": "ギルドショップ",
         "kr": "길드 상점",
         "zh": "公会商店",
-        "fr": "Guild Shop",
+        "fr": "Boutique de guilde",
         "es": "Tienda del Gremio"
       },
       "entries": [
@@ -198,7 +198,7 @@
         "jp": "メルシャサポーターズ",
         "kr": "메르샤 서포터즈",
         "zh": "美洛沙支援者",
-        "fr": "Mirsha Supporters",
+        "fr": "Partisans de Mirsha",
         "es": "Simpatizantes de Mirsha"
       },
       "entries": [
@@ -267,7 +267,7 @@
     {
       "source": {
         "en": "Story mode",
-        "fr": "Story mode",
+        "fr": "Mode Histoire",
         "jp": "ストーリーモード",
         "kr": "스토리 모드",
         "zh": "剧情模式",
@@ -294,7 +294,7 @@
         "jp": "ストーリーダンジョン初回クリア",
         "kr": "스토리 던전 최초 클리어",
         "zh": "剧情副本首次通关",
-        "fr": "Story Dungeon first clear",
+        "fr": "Première victoire du donjon d'histoire",
         "es": "Primer despeje de la Mazmorra de historia"
       },
       "entries": [

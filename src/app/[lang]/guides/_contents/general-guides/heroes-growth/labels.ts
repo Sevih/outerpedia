@@ -12,12 +12,12 @@ import type { LocalizedText } from '@contracts';
 
 export const LABELS = {
   intro: {
-    en: 'There are several ways to strengthen your heroes: leveling, limit breaking, transcending, gear, etc. This guide covers each method in detail — with the exact costs derived from game data.',
-    jp: 'ヒーローを強化する方法はいくつかあります：レベルアップ、限界突破、超越、装備など。このガイドでは各方法を、ゲームデータ由来の正確なコストとともに詳しく説明します。',
-    kr: '영웅을 강화하는 방법은 여러 가지가 있습니다: 레벨업, 한계 돌파, 초월, 장비 등. 이 가이드에서는 각 방법을 게임 데이터에서 도출한 정확한 비용과 함께 자세히 설명합니다.',
-    zh: '强化英雄的方法有很多：升级、极限突破、超越、装备等。本指南将详细介绍每种方法，并附上从游戏数据推导的精确消耗。',
-    fr: 'Il existe plusieurs façons de renforcer vos Héros : leveling, limit breaking, transcending, gear, etc. Ce guide couvre chaque méthode en détail — avec les coûts exacts dérivés des données du jeu.',
-    es: 'Hay varias formas de fortalecer a tus héroes: subir de nivel, limit break, trascender, gear, etc. Esta guía cubre cada método en detalle, con los costos exactos derivados de los datos del juego.',
+    en: 'There are several ways to strengthen your heroes: leveling, limit breaking, transcending, gear, etc. This guide covers each method in detail — with the exact costs.',
+    jp: 'ヒーローを強化する方法はいくつかあります：レベルアップ、限界突破、超越、装備など。このガイドでは各方法を、正確なコストとともに詳しく説明します。',
+    kr: '영웅을 강화하는 방법은 여러 가지가 있습니다: 레벨업, 한계 돌파, 초월, 장비 등. 이 가이드에서는 각 방법을 정확한 비용과 함께 자세히 설명합니다.',
+    zh: '强化英雄的方法有很多：升级、极限突破、超越、装备等。本指南将详细介绍每种方法，并附上精确消耗。',
+    fr: 'Il existe plusieurs façons de renforcer vos Héros : leveling, limit breaking, transcending, gear, etc. Ce guide couvre chaque méthode en détail — avec les coûts exacts.',
+    es: 'Hay varias formas de fortalecer a tus héroes: subir de nivel, limit break, trascender, gear, etc. Esta guía cubre cada método en detalle, con los costos exactos.',
   },
 
   // Onglets

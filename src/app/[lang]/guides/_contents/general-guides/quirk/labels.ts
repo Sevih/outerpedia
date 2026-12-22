@@ -15,7 +15,7 @@ export const TERMS = {
     jp: '強敵対応',
     kr: '강적 대응',
     zh: '应对强敌',
-    fr: 'Counteract Strong Enemies',
+    fr: 'Contrer les ennemis puissants',
     es: 'Contrarrestar enemigos fuertes',
   },
   classEnhancement: {
@@ -117,7 +117,7 @@ export const LABELS = {
     jp: 'シーズン1ステージ9-5「奪った者の責任感」をクリアすると、ギフトシステムが解放されます。',
     kr: '시즌 1 스테이지 9-5: 빼앗은 자의 책임감을 클리어하면 기프트 시스템이 해금됩니다.',
     zh: '通关第一季9-5关卡「掠夺者的责任感」后，将解锁天赋系统。',
-    fr: 'Après avoir clear le stage 9-5 de Season 1 : The Responsibility of the Guilty, vous débloquerez le système des Quirks.',
+    fr: "Après avoir terminé l'étape 9-5 de la Saison 1 : La responsabilité des coupables, vous débloquerez le système des Quirks.",
     es: 'Después de completar la Temporada 1, etapa 9-5: La Responsabilidad del Culpable, desbloquearás el sistema de Quirk.',
   },
   introP2: {
@@ -368,12 +368,12 @@ export const LABELS = {
 
   // ── Onglet Arbres ──
   treesIntro: {
-    en: 'Every quirk tree, reproduced from the game files. Pick a category (and element/class), then hover a node to see its effect and total cost to max.',
-    jp: 'すべてのギフトツリーをゲームデータから再現。カテゴリー（と属性/クラス）を選び、ノードにカーソルを合わせると効果と最大までの総コストが表示されます。',
-    kr: '모든 기프트 트리를 게임 데이터에서 재현했습니다. 카테고리(및 속성/직업)를 선택하고 노드에 마우스를 올리면 효과와 만렙까지의 총비용이 표시됩니다.',
-    zh: '所有天赋树，从游戏文件还原。选择类别（及属性/职业），将鼠标悬停在节点上即可查看效果与满级总消耗。',
-    fr: 'Tous les arbres de quirks, reproduits depuis les fichiers du jeu. Choisissez une catégorie (et un élément/une class), puis survolez un nœud pour voir son effet et le coût total au max.',
-    es: 'Todos los árboles de quirks, reproducidos desde los archivos del juego. Elige una categoría (y elemento/clase), luego pasa el cursor sobre un nodo para ver su efecto y el costo total para maximizarlo.',
+    en: 'Every quirk tree, in full. Pick a category (and element/class), then hover a node to see its effect and total cost to max.',
+    jp: 'すべてのギフトツリーを掲載。カテゴリー（と属性/クラス）を選び、ノードにカーソルを合わせると効果と最大までの総コストが表示されます。',
+    kr: '모든 기프트 트리입니다. 카테고리(및 속성/직업)를 선택하고 노드에 마우스를 올리면 효과와 만렙까지의 총비용이 표시됩니다.',
+    zh: '完整收录所有天赋树。选择类别（及属性/职业），将鼠标悬停在节点上即可查看效果与满级总消耗。',
+    fr: 'Tous les arbres de quirks, au complet. Choisissez une catégorie (et un élément/une class), puis survolez un nœud pour voir son effet et le coût total au max.',
+    es: 'Todos los árboles de quirks, al completo. Elige una categoría (y elemento/clase), luego pasa el cursor sobre un nodo para ver su efecto y el costo total para maximizarlo.',
   },
   treeResetNote: {
     en: 'Each category can be fully reset with Free Ether, refunding every material.',

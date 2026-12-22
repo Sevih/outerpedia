@@ -568,12 +568,12 @@ export const LABELS = {
   // ascension vivent désormais dans l'écran d'enhancement du gear, où tout
   // s'enchaîne. L'objet [Equipment Inspection] du lobby renvoie à l'inventaire.
   ascension_intro: {
-    en: 'Singularity Ascension extends the enhancement cap of a +{V/gear-max-enhance} / max-Reforge gear from +{V/gear-max-enhance} to +{V/gear-singularity-max-enhance}. It is unlocked through Dimensional Singularity (Monad Gate) and performed on the Gear Enhancement screen, where enhancing to +{V/gear-max-enhance}, reforging, activating, ascending and recalculating options all follow on a single screen.',
-    jp: '特異点活性化は、+{V/gear-max-enhance}かつ再鍛造最大の装備の強化上限を+{V/gear-max-enhance}から+{V/gear-singularity-max-enhance}まで拡張します。次元特異点（モナドゲート）で解放され、装備の強化画面で行います。+{V/gear-max-enhance}までの強化、再鍛造、活性化、昇華、オプション再算定を同じ画面で続けて行えます。',
-    kr: '특이점 활성화는 +{V/gear-max-enhance}이며 재련이 최대인 장비의 강화 상한을 +{V/gear-max-enhance}에서 +{V/gear-singularity-max-enhance}까지 확장합니다. 차원 특이점(모나드 게이트)에서 해방되며, 장비 강화 화면에서 수행합니다. +{V/gear-max-enhance} 강화, 재련, 활성화, 승화, 옵션 재산정을 한 화면에서 이어서 진행할 수 있습니다.',
-    zh: '奇点激活可将已达到+{V/gear-max-enhance}且重铸已满的装备强化上限从+{V/gear-max-enhance}扩展至+{V/gear-singularity-max-enhance}。通过次元奇点（单子门）解锁，并在装备强化界面进行：强化至+{V/gear-max-enhance}、重铸、激活、升华与选项重算可在同一界面依次完成。',
-    fr: "La Singularity Ascension étend le cap d'enhancement d'un gear +{V/gear-max-enhance} / max-Reforge de +{V/gear-max-enhance} à +{V/gear-singularity-max-enhance}. Elle se débloque via la Singularité dimensionnelle (Porte Monad) et se fait depuis l'écran d'enhancement du gear, où l'enhancement jusqu'à +{V/gear-max-enhance}, le reforge, l'activation, l'ascension et le recalcul des options s'enchaînent sur un seul écran.",
-    es: 'La Ascensión de Singularidad extiende el límite de mejora de un gear +{V/gear-max-enhance} / Reforge máximo de +{V/gear-max-enhance} a +{V/gear-singularity-max-enhance}. Se desbloquea a través de Singularidad Dimensional (Puerta Monad) y se realiza en la pantalla de Mejora de Gear, donde mejorar a +{V/gear-max-enhance}, reforzar, activar, ascender y recalcular opciones se realizan todas en una sola pantalla.',
+    en: 'Singularity Ascension extends the enhancement cap of a +{V/gear-max-enhance} / max-Reforge gear from +{V/gear-max-enhance} to +{V/gear-singularity-max-enhance}. It is unlocked through Dimensional Singularity and performed on the Gear Enhancement screen, where enhancing to +{V/gear-max-enhance}, reforging, activating, ascending and recalculating options all follow on a single screen.',
+    jp: '特異点活性化は、+{V/gear-max-enhance}かつ再鍛造最大の装備の強化上限を+{V/gear-max-enhance}から+{V/gear-singularity-max-enhance}まで拡張します。次元特異点で解放され、装備の強化画面で行います。+{V/gear-max-enhance}までの強化、再鍛造、活性化、昇華、オプション再算定を同じ画面で続けて行えます。',
+    kr: '특이점 활성화는 +{V/gear-max-enhance}이며 재련이 최대인 장비의 강화 상한을 +{V/gear-max-enhance}에서 +{V/gear-singularity-max-enhance}까지 확장합니다. 차원 특이점에서 해방되며, 장비 강화 화면에서 수행합니다. +{V/gear-max-enhance} 강화, 재련, 활성화, 승화, 옵션 재산정을 한 화면에서 이어서 진행할 수 있습니다.',
+    zh: '奇点激活可将已达到+{V/gear-max-enhance}且重铸已满的装备强化上限从+{V/gear-max-enhance}扩展至+{V/gear-singularity-max-enhance}。通过次元奇点解锁，并在装备强化界面进行：强化至+{V/gear-max-enhance}、重铸、激活、升华与选项重算可在同一界面依次完成。',
+    fr: "La Singularity Ascension étend le cap d'enhancement d'un gear +{V/gear-max-enhance} / max-Reforge de +{V/gear-max-enhance} à +{V/gear-singularity-max-enhance}. Elle se débloque via la Singularité dimensionnelle et se fait depuis l'écran d'enhancement du gear, où l'enhancement jusqu'à +{V/gear-max-enhance}, le reforge, l'activation, l'ascension et le recalcul des options s'enchaînent sur un seul écran.",
+    es: 'La Ascensión de Singularidad extiende el límite de mejora de un gear +{V/gear-max-enhance} / Reforge máximo de +{V/gear-max-enhance} a +{V/gear-singularity-max-enhance}. Se desbloquea a través de Singularidad Dimensional y se realiza en la pantalla de Mejora de Gear, donde mejorar a +{V/gear-max-enhance}, reforzar, activar, ascender y recalcular opciones se realizan todas en una sola pantalla.',
   },
   ascension_prereqTitle: {
     en: 'Prerequisites',
@@ -879,11 +879,11 @@ export const LABELS = {
   },
   obtaining_worldlineExplorer: {
     en: 'Worldline Explorer',
-    jp: 'Worldline Explorer',
-    kr: 'Worldline Explorer',
-    zh: 'Worldline Explorer',
-    fr: 'Worldline Explorer',
-    es: 'Worldline Explorer',
+    jp: '世界線の探検家',
+    kr: '세계선 탐험가',
+    zh: '世界缐探险家',
+    fr: 'Explorateur de la Ligne Mondiale',
+    es: 'Explorador Línea',
   },
   obtaining_shopsTitle: {
     en: 'Special Shops & Events',

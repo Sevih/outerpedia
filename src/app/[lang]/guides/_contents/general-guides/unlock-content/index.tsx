@@ -15,12 +15,12 @@ import { CATEGORIES, CATEGORY_LABELS, ENTRIES, type Category, type GuideEntry } 
 
 const LABELS = {
   intro: {
-    en: 'Many features in OUTERPLANE are not available right away. Below is a categorized overview of when each mode unlocks during the story. Conditions are sourced from the game data and update automatically.',
-    jp: 'OUTERPLANEの多くの機能は最初から利用できるわけではありません。以下は各モードがストーリー進行中にいつ解放されるかをカテゴリー別にまとめた一覧です。解放条件はゲームデータから取得され、自動更新されます。',
-    kr: 'OUTERPLANE의 많은 기능은 처음부터 사용할 수 없습니다. 아래는 각 모드가 스토리 진행 중 언제 해금되는지 카테고리별로 정리한 표입니다. 해금 조건은 게임 데이터에서 가져오며 자동으로 갱신됩니다.',
-    zh: 'OUTERPLANE的许多功能并非一开始就可用。下方按类别概览各模式在故事进程中的解锁时间。解锁条件来自游戏数据并自动更新。',
-    fr: "De nombreuses fonctionnalités d'OUTERPLANE ne sont pas disponibles d'emblée. Voici un aperçu par catégorie du moment où chaque mode se débloque pendant la Story. Les conditions proviennent des data du jeu et se mettent à jour automatiquement.",
-    es: 'Muchas funciones en OUTERPLANE no están disponibles de inmediato. A continuación se muestra un resumen categorizado de cuándo se desbloquea cada modo durante la historia. Las condiciones provienen de los datos del juego y se actualizan automáticamente.',
+    en: 'Many features in OUTERPLANE are not available right away. Below is a categorized overview of when each mode unlocks during the story. Conditions are updated with each game patch.',
+    jp: 'OUTERPLANEの多くの機能は最初から利用できるわけではありません。以下は各モードがストーリー進行中にいつ解放されるかをカテゴリー別にまとめた一覧です。解放条件はゲームのアップデートごとに更新されます。',
+    kr: 'OUTERPLANE의 많은 기능은 처음부터 사용할 수 없습니다. 아래는 각 모드가 스토리 진행 중 언제 해금되는지 카테고리별로 정리한 표입니다. 해금 조건은 게임 업데이트마다 갱신됩니다.',
+    zh: 'OUTERPLANE的许多功能并非一开始就可用。下方按类别概览各模式在故事进程中的解锁时间。解锁条件会随游戏版本更新。',
+    fr: "De nombreuses fonctionnalités d'OUTERPLANE ne sont pas disponibles d'emblée. Voici un aperçu par catégorie du moment où chaque mode se débloque pendant la Story. Les conditions sont mises à jour à chaque patch du jeu.",
+    es: 'Muchas funciones en OUTERPLANE no están disponibles de inmediato. A continuación se muestra un resumen categorizado de cuándo se desbloquea cada modo durante la historia. Las condiciones se actualizan con cada parche del juego.',
   },
   headerMode: {
     en: 'Game Mode',
