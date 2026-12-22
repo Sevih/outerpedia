@@ -179,6 +179,8 @@ function setCell(field, step, to) {
 
 const prioBase = () =>
   Object.fromEntries(PRIOS.map(([k]) => [k, String(sheet.curated.skillPriority?.[k] ?? '')]));
+/** Une Core Fusion n'a pas d'ordre à saisir — sauf à vider celui que le disque porterait encore. */
+const noPrio = () => sheet.coreFusion && PRIOS.every(([k]) => prioBase()[k] === '');
 const prioNow = () => prio ?? prioBase();
 const prioMoved = () => PRIOS.some(([k]) => prioNow()[k] !== prioBase()[k]);
 /** Une priorité saisie hors de 1 à 3 — celle que le disque portait déjà reste. */
@@ -949,12 +951,16 @@ function ficheHtml() {
       ${cardHead('kit', 'Kit')}
       <div class="c-body">
         <h3>Priorité de skills</h3>
-        <div class="form">${PRIOS.map(
-          ([k, label]) =>
-            `<div class="field"><label for="c-p-${k}">${label}</label><input id="c-p-${k}" class="w-qty${
-              p[k] !== prioBase()[k] ? ' dirty' : ''
-            }${prioIssue(k) || refused.has('skillPriority') ? ' refused' : ''}" type="number" min="1" max="3" step="1" inputmode="numeric" data-prio="${k}" value="${esc(p[k])}" /></div>`,
-        ).join('')}<span class="lbl c-note">1 à 3 ; vide = non renseigné.</span></div>
+        ${
+          noPrio()
+            ? '<p class="lbl">Une Core Fusion monte tous ses skills en même temps : pas d’ordre à saisir.</p>'
+            : `<div class="form">${PRIOS.map(
+                ([k, label]) =>
+                  `<div class="field"><label for="c-p-${k}">${label}</label><input id="c-p-${k}" class="w-qty${
+                    p[k] !== prioBase()[k] ? ' dirty' : ''
+                  }${prioIssue(k) || refused.has('skillPriority') ? ' refused' : ''}" type="number" min="1" max="3" step="1" inputmode="numeric" data-prio="${k}" value="${esc(p[k])}" /></div>`,
+              ).join('')}<span class="lbl c-note">1 à 3 ; vide = non renseigné.</span></div>`
+        }
         ${err('skillPriority', refused.get('skillPriority') ?? issuesIn('kit')[0]?.said ?? '')}
         <h3>Tags</h3>
         <div class="c-tags">${sheet.humanTags

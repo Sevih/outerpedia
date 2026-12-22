@@ -319,6 +319,7 @@ import {
   characterDisplayName,
   characterSearchNames,
   getAllCharacters,
+  getCharacter,
   getCharacterListItems,
   slugForId,
 } from '@/lib/data/characters';
@@ -2841,6 +2842,8 @@ export async function characterSheetState(
     : null;
   return {
     char: { ...sheetRosterRow(c), chain: c.chainType ?? '', tags: c.tags ?? [] },
+    /** Une Core Fusion n'a pas de priorité de skills : la page ne la propose pas. */
+    coreFusion: Boolean(getCharacter(id)?.fusion),
     curated,
     ranks: {
       rank: curated.rank ?? '',
@@ -3490,7 +3493,12 @@ export async function saveCharacterSheet(
   let next = current;
   const said: string[] = [];
   if (keys.includes('skillPriority')) {
-    const sp = cleanSkillPriority(sent.skillPriority);
+    const clean = cleanSkillPriority(sent.skillPriority);
+    // Vidée, elle passe : c'est ce qui retire une valeur restée sur le disque.
+    const sp =
+      typeof clean !== 'string' && Object.keys(clean).length && getCharacter(id)?.fusion
+        ? 'une Core Fusion monte tous ses skills en même temps, sans ordre'
+        : clean;
     if (typeof sp === 'string')
       refuse({ field: 'skillPriority', reason: sp }, `${name} · ${SHEET_LABELS.skillPriority}`);
     else if (!sameJson(sp, current.skillPriority ?? {})) {

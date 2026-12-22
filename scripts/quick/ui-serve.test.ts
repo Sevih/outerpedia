@@ -3206,6 +3206,8 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       gearSaved?: (body: unknown) => Saved;
       /** Le récap servi (d'office : celui du disque, cf. `coverage`) ; `null` : le serveur le refuse. */
       coverage?: (() => Coverage) | null;
+      /** Aer servi comme une Core Fusion, sa priorité de skills sur le disque ou non. */
+      coreFusion?: 'vide' | 'portée';
       /** Pas de clé YouTube sur ce poste (d'office : il y en a une). */
       noYoutube?: boolean;
       /** Ce que répond la recherche sur la chaîne, et la résolution d'une URL (YouTube factice). */
@@ -3234,6 +3236,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       ee: { rank: 'A', rank10: 'S', chipHide: [], chipAdd: [], ...opts.ee } as EeDisk,
       gear: gearDisk(),
     };
+    if (opts.coreFusion === 'vide') delete disk.curated[AER].skillPriority;
     if (opts.pros) disk.curated[AER].prosCons = { ...disk.curated[AER].prosCons, pros: opts.pros };
     const calls: Call[] = [];
     // Ce que Gear reco demande, à part : les tests de la fiche comptent les leurs.
@@ -3281,6 +3284,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         const cu = disk.curated[id] ?? {};
         return answer({
           char: { ...row, chain: 'join', tags: id === AER ? ['ignore-defense'] : [] },
+          coreFusion: id === AER && Boolean(opts.coreFusion),
           curated: cu,
           ranks: {
             rank: cu.rank ?? '',
@@ -4268,6 +4272,17 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.tiers().map(([step]) => step)).toEqual(['3']);
     expect(page.cell('rankByTranscend', '3').className).toBe('dirty');
     expect(page.count()).toBe('2 changements');
+  });
+
+  it('une Core Fusion : pas de saisie de priorité de skills, sauf à vider celle du disque', async () => {
+    const page = await character({ hash: `#character/${AER}`, coreFusion: 'vide' });
+    expect(page.all('#c-panel input[data-prio]')).toEqual([]);
+    expect(page.el('c-panel').textContent).toContain('Une Core Fusion monte tous ses skills');
+    // Le reste de la carte Kit est là.
+    expect(page.tag('free')).toBeTruthy();
+
+    const left = await character({ hash: `#character/${AER}`, coreFusion: 'portée' });
+    expect(left.all('#c-panel input[data-prio]')).toHaveLength(3);
   });
 
   it('une priorité saisie : surlignée, comptée UNE fois pour les trois champs', async () => {

@@ -987,6 +987,17 @@ describe('characterRoster, characterSheetState — la fiche lue, disque injecté
     expect([...state.langs.shown].sort()).toEqual([...LANGS].sort());
   });
 
+  it('`coreFusion` suit le champ `fusion` du jeu, pas l’id : 2700019 n’en est pas une', async () => {
+    const flag = async (id: string) => {
+      const state = await characterSheetState(id, sheetDisk({}));
+      if ('error' in state) throw new Error(state.error);
+      return state.coreFusion;
+    };
+    expect(await flag('2700003')).toBe(true);
+    expect(await flag('2700019')).toBe(false);
+    expect(await flag(AER)).toBe(false);
+  });
+
   it('un perso sans entrée curée : tout vide, rien d’absent', async () => {
     const state = await characterSheetState(AER, sheetDisk({}));
     if ('error' in state) throw new Error(state.error);
@@ -1490,6 +1501,37 @@ describe('saveCharacterSheet — disque, stores et git injectés', () => {
     expect(written).not.toHaveProperty('skillPriority');
     expect(written).not.toHaveProperty('tags');
     expect(written.videos).toEqual(ENTRY.videos);
+  });
+
+  it('une Core Fusion n’a pas de priorité de skills : refusée, rien d’écrit ; la vider passe', async () => {
+    const CF = getAllCharacters().find((c) => c.fusion)!.id;
+    const { calls, fake } = deps();
+    const out = await saveCharacterSheet(
+      CF,
+      { was: {}, curated: { skillPriority: { first: 1, second: 2 } } },
+      fake,
+    );
+    expect(out).toMatchObject({ ok: false, written: false, stale: false });
+    expect(out.refused).toEqual([
+      {
+        field: 'skillPriority',
+        reason: 'une Core Fusion monte tous ses skills en même temps, sans ordre',
+      },
+    ]);
+    expect(calls.character).toEqual([]);
+    expect(calls.git).toEqual([]);
+
+    const left = { skillPriority: { first: 1 }, tags: ['free'] };
+    const kept = deps();
+    const base = kept.fake.disk();
+    kept.fake.disk = () => ({ ...base, curated: { ...base.curated, [CF]: left } });
+    const emptied = await saveCharacterSheet(
+      CF,
+      { was: left, curated: { skillPriority: {} } },
+      kept.fake,
+    );
+    expect(emptied.refused).toEqual([]);
+    expect(kept.calls.character).toEqual([[CF, { tags: ['free'] }]]);
   });
 
   it('rangs PUIS champs hors rangs : la seconde écriture repart de la première, UN commit', async () => {
