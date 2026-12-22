@@ -10095,6 +10095,19 @@ describe('Événements — la page, sur le vrai markup', () => {
     expect(page.translated()).toHaveLength(2);
   });
 
+  it('« Traduire » : un bloc ajouté depuis le chargement garde le français écrit à la main', async () => {
+    const page = await events({ hash: '#events/20260324-video/blocks' });
+    await page.act('[data-act="add-block"][data-kind="prose"]');
+    const key = [...page.all('#ev-panel [data-text]')].at(-1)!.dataset.text!;
+    page.type(page.field(key), 'New text');
+    page.type(page.field(key, 'fr'), 'Texte à moi');
+    page.all('#ev-panel [data-act="translate"]')[0].click();
+    await page.settle();
+    expect(page.translated().at(-1)).toContain('New text');
+    expect(page.val(page.field(key, 'fr'))).toBe('Texte à moi');
+    expect(page.val(page.field(key, 'jp'))).toBe('jp New text');
+  });
+
   it('un refus SITUÉ : la saisie reste, le point rouge sur l’onglet, le message sous le bloc, « refusé » dans la liste ; `stale` garde la saisie', async () => {
     const page = await events({
       hash: '#events/20260324-video/blocks',
@@ -16008,6 +16021,28 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.all('#gd-panel [data-text="tips.0"] [data-stale]')[0].textContent).toBe(
       'à retraduire',
     );
+  });
+
+  it('« Traduire » : un conseil ajouté depuis le chargement garde le français écrit à la main', async () => {
+    const page = await guides({ hash: `${JC}/tips` });
+    const press = async (act: string) => {
+      page.all(`#gd-panel [data-act="${act}"]`)[0].click();
+      await page.settle();
+    };
+    await press('add-section');
+    page.type(page.field('tips.1.title'), 'Phase 9');
+    page.type(page.field('tips.1.title', 'fr'), 'Phase neuf');
+    page.type(page.field('tips.1'), 'New tip');
+    page.type(page.field('tips.1', 'fr'), 'Conseil à moi');
+    await press('translate');
+    expect(page.field('tips.1.title', 'fr').value).toBe('Phase neuf');
+    expect(page.field('tips.1.title', 'jp').value).toBe('jp Phase 9');
+    expect(page.val(page.field('tips.1', 'fr'))).toBe('Conseil à moi');
+    expect(page.val(page.field('tips.1', 'jp'))).toBe('jp New tip');
+    // Traduit, il a son anglais de départ : le changer refait toutes ses langues.
+    page.type(page.field('tips.1.title'), 'Phase 10');
+    await press('translate');
+    expect(page.field('tips.1.title', 'fr').value).toBe('fr Phase 10');
   });
 
   it('« Traduire » laisse une traduction corrigée ; « Tout retraduire » l’écrase, sur confirmation', async () => {

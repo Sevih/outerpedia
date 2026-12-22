@@ -74,8 +74,12 @@ const textOut = (t) =>
 const hasText = (t) => Object.keys(textOut(t)).length > 0;
 const en = (t) => (t?.[def()] ?? '').trim();
 /** Des traductions qui datent d'un autre anglais que celui saisi. */
-const stale = (t) =>
-  Boolean(en(t)) && en(t) !== (at.get(t) ?? '').trim() && others().some((l) => t[l]?.trim());
+const stale = (t) => {
+  // Né depuis le chargement (pas d'anglais de départ) : rien ne date d'un autre
+  // anglais, ce qui est écrit l'a été à la main. Il ne lui manque que des langues.
+  const from = (at.get(t) ?? '').trim();
+  return Boolean(from && en(t)) && en(t) !== from && others().some((l) => t[l]?.trim());
+};
 /** Il manque une langue à ce texte anglais. */
 const partial = (t) => Boolean(en(t)) && others().some((l) => !t[l]?.trim());
 const tally = (t) => `${others().filter((l) => t[l]?.trim()).length} / ${others().length}`;
