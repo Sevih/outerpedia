@@ -5,6 +5,9 @@ import { getPatchPostsFor, patchPostsLang } from '@/lib/data/patch-posts';
 
 const CACHE = { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' };
 
+// Un refus ne se garde nulle part : Cloudflare met un 404 en cache par défaut.
+const NO_STORE = { 'Cache-Control': 'no-store' };
+
 // Toute une langue pèse 3 à 4 Mo et Cloudflare ne garde pas cette route
 // (`cf-cache-status: DYNAMIC`, 22/12/2026) : le navigateur ne la demande qu'une
 // fois par page, six fois par minute suffisent.
@@ -24,7 +27,7 @@ const postLimited = createRateLimiter({ max: 120 });
 export function GET(req: NextRequest) {
   const id = req.nextUrl.searchParams.get('id');
   if ((id === null ? wholeLimited : postLimited)(clientIp(req)))
-    return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
+    return NextResponse.json({ error: 'rate_limited' }, { status: 429, headers: NO_STORE });
   const lang = patchPostsLang(req.nextUrl.searchParams.get('lang') ?? '');
   const posts = getPatchPostsFor(lang);
   if (id === null)
@@ -33,6 +36,7 @@ export function GET(req: NextRequest) {
       { headers: CACHE },
     );
   const post = posts.find((p) => String(p.id) === id);
-  if (!post) return NextResponse.json({ error: 'post inconnu' }, { status: 404 });
+  if (!post)
+    return NextResponse.json({ error: 'post inconnu' }, { status: 404, headers: NO_STORE });
   return NextResponse.json({ content: post.content }, { headers: CACHE });
 }

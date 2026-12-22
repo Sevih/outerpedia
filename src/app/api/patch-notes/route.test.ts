@@ -26,7 +26,9 @@ describe('/api/patch-notes', () => {
   });
 
   it('un id inconnu ou d’une autre langue : 404', () => {
-    expect(get('lang=en&id=nope').status).toBe(404);
+    const missing = get('lang=en&id=nope');
+    expect(missing.status).toBe(404);
+    expect(missing.headers.get('cache-control')).toBe('no-store');
     const jpOnly = getPatchPostsFor('jp').find(
       (p) => !getPatchPostsFor('en').some((e) => e.id === p.id),
     );
