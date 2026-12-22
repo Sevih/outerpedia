@@ -69,6 +69,9 @@ describe('canonicalJson — à l’octet ce que prettier rend', () => {
     const list = <T>(max: number, make: () => T): T[] => Array.from({ length: r(max) }, make);
     const BITS = ['a', 'é', 'スキル', 'x'.repeat(12), '한국', '😀', 'a b', '"', '\\n', '1', '\t'];
     const text = (): string => list(6, () => BITS[r(BITS.length)]).join('');
+    // Une clé sur trois finit près de la colonne 100, où une valeur courte ne tient plus.
+    const key = (): string =>
+      r(3) ? text() : r(2) ? 'k'.repeat(80 + r(25)) : 'スキル'.repeat(13 + r(5)) + text();
     const NUMBERS = [
       () => r(10),
       () => -r(1000),
@@ -86,7 +89,7 @@ describe('canonicalJson — à l’octet ce que prettier rend', () => {
       if (kind < 7) return list(6, () => value(depth + 1));
       if (kind === 7) return list(60, number);
       if (kind === 8) return list(12, text);
-      return Object.fromEntries(list(5, () => [text(), value(depth + 1)]));
+      return Object.fromEntries(list(5, () => [key(), value(depth + 1)]));
     };
     for (let i = 0; i < 1500; i++) {
       const v = value(0);
@@ -96,6 +99,13 @@ describe('canonicalJson — à l’octet ce que prettier rend', () => {
       });
       expect(canonicalJson(v)).toBe(expected);
     }
+  });
+
+  it('un tableau ou un objet vide reste sur une ligne après une clé très longue (R-349)', () => {
+    const k = 'ス'.repeat(47);
+    expect(canonicalJson({ [k]: [], z: { [k]: {} } })).toBe(
+      `{\n  "${k}": [],\n  "z": {\n    "${k}": {}\n  }\n}\n`,
+    );
   });
 
   it('suit JSON.stringify : undefined omis, NaN et trou de tableau en null', () => {

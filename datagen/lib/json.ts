@@ -104,6 +104,7 @@ export function canonicalJson(data: unknown): string {
       });
       return void out.push('\n', indent, '}');
     }
+    if (!v.length) return void out.push('[]');
     if (canBeFlat(v)) {
       const line = flat(v);
       if (col + util.getStringWidth(line) + comma <= PRINT_WIDTH) return void out.push(line);
