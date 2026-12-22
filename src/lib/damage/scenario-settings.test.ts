@@ -62,6 +62,7 @@ const REY = '2000087';
 const ANARKY = '2000116';
 const DOMINE = '2000112';
 const LAMBDA = '2000124';
+const SWEETHEART_LUNA = '2000125';
 const ASTEI = '2000059';
 const DEMIURGE_LUNA = '2000119';
 const SAERAN = '2000129';
@@ -69,6 +70,18 @@ const ALICE = '2000020';
 const TITIA = '2000122';
 
 describe('lieu du combat : tour', () => {
+  it('Santa Sweetheart Luna : +20 % de DMG Increase par stack, dix au plus', () => {
+    const at = (n: number) => run(SWEETHEART_LUNA, { buffStacks: { '2000125_2_0_1': n } });
+    const boost = (n: number) => at(n).combatStats.damage_boost ?? 0;
+    expect(boost(1) - boost(0)).toBe(200);
+    expect(boost(10) - boost(0)).toBe(2000);
+    expect(boost(99)).toBe(boost(10));
+    expect(at(0).kitPassives!.dynamic.find((d) => d.buffId === '2000125_2_0_1')).toMatchObject({
+      side: 'attacker',
+      maxStacks: 10,
+    });
+  });
+
   it('Sigma : +150 % de dégâts et taux critique +20 % en tour seulement', () => {
     const field = run(SIGMA);
     for (const mode of ['tower', 'tower_hard', 'tower_element']) {

@@ -12,13 +12,15 @@ ont été confrontées au code du 15/10 : tout est encore présent. Le détail,
 les preuves et les décisions vivent dans le tri consolidé de sevih-tool
 (`docs/revue/tri-2026-10-15.md`). Lots proposés, dans l'ordre :
 
-- [ ] **Contrat solver — ce qui reste après la 1.11.0/1.11.1 de gear-solver
+- [x] **Contrat solver — ce qui reste après la 1.11.0/1.11.1 de gear-solver
       (19-20/10)** : tout ce que le tri du 15/10 listait est publié (L1,
       C1, O5, M2 `statsByTier`, `combatEffects`, `corePassiveByFusion`,
       `stat-keys.json` lu par G30). Reste (M3, le passif d'EE
       de Fatal, est lu et testé par gear-solver depuis G35) : (b) nombre de stacks de
       `BT_STACK_STAT` dans le calculateur (plus tard). Les deux latents (c)
-      sont FAITS (A80, 25/10).
+      sont FAITS (A80, 25/10). (b) clos le 22/12 : fait depuis le 20/12
+      (`d4202cbf`), le nombre de stacks se déclare de 0 à 10 pour Demiurge
+      Lambda (EE compris) et Santa Sweetheart Luna, testé pour les deux.
 
 - [x] Guides : `heroes-growth/labels.ts` nomme le Hypnotic Frog Hall autrement en jp/kr/zh/es (« 催眠カエルホール », « 최면 개구리 홀 », « 催眠青蛙大厅 », es en anglais) ; aligner sur les noms officiels du `lockScreenName` comme `daily-stamina` et la FAQ (relecture A90, 17/11). Clos le 13/12 (série guides 1312a) : 催眠カエルの殿堂 / 최면 개구리의 전당 / 催眠青蛙殿堂 (SYS_GOLD_DUNGEON) dans heroes-growth ; es « Salón de Ranas Hipnóticas » partout (heroes-growth, daily-stamina, FAQ, locale es).
 
