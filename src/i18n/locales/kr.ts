@@ -586,11 +586,14 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.floor': '층',
   'tools.damage-calculator.target.geas_note':
     '이 계산에 영향을 주는 게아스만 표시합니다. 오른쪽 수치는 점수 보정입니다.',
+  'tools.damage-calculator.target.drawn_buffs': '보스 적용 효과',
+  'tools.damage-calculator.target.drawn_buffs_note':
+    '전투마다 무작위로 부여됩니다. 게임에 표시된 효과를 선택하세요(최대 {max}개).',
   'tools.damage-calculator.target.adv_linked': '연결된 노드를 클리어하기 전까지 상승',
   'tools.damage-calculator.target.content_rules':
     '{mode}: 표시된 피해량이 게임 내 수치보다 크게 높을 수 있습니다. 이 콘텐츠의 고유 규칙(보스 피해 감소 및 특수 버프)은 아직 계산에 반영되지 않습니다.',
   'tools.damage-calculator.target.content_unchecked':
-    '{mode}: 랭크 규칙, EX 버프, 보스 고유 효과는 계산에 포함되지만 아직 실전에서 확인되지 않았습니다. 참고용 수치로 봐 주세요.',
+    '{mode}: 이 콘텐츠의 고유 규칙(보스 피해 감소 및 특수 버프)은 계산에 포함되지만 아직 실전에서 확인되지 않았습니다. 참고용 수치로 봐 주세요.',
   'tools.damage-calculator.target.fight': '전투 {n}',
   'tools.damage-calculator.target.boss_flag': '보스',
   'tools.damage-calculator.target.break_flag': '대상 브레이크 상태(약점 게이지 파괴)',

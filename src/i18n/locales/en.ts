@@ -610,11 +610,14 @@ const en = {
   'tools.damage-calculator.target.floor': 'Floor',
   'tools.damage-calculator.target.geas_note':
     'Only the Geas that change this calculation are listed, with their effect on the score.',
+  'tools.damage-calculator.target.drawn_buffs': 'Boss Effects',
+  'tools.damage-calculator.target.drawn_buffs_note':
+    'Drawn at random for each fight: check the ones the game shows ({max} at most).',
   'tools.damage-calculator.target.adv_linked': 'Higher while linked nodes remain uncleared',
   'tools.damage-calculator.target.content_rules':
     "{mode}: the damage shown can be much higher than in game. This content's own rules (boss Damage Reduction and special buffs) are not counted yet.",
   'tools.damage-calculator.target.content_unchecked':
-    "{mode}: rank rules, the EX Buff and the boss's own effects are counted, but not yet checked against a real fight. Take these results as estimates.",
+    "{mode}: this content's own rules (boss Damage Reduction and special buffs) are counted, but not yet checked against a real fight. Take these results as estimates.",
   'tools.damage-calculator.target.fight': 'Fight {n}',
   'tools.damage-calculator.target.boss_flag': 'Boss',
   'tools.damage-calculator.target.break_flag': 'Target broken (weakness gauge destroyed)',

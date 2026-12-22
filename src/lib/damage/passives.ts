@@ -60,6 +60,8 @@
  *
  * Buffs AJOUTÉS au kit (`addedBossPassives`, en queue des entrées) : les
  * options du RANG et l'EX Buff de la Dimensional Singularity (singularity.ts),
+ * la Regional Resonance du Very Hard, le tier et les effets tirés du Chaos Rift
+ * (content-rules.ts, origine `rank` elle aussi),
  * les GEAS du boss principal de Guild Raid, et les buffs de BREAK de la cible
  * (`breakBuffIds`, coche « Break »). Un geas `buff_boss` est posé sur le boss,
  * un geas `buff_character` sur CHAQUE héros (`CDungeonScene`,
@@ -522,8 +524,8 @@ function classifyRow(
         const read =
           DEFENDER_STAT_CHANNEL.has(row.stat) ||
           // RES, lue par le jet de pose des débuffs (§ 5) : à 0 en break,
-          // changée par un geas.
-          ((added === 'break' || added === 'geas') && row.stat === 'ST_BUFF_RESIST');
+          // changée par un geas ou par un tier du Chaos Rift.
+          (added !== undefined && row.stat === 'ST_BUFF_RESIST');
         return read ? { side: 'defender' } : {}; // stat hors rapport (SPD…) : sans effet sur les dégâts reçus
       }
       // Break sans stat ni valeur : marqueur d'état, sans effet propre.
@@ -1073,6 +1075,11 @@ export function conditionForAttacker(
   const subject = conditionSubject(condition, side);
   if (subject === undefined) return condition;
   return condition.replace(/^[A-Z]+_/, subject === 'attacker' ? 'OWNER_' : 'TARGET_');
+}
+
+/** Ce qu'un buff posé par le contenu change au rapport (effet tiré du Rift). */
+export function contentBuffEntries(buffId: string, buffs: DamageBuffsData): BossPassiveEntry[] {
+  return addedBossPassives([], { rankOptions: [buffId] }, buffs).entries;
 }
 
 /** Ce qu'un geas change au rapport — les DoT renforcés n'y sont pas comptés. */

@@ -160,7 +160,8 @@ export interface DcSpawn {
    *  passif de fiche et quirks « boss » au complet) — seulement les clés qui
    *  diffèrent de `stats`, dont l'infobulle donne alors la fiche. */
   combat?: Partial<Record<TargetStatKey, number>>;
-  /** Options du RANG (Dimensional Singularity) : index dans la prop
+  /** Buffs que le contenu pose sur le boss (rang de Singularity, tier du
+   *  Chaos Rift, Regional Resonance du Very Hard) : index dans la prop
    *  `rankOptions`, les mêmes listes reviennent d'un boss à l'autre. */
   opts?: number;
   /** EX Buffs actifs à ce rang (`SingularityExChoice`, lib singularity.ts). */
@@ -221,6 +222,17 @@ export interface DcGeas extends GeasBuffs {
   conds?: Record<string, string>;
 }
 
+/** Effet de boss tiré au sort (Chaos Rift, lib content-rules.ts). */
+export interface DcDrawnBuff {
+  /** Id de buffs.json (z `rb`). */
+  id: string;
+  /** Texte du jeu, sans balises. */
+  desc: string;
+  /** Ne change que l'ATK, la SPD ou l'EFF du boss (`ST_…`) : tu quand aucun
+   *  effet du calcul ne la lit. */
+  stat?: string;
+}
+
 export interface DcTarget {
   id: string;
   /** Libellé de MODE localisé (glossaire du jeu) — premier niveau du picker. */
@@ -268,6 +280,9 @@ export interface DcTarget {
   /** Saison de Guild Raid dont les geas s'appliquent (prop `geas`) — boss
    *  principal seulement. */
   geas?: string;
+  /** Combien d'effets de `drawnBuffs` le jeu peut tirer contre ce boss —
+   *  Chaos Rift seulement. */
+  drawn?: number;
   /** Échelle par RANGS (world boss, Singularité — paliers de dégâts cumulés
    *  PENDANT le combat) : le sélecteur du panneau titre « Rank », pas
    *  « Stage ». */
@@ -413,6 +428,9 @@ export interface DcLabels {
     /** Titre et note des geas (boss principal de Guild Raid). */
     geas: string;
     geasNote: string;
+    /** Titre et note des effets tirés au sort (Chaos Rift). */
+    drawnBuffs: string;
+    drawnBuffsNote: string;
     /** Titre du sélecteur des paliers du Chaos Rift (cf. `DcTarget.tiered`). */
     tier: string;
     /** Titre du sélecteur d'une ligne de TOUR (un monstre, ses étages). */
@@ -607,6 +625,8 @@ export interface Props {
   exBuffLabels: Record<string, string>;
   /** Geas de Guild Raid par saison (`DcTarget.geas`). */
   geas: Record<string, DcGeas[]>;
+  /** Pool d'effets de boss du Chaos Rift (`DcTarget.drawn`). */
+  drawnBuffs: DcDrawnBuff[];
   chaos: DcChaos;
 }
 

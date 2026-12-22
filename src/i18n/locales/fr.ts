@@ -612,12 +612,15 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.floor': 'Étage',
   'tools.damage-calculator.target.geas_note':
     'Seuls les Geas qui changent ce calcul sont listés, avec leur effet sur le score.',
+  'tools.damage-calculator.target.drawn_buffs': 'Effets du boss',
+  'tools.damage-calculator.target.drawn_buffs_note':
+    'Tirés au hasard à chaque combat : cochez ceux que le jeu affiche ({max} au plus).',
   'tools.damage-calculator.target.adv_linked':
     'Plus forte tant que des nœuds liés restent à nettoyer',
   'tools.damage-calculator.target.content_rules':
     "{mode} : les dégâts affichés peuvent être bien plus élevés qu'en jeu. Les règles propres à ce contenu (réduction des dégâts du boss et buffs spéciaux) ne sont pas encore prises en compte.",
   'tools.damage-calculator.target.content_unchecked':
-    "{mode} : les règles de rang, l'EX Buff et les effets propres au boss sont comptés, mais pas encore vérifiés par un vrai combat. Prenez ces résultats comme des estimations.",
+    '{mode} : les règles propres à ce contenu (réduction des dégâts du boss et buffs spéciaux) sont comptées, mais pas encore vérifiées par un vrai combat. Prenez ces résultats comme des estimations.',
   'tools.damage-calculator.target.fight': 'Combat {n}',
   'tools.damage-calculator.target.boss_flag': 'Boss',
   'tools.damage-calculator.target.break_flag': 'Cible en break (jauge détruite)',

@@ -596,11 +596,14 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.floor': '階',
   'tools.damage-calculator.target.geas_note':
     'この計算に影響するゲアスのみ表示します。右の数値はスコア補正です。',
+  'tools.damage-calculator.target.drawn_buffs': 'ボスに適用される効果',
+  'tools.damage-calculator.target.drawn_buffs_note':
+    '戦闘ごとにランダムで付与されます。ゲームに表示された効果を選択してください（最大{max}個）。',
   'tools.damage-calculator.target.adv_linked': '連結ノードが未クリアの間は上昇',
   'tools.damage-calculator.target.content_rules':
     '{mode}：表示されるダメージは、ゲーム内より大幅に高くなる場合があります。このコンテンツ固有のルール（ボスの被ダメージ軽減や特殊バフ）は、まだ計算に含まれていません。',
   'tools.damage-calculator.target.content_unchecked':
-    '{mode}：ランクのルール、EXバフ、ボス固有の効果は計算に含まれていますが、実戦での確認はまだです。目安としてご利用ください。',
+    '{mode}：このコンテンツ固有のルール（ボスの被ダメージ軽減や特殊バフ）は計算に含まれていますが、実戦での確認はまだです。目安としてご利用ください。',
   'tools.damage-calculator.target.fight': '戦闘 {n}',
   'tools.damage-calculator.target.boss_flag': 'ボス',
   'tools.damage-calculator.target.break_flag': '対象がブレイク状態（弱点ゲージ破壊）',

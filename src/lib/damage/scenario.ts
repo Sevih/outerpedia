@@ -26,6 +26,7 @@ import {
   type TargetBuildInput,
   type TargetStatKey,
 } from './inputs';
+import { pickDrawnBuffs, type DrawnBossBuffs } from './content-rules';
 import { pickGeas } from './geas';
 import type { GeasBuffs } from './passives';
 import { pickExBuff, type SingularityExChoice } from './singularity';
@@ -150,6 +151,8 @@ export interface CalculatorUrlState {
   xb?: string;
   /** Geas choisis (ids de `glossaries.geas`), boss principal de Guild Raid. */
   gs?: string[];
+  /** Effets de boss TIRÉS dans ce combat (ids de buffs.json), Chaos Rift. */
+  rb?: string[];
   /** Coches « buff de guilde actif » / « buff de titre actif » (cible
    *  MANUELLE — en preset le MODE décide, spec formule § 16.2). */
   gb?: 1;
@@ -203,12 +206,14 @@ export interface ResolvedPresetTarget {
   mode?: string;
   /** ID de MONSTRE du boss — active ses passifs (passives.ts). */
   monsterId?: string;
-  /** Options du rang choisi (Dimensional Singularity). */
+  /** Buffs que le contenu pose sur le boss (`presetRankOptions`). */
   rankOptions?: string[];
   /** EX Buffs au choix à ce rang (Dimensional Singularity). */
   exBuffs?: SingularityExChoice;
   /** Geas offerts contre ce boss (Guild Raid, geas.ts). */
   geas?: GeasBuffs[];
+  /** Effets de boss que le serveur peut tirer (Chaos Rift, content-rules.ts). */
+  drawnBuffs?: DrawnBossBuffs;
 }
 
 export interface ScenarioBuildOptions {
@@ -514,6 +519,10 @@ export function buildInputsFromZ(
     const resolved = opts.resolvePreset(st.ti, st.si ?? 0);
     const exBuff = pickExBuff(resolved?.exBuffs, typeof st.xb === 'string' ? st.xb : undefined);
     const geas = pickGeas(resolved?.geas, st.gs);
+    const rankOptions = [
+      ...(resolved?.rankOptions ?? []),
+      ...pickDrawnBuffs(resolved?.drawnBuffs, st.rb),
+    ];
     if (resolved)
       target = {
         element: resolved.element,
@@ -523,7 +532,7 @@ export function buildInputsFromZ(
         ...(resolved.monsterId !== undefined ? { monsterId: resolved.monsterId } : {}),
         ...(resolved.premium ? { premium: resolved.premium } : {}),
         ...(resolved.quirkBoss ? { quirkBoss: true } : {}),
-        ...(resolved.rankOptions ? { rankOptions: resolved.rankOptions } : {}),
+        ...(rankOptions.length ? { rankOptions } : {}),
         ...(exBuff !== undefined ? { exBuff } : {}),
         ...(geas ? { geas } : {}),
         ...tgtCommon,

@@ -113,6 +113,8 @@ export function useScenarioState({
   const [exBuff, setExBuff] = useState<string | null>(null);
   // Geas CHOISIS (z `gs`, boss principal de Guild Raid) — ids du glossaire.
   const [geasPicks, setGeasPicks] = useState<string[]>([]);
+  // Effets de boss TIRÉS dans ce combat (z `rb`, Chaos Rift) — ids de buffs.
+  const [drawnPicks, setDrawnPicks] = useState<string[]>([]);
   // PV actuels de la cible (%) — skills qui tapent sur PV max/actuels/manquants.
   const [tgtHpPct, setTgtHpPct] = useState('100');
   const [targetsHit, setTargetsHit] = useState(1);
@@ -315,6 +317,7 @@ export function useScenarioState({
     if (st.en) setTgtEnraged(true);
     if (typeof st.xb === 'string') setExBuff(st.xb);
     if (Array.isArray(st.gs)) setGeasPicks(st.gs.filter((g) => typeof g === 'string'));
+    if (Array.isArray(st.rb)) setDrawnPicks(st.rb.filter((b) => typeof b === 'string'));
     if (st.gb) setTgtGuildBuff(true);
     if (st.pb) setTgtTitleBuff(true);
     if (typeof st.th === 'string') setTgtHpPct(st.th);
@@ -481,6 +484,7 @@ export function useScenarioState({
     if (tgtEnraged) z.en = 1;
     if (exBuff && z.ti) z.xb = exBuff;
     if (geasPicks.length && z.ti) z.gs = geasPicks;
+    if (drawnPicks.length && z.ti) z.rb = drawnPicks;
     if (tgtGuildBuff) z.gb = 1;
     if (tgtTitleBuff) z.pb = 1;
     if (tgtHpPct !== '100') z.th = tgtHpPct;
@@ -603,6 +607,8 @@ export function useScenarioState({
     setTargetId: (id: string | null) => {
       const seasonOf = (tid: string | null) => targets.find((x) => x.id === tid)?.geas;
       if (seasonOf(id) !== seasonOf(targetId)) setGeasPicks([]);
+      // Le tirage du Chaos Rift est propre à chaque combat.
+      if (id !== targetId) setDrawnPicks([]);
       setTargetId(id);
       setExBuff(null);
     },
@@ -626,6 +632,8 @@ export function useScenarioState({
     setExBuff,
     geasPicks,
     setGeasPicks,
+    drawnPicks,
+    setDrawnPicks,
     tgtHpPct,
     setTgtHpPct,
     targetsHit,

@@ -20,6 +20,13 @@ import { encounterSpawnContexts, type Encounter } from '@/lib/data/encounters';
 import { getMonster } from '@/lib/data/monsters';
 import { combatStatAt, quirkBossType, statAt, type SpawnContext } from '@/lib/monster-stats';
 import { guildRaidGeas } from './geas';
+import {
+  regionalResonance,
+  riftDrawnBuffs,
+  riftTierBuffs,
+  type ChaosRiftRules,
+  type VeryHardRules,
+} from './content-rules';
 import type { DamageData, TargetStatKey } from './inputs';
 import type { ResolvedPresetTarget } from './scenario';
 import type { TargetOwnStatKey } from './types';
@@ -30,22 +37,34 @@ const geasPool = (): NonNullable<Glossaries['geas']> =>
   loadDataJson<Glossaries>('generated/glossaries.json').geas ?? {};
 const singularity = (): SingularityData =>
   loadDataJson<SingularityData>('generated/singularity.json');
+const veryHard = (): VeryHardRules => loadDataJson<VeryHardRules>('generated/very-hard.json');
+const chaosRift = (): ChaosRiftRules => loadDataJson<ChaosRiftRules>('generated/chaos-rift.json');
 
 const buffs = (): DamageData['buffs'] =>
   loadDataJson<DamageData['buffs']>('generated/damage/buffs.json');
 
-/** Options de rang d'un spawn de Singularity, celles des rangs passés comprises
- *  (`heldRankOptions`) ; ailleurs, celles du spawn. */
+/** Buffs que le CONTENU pose sur un monstre à ce spawn : options de rang de la
+ *  Singularity, celles des rangs passés comprises (`heldRankOptions`), tier du
+ *  Chaos Rift, Regional Resonance du Very Hard ; ailleurs, celles du spawn. */
 export function presetRankOptions(
+  encounterId: string,
   ref: EncountersFile[string],
+  monsterId: string,
   ctx: SpawnContext,
 ): string[] | undefined {
+  if (ref.mode === 'origin_very_hard') return regionalResonance(veryHard(), encounterId, monsterId);
+  if (ref.mode === 'chaos_rift') return riftTierBuffs(chaosRift(), ctx.stage);
   if (ref.mode !== 'monad_battle_2') return ctx.options?.length ? ctx.options : undefined;
   return heldRankOptions(
     ref.ranks ?? [],
     ctx.rank,
     (id) => buffs().buffs[id]?.[0]?.isTypeOverlap === true,
   );
+}
+
+/** Effets que le serveur peut tirer contre ce boss (Chaos Rift). */
+export function presetDrawnBuffs(encounterId: string, ref: EncountersFile[string]) {
+  return ref.mode === 'chaos_rift' ? riftDrawnBuffs(chaosRift(), encounterId) : undefined;
 }
 
 /**
@@ -186,7 +205,8 @@ export function resolvePresetTarget(
     ref.mode === 'monad_battle_2'
       ? singularityExChoice(singularity(), encounterId, ref.ranks ?? [], ctx.rank)
       : undefined;
-  const rankOptions = presetRankOptions(ref, ctx);
+  const rankOptions = presetRankOptions(encounterId, ref, monsterId, ctx);
+  const drawnBuffs = presetDrawnBuffs(encounterId, ref);
   const geas = guildRaidGeas(ref, dungeons(), geasPool());
   return {
     element: monster.element,
@@ -199,5 +219,6 @@ export function resolvePresetTarget(
     ...(rankOptions ? { rankOptions } : {}),
     ...(exBuffs ? { exBuffs } : {}),
     ...(geas ? { geas } : {}),
+    ...(drawnBuffs ? { drawnBuffs } : {}),
   };
 }

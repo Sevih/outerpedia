@@ -575,11 +575,14 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.tier': '阶段',
   'tools.damage-calculator.target.floor': '层',
   'tools.damage-calculator.target.geas_note': '仅显示会影响此计算的吉亚斯，右侧数值为分数修正。',
+  'tools.damage-calculator.target.drawn_buffs': '首领应用效果',
+  'tools.damage-calculator.target.drawn_buffs_note':
+    '每场战斗随机获得，请勾选游戏中显示的效果（最多{max}个）。',
   'tools.damage-calculator.target.adv_linked': '在关联节点未清除期间提高',
   'tools.damage-calculator.target.content_rules':
     '{mode}：显示的伤害可能远高于游戏内数值。该内容的专属规则（首领伤害减免与特殊增益）尚未计入。',
   'tools.damage-calculator.target.content_unchecked':
-    '{mode}：评级规则、EX增益和首领专属效果均已计入，但尚未经过实战验证。结果仅供参考。',
+    '{mode}：该内容的专属规则（首领伤害减免与特殊增益）均已计入，但尚未经过实战验证。结果仅供参考。',
   'tools.damage-calculator.target.fight': '战斗 {n}',
   'tools.damage-calculator.target.boss_flag': '首领',
   'tools.damage-calculator.target.break_flag': '目标处于击破状态（弱点槽已破坏）',

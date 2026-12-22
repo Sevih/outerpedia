@@ -609,12 +609,15 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.floor': 'Piso',
   'tools.damage-calculator.target.geas_note':
     'Solo se muestran los Geas que cambian este cálculo, con su efecto en la puntuación.',
+  'tools.damage-calculator.target.drawn_buffs': 'Efectos del jefe',
+  'tools.damage-calculator.target.drawn_buffs_note':
+    'Se eligen al azar en cada combate: marca los que muestra el juego ({max} como máximo).',
   'tools.damage-calculator.target.adv_linked':
     'Mayor mientras queden nodos vinculados sin despejar',
   'tools.damage-calculator.target.content_rules':
     '{mode}: el daño mostrado puede ser mucho mayor que en el juego. Las reglas propias de este contenido (reducción de daño del jefe y mejoras especiales) aún no se tienen en cuenta.',
   'tools.damage-calculator.target.content_unchecked':
-    '{mode}: las reglas de rango, el EX Buff y los efectos propios del jefe ya se cuentan, pero aún no se han comprobado en un combate real. Toma estos resultados como estimaciones.',
+    '{mode}: las reglas propias de este contenido (reducción de daño del jefe y mejoras especiales) ya se cuentan, pero aún no se han comprobado en un combate real. Toma estos resultados como estimaciones.',
   'tools.damage-calculator.target.fight': 'Combate {n}',
   'tools.damage-calculator.target.boss_flag': 'Jefe',
   'tools.damage-calculator.target.break_flag':

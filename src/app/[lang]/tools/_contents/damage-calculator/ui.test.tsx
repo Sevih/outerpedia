@@ -31,11 +31,27 @@ describe('AdvLinkedNote', () => {
 describe('ContentRulesNote', () => {
   const labels = { label: '{mode}: too high', uncheckedLabel: '{mode}: not checked' };
 
-  it('nomme le contenu de la cible', () => {
-    const html = renderToStaticMarkup(
-      <ContentRulesNote target={{ modeSlug: 'chaos_rift', mode: 'Chaos Rift' }} {...labels} />,
-    );
-    expect(html).toContain('Chaos Rift: too high');
+  it('nomme un contenu dont les règles ne sont pas comptées', () => {
+    // L'ensemble est vide depuis le 22/12 (Very Hard et Chaos Rift comptés) :
+    // on y place un mode le temps du test.
+    const modes = UNCOUNTED_RULES_MODES as Set<string>;
+    const forced = !modes.has('raid_2');
+    if (forced) modes.add('raid_2');
+    try {
+      expect(
+        renderToStaticMarkup(
+          <ContentRulesNote target={{ modeSlug: 'raid_2', mode: 'Raid' }} {...labels} />,
+        ),
+      ).toContain('Raid: too high');
+    } finally {
+      if (forced) modes.delete('raid_2');
+    }
+  });
+
+  it.each(['origin_very_hard', 'chaos_rift'])('%s : compté, pas encore contrôlé', (modeSlug) => {
+    expect(
+      renderToStaticMarkup(<ContentRulesNote target={{ modeSlug, mode: 'X' }} {...labels} />),
+    ).toContain('X: not checked');
   });
 
   it('plus de note pour Dimensional Singularity, mesurée de E à EX+', () => {
@@ -47,8 +63,8 @@ describe('ContentRulesNote', () => {
   });
 
   it('un contenu compté mais pas contrôlé en jeu a sa propre note', () => {
-    // L'ensemble est vide depuis le 21/12 : on y place un mode le temps du test
-    // pour garder la branche `uncheckedLabel` couverte (R-285).
+    // Un mode placé le temps du test garde la branche `uncheckedLabel` couverte
+    // même si l'ensemble se vide (R-285).
     const modes = UNCHECKED_RULES_MODES as Set<string>;
     const forced = UNCHECKED_RULES_MODES.has('raid_2') ? [] : ['raid_2'];
     for (const m of forced) modes.add(m);

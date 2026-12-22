@@ -899,8 +899,9 @@ export interface TargetBuildInput {
   mode?: string;
   /** ID de MONSTRE du preset — active ses passifs de boss (passives.ts). */
   monsterId?: string;
-  /** Options du RANG choisi (ids de buffs.json, `DungeonRank.options`) —
-   *  Dimensional Singularity, cf. singularity.ts. */
+  /** Buffs que le CONTENU pose sur le boss (ids de buffs.json) : options de
+   *  rang de la Dimensional Singularity (singularity.ts), Regional Resonance du
+   *  Very Hard, tier et effets tirés du Chaos Rift (content-rules.ts). */
   rankOptions?: string[];
   /** EX Buff actif (id de buffs.json) — Dimensional Singularity. */
   exBuff?: string;

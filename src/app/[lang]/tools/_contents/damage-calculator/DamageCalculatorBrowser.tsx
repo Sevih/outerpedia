@@ -57,6 +57,7 @@ import { TARGET_OWN_STATS } from '@/lib/damage/types';
 import { BASE_AMOUNT_STATS, CLASS_ENUM, COMPARED_STATS } from '@/lib/damage/passives';
 import { PRISM_CONTENT } from '@/lib/damage/chaos-growth';
 import { ChaosGrowthCards } from './chaos-growth-cards';
+import { DrawnBuffPicker } from './drawn-buff-picker';
 import { GeasPicker } from './geas-picker';
 import { pickExBuff } from '@/lib/damage/singularity';
 import {
@@ -146,6 +147,7 @@ export function DamageCalculatorBrowser({
   rankOptions,
   exBuffLabels,
   geas,
+  drawnBuffs,
   chaos: chaosOptions,
 }: Props) {
   const [tab, setTab] = useState<'calc' | 'settings'>('calc');
@@ -228,6 +230,8 @@ export function DamageCalculatorBrowser({
     setExBuff,
     geasPicks,
     setGeasPicks,
+    drawnPicks,
+    setDrawnPicks,
     tgtHpPct,
     setTgtHpPct,
     targetsHit,
@@ -392,6 +396,7 @@ export function DamageCalculatorBrowser({
       targets,
       rankOptions,
       geas,
+      drawnBuffs,
     });
 
   // Entrées + rapport du scénario COURANT — recalculés au rendu (quelques ms
@@ -1638,6 +1643,18 @@ export function DamageCalculatorBrowser({
                           onDeclare={(id) => toggleFx(setMetConds, id)}
                           title={L.target.geas}
                           note={L.target.geasNote}
+                        />
+                      )}
+                      {target.drawn !== undefined && (
+                        <DrawnBuffPicker
+                          buffs={drawnBuffs.filter(
+                            (b) => drawnPicks.includes(b.id) || !isUnreadTargetStat(b.stat),
+                          )}
+                          max={target.drawn}
+                          picks={drawnPicks}
+                          onToggle={(id) => toggleFx(setDrawnPicks, id)}
+                          title={L.target.drawnBuffs}
+                          note={vars(L.target.drawnBuffsNote, { max: target.drawn })}
                         />
                       )}
                       <AdvLinkedNote target={target} label={L.target.advLinked} />

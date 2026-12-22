@@ -32,6 +32,7 @@ import { SHEET_FIELDS, TARGET_FIELDS, TARGET_OWN_KEYS } from '@/lib/damage/scena
 import {
   infiltrationOrder,
   presetSpawnCombat,
+  presetDrawnBuffs,
   presetRankOptions,
   presetOwnStats,
   presetSpawnPremium,
@@ -57,12 +58,14 @@ import {
   CLASS_ENUM,
   COMPARED_STATS,
   conditionForAttacker,
+  contentBuffEntries,
   geasEntries,
   staticBossPassives,
   type BossPassiveEntry,
 } from '@/lib/damage/passives';
 import { guildRaidGeas, guildRaidSeason } from '@/lib/damage/geas';
 import { singularityExChoice } from '@/lib/damage/singularity';
+import { getChaosRift } from '@/lib/data/chaos-rift';
 import { singularityExBuffs, singularityRules } from '@/lib/data/singularity';
 import { buildEffectRefs } from './cond-names';
 import {
@@ -86,6 +89,7 @@ import { getQuirks } from '@/lib/data/quirks';
 import { DamageCalculatorBrowser } from './DamageCalculatorBrowser';
 import {
   type DcBossPassive,
+  type DcDrawnBuff,
   type DcGeas,
   type DcBuffOption,
   type DcChar,
@@ -1019,7 +1023,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       DMG_TARGETS.skills[s.id]?.type.startsWith('SKT_RAGE_ENTER'),
     );
 
-  // Options de rang (Dimensional Singularity) : listes partagées d'un boss à
+  // Buffs posés par le contenu (`presetRankOptions`) : listes partagées d'un boss à
   // l'autre, le spawn n'en porte que l'index.
   const rankOptions: string[][] = [];
   const rankOptionsIndex = (options: string[]): number => {
@@ -1075,6 +1079,19 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
     });
     return geasBySeason[season].length ? String(season) : undefined;
   };
+  // Effets de boss tirés au sort (Chaos Rift) : ceux qui changent le calcul.
+  const drawnBuffs = getChaosRift().bossBuffs.flatMap((b): DcDrawnBuff[] => {
+    const [entry] = contentBuffEntries(b.buff, DMG_BUFFS);
+    if (!entry) return [];
+    const stat = entry.buff.type === 'BT_STAT' ? entry.buff.stat : undefined;
+    return [
+      {
+        id: b.buff,
+        desc: (lRec(b.desc, lang) || b.desc.en).replace(/<[^>]*>/g, ''),
+        ...(stat !== undefined && stat in TARGET_OWN_STATS ? { stat } : {}),
+      },
+    ];
+  });
   const exBuffLabels: Record<string, string> = Object.fromEntries(
     Object.values(singularityExBuffs()).map((x) => [
       x.option,
@@ -1180,7 +1197,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
           ref.mode === 'monad_battle_2'
             ? singularityExChoice(singularityRules(), id, ref.ranks ?? [], s.rank)
             : undefined;
-        const rankOpts = presetRankOptions(ref, s);
+        const rankOpts = presetRankOptions(id, ref, mon.id, s);
         return {
           ...(label ? { label } : {}),
           level: s.level,
@@ -1199,6 +1216,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       if (ref.mode === 'guild_raid_main_boss' || ref.mode === 'guild_raid_sub_boss')
         grOrder.set(`${id}:${mon.id}`, guildRaidSeason(ref) ?? Number.MAX_SAFE_INTEGER);
       const geasSeason = geasSeasonOf(ref);
+      const drawn = drawnBuffs.length ? presetDrawnBuffs(id, ref)?.max : undefined;
       const passives = bossPassiveChips(mon.id);
       // Story : le libellé porte le NUMÉRO du stage comme en jeu
       // (« 3-16. Part of the Plan ») — il nomme la carte du picker visuel et
@@ -1248,6 +1266,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
             }
           : {}),
         ...(geasSeason !== undefined ? { geas: geasSeason } : {}),
+        ...(drawn !== undefined ? { drawn } : {}),
         ...(ranked ? { ranked: true } : {}),
         ...(tiered ? { tiered: true as const } : {}),
         ...(infil && ref.advLinked ? { advLinked: true as const } : {}),
@@ -1445,6 +1464,8 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       exBuff: t('guides.singularity.ex_buff.label'),
       geas: t('guildraid.geas'),
       geasNote: t(k('target.geas_note')),
+      drawnBuffs: t(k('target.drawn_buffs')),
+      drawnBuffsNote: t(k('target.drawn_buffs_note')),
       tier: t(k('target.tier')),
       floor: t(k('target.floor')),
       advLinked: t(k('target.adv_linked')),
@@ -1608,6 +1629,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       rankOptions={rankOptions}
       exBuffLabels={exBuffLabels}
       geas={geasBySeason}
+      drawnBuffs={drawnBuffs}
       chaos={chaosOptions(lang)}
     />
   );

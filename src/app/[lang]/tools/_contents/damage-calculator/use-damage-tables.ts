@@ -26,6 +26,7 @@ export function useDamageTables({
   targets,
   rankOptions,
   geas,
+  drawnBuffs,
 }: Pick<
   Props,
   | 'chars'
@@ -36,6 +37,7 @@ export function useDamageTables({
   | 'targets'
   | 'rankOptions'
   | 'geas'
+  | 'drawnBuffs'
 > & {
   attackerId: string | null;
   devMode: boolean;
@@ -71,6 +73,9 @@ export function useDamageTables({
           ...(sp.opts !== undefined ? { rankOptions: rankOptions[sp.opts] } : {}),
           ...(sp.ex ? { exBuffs: sp.ex } : {}),
           ...(tg.geas !== undefined ? { geas: geas[tg.geas] } : {}),
+          ...(tg.drawn !== undefined
+            ? { drawnBuffs: { max: tg.drawn, options: drawnBuffs.map((b) => b.id) } }
+            : {}),
           mode: tg.modeSlug,
           // `id` = `${encounterId}:${bossId}` — même découpe que le resolver
           // node (preset-target.ts).

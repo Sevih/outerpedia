@@ -1887,6 +1887,21 @@ Toute autre condition (`OWNER_HAS_BUFF` — le WG reduce sous bouclier de rage �
 > affiche les chips AUTO « passif du boss » (nom localisé du skill, jamais
 > togglables, état actif/inactif selon l'élément de l'attaquant courant).
 
+**Buffs posés par le CONTENU** (22/12/2026, client 1.4.24, `src/lib/damage/content-rules.ts`) :
+
+- Story Very Hard : `CDungeonScene.CreateAreaBuff` donne les buffs de la région
+  (Regional Resonance, `very-hard.json`) aux seuls `CT_BOSS_MONSTER` et
+  `CT_AREA_BOSS_MONSTER`.
+- Chaos Rift : `CreateChaosRiftLevelBuff` donne ceux du tier à tous les ennemis,
+  `CreateChaosRiftBossBuff` les 0 à 2 effets tirés par le serveur au boss
+  (`chaos-rift.json`) ; le joueur déclare les siens (z `rb`).
+
+`CSkillManager.GetBuffList` écarte les `BT_STAT_PREMIUM` sur `ME` des autres
+listes (kit, pièces, quirks), pas de ces deux-là : ils arrivent en `CBuff` au
+combat, au canal de stat de la cible (§ 16.1). Tous portent `IsTypeOverlap` : la
+réduction de dégâts d'un effet tiré s'ajoute à celle du tier et à celle de la
+fiche. Compté, pas encore mesuré en jeu.
+
 ## 17. Agrégation des couches — CCharacterData.CalcStat et satellites
 
 Le mapping templet → 13 paramètres de CalcFinalStat, lu fonction par fonction

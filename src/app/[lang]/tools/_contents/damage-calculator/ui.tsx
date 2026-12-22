@@ -263,19 +263,19 @@ export function AdvLinkedNote({
  * trop haut (docs/audit/damage-calculator-inventaire.md § 3.1). Retirer un mode
  * d'ici le jour où son calcul les compte.
  */
-export const UNCOUNTED_RULES_MODES: ReadonlySet<string> = new Set([
-  'origin_very_hard', // Story Very Hard
-  'chaos_rift',
-]);
+export const UNCOUNTED_RULES_MODES: ReadonlySet<string> = new Set<string>([]);
 
 /**
  * Contenus dont les règles sont comptées mais pas encore contrôlées par un
  * combat en jeu. Retirer un mode d'ici quand une mesure confirme son calcul.
- * Vide depuis le 21/12 : Dimensional Singularity (`monad_battle_2`) est mesurée
- * de E à EX+ (sevih, 21/12 19:06). Un mode qui sort d'`UNCOUNTED_RULES_MODES`
+ * Dimensional Singularity (`monad_battle_2`) en est sortie le 21/12, mesurée de
+ * E à EX+ (sevih, 21/12 19:06). Un mode qui sort d'`UNCOUNTED_RULES_MODES`
  * avant d'être mesuré passe ici.
  */
-export const UNCHECKED_RULES_MODES: ReadonlySet<string> = new Set<string>([]);
+export const UNCHECKED_RULES_MODES: ReadonlySet<string> = new Set<string>([
+  'origin_very_hard', // Story Very Hard : Regional Resonance
+  'chaos_rift', // tiers et effets de boss
+]);
 
 /** Avertissement au-dessus des résultats pour une cible de ces contenus. */
 export function ContentRulesNote({
