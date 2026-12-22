@@ -18,7 +18,6 @@ import { parseText, plainInlineText, type ParseCtx } from '@/lib/parse-text';
 import { img } from '@/lib/images';
 import { ItemInline } from '@/components/inline/ItemInline';
 import { itemChipByName } from '@/components/guides/editorial/banner/items';
-import { InlineIcon } from '@/components/inline/InlineIcon';
 import { EquipmentIcon } from '@/components/equipment/EquipmentIcon';
 import { SkillDescription } from '@/components/character/SkillDescription';
 import { SegmentedTabs, type TabItem } from '@/components/guides/SegmentedTabs';
@@ -665,19 +664,6 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
       </Card>
 
       <Card>
-        <Heading>{L(LABELS.obtaining_dropRateTitle)}</Heading>
-        <Prose>
-          {L(LABELS.obtaining_dropRateText_before)}
-          <InlineIcon
-            icon={img.item('EBT_WORLD_BOSS_TITLE')}
-            label={L(LABELS.obtaining_worldlineExplorer)}
-            underline={false}
-          />
-          {L(LABELS.obtaining_dropRateText_after)}
-        </Prose>
-      </Card>
-
-      <Card>
         <Heading>{L(LABELS.obtaining_shopsTitle)}</Heading>
         <div className="grid gap-3 md:grid-cols-2">
           <MiniPanel accent="amber" title={L(LABELS.obtaining_limitedShopsTitle)}>
@@ -907,17 +893,6 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
             <li>{P(LABELS.obt_preciseCraft_desc)}</li>
             <li>{L(LABELS.obt_irregularBosses_desc)}</li>
           </ol>
-        </QACard>
-        <QACard accent="sky" question={L(LABELS.faq_dropBoost_q)}>
-          <Prose>
-            {L(LABELS.obtaining_dropRateText_before)}
-            <InlineIcon
-              icon={img.item('EBT_WORLD_BOSS_TITLE')}
-              label={L(LABELS.obtaining_worldlineExplorer)}
-              underline={false}
-            />
-            {L(LABELS.obtaining_dropRateText_after)}
-          </Prose>
         </QACard>
         <QACard accent="sky" question={L(LABELS.faq_limitedShop_q)}>
           <Prose>
