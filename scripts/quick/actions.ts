@@ -6397,6 +6397,14 @@ function videoExIssues(
   return out;
 }
 
+/** Vrai si une valeur porte quelque chose d'écrit, à toute profondeur : un texte, un nom, un nombre. */
+const hasWriting = (value: unknown): boolean =>
+  typeof value === 'string'
+    ? Boolean(value.trim())
+    : value !== null && typeof value === 'object'
+      ? Object.values(value).some(hasWriting)
+      : value !== undefined && value !== null;
+
 /**
  * Une version venue de la page, rebâtie sur les SEULES clés du modèle
  * (`VersionDraft`) : les textes nettoyés et contrôlés, les noms de persos
@@ -6456,6 +6464,19 @@ function cleanGuideVersion(
     ok = false;
     return [];
   };
+  /**
+   * Une ligne qui n'a pas son contenu (`content`), mais porte du texte (`said` :
+   * son titre, sa note) : le store la retirerait, et ce texte avec, sans un mot.
+   */
+  const refuseBare = (
+    content: unknown,
+    said: unknown[],
+    empty: Omit<GuideRefusal, 'version'>,
+  ): void => {
+    if (hasWriting(content) || !hasWriting(said)) return;
+    refuse(empty);
+    ok = false;
+  };
   const record = (value: unknown): Record<string, unknown> =>
     value && typeof value === 'object' && !Array.isArray(value)
       ? (value as Record<string, unknown>)
@@ -6476,6 +6497,12 @@ function cleanGuideVersion(
     tipSections: list(v.tipSections, 'tips', { tab: 'tips' }).map((s, i) => {
       const r = record(s);
       const title = text(r.title, { tab: 'tips', index: i, field: 'title' });
+      refuseBare(r.tips, [r.title], {
+        tab: 'tips',
+        index: i,
+        reason:
+          'une section titrée sans conseil ne s’enregistre pas : ajoute un conseil, ou retire-la',
+      });
       return {
         ...(title ? { title } : {}),
         ...rawTitle(r.rawTitle),
@@ -6494,6 +6521,12 @@ function cleanGuideVersion(
     recoSections: list(v.recoSections, 'recoSections', { tab: 'reco' }).map((s, i) => {
       const r = record(s);
       const title = text(r.title, { tab: 'reco', index: i, field: 'title' });
+      refuseBare(r.groups, [r.title], {
+        tab: 'reco',
+        index: i,
+        reason:
+          'une section titrée sans perso ne s’enregistre pas : ajoute un groupe, ou retire-la',
+      });
       return {
         ...(title ? { title } : {}),
         ...rawTitle(r.rawTitle),
@@ -6511,6 +6544,11 @@ function cleanGuideVersion(
       const r = record(t);
       const title = text(r.title, { tab: 'team', index: i, field: 'title' });
       const note = text(r.note, { tab: 'team', index: i, field: 'note' });
+      refuseBare(r.slots, [r.title, r.note, r.notes], {
+        tab: 'team',
+        index: i,
+        reason: 'une équipe sans perso ne s’enregistre pas : ajoute ses persos, ou retire-la',
+      });
       const stages = Array.isArray(r.stages) ? r.stages.map(Number) : undefined;
       if (stages && (stages.length !== 2 || stages.some((n) => !Number.isInteger(n) || n < 1))) {
         refuse({

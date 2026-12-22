@@ -123,21 +123,72 @@ const hasText = (t) => Object.keys(textOut(t)).length > 0;
 /** Un texte facultatif (un titre, une raison, une note) : absent s'il est vide. */
 const optText = (t) => (hasText(t) ? textOut(t) : undefined);
 
+const names = (list) => list.map((n) => n.trim()).filter(Boolean);
+const groupOut = (g) => ({
+  characters: names(g.characters),
+  ...(optText(g.reason) ? { reason: optText(g.reason) } : {}),
+});
+const keptGroup = (g) => g.characters.length || g.reason;
+/** Les lignes d'un onglet qui se retirent vides : ce qui en part, et ce qui la garde. */
+const LINES = {
+  tips: {
+    list: (x) => x.tipSections,
+    out: (s) => ({
+      ...(optText(s.title) ? { title: optText(s.title) } : {}),
+      ...(s.rawTitle ? { rawTitle: s.rawTitle } : {}),
+      tips: s.tips.filter(hasText).map(textOut),
+    }),
+    kept: (s) => s.tips.length || s.title,
+  },
+  notes: { list: (x) => x.notes, out: textOut, kept: hasText },
+  recommended: { list: (x) => x.recommended, out: groupOut, kept: keptGroup },
+  recoSections: {
+    list: (x) => x.recoSections,
+    out: (s) => ({
+      ...(optText(s.title) ? { title: optText(s.title) } : {}),
+      ...(s.rawTitle ? { rawTitle: s.rawTitle } : {}),
+      groups: s.groups.map(groupOut).filter(keptGroup),
+    }),
+    kept: (s) => s.groups.length || s.title,
+  },
+  team: {
+    list: (x) => x.teams,
+    out: (t) => ({
+      ...(t.stages ? { stages: t.stages } : {}),
+      ...(t.rawTitle ? { rawTitle: t.rawTitle } : {}),
+      ...(optText(t.title) ? { title: optText(t.title) } : {}),
+      slots: t.slots.map(names).filter((slot) => slot.length),
+      ...(optText(t.note) ? { note: optText(t.note) } : {}),
+      ...(t.notes?.filter(hasText).length ? { notes: t.notes.filter(hasText).map(textOut) } : {}),
+    }),
+    kept: (t) => t.slots.length || t.title || t.note || t.notes,
+  },
+};
+const linesOut = ({ list, out, kept }, x) => list(x).map(out).filter(kept);
+/**
+ * Un refus du serveur compte dans la liste ENVOYÉE, sans les lignes vides : son
+ * rang dans la liste que la page montre.
+ */
+function shownRefusal(r) {
+  if (gen) return r;
+  const x = draft.versions.find((y) => y.key === r.version);
+  const lines = r.tab === 'reco' ? (spec().recoSections ? 'recoSections' : 'recommended') : r.tab;
+  if (!x || r.index === undefined || !Object.hasOwn(LINES, lines)) return r;
+  const { list, out, kept } = LINES[lines];
+  const index = list(x)
+    .map((line, i) => (kept(out(line)) ? i : -1))
+    .filter((i) => i >= 0)[r.index];
+  return index === undefined ? r : { ...r, index };
+}
 /**
  * Une version telle qu'elle partirait : les clés du modèle, les textes nettoyés,
- * et les MÊMES règles que le store à l'écriture (`fromVersionDraft`) — une
- * section sans conseil, un groupe sans perso ni raison, une équipe sans slot
- * rempli n'existent pas sur le disque. C'est ce que la savebar compare au
- * disque : une ligne ouverte puis laissée vide ne compte pas. `pinned` ne part
- * que si la page y a touché.
+ * sans ce qui est ENTIÈREMENT vide — une ligne ouverte puis laissée vide ne
+ * compte pas, la savebar compare ceci au disque. Ce qui porte du texte part
+ * toujours : le store retirerait une équipe sans perso ou une section sans
+ * conseil, et son titre avec ; le serveur la refuse donc en la désignant
+ * (`cleanGuideVersion`). `pinned` ne part que si la page y a touché.
  */
 function versionOut(x) {
-  const names = (list) => list.map((n) => n.trim()).filter(Boolean);
-  const group = (g) => ({
-    characters: names(g.characters),
-    ...(optText(g.reason) ? { reason: optText(g.reason) } : {}),
-  });
-  const keptGroup = (g) => g.characters.length || g.reason;
   return {
     key: x.key,
     ...(x.labelOverride ? { labelOverride: x.labelOverride } : {}),
@@ -146,32 +197,11 @@ function versionOut(x) {
     ...(pinTouched.has(x.key) && x.pinned ? { pinned: x.pinned } : {}),
     ...(x.dungeons?.length ? { dungeons: x.dungeons } : {}),
     ...(x.bossId ? { bossId: x.bossId } : {}),
-    tipSections: x.tipSections
-      .map((s) => ({
-        ...(optText(s.title) ? { title: optText(s.title) } : {}),
-        ...(s.rawTitle ? { rawTitle: s.rawTitle } : {}),
-        tips: s.tips.filter(hasText).map(textOut),
-      }))
-      .filter((s) => s.tips.length),
-    notes: x.notes.filter(hasText).map(textOut),
-    recommended: x.recommended.map(group).filter(keptGroup),
-    recoSections: x.recoSections
-      .map((s) => ({
-        ...(optText(s.title) ? { title: optText(s.title) } : {}),
-        ...(s.rawTitle ? { rawTitle: s.rawTitle } : {}),
-        groups: s.groups.map(group).filter(keptGroup),
-      }))
-      .filter((s) => s.groups.length),
-    teams: x.teams
-      .map((t) => ({
-        ...(t.stages ? { stages: t.stages } : {}),
-        ...(t.rawTitle ? { rawTitle: t.rawTitle } : {}),
-        ...(optText(t.title) ? { title: optText(t.title) } : {}),
-        slots: t.slots.map(names).filter((slot) => slot.length),
-        ...(optText(t.note) ? { note: optText(t.note) } : {}),
-        ...(t.notes?.filter(hasText).length ? { notes: t.notes.filter(hasText).map(textOut) } : {}),
-      }))
-      .filter((t) => t.slots.length),
+    tipSections: linesOut(LINES.tips, x),
+    notes: linesOut(LINES.notes, x),
+    recommended: linesOut(LINES.recommended, x),
+    recoSections: linesOut(LINES.recoSections, x),
+    teams: linesOut(LINES.team, x),
     videos: x.videos,
     ...(x.raid ? { raid: raidOut(x.raid) } : {}),
   };
@@ -3943,7 +3973,7 @@ $('gd-save').onclick = async () => {
           meta: metaOut(),
           was,
         });
-    refused = r.refused ?? [];
+    refused = (r.refused ?? []).map(shownRefusal);
     if (r.written) {
       // Le disque fait foi : relu, il porte la saisie.
       await load(category, slug);

@@ -16040,6 +16040,38 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.all('.stale-note')).toEqual([]);
   });
 
+  it('une section titrée sans conseil part, et son refus se pose sur ELLE, une section vide au-dessus ou non', async () => {
+    const page = await guides({
+      hash: `${JC}/tips`,
+      saved: () => ({
+        ok: false,
+        log: ['REFUSÉ'],
+        written: false,
+        stale: false,
+        refused: [{ version: '2026-10', tab: 'tips', index: 1, reason: 'section vide' }],
+      }),
+    });
+    const add = () => page.all('#gd-panel [data-act="add-section"]')[0].click();
+    add();
+    await page.settle();
+    expect(page.count()).toBe('aucune modification');
+    add();
+    await page.settle();
+    page.type(page.field('tips.2.title'), 'Phase 3');
+    expect(page.count()).toBe('1 onglet modifié');
+    await page.save();
+    const sent = page.posted()[0].draft.versions[0].tipSections;
+    expect(sent).toHaveLength(2);
+    expect(sent[1]).toEqual({ title: { en: 'Phase 3' }, tips: [] });
+    const said = (card: string) =>
+      page
+        .all(`#gd-panel [data-card="${card}"] .gd-err`)
+        .map((e) => e.textContent)
+        .filter(Boolean);
+    expect(said('tips-1')).toEqual([]);
+    expect(said('tips-2')).toEqual(['section vide']);
+  });
+
   it('« ＋ version » : refusé avec des changements en attente ; sinon la version posée, montrée, le Journal proposé', async () => {
     const page = await guides({ hash: JC });
     page.all('#gd-versions [data-act="add-version"]')[0].click();

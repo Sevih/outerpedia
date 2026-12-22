@@ -8791,6 +8791,29 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
       expect(calls.git).toEqual([]);
     });
 
+    it('une équipe ou une section rédigée mais sans contenu : refusée en la désignant, pas retirée en silence', async () => {
+      const { calls, fake } = deps();
+      const draft = clone(JC_DRAFT);
+      draft.versions[0].tipSections.push({ title: { en: 'Phase 2' }, tips: [] });
+      draft.versions[0].teams[0].slots = [];
+      const r = await saveGuide(CAT, SLUG, { draft, meta: metaOf(JC), was: wasOf(JC) }, fake);
+      expect(r.refused).toEqual([
+        {
+          version: '2026-10',
+          tab: 'tips',
+          index: 1,
+          reason: expect.stringContaining('section titrée sans conseil'),
+        },
+        {
+          version: '2026-10',
+          tab: 'team',
+          index: 0,
+          reason: expect.stringContaining('équipe sans perso'),
+        },
+      ]);
+      expect(calls.save).toEqual([]);
+    });
+
     it('un guide plat sans combat, adventure sans donjon : refusés à l’onglet Combat', async () => {
       const { fake } = deps();
       const sr = clone(SR_DRAFT);
