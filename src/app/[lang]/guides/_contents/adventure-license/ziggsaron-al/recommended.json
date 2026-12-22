@@ -2,12 +2,12 @@
   {
     "characters": ["Tamara", "Fortuna"],
     "reason": {
-      "en": "{E/Water} {C/Ranger} support.",
-      "jp": "{E/Water} {C/Ranger}サポート。",
-      "kr": "{E/Water} {C/Ranger} 서포터.",
-      "zh": "{E/Water} {C/Ranger}辅助。",
-      "fr": "Support {C/Ranger} {E/Water}.",
-      "es": "Soporte de {E/Water} {C/Ranger}."
+      "en": "{E/Water} support.",
+      "jp": "{E/Water}サポート。",
+      "kr": "{E/Water} 서포터.",
+      "zh": "{E/Water}辅助。",
+      "fr": "Support {E/Water}.",
+      "es": "Soporte de {E/Water}."
     }
   },
   {

@@ -122,9 +122,9 @@
     },
     "health-based-dps-with-stat": {
       "en": "Health based DPS with {B/BT_STAT|ST_COUNTER_RATE} (team-wide for Delta)",
-      "jp": "体力依存型DPSで、{B/BT_STAT|ST_COUNTER_RATE}を持つ（Deltaはチーム全体に付与）",
-      "kr": "체력 기반 DPS, {B/BT_STAT|ST_COUNTER_RATE} 보유 (Delta는 팀 전체 부여)",
-      "zh": "基于生命值的DPS，拥有{B/BT_STAT|ST_COUNTER_RATE}（Delta可为全队提供）",
+      "jp": "体力依存型DPSで、{B/BT_STAT|ST_COUNTER_RATE}を持つ（デルタはチーム全体に付与）",
+      "kr": "체력 기반 DPS, {B/BT_STAT|ST_COUNTER_RATE} 보유 (델타는 팀 전체 부여)",
+      "zh": "基于生命值的DPS，拥有{B/BT_STAT|ST_COUNTER_RATE}（德尔塔可为全队提供）",
       "fr": "DPS basé sur les PV avec {B/BT_STAT|ST_COUNTER_RATE} (sur toute l'équipe pour Delta)",
       "es": "DPS basado en vida con {B/BT_STAT|ST_COUNTER_RATE} (para todo el equipo en el caso de Delta)"
     },
