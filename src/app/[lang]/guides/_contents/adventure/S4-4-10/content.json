@@ -1,86 +1,97 @@
 {
   "intro": {
-    "en": "Betrayed Deshret is {E/Earth} and only fears {E/Fire}: heroes of any other element deal 80% less damage to her and lose 50% of their Attack and Effectiveness.",
+    "en": "Betrayed Deshret is {E/Earth} and only fears {E/Fire}: heroes of any other element deal 80% less damage to him and lose 50% of their Attack and Effectiveness.",
     "jp": "見捨てられたデシュレトは{E/Earth}属性で、弱点は{E/Fire}だけです。他の属性のヒーローは与えるダメージが80%減少し、攻撃力と効果命中が50%減少します。",
     "kr": "배신당한 데슈레트는 {E/Earth} 속성이며 {E/Fire}만 통합니다. 다른 속성의 영웅은 주는 피해가 80% 감소하고, 공격력과 효과 적중이 50% 감소합니다.",
-    "zh": "被背叛的戴休雷特是{E/Earth}属性，只怕{E/Fire}：其他属性的英雄对她造成的伤害降低80%，攻击力与效果命中降低50%。",
-    "fr": "Deshret la Traîtresse est {E/Earth} et ne craint que {E/Fire} : les Héros des autres éléments lui infligent 80% de dégâts en moins et perdent 50% de leur Attaque et de leur Efficacité.",
+    "zh": "被背叛的戴休雷特是{E/Earth}属性，只怕{E/Fire}：其他属性的英雄对他造成的伤害降低80%，攻击力与效果命中降低50%。",
+    "fr": "Deshret est {E/Earth} et ne craint que {E/Fire} : les Héros des autres éléments lui infligent 80% de dégâts en moins et perdent 50% de leur Attaque et de leur Efficacité.",
     "es": "Deshret traicionado es {E/Earth} y solo teme a {E/Fire}: los héroes de otros elementos le hacen un 80% menos de daño y pierden un 50% de su Ataque y su Efectividad."
   },
   "tips": [
     {
-      "en": "Use single-target attacks: every AoE attack that hits her grants her {B/BT_BARRIER} for 2 turns.",
+      "en": "He deals double damage while above 85% Health: bring him to 85% or lower first, then get rid of the enemy Eternal, then finish him off safely.",
+      "jp": "HPが85%を超えている間は与ダメージが2倍になります。まずボスのHPを85%以下まで削り、次に敵のエターナルを倒してから、落ち着いてボスを仕留めましょう。",
+      "kr": "체력이 85%를 초과하는 동안 주는 피해가 2배가 됩니다. 먼저 보스의 체력을 85% 이하로 낮추고, 적 이터널을 처치한 뒤 안정적으로 보스를 마무리하세요.",
+      "zh": "生命值高于85%时，他造成的伤害翻倍：先将他压到85%或以下，再解决敌方的伊特诺，最后稳稳击败Boss。",
+      "fr": "Il inflige le double de dégâts au-dessus de 85% de PV : descendez-le d'abord à 85% ou moins, débarrassez-vous ensuite de l'Eternal ennemie, puis finissez-le tranquillement.",
+      "es": "Inflige el doble de daño mientras tenga más del 85% de Vida: bájalo primero al 85% o menos, deshazte después de la Eternal enemiga y termina con él con calma."
+    },
+    {
+      "en": "Use single-target attacks: every AoE attack that hits him grants him {B/BT_BARRIER} for 2 turns.",
       "jp": "単体攻撃を使いましょう。全体攻撃を受けるたびに{B/BT_BARRIER}を2ターン獲得します。",
       "kr": "단일 공격을 사용하세요. 광역 공격에 맞을 때마다 {B/BT_BARRIER}을 2턴 동안 얻습니다.",
-      "zh": "请使用单体攻击：每次受到群体攻击，她都会获得2回合{B/BT_BARRIER}。",
-      "fr": "Jouez des attaques mono-cible : chaque AoE qui la touche lui donne {B/BT_BARRIER} pendant 2 tours.",
+      "zh": "请使用单体攻击：每次受到群体攻击，他都会获得2回合{B/BT_BARRIER}。",
+      "fr": "Jouez des attaques mono-cible : chaque AoE qui le touche lui donne {B/BT_BARRIER} pendant 2 tours.",
       "es": "Usa ataques de objetivo único: cada ataque AoE que recibe le otorga {B/BT_BARRIER} durante 2 turnos."
     },
     {
-      "en": "She deals double damage while above 85% Health: hit hard from the start.",
-      "jp": "HPが85%を超えている間は与ダメージが2倍になります。開幕から一気に削りましょう。",
-      "kr": "체력이 85%를 초과하는 동안 주는 피해가 2배가 됩니다. 처음부터 강하게 공격하세요.",
-      "zh": "生命值高于85%时，她造成的伤害翻倍：开局就要全力输出。",
-      "fr": "Elle inflige le double de dégâts au-dessus de 85% de PV : frappez fort dès le début.",
-      "es": "Inflige el doble de daño mientras tenga más del 85% de Vida: golpea fuerte desde el principio."
+      "en": "His S2 gives him {B/BT_STAT|ST_VAMPIRIC} for 2 turns. His S3 inflicts {D/BT_DOT_POISON} on your whole team, then detonates it if he has any buff, that one included. Remove his buffs with {D/BT_REMOVE_BUFF} before his S3, or bring {B/BT_IMMUNE}.",
+      "jp": "S2で{B/BT_STAT|ST_VAMPIRIC}を2ターン獲得します。S3は味方全体に{D/BT_DOT_POISON}を付与し、この効果を含め自身に強化効果があれば起爆します。S3の前に{D/BT_REMOVE_BUFF}で強化効果を解除するか、{B/BT_IMMUNE}を用意しましょう。",
+      "kr": "S2로 {B/BT_STAT|ST_VAMPIRIC}를 2턴 동안 얻습니다. S3는 아군 전체에 {D/BT_DOT_POISON}을 부여하고, 이 효과를 포함해 자신에게 강화 효과가 있으면 폭발시킵니다. S3 전에 {D/BT_REMOVE_BUFF}로 강화 효과를 제거하거나 {B/BT_IMMUNE}을 준비하세요.",
+      "zh": "他的S2会使自身获得2回合{B/BT_STAT|ST_VAMPIRIC}。S3会对我方全体施加{D/BT_DOT_POISON}，若自身带有任何增益（包括前者）则将其引爆。请在S3之前用{D/BT_REMOVE_BUFF}移除他的增益，或携带{B/BT_IMMUNE}。",
+      "fr": "Son S2 lui donne {B/BT_STAT|ST_VAMPIRIC} pendant 2 tours. Son S3 inflige {D/BT_DOT_POISON} à toute votre équipe, puis le fait exploser s'il a un buff, celui-là compris. Retirez ses buffs avec {D/BT_REMOVE_BUFF} avant son S3, ou prenez {B/BT_IMMUNE}.",
+      "es": "Su S2 le da {B/BT_STAT|ST_VAMPIRIC} durante 2 turnos. Su S3 inflige {D/BT_DOT_POISON} a todo tu equipo y lo detona si tiene algún buff, incluido ese. Quítale los buffs con {D/BT_REMOVE_BUFF} antes de su S3 o lleva {B/BT_IMMUNE}."
     },
     {
-      "en": "Her S3 inflicts {D/BT_DOT_POISON} on your whole team, then detonates it if she has any buff. Remove her buffs with {D/BT_REMOVE_BUFF}, or bring {B/BT_IMMUNE}.",
-      "jp": "S3は味方全体に{D/BT_DOT_POISON}を付与し、自身に強化効果があれば起爆します。{D/BT_REMOVE_BUFF}で強化効果を解除するか、{B/BT_IMMUNE}を用意しましょう。",
-      "kr": "S3는 아군 전체에 {D/BT_DOT_POISON}을 부여하고, 자신에게 강화 효과가 있으면 폭발시킵니다. {D/BT_REMOVE_BUFF}로 강화 효과를 제거하거나 {B/BT_IMMUNE}을 준비하세요.",
-      "zh": "她的S3会对我方全体施加{D/BT_DOT_POISON}，若自身带有增益则将其引爆。用{D/BT_REMOVE_BUFF}移除她的增益，或携带{B/BT_IMMUNE}。",
-      "fr": "Son S3 inflige {D/BT_DOT_POISON} à toute votre équipe, puis le fait exploser si elle a un buff. Retirez ses buffs avec {D/BT_REMOVE_BUFF}, ou prenez {B/BT_IMMUNE}.",
-      "es": "Su S3 inflige {D/BT_DOT_POISON} a todo tu equipo y lo detona si tiene algún buff. Quítale los buffs con {D/BT_REMOVE_BUFF} o lleva {B/BT_IMMUNE}."
-    },
-    {
-      "en": "At 50% Health she enrages for 3 turns, then hits your whole team and permanently reduces the damage she takes: finish her or break her before that.",
+      "en": "At 50% Health he enrages for 3 turns, then hits your whole team and permanently reduces the damage he takes: finish him or break him before that.",
       "jp": "HP50%以下で3ターンの間狂暴化し、終了時に全体攻撃を行って、被ダメージ減少を永続的に得ます。その前に倒すかブレイクしましょう。",
       "kr": "체력 50% 이하에서 3턴 동안 광폭화한 뒤, 아군 전체를 공격하고 받는 피해 감소를 영구적으로 얻습니다. 그 전에 처치하거나 브레이크하세요.",
       "zh": "生命值降至50%时狂暴化3回合，结束后攻击我方全体并永久降低自身受到的伤害：请在此之前将其击败或使其力竭。",
-      "fr": "À 50% de PV, elle s'enrage pendant 3 tours, puis frappe toute votre équipe et réduit définitivement les dégâts qu'elle subit : tuez-la ou breakez-la avant.",
+      "fr": "À 50% de PV, il s'enrage pendant 3 tours, puis frappe toute votre équipe et réduit définitivement les dégâts qu'il subit : tuez-le ou breakez-le avant.",
       "es": "Al 50% de Vida se enfurece durante 3 turnos; después golpea a todo tu equipo y reduce para siempre el daño que recibe: derrótalo o rómpelo antes."
     },
     {
-      "en": "Bring a full {E/Fire} team, healer included, and leave AoE skills unused: one careless AoE gives her {B/BT_BARRIER}, and that buff also lets her S3 detonate {D/BT_DOT_POISON}.",
-      "jp": "ヒーラーも含めて{E/Fire}で統一し、全体攻撃スキルは使わないようにしましょう。うっかり全体攻撃を当てると{B/BT_BARRIER}を与え、その強化効果でS3が{D/BT_DOT_POISON}を起爆します。",
-      "kr": "힐러까지 {E/Fire}로 통일하고 광역 스킬은 사용하지 마세요. 무심코 쓴 광역 공격이 {B/BT_BARRIER}을 주고, 그 강화 효과로 S3가 {D/BT_DOT_POISON}을 폭발시킵니다.",
-      "zh": "请连同治疗在内组成全{E/Fire}队伍，并避免使用群攻技能：一次疏忽的群攻就会让她获得{B/BT_BARRIER}，而该增益又会使她的S3引爆{D/BT_DOT_POISON}。",
-      "fr": "Prenez une équipe entièrement {E/Fire}, Healer compris, et n'utilisez pas vos skills AoE : une seule AoE lui donne {B/BT_BARRIER}, et ce buff permet aussi à son S3 de faire exploser {D/BT_DOT_POISON}.",
-      "es": "Lleva un equipo completo de {E/Fire}, Healer incluido, y no uses habilidades AoE: una sola le da {B/BT_BARRIER}, y ese buff también permite que su S3 detone {D/BT_DOT_POISON}."
+      "en": "Bring {E/Fire} heroes, healer included, and avoid AoE skills unless he is under {D/BT_SEALED}: one careless AoE gives him {B/BT_BARRIER}, and that buff also lets his S3 detonate {D/BT_DOT_POISON}.",
+      "jp": "ヒーラーも含めて{E/Fire}で固め、{D/BT_SEALED}の付与中以外は全体攻撃スキルを避けましょう。うっかり全体攻撃を当てると{B/BT_BARRIER}を与え、その強化効果でS3が{D/BT_DOT_POISON}を起爆します。",
+      "kr": "힐러까지 {E/Fire} 영웅으로 편성하고, 보스가 {D/BT_SEALED} 상태가 아니라면 광역 스킬을 피하세요. 무심코 쓴 광역 공격이 {B/BT_BARRIER}을 주고, 그 강화 효과로 S3가 {D/BT_DOT_POISON}을 폭발시킵니다.",
+      "zh": "请连同治疗在内使用{E/Fire}英雄；除非他处于{D/BT_SEALED}状态，否则避免群攻技能：一次疏忽的群攻就会让他获得{B/BT_BARRIER}，而该增益又会使他的S3引爆{D/BT_DOT_POISON}。",
+      "fr": "Prenez des Héros {E/Fire}, Healer compris, et évitez les skills AoE sauf s'il est sous {D/BT_SEALED} : une seule AoE lui donne {B/BT_BARRIER}, et ce buff permet aussi à son S3 de faire exploser {D/BT_DOT_POISON}.",
+      "es": "Lleva héroes {E/Fire}, Healer incluido, y evita las habilidades AoE salvo que tenga {D/BT_SEALED}: una sola le da {B/BT_BARRIER}, y ese buff también permite que su S3 detone {D/BT_DOT_POISON}."
     }
   ],
   "recommended": [
     {
       "characters": ["Valentine"],
       "reason": {
-        "en": "The best {E/Fire} support: her {SK/Valentine|S2} raises Critical Hit Chance and Critical Damage for the team, and Attack for {E/Fire} allies. Avoid her {SK/Valentine|S3}, which is AoE.",
-        "jp": "最高の{E/Fire}サポート。{SK/Valentine|S2}で味方全体の会心率と会心ダメージ、{E/Fire}の味方の攻撃力を上げます。全体攻撃の{SK/Valentine|S3}は避けましょう。",
-        "kr": "최고의 {E/Fire} 서포터. {SK/Valentine|S2}로 아군 전체의 치명 확률과 치명 피해, {E/Fire} 아군의 공격력을 올립니다. 광역인 {SK/Valentine|S3}는 피하세요.",
-        "zh": "最佳{E/Fire}辅助：{SK/Valentine|S2}提高全队暴击率与暴击伤害，并提高{E/Fire}队友的攻击力。请避免使用群攻的{SK/Valentine|S3}。",
-        "fr": "Le meilleur support {E/Fire} : son {SK/Valentine|S2} augmente les chances et les dégâts critiques de l'équipe, et l'Attaque des alliés {E/Fire}. Évitez son {SK/Valentine|S3}, qui est une AoE.",
-        "es": "El mejor soporte {E/Fire}: su {SK/Valentine|S2} aumenta la probabilidad y el daño críticos del equipo, y el Ataque de los aliados {E/Fire}. Evita su {SK/Valentine|S3}, que es AoE."
+        "en": "The best {E/Fire} support. Avoid her {SK/Valentine|S3}, which is AoE.",
+        "jp": "最高の{E/Fire}サポート。全体攻撃の{SK/Valentine|S3}は避けましょう。",
+        "kr": "최고의 {E/Fire} 서포터. 광역인 {SK/Valentine|S3}는 피하세요.",
+        "zh": "最佳{E/Fire}辅助。请避免使用群攻的{SK/Valentine|S3}。",
+        "fr": "Le meilleur support {E/Fire}. Évitez son {SK/Valentine|S3}, qui est une AoE.",
+        "es": "El mejor soporte {E/Fire}. Evita su {SK/Valentine|S3}, que es AoE."
       }
     },
     {
-      "characters": ["Titia"],
+      "characters": ["Titia", "Aer"],
       "reason": {
-        "en": "{E/Fire} DPS with only single-target skills: she inflicts {D/BT_STAT|ST_DEF}, gives Penetration to the team and, with 4 {E/Fire} heroes, shortens everyone's cooldowns.",
-        "jp": "単体攻撃スキルのみの{E/Fire}DPS。{D/BT_STAT|ST_DEF}を付与し、味方全体の貫通力を上げ、{E/Fire}4人編成なら全員のスキルターンも短縮します。",
-        "kr": "단일 공격 스킬만 가진 {E/Fire} 딜러. {D/BT_STAT|ST_DEF}를 부여하고 아군 전체의 관통력을 올리며, {E/Fire} 4인 편성 시 전원의 쿨타임을 줄입니다.",
-        "zh": "技能全为单体的{E/Fire}输出：施加{D/BT_STAT|ST_DEF}，提高全队穿透力，队伍有4名{E/Fire}英雄时还能缩短全员冷却。",
-        "fr": "DPS {E/Fire} aux skills uniquement mono-cible : elle inflige {D/BT_STAT|ST_DEF}, donne de la Pénétration à l'équipe et, avec 4 Héros {E/Fire}, réduit les cooldowns de tous.",
-        "es": "DPS {E/Fire} con habilidades solo de objetivo único: inflige {D/BT_STAT|ST_DEF}, da Penetración al equipo y, con 4 héroes {E/Fire}, reduce los cooldowns de todos."
+        "en": "Excellent single-target {E/Fire} DPS.",
+        "jp": "非常に優秀な単体{E/Fire}DPS。",
+        "kr": "매우 뛰어난 단일 {E/Fire} 딜러.",
+        "zh": "非常出色的单体{E/Fire}输出。",
+        "fr": "Excellents DPS {E/Fire} mono-cible.",
+        "es": "Excelentes DPS {E/Fire} de objetivo único."
       }
     },
     {
-      "characters": ["Aer"],
+      "characters": ["Christina", "Akari"],
       "reason": {
-        "en": "Single-target {E/Fire} DPS: her {SK/Aer|S2} removes all of the boss's buffs, and her {SK/Aer|S3} deals more damage to {E/Earth} bosses.",
-        "jp": "単体{E/Fire}DPS。{SK/Aer|S2}でボスの強化効果をすべて解除し、{SK/Aer|S3}は{E/Earth}ボスへのダメージが上がります。",
-        "kr": "단일 {E/Fire} 딜러. {SK/Aer|S2}로 보스의 강화 효과를 모두 해제하고, {SK/Aer|S3}는 {E/Earth} 보스에게 더 큰 피해를 줍니다.",
-        "zh": "单体{E/Fire}输出：{SK/Aer|S2}移除Boss的所有增益，{SK/Aer|S3}对{E/Earth}Boss伤害更高。",
-        "fr": "DPS {E/Fire} mono-cible : le {SK/Aer|S2} retire tous les buffs du Boss, et le {SK/Aer|S3} inflige plus de dégâts aux Boss {E/Earth}.",
-        "es": "DPS {E/Fire} de objetivo único: {SK/Aer|S2} elimina todos los buffs del jefe y {SK/Aer|S3} hace más daño a los jefes {E/Earth}."
+        "en": "The boss is not immune to {D/BT_SEALED}, which stops him from gaining {B/BT_BARRIER}. {P/Christina} is {E/Fire}; {P/Akari} is not, but has high base Effectiveness.",
+        "jp": "ボスは{D/BT_SEALED}に免疫がなく、付与すれば{B/BT_BARRIER}の獲得を防げます。{P/Christina}は{E/Fire}属性。{P/Akari}は属性が異なりますが、基礎の効果命中が高めです。",
+        "kr": "보스는 {D/BT_SEALED}에 면역이 아니므로, 부여하면 {B/BT_BARRIER} 획득을 막을 수 있습니다. {P/Christina}는 {E/Fire} 속성이며, {P/Akari}는 속성이 다르지만 기본 효과 적중이 높습니다.",
+        "zh": "Boss不免疫{D/BT_SEALED}，施加后可阻止他获得{B/BT_BARRIER}。{P/Christina}是{E/Fire}属性；{P/Akari}虽不是，但基础效果命中很高。",
+        "fr": "Le Boss n'est pas immunisé à {D/BT_SEALED}, qui l'empêche d'obtenir {B/BT_BARRIER}. {P/Christina} est {E/Fire} ; {P/Akari} ne l'est pas, mais a beaucoup d'Efficacité de base.",
+        "es": "El jefe no es inmune a {D/BT_SEALED}, que le impide obtener {B/BT_BARRIER}. {P/Christina} es {E/Fire}; {P/Akari} no lo es, pero tiene mucha Efectividad base."
+      }
+    },
+    {
+      "characters": ["Core Fusion Eternal", "Eternal"],
+      "reason": {
+        "en": "{E/Fire} DPS with {D/BT_REMOVE_BUFF}. Their skills hit 2 enemies, not all of them, so they never trigger the boss's {B/BT_BARRIER}.",
+        "jp": "{D/BT_REMOVE_BUFF}を持つ{E/Fire}DPS。スキルは敵全体ではなく2体への攻撃なので、ボスの{B/BT_BARRIER}を発動させません。",
+        "kr": "{D/BT_REMOVE_BUFF}를 가진 {E/Fire} 딜러. 스킬이 적 전체가 아닌 2명을 공격하므로 보스의 {B/BT_BARRIER}을 발동시키지 않습니다.",
+        "zh": "拥有{D/BT_REMOVE_BUFF}的{E/Fire}输出。技能攻击2名敌人而非全体，因此不会触发Boss的{B/BT_BARRIER}。",
+        "fr": "DPS {E/Fire} avec {D/BT_REMOVE_BUFF}. Leurs skills touchent 2 ennemis et non tous, donc ils ne déclenchent jamais {B/BT_BARRIER} chez le Boss.",
+        "es": "DPS {E/Fire} con {D/BT_REMOVE_BUFF}. Sus habilidades golpean a 2 enemigos y no a todos, así que nunca activan {B/BT_BARRIER} del jefe."
       }
     },
     {
@@ -95,14 +106,14 @@
       }
     },
     {
-      "characters": ["Astei", "Tio", "Liselotte"],
+      "characters": ["Astei", "Tio"],
       "reason": {
-        "en": "{E/Fire} {C/Healer} options that never attack with an AoE: {P/Astei} grants {B/BT_IMMUNE} against {D/BT_DOT_POISON}, {P/Tio} and {P/Liselotte} bring {B/BT_REMOVE_DEBUFF}.",
-        "jp": "全体攻撃を行わない{E/Fire}{C/Healer}。{P/Astei}は{D/BT_DOT_POISON}を防ぐ{B/BT_IMMUNE}、{P/Tio}と{P/Liselotte}は{B/BT_REMOVE_DEBUFF}を持ちます。",
-        "kr": "광역 공격을 하지 않는 {E/Fire} {C/Healer} 옵션. {P/Astei}는 {D/BT_DOT_POISON}을 막는 {B/BT_IMMUNE}, {P/Tio}와 {P/Liselotte}는 {B/BT_REMOVE_DEBUFF}를 제공합니다.",
-        "zh": "不会进行群攻的{E/Fire}{C/Healer}选择：{P/Astei}提供可抵挡{D/BT_DOT_POISON}的{B/BT_IMMUNE}，{P/Tio}和{P/Liselotte}提供{B/BT_REMOVE_DEBUFF}。",
-        "fr": "Options {C/Healer} {E/Fire} qui n'attaquent jamais en AoE : {P/Astei} donne {B/BT_IMMUNE} contre {D/BT_DOT_POISON}, {P/Tio} et {P/Liselotte} apportent {B/BT_REMOVE_DEBUFF}.",
-        "es": "Opciones de {C/Healer} {E/Fire} que nunca atacan con AoE: {P/Astei} otorga {B/BT_IMMUNE} contra {D/BT_DOT_POISON}; {P/Tio} y {P/Liselotte} aportan {B/BT_REMOVE_DEBUFF}."
+        "en": "{E/Fire} {C/Healer} options: {P/Astei} for {B/BT_IMMUNE}, {P/Tio} for {B/BT_REMOVE_DEBUFF}.",
+        "jp": "{E/Fire}{C/Healer}。{P/Astei}は{B/BT_IMMUNE}、{P/Tio}は{B/BT_REMOVE_DEBUFF}を持ちます。",
+        "kr": "{E/Fire} {C/Healer} 옵션. {P/Astei}는 {B/BT_IMMUNE}, {P/Tio}는 {B/BT_REMOVE_DEBUFF}를 제공합니다.",
+        "zh": "{E/Fire}{C/Healer}选择：{P/Astei}提供{B/BT_IMMUNE}，{P/Tio}提供{B/BT_REMOVE_DEBUFF}。",
+        "fr": "Options {C/Healer} {E/Fire} : {P/Astei} pour {B/BT_IMMUNE}, {P/Tio} pour {B/BT_REMOVE_DEBUFF}.",
+        "es": "Opciones de {C/Healer} {E/Fire}: {P/Astei} por {B/BT_IMMUNE}, {P/Tio} por {B/BT_REMOVE_DEBUFF}."
       }
     }
   ]

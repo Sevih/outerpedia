@@ -33,28 +33,12 @@
       "es": "Comprueba que aún tiene un debuff antes de gastar tu daño al medidor de debilidad: sin ninguno, no hace nada."
     },
     {
-      "en": "Her S2 removes all your buffs and inflicts {D/BT_AGGRO} for 3 turns. If it lands as a critical hit, she also clears her own debuffs.",
-      "jp": "S2は味方全体の強化効果をすべて解除し、{D/BT_AGGRO}を3ターン付与します。会心が発生すると、自身の弱体効果もすべて解除します。",
-      "kr": "S2는 아군 전체의 강화 효과를 모두 해제하고 {D/BT_AGGRO}을 3턴 동안 부여합니다. 치명 공격으로 적중하면 자신의 약화 효과도 모두 해제합니다.",
-      "zh": "她的S2会解除我方全体的所有增益，并施加3回合{D/BT_AGGRO}。若以暴击命中，还会解除她自身的所有减益。",
-      "fr": "Son S2 retire tous vos buffs et inflige {D/BT_AGGRO} pendant 3 tours. S'il fait un coup critique, elle retire aussi ses propres debuffs.",
-      "es": "Su S2 elimina todos tus buffs e inflige {D/BT_AGGRO} durante 3 turnos. Si es un golpe crítico, también elimina sus propios debuffs."
-    },
-    {
-      "en": "Landing a critical hit on her lowers your whole team's Critical Damage and Penetration for 2 turns.",
-      "jp": "会心攻撃を当てると、味方全体の会心ダメージと貫通力が2ターンの間減少します。",
-      "kr": "치명 공격을 맞히면 아군 전체의 치명 피해와 관통력이 2턴 동안 감소합니다.",
-      "zh": "对她造成暴击会使我方全体的暴击伤害与穿透力降低2回合。",
-      "fr": "Lui infliger un coup critique réduit les dégâts critiques et la Pénétration de toute votre équipe pendant 2 tours.",
-      "es": "Asestarle un golpe crítico reduce el Daño Crítico y la Penetración de todo tu equipo durante 2 turnos."
-    },
-    {
-      "en": "Fixed Damage is capped at 100,000.",
-      "jp": "固定ダメージは最大100,000までです。",
-      "kr": "고정 피해는 최대 100,000으로 제한됩니다.",
-      "zh": "固定伤害上限为100,000。",
-      "fr": "Les dégâts fixes qu'elle subit sont plafonnés à 100 000.",
-      "es": "El daño fijo que recibe tiene un límite de 100.000."
+      "en": "Wait for her S2 before landing debuffs, unless they are irremovable: if her S2 lands as a critical hit, she clears all her debuffs.",
+      "jp": "解除不可のものを除き、弱体効果は彼女のS2を待ってから付与しましょう。S2で会心が発生すると、自身の弱体効果をすべて解除します。",
+      "kr": "해제 불가 효과가 아니라면, 약화 효과는 S2를 기다린 뒤에 부여하세요. S2가 치명 공격으로 적중하면 자신의 약화 효과를 모두 해제합니다.",
+      "zh": "除非是无法解除的减益，否则请等她用完S2再施加减益：S2若以暴击命中，会解除她自身的所有减益。",
+      "fr": "Attendez son S2 avant de poser vos debuffs, sauf s'ils sont impossibles à retirer : si son S2 fait un coup critique, elle retire tous ses debuffs.",
+      "es": "Espera a su S2 antes de aplicar debuffs, salvo que no se puedan eliminar: si su S2 es un golpe crítico, elimina todos sus debuffs."
     },
     {
       "en": "She is an Irregular: heroes with bonuses against Irregular Monsters do much better here.",
@@ -69,12 +53,12 @@
     {
       "characters": ["Kitsune of Eternity Tamamo-no-Mae"],
       "reason": {
-        "en": "The best {D/BT_DOT_CURSE} source: she applies it from the start of the battle and with almost every skill, in several stacks, and it is irremovable.",
-        "jp": "最高の{D/BT_DOT_CURSE}役。戦闘開始時から、ほぼすべてのスキルで複数付与でき、しかも解除不可です。",
-        "kr": "최고의 {D/BT_DOT_CURSE} 담당. 전투 시작부터 거의 모든 스킬로 여러 중첩을 부여하며, 해제 불가입니다.",
-        "zh": "最佳{D/BT_DOT_CURSE}来源：战斗开始时及几乎所有技能都能施加多层，且无法解除。",
-        "fr": "La meilleure source de {D/BT_DOT_CURSE} : elle l'applique dès le début du combat et avec presque tous ses skills, en plusieurs stacks, et il est impossible à retirer.",
-        "es": "La mejor fuente de {D/BT_DOT_CURSE}: lo aplica desde el inicio del combate y con casi todas sus habilidades, en varias acumulaciones, y no se puede eliminar."
+        "en": "The best {D/BT_DOT_CURSE_IR} source: she applies it from the start of the battle and with almost every skill, in several stacks.",
+        "jp": "最高の{D/BT_DOT_CURSE_IR}役。戦闘開始時から、ほぼすべてのスキルで複数付与できます。",
+        "kr": "최고의 {D/BT_DOT_CURSE_IR} 담당. 전투 시작부터 거의 모든 스킬로 여러 중첩을 부여합니다.",
+        "zh": "最佳{D/BT_DOT_CURSE_IR}来源：战斗开始时及几乎所有技能都能施加多层。",
+        "fr": "La meilleure source de {D/BT_DOT_CURSE_IR} : elle l'applique dès le début du combat et avec presque tous ses skills, en plusieurs stacks.",
+        "es": "La mejor fuente de {D/BT_DOT_CURSE_IR}: lo aplica desde el inicio del combate y con casi todas sus habilidades, en varias acumulaciones."
       }
     },
     {
@@ -91,23 +75,23 @@
     {
       "characters": ["Mystic Sage Ame"],
       "reason": {
-        "en": "{E/Light} DPS and the best pick for the Break: her {SK/Mystic Sage Ame|S2} removes 3 Weakness Gauge points and her Chain Finish 5 more.",
-        "jp": "{E/Light}DPSで、ブレイクに最適。{SK/Mystic Sage Ame|S2}でWGを3、チェーンフィニッシュでさらに5減らします。",
-        "kr": "{E/Light} 딜러이자 브레이크에 최적. {SK/Mystic Sage Ame|S2}로 WG를 3, 체인 피니시로 5를 더 감소시킵니다.",
-        "zh": "{E/Light}输出，也是打力竭的最佳人选：{SK/Mystic Sage Ame|S2}减少3点WG，连携终结再减少5点。",
-        "fr": "DPS {E/Light} et le meilleur choix pour le Break : son {SK/Mystic Sage Ame|S2} retire 3 points de jauge de faiblesse et son Chain Finish 5 de plus.",
-        "es": "DPS {E/Light} y la mejor elección para el Break: su {SK/Mystic Sage Ame|S2} quita 3 puntos del medidor de debilidad y su Chain Finish otros 5."
+        "en": "{E/Light} DPS and the best pick for the Break, with bonus {D/BT_WG_DMG} on her {SK/Mystic Sage Ame|S2} and her Skill Chain.",
+        "jp": "{E/Light}DPSで、ブレイクに最適。{SK/Mystic Sage Ame|S2}とチェーンスキルに{D/BT_WG_DMG}のボーナスがあります。",
+        "kr": "{E/Light} 딜러이자 브레이크에 최적. {SK/Mystic Sage Ame|S2}와 스킬 체인에 {D/BT_WG_DMG} 보너스가 있습니다.",
+        "zh": "{E/Light}输出，也是打力竭的最佳人选：{SK/Mystic Sage Ame|S2}和连携技能带有额外{D/BT_WG_DMG}。",
+        "fr": "DPS {E/Light} et le meilleur choix pour le Break, avec un bonus de {D/BT_WG_DMG} sur son {SK/Mystic Sage Ame|S2} et sa Skill Chain.",
+        "es": "DPS {E/Light} y la mejor elección para el Break, con {D/BT_WG_DMG} adicional en su {SK/Mystic Sage Ame|S2} y su Skill Chain."
       }
     },
     {
       "characters": ["Eris", "Midnight Rush Skadi", "Rey", "Caren"],
       "reason": {
-        "en": "DPS with bonuses against Irregular Monsters. {P/Eris} also brings {D/BT_DOT_BURN}, {D/BT_DOT_BLEED} and 5 extra Weakness Gauge damage as Chain Starter.",
-        "jp": "イレギュラーモンスターに特効を持つDPS。{P/Eris}は{D/BT_DOT_BURN}、{D/BT_DOT_BLEED}に加え、チェーンスターターでWGを追加で5減らします。",
-        "kr": "이레귤러 몬스터에게 추가 효과가 있는 딜러. {P/Eris}는 {D/BT_DOT_BURN}, {D/BT_DOT_BLEED}과 함께 체인 스타터로 WG를 추가로 5 감소시킵니다.",
-        "zh": "对异型怪有加成的输出。{P/Eris}还能施加{D/BT_DOT_BURN}和{D/BT_DOT_BLEED}，并以连携起始额外减少5点WG。",
-        "fr": "DPS avec des bonus contre les Irregular. {P/Eris} apporte aussi {D/BT_DOT_BURN}, {D/BT_DOT_BLEED} et 5 dégâts de jauge de faiblesse en plus en Chain Starter.",
-        "es": "DPS con bonificaciones contra Irregulars. {P/Eris} también aporta {D/BT_DOT_BURN}, {D/BT_DOT_BLEED} y 5 de daño extra al medidor de debilidad como Chain Starter."
+        "en": "DPS with bonuses against Irregular Monsters. {P/Eris} also brings {D/BT_DOT_BURN}, {D/BT_DOT_BLEED} and bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "イレギュラーモンスターに特効を持つDPS。{P/Eris}は{D/BT_DOT_BURN}、{D/BT_DOT_BLEED}に加え、チェーンスキルに{D/BT_WG_DMG}のボーナスがあります。",
+        "kr": "이레귤러 몬스터에게 추가 효과가 있는 딜러. {P/Eris}는 {D/BT_DOT_BURN}, {D/BT_DOT_BLEED}과 함께 스킬 체인에 {D/BT_WG_DMG} 보너스가 있습니다.",
+        "zh": "对异型怪有加成的输出。{P/Eris}还能施加{D/BT_DOT_BURN}和{D/BT_DOT_BLEED}，连携技能带有额外{D/BT_WG_DMG}。",
+        "fr": "DPS avec des bonus contre les Irregular. {P/Eris} apporte aussi {D/BT_DOT_BURN}, {D/BT_DOT_BLEED} et un bonus de {D/BT_WG_DMG} sur sa Skill Chain.",
+        "es": "DPS con bonificaciones contra Irregulars. {P/Eris} también aporta {D/BT_DOT_BURN}, {D/BT_DOT_BLEED} y {D/BT_WG_DMG} adicional en su Skill Chain."
       }
     },
     {
@@ -122,14 +106,25 @@
       }
     },
     {
+      "characters": ["Gnosis Nella", "Akari"],
+      "reason": {
+        "en": "{E/Light} heroes who inflict {D/BT_SEALED}: a debuff on the boss that also blocks the Critical Hit Chance buff from her S3. {P/Gnosis Nella}'s is irremovable.",
+        "jp": "{D/BT_SEALED}を付与できる{E/Light}ヒーロー。弱体効果の維持に加え、ボスのS3による会心率UPも防ぎます。{P/Gnosis Nella}のものは解除不可です。",
+        "kr": "{D/BT_SEALED}를 부여하는 {E/Light} 영웅. 약화 효과를 유지하면서 보스의 S3 치명 확률 증가도 막습니다. {P/Gnosis Nella}의 효과는 해제 불가입니다.",
+        "zh": "能施加{D/BT_SEALED}的{E/Light}英雄：既是Boss身上的减益，又能阻止她的S3提高暴击率。{P/Gnosis Nella}施加的无法解除。",
+        "fr": "Héros {E/Light} qui infligent {D/BT_SEALED} : un debuff sur le Boss, qui bloque aussi le buff de chances critiques de son S3. Celui de {P/Gnosis Nella} est impossible à retirer.",
+        "es": "Héroes {E/Light} que infligen {D/BT_SEALED}: un debuff en el jefe que además bloquea el buff de probabilidad crítica de su S3. El de {P/Gnosis Nella} no se puede eliminar."
+      }
+    },
+    {
       "characters": ["Monad Eva", "Dianne"],
       "reason": {
-        "en": "{E/Light} {C/Healer} options to deal with {D/BT_AGGRO}. {P/Monad Eva} also takes 5 Weakness Gauge points as Chain Starter.",
-        "jp": "{D/BT_AGGRO}に対処できる{E/Light}{C/Healer}。{P/Monad Eva}はチェーンスターターでWGを5減らします。",
-        "kr": "{D/BT_AGGRO}에 대처할 수 있는 {E/Light} {C/Healer} 옵션. {P/Monad Eva}는 체인 스타터로 WG를 5 감소시킵니다.",
-        "zh": "能应对{D/BT_AGGRO}的{E/Light}{C/Healer}选择。{P/Monad Eva}还能以连携起始减少5点WG。",
-        "fr": "Options {C/Healer} {E/Light} contre {D/BT_AGGRO}. {P/Monad Eva} retire aussi 5 points de jauge de faiblesse en Chain Starter.",
-        "es": "Opciones de {C/Healer} {E/Light} contra {D/BT_AGGRO}. {P/Monad Eva} también quita 5 puntos del medidor de debilidad como Chain Starter."
+        "en": "{E/Light} {C/Healer} options to deal with {D/BT_AGGRO}. {P/Monad Eva} also has bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "{D/BT_AGGRO}に対処できる{E/Light}{C/Healer}。{P/Monad Eva}はチェーンスキルに{D/BT_WG_DMG}のボーナスがあります。",
+        "kr": "{D/BT_AGGRO}에 대처할 수 있는 {E/Light} {C/Healer} 옵션. {P/Monad Eva}는 스킬 체인에 {D/BT_WG_DMG} 보너스가 있습니다.",
+        "zh": "能应对{D/BT_AGGRO}的{E/Light}{C/Healer}选择。{P/Monad Eva}的连携技能还带有额外{D/BT_WG_DMG}。",
+        "fr": "Options {C/Healer} {E/Light} contre {D/BT_AGGRO}. {P/Monad Eva} a aussi un bonus de {D/BT_WG_DMG} sur sa Skill Chain.",
+        "es": "Opciones de {C/Healer} {E/Light} contra {D/BT_AGGRO}. {P/Monad Eva} también tiene {D/BT_WG_DMG} adicional en su Skill Chain."
       }
     }
   ]

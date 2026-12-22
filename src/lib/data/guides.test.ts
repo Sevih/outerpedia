@@ -316,8 +316,8 @@ describe('adventure — les guides désignent des donjons réels', () => {
 
   // Les Very Hard (s1vh-*) arrivent un par un, au gré des publications de sevih
   // dans quick (s1vh-6-5 le 11/12) : le compte en dur ne vise que Normal / Hard.
-  it('les vingt stages Normal / Hard, plus les Very Hard publiés, sur des donjons peuplés', () => {
-    expect(guides.filter((g) => /^S\d/.test(g.slug))).toHaveLength(20);
+  it('les vingt-trois stages Normal / Hard, plus les Very Hard publiés, sur des donjons peuplés', () => {
+    expect(guides.filter((g) => /^S\d/.test(g.slug))).toHaveLength(23);
     for (const g of guides) {
       const encounters = encountersOfIds(g.dungeons!);
       expect(encounters.length, g.slug).toBeGreaterThan(0);

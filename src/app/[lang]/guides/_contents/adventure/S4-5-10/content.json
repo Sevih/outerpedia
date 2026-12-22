@@ -33,20 +33,12 @@
       "es": "Lo que hace perder es un equipo lleno de debuffs: golpea más fuerte y actúa más a menudo. Renueva {B/BT_IMMUNE} antes de que se acabe y reserva {B/BT_REMOVE_DEBUFF} para lo que se cuele."
     },
     {
-      "en": "Heroes without elemental advantage deal 50% less Weakness Gauge damage to her: {E/Light} heroes break her faster.",
-      "jp": "属性相性が互角のヒーローから受けるWGダメージは50%減少します。{E/Light}ヒーローならブレイクが早くなります。",
-      "kr": "속성 상성이 동등한 영웅에게 받는 WG 피해가 50% 감소합니다. {E/Light} 영웅이라면 더 빨리 브레이크할 수 있습니다.",
-      "zh": "属性克制关系为中立的英雄对她造成的WG伤害降低50%：{E/Light}英雄能更快使她力竭。",
-      "fr": "Les Héros sans avantage élémentaire lui infligent 50% de dégâts de jauge de faiblesse en moins : les Héros {E/Light} la break plus vite.",
-      "es": "Los héroes sin ventaja elemental le hacen un 50% menos de daño al medidor de debilidad: los héroes {E/Light} la rompen más rápido."
-    },
-    {
-      "en": "She enrages every 4 turns, for 3 turns, with more Attack and less damage taken.",
-      "jp": "4ターンごとに3ターンの間狂暴化し、攻撃力が上がり被ダメージが減ります。",
-      "kr": "4턴마다 3턴 동안 광폭화하여 공격력이 증가하고 받는 피해가 감소합니다.",
-      "zh": "她每4回合狂暴化一次，持续3回合，期间攻击力提高、受到的伤害降低。",
-      "fr": "Elle s'enrage tous les 4 tours, pendant 3 tours : plus d'Attaque et moins de dégâts subis.",
-      "es": "Se enfurece cada 4 turnos, durante 3 turnos, con más Ataque y menos daño recibido."
+      "en": "Heroes without elemental advantage deal less Weakness Gauge damage to her: {E/Light} heroes break her faster.",
+      "jp": "属性相性が互角のヒーローから受けるWGダメージは減少します。{E/Light}ヒーローならブレイクが早くなります。",
+      "kr": "속성 상성이 동등한 영웅에게 받는 WG 피해가 감소합니다. {E/Light} 영웅이라면 더 빨리 브레이크할 수 있습니다.",
+      "zh": "属性克制关系为中立的英雄对她造成的WG伤害降低：{E/Light}英雄能更快使她力竭。",
+      "fr": "Les Héros sans avantage élémentaire lui infligent moins de dégâts de jauge de faiblesse : les Héros {E/Light} la breakent plus vite.",
+      "es": "Los héroes sin ventaja elemental le hacen menos daño al medidor de debilidad: los héroes {E/Light} la rompen más rápido."
     }
   ],
   "recommended": [
@@ -64,23 +56,23 @@
     {
       "characters": ["Monad Eva"],
       "reason": {
-        "en": "{E/Light} {C/Healer}: each time an ally receives a debuff, she shortens all of the team's debuffs by 1 turn. As Chain Starter, she also removes 5 Weakness Gauge points.",
-        "jp": "{E/Light}{C/Healer}。味方が弱体効果を受けるたび、全員の弱体効果を1ターン短縮します。チェーンスターターでWGを5減らすこともできます。",
-        "kr": "{E/Light} {C/Healer}. 아군이 약화 효과를 받을 때마다 전원의 약화 효과를 1턴 줄입니다. 체인 스타터로 WG를 5 감소시키기도 합니다.",
-        "zh": "{E/Light}{C/Healer}：每当队友受到减益，便使全队减益缩短1回合。作为连携起始还能减少5点WG。",
-        "fr": "{C/Healer} {E/Light} : chaque fois qu'un allié reçoit un debuff, elle réduit d'1 tour tous ceux de l'équipe. En Chain Starter, elle retire aussi 5 points de jauge de faiblesse.",
-        "es": "{C/Healer} {E/Light}: cada vez que un aliado recibe un debuff, acorta 1 turno todos los del equipo. Como Chain Starter, también quita 5 puntos del medidor de debilidad."
+        "en": "{E/Light} {C/Healer}: when an ally receives a debuff, her {SK/Monad Eva|S2} shortens all of the team's debuffs by 1 turn (2-turn cooldown), and her Burst 3 removes them all. She also has bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "{E/Light}{C/Healer}。味方が弱体効果を受けると{SK/Monad Eva|S2}が全員の弱体効果を1ターン短縮し（再使用2ターン）、バースト3ならすべて解除します。チェーンスキルに{D/BT_WG_DMG}のボーナスもあります。",
+        "kr": "{E/Light} {C/Healer}. 아군이 약화 효과를 받으면 {SK/Monad Eva|S2}가 전원의 약화 효과를 1턴 줄이며(쿨타임 2턴), 버스트 3은 모두 해제합니다. 스킬 체인에 {D/BT_WG_DMG} 보너스도 있습니다.",
+        "zh": "{E/Light}{C/Healer}：队友受到减益时，{SK/Monad Eva|S2}使全队减益缩短1回合（冷却2回合），爆发3则会全部解除。连携技能还带有额外{D/BT_WG_DMG}。",
+        "fr": "{C/Healer} {E/Light} : quand un allié reçoit un debuff, son {SK/Monad Eva|S2} réduit d'1 tour tous ceux de l'équipe (2 tours de cooldown), et son Burst 3 les retire tous. Elle a aussi un bonus de {D/BT_WG_DMG} sur sa Skill Chain.",
+        "es": "{C/Healer} {E/Light}: cuando un aliado recibe un debuff, su {SK/Monad Eva|S2} acorta 1 turno todos los del equipo (2 turnos de cooldown), y su Burst 3 los elimina todos. También tiene {D/BT_WG_DMG} adicional en su Skill Chain."
       }
     },
     {
-      "characters": ["Viella", "Nella", "Faenan"],
+      "characters": ["Viella", "Primine", "Nella"],
       "reason": {
-        "en": "Other {B/BT_IMMUNE} options. {P/Viella} also brings {B/BT_REMOVE_DEBUFF}.",
-        "jp": "その他の{B/BT_IMMUNE}役。{P/Viella}は{B/BT_REMOVE_DEBUFF}も持ちます。",
-        "kr": "그 외 {B/BT_IMMUNE} 옵션. {P/Viella}는 {B/BT_REMOVE_DEBUFF}도 제공합니다.",
-        "zh": "其他{B/BT_IMMUNE}选择。{P/Viella}还提供{B/BT_REMOVE_DEBUFF}。",
-        "fr": "Autres options pour {B/BT_IMMUNE}. {P/Viella} apporte aussi {B/BT_REMOVE_DEBUFF}.",
-        "es": "Otras opciones de {B/BT_IMMUNE}. {P/Viella} también aporta {B/BT_REMOVE_DEBUFF}."
+        "en": "Other {B/BT_IMMUNE} options. {P/Viella} and {P/Primine} also bring {B/BT_REMOVE_DEBUFF}.",
+        "jp": "その他の{B/BT_IMMUNE}役。{P/Viella}と{P/Primine}は{B/BT_REMOVE_DEBUFF}も持ちます。",
+        "kr": "그 외 {B/BT_IMMUNE} 옵션. {P/Viella}와 {P/Primine}은 {B/BT_REMOVE_DEBUFF}도 제공합니다.",
+        "zh": "其他{B/BT_IMMUNE}选择。{P/Viella}和{P/Primine}还提供{B/BT_REMOVE_DEBUFF}。",
+        "fr": "Autres options pour {B/BT_IMMUNE}. {P/Viella} et {P/Primine} apportent aussi {B/BT_REMOVE_DEBUFF}.",
+        "es": "Otras opciones de {B/BT_IMMUNE}. {P/Viella} y {P/Primine} también aportan {B/BT_REMOVE_DEBUFF}."
       }
     },
     {
