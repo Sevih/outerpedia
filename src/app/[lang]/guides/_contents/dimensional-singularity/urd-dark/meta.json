@@ -12,7 +12,7 @@
     "jp": "次元特異点「ウルド（闇）」攻略 — 先頭がディフェンダーでないと最大HP20%の固定ダメージ。自身のバフが多いほど被ダメ増、デバフを付けるほど敵の火力が上がる。",
     "kr": "차원 특이점: 울드(암) 공략 — 선두가 디펜더 아니면 최대 HP 20% 고정 피해. 버프 많을수록 받는 피해 증가, 디버프 걸수록 화력 상승.",
     "zh": "次元奇点：乌尔德（暗）攻略 — 首位必须是防御者，否则吃最大生命20%固定伤害；他身上增益越多受伤越高，你上的debuff反而会提升他的伤害。",
-    "fr": "Singularité Dimensionnelle : Urd (Ténèbres) — Defender en tête ou 20% PV max en dégâts fixes ; ses buffs augmentent ses dégâts subis, vos debuffs ses dégâts.",
+    "fr": "Singularité dimensionnelle : Urd (Ténèbres) — Defender en tête ou 20% PV max en dégâts fixes ; ses buffs augmentent ses dégâts subis, vos debuffs ses dégâts.",
     "es": "Urd (Oscuro), Singularidad Dimensional — Defensor al frente o golpes del 20% de Vida máxima; sus bonos aumentan el daño que recibe, tus debuffs el que inflige."
   },
   "icon": "CM_Gate_Icon_Monad",

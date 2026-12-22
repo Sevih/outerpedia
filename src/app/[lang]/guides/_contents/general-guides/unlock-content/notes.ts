@@ -361,11 +361,11 @@ export const ENTRIES: GuideEntry[] = [
     // lockScreenName: "Friendly Match"
     description: {
       en: 'Practice Real-Time Arena matches without rating impact',
-      jp: 'レーティングに影響しないリアルタイムアリーナの練習試合',
-      kr: '레이팅에 영향이 없는 실시간 결투장 연습 경기',
-      zh: '不影响等级的实时竞技场练习对战',
+      jp: 'レーティングに影響しないワールドアリーナの練習試合',
+      kr: '레이팅에 영향이 없는 실시간 대전 연습 경기',
+      zh: '不影响等级的实时对战练习赛',
       fr: "Matchs d'entraînement d'Arène en direct sans impact sur le classement",
-      es: 'Practica combates de Arena en Tiempo Real sin afectar tu clasificación',
+      es: 'Practica combates de Arena en vivo sin afectar tu clasificación',
     },
   },
 

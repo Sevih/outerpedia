@@ -107,11 +107,11 @@ export const LABELS = {
   },
   rta: {
     en: 'RTA (Real-Time Arena)',
-    jp: 'RTA（リアルタイムアリーナ）',
+    jp: 'RTA（ワールドアリーナ）',
     kr: 'RTA (실시간 대전)',
-    zh: 'RTA（实时竞技场）',
+    zh: 'RTA（实时对战）',
     fr: 'RTA (Arène en direct)',
-    es: 'RTA (Arena en Tiempo Real)',
+    es: 'RTA (Arena en vivo)',
   },
   demiurgePlans: {
     en: 'Demiurge/Limited/Rerun Plans',
@@ -589,7 +589,7 @@ export const MONTHLY_UPDATES: MonthlyUpdate[] = [
         en: 'Elemental Tower Light/Dark 100 floor expansion',
         jp: 'エレメンタルタワー 光/闇 100階拡張',
         kr: '엘레멘탈 타워 빛/어둠 100층 확장',
-        zh: '元素塔光/暗100层扩展',
+        zh: '元素之塔光/暗100层扩展',
         fr: 'Extension de la Tour élémentaire Light/Dark à 100 étages',
         es: 'Expansión de 100 pisos de la Elemental Tower Luz/Oscuro',
       },
@@ -846,10 +846,10 @@ export const MONTHLY_UPDATES: MonthlyUpdate[] = [
     content: [
       {
         en: 'Story Mode Very Hard Difficulty',
-        jp: 'ストーリーモード超高難易度',
-        kr: '스토리 모드 매우 어려움 난이도',
-        zh: '剧情模式超难难度',
-        fr: 'Mode Story en difficulté Very Hard',
+        jp: 'ストーリーモード ベリーハード難易度',
+        kr: '스토리 모드 베리 하드 난이도',
+        zh: '剧情模式极难难度',
+        fr: 'Mode Story en difficulté Très difficile',
         es: 'Modo Historia Dificultad Muy Difícil',
       },
       {

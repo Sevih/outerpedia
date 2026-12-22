@@ -95,6 +95,8 @@ Descriptions, mêmes remplacements, avec l'article en français :
 
 - `WorldBossInfo.tsx` (site, 99210cca) : en jp, 合同チャレンジ → 共同作戦.
 - `CONVENTIONS.md` § i18n : règle remplacée dans la même série.
-- `data/curated/characters.json` (saisie de sevih) : aligné sur son accord (22/12 09:20),
-  en fr (lignes 520, 1528, 1546, 5065) ; Guild Raid et World Boss en jp, kr, zh (517 à 519).
+- `data/curated/characters.json` (saisie de sevih) : lignes 517 à 520, 1528, 1546 et 5065 alignées sur son accord
+  (22/12 09:20). Restent d'anciens noms : 521 (es), 1525 à 1527 et 1543 à 1545 (jp, kr, zh), 5064 (zh) ; et
+  `gear-reco.json` ligne 7061 et suivantes (Dimensional Singularity, jp et zh).
+- `changelog.json` et `events.json` (saisie de sevih) : non touchés.
 - Gardés en anglais : « Depth » (Porte Monad), Singularity Ascension dans le texte des guides, noms de boss.

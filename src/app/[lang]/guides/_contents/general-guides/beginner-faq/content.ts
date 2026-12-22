@@ -533,9 +533,9 @@ export const LABELS = {
   },
   exclusiveEquipmentDesc: {
     en: "Heroes' Exclusive Equipment is gained by reaching Affinity level 10. Gifts can be obtained via the Black Market Expedition in the base, and farmed in Story boss stages marked by a daily entry limit. Irregular Extermination Project: Pursuit Operations also give gifts when clearing bosses. You can get an Oath of Determination to instant max out Affinity via certain events.",
-    jp: 'ヒーローの専用装備は信頼度レベル10で入手できます。ギフトは基地のブラックマーケット探検で入手でき、デイリー入場制限のあるストーリーボスステージでファームできます。イレギュラー殲滅作戦：追跡オペレーションでもボスクリア時にギフトが手に入ります。特定のイベントで誓いの決意を入手して、信頼度を即座に最大にすることもできます。',
-    kr: '영웅의 전용 장비는 신뢰도 레벨 10에서 획득합니다. 선물은 기지의 블랙마켓 탐험에서 얻을 수 있고, 일일 입장 제한이 있는 스토리 보스 스테이지에서 파밍할 수 있습니다. 이레귤러 섬멸 작전: 추적 오퍼레이션에서도 보스 클리어 시 선물을 얻을 수 있습니다. 특정 이벤트에서 맹세의 결의를 얻어 신뢰도를 즉시 최대로 올릴 수도 있습니다.',
-    zh: '英雄的专属装备在信赖度10级时获得。礼物可以从基地的黑市探险获得，也可以在有每日入场限制的故事BOSS关卡刷取。异常歼灭作战：追击行动中击败BOSS也能获得礼物。某些活动可以获得誓约决心，立即将信赖度提升到满级。',
+    jp: 'ヒーローの専用装備は信頼度レベル10で入手できます。ギフトは基地のブラックマーケット探検で入手でき、デイリー入場制限のあるストーリーボスステージでファームできます。イレギュラー殲滅戦の追撃殲滅戦でもボスクリア時にギフトが手に入ります。特定のイベントで誓いの決意を入手して、信頼度を即座に最大にすることもできます。',
+    kr: '영웅의 전용 장비는 신뢰도 레벨 10에서 획득합니다. 선물은 기지의 블랙마켓 탐험에서 얻을 수 있고, 일일 입장 제한이 있는 스토리 보스 스테이지에서 파밍할 수 있습니다. 이레귤러 섬멸전의 추격 섬멸전에서도 보스 클리어 시 선물을 얻을 수 있습니다. 특정 이벤트에서 맹세의 결의를 얻어 신뢰도를 즉시 최대로 올릴 수도 있습니다.',
+    zh: '英雄的专属装备在信赖度10级时获得。礼物可以从基地的黑市探险获得，也可以在有每日入场限制的故事BOSS关卡刷取。在异型怪歼灭战的追击歼灭战中击败BOSS也能获得礼物。某些活动可以获得誓约决心，立即将信赖度提升到满级。',
     fr: "L'Exclusive Equipment des Héros s'obtient en atteignant le niveau d'Affinity 10. Les cadeaux peuvent être obtenus via la Black Market Expedition dans la base, et farmés dans les stages Story Boss avec une limité d'entrée quotidienne. Le Projet d'extermination Irregular (Opérations de poursuite) donne aussi des cadeaux lors du clear des bosses. Vous pouvez obtenir un Oath of Determination via certains événements pour maxer l'Affinity instantanément.",
     es: 'El Equipo Exclusivo de los héroes se obtiene al alcanzar el nivel 10 de Afinidad. Los regalos se pueden obtener mediante la Expedición del Mercado Negro en la base, y se pueden farmear en las etapas de jefes de Historia marcadas con un límite diario de entradas. El Proyecto de Exterminio Irregular: Op. persecución también otorga regalos al derrotar jefes. Puedes conseguir un Juramento de Determinación para maximizar instantáneamente la Afinidad mediante ciertos eventos.',
   },
@@ -942,7 +942,7 @@ export const LABELS = {
     kr: '주간 스킬 매뉴얼 획득처이며, Aer, Ame, Dahlia, Drakhan, Epsilon의 영웅 피스도 얻을 수 있습니다. 레벨 5 길드 상점을 가진 길드를 찾으세요. 월간 길드 연합전도 젬과 에테르의 중요한 획득처입니다.',
     zh: '是每周技能教材的来源，还能获得Aer、Ame、Dahlia、Drakhan、Epsilon的英雄碎片。找一个有5级公会商店的公会。每月公会联合战也是宝石和以太的重要来源。',
     fr: "C'est une source de Skill Manuals hebdomadaires, et vous pouvez y obtenir des hero pièces pour Aer, Ame, Dahlia, Drakhan et Epsilon. Cherchez une guilde avec un Guild Shop niveau 5. Le Raid de guilde mensuel est aussi une source importante de gems et d'Ether.",
-    es: 'Es una fuente de manuales de skill semanales, y puedes conseguir piezas de héroe para Aer, Ame, Dahlia, Drakhan y Epsilon a través de él. Busca un gremio con una tienda de gremio de nivel 5. El Incu. Gremio mensual también es una fuente importante de gemas y éter.',
+    es: 'Es una fuente de manuales de skill semanales, y puedes conseguir piezas de héroe para Aer, Ame, Dahlia, Drakhan y Epsilon a través de él. Busca un gremio con una tienda de gremio de nivel 5. La Incursión de Gremio mensual también es una fuente importante de gemas y éter.',
   },
 
   /* ═══ Advanced Tips ═══ */

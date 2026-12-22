@@ -1026,7 +1026,7 @@ export const LABELS = {
     jp: 'ボスからイレギュラー装備が手に入り、専用装備やタリスマンの強化素材の主な入手先でもあります。追撃戦のボスはギフトも落とします。',
     kr: '보스에게서 이레귤러 장비를 얻으며, 전용장비와 탈리스만 강화 재료의 주된 획득처이기도 합니다. 추격전 보스는 선물도 줍니다.',
     zh: '首领掉落异型怪装备，这里也是专属装备和护身符强化材料的主要来源。追击战的首领还会掉落礼物。',
-    fr: "Ses boss donnent le gear Irregular, et le mode est la source principale des matériaux qui améliorent l'Équipement exclusif et les Talismans. Les boss de Pursuit donnent aussi des cadeaux.",
+    fr: "Ses boss donnent le gear Irregular, et le mode est la source principale des matériaux qui améliorent l'Équipement exclusif et les Talismans. Les boss de l'Opération de poursuite donnent aussi des cadeaux.",
     es: 'Sus jefes sueltan el gear Irregular, y el modo es la fuente principal de los materiales que mejoran el Equipo Exclusivo y los Talismanes. Los jefes de persecución también dan regalos.',
   },
   mSt: {

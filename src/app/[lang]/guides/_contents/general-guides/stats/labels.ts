@@ -1308,7 +1308,7 @@ export const LABELS = {
     jp: 'アリーナフィールドスキル',
     kr: '결투장 필드 스킬',
     zh: '竞技场场地技能',
-    fr: 'Arena Field Skills',
+    fr: "Field skills d'Arène",
     es: 'Field Skills de Arena',
   },
   sm_arena_intro: {

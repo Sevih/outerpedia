@@ -430,9 +430,9 @@ export const LABELS = {
   },
   materialsSource: {
     en: 'Those materials are mainly obtained via Irregular Extermination and events.',
-    jp: 'これらの素材は主にイレギュラー討伐とイベントで入手できます。',
-    kr: '이러한 재료는 주로 이레귤러 토벌과 이벤트에서 얻을 수 있습니다.',
-    zh: '这些材料主要通过异形讨伐和活动获得。',
+    jp: 'これらの素材は主にイレギュラー殲滅戦とイベントで入手できます。',
+    kr: '이러한 재료는 주로 이레귤러 섬멸전과 이벤트에서 얻을 수 있습니다.',
+    zh: '这些材料主要通过异型怪歼灭战和活动获得。',
     fr: "Ces matériaux s’obtiennent principalement via le Projet d'extermination Irregular et les events.",
     es: 'Esos materiales se obtienen principalmente mediante el Proyecto de Exterminio Irregular y eventos.',
   },

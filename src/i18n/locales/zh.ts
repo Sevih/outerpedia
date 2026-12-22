@@ -740,7 +740,7 @@ const zh: Record<TranslationKey, string> = {
   // Target picker sub-modes
   'tools.damage-calculator.sub.ecology_study': '生态调查 (防具)',
   'tools.damage-calculator.sub.identification': '查清身份 (武器)',
-  'tools.damage-calculator.sub.weekly_conquest': '每周征服',
+  'tools.damage-calculator.sub.weekly_conquest': '每周讨伐',
   'tools.damage-calculator.sub.promotion': '晋升挑战',
   'tools.damage-calculator.sub.normal': '普通',
   'tools.damage-calculator.sub.hard': '困难',

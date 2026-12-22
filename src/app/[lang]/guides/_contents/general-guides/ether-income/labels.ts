@@ -17,7 +17,7 @@ export const LABELS = {
     kr: '이 가이드는 수입을 일간, 주간, 월간으로 분류합니다. 고급 랭크 설정(결투장, 길드 연합전, 월드 보스)을 조정하면 합계와 날짜 예측이 즉시 업데이트됩니다. 이벤트/시즌 보상은 별도로 표시되며 합계에 포함되지 않습니다.',
     zh: '本指南将收入分为日常、每周和每月来源。使用高级排名设置（竞技场、公会联合战、世界首领）来匹配您的账号——总计和日期预测会即时更新。活动/季节奖励单独列出，不计入总计。',
     fr: "Ce guide organise vos revenus en sources Daily, Weekly et Monthly. Utilisez les ajustements de rank avancés (Arène, Raid de guilde, Boss mondial) pour les adapter à votre compte. Les totaux et la projection de date se mettent à jour instantanément. Les récompenses d'event/seasonal sont listées à part et ne sont pas comptées dans les totaux.",
-    es: 'Esta guía organiza tus ingresos en fuentes Diarias, Semanales y Mensuales. Usa los ajustes de rango Avanzado (Arena, Incu. Gremio, Jefe mundial) para que coincidan con tu cuenta: los totales y la proyección de fecha se actualizan al instante. Las recompensas de eventos/temporada se listan por separado y no se incluyen en los totales.',
+    es: 'Esta guía organiza tus ingresos en fuentes Diarias, Semanales y Mensuales. Usa los ajustes de rango Avanzado (Arena, Incursión de Gremio, Jefe mundial) para que coincidan con tu cuenta: los totales y la proyección de fecha se actualizan al instante. Las recompensas de eventos/temporada se listan por separado y no se incluyen en los totales.',
   },
 
   dailyIncome: {
@@ -441,7 +441,7 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
     kr: '길드 연합전 랭킹 보상',
     zh: '公会联合战排名奖励',
     fr: 'Récompense de Classement Raid de guilde',
-    es: 'Recompensa de clasificación de Incu. Gremio',
+    es: 'Recompensa de clasificación de la Incursión de Gremio',
   },
   'monthly.worldBoss': {
     en: 'World Boss Ranking Reward',
@@ -449,7 +449,7 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
     kr: '월드 보스 랭킹 보상',
     zh: '世界首领排名奖励',
     fr: 'Récompense de Classement Boss mondial',
-    es: 'Recompensa de clasificación del Boss mundial',
+    es: 'Recompensa de clasificación del Jefe mundial',
   },
   'daily.singularityRanking': {
     en: 'Dimensional Singularity Daily Ranking (Wed–Sun)',
@@ -501,11 +501,11 @@ export const SOURCE_NOTES: Record<string, LocalizedText> = {
 export const VARIABLE_ITEMS: Record<string, LocalizedText> = {
   'variable.terminus': {
     en: 'Terminus Island Ether rewards (22–26 on treasure reward on Terminus 10) (5 chances everyday ×2 w/ terminus pack)',
-    jp: 'ターミナルアイルのエーテル報酬（ターミナル10の宝箱報酬で22〜26）（毎日5回、ターミナルパックで×2）',
-    kr: '터미널 아일 에테르 보상 (터미널 10 보물 보상에서 22~26) (매일 5회, 터미널 팩으로 ×2)',
-    zh: '终点岛以太奖励（终点10的宝箱奖励22~26）（每天5次，终点礼包×2）',
-    fr: "Récompenses d'Ether Terminus Island (22-26 sur la treasure reward de Terminus 10) (5 chances par jour ×2 avec le terminus pack)",
-    es: 'Recompensas de Éter de Terminus Island (22-26 en la recompensa de tesoro en Terminus 10) (5 oportunidades diarias ×2 con el pack terminus)',
+    jp: 'テルミナス島のエーテル報酬（10段階の宝箱報酬で22〜26）（毎日5回、探査応援パックで×2）',
+    kr: '멸망의 섬 에테르 보상 (10단계 보물 보상에서 22~26) (매일 5회, 탐사 지원팩으로 ×2)',
+    zh: '灭亡之岛以太奖励（第10阶段的宝箱奖励22~26）（每天5次，探索支援包×2）',
+    fr: "Récompenses d'Ether de l'Île Terminus (22-26 sur la treasure reward de l'étape 10) (5 chances par jour, ×2 avec le pack de soutien)",
+    es: 'Recompensas de Éter de Isla Terminus (22-26 en la recompensa de tesoro de la etapa 10) (5 oportunidades diarias, ×2 con el pack de apoyo)',
   },
   'variable.updateEvent': {
     en: "Every update's event",
@@ -517,11 +517,11 @@ export const VARIABLE_ITEMS: Record<string, LocalizedText> = {
   },
   'variable.sideStories': {
     en: 'New Side Stories every new character (non-premium/limited)',
-    jp: '新キャラクターごとの新サイドストーリー（プレミアム/限定除く）',
-    kr: '새 캐릭터마다 새 사이드 스토리 (프리미엄/한정 제외)',
+    jp: '新キャラクターごとの新しい外伝（プレミアム/限定除く）',
+    kr: '새 캐릭터마다 새 외전 (프리미엄/한정 제외)',
     zh: '每个新角色的新外传（精选/限定除外）',
-    fr: 'Nouvelles Side Stories pour chaque nouveau personnage (hors Premium/Limited)',
-    es: 'Nuevas Historias Secundarias con cada nuevo personaje (no premium/limitado)',
+    fr: 'Nouvelles histoires annexes pour chaque nouveau personnage (hors Premium/Limited)',
+    es: 'Nuevas Historias Extra con cada nuevo personaje (no premium/limitado)',
   },
   'variable.coupons': {
     en: 'Coupon codes',

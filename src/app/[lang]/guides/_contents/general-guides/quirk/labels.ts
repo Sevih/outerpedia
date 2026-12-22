@@ -351,19 +351,19 @@ export const LABELS = {
   },
   faqMaterialProofDestiny: {
     en: '{I-I/Proof of Destiny} — mainly obtained through Terminus Isle',
-    jp: '{I-I/Proof of Destiny} — 主にテルミヌス島で入手',
-    kr: '{I-I/Proof of Destiny} — 주로 종착지 섬에서 획득',
-    zh: '{I-I/Proof of Destiny} — 主要通过终点岛获取',
+    jp: '{I-I/Proof of Destiny} — 主にテルミナス島で入手',
+    kr: '{I-I/Proof of Destiny} — 주로 멸망의 섬에서 획득',
+    zh: '{I-I/Proof of Destiny} — 主要通过灭亡之岛获取',
     fr: "{I-I/Proof of Destiny} — principalement obtenu via l'Île Terminus",
-    es: '{I-I/Proof of Destiny} — se obtiene principalmente en Terminus Isle',
+    es: '{I-I/Proof of Destiny} — se obtiene principalmente en Isla Terminus',
   },
   faqMaterialTokenConnection: {
     en: '{I-I/Token of Connection} — mainly obtained through Terminus Isle',
-    jp: '{I-I/Token of Connection} — 主にテルミヌス島で入手',
-    kr: '{I-I/Token of Connection} — 주로 종착지 섬에서 획득',
-    zh: '{I-I/Token of Connection} — 主要通过终点岛获取',
+    jp: '{I-I/Token of Connection} — 主にテルミナス島で入手',
+    kr: '{I-I/Token of Connection} — 주로 멸망의 섬에서 획득',
+    zh: '{I-I/Token of Connection} — 主要通过灭亡之岛获取',
     fr: "{I-I/Token of Connection} — principalement obtenu via l'Île Terminus",
-    es: '{I-I/Token of Connection} — se obtiene principalmente en Terminus Isle',
+    es: '{I-I/Token of Connection} — se obtiene principalmente en Isla Terminus',
   },
 
   // ── Onglet Arbres ──

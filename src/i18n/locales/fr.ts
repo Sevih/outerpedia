@@ -784,7 +784,7 @@ const fr: Record<TranslationKey, string> = {
   // Target picker sub-modes
   'tools.damage-calculator.sub.ecology_study': 'Étude écologique (Armure)',
   'tools.damage-calculator.sub.identification': 'Identification (Arme)',
-  'tools.damage-calculator.sub.weekly_conquest': 'Weekly Conquest',
+  'tools.damage-calculator.sub.weekly_conquest': 'Conquête hebdomadaire',
   'tools.damage-calculator.sub.promotion': 'Promotion',
   'tools.damage-calculator.sub.normal': 'Normal',
   'tools.damage-calculator.sub.hard': 'Difficile',

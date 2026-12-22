@@ -754,7 +754,7 @@ const kr: Record<TranslationKey, string> = {
   // Target picker sub-modes
   'tools.damage-calculator.sub.ecology_study': '생태 조사 (방어구)',
   'tools.damage-calculator.sub.identification': '정체 규명 (무기)',
-  'tools.damage-calculator.sub.weekly_conquest': '주간 정복',
+  'tools.damage-calculator.sub.weekly_conquest': '주간토벌',
   'tools.damage-calculator.sub.promotion': '승급',
   'tools.damage-calculator.sub.normal': '노말',
   'tools.damage-calculator.sub.hard': '하드',

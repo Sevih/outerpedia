@@ -763,7 +763,7 @@ const jp: Record<TranslationKey, string> = {
   // Target picker sub-modes
   'tools.damage-calculator.sub.ecology_study': '生態調査(防具)',
   'tools.damage-calculator.sub.identification': '正体究明(武器)',
-  'tools.damage-calculator.sub.weekly_conquest': '週間制覇',
+  'tools.damage-calculator.sub.weekly_conquest': 'ウィークリー討伐',
   'tools.damage-calculator.sub.promotion': '昇格',
   'tools.damage-calculator.sub.normal': 'ノーマル',
   'tools.damage-calculator.sub.hard': 'ハード',
