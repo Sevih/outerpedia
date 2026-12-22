@@ -48,21 +48,21 @@ export function pullEditorial(): void {
 }
 
 /** Dépose le pool local sur R2. Pool absent = rien à envoyer (no-op explicite). */
-export function pushEditorial(): void {
+export async function pushEditorial(): Promise<void> {
   if (!existsSync(EDITORIAL) || !readdirSync(EDITORIAL).length) {
     console.log('editorial:push — `.editorial/` absent ou vide, rien à envoyer.');
     return;
   }
   console.log(`↻ editorial:push — .editorial → R2 (${PREFIX}/) ...`);
-  r2Upload(EDITORIAL, PREFIX);
+  await r2Upload(EDITORIAL, PREFIX);
   console.log('✅ pool éditorial sauvegardé sur R2.');
 }
 
-if (isMain(import.meta.url)) {
+async function main(): Promise<void> {
   const verb = process.argv[2];
   try {
     if (verb === 'pull') pullEditorial();
-    else if (verb === 'push') pushEditorial();
+    else if (verb === 'push') await pushEditorial();
     else {
       console.error('usage : tsx datagen/assets/editorial.ts <pull|push>');
       process.exit(1);
@@ -81,3 +81,5 @@ if (isMain(import.meta.url)) {
     process.exit(1);
   }
 }
+
+if (isMain(import.meta.url)) void main();

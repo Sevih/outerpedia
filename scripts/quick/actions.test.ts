@@ -7252,7 +7252,7 @@ describe('addComics — écritures injectées', () => {
         calls.chain.push('collect');
         return { made: 4, skipped: 0 };
       },
-      pushEditorial: () => void calls.chain.push('editorial'),
+      pushEditorial: async () => void calls.chain.push('editorial'),
       pushAssets: async () => {
         calls.chain.push('assets');
         return { ok: true, error: '' };

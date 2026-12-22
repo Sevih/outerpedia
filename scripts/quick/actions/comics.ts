@@ -62,7 +62,7 @@ export interface ComicsDeps {
   /** Conversion webp et manifeste (`assets:collect-comics`). */
   collect: () => Promise<{ made: number; skipped: number }>;
   /** Sauvegarde des originaux (`editorial:push`). */
-  pushEditorial: () => void;
+  pushEditorial: () => Promise<void>;
   /** `assets:push` : le staging sur R2, puis la purge de l'edge. */
   pushAssets: () => Promise<{ ok: boolean; error: string }>;
   /** Repli committé réaligné sur le manifeste en ligne ; rend ce qu'il a fait. */
@@ -128,7 +128,7 @@ export async function addComics(
   j.done(`conversion webp : ${made.made} produites, ${made.skipped} déjà à jour.`);
 
   j.doing('sauvegarde des originaux sur R2 (editorial:push)');
-  deps.pushEditorial();
+  await deps.pushEditorial();
   j.done('originaux sauvegardés sur R2 (editorial:push).');
 
   j.doing('push R2 du staging, puis purge de l’edge — l’étape la plus lente');

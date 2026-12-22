@@ -9,7 +9,7 @@
  *
  * Prérequis : rclone — voir `ensureRclone` pour la commande d'installation.
  */
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { loadEnvLocal } from './env';
 
 export type R2Env = {
@@ -45,26 +45,40 @@ function ensureRclone(): void {
   }
 }
 
+/** L'environnement de rclone : les identifiants R2, aucun fichier de config. */
+const rcloneEnv = (env: R2Env): NodeJS.ProcessEnv => ({
+  ...process.env,
+  // Aucun fichier de config, par construction : tout arrive par les
+  // RCLONE_S3_* ci-dessous. Sans ce vide EXPLICITE, rclone cherche son
+  // rclone.conf inexistant et log un NOTICE à chaque appel.
+  RCLONE_CONFIG: '',
+  RCLONE_S3_PROVIDER: 'Cloudflare',
+  RCLONE_S3_ENDPOINT: env.R2_ENDPOINT,
+  RCLONE_S3_ACCESS_KEY_ID: env.R2_ACCESS_KEY_ID,
+  RCLONE_S3_SECRET_ACCESS_KEY: env.R2_SECRET_ACCESS_KEY,
+});
+
+const rcloneError = (code: number | null, args: string[]): Error =>
+  new Error(`rclone a échoué (code ${code ?? '?'}) : rclone ${args.join(' ')}`);
+
 /** `rclone <args>` avec les identifiants R2 en env. Lève si le code ≠ 0. */
 export function rclone(args: string[], env: R2Env = r2Env()): void {
   ensureRclone();
-  const res = spawnSync('rclone', args, {
-    stdio: 'inherit',
-    env: {
-      ...process.env,
-      // Aucun fichier de config, par construction : tout arrive par les
-      // RCLONE_S3_* ci-dessous. Sans ce vide EXPLICITE, rclone cherche son
-      // rclone.conf inexistant et log un NOTICE à chaque appel.
-      RCLONE_CONFIG: '',
-      RCLONE_S3_PROVIDER: 'Cloudflare',
-      RCLONE_S3_ENDPOINT: env.R2_ENDPOINT,
-      RCLONE_S3_ACCESS_KEY_ID: env.R2_ACCESS_KEY_ID,
-      RCLONE_S3_SECRET_ACCESS_KEY: env.R2_SECRET_ACCESS_KEY,
-    },
+  const res = spawnSync('rclone', args, { stdio: 'inherit', env: rcloneEnv(env) });
+  if (res.status !== 0) throw rcloneError(res.status, args);
+}
+
+/**
+ * Le même, sans bloquer le processus : un serveur (quick) l'appelle. Rejette si
+ * le code ≠ 0. Un transfert muet s'arrête de lui-même (`--timeout` de rclone).
+ */
+export function rcloneAsync(args: string[], env: R2Env = r2Env()): Promise<void> {
+  return new Promise((done, fail) => {
+    ensureRclone();
+    spawn('rclone', args, { stdio: 'inherit', env: rcloneEnv(env) })
+      .on('error', fail)
+      .on('close', (code) => (code === 0 ? done() : fail(rcloneError(code, args))));
   });
-  if (res.status !== 0) {
-    throw new Error(`rclone a échoué (code ${res.status ?? '?'}) : rclone ${args.join(' ')}`);
-  }
 }
 
 /** Options rclone communes aux transferts (jamais de listing du bucket entier). */
@@ -79,12 +93,21 @@ export function r2Copy(srcPrefix: string, destDir: string, extra: string[] = [])
 /**
  * Copie `<srcDir>` → `:s3:BUCKET/<destPrefix>` (dépôt d'artefacts).
  *
+ * Sans bloquer : quick l'appelle dans son serveur (ajout d'une BD).
+ *
  * `copy`, JAMAIS `sync` : on ne supprime rien à distance. Le miroir destructif
  * serait une arme braquée sur le pool — un push depuis une machine au pool
  * partiel effacerait le reste (cf. la synchro éditoriale, où les deux machines
  * divergent par construction).
  */
-export function r2Upload(srcDir: string, destPrefix: string, extra: string[] = []): void {
+export async function r2Upload(
+  srcDir: string,
+  destPrefix: string,
+  extra: string[] = [],
+): Promise<void> {
   const env = r2Env();
-  rclone(['copy', srcDir, `:s3:${env.R2_BUCKET}/${destPrefix}`, ...TRANSFER_OPTS, ...extra], env);
+  await rcloneAsync(
+    ['copy', srcDir, `:s3:${env.R2_BUCKET}/${destPrefix}`, ...TRANSFER_OPTS, ...extra],
+    env,
+  );
 }
