@@ -499,6 +499,20 @@ export const ENTRIES: GuideEntry[] = [
     },
   },
   {
+    source: 'auto',
+    category: 'base',
+    contentType: 'MYROOM',
+    // officialName: "My Room"
+    description: {
+      en: 'Private space where you invite heroes, place furniture and take photos, with daily stay missions',
+      jp: '仲間を招待し、家具の配置や写真撮影を楽しめるプライベート空間。毎日の滞在ミッションあり',
+      kr: '영웅을 초대해 가구를 배치하고 사진을 찍는 개인 공간, 매일 체류 미션 제공',
+      zh: '可邀请同伴、布置家具和拍照的私人空间，每日有停留任务',
+      fr: 'Espace privé où inviter des Héros, placer des meubles et prendre des photos, avec des missions de séjour quotidiennes',
+      es: 'Espacio privado donde invitar héroes, colocar muebles y hacer fotos, con misiones de estancia diarias',
+    },
+  },
+  {
     source: 'manual',
     category: 'base',
     slug: 'quirk',
