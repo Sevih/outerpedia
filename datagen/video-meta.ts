@@ -32,6 +32,9 @@ const CURATED_CHARACTERS = resolve('data/curated/characters.json');
 const OUTPUT = resolve('data/generated/video-meta.json');
 const API_URL = 'https://www.googleapis.com/youtube/v3/videos';
 
+/** Sans réponse au-delà, la chaîne s'arrête au lieu d'attendre indéfiniment. */
+const TIMEOUT_MS = 15_000;
+
 const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 
 export type VideoMeta = { uploadDate: string; title: string; author: string };
@@ -73,7 +76,7 @@ async function fetchMeta(ids: string[], key: string): Promise<Map<string, VideoM
   for (let i = 0; i < ids.length; i += 50) {
     const batch = ids.slice(i, i + 50);
     const url = `${API_URL}?part=snippet&id=${batch.join(',')}&key=${key}`;
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!res.ok) throw new Error(`YouTube API : HTTP ${res.status} — ${await res.text()}`);
     const json = (await res.json()) as {
       items?: Array<{

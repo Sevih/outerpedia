@@ -12,6 +12,7 @@ const FILES = [
   'src/lib/admin/youtube.ts',
   'scripts/quick/discord.ts',
   'src/lib/r2.ts',
+  'datagen/video-meta.ts',
 ];
 
 /** Le texte de chaque appel `fetch(…)` d'un fichier, parenthèses équilibrées. */
