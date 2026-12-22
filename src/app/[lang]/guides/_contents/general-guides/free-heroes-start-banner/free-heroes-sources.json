@@ -62,12 +62,12 @@
           "names": ["Alice", "Eliza", "Francesca", "Rhona", "Rin", "Saeran", "Valentine"],
           "pickType": "one",
           "reason": {
-            "en": "{I-I/3★ Hero Selection Ticket}. \n 1 for completing all 30 missions \n 1 for Season 1 Hardmode Adventure 10 clear.",
-            "jp": "{I-I/3★ Hero Selection Ticket}。 \n 30ミッション全クリアで1枚 \n シーズン1ハード冒険10クリアで1枚。",
-            "kr": "{I-I/3★ Hero Selection Ticket}. \n 30개 미션 전부 완료 시 1장 \n 시즌 1 하드 모험 10 클리어 시 1장.",
-            "zh": "{I-I/3★ Hero Selection Ticket}。 \n 完成全部30个任务获得1张 \n 通关第1季困难冒险10获得1张。",
-            "fr": "{I-I/3★ Hero Selection Ticket}. \n 1 en complétant les 30 missions \n 1 pour le clear de Season 1 Hardmode Adventure 10.",
-            "es": "{I-I/3★ Hero Selection Ticket}. \n 1 por completar las 30 misiones \n 1 por completar la Temporada 1 Aventura Modo difícil 10."
+            "en": "{I-I/3★ Hero Selection Ticket}. \n 1 for completing all 30 missions \n 1 for clearing Origin Story Season 1 Hard, Episode 10.",
+            "jp": "{I-I/3★ Hero Selection Ticket}。 \n 30ミッション全クリアで1枚 \n オリジンストーリー シーズン1 ハードのEP.10クリアで1枚。",
+            "kr": "{I-I/3★ Hero Selection Ticket}. \n 30개 미션 전부 완료 시 1장 \n 오리진 스토리 시즌 1 하드 EP.10 클리어 시 1장.",
+            "zh": "{I-I/3★ Hero Selection Ticket}。 \n 完成全部30个任务获得1张 \n 通关起源剧情第1季困难第10章获得1张。",
+            "fr": "{I-I/3★ Hero Selection Ticket}. \n 1 en complétant les 30 missions \n 1 pour le clear de l'Histoire d'origine saison 1 Difficile, épisode 10.",
+            "es": "{I-I/3★ Hero Selection Ticket}. \n 1 por completar las 30 misiones \n 1 por completar la Historia de Origen, temporada 1 Difícil, episodio 10."
           }
         }
       ]
@@ -86,12 +86,12 @@
           "names": ["Luna"],
           "pickType": "all",
           "reason": {
-            "en": "Clear Season 1 Normal Adventure 2-3.",
-            "jp": "シーズン1 ノーマル冒険2-3クリア。",
-            "kr": "시즌 1 노멀 모험 2-3 클리어.",
-            "zh": "通关第1季普通冒险2-3。",
-            "fr": "Terminez Season 1 Normal Adventure 2-3.",
-            "es": "Completa la Temporada 1 Aventura Normal 2-3."
+            "en": "Clear Story 2-3 (Normal).",
+            "jp": "ストーリー2-3（ノーマル）クリア。",
+            "kr": "스토리 2-3 (노말) 클리어.",
+            "zh": "通关剧情2-3（普通）。",
+            "fr": "Terminez Story 2-3 (Normal).",
+            "es": "Completa Historia 2-3 (Normal)."
           }
         }
       ]

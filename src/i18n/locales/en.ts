@@ -882,7 +882,7 @@ const en = {
     'hit chain not extracted from the game yet — this line cannot be computed',
   'page.guides.title': 'Outerplane Guides',
   'page.guides.description':
-    'Outerplane guides for adventure stages, boss fights, guild raids, world bosses, and beginner tips.',
+    'Outerplane guides for Origin Story stages, boss fights, guild raids, world bosses, and beginner tips.',
   'page.guides.category.meta_title': '{category} Guides — Outerplane',
   'page.guides.category.meta_title_bare': '{category} — Outerplane',
   'page.guides.category.meta_title_word': 'Guides',

@@ -31,7 +31,7 @@ const CATEGORY_LABEL: Record<string, string> = {
   'special-request': 'Special Request',
   'irregular-extermination': 'Irregular Extermination',
   'adventure-license': 'Adventure License',
-  adventure: 'Adventure',
+  adventure: 'Origin Story',
   'chaos-rift': 'Chaos Rift',
   'dimensional-singularity': 'Dimensional Singularity',
   'general-guides': 'General guides',

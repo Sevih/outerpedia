@@ -890,7 +890,7 @@ const es: Record<TranslationKey, string> = {
     'la cadena de golpes no se extrajo del juego — esta línea no se puede calcular',
   'page.guides.title': 'Guías de Outerplane',
   'page.guides.description':
-    'Guías de Outerplane para etapas de aventura, combates contra jefes, incursiones de gremio, jefes mundiales y consejos para principiantes.',
+    'Guías de Outerplane para etapas de la Historia de Origen, combates contra jefes, incursiones de gremio, jefes mundiales y consejos para principiantes.',
   'page.guides.category.meta_title': 'Guías de {category} — Outerplane',
   'page.guides.category.meta_title_bare': '{category} — Outerplane',
   'page.guides.category.meta_title_word': 'Guías',

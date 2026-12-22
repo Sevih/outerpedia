@@ -9,11 +9,11 @@
   },
   "description": {
     "en": "S4 Hard 5-10 Operation Icarus: Iota, Dark boss. She hits harder for every debuff on your team and resists damage above half Health. Mechanics and tips.",
-    "jp": "ストーリーS4ハード5-10「イカロス作戦」：闇属性のボス「イオータ」攻略。味方の弱体効果が多いほど火力が上がり、HP50%超では被ダメージが大きく減る。ギミックとコツ。",
-    "kr": "스토리 S4 하드 5-10 「이카루스 작전」: 암속성 보스 요타 공략. 아군의 약화 효과가 많을수록 강해지고, 체력 50% 초과 시 받는 피해가 크게 감소. 기믹과 팁.",
-    "zh": "主线S4困难5-10「伊卡洛斯行动」：暗属性Boss 佑妲攻略。我方减益越多她伤害越高，生命值高于50%时大幅减伤。机制与技巧。",
-    "fr": "S4 Difficile 5-10 Opération Icare : Iota, Boss Ténèbres. Chaque debuff sur votre équipe la renforce, et elle encaisse mieux au-dessus de 50% de PV. Mécaniques et astuces.",
-    "es": "S4 Difícil 5-10 Operación Ícaro: Iota, jefe de Oscuridad. Cada debuff en tu equipo la hace más fuerte y resiste más por encima del 50% de Vida. Mecánicas y consejos."
+    "jp": "オリジンストーリーS4ハード5-10「イカロス作戦」：闇属性のボス「イオータ」攻略。味方の弱体効果が多いほど火力が上がり、HP50%超では被ダメージが大きく減る。",
+    "kr": "오리진 스토리 S4 하드 5-10 「이카루스 작전」: 암속성 보스 요타 공략. 아군의 약화 효과가 많을수록 강해지고, 체력 50% 초과 시 받는 피해가 크게 감소. 기믹과 팁.",
+    "zh": "起源剧情S4困难5-10「伊卡洛斯行动」：暗属性Boss 佑妲攻略。我方减益越多她伤害越高，生命值高于50%时大幅减伤。机制与技巧。",
+    "fr": "S4 Difficile 5-10 Opération Icare : Iota, Boss Ténèbres. Chaque debuff sur votre équipe la renforce, et elle encaisse mieux au-dessus de 50% de PV. Astuces.",
+    "es": "S4 Difícil 5-10 Operación Ícaro: Iota, jefe de Oscuridad. Cada debuff en tu equipo la hace más fuerte y resiste más por encima del 50% de Vida. Consejos."
   },
   "icon": "T_DungeonArea_22",
   "author": "Sevih",

@@ -887,7 +887,7 @@ const fr: Record<TranslationKey, string> = {
     'chaîne de hits pas encore extraite du jeu — cette ligne ne peut pas être calculée',
   'page.guides.title': 'Guides Outerplane',
   'page.guides.description':
-    "Guides Outerplane pour les étapes d'aventure, les combats de Boss, les Raids de guilde, les Boss mondiaux et les conseils débutants.",
+    "Guides Outerplane pour les stages de l'Histoire d'origine, les combats de Boss, les Raids de guilde, les Boss mondiaux et les conseils débutants.",
   'page.guides.category.meta_title': 'Guides {category} — Outerplane',
   'page.guides.category.meta_title_bare': '{category} — Outerplane',
   'page.guides.category.meta_title_word': 'Guides',

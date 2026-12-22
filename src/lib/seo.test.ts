@@ -368,11 +368,12 @@ describe('guideCategoryTitle — gabarit des pages de catégorie', () => {
   });
 
   // Noms officiels trop longs pour le nom du site : il saute, comme pour tout
-  // titre qui déborde (« Projet d'extermination Irregular », 22/12).
+  // titre qui déborde (« Projet d'extermination Irregular », « オリジンストーリー », 22/12).
   const WITHOUT_SITE_NAME = new Set([
     'fr irregular-extermination',
     'es irregular-extermination',
     'jp irregular-extermination',
+    'jp adventure',
   ]);
 
   it.each(LANGS)(

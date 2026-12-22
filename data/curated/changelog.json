@@ -12,12 +12,12 @@
       "es": "S1 Muy difícil 10-5: Stella"
     },
     "content": {
-      "en": ["New Adventure guide for S1 Very Hard 10-5 : Stella."],
-      "jp": ["S1「ベリーハード」10-5の新しいアドベンチャーガイド：ステラ。"],
-      "kr": ["S1 ‘베리 하드’ 10-5 구간의 새로운 어드벤처 가이드: 스텔라."],
-      "zh": ["S1 极难 10-5 的新冒险指南：斯黛拉。"],
-      "fr": ["Nouveau guide d'aventure pour S1 Très difficile 10-5 : Stella."],
-      "es": ["Nueva guía de aventura para S1 Muy difícil 10-5: Stella."]
+      "en": ["New Origin Story guide for S1 Very Hard 10-5 : Stella."],
+      "jp": ["S1「ベリーハード」10-5の新しいオリジンストーリーガイド：ステラ。"],
+      "kr": ["S1 ‘베리 하드’ 10-5 구간의 새로운 오리진 스토리 가이드: 스텔라."],
+      "zh": ["S1 极难 10-5 的新起源剧情指南：斯黛拉。"],
+      "fr": ["Nouveau guide de l'Histoire d'origine pour S1 Très difficile 10-5 : Stella."],
+      "es": ["Nueva guía de la Historia de Origen para S1 Muy difícil 10-5: Stella."]
     },
     "link": {
       "kind": "guide",
@@ -72,10 +72,10 @@
       "kr": ["‘오리진 스토리’ 시즌 1 ‘베리 하드’ 난이도의 새로운 공략 가이드: 2-5부터 5-5까지."],
       "zh": ["《起源剧情》第一季“极难”难度的新攻略：2-5 至 5-5。"],
       "fr": [
-        "Nouveau guide d'aventure pour la saison 1 de « Origin Story » en mode Très difficile : du niveau 2-5 au niveau 5-5."
+        "Nouveaux guides « Très difficile » pour la saison 1 de l'Histoire d'origine : du niveau 2-5 au niveau 5-5."
       ],
       "es": [
-        "Nueva guía de aventuras para la temporada 1 de «Origin Story» en dificultad «Muy difícil»: de 2-5 a 5-5."
+        "Nuevas guías de dificultad «Muy difícil» para la temporada 1 de la Historia de Origen: de 2-5 a 5-5."
       ]
     },
     "link": {
@@ -4159,49 +4159,49 @@
     "date": "2025-05-26",
     "type": "update",
     "title": {
-      "en": "Adventure Guide Release",
-      "jp": "『アドベンチャー・ガイド』発売",
-      "kr": "어드벤처 가이드 출시",
-      "zh": "《冒险指南》发布",
-      "fr": "Sortie du guide d'aventure",
-      "es": "Lanzamiento de la Guía de Aventura"
+      "en": "Origin Story Guide Release",
+      "jp": "「オリジンストーリー」ガイド公開",
+      "kr": "오리진 스토리 가이드 출시",
+      "zh": "《起源剧情》指南发布",
+      "fr": "Sortie des guides de l'Histoire d'origine",
+      "es": "Lanzamiento de las guías de la Historia de Origen"
     },
     "content": {
       "en": [
         "Guides are grouped by season (S1, S2, S3...) and follow the in-game progression",
         "Spoiler-Free mode is enabled by default",
         "You can reveal boss names and details by disabling Spoiler-Free mode",
-        "Explore now: Adventure Guides"
+        "Explore now: Origin Story Guides"
       ],
       "jp": [
         "ガイドはシーズン（S1、S2、S3…）ごとに分類されており、ゲーム内の進行状況に沿って構成されています。",
         "「ネタバレ防止モード」はデフォルトで有効になっています",
         "「ネタバレ防止モード」をオフにすることで、ボスの名前や詳細情報を表示できます",
-        "今すぐチェック：アドベンチャーガイド"
+        "今すぐチェック：オリジンストーリーガイド"
       ],
       "kr": [
         "가이드는 시즌(S1, S2, S3...)별로 분류되어 있으며, 게임 내 진행 상황을 따릅니다.",
         "스포일러 차단 모드는 기본적으로 활성화되어 있습니다.",
         "‘스포일러 방지’ 모드를 해제하면 보스의 이름과 세부 정보를 확인할 수 있습니다.",
-        "지금 바로 살펴보세요: 모험 가이드"
+        "지금 바로 살펴보세요: 오리진 스토리 가이드"
       ],
       "zh": [
         "指南按赛季（S1、S2、S3……）分组，并遵循游戏内的进度",
         "默认启用“无剧透”模式",
         "您可以通过关闭“无剧透模式”来查看BOSS的名称和详细信息",
-        "立即探索：探险指南"
+        "立即探索：起源剧情指南"
       ],
       "fr": [
         "Les guides sont classés par saison (S1, S2, S3…) et suivent la progression dans le jeu.",
         "Le mode « sans spoilers » est activé par défaut",
         "Vous pouvez dévoiler les noms et les informations concernant les boss en désactivant le mode « Sans spoilers ».",
-        "Découvrez dès maintenant : Guides d'aventure"
+        "Découvrez dès maintenant : Guides de l'Histoire d'origine"
       ],
       "es": [
         "Las guías están agrupadas por temporada (S1, S2, S3...) y siguen la progresión del juego",
         "El modo Sin Spoilers está activado por defecto",
         "Puedes revelar los nombres y detalles de los jefes desactivando el modo Sin Spoilers",
-        "Explora ahora: Guías de Aventura"
+        "Explora ahora: Guías de la Historia de Origen"
       ]
     },
     "link": {

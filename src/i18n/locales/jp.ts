@@ -861,7 +861,7 @@ const jp: Record<TranslationKey, string> = {
     'ヒットチェーン未抽出のため、この行はまだ計算できません',
   'page.guides.title': 'アウタープレーン 攻略ガイド',
   'page.guides.description':
-    'アウタープレーン攻略ガイド。冒険ステージ、ボス戦、ギルド連合戦、ワールドボス、初心者向けのヒント。',
+    'アウタープレーン攻略ガイド。オリジンストーリーのステージ、ボス戦、ギルド連合戦、ワールドボス、初心者向けのヒント。',
   'page.guides.category.meta_title': '{category} 攻略ガイド — アウタープレーン',
   'page.guides.category.meta_title_bare': '{category} — アウタープレーン攻略',
   'page.guides.category.meta_title_word': 'ガイド',
