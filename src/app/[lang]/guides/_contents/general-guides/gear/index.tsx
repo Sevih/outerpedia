@@ -124,7 +124,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
     <ItemInline item={itemChipByName(name, lang)} size={size} color="text-content" />
   );
 
-  /** Tuiles de matériaux d'ascension (icônes namespace équipement). */
+  /** Tuiles de matériaux d'ascension et de relance (icônes d'items). */
   const matTiles = (mats: typeof axWeapon.activation.materials): ReactNode => (
     <span className="inline-flex flex-wrap items-center gap-2">
       {mats.map((mm) => (
@@ -132,7 +132,7 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
           <ItemInline
             item={{
               name: mm.name,
-              iconSrc: img.equipment(mm.icon),
+              iconSrc: img.item(mm.icon),
               grade: mm.grade,
               desc: mm.desc,
             }}
