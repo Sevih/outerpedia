@@ -19150,7 +19150,10 @@ describe('« Relancer quick » — le bouton de l’en-tête', () => {
     const asked: string[] = [];
     vi.stubGlobal('confirm', (q: string) => (asked.push(q), opts.yes ?? true));
     const lib = (await import(/* @vite-ignore */ resolve(UI, 'lib.js'))) as {
-      sections: { start: () => void };
+      sections: {
+        start: () => void;
+        register: (name: string, section: { dirty: () => boolean }) => void;
+      };
       relaunch: (o?: { every?: number; within?: number }) => Promise<boolean>;
     };
     lib.sections.start();
@@ -19161,6 +19164,8 @@ describe('« Relancer quick » — le bouton de l’en-tête', () => {
       reload,
       asked,
       button: () => el('restart'),
+      quit: el('quit'),
+      settle: () => new Promise((done) => setTimeout(done, 10)),
       log: () => el('log').textContent,
       state: () => el('journal').dataset.state,
     };
@@ -19189,6 +19194,36 @@ describe('« Relancer quick » — le bouton de l’en-tête', () => {
     expect(await out).toBe(true);
     expect(p.posted).toEqual(['/api/restart']);
     expect(p.reload).toHaveBeenCalledTimes(1);
+  });
+
+  it('« Quitter » demande d’abord, dit la saisie en attente ; refusé, rien ne part', async () => {
+    const p = await page({ yes: false, restart: { ok: true }, pings: [] });
+    p.quit.click();
+    await p.settle();
+    expect(p.asked[0]).toContain('Quitter quick ?');
+    expect(p.asked[0]).not.toContain('non enregistrés');
+    p.lib.sections.register('names', { dirty: () => true });
+    p.quit.click();
+    await p.settle();
+    expect(p.asked[1]).toContain('non enregistrés');
+    expect(p.posted).toEqual([]);
+  });
+
+  it('« Quitter » pendant un geste : le serveur refuse, la page reste utilisable', async () => {
+    const error = 'Arrêt refusé : un geste est en cours (/api/ranks) — attends sa fin.';
+    const p = await page({ restart: { ok: false, error }, status: 409, pings: [] });
+    p.quit.click();
+    await p.settle();
+    expect(p.posted).toEqual(['/api/quit']);
+    expect(p.log()).toContain(error);
+    expect(p.quit.disabled).toBe(false);
+  });
+
+  it('« Quitter » accepté : la page s’éteint', async () => {
+    const p = await page({ restart: { ok: true, log: ['Serveur arrêté'] }, pings: [] });
+    p.quit.click();
+    await p.settle();
+    expect(p.quit.disabled).toBe(true);
   });
 
   it('refusé par le serveur (un geste court) : le journal dit lequel, le bouton se rallume', async () => {

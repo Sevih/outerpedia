@@ -97,14 +97,39 @@ export interface Busy {
   restarting?: boolean;
 }
 
+/** Ce qui court, nommé : « git push, /api/ranks » ; vide au repos. */
+const running = (busy: Busy): string =>
+  [...(busy.patchJob === undefined ? [] : [busy.patchJob]), ...busy.gestures].join(', ');
+
 /** Le refus (409) d'une relance, ou `null` : rien ne court, elle peut partir. */
 export function restartRefusal(busy: Busy): { ok: false; error: string } | null {
   if (busy.restarting) return { ok: false, error: 'Relance déjà en cours.' };
-  const what = [...(busy.patchJob === undefined ? [] : [busy.patchJob]), ...busy.gestures];
-  if (!what.length) return null;
+  const what = running(busy);
+  if (!what) return null;
   return {
     ok: false,
-    error: `Relance refusée : un geste est en cours (${what.join(', ')}) — attends sa fin.`,
+    error: `Relance refusée : un geste est en cours (${what}) — attends sa fin.`,
+  };
+}
+
+/**
+ * La réponse de « Quitter », refusée dans les mêmes cas que la relance :
+ * sortir couperait un commit, un envoi ou une promotion en son milieu.
+ */
+export function quitAnswer(busy: Busy): {
+  status: 200 | 409;
+  body: { ok: boolean; error?: string; log?: string[] };
+  quit: boolean;
+} {
+  const what = running(busy);
+  const error = busy.restarting
+    ? 'Arrêt refusé : quick est en train de redémarrer.'
+    : what && `Arrêt refusé : un geste est en cours (${what}) — attends sa fin.`;
+  if (error) return { status: 409, body: { ok: false, error }, quit: false };
+  return {
+    status: 200,
+    body: { ok: true, log: ['Serveur arrêté — cet onglet peut être fermé.'] },
+    quit: true,
   };
 }
 

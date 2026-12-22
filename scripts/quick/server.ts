@@ -199,6 +199,7 @@ import {
   PORT_RETRY_MS,
   createGestures,
   portBusy,
+  quitAnswer,
   restartAnswer,
   restartQuick,
   takeRestartMark,
@@ -1441,8 +1442,15 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
   if (req.method === 'POST' && url.pathname === '/api/quit') {
     // Lancé par l'icône, l'outil n'a PAS de fenêtre : sans ce bouton, l'arrêter
     // demandait un `pkill` (et le motif évident tue le shell qui le tape).
-    // On répond d'abord, on coupe une fois la réponse partie.
-    json(res, { ok: true, log: ['Serveur arrêté — cet onglet peut être fermé.'] });
+    // Refusé (409) tant qu'un geste court, comme la relance. Sinon on répond
+    // d'abord, on coupe une fois la réponse partie.
+    const out = quitAnswer({
+      patchJob: runningPatchJob(),
+      gestures: gestures.running(),
+      restarting,
+    });
+    json(res, out.body, out.status);
+    if (!out.quit) return;
     res.on('finish', () => {
       server.close();
       process.exit(0);

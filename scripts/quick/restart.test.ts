@@ -7,6 +7,7 @@ import {
   RESTART_MARK,
   createGestures,
   portBusy,
+  quitAnswer,
   restartAnswer,
   restartCommand,
   restartQuick,
@@ -251,5 +252,20 @@ describe('« Relancer quick » — le nouveau quick', () => {
     expect(out.say).toBe(
       'quick : relance abandonnée — le port 4747 est toujours pris après 10 s. Un autre processus le tient ; arrête-le, puis relance quick.',
     );
+  });
+});
+
+describe('« Quitter » — la route', () => {
+  it('refuse (409) tant qu’un geste court, et le nomme', () => {
+    const out = quitAnswer({ patchJob: 'git push', gestures: ['/api/discord/send'] });
+    expect(out).toMatchObject({ status: 409, quit: false, body: { ok: false } });
+    expect(out.body.error).toBe(
+      'Arrêt refusé : un geste est en cours (git push, /api/discord/send) — attends sa fin.',
+    );
+  });
+
+  it('refuse pendant une relance, accepte au repos', () => {
+    expect(quitAnswer({ ...idle, restarting: true })).toMatchObject({ status: 409, quit: false });
+    expect(quitAnswer(idle)).toMatchObject({ status: 200, quit: true, body: { ok: true } });
   });
 });

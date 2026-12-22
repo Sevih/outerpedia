@@ -721,8 +721,15 @@ export const sections = {
     };
 
     // Arrêt : lancé par l'icône, l'outil n'a aucune fenêtre pour le faire.
+    // Confirmé d'abord ; refusé par le serveur (un geste court), la page reste.
     $('quit').onclick = async () => {
-      await post('/api/quit', {});
+      const dirty = [...registry.values()].some((s) => s.dirty?.());
+      const ask = `Quitter quick ? Le serveur s’arrête, rien ne s’enregistre plus d’ici.${
+        dirty ? '\n\nUne section a des changements non enregistrés : ils seront perdus.' : ''
+      }`;
+      if (!confirm(ask)) return;
+      const data = await post('/api/quit', {});
+      if (!data.ok) return;
       document.body.style.opacity = 0.5;
       for (const b of document.querySelectorAll('button')) b.disabled = true;
     };
