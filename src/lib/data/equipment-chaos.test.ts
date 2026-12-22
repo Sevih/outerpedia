@@ -206,9 +206,9 @@ describe('Chaos — fiche Module', () => {
       ]);
       expect(effects[0].desc, item.slug).toBe(opt.desc.en);
     }
-    // Aujourd'hui : Starter Module rang 6 (A), Modules Epic fixes rang 7 (B).
-    const starter = fixed.find((m) => m.grade === 'unique')!;
-    expect(letter(detail(starter.slug).moduleEffects![0].ranks[0].grade)).toBe('A');
+    // Modules Epic fixes : rang 7 (B). Le Starter Module tire son effet depuis 1.11.902.
+    const epic = fixed.find((m) => m.grade === 'rare')!;
+    expect(letter(detail(epic.slug).moduleEffects![0].ranks[0].grade)).toBe('B');
   });
 
   it('moduleEffectValue lit le premier segment coloré, sinon rend le texte', () => {
@@ -235,8 +235,10 @@ describe('onglets Chaos et gemmes de /equipment', () => {
     expect(lines).toContainEqual({ texts: ['ATK% 20%'] });
     const elem = lines.find((e) => e.elements && e.texts[0] === 'DMG UP% 40%')!;
     expect(elem.elements).toHaveLength(5);
-    const starter = rows.find((r) => r.slug === 'starter-reactor-ver-1-0')!;
-    expect(starter.effects.every((e) => !e.label && e.texts.length === 1)).toBe(true);
+    const fixedSlug = REACTORS.find((r) => r.fixed)!.slug;
+    const fixed = rows.find((r) => r.slug === fixedSlug)!;
+    expect(fixed.effects.length).toBeGreaterThan(0);
+    expect(fixed.effects.every((e) => !e.label && e.texts.length === 1)).toBe(true);
     // Module : le texte du jeu au rang le plus fort, sans étiquette de rang ni plage.
     const moduleLines = rows.slice(nR).flatMap((r) => r.effects);
     expect(moduleLines.every((e) => !e.label && e.texts.length === 1)).toBe(true);

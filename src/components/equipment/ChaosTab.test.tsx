@@ -165,7 +165,7 @@ describe('fiches Chaos', () => {
   });
 
   it('Reactor à lignes fixes : UNE section « Fixed », pas de tableau, la lettre et la valeur', () => {
-    const r = getChaosReactors().find((x) => x.slug === 'starter-reactor-ver-1-0')!;
+    const r = getChaosReactors().find((x) => x.fixed)!;
     const html = detailHtml(r.slug);
     expect(count(html, '<table')).toBe(0);
     expect(count(html, '<section')).toBe(1);
