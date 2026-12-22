@@ -5,6 +5,7 @@ import { lRec } from '@/lib/i18n/localize';
 import { createPageMetadata, buildItemListJsonLd, buildUrl } from '@/lib/seo';
 import JsonLd from '@/components/seo/JsonLd';
 import { EquipmentBrowser, type BrowserLabels } from '@/components/equipment/EquipmentBrowser';
+import { EquipmentIndex } from '@/components/equipment/EquipmentIndex';
 import type { EERow, EffectLine, GearRow, RowSource, SetRow } from '@/components/equipment/cards';
 import {
   getAmuletFamilies,
@@ -299,6 +300,18 @@ export default async function EquipmentPage({ params }: { params: Promise<{ lang
         chaos={chaos}
         gems={gems}
         labels={labels}
+      />
+      <EquipmentIndex
+        lang={lang}
+        title={t('equip.index')}
+        groups={[
+          { label: labels.tabs.weapons, items: weapons },
+          { label: labels.tabs.amulets, items: amulets },
+          { label: labels.tabs.sets, items: sets },
+          { label: labels.tabs.talismans, items: talismans },
+          { label: labels.tabs.ee, items: ee },
+          { label: labels.tabs.chaos, items: chaos },
+        ]}
       />
     </div>
   );

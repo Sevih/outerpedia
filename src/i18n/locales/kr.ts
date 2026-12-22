@@ -90,6 +90,7 @@ const kr: Record<TranslationKey, string> = {
   'page.equipment.kind.ee': '전용장비',
   'page.equipment.kind.reactor': '카오스 리액터',
   'page.equipment.kind.module': '카오스 모듈',
+  'equip.index': '전체 장비 목록',
   'equip.tab.weapons': '무기',
   'equip.tab.accessories': '악세서리',
   'equip.tab.sets': '세트',

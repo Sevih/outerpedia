@@ -92,6 +92,7 @@ const es: Record<TranslationKey, string> = {
   'page.equipment.kind.ee': 'Equipo Exclusivo',
   'page.equipment.kind.reactor': 'Reactor del Caos',
   'page.equipment.kind.module': 'Módulo del Caos',
+  'equip.index': 'Lista de todo el equipo',
   'equip.tab.weapons': 'Armas',
   'equip.tab.accessories': 'Accesorios',
   'equip.tab.sets': 'Conjuntos de Armadura',

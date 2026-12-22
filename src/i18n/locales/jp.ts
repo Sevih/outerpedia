@@ -91,6 +91,7 @@ const jp: Record<TranslationKey, string> = {
   'page.equipment.kind.ee': '専用装備',
   'page.equipment.kind.reactor': 'カオスリアクター',
   'page.equipment.kind.module': 'カオスモジュール',
+  'equip.index': '全装備一覧',
   'equip.tab.weapons': '武器',
   'equip.tab.accessories': 'アクセサリー',
   'equip.tab.sets': 'セット',

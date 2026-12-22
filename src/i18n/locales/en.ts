@@ -100,6 +100,7 @@ const en = {
   'page.equipment.kind.ee': 'Exclusive Equipment',
   'page.equipment.kind.reactor': 'Chaos Reactor',
   'page.equipment.kind.module': 'Chaos Module',
+  'equip.index': 'List of all equipment',
   'equip.tab.weapons': 'Weapons',
   'equip.tab.accessories': 'Accessories',
   'equip.tab.sets': 'Armor Sets',
