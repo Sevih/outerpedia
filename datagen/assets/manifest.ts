@@ -312,8 +312,28 @@ export function characterAssetRequests(
       },
     );
   }
-  // Full arts des skins (modèles de costume dont le rendu existe — flag `art`).
+  // Full arts des skins (modèles de costume dont le rendu existe — flag `art`),
+  // et le visage PROPRE du costume : le tier list maker l'affiche par `model`,
+  // alors que la boucle ci-dessus suit l'emprunt de la table. Les deux
+  // divergent pour Cheeky Moon Bunny Luna (2030119 → visage de 2020120), dont
+  // le jeu livre pourtant un `CT_`. Clés dédupliquées par le manifest.
   for (const cos of (c.costumes as Record<string, unknown>[] | undefined) ?? []) {
+    const model = String(cos.model ?? '0');
+    if (model !== '0' && model !== id)
+      out.push(
+        {
+          kind: 'image',
+          key: `images/characters/portrait/CT_${model}.webp`,
+          candidates: [`CT_${model}`],
+          domain: 'characters',
+        },
+        {
+          kind: 'face-icon',
+          key: `images/characters/faceicon/FI_${model}.webp`,
+          id: model,
+          domain: 'characters',
+        },
+      );
     const models = [
       cos.art ? String(cos.model) : null,
       cos.fusionArt ? String(cos.fusionModel) : null,
@@ -717,17 +737,20 @@ export function buildAssetManifest(): AssetRequest[] {
         candidates: [`TI_Slot_${frame}`],
         domain: 'ui',
       });
-    // Matériaux d'ascension Singularity (coûts de la page détail).
+    // Matériaux d'ascension Singularity (coûts de la page détail), relance comprise
+    // (guide Gear).
     {
       const enh = load('equipment/enhance.json') as unknown as {
         singularity: {
           activation: { materials: { icon: string }[] };
           steps: { materials: { icon: string }[] }[];
+          reroll: { materials: { icon: string }[] };
         };
       };
       for (const m of [
         ...enh.singularity.activation.materials,
         ...enh.singularity.steps.flatMap((s) => s.materials),
+        ...enh.singularity.reroll.materials,
       ])
         pushAll(equipmentIconRequests(m.icon));
     }
@@ -1328,6 +1351,10 @@ export function buildAssetManifest(): AssetRequest[] {
       { icon?: string } | undefined
     >;
     for (const g of guides) {
+      // Guild raid sans `bossId` : son boss de phase 2, dérivé, est sa carte de
+      // partage et sa vignette de journal (`guideBossMonster`) — PNG compris.
+      const shared = g.bossId ? undefined : guideBossMonster(g);
+      if (shared) pushAll(monsterAssetRequests(shared, { domain: 'guides', png: true }));
       if (!g.bossId) continue;
       const m = monsters[g.bossId];
       if (!m) continue;

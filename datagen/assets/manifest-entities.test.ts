@@ -15,7 +15,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { listGuides, readGuideVersionFile } from '../../src/lib/data/guides';
+import { guideBossMonster, listGuides, readGuideVersionFile } from '../../src/lib/data/guides';
 import { tablesStamp } from '../lib/tables';
 import { buildAssetManifest, equipmentAssetRequests, monsterAssetRequests } from './manifest';
 
@@ -121,6 +121,10 @@ function monsterKeysBefore(): Set<string> {
     groupMonsters.set(d.group, set);
   }
   for (const g of listGuides()) {
+    // Guild raid sans `bossId` : le boss dérivé porte la carte de partage.
+    const shared = g.bossId ? undefined : guideBossMonster(g);
+    if (shared?.icon && !shared.icon.startsWith('2'))
+      for (const ext of ['webp', 'png']) keys.add(`images/ui/boss/MT_${shared.icon}.${ext}`);
     const boss = g.bossId ? monsters[g.bossId] : undefined;
     if (boss?.icon && !boss.icon.startsWith('2')) {
       keys.add(`images/ui/boss/MT_${boss.icon}.webp`);
@@ -221,11 +225,13 @@ function equipmentKeysBefore(): Set<string> {
     singularity: {
       activation: { materials: { icon: string }[] };
       steps: { materials: { icon: string }[] }[];
+      reroll: { materials: { icon: string }[] };
     };
   };
   for (const m of [
     ...enhance.singularity.activation.materials,
     ...enhance.singularity.steps.flatMap((s) => s.materials),
+    ...enhance.singularity.reroll.materials,
   ])
     webp(m.icon);
 
@@ -252,6 +258,17 @@ describe.skipIf(!HAS_GAME_TABLES)('manifest global — clés par entité inchang
       expect(sorted(actual)).toEqual(sorted(monsterKeysBefore()));
     },
   );
+
+  it('visages des costumes : celui de chaque `model`, que le tier list maker affiche', () => {
+    // 22/12/2026 : FI_2030119 en 404, la table prête à ce costume le visage de 2020120.
+    const keys = new Set(manifestKeys());
+    const missing = Object.values(load('characters.json')).flatMap((c) =>
+      ((c.costumes as { model?: string }[] | undefined) ?? [])
+        .map((cos) => String(cos.model ?? '0'))
+        .filter((m) => m !== '0' && !keys.has(`images/characters/faceicon/FI_${m}.webp`)),
+    );
+    expect(missing).toEqual([]);
+  });
 
   it('tuiles et icônes de passifs `images/equipment/*` : la liste d’avant l’extraction', () => {
     const actual = manifestKeys().filter((k) => k.startsWith('images/equipment/'));
