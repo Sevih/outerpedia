@@ -1892,18 +1892,29 @@ export function buildSolver(inputs: {
   const withoutBestSkill: string[] = [];
   // kitPen / eePen : PEN posée au lancement, cf. solver-launch-pen.ts.
   const effects = buildEffectGlossary();
+  const tooltipGroups = new Map(
+    loadTable('ToolTipGroupTemplet').map((g) => [g.ID, splitCsv(g.ToolTipMember)]),
+  );
+  const nameOf = (id: string): string | undefined =>
+    (effects.effects.get(id) ?? effects.effects.get(effects.byTooltip.get(id) ?? ''))?.name.en;
   const penTables = {
     buffs: kitTables.buffs,
     groups: kitTables.groups,
+    // `id` = `BuffConditionValue`, un GROUPE : son numéro peut être aussi celui d'un
+    // effet sans rapport (51 = Fierce Offensive de Notia, pas l'effet 51).
     effectName: (id: string): string => {
-      const effect =
-        effects.effects.get(id) ?? effects.effects.get(effects.byTooltip.get(id) ?? '');
-      if (!effect?.name.en) throw new Error(`solver : effet ${id} sans nom`);
-      return effect.name.en;
+      const members = tooltipGroups.get(id);
+      if (!members || members.includes(id)) {
+        const name = nameOf(id);
+        if (name) return name;
+      } else {
+        const names = new Set(members.map(nameOf));
+        const [name] = names;
+        if (names.size === 1 && name) return name;
+      }
+      throw new Error(`solver : effet ${id} sans nom`);
     },
-    tooltipGroups: new Map(
-      loadTable('ToolTipGroupTemplet').map((g) => [g.ID, splitCsv(g.ToolTipMember)]),
-    ),
+    tooltipGroups,
   };
   // ---- gear-effects : effets uniques d'armes et d'accessoires (ajout 20/12/2026) ----
   emit('gear-effects.json', buildGearEffects(itemTemplet, specialOptRows, penTables));
