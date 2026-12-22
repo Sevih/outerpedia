@@ -15,6 +15,10 @@
  * Incrémental : on ré-ancre par langue sur le post le plus récent qu'on a déjà,
  * et on filtre sur `modified_after` (le site ré-édite d'anciens posts).
  *
+ * Une langue en échec n'écrit rien pour elle, les autres sont écrites ; le script
+ * sort alors en code 1. Une image ratée garde son URL d'origine et est reprise
+ * au tour suivant (`news-run.ts`).
+ *
  * Auto-commit : si `posts.json`/`buff-events.json` changent, ils sont committés
  * (message « news », chemins explicites) — plus de commit manuel à chaque scrape.
  */
@@ -28,6 +32,7 @@ import * as cheerio from 'cheerio';
 import sharp from 'sharp';
 import { sanitize, sanitizeHtml } from './patch-notes-sanitize';
 import { fetchRetry, PATIENT_RETRY } from './fetch-retry';
+import { currentImageUrl, mergePosts, retryRemoteImages, runLanguages } from './news-run';
 
 const WP_API = 'https://annoucements.outerplane.major7.kr/wp-json/wp/v2/posts';
 const USER_AGENT = 'Outerpedia/1.0 (https://outerpedia.com; community wiki)';
@@ -163,11 +168,22 @@ function deriveBuffEvents(posts: PatchNotePost[]): BuffScheduleEntry[] {
 
 const FETCH_OPTS: RequestInit = { headers: { 'User-Agent': USER_AGENT } };
 
+type Retry = { attempts: number; delaysMs: number[] };
+
 /** Une image ratée est tolérée (`resolveImage` rend null) : peu d'essais, sinon une panne coûte des minutes par image. */
-const IMAGE_RETRY = { attempts: 3, delaysMs: [2_000, 5_000] };
+const IMAGE_RETRY: Retry = { attempts: 3, delaysMs: [2_000, 5_000] };
+
+/** Reprise des images des tours passés : un essai, le tour suivant recommencera. */
+const BACKLOG_RETRY: Retry = { attempts: 1, delaysMs: [] };
+
+/** Images des tours passés demandées par tour : au-delà, le serveur coupe les connexions. */
+const BACKLOG_MAX = 5;
+
+/** Une langue vient d'épuiser `PATIENT_RETRY` : les suivantes n'attendent plus autant. */
+const AFTER_FAILURE_RETRY: Retry = { attempts: 3, delaysMs: [2_000, 5_000] };
 
 /** Le serveur d'annonces est parfois lent à accepter la connexion (cf. `fetch-retry.ts`). */
-const getWithRetry = (url: string, retry: { attempts: number; delaysMs: number[] }) =>
+const getWithRetry = (url: string, retry: Retry) =>
   fetchRetry(url, FETCH_OPTS, {
     ...retry,
     onRetry: ({ attempt, reason }) =>
@@ -177,8 +193,8 @@ const getWithRetry = (url: string, retry: { attempts: number; delaysMs: number[]
       ),
   });
 
-async function fetchJSON<T>(url: string): Promise<T> {
-  const res = await getWithRetry(url, PATIENT_RETRY);
+async function fetchJSON<T>(url: string, retry: Retry): Promise<T> {
+  const res = await getWithRetry(url, retry);
   if (!res.ok) {
     // Statut porté par l'erreur : la pagination s'arrête sur le 400 de WP,
     // toute autre erreur doit remonter (cf. boucle de scrape).
@@ -196,21 +212,20 @@ const urlToKey = new Map<string, string>();
  * Télécharge une image, la convertit en WebP, et renvoie sa clé
  * CONTENT-ADDRESSED = hash des OCTETS webp. Deux URLs différentes pointant le
  * MÊME visuel (image ré-uploadée sur WP) produisent le même webp → la même clé
- * → stockée UNE seule fois. Renvoie null en cas d'échec (fetch/format).
+ * → stockée UNE seule fois. Jette en cas d'échec (fetch/statut/format).
  */
-async function resolveImage(url: string): Promise<{ key: string; downloaded: boolean } | null> {
+async function fetchImage(
+  src: string,
+  retry: Retry,
+): Promise<{ key: string; downloaded: boolean }> {
+  const url = currentImageUrl(src);
   const cached = urlToKey.get(url);
   if (cached) return { key: cached, downloaded: false };
-  let webp: Buffer;
-  try {
-    const res = await getWithRetry(url, IMAGE_RETRY);
-    if (!res.ok) return null;
-    const input = Buffer.from(await res.arrayBuffer());
-    // `animated` préserve les GIF animés.
-    webp = await sharp(input, { animated: true }).webp({ quality: 90 }).toBuffer();
-  } catch {
-    return null;
-  }
+  const res = await getWithRetry(url, retry);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const input = Buffer.from(await res.arrayBuffer());
+  // `animated` préserve les GIF animés.
+  const webp = await sharp(input, { animated: true }).webp({ quality: 90 }).toBuffer();
   const key = createHash('sha1').update(webp).digest('hex').slice(0, 16) + '.webp';
   const dest = join(IMG_DIR, key);
   let downloaded = false;
@@ -220,6 +235,18 @@ async function resolveImage(url: string): Promise<{ key: string; downloaded: boo
   }
   urlToKey.set(url, key);
   return { key, downloaded };
+}
+
+/** `fetchImage` pour un post en cours : un échec rend null, l'URL d'origine reste et sera reprise. */
+async function resolveImage(url: string): Promise<{ key: string; downloaded: boolean } | null> {
+  try {
+    return await fetchImage(url, IMAGE_RETRY);
+  } catch (e) {
+    console.warn(
+      `  ✗ image à reprendre au prochain tour : ${url} (${e instanceof Error ? e.message : e})`,
+    );
+    return null;
+  }
 }
 
 function resolveType(categoryIds: number[]): string {
@@ -338,6 +365,7 @@ async function main(): Promise<void> {
     /* premier run */
   }
 
+  const original = existing.posts;
   const forceSinceArg = process.argv.find((a) => a.startsWith('--force-since='));
   if (forceSinceArg) {
     const sinceDate = forceSinceArg.split('=')[1];
@@ -349,11 +377,13 @@ async function main(): Promise<void> {
   }
 
   const byId = new Map<number, PatchNotePost>(existing.posts.map((p) => [p.id, p]));
-  let newCount = 0;
-  let updatedCount = 0;
   let imgCount = 0;
 
-  for (const { lang, parentCategoryId } of LANGUAGES) {
+  const scrapeLang = async (lang: string, afterFailure: boolean) => {
+    const parentCategoryId = LANGUAGES.find((l) => l.lang === lang)!.parentCategoryId;
+    const scraped = new Map<number, PatchNotePost>();
+    let newCount = 0;
+    let updatedCount = 0;
     const perPage = DEV_LIMIT || 100;
     const newestForLang = existing.posts
       .filter((p) => p.lang === lang)
@@ -372,18 +402,18 @@ async function main(): Promise<void> {
       let posts: WPPost[];
       try {
         if (page > 1 || lang !== 'en') await sleep(DELAY_API);
-        posts = await fetchJSON<WPPost[]>(url);
+        posts = await fetchJSON<WPPost[]>(url, afterFailure ? AFTER_FAILURE_RETRY : PATIENT_RETRY);
       } catch (e) {
         // Le 400 de WP = page au-delà de la dernière : fin de pagination
         // normale, langue suivante. TOUT le reste (réseau coupé, 500, DNS)
-        // doit faire échouer le run — un exit 0 avec « 0 new » ferait croire
-        // à dev-refresh que les news sont à jour.
+        // fait échouer la langue, donc le run (exit 1) — un exit 0 avec
+        // « 0 new » ferait croire à dev-refresh que les news sont à jour.
         if ((e as { status?: number }).status === 400) break;
         throw e;
       }
 
       for (const post of posts) {
-        const known = byId.get(post.id);
+        const known = scraped.get(post.id) ?? byId.get(post.id);
         if (known && known.modified === post.modified) continue;
         const type = resolveType(post.categories);
         if (type === 'media') continue;
@@ -391,7 +421,7 @@ async function main(): Promise<void> {
         const { html, downloads } = await processContent(post.content.rendered);
         imgCount += downloads;
 
-        byId.set(post.id, {
+        scraped.set(post.id, {
           id: post.id,
           date: post.date.split('T')[0],
           modified: post.modified,
@@ -419,9 +449,43 @@ async function main(): Promise<void> {
       if (posts.length < perPage || oldestMs < cutoffMs || DEV_LIMIT > 0) hasMore = false;
       else page++;
     }
-  }
+    return { posts: [...scraped.values()], newCount, updatedCount };
+  };
+  const { done, failed } = await runLanguages(
+    LANGUAGES.map((l) => l.lang),
+    scrapeLang,
+  );
+  const scrapedPosts = done.flatMap((d) => d.posts);
+  const newCount = done.reduce((n, d) => n + d.newCount, 0);
+  const updatedCount = done.reduce((n, d) => n + d.updatedCount, 0);
 
-  const allPosts = [...byId.values()].sort((a, b) => b.date.localeCompare(a.date));
+  const allPosts = mergePosts(
+    original,
+    existing.posts,
+    scrapedPosts,
+    new Set(failed.map((f) => f.lang)),
+  ).sort((a, b) => b.date.localeCompare(a.date));
+
+  // Ordre tiré au sort : cinq images mortes ne prennent pas la place des autres à chaque tour.
+  const shuffled = allPosts
+    .map((post) => ({ post, rank: Math.random() }))
+    .sort((a, b) => a.rank - b.rank)
+    .map(({ post }) => post);
+  const images = await retryRemoteImages(
+    shuffled,
+    new Set(scrapedPosts.map((p) => p.id)),
+    async (url) => {
+      const { key, downloaded } = await fetchImage(url, BACKLOG_RETRY);
+      if (downloaded) imgCount++;
+      await sleep(DELAY_IMAGE);
+      return `/images/patch-notes/${key}`;
+    },
+    BACKLOG_MAX,
+  );
+  if (images.recovered || images.remaining)
+    console.log(
+      `[getNews] images des tours passés : ${images.recovered} reprise(s), ${images.remaining} encore à reprendre`,
+    );
   // Le corpus déjà committé passe par la même règle : une règle ajoutée
   // s'applique au passé, pas seulement aux prochains posts.
   let sanitized = 0;
@@ -449,6 +513,19 @@ async function main(): Promise<void> {
   // Auto-commit des fichiers committés modifiés (posts/buff-events) : plus besoin
   // de le faire à la main après chaque scrape. Best-effort, chemins explicites.
   commitPatchNotes(changed);
+
+  if (failed.length) {
+    for (const { lang, error } of failed) console.error(`[getNews] ${lang} :`, error);
+    console.error(
+      `[getNews] ÉCHEC pour ${failed.map((f) => f.lang).join(', ')} : posts inchangés, repris au prochain tour. ` +
+        `Langues à jour : ${
+          LANGUAGES.map((l) => l.lang)
+            .filter((l) => !failed.some((f) => f.lang === l))
+            .join(', ') || 'aucune'
+        }.`,
+    );
+    process.exitCode = 1;
+  }
 }
 
 main().catch((e) => {
