@@ -44,3 +44,6 @@ export const TeamPlannerBrowser = dynamic(() =>
 export const TierListMakerBrowser = dynamic(() =>
   import('./tier-list-maker/TierListMakerBrowser').then((m) => m.TierListMakerBrowser),
 );
+export const WallpapersGallery = dynamic(() =>
+  import('./wallpapers/WallpapersGallery').then((m) => m.WallpapersGallery),
+);

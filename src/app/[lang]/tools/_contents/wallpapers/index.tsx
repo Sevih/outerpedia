@@ -3,7 +3,7 @@ import type { Lang } from '@/lib/i18n/config';
 import { getWallpapers } from '@/lib/data/wallpapers';
 import { getGameVersion } from '@/lib/data/game-version';
 import { wallpaperTabs } from './tabs';
-import { WallpapersGallery } from './WallpapersGallery';
+import { WallpapersGallery } from '../lazy';
 
 /** Ordre d'affichage des catégories (Emotes, émoticônes de chat, en dernier). */
 const CATEGORY_ORDER = [
