@@ -8237,7 +8237,7 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
       write(
         work,
         'datagen/assets/pushed.json',
-        '{"images/patch-notes/connue.webp":"x","images/patch-notes/neuve.webp":"y"}\n',
+        '{"images/patch-notes/connue.webp":"x","images/patch-notes/neuve.webp":"y","images/ui/a.webp":"z"}\n',
       );
       return { ok: true, error: '' };
     });
@@ -8246,7 +8246,7 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
       ok: true,
       log: [
         'attention : 1 image(s) de notes de patch ni sur R2 ni sur ce poste — elles manqueront en ligne.',
-        '1 image(s) de notes de patch sur R2.',
+        'parti sur R2 : images/patch-notes 1, images/ui 1.',
         'poussé — la CI build et déploie.',
       ],
     });

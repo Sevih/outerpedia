@@ -618,6 +618,21 @@ export function commitPaths(
 const NEWS_PATH = 'data/patch-notes/posts.json';
 const PUSHED_PATH = 'datagen/assets/pushed.json';
 
+/** Ce que R2 porte d'après le dernier envoi : clé → empreinte. */
+const pushedAssets = (cwd?: string): Record<string, string> =>
+  readCuratedJson<Record<string, string>>(resolve(cwd ?? '.', PUSHED_PATH)) ?? {};
+
+/** Ce qu'un envoi a mis sur R2, par dossier : `images/patch-notes 3, images/ui/skills 1`. */
+function sentByFolder(before: Record<string, string>, after: Record<string, string>): string {
+  const count = new Map<string, number>();
+  for (const [key, hash] of Object.entries(after)) {
+    if (before[key] === hash) continue;
+    const folder = key.slice(0, Math.max(key.lastIndexOf('/'), 0)) || key;
+    count.set(folder, (count.get(folder) ?? 0) + 1);
+  }
+  return [...count].map(([folder, n]) => `${folder} ${n}`).join(', ');
+}
+
 /**
  * Les images de notes de patch que les commits en attente AJOUTENT et que R2 n'a
  * pas : `getNews` les laisse dans le staging, seul `assets:push` les envoie.
@@ -630,7 +645,7 @@ function unsentNewsImages(cwd?: string): { here: string[]; lost: string[] } {
   if (git(['diff', '--quiet', '@{u}', 'HEAD', '--', NEWS_PATH], cwd).ok) return none;
   const online = new Set(keys('@{u}'));
   const root = cwd ?? '.';
-  const sent = readCuratedJson<Record<string, string>>(resolve(root, PUSHED_PATH)) ?? {};
+  const sent = pushedAssets(cwd);
   const missing = [...new Set(keys('HEAD'))].filter((k) => !online.has(k) && !(k in sent));
   const local = (k: string): boolean => existsSync(resolve(root, '.assets-staging', k));
   return { here: missing.filter(local), lost: missing.filter((k) => !local(k)) };
@@ -663,7 +678,8 @@ const PULL_FIRST = 'Corriger avec `git pull --rebase` puis « Pousser » de nouv
  *
  * Les images AVANT le texte : des notes de patch en attente dont les images ne
  * sont que dans le staging seraient en ligne avec des 404. Elles partent d'abord
- * (`assets:push`, incrémental), et leur envoi raté arrête le push.
+ * (`assets:push`, incrémental), et leur envoi raté arrête le push. `assets:push`
+ * envoie TOUT le neuf du staging, pas ces seules images : le journal dit quoi.
  *
  * Asynchrone et bornée (`runCommand`) : la page et les autres gestes vivent
  * pendant la minute du typecheck, et un git muet ne tient pas quick indéfiniment.
@@ -698,7 +714,10 @@ export async function pushMain(
       `attention : ${images.lost.length} image(s) de notes de patch ni sur R2 ni sur ce poste — elles manqueront en ligne.`,
     );
   if (images.here.length) {
-    j.doing(`envoi de ${images.here.length} image(s) de notes de patch sur R2`);
+    j.doing(
+      `envoi du staging sur R2 : ${images.here.length} image(s) de notes de patch, et tout ce qui y attend`,
+    );
+    const before = pushedAssets(cwd);
     const push = await sendAssets();
     if (!push.ok)
       return {
@@ -715,7 +734,7 @@ export async function pushMain(
       cwd,
     );
     if (!commit.ok) return { ok: false, log: [...j.lines, ...commit.log] };
-    j.done(`${images.here.length} image(s) de notes de patch sur R2.`);
+    j.done(`parti sur R2 : ${sentByFolder(before, pushedAssets(cwd)) || 'rien de neuf'}.`);
   }
 
   const dataOnly = git(['diff', '--name-only', '@{u}..HEAD'], cwd)
