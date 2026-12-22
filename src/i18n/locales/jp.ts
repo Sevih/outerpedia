@@ -1359,7 +1359,7 @@ const jp: Record<TranslationKey, string> = {
   'page.character.gear.verdict.calc_note':
     '★6装備のリフォージ1ティックあたり。Lv.{level}の基礎値 = ステータス＋進化{awak} — 装備中のギア・超越・バフは結果に影響しない。',
   'page.character.gear.verdict.calc_breakeven': '基礎値が {list} を超えると%が有利。',
-  'page.character.gear.verdict.calc_awak': '＋ギアス',
+  'page.character.gear.verdict.calc_awak': '＋ギフト',
   'page.character.gear.verdict.pct_wins': '%の方が1ティックあたり多い',
   'page.character.gear.verdict.flat_wins': '固定値の方が1ティックあたり多い',
   'page.character.gear.verdict.close': '差は{margin}%未満 — どちらでも可',
@@ -1372,7 +1372,7 @@ const jp: Record<TranslationKey, string> = {
   'page.character.stats.no_data': 'ステータスデータなし',
   'page.character.stats.limit_break_cost': '限界突破コスト',
   'page.character.stats.codex': '図鑑',
-  'page.character.stats.quirks': 'ギアス',
+  'page.character.stats.quirks': 'ギフト',
   'page.character.stats.passives_note':
     '超越やスキルのパッシブなど、常時のステータスボーナスを含みます。',
 

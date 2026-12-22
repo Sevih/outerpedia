@@ -1345,7 +1345,7 @@ const kr: Record<TranslationKey, string> = {
   'page.character.gear.verdict.calc_note':
     '6★ 장비 리포지 1틱 기준. Lv.{level} 기본값 = 스탯 + 진화{awak} — 착용 장비·초월·버프는 결과에 영향이 없습니다.',
   'page.character.gear.verdict.calc_breakeven': '기본값이 {list} 이상이면 %가 유리합니다.',
-  'page.character.gear.verdict.calc_awak': ' + 기아스',
+  'page.character.gear.verdict.calc_awak': ' + 기프트',
   'page.character.gear.verdict.pct_wins': '%가 틱당 더 많이 오릅니다',
   'page.character.gear.verdict.flat_wins': '고정값이 틱당 더 많이 오릅니다',
   'page.character.gear.verdict.close': '차이가 {margin}% 미만 — 둘 다 무방',
@@ -1358,7 +1358,7 @@ const kr: Record<TranslationKey, string> = {
   'page.character.stats.no_data': '스탯 데이터 없음',
   'page.character.stats.limit_break_cost': '한계 돌파 비용',
   'page.character.stats.codex': '도감',
-  'page.character.stats.quirks': '기아스',
+  'page.character.stats.quirks': '기프트',
   'page.character.stats.passives_note': '초월이나 스킬 패시브 같은 상시 스탯 보너스가 포함됩니다.',
 
   // Monad Gate
