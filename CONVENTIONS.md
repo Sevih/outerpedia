@@ -111,9 +111,11 @@ l'entrée DONE ne cite pas le hash du commit, inconnu au moment de l'écrire.
   chaque langue (celui que `BossPanel` et le `<title>` affichent déjà via
   `monsters.json`), jamais l'anglais recopié — « Gardien de Sacreed », « Legión
   Helada ». Les libellés purement éditoriaux (« Anubis Guardian », « Leo &
-  Alpha ») restent tels quels. Le mot de MODE suit la langue : anglais en
-  français (« Guide Guild Raid … », comme les catégories), officiel en espagnol
-  (« Incursión de Gremio », « Op. persecución », « Encargo Especial »).
+  Alpha ») restent tels quels. Le nom d'un MODE est le terme officiel du
+  jeu dans toutes les langues, français compris (« Guide Raid de guilde … »,
+  « Op. persecución », « Encargo Especial ») ; quand le jeu abrège pour la place
+  (« Singularité dim. »), le français prend la forme pleine du même terme. Table :
+  `docs/audit/noms-de-modes-2026-12-22.md`.
 - Fichiers de locale : le contrat est **le même jeu de clés** dans toutes les
   langues, et c'est `locales/keys.test.ts` qui le garde — rien d'autre : clés
   identiques d'une langue à l'autre (ni absente, ni en trop), et chaque clé
