@@ -6,7 +6,7 @@
  * Pourquoi pas `useStoredState` : ce hook-là tient un état PAR COMPOSANT. Ici la
  * même valeur est lue par des dizaines de cartes et écrite par la modale du
  * header ou une fiche perso — il faut UN état de module, et des abonnés. D'où le
- * patron `useSyncExternalStore` (déjà celui de `useMediaQuery`/`useUrlSlice`),
+ * patron `useSyncExternalStore` (déjà celui de `useUrlSlice`),
  * adossé au MÊME storage versionné que le reste (`client-storage`).
  *
  * Contrat SSR identique à `useStoredState` : le serveur et le premier rendu

@@ -21,10 +21,6 @@ export const EVENT_STATUS_BADGE: Record<EventStatus, string> = {
   ended: 'bg-surface-overlay text-content-subtle',
 };
 
-/** Clé i18n du libellé de statut / de type. */
-export const eventStatusKey = (s: EventStatus) => `tools.event.status.${s}` as const;
-export const eventTypeKey = (t: EventType) => `tools.event.type.${t}` as const;
-
 /** Page publique de la vidéo (le lien de la vignette). */
 export function videoUrl(v: EventVideo): string {
   switch (v.platform) {

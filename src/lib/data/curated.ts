@@ -3,7 +3,7 @@
  *
  * Lue au système de fichiers (pas un import figé) pour que l'admin voie ses
  * écritures immédiatement. Le curé reste SÉPARÉ de l'extraction : on le fusionne
- * à la lecture (`withCurated`) plutôt que de le mélanger dans `data/generated`.
+ * à la lecture plutôt que de le mélanger dans `data/generated`.
  */
 import { loadCuratedJson } from '@/lib/data/disk';
 import type { Character, CharacterCurated } from '@contracts';
@@ -17,11 +17,6 @@ export function loadCuratedCharacters(): Record<string, CharacterCurated> {
 /** Curé d'un personnage (par id), `{}` si aucun. */
 export function getCharacterCurated(id: string): CharacterCurated {
   return loadCuratedCharacters()[id] ?? {};
-}
-
-/** Personnage extrait + son contenu curé en surcouche (distinct, non aplati). */
-export interface CuratedCharacter extends Character {
-  curated: CharacterCurated;
 }
 
 /**
@@ -41,9 +36,4 @@ export function characterTags(
   curated: Record<string, CharacterCurated> = loadCuratedCharacters(),
 ): string[] {
   return sortTags([...(c.tags ?? []), ...(curated[c.id]?.tags ?? [])]);
-}
-
-/** Fusionne le curé sur un personnage extrait (overlay sous la clé `curated`). */
-export function withCurated(c: Character): CuratedCharacter {
-  return { ...c, curated: getCharacterCurated(c.id) };
 }

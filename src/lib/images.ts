@@ -392,13 +392,6 @@ export const CHAIN_PILL: Record<string, string> = {
   finish: 'bg-chain-finish/15 text-chain-finish',
 };
 
-/** Pastille (bg+texte) par rôle curé. */
-export const ROLE_PILL: Record<string, string> = {
-  dps: 'bg-role-dps/15 text-role-dps',
-  support: 'bg-role-support/15 text-role-support',
-  sustain: 'bg-role-sustain/15 text-role-sustain',
-};
-
 /** Badge plein par rôle (header de fiche, apparence inchangée). */
 export const ROLE_BG: Record<string, string> = {
   dps: 'bg-role-dps/70',

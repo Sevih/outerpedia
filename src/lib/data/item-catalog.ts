@@ -96,20 +96,6 @@ export function itemBase(
   return e && { kind: e.kind, name: e.name, desc: e.desc, icon: e.icon, grade: e.grade };
 }
 
-/**
- * Index nom EN (minuscule) → id de catalogue, sur TOUTES les entrées. Sert à
- * mapper les rewards hérités (stockés par nom) vers un id. Première occurrence
- * gagnante (ordre du catalogue : items avant monnaies/costumes/créations).
- */
-export function catalogIdByName(): Map<string, string> {
-  const m = new Map<string, string>();
-  for (const e of listItemEntries()) {
-    const n = e.name.en?.trim().toLowerCase();
-    if (n && !m.has(n)) m.set(n, e.id);
-  }
-  return m;
-}
-
 /** Options compactes (id/nom/icône/grade/desc) pour le picker — hors masqués. */
 export function catalogOptions(): ItemOption[] {
   return listItemEntries()

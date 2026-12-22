@@ -291,11 +291,6 @@ export function resolveEffectKey(
   return id ? getMergedEffect(id, src) : undefined;
 }
 
-/** Effet EXTRAIT brut par id (sans override), pour l'admin. */
-export function getExtractedEffect(id: string): Effect | undefined {
-  return EFFECTS[id];
-}
-
 /**
  * Effet canonique pour un id de tooltip (résout une variante) — FUSIONNÉ.
  *
@@ -305,22 +300,12 @@ export function getExtractedEffect(id: string): Effect | undefined {
  * override d'icône curé (`IG_Buff_Action_Gauge_Up`, l'icône de combat) — la
  * variante brute (`SC_Buff_Effect_Increase_Priority`, l'icône d'encyclopédie
  * du jeu) repartait à l'écran parce que la résolution par tooltip
- * court-circuitait la fusion. Le brut reste accessible via
- * `getExtractedEffect` (admin).
+ * court-circuitait la fusion.
  */
 export function effectForTooltip(
   tooltipId: string,
   src: EffectSources = liveEffectSources(),
 ): MergedEffect | undefined {
   const id = src.byTooltip[tooltipId];
-  return id ? getMergedEffect(id, src) : undefined;
-}
-
-/** Effet canonique pour un label (symbole CreateText) — FUSIONNÉ, même règle. */
-export function effectForLabel(
-  label: string,
-  src: EffectSources = liveEffectSources(),
-): MergedEffect | undefined {
-  const id = src.byLabel[label];
   return id ? getMergedEffect(id, src) : undefined;
 }
