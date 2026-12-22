@@ -40,7 +40,7 @@ import { isMain } from '../lib/is-main';
 import { readPngSize } from '../lib/png';
 import { isUnreleasedCharacterAsset } from '../lib/released';
 import { listHeroFullArt } from '../assets/hero-full-art';
-import { isArchivedVersion } from '../assets/wallpaper-versions';
+import { isArchivedVersion, parseVersion } from '../assets/wallpaper-versions';
 import { gamedata } from '../lib/paths';
 
 /** Une entrée wallpaper : nom de fichier (sans extension) + dimensions. */
@@ -70,7 +70,9 @@ const PROMOTED = resolve('data/generated/wallpapers.json');
 /**
  * Pose `since` sur les entrées du JEU (jamais Outerpedia, faite main, ni une
  * version archivée). Connue du promu → sa version reprise telle quelle, absente
- * comprise, quelle que soit sa catégorie ; inconnue → `resVersion`. Une catégorie
+ * comprise, quelle que soit sa catégorie ; inconnue → `resVersion`. Remplacée EN
+ * PLACE par le jeu (une archive `@<n>` que le promu ignore) → `resVersion` aussi :
+ * même nom, autre image (l'écran de connexion `T_IntroCG`). Une catégorie
  * que le promu n'a pas (ou vide) n'est pas marquée : c'est le catalogue qui
  * s'étend (Emotes, 07/11/2026), pas un patch qui apporte tout son contenu.
  */
@@ -84,16 +86,20 @@ export function stampSince(
       .flat()
       .map((w) => [w.f, w.since]),
   );
+  // Archives que le promu ignore : leur image vivante a changé depuis.
+  const replaced = new Set(
+    Object.values(data)
+      .flat()
+      .filter((w) => w.retired && !known.has(w.f))
+      .map((w) => parseVersion(w.f)?.base),
+  );
   return Object.fromEntries(
     Object.entries(data).map(([cat, list]) => [
       cat,
       list.map((w) => {
         if (cat === 'Outerpedia' || w.retired) return w;
-        const since = known.has(w.f)
-          ? known.get(w.f)
-          : promoted?.[cat]?.length
-            ? resVersion
-            : undefined;
+        const isNew = replaced.has(w.f) || !known.has(w.f);
+        const since = isNew && resVersion && promoted?.[cat]?.length ? resVersion : known.get(w.f);
         return since ? { ...w, since } : w;
       }),
     ]),

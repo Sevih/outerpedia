@@ -95,6 +95,19 @@ describe('stampSince — le patch qui a apporté une entrée', () => {
     expect(out['Full:Events']).toEqual([w('moved'), w('back')]);
   });
 
+  it('remplacée en place sous le même nom → version en cours, une seule fois', () => {
+    const promoted = { 'Full:Others': [w('T_IntroCG', { since: '1.11.902' }), w('other')] };
+    const next = [w('T_IntroCG'), w('other'), w('T_IntroCG@1', { retired: true })];
+    const out = stampSince({ 'Full:Others': next }, promoted, '1.12.001');
+    expect(out['Full:Others']).toEqual([
+      w('T_IntroCG', { since: '1.12.001' }),
+      w('other'),
+      w('T_IntroCG@1', { retired: true }),
+    ]);
+    // Promu, l'archive est connue : les builds suivants ne redatent plus.
+    expect(stampSince({ 'Full:Others': next }, out, '1.12.101')).toEqual(out);
+  });
+
   it('ni Outerpedia, ni archive, ni catégorie que le promu n’a pas, ni build sans version', () => {
     const data = { Outerpedia: [w('x')], Cutin: [w('c@1', { retired: true })], Emotes: [w('e')] };
     expect(stampSince(data, { Outerpedia: [w('o')], Cutin: [w('c')] }, '1.11.902')).toEqual(data);
