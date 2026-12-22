@@ -301,7 +301,7 @@ export default function OuterplaneOnLinuxGuide() {
         {/* Sidebar */}
         <aside className="h-max space-y-4 lg:sticky lg:top-24">
           <div className="border-line-subtle bg-surface-raised rounded-lg border p-4">
-            <h4 className="mb-2 font-semibold">Quick Links</h4>
+            <h3 className="mb-2 font-semibold">Quick Links</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <a href="#steam-proton" className="text-ed-sky hover:underline">
@@ -342,7 +342,7 @@ export default function OuterplaneOnLinuxGuide() {
           </div>
 
           <div className="border-warn/40 bg-warn/10 rounded-lg border p-4">
-            <h4 className="mb-2 font-semibold">Waydroid Requirements</h4>
+            <h3 className="mb-2 font-semibold">Waydroid Requirements</h3>
             <ul className="space-y-1 text-sm">
               <li>Wayland compositor</li>
               <li>binder_linux + ashmem_linux</li>

@@ -58,14 +58,14 @@ function QuarterCard({ data, lang }: { data: RoadmapQuarter; lang: Lang }) {
 function MonthCard({ data, lang }: { data: MonthlyUpdate; lang: Lang }) {
   return (
     <div className="border-line-subtle bg-surface-raised rounded-lg border p-4">
-      <h4 className="border-line-subtle text-content-strong mb-3 border-b pb-2 text-lg font-semibold">
+      <h3 className="border-line-subtle text-content-strong mb-3 border-b pb-2 text-lg font-semibold">
         {lRec(data.month, lang)}
         {data.highlights.length > 0 && (
           <span className="text-ed-yellow ml-2 text-sm">
             ({data.highlights.map((h) => lRec(h, lang)).join(', ')})
           </span>
         )}
-      </h4>
+      </h3>
       <div className="space-y-3 text-sm">
         {data.newCharacters && data.newCharacters.length > 0 && (
           <div>
@@ -119,7 +119,7 @@ function NewCharacterCard({
     // L'accent de la carte se dérive de l'élément du perso.
     <div className={`rounded-lg border ${ELEMENT_CARD[data.element]} flex gap-4 p-4`}>
       <div className="flex-1">
-        <h4 className={`mb-2 font-semibold ${ELEMENT_TEXT[data.element]}`}>{data.name}</h4>
+        <h3 className={`mb-2 font-semibold ${ELEMENT_TEXT[data.element]}`}>{data.name}</h3>
         <p className="text-content-muted mb-2 text-sm">
           {parseText(`{E/${data.element}} {C/${data.classType}}`, ctx)}
         </p>
@@ -278,7 +278,7 @@ export default async function Roadmap2026Guide({ lang }: GuideContentProps) {
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="border-line-subtle bg-surface-raised rounded-lg border p-4">
-            <h4 className="text-ed-cyan mb-2 font-semibold">{L('tacticsLeague')}</h4>
+            <h3 className="text-ed-cyan mb-2 font-semibold">{L('tacticsLeague')}</h3>
             <ul className="text-content-muted space-y-1 text-sm">
               {TACTICS_LEAGUE_RULES.map((r, i) => (
                 <li key={i}>• {lRec(r, lang)}</li>
@@ -286,7 +286,7 @@ export default async function Roadmap2026Guide({ lang }: GuideContentProps) {
             </ul>
           </div>
           <div className="border-line-subtle bg-surface-raised rounded-lg border p-4">
-            <h4 className="text-ed-yellow mb-2 font-semibold">{L('mastersLeague')}</h4>
+            <h3 className="text-ed-yellow mb-2 font-semibold">{L('mastersLeague')}</h3>
             <ul className="text-content-muted space-y-1 text-sm">
               {MASTERS_LEAGUE_RULES.map((r, i) => (
                 <li key={i}>• {lRec(r, lang)}</li>
@@ -295,7 +295,7 @@ export default async function Roadmap2026Guide({ lang }: GuideContentProps) {
           </div>
         </div>
         <div className="border-line-subtle bg-surface-raised mt-4 rounded-lg border p-4">
-          <h4 className="text-content-strong mb-2 font-semibold">{L('rtaRules')}</h4>
+          <h3 className="text-content-strong mb-2 font-semibold">{L('rtaRules')}</h3>
           <ul className="text-content-muted space-y-1 text-sm">
             {RTA_GENERAL_RULES.map((r, i) => (
               <li key={i}>• {lRec(r, lang)}</li>

@@ -33,7 +33,7 @@ function PlatformCard({
       <div className="flex items-start gap-4">
         {badge}
         <div className="flex-1">
-          <h4 className="mb-2 text-lg font-semibold">{title}</h4>
+          <h3 className="mb-2 text-lg font-semibold">{title}</h3>
           <p className="text-content-muted mb-3 text-sm">{desc}</p>
           <a
             href={btnHref}
@@ -184,11 +184,11 @@ export default async function HowToPlayGuide({ lang }: GuideContentProps) {
             <h2 className="mb-3 text-xl font-semibold">{s('sysreqTitle')}</h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="border-line-subtle bg-surface-raised rounded-lg border p-4">
-                <h4 className="mb-2 font-semibold">Android</h4>
+                <h3 className="mb-2 font-semibold">Android</h3>
                 <p className="text-content-muted text-sm">{s('sysreqAndroid')}</p>
               </div>
               <div className="border-line-subtle bg-surface-raised rounded-lg border p-4">
-                <h4 className="mb-2 font-semibold">iOS</h4>
+                <h3 className="mb-2 font-semibold">iOS</h3>
                 <p className="text-content-muted text-sm">{s('sysreqIos')}</p>
               </div>
             </div>
@@ -213,7 +213,7 @@ export default async function HowToPlayGuide({ lang }: GuideContentProps) {
         {/* Sidebar */}
         <aside className="h-max space-y-4 lg:sticky lg:top-24">
           <div className="border-line-subtle bg-surface-raised rounded-lg border p-4">
-            <h4 className="mb-2 font-semibold">{s('sidebarQuicklinks')}</h4>
+            <h3 className="mb-2 font-semibold">{s('sidebarQuicklinks')}</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <a href="#mobile-download" className="text-ed-sky hover:underline">
@@ -234,7 +234,7 @@ export default async function HowToPlayGuide({ lang }: GuideContentProps) {
           </div>
 
           <div className="border-ed-blue-solid/40 bg-ed-blue-solid/10 rounded-lg border p-4">
-            <h4 className="mb-2 font-semibold">{t('footer.official_website')}</h4>
+            <h3 className="mb-2 font-semibold">{t('footer.official_website')}</h3>
             <a
               href={t('link.officialwebsite')}
               target="_blank"
@@ -246,7 +246,7 @@ export default async function HowToPlayGuide({ lang }: GuideContentProps) {
           </div>
 
           <div className="border-ed-purple-solid/40 bg-ed-purple-solid/10 rounded-lg border p-4">
-            <h4 className="mb-2 font-semibold">{s('sidebarCommunity')}</h4>
+            <h3 className="mb-2 font-semibold">{s('sidebarCommunity')}</h3>
             <div className="space-y-2">
               <a
                 href={LINKS.discord}
