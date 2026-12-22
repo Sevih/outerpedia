@@ -331,3 +331,19 @@ describe('effets temporaires du boss sur sa défense', () => {
     });
   });
 });
+
+describe('World Boss : critiques annulés par classe (posés au changement de tour)', () => {
+  const critOf = (id: string, monsterId: string) =>
+    run(id, {}, { monsterId }).combatStats.critical_rate ?? 0;
+
+  // Les deux Dahlia de la ligue Extreme portent les mêmes lignes.
+  it.each(['4086023', '4086024'])(
+    '%s : Striker, Defender et Healer à 0 %, Mage et Ranger inchangés',
+    (dahlia) => {
+      for (const cls of ['CCT_ATTACKER', 'CCT_DEFENDER', 'CCT_PRIEST'])
+        expect(critOf(one('dark', cls), dahlia), cls).toBe(0);
+      for (const cls of ['CCT_MAGE', 'CCT_RANGER'])
+        expect(critOf(one('fire', cls), dahlia), cls).toBeGreaterThan(0);
+    },
+  );
+});

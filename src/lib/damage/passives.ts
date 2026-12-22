@@ -718,6 +718,9 @@ function isStandingRow(row: BuffRow): boolean {
   if (row.type === 'BT_STAT' && row.stat !== undefined && row.value === undefined) return false;
   const spawn = row.createType === 'ON_SPAWN' || row.createType === 'ON_SPAWN2';
   if (spawn && (row.targetType ?? '').startsWith('ENEMY_TEAM')) return true;
+  // Reposée à chaque changement de tour sans jamais s'effacer (Dahlia en
+  // World Boss : 0 % de critique aux Defenders, Strikers et Healers).
+  if (row.createType === 'ON_TURN_CHANGE') return row.turnDuration === -1;
   return (
     (spawn || row.createType === 'SKILL_START' || row.createType === 'ON_TURN') &&
     row.turnDuration === -1
