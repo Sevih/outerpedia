@@ -850,7 +850,7 @@ export const MONTHLY_UPDATES: MonthlyUpdate[] = [
         kr: '스토리 모드 베리 하드 난이도',
         zh: '剧情模式极难难度',
         fr: 'Mode Story en difficulté Très difficile',
-        es: 'Modo Historia Dificultad Muy Difícil',
+        es: 'Modo Historia Dificultad Muy difícil',
       },
       {
         en: 'Event Story: Early Summer and Graffiti',
