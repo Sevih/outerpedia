@@ -453,8 +453,8 @@ protections, dont deux automatiques :
   déjà en staging, la version publiée ; si elle diffère, cette copie devient
   `<stem>@<n>` dans `.editorial/wallpapers/<cat>/` (pool durable, miroir R2
   `editorial/`), que la collecte pousse à son tour et que le générateur émet
-  `retired`. C'est pour ça que cette collecte passe AVANT `assets:collect` dans
-  `pnpm images` — et qu'un staging à jour (`pnpm assets:pull` sur une machine
+  `retired`. C'est pour ça que cette collecte passe AVANT `assets:collect`, dans
+  `pnpm images` comme dans la chaîne refresh — et qu'un staging à jour (`pnpm assets:pull` sur une machine
   neuve) conditionne la détection.
 - **Versionnage au clic** (geste humain, à ton jugement — une maj sans impact
   guide ne se versionne pas) : sur sa fiche dans quick (Données › Extraction ›

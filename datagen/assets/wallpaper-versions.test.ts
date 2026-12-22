@@ -3,12 +3,13 @@
  * la numérotation dans un pool temporaire, et le seuil VISUEL qui distingue un
  * ré-encodage d'un vrai remplacement (images synthétiques via sharp).
  */
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
+  archiveFullArtBeforeRestage,
   archiveSuperseded,
   isArchivedVersion,
   looksDifferent,
@@ -79,5 +80,46 @@ describe('seuil visuel', () => {
     await solid(c, [120, 80, 200], 97, 64);
     expect(await looksDifferent(a, b)).toBe(true);
     expect(await visualDistance(a, c)).toBe(Infinity);
+  });
+});
+
+describe('archivage sans perte ni doublon', () => {
+  const solid = (p: string, r: number) =>
+    sharp({
+      create: { width: 64, height: 64, channels: 3, background: { r, g: 90, b: 90 } },
+    }).toFile(p);
+  const KEY = 'images/characters/full/IMG_2000001.webp';
+
+  it('une collecte rejouée n’archive pas deux fois le même contenu', () => {
+    const f = join(root, 'A.webp');
+    writeFileSync(f, 'v1');
+    expect(archiveSuperseded('Cutin', 'A', [f], root)).toBe('A@1');
+    expect(archiveSuperseded('Cutin', 'A', [f], root)).toBeNull();
+    writeFileSync(f, 'v2');
+    expect(archiveSuperseded('Cutin', 'A', [f], root)).toBe('A@2');
+    expect(readdirSync(join(root, 'Cutin')).sort()).toEqual(['A@1.webp', 'A@2.webp']);
+  });
+
+  it('un full-art remplacé sous le même nom est archivé avant d’être refait', async () => {
+    const dest = join(root, 'IMG_2000001.webp');
+    const src = join(root, 'IMG_2000001.png');
+    await solid(dest, 10);
+    await solid(src, 240);
+    expect(await archiveFullArtBeforeRestage(KEY, dest, src, root)).toBe('IMG_2000001@1');
+    expect(readFileSync(join(root, 'HeroFullArt', 'IMG_2000001@1.webp'))).toEqual(
+      readFileSync(dest),
+    );
+  });
+
+  it('rien à archiver : même art, première production, autre clé', async () => {
+    const dest = join(root, 'd.webp');
+    const src = join(root, 's.png');
+    await solid(src, 10);
+    expect(await archiveFullArtBeforeRestage(KEY, dest, src, root)).toBeNull();
+    await solid(dest, 10);
+    expect(await archiveFullArtBeforeRestage(KEY, dest, src, root)).toBeNull();
+    await solid(dest, 240);
+    const portrait = 'images/characters/portrait/CT_2000001.webp';
+    expect(await archiveFullArtBeforeRestage(portrait, dest, src, root)).toBeNull();
   });
 });

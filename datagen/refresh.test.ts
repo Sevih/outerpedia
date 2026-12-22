@@ -219,6 +219,17 @@ describe('genSteps — la chaîne déclarée', () => {
     expect(genSteps({ apply: false, collect: true }).some((s) => s.id === 'assets')).toBe(true);
   });
 
+  it('collect joue les wallpapers AVANT le build et les images, puis l’audio', () => {
+    // 22/12/2026 : deux wallpapers du patch en 404, la chaîne ne collectait que
+    // les images. Avant `assets`, qui refait les full-arts que les wallpapers
+    // archivent ; avant `build`, qui liste l'archive.
+    const ids = genSteps({ apply: false, collect: true }).map((s) => s.id);
+    expect(ids.indexOf('wallpapers')).toBeGreaterThan(ids.indexOf('extract'));
+    expect(ids.indexOf('wallpapers')).toBeLessThan(ids.indexOf('build'));
+    expect(ids.slice(-2)).toEqual(['assets', 'audio']);
+    expect(dry.some((s) => s.id === 'wallpapers' || s.id === 'audio')).toBe(false);
+  });
+
   it('`damage` est dans la chaîne, APRÈS promote — le trou du patch 1.4.15', () => {
     // Le 25/08/2026, `datagen:patch` avait tout rafraîchi (listings ASM
     // compris) SAUF les tables du moteur damage, restées sur l'ancienne

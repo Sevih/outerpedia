@@ -33,6 +33,7 @@ import { makePieceIcon } from './piece-icon';
 import type { AssetRequest } from './manifest';
 import { findImage, type ImageIndex } from './source';
 import { hasRect, paddingFor, SPRITE_RECT } from './sprite-rect';
+import { archiveFullArtBeforeRestage } from './wallpaper-versions';
 
 export const STAGING_DIR = resolve('.assets-staging');
 /**
@@ -323,6 +324,8 @@ export async function stageAssets(
         result.present++;
         continue;
       }
+      const archived = await archiveFullArtBeforeRestage(req.key, dest, src);
+      if (archived) console.log(`  full-art remplacé par le jeu → archivé : ${archived}`);
       mkdirSync(dirname(dest), { recursive: true });
       // Sprite rogné par le packer d'atlas : on repose les marges transparentes
       // AVANT conversion, pour que l'asset servi ait la taille que le jeu lui

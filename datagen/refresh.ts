@@ -14,8 +14,9 @@
  *     │  l'empreinte du dump, ou code différent à version égale) :
  *     │  dump (→ dump.cs)
  *     └─ si tiré : extract → convert → face-layout(py) → sprite-rect(py) →
- *        portrait-fx(py) → portrait-fx-report → font-metrics(py) → build →
- *        promote[ --apply] → damage → [collect]
+ *        portrait-fx(py) → portrait-fx-report → font-metrics(py) →
+ *        [collect-wallpapers] → build → promote[ --apply] → damage →
+ *        [collect → collect-audio]
  *   [getNews]  ← optionnel (fetch web, indépendant du datamine) — NON BLOQUANT
  *
  * La chaîne gatée est DÉCLARÉE (`genSteps`), pas écrite en ligne droite : c'est
@@ -367,6 +368,18 @@ export function genSteps(o: { apply: boolean; collect: boolean; force?: boolean 
       file: 'datagen/assets/extract-font-metrics.py',
       py: 'fontTools',
     },
+    // AVANT `assets`, qui refait les full-arts perso : cette collecte archive
+    // d'abord ceux que le jeu a remplacés sous le même nom. AVANT `build` aussi :
+    // le catalogue du même run liste alors l'archive.
+    ...(o.collect
+      ? [
+          {
+            id: 'wallpapers',
+            label: 'wallpapers (collecte wallpapers → staging, archive les remplacés)',
+            file: 'datagen/assets/collect-wallpapers.ts',
+          },
+        ]
+      : []),
     { id: 'build', label: 'build    (générateurs → data/extracted)', file: 'datagen/build.ts' },
     {
       id: 'promote',
@@ -404,6 +417,11 @@ export function genSteps(o: { apply: boolean; collect: boolean; force?: boolean 
             id: 'assets',
             label: 'assets   (collecte images → staging)',
             file: 'datagen/assets/collect.ts',
+          },
+          {
+            id: 'audio',
+            label: 'audio    (collecte OST → staging)',
+            file: 'datagen/assets/collect-audio.ts',
           },
         ]
       : []),
@@ -631,7 +649,7 @@ export type RefreshOptions = {
   noPull?: boolean;
   /** `promote --apply` (écrit data/generated) plutôt que le dry-run de revue. */
   apply?: boolean;
-  /** Rejouer `assets:collect` (staging des images). */
+  /** Rejouer les collectes wallpapers, images et audio (staging). */
   collect?: boolean;
   /**
    * Rejouer `getNews` (toujours, indépendant du pull). BEST EFFORT : un échec

@@ -18,12 +18,13 @@
  * REMPLACEMENT EN PLACE : avant d'écraser en staging un fichier du pool jeu (ou
  * un full-art perso) qui diffère VISUELLEMENT de la copie déjà en staging, cette
  * copie — la version publiée — part en archive `@<n>` dans le pool éditorial.
- * D'où l'ORDRE dans `pnpm images` : cette collecte passe AVANT `assets:collect`,
- * qui réécrit `images/characters/full/` et effacerait la trace de l'ancien art.
+ * D'où l'ORDRE, dans `pnpm images` comme dans la chaîne refresh : cette collecte
+ * passe AVANT `assets:collect`, qui réécrit `images/characters/full/`.
  *
  * Une archive créée ici change le CATALOGUE : `wallpapers.json` (générateur
- * `buildWallpapers`) doit la lister pour que l'onglet « Archivés » la serve. Or
- * le build tourne AVANT `pnpm images` dans le cycle d'un patch — il ne la voyait
+ * `buildWallpapers`) doit la lister pour que l'onglet « Archivés » la serve. La
+ * chaîne refresh (`pnpm dev`, `datagen:patch --collect`) la joue donc AVANT le
+ * build. Lancée par `pnpm images`, elle passe après lui, qui ne verrait l'archive
  * qu'au build suivant (Rhona, 07/11). D'où l'orchestrateur `datagen/assets/images.ts` :
  * si cette collecte rend `archived` non vide, il rejoue `datagen:build` puis
  * `datagen:promote --apply --only wallpapers.json` après les collectes et AVANT
@@ -141,7 +142,8 @@ async function copyCategory(src: Source): Promise<CollectStats> {
       (await looksDifferent(to, from))
     ) {
       const prev = ['png', 'webp'].map((e) => join(destDir, `${stem}.${e}`)).filter(existsSync);
-      stats.archived.push(`${src.category}/${archiveSuperseded(src.category, stem, prev)}`);
+      const version = archiveSuperseded(src.category, stem, prev);
+      if (version) stats.archived.push(`${src.category}/${version}`);
     }
     copyFileSync(from, to);
     stats.copied++;
@@ -161,8 +163,9 @@ async function archiveReplacedHeroFullArt(): Promise<string[]> {
   for (const art of listHeroFullArt()) {
     const prev = join(STAGING_FULL, `${art.f}.webp`);
     if (!existsSync(prev)) continue;
-    if (await looksDifferent(prev, art.path))
-      archived.push(`HeroFullArt/${archiveSuperseded('HeroFullArt', art.f, [prev])}`);
+    if (!(await looksDifferent(prev, art.path))) continue;
+    const version = archiveSuperseded('HeroFullArt', art.f, [prev]);
+    if (version) archived.push(`HeroFullArt/${version}`);
   }
   return archived;
 }

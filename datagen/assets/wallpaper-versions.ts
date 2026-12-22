@@ -28,7 +28,7 @@
  * clés dont 7 seulement portaient un vrai changement. Corollaire : la détection
  * suppose un staging qui reflète R2 (`pnpm assets:pull` sur une machine neuve).
  */
-import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 import sharp from 'sharp';
@@ -108,17 +108,48 @@ export async function looksDifferent(a: string, b: string): Promise<boolean> {
 
 /**
  * Archive des fichiers (même stem, extensions libres) comme version `<base>@<n>`
- * de la catégorie, dans le pool éditorial. Retourne le stem archivé.
+ * de la catégorie, dans le pool éditorial. Retourne le stem archivé, ou `null`
+ * si la dernière version archivée est déjà CE contenu : la collecte peut être
+ * rejouée (chaîne refresh reprise après un échec) avant que `assets:collect` ait
+ * refait le full-art, et archiverait sinon la même image en `@2`, `@3`…
  */
 export function archiveSuperseded(
   category: string,
   base: string,
   files: string[],
   root = EDITORIAL_WALLPAPERS,
-): string {
-  const stem = `${base}@${nextVersion(category, base, root)}`;
+): string | null {
+  const n = nextVersion(category, base, root);
   const dir = join(root, category);
+  const target = (f: string, v: number) => join(dir, `${base}@${v}${extname(f).toLowerCase()}`);
+  const already = files.every((f) => {
+    const last = target(f, n - 1);
+    return existsSync(last) && readFileSync(last).equals(readFileSync(f));
+  });
+  if (files.length && already) return null;
   mkdirSync(dir, { recursive: true });
-  for (const f of files) copyFileSync(f, join(dir, `${stem}${extname(f).toLowerCase()}`));
-  return stem;
+  for (const f of files) copyFileSync(f, target(f, n));
+  return `${base}@${n}`;
+}
+
+/** Full-art perso servi par le site ET par `/wallpapers` (HeroFullArt). */
+const FULL_ART_KEY = /^images\/characters\/full\/(IMG_\d+(?:_\d+)?)\.webp$/;
+
+/**
+ * À appeler juste avant de REFAIRE une clé du staging (`stageAssets`) : si c'est
+ * un full-art perso et que le nouveau sprite en diffère visuellement, la copie en
+ * place part en archive. Garde de dernier recours : `collect-wallpapers` passe
+ * d'ordinaire avant, mais une intégration ou un `promote --apply` refait aussi
+ * ces clés, sans elle. Rend le stem archivé, ou `null`.
+ */
+export async function archiveFullArtBeforeRestage(
+  key: string,
+  dest: string,
+  src: string,
+  root = EDITORIAL_WALLPAPERS,
+): Promise<string | null> {
+  const base = FULL_ART_KEY.exec(key)?.[1];
+  if (!base || !existsSync(dest)) return null;
+  if (!(await looksDifferent(dest, src))) return null;
+  return archiveSuperseded('HeroFullArt', base, [dest], root);
 }
