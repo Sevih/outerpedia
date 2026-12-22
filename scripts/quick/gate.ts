@@ -6,7 +6,7 @@
  * écrire. Elle ne lève JAMAIS : elle est appelée hors de toute promesse, une
  * exception y arrêterait quick.
  */
-import { isAllowedOrigin, isAllowedRemote } from './lan';
+import { forwardedFor, isAllowedOrigin, isAllowedRelay, isAllowedRemote } from './lan';
 
 /** Ce que la garde lit d'une requête (`IncomingMessage` le porte). */
 export interface GateRequest {
@@ -41,12 +41,13 @@ function requestUrl(raw: string | undefined, port: number): URL | null {
 }
 
 export function gate(req: GateRequest, config: GateConfig): GateResult {
-  if (!isAllowedRemote(req.remote, config.peers))
+  const chain = forwardedFor(header(req, 'x-forwarded-for'));
+  if (!isAllowedRemote(req.remote, config.peers) || !isAllowedRelay(chain, config.peers))
     return {
       status: 403,
       message: 'adresse refusée : quick ne répond qu’aux postes de DEV_PEERS',
     };
-  if (req.method !== 'GET' && !isAllowedOrigin(header(req, 'origin'), config.port))
+  if (req.method !== 'GET' && !isAllowedOrigin(header(req, 'origin'), config.port, chain !== null))
     return {
       status: 403,
       message: 'origine refusée : cette requête ne vient pas de la page de quick',

@@ -54,8 +54,12 @@ outerpedia.local, jp.outerpedia.local, kr.outerpedia.local, zh.outerpedia.local,
 	}
 }
 # `pnpm quick` (scripts/quick/server.ts) : même bascule, sur son port interne.
+# Quick committe, pousse et poste : relayé pour CE poste seulement. L'autre PC
+# passe par son propre Caddy, qui vise le port de quick sans repasser par ici.
 quick.outerpedia.local {
 	tls internal
+	@ailleurs not remote_ip 127.0.0.0/8 ::1
+	respond @ailleurs 403
 	reverse_proxy 127.0.0.1:{$QUICK_PORT:4747} {$QUICK_PEERS} {
 		import bascule
 	}

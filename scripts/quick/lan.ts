@@ -14,6 +14,13 @@
  *     le navigateur peut viser `localhost:4747` sans rien lire de la réponse —
  *     l'effet, lui, aurait lieu. Le navigateur signe ces requêtes d'un en-tête
  *     `Origin` ; on refuse celles qui ne viennent pas de la page de quick.
+ *
+ * RELAYÉE par Caddy, une requête arrive toujours de la boucle locale (ou de
+ * l'autre poste) : l'adresse de la connexion est celle de Caddy, pas celle de
+ * qui demande. Caddy la donne dans `X-Forwarded-For` — il écarte celle qu'un
+ * client aurait posée lui-même : les mêmes adresses y sont exigées, et une
+ * écriture relayée doit porter son `Origin` (le navigateur le pose toujours).
+ * `Caddyfile.dev` ne relaie déjà que ce poste ; ceci tient si sa config change.
  */
 
 /** Le nom sous lequel Caddy sert quick, sur les deux postes (Caddyfile.dev). */
@@ -34,11 +41,33 @@ export function isAllowedRemote(address: string | undefined, peers: string[]): b
 }
 
 /**
- * Une requête sans `Origin` n'est pas celle d'une page (curl, le lanceur) : la
- * garde d'adresse suffit. Avec, elle doit venir de la page de quick elle-même.
+ * Les adresses que `X-Forwarded-For` déclare, `null` si la requête n'est pas
+ * relayée. Un en-tête présent mais vide compte comme relayé, par personne.
  */
-export function isAllowedOrigin(origin: string | undefined, port: number): boolean {
-  if (!origin) return true;
+export function forwardedFor(value: string | undefined): string[] | null {
+  if (value === undefined) return null;
+  return value
+    .split(',')
+    .map((a) => a.trim())
+    .filter(Boolean);
+}
+
+/** Une requête relayée : TOUTES les adresses déclarées ont le droit de parler à quick. */
+export function isAllowedRelay(chain: string[] | null, peers: string[]): boolean {
+  return chain === null || (chain.length > 0 && chain.every((a) => isAllowedRemote(a, peers)));
+}
+
+/**
+ * Une écriture DIRECTE sans `Origin` n'est pas celle d'une page (curl, le
+ * lanceur) : la garde d'adresse suffit. Relayée, elle en porte un. Et un
+ * `Origin` présent est toujours celui de la page de quick elle-même.
+ */
+export function isAllowedOrigin(
+  origin: string | undefined,
+  port: number,
+  relayed = false,
+): boolean {
+  if (!origin) return !relayed;
   return [`http://localhost:${port}`, `http://127.0.0.1:${port}`, `https://${QUICK_HOST}`].includes(
     origin,
   );
