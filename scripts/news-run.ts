@@ -46,6 +46,36 @@ export function mergePosts<P extends { id: number; lang: string }>(
   return [...byId.values()];
 }
 
+/**
+ * Remplace chaque `<video>` par un lien nommé d'après son fichier. Une adresse
+ * mal formée ne fait pas échouer le post (donc la langue, à chaque tour) : une
+ * relative se lit depuis `base`, un nom indécodable s'affiche brut.
+ */
+export function linkVideos($: cheerio.CheerioAPI, base: string): void {
+  $('video').each((_i, el) => {
+    const src = $(el).attr('src');
+    if (!src) return;
+    let href = src;
+    let name = src.split(/[?#]/)[0].split('/').pop() || src;
+    try {
+      const url = new URL(src, base);
+      // Une adresse complète reste écrite comme elle l'est.
+      if (!/^[a-z][a-z\d+.-]*:/i.test(src)) href = url.href;
+      name = url.pathname.split('/').pop() || name;
+      name = decodeURIComponent(name);
+    } catch {
+      /* l'adresse ou le nom, tels quels */
+    }
+    const link = $('<a></a>')
+      .attr('href', href)
+      .attr('target', '_blank')
+      .attr('rel', 'noopener noreferrer')
+      .attr('class', 'pn-video-link')
+      .text(`▶ ${name}`);
+    $(el).replaceWith(link);
+  });
+}
+
 /** L'ancien hôte des annonces n'a plus de DNS ; les mêmes chemins répondent sur le nouveau. */
 export function currentImageUrl(url: string): string {
   return url.replace(

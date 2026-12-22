@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { currentImageUrl, mergePosts, retryRemoteImages, runLanguages } from './news-run';
+import * as cheerio from 'cheerio';
+import {
+  currentImageUrl,
+  linkVideos,
+  mergePosts,
+  retryRemoteImages,
+  runLanguages,
+} from './news-run';
 
 const post = (id: number, lang: string, title = 'avant') => ({ id, lang, title });
 const HOST = 'https://annoucements.outerplane.major7.kr';
@@ -123,5 +130,23 @@ describe('retryRemoteImages', () => {
       `${HOST}/wp/x.png`,
     );
     expect(currentImageUrl('https://ailleurs.test/x.png')).toBe('https://ailleurs.test/x.png');
+  });
+});
+
+describe('linkVideos', () => {
+  const linked = (src: string) => {
+    const $ = cheerio.load(`<video src="${src}"></video>`);
+    linkVideos($, `${HOST}/wp-json/wp/v2/posts`);
+    return [$('a').attr('href'), $('a').text()];
+  };
+
+  it('le lien porte le nom du fichier, décodé ; l’adresse ne bouge pas', () => {
+    expect(linked(`${HOST}/wp/%EC%88%98.mp4`)).toEqual([`${HOST}/wp/%EC%88%98.mp4`, '▶ 수.mp4']);
+  });
+
+  it('une adresse relative, un « % » isolé, une adresse illisible : un lien, jamais une erreur', () => {
+    expect(linked('/wp/a.mp4')).toEqual([`${HOST}/wp/a.mp4`, '▶ a.mp4']);
+    expect(linked(`${HOST}/wp/100%.mp4`)).toEqual([`${HOST}/wp/100%.mp4`, '▶ 100%.mp4']);
+    expect(linked('http://[/b.mp4')).toEqual(['http://[/b.mp4', '▶ b.mp4']);
   });
 });

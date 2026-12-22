@@ -26,13 +26,19 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { formatJson, writeTextAtomic } from '../datagen/lib/json';
 import { readFile } from 'node:fs/promises';
-import { join, basename, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import * as cheerio from 'cheerio';
 import sharp from 'sharp';
 import { sanitize, sanitizeHtml } from './patch-notes-sanitize';
 import { fetchRetry, PATIENT_RETRY } from './fetch-retry';
-import { currentImageUrl, mergePosts, retryRemoteImages, runLanguages } from './news-run';
+import {
+  currentImageUrl,
+  linkVideos,
+  mergePosts,
+  retryRemoteImages,
+  runLanguages,
+} from './news-run';
 
 const WP_API = 'https://annoucements.outerplane.major7.kr/wp-json/wp/v2/posts';
 const USER_AGENT = 'Outerpedia/1.0 (https://outerpedia.com; community wiki)';
@@ -285,14 +291,7 @@ async function processContent(html: string): Promise<{ html: string; downloads: 
     $(el).removeAttr('loading').removeAttr('decoding').removeAttr('srcset').removeAttr('sizes');
     if ($(el).attr('class')) $(el).removeAttr('class');
   }
-  $('video').each((_i, el) => {
-    const src = $(el).attr('src');
-    if (!src) return;
-    const filename = decodeURIComponent(basename(new URL(src).pathname));
-    $(el).replaceWith(
-      `<a href="${src}" target="_blank" rel="noopener noreferrer" class="pn-video-link">▶ ${filename}</a>`,
-    );
-  });
+  linkVideos($, WP_API);
   $('[class]').each((_i, el) => {
     const cleaned = ($(el).attr('class') || '')
       .split(/\s+/)
