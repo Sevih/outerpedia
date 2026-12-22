@@ -436,6 +436,8 @@ describe.skipIf(!served && !tables)('boss-targets.json — World Boss et Guild R
       const s1 = c.skills.map((x) => data.characters.skills[x.id]);
       return (
         !hidden(c) &&
+        // Heavy Strike (Rhona, Nella, Tamamo-no-Mae) : pas de coup critique à comparer.
+        !rowsOf(c.id).some((r) => r.stat === 'ST_CRITICAL_RATE' && (r.value ?? 0) <= -1000) &&
         s1.some((x) => x?.type === 'SKT_FIRST' && x.rangeType === 'SINGLE') &&
         !rowsOf(c.id, 'SKT_FIRST').some((r) => (r.buffDebuffType ?? '').startsWith('DEBUFF'))
       );

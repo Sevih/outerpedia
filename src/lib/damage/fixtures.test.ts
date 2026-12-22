@@ -93,4 +93,20 @@ describe('fixtures dorées (harnais § 4)', () => {
       }
     });
   }
+
+  // Heavy Strike : −100 % de chance de critique au lancement. Rhona et Tamamo
+  // n'ont aucune ligne critique, base et bursts compris ; Viella en garde une.
+  it.each([
+    ['Tamamo', true],
+    ['Rhona vs', true],
+    ['Viella vs', false],
+  ])('%s : aucune ligne critique = %s', (hero, none) => {
+    const fixtures = FIXTURES.filter((f) => f.name.includes(hero));
+    expect(fixtures.length).toBeGreaterThan(0);
+    for (const f of fixtures) {
+      const branches = replayFixture(f, data).lines.map((l) => l.branch);
+      expect(branches).toContain('normal');
+      expect(!branches.includes('critical'), f.name).toBe(none);
+    }
+  });
 });

@@ -2272,6 +2272,20 @@ export function buildDamageReport(
     if (sk && !byType.has(sk.type)) byType.set(sk.type, sk);
   }
 
+  // Heavy Strike (Rhona, Tamamo-no-Mae, Nella) : « This attack cannot deal a
+  // critical hit », codé en −100 % de chance de critique au lancement par le KIT.
+  // Le même buff posé par un boss reste une simple baisse de la stat.
+  const kitForbidsCrit = (skillType: string): boolean =>
+    kitPassives.entries.some(
+      ({ side, active, callers, buff }) =>
+        side === 'attacker' &&
+        active &&
+        (!callers || callers.includes(skillType)) &&
+        buff.type === 'BT_STAT' &&
+        buff.stat === 'ST_CRITICAL_RATE' &&
+        buff.applyingType === 'OAT_RATE' &&
+        (buff.value ?? 0) <= -1000,
+    );
   // Familles à canal de STAT (§ 16.1) — par slot, elles recalculent les
   // stats de la ligne au lieu d'entrer en buffs de scénario.
   const isStatChannel = (b: ActiveBuff): boolean =>
@@ -2769,7 +2783,8 @@ export function buildDamageReport(
       gatedAtk = [...gatedAtk.filter((b) => !removed.has(b)), ...added.attacker];
       gatedDef = [...gatedDef.filter((b) => !removed.has(b)), ...added.defender];
     }
-    let slotScenario: ReportScenario = scenario;
+    const cannotCrit = kitForbidsCrit(sk.type);
+    let slotScenario: ReportScenario = cannotCrit ? { ...scenario, cannotCrit } : scenario;
     if (gatedAtk.length || gatedDef.length || removed.size) {
       const statAtk = gatedAtk.filter(isStatChannel);
       const buffAtk = gatedAtk.filter((b) => !isStatChannel(b));
@@ -2832,7 +2847,7 @@ export function buildDamageReport(
           hp > 0 ? { maxHP: hp, hp: Math.floor((hp * (target.hpPct ?? 100)) / 100) } : undefined;
       }
       slotScenario = {
-        ...scenario,
+        ...slotScenario,
         attacker: slotAttacker,
         defender: slotDefender,
         attackerBuffs: [...baseAtk, ...buffAtk],

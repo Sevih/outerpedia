@@ -50,10 +50,10 @@ const rankIdx = (name: string): number => {
 };
 
 // Contre un boss Feu : Caren (Eau, Striker) a l'avantage, Eris (Feu, Striker)
-// est neutre, Rhona (Terre, Striker) est désavantagée.
+// est neutre, Tanya (Terre, Striker) est désavantagée.
 const CAREN = '2000089';
 const ERIS = '2000117';
-const RHONA = '2000008';
+const TANYA = '2000016';
 
 /** Dégâts critiques de 300 % : l'écart de taux se lit sans toucher au plancher. */
 const attacker = (id: string): AttackerBuildInput => ({
@@ -162,12 +162,12 @@ describe('Singularity — règle d’élément à partir de S (−70 % au final)
   it('avantage : rien ; neutre ou désavantage : 30 % des dégâts', () => {
     expect(kept(CAREN, 'S')).toBe(1);
     expect(kept(ERIS, 'S')).toBeCloseTo(0.3, 2);
-    expect(kept(RHONA, 'S')).toBeCloseTo(0.3, 2);
+    expect(kept(TANYA, 'S')).toBeCloseTo(0.3, 2);
   });
 
   it('avant S : pas de règle d’élément', () => {
     expect(kept(ERIS, 'AAA++')).toBe(1);
-    expect(kept(RHONA, 'AAA++')).toBe(1);
+    expect(kept(TANYA, 'AAA++')).toBe(1);
   });
 });
 

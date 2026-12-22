@@ -86,6 +86,15 @@ describe('report — probabilités § 4', () => {
       { branch: 'normal', probability: 1 },
     ]);
   });
+
+  it('un skill qui ne peut pas critiquer (Heavy Strike) n’a pas de branche critique', () => {
+    expect(enumerateBranches({ criticalRate: 1000 }, { avoid: 0 }, false, false, true)).toEqual([
+      { branch: 'normal', probability: 1 },
+    ]);
+    const missed = enumerateBranches({ criticalRate: 1000 }, { avoid: 100 }, false, false, true);
+    expect(missed.map((b) => b.branch)).toEqual(['normal', 'miss']);
+    expect(missed.reduce((s, b) => s + b.probability, 0)).toBeCloseTo(1, 12);
+  });
 });
 
 describe('report — groupHitsByChain', () => {

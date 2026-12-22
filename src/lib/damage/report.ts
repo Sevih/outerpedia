@@ -310,6 +310,8 @@ export interface ReportScenario {
   defenderCasterAliveAllies?: number;
   /** Overrides de contenu § 7.5bis (world boss special / infiltrate) : normal ×1000 forcé. */
   forceNormalOverride?: boolean;
+  /** Skill qui ne peut JAMAIS critiquer (Heavy Strike) : pas de branche. */
+  cannotCrit?: boolean;
   /** Force l'émission de la branche MISS même sans esquive — le miss n'existe
    *  plus hors buff de « miss chance » ; sert à comparer un coup manqué. */
   includeMissBranch?: boolean;
@@ -418,25 +420,28 @@ const BRANCH_TYPE: Record<DamageBranch, DamageRateType> = {
  * l'esquive se tire d'abord (§ 7.4), le critique ensuite (§ 7.5) —
  * P(miss) = P‰(avoid), P(crit) = (1 − P(miss)) × P‰(critRate), normal = reste.
  * Un override de contenu (§ 7.5bis) écrase tout : normal, P = 1.
+ * `cannotCrit` : le kit interdit le critique, sa branche n'existe pas.
  */
 export function enumerateBranches(
   attacker: Pick<ReportAttacker, 'criticalRate'>,
   defender: Pick<ReportDefender, 'avoid'>,
   forceNormalOverride?: boolean,
   includeMiss?: boolean,
+  cannotCrit?: boolean,
 ): { branch: DamageBranch; probability: number }[] {
   if (forceNormalOverride) return [{ branch: 'normal', probability: 1 }];
   const pMiss = permilleSuccessProbability(defender.avoid);
-  const pCrit = (1 - pMiss) * permilleSuccessProbability(attacker.criticalRate);
+  const pCrit = cannotCrit ? 0 : (1 - pMiss) * permilleSuccessProbability(attacker.criticalRate);
   const pNormal = 1 - pMiss - pCrit;
-  // Normal et critique sont TOUJOURS émises (Sevih 05/08/2026) : les dégâts
-  // d'une branche ne dépendent pas de sa probabilité — P = 0 reste exact et
+  // Hors `cannotCrit`, normal et critique sont TOUJOURS émises (Sevih
+  // 05/08/2026) : les dégâts d'une branche ne dépendent pas de sa probabilité,
+  // P = 0 reste exact et
   // l'espérance n'en pondère rien. Le miss n'existe plus dans le jeu courant
   // hors buff de « miss chance » : émis seulement si possible (esquive > 0)
   // ou FORCÉ par le scénario (comparaison d'un coup manqué observé).
   const branches: { branch: DamageBranch; probability: number }[] = [
     { branch: 'normal', probability: pNormal > 0 ? pNormal : 0 },
-    { branch: 'critical', probability: pCrit },
+    ...(cannotCrit ? [] : [{ branch: 'critical' as const, probability: pCrit }]),
   ];
   if (pMiss > 0 || includeMiss) branches.push({ branch: 'miss', probability: pMiss });
   return branches;
@@ -590,6 +595,7 @@ export function buildSkillReport(
     scenario.defender,
     scenario.forceNormalOverride,
     scenario.includeMissBranch,
+    scenario.cannotCrit,
   );
 
   // Taux § 7 par branche — via le chemin « additive » de checkDamageRate
