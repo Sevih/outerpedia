@@ -4605,6 +4605,9 @@ describe('saveBannerList — écritures injectées', () => {
   };
   const TITIA: Banner = { id: '2000122', name: 'Titia', start: '2026-09-08', end: '2026-10-06' };
 
+  /** Ce que le disque porte, et que la page a chargé. */
+  const DISK: Banner[] = [RIN];
+
   /**
    * Les trois écritures, factices : elles notent leur ordre. `saveBanners` tient
    * le contrat du store — la VRAIE validation, et rien d'écrit si elle refuse.
@@ -4618,6 +4621,7 @@ describe('saveBannerList — écritures injectées', () => {
       git: [] as [string[], string][],
     };
     const fake: BannersDeps = {
+      loadBanners: () => DISK,
       saveBanners: async (list) => {
         const errors = validateBanners(list);
         if (errors.length) return errors;
@@ -4641,7 +4645,7 @@ describe('saveBannerList — écritures injectées', () => {
   it('fichier → R2 → commit, sur le seul banner.json, la liste entière', async () => {
     const { calls, fake } = deps();
     const steps: string[] = [];
-    const out = await saveBannerList([RIN, TITIA], ['Titia'], fake, (line, doing) =>
+    const out = await saveBannerList([RIN, TITIA], DISK, ['Titia'], fake, (line, doing) =>
       steps.push(`${doing ? '… ' : ''}${line}`),
     );
 
@@ -4654,6 +4658,7 @@ describe('saveBannerList — écritures injectées', () => {
       ],
       issues: [],
       written: true,
+      stale: false,
     });
     expect(calls.order).toEqual(['fichier', 'R2', 'commit']);
     expect(calls.written).toEqual([[RIN, TITIA]]);
@@ -4668,7 +4673,7 @@ describe('saveBannerList — écritures injectées', () => {
 
   it('n’écrit que les quatre champs du fichier : les clés de la page restent à la page', async () => {
     const { calls, fake } = deps();
-    await saveBannerList([{ ...RIN, key: 7, was: null } as Banner], ['Resonance Rin'], fake);
+    await saveBannerList([{ ...RIN, key: 7, was: null } as Banner], DISK, ['Resonance Rin'], fake);
     expect(calls.written).toEqual([[RIN]]);
   });
 
@@ -4676,7 +4681,7 @@ describe('saveBannerList — écritures injectées', () => {
     const { calls, fake } = deps({
       publish: { ok: false, purged: false, error: 'R2_* absents de .env.local' },
     });
-    const out = await saveBannerList([RIN], ['Resonance Rin'], fake);
+    const out = await saveBannerList([RIN], DISK, ['Resonance Rin'], fake);
 
     expect(calls.order).toEqual(['fichier', 'R2', 'commit']);
     expect(out).toMatchObject({ ok: false, written: true, issues: [] });
@@ -4690,7 +4695,7 @@ describe('saveBannerList — écritures injectées', () => {
 
   it('R2 publié sans purge de l’edge : dit, et ce n’est pas un échec', async () => {
     const { fake } = deps({ publish: { ok: true, purged: false, error: 'jeton absent' } });
-    const out = await saveBannerList([RIN], ['Resonance Rin'], fake);
+    const out = await saveBannerList([RIN], DISK, ['Resonance Rin'], fake);
     expect(out.ok).toBe(true);
     expect(out.log[1]).toBe('publié sur R2 (jeton absent) — en ligne en ≤ 10 min.');
   });
@@ -4698,7 +4703,7 @@ describe('saveBannerList — écritures injectées', () => {
   it('validation en échec : rien d’écrit, ni publié, ni committé — l’erreur située', async () => {
     const { calls, fake } = deps();
     const draft: Banner = { id: '2000122', name: 'Titia', start: '', end: '' };
-    const out = await saveBannerList([RIN, draft, { ...RIN, id: '' }], ['Titia'], fake);
+    const out = await saveBannerList([RIN, draft, { ...RIN, id: '' }], DISK, ['Titia'], fake);
 
     expect(calls.order).toEqual([]);
     expect(out).toEqual({
@@ -4714,17 +4719,33 @@ describe('saveBannerList — écritures injectées', () => {
         { index: 2, message: 'Banner 3 (Resonance Rin): character id is required.' },
       ],
       written: false,
+      stale: false,
     });
+  });
+
+  it('le disque a changé depuis le chargement : `stale`, rien d’écrit, ni publié, ni committé', async () => {
+    const { calls, fake } = deps();
+    for (const was of [[RIN, TITIA], [{ ...RIN, end: '2026-10-21' }], [], undefined]) {
+      const out = await saveBannerList([RIN, TITIA], was, ['Titia'], fake);
+      expect(out).toMatchObject({ ok: false, written: false, stale: true, issues: [] });
+      expect(out.log[0]).toContain('le disque a changé depuis le chargement');
+    }
+    expect(calls.order).toEqual([]);
+    // Le même contenu, ses clés dans un autre ordre : ce n'est pas un changement.
+    const { id, name, start, end } = RIN;
+    const same = await saveBannerList([RIN, TITIA], [{ end, start, name, id }], ['Titia'], fake);
+    expect(same).toMatchObject({ ok: true, written: true, stale: false });
   });
 
   it('une liste qui n’en est pas une : refusée avant le store', async () => {
     const { calls, fake } = deps();
-    const out = await saveBannerList(undefined as unknown as Banner[], [], fake);
+    const out = await saveBannerList(undefined as unknown as Banner[], DISK, [], fake);
     expect(out).toEqual({
       ok: false,
       log: ['Liste de bannières attendue.'],
       issues: [],
       written: false,
+      stale: false,
     });
     expect(calls.order).toEqual([]);
   });
@@ -4732,7 +4753,7 @@ describe('saveBannerList — écritures injectées', () => {
   it('le message de commit : un nom, trois noms, puis le compte', async () => {
     const message = async (changed: string[]) => {
       const { calls, fake } = deps();
-      await saveBannerList([RIN], changed, fake);
+      await saveBannerList([RIN], DISK, changed, fake);
       return calls.git[0][1];
     };
     expect(await message(['Titia'])).toBe('chore(banner): Titia');
@@ -4750,7 +4771,7 @@ describe('saveBannerList — écritures injectées', () => {
 
   it('un commit refusé est un échec d’après écriture : le disque porte la liste', async () => {
     const { fake } = deps({ git: { ok: false, log: ['git commit a échoué'] } });
-    const out = await saveBannerList([RIN], ['Resonance Rin'], fake);
+    const out = await saveBannerList([RIN], DISK, ['Resonance Rin'], fake);
     expect(out).toMatchObject({ ok: false, written: true });
     expect(out.log.at(-1)).toBe('git commit a échoué');
   });
@@ -5375,6 +5396,9 @@ describe('saveChangelogList — écritures injectées', () => {
     content: { en: ['First.', 'Second.'] },
   };
 
+  /** Ce que le disque porte, et que la page a chargé. */
+  const DISK: ChangelogEntry[] = [LAMBDA];
+
   /**
    * Les deux écritures, factices : elles notent leur ordre. `saveChangelog` tient
    * le contrat du store — sa règle du titre anglais, et rien d'écrit s'il refuse.
@@ -5387,6 +5411,7 @@ describe('saveChangelogList — écritures injectées', () => {
       git: [] as [string[], string][],
     };
     const fake: ChangelogDeps = {
+      loadChangelog: () => DISK,
       saveChangelog: async (list) => {
         calls.asked += 1;
         const errors = list.flatMap((e, i) =>
@@ -5409,7 +5434,7 @@ describe('saveChangelogList — écritures injectées', () => {
   it('fichier → commit, sur le seul changelog.json, la liste entière — pas de R2', async () => {
     const { calls, fake } = deps();
     const steps: string[] = [];
-    const out = await saveChangelogList([LAMBDA, NEWS], ['Demiurge Lambda'], fake, (line) =>
+    const out = await saveChangelogList([LAMBDA, NEWS], DISK, ['Demiurge Lambda'], fake, (line) =>
       steps.push(line),
     );
 
@@ -5421,6 +5446,7 @@ describe('saveChangelogList — écritures injectées', () => {
       ],
       issues: [],
       written: true,
+      stale: false,
     });
     expect(calls.order).toEqual(['fichier', 'commit']);
     expect(calls.written).toEqual([[LAMBDA, NEWS]]);
@@ -5450,6 +5476,7 @@ describe('saveChangelogList — écritures injectées', () => {
         { ...NEWS, link: { kind: 'video', href: '/x' }, draft: 'oui' },
         { ...NEWS, link: { kind: 'character', slug: ' titia ', href: '/ignoré' } },
       ],
+      DISK,
       ['Annihilator'],
       fake,
     );
@@ -5485,6 +5512,7 @@ describe('saveChangelogList — écritures injectées', () => {
         { ...NEWS, id: 'PAS-UN-ID' },
         { ...NEWS, id: 12 },
       ],
+      DISK,
       [],
       fake,
     );
@@ -5503,7 +5531,7 @@ describe('saveChangelogList — écritures injectées', () => {
     expect(real.length).toBeGreaterThan(100);
     expect(real.every((e) => /^[0-9a-f]{8}$/.test(e.id))).toBe(true);
     const { calls, fake } = deps();
-    const out = await saveChangelogList(structuredClone(real), [], fake);
+    const out = await saveChangelogList(structuredClone(real), DISK, [], fake);
     expect(out.ok).toBe(true);
     expect(JSON.stringify(calls.written[0])).toBe(JSON.stringify(real));
     expect(calls.git[0][1]).toBe('chore(changelog): mise à jour du journal');
@@ -5513,6 +5541,7 @@ describe('saveChangelogList — écritures injectées', () => {
     const { calls, fake } = deps();
     const out = await saveChangelogList(
       [LAMBDA, { ...NEWS, title: { fr: 'Sans anglais' } }, { ...NEWS, title: { en: '  ' } }],
+      DISK,
       ['x'],
       fake,
     );
@@ -5524,6 +5553,7 @@ describe('saveChangelogList — écritures injectées', () => {
         { index: 2, message: 'Entrée 3 : titre EN requis.' },
       ],
       written: false,
+      stale: false,
     });
     expect(calls.order).toEqual([]);
     expect(calls.written).toEqual([]);
@@ -5544,6 +5574,7 @@ describe('saveChangelogList — écritures injectées', () => {
         },
         { ...NEWS, content: { en: ['Released in {month}.'] } },
       ],
+      DISK,
       ['{guide}'],
       fake,
     );
@@ -5558,6 +5589,7 @@ describe('saveChangelogList — écritures injectées', () => {
         { index: 2, message: 'Entrée 3 : champ de gabarit non rempli — {month}.' },
       ],
       written: false,
+      stale: false,
     });
     // Le store n'a même pas été sollicité : il aurait écrit, lui ne connaît pas les gabarits.
     expect(calls.asked).toBe(0);
@@ -5567,7 +5599,7 @@ describe('saveChangelogList — écritures injectées', () => {
   it('le message de commit : un titre, jusqu’à trois, leur nombre au-delà', async () => {
     const message = async (changed: string[]) => {
       const { calls, fake } = deps();
-      await saveChangelogList([LAMBDA], changed, fake);
+      await saveChangelogList([LAMBDA], DISK, changed, fake);
       return calls.git[0][1];
     };
     expect(await message(['Demiurge Lambda'])).toBe('chore(changelog): Demiurge Lambda');
@@ -5580,20 +5612,33 @@ describe('saveChangelogList — écritures injectées', () => {
     expect(await message([])).toBe('chore(changelog): mise à jour du journal');
   });
 
+  it('le disque a changé depuis le chargement : `stale`, ni validé, ni écrit, ni committé', async () => {
+    const { calls, fake } = deps();
+    const corrected = { ...LAMBDA, title: { en: 'Demiurge Lambda (fixed)' } };
+    for (const was of [[corrected], [], undefined]) {
+      const out = await saveChangelogList([NEWS, LAMBDA], was, ['News'], fake);
+      expect(out).toMatchObject({ ok: false, written: false, stale: true, issues: [] });
+      expect(out.log[0]).toContain('le disque a changé depuis le chargement');
+    }
+    expect(calls.asked).toBe(0);
+    expect(calls.order).toEqual([]);
+  });
+
   it('refuse ce qui n’est pas une liste, sans rien écrire', async () => {
     const { calls, fake } = deps();
-    expect(await saveChangelogList({ list: [LAMBDA] }, [], fake)).toEqual({
+    expect(await saveChangelogList({ list: [LAMBDA] }, DISK, [], fake)).toEqual({
       ok: false,
       log: ['Liste d’entrées attendue.'],
       issues: [],
       written: false,
+      stale: false,
     });
     expect(calls.asked).toBe(0);
   });
 
   it('un commit refusé est un échec d’après écriture : le disque porte la liste', async () => {
     const { fake } = deps({ git: { ok: false, log: ['git commit a échoué'] } });
-    const out = await saveChangelogList([LAMBDA], ['Demiurge Lambda'], fake);
+    const out = await saveChangelogList([LAMBDA], DISK, ['Demiurge Lambda'], fake);
     expect(out).toMatchObject({ ok: false, written: true });
     expect(out.log.at(-1)).toBe('git commit a échoué');
   });

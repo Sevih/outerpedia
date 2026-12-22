@@ -1,7 +1,18 @@
 // Onglet « Journal du site » : le changelog du site (`changelog.json`) — une
 // entrée se pose par gabarit, se traduit, et se relit telle que la page
 // `/changelog` la montrera.
-import { $, esc, getJson, heroRoster, log, post, sections, state, stateLoaded } from '../lib.js';
+import {
+  $,
+  esc,
+  getJson,
+  heroRoster,
+  log,
+  post,
+  sections,
+  staleNote,
+  state,
+  stateLoaded,
+} from '../lib.js';
 import { heroTile } from '../hero-tile.mjs';
 
 // `/api/changelog/state` : le fichier curé dans son ordre, le jour UTC, le
@@ -863,9 +874,31 @@ $('j-form').onclick = (e) => {
 };
 
 // ------------------------------------------------------ le disque
-async function load() {
-  data = await getJson('/api/changelog/state');
+const bar = $('j-save').closest('.savebar');
+const unreadable = (e) => log([`Journal du site illisible : ${e}`], false);
+
+/** L'état lu devient la liste en cours : la saisie en attente est abandonnée. */
+function take(s) {
+  staleNote(bar);
+  data = s;
   resetRows();
+}
+const load = async () => take(await getJson('/api/changelog/state'));
+
+/**
+ * Relu en revenant à l'onglet, si rien n'attend : une fusion a pu toucher le
+ * fichier, et un enregistrement parti de l'ancienne liste serait refusé. Le
+ * disque inchangé, rien ne bouge à l'écran.
+ */
+async function refresh() {
+  const was = data;
+  if (!was.today || pending()) return;
+  const now = await getJson('/api/changelog/state');
+  // Une saisie, ou une autre lecture, a pu passer devant.
+  if (data !== was || pending()) return;
+  if (JSON.stringify(now.entries) === JSON.stringify(was.entries)) return;
+  take(now);
+  render();
 }
 
 $('j-reset').onclick = () => {
@@ -882,10 +915,12 @@ $('j-save').onclick = async () => {
   const moved = [...rows.filter(changed).map((r) => titleOf(toEntry(r))), ...removed.map(titleOf)];
   $('j-save').disabled = $('j-reset').disabled = true;
   $('j-save').classList.add('busy');
+  staleNote(bar);
   log([], undefined, 'envoi du journal au serveur');
   try {
     const out = await post('/api/changelog', {
       list: sent.map((r) => (changed(r) ? toEntry(r) : r.was)),
+      was: data.entries,
       changed: moved,
     });
     // Un refus n'a rien écrit : les changements restent en attente, l'entrée
@@ -897,6 +932,12 @@ $('j-save').onclick = async () => {
         issues.set(key, [issues.get(key), issue.message].filter(Boolean).join(' ; '));
     }
     if (out.written) await load();
+    // Le disque a changé : la saisie reste, recharger est un choix.
+    else if (out.stale)
+      staleNote(bar, {
+        copy: () => rows.filter(changed).map(toEntry),
+        reload: () => load().then(render).catch(unreadable),
+      });
   } catch (e) {
     log([`Enregistrement du journal interrompu : ${e}`], false);
   } finally {
@@ -966,7 +1007,7 @@ sections.register('changelog', {
           openTemplate(template, values);
         }
       })
-      .catch((e) => log([`Journal du site illisible : ${e}`], false));
+      .catch(unreadable);
   },
   // À la première venue à l'écran : le roster des persos, lu une fois pour la
   // page (`heroRoster`). Rien à redessiner — les suggestions se dessinent à la
@@ -975,6 +1016,7 @@ sections.register('changelog', {
     heroRoster().then((map) => {
       if (map.size) heroes = map;
     });
+    refresh().catch(unreadable);
   },
   // Des changements en attente ne survivent pas à un rechargement de la page.
   dirty: () => pending(),

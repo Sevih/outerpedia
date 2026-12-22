@@ -851,15 +851,20 @@ function locateBannerError(error: string): BannerIssue {
   return { index: m ? Number(m[1]) - 1 : null, message: error };
 }
 
-/** Les trois écritures de `saveBannerList`, injectées : le store, R2, git. */
+/** La lecture et les trois écritures de `saveBannerList`, injectées : le store, R2, git. */
 export interface BannersDeps {
+  loadBanners: () => Banner[];
   saveBanners: (list: Banner[]) => Promise<string[]>;
   publishBanners: () => Promise<RuntimePublishResult>;
   commitPaths: (paths: string[], message: string, report?: Report) => Outcome;
 }
 
 /** Celles de la route : le store et la publication de l'admin, le vrai `commitPaths`. */
-export const BANNERS_DEPS: BannersDeps = { saveBanners, publishBanners, commitPaths };
+export const BANNERS_DEPS: BannersDeps = { loadBanners, saveBanners, publishBanners, commitPaths };
+
+/** Le refus d'une LISTE entière dont le disque ne porte plus la version chargée. */
+const STALE_LIST =
+  'REFUSÉ — le disque a changé depuis le chargement : rien n’est écrit, la saisie reste à la page.';
 
 /** Au-delà, le message de commit compte les bannières au lieu de les nommer. */
 const BANNERS_NAMED = 3;
@@ -879,6 +884,10 @@ function bannerCommitMessage(changed: string[]): string {
  * (ajoutées, modifiées, retirées) : la page les connaît, le message de commit
  * les dit.
  *
+ * `was` — la liste telle que la page l'avait chargée — doit être ce que le
+ * disque porte encore : sinon `stale`, et rien n'est écrit. Sans cette garde, la
+ * liste d'une page ouverte avant une fusion effaçait ce que la fusion apportait.
+ *
  * Une erreur de validation n'écrit, ne publie ni ne committe RIEN : `issues`
  * les situe pour la page, le journal les dit.
  *
@@ -889,12 +898,20 @@ function bannerCommitMessage(changed: string[]): string {
  */
 export async function saveBannerList(
   list: Banner[],
+  was: unknown,
   changed: string[],
   deps: BannersDeps,
   report?: Report,
-): Promise<Outcome & { issues: BannerIssue[]; written: boolean }> {
-  if (!Array.isArray(list))
-    return { ok: false, log: ['Liste de bannières attendue.'], issues: [], written: false };
+): Promise<Outcome & { issues: BannerIssue[]; written: boolean; stale: boolean }> {
+  const refuse = (log: string[], issues: BannerIssue[] = [], stale = false) => ({
+    ok: false,
+    log,
+    issues,
+    written: false,
+    stale,
+  });
+  if (!Array.isArray(list)) return refuse(['Liste de bannières attendue.']);
+  if (canonJson(was) !== canonJson(deps.loadBanners())) return refuse([STALE_LIST], [], true);
   // Les quatre champs du fichier, et eux seuls : la page porte aussi ses clés.
   const banners = list.map((b): Banner => ({
     id: String(b?.id ?? ''),
@@ -905,12 +922,10 @@ export async function saveBannerList(
 
   const errors = await deps.saveBanners(banners);
   if (errors.length)
-    return {
-      ok: false,
-      log: errors.map((e) => `REFUSÉ — ${e}`),
-      issues: errors.map(locateBannerError),
-      written: false,
-    };
+    return refuse(
+      errors.map((e) => `REFUSÉ — ${e}`),
+      errors.map(locateBannerError),
+    );
 
   const j = journal(report);
   const n = banners.length;
@@ -937,6 +952,7 @@ export async function saveBannerList(
     ],
     issues: [],
     written: true,
+    stale: false,
   };
 }
 
@@ -1359,14 +1375,15 @@ function locateChangelogError(error: string): ChangelogIssue {
   return { index: m ? Number(m[1]) - 1 : null, message: error };
 }
 
-/** Les deux écritures de `saveChangelogList`, injectées : le store, git. */
+/** La lecture et les deux écritures de `saveChangelogList`, injectées : le store, git. */
 export interface ChangelogDeps {
+  loadChangelog: () => ChangelogEntry[];
   saveChangelog: (list: UnsavedChangelogEntry[]) => Promise<string[]>;
   commitPaths: (paths: string[], message: string, report?: Report) => Outcome;
 }
 
 /** Celles de la route : le store de l'admin, le vrai `commitPaths`. */
-export const CHANGELOG_DEPS: ChangelogDeps = { saveChangelog, commitPaths };
+export const CHANGELOG_DEPS: ChangelogDeps = { loadChangelog, saveChangelog, commitPaths };
 
 /** Au-delà, le message de commit compte les entrées au lieu de les nommer. */
 const CHANGELOG_NAMED = 3;
@@ -1388,6 +1405,9 @@ function changelogCommitMessage(changed: string[]): string {
  * Pas de R2 : le site lit `changelog.json` par import statique, une entrée
  * n'est en ligne qu'après « Pousser » et le build de la CI.
  *
+ * `was`, la liste telle que la page l'avait chargée, doit être ce que le disque
+ * porte encore, sinon `stale` et rien n'est écrit (la règle des Bannières).
+ *
  * Deux refus, qui n'écrivent ni ne committent RIEN, situés par rang (`issues`) :
  * un champ de gabarit encore écrit dans une entrée (`{guide}` — vu d'abord, le
  * store ne le connaît pas), puis la validation du store (titre anglais, type,
@@ -1395,12 +1415,20 @@ function changelogCommitMessage(changed: string[]): string {
  */
 export async function saveChangelogList(
   list: unknown,
+  was: unknown,
   changed: string[],
   deps: ChangelogDeps,
   report?: Report,
-): Promise<Outcome & { issues: ChangelogIssue[]; written: boolean }> {
-  if (!Array.isArray(list))
-    return { ok: false, log: ['Liste d’entrées attendue.'], issues: [], written: false };
+): Promise<Outcome & { issues: ChangelogIssue[]; written: boolean; stale: boolean }> {
+  const refuse = (log: string[], issues: ChangelogIssue[] = [], stale = false) => ({
+    ok: false,
+    log,
+    issues,
+    written: false,
+    stale,
+  });
+  if (!Array.isArray(list)) return refuse(['Liste d’entrées attendue.']);
+  if (canonJson(was) !== canonJson(deps.loadChangelog())) return refuse([STALE_LIST], [], true);
   const entries = list.map(cleanChangelogEntry);
 
   const unfilled = entries.flatMap((e, index): ChangelogIssue[] => {
@@ -1418,12 +1446,10 @@ export async function saveChangelogList(
     ? unfilled
     : (await deps.saveChangelog(entries)).map(locateChangelogError);
   if (issues.length)
-    return {
-      ok: false,
-      log: issues.map((i) => `REFUSÉ — ${i.message}`),
+    return refuse(
+      issues.map((i) => `REFUSÉ — ${i.message}`),
       issues,
-      written: false,
-    };
+    );
 
   const j = journal(report);
   const n = entries.length;
@@ -1431,7 +1457,13 @@ export async function saveChangelogList(
     `${n} entrée${n > 1 ? 's écrites' : ' écrite'} dans ${CHANGELOG_PATH} — lu au build : en ligne après « Pousser » et la CI.`,
   );
   const commit = deps.commitPaths([CHANGELOG_PATH], changelogCommitMessage(changed), report);
-  return { ok: commit.ok, log: [...j.lines, ...commit.log], issues: [], written: true };
+  return {
+    ok: commit.ok,
+    log: [...j.lines, ...commit.log],
+    issues: [],
+    written: true,
+    stale: false,
+  };
 }
 
 /** Ce que la page `/changelog` montrerait d'une entrée, dans une langue. */

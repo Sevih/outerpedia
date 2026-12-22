@@ -614,11 +614,16 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
   }
 
   if (req.method === 'POST' && url.pathname === '/api/banners') {
-    // La liste est l'ÉTAT COMPLET, comme dans l'admin ; `changed` nomme les
-    // bannières qui ont bougé, pour le message de commit.
-    const { list, changed } = await body<{ list: Banner[]; changed?: unknown }>(req);
+    // La liste est l'ÉTAT COMPLET, comme dans l'admin ; `was` est ce que la page
+    // avait chargé — un disque qui a bougé depuis refuse (`stale`) ; `changed`
+    // nomme les bannières qui ont bougé, pour le message de commit.
+    const { list, was, changed } = await body<{
+      list: Banner[];
+      was?: unknown;
+      changed?: unknown;
+    }>(req);
     await stream(res, (report) =>
-      withGit(saveBannerList(list, strings(changed), BANNERS_DEPS, report)),
+      withGit(saveBannerList(list, was, strings(changed), BANNERS_DEPS, report)),
     );
     return;
   }
@@ -680,12 +685,16 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
   }
 
   if (req.method === 'POST' && url.pathname === '/api/changelog') {
-    // La liste est l'ÉTAT COMPLET, comme dans l'admin ; `changed` porte les
-    // titres des entrées qui ont bougé, pour le message de commit. Pas de R2 :
+    // La liste est l'ÉTAT COMPLET, comme dans l'admin ; `was` est ce que la page
+    // avait chargé (la garde des bannières) ; `changed` porte les titres des entrées qui ont bougé, pour le message de commit. Pas de R2 :
     // le site lit le fichier au build.
-    const { list, changed } = await body<{ list?: unknown; changed?: unknown }>(req);
+    const { list, was, changed } = await body<{
+      list?: unknown;
+      was?: unknown;
+      changed?: unknown;
+    }>(req);
     await stream(res, (report) =>
-      withGit(saveChangelogList(list, strings(changed), CHANGELOG_DEPS, report)),
+      withGit(saveChangelogList(list, was, strings(changed), CHANGELOG_DEPS, report)),
     );
     return;
   }

@@ -1,6 +1,17 @@
 // Onglet « Bannières » : les fenêtres de recrutement de la home (`banner.json`),
 // et ce que la table du jeu en sait de plus.
-import { $, esc, getJson, heroRoster, log, post, sections, state, stateLoaded } from '../lib.js';
+import {
+  $,
+  esc,
+  getJson,
+  heroRoster,
+  log,
+  post,
+  sections,
+  staleNote,
+  state,
+  stateLoaded,
+} from '../lib.js';
 import { heroTile } from '../hero-tile.mjs';
 
 // `/api/banners/state` : le fichier curé, le jour UTC, le roster, et le diff du
@@ -325,10 +336,32 @@ $('b-reset').onclick = () => {
 };
 
 // ------------------------------------------------------ le disque
-async function loadBanners() {
-  data = await getJson('/api/banners/state');
+const bar = $('b-save').closest('.savebar');
+const unreadable = (e) => log([`Bannières illisibles : ${e}`], false);
+
+/** L'état lu devient la liste en cours : la saisie en attente est abandonnée. */
+function take(s) {
+  staleNote(bar);
+  data = s;
   names = new Map(data.roster.map((c) => [c.id, c.name]));
   resetRows();
+}
+const loadBanners = async () => take(await getJson('/api/banners/state'));
+
+/**
+ * Relu en revenant à l'onglet, si rien n'attend : une fusion a pu toucher le
+ * fichier, et un enregistrement parti de l'ancienne liste serait refusé. Le
+ * disque inchangé, rien ne bouge à l'écran.
+ */
+async function refresh() {
+  const was = data;
+  if (!was.today || pending()) return;
+  const now = await getJson('/api/banners/state');
+  // Une saisie, ou une autre lecture, a pu passer devant.
+  if (data !== was || pending()) return;
+  if (JSON.stringify(now.banners) === JSON.stringify(was.banners)) return;
+  take(now);
+  render();
 }
 
 $('b-save').onclick = async () => {
@@ -338,10 +371,12 @@ $('b-save').onclick = async () => {
   const moved = [...rows.filter(changed).map((r) => r.name), ...removed.map((b) => b.name)];
   $('b-save').disabled = $('b-reset').disabled = true;
   $('b-save').classList.add('busy');
+  staleNote(bar);
   log([], undefined, 'envoi des bannières au serveur');
   try {
     const r = await post('/api/banners', {
       list: sent.map(({ id, name, start, end }) => ({ id, name, start, end })),
+      was: data.banners,
       changed: moved,
     });
     // Un refus de validation n'a rien écrit : les changements restent en
@@ -354,6 +389,13 @@ $('b-save').onclick = async () => {
         issues.set(key, [issues.get(key), issue.message].filter(Boolean).join(' ; '));
     }
     if (r.written) await loadBanners();
+    // Le disque a changé : la saisie reste, recharger est un choix.
+    else if (r.stale)
+      staleNote(bar, {
+        copy: () =>
+          rows.filter(changed).map(({ id, name, start, end }) => ({ id, name, start, end })),
+        reload: () => loadBanners().then(render).catch(unreadable),
+      });
   } catch (e) {
     log([`Enregistrement des bannières interrompu : ${e}`], false);
   } finally {
@@ -392,11 +434,12 @@ sections.register('banners', {
     stateLoaded.then(() => {
       if (state.imgBase !== drawnBase && data.today) render();
     });
-    return loadBanners()
-      .then(render)
-      .catch((e) => log([`Bannières illisibles : ${e}`], false));
+    return loadBanners().then(render).catch(unreadable);
   },
-  open: askHeroes,
+  open: () => {
+    askHeroes();
+    refresh().catch(unreadable);
+  },
   // Des changements en attente ne survivent pas à un rechargement de la page.
   dirty: () => pending(),
   canLeave: bannersLeave,

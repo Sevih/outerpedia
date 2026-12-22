@@ -9348,6 +9348,7 @@ describe('Bannières — la page, sur le vrai markup', () => {
         path: '/api/banners',
         body: {
           list: [{ id: '5', name: 'Summer Anna', start: '', end: '' }, ...disk().banners],
+          was: disk().banners,
           changed: ['Summer Anna'],
         },
       },
@@ -9389,7 +9390,11 @@ describe('Bannières — la page, sur le vrai markup', () => {
     expect(page.calls).toEqual([
       {
         path: '/api/banners',
-        body: { list: saved, changed: ['Summer Anna', 'Dana (rerun)', 'Bella', 'Carla'] },
+        body: {
+          list: saved,
+          was: disk().banners,
+          changed: ['Summer Anna', 'Dana (rerun)', 'Bella', 'Carla'],
+        },
       },
     ]);
     expect(page.served.reads).toBe(2);
@@ -9403,6 +9408,49 @@ describe('Bannières — la page, sur le vrai markup', () => {
     ]);
     // La détection ne propose plus ce qui est inséré ni aligné.
     expect(page.game().map(([name]) => name)).toEqual(['9']);
+  });
+
+  it('« Enregistrer » refusé, le disque a changé : la saisie reste ; « Recharger » montre le disque', async () => {
+    const page = await banners({
+      saved: () => ({ ok: false, log: ['REFUSÉ'], issues: [], written: false, stale: true }),
+    });
+    page.type(page.field(page.row('Dana'), 'name') as HTMLInputElement, 'Dana (rerun)');
+    page.el('b-save').click();
+    await page.settle();
+    await page.settle();
+    expect(page.served.reads).toBe(1);
+    expect(page.row('Dana (rerun)')).toBeDefined();
+    expect(page.el('b-count').textContent).toBe('1 changement');
+
+    page.all('.stale-note [data-act="stale-reload"]')[0].click();
+    await page.settle();
+    await page.settle();
+    expect(page.served.reads).toBe(2);
+    expect(page.row('Dana')).toBeDefined();
+    expect(page.el('b-count').textContent).toBe('aucune modification');
+    expect(page.all('.stale-note')).toEqual([]);
+  });
+
+  it('au retour sur l’onglet, la liste est relue si rien n’attend', async () => {
+    const page = await banners();
+    const to = async (tab: string) => {
+      page.all(`#tabs [data-tab="${tab}"]`)[0].click();
+      await page.settle();
+      await page.settle();
+    };
+    const moved = disk().banners.map((b) => (b.name === 'Dana' ? { ...b, name: 'Dana II' } : b));
+    page.served.state = disk({ banners: moved });
+    await to('coupons');
+    await to('banners');
+    expect(page.row('Dana II')).toBeDefined();
+    // Une saisie en attente : pas de relecture, elle reste.
+    page.type(page.field(page.row('Dana II'), 'name') as HTMLInputElement, 'Typed');
+    page.served.state = disk();
+    const { reads } = page.served;
+    await to('coupons');
+    await to('banners');
+    expect(page.served.reads).toBe(reads);
+    expect(page.row('Typed')).toBeDefined();
   });
 
   it('« Annuler » rend le disque ; quitter l’onglet avec des changements demande confirmation', async () => {
@@ -10761,6 +10809,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
             LAMBDA,
             NEWS,
           ],
+          was: disk().entries,
           changed: ['Tower, universal'],
         },
       },
@@ -11267,6 +11316,37 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     expect(page.el('j-count').textContent).toBe('1 entrée modifiée');
   });
 
+  it('« Enregistrer » refusé, le disque a changé : la saisie reste ; « Recharger » montre le disque', async () => {
+    const page = await journal({
+      saved: () => ({ ok: false, log: ['REFUSÉ'], issues: [], written: false, stale: true }),
+    });
+    await page.toggle('Universal Tower');
+    page.type(page.input('Universal Tower', 't', 'en'), 'Renamed');
+    await page.save();
+    expect(page.served.reads).toBe(1);
+    expect(page.titles()).toContain('Renamed');
+    expect(page.el('j-count').textContent).toBe('1 entrée modifiée');
+
+    page.served.state = disk({ entries: [LAMBDA, NEWS] });
+    page.all('.stale-note [data-act="stale-reload"]')[0].click();
+    await page.settle();
+    await page.settle();
+    expect(page.titles()).toEqual(['Demiurge Lambda', 'Outerpedia in French']);
+    expect(page.el('j-count').textContent).toBe('aucune modification');
+    expect(page.all('.stale-note')).toEqual([]);
+  });
+
+  it('au retour sur l’onglet, la liste est relue si rien n’attend', async () => {
+    const page = await journal();
+    page.served.state = disk({ entries: [LAMBDA, NEWS] });
+    for (const tab of ['coupons', 'changelog']) {
+      page.all(`#tabs [data-tab="${tab}"]`)[0].click();
+      await page.settle();
+      await page.settle();
+    }
+    expect(page.titles()).toEqual(['Demiurge Lambda', 'Outerpedia in French']);
+  });
+
   it('« Supprimer » retire l’entrée, et son titre part avec le commit', async () => {
     const page = await journal();
     await page.toggle('Universal Tower');
@@ -11278,7 +11358,10 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     page.served.state = disk({ entries: [LAMBDA, NEWS] });
     await page.save();
     expect(page.calls).toEqual([
-      { path: '/api/changelog', body: { list: [LAMBDA, NEWS], changed: ['Universal Tower'] } },
+      {
+        path: '/api/changelog',
+        body: { list: [LAMBDA, NEWS], was: disk().entries, changed: ['Universal Tower'] },
+      },
     ]);
     expect(page.el('j-summary').textContent).toBe('2 entrées');
     expect(page.el('j-count').textContent).toBe('aucune modification');
