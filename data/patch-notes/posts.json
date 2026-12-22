@@ -31,6 +31,16 @@
       "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/213ce7185b5a83ed.webp\" alt=\"\"></figure>\n\n\n\n<p>マスターの皆様、こんにちは。<br>GMあめです。</p>\n\n\n\n<p>アップデート後に確認された不具合について、以下のとおりご案内いたします。新たに確認された内容や対応状況は、本お知らせにてご案内いたします。</p>\n\n\n\n<p><strong>1. 【マイルーム】で家具の購入に必要な無償エーテルが不足している場合、有償エーテルを十分に所持していても家具を購入できない現象</strong></p>\n\n\n\n<p><strong>2. 【特別企画！クリティカル・クリスマス】の1週目のイベントショップで、「カオスモジュール選択ボックス【ユニーク】」の【お試し】または【使用】ボタンをタップすると、モジュールの固定オプションの効果と数値が表示されない現象</strong><br>→ 実際に獲得したモジュールには、固定オプションが正常に適用されます。</p>\n\n\n\n<p><strong>3. 【クロの冒険】の【操作方法】画面、【ゲームオーバー】画面および【一時停止】画面で、一部のテキストが韓国語で表示される現象</strong></p>\n\n\n\n<p>今後とも『アウタープレーン』をよろしくお願いいたします。</p>\n"
     },
     {
+      "id": 12844,
+      "date": "2026-12-22",
+      "modified": "2026-12-22T08:28:57",
+      "slug": "%ec%9d%b8%ea%b2%8c%ec%9e%84-%eb%b2%84%ed%94%84-%eb%b0%8f-%ec%a0%91%ec%86%8d-%eb%b3%b4%ec%83%81-%ec%9d%b4%eb%b2%a4%ed%8a%b8-12-22-%ec%a0%90%ea%b2%80-%ed%9b%841-5",
+      "lang": "kr",
+      "type": "event",
+      "title": "[인게임 버프 및 접속 보상 이벤트 (12/22 점검 후~1/5)]",
+      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/e7793a1415b17128.webp\" alt=\"\"></figure>\n\n\n\n<p>안녕하세요, 오너 여러분.<br>GM 아메입니다.</p>\n\n\n\n<p>12/22(화) 점검 종료 후 인게임 버프 및 접속 보상 이벤트가 진행됩니다.</p>\n\n\n\n<p>◈ 이벤트 기간<br>12/22(화) 점검 종료 후 ~ 1/5(화) 09:00 (KST)</p>\n\n\n\n<p>◈ 인게임 버프 및 접속 보상</p>\n\n\n\n<figure><table><thead><tr><th>날짜</th><th>적용 및 수령 시간 (KST)</th><th>인게임 버프</th><th>접속 보상</th></tr></thead><tbody><tr><td>12/22(화)</td><td>점검 후 ~ 익일 08:59</td><td>최면 개구리의 전당 : 음식 획득량 100% 증가</td><td>행동력 150 + 개구리 전당 티켓 x1 + 방주 습격 티켓 x1</td></tr><tr><td>12/23(수)</td><td>09:00 ~ 익일 08:59</td><td>최면 개구리의 전당 : 골드 획득량 100% 증가</td><td>행동력 150 + 전문 강화 도구 x15 + 전설 재련 촉매제 x10</td></tr><tr><td>12/24(목)</td><td>09:00 ~ 익일 08:59</td><td>방주 습격 : 아이템 획득량 100% 증가</td><td>행동력 150 + 개구리 전당 티켓 x1 + 방주 습격 티켓 x1</td></tr><tr><td>12/25(금)</td><td>09:00 ~ 익일 08:59</td><td>특별의뢰 : 생태조사 드롭확률 +30% 이벤트</td><td>행동력 150 + 초급 스킬 교본 x3 + 개구리 전당 티켓 x1</td></tr><tr><td>12/26(토)</td><td>09:00 ~ 익일 08:59</td><td>도플갱어 퇴치 3성 동료 조각 +1 이벤트</td><td>행동력 200 + 개구리 전당 티켓 x1 + 특별 영입 티켓 (이벤트) x5</td></tr><tr><td>12/27(일)</td><td>09:00 ~ 익일 08:59</td><td>오리진 스토리 조사 포인트 획득량 2배 이벤트</td><td>행동력 200 + 개구리 전당 티켓 x1 + 특별 영입 티켓 (이벤트) x5</td></tr><tr><td>12/28(월)</td><td>09:00 ~ 익일 08:59</td><td>특별의뢰 : 정체규명 드롭확률 +30% 이벤트</td><td>행동력 150 + 영웅 등급 선물 선택 상자 x10 + 방주 습격 티켓 x1</td></tr><tr><td>12/29(화)</td><td>09:00 ~ 익일 08:59</td><td>최면 개구리의 전당 : 음식 획득량 100% 증가</td><td>행동력 150 + 개구리 전당 티켓 x1 + 방주 습격 티켓 x1</td></tr><tr><td>12/30(수)</td><td>09:00 ~ 익일 08:59</td><td>최면 개구리의 전당 : 골드 획득량 100% 증가</td><td>행동력 150 + 전문 강화 도구 x15 + 전설 재련 촉매제 x10</td></tr><tr><td>12/31(목)</td><td>09:00 ~ 익일 08:59</td><td>방주 습격 : 아이템 획득량 100% 증가</td><td>행동력 150 + 개구리 전당 티켓 x1 + 방주 습격 티켓 x1</td></tr><tr><td>1/1(금)</td><td>09:00 ~ 익일 08:59</td><td>특별의뢰 : 생태조사 드롭확률 +30% 이벤트</td><td>행동력 150 + 초급 스킬 교본 x3 + 개구리 전당 티켓 x1</td></tr><tr><td>1/2(토)</td><td>09:00 ~ 익일 08:59</td><td>도플갱어 퇴치 3성 동료 조각 +1 이벤트</td><td>행동력 200 + 개구리 전당 티켓 x1 + 특별 영입 티켓 (이벤트) x5</td></tr><tr><td>1/3(일)</td><td>09:00 ~ 익일 08:59</td><td>케이트 공방 제작 골드 할인 30% 이벤트</td><td>행동력 200 + 개구리 전당 티켓 x1 + 특별 영입 티켓 (이벤트) x5</td></tr><tr><td>1/4(월)</td><td>09:00 ~ 익일 08:59</td><td>특별의뢰 : 정체규명 드롭확률 +30% 이벤트</td><td>행동력 150 + 영웅 등급 선물 선택 상자 x10 + 방주 습격 티켓 x1</td></tr></tbody></table></figure>\n\n\n\n<p>접속 보상은 기간 내 게임에 접속하시면 게임 내 우편으로 지급됩니다.</p>\n\n\n\n<p>감사합니다.</p>\n"
+    },
+    {
       "id": 12879,
       "date": "2026-12-21",
       "modified": "2026-12-21T07:56:42",
@@ -43,12 +53,12 @@
     {
       "id": 12836,
       "date": "2026-12-21",
-      "modified": "2026-12-21T05:00:47",
+      "modified": "2026-12-22T08:08:19",
       "slug": "maintenance-12-22-update-maintenance",
       "lang": "en",
       "type": "notice",
-      "title": "[Maintenance] 12/22 Update Maintenance",
-      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/3e12f5787b6a7b64.webp\" alt=\"\"></figure>\n\n\n\n<p>Dear Masters,</p>\n\n\n\n<p>We’ll be performing maintenance to apply the December 22 update. Please see below for details.</p>\n\n\n\n<p>◈ Maintenance Schedule<br>12/21 (Mon) 23:30 ~ 12/22 (Tue) 08:00 (UTC)</p>\n\n\n\n<p>◈ Maintenance Details<br>Game update<br>※ For more details, please see the December 22 Patch Notes.</p>\n\n\n\n<p>◈ Maintenance Compensation<br>– Reward: Free Ether x200<br>– Delivered via in-game mail (stored for 7 days)<br>– Claim period: After maintenance ~ 12/23 (Wed) 15:00 (UTC)</p>\n\n\n\n<p>◈ Please Note<br>– To protect your game data, please close the game completely before maintenance begins.<br>– The game and coupon redemption page will be unavailable during maintenance.<br>– Maintenance may end early or be extended. We’ll announce any schedule changes in this notice.</p>\n\n\n\n<p>Thank you.</p>\n"
+      "title": "[Maintenance] 12/22 Update Maintenance (Complete)",
+      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/3e12f5787b6a7b64.webp\" alt=\"\"></figure>\n\n\n\n<p>Dear Masters,</p>\n\n\n\n<p>The December 22 update maintenance ended at 08:00 (UTC), and you can now log in to the game.<br>Thank you for your patience.</p>\n\n\n\n<p>We’ll be performing maintenance to apply the December 22 update. Please see below for details.</p>\n\n\n\n<p>◈ Maintenance Schedule<br>12/21 (Mon) 23:30 ~ 12/22 (Tue) 08:00 (UTC)</p>\n\n\n\n<p>◈ Maintenance Details<br>Game update<br>※ For more details, please see the December 22 Patch Notes.</p>\n\n\n\n<p>◈ Maintenance Compensation<br>– Reward: Free Ether x200<br>– Delivered via in-game mail (stored for 7 days)<br>– Claim period: After maintenance ~ 12/23 (Wed) 15:00 (UTC)</p>\n\n\n\n<p>◈ Please Note<br>– To protect your game data, please close the game completely before maintenance begins.<br>– The game and coupon redemption page will be unavailable during maintenance.<br>– Maintenance may end early or be extended. We’ll announce any schedule changes in this notice.</p>\n\n\n\n<p>Thank you.</p>\n"
     },
     {
       "id": 12870,
@@ -63,12 +73,12 @@
     {
       "id": 12832,
       "date": "2026-12-21",
-      "modified": "2026-12-21T05:00:46",
+      "modified": "2026-12-22T08:08:19",
       "slug": "%ec%a0%90%ea%b2%80-12-22%ed%99%94-%ec%97%85%eb%8d%b0%ec%9d%b4%ed%8a%b8-%ec%a0%90%ea%b2%80-%ec%95%88%eb%82%b4",
       "lang": "kr",
       "type": "notice",
-      "title": "[점검] 12/22(화) 업데이트 점검 안내",
-      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/b9df07513ecde8a2.webp\" alt=\"\"></figure>\n\n\n\n<p>안녕하세요, 오너 여러분.<br>GM 아메입니다.</p>\n\n\n\n<p>12/22(화) 게임 업데이트를 위한 점검이 진행될 예정입니다. 자세한 내용은 아래를 확인해 주시기 바랍니다.</p>\n\n\n\n<p>◈ 점검 일정<br>2026/12/22(화) 08:30 ~ 17:00 (KST)</p>\n\n\n\n<p>◈ 점검 내용<br>게임 업데이트<br>※ 자세한 내용은 12/22(화) 패치노트를 참고해 주시기 바랍니다.</p>\n\n\n\n<p>◈ 점검 보상<br>– 보상: 에테르(무료) 200개<br>– 지급 방법: 게임 내 우편 (보관 기간: 7일)<br>– 수령 기간: 점검 종료 후 ~ 2026/12/24(목) 00:00 (KST)</p>\n\n\n\n<p>◈ 유의사항<br>– 게임 데이터 보호를 위해 점검 시작 전 게임을 완전히 종료해 주시기 바랍니다.<br>– 점검 중에는 게임 접속 및 쿠폰 페이지 이용이 불가합니다.<br>– 점검은 진행 상황에 따라 조기 종료되거나 연장될 수 있습니다. 일정이 변경되면 본 공지를 통해 안내해 드리겠습니다.</p>\n\n\n\n<p>감사합니다.</p>\n"
+      "title": "[점검] 12/22(화) 업데이트 점검 안내 (완료)",
+      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/b9df07513ecde8a2.webp\" alt=\"\"></figure>\n\n\n\n<p>안녕하세요, 오너 여러분.<br>GM 아메입니다.</p>\n\n\n\n<p>12/22(화) 17:00 (KST)에 업데이트 점검이 완료되어 현재 게임에 접속하실 수 있습니다.<br>기다려 주신 오너 여러분께 감사드립니다.</p>\n\n\n\n<p>12/22(화) 게임 업데이트를 위한 점검이 진행될 예정입니다. 자세한 내용은 아래를 확인해 주시기 바랍니다.</p>\n\n\n\n<p>◈ 점검 일정<br>2026/12/22(화) 08:30 ~ 17:00 (KST)</p>\n\n\n\n<p>◈ 점검 내용<br>게임 업데이트<br>※ 자세한 내용은 12/22(화) 패치노트를 참고해 주시기 바랍니다.</p>\n\n\n\n<p>◈ 점검 보상<br>– 보상: 에테르(무료) 200개<br>– 지급 방법: 게임 내 우편 (보관 기간: 7일)<br>– 수령 기간: 점검 종료 후 ~ 2026/12/24(목) 00:00 (KST)</p>\n\n\n\n<p>◈ 유의사항<br>– 게임 데이터 보호를 위해 점검 시작 전 게임을 완전히 종료해 주시기 바랍니다.<br>– 점검 중에는 게임 접속 및 쿠폰 페이지 이용이 불가합니다.<br>– 점검은 진행 상황에 따라 조기 종료되거나 연장될 수 있습니다. 일정이 변경되면 본 공지를 통해 안내해 드리겠습니다.</p>\n\n\n\n<p>감사합니다.</p>\n"
     },
     {
       "id": 12880,
@@ -83,12 +93,12 @@
     {
       "id": 12838,
       "date": "2026-12-21",
-      "modified": "2026-12-22T00:03:44",
+      "modified": "2026-12-22T08:08:20",
       "slug": "%e3%80%90%e3%83%a1%e3%83%b3%e3%83%86%e3%83%8a%e3%83%b3%e3%82%b9%e3%80%9112-22%e7%81%ab%e3%82%a2%e3%83%83%e3%83%97%e3%83%87%e3%83%bc%e3%83%88%e3%83%a1%e3%83%b3%e3%83%86%e3%83%8a%e3%83%b3%e3%82%b9",
       "lang": "jp",
       "type": "notice",
-      "title": "【メンテナンス】12/22(火)アップデートメンテナンスのお知らせ",
-      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/34337e2ecbe90bfa.webp\" alt=\"\"></figure>\n\n\n\n<p></p>\n\n\n\n<p><strong><mark style=\"background-color:#faf600;color:#cf2e2e\">（12/22 09:00 JST 追記）日本サーバーのメンテナンス作業に伴い、ゲーム起動時にメンテナンスのご案内が正常に表示されない場合がございます。<br>現在のところ、12/22(火) 10:00頃 (JST)には正常に表示される見込みです。</mark></strong></p>\n\n\n\n<p>メンテナンスは予定通り進行しておりますので、終了まで今しばらくお待ちくださいますようお願いいたします。<br>ご不便をおかけいたしますことをお詫び申し上げます。</p>\n\n\n\n<p>マスターの皆様、こんにちは。<br>GMあめです。</p>\n\n\n\n<p>12/22(火)にアップデートメンテナンスを実施する予定です。<br>詳細は以下をご確認ください。</p>\n\n\n\n<p>◈ メンテナンス日程<br>2026/12/22(火) 08:30 ～ 17:00 (JST)</p>\n\n\n\n<p>◈ メンテナンス内容<br>ゲームアップデート<br>※ 詳細は12/22(火)のアップデートのお知らせをご確認ください。</p>\n\n\n\n<p>◈ メンテナンス補償<br>– 補償：エーテル(無償)×200<br>– 配布方法：ゲーム内メール（保管期間：7日間）<br>– 受取期間：メンテナンス終了後 ～ 2026/12/24(木) 00:00 (JST)</p>\n\n\n\n<p>◈ 注意事項<br>– ゲームデータ保護のため、メンテナンス開始前にゲームを完全に終了してください。<br>– メンテナンス中は、ゲームへのログインおよびクーポン登録ページのご利用ができません。<br>– 作業の進捗により、メンテナンスの終了時刻が前後する場合がございます。変更がある場合は、本お知らせにてご案内いたします。</p>\n\n\n\n<p>今後とも『アウタープレーン』をよろしくお願いいたします。</p>\n"
+      "title": "【メンテナンス】12/22(火)アップデートメンテナンスのお知らせ (完了)",
+      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/34337e2ecbe90bfa.webp\" alt=\"\"></figure>\n\n\n\n<p>12/22(火) 17:00 (JST)にアップデートメンテナンスが終了し、現在はゲームにログインいただけます。<br>お待ちいただき、ありがとうございました。</p>\n\n\n\n<p></p>\n\n\n\n<p><strong><mark style=\"background-color:#faf600;color:#cf2e2e\">（12/22 09:00 JST 追記）日本サーバーのメンテナンス作業に伴い、ゲーム起動時にメンテナンスのご案内が正常に表示されない場合がございます。<br>現在のところ、12/22(火) 10:00頃 (JST)には正常に表示される見込みです。</mark></strong></p>\n\n\n\n<p>メンテナンスは予定通り進行しておりますので、終了まで今しばらくお待ちくださいますようお願いいたします。<br>ご不便をおかけいたしますことをお詫び申し上げます。</p>\n\n\n\n<p>マスターの皆様、こんにちは。<br>GMあめです。</p>\n\n\n\n<p>12/22(火)にアップデートメンテナンスを実施する予定です。<br>詳細は以下をご確認ください。</p>\n\n\n\n<p>◈ メンテナンス日程<br>2026/12/22(火) 08:30 ～ 17:00 (JST)</p>\n\n\n\n<p>◈ メンテナンス内容<br>ゲームアップデート<br>※ 詳細は12/22(火)のアップデートのお知らせをご確認ください。</p>\n\n\n\n<p>◈ メンテナンス補償<br>– 補償：エーテル(無償)×200<br>– 配布方法：ゲーム内メール（保管期間：7日間）<br>– 受取期間：メンテナンス終了後 ～ 2026/12/24(木) 00:00 (JST)</p>\n\n\n\n<p>◈ 注意事項<br>– ゲームデータ保護のため、メンテナンス開始前にゲームを完全に終了してください。<br>– メンテナンス中は、ゲームへのログインおよびクーポン登録ページのご利用ができません。<br>– 作業の進捗により、メンテナンスの終了時刻が前後する場合がございます。変更がある場合は、本お知らせにてご案内いたします。</p>\n\n\n\n<p>今後とも『アウタープレーン』をよろしくお願いいたします。</p>\n"
     },
     {
       "id": 12829,
@@ -2498,7 +2508,7 @@
       "lang": "jp",
       "type": "notice",
       "title": "【お知らせ】『アウタープレーン』Steam版正式リリースのご案内",
-      "content": "<figure class=\"size-full\"><img width=\"658\" height=\"200\" src=\"http://annoucements.outerplane.vagames.co.kr/wp-content/uploads/2026/08/공지사항_JP-8.png\" alt=\"\"></figure>\n\n\n\n<p>こんにちは。GMあめです。</p>\n\n\n\n<p>『アウタープレーン』Steam版が、2026年8月27日（木）12:00（JST）に正式リリースされました。</p>\n\n\n\n<p>Steamより『アウタープレーン』をダウンロードしてお楽しみいただけます。</p>\n\n\n\n<p>■ Steam版正式リリース</p>\n\n\n\n<p>リリース日時：2026年8月27日（木）12:00（JST）<br>Steamストア：<br>https://store.steampowered.com/app/4247320/OUTERPLANE/</p>\n\n\n\n<p>Steam版のリリースをお待ちいただいたマスターの皆様に、心より感謝申し上げます。<br>これからはSteamでも、『アウタープレーン』とともに楽しい冒険をお楽しみください。</p>\n\n\n\n<p>より安定したサービスをご提供できるよう、今後も最善を尽くしてまいります。</p>\n\n\n\n<p>ありがとうございます。</p>\n"
+      "content": "<figure class=\"size-full\"><img width=\"658\" height=\"200\" src=\"/images/patch-notes/3819f5f7ab09ef1b.webp\" alt=\"\"></figure>\n\n\n\n<p>こんにちは。GMあめです。</p>\n\n\n\n<p>『アウタープレーン』Steam版が、2026年8月27日（木）12:00（JST）に正式リリースされました。</p>\n\n\n\n<p>Steamより『アウタープレーン』をダウンロードしてお楽しみいただけます。</p>\n\n\n\n<p>■ Steam版正式リリース</p>\n\n\n\n<p>リリース日時：2026年8月27日（木）12:00（JST）<br>Steamストア：<br>https://store.steampowered.com/app/4247320/OUTERPLANE/</p>\n\n\n\n<p>Steam版のリリースをお待ちいただいたマスターの皆様に、心より感謝申し上げます。<br>これからはSteamでも、『アウタープレーン』とともに楽しい冒険をお楽しみください。</p>\n\n\n\n<p>より安定したサービスをご提供できるよう、今後も最善を尽くしてまいります。</p>\n\n\n\n<p>ありがとうございます。</p>\n"
     },
     {
       "id": 11141,
@@ -3388,7 +3398,7 @@
       "lang": "en",
       "type": "notice",
       "title": "📅 August 2026 Calendar Wallpaper Released!",
-      "content": "<p>📅 August 2026 Calendar Wallpaper Released!<br>Celebrating the arrival of Lambda!<br>Download the OUTERPLANE August 2026 mobile wallpaper 🌸<br>Start the new month with OUTERPLANE 💙</p>\n\n\n\n<p>▼ Choose your size<br><a href=\"https://drive.google.com/drive/u/0/folders/1cxTn-1fK05ls_WTsPRUygihE7IjxXgsQ\">https://drive.google.com/drive/u/0/folders/1cxTn-1fK05ls_WTsPRUygihE7IjxXgsQ</a></p>\n\n\n\n<figure class=\"size-large\"><img width=\"576\" height=\"1024\" src=\"http://annoucements.outerplane.vagames.co.kr/wp-content/uploads/2026/07/달력_August_2560-576x1024.png\" alt=\"\"></figure>\n"
+      "content": "<p>📅 August 2026 Calendar Wallpaper Released!<br>Celebrating the arrival of Lambda!<br>Download the OUTERPLANE August 2026 mobile wallpaper 🌸<br>Start the new month with OUTERPLANE 💙</p>\n\n\n\n<p>▼ Choose your size<br><a href=\"https://drive.google.com/drive/u/0/folders/1cxTn-1fK05ls_WTsPRUygihE7IjxXgsQ\">https://drive.google.com/drive/u/0/folders/1cxTn-1fK05ls_WTsPRUygihE7IjxXgsQ</a></p>\n\n\n\n<figure class=\"size-large\"><img width=\"576\" height=\"1024\" src=\"/images/patch-notes/7d1f6a5f9c86a670.webp\" alt=\"\"></figure>\n"
     },
     {
       "id": 10487,
@@ -3428,7 +3438,7 @@
       "lang": "en",
       "type": "notice",
       "title": "[Maintenance] 7/27 (Mon) Update Maintenance",
-      "content": "<figure class=\"size-full\"><img width=\"658\" height=\"200\" src=\"http://annoucements.outerplane.vagames.co.kr/wp-content/uploads/2026/07/점검안내_EN-2.png\" alt=\"\"></figure>\n\n\n\n<p>Dear Masters,<br>We would like to inform you of the in-game update scheduled for 7/27(Mon).</p>\n\n\n\n<p>You can check the updated content in the game after maintenance is completed. Please refer to the details below for more information.</p>\n\n\n\n<p>◈ Maintenance Schedule<br>7/27 (Mon) 23:30 – 7/28 (Tue) 05:30 (UTC)</p>\n\n\n\n<p>◈ Details</p>\n\n\n\n<ol>\n<li>New Hero – [Lambda]</li>\n\n\n\n<li>Guild Raid – Dignity of the Golden Kingdom</li>\n\n\n\n<li>Daily Missions &amp; Rock-Paper-Scissors Showdown!</li>\n\n\n\n<li>Lucky Gift Box Event</li>\n\n\n\n<li>Harem Vacation LogIn! &amp; Automaton of the Deep Login</li>\n\n\n\n<li>New Packages Added</li>\n\n\n\n<li>Other Improvements and Bug Fixes</li>\n</ol>\n\n\n\n<p>◈ Patch Note<br></p>\n\n\n\n<figure class=\"is-type-wp-embed is-provider-outerplane\"><div>\n<blockquote data-secret=\"UUtZfHY7Kj\"><a href=\"https://annoucements.outerplane.major7.kr/2026/07/27/patch_note_260728_en/\">[Update] 2026/07/28(Tue) Patch Note</a></blockquote><a href=\"https://annoucements.outerplane.major7.kr/2026/07/27/patch_note_260728_en/embed/#?secret=fXSu3Ttfud#?secret=UUtZfHY7Kj\" target=\"_blank\" rel=\"noopener noreferrer\">https://annoucements.outerplane.major7.kr/2026/07/27/patch_note_260728_en/embed/#?secret=fXSu3Ttfud#?secret=UUtZfHY7Kj</a>\n</div></figure>\n\n\n\n<p>◈ Please Note<br>– Please log out of your game before the maintenance to ensure that your game data is stored properly.<br>– Players will not be able to access OUTERPLANE during the maintenance.<br>– The maintenance schedule is subject to change.<br>– The coupon page and the Drops page cannot be accessed during the maintenance period.</p>\n\n\n\n<p>We appreciate your patience and hope that you will enjoy this update!<br>We will do our best to provide you with even better service.<br>Thank you.</p>\n"
+      "content": "<figure class=\"size-full\"><img width=\"658\" height=\"200\" src=\"/images/patch-notes/3e12f5787b6a7b64.webp\" alt=\"\"></figure>\n\n\n\n<p>Dear Masters,<br>We would like to inform you of the in-game update scheduled for 7/27(Mon).</p>\n\n\n\n<p>You can check the updated content in the game after maintenance is completed. Please refer to the details below for more information.</p>\n\n\n\n<p>◈ Maintenance Schedule<br>7/27 (Mon) 23:30 – 7/28 (Tue) 05:30 (UTC)</p>\n\n\n\n<p>◈ Details</p>\n\n\n\n<ol>\n<li>New Hero – [Lambda]</li>\n\n\n\n<li>Guild Raid – Dignity of the Golden Kingdom</li>\n\n\n\n<li>Daily Missions &amp; Rock-Paper-Scissors Showdown!</li>\n\n\n\n<li>Lucky Gift Box Event</li>\n\n\n\n<li>Harem Vacation LogIn! &amp; Automaton of the Deep Login</li>\n\n\n\n<li>New Packages Added</li>\n\n\n\n<li>Other Improvements and Bug Fixes</li>\n</ol>\n\n\n\n<p>◈ Patch Note<br></p>\n\n\n\n<figure class=\"is-type-wp-embed is-provider-outerplane\"><div>\n<blockquote data-secret=\"UUtZfHY7Kj\"><a href=\"https://annoucements.outerplane.major7.kr/2026/07/27/patch_note_260728_en/\">[Update] 2026/07/28(Tue) Patch Note</a></blockquote><a href=\"https://annoucements.outerplane.major7.kr/2026/07/27/patch_note_260728_en/embed/#?secret=fXSu3Ttfud#?secret=UUtZfHY7Kj\" target=\"_blank\" rel=\"noopener noreferrer\">https://annoucements.outerplane.major7.kr/2026/07/27/patch_note_260728_en/embed/#?secret=fXSu3Ttfud#?secret=UUtZfHY7Kj</a>\n</div></figure>\n\n\n\n<p>◈ Please Note<br>– Please log out of your game before the maintenance to ensure that your game data is stored properly.<br>– Players will not be able to access OUTERPLANE during the maintenance.<br>– The maintenance schedule is subject to change.<br>– The coupon page and the Drops page cannot be accessed during the maintenance period.</p>\n\n\n\n<p>We appreciate your patience and hope that you will enjoy this update!<br>We will do our best to provide you with even better service.<br>Thank you.</p>\n"
     },
     {
       "id": 10430,
