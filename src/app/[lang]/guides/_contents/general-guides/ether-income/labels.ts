@@ -419,6 +419,14 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
     fr: 'Tour Skyward',
     es: 'Torre Skyward',
   },
+  'monthly.surveyHub': {
+    en: 'Survey Hub shop',
+    jp: '調査支援所ショップ',
+    kr: '조사 지원소 상점',
+    zh: '调查支援所商店',
+    fr: "Boutique du Hub d'étude",
+    es: 'Tienda del Hub estudio',
+  },
   'monthly.checkin': {
     en: 'Check-in',
     jp: 'チェックイン',
@@ -494,6 +502,14 @@ export const SOURCE_NOTES: Record<string, LocalizedText> = {
     zh: '5×10 + 200完成奖励',
     fr: '5×10 + 200 bonus de complétion',
     es: '5×10 + 200 de bono por completar',
+  },
+  'monthly.surveyHub': {
+    en: '10 Survey Points per Ether, up to 500 a month',
+    jp: '1エーテルにつき調査Pt10、月500まで',
+    kr: '에테르 1개당 조사 포인트 10, 월 최대 500',
+    zh: '每个以太需10调查点数，每月最多500',
+    fr: "10 Points d'arpentage par Ether, 500 par mois au maximum",
+    es: '10 Puntos de Encuesta por Éter, hasta 500 al mes',
   },
   'monthly.maintenance': {
     en: '≈200 every 2 weeks (min)',

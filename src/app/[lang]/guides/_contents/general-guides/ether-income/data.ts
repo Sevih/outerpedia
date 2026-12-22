@@ -67,6 +67,8 @@ export const WEEKLY_SOURCES: EtherSource[] = [
 export const MONTHLY_SOURCES: EtherSource[] = [
   { id: 'monthly.freePack', amount: gameAmount('ether-monthly-free-pack') },
   { id: 'monthly.skywardTower', amount: 500 },
+  // Boutique du Survey Hub : 1 Ether pour 10 Survey Points, 500 par mois au plus.
+  { id: 'monthly.surveyHub', amount: 500 },
   { id: 'monthly.checkin', amount: gameAmount('ether-monthly-checkin') },
   { id: 'monthly.maintenance', amount: 400 },
   { id: 'monthly.jointMission', amount: 880 },
