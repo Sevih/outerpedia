@@ -480,12 +480,12 @@ export const LABELS = {
 
   // ---- Gear
   gearIntro: {
-    en: 'For detailed information, refer to the Equipment Guide. In short:',
-    jp: '詳細については装備ガイドを参照してください。簡単に言うと：',
-    kr: '자세한 정보는 장비 가이드를 참조하세요. 간단히 말하면:',
-    zh: '详细信息请参阅装备指南。简而言之：',
-    fr: "Pour les détails, référez-vous à l'Equipment Guide. En résumé :",
-    es: 'Para información detallada, consulta la Guía de Equipo. En resumen:',
+    en: 'For detailed information, refer to the {link}. In short:',
+    jp: '詳細については{link}を参照してください。簡単に言うと：',
+    kr: '자세한 정보는 {link}를 참조하세요. 간단히 말하면:',
+    zh: '详细信息请参阅{link}。简而言之：',
+    fr: "Pour les détails, référez-vous à l'{link}. En résumé :",
+    es: 'Para información detallada, consulta la {link}. En resumen:',
   },
   gearEquipmentGuide: {
     en: 'Equipment Guide',

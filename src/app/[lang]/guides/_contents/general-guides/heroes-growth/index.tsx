@@ -482,11 +482,11 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
   const gearPanel = (
     <div className="space-y-3 text-sm">
       <Prose>
-        {L(LABELS.gearIntro).split(L(LABELS.gearEquipmentGuide))[0]}
+        {L(LABELS.gearIntro).split('{link}')[0]}
         <Link href={gearHref} className="text-accent underline">
           {L(LABELS.gearEquipmentGuide)}
         </Link>
-        {L(LABELS.gearIntro).split(L(LABELS.gearEquipmentGuide))[1]}
+        {L(LABELS.gearIntro).split('{link}')[1]}
       </Prose>
       <DotList accent="sky" items={GEAR_POINTS.map((p) => parseText(L(p), ctx))} />
     </div>
