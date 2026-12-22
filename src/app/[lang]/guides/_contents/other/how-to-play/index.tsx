@@ -102,7 +102,7 @@ export default async function HowToPlayGuide({ lang }: GuideContentProps) {
                 desc={s('androidDesc')}
                 btnLabel={s('androidBtn')}
                 btnHref={LINKS.playstore}
-                btnClass="bg-ed-green-solid hover:bg-ed-green-deep"
+                btnClass="bg-green-700 hover:bg-green-800"
               />
               <PlatformCard
                 badge={
