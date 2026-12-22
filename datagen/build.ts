@@ -18,6 +18,7 @@
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { writeFileSync } from 'node:fs';
+import { pruneProposal } from './lib/proposal';
 import { formatJson } from './lib/json';
 import type {
   CharactersFile,
@@ -91,7 +92,9 @@ const OUT = resolve('data/extracted');
  * OCTET À OCTET à la donnée validée : `promote` ne voit que de vrais
  * changements de contenu, jamais du reformatage.
  */
+const written = new Set<string>();
 async function writeJson(relPath: string, data: unknown): Promise<void> {
+  written.add(relPath);
   const text = await formatJson(data);
   writeFileSync(resolve(OUT, relPath), text);
   // Taille RÉELLE écrite (le canonique est indenté) — pas celle d'un
@@ -365,6 +368,11 @@ async function main(): Promise<void> {
   });
   for (const [name, data] of solver.files) await writeJson(`solver/${name}`, data);
   await writeJson('solver/version.json', solver.version);
+
+  // En FIN de build seulement : un générateur qui lève laisse la proposition d'avant.
+  const ghosts = pruneProposal(OUT, written);
+  if (ghosts.length)
+    console.warn(`⚠ retiré(s) de la proposition, plus produit(s) : ${ghosts.join(', ')}`);
 
   console.log(
     `\nOK — ${Object.keys(charactersFile).length} persos, ${Object.keys(skillsFile).length} skills, ` +

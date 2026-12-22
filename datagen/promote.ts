@@ -31,6 +31,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { isMain } from './lib/is-main';
+import { isTrialCopy } from './lib/proposal';
 import { formatJson, writeTextAtomic } from './lib/json';
 import { GAME_LANGS, emptyDict } from './lib/lang';
 import { isUnreleasedCharacterAsset } from './lib/released';
@@ -217,13 +218,6 @@ function walk(dir: string, base = dir): string[] {
   }
   return out.sort();
 }
-
-/**
- * Copies d'essai posées à côté de la proposition (`promote-<hash>/`, gardées pour
- * les comparer ou les faire valider par un lecteur) : jamais une proposition. Sans
- * ce filtre, un promote complet les écrivait dans `data/generated/`.
- */
-const isTrialCopy = (rel: string): boolean => /^promote-[^/]+\//.test(rel);
 
 /** Diff au niveau entité pour un Record<string, …> (sinon comptage brut). */
 function entityDiff(a: unknown, b: unknown): string {
