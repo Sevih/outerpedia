@@ -149,10 +149,18 @@ export default async function PremiumLimitedGuide({ lang }: { lang: Lang }) {
       <SegmentedTabs
         urlKey="tab"
         variant="game"
-        ariaLabel="Premium / Limited"
+        ariaLabel={`${t('tools.hero-tracker.piecesPremium')} / ${t('tools.hero-tracker.piecesLimited')}`}
         tabs={[
-          { key: 'premium', label: 'Premium', content: tabContent(premiumOrder, premiumReviews) },
-          { key: 'limited', label: 'Limited', content: tabContent(limitedOrder, limitedReviews) },
+          {
+            key: 'premium',
+            label: t('tools.hero-tracker.piecesPremium'),
+            content: tabContent(premiumOrder, premiumReviews),
+          },
+          {
+            key: 'limited',
+            label: t('tools.hero-tracker.piecesLimited'),
+            content: tabContent(limitedOrder, limitedReviews),
+          },
         ]}
       />
       <div className="mt-12">
