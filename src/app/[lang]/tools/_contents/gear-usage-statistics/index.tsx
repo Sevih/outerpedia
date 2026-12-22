@@ -4,7 +4,8 @@ import { lRec } from '@/lib/i18n/localize';
 import { normalizeSearchText } from '@/lib/search-text';
 import { characterDisplayName, getCharacter, slugForId } from '@/lib/data/characters';
 import { computeGearUsage, type GearCategory } from './usage';
-import { GearUsageBrowser, type GearUsageLabels, type GearUsageRow } from './GearUsageBrowser';
+import { GearUsageBrowser } from '../lazy';
+import type { GearUsageLabels, GearUsageRow } from './GearUsageBrowser';
 
 /**
  * Gear Usage Statistics — wrapper SERVEUR : agrège l'usage depuis la gear-reco

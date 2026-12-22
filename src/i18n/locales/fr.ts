@@ -12,6 +12,7 @@ const fr: Record<TranslationKey, string> = {
   'nav.equipment': 'Équipement',
   'nav.guides': 'Guides',
   'nav.utilities': 'Utilitaires',
+  'nav.skip': 'Aller au contenu',
   'nav.tierlist': 'Tier List',
 
   // Links
@@ -316,6 +317,7 @@ const fr: Record<TranslationKey, string> = {
     'Sélectionnez votre/vos personnage(s) Focus et commencez à pull !',
   'tools.pull-simulator.select_focus': 'Personnages Focus',
   'tools.pull-simulator.search_placeholder': 'Rechercher...',
+  'tools.pull-simulator.remove_focus': 'Retirer {name}',
   'tools.pull-simulator.batch': 'Lot',
   'tools.pull-simulator.ether_cost': 'Ether / pull',
   'tools.pull-simulator.mileage_cap': 'Plafond du Mileage',
@@ -390,6 +392,7 @@ const fr: Record<TranslationKey, string> = {
     'Les cadeaux sont comptés avec le cadeau préféré du héros (+50 % d’affinité).',
   'tools.hero-tracker.reset': 'Réinitialiser',
   'tools.hero-tracker.resetConfirm': 'Effacer tous les héros suivis ?',
+  'tools.hero-tracker.importConfirm': 'Cet import remplace tous les héros suivis. Continuer ?',
   'tools.hero-tracker.trackedCount': '{count} suivi(s)',
   'tools.hero-tracker.shoppingList': 'Liste de courses',
   'tools.hero-tracker.myHeroes': 'Mes héros',
@@ -1479,6 +1482,8 @@ const fr: Record<TranslationKey, string> = {
   'ost.clear_selection': 'Tout désélectionner',
   'ost.zip_progress': 'Téléchargement {done} / {total}',
   'ost.zip_cancel': 'Annuler',
+  'ost.seek': 'Position de lecture',
+  'ost.volume': 'Volume',
   'ost.zip_too_big':
     'Plus de 100 Mo : le zip est construit dans la mémoire du navigateur et peut échouer sur un appareil qui en manque.',
   'ost.zip_failed': 'Échec sur {name}. La sélection est conservée, réessayez.',
@@ -1523,11 +1528,13 @@ const fr: Record<TranslationKey, string> = {
   'progress.export': 'Exporter la progression',
   'progress.import': 'Importer la progression',
   'progress.copyToClipboard': 'Copier dans le presse-papiers',
+  'progress.copyFailed': 'Copie refusée par le navigateur. Copiez ce texte à la main :',
   'progress.exportDesc':
     'Sauvegardez vos données de progression pour les restaurer sur un autre appareil.',
   'progress.pasteHere': 'Collez vos données de progression ici...',
   'progress.importButton': 'Importer',
   'progress.importError': 'Données de progression invalides. Veuillez vérifier et réessayer.',
+  'progress.importConfirm': 'Cet import remplace votre progression actuelle. Continuer ?',
   'progress.resetAll': 'Réinitialiser toute la progression',
   'progress.resetConfirm':
     'Êtes-vous sûr de vouloir réinitialiser toute la progression ? Cette action est irréversible.',

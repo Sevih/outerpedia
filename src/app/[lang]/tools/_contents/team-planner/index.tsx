@@ -9,7 +9,8 @@ import type { Skill } from '@contracts';
 import { getSkills } from '@/lib/data/skills';
 import { getEquipmentEe } from '@/lib/data/equipment-ee';
 import { getEquipmentPassives } from '@/lib/data/equipment-passives';
-import { TeamPlannerBrowser, type TpChar, type TpFx, type TpLabels } from './TeamPlannerBrowser';
+import { TeamPlannerBrowser } from '../lazy';
+import type { TpChar, TpFx, TpLabels } from './TeamPlannerBrowser';
 
 /**
  * Team Planner — wrapper SERVEUR : construit le roster (noms localisés ICI, le

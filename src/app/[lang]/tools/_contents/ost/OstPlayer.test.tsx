@@ -47,6 +47,8 @@ const STRINGS: OstStrings = {
   clearSelection: 'Clear selection',
   zipProgress: '{done} / {total}',
   zipCancel: 'Cancel',
+  seek: 'Playback position',
+  volume: 'Volume',
   zipTooBig: 'Over 100 MB',
   zipFailed: 'Failed on {name}',
 };

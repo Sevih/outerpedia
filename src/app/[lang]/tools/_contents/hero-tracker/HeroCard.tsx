@@ -231,6 +231,7 @@ export function HeroCard({
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <Rail role={labels.now}>
                   <Stepper
+                    label={labels.level}
                     value={state.level}
                     min={START_LEVEL}
                     max={rules.xpCurve.length}
@@ -239,6 +240,7 @@ export function HeroCard({
                 </Rail>
                 <Rail role={withTarget ? labels.goal : labels.now} aim={withTarget}>
                   <Presets
+                    label={`${labels.level} · ${withTarget ? labels.goal : labels.now}`}
                     values={jumps}
                     active={withTarget ? target.level : state.level}
                     aim={withTarget}
@@ -257,6 +259,7 @@ export function HeroCard({
                 hint={withTarget ? labels.scaleHint : undefined}
               >
                 <Scale
+                  label={labels.fusionLevel}
                   // Les skills d'un fusionné DÉMARRENT au niveau 1 : posséder le
                   // fusionné, c'est l'avoir débloqué. Le palier 1 du barème (les
                   // 300 cores de la fusion) est donc déjà payé, jamais compté, et
@@ -289,6 +292,7 @@ export function HeroCard({
                         </span>
                       )}
                       <Scale
+                        label={`${labels.skills} ${i === SKILL_SLOTS - 1 ? 'CP' : `S${i + 1}`}`}
                         values={[1, 2, 3, 4, 5]}
                         current={state.skills[i] ?? 1}
                         target={withTarget ? (target.skills[i] ?? 1) : MAX_SKILL}
@@ -314,6 +318,7 @@ export function HeroCard({
               hint={withTarget ? labels.scaleHint : undefined}
             >
               <Scale
+                label={labels.transcend}
                 values={steps.map((_, i) => i).filter((i) => i >= minTranscend)}
                 current={state.transcend}
                 target={withTarget ? target.transcend : steps.length - 1}
@@ -352,6 +357,7 @@ export function HeroCard({
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <Rail role={labels.now}>
                   <Stepper
+                    label={labels.affinity}
                     value={state.affinity}
                     min={1}
                     max={rules.affinityCurve.length}
@@ -360,6 +366,7 @@ export function HeroCard({
                 </Rail>
                 <Rail role={withTarget ? labels.goal : labels.now} aim={withTarget}>
                   <Presets
+                    label={`${labels.affinity} · ${withTarget ? labels.goal : labels.now}`}
                     values={AFFINITY_PRESETS.filter((n) => n <= rules.affinityCurve.length)}
                     active={withTarget ? target.affinity : state.affinity}
                     aim={withTarget}
@@ -389,6 +396,7 @@ export function HeroCard({
                   {/* Onze crans muets ne disaient rien : un pas à pas se lit. */}
                   <Rail role={labels.now}>
                     <Stepper
+                      label={i === 0 ? labels.ee : labels.eeFusion}
                       value={state.ee[i] ?? 0}
                       min={0}
                       max={rules.eeEnchant.length}
@@ -397,6 +405,7 @@ export function HeroCard({
                   </Rail>
                   <Rail role={withTarget ? labels.goal : labels.now} aim={withTarget}>
                     <Presets
+                      label={`${i === 0 ? labels.ee : labels.eeFusion} · ${withTarget ? labels.goal : labels.now}`}
                       values={eeStops}
                       active={withTarget ? (target.ee[i] ?? 0) : (state.ee[i] ?? 0)}
                       aim={withTarget}

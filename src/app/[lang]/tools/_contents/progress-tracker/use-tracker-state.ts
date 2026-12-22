@@ -24,20 +24,21 @@ import {
   normalizeSettings,
   reconcileProgress,
   type SeasonWindows,
+  type UserProgress,
   withTaskCount,
 } from './tracker';
 import type { SettingsTab } from './contracts';
 
 /** Anti double-tap (200 ms) — les lignes se cliquent en rafale sur mobile. */
 let lastClick = 0;
-export function debounced(fn: () => void) {
+function debounced(fn: () => void) {
   const t = Date.now();
   if (t - lastClick < 200) return;
   lastClick = t;
   fn();
 }
 
-export function useTrackerState(seasonWindows: SeasonWindows) {
+export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: string) {
   const [storedProgress, setProgress, progressReady] = useStoredState(PROGRESS_SPEC);
   const [storedSettings, setSettings, settingsReady] = useStoredState(SETTINGS_SPEC);
   // Valeur inutilisée tant que `ready` est faux → aucun mismatch d'hydratation.
@@ -50,8 +51,17 @@ export function useTrackerState(seasonWindows: SeasonWindows) {
   const [importError, setImportError] = useState(false);
 
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 60_000);
-    return () => clearInterval(id);
+    const tick = () => setNow(Date.now());
+    const id = setInterval(tick, 60_000);
+    // Le minuteur dort avec l'onglet : au retour, l'heure se relit tout de suite.
+    const onVisible = () => {
+      if (!document.hidden) tick();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, []);
 
   // Les réglages stockés peuvent précéder de nouvelles définitions : on
@@ -64,37 +74,50 @@ export function useTrackerState(seasonWindows: SeasonWindows) {
 
   const ready = progressReady && settingsReady;
 
-  const increment = (taskId: string, type: TaskType) =>
+  /**
+   * Écrit la progression à l'heure du GESTE, pas à celle du dernier tic : une
+   * coche posée dans la minute qui suit minuit UTC était datée de la veille,
+   * puis remise à zéro au tic suivant.
+   */
+  const applyNow = (mutate: (view: UserProgress, now: number) => UserProgress) =>
     debounced(() => {
+      const t = Date.now();
+      setNow(t);
+      setProgress(mutate(reconcileProgress(storedProgress, settings, t, seasonWindows), t));
+    });
+
+  const increment = (taskId: string, type: TaskType) =>
+    applyNow((view, now) => {
       const task = view[type][taskId];
       const def = TASK_DEFINITIONS[type][taskId];
-      if (!task || !def) return;
+      if (!task || !def) return view;
       if (def.hasProgressiveUnlock) {
         const phase = getVHTUnlockedPhase(now);
         const target = task.count >= phase ? 0 : Math.min(task.count + 1, phase);
-        setProgress(withTaskCount(view, type, taskId, target, settings, now));
-        return;
+        return withTaskCount(view, type, taskId, target, settings, now);
       }
       const max = getTaskMaxCount(taskId, type, settings);
-      setProgress(
-        withTaskCount(view, type, taskId, task.count >= max ? 0 : task.count + 1, settings, now),
+      return withTaskCount(
+        view,
+        type,
+        taskId,
+        task.count >= max ? 0 : task.count + 1,
+        settings,
+        now,
       );
     });
 
   const toggle = (taskId: string, type: TaskType) =>
-    debounced(() => {
+    applyNow((view, now) => {
       const task = view[type][taskId];
       const def = TASK_DEFINITIONS[type][taskId];
-      if (!task || !def) return;
+      if (!task || !def) return view;
       if (def.hasProgressiveUnlock) {
         const phase = getVHTUnlockedPhase(now);
-        setProgress(
-          withTaskCount(view, type, taskId, task.count >= phase ? 0 : phase, settings, now),
-        );
-        return;
+        return withTaskCount(view, type, taskId, task.count >= phase ? 0 : phase, settings, now);
       }
       const max = getTaskMaxCount(taskId, type, settings);
-      setProgress(withTaskCount(view, type, taskId, task.count >= max ? 0 : max, settings, now));
+      return withTaskCount(view, type, taskId, task.count >= max ? 0 : max, settings, now);
     });
 
   const toggleEnabled = (taskId: string, type: TaskType) => {
@@ -114,6 +137,7 @@ export function useTrackerState(seasonWindows: SeasonWindows) {
       setImportError(true);
       return;
     }
+    if (!window.confirm(importConfirm)) return;
     setProgress(imported.progress);
     if (imported.settings) setSettings(imported.settings);
     setImportData('');
@@ -140,6 +164,7 @@ export function useTrackerState(seasonWindows: SeasonWindows) {
     settings,
     view,
     ready,
+    applyNow,
     increment,
     toggle,
     toggleEnabled,

@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { CharacterPortrait } from '@/components/character/CharacterPortrait';
 import { FilterPill } from '@/components/character/filters/FilterPill';
 import { FitText } from '@/components/ui/FitText';
-import { normalizeSearchText } from '@/lib/search-text';
+import { FocusCombobox } from './FocusCombobox';
 import {
   BANNER_TYPES,
   canUseMileage,
@@ -60,6 +60,9 @@ export interface PullSimLabels {
   no: string;
   selectFocus: string;
   searchPlaceholder: string;
+  noResults: string;
+  /** Nom du bouton qui retire une vedette (`{name}`). */
+  removeFocus: string;
   pull1: string;
   pull10: string;
   reset: string;
@@ -136,6 +139,8 @@ function weightedPick(pool: GachaPoolEntry[]): GachaPoolEntry {
 /** Résultat enrichi du perso résolu (affichage). */
 type ResolvedPull = PullResult & { charId: string | null };
 
+const displayName = (c: GachaMinor) => (c.prefix ? `${c.prefix} ${c.name}` : c.name);
+
 /**
  * Simulateur de gacha (porté tel quel) : 4 bannières aux taux officiels, choix du
  * focus (combobox multilingue), tirages x1/x10 avec garantie 2★, garantie du
@@ -167,8 +172,6 @@ export function PullSimulatorBrowser({
   const [session, setSession] = useState(() => createSession('rateup'));
   const [lastResults, setLastResults] = useState<ResolvedPull[] | null>(null);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [focusSearch, setFocusSearch] = useState('');
-  const [focusOpen, setFocusOpen] = useState(false);
 
   const config = configs[bannerType];
   const maxFocus = BANNER_FOCUS_COUNT[bannerType];
@@ -206,7 +209,6 @@ export function PullSimulatorBrowser({
     setSession(createSession(type));
     setLastResults(null);
     setSelectedIds([]);
-    setFocusSearch('');
   }, []);
 
   const toggleCharacter = useCallback(
@@ -268,8 +270,6 @@ export function PullSimulatorBrowser({
   const pity = config.guarantee;
   const pityLeft = guaranteeLeft(session, config);
   const pityPercent = pity ? Math.min((session.pullsSinceGuarantee / pity.at) * 100, 100) : 0;
-  const needle = normalizeSearchText(focusSearch);
-  const displayName = (c: GachaMinor) => (c.prefix ? `${c.prefix} ${c.name}` : c.name);
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -334,6 +334,7 @@ export function PullSimulatorBrowser({
                 <button
                   key={char.id}
                   type="button"
+                  aria-label={labels.removeFocus.replace('{name}', displayName(char))}
                   onClick={() => toggleCharacter(char.id)}
                   className="group flex cursor-pointer items-center gap-2 rounded-lg border border-red-500/40 bg-red-500/10 px-2 py-1.5 transition hover:border-red-400 hover:bg-red-500/25"
                 >
@@ -357,53 +358,16 @@ export function PullSimulatorBrowser({
           )}
 
           {focusChars.length < maxFocus && (
-            <div className="relative">
-              <input
-                type="text"
-                value={focusSearch}
-                onChange={(e) => {
-                  setFocusSearch(e.target.value);
-                  setFocusOpen(true);
-                }}
-                onFocus={() => setFocusOpen(true)}
-                onBlur={() => setFocusOpen(false)}
-                placeholder={labels.searchPlaceholder}
-                className="border-line-subtle bg-surface-sunken/70 text-content placeholder:text-content-subtle w-full rounded-lg border px-3 py-2 text-sm focus:border-red-500/40 focus:outline-none"
-              />
-              {focusOpen && (
-                <div className="border-line-subtle bg-surface-overlay/95 absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border shadow-xl backdrop-blur-sm">
-                  {focusPool
-                    .filter((c) => !needle || c.searchNames.some((n) => n.includes(needle)))
-                    .filter((c) => !selectedIds.includes(c.id))
-                    .map((char) => (
-                      <button
-                        key={char.id}
-                        type="button"
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => {
-                          toggleCharacter(char.id);
-                          setFocusSearch('');
-                          setFocusOpen(false);
-                        }}
-                        className="hover:bg-surface-raised/80 flex w-full cursor-pointer items-center gap-3 px-3 py-2 text-left transition"
-                      >
-                        <span className="w-8 shrink-0">
-                          <CharacterPortrait
-                            id={char.id}
-                            name={char.name}
-                            element={char.element}
-                            classType={char.cls}
-                            rarity={char.rarity}
-                            size={32}
-                            showName={false}
-                          />
-                        </span>
-                        <span className="text-content text-sm">{displayName(char)}</span>
-                      </button>
-                    ))}
-                </div>
-              )}
-            </div>
+            <FocusCombobox
+              // Autre bannière, autre pool : la saisie repart de zéro.
+              key={bannerType}
+              options={focusPool.filter((c) => !selectedIds.includes(c.id))}
+              displayName={displayName}
+              label={labels.selectFocus}
+              placeholder={labels.searchPlaceholder}
+              noResults={labels.noResults}
+              onPick={toggleCharacter}
+            />
           )}
         </div>
       )}

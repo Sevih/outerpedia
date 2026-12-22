@@ -5,7 +5,7 @@ import { getChaosRift } from '@/lib/data/chaos-rift';
 import { lRec } from '@/lib/i18n/localize';
 import { img } from '@/lib/images';
 import { durationUnits } from '@/lib/format-duration';
-import { ProgressTrackerBrowser } from './ProgressTrackerBrowser';
+import { ProgressTrackerBrowser } from '../lazy';
 import type { TrackerAssets, TrackerBossTables, TrackerLabels } from './contracts';
 import { TASK_DEFINITIONS, TASK_TYPES } from './tasks';
 import type { SeasonWindows } from './tracker';
@@ -103,10 +103,13 @@ export default async function ProgressTracker({ lang }: { lang: Lang }) {
     export: t('progress.export'),
     import: t('progress.import'),
     copyToClipboard: t('progress.copyToClipboard'),
+    copied: t('common.copied'),
+    copyFailed: t('progress.copyFailed'),
     exportDesc: t('progress.exportDesc'),
     pasteHere: t('progress.pasteHere'),
     importButton: t('progress.importButton'),
     importError: t('progress.importError'),
+    importConfirm: t('progress.importConfirm'),
     close: t('progress.close'),
     noTasks: t('progress.noTasks'),
     optionalContentDesc: t('progress.optionalContentDesc'),

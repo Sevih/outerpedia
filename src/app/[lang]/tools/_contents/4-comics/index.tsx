@@ -1,7 +1,8 @@
 import { getT, type TranslationKey } from '@/i18n';
 import type { Lang } from '@/lib/i18n/config';
 import { getCommittedComics } from '@/lib/data/comics';
-import { ComicsGallery, type ComicsData } from './ComicsGallery';
+import { ComicsGallery } from '../lazy';
+import type { ComicsData } from './ComicsGallery';
 
 /** Langues d'origine des BD (ordre d'affichage des onglets). */
 const COMIC_LANGS = ['EN', 'JP', 'KR'] as const;

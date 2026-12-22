@@ -20,7 +20,6 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import LZString from 'lz-string';
 import { FaArrowRotateLeft, FaCheck, FaLink, FaXmark } from 'react-icons/fa6';
 import { img, CHAIN_PILL, CLASS_ORDER, ELEMENT_ORDER, inOrder } from '@/lib/images';
 import { shortShareUrl } from '@/lib/short-share';
@@ -39,6 +38,7 @@ import {
   type NamedEffect,
   type StatusMap,
 } from '@/components/character/EffectChips';
+import { decodeTeam, encodeTeam, type TeamState } from './team-share';
 
 // ── Contrats wrapper → client ──────────────────────────────────────────────
 
@@ -212,7 +212,7 @@ function TeamSlot({
           aria-label={`${removeLabel} — ${char.label}`}
           // `focus-visible` : masquée hors survol, la croix restait invisible
           // pour qui y arrivait au clavier.
-          className="bg-danger-deep absolute -top-1 -right-1 z-20 rounded-full p-1 text-red-200 opacity-0 shadow transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+          className="bg-danger-deep absolute -top-1 -right-1 z-20 rounded-full p-1 text-red-200 opacity-0 shadow transition-opacity group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
         >
           <FaXmark className="h-3 w-3" aria-hidden />
         </button>
@@ -471,8 +471,6 @@ function CharPicker({
 
 // ── Composant principal ────────────────────────────────────────────────────
 
-type TeamState = (string | null)[];
-
 export function TeamPlannerBrowser({ chars, fx, statuses, labels: L }: Props) {
   const [team, setTeam] = useState<TeamState>([null, null, null, null]);
   const [chainOrder, setChainOrder] = useState<number[]>([0, 1, 2, 3]);
@@ -490,41 +488,35 @@ export function TeamPlannerBrowser({ chars, fx, statuses, labels: L }: Props) {
 
   // ── Hydratation depuis l'URL (une fois) : `?z=` lz-string, legacy `?t=` ──
   const didHydrate = useRef(false);
+  const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
     if (didHydrate.current) return;
     didHydrate.current = true;
-    const params = new URLSearchParams(window.location.search);
-    let raw: { t?: string[]; o?: string; n?: string } | null = null;
-    const z = params.get('z');
-    if (z) {
-      try {
-        raw = JSON.parse(LZString.decompressFromEncodedURIComponent(z) || '{}') as typeof raw;
-      } catch {
-        raw = null;
-      }
-    } else if (params.get('t')) {
-      raw = {
-        t: params.get('t')!.split(','),
-        o: params.get('o') ?? undefined,
-        n: params.get('n') ?? undefined,
-      };
-    }
-    if (!raw) return;
-    const data = raw;
+    const shared = decodeTeam(window.location.search, (id) => byId.has(id));
     // Règle set-state-in-effect : la pose d'état est déférée en microtâche.
     void Promise.resolve().then(() => {
-      if (data.t) {
-        const loaded: TeamState = data.t.slice(0, 4).map((id) => (byId.has(id) ? id : null));
-        while (loaded.length < 4) loaded.push(null);
-        setTeam(loaded);
-      }
-      // Une PERMUTATION de 0..3, pas quatre chiffres quelconques : `0000` donnait
-      // quatre fois le même slot, irréparable par l'échange à deux clics.
-      if (data.o && /^[0-3]{4}$/.test(data.o) && new Set(data.o).size === 4)
-        setChainOrder(data.o.split('').map(Number));
-      if (data.n) setTeamName(data.n.slice(0, 100));
+      if (shared?.team) setTeam(shared.team);
+      if (shared?.order) setChainOrder(shared.order);
+      if (shared?.name) setTeamName(shared.name);
+      setHydrated(true);
     });
   }, [byId]);
+
+  // ── L'adresse suit l'équipe : recharger ne perd rien ─────────────────────
+  // La première valeur vue après l'hydratation est celle de l'adresse : on n'y
+  // touche qu'au premier changement (un ancien `?t=` reste tel quel).
+  const savedQuery = useRef<string | null>(null);
+  useEffect(() => {
+    if (!hydrated) return;
+    const query = encodeTeam(team, chainOrder, teamName);
+    if (savedQuery.current === null) savedQuery.current = query;
+    if (savedQuery.current === query) return;
+    const handle = setTimeout(() => {
+      savedQuery.current = query;
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${query}`);
+    }, 400);
+    return () => clearTimeout(handle);
+  }, [hydrated, team, chainOrder, teamName]);
 
   // ── Actions ──────────────────────────────────────────────────────────────
   const handlePick = useCallback(
@@ -548,15 +540,9 @@ export function TeamPlannerBrowser({ chars, fx, statuses, labels: L }: Props) {
   }, []);
 
   const handleShare = useCallback(() => {
-    // Format hérité à l'identique (contrat public — des liens circulent).
-    const compact: { t?: string[]; o?: string; n?: string } = {};
-    const ids = team.map((id) => id ?? '');
-    if (ids.some(Boolean)) compact.t = ids;
-    const order = chainOrder.join('');
-    if (order !== '0123') compact.o = order;
-    if (teamName) compact.n = teamName;
-    const z = LZString.compressToEncodedURIComponent(JSON.stringify(compact));
-    window.history.replaceState(null, '', `${window.location.pathname}?z=${z}`);
+    const query = encodeTeam(team, chainOrder, teamName);
+    savedQuery.current = query;
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${query}`);
     // Lien court `/s/<id>` si le serveur répond, lien long `?z=` sinon.
     // iOS refuse l'écriture hors geste utilisateur direct : repli `prompt`.
     // L'URL est déjà dans la barre d'adresse (replaceState).

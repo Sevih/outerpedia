@@ -11,13 +11,8 @@ import { loadSearchAliases } from '@/lib/data/search-aliases';
 import { hasTagInGroup } from '@/lib/data/tags';
 import { getRecruitKind, getRecruitPool } from '@/lib/data/recruit';
 import { BANNER_TYPES, RECRUIT_KIND_OF, bannerConfigOf, type BannerConfig } from '@/lib/gacha';
-import {
-  PullSimulatorBrowser,
-  type GachaChar,
-  type GachaMinor,
-  type GachaPool,
-  type PullSimLabels,
-} from './PullSimulatorBrowser';
+import { PullSimulatorBrowser } from '../lazy';
+import type { GachaChar, GachaMinor, GachaPool, PullSimLabels } from './PullSimulatorBrowser';
 
 /**
  * Pull Simulator — wrapper SERVEUR. Deux listes, deux sources :
@@ -108,6 +103,8 @@ export default async function PullSimulator({ lang }: { lang: Lang }) {
     no: t('tools.pull-simulator.no'),
     selectFocus: t('tools.pull-simulator.select_focus'),
     searchPlaceholder: t('tools.pull-simulator.search_placeholder'),
+    noResults: t('search.no_results'),
+    removeFocus: t('tools.pull-simulator.remove_focus'),
     pull1: t('tools.pull-simulator.pull1'),
     pull10: t('tools.pull-simulator.pull10'),
     reset: t('tools.pull-simulator.reset'),

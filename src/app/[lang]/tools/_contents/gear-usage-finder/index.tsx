@@ -3,12 +3,8 @@ import type { Lang } from '@/lib/i18n/config';
 import { lRec } from '@/lib/i18n/localize';
 import { characterDisplayName, getCharacter, slugForId } from '@/lib/data/characters';
 import { computeFinderData, type RawFinderGear } from './finder';
-import {
-  GearUsageFinderBrowser,
-  type FinderCharacter,
-  type FinderGearItem,
-  type FinderLabels,
-} from './GearUsageFinderBrowser';
+import { GearUsageFinderBrowser } from '../lazy';
+import type { FinderCharacter, FinderGearItem, FinderLabels } from './GearUsageFinderBrowser';
 
 /**
  * Gear Usage Finder — wrapper SERVEUR : assemble les données depuis la

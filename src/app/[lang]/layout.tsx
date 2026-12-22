@@ -77,6 +77,13 @@ export default async function LangLayout({
       {/* EN PREMIER dans <body> : doit tourner avant que la grille ne soit
           peinte (lien partagé avec filtres, cf. url-filters-gate). */}
       <UrlFiltersScript />
+      {/* Lien d'évitement : premier arrêt de Tab, visible seulement au focus. */}
+      <a
+        href="#contenu"
+        className="bg-surface-overlay text-content-strong border-accent sr-only rounded-md border px-4 py-2 text-sm focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-100"
+      >
+        {t('nav.skip')}
+      </a>
       <JsonLd id="ld-site" data={buildSiteJsonLd(lang, t('page.home.description'))} />
       <Header />
       <EventBanner lang={lang} />
@@ -88,7 +95,9 @@ export default async function LangLayout({
           `<main>` imbriqué est invalide en HTML et donne DEUX régions
           « principal » aux lecteurs d'écran. Corrigé le 07/08 — ne pas le
           réintroduire en copiant une vieille page. */}
-      <main>{children}</main>
+      <main id="contenu" tabIndex={-1} className="outline-none">
+        {children}
+      </main>
       <Footer />
       {/* Site PUBLIC uniquement : l'admin et les outils dev ne sont pas mesurés. */}
       <Analytics />

@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { AdvancedFiltersPanel, type AdvancedFiltersPanelProps } from './AdvancedFiltersPanel';
 import { TONE } from './FilterAtoms';
 
@@ -37,6 +38,10 @@ export function CharactersFiltersDrawer({
   drawerLabels,
   ...panelProps
 }: Props) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useDialogFocus(dialogRef, { active: open, initial: closeRef });
+
   // Verrou de scroll + Échap tant que le drawer est ouvert.
   useEffect(() => {
     if (!open) return;
@@ -55,7 +60,9 @@ export function CharactersFiltersDrawer({
   return (
     <div
       className={`fixed inset-0 z-70 flex items-end md:items-stretch md:justify-end xl:hidden ${open ? '' : 'pointer-events-none'}`}
+      ref={dialogRef}
       role="dialog"
+      aria-label={drawerLabels.advanced}
       aria-modal="true"
       aria-hidden={!open}
       // `inert` : fermé, le panneau reste MONTÉ (translation) — sans lui, tout
@@ -105,6 +112,7 @@ export function CharactersFiltersDrawer({
             {drawerLabels.reset}
           </button>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label={drawerLabels.close}

@@ -49,6 +49,10 @@ export interface OstStrings {
   /** `{done}` / `{total}`. */
   zipProgress: string;
   zipCancel: string;
+  /** Nom du curseur de lecture. */
+  seek: string;
+  /** Nom du curseur de volume. */
+  volume: string;
   zipTooBig: string;
   /** `{name}` = la piste en échec. */
   zipFailed: string;
@@ -308,11 +312,11 @@ export function OstPlayer({
   );
 
   const handleSeek = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
+    (seconds: number) => {
       const el = audioRef.current;
       if (!el || !duration) return;
-      const rect = e.currentTarget.getBoundingClientRect();
-      el.currentTime = ((e.clientX - rect.left) / rect.width) * duration;
+      el.currentTime = seconds;
+      setCurrentTime(seconds);
     },
     [duration],
   );
@@ -621,7 +625,7 @@ export function OstPlayer({
                   <a
                     href={audioUrl.bgm(track.file)}
                     download={`${track.file}.mp3`}
-                    className="text-content-subtle p-2 opacity-0 transition-opacity group-hover:opacity-100 hover:text-sky-400 focus-visible:opacity-100"
+                    className="text-content-subtle p-2 opacity-0 transition-opacity group-hover:opacity-100 hover:text-sky-400 focus-visible:opacity-100 pointer-coarse:opacity-100"
                     onClick={(e) => e.stopPropagation()}
                     title={`${strings.download} (${track.size.toFixed(1)} MB)`}
                     aria-label={`${strings.download} — ${trackName(track, lang)}`}
@@ -637,14 +641,27 @@ export function OstPlayer({
 
       {/* Lecteur fixe */}
       <div className="border-line bg-surface-base/95 fixed inset-x-0 bottom-0 z-50 border-t backdrop-blur-sm">
-        {/* Barre de progression */}
-        <div className="group bg-surface-overlay h-1 cursor-pointer" onClick={handleSeek}>
+        {/* Barre de progression : le trait fait 4 px, le curseur natif posé
+            dessus (invisible) en fait 20, au doigt comme au clavier. */}
+        <div className="group bg-surface-overlay has-[:focus-visible]:outline-accent relative h-1 has-[:focus-visible]:outline-2">
           <div
             className="relative h-full bg-sky-500 transition-colors group-hover:bg-sky-400"
             style={{ width: duration ? `${(currentTime / duration) * 100}%` : '0%' }}
           >
-            <div className="bg-content-strong absolute top-1/2 right-0 size-3 -translate-y-1/2 rounded-full opacity-0 transition-opacity group-hover:opacity-100" />
+            <div className="bg-content-strong absolute top-1/2 right-0 size-3 -translate-y-1/2 rounded-full opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100" />
           </div>
+          <input
+            type="range"
+            min={0}
+            max={Math.max(duration, 1)}
+            step={1}
+            value={Math.min(currentTime, duration)}
+            disabled={!duration}
+            onChange={(e) => handleSeek(Number(e.target.value))}
+            aria-label={strings.seek}
+            aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
+            className="absolute inset-x-0 -top-2 z-10 h-5 w-full cursor-pointer opacity-0 disabled:cursor-default"
+          />
         </div>
 
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
@@ -768,6 +785,7 @@ export function OstPlayer({
               </button>
               <input
                 type="range"
+                aria-label={strings.volume}
                 min="0"
                 max="1"
                 step="0.01"

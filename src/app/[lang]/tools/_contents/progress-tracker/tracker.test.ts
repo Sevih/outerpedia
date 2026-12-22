@@ -280,6 +280,9 @@ describe('fabrication précise (30 jours glissants)', () => {
     expect(getNextPreciseCraftTime(crafted, WED)).toBe(WED + 30 * DAY);
     expect(isPreciseCraftAvailable(crafted, WED + 30 * DAY)).toBe(true);
     expect(withPreciseCraftToggled(crafted, WED).preciseCraft.completedAt).toBeNull();
+    // Délai passé : le premier clic lance le suivant.
+    const again = withPreciseCraftToggled(crafted, WED + 31 * DAY);
+    expect(again.preciseCraft.completedAt).toBe(WED + 31 * DAY);
   });
 
   it('saisie manuelle « disponible dans N jours »', () => {

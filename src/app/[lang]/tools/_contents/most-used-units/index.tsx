@@ -5,7 +5,8 @@ import { GUIDE_CATEGORIES } from '@/lib/data/guide-categories';
 import { characterDisplayName, characterSearchNames, slugForId } from '@/lib/data/characters';
 import { loadSearchAliases } from '@/lib/data/search-aliases';
 import { computeUsage, USAGE_CATEGORIES } from './usage';
-import { MostUsedUnitsBrowser, type MostUsedLabels, type UsageRow } from './MostUsedUnitsBrowser';
+import { MostUsedUnitsBrowser } from '../lazy';
+import type { MostUsedLabels, UsageRow } from './MostUsedUnitsBrowser';
 
 /**
  * Most Used Units — wrapper SERVEUR : agrège l'usage depuis les fichiers de

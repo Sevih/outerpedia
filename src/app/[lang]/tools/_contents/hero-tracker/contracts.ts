@@ -85,6 +85,7 @@ export interface HeroTrackerLabels {
   giftNoteBonus: string;
   reset: string;
   resetConfirm: string;
+  importConfirm: string;
   trackedCount: string;
   settings: string;
   settingsFusion: string;

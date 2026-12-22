@@ -226,6 +226,7 @@ export function useTrackerState({
    * de transcendance du héros, plafonds de chaque axe — puisque le module
    * d'import, lui, ne connaît aucune table.
    */
+  const hasHeroes = Object.keys(store.heroes).length > 0;
   const [importState, setImportState] = useState<{ ok: boolean; message: string } | null>(null);
   const onImport = useCallback(
     async (file: File) => {
@@ -248,6 +249,7 @@ export function useTrackerState({
           setImportState({ ok: false, message: labels.importEmpty });
           return;
         }
+        if (hasHeroes && !window.confirm(labels.importConfirm)) return;
         // Le roster est REMPLACÉ, pas fusionné : un import partiel qui laisserait
         // des héros d'une capture précédente donnerait un total invérifiable.
         setStore((prev) => ({ ...prev, heroes: r.heroes, fused: r.fused }));
@@ -279,7 +281,7 @@ export function useTrackerState({
         });
       }
     },
-    [heroes, ladder, asTracked, maxTarget, setStore, labels],
+    [heroes, ladder, asTracked, maxTarget, setStore, labels, hasHeroes],
   );
 
   const toggle = (hero: HeroRow) => {

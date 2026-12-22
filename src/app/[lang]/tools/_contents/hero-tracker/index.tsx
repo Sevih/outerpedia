@@ -17,7 +17,7 @@ import { getEquipmentEe } from '@/lib/data/equipment-ee';
 import { getSkills } from '@/lib/data/skills';
 import { loadSearchAliases } from '@/lib/data/search-aliases';
 import { tagsInGroup } from '@/lib/data/tags';
-import { HeroTrackerBrowser } from './HeroTrackerBrowser';
+import { HeroTrackerBrowser } from '../lazy';
 import type { HeroRow, HeroTrackerLabels, ItemAsset } from './contracts';
 import type { LimitBreakCost } from './engine';
 
@@ -77,6 +77,7 @@ const LABEL_KEYS = [
   'giftNoteBonus',
   'reset',
   'resetConfirm',
+  'importConfirm',
   'trackedCount',
   'settings',
   'settingsFusion',

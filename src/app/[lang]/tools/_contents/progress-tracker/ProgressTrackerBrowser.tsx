@@ -17,7 +17,7 @@ import { PreciseCraftSection } from './PreciseCraftSection';
 import { SettingsModal } from './SettingsModal';
 import { TaskList } from './TaskList';
 import { ActionButton, SectionHeader, SummaryBadge, TabCard } from './ui';
-import { debounced, useTrackerState } from './use-tracker-state';
+import { useTrackerState } from './use-tracker-state';
 
 /**
  * Progress tracker (porté de l'ancien site, état réécrit) : suivi local des tâches
@@ -75,11 +75,12 @@ export function ProgressTrackerBrowser({
     settings,
     view,
     ready,
+    applyNow,
     increment,
     toggle,
     toggleEnabled,
     handleImport,
-  } = useTrackerState(seasonWindows);
+  } = useTrackerState(seasonWindows, labels.importConfirm);
 
   if (!ready) {
     return (
@@ -109,12 +110,10 @@ export function ProgressTrackerBrowser({
       bossTables={bossTables}
       onIncrement={increment}
       onToggle={toggle}
-      onSweepAll={() => debounced(() => setProgress(withSweepToggled(view, settings, now)))}
-      onToggleAllShop={() =>
-        debounced(() => setProgress(withCategoryToggled(view, type, 'shop', settings, now)))
-      }
+      onSweepAll={() => applyNow((v, t) => withSweepToggled(v, settings, t))}
+      onToggleAllShop={() => applyNow((v, t) => withCategoryToggled(v, type, 'shop', settings, t))}
       onToggleAllCraft={() =>
-        debounced(() => setProgress(withCategoryToggled(view, type, 'craft', settings, now)))
+        applyNow((v, t) => withCategoryToggled(v, type, 'craft', settings, t))
       }
     />
   );
@@ -125,7 +124,7 @@ export function ProgressTrackerBrowser({
       now={now}
       labels={labels}
       craftIcon={assets.navCraft}
-      onToggle={() => debounced(() => setProgress(withPreciseCraftToggled(view, now)))}
+      onToggle={() => applyNow(withPreciseCraftToggled)}
     />
   );
 

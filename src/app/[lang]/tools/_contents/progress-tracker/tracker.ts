@@ -410,7 +410,9 @@ export function getNextPreciseCraftTime(progress: UserProgress, now: number): nu
 export function withPreciseCraftToggled(progress: UserProgress, now: number): UserProgress {
   return {
     ...progress,
-    preciseCraft: { completedAt: progress.preciseCraft.completedAt === null ? now : null },
+    // Selon la DISPONIBILITÉ : passé le délai, la date reste enregistrée et le
+    // premier clic l'effaçait au lieu de lancer un nouveau délai.
+    preciseCraft: { completedAt: isPreciseCraftAvailable(progress, now) ? now : null },
   };
 }
 

@@ -44,7 +44,7 @@ import { getEquipmentEe } from '@/lib/data/equipment-ee';
 import { getEquipmentPools } from '@/lib/data/equipment-pools';
 import { getEquipmentSets } from '@/lib/data/equipment-sets';
 import { getQuirks } from '@/lib/data/quirks';
-import { DamageCalculatorBrowser } from './DamageCalculatorBrowser';
+import { DamageCalculatorBrowser } from '../lazy';
 import {
   type DcBuffOption,
   type DcChar,

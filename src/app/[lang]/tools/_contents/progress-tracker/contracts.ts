@@ -87,10 +87,13 @@ export interface TrackerLabels {
   export: string;
   import: string;
   copyToClipboard: string;
+  copied: string;
+  copyFailed: string;
   exportDesc: string;
   pasteHere: string;
   importButton: string;
   importError: string;
+  importConfirm: string;
   close: string;
   noTasks: string;
   optionalContentDesc: string;

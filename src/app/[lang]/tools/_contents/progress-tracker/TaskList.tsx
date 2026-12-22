@@ -156,6 +156,7 @@ function TaskItem({
     >
       <input
         type="checkbox"
+        aria-label={labels.tasks[def.id]}
         checked={completed}
         onChange={(e) => {
           e.stopPropagation();
@@ -214,6 +215,7 @@ function VHTTaskItem({
       <div className="flex items-center gap-3">
         <input
           type="checkbox"
+          aria-label={labels.tasks[def.id]}
           checked={fullyCompleted}
           onChange={(e) => {
             e.stopPropagation();

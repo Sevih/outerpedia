@@ -1,7 +1,8 @@
 import { getT, type TranslationKey } from '@/i18n';
 import type { Lang } from '@/lib/i18n/config';
 import { getPatchPostsFor, patchPostsLang } from '@/lib/data/patch-posts';
-import { PatchHistoryBrowser, type PatchHistoryLabels } from './PatchHistoryBrowser';
+import { PatchHistoryBrowser } from '../lazy';
+import type { PatchHistoryLabels } from './PatchHistoryBrowser';
 
 const TYPES = [
   'update',

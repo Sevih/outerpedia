@@ -11,6 +11,7 @@ const jp: Record<TranslationKey, string> = {
   'nav.equipment': '装備',
   'nav.guides': 'ガイド',
   'nav.utilities': 'ユーティリティ',
+  'nav.skip': '本文へスキップ',
   'nav.tierlist': 'ティアリスト',
 
   // Links
@@ -308,6 +309,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.pull-simulator.no_pulls': 'ピックアップキャラを選んで始めましょう！',
   'tools.pull-simulator.select_focus': 'ピックアップキャラ',
   'tools.pull-simulator.search_placeholder': '検索…',
+  'tools.pull-simulator.remove_focus': '{name}を外す',
   'tools.pull-simulator.batch': 'バッチ',
   'tools.pull-simulator.ether_cost': 'エーテル / 1回',
   'tools.pull-simulator.mileage_cap': '仲間交換Pt上限',
@@ -380,6 +382,8 @@ const jp: Record<TranslationKey, string> = {
     'プレゼントの数は好みのプレゼント（親密度+50%）で計算しています。',
   'tools.hero-tracker.reset': 'リセット',
   'tools.hero-tracker.resetConfirm': '記録中のヒーローをすべて削除しますか？',
+  'tools.hero-tracker.importConfirm':
+    'インポートすると追跡中のヒーローがすべて置き換えられます。続けますか？',
   'tools.hero-tracker.trackedCount': '{count}体を記録中',
   'tools.hero-tracker.shoppingList': '必要素材リスト',
   'tools.hero-tracker.myHeroes': '育成中のヒーロー',
@@ -1441,6 +1445,8 @@ const jp: Record<TranslationKey, string> = {
   'ost.clear_selection': '選択を解除',
   'ost.zip_progress': 'ダウンロード中 {done} / {total}',
   'ost.zip_cancel': 'キャンセル',
+  'ost.seek': '再生位置',
+  'ost.volume': '音量',
   'ost.zip_too_big':
     '100 MBを超えています：zipはブラウザのメモリ上で作成されるため、メモリの少ない端末では失敗することがあります。',
   'ost.zip_failed': '{name} のダウンロードに失敗しました。選択は保持されています。',
@@ -1484,10 +1490,13 @@ const jp: Record<TranslationKey, string> = {
   'progress.export': '進捗をエクスポート',
   'progress.import': '進捗をインポート',
   'progress.copyToClipboard': 'クリップボードにコピー',
+  'progress.copyFailed':
+    'ブラウザにコピーを拒否されました。このテキストを手動でコピーしてください：',
   'progress.exportDesc': '他のデバイスで復元するために進捗データを保存します。',
   'progress.pasteHere': '進捗データをここに貼り付けてください...',
   'progress.importButton': 'インポート',
   'progress.importError': '無効な進捗データです。確認してもう一度お試しください。',
+  'progress.importConfirm': 'インポートすると現在の進捗が置き換えられます。続けますか？',
   'progress.resetAll': 'すべての進捗をリセット',
   'progress.resetConfirm': 'すべての進捗をリセットしてもよろしいですか？この操作は元に戻せません。',
   'progress.close': '閉じる',

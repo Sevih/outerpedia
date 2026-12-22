@@ -1,7 +1,8 @@
 import { getT } from '@/i18n';
 import type { Lang } from '@/lib/i18n/config';
 import { getBgmTracks } from '@/lib/data/bgm';
-import { OstPlayer, type BgmTrack } from './OstPlayer';
+import { OstPlayer } from '../lazy';
+import type { BgmTrack } from './OstPlayer';
 
 /**
  * OST (jukebox) — wrapper SERVEUR : résout les libellés i18n et passe la table
@@ -52,6 +53,8 @@ export default async function Ost({ lang }: { lang: Lang }) {
         clearSelection: t('ost.clear_selection'),
         zipProgress: t('ost.zip_progress'),
         zipCancel: t('ost.zip_cancel'),
+        seek: t('ost.seek'),
+        volume: t('ost.volume'),
         zipTooBig: t('ost.zip_too_big'),
         zipFailed: t('ost.zip_failed'),
       }}

@@ -4,7 +4,7 @@ import { lRec } from '@/lib/i18n/localize';
 import { img, CLASS_ORDER, ELEMENT_ORDER } from '@/lib/images';
 import { getEquipmentEe } from '@/lib/data/equipment-ee';
 import { characterDisplayName, getCharacter } from '@/lib/data/characters';
-import { TierListMakerBrowser } from './TierListMakerBrowser';
+import { TierListMakerBrowser } from '../lazy';
 import { buildBossItems } from './boss-items';
 import { buildCharacterItems } from './character-items';
 import type { TierItem, TlmLabels } from './contracts';

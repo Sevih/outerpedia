@@ -12,6 +12,7 @@ const es: Record<TranslationKey, string> = {
   'nav.equipment': 'Equipo',
   'nav.guides': 'Guías',
   'nav.utilities': 'Utilidades',
+  'nav.skip': 'Ir al contenido',
   'nav.tierlist': 'Tier List',
 
   // Links
@@ -315,6 +316,7 @@ const es: Record<TranslationKey, string> = {
   'tools.pull-simulator.no_pulls': '¡Selecciona tu(s) personaje(s) de enfoque y comienza a tirar!',
   'tools.pull-simulator.select_focus': 'Personajes de Enfoque',
   'tools.pull-simulator.search_placeholder': 'Buscar...',
+  'tools.pull-simulator.remove_focus': 'Quitar a {name}',
   'tools.pull-simulator.batch': 'Lote',
   'tools.pull-simulator.ether_cost': 'Éter / tirada',
   'tools.pull-simulator.mileage_cap': 'Límite de millaje',
@@ -388,6 +390,8 @@ const es: Record<TranslationKey, string> = {
     'El recuento de regalos asume el regalo favorito del Héroe (+50% afinidad).',
   'tools.hero-tracker.reset': 'Reiniciar',
   'tools.hero-tracker.resetConfirm': '¿Limpiar todos los Héroes en seguimiento?',
+  'tools.hero-tracker.importConfirm':
+    'Esta importación reemplaza todos los héroes en seguimiento. ¿Continuar?',
   'tools.hero-tracker.trackedCount': '{count} seguidos',
   'tools.hero-tracker.shoppingList': 'Lista de compras',
   'tools.hero-tracker.myHeroes': 'Mis Héroes',
@@ -1489,6 +1493,8 @@ const es: Record<TranslationKey, string> = {
   'ost.clear_selection': 'Deseleccionar todo',
   'ost.zip_progress': 'Descargando {done} / {total}',
   'ost.zip_cancel': 'Cancelar',
+  'ost.seek': 'Posición de reproducción',
+  'ost.volume': 'Volumen',
   'ost.zip_too_big':
     'Más de 100 MB: el zip se crea en la memoria del navegador y puede fallar en dispositivos con poca memoria.',
   'ost.zip_failed': 'Error en {name}. La selección se conserva, inténtalo de nuevo.',
@@ -1532,10 +1538,12 @@ const es: Record<TranslationKey, string> = {
   'progress.export': 'Exportar Progreso',
   'progress.import': 'Importar Progreso',
   'progress.copyToClipboard': 'Copiar al Portapapeles',
+  'progress.copyFailed': 'El navegador rechazó la copia. Copia este texto a mano:',
   'progress.exportDesc': 'Guarda tus datos de progreso para restaurar en otro dispositivo.',
   'progress.pasteHere': 'Pega tus datos de progreso aquí...',
   'progress.importButton': 'Importar',
   'progress.importError': 'Datos de progreso inválidos. Verifica e intenta de nuevo.',
+  'progress.importConfirm': 'Esta importación reemplaza tu progreso actual. ¿Continuar?',
   'progress.resetAll': 'Reiniciar Todo el Progreso',
   'progress.resetConfirm':
     '¿Seguro que quieres reiniciar todo el progreso? Esto no se puede deshacer.',

@@ -141,6 +141,7 @@ export function replace(list: number[], index: number, value: number): number[] 
  * une seule rangée, au lieu des deux champs numériques jumeaux d'avant.
  */
 export function Scale({
+  label,
   values,
   current,
   target,
@@ -151,6 +152,8 @@ export function Scale({
   onCurrent,
   onTarget,
 }: {
+  /** Nom de l'axe, lu avec chaque cran. */
+  label: string;
   values: number[];
   current: number;
   target: number;
@@ -195,7 +198,7 @@ export function Scale({
   });
 
   return (
-    <div className="flex min-w-0 flex-1 gap-1">
+    <div role="group" aria-label={label} className="flex min-w-0 flex-1 gap-1">
       {values.map((v) => {
         const isReached = v <= current;
         // Trois états, trois looks : ACQUIS (plein), RESTE À FAIRE (accent
@@ -212,7 +215,8 @@ export function Scale({
             key={v}
             type="button"
             {...press(v)}
-            aria-label={String(render ? render(v) : v)}
+            aria-label={`${label} ${render ? render(v) : v}`}
+            aria-pressed={v === current}
             className={`text-3xs flex min-w-0 flex-1 flex-col items-center justify-center gap-px rounded-md border font-mono leading-none font-semibold transition-colors ${
               icon ? 'h-10' : 'h-9'
             } ${tint} ${
@@ -231,11 +235,13 @@ export function Scale({
 
 /** − valeur + : le pas d'un niveau, au pouce. */
 export function Stepper({
+  label,
   value,
   min,
   max,
   onChange,
 }: {
+  label: string;
   value: number;
   min: number;
   max: number;
@@ -247,11 +253,21 @@ export function Stepper({
   // étiré sur toute la rangée pour afficher « 0 » ne sert personne.
   return (
     <div className="flex shrink-0 items-center gap-1.5">
-      <button type="button" onClick={() => onChange(Math.max(value - 1, min))} className={btn}>
+      <button
+        type="button"
+        aria-label={`${label} −1`}
+        onClick={() => onChange(Math.max(value - 1, min))}
+        className={btn}
+      >
         −
       </button>
-      <NumberField value={value} min={min} max={max} onChange={onChange} />
-      <button type="button" onClick={() => onChange(Math.min(value + 1, max))} className={btn}>
+      <NumberField label={label} value={value} min={min} max={max} onChange={onChange} />
+      <button
+        type="button"
+        aria-label={`${label} +1`}
+        onClick={() => onChange(Math.min(value + 1, max))}
+        className={btn}
+      >
         +
       </button>
     </div>
@@ -264,12 +280,14 @@ export function Stepper({
  * déclare ; quand les cibles sont masquées, ils deviennent un raccourci d'état.
  */
 export function Presets({
+  label,
   values,
   active,
   aim,
   onPick,
   format,
 }: {
+  label: string;
   values: number[];
   active: number;
   /** Ces paliers posent la CIBLE (accent) plutôt que l'état (clair). */
@@ -281,11 +299,13 @@ export function Presets({
     ? 'border-accent bg-accent/15 text-accent font-semibold'
     : 'border-line bg-surface-overlay text-content-strong font-semibold';
   return (
-    <span className="flex flex-wrap gap-1">
+    <span role="group" aria-label={label} className="flex flex-wrap gap-1">
       {values.map((v) => (
         <button
           key={v}
           type="button"
+          aria-label={`${label} ${format ? format(v) : v}`}
+          aria-pressed={active === v}
           onClick={() => onPick(v)}
           className={`text-3xs h-9 min-w-10 rounded-lg border px-2 font-mono transition-colors ${
             active === v
@@ -301,11 +321,13 @@ export function Presets({
 }
 
 function NumberField({
+  label,
   value,
   min,
   max,
   onChange,
 }: {
+  label: string;
   value: number;
   min: number;
   max: number;
@@ -327,6 +349,7 @@ function NumberField({
     <input
       type="number"
       inputMode="numeric"
+      aria-label={label}
       value={draft ?? value}
       min={min}
       max={max}
