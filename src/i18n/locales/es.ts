@@ -235,11 +235,11 @@ const es: Record<TranslationKey, string> = {
     'Esta clasificación evalúa el Equipo Exclusivo (EE) en mejora +10, incluyendo todos los efectos de bonificación. Úsala para priorizar qué EE mejorar completamente.',
   'tools.gear-usage-statistics': 'Estadísticas de Uso de Equipo',
   'tools.gear-usage-statistics.desc':
-    'Descubre las armas, accesorios y sets más recomendados en compilaciones.',
+    'Descubre las armas, accesorios y sets más recomendados en las builds.',
   'tools.gear-usage-statistics.meta_description':
     'Las armas, accesorios, conjuntos de armadura y talismanes que más aparecen en las builds recomendadas de Outerplane, con los personajes que usan cada uno.',
   'tools.gear-usage-statistics.disclaimer1':
-    'Las estadísticas siguientes se basan solo en compilaciones recomendadas por Evamains.',
+    'Las estadísticas siguientes se basan solo en builds recomendadas por Evamains.',
   'tools.gear-usage-statistics.tab.weapons': 'Armas',
   'tools.gear-usage-statistics.tab.amulets': 'Accesorios',
   'tools.gear-usage-statistics.tab.sets': 'Conjuntos',
@@ -256,10 +256,10 @@ const es: Record<TranslationKey, string> = {
   'tools.gear-usage-finder.step_set': 'Seleccionar Conjunto',
   'tools.gear-usage-finder.mode_reco': 'Recomendado',
   'tools.gear-usage-finder.mode_reco.desc':
-    'Solo muestra estadísticas e objetos que aparecen en recomendaciones de construcción. Filtrado estricto de estadística principal.',
+    'Solo muestra estadísticas y objetos que aparecen en las builds recomendadas. Filtrado estricto de estadística principal.',
   'tools.gear-usage-finder.mode_free': 'Libre',
   'tools.gear-usage-finder.mode_free.desc':
-    'Muestra todos los objetos disponibles y sus estadísticas posibles. Los resultados se clasifican según qué tan bien encaja la pieza con cada construcción.',
+    'Muestra todos los objetos disponibles y sus estadísticas posibles. Los resultados se clasifican según qué tan bien encaja la pieza con cada build.',
   'tools.gear-usage-finder.matches': 'personajes que coinciden',
   'tools.gear-usage-finder.subs': 'Subestadísticas:',
   'tools.gear-usage-finder.builds': '{count} builds',
@@ -1586,7 +1586,7 @@ const es: Record<TranslationKey, string> = {
   'progress.task.irregular-queen': 'Reina Irregular (8k puntos)',
   'progress.task.irregular-wyvre': 'Wyvre Mutado (8k puntos)',
   'progress.task.irregular-iron-stretcher': 'Estirón de Hierro (8k puntos)',
-  'progress.task.irregular-blockbuster': 'Éxito de Taquilla (8k puntos)',
+  'progress.task.irregular-blockbuster': 'Blockbuster (8k puntos)',
   'progress.task.irregular-floor-3': 'Completa Operación de Infiltración Irregular Piso 3',
   'progress.terminusSupportPack': 'Paquete de Soporte Exploración Isla Terminus',
   'progress.terminusSupportPackDesc': 'Aumenta el límite diario de Isla Terminus de 1 a 2',

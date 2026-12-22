@@ -4051,7 +4051,7 @@
           "kr": "{B/BT_STAT|ST_COUNTER_RATE} 버프 유지 시간 증가, 최대 HP가 가장 높은 아군에게 {B/BT_ACTION_GAUGE}",
           "zh": "增加{B/BT_STAT|ST_COUNTER_RATE}增益持续时间, 为最大生命值最高的角色提供{B/BT_ACTION_GAUGE}",
           "es": "Mayor tiempo activo del bono {B/BT_STAT|ST_COUNTER_RATE}, {B/BT_ACTION_GAUGE} para la mayor vida máxima",
-          "fr": "Augmentation de la durée d'activation du chamois {B/BT_STAT|ST_COUNTER_RATE}, {B/BT_ACTION_GAUGE} pour la santé maximale la plus élevée"
+          "fr": "Buff {B/BT_STAT|ST_COUNTER_RATE} actif plus longtemps, {B/BT_ACTION_GAUGE} pour l'allié aux PV max les plus élevés"
         }
       }
     ]

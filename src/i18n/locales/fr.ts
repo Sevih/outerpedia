@@ -212,7 +212,7 @@ const fr: Record<TranslationKey, string> = {
   'tools.most-used-units.category_filter': 'Catégorie de guide',
   'tools.tierlistpve': 'Tier List - PvE',
   'tools.tierlistpve.desc':
-    "Tier list PvE Outerplane — les meilleurs personnages pour l'aventure, les Boss, les Raid et le contenu de fin de jeu.",
+    "Tier list PvE Outerplane — les meilleurs personnages pour l'aventure, les Boss, les Raids et le contenu de fin de jeu.",
   'tools.tierlistpve.meta_description':
     "Tier list PvE d'Outerplane : chaque personnage classé pour aventure, boss, raids et endgame, par niveau de transcendance, avec filtres élément, classe et rôle.",
   'tools.tierlistpvp': 'Tier List - PvP',
@@ -221,18 +221,18 @@ const fr: Record<TranslationKey, string> = {
     "Tier list PvP d'Outerplane : chaque personnage classé pour l'arène, en transcendance 6 étoiles et équipement exclusif +10, avec filtres par élément et classe.",
   'tools.ee-priority-base': 'Priorité EE (Base)',
   'tools.ee-priority-base.desc':
-    'Un classement des Équipement exclusif (EE) basé sur leur utilité et leur impact au niveau 0. Les effets +10 ne sont pas pris en compte.',
+    'Un classement des Équipements exclusifs (EE) basé sur leur utilité et leur impact au niveau 0. Les effets +10 ne sont pas pris en compte.',
   'tools.ee-priority-base.meta_description':
     "Classement des équipements exclusifs (EE) d'Outerplane selon l'utilité de leur effet de base au niveau 0, pour choisir quel EE débloquer en premier.",
   'tools.ee-priority-base.disclaimer':
-    'Ce classement aide à décider quelles Équipement exclusif (EE) débloquer en premier, en se basant uniquement sur les effets de base au niveau 0. Les effets bonus +10 ne sont pas pris en compte.',
+    'Ce classement aide à décider quels Équipements exclusifs (EE) débloquer en premier, en se basant uniquement sur les effets de base au niveau 0. Les effets bonus +10 ne sont pas pris en compte.',
   'tools.ee-priority-plus10': 'Priorité EE (+10)',
   'tools.ee-priority-plus10.desc':
-    "Un classement des Équipement exclusif (EE) basé sur leur plein potentiel à l'amélioration +10.",
+    "Un classement des Équipements exclusifs (EE) basé sur leur plein potentiel à l'amélioration +10.",
   'tools.ee-priority-plus10.meta_description':
     "Classement des équipements exclusifs (EE) d'Outerplane à l'amélioration +10, tous les effets bonus compris, pour choisir quel EE monter jusqu'au bout.",
   'tools.ee-priority-plus10.disclaimer':
-    "Ce classement évalue les Équipement exclusif (EE) à l'amélioration +10, en incluant tous les effets bonus. Utilisez-le pour prioriser quelles EE améliorer entièrement.",
+    "Ce classement évalue les Équipements exclusifs (EE) à l'amélioration +10, en incluant tous les effets bonus. Utilisez-le pour prioriser quels EE améliorer entièrement.",
   'tools.gear-usage-statistics': "Statistiques d'utilisation de l'équipement",
   'tools.gear-usage-statistics.desc':
     'Découvrez les armes, accessoires et sets les plus recommandés dans les builds.',

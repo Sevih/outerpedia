@@ -92,7 +92,7 @@ const kr: Record<TranslationKey, string> = {
   'equip.tab.weapons': '무기',
   'equip.tab.accessories': '악세서리',
   'equip.tab.sets': '세트',
-  'equip.tab.talismans': '부적',
+  'equip.tab.talismans': '탈리스만',
   'equip.tab.ee': '전용장비',
   'equip.tab.chaos': '카오스 장비',
   'equip.tab.gems': '보석',

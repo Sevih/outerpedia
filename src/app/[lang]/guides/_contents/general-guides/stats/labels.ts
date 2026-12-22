@@ -539,9 +539,9 @@ export const LABELS = {
   // ── CDMG RED% ──
   cdmgred_p1: {
     en: 'Critical Damage Reduction only activates when you are critically hit. It is added to your {S/DMG RED%} to form the total defensive pool, which is subtracted from the attacker’s offensive pool ({S/CHD} + {S/DMG UP%}).',
-    jp: '会心ダメージ減少は、会心被弾時に敵の有効{S/CHD}を直接減少させます。',
-    kr: '치명 피해 감소는 치명 피격 시 적의 유효 {S/CHD}를 직접 감소시킵니다.',
-    zh: '暴击伤害减免在被暴击时直接降低敌方的有效{S/CHD}。',
+    jp: '会心ダメージ減少は、会心攻撃を受けたときにのみ発動します。{S/DMG RED%}に加算されて防御側の合計プールとなり、攻撃側の合計プール（{S/CHD} + {S/DMG UP%}）から差し引かれます。',
+    kr: '치명 피해 감소는 치명 공격을 받을 때만 발동합니다. {S/DMG RED%}에 더해져 방어 측 합산 풀이 되고, 공격 측 풀({S/CHD} + {S/DMG UP%})에서 차감됩니다.',
+    zh: '暴击伤害减免仅在受到暴击时生效。它与{S/DMG RED%}相加构成防御方总池，再从攻击方总池（{S/CHD} + {S/DMG UP%}）中扣除。',
     fr: "Le CDMG RED ne s'active que lorsque vous subissez un coup critique. Il est ajouté à votre {S/DMG RED%} pour former le pool défensif total, qui est soustrait du pool offensif de l'attaquant ({S/CHD} + {S/DMG UP%}).",
     es: 'La Reducción de Daño Crítico solo se activa cuando recibes un golpe crítico. Se suma a tu {S/DMG RED%} para formar el grupo defensivo total, que se resta del grupo ofensivo del atacante ({S/CHD} + {S/DMG UP%}).',
   },

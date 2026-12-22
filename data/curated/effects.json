@@ -42,7 +42,7 @@
       "kr": "대상의 강화 효과를 빼앗습니다.",
       "zh": "夺取目标的强化效果。",
       "es": "Roba un bono del objetivo.",
-      "fr": "Vole un chamois à la cible."
+      "fr": "Vole un buff à la cible."
     }
   },
   "106": {
@@ -257,7 +257,7 @@
       "kr": "강화 효과 지속 시간 감소",
       "zh": "强化效果持续时间减少",
       "es": "Reduce duración de bono",
-      "fr": "Durée du chamois réduite"
+      "fr": "Durée des buffs réduite"
     },
     "desc": {
       "en": "Reduced duration of beneficial effects granted on target.",
