@@ -82,6 +82,17 @@ describe('GET /s/[id]', () => {
     for (const res of [bad, missing, noDb]) expect(res.headers.get('cache-control')).toBeNull();
   });
 
+  it('renvoie à l accueil, sans cache, quand la lecture en base lève', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    db.fail = /^SELECT path/;
+    const res = await call('0oLx4q4AbSI3');
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('/');
+    expect(res.headers.get('cache-control')).toBeNull();
+    expect(error).toHaveBeenCalledOnce();
+    error.mockRestore();
+  });
+
   it('refuse un chemin externe lu en base (open redirect)', async () => {
     db.rows.push({ path: '//evil.com/x' });
     expect((await call('0oLx4q4AbSI3')).headers.get('location')).toBe('/');

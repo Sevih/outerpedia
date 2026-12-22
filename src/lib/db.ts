@@ -23,7 +23,9 @@ function dbConfig(): mysql.ConnectionOptions | null {
 }
 
 /**
- * Connexion ÉPHÉMÈRE, une par requête, ou `null` si l'env n'est pas configuré.
+ * Connexion ÉPHÉMÈRE, une par requête, ou `null` si l'env n'est pas configuré
+ * ou si MySQL ne répond pas (panne, connexions épuisées) : l'échec part au
+ * journal, l'appelant dégrade comme sans stockage au lieu de rendre une 500.
  * L'appelant DOIT la fermer (`await conn.end()`).
  *
  * Une connexion par requête plutôt qu'un pool : un pool face à un MySQL dont
@@ -34,5 +36,10 @@ function dbConfig(): mysql.ConnectionOptions | null {
 export async function getDbConnection(): Promise<mysql.Connection | null> {
   const cfg = dbConfig();
   if (!cfg) return null;
-  return mysql.createConnection(cfg);
+  try {
+    return await mysql.createConnection(cfg);
+  } catch (err) {
+    console.error('[db] connexion MySQL en échec', err);
+    return null;
+  }
 }

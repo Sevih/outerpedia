@@ -59,8 +59,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     // L'id étant un hash du chemin, l'association ne change jamais : la
     // redirection peut se mettre en cache (Cloudflare est devant).
     return seeOther(path, true);
-  } catch {
-    return new NextResponse(null, { status: 500 });
+  } catch (err) {
+    console.error('[s] lecture du lien court en échec', err);
+    return home();
   } finally {
     // La réponse est calculée : la purge du jour passe sur cette connexion
     // avant de la rendre (sans effet si la table n'est pas prête).
