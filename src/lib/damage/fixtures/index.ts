@@ -77,6 +77,9 @@ import francescaHarshnaNoChaos from './francesca-harshna-e-s3-crit-nochaos.json'
 import francescaHarshnaReactor from './francesca-harshna-e-s3-crit-reactor.json';
 import francescaHarshnaModule from './francesca-harshna-e-s3-crit-module.json';
 import francescaHarshnaChaos from './francesca-harshna-e-s3-crit-chaos.json';
+import tamamoSchwartzCr1S1 from './tamamo-schwartz-cr1-s1.json';
+import viellaSchwartzCr1S1 from './viella-schwartz-cr1-s1.json';
+import viellaSchwartzCr1S2 from './viella-schwartz-cr1-s2-crit.json';
 import francescaArsnova9NogearS2 from './francesca-arsnova9-nogear-s2-crit.json';
 import francescaArsnova9NogearS1Pen from './francesca-arsnova9-nogear-s1-crit-pen.json';
 import francescaArsnova9NogearS3 from './francesca-arsnova9-nogear-s3-crit.json';
@@ -237,4 +240,10 @@ export const FIXTURES: DamageFixture[] = [
   francescaArsnova9NogearS2 as DamageFixture,
   francescaArsnova9NogearS1Pen as DamageFixture,
   francescaArsnova9NogearS3 as DamageFixture,
+  // Chaos Rift tier 1 (22/12/2026), Viella et Tamamo contre Schattenmeister
+  // Schwartz : la réduction du tier (2 000 ‰) s'additionne aux bonus du coup,
+  // critique compris. Au point près ; le plancher de 300 ‰ n'est pas atteint.
+  viellaSchwartzCr1S2 as DamageFixture,
+  viellaSchwartzCr1S1 as DamageFixture,
+  tamamoSchwartzCr1S1 as DamageFixture,
 ];
