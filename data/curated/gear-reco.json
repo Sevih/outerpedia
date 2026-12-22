@@ -1362,44 +1362,6 @@
         }
       ],
       "substats": "$dpsEFF"
-    },
-    {
-      "name": "Support",
-      "weapons": [
-        {
-          "id": "16",
-          "mainStat": "ATK%"
-        },
-        {
-          "id": "783",
-          "mainStat": "ATK%"
-        },
-        {
-          "id": "788",
-          "mainStat": "ATK%"
-        }
-      ],
-      "amulets": [
-        {
-          "id": "1017",
-          "mainStat": "SPD"
-        },
-        {
-          "id": "1012",
-          "mainStat": "PEN%"
-        },
-        {
-          "id": "1035",
-          "mainStat": "PEN%"
-        }
-      ],
-      "talismans": ["$CPdps"],
-      "sets": [
-        {
-          "preset": "s4"
-        }
-      ],
-      "substats": "$dpsEFF"
     }
   ],
   "2000053": [
