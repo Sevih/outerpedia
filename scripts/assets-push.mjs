@@ -51,13 +51,15 @@
  *
  * Prérequis : rclone (winget install Rclone.Rclone).
  * `.env.local` : R2_* (requis) ; CLOUDFLARE_API_TOKEN + CLOUDFLARE_ZONE_ID (sans
- * eux l'upload se fait quand même, mais la purge est SAUTÉE — donc l'edge sert
- * l'ancienne image jusqu'à expiration).
+ * eux l'upload se fait quand même, mais la purge est SAUTÉE : l'edge sert encore
+ * l'ancienne image, et les clés modifiées restent à repousser, cf.
+ * `assets-push-state.mjs`).
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
+import { nextPushedState } from './assets-push-state.mjs';
 
 const STAGING = resolve('.assets-staging');
 const STATE_FILE = resolve('datagen/assets/pushed.json');
@@ -272,7 +274,12 @@ if (!PURGE_ONLY) {
 // --- purge du cache edge --------------------------------------------------------
 
 const { CLOUDFLARE_API_TOKEN, CLOUDFLARE_ZONE_ID } = env;
-if (!CLOUDFLARE_API_TOKEN || !CLOUDFLARE_ZONE_ID) {
+const canPurge = Boolean(CLOUDFLARE_API_TOKEN && CLOUDFLARE_ZONE_ID);
+if (!canPurge && PURGE_ONLY) {
+  console.error('✗ CLOUDFLARE_API_TOKEN / CLOUDFLARE_ZONE_ID requis pour --purge-only.');
+  process.exit(1);
+}
+if (!canPurge) {
   console.warn(
     '\n⚠ CLOUDFLARE_API_TOKEN / CLOUDFLARE_ZONE_ID absents de .env.local — purge SAUTÉE.\n' +
       "  Les assets sont sur R2, mais l'edge continuera de servir les anciens.",
@@ -318,14 +325,18 @@ if (PURGE_ONLY) {
 }
 
 // Écrit APRÈS upload ET purge : l'état ne décrit que ce qui est réellement servi.
-const merged = { ...pushed };
-for (const [key, hash] of current) merged[key] = hash;
-const sorted = Object.fromEntries(Object.entries(merged).sort(([a], [b]) => a.localeCompare(b)));
+const { state, pending } = nextPushedState(pushed, current, canPurge);
 mkdirSync(dirname(STATE_FILE), { recursive: true });
-writeFileSync(STATE_FILE, JSON.stringify(sorted, null, 2) + '\n');
+writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
 
 console.log(`\n✅ ${toPush.length} asset(s) poussé(s). Commite datagen/assets/pushed.json.`);
-if (changed.length && !bootstrap && !FULL) {
+if (pending.length) {
+  console.warn(
+    `⚠ ${pending.length} image(s) modifiée(s) NON notée(s) comme poussées : relance le push avec\n` +
+      '  les clés Cloudflare pour les purger.',
+  );
+}
+if (canPurge && changed.length && !bootstrap && !FULL) {
   console.log(
     `   ${changed.length} image(s) CORRIGÉE(S) en place : l'edge est purgé (visible tout de suite\n` +
       `   pour qui ne les a pas en cache). Ceux qui l'ont déjà la gardent jusqu'à\n` +
