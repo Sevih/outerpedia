@@ -371,6 +371,8 @@ const en = (t) => (t?.[def()] ?? '').trim();
 /** Des traductions qui datent d'un autre anglais que celui saisi. */
 const stale = (t) =>
   Boolean(en(t)) && en(t) !== (at.get(t) ?? '').trim() && others().some((l) => t[l]?.trim());
+/** Il manque une langue à ses traductions. */
+const partial = (t) => Boolean(en(t)) && others().some((l) => !t[l]?.trim());
 const tally = (t) => `${others().filter((l) => t[l]?.trim()).length} / ${others().length}`;
 
 /**
@@ -899,11 +901,13 @@ function blockHtml(key, list, { what, placeholder = 'Une entrée par ligne…', 
   </div>`;
 }
 
-/** « Traduire », le même dans chaque sous-onglet de textes : il vaut pour l'onglet montré. */
+/** « Traduire » et « Tout retraduire », les mêmes dans chaque sous-onglet de textes : ils valent pour l'onglet montré. */
 const translateHtml = () =>
   `<div class="gd-foot"><button class="btn ghost${tr.busy ? ' busy' : ''}" type="button" data-act="translate"${
     tr.busy ? ' disabled' : ''
-  } title="Traduit les textes anglais de l’onglet vers ${others().join(', ')} et ÉCRASE les traductions en place : l’anglais fait foi (DeepL, puis Claude Haiku). À relire ; rien ne s’écrit avant « Enregistrer ».">Traduire</button><span class="badge error" data-tr-error>${esc(tr.error)}</span><p class="gd-ko" data-pv-error>${esc(pv.error)}</p></div>`;
+  } title="Traduit les textes anglais de l’onglet vers ${others().join(', ')} — seulement ceux dont l’anglais a bougé (leurs traductions sont alors ÉCRASÉES) ou à qui il manque une langue ; les autres restent (DeepL, puis Claude Haiku). À relire ; rien ne s’écrit avant « Enregistrer ».">Traduire</button><button class="btn ghost sm" type="button" data-act="translate-all"${
+    tr.busy ? ' disabled' : ''
+  } title="Retraduit TOUS les textes anglais de l’onglet, sur confirmation : les traductions corrigées à la main sont ÉCRASÉES.">Tout retraduire</button><span class="badge error" data-tr-error>${esc(tr.error)}</span><p class="gd-ko" data-pv-error>${esc(pv.error)}</p></div>`;
 
 /** Les refus d'un sous-onglet qui ne visent aucune ligne, en tête du panneau. */
 const tabErr = (tab) => errHtml(refusedIn(tab).filter((r) => r.index === undefined));
@@ -2855,6 +2859,8 @@ function genAct(el, act) {
   switch (act) {
     case 'translate':
       return translate();
+    case 'translate-all':
+      return translate(true);
     case 'gen-add': {
       const list = ensureAt(gen.data, path, () => []);
       list.push(block?.kind === 'texts' ? { [def()]: '' } : blankEntry(block?.fields));
@@ -3568,6 +3574,8 @@ $('gd-panel').onclick = (e) => {
   switch (act) {
     case 'translate':
       return translate();
+    case 'translate-all':
+      return translate(true);
     // Méta — rien de plus que la case (`onchange`).
     // Combat.
     case 'pick-group': {
@@ -3764,24 +3772,46 @@ $('gd-versions').onkeydown = (e) => {
 };
 
 /**
- * « Traduire » : les textes anglais du sous-onglet montré, d'un seul appel
- * (`POST /api/translate`), posés dans les autres langues — celles en place
- * sont ÉCRASÉES, l'anglais fait foi, comme dans l'admin. Rien ne part au
- * disque avant « Enregistrer ». Un refus va au journal, rien ne bouge.
+ * « Traduire » : les textes anglais du sous-onglet montré qu'il FAUT traduire
+ * — l'anglais a bougé depuis le chargement ou la dernière traduction (leurs
+ * langues sont alors toutes réécrites), ou une langue manque (elle seule est
+ * posée, une traduction corrigée à la main reste) —, d'un seul appel
+ * (`POST /api/translate`). `whole` (« Tout retraduire ») : tous, langues en
+ * place ÉCRASÉES, sur confirmation. Rien ne part au disque avant
+ * « Enregistrer ». Un refus va au journal, rien ne bouge.
  */
-async function translate() {
+async function translate(whole = false) {
   if (tr.busy || !sheet) return;
   const todo = [];
   // Les textes de l'onglet : ceux dessinés — ou, pour un guide général, ceux de ses données.
   // … et pour une phase d'un guild raid, ceux de TOUTES ses équipes, pas de la seule montrée.
   const phase = !gen && spec().raid && (sub === 'phase1' || sub === 'phase2');
   for (const t of gen ? genTexts(sub) : phase ? rTexts(raid(), sub) : texts.values())
-    for (const x of Array.isArray(t) ? t : [t]) if (en(x)) todo.push({ text: x, en: x[def()] });
-  if (!todo.length) return log(['Rien à traduire : aucun texte anglais dans cet onglet.'], true);
+    for (const x of Array.isArray(t) ? t : [t])
+      if (en(x) && (whole || stale(x) || partial(x)))
+        todo.push({ text: x, en: x[def()], all: whole || stale(x) });
+  if (!todo.length)
+    return log(
+      [
+        whole
+          ? 'Rien à traduire : aucun texte anglais dans cet onglet.'
+          : 'Rien à traduire : les textes anglais de cet onglet sont déjà traduits (« Tout retraduire » les refait).',
+      ],
+      true,
+    );
+  const lost = todo.filter((x) => others().some((l) => x.text[l]?.trim())).length;
+  if (
+    whole &&
+    lost &&
+    !confirm(
+      `Retraduire tout l’onglet ? Les traductions en place de ${plural(lost, 'texte')} seront remplacées, y compris celles corrigées à la main.`,
+    )
+  )
+    return;
   tr = { busy: true, error: '' };
-  for (const el of $('gd-panel').querySelectorAll('[data-act="translate"]')) {
+  for (const el of $('gd-panel').querySelectorAll('[data-act^="translate"]')) {
     el.disabled = true;
-    el.classList.add('busy');
+    el.classList.toggle('busy', el.dataset.act === 'translate');
   }
   log([], undefined, `traduction de ${plural(todo.length, 'texte')}`);
   let filled = 0;
@@ -3796,7 +3826,9 @@ async function translate() {
     if (r.provider === 'none') throw new Error('le traducteur n’a rien rendu');
     todo.forEach((x, i) => {
       const out = r.results[i] ?? {};
-      const got = Object.keys(out).filter((l) => others().includes(l) && out[l]?.trim());
+      const got = Object.keys(out).filter(
+        (l) => others().includes(l) && out[l]?.trim() && (x.all || !x.text[l]?.trim()),
+      );
       if (!got.length) return;
       for (const l of got) x.text[l] = out[l].trim();
       at.set(x.text, x.en);

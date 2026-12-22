@@ -15722,7 +15722,7 @@ describe('Guides — la page, sur le vrai markup', () => {
       expect(raid.teams.map((t) => t.title.en)).toEqual(['Solo', 'Burn']);
       expect(raid.teams[1]).toMatchObject({
         icon: 'SC_Buff_Revenge',
-        title: { en: 'Burn', fr: 'fr Burn' },
+        title: { en: 'Burn', fr: 'Brûlure', jp: 'jp Burn' }, // le fr en place reste
       });
       expect(raid.teams[1]).not.toHaveProperty('element');
       expect(raid.teams[1].notes.map((b) => Object.keys(b)[0])).toEqual(['ul', 'p', 'p']);
@@ -15998,7 +15998,8 @@ describe('Guides — la page, sur le vrai markup', () => {
       'Tip one {B/BT_BARRIER}',
     ]);
     expect(page.field('tips.0.title', 'jp').value).toBe('jp Phase 1');
-    expect(page.val(page.field('tips.0', 'fr'))).toBe('fr Tip one {B/BT_BARRIER}');
+    expect(page.val(page.field('tips.0', 'jp'))).toBe('jp Tip one {B/BT_BARRIER}');
+    expect(page.val(page.field('tips.0', 'fr'))).toBe('Astuce un'); // déjà traduit : gardé
     expect(page.count()).toBe('1 onglet modifié');
     // Ce qui vient d'être traduit s'ouvre.
     expect(page.all('#gd-panel details[open]').length).toBeGreaterThan(0);
@@ -16007,6 +16008,45 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.all('#gd-panel [data-text="tips.0"] [data-stale]')[0].textContent).toBe(
       'à retraduire',
     );
+  });
+
+  it('« Traduire » laisse une traduction corrigée ; « Tout retraduire » l’écrase, sur confirmation', async () => {
+    const page = await guides({ hash: `${JC}/tips` });
+    const press = async (act: string) => {
+      page.all(`#gd-panel [data-act="${act}"]`)[0].click();
+      await page.settle();
+    };
+    const asked = () =>
+      page.calls
+        .filter((c) => c.path === '/api/translate')
+        .map((c) => (c.body as { texts: string[] }).texts);
+    await press('translate');
+    page.type(page.field('tips.0.title', 'fr'), 'Corrigé à la main');
+    page.type(page.field('tips.0.title', 'jp'), '');
+    page.type(page.field('tips.0'), 'Tip two');
+
+    // Le titre ne manque que de jp : lui seul est posé. L'anglais du tip a changé : tout est refait.
+    await press('translate');
+    expect(asked().at(-1)).toEqual(['Phase 1', 'Tip two']);
+    expect(page.field('tips.0.title', 'fr').value).toBe('Corrigé à la main');
+    expect(page.field('tips.0.title', 'jp').value).toBe('jp Phase 1');
+    expect(page.val(page.field('tips.0', 'fr'))).toBe('fr Tip two');
+
+    // Tout est à jour : rien ne part.
+    await press('translate');
+    expect(asked()).toHaveLength(2);
+
+    page.confirm.mockReturnValueOnce(false);
+    await press('translate-all');
+    expect(page.confirm).toHaveBeenLastCalledWith(
+      'Retraduire tout l’onglet ? Les traductions en place de 2 textes seront remplacées, y compris celles corrigées à la main.',
+    );
+    expect(asked()).toHaveLength(2);
+    expect(page.field('tips.0.title', 'fr').value).toBe('Corrigé à la main');
+
+    await press('translate-all');
+    expect(asked()).toHaveLength(3);
+    expect(page.field('tips.0.title', 'fr').value).toBe('fr Phase 1');
   });
 
   it('l’aperçu : UNE requête pour les textes de l’onglet, dans la langue de la savebar, 400 ms après la frappe', async () => {
