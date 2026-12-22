@@ -8490,12 +8490,12 @@
       ],
       "substats": "ATK%>ATK>CHC>SPD>CHD>DMG UP%",
       "note": {
-        "en": "You can use any combinaison of the 6 sets used here. ",
-        "fr": "Vous pouvez utiliser n'importe quelle combinaison des 6 ensembles présentés ici.",
-        "es": "Puedes utilizar cualquier combinación de los seis conjuntos que se utilizan aquí.",
-        "jp": "ここで使用している6つのセットは、どのような組み合わせでも使用できます。",
-        "kr": "여기에서 사용된 6가지 세트를 어떤 조합으로든 사용할 수 있습니다.",
-        "zh": "您可以任意组合此处使用的6组内容。"
+        "en": "You can use any combination of the 7 sets used here.",
+        "fr": "Vous pouvez utiliser n'importe quelle combinaison des 7 ensembles présentés ici.",
+        "es": "Puedes utilizar cualquier combinación de los siete conjuntos que se utilizan aquí.",
+        "jp": "ここで使用している7つのセットは、どのような組み合わせでも使用できます。",
+        "kr": "여기에서 사용된 7가지 세트를 어떤 조합으로든 사용할 수 있습니다.",
+        "zh": "您可以任意组合此处使用的7种套装。"
       }
     },
     {
