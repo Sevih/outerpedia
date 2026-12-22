@@ -123,7 +123,7 @@
  * — joué pour de bon, mais sur un DÉPÔT JETABLE : un dossier temporaire, son
  * amont `bare` à côté. Le dépôt du projet n'est ni lu ni touché.
  */
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
@@ -8120,6 +8120,23 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
     // Ce qu'il a ré-indexé est dans le commit, et ne traîne pas dans l'index.
     expect(sh(work, 'show', 'HEAD:code.ts')).toBe('export {};\n// formate');
     expect(sh(work, 'status', '--porcelain')).toBe('A  autre.txt');
+  });
+
+  it('l’index pris un instant : le commit attend ; pris pour de bon : la commande à taper est donnée', () => {
+    const { work } = lone();
+    write(work, 'data.json', '{"a":1}\n');
+    const lock = join(work, '.git', 'index.lock');
+    writeFileSync(lock, '');
+    const stuck = commitPaths(['data.json'], 'chore: un', undefined, work);
+    expect(stuck.ok).toBe(false);
+    expect(stuck.log[0]).toMatch(/index\.lock/);
+    expect(stuck.log[1]).toBe(
+      'écrit sur le disque, pas committé — au terminal : git add data.json && git commit -m "chore: un" -- data.json',
+    );
+    // Un autre processus le tient un court instant.
+    const free = 'setTimeout(() => require("node:fs").rmSync(process.argv[1]), 300)';
+    spawn(process.execPath, ['-e', free, lock], { stdio: 'ignore' });
+    expect(commitPaths(['data.json'], 'chore: un', undefined, work).ok).toBe(true);
   });
 
   it('« Pousser » envoie ce qui attend ; rien à pousser n’est pas une erreur', async () => {

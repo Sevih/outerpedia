@@ -22,7 +22,7 @@
  * Auto-commit : si `posts.json`/`buff-events.json` changent, ils sont committés
  * (message « news », chemins explicites) — plus de commit manuel à chaque scrape.
  */
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { formatJson, writeTextAtomic } from '../datagen/lib/json';
 import { readFile } from 'node:fs/promises';
@@ -32,6 +32,7 @@ import * as cheerio from 'cheerio';
 import sharp from 'sharp';
 import { sanitize, sanitizeHtml } from './patch-notes-sanitize';
 import { fetchRetry, PATIENT_RETRY } from './fetch-retry';
+import { whenUnlocked } from './git-retry';
 import {
   currentImageUrl,
   linkVideos,
@@ -315,18 +316,24 @@ async function processContent(html: string): Promise<{ html: string; downloads: 
 function commitPatchNotes(files: string[]): void {
   if (!files.length || process.argv.includes('--no-commit')) return;
   const paths = files.map((f) => `data/patch-notes/${f}`);
-  try {
-    execFileSync('git', ['rev-parse', '--is-inside-work-tree'], { stdio: 'ignore' });
-    execFileSync('git', ['add', '--', ...paths], { stdio: 'ignore' });
-    // `commit -- <paths>` : ne committe QUE ces fichiers, même si d'autres
-    // changements sont en cours (index/WIP d'un autre worker) → jamais happés.
-    execFileSync('git', ['commit', '-m', 'chore(news): notes de patch', '--', ...paths], {
-      stdio: 'ignore',
+  const git = (...args: string[]) =>
+    whenUnlocked(() => {
+      const r = spawnSync('git', args, { encoding: 'utf8' });
+      return {
+        ok: r.status === 0,
+        out: `${r.stdout ?? ''}${r.stderr ?? ''}${r.error?.message ?? ''}`.trim(),
+      };
     });
-    console.log(`[getNews] committé : ${files.join(', ')}`);
-  } catch (e) {
-    console.warn(`[getNews] auto-commit sauté (${e instanceof Error ? e.message : e})`);
-  }
+  let r = git('add', '--', ...paths);
+  // `commit -- <paths>` : ne committe QUE ces fichiers, même si d'autres
+  // changements sont en cours (index/WIP d'un autre worker) → jamais happés.
+  if (r.ok) r = git('commit', '-m', 'chore(news): notes de patch', '--', ...paths);
+  if (r.ok) console.log(`[getNews] committé : ${files.join(', ')}`);
+  else
+    console.warn(
+      `[getNews] ÉCRIT MAIS PAS COMMITTÉ (${r.out}) — au terminal : ` +
+        `git add ${paths.join(' ')} && git commit -m "chore(news): notes de patch" -- ${paths.join(' ')}`,
+    );
 }
 
 /** Écrit au format canonique seulement si le contenu diffère (évite de churner le fichier committé). */

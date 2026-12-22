@@ -455,6 +455,7 @@ import { recruitWindows, type RecruitWindow } from '@datagen/generators/recruit'
 import { findSteamInstall, installedResVersion } from '@datagen/extract/steam';
 import { readCuratedJson } from '@datagen/lib/json';
 import { fileStamp, listTableNames, loadTable, tablePath, type Row } from '@datagen/lib/tables';
+import { whenUnlocked } from '../git-retry';
 import { groupByStem, splitComicName } from './ui/comics-group.mjs';
 
 /** Journal rendu tel quel dans l'interface (une ligne = une étape). */
@@ -583,8 +584,11 @@ export function commitPaths(
   // Sans chemin, `git commit --` committerait l'index entier.
   if (!paths.length) return { ok: true, log: ['git : rien à committer.'] };
 
-  const add = git(['add', '--', ...paths], cwd);
-  if (!add.ok) return { ok: false, log: [`git add a échoué : ${add.out}`] };
+  // Les fichiers sont DÉJÀ écrits : sans commit, la page ne voit plus de
+  // changement et n'a rien à renvoyer. La commande à taper, donc.
+  const byHand = `écrit sur le disque, pas committé — au terminal : git add ${paths.join(' ')} && git commit -m "${message}" -- ${paths.join(' ')}`;
+  const add = whenUnlocked(() => git(['add', '--', ...paths], cwd));
+  if (!add.ok) return { ok: false, log: [`git add a échoué : ${add.out}`, byHand] };
 
   // Ces chemins pareils à `HEAD` = rien à dire (re-sauvegarde à l'identique) :
   // pas une erreur.
@@ -592,11 +596,10 @@ export function commitPaths(
     return { ok: true, log: ['git : rien à committer.'] };
 
   const dataOnly = paths.every((p) => p.endsWith('.json'));
-  const commit = git(
-    ['commit', ...(dataOnly ? ['--no-verify'] : []), '-m', message, '--', ...paths],
-    cwd,
+  const commit = whenUnlocked(() =>
+    git(['commit', ...(dataOnly ? ['--no-verify'] : []), '-m', message, '--', ...paths], cwd),
   );
-  if (!commit.ok) return { ok: false, log: [`git commit a échoué : ${commit.out}`] };
+  if (!commit.ok) return { ok: false, log: [`git commit a échoué : ${commit.out}`, byHand] };
   // Ce qu'un hook ré-indexe (prettier, `stage_fixed`) entre dans le commit par
   // l'index temporaire, pas dans le vrai, qui garderait la version d'AVANT le
   // formatage — indexée, donc prête à le défaire. On réaligne ces chemins.
