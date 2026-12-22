@@ -107,7 +107,10 @@
  * enregistrée en jeu, par numéro du jeu.
  * `boss-targets.json` (ajout 20/12/2026, `schema` inchangé) = les boss de Dimensional
  * Singularity comme cibles de dégâts : DEF et réduction par rang, EX Buff, passifs et
- * leurs conditions, aux règles du calculateur du site, cf. `solver-boss-targets.ts`.
+ * leurs conditions, aux règles du calculateur du site, cf. `solver-boss-targets.ts` ;
+ * World Boss et Guild Raid depuis le 22/12/2026.
+ * `chaos-rift.json` (ajout 22/12/2026, `schema` inchangé) = tirages du Chaos Rift, part
+ * fixe des récompenses, éléments exigés et règles d'entrée, cf. `solver-chaos-rift.ts`.
  * `gear-effects.json` (ajout 20/12/2026, `schema` inchangé) = ce que l'effet unique
  * d'une arme ou d'un accessoire change à un coup, par id d'effet (`setId` des pièces
  * d'`equipment.json`), cf. `solver-gear-effects.ts`.
@@ -300,6 +303,7 @@ import type { CatalogEntry } from './item-catalog';
 import { buildSingularity } from './singularity';
 import { moduleOptionGradeOf } from './chaos-equipment';
 import { buildChaosRift } from './chaos-rift';
+import { buildSolverChaosRift } from './solver-chaos-rift';
 import { conditionalLabel } from './equipment';
 import {
   computeCharacterIngredients,
@@ -1674,7 +1678,13 @@ export function buildSolver(inputs: {
 
   // ---- team-bosses : boss par mode de l'écran Teams (ajout 16/12/2026) ----
   const singularity = buildSingularity();
-  emit('team-bosses.json', buildTeamBosses({ singularity, chaosRift: buildChaosRift() }));
+  const chaosRift = buildChaosRift();
+  emit('team-bosses.json', buildTeamBosses({ singularity, chaosRift }));
+  // ---- chaos-rift : tirages, récompenses fixes et règles (ajout 22/12/2026) ----
+  emit(
+    'chaos-rift.json',
+    buildSolverChaosRift(chaosRift, loadTable('ChaosDungeonTemplet'), rewards),
+  );
   // ---- boss-targets : boss comme cible de dégâts (ajout 20/12/2026) ----
   emit('boss-targets.json', buildBossTargets(singularity));
 

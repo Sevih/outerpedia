@@ -392,6 +392,51 @@ const COSTS: Shape = { arr: { obj: { id: '*', count: '*' } } };
 const CHEST_ITEMS: Shape = { arr: { obj: { id: '*', min: '*', max: '*' } } };
 const CHEST_ASSETS: Shape = { arr: { obj: { type: '*', min: '*', max: '*' } } };
 
+/** Passifs et geas de `boss-targets.json`. */
+const BOSS_PASSIVES: Shape = {
+  arr: {
+    // `value` : absent d'`advantage` seulement (22/12/2026).
+    obj: { id: '*', effect: '*' },
+    opt: {
+      value: '*',
+      class: '*',
+      element: '*',
+      team: { obj: { count: '*' }, opt: { class: '*', element: '*' } },
+      state: { obj: { en: '*' } },
+      unless: '*',
+      stacks: '*',
+      per: '*',
+      each: { obj: { max: '*' }, opt: { class: '*', element: '*' } },
+      skills: '*',
+      range: '*',
+      when: '*',
+      needs: { obj: { class: '*' } },
+      turns: '*',
+    },
+  },
+};
+/** Champs communs à tous les modes de `boss-targets.json`. */
+const BOSS_TARGET = {
+  obj: {
+    element: '*',
+    enemies: '*',
+    tiers: {
+      rec: {
+        obj: { def: '*', dmgRed: '*', hp: '*', atk: '*', eff: '*' },
+        opt: { offElement: '*', exBuff: '*' },
+      },
+    },
+    passives: BOSS_PASSIVES,
+  },
+  opt: {
+    buffs: '*',
+    immune: '*',
+    uncounted: {
+      arr: { obj: { what: { obj: { en: '*' } } }, opt: { class: '*', element: '*' } },
+    },
+  },
+} satisfies Record<string, Record<string, Shape>>;
+
 /** Les deux familles de `damage-nodes.json`. */
 const DAMAGE_NODES: Shape = {
   rec: {
@@ -798,44 +843,65 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
       },
     },
   },
-  // Ajout 20/12/2026 (`schema` inchangé).
+  // Ajout 20/12/2026 (`schema` inchangé) ; World Boss et Guild Raid le 22/12/2026,
+  // facultatifs tant que le fichier promu ne les porte pas.
   'boss-targets.json': {
     obj: {
       modes: {
-        rec: {
-          obj: {
-            exBuffs: { rec: { obj: { value: '*' }, opt: { class: '*', element: '*' } } },
-            bosses: {
-              rec: {
-                obj: {
-                  element: '*',
-                  // `enemies` : ajout 20/12/2026, promu le 21/12 : requis.
-                  enemies: '*',
-                  tiers: {
-                    rec: {
-                      // `atk`, `eff`, `hp` : ajout 20/12/2026, promus le 21/12 : requis.
-                      obj: { def: '*', dmgRed: '*', hp: '*', atk: '*', eff: '*' },
-                      opt: { offElement: '*', exBuff: '*' },
-                    },
-                  },
-                  passives: {
-                    arr: {
-                      obj: { id: '*', effect: '*', value: '*' },
-                      opt: {
-                        class: '*',
-                        element: '*',
-                        team: { obj: { count: '*' }, opt: { class: '*', element: '*' } },
-                        state: { obj: { en: '*' } },
-                        unless: '*',
-                        stacks: '*',
-                        per: '*',
+        obj: {
+          'dimensional-singularity': {
+            obj: {
+              exBuffs: { rec: { obj: { value: '*' }, opt: { class: '*', element: '*' } } },
+              bosses: { rec: BOSS_TARGET },
+            },
+          },
+        },
+        opt: {
+          'world-boss': {
+            obj: {
+              bosses: {
+                rec: {
+                  obj: { place: '*', name: '*', league: '*', phase: '*', ...BOSS_TARGET.obj },
+                  opt: BOSS_TARGET.opt,
+                },
+              },
+            },
+          },
+          'guild-raid': {
+            obj: {
+              bosses: {
+                rec: {
+                  obj: { place: '*', name: '*', role: '*', ...BOSS_TARGET.obj },
+                  opt: {
+                    ...BOSS_TARGET.opt,
+                    geas: {
+                      arr: {
+                        obj: { id: '*', desc: { obj: { en: '*' } }, passives: BOSS_PASSIVES },
                       },
                     },
                   },
                 },
-                opt: { buffs: '*', immune: '*' },
               },
             },
+          },
+        },
+      },
+    },
+  },
+  // Ajout 22/12/2026 (`schema` inchangé).
+  'chaos-rift.json': {
+    obj: {
+      heroUses: '*',
+      depthsGauge: '*',
+      entries: { obj: { daily: '*', buy: '*', price: '*' } },
+      tiers: { rec: '*' },
+      effects: { rec: { obj: { desc: { obj: { en: '*' } }, icon: '*' } } },
+      bosses: { rec: { obj: { needs: { arr: { obj: { element: '*', count: '*' } } } } } },
+      draws: {
+        rec: {
+          arr: {
+            obj: { wave: '*', boss: '*', effects: '*', gold: '*', items: COSTS },
+            opt: { dropUp: '*' },
           },
         },
       },
@@ -949,7 +1015,7 @@ const SHAPE_RULE =
  * absents du committé sans casser le test, vérifiés dès qu'ils y sont ; l'entrée
  * part une fois le fichier committé. Vide quand rien n'attend.
  */
-const AWAITING_PROMOTION = new Set<string>([]);
+const AWAITING_PROMOTION = new Set<string>(['chaos-rift.json']);
 
 describe('moduleOptionGradeOf — rang d’une option de Chaos Module (R-113)', () => {
   it('lit OptionGrade, pas Level : un Rare de niveau 1 rend le rang 6 (A)', () => {
