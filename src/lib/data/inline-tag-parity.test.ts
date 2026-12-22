@@ -43,28 +43,6 @@ const KNOWN_DIVERGENCES: ReadonlyArray<{ file: string; path: string; why: string
     path: 'tips[1]',
     why: 'en liste quatre contre-mesures, jp/kr/zh trois : {D/BT_REDISTRIBUTE_BUFF} y manque',
   },
-  {
-    file: `${GUIDES}/guild-raid/frost-legion/versions/2025-11/main.json`,
-    path: 'teams[4].notes[8].ul[4]',
-    why: 'en finit par « …, not {P/Akari} » ; jp/kr/zh ont coupé cette fin de phrase',
-  },
-  {
-    file: `${GUIDES}/guild-raid/frost-legion/versions/2026-09/main.json`,
-    path: 'teams[4].requirements.entries[0].notes[5]',
-    why: 'même phrase que la version 2025-11 : « not {P/Akari} » absent de jp/kr/zh',
-  },
-  // — Une balise que jp/kr/zh ajoutent là où `en` ne nomme rien —
-  {
-    file: `${GUIDES}/special-request/glicys/recommended.json`,
-    path: '[1].reason',
-    why: 'en « {C/Healer} options » ; jp/kr/zh « {C/Healer} {E/Earth} qui a {B/BT_IMMUNE} »',
-  },
-  // — Les deux à la fois —
-  {
-    file: `${GUIDES}/special-request/beatles/recommended.json`,
-    path: '[2].reason',
-    why: 'en « {C/Healer} to keep the team alive » ; jp/kr/zh « healer {E/Fire} », la classe écrite en clair',
-  },
 ];
 
 interface Block {
