@@ -1,6 +1,6 @@
 /**
  * Moteur de dégâts Outerplane — miroir fidèle de CFormula (client Steam, C#
- * décompilé : docs/specs/damage-formula-cs/).
+ * décompilé, hors du dépôt).
  * Réf : docs/specs/damage-formula.md (pseudo-code + listings C#).
  *
  * Fidélité numérique :

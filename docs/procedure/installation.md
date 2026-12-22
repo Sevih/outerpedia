@@ -171,8 +171,9 @@ pnpm editorial:pull      # pool éditorial (BD 4-cut + wallpapers faits main) de
 > `datagen:dump` a besoin du jeu Steam **installé et lancé une fois** depuis le
 > dernier patch (il se patche en place au lancement — un client pas relancé
 > regénère du périmé, en silence). Il enchaîne sur `extract-cs.ts`, qui réécrit
-> les listings de [docs/specs/damage-formula-cs/](../specs/damage-formula-cs/) :
-> ceux-là sont committés, leur diff fait partie du patch.
+> les listings C# de `.gamedata/apk/dumped/listings/` (jamais dans git : c'est le
+> code de l'éditeur), nomme ceux qui ont bougé depuis le patch d'avant et garde leur
+> ancienne version dans `listings-previous/`, à côté.
 >
 > **Il n'y a plus à y penser** : `datagen:patch` (et `pnpm dev`) compare la version
 > installée à celle gravée dans `.gamedata/apk/dumped/.dump-stamp.json`

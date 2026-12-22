@@ -5,7 +5,7 @@
 > (`pnpm datagen:dump`, racine `.gamedata/`) : classe `CFormula` +
 > méthodes satellites de `CCharacterBattle` / `CCharacterData` / `CStatValue` /
 > `CBuff` / `CCommonDefine`. Les listings cités vivent dans
-> [damage-formula-cs/](./damage-formula-cs/) — un fichier par entrée du manifeste
+> `.gamedata/apk/dumped/listings/` (hors de git : code de l'éditeur) — un fichier par entrée du manifeste
 > [datagen/extract/listings.json](../../datagen/extract/listings.json), régénérés À
 > CHAQUE PATCH par `pnpm datagen:extract-cs` (particularités en tête de
 > [extract-cs.ts](../../datagen/extract/extract-cs.ts) : un listing porte TOUTES les
@@ -54,9 +54,9 @@
   HitRecovery § 8.4) ; `FloorToInt` = `Mathf.FloorToInt`, `RoundToInt` =
   `Mathf.RoundToInt`.
 - `CCommonDefine.MulPermille(v, p)` = `(int)((long)v × p / 1000)` —
-  [`MulPermille.cs`](./damage-formula-cs/MulPermille.cs).
+  `MulPermille.cs`.
 - `CCommonDefine.ApplyRate(v, r)` = `(int)((long)v × (1000 + r) / 1000)` —
-  [`ApplyRate.cs`](./damage-formula-cs/ApplyRate.cs).
+  `ApplyRate.cs`.
 
 ## 2. Enums utiles (`src/<ENUM>.cs` du client Steam — en clair, séquentiels)
 
@@ -103,7 +103,7 @@ Les stats finales d'un personnage vivent dans `CCharacterData.StatDict[STAT_TYPE
 
 ## 3. CalcFinalStat
 
-Listing : [`CalcFinalStat.cs`](./damage-formula-cs/CalcFinalStat.cs). Signature :
+Listing : `CalcFinalStat.cs`. Signature :
 `CalcFinalStat(base, spawnAdvRate, evo, awak, awakRate, monad, monadRate, transRate, archiveRate, itemVal, itemRate, buffVal, buffRate)`
 — 13 `int`, calcul en `long`.
 
@@ -126,7 +126,7 @@ Points fermes :
 
 ### 3.1 CalcStat — stat de base par niveau
 
-Listing : [`CalcStat.cs`](./damage-formula-cs/CalcStat.cs). En amont : le `base` fourni
+Listing : `CalcStat.cs`. En amont : le `base` fourni
 à CalcFinalStat sort de `CFormula.CalcStat(min, max, level)` :
 
 ```text
@@ -141,10 +141,10 @@ Interpolation **linéaire** entre la stat niveau 1 (`min`) et la stat niveau 100
 
 L'appelant réel de CalcStat côté personnages est
 `CStatValue.SetBaseValue(min, max, level, spawnAdvRate = 0, addRate = 0, owner = null)`
-— surcharge complète de [`CStatValue_SetBaseValue.cs`](./damage-formula-cs/CStatValue_SetBaseValue.cs)
+— surcharge complète de `CStatValue_SetBaseValue.cs`
 (la courte, `SetBaseValue(int)`, pose une valeur brute). Elle ajoute deux couches, la
 première dans une méthode que l'ASM inlinait et que le C# nomme :
-[`CStatValue_CalcPcExtendedBaseValue.cs`](./damage-formula-cs/CStatValue_CalcPcExtendedBaseValue.cs).
+`CStatValue_CalcPcExtendedBaseValue.cs`.
 
 ```text
 si owner != null : OwnerCharacter = owner
@@ -170,17 +170,17 @@ m_nSpawnAdvantageRate = spawnAdvRate                          // conservé pour 
   par le scaling d'overgrade du boss de guild raid (§ 12.13, RÉSOLU), 0 partout
   ailleurs.
 - `CCustomBossStatValue.SetBaseValue`
-  ([`CCustomBossStatValue_SetBaseValue.cs`](./damage-formula-cs/CCustomBossStatValue_SetBaseValue.cs)) :
+  (`CCustomBossStatValue_SetBaseValue.cs`) :
   pour ST_HP, `base = max − min` ; pour les autres stats, CalcStat normal — et elle
   IGNORE `addRate` comme `spawnAdvRate` (jamais posés).
 
 ## 4. Probabilités — CheckProbability\*
 
-Listings : [`CheckProbability.cs`](./damage-formula-cs/CheckProbability.cs),
-[`CheckProbabilityPercent.cs`](./damage-formula-cs/CheckProbabilityPercent.cs),
-[`CheckProbabilityPermille.cs`](./damage-formula-cs/CheckProbabilityPermille.cs),
-[`GetBattleRandomRange_int.cs`](./damage-formula-cs/GetBattleRandomRange_int.cs),
-[`GetRandomRange_int.cs`](./damage-formula-cs/GetRandomRange_int.cs).
+Listings : `CheckProbability.cs`,
+`CheckProbabilityPercent.cs`,
+`CheckProbabilityPermille.cs`,
+`GetBattleRandomRange_int.cs`,
+`GetRandomRange_int.cs`.
 
 ```text
 CheckProbability(value, max, isAuto = false):
@@ -201,7 +201,7 @@ CheckProbability(value, max, isAuto = false):
 
 ## 5. CheckResist — résistance aux effets
 
-Listing : [`CheckResist.cs`](./damage-formula-cs/CheckResist.cs). Entrées : `chance` =
+Listing : `CheckResist.cs`. Entrées : `chance` =
 BUFF_CHANCE de l'attaquant (‰), `resist` = BUFF_RESIST du défenseur (‰).
 
 ```text
@@ -230,9 +230,9 @@ du compte au canal de buff, § 16.3) ou la saisie manuelle ; avant le
 
 ## 6. Élément — GetElementSuperiority & GetElementeryDamageRate
 
-Listings : [`GetElementSuperiority.cs`](./damage-formula-cs/GetElementSuperiority.cs),
-[`GetElementeryDamageRate.cs`](./damage-formula-cs/GetElementeryDamageRate.cs),
-[`FindBuffElementDamageRate.cs`](./damage-formula-cs/FindBuffElementDamageRate.cs).
+Listings : `GetElementSuperiority.cs`,
+`GetElementeryDamageRate.cs`,
+`FindBuffElementDamageRate.cs`.
 
 ```text
 GetElementSuperiority(att, def):                 // enum § 2
@@ -264,7 +264,7 @@ GetElementeryDamageRate(Attacker, Defender):      // retourne un taux ‰
 
 ## 7. CheckDamageRate — fixe le résultat et le taux du hit
 
-Listing : [`CheckDamageRate.cs`](./damage-formula-cs/CheckDamageRate.cs). Écrit `Defender.SkillRecord.DamageRateType` (résultat) et `.DamageRate` (‰), consommés
+Listing : `CheckDamageRate.cs`. Écrit `Defender.SkillRecord.DamageRateType` (résultat) et `.DamageRate` (‰), consommés
 ensuite par `CalcDamage`. Ordre exact :
 
 ```text
@@ -324,8 +324,8 @@ Points fermes :
   cœur du calcul (§ 8.2) via `MISSED_DAMAGE_RATE`.
 
 `AddCheckEnemyTeamDecreaseDamageRate(Attacker, count, ref rate)`
-([`AddCheckEnemyTeamDecreaseDamageRate.cs`](./damage-formula-cs/AddCheckEnemyTeamDecreaseDamageRate.cs),
-[`FindBuffEnemyTeamDecreaseDamageRate.cs`](./damage-formula-cs/FindBuffEnemyTeamDecreaseDamageRate.cs)) —
+(`AddCheckEnemyTeamDecreaseDamageRate.cs`,
+`FindBuffEnemyTeamDecreaseDamageRate.cs`) —
 appelé par le code d'attaque (hors CFormula) pour les compétences dont la cible
 « décroît » : `rate += FindBuffEnemyTeamDecreaseDamageRate(Attacker) × count`
 (somme des buffs BT_DMG_ENEMY_TEAM_DECREASE (101) dont `CheckAvailable()` passe ×
@@ -349,9 +349,9 @@ porteur jouable hors `ALL` au 15/10/2026 : aucun chiffre n'a bougé.
 
 ## 8. CalcDamage
 
-Listing : [`CalcDamage.cs`](./damage-formula-cs/CalcDamage.cs) — la fonction locale
+Listing : `CalcDamage.cs` — la fonction locale
 `CalcDamage(int factor)` qu'il contient (nom binaire `<CalcDamage>g__CalcDamage|17_0`,
-repliée par ILSpy ; [`CalcDamage_g__helper.cs`](./damage-formula-cs/CalcDamage_g__helper.cs)
+repliée par ILSpy ; `CalcDamage_g__helper.cs`
 en est la même sortie) est le cœur § 8.2.
 
 Signature : `CalcDamage(Attacker, Defender, DamageTemplet, damageRate, out dmg, out vampiric, out hitRecovery)`.
@@ -383,7 +383,7 @@ Defender.SkillRecord.CurrentSkillFactor = 0
 
 **Le repli « Σ tables » n'existe qu'en mode simulateur.** Le seul code qui écrit le
 `TotalSkillFactor` de l'ATTAQUANT est `CCharacterBattle.SkillSimulation()`
-([`CCharacterBattle_SkillSimulation.cs`](./damage-formula-cs/CCharacterBattle_SkillSimulation.cs)),
+(`CCharacterBattle_SkillSimulation.cs`),
 appelé UNIQUEMENT quand `CPlayer.IsYSLSimulator` : Σ sur
 `GetDamageTempletBySkillID(skill.ID)` de `DamageFactor × max(1, MaxHitCount)`. En
 combat réel il vaut 0 : un clip sans event laisse `total = 0` →
@@ -476,7 +476,7 @@ CalcDamageCore(factor):                        // factor = DamageFactor du hit (
   return Mathf.Max(1, (int)(d / 1000))                            // ÷1000 final : échelle ATK ; ≥ 1
 ```
 
-`MISSED_DAMAGE_RATE_PERMILLE` — [`get_MISSED_DAMAGE_RATE.cs`](./damage-formula-cs/get_MISSED_DAMAGE_RATE.cs),
+`MISSED_DAMAGE_RATE_PERMILLE` — `get_MISSED_DAMAGE_RATE.cs`,
 lu une fois dans `GameConfig` (valeur de table 500 → ×0,5). Toutes les divisions sont
 des divisions `long` tronquées vers zéro (les deux `/ 1000` finaux valent un `/ 1e6`
 sur un entier positif).
@@ -524,8 +524,8 @@ hitRecovery = FloorToInt( (float)(dmg × Defender.Data.HitHPRecovery) × 0.001f 
 
 ### 8.5 IsIgnoreTurnLimitDamage — exemption world boss, **1.4.14**
 
-Listing : [`CFormula_IsIgnoreTurnLimitDamage.cs`](./damage-formula-cs/CFormula_IsIgnoreTurnLimitDamage.cs) ;
-site d'appel dans [`CalcDamage.cs`](./damage-formula-cs/CalcDamage.cs). Le prédicat
+Listing : `CFormula_IsIgnoreTurnLimitDamage.cs` ;
+site d'appel dans `CalcDamage.cs`. Le prédicat
 est court et entièrement résolu :
 
 ```text
@@ -572,7 +572,7 @@ que § 12.16 n'avait pas tracée (`w22`) est simplement le `DamageFactor` du hit
 
 ### 9.1 FindBuffAdditionalDamage — buffs de l'ATTAQUANT, somme (‰)
 
-Listing : [`FindBuffAdditionalDamage.cs`](./damage-formula-cs/FindBuffAdditionalDamage.cs).
+Listing : `FindBuffAdditionalDamage.cs`.
 Parcourt `m_BuffList` de l'attaquant (`if / else if` : un buff n'entre que dans UNE
 branche) ; chaque buff passe `CheckAvailable` (conditions internes au buff : cible,
 stacks, cooldown d'application — non lu, § 12.1). Deux « cibles » coexistent dans le
@@ -622,14 +622,14 @@ ensemble.
 
 Helpers numériques (exacts) :
 
-- `GetLostHPRateValue(c, v)` ([`GetLostHPRateValue_1.cs`](./damage-formula-cs/GetLostHPRateValue_1.cs),
+- `GetLostHPRateValue(c, v)` (`GetLostHPRateValue_1.cs`,
   les deux surcharges) = `(int)((long)(MaxHP − HP) × v / MaxHP)`, 0 si `MaxHP ≤ 0`.
-- `GetStatValuePermille(data, type, p)` ([`GetStatValuePermille.cs`](./damage-formula-cs/GetStatValuePermille.cs))
+- `GetStatValuePermille(data, type, p)` (`GetStatValuePermille.cs`)
   = `(long)GetStatValue(type) × p / 1000`, 0 si type NONE, `int.MaxValue` si le
   quotient dépasse `int`. Les usages 93/94/107 passent le résultat en `float`, le
   bornent à `1000f` puis `RoundToInt` — sans effet sur un entier ≤ 1000 : **cap à
   1000 ‰**.
-- `GetBuffCount(isDebuff)` ([`CCharacterBattle_GetBuffCount.cs`](./damage-formula-cs/CCharacterBattle_GetBuffCount.cs))
+- `GetBuffCount(isDebuff)` (`CCharacterBattle_GetBuffCount.cs`)
   compte les buffs **VISIBLES** : `IsDebuff == isDebuff && !IsNeutral && Templet.ToolTipID > 0`
   — exactement les icônes que le joueur voit (les compteurs § 9.1 DÉCLARÉS par le
   scénario comptent la même chose). `GetBuffList(isDebuff)` (110) filtre autrement :
@@ -638,7 +638,7 @@ Helpers numériques (exacts) :
 
 ### 9.2 FindBuffDamageReduce — buffs du DÉFENSEUR, somme (‰)
 
-Listing : [`FindBuffDamageReduce.cs`](./damage-formula-cs/FindBuffDamageReduce.cs). UNE
+Listing : `FindBuffDamageReduce.cs`. UNE
 boucle sur `m_BuffList` du défenseur (`if / else if` dans cet ordre), puis un terme
 hors boucle :
 
@@ -665,7 +665,7 @@ contraint encore — une fixture avec un DoT punish reste à capturer (§ 12.16)
 
 ### 9.3 GetBuffDamgeFinalReduce — défenseur, **MAX** (‰), pas somme
 
-Listing : [`GetBuffDamgeFinalReduce.cs`](./damage-formula-cs/GetBuffDamgeFinalReduce.cs).
+Listing : `GetBuffDamgeFinalReduce.cs`.
 Multiplicatif final `(1000 − r)/1000` dans § 8.2. `r` = maximum parmi (quatre `if`
 indépendants par buff, pas de `else`) :
 
@@ -681,7 +681,7 @@ SkillType)` et `Value > r` (consommé) ; sur un S1, le buff est seulement consom
 
 ### 10.1 GetAttackStat
 
-Listing : [`GetAttackStat.cs`](./damage-formula-cs/GetAttackStat.cs).
+Listing : `GetAttackStat.cs`.
 
 ```text
 buff = Attacker.FindBuffByType(BT_SWAP_STAT_ATTACK (114))
@@ -694,7 +694,7 @@ return Attacker.Data.Atk        // stat finale ST_ATK (4), buffs inclus
 **HP swappé = HP AVANT `MaxHPRate`** (07/11/2026) : `GetFinalStat(type)` =
 `ApplyPreviewStatCap(type, StatDic[type].GetFinalValue())` (`CCharacterData.cs`
 du dump 1.4.19), sans `MaxHPRate` — ce taux n'existe que dans `get_MaxHP`
-([`CCharacterData_get_MaxHP.cs`](./damage-formula-cs/CCharacterData_get_MaxHP.cs),
+(`CCharacterData_get_MaxHP.cs`,
 § 16.2). Un swap sur `ST_HP` lit donc l'HP de combat SANS le buff de guilde /
 titre. À l'inverse, `GetStatValue(ST_HP)` (familles `*_OWNER_STAT` /
 `*_CASTER_STAT` § 9.1, via `GetStatValuePermille`) rend `MaxHP`, buff inclus.
@@ -709,7 +709,7 @@ Strike (+500 ‰ `ST_DMG_BOOST`) — fixtures `rhona-meteos` et
 
 ### 10.2 Getters `CCharacterData.get_*`
 
-Tous identiques (ex. [`CCharacterData_get_Def.cs`](./damage-formula-cs/CCharacterData_get_Def.cs)) :
+Tous identiques (ex. `CCharacterData_get_Def.cs`) :
 `CheckStatDirty()` (recalcul lazy par `CCharacterData.CalcStat` si dirty) puis
 `m_StatDic[type].GetFinalValue()`. Les stats finales incluent
 base/évo/éveil/monad/trans/archive/items/buffs via `CalcFinalStat` (§ 3) ;
@@ -719,7 +719,7 @@ l'assemblage des 13 paramètres par stat est extrait en § 17.
 
 ### CalcDamageDOT — dégâts sur la durée
 
-Listing : [`CalcDamageDOT.cs`](./damage-formula-cs/CalcDamageDOT.cs). Entrées :
+Listing : `CalcDamageDOT.cs`. Entrées :
 `attackRate` (‰ — le taux du buff DOT déjà modulé par les ENHANCE, voir le tick) et
 `statValue` (stat de référence, lue AU TICK). **Ignore** élément, crit, taux de § 7 ;
 seule mitigation : défense + DMG_REDUCE.
@@ -735,12 +735,12 @@ return (int)( d × (1000 − reduce) / 1000 / 1000 )               // PAS de cla
 
 ### Le TICK par type — `CBattleManager.ProcessDamageOverTime`
 
-Listings : [`CBattleManager_ProcessDamageOverTime.cs`](./damage-formula-cs/CBattleManager_ProcessDamageOverTime.cs),
-[`CCharacterBattle_GetDotDamageIncreaseBuffValue.cs`](./damage-formula-cs/CCharacterBattle_GetDotDamageIncreaseBuffValue.cs),
-[`CCharacterBattle_GetSpecificDotEnhanceBuffType.cs`](./damage-formula-cs/CCharacterBattle_GetSpecificDotEnhanceBuffType.cs),
-[`CCharacterBattle_IsDotBuffType.cs`](./damage-formula-cs/CCharacterBattle_IsDotBuffType.cs) ;
-appelants : [`CBuff_OnTurnStart.cs`](./damage-formula-cs/CBuff_OnTurnStart.cs) (tick
-périodique) et [`CBuff_OnCreate.cs`](./damage-formula-cs/CBuff_OnCreate.cs) (détonation,
+Listings : `CBattleManager_ProcessDamageOverTime.cs`,
+`CCharacterBattle_GetDotDamageIncreaseBuffValue.cs`,
+`CCharacterBattle_GetSpecificDotEnhanceBuffType.cs`,
+`CCharacterBattle_IsDotBuffType.cs` ;
+appelants : `CBuff_OnTurnStart.cs` (tick
+périodique) et `CBuff_OnCreate.cs` (détonation,
 § 14.6). Désassemblé le 24/08/2026 (déclencheur : le tick d'Eternal Bleeding de Gnosis
 Beth, −71 % avec la formule standard), relu en C# le 26/08/2026.
 
@@ -851,16 +851,16 @@ détonateur.Templet.Value), dot.RemainTurnCont, caster)` puis
 - **Effet de jauge du DoT 2000092** (hors dégâts) : chaque tick donne à chaque
   membre de l'équipe du POSEUR `AddActionPoint(GetDot2000092ActionGaugeEnhanceValue() × count)`
   — 50 ‰ de `MAX_ACTION_POINT`, × `(1000 + Σ BT_ACTION_GAUGE_ENHANCE (51)) / 1000`
-  ([`CCharacterBattle_GetDot2000092ActionGaugeEnhanceValue.cs`](./damage-formula-cs/CCharacterBattle_GetDot2000092ActionGaugeEnhanceValue.cs)).
+  (`CCharacterBattle_GetDot2000092ActionGaugeEnhanceValue.cs`).
 - Un `BT_DOT_*` hors de cette table (futur DoT custom d'un autre perso) :
   SIGNALÉ par le moteur, jamais calculé par une formule supposée — chaque
   custom a sa propre branche dans le code.
 
 ### CalcDamageWG — dégâts de jauge de faiblesse
 
-Listings : [`CalcDamageWG.cs`](./damage-formula-cs/CalcDamageWG.cs),
-[`CCharacterBattle_FindBuffWGInvincible.cs`](./damage-formula-cs/CCharacterBattle_FindBuffWGInvincible.cs),
-[`CCharacterBattle_FindBuffWGDamageReduce.cs`](./damage-formula-cs/CCharacterBattle_FindBuffWGDamageReduce.cs).
+Listings : `CalcDamageWG.cs`,
+`CCharacterBattle_FindBuffWGInvincible.cs`,
+`CCharacterBattle_FindBuffWGDamageReduce.cs`.
 
 ```text
 if Defender.FindBuffWGInvincible(Attacker) != null:      // BT_WG_INVINCIBLE (87), CheckAvailable(attaquant)
@@ -878,7 +878,7 @@ effet d'activation).
 
 ### CalcCharacterSharedDamage — partage de dégâts
 
-Listing : [`CalcCharacterSharedDamage.cs`](./damage-formula-cs/CalcCharacterSharedDamage.cs).
+Listing : `CalcCharacterSharedDamage.cs`.
 
 ```text
 restant = dmg
@@ -937,7 +937,7 @@ return restant
    (d) les events des monstres (`character/monster/…`) ne sont pas extraits —
    sans objet tant que le calculateur ne calcule pas côté monstre.
 5. **`GetSkillFactor` — skill courant** : `GetCurrentSkill()?.DamageFactor ?? 0`
-   ([`GetSkillFactor.cs`](./damage-formula-cs/GetSkillFactor.cs)) ; la
+   (`GetSkillFactor.cs`) ; la
    correspondance skill courant → skill équipé est du ressort de
    `CSkillManager.GetCurrentSkill`, pas de la formule.
 6. **Wrap 32 bits** : le binaire reprend les résultats en 32 bits ; pour des valeurs
@@ -966,7 +966,7 @@ return restant
    comportement exact d'une re-pose sur un buff existant (refresh vs incrément
    de `StackCount`) — dans `CCharacterBattle.AddBuff`, non lu.
 9. ~~Contre-attaques~~ — **RÉSOLU côté lecture** (26/08/2026,
-   [`CCharacterBattle_OnReturnFinishDefenderTeam.cs`](./damage-formula-cs/CCharacterBattle_OnReturnFinishDefenderTeam.cs)) :
+   `CCharacterBattle_OnReturnFinishDefenderTeam.cs`) :
    à la fin du tour ennemi, dans l'ordre — (1) un `BT_RUN_PASSIVE_SKILL_ON_TURN_END_DEFENDER`
    dont `CheckProbabilityPermille(buff.Value)` passe lance le skill PASSIF ciblé ;
    (2) un `BT_RUN_FIRST_SKILL_ON_TURN_END_DEFENDER` de même lance le S1 ; (3) sinon, si
@@ -1111,12 +1111,12 @@ return restant
 Ces mécaniques ne sont pas dans `CFormula` : ce sont des **buffs**, résolus dans le
 dispatch `CBuff.OnCreate` (à la pose) et `CBuff.OnTurnStart` (tick périodique — HoT,
 reverse heal, DoT § 11), appliqués via `CCharacterBattle.AddHP`. Listings :
-[`CBuff_OnCreate.cs`](./damage-formula-cs/CBuff_OnCreate.cs),
-[`CBuff_OnTurnStart.cs`](./damage-formula-cs/CBuff_OnTurnStart.cs),
-[`CCharacterBattle_AddHP.cs`](./damage-formula-cs/CCharacterBattle_AddHP.cs),
-[`CBuff_get_Value.cs`](./damage-formula-cs/CBuff_get_Value.cs),
-[`CBuff_CheckReverseHealCAP.cs`](./damage-formula-cs/CBuff_CheckReverseHealCAP.cs),
-[`CCharacterBattle_SetShieldHP.cs`](./damage-formula-cs/CCharacterBattle_SetShieldHP.cs).
+`CBuff_OnCreate.cs`,
+`CBuff_OnTurnStart.cs`,
+`CCharacterBattle_AddHP.cs`,
+`CBuff_get_Value.cs`,
+`CBuff_CheckReverseHealCAP.cs`,
+`CCharacterBattle_SetShieldHP.cs`.
 
 ### 14.1 Valeur d'un buff et enhance
 
@@ -1217,9 +1217,9 @@ Pas de réduction PvP sur les shields. La consommation est dans AddHP (§ 14.3) 
 
 ### 14.5 Reverse heal (BT 16 …_CASTER / 17 …_TARGET, **18/19 `_ABLE_KILL`**, cap BT 20)
 
-Listings : [`CBuff_OnCreate.cs`](./damage-formula-cs/CBuff_OnCreate.cs) (les deux
+Listings : `CBuff_OnCreate.cs` (les deux
 `case`, CASTER et TARGET, symétriques au choix de la source de stat près),
-[`CBuff_TrySetDieByReverseHeal.cs`](./damage-formula-cs/CBuff_TrySetDieByReverseHeal.cs).
+`CBuff_TrySetDieByReverseHeal.cs`.
 
 ```text
 if owner a un buff BT_INVINCIBLE:  effet SYS_BUFF_INVINCIBLE, rien d'autre   // garde d'entrée
@@ -1249,7 +1249,7 @@ brute, pas un dégât. `AddHP` est appelé avec ses défauts (`_bHeal=false`,
 `BT_REVERSE_HEAL_BASED_CASTER_ABLE_KILL` (18) et `…_TARGET_ABLE_KILL` (19). Pour ces
 deux types la branche létale court-circuite entièrement la liste de scènes et appelle
 `CBuff.TrySetDieByReverseHeal`. **Depuis 1.4.17** (relecture du 22/09/2026,
-[`CBuff_CheckReverseHealCAP.cs`](./damage-formula-cs/CBuff_CheckReverseHealCAP.cs)),
+`CBuff_CheckReverseHealCAP.cs`),
 ils échappent AUSSI au cap `BT_REVERSE_HEAL_CAP` : `CheckReverseHealCAP` rend la
 valeur telle quelle pour 18/19 — le cap ne protège plus que des reverse heal
 non létaux (16/17). Seul changement de comportement du diff de listings
@@ -1291,7 +1291,7 @@ condition `IsBoss`, sans WorldBoss ni MonadGateSingularity.
   `RageManager.CanReduceWG`, `wg −= CalcDamageWG(caster, owner, (OAT_RATE) ?
 MulPermille(MaxWG, value) : value)` (§ 11) ; sinon le buff n'est pas créé.
 - BT 63–69 IMMEDIATELY_<TYPE> — **détonation**, à la création du buff : `dot =
-ConvertImmediatelyToDot(type)` ([`CBuff_ConvertImmediatelyToDot.cs`](./damage-formula-cs/CBuff_ConvertImmediatelyToDot.cs))
+ConvertImmediatelyToDot(type)` (`CBuff_ConvertImmediatelyToDot.cs`)
   ; pour chaque buff de ce type sur la cible :
   `ProcessDamageOverTime(dot, ApplyRate(dot.Value, Templet.Value), dot.RemainTurnCont, caster)`
   puis `dot.RemainTurnCont = 0` ; enfin `ClearBuffFinishDuration()`. Le tick complet
@@ -1321,7 +1321,7 @@ Exclusive, Ooparts)` → `m_ItemBuffTempletList` ;
      `m_DailyGiftBuffTempletList`.
 
    Le collecteur central `CSkillManager.GetBuffList(skillType, isPassiveSkill,
-createType, ref list)` ([`CSkillManager_GetBuffList.cs`](./damage-formula-cs/CSkillManager_GetBuffList.cs))
+createType, ref list)` (`CSkillManager_GetBuffList.cs`)
    parcourt, dans cet ordre : les buffs des skills (`m_SkillList` entier si
    `SKT_ALL`, sinon le skill demandé), puis — si `isPassiveSkill` — ceux des skills
    passifs et du `SKT_UNIQUE_PASSIVE` (dédoublonnés), **puis toutes les listes
@@ -1331,7 +1331,7 @@ createType, ref list)` ([`CSkillManager_GetBuffList.cs`](./damage-formula-cs/CSk
    16 DAMAGE, 17 AVOID, 18 DIE, 19–24 CHAIN\_\*, 25 ON_BREAK, 26 ON_RESIST,
    27 ON_GOLDEN_CURSE_BUFF_REMOVE) et `IsCallerSkillType(skillType)`. Les wrappers
    `GetBuffListOn*` fixent juste le `BUFF_CREATE_TYPE`
-   ([`CSkillManager_GetBuffListOnSpawn.cs`](./damage-formula-cs/CSkillManager_GetBuffListOnSpawn.cs) :
+   (`CSkillManager_GetBuffListOnSpawn.cs` :
    `SKT_NONE`, passifs, ON_SPAWN puis ON_SPAWN2).
 
    **Exclusion structurelle** (C#, 26/08/2026) : dans les listes de skills,
@@ -1348,7 +1348,7 @@ createType, ref list)` ([`CSkillManager_GetBuffList.cs`](./damage-formula-cs/CSk
 
    Particularité : les buffs d'équipement portant un `BuffCool` sont gardés par
    `m_EquipItemBuffCoolList` (dictionnaire par BuffID) — `CheckItemBuffCool`
-   ([`CSkillManager_CheckItemBuffCool.cs`](./damage-formula-cs/CSkillManager_CheckItemBuffCool.cs))
+   (`CSkillManager_CheckItemBuffCool.cs`)
    laisse passer un BuffID absent du dictionnaire, sinon exige `CCustomBuffCool.CanUse()`
    (vrai si `Cool == 0`, sinon si `CurrentCool ≥ Cool`) puis remet le compteur à zéro
    (`Zero()`) ; la cadence d'incrémentation de `CurrentCool` n'est pas lue.
@@ -1486,9 +1486,9 @@ createType, ref list)` ([`CSkillManager_GetBuffList.cs`](./damage-formula-cs/CSk
 ## 16. Couches contextuelles au-dessus de CalcFinalStat — CStatValue (audit de couverture)
 
 La stat lue en combat est `CStatValue.GetFinalValue`, pas la sortie brute de
-`CalcFinalStat`. Listings : [`CStatValue_SetFinalValue.cs`](./damage-formula-cs/CStatValue_SetFinalValue.cs),
-[`CStatValue_GetFinalValue.cs`](./damage-formula-cs/CStatValue_GetFinalValue.cs),
-[`CCharacterData_GetCriticalStatBuffValues.cs`](./damage-formula-cs/CCharacterData_GetCriticalStatBuffValues.cs).
+`CalcFinalStat`. Listings : `CStatValue_SetFinalValue.cs`,
+`CStatValue_GetFinalValue.cs`,
+`CCharacterData_GetCriticalStatBuffValues.cs`.
 Chaîne exacte :
 
 ```text
@@ -1522,9 +1522,9 @@ buff de skill s'appliquent donc SUR une valeur déjà capée à 1000 — puis le
 re-capé.
 
 Sous-classes : `CCustomBossStatValue.GetFinalValue` renvoie la BASE brute pour `ST_HP`
-([`CStatValue_GetFinalValue_ovr1.cs`](./damage-formula-cs/CStatValue_GetFinalValue_ovr1.cs),
+(`CStatValue_GetFinalValue_ovr1.cs`,
 § 3.2) ; `CSkillDungeonStatValue.GetFinalValue` renvoie 0 pour `ST_SPEED`
-([`CStatValue_GetFinalValue_ovr2.cs`](./damage-formula-cs/CStatValue_GetFinalValue_ovr2.cs)).
+(`CStatValue_GetFinalValue_ovr2.cs`).
 
 Vérifications de couverture par grep du C# (26/08/2026 — elles remplacent le scan
 des `bl` du binaire du 13/08) :
@@ -1682,8 +1682,8 @@ du scénario. (Re-vérification du 27/07/2026 depuis l'ASM, puis du 26/08/2026 d
 ### 16.2 Buff de guilde (event buff MAX_HP) — get_MaxHP, 04/08/2026
 
 Signalé par Sevih (le « buff de guilde » n'est pas actif dans tous les modes) ;
-chaîne ENTIÈRE lue — listings [`CBuffSystemManager_CheckMaxHPEvent.cs`](./damage-formula-cs/CBuffSystemManager_CheckMaxHPEvent.cs),
-[`CCharacterData_get_MaxHP.cs`](./damage-formula-cs/CCharacterData_get_MaxHP.cs) :
+chaîne ENTIÈRE lue — listings `CBuffSystemManager_CheckMaxHPEvent.cs`,
+`CCharacterData_get_MaxHP.cs` :
 
 ```text
 // Au CHARGEMENT du donjon (itérateur CDungeonScene.LoadResource), pour chaque
@@ -1807,7 +1807,7 @@ de l'attaquant ; `BT_WG_DMG_REDUCE`, lu par la jauge CalcDamageWG).
 
 **Conditions élémentaires** : `ATTACKER_ELEMENT_WIN/EQUAL/LOSE`
 (`BUFF_CONDITION_TYPE` 140–142 en 1.4.15) s'évaluent par `CheckElementWin(attaquant)`
-([`CCharacterBattle_CheckElementWin.cs`](./damage-formula-cs/CCharacterBattle_CheckElementWin.cs)
+(`CCharacterBattle_CheckElementWin.cs`
 — la supériorité FORCÉE par buff de l'attaquant compte, pas l'infériorité forcée)
 → `ELEMENT_SUPERIORITY_TYPE`, enum à TROIS valeurs (`ATTACKER_WIN`/`EQUAL`/
 `ATTACKER_LOSE`) : **EQUAL est le « ni avantage ni désavantage »** (couvre
@@ -1817,7 +1817,7 @@ passif (le monde y est partagé en « Fire / non-Fire » pour un boss terre).
 
 **`TARGET_ELEMENT` (`BUFF_CONDITION_TYPE` 104)** — désassemblé le 24/08/2026, relu en
 C# : le case appelle `CCharacterBattle.CheckElementEqual(ConditionValue)` sur la cible
-([`CCharacterBattle_CheckElementEqual.cs`](./damage-formula-cs/CCharacterBattle_CheckElementEqual.cs))
+(`CCharacterBattle_CheckElementEqual.cs`)
 = **égalité STRICTE** `cible.Data.Element == (CHARACTER_ELEMENT_TYPE)ConditionValue`
 (3 = Lumière ; `ConditionValue` absente = 0 = `CET_EARTH`, l'extracteur
 omettant les zéros). La « cible » d'un buff porté par
@@ -1910,7 +1910,7 @@ Le mapping templet → 13 paramètres de CalcFinalStat, lu fonction par fonction
 
 ### 17.1 Orchestration (CalcStat)
 
-Listing : [`CCharacterData_CalcStat.cs`](./damage-formula-cs/CCharacterData_CalcStat.cs).
+Listing : `CCharacterData_CalcStat.cs`.
 
 ```text
 CalcStat():
@@ -1936,8 +1936,8 @@ dans `CStatValue` et entrent dans `CalcFinalStat` au recalcul suivant.
 
 ### 17.2 CalcBasicStats — appels SetBaseValue par stat
 
-Listings : [`CCharacterData_CalcBasicStats.cs`](./damage-formula-cs/CCharacterData_CalcBasicStats.cs),
-[`CCharacterData_CalcBasicStatHp.cs`](./damage-formula-cs/CCharacterData_CalcBasicStatHp.cs).
+Listings : `CCharacterData_CalcBasicStats.cs`,
+`CCharacterData_CalcBasicStatHp.cs`.
 Chaque stat reçoit `SetBaseValue(min, max, level, spawnAdv, addRate, this)` (§ 3.2)
 avec les paires Min/Max du CharacterTemplet. Particularités :
 
@@ -1956,32 +1956,32 @@ avec les paires Min/Max du CharacterTemplet. Particularités :
 ### 17.3 Évolution (cumulative) et archive
 
 - `GetEvolutionStat(checkTotal = true, target = 0)`
-  ([`CCharacterData_GetEvolutionStat.cs`](./damage-formula-cs/CCharacterData_GetEvolutionStat.cs)) :
+  (`CCharacterData_GetEvolutionStat.cs`) :
   parcourt les lignes `CharacterEvolutionStatTemplet` du perso et **somme** les
   `RewardValue_1..3` (par `RewardStatType_1..3` non NONE) de TOUTES les lignes avec
   `EvolutionLevel ≤ niveau d'évolution courant` (`AddEvolutionStatToDictionary` :
   `dict[stat] += value`). Valeurs **plates**. (`checkTotal = false` : la seule ligne
   `== target`, usage UI.)
-- `CalcArchiveStats` ([`CCharacterData_CalcArchiveStats.cs`](./damage-formula-cs/CCharacterData_CalcArchiveStats.cs)) :
+- `CalcArchiveStats` (`CCharacterData_CalcArchiveStats.cs`) :
   ligne `CharacterArchiveStatTemplet` d'ID `ArchiveStatID` → `SetArchiveStatValue`
   sur ATK (`Atk_Rate`), DEF (`Def_Rate`), HP (`HP_Rate`) — **taux**, ces trois stats
   seulement.
-- `CalcTranscendentStarStats` ([`CCharacterData_CalcTranscendentStarStats.cs`](./damage-formula-cs/CCharacterData_CalcTranscendentStarStats.cs)) :
+- `CalcTranscendentStarStats` (`CCharacterData_CalcTranscendentStarStats.cs`) :
   ligne `GetCharacterTranscendent(Templet.BasicStar, Star, ID)` de
   `CharacterTranscendentTemplet` → taux `RewardHPRate`/`RewardAtkRate`/`RewardDefRate`
   sur HP/ATK/DEF — confirme § 3 (les autres stats → 0).
-  [`CCharacterData_GetValueByLevel.cs`](./damage-formula-cs/CCharacterData_GetValueByLevel.cs)
+  `CCharacterData_GetValueByLevel.cs`
   (UI : stat à un niveau donné) refait `CalcStat + MulPermille(·, taux de
 transcendance)` pour ATK/HP/DEF seulement.
 
 ### 17.4 Éveil et Monad (mêmes règles, code identique au champ près)
 
-`CalcAwakeningNodeStats` ([`CCharacterData_CalcAwakeningNodeStats.cs`](./damage-formula-cs/CCharacterData_CalcAwakeningNodeStats.cs))
+`CalcAwakeningNodeStats` (`CCharacterData_CalcAwakeningNodeStats.cs`)
 parcourt `AwakeningNodeList` (les nœuds débloqués) :
 
 - Les nœuds `AWAKENING_TYPE.UTILITY` (2 — enum : 0 ELEMENTAL, 1 JOB, 2 UTILITY,
   3 PVE, 4 PVP, 5 ADVENTURE_LICENSE) sont ignorés pour les stats.
-- `CheckNodeApply` ([`CCharacterData_CheckNodeApply.cs`](./damage-formula-cs/CCharacterData_CheckNodeApply.cs))
+- `CheckNodeApply` (`CCharacterData_CheckNodeApply.cs`)
   filtre : un nœud `PVE` dont le `LevelTemplet.ID` ∈ 198..201 ne s'applique qu'aux
   BOSS (`Type ≥ CT_BOSS_MONSTER`) ; sinon tout non-PC est refusé ; un nœud
   `ADVENTURE_LICENSE` exige `CDungeonScene.IsApplyAwakeningNodeAdventureLicense()`
@@ -1993,20 +1993,20 @@ parcourt `AwakeningNodeList` (les nœuds débloqués) :
   buff ordinaire, sauf les `BT_STAT_PREMIUM` `ME`, voie fiche).
 - `OptionType == IOT_STAT` → groupé par `StatType`, puis
   `CStatValue.SetAwakeningNodeStatValue`
-  ([`CStatValue_SetAwakeningNodeStatValue.cs`](./damage-formula-cs/CStatValue_SetAwakeningNodeStatValue.cs)) :
+  (`CStatValue_SetAwakeningNodeStatValue.cs`) :
   remise à zéro puis, pour chaque templet du groupe, `OAT_ADD` → **somme plate**
   (`awakeningValue`), `OAT_RATE` → **somme de taux** (`awakeningValueRate`).
 
 `CalcMonadGateEnchantNodeStats` / `SetMonadGateEnchantNodeStatValue`
-([`CCharacterData_CalcMonadGateEnchantNodeStats.cs`](./damage-formula-cs/CCharacterData_CalcMonadGateEnchantNodeStats.cs),
-[`CStatValue_SetMonadGateEnchantNodeStatValue.cs`](./damage-formula-cs/CStatValue_SetMonadGateEnchantNodeStatValue.cs)) :
+(`CCharacterData_CalcMonadGateEnchantNodeStats.cs`,
+`CStatValue_SetMonadGateEnchantNodeStatValue.cs`) :
 même code, champs monad à la place — sans filtre `CheckNodeApply` ni branche IOT_BUFF,
 et appelé à la pose de la liste (§ 17.1).
 
 ### 17.5 Options d'équipement — CItem (enchant, break limit, singularité)
 
 `CItem.InitializeOptionData(mainOptions, subOptions, singularityOptionID)`
-([`CItem_InitializeOptionData.cs`](./damage-formula-cs/CItem_InitializeOptionData.cs))
+(`CItem_InitializeOptionData.cs`)
 construit les options d'une pièce :
 
 ```text
@@ -2021,12 +2021,12 @@ option PRINCIPALE (CItemMainOption.OptionValue, float 32 bits) :
   // évaluation gauche → droite en float : t = (1f + e) + s ; t = OptionValue × t ; t = t × (1f + b) ; trunc
 ```
 
-Listings : [`CItem_GetEnchantFactor.cs`](./damage-formula-cs/CItem_GetEnchantFactor.cs),
-[`CItem_GetBreakLimitFactor.cs`](./damage-formula-cs/CItem_GetBreakLimitFactor.cs),
-[`CItem_GetSingularityFactor.cs`](./damage-formula-cs/CItem_GetSingularityFactor.cs),
-[`CItemMainOption_ctor.cs`](./damage-formula-cs/CItemMainOption_ctor.cs) (les facteurs y
+Listings : `CItem_GetEnchantFactor.cs`,
+`CItem_GetBreakLimitFactor.cs`,
+`CItem_GetSingularityFactor.cs`,
+`CItemMainOption_ctor.cs` (les facteurs y
 passent par `× 1000f / 1000f`, sans effet),
-[`CItemMainOption_get_OptionValue.cs`](./damage-formula-cs/CItemMainOption_get_OptionValue.cs).
+`CItemMainOption_get_OptionValue.cs`.
 
 - Les **sub-options ne sont PAS multipliées** par ces facteurs (leurs valeurs sont
   stockées telles quelles — `CItemSubOptionData(optionID, baseLevel, level)` ; leur
@@ -2057,9 +2057,9 @@ passent par `× 1000f / 1000f`, sans effet),
 
 ### 17.6 Pénalités PvP (UpdatePvpTurnPenalty)
 
-Listings : [`CDungeonScene_UpdatePvpTurnPenalty.cs`](./damage-formula-cs/CDungeonScene_UpdatePvpTurnPenalty.cs),
-[`CStateBattle_PvpAttackTeamPenaltyDmg_MoveNext.cs`](./damage-formula-cs/CStateBattle_PvpAttackTeamPenaltyDmg_MoveNext.cs)
-(la fonction locale `PlayDamage`, [`CStateBattle_PvpPenalty_PlayDamage.cs`](./damage-formula-cs/CStateBattle_PvpPenalty_PlayDamage.cs),
+Listings : `CDungeonScene_UpdatePvpTurnPenalty.cs`,
+`CStateBattle_PvpAttackTeamPenaltyDmg_MoveNext.cs`
+(la fonction locale `PlayDamage`, `CStateBattle_PvpPenalty_PlayDamage.cs`,
 est la même sortie repliée).
 
 Cycle : à l'init de la scène, `PvpPenaltyTurnCount = PVP_ATK_PENALTY_START_TURN` (10)

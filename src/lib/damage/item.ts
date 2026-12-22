@@ -1,6 +1,6 @@
 /**
  * Options d'équipement — miroir de CItem.GetEnchantFactor, GetBreakLimitFactor
- * et CItemMainOption.get_OptionValue (listings C#, docs/specs/damage-formula-cs/).
+ * et CItemMainOption.get_OptionValue (client Steam).
  * Réf : docs/specs/damage-formula.md § 17.5.
  * Tout est float32 (Math.fround), troncature vers zéro à la fin.
  */

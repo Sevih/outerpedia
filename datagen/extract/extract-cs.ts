@@ -8,8 +8,10 @@
  *   - <root>/apk/dumped/src/**\/*.cs      projet décompilé par ilspycmd (-p)
  *   - <root>/apk/dumped/.dump-stamp.json  empreinte (source `steam`)
  *
- * Sortie : docs/specs/damage-formula-cs/<listing>.cs — SUIVIS PAR GIT : le diff
- * d'un patch montre ce que le jeu a bougé dans les formules.
+ * Sortie : <root>/apk/dumped/listings/<listing>.cs, JAMAIS suivie par git : c'est
+ * le code de l'éditeur, et ce dépôt est public (décision Sevih, 22/12/2026).
+ * Le diff d'un patch se lit donc en local : le run nomme les listings dont le
+ * CORPS a bougé et garde leur version d'avant dans `listings-previous/`.
  *
  * Résolution d'un nom Il2CppDumper `Classe$$Membre` dans le décompilé :
  *   - la classe = le fichier `Classe.cs` (ilspy -p : un type par fichier, dans
@@ -24,7 +26,7 @@
  * est peut-être périmée), jamais être sauté en silence. Un .cs présent en sortie
  * mais ABSENT du manifeste est signalé de même.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { walkFiles } from '../lib/fs';
 import { isMain } from '../lib/is-main';
@@ -32,7 +34,8 @@ import { gamedata } from '../lib/paths';
 
 const SRC = gamedata('apk/dumped/src');
 const STAMP = gamedata('apk/dumped/.dump-stamp.json');
-const OUT = resolve('docs/specs/damage-formula-cs');
+const OUT = gamedata('apk/dumped/listings');
+const PREVIOUS = gamedata('apk/dumped/listings-previous');
 const MANIFEST = resolve('datagen/extract/listings.json');
 
 export type Listing = { file: string; method: string; note?: string };
@@ -143,6 +146,14 @@ export function resolveTarget(method: string): { cls: string; member: string; fo
   return { cls: rawCls, member: rawMember };
 }
 
+/**
+ * Le code d'un listing, sans son en-tête `//` : l'en-tête porte la version du
+ * jeu, qui change à chaque patch sans que la formule ait bougé.
+ */
+export function listingBody(text: string): string {
+  return text.replace(/^(?:\/\/[^\n]*\n)+/, '');
+}
+
 export function extractListings(): void {
   if (!existsSync(SRC)) {
     throw new Error(`${SRC} absent — lancer \`pnpm datagen:dump\` d'abord.`);
@@ -160,6 +171,7 @@ export function extractListings(): void {
 
   const missing: string[] = [];
   const written = new Set<string>();
+  const changed = new Map<string, string>(); // nom du fichier → texte d'avant
   for (const l of listings) {
     const { cls, member, folded } = resolveTarget(l.method);
     const file = files.get(cls);
@@ -167,7 +179,7 @@ export function extractListings(): void {
       missing.push(`${l.file} ← ${l.method} (classe ${cls} introuvable)`);
       continue;
     }
-    // ilspycmd écrit en CRLF ; les listings sont committés en LF, comme le reste.
+    // ilspycmd écrit en CRLF ; les listings sont en LF, comme le reste.
     const text = readFileSync(file, 'utf-8').replace(/\r\n/g, '\n');
     const blocks = extractMembers(text, cls, member);
     if (!blocks.length) {
@@ -182,8 +194,25 @@ export function extractListings(): void {
         ? `// Le binaire cite ${folded} — généré par le compilateur, ILSpy le replie dans ${cls}.${member}.\n`
         : '') +
       (l.note ? `// Note du manifeste : ${l.note}\n` : '');
-    writeFileSync(join(OUT, `${l.file}.cs`), `${header}\n${blocks.join('\n\n')}\n`);
-    written.add(`${l.file}.cs`);
+    const name = `${l.file}.cs`;
+    const target = join(OUT, name);
+    const next = `${header}\n${blocks.join('\n\n')}\n`;
+    const before = existsSync(target) ? readFileSync(target, 'utf-8') : null;
+    if (before !== null && listingBody(before) !== listingBody(next)) changed.set(name, before);
+    writeFileSync(target, next);
+    written.add(name);
+  }
+
+  // Remplacé seulement quand quelque chose a bougé : relancer l'extraction après
+  // un patch ne doit pas effacer la version d'avant.
+  if (changed.size) {
+    rmSync(PREVIOUS, { recursive: true, force: true });
+    mkdirSync(PREVIOUS, { recursive: true });
+    for (const [name, before] of changed) writeFileSync(join(PREVIOUS, name), before);
+    console.log(
+      `⚙ ${changed.size} listing(s) dont le code a bougé : ${[...changed.keys()].join(', ')}\n` +
+        `  version d'avant dans ${PREVIOUS} (à comparer, puis relire la spec damage).`,
+    );
   }
 
   const orphans = readdirSync(OUT).filter((f) => f.endsWith('.cs') && !written.has(f));

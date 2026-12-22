@@ -47,7 +47,7 @@ rouge) si un héros diverge : `{V/base-crit-damage}` = 150 (‰ / 10). Pas de no
 
 Les trois plafonds de code ne sont dans aucune table : ils ne bougent qu'avec un changement du client. Proposition :
 une entrée `clientConstants` écrite à la main dans datagen (`{ critRateCap: 1000, pierceRateCap: 1000,
-damageRateFloor: 300 }`, ‰) avec le listing C# en référence (`docs/specs/damage-formula-cs/`), et le contrôle au patch
+damageRateFloor: 300 }`, ‰) avec le listing C# en référence (`.gamedata/apk/dumped/listings/`), et le contrôle au patch
 qui relit déjà les listings (relevé de 108 fichiers au 1.4.23) pour la tenir. Gain faible : à décider par le site ;
 laisser en dur est défendable.
 

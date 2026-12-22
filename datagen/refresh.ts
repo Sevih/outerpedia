@@ -61,7 +61,7 @@ const stampPath = (): string => gamedata('.refresh-stamp');
 // que la dernière chaîne n'a pas fini (cf. `regenDecision`).
 const checkpointPath = (): string => gamedata('.refresh-checkpoint.json');
 // Empreinte du dernier `datagen:dump` (Steam) / `datagen:dump-android` : porte la version
-// du jeu dont sortent dump.cs et les listings (ASM ou C#) committés.
+// du jeu dont sortent dump.cs et les listings C#.
 const dumpStampPath = (): string => gamedata('apk/dumped/.dump-stamp.json');
 
 export type SourceName = 'android' | 'steam';
@@ -146,7 +146,7 @@ async function loadSource(name: SourceName): Promise<Source> {
  * dans l'empreinte du dump.
  *
  * Un patch de DONNÉES ne bouge pas le binaire ; un patch de CODE oui, et alors
- * dump.cs et les listings de docs/specs/damage-formula-cs/ sont périmés
+ * dump.cs et les listings C# (`apk/dumped/listings/`) sont périmés
  * (constat Sevih 13/08/2026 : rien ne le signalait, il fallait y penser).
  *
  * Renvoie `null` quand la question ne se pose pas ou n'est pas décidable :
@@ -212,7 +212,7 @@ type DumpVerdict = { from: string; to: string; reason: 'version' | 'metadata' | 
  * JAMAIS DE RECUL (B78) : une version installée PLUS ANCIENNE que l'empreinte
  * (version applicative, ou `buildid` Steam) rend `'older'` — pas de dump. Un
  * poste dont le jeu n'a pas été lancé depuis le patch réécrirait sinon
- * `dump.cs` et les listings committés de `docs/specs/damage-formula-cs/` avec
+ * `dump.cs` et les listings C# de `apk/dumped/listings/` avec
  * l'ancien code. Le signal 2 ne joue pas non plus : à version plus ancienne, un
  * DLL différent est celui de l'ancien client.
  */
@@ -784,7 +784,7 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
       console.log(
         `\n⚙  le CODE du jeu a changé (${bump.reason === 'metadata' ? 'fichier de code tiré' : bump.reason === 'older' ? 'version installée plus ancienne, --allow-older' : 'version installée'}) :` +
           `\n   ${bump.from} → ${bump.to}` +
-          `\n   → re-dump du binaire (dump.cs${source.name === 'steam' ? ' + les listings de docs/specs/damage-formula-cs/, committés : leur diff fait partie du patch' : ''}).`,
+          `\n   → re-dump du binaire (dump.cs${source.name === 'steam' ? ' + les listings C# des formules : ceux qui ont bougé sont nommés' : ''}).`,
       );
       step(`dump     (${source.label} → dump.cs + listings)`, source.dumpFile);
     }

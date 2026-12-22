@@ -5,7 +5,7 @@
  * bruit dans le diff de patch.
  */
 import { describe, expect, it } from 'vitest';
-import { extractMembers, resolveTarget } from './extract-cs';
+import { extractMembers, listingBody, resolveTarget } from './extract-cs';
 
 describe('resolveTarget — noms fabriqués par le compilateur', () => {
   it('membre ordinaire : inchangé', () => {
@@ -25,6 +25,20 @@ describe('resolveTarget — noms fabriqués par le compilateur', () => {
       member: 'CalcDamage',
       folded: 'fonction locale CalcDamage',
     });
+  });
+});
+
+describe('listingBody — ce que compare le diff d’un patch', () => {
+  it('ignore l’en-tête (la version du jeu y change à chaque patch), pas le code', () => {
+    const v1 = '// A$$B — client Steam 1.4.23\n// Source : A.cs.\n\n\tint B()\n';
+    const v2 = '// A$$B — client Steam 1.4.24\n// Source : A.cs.\n\n\tint B()\n';
+    expect(listingBody(v1)).toBe(listingBody(v2));
+    expect(listingBody(v1)).toContain('int B()');
+    expect(listingBody(v1.replace('int', 'long'))).not.toBe(listingBody(v2));
+  });
+
+  it('garde un commentaire placé dans le code', () => {
+    expect(listingBody('// en-tête\n\n\tint B()\n// note\n')).toContain('// note');
   });
 });
 

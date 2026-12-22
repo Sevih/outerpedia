@@ -1,6 +1,6 @@
 /**
  * Types du moteur de dégâts — miroir fidèle de CFormula (client Steam, C#
- * décompilé : docs/specs/damage-formula-cs/).
+ * décompilé, hors du dépôt).
  * Réf : docs/specs/damage-formula.md. Toutes les valeurs de taux sont en
  * pour-mille (‰) : 1000 = 100 %. Toutes les stats sont les stats FINALES
  * (buffs inclus), telles que renvoyées par les getters de CCharacterData.

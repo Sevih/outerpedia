@@ -1,6 +1,6 @@
 /**
  * Soins, shields, reverse heal, WG — miroir de CBuff.OnCreate et
- * CCharacterBattle.AddHP (listings C#, docs/specs/damage-formula-cs/).
+ * CCharacterBattle.AddHP (client Steam).
  * Réf : docs/specs/damage-formula.md § 14. Mêmes conventions que formula.ts
  * (entiers, troncature vers zéro, ‰).
  */
