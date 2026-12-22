@@ -1,7 +1,6 @@
 {
   "_doc": "Taxonomie des FILTRES d'effets de la liste des persos (facettes buff/debuff). Clé = effet canonique (`BT_xxx` ou `BT_STAT|ST_xxx`, l'espace de effectByKey) ; `category` = la facette où il s'affiche (statBoosts, …) ; `group` = l'effet parent sous lequel il se RANGE (un `_IR` — irrésistible — se range sous son effet de base, BUFF_ENHANCEMENT regroupe les amplifications). Un effet absent d'ici n'est PAS filtrable — c'est un choix éditorial (effets trop rares ou trop techniques), pas un oubli du pipeline. Validé par datagen/curated/effect-filters.ts au build (warning, pas d'échec).",
   "buff": {
-    "BT_RANDOM_STAT": { "category": "statBoosts" },
     "BT_STAT_BUFF_ENHANCE_IR": { "category": "statBoosts", "group": "BUFF_ENHANCEMENT" },
     "BT_STAT|ST_ACCURACY": { "category": "statBoosts" },
     "BT_STAT|ST_ATK": { "category": "statBoosts" },
@@ -95,7 +94,6 @@
     "BT_DAMAGE_TAKEN": { "category": "hidden" },
     "CORE_ENERGY": { "category": "hidden" },
     "COURAGE_AGAINST_DESPAIR": { "category": "hidden" },
-    "COURAGE_DESPAIR_ELEM": { "category": "hidden" },
     "ENVIRONMENTAL_CHANGE_RESPONSE": { "category": "hidden" },
     "EXCLUDE_UNKNOWN_VARIABLES": { "category": "hidden" },
     "REMOVE_DETECTION_INTERFERENCE": { "category": "hidden" },
@@ -139,7 +137,6 @@
     "BT_FREEZE_IR": { "category": "cc", "group": "BT_FREEZE" },
     "BT_GOLDEN_CURSE": { "category": "cc" },
     "BT_MARKING": { "category": "cc" },
-    "BT_RANDOM_DEBUFF": { "category": "cc" },
     "BT_SILENCE": { "category": "cc" },
     "BT_SILENCE_IR": { "category": "cc", "group": "BT_SILENCE" },
     "BT_STONE": { "category": "cc" },
