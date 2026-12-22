@@ -151,6 +151,21 @@ describe('snapshot', () => {
     expect(statSync(sprite).size).toBe(4096);
   });
 
+  it('coupé en route : le dossier se dit incomplet, la relance le reprend', async () => {
+    const src = fixture('coupure');
+    const out = join(dir, 'coupure', 'out');
+    const gros = join(src.root, 'parsed/ItemTemplet.json');
+    rmSync(gros);
+    mkdirSync(gros); // un dossier là où une table est attendue : la copie lève
+    await expect(snapshot(out, src)).rejects.toThrow();
+    expect(JSON.parse(readFileSync(join(out, SNAPSHOT_STAMP), 'utf8'))).toEqual({
+      incomplete: true,
+    });
+    rmSync(gros, { recursive: true });
+    write(gros, '{}');
+    await expect(snapshot(out, src)).resolves.toMatchObject({ tables: 1 });
+  });
+
   it('s’arrête sur une source absente plutôt que de livrer un instantané partiel', async () => {
     const src = fixture('trou');
     rmSync(join(src.root, 'extracted/wallpapers'), { recursive: true });

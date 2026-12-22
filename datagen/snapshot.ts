@@ -143,6 +143,11 @@ export async function snapshot(dest: string, opts: SnapshotOptions = {}): Promis
   const pool = need(join(root, 'extracted/wallpapers'), '`pnpm datagen:extract-wallpapers`.');
   need(editorial, '`pnpm editorial:pull`.');
 
+  // Marqueur posé D'ABORD : coupé en route, l'instantané reste un dossier que la
+  // relance reconnaît (`assertDestination`), et dit qu'il est incomplet.
+  mkdirSync(out, { recursive: true });
+  await writeJson(join(out, SNAPSHOT_STAMP), { incomplete: true });
+
   const written = new Set<string>();
   const put = (rel: string, src: string, headOnly = false): void => {
     const target = join(out, rel);
