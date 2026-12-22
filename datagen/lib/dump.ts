@@ -96,3 +96,52 @@ export function assetTypeNames(dump: string = readDump()): Map<string, string> {
   if (!out.size) throw new Error(`ASSET_TYPE introuvable dans ${DUMP_PATH}`);
   return out;
 }
+
+/** Corps d'une méthode du client (de son en-tête à l'accolade fermante du même retrait). */
+function methodBody(dump: string, signature: string): string {
+  const at = dump.indexOf(signature);
+  if (at < 0) return '';
+  const end = /\r?\n\t\}/.exec(dump.slice(at));
+  return dump.slice(at, end ? at + end.index : undefined);
+}
+
+/**
+ * Icône d'une monnaie telle que le jeu la choisit : clé texte `SYS_ASSET_<X>` →
+ * nom de sprite. Aucune table ne porte ce lien, il vit dans `CUtilUI` :
+ * `GetAssetName` (type d'affichage → clé de texte) joint à
+ * `GetFixedRewardIconName` (même type → sprite). Le nom du sprite ne se déduit
+ * PAS de la clé : Arena Medal est `SYS_ASSET_PVP_POINT` mais `TI_Item_PVP_Medal`,
+ * World Boss Token est `TI_Item_World_Boss`.
+ *
+ * Map vide si le dump ne porte pas les corps de méthode (Il2CppDumper, le
+ * secours Android) : l'appelant retombe sur sa convention de nommage.
+ */
+export function assetIconNames(dump: string = readDump()): Map<string, string> {
+  const enumPath = String.raw`CUIDisplayItem\.UI_ASSET_TYPE\.(\w+)`;
+
+  // Constantes `CSystemString.X` : leur nom diffère parfois de la clé
+  // (`SYS_ASSET_EVENT_COIN1` → "SYS_ASSET_EVENT_COIN_1").
+  const symbols = new Map<string, string>();
+  for (const m of dump.matchAll(/(SYS_ASSET_\w+) = Symbol\.GetCustomHashCode\("(\w+)"\)/g))
+    symbols.set(m[1], m[2]);
+
+  const sprites = new Map<string, string>();
+  const icons = methodBody(
+    dump,
+    'string GetFixedRewardIconName(CUIDisplayItem.UI_ASSET_TYPE _eType)',
+  );
+  const branch = new RegExp(String.raw`((?:case ${enumPath}:\s*)+)return "(\w+)"`, 'g');
+  for (const m of icons.matchAll(branch))
+    for (const c of m[1].matchAll(new RegExp(enumPath, 'g'))) sprites.set(c[1], m[3]);
+
+  const out = new Map<string, string>();
+  const names = methodBody(dump, 'string GetAssetName(CUIDisplayItem.UI_ASSET_TYPE _eType)');
+  for (const m of names.matchAll(new RegExp(`${enumPath} => ([^\\n]*)`, 'g'))) {
+    const literal = /"(SYS_ASSET_\w+)"/.exec(m[2])?.[1];
+    const symbol = /CSystemString\.(\w+)/.exec(m[2])?.[1];
+    const key = literal ?? (symbol ? symbols.get(symbol) : undefined);
+    const sprite = sprites.get(m[1]);
+    if (key && sprite) out.set(key, sprite);
+  }
+  return out;
+}

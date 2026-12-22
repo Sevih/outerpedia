@@ -4,10 +4,12 @@
  * La plupart des monnaies (Gold, Free Ether, tickets…) n'ont PAS de ligne item :
  * elles vivent dans `TextSystem` sous des clés `SYS_ASSET_*` (auto) ; les rares
  * hors convention (Stamina…) sont listées dans `EXTRA_GOODS`. On résout leur
- * icône par deux voies, du plus fiable au plus faible :
+ * icône par trois voies, du plus fiable au plus faible :
  *   1. la ligne `ItemTemplet` de même NameID, si elle existe (icône + grade
  *      garantis — ex. Ether = SYS_ASSET_CRISTAL → TI_Item_Cristal) ;
- *   2. sinon la CONVENTION `SYS_ASSET_<X>` → `TI_Item_<TitleCase(X)>`, mais
+ *   2. sinon le choix du CLIENT (`assetIconNames` : le sprite que le jeu affiche
+ *      pour cette monnaie, impossible à déduire de la clé) ;
+ *   3. sinon la CONVENTION `SYS_ASSET_<X>` → `TI_Item_<TitleCase(X)>`, mais
  *      seulement si le fichier existe VRAIMENT dans les assets extraits
  *      (`.gamedata/extracted/…`) — donc jamais d'icône fantôme.
  * Sans correspondance, l'icône reste vide (rendue 🪙 côté admin).
@@ -17,7 +19,7 @@
  */
 import { readdirSync } from 'node:fs';
 import { ITEM_SPRITE_DIR } from '../assets/source';
-import { assetTypeKeys } from '../lib/dump';
+import { assetIconNames, assetTypeKeys } from '../lib/dump';
 import { fileStamp, loadTable } from '../lib/tables';
 import { hasText, langDict } from '../lib/text';
 import type { LangDict } from '../lib/lang';
@@ -75,6 +77,11 @@ export function iconNameCandidates(part: string): string[] {
   ];
 }
 
+/** Sprite choisi par le client, s'il est dans les assets extraits ('' sinon). */
+function clientIcon(sprite: string | undefined): string {
+  return (sprite && icons().get(sprite.toLowerCase())) || '';
+}
+
 /** Convention `<REST>` → `TI_Item_<TitleCase(REST)>`, vérifiée contre les assets réels. */
 function conventionIcon(part: string): string {
   const set = icons();
@@ -96,6 +103,8 @@ export function buildGoods(): Record<string, Goods> {
       backed.set(r.NameID, { icon: r.IconName, grade: slugEnum(r.ItemGrade), descId: r.DescID });
   }
 
+  const clientIcons = assetIconNames();
+
   /** Construit une entrée goods : nom (ligne texte) + desc (1er candidat) + icône. */
   const make = (id: string, rest: string, descIds: (string | undefined)[]): Goods | null => {
     const r = textById.get(id);
@@ -114,7 +123,7 @@ export function buildGoods(): Record<string, Goods> {
     }
     const g: Goods = {
       name: langDict(r),
-      icon: b?.icon ?? conventionIcon(rest),
+      icon: b?.icon ?? (clientIcon(clientIcons.get(id)) || conventionIcon(rest)),
       grade: b?.grade ?? 'normal',
     };
     if (desc) g.desc = desc;

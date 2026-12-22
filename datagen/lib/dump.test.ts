@@ -5,7 +5,7 @@
  * = des monnaies sans nom, en silence.
  */
 import { describe, expect, it } from 'vitest';
-import { assetTypeKeys, readEnum } from './dump';
+import { assetIconNames, assetTypeKeys, readEnum } from './dump';
 
 const IL2CPP = `
 public enum ASSET_TYPE // TypeDefIndex: 4321
@@ -82,5 +82,64 @@ describe('assetTypeKeys — id → SYS_ASSET_<X>', () => {
 
   it('dump sans ASSET_TYPE → lève (dump cassé, pas catalogue vide)', () => {
     expect(() => assetTypeKeys('rien')).toThrow(/ASSET_TYPE/);
+  });
+});
+
+describe('assetIconNames — le sprite que le client affiche pour une monnaie', () => {
+  const CLIENT = `
+	public static int SYS_ASSET_EVENT_COIN1 = Symbol.GetCustomHashCode("SYS_ASSET_EVENT_COIN_1");
+	public static string GetAssetName(CUIDisplayItem.UI_ASSET_TYPE _eType)
+	{
+		return _eType switch
+		{
+			CUIDisplayItem.UI_ASSET_TYPE.CREDIT => CTempletManager.Instance.GetText("SYS_ASSET_GOLD"), 
+			CUIDisplayItem.UI_ASSET_TYPE.EVENT_COIN1 => CTempletManager.Instance.GetText(CSystemString.SYS_ASSET_EVENT_COIN1), 
+			CUIDisplayItem.UI_ASSET_TYPE.PVP => "SYS_ASSET_PVP_POINT".GetML(), 
+			CUIDisplayItem.UI_ASSET_TYPE.NO_ICON => "SYS_ASSET_NO_ICON".GetML(), 
+			_ => "x", 
+		};
+	}
+
+	public static string GetFixedRewardIconName(CUIDisplayItem.UI_ASSET_TYPE _eType)
+	{
+		if (CPlayer.ServerRegion == REGION_TYPE.JPN)
+		{
+			return _eType switch
+			{
+				CUIDisplayItem.UI_ASSET_TYPE.EVENT_COIN1 => "TI_Item_Event_Coin_01_JPN", 
+			};
+		}
+		switch (_eType)
+		{
+		case CUIDisplayItem.UI_ASSET_TYPE.CREDIT:
+		case CUIDisplayItem.UI_ASSET_TYPE.DIALY_BONUS:
+			return "TI_Item_Credit";
+		case CUIDisplayItem.UI_ASSET_TYPE.EVENT_COIN1:
+			return "TI_Item_Event_Coin_01";
+		case CUIDisplayItem.UI_ASSET_TYPE.PVP:
+			return "TI_Item_PVP_Medal";
+		default:
+			return "Defalut";
+		}
+	}
+
+	public static string Autre()
+	{
+		return "case CUIDisplayItem.UI_ASSET_TYPE.PVP";
+	}
+`;
+
+  it('joint clé de texte et sprite, constantes et cas groupés compris', () => {
+    expect(assetIconNames(CLIENT)).toEqual(
+      new Map([
+        ['SYS_ASSET_GOLD', 'TI_Item_Credit'],
+        ['SYS_ASSET_EVENT_COIN_1', 'TI_Item_Event_Coin_01'],
+        ['SYS_ASSET_PVP_POINT', 'TI_Item_PVP_Medal'],
+      ]),
+    );
+  });
+
+  it('dump sans corps de méthode (Il2CppDumper) → vide, la convention prend le relais', () => {
+    expect(assetIconNames(IL2CPP).size).toBe(0);
   });
 });
