@@ -132,6 +132,15 @@ describe('meta.updating et version.json { hidden } — lus au scan', () => {
     root = '';
   });
 
+  it('sans index.tsx : refusé en dev et en CI, accepté par le serveur de prod (R-348)', async () => {
+    const f = await scanFixture({}, {});
+    root = f.root;
+    rmSync(join(root, 'world-boss', 'fixture', 'index.tsx'));
+    expect(() => f.mod.listGuides()).toThrow(/index\.tsx manquant/);
+    vi.stubEnv('NODE_ENV', 'production');
+    expect(f.mod.listGuides().map((g) => g.slug)).toEqual(['fixture']);
+  });
+
   it('`version.json { hidden: true }` donne `hidden` sur la version, le label conservé', async () => {
     const fx = await scanFixture({}, { hidden: true, label: { en: 'Draft season' } });
     root = fx.root;

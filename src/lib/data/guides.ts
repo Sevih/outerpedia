@@ -403,7 +403,13 @@ function scan(): Guide[] {
         issues.push(`${at} : meta.json manquant`);
         continue;
       }
-      if (!existsSync(resolve(/* turbopackIgnore: true */ guideDir, 'index.tsx'))) {
+      // Contrôle de dev et de CI seulement : le serveur de prod n'a que les JSON
+      // (`outputFileTracingIncludes`), la page elle-même est compilée. L'exiger
+      // là-bas ferait tomber tout ce qui liste les guides (R-348).
+      if (
+        process.env.NODE_ENV !== 'production' &&
+        !existsSync(resolve(/* turbopackIgnore: true */ guideDir, 'index.tsx'))
+      ) {
         issues.push(`${at} : index.tsx manquant (le meta existe mais pas le contenu)`);
         continue;
       }
