@@ -14,6 +14,7 @@ import { lRec } from '@/lib/i18n/localize';
 import { parseText, type ParseCtx } from '@/lib/parse-text';
 import { SegmentedTabs, type TabItem } from '@/components/guides/SegmentedTabs';
 import { SectionHeading, Prose, Callout } from '@/components/guides/editorial/blocks';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import { EDITORIAL_ACCENT, type EditorialAccent } from '@/components/guides/editorial/accents';
 import { img } from '@/lib/images';
 import type { LocalizedText } from '@contracts';
@@ -669,6 +670,16 @@ export default async function StatsGuide({ lang }: { lang: Lang }) {
     <>
       <Prose>{L(LABELS.intro)}</Prose>
       <SegmentedTabs tabs={tabs} ariaLabel={L(LABELS.title)} urlKey="tab" variant="game" />
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'gear', accent: 'sky' },
+            { category: 'general-guides', slug: 'quirk', accent: 'violet' },
+            { category: 'general-guides', slug: 'terminology', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }

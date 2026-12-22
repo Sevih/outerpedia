@@ -17,6 +17,7 @@ import { getMonster, monsterIconSrc } from '@/lib/data/monsters';
 import { img } from '@/lib/images';
 import { InlineIcon } from '@/components/inline/InlineIcon';
 import { Callout, Prose } from '@/components/guides/editorial/blocks';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import type { LocalizedText } from '@contracts';
 import { LABELS, SWEEP_OPTIONAL, SWEEP_ROWS, type SweepRow } from './labels';
 
@@ -216,6 +217,16 @@ export default async function DailyStaminaGuide({ lang }: { lang: Lang }) {
         {L(LABELS.body_avoidReceiveAll)}
       </Callout>
       <Callout accent="emerald">{P(LABELS.body_noteOtherDailies)}</Callout>
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'gear', accent: 'sky' },
+            { category: 'general-guides', slug: 'timegate-resource', accent: 'violet' },
+            { category: 'general-guides', slug: 'heroes-growth', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }

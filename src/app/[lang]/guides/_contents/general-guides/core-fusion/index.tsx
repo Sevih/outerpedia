@@ -18,6 +18,7 @@ import {
   type CoreFusionPair,
 } from '@/lib/data/core-fusion';
 import { Callout, Prose } from '@/components/guides/editorial/blocks';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import { HeroReviewCard } from '@/components/guides/editorial/reviews/HeroReviewCard';
 import { PriorityTiers } from '@/components/guides/editorial/reviews/PriorityTiers';
 import {
@@ -164,6 +165,16 @@ export default async function CoreFusionGuide({ lang }: { lang: Lang }) {
         />
       </section>
       {[...fusionReviews].sort((a, b) => a.name.localeCompare(b.name)).map(card)}
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'timegate-resource', accent: 'sky' },
+            { category: 'general-guides', slug: 'heroes-growth', accent: 'violet' },
+            { category: 'general-guides', slug: 'premium-limited', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }

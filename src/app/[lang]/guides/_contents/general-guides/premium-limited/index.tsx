@@ -14,6 +14,7 @@ import { parseText, type ParseCtx } from '@/lib/parse-text';
 import { findCharacterByName, resolveGuideCharacter } from '@/lib/data/characters';
 import { SegmentedTabs } from '@/components/guides/SegmentedTabs';
 import { Prose } from '@/components/guides/editorial/blocks';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import { HeroReviewCard } from '@/components/guides/editorial/reviews/HeroReviewCard';
 import {
   PriorityTiers,
@@ -134,6 +135,16 @@ export default async function PremiumLimitedGuide({ lang }: { lang: Lang }) {
           { key: 'limited', label: 'Limited', content: tabContent(limitedOrder, limitedReviews) },
         ]}
       />
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'banner-mileage', accent: 'sky' },
+            { category: 'general-guides', slug: 'free-heroes-start-banner', accent: 'violet' },
+            { category: 'general-guides', slug: 'core-fusion', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }

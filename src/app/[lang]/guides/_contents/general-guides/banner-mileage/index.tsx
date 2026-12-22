@@ -23,6 +23,7 @@ import { img } from '@/lib/images';
 import { parseText, plainInlineText, type ParseCtx } from '@/lib/parse-text';
 import { getRecruitKind } from '@/lib/data/recruit';
 import { Callout, Prose, SectionHeading } from '@/components/guides/editorial/blocks';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import {
   BannerRates,
   BannerResources,
@@ -105,7 +106,7 @@ const SUPPLY_MONTHLY = [
 ] as const;
 
 /** Séparateur de l'exemple Custom (ternaire en/zh, repris verbatim). */
-const AND: LocalizedText = { en: 'and ', zh: '和', es: 'y ', fr: 'et ' };
+const AND: LocalizedText = { en: 'and ', jp: 'と', kr: '및 ', zh: '和', es: 'y ', fr: 'et ' };
 
 export default async function BannerMileageGuide({ lang }: { lang: Lang }) {
   const t = await getT(lang);
@@ -416,6 +417,16 @@ export default async function BannerMileageGuide({ lang }: { lang: Lang }) {
         </ul>
       </Callout>
       <BannerTabs tabs={tabs} urlKey="banner" />
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'premium-limited', accent: 'sky' },
+            { category: 'general-guides', slug: 'free-heroes-start-banner', accent: 'violet' },
+            { category: 'general-guides', slug: 'ether-income', accent: 'amber' },
+          ]}
+        />
+      </div>
     </div>
   );
 }

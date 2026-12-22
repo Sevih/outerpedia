@@ -12,6 +12,7 @@ import { lRec } from '@/lib/i18n/localize';
 import { parseText, type ParseCtx } from '@/lib/parse-text';
 import { getUnlockEntry, STORY_MODE_NAMES } from '@/lib/data/unlock-content';
 import { CATEGORIES, CATEGORY_LABELS, ENTRIES, type Category, type GuideEntry } from './notes';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 
 const LABELS = {
   intro: {
@@ -201,6 +202,16 @@ export default async function UnlockContentGuide({ lang }: { lang: Lang }) {
           <CategoryTable key={cat} category={cat} entries={grouped[cat]} lang={lang} ctx={ctx} />
         ) : null,
       )}
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'beginner-faq', accent: 'sky' },
+            { category: 'general-guides', slug: 'daily-stamina', accent: 'violet' },
+            { category: 'general-guides', slug: 'heroes-growth', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }

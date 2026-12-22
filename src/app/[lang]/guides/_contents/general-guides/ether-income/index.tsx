@@ -14,6 +14,7 @@ import { getT } from '@/i18n';
 import { lRec } from '@/lib/i18n/localize';
 import { localePath } from '@/lib/navigation';
 import { Prose } from '@/components/guides/editorial/blocks';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import { itemChipByName } from '@/components/guides/editorial/banner/items';
 import {
   DAILY_SOURCES,
@@ -210,6 +211,16 @@ export default async function EtherIncomeGuide({ lang }: { lang: Lang }) {
     <>
       <Prose>{L(LABELS.intro)}</Prose>
       <EtherCalculator model={model} />
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'shop-purchase-priorities', accent: 'sky' },
+            { category: 'general-guides', slug: 'timegate-resource', accent: 'violet' },
+            { category: 'general-guides', slug: 'banner-mileage', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }

@@ -18,6 +18,7 @@ import { parseText, plainInlineText, type ParseCtx } from '@/lib/parse-text';
 import { img } from '@/lib/images';
 import { ItemInline } from '@/components/inline/ItemInline';
 import { itemChipByName } from '@/components/guides/editorial/banner/items';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import { EquipmentIcon } from '@/components/equipment/EquipmentIcon';
 import { SkillDescription } from '@/components/character/SkillDescription';
 import { SegmentedTabs, type TabItem } from '@/components/guides/SegmentedTabs';
@@ -922,6 +923,16 @@ export default async function GearGuide({ lang }: { lang: Lang }) {
     <>
       <Prose>{L(LABELS.intro)}</Prose>
       <SegmentedTabs tabs={tabs} ariaLabel={L(LABELS.heading)} urlKey="tab" variant="game" />
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'stats', accent: 'sky' },
+            { category: 'general-guides', slug: 'timegate-resource', accent: 'violet' },
+            { category: 'general-guides', slug: 'shop-purchase-priorities', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }

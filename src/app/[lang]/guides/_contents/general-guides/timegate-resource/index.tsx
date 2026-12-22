@@ -19,6 +19,7 @@ import { img } from '@/lib/images';
 import { ItemInline } from '@/components/inline/ItemInline';
 import { SegmentedTabs, type TabItem } from '@/components/guides/SegmentedTabs';
 import { Prose } from '@/components/guides/editorial/blocks';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import type { LocalizedText, TimegateItem, TimegateSource, SourceType } from '@contracts';
 import { getTimegateResources } from '@/lib/data/timegate-resources';
 import { IRREGULAR_PASS_AMOUNTS, LABELS } from './labels';
@@ -86,13 +87,13 @@ export default async function TimegateResourceGuide({ lang }: { lang: Lang }) {
 
   const ResourceTable = ({ item }: { item: TimegateItem }) => (
     <div className="mx-auto w-full max-w-2xl space-y-2">
-      <h3 className="flex items-center justify-center">
+      <h2 className="flex items-center justify-center">
         <ItemInline
           item={{ name: L(item.name), iconSrc: img.item(item.icon), grade: item.grade }}
           size={26}
           color="text-content font-semibold"
         />
-      </h3>
+      </h2>
       <div className="border-line overflow-x-auto rounded-xl border">
         <table className="w-full text-sm">
           <thead className="bg-surface-sunken text-content-subtle text-xs">
@@ -167,6 +168,16 @@ export default async function TimegateResourceGuide({ lang }: { lang: Lang }) {
     <>
       <Prose>{L(LABELS.intro)}</Prose>
       <SegmentedTabs tabs={tabs} ariaLabel={t('equip.detail.source')} urlKey="tab" variant="game" />
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'shop-purchase-priorities', accent: 'sky' },
+            { category: 'general-guides', slug: 'daily-stamina', accent: 'violet' },
+            { category: 'general-guides', slug: 'heroes-growth', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }

@@ -20,6 +20,7 @@ import { img } from '@/lib/images';
 import { ItemInline, type InlineItem } from '@/components/inline/ItemInline';
 import { SegmentedTabs, type TabItem } from '@/components/guides/SegmentedTabs';
 import { Prose, Callout } from '@/components/guides/editorial/blocks';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import { itemChipByName } from '@/components/guides/editorial/banner/items';
 import type { LocalizedText, ShopEntry, ShopPeriod } from '@contracts';
 import { getShopPriorities } from '@/lib/data/shop-priorities';
@@ -338,6 +339,16 @@ export default async function ShopPurchasePrioritiesGuide({ lang }: { lang: Lang
     <>
       <Prose>{L(LABELS.description)}</Prose>
       <SegmentedTabs tabs={tabs} ariaLabel={L(LABELS.colItem)} urlKey="shop" variant="game" />
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'ether-income', accent: 'sky' },
+            { category: 'general-guides', slug: 'timegate-resource', accent: 'violet' },
+            { category: 'general-guides', slug: 'gear', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }

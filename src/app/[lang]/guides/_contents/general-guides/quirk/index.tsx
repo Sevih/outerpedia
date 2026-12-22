@@ -14,6 +14,7 @@ import { lRec } from '@/lib/i18n/localize';
 import { parseText, type ParseCtx } from '@/lib/parse-text';
 import { SegmentedTabs, type TabItem } from '@/components/guides/SegmentedTabs';
 import { Prose, Callout, MiniPanel, QACard } from '@/components/guides/editorial/blocks';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import type { EditorialAccent } from '@/components/guides/editorial/accents';
 import type { LocalizedText, QuirksData } from '@contracts';
 import { getQuirks } from '@/lib/data/quirks';
@@ -101,7 +102,7 @@ export default async function QuirkGuide({ lang }: { lang: Lang }) {
   const guidePanel = (
     <div className="space-y-5 text-sm">
       <div className="space-y-2">
-        <h3 className="text-content-strong font-semibold">{L(LABELS.categoryOverview)}</h3>
+        <h2 className="text-content-strong font-semibold">{L(LABELS.categoryOverview)}</h2>
         <div className="grid gap-2.5 sm:grid-cols-2">
           {quirks.categories.map((c) => (
             <MiniPanel
@@ -116,7 +117,7 @@ export default async function QuirkGuide({ lang }: { lang: Lang }) {
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-content-strong font-semibold">{L(LABELS.howItWorks)}</h3>
+        <h2 className="text-content-strong font-semibold">{L(LABELS.howItWorks)}</h2>
         <ul className="text-content list-disc space-y-1.5 pl-5">
           <li>{L(LABELS.howP1)}</li>
           <li>{L(LABELS.howP2)}</li>
@@ -126,7 +127,7 @@ export default async function QuirkGuide({ lang }: { lang: Lang }) {
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-content-strong font-semibold">{L(LABELS.upgradingPriority)}</h3>
+        <h2 className="text-content-strong font-semibold">{L(LABELS.upgradingPriority)}</h2>
         <Prose>{PQ(LABELS.priorityP1)}</Prose>
         <Prose>{PQ(LABELS.priorityP2)}</Prose>
         <Prose>{PQ(LABELS.priorityP3)}</Prose>
@@ -197,6 +198,16 @@ export default async function QuirkGuide({ lang }: { lang: Lang }) {
       <Prose>{P(LABELS.introP1)}</Prose>
       <Prose>{P(LABELS.introP2)}</Prose>
       <SegmentedTabs tabs={tabs} ariaLabel={L(LABELS.title)} urlKey="tab" variant="game" />
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'heroes-growth', accent: 'sky' },
+            { category: 'general-guides', slug: 'stats', accent: 'violet' },
+            { category: 'general-guides', slug: 'beginner-faq', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }

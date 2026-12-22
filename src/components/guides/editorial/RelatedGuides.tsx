@@ -8,6 +8,7 @@
  */
 import Link from 'next/link';
 import type { Route } from 'next';
+import type { LocalizedText } from '@contracts';
 import type { Lang } from '@/lib/i18n/config';
 import { lRec } from '@/lib/i18n/localize';
 import { img } from '@/lib/images';
@@ -15,6 +16,15 @@ import { localePath } from '@/lib/navigation';
 import { getGuide } from '@/lib/data/guides';
 import { cn } from '@/lib/cn';
 import { EDITORIAL_ACCENT, type EditorialAccent } from './accents';
+
+const TITLE: LocalizedText = {
+  en: 'Related Guides',
+  jp: '関連ガイド',
+  kr: '관련 가이드',
+  zh: '相关指南',
+  fr: 'Guides Connexes',
+  es: 'Guías relacionadas',
+};
 
 export interface RelatedGuideRef {
   category: string;
@@ -24,12 +34,12 @@ export interface RelatedGuideRef {
 
 export function RelatedGuides({
   lang,
-  title,
+  title = lRec(TITLE, lang),
   items,
 }: {
   lang: Lang;
-  /** Titre de la section, DÉJÀ localisé. */
-  title: string;
+  /** Titre de la section, DÉJÀ localisé ; « Related Guides » par défaut. */
+  title?: string;
   items: RelatedGuideRef[];
 }) {
   return (

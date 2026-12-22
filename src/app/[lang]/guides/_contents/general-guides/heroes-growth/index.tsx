@@ -18,6 +18,7 @@ import { parseText, type ParseCtx } from '@/lib/parse-text';
 import { img } from '@/lib/images';
 import { ItemInline } from '@/components/inline/ItemInline';
 import { itemChipByName } from '@/components/guides/editorial/banner/items';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import { StarIcon } from '@/components/guides/editorial/banner/StarText';
 import { SegmentedTabs, type TabItem } from '@/components/guides/SegmentedTabs';
 import {
@@ -507,6 +508,16 @@ export default async function HeroesGrowthGuide({ lang }: { lang: Lang }) {
     <>
       <Prose>{L(LABELS.intro)}</Prose>
       <SegmentedTabs tabs={tabs} ariaLabel={L(LABELS.intro)} urlKey="tab" variant="game" />
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'timegate-resource', accent: 'sky' },
+            { category: 'general-guides', slug: 'gear', accent: 'violet' },
+            { category: 'general-guides', slug: 'core-fusion', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }

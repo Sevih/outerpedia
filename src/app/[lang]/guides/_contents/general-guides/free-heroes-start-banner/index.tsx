@@ -23,6 +23,7 @@ import {
 import { isInCustomRecruitPool } from '@/lib/data/recruit';
 import { SegmentedTabs } from '@/components/guides/SegmentedTabs';
 import { Callout, Prose, SectionHeading } from '@/components/guides/editorial/blocks';
+import { RelatedGuides } from '@/components/guides/editorial/RelatedGuides';
 import { CharacterGrid } from '@/components/guides/editorial/CharacterGrid';
 import { LABELS } from './labels';
 import { customBannerPicks, freeHeroesSources } from './recommended';
@@ -188,6 +189,16 @@ export default async function FreeHeroesStartBannerGuide({ lang }: { lang: Lang 
           { key: 'custom', label: L(LABELS.tabCustom), content: customTab },
         ]}
       />
+      <div className="mt-12">
+        <RelatedGuides
+          lang={lang}
+          items={[
+            { category: 'general-guides', slug: 'beginner-faq', accent: 'sky' },
+            { category: 'general-guides', slug: 'premium-limited', accent: 'violet' },
+            { category: 'general-guides', slug: 'banner-mileage', accent: 'amber' },
+          ]}
+        />
+      </div>
     </>
   );
 }
