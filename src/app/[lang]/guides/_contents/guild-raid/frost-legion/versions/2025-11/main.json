@@ -712,9 +712,9 @@
             },
             {
               "en": "ATK must be lower than {P/Maxie} (so {P/Monad Eva} dual attacks with {P/Maxie}, not {P/Akari})",
-              "jp": "攻撃力は{P/Maxie}より低く（{P/Monad Eva}が{P/Maxie}と連携するため）",
-              "kr": "공격력은 {P/Maxie}보다 낮게 ({P/Monad Eva}가 {P/Maxie}와 협공하도록)",
-              "zh": "攻击力必须比{P/Maxie}低（让{P/Monad Eva}与{P/Maxie}协同攻击）",
+              "jp": "攻撃力は{P/Maxie}より低く（{P/Monad Eva}が{P/Akari}ではなく{P/Maxie}と連携するため）",
+              "kr": "공격력은 {P/Maxie}보다 낮게 ({P/Monad Eva}가 {P/Akari}가 아닌 {P/Maxie}와 협공하도록)",
+              "zh": "攻击力必须比{P/Maxie}低（让{P/Monad Eva}与{P/Maxie}夹攻，而不是与{P/Akari}）",
               "fr": "L'ATK doit être inférieure à celle de {P/Maxie} (pour que {P/Monad Eva} fasse son attaque double avec {P/Maxie}, pas {P/Akari})",
               "es": "El Ataque debe ser menor que el de {P/Maxie} (así {P/Monad Eva} hace ataque dual con {P/Maxie}, no con {P/Akari})"
             },

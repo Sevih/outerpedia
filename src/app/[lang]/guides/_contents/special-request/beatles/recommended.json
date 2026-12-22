@@ -25,9 +25,9 @@
     "characters": ["Monad Eva", "Tio", "Astei", "Liselotte"],
     "reason": {
       "en": "{C/Healer} to keep the team alive.",
-      "jp": "チームを生存させる{E/Fire}ヒーラー。",
-      "kr": "팀을 생존시키는 {E/Fire} 힐러.",
-      "zh": "让队伍存活的{E/Fire}治疗者。",
+      "jp": "チームを生存させる{C/Healer}。",
+      "kr": "팀을 생존시키는 {C/Healer}.",
+      "zh": "让队伍存活的{C/Healer}。",
       "fr": "{C/Healer} pour maintenir l'équipe en vie.",
       "es": "{C/Healer} para mantener al equipo con vida."
     }

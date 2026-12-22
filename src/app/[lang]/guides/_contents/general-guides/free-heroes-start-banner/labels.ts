@@ -44,7 +44,7 @@ export const LABELS = {
 
   freeNote: {
     en: 'Guild Shop heroes take 5+ weeks to unlock. Prioritize getting them from the Custom Banner for early progression, then use Guild Shop for transcendence.',
-    jp: 'ギルドショップのキャラは入手に5週間以上かかる。序盤の進行を優先するならカスタムバナーで獲得し、ギルドショップは限界突破に使おう。',
+    jp: 'ギルドショップのキャラは入手に5週間以上かかる。序盤の進行を優先するならカスタムバナーで獲得し、ギルドショップは超越に使おう。',
     kr: '길드 상점 영웅은 획득에 5주 이상 소요됩니다. 초반 진행을 우선하려면 커스텀 배너에서 획득하고, 길드 상점은 초월에 사용하세요.',
     zh: '公会商店英雄需要5周以上才能解锁。优先从自选池获取以便早期推进，然后使用公会商店进行超越。',
     fr: 'Les Héros du Guild Shop prennent plus de 5 semaines à débloquer. Privilégiez leur obtention via la Custom Banner pour la progression précoce, puis utilisez le Guild Shop pour la transcendance.',
@@ -71,9 +71,9 @@ export const LABELS = {
 
   pullingDesc: {
     en: 'Focus on unlocking new characters — doppelgangers handle transcendence. New units join the custom pool ~3.5 months after release.',
-    jp: '新キャラの獲得を優先しよう — 限界突破はドッペルゲンガーで対応可能。新キャラはリリースから約3.5ヶ月後にカスタムプールに追加される。',
-    kr: '새 캐릭터 획득을 우선시하세요 — 초월은 도플갱어로 가능합니다. 신규 유닛은 출시 약 3.5개월 후 커스텀 풀에 추가됩니다.',
-    zh: '优先获取新角色 — 超越可以用分身处理。新角色在发布约3.5个月后加入自选池。',
+    jp: '新キャラの獲得を優先しよう — 超越は自己像幻視退治で対応可能。新キャラはリリースから約3.5ヶ月後にカスタムプールに追加される。',
+    kr: '새 캐릭터 획득을 우선시하세요 — 초월은 도플갱어 퇴치로 가능합니다. 신규 유닛은 출시 약 3.5개월 후 커스텀 풀에 추가됩니다.',
+    zh: '优先获取新角色 — 超越可以靠击退二重身完成。新角色在发布约3.5个月后加入自选池。',
     fr: 'Concentrez-vous sur le déblocage de nouveaux personnages : les doppelgangers gèrent la transcendance. Les nouvelles unités rejoignent le custom pool environ 3,5 mois après leur sortie.',
     es: 'Concéntrate en desbloquear nuevos personajes — los dobles se encargan de la trascendencia. Las nuevas unidades se unen al pool custom ~3.5 meses después de su lanzamiento.',
   },

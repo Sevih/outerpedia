@@ -14,9 +14,9 @@
     "characters": ["Viella", "Monad Eva", "Saeran"],
     "reason": {
       "en": "{C/Healer} options.",
-      "jp": "{B/BT_IMMUNE}を持つ{E/Earth} {C/Healer}。",
-      "kr": "{B/BT_IMMUNE}를 가진 {E/Earth} {C/Healer}.",
-      "zh": "拥有{B/BT_IMMUNE}的{E/Earth} {C/Healer}。",
+      "jp": "{C/Healer}の選択肢。",
+      "kr": "{C/Healer} 선택지.",
+      "zh": "{C/Healer}的选择。",
       "fr": "Options de {C/Healer}.",
       "es": "Opciones de {C/Healer}."
     }
