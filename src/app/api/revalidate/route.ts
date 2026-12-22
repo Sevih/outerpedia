@@ -70,8 +70,14 @@ export async function POST(request: Request): Promise<Response> {
   // Le bandeau d'événements est dans le layout, donc sur TOUTES les pages : on
   // ne les invalide que si un événement a commencé, fini ou passé un jalon
   // depuis la bascule précédente (25 h : une marge sur l'heure du cron).
-  const now = serverNow().getTime();
-  const banner = bannerChangedSince(await loadEvents(), now - BANNER_WINDOW_MS, now);
+  // Liste illisible : le bandeau attendra, les pages ci-dessus sont déjà invalidées.
+  let banner = false;
+  try {
+    const now = serverNow().getTime();
+    banner = bannerChangedSince(await loadEvents(), now - BANNER_WINDOW_MS, now);
+  } catch (err) {
+    console.error("[revalidate] bandeau d'événements non vérifié", err);
+  }
   if (banner) revalidatePath('/[lang]', 'layout');
   // Chauffe et purge Cloudflare APRÈS la réponse (R-293) : `revalidatePath` ne
   // fait que mettre l'invalidation en file, Next l'applique au retour du

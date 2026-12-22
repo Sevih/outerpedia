@@ -3,13 +3,14 @@
  * fois l'invalidation de `revalidatePath` appliquée par Next au retour du
  * handler ; jamais pendant.
  */
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const h = vi.hoisted(() => ({
   afterTasks: [] as (() => Promise<void>)[],
   refresh: vi.fn(),
   revalidatePath: vi.fn(),
   events: [] as object[],
+  loadEvents: vi.fn(),
 }));
 
 vi.mock('next/server', async (orig) => ({
@@ -26,9 +27,12 @@ vi.mock('@/lib/cdn-html', async (orig) => ({
 }));
 vi.mock('@/lib/data/events', async (orig) => ({
   ...(await orig<typeof import('@/lib/data/events')>()),
-  loadEvents: async () => h.events,
+  loadEvents: h.loadEvents,
 }));
 
+beforeEach(() => {
+  h.loadEvents.mockReset().mockImplementation(async () => h.events);
+});
 afterEach(() => {
   h.afterTasks.length = 0;
   h.events.length = 0;
@@ -67,6 +71,23 @@ describe('POST /api/revalidate', () => {
     expect(h.revalidatePath).toHaveBeenCalledWith('/[lang]', 'layout');
     await h.afterTasks[0]();
     expect(h.refresh.mock.calls[0][0]).toContain('/characters');
+  });
+
+  it('événements illisibles : la revalidation de la nuit passe quand même', async () => {
+    h.refresh.mockResolvedValue({ purged: true });
+    h.loadEvents.mockRejectedValue(new Error('R2'));
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+    const { POST } = await import('./route');
+    const res = await POST(
+      new Request('http://outerpedia:3000/api/revalidate', { method: 'POST' }),
+    );
+    expect(res.status).toBe(200);
+    expect(h.revalidatePath).toHaveBeenCalledWith('/[lang]/coupons', 'page');
+    expect(h.revalidatePath).not.toHaveBeenCalledWith('/[lang]', 'layout');
+    expect(error).toHaveBeenCalledOnce();
+    await h.afterTasks[0]();
+    expect(h.refresh).toHaveBeenCalledWith(['/', '/tierlist', '/tierlistpve', '/tierlistpvp']);
   });
 
   it('un échec de purge part aux journaux', async () => {
