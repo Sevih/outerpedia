@@ -23,8 +23,8 @@ import { getGameVersion } from '@/lib/data/game-version';
  * (Discord/GitHub/…) : react-icons, inchangé.
  */
 
-/** Les 6 outils mis en avant (inchangés ; libellés `tools.*` pré-seedés). */
-const FEATURED_TOOLS = [
+/** Les 6 outils mis en avant, à leur propre adresse (routeur à plat ; libellés `tools.*` pré-seedés). */
+export const FEATURED_TOOLS = [
   'most-used-units',
   'tierlistpve',
   'tierlistpvp',
@@ -67,7 +67,7 @@ function buildColumns(lang: Lang, t: TFunction): Array<{ title: string; links: F
       title: t('footer.col.tools'),
       links: FEATURED_TOOLS.map((slug) => ({
         label: t(`tools.${slug}` as TranslationKey),
-        href: localePath(lang, `/tools#${slug}`),
+        href: localePath(lang, `/${slug}`),
       })),
     },
     {
