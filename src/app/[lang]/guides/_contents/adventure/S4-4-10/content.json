@@ -36,9 +36,74 @@
       "en": "At 50% Health she enrages for 3 turns, then hits your whole team and permanently reduces the damage she takes: finish her or break her before that.",
       "jp": "HP50%以下で3ターンの間狂暴化し、終了時に全体攻撃を行って、被ダメージ減少を永続的に得ます。その前に倒すかブレイクしましょう。",
       "kr": "체력 50% 이하에서 3턴 동안 광폭화한 뒤, 아군 전체를 공격하고 받는 피해 감소를 영구적으로 얻습니다. 그 전에 처치하거나 브레이크하세요.",
-      "zh": "生命值降至50%时狂暴化3回合，结束后攻击我方全体并永久降低自身受到的伤害：请在此之前将其击败或击破。",
+      "zh": "生命值降至50%时狂暴化3回合，结束后攻击我方全体并永久降低自身受到的伤害：请在此之前将其击败或使其力竭。",
       "fr": "À 50% de PV, elle s'enrage pendant 3 tours, puis frappe toute votre équipe et réduit définitivement les dégâts qu'elle subit : tuez-la ou breakez-la avant.",
       "es": "Al 50% de Vida se enfurece durante 3 turnos; después golpea a todo tu equipo y reduce para siempre el daño que recibe: derrótalo o rómpelo antes."
+    },
+    {
+      "en": "Bring a full {E/Fire} team, healer included, and leave AoE skills unused: one careless AoE gives her {B/BT_BARRIER}, and that buff also lets her S3 detonate {D/BT_DOT_POISON}.",
+      "jp": "ヒーラーも含めて{E/Fire}で統一し、全体攻撃スキルは使わないようにしましょう。うっかり全体攻撃を当てると{B/BT_BARRIER}を与え、その強化効果でS3が{D/BT_DOT_POISON}を起爆します。",
+      "kr": "힐러까지 {E/Fire}로 통일하고 광역 스킬은 사용하지 마세요. 무심코 쓴 광역 공격이 {B/BT_BARRIER}을 주고, 그 강화 효과로 S3가 {D/BT_DOT_POISON}을 폭발시킵니다.",
+      "zh": "请连同治疗在内组成全{E/Fire}队伍，并避免使用群攻技能：一次疏忽的群攻就会让她获得{B/BT_BARRIER}，而该增益又会使她的S3引爆{D/BT_DOT_POISON}。",
+      "fr": "Prenez une équipe entièrement {E/Fire}, Healer compris, et n'utilisez pas vos skills AoE : une seule AoE lui donne {B/BT_BARRIER}, et ce buff permet aussi à son S3 de faire exploser {D/BT_DOT_POISON}.",
+      "es": "Lleva un equipo completo de {E/Fire}, Healer incluido, y no uses habilidades AoE: una sola le da {B/BT_BARRIER}, y ese buff también permite que su S3 detone {D/BT_DOT_POISON}."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Valentine"],
+      "reason": {
+        "en": "The best {E/Fire} support: her {SK/Valentine|S2} raises Critical Hit Chance and Critical Damage for the team, and Attack for {E/Fire} allies. Avoid her {SK/Valentine|S3}, which is AoE.",
+        "jp": "最高の{E/Fire}サポート。{SK/Valentine|S2}で味方全体の会心率と会心ダメージ、{E/Fire}の味方の攻撃力を上げます。全体攻撃の{SK/Valentine|S3}は避けましょう。",
+        "kr": "최고의 {E/Fire} 서포터. {SK/Valentine|S2}로 아군 전체의 치명 확률과 치명 피해, {E/Fire} 아군의 공격력을 올립니다. 광역인 {SK/Valentine|S3}는 피하세요.",
+        "zh": "最佳{E/Fire}辅助：{SK/Valentine|S2}提高全队暴击率与暴击伤害，并提高{E/Fire}队友的攻击力。请避免使用群攻的{SK/Valentine|S3}。",
+        "fr": "Le meilleur support {E/Fire} : son {SK/Valentine|S2} augmente les chances et les dégâts critiques de l'équipe, et l'Attaque des alliés {E/Fire}. Évitez son {SK/Valentine|S3}, qui est une AoE.",
+        "es": "El mejor soporte {E/Fire}: su {SK/Valentine|S2} aumenta la probabilidad y el daño críticos del equipo, y el Ataque de los aliados {E/Fire}. Evita su {SK/Valentine|S3}, que es AoE."
+      }
+    },
+    {
+      "characters": ["Titia"],
+      "reason": {
+        "en": "{E/Fire} DPS with only single-target skills: she inflicts {D/BT_STAT|ST_DEF}, gives Penetration to the team and, with 4 {E/Fire} heroes, shortens everyone's cooldowns.",
+        "jp": "単体攻撃スキルのみの{E/Fire}DPS。{D/BT_STAT|ST_DEF}を付与し、味方全体の貫通力を上げ、{E/Fire}4人編成なら全員のスキルターンも短縮します。",
+        "kr": "단일 공격 스킬만 가진 {E/Fire} 딜러. {D/BT_STAT|ST_DEF}를 부여하고 아군 전체의 관통력을 올리며, {E/Fire} 4인 편성 시 전원의 쿨타임을 줄입니다.",
+        "zh": "技能全为单体的{E/Fire}输出：施加{D/BT_STAT|ST_DEF}，提高全队穿透力，队伍有4名{E/Fire}英雄时还能缩短全员冷却。",
+        "fr": "DPS {E/Fire} aux skills uniquement mono-cible : elle inflige {D/BT_STAT|ST_DEF}, donne de la Pénétration à l'équipe et, avec 4 Héros {E/Fire}, réduit les cooldowns de tous.",
+        "es": "DPS {E/Fire} con habilidades solo de objetivo único: inflige {D/BT_STAT|ST_DEF}, da Penetración al equipo y, con 4 héroes {E/Fire}, reduce los cooldowns de todos."
+      }
+    },
+    {
+      "characters": ["Aer"],
+      "reason": {
+        "en": "Single-target {E/Fire} DPS: her {SK/Aer|S2} removes all of the boss's buffs, and her {SK/Aer|S3} deals more damage to {E/Earth} bosses.",
+        "jp": "単体{E/Fire}DPS。{SK/Aer|S2}でボスの強化効果をすべて解除し、{SK/Aer|S3}は{E/Earth}ボスへのダメージが上がります。",
+        "kr": "단일 {E/Fire} 딜러. {SK/Aer|S2}로 보스의 강화 효과를 모두 해제하고, {SK/Aer|S3}는 {E/Earth} 보스에게 더 큰 피해를 줍니다.",
+        "zh": "单体{E/Fire}输出：{SK/Aer|S2}移除Boss的所有增益，{SK/Aer|S3}对{E/Earth}Boss伤害更高。",
+        "fr": "DPS {E/Fire} mono-cible : le {SK/Aer|S2} retire tous les buffs du Boss, et le {SK/Aer|S3} inflige plus de dégâts aux Boss {E/Earth}.",
+        "es": "DPS {E/Fire} de objetivo único: {SK/Aer|S2} elimina todos los buffs del jefe y {SK/Aer|S3} hace más daño a los jefes {E/Earth}."
+      }
+    },
+    {
+      "characters": ["Midnight Rush Skadi", "Eris", "Kanon"],
+      "reason": {
+        "en": "Other single-target {E/Fire} DPS options. With {P/Midnight Rush Skadi}, avoid {SK/Midnight Rush Skadi|S2}, which is AoE.",
+        "jp": "その他の単体{E/Fire}DPS。{P/Midnight Rush Skadi}は全体攻撃の{SK/Midnight Rush Skadi|S2}を避けましょう。",
+        "kr": "그 외 단일 {E/Fire} 딜러 옵션. {P/Midnight Rush Skadi}는 광역인 {SK/Midnight Rush Skadi|S2}를 피하세요.",
+        "zh": "其他单体{E/Fire}输出选择。使用{P/Midnight Rush Skadi}时请避免群攻的{SK/Midnight Rush Skadi|S2}。",
+        "fr": "Autres options de DPS {E/Fire} mono-cible. Avec {P/Midnight Rush Skadi}, évitez {SK/Midnight Rush Skadi|S2}, qui est une AoE.",
+        "es": "Otras opciones de DPS {E/Fire} de objetivo único. Con {P/Midnight Rush Skadi}, evita {SK/Midnight Rush Skadi|S2}, que es AoE."
+      }
+    },
+    {
+      "characters": ["Astei", "Tio", "Liselotte"],
+      "reason": {
+        "en": "{E/Fire} {C/Healer} options that never attack with an AoE: {P/Astei} grants {B/BT_IMMUNE} against {D/BT_DOT_POISON}, {P/Tio} and {P/Liselotte} bring {B/BT_REMOVE_DEBUFF}.",
+        "jp": "全体攻撃を行わない{E/Fire}{C/Healer}。{P/Astei}は{D/BT_DOT_POISON}を防ぐ{B/BT_IMMUNE}、{P/Tio}と{P/Liselotte}は{B/BT_REMOVE_DEBUFF}を持ちます。",
+        "kr": "광역 공격을 하지 않는 {E/Fire} {C/Healer} 옵션. {P/Astei}는 {D/BT_DOT_POISON}을 막는 {B/BT_IMMUNE}, {P/Tio}와 {P/Liselotte}는 {B/BT_REMOVE_DEBUFF}를 제공합니다.",
+        "zh": "不会进行群攻的{E/Fire}{C/Healer}选择：{P/Astei}提供可抵挡{D/BT_DOT_POISON}的{B/BT_IMMUNE}，{P/Tio}和{P/Liselotte}提供{B/BT_REMOVE_DEBUFF}。",
+        "fr": "Options {C/Healer} {E/Fire} qui n'attaquent jamais en AoE : {P/Astei} donne {B/BT_IMMUNE} contre {D/BT_DOT_POISON}, {P/Tio} et {P/Liselotte} apportent {B/BT_REMOVE_DEBUFF}.",
+        "es": "Opciones de {C/Healer} {E/Fire} que nunca atacan con AoE: {P/Astei} otorga {B/BT_IMMUNE} contra {D/BT_DOT_POISON}; {P/Tio} y {P/Liselotte} aportan {B/BT_REMOVE_DEBUFF}."
+      }
     }
   ]
 }

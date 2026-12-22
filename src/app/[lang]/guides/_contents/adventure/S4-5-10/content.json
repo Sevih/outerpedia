@@ -25,10 +25,18 @@
       "es": "En Difícil, tras cada una de sus acciones, los objetivos con {D/BT_DOT_CURSE} o {D/BT_GOLDEN_CURSE} reciben también {D/BT_DOT_BLEED} durante 4 turnos, que no se puede disipar: evita primero las maldiciones."
     },
     {
+      "en": "What loses the fight is a team covered in debuffs: she hits harder and acts more often. Renew {B/BT_IMMUNE} before it runs out, and keep {B/BT_REMOVE_DEBUFF} ready for what gets through.",
+      "jp": "敗因になるのは弱体効果の溜めすぎです。与ダメージも行動回数も増えます。{B/BT_IMMUNE}は切れる前に更新し、漏れた分は{B/BT_REMOVE_DEBUFF}で対処しましょう。",
+      "kr": "패배의 원인은 아군에게 쌓인 약화 효과입니다. 피해도 행동 횟수도 늘어납니다. {B/BT_IMMUNE}은 끝나기 전에 갱신하고, 놓친 것은 {B/BT_REMOVE_DEBUFF}로 처리하세요.",
+      "zh": "落败的原因是队伍积累了大量减益：她伤害更高，行动更频繁。请在{B/BT_IMMUNE}结束前续上，并备好{B/BT_REMOVE_DEBUFF}处理漏网的减益。",
+      "fr": "Ce qui fait perdre, c'est une équipe couverte de debuffs : elle frappe plus fort et joue plus souvent. Renouvelez {B/BT_IMMUNE} avant la fin, et gardez {B/BT_REMOVE_DEBUFF} pour ce qui passe.",
+      "es": "Lo que hace perder es un equipo lleno de debuffs: golpea más fuerte y actúa más a menudo. Renueva {B/BT_IMMUNE} antes de que se acabe y reserva {B/BT_REMOVE_DEBUFF} para lo que se cuele."
+    },
+    {
       "en": "Heroes without elemental advantage deal 50% less Weakness Gauge damage to her: {E/Light} heroes break her faster.",
       "jp": "属性相性が互角のヒーローから受けるWGダメージは50%減少します。{E/Light}ヒーローならブレイクが早くなります。",
       "kr": "속성 상성이 동등한 영웅에게 받는 WG 피해가 50% 감소합니다. {E/Light} 영웅이라면 더 빨리 브레이크할 수 있습니다.",
-      "zh": "属性克制关系为中立的英雄对她造成的WG伤害降低50%：{E/Light}英雄能更快击破她。",
+      "zh": "属性克制关系为中立的英雄对她造成的WG伤害降低50%：{E/Light}英雄能更快使她力竭。",
       "fr": "Les Héros sans avantage élémentaire lui infligent 50% de dégâts de jauge de faiblesse en moins : les Héros {E/Light} la break plus vite.",
       "es": "Los héroes sin ventaja elemental le hacen un 50% menos de daño al medidor de debilidad: los héroes {E/Light} la rompen más rápido."
     },
@@ -39,6 +47,74 @@
       "zh": "她每4回合狂暴化一次，持续3回合，期间攻击力提高、受到的伤害降低。",
       "fr": "Elle s'enrage tous les 4 tours, pendant 3 tours : plus d'Attaque et moins de dégâts subis.",
       "es": "Se enfurece cada 4 turnos, durante 3 turnos, con más Ataque y menos daño recibido."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Dianne"],
+      "reason": {
+        "en": "The best {C/Healer} here: her {SK/Dianne|S3} removes all debuffs and grants {B/BT_IMMUNE} for 3 turns, and she is {E/Light}.",
+        "jp": "最適な{C/Healer}。{SK/Dianne|S3}で弱体効果をすべて解除し、{B/BT_IMMUNE}を3ターン付与します。しかも{E/Light}属性です。",
+        "kr": "최적의 {C/Healer}. {SK/Dianne|S3}로 약화 효과를 모두 해제하고 {B/BT_IMMUNE}을 3턴 부여하며, {E/Light} 속성입니다.",
+        "zh": "最佳{C/Healer}：{SK/Dianne|S3}解除所有减益并赋予3回合{B/BT_IMMUNE}，且为{E/Light}属性。",
+        "fr": "La meilleure {C/Healer} ici : son {SK/Dianne|S3} retire tous les debuffs et donne {B/BT_IMMUNE} pendant 3 tours, et elle est {E/Light}.",
+        "es": "La mejor {C/Healer} aquí: su {SK/Dianne|S3} elimina todos los debuffs y otorga {B/BT_IMMUNE} durante 3 turnos, y es {E/Light}."
+      }
+    },
+    {
+      "characters": ["Monad Eva"],
+      "reason": {
+        "en": "{E/Light} {C/Healer}: each time an ally receives a debuff, she shortens all of the team's debuffs by 1 turn. As Chain Starter, she also removes 5 Weakness Gauge points.",
+        "jp": "{E/Light}{C/Healer}。味方が弱体効果を受けるたび、全員の弱体効果を1ターン短縮します。チェーンスターターでWGを5減らすこともできます。",
+        "kr": "{E/Light} {C/Healer}. 아군이 약화 효과를 받을 때마다 전원의 약화 효과를 1턴 줄입니다. 체인 스타터로 WG를 5 감소시키기도 합니다.",
+        "zh": "{E/Light}{C/Healer}：每当队友受到减益，便使全队减益缩短1回合。作为连携起始还能减少5点WG。",
+        "fr": "{C/Healer} {E/Light} : chaque fois qu'un allié reçoit un debuff, elle réduit d'1 tour tous ceux de l'équipe. En Chain Starter, elle retire aussi 5 points de jauge de faiblesse.",
+        "es": "{C/Healer} {E/Light}: cada vez que un aliado recibe un debuff, acorta 1 turno todos los del equipo. Como Chain Starter, también quita 5 puntos del medidor de debilidad."
+      }
+    },
+    {
+      "characters": ["Viella", "Nella", "Faenan"],
+      "reason": {
+        "en": "Other {B/BT_IMMUNE} options. {P/Viella} also brings {B/BT_REMOVE_DEBUFF}.",
+        "jp": "その他の{B/BT_IMMUNE}役。{P/Viella}は{B/BT_REMOVE_DEBUFF}も持ちます。",
+        "kr": "그 외 {B/BT_IMMUNE} 옵션. {P/Viella}는 {B/BT_REMOVE_DEBUFF}도 제공합니다.",
+        "zh": "其他{B/BT_IMMUNE}选择。{P/Viella}还提供{B/BT_REMOVE_DEBUFF}。",
+        "fr": "Autres options pour {B/BT_IMMUNE}. {P/Viella} apporte aussi {B/BT_REMOVE_DEBUFF}.",
+        "es": "Otras opciones de {B/BT_IMMUNE}. {P/Viella} también aporta {B/BT_REMOVE_DEBUFF}."
+      }
+    },
+    {
+      "characters": ["Demiurge Lambda"],
+      "reason": {
+        "en": "{E/Light} DPS made for this fight: counterattacks when hit by the boss's many AoE attacks, and takes 50% less damage over time, {D/BT_DOT_CURSE} and {D/BT_DOT_BLEED} included.",
+        "jp": "この戦闘に最適な{E/Light}DPS。ボスの多彩な全体攻撃を受けるたびに反撃し、{D/BT_DOT_CURSE}や{D/BT_DOT_BLEED}などの継続ダメージを50%軽減します。",
+        "kr": "이 전투에 최적인 {E/Light} 딜러. 보스의 잦은 광역 공격을 받을 때마다 반격하고, {D/BT_DOT_CURSE}와 {D/BT_DOT_BLEED} 등 지속 피해를 50% 줄입니다.",
+        "zh": "为这场战斗量身打造的{E/Light}输出：受到Boss频繁的群攻时会反击，并使{D/BT_DOT_CURSE}、{D/BT_DOT_BLEED}等持续伤害降低50%。",
+        "fr": "DPS {E/Light} idéal pour ce combat : riposte aux nombreuses AoE du Boss et subit 50% de dégâts sur la durée en moins, {D/BT_DOT_CURSE} et {D/BT_DOT_BLEED} compris.",
+        "es": "DPS {E/Light} ideal para este combate: responde a los numerosos ataques AoE del jefe y recibe un 50% menos de daño continuo, {D/BT_DOT_CURSE} y {D/BT_DOT_BLEED} incluidos."
+      }
+    },
+    {
+      "characters": ["Mystic Sage Ame"],
+      "reason": {
+        "en": "{E/Light} DPS and the best pick to Break her: {SK/Mystic Sage Ame|S2} and her Chain Finish remove a lot of Weakness Gauge.",
+        "jp": "{E/Light}DPSで、ブレイクに最適。{SK/Mystic Sage Ame|S2}とチェーンフィニッシュでWGを大きく減らします。",
+        "kr": "{E/Light} 딜러이자 브레이크에 최적. {SK/Mystic Sage Ame|S2}와 체인 피니시로 WG를 크게 감소시킵니다.",
+        "zh": "{E/Light}输出，也是使她力竭的最佳人选：{SK/Mystic Sage Ame|S2}与连携终结能大量减少WG。",
+        "fr": "DPS {E/Light} et le meilleur choix pour la break : {SK/Mystic Sage Ame|S2} et son Chain Finish retirent beaucoup de jauge de faiblesse.",
+        "es": "DPS {E/Light} y la mejor elección para romperla: {SK/Mystic Sage Ame|S2} y su Chain Finish quitan mucho medidor de debilidad."
+      }
+    },
+    {
+      "characters": ["Demiurge Luna", "Drakhan", "Regina"],
+      "reason": {
+        "en": "Other {E/Light} DPS options.",
+        "jp": "その他の{E/Light}DPS。",
+        "kr": "그 외 {E/Light} 딜러 옵션.",
+        "zh": "其他{E/Light}输出选择。",
+        "fr": "Autres options de DPS {E/Light}.",
+        "es": "Otras opciones de DPS {E/Light}."
+      }
     }
   ]
 }

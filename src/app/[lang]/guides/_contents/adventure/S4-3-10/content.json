@@ -17,12 +17,20 @@
       "es": "Mantén siempre un debuff sobre ella. {D/BT_DOT_CURSE} es el mejor: recibe un 50% más de daño de él y, sin él, sus cooldowns bajan 1 turno cada vez que uno de tus héroes termina su acción."
     },
     {
-      "en": "Break or kill her before her enrage ends.",
-      "jp": "狂暴化が終わる前にブレイクするか倒しきりましょう。",
-      "kr": "광폭화가 끝나기 전에 브레이크하거나 처치하세요.",
-      "zh": "请在狂暴化结束前将她击破或击败。",
-      "fr": "Breakez-la ou tuez-la avant la fin de son enrage.",
-      "es": "Rómpela o derrótala antes de que termine su furia."
+      "en": "What loses the fight is the end of her enrage: it kills your whole team instantly. Save your Skill Chain and your strongest Weakness Gauge damage for the enrage, and Break her before it ends.",
+      "jp": "敗因になるのは狂暴化の終了です。味方全体が即死します。チェーンスキルとWGダメージの高いスキルを狂暴化中まで温存し、終了前にブレイクしましょう。",
+      "kr": "패배의 원인은 광폭화의 종료입니다. 아군 전체가 즉사합니다. 스킬 체인과 WG 피해가 높은 스킬을 광폭화까지 아껴 두고, 끝나기 전에 브레이크하세요.",
+      "zh": "落败的原因是狂暴化结束：我方全体会即死。请将连携技能和高WG伤害技能留到狂暴化期间，并在结束前使她力竭。",
+      "fr": "Ce qui fait perdre, c'est la fin de son enrage : elle tue instantanément toute l'équipe. Gardez votre Skill Chain et vos plus gros dégâts de jauge de faiblesse pour l'enrage, et breakez-la avant la fin.",
+      "es": "Lo que hace perder es el final de su furia: mata al instante a todo el equipo. Guarda tu Skill Chain y tu mayor daño al medidor de debilidad para la furia, y rómpela antes de que termine."
+    },
+    {
+      "en": "Check that she still has a debuff before you spend your Weakness Gauge damage: without one, it does nothing.",
+      "jp": "WGダメージを使う前に、弱体効果が残っているか確認しましょう。1つもなければ無効になります。",
+      "kr": "WG 피해를 쓰기 전에 약화 효과가 남아 있는지 확인하세요. 하나도 없으면 무효가 됩니다.",
+      "zh": "使用WG伤害前，请确认她身上仍有减益：没有减益时完全无效。",
+      "fr": "Vérifiez qu'elle a encore un debuff avant de lancer vos dégâts de jauge de faiblesse : sans debuff, ils ne font rien.",
+      "es": "Comprueba que aún tiene un debuff antes de gastar tu daño al medidor de debilidad: sin ninguno, no hace nada."
     },
     {
       "en": "Her S2 removes all your buffs and inflicts {D/BT_AGGRO} for 3 turns. If it lands as a critical hit, she also clears her own debuffs.",
@@ -47,6 +55,82 @@
       "zh": "固定伤害上限为100,000。",
       "fr": "Les dégâts fixes qu'elle subit sont plafonnés à 100 000.",
       "es": "El daño fijo que recibe tiene un límite de 100.000."
+    },
+    {
+      "en": "She is an Irregular: heroes with bonuses against Irregular Monsters do much better here.",
+      "jp": "彼女はイレギュラーです。イレギュラーモンスターへの特効を持つヒーローが活躍します。",
+      "kr": "이레귤러이므로, 이레귤러 몬스터에게 추가 효과가 있는 영웅이 큰 힘을 발휘합니다.",
+      "zh": "她属于异型怪：对异型怪有加成的英雄表现更好。",
+      "fr": "C'est une Irregular : les Héros qui ont des bonus contre les Irregular sont bien plus efficaces ici.",
+      "es": "Es una Irregular: los héroes con bonificaciones contra Irregulars rinden mucho mejor aquí."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Kitsune of Eternity Tamamo-no-Mae"],
+      "reason": {
+        "en": "The best {D/BT_DOT_CURSE} source: she applies it from the start of the battle and with almost every skill, in several stacks, and it is irremovable.",
+        "jp": "最高の{D/BT_DOT_CURSE}役。戦闘開始時から、ほぼすべてのスキルで複数付与でき、しかも解除不可です。",
+        "kr": "최고의 {D/BT_DOT_CURSE} 담당. 전투 시작부터 거의 모든 스킬로 여러 중첩을 부여하며, 해제 불가입니다.",
+        "zh": "最佳{D/BT_DOT_CURSE}来源：战斗开始时及几乎所有技能都能施加多层，且无法解除。",
+        "fr": "La meilleure source de {D/BT_DOT_CURSE} : elle l'applique dès le début du combat et avec presque tous ses skills, en plusieurs stacks, et il est impossible à retirer.",
+        "es": "La mejor fuente de {D/BT_DOT_CURSE}: lo aplica desde el inicio del combate y con casi todas sus habilidades, en varias acumulaciones, y no se puede eliminar."
+      }
+    },
+    {
+      "characters": ["Drakhan", "Marian"],
+      "reason": {
+        "en": "Other {D/BT_DOT_CURSE} options. {P/Drakhan} is {E/Light}, ignores Resilience and hits harder for each debuff on the boss.",
+        "jp": "その他の{D/BT_DOT_CURSE}役。{P/Drakhan}は{E/Light}属性で、効果抵抗を無視し、ボスの弱体効果が多いほど与ダメージが上がります。",
+        "kr": "그 외 {D/BT_DOT_CURSE} 옵션. {P/Drakhan}은 {E/Light} 속성이며 효과 저항을 무시하고, 보스의 약화 효과가 많을수록 피해가 증가합니다.",
+        "zh": "其他{D/BT_DOT_CURSE}选择。{P/Drakhan}为{E/Light}属性，无视效果抵抗，Boss的减益越多伤害越高。",
+        "fr": "Autres options pour {D/BT_DOT_CURSE}. {P/Drakhan} est {E/Light}, ignore la Résilience et frappe plus fort pour chaque debuff sur le Boss.",
+        "es": "Otras opciones de {D/BT_DOT_CURSE}. {P/Drakhan} es {E/Light}, ignora la Resiliencia y golpea más fuerte por cada debuff del jefe."
+      }
+    },
+    {
+      "characters": ["Mystic Sage Ame"],
+      "reason": {
+        "en": "{E/Light} DPS and the best pick for the Break: her {SK/Mystic Sage Ame|S2} removes 3 Weakness Gauge points and her Chain Finish 5 more.",
+        "jp": "{E/Light}DPSで、ブレイクに最適。{SK/Mystic Sage Ame|S2}でWGを3、チェーンフィニッシュでさらに5減らします。",
+        "kr": "{E/Light} 딜러이자 브레이크에 최적. {SK/Mystic Sage Ame|S2}로 WG를 3, 체인 피니시로 5를 더 감소시킵니다.",
+        "zh": "{E/Light}输出，也是打力竭的最佳人选：{SK/Mystic Sage Ame|S2}减少3点WG，连携终结再减少5点。",
+        "fr": "DPS {E/Light} et le meilleur choix pour le Break : son {SK/Mystic Sage Ame|S2} retire 3 points de jauge de faiblesse et son Chain Finish 5 de plus.",
+        "es": "DPS {E/Light} y la mejor elección para el Break: su {SK/Mystic Sage Ame|S2} quita 3 puntos del medidor de debilidad y su Chain Finish otros 5."
+      }
+    },
+    {
+      "characters": ["Eris", "Midnight Rush Skadi", "Rey", "Caren"],
+      "reason": {
+        "en": "DPS with bonuses against Irregular Monsters. {P/Eris} also brings {D/BT_DOT_BURN}, {D/BT_DOT_BLEED} and 5 extra Weakness Gauge damage as Chain Starter.",
+        "jp": "イレギュラーモンスターに特効を持つDPS。{P/Eris}は{D/BT_DOT_BURN}、{D/BT_DOT_BLEED}に加え、チェーンスターターでWGを追加で5減らします。",
+        "kr": "이레귤러 몬스터에게 추가 효과가 있는 딜러. {P/Eris}는 {D/BT_DOT_BURN}, {D/BT_DOT_BLEED}과 함께 체인 스타터로 WG를 추가로 5 감소시킵니다.",
+        "zh": "对异型怪有加成的输出。{P/Eris}还能施加{D/BT_DOT_BURN}和{D/BT_DOT_BLEED}，并以连携起始额外减少5点WG。",
+        "fr": "DPS avec des bonus contre les Irregular. {P/Eris} apporte aussi {D/BT_DOT_BURN}, {D/BT_DOT_BLEED} et 5 dégâts de jauge de faiblesse en plus en Chain Starter.",
+        "es": "DPS con bonificaciones contra Irregulars. {P/Eris} también aporta {D/BT_DOT_BURN}, {D/BT_DOT_BLEED} y 5 de daño extra al medidor de debilidad como Chain Starter."
+      }
+    },
+    {
+      "characters": ["Skadi"],
+      "reason": {
+        "en": "{E/Light} support: against Irregular Monsters, her {SK/Skadi|S2} inflicts {D/BT_STAT|ST_DEF} through Resilience and immunity, which also keeps a debuff on the boss.",
+        "jp": "{E/Light}サポート。イレギュラーモンスターに対し、{SK/Skadi|S2}が効果抵抗と免疫を無視して{D/BT_STAT|ST_DEF}を付与し、弱体効果の維持にも役立ちます。",
+        "kr": "{E/Light} 서포터. 이레귤러 몬스터에게 {SK/Skadi|S2}가 효과 저항과 면역을 무시하고 {D/BT_STAT|ST_DEF}를 부여하여 약화 효과 유지에도 도움이 됩니다.",
+        "zh": "{E/Light}辅助：对异型怪时，{SK/Skadi|S2}无视效果抵抗与免疫施加{D/BT_STAT|ST_DEF}，也有助于维持减益。",
+        "fr": "Support {E/Light} : contre les Irregular, son {SK/Skadi|S2} inflige {D/BT_STAT|ST_DEF} malgré la Résilience et l'immunité, ce qui garde aussi un debuff sur le Boss.",
+        "es": "Soporte {E/Light}: contra Irregulars, su {SK/Skadi|S2} inflige {D/BT_STAT|ST_DEF} pese a la Resiliencia y la inmunidad, lo que además mantiene un debuff en el jefe."
+      }
+    },
+    {
+      "characters": ["Monad Eva", "Dianne"],
+      "reason": {
+        "en": "{E/Light} {C/Healer} options to deal with {D/BT_AGGRO}. {P/Monad Eva} also takes 5 Weakness Gauge points as Chain Starter.",
+        "jp": "{D/BT_AGGRO}に対処できる{E/Light}{C/Healer}。{P/Monad Eva}はチェーンスターターでWGを5減らします。",
+        "kr": "{D/BT_AGGRO}에 대처할 수 있는 {E/Light} {C/Healer} 옵션. {P/Monad Eva}는 체인 스타터로 WG를 5 감소시킵니다.",
+        "zh": "能应对{D/BT_AGGRO}的{E/Light}{C/Healer}选择。{P/Monad Eva}还能以连携起始减少5点WG。",
+        "fr": "Options {C/Healer} {E/Light} contre {D/BT_AGGRO}. {P/Monad Eva} retire aussi 5 points de jauge de faiblesse en Chain Starter.",
+        "es": "Opciones de {C/Healer} {E/Light} contra {D/BT_AGGRO}. {P/Monad Eva} también quita 5 puntos del medidor de debilidad como Chain Starter."
+      }
     }
   ]
 }
