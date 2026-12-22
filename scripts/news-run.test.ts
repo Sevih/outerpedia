@@ -34,6 +34,18 @@ describe('mergePosts', () => {
     expect(out).toContainEqual(post(3, 'en'));
   });
 
+  it('garde l’ordre d’origine, quelle que soit la langue en échec (R-294)', () => {
+    const original = [post(1, 'en'), post(2, 'kr'), post(3, 'jp'), post(4, 'en'), post(5, 'kr')];
+    for (const failed of [[], ['en'], ['kr'], ['jp'], ['en', 'kr', 'jp']])
+      expect(mergePosts(original, original, [], new Set(failed))).toEqual(original);
+    // Un post réédité garde sa place, un nouveau vient à la fin.
+    expect(
+      mergePosts(original, original, [post(2, 'kr', 'édité'), post(6, 'kr')], new Set(['en'])).map(
+        (p) => p.id,
+      ),
+    ).toEqual([1, 2, 3, 4, 5, 6]);
+  });
+
   it('--force-since : rend à la langue en échec les posts retirés, pas aux autres', () => {
     const original = [post(1, 'en'), post(2, 'jp')];
     expect(mergePosts(original, [], [], new Set(['jp']))).toEqual([post(2, 'jp')]);

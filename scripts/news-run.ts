@@ -30,6 +30,8 @@ export async function runLanguages<T>(
  * tour (`original`) : écrire une pagination coupée avancerait son ancre et les
  * posts des pages manquantes ne seraient plus jamais demandés ; et
  * `--force-since` a retiré de `base` des posts qui n'ont pas été relus.
+ * L'ordre d'`original` est gardé : le tri par date est stable, un autre ordre
+ * réécrirait presque tout `posts.json` sans contenu nouveau (R-294).
  */
 export function mergePosts<P extends { id: number; lang: string }>(
   original: readonly P[],
@@ -38,8 +40,8 @@ export function mergePosts<P extends { id: number; lang: string }>(
   failedLangs: ReadonlySet<string>,
 ): P[] {
   const byId = new Map<number, P>();
-  for (const p of base) if (!failedLangs.has(p.lang)) byId.set(p.id, p);
-  for (const p of original) if (failedLangs.has(p.lang)) byId.set(p.id, p);
+  const kept = new Set(base.map((p) => p.id));
+  for (const p of original) if (failedLangs.has(p.lang) || kept.has(p.id)) byId.set(p.id, p);
   for (const p of scraped) byId.set(p.id, p);
   return [...byId.values()];
 }
