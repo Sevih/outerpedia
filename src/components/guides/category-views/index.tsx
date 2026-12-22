@@ -17,6 +17,7 @@ import DefaultGrid from './DefaultGrid';
 import AdventureSeasons from './AdventureSeasons';
 import AdventureLicense from './AdventureLicense';
 import BannerGrid from './BannerGrid';
+import { WorldBossInfo } from './WorldBossInfo';
 import IrregularChaseMap from './IrregularChaseMap';
 import TieredList from './TieredList';
 import SingularityRotation from './SingularityRotation';
@@ -36,13 +37,21 @@ export default function CategoryView(props: CategoryViewProps) {
     case 'dimensional-singularity':
       return <SingularityRotation {...props} />;
 
-    // Modes à bannière : une seule vue, trois catégories. Il y avait TROIS
+    // Modes à bannière : une seule vue, trois catégories (`world-boss` plus bas). Il y avait TROIS
     // fichiers strictement identiques (GuildRaidList / WorldBossList /
     // JointChallengeList).
     case 'guild-raid':
-    case 'world-boss':
     case 'joint-challenge':
       return <BannerGrid {...props} />;
+
+    // La même, avec le mode expliqué sous la grille (sevih, 22/12).
+    case 'world-boss':
+      return (
+        <div className="space-y-6">
+          <BannerGrid {...props} />
+          <WorldBossInfo lang={props.lang} />
+        </div>
+      );
 
     // L'histoire : une section par saison (meta.order = saison × 100 + épisode),
     // une carte par stage guidé — les boss restent derrière un toggle spoiler.
