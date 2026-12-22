@@ -1,4 +1,4 @@
-// CBuff$$OnCreate — client Steam 1.4.23 (Assembly-CSharp.dll, Mono)
+// CBuff$$OnCreate — client Steam 1.4.24 (Assembly-CSharp.dll, Mono)
 // Régénéré par `pnpm datagen:extract-cs` — NE PAS ÉDITER. Source : CBuff.cs.
 
 	public bool OnCreate()
@@ -25,7 +25,7 @@
 					num = CCommonDefine.MulPermille(num, 1000 - CDungeonScene.Instance.PvpHealReduceRate);
 				}
 			}
-			num = Owner.AddHP(num, _bHeal: true);
+			num = ApplyHeal(num);
 			Owner.SkillRecord.Heal += num;
 			Owner.GetTeam().AddTotalHeal(Caster.UID, num);
 			CDungeonScene.Instance.Hud.PlayHudTextDamage(num, _IsHeal: true, _IsCritical: false, ((Component)Owner).transform, _IsBreak: false);
@@ -44,7 +44,7 @@
 					num = CCommonDefine.MulPermille(num, 1000 - CDungeonScene.Instance.PvpHealReduceRate);
 				}
 			}
-			num = Owner.AddHP(num, _bHeal: true);
+			num = ApplyHeal(num);
 			Owner.SkillRecord.Heal += num;
 			Owner.GetTeam().AddTotalHeal(Caster.UID, num);
 			CDungeonScene.Instance.Hud.PlayHudTextDamage(num, _IsHeal: true, _IsCritical: false, ((Component)Owner).transform, _IsBreak: false);
@@ -102,7 +102,7 @@
 		case BUFF_TYPE.BT_REVERSE_HEAL_BASED_TARGET:
 		case BUFF_TYPE.BT_REVERSE_HEAL_BASED_TARGET_ABLE_KILL:
 		{
-			bool flag2 = Type == BUFF_TYPE.BT_REVERSE_HEAL_BASED_TARGET_ABLE_KILL;
+			bool flag3 = Type == BUFF_TYPE.BT_REVERSE_HEAL_BASED_TARGET_ABLE_KILL;
 			if (Owner.FindBuffByType(BUFF_TYPE.BT_INVINCIBLE) != null)
 			{
 				Owner.PlayBuffEffect(null, null, new Symbol("SYS_BUFF_INVINCIBLE"), _IsDebuff: false);
@@ -117,7 +117,7 @@
 			{
 				Owner.AddHP(-num);
 			}
-			else if (flag2)
+			else if (flag3)
 			{
 				Owner.AddHP(-num);
 				TrySetDieByReverseHeal();
@@ -139,16 +139,14 @@
 			break;
 		}
 		case BUFF_TYPE.BT_SHIELD_BASED_CASTER:
-			if (StatType != STAT_TYPE.ST_NONE)
-			{
-				num = Caster.CharacterData.GetStatValuePermille(StatType, Value);
-			}
-			Owner.SetShieldHP(num);
-			break;
 		case BUFF_TYPE.BT_SHIELD_BASED_TARGET:
-			if (StatType != STAT_TYPE.ST_NONE)
+			if (IsUseInstanceValue)
 			{
-				num = Owner.CharacterData.GetStatValuePermille(StatType, Value);
+				num = InstanceValue;
+			}
+			else if (StatType != STAT_TYPE.ST_NONE)
+			{
+				num = ((Type == BUFF_TYPE.BT_SHIELD_BASED_CASTER) ? Caster : Owner).CharacterData.GetStatValuePermille(StatType, Value);
 			}
 			Owner.SetShieldHP(num);
 			break;
@@ -170,10 +168,10 @@
 			break;
 		case BUFF_TYPE.BT_REMOVE_DEATH:
 		{
-			CBuff cBuff6 = Owner.FindBuffByType(BUFF_TYPE.BT_DEATH);
-			if (cBuff6 != null)
+			CBuff cBuff = Owner.FindBuffByType(BUFF_TYPE.BT_DEATH);
+			if (cBuff != null)
 			{
-				Owner.RemoveBuff(cBuff6);
+				Owner.RemoveBuff(cBuff);
 			}
 			break;
 		}
@@ -196,11 +194,11 @@
 			{
 				if (Templet.ToolTipID != 0)
 				{
-					CBuff cBuff3 = (IsDebuff ? Owner.FindBuffByType(BUFF_TYPE.BT_STAT_DEBUFF_ENHANCE) : Owner.FindBuffByType(BUFF_TYPE.BT_STAT_BUFF_ENHANCE));
-					if (cBuff3 != null)
+					CBuff cBuff4 = (IsDebuff ? Owner.FindBuffByType(BUFF_TYPE.BT_STAT_DEBUFF_ENHANCE) : Owner.FindBuffByType(BUFF_TYPE.BT_STAT_BUFF_ENHANCE));
+					if (cBuff4 != null)
 					{
 						IsUseInstanceValue = true;
-						InstanceValue = CCommonDefine.ApplyRate(Value, cBuff3.Value);
+						InstanceValue = CCommonDefine.ApplyRate(Value, cBuff4.Value);
 					}
 				}
 			}
@@ -317,10 +315,10 @@
 				{
 					if (!text3.IsNullOrEmpty())
 					{
-						CBuff cBuff5 = Owner.FindBuff(text3);
-						if (cBuff5 != null)
+						CBuff cBuff6 = Owner.FindBuff(text3);
+						if (cBuff6 != null)
 						{
-							Owner.RemoveBuff(cBuff5);
+							Owner.RemoveBuff(cBuff6);
 							Owner.CharacterData.SetStatDirty();
 						}
 					}
@@ -352,17 +350,17 @@
 			{
 				if (!item.IsIgnoreInterruption)
 				{
-					CBuff cBuff4 = CBuffManager.Instance.CreateBuffInstance();
-					if (cBuff4.Initialize(item.Templet, Caster, Caster, _IsIgnoreCheckCondition: true, item.RemainTurnCont))
+					CBuff cBuff5 = CBuffManager.Instance.CreateBuffInstance();
+					if (cBuff5.Initialize(item.Templet, Caster, Caster, _IsIgnoreCheckCondition: true, item.RemainTurnCont, item.InstanceValue))
 					{
-						cBuff4.Run();
-						cBuff4.RemainTurnCont = item.RemainTurnCont;
-						Caster.AddBuff(cBuff4);
+						cBuff5.Run();
+						cBuff5.RemainTurnCont = item.RemainTurnCont;
+						Caster.AddBuff(cBuff5);
 						num8++;
 					}
 					else
 					{
-						CBuffManager.Instance.ReleaseBuff(cBuff4);
+						CBuffManager.Instance.ReleaseBuff(cBuff5);
 					}
 					Owner.RemoveBuff(item);
 					if (num8 >= Value)
@@ -392,7 +390,7 @@
 			buffList = buffList.Take(Value).ToList();
 			foreach (CBuff item2 in buffList)
 			{
-				bool flag3 = false;
+				bool flag2 = false;
 				List<CCharacterBattle> list4 = new List<CCharacterBattle>(Caster.GetTeam().m_MemberList);
 				for (int num4 = list4.Count - 1; num4 > 0; num4--)
 				{
@@ -410,20 +408,20 @@
 				{
 					if (!((Object)(object)item3 == (Object)null))
 					{
-						CBuff cBuff2 = CBuffManager.Instance.CreateBuffInstance();
-						if (cBuff2.Initialize(item2.Templet, Caster, item3, _IsIgnoreCheckCondition: true, item2.RemainTurnCont))
+						CBuff cBuff3 = CBuffManager.Instance.CreateBuffInstance();
+						if (cBuff3.Initialize(item2.Templet, Caster, item3, _IsIgnoreCheckCondition: true, item2.RemainTurnCont, item2.InstanceValue))
 						{
-							cBuff2.Run();
-							cBuff2.RemainTurnCont = item2.RemainTurnCont;
-							item3.AddBuff(cBuff2);
-							flag3 = true;
+							cBuff3.Run();
+							cBuff3.RemainTurnCont = item2.RemainTurnCont;
+							item3.AddBuff(cBuff3);
+							flag2 = true;
 							CDebug.Log("BT_REDISTRIBUTE_BUFF buffID : " + item2.Templet.BuffID + " to characterID : " + item3.ID);
 							break;
 						}
-						CBuffManager.Instance.ReleaseBuff(cBuff2);
+						CBuffManager.Instance.ReleaseBuff(cBuff3);
 					}
 				}
-				if (!flag3)
+				if (!flag2)
 				{
 					CDebug.Log("BT_REDISTRIBUTE_BUFF buffID : " + item2.Templet.BuffID + ". Create Fail.");
 				}
@@ -447,18 +445,18 @@
 				CBuffToolTipTemplet buffToolTipTemplet = CTempletManager.Instance.GetBuffToolTipTemplet(item5.Templet.ToolTipID);
 				if (buffToolTipTemplet != null && buffToolTipTemplet.ConvertToID > 0)
 				{
-					CBuff cBuff = CBuffManager.Instance.CreateBuffInstance();
-					cBuff.Templet = item5.Templet.CopyForChangeDebuff(buffToolTipTemplet.ConvertToID);
-					if (cBuff.Initialize(cBuff.Templet, Caster, item5.Owner, _IsIgnoreCheckCondition: true))
+					CBuff cBuff2 = CBuffManager.Instance.CreateBuffInstance();
+					cBuff2.Templet = item5.Templet.CopyForChangeDebuff(buffToolTipTemplet.ConvertToID);
+					if (cBuff2.Initialize(cBuff2.Templet, Caster, item5.Owner, _IsIgnoreCheckCondition: true))
 					{
-						cBuff.Caster = Caster;
-						cBuff.Run();
-						cBuff.RemainTurnCont = item5.RemainTurnCont;
-						Owner.AddBuff(cBuff);
+						cBuff2.Caster = Caster;
+						cBuff2.Run();
+						cBuff2.RemainTurnCont = item5.RemainTurnCont;
+						Owner.AddBuff(cBuff2);
 					}
 					else
 					{
-						CBuffManager.Instance.ReleaseBuff(cBuff);
+						CBuffManager.Instance.ReleaseBuff(cBuff2);
 					}
 					Owner.RemoveBuff(item5);
 				}
@@ -487,7 +485,7 @@
 				if (toolTipMemberTemplet != null && !toolTipMemberTemplet.ToolTipMemberList.IsNullOrEmpty() && toolTipMemberTemplet.ToolTipMemberList.Contains(item6.Templet.ToolTipID))
 				{
 					CBuff cBuff7 = CBuffManager.Instance.CreateBuffInstance();
-					if (cBuff7.Initialize(item6.Templet, Caster, Owner, _IsIgnoreCheckCondition: false, Templet.TurnDuration))
+					if (cBuff7.Initialize(item6.Templet, Caster, Owner, _IsIgnoreCheckCondition: false, Templet.TurnDuration, item6.InstanceValue))
 					{
 						cBuff7.Run();
 						cBuff7.RemainTurnCont = Templet.TurnDuration;

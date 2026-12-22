@@ -1,9 +1,13 @@
-// CBuff$$OnTurnStart — client Steam 1.4.23 (Assembly-CSharp.dll, Mono)
+// CBuff$$OnTurnStart — client Steam 1.4.24 (Assembly-CSharp.dll, Mono)
 // Régénéré par `pnpm datagen:extract-cs` — NE PAS ÉDITER. Source : CBuff.cs.
 // Note du manifeste : Appelant PÉRIODIQUE du tick : ProcessDamageOverTime(this, Value, 1, null) — _nCount = 1 (§ 11, lève le reste de § 12.8) ; HoT et reverse heal périodiques (§ 14).
 
 	public void OnTurnStart()
 	{
+		if (IsReleased)
+		{
+			return;
+		}
 		int num = Value;
 		switch (Type)
 		{
@@ -16,7 +20,7 @@
 					num = CCommonDefine.MulPermille(num, 1000 - CDungeonScene.Instance.PvpHealReduceRate);
 				}
 			}
-			num = Owner.AddHP(num, _bHeal: true);
+			num = ApplyHeal(num);
 			Owner.SkillRecord.Heal += num;
 			Owner.GetTeam().AddTotalHeal(Caster.UID, num);
 			CDungeonScene.Instance.Hud.PlayHudTextDamage(num, _IsHeal: true, _IsCritical: false, ((Component)Owner).transform, _IsBreak: false);
@@ -34,7 +38,7 @@
 					num = CCommonDefine.MulPermille(num, 1000 - CDungeonScene.Instance.PvpHealReduceRate);
 				}
 			}
-			num = Owner.AddHP(num, _bHeal: true);
+			num = ApplyHeal(num);
 			Owner.SkillRecord.Heal += num;
 			Owner.GetTeam().AddTotalHeal(Caster.UID, num);
 			CDungeonScene.Instance.Hud.PlayHudTextDamage(num, _IsHeal: true, _IsCritical: false, ((Component)Owner).transform, _IsBreak: false);

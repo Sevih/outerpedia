@@ -1,10 +1,9 @@
-// CBuff$$Run — client Steam 1.4.23 (Assembly-CSharp.dll, Mono)
+// CBuff$$Run — client Steam 1.4.24 (Assembly-CSharp.dll, Mono)
 // Régénéré par `pnpm datagen:extract-cs` — NE PAS ÉDITER. Source : CBuff.cs.
 
 	public void Run()
 	{
 		IsCreatedThisTurn = Templet.BuffCreateType != BUFF_CREATE_TYPE.ON_GOLDEN_CURSE_BUFF_REMOVE && Owner.IsTurnOwner;
-		RemainTurnCont = Templet.TurnDuration;
 		if (Templet.BuffRemoveType == BUFF_REMOVE_TYPE.ON_HIT_OVER)
 		{
 			RemainTurnCont = -1;

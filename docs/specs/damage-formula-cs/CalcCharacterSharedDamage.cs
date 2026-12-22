@@ -1,4 +1,4 @@
-// CFormula$$CalcCharacterSharedDamage — client Steam 1.4.23 (Assembly-CSharp.dll, Mono)
+// CFormula$$CalcCharacterSharedDamage — client Steam 1.4.24 (Assembly-CSharp.dll, Mono)
 // Régénéré par `pnpm datagen:extract-cs` — NE PAS ÉDITER. Source : CFormula.cs.
 
 	public static int CalcCharacterSharedDamage(CCharacterBattle _Defender, int _nDamge)
@@ -31,7 +31,7 @@
 			{
 				int num3 = CCommonDefine.MulPermille(_nDamge, cBuff2.Value);
 				_nDamge -= num3;
-				characterSharedDamage.SkillRecord.SharedDamage += num3;
+				characterSharedDamage.SkillRecord.AddSharedDamage(cBuff2, num3);
 			}
 		}
 		return _nDamge;
