@@ -168,7 +168,7 @@ Les quatre scripts de `datagen/assets/` sont :
   outillé. Le JSON committé prend alors le relais ; seul ce qui est arrivé
   depuis manquerait sur cette machine. Pour l'outiller :
   `python -m pip install -r datagen/requirements.txt` puis
-  `pnpm datagen:patch --force`. Un échec d'un script lui-même (bundle absent,
+  `pnpm datagen:patch` (l'étape sautée est restée due). Un échec d'un script lui-même (bundle absent,
   prefab illisible) lève toujours.
 
   **Le sondage est PAR ÉTAPE et EN PRÉ-VOL** (depuis le 2026-08-14) : il importe
@@ -399,6 +399,22 @@ met à citer s'ajoute là (`{file, method}`, nom `Classe$$Membre`), puis
 dans `.gamedata/apk/dumped/listings/`, **jamais dans git** (dépôt public). Le run
 nomme ceux dont le code a bougé et garde leur version d'avant dans
 `listings-previous/`, à côté.
+
+### Une étape seule
+
+La chaîne (`datagen:patch`, `pnpm images`) enchaîne ces étapes ; seules, elles servent
+à rejouer un maillon.
+
+| Commande                                                  | Ce qu'elle fait                                                          |
+| --------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `pnpm datagen:tools`                                      | récupère les outils d'extraction manquants                               |
+| `pnpm datagen:extract-audio`                              | bundles → mp3 de l'OST (`extracted/audio/bgm`)                           |
+| `pnpm datagen:extract-wallpapers`                         | images extraites → pool des wallpapers (`extracted/wallpapers`)          |
+| `pnpm datagen:convert`                                    | `.bytes` → tables JSON (`parsed/`)                                       |
+| `pnpm datagen:sync-derived`                               | rejoue damage et solver sur le validé, après une intégration             |
+| `pnpm damage:check`                                       | rejoue les relevés en jeu contre les tables du calculateur               |
+| `pnpm assets:collect-audio`, `pnpm assets:collect-comics` | OST, BD → staging                                                        |
+| `pnpm assets:sync-comics-seed`                            | réaligne le repli `data/generated/comics.json` sur le manifeste en ligne |
 
 ### Android (LDPlayer, secours)
 
