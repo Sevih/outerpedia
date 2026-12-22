@@ -93,6 +93,14 @@ describe('GET /s/[id]', () => {
     error.mockRestore();
   });
 
+  it('au-delà de 60 lectures par minute et par adresse : 429, sans toucher à MySQL', async () => {
+    db.rows.push({ path: '/characters' });
+    for (let i = 0; i < 60; i += 1) expect((await call('0oLx4q4AbSI3')).status).toBe(302);
+    db.calls.length = 0;
+    expect((await call('0oLx4q4AbSI3')).status).toBe(429);
+    expect(db.calls).toHaveLength(0);
+  });
+
   it('refuse un chemin externe lu en base (open redirect)', async () => {
     db.rows.push({ path: '//evil.com/x' });
     expect((await call('0oLx4q4AbSI3')).headers.get('location')).toBe('/');

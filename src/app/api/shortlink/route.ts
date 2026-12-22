@@ -11,7 +11,11 @@ export const dynamic = 'force-dynamic';
  * `?z=` autoporté — même dégradation que le partage tier-list.
  */
 
-const rateLimited = createRateLimiter();
+// Par adresse : 10 par minute, bien sous le quota global (deux adresses
+// suffisaient à l'épuiser pour tout le monde), et 200 par jour, pour qu'une
+// seule adresse ne remplisse pas la table.
+const perMinute = createRateLimiter({ max: 10 });
+const perDay = createRateLimiter({ windowMs: 24 * 60 * 60 * 1000, max: 200, maxEntries: 5000 });
 // 60 lignes nouvelles par minute au plus, toutes IP confondues : un partage
 // est un geste ponctuel (l'ancien site n'avait gardé que quelques dizaines de
 // liens en tout), le plafond ne se voit qu'en cas de flot. Refusé, le client
@@ -19,7 +23,8 @@ const rateLimited = createRateLimiter();
 const writeQuotaExceeded = createWriteQuota({ max: 60 });
 
 export async function POST(request: Request) {
-  if (rateLimited(clientIp(request))) {
+  const ip = clientIp(request);
+  if (perMinute(ip) || perDay(ip)) {
     return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
   }
 
@@ -49,7 +54,8 @@ export async function POST(request: Request) {
       [id, path],
     );
     return NextResponse.json({ id });
-  } catch {
+  } catch (err) {
+    console.error('[shortlink] écriture en échec', err);
     return NextResponse.json({ error: 'storage_error' }, { status: 500 });
   } finally {
     // La réponse est calculée : la purge du jour passe sur cette connexion

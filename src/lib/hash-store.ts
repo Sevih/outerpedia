@@ -1,6 +1,6 @@
 import { createHash } from 'crypto';
-import type { RowDataPacket } from 'mysql2';
-import type { Connection } from 'mysql2/promise';
+import type { ResultSetHeader, RowDataPacket } from 'mysql2';
+import type { DbConnection } from '@/lib/db';
 
 /**
  * Socle des tables de PARTAGE à id dérivé du contenu (tier-list `?s=`,
@@ -38,8 +38,11 @@ export const RETENTION_MONTHS = 12;
 /** Au plus une purge par table et par process sur cette durée. */
 export const PURGE_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
-/** Lignes effacées au plus par purge : un retard se rattrape sur plusieurs jours. */
+/** Lignes effacées par requête. */
 const PURGE_BATCH = 1000;
+
+/** Requêtes au plus par purge : 100 000 lignes, plus que le quota d'écriture d'un jour (86 400). */
+const PURGE_MAX_BATCHES = 100;
 
 export interface HashStoreSpec {
   /** Nom de la table SQL. Littéral du code — jamais une entrée utilisateur. */
@@ -65,18 +68,18 @@ export interface HashStore {
    * Crée la table — ou lui ajoute `last_access` — une fois par process
    * (idempotent, mémoïsé).
    */
-  ensureTable(conn: Connection): Promise<void>;
+  ensureTable(conn: DbConnection): Promise<void>;
   /**
    * Marque la ligne lue (au plus une écriture par id et par jour). Un échec
    * est avalé : il ne doit pas changer la réponse de la lecture.
    */
-  touch(conn: Connection, id: string): Promise<void>;
+  touch(conn: DbConnection, id: string): Promise<void>;
   /**
    * Efface ce qui n'a pas été relu depuis `RETENTION_MONTHS` mois, au plus une
    * fois par `PURGE_INTERVAL_MS` dans ce process, et seulement une fois la
    * table prête. Un échec est avalé et se retente à l'intervalle suivant.
    */
-  purgeIfDue(conn: Connection): Promise<void>;
+  purgeIfDue(conn: DbConnection): Promise<void>;
   /** Id court DÉTERMINISTE dérivé de la valeur — même valeur ⇒ même id. */
   id(value: string): string;
 }
@@ -97,7 +100,7 @@ export function createHashStore({
   // `table`/`column` sont des littéraux du code appelant (jamais une entrée
   // requête) — l'interpolation est sûre, et un identifiant SQL ne peut de toute
   // façon pas être passé en paramètre lié.
-  async function migrate(conn: Connection): Promise<void> {
+  async function migrate(conn: DbConnection): Promise<void> {
     await conn.query(
       `CREATE TABLE IF NOT EXISTS ${table} (
          id VARCHAR(16) NOT NULL PRIMARY KEY,
@@ -133,7 +136,7 @@ export function createHashStore({
     maxLength,
     idPattern,
 
-    ensureTable(conn: Connection): Promise<void> {
+    ensureTable(conn: DbConnection): Promise<void> {
       if (!tableReady) {
         tableReady = migrate(conn).catch((err) => {
           tableReady = null;
@@ -143,7 +146,7 @@ export function createHashStore({
       return tableReady;
     },
 
-    async touch(conn: Connection, id: string): Promise<void> {
+    async touch(conn: DbConnection, id: string): Promise<void> {
       // La borne d'un jour : au plus une écriture par lien et par jour. Ces
       // lectures sont mises en cache devant le site (une heure pour `/s/`,
       // 5 min pour la tier-list) : un lien lu souvent n'arrive ici qu'à chaque
@@ -154,12 +157,13 @@ export function createHashStore({
             WHERE id = ? AND last_access < CURRENT_TIMESTAMP - INTERVAL 1 DAY`,
           [id],
         );
-      } catch {
+      } catch (err) {
+        console.error(`[${table}] marque de lecture en échec`, err);
         // Avalé : la lecture a déjà sa réponse, un lien manqué se marque demain.
       }
     },
 
-    async purgeIfDue(conn: Connection): Promise<void> {
+    async purgeIfDue(conn: DbConnection): Promise<void> {
       if (!tableReady) return;
       const now = Date.now();
       if (lastPurgeAt !== null && now - lastPurgeAt < PURGE_INTERVAL_MS) return;
@@ -168,13 +172,17 @@ export function createHashStore({
       lastPurgeAt = now;
       try {
         await tableReady;
-        await conn.execute(
-          `DELETE FROM ${table}
-            WHERE last_access < CURRENT_TIMESTAMP - INTERVAL ${RETENTION_MONTHS} MONTH
-            LIMIT ${PURGE_BATCH}`,
-        );
-      } catch {
-        // Avalé : la réponse est déjà calculée, la purge se retente demain.
+        for (let i = 0; i < PURGE_MAX_BATCHES; i += 1) {
+          const [res] = await conn.execute<ResultSetHeader>(
+            `DELETE FROM ${table}
+              WHERE last_access < CURRENT_TIMESTAMP - INTERVAL ${RETENTION_MONTHS} MONTH
+              LIMIT ${PURGE_BATCH}`,
+          );
+          if (!(res.affectedRows >= PURGE_BATCH)) break;
+        }
+      } catch (err) {
+        // La réponse est déjà calculée, la purge se retente demain.
+        console.error(`[${table}] purge en échec`, err);
       }
     },
 

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { RowDataPacket } from 'mysql2';
 import { getDbConnection } from '@/lib/db';
+import { clientIp, createRateLimiter } from '@/lib/rate-limit';
 import { ensureTable, isInternalPath, purgeIfDue, touch, ID_RE } from '@/lib/short-links';
 
 export const dynamic = 'force-dynamic';
@@ -32,7 +33,10 @@ function seeOther(path: string, cacheable = false) {
   });
 }
 
-export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+// Chaque lecture hors cache ouvre une connexion MySQL, même pour un id inventé.
+const rateLimited = createRateLimiter({ max: 60 });
+
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   // Lien mort ou stockage indisponible : redirection vers l'accueil de l'hôte
   // appelé plutôt qu'une réponse vide — celui qui clique un vieux lien partagé
@@ -40,6 +44,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   // ici : un id peut être créé après coup, l'indisponibilité est temporaire.
   const home = () => seeOther('/');
   if (!ID_RE.test(id)) return home();
+  if (rateLimited(clientIp(request)))
+    return new NextResponse(null, { status: 429, headers: { 'Retry-After': '60' } });
 
   const conn = await getDbConnection();
   if (!conn) return home();

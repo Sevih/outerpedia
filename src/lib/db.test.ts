@@ -3,20 +3,57 @@ import { afterEach, expect, it, vi } from 'vitest';
 const createConnection = vi.hoisted(() => vi.fn());
 vi.mock('mysql2/promise', () => ({ default: { createConnection } }));
 
-const { getDbConnection } = await import('./db');
+const { getDbConnection, MAX_OPEN, SQL_TIMEOUT_MS } = await import('./db');
+
+const configured = () => {
+  vi.stubEnv('DB_HOST', 'mysql');
+  vi.stubEnv('DB_USER', 'u');
+  vi.stubEnv('DB_NAME', 'n');
+};
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
 
 /** MySQL en panne : `null`, donc accueil ou 503 chez l'appelant, jamais une 500. */
 it('connexion refusée : null et une ligne au journal', async () => {
-  vi.stubEnv('DB_HOST', 'mysql');
-  vi.stubEnv('DB_USER', 'u');
-  vi.stubEnv('DB_NAME', 'n');
+  configured();
   const error = vi.spyOn(console, 'error').mockImplementation(() => {});
   createConnection.mockRejectedValue(new Error('ECONNREFUSED'));
   expect(await getDbConnection()).toBeNull();
   expect(error).toHaveBeenCalledOnce();
+});
+
+it('requête bloquée : rejetée après le délai, connexion coupée', async () => {
+  configured();
+  vi.useFakeTimers();
+  const destroy = vi.fn();
+  createConnection.mockResolvedValue({
+    execute: () => new Promise(() => {}),
+    end: async () => {},
+    destroy,
+  });
+  const conn = (await getDbConnection())!;
+  const failed = expect(conn.execute('SELECT 1')).rejects.toThrow('pas de réponse');
+  await vi.advanceTimersByTimeAsync(SQL_TIMEOUT_MS);
+  await failed;
+  expect(destroy).toHaveBeenCalledOnce();
+  await conn.end();
+});
+
+it('plafond de connexions : refus au-delà, place rendue à la fermeture', async () => {
+  configured();
+  const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+  createConnection.mockImplementation(async () => ({ end: async () => {}, destroy: () => {} }));
+  const conns = await Promise.all(Array.from({ length: MAX_OPEN }, () => getDbConnection()));
+  expect(await getDbConnection()).toBeNull();
+  expect(error).toHaveBeenCalledOnce();
+  await conns[0]!.end();
+  await conns[0]!.end(); // une seconde fermeture ne rend pas deux places
+  const next = await getDbConnection();
+  expect(next).not.toBeNull();
+  expect(await getDbConnection()).toBeNull();
+  await Promise.all([...conns.slice(1), next].map((c) => c!.end()));
 });

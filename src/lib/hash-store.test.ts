@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Connection } from 'mysql2/promise';
+import type { DbConnection } from '@/lib/db';
 import { createHashStore, ID_LENGTH, PURGE_INTERVAL_MS } from '@/lib/hash-store';
 
 /**
@@ -25,7 +25,7 @@ function fakeConn({ hasColumn = true, fail }: { hasColumn?: boolean; fail?: RegE
   });
   const sqls = () => run.mock.calls.map(([sql]) => sql);
   const count = (re: RegExp) => sqls().filter((sql) => re.test(sql)).length;
-  return { conn: { query: run, execute: run } as unknown as Connection, run, sqls, count };
+  return { conn: { query: run, execute: run } as unknown as DbConnection, run, sqls, count };
 }
 
 const CREATE = /CREATE TABLE IF NOT EXISTS/;
@@ -98,7 +98,7 @@ describe('ensureTable — mémoïsation', () => {
       .fn()
       .mockRejectedValueOnce(new Error('BDD injoignable'))
       .mockResolvedValue([[{ 1: 1 }], []]);
-    const conn = { query } as unknown as Connection;
+    const conn = { query } as unknown as DbConnection;
 
     await expect(s.ensureTable(conn)).rejects.toThrow('BDD injoignable');
     await expect(s.ensureTable(conn)).resolves.toBeUndefined();
@@ -196,6 +196,19 @@ describe('purgeIfDue — rétention', () => {
     expect(del).toContain('DELETE FROM demo');
     expect(del).toContain('WHERE last_access < CURRENT_TIMESTAMP - INTERVAL 12 MONTH');
     expect(del).toContain('LIMIT 1000');
+  });
+
+  it('recommence tant qu’un lot est plein : un retard se rattrape en une purge', async () => {
+    const s = createHashStore(spec);
+    const { conn } = fakeConn();
+    await s.ensureTable(conn);
+    const execute = vi
+      .fn()
+      .mockResolvedValueOnce([{ affectedRows: 1000 }, []])
+      .mockResolvedValueOnce([{ affectedRows: 1000 }, []])
+      .mockResolvedValueOnce([{ affectedRows: 12 }, []]);
+    await s.purgeIfDue({ ...conn, execute } as unknown as DbConnection);
+    expect(execute).toHaveBeenCalledTimes(3);
   });
 
   it('une seule purge sur deux accès du même jour, de nouveau après 24 h', async () => {

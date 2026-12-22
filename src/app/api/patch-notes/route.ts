@@ -1,8 +1,15 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { clientIp, createRateLimiter } from '@/lib/rate-limit';
 import { getPatchPostsFor, patchPostsLang } from '@/lib/data/patch-posts';
 
 const CACHE = { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' };
+
+// Toute une langue pèse 3 à 4 Mo et Cloudflare ne garde pas cette route
+// (`cf-cache-status: DYNAMIC`, 22/12/2026) : le navigateur ne la demande qu'une
+// fois par page, six fois par minute suffisent.
+const wholeLimited = createRateLimiter({ max: 6 });
+const postLimited = createRateLimiter({ max: 120 });
 
 /**
  * Texte (HTML) des posts Major9, hors de la page `/patch-history` qui n'envoie
@@ -15,9 +22,11 @@ const CACHE = { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate
  * Données du dépôt, changées au déploiement seulement.
  */
 export function GET(req: NextRequest) {
+  const id = req.nextUrl.searchParams.get('id');
+  if ((id === null ? wholeLimited : postLimited)(clientIp(req)))
+    return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
   const lang = patchPostsLang(req.nextUrl.searchParams.get('lang') ?? '');
   const posts = getPatchPostsFor(lang);
-  const id = req.nextUrl.searchParams.get('id');
   if (id === null)
     return NextResponse.json(
       { contents: Object.fromEntries(posts.map((p) => [p.id, p.content])) },
