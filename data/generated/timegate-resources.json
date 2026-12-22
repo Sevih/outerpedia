@@ -37,6 +37,12 @@
               "weekly": 1
             },
             {
+              "sourceKey": "checkin",
+              "origin": "reward",
+              "type": "mission",
+              "monthly": 20
+            },
+            {
               "sourceKey": "guild",
               "origin": "shop",
               "type": "guild",
@@ -51,8 +57,8 @@
           ],
           "totals": {
             "weekly": 14,
-            "monthly": 28,
-            "grandMonthly": 88
+            "monthly": 48,
+            "grandMonthly": 108
           }
         },
         {
@@ -88,6 +94,12 @@
               "weekly": 1
             },
             {
+              "sourceKey": "checkin",
+              "origin": "reward",
+              "type": "mission",
+              "monthly": 10
+            },
+            {
               "sourceKey": "guild",
               "origin": "shop",
               "type": "guild",
@@ -108,8 +120,8 @@
           ],
           "totals": {
             "weekly": 10,
-            "monthly": 17,
-            "grandMonthly": 60
+            "monthly": 27,
+            "grandMonthly": 70
           }
         },
         {
@@ -139,6 +151,12 @@
               "weekly": 1
             },
             {
+              "sourceKey": "checkin",
+              "origin": "reward",
+              "type": "mission",
+              "monthly": 2
+            },
+            {
               "sourceKey": "guild",
               "origin": "shop",
               "type": "guild",
@@ -165,8 +183,8 @@
           ],
           "totals": {
             "weekly": 5,
-            "monthly": 8,
-            "grandMonthly": 29
+            "monthly": 10,
+            "grandMonthly": 31
           }
         }
       ]
