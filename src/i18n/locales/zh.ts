@@ -90,7 +90,7 @@ const zh: Record<TranslationKey, string> = {
   'page.equipment.kind.ee': '专属装备',
   'page.equipment.kind.reactor': '混沌反应器',
   'page.equipment.kind.module': '混沌模块',
-  'equip.index': '全部装备一览',
+  'equip.index': '全部装备列表',
   'equip.tab.weapons': '武器',
   'equip.tab.accessories': '饰品',
   'equip.tab.sets': '套装',
