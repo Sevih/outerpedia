@@ -478,6 +478,24 @@ const KIT_PEN = {
   },
 };
 
+const DOT_SHAPE = {
+  obj: { id: '*', type: '*', stat: '*', rate: '*', turns: '*', chance: '*' },
+  opt: {
+    stacks: '*',
+    ignoresDef: '*',
+    ignoreResist: '*',
+    unique: '*',
+    target: '*',
+    when: '*',
+    state: '*',
+    eeFrom: '*',
+    eeBelow: '*',
+  },
+} as const;
+const DOT_BOOST_SHAPE = {
+  obj: { id: '*', value: '*', types: '*', from: '*' },
+  opt: { minStars: '*', minFusion: '*', levelThreshold: '*', target: '*', state: '*' },
+} as const;
 const CONTRACT_SHAPE: Record<string, Shape> = {
   'archive-bonus.json': { arr: { obj: { requiredCount: '*', level: '*' } } },
   'buffs.json': {
@@ -558,6 +576,9 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
         ownDebuffs: '*',
         advantage: { arr: { obj: { id: '*' }, opt: KIT_PEN.opt } },
         attackRange: '*',
+        // Ajout 22/12/2026 (règle (a), `schema` inchangé).
+        dots: { rec: { arr: DOT_SHAPE } },
+        dotBoost: { arr: DOT_BOOST_SHAPE },
         form: {
           obj: { id: '*', attackRange: '*' },
           opt: Object.fromEntries(
@@ -572,6 +593,8 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
               'advantage',
               'bestSkill',
               'rotation',
+              'dots',
+              'dotBoost',
             ].map((k) => [k, '*' as const]),
           ),
         },

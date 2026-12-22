@@ -179,6 +179,9 @@
  * `DOUBLE` (deux cibles) ou `DOUBLE_SPEED` (deux cibles, la seconde étant l'ennemi le
  * plus rapide). À deux cibles, une attaque n'est ni `ALL` ni `SINGLE` pour un Chaos
  * Module. Portée de base : quelques attaques en changent sous un buff du héros.
+ * Dégâts sur la durée, `characters.json` › `dots` et `dotBoost` (22/12/2026, `schema`
+ * inchangé ; absent = aucun, aussi dans `form`) : les DoT que pose chaque attaque et ce
+ * qui les renforce sur la cible, cf. `solver-dots.ts`.
  * Forme de combat, `characters.json` › `form` (20/12/2026, `schema` inchangé ; absent =
  * aucune) : `id` et le kit de la transformation, aux mêmes champs que le héros. Elle
  * remplace ceux de la base, un champ absent = rien. Le reste (stats, élément, classe,
@@ -286,8 +289,16 @@ import { buildGearEffects } from './solver-gear-effects';
 import { rotationOf } from './solver-rotation';
 import { buildBossTargets } from './solver-boss-targets';
 import { buildEffectGlossary } from '../lib/effects';
+import { DOT_BOOST, dotsOf, eeDotBoosts, eeMarksByHero, kitDotBoosts } from './solver-dots';
 import { ADVANTAGE, advantageOf, LAUNCH_DMG, ownDebuffsOf } from './solver-launch-dmg';
-import { eePens, kitPenOf, SLOT_OF, type KitTiers, type LaunchSkill } from './solver-launch-pen';
+import {
+  eePens,
+  kitPenOf,
+  SLOT_OF,
+  type KitTiers,
+  type LaunchHero,
+  type LaunchSkill,
+} from './solver-launch-pen';
 import { buildTeamBosses } from './solver-team-bosses';
 import {
   guaranteedAssets,
@@ -1950,6 +1961,28 @@ export function buildSolver(inputs: {
   if (eePens(itemTemplet, specialOptRows, (id) => damage.characters[id], penTables, ADVANTAGE).size)
     throw new Error('solver : un EE force l’avantage d’élément, champ eeAdvantage à servir');
 
+  // dots / dotBoost : DoT posés par le kit et leurs renforts, cf. solver-dots.ts.
+  const eeMarks = eeMarksByHero(itemTemplet, specialOptRows, penTables.buffs);
+  const eeBoostOf = eePens(
+    itemTemplet,
+    specialOptRows,
+    (id) => damage.characters[id],
+    penTables,
+    DOT_BOOST,
+  );
+  // `kit` : celui du héros ou de sa forme ; l'EE et les paliers restent ceux du héros.
+  const dotFields = (id: string, kit: LaunchHero & Pick<DamageCharacter, 'skills'>) => {
+    const dots = dotsOf(kit, damage.skills, penTables, eeMarks.get(id));
+    const dotBoost = [
+      ...kitDotBoosts(kit, damage.skills, kitTiersOf(id), penTables),
+      ...eeDotBoosts(eeBoostOf.get(id) ?? [], penTables),
+    ];
+    return {
+      ...(Object.keys(dots).length ? { dots } : {}),
+      ...(dotBoost.length ? { dotBoost } : {}),
+    };
+  };
+
   // Étoile de base d'un Core Fusion : celle de son ORIGINE — le client y lit
   // transcendance et limit break (`transcendByStar` suit la même règle).
   const templetById = new Map(characterTemplet.map((r) => [r.ID, r]));
@@ -1986,6 +2019,7 @@ export function buildSolver(inputs: {
       ...(bestSkill ? { bestSkill } : {}),
       ...(rotation ? { rotation } : {}),
       attackRange: attackRangeOf(form),
+      ...dotFields(id, form),
     };
   };
 
@@ -2058,6 +2092,7 @@ export function buildSolver(inputs: {
       ...(bestSkill ? { bestSkill } : {}),
       ...(rotation ? { rotation } : {}),
       ...(dmgChar ? { attackRange: attackRangeOf(dmgChar) } : {}),
+      ...(dmgChar ? dotFields(c.ID, dmgChar) : {}),
       ...(form ? { form } : {}),
     };
   }

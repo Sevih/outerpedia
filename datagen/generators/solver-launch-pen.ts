@@ -142,6 +142,8 @@ export interface LaunchBonusKind {
   per?(b: Row): LaunchPen['per'];
   /** Plafond du total, en ‰. */
   cap?(b: Row): number | undefined;
+  /** Ligne à lire pour sa condition, quand le porteur n'est pas le héros. */
+  read?(b: Row): Row;
   /** L'effet n'a pas de valeur (avantage d'élément forcé). */
   valueless?: true;
 }
@@ -277,7 +279,7 @@ export function launchPenOf(
   // Stat par stack de la ressource : la condition nomme la ressource elle-même,
   // `value` × stacks dès le seuil (`CBuff.RefreshStackStat`).
   const stack = b.Type === 'BT_STACK_STAT' ? stackOf(b, t) : undefined;
-  const gate = stack ? {} : gateOf(b, hero, t.effectName);
+  const gate = stack ? {} : gateOf(kind.read?.(b) ?? b, hero, t.effectName);
   if (!gate) return [];
   const skills = SLOTS.filter((s) => own.includes(s));
   const per = kind.per?.(b);
