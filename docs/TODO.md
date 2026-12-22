@@ -163,7 +163,7 @@ les preuves et les décisions vivent dans le tri consolidé de sevih-tool
       Rift (beginner-faq, gear, encart de `guide-categories.ts`) l'emploient
       depuis le 13/12 (sevih : une coquille acceptée jusqu'au patch corrigé, le
       802 rend encore S1H-10-5). Au build du patch corrigé, vérifier que
-      `CHAOS_RIFT` passe à S1H-1-5 (R-080).
+      `CHAOS_RIFT` passe à S1H-1-5 (R-080) : vérifié au patch du 22/12.
 
 - [x] **Autres faits chiffrés tirés des tables** (sevih, 12/12 ; clos le
       13/12) : tag `{V/clé}` (50 clés, `src/lib/data/game-values.ts`), tables
