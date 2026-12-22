@@ -318,7 +318,11 @@ export function completeLangDicts(v: unknown): unknown {
  * dans tout record, une entrée dont la CLÉ est un id non intégré saute
  * (`characters`, `characters-list`, `damage-scaling`, `progression.premium`…),
  * de même qu'une entrée dont la VALEUR est exactement cet id
- * (`characters-slug-to-id`). Une réf qui SURVIT au retrait (id insécable : buff
+ * (`characters-slug-to-id`). Mais une FICHE dont un champ vaut cet id (Core Fusion
+ * `{baseId, fusionId, levels}`, costume `{name, characterId}`) saute ENTIÈRE : lui
+ * ôter le seul champ la publierait amputée, sans plus d'id pour l'arrêter au verrou.
+ * Une fiche = un élément de tableau, ou un record qui porte autre chose que des
+ * chaînes (un dictionnaire id par id, lui, n'a que des chaînes). Une réf qui SURVIT au retrait (id insécable : buff
  * d'EE `BID_CEQUIP_<id>`, icône de costume, clés de vars de skill) fait RETENIR
  * le fichier — non promu, nommé `⛔` avec ses ids — pendant que le reste du lot
  * se promeut : le « jamais publié » est garanti à l'octet près sans qu'un perso
@@ -331,15 +335,32 @@ export function completeLangDicts(v: unknown): unknown {
  */
 export function stripUnintegratedCharacters(data: unknown, ids: ReadonlySet<string>): string[] {
   const removed = new Set<string>();
+  /** L'id non intégré que porte un champ direct de `v`, si `v` est une fiche. */
+  const recordOf = (v: unknown, inArray: boolean): string | undefined => {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined;
+    const values = Object.values(v);
+    if (!inArray && values.every((x) => typeof x === 'string')) return undefined;
+    return values.find((x): x is string => typeof x === 'string' && ids.has(x));
+  };
   const visit = (v: unknown): void => {
     if (Array.isArray(v)) {
+      const kept = v.filter((e) => {
+        const id = recordOf(e, true);
+        if (id) removed.add(id);
+        return !id;
+      });
+      if (kept.length < v.length) v.splice(0, v.length, ...kept);
       for (const e of v) visit(e);
       return;
     }
     if (!v || typeof v !== 'object') return;
     const rec = v as Record<string, unknown>;
     for (const [k, val] of Object.entries(rec)) {
-      if (ids.has(k) || (typeof val === 'string' && ids.has(val))) {
+      const inRecord = ids.has(k) ? undefined : recordOf(val, false);
+      if (inRecord) {
+        removed.add(inRecord);
+        delete rec[k];
+      } else if (ids.has(k) || (typeof val === 'string' && ids.has(val))) {
         removed.add(ids.has(k) ? k : (val as string));
         delete rec[k];
       } else visit(val);

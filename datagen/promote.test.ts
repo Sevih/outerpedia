@@ -390,6 +390,24 @@ describe('stripUnintegratedCharacters — cœur pur de la garde perso', () => {
     expect(data.banner.chars).toEqual(['2000118', '2400015']);
   });
 
+  it('écarte la FICHE entière dont un champ vaut l’id, jamais une fiche amputée', () => {
+    const data = {
+      // hero-growth.json : une Core Fusion à venir d'un perso déjà sorti.
+      fusion: [
+        { baseId: '2000003', fusionId: '2700003', levels: [{ level: 1 }] },
+        { baseId: '2000020', fusionId: '2400015', levels: [{ level: 1 }] },
+      ],
+      // items.json : son costume.
+      COSTUME_1: { name: { en: 'Known' }, characterId: '2000001' },
+      COSTUME_2: { name: { en: 'Upcoming' }, characterId: '2400015' },
+    };
+    expect(stripUnintegratedCharacters(data, ids)).toEqual(['2400015']);
+    expect(data).toEqual({
+      fusion: [{ baseId: '2000003', fusionId: '2700003', levels: [{ level: 1 }] }],
+      COSTUME_1: { name: { en: 'Known' }, characterId: '2000001' },
+    });
+  });
+
   it('ne confond pas un id avec un préfixe (2400015 vs clé 24000151)', () => {
     const data = { '24000151': { skill: true } };
     expect(stripUnintegratedCharacters(data, ids)).toEqual([]);
