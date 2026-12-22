@@ -158,7 +158,7 @@ export function useStoredState<T>(
   const dirty = useRef(false);
   const hydrated = useRef(false);
   // Dernière valeur venue d'un AUTRE onglet : déjà stockée, à ne pas ré-écrire.
-  const external = useRef<T | null>(null);
+  const external = useRef<{ value: T } | null>(null);
 
   useEffect(() => {
     if (hydrated.current) return;
@@ -168,16 +168,18 @@ export function useStoredState<T>(
   }, [spec]);
 
   useEffect(() => {
-    if (dirty.current && value !== external.current) writeStored(spec, value);
+    if (external.current && external.current.value === value) return;
+    if (dirty.current) writeStored(spec, value);
   }, [spec, value]);
 
   // Deux onglets sur le même outil : celui qui n'a pas écrit suit l'autre, sinon
   // son prochain geste effacerait ce qui vient d'y être fait.
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.key !== spec.key || e.newValue === null) return;
+      // `key` nul : tout le stockage a été vidé. Un effacement se suit aussi.
+      if (e.key !== null && e.key !== spec.key) return;
       const next = readStored(spec);
-      external.current = next;
+      external.current = { value: next };
       setValue(next);
     };
     window.addEventListener('storage', onStorage);

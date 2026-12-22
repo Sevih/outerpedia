@@ -113,4 +113,18 @@ describe('useStoredState', () => {
     set((prev) => ({ size: prev.size + 1 }));
     expect(JSON.parse(localStorage.getItem(SPEC.key)!).data).toEqual({ size: 13 });
   });
+
+  it('suit un effacement fait dans un autre onglet (clé seule ou stockage vidé)', () => {
+    const { root, renders, set } = mount(SPEC);
+    mounted = root;
+    for (const key of [SPEC.key, null]) {
+      set({ size: 80 });
+      localStorage.clear();
+      act(() => {
+        window.dispatchEvent(new StorageEvent('storage', { key, newValue: null }));
+      });
+      expect(renders.at(-1)!.value).toEqual({ size: 48 });
+      expect(localStorage.getItem(SPEC.key)).toBeNull();
+    }
+  });
 });
