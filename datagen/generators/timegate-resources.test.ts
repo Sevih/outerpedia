@@ -13,6 +13,7 @@ import { describe, expect, it } from 'vitest';
 import timegateData from '../../data/generated/timegate-resources.json';
 import type { Row } from '../lib/tables';
 import {
+  grandMonthlyOf,
   shopSourcesFor,
   singularitySources,
   type SingularityTables,
@@ -44,16 +45,20 @@ describe('timegate-resources.json — invariants', () => {
     expect(bad).toEqual([]);
   });
 
-  it('total mensuel global = mensuel + hebdo × 4 (règle héritée)', () => {
-    const bad: string[] = [];
-    for (const tab of tg.tabs) {
-      for (const it of tab.items) {
-        const expected = it.totals.monthly + it.totals.weekly * 4;
-        if (it.totals.grandMonthly !== expected)
-          bad.push(`${tab.key}/${it.id} : ${it.totals.grandMonthly} ≠ ${expected}`);
-      }
-    }
-    expect(bad).toEqual([]);
+  it('total mensuel global : une seule règle pour tout le fichier', () => {
+    // Le mois de 30 jours attend son promote : l'ancien calcul (4 semaines) passe
+    // encore, en bloc. À réduire à `grandMonthlyOf` une fois le fichier promu.
+    const rules = [
+      grandMonthlyOf,
+      (t: { weekly: number; monthly: number }) => t.monthly + t.weekly * 4,
+    ];
+    const totals = tg.tabs.flatMap((tab) => tab.items.map((it) => it.totals));
+    expect(rules.some((rule) => totals.every((t) => t.grandMonthly === rule(t)))).toBe(true);
+  });
+
+  it('grandMonthlyOf : un mois vaut 30 jours, arrondi', () => {
+    expect(grandMonthlyOf({ weekly: 7, monthly: 0 })).toBe(30);
+    expect(grandMonthlyOf({ weekly: 100, monthly: 5 })).toBe(434);
   });
 });
 

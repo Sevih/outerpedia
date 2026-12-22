@@ -149,6 +149,14 @@ export interface TimegateSource {
   costAmount?: number;
 }
 
+/**
+ * Total d'un mois, l'hebdo compris. Un mois vaut 30 jours PARTOUT (décision de
+ * sevih, 15/10/2026), comme dans le guide Ether Income : l'hebdo passe au mois par
+ * × 30 / 7, plus par 4 semaines.
+ */
+export const grandMonthlyOf = (t: { weekly: number; monthly: number }): number =>
+  t.monthly + Math.round((t.weekly * 30) / 7);
+
 export interface TimegateItem {
   id: string;
   name: LangDict;
@@ -452,7 +460,7 @@ export function buildTimegateResources(inputs?: {
       totals: {
         weekly: totals.weekly,
         monthly: totals.monthly,
-        grandMonthly: totals.monthly + totals.weekly * 4,
+        grandMonthly: grandMonthlyOf(totals),
       },
     };
   };
