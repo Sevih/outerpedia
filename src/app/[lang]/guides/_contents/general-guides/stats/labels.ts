@@ -1833,12 +1833,12 @@ export const LABELS = {
     es: 'La fórmula usada para calcular la prioridad inicial al comienzo del combate:',
   },
   pf_formula: {
-    en: 'Priority = (SPD + Ally Speed transcend bonus + (SPD × Buff %)) × 100 / (Top SPD + Top SPD team Ally Speed transcend bonus + (Top SPD × Buff %))',
-    jp: '行動ゲージ = (SPD + 味方速度超越ボーナス + (SPD × バフ%)) × 100 / (最高SPD + 最高SPDチーム味方速度超越ボーナス + (最高SPD × バフ%))',
-    kr: '행동 게이지 = (SPD + 아군 속도 초월 보너스 + (SPD × 버프%)) × 100 / (최고 SPD + 최고 SPD 팀 아군 속도 초월 보너스 + (최고 SPD × 버프%))',
-    zh: '行动值 = (SPD + 友方速度超越加成 + (SPD × 增益%)) × 100 / (最高SPD + 最高SPD队友方速度超越加成 + (最高SPD × 增益%))',
-    fr: 'Priority = (SPD + Ally Speed transcend bonus + (SPD × Buff %)) × 100 / (Top SPD + Top SPD team Ally Speed transcend bonus + (Top SPD × Buff %))',
-    es: 'Prioridad = (SPD + bono de trascendencia de Velocidad aliada + (SPD × % de Bono)) × 100 / (SPD más alta + bono de trascendencia de Velocidad aliada del equipo con la SPD más alta + (SPD más alta × % de Bono))',
+    en: 'Priority = (SPD + Ally Speed transcend bonus) × (1 + Buff %) × 100 / ((Top SPD + Top SPD team Ally Speed transcend bonus) × (1 + Buff %))',
+    jp: '行動ゲージ = (SPD + 味方速度超越ボーナス) × (1 + バフ%) × 100 / ((最高SPD + 最高SPDチーム味方速度超越ボーナス) × (1 + バフ%))',
+    kr: '행동 게이지 = (SPD + 아군 속도 초월 보너스) × (1 + 버프%) × 100 / ((최고 SPD + 최고 SPD 팀 아군 속도 초월 보너스) × (1 + 버프%))',
+    zh: '行动值 = (SPD + 友方速度超越加成) × (1 + 增益%) × 100 / ((最高SPD + 最高SPD队友方速度超越加成) × (1 + 增益%))',
+    fr: 'Priority = (SPD + Ally Speed transcend bonus) × (1 + Buff %) × 100 / ((Top SPD + Top SPD team Ally Speed transcend bonus) × (1 + Buff %))',
+    es: 'Prioridad = (SPD + bono de trascendencia de Velocidad aliada) × (1 + % de Bono) × 100 / ((SPD más alta + bono de trascendencia de Velocidad aliada del equipo con la SPD más alta) × (1 + % de Bono))',
   },
   pf_spd: {
     en: '**SPD:** Total speed of the unit, as calculated above.',
