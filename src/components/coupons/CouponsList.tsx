@@ -58,7 +58,7 @@ export function CouponsList({
             key={c.code}
             className={`card-interactive flex flex-col gap-2 p-4 ${c.status === 'expired' ? 'opacity-60' : ''}`}
           >
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span
                 className={`shrink-0 rounded px-2.5 py-1 font-mono text-sm font-bold ${st.code}`}
               >
@@ -71,9 +71,8 @@ export function CouponsList({
               >
                 {copied === c.code ? strings.copied : strings.copy}
               </button>
-              <div className="flex-1" />
               <span
-                className={`flex shrink-0 items-center gap-1.5 text-xs font-semibold ${st.badge}`}
+                className={`ml-auto flex shrink-0 items-center gap-1.5 text-xs font-semibold ${st.badge}`}
               >
                 <span aria-hidden>{st.icon}</span>
                 {statusLabel(c.status)}

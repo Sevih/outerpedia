@@ -504,6 +504,9 @@ body::before {
     position: relative;
     padding-bottom: 0.5rem;
     width: fit-content;
+    /* Un titre en `truncate` ne se coupe pas sous `fit-content` seul : sa largeur
+       minimale est celle du texte entier, et la page débordait sur mobile. */
+    max-width: 100%;
   }
 
   h1,
