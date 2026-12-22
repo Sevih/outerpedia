@@ -737,7 +737,7 @@ export const IMPROVEMENT_BLOCKS: ImprovementBlock[] = [
             jp: '冒険画面に地域の切替演出を追加\n地域ボタン内で、EXステージのクリア状況および★の獲得数を確認できるよう改善\nEXステージのアイコンデザインを変更し、視認性を向上\nストーリー(ハード)／オリジン(ハード)にガイドクエストを追加',
             kr: '모험 화면에 지역 전환 연출 추가\n지역 버튼 내에서 Ex 스테이지 클리어 여부 및 별 획득 개수를 확인할 수 있도록 개선\nEx 스테이지 아이콘 디자인을 변경하여 시인성 개선\n스토리(하드) / 오리진(하드)에 가이드 퀘스트 추가',
             zh: '在冒险界面加入章节切换演出\n章节按钮内可确认Ex关卡的通关情况与获得星数\n变更Ex关卡图标设计，提升其辨识度\n为剧情(困难) / 起源(困难)加入教学任务',
-            fr: "Ajout d'un effet de transition de zone sur l'écran Aventure\nLes boutons de zone affichent désormais l'état de complétion des Ex Stages et le nombre d'étoiles obtenues\nIcônes des Ex Stages redessinées pour une meilleure lisibilité\nGuide Quests ajoutées à Story (Hard) / Origin (Hard)",
+            fr: "Ajout d'un effet de transition de zone sur l'écran Aventure\nLes boutons de zone affichent désormais l'état de complétion des Ex Stages et le nombre d'étoiles obtenues\nIcônes des Ex Stages redessinées pour une meilleure lisibilité\nGuide Quests ajoutées à Story (Difficile) / Origin (Difficile)",
             es: 'Se añadió efecto de transición de área a la pantalla de Aventura\nBotones de área mejorados para mostrar el estado de despeje de la Etapa Ex y la cantidad de estrellas obtenidas\nDiseño del ícono de Etapa Ex cambiado para mejorar la visibilidad\nSe añadieron Misiones Guía a Historia (Difícil) / Origen (Difícil)',
           },
           {

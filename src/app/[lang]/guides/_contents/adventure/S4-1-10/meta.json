@@ -4,7 +4,7 @@
     "jp": "シーズン4(ハード) : 三つの鳴き声",
     "kr": "시즌 4 하드 : 세 울음소리",
     "zh": "S4 困难：三声啼哭",
-    "fr": "S4 Hard : Trois Cris",
+    "fr": "S4 Difficile : Trois Cris",
     "es": "S4 Difícil: Tres gritos"
   },
   "description": {
@@ -12,8 +12,8 @@
     "jp": "ストーリーS4ハード1-10ボス「三つの鳴き声」攻略 — デバフなしではほぼ無敵。バフを維持しつつ凍結でダメージ軽減を貫き、チェーンで一気に削る。クリアのコツ。",
     "kr": "스토리 S4 하드 1-10 보스 세 울음소리 공략 — 디버프 없이는 거의 무적. 버프를 유지하며 빙결로 피해 감소를 뚫고 체인으로 폭딜. 클리어 팁.",
     "zh": "主线S4困难1-10 Boss三声啼哭攻略 — 无debuff时近乎无敌：保持己方增益，靠冰冻穿透其减伤，再用连锁爆发。机制与通关技巧。",
-    "fr": "Boss S4 Hard 1-10 : Trois Cris — quasi invincible sans debuff : gardez vos buffs, Freeze pour percer sa réduction, puis burst en chaîne. Mécaniques et astuces.",
-    "es": "Jefe S4 Hard 1-10 Tres gritos — casi invencible sin debuffs: mantén tus bonos, aplica Congelación para perforar su reducción y encadena la ráfaga. Consejos."
+    "fr": "Boss S4 Difficile 1-10 : Trois Cris — quasi invincible sans debuff : gardez vos buffs, Freeze pour percer sa réduction, puis burst en chaîne. Mécaniques et astuces.",
+    "es": "Jefe S4 Difícil 1-10 Tres gritos — casi invencible sin debuffs: mantén tus bonos, aplica Congelación para perforar su reducción y encadena la ráfaga. Consejos."
   },
   "icon": "T_DungeonArea_30",
   "author": "Sevih",

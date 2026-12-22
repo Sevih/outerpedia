@@ -45,7 +45,7 @@ export const LABELS = {
     jp: '以下はすべて「まとめてスキップ」画面からスキップできます。タブはコンテンツごと：特別依頼：正体究明、ストーリーハード、任意で特別依頼：生態調査。',
     kr: '아래 항목은 모두 일괄 소탕 창에서 소탕합니다. 콘텐츠마다 탭이 있습니다: 특별 의뢰 : 정체 규명, 스토리 하드, 선택으로 특별 의뢰 : 생태 조사.',
     zh: '以下内容都在批量扫荡窗口中扫荡，每项内容一个标签页：特别委托：查清身份、剧情困难，以及可选的特别委托：生态调查。',
-    fr: 'Tout ce qui suit se balaie depuis la fenêtre Tout balayer, un onglet par contenu : Demande spéciale : Identification, Story Hard et, en option, Demande spéciale : Étude écologique.',
+    fr: 'Tout ce qui suit se balaie depuis la fenêtre Tout balayer, un onglet par contenu : Demande spéciale : Identification, Story Difficile et, en option, Demande spéciale : Étude écologique.',
     es: 'Todo lo de abajo se barre desde la ventana Barrido Total, una pestaña por contenido: Encargo especial: Identificación, Hist. difícil y, opcionalmente, Encargo especial: Estudio ecológico.',
   },
   sweep_optional: {
@@ -141,7 +141,7 @@ export const LABELS = {
     jp: '毎月最低ノーマル100階・ハード7階クリア（可能なら全階）。',
     kr: '매월 최소 노말 100층 · 하드 7층 클리어（가능하면 전층）.',
     zh: '每月至少通关普通100层及困难7层（如可能全层通关）。',
-    fr: 'Clear au minimum le Floor 100 Normal et le Floor 7 Hard chaque mois (tous les Floors si possible).',
+    fr: 'Clear au minimum le Floor 100 Normal et le Floor 7 Difficile chaque mois (tous les Floors si possible).',
     es: 'Completa como mínimo el piso 100 Normal y el piso 7 Difícil cada mes (todos los pisos si es posible).',
   },
   heading_totalBaseline: {
@@ -189,7 +189,7 @@ export const LABELS = {
     jp: 'ハードモード ストーリーボス',
     kr: '하드 모드 스토리 보스',
     zh: '困难模式 剧情Boss',
-    fr: 'Bosses Story Hard Mode',
+    fr: 'Boss Story en Difficile',
     es: 'Jefes de Historia en Modo Difícil',
   },
   affectionItemsLabel: {
@@ -292,7 +292,7 @@ export const SWEEP_ROWS: SweepRow[] = [
       jp: 'オリジンハードのボス（シーズン1〜3）',
       kr: '오리진 하드 보스 (시즌 1~3)',
       zh: '起源困难Boss（第1～3季）',
-      fr: "Boss de l'Histoire d'origine Hard, saisons 1 à 3",
+      fr: "Boss de l'Histoire d'origine en Difficile, saisons 1 à 3",
       es: 'Jefes de Origen Difícil, temporadas 1 a 3',
     },
     cost: {
