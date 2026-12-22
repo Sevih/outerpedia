@@ -14,7 +14,8 @@
  *     l'attaque pose à coup sûr avant le DoT n'est pas à déclarer (bursts de G. Notia) ;
  *   - `eeFrom` / `eeBelow` : la ligne joue à partir de / sous ce niveau d'EE porté,
  *     1 = dès +0 (Bell Cranel : son EE rend ses Burn irrésistibles) ;
- *   - `unique` : une seule instance à la fois sur la cible (`IsIDOverlap` faux).
+ *   - `unique` : une seule instance par `id` sur la cible (`IsIDOverlap` faux) ; une
+ *     nouvelle pose remplace l'ancienne, sauf si elle durerait moins (`CBuff`).
  *
  * `dotBoost` : ‰ ajoutés au taux des DoT de la cible, de `types` donnés. Ils se
  * SOMMENT, et valent pour les DoT de toute l'équipe. `from` : `kit`, `transcend`
