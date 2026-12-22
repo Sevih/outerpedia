@@ -19,9 +19,12 @@
  * Ne jette jamais : la sauvegarde LOCALE a déjà réussi, l'appelant relaie
  * l'éventuel échec de publication (l'admin le lit et republie).
  */
-import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { purgeEdge, RUNTIME_CACHE_CONTROL } from '@/lib/r2';
+import { runCommand } from './run-command';
+
+/** Un seul petit fichier à envoyer : au-delà, R2 ou le réseau ne répond pas. */
+const PUBLISH_TIMEOUT_MS = 60_000;
 
 /**
  * Fichiers curés publiés en runtime (`data/curated/<name>` → clé `data/<name>`).
@@ -54,7 +57,7 @@ async function publishRuntimeJson(name: string): Promise<RuntimePublishResult> {
 
   // Spawn direct sans shell (cf. assets-push : le shell Windows redécouperait
   // les arguments sur les espaces du chemin et du header).
-  const res = spawnSync(
+  const res = await runCommand(
     'rclone',
     [
       'copyto',
@@ -65,9 +68,8 @@ async function publishRuntimeJson(name: string): Promise<RuntimePublishResult> {
       '--s3-no-check-bucket',
     ],
     {
-      encoding: 'utf8',
+      timeoutMs: PUBLISH_TIMEOUT_MS,
       env: {
-        ...process.env,
         RCLONE_S3_PROVIDER: 'Cloudflare',
         RCLONE_S3_ENDPOINT: R2_ENDPOINT,
         RCLONE_S3_ACCESS_KEY_ID: R2_ACCESS_KEY_ID,
@@ -79,14 +81,16 @@ async function publishRuntimeJson(name: string): Promise<RuntimePublishResult> {
     return {
       ok: false,
       purged: false,
-      error: `rclone introuvable (winget install Rclone.Rclone) : ${res.error.message}`,
+      error: res.error.includes('ENOENT')
+        ? `rclone introuvable (winget install Rclone.Rclone) : ${res.error}`
+        : `rclone : ${res.error}`,
     };
   }
-  if (res.status !== 0) {
+  if (!res.ok) {
     return {
       ok: false,
       purged: false,
-      error: `rclone a échoué : ${res.stderr?.trim() || res.status}`,
+      error: `rclone a échoué : ${res.stderr.trim() || res.code}`,
     };
   }
 

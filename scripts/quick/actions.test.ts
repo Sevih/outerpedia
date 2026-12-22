@@ -7253,7 +7253,7 @@ describe('addComics — écritures injectées', () => {
         return { made: 4, skipped: 0 };
       },
       pushEditorial: () => void calls.chain.push('editorial'),
-      pushAssets: () => {
+      pushAssets: async () => {
         calls.chain.push('assets');
         return { ok: true, error: '' };
       },
@@ -7371,7 +7371,7 @@ describe('addComics — écritures injectées', () => {
   });
 
   it('push R2 en échec : les originaux sont déposés, mais ni repli ni commit', async () => {
-    const { calls, fake } = deps({ pushAssets: () => ({ ok: false, error: 'R2 muet' }) });
+    const { calls, fake } = deps({ pushAssets: async () => ({ ok: false, error: 'R2 muet' }) });
     const out = await addComics([{ lang: 'EN', files: [page('a_EN.png')] }], undefined, fake);
 
     expect(out.ok).toBe(false);
@@ -8120,9 +8120,9 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
     expect(sh(work, 'status', '--porcelain')).toBe('A  autre.txt');
   });
 
-  it('« Pousser » envoie ce qui attend ; rien à pousser n’est pas une erreur', () => {
+  it('« Pousser » envoie ce qui attend ; rien à pousser n’est pas une erreur', async () => {
     const { work, bare } = repo();
-    expect(pushMain(undefined, work)).toEqual({ ok: true, log: ['rien à pousser.'] });
+    expect(await pushMain(undefined, work)).toEqual({ ok: true, log: ['rien à pousser.'] });
 
     write(work, 'data.json', '{"a":1}\n');
     commitPaths(['data.json'], 'chore: un', undefined, work);
@@ -8130,20 +8130,21 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
     commitPaths(['data.json'], 'chore: deux', undefined, work);
 
     const steps: [string, boolean | undefined][] = [];
-    const out = pushMain((line, doing) => steps.push([line, doing]), work);
+    const out = await pushMain((line, doing) => steps.push([line, doing]), work);
 
     expect(out).toEqual({ ok: true, log: ['poussé — la CI build et déploie.'] });
     // Que du `.json` dans ce qui part : le pre-push est sauté, rien à annoncer.
     expect(steps).toEqual([
+      ['git fetch', true],
       ['git push', true],
       ['poussé — la CI build et déploie.', undefined],
     ]);
     expect(head(bare)).toBe(head(work));
     expect(gitState(work)).toEqual({ branch: 'main', ahead: 0, behind: 0 });
-    expect(pushMain(undefined, work)).toEqual({ ok: true, log: ['rien à pousser.'] });
+    expect(await pushMain(undefined, work)).toEqual({ ok: true, log: ['rien à pousser.'] });
   });
 
-  it('annonce le pre-push AVANT, dès qu’un commit en attente porte autre chose que du JSON', () => {
+  it('annonce le pre-push AVANT, dès qu’un commit en attente porte autre chose que du JSON', async () => {
     const { work, bare } = repo();
     write(work, 'data.json', '{"a":1}\n');
     commitPaths(['data.json'], 'chore: donnee', undefined, work);
@@ -8151,14 +8152,14 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
     commitPaths(['code.ts'], 'feat: code', undefined, work);
 
     const doing: string[] = [];
-    const out = pushMain((line, d) => void (d && doing.push(line)), work);
+    const out = await pushMain((line, d) => void (d && doing.push(line)), work);
 
-    expect(doing).toEqual(['pre-push : typecheck… (une minute), puis git push']);
+    expect(doing).toEqual(['git fetch', 'pre-push : typecheck… (une minute), puis git push']);
     expect(out.ok).toBe(true);
     expect(head(bare)).toBe(head(work));
   });
 
-  it('branche en retard : le push est refusé, les commits restent, le conseil est donné', () => {
+  it('branche en retard : le push est refusé, les commits restent, le conseil est donné', async () => {
     const { root, work, bare } = repo();
     pushFromElsewhere(root, bare);
     write(work, 'data.json', '{"a":1}\n');
@@ -8166,26 +8167,27 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
     // Sans `git fetch`, le dépôt ne sait rien de ce retard.
     expect(gitState(work)).toEqual({ branch: 'main', ahead: 1, behind: 0 });
 
-    const refused = pushMain(undefined, work);
+    const refused = await pushMain(undefined, work);
     expect(refused.ok).toBe(false);
     expect(refused.log).toHaveLength(2);
-    expect(refused.log[0]).toMatch(/^git push a échoué \(1 commit reste en local\) : /);
+    expect(refused.log[0]).toBe(
+      'la branche main a 1 commit de retard sur l’amont : rien n’est parti (1 commit en local).',
+    );
     expect(refused.log[1]).toBe('Corriger avec `git pull --rebase` puis « Pousser » de nouveau.');
     expect(sh(work, 'log', '-1', '--format=%s')).toBe('chore: local');
 
-    // Une fois l'amont relu (au terminal), le retard se compte — et le push
-    // reste refusé tant que le `pull --rebase` n'est pas fait.
-    sh(work, 'fetch');
+    // L'amont relu, le retard se compte — et le push reste refusé tant que le
+    // `pull --rebase` n'est pas fait.
     expect(gitState(work)).toEqual({ branch: 'main', ahead: 1, behind: 1 });
-    expect(pushMain(undefined, work).log.at(-1)).toContain('git pull --rebase');
+    expect((await pushMain(undefined, work)).log.at(-1)).toContain('git pull --rebase');
 
     sh(work, 'pull', '--rebase');
     expect(gitState(work)).toEqual({ branch: 'main', ahead: 1, behind: 0 });
-    expect(pushMain(undefined, work).ok).toBe(true);
+    expect((await pushMain(undefined, work)).ok).toBe(true);
     expect(head(bare)).toBe(head(work));
   });
 
-  it('sans amont : `ahead` est `null`, le commit passe et rien ne se pousse', () => {
+  it('sans amont : `ahead` est `null`, le commit passe et rien ne se pousse', async () => {
     const { work } = lone();
     expect(gitState(work)).toEqual({ branch: 'main', ahead: null, behind: 0 });
 
@@ -8197,7 +8199,7 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
         'committé — la branche main n’a pas d’amont : rien à pousser d’ici.',
       ],
     });
-    expect(pushMain(undefined, work)).toEqual({
+    expect(await pushMain(undefined, work)).toEqual({
       ok: false,
       log: ['la branche main n’a pas d’amont : rien à pousser d’ici.'],
     });

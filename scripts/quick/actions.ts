@@ -63,6 +63,7 @@ import {
   publishEvents,
   type RuntimePublishResult,
 } from '@/lib/admin/runtime-publish';
+import { runCommand } from '@/lib/admin/run-command';
 import { loadEventsForAdmin, saveEvents, validateEvents } from '@/lib/admin/events-store';
 import {
   EVENT_BLOCK_KINDS,
@@ -495,6 +496,17 @@ function journal(report?: Report) {
 
 const EDITORIAL_COMICS = resolve('.editorial/comics');
 
+/** Le staging entier peut partir (des centaines de fichiers) : large, mais fini. */
+const ASSETS_TIMEOUT_MS = 15 * 60_000;
+
+/** `assets:push` : ce que le staging a de neuf sur R2, puis la purge de l'edge. */
+async function pushAssets(): Promise<{ ok: boolean; error: string }> {
+  const r = await runCommand(process.execPath, [resolve('scripts/assets-push.mjs')], {
+    timeoutMs: ASSETS_TIMEOUT_MS,
+  });
+  return { ok: r.ok, error: (r.error ?? r.stderr).trim() };
+}
+
 // ---------------------------------------------------------------- git --------
 
 /** Où en est la branche par rapport à son amont — ce que montre « Pousser ». */
@@ -599,6 +611,11 @@ export function commitPaths(
   return { ok: true, log: j.lines };
 }
 
+const FETCH_TIMEOUT_MS = 30_000;
+/** Le pre-push joue trois typechecks : une minute d'ordinaire, bien plus sur une machine chargée. */
+const PUSH_TIMEOUT_MS = 10 * 60_000;
+const PULL_FIRST = 'Corriger avec `git pull --rebase` puis « Pousser » de nouveau.';
+
 /**
  * « Pousser » : `git push` de la branche courante, avec tous les commits que
  * les gestes y ont laissés.
@@ -616,8 +633,13 @@ export function commitPaths(
  *
  * Un refus ne perd rien : les commits restent locaux. Le cas courant est une
  * branche en retard — le `git pull --rebase` se fait au terminal, pas d'ici.
+ * L'amont est donc relu d'abord : le retard se dit avant la minute du typecheck.
+ * Injoignable, rien à comparer — c'est le push qui dira ce qui ne va pas.
+ *
+ * Asynchrone et bornée (`runCommand`) : la page et les autres gestes vivent
+ * pendant la minute du typecheck, et un git muet ne tient pas quick indéfiniment.
  */
-export function pushMain(report?: Report, cwd?: string): Outcome {
+export async function pushMain(report?: Report, cwd?: string): Promise<Outcome> {
   const j = journal(report);
 
   const { branch, ahead } = gitState(cwd);
@@ -625,18 +647,33 @@ export function pushMain(report?: Report, cwd?: string): Outcome {
     return { ok: false, log: [`la branche ${branch} n’a pas d’amont : rien à pousser d’ici.`] };
   if (!ahead) return { ok: true, log: ['rien à pousser.'] };
 
+  j.doing('git fetch');
+  await runCommand('git', ['fetch'], { cwd, timeoutMs: FETCH_TIMEOUT_MS });
+  const { behind } = gitState(cwd);
+  if (behind)
+    return {
+      ok: false,
+      log: [
+        `la branche ${branch} a ${commits(behind)} de retard sur l’amont : rien n’est parti (${commits(ahead)} en local).`,
+        PULL_FIRST,
+      ],
+    };
+
   const dataOnly = git(['diff', '--name-only', '@{u}..HEAD'], cwd)
     .out.split('\n')
     .filter(Boolean)
     .every((p) => p.endsWith('.json'));
   j.doing(dataOnly ? 'git push' : 'pre-push : typecheck… (une minute), puis git push');
-  const push = git(['push', ...(dataOnly ? ['--no-verify'] : [])], cwd);
+  const push = await runCommand('git', ['push', ...(dataOnly ? ['--no-verify'] : [])], {
+    cwd,
+    timeoutMs: PUSH_TIMEOUT_MS,
+  });
   if (!push.ok)
     return {
       ok: false,
       log: [
-        `git push a échoué (${commits(ahead)} ${ahead > 1 ? 'restent' : 'reste'} en local) : ${push.out}`,
-        'Corriger avec `git pull --rebase` puis « Pousser » de nouveau.',
+        `git push a échoué (${commits(ahead)} ${ahead > 1 ? 'restent' : 'reste'} en local) : ${[push.stdout, push.stderr, push.error].filter(Boolean).join('\n').trim()}`,
+        PULL_FIRST,
       ],
     };
   j.done('poussé — la CI build et déploie.');
@@ -1909,7 +1946,7 @@ export interface ComicsDeps {
   /** Sauvegarde des originaux (`editorial:push`). */
   pushEditorial: () => void;
   /** `assets:push` : le staging sur R2, puis la purge de l'edge. */
-  pushAssets: () => { ok: boolean; error: string };
+  pushAssets: () => Promise<{ ok: boolean; error: string }>;
   /** Repli committé réaligné sur le manifeste en ligne ; rend ce qu'il a fait. */
   syncSeed: () => string;
   commitPaths: (paths: string[], message: string, report?: Report) => Outcome;
@@ -1920,12 +1957,7 @@ export const COMICS_DEPS: ComicsDeps = {
   dir: EDITORIAL_COMICS,
   collect: collectComics,
   pushEditorial,
-  pushAssets: () => {
-    const push = spawnSync(process.execPath, [resolve('scripts/assets-push.mjs')], {
-      encoding: 'utf8',
-    });
-    return { ok: push.status === 0, error: (push.stderr ?? '').trim() };
-  },
+  pushAssets,
   syncSeed: () => syncComicsSeed(),
   commitPaths,
 };
@@ -1982,7 +2014,7 @@ export async function addComics(
   j.done('originaux sauvegardés sur R2 (editorial:push).');
 
   j.doing('push R2 du staging, puis purge de l’edge — l’étape la plus lente');
-  const push = deps.pushAssets();
+  const push = await deps.pushAssets();
   if (!push.ok) return { ok: false, log: [...log, `assets:push a échoué : ${push.error}`] };
   j.done('poussé sur R2 — la galerie lit le manifeste à la requête.');
 
