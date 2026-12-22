@@ -48,19 +48,16 @@ describe('ContentRulesNote', () => {
     }
   });
 
-  it.each(['origin_very_hard', 'chaos_rift'])('%s : compté, pas encore contrôlé', (modeSlug) => {
-    expect(
-      renderToStaticMarkup(<ContentRulesNote target={{ modeSlug, mode: 'X' }} {...labels} />),
-    ).toContain('X: not checked');
-  });
-
-  it('plus de note pour Dimensional Singularity, mesurée de E à EX+', () => {
-    expect(
-      renderToStaticMarkup(
-        <ContentRulesNote target={{ modeSlug: 'monad_battle_2', mode: 'DS' }} {...labels} />,
-      ),
-    ).toBe('');
-  });
+  // Mesurés en jeu : Dimensional Singularity de E à EX+ (21/12), Very Hard 10-5
+  // et Chaos Rift tier 1 (22/12).
+  it.each(['monad_battle_2', 'origin_very_hard', 'chaos_rift'])(
+    'plus de note pour %s, mesuré en jeu',
+    (modeSlug) => {
+      expect(
+        renderToStaticMarkup(<ContentRulesNote target={{ modeSlug, mode: 'X' }} {...labels} />),
+      ).toBe('');
+    },
+  );
 
   it('un contenu compté mais pas contrôlé en jeu a sa propre note', () => {
     // Un mode placé le temps du test garde la branche `uncheckedLabel` couverte

@@ -269,13 +269,11 @@ export const UNCOUNTED_RULES_MODES: ReadonlySet<string> = new Set<string>([]);
  * Contenus dont les règles sont comptées mais pas encore contrôlées par un
  * combat en jeu. Retirer un mode d'ici quand une mesure confirme son calcul.
  * Dimensional Singularity (`monad_battle_2`) en est sortie le 21/12, mesurée de
- * E à EX+ (sevih, 21/12 19:06). Un mode qui sort d'`UNCOUNTED_RULES_MODES`
- * avant d'être mesuré passe ici.
+ * E à EX+ (sevih, 21/12 19:06) ; Story Very Hard et Chaos Rift le 22/12
+ * (VH 10-5 et Rift tier 1, plancher du taux compris). Un mode qui sort
+ * d'`UNCOUNTED_RULES_MODES` avant d'être mesuré passe ici.
  */
-export const UNCHECKED_RULES_MODES: ReadonlySet<string> = new Set<string>([
-  'origin_very_hard', // Story Very Hard : Regional Resonance
-  'chaos_rift', // tiers et effets de boss
-]);
+export const UNCHECKED_RULES_MODES: ReadonlySet<string> = new Set<string>([]);
 
 /** Avertissement au-dessus des résultats pour une cible de ces contenus. */
 export function ContentRulesNote({
