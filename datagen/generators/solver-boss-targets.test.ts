@@ -14,6 +14,7 @@ import charactersData from '../../data/generated/damage/characters.json';
 import growthData from '../../data/generated/damage/growth.json';
 import buffsData from '../../data/generated/damage/buffs.json';
 import targetsData from '../../data/generated/damage/targets.json';
+import glossariesData from '../../data/generated/glossaries.json';
 import encountersData from '../../data/generated/encounters.json';
 import singularityData from '../../data/generated/singularity.json';
 import {
@@ -24,6 +25,14 @@ import {
 } from '../../src/lib/damage/inputs';
 import { resolvePresetTarget } from '../../src/lib/damage/preset-target';
 import { singularityExBuffOf, type SingularityData } from '../../src/lib/damage/singularity';
+import { guildRaidGeas } from '../../src/lib/damage/geas';
+import { getElementSuperiority } from '../../src/lib/damage/formula';
+import type { GeasBuffs } from '../../src/lib/damage/passives';
+import {
+  Element,
+  ELEMENT_SUPERIOR_RATE_PERMILLE,
+  ElementSuperiority,
+} from '../../src/lib/damage/types';
 import { gamedata } from '../lib/paths';
 import { buildSingularity } from './singularity';
 import {
@@ -31,6 +40,8 @@ import {
   type BossTarget,
   type BossTargetPassive,
   type BossTargetsFile,
+  type GuildRaidTarget,
+  type WorldBossTarget,
 } from './solver-boss-targets';
 
 const path = resolve('data/generated/solver/boss-targets.json');
@@ -81,11 +92,17 @@ interface Scenario {
   id: string;
   team: string[];
   declared: BossTargetPassive[];
+  /** Relation d'élément du héros face au boss, avantage forcé compris. */
+  relation?: BossTargetPassive['when'];
+  /** Geas choisi, tel que le lit le moteur. */
+  geas?: GeasBuffs;
 }
 
 /** Ce que le FICHIER ajoute, par effet — la lecture que fait gear-solver. */
-function read(boss: BossTarget, s: Scenario): Record<BossTargetPassive['effect'], number> {
-  const out = { dmg: 0, def: 0, chc: 0, crit_dmg: 0 };
+function read(boss: Pick<BossTarget, 'passives'>, s: Scenario) {
+  const out = { dmg: 0, def: 0, chc: 0, crit_dmg: 0, atk: 0, hp: 0, hero_def: 0, eff: 0 };
+  const flat = { eff_flat: 0, pen: 0, advantage: 0 };
+  const all: Record<BossTargetPassive['effect'], number> = { ...out, ...flat };
   const members = [s.id, ...s.team].map(hero);
   for (const p of boss.passives) {
     const me = hero(s.id);
@@ -102,13 +119,30 @@ function read(boss: BossTarget, s: Scenario): Record<BossTargetPassive['effect']
     }
     if ((p.state || p.stacks || p.per) && !declared) continue;
     if (p.unless && s.declared.some((d) => d.id === p.unless)) continue;
-    out[p.effect] += p.value * (p.stacks ? 4 : p.per ? 3 : 1);
+    // Skill 1 du scénario, sur une seule cible.
+    if (p.range === 'all') continue;
+    if (p.when && p.when !== s.relation) continue;
+    if (p.needs && !members.some((m) => m.class === p.needs!.class)) continue;
+    const each = p.each;
+    const times = each
+      ? Math.min(
+          each.max,
+          members.filter((m) =>
+            each.element ? m.element === each.element : m.class === each.class,
+          ).length,
+        )
+      : p.stacks
+        ? 4
+        : p.per
+          ? 3
+          : 1;
+    all[p.effect] += (p.value ?? 1) * times;
   }
-  return out;
+  return all;
 }
 
 /** Le même scénario dans le moteur, avec ou sans le kit du boss. */
-function engine(monsterId: string | undefined, s: Scenario) {
+function engine(monsterId: string | undefined, s: Scenario, element = 'fire', trace = false) {
   const has = (f: (p: BossTargetPassive) => unknown): BossTargetPassive[] => s.declared.filter(f);
   const says = (what: string): boolean => has((p) => p.state?.en === what).length > 0;
   const attacker: AttackerBuildInput = {
@@ -117,29 +151,42 @@ function engine(monsterId: string | undefined, s: Scenario) {
     affinityLevel: 0,
     codexLevel: 0,
     skillLevels: {},
-    sheet: { atk: 10000, def: 5000, hp: 20000, critical_rate: 900, critical_dmg: 9000 },
+    sheet: {
+      atk: 10000,
+      def: 5000,
+      hp: 20000,
+      critical_rate: 900,
+      critical_dmg: 9000,
+      buff_chance: 200,
+    },
     allies: s.team.map((id) => ({ id })),
     metConditions: has((p) => p.state).map((p) => p.id),
     buffStacks: Object.fromEntries(has((p) => p.stacks).map((p) => [p.id, 4])),
+    ...(has((p) => p.stacks === 99).length ? { killCount: 4 } : {}),
     ...(has((p) => p.per === 'hero_buffs').length ? { buffCount: 3 } : {}),
     ...(has((p) => p.per === 'hero_debuffs').length ? { debuffCount: 3 } : {}),
     ...(has((p) => p.state?.en.startsWith('Attacker HP')).length ? { hpPct: 50 } : {}),
   };
   const target: TargetBuildInput = {
-    element: 'fire',
+    element,
     stats: { hp: 5_000_000, def: 2000, dmgRed: 500 },
     boss: true,
+    ...(has((p) => p.per === 'target_debuffs').length ? { debuffCount: 3 } : {}),
+    ...(monsterId !== undefined && s.geas ? { geas: [s.geas] } : {}),
     ...(monsterId !== undefined
       ? { monsterId, enraged: says('Boss enraged'), broken: says('Boss broken') }
       : {}),
   };
-  const r = buildDamageReport(attacker, target, data);
+  const r = buildDamageReport(attacker, target, data, { trace });
   const branches = r.slots[0].report.states[0].branches;
   const rate = (b: string): number => branches.find((x) => x.branch === b)!.damageRate;
   return {
     critical: rate('critical'),
     def: r.targetStats.def!,
     chc: r.combatStats.critical_rate!,
+    stats: r.combatStats,
+    // Taux élémentaire, connu de la seule trace.
+    elemental: branches[0].trace?.find((t) => t.ref === '§ 6')?.out,
   };
 }
 
@@ -253,3 +300,254 @@ describe.skipIf(!existsSync(path) && !tables)(
     }, 120_000);
   },
 );
+
+/** Le fichier committé porte-t-il déjà World Boss et Guild Raid ? */
+const committed = existsSync(path)
+  ? (JSON.parse(readFileSync(path, 'utf8')) as BossTargetsFile)
+  : undefined;
+const served = committed?.modes['world-boss'] !== undefined;
+
+/** Lignes de buff des skills d'un héros, d'un type de skill au besoin. */
+const rowsOf = (id: string, skillType?: string) =>
+  hero(id).skills.flatMap((ref) => {
+    const skill = data.characters.skills[ref.id];
+    return !skill || (skillType && skill.type !== skillType)
+      ? []
+      : skill.levels.flatMap((l) => l.buffIds.flatMap((b) => data.buffs.buffs[b] ?? []));
+  });
+/** Un passif premium est déjà dans la fiche : le taux du boss ne porte plus sur elle
+ *  mais sur la fiche sans lui, que ce test ne refait pas. */
+const premium = (id: string, stat: string): boolean =>
+  rowsOf(id).some((r) => r.type === 'BT_STAT_PREMIUM' && r.stat === stat);
+
+describe.skipIf(!served && !tables)('boss-targets.json — World Boss et Guild Raid', () => {
+  let file: BossTargetsFile;
+  beforeAll(() => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    file = served ? committed! : buildBossTargets(buildSingularity());
+    warn.mockRestore();
+  }, 120_000);
+
+  type Ref = {
+    mode: string;
+    retired?: boolean;
+    group?: string;
+    difficulty?: { key: string };
+    monsters: { id: string; role?: string }[];
+    ranks?: { name: string }[];
+  };
+  const encounters = encountersData as unknown as Record<string, Ref>;
+  const fights = (mode: RegExp): [string, Ref, string][] =>
+    Object.entries(encounters)
+      .filter(([, d]) => mode.test(d.mode) && !d.retired)
+      .flatMap(([k, d]) =>
+        d.monsters.filter((m) => m.role === 'boss').map((m): [string, Ref, string] => [k, d, m.id]),
+      );
+  const raidKey = (d: Ref): string => /SEASON\d+_\w+$/.exec(d.group ?? '')![0];
+  const slug = (cet: string): string => cet.slice('CET_'.length).toLowerCase();
+
+  /** Stats de combat du calculateur, sans quirks de compte. */
+  const site = (dungeon: string, monster: string, spawn: number) => {
+    const t = resolvePresetTarget(`${dungeon}:${monster}`, spawn)!;
+    const s: Scenario = { id: find('EARTH', 'ATTACKER'), team: [], declared: [] };
+    const attacker: AttackerBuildInput = {
+      id: s.id,
+      level: 120,
+      affinityLevel: 0,
+      codexLevel: 0,
+      skillLevels: {},
+      sheet: { atk: 10000, def: 5000, hp: 20000, critical_rate: 500, critical_dmg: 3000 },
+    };
+    const target: TargetBuildInput = {
+      element: t.element,
+      stats: t.stats,
+      ...(t.premium ? { premium: t.premium } : {}),
+    };
+    const { targetStats } = buildDamageReport(attacker, target, data);
+    return { hp: targetStats.hp, def: targetStats.def, dmgRed: targetStats.dmgRed };
+  };
+
+  it('World Boss : tous les boss, chaque rang à sa phase, stats du calculateur', () => {
+    const { bosses } = file.modes['world-boss'];
+    const all = fights(/^world_boss$/);
+    expect(Object.keys(bosses).sort()).toEqual(all.map(([, , m]) => m).sort());
+    for (const [dungeon, , monster] of all) {
+      const boss = bosses[monster];
+      Object.values(boss.tiers).forEach((tier, i) =>
+        expect({ hp: tier.hp, def: tier.def, dmgRed: tier.dmgRed }, `${monster} rang ${i}`).toEqual(
+          site(dungeon, monster, i),
+        ),
+      );
+    }
+    // Une ligue à deux phases se partage les rangs, sans trou ni doublon.
+    for (const [dungeon, d] of Object.entries(encounters))
+      if (d.mode === 'world_boss' && !d.retired)
+        expect(
+          d.monsters.flatMap((m) => Object.keys(bosses[m.id].tiers)),
+          dungeon,
+        ).toEqual(d.ranks!.map((r) => r.name));
+  });
+
+  it('Guild Raid : tous les boss et stages, stats du calculateur', () => {
+    const { bosses } = file.modes['guild-raid'];
+    const all = fights(/^guild_raid_(main|sub)_boss$/);
+    expect(Object.keys(bosses).sort()).toEqual([...new Set(all.map(([, d]) => raidKey(d)))].sort());
+    for (const [dungeon, d, monster] of all) {
+      const tier = bosses[raidKey(d)].tiers[d.difficulty!.key.slice('stage_'.length)];
+      expect({ hp: tier.hp, def: tier.def, dmgRed: tier.dmgRed }, dungeon).toEqual(
+        site(dungeon, monster, 0),
+      );
+    }
+  });
+
+  it('passifs et geas : même effet que le moteur sur un S1', () => {
+    const CLASSES = ['ATTACKER', 'MAGE', 'DEFENDER', 'RANGER', 'PRIEST'];
+    const ELEMENTS = ['EARTH', 'WATER', 'FIRE', 'LIGHT', 'DARK'];
+    const heroes = ELEMENTS.flatMap((e) =>
+      CLASSES.flatMap(
+        (c) =>
+          Object.values(data.characters.characters).find(
+            (h) => h.element === `CET_${e}` && h.class === `CCT_${c}` && plain(h),
+          )?.id ?? [],
+      ),
+    );
+    // S1 sur une cible, qui ne pose rien : « par débuff du boss » compte les siens.
+    function plain(c: (typeof data.characters.characters)[string]): boolean {
+      const s1 = c.skills.map((x) => data.characters.skills[x.id]);
+      return (
+        !hidden(c) &&
+        s1.some((x) => x?.type === 'SKT_FIRST' && x.rangeType === 'SINGLE') &&
+        !rowsOf(c.id, 'SKT_FIRST').some((r) => (r.buffDebuffType ?? '').startsWith('DEBUFF'))
+      );
+    }
+    const of = (what: string): string[] =>
+      heroes.filter((h) => hero(h).element === what || hero(h).class === what);
+    expect(heroes.length).toBeGreaterThan(8);
+    const bad: string[] = [];
+    const effects = new Set<string>();
+    let checked = 0;
+    const compare = (
+      name: string,
+      monster: string,
+      boss: Pick<BossTarget, 'element' | 'passives'>,
+      extra: BossTargetPassive[] = [],
+      geas?: GeasBuffs,
+    ): void => {
+      const passives = [...boss.passives, ...extra];
+      const options = passives.filter((p) => p.state || p.stacks || p.per);
+      // Chaque case seule (toutes les lignes de même libellé ensemble), puis toutes.
+      const boxes = options.map((p) =>
+        options.filter((o) => o === p || (p.state && o.state?.en === p.state.en)),
+      );
+      const forced = passives.some((p) => p.effect === 'advantage');
+      for (const id of heroes) {
+        const mates = [
+          [],
+          of('CCT_DEFENDER'),
+          of('CET_DARK'),
+          of('CCT_ATTACKER'),
+          of('CCT_MAGE'),
+          of('CET_EARTH'),
+        ].map((list) => list.filter((m) => m !== id).slice(0, 3));
+        for (const team of mates)
+          for (const declared of [[], ...boxes, options]) {
+            const cet = (e: string): Element => ELEMENTS.indexOf(e.slice(4)) as Element;
+            const sup = getElementSuperiority(cet(hero(id).element), cet(boss.element));
+            const relation: BossTargetPassive['when'] =
+              forced || sup === ElementSuperiority.AttackerWin
+                ? 'advantage'
+                : sup === ElementSuperiority.AttackerLose
+                  ? 'disadvantage'
+                  : 'equal';
+            const s: Scenario = { id, team, declared, relation, ...(geas ? { geas } : {}) };
+            const want = read({ passives }, s);
+            // La trace quadruple le temps : une fois par héros suffit.
+            const trace = !team.length && !declared.length;
+            const bare = engine(undefined, s, slug(boss.element), trace);
+            const real = engine(monster, s, slug(boss.element), trace);
+            for (const [effect, v] of Object.entries(want)) if (v) effects.add(effect);
+            checked++;
+            const rated = (slug: string, st: string, sheet: number, rate: number) =>
+              premium(id, st)
+                ? 'premium'
+                : Math.max(0, bare.stats[slug] + Math.trunc((sheet * rate) / 1000));
+            // Un bonus tiré d'une stat (le sien ou celui d'un allié) suit la stat changée.
+            const reads =
+              (want.atk || want.hp || want.hero_def || want.eff || want.eff_flat) &&
+              [id, ...team].some((m) => rowsOf(m).some((r) => /^BT_DMG_\w*STAT$/.test(r.type)));
+            const seen = (slug: string, st: string): number | string =>
+              premium(id, st) ? 'premium' : real.stats[slug];
+            const expected = [
+              reads ? 'stat' : Math.max(300, bare.critical + want.dmg + want.crit_dmg),
+              Math.max(0, Math.trunc((2000 * (1000 + want.def)) / 1000)),
+              Math.max(0, bare.chc + want.chc),
+              rated('atk', 'ST_ATK', 10000, want.atk),
+              rated('hp', 'ST_HP', 20000, want.hp),
+              rated('def', 'ST_DEF', 5000, want.hero_def),
+              // Les points s'ajoutent à la fiche AVANT les taux, ceux des alliés compris.
+              premium(id, 'ST_BUFF_CHANCE')
+                ? 'premium'
+                : Math.max(
+                    0,
+                    Math.trunc(
+                      ((200 + want.eff_flat) * (bare.stats.buff_chance * 5 + want.eff)) / 1000,
+                    ),
+                  ),
+              (bare.stats.pierce_power_rate ?? 0) + want.pen,
+              trace && want.advantage ? ELEMENT_SUPERIOR_RATE_PERMILLE : bare.elemental,
+            ];
+            const got = [
+              reads ? 'stat' : real.critical,
+              real.def,
+              real.chc,
+              seen('atk', 'ST_ATK'),
+              seen('hp', 'ST_HP'),
+              seen('def', 'ST_DEF'),
+              seen('buff_chance', 'ST_BUFF_CHANCE'),
+              real.stats.pierce_power_rate ?? 0,
+              real.elemental,
+            ];
+            if (JSON.stringify(got) !== JSON.stringify(expected))
+              bad.push(
+                `${name} ${id} +[${team}] [${declared.map((p) => p.id)}] : moteur ${got}, fichier ${expected}`,
+              );
+          }
+      }
+    };
+
+    // Ligues hautes : elles portent tous les passifs des ligues basses.
+    for (const [monster, boss] of Object.entries(file.modes['world-boss'].bosses))
+      if ((boss as WorldBossTarget).league === 'Extreme League')
+        compare(`${boss.name} ${boss.phase}`, monster, boss);
+    const pool = (glossariesData as unknown as { geas: Parameters<typeof guildRaidGeas>[2] }).geas;
+    for (const [dungeon, d, monster] of fights(/^guild_raid_(main|sub)_boss$/)) {
+      if (d.difficulty!.key !== 'stage_5') continue;
+      const boss: GuildRaidTarget = file.modes['guild-raid'].bosses[raidKey(d)];
+      compare(raidKey(d), monster, boss);
+      const offered = guildRaidGeas(encounters[dungeon], encounters, pool) ?? [];
+      for (const g of boss.geas ?? [])
+        compare(
+          `${raidKey(d)} geas ${g.id}`,
+          monster,
+          boss,
+          g.passives,
+          offered.find((o) => o.id === g.id)!,
+        );
+    }
+    expect(checked).toBeGreaterThan(1000);
+    expect([...effects].sort()).toEqual([
+      'advantage',
+      'atk',
+      'chc',
+      'crit_dmg',
+      'def',
+      'dmg',
+      'eff',
+      'eff_flat',
+      'hero_def',
+      'hp',
+      'pen',
+    ]);
+    expect(bad.length, bad.slice(0, 12).join('\n')).toBe(0);
+  }, 240_000);
+});
