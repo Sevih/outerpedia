@@ -780,9 +780,6 @@ export interface SolverFiles {
   version: { schema: number; resVersion: string; hash: string; builtAt: string };
 }
 
-/** Groupes fixes du Reactor Starter 300003 jusqu'au patch du 22/12/2026, toujours en table. */
-const RETIRED_REACTOR_GROUPS = ['30000', '30100', '30200'];
-
 export function buildSolver(inputs: {
   setsView: SolverSetsView;
   /** Version des tables du jeu (`buildGameVersion()`) — pas de version.json sans elle. */
@@ -1330,7 +1327,12 @@ export function buildSolver(inputs: {
     }
     const wanted = new Set(Object.values(reactors).flatMap((r) => r.slots));
     // Servis sans être dans un `slots` : le rang des lignes des pièces déjà possédées.
-    for (const g of RETIRED_REACTOR_GROUPS) wanted.add(g);
+    // Un groupe qu'un patch retire du tirage reste en table, dans le même millier
+    // d'ids que les groupes tirés, que les Reactors sont seuls à occuper (30000,
+    // 30100 et 30200 du Starter 300003, retirés le 22/12/2026).
+    const blockOf = (g: string | undefined): number => Math.floor(Number(g) / 1000);
+    const blocks = new Set([...wanted].map(blockOf));
+    for (const o of optionRows) if (blocks.has(blockOf(o.GroupID))) wanted.add(o.GroupID!);
     const reactorGroups: Record<string, { id: string; grade: number; weight: number }[]> = {};
     for (const o of optionRows)
       if (wanted.has(o.GroupID ?? ''))
