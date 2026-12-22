@@ -1,5 +1,113 @@
 [
   {
+    "id": "383d457b",
+    "date": "2026-12-22",
+    "type": "guide",
+    "title": {
+      "en": "S4 Hard 3-10 : Irregular Queen",
+      "jp": "S4 ハード 3-10：イレギュラークイーン",
+      "kr": "S4 하드 3-10 : 이레귤러 퀸",
+      "zh": "S4 困难 3-10：异型怪女王",
+      "fr": "S4 Difficile 3-10 : Reine irrégulière",
+      "es": "S4 Difícil 3-10: Reina Irregular"
+    },
+    "content": {
+      "en": ["New Origin Story guide for S4 Hard 3-10 : Irregular Queen."],
+      "jp": ["S4「ハード」3-10の新しいオリジンストーリーガイド：イレギュラークイーン。"],
+      "kr": ["S4 ‘하드’ 3-10 구간의 새로운 오리진 스토리 가이드: 이레귤러 퀸."],
+      "zh": ["S4 困难 3-10 的新起源剧情指南：异型怪女王。"],
+      "fr": ["Nouveau guide de l'Histoire d'origine pour S4 Difficile 3-10 : Reine irrégulière."],
+      "es": ["Nueva guía de la Historia de Origen para S4 Difícil 3-10: Reina Irregular."]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/adventure/S4-3-10"
+    }
+  },
+  {
+    "id": "1b50b4bb",
+    "date": "2026-12-22",
+    "type": "guide",
+    "title": {
+      "en": "S4 Hard 4-10 : Betrayed Deshret",
+      "jp": "S4 ハード 4-10：見捨てられたデシュレト",
+      "kr": "S4 하드 4-10 : 배신당한 데슈레트",
+      "zh": "S4 困难 4-10：被背叛的戴休雷特",
+      "fr": "S4 Difficile 4-10 : Deshret",
+      "es": "S4 Difícil 4-10: Deshret traicionado"
+    },
+    "content": {
+      "en": ["New Origin Story guide for S4 Hard 4-10 : Betrayed Deshret."],
+      "jp": ["S4「ハード」4-10の新しいオリジンストーリーガイド：見捨てられたデシュレト。"],
+      "kr": ["S4 ‘하드’ 4-10 구간의 새로운 오리진 스토리 가이드: 배신당한 데슈레트."],
+      "zh": ["S4 困难 4-10 的新起源剧情指南：被背叛的戴休雷特。"],
+      "fr": ["Nouveau guide de l'Histoire d'origine pour S4 Difficile 4-10 : Deshret."],
+      "es": ["Nueva guía de la Historia de Origen para S4 Difícil 4-10: Deshret traicionado."]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/adventure/S4-4-10"
+    }
+  },
+  {
+    "id": "700aea50",
+    "date": "2026-12-22",
+    "type": "guide",
+    "title": {
+      "en": "S4 Hard 5-10 : Iota",
+      "jp": "S4 ハード 5-10：イオータ",
+      "kr": "S4 하드 5-10 : 요타",
+      "zh": "S4 困难 5-10：佑妲",
+      "fr": "S4 Difficile 5-10 : Iota",
+      "es": "S4 Difícil 5-10: Iota"
+    },
+    "content": {
+      "en": ["New Origin Story guide for S4 Hard 5-10 : Iota."],
+      "jp": ["S4「ハード」5-10の新しいオリジンストーリーガイド：イオータ。"],
+      "kr": ["S4 ‘하드’ 5-10 구간의 새로운 오리진 스토리 가이드: 요타."],
+      "zh": ["S4 困难 5-10 的新起源剧情指南：佑妲。"],
+      "fr": ["Nouveau guide de l'Histoire d'origine pour S4 Difficile 5-10 : Iota."],
+      "es": ["Nueva guía de la Historia de Origen para S4 Difícil 5-10: Iota."]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/adventure/S4-5-10"
+    }
+  },
+  {
+    "id": "07715e04",
+    "date": "2026-12-22",
+    "type": "update",
+    "title": {
+      "en": "Walking Fortress Vault Venion",
+      "jp": "歩行要塞バルトベニオン",
+      "kr": "보행요새 발트베니온",
+      "zh": "移动要塞瓦尔特贝尼翁",
+      "fr": "Venion du Caveau de Walking Fortress",
+      "es": "Fortaleza ambulante Vault Venion"
+    },
+    "content": {
+      "en": [
+        "Walking Fortress Vault Venion World Boss guide is being updated for the December 2026 version."
+      ],
+      "jp": ["歩行要塞バルトベニオン ワールドボスガイドは2026年12月版に向けて更新中です。"],
+      "kr": [
+        "보행요새 발트베니온 월드 보스 가이드를 2026년 12월 버전에 맞춰 업데이트하는 중입니다."
+      ],
+      "zh": ["移动要塞瓦尔特贝尼翁 世界首领指南正在更新至2026年12月版本。"],
+      "fr": [
+        "Le guide Boss mondial Venion du Caveau de Walking Fortress est en cours de mise à jour pour la version de décembre 2026."
+      ],
+      "es": [
+        "La guía de Jefe Mundial Fortaleza ambulante Vault Venion se está actualizando para la versión de diciembre de 2026."
+      ]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/world-boss/venion"
+    }
+  },
+  {
     "id": "7bd68b11",
     "date": "2026-12-22",
     "type": "guide",
