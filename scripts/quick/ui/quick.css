@@ -784,6 +784,21 @@ td.dim {
 .savebar span {
   margin-right: auto;
 }
+/* Le disque a changé sous la saisie (`staleNote`, lib.js) : une ligne à elle. */
+.stale-note {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  flex: 1 0 100%;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-subtle);
+  color: var(--content);
+}
+.stale-note p {
+  flex: 1 1 260px;
+  margin: 0;
+}
 
 /* ---------------------------------------------------------------- journal
    Une bande dans le flux, entre les sections et le contenu, absente au repos

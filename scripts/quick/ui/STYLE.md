@@ -288,6 +288,9 @@ La barre d'enregistrement de Rangs, Noms, Fiche perso (la sienne, et celle des b
 </div>
 ```
 
+Enregistrement refusé parce que le disque a changé (`stale`) : `staleNote(bar, { copy, reload })` de `lib.js` y pose
+une ligne `.stale-note` — la saisie reste, « Copier ma saisie » ou « Recharger en l'abandonnant ».
+
 ### Icônes
 
 `state.imgBase` (de `/api/state`) est la base des images du site :

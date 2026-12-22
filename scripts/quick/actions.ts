@@ -1056,7 +1056,7 @@ function eventsCommitMessage(list: EventEntry[], disk: EventEntry[]): string {
  * Enregistre la LISTE complète des événements (le contrat de la route admin :
  * l'écran est l'éditeur, il renvoie son état) : `was` — la liste telle que la
  * page l'avait chargée — doit être ce que le disque porte encore, sinon
- * `stale` et rien n'est écrit (la page relit) ; `validateEvents` AVANT toute
+ * `stale` et rien n'est écrit (la page garde sa saisie) ; `validateEvents` AVANT toute
  * écriture, chaque refus situé (`issues`) pour la page et dit au journal ;
  * puis `saveEvents` (le fichier, canonique), `publishEvents` (R2 et purge de
  * l'edge : le site lit R2 au runtime, l'événement paraît SANS déploiement) et
@@ -1085,7 +1085,9 @@ export async function saveEventList(
   const disk = deps.loadEvents();
   if (canonJson(was) !== canonJson(disk))
     return refuse(
-      ['REFUSÉ — le disque a changé depuis le chargement : la page est relue, rien n’est écrit.'],
+      [
+        'REFUSÉ — le disque a changé depuis le chargement : rien n’est écrit, la saisie reste à la page.',
+      ],
       [],
       true,
     );
@@ -2918,8 +2920,9 @@ export interface SheetRefusal {
 /**
  * Ce que rend `saveCharacterSheet`. `written` : un store a écrit, la page relit
  * le disque. `stale` : refusé parce que le DISQUE avait changé sous un champ de
- * la fiche, ou sous l'entrée curée de l'EE — rien n'a été écrit, et la page
- * rend le disque au lieu de garder une saisie qui déferait l'écriture d'un autre.
+ * la fiche, ou sous l'entrée curée de l'EE — rien n'a été écrit ; la page garde
+ * la saisie et propose de recharger. Renvoyée telle quelle, elle est refusée
+ * pareil : elle ne défait jamais l'écriture d'un autre.
  */
 export interface CharacterSheetOutcome extends Outcome {
   written: boolean;

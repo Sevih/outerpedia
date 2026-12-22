@@ -4434,7 +4434,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     );
   });
 
-  it('`stale` : le disque avait changé sous un champ — la fiche montre le disque, le refus dessous', async () => {
+  it('`stale` : le disque avait changé sous un champ — la saisie reste, « Recharger » montre le disque', async () => {
     const page = await character({
       hash: `#character/${AER}`,
       saved: (_, disk) => {
@@ -4451,13 +4451,22 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     page.type(page.prio('first'), '1');
     await page.save();
 
-    expect(page.prio('first').value).toBe('2');
-    expect(page.prio('first').classList.contains('dirty')).toBe(false);
+    expect(page.prio('first').value).toBe('1');
     expect(page.prio('first').classList.contains('refused')).toBe(true);
     expect(page.all('#c-panel [data-err="skillPriority"]')[0].textContent).toBe(
       'le disque a changé depuis le chargement',
     );
-    expect(page.count()).toBe('1 refus');
+    expect(page.all('#c-bar .stale-note')).toHaveLength(1);
+    expect(page.el('c-save').disabled).toBe(false);
+    // Renvoyée telle quelle : refusée encore, un seul avis.
+    await page.save();
+    expect(page.prio('first').value).toBe('1');
+    expect(page.all('#c-bar .stale-note')).toHaveLength(1);
+
+    page.all('.stale-note [data-act="stale-reload"]')[0].click();
+    await page.settle();
+    expect(page.prio('first').value).toBe('2');
+    expect(page.all('.stale-note')).toEqual([]);
     expect(page.el('c-save').disabled).toBe(true);
   });
 
@@ -5453,7 +5462,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.subs()[1][3]).toBe('');
   });
 
-  it('`stale` : le disque avait changé sous les pros — l’onglet montre le disque, le refus sous les cartes', async () => {
+  it('`stale` : le disque avait changé sous les pros — la saisie reste, « Recharger » montre le disque', async () => {
     const page = await character({
       hash: PROS,
       saved: (_, disk) => {
@@ -5469,16 +5478,20 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     });
     page.type(page.col('pros'), `${BEACH.en}\nstronger`);
     await page.save();
+    expect(page.colText('pros')).toBe(`${BEACH.en}\nstronger`);
+    expect(page.text(page.el('c-panel'), '[data-err="prosCons"]')).toBe(
+      'le disque a changé depuis le chargement',
+    );
+    expect(page.subs()[1][3]).toBe('dot ko');
+
+    page.all('.stale-note [data-act="stale-reload"]')[0].click();
+    await page.settle();
     expect(page.colText('pros')).toBe('from elsewhere');
     expect(page.rendered('pros')).toEqual([['+', 'from elsewhere']]);
     expect(page.colText('cons')).toBe('');
     expect(page.view('cons')).toEqual([]);
     expect(page.all('#c-panel [data-view="cons"] .lbl')[0].textContent).toBe('Aucun con.');
-    expect(page.text(page.el('c-panel'), '[data-err="prosCons"]')).toBe(
-      'le disque a changé depuis le chargement',
-    );
-    expect(page.count()).toBe('1 refus');
-    expect(page.subs()[1][3]).toBe('dot ko');
+    expect(page.all('.stale-note')).toEqual([]);
   });
 
   it('`#character/2000096/synergies` : une carte par groupe — ses héros en tuiles, sa raison, son aperçu', async () => {
@@ -6461,7 +6474,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.count()).toBe('2 changements1 refus');
   });
 
-  it('`stale` : l’entrée de l’EE avait changé — les chips montrent le disque, le refus dessous', async () => {
+  it('`stale` : l’entrée de l’EE avait changé — la saisie reste, « Recharger » montre le disque', async () => {
     const page = await character({
       hash: EE,
       saved: (_, __, ___, disk) => {
@@ -6479,14 +6492,16 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     chip(eeCard(page), AUTO).querySelector('button')!.click();
     await page.save();
 
+    expect(chips(eeCard(page)).map(([, state]) => state)).toEqual(['off dirty', '']);
+    expect(page.text(eeCard(page), '[data-err="ee"]')).toBe(
+      'le disque a changé depuis le chargement',
+    );
+    page.all('.stale-note [data-act="stale-reload"]')[0].click();
+    await page.settle();
     expect(chips(eeCard(page))).toEqual([
       ['Priority Increase', '', '✕'],
       ['Silent', 'off', 'rétablir'],
     ]);
-    expect(page.text(eeCard(page), '[data-err="ee"]')).toBe(
-      'le disque a changé depuis le chargement',
-    );
-    expect(page.count()).toBe('1 refus');
     expect(page.el('c-save').disabled).toBe(true);
   });
 
@@ -9973,7 +9988,7 @@ describe('Événements — la page, sur le vrai markup', () => {
     expect(page.translated()).toHaveLength(2);
   });
 
-  it('un refus SITUÉ : la saisie reste, le point rouge sur l’onglet, le message sous le bloc, « refusé » dans la liste ; `stale` relit', async () => {
+  it('un refus SITUÉ : la saisie reste, le point rouge sur l’onglet, le message sous le bloc, « refusé » dans la liste ; `stale` garde la saisie', async () => {
     const page = await events({
       hash: '#events/20260324-video/blocks',
       saved: (body) =>
@@ -10013,9 +10028,14 @@ describe('Événements — la page, sur le vrai markup', () => {
     // Y retoucher lève le refus.
     page.type(page.field('blocks.0.text'), 'Gifts!');
     expect(page.dots()).toEqual([['blocks', 'dot edit']]);
-    // Le disque avait changé : relu tel quel.
+    // Le disque avait changé : la saisie reste, recharger est un choix.
     await page.save();
+    expect(page.states()).toBe(1);
+    expect(page.val(page.field('blocks.0.text'))).toBe('Gifts!');
+    page.all('.stale-note [data-act="stale-reload"]')[0].click();
+    await page.settle();
     expect(page.states()).toBe(2);
+    expect(page.all('.stale-note')).toEqual([]);
     expect(page.val(page.field('blocks.0.text'))).toBe('Gifts from Major9!');
     expect(page.count()).toBe('aucune modification');
   });
@@ -15863,7 +15883,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.previews()[3]).toEqual({ texts: ['Intro 3'], lang: 'en' });
   });
 
-  it('un refus SITUÉ : la saisie reste, le point rouge sur l’onglet et la version, le message sous la ligne ; `stale` relit', async () => {
+  it('un refus SITUÉ : la saisie reste, le point rouge sur l’onglet et la version, le message sous la ligne ; `stale` garde la saisie', async () => {
     const page = await guides({
       hash: `${JC}/tips`,
       saved: (body) =>
@@ -15900,11 +15920,26 @@ describe('Guides — la page, sur le vrai markup', () => {
     // Y retoucher lève le refus.
     page.type(page.field('tips.0'), 'good');
     expect(page.dots()).toEqual([['tips', 'dot edit']]);
-    // Le disque avait changé : relu tel quel.
+    // Le disque avait changé : la saisie reste, « Copier » la rend en JSON.
     await page.save();
+    expect(page.states()).toBe(1);
+    expect(page.val(page.field('tips.0'))).toBe('good');
+    expect(page.count()).toBe('1 onglet modifié1 refus');
+    const writeText = vi.fn<(text: string) => Promise<void>>().mockResolvedValue();
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    page.all('.stale-note [data-act="stale-copy"]')[0].click();
+    await page.settle();
+    const copied = JSON.parse(writeText.mock.calls[0][0]) as {
+      draft: { versions: { tipSections: { tips: { en: string }[] }[] }[] };
+    };
+    expect(copied.draft.versions[0].tipSections[0].tips[0].en).toBe('good');
+    // « Recharger » : le disque, la saisie abandonnée, l'avis parti.
+    page.all('.stale-note [data-act="stale-reload"]')[0].click();
+    await page.settle();
     expect(page.states()).toBe(2);
     expect(page.val(page.field('tips.0'))).toBe('Tip one {B/BT_BARRIER}');
-    expect(page.count()).toBe('1 refus');
+    expect(page.count()).toBe('aucune modification');
+    expect(page.all('.stale-note')).toEqual([]);
   });
 
   it('« ＋ version » : refusé avec des changements en attente ; sinon la version posée, montrée, le Journal proposé', async () => {
@@ -16652,7 +16687,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     });
   });
 
-  it('un refus situé à sa clé : la saisie reste, la ligne et le champ cerclés, le point rouge sur l’onglet ; `stale` relit', async () => {
+  it('un refus situé à sa clé : la saisie reste, la ligne et le champ cerclés, le point rouge sur l’onglet ; `stale` garde la saisie', async () => {
     const page = await guides({
       hash: `${PL}/premium-reviews`,
       savedGeneral: (body) =>
@@ -16700,8 +16735,12 @@ describe('Guides — la page, sur le vrai markup', () => {
     page.type(page.field('reviews.premium.0.review'), 'good');
     expect(page.dots()).toEqual([['premium-reviews', 'dot edit']]);
     await page.save();
+    expect(page.generalStates()).toBe(1);
+    expect(page.val(page.field('reviews.premium.0.review'))).toBe('good');
+    page.all('.stale-note [data-act="stale-reload"]')[0].click();
+    await page.settle();
     expect(page.generalStates()).toBe(2);
-    expect(page.count()).toBe('1 refus');
+    expect(page.all('.stale-note')).toEqual([]);
     // Relu : la review est repliée, le disque fait foi.
     expect(page.all('#gd-panel .gd-entry')).toHaveLength(0);
     page.all('#gd-panel .gd-rrow[data-name="Aer"]')[0].click();

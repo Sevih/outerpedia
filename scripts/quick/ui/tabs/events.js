@@ -11,7 +11,7 @@
 // validée, écrite, publiée sur R2 — le site la lit au runtime, l'événement
 // paraît SANS déploiement —, puis UN commit. Le statut se lit à l'instant du
 // SERVEUR (`now` de l'état), jamais à l'horloge du navigateur.
-import { $, esc, getJson, log, post, sections, state, stateLoaded } from '../lib.js';
+import { $, esc, getJson, log, post, sections, staleNote, state, stateLoaded } from '../lib.js';
 import { noteHtml } from '../gear-view.mjs';
 
 /** Les sous-onglets d'un événement — ceux où un refus du store se pose. */
@@ -1046,6 +1046,7 @@ async function load(reopen) {
   const s = await getJson('/api/events/state');
   if (!s.events || !s.langs || !s.skeleton)
     throw new Error('quick lancé avant ce code : Ctrl-C puis `pnpm quick`');
+  staleNote($('ev-bar'));
   data = s;
   was = JSON.parse(JSON.stringify(s.events));
   rows = s.events.map((e, i) => ({ key: ++seq, e, was: was[i] }));
@@ -1084,8 +1085,8 @@ $('ev-reset').onclick = () => {
  * pour le fichier, R2 et UN commit `chore(events): <slug>` ; puis le disque
  * relu, l'événement ouvert rouvert par son slug. Un refus SITUÉ garde la
  * saisie : le message sous le champ, le point rouge sur l'onglet, le badge
- * « refusé » dans la liste — sauf `stale` : le disque avait changé, il est relu
- * tel quel.
+ * « refusé » dans la liste. `stale` (le disque avait changé) la garde aussi :
+ * recharger, et la perdre, est un choix (`staleNote`).
  */
 $('ev-save').onclick = async () => {
   if (!pending()) return;
@@ -1094,6 +1095,7 @@ $('ev-save').onclick = async () => {
   const reopen = open?.e.slug?.trim() || undefined;
   $('ev-save').disabled = $('ev-reset').disabled = true;
   $('ev-save').classList.add('busy');
+  staleNote($('ev-bar'));
   log([], undefined, 'envoi des événements au serveur');
   try {
     const r = await post('/api/events', { list: sent, was });
@@ -1101,7 +1103,15 @@ $('ev-save').onclick = async () => {
       ...i,
       key: i.index === null || i.index === undefined ? null : (keys[i.index] ?? null),
     }));
-    if (r.written || r.stale) await load(reopen);
+    if (r.written) await load(reopen);
+    else if (r.stale)
+      staleNote($('ev-bar'), {
+        copy: () => rows.filter(changed).map((x) => eventOut(x.e)),
+        reload: () => {
+          issues = [];
+          reload(open?.e.slug);
+        },
+      });
   } catch (e) {
     log([`Enregistrement interrompu : ${e}`], false);
   } finally {

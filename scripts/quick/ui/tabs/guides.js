@@ -17,7 +17,7 @@
 // la chaîne officielle ou par URL (`video-add.js`). Une savebar, un enregistrement, un
 // commit : tout le guide part en un geste (`saveGuideDraft` réécrit toutes les
 // versions), le `meta.json` re-daté avec lui.
-import { $, esc, getJson, log, post, sections, state, stateLoaded } from '../lib.js';
+import { $, esc, getJson, log, post, sections, staleNote, state, stateLoaded } from '../lib.js';
 import { noteHtml } from '../gear-view.mjs';
 import { guideFight } from '../guide-fight.mjs';
 import { heroFilters, openHeroPicker } from '../hero-picker.mjs';
@@ -3096,6 +3096,7 @@ async function loadGeneral(slug, keep = false) {
   const s = await getJson(`/api/guides/general?slug=${encodeURIComponent(slug)}`);
   if (!s.data || !s.spec || !s.langs)
     throw new Error('quick lancé avant ce code : Ctrl-C puis `pnpm quick`');
+  staleNote($('gd-bar'));
   const first = !sheet;
   const other = !gen || gen.slug !== slug;
   sheet = s;
@@ -3846,6 +3847,7 @@ async function load(cat, slug, keep = false) {
   );
   if (!s.draft || !s.spec || !s.langs)
     throw new Error('quick lancé avant ce code : Ctrl-C puis `pnpm quick`');
+  staleNote($('gd-bar'));
   // Lu : un guide général ouvert cède la place (illisible, il reste entier).
   gen = null;
   const key = wanted?.version ?? (draft ? v()?.key : undefined);
@@ -3914,14 +3916,15 @@ $('gd-reset').onclick = () => reload(sheet.guide.category, sheet.guide.slug);
  * « Enregistrer » : tout le guide — le brouillon entier, le meta, et ce que la
  * page avait chargé (`was`) — pour UN commit `chore(guides): <cat>/<slug>`,
  * puis le disque relu. Un refus SITUÉ garde la saisie, son message sous la
- * ligne, le point rouge sur l'onglet et la version — sauf `stale` : le disque
- * avait changé, il est relu tel quel.
+ * ligne, le point rouge sur l'onglet et la version. `stale` (le disque avait
+ * changé) la garde aussi : recharger, et la perdre, est un choix (`staleNote`).
  */
 $('gd-save').onclick = async () => {
   if (!sheet || !changes()) return;
   const { category, slug } = sheet.guide;
   $('gd-save').disabled = $('gd-reset').disabled = true;
   $('gd-save').classList.add('busy');
+  staleNote($('gd-bar'));
   log([], undefined, 'envoi du guide au serveur');
   try {
     // Un guide général : ses données entières à sa route ; un guide de boss : le brouillon et le meta.
@@ -3935,11 +3938,15 @@ $('gd-save').onclick = async () => {
           was,
         });
     refused = r.refused ?? [];
-    if (r.written || r.stale) {
-      // Le disque fait foi : relu, la saisie abandonnée (écrite, ou périmée).
+    if (r.written) {
+      // Le disque fait foi : relu, il porte la saisie.
       await load(category, slug);
       refused = r.refused ?? [];
-    }
+    } else if (r.stale)
+      staleNote($('gd-bar'), {
+        copy: () => (gen ? genClean(gen.data) : { draft: draftOut(), meta: metaOut() }),
+        reload: () => reload(category, slug),
+      });
   } catch (e) {
     log([`Enregistrement interrompu : ${e}`], false);
   } finally {

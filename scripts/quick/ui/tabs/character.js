@@ -24,6 +24,7 @@ import {
   post,
   readHeroRoster,
   sections,
+  staleNote,
   state,
   stateLoaded,
 } from '../lib.js';
@@ -2105,6 +2106,7 @@ async function load(id, keep = false) {
   // Un serveur plus vieux que cette page ne sert ni les langues des textes, ni le kit, ni l'EE.
   if (!s.langs || !s.kit || s.ee === undefined)
     throw new Error('quick lancé avant ce code : Ctrl-C puis `pnpm quick`');
+  staleNote($('c-bar'));
   // Un autre perso : les builds du précédent ne sont plus ceux de la fiche,
   // ni ce qui était saisi pour lui dans « Ajouter une vidéo ».
   if (sheet?.char.id !== s.char.id) {
@@ -2243,18 +2245,16 @@ $('c-save').onclick = async () => {
 
   $('c-save').disabled = $('c-reset').disabled = true;
   $('c-save').classList.add('busy');
+  staleNote($('c-bar'));
   log([], undefined, 'envoi de la fiche au serveur');
+  const typedIn = {
+    ranks: [...cells.values()],
+    curated,
+    ...(chips ? { kit: chips } : {}),
+    ...(eeChips ? { ee: eeChips } : {}),
+  };
   try {
-    const r = await post('/api/character', {
-      id,
-      changes: {
-        ranks: [...cells.values()],
-        curated,
-        was: sheet.curated,
-        ...(chips ? { kit: chips } : {}),
-        ...(eeChips ? { ee: eeChips } : {}),
-      },
-    });
+    const r = await post('/api/character', { id, changes: { ...typedIn, was: sheet.curated } });
     const said = new Map();
     for (const x of r.refused ?? []) {
       const key =
@@ -2267,18 +2267,27 @@ $('c-save').onclick = async () => {
               : cellKey(x.field, x.step);
       said.set(key, said.has(key) ? `${said.get(key)} ; ${x.reason}` : x.reason);
     }
+    // Le disque avait changé sous un champ : rien n'est écrit, et rien n'est
+    // relu — la saisie reste entière, recharger est un choix (`staleNote`).
+    if (r.stale) {
+      refused = said;
+      staleNote($('c-bar'), {
+        copy: () => typedIn,
+        reload: () => load(id).catch((e) => log([`Fiche illisible : ${e}`], false)),
+      });
+      return;
+    }
     // Le disque fait foi, que tout soit passé ou non : on le relit, puis la
     // saisie s'y repose. Une cellule enregistrée ou refusée n'est plus
     // « modifiée » (la refusée montre la valeur du disque, cerclée), comme dans
     // Rangs ; celle qui n'a pas été traitée reste en attente. Un champ hors
-    // rangs refusé garde sa saisie (les vidéos comprises) — sauf si c'est le
-    // disque qui avait changé (`stale`) : il montre alors le disque. Les listes
-    // de textes de même :
+    // rangs refusé garde sa saisie (les vidéos comprises). Les listes de textes
+    // de même :
     // une liste que le disque porte maintenant telle quelle est relue de lui,
     // une liste refusée garde ses lignes, le refus sur la sienne. Les chips :
     // une carte que le disque porte maintenant comme saisie n'est plus
     // modifiée (`kitPrune`, au chargement), une carte refusée garde sa saisie ;
-    // celles de l'EE de même (`eePrune`) — sauf `stale` : elles montrent le disque.
+    // celles de l'EE de même (`eePrune`).
     const pending = [...cells.values()];
     const typed = { prio, tags, vids };
     await load(id, true);
@@ -2286,14 +2295,11 @@ $('c-save').onclick = async () => {
     for (const c of pending)
       if (!said.has(cellKey(c.field, c.step))) setCell(c.field, c.step, c.to);
     prio = tags = vids = null;
-    if (!r.stale) {
-      if (typed.prio && PRIOS.some(([k]) => typed.prio[k] !== prioBase()[k])) prio = typed.prio;
-      if (typed.tags && typed.tags.join('|') !== tagsBase().join('|')) tags = typed.tags;
-      // Les vidéos : une liste que le disque porte maintenant n'est plus en attente.
-      if (typed.vids) setVids(typed.vids);
-    }
-    for (const list of LISTS) if (r.stale || sameAsDisk(list)) fromDisk([list]);
-    if (r.stale) ee.hide = ee.add = null;
+    if (typed.prio && PRIOS.some(([k]) => typed.prio[k] !== prioBase()[k])) prio = typed.prio;
+    if (typed.tags && typed.tags.join('|') !== tagsBase().join('|')) tags = typed.tags;
+    // Les vidéos : une liste que le disque porte maintenant n'est plus en attente.
+    if (typed.vids) setVids(typed.vids);
+    for (const list of LISTS) if (sameAsDisk(list)) fromDisk([list]);
     refused = said;
   } catch (e) {
     log([`Enregistrement interrompu : ${e}`], false);

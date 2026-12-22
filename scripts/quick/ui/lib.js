@@ -625,6 +625,37 @@ function badgesSoon() {
   badgeTimer = setTimeout(loadBadges, BADGES_AFTER_WRITE_MS);
 }
 
+/**
+ * L'avis d'un enregistrement refusé parce que le DISQUE a changé depuis le
+ * chargement (`stale`), dans la savebar `bar` : la saisie reste à l'écran — une
+ * relecture d'office l'effacerait —, et la suite est au choix de qui l'a tapée.
+ * « Copier ma saisie » met `copy()` en JSON dans le presse-papiers ;
+ * « Recharger » relit le disque (`reload`), et l'abandonne. Tant que la page
+ * n'est pas relue, « Enregistrer » est refusé pareil : rien n'écrase le disque.
+ * Sans `act`, l'avis s'en va — à chaque relecture, à chaque nouvel envoi.
+ */
+export function staleNote(bar, act) {
+  bar.querySelector('.stale-note')?.remove();
+  if (!act) return;
+  const note = document.createElement('div');
+  note.className = 'stale-note';
+  note.setAttribute('role', 'alert');
+  note.innerHTML = `<p>Le disque a changé depuis le chargement : rien n’est écrit, ta saisie est gardée ici.</p>
+    <button class="btn ghost sm" type="button" data-act="stale-copy">Copier ma saisie</button>
+    <button class="btn ghost sm" type="button" data-act="stale-reload">Recharger en l’abandonnant</button>`;
+  const copy = note.querySelector('[data-act="stale-copy"]');
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(act.copy(), null, 2));
+      copy.textContent = 'Saisie copiée';
+    } catch {
+      copy.textContent = 'Copie impossible';
+    }
+  };
+  note.querySelector('[data-act="stale-reload"]').onclick = act.reload;
+  bar.append(note);
+}
+
 export const sections = {
   /**
    * Inscrit la section `name` — son id dans `GROUPS`, et `tab-<name>` l'id de

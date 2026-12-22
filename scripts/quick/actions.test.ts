@@ -4972,7 +4972,7 @@ describe('saveEventList — écritures injectées', () => {
     expect(out).toEqual({
       ok: false,
       log: [
-        'REFUSÉ — le disque a changé depuis le chargement : la page est relue, rien n’est écrit.',
+        'REFUSÉ — le disque a changé depuis le chargement : rien n’est écrit, la saisie reste à la page.',
       ],
       issues: [],
       written: false,
