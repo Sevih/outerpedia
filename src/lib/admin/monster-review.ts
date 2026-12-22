@@ -12,7 +12,7 @@
  * on rend le diff INTACT plutôt que de masquer du travail réel.
  */
 import { siteMonsterIds } from '@/lib/admin/monster-store';
-import { reviewBuckets, reviewTarget, type TargetReview } from '@/lib/admin/review-store';
+import { type TargetReview } from '@/lib/admin/review-store';
 
 type Diff = TargetReview['diff'];
 
@@ -33,20 +33,4 @@ export function siteMonsterDiff(diff: Diff): Diff {
 /** Diff d'une cible, restreint au site quand c'est pertinent (monstres). */
 export function actionableDiff(targetId: string, diff: Diff): Diff {
   return targetId === 'monster' ? siteMonsterDiff(diff) : diff;
-}
-
-/**
- * Compteurs monstres du PÉRIMÈTRE SITE — mêmes chiffres que le badge du menu et
- * l'accueil. Sert d'en-tête AUTORITAIRE à la sidebar extractor : sinon elle
- * dériverait ses stats de TOUTES ses lignes (le toggle « Used by the site »
- * filtre la liste affichée, pas les compteurs) et contredirait le badge.
- * `minor` = retouches mineures et typos du même périmètre, comptées ensemble.
- */
-export function siteMonsterCounts(): { new: number; diff: number; minor: number } {
-  try {
-    const b = reviewBuckets(siteMonsterDiff(reviewTarget('monster').diff));
-    return { new: b.new, diff: b.diff, minor: b.minor + b.typo };
-  } catch {
-    return { new: 0, diff: 0, minor: 0 };
-  }
 }

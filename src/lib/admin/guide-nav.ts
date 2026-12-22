@@ -42,9 +42,6 @@ export const GUIDE_EDITOR_CATEGORIES: GuideEditorCategory[] = [
   { slug: 'general-guides', label: CATEGORY_LABEL['general-guides'] },
 ];
 
-/** Libellé humain d'une catégorie (repli sur le slug si inconnue). */
-export const guideCategoryLabel = (slug: string): string => CATEGORY_LABEL[slug] ?? slug;
-
 /** Ce que la règle de visibilité lit d'un guide : sa catégorie, et s'il est caché. */
 export type VisibleGuideLike = Pick<Guide, 'category' | 'hidden'>;
 

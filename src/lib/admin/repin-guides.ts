@@ -61,9 +61,6 @@ export interface RepinEdit {
 export const metaKey = (e: RepinEdit): 'bossId' | 'monsters' =>
   e.field === 'meta.bossId' ? 'bossId' : 'monsters';
 
-/** Rendu lisible d'une valeur d'édition (l'affichage joint, le disque non). */
-export const showValue = (v: string | string[]): string => (Array.isArray(v) ? v.join(', ') : v);
-
 /**
  * Référence que le plan voit et laisse EXPRÈS en live. Rapportée quand même :
  * une référence qui disparaît du plan sans un mot ressemble à un oubli.
