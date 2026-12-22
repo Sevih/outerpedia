@@ -1,0 +1,44 @@
+{
+  "intro": {
+    "en": "Iota is {E/Dark} and punishes debuffed teams: she deals 20% more damage per debuff on her target, and gains 30% Priority whenever a debuffed hero ends their action. On Hard, she takes 60% less final damage while above 50% Health.",
+    "jp": "イオータは{E/Dark}属性で、弱体効果を受けたチームに強いボスです。対象の弱体効果1つにつき与ダメージが20%増加し、弱体効果を持つヒーローの行動終了時に行動ゲージが30%増加します。ハードでは、HPが50%を超えている間、受ける最終ダメージが60%減少します。",
+    "kr": "요타는 {E/Dark} 속성으로, 약화 효과에 걸린 팀에게 강한 보스입니다. 대상의 약화 효과 하나당 주는 피해가 20% 증가하고, 약화 효과를 가진 영웅의 행동이 끝날 때마다 행동 게이지가 30% 증가합니다. 하드에서는 체력이 50%를 초과하는 동안 받는 최종 피해가 60% 감소합니다.",
+    "zh": "佑妲是{E/Dark}属性Boss，专门克制带有减益的队伍：目标每有一个减益，她造成的伤害提高20%；带有减益的英雄行动结束时，她的行动值提升30%。困难难度下，生命值高于50%时她受到的最终伤害降低60%。",
+    "fr": "Iota est {E/Dark} et punit les équipes sous debuffs : elle inflige 20% de dégâts en plus par debuff sur sa cible, et gagne 30% de Priority chaque fois qu'un Héros sous debuff termine son action. En Difficile, elle subit 60% de dégâts finaux en moins au-dessus de 50% de PV.",
+    "es": "Iota es {E/Dark} y castiga a los equipos con debuffs: inflige un 20% más de daño por cada debuff en su objetivo y gana un 30% de Prioridad cada vez que un héroe con debuffs termina su acción. En Difícil, recibe un 60% menos de daño final mientras tenga más del 50% de Vida."
+  },
+  "tips": [
+    {
+      "en": "She inflicts {D/BT_DOT_CURSE} with her S1 and S2 and {D/BT_GOLDEN_CURSE} with her S3. Prevent them with {B/BT_IMMUNE} or clear them with {B/BT_REMOVE_DEBUFF}.",
+      "jp": "S1とS2で{D/BT_DOT_CURSE}、S3で{D/BT_GOLDEN_CURSE}を付与します。{B/BT_IMMUNE}で防ぐか、{B/BT_REMOVE_DEBUFF}で解除しましょう。",
+      "kr": "S1과 S2로 {D/BT_DOT_CURSE}, S3로 {D/BT_GOLDEN_CURSE}를 부여합니다. {B/BT_IMMUNE}로 막거나 {B/BT_REMOVE_DEBUFF}로 해제하세요.",
+      "zh": "她的S1和S2会施加{D/BT_DOT_CURSE}，S3会施加{D/BT_GOLDEN_CURSE}。用{B/BT_IMMUNE}预防，或用{B/BT_REMOVE_DEBUFF}解除。",
+      "fr": "Son S1 et son S2 infligent {D/BT_DOT_CURSE}, son S3 inflige {D/BT_GOLDEN_CURSE}. Évitez-les avec {B/BT_IMMUNE} ou retirez-les avec {B/BT_REMOVE_DEBUFF}.",
+      "es": "Su S1 y su S2 infligen {D/BT_DOT_CURSE}, y su S3 inflige {D/BT_GOLDEN_CURSE}. Evítalos con {B/BT_IMMUNE} o quítalos con {B/BT_REMOVE_DEBUFF}."
+    },
+    {
+      "en": "On Hard, after each of her actions, targets with {D/BT_DOT_CURSE} or {D/BT_GOLDEN_CURSE} also get {D/BT_DOT_BLEED} for 4 turns, which cannot be dispelled: stop the curses first.",
+      "jp": "ハードでは、行動するたびに{D/BT_DOT_CURSE}または{D/BT_GOLDEN_CURSE}を受けている対象へ解除不可の{D/BT_DOT_BLEED}を4ターン付与します。まず呪いを防ぎましょう。",
+      "kr": "하드에서는 행동할 때마다 {D/BT_DOT_CURSE} 또는 {D/BT_GOLDEN_CURSE} 상태인 대상에게 해제 불가 {D/BT_DOT_BLEED}을 4턴 동안 부여합니다. 저주부터 막으세요.",
+      "zh": "困难难度下，她每次行动后会对带有{D/BT_DOT_CURSE}或{D/BT_GOLDEN_CURSE}的目标施加4回合无法解除的{D/BT_DOT_BLEED}：请优先阻止诅咒。",
+      "fr": "En Difficile, après chacune de ses actions, les cibles sous {D/BT_DOT_CURSE} ou {D/BT_GOLDEN_CURSE} reçoivent aussi {D/BT_DOT_BLEED} pendant 4 tours, impossible à dissiper : empêchez d'abord les malédictions.",
+      "es": "En Difícil, tras cada una de sus acciones, los objetivos con {D/BT_DOT_CURSE} o {D/BT_GOLDEN_CURSE} reciben también {D/BT_DOT_BLEED} durante 4 turnos, que no se puede disipar: evita primero las maldiciones."
+    },
+    {
+      "en": "Heroes without elemental advantage deal 50% less Weakness Gauge damage to her: {E/Light} heroes break her faster.",
+      "jp": "属性相性が互角のヒーローから受けるWGダメージは50%減少します。{E/Light}ヒーローならブレイクが早くなります。",
+      "kr": "속성 상성이 동등한 영웅에게 받는 WG 피해가 50% 감소합니다. {E/Light} 영웅이라면 더 빨리 브레이크할 수 있습니다.",
+      "zh": "属性克制关系为中立的英雄对她造成的WG伤害降低50%：{E/Light}英雄能更快击破她。",
+      "fr": "Les Héros sans avantage élémentaire lui infligent 50% de dégâts de jauge de faiblesse en moins : les Héros {E/Light} la break plus vite.",
+      "es": "Los héroes sin ventaja elemental le hacen un 50% menos de daño al medidor de debilidad: los héroes {E/Light} la rompen más rápido."
+    },
+    {
+      "en": "She enrages every 4 turns, for 3 turns, with more Attack and less damage taken.",
+      "jp": "4ターンごとに3ターンの間狂暴化し、攻撃力が上がり被ダメージが減ります。",
+      "kr": "4턴마다 3턴 동안 광폭화하여 공격력이 증가하고 받는 피해가 감소합니다.",
+      "zh": "她每4回合狂暴化一次，持续3回合，期间攻击力提高、受到的伤害降低。",
+      "fr": "Elle s'enrage tous les 4 tours, pendant 3 tours : plus d'Attaque et moins de dégâts subis.",
+      "es": "Se enfurece cada 4 turnos, durante 3 turnos, con más Ataque y menos daño recibido."
+    }
+  ]
+}

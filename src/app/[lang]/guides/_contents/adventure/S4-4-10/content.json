@@ -1,0 +1,44 @@
+{
+  "intro": {
+    "en": "Betrayed Deshret is {E/Earth} and only fears {E/Fire}: heroes of any other element deal 80% less damage to her and lose 50% of their Attack and Effectiveness.",
+    "jp": "見捨てられたデシュレトは{E/Earth}属性で、弱点は{E/Fire}だけです。他の属性のヒーローは与えるダメージが80%減少し、攻撃力と効果命中が50%減少します。",
+    "kr": "배신당한 데슈레트는 {E/Earth} 속성이며 {E/Fire}만 통합니다. 다른 속성의 영웅은 주는 피해가 80% 감소하고, 공격력과 효과 적중이 50% 감소합니다.",
+    "zh": "被背叛的戴休雷特是{E/Earth}属性，只怕{E/Fire}：其他属性的英雄对她造成的伤害降低80%，攻击力与效果命中降低50%。",
+    "fr": "Deshret la Traîtresse est {E/Earth} et ne craint que {E/Fire} : les Héros des autres éléments lui infligent 80% de dégâts en moins et perdent 50% de leur Attaque et de leur Efficacité.",
+    "es": "Deshret traicionado es {E/Earth} y solo teme a {E/Fire}: los héroes de otros elementos le hacen un 80% menos de daño y pierden un 50% de su Ataque y su Efectividad."
+  },
+  "tips": [
+    {
+      "en": "Use single-target attacks: every AoE attack that hits her grants her {B/BT_BARRIER} for 2 turns.",
+      "jp": "単体攻撃を使いましょう。全体攻撃を受けるたびに{B/BT_BARRIER}を2ターン獲得します。",
+      "kr": "단일 공격을 사용하세요. 광역 공격에 맞을 때마다 {B/BT_BARRIER}을 2턴 동안 얻습니다.",
+      "zh": "请使用单体攻击：每次受到群体攻击，她都会获得2回合{B/BT_BARRIER}。",
+      "fr": "Jouez des attaques mono-cible : chaque AoE qui la touche lui donne {B/BT_BARRIER} pendant 2 tours.",
+      "es": "Usa ataques de objetivo único: cada ataque AoE que recibe le otorga {B/BT_BARRIER} durante 2 turnos."
+    },
+    {
+      "en": "She deals double damage while above 85% Health: hit hard from the start.",
+      "jp": "HPが85%を超えている間は与ダメージが2倍になります。開幕から一気に削りましょう。",
+      "kr": "체력이 85%를 초과하는 동안 주는 피해가 2배가 됩니다. 처음부터 강하게 공격하세요.",
+      "zh": "生命值高于85%时，她造成的伤害翻倍：开局就要全力输出。",
+      "fr": "Elle inflige le double de dégâts au-dessus de 85% de PV : frappez fort dès le début.",
+      "es": "Inflige el doble de daño mientras tenga más del 85% de Vida: golpea fuerte desde el principio."
+    },
+    {
+      "en": "Her S3 inflicts {D/BT_DOT_POISON} on your whole team, then detonates it if she has any buff. Remove her buffs with {D/BT_REMOVE_BUFF}, or bring {B/BT_IMMUNE}.",
+      "jp": "S3は味方全体に{D/BT_DOT_POISON}を付与し、自身に強化効果があれば起爆します。{D/BT_REMOVE_BUFF}で強化効果を解除するか、{B/BT_IMMUNE}を用意しましょう。",
+      "kr": "S3는 아군 전체에 {D/BT_DOT_POISON}을 부여하고, 자신에게 강화 효과가 있으면 폭발시킵니다. {D/BT_REMOVE_BUFF}로 강화 효과를 제거하거나 {B/BT_IMMUNE}을 준비하세요.",
+      "zh": "她的S3会对我方全体施加{D/BT_DOT_POISON}，若自身带有增益则将其引爆。用{D/BT_REMOVE_BUFF}移除她的增益，或携带{B/BT_IMMUNE}。",
+      "fr": "Son S3 inflige {D/BT_DOT_POISON} à toute votre équipe, puis le fait exploser si elle a un buff. Retirez ses buffs avec {D/BT_REMOVE_BUFF}, ou prenez {B/BT_IMMUNE}.",
+      "es": "Su S3 inflige {D/BT_DOT_POISON} a todo tu equipo y lo detona si tiene algún buff. Quítale los buffs con {D/BT_REMOVE_BUFF} o lleva {B/BT_IMMUNE}."
+    },
+    {
+      "en": "At 50% Health she enrages for 3 turns, then hits your whole team and permanently reduces the damage she takes: finish her or break her before that.",
+      "jp": "HP50%以下で3ターンの間狂暴化し、終了時に全体攻撃を行って、被ダメージ減少を永続的に得ます。その前に倒すかブレイクしましょう。",
+      "kr": "체력 50% 이하에서 3턴 동안 광폭화한 뒤, 아군 전체를 공격하고 받는 피해 감소를 영구적으로 얻습니다. 그 전에 처치하거나 브레이크하세요.",
+      "zh": "生命值降至50%时狂暴化3回合，结束后攻击我方全体并永久降低自身受到的伤害：请在此之前将其击败或击破。",
+      "fr": "À 50% de PV, elle s'enrage pendant 3 tours, puis frappe toute votre équipe et réduit définitivement les dégâts qu'elle subit : tuez-la ou breakez-la avant.",
+      "es": "Al 50% de Vida se enfurece durante 3 turnos; después golpea a todo tu equipo y reduce para siempre el daño que recibe: derrótalo o rómpelo antes."
+    }
+  ]
+}

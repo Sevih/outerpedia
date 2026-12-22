@@ -1,0 +1,52 @@
+{
+  "intro": {
+    "en": "The Irregular Queen is {E/Dark}. She takes no Weakness Gauge damage while she has no debuff, and every 4 turns she enrages for 6 turns, then instantly kills your whole team.",
+    "jp": "イレギュラークイーンは{E/Dark}属性です。弱体効果がない間はWGダメージを受けず、4ターンごとに6ターンの間狂暴化し、終了時に味方全体を即死させます。",
+    "kr": "이레귤러 퀸은 {E/Dark} 속성입니다. 약화 효과가 없는 동안에는 WG 피해를 받지 않으며, 4턴마다 6턴 동안 광폭화한 뒤 아군 전체를 즉사시킵니다.",
+    "zh": "异型怪女王是{E/Dark}属性。身上没有减益时不受WG伤害；她每4回合狂暴化一次，持续6回合，结束时使我方全体即死。",
+    "fr": "La Reine irrégulière est {E/Dark}. Sans debuff, elle ne subit aucun dégât de jauge de faiblesse. Tous les 4 tours, elle s'enrage pendant 6 tours, puis tue instantanément toute votre équipe.",
+    "es": "La Reina Irregular es {E/Dark}. Sin debuffs no recibe daño al medidor de debilidad. Cada 4 turnos se enfurece durante 6 turnos y, al terminar, mata al instante a todo tu equipo."
+  },
+  "tips": [
+    {
+      "en": "Keep a debuff on her at all times. {D/BT_DOT_CURSE} is the best one: she takes 50% more damage from it, and without it her cooldowns drop by 1 turn each time one of your heroes ends their action.",
+      "jp": "常に弱体効果を付与しておきましょう。最適なのは{D/BT_DOT_CURSE}です。受ける呪いダメージが50%増加し、呪いがないと味方の行動終了ごとに彼女のスキルターンが1ターン減ります。",
+      "kr": "항상 약화 효과를 유지하세요. 가장 좋은 것은 {D/BT_DOT_CURSE}입니다. 받는 저주 피해가 50% 증가하며, 저주가 없으면 아군의 행동이 끝날 때마다 스킬 쿨타임이 1턴 감소합니다.",
+      "zh": "请始终让她带有减益。{D/BT_DOT_CURSE}效果最佳：她受到的诅咒伤害提高50%；没有诅咒时，我方英雄每次行动结束都会使她的技能冷却减少1回合。",
+      "fr": "Gardez toujours un debuff sur elle. {D/BT_DOT_CURSE} est le meilleur : elle en subit 50% de dégâts en plus, et sans lui ses cooldowns baissent d'1 tour chaque fois qu'un de vos Héros termine son action.",
+      "es": "Mantén siempre un debuff sobre ella. {D/BT_DOT_CURSE} es el mejor: recibe un 50% más de daño de él y, sin él, sus cooldowns bajan 1 turno cada vez que uno de tus héroes termina su acción."
+    },
+    {
+      "en": "Break or kill her before her enrage ends.",
+      "jp": "狂暴化が終わる前にブレイクするか倒しきりましょう。",
+      "kr": "광폭화가 끝나기 전에 브레이크하거나 처치하세요.",
+      "zh": "请在狂暴化结束前将她击破或击败。",
+      "fr": "Breakez-la ou tuez-la avant la fin de son enrage.",
+      "es": "Rómpela o derrótala antes de que termine su furia."
+    },
+    {
+      "en": "Her S2 removes all your buffs and inflicts {D/BT_AGGRO} for 3 turns. If it lands as a critical hit, she also clears her own debuffs.",
+      "jp": "S2は味方全体の強化効果をすべて解除し、{D/BT_AGGRO}を3ターン付与します。会心が発生すると、自身の弱体効果もすべて解除します。",
+      "kr": "S2는 아군 전체의 강화 효과를 모두 해제하고 {D/BT_AGGRO}을 3턴 동안 부여합니다. 치명 공격으로 적중하면 자신의 약화 효과도 모두 해제합니다.",
+      "zh": "她的S2会解除我方全体的所有增益，并施加3回合{D/BT_AGGRO}。若以暴击命中，还会解除她自身的所有减益。",
+      "fr": "Son S2 retire tous vos buffs et inflige {D/BT_AGGRO} pendant 3 tours. S'il fait un coup critique, elle retire aussi ses propres debuffs.",
+      "es": "Su S2 elimina todos tus buffs e inflige {D/BT_AGGRO} durante 3 turnos. Si es un golpe crítico, también elimina sus propios debuffs."
+    },
+    {
+      "en": "Landing a critical hit on her lowers your whole team's Critical Damage and Penetration for 2 turns.",
+      "jp": "会心攻撃を当てると、味方全体の会心ダメージと貫通力が2ターンの間減少します。",
+      "kr": "치명 공격을 맞히면 아군 전체의 치명 피해와 관통력이 2턴 동안 감소합니다.",
+      "zh": "对她造成暴击会使我方全体的暴击伤害与穿透力降低2回合。",
+      "fr": "Lui infliger un coup critique réduit les dégâts critiques et la Pénétration de toute votre équipe pendant 2 tours.",
+      "es": "Asestarle un golpe crítico reduce el Daño Crítico y la Penetración de todo tu equipo durante 2 turnos."
+    },
+    {
+      "en": "Fixed Damage is capped at 100,000.",
+      "jp": "固定ダメージは最大100,000までです。",
+      "kr": "고정 피해는 최대 100,000으로 제한됩니다.",
+      "zh": "固定伤害上限为100,000。",
+      "fr": "Les dégâts fixes qu'elle subit sont plafonnés à 100 000.",
+      "es": "El daño fijo que recibe tiene un límite de 100.000."
+    }
+  ]
+}

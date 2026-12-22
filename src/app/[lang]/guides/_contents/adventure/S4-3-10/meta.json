@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "S4 Hard : Mounting Confusion",
+    "jp": "シーズン4(ハード) : 深まる混乱",
+    "kr": "시즌 4 하드 : 가중되는 혼란",
+    "zh": "S4 困难：愈发混乱",
+    "fr": "S4 Difficile : Une confusion croissante",
+    "es": "S4 Difícil: Confusión creciente"
+  },
+  "description": {
+    "en": "S4 Hard 3-10 Mounting Confusion: Irregular Queen, Dark boss. Without a debuff she takes no Weakness Gauge damage, and her enrage ends in instant death. Mechanics and tips.",
+    "jp": "ストーリーS4ハード3-10「深まる混乱」：闇属性のボス「イレギュラークイーン」攻略。弱体効果がないとWGダメージを受けず、狂暴化の終わりに全員即死。ギミックとコツ。",
+    "kr": "스토리 S4 하드 3-10 「가중되는 혼란」: 암속성 보스 이레귤러 퀸 공략. 약화 효과가 없으면 WG 피해를 받지 않고, 광폭화가 끝나면 전원 즉사. 기믹과 팁.",
+    "zh": "主线S4困难3-10「愈发混乱」：暗属性Boss 异型怪女王攻略。没有减益时不受WG伤害，狂暴化结束时全队即死。机制与技巧。",
+    "fr": "S4 Difficile 3-10 Une confusion croissante : Reine irrégulière, Boss Ténèbres. Sans debuff, sa jauge de faiblesse ne bouge pas, et son enrage finit en mort instantanée. Mécaniques et astuces.",
+    "es": "S4 Difícil 3-10 Confusión creciente: Reina Irregular, jefe de Oscuridad. Sin debuffs no recibe daño de WG y su furia acaba en muerte instantánea. Mecánicas y consejos."
+  },
+  "icon": "T_DungeonArea_31",
+  "author": "Sevih",
+  "updated": "2026-12-22",
+  "order": 403,
+  "bossId": "4289001",
+  "dungeons": ["140311", "141310"],
+  "hidden": true
+}
