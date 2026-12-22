@@ -80,6 +80,11 @@ import francescaHarshnaChaos from './francesca-harshna-e-s3-crit-chaos.json';
 import tamamoSchwartzCr1S1 from './tamamo-schwartz-cr1-s1.json';
 import viellaSchwartzCr1S1 from './viella-schwartz-cr1-s1.json';
 import viellaSchwartzCr1S2 from './viella-schwartz-cr1-s2-crit.json';
+import gnosisdahliaStellaVh10S1b1 from './gnosisdahlia-stella-vh10-s1b1-crit.json';
+import gnosisdahliaStellaVh10S2 from './gnosisdahlia-stella-vh10-s2-crit.json';
+import gnosisdahliaStellaVh10S3 from './gnosisdahlia-stella-vh10-s3-crit.json';
+import tamamoStellaVh10S1 from './tamamo-stella-vh10-s1.json';
+import viellaStellaVh10 from './viella-stella-vh10.json';
 import francescaArsnova9NogearS2 from './francesca-arsnova9-nogear-s2-crit.json';
 import francescaArsnova9NogearS1Pen from './francesca-arsnova9-nogear-s1-crit-pen.json';
 import francescaArsnova9NogearS3 from './francesca-arsnova9-nogear-s3-crit.json';
@@ -246,4 +251,13 @@ export const FIXTURES: DamageFixture[] = [
   viellaSchwartzCr1S2 as DamageFixture,
   viellaSchwartzCr1S1 as DamageFixture,
   tamamoSchwartzCr1S1 as DamageFixture,
+  // Very Hard 10-5 (22/12/2026), contre Stella : la réduction de la zone 10
+  // (4 000 ‰) s'additionne aux bonus du coup. Dahlia la mesure hors plancher,
+  // en critique ; Viella et Tamamo mesurent le plancher de 300 ‰, coup normal.
+  // Un critique AU plancher reste à mesurer.
+  gnosisdahliaStellaVh10S2 as DamageFixture,
+  gnosisdahliaStellaVh10S3 as DamageFixture,
+  gnosisdahliaStellaVh10S1b1 as DamageFixture,
+  viellaStellaVh10 as DamageFixture,
+  tamamoStellaVh10S1 as DamageFixture,
 ];
