@@ -132,10 +132,6 @@ export function checkProbabilityPercent(value: number, roll: number): boolean {
   return checkProbability(value, 100, roll);
 }
 
-export function checkProbabilityPermille(value: number, roll: number): boolean {
-  return checkProbability(value, 1000, roll);
-}
-
 // ── CheckResist ─────────────────────────────────────────────
 
 /**

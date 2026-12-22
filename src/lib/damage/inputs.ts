@@ -1025,21 +1025,6 @@ export interface SlotDetonationLine {
   capped?: true;
 }
 
-/** Pertes de PV DISTINCTES d'un rapport (même dédup que les DoT). */
-export function distinctHpLosses(slots: SlotReport[]): SlotHpLossLine[] {
-  const seen = new Set<string>();
-  const out: SlotHpLossLine[] = [];
-  for (const s of slots) {
-    for (const d of s.hpLosses ?? []) {
-      const key = `${d.buffId}|${d.amount}|${d.applyProbability}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push(d);
-    }
-  }
-  return out;
-}
-
 /** Clé de dédup d'un DoT : effet + tick + proba (la durée ne compte pas). */
 export function dotKey(d: SlotDotLine): string {
   return `${d.tooltipId ?? d.buffId}|${d.damagePerTick}|${d.applyProbability}`;
