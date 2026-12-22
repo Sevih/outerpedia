@@ -567,6 +567,8 @@ describe('« Pousser » relu au retour sur la page, `post()` coupé', () => {
     opts: {
       git?: () => Promise<unknown>;
       posted?: (path: string) => Promise<unknown>;
+      /** `/api/state` répond 500. */
+      stateDown?: boolean;
     } = {},
   ) {
     vi.resetModules();
@@ -582,6 +584,7 @@ describe('« Pousser » relu au retour sur la page, `post()` coupé', () => {
     });
     const reads: string[] = [];
     const fetch = vi.fn(async (path: string, init?: unknown) => {
+      if (path === '/api/state' && opts.stateDown) return answer({ error: 'curé illisible' }, 500);
       if (path === '/api/state')
         return answer({
           imgBase: 'https://img.test',
@@ -629,6 +632,12 @@ describe('« Pousser » relu au retour sur la page, `post()` coupé', () => {
     const promise = new Promise((done) => (release = done));
     return { promise, release };
   };
+
+  it('`/api/state` en échec : le journal le dit, avec sa raison et le remède', async () => {
+    const page = await quick({ stateDown: true });
+    expect(page.state()).toBe('ko');
+    expect(page.log()).toMatch(/État de quick illisible.*curé illisible.*recharge la page/);
+  });
 
   it('le retour sur la page (`focus`, puis `visibilitychange`) relit `/api/git` et repose le compte', async () => {
     let ahead = 1;

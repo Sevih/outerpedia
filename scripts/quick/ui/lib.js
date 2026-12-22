@@ -167,7 +167,17 @@ export function refreshGit() {
 }
 
 async function loadState() {
-  Object.assign(state, await (await fetch('/api/state')).json());
+  try {
+    const res = await fetch('/api/state');
+    const read = await res.json();
+    if (res.ok === false) throw new Error(read.error ?? `HTTP ${res.status}`);
+    Object.assign(state, read);
+  } catch (e) {
+    // Sans lui, `stateLoaded` ne vient pas : codes promo, services et images
+    // attendent. Le dire, plutôt qu'une page à moitié morte sans un mot.
+    log([`État de quick illisible : ${e} — recharge la page.`], false);
+    return;
+  }
   if (state.git) gitBar(state.git);
   service('svc-r2', state.hasR2, 'Bucket R2 joignable', 'R2_BUCKET absent de .env.local');
   service(
