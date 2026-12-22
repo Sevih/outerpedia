@@ -4,11 +4,12 @@
  * vs JSON cassé (throw nommant le fichier). Fichiers réels dans un tmpdir —
  * aucune dépendance à `.gamedata` ni à `data/` (CI-safe).
  */
-import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { readCuratedJson, writeJson } from './json';
+import { format, resolveConfig } from 'prettier';
+import { canonicalJson, readCuratedJson, writeJson } from './json';
 
 // Le helper résout relativement au cwd : on repasse les chemins absolus du
 // tmpdir en relatif pour exercer le même chemin de code que les vrais appels.
@@ -42,6 +43,65 @@ describe('readCuratedJson', () => {
   it('fichier vide → throw (un curé vide légitime est `{}`, pas 0 octet)', () => {
     writeFileSync(join(dir, 'vide.json'), '');
     expect(() => readCuratedJson(rel('vide.json'))).toThrowError(/JSON invalide/);
+  });
+});
+
+describe('canonicalJson — à l’octet ce que prettier rend', () => {
+  it('tout data/generated se réécrit à l’identique (le hook y passe prettier)', () => {
+    const root = 'data/generated';
+    const bad = (readdirSync(root, { recursive: true }) as string[])
+      .filter((f) => f.endsWith('.json'))
+      .filter((f) => {
+        const raw = readFileSync(join(root, f), 'utf8');
+        return canonicalJson(JSON.parse(raw)) !== raw;
+      });
+    expect(bad).toEqual([]);
+  });
+
+  it('1500 valeurs au hasard, comparées à prettier avec la config du projet', async () => {
+    const config = await resolveConfig('data/generated/x.json', { editorconfig: true });
+    // Tirage à graine fixe : un échec se rejoue.
+    let seed = 20261222;
+    const r = (n: number): number => {
+      seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
+      return Math.floor((seed / 0x80000000) * n);
+    };
+    const list = <T>(max: number, make: () => T): T[] => Array.from({ length: r(max) }, make);
+    const BITS = ['a', 'é', 'スキル', 'x'.repeat(12), '한국', '😀', 'a b', '"', '\\n', '1', '\t'];
+    const text = (): string => list(6, () => BITS[r(BITS.length)]).join('');
+    const NUMBERS = [
+      () => r(10),
+      () => -r(1000),
+      () => r(1e6) / 997,
+      () => (r(90) + 1) * 1e21,
+      () => (r(90) + 1) * 1e-9,
+    ];
+    const number = (): number => NUMBERS[r(NUMBERS.length)]();
+    const value = (depth: number): unknown => {
+      const kind = r(depth > 4 ? 5 : 11);
+      if (kind < 2) return number();
+      if (kind === 2) return text();
+      if (kind === 3) return [true, false, null][r(3)];
+      if (kind === 4) return r(2) ? [] : {};
+      if (kind < 7) return list(6, () => value(depth + 1));
+      if (kind === 7) return list(60, number);
+      if (kind === 8) return list(12, text);
+      return Object.fromEntries(list(5, () => [text(), value(depth + 1)]));
+    };
+    for (let i = 0; i < 1500; i++) {
+      const v = value(0);
+      const expected = await format(JSON.stringify(v, null, 2) + '\n', {
+        ...config,
+        parser: 'json',
+      });
+      expect(canonicalJson(v)).toBe(expected);
+    }
+  });
+
+  it('suit JSON.stringify : undefined omis, NaN et trou de tableau en null', () => {
+    expect(canonicalJson({ a: undefined, b: NaN, c: [undefined] })).toBe(
+      '{\n  "b": null,\n  "c": [null]\n}\n',
+    );
   });
 });
 

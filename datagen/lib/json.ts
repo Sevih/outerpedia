@@ -9,7 +9,8 @@
  *     pour zéro changement de contenu.
  *
  * Le format canonique est PRETTIER APPLIQUÉ À `JSON.stringify(data, null, 2)`,
- * avec la config du projet (printWidth 100). Attention : prettier n'est PAS
+ * avec la config du projet (printWidth 100), que `canonicalJson` reproduit à l'octet
+ * sans passer par prettier (12 des 17 s du build, 22/12/2026). Attention : prettier n'est PAS
  * canonique sur du JSON — il PRÉSERVE l'expansion des objets de son entrée.
  * `format(JSON.stringify(data))` (compact) et `format(JSON.stringify(data,null,2))`
  * (indenté) sont donc DEUX formats stables et distincts, tous deux acceptés par
@@ -18,7 +19,7 @@
  */
 import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { format, resolveConfig, type Options } from 'prettier';
+import { util } from 'prettier';
 
 /**
  * LECTEUR des JSON curés/éditoriaux (`data/curated/*`, `data/editorial/*`) —
@@ -53,16 +54,92 @@ export function readCuratedJson<T>(path: string): T | undefined {
   }
 }
 
-/** Config prettier du projet, résolue une fois (I/O disque sinon par fichier). */
-let cached: Options | null | undefined;
-async function config(): Promise<Options> {
-  cached ??= await resolveConfig('data/generated/x.json', { editorconfig: true });
-  return { ...cached, parser: 'json' };
+/** `printWidth` du projet (`json.test.ts` compare à prettier avec sa vraie config). */
+const PRINT_WIDTH = 100;
+
+const isNode = (v: unknown): v is object => v !== null && typeof v === 'object';
+const sizeOf = (v: object): number => (Array.isArray(v) ? v.length : Object.keys(v).length);
+
+/** Une valeur simple. prettier écrit l'exposant sans « + » (`1e21`). */
+const scalar = (v: unknown): string =>
+  typeof v === 'number' ? JSON.stringify(v).replace('e+', 'e') : JSON.stringify(v);
+
+/**
+ * Un tableau tient-il sur une ligne, largeur mise à part ? Jamais s'il contient un
+ * objet non vide, ni si c'est une liste d'au moins deux tableaux (ou objets) qui
+ * ont tous plus d'un élément.
+ */
+function canBeFlat(v: unknown): boolean {
+  if (!isNode(v)) return true;
+  if (!Array.isArray(v)) return sizeOf(v) === 0;
+  const allArrays = Array.isArray(v[0]);
+  if (v.length > 1 && v.every((x) => isNode(x) && Array.isArray(x) === allArrays && sizeOf(x) > 1))
+    return false;
+  return v.every(canBeFlat);
+}
+
+const flat = (v: unknown): string =>
+  Array.isArray(v) ? `[${v.map(flat).join(', ')}]` : isNode(v) ? '{}' : scalar(v);
+
+/**
+ * Le texte que prettier rendrait pour `JSON.stringify(data, null, 2)`, écrit
+ * directement : objets toujours dépliés ; tableaux sur une ligne s'ils y tiennent
+ * (virgule comprise), sinon un élément par ligne, ou des lignes remplies pour une
+ * liste de nombres.
+ */
+export function canonicalJson(data: unknown): string {
+  const out: string[] = [];
+  /** `col` : colonne où `v` commence ; `comma` : 1 si une virgule le suit. */
+  const write = (v: unknown, indent: string, col: number, comma: number): void => {
+    if (!isNode(v)) return void out.push(scalar(v));
+    const inner = indent + '  ';
+    if (!Array.isArray(v)) {
+      const entries = Object.entries(v);
+      if (!entries.length) return void out.push('{}');
+      entries.forEach(([k, child], i) => {
+        const key = `${JSON.stringify(k)}: `;
+        out.push(i ? ',\n' : '{\n', inner, key);
+        const last = i === entries.length - 1;
+        write(child, inner, inner.length + util.getStringWidth(key), last ? 0 : 1);
+      });
+      return void out.push('\n', indent, '}');
+    }
+    if (canBeFlat(v)) {
+      const line = flat(v);
+      if (col + util.getStringWidth(line) + comma <= PRINT_WIDTH) return void out.push(line);
+    }
+    if (v.length > 1 && v.every((x) => typeof x === 'number')) {
+      let at = inner.length;
+      out.push('[\n', inner);
+      v.forEach((x, i) => {
+        const text = scalar(x) + (i < v.length - 1 ? ',' : '');
+        if (i && at + 1 + text.length <= PRINT_WIDTH) {
+          out.push(' ');
+          at++;
+        } else if (i) {
+          out.push('\n', inner);
+          at = inner.length;
+        }
+        out.push(text);
+        at += text.length;
+      });
+    } else {
+      v.forEach((x, i) => {
+        out.push(i ? ',\n' : '[\n', inner);
+        write(x, inner, inner.length, i < v.length - 1 ? 1 : 0);
+      });
+    }
+    out.push('\n', indent, ']');
+  };
+  // L'aller-retour applique les règles de JSON (`undefined` omis, `toJSON`, NaN → null).
+  write(JSON.parse(JSON.stringify(data)), '', 0, 0);
+  out.push('\n');
+  return out.join('');
 }
 
 /** La donnée telle qu'elle sera écrite sur disque (octet à octet). */
 export async function formatJson(data: unknown): Promise<string> {
-  return format(JSON.stringify(data, null, 2) + '\n', await config());
+  return canonicalJson(data);
 }
 
 /**
