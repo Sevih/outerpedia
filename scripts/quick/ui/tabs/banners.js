@@ -2,6 +2,7 @@
 // et ce que la table du jeu en sait de plus.
 import {
   $,
+  canDiscard,
   esc,
   getJson,
   heroRoster,
@@ -332,6 +333,7 @@ $('b-add').onclick = () => {
 $('b-hide').onchange = renderList;
 
 $('b-reset').onclick = () => {
+  if (!canDiscard(pending())) return;
   resetRows();
   render();
 };

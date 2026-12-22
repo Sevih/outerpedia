@@ -1,5 +1,16 @@
 // Onglet « Rangs ».
-import { $, esc, getJson, hold, log, post, sections, state, stateLoaded } from '../lib.js';
+import {
+  $,
+  canDiscard,
+  esc,
+  getJson,
+  hold,
+  log,
+  post,
+  sections,
+  state,
+  stateLoaded,
+} from '../lib.js';
 import { heroTile } from '../hero-tile.mjs';
 
 let ranks = { rows: [], tiers: [], eeTiers: [], roles: [], steps: [] };
@@ -272,6 +283,7 @@ async function loadRanks() {
 }
 
 $('r-reset').onclick = () => {
+  if (!canDiscard(edits.size)) return;
   edits.clear();
   refused.clear();
   renderRanks();

@@ -434,6 +434,11 @@ export async function post(path, payload, onStep) {
   return data;
 }
 
+/** « Annuler » : `n` changements à jeter, sur confirmation. Vrai s'il n'y a rien à perdre. */
+export const canDiscard = (n) =>
+  !n ||
+  confirm(`Abandonner ${n} changement${n > 1 ? 's' : ''} non enregistré${n > 1 ? 's' : ''} ?`);
+
 /**
  * Fige la section `name` le temps d'un enregistrement ; rend de quoi la
  * relâcher (dans un `finally`). Le disque relu remplace ensuite la saisie : ce

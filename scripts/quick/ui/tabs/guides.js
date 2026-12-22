@@ -3641,6 +3641,7 @@ $('gd-panel').onclick = (e) => {
       x.tipSections.push({ tips: [] });
       return redo(`[data-card="tips-${x.tipSections.length - 1}"] input`);
     case 'del-section':
+      if (!canRemove(`la section ${i + 1}`, x.tipSections[i])) return;
       x.tipSections.splice(i, 1);
       return redo('[data-act="add-section"]');
     // Notes.
@@ -3648,6 +3649,7 @@ $('gd-panel').onclick = (e) => {
       x.notes.push({ [def()]: '' });
       return redo(`[data-card="note-${x.notes.length - 1}"] textarea`);
     case 'del-note':
+      if (!canRemove(`la note ${i + 1}`, x.notes[i])) return;
       x.notes.splice(i, 1);
       return redo('[data-act="add-note"]');
     // Persos.
@@ -3655,6 +3657,7 @@ $('gd-panel').onclick = (e) => {
       x.recoSections.push({ groups: [] });
       return redo(`[data-card="reco-${x.recoSections.length - 1}"] input`);
     case 'del-reco-section':
+      if (!canRemove(`la section ${si + 1}`, x.recoSections[si])) return;
       x.recoSections.splice(si, 1);
       return redo('[data-act="add-reco-section"]');
     case 'add-group': {
@@ -3667,6 +3670,7 @@ $('gd-panel').onclick = (e) => {
     }
     case 'del-group': {
       const list = spec().recoSections ? x.recoSections[si]?.groups : x.recommended;
+      if (!canRemove(`le groupe ${i + 1}`, list?.[i])) return;
       list?.splice(i, 1);
       return redo(`[data-act="add-group"]${si >= 0 ? `[data-s="${si}"]` : ''}`);
     }
@@ -3675,6 +3679,7 @@ $('gd-panel').onclick = (e) => {
       x.teams.push(spec().teams === 'buckets' ? { stages: [1, 1], slots: [] } : { slots: [] });
       return redo(`[data-card="team-${x.teams.length - 1}"] [data-act="add-slot"]`);
     case 'del-team':
+      if (!canRemove(`l’équipe ${i + 1}`, x.teams[i])) return;
       x.teams.splice(i, 1);
       return redo('[data-act="add-team"]');
     case 'add-slot':
@@ -3937,6 +3942,15 @@ function choose(cat, slug) {
   reload(cat, slug);
 }
 
+/** Une valeur porte-t-elle un texte ou un nom, à toute profondeur ? Une plage de stages seule, non. */
+const written = (x) =>
+  typeof x === 'string'
+    ? Boolean(x.trim())
+    : x !== null && typeof x === 'object' && Object.values(x).some(written);
+/** Retirer un bloc : sans question s'il est vide, sur confirmation s'il porte quelque chose. */
+const canRemove = (what, block) =>
+  !written(block) || confirm(`Retirer ${what} de la version, avec son contenu ?`);
+
 /** Lâcher le guide ouvert — pour un autre, pour la vue d'ensemble : ses changements sont PERDUS, sur confirmation. */
 function canDrop() {
   const n = sheet ? changes() : 0;
@@ -3957,7 +3971,7 @@ function back(to = sheet?.guide.category) {
   reloadOverview();
 }
 
-$('gd-reset').onclick = () => reload(sheet.guide.category, sheet.guide.slug);
+$('gd-reset').onclick = () => canDrop() && reload(sheet.guide.category, sheet.guide.slug);
 
 /**
  * « Enregistrer » : tout le guide — le brouillon entier, le meta, et ce que la

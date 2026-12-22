@@ -46,7 +46,11 @@ function renderCoupons() {
     })
     .join('');
   for (const b of $('c-list').querySelectorAll('[data-del]'))
-    b.onclick = () => save(state.coupons.filter((c) => c.code !== b.dataset.del));
+    b.onclick = () => {
+      // R2 l'enregistre aussitôt : le site ne l'a plus, sans passer par « Pousser ».
+      if (confirm(`Supprimer le code ${b.dataset.del} du site ?`))
+        save(state.coupons.filter((c) => c.code !== b.dataset.del));
+    };
 }
 
 function renderChips() {

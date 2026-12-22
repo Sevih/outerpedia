@@ -6,7 +6,18 @@
 // savebar, un enregistrement, un commit. Les stats, l'intégration et les
 // versions d'un monstre sont sur sa fiche de la section « Extraction » :
 // l'en-tête y mène.
-import { $, esc, getJson, hold, log, post, sections, state, stateLoaded } from '../lib.js';
+import {
+  $,
+  canDiscard,
+  esc,
+  getJson,
+  hold,
+  log,
+  post,
+  sections,
+  state,
+  stateLoaded,
+} from '../lib.js';
 import { effectTile, gameText } from '../gear-view.mjs';
 import { heroFilters, openHeroPicker } from '../hero-picker.mjs';
 
@@ -595,7 +606,7 @@ function askRoster() {
     });
 }
 
-$('m-reset').onclick = () => reload(sheet.monster.id);
+$('m-reset').onclick = () => canDiscard(changes()) && reload(sheet.monster.id);
 
 $('m-save').onclick = async () => {
   if (!sheet || !changes()) return;

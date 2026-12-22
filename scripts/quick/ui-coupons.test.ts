@@ -181,6 +181,10 @@ describe('Codes promo — la page, sur le vrai markup', () => {
   });
 
   it('un ✕ refusé laisse la ligne ; R2 écrit mais commit raté : la ligne part', async () => {
+    const asked = await coupons(refused);
+    asked.confirm.mockReturnValueOnce(false);
+    await asked.remove('OLD');
+    expect(asked.sent).toEqual([]);
     const kept = await coupons(refused);
     await kept.remove('OLD');
     expect(kept.codes()).toEqual(['OLD']);

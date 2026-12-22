@@ -1,7 +1,18 @@
 // Onglet « Effets » : le catalogue des effets (paires buff ↔ debuff, orphelins)
 // et l'entrée curée de chacun — nom, description, icône, nature, famille, clés,
 // masquage, note — ou la création d'un effet sans texte en jeu.
-import { $, esc, getJson, hold, log, post, sections, state, stateLoaded } from '../lib.js';
+import {
+  $,
+  canDiscard,
+  esc,
+  getJson,
+  hold,
+  log,
+  post,
+  sections,
+  state,
+  stateLoaded,
+} from '../lib.js';
 import { effectTile } from '../gear-view.mjs';
 
 let fx = {
@@ -516,6 +527,7 @@ async function loadEffects() {
 }
 
 $('x-reset').onclick = () => {
+  if (!canDiscard(pending().length)) return;
   edits.clear();
   drafts.clear();
   refused.clear();

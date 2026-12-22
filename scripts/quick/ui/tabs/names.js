@@ -1,6 +1,7 @@
 // Onglet « Noms » : le nom court d'affichage et les alias de recherche.
 import {
   $,
+  canDiscard,
   esc,
   getJson,
   heroRoster,
@@ -379,6 +380,7 @@ async function loadNames() {
 }
 
 $('n-reset').onclick = () => {
+  if (!canDiscard(edits.size)) return;
   edits.clear();
   refused.clear();
   renderNames();

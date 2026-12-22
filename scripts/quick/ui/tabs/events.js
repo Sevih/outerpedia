@@ -13,6 +13,7 @@
 // SERVEUR (`now` de l'état), jamais à l'horloge du navigateur.
 import {
   $,
+  canDiscard,
   esc,
   getJson,
   hold,
@@ -1087,6 +1088,7 @@ function back() {
 }
 
 $('ev-reset').onclick = () => {
+  if (!canDiscard(pending())) return;
   issues = [];
   reload(open?.e.slug);
 };

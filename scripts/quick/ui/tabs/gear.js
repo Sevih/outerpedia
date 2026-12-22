@@ -3,7 +3,7 @@
 // la fiche, compte ses builds en attente (`gearChanges`) et les abandonne quand
 // la fiche change de perso (`gearReset`). Le perso se choisit dans la fiche ;
 // les builds s'enregistrent ICI, par leur savebar, dans leur commit à eux.
-import { $, esc, hold, log, post, state, stateLoaded } from '../lib.js';
+import { $, canDiscard, esc, hold, log, post, state, stateLoaded } from '../lib.js';
 // Le mix de sets (un principal, des secondaires) : le module que les tests couvrent.
 import { composeSetCombos, splitSetCombos } from '../gear-sets.mjs';
 // La tuile d'item « comme /equipment » : idem, un module pur et testé.
@@ -1572,7 +1572,7 @@ function gWire(host) {
     if (e.key === 'Escape') gPkClose();
   });
   $('g-add').onclick = gOnAdd;
-  $('g-reset').onclick = () => gLoad(gChar, gActive);
+  $('g-reset').onclick = () => canDiscard(gearChanges()) && gLoad(gChar, gActive);
   $('g-save').onclick = gOnSave;
 }
 

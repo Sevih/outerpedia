@@ -1418,11 +1418,15 @@ describe('Noms — la page, sur le vrai markup', () => {
     expect(page.confirm).toHaveBeenCalledTimes(1);
     expect(page.el('tab-names').hidden).toBe(false);
 
+    page.confirm.mockReturnValueOnce(false);
     page.el('n-reset').click();
+    expect(page.el('n-reset').disabled).toBe(false); // refusé : la saisie reste
+    page.el('n-reset').click();
+    page.confirm.mockClear();
     expect(page.short('en').value).toBe('');
     expect(page.el('n-count').textContent).toBe('aucune modification');
     page.all('#tabs [data-tab="coupons"]')[0].click();
-    expect(page.confirm).toHaveBeenCalledTimes(1);
+    expect(page.confirm).not.toHaveBeenCalled();
     expect(page.el('tab-names').hidden).toBe(true);
   });
 
@@ -2228,7 +2232,11 @@ describe('Effets — la page, sur le vrai markup', () => {
     ]);
     expect(page.el('tab-effects').hidden).toBe(false);
 
+    page.confirm.mockReturnValueOnce(false);
     page.el('x-reset').click();
+    expect(page.el('x-reset').disabled).toBe(false); // refusé : la saisie reste
+    page.el('x-reset').click();
+    page.confirm.mockClear();
     expect(page.grid()).toHaveLength(4);
     expect(page.el('x-count').textContent).toBe('aucune modification');
     // La fiche montrée était celle de la création retirée.
@@ -2236,7 +2244,7 @@ describe('Effets — la page, sur le vrai markup', () => {
     page.open('15');
     expect(page.field('name', 'en').value).toBe('');
     page.all('#tabs [data-tab="coupons"]')[0].click();
-    expect(page.confirm).toHaveBeenCalledTimes(1);
+    expect(page.confirm).not.toHaveBeenCalled();
     expect(page.el('tab-effects').hidden).toBe(true);
   });
 });
@@ -8893,7 +8901,11 @@ describe('Items — la page, sur le vrai markup', () => {
     ]);
     expect(page.el('tab-items').hidden).toBe(false);
 
+    page.confirm.mockReturnValueOnce(false);
     page.el('i-reset').click();
+    expect(page.el('i-reset').disabled).toBe(false); // refusé : la saisie reste
+    page.el('i-reset').click();
+    page.confirm.mockClear();
     expect(page.grid()).toHaveLength(5);
     expect(page.el('i-count').textContent).toBe('aucune modification');
     // La fiche montrée était celle de la création retirée.
@@ -8901,7 +8913,7 @@ describe('Items — la page, sur le vrai markup', () => {
     page.open('20001');
     expect(page.field('name', 'en').value).toBe('');
     page.all('#tabs [data-tab="coupons"]')[0].click();
-    expect(page.confirm).toHaveBeenCalledTimes(1);
+    expect(page.confirm).not.toHaveBeenCalled();
     expect(page.el('tab-items').hidden).toBe(true);
   });
 
@@ -9480,13 +9492,17 @@ describe('Bannières — la page, sur le vrai markup', () => {
     expect(page.confirm).toHaveBeenCalledTimes(1);
     expect(page.el('tab-banners').hidden).toBe(false);
 
+    page.confirm.mockReturnValueOnce(false);
     page.el('b-reset').click();
+    expect(page.el('b-reset').disabled).toBe(false); // refusé : la saisie reste
+    page.el('b-reset').click();
+    page.confirm.mockClear();
     expect(page.rows().map(([name]) => name)).toEqual(['Dana', 'Anna']);
     expect(page.el('b-count').textContent).toBe('aucune modification');
     expect(page.el('b-reset').disabled).toBe(true);
     expect(page.game().map(([name]) => name)).toEqual(['Summer Anna', '9', 'Bella']);
     page.all('#tabs [data-tab="coupons"]')[0].click();
-    expect(page.confirm).toHaveBeenCalledTimes(1);
+    expect(page.confirm).not.toHaveBeenCalled();
     expect(page.el('tab-banners').hidden).toBe(true);
   });
 
@@ -11399,13 +11415,17 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     ]);
     expect(page.el('tab-changelog').hidden).toBe(false);
 
+    page.confirm.mockReturnValueOnce(false);
     page.el('j-reset').click();
+    expect(page.el('j-reset').disabled).toBe(false); // refusé : la saisie reste
+    page.el('j-reset').click();
+    page.confirm.mockClear();
     expect(page.titles()).toEqual(['Demiurge Lambda', 'Universal Tower', 'Outerpedia in French']);
     expect(page.all('#j-list .j-sheet')).toEqual([]);
     expect(page.el('j-count').textContent).toBe('aucune modification');
     expect(page.el('j-reset').disabled).toBe(true);
     page.all('#tabs [data-tab="coupons"]')[0].click();
-    expect(page.confirm).toHaveBeenCalledTimes(1);
+    expect(page.confirm).not.toHaveBeenCalled();
     expect(page.el('tab-changelog').hidden).toBe(true);
     expect(page.calls).toEqual([]);
   });
@@ -16038,6 +16058,30 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.val(page.field('tips.0'))).toBe('Tip one {B/BT_BARRIER}');
     expect(page.count()).toBe('aucune modification');
     expect(page.all('.stale-note')).toEqual([]);
+  });
+
+  it('✕ d’une section : sans question si elle est vide, sur confirmation si elle est rédigée', async () => {
+    const page = await guides({ hash: `${JC}/tips` });
+    const cards = () => page.all('#gd-panel [data-act="del-section"]');
+    const before = cards().length;
+    page.all('#gd-panel [data-act="add-section"]')[0].click();
+    await page.settle();
+    cards()[before].click();
+    await page.settle();
+    expect(page.confirm).not.toHaveBeenCalled();
+    expect(cards()).toHaveLength(before);
+    page.confirm.mockReturnValueOnce(false);
+    cards()[0].click();
+    await page.settle();
+    expect(cards()).toHaveLength(before);
+    cards()[0].click();
+    await page.settle();
+    expect(cards()).toHaveLength(before - 1);
+    // « Annuler » de même.
+    page.confirm.mockReturnValueOnce(false);
+    page.el('gd-reset').click();
+    await page.settle();
+    expect(cards()).toHaveLength(before - 1);
   });
 
   it('une section titrée sans conseil part, et son refus se pose sur ELLE, une section vide au-dessus ou non', async () => {

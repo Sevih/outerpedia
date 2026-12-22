@@ -3,6 +3,7 @@
 // `/changelog` la montrera.
 import {
   $,
+  canDiscard,
   esc,
   getJson,
   heroRoster,
@@ -903,6 +904,7 @@ async function refresh() {
 }
 
 $('j-reset').onclick = () => {
+  if (!canDiscard(pending())) return;
   resetRows();
   render();
 };

@@ -2,7 +2,18 @@
 // boîtes, monnaies, costumes, créations — pas l'équipement) et l'entrée curée
 // de chacun — nom, description, icône, masquage, note — ou la création d'un
 // item que les tables du jeu ne nomment pas.
-import { $, esc, getJson, hold, log, post, sections, state, stateLoaded } from '../lib.js';
+import {
+  $,
+  canDiscard,
+  esc,
+  getJson,
+  hold,
+  log,
+  post,
+  sections,
+  state,
+  stateLoaded,
+} from '../lib.js';
 import { itemTile } from '../gear-view.mjs';
 
 let it = {
@@ -579,6 +590,7 @@ async function loadItems() {
 }
 
 $('i-reset').onclick = () => {
+  if (!canDiscard(pending().length)) return;
   edits.clear();
   drafts.clear();
   refused.clear();

@@ -18,6 +18,7 @@
 // s'ouvre qu'à son bouton.
 import {
   $,
+  canDiscard,
   esc,
   getJson,
   hold,
@@ -2204,7 +2205,7 @@ $('c-who').addEventListener('click', (e) => {
 });
 
 $('c-reset').onclick = () =>
-  load(sheet.char.id).catch((e) => log([`Fiche illisible : ${e}`], false));
+  canDiscard(changes()) && load(sheet.char.id).catch((e) => log([`Fiche illisible : ${e}`], false));
 
 $('c-save').onclick = async () => {
   if (!sheet || !changes()) return;
