@@ -55,6 +55,9 @@ const DEEPL_LANG: Record<Target, string> = { jp: 'JA', kr: 'KO', zh: 'ZH', fr: '
 
 class DeeplQuotaError extends Error {}
 
+/** Un guide entier part en un appel : large, mais une panne ne laisse pas « Traduire » suspendu. */
+const TRANSLATE_TIMEOUT_MS = 90_000;
+
 const xmlEscape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const xmlUnescape = (s: string) =>
@@ -210,6 +213,7 @@ async function translateDeepL(
         tag_handling: 'xml',
         ignore_tags: ['x'],
       }),
+      signal: AbortSignal.timeout(TRANSLATE_TIMEOUT_MS),
     });
     if (res.status === 456) throw new DeeplQuotaError('Quota DeepL épuisé');
     if (!res.ok) throw new Error(`DeepL ${res.status} : ${await res.text()}`);
@@ -362,6 +366,7 @@ async function translateHaiku(
       system,
       messages: [{ role: 'user', content: user }],
     }),
+    signal: AbortSignal.timeout(TRANSLATE_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`Anthropic ${res.status} : ${await res.text()}`);
   const data = (await res.json()) as { content?: { text?: string }[] };

@@ -56,7 +56,7 @@ function thumbOf(s: { thumbnails?: SearchSnippet['thumbnails'] }): string | unde
 }
 
 async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
   if (!res.ok) {
     const body = await res.text();
     throw new Error(`YouTube API ${res.status} : ${body.slice(0, 300)}`);

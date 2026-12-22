@@ -1084,7 +1084,7 @@ export function embedTemplate(noteUrl: string): { text: string; buttons: LinkBut
 /** Ce qu'on utilise de `fetch` — assez étroit pour qu'un test le simule sans transtypage. */
 export type FetchLike = (
   url: string,
-  init: { method: string; headers: Record<string, string>; body?: string },
+  init: { method: string; headers: Record<string, string>; body?: string; signal?: AbortSignal },
 ) => Promise<{ status: number; ok: boolean; json(): Promise<unknown> }>;
 
 export interface DiscordDeps {
@@ -1204,6 +1204,9 @@ const MAX_RETRY_AFTER_S = 30;
 type Called<T> =
   { ok: true; data: T } | { ok: false; error: string; status?: number; unsure?: boolean };
 
+/** Discord répond en moins d'une seconde : au-delà, le geste ne reste pas suspendu. */
+const TIMEOUT_MS = 30_000;
+
 /** Ces erreurs tombent AVANT l'envoi : pas d'adresse, pas de connexion. */
 const NEVER_LEFT = new Set([
   'ENOTFOUND',
@@ -1239,7 +1242,7 @@ async function call<T>(
     let res: Awaited<ReturnType<FetchLike>>;
     let data: unknown;
     try {
-      res = await deps.fetch(url, init);
+      res = await deps.fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
       data = await res.json().catch(() => null);
     } catch (e: unknown) {
       const cause = (e as { cause?: { code?: string } }).cause?.code;
