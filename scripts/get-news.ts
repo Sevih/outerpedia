@@ -36,6 +36,7 @@ import {
   currentImageUrl,
   linkVideos,
   mergePosts,
+  readPosts,
   retryRemoteImages,
   runLanguages,
 } from './news-run';
@@ -357,12 +358,7 @@ async function main(): Promise<void> {
   mkdirSync(IMG_DIR, { recursive: true });
   const outputPath = join(OUT_DIR, 'posts.json');
 
-  let existing: PatchNotesData = { posts: [] };
-  try {
-    existing = JSON.parse(await readFile(outputPath, 'utf-8')) as PatchNotesData;
-  } catch {
-    /* premier run */
-  }
+  const existing: PatchNotesData = { posts: readPosts<PatchNotePost>(outputPath) };
 
   const original = existing.posts;
   const forceSinceArg = process.argv.find((a) => a.startsWith('--force-since='));

@@ -1,9 +1,13 @@
-import { describe, expect, it, vi } from 'vitest';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import * as cheerio from 'cheerio';
 import {
   currentImageUrl,
   linkVideos,
   mergePosts,
+  readPosts,
   retryRemoteImages,
   runLanguages,
 } from './news-run';
@@ -148,5 +152,25 @@ describe('linkVideos', () => {
     expect(linked('/wp/a.mp4')).toEqual([`${HOST}/wp/a.mp4`, '▶ a.mp4']);
     expect(linked(`${HOST}/wp/100%.mp4`)).toEqual([`${HOST}/wp/100%.mp4`, '▶ 100%.mp4']);
     expect(linked('http://[/b.mp4')).toEqual(['http://[/b.mp4', '▶ b.mp4']);
+  });
+});
+
+describe('readPosts', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'news-'));
+  afterAll(() => rmSync(dir, { recursive: true }));
+  const file = (content: string) => {
+    const path = join(dir, 'posts.json');
+    writeFileSync(path, content);
+    return path;
+  };
+
+  it('absent : un premier tour ; présent : ses posts', () => {
+    expect(readPosts(join(dir, 'rien.json'))).toEqual([]);
+    expect(readPosts(file('{"posts":[{"id":1}]}'))).toEqual([{ id: 1 }]);
+  });
+
+  it('illisible ou sans liste : lève, le corpus n’est pas réécrit de zéro', () => {
+    expect(() => readPosts(file('<<<<<<< HEAD\n{"posts":[]}'))).toThrow(/JSON invalide/);
+    expect(() => readPosts(file('{}'))).toThrow(/pas de liste/);
   });
 });

@@ -4,6 +4,7 @@
  * reprise aux tours suivants.
  */
 import * as cheerio from 'cheerio';
+import { readCuratedJson } from '../datagen/lib/json';
 
 /**
  * Lance chaque langue, même après l'échec d'une autre. `afterFailure` dit à
@@ -44,6 +45,18 @@ export function mergePosts<P extends { id: number; lang: string }>(
   for (const p of original) if (failedLangs.has(p.lang) || kept.has(p.id)) byId.set(p.id, p);
   for (const p of scraped) byId.set(p.id, p);
   return [...byId.values()];
+}
+
+/**
+ * Les posts déjà là. SEULE l'absence du fichier est un premier tour : illisible
+ * (marqueurs de conflit, fichier tronqué), il LÈVE — le prendre pour vide
+ * réécrirait le corpus sans les annonces que le serveur ne sert plus.
+ */
+export function readPosts<P>(path: string): P[] {
+  const data = readCuratedJson<{ posts?: P[] }>(path);
+  if (data === undefined) return [];
+  if (!Array.isArray(data?.posts)) throw new Error(`${path} : pas de liste « posts »`);
+  return data.posts;
 }
 
 /**
