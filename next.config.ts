@@ -126,6 +126,8 @@ const nextConfig: NextConfig = {
   // se régénère au fil des visites (les pages du build restent lues sur disque).
   experimental: {
     isrFlushToDisk: false,
+    // 404 des adresses qu'aucune route ne sert : `src/app/global-not-found.tsx`.
+    globalNotFound: true,
   },
 
   async headers() {
