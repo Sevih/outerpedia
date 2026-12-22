@@ -185,7 +185,9 @@ export async function stageAssets(
       }
 
       if (req.kind === 'face-icon') {
-        const portrait = findImage(index, [`CT_${req.id}`]);
+        // Un boss au modèle de perso sans portrait `CT_` (270004301) : son prefab
+        // FaceIcon cadre la vignette de monstre.
+        const portrait = findImage(index, [`CT_${req.id}`, `MT_${req.id}`]);
         if (!portrait) {
           result.missing.push({ key: req.key, reason: `portrait CT_${req.id} introuvable` });
           continue;
