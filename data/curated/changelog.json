@@ -38,14 +38,16 @@
     },
     "content": {
       "en": ["New Very Hard guides for Origin Story Season 1: 7-5 to 9-5."],
-      "jp": ["『Origin Story』シーズン1の「ベリーハード」モードの新たな攻略ガイド：7-5～9-5。"],
+      "jp": [
+        "『オリジンストーリー』シーズン1の「ベリーハード」モードの新たな攻略ガイド：7-5～9-5。"
+      ],
       "kr": ["‘오리진 스토리’ 시즌 1의 새로운 ‘베리 하드’ 난이도 공략: 7-5부터 9-5까지."],
-      "zh": ["《起源故事》第一季全新“极难”难度攻略：7-5 至 9-5。"],
+      "zh": ["《起源剧情》第一季全新“极难”难度攻略：7-5 至 9-5。"],
       "fr": [
-        "Nouveaux guides « Très difficile » pour la saison 1 d'Origin Story : du niveau 7-5 au niveau 9-5."
+        "Nouveaux guides « Très difficile » pour la saison 1 de l'Histoire d'origine : du niveau 7-5 au niveau 9-5."
       ],
       "es": [
-        "Nuevas guías de dificultad «Muy difícil» para la temporada 1 de Origin Story: del 7-5 al 9-5."
+        "Nuevas guías de dificultad «Muy difícil» para la temporada 1 de la Historia de Origen: del 7-5 al 9-5."
       ]
     },
     "link": {
@@ -113,7 +115,7 @@
         "Nouveau guide « Très difficile » pour « Histoire d'origine », saison 1, épisode 1 (1-5) : Gustav, avec les mécanismes, la « Résonance régionale », les personnages recommandés et les statistiques du boss."
       ],
       "es": [
-        "Nueva guía del nivel «Muy difícil» para «Origin Story», temporada 1, episodio 1 (1-5): Gustav, con mecánicas, «Resonancia regional», personajes recomendados y estadísticas del jefe."
+        "Nueva guía del nivel «Muy difícil» para la «Historia de Origen», temporada 1, episodio 1 (1-5): Gustav, con mecánicas, «Resonancia regional», personajes recomendados y estadísticas del jefe."
       ]
     },
     "link": {
@@ -185,7 +187,7 @@
         "Nouveau guide « Très difficile » pour « Histoire d'origine », saison 1, épisode 6 (6-5) : Deckard et Maxwell, avec les mécanismes, la « Résonance régionale », les personnages recommandés et les statistiques des boss."
       ],
       "es": [
-        "Nueva guía del nivel «Muy difícil» para el episodio 6 (6-5) de la temporada 1 de «Origin Story»: Deckard y Maxwell, con mecánicas, «Resonancia regional», personajes recomendados y estadísticas de los jefes."
+        "Nueva guía del nivel «Muy difícil» para el episodio 6 (6-5) de la temporada 1 de la «Historia de Origen»: Deckard y Maxwell, con mecánicas, «Resonancia regional», personajes recomendados y estadísticas de los jefes."
       ]
     },
     "link": {
@@ -540,7 +542,7 @@
       ],
       "fr": [
         "Ajout du guide de la **Tour aux Mille Formes** : la nouvelle tour ouverte à tous les éléments, étage par étage, sans affaiblissement du jour.",
-        "Tours élémentaires étendues à 150 étages ; restrictions d'équipe de la Skyward Tower Hard mises à jour."
+        "Tours élémentaires étendues à 150 étages ; restrictions d'équipe de la Tour Skyward (Difficile) mises à jour."
       ],
       "es": [
         "Se añadió la guía de la **Torre de las Mil Formas**: la nueva Torre Skyward abierta a todos los elementos, piso por piso, sin debuff diario.",
