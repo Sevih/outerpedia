@@ -70,12 +70,12 @@ export const LABELS = {
   },
 
   pullingDesc: {
-    en: 'Focus on unlocking new characters — doppelgangers handle transcendence. New units join the custom pool ~3.5 months after release.',
-    jp: '新キャラの獲得を優先しよう — 超越は自己像幻視退治で対応可能。新キャラはリリースから約3.5ヶ月後にカスタムプールに追加される。',
-    kr: '새 캐릭터 획득을 우선시하세요 — 초월은 도플갱어 퇴치로 가능합니다. 신규 유닛은 출시 약 3.5개월 후 커스텀 풀에 추가됩니다.',
-    zh: '优先获取新角色 — 超越可以靠击退二重身完成。新角色在发布约3.5个月后加入自选池。',
-    fr: 'Concentrez-vous sur le déblocage de nouveaux personnages : les doppelgangers gèrent la transcendance. Les nouvelles unités rejoignent le custom pool environ 3,5 mois après leur sortie.',
-    es: 'Concéntrate en desbloquear nuevos personajes — los dobles se encargan de la trascendencia. Las nuevas unidades se unen al pool custom ~3.5 meses después de su lanzamiento.',
+    en: 'Focus on unlocking new characters — doppelgangers handle transcendence. New units join the custom pool ~4 months after release.',
+    jp: '新キャラの獲得を優先しよう — 超越は自己像幻視退治で対応可能。新キャラはリリースから約4ヶ月後にカスタムプールに追加される。',
+    kr: '새 캐릭터 획득을 우선시하세요 — 초월은 도플갱어 퇴치로 가능합니다. 신규 유닛은 출시 약 4개월 후 커스텀 풀에 추가됩니다.',
+    zh: '优先获取新角色 — 超越可以靠击退二重身完成。新角色在发布约4个月后加入自选池。',
+    fr: 'Concentrez-vous sur le déblocage de nouveaux personnages : les doppelgangers gèrent la transcendance. Les nouvelles unités rejoignent le custom pool environ 4 mois après leur sortie.',
+    es: 'Concéntrate en desbloquear nuevos personajes — los dobles se encargan de la trascendencia. Las nuevas unidades se unen al pool custom ~4 meses después de su lanzamiento.',
   },
 
   pullingNote: {
@@ -122,11 +122,11 @@ export const LABELS = {
     es: 'No disponible todavía',
   },
   notYetDesc: {
-    en: 'These heroes are too recent to be in the custom banner pool (~3.5 months after release).',
-    jp: 'これらのキャラはまだカスタムバナーに追加されていない（リリースから約3.5ヶ月後に追加）。',
-    kr: '이 영웅들은 아직 커스텀 배너 풀에 추가되지 않았습니다 (출시 약 3.5개월 후 추가).',
-    zh: '这些英雄尚未加入自选池（发布约3.5个月后添加）。',
-    fr: 'Ces Héros sont trop récents pour figurer dans le pool de la Custom Banner (environ 3,5 mois après leur sortie).',
-    es: 'Estos héroes son demasiado recientes para estar en el pool de banners personalizados (~3.5 meses después del lanzamiento).',
+    en: 'These heroes are too recent to be in the custom banner pool (~4 months after release).',
+    jp: 'これらのキャラはまだカスタムバナーに追加されていない（リリースから約4ヶ月後に追加）。',
+    kr: '이 영웅들은 아직 커스텀 배너 풀에 추가되지 않았습니다 (출시 약 4개월 후 추가).',
+    zh: '这些英雄尚未加入自选池（发布约4个月后添加）。',
+    fr: 'Ces Héros sont trop récents pour figurer dans le pool de la Custom Banner (environ 4 mois après leur sortie).',
+    es: 'Estos héroes son demasiado recientes para estar en el pool de banners personalizados (~4 meses después del lanzamiento).',
   },
 } as const satisfies Record<string, LocalizedText>;
