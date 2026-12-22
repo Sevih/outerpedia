@@ -217,6 +217,9 @@
       "substats": "$sdps",
       "note": {
         "en": "Critical Hit chance up to 50%\nCombination Simulator for PvP\nAbsolute Music for PvE",
+        "jp": "会心率は50%まで\nPvPはコンビネーションシミュレーター\nPvEは絶対音楽",
+        "kr": "치명 확률은 50%까지\nPvP는 콤비네이션 시뮬레이터\nPvE는 앱솔루트 뮤직",
+        "zh": "暴击率最多堆到50%\nPvP用组合模拟器\nPvE用无标题音乐",
         "es": "Tasa CRIT hasta 50%\nSimulador de combinaciones para PvP\nAbsolute Music para PvE",
         "fr": "Taux CRIT jusqu'à 50%\nCombination Simulator pour le PvP\nAbsolute Music pour le PvE"
       }
@@ -426,6 +429,9 @@
       "substats": "$dps",
       "note": {
         "en": "You only need 50% Critical Hit Chance thanks to Noa Kaizer X",
+        "jp": "ノアカイザーXのおかげで、会心率は50%で十分です",
+        "kr": "노아 카이저X 덕분에 치명 확률은 50%면 충분합니다",
+        "zh": "有了诺雅凯撒X，暴击率只需50%",
         "es": "Solo necesitas 50% de Tasa CRIT gracias a Noa Kaizer X",
         "fr": "Tu n'as besoin que de 50% de Taux CRIT grâce à Noa Kaizer X"
       }
@@ -457,6 +463,9 @@
       "substats": "$dps",
       "note": {
         "en": "You only need 50% Critical Hit Chance thanks to Noa Kaizer X",
+        "jp": "ノアカイザーXのおかげで、会心率は50%で十分です",
+        "kr": "노아 카이저X 덕분에 치명 확률은 50%면 충분합니다",
+        "zh": "有了诺雅凯撒X，暴击率只需50%",
         "es": "Solo necesitas 50% de Tasa CRIT gracias a Noa Kaizer X",
         "fr": "Tu n'as besoin que de 50% de Taux CRIT grâce à Noa Kaizer X"
       }
@@ -488,6 +497,9 @@
       "substats": "$dps",
       "note": {
         "en": "You only need 50% Critical Hit Chance thanks to Noa Kaizer X",
+        "jp": "ノアカイザーXのおかげで、会心率は50%で十分です",
+        "kr": "노아 카이저X 덕분에 치명 확률은 50%면 충분합니다",
+        "zh": "有了诺雅凯撒X，暴击率只需50%",
         "es": "Solo necesitas 50% de Tasa CRIT gracias a Noa Kaizer X",
         "fr": "Tu n'as besoin que de 50% de Taux CRIT grâce à Noa Kaizer X"
       }
@@ -583,6 +595,9 @@
       "substats": "$sdps",
       "note": {
         "en": "Clock up if you want Turn cycling Bleed Team",
+        "jp": "ターンを速く回す出血パーティにするなら、スピードを上げましょう",
+        "kr": "턴을 빠르게 돌리는 출혈 팀을 원한다면 속도를 올리세요",
+        "zh": "想组快速循环回合的出血队，就提高速度",
         "es": "Sube la velocidad si quieres un Equipo de Sangrado con ciclo de turnos",
         "fr": "Monte la vitesse si tu veux une Turn cycling Bleed Team"
       }
@@ -614,6 +629,9 @@
       "substats": "$sdps",
       "note": {
         "en": "Clock up if you want Turn cycling Bleed Team",
+        "jp": "ターンを速く回す出血パーティにするなら、スピードを上げましょう",
+        "kr": "턴을 빠르게 돌리는 출혈 팀을 원한다면 속도를 올리세요",
+        "zh": "想组快速循环回合的出血队，就提高速度",
         "es": "Sube la velocidad si quieres un Equipo de Sangrado con ciclo de turnos",
         "fr": "Monte la vitesse si tu veux une Turn cycling Bleed Team"
       }
@@ -645,6 +663,9 @@
       "substats": "$sdps",
       "note": {
         "en": "Clock up if you want Turn cycling Bleed Team",
+        "jp": "ターンを速く回す出血パーティにするなら、スピードを上げましょう",
+        "kr": "턴을 빠르게 돌리는 출혈 팀을 원한다면 속도를 올리세요",
+        "zh": "想组快速循环回合的出血队，就提高速度",
         "es": "Sube la velocidad si quieres un Equipo de Sangrado con ciclo de turnos",
         "fr": "Monte la vitesse si tu veux une Turn cycling Bleed Team"
       }
@@ -889,6 +910,9 @@
       "substats": "SPD>ATK>CHC>EFF",
       "note": {
         "en": "{I-A/Combination Simulator} for PvP\n{I-A/Absolute Music} for PvE",
+        "jp": "PvP：{I-A/Combination Simulator}\nPvE：{I-A/Absolute Music}",
+        "kr": "PvP: {I-A/Combination Simulator}\nPvE: {I-A/Absolute Music}",
+        "zh": "PvP：{I-A/Combination Simulator}\nPvE：{I-A/Absolute Music}",
         "es": "{I-A/Combination Simulator} para PvP\n{I-A/Absolute Music} para PvE",
         "fr": "{I-A/Combination Simulator} pour le PvP\n{I-A/Absolute Music} pour le PvE"
       }
@@ -1012,6 +1036,9 @@
       "substats": "CHC>ATK>CHD>DMG UP%",
       "note": {
         "en": "You don't want speed.",
+        "jp": "スピードは不要です。",
+        "kr": "속도는 필요 없습니다.",
+        "zh": "不需要速度。",
         "es": "No necesitas velocidad.",
         "fr": "Tu ne veux pas de vitesse."
       }
@@ -1139,6 +1166,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -1170,6 +1200,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -1201,6 +1234,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -1390,6 +1426,9 @@
       "substats": "ATK>CHC>CHD>HP",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm} or {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}または{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm} 또는 {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}或{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Vanguard's Charm} o {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm} ou {I-T/Mage's Charm}"
       }
@@ -1417,6 +1456,9 @@
       "substats": "ATK>CHC>CHD>HP",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm} or {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}または{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm} 또는 {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}或{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Vanguard's Charm} o {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm} ou {I-T/Mage's Charm}"
       }
@@ -1560,6 +1602,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -1587,6 +1632,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -1614,6 +1662,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -1641,6 +1692,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -1678,6 +1732,9 @@
       "substats": "$speedHPEff",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm} or {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}または{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm} 또는 {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}或{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Vanguard's Charm} o {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm} ou {I-T/Mage's Charm}"
       }
@@ -1713,6 +1770,9 @@
       "substats": "$speedHPEff",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm} or {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}または{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm} 또는 {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}或{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Vanguard's Charm} o {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm} ou {I-T/Mage's Charm}"
       }
@@ -1748,6 +1808,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm} or {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}または{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm} 또는 {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}或{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Vanguard's Charm} o {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm} ou {I-T/Mage's Charm}"
       }
@@ -1783,6 +1846,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm} or {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}または{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm} 또는 {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}或{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Vanguard's Charm} o {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm} ou {I-T/Mage's Charm}"
       }
@@ -1904,6 +1970,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Undertaker's Charm}, {I-T/Mage's Charm} or {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Undertaker's Charm}、{I-T/Mage's Charm}または{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Undertaker's Charm}, {I-T/Mage's Charm} 또는 {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Undertaker's Charm}、{I-T/Mage's Charm}或{I-T/Vanguard's Charm}",
         "es": "PvP: {I-T/Undertaker's Charm}, {I-T/Mage's Charm} o {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Undertaker's Charm}, {I-T/Mage's Charm} ou {I-T/Vanguard's Charm}"
       }
@@ -1931,6 +2000,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Undertaker's Charm}, {I-T/Mage's Charm} or {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Undertaker's Charm}、{I-T/Mage's Charm}または{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Undertaker's Charm}, {I-T/Mage's Charm} 또는 {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Undertaker's Charm}、{I-T/Mage's Charm}或{I-T/Vanguard's Charm}",
         "es": "PvP: {I-T/Undertaker's Charm}, {I-T/Mage's Charm} o {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Undertaker's Charm}, {I-T/Mage's Charm} ou {I-T/Vanguard's Charm}"
       }
@@ -1958,6 +2030,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Undertaker's Charm}, {I-T/Mage's Charm} or {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Undertaker's Charm}、{I-T/Mage's Charm}または{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Undertaker's Charm}, {I-T/Mage's Charm} 또는 {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Undertaker's Charm}、{I-T/Mage's Charm}或{I-T/Vanguard's Charm}",
         "es": "PvP: {I-T/Undertaker's Charm}, {I-T/Mage's Charm} o {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Undertaker's Charm}, {I-T/Mage's Charm} ou {I-T/Vanguard's Charm}"
       }
@@ -1987,6 +2062,9 @@
       "substats": "SPD>CHC>EFF",
       "note": {
         "en": "Critical Hit Chance up to 50%",
+        "jp": "会心率は50%まで",
+        "kr": "치명 확률은 50%까지",
+        "zh": "暴击率最多堆到50%",
         "es": "Tasa CRIT hasta 50%",
         "fr": "Taux CRIT jusqu'à 50%"
       }
@@ -2220,6 +2298,9 @@
       "substats": "$tankDpsHP",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm} or {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}または{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm} 또는 {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}或{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Vanguard's Charm} o {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm} ou {I-T/Assassin's Charm}"
       }
@@ -2259,6 +2340,9 @@
       "substats": "$tankDpsHP",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm} or {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}または{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm} 또는 {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}或{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Vanguard's Charm} o {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm} ou {I-T/Assassin's Charm}"
       }
@@ -2434,6 +2518,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -2469,6 +2556,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -2504,6 +2594,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -2837,6 +2930,9 @@
       "substats": "$sdps",
       "note": {
         "en": "Absolute Music for PvE\nPhysical Exorcism for PvP",
+        "jp": "PvEは絶対音楽\nPvPはフィジカルエクソシズム",
+        "kr": "PvE는 앱솔루트 뮤직\nPvP는 피지컬 엑소시즘",
+        "zh": "PvE用无标题音乐\nPvP用除灵案件",
         "es": "Absolute Music para PvE\nExorcismo Físico para PvP",
         "fr": "Absolute Music pour le PvE\nPhysical Exorcism pour le PvP"
       }
@@ -2872,6 +2968,9 @@
       "substats": "$sdps",
       "note": {
         "en": "Absolute Music for PvE\nPhysical Exorcism for PvP",
+        "jp": "PvEは絶対音楽\nPvPはフィジカルエクソシズム",
+        "kr": "PvE는 앱솔루트 뮤직\nPvP는 피지컬 엑소시즘",
+        "zh": "PvE用无标题音乐\nPvP用除灵案件",
         "es": "Absolute Music para PvE\nExorcismo Físico para PvP",
         "fr": "Absolute Music pour le PvE\nPhysical Exorcism pour le PvP"
       }
@@ -3083,6 +3182,9 @@
       "substats": "$sdps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -3114,6 +3216,9 @@
       "substats": "$sdps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -3181,6 +3286,9 @@
       "substats": "$dps",
       "note": {
         "en": "In high level PvP she is very hard to use due to the inability to access her s3 on turn one",
+        "jp": "上位のPvPでは、1ターン目にS3を使えないため、非常に扱いにくいヒーローです",
+        "kr": "상위 PvP에서는 첫 턴에 S3를 쓸 수 없어 다루기가 매우 어렵습니다",
+        "zh": "在高端PvP中，由于第一回合无法使用S3，非常难用",
         "es": "En PvP de alto nivel es muy difícil de usar debido a la incapacidad de acceder a su s3 en el primer turno",
         "fr": "En PvP haut niveau, elle est très difficile à utiliser en raison de l'impossibilité d'accéder à son S3 au tour un"
       }
@@ -3408,6 +3516,9 @@
       "substats": "$sdps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -3493,6 +3604,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -3520,6 +3634,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -3547,6 +3664,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -3718,6 +3838,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -3749,6 +3872,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -3780,6 +3906,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -3867,6 +3996,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -3898,6 +4030,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -3929,6 +4064,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}",
         "es": "PvP: {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm}"
       }
@@ -3958,6 +4096,9 @@
       "substats": "$tankSDpsHP",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}",
         "es": "PvP : {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm}"
       }
@@ -3985,6 +4126,9 @@
       "substats": "$tankSDpsHP",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}",
         "es": "PvP : {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm}"
       }
@@ -4012,6 +4156,9 @@
       "substats": "$tankSDpsHP",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}",
         "es": "PvP : {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm}"
       }
@@ -4241,6 +4388,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP: {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}",
         "es": "PvP: {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm}"
       }
@@ -4276,6 +4426,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP: {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}",
         "es": "PvP: {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm}"
       }
@@ -4311,6 +4464,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP: {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}",
         "es": "PvP: {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm}"
       }
@@ -4344,6 +4500,9 @@
       "substats": "$speedHPEff",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm} or {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}または{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm} 또는 {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}或{I-T/Vanguard's Charm}",
         "es": "PvP : {I-T/Assassin's Charm} o {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm} ou {I-T/Vanguard's Charm}"
       }
@@ -4375,6 +4534,9 @@
       "substats": "$speedHPEff",
       "note": {
         "en": "PvP : {I-T/Assassin's Charm} or {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Assassin's Charm}または{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Assassin's Charm} 또는 {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Assassin's Charm}或{I-T/Vanguard's Charm}",
         "es": "PvP : {I-T/Assassin's Charm} o {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Assassin's Charm} ou {I-T/Vanguard's Charm}"
       }
@@ -4412,6 +4574,9 @@
       "substats": "EFF>SPD>CHC",
       "note": {
         "en": "Try to add some attack if you play her in a dual attack team, that way she will land more DoTs.",
+        "jp": "連携パーティで使うなら、攻撃力も少し上げましょう。継続ダメージをより多く付与できます。",
+        "kr": "협공 팀에서 사용한다면 공격력도 조금 챙기세요. 지속 피해를 더 많이 부여할 수 있습니다.",
+        "zh": "在夹攻队中使用时，可以适当堆一些攻击力，这样能施加更多持续伤害。",
         "es": "Intenta añadir algo de Ataque si la juegas en un equipo de doble ataque, así conseguirá aplicar más DoTs.",
         "fr": "Essaie d'ajouter un peu d'attaque si tu la joues dans une équipe de double attaque, elle placera ainsi plus de DoTs."
       }
@@ -4447,6 +4612,9 @@
       "substats": "EFF>SPD>CHC",
       "note": {
         "en": "Try to add some attack if you play her in a dual attack team, that way she will land more DoTs.",
+        "jp": "連携パーティで使うなら、攻撃力も少し上げましょう。継続ダメージをより多く付与できます。",
+        "kr": "협공 팀에서 사용한다면 공격력도 조금 챙기세요. 지속 피해를 더 많이 부여할 수 있습니다.",
+        "zh": "在夹攻队中使用时，可以适当堆一些攻击力，这样能施加更多持续伤害。",
         "es": "Intenta añadir algo de Ataque si la juegas en un equipo de doble ataque, así conseguirá aplicar más DoTs.",
         "fr": "Essaie d'ajouter un peu d'attaque si tu la joues dans une équipe de double attaque, elle placera ainsi plus de DoTs."
       }
@@ -4474,6 +4642,9 @@
       "substats": "$speedEff",
       "note": {
         "en": "Try to add some attack if you play her in a dual attack team, that way she will land more DoTs.",
+        "jp": "連携パーティで使うなら、攻撃力も少し上げましょう。継続ダメージをより多く付与できます。",
+        "kr": "협공 팀에서 사용한다면 공격력도 조금 챙기세요. 지속 피해를 더 많이 부여할 수 있습니다.",
+        "zh": "在夹攻队中使用时，可以适当堆一些攻击力，这样能施加更多持续伤害。",
         "es": "Intenta añadir algo de Ataque si la juegas en un equipo de doble ataque, así conseguirá aplicar más DoTs.",
         "fr": "Essaie d'ajouter un peu d'attaque si tu la joues dans une équipe de double attaque, elle placera ainsi plus de DoTs."
       }
@@ -4725,6 +4896,9 @@
       "substats": "EFF>ATK>HP>DEF",
       "note": {
         "en": "Effectiveness (until target's Resilience). Minimal speed.",
+        "jp": "効果命中（相手の効果抵抗に届くまで）。スピードは最小限。",
+        "kr": "효과 적중(상대의 효과 저항만큼). 속도는 최소한으로.",
+        "zh": "效果命中（堆到目标的效果抵抗为止）。速度最低限度即可。",
         "es": "Efectividad (hasta la Resiliencia del objetivo). Velocidad mínima.",
         "fr": "Efficacité (jusqu'à la Résilience de la cible). Vitesse minimale."
       }
@@ -4770,6 +4944,9 @@
       "substats": "ATK>SPD>CHC>EFF>CHD",
       "note": {
         "en": "Once his Exclusive Equipment is lv 10 you can ignore the Effectiveness",
+        "jp": "専用装備がLv.10になれば、効果命中は無視できます",
+        "kr": "전용장비가 10레벨이 되면 효과 적중은 무시해도 됩니다",
+        "zh": "专属装备达到10级后，可以忽略效果命中",
         "es": "Una vez que su Equipo exclusivo esté al nivel 10, puedes ignorar la Efectividad",
         "fr": "Une fois son Équipement exclusif au niveau 10, tu peux ignorer l'Efficacité"
       }
@@ -4813,6 +4990,9 @@
       "substats": "ATK>SPD>CHC>EFF>CHD",
       "note": {
         "en": "Once his Exclusive Equipment is lv 10 you can ignore the Effectiveness",
+        "jp": "専用装備がLv.10になれば、効果命中は無視できます",
+        "kr": "전용장비가 10레벨이 되면 효과 적중은 무시해도 됩니다",
+        "zh": "专属装备达到10级后，可以忽略效果命中",
         "es": "Una vez que su Equipo exclusivo esté al nivel 10, puedes ignorar la Efectividad",
         "fr": "Une fois son Équipement exclusif au niveau 10, tu peux ignorer l'Efficacité"
       }
@@ -4856,6 +5036,9 @@
       "substats": "ATK>SPD>CHC>EFF>CHD",
       "note": {
         "en": "Once his Exclusive Equipment is lv 10 you can ignore the Effectiveness",
+        "jp": "専用装備がLv.10になれば、効果命中は無視できます",
+        "kr": "전용장비가 10레벨이 되면 효과 적중은 무시해도 됩니다",
+        "zh": "专属装备达到10级后，可以忽略效果命中",
         "es": "Una vez que su Equipo exclusivo esté al nivel 10, puedes ignorar la Efectividad",
         "fr": "Une fois son Équipement exclusif au niveau 10, tu peux ignorer l'Efficacité"
       }
@@ -5087,6 +5270,9 @@
       "substats": "$heal",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}",
         "es": "PvP : {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm}"
       }
@@ -5130,6 +5316,9 @@
       "substats": "$heal",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}",
         "es": "PvP : {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm}"
       }
@@ -5173,6 +5362,9 @@
       "substats": "$heal",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}",
         "es": "PvP : {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm}"
       }
@@ -5216,6 +5408,9 @@
       "substats": "$heal",
       "note": {
         "en": "PvP : {I-T/Vanguard's Charm}",
+        "jp": "PvP：{I-T/Vanguard's Charm}",
+        "kr": "PvP: {I-T/Vanguard's Charm}",
+        "zh": "PvP：{I-T/Vanguard's Charm}",
         "es": "PvP : {I-T/Vanguard's Charm}",
         "fr": "PvP : {I-T/Vanguard's Charm}"
       }
@@ -5469,6 +5664,9 @@
       "substats": "$sdps",
       "note": {
         "en": "Critical Hit Chance only up to 50%",
+        "jp": "会心率は50%までで十分",
+        "kr": "치명 확률은 50%까지만",
+        "zh": "暴击率只需堆到50%",
         "es": "Tasa CRIT solo hasta el 50%",
         "fr": "Taux CRIT jusqu'à 50% seulement"
       }
@@ -5990,6 +6188,9 @@
       "substats": "$dpsEFF",
       "note": {
         "en": "Effectiveness until ~270 or target reached",
+        "jp": "効果命中は約270、または目標値に届くまで",
+        "kr": "효과 적중은 약 270 또는 목표치에 도달할 때까지",
+        "zh": "效果命中堆到约270，或达到目标值为止",
         "es": "Efectividad hasta ~270 o hasta alcanzar el objetivo",
         "fr": "Efficacité jusqu'à ~270 ou objectif atteint"
       }
@@ -6085,6 +6286,9 @@
       "substats": "$dpsHPEff",
       "note": {
         "en": "Try to add some attack if you play her in a dual attack team, that way she will land more DoTs.",
+        "jp": "連携パーティで使うなら、攻撃力も少し上げましょう。継続ダメージをより多く付与できます。",
+        "kr": "협공 팀에서 사용한다면 공격력도 조금 챙기세요. 지속 피해를 더 많이 부여할 수 있습니다.",
+        "zh": "在夹攻队中使用时，可以适当堆一些攻击力，这样能施加更多持续伤害。",
         "es": "Intenta añadir algo de Ataque si la juegas en un equipo de doble ataque, así conseguirá aplicar más DoTs.",
         "fr": "Essaie d'ajouter un peu d'attaque si tu la joues dans une équipe de double attaque, elle placera ainsi plus de DoTs."
       }
@@ -6124,6 +6328,9 @@
       "substats": "$dpsHPEff",
       "note": {
         "en": "Try to add some attack if you play her in a dual attack team, that way she will land more DoTs.",
+        "jp": "連携パーティで使うなら、攻撃力も少し上げましょう。継続ダメージをより多く付与できます。",
+        "kr": "협공 팀에서 사용한다면 공격력도 조금 챙기세요. 지속 피해를 더 많이 부여할 수 있습니다.",
+        "zh": "在夹攻队中使用时，可以适当堆一些攻击力，这样能施加更多持续伤害。",
         "es": "Intenta añadir algo de Ataque si la juegas en un equipo de doble ataque, así conseguirá aplicar más DoTs.",
         "fr": "Essaie d'ajouter un peu d'attaque si tu la joues dans une équipe de double attaque, elle placera ainsi plus de DoTs."
       }
@@ -6163,6 +6370,9 @@
       "substats": "$dpsHPEff",
       "note": {
         "en": "Try to add some attack if you play her in a dual attack team, that way she will land more DoTs.",
+        "jp": "連携パーティで使うなら、攻撃力も少し上げましょう。継続ダメージをより多く付与できます。",
+        "kr": "협공 팀에서 사용한다면 공격력도 조금 챙기세요. 지속 피해를 더 많이 부여할 수 있습니다.",
+        "zh": "在夹攻队中使用时，可以适当堆一些攻击力，这样能施加更多持续伤害。",
         "es": "Intenta añadir algo de Ataque si la juegas en un equipo de doble ataque, así conseguirá aplicar más DoTs.",
         "fr": "Essaie d'ajouter un peu d'attaque si tu la joues dans une équipe de double attaque, elle placera ainsi plus de DoTs."
       }
@@ -6310,6 +6520,9 @@
       "substats": "$sdps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm} or {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}または{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm} 또는 {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}或{I-T/Assassin's Charm}",
         "es": "PvP : {I-T/Mage's Charm} o {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Mage's Charm} ou {I-T/Assassin's Charm}"
       }
@@ -6353,6 +6566,9 @@
       "substats": "$sdps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm} or {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}または{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm} 또는 {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}或{I-T/Assassin's Charm}",
         "es": "PvP : {I-T/Mage's Charm} o {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Mage's Charm} ou {I-T/Assassin's Charm}"
       }
@@ -6434,6 +6650,9 @@
       "substats": "$critAtkspd",
       "note": {
         "en": "PvP : {I-T/Mage's Charm} or {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}または{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm} 또는 {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}或{I-T/Assassin's Charm}",
         "es": "PvP : {I-T/Mage's Charm} o {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Mage's Charm} ou {I-T/Assassin's Charm}"
       }
@@ -6469,6 +6688,9 @@
       "substats": "$sdps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm} or {I-T/Assassin's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}または{I-T/Assassin's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm} 또는 {I-T/Assassin's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}或{I-T/Assassin's Charm}",
         "es": "PvP : {I-T/Mage's Charm} o {I-T/Assassin's Charm}",
         "fr": "PvP : {I-T/Mage's Charm} ou {I-T/Assassin's Charm}"
       }
@@ -6512,6 +6734,9 @@
       "substats": "$sdps",
       "note": {
         "en": "You can pair {AS/Immunity} with {AS/Augmentation} or {AS/Critical Strike} as well",
+        "jp": "{AS/Immunity}は{AS/Augmentation}や{AS/Critical Strike}と組み合わせることもできます",
+        "kr": "{AS/Immunity}은 {AS/Augmentation}이나 {AS/Critical Strike}와 조합할 수도 있습니다",
+        "zh": "{AS/Immunity}也可以与{AS/Augmentation}或{AS/Critical Strike}搭配",
         "es": "También puedes emparejar a {AS/Immunity} con {AS/Augmentation} o {AS/Critical Strike}",
         "fr": "Tu peux aussi associer {AS/Immunity} avec {AS/Augmentation} ou {AS/Critical Strike}"
       }
@@ -8323,9 +8548,9 @@
         "en": "Low max health & speed. Counter buff recommended. Damage share Defender works with Damage Limit.",
         "fr": "Santé et vitesse maximales faibles. Il est recommandé d'utiliser un buff de contre-attaque. L'effet « Partage des dégâts » du Défenseur fonctionne avec « Limite de dégâts ».",
         "es": "Salud máxima y velocidad bajas. Se recomienda aplicar una mejora de contrarresto. La habilidad «Compartir daño» del Defensor funciona con «Límite de daño».",
-        "jp": "最大HPと移動速度が低い。カウンターバフの使用が推奨される。「ダメージシェア・ディフェンダー」は「ダメージリミット」と併用可能。",
-        "kr": "최대 체력과 이동 속도가 낮습니다. 카운터 버프를 적용하는 것이 좋습니다. ‘데미지 공유: 수비수’는 ‘데미지 제한’과 함께 작동합니다.",
-        "zh": "最高生命值和速度较低。建议使用反制增益效果。伤害分担型“守护者”可与“伤害限制”效果配合使用。"
+        "jp": "最大HPとスピードは低めに。反撃バフを推奨。味方のダメージを肩代わりする防御型ヒーローは、ダメージ制限と併用できます。",
+        "kr": "최대 체력과 속도는 낮게. 반격 버프를 추천합니다. 아군의 피해를 나눠 받는 방어형 영웅은 피해 제한과 함께 쓸 수 있습니다.",
+        "zh": "最大生命值和速度宜低。建议搭配反击增益。能分担队友伤害的防御型英雄可与伤害限制配合使用。"
       }
     }
   ],
@@ -8621,6 +8846,9 @@
       "substats": "$dps",
       "note": {
         "en": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} Main DPS",
+        "jp": "サブアタッカーなら{EE/Core Fusion Lisha}、メインアタッカーなら{EE/Lisha}",
+        "kr": "서브 딜러는 {EE/Core Fusion Lisha}, 메인 딜러는 {EE/Lisha}",
+        "zh": "副输出用{EE/Core Fusion Lisha}，主输出用{EE/Lisha}",
         "es": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} DPS Principal",
         "fr": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} Main DPS"
       }
@@ -8664,6 +8892,9 @@
       "substats": "$dps",
       "note": {
         "en": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} Main DPS",
+        "jp": "サブアタッカーなら{EE/Core Fusion Lisha}、メインアタッカーなら{EE/Lisha}",
+        "kr": "서브 딜러는 {EE/Core Fusion Lisha}, 메인 딜러는 {EE/Lisha}",
+        "zh": "副输出用{EE/Core Fusion Lisha}，主输出用{EE/Lisha}",
         "es": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} DPS Principal",
         "fr": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} Main DPS"
       }
@@ -8707,6 +8938,9 @@
       "substats": "$dps",
       "note": {
         "en": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} Main DPS",
+        "jp": "サブアタッカーなら{EE/Core Fusion Lisha}、メインアタッカーなら{EE/Lisha}",
+        "kr": "서브 딜러는 {EE/Core Fusion Lisha}, 메인 딜러는 {EE/Lisha}",
+        "zh": "副输出用{EE/Core Fusion Lisha}，主输出用{EE/Lisha}",
         "es": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} DPS Principal",
         "fr": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} Main DPS"
       }
@@ -8759,6 +8993,9 @@
       "substats": "$dps",
       "note": {
         "en": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} Main DPS",
+        "jp": "サブアタッカーなら{EE/Core Fusion Lisha}、メインアタッカーなら{EE/Lisha}",
+        "kr": "서브 딜러는 {EE/Core Fusion Lisha}, 메인 딜러는 {EE/Lisha}",
+        "zh": "副输出用{EE/Core Fusion Lisha}，主输出用{EE/Lisha}",
         "es": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} DPS Principal",
         "fr": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} Main DPS"
       }
@@ -8786,6 +9023,9 @@
       "substats": "$dps",
       "note": {
         "en": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} Main DPS",
+        "jp": "サブアタッカーなら{EE/Core Fusion Lisha}、メインアタッカーなら{EE/Lisha}",
+        "kr": "서브 딜러는 {EE/Core Fusion Lisha}, 메인 딜러는 {EE/Lisha}",
+        "zh": "副输出用{EE/Core Fusion Lisha}，主输出用{EE/Lisha}",
         "es": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} DPS Principal",
         "fr": "{EE/Core Fusion Lisha} Sub DPS, {EE/Lisha} Main DPS"
       }
@@ -9349,6 +9589,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -9376,6 +9619,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -9403,6 +9649,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
@@ -9430,6 +9679,9 @@
       "substats": "$dps",
       "note": {
         "en": "PvP : {I-T/Mage's Charm}",
+        "jp": "PvP：{I-T/Mage's Charm}",
+        "kr": "PvP: {I-T/Mage's Charm}",
+        "zh": "PvP：{I-T/Mage's Charm}",
         "es": "PvP: {I-T/Mage's Charm}",
         "fr": "PvP : {I-T/Mage's Charm}"
       }
