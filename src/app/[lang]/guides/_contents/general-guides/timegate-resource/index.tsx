@@ -21,7 +21,7 @@ import { SegmentedTabs, type TabItem } from '@/components/guides/SegmentedTabs';
 import { Prose } from '@/components/guides/editorial/blocks';
 import type { LocalizedText, TimegateItem, TimegateSource, SourceType } from '@contracts';
 import { getTimegateResources } from '@/lib/data/timegate-resources';
-import { LABELS } from './labels';
+import { IRREGULAR_PASS_AMOUNTS, LABELS } from './labels';
 
 const data = getTimegateResources();
 
@@ -52,7 +52,7 @@ export default async function TimegateResourceGuide({ lang }: { lang: Lang }) {
   };
 
   /** Libellé d'une source + badge de type + éventuel coût de craft (chip item). */
-  const SourceCell = ({ s }: { s: TimegateSource }) => (
+  const SourceCell = ({ s, itemId }: { s: TimegateSource; itemId: string }) => (
     <div className="flex flex-wrap items-center gap-1.5">
       <span
         className={`text-2xs inline-flex items-center rounded px-1.5 py-0.5 font-medium ring-1 ${BADGE[s.type]}`}
@@ -60,6 +60,12 @@ export default async function TimegateResourceGuide({ lang }: { lang: Lang }) {
         {L(LABELS.badges[s.type])}
       </span>
       <span>{sourceLabel(s.sourceKey)}</span>
+      {s.sourceKey === 'irregular-extermination-points' &&
+        IRREGULAR_PASS_AMOUNTS[itemId] !== undefined && (
+          <span className="text-content-subtle text-xs">
+            {L(LABELS.irregularPass).replace('{n}', fmt(IRREGULAR_PASS_AMOUNTS[itemId]))}
+          </span>
+        )}
       {s.costItem && s.costAmount != null && (
         <span className="text-content-subtle inline-flex items-center gap-1 text-xs">
           ({L(LABELS.costLabel)} {fmt(s.costAmount)}×
@@ -105,7 +111,7 @@ export default async function TimegateResourceGuide({ lang }: { lang: Lang }) {
                   className={newGroup ? 'border-line border-t' : 'border-line-subtle border-t'}
                 >
                   <td className="text-content px-3 py-2">
-                    <SourceCell s={s} />
+                    <SourceCell s={s} itemId={item.id} />
                   </td>
                   <td className="text-content px-3 py-2 text-center">
                     {qty(s.weekly, s.weeklyRange)}

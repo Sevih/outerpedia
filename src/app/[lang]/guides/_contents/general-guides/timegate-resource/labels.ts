@@ -16,7 +16,29 @@
 import type { LocalizedText } from '@contracts';
 import type { SourceType } from '@contracts';
 
+/**
+ * Part mensuelle de l'échange de points d'Irregular Extermination réservée à
+ * l'Irregular Pass, par item (paliers « Special », tables du patch 1.11.902).
+ * Le reste est gratuit ; un item absent d'ici est entièrement gratuit.
+ */
+export const IRREGULAR_PASS_AMOUNTS: Readonly<Record<string, number>> = {
+  '21201': 12,
+  '22031': 90,
+  '22033': 180,
+  '22030': 90,
+  '22032': 180,
+  '21127': 6,
+};
+
 export const LABELS = {
+  irregularPass: {
+    en: '({n} of them require the Irregular Pass, 2,000 Ether a month)',
+    jp: '（うち{n}個はイレギュラー殲滅戦パスが必要、月2,000エーテル）',
+    kr: '(이 중 {n}개는 이레귤러 패스 필요, 월 2,000 에테르)',
+    zh: '（其中{n}个需要异型怪通行证，每月2,000以太）',
+    fr: '(dont {n} avec le Passage irrég., 2 000 Ether par mois)',
+    es: '({n} de ellos requieren el Paso Irregular, 2.000 de Éter al mes)',
+  },
   intro: {
     en: 'This guide lists every regular weekly and monthly source of timegated resources in Outerplane. Shop rows and Dimensional Singularity rewards are updated with each game patch, so they stay current when a shop is reshuffled or a reward changes; Singularity totals assume reaching EX+++ rank and one run every day of the season. Other non-shop rows (dungeon drops, mission rewards) are player estimates that assume playing every eligible day. The items below can also occasionally come from limited-time events or cash packs, which are not counted here.',
     jp: 'このガイドは、アウタープレーンで定期的に入手できる週間・月間の時限リソースをすべてまとめています。ショップの行と次元特異点の報酬はゲームのアップデートごとに更新しているため、ショップの再編や報酬の変更があっても最新の内容を保ちます。特異点の合計はEX+++ランク到達とシーズン中毎日1回のプレイを前提としています。その他のショップ以外の行（ダンジョンのドロップ、ミッション報酬）は、対象日に毎日プレイすることを前提とした推定値です。ここに記載のアイテムは期間限定イベントや課金パックでも入手できる場合がありますが、それらは含みません。',
