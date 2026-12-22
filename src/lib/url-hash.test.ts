@@ -36,6 +36,13 @@ describe('readHashParam', () => {
     expect(readHashParam('team')).toBeNull();
   });
 
+  it('un hash mal encodé se lit tel quel, sans jeter', () => {
+    for (const hash of ['#version=100%', '#version=%E0%A4']) {
+      fakeWindow.location.hash = hash;
+      expect(readHashParam('version')).toBe(hash.slice('#version='.length));
+    }
+  });
+
   it('lit sa tranche parmi plusieurs paramètres', () => {
     fakeWindow.location.hash = '#version=jun2026&phase=p2&team=1';
     expect(readHashParam('version')).toBe('jun2026');

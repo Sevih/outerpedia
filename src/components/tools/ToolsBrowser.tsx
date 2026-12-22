@@ -1,6 +1,7 @@
 'use client';
 
 import { useUrlSlice, writeUrl } from '@/hooks/useUrlSlice';
+import { decodeUrlPart } from '@/lib/url-hash';
 import { CATEGORY_ACCENT, asAccentKey, type CategoryAccent } from './toolsTheme';
 import { ToolCard, type ToolCardVM } from './ToolCard';
 import { FeaturedRow, type FeaturedStrings } from './FeaturedRow';
@@ -34,7 +35,7 @@ export function ToolsBrowser({
   countLabel: string;
   featured: FeaturedStrings;
 }) {
-  const hash = useUrlSlice('hashchange', () => decodeURIComponent(window.location.hash.slice(1)));
+  const hash = useUrlSlice('hashchange', () => decodeUrlPart(window.location.hash.slice(1)));
   const fromHash = hash?.startsWith(PREFIX) ? hash.slice(PREFIX.length) : null;
   const active =
     fromHash && (fromHash === ALL || groups.some((g) => g.slug === fromHash)) ? fromHash : ALL;

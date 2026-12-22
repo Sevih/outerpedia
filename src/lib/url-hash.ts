@@ -13,13 +13,26 @@
  */
 import { writeUrl } from '@/hooks/useUrlSlice';
 
+/**
+ * Texte décodé, ou tel quel s'il est mal encodé (`#100%`, lien coupé en plein
+ * caractère) : `decodeURIComponent` jette, et une lecture faite au rendu
+ * remplaçait alors toute la page par l'écran d'erreur.
+ */
+export function decodeUrlPart(raw: string): string {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
 function parse(hash: string): Map<string, string> {
   const map = new Map<string, string>();
   for (const part of hash.replace(/^#/, '').split('&')) {
     if (!part) continue;
     const eq = part.indexOf('=');
     if (eq === -1) continue;
-    map.set(decodeURIComponent(part.slice(0, eq)), decodeURIComponent(part.slice(eq + 1)));
+    map.set(decodeUrlPart(part.slice(0, eq)), decodeUrlPart(part.slice(eq + 1)));
   }
   return map;
 }

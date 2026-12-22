@@ -4,6 +4,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { FilterPill } from '@/components/character/filters/FilterPill';
 import { prefixAssetSrcs } from '@/lib/images';
 import { loadLegacyPosts } from '@/lib/data/patch-legacy';
+import { decodeUrlPart } from '@/lib/url-hash';
 
 export type Era = 'major9' | 'smilegate';
 
@@ -134,7 +135,7 @@ export function PatchHistoryBrowser({
     const urlEra: Era = params.get('era') === 'smilegate' ? 'smilegate' : 'major9';
     const urlType = params.get('type');
     const valid = urlEra === 'major9' ? MAJOR9_TYPES : LEGACY_TYPES;
-    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const hash = decodeUrlPart(window.location.hash.slice(1));
     // Auto-dépliage du post ciblé par le hash : major9 d'abord — un hash connu
     // prime sur ?era/?type (il désigne un post précis).
     const i = hash ? posts.findIndex((p) => p.slug === hash) : -1;
