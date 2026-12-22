@@ -15,6 +15,7 @@ import {
   log,
   post,
   sections,
+  staleNote,
   state,
   stateLoaded,
 } from '../lib.js';
@@ -619,11 +620,13 @@ $('m-save').onclick = async () => {
   $('m-save').disabled = $('m-reset').disabled = true;
   $('m-save').classList.add('busy');
   const release = hold('monsters');
+  staleNote($('m-save').closest('.savebar'));
+  const typed = { chipOwner: { ...own }, chipHide: lists('hide'), chipAdd: lists('add') };
   log([], undefined, 'envoi du kit au serveur');
   try {
     const r = await post('/api/monsters', {
       id,
-      changes: { chipOwner: { ...own }, chipHide: lists('hide'), chipAdd: lists('add') },
+      changes: typed,
       was: sheet.disk,
     });
     const said = new Map();
@@ -636,7 +639,13 @@ $('m-save').onclick = async () => {
     // (`prune`) ; une carte refusée garde sa saisie, cerclée — sauf si c'est le
     // disque qui avait changé (`stale`) : elle montre alors le disque.
     await load(id, true);
-    if (r.stale) forget();
+    if (r.stale) {
+      forget();
+      staleNote($('m-save').closest('.savebar'), {
+        shown: sheet.monster.name,
+        copy: () => ({ id, ...typed }),
+      });
+    }
     refused = said;
   } catch (e) {
     log([`Enregistrement interrompu : ${e}`], false);

@@ -659,6 +659,9 @@ function badgesSoon() {
  * « Recharger » relit le disque (`reload`), et l'abandonne. Tant que la page
  * n'est pas relue, « Enregistrer » est refusé pareil : rien n'écrase le disque.
  * Sans `act`, l'avis s'en va — à chaque relecture, à chaque nouvel envoi.
+ * Effets, Items et Monstres relisent le disque d'office (le reste du lot, lui,
+ * est passé) : `shown` nomme alors ce qui montre le disque, `copy()` rend la
+ * saisie écartée, et le second bouton ne fait que fermer l'avis.
  */
 export function staleNote(bar, act) {
   bar.querySelector('.stale-note')?.remove();
@@ -666,9 +669,12 @@ export function staleNote(bar, act) {
   const note = document.createElement('div');
   note.className = 'stale-note';
   note.setAttribute('role', 'alert');
-  note.innerHTML = `<p>Le disque a changé depuis le chargement : rien n’est écrit, ta saisie est gardée ici.</p>
+  const text = act.shown
+    ? `Le disque avait changé sous ${esc(act.shown)} : l’écran montre le disque, ta saisie se copie d’ici.`
+    : 'Le disque a changé depuis le chargement : rien n’est écrit, ta saisie est gardée ici.';
+  note.innerHTML = `<p>${text}</p>
     <button class="btn ghost sm" type="button" data-act="stale-copy">Copier ma saisie</button>
-    <button class="btn ghost sm" type="button" data-act="stale-reload">Recharger en l’abandonnant</button>`;
+    <button class="btn ghost sm" type="button" data-act="stale-reload">${act.shown ? 'Fermer' : 'Recharger en l’abandonnant'}</button>`;
   const copy = note.querySelector('[data-act="stale-copy"]');
   copy.onclick = async () => {
     try {
@@ -678,7 +684,9 @@ export function staleNote(bar, act) {
       copy.textContent = 'Copie impossible';
     }
   };
-  note.querySelector('[data-act="stale-reload"]').onclick = act.reload;
+  note.querySelector('[data-act="stale-reload"]').onclick = act.shown
+    ? () => note.remove()
+    : act.reload;
   bar.append(note);
 }
 

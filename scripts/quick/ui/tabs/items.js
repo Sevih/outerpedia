@@ -11,6 +11,7 @@ import {
   log,
   post,
   sections,
+  staleNote,
   state,
   stateLoaded,
 } from '../lib.js';
@@ -610,6 +611,7 @@ $('i-save').onclick = async () => {
   $('i-save').disabled = $('i-reset').disabled = true;
   $('i-save').classList.add('busy');
   const release = hold('items');
+  staleNote($('i-save').closest('.savebar'));
   log([], undefined, 'envoi des items au serveur');
   try {
     const r = await post('/api/items', { changes });
@@ -621,6 +623,12 @@ $('i-save').onclick = async () => {
     refused = new Map((r.refused ?? []).map((id) => [id, r.reasons?.[id] ?? 'Refusé.']));
     await loadItems();
     for (const id of [...(r.saved ?? []), ...(r.stale ?? [])]) edits.delete(id);
+    const lost = changes.filter((c) => r.stale?.includes(c.id));
+    if (lost.length)
+      staleNote($('i-save').closest('.savebar'), {
+        shown: lost.map((c) => rowOf(c.id)?.name || c.id).join(', '),
+        copy: () => lost.map(({ id, curated }) => ({ id, curated })),
+      });
     // Un nom a pu changer : la recherche en cours se rejoue.
     if (matches) await runSearch();
   } finally {

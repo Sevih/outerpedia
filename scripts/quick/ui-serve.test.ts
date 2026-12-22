@@ -2139,6 +2139,15 @@ describe('Effets — la page, sur le vrai markup', () => {
     expect(page.field('hidden').checked).toBe(true);
     expect(page.el('x-count').textContent).toBe('1 effet modifié' + '2 refus');
     expect(page.el('x-save').disabled).toBe(false);
+    // La saisie écartée n'est pas perdue : l'avis nomme l'effet et la copie.
+    const copied = vi.fn(async (_: string) => {});
+    vi.stubGlobal('navigator', { clipboard: { writeText: copied } });
+    expect(page.all('.stale-note p')[0].textContent).toContain('sous Burned');
+    page.all('.stale-note [data-act="stale-copy"]')[0].click();
+    await page.settle();
+    expect(JSON.parse(copied.mock.calls[0][0])).toEqual([{ id: '1', curated: {} }]);
+    page.all('.stale-note [data-act="stale-reload"]')[0].click();
+    expect(page.all('.stale-note')).toEqual([]);
   });
 
   it('« ＋ effet » : l’id forgé par le serveur, une fiche vierge en tête, envoyée avec `create`', async () => {
@@ -8022,6 +8031,15 @@ describe('Monstres — la page, sur le vrai markup', () => {
       'le disque a changé depuis le chargement',
     );
     expect(page.el('m-save').disabled).toBe(true);
+    // La saisie écartée se copie depuis l'avis.
+    const copied = vi.fn(async (_: string) => {});
+    vi.stubGlobal('navigator', { clipboard: { writeText: copied } });
+    expect(page.all('.stale-note p')[0].textContent).toContain('sous Annihilator');
+    page.all('.stale-note [data-act="stale-copy"]')[0].click();
+    await page.settle();
+    expect(JSON.parse(copied.mock.calls[0][0])).toMatchObject({
+      chipHide: { '113652': ['buff_503'] },
+    });
   });
 
   it('« Annuler » rend le disque ; quitter l’onglet ou changer de monstre avec des changements demande', async () => {

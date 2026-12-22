@@ -10,6 +10,7 @@ import {
   log,
   post,
   sections,
+  staleNote,
   state,
   stateLoaded,
 } from '../lib.js';
@@ -547,6 +548,7 @@ $('x-save').onclick = async () => {
   $('x-save').disabled = $('x-reset').disabled = true;
   $('x-save').classList.add('busy');
   const release = hold('effects');
+  staleNote($('x-save').closest('.savebar'));
   log([], undefined, 'envoi des effets au serveur');
   try {
     const r = await post('/api/effects', { changes });
@@ -557,6 +559,12 @@ $('x-save').onclick = async () => {
     refused = new Map((r.refused ?? []).map((id) => [id, r.reasons?.[id] ?? 'Refusé.']));
     await loadEffects();
     for (const id of [...(r.saved ?? []), ...(r.stale ?? [])]) edits.delete(id);
+    const lost = changes.filter((c) => r.stale?.includes(c.id));
+    if (lost.length)
+      staleNote($('x-save').closest('.savebar'), {
+        shown: lost.map((c) => rowOf(c.id)?.name || c.id).join(', '),
+        copy: () => lost.map(({ id, curated }) => ({ id, curated })),
+      });
     // Un nom ou une clé a pu changer : la recherche en cours se rejoue.
     if (matches) await runSearch();
   } finally {
