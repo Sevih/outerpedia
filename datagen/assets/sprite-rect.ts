@@ -15,6 +15,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
+import { cachedByFile } from '../lib/file-cache';
 
 /** Source du staging au même titre que l'image : un rognage corrigé doit refaire la cible. */
 export const SPRITE_RECT = resolve('datagen/assets/sprite-rect.json');
@@ -28,18 +29,14 @@ interface Rect {
   bottom: number;
 }
 
-let cache: Record<string, Rect> | null = null;
-function table(): Record<string, Rect> {
-  if (!cache) {
-    try {
-      cache = JSON.parse(readFileSync(SPRITE_RECT, 'utf8')) as Record<string, Rect>;
-    } catch {
-      // Table absente = rien à repadder (dépôt neuf, extraction pas encore jouée).
-      cache = {};
-    }
+const table = cachedByFile(SPRITE_RECT, (path): Record<string, Rect> => {
+  try {
+    return JSON.parse(readFileSync(path, 'utf8')) as Record<string, Rect>;
+  } catch {
+    // Table absente = rien à repadder (dépôt neuf, extraction pas encore jouée).
+    return {};
   }
-  return cache;
-}
+});
 
 /**
  * Clé = `<atlas>/<sprite>`, et pas le seul nom : 32 noms existent dans plusieurs

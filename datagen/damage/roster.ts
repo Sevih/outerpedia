@@ -9,25 +9,25 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { cachedByFile } from '../lib/file-cache';
 
-/** Ids du roster validé, ou `null` si le fichier est illisible (→ pas de
- *  filtre, mais l'avertissement le signale). Mémoïsé : les extracteurs d'un
- *  même run partagent la lecture. */
-let cache: Set<string> | null | undefined;
+/** Lecteur du roster de `path` : relu quand le fichier change (cf. `integratedIds`). */
+export const rosterOf = (path: string): (() => Set<string> | null) =>
+  cachedByFile(path, () => {
+    try {
+      return new Set(Object.keys(JSON.parse(readFileSync(path, 'utf8')) as object));
+    } catch {
+      console.warn(
+        `⚠ ${path} illisible — sortie SANS filtre de roster ` +
+          '(risque d’émettre un perso non intégré).',
+      );
+      return null;
+    }
+  });
 
-export function integratedIds(): Set<string> | null {
-  if (cache !== undefined) return cache;
-  try {
-    const chars = JSON.parse(
-      readFileSync(resolve('data/generated/characters.json'), 'utf8'),
-    ) as Record<string, unknown>;
-    cache = new Set(Object.keys(chars));
-  } catch {
-    console.warn(
-      '⚠ data/generated/characters.json illisible — sortie SANS filtre de roster ' +
-        '(risque d’émettre un perso non intégré).',
-    );
-    cache = null;
-  }
-  return cache;
-}
+/**
+ * Ids du roster validé, ou `null` si le fichier est illisible (→ pas de filtre,
+ * mais l'avertissement le signale). Les extracteurs d'un même run partagent la
+ * lecture ; une intégration dans quick, qui réécrit le fichier, la périme.
+ */
+export const integratedIds = rosterOf(resolve('data/generated/characters.json'));

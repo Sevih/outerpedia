@@ -12,6 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
+import { cachedByFile } from '../lib/file-cache';
 import { paddingFor } from './sprite-rect';
 
 export interface FaceIconVariant {
@@ -27,13 +28,10 @@ type FaceIconLayout = Record<string, Record<string, FaceIconVariant>>;
  */
 export const FACE_ICON_LAYOUT = resolve('datagen/assets/face-icon-layout.json');
 
-let layoutCache: FaceIconLayout | null = null;
-function layout(): FaceIconLayout {
-  if (!layoutCache) {
-    layoutCache = JSON.parse(readFileSync(FACE_ICON_LAYOUT, 'utf8')) as FaceIconLayout;
-  }
-  return layoutCache;
-}
+const layout = cachedByFile(
+  FACE_ICON_LAYOUT,
+  (path) => JSON.parse(readFileSync(path, 'utf8')) as FaceIconLayout,
+);
 
 /**
  * Une variante du layout FaceIcon d'un perso (Thumbnail, Piece, Equip…) —
