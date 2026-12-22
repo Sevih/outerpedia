@@ -253,8 +253,8 @@ export const FIXTURES: DamageFixture[] = [
   tamamoSchwartzCr1S1 as DamageFixture,
   // Very Hard 10-5 (22/12/2026), contre Stella : la réduction de la zone 10
   // (4 000 ‰) s'additionne aux bonus du coup. Dahlia la mesure hors plancher,
-  // en critique ; Viella et Tamamo mesurent le plancher de 300 ‰, coup normal.
-  // Un critique AU plancher reste à mesurer.
+  // en critique ; Viella et Tamamo mesurent le plancher de 300 ‰. Il
+  // s'applique après le bonus critique : S2 de Viella, 201 en normal et en crit.
   gnosisdahliaStellaVh10S2 as DamageFixture,
   gnosisdahliaStellaVh10S3 as DamageFixture,
   gnosisdahliaStellaVh10S1b1 as DamageFixture,
