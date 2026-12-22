@@ -225,6 +225,8 @@ describe.skipIf(!heroes)('kitPen, eePen, kitDmg, eeDmg — parité avec le calcu
       done++;
       expect(bad.slice(0, 10)).toEqual([]);
     },
+    // Un héros prend moins d'une seconde au calme, jusqu'à 22 s machine saturée.
+    60_000,
   );
 
   it('la comparaison a bien porté sur les cinq champs', ({ skip }) => {
