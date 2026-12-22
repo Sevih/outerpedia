@@ -19,6 +19,12 @@ function dbConfig(): mysql.ConnectionOptions | null {
     password: DB_PASSWORD ?? '',
     database: DB_NAME,
     connectTimeout: 10_000,
+    // MySQL 8.4 (`caching_sha2_password`) sans TLS : à la première connexion
+    // après son redémarrage, le client lui demande sa clé publique. mysql2 le
+    // refuse par défaut depuis la 3.27 (la clé pourrait être substituée en
+    // chemin) : tous les partages tomberaient. Accepté ici, comme avant : la
+    // base n'est joignable que par le réseau Docker interne `back`.
+    allowPublicKeyRetrieval: true,
   };
 }
 
