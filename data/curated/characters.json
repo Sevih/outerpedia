@@ -518,7 +518,7 @@
           "kr": "월드 보스나 길드 연합전 등 버프 해제가 필수인 PvE 콘텐츠에서 유용",
           "zh": "在世界首领或公会联合战等必须解除增益的PvE内容中很有价值",
           "fr": "précieuse dans certains contenus PvE comme le Boss mondial ou le Raid de guilde où le retrait de buffs est indispensable",
-          "es": "valiosa en contenido PvE específico como Boss mundial o Incu. Gremio donde la eliminación de bonos es obligatoria"
+          "es": "valiosa en contenido PvE específico como el Jefe mundial o la Incursión de Gremio donde la eliminación de bonos es obligatoria"
         },
         {
           "en": "can boost own priority with {SK/Alice|S2}, Providing a smooth transition to {SK/Alice|S3}",
@@ -1522,9 +1522,9 @@
       "pros": [
         {
           "en": "Good subdps in Skyward Tower",
-          "jp": "天空の塔で優秀なサブアタッカー",
-          "kr": "하늘의 탑에서 우수한 서브딜러",
-          "zh": "在天空之塔中是优秀的副输出",
+          "jp": "飛天の塔で優秀なサブアタッカー",
+          "kr": "비천의 탑에서 우수한 서브딜러",
+          "zh": "在飞天之塔中是优秀的副输出",
           "fr": "Bon sub-DPS dans la Tour Skyward",
           "es": "Buen subdps en la Torre Skyward"
         },
@@ -1540,9 +1540,9 @@
       "cons": [
         {
           "en": "Outclassed outside of Skyward Tower",
-          "jp": "天空の塔以外では他キャラに劣る",
-          "kr": "하늘의 탑 외에서는 다른 캐릭터에 밀림",
-          "zh": "在天空之塔以外被其他角色超越",
+          "jp": "飛天の塔以外では他キャラに劣る",
+          "kr": "비천의 탑 외에서는 다른 캐릭터에 밀림",
+          "zh": "在飞天之塔以外被其他角色超越",
           "fr": "Surclassée en dehors de la Tour Skyward",
           "es": "Superado fuera de la Torre Skyward"
         }
@@ -5061,7 +5061,7 @@
           "en": "requires a massive investment of up to 900 fusion cores to fully upgrade her skills and unlock her Level 5 Core-Fused passive, which takes considerable time to farm from the Monad Gate",
           "jp": "スキルを完全に強化しレベル5のコア融合パッシブを解放するには最大900個の融合コアという膨大な投資が必要で、モナドゲートから集めるにはかなりの時間がかかる",
           "kr": "스킬을 완전히 강화하고 5레벨 코어 융합 패시브를 해금하려면 최대 900개의 융합 코어라는 막대한 투자가 필요하며, 모나드 게이트에서 파밍하는 데 상당한 시간이 걸림",
-          "zh": "完全升级技能并解锁5级核心融合被动需要多达900个融合核心的庞大投资，从莫纳德之门刷取需要相当长的时间",
+          "zh": "完全升级技能并解锁5级核心融合被动需要多达900个融合核心的庞大投资，从单子门刷取需要相当长的时间",
           "fr": "nécessite un investissement massif allant jusqu'à 900 noyaux de fusion pour améliorer entièrement ses compétences et débloquer sa passive Core-Fused de niveau 5, ce qui demande un temps considérable de farm dans la Porte Monad",
           "es": "requiere una inversión masiva de hasta 900 núcleos de fusión para mejorar completamente sus skills y desbloquear su pasiva de Fusión Core de Nivel 5, lo cual toma bastante tiempo farmear en la Puerta Monad"
         },
