@@ -213,9 +213,9 @@ const kr: Record<TranslationKey, string> = {
   'tools.tierlistpve.meta_description':
     '아우터플레인 PvE 티어 리스트. 모험, 보스, 레이드, 엔드게임 콘텐츠 기준으로 모든 캐릭터를 초월 레벨별로 평가했습니다. 속성, 클래스, 역할로 필터링할 수 있습니다.',
   'tools.tierlistpvp': '티어 리스트 - PvP',
-  'tools.tierlistpvp.desc': '아우터플레인 PvP 티어 리스트 — 아레나 최적 캐릭터.',
+  'tools.tierlistpvp.desc': '아우터플레인 PvP 티어 리스트 — 결투장 최적 캐릭터.',
   'tools.tierlistpvp.meta_description':
-    '아우터플레인 PvP 티어 리스트. 6성 초월과 전용장비 +10을 기준으로 아레나에서의 모든 캐릭터를 평가했습니다. 속성과 클래스로 필터링할 수 있습니다.',
+    '아우터플레인 PvP 티어 리스트. 6성 초월과 전용장비 +10을 기준으로 결투장에서의 모든 캐릭터를 평가했습니다. 속성과 클래스로 필터링할 수 있습니다.',
   'tools.ee-priority-base': 'EE 우선순위 (기본)',
   'tools.ee-priority-base.desc':
     '레벨 0 기준 전용장비(EE)의 유용성과 영향력에 따른 순위. +10 효과는 고려되지 않습니다.',
@@ -437,7 +437,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.team-planner.burst_effects': '버스트 효과',
   'tools.team-planner.dual_attack_effects': '협공 효과',
   'tools.team-planner.team_name': '팀 이름',
-  'tools.team-planner.team_name.placeholder': '예: 길드 레이드 화속 팀',
+  'tools.team-planner.team_name.placeholder': '예: 길드 연합전 화속 팀',
   'tools.team-planner.wip': '이 도구는 개발 중입니다. 일부 기능이 불완전하거나 변경될 수 있습니다.',
   'tools.team-planner.reset': '초기화',
   'tools.team-planner.share': '공유',
@@ -749,7 +749,7 @@ const kr: Record<TranslationKey, string> = {
   // Target picker categories (reuse guides.category.* for shared modes)
   'tools.damage-calculator.cat.story': '스토리',
   'tools.damage-calculator.cat.skyward_towers': '비천의 탑',
-  'tools.damage-calculator.cat.elemental_towers': '속성의 탑',
+  'tools.damage-calculator.cat.elemental_towers': '엘레멘탈 타워',
   'tools.damage-calculator.cat.temporary_modes': '한정 모드',
   // Target picker sub-modes
   'tools.damage-calculator.sub.ecology_study': '생태 조사 (방어구)',
@@ -848,7 +848,7 @@ const kr: Record<TranslationKey, string> = {
     '히트 체인이 아직 추출되지 않아 이 줄은 계산할 수 없습니다',
   'page.guides.title': '아우터플레인 공략 가이드',
   'page.guides.description':
-    '아우터플레인 공략 가이드. 모험 스테이지, 보스전, 길드 레이드, 월드 보스, 초보자 팁.',
+    '아우터플레인 공략 가이드. 모험 스테이지, 보스전, 길드 연합전, 월드 보스, 초보자 팁.',
   'page.guides.category.meta_title': '{category} 공략 가이드 — 아우터플레인',
   'page.guides.category.meta_title_bare': '{category} — 아우터플레인 공략',
   'page.guides.category.meta_title_word': '가이드',
@@ -980,7 +980,7 @@ const kr: Record<TranslationKey, string> = {
   'guides.monad_gate.variant': '변형 {v}',
   'guides.monad_gate.depth': '깊이 {n}',
   'guides.skyward_tower.difficulty': '난이도 탑',
-  'guides.skyward_tower.elemental': '속성 탑',
+  'guides.skyward_tower.elemental': '엘레멘탈 타워',
   'tower.search_placeholder': '층수 또는 보스명으로 검색...',
   'tower.floor': '{n}층',
   'tower.restrictions': '제한',
@@ -1473,7 +1473,7 @@ const kr: Record<TranslationKey, string> = {
   'progress.optionalContentDesc': '현재 활성화된 이벤트의 작업을 활성화하세요',
   'progress.autoSeasonal': '시즌 콘텐츠 자동 감지',
   'progress.autoSeasonalDesc':
-    '조인트 챌린지, 길드 레이드, 월드 보스는 게임 일정을 따릅니다: 시즌 중에는 자동으로 표시되고 종료되면 사라집니다.',
+    '합동 챌린지, 길드 연합전, 월드 보스는 게임 일정을 따릅니다: 시즌 중에는 자동으로 표시되고 종료되면 사라집니다.',
   'progress.autoSeasonalLive': '진행 중',
   'progress.autoSeasonalOff': '종료',
   'progress.preciseCraft': '정밀 제작',
@@ -1525,9 +1525,9 @@ const kr: Record<TranslationKey, string> = {
   'progress.veronicaPremiumPack': '베로니카 프리미엄 팩',
   'progress.veronicaPremiumPackDesc':
     '최면 개구리의 전당, 방주 습격의 일일 한도를 3에서 4로 증가. 광고 행동력은 자동 수령 (작업 숨김)',
-  'progress.elementalTowerCompleted': '원소의 탑 완료',
+  'progress.elementalTowerCompleted': '엘레멘탈 타워 완료',
   'progress.elementalTowerCompletedDesc':
-    '원소의 탑을 일일 작업에서 숨김 (리셋되지 않는 영구 콘텐츠)',
+    '엘레멘탈 타워를 일일 작업에서 숨김 (리셋되지 않는 영구 콘텐츠)',
   'progress.allRegularHeroesSixStar': '일반 영웅 전원 6성 달성',
   'progress.allRegularHeroesSixStarDesc':
     '도플갱어 토벌을 일일 작업에서 숨김 (일반 영웅 6성 육성에만 유용)',

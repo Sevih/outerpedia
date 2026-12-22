@@ -444,7 +444,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.team-planner.burst_effects': 'バースト効果',
   'tools.team-planner.dual_attack_effects': '連携効果',
   'tools.team-planner.team_name': 'チーム名',
-  'tools.team-planner.team_name.placeholder': '例: ギルドレイド火チーム',
+  'tools.team-planner.team_name.placeholder': '例: ギルド連合戦火チーム',
   'tools.team-planner.wip':
     'このツールは開発中です。一部の機能が未完成または変更される場合があります。',
   'tools.team-planner.reset': 'リセット',
@@ -758,7 +758,7 @@ const jp: Record<TranslationKey, string> = {
   // Target picker categories (reuse guides.category.* for shared modes)
   'tools.damage-calculator.cat.story': 'ストーリー',
   'tools.damage-calculator.cat.skyward_towers': '飛天の塔',
-  'tools.damage-calculator.cat.elemental_towers': '属性の塔',
+  'tools.damage-calculator.cat.elemental_towers': 'エレメンタルタワー',
   'tools.damage-calculator.cat.temporary_modes': '期間限定モード',
   // Target picker sub-modes
   'tools.damage-calculator.sub.ecology_study': '生態調査(防具)',
@@ -768,7 +768,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.sub.normal': 'ノーマル',
   'tools.damage-calculator.sub.hard': 'ハード',
   'tools.damage-calculator.sub.very_hard': 'ベリーハード',
-  'tools.damage-calculator.sub.pursuit': '追跡',
+  'tools.damage-calculator.sub.pursuit': '追撃',
   'tools.damage-calculator.sub.infiltration': '侵入',
   // Transcend slider
   'tools.damage-calculator.attacker.burst_unlocked': 'バーストLv {n} 解放',
@@ -858,7 +858,7 @@ const jp: Record<TranslationKey, string> = {
     'ヒットチェーン未抽出のため、この行はまだ計算できません',
   'page.guides.title': 'アウタープレーン 攻略ガイド',
   'page.guides.description':
-    'アウタープレーン攻略ガイド。冒険ステージ、ボス戦、ギルドレイド、ワールドボス、初心者向けのヒント。',
+    'アウタープレーン攻略ガイド。冒険ステージ、ボス戦、ギルド連合戦、ワールドボス、初心者向けのヒント。',
   'page.guides.category.meta_title': '{category} 攻略ガイド — アウタープレーン',
   'page.guides.category.meta_title_bare': '{category} — アウタープレーン攻略',
   'page.guides.category.meta_title_word': 'ガイド',
@@ -990,7 +990,7 @@ const jp: Record<TranslationKey, string> = {
   'guides.monad_gate.variant': 'バリアント{v}',
   'guides.monad_gate.depth': '深度{n}',
   'guides.skyward_tower.difficulty': '難易度の塔',
-  'guides.skyward_tower.elemental': '属性の塔',
+  'guides.skyward_tower.elemental': 'エレメンタルタワー',
   'tower.search_placeholder': '階数またはボス名で検索...',
   'tower.floor': '{n}階',
   'tower.restrictions': '制限',
@@ -1489,7 +1489,7 @@ const jp: Record<TranslationKey, string> = {
   'progress.optionalContentDesc': '現在開催中のイベントのタスクを有効にしてください',
   'progress.autoSeasonal': 'シーズンコンテンツの自動検出',
   'progress.autoSeasonalDesc':
-    'ジョイントチャレンジ、ギルドレイド、ワールドボスはゲーム内スケジュールに従います：開催中は自動的に表示され、終了すると消えます。',
+    '共同作戦、ギルド連合戦、ワールドボスはゲーム内スケジュールに従います：開催中は自動的に表示され、終了すると消えます。',
   'progress.autoSeasonalLive': '開催中',
   'progress.autoSeasonalOff': '終了',
   'progress.preciseCraft': '精密作成',
@@ -1541,9 +1541,9 @@ const jp: Record<TranslationKey, string> = {
   'progress.veronicaPremiumPack': 'ヴェロニカのプレミアムパック',
   'progress.veronicaPremiumPackDesc':
     '催眠カエルの殿堂、アーク強襲のデイリー上限を3から4に増加。広告活力は自動受取（タスク非表示）',
-  'progress.elementalTowerCompleted': '元素の塔クリア済み',
+  'progress.elementalTowerCompleted': 'エレメンタルタワークリア済み',
   'progress.elementalTowerCompletedDesc':
-    '元素の塔をデイリータスクから非表示にする（リセットしない永続コンテンツ）',
+    'エレメンタルタワーをデイリータスクから非表示にする（リセットしない永続コンテンツ）',
   'progress.allRegularHeroesSixStar': '一般ヒーロー全員6★達成',
   'progress.allRegularHeroesSixStarDesc':
     'ドッペルゲンガー討伐をデイリータスクから非表示にする（一般ヒーローの6★育成にのみ有用）',
@@ -1556,7 +1556,7 @@ const jp: Record<TranslationKey, string> = {
   'progress.shop.normal': '一般',
   'progress.shop.general': 'ゴールド/消耗品',
   'progress.shop.event-shop': 'イベントショップ',
-  'progress.shop.joint-challenge': '合同チャレンジ',
+  'progress.shop.joint-challenge': '共同作戦',
   'progress.shop.friendship-point': 'フレンドPt',
   'progress.shop.arena-shop': 'アリーナショップ',
   'progress.shop.star-memory': 'スターピースショップ',
