@@ -3892,8 +3892,14 @@ const reload = (cat, slug) => load(cat, slug).catch((e) => log([`Guide illisible
 /** Un guide choisi dans la vue d'ensemble (ou par le hash). */
 function choose(cat, slug) {
   if (sheet && sheet.guide.category === cat && sheet.guide.slug === slug) return;
-  if (!leave()) return;
+  if (!canDrop()) return;
   reload(cat, slug);
+}
+
+/** Lâcher le guide ouvert — pour un autre, pour la vue d'ensemble : ses changements sont PERDUS, sur confirmation. */
+function canDrop() {
+  const n = sheet ? changes() : 0;
+  return !n || confirm(`Abandonner ${unsaved(n)} ?`);
 }
 
 /**
@@ -3901,7 +3907,7 @@ function choose(cat, slug) {
  * hash demande) : sur confirmation s'il reste des changements.
  */
 function back(to = sheet?.guide.category) {
-  if (!sheet || !leave()) return;
+  if (!sheet || !canDrop()) return;
   cat = to;
   sheet = draft = meta = was = gen = null;
   refused = [];
@@ -3986,13 +3992,19 @@ async function createVersion() {
   }
 }
 
-/** Quitter le guide avec des changements en attente : sur confirmation. */
+/** « 2 onglets modifiés, pas encore enregistrés sur <cat>/<slug> ». */
+const unsaved = (n) => {
+  const s = n > 1 ? 's' : '';
+  return `${n} onglet${s} modifié${s}, pas encore enregistré${s} sur ${sheet.guide.category}/${sheet.guide.slug}`;
+};
+
+/** Quitter la section : le guide reste ouvert, sa saisie avec lui — sur confirmation. */
 function leave() {
   const n = sheet ? changes() : 0;
   return (
     !n ||
     confirm(
-      `${n} onglet${n > 1 ? 's' : ''} modifié${n > 1 ? 's' : ''}, pas encore enregistré${n > 1 ? 's' : ''} sur ${sheet.guide.category}/${sheet.guide.slug}. Quitter ? Les changements restent en attente tant que la page n’est pas rechargée.`,
+      `${unsaved(n)}. Quitter l’onglet ? Les changements restent en attente tant que la page n’est pas rechargée.`,
     )
   );
 }
@@ -4044,7 +4056,7 @@ function missed(to, e) {
  * Ce que le hash demande, la page déjà chargée (`sections.go('guides/…')`,
  * d'une autre section ou d'ici) : ce guide, sur sa version et son sous-onglet,
  * ou la vue d'ensemble sur cette catégorie. Le guide ouvert ne se quitte avec
- * des changements que sur confirmation (`leave`) ; refusé, il reste, et
+ * des changements que sur confirmation (`canDrop`) ; refusé, il reste, et
  * l'adresse le redit.
  */
 function follow(to) {
@@ -4070,7 +4082,7 @@ function follow(to) {
     writeHash();
     return undefined;
   }
-  if (!same && !leave()) {
+  if (!same && !canDrop()) {
     writeHash();
     return undefined;
   }

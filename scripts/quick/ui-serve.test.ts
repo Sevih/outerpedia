@@ -16003,6 +16003,13 @@ describe('Guides — la page, sur le vrai markup', () => {
     page.all('#tabs [data-tab="comics"]')[0].click();
     expect(page.el('tab-guides').hidden).toBe(false);
     expect(page.confirm).toHaveBeenCalledTimes(2);
+    // Le retour à la liste PERD la saisie, l'autre onglet la garde : deux questions.
+    expect(page.confirm.mock.calls).toEqual([
+      ['Abandonner 1 onglet modifié, pas encore enregistré sur joint-challenge/annihilator ?'],
+      [
+        '1 onglet modifié, pas encore enregistré sur joint-challenge/annihilator. Quitter l’onglet ? Les changements restent en attente tant que la page n’est pas rechargée.',
+      ],
+    ]);
     await page.save();
     expect(page.posted()[0].meta).toEqual({
       title: { en: 'Renamed' },
@@ -16222,7 +16229,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     await page.go('guides/special-request/amadeus');
     expect(page.confirm).toHaveBeenCalledTimes(1);
     expect(page.confirm.mock.calls[0]).toEqual([
-      expect.stringContaining('pas encore enregistré sur joint-challenge/annihilator'),
+      'Abandonner 1 onglet modifié, pas encore enregistré sur joint-challenge/annihilator ?',
     ]);
     expect(page.field('meta.title').value).toBe('Renamed');
     expect(page.count()).toBe('1 onglet modifié');
