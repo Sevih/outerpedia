@@ -110,6 +110,8 @@
  * Singularity comme cibles de dégâts : DEF et réduction par rang, EX Buff, passifs et
  * leurs conditions, aux règles du calculateur du site, cf. `solver-boss-targets.ts` ;
  * World Boss et Guild Raid depuis le 22/12/2026.
+ * `chaos-rift.json` (ajout 22/12/2026, `schema` inchangé) = tirages du Chaos Rift, part
+ * fixe des récompenses, éléments exigés et règles d'entrée, cf. `solver-chaos-rift.ts`.
  * `gear-effects.json` (ajout 20/12/2026, `schema` inchangé) = ce que l'effet unique
  * d'une arme ou d'un accessoire change à un coup, par id d'effet (`setId` des pièces
  * d'`equipment.json`), cf. `solver-gear-effects.ts`.
@@ -302,6 +304,7 @@ import type { CatalogEntry } from './item-catalog';
 import { buildSingularity } from './singularity';
 import { moduleOptionGradeOf } from './chaos-equipment';
 import { buildChaosRift } from './chaos-rift';
+import { buildSolverChaosRift } from './solver-chaos-rift';
 import { conditionalLabel } from './equipment';
 import {
   computeCharacterIngredients,
@@ -1697,9 +1700,11 @@ export function buildSolver(inputs: {
   const singularity = buildSingularity();
   const chaosRift = buildChaosRift();
   emit('team-bosses.json', buildTeamBosses({ singularity, chaosRift }));
-  // `chaos-rift.json` (`buildSolverChaosRift`) n'est PAS émis : il attend son lecteur
-  // (22/12/2026). `promote --apply` et l'intégration réécrivent tout solver/ : l'émettre
-  // ici, c'est le publier au prochain promote, `--only` ou pas.
+  // ---- chaos-rift : tirages, récompenses fixes et règles (ajout 22/12/2026) ----
+  emit(
+    'chaos-rift.json',
+    buildSolverChaosRift(chaosRift, loadTable('ChaosDungeonTemplet'), rewards),
+  );
   // ---- boss-targets : boss comme cible de dégâts (ajout 20/12/2026) ----
   emit('boss-targets.json', buildBossTargets(singularity));
 
