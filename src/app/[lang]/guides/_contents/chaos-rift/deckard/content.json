@@ -41,7 +41,7 @@
         "jp": "彼女の{B/DEBUFF_REMOVAL}、{B/IMMUNITY}、そしてチェーンスキルによる{D/BT_WG_DMG}のボーナスにより、ここでは彼女が{C/Healer}として最適な選択肢となる。",
         "kr": "그녀의 {B/DEBUFF_REMOVAL}, {B/IMMUNITY}, 그리고 스킬 체인에서 발휘되는 추가 {D/BT_WG_DMG} 덕분에, 그녀는 이곳에서 최고의 {C/Healer} 선택지입니다.",
         "zh": "她的{B/DEBUFF_REMOVAL}、{B/IMMUNITY}以及连携技能带来的额外{D/BT_WG_DMG}，使她成为此处最佳的{C/Healer}选择。",
-        "fr": "Son {B/DEBUFF_REMOVAL}, son {B/IMMUNITY} et son bonus de {D/BT_WG_DMG} infligés à la Jauge de faiblesse dans sa chaîne de compétences font d’elle le meilleur choix de {C/Healer} dans ce contexte.",
+        "fr": "Son {B/DEBUFF_REMOVAL}, son {B/IMMUNITY} et le bonus de {D/BT_WG_DMG} de sa chaîne de compétences font d’elle le meilleur choix de {C/Healer} dans ce contexte.",
         "es": "Su {B/DEBUFF_REMOVAL}, su {B/IMMUNITY} y el {D/BT_WG_DMG} adicional que inflige con su Cadena de Habilidades la convierten en la mejor opción como {C/Healer} en este caso."
       }
     },
