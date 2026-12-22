@@ -3,7 +3,7 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { Lightbox } from '@/components/ui/Modal';
 import { wallpaperSrc, wallpaperDownload, reusesHeroArt } from '@/lib/wallpapers';
-import { ARCHIVED } from './archived';
+import { ARCHIVED } from './tabs';
 
 /** Une entrée wallpaper (schéma de `data/generated/wallpapers.json`). */
 export interface Wallpaper {
@@ -12,7 +12,7 @@ export interface Wallpaper {
   h: number;
   /** Retiré du jeu, toujours servi (rétention de catalogue, cf. `promote`). */
   retired?: boolean;
-  /** Catégorie d'ORIGINE d'une entrée de l'onglet archivé (dossier de service). */
+  /** Catégorie d'ORIGINE d'une entrée d'un onglet dérivé, New ou Archivés (dossier de service). */
   cat?: string;
 }
 export type WallpapersData = Record<string, Wallpaper[]>;
@@ -87,7 +87,7 @@ export function WallpapersGallery({
 
   const isPortrait = PORTRAIT.has(selected);
   const isSquare = SQUARE.has(selected);
-  // Une entrée archivée garde son dossier de service d'origine (`cat`) : c'est
+  // Une entrée d'un onglet dérivé (New, Archivés) garde son dossier de service d'origine (`cat`) : c'est
   // lui qui fait l'URL et l'orientation, pas l'onglet.
   const items = useMemo(
     () =>

@@ -43,6 +43,17 @@ export function compareVersion(
   return 0;
 }
 
+/**
+ * PATCH MAJEUR d'une `resVersion` : « 1.11.902 » → « 1.11.9 ». Le jeu numérote un
+ * patch par centaine et ses hotfix à la suite (06/10/2026 : 1.11.401, puis .402
+ * et .406 ; 20/10 : 1.11.500, puis .502 ; 22/12 : 1.11.902). `null` si la
+ * version est absente ou illisible.
+ */
+export function majorPatch(v: string | null | undefined): string | null {
+  const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(v?.trim() ?? '');
+  return m ? `${m[1]}.${m[2]}.${Math.floor(Number(m[3]) / 100)}` : null;
+}
+
 /** `a` face à `b`, `buildid` Steam entiers. `null` si l'un est absent ou non numérique. */
 export function compareBuildId(
   a: string | null | undefined,

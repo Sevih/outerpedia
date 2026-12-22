@@ -1429,6 +1429,7 @@ const kr: Record<TranslationKey, string> = {
   'wallpapers.description':
     '아우터플레인 공식 아트워크를 탐색하고 다운로드하세요. 이미지를 클릭하면 미리보기 및 다운로드가 가능합니다.',
   'wallpapers.download': 'PNG 다운로드',
+  'wallpapers.cat.New': '신규',
   'wallpapers.cat.Outerpedia': 'Outerpedia',
   'wallpapers.cat.Art': '데미우르고스 아트',
   'wallpapers.cat.Emotes': '이모티콘',

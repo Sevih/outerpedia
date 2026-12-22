@@ -1444,6 +1444,7 @@ const jp: Record<TranslationKey, string> = {
   'wallpapers.description':
     'アウタープレインの公式アートワークを閲覧・ダウンロードできます。画像をクリックしてプレビューとダウンロードができます。',
   'wallpapers.download': 'PNGをダウンロード',
+  'wallpapers.cat.New': '新着',
   'wallpapers.cat.Outerpedia': 'Outerpedia',
   'wallpapers.cat.Art': 'デミウルゴスアート',
   'wallpapers.cat.Emotes': 'エモート',

@@ -1,8 +1,9 @@
 import { getT, type TranslationKey } from '@/i18n';
 import type { Lang } from '@/lib/i18n/config';
 import { getWallpapers } from '@/lib/data/wallpapers';
-import { ARCHIVED } from './archived';
-import { WallpapersGallery, type Wallpaper, type WallpapersData } from './WallpapersGallery';
+import { getGameVersion } from '@/lib/data/game-version';
+import { wallpaperTabs } from './tabs';
+import { WallpapersGallery } from './WallpapersGallery';
 
 /** Ordre d'affichage des catégories (Emotes, émoticônes de chat, en dernier). */
 const CATEGORY_ORDER = [
@@ -23,30 +24,17 @@ const CATEGORY_ORDER = [
  * apparaissent une fois l'extraction worker passée), puis passe le tout à la
  * galerie client. Données : `wallpapers.json` (générateur `datagen:build`).
  *
- * ARCHIVÉS : une entrée `retired` est un asset que le jeu a retiré de ses
- * bundles mais que R2 sert toujours (rétention de catalogue de `promote`, cf.
- * `RETAIN_CATALOGS`). Elle quitte sa catégorie d'origine pour l'onglet
- * « Archivés », dernier, qui la garde sous son dossier de service (`cat`).
+ * Onglets « New » (premier) et « Archivés » (dernier) : cf. `wallpaperTabs`.
  */
 export default async function Wallpapers({ lang }: { lang: Lang }) {
   const t = await getT(lang);
-  const source: WallpapersData = getWallpapers();
-
-  const data: WallpapersData = {};
-  const archived: Wallpaper[] = [];
-  for (const c of CATEGORY_ORDER) {
-    data[c] = (source[c] ?? []).filter((w) => !w.retired);
-    for (const w of source[c] ?? []) if (w.retired) archived.push({ ...w, cat: c });
-  }
-  if (archived.length) data[ARCHIVED] = archived;
-
-  const categories = [...CATEGORY_ORDER, ARCHIVED]
-    .filter((c) => (data[c]?.length ?? 0) > 0)
-    .map((c) => ({
-      key: c,
-      label: t(`wallpapers.cat.${c}` as TranslationKey),
-      count: data[c].length,
-    }));
+  const tabs = wallpaperTabs(getWallpapers(), CATEGORY_ORDER, getGameVersion());
+  const data = Object.fromEntries(tabs.map(({ key, items }) => [key, items]));
+  const categories = tabs.map(({ key, items }) => ({
+    key,
+    label: t(`wallpapers.cat.${key}` as TranslationKey),
+    count: items.length,
+  }));
 
   return (
     <WallpapersGallery

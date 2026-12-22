@@ -39,6 +39,15 @@ sans lui, l'onglet « Archivés » de `/wallpapers` l'ignorait jusqu'au build
 suivant. Le `wallpapers.json` régénéré reste au working tree, et `pnpm commit`
 l'embarque.
 
+La chaîne du patch (`pnpm dev`, ou quick, section « Patch ») collecte déjà
+wallpapers, images et audio dans le staging local : `pnpm images` ne sert plus
+qu'à publier. Restent à collecter à la main (`pnpm assets:collect`,
+`pnpm assets:collect-wallpapers`) les images qu'une édition ou une intégration
+APRÈS la chaîne se met à demander.
+
+L'onglet « New » de `/wallpapers` se remplit seul : le build date (`since`) toute
+entrée que `wallpapers.json` promu ne connaît pas.
+
 Vérifier dans quick — Données › Extraction, la revue par cible et
 l'intégration entité par entité —, puis publier :
 

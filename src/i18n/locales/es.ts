@@ -1493,6 +1493,7 @@ const es: Record<TranslationKey, string> = {
   'wallpapers.description':
     'Explora y descarga obras de arte oficiales de Outerplane. Haz clic en cualquier imagen para previsualizar y descargar.',
   'wallpapers.download': 'Descargar PNG',
+  'wallpapers.cat.New': 'Novedades',
   'wallpapers.cat.Outerpedia': 'Outerpedia',
   'wallpapers.cat.Art': 'Arte Demiurge',
   'wallpapers.cat.Emotes': 'Emoticonos',

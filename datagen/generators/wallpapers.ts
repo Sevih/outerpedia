@@ -20,6 +20,11 @@
  *     assets/wallpaper-versions.ts). Émises `retired: true` en fin de leur
  *     catégorie (HeroFullArt compris) — l'onglet « Archivés » les sert.
  *
+ * APPARITION (`since`) : une entrée que le catalogue PROMU ne connaît pas porte
+ * la `resVersion` qui l'a apportée ; elle la garde ensuite, reprise du promu à
+ * chaque build (`stampSince`). L'onglet « New » de `/wallpapers` en déduit les
+ * nouveautés du dernier patch majeur, sans liste à tenir.
+ *
  * Dimensions : lues sur l'en-tête PNG (24 octets) — chaque entrée a un `.png`
  * (téléchargement), et webp/png partagent les mêmes dimensions. Une archive
  * HeroFullArt peut n'avoir qu'un webp (version publiée récupérée du staging) :
@@ -28,7 +33,7 @@
  * Écriture CANONIQUE : `pnpm datagen:build` (buildWallpapers via writeJson +
  * promote). L'exécution directe IMPRIME pour revue.
  */
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
 import { isMain } from '../lib/is-main';
@@ -49,6 +54,8 @@ export interface Wallpaper {
    * ne voit que le pool courant. Le front le range sous l'onglet « Archivés ».
    */
   retired?: boolean;
+  /** `resVersion` du patch qui l'a apportée ; absente = connue avant ce suivi. */
+  since?: string;
 }
 export type WallpapersData = Record<string, Wallpaper[]>;
 
@@ -56,6 +63,53 @@ export type WallpapersData = Record<string, Wallpaper[]>;
 const GAME_POOL = gamedata('extracted/wallpapers');
 /** Pool éditorial rapatrié (Outerpedia). */
 const EDITORIAL = resolve('.editorial/wallpapers');
+
+/** Le catalogue validé : dit ce qui était déjà connu, et depuis quand. */
+const PROMOTED = resolve('data/generated/wallpapers.json');
+
+/**
+ * AMORCE : les nouveautés du 22/12/2026 ont été promues juste avant que `since`
+ * existe, le promu les connaît donc sans version. À retirer une fois un
+ * `wallpapers.json` portant leur `since` promu.
+ */
+const SINCE_SEED: Record<string, string> = {
+  T_Event_Banner_Full_078: '1.11.902',
+  T_ScenarioBG_MF04A05E12S_01: '1.11.902',
+};
+
+/**
+ * Pose `since` sur les entrées du JEU (jamais Outerpedia, faite main, ni une
+ * version archivée). Connue du promu → sa version reprise telle quelle, absente
+ * comprise, quelle que soit sa catégorie ; inconnue → `resVersion`. Une catégorie
+ * que le promu n'a pas (ou vide) n'est pas marquée : c'est le catalogue qui
+ * s'étend (Emotes, 07/11/2026), pas un patch qui apporte tout son contenu.
+ */
+export function stampSince(
+  data: WallpapersData,
+  promoted: WallpapersData | undefined,
+  resVersion: string | undefined,
+  seed: Record<string, string> = SINCE_SEED,
+): WallpapersData {
+  const known = new Map(
+    Object.values(promoted ?? {})
+      .flat()
+      .map((w) => [w.f, w.since ?? seed[w.f]]),
+  );
+  return Object.fromEntries(
+    Object.entries(data).map(([cat, list]) => [
+      cat,
+      list.map((w) => {
+        if (cat === 'Outerpedia' || w.retired) return w;
+        const since = known.has(w.f)
+          ? known.get(w.f)
+          : promoted?.[cat]?.length
+            ? resVersion
+            : undefined;
+        return since ? { ...w, since } : w;
+      }),
+    ]),
+  );
+}
 
 /** Comparateur déterministe par nom de fichier (ordre stable du JSON). */
 function byF(a: Wallpaper, b: Wallpaper): number {
@@ -138,8 +192,8 @@ async function scanArchived(
   return out.sort(order);
 }
 
-/** Construit le catalogue complet des wallpapers. */
-export async function buildWallpapers(): Promise<WallpapersData> {
+/** Construit le catalogue complet des wallpapers (`resVersion` : le patch en cours). */
+export async function buildWallpapers(resVersion?: string): Promise<WallpapersData> {
   const out: WallpapersData = {};
 
   // Éditorial + full-arts réutilisés (disponibles sans le pool worker).
@@ -168,7 +222,10 @@ export async function buildWallpapers(): Promise<WallpapersData> {
     ...(await scanArchived('Emotes', byNaturalF)),
   ];
 
-  return out;
+  const promoted = existsSync(PROMOTED)
+    ? (JSON.parse(readFileSync(PROMOTED, 'utf8')) as WallpapersData)
+    : undefined;
+  return stampSince(out, promoted, resVersion);
 }
 
 // Exécution directe = REVUE (impression) ; writer canonique = `datagen:build`.

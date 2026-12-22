@@ -1398,6 +1398,7 @@ const zh: Record<TranslationKey, string> = {
   // Wallpapers
   'wallpapers.description': '浏览并下载异域战记官方艺术作品。点击任意图片即可预览并下载。',
   'wallpapers.download': '下载',
+  'wallpapers.cat.New': '新增',
   'wallpapers.cat.Outerpedia': 'Outerpedia',
   'wallpapers.cat.Art': '创世之神招募',
   'wallpapers.cat.Emotes': '表情',

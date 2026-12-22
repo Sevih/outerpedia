@@ -1479,6 +1479,7 @@ const en = {
   'wallpapers.description':
     'Browse and download official Outerplane artworks. Click on any image to preview and download.',
   'wallpapers.download': 'Download PNG',
+  'wallpapers.cat.New': 'New',
   'wallpapers.cat.Outerpedia': 'Outerpedia',
   'wallpapers.cat.Art': 'Demiurge Art',
   'wallpapers.cat.Emotes': 'Emotes',

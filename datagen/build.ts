@@ -306,7 +306,7 @@ async function main(): Promise<void> {
   // Art — cf. extract-wallpapers) + HeroFullArt réutilisés + éditorial Outerpedia
   // (.editorial/, gitignoré → présent seulement sur une machine qui l'a), plus
   // les versions archivées `@n` (assets remplacés en place par le jeu).
-  await writeJson('wallpapers.json', await buildWallpapers());
+  await writeJson('wallpapers.json', await buildWallpapers(gameVersion?.resVersion));
 
   const equip: EquipmentFiles = equipment;
   const slots: (keyof EquipmentFiles)[] = [

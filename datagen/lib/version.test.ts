@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compareBuildId, compareVersion } from './version';
+import { compareBuildId, compareVersion, majorPatch } from './version';
 
 describe('compareVersion — versions à segments, comparées en nombres', () => {
   it('égalité, plus ancien, plus récent', () => {
@@ -39,5 +39,19 @@ describe('compareBuildId — buildid Steam entier', () => {
     expect(compareBuildId(null, '26798910')).toBeNull();
     expect(compareBuildId('26798910', '')).toBeNull();
     expect(compareBuildId('abc', '26798910')).toBeNull();
+  });
+});
+
+describe('majorPatch — un patch et ses hotfix', () => {
+  it('regroupe par centaine du dernier segment', () => {
+    expect(majorPatch('1.11.902')).toBe('1.11.9');
+    expect(['1.11.401', '1.11.402', '1.11.406'].map(majorPatch)).toEqual(Array(3).fill('1.11.4'));
+    expect(majorPatch('1.11.500')).not.toBe(majorPatch('1.11.406'));
+    expect(majorPatch('1.12.902')).not.toBe(majorPatch('1.11.902'));
+    expect(majorPatch('1.11.1002')).toBe('1.11.10');
+  });
+
+  it('version absente ou illisible → null', () => {
+    for (const v of [undefined, null, '', '1.11', '1.11.x']) expect(majorPatch(v)).toBeNull();
   });
 });

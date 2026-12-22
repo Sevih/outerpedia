@@ -1483,6 +1483,7 @@ const fr: Record<TranslationKey, string> = {
   'wallpapers.description':
     "Parcourez et téléchargez les illustrations officielles d'Outerplane. Cliquez sur une image pour prévisualiser et télécharger.",
   'wallpapers.download': 'Télécharger PNG',
+  'wallpapers.cat.New': 'Nouveautés',
   'wallpapers.cat.Outerpedia': 'Outerpedia',
   'wallpapers.cat.Art': 'Art Demiurge',
   'wallpapers.cat.Emotes': 'Émoticônes',

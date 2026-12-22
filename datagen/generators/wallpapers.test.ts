@@ -8,7 +8,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import wallpapersData from '../../data/generated/wallpapers.json';
-import { type WallpapersData, type Wallpaper } from './wallpapers';
+import { stampSince, type WallpapersData, type Wallpaper } from './wallpapers';
 
 const data = wallpapersData as WallpapersData;
 /** Emotes suit l'ordre NATUREL du numéro (`_9` avant `_10`), les autres l'ordre lexical. */
@@ -62,5 +62,51 @@ describe('wallpapers.json — invariants de catalogue', () => {
 
   it('HeroFullArt : full-arts perso réutilisés (IMG_<id>)', () => {
     expect(data.HeroFullArt.every((w) => w.f.startsWith('IMG_'))).toBe(true);
+  });
+});
+
+describe('stampSince — le patch qui a apporté une entrée', () => {
+  const w = (f: string, extra: Partial<Wallpaper> = {}): Wallpaper => ({ f, w: 1, h: 1, ...extra });
+
+  it('inconnue du promu → version en cours ; connue → sa version, ou aucune', () => {
+    const out = stampSince(
+      { Banner: [w('old'), w('prev'), w('fresh')] },
+      { Banner: [w('old'), w('prev', { since: '1.11.801' })] },
+      '1.11.902',
+      {},
+    );
+    expect(out.Banner).toEqual([
+      w('old'),
+      w('prev', { since: '1.11.801' }),
+      w('fresh', { since: '1.11.902' }),
+    ]);
+  });
+
+  it('un rebuild après promotion, puis un hotfix, ne redatent rien', () => {
+    const promoted = stampSince({ Art: [w('a'), w('b')] }, { Art: [w('a')] }, '1.11.902', {});
+    expect(stampSince({ Art: [w('a'), w('b')] }, promoted, '1.11.904', {})).toEqual(promoted);
+  });
+
+  it('un changement de catégorie ou un retour après retrait n’est pas une nouveauté', () => {
+    const out = stampSince(
+      { 'Full:Events': [w('moved'), w('back')] },
+      { 'Full:Events': [w('back', { retired: true })], 'Full:Others': [w('moved')] },
+      '1.11.902',
+      {},
+    );
+    expect(out['Full:Events']).toEqual([w('moved'), w('back')]);
+  });
+
+  it('ni Outerpedia, ni archive, ni catégorie que le promu n’a pas, ni build sans version', () => {
+    const data = { Outerpedia: [w('x')], Cutin: [w('c@1', { retired: true })], Emotes: [w('e')] };
+    expect(stampSince(data, { Outerpedia: [w('o')], Cutin: [w('c')] }, '1.11.902', {})).toEqual(
+      data,
+    );
+    expect(stampSince({ Art: [w('n')] }, { Art: [w('a')] }, undefined, {}).Art).toEqual([w('n')]);
+  });
+
+  it('l’amorce date une entrée promue sans version', () => {
+    const out = stampSince({ Art: [w('s')] }, { Art: [w('s')] }, '1.11.904', { s: '1.11.902' });
+    expect(out.Art[0].since).toBe('1.11.902');
   });
 });
