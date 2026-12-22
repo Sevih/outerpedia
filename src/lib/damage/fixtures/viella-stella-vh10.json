@@ -1,5 +1,5 @@
 {
-  "name": "Viella vs Stella (Very Hard 10-5) - S2 en contre (normal et crit), S1 burst 2",
+  "name": "Viella vs Stella (Very Hard 10-5) - S2 en contre (normal et crit), S1 (burst 2 et crit)",
   "z": "N4IgNgbiBcCMAM8A0ICGAzGDkgNY1AGVYYBWFQgJjIoGYyBfFAFwEsYQAWWbU6ADm7xOieigDO7aDgBOAIxgBtALooAplhyoOlRPAT8QKAO4c1AWzlgLAWgD26GwBM751gDtU7gMYaUATxhOFHMOGTVxAFcZcO82O3cbZjtcNXcjEABHIJZQ6BAACwAHDOZzME0UKGhQVGZ8fMoANkoxECc1THzOSl6M4p1aTgBONvEitTUnHQB2eAzvGVY2b1QwAH0ZOo1uwxRF5dZVjadzAHMdRAynVHNUM7V1uTs7cWYOeZRTs82pyN8OEMMnJIuh0OtvAUvAD8rB+MNgaDweFJG8dJw9iAiqw1DJfOsinZjLjNtsPiAmGgKtBFIoQLo9PwmkZYJQUHV8EgEFyeeBUG8bAU7BMjMF2jjxDZWFs-JxlMoGEA",
   "codex": 11,
   "guild": 10,
@@ -224,8 +224,9 @@
       "slot": "S1b2",
       "branch": "normal",
       "damage": 322
-    }
+    },
+    { "slot": "S1", "branch": "critical", "damage": 322 }
   ],
   "tolerance": 0,
-  "notes": "Mesure Sevih 22/12/2026 (video), Viella et Tamamo seules, zone 10 (reduction +400 %), coups au plancher de 300 pour mille. S2 critique relevee par sevih le meme jour a 11:17 (sans video) : 201, comme le normal, le plancher s'applique apres le bonus critique."
+  "notes": "Mesure Sevih 22/12/2026 (video), Viella et Tamamo seules, zone 10 (reduction +400 %), coups au plancher de 300 pour mille. Critiques releves par sevih le meme jour a 11:17 et 11:19 (sans video) : S2 201 et S1 322, comme les normaux, le plancher s'applique apres le bonus critique."
 }
