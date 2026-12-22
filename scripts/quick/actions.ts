@@ -318,6 +318,7 @@ import {
 import {
   characterDisplayName,
   characterSearchNames,
+  getAllCharacters,
   getCharacterListItems,
   slugForId,
 } from '@/lib/data/characters';
@@ -2462,7 +2463,7 @@ export interface CharacterCoverage {
  * Les lectures du récap de la « Fiche perso » : le roster, le curé des persos,
  * les recos de gear, les noms courts, les dates de sortie posées à la main et
  * celles du fichier généré (dérivées des notes de MAJ), le curé des EE et ceux
- * qui en ont un, ceux que le PvP admet — et `stamp`, ce qui date le tout : le
+ * qui en ont un, ceux que le PvP admet, les Core Fusion — et `stamp`, ce qui date le tout : le
  * récap n'est recalculé que s'il bouge.
  */
 export interface CharacterCoverageDisk {
@@ -2475,6 +2476,7 @@ export interface CharacterCoverageDisk {
   ee: () => Record<string, EquipmentCuratedEntry>;
   eeOwners: () => ReadonlySet<string>;
   pvpEligible: () => ReadonlySet<string>;
+  coreFusions: () => ReadonlySet<string>;
   stamp: () => string;
 }
 
@@ -2501,6 +2503,12 @@ export const CHARACTER_COVERAGE_DISK: CharacterCoverageDisk = {
     const rarity = new Map(items.map((c) => [c.id, c.rarity]));
     return new Set(items.filter((c) => isPvpEligible(c, (id) => rarity.get(id))).map((c) => c.id));
   },
+  coreFusions: () =>
+    new Set(
+      getAllCharacters()
+        .filter((c) => c.fusion)
+        .map((c) => c.id),
+    ),
   stamp: () =>
     [
       CHARACTERS_PATH,
@@ -2525,7 +2533,8 @@ const coverageMemo = new WeakMap<
  * VIDE ne compte pas : des pros / cons sans ligne, un texte sans langue, une
  * liste sans élément. Le récap compte ce qui est DÛ : l'EE ne se compte que
  * parmi les persos qui en ont un, le Rang PvP que parmi ceux que le PvP admet
- * (`disk.pvpEligible()`) — les autres ne sont ni faits ni manquants, `done +
+ * (`disk.pvpEligible()`), la priorité de skills que hors Core Fusion (elles
+ * montent tous leurs skills ensemble) — les autres ne sont ni faits ni manquants, `done +
  * missing` y est plus court que `total`. La date de sortie ne manque qu'au
  * perso qui n'en a d'AUCUNE source : ni posée à la main (le curé), ni dans le
  * fichier généré, qui porte celles dérivées des notes de mise à jour. Gardé
@@ -2548,6 +2557,7 @@ export function characterCoverage(
   const ee = disk.ee();
   const eeOwners = disk.eeOwners();
   const pvpEligible = disk.pvpEligible();
+  const coreFusions = disk.coreFusions();
   const said = (text: LocalizedText | undefined): boolean =>
     Object.values(text ?? {}).some((v) => Boolean(v?.trim()));
 
@@ -2578,8 +2588,13 @@ export function characterCoverage(
         return Boolean(pc?.pros?.length || pc?.cons?.length);
       }),
       field('synergies', 'Synergies', 'synergies', (id) => Boolean(curated[id]?.synergies?.length)),
-      field('skillPriority', 'Priorité de skills', 'fiche', (id) =>
-        Object.values(curated[id]?.skillPriority ?? {}).some((v) => v !== undefined),
+      field(
+        'skillPriority',
+        'Priorité de skills',
+        'fiche',
+        (id) => Object.values(curated[id]?.skillPriority ?? {}).some((v) => v !== undefined),
+        roster.filter((c) => !coreFusions.has(c.id)),
+        'hors Core Fusion (elles montent tous leurs skills en même temps)',
       ),
       field('tags', 'Tags', 'fiche', (id) => Boolean(curated[id]?.tags?.length)),
       field('rank', 'Rang PvE', 'fiche', (id) => Boolean(curated[id]?.rank)),

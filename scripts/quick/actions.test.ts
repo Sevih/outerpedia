@@ -176,7 +176,12 @@ import { committedMonsterSkills, committedMonsters } from '@/lib/admin/monster-s
 import { loadChangelog } from '@/lib/admin/changelog-store';
 import { buildInlineRefs } from '@/lib/admin/inline-refs';
 import type { ChangelogEntry, UnsavedChangelogEntry } from '@/lib/data/changelog';
-import { characterDisplayName, getCharacterListItems, slugForId } from '@/lib/data/characters';
+import {
+  characterDisplayName,
+  getAllCharacters,
+  getCharacterListItems,
+  slugForId,
+} from '@/lib/data/characters';
 import type { EffectSources } from '@/lib/data/effects';
 import { getEEViews } from '@/lib/data/equipment';
 import { img } from '@/lib/images';
@@ -719,6 +724,7 @@ describe('characterCoverage — le récap de la curation, stores factices', () =
       }),
       eeOwners: () => new Set(['1', '2', '3']),
       pvpEligible: () => new Set(['1', '2', '3']),
+      coreFusions: () => new Set<string>(),
       stamp: () => state.stamp,
       ...over,
     };
@@ -746,9 +752,10 @@ describe('characterCoverage — le récap de la curation, stores factices', () =
       ['release', 'Date de sortie', 'extractor/character'],
       ['videos', 'Vidéos', 'fiche'],
     ]);
-    // Deux libellés ont besoin d'un survol : celui dont le dénominateur n'est
+    // Trois libellés ont besoin d'un survol : les deux dont le dénominateur n'est
     // pas le roster sans que rien ne le dise, et celui qui compte deux sources.
     expect(out.fields.filter((f) => f.hint).map((f) => [f.key, f.hint])).toEqual([
+      ['skillPriority', 'hors Core Fusion (elles montent tous leurs skills en même temps)'],
       [
         'rankPvp',
         'parmi les persos de base 3★ (règle du site : pas de rang PvP pour un 1★ ou 2★ natif)',
@@ -808,6 +815,14 @@ describe('characterCoverage — le récap de la curation, stores factices', () =
     expect(line('rank', out)).toEqual([2, ['Bob', 'Zed']]);
   });
 
+  it('la priorité de skills ne se compte pas pour une Core Fusion : ni faite, ni manquante', () => {
+    // Zed (sans priorité) et Anna (qui en porte une) en Core Fusion : tous deux hors du compte.
+    const { disk } = fake({ coreFusions: () => new Set(['1', '4']) });
+    expect(line('skillPriority', disk)).toEqual([0, ['Bob', 'Carla']]);
+    // Les autres champs leur restent dus.
+    expect(line('tags', disk)).toEqual([1, ['Bob', 'Carla', 'Zed']]);
+  });
+
   it('`isPvpEligible` — la base est 3★ : la rareté du perso, ou celle de sa base pour une Core Fusion', () => {
     const rarity = new Map([
       ['base2', 2],
@@ -844,7 +859,13 @@ describe('characterCoverage — le récap de la curation, stores factices', () =
     const pvp = items.filter(
       (c) => (c.originalCharacter ? rarityOf.get(c.originalCharacter) : c.rarity) === 3,
     );
-    const sized: Record<string, number> = { ee: eeOwners.size, rankPvp: pvp.length };
+    const fusions = getAllCharacters().filter((c) => c.fusion);
+    expect(fusions.length).toBeGreaterThan(0);
+    const sized: Record<string, number> = {
+      ee: eeOwners.size,
+      rankPvp: pvp.length,
+      skillPriority: out.total - fusions.length,
+    };
     for (const f of out.fields) {
       const among = sized[f.key] ?? out.total;
       expect([f.key, f.done + f.missing.length]).toEqual([f.key, among]);
