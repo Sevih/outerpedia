@@ -6,7 +6,7 @@
  */
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useStoredState, type StoreSpec } from './client-storage';
 
 interface Settings {
@@ -94,5 +94,23 @@ describe('useStoredState', () => {
     expect(renders.at(-1)!.value).toEqual({ size: 32 });
     expect(JSON.parse(localStorage.getItem(SPEC.key)!)).toEqual({ v: 1, data: { size: 32 } });
     expect(localStorage.getItem('legacy-hook')).not.toBeNull();
+  });
+
+  it('suit une écriture faite dans un autre onglet, sans la ré-écrire', () => {
+    const { root, renders, set } = mount(SPEC);
+    mounted = root;
+    set({ size: 80 });
+    const other = JSON.stringify({ v: 1, data: { size: 12 } });
+    localStorage.setItem(SPEC.key, other);
+    const write = vi.spyOn(Storage.prototype, 'setItem');
+    act(() => {
+      window.dispatchEvent(new StorageEvent('storage', { key: SPEC.key, newValue: other }));
+    });
+    expect(renders.at(-1)!.value).toEqual({ size: 12 });
+    expect(write).not.toHaveBeenCalled();
+    write.mockRestore();
+    // Le geste suivant part de la valeur de l'autre onglet.
+    set((prev) => ({ size: prev.size + 1 }));
+    expect(JSON.parse(localStorage.getItem(SPEC.key)!).data).toEqual({ size: 13 });
   });
 });

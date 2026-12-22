@@ -145,7 +145,8 @@ export function clearStored(spec: StoreSpec<unknown>): void {
  * `spec` doit être une CONSTANTE de module (la clé/version ne changent pas en
  * cours de vie) — seul le spec du premier rendu est lu au montage. Un setter
  * appelé AVANT l'hydratation gagne sur la valeur stockée (l'utilisateur a agi,
- * on n'écrase pas son geste).
+ * on n'écrase pas son geste). Une écriture faite dans un autre onglet est
+ * reprise aussitôt (événement `storage`).
  */
 export function useStoredState<T>(
   spec: StoreSpec<T>,
@@ -156,6 +157,8 @@ export function useStoredState<T>(
   // et l'hydratation n'écrase plus l'état.
   const dirty = useRef(false);
   const hydrated = useRef(false);
+  // Dernière valeur venue d'un AUTRE onglet : déjà stockée, à ne pas ré-écrire.
+  const external = useRef<T | null>(null);
 
   useEffect(() => {
     if (hydrated.current) return;
@@ -165,8 +168,21 @@ export function useStoredState<T>(
   }, [spec]);
 
   useEffect(() => {
-    if (dirty.current) writeStored(spec, value);
+    if (dirty.current && value !== external.current) writeStored(spec, value);
   }, [spec, value]);
+
+  // Deux onglets sur le même outil : celui qui n'a pas écrit suit l'autre, sinon
+  // son prochain geste effacerait ce qui vient d'y être fait.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== spec.key || e.newValue === null) return;
+      const next = readStored(spec);
+      external.current = next;
+      setValue(next);
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [spec]);
 
   const set = useCallback((next: T | ((prev: T) => T)) => {
     dirty.current = true;
