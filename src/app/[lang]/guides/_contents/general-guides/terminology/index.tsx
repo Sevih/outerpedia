@@ -14,8 +14,8 @@
  * Deux onglets plutôt que deux guides : deux lecteurs (le nouveau joueur, celui
  * qui décode un message), une seule URL, et la longueur mobile se partage.
  * SegmentedTabs ne rend que l'onglet actif : `buildGuide` expose les deux
- * panneaux pour que le test les rende tous les deux. La TocBar du glossaire ne
- * touche pas au hash (défilement programmé), donc pas de conflit avec `#tab=`.
+ * panneaux pour que le test les rende tous les deux. La TocBar du glossaire
+ * écrit `section=` dans le hash, à côté de `tab=` : les deux se partagent.
  *
  * Server Component composé sur les primitives éditoriales partagées ; seuls les
  * onglets et la barre de sommaire sont clients. parse-text en STRICT : une
