@@ -338,7 +338,7 @@
           "fr": "Pièce de défi conj.",
           "es": "Moneda de Desafío Conjunto"
         },
-        "icon": ""
+        "icon": "TI_Item_BossEvent_Coin_01"
       },
       "entries": [
         {
@@ -746,7 +746,7 @@
           "fr": "Méda. arène",
           "es": "Medalla de Arena"
         },
-        "icon": "TI_Item_PVP_Point"
+        "icon": "TI_Item_PVP_Medal"
       },
       "entries": [
         {
@@ -1880,7 +1880,7 @@
           "fr": "Jeton de boss mondial",
           "es": "Ficha de Jefe Mundial"
         },
-        "icon": ""
+        "icon": "TI_Item_World_Boss"
       },
       "entries": [
         {

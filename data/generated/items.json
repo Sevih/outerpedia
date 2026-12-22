@@ -29945,7 +29945,7 @@
       "fr": "L'expérience nécessaire pour faire progresser le compte d'un joueur",
       "es": "Experiencia para subir nv. cuenta jugador."
     },
-    "icon": "",
+    "icon": "TI_Item_Account_EXP",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30014,7 +30014,7 @@
       "fr": "Le Domaine de Dahlia, collecté par un observateur. Il recèle de terribles possibilités. Peut être échangé contre divers objets dans la Boutique d'événement permanent",
       "es": "Dominio de Dahlia, recogido para observación. Alberga posibilidades terribles. Intercambiable en Tienda de Eventos Permanentes."
     },
-    "icon": "",
+    "icon": "TI_Item_AlwaysEvent_Coin_02",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30037,7 +30037,7 @@
       "fr": "Un carburant non identifié créé par Tamamo-no-Mae. Peut être échangé contre divers objets dans la boutique d'événement permanente",
       "es": "Combustible no identificado creado por Tamamo-no-Mae. Intercambiable en Tienda de Eventos Permanentes."
     },
-    "icon": "",
+    "icon": "TI_Item_AlwaysEvent_Coin_03",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30060,7 +30060,7 @@
       "fr": "Pièce de puzzle gravée d'un motif cosmique/galactique. Échangeable contre divers objets dans la boutique d'événement permanent",
       "es": "Pieza con patrón cósmico/galáctico. Intercambiable en Tienda de Eventos Permanentes."
     },
-    "icon": "",
+    "icon": "TI_Item_AlwaysEvent_Coin_04",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30251,7 +30251,7 @@
       "fr": "Il s'agit d'une monnaie utilisée pour tirer les numéros du bingo.\\n Elle ne s'obtient que pendant la période de l'événement bingo & disparaîtra à la fin de celui-ci",
       "es": "Moneda para sacar números bingo.\\nSolo en evento bingo; desaparece al finalizar."
     },
-    "icon": "",
+    "icon": "TI_Item_Dice",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30274,7 +30274,7 @@
       "fr": "Pièces émises en fonction des points obtenus dans le Défi commun.\\n Elles peuvent être échangées contre des marchandises à la boutique du Défi commun",
       "es": "Moneda emitida según los puntos obtenidos en el Desafío conjunto.\\nSe puede usar para comprar en la Tienda del Desafío conjunto"
     },
-    "icon": "",
+    "icon": "TI_Item_BossEvent_Coin_01",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30435,7 +30435,7 @@
       "fr": "Peut être échangé contre divers objets. Obtenable en participant à des événements, en accomplissant des aventures, en répondant à des demandes spéciales & en suivant des histoires secondaires",
       "es": "Se puede intercambiar por diversos objetos. Se obtiene en Inicio de sesión de eventos, Aventura, Encargo esp. & Contenido de Historia lateral"
     },
-    "icon": "",
+    "icon": "TI_Item_Event_Asset_01",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30688,7 +30688,7 @@
       "fr": "Un échantillon de réactif extrait du corps d'un Irrégulier. Échangez-le à la boutique de Lambda contre des fournitures utiles pour l'op. d'infiltration",
       "es": "Reactivo de muestra extraído de un Irregular. Intercámbialo en la Tienda de Suministros de Lambda por útiles para la Operación de Infiltración."
     },
-    "icon": "",
+    "icon": "TI_Item_Karen",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30864,7 +30864,7 @@
       "fr": "Essence obtenue en explorant la Porte de la Monade. Utilisée dans les environnements reliques",
       "es": "Esencia obtenida al explorar el Portal Monad. Se utiliza en ajustes de reliquia"
     },
-    "icon": "",
+    "icon": "TI_Item_Monad_Cube",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30887,7 +30887,7 @@
       "fr": "Matériau d'bonus obtenu en explorant la Porte de la Monade. Utilisé pour l'bonus de la Monade/le déploiement des Héros",
       "es": "Material mejora al explorar Portal Monad. Útil en mejoras Monad / despliegue Héroes."
     },
-    "icon": "",
+    "icon": "TI_Item_Monad_Piece",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30910,7 +30910,7 @@
       "fr": "Une monnaie exclusive obtenue dans l'Arène pendant une session de Ligue. \\n Elle peut être échangée contre divers objets dans l'onglet Arène de la Boutique de l'aventurier",
       "es": "Moneda exclusiva obtenible en la Arena durante la Liga.\\nSe canjea por varios ítems en la pestaña Tienda del Aventurero."
     },
-    "icon": "",
+    "icon": "TI_League_Medal",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30933,7 +30933,7 @@
       "fr": "Les points servent à déterminer le rang dans une ligue",
       "es": "Los puntos que determinan la rango durante la Liga"
     },
-    "icon": "",
+    "icon": "TI_League_Point",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30956,7 +30956,7 @@
       "fr": "Une monnaie exclusive obtenue dans l'Arène. \\n Elle peut être échangée contre divers objets dans l'onglet Arène de la Boutique de l'aventurier",
       "es": "Moneda exclusiva obtenible en la Arena.\\nIntercambiable por ítems en la pestaña Arena de la Tienda del Aventurero."
     },
-    "icon": "TI_Item_PVP_Point",
+    "icon": "TI_Item_PVP_Medal",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -30979,7 +30979,7 @@
       "fr": "Il s'agit d'une monnaie exclusive qui s'obtient dans l'Arène en temps réel.\\nVous pouvez l'échanger contre divers objets dans l'onglet Arène en temps réel de la Boutique de l'aventurier",
       "es": "Esta es una moneda exclusiva que se obtiene en la Arena en Tiempo Real.\\nPuede intercambiarla por varios objetos en la pestaña de Arena en Tiempo Real de la Tienda del Aventurero"
     },
-    "icon": "",
+    "icon": "TI_LivePvp_Coin",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -31256,7 +31256,7 @@
       "fr": "Cette monnaie s'obtient en terminant la Tour Céleste après reçu la récomp. de première victoire. Elle permet d'acheter des objets dans la boutique de la Tour Céleste",
       "es": "Moneda obtenida al limpiar la Torre Skyward por primera vez. Úsala en la Tienda de la Torre Skyward."
     },
-    "icon": "",
+    "icon": "TI_Item_Tower_Coin_01",
     "grade": "normal",
     "type": "goods",
     "star": 0
@@ -31279,7 +31279,7 @@
       "fr": "Un jeton obtenu en vainquant le boss mondial.",
       "es": "Ficha obtenida al derrotar al Jefe Mundial."
     },
-    "icon": "",
+    "icon": "TI_Item_World_Boss",
     "grade": "normal",
     "type": "goods",
     "star": 0
