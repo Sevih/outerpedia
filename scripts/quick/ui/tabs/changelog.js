@@ -628,15 +628,6 @@ $('j-list').oninput = $('j-list').onchange = (e) => {
   touched(r, li);
 };
 
-$('j-list').onkeydown = (e) => {
-  // Entrée dans le lien d'un perso prend la première suggestion.
-  if (e.key !== 'Enter' || e.target.dataset?.f !== 'linkValue' || e.isComposing) return;
-  const hit = e.target.parentElement.querySelector('.results [data-slug]');
-  if (!hit) return;
-  e.preventDefault();
-  hit.click();
-};
-
 $('j-list').onclick = (e) => {
   const r = rowOf(e.target);
   if (!r) return;
@@ -850,18 +841,8 @@ $('j-form').addEventListener('focusin', (e) => {
 });
 $('j-form').onkeydown = (e) => {
   if (e.key !== 'Enter' || e.isComposing || !form) return;
-  // Entrée : la première suggestion du roster, ou l'entrée posée. Dans le
-  // champ Guide, la première suggestion tant qu'il y en a, puis l'entrée posée.
-  const guide = e.target.hasAttribute('data-guide')
-    ? $('j-form').querySelector('.results:not([hidden]) [data-g]')
-    : null;
-  if (e.target.hasAttribute('data-pick')) {
-    e.preventDefault();
-    $('j-form').querySelector('.results [data-id]')?.click();
-  } else if (guide) {
-    e.preventDefault();
-    guide.click();
-  } else if (e.target.dataset?.v && e.target.tagName === 'INPUT') {
+  // Liste ouverte, Entrée prend une suggestion (lib.js) ; sinon elle pose l'entrée.
+  if (e.target.dataset?.v && e.target.tagName === 'INPUT') {
     e.preventDefault();
     poseForm();
   }

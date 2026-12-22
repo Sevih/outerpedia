@@ -205,4 +205,43 @@ describe('hold — toute section qui enregistre se fige pendant l’envoi', () =
     const sent = code.slice(code.search(/-save'\)\.classList\.add\('busy'\)/));
     expect(sent).toMatch(/const release = hold\('[a-z]+'\);[^]*finally \{[^}]*release\(\);/);
   });
+
+  it('la recherche au clavier : ↓ parcourt, Échap ferme, Entrée prend le premier ou le choisi', async () => {
+    const page = await coupons(() => ({ ok: true, log: ['fait'], etag: 'e2' }));
+    const press = (key: string) => {
+      const e = new page.window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+      page.el('c-reward').dispatchEvent(e as unknown as Event);
+      return e.defaultPrevented;
+    };
+    const on = () => page.el('c-results').querySelector('.on')?.textContent;
+    // Liste fermée : la touche garde son sens.
+    expect(press('Enter')).toBe(false);
+
+    await page.search('gold');
+    expect(press('Enter')).toBe(true);
+    expect(page.el('c-reward').value).toBe('Gold');
+    expect(page.el('c-results').hidden).toBe(true);
+
+    await page.search('gold');
+    press('ArrowDown');
+    press('ArrowDown');
+    expect(on()).toBe('Gold Chest');
+    expect(page.el('c-reward').getAttribute('aria-activedescendant')).toBe('picker-on');
+    press('ArrowDown');
+    expect(on()).toBe('Gold');
+    press('ArrowUp');
+    press('Enter');
+    expect(page.el('c-reward').value).toBe('Gold Chest');
+
+    await page.search('gold');
+    press('Escape');
+    expect(page.el('c-results').hidden).toBe(true);
+  });
+
+  it('l’issue d’un geste est dite aux lecteurs d’écran, l’échec comme tel', async () => {
+    const page = await coupons(refused);
+    await page.add('new');
+    expect(page.el('journal-say').getAttribute('role')).toBe('status');
+    expect(page.el('journal-say').textContent).toBe('Échec : NEW : fin avant début.');
+  });
 });

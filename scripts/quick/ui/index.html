@@ -81,6 +81,8 @@
          absente au repos. `log()` (`lib.js`) pose son état : UNE ligne tant
          que l'opération court et quand elle passe (un clic la déplie), tout le
          journal (`#log`) et « Copier » quand elle échoue. -->
+    <!-- L'issue d'un geste, dite aux lecteurs d'écran (`log`, lib.js). -->
+    <p class="sr-only" id="journal-say" role="status"></p>
     <aside class="journal" id="journal" data-state="idle" aria-label="Journal" hidden>
       <div class="journal-in">
         <button class="journal-bar" id="journal-toggle" aria-expanded="false" aria-controls="log">

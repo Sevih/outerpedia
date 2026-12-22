@@ -76,10 +76,11 @@ let seq = 0;
 $('c-reward').oninput = async () => {
   const q = $('c-reward').value.trim();
   chosen = null;
-  if (q.length < 2) return ($('c-results').hidden = true);
   // Une frappe rapide lance plusieurs requêtes : seule la DERNIÈRE compte,
-  // sinon une réponse en retard réaffiche la recherche précédente.
+  // sinon une réponse en retard réaffiche la recherche précédente (champ vidé
+  // compris).
   const mine = ++seq;
+  if (q.length < 2) return ($('c-results').hidden = true);
   const { hits } = await (await fetch(`/api/rewards?q=${encodeURIComponent(q)}`)).json();
   if (mine !== seq) return;
   $('c-results').innerHTML = hits

@@ -213,6 +213,9 @@ même `.form`, jamais poussé à l'autre bout. `.grow` prend la place qui reste
 <div class="actions"><button class="btn primary">Ajouter le code</button></div>
 ```
 
+Un choix de `.results` est un `<div>` qui se clique. Le clavier (↑ ↓ Entrée Échap) est posé par `lib.js` pour toute
+`.picker` : un onglet n'a rien à écrire.
+
 `input`, `select` (chevron dessiné, même hauteur que l'input : 34 px),
 `textarea` (84 px, redimensionnable) partagent le fond `surface-base`, le bord
 `--line`, le focus `--ring`. `.check` : une case et son libellé sur la ligne

@@ -249,10 +249,53 @@ export const log = (lines, ok, doing) => {
   $('journal-dot').className = `dot ${state === 'idle' ? '' : state}`;
   $('journal-copy').hidden = state !== 'ko';
   journalOpen(state === 'ko');
+  // Toujours présente et jamais masquée, sinon un lecteur d'écran ne dit rien.
+  // L'issue seulement : les étapes d'une longue commande couvriraient tout.
+  const last = shown[shown.length - 1] ?? '';
+  $('journal-say').textContent = done ? (ok ? last : `Échec : ${last}`) : '';
   $('log').scrollTop = $('log').scrollHeight;
   // On a pu défiler (Gear reco, Discord) : `nearest` ne bouge rien s'il se voit.
   if (done) journal.scrollIntoView({ block: 'nearest' });
 };
+
+/**
+ * Le clavier des listes de suggestions (`.picker` > champ + `.results`), pour
+ * tous les onglets : ↑ ↓ parcourent, Entrée prend le choix (le premier si rien
+ * n'est parcouru), Échap ferme. La liste reste celle de l'onglet, dessinée à la
+ * frappe : prendre un choix, c'est le cliquer. Écouté avant l'onglet
+ * (`capture`) : liste ouverte, Entrée n'y fait rien d'autre.
+ */
+document.addEventListener(
+  'keydown',
+  (e) => {
+    if (e.isComposing || !['ArrowDown', 'ArrowUp', 'Enter', 'Escape'].includes(e.key)) return;
+    if (e.target.tagName !== 'INPUT') return;
+    const box = e.target.closest('.picker')?.querySelector('.results');
+    if (!box || box.hidden) return;
+    const hits = [...box.children].filter((c) => c.tagName === 'DIV');
+    const at = hits.findIndex((h) => h.classList.contains('on'));
+    if (e.key === 'Escape') box.hidden = true;
+    else if (!hits.length) return;
+    else if (e.key === 'Enter') hits[Math.max(at, 0)].click();
+    else {
+      const step = e.key === 'ArrowDown' ? at + 1 : (at < 0 ? hits.length : at) - 1;
+      const next = hits[(step + hits.length) % hits.length];
+      box.setAttribute('role', 'listbox');
+      for (const h of hits) {
+        h.classList.toggle('on', h === next);
+        h.setAttribute('role', 'option');
+        h.setAttribute('aria-selected', String(h === next));
+        h.removeAttribute('id');
+      }
+      next.id = 'picker-on';
+      e.target.setAttribute('aria-activedescendant', next.id);
+      next.scrollIntoView({ block: 'nearest' });
+    }
+    e.preventDefault();
+    e.stopPropagation();
+  },
+  true,
+);
 
 let copyTimer;
 

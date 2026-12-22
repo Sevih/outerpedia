@@ -837,7 +837,8 @@ describe('log — le journal en haut de la page', () => {
    */
   async function journal(clipboard: unknown = { writeText: vi.fn(() => Promise.resolve()) }) {
     const { document } = openWindow();
-    document.body.innerHTML = /<aside class="journal"[\s\S]*?<\/aside>/.exec(shell())?.[0] ?? '';
+    document.body.innerHTML =
+      /<p class="sr-only" id="journal-say"[\s\S]*?<\/aside>/.exec(shell())?.[0] ?? '';
     vi.stubGlobal('document', document);
     vi.stubGlobal('navigator', { clipboard });
     const lib = (await import(/* @vite-ignore */ resolve(UI, 'lib.js'))) as Lib;

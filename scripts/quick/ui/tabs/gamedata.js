@@ -126,13 +126,6 @@ $('t-pick').onfocus = () => {
   $('t-pick').select();
   suggest();
 };
-$('t-pick').onkeydown = (e) => {
-  if (e.key === 'Escape') $('t-results').hidden = true;
-  // Entrée prend la première suggestion.
-  if (e.key !== 'Enter' || e.isComposing) return;
-  e.preventDefault();
-  $('t-results').querySelector('[data-id]')?.click();
-};
 $('t-results').onclick = (e) => {
   const hit = e.target.closest('[data-id]');
   if (!hit) return;

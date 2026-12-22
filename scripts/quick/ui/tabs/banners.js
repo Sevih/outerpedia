@@ -298,13 +298,6 @@ $('b-list').oninput = (e) => {
   refreshBar();
 };
 
-$('b-list').onkeydown = (e) => {
-  // Entrée dans la recherche prend la première suggestion.
-  if (e.key !== 'Enter' || !e.target.hasAttribute('data-pick') || e.isComposing) return;
-  e.preventDefault();
-  e.target.parentElement.querySelector('.results [data-id]')?.click();
-};
-
 $('b-list').onclick = (e) => {
   const row = rowOf(e.target);
   if (!row) return;

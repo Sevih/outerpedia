@@ -431,6 +431,17 @@ textarea {
   flex-wrap: wrap;
 }
 
+/* Lu par les lecteurs d'écran, absent de l'écran. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* La recherche avec sa liste de résultats, posée sous le champ. */
 .picker {
   position: relative;
@@ -465,7 +476,8 @@ textarea {
   cursor: pointer;
   white-space: nowrap;
 }
-.results div:hover {
+.results div:hover,
+.results div.on {
   background: var(--surface-overlay);
 }
 
