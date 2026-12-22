@@ -95,6 +95,6 @@ Descriptions, mêmes remplacements, avec l'article en français :
 
 - `WorldBossInfo.tsx` (site, 99210cca) : en jp, 合同チャレンジ → 共同作戦.
 - `CONVENTIONS.md` § i18n : règle remplacée dans la même série.
-- `data/curated/characters.json` (saisie de sevih) : « World Boss », « Guild Raid », « Skyward Tower », « Monad Gate »
+- `data/curated/characters.json` (saisie de sevih) : aligné sur son accord (22/12 09:20),
   en fr (lignes 520, 1528, 1546, 5065) ; Guild Raid et World Boss en jp, kr, zh (517 à 519).
 - Gardés en anglais : « Depth » (Porte Monad), Singularity Ascension dans le texte des guides, noms de boss.
