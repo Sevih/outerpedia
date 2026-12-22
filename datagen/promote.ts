@@ -218,6 +218,13 @@ function walk(dir: string, base = dir): string[] {
   return out.sort();
 }
 
+/**
+ * Copies d'essai posées à côté de la proposition (`promote-<hash>/`, gardées pour
+ * les comparer ou les faire valider par un lecteur) : jamais une proposition. Sans
+ * ce filtre, un promote complet les écrivait dans `data/generated/`.
+ */
+const isTrialCopy = (rel: string): boolean => /^promote-[^/]+\//.test(rel);
+
 /** Diff au niveau entité pour un Record<string, …> (sinon comptage brut). */
 function entityDiff(a: unknown, b: unknown): string {
   const isRec = (v: unknown): v is Record<string, unknown> =>
@@ -469,7 +476,7 @@ export async function promote(opts: PromoteOptions = {}): Promise<PromoteResult>
     throw new Error('data/extracted/ absent — lance d’abord `pnpm datagen:build`.');
   }
 
-  let files = walk(src);
+  let files = walk(src).filter((f) => !isTrialCopy(f));
   if (only) {
     const unknown = [...only].filter((f) => !files.includes(f));
     if (unknown.length) {

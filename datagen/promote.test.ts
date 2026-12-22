@@ -812,6 +812,16 @@ describe('promote — orphelins', () => {
   });
 });
 
+describe('promote — copies d’essai', () => {
+  it('ignore `promote-<hash>/`, y compris sans --only', async () => {
+    await put(src, 'items.json', { a: { v: 1 } });
+    await put(src, 'promote-abc123/characters.json', { x: { v: 1 } });
+    await promote({ src, dst, apply: true });
+    expect(existsSync(join(dst, 'items.json'))).toBe(true);
+    expect(existsSync(join(dst, 'promote-abc123'))).toBe(false);
+  });
+});
+
 describe('promote — dry-run et entrées invalides', () => {
   it('sans --apply, ne modifie rien sur disque', async () => {
     await put(src, 'a.json', { x: 2 });
