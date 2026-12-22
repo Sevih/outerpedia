@@ -4479,6 +4479,28 @@
       }
     ]
   },
+  "335001": {
+    "group": "33500",
+    "classLimit": "CCT_ATTACKER",
+    "effect": "UO_MODULE_ATTACKER_01",
+    "level": 1,
+    "grade": 6,
+    "weight": 10000,
+    "buffId": "BID_CHAOS_MODULE_ATTACKER_01_6",
+    "name": "Module Effects",
+    "desc": "Increases Ultimate Skill damage by <color=#0D99DA>25%</color>.",
+    "combatOnly": true,
+    "combatEffects": [
+      {
+        "buffId": "BID_CHAOS_MODULE_ATTACKER_01_6",
+        "type": "BT_DMG",
+        "ap": "OAT_RATE",
+        "v": 250,
+        "target": "ME",
+        "skills": ["S3"]
+      }
+    ]
+  },
   "336011": {
     "group": "33601",
     "classLimit": "CCT_ATTACKER",

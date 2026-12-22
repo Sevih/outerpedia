@@ -51,7 +51,8 @@
  * `chaos-equipment.json` (ajout 11/12/2026, `schema` inchangé) = la liaison d'une
  * pièce Chaos aux lignes servies par id : `reactors` (grade, `slots` = un groupe
  * d'`ItemOptionTemplet` par emplacement), `reactorGroups` (id, `grade` =
- * `OptionGrade` 1 = la plus forte, `weight`), `modules` (grade, `classLimit`,
+ * `OptionGrade` 1 = la plus forte, `weight` ; aussi les anciens groupes que portent
+ * les pièces déjà possédées, hors de tout `slots`), `modules` (grade, `classLimit`,
  * `group` de `chaos-module-options.json`), `prisms` (sous-option d'Astral Prism →
  * objet, élément `CET_*`, buff), cf. `chaosEquipmentOf`. Même ajout dans
  * `buffs.json` : les bonus d'élément du Reactor (`BID_CHAOS_REACTOR_ELEMENT_*`)
@@ -765,6 +766,9 @@ export interface SolverFiles {
   version: { schema: number; resVersion: string; hash: string; builtAt: string };
 }
 
+/** Groupes fixes du Reactor Starter 300003 jusqu'au patch du 22/12/2026, toujours en table. */
+const RETIRED_REACTOR_GROUPS = ['30000', '30100', '30200'];
+
 export function buildSolver(inputs: {
   setsView: SolverSetsView;
   /** Version des tables du jeu (`buildGameVersion()`) — pas de version.json sans elle. */
@@ -1235,10 +1239,24 @@ export function buildSolver(inputs: {
     for (const it of items)
       if (it.ItemSubType === 'ITS_EQUIP_CHAOS_MODULE' && it.SpecialOptionGroupID)
         classOfGroup.set(it.SpecialOptionGroupID, it.ClassLimit ?? 'CCT_NONE');
+    // Une option qu'aucun Module ne tire plus reste servie : les pièces déjà possédées
+    // la portent encore (335001, Starter 310005 d'avant le patch du 22/12/2026). Sa
+    // classe est celle des options tirées du même effet.
+    const effectOf = (s: Row): string => String(s.DescID ?? '').replace(/_\d+$/, '');
+    const classOfEffect = new Map<string, string>();
+    for (const s of rows) {
+      const cls = classOfGroup.get(s.GroupID ?? '');
+      if (cls) classOfEffect.set(effectOf(s), cls);
+    }
     const out: Record<string, unknown> = {};
     for (const s of rows) {
-      const classLimit = classOfGroup.get(s.GroupID ?? '');
-      if (!classLimit) continue;
+      let classLimit = classOfGroup.get(s.GroupID ?? '');
+      if (!classLimit) {
+        if (!s.BuffID?.startsWith('BID_CHAOS_MODULE_')) continue;
+        classLimit = classOfEffect.get(effectOf(s));
+        if (!classLimit)
+          throw new Error(`solver : option de Chaos Module ${s.ID} plus tirée, classe inconnue`);
+      }
       const buff = s.BuffID ? buffByID.get(s.BuffID) : undefined;
       if (s.OptionType !== 'IOT_BUFF' || !s.BuffID || !buff)
         throw new Error(`solver : option de Chaos Module ${s.ID} sans buff résolu`);
@@ -1246,7 +1264,7 @@ export function buildSolver(inputs: {
       out[s.ID] = {
         group: s.GroupID,
         classLimit,
-        effect: String(s.DescID ?? '').replace(/_\d+$/, ''),
+        effect: effectOf(s),
         level: Number(s.Level),
         grade,
         weight: Number(s.Rate),
@@ -1297,6 +1315,8 @@ export function buildSolver(inputs: {
         };
     }
     const wanted = new Set(Object.values(reactors).flatMap((r) => r.slots));
+    // Servis sans être dans un `slots` : le rang des lignes des pièces déjà possédées.
+    for (const g of RETIRED_REACTOR_GROUPS) wanted.add(g);
     const reactorGroups: Record<string, { id: string; grade: number; weight: number }[]> = {};
     for (const o of optionRows)
       if (wanted.has(o.GroupID ?? ''))

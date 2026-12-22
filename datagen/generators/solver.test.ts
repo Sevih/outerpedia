@@ -1727,6 +1727,15 @@ describe.skipIf(!existsSync(resolve('data/generated/solver/chaos-equipment.json'
       }
     });
 
+    it('pièces Starter d’avant le 22/12/2026 : options retirées du tirage toujours servies', () => {
+      const chaos = load();
+      const opts = read<Record<string, { classLimit: string }>>('chaos-module-options.json');
+      expect(opts['335001']?.classLimit).toBe('CCT_ATTACKER');
+      expect(
+        ['30000', '30100', '30200'].map((g) => chaos.reactorGroups[g]?.map((l) => l.id)),
+      ).toEqual([['300000'], ['301000'], ['302000']]);
+    });
+
     it('Module : grade (OptionGrade, rang affiché), entier de 1 (SSS) à 10 (E) sur chaque option', () => {
       const opts = read<Record<string, { grade: number }>>('chaos-module-options.json');
       for (const [id, o] of Object.entries(opts)) {
