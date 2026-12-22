@@ -40,7 +40,7 @@ export const WORLD_BOSS_POINTS: readonly (LocalizedText & { en: string })[] = [
   },
   {
     en: "The fight is limited to 15 turns, but only the boss's turns count. In other modes with a turn limit (40 in Dimensional Singularity and Chaos Rift, 20 in Guild Raid and Joint Challenge), every turn one of your heroes takes counts. Here, your heroes' turns are free: Speed and Priority gains let you act more often before the fight ends, and lowering the boss's Priority makes the fight last longer.",
-    jp: '戦闘は15ターンまでですが、数えられるのはボスのターンだけです。ターン制限のあるほかのコンテンツ（次元特異点とカオスリフトは40、ギルド連合戦と合同チャレンジは20）では、味方のヒーローが行動するたびに1ターンと数えられます。ワールドボスでは味方のターンは数えられないため、スピードや行動ゲージの増加で戦闘終了までの行動回数が増え、ボスの行動ゲージを減少させると戦闘が長く続きます。',
+    jp: '戦闘は15ターンまでですが、数えられるのはボスのターンだけです。ターン制限のあるほかのコンテンツ（次元特異点とカオスリフトは40、ギルド連合戦と共同作戦は20）では、味方のヒーローが行動するたびに1ターンと数えられます。ワールドボスでは味方のターンは数えられないため、スピードや行動ゲージの増加で戦闘終了までの行動回数が増え、ボスの行動ゲージを減少させると戦闘が長く続きます。',
     kr: '전투는 15턴으로 제한되지만, 보스의 턴만 계산됩니다. 턴 제한이 있는 다른 콘텐츠(차원 특이점과 카오스 리프트 40턴, 길드 연합전과 합동 챌린지 20턴)에서는 아군 영웅이 행동할 때마다 1턴으로 계산됩니다. 월드 보스에서는 아군의 턴이 계산되지 않으므로, 속도와 행동 게이지 증가로 전투가 끝나기 전에 더 자주 행동할 수 있고, 보스의 행동 게이지를 감소시키면 전투가 더 오래 지속됩니다.',
     zh: '战斗上限为15回合，但只计算首领的回合。其他有回合限制的内容（次元奇点和混沌裂隙为40，公会联合战和联合挑战为20）中，我方英雄每行动一次就计为1回合。而在世界首领中，我方回合不计入：提高速度和行动值可在战斗结束前行动更多次，降低首领的行动值则能让战斗持续更久。',
     fr: "Le combat est limité à 15 tours, mais seuls les tours du boss comptent. Dans les autres modes à tours limités (40 en Singularité dimensionnelle et Faille du chaos, 20 en Raid de guilde et Défi commun), chaque tour d'un de vos héros compte. Ici, les tours de vos héros sont gratuits : la vitesse et les gains de Priorité vous font agir plus souvent avant la fin du combat, et baisser la Priorité du boss fait durer le combat plus longtemps.",

@@ -367,6 +367,14 @@ describe('guideCategoryTitle — gabarit des pages de catégorie', () => {
     expect(guideCategoryTitle('Otras Guías', makeT(LOCALES.es))).toBe('Otras Guías — Outerplane');
   });
 
+  // Noms officiels trop longs pour le nom du site : il saute, comme pour tout
+  // titre qui déborde (« Projet d'extermination Irregular », 22/12).
+  const WITHOUT_SITE_NAME = new Set([
+    'fr irregular-extermination',
+    'es irregular-extermination',
+    'jp irregular-extermination',
+  ]);
+
   it.each(LANGS)(
     '%s : chaque catégorie tient entre 30 et TITLE_MAX_LENGTH de large, nom du site compris',
     (lang) => {
@@ -380,7 +388,9 @@ describe('guideCategoryTitle — gabarit des pages de catégorie', () => {
           title,
           description: 'D',
         }).openGraph?.title as string;
-        expect(served, `${lang} ${slug}`).toBe(`${title} | Outerpedia`);
+        expect(served, `${lang} ${slug}`).toBe(
+          WITHOUT_SITE_NAME.has(`${lang} ${slug}`) ? title : `${title} | Outerpedia`,
+        );
         expect(displayWidth(served), `${lang} ${slug} : ${served}`).toBeGreaterThanOrEqual(30);
         expect(displayWidth(served), `${lang} ${slug} : ${served}`).toBeLessThanOrEqual(
           TITLE_MAX_LENGTH,
