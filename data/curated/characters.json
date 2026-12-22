@@ -4028,6 +4028,7 @@
     "rank": "D",
     "rankPvp": "C",
     "role": "dps",
+    "tags": ["free"],
     "skillPriority": {
       "first": 2,
       "second": 3,
@@ -4159,6 +4160,7 @@
     "rank": "S",
     "rankPvp": "C",
     "role": "support",
+    "tags": ["free"],
     "skillPriority": {
       "first": 1,
       "second": 2,
@@ -4226,6 +4228,7 @@
     "rank": "A",
     "rankPvp": "B",
     "role": "sustain",
+    "tags": ["free"],
     "skillPriority": {
       "first": 3,
       "second": 2,
@@ -5086,7 +5089,6 @@
     "rank": "S",
     "rankPvp": "B",
     "role": "dps",
-    "tags": ["free"],
     "skillPriority": {
       "first": 3,
       "second": 2,
