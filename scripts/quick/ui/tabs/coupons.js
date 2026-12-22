@@ -1,5 +1,5 @@
 // Onglet « Codes promo ».
-import { $, getJson, itemIcon, log, post, sections, state, stateLoaded } from '../lib.js';
+import { $, getJson, hold, itemIcon, log, post, sections, state, stateLoaded } from '../lib.js';
 
 let pending = []; // récompenses du code en cours de saisie
 
@@ -108,11 +108,13 @@ $('c-add-reward').onclick = () => {
  */
 async function save(list) {
   $('c-add').disabled = true;
+  const release = hold('coupons');
   const data = await post('/api/coupons', { list, etag: state.couponsEtag });
   if (data.etag) {
     state.coupons = list;
     state.couponsEtag = data.etag;
   } else await reread();
+  release();
   $('c-add').disabled = !state.couponsEtag;
   renderCoupons();
   return Boolean(data.etag);

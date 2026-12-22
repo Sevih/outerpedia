@@ -1,7 +1,7 @@
 // Onglet « Effets » : le catalogue des effets (paires buff ↔ debuff, orphelins)
 // et l'entrée curée de chacun — nom, description, icône, nature, famille, clés,
 // masquage, note — ou la création d'un effet sans texte en jeu.
-import { $, esc, getJson, log, post, sections, state, stateLoaded } from '../lib.js';
+import { $, esc, getJson, hold, log, post, sections, state, stateLoaded } from '../lib.js';
 import { effectTile } from '../gear-view.mjs';
 
 let fx = {
@@ -534,6 +534,7 @@ $('x-save').onclick = async () => {
   }));
   $('x-save').disabled = $('x-reset').disabled = true;
   $('x-save').classList.add('busy');
+  const release = hold('effects');
   log([], undefined, 'envoi des effets au serveur');
   try {
     const r = await post('/api/effects', { changes });
@@ -548,6 +549,7 @@ $('x-save').onclick = async () => {
     if (matches) await runSearch();
   } finally {
     $('x-save').classList.remove('busy');
+    release();
     renderEffects();
   }
 };

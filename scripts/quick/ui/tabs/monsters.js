@@ -6,7 +6,7 @@
 // savebar, un enregistrement, un commit. Les stats, l'intégration et les
 // versions d'un monstre sont sur sa fiche de la section « Extraction » :
 // l'en-tête y mène.
-import { $, esc, getJson, log, post, sections, state, stateLoaded } from '../lib.js';
+import { $, esc, getJson, hold, log, post, sections, state, stateLoaded } from '../lib.js';
 import { effectTile, gameText } from '../gear-view.mjs';
 import { heroFilters, openHeroPicker } from '../hero-picker.mjs';
 
@@ -607,6 +607,7 @@ $('m-save').onclick = async () => {
 
   $('m-save').disabled = $('m-reset').disabled = true;
   $('m-save').classList.add('busy');
+  const release = hold('monsters');
   log([], undefined, 'envoi du kit au serveur');
   try {
     const r = await post('/api/monsters', {
@@ -630,6 +631,7 @@ $('m-save').onclick = async () => {
     log([`Enregistrement interrompu : ${e}`], false);
   } finally {
     $('m-save').classList.remove('busy');
+    release();
     render();
   }
 };

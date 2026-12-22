@@ -4,7 +4,7 @@
  * sur R2, un refus ne doit rien coûter à la saisie ni montrer un code qui n'y
  * est pas.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Window } from 'happy-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -62,7 +62,7 @@ async function coupons(saved: (list: Code[], etag: string) => unknown) {
     if (path === '/api/coupons') {
       const body = JSON.parse(init?.body ?? '{}') as { list: Code[]; etag: string };
       sent.push(body);
-      return answer(saved(body.list, body.etag));
+      return answer(await saved(body.list, body.etag));
     }
     if (path.startsWith('/api/rewards'))
       return answer({
@@ -170,6 +170,16 @@ describe('Codes promo — la page, sur le vrai markup', () => {
     expect(page.codes()).toHaveLength(3);
   });
 
+  it('la section est figée pendant l’envoi, rendue après — rien ne s’y tape qui serait effacé', async () => {
+    let answer = (_: unknown) => {};
+    const page = await coupons(() => new Promise((done) => (answer = done)));
+    await page.add('new');
+    expect(page.el('tab-coupons').hasAttribute('inert')).toBe(true);
+    answer({ ok: true, log: ['fait'], etag: 'e2' });
+    await page.settle();
+    expect(page.el('tab-coupons').hasAttribute('inert')).toBe(false);
+  });
+
   it('un ✕ refusé laisse la ligne ; R2 écrit mais commit raté : la ligne part', async () => {
     const kept = await coupons(refused);
     await kept.remove('OLD');
@@ -177,5 +187,18 @@ describe('Codes promo — la page, sur le vrai markup', () => {
     const gone = await coupons(() => ({ ok: false, log: ['git a échoué'], etag: 'e2' }));
     await gone.remove('OLD');
     expect(gone.codes()).toEqual([]);
+  });
+});
+
+describe('hold — toute section qui enregistre se fige pendant l’envoi', () => {
+  const saving = readdirSync(resolve(UI, 'tabs'))
+    .filter((f) => f.endsWith('.js'))
+    .map((f) => [f, readFileSync(resolve(UI, 'tabs', f), 'utf8')] as const)
+    .filter(([, code]) => /-save'\)\.classList\.add\('busy'\)/.test(code));
+
+  it('onze onglets enregistrent par une barre', () => expect(saving).toHaveLength(11));
+  it.each(saving)('%s', (_file, code) => {
+    const sent = code.slice(code.search(/-save'\)\.classList\.add\('busy'\)/));
+    expect(sent).toMatch(/const release = hold\('[a-z]+'\);[^]*finally \{[^}]*release\(\);/);
   });
 });

@@ -1,5 +1,16 @@
 // Onglet « Noms » : le nom court d'affichage et les alias de recherche.
-import { $, esc, getJson, heroRoster, log, post, sections, state, stateLoaded } from '../lib.js';
+import {
+  $,
+  esc,
+  getJson,
+  heroRoster,
+  hold,
+  log,
+  post,
+  sections,
+  state,
+  stateLoaded,
+} from '../lib.js';
 import { heroTile } from '../hero-tile.mjs';
 
 let names = { rows: [], langs: [], width: 80 };
@@ -386,6 +397,7 @@ $('n-save').onclick = async () => {
   });
   $('n-save').disabled = $('n-reset').disabled = true;
   $('n-save').classList.add('busy');
+  const release = hold('names');
   log([], undefined, 'envoi des noms au serveur');
   try {
     const r = await post('/api/names', { changes });
@@ -398,6 +410,7 @@ $('n-save').onclick = async () => {
     for (const id of [...(r.saved ?? []), ...refused]) edits.delete(id);
   } finally {
     $('n-save').classList.remove('busy');
+    release();
     renderNames();
   }
 };

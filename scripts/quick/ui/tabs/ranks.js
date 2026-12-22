@@ -1,5 +1,5 @@
 // Onglet « Rangs ».
-import { $, esc, getJson, log, post, sections, state, stateLoaded } from '../lib.js';
+import { $, esc, getJson, hold, log, post, sections, state, stateLoaded } from '../lib.js';
 import { heroTile } from '../hero-tile.mjs';
 
 let ranks = { rows: [], tiers: [], eeTiers: [], roles: [], steps: [] };
@@ -281,6 +281,7 @@ $('r-save').onclick = async () => {
   if (!edits.size) return;
   $('r-save').disabled = $('r-reset').disabled = true;
   $('r-save').classList.add('busy');
+  const release = hold('ranks');
   log([], undefined, 'envoi des rangs au serveur');
   try {
     const r = await post('/api/ranks', { changes: [...edits.values()] });
@@ -297,6 +298,7 @@ $('r-save').onclick = async () => {
     }
   } finally {
     $('r-save').classList.remove('busy');
+    release();
     renderRanks();
   }
 };

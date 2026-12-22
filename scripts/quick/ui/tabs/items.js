@@ -2,7 +2,7 @@
 // boîtes, monnaies, costumes, créations — pas l'équipement) et l'entrée curée
 // de chacun — nom, description, icône, masquage, note — ou la création d'un
 // item que les tables du jeu ne nomment pas.
-import { $, esc, getJson, log, post, sections, state, stateLoaded } from '../lib.js';
+import { $, esc, getJson, hold, log, post, sections, state, stateLoaded } from '../lib.js';
 import { itemTile } from '../gear-view.mjs';
 
 let it = {
@@ -597,6 +597,7 @@ $('i-save').onclick = async () => {
   }));
   $('i-save').disabled = $('i-reset').disabled = true;
   $('i-save').classList.add('busy');
+  const release = hold('items');
   log([], undefined, 'envoi des items au serveur');
   try {
     const r = await post('/api/items', { changes });
@@ -612,6 +613,7 @@ $('i-save').onclick = async () => {
     if (matches) await runSearch();
   } finally {
     $('i-save').classList.remove('busy');
+    release();
     renderItems();
   }
 };

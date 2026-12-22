@@ -434,6 +434,17 @@ export async function post(path, payload, onStep) {
   return data;
 }
 
+/**
+ * Fige la section `name` le temps d'un enregistrement ; rend de quoi la
+ * relâcher (dans un `finally`). Le disque relu remplace ensuite la saisie : ce
+ * qui se taperait ENTRE l'envoi et cette relecture disparaîtrait sans un mot.
+ */
+export function hold(name) {
+  const section = $(`tab-${name}`);
+  section.setAttribute('inert', '');
+  return () => section.removeAttribute('inert');
+}
+
 // ------------------------------------------------------ « Relancer quick »
 /**
  * « Relancer quick » (`POST /api/restart`, cf. `restart.ts`) : le serveur se

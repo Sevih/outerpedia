@@ -20,6 +20,7 @@ import {
   $,
   esc,
   getJson,
+  hold,
   log,
   post,
   readHeroRoster,
@@ -2251,6 +2252,7 @@ $('c-save').onclick = async () => {
 
   $('c-save').disabled = $('c-reset').disabled = true;
   $('c-save').classList.add('busy');
+  const release = hold('character');
   staleNote($('c-bar'));
   log([], undefined, 'envoi de la fiche au serveur');
   const typedIn = {
@@ -2311,6 +2313,7 @@ $('c-save').onclick = async () => {
     log([`Enregistrement interrompu : ${e}`], false);
   } finally {
     $('c-save').classList.remove('busy');
+    release();
     render();
   }
 };

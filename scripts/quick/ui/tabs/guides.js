@@ -17,7 +17,18 @@
 // la chaîne officielle ou par URL (`video-add.js`). Une savebar, un enregistrement, un
 // commit : tout le guide part en un geste (`saveGuideDraft` réécrit toutes les
 // versions), le `meta.json` re-daté avec lui.
-import { $, esc, getJson, log, post, sections, staleNote, state, stateLoaded } from '../lib.js';
+import {
+  $,
+  esc,
+  getJson,
+  hold,
+  log,
+  post,
+  sections,
+  staleNote,
+  state,
+  stateLoaded,
+} from '../lib.js';
 import { noteHtml } from '../gear-view.mjs';
 import { guideFight } from '../guide-fight.mjs';
 import { heroFilters, openHeroPicker } from '../hero-picker.mjs';
@@ -3960,6 +3971,7 @@ $('gd-save').onclick = async () => {
   const { category, slug } = sheet.guide;
   $('gd-save').disabled = $('gd-reset').disabled = true;
   $('gd-save').classList.add('busy');
+  const release = hold('guides');
   staleNote($('gd-bar'));
   log([], undefined, 'envoi du guide au serveur');
   try {
@@ -3987,6 +3999,7 @@ $('gd-save').onclick = async () => {
     log([`Enregistrement interrompu : ${e}`], false);
   } finally {
     $('gd-save').classList.remove('busy');
+    release();
     render();
   }
 };

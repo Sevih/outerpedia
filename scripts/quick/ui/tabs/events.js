@@ -11,7 +11,18 @@
 // validée, écrite, publiée sur R2 — le site la lit au runtime, l'événement
 // paraît SANS déploiement —, puis UN commit. Le statut se lit à l'instant du
 // SERVEUR (`now` de l'état), jamais à l'horloge du navigateur.
-import { $, esc, getJson, log, post, sections, staleNote, state, stateLoaded } from '../lib.js';
+import {
+  $,
+  esc,
+  getJson,
+  hold,
+  log,
+  post,
+  sections,
+  staleNote,
+  state,
+  stateLoaded,
+} from '../lib.js';
 import { noteHtml } from '../gear-view.mjs';
 
 /** Les sous-onglets d'un événement — ceux où un refus du store se pose. */
@@ -1095,6 +1106,7 @@ $('ev-save').onclick = async () => {
   const reopen = open?.e.slug?.trim() || undefined;
   $('ev-save').disabled = $('ev-reset').disabled = true;
   $('ev-save').classList.add('busy');
+  const release = hold('events');
   staleNote($('ev-bar'));
   log([], undefined, 'envoi des événements au serveur');
   try {
@@ -1116,6 +1128,7 @@ $('ev-save').onclick = async () => {
     log([`Enregistrement interrompu : ${e}`], false);
   } finally {
     $('ev-save').classList.remove('busy');
+    release();
     render();
   }
 };

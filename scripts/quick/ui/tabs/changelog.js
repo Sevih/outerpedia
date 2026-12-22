@@ -6,6 +6,7 @@ import {
   esc,
   getJson,
   heroRoster,
+  hold,
   log,
   post,
   sections,
@@ -915,6 +916,7 @@ $('j-save').onclick = async () => {
   const moved = [...rows.filter(changed).map((r) => titleOf(toEntry(r))), ...removed.map(titleOf)];
   $('j-save').disabled = $('j-reset').disabled = true;
   $('j-save').classList.add('busy');
+  const release = hold('changelog');
   staleNote(bar);
   log([], undefined, 'envoi du journal au serveur');
   try {
@@ -942,6 +944,7 @@ $('j-save').onclick = async () => {
     log([`Enregistrement du journal interrompu : ${e}`], false);
   } finally {
     $('j-save').classList.remove('busy');
+    release();
     render();
   }
 };

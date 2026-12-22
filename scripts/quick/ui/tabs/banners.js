@@ -5,6 +5,7 @@ import {
   esc,
   getJson,
   heroRoster,
+  hold,
   log,
   post,
   sections,
@@ -371,6 +372,7 @@ $('b-save').onclick = async () => {
   const moved = [...rows.filter(changed).map((r) => r.name), ...removed.map((b) => b.name)];
   $('b-save').disabled = $('b-reset').disabled = true;
   $('b-save').classList.add('busy');
+  const release = hold('banners');
   staleNote(bar);
   log([], undefined, 'envoi des bannières au serveur');
   try {
@@ -400,6 +402,7 @@ $('b-save').onclick = async () => {
     log([`Enregistrement des bannières interrompu : ${e}`], false);
   } finally {
     $('b-save').classList.remove('busy');
+    release();
     render();
   }
 };
