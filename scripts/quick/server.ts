@@ -171,7 +171,8 @@ import {
   type NotePost,
 } from './discord';
 import { COMIC_LANGS } from '@datagen/generators/comics';
-import { QUICK_HOST, isAllowedOrigin, isAllowedRemote, parsePeers } from './lan';
+import { gate } from './gate';
+import { QUICK_HOST, parsePeers } from './lan';
 import {
   busyError,
   busyRefusal,
@@ -223,7 +224,7 @@ const PORT = Number(process.env.QUICK_PORT ?? 4747);
 /**
  * Les postes de dev (`DEV_PEERS`, cf. scripts/dev-caddy.mjs). Déclarés, quick
  * écoute sur le réseau pour que le Caddy de l'autre PC le relaie ; sinon il
- * reste sur la boucle locale. Les gardes sont dans `lan.ts`.
+ * reste sur la boucle locale. Les gardes sont dans `lan.ts` et `gate.ts`.
  */
 const PEERS = parsePeers(process.env.DEV_PEERS);
 /** La page : `index.html`, `tabs/<onglet>.html`, et ce que `GET /ui/…` sert. */
@@ -451,9 +452,7 @@ async function requestFor(b: RequestBody) {
   };
 }
 
-async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
-  const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
-
+async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> {
   if (req.method === 'GET' && url.pathname === '/') {
     // Relu et assemblé à chaque requête : éditer l'UI et rafraîchir suffit, pas
     // de redémarrage.
@@ -1496,29 +1495,26 @@ function openBrowser(): void {
 }
 
 const server = createServer((req, res) => {
-  if (!isAllowedRemote(req.socket.remoteAddress, PEERS)) {
-    json(
-      res,
-      { ok: false, log: ['adresse refusée : quick ne répond qu’aux postes de DEV_PEERS'] },
-      403,
-    );
-    return;
-  }
-  if (req.method !== 'GET' && !isAllowedOrigin(req.headers.origin, PORT)) {
-    json(
-      res,
-      { ok: false, log: ['origine refusée : cette requête ne vient pas de la page de quick'] },
-      403,
-    );
+  const gated = gate(
+    { method: req.method, url: req.url, headers: req.headers, remote: req.socket.remoteAddress },
+    { port: PORT, peers: PEERS },
+  );
+  if (!('url' in gated)) {
+    json(res, { ok: false, error: gated.message, log: [gated.message] }, gated.status);
     return;
   }
   // Quick de banc : « Pousser » et « commit des données » refusés avant toute route.
-  const refusal = benchRefusal(req.method, new URL(req.url ?? '/', 'http://quick').pathname);
+  const refusal = benchRefusal(req.method, gated.url.pathname);
   if (refusal) {
     json(res, { ok: false, error: refusal, log: [refusal] }, 403);
     return;
   }
-  route(req, res).catch((e: unknown) => json(res, { ok: false, log: [String(e)] }, 500));
+  route(req, res, gated.url).catch((e: unknown) => {
+    // En-têtes déjà partis : un second `writeHead` lèverait ici, hors de tout
+    // `catch`, et arrêterait quick. On coupe cette réponse-là.
+    if (res.headersSent) res.destroy();
+    else json(res, { ok: false, log: [String(e)] }, 500);
+  });
 });
 
 /** Les refus du port essuyés par un quick relancé. */
