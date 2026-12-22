@@ -86,7 +86,9 @@ const nextConfig: NextConfig = {
   // Dev en mode sous-domaines derrière le Caddy local (Caddyfile.dev) : sans
   // ça, le dev server refuse les requêtes /_next/* arrivant sous un autre
   // Host que localhost. Option DEV uniquement, sans effet en prod.
-  allowedDevOrigins: ['outerpedia.local', '*.outerpedia.local'],
+  // `**.ts.net` : le même serveur vu du téléphone par Tailscale (`*` ne vaut
+  // qu'un segment, l'hôte est `<poste>.<tailnet>.ts.net`).
+  allowedDevOrigins: ['outerpedia.local', '*.outerpedia.local', '**.ts.net'],
 
   pageExtensions,
 
