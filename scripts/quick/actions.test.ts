@@ -134,7 +134,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   CatalogEntry,
@@ -7951,8 +7951,10 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
     sh(cwd, 'config', 'user.email', 'quick@test.invalid');
   };
   /** Écrit `name` dans le dépôt `cwd` (pas indexé : c'est le rôle de `commitPaths`). */
-  const write = (cwd: string, name: string, content: string): void =>
+  const write = (cwd: string, name: string, content: string): void => {
+    mkdirSync(dirname(join(cwd, name)), { recursive: true });
     writeFileSync(join(cwd, name), content);
+  };
 
   /** Un dépôt de travail sur `main`, sans amont. */
   function lone() {
@@ -8185,6 +8187,55 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
     expect(gitState(work)).toEqual({ branch: 'main', ahead: 1, behind: 0 });
     expect((await pushMain(undefined, work)).ok).toBe(true);
     expect(head(bare)).toBe(head(work));
+  });
+
+  it('des notes de patch en attente : leurs images partent AVANT le push ; leur échec l’arrête', async () => {
+    const { work, bare } = repo();
+    const note = (...keys: string[]) =>
+      JSON.stringify({
+        posts: keys.map((k) => ({ content: `<img src="/images/patch-notes/${k}">` })),
+      });
+    const staged = '.assets-staging/images/patch-notes/neuve.webp';
+    write(work, 'data/patch-notes/posts.json', note('neuve.webp', 'connue.webp', 'perdue.webp'));
+    write(work, 'datagen/assets/pushed.json', '{"images/patch-notes/connue.webp":"x"}\n');
+    write(work, staged, 'webp');
+    commitPaths(
+      ['data/patch-notes/posts.json', 'datagen/assets/pushed.json'],
+      'chore(news): notes de patch',
+      undefined,
+      work,
+    );
+    const before = head(bare);
+
+    const down = await pushMain(undefined, work, async () => ({ ok: false, error: 'R2 muet' }));
+    expect(down.ok).toBe(false);
+    expect(down.log.at(-1)).toBe(
+      'images des notes de patch non envoyées, rien n’est poussé : R2 muet',
+    );
+    expect(head(bare)).toBe(before);
+
+    const sent: string[] = [];
+    const out = await pushMain(undefined, work, async () => {
+      sent.push(head(bare));
+      write(
+        work,
+        'datagen/assets/pushed.json',
+        '{"images/patch-notes/connue.webp":"x","images/patch-notes/neuve.webp":"y"}\n',
+      );
+      return { ok: true, error: '' };
+    });
+    expect(sent).toEqual([before]); // rien n'était encore en ligne
+    expect(out).toEqual({
+      ok: true,
+      log: [
+        'attention : 1 image(s) de notes de patch ni sur R2 ni sur ce poste — elles manqueront en ligne.',
+        '1 image(s) de notes de patch sur R2.',
+        'poussé — la CI build et déploie.',
+      ],
+    });
+    // L'état des envois part avec.
+    expect(head(bare)).toBe(head(work));
+    expect(sh(work, 'show', 'HEAD:datagen/assets/pushed.json')).toContain('neuve.webp');
   });
 
   it('sans amont : `ahead` est `null`, le commit passe et rien ne se pousse', async () => {

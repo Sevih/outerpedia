@@ -453,6 +453,7 @@ import { refreshVideoMeta } from '@datagen/video-meta';
 import { COMIC_LANGS, type ComicLang } from '@datagen/generators/comics';
 import { recruitWindows, type RecruitWindow } from '@datagen/generators/recruit';
 import { findSteamInstall, installedResVersion } from '@datagen/extract/steam';
+import { readCuratedJson } from '@datagen/lib/json';
 import { fileStamp, listTableNames, loadTable, tablePath, type Row } from '@datagen/lib/tables';
 import { groupByStem, splitComicName } from './ui/comics-group.mjs';
 
@@ -611,6 +612,27 @@ export function commitPaths(
   return { ok: true, log: j.lines };
 }
 
+const NEWS_PATH = 'data/patch-notes/posts.json';
+const PUSHED_PATH = 'datagen/assets/pushed.json';
+
+/**
+ * Les images de notes de patch que les commits en attente AJOUTENT et que R2 n'a
+ * pas : `getNews` les laisse dans le staging, seul `assets:push` les envoie.
+ * `here` : dans ce staging, donc à envoyer ; `lost` : nulle part sur ce poste.
+ */
+function unsentNewsImages(cwd?: string): { here: string[]; lost: string[] } {
+  const keys = (rev: string): string[] =>
+    gitRaw(['show', `${rev}:${NEWS_PATH}`], cwd).out.match(/images\/patch-notes\/[\w.-]+/g) ?? [];
+  const none = { here: [], lost: [] };
+  if (git(['diff', '--quiet', '@{u}', 'HEAD', '--', NEWS_PATH], cwd).ok) return none;
+  const online = new Set(keys('@{u}'));
+  const root = cwd ?? '.';
+  const sent = readCuratedJson<Record<string, string>>(resolve(root, PUSHED_PATH)) ?? {};
+  const missing = [...new Set(keys('HEAD'))].filter((k) => !online.has(k) && !(k in sent));
+  const local = (k: string): boolean => existsSync(resolve(root, '.assets-staging', k));
+  return { here: missing.filter(local), lost: missing.filter((k) => !local(k)) };
+}
+
 const FETCH_TIMEOUT_MS = 30_000;
 /** Le pre-push joue trois typechecks : une minute d'ordinaire, bien plus sur une machine chargée. */
 const PUSH_TIMEOUT_MS = 10 * 60_000;
@@ -636,10 +658,18 @@ const PULL_FIRST = 'Corriger avec `git pull --rebase` puis « Pousser » de nouv
  * L'amont est donc relu d'abord : le retard se dit avant la minute du typecheck.
  * Injoignable, rien à comparer — c'est le push qui dira ce qui ne va pas.
  *
+ * Les images AVANT le texte : des notes de patch en attente dont les images ne
+ * sont que dans le staging seraient en ligne avec des 404. Elles partent d'abord
+ * (`assets:push`, incrémental), et leur envoi raté arrête le push.
+ *
  * Asynchrone et bornée (`runCommand`) : la page et les autres gestes vivent
  * pendant la minute du typecheck, et un git muet ne tient pas quick indéfiniment.
  */
-export async function pushMain(report?: Report, cwd?: string): Promise<Outcome> {
+export async function pushMain(
+  report?: Report,
+  cwd?: string,
+  sendAssets: ComicsDeps['pushAssets'] = pushAssets,
+): Promise<Outcome> {
   const j = journal(report);
 
   const { branch, ahead } = gitState(cwd);
@@ -658,6 +688,32 @@ export async function pushMain(report?: Report, cwd?: string): Promise<Outcome> 
         PULL_FIRST,
       ],
     };
+
+  const images = unsentNewsImages(cwd);
+  if (images.lost.length)
+    j.done(
+      `attention : ${images.lost.length} image(s) de notes de patch ni sur R2 ni sur ce poste — elles manqueront en ligne.`,
+    );
+  if (images.here.length) {
+    j.doing(`envoi de ${images.here.length} image(s) de notes de patch sur R2`);
+    const push = await sendAssets();
+    if (!push.ok)
+      return {
+        ok: false,
+        log: [
+          ...j.lines,
+          `images des notes de patch non envoyées, rien n’est poussé : ${push.error}`,
+        ],
+      };
+    const commit = commitPaths(
+      [PUSHED_PATH],
+      'chore(assets): images des notes de patch',
+      undefined,
+      cwd,
+    );
+    if (!commit.ok) return { ok: false, log: [...j.lines, ...commit.log] };
+    j.done(`${images.here.length} image(s) de notes de patch sur R2.`);
+  }
 
   const dataOnly = git(['diff', '--name-only', '@{u}..HEAD'], cwd)
     .out.split('\n')
