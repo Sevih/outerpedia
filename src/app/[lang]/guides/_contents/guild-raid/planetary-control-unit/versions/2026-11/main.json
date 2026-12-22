@@ -32,8 +32,8 @@
               {
                 "en": "EE doubles the +150 {S/EFF} geas so you only need around 218 {S/EFF}, easily achieved by glove slot alone",
                 "jp": "EEがギアスの{S/EFF}+150を2倍にするため、{S/EFF}は218程度で十分。ガントレット枠だけで達成可能",
-                "kr": "기어스의 {S/EFF}+150은 EE로 2배가 되므로 {S/EFF} 218 정도면 충분. 장갑 슬롯만으로 달성 가능",
-                "zh": "契约的{S/EFF}+150被EE翻倍，所以只需约218 {S/EFF}，仅手套位即可达到",
+                "kr": "기아스의 {S/EFF}+150은 EE로 2배가 되므로 {S/EFF} 218 정도면 충분. 장갑 슬롯만으로 달성 가능",
+                "zh": "基亚斯的{S/EFF}+150被EE翻倍，所以只需约218 {S/EFF}，仅手套位即可达到",
                 "fr": "L'EE double le geas +150 {S/EFF}, vous n'avez donc besoin que d'environ 218 {S/EFF}, facilement atteint avec le seul emplacement de gants",
                 "es": "EE duplica el geas de +150 {S/EFF}, así que solo necesitas alrededor de 218 {S/EFF}, fácilmente alcanzable solo con el slot de guantes"
               },
@@ -84,8 +84,8 @@
           "p": {
             "en": "If you overkill the boss, you can turn off the {E/Fire} ATK+ geas for more points.",
             "jp": "ボスをオーバーキルできる場合、{E/Fire}攻撃力+ギアスをオフにしてポイントを増やせます。",
-            "kr": "보스를 오버킬할 수 있다면 {E/Fire} 공격력+ 기어스를 끄면 더 많은 포인트를 얻을 수 있습니다.",
-            "zh": "如果能秒杀Boss，可以关闭{E/Fire}攻击力+契约以获得更多分数。",
+            "kr": "보스를 오버킬할 수 있다면 {E/Fire} 공격력+ 기아스를 끄면 더 많은 포인트를 얻을 수 있습니다.",
+            "zh": "如果能秒杀Boss，可以关闭{E/Fire}攻击力+基亚斯以获得更多分数。",
             "fr": "Si vous surclassez le Boss en dégâts, vous pouvez désactiver le geas ATK+ {E/Fire} pour plus de points.",
             "es": "Si haces overkill al jefe, puedes desactivar el geas de Ataque+ de {E/Fire} para conseguir más puntos."
           }
@@ -103,7 +103,7 @@
         "en": "Burn Team",
         "jp": "バーン編成",
         "kr": "화상 팀",
-        "zh": "燃烧队伍",
+        "zh": "烧伤队伍",
         "fr": "Équipe Burn",
         "es": "Equipo de Quemadura"
       },
@@ -194,7 +194,7 @@
                 "en": "Can be min {S/SPD} (95) but at 126, she moves as early as possible while only getting 2 turns, giving her S3 burns more opportunities to be extended",
                 "jp": "最低{S/SPD}（95）でも可能だが、126なら最速で動きつつ2ターンのみで、S3の火傷延長の機会が増えます",
                 "kr": "최저 {S/SPD}(95)도 가능하지만, 126이면 최대한 빨리 움직이면서 총 2턴만 얻어 S3 화상 연장 기회가 늘어납니다",
-                "zh": "可以最低{S/SPD}(95)但126时她能尽早行动且仅获得2回合，S3灼烧有更多延长机会",
+                "zh": "可以最低{S/SPD}(95)但126时她能尽早行动且仅获得2回合，S3烧伤有更多延长机会",
                 "fr": "Peut être à la {S/SPD} minimale (95) mais à 126, elle joue le plus tôt possible tout en n'ayant que 2 tours, donnant à ses burns de S3 plus d'occasions d'être prolongés",
                 "es": "Puede tener el mínimo {S/SPD} (95), pero a 126, se mueve lo antes posible mientras solo obtiene 2 turnos, dando a sus quemaduras de S3 más oportunidades de extenderse"
               }
@@ -237,8 +237,8 @@
           "p": {
             "en": "If you overkill the boss, you can turn off the {E/Fire} ATK+ geas for more points.",
             "jp": "ボスをオーバーキルできる場合、{E/Fire}攻撃力+ギアスをオフにしてポイントを増やせます。",
-            "kr": "보스를 오버킬할 수 있다면 {E/Fire} 공격력+ 기어스를 끄면 더 많은 포인트를 얻을 수 있습니다.",
-            "zh": "如果能秒杀Boss，可以关闭{E/Fire}攻击力+契约以获得更多分数。",
+            "kr": "보스를 오버킬할 수 있다면 {E/Fire} 공격력+ 기아스를 끄면 더 많은 포인트를 얻을 수 있습니다.",
+            "zh": "如果能秒杀Boss，可以关闭{E/Fire}攻击力+基亚斯以获得更多分数。",
             "fr": "Si vous surclassez le Boss en dégâts, vous pouvez désactiver le geas ATK+ {E/Fire} pour plus de points.",
             "es": "Si haces overkill al jefe, puedes desactivar el geas de Ataque+ de {E/Fire} para conseguir más puntos."
           }
@@ -282,16 +282,16 @@
               {
                 "en": "Min {S/SPD}. 268+ {S/EFF} needed, otherwise turn on the +150 {S/EFF} geas",
                 "jp": "最低{S/SPD}。{S/EFF}268以上必要、不足なら+150 {S/EFF}ギアスをオン",
-                "kr": "최저 {S/SPD}. {S/EFF} 268 이상 필요, 부족하면 +150 {S/EFF} 기어스 활성화",
-                "zh": "最低{S/SPD}。需要{S/EFF}268以上，否则开启+150 {S/EFF}契约",
+                "kr": "최저 {S/SPD}. {S/EFF} 268 이상 필요, 부족하면 +150 {S/EFF} 기아스 활성화",
+                "zh": "最低{S/SPD}。需要{S/EFF}268以上，否则开启+150 {S/EFF}基亚斯",
                 "fr": "{S/SPD} minimale. 268+ {S/EFF} requis, sinon activez le geas +150 {S/EFF}",
                 "es": "Mínimo {S/SPD}. Se necesita 268+ {S/EFF}, de lo contrario activa el geas de +150 {S/EFF}"
               },
               {
                 "en": "Turn on the {S/RES} +50/200 geas if you can reach enough {S/EFF} for those too",
                 "jp": "{S/EFF}が十分なら{S/RES}+50/200ギアスもオンに",
-                "kr": "{S/EFF}가 충분하면 {S/RES} +50/200 기어스도 활성화",
-                "zh": "{S/EFF}足够的话也开启{S/RES}+50/200契约",
+                "kr": "{S/EFF}가 충분하면 {S/RES} +50/200 기아스도 활성화",
+                "zh": "{S/EFF}足够的话也开启{S/RES}+50/200基亚斯",
                 "fr": "Activez le geas {S/RES} +50/200 si vous pouvez atteindre assez de {S/EFF} pour ceux-ci aussi",
                 "es": "Activa el geas {S/RES} +50/200 si puedes alcanzar suficiente {S/EFF} para esos también"
               }
@@ -374,8 +374,8 @@
           "p": {
             "en": "If you overkill the boss, you can turn off the {E/Fire} ATK+ geas for more points.",
             "jp": "ボスをオーバーキルできる場合、{E/Fire}攻撃力+ギアスをオフにしてポイントを増やせます。",
-            "kr": "보스를 오버킬할 수 있다면 {E/Fire} 공격력+ 기어스를 끄면 더 많은 포인트를 얻을 수 있습니다.",
-            "zh": "如果能秒杀Boss，可以关闭{E/Fire}攻击力+契约以获得更多分数。",
+            "kr": "보스를 오버킬할 수 있다면 {E/Fire} 공격력+ 기아스를 끄면 더 많은 포인트를 얻을 수 있습니다.",
+            "zh": "如果能秒杀Boss，可以关闭{E/Fire}攻击力+基亚斯以获得更多分数。",
             "fr": "Si vous surclassez le Boss en dégâts, vous pouvez désactiver le geas ATK+ {E/Fire} pour plus de points.",
             "es": "Si haces overkill al jefe, puedes desactivar el geas de Ataque+ de {E/Fire} para conseguir más puntos."
           }
@@ -393,7 +393,7 @@
         "en": "Burn Team (Revenge)",
         "jp": "バーン編成（リベンジ）",
         "kr": "화상 팀 (복수)",
-        "zh": "燃烧队伍（复仇）",
+        "zh": "烧伤队伍（复仇）",
         "fr": "Équipe Burn (Revenge)",
         "es": "Equipo Quemadura (Venganza)"
       },
@@ -520,7 +520,7 @@
             "en": "{AS/Revenge} variant of the Burn Team, significantly more damage with the same multiplier. Only works on very high stages where the boss can one-shot {P/Roxie} and {P/Akari} and half HP {P/Maxie} and {P/Vlada} with her S3. 0 RNG, 100% success rate.",
             "jp": "バーンチームの{AS/Revenge}バリアント。同じ倍率で大幅にダメージ増加。ボスがS3で{P/Roxie}と{P/Akari}を一撃で倒し、{P/Maxie}と{P/Vlada}のHPを半分にできる超高ステージでのみ機能。RNG 0、成功率100%。",
             "kr": "번 팀의 {AS/Revenge} 변형. 같은 배율로 훨씬 더 많은 데미지. 보스가 S3으로 {P/Roxie}와 {P/Akari}를 원킬하고 {P/Maxie}와 {P/Vlada}의 HP를 반으로 만들 수 있는 초고스테이지에서만 작동. RNG 0, 성공률 100%.",
-            "zh": "灼烧队的{AS/Revenge}变体，相同倍率下伤害大幅提升。仅适用于Boss能用S3秒杀{P/Roxie}和{P/Akari}并使{P/Maxie}和{P/Vlada}血量减半的超高阶段。0随机性，100%成功率。",
+            "zh": "烧伤队的{AS/Revenge}变体，相同倍率下伤害大幅提升。仅适用于Boss能用S3秒杀{P/Roxie}和{P/Akari}并使{P/Maxie}和{P/Vlada}血量减半的超高阶段。0随机性，100%成功率。",
             "fr": "Variante {AS/Revenge} de la Burn Team, nettement plus de dégâts avec le même multiplicateur. Ne fonctionne que sur des stages très élevés où le Boss peut one-shot {P/Roxie} et {P/Akari} et faire descendre {P/Maxie} et {P/Vlada} à mi-HP avec son S3. 0 RNG, 100% de réussite.",
             "es": "Variante {AS/Revenge} del Equipo Quemadura, con significativamente más daño usando el mismo multiplicador. Solo funciona en etapas muy altas donde el jefe puede matar de un golpe a {P/Roxie} y {P/Akari} y quitar la mitad de la vida a {P/Maxie} y {P/Vlada} con su S3. 0 RNG, 100% de tasa de éxito."
           }
@@ -529,7 +529,7 @@
           "p": {
             "en": "The difference is you let the boss use S3 to get into {AS/Revenge} range. Crit chance debuff makes tanking the S3 safe. {P/Roxie} and {P/Akari} intentionally die so they don't eat up turns.",
             "jp": "違いはボスにS3を使わせて{AS/Revenge}の範囲に入ること。クリ率デバフでS3を安全に耐えられます。{P/Roxie}と{P/Akari}はターンを消費しないよう意図的に倒れます。",
-            "kr": "차이점은 보스가 S3을 사용하게 해서 {AS/Revenge} 범위에 들어가는 것. 치명타 확률 디버프로 S3을 안전하게 버틸 수 있음. {P/Roxie}와 {P/Akari}는 턴을 소모하지 않도록 의도적으로 죽음.",
+            "kr": "차이점은 보스가 S3을 사용하게 해서 {AS/Revenge} 범위에 들어가는 것. 치명 확률 디버프로 S3을 안전하게 버틸 수 있음. {P/Roxie}와 {P/Akari}는 턴을 소모하지 않도록 의도적으로 죽음.",
             "zh": "区别是让Boss使用S3进入{AS/Revenge}范围。暴击率减益使承受S3变得安全。{P/Roxie}和{P/Akari}故意死亡以不消耗回合。",
             "fr": "La différence est que vous laissez le Boss utiliser S3 pour entrer en portée de {AS/Revenge}. Le debuff de chance critique rend l'encaissement du S3 sûr. {P/Roxie} et {P/Akari} meurent intentionnellement pour ne pas consommer de tours.",
             "es": "La diferencia es que dejas que el jefe use S3 para entrar en el rango de {AS/Revenge}. El debuff de tasa CRIT hace que tankear el S3 sea seguro. {P/Roxie} y {P/Akari} mueren intencionalmente para que no consuman turnos."
@@ -540,7 +540,7 @@
             "en": "If you're not running {AS/Revenge}, stick to the regular Burn Team.",
             "jp": "{AS/Revenge}を使わない場合は通常のバーンチームを使ってください。",
             "kr": "{AS/Revenge}를 사용하지 않는다면 일반 번 팀을 사용하세요.",
-            "zh": "如果不使用{AS/Revenge}，请使用常规灼烧队。",
+            "zh": "如果不使用{AS/Revenge}，请使用常规烧伤队。",
             "fr": "Si vous ne jouez pas {AS/Revenge}, restez sur la Burn Team classique.",
             "es": "Si no llevas {AS/Revenge}, quédate con el Equipo Quemadura regular."
           }
@@ -549,8 +549,8 @@
           "p": {
             "en": "At least 3 out of 4 units need chain skill level 5 to do enough WG damage (23+). All 4 if {P/Vlada} is 3★. If you can't reach 23+, use {I-T/Sage's Charm} +10 on {P/Akari} for more WG damage.",
             "jp": "4人中少なくとも3人にチェーンスキルレベル5が必要（WGダメージ23以上）。{P/Vlada}が3★の場合は全員必要。23以上に届かない場合は{P/Akari}に{I-T/Sage's Charm}+10を使用。",
-            "kr": "4명 중 최소 3명이 체인 스킬 레벨 5 필요 (WG 데미지 23 이상). {P/Vlada}가 3★이면 전원 필요. 23 이상 도달 못하면 {P/Akari}에 {I-T/Sage's Charm} +10 사용.",
-            "zh": "4人中至少3人需要连锁技能等级5以造成足够WG伤害（23+）。{P/Vlada}为3★时全员需要。达不到23+时可在{P/Akari}上使用{I-T/Sage's Charm}+10。",
+            "kr": "4명 중 최소 3명이 스킬 체인 레벨 5 필요 (WG 데미지 23 이상). {P/Vlada}가 3★이면 전원 필요. 23 이상 도달 못하면 {P/Akari}에 {I-T/Sage's Charm} +10 사용.",
+            "zh": "4人中至少3人需要连携技能等级5以造成足够WG伤害（23+）。{P/Vlada}为3★时全员需要。达不到23+时可在{P/Akari}上使用{I-T/Sage's Charm}+10。",
             "fr": "Au moins 3 unités sur 4 ont besoin d'un chain skill niveau 5 pour infliger assez de dégâts de WG (23+). Les 4 si {P/Vlada} est 3★. Si vous n'atteignez pas 23+, utilisez {I-T/Sage's Charm} +10 sur {P/Akari} pour plus de dégâts de WG.",
             "es": "Al menos 3 de 4 unidades necesitan nivel 5 de chain skill para hacer suficiente daño WG (23+). Las 4 si {P/Vlada} es 3★. Si no puedes llegar a 23+, usa {I-T/Sage's Charm} +10 en {P/Akari} para más daño WG."
           }
@@ -559,8 +559,8 @@
           "p": {
             "en": "If you overkill the boss, you can turn off the {E/Fire} ATK+ geas for more points.",
             "jp": "ボスをオーバーキルできる場合、{E/Fire}攻撃力+ギアスをオフにしてポイントを増やせます。",
-            "kr": "보스를 오버킬할 수 있다면 {E/Fire} 공격력+ 기어스를 끄면 더 많은 포인트를 얻을 수 있습니다.",
-            "zh": "如果能秒杀Boss，可以关闭{E/Fire}攻击力+契约以获得更多分数。",
+            "kr": "보스를 오버킬할 수 있다면 {E/Fire} 공격력+ 기아스를 끄면 더 많은 포인트를 얻을 수 있습니다.",
+            "zh": "如果能秒杀Boss，可以关闭{E/Fire}攻击力+基亚斯以获得更多分数。",
             "fr": "Si vous surclassez le Boss en dégâts, vous pouvez désactiver le geas ATK+ {E/Fire} pour plus de points.",
             "es": "Si haces overkill al jefe, puedes desactivar el geas de Ataque+ de {E/Fire} para conseguir más puntos."
           }

@@ -87,8 +87,8 @@
         },
         {
           "en": "{P/Monad Eva} or {P/Viella} for {B/BT_CALL_BACKUP} dual attacks and healing. {P/Monad Eva} additionally provides {B/BT_REVIVAL}, while {P/Viella} adds more {D/BT_DOT_POISON}.",
-          "jp": "{B/BT_CALL_BACKUP}による連携攻撃と回復のために{P/Monad Eva}または{P/Viella}を編成する。{P/Monad Eva}は加えて{B/BT_REVIVAL}を、{P/Viella}はさらに{D/BT_DOT_POISON}を提供する。",
-          "kr": "{B/BT_CALL_BACKUP} 연계 공격과 회복을 위해 {P/Monad Eva} 또는 {P/Viella}를 편성하세요. {P/Monad Eva}는 추가로 {B/BT_REVIVAL}을, {P/Viella}는 더 많은 {D/BT_DOT_POISON}을 제공합니다.",
+          "jp": "{B/BT_CALL_BACKUP}による連携と回復のために{P/Monad Eva}または{P/Viella}を編成する。{P/Monad Eva}は加えて{B/BT_REVIVAL}を、{P/Viella}はさらに{D/BT_DOT_POISON}を提供する。",
+          "kr": "{B/BT_CALL_BACKUP} 협공과 회복을 위해 {P/Monad Eva} 또는 {P/Viella}를 편성하세요. {P/Monad Eva}는 추가로 {B/BT_REVIVAL}을, {P/Viella}는 더 많은 {D/BT_DOT_POISON}을 제공합니다.",
           "zh": "编入{P/Monad Eva}或{P/Viella}以提供{B/BT_CALL_BACKUP}连携攻击与治疗。{P/Monad Eva}额外提供{B/BT_REVIVAL}，{P/Viella}则提供更多{D/BT_DOT_POISON}。",
           "fr": "{P/Monad Eva} ou {P/Viella} pour les attaques doubles {B/BT_CALL_BACKUP} et les soins. {P/Monad Eva} apporte en plus {B/BT_REVIVAL}, tandis que {P/Viella} ajoute davantage de {D/BT_DOT_POISON}.",
           "es": "{P/Monad Eva} o {P/Viella} para ataques duales de {B/BT_CALL_BACKUP} y curación. {P/Monad Eva} además aporta {B/BT_REVIVAL}, mientras que {P/Viella} añade más {D/BT_DOT_POISON}."
@@ -186,8 +186,8 @@
           "characters": ["Monad Eva", "Viella"],
           "reason": {
             "en": "{B/BT_CALL_BACKUP} dual attacks and healing. {P/Monad Eva} adds {B/BT_REVIVAL}, {P/Viella} adds more {D/BT_DOT_POISON}.",
-            "jp": "{B/BT_CALL_BACKUP}による連携攻撃と回復。{P/Monad Eva}は{B/BT_REVIVAL}を、{P/Viella}はさらに{D/BT_DOT_POISON}を追加する。",
-            "kr": "{B/BT_CALL_BACKUP} 연계 공격과 회복. {P/Monad Eva}는 {B/BT_REVIVAL}을, {P/Viella}는 더 많은 {D/BT_DOT_POISON}을 추가합니다.",
+            "jp": "{B/BT_CALL_BACKUP}による連携と回復。{P/Monad Eva}は{B/BT_REVIVAL}を、{P/Viella}はさらに{D/BT_DOT_POISON}を追加する。",
+            "kr": "{B/BT_CALL_BACKUP} 협공과 회복. {P/Monad Eva}는 {B/BT_REVIVAL}을, {P/Viella}는 더 많은 {D/BT_DOT_POISON}을 추가합니다.",
             "zh": "{B/BT_CALL_BACKUP}连携攻击与治疗。{P/Monad Eva}追加{B/BT_REVIVAL}，{P/Viella}追加更多{D/BT_DOT_POISON}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP} et soins. {P/Monad Eva} ajoute {B/BT_REVIVAL}, {P/Viella} ajoute davantage de {D/BT_DOT_POISON}.",
             "es": "Ataques duales de {B/BT_CALL_BACKUP} y curación. {P/Monad Eva} añade {B/BT_REVIVAL}, {P/Viella} añade más {D/BT_DOT_POISON}."

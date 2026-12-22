@@ -1,8 +1,8 @@
 {
   "intro": {
     "en": "Sacreed Guardian is a deadly boss that executes the highest-attack hero with its S3 and enrages every 5 turns. The boss only takes weakness damage while enraged, making timing and crowd control crucial.",
-    "jp": "セイクリッドガーディアンはS3で攻撃力が最も高いヒーローを即死させ、5ターンごとに激怒する危険なボスです。激怒中は弱点ダメージのみ有効なため、タイミングとCC管理が重要です。",
-    "kr": "세이크리드 가디언은 S3로 공격력이 가장 높은 영웅을 즉사시키고 5턴마다 격노하는 위험한 보스입니다. 격노 중에는 약점 피해만 유효하므로 타이밍과 군중 제어가 중요합니다.",
+    "jp": "セイクリッドガーディアンはS3で攻撃力が最も高いヒーローを即死させ、5ターンごとに狂暴化する危険なボスです。狂暴化中は弱点ダメージのみ有効なため、タイミングとCC管理が重要です。",
+    "kr": "세이크리드 가디언은 S3로 공격력이 가장 높은 영웅을 즉사시키고 5턴마다 광폭화하는 위험한 보스입니다. 광폭화 중에는 약점 피해만 유효하므로 타이밍과 군중 제어가 중요합니다.",
     "zh": "圣科利德守护者是一个危险的Boss，会用S3处决攻击力最高的英雄，并每5回合进入狂暴状态。Boss在狂暴时只受弱点伤害，因此时机和控制至关重要。",
     "fr": "Le Gardien de Sacreed est un Boss mortel qui exécute le héros à plus haute ATK avec son S3 et enrage tous les 5 tours. Le Boss ne prend que des dégâts de weakness pendant l'enrage : le timing et le crowd control sont cruciaux.",
     "es": "El Guardián Sacreed es un jefe letal que ejecuta al héroe con más ataque con su S3 y entra en furia cada 5 turnos. El jefe solo recibe daño de debilidad mientras está enfurecido, por lo que el timing y el CC son cruciales."
@@ -26,16 +26,16 @@
     },
     {
       "en": "{D/BT_ACTION_GAUGE} {B/BT_ACTION_GAUGE} {D/BT_STAT|ST_SPEED} {B/BT_STAT|ST_SPEED} can prevent the boss taking too many turns and enraging.",
-      "jp": "{D/BT_ACTION_GAUGE} {B/BT_ACTION_GAUGE} {D/BT_STAT|ST_SPEED} {B/BT_STAT|ST_SPEED}でボスのターン数を抑え、激怒を遅らせることができます。",
-      "kr": "{D/BT_ACTION_GAUGE} {B/BT_ACTION_GAUGE} {D/BT_STAT|ST_SPEED} {B/BT_STAT|ST_SPEED}로 보스의 턴을 줄이고 격노를 지연시킬 수 있습니다.",
+      "jp": "{D/BT_ACTION_GAUGE} {B/BT_ACTION_GAUGE} {D/BT_STAT|ST_SPEED} {B/BT_STAT|ST_SPEED}でボスのターン数を抑え、狂暴化を遅らせることができます。",
+      "kr": "{D/BT_ACTION_GAUGE} {B/BT_ACTION_GAUGE} {D/BT_STAT|ST_SPEED} {B/BT_STAT|ST_SPEED}로 보스의 턴을 줄이고 광폭화를 지연시킬 수 있습니다.",
       "zh": "{D/BT_ACTION_GAUGE} {B/BT_ACTION_GAUGE} {D/BT_STAT|ST_SPEED} {B/BT_STAT|ST_SPEED}可以阻止Boss行动过多次并进入狂暴。",
       "fr": "{D/BT_ACTION_GAUGE} {B/BT_ACTION_GAUGE} {D/BT_STAT|ST_SPEED} {B/BT_STAT|ST_SPEED} permettent d'empêcher le Boss de prendre trop de tours et d'enrage.",
       "es": "{D/BT_ACTION_GAUGE} {B/BT_ACTION_GAUGE} {D/BT_STAT|ST_SPEED} {B/BT_STAT|ST_SPEED} pueden evitar que el jefe tome demasiados turnos y entre en furia."
     },
     {
       "en": "Save chains until the boss enrages.",
-      "jp": "ボスが激怒するまでチェーンを温存しましょう。",
-      "kr": "보스가 격노할 때까지 체인을 아껴두세요.",
+      "jp": "ボスが狂暴化するまでチェーンを温存しましょう。",
+      "kr": "보스가 광폭화할 때까지 체인을 아껴두세요.",
       "zh": "在Boss狂暴前保留连锁点数。",
       "fr": "Gardez les chains jusqu'à ce que le Boss enrage.",
       "es": "Guarda las cadenas hasta que el jefe entre en furia."

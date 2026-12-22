@@ -76,8 +76,8 @@
           "characters": ["Monad Eva"],
           "reason": {
             "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL}. Equip {I-T/Vanguard's Charm}.",
-            "jp": "{B/BT_CALL_BACKUP}による連携攻撃、APバッテリー、{B/BT_REVIVAL}。{I-T/Vanguard's Charm}を装備する。",
-            "kr": "{B/BT_CALL_BACKUP} 연계 공격, AP 배터리, {B/BT_REVIVAL}. {I-T/Vanguard's Charm}을 장착합니다.",
+            "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、{B/BT_REVIVAL}。{I-T/Vanguard's Charm}を装備する。",
+            "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, {B/BT_REVIVAL}. {I-T/Vanguard's Charm}을 장착합니다.",
             "zh": "{B/BT_CALL_BACKUP}连携攻击、AP电池与{B/BT_REVIVAL}。装备{I-T/Vanguard's Charm}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL}. Équipez {I-T/Vanguard's Charm}.",
             "es": "Ataques duales de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL}. Equipa {I-T/Vanguard's Charm}."
@@ -174,8 +174,8 @@
           "characters": ["Demiurge Vlada"],
           "reason": {
             "en": "Decreases the boss's Priority Gain efficiency (20% at 4★, 50% at 5★).",
-            "jp": "ボスの優先度獲得効率を減少させる（4★で20%、5★で50%）。",
-            "kr": "보스의 우선도 획득 효율을 감소시킵니다(4★ 20%, 5★ 50%).",
+            "jp": "ボスの行動ゲージ獲得効率を減少させる（4★で20%、5★で50%）。",
+            "kr": "보스의 행동 게이지 획득 효율을 감소시킵니다(4★ 20%, 5★ 50%).",
             "zh": "降低Boss的行动值获取效率（4★时20%，5★时50%）。",
             "fr": "Réduit l'efficacité de gain de priorité du Boss (20% à 4★, 50% à 5★).",
             "es": "Reduce la eficiencia de Ganancia de Prioridad del jefe (20% a 4★, 50% a 5★)."
@@ -185,8 +185,8 @@
           "characters": ["Gnosis Viella"],
           "reason": {
             "en": "Damage option whose {D/CORROSIVE_POISON} also decreases the boss's Priority Gain efficiency.",
-            "jp": "ダメージ選択肢。{D/CORROSIVE_POISON}でボスの優先度獲得効率も減少させる。",
-            "kr": "딜링 선택지. {D/CORROSIVE_POISON}으로 보스의 우선도 획득 효율도 감소시킵니다.",
+            "jp": "ダメージ選択肢。{D/CORROSIVE_POISON}でボスの行動ゲージ獲得効率も減少させる。",
+            "kr": "딜링 선택지. {D/CORROSIVE_POISON}으로 보스의 행동 게이지 획득 효율도 감소시킵니다.",
             "zh": "输出选项，其{D/CORROSIVE_POISON}还能降低Boss的行动值获取效率。",
             "fr": "Option de dégâts dont le {D/CORROSIVE_POISON} réduit aussi l'efficacité de gain de priorité du Boss.",
             "es": "Opción de daño cuyo {D/CORROSIVE_POISON} también reduce la eficiencia de Ganancia de Prioridad del jefe."
@@ -207,8 +207,8 @@
           "characters": ["Monad Iota"],
           "reason": {
             "en": "{B/BT_CALL_BACKUP} dual attacks and buff support.",
-            "jp": "{B/BT_CALL_BACKUP}による連携攻撃とバフサポート。",
-            "kr": "{B/BT_CALL_BACKUP} 연계 공격과 버프 지원.",
+            "jp": "{B/BT_CALL_BACKUP}による連携とバフサポート。",
+            "kr": "{B/BT_CALL_BACKUP} 협공과 버프 지원.",
             "zh": "{B/BT_CALL_BACKUP}连携攻击与增益支援。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP} et support de buffs.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP} y soporte de bonos."
@@ -218,8 +218,8 @@
           "characters": ["Monad Eva"],
           "reason": {
             "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} once damage ramps up.",
-            "jp": "{B/BT_CALL_BACKUP}による連携攻撃、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
-            "kr": "{B/BT_CALL_BACKUP} 연계 공격, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
+            "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
+            "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
             "zh": "{B/BT_CALL_BACKUP}连携攻击、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."

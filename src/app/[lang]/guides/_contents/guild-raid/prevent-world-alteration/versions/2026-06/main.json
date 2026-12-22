@@ -90,7 +90,7 @@
                 "en": "If using {AS/Revenge}, try to stay below 160 resilience to always get burned.",
                 "jp": "{AS/Revenge}を使う場合、必ずバーンを受けるよう効果抵抗は160未満に抑えてください。",
                 "kr": "{AS/Revenge}를 사용한다면, 항상 화상에 걸리도록 효과저항을 160 미만으로 유지하세요.",
-                "zh": "若使用{AS/Revenge}，尽量将效果抵抗保持在160以下，以确保每次都被燃烧。",
+                "zh": "若使用{AS/Revenge}，尽量将效果抵抗保持在160以下，以确保每次都被烧伤。",
                 "fr": "Si vous utilisez {AS/Revenge}, essayez de rester en dessous de 160 de Résilience pour toujours être brûlé.",
                 "es": "Si usas {AS/Revenge}, intenta mantenerte por debajo de 160 de Resiliencia para quemarte siempre."
               }
@@ -156,7 +156,7 @@
                 "en": "If using {AS/Patience}, there's still a chance you resist the burn",
                 "jp": "{AS/Patience}を使う場合でも、バーンを抵抗してしまう可能性があります",
                 "kr": "{AS/Patience}를 사용해도 화상을 저항할 가능성은 남아 있습니다",
-                "zh": "若使用{AS/Patience}，仍有可能抵抗燃烧",
+                "zh": "若使用{AS/Patience}，仍有可能抵抗烧伤",
                 "fr": "Si vous utilisez {AS/Patience}, il y a toujours une chance de résister au burn",
                 "es": "Si usas {AS/Patience}, todavía hay una posibilidad de resistir la quemadura"
               },
@@ -204,8 +204,8 @@
         {
           "p": {
             "en": "Poolside Trickster Regina may not proc Enrage on the boss even when dealing over 50k damage — this seems to happen when her S1 AoE hits the orbs, so target the boss with her S1 instead.",
-            "jp": "プールのトリックスター レジーナは5万以上のダメージを与えてもボスの激怒を発動させないことがあります — S1のAoEがオーブに当たったときに起こるようなので、S1はボスを対象にしてください。",
-            "kr": "풀장의 트릭스터 레지나는 5만 이상의 피해를 줘도 보스의 격노를 발동시키지 못할 수 있습니다 — S1의 AoE가 오브에 맞을 때 발생하는 것으로 보이니, S1은 보스를 대상으로 사용하세요.",
+            "jp": "プールのトリックスター レジーナは5万以上のダメージを与えてもボスの狂暴化を発動させないことがあります — S1のAoEがオーブに当たったときに起こるようなので、S1はボスを対象にしてください。",
+            "kr": "풀장의 트릭스터 레지나는 5만 이상의 피해를 줘도 보스의 광폭화를 발동시키지 못할 수 있습니다 — S1의 AoE가 오브에 맞을 때 발생하는 것으로 보이니, S1은 보스를 대상으로 사용하세요.",
             "zh": "泳池魔术师 蕾吉纳即使造成超过5万伤害，也可能无法触发Boss的狂暴 — 这似乎发生在她的S1 AoE打到球上时，因此请用S1瞄准Boss。",
             "fr": "Farceur de la Piscine Regina peut ne pas déclencher l'Enrage sur le Chef même en infligeant plus de 50k dégâts — cela semble se produire quand son S1 AoE touche les orbes, donc ciblez plutôt le Chef avec son S1.",
             "es": "Traviesa del borde de la piscina Regina puede no activar Enrage en el jefe incluso al infligir más de 50k de daño — esto parece ocurrir cuando su S1 AoE golpea los orbes, así que apunta al jefe con su S1 en su lugar."
@@ -312,17 +312,17 @@
             "notes": [
               {
                 "en": "Needs enough HP to survive two 2-turn burns with {I-A/Queen of Prism}",
-                "jp": "{I-A/Queen of Prism}のシールドで2ターン燃焼を2回耐えられるHP必要",
+                "jp": "{I-A/Queen of Prism}のシールドで2ターン火傷を2回耐えられるHP必要",
                 "kr": "{I-A/Queen of Prism}의 실드로 2턴 화상 2번을 버틸 HP 필요",
-                "zh": "需要足够HP用{I-A/Queen of Prism}的护盾扛住两次2回合燃烧",
+                "zh": "需要足够HP用{I-A/Queen of Prism}的护盾扛住两次2回合烧伤",
                 "fr": "A besoin d'assez de HP pour survivre à deux burns de 2 tours avec {I-A/Queen of Prism}",
                 "es": "Necesita suficiente Vida para sobrevivir a dos quemaduras de 2 turnos con {I-A/Queen of Prism}"
               },
               {
                 "en": "Without {I-A/Queen of Prism} have her max HP be lower than {P/Roxie} so she gets a shield from {P/Core Fusion Veronica} later (meaning you only tank 1-turn burns)",
-                "jp": "{I-A/Queen of Prism}なしの場合、最大HPを{P/Roxie}より低くして{P/Core Fusion Veronica}から後でシールドを受ける（1ターン燃焼だけ耐える）",
+                "jp": "{I-A/Queen of Prism}なしの場合、最大HPを{P/Roxie}より低くして{P/Core Fusion Veronica}から後でシールドを受ける（1ターン火傷だけ耐える）",
                 "kr": "{I-A/Queen of Prism} 없으면 최대 HP를 {P/Roxie}보다 낮게 해서 나중에 {P/Core Fusion Veronica}에게서 실드 받기 (1턴 화상만 버팀)",
-                "zh": "没有{I-A/Queen of Prism}时让最大HP低于{P/Roxie}以便之后从{P/Core Fusion Veronica}获得护盾（只需扛1回合燃烧）",
+                "zh": "没有{I-A/Queen of Prism}时让最大HP低于{P/Roxie}以便之后从{P/Core Fusion Veronica}获得护盾（只需扛1回合烧伤）",
                 "fr": "Sans {I-A/Queen of Prism}, faites en sorte que ses HP max soient inférieurs à ceux de {P/Roxie} pour qu'elle reçoive un bouclier de {P/Core Fusion Veronica} plus tard (ce qui veut dire que vous n'encaissez que des burns de 1 tour)",
                 "es": "Sin {I-A/Queen of Prism}, haz que su Vida máxima sea menor que {P/Roxie} para que reciba un escudo de {P/Core Fusion Veronica} más tarde (lo que significa que solo tankeas quemaduras de 1 turno)"
               }
@@ -373,7 +373,7 @@
             {
               "en": "Minimum 4★ transcendence with max level chain skill for 6 WG damage on chain",
               "jp": "最低4★超越、チェーンスキル最大レベルでチェーン時6 WGダメージ",
-              "kr": "최소 4★ 초월, 체인 스킬 최대 레벨로 체인 시 6 WG 데미지",
+              "kr": "최소 4★ 초월, 스킬 체인 최대 레벨로 체인 시 6 WG 데미지",
               "zh": "最低4★超越，连携技能满级在连携时获得6 WG伤害",
               "fr": "Transcendance 4★ minimum avec chain skill au niveau max pour 6 de dégâts de WG sur la chaîne",
               "es": "Trascendencia mínima de 4★ con chain skill de nivel máximo para 6 de daño WG en cadena"
@@ -394,7 +394,7 @@
           "p": {
             "en": "TIP: Killing both orbs at the same time only counts as killing ONE orb for the Geas power boost on unit dying. It's better to kill each orb one by one whenever possible for maximum damage boost.",
             "jp": "ヒント: 両方のオーブを同時に倒すと、ギアスのユニット死亡パワーブーストでは1体分としかカウントされない。最大ダメージブーストのため、可能な限りオーブを1体ずつ倒す方が良い。",
-            "kr": "팁: 두 오브를 동시에 처치하면 기어스의 유닛 사망 파워 부스트에서 1개로만 카운트됩니다. 최대 데미지 부스트를 위해 가능하면 오브를 하나씩 처치하는 것이 좋습니다.",
+            "kr": "팁: 두 오브를 동시에 처치하면 기아스의 유닛 사망 파워 부스트에서 1개로만 카운트됩니다. 최대 데미지 부스트를 위해 가능하면 오브를 하나씩 처치하는 것이 좋습니다.",
             "zh": "提示：同时击杀两个球只算击杀一个球的Geas单位死亡能量提升。为了最大伤害提升，尽可能一个一个击杀球。",
             "fr": "ASTUCE : tuer les deux orbs en même temps ne compte que comme la destruction d'UN seul orb pour le bonus de puissance du Geas à la mort d'une unité. Il vaut mieux tuer chaque orb un par un dès que possible pour un boost de dégâts maximal.",
             "es": "CONSEJO: Matar ambos orbes al mismo tiempo solo cuenta como matar UN orbe para el impulso de poder de Geas al morir una unidad. Es mejor matar cada orbe uno por uno siempre que sea posible para obtener el máximo aumento de daño."

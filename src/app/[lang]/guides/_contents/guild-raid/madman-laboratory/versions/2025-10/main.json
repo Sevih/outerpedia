@@ -25,7 +25,7 @@
           "p": {
             "en": "Remove the ranger geas if needed.",
             "jp": "必要に応じてレンジャーのギアスを外してください。",
-            "kr": "필요시 레인저 기어스를 제거하세요.",
+            "kr": "필요시 레인저 기아스를 제거하세요.",
             "zh": "如有需要，移除游侠誓约。",
             "fr": "Retirez le geas ranger si nécessaire.",
             "es": "Quita el geas del ranger si es necesario."
@@ -83,8 +83,8 @@
         {
           "p": {
             "en": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 musn't exceed 50K damage (you don't want the boss to strike you with his enrage move)",
-            "jp": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2のダメージは5万を超えてはいけません（ボスの激怒攻撃を受けたくない）",
-            "kr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2의 데미지가 5만을 초과하면 안 됩니다 (보스의 격노 공격을 받고 싶지 않음)",
+            "jp": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2のダメージは5万を超えてはいけません（ボスの狂暴化攻撃を受けたくない）",
+            "kr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2의 데미지가 5만을 초과하면 안 됩니다 (보스의 광폭화 공격을 받고 싶지 않음)",
             "zh": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2的伤害不能超过5万（你不想让Boss使用狂暴技能）",
             "fr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 ne doivent pas dépasser 50K de dégâts (vous ne voulez pas que le Boss vous frappe avec sa compétence d'enrage)",
             "es": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 no deben superar los 50K de daño (no quieres que el jefe te golpee con su movimiento de enrage)"
@@ -116,7 +116,7 @@
               "en": "{P/Maxwell} prio : S3 > S2 Burn Lv 2 > S1",
               "jp": "{P/Maxwell}優先 : S3 > S2バーンLv2 > S1",
               "kr": "{P/Maxwell} 우선순위 : S3 > S2 번 Lv 2 > S1",
-              "zh": "{P/Maxwell}优先级 : S3 > S2燃烧Lv2 > S1",
+              "zh": "{P/Maxwell}优先级 : S3 > S2烧伤Lv2 > S1",
               "fr": "{P/Maxwell} priorité : S3 > S2 Burn Niv 2 > S1",
               "es": "Prioridad de {P/Maxwell}: S3 > S2 Burn Lv 2 > S1"
             },
@@ -132,7 +132,7 @@
               "en": "{P/Skadi} : Only S1 Burn Lv 1 exept for first break when she will use Skill Chain",
               "jp": "{P/Skadi} : 最初のブレイク時のチェーン攻撃以外はS1バーンLv1のみ",
               "kr": "{P/Skadi} : 첫 브레이크 체인 공격 외에는 S1 번 Lv 1만 사용",
-              "zh": "{P/Skadi} : 除了第一次破坏时的连锁攻击外，只用S1燃烧Lv1",
+              "zh": "{P/Skadi} : 除了第一次破坏时的连锁攻击外，只用S1烧伤Lv1",
               "fr": "{P/Skadi} : uniquement S1 Burn Niv 1 sauf pour le premier break où elle utilisera la Skill Chain",
               "es": "{P/Skadi}: Solo S1 Burn Lv 1, excepto en la primera ruptura donde usará Skill Chain"
             },

@@ -3,8 +3,8 @@
   "shopNotes": {
     "event": {
       "en": "Event shops vary a lot depending on the event. Adjust your priorities based on what's available, but generally focus on limited items first (cosmetics, 6★ event gear, rare manuals, transistones) before spending on more common resources.",
-      "jp": "イベントショップはイベントによって大きく異なります。入手可能なアイテムに基づいて優先順位を調整しますが、一般的には限定アイテム（コスメ、6★イベント装備、レアマニュアル、トランジストーン）を優先してから、より一般的なリソースに使いましょう。",
-      "kr": "이벤트 상점은 이벤트에 따라 크게 다릅니다. 가용 아이템에 따라 우선순위를 조정하되, 일반적으로 제한된 아이템(코스메틱, 6★ 이벤트 장비, 희귀 매뉴얼, 트랜지스톤)을 먼저 구매한 후 일반 자원에 사용하세요.",
+      "jp": "イベントショップはイベントによって大きく異なります。入手可能なアイテムに基づいて優先順位を調整しますが、一般的には限定アイテム（コスメ、6★イベント装備、レアマニュアル、トランストーン）を優先してから、より一般的なリソースに使いましょう。",
+      "kr": "이벤트 상점은 이벤트에 따라 크게 다릅니다. 가용 아이템에 따라 우선순위를 조정하되, 일반적으로 제한된 아이템(코스메틱, 6★ 이벤트 장비, 희귀 매뉴얼, 트랜스톤)을 먼저 구매한 후 일반 자원에 사용하세요.",
       "zh": "活动商店因活动而异。根据可用物品调整优先级，但通常先关注限定物品（外观、6★活动装备、稀有手册、晶石）再购买常见资源。",
       "fr": "Les Event shops varient beaucoup selon l'event. Ajustez vos priorités selon ce qui est disponible, mais concentrez-vous généralement d'abord sur les items limités (cosmétiques, 6★ event gear, manuels rares, transistones) avant de dépenser sur des ressources plus communes.",
       "es": "Las tiendas de evento varían mucho según el evento. Ajusta tus prioridades según lo disponible, pero generalmente enfócate primero en los objetos limitados (cosméticos, gear 6★ de evento, manuales raros, transistones) antes de gastar en recursos más comunes."
@@ -40,8 +40,8 @@
       ],
       "gearNote": {
         "en": "6★ Legendary gear is only worth it if substats are strong: 3×3 matching the unit's stat priorities.",
-        "jp": "6★レジェンダリー装備はサブオプションが強力な場合のみ価値があります：ユニットのステータス優先度に一致する3×3。",
-        "kr": "6★ 레전더리 장비는 서브스탯이 강력한 경우에만 가치가 있습니다: 유닛의 스탯 우선순위와 일치하는 3×3.",
+        "jp": "6★レジェンド装備はサブオプションが強力な場合のみ価値があります：ユニットのステータス優先度に一致する3×3。",
+        "kr": "6★ 전설 장비는 서브 옵션이 강력한 경우에만 가치가 있습니다: 유닛의 스탯 우선순위와 일치하는 3×3.",
         "zh": "6★传说装备只有在副属性强力时才值得：3×3匹配角色的属性优先级。",
         "fr": "Le gear 6★ Legendary ne vaut le coup que si les substats sont solides : 3×3 correspondant aux priorités de stats de l'unité.",
         "es": "El equipo Legendario 6★ solo vale la pena si las substats son fuertes: 3×3 que coincidan con las prioridades de stats de la unidad."
@@ -76,8 +76,8 @@
       ],
       "gearNote": {
         "en": "6★ Legendary gear is only worth it if substats are strong: 3×3 or 2×3 + 1×4 matching the unit's stat priorities.",
-        "jp": "6★レジェンダリー装備はサブオプションが強力な場合のみ価値があります：ユニットのステータス優先度に一致する3×3または2×3 + 1×4。",
-        "kr": "6★ 레전더리 장비는 서브스탯이 강력한 경우에만 가치가 있습니다: 유닛의 스탯 우선순위와 일치하는 3×3 또는 2×3 + 1×4.",
+        "jp": "6★レジェンド装備はサブオプションが強力な場合のみ価値があります：ユニットのステータス優先度に一致する3×3または2×3 + 1×4。",
+        "kr": "6★ 전설 장비는 서브 옵션이 강력한 경우에만 가치가 있습니다: 유닛의 스탯 우선순위와 일치하는 3×3 또는 2×3 + 1×4.",
         "zh": "6★传说装备只有在副属性强力时才值得：3×3或2×3 + 1×4匹配角色的属性优先级。",
         "fr": "Le gear 6★ Legendary ne vaut le coup que si les substats sont solides : 3×3 ou 2×3 + 1×4 correspondant aux priorités de stats de l'unité.",
         "es": "El equipo Legendario 6★ solo vale la pena si las substats son fuertes: 3×3 o 2×3 + 1×4 que coincidan con las prioridades de stats de la unidad."

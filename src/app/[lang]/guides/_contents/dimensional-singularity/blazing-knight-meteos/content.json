@@ -79,7 +79,7 @@
         },
         {
           "en": "{P/Poolside Trickster Regina} reduces the boss's resource to stall its counters; {P/Monad Eva} and {P/Primine} provide dual attacks, healing, {B/BT_REVIVAL} and {B/BT_BARRIER} + {B/BT_IMMUNE}. Round it out with one {E/Water} DPS, or {P/Mystic Sage Ame} to cut Regina's cooldown.",
-          "jp": "{P/Poolside Trickster Regina}でボスの固有資源を減らして反撃を遅らせる。{P/Monad Eva}と{P/Primine}は連携攻撃・回復・{B/BT_REVIVAL}・{B/BT_BARRIER}+{B/BT_IMMUNE}を提供。残り1枠は{E/Water}DPS、または{P/Mystic Sage Ame}（レジーナのクールダウン短縮）。",
+          "jp": "{P/Poolside Trickster Regina}でボスの固有資源を減らして反撃を遅らせる。{P/Monad Eva}と{P/Primine}は連携・回復・{B/BT_REVIVAL}・{B/BT_BARRIER}+{B/BT_IMMUNE}を提供。残り1枠は{E/Water}DPS、または{P/Mystic Sage Ame}（レジーナのクールダウン短縮）。",
           "kr": "{P/Poolside Trickster Regina}으로 보스의 고유 자원을 줄여 반격을 지연시킵니다. {P/Monad Eva}와 {P/Primine}은 협공·회복·{B/BT_REVIVAL}·{B/BT_BARRIER}+{B/BT_IMMUNE}을 제공합니다. 남은 1자리는 {E/Water} 딜러 또는 {P/Mystic Sage Ame}(레지나 쿨다운 단축)로 채우세요.",
           "zh": "{P/Poolside Trickster Regina}削减Boss的固有资源以拖延其反击；{P/Monad Eva}与{P/Primine}提供夹攻、治疗、{B/BT_REVIVAL}及{B/BT_BARRIER}+{B/BT_IMMUNE}。最后一格用一名{E/Water}输出，或{P/Mystic Sage Ame}（缩短蕾吉纳冷却）。",
           "fr": "{P/Poolside Trickster Regina} réduit la ressource du Boss pour retarder ses contre-attaques ; {P/Monad Eva} et {P/Primine} apportent attaques doubles, soins, {B/BT_REVIVAL} et {B/BT_BARRIER} + {B/BT_IMMUNE}. Complétez avec un DPS {E/Water}, ou {P/Mystic Sage Ame} pour réduire le cooldown de Regina.",
@@ -209,7 +209,7 @@
           "characters": ["Monad Eva", "Primine"],
           "reason": {
             "en": "Dual attacks and healing. {P/Monad Eva} provides {B/BT_REVIVAL}; {P/Primine} grants {B/BT_BARRIER} + {B/BT_IMMUNE}.",
-            "jp": "連携攻撃と回復。{P/Monad Eva}は{B/BT_REVIVAL}を、{P/Primine}は{B/BT_BARRIER}+{B/BT_IMMUNE}を提供する。",
+            "jp": "連携と回復。{P/Monad Eva}は{B/BT_REVIVAL}を、{P/Primine}は{B/BT_BARRIER}+{B/BT_IMMUNE}を提供する。",
             "kr": "협공과 회복. {P/Monad Eva}는 {B/BT_REVIVAL}을, {P/Primine}은 {B/BT_BARRIER}+{B/BT_IMMUNE}을 제공합니다.",
             "zh": "夹攻与治疗。{P/Monad Eva}提供{B/BT_REVIVAL}；{P/Primine}提供{B/BT_BARRIER}+{B/BT_IMMUNE}。",
             "fr": "Attaques doubles et soins. {P/Monad Eva} apporte {B/BT_REVIVAL} ; {P/Primine} octroie {B/BT_BARRIER} + {B/BT_IMMUNE}.",

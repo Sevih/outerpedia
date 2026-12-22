@@ -50,8 +50,8 @@
       "items": [
         {
           "en": "Keep {P/Gnosis Dahlia} above 30% HP before each Berserk — the boss dispels 2 buffs before its skill, which strips her barrier and leaves her exposed to a death blow.",
-          "jp": "狂暴化前に{P/Gnosis Dahlia}のHPを30%以上に保つ — ボスはスキル使用前に強化効果を2個解除するため、彼女のバリアが剥がされ、致命の一撃に晒される。",
-          "kr": "광폭화 전 {P/Gnosis Dahlia}의 HP를 30% 이상으로 유지하세요 — 보스가 스킬 사용 전 강화 효과 2개를 해제하여 보호막이 제거되고, 치명적인 일격에 노출됩니다.",
+          "jp": "狂暴化前に{P/Gnosis Dahlia}のHPを30%以上に保つ — ボスはスキル使用前に強化効果を2個解除するため、彼女のシールドが剥がされ、致命の一撃に晒される。",
+          "kr": "광폭화 전 {P/Gnosis Dahlia}의 HP를 30% 이상으로 유지하세요 — 보스가 스킬 사용 전 강화 효과 2개를 해제하여 실드가 제거되고, 치명적인 일격에 노출됩니다.",
           "zh": "在Boss狂暴化前确保{P/Gnosis Dahlia}的HP保持在30%以上 — Boss在使用技能前会解除2个强化效果，剥离其护盾，使她暴露在致命一击之下。",
           "fr": "Maintenez {P/Gnosis Dahlia} au-dessus de 30% PV avant chaque Berserk — le Boss retire 2 buffs avant sa compétence, ce qui dissipe sa barrière et l'expose à un coup fatal.",
           "es": "Mantén a {P/Gnosis Dahlia} por encima del 30% de HP antes de cada Berserk: el jefe elimina 2 bonos antes de su skill, lo que le quita la barrera y la deja expuesta a un golpe mortal."
@@ -178,8 +178,8 @@
           "characters": ["Monad Iota"],
           "reason": {
             "en": "{B/BT_CALL_BACKUP} dual attacks and buff support.",
-            "jp": "{B/BT_CALL_BACKUP}による連携攻撃とバフサポート。",
-            "kr": "{B/BT_CALL_BACKUP} 연계 공격과 버프 지원.",
+            "jp": "{B/BT_CALL_BACKUP}による連携とバフサポート。",
+            "kr": "{B/BT_CALL_BACKUP} 협공과 버프 지원.",
             "zh": "{B/BT_CALL_BACKUP}连携攻击与增益支援。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP} et support de buffs.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP} y soporte de bonos."
@@ -189,8 +189,8 @@
           "characters": ["Monad Eva"],
           "reason": {
             "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} once damage ramps up.",
-            "jp": "{B/BT_CALL_BACKUP}による連携攻撃、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
-            "kr": "{B/BT_CALL_BACKUP} 연계 공격, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
+            "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
+            "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
             "zh": "{B/BT_CALL_BACKUP}连携攻击、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."

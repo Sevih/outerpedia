@@ -207,8 +207,8 @@ export const LABELS = {
   },
   tldrBreak: {
     en: "Only bosses have a Weakness Gauge, which attacks wear down with Weakness Gauge damage; heroes and regular enemies have none, so it plays no part in PvP. Once it is destroyed the boss is in Break for a few turns: it takes more damage and its Resilience is reduced, it loses its Rage and every non-permanent buff (debuffs stay), its Priority is reset to 0, it does not act, and each ally gets one extra turn in Speed order. If it is still alive afterwards, its gauge refills. Skill levels raise a skill's Weakness Gauge damage (often at level 2, sometimes higher), and some transcendence perks add to it too.",
-    jp: '弱点ゲージがあるのはボスだけで、攻撃のWGダメージで削れます。ヒーローや通常の敵には無いので、PvPでは関係ありません。壊れるとボスは数ターンの間ブレイク状態になります。受けるダメージが増えて効果抵抗が下がり、狂暴化と永続でないバフをすべて失い（デバフは残ります）、優先度が0に戻り、行動できなくなり、味方全員がスピード順に1回ずつ追加で行動できます。それでも倒せなければゲージは回復します。スキルレベルを上げるとWGダメージが上がります（レベル2が多いですが、もっと上の場合もあります）。超越の効果で上がるものもあります。',
-    kr: '약점 게이지는 보스에게만 있고, 공격의 WG 피해로 깎입니다. 영웅과 일반 적에게는 없으므로 PvP에서는 관계가 없습니다. 파괴되면 보스는 몇 턴 동안 브레이크 상태가 됩니다. 받는 피해가 늘고 효과 저항이 줄며, 광폭화와 영구적이지 않은 버프를 모두 잃고(디버프는 남습니다), 우선도가 0으로 초기화되며, 행동하지 못하고, 아군 전원이 속도 순으로 한 번씩 추가 행동합니다. 그래도 살아 있으면 게이지가 회복됩니다. 스킬 레벨을 올리면 WG 피해가 올라가며(2레벨인 경우가 많지만 더 높은 레벨인 것도 있습니다), 일부 초월 효과도 WG 피해를 더해 줍니다.',
+    jp: '弱点ゲージがあるのはボスだけで、攻撃のWGダメージで削れます。ヒーローや通常の敵には無いので、PvPでは関係ありません。壊れるとボスは数ターンの間ブレイク状態になります。受けるダメージが増えて効果抵抗が下がり、狂暴化と永続でないバフをすべて失い（デバフは残ります）、行動ゲージが0に戻り、行動できなくなり、味方全員がスピード順に1回ずつ追加で行動できます。それでも倒せなければゲージは回復します。スキルレベルを上げるとWGダメージが上がります（レベル2が多いですが、もっと上の場合もあります）。超越の効果で上がるものもあります。',
+    kr: '약점 게이지는 보스에게만 있고, 공격의 WG 피해로 깎입니다. 영웅과 일반 적에게는 없으므로 PvP에서는 관계가 없습니다. 파괴되면 보스는 몇 턴 동안 브레이크 상태가 됩니다. 받는 피해가 늘고 효과 저항이 줄며, 광폭화와 영구적이지 않은 버프를 모두 잃고(디버프는 남습니다), 행동 게이지가 0으로 초기화되며, 행동하지 못하고, 아군 전원이 속도 순으로 한 번씩 추가 행동합니다. 그래도 살아 있으면 게이지가 회복됩니다. 스킬 레벨을 올리면 WG 피해가 올라가며(2레벨인 경우가 많지만 더 높은 레벨인 것도 있습니다), 일부 초월 효과도 WG 피해를 더해 줍니다.',
     zh: '只有首领有弱点槽，攻击的WG伤害会把它削减；英雄和普通敌人都没有，所以PvP里不存在这个机制。打空后首领进入Break（力竭）状态数回合：受到的伤害增加、效果抵抗降低，失去狂暴化和所有非永久增益（减益保留），优先度归零，无法行动，每名队友按速度顺序额外行动一次；若首领仍存活，弱点槽会重新回满。提升技能等级会提高WG伤害（多在2级，有的更高），部分超越效果也会增加WG伤害。',
     fr: "Seuls les boss ont une Weakness Gauge, que les attaques entament avec leurs dégâts de Weakness Gauge ; les héros et les ennemis ordinaires n'en ont pas, donc elle ne joue pas en PvP. Une fois détruite, le boss est en Break pour quelques tours : il prend plus de dégâts et sa Résilience baisse, il perd sa Rage et tous ses buffs non permanents (les debuffs restent), sa priorité repasse à 0, il ne joue pas, et chaque allié gagne un tour supplémentaire dans l'ordre de vitesse. S'il survit, sa jauge se remplit à nouveau. Les niveaux de skill augmentent ses dégâts de Weakness Gauge (souvent au niveau 2, parfois plus haut), et certains bonus de transcendance en ajoutent aussi.",
     es: 'Solo los jefes tienen un Weakness Gauge, que los ataques desgastan con su daño de Weakness Gauge; los héroes y los enemigos normales no lo tienen, así que no cuenta en PvP. Una vez destruido, el jefe queda en Break durante unos turnos: recibe más daño y su Resiliencia baja, pierde su Furia y todos sus buffs no permanentes (los debuffs se quedan), su prioridad vuelve a 0, no actúa, y cada aliado gana un turno extra por orden de velocidad. Si sigue vivo después, su medidor se recarga. Los niveles de habilidad aumentan su daño de Weakness Gauge (a menudo en el nivel 2, a veces más arriba), y algunos bonus de trascendencia también lo suman.',
@@ -250,7 +250,7 @@ export const LABELS = {
     en: 'A hero grows four ways: levels, up to {V/limit-break-from-level} then {V/character-max-level} with Limit Break; stars, up to {V/transcend-max-star}★ through transcendence paid with hero pieces (from duplicates and the Doppelgänger stages); skill levels, with skill manuals; and gear, including the Exclusive Equipment unlocked at Affinity 10. Order and sources in the {L/hero growth guide|/guides/general-guides/heroes-growth}.',
     jp: 'ヒーローの育成は4つです。レベルは{V/limit-break-from-level}まで、限界突破で{V/character-max-level}まで。星はヒーローのかけらを使う超越で{V/transcend-max-star}★まで（重複ヒーローと自己像幻視退治で手に入ります）。スキルレベルはスキル教本で。そして装備、親密度10で解放される専用装備も含みます。順番と入手先は{L/育成ガイド|/guides/general-guides/heroes-growth}を参照。',
     kr: '영웅은 네 가지로 성장합니다. 레벨은 {V/limit-break-from-level}까지, 한계 돌파로 {V/character-max-level}까지. 별은 영웅 조각을 쓰는 초월로 {V/transcend-max-star}★까지(중복 영웅과 도플갱어 퇴치에서 얻습니다). 스킬 레벨은 스킬 교본으로. 그리고 장비, 애정도 10에서 해금되는 전용장비까지. 순서와 출처는 {L/육성 가이드|/guides/general-guides/heroes-growth} 참고.',
-    zh: '英雄有四条培养线：等级，到{V/limit-break-from-level}级，再靠极限突破到{V/character-max-level}；星级，用英雄碎片超越到{V/transcend-max-star}★（来自重复英雄和击退二重身）；技能等级，用技能教材；还有装备，包括亲密度10级解锁的专属装备。顺序和来源参见{L/培养指南|/guides/general-guides/heroes-growth}。',
+    zh: '英雄有四条培养线：等级，到{V/limit-break-from-level}级，再靠极限突破到{V/character-max-level}；星级，用同伴碎片超越到{V/transcend-max-star}★（来自重复英雄和击退二重身）；技能等级，用技能教材；还有装备，包括亲密度10级解锁的专属装备。顺序和来源参见{L/培养指南|/guides/general-guides/heroes-growth}。',
     fr: "Un héros grandit de quatre façons : les niveaux, jusqu'à {V/limit-break-from-level} puis {V/character-max-level} avec le Limit Break ; les étoiles, jusqu'à {V/transcend-max-star}★ par transcendance payée en hero pieces (les doublons s'y convertissent, et « Vaincre le Doppelgänger » en donne) ; les niveaux de skill, avec les manuels de compétence ; et le gear, dont l'Équipement exclusif débloqué à l'Affinité 10. Ordre et sources dans le {L/guide de croissance des héros|/guides/general-guides/heroes-growth}.",
     es: 'Un héroe crece de cuatro formas: niveles, hasta {V/limit-break-from-level} y luego {V/character-max-level} con el Limit Break; estrellas, hasta {V/transcend-max-star}★ mediante la trascendencia pagada con fragmentos de héroe (de los duplicados y de «Vencer al Doppelgänger»); niveles de habilidad, con manuales de habilidad; y gear, incluido el Equipo Exclusivo que se desbloquea con Afinidad 10. Orden y fuentes en la {L/guía de crecimiento de héroes|/guides/general-guides/heroes-growth}.',
   },
@@ -274,8 +274,8 @@ export const LABELS = {
   /* ═══ Combat ═══ */
   cTurn: {
     en: 'There is no fixed turn order: each unit fills a priority gauge from 0% to 100% at a pace set by its {S/SPD}, and acts at 100%. Skills can also push priority up or down ({B/BT_ACTION_GAUGE}, {D/BT_ACTION_GAUGE}). See the {L/Stats guide|/guides/general-guides/stats}.',
-    jp: '行動順は固定ではありません。各ユニットは{S/SPD}に応じた速さで優先度を0%から100%まで溜め、100%で行動します。スキルで優先度を上げ下げすることもできます（{B/BT_ACTION_GAUGE}、{D/BT_ACTION_GAUGE}）。{L/ステータスガイド|/guides/general-guides/stats}を参照。',
-    kr: '정해진 턴 순서는 없습니다. 각 유닛은 {S/SPD}에 따른 빠르기로 우선도를 0%에서 100%까지 채우고, 100%가 되면 행동합니다. 스킬로 우선도를 올리거나 내릴 수도 있습니다({B/BT_ACTION_GAUGE}, {D/BT_ACTION_GAUGE}). {L/스탯 가이드|/guides/general-guides/stats} 참고.',
+    jp: '行動順は固定ではありません。各ユニットは{S/SPD}に応じた速さで行動ゲージを0%から100%まで溜め、100%で行動します。スキルで行動ゲージを上げ下げすることもできます（{B/BT_ACTION_GAUGE}、{D/BT_ACTION_GAUGE}）。{L/ステータスガイド|/guides/general-guides/stats}を参照。',
+    kr: '정해진 턴 순서는 없습니다. 각 유닛은 {S/SPD}에 따른 빠르기로 행동 게이지를 0%에서 100%까지 채우고, 100%가 되면 행동합니다. 스킬로 행동 게이지를 올리거나 내릴 수도 있습니다({B/BT_ACTION_GAUGE}, {D/BT_ACTION_GAUGE}). {L/스탯 가이드|/guides/general-guides/stats} 참고.',
     zh: '没有固定的回合顺序：每个单位按自己的{S/SPD}把行动值从0%推到100%，到100%时行动。技能还能提高或降低行动值（{B/BT_ACTION_GAUGE}、{D/BT_ACTION_GAUGE}）。参见{L/属性指南|/guides/general-guides/stats}。',
     fr: "Pas d'ordre de tour fixe : chaque unité remplit une jauge de priorité de 0 % à 100 % à un rythme fixé par sa {S/SPD}, et agit à 100 %. Des skills font aussi monter ou baisser la priorité ({B/BT_ACTION_GAUGE}, {D/BT_ACTION_GAUGE}). Voir le {L/guide Stats|/guides/general-guides/stats}.",
     es: 'No hay un orden de turnos fijo: cada unidad llena un medidor de prioridad del 0 % al 100 % al ritmo que marca su {S/SPD}, y actúa al llegar al 100 %. Algunas habilidades también suben o bajan la prioridad ({B/BT_ACTION_GAUGE}, {D/BT_ACTION_GAUGE}). Consulta la {L/guía de Stats|/guides/general-guides/stats}.',
@@ -322,8 +322,8 @@ export const LABELS = {
   },
   cWg: {
     en: 'A gauge that only bosses have, and that attacks wear down with Weakness Gauge damage (WG damage). Once it is destroyed the boss is in Break for a few turns: it takes more damage, its Resilience is reduced, it loses its Rage and every non-permanent buff (debuffs stay), its Priority is reset to 0, it does not act and each ally gets one extra turn in Speed order.',
-    jp: 'ボスだけが持つゲージで、攻撃で削ります（WGダメージ）。ゲージを壊すとボスは数ターンの間ブレイク状態になり、受けるダメージが増え、効果抵抗が下がり、狂暴化と永続でないバフをすべて失い（デバフは残ります）、優先度が0に戻り、行動できなくなり、味方全員がスピード順に1回ずつ追加で行動できます。',
-    kr: '보스에게만 있는 게이지로, 공격으로 깎습니다(WG 피해). 게이지가 파괴되면 보스는 몇 턴 동안 브레이크 상태가 되어 받는 피해가 늘고, 효과 저항이 줄며, 광폭화와 영구적이지 않은 버프를 모두 잃고(디버프는 남습니다), 우선도가 0으로 초기화되며, 행동하지 못하고, 아군 전원이 속도 순으로 한 번씩 추가 행동합니다.',
+    jp: 'ボスだけが持つゲージで、攻撃で削ります（WGダメージ）。ゲージを壊すとボスは数ターンの間ブレイク状態になり、受けるダメージが増え、効果抵抗が下がり、狂暴化と永続でないバフをすべて失い（デバフは残ります）、行動ゲージが0に戻り、行動できなくなり、味方全員がスピード順に1回ずつ追加で行動できます。',
+    kr: '보스에게만 있는 게이지로, 공격으로 깎습니다(WG 피해). 게이지가 파괴되면 보스는 몇 턴 동안 브레이크 상태가 되어 받는 피해가 늘고, 효과 저항이 줄며, 광폭화와 영구적이지 않은 버프를 모두 잃고(디버프는 남습니다), 행동 게이지가 0으로 초기화되며, 행동하지 못하고, 아군 전원이 속도 순으로 한 번씩 추가 행동합니다.',
     zh: '只有首领才有的槽，靠攻击削减（WG伤害）。打空后首领进入Break（力竭）状态数回合：受到的伤害增加，效果抵抗降低，失去狂暴化和所有非永久增益（减益保留），优先度归零，无法行动，每名队友按速度顺序额外行动一次。',
     fr: "Une jauge que seuls les boss ont, et que les attaques entament (dégâts de Weakness Gauge, « WG damage »). Une fois détruite, le boss est en Break pour quelques tours : il prend plus de dégâts, sa Résilience baisse, il perd sa Rage et tous ses buffs non permanents (les debuffs restent), sa priorité repasse à 0, il ne joue pas et chaque allié gagne un tour supplémentaire dans l'ordre de vitesse.",
     es: 'Un medidor que solo tienen los jefes, y que los ataques van desgastando (daño de Weakness Gauge, «WG damage»). Cuando se destruye, el jefe queda en Break durante unos turnos: recibe más daño, su Resiliencia baja, pierde su Furia y todos sus buffs no permanentes (los debuffs se quedan), su prioridad vuelve a 0, no actúa y cada aliado gana un turno extra por orden de velocidad.',
@@ -338,8 +338,8 @@ export const LABELS = {
   },
   cExtraTurn: {
     en: '{B/BT_ADDITIVE_TURN}: the hero immediately plays another full turn, then returns to 0% priority.',
-    jp: '{B/BT_ADDITIVE_TURN}：ヒーローがすぐにもう1ターン丸ごと行動し、その後、優先度が0%に戻ります。',
-    kr: '{B/BT_ADDITIVE_TURN}: 영웅이 곧바로 온전한 턴을 한 번 더 진행한 뒤, 우선도가 0%로 돌아갑니다.',
+    jp: '{B/BT_ADDITIVE_TURN}：ヒーローがすぐにもう1ターン丸ごと行動し、その後、行動ゲージが0%に戻ります。',
+    kr: '{B/BT_ADDITIVE_TURN}: 영웅이 곧바로 온전한 턴을 한 번 더 진행한 뒤, 행동 게이지가 0%로 돌아갑니다.',
     zh: '{B/BT_ADDITIVE_TURN}：英雄立刻再进行一个完整回合，之后行动值回到0%。',
     fr: '{B/BT_ADDITIVE_TURN} : le héros rejoue aussitôt un tour complet, puis revient à 0 % de priorité.',
     es: '{B/BT_ADDITIVE_TURN}: el héroe juega de inmediato otro turno completo y después vuelve al 0 % de prioridad.',
@@ -378,8 +378,8 @@ export const LABELS = {
   },
   cSpeedTuning: {
     en: "Setting each hero's {S/SPD} so that the team acts in the intended order, the buffer before the DPS for instance. Starting priority is proportional to Speed, plus a hidden random 0 to 5%, so a narrow margin can flip; and Speed works in steps, so the target is a threshold, not a round number. The Speed comes from gear: Speed substats, a Speed main stat on the accessory and the {AS/Speed Set}. See the {L/Stats guide|/guides/general-guides/stats}.",
-    jp: '各ヒーローの{S/SPD}を調整して、たとえばバッファーがDPSより先に動くように、狙った順番でチームを動かすことです。開始時の優先度は速度に比例し、さらに見えない0〜5%のランダムが乗るため、わずかな差は逆転することがあります。速度は段階的に効くので、目標は切りの良い数字ではなくしきい値です。速度は装備で稼ぎます。速度のサブオプション、アクセサリーの速度メインオプション、そして{AS/Speed Set}です。{L/ステータスガイド|/guides/general-guides/stats}を参照。',
-    kr: '각 영웅의 {S/SPD}를 맞춰, 예를 들어 버퍼가 딜러보다 먼저 움직이도록 의도한 순서로 팀을 움직이게 하는 일입니다. 시작 우선도는 속도에 비례하고 숨겨진 0~5%의 무작위가 더해지므로 근소한 차이는 뒤집힐 수 있습니다. 또 속도는 단계적으로 작용하므로 목표는 딱 떨어지는 숫자가 아니라 기준점입니다. 속도는 장비에서 나옵니다. 속도 서브 옵션, 악세서리의 속도 메인 옵션, 그리고 {AS/Speed Set}입니다. {L/스탯 가이드|/guides/general-guides/stats} 참고.',
+    jp: '各ヒーローの{S/SPD}を調整して、たとえばバッファーがDPSより先に動くように、狙った順番でチームを動かすことです。開始時の行動ゲージは速度に比例し、さらに見えない0〜5%のランダムが乗るため、わずかな差は逆転することがあります。速度は段階的に効くので、目標は切りの良い数字ではなくしきい値です。速度は装備で稼ぎます。速度のサブオプション、アクセサリーの速度メインオプション、そして{AS/Speed Set}です。{L/ステータスガイド|/guides/general-guides/stats}を参照。',
+    kr: '각 영웅의 {S/SPD}를 맞춰, 예를 들어 버퍼가 딜러보다 먼저 움직이도록 의도한 순서로 팀을 움직이게 하는 일입니다. 시작 행동 게이지는 속도에 비례하고 숨겨진 0~5%의 무작위가 더해지므로 근소한 차이는 뒤집힐 수 있습니다. 또 속도는 단계적으로 작용하므로 목표는 딱 떨어지는 숫자가 아니라 기준점입니다. 속도는 장비에서 나옵니다. 속도 서브 옵션, 악세서리의 속도 메인 옵션, 그리고 {AS/Speed Set}입니다. {L/스탯 가이드|/guides/general-guides/stats} 참고.',
     zh: '调整每个英雄的{S/SPD}，让队伍按预想的顺序行动，比如增益手先于输出。起始优先度与速度成正比，再加上一个隐藏的0到5%随机值，所以差距太小可能会反转；而且速度按阶梯生效，目标应该是一个阈值而不是整数。速度来自装备：速度副属性、饰品的速度主属性，以及{AS/Speed Set}。参见{L/属性指南|/guides/general-guides/stats}。',
     fr: "Régler la {S/SPD} de chaque héros pour que l'équipe agisse dans l'ordre voulu, le buffer avant le DPS par exemple. La priorité de départ est proportionnelle à la vitesse, plus un aléa caché de 0 à 5 %, donc une marge étroite peut s'inverser ; et la vitesse joue par paliers, donc la cible est un seuil, pas un chiffre rond. La vitesse vient du gear : substats de vitesse, main stat de vitesse sur l'accessoire et {AS/Speed Set}. Voir le {L/guide Stats|/guides/general-guides/stats}.",
     es: 'Ajustar la {S/SPD} de cada héroe para que el equipo actúe en el orden previsto, el buffer antes que el DPS por ejemplo. La prioridad inicial es proporcional a la velocidad, más un azar oculto del 0 al 5 %, así que un margen estrecho puede darse la vuelta; y la velocidad funciona por escalones, así que el objetivo es un umbral, no una cifra redonda. La velocidad viene del gear: sub-stats de velocidad, Main Stat de velocidad en el accesorio y el {AS/Speed Set}. Consulta la {L/guía de Stats|/guides/general-guides/stats}.',
@@ -519,7 +519,7 @@ export const LABELS = {
   gGear: {
     en: 'What a hero wears: a weapon, an accessory and four armor pieces (helmet, armor, gloves, shoes), plus Special Gear (Exclusive Equipment and Talisman). Every piece adds stats; Legendary weapons and accessories also carry a skill, armor pieces a set effect.',
     jp: 'ヒーローが身につけるもの：武器、アクセサリー、防具4部位（ヘルム、アーマー、ガントレット、シューズ）、そして特殊装備（専用装備とタリスマン）。どの装備もステータスを上げ、レジェンドの武器とアクセサリーにはスキルが、防具にはセット効果が付きます。',
-    kr: '영웅이 착용하는 것: 무기, 악세서리, 방어구 4부위(투구, 아머, 장갑, 신발), 그리고 특수 장비(전용장비와 탈리스만). 모든 장비가 스탯을 올려 주며, 레전더리 무기와 악세서리에는 스킬이, 방어구에는 세트 효과가 붙습니다.',
+    kr: '영웅이 착용하는 것: 무기, 악세서리, 방어구 4부위(투구, 아머, 장갑, 신발), 그리고 특수 장비(전용장비와 탈리스만). 모든 장비가 스탯을 올려 주며, 전설 무기와 악세서리에는 스킬이, 방어구에는 세트 효과가 붙습니다.',
     zh: '英雄穿戴的东西：武器、饰品和四件防具（头盔、护甲、手套、鞋子），外加特殊装备（专属装备和护身符）。每件装备都提供属性；传说品质的武器和饰品还带技能，防具带套装效果。',
     fr: "Ce que porte un héros : une arme, un accessoire et quatre pièces d'armure (casque, armure, gants, bottes), plus le Special Gear (Équipement exclusif et Talisman). Chaque pièce donne des stats ; les armes et accessoires Legendary portent aussi un skill, les pièces d'armure un effet de set.",
     es: 'Lo que lleva un héroe: un arma, un accesorio y cuatro piezas de armadura (casco, armadura, guantes, botas), más el Special Gear (Exclusive Equipment y Talismán). Cada pieza da estadísticas; las armas y accesorios Legendarios llevan además una habilidad, y las piezas de armadura un efecto de set.',
@@ -566,8 +566,8 @@ export const LABELS = {
   },
   gReroll: {
     en: "Changing a piece's substats with Transistones: all four at once, or a single one. Main stats cannot be rerolled.",
-    jp: 'トランジストーンで装備のサブオプションを変えること。4つすべて、または1つだけを選べます。メインオプションは変えられません。',
-    kr: '트랜지스톤으로 장비의 서브 옵션을 바꾸는 것. 4개 전부 또는 하나만 바꿀 수 있습니다. 메인 옵션은 바꿀 수 없습니다.',
+    jp: 'トランストーンで装備のサブオプションを変えること。4つすべて、または1つだけを選べます。メインオプションは変えられません。',
+    kr: '트랜스톤으로 장비의 서브 옵션을 바꾸는 것. 4개 전부 또는 하나만 바꿀 수 있습니다. 메인 옵션은 바꿀 수 없습니다.',
     zh: '用转换石更换装备的副属性：四条一起换，或只换其中一条。主属性无法重置。',
     fr: "Changer les substats d'une pièce avec des Transistones : les quatre d'un coup, ou une seule. Les main stats ne se relancent pas.",
     es: 'Cambiar los sub-stats de una pieza con Transistones: los cuatro a la vez o uno solo. Los Main Stats no se pueden cambiar.',
@@ -1000,7 +1000,7 @@ export const LABELS = {
   mGr: {
     en: 'The boss fought with your guild, one month out of two (it alternates with World Boss), an important source of gems and Ether.',
     jp: 'ギルドで挑むボスで、2か月に1回開催（ワールドボスと交互）。ジェムとエーテルの重要な入手源です。',
-    kr: '길드와 함께 도전하는 보스로, 두 달에 한 번 열립니다(월드 보스와 교대). 젬과 에테르의 중요한 획득처입니다.',
+    kr: '길드와 함께 도전하는 보스로, 두 달에 한 번 열립니다(월드 보스와 교대). 보석과 에테르의 중요한 획득처입니다.',
     zh: '与公会一起挑战的首领，每两个月一次（与世界首领交替），是宝石和以太的重要来源。',
     fr: "Le boss affronté avec sa guilde, un mois sur deux (il alterne avec le Boss mondial), une source importante de gems et d'Ether.",
     es: 'El jefe que se combate con el gremio, un mes de cada dos (alterna con Jefe mundial), una fuente importante de gemas y éter.',

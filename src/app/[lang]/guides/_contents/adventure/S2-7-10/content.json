@@ -3,7 +3,7 @@
     "en": "Vlada is a powerful boss who inflicts deadly burn debuffs that can be detonated instantly. She gains permanent buff enhancement and only takes weakness damage from non-burning enemies.",
     "jp": "ヴラダは即座に爆発させられる致命的な火傷デバフを付与する強力なボスです。永続的なバフ強化を獲得し、火傷していない敵からの弱点ダメージのみ受けます。",
     "kr": "블라다는 즉시 폭발시킬 수 있는 치명적인 화상 디버프를 부여하는 강력한 보스입니다. 영구적인 버프 강화를 획득하고, 화상에 걸리지 않은 적의 약점 피해만 받습니다.",
-    "zh": "布拉达是一个强大的Boss，会施加可以立即引爆的致命灼烧减益。她获得永久增益强化，只受到未灼烧敌人的弱点伤害。",
+    "zh": "布拉达是一个强大的Boss，会施加可以立即引爆的致命烧伤减益。她获得永久增益强化，只受到未烧伤敌人的弱点伤害。",
     "fr": "Vlada est une Boss puissante qui inflige de dangereux debuffs de burn pouvant être détonés instantanément. Elle bénéficie d'une amplification permanente de buffs et ne prend des dégâts de weakness que de la part d'ennemis non-burning.",
     "es": "Vlada es un jefe poderoso que inflige debuffs mortales de Quemadura que puede detonar al instante. Gana mejora de bono permanente y solo recibe daño de debilidad de enemigos que no infligen Quemadura."
   },
@@ -51,7 +51,7 @@
         "en": "{D/BT_STAT|ST_ATK} to reduce burn damage.",
         "jp": "{D/BT_STAT|ST_ATK}で火傷ダメージを軽減。",
         "kr": "{D/BT_STAT|ST_ATK}로 화상 피해 감소.",
-        "zh": "{D/BT_STAT|ST_ATK}减少灼烧伤害。",
+        "zh": "{D/BT_STAT|ST_ATK}减少烧伤伤害。",
         "fr": "{D/BT_STAT|ST_ATK} pour réduire les dégâts de burn.",
         "es": "{D/BT_STAT|ST_ATK} para reducir el daño de Quemadura."
       }

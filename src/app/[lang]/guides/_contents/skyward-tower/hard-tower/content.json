@@ -258,8 +258,8 @@
     },
     "allow-you-to-prevent-boss": {
       "en": "Allow you to prevent boss barrier with {D/BT_SEALED}",
-      "jp": "{D/BT_SEALED}でボスのバリア付与を防げる",
-      "kr": "{D/BT_SEALED}(으)로 보스의 보호막을 방지 가능",
+      "jp": "{D/BT_SEALED}でボスのシールド付与を防げる",
+      "kr": "{D/BT_SEALED}(으)로 보스의 실드를 방지 가능",
       "zh": "可用{D/BT_SEALED}阻止Boss获得护盾",
       "fr": "Permet d'empêcher le bouclier du boss avec {D/BT_SEALED}",
       "es": "Te permite evitar la barrera del jefe con {D/BT_SEALED}"

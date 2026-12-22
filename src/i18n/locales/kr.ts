@@ -587,7 +587,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.tier': '단계',
   'tools.damage-calculator.target.floor': '층',
   'tools.damage-calculator.target.geas_note':
-    '이 계산에 영향을 주는 게아스만 표시합니다. 오른쪽 수치는 점수 보정입니다.',
+    '이 계산에 영향을 주는 기아스만 표시합니다. 오른쪽 수치는 점수 보정입니다.',
   'tools.damage-calculator.target.drawn_buffs': '보스 적용 효과',
   'tools.damage-calculator.target.drawn_buffs_note':
     '전투마다 무작위로 부여됩니다. 게임에 표시된 효과를 선택하세요(최대 {max}개).',
@@ -994,10 +994,10 @@ const kr: Record<TranslationKey, string> = {
   'tower.restrictions': '제한',
 
   // Guild Raid
-  'guildraid.geas': '게아스 수정',
+  'guildraid.geas': '기아스 수정',
   'guildraid.total_multiplier': '총 점수 배율',
   'guildraid.geas_table_full': '전체 해금 표 보기',
-  'guildraid.active_geas': '활성 게아스',
+  'guildraid.active_geas': '활성 기아스',
   'guildraid.sub_boss': '보스 {n}',
   'requirements.title': '요구사항',
   'requirements.prio': '우선순위',

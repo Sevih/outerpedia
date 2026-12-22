@@ -597,7 +597,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.tier': '段階',
   'tools.damage-calculator.target.floor': '階',
   'tools.damage-calculator.target.geas_note':
-    'この計算に影響するゲアスのみ表示します。右の数値はスコア補正です。',
+    'この計算に影響するギアスのみ表示します。右の数値はスコア補正です。',
   'tools.damage-calculator.target.drawn_buffs': 'ボスに適用される効果',
   'tools.damage-calculator.target.drawn_buffs_note':
     '戦闘ごとにランダムで付与されます。ゲームに表示された効果を選択してください（最大{max}個）。',
@@ -1004,10 +1004,10 @@ const jp: Record<TranslationKey, string> = {
   'tower.restrictions': '制限',
 
   // Guild Raid
-  'guildraid.geas': 'ゲアス修正',
+  'guildraid.geas': 'ギアス修正',
   'guildraid.total_multiplier': 'スコア倍率合計',
   'guildraid.geas_table_full': '解放テーブル全体を表示',
-  'guildraid.active_geas': '有効なゲアス',
+  'guildraid.active_geas': '有効なギアス',
   'guildraid.sub_boss': 'ボス{n}',
   'requirements.title': '必要条件',
   'requirements.prio': '優先度',
@@ -1555,7 +1555,7 @@ const jp: Record<TranslationKey, string> = {
     'エレメンタルタワーをデイリータスクから非表示にする（リセットしない永続コンテンツ）',
   'progress.allRegularHeroesSixStar': '一般ヒーロー全員6★達成',
   'progress.allRegularHeroesSixStarDesc':
-    'ドッペルゲンガー討伐をデイリータスクから非表示にする（一般ヒーローの6★育成にのみ有用）',
+    '自己像幻視退治をデイリータスクから非表示にする（一般ヒーローの6★育成にのみ有用）',
   'progress.category.tasks': 'タスク',
   'progress.category.craft': '製作',
   'progress.category.shop': 'ショップ',

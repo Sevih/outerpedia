@@ -40,7 +40,7 @@
           "ul": [
             {
               "en": "{P/Sterope} : S3 and Skill Chain with her first",
-              "jp": "{P/Sterope} : S3を使い、最初にスキルチェーン",
+              "jp": "{P/Sterope} : S3を使い、最初にチェーンスキル",
               "kr": "{P/Sterope} : S3 사용 후 먼저 스킬 체인",
               "zh": "{P/Sterope} : 使用S3，首先进行技能连锁",
               "fr": "{P/Sterope} : S3 et lancez le Skill Chain avec elle en premier",
@@ -75,8 +75,8 @@
         {
           "p": {
             "en": "Use {I-T/Rogue's Charm} / {I-T/Sage's Charm} depending on your critical chance",
-            "jp": "クリティカル率に応じて{I-T/Rogue's Charm}または{I-T/Sage's Charm}を使用",
-            "kr": "치명타 확률에 따라 {I-T/Rogue's Charm} / {I-T/Sage's Charm} 사용",
+            "jp": "会心率に応じて{I-T/Rogue's Charm}または{I-T/Sage's Charm}を使用",
+            "kr": "치명 확률에 따라 {I-T/Rogue's Charm} / {I-T/Sage's Charm} 사용",
             "zh": "根据暴击率选择使用{I-T/Rogue's Charm}或{I-T/Sage's Charm}",
             "fr": "Utilisez le {I-T/Rogue's Charm} / {I-T/Sage's Charm} selon votre taux de critique",
             "es": "Usa {I-T/Rogue's Charm} / {I-T/Sage's Charm} según tu tasa de crítico"
@@ -119,8 +119,8 @@
         {
           "p": {
             "en": "Use {P/Monad Eva} S1B3 before boss enrage skill (even if it won't kill you)",
-            "jp": "ボスの激怒スキル前に{P/Monad Eva} S1B3を使用（死なない場合でも）",
-            "kr": "보스 격노 스킬 전에 {P/Monad Eva} S1B3 사용 (죽지 않더라도)",
+            "jp": "ボスの狂暴化スキル前に{P/Monad Eva} S1B3を使用（死なない場合でも）",
+            "kr": "보스 광폭화 스킬 전에 {P/Monad Eva} S1B3 사용 (죽지 않더라도)",
             "zh": "在Boss狂暴技能前使用{P/Monad Eva} S1B3（即使不会死也要用）",
             "fr": "Utilisez le S1B3 de {P/Monad Eva} avant la compétence d'enrage du Boss (même si elle ne vous tuera pas)",
             "es": "Usa {P/Monad Eva} S1B3 antes del skill de enfurecimiento del jefe (incluso si no te va a matar)"
@@ -139,7 +139,7 @@
         "en": "Burn Team",
         "jp": "バーン編成",
         "kr": "화상 팀",
-        "zh": "燃烧队伍",
+        "zh": "烧伤队伍",
         "fr": "Équipe Burn",
         "es": "Equipo de Quemadura"
       },

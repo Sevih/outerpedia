@@ -576,7 +576,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.rank': '评级',
   'tools.damage-calculator.target.tier': '阶段',
   'tools.damage-calculator.target.floor': '层',
-  'tools.damage-calculator.target.geas_note': '仅显示会影响此计算的吉亚斯，右侧数值为分数修正。',
+  'tools.damage-calculator.target.geas_note': '仅显示会影响此计算的基亚斯，右侧数值为分数修正。',
   'tools.damage-calculator.target.drawn_buffs': '首领应用效果',
   'tools.damage-calculator.target.drawn_buffs_note':
     '每场战斗随机获得，请勾选游戏中显示的效果（最多{max}个）。',
@@ -971,10 +971,10 @@ const zh: Record<TranslationKey, string> = {
   'tower.restrictions': '限制条件',
 
   // Guild Raid
-  'guildraid.geas': '吉亚斯',
+  'guildraid.geas': '基亚斯',
   'guildraid.total_multiplier': '总分数倍率',
   'guildraid.geas_table_full': '查看完整解锁表',
-  'guildraid.active_geas': '激活的吉亚斯',
+  'guildraid.active_geas': '激活的基亚斯',
   'guildraid.sub_boss': '首领{n}',
   'requirements.title': '需求',
   'requirements.prio': '优先',

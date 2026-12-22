@@ -46,7 +46,7 @@
       "characters": ["Primine", "Mene"],
       "reason": {
         "en": "With {B/DEBUFF_REMOVAL}, {B/IMMUNITY} and bonus {D/BT_WG_DMG} on her Skill Chain, {P/Primine} is the best {C/Healer} option here.",
-        "jp": "スキルチェーンで{B/DEBUFF_REMOVAL}、{B/IMMUNITY}、追加の{D/BT_WG_DMG}を与える{P/Primine}が、ここでは最適な{C/Healer}だ。",
+        "jp": "チェーンスキルで{B/DEBUFF_REMOVAL}、{B/IMMUNITY}、追加の{D/BT_WG_DMG}を与える{P/Primine}が、ここでは最適な{C/Healer}だ。",
         "kr": "{B/DEBUFF_REMOVAL}, {B/IMMUNITY}, 그리고 {D/BT_WG_DMG}가 스킬 체인에 적용되는 {P/Primine}는 이곳에서 최고의 {C/Healer} 선택지입니다.",
         "zh": "凭借{B/DEBUFF_REMOVAL}、{B/IMMUNITY}以及连携技能带来的额外{D/BT_WG_DMG}加成，{P/Primine}是此处最佳的{C/Healer}选择。",
         "fr": "Avec {B/DEBUFF_REMOVAL}, {B/IMMUNITY} et le bonus de {D/BT_WG_DMG} de sa chaîne de compétences, {P/Primine} est la meilleure option de {C/Healer} ici.",

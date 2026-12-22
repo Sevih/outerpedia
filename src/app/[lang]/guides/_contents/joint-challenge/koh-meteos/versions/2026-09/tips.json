@@ -26,8 +26,8 @@
     },
     {
       "en": "Non-attack skills increase critical damage taken by 100% (max 3 stacks).",
-      "jp": "非攻撃スキルで被クリティカルダメージが100%増加（最大3スタック）。",
-      "kr": "비공격 스킬 사용 시 받는 치명타 피해 100% 증가 (최대 3중첩).",
+      "jp": "非攻撃スキルで被会心ダメージが100%増加（最大3スタック）。",
+      "kr": "비공격 스킬 사용 시 받는 치명 피해 100% 증가 (최대 3중첩).",
       "zh": "非攻击技能使受到的暴击伤害增加100%（最多3层）。",
       "fr": "Les skills non-offensifs augmentent les dégâts critiques subis de 100% (max 3 stacks).",
       "es": "Los skills que no sean de ataque aumentan el daño crítico recibido en 100% (máx. 3 stacks)."

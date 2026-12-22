@@ -34,8 +34,8 @@
     },
     {
       "en": "Tune your team's speed so all units reach 100% Priority before starting Skill Chains. This prevents the boss from cutting in despite gaining action gauge from hits (it gains 20% per hit).",
-      "jp": "チームのスピードを調整し、チェーンアタック開始前に全ユニットが100%優先度に到達するようにする。これにより、被弾時に行動ゲージを獲得してもボスが割り込むのを防ぐ（1ヒットあたり20%獲得）。",
-      "kr": "팀의 속도를 조정하여 체인 어택 시작 전에 모든 유닛이 100% 우선도에 도달하도록 하세요. 이렇게 하면 피격으로 행동 게이지를 얻더라도 보스가 끼어들지 못합니다 (피격당 20% 획득).",
+      "jp": "チームのスピードを調整し、チェーンアタック開始前に全ユニットが100%行動ゲージに到達するようにする。これにより、被弾時に行動ゲージを獲得してもボスが割り込むのを防ぐ（1ヒットあたり20%獲得）。",
+      "kr": "팀의 속도를 조정하여 체인 어택 시작 전에 모든 유닛이 100% 행동 게이지에 도달하도록 하세요. 이렇게 하면 피격으로 행동 게이지를 얻더라도 보스가 끼어들지 못합니다 (피격당 20% 획득).",
       "zh": "调整队伍速度，使所有单位在开始连锁攻击前达到100%优先级。这可以防止Boss尽管从受击中获得行动条仍能插入行动（每次受击获得20%）。",
       "fr": "Ajustez la speed de votre équipe pour que toutes les unités atteignent 100% de Priority avant de lancer les Skill Chains. Cela empêche le Boss de cut-in malgré le gain de jauge d'action sur chaque hit (20% par hit).",
       "es": "Ajusta la velocidad de tu equipo para que todas las unidades alcancen el 100% de Prioridad antes de comenzar las Skill Chains. Esto evita que el jefe se interponga pese a ganar barra de acción con los golpes (gana 20% por golpe)."

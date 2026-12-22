@@ -22,7 +22,7 @@
             "notes": [
               {
                 "en": "S3 and Skill Chain with her first",
-                "jp": "S3を使い、最初にスキルチェーン",
+                "jp": "S3を使い、最初にチェーンスキル",
                 "kr": "S3 사용 후 먼저 스킬 체인",
                 "zh": "使用S3，首先进行技能连锁",
                 "fr": "S3 et lancez le Skill Chain avec elle en premier",
@@ -75,8 +75,8 @@
         {
           "p": {
             "en": "Use {I-T/Rogue's Charm} / {I-T/Sage's Charm} depending on your critical chance",
-            "jp": "クリティカル率に応じて{I-T/Rogue's Charm}または{I-T/Sage's Charm}を使用",
-            "kr": "치명타 확률에 따라 {I-T/Rogue's Charm} / {I-T/Sage's Charm} 사용",
+            "jp": "会心率に応じて{I-T/Rogue's Charm}または{I-T/Sage's Charm}を使用",
+            "kr": "치명 확률에 따라 {I-T/Rogue's Charm} / {I-T/Sage's Charm} 사용",
             "zh": "根据暴击率选择使用{I-T/Rogue's Charm}或{I-T/Sage's Charm}",
             "fr": "Utilisez le {I-T/Rogue's Charm} / {I-T/Sage's Charm} selon votre taux de critique",
             "es": "Usa {I-T/Rogue's Charm} / {I-T/Sage's Charm} según tu tasa de crítico"
@@ -119,8 +119,8 @@
         {
           "p": {
             "en": "Use {P/Monad Eva} S1B3 before boss enrage skill (even if it won't kill you)",
-            "jp": "ボスの激怒スキル前に{P/Monad Eva} S1B3を使用（死なない場合でも）",
-            "kr": "보스 격노 스킬 전에 {P/Monad Eva} S1B3 사용 (죽지 않더라도)",
+            "jp": "ボスの狂暴化スキル前に{P/Monad Eva} S1B3を使用（死なない場合でも）",
+            "kr": "보스 광폭화 스킬 전에 {P/Monad Eva} S1B3 사용 (죽지 않더라도)",
             "zh": "在Boss狂暴技能前使用{P/Monad Eva} S1B3（即使不会死也要用）",
             "fr": "Utilisez le S1B3 de {P/Monad Eva} avant la compétence d'enrage du Boss (même si elle ne vous tuera pas)",
             "es": "Usa {P/Monad Eva} S1B3 antes del skill de enfurecimiento del jefe (incluso si no te va a matar)"
@@ -139,7 +139,7 @@
         "en": "Burn Team",
         "jp": "バーン編成",
         "kr": "화상 팀",
-        "zh": "燃烧队伍",
+        "zh": "烧伤队伍",
         "fr": "Équipe Burn",
         "es": "Equipo de Quemadura"
       },
@@ -250,8 +250,8 @@
               },
               {
                 "en": "Put {P/Liselotte} in front row (first slot) to reduce turn 1 RNG - If both hit 100% priority at the same time, it will always give {P/Liselotte} first turn",
-                "jp": "{P/Liselotte}を前列（最初のスロット）に配置してターン1のRNGを減らす - 両方が同時に100%優先度に達した場合、常に{P/Liselotte}が先に行動",
-                "kr": "{P/Liselotte}를 앞줄(첫 번째 슬롯)에 배치해 1턴 RNG 감소 - 둘 다 동시에 100% 우선도에 도달하면 항상 {P/Liselotte}가 먼저 행동",
+                "jp": "{P/Liselotte}を前列（最初のスロット）に配置してターン1のRNGを減らす - 両方が同時に100%行動ゲージに達した場合、常に{P/Liselotte}が先に行動",
+                "kr": "{P/Liselotte}를 앞줄(첫 번째 슬롯)에 배치해 1턴 RNG 감소 - 둘 다 동시에 100% 행동 게이지에 도달하면 항상 {P/Liselotte}가 먼저 행동",
                 "zh": "把{P/Liselotte}放在前排（第一个位置）以减少第1回合RNG - 如果两者同时达到100%优先级，总是{P/Liselotte}先行动",
                 "fr": "Placez {P/Liselotte} en première ligne (premier emplacement) pour réduire le RNG du tour 1 — si les deux atteignent 100% de priorité en même temps, {P/Liselotte} jouera toujours en premier",
                 "es": "Pon a {P/Liselotte} en la fila delantera (primer puesto) para reducir el RNG del turno 1 - Si ambos alcanzan 100% de prioridad al mismo tiempo, siempre le dará el primer turno a {P/Liselotte}"
@@ -276,7 +276,7 @@
                 "en": "Enough tankiness to survive the first 2 hits (including crit) + burn damage",
                 "jp": "最初の2回の攻撃（クリ含む）+ バーンダメージを生き残る程度の耐久",
                 "kr": "첫 2번의 공격(치명타 포함) + 화상 피해를 생존할 정도의 탱킹",
-                "zh": "足够的坦度撑过前2次攻击（包括暴击）+ 燃烧伤害",
+                "zh": "足够的坦度撑过前2次攻击（包括暴击）+ 烧伤伤害",
                 "fr": "Assez de résistance pour survivre aux 2 premiers coups (critique compris) + les dégâts de burn",
                 "es": "Suficiente resistencia para sobrevivir a los primeros 2 golpes (incluyendo crítico) + daño de quemadura"
               },
@@ -292,7 +292,7 @@
                 "en": "On her turn: Use Burst S3 or Burst 2 to top up {P/Ember}'s health before the burn damage so you survive",
                 "jp": "ターン時：バーンダメージ前にバーストS3またはバースト2で{P/Ember}のHPを回復",
                 "kr": "자기 턴: 화상 피해 전에 버스트 S3 또는 버스트 2로 {P/Ember} HP 회복",
-                "zh": "轮到她时：在燃烧伤害前用爆发S3或爆发2回复{P/Ember}的血量",
+                "zh": "轮到她时：在烧伤伤害前用爆发S3或爆发2回复{P/Ember}的血量",
                 "fr": "À son tour : utilisez le Burst S3 ou le Burst 2 pour remonter les HP d'{P/Ember} avant les dégâts de burn afin de survivre",
                 "es": "En su turno: usa Burst S3 o Burst 2 para rellenar la vida de {P/Ember} antes del daño de quemadura para sobrevivir"
               },
@@ -346,7 +346,7 @@
                 "en": "Crit Rate lets the boss counter to apply more burns to himself which is good as long as your shield can hold up",
                 "jp": "クリ率はボスのカウンターで自分にバーンを付与させる（シールドが持つ限り有効）",
                 "kr": "치명타는 보스가 카운터로 자신에게 화상을 더 적용하게 함(실드가 버틸 수 있다면 좋음)",
-                "zh": "暴击率让Boss反击时给自己上更多燃烧（只要盾能撑住就好）",
+                "zh": "暴击率让Boss反击时给自己上更多烧伤（只要盾能撑住就好）",
                 "fr": "Le Taux Critique permet au Boss de contre-attaquer pour s'appliquer plus de burns, ce qui est bon tant que votre bouclier tient",
                 "es": "La Tasa CRIT permite que el contraataque del jefe se aplique más quemaduras a sí mismo, lo cual es bueno mientras tu escudo aguante"
               },
@@ -354,7 +354,7 @@
                 "en": "AVOID Resilience - You're relying on the burn to go into revenge range. Ember has 160 resilience naturally while boss has 167 effectiveness.",
                 "jp": "効果抵抗を避ける - リベンジ範囲に入るためにバーンに依存。エンバーは自然に160の効果抵抗、ボスは167の効果命中",
                 "kr": "효과저항 피하기 - 복수 범위에 들어가기 위해 화상에 의존. 엠버는 자연적으로 160 효과저항, 보스는 167 효과적중",
-                "zh": "避免效果抵抗 - 依靠燃烧进入复仇范围。炎珀自带160效果抵抗，Boss有167效果命中",
+                "zh": "避免效果抵抗 - 依靠烧伤进入复仇范围。炎珀自带160效果抵抗，Boss有167效果命中",
                 "fr": "ÉVITEZ la Résilience — vous comptez sur le burn pour entrer en portée de revenge. Ember a 160 de résilience naturellement tandis que le Boss a 167 d'efficacité.",
                 "es": "EVITA Resiliencia - Dependes de la quemadura para entrar en rango de venganza. Ember tiene 160 de resiliencia de forma natural mientras que el jefe tiene 167 de efectividad."
               },
@@ -456,8 +456,8 @@
         {
           "p": {
             "en": "Best combination: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} makes boss non-crits do less than 100 DMG overall, even on its enrage ultimate, making it far easier to survive.",
-            "jp": "最高の組み合わせ：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}でボスの非クリダメージを100以下に抑え、激怒アルティメットでも生存が容易に。",
-            "kr": "최고의 조합: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}로 보스 비치명타 피해를 100 이하로, 격노 궁극기에서도 생존이 훨씬 쉬워짐.",
+            "jp": "最高の組み合わせ：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}でボスの非クリダメージを100以下に抑え、狂暴化アルティメットでも生存が容易に。",
+            "kr": "최고의 조합: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}로 보스 비치명 피해를 100 이하로, 광폭화 궁극기에서도 생존이 훨씬 쉬워짐.",
             "zh": "最佳组合：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}让Boss非暴击伤害低于100，即使是狂暴大招也能轻松生存。",
             "fr": "Meilleure combinaison : {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} fait que les coups non-critiques du Boss infligent moins de 100 de dégâts au total, même sur son ultime d'enrage, ce qui rend la survie bien plus facile.",
             "es": "Mejor combinación: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} hace que los golpes no críticos del jefe hagan menos de 100 de daño en total, incluso en su definitiva de enfurecimiento, facilitando mucho la supervivencia."
@@ -508,7 +508,7 @@
         "en": "Safe Burn Team",
         "jp": "安定バーン編成",
         "kr": "안정 화상 팀",
-        "zh": "稳定燃烧队伍",
+        "zh": "稳定烧伤队伍",
         "fr": "Équipe Burn sécurisée",
         "es": "Equipo de Quemadura Seguro"
       },
@@ -542,8 +542,8 @@
               },
               {
                 "en": "{I-T/Rogue's Charm} only with 100% crit rate",
-                "jp": "クリティカル率100%の場合のみ{I-T/Rogue's Charm}",
-                "kr": "치명타 확률 100%일 때만 {I-T/Rogue's Charm}",
+                "jp": "会心率100%の場合のみ{I-T/Rogue's Charm}",
+                "kr": "치명 확률 100%일 때만 {I-T/Rogue's Charm}",
                 "zh": "只有暴击率100%时才用{I-T/Rogue's Charm}",
                 "fr": "{I-T/Rogue's Charm} uniquement avec 100% de taux critique",
                 "es": "{I-T/Rogue's Charm} solo con 100% de tasa CRIT"
@@ -638,7 +638,7 @@
                 "en": "ATK must be higher than {P/Akari} (so {P/Monad Eva} dual attacks with {P/Maxie})",
                 "jp": "攻撃力は{P/Akari}より高く（{P/Monad Eva}が{P/Maxie}と連携するため）",
                 "kr": "공격력은 {P/Akari}보다 높게 ({P/Monad Eva}가 {P/Maxie}와 협공하도록)",
-                "zh": "攻击力必须比{P/Akari}高（让{P/Monad Eva}与{P/Maxie}协同攻击）",
+                "zh": "攻击力必须比{P/Akari}高（让{P/Monad Eva}与{P/Maxie}夹攻）",
                 "fr": "L'ATK doit être supérieure à celle de {P/Akari} (pour que {P/Monad Eva} fasse son attaque double avec {P/Maxie})",
                 "es": "El Ataque debe ser mayor que el de {P/Akari} (así {P/Monad Eva} hace ataque dual con {P/Maxie})"
               },
@@ -667,8 +667,8 @@
             "notes": [
               {
                 "en": "3 turns total. Her turn 2 must come before {P/Maxie}'s turn 3. Her last turn must be just before the boss uses its enrage ultimate to use Burst 3. If this isn't happening, make her faster.",
-                "jp": "計3ターン。2ターン目は{P/Maxie}の3ターン目より前。最後のターンはボスの激怒アルティメット直前にバースト3を使う。そうなっていなければ速くする",
-                "kr": "총 3턴。2턴째는 {P/Maxie}의 3턴째보다 먼저. 마지막 턴은 보스 격노 궁극기 직전에 버스트 3 사용. 안 되면 더 빠르게",
+                "jp": "計3ターン。2ターン目は{P/Maxie}の3ターン目より前。最後のターンはボスの狂暴化アルティメット直前にバースト3を使う。そうなっていなければ速くする",
+                "kr": "총 3턴。2턴째는 {P/Maxie}의 3턴째보다 먼저. 마지막 턴은 보스 광폭화 궁극기 직전에 버스트 3 사용. 안 되면 더 빠르게",
                 "zh": "共3回合。第2回合必须在{P/Maxie}第3回合之前。最后一回合必须在Boss狂暴大招前使用爆发3。如果不是这样就加速",
                 "fr": "3 tours au total. Son tour 2 doit arriver avant le tour 3 de {P/Maxie}. Son dernier tour doit être juste avant que le Boss n'utilise son ultime d'enrage pour utiliser le Burst 3. Si ce n'est pas le cas, rendez-la plus rapide.",
                 "es": "3 turnos en total. Su turno 2 debe ocurrir antes del turno 3 de {P/Maxie}. Su último turno debe ser justo antes de que el jefe use su definitiva de furia para usar Burst 3. Si esto no ocurre, hazla más rápida."
@@ -693,7 +693,7 @@
                 "en": "MUST dual attack with {P/Maxie} and {P/Vlada} - If your {P/Akari} has more ATK than {P/Maxie}, it will mess things up",
                 "jp": "{P/Maxie}と{P/Vlada}と連携必須 - {P/Akari}が{P/Maxie}より攻撃力高いと崩れる",
                 "kr": "{P/Maxie}와 {P/Vlada}와 협공 필수 - {P/Akari}가 {P/Maxie}보다 공격력 높으면 망함",
-                "zh": "必须与{P/Maxie}和{P/Vlada}协同攻击 - 如果{P/Akari}攻击力比{P/Maxie}高会出问题",
+                "zh": "必须与{P/Maxie}和{P/Vlada}夹攻 - 如果{P/Akari}攻击力比{P/Maxie}高会出问题",
                 "fr": "DOIT faire une attaque double avec {P/Maxie} et {P/Vlada} — si votre {P/Akari} a plus d'ATK que {P/Maxie}, cela faussera tout",
                 "es": "DEBE hacer ataque dual con {P/Maxie} y {P/Vlada} - Si tu {P/Akari} tiene más Ataque que {P/Maxie}, arruinará todo"
               },
@@ -736,8 +736,8 @@
               },
               {
                 "en": "{I-T/Rogue's Charm} only with 100% crit rate",
-                "jp": "クリティカル率100%の場合のみ{I-T/Rogue's Charm}",
-                "kr": "치명타 확률 100%일 때만 {I-T/Rogue's Charm}",
+                "jp": "会心率100%の場合のみ{I-T/Rogue's Charm}",
+                "kr": "치명 확률 100%일 때만 {I-T/Rogue's Charm}",
                 "zh": "只有暴击率100%时才用{I-T/Rogue's Charm}",
                 "fr": "{I-T/Rogue's Charm} uniquement avec 100% de taux critique",
                 "es": "{I-T/Rogue's Charm} solo con 100% de tasa CRIT"
@@ -868,8 +868,8 @@
         {
           "p": {
             "en": "Timeline: boss S2 → {P/Stella} counter → {P/Demiurge Saeran} S3 → boss enrage → {P/Monad Iota} S2 → {P/Anarky} S3 → {P/Stella} S1",
-            "jp": "進行：ボスS2 → {P/Stella}のカウンター → {P/Demiurge Saeran} S3 → ボスの激怒 → {P/Monad Iota} S2 → {P/Anarky} S3 → {P/Stella} S1",
-            "kr": "진행: 보스 S2 → {P/Stella} 반격 → {P/Demiurge Saeran} S3 → 보스 격노 → {P/Monad Iota} S2 → {P/Anarky} S3 → {P/Stella} S1",
+            "jp": "進行：ボスS2 → {P/Stella}のカウンター → {P/Demiurge Saeran} S3 → ボスの狂暴化 → {P/Monad Iota} S2 → {P/Anarky} S3 → {P/Stella} S1",
+            "kr": "진행: 보스 S2 → {P/Stella} 반격 → {P/Demiurge Saeran} S3 → 보스 광폭화 → {P/Monad Iota} S2 → {P/Anarky} S3 → {P/Stella} S1",
             "zh": "流程：Boss S2 → {P/Stella}反击 → {P/Demiurge Saeran} S3 → Boss狂暴 → {P/Monad Iota} S2 → {P/Anarky} S3 → {P/Stella} S1",
             "fr": "Déroulé : S2 du boss → contre de {P/Stella} → S3 de {P/Demiurge Saeran} → enrage du boss → S2 de {P/Monad Iota} → S3 d'{P/Anarky} → S1 de {P/Stella}",
             "es": "Línea de tiempo: S2 del jefe → contraataque de {P/Stella} → S3 de {P/Demiurge Saeran} → enrage del jefe → S2 de {P/Monad Iota} → S3 de {P/Anarky} → S1 de {P/Stella}"

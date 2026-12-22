@@ -34,15 +34,15 @@
     },
     {
       "en": "At 50% HP, the boss enrages and will deal lethal damage after 3 turns. Push through quickly.",
-      "jp": "HP50%で、ボスは激怒し、3ターン後に致死ダメージを与えます。素早く押し切ってください。",
-      "kr": "HP 50%에서 보스가 격노하며 3턴 후 치명적인 피해를 입힙니다. 빠르게 밀어붙이세요.",
+      "jp": "HP50%で、ボスは狂暴化し、3ターン後に致死ダメージを与えます。素早く押し切ってください。",
+      "kr": "HP 50%에서 보스가 광폭화하며 3턴 후 치명적인 피해를 입힙니다. 빠르게 밀어붙이세요.",
       "zh": "在50%血量时，BOSS进入狂暴状态，3回合后造成致命伤害。快速推进。",
       "fr": "À 50% de HP, le Boss s'enrage et infligera des dégâts létaux après 3 tours. Terminez rapidement.",
       "es": "Al 50% de HP, el jefe entra en furia e infligirá daño letal después de 3 turnos. Avanza rápidamente."
     },
     {
       "en": "Your party's critical hit chance is reduced to 0% - don't rely on crit-based builds.",
-      "jp": "パーティのクリティカル率は0%に減少します。クリティカル依存のビルドは頼りにしないでください。",
+      "jp": "パーティの会心率は0%に減少します。クリティカル依存のビルドは頼りにしないでください。",
       "kr": "파티의 크리티컬 확률이 0%로 감소합니다. 크리티컬 의존 빌드는 사용하지 마세요.",
       "zh": "你的队伍暴击率降为0%——不要依赖暴击流。",
       "fr": "La chance de coup critique de votre équipe est réduite à 0% — ne comptez pas sur des builds basés sur le critique.",

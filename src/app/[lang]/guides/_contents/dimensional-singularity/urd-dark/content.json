@@ -79,8 +79,8 @@
           "characters": ["Monad Eva"],
           "reason": {
             "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} once damage ramps up.",
-            "jp": "{B/BT_CALL_BACKUP}による連携攻撃、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
-            "kr": "{B/BT_CALL_BACKUP} 연계 공격, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
+            "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
+            "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
             "zh": "{B/BT_CALL_BACKUP}连携攻击、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."
@@ -173,7 +173,7 @@
           "reason": {
             "en": "Pick 3. Any 6★ {C/Ranger|Vanguard} works as a generic {B/BT_STAT|ST_ATK} buffer — avoid {P/Demiurge Vlada} since her priority gain reduction costs {P/Mero} counterattack triggers.",
             "jp": "3体から選択。任意の6★{C/Ranger|Vanguard}は汎用{B/BT_STAT|ST_ATK}バッファーとして機能する — ただし{P/Demiurge Vlada}は避ける（行動ゲージ獲得効率を減少させ、{P/Mero}の反撃発動機会を奪うため）。",
-            "kr": "3명 중 선택. 임의의 6★ {C/Ranger|Vanguard}는 범용 {B/BT_STAT|ST_ATK} 버퍼로 사용 가능 — 단, {P/Demiurge Vlada}는 피하세요(우선도 획득 효율을 감소시켜 {P/Mero}의 반격 발동 기회를 줄입니다).",
+            "kr": "3명 중 선택. 임의의 6★ {C/Ranger|Vanguard}는 범용 {B/BT_STAT|ST_ATK} 버퍼로 사용 가능 — 단, {P/Demiurge Vlada}는 피하세요(행동 게이지 획득 효율을 감소시켜 {P/Mero}의 반격 발동 기회를 줄입니다).",
             "zh": "三选一。任意6★{C/Ranger|Vanguard}可作为通用{B/BT_STAT|ST_ATK}增益 — 但避免选用{P/Demiurge Vlada}，她会降低Boss的行动值获取效率，从而减少{P/Mero}的反击触发机会。",
             "fr": "À choisir parmi 3. N'importe quel {C/Ranger|Vanguard} 6★ fait office de buffeur générique de {B/BT_STAT|ST_ATK} — évitez {P/Demiurge Vlada} car sa réduction d'efficacité de gain de priorité coûte des déclenchements de contre-attaque à {P/Mero}.",
             "es": "Elige 3. Cualquier {C/Ranger|Vanguard} de 6★ funciona como proveedor genérico de {B/BT_STAT|ST_ATK} — evita a {P/Demiurge Vlada} ya que su reducción de ganancia de prioridad cuesta {P/Mero} activaciones de contraataque."
@@ -221,8 +221,8 @@
           "characters": ["Monad Eva"],
           "reason": {
             "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} once damage ramps up.",
-            "jp": "{B/BT_CALL_BACKUP}による連携攻撃、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
-            "kr": "{B/BT_CALL_BACKUP} 연계 공격, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
+            "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
+            "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
             "zh": "{B/BT_CALL_BACKUP}连携攻击、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."

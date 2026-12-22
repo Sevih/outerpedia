@@ -26,8 +26,8 @@
     },
     "barrier-and-remove-debuff-for-he": {
       "en": "Barrier and {B/BT_REMOVE_DEBUFF} for herself and the ally with the lowest HP. Equip {I-T/Rogue's Charm} to stack up chain points.",
-      "jp": "自身とHPが最も低い味方にバリアと{B/BT_REMOVE_DEBUFF}。{I-T/Rogue's Charm}を装備してチェーンポイントを貯めましょう。",
-      "kr": "자신과 체력이 가장 낮은 아군에게 보호막과 {B/BT_REMOVE_DEBUFF}. {I-T/Rogue's Charm}을 장착해 체인 포인트를 쌓으세요.",
+      "jp": "自身とHPが最も低い味方にシールドと{B/BT_REMOVE_DEBUFF}。{I-T/Rogue's Charm}を装備してチェーンポイントを貯めましょう。",
+      "kr": "자신과 체력이 가장 낮은 아군에게 실드와 {B/BT_REMOVE_DEBUFF}. {I-T/Rogue's Charm}을 장착해 체인 포인트를 쌓으세요.",
       "zh": "为自身和生命值最低的队友提供护盾和{B/BT_REMOVE_DEBUFF}。装备{I-T/Rogue's Charm}来累积连锁点数。",
       "fr": "Barrière et {B/BT_REMOVE_DEBUFF} pour elle-même et l'allié qui a le moins de PV. Équipe {I-T/Rogue's Charm} pour accumuler des chain points.",
       "es": "Barrera y {B/BT_REMOVE_DEBUFF} para ella misma y el aliado con menos PS. Equipa {I-T/Rogue's Charm} para acumular puntos de cadena."
@@ -42,8 +42,8 @@
     },
     "team-wide-immune-barrier-and-hea": {
       "en": "Team-wide {B/BT_IMMUNE}, barrier and heal. Equip her with a T4 {I-A/Saint's Ring}.",
-      "jp": "味方全体に{B/BT_IMMUNE}、バリア、回復。T4 {I-A/Saint's Ring}を装備させましょう。",
-      "kr": "아군 전체에 {B/BT_IMMUNE}, 보호막, 회복. T4 {I-A/Saint's Ring}을 장착하세요.",
+      "jp": "味方全体に{B/BT_IMMUNE}、シールド、回復。T4 {I-A/Saint's Ring}を装備させましょう。",
+      "kr": "아군 전체에 {B/BT_IMMUNE}, 실드, 회복. T4 {I-A/Saint's Ring}을 장착하세요.",
       "zh": "全队{B/BT_IMMUNE}、护盾和治疗。为她装备T4 {I-A/Saint's Ring}。",
       "fr": "{B/BT_IMMUNE}, barrière et heal sur toute l'équipe. Équipe-la d'un {I-A/Saint's Ring} T4.",
       "es": "{B/BT_IMMUNE}, barrera y curación para todo el equipo. Equípala con un {I-A/Saint's Ring} T4."

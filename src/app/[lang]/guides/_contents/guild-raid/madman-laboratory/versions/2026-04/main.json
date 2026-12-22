@@ -100,7 +100,7 @@
           "p": {
             "en": "Remove the ranger geas if needed.",
             "jp": "必要に応じてレンジャーのギアスを外してください。",
-            "kr": "필요시 레인저 기어스를 제거하세요.",
+            "kr": "필요시 레인저 기아스를 제거하세요.",
             "zh": "如有需要，移除游侠誓约。",
             "fr": "Retirez le geas ranger si nécessaire.",
             "es": "Quita el geas del ranger si es necesario."
@@ -151,7 +151,7 @@
                 "en": "S3 > S2 Burn Lv 2 > S1",
                 "jp": "S3 > S2バーンLv2 > S1",
                 "kr": "S3 > S2 번 Lv 2 > S1",
-                "zh": "S3 > S2燃烧Lv2 > S1",
+                "zh": "S3 > S2烧伤Lv2 > S1",
                 "fr": "S3 > S2 Burn Niv 2 > S1",
                 "es": "S3 > S2 Quemadura Nv 2 > S1"
               }
@@ -192,7 +192,7 @@
                 "en": "Only S1 Burn Lv 1 exept for first break when she will use Skill Chain",
                 "jp": "最初のブレイク時のチェーン攻撃以外はS1バーンLv1のみ",
                 "kr": "첫 브레이크 체인 공격 외에는 S1 번 Lv 1만 사용",
-                "zh": "除了第一次破坏时的连锁攻击外，只用S1燃烧Lv1",
+                "zh": "除了第一次破坏时的连锁攻击外，只用S1烧伤Lv1",
                 "fr": "Uniquement S1 Burn Niv 1 sauf pour le premier break où elle utilisera la Skill Chain",
                 "es": "Solo S1 Quemadura Nv 1, excepto en el primer break donde usará Ataque en Cadena"
               }
@@ -244,8 +244,8 @@
         {
           "p": {
             "en": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 musn't exceed 50K damage (you don't want the boss to strike you with his enrage move)",
-            "jp": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2のダメージは5万を超えてはいけません（ボスの激怒攻撃を受けたくない）",
-            "kr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2의 데미지가 5만을 초과하면 안 됩니다 (보스의 격노 공격을 받고 싶지 않음)",
+            "jp": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2のダメージは5万を超えてはいけません（ボスの狂暴化攻撃を受けたくない）",
+            "kr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2의 데미지가 5만을 초과하면 안 됩니다 (보스의 광폭화 공격을 받고 싶지 않음)",
             "zh": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2的伤害不能超过5万（你不想让Boss使用狂暴技能）",
             "fr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 ne doivent pas dépasser 50K de dégâts (vous ne voulez pas que le Boss vous frappe avec sa compétence d'enrage)",
             "es": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 no deben superar los 50K de daño (no quieres que el jefe te golpee con su movimiento de enrage)"
@@ -321,8 +321,8 @@
             "notes": [
               {
                 "en": "Be careful her S3 doesn't exceed 50K damage — that would proc the boss revenge move",
-                "jp": "S3のダメージが5万を超えないように注意（ボスの激怒攻撃が発動します）",
-                "kr": "S3 데미지가 5만을 초과하지 않도록 주의 (보스의 격노 공격이 발동됩니다)",
+                "jp": "S3のダメージが5万を超えないように注意（ボスの狂暴化攻撃が発動します）",
+                "kr": "S3 데미지가 5만을 초과하지 않도록 주의 (보스의 광폭화 공격이 발동됩니다)",
                 "zh": "注意S3伤害不能超过5万（否则会触发Boss的狂暴技能）",
                 "fr": "Attention à ce que son S3 ne dépasse pas 50K de dégâts — cela déclencherait la compétence de revenge du Boss",
                 "es": "Ten cuidado de que su S3 no exceda los 50K de daño — eso activaría el movimiento de venganza del jefe"
@@ -563,8 +563,8 @@
           "p": {
             "en": "Thanks to the geas reducing damage from poisoned enemies, the boss deals consistent damage regardless of crits. As long as you survive turns 1 and 2, the run is safe — no RNG required.",
             "jp": "毒状態の敵からのダメージを軽減するギアスのおかげで、ボスはクリティカルの有無に関わらず一定のダメージを与えます。ターン1とターン2を生き残れば、運に左右されず安定して攻略できます。",
-            "kr": "중독된 적의 피해를 감소시키는 기어스 덕분에 보스는 치명타 여부와 관계없이 일정한 피해를 입힙니다. 1턴과 2턴만 살아남으면 운에 의존하지 않고 안정적으로 클리어할 수 있습니다.",
-            "zh": "得益于减少中毒敌人伤害的契约，Boss无论是否暴击都会造成相同的伤害。只要你能撑过第1和第2回合，就可以稳定通关，不依赖运气。",
+            "kr": "중독된 적의 피해를 감소시키는 기아스 덕분에 보스는 치명타 여부와 관계없이 일정한 피해를 입힙니다. 1턴과 2턴만 살아남으면 운에 의존하지 않고 안정적으로 클리어할 수 있습니다.",
+            "zh": "得益于减少中毒敌人伤害的基亚斯，Boss无论是否暴击都会造成相同的伤害。只要你能撑过第1和第2回合，就可以稳定通关，不依赖运气。",
             "fr": "Grâce au geas qui réduit les dégâts des ennemis empoisonnés, le Boss inflige des dégâts constants quels que soient les critiques. Tant que vous survivez aux tours 1 et 2, la run est sûre — aucun RNG requis.",
             "es": "Gracias al geas que reduce el daño de los enemigos envenenados, el jefe inflige daño constante sin importar los críticos. Mientras sobrevivas los turnos 1 y 2, la run es segura — no se necesita RNG."
           }
@@ -573,8 +573,8 @@
           "p": {
             "en": "The 50% {E/Earth} ATK/HP/DEF geas is not recommended here as it results in slightly less points overall — turn it on only if needed to survive.",
             "jp": "{E/Earth}攻撃/HP/防御+50%のギアスは総合スコアがわずかに下がるため推奨されません。生存に必要な場合のみオンにしてください。",
-            "kr": "{E/Earth} 공격/HP/방어 +50% 기어스는 전체 점수가 약간 낮아지기 때문에 권장되지 않습니다. 생존에 필요한 경우에만 켜세요.",
-            "zh": "不建议使用50% {E/Earth}攻击/HP/防御的契约，因为总分会略低。仅在需要生存时才开启。",
+            "kr": "{E/Earth} 공격/HP/방어 +50% 기아스는 전체 점수가 약간 낮아지기 때문에 권장되지 않습니다. 생존에 필요한 경우에만 켜세요.",
+            "zh": "不建议使用50% {E/Earth}攻击/HP/防御的基亚斯，因为总分会略低。仅在需要生存时才开启。",
             "fr": "Le geas 50% ATK/HP/DEF {E/Earth} n'est pas recommandé ici car il donne légèrement moins de points au total — ne l'activez que si nécessaire pour survivre.",
             "es": "El geas de 50% ATQ/HP/DEF {E/Earth} no se recomienda aquí ya que resulta en ligeramente menos puntos en general — actívalo solo si es necesario para sobrevivir."
           }

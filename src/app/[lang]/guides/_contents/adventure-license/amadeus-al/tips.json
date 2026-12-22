@@ -2,8 +2,8 @@
   "tactical": [
     {
       "en": "Keep applying debuffs to deal enough {D/BT_WG_REVERSE_HEAL} before the enrage mechanic triggers.",
-      "jp": "激怒メカニズムが発動する前に十分な{D/BT_WG_REVERSE_HEAL}を与えるため、デバフを付与し続けてください。",
-      "kr": "격노 메커니즘이 발동하기 전에 충분한 {D/BT_WG_REVERSE_HEAL}를 주기 위해 디버프를 계속 적용하세요.",
+      "jp": "狂暴化メカニズムが発動する前に十分な{D/BT_WG_REVERSE_HEAL}を与えるため、デバフを付与し続けてください。",
+      "kr": "광폭화 메커니즘이 발동하기 전에 충분한 {D/BT_WG_REVERSE_HEAL}를 주기 위해 디버프를 계속 적용하세요.",
       "zh": "持续施加减益效果，在狂暴机制触发前造成足够的{D/BT_WG_REVERSE_HEAL}。",
       "fr": "Continuez d'appliquer des debuffs pour infliger assez de {D/BT_WG_REVERSE_HEAL} avant le déclenchement de la mécanique d'enrage.",
       "es": "Sigue aplicando debuffs para infligir suficiente {D/BT_WG_REVERSE_HEAL} antes de que se active la mecánica de furia."

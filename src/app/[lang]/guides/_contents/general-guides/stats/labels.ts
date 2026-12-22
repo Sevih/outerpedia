@@ -111,8 +111,8 @@ export const LABELS = {
   },
   desc_CHC: {
     en: 'Chance for a critical hit to occur. When a critical hit occurs, the damage dealt is increased according to critical damage.',
-    jp: 'クリティカルヒットが発生する確率。クリティカルヒット時、クリティカルダメージに応じてダメージが増加します。',
-    kr: '치명타가 발생할 확률. 치명타 발생 시 치명타 데미지에 따라 데미지가 증가합니다.',
+    jp: 'クリティカルヒットが発生する確率。クリティカルヒット時、会心ダメージに応じてダメージが増加します。',
+    kr: '치명타가 발생할 확률. 치명타 발생 시 치명 피해에 따라 데미지가 증가합니다.',
     zh: '触发暴击的概率。暴击时根据暴击伤害增加伤害。',
     fr: "Chance de faire un coup critique. Lors d'un crit, les dégâts sont augmentés selon le CHD.",
     es: 'Probabilidad de que ocurra un golpe crítico. Cuando ocurre un golpe crítico, el daño infligido aumenta según el Daño CRIT.',
@@ -220,7 +220,7 @@ export const LABELS = {
   chc_p1: {
     en: 'By default, most characters start with a low base Crit Chance and must build it through gear, buffs, quirks, or passives. Reaching 100% Crit Chance guarantees that every eligible attack will crit.',
     jp: 'デフォルトでは、ほとんどのキャラクターは低い基本クリ率から始まり、装備、バフ、特性、パッシブで上げる必要があります。クリ率100%で、対象となる全ての攻撃がクリティカルになります。',
-    kr: '기본적으로 대부분의 캐릭터는 낮은 기본 치명타 확률로 시작하며, 장비, 버프, 특성, 패시브로 올려야 합니다. 치명타 확률 100%에 도달하면 모든 대상 공격이 치명타가 됩니다.',
+    kr: '기본적으로 대부분의 캐릭터는 낮은 기본 치명 확률로 시작하며, 장비, 버프, 특성, 패시브로 올려야 합니다. 치명 확률 100%에 도달하면 모든 대상 공격이 치명타가 됩니다.',
     zh: '默认情况下，大多数角色初始暴击率较低，需要通过装备、增益、特性或被动来提升。暴击率达到100%可保证每次符合条件的攻击都暴击。',
     fr: 'Par défaut, la plupart des personnages commencent avec un CHC de base faible et doivent le construire via le gear, les Buffs, les Quirks ou les passives. À 100% de CHC, toutes vos attaques éligibles sont garanties de crit.',
     es: 'Por defecto, la mayoría de personajes empiezan con una Tasa CRIT base baja y deben aumentarla mediante gear, buffs, quirks o pasivas. Alcanzar 100% de Tasa CRIT garantiza que todo ataque elegible sea crítico.',
@@ -236,7 +236,7 @@ export const LABELS = {
   chc_n1: {
     en: 'Crit Chance is capped at 100% — any excess is wasted.',
     jp: 'クリ率は100%が上限で、超過分は無駄になります。',
-    kr: '치명타 확률은 100%가 상한이며, 초과분은 낭비됩니다.',
+    kr: '치명 확률은 100%가 상한이며, 초과분은 낭비됩니다.',
     zh: '暴击率上限为100%——超出部分无效。',
     fr: 'Le CHC est cap à 100% — tout excès est gâché.',
     es: 'La Tasa CRIT tiene un límite de 100% — el exceso se desperdicia.',
@@ -244,7 +244,7 @@ export const LABELS = {
   chc_n2: {
     en: 'Healing and Shielding cannot crit.',
     jp: '回復とシールドはクリティカルしません。',
-    kr: '힐과 보호막은 치명타가 되지 않습니다.',
+    kr: '힐과 실드는 치명타가 되지 않습니다.',
     zh: '治疗和护盾不会暴击。',
     fr: 'Les heals et les shields ne peuvent pas crit.',
     es: 'La curación y los escudos no pueden ser críticos.',
@@ -270,7 +270,7 @@ export const LABELS = {
   chd_p1: {
     en: 'Crit Damage determines how much bonus damage is applied when you land a critical hit. The formula typically multiplies your base damage by a percentage defined by your Crit Dmg stat.',
     jp: 'クリダメはクリティカルヒット時に適用されるボーナスダメージを決定します。計算式は通常、基本ダメージにクリダメ%を乗算します。',
-    kr: '치명타 데미지는 치명타 적중 시 적용되는 보너스 데미지를 결정합니다. 계산식은 보통 기본 데미지에 치명타 데미지%를 곱합니다.',
+    kr: '치명 피해는 치명타 적중 시 적용되는 보너스 데미지를 결정합니다. 계산식은 보통 기본 데미지에 치명 피해%를 곱합니다.',
     zh: '暴击伤害决定暴击命中时施加的额外伤害。公式通常将基础伤害乘以暴击伤害百分比。',
     fr: "Le CHD détermine la quantité de dégâts bonus appliquée lors d'un coup critique.",
     es: 'El Daño CRIT determina cuánto daño extra se aplica cuando conectas un golpe crítico. La fórmula normalmente multiplica tu daño base por un porcentaje definido por tu estadística de Daño CRIT.',
@@ -278,7 +278,7 @@ export const LABELS = {
   chd_p2: {
     en: 'All units start with a base Crit Damage of **150%**.',
     jp: '全てのユニットは基本クリダメ**150%**から始まります。',
-    kr: '모든 유닛은 기본 치명타 데미지 **150%**로 시작합니다.',
+    kr: '모든 유닛은 기본 치명 피해 **150%**로 시작합니다.',
     zh: '所有单位初始暴击伤害为**150%**。',
     fr: 'Toutes les unités commencent avec un CHD de base de **150%**.',
     es: 'Todas las unidades empiezan con un Daño CRIT base de **150%**.',
@@ -286,7 +286,7 @@ export const LABELS = {
   chd_p3: {
     en: "Investing in Crit Damage isn't worthwhile if your Crit Chance is low.",
     jp: 'クリ率が低い場合、クリダメに投資する価値はありません。',
-    kr: '치명타 확률이 낮으면 치명타 데미지에 투자할 가치가 없습니다.',
+    kr: '치명 확률이 낮으면 치명 피해에 투자할 가치가 없습니다.',
     zh: '如果暴击率低，投资暴击伤害不划算。',
     fr: "Investir dans le CHD n'est pas rentable si votre CHC est faible.",
     es: 'Invertir en Daño CRIT no vale la pena si tu Tasa CRIT es baja.',
@@ -397,8 +397,8 @@ export const LABELS = {
   },
   spd_p3: {
     en: 'Further details are provided in the **Combat Basics** section, since Speed is directly linked to the concept of "Priority".',
-    jp: '速度は「優先度」の概念と直接関連しているため、詳細は**戦闘の基本**セクションで説明します。',
-    kr: '속도는 "우선도" 개념과 직접 연결되어 있으므로, 자세한 내용은 **전투 기초** 섹션에서 설명합니다.',
+    jp: '速度は「行動ゲージ」の概念と直接関連しているため、詳細は**戦闘の基本**セクションで説明します。',
+    kr: '속도는 "행동 게이지" 개념과 직접 연결되어 있으므로, 자세한 내용은 **전투 기초** 섹션에서 설명합니다.',
     zh: '速度与"行动值"概念直接相关，详见**战斗基础**部分。',
     fr: 'Plus de détails sont fournis dans la **Bases du Combat** section, car la SPD est directement liée au concept de "Priorité".',
     es: 'Se proporcionan más detalles en la sección **Combat Basics**, ya que la Velocidad está directamente vinculada al concepto de "Prioridad".',
@@ -641,8 +641,8 @@ export const LABELS = {
   // ════════════════ Onglet : Combat Basics ════════════════
   combat_priority_heading: {
     en: 'Turn-Based Priority System',
-    jp: 'ターン制優先度システム',
-    kr: '턴제 우선도 시스템',
+    jp: 'ターン制行動ゲージシステム',
+    kr: '턴제 행동 게이지 시스템',
     zh: '回合制行动值系统',
     fr: 'Système de Priorité en Tour par Tour',
     es: 'Sistema de prioridad por turnos',
@@ -811,8 +811,8 @@ export const LABELS = {
   // Priority — Priority accordion
   pr_accordion: {
     en: 'Priority',
-    jp: '優先度',
-    kr: '우선도',
+    jp: '行動ゲージ',
+    kr: '행동 게이지',
     zh: '行动值',
     fr: 'Priorité',
     es: 'Prioridad',
@@ -827,8 +827,8 @@ export const LABELS = {
   },
   pr_p2: {
     en: 'This is known as **increasing or reducing priority**.',
-    jp: 'これは**優先度を増加または減少させる**として知られています。',
-    kr: '이것을 **우선도를 증가 또는 감소시킨다**고 합니다.',
+    jp: 'これは**行動ゲージを増加または減少させる**として知られています。',
+    kr: '이것을 **행동 게이지를 증가 또는 감소시킨다**고 합니다.',
     zh: '这称为**增加或减少行动值**。',
     fr: 'On appelle cela **augmenter ou réduire la priorité**.',
     es: 'Esto se conoce como **aumentar o reducir la prioridad**.',
@@ -843,8 +843,8 @@ export const LABELS = {
   },
   pr_icon_note: {
     en: 'Priority has no official in-game icon. However, this website uses the following icon to represent it:',
-    jp: '優先度にはゲーム内の公式アイコンがありません。ただし、このウェブサイトでは以下のアイコンを使用しています：',
-    kr: '우선도에는 공식 게임 내 아이콘이 없습니다. 하지만 이 웹사이트에서는 다음 아이콘을 사용합니다:',
+    jp: '行動ゲージにはゲーム内の公式アイコンがありません。ただし、このウェブサイトでは以下のアイコンを使用しています：',
+    kr: '행동 게이지에는 공식 게임 내 아이콘이 없습니다. 하지만 이 웹사이트에서는 다음 아이콘을 사용합니다:',
     zh: '行动值没有官方游戏内图标。但本网站使用此图标：',
     fr: "La priorité n'a pas d'icône officielle in-game. Cependant, ce site utilise l'icône suivante pour la représenter :",
     es: 'La prioridad no tiene un icono oficial en el juego. Sin embargo, este sitio web usa el siguiente icono para representarla:',
@@ -875,8 +875,8 @@ export const LABELS = {
   },
   pr_n1: {
     en: 'Priority can never exceed 100% or drop below 0%.',
-    jp: '優先度は100%を超えたり0%を下回ったりしません。',
-    kr: '우선도는 100%를 초과하거나 0% 아래로 떨어지지 않습니다.',
+    jp: '行動ゲージは100%を超えたり0%を下回ったりしません。',
+    kr: '행동 게이지는 100%를 초과하거나 0% 아래로 떨어지지 않습니다.',
     zh: '行动值不会超过100%或低于0%。',
     fr: 'La priorité ne peut jamais dépasser 100% ni descendre en dessous de 0%.',
     es: 'La prioridad nunca puede superar el 100% ni bajar del 0%.',
@@ -891,8 +891,8 @@ export const LABELS = {
   },
   pr_n3: {
     en: 'However, if multiple characters reach 100% **within the same action** (e.g. due to a mass +Priority boost), then the acting order is based on a fixed positional priority: **Front-right → Top → Bottom → Back-left**',
-    jp: 'ただし、複数のキャラクターが**同じアクション内で**100%に達した場合（例：大量の+優先度ブーストにより）、行動順序は固定の位置優先度に基づきます：**右前→上→下→左後**',
-    kr: '하지만 여러 캐릭터가 **같은 액션 내에서** 100%에 도달하면(예: 대량 +우선도 부스트로), 행동 순서는 고정 위치 우선도를 기반으로 합니다: **오른쪽 앞 → 위 → 아래 → 왼쪽 뒤**',
+    jp: 'ただし、複数のキャラクターが**同じアクション内で**100%に達した場合（例：大量の+行動ゲージブーストにより）、行動順序は固定の位置優先度に基づきます：**右前→上→下→左後**',
+    kr: '하지만 여러 캐릭터가 **같은 액션 내에서** 100%에 도달하면(예: 대량 +행동 게이지 부스트로), 행동 순서는 고정 위치 우선도를 기반으로 합니다: **오른쪽 앞 → 위 → 아래 → 왼쪽 뒤**',
     zh: '但多个角色在**同一行动内**到达100%时（如通过大量+行动值提升），行动顺序基于固定位置优先级：**右前 → 上 → 下 → 左后**',
     fr: "Cependant, si plusieurs personnages atteignent 100% **pendant la même action** (par ex. à cause d'un boost de +Priority de masse), alors l'ordre d'action est basé sur une priorité positionnelle fixe : **Front-droite → Haut → Bas → Arrière-gauche**",
     es: 'Sin embargo, si varios personajes llegan al 100% **dentro de la misma acción** (por ejemplo, debido a un aumento masivo de +Prioridad), el orden de actuación se basa en una prioridad posicional fija: **Frente-derecha → Arriba → Abajo → Atrás-izquierda**',
@@ -907,8 +907,8 @@ export const LABELS = {
   },
   pr_n5: {
     en: '⚠️ Additional Priority boosts applied **after** 100% are ignored and have no effect on the turn order.',
-    jp: '⚠️ 100%以降に適用された追加の優先度ブーストは無視され、ターン順序に影響しません。',
-    kr: '⚠️ 100% 이후에 적용된 추가 우선도 부스트는 무시되며 턴 순서에 영향을 주지 않습니다.',
+    jp: '⚠️ 100%以降に適用された追加の行動ゲージブーストは無視され、ターン順序に影響しません。',
+    kr: '⚠️ 100% 이후에 적용된 추가 행동 게이지 부스트는 무시되며 턴 순서에 영향을 주지 않습니다.',
     zh: '⚠️ 100%之后施加的额外行动值提升被忽略，不影响回合顺序。',
     fr: "⚠️ Les boosts de priorité supplémentaires appliqués **après** 100% sont ignorés et n'ont aucun effet sur l'ordre de tour.",
     es: '⚠️ Los aumentos de Prioridad adicionales aplicados **después** del 100% se ignoran y no tienen efecto en el orden de turnos.',
@@ -925,8 +925,8 @@ export const LABELS = {
   // Turn Flow
   tf_intro: {
     en: 'When a character reaches 100% priority, their turn proceeds in several phases. Each phase triggers specific events:',
-    jp: 'キャラクターが100%優先度に達すると、ターンは複数のフェーズで進行します。各フェーズで特定のイベントが発生します：',
-    kr: '캐릭터가 100% 우선도에 도달하면 턴은 여러 단계로 진행됩니다. 각 단계에서 특정 이벤트가 발생합니다:',
+    jp: 'キャラクターが100%行動ゲージに達すると、ターンは複数のフェーズで進行します。各フェーズで特定のイベントが発生します：',
+    kr: '캐릭터가 100% 행동 게이지에 도달하면 턴은 여러 단계로 진행됩니다. 각 단계에서 특정 이벤트가 발생합니다:',
     zh: '角色到达100%行动值时，回合分为多个阶段进行。每个阶段发生特定事件：',
     fr: "Lorsqu'un personnage atteint 100% de priorité, son tour se déroule en plusieurs phases. Chaque phase déclenche des événements spécifiques :",
     es: 'Cuando un personaje alcanza el 100% de prioridad, su turno avanza en varias fases. Cada fase activa eventos específicos:',
@@ -1093,8 +1093,8 @@ export const LABELS = {
   },
   tf_e3: {
     en: 'Any remaining priority gains or losses are now applied.',
-    jp: '残りの優先度増減が適用。',
-    kr: '남은 우선도 증감이 적용.',
+    jp: '残りの行動ゲージ増減が適用。',
+    kr: '남은 행동 게이지 증감이 적용.',
     zh: '剩余行动值增减生效。',
     fr: 'Tous les gains ou pertes de priorité restants sont alors appliqués.',
     es: 'Ahora se aplican las ganancias o pérdidas de prioridad restantes.',
@@ -1103,8 +1103,8 @@ export const LABELS = {
   // First Turn
   ft_intro: {
     en: 'At the start of battle, the unit with the highest {S/SPD} will act first. All other units begin with a priority value proportional to their SPD compared to the fastest unit.',
-    jp: '戦闘開始時、最も高い{S/SPD}を持つユニットが最初に行動します。他の全てのユニットは、最速ユニットと比較したSPDに比例した優先度値から開始します。',
-    kr: '전투 시작 시, 가장 높은 {S/SPD}를 가진 유닛이 먼저 행동합니다. 다른 모든 유닛은 가장 빠른 유닛과 비교한 SPD에 비례한 우선도 값으로 시작합니다.',
+    jp: '戦闘開始時、最も高い{S/SPD}を持つユニットが最初に行動します。他の全てのユニットは、最速ユニットと比較したSPDに比例した行動ゲージ値から開始します。',
+    kr: '전투 시작 시, 가장 높은 {S/SPD}를 가진 유닛이 먼저 행동합니다. 다른 모든 유닛은 가장 빠른 유닛과 비교한 SPD에 비례한 행동 게이지 값으로 시작합니다.',
     zh: '战斗开始时，{S/SPD}最高的单位先行动。所有其他单位的初始行动值与最快单位的SPD成比例。',
     fr: "En début de combat, l'unité avec la plus haute {S/SPD} agit en premier. Toutes les autres unités commencent avec une valeur de priorité proportionnelle à leur SPD comparée à l'unité la plus rapide.",
     es: 'Al inicio del combate, la unidad con el {S/SPD} más alto actuará primero. El resto de unidades comienza con un valor de prioridad proporcional a su SPD en comparación con la unidad más rápida.',
@@ -1119,8 +1119,8 @@ export const LABELS = {
   },
   ft_ex1: {
     en: 'If the fastest unit has **300 SPD**, she starts at **100%** priority.',
-    jp: '最速ユニットが**300 SPD**の場合、**100%**優先度から開始。',
-    kr: '가장 빠른 유닛이 **300 SPD**면 **100%** 우선도로 시작.',
+    jp: '最速ユニットが**300 SPD**の場合、**100%**行動ゲージから開始。',
+    kr: '가장 빠른 유닛이 **300 SPD**면 **100%** 행동 게이지로 시작.',
     zh: '最快单位**300 SPD**时以**100%**行动值开始。',
     fr: "Si l'unité la plus rapide a **300 SPD**, elle commence à **100%** priorité.",
     es: 'Si la unidad más rápida tiene **300 SPD**, comienza con **100%** de prioridad.',
@@ -1143,8 +1143,8 @@ export const LABELS = {
   },
   ft_rng: {
     en: "However, the game includes a hidden random variation of **0-5%** applied to each unit's starting priority. As a result, a slightly slower unit may still act first.",
-    jp: 'ただし、ゲームには各ユニットの開始優先度に適用される**0-5%**の隠れたランダム変動があります。その結果、わずかに遅いユニットでも先に行動する可能性があります。',
-    kr: '하지만 게임에는 각 유닛의 시작 우선도에 적용되는 **0-5%**의 숨겨진 랜덤 변동이 있습니다. 결과적으로, 약간 느린 유닛이 먼저 행동할 수도 있습니다.',
+    jp: 'ただし、ゲームには各ユニットの開始行動ゲージに適用される**0-5%**の隠れたランダム変動があります。その結果、わずかに遅いユニットでも先に行動する可能性があります。',
+    kr: '하지만 게임에는 각 유닛의 시작 행동 게이지에 적용되는 **0-5%**의 숨겨진 랜덤 변동이 있습니다. 결과적으로, 약간 느린 유닛이 먼저 행동할 수도 있습니다.',
     zh: '但游戏有一个隐藏的**0-5%**随机波动应用于每个单位的初始行动值。因此，稍慢的单位可能先行动。',
     fr: 'Cependant, le jeu inclut une variation aléatoire cachée de **0-5%** appliquée à la priorité de départ de chaque unité. En conséquence, une unité légèrement plus lente peut quand même agir en premier.',
     es: 'Sin embargo, el juego incluye una variación aleatoria oculta de **0-5%** aplicada a la prioridad inicial de cada unidad. Como resultado, una unidad ligeramente más lenta puede actuar primero.',
@@ -1207,8 +1207,8 @@ export const LABELS = {
   },
   ft_spd_ex1: {
     en: '{P/Tamara}: 300 SPD → 100% priority',
-    jp: '{P/Tamara}：300 SPD → 100%優先度',
-    kr: '{P/Tamara}: 300 SPD → 100% 우선도',
+    jp: '{P/Tamara}：300 SPD → 100%行動ゲージ',
+    kr: '{P/Tamara}: 300 SPD → 100% 행동 게이지',
     zh: '{P/Tamara}：300 SPD → 100%行动值',
     fr: '{P/Tamara} : 300 SPD → 100% priorité',
     es: '{P/Tamara}: 300 SPD → 100% de prioridad',
@@ -1239,8 +1239,8 @@ export const LABELS = {
   },
   ft_spd_ex5: {
     en: '280 × 1.3 = 364 → 100% priority',
-    jp: '280 × 1.3 = 364 → 100%優先度',
-    kr: '280 × 1.3 = 364 → 100% 우선도',
+    jp: '280 × 1.3 = 364 → 100%行動ゲージ',
+    kr: '280 × 1.3 = 364 → 100% 행동 게이지',
     zh: '280 × 1.3 = 364 → 100%行动值',
     fr: '280 × 1.3 = 364 → 100% priorité',
     es: '280 × 1.3 = 364 → 100% de prioridad',
@@ -1281,8 +1281,8 @@ export const LABELS = {
   },
   sm_extra_p: {
     en: 'If a skill applies {B/BT_ADDITIVE_TURN}, the character will immediately take another full turn (including all phases) before resetting to 0% priority.',
-    jp: 'スキルが{B/BT_ADDITIVE_TURN}を適用すると、キャラクターは0%優先度にリセットされる前に、即座に完全なターン（全てのフェーズを含む）を取ります。',
-    kr: '스킬이 {B/BT_ADDITIVE_TURN}를 적용하면, 캐릭터는 0% 우선도로 리셋되기 전에 즉시 완전한 턴(모든 단계 포함)을 가집니다.',
+    jp: 'スキルが{B/BT_ADDITIVE_TURN}を適用すると、キャラクターは0%行動ゲージにリセットされる前に、即座に完全なターン（全てのフェーズを含む）を取ります。',
+    kr: '스킬이 {B/BT_ADDITIVE_TURN}를 적용하면, 캐릭터는 0% 행동 게이지로 리셋되기 전에 즉시 완전한 턴(모든 단계 포함)을 가집니다.',
     zh: '当技能施加{B/BT_ADDITIVE_TURN}时，角色在行动值重置为0%前立即获得完整回合（包括所有阶段）。',
     fr: 'Si un skill applique {B/BT_ADDITIVE_TURN}, le personnage prend immédiatement un autre tour complet (toutes phases incluses) avant que sa priorité ne revienne à 0%.',
     es: 'Si un skill aplica {B/BT_ADDITIVE_TURN}, el personaje tomará inmediatamente otro turno completo (incluyendo todas las fases) antes de reiniciarse a 0% de prioridad.',
@@ -1297,8 +1297,8 @@ export const LABELS = {
   },
   sm_vlada_p: {
     en: 'If a 5★ {P/Demiurge Vlada} is in battle, all **priority gain effects** on the enemy team are reduced by **50%**.',
-    jp: '5★ {P/Demiurge Vlada}が戦闘にいる場合、敵チームの全ての**優先度増加効果**が**50%**減少します。',
-    kr: '5★ {P/Demiurge Vlada}가 전투에 있으면, 적 팀의 모든 **우선도 증가 효과**가 **50%** 감소합니다.',
+    jp: '5★ {P/Demiurge Vlada}が戦闘にいる場合、敵チームの全ての**行動ゲージ増加効果**が**50%**減少します。',
+    kr: '5★ {P/Demiurge Vlada}가 전투에 있으면, 적 팀의 모든 **행동 게이지 증가 효과**가 **50%** 감소합니다.',
     zh: '当5★{P/Demiurge Vlada}在战斗中时，敌方队伍所有**行动值增加效果**减少**50%**。',
     fr: "Si un 5★ {P/Demiurge Vlada} est en combat, tous les **effets de gain de priorité** sur l'équipe ennemie sont réduits de **50%**.",
     es: 'Si un {P/Demiurge Vlada} 5★ está en combate, todos los **efectos de ganancia de prioridad** en el equipo enemigo se reducen en un **50%**.',
@@ -1345,8 +1345,8 @@ export const LABELS = {
   },
   sm_arena_2_body: {
     en: 'decrease priority by 50% after resurrection. Every 10 turn, deals 10% of max HP to all heroes as true damage (bypassing {B/BT_INVINCIBLE}, {B/BT_UNDEAD})',
-    jp: '復活後、優先度を50%減少。10ターンごとに、全てのヒーローに最大HPの10%を固定ダメージとして与える（{B/BT_INVINCIBLE}、{B/BT_UNDEAD}を貫通）',
-    kr: '부활 후 우선도 50% 감소. 10턴마다 모든 영웅에게 최대 HP의 10%를 고정 데미지로 줌 ({B/BT_INVINCIBLE}, {B/BT_UNDEAD} 관통)',
+    jp: '復活後、行動ゲージを50%減少。10ターンごとに、全てのヒーローに最大HPの10%を固定ダメージとして与える（{B/BT_INVINCIBLE}、{B/BT_UNDEAD}を貫通）',
+    kr: '부활 후 행동 게이지 50% 감소. 10턴마다 모든 영웅에게 최대 HP의 10%를 고정 데미지로 줌 ({B/BT_INVINCIBLE}, {B/BT_UNDEAD} 관통)',
     zh: '复活后行动值减少50%。每10回合对所有英雄造成最大HP 10%的固定伤害（无视{B/BT_INVINCIBLE}、{B/BT_UNDEAD}）',
     fr: 'réduit la priorité de 50% après une résurrection. Tous les 10 tours, inflige 10% des HP max à tous les héros en true damage (contourne {B/BT_INVINCIBLE}, {B/BT_UNDEAD})',
     es: 'reduce la prioridad en 50% después de la resurrección. Cada 10 turnos, inflige 10% de la Vida máxima a todos los héroes como daño verdadero (ignorando {B/BT_INVINCIBLE}, {B/BT_UNDEAD})',
@@ -1387,8 +1387,8 @@ export const LABELS = {
   },
   faq_sec_speedPriority: {
     en: 'Speed & Priority',
-    jp: '速度＆優先度',
-    kr: '속도 & 우선도',
+    jp: '速度＆行動ゲージ',
+    kr: '속도 & 행동 게이지',
     zh: '速度 & 行动值',
     fr: 'SPD & Priorité',
     es: 'Velocidad y Prioridad',
@@ -1406,7 +1406,7 @@ export const LABELS = {
   q_critCap: {
     en: 'Can Crit Rate exceed 100%?',
     jp: 'クリ率は100%を超えられますか？',
-    kr: '치명타 확률이 100%를 초과할 수 있나요?',
+    kr: '치명 확률이 100%를 초과할 수 있나요?',
     zh: '暴击率可以超过100%吗？',
     fr: 'Le CHC peut-il dépasser 100% ?',
     es: '¿Puede la Tasa CRIT superar el 100%?',
@@ -1414,7 +1414,7 @@ export const LABELS = {
   q_critOnHeal: {
     en: 'Can healing or shielding crit?',
     jp: '回復やシールドはクリティカルしますか？',
-    kr: '힐이나 보호막이 치명타가 되나요?',
+    kr: '힐이나 실드가 치명타가 되나요?',
     zh: '治疗或护盾可以暴击吗？',
     fr: 'Les Heals ou shields peuvent-ils crit ?',
     es: '¿Pueden la curación o los escudos ser críticos?',
@@ -1422,7 +1422,7 @@ export const LABELS = {
   q_dotCrit: {
     en: 'Do DoTs scale with Crit or Crit Damage?',
     jp: 'DoTはクリ率やクリダメに影響されますか？',
-    kr: 'DoT는 치명타 확률이나 치명타 데미지의 영향을 받나요?',
+    kr: 'DoT는 치명 확률이나 치명 피해의 영향을 받나요?',
     zh: 'DoT受暴击率或暴击伤害影响吗？',
     fr: 'Les DoTs scalent-ils avec le CHC ou le CHD ?',
     es: '¿Los DoTs escalan con Tasa CRIT o Daño CRIT?',
@@ -1446,7 +1446,7 @@ export const LABELS = {
   q_dmgUpVsChd: {
     en: "What's the difference between DMG UP and Crit Damage?",
     jp: 'DMG UPとクリダメの違いは？',
-    kr: 'DMG UP과 치명타 데미지의 차이는?',
+    kr: 'DMG UP과 치명 피해의 차이는?',
     zh: 'DMG UP和暴击伤害有什么区别？',
     fr: 'Quelle est la différence entre DMG UP et CHD ?',
     es: '¿Cuál es la diferencia entre Daño + y Daño CRIT?',
@@ -1533,8 +1533,8 @@ export const LABELS = {
   },
   q_priorityFormula: {
     en: 'How is turn 1 priority calculated?',
-    jp: '1ターン目の優先度はどう計算されますか？',
-    kr: '1턴 우선도는 어떻게 계산되나요?',
+    jp: '1ターン目の行動ゲージはどう計算されますか？',
+    kr: '1턴 행동 게이지는 어떻게 계산되나요?',
     zh: '第1回合行动值如何计算？',
     fr: 'Comment la priorité du tour 1 est-elle calculée ?',
     es: '¿Cómo se calcula la prioridad del turno 1?',
@@ -1568,7 +1568,7 @@ export const LABELS = {
   a_critCap: {
     en: 'No. Crit Rate is capped at 100%. Any excess has no effect.',
     jp: 'いいえ。クリ率は100%が上限です。超過分は効果がありません。',
-    kr: '아니요. 치명타 확률은 100%가 상한입니다. 초과분은 효과가 없습니다.',
+    kr: '아니요. 치명 확률은 100%가 상한입니다. 초과분은 효과가 없습니다.',
     zh: '不可以。暴击率上限为100%。超出部分无效。',
     fr: "Non. Le CHC est cap à 100%. Tout excès n'a aucun effet.",
     es: 'No. La Tasa CRIT tiene un tope de 100%. Cualquier excedente no tiene efecto.',
@@ -1576,7 +1576,7 @@ export const LABELS = {
   a_critOnHeal: {
     en: 'No. Healing, shielding, and utility skills cannot crit unless explicitly stated. Crit mechanics only apply to damage-dealing skills.',
     jp: 'いいえ。回復、シールド、ユーティリティスキルは明示されない限りクリティカルしません。クリティカルメカニクスはダメージスキルにのみ適用されます。',
-    kr: '아니요. 힐, 보호막, 유틸리티 스킬은 명시되지 않는 한 치명타가 되지 않습니다. 치명타 메카닉은 데미지 스킬에만 적용됩니다.',
+    kr: '아니요. 힐, 실드, 유틸리티 스킬은 명시되지 않는 한 치명타가 되지 않습니다. 치명타 메카닉은 데미지 스킬에만 적용됩니다.',
     zh: '不可以。治疗、护盾和辅助技能除非特别说明，否则不会暴击。暴击机制仅适用于伤害技能。',
     fr: "Non. Les heals, shields et utility skills ne peuvent pas crit sauf mention explicite. Les mécaniques de crit ne s'appliquent qu'aux skills de dégâts.",
     es: 'No. Los skills de curación, escudo y utilidad no pueden ser críticos a menos que se indique explícitamente. Las mecánicas de crítico solo se aplican a los skills que causan daño.',
@@ -1584,8 +1584,8 @@ export const LABELS = {
   a_dotCrit: {
     en: 'No. Damage over Time effects (burn, bleed, poison, etc.) do not scale with Crit Rate or Crit Damage. They cannot crit.',
     jp: 'いいえ。継続ダメージ効果（火傷、出血、毒など）はクリ率やクリダメの影響を受けません。クリティカルしません。',
-    kr: '아니요. 지속 데미지 효과(화상, 출혈, 독 등)는 치명타 확률이나 치명타 데미지의 영향을 받지 않습니다. 치명타가 되지 않습니다.',
-    zh: '不受。持续伤害效果（如燃烧、流血、中毒等）不受暴击率或暴击伤害影响。它们不会暴击。',
+    kr: '아니요. 지속 데미지 효과(화상, 출혈, 독 등)는 치명 확률이나 치명 피해의 영향을 받지 않습니다. 치명타가 되지 않습니다.',
+    zh: '不受。持续伤害效果（如烧伤、流血、中毒等）不受暴击率或暴击伤害影响。它们不会暴击。',
     fr: 'Non. Les effets DoT (burn, bleed, poison, etc.) ne scalent pas avec le CHC ou le CHD. Ils ne peuvent pas crit.',
     es: 'No. Los efectos de Daño a lo largo del tiempo (quemadura, sangrado, veneno, etc.) no escalan con la Tasa CRIT ni el Daño CRIT. No pueden ser críticos.',
   },
@@ -1600,7 +1600,7 @@ export const LABELS = {
   a_dmgUpVsChd: {
     en: "DMG UP applies on every attack regardless of whether it crits. Crit Damage only applies when a critical hit occurs. On a crit, both are added together (along with any skill/equipment DMG UP bonuses) before being compared to the enemy's defensive pool (DMG RED + CDMG RED + their skill/equipment reductions). All sources are additive within their respective group.",
     jp: 'DMG UPはクリティカルかどうかに関わらず全ての攻撃に適用されます。クリダメはクリティカルヒット時のみ適用。クリティカル時、両方の値が加算されてから敵の防御修正値（DMG RED + CDMG RED）と比較されます。',
-    kr: 'DMG UP은 치명 여부와 관계없이 모든 공격에 적용됩니다. 치명타 데미지는 치명 발생 시에만 적용. 치명 시 두 값이 합산된 후 적의 방어 보정치(DMG RED + CDMG RED)와 비교됩니다.',
+    kr: 'DMG UP은 치명 여부와 관계없이 모든 공격에 적용됩니다. 치명 피해는 치명 발생 시에만 적용. 치명 시 두 값이 합산된 후 적의 방어 보정치(DMG RED + CDMG RED)와 비교됩니다.',
     zh: 'DMG UP无论是否暴击都适用于所有攻击。暴击伤害仅在暴击时生效。暴击时，两个值相加后与敌方防御修正（DMG RED + CDMG RED）比较。',
     fr: "Le DMG UP s'applique à chaque attaque qu'elle crit ou non. Le CHD ne s'applique qu'en cas de crit. Lors d'un crit, les deux sont additionnés (avec les bonus de DMG UP de skill/equipment) avant d'être comparés au pool défensif de l'ennemi (DMG RED + CDMG RED + ses réductions de skill/equipment). Toutes les sources sont additives au sein de leur groupe respectif.",
     es: 'Daño + se aplica en cada ataque sin importar si es crítico o no. El Daño CRIT solo se aplica cuando ocurre un golpe crítico. En un crítico, ambos se suman (junto con cualquier bono de Daño + de skill/equipo) antes de compararse con el conjunto defensivo del enemigo (Daño recibido - + reducción de Daño CRIT + sus reducciones de skill/equipo). Todas las fuentes son aditivas dentro de su respectivo grupo.',
@@ -1608,7 +1608,7 @@ export const LABELS = {
   a_dmgRedVsCdmgRed: {
     en: "DMG RED opposes the attacker's DMG UP on every hit — it is subtracted from their Damage Increase total, not applied as a flat percentage. CDMG RED only activates on critical hits. When critically hit, both DMG RED and CDMG RED are summed to counter the attacker's CHD + DMG UP.",
     jp: 'DMG REDは全ての受けるダメージを軽減し、CDMG REDはクリティカルヒットからのダメージのみ軽減します。クリティカル被弾時、両方の値が加算されて敵のCHD + DMG UPに対抗します。',
-    kr: 'DMG RED는 모든 받는 데미지를 감소시키고, CDMG RED는 치명타 데미지만 감소시킵니다. 치명 피격 시 두 값이 합산되어 적의 CHD + DMG UP에 대항합니다.',
+    kr: 'DMG RED는 모든 받는 데미지를 감소시키고, CDMG RED는 치명 피해만 감소시킵니다. 치명 피격 시 두 값이 합산되어 적의 CHD + DMG UP에 대항합니다.',
     zh: 'DMG RED减少所有受到的伤害，CDMG RED仅减少暴击伤害。被暴击时，两个值相加以对抗敌方的CHD + DMG UP。',
     fr: "Le DMG RED s'oppose au DMG UP de l'attaquant à chaque coup : il est soustrait de son total d'Increase de dégâts, pas appliqué comme un pourcentage plat. Le CDMG RED ne s'active que sur les coups critiques. Lors d'un crit reçu, le DMG RED et le CDMG RED sont additionnés pour contrer le CHD + DMG UP de l'attaquant.",
     es: 'Daño recibido - se opone al Daño + del atacante en cada golpe: se resta del total de Daño + del atacante, no se aplica como un porcentaje fijo. La reducción de Daño CRIT solo se activa en golpes críticos. Al recibir un golpe crítico, tanto Daño recibido - como la reducción de Daño CRIT se suman para contrarrestar el Daño CRIT + Daño + del atacante.',
@@ -1616,7 +1616,7 @@ export const LABELS = {
   a_dmgAdditive: {
     en: 'All increase-type effects (CHD on crit, DMG UP, skill/equip DMG UP) are summed into one group. All reduction-type effects (CDMG RED on crit, DMG RED, skill/equip DMG RED) are summed into another. The final modifier is: (Total Increase) − (Total Reduction). This result is then applied before Defense and Final Damage modifiers.',
     jp: '攻撃側：DMG UPがクリダメに加算（クリティカル時）。防御側：DMG REDがCDMG REDに加算（クリティカル時）。攻撃側の合計が防御側の合計と比較され、最終的なダメージ修正が決定されます。',
-    kr: '공격 측: DMG UP이 치명타 데미지에 합산(치명 시). 방어 측: DMG RED가 CDMG RED에 합산(치명 시). 공격 측 합계가 방어 측 합계와 비교되어 최종 데미지 보정이 결정됩니다.',
+    kr: '공격 측: DMG UP이 치명 피해에 합산(치명 시). 방어 측: DMG RED가 CDMG RED에 합산(치명 시). 공격 측 합계가 방어 측 합계와 비교되어 최종 데미지 보정이 결정됩니다.',
     zh: '攻击方：DMG UP与暴击伤害相加（暴击时）。防御方：DMG RED与CDMG RED相加（暴击时）。攻击方总计与防御方总计比较，决定最终伤害修正。',
     fr: "Tous les effets d'increase (CHD en crit, DMG UP, DMG UP de skill/equip) sont sommés dans un groupe. Tous les effets de réduction (CDMG RED en crit, DMG RED, DMG RED de skill/equip) sont sommés dans un autre. Le modificateur final est : (Total Increase) − (Total Reduction). Ce résultat est appliqué avant la DEF et les modificateurs de Final Damage.",
     es: 'Todos los efectos de tipo aumento (Daño CRIT en crítico, Daño +, Daño + de skill/equipo) se suman en un grupo. Todos los efectos de tipo reducción (reducción de Daño CRIT en crítico, Daño recibido -, Daño recibido - de skill/equipo) se suman en otro grupo. El modificador final es: (Aumento Total) − (Reducción Total). Este resultado se aplica antes de los modificadores de Defensa y Daño Final.',
@@ -1648,7 +1648,7 @@ export const LABELS = {
   a_fixedDamageMitigation: {
     en: 'No. Fixed damage ignores DEF. Only shields or invincibility can prevent it.',
     jp: 'いいえ。固定ダメージはDEFを無視します。シールドまたは無敵のみで防げます。',
-    kr: '아니요. 고정 데미지는 DEF를 무시합니다. 보호막이나 무적만으로 막을 수 있습니다.',
+    kr: '아니요. 고정 데미지는 DEF를 무시합니다. 실드나 무적만으로 막을 수 있습니다.',
     zh: '不能。固定伤害忽略DEF。只能用护盾或无敌来阻挡。',
     fr: "Non. Les fixed damage ignorent la DEF. Seuls les shields ou l'invincibilité peuvent les empêcher.",
     es: 'No. El daño fijo ignora la Defensa. Solo los escudos o la invencibilidad pueden prevenirlo.',
@@ -1835,16 +1835,16 @@ export const LABELS = {
   // priorityFormula (riche)
   pf_p1: {
     en: 'The formula used to calculate initial priority at the start of battle:',
-    jp: '戦闘開始時の初期優先度計算式：',
-    kr: '전투 시작 시 초기 우선도 계산 공식:',
+    jp: '戦闘開始時の初期行動ゲージ計算式：',
+    kr: '전투 시작 시 초기 행동 게이지 계산 공식:',
     zh: '战斗开始时的初始行动值计算公式：',
     fr: 'La formule pour calculer la priorité initiale en début de combat :',
     es: 'La fórmula usada para calcular la prioridad inicial al comienzo del combate:',
   },
   pf_formula: {
     en: 'Priority = (SPD + Ally Speed transcend bonus + (SPD × Buff %)) × 100 / (Top SPD + Top SPD team Ally Speed transcend bonus + (Top SPD × Buff %))',
-    jp: '優先度 = (SPD + 味方速度超越ボーナス + (SPD × バフ%)) × 100 / (最高SPD + 最高SPDチーム味方速度超越ボーナス + (最高SPD × バフ%))',
-    kr: '우선도 = (SPD + 아군 속도 초월 보너스 + (SPD × 버프%)) × 100 / (최고 SPD + 최고 SPD 팀 아군 속도 초월 보너스 + (최고 SPD × 버프%))',
+    jp: '行動ゲージ = (SPD + 味方速度超越ボーナス + (SPD × バフ%)) × 100 / (最高SPD + 最高SPDチーム味方速度超越ボーナス + (最高SPD × バフ%))',
+    kr: '행동 게이지 = (SPD + 아군 속도 초월 보너스 + (SPD × 버프%)) × 100 / (최고 SPD + 최고 SPD 팀 아군 속도 초월 보너스 + (최고 SPD × 버프%))',
     zh: '行动值 = (SPD + 友方速度超越加成 + (SPD × 增益%)) × 100 / (最高SPD + 最高SPD队友方速度超越加成 + (最高SPD × 增益%))',
     fr: 'Priority = (SPD + Ally Speed transcend bonus + (SPD × Buff %)) × 100 / (Top SPD + Top SPD team Ally Speed transcend bonus + (Top SPD × Buff %))',
     es: 'Prioridad = (SPD + bono de trascendencia de Velocidad aliada + (SPD × % de Bono)) × 100 / (SPD más alta + bono de trascendencia de Velocidad aliada del equipo con la SPD más alta + (SPD más alta × % de Bono))',
@@ -2180,7 +2180,7 @@ export const LABELS = {
   crit100_title: {
     en: 'Reaching 100% Crit Chance',
     jp: 'クリ率100%の達成',
-    kr: '치명타 확률 100% 달성',
+    kr: '치명 확률 100% 달성',
     zh: '达成100%暴击率',
     fr: 'Atteindre 100% de CHC',
     es: 'Alcanzar 100% de Tasa CRIT',
@@ -2188,7 +2188,7 @@ export const LABELS = {
   crit100_intro: {
     en: 'Crit Chance is capped at 100% and stacks from many sources, so it is easy to cap. Here is where it comes from:',
     jp: 'クリ率は100%が上限で多くのソースから累積するため、簡単に上限に達します。内訳は以下の通りです：',
-    kr: '치명타 확률은 100%가 상한이며 여러 소스에서 누적되므로 쉽게 상한에 도달합니다. 그 출처는 다음과 같습니다:',
+    kr: '치명 확률은 100%가 상한이며 여러 소스에서 누적되므로 쉽게 상한에 도달합니다. 그 출처는 다음과 같습니다:',
     zh: '暴击率上限为100%，且可从多种来源叠加，因此很容易达到上限。其来源如下：',
     fr: "Le CHC est cap à 100% et se cumule depuis de nombreuses sources, donc facile à capper. Voici d'où il vient :",
     es: 'La Tasa CRIT tiene un límite de 100% y se acumula desde muchas fuentes, así que es fácil llegar al tope. Aquí está de dónde viene:',
@@ -2228,7 +2228,7 @@ export const LABELS = {
   crit_gear: {
     en: '**6★ Gear substats:** the Crit Chance substat grows per level, up to +18% per piece at level 6 — across the 6 gear slots (excluding EE and Talisman), up to +108%.',
     jp: '**6★装備サブオプション：** クリ率のサブオプションはレベルごとに増加し、レベル6で1部位最大+18% — 6つの装備スロット（EEとタリスマンを除く）で最大+108%。',
-    kr: '**6★ 장비 부옵션:** 치명타 확률 부옵션은 레벨마다 증가하여 레벨 6에서 부위당 최대 +18% — 6개 장비 슬롯(EE와 탈리스만 제외)에서 최대 +108%.',
+    kr: '**6★ 장비 부옵션:** 치명 확률 부옵션은 레벨마다 증가하여 레벨 6에서 부위당 최대 +18% — 6개 장비 슬롯(EE와 탈리스만 제외)에서 최대 +108%.',
     zh: '**6★装备副属性：** 暴击率副属性随等级提升，等级6时每件最多+18%——6个装备槽（不含EE和护身符）最多+108%。',
     fr: "**Substats de gear 6★ :** la substat de CHC augmente par niveau, jusqu'à +18% par pièce au niveau 6 — sur les 6 slots de gear (hors EE et Talisman), jusqu'à +108%.",
     es: '**Sub-stats de gear 6★:** el sub-stat de Tasa CRIT crece por nivel, hasta +18% por pieza en nivel 6 — a través de los 6 slots de gear (excluyendo EE y Talismán), hasta +108%.',
@@ -2236,7 +2236,7 @@ export const LABELS = {
   crit_accessory: {
     en: '**Accessory main stat:** an accessory can carry Crit Chance as its main stat — 8% at 6★, up to +55.2% at +15 with max breakthrough. Not recommended in late game.',
     jp: '**アクセサリーのメインオプション：** アクセサリーはメインオプションとしてクリ率を持てる — 6★で8%、最大突破の+15で最大+55.2%。ただし終盤は非推奨。',
-    kr: '**악세서리 주옵션:** 악세서리는 주옵션으로 치명타 확률을 가질 수 있습니다 — 6★에서 8%, 최대 돌파의 +15에서 최대 +55.2%. 다만 후반부에는 비추천.',
+    kr: '**악세서리 주옵션:** 악세서리는 주옵션으로 치명 확률을 가질 수 있습니다 — 6★에서 8%, 최대 돌파의 +15에서 최대 +55.2%. 다만 후반부에는 비추천.',
     zh: '**饰品主属性：** 饰品可将暴击率作为主属性——6★时8%，满突破+15时最高+55.2%。但后期不推荐。',
     fr: "**Main stat d'accessoire :** un accessoire peut porter le CHC en stat principale — 8% au 6★, jusqu'à +55,2% au +15 avec la percée max. Déconseillé en late game.",
     es: '**Main stat de accesorio:** un accesorio puede llevar Tasa CRIT como main stat — 8% a 6★, hasta +55.2% en +15 con avance máximo. No recomendado en late game.',
@@ -2252,7 +2252,7 @@ export const LABELS = {
   crit_gems: {
     en: '**Gems (Stage 6):** +3% per gem, up to +30% across all 10 slots.',
     jp: '**ジェム（ステージ6）：** ジェム1つ+3%、全10スロットで最大+30%。',
-    kr: '**젬(스테이지 6):** 젬당 +3%, 전체 10슬롯에서 최대 +30%.',
+    kr: '**보석(스테이지 6):** 보석당 +3%, 전체 10슬롯에서 최대 +30%.',
     zh: '**宝石（第6阶）：** 每颗+3%，全部10个槽位最多+30%。',
     fr: "**Gemmes (Stage 6) :** +3% par gemme, jusqu'à +30% sur les 10 slots.",
     es: '**Gemas (Etapa 6):** +3% por gema, hasta +30% en los 10 slots.',
@@ -2260,7 +2260,7 @@ export const LABELS = {
   crit_buff: {
     en: '**Crit Chance buff:** in-combat Crit Chance buffs (from skills, e.g. supports) also count toward the cap during a fight.',
     jp: '**クリ率バフ：** 戦闘中のクリ率バフ（スキル由来、例：サポーター）も戦闘中は上限に加算される。',
-    kr: '**치명타 확률 버프:** 전투 중 치명타 확률 버프(스킬, 예: 서포터)도 전투 중에는 상한에 합산됩니다.',
+    kr: '**치명 확률 버프:** 전투 중 치명 확률 버프(스킬, 예: 서포터)도 전투 중에는 상한에 합산됩니다.',
     zh: '**暴击率增益：** 战斗中的暴击率增益（来自技能，如辅助）在战斗中同样计入上限。',
     fr: '**Buff de CHC :** les buffs de CHC en combat (via compétences, ex. supports) comptent aussi vers le cap pendant un combat.',
     es: '**Bono de Tasa CRIT:** los bonos de Tasa CRIT en combate (de skills, p. ej. soportes) también cuentan hacia el tope durante una pelea.',
