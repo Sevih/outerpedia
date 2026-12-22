@@ -155,12 +155,12 @@ export const LABELS = {
     es: 'Límite',
   },
   seeGearUsageFinder: {
-    en: 'See Gear Usage Finder to check which characters your gear matches.',
-    jp: 'Gear Usage Finderで、装備がどのキャラクターに適しているか確認できます。',
-    kr: 'Gear Usage Finder에서 장비가 어떤 캐릭터에 맞는지 확인하세요.',
-    zh: '请查看Gear Usage Finder，确认装备适合哪些角色。',
-    fr: 'Consultez le Gear Usage Finder pour vérifier à quels personnages votre gear correspond.',
-    es: 'Consulta el Buscador de Uso de Gear para ver con qué personajes coincide tu gear.',
+    en: 'See {L/Gear Usage Finder|/gear-usage-finder} to check which characters your gear matches.',
+    jp: '{L/Gear Usage Finder|/gear-usage-finder}で、装備がどのキャラクターに適しているか確認できます。',
+    kr: '{L/Gear Usage Finder|/gear-usage-finder}에서 장비가 어떤 캐릭터에 맞는지 확인하세요.',
+    zh: '请查看{L/Gear Usage Finder|/gear-usage-finder}，确认装备适合哪些角色。',
+    fr: 'Consultez le {L/Gear Usage Finder|/gear-usage-finder} pour vérifier à quels personnages votre gear correspond.',
+    es: 'Consulta el {L/Buscador de Uso de Gear|/gear-usage-finder} para ver con qué personajes coincide tu gear.',
   },
 } as const satisfies Record<string, LocalizedText>;
 

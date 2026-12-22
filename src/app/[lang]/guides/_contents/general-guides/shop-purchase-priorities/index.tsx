@@ -293,7 +293,7 @@ export default async function ShopPurchasePrioritiesGuide({ lang }: { lang: Lang
         ))}
         {shop.gearNote && (
           <Callout accent="sky">
-            {L(shop.gearNote)} {L(LABELS.seeGearUsageFinder)}
+            {L(shop.gearNote)} {parseText(L(LABELS.seeGearUsageFinder), ctx)}
           </Callout>
         )}
       </div>
