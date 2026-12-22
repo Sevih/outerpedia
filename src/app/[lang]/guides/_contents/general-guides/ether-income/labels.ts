@@ -355,6 +355,14 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
     fr: "Générateur d'antiparticules (amélioré au max)",
     es: 'Generador de Antipartículas (mejorado al máximo)',
   },
+  'daily.myRoom': {
+    en: 'My Room daily mission',
+    jp: 'マイルームのデイリーミッション',
+    kr: '마이룸 일일 미션',
+    zh: '我的房间每日任务',
+    fr: 'Mission quotidienne de Ma chambre',
+    es: 'Misión diaria de Mi habitación',
+  },
   'weekly.freePack': {
     en: 'Weekly Free Pack',
     jp: 'ウィークリー無料パック',
@@ -463,6 +471,14 @@ export const SOURCE_LABELS: Record<string, LocalizedText> = {
 
 /** Notes par source — gabarits {min}/{max}/{league} pour les rangs. */
 export const SOURCE_NOTES: Record<string, LocalizedText> = {
+  'daily.myRoom': {
+    en: 'Stay 5 minutes in My Room',
+    jp: 'マイルームに5分間滞在',
+    kr: '마이룸에 5분간 머무르기',
+    zh: '在我的房间停留5分钟',
+    fr: 'Rester 5 minutes dans Ma chambre',
+    es: 'Quédate 5 minutos en Mi habitación',
+  },
   'weekly.arena': {
     en: '{min} minimum. Can go up to {max} for rank 1.',
     jp: '最低{min}。1位で最大{max}。',

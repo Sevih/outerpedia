@@ -48,6 +48,8 @@ export const DAILY_SOURCES: EtherSource[] = [
   ...(missionEvent !== undefined ? [{ id: 'daily.missionEvent', amount: missionEvent }] : []),
   // Générateur amélioré au maximum (sevih, 13/12 09:42 : « generateur full »).
   { id: 'daily.antiparticle', amount: gameAmount('ether-daily-antiparticle-max') },
+  // Mission My Room quotidienne : 300 secondes passées dans la pièce.
+  { id: 'daily.myRoom', amount: 10 },
   // Pas de `daysPerWeek` ici : les jours de combat de la Singularity viennent
   // des tables (`singularityBattleDays()`), posés côté serveur par `toRow`
   // (index.tsx).
