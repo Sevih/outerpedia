@@ -43,6 +43,7 @@ import {
   moduleFitsClass,
   PRISM_CONTENT,
 } from './chaos-growth';
+import { DOT_ENHANCE_OF, DOT_TICK } from './dots';
 import { applyRate, calcBaseStat } from './formula';
 import {
   ADDITIVE_ATTACK_TYPE,
@@ -2328,30 +2329,7 @@ export function buildDamageReport(
   // Eternal Bleeding, 636 fiche et pas 694). Le taux subit ApplyRate(Σ
   // ENHANCE actifs sur la CIBLE) avant la formule. Un type BT_DOT_* hors du
   // `switch` 1.4.15 est SIGNALÉ, jamais calculé par une formule supposée.
-  const DOT_TICK: Record<
-    string,
-    { formula: 'defense' | 'flat'; stat: 'row' | 'atk' | 'maxhp' | 'buff_chance' }
-  > = {
-    BT_DOT_BURN: { formula: 'flat', stat: 'atk' }, // get_Atk en dur, SANS défense
-    BT_DOT_BLEED: { formula: 'defense', stat: 'row' }, // CalcDamageDOT § 11
-    BT_DOT_POISON: { formula: 'defense', stat: 'row' },
-    BT_DOT_LIGHTNING: { formula: 'defense', stat: 'row' },
-    BT_DOT_CURSE: { formula: 'flat', stat: 'maxhp' }, // % PV max de la CIBLE (`_Defender`), cap 77
-    BT_DOT_2000092: { formula: 'flat', stat: 'buff_chance' }, // Effectiveness, SANS défense
-    BT_DOT_PUNISH: { formula: 'defense', stat: 'row' },
-  };
-  // Σ des ENHANCE par type de DoT (GetDotDamageIncreaseBuffValue) : le
-  // spécifique + COMMON (DoT standard 56..60 SEULEMENT — le binaire exclut
-  // 2000092 et PUNISH du COMMON) + ALL.
-  const DOT_ENHANCE_OF: Record<string, string[]> = {
-    BT_DOT_BURN: ['BT_BURN_ENHANCE', 'BT_ENHANCE_COMMON', 'BT_ENHANCE_ALL'],
-    BT_DOT_BLEED: ['BT_BLEED_ENHANCE', 'BT_ENHANCE_COMMON', 'BT_ENHANCE_ALL'],
-    BT_DOT_POISON: ['BT_POISON_ENHANCE', 'BT_ENHANCE_COMMON', 'BT_ENHANCE_ALL'],
-    BT_DOT_LIGHTNING: ['BT_LIGHTNING_ENHANCE', 'BT_ENHANCE_COMMON', 'BT_ENHANCE_ALL'],
-    BT_DOT_CURSE: ['BT_CURSE_ENHANCE', 'BT_ENHANCE_COMMON', 'BT_ENHANCE_ALL'],
-    BT_DOT_2000092: ['BT_2000092_ENHANCE', 'BT_ENHANCE_ALL'],
-    BT_DOT_PUNISH: ['BT_PUNISH_ENHANCE', 'BT_ENHANCE_ALL'],
-  };
+  // Tables par type : `dots.ts` (partagées avec `datagen/generators/solver-dots.ts`).
   // `OWNER_ALONE` (2e ligne du S1 de Gnosis Beth — « if only one target
   // survives ») : condition SANS EFFET sur le montant depuis que la fusion
   // des poses multiples ne cumule plus le tick (mesures du 24/08/2026,
