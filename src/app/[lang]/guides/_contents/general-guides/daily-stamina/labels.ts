@@ -8,14 +8,6 @@
 import type { LocalizedText } from '@contracts';
 
 export const LABELS = {
-  intro: {
-    en: 'Learn how to efficiently spend your stamina daily in Outerplane with this step-by-step guide.',
-    jp: 'この手順ガイドで、Outerplane の毎日の活力を効率よく使う方法を学びましょう。',
-    kr: '이 단계별 가이드로 Outerplane에서 매일 행동력을 효율적으로 사용하는 법을 알아보세요.',
-    zh: '通过这份分步指南，了解每日如何在异域战记中高效地消耗行动力',
-    fr: 'Apprenez à dépenser votre stamina quotidienne efficacement dans Outerplane avec ce guide pas à pas.',
-    es: 'Aprende cómo gastar eficientemente tu vigor diario en Outerplane con esta guía paso a paso.',
-  },
   introPara1: {
     en: 'Spending {I-I/Stamina} efficiently is one of the most important things you can do to progress in this game — especially if you plan to play long-term.',
     jp: '{I-I/Stamina}を効率的に使うことは、このゲームで進行する上で最も重要なことの一つです — 特に長期的にプレイする予定なら。',

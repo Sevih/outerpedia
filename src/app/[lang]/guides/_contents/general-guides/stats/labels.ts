@@ -51,14 +51,6 @@ export const LABELS = {
   },
 
   // ── Section Stats ──
-  statsHeading: {
-    en: 'Core Stats',
-    jp: 'コアステータス',
-    kr: '핵심 스탯',
-    zh: '核心属性',
-    fr: 'Stats Principales',
-    es: 'Estadísticas principales',
-  },
   group_offensive: {
     en: 'Offensive Stats',
     jp: '攻撃系ステータス',
@@ -806,7 +798,6 @@ export const LABELS = {
     fr: "{D/BT_DOT_POISON} réduit tout gain de jauge à 80 % tant qu'il dure.",
     es: '{D/BT_DOT_POISON} reduce toda ganancia de barra al 80 % mientras dura.',
   },
-  sp_accordion: { en: 'Speed', jp: '速度', kr: '속도', zh: '速度', fr: 'Vitesse', es: 'Velocidad' },
 
   // Priority — Priority accordion
   pr_accordion: {

@@ -258,14 +258,6 @@ export const LABELS = {
   },
 
   // ── Upgrading : intro + méthodes ──
-  upgrading_title: {
-    en: 'Gear Enhancement Systems',
-    jp: '装備強化システム',
-    kr: '장비 강화 시스템',
-    zh: '装备强化系统',
-    fr: "Systèmes d'Enhancement du Gear",
-    es: 'Sistemas de mejora de gear',
-  },
   upgrading_intro: {
     en: 'There are four main ways to improve your gear:',
     jp: '装備を強化する方法は4つあります：',

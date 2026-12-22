@@ -138,14 +138,6 @@ export const LABELS = {
     fr: 'Item',
     es: 'Objeto',
   },
-  colGives: {
-    en: 'Gives',
-    jp: '獲得',
-    kr: '획득',
-    zh: '获得',
-    fr: 'Donne',
-    es: 'Otorga',
-  },
   colCost: {
     en: 'Cost',
     jp: 'コスト',
