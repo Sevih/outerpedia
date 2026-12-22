@@ -171,7 +171,7 @@ describe('Codes promo — la page, sur le vrai markup', () => {
   });
 
   it('la section est figée pendant l’envoi, rendue après — rien ne s’y tape qui serait effacé', async () => {
-    let answer = (_: unknown) => {};
+    let answer: (value: unknown) => void = () => {};
     const page = await coupons(() => new Promise((done) => (answer = done)));
     await page.add('new');
     expect(page.el('tab-coupons').hasAttribute('inert')).toBe(true);
