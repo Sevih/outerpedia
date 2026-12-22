@@ -66,9 +66,23 @@ describe('etherTotals — un mois de 30 jours partout', () => {
   });
 });
 
+describe('revenu par jour', () => {
+  it('moyenne sur la semaine : une source ouverte 3 jours sur 7 compte 3/7', () => {
+    const rows = {
+      daily: [{ amount: 70 }, { amount: 70, daysPerWeek: 3 }],
+      weekly: [],
+      monthly: [],
+    };
+    const totals = etherTotals<EtherRow & { amount: number }>(rows, (s) => s.amount);
+    expect(totals.dailyBase).toBe(140);
+    expect(totals.dailyAverage).toBe(100);
+  });
+});
+
 describe('etherProjection — en jours UTC, le jour en cours compté', () => {
   const totals: EtherTotals = {
     dailyBase: 0,
+    dailyAverage: 100,
     weeklyFromDaily: 700,
     weeklySpike: 1000,
     monthlySpike: 3000,

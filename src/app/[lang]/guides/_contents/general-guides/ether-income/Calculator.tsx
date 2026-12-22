@@ -247,7 +247,7 @@ export function EtherCalculator({ model }: { model: CalculatorModel }) {
         <div className="grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-5">
           {(
             [
-              [L.dailyIncome, `${fmt(totals.dailyBase)}${L.perDay}`, 'col-span-2 sm:col-span-1'],
+              [L.dailyIncome, `${fmt(totals.dailyAverage)}${L.perDay}`, 'col-span-2 sm:col-span-1'],
               [L.weeklyIncome, fmt(totals.weeklySpike), ''],
               [L.monthlyIncome, fmt(totals.monthlySpike), ''],
               [L.weeklyTotal, fmt(totals.weeklyTotal), ''],
@@ -439,7 +439,7 @@ export function EtherCalculator({ model }: { model: CalculatorModel }) {
             </label>
             <div className="flex items-end text-sm">
               <div className={cn(FIELD, 'text-content h-auto w-full p-3')}>
-                {L.daily}: {fmt(totals.dailyBase)} <br /> {L.weekly}: {fmt(totals.weeklySpike)}{' '}
+                {L.daily}: {fmt(totals.dailyAverage)} <br /> {L.weekly}: {fmt(totals.weeklySpike)}{' '}
                 <br /> {L.monthly}: {fmt(totals.monthlySpike)}
               </div>
             </div>

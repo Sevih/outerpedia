@@ -17,7 +17,10 @@ export interface EtherRow {
 }
 
 export interface EtherTotals {
+  /** Somme des lignes quotidiennes, un jour où toutes sont ouvertes. */
   dailyBase: number;
+  /** Moyenne par jour : la Singularité n'est pas ouverte tous les jours. */
+  dailyAverage: number;
   weeklyFromDaily: number;
   weeklySpike: number;
   monthlySpike: number;
@@ -60,6 +63,7 @@ export function etherTotals<R extends EtherRow>(
   const monthlySpike = rows.monthly.reduce((acc, s) => acc + monthlyOf(s, amountOf(s)), 0);
   return {
     dailyBase,
+    dailyAverage: Math.round(weeklyFromDaily / 7),
     weeklyFromDaily,
     weeklySpike,
     monthlySpike,
