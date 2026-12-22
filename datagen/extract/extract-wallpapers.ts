@@ -95,9 +95,12 @@ const CATEGORIES: CategoryDef[] = [
  * catégorisés). La catégorisation n'est donc pas un sur-ensemble : NE PAS vider.
  *
  * Décomposition (par « seul rempart » d'un wallpaper, cf. la mesure) :
+ *  - `^T_Intro` RETIRÉ le 22/12/2026 : il n'écartait que `T_IntroCG`, l'image de
+ *    connexion, un vrai wallpaper que le jeu remplace sous le même nom. Quand elle
+ *    a une jumelle (`T_Event_BG_*`, `T_ScenarioCG_*`), la dédup garde la jumelle ;
  *  - 11 motifs PORTEURS (à garder absolument) : `^T_Banner_` (80), `^LOADING_` (64),
  *    `^T_Event_World_` (36), `_(d|body|cloud|a)` (21), `#` (10), `^sactx` (7),
- *    `^T_MonadGate_` (3), puis Recruit_Normal / Dialog_Title / `^T_Intro` /
+ *    `^T_MonadGate_` (3), puis Recruit_Normal / Dialog_Title /
  *    `^T_ScenarioBG_\d+` (1 chacun) ;
  *    le compte de `_(d|body|cloud|a)` n'est PLUS VRAI — re-mesure du 2026-11-07
  *    (A87, pool de 13 686 PNG) : non ancré en fin, le motif était le seul rempart
@@ -145,7 +148,6 @@ const EXCLUDE_PATTERNS: RegExp[] = [
   /^T_RaidBG_/,
   /^T_MC/,
   /^T_Intelligence/,
-  /^T_Intro/,
   /^CLG_/,
   /^CM_/,
   /^IG_/,

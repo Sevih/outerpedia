@@ -32,6 +32,13 @@ describe('shouldExclude — blocklist nom + chemin', () => {
     expect(excl('some#thing.png')).toBe(true); // #
   });
 
+  it('garde l’image de connexion, mais sa jumelle nommée l’emporte à la dédup', () => {
+    expect(excl('T_IntroCG.png')).toBe(false);
+    expect(classify('T_IntroCG', 2048, 1024)).toBe('Full');
+    for (const twin of ['T_Event_BG_040', 'T_ScenarioCG_E2608_01'])
+      expect(getPriorityScore(twin)).toBeGreaterThan(getPriorityScore('T_IntroCG'));
+  });
+
   it('écarte par CHEMIN (textures de modèles 3D) quel que soit le nom', () => {
     // Nom qui passerait seul → seul le CHEMIN (model/textures) déclenche l'exclusion.
     const name = 'T_ScenarioCG_BRYN_01.png';
