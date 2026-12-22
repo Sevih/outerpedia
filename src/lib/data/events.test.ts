@@ -5,7 +5,13 @@
  * une intention éditoriale (l'urgent d'abord).
  */
 import { describe, expect, it } from 'vitest';
-import { currentPhase, eventStatus, summarize, type EventEntry } from './events';
+import {
+  bannerChangedSince,
+  currentPhase,
+  eventStatus,
+  summarize,
+  type EventEntry,
+} from './events';
 
 const T = (iso: string) => Date.parse(iso);
 
@@ -159,5 +165,23 @@ describe('summarize — ce que le client reçoit', () => {
     expect(live.summary).toBe('Only EN');
     expect(live.phase).toBe('vote FR');
     expect(done.phase).toBeUndefined();
+  });
+});
+
+describe('bannerChangedSince — purge du bandeau', () => {
+  const since = T('2026-03-01T00:05:00Z');
+  const now = T('2026-03-02T00:05:00Z');
+  const changed = (over: Partial<EventEntry>) =>
+    bannerChangedSince([make({ slug: 'x', ...over })], since, now);
+
+  it('début, fin ou jalon dans la fenêtre', () => {
+    expect(changed({ start: '2026-03-02T00:00:00Z' })).toBe(true);
+    expect(changed({ end: '2026-03-01T23:59:59Z' })).toBe(true);
+    expect(changed({ phases: [{ until: '2026-03-01T12:00:00Z', label: { en: 'p' } }] })).toBe(true);
+  });
+
+  it('rien dans la fenêtre, ou brouillon : pas de purge', () => {
+    expect(changed({})).toBe(false);
+    expect(changed({ start: '2026-03-02T00:00:00Z', draft: true })).toBe(false);
   });
 });

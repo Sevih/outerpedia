@@ -246,6 +246,19 @@ export async function getBannerEvents(lang: Lang): Promise<EventSummary[]> {
   return all.filter((e) => e.status === 'ongoing' || e.status === 'upcoming');
 }
 
+/**
+ * Le bandeau a-t-il changé depuis `since` (ms) : un événement public y est
+ * passé par son début, sa fin ou un jalon ? La purge de 00:05 UTC ne vide TOUT
+ * le site (le bandeau est dans le layout) que ces jours-là.
+ */
+export function bannerChangedSince(all: EventEntry[], since: number, now: number): boolean {
+  return all
+    .filter(isPublic)
+    .flatMap((e) => [e.start, e.end, ...(e.phases ?? []).map((p) => p.until)])
+    .map((d) => Date.parse(d))
+    .some((t) => t > since && t <= now);
+}
+
 /** Un événement + tout ce qui se déduit de l'instant courant (page détail). */
 export interface EventView {
   event: EventEntry;

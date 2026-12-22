@@ -16,7 +16,9 @@
  */
 import { revalidatePath } from 'next/cache';
 import { after, NextResponse } from 'next/server';
-import { refreshCdnHtml, type CdnHtmlPath } from '@/lib/cdn-html';
+import { CDN_HTML_PATHS, refreshCdnHtml, type CdnHtmlPath } from '@/lib/cdn-html';
+import { bannerChangedSince, loadEvents } from '@/lib/data/events';
+import { serverNow } from '@/lib/time';
 import { refuseUnlessBearer } from '@/lib/internal-auth';
 
 /**
@@ -41,6 +43,8 @@ const TIME_SENSITIVE_ROUTES = [
   // Événements : statut upcoming/ongoing/ended calculé au rendu (`events.ts`).
   '/[lang]/event',
   '/[lang]/event/[slug]',
+  // Coupons : statut actif / à venir / expiré calculé au rendu (`lib/home.ts`).
+  '/[lang]/coupons',
 ] as const;
 
 /**
@@ -55,12 +59,20 @@ const TIME_SENSITIVE_CDN_PATHS: readonly CdnHtmlPath[] = [
   '/tierlistpvp',
 ];
 
+const BANNER_WINDOW_MS = 25 * 3_600_000;
+
 export async function POST(request: Request): Promise<Response> {
   // Pas de secret = pas de revalidation. On ne dégrade PAS en route ouverte.
   const refused = refuseUnlessBearer(request, 'REVALIDATE_SECRET');
   if (refused) return refused;
 
   for (const route of TIME_SENSITIVE_ROUTES) revalidatePath(route, 'page');
+  // Le bandeau d'événements est dans le layout, donc sur TOUTES les pages : on
+  // ne les invalide que si un événement a commencé, fini ou passé un jalon
+  // depuis la bascule précédente (25 h : une marge sur l'heure du cron).
+  const now = serverNow().getTime();
+  const banner = bannerChangedSince(await loadEvents(), now - BANNER_WINDOW_MS, now);
+  if (banner) revalidatePath('/[lang]', 'layout');
   // Chauffe et purge Cloudflare APRÈS la réponse (R-293) : `revalidatePath` ne
   // fait que mettre l'invalidation en file, Next l'applique au retour du
   // handler (app-route `finalizeResponse` → `resolvePendingRevalidations`,
@@ -71,7 +83,7 @@ export async function POST(request: Request): Promise<Response> {
   // va donc aux journaux du conteneur, plus dans la réponse (le cron ne la
   // lit pas : `wget -O /dev/null`).
   after(async () => {
-    const cdn = await refreshCdnHtml(TIME_SENSITIVE_CDN_PATHS);
+    const cdn = await refreshCdnHtml(banner ? CDN_HTML_PATHS : TIME_SENSITIVE_CDN_PATHS);
     if (cdn.purged) console.info('[revalidate] HTML purgé chez Cloudflare.');
     else if (cdn.error !== undefined) console.warn(`[revalidate] ${cdn.error}`);
   });
