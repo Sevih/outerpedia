@@ -1,5 +1,30 @@
 [
   {
+    "id": "7bd68b11",
+    "date": "2026-12-22",
+    "type": "guide",
+    "title": {
+      "en": "S1 Very Hard 10-5 : Stella",
+      "jp": "S1 超難関 10-5：ステラ",
+      "kr": "S1 매우 어려움 10-5 : 스텔라",
+      "zh": "S1 极难 10-5：斯黛拉",
+      "fr": "S1 Très difficile 10-5 : Stella",
+      "es": "S1 Muy difícil 10-5: Stella"
+    },
+    "content": {
+      "en": ["New Adventure guide for S1 Very Hard 10-5 : Stella."],
+      "jp": ["S1「Very Hard」10-5の新しいアドベンチャーガイド：ステラ。"],
+      "kr": ["S1 ‘매우 어려움’ 10-5 구간의 새로운 어드벤처 가이드: 스텔라."],
+      "zh": ["S1 极难 10-5 的新冒险指南：斯黛拉。"],
+      "fr": ["Nouveau guide d'aventure pour S1 Très difficile 10-5 : Stella."],
+      "es": ["Nueva guía de aventura para S1 Muy difícil 10-5: Stella."]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/adventure/s1vh-10-5"
+    }
+  },
+  {
     "id": "ebca3766",
     "date": "2026-12-15",
     "type": "guide",
