@@ -1196,8 +1196,23 @@ const GUILD_HINTS: Record<number, string> = {
 /** Au-delà, on n'attend pas : c'est un blocage, pas un simple ralentissement. */
 const MAX_RETRY_AFTER_S = 30;
 
-/** `status` : le statut HTTP d'un refus de Discord (absent si rien n'est revenu). */
-type Called<T> = { ok: true; data: T } | { ok: false; error: string; status?: number };
+/**
+ * `status` : le statut HTTP d'un refus de Discord (absent si rien n'est revenu).
+ * `unsure` : Discord a pu recevoir la demande et la faire, sa réponse s'est
+ * perdue (coupure, 5xx) — à ne jamais annoncer comme « rien n'est parti ».
+ */
+type Called<T> =
+  { ok: true; data: T } | { ok: false; error: string; status?: number; unsure?: boolean };
+
+/** Ces erreurs tombent AVANT l'envoi : pas d'adresse, pas de connexion. */
+const NEVER_LEFT = new Set([
+  'ENOTFOUND',
+  'EAI_AGAIN',
+  'ECONNREFUSED',
+  'ENETUNREACH',
+  'EHOSTUNREACH',
+  'UND_ERR_CONNECT_TIMEOUT',
+]);
 
 /**
  * Un appel à l'API. Un 429 est ATTENDU (`retry_after`, en secondes) puis retenté
@@ -1213,10 +1228,11 @@ async function call<T>(
 ): Promise<Called<T>> {
   if (!deps.token) return { ok: false, error: TOKEN_HINT };
   const { url, init } = buildRequest(deps.token, method, path, body);
-  const fail = (error: string, status?: number): Called<T> => ({
+  const fail = (error: string, status?: number, unsure = false): Called<T> => ({
     ok: false,
     error: scrub(error, deps.token),
     ...(status === undefined ? {} : { status }),
+    ...(unsure ? { unsure } : {}),
   });
 
   for (let attempt = 0; ; attempt++) {
@@ -1227,7 +1243,11 @@ async function call<T>(
       data = await res.json().catch(() => null);
     } catch (e: unknown) {
       const cause = (e as { cause?: { code?: string } }).cause?.code;
-      return fail(`Discord injoignable : ${String(e)}${cause ? ` (${cause})` : ''}`);
+      return fail(
+        `Discord injoignable : ${String(e)}${cause ? ` (${cause})` : ''}`,
+        undefined,
+        !NEVER_LEFT.has(cause ?? ''),
+      );
     }
     if (res.ok) return { ok: true, data: data as T };
 
@@ -1244,6 +1264,7 @@ async function call<T>(
     return fail(
       `Discord a répondu ${res.status}${info.message ? ` : ${info.message}` : ''}${info.code ? ` (code ${info.code})` : ''}${hint ? ` — ${hint}` : ''}${res.status === 429 ? ` — limite de débit, réessaie dans ${Math.ceil(Number(info.retry_after ?? 0))} s` : ''}`,
       res.status,
+      res.status >= 500,
     );
   }
 }
@@ -1577,14 +1598,27 @@ export async function sendMessages(
   for (let i = first; i < n; i++) {
     if (i > first) await deps.sleep(SPACING_MS);
     j.doing(`envoi du message ${i + 1}/${n}`);
-    const res = await call<{ id: string }>(
+    const res = await call<{ id: string } | null>(
       deps,
       'POST',
       `/channels/${channelId}/messages`,
       bodies[i],
     );
-    if (!res.ok) {
-      j.done(`ÉCHEC au message ${i + 1}/${n} — ${res.error}`);
+    const id = res.ok ? res.data?.id : undefined;
+    if (id === undefined) {
+      // Accepté, mais la réponse coupée avant l'id : posté sans qu'on sache où.
+      const { error, unsure } = res.ok
+        ? { error: 'réponse de Discord incomplète', unsure: true }
+        : res;
+      j.done(`${unsure ? 'ENVOI INCERTAIN' : 'ÉCHEC'} au message ${i + 1}/${n} — ${error}`);
+      if (unsure) {
+        j.done(
+          `Le message ${i + 1} a PU partir : regarde le salon avant de recliquer, un nouveau clic le reposterait.${
+            ids.length ? ` Partis à coup sûr : ${ids.length} sur ${n}.` : ''
+          }`,
+        );
+        return { ok: false, log: j.lines, ids, urls: urls() };
+      }
       j.done(
         ids.length
           ? `Partis : ${ids.length} sur ${n}. Un nouveau clic reprend au message ${i + 1}, sans reposter les précédents.`
@@ -1592,8 +1626,8 @@ export async function sendMessages(
       );
       return { ok: false, log: j.lines, ids, urls: urls() };
     }
-    ids.push(res.data.id);
-    j.done(`message ${i + 1}/${n} posté : ${messageUrl(guildId, channelId, res.data.id)}`);
+    ids.push(id);
+    j.done(`message ${i + 1}/${n} posté : ${messageUrl(guildId, channelId, id)}`);
   }
   return { ok: true, log: j.lines, ids, urls: urls() };
 }

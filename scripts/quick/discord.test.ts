@@ -921,6 +921,27 @@ describe('sendMessages', () => {
       'Rien n’a été posté.',
     ]);
   });
+
+  it.each([
+    ['une coupure après l’envoi', { throws: 'ECONNRESET' }],
+    ['un 502', { status: 502 }],
+    ['un 200 sans réponse', { status: 200 }],
+  ])('%s : « incertain », jamais « rien n’a été posté »', async (_name, how) => {
+    const { deps } = harness(discord, {
+      fetch: async () => {
+        if ('throws' in how)
+          throw Object.assign(new TypeError('fetch failed'), { cause: { code: how.throws } });
+        return { status: how.status, ok: how.status === 200, json: async () => null };
+      },
+    });
+    const out = await sendMessages(deps, input);
+    expect(out.ok).toBe(false);
+    expect(out.ids).toEqual([]);
+    expect(out.log[0]).toMatch(/^ENVOI INCERTAIN au message 1\/3/);
+    expect(out.log[1]).toBe(
+      'Le message 1 a PU partir : regarde le salon avant de recliquer, un nouveau clic le reposterait.',
+    );
+  });
 });
 
 describe('editMessages', () => {
