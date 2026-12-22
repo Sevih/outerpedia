@@ -52,7 +52,7 @@
           "totals": {
             "weekly": 14,
             "monthly": 28,
-            "grandMonthly": 84
+            "grandMonthly": 88
           }
         },
         {
@@ -109,7 +109,7 @@
           "totals": {
             "weekly": 10,
             "monthly": 17,
-            "grandMonthly": 57
+            "grandMonthly": 60
           }
         },
         {
@@ -166,7 +166,7 @@
           "totals": {
             "weekly": 5,
             "monthly": 8,
-            "grandMonthly": 28
+            "grandMonthly": 29
           }
         }
       ]
@@ -240,7 +240,7 @@
           "totals": {
             "weekly": 4,
             "monthly": 36,
-            "grandMonthly": 52
+            "grandMonthly": 53
           }
         },
         {
@@ -359,7 +359,7 @@
           "totals": {
             "weekly": 95,
             "monthly": 200,
-            "grandMonthly": 580
+            "grandMonthly": 607
           }
         },
         {
@@ -418,7 +418,7 @@
           "totals": {
             "weekly": 90,
             "monthly": 350,
-            "grandMonthly": 710
+            "grandMonthly": 736
           }
         },
         {
@@ -463,7 +463,7 @@
           "totals": {
             "weekly": 95,
             "monthly": 200,
-            "grandMonthly": 580
+            "grandMonthly": 607
           }
         },
         {
@@ -522,7 +522,7 @@
           "totals": {
             "weekly": 90,
             "monthly": 350,
-            "grandMonthly": 710
+            "grandMonthly": 736
           }
         }
       ]
@@ -566,7 +566,7 @@
           "totals": {
             "weekly": 560,
             "monthly": 0,
-            "grandMonthly": 2240
+            "grandMonthly": 2400
           }
         },
         {
@@ -605,7 +605,7 @@
           "totals": {
             "weekly": 300,
             "monthly": 0,
-            "grandMonthly": 1200
+            "grandMonthly": 1286
           }
         },
         {
@@ -638,7 +638,7 @@
           "totals": {
             "weekly": 225,
             "monthly": 0,
-            "grandMonthly": 900
+            "grandMonthly": 964
           }
         }
       ]
@@ -721,7 +721,7 @@
           "totals": {
             "weekly": 5,
             "monthly": 9,
-            "grandMonthly": 29
+            "grandMonthly": 30
           }
         },
         {
@@ -792,7 +792,7 @@
           "totals": {
             "weekly": 305,
             "monthly": 0,
-            "grandMonthly": 1220
+            "grandMonthly": 1307
           }
         }
       ]

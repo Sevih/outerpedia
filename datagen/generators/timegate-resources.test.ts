@@ -45,15 +45,13 @@ describe('timegate-resources.json — invariants', () => {
     expect(bad).toEqual([]);
   });
 
-  it('total mensuel global : une seule règle pour tout le fichier', () => {
-    // Le mois de 30 jours attend son promote : l'ancien calcul (4 semaines) passe
-    // encore, en bloc. À réduire à `grandMonthlyOf` une fois le fichier promu.
-    const rules = [
-      grandMonthlyOf,
-      (t: { weekly: number; monthly: number }) => t.monthly + t.weekly * 4,
-    ];
-    const totals = tg.tabs.flatMap((tab) => tab.items.map((it) => it.totals));
-    expect(rules.some((rule) => totals.every((t) => t.grandMonthly === rule(t)))).toBe(true);
+  it('total mensuel global = mensuel + hebdo sur un mois de 30 jours', () => {
+    const bad = tg.tabs.flatMap((tab) =>
+      tab.items
+        .filter((it) => it.totals.grandMonthly !== grandMonthlyOf(it.totals))
+        .map((it) => `${tab.key}/${it.id} : ${it.totals.grandMonthly}`),
+    );
+    expect(bad).toEqual([]);
   });
 
   it('grandMonthlyOf : un mois vaut 30 jours, arrondi', () => {
