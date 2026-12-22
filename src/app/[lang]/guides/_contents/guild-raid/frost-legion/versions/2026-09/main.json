@@ -74,12 +74,12 @@
       "notes": [
         {
           "p": {
-            "en": "Use Rogue's Charm / Sage's Charm depending of your critical chance",
-            "jp": "クリティカル率に応じてローグのチャームまたはセージのチャームを使用",
-            "kr": "치명타 확률에 따라 로그의 부적 / 현자의 부적 사용",
-            "zh": "根据暴击率选择使用盗贼护身符或贤者护身符",
-            "fr": "Utilisez le Rogue's Charm / Sage's Charm selon votre taux de critique",
-            "es": "Usa Amuleto del Pícaro / Amuleto del Sabio según tu tasa de crítico"
+            "en": "Use {I-T/Rogue's Charm} / {I-T/Sage's Charm} depending on your critical chance",
+            "jp": "クリティカル率に応じて{I-T/Rogue's Charm}または{I-T/Sage's Charm}を使用",
+            "kr": "치명타 확률에 따라 {I-T/Rogue's Charm} / {I-T/Sage's Charm} 사용",
+            "zh": "根据暴击率选择使用{I-T/Rogue's Charm}或{I-T/Sage's Charm}",
+            "fr": "Utilisez le {I-T/Rogue's Charm} / {I-T/Sage's Charm} selon votre taux de critique",
+            "es": "Usa {I-T/Rogue's Charm} / {I-T/Sage's Charm} según tu tasa de crítico"
           }
         }
       ],
@@ -223,9 +223,9 @@
     {
       "title": {
         "en": "Solo Ember",
-        "jp": "Emberソロ",
-        "kr": "Ember 솔로",
-        "zh": "Ember单人",
+        "jp": "エンバーソロ",
+        "kr": "엠버 솔로",
+        "zh": "炎珀单人",
         "fr": "Ember solo",
         "es": "Ember en solitario"
       },
@@ -266,7 +266,7 @@
               },
               {
                 "en": "0 crit, 0 accuracy, 0 resilience",
-                "jp": "クリ0、命中0、根性0",
+                "jp": "クリ0、命中0、効果抵抗0",
                 "kr": "치명타 0, 명중률 0, 효과저항 0",
                 "zh": "0暴击，0命中，0效果抵抗",
                 "fr": "0 critique, 0 précision, 0 résilience",
@@ -281,12 +281,12 @@
                 "es": "Suficiente resistencia para sobrevivir a los primeros 2 golpes (incluyendo crítico) + daño de quemadura"
               },
               {
-                "en": "Use Vanguard Charm",
-                "jp": "ヴァンガードチャームを使用",
-                "kr": "뱅가드 부적 사용",
-                "zh": "使用先锋护身符",
-                "fr": "Utilisez le Vanguard Charm",
-                "es": "Usa Vanguard Charm"
+                "en": "Use {I-T/Vanguard's Charm}",
+                "jp": "{I-T/Vanguard's Charm}を使用",
+                "kr": "{I-T/Vanguard's Charm} 사용",
+                "zh": "使用{I-T/Vanguard's Charm}",
+                "fr": "Utilisez le {I-T/Vanguard's Charm}",
+                "es": "Usa {I-T/Vanguard's Charm}"
               },
               {
                 "en": "On her turn: Use Burst S3 or Burst 2 to top up {P/Ember}'s health before the burn damage so you survive",
@@ -352,9 +352,9 @@
               },
               {
                 "en": "AVOID Resilience - You're relying on the burn to go into revenge range. Ember has 160 resilience naturally while boss has 167 effectiveness.",
-                "jp": "根性を避ける - リベンジ範囲に入るためにバーンに依存。Emberは自然に160の根性、ボスは167の効果命中",
-                "kr": "효과저항 피하기 - 복수 범위에 들어가기 위해 화상에 의존. Ember는 자연적으로 160 효과저항, 보스는 167 효과적중",
-                "zh": "避免效果抵抗 - 依靠燃烧进入复仇范围。Ember自带160效果抵抗，Boss有167效果命中",
+                "jp": "効果抵抗を避ける - リベンジ範囲に入るためにバーンに依存。エンバーは自然に160の効果抵抗、ボスは167の効果命中",
+                "kr": "효과저항 피하기 - 복수 범위에 들어가기 위해 화상에 의존. 엠버는 자연적으로 160 효과저항, 보스는 167 효과적중",
+                "zh": "避免效果抵抗 - 依靠燃烧进入复仇范围。炎珀自带160效果抵抗，Boss有167效果命中",
                 "fr": "ÉVITEZ la Résilience — vous comptez sur le burn pour entrer en portée de revenge. Ember a 160 de résilience naturellement tandis que le Boss a 167 d'efficacité.",
                 "es": "EVITA Resiliencia - Dependes de la quemadura para entrar en rango de venganza. Ember tiene 160 de resiliencia de forma natural mientras que el jefe tiene 167 de efectividad."
               },
@@ -428,12 +428,12 @@
               "es": "{P/Demiurge Drakhan} - Reducción de daño pasiva (solo AoE)"
             },
             {
-              "en": "{P/Hilde} - 15% damage reduction (AoE only) with inbuilt Charmer's Golden Chalice passive",
-              "jp": "{P/Hilde} - 15%ダメージ軽減（AoEのみ）、内蔵チャーマーズネックレスパッシブ付き",
-              "kr": "{P/Hilde} - 15% 피해 감소(광역만), 내장 챠머즈 넥클레스 패시브",
-              "zh": "{P/Hilde} - 15%减伤（仅群攻），内置魅惑者项链被动",
-              "fr": "{P/Hilde} — 15% de réduction de dégâts (AoE uniquement) avec la passive Charmer's Golden Chalice intégrée",
-              "es": "{P/Hilde} - 15% de reducción de daño (solo AoE) con la pasiva incorporada de Charmer's Golden Chalice"
+              "en": "{P/Hilde} - 15% damage reduction (AoE only) with inbuilt {I-A/Charmer's Golden Chalice} passive",
+              "jp": "{P/Hilde} - 15%ダメージ軽減（AoEのみ）、内蔵{I-A/Charmer's Golden Chalice}パッシブ付き",
+              "kr": "{P/Hilde} - 15% 피해 감소(광역만), 내장 {I-A/Charmer's Golden Chalice} 패시브",
+              "zh": "{P/Hilde} - 15%减伤（仅群攻），内置{I-A/Charmer's Golden Chalice}被动",
+              "fr": "{P/Hilde} — 15% de réduction de dégâts (AoE uniquement) avec la passive {I-A/Charmer's Golden Chalice} intégrée",
+              "es": "{P/Hilde} - 15% de reducción de daño (solo AoE) con la pasiva incorporada de {I-A/Charmer's Golden Chalice}"
             },
             {
               "en": "{P/Ritri} - Passive damage reduction",
@@ -476,28 +476,28 @@
         {
           "ul": [
             {
-              "en": "Charmer's Golden Chalice: Any defender can hold it to help them die faster. Give enough tankiness to survive first hit but NOT second hit, so Charmer's activates on first + second hit.",
-              "jp": "チャーマーズネックレス：任意のディフェンダーが持てる。最初の攻撃は生き残り、2回目は生き残らない程度の耐久で、1回目と2回目でチャーマーズが発動",
-              "kr": "챠머즈 넥클레스: 모든 디펜더가 보유 가능. 첫 번째 공격은 생존하고 두 번째는 못하는 정도의 탱킹으로 1번째+2번째 공격에서 챠머즈 발동",
-              "zh": "魅惑者项链：任何防御者都可以持有。给足够的坦度让他们能撑过第一击但撑不过第二击，这样魅惑者在第一和第二击都能触发",
-              "fr": "Charmer's Golden Chalice : n'importe quel défenseur peut le porter pour mourir plus vite. Donnez assez de résistance pour survivre au premier coup mais PAS au second, afin que le Charmer's s'active au premier + second coup.",
-              "es": "Charmer's Golden Chalice: cualquier Defensor puede llevarlo para ayudarlo a morir más rápido. Da suficiente resistencia para sobrevivir al primer golpe pero NO al segundo, para que Charmer's se active en el primer + segundo golpe."
+              "en": "{I-A/Charmer's Golden Chalice}: Any defender can hold it to help them die faster. Give enough tankiness to survive first hit but NOT second hit, so Charmer's activates on first + second hit.",
+              "jp": "{I-A/Charmer's Golden Chalice}：任意のディフェンダーが持てる。最初の攻撃は生き残り、2回目は生き残らない程度の耐久で、1回目と2回目で黄金杯が発動",
+              "kr": "{I-A/Charmer's Golden Chalice}: 모든 디펜더가 보유 가능. 첫 번째 공격은 생존하고 두 번째는 못하는 정도의 탱킹으로 1번째+2번째 공격에서 황금잔 발동",
+              "zh": "{I-A/Charmer's Golden Chalice}：任何防御者都可以持有。给足够的坦度让他们能撑过第一击但撑不过第二击，这样黄金杯在第一和第二击都能触发",
+              "fr": "{I-A/Charmer's Golden Chalice} : n'importe quel défenseur peut le porter pour mourir plus vite. Donnez assez de résistance pour survivre au premier coup mais PAS au second, afin que le Charmer's s'active au premier + second coup.",
+              "es": "{I-A/Charmer's Golden Chalice}: cualquier Defensor puede llevarlo para ayudarlo a morir más rápido. Da suficiente resistencia para sobrevivir al primer golpe pero NO al segundo, para que Charmer's se active en el primer + segundo golpe."
             },
             {
-              "en": "Defenders can also hold Unholy Exulset",
-              "jp": "ディフェンダーはUnholy Exulsetも持てる",
-              "kr": "디펜더는 Unholy Exulset도 보유 가능",
-              "zh": "防御者也可以持有Unholy Exulset",
-              "fr": "Les défenseurs peuvent aussi porter l'Unholy Exulset",
-              "es": "Los Defensores también pueden llevar Unholy Exulset"
+              "en": "Defenders can also hold {I-A/Unholy Exsultet}",
+              "jp": "ディフェンダーは{I-A/Unholy Exsultet}も持てる",
+              "kr": "디펜더는 {I-A/Unholy Exsultet}도 보유 가능",
+              "zh": "防御者也可以持有{I-A/Unholy Exsultet}",
+              "fr": "Les défenseurs peuvent aussi porter l'{I-A/Unholy Exsultet}",
+              "es": "Los Defensores también pueden llevar {I-A/Unholy Exsultet}"
             },
             {
-              "en": "Healers can hold Starlight Road",
-              "jp": "ヒーラーはStarlight Roadを持てる",
-              "kr": "힐러는 Starlight Road 보유 가능",
-              "zh": "治疗者可以持有Starlight Road",
-              "fr": "Les soigneurs peuvent porter le Starlight Road",
-              "es": "Los Sanadores pueden llevar Starlight Road"
+              "en": "Healers can hold {I-A/Starlight Road}",
+              "jp": "ヒーラーは{I-A/Starlight Road}を持てる",
+              "kr": "힐러는 {I-A/Starlight Road} 보유 가능",
+              "zh": "治疗者可以持有{I-A/Starlight Road}",
+              "fr": "Les soigneurs peuvent porter le {I-A/Starlight Road}",
+              "es": "Los Sanadores pueden llevar {I-A/Starlight Road}"
             }
           ]
         }
@@ -534,7 +534,7 @@
             "notes": [
               {
                 "en": "6 turns total. There's wiggle room to go faster as long as you're faster than the boss to apply resilience down. If running a 6★ {P/Monad Eva}, you can't apply resilience down.",
-                "jp": "計6ターン。根性ダウン付与のためボスより速ければ余裕あり。6★ {P/Monad Eva}の場合、根性ダウンは付与できない",
+                "jp": "計6ターン。効果抵抗ダウン付与のためボスより速ければ余裕あり。6★ {P/Monad Eva}の場合、効果抵抗ダウンは付与できない",
                 "kr": "총 6턴。효과저항 감소 부여를 위해 보스보다 빠르면 여유 있음. 6★ {P/Monad Eva}면 효과저항 감소 부여 불가",
                 "zh": "共6回合。只要比Boss快能施加效果抵抗降低就有余地。6★ {P/Monad Eva}时无法施加效果抵抗降低",
                 "fr": "6 tours au total. Il y a de la marge pour aller plus vite tant que vous êtes plus rapide que le Boss pour appliquer la réduction de résilience. Avec une {P/Monad Eva} 6★, vous ne pouvez pas appliquer la réduction de résilience.",
@@ -582,7 +582,7 @@
               },
               {
                 "en": "Move order if applying resilience down: S2 - S3 - S1 - Chain - Burst 3 S2 - S3",
-                "jp": "根性ダウン付与時の行動順：S2 - S3 - S1 - チェーン - バースト3 S2 - S3",
+                "jp": "効果抵抗ダウン付与時の行動順：S2 - S3 - S1 - チェーン - バースト3 S2 - S3",
                 "kr": "효과저항 감소 부여 시 행동 순서: S2 - S3 - S1 - 체인 - 버스트 3 S2 - S3",
                 "zh": "施加效果抵抗降低时行动顺序：S2 - S3 - S1 - 连锁 - 爆发3 S2 - S3",
                 "fr": "Ordre des actions si vous appliquez la réduction de résilience : S2 - S3 - S1 - Chain - Burst 3 S2 - S3",
@@ -590,7 +590,7 @@
               },
               {
                 "en": "Move order if NOT applying resilience down ({P/Maxie} has 268 effectiveness): S1 - S1 - Burst 3 S2 - Chain - S3 - S2",
-                "jp": "根性ダウン付与なし時の行動順（{P/Maxie}効果命中268）：S1 - S1 - バースト3 S2 - チェーン - S3 - S2",
+                "jp": "効果抵抗ダウン付与なし時の行動順（{P/Maxie}効果命中268）：S1 - S1 - バースト3 S2 - チェーン - S3 - S2",
                 "kr": "효과저항 감소 부여 안 할 때 행동 순서 ({P/Maxie} 효과적중 268): S1 - S1 - 버스트 3 S2 - 체인 - S3 - S2",
                 "zh": "不施加效果抵抗降低时行动顺序（{P/Maxie}效果命中268）：S1 - S1 - 爆发3 S2 - 连锁 - S3 - S2",
                 "fr": "Ordre des actions si vous N'appliquez PAS la réduction de résilience ({P/Maxie} a 268 d'efficacité) : S1 - S1 - Burst 3 S2 - Chain - S3 - S2",
@@ -619,12 +619,12 @@
                 "es": "8 turnos en total. Si tiene más de 8 turnos, hazla más lenta o {P/Vlada} más rápido."
               },
               {
-                "en": "6★ transcendence needed for +25 AP on battle start (or use 2-set Burst)",
-                "jp": "戦闘開始時+25 APのため6★超越必須（または2セットバースト）",
-                "kr": "전투 시작 시 +25 AP를 위해 6★ 초월 필수 (또는 2세트 버스트)",
-                "zh": "战斗开始+25 AP需要6★超越（或用2件套爆发）",
-                "fr": "Transcendance 6★ nécessaire pour +25 AP en début de combat (ou utilisez un set Burst 2 pièces)",
-                "es": "Se necesita trascendencia 6★ para +25 AP al inicio del combate (o usa el set Burst 2 piezas)"
+                "en": "6★ transcendence needed for +25 AP on battle start (or use 2-set {AS/Bursting})",
+                "jp": "戦闘開始時+25 APのため6★超越必須（または2セット{AS/Bursting}）",
+                "kr": "전투 시작 시 +25 AP를 위해 6★ 초월 필수 (또는 2세트 {AS/Bursting})",
+                "zh": "战斗开始+25 AP需要6★超越（或用2件套{AS/Bursting}）",
+                "fr": "Transcendance 6★ nécessaire pour +25 AP en début de combat (ou utilisez un {AS/Bursting} 2 pièces)",
+                "es": "Se necesita trascendencia 6★ para +25 AP al inicio del combate (o usa el {AS/Bursting} 2 piezas)"
               },
               {
                 "en": "134 effectiveness or 268 with 6★ {P/Monad Eva}",
@@ -768,7 +768,7 @@
         {
           "p": {
             "en": "IMPORTANT: If you have a 6★ {P/Monad Eva}, her starting seal extra skill debuff prevents {P/Akari} from placing resilience down. Use an effectiveness accessory on {P/Maxie} instead.",
-            "jp": "重要：6★ {P/Monad Eva}がいる場合、開始時の封印追加スキルデバフにより{P/Akari}が根性ダウンを付与できません。代わりに{P/Maxie}に効果命中アクセサリーを使用。",
+            "jp": "重要：6★ {P/Monad Eva}がいる場合、開始時の封印追加スキルデバフにより{P/Akari}が効果抵抗ダウンを付与できません。代わりに{P/Maxie}に効果命中アクセサリーを使用。",
             "kr": "중요: 6★ {P/Monad Eva}가 있다면, 시작 시 봉인 추가 스킬 디버프로 {P/Akari}가 효과저항 감소를 부여 못함. 대신 {P/Maxie}에 효과적중 악세서리 사용.",
             "zh": "重要：如果有6★ {P/Monad Eva}，她开始时的封印额外技能debuff会阻止{P/Akari}施加效果抵抗降低。改为给{P/Maxie}使用效果命中饰品。",
             "fr": "IMPORTANT : si vous avez une {P/Monad Eva} 6★, son debuff de seal de compétence supplémentaire en début de combat empêche {P/Akari} de placer la réduction de résilience. Utilisez plutôt un accessoire d'efficacité sur {P/Maxie}.",

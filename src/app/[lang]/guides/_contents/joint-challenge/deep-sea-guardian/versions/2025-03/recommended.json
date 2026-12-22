@@ -2,12 +2,12 @@
   {
     "characters": ["Demiurge Delta"],
     "reason": {
-      "en": "Essential with Saint Ring to self-cleanse and team-cleanse with S3.",
-      "jp": "聖者の指輪でS3により自身とチームを解除できる必須ピック。",
-      "kr": "성자의 반지로 S3으로 자신과 팀 해제 가능한 필수 픽.",
-      "zh": "配合圣者之戒用S3解除自身和队伍的必选角色。",
-      "fr": "Essentielle avec le Saint Ring pour se cleanse elle-même et cleanse l'équipe via son S3.",
-      "es": "Esencial con Saint Ring para purificarse a sí mismo y purificar al equipo con S3."
+      "en": "Essential with {I-A/Saint's Ring} to self-cleanse and team-cleanse with S3.",
+      "jp": "{I-A/Saint's Ring}でS3により自身とチームを解除できる必須ピック。",
+      "kr": "{I-A/Saint's Ring}로 S3으로 자신과 팀 해제 가능한 필수 픽.",
+      "zh": "配合{I-A/Saint's Ring}用S3解除自身和队伍的必选角色。",
+      "fr": "Essentielle avec le {I-A/Saint's Ring} pour se cleanse elle-même et cleanse l'équipe via son S3.",
+      "es": "Esencial con {I-A/Saint's Ring} para purificarse a sí mismo y purificar al equipo con S3."
     }
   },
   {
@@ -58,9 +58,9 @@
     "characters": ["Notia"],
     "reason": {
       "en": "{C/Ranger} DPS, pairs with Ame/Rey/Delta.",
-      "jp": "{C/Ranger} DPS、Ame/Rey/Deltaと相性良好。",
-      "kr": "{C/Ranger} DPS, Ame/Rey/Delta와 조합.",
-      "zh": "{C/Ranger} DPS，与Ame/Rey/Delta搭配。",
+      "jp": "{C/Ranger} DPS、あめ/レイ/デルタと相性良好。",
+      "kr": "{C/Ranger} DPS, 아메/레이/델타와 조합.",
+      "zh": "{C/Ranger} DPS，与亚美/雷伊/德尔塔搭配。",
       "fr": "DPS {C/Ranger}, fonctionne avec Ame/Rey/Delta.",
       "es": "DPS de {C/Ranger}, se combina con Ame/Rey/Delta."
     }

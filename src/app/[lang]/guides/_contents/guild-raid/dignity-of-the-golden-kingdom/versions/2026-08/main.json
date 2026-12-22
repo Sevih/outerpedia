@@ -69,9 +69,9 @@
     {
       "title": {
         "en": "Ember",
-        "jp": "Ember",
-        "kr": "Ember",
-        "zh": "Ember",
+        "jp": "エンバー",
+        "kr": "엠버",
+        "zh": "炎珀",
         "fr": "Ember",
         "es": "Ember"
       },
@@ -143,17 +143,17 @@
             },
             {
               "en": "{P/Christina}: -30% damage reduction, holding a T4 {I-A/Charmer's Golden Chalice} — drop it if Ember doesn't fall below 50% HP on turn 1.",
-              "jp": "{P/Christina}：ダメージ軽減-30%、T4 {I-A/Charmer's Golden Chalice}を装備 — ターン1でEmberのHPが50%を下回らないなら外してください。",
-              "kr": "{P/Christina}: 피해 감소 -30%, T4 {I-A/Charmer's Golden Chalice} 장착 — 턴 1에 Ember의 HP가 50% 아래로 떨어지지 않는다면 빼세요.",
-              "zh": "{P/Christina}：减伤-30%，装备T4 {I-A/Charmer's Golden Chalice} — 如果Ember在第1回合生命值不会低于50%，可将其卸下。",
+              "jp": "{P/Christina}：ダメージ軽減-30%、T4 {I-A/Charmer's Golden Chalice}を装備 — ターン1でエンバーのHPが50%を下回らないなら外してください。",
+              "kr": "{P/Christina}: 피해 감소 -30%, T4 {I-A/Charmer's Golden Chalice} 장착 — 턴 1에 엠버의 HP가 50% 아래로 떨어지지 않는다면 빼세요.",
+              "zh": "{P/Christina}：减伤-30%，装备T4 {I-A/Charmer's Golden Chalice} — 如果炎珀在第1回合生命值不会低于50%，可将其卸下。",
               "fr": "{P/Christina} : -30% de réduction des dégâts, en portant un {I-A/Charmer's Golden Chalice} T4 — retire-le si Ember ne descend pas sous 50% HP au tour 1.",
               "es": "{P/Christina}: -30% de reducción de daño, llevando un {I-A/Charmer's Golden Chalice} T4 — quítalo si Ember no baja del 50% de HP en el turno 1."
             },
             {
               "en": "{P/Kuro}: tanks the stun, resets the boss's action bar on turn 1 and self-revives, so Ember only needs to tank her S3 before her shield is up (268+ Effectiveness).",
-              "jp": "{P/Kuro}：スタンを受け、ターン1でボスの行動ゲージをリセットし、自己蘇生するため、Emberはシールドを張る前にS3を耐えるだけで済みます（効果命中268以上）。",
-              "kr": "{P/Kuro}: 스턴을 받고, 턴 1에 보스의 행동 게이지를 초기화하며 스스로 부활하므로, Ember는 실드가 생기기 전에 S3만 버티면 됩니다 (효과 적중 268 이상).",
-              "zh": "{P/Kuro}：承受眩晕，在第1回合重置Boss的行动值并自我复活，因此Ember只需在护盾生效前扛住S3（效果命中268以上）。",
+              "jp": "{P/Kuro}：スタンを受け、ターン1でボスの行動ゲージをリセットし、自己蘇生するため、エンバーはシールドを張る前にS3を耐えるだけで済みます（効果命中268以上）。",
+              "kr": "{P/Kuro}: 스턴을 받고, 턴 1에 보스의 행동 게이지를 초기화하며 스스로 부활하므로, 엠버는 실드가 생기기 전에 S3만 버티면 됩니다 (효과 적중 268 이상).",
+              "zh": "{P/Kuro}：承受眩晕，在第1回合重置Boss的行动值并自我复活，因此炎珀只需在护盾生效前扛住S3（效果命中268以上）。",
               "fr": "{P/Kuro} : tank le stun, réinitialise la barre d'action du boss au tour 1 et se ressuscite elle-même, donc Ember n'a besoin de tank son S3 qu'avant que son shield ne soit actif (268+ Efficacité).",
               "es": "{P/Kuro}: tanquea el aturdimiento, reinicia la barra de acción del jefe en el turno 1 y se auto-revive, así Ember solo necesita tanquear su S3 antes de que su escudo esté activo (268+ Efectividad)."
             },

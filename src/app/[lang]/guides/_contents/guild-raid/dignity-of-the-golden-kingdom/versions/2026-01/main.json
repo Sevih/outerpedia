@@ -41,9 +41,9 @@
     {
       "title": {
         "en": "Ember",
-        "jp": "Ember",
-        "kr": "Ember",
-        "zh": "Ember",
+        "jp": "エンバー",
+        "kr": "엠버",
+        "zh": "炎珀",
         "fr": "Ember",
         "es": "Ember"
       },
@@ -56,12 +56,12 @@
       "notes": [
         {
           "p": {
-            "en": "{P/Ember} needs 166+ speed (at stage 10+) with T4 Revenge set, T4 {I-W/Token of the Supreme Witch} and {I-T/Vanguard's Charm}.",
-            "jp": "{P/Ember}は速度166以上（ステージ10以上）、T4リベンジセット、T4 {I-W/Token of the Supreme Witch}と{I-T/Vanguard's Charm}が必要です。",
-            "kr": "{P/Ember}는 속도 166 이상(스테이지 10 이상), T4 리벤지 세트, T4 {I-W/Token of the Supreme Witch}와 {I-T/Vanguard's Charm}이 필요합니다.",
-            "zh": "{P/Ember}需要166以上速度（10阶段以上），T4复仇套装，T4 {I-W/Token of the Supreme Witch}和{I-T/Vanguard's Charm}。",
-            "fr": "{P/Ember} a besoin de 166+ de vitesse (au stage 10+) avec le set Revenge T4, le {I-W/Token of the Supreme Witch} T4 et le {I-T/Vanguard's Charm}.",
-            "es": "{P/Ember} necesita 166+ de velocidad (en la etapa 10+) con el set T4 Revenge, T4 {I-W/Token of the Supreme Witch} y {I-T/Vanguard's Charm}."
+            "en": "{P/Ember} needs 166+ speed (at stage 10+) with T4 {AS/Revenge}, T4 {I-W/Token of the Supreme Witch} and {I-T/Vanguard's Charm}.",
+            "jp": "{P/Ember}は速度166以上（ステージ10以上）、T4{AS/Revenge}、T4 {I-W/Token of the Supreme Witch}と{I-T/Vanguard's Charm}が必要です。",
+            "kr": "{P/Ember}는 속도 166 이상(스테이지 10 이상), T4 {AS/Revenge}, T4 {I-W/Token of the Supreme Witch}와 {I-T/Vanguard's Charm}이 필요합니다.",
+            "zh": "{P/Ember}需要166以上速度（10阶段以上），T4{AS/Revenge}，T4 {I-W/Token of the Supreme Witch}和{I-T/Vanguard's Charm}。",
+            "fr": "{P/Ember} a besoin de 166+ de vitesse (au stage 10+) avec le {AS/Revenge} T4, le {I-W/Token of the Supreme Witch} T4 et le {I-T/Vanguard's Charm}.",
+            "es": "{P/Ember} necesita 166+ de velocidad (en la etapa 10+) con el T4 {AS/Revenge}, T4 {I-W/Token of the Supreme Witch} y {I-T/Vanguard's Charm}."
           }
         },
         {
@@ -176,42 +176,42 @@
         },
         {
           "p": {
-            "en": "{P/Maxie}: T4 Revenge set, {I-W/Heartunder's Blade}, {I-T/Executioner's Charm} +10, EE+0 minimum, 5-6* transcendence.",
-            "jp": "{P/Maxie}：T4リベンジセット、{I-W/Heartunder's Blade}、{I-T/Executioner's Charm}+10、EE+0以上、5-6*超越。",
-            "kr": "{P/Maxie}: T4 리벤지 세트, {I-W/Heartunder's Blade}, {I-T/Executioner's Charm} +10, EE+0 이상, 5-6* 초월.",
-            "zh": "{P/Maxie}：T4复仇套装，{I-W/Heartunder's Blade}，{I-T/Executioner's Charm}+10，EE+0以上，5-6*超越。",
-            "fr": "{P/Maxie} : set Revenge T4, {I-W/Heartunder's Blade}, {I-T/Executioner's Charm} +10, EE+0 minimum, transcendance 5-6*.",
-            "es": "{P/Maxie}: set T4 Revenge, {I-W/Heartunder's Blade}, {I-T/Executioner's Charm} +10, EE+0 mínimo, trascendencia 5-6★."
+            "en": "{P/Maxie}: T4 {AS/Revenge}, {I-W/Heartunder's Blade}, {I-T/Executioner's Charm} +10, EE+0 minimum, 5-6★ transcendence.",
+            "jp": "{P/Maxie}：T4{AS/Revenge}、{I-W/Heartunder's Blade}、{I-T/Executioner's Charm}+10、EE+0以上、5-6★超越。",
+            "kr": "{P/Maxie}: T4 {AS/Revenge}, {I-W/Heartunder's Blade}, {I-T/Executioner's Charm} +10, EE+0 이상, 5-6★ 초월.",
+            "zh": "{P/Maxie}：T4{AS/Revenge}，{I-W/Heartunder's Blade}，{I-T/Executioner's Charm}+10，EE+0以上，5-6★超越。",
+            "fr": "{P/Maxie} : {AS/Revenge} T4, {I-W/Heartunder's Blade}, {I-T/Executioner's Charm} +10, EE+0 minimum, transcendance 5-6★.",
+            "es": "{P/Maxie}: T4 {AS/Revenge}, {I-W/Heartunder's Blade}, {I-T/Executioner's Charm} +10, EE+0 mínimo, trascendencia 5-6★."
           }
         },
         {
           "p": {
-            "en": "{P/Roxie}: 2pc Immunity set, {I-A/Dies Irae}, {I-T/Executioner's Charm} +10, EE+10, 5-6* transcendence.",
-            "jp": "{P/Roxie}：2pcイミュニティセット、{I-A/Dies Irae}、{I-T/Executioner's Charm}+10、EE+10、5-6*超越。",
-            "kr": "{P/Roxie}: 2pc 면역 세트, {I-A/Dies Irae}, {I-T/Executioner's Charm} +10, EE+10, 5-6* 초월.",
-            "zh": "{P/Roxie}：2件免疫套装，{I-A/Dies Irae}，{I-T/Executioner's Charm}+10，EE+10，5-6*超越。",
-            "fr": "{P/Roxie} : set Immunité 2 pièces, {I-A/Dies Irae}, {I-T/Executioner's Charm} +10, EE+10, transcendance 5-6*.",
-            "es": "{P/Roxie}: set Inmunidad 2pc, {I-A/Dies Irae}, {I-T/Executioner's Charm} +10, EE+10, trascendencia 5-6★."
+            "en": "{P/Roxie}: 2pc {AS/Immunity}, {I-A/Dies Irae}, {I-T/Executioner's Charm} +10, EE+10, 5-6★ transcendence.",
+            "jp": "{P/Roxie}：2pc{AS/Immunity}、{I-A/Dies Irae}、{I-T/Executioner's Charm}+10、EE+10、5-6★超越。",
+            "kr": "{P/Roxie}: 2pc {AS/Immunity}, {I-A/Dies Irae}, {I-T/Executioner's Charm} +10, EE+10, 5-6★ 초월.",
+            "zh": "{P/Roxie}：2件{AS/Immunity}，{I-A/Dies Irae}，{I-T/Executioner's Charm}+10，EE+10，5-6★超越。",
+            "fr": "{P/Roxie} : {AS/Immunity} 2 pièces, {I-A/Dies Irae}, {I-T/Executioner's Charm} +10, EE+10, transcendance 5-6★.",
+            "es": "{P/Roxie}: {AS/Immunity} 2pc, {I-A/Dies Irae}, {I-T/Executioner's Charm} +10, EE+10, trascendencia 5-6★."
           }
         },
         {
           "p": {
-            "en": "{P/Vlada}: T4 Revenge set, {I-W/Phantasm Necrosis} to lower speed. {I-T/Rogue's Charm}",
-            "jp": "{P/Vlada}：T4リベンジセット、速度を下げるために{I-W/Phantasm Necrosis}。{I-T/Rogue's Charm}",
-            "kr": "{P/Vlada}: T4 리벤지 세트, 속도를 낮추기 위해 {I-W/Phantasm Necrosis}. {I-T/Rogue's Charm}",
-            "zh": "{P/Vlada}：T4复仇套装，使用{I-W/Phantasm Necrosis}降低速度。{I-T/Rogue's Charm}",
-            "fr": "{P/Vlada} : set Revenge T4, {I-W/Phantasm Necrosis} pour réduire la vitesse. {I-T/Rogue's Charm}",
-            "es": "{P/Vlada}: set T4 Revenge, {I-W/Phantasm Necrosis} para reducir la velocidad. {I-T/Rogue's Charm}"
+            "en": "{P/Vlada}: T4 {AS/Revenge}, {I-W/Phantasm Necrosis} to lower speed. {I-T/Rogue's Charm}",
+            "jp": "{P/Vlada}：T4{AS/Revenge}、速度を下げるために{I-W/Phantasm Necrosis}。{I-T/Rogue's Charm}",
+            "kr": "{P/Vlada}: T4 {AS/Revenge}, 속도를 낮추기 위해 {I-W/Phantasm Necrosis}. {I-T/Rogue's Charm}",
+            "zh": "{P/Vlada}：T4{AS/Revenge}，使用{I-W/Phantasm Necrosis}降低速度。{I-T/Rogue's Charm}",
+            "fr": "{P/Vlada} : {AS/Revenge} T4, {I-W/Phantasm Necrosis} pour réduire la vitesse. {I-T/Rogue's Charm}",
+            "es": "{P/Vlada}: T4 {AS/Revenge}, {I-W/Phantasm Necrosis} para reducir la velocidad. {I-T/Rogue's Charm}"
           }
         },
         {
           "p": {
-            "en": "{P/Core Fusion Veronica}: Speed set, {I-T/Rogue's Charm}. Can use slower build with EE+10 to chain skill earlier and boost team AP.",
-            "jp": "{P/Core Fusion Veronica}：スピードセット、{I-T/Rogue's Charm}。EE+10で遅いビルドにしてチェーンスキルを早め、チームAPをブースト可能。",
-            "kr": "{P/Core Fusion Veronica}: 스피드 세트, {I-T/Rogue's Charm}. EE+10으로 느린 빌드를 사용해 체인 스킬을 빨리 쓰고 팀 AP를 부스트 가능.",
-            "zh": "{P/Core Fusion Veronica}：速度套装，{I-T/Rogue's Charm}。可用EE+10慢速配装提前使用连携技并提升团队AP。",
-            "fr": "{P/Core Fusion Veronica} : set Vitesse, {I-T/Rogue's Charm}. Peut utiliser un build plus lent avec EE+10 pour déclencher le chain skill plus tôt et booster l'AP de l'équipe.",
-            "es": "{P/Core Fusion Veronica}: set Velocidad, {I-T/Rogue's Charm}. Se puede usar una build más lenta con EE+10 para encadenar el skill antes y aumentar el AP del equipo."
+            "en": "{P/Core Fusion Veronica}: {AS/Speed}, {I-T/Rogue's Charm}. Can use slower build with EE+10 to chain skill earlier and boost team AP.",
+            "jp": "{P/Core Fusion Veronica}：{AS/Speed}、{I-T/Rogue's Charm}。EE+10で遅いビルドにしてチェーンスキルを早め、チームAPをブースト可能。",
+            "kr": "{P/Core Fusion Veronica}: {AS/Speed}, {I-T/Rogue's Charm}. EE+10으로 느린 빌드를 사용해 체인 스킬을 빨리 쓰고 팀 AP를 부스트 가능.",
+            "zh": "{P/Core Fusion Veronica}：{AS/Speed}，{I-T/Rogue's Charm}。可用EE+10慢速配装提前使用连携技并提升团队AP。",
+            "fr": "{P/Core Fusion Veronica} : {AS/Speed}, {I-T/Rogue's Charm}. Peut utiliser un build plus lent avec EE+10 pour déclencher le chain skill plus tôt et booster l'AP de l'équipe.",
+            "es": "{P/Core Fusion Veronica}: {AS/Speed}, {I-T/Rogue's Charm}. Se puede usar una build más lenta con EE+10 para encadenar el skill antes y aumentar el AP del equipo."
           }
         },
         {

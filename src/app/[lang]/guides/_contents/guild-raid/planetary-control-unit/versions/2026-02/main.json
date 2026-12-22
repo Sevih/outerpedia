@@ -3,9 +3,9 @@
     {
       "title": {
         "en": "Solo Ember",
-        "jp": "Emberソロ",
-        "kr": "Ember 솔로",
-        "zh": "Ember单人",
+        "jp": "エンバーソロ",
+        "kr": "엠버 솔로",
+        "zh": "炎珀单人",
         "fr": "Ember solo",
         "es": "Ember en solitario"
       },
@@ -272,9 +272,9 @@
     {
       "title": {
         "en": "Mero + Claire",
-        "jp": "Mero + Claire",
-        "kr": "Mero + Claire",
-        "zh": "Mero + Claire",
+        "jp": "メロ + クレア",
+        "kr": "메로 + 클레어",
+        "zh": "梅罗 + 克莱尔",
         "fr": "Mero + Claire",
         "es": "Mero + Claire"
       },
@@ -298,9 +298,9 @@
         {
           "p": {
             "en": "Alternative easy team similar to Solo Ember, though it scores less points than the other 2 teams.",
-            "jp": "ソロEmberに似た簡単な代替チーム。ただし他の2チームよりポイントは低い。",
-            "kr": "솔로 Ember와 비슷한 쉬운 대안 팀. 다른 2팀보다 포인트는 낮음.",
-            "zh": "类似Solo Ember的简单替代队伍，但分数低于其他2支队伍。",
+            "jp": "ソロエンバーに似た簡単な代替チーム。ただし他の2チームよりポイントは低い。",
+            "kr": "솔로 엠버와 비슷한 쉬운 대안 팀. 다른 2팀보다 포인트는 낮음.",
+            "zh": "类似炎珀单人队的简单替代队伍，但分数低于其他2支队伍。",
             "fr": "Équipe alternative facile similaire au Solo Ember, bien qu'elle marque moins de points que les 2 autres équipes.",
             "es": "Equipo fácil alternativo similar a Solo Ember, aunque otorga menos puntos que los otros 2 equipos."
           }
@@ -464,12 +464,12 @@
         },
         {
           "p": {
-            "en": "At least 3 out of 4 units need chain skill level 5 to do enough WG damage (23+). All 4 if {P/Vlada} is 3*. If you can't reach 23+, use {I-T/Sage's Charm} +10 on {P/Akari} for more WG damage.",
-            "jp": "4人中少なくとも3人にチェーンスキルレベル5が必要（WGダメージ23以上）。{P/Vlada}が3*の場合は全員必要。23以上に届かない場合は{P/Akari}に{I-T/Sage's Charm}+10を使用。",
-            "kr": "4명 중 최소 3명이 체인 스킬 레벨 5 필요 (WG 데미지 23 이상). {P/Vlada}가 3*이면 전원 필요. 23 이상 도달 못하면 {P/Akari}에 {I-T/Sage's Charm} +10 사용.",
-            "zh": "4人中至少3人需要连锁技能等级5以造成足够WG伤害（23+）。{P/Vlada}为3*时全员需要。达不到23+时可在{P/Akari}上使用{I-T/Sage's Charm}+10。",
-            "fr": "Au moins 3 unités sur 4 ont besoin d'un chain skill niveau 5 pour infliger assez de dégâts de WG (23+). Les 4 si {P/Vlada} est 3*. Si vous n'atteignez pas 23+, utilisez {I-T/Sage's Charm} +10 sur {P/Akari} pour plus de dégâts de WG.",
-            "es": "Al menos 3 de 4 unidades necesitan nivel 5 de chain skill para hacer suficiente daño WG (23+). Las 4 si {P/Vlada} es 3*. Si no puedes llegar a 23+, usa {I-T/Sage's Charm} +10 en {P/Akari} para más daño WG."
+            "en": "At least 3 out of 4 units need chain skill level 5 to do enough WG damage (23+). All 4 if {P/Vlada} is 3★. If you can't reach 23+, use {I-T/Sage's Charm} +10 on {P/Akari} for more WG damage.",
+            "jp": "4人中少なくとも3人にチェーンスキルレベル5が必要（WGダメージ23以上）。{P/Vlada}が3★の場合は全員必要。23以上に届かない場合は{P/Akari}に{I-T/Sage's Charm}+10を使用。",
+            "kr": "4명 중 최소 3명이 체인 스킬 레벨 5 필요 (WG 데미지 23 이상). {P/Vlada}가 3★이면 전원 필요. 23 이상 도달 못하면 {P/Akari}에 {I-T/Sage's Charm} +10 사용.",
+            "zh": "4人中至少3人需要连锁技能等级5以造成足够WG伤害（23+）。{P/Vlada}为3★时全员需要。达不到23+时可在{P/Akari}上使用{I-T/Sage's Charm}+10。",
+            "fr": "Au moins 3 unités sur 4 ont besoin d'un chain skill niveau 5 pour infliger assez de dégâts de WG (23+). Les 4 si {P/Vlada} est 3★. Si vous n'atteignez pas 23+, utilisez {I-T/Sage's Charm} +10 sur {P/Akari} pour plus de dégâts de WG.",
+            "es": "Al menos 3 de 4 unidades necesitan nivel 5 de chain skill para hacer suficiente daño WG (23+). Las 4 si {P/Vlada} es 3★. Si no puedes llegar a 23+, usa {I-T/Sage's Charm} +10 en {P/Akari} para más daño WG."
           }
         },
         {

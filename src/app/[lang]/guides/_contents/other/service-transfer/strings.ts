@@ -556,9 +556,9 @@ export const REWARDS: Array<{ name: string; desc?: Text }> = [
     name: '1 Demiurge Selection Ticket',
     desc: {
       en: '– choose Stella, Astei, Drakhan, Vlada, or Monad Eva',
-      jp: '– ステラ、アスティ、ドラカン、ヴラダ、またはモナド・エヴァを選択',
-      kr: '– 스텔라, 아스테이, 드라칸, 블라다, 또는 모나드 에바 선택',
-      zh: '– 选择 Stella、Astei、Drakhan、Vlada 或 Monad Eva',
+      jp: '– ステラ、アスティ、ドレイカーン、ヴラダ、またはモナド・エヴァを選択',
+      kr: '– 스텔라, 아스테이, 드레이칸, 블라다, 또는 모나드 에바 선택',
+      zh: '– 选择 斯黛拉、奥斯黛、德雷坎、布拉达 或 单子 艾娃',
       fr: '– au choix Stella, Astei, Drakhan, Vlada ou Monad Eva',
       es: '– elige entre Stella, Astei, Drakhan, Vlada o Monad Eva',
     },

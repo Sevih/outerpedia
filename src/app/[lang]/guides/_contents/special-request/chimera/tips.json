@@ -20,9 +20,9 @@
       "en": "Chimera has relatively low Health but significantly higher Defense so {D/BT_STAT|ST_DEF} is pretty much required.",
       "jp": "キメラはHPが比較的低いですが防御力が非常に高いため、{D/BT_STAT|ST_DEF}はほぼ必須です。",
       "kr": "키메라는 HP가 비교적 낮지만 방어력이 매우 높으므로 {D/BT_STAT|ST_DEF}이 거의 필수입니다.",
-      "zh": "嵌合体HP较低但防御力非常高，因此{D/BT_STAT|ST_DEF}几乎是必需的。",
-      "fr": "Chimera a relativement peu de HP mais une Défense bien plus élevée, donc {D/BT_STAT|ST_DEF} est quasiment indispensable.",
-      "es": "Chimera tiene relativamente poca Vida pero una Defensa significativamente más alta, así que {D/BT_STAT|ST_DEF} es prácticamente obligatorio."
+      "zh": "奇美拉HP较低但防御力非常高，因此{D/BT_STAT|ST_DEF}几乎是必需的。",
+      "fr": "Chimère a relativement peu de HP mais une Défense bien plus élevée, donc {D/BT_STAT|ST_DEF} est quasiment indispensable.",
+      "es": "Quimera tiene relativamente poca Vida pero una Defensa significativamente más alta, así que {D/BT_STAT|ST_DEF} es prácticamente obligatorio."
     },
     {
       "en": "Having your DPS units on Penetration % accessories will greatly improve your damage.",
@@ -36,9 +36,9 @@
       "en": "Chimera's passive significantly reduces your team's Crit Damage by 85% but in return gives all units 100% Crit Chance.",
       "jp": "キメラのパッシブはチームのクリティカルダメージを85%減少させますが、代わりに全ユニットに100%のクリティカル率を付与します。",
       "kr": "키메라의 패시브는 팀의 크리티컬 데미지를 85% 감소시키지만, 대신 모든 유닛에게 100% 크리티컬 확률을 부여합니다.",
-      "zh": "嵌合体的被动将队伍暴击伤害降低85%，但给予所有角色100%暴击率。",
-      "fr": "La passive de Chimera réduit fortement les Dégâts Critiques de votre équipe de 85%, mais donne en échange 100% de Chance Critique à toutes les unités.",
-      "es": "El pasivo de Chimera reduce significativamente el Daño CRIT de tu equipo en un 85%, pero a cambio da a todas las unidades 100% de Tasa CRIT."
+      "zh": "奇美拉的被动将队伍暴击伤害降低85%，但给予所有角色100%暴击率。",
+      "fr": "La passive de Chimère réduit fortement les Dégâts Critiques de votre équipe de 85%, mais donne en échange 100% de Chance Critique à toutes les unités.",
+      "es": "El pasivo de Quimera reduce significativamente el Daño CRIT de tu equipo en un 85%, pero a cambio da a todas las unidades 100% de Tasa CRIT."
     },
     {
       "en": "To take advantage of this, you DO NOT need to put any crit chance on your units. Focus purely on Attack and Crit Damage.",

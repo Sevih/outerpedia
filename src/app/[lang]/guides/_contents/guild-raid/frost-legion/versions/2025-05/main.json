@@ -74,12 +74,12 @@
         },
         {
           "p": {
-            "en": "Use Rogue's Charm / Sage's Charm depending of your critical chance",
-            "jp": "クリティカル率に応じてローグのチャームまたはセージのチャームを使用",
-            "kr": "치명타 확률에 따라 로그의 부적 / 현자의 부적 사용",
-            "zh": "根据暴击率选择使用盗贼护身符或贤者护身符",
-            "fr": "Utilisez le Rogue's Charm / Sage's Charm selon votre taux de critique",
-            "es": "Usa Amuleto del Pícaro / Amuleto del Sabio según tu tasa de crítico"
+            "en": "Use {I-T/Rogue's Charm} / {I-T/Sage's Charm} depending on your critical chance",
+            "jp": "クリティカル率に応じて{I-T/Rogue's Charm}または{I-T/Sage's Charm}を使用",
+            "kr": "치명타 확률에 따라 {I-T/Rogue's Charm} / {I-T/Sage's Charm} 사용",
+            "zh": "根据暴击率选择使用{I-T/Rogue's Charm}或{I-T/Sage's Charm}",
+            "fr": "Utilisez le {I-T/Rogue's Charm} / {I-T/Sage's Charm} selon votre taux de critique",
+            "es": "Usa {I-T/Rogue's Charm} / {I-T/Sage's Charm} según tu tasa de crítico"
           }
         }
       ],
@@ -227,9 +227,9 @@
     {
       "title": {
         "en": "Solo Ember",
-        "jp": "Emberソロ",
-        "kr": "Ember 솔로",
-        "zh": "Ember单人",
+        "jp": "エンバーソロ",
+        "kr": "엠버 솔로",
+        "zh": "炎珀单人",
         "fr": "Ember solo",
         "es": "Ember en solitario"
       },
@@ -242,12 +242,12 @@
       "notes": [
         {
           "p": {
-            "en": "You want : Revenge Set, Vanguard Charm, Token of the Supreme Witch weapon and an effectiveness Accessory",
-            "jp": "必要装備：リベンジセット、ヴァンガードチャーム、至高の魔女のトークン武器、効果命中アクセサリー",
-            "kr": "필요 장비: 복수 세트, 뱅가드 부적, 지고의 마녀의 토큰 무기, 효과적중 악세서리",
-            "zh": "需要装备：复仇套装、先锋护身符、至高女巫徽记武器、效果命中饰品",
-            "fr": "Vous voulez : set Revenge, Vanguard Charm, l'arme Token of the Supreme Witch et un accessoire d'efficacité",
-            "es": "Quieres: Revenge Set, Vanguard Charm, arma Token of the Supreme Witch y un Accesorio de efectividad"
+            "en": "You want : {AS/Revenge}, {I-T/Vanguard's Charm}, {I-W/Token of the Supreme Witch} weapon and an effectiveness Accessory",
+            "jp": "必要装備：{AS/Revenge}、{I-T/Vanguard's Charm}、{I-W/Token of the Supreme Witch}武器、効果命中アクセサリー",
+            "kr": "필요 장비: {AS/Revenge}, {I-T/Vanguard's Charm}, {I-W/Token of the Supreme Witch} 무기, 효과적중 악세서리",
+            "zh": "需要装备：{AS/Revenge}、{I-T/Vanguard's Charm}、{I-W/Token of the Supreme Witch}武器、效果命中饰品",
+            "fr": "Vous voulez : {AS/Revenge}, {I-T/Vanguard's Charm}, l'arme {I-W/Token of the Supreme Witch} et un accessoire d'efficacité",
+            "es": "Quieres: {AS/Revenge}, {I-T/Vanguard's Charm}, arma {I-W/Token of the Supreme Witch} y un Accesorio de efectividad"
           }
         },
         {

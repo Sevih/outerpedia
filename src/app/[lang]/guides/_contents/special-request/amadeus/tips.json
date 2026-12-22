@@ -42,9 +42,9 @@
     },
     {
       "en": "Boss buffs can be reversed by Kuro into long-duration debuffs.",
-      "jp": "ボスのバフはKuroによって長時間のデバフに変換できます。",
-      "kr": "보스의 버프는 Kuro를 통해 장시간 디버프로 변환할 수 있습니다.",
-      "zh": "BOSS的增益可以被Kuro转化为长时间减益。",
+      "jp": "ボスのバフはクロによって長時間のデバフに変換できます。",
+      "kr": "보스의 버프는 쿠로를 통해 장시간 디버프로 변환할 수 있습니다.",
+      "zh": "BOSS的增益可以被小黑转化为长时间减益。",
       "fr": "Les buffs du Boss peuvent être convertis par Kuro en debuffs de longue durée.",
       "es": "Los buffs del jefe pueden ser revertidos por Kuro en debuffs de larga duración."
     },

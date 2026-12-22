@@ -74,12 +74,12 @@
         },
         {
           "p": {
-            "en": "Use Rogue's Charm / Sage's Charm depending of your critical chance",
-            "jp": "クリティカル率に応じてローグのチャームまたはセージのチャームを使用",
-            "kr": "치명타 확률에 따라 로그의 부적 / 현자의 부적 사용",
-            "zh": "根据暴击率选择使用盗贼护身符或贤者护身符",
-            "fr": "Utilisez le Rogue's Charm / Sage's Charm selon votre taux de critique",
-            "es": "Usa Amuleto del Pícaro / Amuleto del Sabio según tu tasa de crítico"
+            "en": "Use {I-T/Rogue's Charm} / {I-T/Sage's Charm} depending on your critical chance",
+            "jp": "クリティカル率に応じて{I-T/Rogue's Charm}または{I-T/Sage's Charm}を使用",
+            "kr": "치명타 확률에 따라 {I-T/Rogue's Charm} / {I-T/Sage's Charm} 사용",
+            "zh": "根据暴击率选择使用{I-T/Rogue's Charm}或{I-T/Sage's Charm}",
+            "fr": "Utilisez le {I-T/Rogue's Charm} / {I-T/Sage's Charm} selon votre taux de critique",
+            "es": "Usa {I-T/Rogue's Charm} / {I-T/Sage's Charm} según tu tasa de crítico"
           }
         }
       ],
@@ -227,9 +227,9 @@
     {
       "title": {
         "en": "Solo Ember",
-        "jp": "Emberソロ",
-        "kr": "Ember 솔로",
-        "zh": "Ember单人",
+        "jp": "エンバーソロ",
+        "kr": "엠버 솔로",
+        "zh": "炎珀单人",
         "fr": "Ember solo",
         "es": "Ember en solitario"
       },
@@ -263,12 +263,12 @@
         {
           "ul": [
             {
-              "en": "T4 Revenge Set (mandatory at higher stages for bigger shield), Vanguard Charm, Token of the Supreme Witch weapon",
-              "jp": "T4リベンジセット（高ステージでは大きなシールドのため必須）、ヴァンガードチャーム、至高の魔女のトークン武器",
-              "kr": "T4 복수 세트(높은 스테이지에서 큰 실드를 위해 필수), 뱅가드 부적, 지고의 마녀의 토큰 무기",
-              "zh": "T4复仇套装（高层必须，需要大盾），先锋护身符，至高女巫徽记武器",
-              "fr": "Set Revenge T4 (obligatoire aux stages élevés pour un plus grand bouclier), Vanguard Charm, arme Token of the Supreme Witch",
-              "es": "T4 Revenge Set (obligatorio en etapas más altas para un escudo más grande), Vanguard Charm, arma Token of the Supreme Witch"
+              "en": "T4 {AS/Revenge} (mandatory at higher stages for bigger shield), {I-T/Vanguard's Charm}, {I-W/Token of the Supreme Witch} weapon",
+              "jp": "T4{AS/Revenge}（高ステージでは大きなシールドのため必須）、{I-T/Vanguard's Charm}、{I-W/Token of the Supreme Witch}武器",
+              "kr": "T4 {AS/Revenge}(높은 스테이지에서 큰 실드를 위해 필수), {I-T/Vanguard's Charm}, {I-W/Token of the Supreme Witch} 무기",
+              "zh": "T4{AS/Revenge}（高层必须，需要大盾），{I-T/Vanguard's Charm}，{I-W/Token of the Supreme Witch}武器",
+              "fr": "{AS/Revenge} T4 (obligatoire aux stages élevés pour un plus grand bouclier), {I-T/Vanguard's Charm}, arme {I-W/Token of the Supreme Witch}",
+              "es": "T4 {AS/Revenge} (obligatorio en etapas más altas para un escudo más grande), {I-T/Vanguard's Charm}, arma {I-W/Token of the Supreme Witch}"
             },
             {
               "en": "Accessory: ATK% preferred. Effectiveness accessory if you can't reach required effectiveness. {I-A/Gorgon's Vanity [Defender]} as last resort (doesn't help effectiveness on Burst 3 and you have 1 turn without the buff)",
@@ -296,9 +296,9 @@
             },
             {
               "en": "AVOID Resilience - You're relying on the burn to go into revenge range. Ember has 160 resilience naturally while boss has 167 effectiveness.",
-              "jp": "根性を避ける - リベンジ範囲に入るためにバーンに依存。Emberは自然に160の根性、ボスは167の効果命中",
-              "kr": "효과저항 피하기 - 복수 범위에 들어가기 위해 화상에 의존. Ember는 자연적으로 160 효과저항, 보스는 167 효과적중",
-              "zh": "避免效果抵抗 - 依靠燃烧进入复仇范围。Ember自带160效果抵抗，Boss有167效果命中",
+              "jp": "効果抵抗を避ける - リベンジ範囲に入るためにバーンに依存。エンバーは自然に160の効果抵抗、ボスは167の効果命中",
+              "kr": "효과저항 피하기 - 복수 범위에 들어가기 위해 화상에 의존. 엠버는 자연적으로 160 효과저항, 보스는 167 효과적중",
+              "zh": "避免效果抵抗 - 依靠燃烧进入复仇范围。炎珀自带160效果抵抗，Boss有167效果命中",
               "fr": "ÉVITEZ la Résilience — vous comptez sur le burn pour entrer en portée de revenge. Ember a 160 de résilience naturellement tandis que le Boss a 167 d'efficacité.",
               "es": "EVITA Resiliencia - Dependes de la quemadura para entrar en rango de venganza. Ember tiene 160 de resiliencia de forma natural mientras que el jefe tiene 167 de efectividad."
             },
@@ -359,12 +359,12 @@
               "es": "{P/Demiurge Drakhan} - Reducción de daño pasiva (solo AoE)"
             },
             {
-              "en": "{P/Hilde} - 15% damage reduction (AoE only) with inbuilt Charmer's Golden Chalice passive",
-              "jp": "{P/Hilde} - 15%ダメージ軽減（AoEのみ）、内蔵チャーマーズネックレスパッシブ付き",
-              "kr": "{P/Hilde} - 15% 피해 감소(광역만), 내장 챠머즈 넥클레스 패시브",
-              "zh": "{P/Hilde} - 15%减伤（仅群攻），内置魅惑者项链被动",
-              "fr": "{P/Hilde} — 15% de réduction de dégâts (AoE uniquement) avec la passive Charmer's Golden Chalice intégrée",
-              "es": "{P/Hilde} - 15% de reducción de daño (solo AoE) con la pasiva incorporada de Charmer's Golden Chalice"
+              "en": "{P/Hilde} - 15% damage reduction (AoE only) with inbuilt {I-A/Charmer's Golden Chalice} passive",
+              "jp": "{P/Hilde} - 15%ダメージ軽減（AoEのみ）、内蔵{I-A/Charmer's Golden Chalice}パッシブ付き",
+              "kr": "{P/Hilde} - 15% 피해 감소(광역만), 내장 {I-A/Charmer's Golden Chalice} 패시브",
+              "zh": "{P/Hilde} - 15%减伤（仅群攻），内置{I-A/Charmer's Golden Chalice}被动",
+              "fr": "{P/Hilde} — 15% de réduction de dégâts (AoE uniquement) avec la passive {I-A/Charmer's Golden Chalice} intégrée",
+              "es": "{P/Hilde} - 15% de reducción de daño (solo AoE) con la pasiva incorporada de {I-A/Charmer's Golden Chalice}"
             },
             {
               "en": "{P/Ritri} - Passive damage reduction",
@@ -407,28 +407,28 @@
         {
           "ul": [
             {
-              "en": "Charmer's Golden Chalice: Any defender can hold it to help them die faster. Give enough tankiness to survive first hit but NOT second hit, so Charmer's activates on first + second hit.",
-              "jp": "チャーマーズネックレス：任意のディフェンダーが持てる。最初の攻撃は生き残り、2回目は生き残らない程度の耐久で、1回目と2回目でチャーマーズが発動",
-              "kr": "챠머즈 넥클레스: 모든 디펜더가 보유 가능. 첫 번째 공격은 생존하고 두 번째는 못하는 정도의 탱킹으로 1번째+2번째 공격에서 챠머즈 발동",
-              "zh": "魅惑者项链：任何防御者都可以持有。给足够的坦度让他们能撑过第一击但撑不过第二击，这样魅惑者在第一和第二击都能触发",
-              "fr": "Charmer's Golden Chalice : n'importe quel défenseur peut le porter pour mourir plus vite. Donnez assez de résistance pour survivre au premier coup mais PAS au second, afin que le Charmer's s'active au premier + second coup.",
-              "es": "Charmer's Golden Chalice: cualquier Defensor puede llevarlo para ayudarlo a morir más rápido. Da suficiente resistencia para sobrevivir al primer golpe pero NO al segundo, para que Charmer's se active en el primer + segundo golpe."
+              "en": "{I-A/Charmer's Golden Chalice}: Any defender can hold it to help them die faster. Give enough tankiness to survive first hit but NOT second hit, so Charmer's activates on first + second hit.",
+              "jp": "{I-A/Charmer's Golden Chalice}：任意のディフェンダーが持てる。最初の攻撃は生き残り、2回目は生き残らない程度の耐久で、1回目と2回目で黄金杯が発動",
+              "kr": "{I-A/Charmer's Golden Chalice}: 모든 디펜더가 보유 가능. 첫 번째 공격은 생존하고 두 번째는 못하는 정도의 탱킹으로 1번째+2번째 공격에서 황금잔 발동",
+              "zh": "{I-A/Charmer's Golden Chalice}：任何防御者都可以持有。给足够的坦度让他们能撑过第一击但撑不过第二击，这样黄金杯在第一和第二击都能触发",
+              "fr": "{I-A/Charmer's Golden Chalice} : n'importe quel défenseur peut le porter pour mourir plus vite. Donnez assez de résistance pour survivre au premier coup mais PAS au second, afin que le Charmer's s'active au premier + second coup.",
+              "es": "{I-A/Charmer's Golden Chalice}: cualquier Defensor puede llevarlo para ayudarlo a morir más rápido. Da suficiente resistencia para sobrevivir al primer golpe pero NO al segundo, para que Charmer's se active en el primer + segundo golpe."
             },
             {
-              "en": "Defenders can also hold Unholy Exulset",
-              "jp": "ディフェンダーはUnholy Exulsetも持てる",
-              "kr": "디펜더는 Unholy Exulset도 보유 가능",
-              "zh": "防御者也可以持有Unholy Exulset",
-              "fr": "Les défenseurs peuvent aussi porter l'Unholy Exulset",
-              "es": "Los Defensores también pueden llevar Unholy Exulset"
+              "en": "Defenders can also hold {I-A/Unholy Exsultet}",
+              "jp": "ディフェンダーは{I-A/Unholy Exsultet}も持てる",
+              "kr": "디펜더는 {I-A/Unholy Exsultet}도 보유 가능",
+              "zh": "防御者也可以持有{I-A/Unholy Exsultet}",
+              "fr": "Les défenseurs peuvent aussi porter l'{I-A/Unholy Exsultet}",
+              "es": "Los Defensores también pueden llevar {I-A/Unholy Exsultet}"
             },
             {
-              "en": "Healers can hold Starlight Road",
-              "jp": "ヒーラーはStarlight Roadを持てる",
-              "kr": "힐러는 Starlight Road 보유 가능",
-              "zh": "治疗者可以持有Starlight Road",
-              "fr": "Les soigneurs peuvent porter le Starlight Road",
-              "es": "Los Sanadores pueden llevar Starlight Road"
+              "en": "Healers can hold {I-A/Starlight Road}",
+              "jp": "ヒーラーは{I-A/Starlight Road}を持てる",
+              "kr": "힐러는 {I-A/Starlight Road} 보유 가능",
+              "zh": "治疗者可以持有{I-A/Starlight Road}",
+              "fr": "Les soigneurs peuvent porter le {I-A/Starlight Road}",
+              "es": "Los Sanadores pueden llevar {I-A/Starlight Road}"
             }
           ]
         },
@@ -462,7 +462,7 @@
             },
             {
               "en": "0 crit, 0 accuracy, 0 resilience",
-              "jp": "クリ0、命中0、根性0",
+              "jp": "クリ0、命中0、効果抵抗0",
               "kr": "치명타 0, 명중률 0, 효과저항 0",
               "zh": "0暴击，0命中，0效果抵抗",
               "fr": "0 critique, 0 précision, 0 résilience",
@@ -477,12 +477,12 @@
               "es": "Suficiente resistencia para sobrevivir a los primeros 2 golpes (incluyendo crítico) + daño de quemadura"
             },
             {
-              "en": "Use Vanguard Charm",
-              "jp": "ヴァンガードチャームを使用",
-              "kr": "뱅가드 부적 사용",
-              "zh": "使用先锋护身符",
-              "fr": "Utilisez le Vanguard Charm",
-              "es": "Usa Vanguard Charm"
+              "en": "Use {I-T/Vanguard's Charm}",
+              "jp": "{I-T/Vanguard's Charm}を使用",
+              "kr": "{I-T/Vanguard's Charm} 사용",
+              "zh": "使用{I-T/Vanguard's Charm}",
+              "fr": "Utilisez le {I-T/Vanguard's Charm}",
+              "es": "Usa {I-T/Vanguard's Charm}"
             },
             {
               "en": "On her turn: Use Burst S3 or Burst 2 to top up {P/Ember}'s health before the burn damage so you survive",
@@ -533,7 +533,7 @@
         {
           "p": {
             "en": "IMPORTANT: If you have a 6★ {P/Monad Eva}, her starting seal extra skill debuff prevents {P/Akari} from placing resilience down. Use an effectiveness accessory on {P/Maxie} instead.",
-            "jp": "重要：6★ {P/Monad Eva}がいる場合、開始時の封印追加スキルデバフにより{P/Akari}が根性ダウンを付与できません。代わりに{P/Maxie}に効果命中アクセサリーを使用。",
+            "jp": "重要：6★ {P/Monad Eva}がいる場合、開始時の封印追加スキルデバフにより{P/Akari}が効果抵抗ダウンを付与できません。代わりに{P/Maxie}に効果命中アクセサリーを使用。",
             "kr": "중요: 6★ {P/Monad Eva}가 있다면, 시작 시 봉인 추가 스킬 디버프로 {P/Akari}가 효과저항 감소를 부여 못함. 대신 {P/Maxie}에 효과적중 악세서리 사용.",
             "zh": "重要：如果有6★ {P/Monad Eva}，她开始时的封印额外技能debuff会阻止{P/Akari}施加效果抵抗降低。改为给{P/Maxie}使用效果命中饰品。",
             "fr": "IMPORTANT : si vous avez une {P/Monad Eva} 6★, son debuff de seal de compétence supplémentaire en début de combat empêche {P/Akari} de placer la réduction de résilience. Utilisez plutôt un accessoire d'efficacité sur {P/Maxie}.",
@@ -554,7 +554,7 @@
           "ul": [
             {
               "en": "{P/Akari}: 292 speed (6 turns total) - There's wiggle room to go faster as long as you're faster than the boss to apply resilience down. If running a 6★ {P/Monad Eva}, you can't apply resilience down.",
-              "jp": "{P/Akari}：速度292（計6ターン）- 根性ダウン付与のためボスより速ければ余裕あり。6★ {P/Monad Eva}の場合、根性ダウンは付与できない",
+              "jp": "{P/Akari}：速度292（計6ターン）- 効果抵抗ダウン付与のためボスより速ければ余裕あり。6★ {P/Monad Eva}の場合、効果抵抗ダウンは付与できない",
               "kr": "{P/Akari}: 속도 292 (총 6턴) - 효과저항 감소 부여를 위해 보스보다 빠르면 여유 있음. 6★ {P/Monad Eva}면 효과저항 감소 부여 불가",
               "zh": "{P/Akari}：速度292（共6回合）- 只要比Boss快能施加效果抵抗降低就有余地。6★ {P/Monad Eva}时无法施加效果抵抗降低",
               "fr": "{P/Akari} : 292 de vitesse (6 tours au total) — il y a de la marge pour aller plus vite tant que vous êtes plus rapide que le Boss pour appliquer la réduction de résilience. Avec une {P/Monad Eva} 6★, vous ne pouvez pas appliquer la réduction de résilience.",
@@ -625,20 +625,20 @@
               "es": "EE completamente maximizado"
             },
             {
-              "en": "2-set Burst + 6★ +10 Vanguard Charm",
-              "jp": "2セットバースト + 6★ +10 ヴァンガードチャーム",
-              "kr": "2세트 버스트 + 6★ +10 뱅가드 부적",
-              "zh": "2件套爆发 + 6★ +10 先锋护身符",
-              "fr": "Set Burst 2 pièces + Vanguard Charm 6★ +10",
-              "es": "Set Burst 2 piezas + Vanguard Charm 6★ +10"
+              "en": "2-set {AS/Bursting} + 6★ +10 {I-T/Vanguard's Charm}",
+              "jp": "2セット{AS/Bursting} + 6★ +10 {I-T/Vanguard's Charm}",
+              "kr": "2세트 {AS/Bursting} + 6★ +10 {I-T/Vanguard's Charm}",
+              "zh": "2件套{AS/Bursting} + 6★ +10 {I-T/Vanguard's Charm}",
+              "fr": "{AS/Bursting} 2 pièces + {I-T/Vanguard's Charm} 6★ +10",
+              "es": "{AS/Bursting} 2 piezas + {I-T/Vanguard's Charm} 6★ +10"
             },
             {
-              "en": "Royal Stinger weapon for more healing",
-              "jp": "回復量増加のためRoyal Stinger武器",
-              "kr": "힐량 증가를 위해 Royal Stinger 무기",
-              "zh": "Royal Stinger武器增加治疗",
-              "fr": "Arme Royal Stinger pour plus de soins",
-              "es": "Arma Royal Stinger para más curación"
+              "en": "{I-W/Royal Stinger} weapon for more healing",
+              "jp": "回復量増加のため{I-W/Royal Stinger}武器",
+              "kr": "힐량 증가를 위해 {I-W/Royal Stinger} 무기",
+              "zh": "{I-W/Royal Stinger}武器增加治疗",
+              "fr": "Arme {I-W/Royal Stinger} pour plus de soins",
+              "es": "Arma {I-W/Royal Stinger} para más curación"
             },
             {
               "en": "Stack HP once you reach required speed for more healing",
@@ -679,28 +679,28 @@
         {
           "ul": [
             {
-              "en": "Rogue Charm with 100% crit or Executioner's Charm",
-              "jp": "クリ100%のローグチャームまたはエクセキューショナーズチャーム",
-              "kr": "치명타 100% 로그 부적 또는 처형자의 부적",
-              "zh": "100%暴击的盗贼护身符或处刑者护身符",
-              "fr": "Rogue Charm avec 100% de critique ou Executioner's Charm",
-              "es": "Rogue Charm con 100% de crítico o Executioner's Charm"
+              "en": "{I-T/Rogue's Charm} with 100% crit or {I-T/Executioner's Charm}",
+              "jp": "クリ100%の{I-T/Rogue's Charm}または{I-T/Executioner's Charm}",
+              "kr": "치명타 100% {I-T/Rogue's Charm} 또는 {I-T/Executioner's Charm}",
+              "zh": "100%暴击的{I-T/Rogue's Charm}或{I-T/Executioner's Charm}",
+              "fr": "{I-T/Rogue's Charm} avec 100% de critique ou {I-T/Executioner's Charm}",
+              "es": "{I-T/Rogue's Charm} con 100% de crítico o {I-T/Executioner's Charm}"
             },
             {
-              "en": "2-set Burst (6★ transcendence optional for turn 1 Burst 1 but not needed)",
-              "jp": "2セットバースト（ターン1バースト1に6★超越は任意だが不要）",
-              "kr": "2세트 버스트 (1턴 버스트 1에 6★ 초월은 선택이지만 불필요)",
-              "zh": "2件套爆发（6★超越用于第1回合爆发1可选但不需要）",
-              "fr": "Set Burst 2 pièces (transcendance 6★ optionnelle pour le Burst 1 au tour 1 mais pas nécessaire)",
-              "es": "Set Burst 2 piezas (trascendencia 6★ opcional para Burst 1 en el turno 1 pero no necesaria)"
+              "en": "2-set {AS/Bursting} (6★ transcendence optional for turn 1 Burst 1 but not needed)",
+              "jp": "2セット{AS/Bursting}（ターン1バースト1に6★超越は任意だが不要）",
+              "kr": "2세트 {AS/Bursting} (1턴 버스트 1에 6★ 초월은 선택이지만 불필요)",
+              "zh": "2件套{AS/Bursting}（6★超越用于第1回合爆发1可选但不需要）",
+              "fr": "{AS/Bursting} 2 pièces (transcendance 6★ optionnelle pour le Burst 1 au tour 1 mais pas nécessaire)",
+              "es": "{AS/Bursting} 2 piezas (trascendencia 6★ opcional para Burst 1 en el turno 1 pero no necesaria)"
             },
             {
-              "en": "134 effectiveness with Briareos's Recklessness weapon, or 268 without it",
-              "jp": "Briareos's Recklessness武器で効果命中134、なしで268",
-              "kr": "Briareos's Recklessness 무기로 효과적중 134, 없으면 268",
-              "zh": "用Briareos's Recklessness武器时效果命中134，没有时268",
-              "fr": "134 d'efficacité avec l'arme Briareos's Recklessness, ou 268 sans elle",
-              "es": "134 de efectividad con el arma Briareos's Recklessness, o 268 sin ella"
+              "en": "134 effectiveness with {I-W/Briareos's Recklessness [Ranger]} weapon, or 268 without it",
+              "jp": "{I-W/Briareos's Recklessness [Ranger]}武器で効果命中134、なしで268",
+              "kr": "{I-W/Briareos's Recklessness [Ranger]} 무기로 효과적중 134, 없으면 268",
+              "zh": "用{I-W/Briareos's Recklessness [Ranger]}武器时效果命中134，没有时268",
+              "fr": "134 d'efficacité avec l'arme {I-W/Briareos's Recklessness [Ranger]}, ou 268 sans elle",
+              "es": "134 de efectividad con el arma {I-W/Briareos's Recklessness [Ranger]}, o 268 sin ella"
             },
             {
               "en": "Go tanky if you want to lessen the healing burden",
@@ -720,7 +720,7 @@
             },
             {
               "en": "Move order if applying resilience down: S2 - S3 - S1 - Chain - Burst 3 S2 - S3",
-              "jp": "根性ダウン付与時の行動順：S2 - S3 - S1 - チェーン - バースト3 S2 - S3",
+              "jp": "効果抵抗ダウン付与時の行動順：S2 - S3 - S1 - チェーン - バースト3 S2 - S3",
               "kr": "효과저항 감소 부여 시 행동 순서: S2 - S3 - S1 - 체인 - 버스트 3 S2 - S3",
               "zh": "施加效果抵抗降低时行动顺序：S2 - S3 - S1 - 连锁 - 爆发3 S2 - S3",
               "fr": "Ordre des actions si vous appliquez la réduction de résilience : S2 - S3 - S1 - Chain - Burst 3 S2 - S3",
@@ -728,7 +728,7 @@
             },
             {
               "en": "Move order if NOT applying resilience down ({P/Maxie} has 268 effectiveness): S1 - S1 - Burst 3 S2 - Chain - S3 - S2",
-              "jp": "根性ダウン付与なし時の行動順（{P/Maxie}効果命中268）：S1 - S1 - バースト3 S2 - チェーン - S3 - S2",
+              "jp": "効果抵抗ダウン付与なし時の行動順（{P/Maxie}効果命中268）：S1 - S1 - バースト3 S2 - チェーン - S3 - S2",
               "kr": "효과저항 감소 부여 안 할 때 행동 순서 ({P/Maxie} 효과적중 268): S1 - S1 - 버스트 3 S2 - 체인 - S3 - S2",
               "zh": "不施加效果抵抗降低时行动顺序（{P/Maxie}效果命中268）：S1 - S1 - 爆发3 S2 - 连锁 - S3 - S2",
               "fr": "Ordre des actions si vous N'appliquez PAS la réduction de résilience ({P/Maxie} a 268 d'efficacité) : S1 - S1 - Burst 3 S2 - Chain - S3 - S2",
@@ -749,28 +749,28 @@
         {
           "ul": [
             {
-              "en": "T4 Revenge set preferred",
-              "jp": "T4リベンジセット推奨",
-              "kr": "T4 복수 세트 추천",
-              "zh": "推荐T4复仇套装",
-              "fr": "Set Revenge T4 de préférence",
-              "es": "Se prefiere el set Revenge T4"
+              "en": "T4 {AS/Revenge} preferred",
+              "jp": "T4{AS/Revenge}推奨",
+              "kr": "T4 {AS/Revenge} 추천",
+              "zh": "推荐T4{AS/Revenge}",
+              "fr": "{AS/Revenge} T4 de préférence",
+              "es": "Se prefiere el {AS/Revenge} T4"
             },
             {
-              "en": "Heartrender's Blade weapon",
-              "jp": "Heartrender's Blade武器",
-              "kr": "Heartrender's Blade 무기",
-              "zh": "Heartrender's Blade武器",
-              "fr": "Arme Heartrender's Blade",
-              "es": "Arma Heartrender's Blade"
+              "en": "{I-W/Heartunder's Blade} weapon",
+              "jp": "{I-W/Heartunder's Blade}武器",
+              "kr": "{I-W/Heartunder's Blade} 무기",
+              "zh": "{I-W/Heartunder's Blade}武器",
+              "fr": "Arme {I-W/Heartunder's Blade}",
+              "es": "Arma {I-W/Heartunder's Blade}"
             },
             {
-              "en": "6★ transcendence needed for +25 AP on battle start (or use 2-set Burst)",
-              "jp": "戦闘開始時+25 APのため6★超越必須（または2セットバースト）",
-              "kr": "전투 시작 시 +25 AP를 위해 6★ 초월 필수 (또는 2세트 버스트)",
-              "zh": "战斗开始+25 AP需要6★超越（或用2件套爆发）",
-              "fr": "Transcendance 6★ nécessaire pour +25 AP en début de combat (ou utilisez un set Burst 2 pièces)",
-              "es": "Se necesita trascendencia 6★ para +25 AP al inicio del combate (o usa el set Burst 2 piezas)"
+              "en": "6★ transcendence needed for +25 AP on battle start (or use 2-set {AS/Bursting})",
+              "jp": "戦闘開始時+25 APのため6★超越必須（または2セット{AS/Bursting}）",
+              "kr": "전투 시작 시 +25 AP를 위해 6★ 초월 필수 (또는 2세트 {AS/Bursting})",
+              "zh": "战斗开始+25 AP需要6★超越（或用2件套{AS/Bursting}）",
+              "fr": "Transcendance 6★ nécessaire pour +25 AP en début de combat (ou utilisez un {AS/Bursting} 2 pièces)",
+              "es": "Se necesita trascendencia 6★ para +25 AP al inicio del combate (o usa el {AS/Bursting} 2 piezas)"
             },
             {
               "en": "134 effectiveness or 268 with 6★ {P/Monad Eva}",
@@ -811,28 +811,28 @@
         {
           "ul": [
             {
-              "en": "T4 Revenge set preferred",
-              "jp": "T4リベンジセット推奨",
-              "kr": "T4 복수 세트 추천",
-              "zh": "推荐T4复仇套装",
-              "fr": "Set Revenge T4 de préférence",
-              "es": "Se prefiere el set Revenge T4"
+              "en": "T4 {AS/Revenge} preferred",
+              "jp": "T4{AS/Revenge}推奨",
+              "kr": "T4 {AS/Revenge} 추천",
+              "zh": "推荐T4{AS/Revenge}",
+              "fr": "{AS/Revenge} T4 de préférence",
+              "es": "Se prefiere el {AS/Revenge} T4"
             },
             {
-              "en": "Phantom Necrosis weapon to lower your speed",
-              "jp": "速度を下げるためPhantom Necrosis武器",
-              "kr": "속도 낮추기 위해 Phantom Necrosis 무기",
-              "zh": "Phantom Necrosis武器降低速度",
-              "fr": "Arme Phantom Necrosis pour réduire votre vitesse",
-              "es": "Arma Phantom Necrosis para bajar tu velocidad"
+              "en": "{I-W/Phantasm Necrosis} weapon to lower your speed",
+              "jp": "速度を下げるため{I-W/Phantasm Necrosis}武器",
+              "kr": "속도 낮추기 위해 {I-W/Phantasm Necrosis} 무기",
+              "zh": "{I-W/Phantasm Necrosis}武器降低速度",
+              "fr": "Arme {I-W/Phantasm Necrosis} pour réduire votre vitesse",
+              "es": "Arma {I-W/Phantasm Necrosis} para bajar tu velocidad"
             },
             {
-              "en": "Executioner's Charm or Rogue Charm with 100% crit",
-              "jp": "クリ100%のエクセキューショナーズチャームまたはローグチャーム",
-              "kr": "치명타 100% 처형자의 부적 또는 로그 부적",
-              "zh": "100%暴击的处刑者护身符或盗贼护身符",
-              "fr": "Executioner's Charm ou Rogue Charm avec 100% de critique",
-              "es": "Executioner's Charm o Rogue Charm con 100% de crítico"
+              "en": "{I-T/Executioner's Charm} or {I-T/Rogue's Charm} with 100% crit",
+              "jp": "クリ100%の{I-T/Executioner's Charm}または{I-T/Rogue's Charm}",
+              "kr": "치명타 100% {I-T/Executioner's Charm} 또는 {I-T/Rogue's Charm}",
+              "zh": "100%暴击的{I-T/Executioner's Charm}或{I-T/Rogue's Charm}",
+              "fr": "{I-T/Executioner's Charm} ou {I-T/Rogue's Charm} avec 100% de critique",
+              "es": "{I-T/Executioner's Charm} o {I-T/Rogue's Charm} con 100% de crítico"
             },
             {
               "en": "Move order: S3 - Chain - S2",

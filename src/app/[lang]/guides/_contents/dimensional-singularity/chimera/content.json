@@ -16,24 +16,24 @@
           "jp": "{S/SPD}は追わない。キメラは自身の{S/SPD}を70%下げる（SSSランクでおよそ150〜160）ため、味方の速度は優先ステータスにならない。サブオプションは他に回す。",
           "kr": "{S/SPD}를 좇지 마세요. 키메라는 자신의 {S/SPD}를 70% 낮추므로(SSS 랭크 기준 약 150~160) 아군의 속도는 우선 스탯이 아닙니다. 부옵션은 다른 곳에 투자하세요.",
           "zh": "不必堆{S/SPD}。奇美拉会将自身{S/SPD}降低70%（SSS阶约150~160），因此速度不是队友的优先属性，把副属性投到别处。",
-          "fr": "Ne courez pas après la {S/SPD}. Chimera se retire 70% de {S/SPD} — environ 150-160 au rang SSS — donc la vitesse n'est pas une stat prioritaire sur vos héros. Investissez les sous-stats ailleurs.",
-          "es": "No persigas {S/SPD}. Chimera reduce su propia {S/SPD} en un 70% — aproximadamente 150-160 en rango SSS — por lo que la velocidad no es una estadística prioritaria en tus héroes. Invierte las sub-stats en otro lado."
+          "fr": "Ne courez pas après la {S/SPD}. Chimère se retire 70% de {S/SPD} — environ 150-160 au rang SSS — donc la vitesse n'est pas une stat prioritaire sur vos héros. Investissez les sous-stats ailleurs.",
+          "es": "No persigas {S/SPD}. Quimera reduce su propia {S/SPD} en un 70% — aproximadamente 150-160 en rango SSS — por lo que la velocidad no es una estadística prioritaria en tus héroes. Invierte las sub-stats en otro lado."
         },
         {
           "en": "Stack {E/Fire} heroes. With 3 {E/Fire} members in the party Chimera takes +50% damage, with 4 it takes +120% — by far the biggest damage multiplier of the fight.",
           "jp": "{E/Fire}属性で固める。味方に{E/Fire}属性が3体いるとキメラの被ダメージは+50%、4体なら+120%になる — この戦闘で圧倒的に大きい火力倍率。",
           "kr": "{E/Fire} 속성으로 채우세요. 아군에 {E/Fire} 속성이 3명이면 키메라가 받는 피해 +50%, 4명이면 +120%로, 이 전투에서 압도적으로 큰 피해 배율입니다.",
           "zh": "尽量堆{E/Fire}属性。队伍中有3名{E/Fire}属性时奇美拉受到伤害+50%，4名时+120% — 是本战中远超其他的伤害倍率。",
-          "fr": "Empilez les héros {E/Fire}. Avec 3 {E/Fire} dans l'équipe, Chimera subit +50% de dégâts ; avec 4, +120% — de loin le plus gros multiplicateur du combat.",
-          "es": "Acumula héroes {E/Fire}. Con 3 miembros {E/Fire} en el equipo, Chimera recibe +50% de daño, con 4 recibe +120% — por mucho el mayor multiplicador de daño del combate."
+          "fr": "Empilez les héros {E/Fire}. Avec 3 {E/Fire} dans l'équipe, Chimère subit +50% de dégâts ; avec 4, +120% — de loin le plus gros multiplicateur du combat.",
+          "es": "Acumula héroes {E/Fire}. Con 3 miembros {E/Fire} en el equipo, Quimera recibe +50% de daño, con 4 recibe +120% — por mucho el mayor multiplicador de daño del combate."
         },
         {
           "en": "Bring a {S/PEN} buff. Heroes whose {S/PEN} is increased deal +50% damage to Chimera, and it stacks with the {E/Fire} bonus.",
           "jp": "{S/PEN}バフを用意する。{S/PEN}が増加した味方はキメラに+50%のダメージを与え、{E/Fire}のボーナスと重複する。",
           "kr": "{S/PEN} 버프를 준비하세요. {S/PEN}이 증가한 아군은 키메라에게 +50%의 피해를 주며, {E/Fire} 보너스와 함께 적용됩니다.",
           "zh": "带上{S/PEN}增益。{S/PEN}提升的友军对奇美拉造成+50%伤害，且与{E/Fire}加成叠加。",
-          "fr": "Emmenez un buff de {S/PEN}. Les héros dont la {S/PEN} est augmentée infligent +50% de dégâts à Chimera, et ça se cumule avec le bonus {E/Fire}.",
-          "es": "Lleva un bono de {S/PEN}. Los héroes cuyo {S/PEN} está aumentado infligen +50% de daño a Chimera, y se acumula con el bono de {E/Fire}."
+          "fr": "Emmenez un buff de {S/PEN}. Les héros dont la {S/PEN} est augmentée infligent +50% de dégâts à Chimère, et ça se cumule avec le bonus {E/Fire}.",
+          "es": "Lleva un bono de {S/PEN}. Los héroes cuyo {S/PEN} está aumentado infligen +50% de daño a Quimera, y se acumula con el bono de {E/Fire}."
         }
       ]
     }

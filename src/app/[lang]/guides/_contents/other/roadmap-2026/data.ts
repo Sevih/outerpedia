@@ -561,8 +561,8 @@ export const MONTHLY_UPDATES: MonthlyUpdate[] = [
     balance: [
       {
         en: 'Demiurge Drakan',
-        jp: 'デミウルゴス・ドラカン',
-        kr: '데미우르고스 드라칸',
+        jp: 'デミウルゴス・ドレイカーン',
+        kr: '데미우르고스 드레이칸',
         zh: '创世之神 德雷坎',
         fr: 'Demiurge Drakan',
         es: 'Demiurgo Drakan',

@@ -139,9 +139,9 @@
           "characters": ["Maxie"],
           "reason": {
             "en": "Adds {D/BT_DOT_BURN} stacks and {D/BT_EXTEND_DEBUFF} — fits Burn, Mero and GBeth teams.",
-            "jp": "{D/BT_DOT_BURN}スタックと{D/BT_EXTEND_DEBUFF}を追加 — Burn・Mero・GBethのいずれの編成にも適合。",
-            "kr": "{D/BT_DOT_BURN} 스택과 {D/BT_EXTEND_DEBUFF}을 추가 — Burn, Mero, GBeth 팀 모두에 적합합니다.",
-            "zh": "追加{D/BT_DOT_BURN}层数与{D/BT_EXTEND_DEBUFF} — 适用于Burn、Mero及GBeth队伍。",
+            "jp": "{D/BT_DOT_BURN}スタックと{D/BT_EXTEND_DEBUFF}を追加 — Burn・メロ・GBethのいずれの編成にも適合。",
+            "kr": "{D/BT_DOT_BURN} 스택과 {D/BT_EXTEND_DEBUFF}을 추가 — Burn, 메로, GBeth 팀 모두에 적합합니다.",
+            "zh": "追加{D/BT_DOT_BURN}层数与{D/BT_EXTEND_DEBUFF} — 适用于Burn、梅罗及GBeth队伍。",
             "fr": "Ajoute des stacks de {D/BT_DOT_BURN} et {D/BT_EXTEND_DEBUFF} — convient aux équipes Burn, Mero et GBeth.",
             "es": "Añade {D/BT_DOT_BURN} stacks y {D/BT_EXTEND_DEBUFF} — encaja en equipos de Burn, Mero y GBeth."
           }
@@ -166,9 +166,9 @@
           "characters": ["Mero"],
           "reason": {
             "en": "Main DPS for the Mero team — equips {I-W/Heartunder's Blade} for {D/BT_DOT_BURN}.",
-            "jp": "Mero編成のメインDPS — {I-W/Heartunder's Blade}で{D/BT_DOT_BURN}を付与する。",
-            "kr": "Mero 팀의 메인 딜러 — {I-W/Heartunder's Blade}로 {D/BT_DOT_BURN}을 부여합니다.",
-            "zh": "Mero队伍的主C — 装备{I-W/Heartunder's Blade}附加{D/BT_DOT_BURN}。",
+            "jp": "メロ編成のメインDPS — {I-W/Heartunder's Blade}で{D/BT_DOT_BURN}を付与する。",
+            "kr": "메로 팀의 메인 딜러 — {I-W/Heartunder's Blade}로 {D/BT_DOT_BURN}을 부여합니다.",
+            "zh": "梅罗队伍的主C — 装备{I-W/Heartunder's Blade}附加{D/BT_DOT_BURN}。",
             "fr": "DPS principal pour l'équipe Mero — équipe {I-W/Heartunder's Blade} pour {D/BT_DOT_BURN}.",
             "es": "DPS principal del equipo Mero — equipa {I-W/Heartunder's Blade} para {D/BT_DOT_BURN}."
           }
@@ -177,9 +177,9 @@
           "characters": ["Mystic Sage Ame"],
           "reason": {
             "en": "Stacks DEF down on the boss, ATK up and damage bonus for the team — Mero team support.",
-            "jp": "ボスに防御力減少、味方に攻撃力増加とダメージボーナスを積み上げる — Mero編成のサポート。",
-            "kr": "보스에게 방어력 감소를, 아군에게 공격력 증가와 피해 보너스를 누적 — Mero 팀 서포터.",
-            "zh": "对Boss叠加防御降低，对队友叠加攻击力提升与伤害加成 — Mero队伍辅助。",
+            "jp": "ボスに防御力減少、味方に攻撃力増加とダメージボーナスを積み上げる — メロ編成のサポート。",
+            "kr": "보스에게 방어력 감소를, 아군에게 공격력 증가와 피해 보너스를 누적 — 메로 팀 서포터.",
+            "zh": "对Boss叠加防御降低，对队友叠加攻击力提升与伤害加成 — 梅罗队伍辅助。",
             "fr": "Empile de la réduction de DEF sur le Boss, de l'ATK et un bonus de dégâts pour l'équipe — support de l'équipe Mero.",
             "es": "Acumula reducción de DEF en el jefe, aumento de ATK y bono de daño para el equipo — soporte del equipo Mero."
           }
@@ -188,9 +188,9 @@
           "characters": ["Demiurge Vlada"],
           "reason": {
             "en": "Transcend grants +20% ATK at 6★ (10% at 4★). Any 6★ Vanguard can substitute — Mero team support.",
-            "jp": "超越で6★時+20%攻撃力（4★で10%）。6★ヴァンガードで代替可能 — Mero編成のサポート。",
-            "kr": "초월로 6★ 시 +20% 공격력(4★에서 10%). 6★ 뱅가드로 대체 가능 — Mero 팀 서포터.",
-            "zh": "超越在6★时提供+20%攻击力（4★时10%）。任意6★先锋可替代 — Mero队伍辅助。",
+            "jp": "超越で6★時+20%攻撃力（4★で10%）。6★ヴァンガードで代替可能 — メロ編成のサポート。",
+            "kr": "초월로 6★ 시 +20% 공격력(4★에서 10%). 6★ 뱅가드로 대체 가능 — 메로 팀 서포터.",
+            "zh": "超越在6★时提供+20%攻击力（4★时10%）。任意6★先锋可替代 — 梅罗队伍辅助。",
             "fr": "Transcend octroie +20% d'ATK à 6★ (10% à 4★). N'importe quel Vanguard 6★ peut la remplacer — support de l'équipe Mero.",
             "es": "Trascender otorga +20% ATK a 6★ (10% a 4★). Cualquier Vanguard 6★ puede sustituir — soporte del equipo Mero."
           }
@@ -199,9 +199,9 @@
           "characters": ["Tamamo-no-Mae"],
           "reason": {
             "en": "Boss damage bonus for {E/Fire}-element allies — Mero team support.",
-            "jp": "{E/Fire}属性味方のボスダメージボーナス — Mero編成のサポート。",
-            "kr": "{E/Fire} 속성 아군의 보스 피해 보너스 — Mero 팀 서포터.",
-            "zh": "为{E/Fire}属性盟友提供Boss伤害加成 — Mero队伍辅助。",
+            "jp": "{E/Fire}属性味方のボスダメージボーナス — メロ編成のサポート。",
+            "kr": "{E/Fire} 속성 아군의 보스 피해 보너스 — 메로 팀 서포터.",
+            "zh": "为{E/Fire}属性盟友提供Boss伤害加成 — 梅罗队伍辅助。",
             "fr": "Bonus de dégâts sur le Boss pour les alliés d'élément {E/Fire} — support de l'équipe Mero.",
             "es": "Bono de daño al jefe para aliados de elemento {E/Fire} — soporte del equipo Mero."
           }
@@ -221,9 +221,9 @@
           "characters": ["Summer Knight's Dream Ember", "Demiurge Drakhan"],
           "reason": {
             "en": "{S/PEN%} buffers for the Mero team.",
-            "jp": "Mero編成向けの{S/PEN%}バッファー。",
-            "kr": "Mero 팀의 {S/PEN%} 버퍼.",
-            "zh": "Mero队伍的{S/PEN%}增益型。",
+            "jp": "メロ編成向けの{S/PEN%}バッファー。",
+            "kr": "메로 팀의 {S/PEN%} 버퍼.",
+            "zh": "梅罗队伍的{S/PEN%}增益型。",
             "fr": "Buffeurs de {S/PEN%} pour l'équipe Mero.",
             "es": "Buffers de {S/PEN%} para el equipo Mero."
           }

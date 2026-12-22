@@ -88,7 +88,7 @@
               },
               {
                 "en": "If using {AS/Revenge}, try to stay below 160 resilience to always get burned.",
-                "jp": "{AS/Revenge}を使う場合、必ずバーンを受けるよう根性は160未満に抑えてください。",
+                "jp": "{AS/Revenge}を使う場合、必ずバーンを受けるよう効果抵抗は160未満に抑えてください。",
                 "kr": "{AS/Revenge}를 사용한다면, 항상 화상에 걸리도록 효과저항을 160 미만으로 유지하세요.",
                 "zh": "若使用{AS/Revenge}，尽量将效果抵抗保持在160以下，以确保每次都被燃烧。",
                 "fr": "Si vous utilisez {AS/Revenge}, essayez de rester en dessous de 160 de Résilience pour toujours être brûlé.",
@@ -194,9 +194,9 @@
         {
           "p": {
             "en": "Run uses a 5★ Poolside Trickster Regina and a 6★ Summer Knight's Dream Ember. Results may vary with different transcendence levels.",
-            "jp": "このランでは5★ Poolside Trickster Reginaと6★ Summer Knight's Dream Emberを使用しています。超越段階が異なると結果が変わる場合があります。",
-            "kr": "이 런은 5★ Poolside Trickster Regina와 6★ Summer Knight's Dream Ember를 사용합니다. 초월 단계가 다르면 결과가 달라질 수 있습니다.",
-            "zh": "本次通关使用5★ Poolside Trickster Regina和6★ Summer Knight's Dream Ember。超越等级不同，结果可能有所差异。",
+            "jp": "このランでは5★ プールのトリックスター レジーナと6★ 青雲の志 エンバーを使用しています。超越段階が異なると結果が変わる場合があります。",
+            "kr": "이 런은 5★ 풀장의 트릭스터 레지나와 6★ 청운의 꿈 엠버를 사용합니다. 초월 단계가 다르면 결과가 달라질 수 있습니다.",
+            "zh": "本次通关使用5★ 泳池魔术师 蕾吉纳和6★ 青云之梦 炎珀。超越等级不同，结果可能有所差异。",
             "fr": "L'exécution utilise une Farceur de la Piscine Regina 5★ et un Le Rêve du Chevalier d'Été Ember 6★. Les résultats peuvent varier avec des niveaux de transcendance différents.",
             "es": "La ejecución usa a Traviesa del borde de la piscina Regina 5★ y a Sueño del Caballero de Verano Ember 6★. Los resultados pueden variar con diferentes niveles de trascendencia."
           }
@@ -204,9 +204,9 @@
         {
           "p": {
             "en": "Poolside Trickster Regina may not proc Enrage on the boss even when dealing over 50k damage — this seems to happen when her S1 AoE hits the orbs, so target the boss with her S1 instead.",
-            "jp": "Poolside Trickster Reginaは5万以上のダメージを与えてもボスの激怒を発動させないことがあります — S1のAoEがオーブに当たったときに起こるようなので、S1はボスを対象にしてください。",
-            "kr": "Poolside Trickster Regina는 5만 이상의 피해를 줘도 보스의 격노를 발동시키지 못할 수 있습니다 — S1의 AoE가 오브에 맞을 때 발생하는 것으로 보이니, S1은 보스를 대상으로 사용하세요.",
-            "zh": "Poolside Trickster Regina即使造成超过5万伤害，也可能无法触发Boss的狂暴 — 这似乎发生在她的S1 AoE打到球上时，因此请用S1瞄准Boss。",
+            "jp": "プールのトリックスター レジーナは5万以上のダメージを与えてもボスの激怒を発動させないことがあります — S1のAoEがオーブに当たったときに起こるようなので、S1はボスを対象にしてください。",
+            "kr": "풀장의 트릭스터 레지나는 5만 이상의 피해를 줘도 보스의 격노를 발동시키지 못할 수 있습니다 — S1의 AoE가 오브에 맞을 때 발생하는 것으로 보이니, S1은 보스를 대상으로 사용하세요.",
+            "zh": "泳池魔术师 蕾吉纳即使造成超过5万伤害，也可能无法触发Boss的狂暴 — 这似乎发生在她的S1 AoE打到球上时，因此请用S1瞄准Boss。",
             "fr": "Farceur de la Piscine Regina peut ne pas déclencher l'Enrage sur le Chef même en infligeant plus de 50k dégâts — cela semble se produire quand son S1 AoE touche les orbes, donc ciblez plutôt le Chef avec son S1.",
             "es": "Traviesa del borde de la piscina Regina puede no activar Enrage en el jefe incluso al infligir más de 50k de daño — esto parece ocurrir cuando su S1 AoE golpea los orbes, así que apunta al jefe con su S1 en su lugar."
           }
@@ -403,9 +403,9 @@
         {
           "p": {
             "en": "TIP: On turn 1, target the boss (not the orbs) with Edelweiss's and Core Fusion Veronica's S3. These AoE skills deal less damage to the orbs when aimed directly at them, so the damage to the orbs may not be enough otherwise.",
-            "jp": "ヒント: ターン1では、EdelweissとCore Fusion VeronicaのS3はオーブではなくボスを対象にしてください。これらのAoEスキルはオーブを直接狙うとオーブへのダメージが下がるため、そうしないとオーブへのダメージが足りなくなる場合があります。",
-            "kr": "팁: 턴 1에는 Edelweiss와 Core Fusion Veronica의 S3을 오브가 아닌 보스에게 사용하세요. 이 AoE 스킬들은 오브를 직접 노리면 오브에 주는 피해가 줄어들기 때문에, 그렇게 하지 않으면 오브에 주는 피해가 부족할 수 있습니다.",
-            "zh": "提示：第1回合时，Edelweiss和Core Fusion Veronica的S3请瞄准Boss（而不是球）。这些AoE技能直接瞄准球时对球造成的伤害更低，否则对球的伤害可能不够。",
+            "jp": "ヒント: ターン1では、エーデルバイスとコアフュージョン ヴェロニカのS3はオーブではなくボスを対象にしてください。これらのAoEスキルはオーブを直接狙うとオーブへのダメージが下がるため、そうしないとオーブへのダメージが足りなくなる場合があります。",
+            "kr": "팁: 턴 1에는 에델바이스와 코어 융합 베로니카의 S3을 오브가 아닌 보스에게 사용하세요. 이 AoE 스킬들은 오브를 직접 노리면 오브에 주는 피해가 줄어들기 때문에, 그렇게 하지 않으면 오브에 주는 피해가 부족할 수 있습니다.",
+            "zh": "提示：第1回合时，艾妲尔薇斯和核心融合 维罗妮卡的S3请瞄准Boss（而不是球）。这些AoE技能直接瞄准球时对球造成的伤害更低，否则对球的伤害可能不够。",
             "fr": "ASTUCE : au tour 1, ciblez le boss (et non les orbs) avec le S3 d'Edelweiss et de Core Fusion Veronica. Ces compétences de zone infligent moins de dégâts aux orbs lorsqu'elles les visent directement, sinon les dégâts sur les orbs risquent d'être insuffisants.",
             "es": "CONSEJO: En el turno 1, apunta al jefe (no a los orbes) con el S3 de Edelweiss y Core Fusion Veronica. Estos skills AoE hacen menos daño a los orbes cuando se apuntan directamente a ellos, así que de otro modo el daño a los orbes podría no ser suficiente."
           }
