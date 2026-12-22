@@ -83,8 +83,10 @@ export function ProgressTrackerBrowser({
   } = useTrackerState(seasonWindows, labels.importConfirm);
 
   if (!ready) {
+    // Hauteur d'écran et clé propre : le bas de page ne remonte pas en attendant,
+    // et React ne recycle pas ce bloc (sauts de mise en page au chargement).
     return (
-      <div className="flex min-h-100 items-center justify-center">
+      <div key="loading" className="flex min-h-screen items-center justify-center">
         <div className="text-content-muted">…</div>
       </div>
     );
