@@ -72,7 +72,8 @@ export function etherTotals<R extends EtherRow>(
 /**
  * Projection de `now` jusqu'au jour `target` (AAAA-MM-JJ) inclus, en jours UTC :
  * le jeu bascule à 00:00 UTC (cf. `utcDay`, `src/lib/data/singularity.ts`). Le
- * jour en cours compte ; une date passée donne 0 jour.
+ * jour en cours compte ; une date passée ou illisible (année à cinq chiffres,
+ * que le champ date laisse taper) donne 0 jour.
  */
 export function etherProjection(
   totals: EtherTotals,
@@ -81,7 +82,7 @@ export function etherProjection(
   now: number,
 ): EtherProjection {
   const end = Date.parse(`${target}T23:59:59Z`);
-  const days = Math.max(0, Math.floor((end - now) / DAY_MS) + 1);
+  const days = Number.isNaN(end) ? 0 : Math.max(0, Math.floor((end - now) / DAY_MS) + 1);
   const weeks = Math.floor(days / 7);
   const months = Math.floor(days / 30);
   const fromDaily = Math.round((totals.weeklyFromDaily * days) / 7);

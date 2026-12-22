@@ -224,8 +224,10 @@ export function EtherCalculator({ model }: { model: CalculatorModel }) {
     onChange: (v: number) => void,
     options: LadderOption[],
     width: string,
+    ariaLabel: string,
   ) => (
     <select
+      aria-label={ariaLabel}
       className={cn(FIELD, 'shrink-0', width)}
       value={value}
       onChange={(e) => onChange(Number(e.target.value))}
@@ -278,7 +280,7 @@ export function EtherCalculator({ model }: { model: CalculatorModel }) {
         <div className="space-y-3 px-3 pb-3 text-xs">
           <div className="flex items-center gap-2">
             <span className="text-content-subtle w-16 shrink-0 whitespace-nowrap">{L.arena}</span>
-            {select(arenaIdx, setArenaIdx, model.arena.options, 'w-40 min-w-36')}
+            {select(arenaIdx, setArenaIdx, model.arena.options, 'w-40 min-w-36', L.arena)}
             <EtherAmount
               value={picked.arena?.ether ?? 0}
               icon={model.etherIconSrc}
@@ -287,7 +289,7 @@ export function EtherCalculator({ model }: { model: CalculatorModel }) {
           </div>
           <div className="flex items-center gap-2">
             <span className="text-content-subtle w-16 shrink-0 whitespace-nowrap">{L.guild}</span>
-            {select(guildIdx, setGuildIdx, model.guildRaid.options, 'w-44 min-w-40')}
+            {select(guildIdx, setGuildIdx, model.guildRaid.options, 'w-44 min-w-40', L.guild)}
             <EtherAmount
               value={picked.guildRaid?.ether ?? 0}
               icon={model.etherIconSrc}
@@ -299,6 +301,7 @@ export function EtherCalculator({ model }: { model: CalculatorModel }) {
               {L.worldBoss}
             </span>
             <select
+              aria-label={L.worldBoss}
               className={cn(FIELD, 'w-28 shrink-0')}
               value={leagueIdx}
               onChange={(e) => {
@@ -313,7 +316,14 @@ export function EtherCalculator({ model }: { model: CalculatorModel }) {
                 </option>
               ))}
             </select>
-            {league && select(wbIdx, setWbIdx, league.options, 'w-28 min-w-20')}
+            {league &&
+              select(
+                wbIdx,
+                setWbIdx,
+                league.options,
+                'w-28 min-w-20',
+                `${L.worldBoss} — ${league.name}`,
+              )}
             <EtherAmount
               value={picked.worldBoss?.ether ?? 0}
               icon={model.etherIconSrc}
@@ -324,7 +334,7 @@ export function EtherCalculator({ model }: { model: CalculatorModel }) {
             <span className="text-content-subtle w-16 shrink-0 whitespace-nowrap">
               {L.singularity}
             </span>
-            {select(singIdx, setSingIdx, model.singularity.options, 'w-44 min-w-40')}
+            {select(singIdx, setSingIdx, model.singularity.options, 'w-44 min-w-40', L.singularity)}
             <EtherAmount
               value={picked.singularity?.ether ?? 0}
               icon={model.etherIconSrc}
@@ -421,9 +431,10 @@ export function EtherCalculator({ model }: { model: CalculatorModel }) {
               {L.currentEther}
               <input
                 type="number"
+                min={0}
                 className={cn(FIELD, 'mt-1 h-auto w-full p-2')}
                 value={stock}
-                onChange={(e) => setStock(Number(e.target.value || 0))}
+                onChange={(e) => setStock(Math.max(0, Number(e.target.value) || 0))}
               />
             </label>
             <div className="flex items-end text-sm">

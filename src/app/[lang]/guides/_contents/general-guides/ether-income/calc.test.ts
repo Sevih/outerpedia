@@ -93,6 +93,12 @@ describe('etherProjection — en jours UTC, le jour en cours compté', () => {
     expect(p.total).toBe(500);
   });
 
+  it('une date illisible (année à cinq chiffres) donne 0 jour, pas NaN', () => {
+    const p = etherProjection(totals, '20260-10-18', 500, at('2026-10-17T12:00:00Z'));
+    expect(p.days).toBe(0);
+    expect(p.total).toBe(500);
+  });
+
   it('30 jours : 4 semaines pleines, 1 mois, le quotidien au prorata', () => {
     const p = etherProjection(totals, '2026-11-15', 100, at('2026-10-17T08:00:00Z'));
     expect(p).toEqual({
