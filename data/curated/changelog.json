@@ -1,27 +1,27 @@
 [
   {
-    "id": "383d457b",
+    "id": "700aea50",
     "date": "2026-12-22",
     "type": "guide",
     "title": {
-      "en": "S4 Hard 3-10 : Irregular Queen",
-      "jp": "S4 ハード 3-10：イレギュラークイーン",
-      "kr": "S4 하드 3-10 : 이레귤러 퀸",
-      "zh": "S4 困难 3-10：异型怪女王",
-      "fr": "S4 Difficile 3-10 : Reine irrégulière",
-      "es": "S4 Difícil 3-10: Reina Irregular"
+      "en": "S4 Hard 5-10 : Iota",
+      "jp": "S4 ハード 5-10：イオータ",
+      "kr": "S4 하드 5-10 : 요타",
+      "zh": "S4 困难 5-10：佑妲",
+      "fr": "S4 Difficile 5-10 : Iota",
+      "es": "S4 Difícil 5-10: Iota"
     },
     "content": {
-      "en": ["New Origin Story guide for S4 Hard 3-10 : Irregular Queen."],
-      "jp": ["S4「ハード」3-10の新しいオリジンストーリーガイド：イレギュラークイーン。"],
-      "kr": ["S4 ‘하드’ 3-10 구간의 새로운 오리진 스토리 가이드: 이레귤러 퀸."],
-      "zh": ["S4 困难 3-10 的新起源剧情指南：异型怪女王。"],
-      "fr": ["Nouveau guide de l'Histoire d'origine pour S4 Difficile 3-10 : Reine irrégulière."],
-      "es": ["Nueva guía de la Historia de Origen para S4 Difícil 3-10: Reina Irregular."]
+      "en": ["New Origin Story guide for S4 Hard 5-10 : Iota."],
+      "jp": ["S4「ハード」5-10の新しいオリジンストーリーガイド：イオータ。"],
+      "kr": ["S4 ‘하드’ 5-10 구간의 새로운 오리진 스토리 가이드: 요타."],
+      "zh": ["S4 困难 5-10 的新起源剧情指南：佑妲。"],
+      "fr": ["Nouveau guide de l'Histoire d'origine pour S4 Difficile 5-10 : Iota."],
+      "es": ["Nueva guía de la Historia de Origen para S4 Difícil 5-10: Iota."]
     },
     "link": {
       "kind": "guide",
-      "href": "/guides/adventure/S4-3-10"
+      "href": "/guides/adventure/S4-5-10"
     }
   },
   {
@@ -50,28 +50,28 @@
     }
   },
   {
-    "id": "700aea50",
+    "id": "383d457b",
     "date": "2026-12-22",
     "type": "guide",
     "title": {
-      "en": "S4 Hard 5-10 : Iota",
-      "jp": "S4 ハード 5-10：イオータ",
-      "kr": "S4 하드 5-10 : 요타",
-      "zh": "S4 困难 5-10：佑妲",
-      "fr": "S4 Difficile 5-10 : Iota",
-      "es": "S4 Difícil 5-10: Iota"
+      "en": "S4 Hard 3-10 : Irregular Queen",
+      "jp": "S4 ハード 3-10：イレギュラークイーン",
+      "kr": "S4 하드 3-10 : 이레귤러 퀸",
+      "zh": "S4 困难 3-10：异型怪女王",
+      "fr": "S4 Difficile 3-10 : Reine irrégulière",
+      "es": "S4 Difícil 3-10: Reina Irregular"
     },
     "content": {
-      "en": ["New Origin Story guide for S4 Hard 5-10 : Iota."],
-      "jp": ["S4「ハード」5-10の新しいオリジンストーリーガイド：イオータ。"],
-      "kr": ["S4 ‘하드’ 5-10 구간의 새로운 오리진 스토리 가이드: 요타."],
-      "zh": ["S4 困难 5-10 的新起源剧情指南：佑妲。"],
-      "fr": ["Nouveau guide de l'Histoire d'origine pour S4 Difficile 5-10 : Iota."],
-      "es": ["Nueva guía de la Historia de Origen para S4 Difícil 5-10: Iota."]
+      "en": ["New Origin Story guide for S4 Hard 3-10 : Irregular Queen."],
+      "jp": ["S4「ハード」3-10の新しいオリジンストーリーガイド：イレギュラークイーン。"],
+      "kr": ["S4 ‘하드’ 3-10 구간의 새로운 오리진 스토리 가이드: 이레귤러 퀸."],
+      "zh": ["S4 困难 3-10 的新起源剧情指南：异型怪女王。"],
+      "fr": ["Nouveau guide de l'Histoire d'origine pour S4 Difficile 3-10 : Reine irrégulière."],
+      "es": ["Nueva guía de la Historia de Origen para S4 Difícil 3-10: Reina Irregular."]
     },
     "link": {
       "kind": "guide",
-      "href": "/guides/adventure/S4-5-10"
+      "href": "/guides/adventure/S4-3-10"
     }
   },
   {
