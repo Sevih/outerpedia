@@ -30,7 +30,7 @@
         "fr": "Burn",
         "es": "Quemadura"
       },
-      "icon": "IG_Buff_detonate",
+      "icon": "SC_Buff_detonate",
       "slots": [["Maxie"], ["Roxie"], ["Akari"], ["Vlada"]],
       "geasActive": {
         "bonus": ["107", "85", "50"],
