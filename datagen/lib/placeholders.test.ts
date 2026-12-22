@@ -26,6 +26,13 @@ describe('fillSkillPlaceholders', () => {
     expect(fillSkillPlaceholders('[buff_c_x] [BUFF_T_x]', varsOf)).toBe('70% 2');
   });
 
+  it('« ] » oublié par le jeu : la valeur est remplie, la suite du texte reste', () => {
+    expect(fillSkillPlaceholders('<c>[Buff_C_x</c>を超えない。[Buff_T_x]ターン', varsOf)).toBe(
+      '<c>70%</c>を超えない。2ターン',
+    );
+    expect(fillSkillPlaceholders('[Buff_T_x個</c>解除', varsOf)).toBe('2個</c>解除');
+  });
+
   it('valeur absente → ?', () => {
     expect(fillSkillPlaceholders('[Buff_V_inconnu]', varsOf)).toBe('?');
   });

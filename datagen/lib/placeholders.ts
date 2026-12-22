@@ -86,8 +86,13 @@ export function fillValuePlaceholders(template: string, v: BuffValues, color: bo
 // `[Buff_V_…]`. L'id garde sa casse écrite : les `vars` sont indexées sous
 // la même (aucun repli de casse sur l'id).
 
-/** Motif d'un placeholder de compétence : lettre (c/v/t) + id du buff. */
-const SKILL_PLACEHOLDER = /\[buff_([cvt])_(.+?)\]/gi;
+/**
+ * Motif d'un placeholder de compétence : lettre (c/v/t) + id du buff. Le « ] » est
+ * facultatif : le jeu l'oublie dans deux textes japonais de boss (110741, 125263),
+ * et l'exiger avalait tout jusqu'au crochet suivant. L'id se limite donc aux
+ * caractères qu'emploient les `BuffID` (lettres, chiffres, `_`, `%`, `-`).
+ */
+const SKILL_PLACEHOLDER = /\[buff_([cvt])_([\w%-]+)\]?/gi;
 
 /**
  * Remplit les `[Buff_C/V/T_<id>]` d'un texte avec les valeurs que `varsOf`
