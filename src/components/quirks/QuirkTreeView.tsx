@@ -16,6 +16,7 @@
  * suivent le palier). Tous les arbres partagent un cadre commun au ratio 2:1.
  */
 import { useMemo, useState } from 'react';
+import { gameOneLine } from '@/components/ui/GameText';
 import { img } from '@/lib/images';
 import type { QuirkLevel } from '@contracts';
 
@@ -134,7 +135,7 @@ function layout(tree: LocalTree, frame: Frame): { placed: Placed[]; aspect: numb
   };
 }
 
-const strip = (s: string): string => s.replace(/<[^>]+>/g, '');
+const strip = (s: string): string => gameOneLine(s.replace(/<[^>]+>/g, ''));
 
 export function QuirkTreeView({
   tree,

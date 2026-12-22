@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Route } from 'next';
+import { gameOneLine } from '@/components/ui/GameText';
 import { img } from '@/lib/images';
 import { InlineTooltip } from './InlineTooltip';
 
@@ -40,6 +41,7 @@ export function ItemInline({
   /** Couleur du libellé (grade de l'item pour l'équipement). */
   color?: string;
 }) {
+  const name = gameOneLine(item.name);
   const body = (
     <span className={`${color} inline-flex items-center gap-1 align-middle`}>
       <span className="relative inline-block shrink-0" style={{ width: size, height: size }}>
@@ -54,7 +56,7 @@ export function ItemInline({
         {item.iconSrc && (
           <img
             src={item.iconSrc}
-            alt={iconOnly ? item.name : ''}
+            alt={iconOnly ? name : ''}
             aria-hidden={!iconOnly || undefined}
             width={size}
             height={size}
@@ -62,7 +64,7 @@ export function ItemInline({
           />
         )}
       </span>
-      {!iconOnly && <span className="underline">{item.name}</span>}
+      {!iconOnly && <span className="underline">{name}</span>}
     </span>
   );
   const inner = href ? (
@@ -80,7 +82,7 @@ export function ItemInline({
         tooltip ?? (
           <div className="flex max-w-64 flex-col gap-1">
             {/* Tooltip sur surface sombre (thème unique) : tokens contenu. */}
-            <span className="text-content-strong text-sm font-bold">{item.name}</span>
+            <span className="text-content-strong text-sm font-bold">{name}</span>
             {item.desc && <p className="text-content text-xs whitespace-pre-line">{item.desc}</p>}
           </div>
         )

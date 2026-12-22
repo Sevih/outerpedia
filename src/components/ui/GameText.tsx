@@ -75,6 +75,9 @@ export function renderGameColors(
  */
 export const gameLineBreaks = (text: string) => text.replace(/\\n/g, '\n');
 
+/** Le même texte sur UNE ligne (nom d'objet, infobulle) : une espace par `\n` littéral. */
+export const gameOneLine = (text: string) => text.replace(/\\n/g, ' ');
+
 /**
  * Paragraphe de texte du jeu : couleurs rendues + `\n` LITTÉRAUX des tables
  * convertis en vrais sauts de ligne (affichés par `whitespace-pre-line`).
