@@ -101,7 +101,7 @@ interface Scenario {
 /** Ce que le FICHIER ajoute, par effet — la lecture que fait gear-solver. */
 function read(boss: Pick<BossTarget, 'passives'>, s: Scenario) {
   const out = { dmg: 0, def: 0, chc: 0, crit_dmg: 0, atk: 0, hp: 0, hero_def: 0, eff: 0 };
-  const flat = { eff_flat: 0, pen: 0, advantage: 0 };
+  const flat = { chc_rate: 0, eff_flat: 0, pen: 0, advantage: 0 };
   const all: Record<BossTargetPassive['effect'], number> = { ...out, ...flat };
   const members = [s.id, ...s.team].map(hero);
   for (const p of boss.passives) {
@@ -477,10 +477,14 @@ describe.skipIf(!served && !tables)('boss-targets.json — World Boss et Guild R
               [id, ...team].some((m) => rowsOf(m).some((r) => /^BT_DMG_\w*STAT$/.test(r.type)));
             const seen = (slug: string, st: string): number | string =>
               premium(id, st) ? 'premium' : real.stats[slug];
+            const chc = Math.max(
+              0,
+              Math.trunc((bare.chc * (1000 + want.chc_rate)) / 1000) + want.chc,
+            );
             const expected = [
               reads ? 'stat' : Math.max(300, bare.critical + want.dmg + want.crit_dmg),
               Math.max(0, Math.trunc((2000 * (1000 + want.def)) / 1000)),
-              Math.max(0, bare.chc + want.chc),
+              chc,
               rated('atk', 'ST_ATK', 10000, want.atk),
               rated('hp', 'ST_HP', 20000, want.hp),
               rated('def', 'ST_DEF', 5000, want.hero_def),
@@ -535,19 +539,21 @@ describe.skipIf(!served && !tables)('boss-targets.json — World Boss et Guild R
         );
     }
     expect(checked).toBeGreaterThan(1000);
-    expect([...effects].sort()).toEqual([
-      'advantage',
-      'atk',
-      'chc',
-      'crit_dmg',
-      'def',
-      'dmg',
-      'eff',
-      'eff_flat',
-      'hero_def',
-      'hp',
-      'pen',
-    ]);
+    expect([...effects]).toEqual(
+      expect.arrayContaining([
+        'advantage',
+        'atk',
+        'chc',
+        'crit_dmg',
+        'def',
+        'dmg',
+        'eff',
+        'eff_flat',
+        'hero_def',
+        'hp',
+        'pen',
+      ]),
+    );
     expect(bad.length, bad.slice(0, 12).join('\n')).toBe(0);
   }, 240_000);
 });

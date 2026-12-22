@@ -47,6 +47,7 @@
  *       `dmg`      ‰ ajoutés au taux de dégâts (positif = le héros tape plus fort) ;
  *       `def`      ‰ sur la DEF du boss ;
  *       `chc`      ‰ ajoutés au taux critique du héros ;
+ *       `chc_rate` ‰ DU taux critique du héros (−1000 = plus aucun critique) ;
  *       `crit_dmg` ‰ ajoutés au taux d'un coup CRITIQUE seulement ;
  *       `atk`, `hp`, `hero_def`, `eff` ‰ de la stat du héros ; `eff_flat` : points,
  *                  ajoutés à la fiche avant les taux ;
@@ -105,6 +106,7 @@ export interface BossTargetPassive {
     | 'dmg'
     | 'def'
     | 'chc'
+    | 'chc_rate'
     | 'crit_dmg'
     | 'atk'
     | 'hp'
@@ -226,6 +228,7 @@ const HERO_RATES: Record<string, BossTargetPassive['effect']> = {
   ST_HP: 'hp',
   ST_DEF: 'hero_def',
   ST_BUFF_CHANCE: 'eff',
+  ST_CRITICAL_RATE: 'chc_rate',
 };
 const classOf = (value: number | undefined): string | undefined =>
   Object.keys(CLASS_ENUM).find((c) => CLASS_ENUM[c] === value);
