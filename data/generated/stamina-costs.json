@@ -1,5 +1,5 @@
 {
-  "resVersion": "1.11.802",
+  "resVersion": "1.11.902",
   "specialRequest": {
     "DM_RAID_1": {
       "1": 8,
@@ -79,7 +79,7 @@
     "4": {
       "stamina": 8,
       "dailyLimit": 5,
-      "episodes": [1, 2, 3, 4]
+      "episodes": [1, 2, 3, 4, 5]
     }
   }
 }

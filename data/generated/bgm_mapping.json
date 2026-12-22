@@ -165,8 +165,8 @@
   {
     "file": "Event_00007",
     "name": "Event - Holidays",
-    "size": 1.32,
-    "duration": 57.6,
+    "size": 1.71,
+    "duration": 74.6,
     "name_jp": "Event - Christmas",
     "name_kr": "Event - Christmas",
     "name_zh": "Event - Christmas"
@@ -243,8 +243,8 @@
   {
     "file": "Event_00018",
     "name": "Event - Midwinter",
-    "size": 1.06,
-    "duration": 46.2
+    "size": 1.73,
+    "duration": 75.7
   },
   {
     "file": "Event_00019",

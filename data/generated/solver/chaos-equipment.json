@@ -19,7 +19,7 @@
     },
     "300003": {
       "grade": "IG_UNIQUE",
-      "slots": ["30000", "30100", "30200"],
+      "slots": ["32000", "32000", "32000"],
       "canSell": true,
       "sellPrice": 20000,
       "canDissolve": true,
@@ -70,27 +70,6 @@
     }
   },
   "reactorGroups": {
-    "30000": [
-      {
-        "id": "300000",
-        "grade": 6,
-        "weight": 10000
-      }
-    ],
-    "30100": [
-      {
-        "id": "301000",
-        "grade": 7,
-        "weight": 10000
-      }
-    ],
-    "30200": [
-      {
-        "id": "302000",
-        "grade": 4,
-        "weight": 10000
-      }
-    ],
     "30300": [
       {
         "id": "303000",
@@ -1629,7 +1608,7 @@
     "310005": {
       "grade": "IG_UNIQUE",
       "classLimit": "CCT_ATTACKER",
-      "group": "33500",
+      "group": "33000",
       "canSell": true,
       "sellPrice": 20000,
       "canDissolve": true,

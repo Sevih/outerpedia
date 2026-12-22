@@ -1541,6 +1541,7 @@
       "BT_STAT|ST_ATK",
       "BT_STAT|ST_BUFF_CHANCE",
       "BT_STAT|ST_COUNTER_RATE",
+      "BT_STAT|ST_PIERCE_POWER_RATE",
       "TOWER_ADMINISTRATOR"
     ],
     "debuff": ["BT_DOT_LIGHTNING", "BT_STUN"],
@@ -1555,6 +1556,7 @@
           "BT_STAT|ST_ATK",
           "BT_STAT|ST_BUFF_CHANCE",
           "BT_STAT|ST_COUNTER_RATE",
+          "BT_STAT|ST_PIERCE_POWER_RATE",
           "TOWER_ADMINISTRATOR"
         ],
         "debuff": ["BT_DOT_LIGHTNING"]

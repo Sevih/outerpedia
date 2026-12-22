@@ -9723,12 +9723,12 @@
       "es": "Equipo Exclusivo de Demiurge Astei"
     },
     "desc": {
-      "en": "When using <color=#28d9ed>Sanctuary for All</color>, increases the duration of <color=#28d9ed>Doll Garden's Caretaker</color> by [Turn] turn(s)",
+      "en": "After using <color=#28d9ed>Sanctuary for All</color>, grants the caster <color=#28d9ed>Doll Garden's Caretaker</color> for [Turn] turn.",
       "jp": "<color=#28d9ed>【万物にありては安息】</color>使用時、\\n<color=#28d9ed>【箱庭の主】</color>を[+Turn]ターンの間付与する。",
       "kr": "<color=#28d9ed>만물에게 안식을</color> 사용 시 <color=#28d9ed>모형 정원의 관리자</color> [+Turn]턴",
-      "zh": "使用赋予<color=#28d9ed>万物安息</color>时，<color=#28d9ed>模型庄园的管理者</color>[+Turn]回合",
-      "fr": "Si vous utilisez <color=#28d9ed>Sanctuary for All</color>, accroît la durée de <color=#28d9ed>Le gardien de Doll Garden</color> par [tour] tour(s)",
-      "es": "Al usar <color=#28d9ed>Santuario para Todos</color>, sube la duración de <color=#28d9ed>Cuidadora del Jardín de Muñecas</color> en [turno] turno(s)"
+      "zh": "使用<color=#28d9ed>赋予万物安息</color>时，<color=#28d9ed>模型庄园的管理者</color>[+Turn]回合",
+      "fr": "Lors de l'utilisation de <color=#28d9ed>Sanctuary durant All</color>, obtient <color=#28d9ed>gardien de jardin de poupées</color> pendant [Turn] tour(s)",
+      "es": "Al usar <color=#28d9ed>Santuario para Todos</color>, otorga <color=#28d9ed>Cuid. de Jardín de Muñecas</color> durante [Turn] turno(s)"
     },
     "values": [
       {
@@ -9873,11 +9873,11 @@
       "es": "Equipo Exclusivo del Demiurge Drakhan"
     },
     "desc": {
-      "en": "When <color=#28d9ed>Dragon Ruler's Breath</color> critical hits an enemy, Heals Health of all allies by [Value]",
+      "en": "When <color=#28d9ed>Dragon Ruler's Breath</color> lands a critical hit, restores [Value] of each ally's Max Health.",
       "jp": "<color=#28d9ed>【竜王の息吹】</color>で会心ダメージを与えた場合、味方全体のHP [+Value]回復",
       "kr": "<color=#28d9ed>용왕의 숨결</color>로 치명 공격 시 아군 전체의 체력 [+Value]",
-      "zh": "使用<color=#28d9ed>龙王吐息击杀敌人</color>时，使全体友军的生命值[+Value]",
-      "fr": "lorsque <color=#28d9ed>Dragon Ruler's Breath</color> critical hits an ennemi, Heals PV of les alliés by [Value]",
+      "zh": "使用<color=#28d9ed>龙王吐息</color>暴击时，为全体友军恢复生命值[+Value]",
+      "fr": "Lorsque <color=#28d9ed>Le souffle du chef du dragon.</color> inflige un coup critique, restaure les PV de tous les alliés de [Value]",
       "es": "Cuando <color=#28d9ed>Aliento del Rey Dragón</color> acierta crítico, sana Vida de aliados en [Value]"
     },
     "values": [
@@ -16397,12 +16397,12 @@
       "es": "Equipo exclusivo de Luna, Novia Navideña"
     },
     "desc": {
-      "en": "Increases Priority by [+Value] when hit (Activated once every 4 turns).",
-      "jp": "被撃時、自分の行動ゲージ[+Value]（4ターンに1回発動）。",
+      "en": "Increases Priority by [+Value] when hit (Activates only once every 4 turns).",
+      "jp": "被弾時、行動ゲージ[+Value]（4ターンに1回のみ発動）",
       "kr": "피격 시 행동 게이지 [+Value] (4턴에 1회만 발동)",
       "zh": "受到攻击时，自身行动值[+Value]（每4回合仅触发1次）。",
-      "fr": "En cas de coup reçu, jauge de priorité [+Value] (se déclenche 1 fois tous les 4 tours).",
-      "es": "Al recibir un golpe, Prioridad [+Value] (se activa 1 vez cada 4 turnos)."
+      "fr": "Lorsqu'elle subit un coup, jauge de priorité [+Value] (1 déclenchement maximum tous les 4 tours).",
+      "es": "Al recibir un golpe, Prioridad [+Value] (solo se activa 1 vez cada 4 turnos)."
     },
     "values": [
       {

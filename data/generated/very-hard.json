@@ -32,23 +32,23 @@
         {
           "buff": "very_hard_ep1_dmg_up1",
           "desc": {
-            "en": "Boss Damage Dealt <color=#2c6bb7>+300%</color>",
-            "jp": "ボスの与ダメージ <color=#2c6bb7>+300%</color>",
-            "kr": "보스 피해 증가 <color=#2c6bb7>+300%</color>",
-            "zh": "首领造成的伤害 <color=#2c6bb7>+300%</color>",
-            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+300%</color>",
-            "es": "Daño infligido por el jefe <color=#2c6bb7>+300%</color>"
+            "en": "Boss Damage Dealt <color=#2c6bb7>+150%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+150%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+150%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+150%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+150%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+150%</color>"
           }
         },
         {
           "buff": "very_hard_ep1_dmg_down1",
           "desc": {
-            "en": "Boss Damage Reduction <color=#2c6bb7>+300%</color>",
-            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+300%</color>",
-            "kr": "보스 피해 감소 <color=#2c6bb7>+300%</color>",
-            "zh": "首领伤害减免 <color=#2c6bb7>+300%</color>",
-            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+300%</color>",
-            "es": "Reducción de daño del jefe <color=#2c6bb7>+300%</color>"
+            "en": "Boss Damage Reduction <color=#2c6bb7>+150%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+150%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+150%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+150%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+150%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+150%</color>"
           }
         },
         {
@@ -106,23 +106,23 @@
         {
           "buff": "very_hard_ep1_dmg_up2",
           "desc": {
-            "en": "Boss Damage Dealt <color=#2c6bb7>+310%</color>",
-            "jp": "ボスの与ダメージ <color=#2c6bb7>+310%</color>",
-            "kr": "보스 피해 증가 <color=#2c6bb7>+310%</color>",
-            "zh": "首领造成的伤害 <color=#2c6bb7>+310%</color>",
-            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+310%</color>",
-            "es": "Daño infligido por el jefe <color=#2c6bb7>+310%</color>"
+            "en": "Boss Damage Dealt <color=#2c6bb7>+200%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+200%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+200%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+200%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+200%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+200%</color>"
           }
         },
         {
           "buff": "very_hard_ep1_dmg_down2",
           "desc": {
-            "en": "Boss Damage Reduction <color=#2c6bb7>+310%</color>",
-            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+310%</color>",
-            "kr": "보스 피해 감소 <color=#2c6bb7>+310%</color>",
-            "zh": "首领伤害减免 <color=#2c6bb7>+310%</color>",
-            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+310%</color>",
-            "es": "Reducción de daño del jefe <color=#2c6bb7>+310%</color>"
+            "en": "Boss Damage Reduction <color=#2c6bb7>+200%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+200%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+200%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+200%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+200%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+200%</color>"
           }
         },
         {
@@ -180,23 +180,23 @@
         {
           "buff": "very_hard_ep1_dmg_up3",
           "desc": {
-            "en": "Boss Damage Dealt <color=#2c6bb7>+320%</color>",
-            "jp": "ボスの与ダメージ <color=#2c6bb7>+320%</color>",
-            "kr": "보스 피해 증가 <color=#2c6bb7>+320%</color>",
-            "zh": "首领造成的伤害 <color=#2c6bb7>+320%</color>",
-            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+320%</color>",
-            "es": "Daño infligido por el jefe <color=#2c6bb7>+320%</color>"
+            "en": "Boss Damage Dealt <color=#2c6bb7>+250%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+250%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+250%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+250%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+250%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+250%</color>"
           }
         },
         {
           "buff": "very_hard_ep1_dmg_down3",
           "desc": {
-            "en": "Boss Damage Reduction <color=#2c6bb7>+320%</color>",
-            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+320%</color>",
-            "kr": "보스 피해 감소 <color=#2c6bb7>+320%</color>",
-            "zh": "首领伤害减免 <color=#2c6bb7>+320%</color>",
-            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+320%</color>",
-            "es": "Reducción de daño del jefe <color=#2c6bb7>+320%</color>"
+            "en": "Boss Damage Reduction <color=#2c6bb7>+250%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+250%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+250%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+250%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+250%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+250%</color>"
           }
         },
         {
@@ -254,23 +254,23 @@
         {
           "buff": "very_hard_ep1_dmg_up4",
           "desc": {
-            "en": "Boss Damage Dealt <color=#2c6bb7>+330%</color>",
-            "jp": "ボスの与ダメージ <color=#2c6bb7>+330%</color>",
-            "kr": "보스 피해 증가 <color=#2c6bb7>+330%</color>",
-            "zh": "首领造成的伤害 <color=#2c6bb7>+330%</color>",
-            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+330%</color>",
-            "es": "Daño infligido por el jefe <color=#2c6bb7>+330%</color>"
+            "en": "Boss Damage Dealt <color=#2c6bb7>+300%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+300%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+300%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+300%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+300%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+300%</color>"
           }
         },
         {
           "buff": "very_hard_ep1_dmg_down4",
           "desc": {
-            "en": "Boss Damage Reduction <color=#2c6bb7>+330%</color>",
-            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+330%</color>",
-            "kr": "보스 피해 감소 <color=#2c6bb7>+330%</color>",
-            "zh": "首领伤害减免 <color=#2c6bb7>+330%</color>",
-            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+330%</color>",
-            "es": "Reducción de daño del jefe <color=#2c6bb7>+330%</color>"
+            "en": "Boss Damage Reduction <color=#2c6bb7>+300%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+300%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+300%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+300%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+300%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+300%</color>"
           }
         },
         {
@@ -328,23 +328,23 @@
         {
           "buff": "very_hard_ep1_dmg_up5",
           "desc": {
-            "en": "Boss Damage Dealt <color=#2c6bb7>+340%</color>",
-            "jp": "ボスの与ダメージ <color=#2c6bb7>+340%</color>",
-            "kr": "보스 피해 증가 <color=#2c6bb7>+340%</color>",
-            "zh": "首领造成的伤害 <color=#2c6bb7>+340%</color>",
-            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+340%</color>",
-            "es": "Daño infligido por el jefe <color=#2c6bb7>+340%</color>"
+            "en": "Boss Damage Dealt <color=#2c6bb7>+330%</color>",
+            "jp": "ボスの与ダメージ <color=#2c6bb7>+330%</color>",
+            "kr": "보스 피해 증가 <color=#2c6bb7>+330%</color>",
+            "zh": "首领造成的伤害 <color=#2c6bb7>+330%</color>",
+            "fr": "Dégâts infligés par le boss <color=#2c6bb7>+330%</color>",
+            "es": "Daño infligido por el jefe <color=#2c6bb7>+330%</color>"
           }
         },
         {
           "buff": "very_hard_ep1_dmg_down5",
           "desc": {
-            "en": "Boss Damage Reduction <color=#2c6bb7>+340%</color>",
-            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+340%</color>",
-            "kr": "보스 피해 감소 <color=#2c6bb7>+340%</color>",
-            "zh": "首领伤害减免 <color=#2c6bb7>+340%</color>",
-            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+340%</color>",
-            "es": "Reducción de daño del jefe <color=#2c6bb7>+340%</color>"
+            "en": "Boss Damage Reduction <color=#2c6bb7>+330%</color>",
+            "jp": "ボスの被ダメージ軽減 <color=#2c6bb7>+330%</color>",
+            "kr": "보스 피해 감소 <color=#2c6bb7>+330%</color>",
+            "zh": "首领伤害减免 <color=#2c6bb7>+330%</color>",
+            "fr": "Réduction des dégâts du boss <color=#2c6bb7>+330%</color>",
+            "es": "Reducción de daño del jefe <color=#2c6bb7>+330%</color>"
           }
         },
         {
@@ -848,8 +848,8 @@
       "type": "BT_STAT",
       "stat": "dmg_reduce",
       "applying": "add",
-      "value": 3000,
-      "display": "+300%",
+      "value": 1500,
+      "display": "+150%",
       "irremovable": true
     },
     "very_hard_ep1_dmg_down10": {
@@ -864,32 +864,32 @@
       "type": "BT_STAT",
       "stat": "dmg_reduce",
       "applying": "add",
-      "value": 3100,
-      "display": "+310%",
+      "value": 2000,
+      "display": "+200%",
       "irremovable": true
     },
     "very_hard_ep1_dmg_down3": {
       "type": "BT_STAT",
       "stat": "dmg_reduce",
       "applying": "add",
-      "value": 3200,
-      "display": "+320%",
+      "value": 2500,
+      "display": "+250%",
       "irremovable": true
     },
     "very_hard_ep1_dmg_down4": {
       "type": "BT_STAT",
       "stat": "dmg_reduce",
       "applying": "add",
-      "value": 3300,
-      "display": "+330%",
+      "value": 3000,
+      "display": "+300%",
       "irremovable": true
     },
     "very_hard_ep1_dmg_down5": {
       "type": "BT_STAT",
       "stat": "dmg_reduce",
       "applying": "add",
-      "value": 3400,
-      "display": "+340%",
+      "value": 3300,
+      "display": "+330%",
       "irremovable": true
     },
     "very_hard_ep1_dmg_down6": {
@@ -928,8 +928,8 @@
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
-      "value": 3000,
-      "display": "+300%",
+      "value": 1500,
+      "display": "+150%",
       "irremovable": true
     },
     "very_hard_ep1_dmg_up10": {
@@ -944,32 +944,32 @@
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
-      "value": 3100,
-      "display": "+310%",
+      "value": 2000,
+      "display": "+200%",
       "irremovable": true
     },
     "very_hard_ep1_dmg_up3": {
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
-      "value": 3200,
-      "display": "+320%",
+      "value": 2500,
+      "display": "+250%",
       "irremovable": true
     },
     "very_hard_ep1_dmg_up4": {
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
-      "value": 3300,
-      "display": "+330%",
+      "value": 3000,
+      "display": "+300%",
       "irremovable": true
     },
     "very_hard_ep1_dmg_up5": {
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
-      "value": 3400,
-      "display": "+340%",
+      "value": 3300,
+      "display": "+330%",
       "irremovable": true
     },
     "very_hard_ep1_dmg_up6": {

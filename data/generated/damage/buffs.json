@@ -1,5 +1,5 @@
 {
-  "resVersion": "1.11.802",
+  "resVersion": "1.11.902",
   "buffs": {
     "1": [
       {
@@ -70424,6 +70424,73 @@
         "additiveAttack": true
       }
     ],
+    "4500352_4_1": [
+      {
+        "level": 1,
+        "type": "BT_DMG_REDUCE_FINAL",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 600,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "conditionType": "CASTER_HPRATE_OVER",
+        "conditionValue": 500,
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "4500352_4_2_1": [
+      {
+        "level": 1,
+        "type": "BT_DOT_BLEED",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 725,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 2,
+        "turnDuration": 4,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 1003
+      }
+    ],
+    "4500352_4_2_2": [
+      {
+        "level": 1,
+        "type": "BT_DOT_BLEED",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_ATK",
+        "applyingType": "OAT_RATE",
+        "value": 725,
+        "callerSkillType": "SKT_ALL",
+        "createType": "SKILL_FINISH",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 104,
+        "turnDuration": 4,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 1003
+      }
+    ],
     "50042_2_1": [
       {
         "level": 1,
@@ -78403,7 +78470,9 @@
         "createType": "SKILL_FINISH",
         "turnDuration": -1,
         "isTypeOverlap": true,
-        "additiveAttack": true
+        "additiveAttack": true,
+        "isEquip": true,
+        "isEquipBuff": true
       }
     ],
     "BID_CEQUIP_2000125_ADD": [
@@ -85266,10 +85335,11 @@
         "conditionType": "CASTER_DAMAGED",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 28
+        "tooltipId": 2028
       }
     ],
     "BID_CHAOS_MODULE_PRIEST_02_10": [
@@ -85288,10 +85358,11 @@
         "conditionType": "CASTER_DAMAGED",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 28
+        "tooltipId": 2028
       }
     ],
     "BID_CHAOS_MODULE_PRIEST_02_2": [
@@ -85310,10 +85381,11 @@
         "conditionType": "CASTER_DAMAGED",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 28
+        "tooltipId": 2028
       }
     ],
     "BID_CHAOS_MODULE_PRIEST_02_3": [
@@ -85332,10 +85404,11 @@
         "conditionType": "CASTER_DAMAGED",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 28
+        "tooltipId": 2028
       }
     ],
     "BID_CHAOS_MODULE_PRIEST_02_4": [
@@ -85354,10 +85427,11 @@
         "conditionType": "CASTER_DAMAGED",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 28
+        "tooltipId": 2028
       }
     ],
     "BID_CHAOS_MODULE_PRIEST_02_5": [
@@ -85376,10 +85450,11 @@
         "conditionType": "CASTER_DAMAGED",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 28
+        "tooltipId": 2028
       }
     ],
     "BID_CHAOS_MODULE_PRIEST_02_6": [
@@ -85398,10 +85473,11 @@
         "conditionType": "CASTER_DAMAGED",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 28
+        "tooltipId": 2028
       }
     ],
     "BID_CHAOS_MODULE_PRIEST_02_7": [
@@ -85420,10 +85496,11 @@
         "conditionType": "CASTER_DAMAGED",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 28
+        "tooltipId": 2028
       }
     ],
     "BID_CHAOS_MODULE_PRIEST_02_8": [
@@ -85442,10 +85519,11 @@
         "conditionType": "CASTER_DAMAGED",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 28
+        "tooltipId": 2028
       }
     ],
     "BID_CHAOS_MODULE_PRIEST_02_9": [
@@ -85464,10 +85542,11 @@
         "conditionType": "CASTER_DAMAGED",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "isTypeOverlap": true,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
-        "tooltipId": 28
+        "tooltipId": 2028
       }
     ],
     "BID_CHAOS_MODULE_PRIEST_03": [
@@ -118848,7 +118927,6 @@
         "createRate": 1000,
         "stackCount": 1,
         "buffDebuffType": "NEUTRAL",
-        "value": 500,
         "callerSkillType": "SKT_SECOND",
         "createType": "SKILL_FINISH_IMMEDIATELY",
         "removeType": "IMMEDIATELY",
@@ -118963,7 +119041,7 @@
         "stackCount": 1,
         "buffDebuffType": "BUFF",
         "applyingType": "OAT_RATE",
-        "value": -500,
+        "value": -1000,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "conditionType": "TARGET_CLASS",
@@ -118971,30 +119049,6 @@
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true
-      }
-    ],
-    "chaoos_ksai_4_5": [
-      {
-        "level": 1,
-        "type": "BT_DOT_BLEED",
-        "targetType": "ENEMY_TEAM",
-        "createRate": 1000,
-        "stackCount": 1,
-        "buffDebuffType": "DEBUFF",
-        "stat": "ST_ATK",
-        "applyingType": "OAT_RATE",
-        "value": 725,
-        "callerSkillType": "SKT_ALL",
-        "createType": "ON_TURN_END_DEFENDER",
-        "conditionType": "TARGET_ELEMENT",
-        "conditionValue": 3,
-        "turnDuration": 3,
-        "removeType": "ON_TURN_END",
-        "isIdOverlap": true,
-        "isTypeOverlap": true,
-        "additiveAttack": true,
-        "removeOnCasterDie": true,
-        "tooltipId": 3
       }
     ],
     "chaos_lift_buff_chance_1": [
@@ -119025,7 +119079,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_BUFF_CHANCE",
         "applyingType": "OAT_RATE",
-        "value": 200,
+        "value": 190,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119187,7 +119241,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_REDUCE_RATE",
         "applyingType": "OAT_ADD",
-        "value": 3000,
+        "value": 2000,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119223,7 +119277,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_REDUCE_RATE",
         "applyingType": "OAT_ADD",
-        "value": 3300,
+        "value": 2500,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119241,7 +119295,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_REDUCE_RATE",
         "applyingType": "OAT_ADD",
-        "value": 3600,
+        "value": 3000,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119331,7 +119385,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_REDUCE_RATE",
         "applyingType": "OAT_ADD",
-        "value": 5200,
+        "value": 5100,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119367,7 +119421,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 2000,
+        "value": 1500,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119403,7 +119457,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 2200,
+        "value": 2000,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119421,7 +119475,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 2400,
+        "value": 2500,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119439,7 +119493,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 2600,
+        "value": 3000,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119457,7 +119511,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 2800,
+        "value": 3200,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119475,7 +119529,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 3000,
+        "value": 3500,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119493,7 +119547,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 3200,
+        "value": 3600,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119511,7 +119565,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 3400,
+        "value": 3700,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119529,7 +119583,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 3700,
+        "value": 3800,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119565,7 +119619,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_BUFF_RESIST",
         "applyingType": "OAT_RATE",
-        "value": 200,
+        "value": 190,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119717,22 +119771,6 @@
         "additiveAttack": true
       }
     ],
-    "chaos_random_action_enhance": [
-      {
-        "level": 1,
-        "type": "BT_ACTION_GAUGE_ENHANCE",
-        "targetType": "ME",
-        "createRate": 1000,
-        "stackCount": 1,
-        "buffDebuffType": "BUFF",
-        "applyingType": "OAT_RATE",
-        "value": 100,
-        "callerSkillType": "SKT_ALL",
-        "createType": "PASSIVE",
-        "turnDuration": -1,
-        "additiveAttack": true
-      }
-    ],
     "chaos_random_action_gauge": [
       {
         "level": 1,
@@ -119742,7 +119780,7 @@
         "stackCount": 1,
         "buffDebuffType": "BUFF",
         "applyingType": "OAT_RATE",
-        "value": 300,
+        "value": 100,
         "callerSkillType": "SKT_ULTIMATE,SKT_SECOND",
         "createType": "SKILL_FINISH",
         "removeType": "IMMEDIATELY",
@@ -119901,7 +119939,7 @@
         "stackCount": 1,
         "buffDebuffType": "BUFF",
         "applyingType": "OAT_RATE",
-        "value": 100,
+        "value": 101,
         "callerSkillType": "SKT_RAGE_FINISH1,SKT_RAGE_FINISH2",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -119938,40 +119976,6 @@
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
-        "isTypeOverlap": true,
-        "additiveAttack": true
-      }
-    ],
-    "chaos_random_wg_down": [
-      {
-        "level": 1,
-        "type": "BT_WG_DMG_REDUCE",
-        "targetType": "ME",
-        "createRate": 1000,
-        "stackCount": 1,
-        "buffDebuffType": "BUFF",
-        "applyingType": "OAT_RATE",
-        "value": 100,
-        "callerSkillType": "SKT_ALL",
-        "createType": "PASSIVE",
-        "turnDuration": -1,
-        "isTypeOverlap": true,
-        "additiveAttack": true
-      }
-    ],
-    "chaos_random_wg_heal": [
-      {
-        "level": 1,
-        "type": "BT_WG_HEAL",
-        "targetType": "ME",
-        "createRate": 1000,
-        "stackCount": 1,
-        "buffDebuffType": "BUFF",
-        "applyingType": "OAT_ADD",
-        "value": 2,
-        "callerSkillType": "SKT_ALL",
-        "createType": "ON_TURN",
-        "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
         "additiveAttack": true
       }
@@ -130159,6 +130163,60 @@
         "tooltipId": 1018
       }
     ],
+    "event_monster_buff_538": [
+      {
+        "level": 1,
+        "type": "BT_STAT",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "stat": "ST_SPEED",
+        "applyingType": "OAT_RATE",
+        "value": -300,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_SPAWN",
+        "turnDuration": 3,
+        "removeType": "ON_TURN_END",
+        "additiveAttack": true,
+        "tooltipId": 26
+      }
+    ],
+    "event_monster_buff_539": [
+      {
+        "level": 1,
+        "type": "BT_DMG_TARGET_DEBUFF",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 200,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
+      }
+    ],
+    "event_monster_buff_540": [
+      {
+        "level": 1,
+        "type": "BT_ACTION_GAUGE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 300,
+        "createType": "ON_TURN_END_DEFENDER",
+        "conditionType": "TARGET_HAS_BUFF",
+        "conditionValue": 9999,
+        "turnDuration": 2,
+        "removeType": "IMMEDIATELY",
+        "additiveAttack": true
+      }
+    ],
     "event_monster_buff_55": [
       {
         "level": 1,
@@ -130272,6 +130330,48 @@
         "removeType": "ON_TURN_END",
         "additiveAttack": true,
         "tooltipId": 15
+      }
+    ],
+    "event_monster_buff_580": [
+      {
+        "level": 1,
+        "type": "BT_DOT_CURSE",
+        "targetType": "ENEMY_TEAM",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "DEBUFF",
+        "applyingType": "OAT_RATE",
+        "value": 30,
+        "callerSkillType": "SKT_ALL",
+        "createType": "ON_TURN",
+        "conditionType": "CASTER_HAS_BUFF",
+        "conditionValue": 9998,
+        "turnDuration": 2,
+        "removeType": "ON_TURN_END",
+        "isIdOverlap": true,
+        "isTypeOverlap": true,
+        "additiveAttack": true,
+        "removeOnCasterDie": true,
+        "tooltipId": 2
+      }
+    ],
+    "event_monster_buff_581": [
+      {
+        "level": 1,
+        "type": "BT_DMG_REDUCE",
+        "targetType": "ME",
+        "createRate": 1000,
+        "stackCount": 1,
+        "buffDebuffType": "BUFF",
+        "applyingType": "OAT_RATE",
+        "value": 500,
+        "callerSkillType": "SKT_ALL",
+        "createType": "PASSIVE",
+        "conditionType": "OWNER_HAS_BUFF",
+        "conditionValue": 9998,
+        "turnDuration": -1,
+        "isTypeOverlap": true,
+        "additiveAttack": true
       }
     ],
     "event_monster_buff_84": [
@@ -171891,7 +171991,7 @@
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "conditionType": "TARGET_ELEMENT",
-        "conditionValue": 4,
+        "conditionValue": 3,
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
@@ -171911,7 +172011,7 @@
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "conditionType": "TARGET_ELEMENT",
-        "conditionValue": 3,
+        "conditionValue": 4,
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
@@ -172008,7 +172108,7 @@
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "conditionType": "TARGET_ELEMENT",
-        "conditionValue": 4,
+        "conditionValue": 3,
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
@@ -172028,7 +172128,7 @@
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "conditionType": "TARGET_ELEMENT",
-        "conditionValue": 3,
+        "conditionValue": 4,
         "turnDuration": -1,
         "isTypeOverlap": true,
         "additiveAttack": true,
@@ -173146,7 +173246,7 @@
         "isTypeOverlap": true,
         "additiveAttack": true,
         "removeOnCasterDie": true,
-        "tooltipId": 1005
+        "tooltipId": 5
       }
     ],
     "very_hard_ep1_6_4_3": [
@@ -173689,7 +173789,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_REDUCE_RATE",
         "applyingType": "OAT_ADD",
-        "value": 3000,
+        "value": 1500,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -173725,7 +173825,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_REDUCE_RATE",
         "applyingType": "OAT_ADD",
-        "value": 3100,
+        "value": 2000,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -173743,7 +173843,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_REDUCE_RATE",
         "applyingType": "OAT_ADD",
-        "value": 3200,
+        "value": 2500,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -173761,7 +173861,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_REDUCE_RATE",
         "applyingType": "OAT_ADD",
-        "value": 3300,
+        "value": 3000,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -173779,7 +173879,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_REDUCE_RATE",
         "applyingType": "OAT_ADD",
-        "value": 3400,
+        "value": 3300,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -173869,7 +173969,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 3000,
+        "value": 1500,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -173905,7 +174005,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 3100,
+        "value": 2000,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -173923,7 +174023,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 3200,
+        "value": 2500,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -173941,7 +174041,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 3300,
+        "value": 3000,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -173959,7 +174059,7 @@
         "buffDebuffType": "BUFF",
         "stat": "ST_DMG_BOOST",
         "applyingType": "OAT_ADD",
-        "value": 3400,
+        "value": 3300,
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
@@ -174744,7 +174844,7 @@
     "63": [
       6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 27, 28, 29, 30, 31, 40, 41, 42, 43, 44, 45, 46, 47,
       49, 50, 53, 55, 61, 63, 65, 67, 69, 72, 73, 74, 76, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88,
-      90, 92, 95, 98, 10002, 2000093, 2100093, 2000095, 2000100, 2000110, 40103013
+      90, 92, 95, 98, 2028, 10002, 2000093, 2100093, 2000095, 2000100, 2000110, 40103013
     ],
     "64": [37, 1037, 26, 1026],
     "65": [2000072, 40103045],
@@ -174759,7 +174859,7 @@
     "9996": [
       6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 27, 28, 29, 30, 31, 40, 41, 42, 43, 44, 45, 46, 47,
       49, 50, 53, 55, 61, 63, 65, 67, 69, 72, 73, 74, 76, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88,
-      90, 92, 95, 98, 10002, 2000093, 2100093, 2000095, 2000100, 2000110, 40103013
+      90, 92, 95, 98, 2028, 10002, 2000093, 2100093, 2000095, 2000100, 2000110, 40103013
     ],
     "9997": [
       1, 2, 3, 4, 5, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 32, 33, 34, 35, 36, 37, 38, 39, 48, 51,
@@ -174770,18 +174870,18 @@
       6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 27, 28, 29, 30, 31, 40, 41, 42, 43, 44, 45, 46, 47,
       49, 50, 53, 55, 61, 63, 65, 67, 69, 72, 73, 74, 76, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88,
       90, 92, 95, 98, 105, 106, 998, 999, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014,
-      1015, 1027, 1028, 1029, 1030, 1045, 1069, 1076, 1092, 1095, 1098, 1106, 10001, 10002, 12001,
-      12002, 12003, 12004, 12005, 2000035, 2000052, 2000053, 2000056, 2000059, 2000063, 2000065,
-      2100065, 2000067, 2000072, 2000075, 2000076, 2000090, 2000124, 2100091, 2000092, 2000096,
-      2000129, 2000093, 2100093, 2000094, 2000095, 2100129, 2000100, 2000109, 2000110, 2100111,
-      2000111, 2000114, 2100114, 2000119, 2000120, 2000112, 2000121, 2100121, 2000125, 2700003,
-      2700035, 40760092, 4086001, 40860010, 40860011, 40860012, 40860013, 40860014, 40860015,
-      40860016, 40860017, 40860018, 40860019, 4086007, 4086008, 40790021, 4044006, 40103013,
-      40103045, 401030202, 40860131, 40860132, 40860133, 40860134, 40860135, 40860141, 40860142,
-      40860143, 40860144, 40860145, 40860191, 40860192, 40860193, 40860194, 40860195, 40860196,
-      40860136, 40860137, 40860146, 40860147, 4086031, 40860310, 40860311, 40860312, 40860313,
-      40860314, 40860315, 40860316, 40860317, 40860318, 40860319, 4076102, 40860250, 40860251,
-      40860252, 40860253, 40860254, 40860255, 40860256, 40860257, 40860258, 40860259
+      1015, 1027, 1028, 1029, 1030, 1045, 1069, 1076, 1092, 1095, 1098, 1106, 2028, 10001, 10002,
+      12001, 12002, 12003, 12004, 12005, 2000035, 2000052, 2000053, 2000056, 2000059, 2000063,
+      2000065, 2100065, 2000067, 2000072, 2000075, 2000076, 2000090, 2000124, 2100091, 2000092,
+      2000096, 2000129, 2000093, 2100093, 2000094, 2000095, 2100129, 2000100, 2000109, 2000110,
+      2100111, 2000111, 2000114, 2100114, 2000119, 2000120, 2000112, 2000121, 2100121, 2000125,
+      2700003, 2700035, 40760092, 4086001, 40860010, 40860011, 40860012, 40860013, 40860014,
+      40860015, 40860016, 40860017, 40860018, 40860019, 4086007, 4086008, 40790021, 4044006,
+      40103013, 40103045, 401030202, 40860131, 40860132, 40860133, 40860134, 40860135, 40860141,
+      40860142, 40860143, 40860144, 40860145, 40860191, 40860192, 40860193, 40860194, 40860195,
+      40860196, 40860136, 40860137, 40860146, 40860147, 4086031, 40860310, 40860311, 40860312,
+      40860313, 40860314, 40860315, 40860316, 40860317, 40860318, 40860319, 4076102, 40860250,
+      40860251, 40860252, 40860253, 40860254, 40860255, 40860256, 40860257, 40860258, 40860259
     ],
     "9999": [
       1, 2, 3, 4, 5, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 32, 33, 34, 35, 36, 37, 38, 39, 48, 51,

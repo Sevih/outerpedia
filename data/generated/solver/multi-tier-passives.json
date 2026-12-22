@@ -1975,7 +1975,7 @@
       {
         "unlockLevel": 1,
         "isAdd": false,
-        "desc": "When using <color=#28d9ed>Sanctuary for All</color>, increases the duration of <color=#28d9ed>Doll Garden's Caretaker</color> by <color=#28d9ed>1</color> turn(s)"
+        "desc": "After using <color=#28d9ed>Sanctuary for All</color>, grants the caster <color=#28d9ed>Doll Garden's Caretaker</color> for <color=#28d9ed>1</color> turn."
       },
       {
         "unlockLevel": 10,
@@ -2035,7 +2035,7 @@
       {
         "unlockLevel": 1,
         "isAdd": false,
-        "desc": "When <color=#28d9ed>Dragon Ruler’s Breath</color> critical hits an enemy, Heals Health of all allies by <color=#28d9ed>15%</color>"
+        "desc": "When <color=#28d9ed>Dragon Ruler's Breath</color> lands a critical hit, restores <color=#28d9ed>15%</color> of each ally's Max Health."
       },
       {
         "unlockLevel": 10,
@@ -2920,7 +2920,7 @@
       {
         "unlockLevel": 10,
         "isAdd": true,
-        "desc": "Increases Priority by <color=#28d9ed>+60%</color> when hit (Activated once every 4 turns)."
+        "desc": "Increases Priority by <color=#28d9ed>+60%</color> when hit (Activates only once every 4 turns)."
       }
     ]
   },

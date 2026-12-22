@@ -39775,6 +39775,633 @@
       "spd": 840
     }
   },
+  "140501": {
+    "mode": "origin",
+    "name": {
+      "en": "Escape from the Palace",
+      "jp": "王宮からの脱出",
+      "kr": "왕궁 탈출",
+      "zh": "逃离王宫",
+      "fr": "Évasion du palais",
+      "es": "Huida del palacio"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4201201",
+        "level": 191,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4201202",
+        "level": 191,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4201202",
+        "level": 191,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "4201201",
+        "level": 191,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4201204",
+        "level": 191,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "4203201",
+        "level": 191,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 1,
+    "reward": "158101",
+    "adv": {
+      "atk": -535,
+      "hp": 250,
+      "spd": 840
+    }
+  },
+  "140502": {
+    "mode": "origin",
+    "name": {
+      "en": "Broken Souls",
+      "jp": "壊れた魂",
+      "kr": "망가진 영혼들",
+      "zh": "破碎的灵魂",
+      "fr": "Âmes brisées",
+      "es": "Almas rotas"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4201204",
+        "level": 191,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4201203",
+        "level": 191,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4202201",
+        "level": 191,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "4201203",
+        "level": 191,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4201202",
+        "level": 191,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "4203201",
+        "level": 191,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 2,
+    "reward": "158102",
+    "adv": {
+      "atk": -535,
+      "hp": 250,
+      "spd": 840
+    }
+  },
+  "140503": {
+    "mode": "origin",
+    "name": {
+      "en": "Defense of the Fortress",
+      "jp": "城塞防衛戦",
+      "kr": "성채 수비전",
+      "zh": "要塞防卫战",
+      "fr": "Défense de la forteresse",
+      "es": "Defensa de la fortaleza"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4041042",
+        "level": 192,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4041041",
+        "level": 192,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4043041",
+        "level": 192,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 3,
+    "reward": "158103",
+    "adv": {
+      "atk": -535,
+      "hp": 250,
+      "spd": 840
+    }
+  },
+  "140504": {
+    "mode": "origin",
+    "name": {
+      "en": "Bring Down the Sun",
+      "jp": "太陽を落とせ",
+      "kr": "태양을 떨어뜨려라",
+      "zh": "击落太阳",
+      "fr": "Faites tomber le soleil",
+      "es": "Derriba el sol"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4041041",
+        "level": 192,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4041043",
+        "level": 192,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4500392",
+        "level": 192,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 4,
+    "reward": "158104",
+    "adv": {
+      "atk": -535,
+      "hp": 250,
+      "spd": 840
+    }
+  },
+  "140506": {
+    "mode": "origin",
+    "name": {
+      "en": "The Void Zone (1)",
+      "jp": "虚無地帯 (1)",
+      "kr": "공허 지대 (1)",
+      "zh": "虚无地带 (1)",
+      "fr": "La zone du néant (1)",
+      "es": "La zona del vacío (1)"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4001801",
+        "level": 193,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4001802",
+        "level": 193,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 3
+      },
+      {
+        "id": "4002801",
+        "level": 193,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "4001802",
+        "level": 193,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4001801",
+        "level": 193,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "4003801",
+        "level": 193,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 6,
+    "reward": "158106",
+    "adv": {
+      "atk": -535,
+      "hp": 250,
+      "spd": 840
+    }
+  },
+  "140507": {
+    "mode": "origin",
+    "name": {
+      "en": "The Void Zone (2)",
+      "jp": "虚無地帯 (2)",
+      "kr": "공허 지대 (2)",
+      "zh": "虚无地带 (2)",
+      "fr": "La zone du néant (2)",
+      "es": "La zona del vacío (2)"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4002801",
+        "level": 193,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "4001801",
+        "level": 193,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4001802",
+        "level": 193,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4001801",
+        "level": 193,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4001802",
+        "level": 193,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4500390",
+        "level": 193,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 7,
+    "reward": "158107",
+    "adv": {
+      "atk": -535,
+      "hp": 250,
+      "spd": 840
+    }
+  },
+  "140508": {
+    "mode": "origin",
+    "name": {
+      "en": "Blind Death",
+      "jp": "盲目の死",
+      "kr": "눈 먼 죽음",
+      "zh": "盲目的死亡",
+      "fr": "Mort aveugle",
+      "es": "Muerte ciega"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4500385",
+        "level": 194,
+        "hpLines": 10,
+        "role": "boss"
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 8,
+    "reward": "158108",
+    "adv": {
+      "atk": -535,
+      "hp": 250,
+      "spd": 840
+    }
+  },
+  "140509": {
+    "mode": "origin",
+    "name": {
+      "en": "Potato's Observation",
+      "jp": "ジャガイモの指摘",
+      "kr": "감자의 지적",
+      "zh": "土豆的指正",
+      "fr": "La remarque de Patate",
+      "es": "La observación de Patata"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4201201",
+        "level": 194,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4201202",
+        "level": 194,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4201202",
+        "level": 194,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "4201201",
+        "level": 194,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4201204",
+        "level": 194,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "4203201",
+        "level": 194,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 9,
+    "reward": "158109",
+    "adv": {
+      "atk": -535,
+      "hp": 250,
+      "spd": 840
+    }
+  },
+  "140510": {
+    "mode": "origin",
+    "name": {
+      "en": "The Final Guidance",
+      "jp": "最後の導き",
+      "kr": "최후의 인도",
+      "zh": "最后的引导",
+      "fr": "Le dernier accompagnement",
+      "es": "La última guía"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4201204",
+        "level": 194,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4201203",
+        "level": 194,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4202201",
+        "level": 194,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "4201203",
+        "level": 194,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4201202",
+        "level": 194,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "4203201",
+        "level": 194,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 10,
+    "reward": "158110",
+    "adv": {
+      "atk": -535,
+      "hp": 250,
+      "spd": 840
+    }
+  },
+  "140512": {
+    "mode": "origin",
+    "name": {
+      "en": "Operation Icarus",
+      "jp": "イカロス作戦",
+      "kr": "이카루스 작전",
+      "zh": "伊卡洛斯行动",
+      "fr": "Opération Icare",
+      "es": "Operación Ícaro"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4500394",
+        "level": 195,
+        "hpLines": 10,
+        "role": "boss"
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 12,
+    "reward": "158112",
+    "adv": {
+      "atk": -535,
+      "hp": 250,
+      "spd": 910
+    }
+  },
   "141101": {
     "mode": "origin_hard",
     "name": {
@@ -42766,6 +43393,633 @@
     "episode": 4,
     "stage": 10,
     "reward": "157110",
+    "adv": {
+      "atk": -535,
+      "hp": -175,
+      "spd": 980
+    }
+  },
+  "141501": {
+    "mode": "origin_hard",
+    "name": {
+      "en": "Escape from the Palace",
+      "jp": "王宮からの脱出",
+      "kr": "왕궁 탈출",
+      "zh": "逃离王宫",
+      "fr": "Évasion du palais",
+      "es": "Huida del palacio"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4301201",
+        "level": 210,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4301202",
+        "level": 210,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4301202",
+        "level": 210,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "4301201",
+        "level": 210,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4301204",
+        "level": 210,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "4303201",
+        "level": 210,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 1,
+    "reward": "159101",
+    "adv": {
+      "atk": -535,
+      "hp": 800,
+      "spd": 980
+    }
+  },
+  "141502": {
+    "mode": "origin_hard",
+    "name": {
+      "en": "Broken Souls",
+      "jp": "壊れた魂",
+      "kr": "망가진 영혼들",
+      "zh": "破碎的灵魂",
+      "fr": "Âmes brisées",
+      "es": "Almas rotas"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4301204",
+        "level": 210,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4301203",
+        "level": 210,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4302201",
+        "level": 210,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "4301203",
+        "level": 210,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4301202",
+        "level": 210,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "4303201",
+        "level": 210,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 2,
+    "reward": "159102",
+    "adv": {
+      "atk": -535,
+      "hp": 100,
+      "spd": 980
+    }
+  },
+  "141503": {
+    "mode": "origin_hard",
+    "name": {
+      "en": "Defense of the Fortress",
+      "jp": "城塞防衛戦",
+      "kr": "성채 수비전",
+      "zh": "要塞防卫战",
+      "fr": "Défense de la forteresse",
+      "es": "Defensa de la fortaleza"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4141042",
+        "level": 211,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4141041",
+        "level": 211,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4143041",
+        "level": 211,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 3,
+    "reward": "159103",
+    "adv": {
+      "atk": -535,
+      "hp": 800,
+      "spd": 980
+    }
+  },
+  "141504": {
+    "mode": "origin_hard",
+    "name": {
+      "en": "Bring Down the Sun",
+      "jp": "太陽を落とせ",
+      "kr": "태양을 떨어뜨려라",
+      "zh": "击落太阳",
+      "fr": "Faites tomber le soleil",
+      "es": "Derriba el sol"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4141041",
+        "level": 211,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4141043",
+        "level": 211,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4500393",
+        "level": 211,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 4,
+    "reward": "159104",
+    "adv": {
+      "atk": -535,
+      "hp": 100,
+      "spd": 980
+    }
+  },
+  "141505": {
+    "mode": "origin_hard",
+    "name": {
+      "en": "The Void Zone (1)",
+      "jp": "虚無地帯 (1)",
+      "kr": "공허 지대 (1)",
+      "zh": "虚无地带 (1)",
+      "fr": "La zone du néant (1)",
+      "es": "La zona del vacío (1)"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4101801",
+        "level": 212,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4101802",
+        "level": 212,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 3
+      },
+      {
+        "id": "4002801",
+        "level": 212,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "4101802",
+        "level": 212,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4101801",
+        "level": 212,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "4103801",
+        "level": 212,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 5,
+    "reward": "159105",
+    "adv": {
+      "atk": -535,
+      "hp": 800,
+      "spd": 980
+    }
+  },
+  "141506": {
+    "mode": "origin_hard",
+    "name": {
+      "en": "The Void Zone (2)",
+      "jp": "虚無地帯 (2)",
+      "kr": "공허 지대 (2)",
+      "zh": "虚无地带 (2)",
+      "fr": "La zone du néant (2)",
+      "es": "La zona del vacío (2)"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4102801",
+        "level": 212,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 1
+      },
+      {
+        "id": "4101801",
+        "level": 212,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4101802",
+        "level": 212,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4101801",
+        "level": 212,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4101802",
+        "level": 212,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4500391",
+        "level": 212,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 6,
+    "reward": "159106",
+    "adv": {
+      "atk": -535,
+      "hp": 100,
+      "spd": 980
+    }
+  },
+  "141507": {
+    "mode": "origin_hard",
+    "name": {
+      "en": "Blind Death",
+      "jp": "盲目の死",
+      "kr": "눈 먼 죽음",
+      "zh": "盲目的死亡",
+      "fr": "Mort aveugle",
+      "es": "Muerte ciega"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4500386",
+        "level": 213,
+        "hpLines": 10,
+        "role": "boss"
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 7,
+    "reward": "159107",
+    "adv": {
+      "atk": -535,
+      "hp": 100,
+      "spd": 980
+    }
+  },
+  "141508": {
+    "mode": "origin_hard",
+    "name": {
+      "en": "Potato's Observation",
+      "jp": "ジャガイモの指摘",
+      "kr": "감자의 지적",
+      "zh": "土豆的指正",
+      "fr": "La remarque de Patate",
+      "es": "La observación de Patata"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4301201",
+        "level": 213,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4301202",
+        "level": 213,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4301202",
+        "level": 213,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2
+      },
+      {
+        "id": "4301201",
+        "level": 213,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4301204",
+        "level": 213,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "4303201",
+        "level": 213,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 8,
+    "reward": "159108",
+    "adv": {
+      "atk": -535,
+      "hp": 800,
+      "spd": 980
+    }
+  },
+  "141509": {
+    "mode": "origin_hard",
+    "name": {
+      "en": "The Final Guidance",
+      "jp": "最後の導き",
+      "kr": "최후의 인도",
+      "zh": "最后的引导",
+      "fr": "Le dernier accompagnement",
+      "es": "La última guía"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4301204",
+        "level": 214,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1,
+        "count": 2
+      },
+      {
+        "id": "4301203",
+        "level": 214,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 1
+      },
+      {
+        "id": "4302201",
+        "level": 214,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 2
+      },
+      {
+        "id": "4301203",
+        "level": 214,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 2,
+        "count": 2
+      },
+      {
+        "id": "4301202",
+        "level": 214,
+        "hpLines": 10,
+        "role": "add",
+        "wave": 3,
+        "count": 2
+      },
+      {
+        "id": "4303201",
+        "level": 214,
+        "hpLines": 10,
+        "role": "boss",
+        "wave": 3
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 9,
+    "reward": "159109",
+    "adv": {
+      "atk": -535,
+      "hp": 800,
+      "spd": 980
+    }
+  },
+  "141510": {
+    "mode": "origin_hard",
+    "name": {
+      "en": "Operation Icarus",
+      "jp": "イカロス作戦",
+      "kr": "이카루스 작전",
+      "zh": "伊卡洛斯行动",
+      "fr": "Opération Icare",
+      "es": "Operación Ícaro"
+    },
+    "area": {
+      "en": "The Reaper's Duty",
+      "jp": "死の導き",
+      "kr": "죽음 인도",
+      "zh": "死亡引路",
+      "fr": "Le rôle du Faucheur",
+      "es": "La labor del Segador"
+    },
+    "monsters": [
+      {
+        "id": "4500395",
+        "level": 215,
+        "hpLines": 10,
+        "role": "boss"
+      }
+    ],
+    "season": 4,
+    "episode": 5,
+    "stage": 10,
+    "reward": "159110",
     "adv": {
       "atk": -535,
       "hp": -175,
@@ -47913,7 +49167,10 @@
     "stage": 1,
     "reward": "41010100",
     "adv": {
-      "hp": 1
+      "atk": -200,
+      "def": -200,
+      "hp": -550,
+      "spd": -250
     }
   },
   "410102": {
@@ -47979,7 +49236,10 @@
     "stage": 2,
     "reward": "41010200",
     "adv": {
-      "hp": 2
+      "atk": -200,
+      "def": -200,
+      "hp": -550,
+      "spd": -250
     }
   },
   "410103": {
@@ -48051,7 +49311,10 @@
     "stage": 3,
     "reward": "41010300",
     "adv": {
-      "hp": 3
+      "atk": -200,
+      "def": -200,
+      "hp": -550,
+      "spd": -250
     }
   },
   "410104": {
@@ -48122,7 +49385,10 @@
     "stage": 4,
     "reward": "41010400",
     "adv": {
-      "hp": 4
+      "atk": -200,
+      "def": -200,
+      "hp": -550,
+      "spd": -250
     }
   },
   "410105": {
@@ -48183,7 +49449,10 @@
     "stage": 5,
     "reward": "41010500",
     "adv": {
-      "hp": 5
+      "atk": -200,
+      "def": -200,
+      "hp": -550,
+      "spd": -250
     }
   },
   "410201": {
@@ -160739,8 +162008,8 @@
         "adv": {
           "atk": 20,
           "def": 50,
-          "hp": -50,
-          "spd": -50
+          "hp": -330,
+          "spd": -200
         }
       },
       {
@@ -160749,7 +162018,8 @@
         "adv": {
           "atk": 40,
           "def": 50,
-          "hp": 40
+          "hp": -50,
+          "spd": -50
         }
       },
       {
@@ -160758,8 +162028,7 @@
         "adv": {
           "atk": 60,
           "def": 50,
-          "hp": 80,
-          "spd": 10
+          "hp": 10
         }
       },
       {
@@ -160768,8 +162037,8 @@
         "adv": {
           "atk": 80,
           "def": 50,
-          "hp": 120,
-          "spd": 20
+          "hp": 20,
+          "spd": 10
         }
       },
       {
@@ -160778,8 +162047,8 @@
         "adv": {
           "atk": 100,
           "def": 50,
-          "hp": 160,
-          "spd": 30
+          "hp": 30,
+          "spd": 20
         }
       },
       {
@@ -160788,8 +162057,8 @@
         "adv": {
           "atk": 120,
           "def": 50,
-          "hp": 200,
-          "spd": 40
+          "hp": 40,
+          "spd": 30
         }
       },
       {
@@ -160798,8 +162067,8 @@
         "adv": {
           "atk": 140,
           "def": 50,
-          "hp": 250,
-          "spd": 50
+          "hp": 50,
+          "spd": 40
         }
       },
       {
@@ -160808,8 +162077,8 @@
         "adv": {
           "atk": 160,
           "def": 50,
-          "hp": 300,
-          "spd": 60
+          "hp": 60,
+          "spd": 50
         }
       },
       {
@@ -160818,8 +162087,8 @@
         "adv": {
           "atk": 180,
           "def": 50,
-          "hp": 350,
-          "spd": 80
+          "hp": 70,
+          "spd": 60
         }
       },
       {
@@ -160828,8 +162097,8 @@
         "adv": {
           "atk": 200,
           "def": 50,
-          "hp": 400,
-          "spd": 100
+          "hp": 80,
+          "spd": 80
         }
       }
     ]
@@ -160859,8 +162128,8 @@
         "adv": {
           "atk": 20,
           "def": 50,
-          "hp": -50,
-          "spd": -50
+          "hp": -330,
+          "spd": -200
         }
       },
       {
@@ -160869,7 +162138,8 @@
         "adv": {
           "atk": 40,
           "def": 50,
-          "hp": 40
+          "hp": -50,
+          "spd": -50
         }
       },
       {
@@ -160878,8 +162148,7 @@
         "adv": {
           "atk": 60,
           "def": 50,
-          "hp": 80,
-          "spd": 10
+          "hp": 10
         }
       },
       {
@@ -160888,8 +162157,8 @@
         "adv": {
           "atk": 80,
           "def": 50,
-          "hp": 120,
-          "spd": 20
+          "hp": 20,
+          "spd": 10
         }
       },
       {
@@ -160898,8 +162167,8 @@
         "adv": {
           "atk": 100,
           "def": 50,
-          "hp": 160,
-          "spd": 30
+          "hp": 30,
+          "spd": 20
         }
       },
       {
@@ -160908,8 +162177,8 @@
         "adv": {
           "atk": 120,
           "def": 50,
-          "hp": 200,
-          "spd": 40
+          "hp": 40,
+          "spd": 30
         }
       },
       {
@@ -160918,8 +162187,8 @@
         "adv": {
           "atk": 140,
           "def": 50,
-          "hp": 250,
-          "spd": 50
+          "hp": 50,
+          "spd": 40
         }
       },
       {
@@ -160928,8 +162197,8 @@
         "adv": {
           "atk": 160,
           "def": 50,
-          "hp": 300,
-          "spd": 60
+          "hp": 60,
+          "spd": 50
         }
       },
       {
@@ -160938,8 +162207,8 @@
         "adv": {
           "atk": 180,
           "def": 50,
-          "hp": 350,
-          "spd": 80
+          "hp": 70,
+          "spd": 60
         }
       },
       {
@@ -160948,8 +162217,8 @@
         "adv": {
           "atk": 200,
           "def": 50,
-          "hp": 400,
-          "spd": 100
+          "hp": 80,
+          "spd": 80
         }
       }
     ]
@@ -160979,8 +162248,8 @@
         "adv": {
           "atk": 20,
           "def": 50,
-          "hp": -50,
-          "spd": -50
+          "hp": -330,
+          "spd": -200
         }
       },
       {
@@ -160989,7 +162258,8 @@
         "adv": {
           "atk": 40,
           "def": 50,
-          "hp": 40
+          "hp": -50,
+          "spd": -50
         }
       },
       {
@@ -160998,8 +162268,7 @@
         "adv": {
           "atk": 60,
           "def": 50,
-          "hp": 80,
-          "spd": 10
+          "hp": 10
         }
       },
       {
@@ -161008,8 +162277,8 @@
         "adv": {
           "atk": 80,
           "def": 50,
-          "hp": 120,
-          "spd": 20
+          "hp": 20,
+          "spd": 10
         }
       },
       {
@@ -161018,8 +162287,8 @@
         "adv": {
           "atk": 100,
           "def": 50,
-          "hp": 160,
-          "spd": 30
+          "hp": 30,
+          "spd": 20
         }
       },
       {
@@ -161028,8 +162297,8 @@
         "adv": {
           "atk": 120,
           "def": 50,
-          "hp": 200,
-          "spd": 40
+          "hp": 40,
+          "spd": 30
         }
       },
       {
@@ -161038,8 +162307,8 @@
         "adv": {
           "atk": 140,
           "def": 50,
-          "hp": 250,
-          "spd": 50
+          "hp": 50,
+          "spd": 40
         }
       },
       {
@@ -161048,8 +162317,8 @@
         "adv": {
           "atk": 160,
           "def": 50,
-          "hp": 300,
-          "spd": 60
+          "hp": 60,
+          "spd": 50
         }
       },
       {
@@ -161058,8 +162327,8 @@
         "adv": {
           "atk": 180,
           "def": 50,
-          "hp": 350,
-          "spd": 80
+          "hp": 70,
+          "spd": 60
         }
       },
       {
@@ -161068,8 +162337,8 @@
         "adv": {
           "atk": 200,
           "def": 50,
-          "hp": 400,
-          "spd": 100
+          "hp": 80,
+          "spd": 80
         }
       }
     ]
@@ -161099,8 +162368,8 @@
         "adv": {
           "atk": 20,
           "def": 50,
-          "hp": -50,
-          "spd": -50
+          "hp": -330,
+          "spd": -200
         }
       },
       {
@@ -161109,7 +162378,8 @@
         "adv": {
           "atk": 40,
           "def": 50,
-          "hp": 40
+          "hp": -50,
+          "spd": -50
         }
       },
       {
@@ -161118,8 +162388,7 @@
         "adv": {
           "atk": 60,
           "def": 50,
-          "hp": 80,
-          "spd": 10
+          "hp": 10
         }
       },
       {
@@ -161128,8 +162397,8 @@
         "adv": {
           "atk": 80,
           "def": 50,
-          "hp": 120,
-          "spd": 20
+          "hp": 20,
+          "spd": 10
         }
       },
       {
@@ -161138,8 +162407,8 @@
         "adv": {
           "atk": 100,
           "def": 50,
-          "hp": 160,
-          "spd": 30
+          "hp": 30,
+          "spd": 20
         }
       },
       {
@@ -161148,8 +162417,8 @@
         "adv": {
           "atk": 120,
           "def": 50,
-          "hp": 200,
-          "spd": 40
+          "hp": 40,
+          "spd": 30
         }
       },
       {
@@ -161158,8 +162427,8 @@
         "adv": {
           "atk": 140,
           "def": 50,
-          "hp": 250,
-          "spd": 50
+          "hp": 50,
+          "spd": 40
         }
       },
       {
@@ -161168,8 +162437,8 @@
         "adv": {
           "atk": 160,
           "def": 50,
-          "hp": 300,
-          "spd": 60
+          "hp": 60,
+          "spd": 50
         }
       },
       {
@@ -161178,8 +162447,8 @@
         "adv": {
           "atk": 180,
           "def": 50,
-          "hp": 350,
-          "spd": 80
+          "hp": 70,
+          "spd": 60
         }
       },
       {
@@ -161188,8 +162457,8 @@
         "adv": {
           "atk": 200,
           "def": 50,
-          "hp": 400,
-          "spd": 100
+          "hp": 80,
+          "spd": 80
         }
       }
     ]
@@ -161219,8 +162488,8 @@
         "adv": {
           "atk": 20,
           "def": 50,
-          "hp": -50,
-          "spd": -50
+          "hp": -330,
+          "spd": -200
         }
       },
       {
@@ -161229,7 +162498,8 @@
         "adv": {
           "atk": 40,
           "def": 50,
-          "hp": 40
+          "hp": -50,
+          "spd": -50
         }
       },
       {
@@ -161238,8 +162508,7 @@
         "adv": {
           "atk": 60,
           "def": 50,
-          "hp": 80,
-          "spd": 10
+          "hp": 10
         }
       },
       {
@@ -161248,8 +162517,8 @@
         "adv": {
           "atk": 80,
           "def": 50,
-          "hp": 120,
-          "spd": 20
+          "hp": 20,
+          "spd": 10
         }
       },
       {
@@ -161258,8 +162527,8 @@
         "adv": {
           "atk": 100,
           "def": 50,
-          "hp": 160,
-          "spd": 30
+          "hp": 30,
+          "spd": 20
         }
       },
       {
@@ -161268,8 +162537,8 @@
         "adv": {
           "atk": 120,
           "def": 50,
-          "hp": 200,
-          "spd": 40
+          "hp": 40,
+          "spd": 30
         }
       },
       {
@@ -161278,8 +162547,8 @@
         "adv": {
           "atk": 140,
           "def": 50,
-          "hp": 250,
-          "spd": 50
+          "hp": 50,
+          "spd": 40
         }
       },
       {
@@ -161288,8 +162557,8 @@
         "adv": {
           "atk": 160,
           "def": 50,
-          "hp": 300,
-          "spd": 60
+          "hp": 60,
+          "spd": 50
         }
       },
       {
@@ -161298,8 +162567,8 @@
         "adv": {
           "atk": 180,
           "def": 50,
-          "hp": 350,
-          "spd": 80
+          "hp": 70,
+          "spd": 60
         }
       },
       {
@@ -161308,8 +162577,8 @@
         "adv": {
           "atk": 200,
           "def": 50,
-          "hp": 400,
-          "spd": 100
+          "hp": 80,
+          "spd": 80
         }
       }
     ]
@@ -161345,8 +162614,8 @@
         "adv": {
           "atk": 20,
           "def": 50,
-          "hp": -50,
-          "spd": -50
+          "hp": -330,
+          "spd": -200
         }
       },
       {
@@ -161355,7 +162624,8 @@
         "adv": {
           "atk": 40,
           "def": 50,
-          "hp": 40
+          "hp": -50,
+          "spd": -50
         }
       },
       {
@@ -161364,8 +162634,7 @@
         "adv": {
           "atk": 60,
           "def": 50,
-          "hp": 80,
-          "spd": 10
+          "hp": 10
         }
       },
       {
@@ -161374,8 +162643,8 @@
         "adv": {
           "atk": 80,
           "def": 50,
-          "hp": 120,
-          "spd": 20
+          "hp": 20,
+          "spd": 10
         }
       },
       {
@@ -161384,8 +162653,8 @@
         "adv": {
           "atk": 100,
           "def": 50,
-          "hp": 160,
-          "spd": 30
+          "hp": 30,
+          "spd": 20
         }
       },
       {
@@ -161394,8 +162663,8 @@
         "adv": {
           "atk": 120,
           "def": 50,
-          "hp": 200,
-          "spd": 40
+          "hp": 40,
+          "spd": 30
         }
       },
       {
@@ -161404,8 +162673,8 @@
         "adv": {
           "atk": 140,
           "def": 50,
-          "hp": 250,
-          "spd": 50
+          "hp": 50,
+          "spd": 40
         }
       },
       {
@@ -161414,8 +162683,8 @@
         "adv": {
           "atk": 160,
           "def": 50,
-          "hp": 300,
-          "spd": 60
+          "hp": 60,
+          "spd": 50
         }
       },
       {
@@ -161424,8 +162693,8 @@
         "adv": {
           "atk": 180,
           "def": 50,
-          "hp": 350,
-          "spd": 80
+          "hp": 70,
+          "spd": 60
         }
       },
       {
@@ -161434,8 +162703,8 @@
         "adv": {
           "atk": 200,
           "def": 50,
-          "hp": 400,
-          "spd": 100
+          "hp": 80,
+          "spd": 80
         }
       }
     ]
@@ -161465,8 +162734,8 @@
         "adv": {
           "atk": 20,
           "def": 50,
-          "hp": -50,
-          "spd": -50
+          "hp": -330,
+          "spd": -200
         }
       },
       {
@@ -161475,7 +162744,8 @@
         "adv": {
           "atk": 40,
           "def": 50,
-          "hp": 40
+          "hp": -50,
+          "spd": -50
         }
       },
       {
@@ -161484,8 +162754,7 @@
         "adv": {
           "atk": 60,
           "def": 50,
-          "hp": 80,
-          "spd": 10
+          "hp": 10
         }
       },
       {
@@ -161494,8 +162763,8 @@
         "adv": {
           "atk": 80,
           "def": 50,
-          "hp": 120,
-          "spd": 20
+          "hp": 20,
+          "spd": 10
         }
       },
       {
@@ -161504,8 +162773,8 @@
         "adv": {
           "atk": 100,
           "def": 50,
-          "hp": 160,
-          "spd": 30
+          "hp": 30,
+          "spd": 20
         }
       },
       {
@@ -161514,8 +162783,8 @@
         "adv": {
           "atk": 120,
           "def": 50,
-          "hp": 200,
-          "spd": 40
+          "hp": 40,
+          "spd": 30
         }
       },
       {
@@ -161524,8 +162793,8 @@
         "adv": {
           "atk": 140,
           "def": 50,
-          "hp": 250,
-          "spd": 50
+          "hp": 50,
+          "spd": 40
         }
       },
       {
@@ -161534,8 +162803,8 @@
         "adv": {
           "atk": 160,
           "def": 50,
-          "hp": 300,
-          "spd": 60
+          "hp": 60,
+          "spd": 50
         }
       },
       {
@@ -161544,8 +162813,8 @@
         "adv": {
           "atk": 180,
           "def": 50,
-          "hp": 350,
-          "spd": 80
+          "hp": 70,
+          "spd": 60
         }
       },
       {
@@ -161554,8 +162823,8 @@
         "adv": {
           "atk": 200,
           "def": 50,
-          "hp": 400,
-          "spd": 100
+          "hp": 80,
+          "spd": 80
         }
       }
     ]
@@ -161585,8 +162854,8 @@
         "adv": {
           "atk": 20,
           "def": 50,
-          "hp": -50,
-          "spd": -50
+          "hp": -330,
+          "spd": -200
         }
       },
       {
@@ -161595,7 +162864,8 @@
         "adv": {
           "atk": 40,
           "def": 50,
-          "hp": 40
+          "hp": -50,
+          "spd": -50
         }
       },
       {
@@ -161604,8 +162874,7 @@
         "adv": {
           "atk": 60,
           "def": 50,
-          "hp": 80,
-          "spd": 10
+          "hp": 10
         }
       },
       {
@@ -161614,8 +162883,8 @@
         "adv": {
           "atk": 80,
           "def": 50,
-          "hp": 120,
-          "spd": 20
+          "hp": 20,
+          "spd": 10
         }
       },
       {
@@ -161624,8 +162893,8 @@
         "adv": {
           "atk": 100,
           "def": 50,
-          "hp": 160,
-          "spd": 30
+          "hp": 30,
+          "spd": 20
         }
       },
       {
@@ -161634,8 +162903,8 @@
         "adv": {
           "atk": 120,
           "def": 50,
-          "hp": 200,
-          "spd": 40
+          "hp": 40,
+          "spd": 30
         }
       },
       {
@@ -161644,8 +162913,8 @@
         "adv": {
           "atk": 140,
           "def": 50,
-          "hp": 250,
-          "spd": 50
+          "hp": 50,
+          "spd": 40
         }
       },
       {
@@ -161654,8 +162923,8 @@
         "adv": {
           "atk": 160,
           "def": 50,
-          "hp": 300,
-          "spd": 60
+          "hp": 60,
+          "spd": 50
         }
       },
       {
@@ -161664,8 +162933,8 @@
         "adv": {
           "atk": 180,
           "def": 50,
-          "hp": 350,
-          "spd": 80
+          "hp": 70,
+          "spd": 60
         }
       },
       {
@@ -161674,8 +162943,8 @@
         "adv": {
           "atk": 200,
           "def": 50,
-          "hp": 400,
-          "spd": 100
+          "hp": 80,
+          "spd": 80
         }
       }
     ]
@@ -161705,8 +162974,8 @@
         "adv": {
           "atk": 20,
           "def": 50,
-          "hp": -50,
-          "spd": -50
+          "hp": -330,
+          "spd": -200
         }
       },
       {
@@ -161715,7 +162984,8 @@
         "adv": {
           "atk": 40,
           "def": 50,
-          "hp": 40
+          "hp": -50,
+          "spd": -50
         }
       },
       {
@@ -161724,8 +162994,7 @@
         "adv": {
           "atk": 60,
           "def": 50,
-          "hp": 80,
-          "spd": 10
+          "hp": 10
         }
       },
       {
@@ -161734,8 +163003,8 @@
         "adv": {
           "atk": 80,
           "def": 50,
-          "hp": 120,
-          "spd": 20
+          "hp": 20,
+          "spd": 10
         }
       },
       {
@@ -161744,8 +163013,8 @@
         "adv": {
           "atk": 100,
           "def": 50,
-          "hp": 160,
-          "spd": 30
+          "hp": 30,
+          "spd": 20
         }
       },
       {
@@ -161754,8 +163023,8 @@
         "adv": {
           "atk": 120,
           "def": 50,
-          "hp": 200,
-          "spd": 40
+          "hp": 40,
+          "spd": 30
         }
       },
       {
@@ -161764,8 +163033,8 @@
         "adv": {
           "atk": 140,
           "def": 50,
-          "hp": 250,
-          "spd": 50
+          "hp": 50,
+          "spd": 40
         }
       },
       {
@@ -161774,8 +163043,8 @@
         "adv": {
           "atk": 160,
           "def": 50,
-          "hp": 300,
-          "spd": 60
+          "hp": 60,
+          "spd": 50
         }
       },
       {
@@ -161784,8 +163053,8 @@
         "adv": {
           "atk": 180,
           "def": 50,
-          "hp": 350,
-          "spd": 80
+          "hp": 70,
+          "spd": 60
         }
       },
       {
@@ -161794,8 +163063,8 @@
         "adv": {
           "atk": 200,
           "def": 50,
-          "hp": 400,
-          "spd": 100
+          "hp": 80,
+          "spd": 80
         }
       }
     ]
@@ -161825,8 +163094,8 @@
         "adv": {
           "atk": 20,
           "def": 50,
-          "hp": -50,
-          "spd": -50
+          "hp": -330,
+          "spd": -200
         }
       },
       {
@@ -161835,7 +163104,8 @@
         "adv": {
           "atk": 40,
           "def": 50,
-          "hp": 40
+          "hp": -50,
+          "spd": -50
         }
       },
       {
@@ -161844,8 +163114,7 @@
         "adv": {
           "atk": 60,
           "def": 50,
-          "hp": 80,
-          "spd": 10
+          "hp": 10
         }
       },
       {
@@ -161854,8 +163123,8 @@
         "adv": {
           "atk": 80,
           "def": 50,
-          "hp": 120,
-          "spd": 20
+          "hp": 20,
+          "spd": 10
         }
       },
       {
@@ -161864,8 +163133,8 @@
         "adv": {
           "atk": 100,
           "def": 50,
-          "hp": 160,
-          "spd": 30
+          "hp": 30,
+          "spd": 20
         }
       },
       {
@@ -161874,8 +163143,8 @@
         "adv": {
           "atk": 120,
           "def": 50,
-          "hp": 200,
-          "spd": 40
+          "hp": 40,
+          "spd": 30
         }
       },
       {
@@ -161884,8 +163153,8 @@
         "adv": {
           "atk": 140,
           "def": 50,
-          "hp": 250,
-          "spd": 50
+          "hp": 50,
+          "spd": 40
         }
       },
       {
@@ -161894,8 +163163,8 @@
         "adv": {
           "atk": 160,
           "def": 50,
-          "hp": 300,
-          "spd": 60
+          "hp": 60,
+          "spd": 50
         }
       },
       {
@@ -161904,8 +163173,8 @@
         "adv": {
           "atk": 180,
           "def": 50,
-          "hp": 350,
-          "spd": 80
+          "hp": 70,
+          "spd": 60
         }
       },
       {
@@ -161914,8 +163183,8 @@
         "adv": {
           "atk": 200,
           "def": 50,
-          "hp": 400,
-          "spd": 100
+          "hp": 80,
+          "spd": 80
         }
       }
     ]
@@ -161945,8 +163214,8 @@
         "adv": {
           "atk": 20,
           "def": 50,
-          "hp": -50,
-          "spd": -50
+          "hp": -330,
+          "spd": -200
         }
       },
       {
@@ -161955,7 +163224,8 @@
         "adv": {
           "atk": 40,
           "def": 50,
-          "hp": 40
+          "hp": -50,
+          "spd": -50
         }
       },
       {
@@ -161964,8 +163234,7 @@
         "adv": {
           "atk": 60,
           "def": 50,
-          "hp": 80,
-          "spd": 10
+          "hp": 10
         }
       },
       {
@@ -161974,8 +163243,8 @@
         "adv": {
           "atk": 80,
           "def": 50,
-          "hp": 120,
-          "spd": 20
+          "hp": 20,
+          "spd": 10
         }
       },
       {
@@ -161984,8 +163253,8 @@
         "adv": {
           "atk": 100,
           "def": 50,
-          "hp": 160,
-          "spd": 30
+          "hp": 30,
+          "spd": 20
         }
       },
       {
@@ -161994,8 +163263,8 @@
         "adv": {
           "atk": 120,
           "def": 50,
-          "hp": 200,
-          "spd": 40
+          "hp": 40,
+          "spd": 30
         }
       },
       {
@@ -162004,8 +163273,8 @@
         "adv": {
           "atk": 140,
           "def": 50,
-          "hp": 250,
-          "spd": 50
+          "hp": 50,
+          "spd": 40
         }
       },
       {
@@ -162014,8 +163283,8 @@
         "adv": {
           "atk": 160,
           "def": 50,
-          "hp": 300,
-          "spd": 60
+          "hp": 60,
+          "spd": 50
         }
       },
       {
@@ -162024,8 +163293,8 @@
         "adv": {
           "atk": 180,
           "def": 50,
-          "hp": 350,
-          "spd": 80
+          "hp": 70,
+          "spd": 60
         }
       },
       {
@@ -162034,8 +163303,8 @@
         "adv": {
           "atk": 200,
           "def": 50,
-          "hp": 400,
-          "spd": 100
+          "hp": 80,
+          "spd": 80
         }
       }
     ]

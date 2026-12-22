@@ -2964,6 +2964,11 @@
       "h": 526
     },
     {
+      "f": "T_Event_Banner_Full_078",
+      "w": 890,
+      "h": 526
+    },
+    {
       "f": "T_Event_Banner_MonadGate_01",
       "w": 890,
       "h": 526
@@ -3402,6 +3407,11 @@
     },
     {
       "f": "T_ScenarioBG_MF04A03E10S_02",
+      "w": 2048,
+      "h": 1024
+    },
+    {
+      "f": "T_ScenarioBG_MF04A05E12S_01",
       "w": 2048,
       "h": 1024
     },

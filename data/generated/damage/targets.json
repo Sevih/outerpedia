@@ -1,5 +1,5 @@
 {
-  "resVersion": "1.11.802",
+  "resVersion": "1.11.902",
   "targets": {
     "400101": {
       "id": "400101",
@@ -7837,6 +7837,102 @@
         }
       ]
     },
+    "4001801": {
+      "id": "4001801",
+      "element": "CET_DARK",
+      "class": "CCT_ATTACKER",
+      "subClass": "NONE",
+      "race": "CRT_ALIEN",
+      "basicStar": 1,
+      "baseStats": {
+        "HP": {
+          "min": 62,
+          "max": 9200
+        },
+        "Speed": {
+          "min": 79,
+          "max": 79
+        },
+        "Atk": {
+          "min": 49,
+          "max": 4500
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 16,
+          "max": 50
+        },
+        "BuffResist": {
+          "min": 20,
+          "max": 60
+        }
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110821"
+        }
+      ]
+    },
+    "4001802": {
+      "id": "4001802",
+      "element": "CET_DARK",
+      "class": "CCT_MAGE",
+      "subClass": "NONE",
+      "race": "CRT_ALIEN",
+      "basicStar": 1,
+      "baseStats": {
+        "HP": {
+          "min": 62,
+          "max": 9200
+        },
+        "Speed": {
+          "min": 79,
+          "max": 79
+        },
+        "Atk": {
+          "min": 49,
+          "max": 4500
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 16,
+          "max": 50
+        },
+        "BuffResist": {
+          "min": 20,
+          "max": 60
+        }
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110822"
+        }
+      ]
+    },
     "4001803": {
       "id": "4001803",
       "element": "CET_WATER",
@@ -10054,6 +10150,75 @@
         {
           "slot": 12,
           "id": "110469"
+        }
+      ]
+    },
+    "4002801": {
+      "id": "4002801",
+      "element": "CET_DARK",
+      "class": "CCT_ATTACKER",
+      "subClass": "NONE",
+      "race": "CRT_ALIEN",
+      "basicStar": 2,
+      "baseStats": {
+        "HP": {
+          "min": 160,
+          "max": 23920
+        },
+        "WG": {
+          "min": 4,
+          "max": 20
+        },
+        "Speed": {
+          "min": 90,
+          "max": 90
+        },
+        "Atk": {
+          "min": 51,
+          "max": 4651
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 23,
+          "max": 70
+        },
+        "BuffResist": {
+          "min": 33,
+          "max": 100
+        }
+      },
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110821"
+        },
+        {
+          "slot": 2,
+          "id": "110823"
+        },
+        {
+          "slot": 12,
+          "id": "110475"
         }
       ]
     },
@@ -12455,6 +12620,79 @@
         {
           "slot": 12,
           "id": "120469"
+        }
+      ]
+    },
+    "4003801": {
+      "id": "4003801",
+      "element": "CET_DARK",
+      "class": "CCT_MAGE",
+      "subClass": "NONE",
+      "race": "CRT_ALIEN",
+      "basicStar": 2,
+      "baseStats": {
+        "HP": {
+          "min": 372,
+          "max": 55200
+        },
+        "WG": {
+          "min": 10,
+          "max": 35
+        },
+        "Speed": {
+          "min": 105,
+          "max": 160
+        },
+        "Atk": {
+          "min": 120,
+          "max": 5176
+        },
+        "Def": {
+          "min": 44,
+          "max": 1200
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 26,
+          "max": 80
+        },
+        "BuffResist": {
+          "min": 53,
+          "max": 160
+        }
+      },
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110822"
+        },
+        {
+          "slot": 2,
+          "id": "110824"
+        },
+        {
+          "slot": 3,
+          "id": "110825"
+        },
+        {
+          "slot": 12,
+          "id": "120475"
         }
       ]
     },
@@ -40096,6 +40334,198 @@
         }
       ]
     },
+    "4201201": {
+      "id": "4201201",
+      "element": "CET_LIGHT",
+      "class": "CCT_ATTACKER",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 1,
+      "baseStats": {
+        "HP": {
+          "min": 84,
+          "max": 12512
+        },
+        "Speed": {
+          "min": 79,
+          "max": 79
+        },
+        "Atk": {
+          "min": 61,
+          "max": 5625
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 14,
+          "max": 45
+        },
+        "BuffResist": {
+          "min": 20,
+          "max": 60
+        }
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110643"
+        }
+      ]
+    },
+    "4201202": {
+      "id": "4201202",
+      "element": "CET_FIRE",
+      "class": "CCT_DEFENDER",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 1,
+      "baseStats": {
+        "HP": {
+          "min": 84,
+          "max": 12512
+        },
+        "Speed": {
+          "min": 79,
+          "max": 79
+        },
+        "Atk": {
+          "min": 61,
+          "max": 5625
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 14,
+          "max": 45
+        },
+        "BuffResist": {
+          "min": 20,
+          "max": 60
+        }
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110644"
+        }
+      ]
+    },
+    "4201203": {
+      "id": "4201203",
+      "element": "CET_DARK",
+      "class": "CCT_MAGE",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 1,
+      "baseStats": {
+        "HP": {
+          "min": 84,
+          "max": 12512
+        },
+        "Speed": {
+          "min": 79,
+          "max": 79
+        },
+        "Atk": {
+          "min": 61,
+          "max": 5625
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 14,
+          "max": 45
+        },
+        "BuffResist": {
+          "min": 20,
+          "max": 60
+        }
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110645"
+        }
+      ]
+    },
+    "4201204": {
+      "id": "4201204",
+      "element": "CET_EARTH",
+      "class": "CCT_ATTACKER",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 1,
+      "baseStats": {
+        "HP": {
+          "min": 84,
+          "max": 12512
+        },
+        "Speed": {
+          "min": 79,
+          "max": 79
+        },
+        "Atk": {
+          "min": 61,
+          "max": 5625
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 14,
+          "max": 45
+        },
+        "BuffResist": {
+          "min": 20,
+          "max": 60
+        }
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110646"
+        }
+      ]
+    },
     "4201803": {
       "id": "4201803",
       "element": "CET_WATER",
@@ -40676,6 +41106,75 @@
         }
       ]
     },
+    "4202201": {
+      "id": "4202201",
+      "element": "CET_LIGHT",
+      "class": "CCT_ATTACKER",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 2,
+      "baseStats": {
+        "HP": {
+          "min": 218,
+          "max": 32531
+        },
+        "WG": {
+          "min": 9,
+          "max": 30
+        },
+        "Speed": {
+          "min": 90,
+          "max": 90
+        },
+        "Atk": {
+          "min": 64,
+          "max": 5814
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 21,
+          "max": 63
+        },
+        "BuffResist": {
+          "min": 33,
+          "max": 100
+        }
+      },
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110643"
+        },
+        {
+          "slot": 2,
+          "id": "110647"
+        },
+        {
+          "slot": 12,
+          "id": "110463"
+        }
+      ]
+    },
     "4202401": {
       "id": "4202401",
       "element": "CET_DARK",
@@ -41184,6 +41683,79 @@
         {
           "slot": 12,
           "id": "120435"
+        }
+      ]
+    },
+    "4203201": {
+      "id": "4203201",
+      "element": "CET_DARK",
+      "class": "CCT_MAGE",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 2,
+      "baseStats": {
+        "HP": {
+          "min": 558,
+          "max": 88320
+        },
+        "WG": {
+          "min": 15,
+          "max": 40
+        },
+        "Speed": {
+          "min": 63,
+          "max": 96
+        },
+        "Atk": {
+          "min": 120,
+          "max": 5435
+        },
+        "Def": {
+          "min": 44,
+          "max": 1200
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 36,
+          "max": 112
+        },
+        "BuffResist": {
+          "min": 32,
+          "max": 96
+        }
+      },
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110645"
+        },
+        {
+          "slot": 2,
+          "id": "110649"
+        },
+        {
+          "slot": 3,
+          "id": "110650"
+        },
+        {
+          "slot": 12,
+          "id": "120463"
         }
       ]
     },
@@ -43650,6 +44222,198 @@
         }
       ]
     },
+    "4301201": {
+      "id": "4301201",
+      "element": "CET_LIGHT",
+      "class": "CCT_ATTACKER",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 1,
+      "baseStats": {
+        "HP": {
+          "min": 84,
+          "max": 12512
+        },
+        "Speed": {
+          "min": 79,
+          "max": 79
+        },
+        "Atk": {
+          "min": 61,
+          "max": 5625
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 14,
+          "max": 45
+        },
+        "BuffResist": {
+          "min": 20,
+          "max": 60
+        }
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110643"
+        }
+      ]
+    },
+    "4301202": {
+      "id": "4301202",
+      "element": "CET_FIRE",
+      "class": "CCT_DEFENDER",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 1,
+      "baseStats": {
+        "HP": {
+          "min": 84,
+          "max": 12512
+        },
+        "Speed": {
+          "min": 79,
+          "max": 79
+        },
+        "Atk": {
+          "min": 61,
+          "max": 5625
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 14,
+          "max": 45
+        },
+        "BuffResist": {
+          "min": 20,
+          "max": 60
+        }
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110644"
+        }
+      ]
+    },
+    "4301203": {
+      "id": "4301203",
+      "element": "CET_DARK",
+      "class": "CCT_MAGE",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 1,
+      "baseStats": {
+        "HP": {
+          "min": 84,
+          "max": 12512
+        },
+        "Speed": {
+          "min": 79,
+          "max": 79
+        },
+        "Atk": {
+          "min": 61,
+          "max": 5625
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 14,
+          "max": 45
+        },
+        "BuffResist": {
+          "min": 20,
+          "max": 60
+        }
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110645"
+        }
+      ]
+    },
+    "4301204": {
+      "id": "4301204",
+      "element": "CET_EARTH",
+      "class": "CCT_ATTACKER",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 1,
+      "baseStats": {
+        "HP": {
+          "min": 84,
+          "max": 12512
+        },
+        "Speed": {
+          "min": 79,
+          "max": 79
+        },
+        "Atk": {
+          "min": 61,
+          "max": 5625
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 14,
+          "max": 45
+        },
+        "BuffResist": {
+          "min": 20,
+          "max": 60
+        }
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110646"
+        }
+      ]
+    },
     "4301803": {
       "id": "4301803",
       "element": "CET_WATER",
@@ -43820,6 +44584,75 @@
         }
       ]
     },
+    "4302201": {
+      "id": "4302201",
+      "element": "CET_LIGHT",
+      "class": "CCT_ATTACKER",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 2,
+      "baseStats": {
+        "HP": {
+          "min": 218,
+          "max": 32531
+        },
+        "WG": {
+          "min": 9,
+          "max": 30
+        },
+        "Speed": {
+          "min": 90,
+          "max": 90
+        },
+        "Atk": {
+          "min": 64,
+          "max": 5814
+        },
+        "Def": {
+          "min": 37,
+          "max": 1000
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 21,
+          "max": 63
+        },
+        "BuffResist": {
+          "min": 33,
+          "max": 100
+        }
+      },
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110643"
+        },
+        {
+          "slot": 2,
+          "id": "110647"
+        },
+        {
+          "slot": 12,
+          "id": "110463"
+        }
+      ]
+    },
     "4303091": {
       "id": "4303091",
       "element": "CET_EARTH",
@@ -43894,6 +44727,79 @@
         {
           "slot": 12,
           "id": "120435"
+        }
+      ]
+    },
+    "4303201": {
+      "id": "4303201",
+      "element": "CET_DARK",
+      "class": "CCT_MAGE",
+      "subClass": "NONE",
+      "race": "CRT_HUMAN",
+      "basicStar": 2,
+      "baseStats": {
+        "HP": {
+          "min": 595,
+          "max": 99360
+        },
+        "WG": {
+          "min": 18,
+          "max": 43
+        },
+        "Speed": {
+          "min": 63,
+          "max": 96
+        },
+        "Atk": {
+          "min": 120,
+          "max": 5952
+        },
+        "Def": {
+          "min": 44,
+          "max": 1320
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 36,
+          "max": 112
+        },
+        "BuffResist": {
+          "min": 32,
+          "max": 96
+        }
+      },
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "110645"
+        },
+        {
+          "slot": 2,
+          "id": "110649"
+        },
+        {
+          "slot": 3,
+          "id": "110650"
+        },
+        {
+          "slot": 12,
+          "id": "120463"
         }
       ]
     },
@@ -60215,6 +61121,676 @@
         {
           "slot": 3,
           "id": "153921"
+        }
+      ]
+    },
+    "4500385": {
+      "id": "4500385",
+      "element": "CET_DARK",
+      "class": "CCT_MAGE",
+      "subClass": "ENCHANTER",
+      "race": "CRT_HUMAN",
+      "basicStar": 3,
+      "baseStats": {
+        "HP": {
+          "min": 558,
+          "max": 88320
+        },
+        "WG": {
+          "min": 15,
+          "max": 40
+        },
+        "Speed": {
+          "min": 63,
+          "max": 96
+        },
+        "Atk": {
+          "min": 120,
+          "max": 5435
+        },
+        "Def": {
+          "min": 44,
+          "max": 1200
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 50,
+          "max": 300
+        },
+        "BuffResist": {
+          "min": 80,
+          "max": 300
+        }
+      },
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "153919"
+        },
+        {
+          "slot": 2,
+          "id": "153920"
+        },
+        {
+          "slot": 3,
+          "id": "153921"
+        },
+        {
+          "slot": 12,
+          "id": "153922"
+        }
+      ]
+    },
+    "4500386": {
+      "id": "4500386",
+      "element": "CET_DARK",
+      "class": "CCT_MAGE",
+      "subClass": "ENCHANTER",
+      "race": "CRT_HUMAN",
+      "basicStar": 3,
+      "baseStats": {
+        "HP": {
+          "min": 595,
+          "max": 99360
+        },
+        "WG": {
+          "min": 18,
+          "max": 43
+        },
+        "Speed": {
+          "min": 63,
+          "max": 96
+        },
+        "Atk": {
+          "min": 120,
+          "max": 5952
+        },
+        "Def": {
+          "min": 44,
+          "max": 1320
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 50,
+          "max": 300
+        },
+        "BuffResist": {
+          "min": 80,
+          "max": 300
+        }
+      },
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "153919"
+        },
+        {
+          "slot": 2,
+          "id": "153920"
+        },
+        {
+          "slot": 3,
+          "id": "153921"
+        },
+        {
+          "slot": 12,
+          "id": "153922"
+        }
+      ]
+    },
+    "4500390": {
+      "id": "4500390",
+      "element": "CET_LIGHT",
+      "class": "CCT_MAGE",
+      "subClass": "NONE",
+      "race": "CRT_ALIEN",
+      "basicStar": 3,
+      "baseStats": {
+        "HP": {
+          "min": 1860,
+          "max": 117760
+        },
+        "WG": {
+          "min": 20,
+          "max": 45
+        },
+        "Speed": {
+          "min": 66,
+          "max": 99
+        },
+        "Atk": {
+          "min": 180,
+          "max": 6367
+        },
+        "Def": {
+          "min": 44,
+          "max": 1199
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 46,
+          "max": 140
+        },
+        "BuffResist": {
+          "min": 40,
+          "max": 120
+        }
+      },
+      "buffImmune": [
+        "BT_GOLDEN_CURSE",
+        "BT_STUN",
+        "BT_FREEZE",
+        "BT_STONE",
+        "BT_AGGRO",
+        "BT_SILENCE"
+      ],
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "155351"
+        },
+        {
+          "slot": 2,
+          "id": "155352"
+        },
+        {
+          "slot": 3,
+          "id": "110828"
+        },
+        {
+          "slot": 12,
+          "id": "155272"
+        }
+      ]
+    },
+    "4500391": {
+      "id": "4500391",
+      "element": "CET_LIGHT",
+      "class": "CCT_MAGE",
+      "subClass": "NONE",
+      "race": "CRT_ALIEN",
+      "basicStar": 3,
+      "baseStats": {
+        "HP": {
+          "min": 1984,
+          "max": 132480
+        },
+        "WG": {
+          "min": 23,
+          "max": 48
+        },
+        "Speed": {
+          "min": 66,
+          "max": 99
+        },
+        "Atk": {
+          "min": 180,
+          "max": 6974
+        },
+        "Def": {
+          "min": 44,
+          "max": 1319
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 46,
+          "max": 140
+        },
+        "BuffResist": {
+          "min": 40,
+          "max": 120
+        }
+      },
+      "buffImmune": [
+        "BT_GOLDEN_CURSE",
+        "BT_STUN",
+        "BT_FREEZE",
+        "BT_STONE",
+        "BT_AGGRO",
+        "BT_SILENCE"
+      ],
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "155351"
+        },
+        {
+          "slot": 2,
+          "id": "155352"
+        },
+        {
+          "slot": 3,
+          "id": "110828"
+        },
+        {
+          "slot": 12,
+          "id": "155272"
+        },
+        {
+          "slot": 13,
+          "id": "155303"
+        }
+      ]
+    },
+    "4500392": {
+      "id": "4500392",
+      "element": "CET_DARK",
+      "class": "CCT_RANGER",
+      "subClass": "TACTICIAN",
+      "race": "CRT_MONAD",
+      "basicStar": 3,
+      "baseStats": {
+        "HP": {
+          "min": 558,
+          "max": 88320
+        },
+        "WG": {
+          "min": 20,
+          "max": 45
+        },
+        "Speed": {
+          "min": 63,
+          "max": 96
+        },
+        "Atk": {
+          "min": 120,
+          "max": 5435
+        },
+        "Def": {
+          "min": 44,
+          "max": 1200
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 36,
+          "max": 112
+        },
+        "BuffResist": {
+          "min": 32,
+          "max": 96
+        }
+      },
+      "buffImmune": [
+        "BT_GOLDEN_CURSE",
+        "BT_STUN",
+        "BT_FREEZE",
+        "BT_STONE",
+        "BT_AGGRO",
+        "BT_SILENCE"
+      ],
+      "statBuffImmune": ["ST_SPEED"],
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "132083"
+        },
+        {
+          "slot": 2,
+          "id": "132084"
+        },
+        {
+          "slot": 3,
+          "id": "132085"
+        }
+      ]
+    },
+    "4500393": {
+      "id": "4500393",
+      "element": "CET_DARK",
+      "class": "CCT_RANGER",
+      "subClass": "TACTICIAN",
+      "race": "CRT_MONAD",
+      "basicStar": 3,
+      "baseStats": {
+        "HP": {
+          "min": 595,
+          "max": 99360
+        },
+        "WG": {
+          "min": 23,
+          "max": 48
+        },
+        "Speed": {
+          "min": 63,
+          "max": 96
+        },
+        "Atk": {
+          "min": 120,
+          "max": 5952
+        },
+        "Def": {
+          "min": 44,
+          "max": 1320
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 36,
+          "max": 112
+        },
+        "BuffResist": {
+          "min": 32,
+          "max": 96
+        }
+      },
+      "buffImmune": [
+        "BT_GOLDEN_CURSE",
+        "BT_STUN",
+        "BT_FREEZE",
+        "BT_STONE",
+        "BT_AGGRO",
+        "BT_SILENCE"
+      ],
+      "statBuffImmune": ["ST_SPEED"],
+      "rage": {
+        "trigger": "NONE",
+        "steps": [],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "132083"
+        },
+        {
+          "slot": 2,
+          "id": "132084"
+        },
+        {
+          "slot": 3,
+          "id": "132085"
+        }
+      ]
+    },
+    "4500394": {
+      "id": "4500394",
+      "element": "CET_DARK",
+      "class": "CCT_RANGER",
+      "subClass": "TACTICIAN",
+      "race": "CRT_MONAD",
+      "basicStar": 3,
+      "baseStats": {
+        "HP": {
+          "min": 3348,
+          "max": 202400
+        },
+        "WG": {
+          "min": 20,
+          "max": 50
+        },
+        "Speed": {
+          "min": 55,
+          "max": 99
+        },
+        "Atk": {
+          "min": 144,
+          "max": 6549
+        },
+        "Def": {
+          "min": 2500,
+          "max": 2732
+        },
+        "DMGReduceRate": {
+          "min": 0,
+          "max": 100
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "BuffChance": {
+          "min": 63,
+          "max": 190
+        },
+        "BuffResist": {
+          "min": 26,
+          "max": 100
+        }
+      },
+      "buffImmune": [
+        "BT_GOLDEN_CURSE",
+        "BT_STUN",
+        "BT_FREEZE",
+        "BT_STONE",
+        "BT_AGGRO",
+        "BT_SILENCE"
+      ],
+      "statBuffImmune": ["ST_SPEED"],
+      "rage": {
+        "trigger": "TURN_COUNT",
+        "steps": [
+          {
+            "value": 4,
+            "duration": 4
+          }
+        ],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "132083"
+        },
+        {
+          "slot": 2,
+          "id": "132084"
+        },
+        {
+          "slot": 3,
+          "id": "132085"
+        },
+        {
+          "slot": 12,
+          "id": "132086"
+        },
+        {
+          "slot": 15,
+          "id": "132088"
+        },
+        {
+          "slot": 16,
+          "id": "132089"
+        }
+      ]
+    },
+    "4500395": {
+      "id": "4500395",
+      "element": "CET_DARK",
+      "class": "CCT_RANGER",
+      "subClass": "TACTICIAN",
+      "race": "CRT_MONAD",
+      "basicStar": 3,
+      "baseStats": {
+        "HP": {
+          "min": 4340,
+          "max": 279680
+        },
+        "WG": {
+          "min": 30,
+          "max": 60
+        },
+        "Speed": {
+          "min": 55,
+          "max": 99
+        },
+        "Atk": {
+          "min": 185,
+          "max": 9500
+        },
+        "Def": {
+          "min": 2500,
+          "max": 2732
+        },
+        "DMGReduceRate": {
+          "min": 500,
+          "max": 500
+        },
+        "CriticalRate": {
+          "min": 100,
+          "max": 100
+        },
+        "CriticalDMGRate": {
+          "min": 1500,
+          "max": 1500
+        },
+        "PiercePowerRate": {
+          "min": 100,
+          "max": 100
+        },
+        "BuffChance": {
+          "min": 500,
+          "max": 500
+        },
+        "BuffResist": {
+          "min": 26,
+          "max": 100
+        },
+        "DamageBoost": {
+          "min": 1000,
+          "max": 1000
+        }
+      },
+      "buffImmune": [
+        "BT_GOLDEN_CURSE",
+        "BT_STUN",
+        "BT_FREEZE",
+        "BT_STONE",
+        "BT_AGGRO",
+        "BT_SILENCE"
+      ],
+      "statBuffImmune": ["ST_SPEED"],
+      "rage": {
+        "trigger": "TURN_COUNT",
+        "steps": [
+          {
+            "value": 4,
+            "duration": 4
+          }
+        ],
+        "breakBuffIds": ["BID_BREAK_1", "BID_BREAK_2", "BID_BREAK_3"]
+      },
+      "skills": [
+        {
+          "slot": 1,
+          "id": "132083"
+        },
+        {
+          "slot": 2,
+          "id": "132084"
+        },
+        {
+          "slot": 3,
+          "id": "132085"
+        },
+        {
+          "slot": 12,
+          "id": "132086"
+        },
+        {
+          "slot": 13,
+          "id": "135126"
+        },
+        {
+          "slot": 15,
+          "id": "132088"
+        },
+        {
+          "slot": 16,
+          "id": "132089"
         }
       ]
     },
@@ -211998,10 +213574,6 @@
         "BuffResist": {
           "min": 210,
           "max": 300
-        },
-        "DamageBoost": {
-          "min": 1000,
-          "max": 1000
         }
       },
       "buffImmune": [
@@ -212097,10 +213669,6 @@
         "BuffResist": {
           "min": 210,
           "max": 300
-        },
-        "DamageBoost": {
-          "min": 1000,
-          "max": 1000
         }
       },
       "buffImmune": [
@@ -212207,10 +213775,6 @@
         "BuffResist": {
           "min": 210,
           "max": 300
-        },
-        "DamageBoost": {
-          "min": 1000,
-          "max": 1000
         }
       },
       "buffImmune": [
@@ -212321,10 +213885,6 @@
         "BuffResist": {
           "min": 210,
           "max": 300
-        },
-        "DamageBoost": {
-          "min": 1000,
-          "max": 1000
         }
       },
       "buffImmune": [
@@ -212435,10 +213995,6 @@
         "BuffResist": {
           "min": 210,
           "max": 300
-        },
-        "DamageBoost": {
-          "min": 1000,
-          "max": 1000
         }
       },
       "buffImmune": [
@@ -212549,10 +214105,6 @@
         "BuffResist": {
           "min": 210,
           "max": 300
-        },
-        "DamageBoost": {
-          "min": 1000,
-          "max": 1000
         }
       },
       "buffImmune": [
@@ -212659,10 +214211,6 @@
         "BuffResist": {
           "min": 210,
           "max": 300
-        },
-        "DamageBoost": {
-          "min": 1000,
-          "max": 1000
         }
       },
       "buffImmune": [
@@ -212773,10 +214321,6 @@
         "BuffResist": {
           "min": 210,
           "max": 300
-        },
-        "DamageBoost": {
-          "min": 1000,
-          "max": 1000
         }
       },
       "buffImmune": [
@@ -212887,10 +214431,6 @@
         "BuffResist": {
           "min": 210,
           "max": 300
-        },
-        "DamageBoost": {
-          "min": 1000,
-          "max": 1000
         }
       },
       "buffImmune": [
@@ -212994,10 +214534,6 @@
         "BuffResist": {
           "min": 210,
           "max": 300
-        },
-        "DamageBoost": {
-          "min": 1000,
-          "max": 1000
         }
       },
       "buffImmune": [
@@ -213101,10 +214637,6 @@
         "BuffResist": {
           "min": 210,
           "max": 300
-        },
-        "DamageBoost": {
-          "min": 1000,
-          "max": 1000
         }
       },
       "buffImmune": [
@@ -242402,6 +243934,62 @@
         }
       ]
     },
+    "132086": {
+      "id": "132086",
+      "type": "SKT_MONSTER_1",
+      "subType": "PASSIVE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 0,
+          "wgReduce": 0,
+          "buffIds": [
+            "event_monster_buff_538",
+            "event_monster_buff_539",
+            "event_monster_buff_540",
+            "armor_common_1"
+          ],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
+    },
+    "132088": {
+      "id": "132088",
+      "type": "SKT_RAGE_ENTER1",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1500,
+          "wgReduce": 0,
+          "buffIds": ["Common_Rage_Buff_1", "Common_Rage_Buff_2", "common_monster_passive_wg1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
+    },
+    "132089": {
+      "id": "132089",
+      "type": "SKT_RAGE_FINISH1",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 3000,
+          "wgReduce": 0,
+          "buffIds": ["event_monster_buff_437", "event_monster_buff_437_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
+    },
     "132101": {
       "id": "132101",
       "type": "SKT_FIRST",
@@ -246744,6 +248332,23 @@
           "damageFactor": 1300,
           "wgReduce": 0,
           "buffIds": ["4086001_6_11", "4086001_6_7", "4086001_6_8", "4086001_6_9", "4086001_6_10"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
+    },
+    "135126": {
+      "id": "135126",
+      "type": "SKT_MONSTER_1",
+      "subType": "PASSIVE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 0,
+          "wgReduce": 0,
+          "buffIds": ["4500352_4_1", "4500352_4_2_1", "4500352_4_2_2"],
           "cool": 0,
           "startCool": 0
         }
@@ -257699,6 +259304,23 @@
         }
       ]
     },
+    "153922": {
+      "id": "153922",
+      "type": "SKT_MONSTER_1",
+      "subType": "PASSIVE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 0,
+          "wgReduce": 0,
+          "buffIds": ["event_monster_buff_580", "event_monster_buff_581"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
+    },
     "154001": {
       "id": "154001",
       "type": "SKT_MONSTER_1",
@@ -265942,13 +267564,7 @@
           "level": 1,
           "damageFactor": 0,
           "wgReduce": 0,
-          "buffIds": [
-            "chaoos_ksai_4_1",
-            "chaoos_ksai_4_2",
-            "chaoos_ksai_4_3",
-            "chaoos_ksai_4_4",
-            "chaoos_ksai_4_5"
-          ],
+          "buffIds": ["chaoos_ksai_4_1", "chaoos_ksai_4_2", "chaoos_ksai_4_3", "chaoos_ksai_4_4"],
           "cool": 0,
           "startCool": 0
         }
@@ -269860,7 +271476,6 @@
     "chaos_lift_resist_up7",
     "chaos_lift_resist_up8",
     "chaos_lift_resist_up9",
-    "chaos_random_action_enhance",
     "chaos_random_action_gauge",
     "chaos_random_anti_armor",
     "chaos_random_attack",
@@ -269873,8 +271488,6 @@
     "chaos_random_rage_kill",
     "chaos_random_rage_seal",
     "chaos_random_speed_up",
-    "chaos_random_wg_down",
-    "chaos_random_wg_heal",
     "geis_accuracy_down_1",
     "geis_accuracy_up_2",
     "geis_accuracy_up_3",

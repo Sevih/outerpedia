@@ -2327,6 +2327,47 @@
       ]
     },
     {
+      "contentType": "MYROOM",
+      "requirements": [
+        {
+          "stage": "S1-4-15",
+          "dungeonName": {
+            "en": "Toward the Southern Sea",
+            "jp": "南海へ",
+            "kr": "남해를 향해",
+            "zh": "向着南海",
+            "fr": "Vers la mer du Sud",
+            "es": "Hacia el Mar del Sur"
+          },
+          "areaName": {
+            "en": "Everyone's Wish",
+            "jp": "みんなの願い",
+            "kr": "모두의 소원",
+            "zh": "大家的愿望",
+            "fr": "souhait de tous",
+            "es": "El deseo de todos"
+          },
+          "mode": "story"
+        }
+      ],
+      "lockScreenName": {
+        "en": "My Room",
+        "jp": "マイルーム",
+        "kr": "마이룸",
+        "zh": "我的房间",
+        "fr": "Ma chambre",
+        "es": "Mi habitación"
+      },
+      "officialName": {
+        "en": "My Room",
+        "jp": "マイルーム",
+        "kr": "마이룸",
+        "zh": "我的房间",
+        "fr": "Ma chambre",
+        "es": "Mi habitación"
+      }
+    },
+    {
       "contentType": "ORIGIN_STORY",
       "requirements": [
         {

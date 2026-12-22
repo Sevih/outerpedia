@@ -16920,7 +16920,19 @@
     },
     "aiType": "attack",
     "pushBack": true,
-    "pushUp": true
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "140506",
+        "level": 193,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140507",
+        "level": 193,
+        "hpLines": 10
+      }
+    ]
   },
   "4001802": {
     "id": "4001802",
@@ -16975,7 +16987,19 @@
     },
     "aiType": "attack",
     "pushBack": true,
-    "pushUp": true
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "140506",
+        "level": 193,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140507",
+        "level": 193,
+        "hpLines": 10
+      }
+    ]
   },
   "4001803": {
     "id": "4001803",
@@ -20622,7 +20646,24 @@
     },
     "aiType": "attack",
     "pushBack": true,
-    "pushUp": true
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "140506",
+        "level": 193,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140507",
+        "level": 193,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141505",
+        "level": 212,
+        "hpLines": 10
+      }
+    ]
   },
   "4002901": {
     "id": "4002901",
@@ -23701,7 +23742,14 @@
     },
     "aiType": "attack",
     "pushBack": true,
-    "pushUp": true
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "140506",
+        "level": 193,
+        "hpLines": 10
+      }
+    ]
   },
   "4003802": {
     "id": "4003802",
@@ -40278,6 +40326,16 @@
         "dungeon": "130612",
         "level": 149,
         "hpLines": 10
+      },
+      {
+        "dungeon": "140503",
+        "level": 192,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140504",
+        "level": 192,
+        "hpLines": 10
       }
     ]
   },
@@ -40349,6 +40407,11 @@
       {
         "dungeon": "130612",
         "level": 149,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140503",
+        "level": 192,
         "hpLines": 10
       }
     ]
@@ -40431,6 +40494,11 @@
       {
         "dungeon": "130612",
         "level": 149,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140504",
+        "level": 192,
         "hpLines": 10
       }
     ]
@@ -41900,6 +41968,11 @@
       {
         "dungeon": "130511",
         "level": 149,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140503",
+        "level": 192,
         "hpLines": 10
       }
     ]
@@ -60725,6 +60798,16 @@
     "pushUp": true,
     "spawns": [
       {
+        "dungeon": "141505",
+        "level": 212,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141506",
+        "level": 212,
+        "hpLines": 10
+      },
+      {
         "dungeon": "210201",
         "level": 69,
         "hpLines": 10
@@ -60801,6 +60884,16 @@
     "pushBack": true,
     "pushUp": true,
     "spawns": [
+      {
+        "dungeon": "141505",
+        "level": 212,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141506",
+        "level": 212,
+        "hpLines": 10
+      },
       {
         "dungeon": "210201",
         "level": 69,
@@ -63318,6 +63411,11 @@
     "pushUp": true,
     "spawns": [
       {
+        "dungeon": "141506",
+        "level": 212,
+        "hpLines": 10
+      },
+      {
         "dungeon": "210202",
         "level": 69,
         "hpLines": 10
@@ -65804,6 +65902,11 @@
     "pushBack": true,
     "pushUp": true,
     "spawns": [
+      {
+        "dungeon": "141505",
+        "level": 212,
+        "hpLines": 10
+      },
       {
         "dungeon": "210202",
         "level": 69,
@@ -75138,6 +75241,16 @@
         "hpLines": 10
       },
       {
+        "dungeon": "141503",
+        "level": 211,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141504",
+        "level": 211,
+        "hpLines": 10
+      },
+      {
         "dungeon": "210101",
         "level": 65,
         "hpLines": 10
@@ -75212,6 +75325,11 @@
       {
         "dungeon": "131609",
         "level": 169,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141503",
+        "level": 211,
         "hpLines": 10
       }
     ]
@@ -75294,6 +75412,11 @@
       {
         "dungeon": "131609",
         "level": 169,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141504",
+        "level": 211,
         "hpLines": 10
       },
       {
@@ -75947,6 +76070,11 @@
       {
         "dungeon": "131508",
         "level": 168,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141503",
+        "level": 211,
         "hpLines": 10
       },
       {
@@ -81427,6 +81555,294 @@
       }
     ]
   },
+  "4201201": {
+    "id": "4201201",
+    "name": {
+      "en": "Sand Soldier Khopesh",
+      "jp": "砂の兵士〈鎌〉",
+      "kr": "모래 병사 코피스",
+      "zh": "沙漠弯刀兵",
+      "fr": "Soldat des sables au khopesh",
+      "es": "Soldado de arena con khopesh"
+    },
+    "type": "monster",
+    "race": "human",
+    "class": "striker",
+    "element": "light",
+    "rarity": 1,
+    "icon": "4101201",
+    "skills": ["110643"],
+    "stats": {
+      "hp": {
+        "min": 84,
+        "max": 12512
+      },
+      "atk": {
+        "min": 61,
+        "max": 5625
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 79,
+        "max": 79
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 14,
+        "max": 45
+      },
+      "buff_resist": {
+        "min": 20,
+        "max": 60
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "140501",
+        "level": 191,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140509",
+        "level": 194,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4201202": {
+    "id": "4201202",
+    "name": {
+      "en": "Sand Soldier Spear",
+      "jp": "砂の兵士〈槍〉",
+      "kr": "모래 병사 창",
+      "zh": "沙漠长矛兵",
+      "fr": "Lance du Soldat des Sables",
+      "es": "Soldado de Arena Lanza"
+    },
+    "type": "monster",
+    "race": "human",
+    "class": "defender",
+    "element": "fire",
+    "rarity": 1,
+    "icon": "4101202",
+    "skills": ["110644"],
+    "stats": {
+      "hp": {
+        "min": 84,
+        "max": 12512
+      },
+      "atk": {
+        "min": 61,
+        "max": 5625
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 79,
+        "max": 79
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 14,
+        "max": 45
+      },
+      "buff_resist": {
+        "min": 20,
+        "max": 60
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "140501",
+        "level": 191,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140502",
+        "level": 191,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140509",
+        "level": 194,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140510",
+        "level": 194,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4201203": {
+    "id": "4201203",
+    "name": {
+      "en": "Sand Soldier Staff",
+      "jp": "砂の兵士〈杖〉",
+      "kr": "모래 병사 지팡이",
+      "zh": "沙漠持杖兵",
+      "fr": "Bâton du Soldat des Sables",
+      "es": "Bastón del Soldado de Arena"
+    },
+    "type": "monster",
+    "race": "human",
+    "class": "mage",
+    "element": "dark",
+    "rarity": 1,
+    "icon": "4101203",
+    "skills": ["110645"],
+    "stats": {
+      "hp": {
+        "min": 84,
+        "max": 12512
+      },
+      "atk": {
+        "min": 61,
+        "max": 5625
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 79,
+        "max": 79
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 14,
+        "max": 45
+      },
+      "buff_resist": {
+        "min": 20,
+        "max": 60
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "140502",
+        "level": 191,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140510",
+        "level": 194,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4201204": {
+    "id": "4201204",
+    "name": {
+      "en": "Sand Soldier Fan Axe",
+      "jp": "砂の兵士〈斧〉",
+      "kr": "모래 병사 팬액스",
+      "zh": "沙漠斧头兵",
+      "fr": "Hache-éventail du Soldat des Sables",
+      "es": "Soldado Duna Abanico"
+    },
+    "type": "monster",
+    "race": "human",
+    "class": "striker",
+    "element": "earth",
+    "rarity": 1,
+    "icon": "4101204",
+    "skills": ["110646"],
+    "stats": {
+      "hp": {
+        "min": 84,
+        "max": 12512
+      },
+      "atk": {
+        "min": 61,
+        "max": 5625
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 79,
+        "max": 79
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 14,
+        "max": 45
+      },
+      "buff_resist": {
+        "min": 20,
+        "max": 60
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "140501",
+        "level": 191,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140502",
+        "level": 191,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140509",
+        "level": 194,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140510",
+        "level": 194,
+        "hpLines": 10
+      }
+    ]
+  },
   "4201803": {
     "id": "4201803",
     "name": {
@@ -82197,6 +82613,81 @@
       {
         "dungeon": "121507",
         "level": 105
+      }
+    ]
+  },
+  "4202201": {
+    "id": "4202201",
+    "name": {
+      "en": "Sand Soldier Khopesh",
+      "jp": "砂の兵士〈鎌〉",
+      "kr": "모래 병사 코피스",
+      "zh": "沙漠弯刀兵",
+      "fr": "Soldat des sables au khopesh",
+      "es": "Soldado de arena con khopesh"
+    },
+    "type": "named",
+    "race": "human",
+    "class": "striker",
+    "element": "light",
+    "rarity": 2,
+    "icon": "4102201",
+    "skills": ["110643", "110647", "110463"],
+    "stats": {
+      "hp": {
+        "min": 218,
+        "max": 32531
+      },
+      "atk": {
+        "min": 64,
+        "max": 5814
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 90,
+        "max": 90
+      },
+      "guard": {
+        "min": 9,
+        "max": 30
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 0,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 21,
+        "max": 63
+      },
+      "buff_resist": {
+        "min": 33,
+        "max": 100
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "140502",
+        "level": 191,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140510",
+        "level": 194,
+        "hpLines": 10
       }
     ]
   },
@@ -83031,6 +83522,91 @@
       {
         "dungeon": "210306",
         "level": 74,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4203201": {
+    "id": "4203201",
+    "name": {
+      "en": "Sand Soldier Staff",
+      "jp": "砂の兵士〈杖〉",
+      "kr": "모래 병사 지팡이",
+      "zh": "沙漠持杖兵",
+      "fr": "Bâton du Soldat des Sables",
+      "es": "Bastón del Soldado de Arena"
+    },
+    "type": "boss",
+    "race": "human",
+    "class": "mage",
+    "element": "dark",
+    "rarity": 2,
+    "icon": "4103201",
+    "skills": ["110645", "110649", "110650", "120463"],
+    "stats": {
+      "hp": {
+        "min": 558,
+        "max": 88320
+      },
+      "atk": {
+        "min": 120,
+        "max": 5435
+      },
+      "def": {
+        "min": 44,
+        "max": 1200
+      },
+      "speed": {
+        "min": 63,
+        "max": 96
+      },
+      "guard": {
+        "min": 15,
+        "max": 40
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 0,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 36,
+        "max": 112
+      },
+      "buff_resist": {
+        "min": 32,
+        "max": 96
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "140501",
+        "level": 191,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140502",
+        "level": 191,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140509",
+        "level": 194,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "140510",
+        "level": 194,
         "hpLines": 10
       }
     ]
@@ -88997,6 +89573,294 @@
     "pushBack": true,
     "pushUp": true
   },
+  "4301201": {
+    "id": "4301201",
+    "name": {
+      "en": "Sand Soldier Khopesh",
+      "jp": "砂の兵士〈鎌〉",
+      "kr": "모래 병사 코피스",
+      "zh": "沙漠弯刀兵",
+      "fr": "Soldat des sables au khopesh",
+      "es": "Soldado de arena con khopesh"
+    },
+    "type": "monster",
+    "race": "human",
+    "class": "striker",
+    "element": "light",
+    "rarity": 1,
+    "icon": "4101201",
+    "skills": ["110643"],
+    "stats": {
+      "hp": {
+        "min": 84,
+        "max": 12512
+      },
+      "atk": {
+        "min": 61,
+        "max": 5625
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 79,
+        "max": 79
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 14,
+        "max": 45
+      },
+      "buff_resist": {
+        "min": 20,
+        "max": 60
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "141501",
+        "level": 210,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141508",
+        "level": 213,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4301202": {
+    "id": "4301202",
+    "name": {
+      "en": "Sand Soldier Spear",
+      "jp": "砂の兵士〈槍〉",
+      "kr": "모래 병사 창",
+      "zh": "沙漠长矛兵",
+      "fr": "Lance du Soldat des Sables",
+      "es": "Soldado de Arena Lanza"
+    },
+    "type": "monster",
+    "race": "human",
+    "class": "defender",
+    "element": "fire",
+    "rarity": 1,
+    "icon": "4101202",
+    "skills": ["110644"],
+    "stats": {
+      "hp": {
+        "min": 84,
+        "max": 12512
+      },
+      "atk": {
+        "min": 61,
+        "max": 5625
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 79,
+        "max": 79
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 14,
+        "max": 45
+      },
+      "buff_resist": {
+        "min": 20,
+        "max": 60
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "141501",
+        "level": 210,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141502",
+        "level": 210,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141508",
+        "level": 213,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141509",
+        "level": 214,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4301203": {
+    "id": "4301203",
+    "name": {
+      "en": "Sand Soldier Staff",
+      "jp": "砂の兵士〈杖〉",
+      "kr": "모래 병사 지팡이",
+      "zh": "沙漠持杖兵",
+      "fr": "Bâton du Soldat des Sables",
+      "es": "Bastón del Soldado de Arena"
+    },
+    "type": "monster",
+    "race": "human",
+    "class": "mage",
+    "element": "dark",
+    "rarity": 1,
+    "icon": "4101203",
+    "skills": ["110645"],
+    "stats": {
+      "hp": {
+        "min": 84,
+        "max": 12512
+      },
+      "atk": {
+        "min": 61,
+        "max": 5625
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 79,
+        "max": 79
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 14,
+        "max": 45
+      },
+      "buff_resist": {
+        "min": 20,
+        "max": 60
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "141502",
+        "level": 210,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141509",
+        "level": 214,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4301204": {
+    "id": "4301204",
+    "name": {
+      "en": "Sand Soldier Fan Axe",
+      "jp": "砂の兵士〈斧〉",
+      "kr": "모래 병사 팬액스",
+      "zh": "沙漠斧头兵",
+      "fr": "Hache-éventail du Soldat des Sables",
+      "es": "Soldado Duna Abanico"
+    },
+    "type": "monster",
+    "race": "human",
+    "class": "striker",
+    "element": "earth",
+    "rarity": 1,
+    "icon": "4101204",
+    "skills": ["110646"],
+    "stats": {
+      "hp": {
+        "min": 84,
+        "max": 12512
+      },
+      "atk": {
+        "min": 61,
+        "max": 5625
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 79,
+        "max": 79
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "buff_chance": {
+        "min": 14,
+        "max": 45
+      },
+      "buff_resist": {
+        "min": 20,
+        "max": 60
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "141501",
+        "level": 210,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141502",
+        "level": 210,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141508",
+        "level": 213,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141509",
+        "level": 214,
+        "hpLines": 10
+      }
+    ]
+  },
   "4301803": {
     "id": "4301803",
     "name": {
@@ -89283,6 +90147,81 @@
     "pushBack": true,
     "pushUp": true
   },
+  "4302201": {
+    "id": "4302201",
+    "name": {
+      "en": "Sand Soldier Khopesh",
+      "jp": "砂の兵士〈鎌〉",
+      "kr": "모래 병사 코피스",
+      "zh": "沙漠弯刀兵",
+      "fr": "Soldat des sables au khopesh",
+      "es": "Soldado de arena con khopesh"
+    },
+    "type": "named",
+    "race": "human",
+    "class": "striker",
+    "element": "light",
+    "rarity": 2,
+    "icon": "4102201",
+    "skills": ["110643", "110647", "110463"],
+    "stats": {
+      "hp": {
+        "min": 218,
+        "max": 32531
+      },
+      "atk": {
+        "min": 64,
+        "max": 5814
+      },
+      "def": {
+        "min": 37,
+        "max": 1000
+      },
+      "speed": {
+        "min": 90,
+        "max": 90
+      },
+      "guard": {
+        "min": 9,
+        "max": 30
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 0,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 21,
+        "max": 63
+      },
+      "buff_resist": {
+        "min": 33,
+        "max": 100
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "141502",
+        "level": 210,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141509",
+        "level": 214,
+        "hpLines": 10
+      }
+    ]
+  },
   "4303091": {
     "id": "4303091",
     "name": {
@@ -89358,6 +90297,91 @@
       {
         "dungeon": "141206",
         "level": 197,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4303201": {
+    "id": "4303201",
+    "name": {
+      "en": "Sand Soldier Staff",
+      "jp": "砂の兵士〈杖〉",
+      "kr": "모래 병사 지팡이",
+      "zh": "沙漠持杖兵",
+      "fr": "Bâton du Soldat des Sables",
+      "es": "Bastón del Soldado de Arena"
+    },
+    "type": "boss",
+    "race": "human",
+    "class": "mage",
+    "element": "dark",
+    "rarity": 2,
+    "icon": "4103201",
+    "skills": ["110645", "110649", "110650", "120463"],
+    "stats": {
+      "hp": {
+        "min": 595,
+        "max": 99360
+      },
+      "atk": {
+        "min": 120,
+        "max": 5952
+      },
+      "def": {
+        "min": 44,
+        "max": 1320
+      },
+      "speed": {
+        "min": 63,
+        "max": 96
+      },
+      "guard": {
+        "min": 18,
+        "max": 43
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 0,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 36,
+        "max": 112
+      },
+      "buff_resist": {
+        "min": 32,
+        "max": 96
+      }
+    },
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "141501",
+        "level": 210,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141502",
+        "level": 210,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141508",
+        "level": 213,
+        "hpLines": 10
+      },
+      {
+        "dungeon": "141509",
+        "level": 214,
         "hpLines": 10
       }
     ]
@@ -124234,6 +125258,610 @@
         "hpLines": 10
       }
     ]
+  },
+  "4500385": {
+    "id": "4500385",
+    "name": {
+      "en": "Eternal",
+      "jp": "エターナル",
+      "kr": "이터널",
+      "zh": "伊特诺",
+      "fr": "Eternal",
+      "es": "Eternal"
+    },
+    "type": "boss",
+    "race": "human",
+    "class": "mage",
+    "element": "dark",
+    "rarity": 3,
+    "icon": "270004301",
+    "skills": ["153919", "153920", "153921", "153922"],
+    "stats": {
+      "hp": {
+        "min": 558,
+        "max": 88320
+      },
+      "atk": {
+        "min": 120,
+        "max": 5435
+      },
+      "def": {
+        "min": 44,
+        "max": 1200
+      },
+      "speed": {
+        "min": 63,
+        "max": 96
+      },
+      "guard": {
+        "min": 15,
+        "max": 40
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 0,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 50,
+        "max": 300
+      },
+      "buff_resist": {
+        "min": 80,
+        "max": 300
+      }
+    },
+    "subClass": "enchanter",
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "140508",
+        "level": 194,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4500386": {
+    "id": "4500386",
+    "name": {
+      "en": "Eternal",
+      "jp": "エターナル",
+      "kr": "이터널",
+      "zh": "伊特诺",
+      "fr": "Eternal",
+      "es": "Eternal"
+    },
+    "type": "boss",
+    "race": "human",
+    "class": "mage",
+    "element": "dark",
+    "rarity": 3,
+    "icon": "270004301",
+    "skills": ["153919", "153920", "153921", "153922"],
+    "stats": {
+      "hp": {
+        "min": 595,
+        "max": 99360
+      },
+      "atk": {
+        "min": 120,
+        "max": 5952
+      },
+      "def": {
+        "min": 44,
+        "max": 1320
+      },
+      "speed": {
+        "min": 63,
+        "max": 96
+      },
+      "guard": {
+        "min": 18,
+        "max": 43
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 0,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 50,
+        "max": 300
+      },
+      "buff_resist": {
+        "min": 80,
+        "max": 300
+      }
+    },
+    "subClass": "enchanter",
+    "aiType": "attack",
+    "pushBack": true,
+    "pushUp": true,
+    "spawns": [
+      {
+        "dungeon": "141507",
+        "level": 213,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4500390": {
+    "id": "4500390",
+    "name": {
+      "en": "Giant Void Creature",
+      "jp": "巨大虚無生命体",
+      "kr": "거대 공허 생명체",
+      "zh": "巨型虚空生命体",
+      "fr": "Créature géante du Vide",
+      "es": "Criatura del Vacío Gte."
+    },
+    "type": "area_boss",
+    "race": "alien",
+    "class": "mage",
+    "element": "light",
+    "rarity": 3,
+    "icon": "4464001",
+    "skills": ["155351", "155352", "110828", "155272"],
+    "stats": {
+      "hp": {
+        "min": 1860,
+        "max": 117760
+      },
+      "atk": {
+        "min": 180,
+        "max": 6367
+      },
+      "def": {
+        "min": 44,
+        "max": 1199
+      },
+      "speed": {
+        "min": 66,
+        "max": 99
+      },
+      "guard": {
+        "min": 20,
+        "max": 45
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 0,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 46,
+        "max": 140
+      },
+      "buff_resist": {
+        "min": 40,
+        "max": 120
+      }
+    },
+    "aiType": "attack",
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_STUN", "BT_FREEZE", "BT_STONE", "BT_AGGRO", "BT_SILENCE"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32"],
+    "spawns": [
+      {
+        "dungeon": "140507",
+        "level": 193,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4500391": {
+    "id": "4500391",
+    "name": {
+      "en": "Giant Void Creature",
+      "jp": "巨大虚無生命体",
+      "kr": "거대 공허 생명체",
+      "zh": "巨型虚空生命体",
+      "fr": "Créature géante du Vide",
+      "es": "Criatura del Vacío Gte."
+    },
+    "type": "area_boss",
+    "race": "alien",
+    "class": "mage",
+    "element": "light",
+    "rarity": 3,
+    "icon": "4464001",
+    "skills": ["155351", "155352", "110828", "155272", "155303"],
+    "stats": {
+      "hp": {
+        "min": 1984,
+        "max": 132480
+      },
+      "atk": {
+        "min": 180,
+        "max": 6974
+      },
+      "def": {
+        "min": 44,
+        "max": 1319
+      },
+      "speed": {
+        "min": 66,
+        "max": 99
+      },
+      "guard": {
+        "min": 23,
+        "max": 48
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 0,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 46,
+        "max": 140
+      },
+      "buff_resist": {
+        "min": 40,
+        "max": 120
+      }
+    },
+    "aiType": "attack",
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_STUN", "BT_FREEZE", "BT_STONE", "BT_AGGRO", "BT_SILENCE"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32"],
+    "spawns": [
+      {
+        "dungeon": "141506",
+        "level": 212,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4500392": {
+    "id": "4500392",
+    "name": {
+      "en": "Iota",
+      "jp": "イオータ",
+      "kr": "요타",
+      "zh": "佑妲",
+      "fr": "Iota",
+      "es": "Iota"
+    },
+    "type": "area_boss",
+    "race": "monad",
+    "class": "ranger",
+    "element": "dark",
+    "rarity": 3,
+    "icon": "2000111",
+    "skills": ["132083", "132084", "132085"],
+    "stats": {
+      "hp": {
+        "min": 558,
+        "max": 88320
+      },
+      "atk": {
+        "min": 120,
+        "max": 5435
+      },
+      "def": {
+        "min": 44,
+        "max": 1200
+      },
+      "speed": {
+        "min": 63,
+        "max": 96
+      },
+      "guard": {
+        "min": 20,
+        "max": 45
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 0,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 36,
+        "max": 112
+      },
+      "buff_resist": {
+        "min": 32,
+        "max": 96
+      }
+    },
+    "subClass": "tactician",
+    "aiType": "attack",
+    "pushBack": false,
+    "pushUp": false,
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_STUN", "BT_FREEZE", "BT_STONE", "BT_AGGRO", "BT_SILENCE"],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26"],
+    "spawns": [
+      {
+        "dungeon": "140504",
+        "level": 192,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4500393": {
+    "id": "4500393",
+    "name": {
+      "en": "Iota",
+      "jp": "イオータ",
+      "kr": "요타",
+      "zh": "佑妲",
+      "fr": "Iota",
+      "es": "Iota"
+    },
+    "type": "area_boss",
+    "race": "monad",
+    "class": "ranger",
+    "element": "dark",
+    "rarity": 3,
+    "icon": "2000111",
+    "skills": ["132083", "132084", "132085"],
+    "stats": {
+      "hp": {
+        "min": 595,
+        "max": 99360
+      },
+      "atk": {
+        "min": 120,
+        "max": 5952
+      },
+      "def": {
+        "min": 44,
+        "max": 1320
+      },
+      "speed": {
+        "min": 63,
+        "max": 96
+      },
+      "guard": {
+        "min": 23,
+        "max": 48
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 0,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 36,
+        "max": 112
+      },
+      "buff_resist": {
+        "min": 32,
+        "max": 96
+      }
+    },
+    "subClass": "tactician",
+    "aiType": "attack",
+    "pushBack": false,
+    "pushUp": false,
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_STUN", "BT_FREEZE", "BT_STONE", "BT_AGGRO", "BT_SILENCE"],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26"],
+    "spawns": [
+      {
+        "dungeon": "141504",
+        "level": 211,
+        "hpLines": 10
+      }
+    ]
+  },
+  "4500394": {
+    "id": "4500394",
+    "name": {
+      "en": "Iota",
+      "jp": "イオータ",
+      "kr": "요타",
+      "zh": "佑妲",
+      "fr": "Iota",
+      "es": "Iota"
+    },
+    "type": "area_boss",
+    "race": "monad",
+    "class": "ranger",
+    "element": "dark",
+    "rarity": 3,
+    "icon": "2000111",
+    "skills": ["132083", "132084", "132085", "132086", "132088", "132089"],
+    "stats": {
+      "hp": {
+        "min": 3348,
+        "max": 202400
+      },
+      "atk": {
+        "min": 144,
+        "max": 6549
+      },
+      "def": {
+        "min": 2500,
+        "max": 2732
+      },
+      "speed": {
+        "min": 55,
+        "max": 99
+      },
+      "guard": {
+        "min": 20,
+        "max": 50
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 0,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 63,
+        "max": 190
+      },
+      "buff_resist": {
+        "min": 26,
+        "max": 100
+      }
+    },
+    "subClass": "tactician",
+    "aiType": "attack",
+    "pushBack": false,
+    "pushUp": false,
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_STUN", "BT_FREEZE", "BT_STONE", "BT_AGGRO", "BT_SILENCE"],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26"],
+    "spawns": [
+      {
+        "dungeon": "140512",
+        "level": 195,
+        "hpLines": 10
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 4,
+          "duration": 4
+        }
+      ]
+    }
+  },
+  "4500395": {
+    "id": "4500395",
+    "name": {
+      "en": "Iota",
+      "jp": "イオータ",
+      "kr": "요타",
+      "zh": "佑妲",
+      "fr": "Iota",
+      "es": "Iota"
+    },
+    "type": "area_boss",
+    "race": "monad",
+    "class": "ranger",
+    "element": "dark",
+    "rarity": 3,
+    "icon": "2000111",
+    "skills": ["132083", "132084", "132085", "132086", "135126", "132088", "132089"],
+    "stats": {
+      "hp": {
+        "min": 4340,
+        "max": 279680
+      },
+      "atk": {
+        "min": 185,
+        "max": 9500
+      },
+      "def": {
+        "min": 2500,
+        "max": 2732
+      },
+      "speed": {
+        "min": 55,
+        "max": 99
+      },
+      "guard": {
+        "min": 30,
+        "max": 60
+      },
+      "critical_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "critical_dmg": {
+        "min": 1500,
+        "max": 1500
+      },
+      "dmg_reduce": {
+        "min": 500,
+        "max": 500
+      },
+      "damage_boost": {
+        "min": 1000,
+        "max": 1000
+      },
+      "pierce_power_rate": {
+        "min": 100,
+        "max": 100
+      },
+      "buff_chance": {
+        "min": 500,
+        "max": 500
+      },
+      "buff_resist": {
+        "min": 26,
+        "max": 100
+      }
+    },
+    "subClass": "tactician",
+    "aiType": "attack",
+    "pushBack": false,
+    "pushUp": false,
+    "buffImmune": ["BT_GOLDEN_CURSE", "BT_STUN", "BT_FREEZE", "BT_STONE", "BT_AGGRO", "BT_SILENCE"],
+    "statBuffImmune": ["ST_SPEED"],
+    "immuneTooltips": ["104", "34", "33", "35", "37", "32", "26"],
+    "spawns": [
+      {
+        "dungeon": "141510",
+        "level": 215,
+        "hpLines": 10
+      }
+    ],
+    "rage": {
+      "trigger": "turn_count",
+      "steps": [
+        {
+          "value": 4,
+          "duration": 4
+        }
+      ]
+    }
   },
   "4500999": {
     "id": "4500999",
@@ -289551,8 +291179,8 @@
       "es": "Alterador del Mundo"
     },
     "aiType": "attack",
-    "pushBack": true,
-    "pushUp": true,
+    "pushBack": false,
+    "pushUp": false,
     "buffImmune": [
       "BT_GOLDEN_CURSE",
       "BT_FREEZE",
@@ -382378,10 +384006,6 @@
         "min": 1500,
         "max": 1500
       },
-      "damage_boost": {
-        "min": 1000,
-        "max": 1000
-      },
       "pierce_power_rate": {
         "min": 200,
         "max": 200
@@ -382471,10 +384095,6 @@
       "critical_dmg": {
         "min": 1500,
         "max": 1500
-      },
-      "damage_boost": {
-        "min": 1000,
-        "max": 1000
       },
       "pierce_power_rate": {
         "min": 200,
@@ -382571,10 +384191,6 @@
       "critical_dmg": {
         "min": 1500,
         "max": 1500
-      },
-      "damage_boost": {
-        "min": 1000,
-        "max": 1000
       },
       "pierce_power_rate": {
         "min": 200,
@@ -382678,10 +384294,6 @@
         "min": 1500,
         "max": 1500
       },
-      "damage_boost": {
-        "min": 1000,
-        "max": 1000
-      },
       "pierce_power_rate": {
         "min": 200,
         "max": 200
@@ -382775,10 +384387,6 @@
       "critical_dmg": {
         "min": 1500,
         "max": 1500
-      },
-      "damage_boost": {
-        "min": 1000,
-        "max": 1000
       },
       "pierce_power_rate": {
         "min": 200,
@@ -382879,10 +384487,6 @@
         "min": 1500,
         "max": 1500
       },
-      "damage_boost": {
-        "min": 1000,
-        "max": 1000
-      },
       "pierce_power_rate": {
         "min": 200,
         "max": 200
@@ -382976,10 +384580,6 @@
       "critical_dmg": {
         "min": 1500,
         "max": 1500
-      },
-      "damage_boost": {
-        "min": 1000,
-        "max": 1000
       },
       "pierce_power_rate": {
         "min": 200,
@@ -383075,10 +384675,6 @@
         "min": 1500,
         "max": 1500
       },
-      "damage_boost": {
-        "min": 1000,
-        "max": 1000
-      },
       "pierce_power_rate": {
         "min": 200,
         "max": 200
@@ -383173,10 +384769,6 @@
         "min": 1500,
         "max": 1500
       },
-      "damage_boost": {
-        "min": 1000,
-        "max": 1000
-      },
       "pierce_power_rate": {
         "min": 200,
         "max": 200
@@ -383265,10 +384857,6 @@
         "min": 1500,
         "max": 1500
       },
-      "damage_boost": {
-        "min": 1000,
-        "max": 1000
-      },
       "pierce_power_rate": {
         "min": 200,
         "max": 200
@@ -383348,10 +384936,6 @@
       "critical_dmg": {
         "min": 1500,
         "max": 1500
-      },
-      "damage_boost": {
-        "min": 1000,
-        "max": 1000
       },
       "pierce_power_rate": {
         "min": 200,

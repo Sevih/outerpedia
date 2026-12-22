@@ -6053,8 +6053,8 @@
       "adv": {
         "atk": 20,
         "def": 50,
-        "hp": -50,
-        "spd": -50
+        "hp": -330,
+        "spd": -200
       },
       "buffs": [
         "chaos_lift_dmg_up_1",
@@ -6064,20 +6064,20 @@
       ],
       "desc": [
         {
-          "en": "Boss Damage Dealt <color=#2c6bb7>+200%</color> / Effectiveness <color=#2c6bb7>+10%</color>",
-          "jp": "ボスの与ダメージ<color=#2c6bb7>+200%</color>／効果命中<color=#2c6bb7>+10%</color>",
-          "kr": "보스 피해 <color=#2c6bb7>+200%</color>/효과 적중 <color=#2c6bb7>+10%</color>",
-          "zh": "首领造成的伤害<color=#2c6bb7>+200%</color>／效果命中<color=#2c6bb7>+10%</color>",
-          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+200%</color> / Efficacité <color=#2c6bb7>+10%</color>",
-          "es": "Daño infligido por el jefe <color=#2c6bb7>+200%</color> / Efectividad <color=#2c6bb7>+10%</color>"
+          "en": "Boss Damage Dealt <color=#2c6bb7>+150%</color> / Effectiveness <color=#2c6bb7>+10%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+150%</color>／効果命中<color=#2c6bb7>+10%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+150%</color>/효과 적중 <color=#2c6bb7>+10%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+150%</color>／效果命中<color=#2c6bb7>+10%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+150%</color> / Efficacité <color=#2c6bb7>+10%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+150%</color> / Efectividad <color=#2c6bb7>+10%</color>"
         },
         {
-          "en": "Boss Damage Reduction <color=#2c6bb7>+300%</color> / Resilience <color=#2c6bb7>+10%</color>",
-          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+300%</color>／効果抵抗<color=#2c6bb7>+10%</color>",
-          "kr": "보스 피해 감소 <color=#2c6bb7>+300%</color>/효과 저항 <color=#2c6bb7>+10%</color>",
-          "zh": "首领伤害减免<color=#2c6bb7>+300%</color>／效果抵抗<color=#2c6bb7>+10%</color>",
-          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+300%</color> / Résilience <color=#2c6bb7>+10%</color>",
-          "es": "Reducción de daño del jefe <color=#2c6bb7>+300%</color> / RES <color=#2c6bb7>+10%</color>"
+          "en": "Boss Damage Reduction <color=#2c6bb7>+200%</color> / Resilience <color=#2c6bb7>+10%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+200%</color>／効果抵抗<color=#2c6bb7>+10%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+200%</color>/효과 저항 <color=#2c6bb7>+10%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+200%</color>／效果抵抗<color=#2c6bb7>+10%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+200%</color> / Résilience <color=#2c6bb7>+10%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+200%</color> / RES <color=#2c6bb7>+10%</color>"
         }
       ]
     },
@@ -6088,7 +6088,8 @@
       "adv": {
         "atk": 40,
         "def": 50,
-        "hp": 40
+        "hp": -50,
+        "spd": -50
       },
       "buffs": [
         "chaos_lift_dmg_up_2",
@@ -6098,20 +6099,20 @@
       ],
       "desc": [
         {
-          "en": "Boss Damage Dealt <color=#2c6bb7>+220%</color> / Effectiveness <color=#2c6bb7>+11%</color>",
-          "jp": "ボスの与ダメージ<color=#2c6bb7>+220%</color>／効果命中<color=#2c6bb7>+11%</color>",
-          "kr": "보스 피해 <color=#2c6bb7>+220%</color>/효과 적중 <color=#2c6bb7>+11%</color>",
-          "zh": "首领造成的伤害<color=#2c6bb7>+220%</color>／效果命中<color=#2c6bb7>+11%</color>",
-          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+220%</color> / Efficacité <color=#2c6bb7>+11%</color>",
-          "es": "Daño infligido por el jefe <color=#2c6bb7>+220%</color> / Efectividad <color=#2c6bb7>+11%</color>"
+          "en": "Boss Damage Dealt <color=#2c6bb7>+200%</color> / Effectiveness <color=#2c6bb7>+11%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+200%</color>／効果命中<color=#2c6bb7>+11%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+200%</color>/효과 적중 <color=#2c6bb7>+11%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+200%</color>／效果命中<color=#2c6bb7>+11%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+200%</color> / Efficacité <color=#2c6bb7>+11%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+200%</color> / Efectividad <color=#2c6bb7>+11%</color>"
         },
         {
-          "en": "Boss Damage Reduction <color=#2c6bb7>+330%</color> / Resilience <color=#2c6bb7>+11%</color>",
-          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+330%</color>／効果抵抗<color=#2c6bb7>+11%</color>",
-          "kr": "보스 피해 감소 <color=#2c6bb7>+330%</color>/효과 저항 <color=#2c6bb7>+11%</color>",
-          "zh": "首领伤害减免<color=#2c6bb7>+330%</color>／效果抵抗<color=#2c6bb7>+11%</color>",
-          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+330%</color> / Résilience <color=#2c6bb7>+11%</color>",
-          "es": "Reducción de daño del jefe <color=#2c6bb7>+330%</color> / RES <color=#2c6bb7>+11%</color>"
+          "en": "Boss Damage Reduction <color=#2c6bb7>+250%</color> / Resilience <color=#2c6bb7>+11%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+250%</color>／効果抵抗<color=#2c6bb7>+11%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+250%</color>/효과 저항 <color=#2c6bb7>+11%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+250%</color>／效果抵抗<color=#2c6bb7>+11%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+250%</color> / Résilience <color=#2c6bb7>+11%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+250%</color> / RES <color=#2c6bb7>+11%</color>"
         }
       ]
     },
@@ -6122,8 +6123,7 @@
       "adv": {
         "atk": 60,
         "def": 50,
-        "hp": 80,
-        "spd": 10
+        "hp": 10
       },
       "buffs": [
         "chaos_lift_dmg_up_3",
@@ -6133,20 +6133,20 @@
       ],
       "desc": [
         {
-          "en": "Boss Damage Dealt <color=#2c6bb7>+240%</color> / Effectiveness <color=#2c6bb7>+12%</color>",
-          "jp": "ボスの与ダメージ<color=#2c6bb7>+240%</color>／効果命中<color=#2c6bb7>+12%</color>",
-          "kr": "보스 피해 <color=#2c6bb7>+240%</color>/효과 적중 <color=#2c6bb7>+12%</color>",
-          "zh": "首领造成的伤害<color=#2c6bb7>+240%</color>／效果命中<color=#2c6bb7>+12%</color>",
-          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+240%</color> / Efficacité <color=#2c6bb7>+12%</color>",
-          "es": "Daño infligido por el jefe <color=#2c6bb7>+240%</color> / Efectividad <color=#2c6bb7>+12%</color>"
+          "en": "Boss Damage Dealt <color=#2c6bb7>+250%</color> / Effectiveness <color=#2c6bb7>+12%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+250%</color>／効果命中<color=#2c6bb7>+12%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+250%</color>/효과 적중 <color=#2c6bb7>+12%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+250%</color>／效果命中<color=#2c6bb7>+12%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+250%</color> / Efficacité <color=#2c6bb7>+12%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+250%</color> / Efectividad <color=#2c6bb7>+12%</color>"
         },
         {
-          "en": "Boss Damage Reduction <color=#2c6bb7>+360%</color> / Resilience <color=#2c6bb7>+12%</color>",
-          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+360%</color>／効果抵抗<color=#2c6bb7>+12%</color>",
-          "kr": "보스 피해 감소 <color=#2c6bb7>+360%</color>/효과 저항 <color=#2c6bb7>+12%</color>",
-          "zh": "首领伤害减免<color=#2c6bb7>+360%</color>／效果抵抗<color=#2c6bb7>+12%</color>",
-          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+360%</color> / Résilience <color=#2c6bb7>+12%</color>",
-          "es": "Reducción de daño del jefe <color=#2c6bb7>+360%</color> / RES <color=#2c6bb7>+12%</color>"
+          "en": "Boss Damage Reduction <color=#2c6bb7>+300%</color> / Resilience <color=#2c6bb7>+12%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+300%</color>／効果抵抗<color=#2c6bb7>+12%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+300%</color>/효과 저항 <color=#2c6bb7>+12%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+300%</color>／效果抵抗<color=#2c6bb7>+12%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+300%</color> / Résilience <color=#2c6bb7>+12%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+300%</color> / RES <color=#2c6bb7>+12%</color>"
         }
       ]
     },
@@ -6157,8 +6157,8 @@
       "adv": {
         "atk": 80,
         "def": 50,
-        "hp": 120,
-        "spd": 20
+        "hp": 20,
+        "spd": 10
       },
       "buffs": [
         "chaos_lift_dmg_up_4",
@@ -6168,12 +6168,12 @@
       ],
       "desc": [
         {
-          "en": "Boss Damage Dealt <color=#2c6bb7>+260%</color> / Effectiveness <color=#2c6bb7>+13%</color>",
-          "jp": "ボスの与ダメージ<color=#2c6bb7>+260%</color>／効果命中<color=#2c6bb7>+13%</color>",
-          "kr": "보스 피해 <color=#2c6bb7>+260%</color>/효과 적중 <color=#2c6bb7>+13%</color>",
-          "zh": "首领造成的伤害<color=#2c6bb7>+260%</color>／效果命中<color=#2c6bb7>+13%</color>",
-          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+260%</color> / Efficacité <color=#2c6bb7>+13%</color>",
-          "es": "Daño infligido por el jefe <color=#2c6bb7>+260%</color> / Efectividad <color=#2c6bb7>+13%</color>"
+          "en": "Boss Damage Dealt <color=#2c6bb7>+300%</color> / Effectiveness <color=#2c6bb7>+13%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+300%</color>／効果命中<color=#2c6bb7>+13%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+300%</color>/효과 적중 <color=#2c6bb7>+13%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+300%</color>／效果命中<color=#2c6bb7>+13%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+300%</color> / Efficacité <color=#2c6bb7>+13%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+300%</color> / Efectividad <color=#2c6bb7>+13%</color>"
         },
         {
           "en": "Boss Damage Reduction <color=#2c6bb7>+390%</color> / Resilience <color=#2c6bb7>+13%</color>",
@@ -6192,8 +6192,8 @@
       "adv": {
         "atk": 100,
         "def": 50,
-        "hp": 160,
-        "spd": 30
+        "hp": 30,
+        "spd": 20
       },
       "buffs": [
         "chaos_lift_dmg_up_5",
@@ -6203,12 +6203,12 @@
       ],
       "desc": [
         {
-          "en": "Boss Damage Dealt <color=#2c6bb7>+280%</color> / Effectiveness <color=#2c6bb7>+14%</color>",
-          "jp": "ボスの与ダメージ<color=#2c6bb7>+280%</color>／効果命中<color=#2c6bb7>+14%</color>",
-          "kr": "보스 피해 <color=#2c6bb7>+280%</color>/효과 적중 <color=#2c6bb7>+14%</color>",
-          "zh": "首领造成的伤害<color=#2c6bb7>+280%</color>／效果命中<color=#2c6bb7>+14%</color>",
-          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+280%</color> / Efficacité <color=#2c6bb7>+14%</color>",
-          "es": "Daño infligido por el jefe <color=#2c6bb7>+280%</color> / Efectividad <color=#2c6bb7>+14%</color>"
+          "en": "Boss Damage Dealt <color=#2c6bb7>+320%</color> / Effectiveness <color=#2c6bb7>+14%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+320%</color>／効果命中<color=#2c6bb7>+14%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+320%</color>/효과 적중 <color=#2c6bb7>+14%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+320%</color>／效果命中<color=#2c6bb7>+14%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+320%</color> / Efficacité <color=#2c6bb7>+14%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+320%</color> / Efectividad <color=#2c6bb7>+14%</color>"
         },
         {
           "en": "Boss Damage Reduction <color=#2c6bb7>+420%</color> / Resilience <color=#2c6bb7>+14%</color>",
@@ -6227,8 +6227,8 @@
       "adv": {
         "atk": 120,
         "def": 50,
-        "hp": 200,
-        "spd": 40
+        "hp": 40,
+        "spd": 30
       },
       "buffs": [
         "chaos_lift_dmg_up_6",
@@ -6238,12 +6238,12 @@
       ],
       "desc": [
         {
-          "en": "Boss Damage Dealt <color=#2c6bb7>+300%</color> / Effectiveness <color=#2c6bb7>+15%</color>",
-          "jp": "ボスの与ダメージ<color=#2c6bb7>+300%</color>／効果命中<color=#2c6bb7>+15%</color>",
-          "kr": "보스 피해 <color=#2c6bb7>+300%</color>/효과 적중 <color=#2c6bb7>+15%</color>",
-          "zh": "首领造成的伤害<color=#2c6bb7>+300%</color>／效果命中<color=#2c6bb7>+15%</color>",
-          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+300%</color> / Efficacité <color=#2c6bb7>+15%</color>",
-          "es": "Daño infligido por el jefe <color=#2c6bb7>+300%</color> / Efectividad <color=#2c6bb7>+15%</color>"
+          "en": "Boss Damage Dealt <color=#2c6bb7>+350%</color> / Effectiveness <color=#2c6bb7>+15%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+350%</color>／効果命中<color=#2c6bb7>+15%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+350%</color>/효과 적중 <color=#2c6bb7>+15%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+350%</color>／效果命中<color=#2c6bb7>+15%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+350%</color> / Efficacité <color=#2c6bb7>+15%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+350%</color> / Efectividad <color=#2c6bb7>+15%</color>"
         },
         {
           "en": "Boss Damage Reduction <color=#2c6bb7>+450%</color> / Resilience <color=#2c6bb7>+15%</color>",
@@ -6262,8 +6262,8 @@
       "adv": {
         "atk": 140,
         "def": 50,
-        "hp": 250,
-        "spd": 50
+        "hp": 50,
+        "spd": 40
       },
       "buffs": [
         "chaos_lift_dmg_up_7",
@@ -6273,12 +6273,12 @@
       ],
       "desc": [
         {
-          "en": "Boss Damage Dealt <color=#2c6bb7>+320%</color> / Effectiveness <color=#2c6bb7>+16%</color>",
-          "jp": "ボスの与ダメージ<color=#2c6bb7>+320%</color>／効果命中<color=#2c6bb7>+16%</color>",
-          "kr": "보스 피해 <color=#2c6bb7>+320%</color>/효과 적중 <color=#2c6bb7>+16%</color>",
-          "zh": "首领造成的伤害<color=#2c6bb7>+320%</color>／效果命中<color=#2c6bb7>+16%</color>",
-          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+320%</color> / Efficacité <color=#2c6bb7>+16%</color>",
-          "es": "Daño infligido por el jefe <color=#2c6bb7>+320%</color> / Efectividad <color=#2c6bb7>+16%</color>"
+          "en": "Boss Damage Dealt <color=#2c6bb7>+360%</color> / Effectiveness <color=#2c6bb7>+16%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+360%</color>／効果命中<color=#2c6bb7>+16%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+360%</color>/효과 적중 <color=#2c6bb7>+16%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+360%</color>／效果命中<color=#2c6bb7>+16%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+360%</color> / Efficacité <color=#2c6bb7>+16%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+360%</color> / Efectividad <color=#2c6bb7>+16%</color>"
         },
         {
           "en": "Boss Damage Reduction <color=#2c6bb7>+480%</color> / Resilience <color=#2c6bb7>+16%</color>",
@@ -6297,8 +6297,8 @@
       "adv": {
         "atk": 160,
         "def": 50,
-        "hp": 300,
-        "spd": 60
+        "hp": 60,
+        "spd": 50
       },
       "buffs": [
         "chaos_lift_dmg_up_8",
@@ -6308,20 +6308,20 @@
       ],
       "desc": [
         {
-          "en": "Boss Damage Dealt <color=#2c6bb7>+340%</color> / Effectiveness <color=#2c6bb7>+17%</color>",
-          "jp": "ボスの与ダメージ<color=#2c6bb7>+340%</color>／効果命中<color=#2c6bb7>+17%</color>",
-          "kr": "보스 피해 <color=#2c6bb7>+340%</color>/효과 적중 <color=#2c6bb7>+17%</color>",
-          "zh": "首领造成的伤害<color=#2c6bb7>+340%</color>／效果命中<color=#2c6bb7>+17%</color>",
-          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+340%</color> / Efficacité <color=#2c6bb7>+17%</color>",
-          "es": "Daño infligido por el jefe <color=#2c6bb7>+340%</color> / Efectividad <color=#2c6bb7>+17%</color>"
+          "en": "Boss Damage Dealt <color=#2c6bb7>+370%</color> / Effectiveness <color=#2c6bb7>+17%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+370%</color>／効果命中<color=#2c6bb7>+17%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+370%</color>/효과 적중 <color=#2c6bb7>+17%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+370%</color>／效果命中<color=#2c6bb7>+17%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+370%</color> / Efficacité <color=#2c6bb7>+17%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+370%</color> / Efectividad <color=#2c6bb7>+17%</color>"
         },
         {
-          "en": "Boss Damage Reduction <color=#2c6bb7>+520%</color> / Resilience <color=#2c6bb7>+17%</color>",
-          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+520%</color>／効果抵抗<color=#2c6bb7>+17%</color>",
-          "kr": "보스 피해 감소 <color=#2c6bb7>+520%</color>/효과 저항 <color=#2c6bb7>+17%</color>",
-          "zh": "首领伤害减免<color=#2c6bb7>+520%</color>／效果抵抗<color=#2c6bb7>+17%</color>",
-          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+520%</color> / Résilience <color=#2c6bb7>+17%</color>",
-          "es": "Reducción de daño del jefe <color=#2c6bb7>+520%</color> / RES <color=#2c6bb7>+17%</color>"
+          "en": "Boss Damage Reduction <color=#2c6bb7>+510%</color> / Resilience <color=#2c6bb7>+17%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+510%</color>／効果抵抗<color=#2c6bb7>+17%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+510%</color>/효과 저항 <color=#2c6bb7>+17%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+510%</color>／效果抵抗<color=#2c6bb7>+17%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+510%</color> / Résilience <color=#2c6bb7>+17%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+510%</color> / RES <color=#2c6bb7>+17%</color>"
         }
       ]
     },
@@ -6332,8 +6332,8 @@
       "adv": {
         "atk": 180,
         "def": 50,
-        "hp": 350,
-        "spd": 80
+        "hp": 70,
+        "spd": 60
       },
       "buffs": [
         "chaos_lift_dmg_up_9",
@@ -6343,12 +6343,12 @@
       ],
       "desc": [
         {
-          "en": "Boss Damage Dealt <color=#2c6bb7>+370%</color> / Effectiveness <color=#2c6bb7>+18%</color>",
-          "jp": "ボスの与ダメージ<color=#2c6bb7>+370%</color>／効果命中<color=#2c6bb7>+18%</color>",
-          "kr": "보스 피해 <color=#2c6bb7>+370%</color>/효과 적중 <color=#2c6bb7>+18%</color>",
-          "zh": "首领造成的伤害<color=#2c6bb7>+370%</color>／效果命中<color=#2c6bb7>+18%</color>",
-          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+370%</color> / Efficacité <color=#2c6bb7>+18%</color>",
-          "es": "Daño infligido por el jefe <color=#2c6bb7>+370%</color> / Efectividad <color=#2c6bb7>+18%</color>"
+          "en": "Boss Damage Dealt <color=#2c6bb7>+380%</color> / Effectiveness <color=#2c6bb7>+18%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+380%</color>／効果命中<color=#2c6bb7>+18%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+380%</color>/효과 적중 <color=#2c6bb7>+18%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+380%</color>／效果命中<color=#2c6bb7>+18%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+380%</color> / Efficacité <color=#2c6bb7>+18%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+380%</color> / Efectividad <color=#2c6bb7>+18%</color>"
         },
         {
           "en": "Boss Damage Reduction <color=#2c6bb7>+560%</color> / Resilience <color=#2c6bb7>+18%</color>",
@@ -6367,8 +6367,8 @@
       "adv": {
         "atk": 200,
         "def": 50,
-        "hp": 400,
-        "spd": 100
+        "hp": 80,
+        "spd": 80
       },
       "buffs": [
         "chaos_lift_dmg_up_10",
@@ -6378,20 +6378,20 @@
       ],
       "desc": [
         {
-          "en": "Boss Damage Dealt <color=#2c6bb7>+400%</color> / Effectiveness <color=#2c6bb7>+20%</color>",
-          "jp": "ボスの与ダメージ<color=#2c6bb7>+400%</color>／効果命中<color=#2c6bb7>+20%</color>",
-          "kr": "보스 피해 <color=#2c6bb7>+400%</color>/효과 적중 <color=#2c6bb7>+20%</color>",
-          "zh": "首领造成的伤害<color=#2c6bb7>+400%</color>／效果命中<color=#2c6bb7>+20%</color>",
-          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+400%</color> / Efficacité <color=#2c6bb7>+20%</color>",
-          "es": "Daño infligido por el jefe <color=#2c6bb7>+400%</color> / Efectividad <color=#2c6bb7>+20%</color>"
+          "en": "Boss Damage Dealt <color=#2c6bb7>+400%</color> / Effectiveness <color=#2c6bb7>+19%</color>",
+          "jp": "ボスの与ダメージ<color=#2c6bb7>+400%</color>／効果命中<color=#2c6bb7>+19%</color>",
+          "kr": "보스 피해 <color=#2c6bb7>+400%</color>/효과 적중 <color=#2c6bb7>+19%</color>",
+          "zh": "首领造成的伤害<color=#2c6bb7>+400%</color>／效果命中<color=#2c6bb7>+19%</color>",
+          "fr": "Dégâts infligés par le boss <color=#2c6bb7>+400%</color> / Efficacité <color=#2c6bb7>+19%</color>",
+          "es": "Daño infligido por el jefe <color=#2c6bb7>+400%</color> / Efectividad <color=#2c6bb7>+19%</color>"
         },
         {
-          "en": "Boss Damage Reduction <color=#2c6bb7>+600%</color> / Resilience <color=#2c6bb7>+20%</color>",
-          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+600%</color>／効果抵抗<color=#2c6bb7>+20%</color>",
-          "kr": "보스 피해 감소 <color=#2c6bb7>+600%</color>/효과 저항 <color=#2c6bb7>+20%</color>",
-          "zh": "首领伤害减免<color=#2c6bb7>+600%</color>／效果抵抗<color=#2c6bb7>+20%</color>",
-          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+600%</color> / Résilience <color=#2c6bb7>+20%</color>",
-          "es": "Reducción de daño del jefe <color=#2c6bb7>+600%</color> / RES <color=#2c6bb7>+20%</color>"
+          "en": "Boss Damage Reduction <color=#2c6bb7>+600%</color> / Resilience <color=#2c6bb7>+19%</color>",
+          "jp": "ボスの被ダメージ軽減<color=#2c6bb7>+600%</color>／効果抵抗<color=#2c6bb7>+19%</color>",
+          "kr": "보스 피해 감소 <color=#2c6bb7>+600%</color>/효과 저항 <color=#2c6bb7>+19%</color>",
+          "zh": "首领伤害减免<color=#2c6bb7>+600%</color>／效果抵抗<color=#2c6bb7>+19%</color>",
+          "fr": "Réduction des dégâts du boss <color=#2c6bb7>+600%</color> / Résilience <color=#2c6bb7>+19%</color>",
+          "es": "Reducción de daño del jefe <color=#2c6bb7>+600%</color> / RES <color=#2c6bb7>+19%</color>"
         }
       ]
     }
@@ -6426,19 +6426,6 @@
     {
       "id": "3",
       "buff": "chaos_random_dmg_reduce",
-      "icon": "CM_Chaos_Lift_Buff_Icon_Red_06",
-      "desc": {
-        "en": "Boss Damage Dealt <color=#2c6bb7>+50%</color>",
-        "jp": "ボスの与ダメージ <color=#2c6bb7>+50%</color>",
-        "kr": "보스 피해 증가 <color=#2c6bb7>+50%</color>",
-        "zh": "首领造成的伤害 <color=#2c6bb7>+50%</color>",
-        "fr": "Dégâts infligés par le boss <color=#2c6bb7>+50%</color>",
-        "es": "Daño infligido por el jefe <color=#2c6bb7>+50%</color>"
-      }
-    },
-    {
-      "id": "4",
-      "buff": "chaos_random_dmg_up",
       "icon": "CM_Chaos_Lift_Buff_Icon_Red_07",
       "desc": {
         "en": "Boss Damage Reduction <color=#2c6bb7>+50%</color>",
@@ -6450,46 +6437,33 @@
       }
     },
     {
+      "id": "4",
+      "buff": "chaos_random_dmg_up",
+      "icon": "CM_Chaos_Lift_Buff_Icon_Red_06",
+      "desc": {
+        "en": "Boss Damage Dealt <color=#2c6bb7>+50%</color>",
+        "jp": "ボスの与ダメージ <color=#2c6bb7>+50%</color>",
+        "kr": "보스 피해 증가 <color=#2c6bb7>+50%</color>",
+        "zh": "首领造成的伤害 <color=#2c6bb7>+50%</color>",
+        "fr": "Dégâts infligés par le boss <color=#2c6bb7>+50%</color>",
+        "es": "Daño infligido por el jefe <color=#2c6bb7>+50%</color>"
+      }
+    },
+    {
       "id": "5",
       "buff": "chaos_random_speed_up",
       "icon": "CM_Chaos_Lift_Buff_Icon_Red_05",
       "desc": {
-        "en": "Boss Speed <color=#2c6bb7>+10%</color>",
-        "jp": "ボスのスピード <color=#2c6bb7>+10%</color>",
-        "kr": "보스 속도 <color=#2c6bb7>+10%</color>",
-        "zh": "首领速度 <color=#2c6bb7>+10%</color>",
-        "fr": "Vitesse du boss <color=#2c6bb7>+10%</color>",
-        "es": "Velocidad del jefe <color=#2c6bb7>+10%</color>"
+        "en": "Boss Speed <color=#2c6bb7>+5%</color>",
+        "jp": "ボスのスピード <color=#2c6bb7>+5%</color>",
+        "kr": "보스 속도 <color=#2c6bb7>+5%</color>",
+        "zh": "首领速度 <color=#2c6bb7>+5%</color>",
+        "fr": "Vitesse du boss <color=#2c6bb7>+5%</color>",
+        "es": "Velocidad del jefe <color=#2c6bb7>+5%</color>"
       }
     },
     {
       "id": "6",
-      "buff": "chaos_random_wg_down",
-      "icon": "CM_Chaos_Lift_Buff_Icon_Red_08",
-      "desc": {
-        "en": "Boss WG Damage Reduction <color=#2c6bb7>+10%</color>",
-        "jp": "ボスのWGダメージ軽減 <color=#2c6bb7>+10%</color>",
-        "kr": "보스 WG 피해 감소 <color=#2c6bb7>+10%</color>",
-        "zh": "首领WG伤害减免 <color=#2c6bb7>+10%</color>",
-        "fr": "Réduction des dégâts de WG du boss <color=#2c6bb7>+10%</color>",
-        "es": "Reducción de daño al WG del jefe <color=#2c6bb7>+10%</color>"
-      }
-    },
-    {
-      "id": "7",
-      "buff": "chaos_random_action_enhance",
-      "icon": "CM_Chaos_Lift_Buff_Icon_Red_09",
-      "desc": {
-        "en": "Boss Priority Gain Efficiency <color=#2c6bb7>+10%</color>",
-        "jp": "ボスの行動ゲージ増加効率 <color=#2c6bb7>+10%</color>",
-        "kr": "보스 행동 증가 효율 <color=#2c6bb7>+10%</color>",
-        "zh": "首领行动值提升效率 <color=#2c6bb7>+10%</color>",
-        "fr": "Efficacité du gain de priorité du boss <color=#2c6bb7>+10%</color>",
-        "es": "Eficiencia de aumento de Prioridad del jefe <color=#2c6bb7>+10%</color>"
-      }
-    },
-    {
-      "id": "8",
       "buff": "chaos_random_rage_kill",
       "icon": "CM_Chaos_Lift_Buff_Icon_Red_10",
       "desc": {
@@ -6502,7 +6476,7 @@
       }
     },
     {
-      "id": "9",
+      "id": "7",
       "buff": "chaos_random_rage_seal",
       "icon": "CM_Chaos_Lift_Buff_Icon_Red_11",
       "desc": {
@@ -6515,7 +6489,7 @@
       }
     },
     {
-      "id": "10",
+      "id": "8",
       "buff": "chaos_random_buff_resist",
       "icon": "CM_Chaos_Lift_Buff_Icon_Red_04",
       "desc": {
@@ -6528,20 +6502,7 @@
       }
     },
     {
-      "id": "11",
-      "buff": "chaos_random_wg_heal",
-      "icon": "CM_Chaos_Lift_Buff_Icon_Red_03",
-      "desc": {
-        "en": "The boss recovers <color=#2c6bb7>2</color> WG at the start of each turn.",
-        "jp": "ボスは毎ターン開始時にWGを<color=#2c6bb7>2</color>回復する。",
-        "kr": "보스 매 턴 시작 시 WG <color=#2c6bb7>2</color> 회복",
-        "zh": "首领每回合开始时恢复<color=#2c6bb7>2</color>点WG。",
-        "fr": "Au début de chaque tour, le boss récupère <color=#2c6bb7>2</color> points de WG.",
-        "es": "Al inicio de cada turno, el jefe recupera <color=#2c6bb7>2</color> de WG."
-      }
-    },
-    {
-      "id": "12",
+      "id": "9",
       "buff": "chaos_random_final_reduce",
       "icon": "CM_Chaos_Lift_Buff_Icon_Red_12",
       "desc": {
@@ -6554,7 +6515,7 @@
       }
     },
     {
-      "id": "13",
+      "id": "10",
       "buff": "chaos_random_cri",
       "icon": "CM_Chaos_Lift_Buff_Icon_Red_13",
       "desc": {
@@ -6567,7 +6528,7 @@
       }
     },
     {
-      "id": "14",
+      "id": "11",
       "buff": "chaos_random_anti_armor",
       "icon": "CM_Chaos_Lift_Buff_Icon_Red_14",
       "desc": {
@@ -6580,16 +6541,16 @@
       }
     },
     {
-      "id": "15",
+      "id": "12",
       "buff": "chaos_random_action_gauge",
       "icon": "CM_Chaos_Lift_Buff_Icon_Red_15",
       "desc": {
-        "en": "The boss gains <color=#2c6bb7>30%</color> Priority after using a skill other than a Basic Attack or an Enraged skill.",
-        "jp": "狂暴化と基本スキル以外のスキルが使用されると、ボスの行動ゲージが<color=#2c6bb7>30%</color>UPする。",
-        "kr": "광폭화 및 기본 공격 외 스킬 사용 후 보스 행동 게이지 <color=#2c6bb7>30%</color> 증가",
-        "zh": "使用狂暴化和普通攻击以外的技能后，首领行动值提高<color=#2c6bb7>30%</color>。",
-        "fr": "Après l'utilisation d'une compétence autre que Rage ou une attaque de base, la jauge de priorité du boss augmente de <color=#2c6bb7>30%</color>.",
-        "es": "Tras usar una habilidad distinta de Furia o del ataque básico, la Prioridad del jefe aumenta un <color=#2c6bb7>30%</color>."
+        "en": "The boss gains <color=#2c6bb7>10%</color> Priority after using a skill other than a Basic Attack or an Enraged skill.",
+        "jp": "狂暴化と基本スキル以外のスキルが使用されると、ボスの行動ゲージが<color=#2c6bb7>10%</color>UPする。",
+        "kr": "광폭화 및 기본 공격 외 스킬 사용 후 보스 행동 게이지 <color=#2c6bb7>10%</color> 증가",
+        "zh": "使用狂暴化和普通攻击以外的技能后，首领行动值提高<color=#2c6bb7>10%</color>。",
+        "fr": "Après l'utilisation d'une compétence autre que Rage ou une attaque de base, la jauge de priorité du boss augmente de <color=#2c6bb7>10%</color>.",
+        "es": "Tras usar una habilidad distinta de Furia o del ataque básico, la Prioridad del jefe aumenta un <color=#2c6bb7>10%</color>."
       }
     }
   ],
@@ -6606,8 +6567,8 @@
       "type": "BT_STAT",
       "stat": "buff_chance",
       "applying": "rate",
-      "value": 200,
-      "display": "+20%",
+      "value": 190,
+      "display": "+19%",
       "irremovable": true
     },
     "chaos_lift_buff_chance_2": {
@@ -6678,8 +6639,8 @@
       "type": "BT_STAT",
       "stat": "dmg_reduce",
       "applying": "add",
-      "value": 3000,
-      "display": "+300%",
+      "value": 2000,
+      "display": "+200%",
       "irremovable": true
     },
     "chaos_lift_dmg_reduce_10": {
@@ -6694,16 +6655,16 @@
       "type": "BT_STAT",
       "stat": "dmg_reduce",
       "applying": "add",
-      "value": 3300,
-      "display": "+330%",
+      "value": 2500,
+      "display": "+250%",
       "irremovable": true
     },
     "chaos_lift_dmg_reduce_3": {
       "type": "BT_STAT",
       "stat": "dmg_reduce",
       "applying": "add",
-      "value": 3600,
-      "display": "+360%",
+      "value": 3000,
+      "display": "+300%",
       "irremovable": true
     },
     "chaos_lift_dmg_reduce_4": {
@@ -6742,8 +6703,8 @@
       "type": "BT_STAT",
       "stat": "dmg_reduce",
       "applying": "add",
-      "value": 5200,
-      "display": "+520%",
+      "value": 5100,
+      "display": "+510%",
       "irremovable": true
     },
     "chaos_lift_dmg_reduce_9": {
@@ -6758,8 +6719,8 @@
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
-      "value": 2000,
-      "display": "+200%",
+      "value": 1500,
+      "display": "+150%",
       "irremovable": true
     },
     "chaos_lift_dmg_up_10": {
@@ -6774,35 +6735,19 @@
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
-      "value": 2200,
-      "display": "+220%",
+      "value": 2000,
+      "display": "+200%",
       "irremovable": true
     },
     "chaos_lift_dmg_up_3": {
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
-      "value": 2400,
-      "display": "+240%",
+      "value": 2500,
+      "display": "+250%",
       "irremovable": true
     },
     "chaos_lift_dmg_up_4": {
-      "type": "BT_STAT",
-      "stat": "damage_boost",
-      "applying": "add",
-      "value": 2600,
-      "display": "+260%",
-      "irremovable": true
-    },
-    "chaos_lift_dmg_up_5": {
-      "type": "BT_STAT",
-      "stat": "damage_boost",
-      "applying": "add",
-      "value": 2800,
-      "display": "+280%",
-      "irremovable": true
-    },
-    "chaos_lift_dmg_up_6": {
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
@@ -6810,7 +6755,7 @@
       "display": "+300%",
       "irremovable": true
     },
-    "chaos_lift_dmg_up_7": {
+    "chaos_lift_dmg_up_5": {
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
@@ -6818,20 +6763,36 @@
       "display": "+320%",
       "irremovable": true
     },
+    "chaos_lift_dmg_up_6": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3500,
+      "display": "+350%",
+      "irremovable": true
+    },
+    "chaos_lift_dmg_up_7": {
+      "type": "BT_STAT",
+      "stat": "damage_boost",
+      "applying": "add",
+      "value": 3600,
+      "display": "+360%",
+      "irremovable": true
+    },
     "chaos_lift_dmg_up_8": {
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
-      "value": 3400,
-      "display": "+340%",
+      "value": 3700,
+      "display": "+370%",
       "irremovable": true
     },
     "chaos_lift_dmg_up_9": {
       "type": "BT_STAT",
       "stat": "damage_boost",
       "applying": "add",
-      "value": 3700,
-      "display": "+370%",
+      "value": 3800,
+      "display": "+380%",
       "irremovable": true
     },
     "chaos_lift_resist_up1": {
@@ -6846,8 +6807,8 @@
       "type": "BT_STAT",
       "stat": "buff_resist",
       "applying": "rate",
-      "value": 200,
-      "display": "+20%",
+      "value": 190,
+      "display": "+19%",
       "irremovable": true
     },
     "chaos_lift_resist_up2": {
@@ -6914,16 +6875,10 @@
       "display": "+18%",
       "irremovable": true
     },
-    "chaos_random_action_enhance": {
-      "type": "BT_ACTION_GAUGE_ENHANCE",
-      "applying": "rate",
-      "value": 100,
-      "irremovable": true
-    },
     "chaos_random_action_gauge": {
       "type": "BT_ACTION_GAUGE",
       "applying": "rate",
-      "value": 300,
+      "value": 100,
       "trigger": {
         "create": "SKILL_FINISH",
         "skills": ["SKT_ULTIMATE", "SKT_SECOND"]
@@ -6994,7 +6949,7 @@
     "chaos_random_rage_kill": {
       "type": "BT_KILL_UNDER_HP_RATE",
       "applying": "rate",
-      "value": 100,
+      "value": 101,
       "trigger": {
         "create": "PASSIVE",
         "skills": ["SKT_RAGE_FINISH1", "SKT_RAGE_FINISH2"]
@@ -7014,22 +6969,6 @@
       "value": 50,
       "display": "+5%",
       "irremovable": true
-    },
-    "chaos_random_wg_down": {
-      "type": "BT_WG_DMG_REDUCE",
-      "applying": "rate",
-      "value": 100,
-      "irremovable": true
-    },
-    "chaos_random_wg_heal": {
-      "type": "BT_WG_HEAL",
-      "applying": "add",
-      "value": 2,
-      "irremovable": true,
-      "trigger": {
-        "create": "ON_TURN",
-        "skills": ["SKT_ALL"]
-      }
     }
   }
 }

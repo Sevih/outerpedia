@@ -6531,6 +6531,54 @@
     "subType": "material_craft",
     "star": 0
   },
+  "26000": {
+    "kind": "item",
+    "name": {
+      "en": "Invite Ticket: Santa Sweetheart Luna",
+      "jp": "招待券：サンタな彼女・ルナ",
+      "kr": "초대 티켓 : 산타 걸프렌드 루나",
+      "zh": "邀请券：圣诞女友露娜",
+      "fr": "Billet d'invitation : Luna, Chérie de Noël",
+      "es": "Ticket de invitación: Luna, Novia Navideña"
+    },
+    "desc": {
+      "en": "A ticket that unlocks the option to invite Santa Sweetheart Luna to My Room.",
+      "jp": "マイルームに仲間を招待できるようになるチケットです。サンタな彼女・ルナをマイルームに招待できます。",
+      "kr": "마이룸에 동료를 초대할 수 있는 권한을 얻을 수 있는 티켓입니다. 산타 걸프렌드 루나를 마이룸에 초대하실 수 있습니다.",
+      "zh": "可解锁邀请同伴进入我的房间的权限。使用后，可邀请圣诞女友露娜进入我的房间。",
+      "fr": "Ce billet permet d'inviter un héros dans Ma chambre. Utilisez-le pour inviter Luna, Chérie de Noël.",
+      "es": "Un ticket que te permite invitar a un héroe a Mi habitación. Úsalo para invitar a Luna, Novia Navideña."
+    },
+    "icon": "TI_MyRoom_Invite",
+    "grade": "unique",
+    "type": "material",
+    "subType": "myroom_unlock",
+    "star": 0
+  },
+  "26001": {
+    "kind": "item",
+    "name": {
+      "en": "Furniture Ticket: Christmas Tree",
+      "jp": "家具チケット：クリスマスツリー",
+      "kr": "가구 티켓 : 크리스마스 트리",
+      "zh": "家具券：圣诞树",
+      "fr": "Billet de mobilier : Sapin de Noël",
+      "es": "Ticket de muebles: Árbol de Navidad"
+    },
+    "desc": {
+      "en": "A ticket that lets you place furniture in My Room. Use it to place the Christmas Tree, an exclusive piece of furniture for Santa Sweetheart Luna.",
+      "jp": "マイルームに家具を配置できるようになるチケットです。サンタな彼女・ルナの専用家具「クリスマスツリー」を配置できます。",
+      "kr": "마이룸에 가구를 배치할 수 있는 권한을 얻을 수 있는 티켓입니다. 산타 걸프렌드 루나의 전용 가구인 크리스마스 트리를 배치하실 수 있습니다.",
+      "zh": "可解锁在我的房间内摆放家具的权限。使用后，可摆放圣诞女友露娜的专属家具「圣诞树」。",
+      "fr": "Ce billet permet de placer des meubles dans Ma chambre. Utilisez-le pour installer le Sapin de Noël, un meuble exclusif de Luna, Chérie de Noël.",
+      "es": "Un ticket que te permite colocar muebles en Mi habitación. Úsalo para colocar el Árbol de Navidad, un mueble exclusivo de Luna, Novia Navideña."
+    },
+    "icon": "TI_MyRoom_Furnish",
+    "grade": "unique",
+    "type": "material",
+    "subType": "myroom_unlock",
+    "star": 0
+  },
   "30001": {
     "kind": "item",
     "name": {
@@ -19854,20 +19902,20 @@
   "30575": {
     "kind": "item",
     "name": {
-      "en": "[Thump, Thump! Moon Bunny's Mill] All-Clear Reward",
-      "jp": "【ぺったんぺったん！ 月ウサギの餅つき場】オールクリア報酬",
-      "kr": "[쿵덕쿵! 달토끼의 방앗간] 올클리어 보상",
-      "zh": "【咚咚锵！ 月兔的磨坊】全通关奖励",
-      "fr": "Récompense de complétion [Boum, bam, boum ! Le moulin du Lapin lunaire]",
-      "es": "Recompensa por completar [¡Pum, pam, pum! El molino del Conejo Lunar]"
+      "en": "[Carols with Santa Sweetheart!] All-Clear Reward",
+      "jp": "【サンタな彼女とクリスマスキャロル！】オールクリア報酬",
+      "kr": "[산타 걸프렌드와 캐롤!] 올클리어 보상",
+      "zh": "【与圣诞女友一起唱颂歌！】全通关奖励",
+      "fr": "Récompense de complétion [Des chants de Noël avec la Chérie de Noël !]",
+      "es": "Recompensa por completar [¡Villancicos con la Novia Navideña!]"
     },
     "desc": {
-      "en": "Obtain the following rewards.\\n1,500 Free Ether\\nProfile Frame [Thump, Thump!]",
-      "jp": "以下の報酬を獲得します。\\n無料エーテル1,500個\\nプロフィールフレーム【ぺったんぺったん！】",
-      "kr": "아래의 보상을 얻습니다.\\n무료 에테르 1,500\\n프로필 테두리 [쿵떡쿵!]",
-      "zh": "获得以下奖励。\\n免费以太1,500\\n头像边框【咚咚锵！】",
-      "fr": "Obtenez les récompenses suivantes.\\n1500 Éthers gratuits\\nCadre de profil [Boum, bam, boum !]",
-      "es": "Obtén las siguientes recompensas.\\n1,500 de Éter gratis\\nMarco de perfil [¡Pum, pam, pum!]"
+      "en": "Obtain the following rewards.\\n1,500 Free Ether\\nTitle [RHMANI]",
+      "jp": "以下の報酬を獲得します。\\n無料エーテル1,500個\\n称号【RHMANI】",
+      "kr": "아래의 보상을 얻습니다.\\n무료 에테르 1,500\\n칭호 [RHMANI]",
+      "zh": "获得以下奖励。\\n免费以太1,500\\n称号【RHMANI】",
+      "fr": "Obtenez les récompenses suivantes.\\n1500 Éthers gratuits\\nTitre [RHMANI]",
+      "es": "Obtén las siguientes recompensas.\\n1,500 de Éter gratis\\nTítulo [RHMANI]"
     },
     "icon": "TI_Common_Box05",
     "grade": "unique",
@@ -19998,20 +20046,20 @@
   "30583": {
     "kind": "item",
     "name": {
-      "en": "Prism Blueprint Selection Chest",
-      "jp": "プリズム設計図選択ボックス",
-      "kr": "프리즘 설계도 선택 상자",
-      "zh": "棱镜设计图选择箱",
-      "fr": "Coffre de sélection de plans de prisme",
-      "es": "Cofre de selección de planos de prisma"
+      "en": "Prism Blueprint Chest",
+      "jp": "プリズム設計図ボックス",
+      "kr": "프리즘 설계도 상자",
+      "zh": "棱镜设计图箱",
+      "fr": "Coffre de plans de prisme",
+      "es": "Cofre de planos de prisma"
     },
     "desc": {
-      "en": "Select and obtain one Prism Blueprint.",
-      "jp": "プリズム設計図の中から1つを選択して獲得します。",
-      "kr": "프리즘 설계도 중 한가지를 선택하여 얻습니다.",
-      "zh": "选择并获得一份棱镜设计图。",
-      "fr": "Choisissez et obtenez un plan de prisme.",
-      "es": "Elige y obtén un plano de prisma."
+      "en": "Obtain all types of Prism Blueprints.",
+      "jp": "すべての種類のプリズム設計図を獲得します。",
+      "kr": "모든 종류의 프리즘 설계도를 얻습니다.",
+      "zh": "获得所有种类的棱镜设计图。",
+      "fr": "Obtenez tous les types de plans de prisme.",
+      "es": "Obtén todos los tipos de planos de prisma."
     },
     "icon": "TI_Common_Box05",
     "grade": "unique",
@@ -30326,20 +30374,20 @@
   "SYS_ASSET_EVENT_COIN_5": {
     "kind": "goods",
     "name": {
-      "en": "Doughppelgänger",
-      "jp": "モチッペルゲンガー",
-      "kr": "떡플갱어",
-      "zh": "年糕二重身",
-      "fr": "Doughppelgänger",
-      "es": "Doughppelgänger"
+      "en": "Lucky Charm",
+      "jp": "幸運のお守り",
+      "kr": "행운의 부적",
+      "zh": "幸运护符",
+      "fr": "Porte-bonheur",
+      "es": "Amuleto de la suerte"
     },
     "desc": {
-      "en": "A parasitic rice cake containing a Doppelgänger's core. Despite its cute appearance, it takes living creatures as hosts and siphons their mana. Can be exchanged for various items in the Event Shop.",
-      "jp": "ドッペルゲンガーのコアを宿した寄生型の餅。かわいらしい見た目とは裏腹に、生き物を宿主として魔力を奪う。イベントショップでさまざまなアイテムと交換できます。",
-      "kr": "도플갱어의 핵을 품은 기생형 떡. 귀여운 외형과 달리, 생물을 숙주로 삼아 마력을 갈취한다. 이벤트 상점에서 다양한 상품과 교환할 수 있습니다.",
-      "zh": "藏有二重身核心的寄生型年糕。与可爱的外表不同，它会以生物为宿主，榨取魔力。可在活动商店兑换各种商品。",
-      "fr": "Un gâteau de riz parasite abritant le noyau d'un Sosie. Malgré son apparence adorable, il prend des êtres vivants pour hôtes et siphonne leur mana. Échangeable contre divers objets dans la boutique de l'événement.",
-      "es": "Un pastel de arroz parasitario que alberga el núcleo de un Doppelgänger. Pese a su aspecto adorable, usa seres vivos como huéspedes y les absorbe el maná. Se puede canjear por diversos artículos en la Tienda del Evento."
+      "en": "A lucky charm given out at Kappa's shrine. Exchange it for various items in the Event Shop.",
+      "jp": "カッパの神社で絶賛配布中の幸運のお守り。イベントショップでさまざまなアイテムと交換できます。",
+      "kr": "카파의 신사에서 절찬 배포중인 행운의 부적. 이벤트 상점에서 다양한 상품과 교환할 수 있습니다.",
+      "zh": "卡帕神社正在发放的幸运护符。可在活动商店兑换各种道具。",
+      "fr": "Un porte-bonheur distribué au sanctuaire de Kappa. Échangez-le contre divers objets dans la boutique de l'événement.",
+      "es": "Un amuleto de la suerte que se reparte en el santuario de Kappa. Canjéalo por varios objetos en la tienda del evento."
     },
     "icon": "TI_Item_Event_Coin_05",
     "grade": "normal",

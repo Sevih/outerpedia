@@ -3731,6 +3731,29 @@
       "tooltips": ["1106"],
       "irremovable": true
     },
+    "2028": {
+      "id": "2028",
+      "name": {
+        "en": "Healing over Time (Module)",
+        "jp": "継続回復(モジュール)",
+        "kr": "지속 회복(모듈)",
+        "zh": "持续恢复（模块）",
+        "fr": "Soin continu (Module)",
+        "es": "Curación continua (Módulo)"
+      },
+      "desc": {
+        "en": "Recovers a set amount of Health each turn.\\n(Does not stack with similar effects)",
+        "jp": "毎ターン、一定量のHPを回復する。\\n(類似効果と重複不可)",
+        "kr": "매 턴 일정양의 체력을 회복합니다.\\n(유사 효과와 중첩 불가)",
+        "zh": "每回合恢复一定生命值。\\n（无法与类似效果叠加）",
+        "fr": "Rend une quantité fixe de PV à chaque tour.\\n(Ne se cumule pas avec les effets similaires)",
+        "es": "Recupera una cantidad fija de Vida cada turno.\\n(No se acumula con efectos similares)"
+      },
+      "icon": "IG_Buff_Effect_Heal",
+      "isDebuff": false,
+      "origin": "tooltip",
+      "tooltips": ["2028"]
+    },
     "10001": {
       "id": "10001",
       "name": {
@@ -5519,6 +5542,7 @@
     "1102": "1102",
     "1105": "1019",
     "1106": "1106",
+    "2028": "2028",
     "10001": "10001",
     "10002": "10002",
     "2000020": "2000020",
@@ -5810,6 +5834,7 @@
       "STEALTH": "98",
       "FORTIFICATION": "998",
       "STARVING_DEVIL": "1076",
+      "HEALING_OVER_TIME_MODULE": "2028",
       "IRREGULAR_ADVERSARY": "10001",
       "RANDOM_INCREASED_STAT_EFFECT": "10002",
       "PUREBLOODS_DOMINION": "2000035",
@@ -6841,6 +6866,7 @@
     "1102": ["BT_ACTION_GAUGE_ENHANCE_REVERSE"],
     "1105": ["BT_STAT|pierce_power_rate"],
     "1106": ["BT_DOT_PUNISH|atk"],
+    "2028": ["BT_HEAL_BASED_TARGET|hp"],
     "10001": ["BT_NONE"],
     "10002": ["BT_GROUP"],
     "11000": ["BT_STAT"],
@@ -7863,12 +7889,12 @@
     },
     "26": {
       "desc": {
-        "en": "Reduces Chain Points by 30 at the end of a boss monster's turn",
+        "en": "Reduces allies' Chain Points by 30 at the end of a boss monster's turn",
         "jp": "ボスモンスターのターン終了時、味方のCP30",
         "kr": "보스 몬스터 턴 종료 시 아군의 CP 30",
         "zh": "首领怪物回合结束时，友军的CP30",
-        "fr": "À la fin du tour du boss, réduit les Points de chaîne de 30",
-        "es": "Reducción Puntos de Cadena en 30 al fin del turno de jefe"
+        "fr": "À la fin du tour du boss, réduit les Points de chaîne des alliés de 30.",
+        "es": "Al final del turno del monstruo jefe, reduce los Puntos de Cadena de los aliados en 30."
       },
       "icon": "GD_Geis_Boss",
       "positive": false,

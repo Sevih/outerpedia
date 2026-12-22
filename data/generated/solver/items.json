@@ -2483,6 +2483,24 @@
     "canSell": false,
     "sellPrice": 0
   },
+  "26000": {
+    "name": "Invite Ticket: Santa Sweetheart Luna",
+    "icon": "TI_MyRoom_Invite",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MYROOM_UNLOCK",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
+  "26001": {
+    "name": "Furniture Ticket: Christmas Tree",
+    "icon": "TI_MyRoom_Furnish",
+    "itemType": "IT_MATERIAL",
+    "itemSubType": "ITS_MYROOM_UNLOCK",
+    "grade": "IG_UNIQUE",
+    "canSell": false,
+    "sellPrice": 0
+  },
   "30001": {
     "name": "Random Chest (Test)",
     "icon": "TI_Common_Box01",
@@ -7479,7 +7497,7 @@
     "sellPrice": 0
   },
   "30575": {
-    "name": "[Thump, Thump! Moon Bunny's Mill] All-Clear Reward",
+    "name": "[Carols with Santa Sweetheart!] All-Clear Reward",
     "icon": "TI_Common_Box05",
     "itemType": "IT_BOX",
     "itemSubType": "ITS_BOX_TYPE_RANDOM",
@@ -7533,7 +7551,7 @@
     "sellPrice": 0
   },
   "30583": {
-    "name": "Prism Blueprint Selection Chest",
+    "name": "Prism Blueprint Chest",
     "icon": "TI_Common_Box05",
     "itemType": "IT_BOX",
     "itemSubType": "ITS_BOX_TYPE_RANDOM",

@@ -25618,23 +25618,18 @@
           "common_monster_passive_AP": {
             "c": "100%",
             "v": "50"
-          },
-          "common_monster_passive_09": {
-            "c": "100%",
-            "v": "100%",
-            "t": "2"
           }
         },
         "tooltips": ["9"]
       }
     ],
     "desc": {
-      "en": "(Passive Effect)\\n<color=#ffd732>Upon death, each enemy recovers [Buff_V_common_monster_passive_AP] Action Points and [Buff_V_common_monster_passive_cp] Chain Points.</color>\\n\\nAt the start of battle, <color=#28d9ed>Effectiveness</color> increases for <color=#28d9ed>[Buff_T_common_monster_passive_09] turns</color>.",
-      "jp": "（パッシブ効果）\\n<color=#ffd732>倒れた時、敵1人につきAP [Buff_V_common_monster_passive_AP]、CP [Buff_V_common_monster_passive_cp]ずつ回復させる。</color>\\n\\n戦闘開始時、<color=#28d9ed>効果命中</color>が<color=#28d9ed>[Buff_T_common_monster_passive_09]ターン</color>の間UPする。",
-      "kr": "(패시브 효과)\\n<color=#ffd732>사망 시 적 한 명당 AP [Buff_V_common_monster_passive_AP], CP [Buff_V_common_monster_passive_cp] 씩 회복시킵니다.</color>\\n\\n전투 시작 시 <color=#28d9ed>[Buff_T_common_monster_passive_09]턴</color> 동안 <color=#28d9ed>효과 적중</color>이 증가합니다.",
-      "zh": "（被动效果）\\n<color=#ffd732>死亡时，每名敌人回复AP [Buff_V_common_monster_passive_AP]、CP [Buff_V_common_monster_passive_cp]。</color>\\n\\n战斗开始时，<color=#28d9ed>效果命中</color>在<color=#28d9ed>[Buff_T_common_monster_passive_09]回合</color>内增加。",
-      "fr": "(effet passif)\\n<color=#ffd732>À la mort, chaque ennemi récupère [Buff_V_common_monster_passive_AP] PA et [Buff_V_common_monster_passive_cp] Points d'enchaînement.</color>.\\n\\nAu début de la bataille, <color=#28d9ed>Efficacité</color> augmente pour <color=#28d9ed>[Buff_T_common_monster_passive_09] tourne</color>..",
-      "es": "(Efecto Pasivo)\\n<color=#ffd732>Al morir, restaura AP [Buff_V_common_monster_passive_AP] y CP [Buff_V_common_monster_passive_cp] por enemigo.</color>\\n\\nAl inicio del combate, aumenta la <color=#28d9ed>Efectividad</color> durante <color=#28d9ed>[Buff_T_common_monster_passive_09]</color> turnos."
+      "en": "(Passive Effect)\\n<color=#ffd732>Upon death, each enemy recovers [Buff_V_common_monster_passive_AP] Action Points and [Buff_V_common_monster_passive_cp] Chain Points.</color>\\n\\nAt the start of battle, <color=#28d9ed>Effectiveness</color> increases for <color=#28d9ed>[Buff_T_common_monster_passive_42] turns</color>.",
+      "jp": "（パッシブ効果）\\n<color=#ffd732>倒れた時、敵1人につきAP [Buff_V_common_monster_passive_AP]、CP [Buff_V_common_monster_passive_cp]ずつ回復させる。</color>\\n\\n戦闘開始時、<color=#28d9ed>効果命中</color>が<color=#28d9ed>[Buff_T_common_monster_passive_42]ターン</color>の間UPする。",
+      "kr": "(패시브 효과)\\n<color=#ffd732>사망 시 적 한 명당 AP [Buff_V_common_monster_passive_AP], CP [Buff_V_common_monster_passive_cp] 씩 회복시킵니다.</color>\\n\\n전투 시작 시 <color=#28d9ed>[Buff_T_common_monster_passive_42]턴</color> 동안 <color=#28d9ed>효과 적중</color>이 증가합니다.",
+      "zh": "（被动效果）\\n<color=#ffd732>死亡时，每名敌人回复AP [Buff_V_common_monster_passive_AP]、CP [Buff_V_common_monster_passive_cp]。</color>\\n\\n战斗开始时，<color=#28d9ed>效果命中</color>在<color=#28d9ed>[Buff_T_common_monster_passive_42]回合</color>内增加。",
+      "fr": "(effet passif)\\n<color=#ffd732>À la mort, chaque ennemi récupère [Buff_V_common_monster_passive_AP] PA et [Buff_V_common_monster_passive_cp] Points d'enchaînement.</color>.\\n\\nAu début de la bataille, <color=#28d9ed>Efficacité</color> augmente pour <color=#28d9ed>[Buff_T_common_monster_passive_42] tourne</color>..",
+      "es": "(Efecto Pasivo)\\n<color=#ffd732>Al morir, restaura AP [Buff_V_common_monster_passive_AP] y CP [Buff_V_common_monster_passive_cp] por enemigo.</color>\\n\\nAl inicio del combate, aumenta la <color=#28d9ed>Efectividad</color> durante <color=#28d9ed>[Buff_T_common_monster_passive_42]</color> turnos."
     },
     "icon": "MT_Passive_1_Dark",
     "effects": [
@@ -31786,7 +31781,7 @@
       "jp": "敵単体にダメージを与え、<color=#28d9ed>[Buff_C_common_monster_buff_92]</color>の確率で自分の<color=#28d9ed>攻撃力</color>を<color=#28d9ed>[Buff_T_common_monster_buff_92]ターン</color>の間UPさせる。",
       "kr": "적을 공격하고 <color=#28d9ed>[Buff_C_common_monster_buff_92]</color>확률로 자신의 <color=#28d9ed>공격력</color>을 <color=#28d9ed>[Buff_T_common_monster_buff_92]턴</color> 동안 증가시킵니다.",
       "zh": "攻击敌人，并有<color=#28d9ed>[Buff_C_common_monster_buff_92]</color>的几率使自身<color=#28d9ed>攻击力</color>提升，持续<color=#28d9ed>[Buff_T_common_monster_buff_92]回合</color>。",
-      "fr": "Attaque un ennemi, et a un ennemi.<color=#28d9ed>[Buff_C_common_monster_buff_92]</color>chance de accorde augmentée<color=#28d9ed>ATQ</color>à l'utilisateur, pour l'utilisateur.<color=#28d9ed>[Buff_T_common_monster_buff_92]Tour(s)</color>.",
+      "fr": "Attaque un ennemi et a <color=#28d9ed>[Buff_C_common_monster_buff_92]</color> de chances d'augmenter sa propre <color=#28d9ed>ATQ</color> pendant <color=#28d9ed>[Buff_T_common_monster_buff_92] tours</color>.",
       "es": "Ataca a un enemigo y tiene <color=#28d9ed>[Buff_C_common_monster_buff_92]</color> probabilidad de dar <color=#28d9ed>ATQ</color> aumentado al lanzador por <color=#28d9ed>[Buff_T_common_monster_buff_92] turno(s)</color>."
     },
     "target": "enemy",
@@ -31991,7 +31986,7 @@
       "kr": "적 전체를 공격하고, <color=#28d9ed>[Buff_C_common_monster_buff_94]</color>확률로 <color=#28d9ed>황금 사막의 파도</color>의 스킬 쿨타임이 <color=#28d9ed>[Buff_V_common_monster_buff_94]턴</color> 감소합니다.",
       "zh": "攻击全体敌人，并有<color=#28d9ed>[Buff_C_common_monster_buff_94]</color>的几率使<color=#28d9ed>黄金沙漠之涛</color>的技能冷却时间减少<color=#28d9ed>[Buff_V_common_monster_buff_94]回合</color>。",
       "fr": "Attaque tous les ennemis et a <color=#28d9ed>[Buff_C_common_monster_buff_94]</color> de chances de réduire le temps de recharge de <color=#28d9ed>Vague du désert doré</color> de <color=#28d9ed>[Buff_V_common_monster_buff_94] tour(s)</color>.",
-      "es": "Ataca a los enemigos y tiene una <color=#28d9ed>[Buff_C_common_monster_buff_94]</color> probabilidad de Red. del Tiempo de recarga de <color=#28d9ed>Golden Desert's Wave</color> en <color=#28d9ed>[Buff_V_common_monster_buff_94] turno(s)</color>."
+      "es": "Ataca a todos los enemigos y tiene un <color=#28d9ed>[Buff_C_common_monster_buff_94]</color> de probabilidad de reducir el tiempo de recarga de <color=#28d9ed>Ola del Desierto Dorado</color> en <color=#28d9ed>[Buff_V_common_monster_buff_94] turno</color>."
     },
     "target": "enemy",
     "range": "all",
@@ -32039,8 +32034,8 @@
       "jp": "敵全体にダメージを与える。このスキルは<color=#28d9ed>攻撃型</color>の仲間に与えるダメージが大幅にUPする。",
       "kr": "적 전체를 공격합니다. 이 스킬은 <color=#28d9ed>공격형</color> 캐릭터에게 주는 피해가 크게 증가합니다.",
       "zh": "攻击全体敌人。该技能对<color=#28d9ed>攻击型</color>角色造成的伤害大幅提升。",
-      "fr": "Attaque tous les ennemis. Les DGT infligés augmentent considérablement contre <color=#28d9ed>Strikers</color>.",
-      "es": "Ataca a los enemigos. Esta hab. inflige mucho más daño a los <color=#28d9ed>Strikers</color>."
+      "fr": "Attaque tous les ennemis. Cette compétence inflige beaucoup plus de dégâts aux ennemis de type <color=#28d9ed>Attaquant</color>.",
+      "es": "Ataca a todos los enemigos. Esta habilidad inflige mucho más daño a los enemigos de tipo <color=#28d9ed>Atacante</color>."
     },
     "target": "enemy",
     "range": "all",
@@ -33522,7 +33517,7 @@
       "en": "Attacks an enemy, and has a <color=#28d9ed>[Buff_C_common_monster_buff_14]</color> chance to recover <color=#28d9ed>[Buff_V_common_monster_buff_14]</color> of Max Health.",
       "jp": "敵単体にダメージを与え、<color=#28d9ed>[Buff_C_common_monster_buff_14]</color>の確率で、最大HPの<color=#28d9ed>[Buff_V_common_monster_buff_14]</color>を回復する。",
       "kr": "적을 공격하고 <color=#28d9ed>[Buff_C_common_monster_buff_14]</color> 확률로 최대 체력의 <color=#28d9ed>[Buff_V_common_monster_buff_14]</color>를 회복합니다.",
-      "zh": "攻击全体敌人，并有<color=#28d9ed>[Buff_C_common_monster_buff_14]</color>几率恢复生命值上限的<color=#28d9ed>[Buff_V_common_monster_buff_14]</color>。",
+      "zh": "攻击单个敌人，并有<color=#28d9ed>[Buff_C_common_monster_buff_14]</color>的几率恢复自身生命值上限的<color=#28d9ed>[Buff_V_common_monster_buff_14]</color>。",
       "fr": "Attaque un ennemi et a une chance de récupérer <color=#28d9ed>[Buff_C_common_monster_buff_14]</color> pour récupérer <color=#28d9ed>[Buff_V_common_monster_buff_14]</color> de PV max.",
       "es": "Ataca a un enemigo y tiene <color=#28d9ed>[Buff_C_common_monster_buff_14]</color> probabilidad de recuperar <color=#28d9ed>[Buff_V_common_monster_buff_14]</color> de Salud máxima."
     },
@@ -33730,7 +33725,7 @@
       "jp": "敵単体にダメージを与え、<color=#28d9ed>[Buff_C_common_monster_buff_95]</color>の確率で対象の<color=#28d9ed>防御力</color>を<color=#28d9ed>[Buff_T_common_monster_buff_95]ターン</color>の間DOWNさせる。",
       "kr": "적을 공격하고 <color=#28d9ed>[Buff_C_common_monster_buff_95]</color> 확률로 <color=#28d9ed>[Buff_T_common_monster_buff_95]턴</color> 동안 대상의 <color=#28d9ed>방어력</color>을 감소시킵니다.",
       "zh": "攻击敌人，并有<color=#28d9ed>[Buff_C_common_monster_buff_95]</color>的几率使目标<color=#28d9ed>防御力</color>降低，持续<color=#28d9ed>[Buff_T_common_monster_buff_95]回合</color>",
-      "fr": "Attaque un ennemi, et a un ennemi.<color=#28d9ed>[Buff_C_common_monster_buff_95]</color>chance d'infliger réduit d'infliger<color=#28d9ed>Défense.</color>sur l'objectif pour la cible<color=#28d9ed>[Buff_T_common_monster_buff_95]Tour(s)</color>.",
+      "fr": "Attaque un ennemi et a <color=#28d9ed>[Buff_C_common_monster_buff_95]</color> de chances de réduire la <color=#28d9ed>DÉF</color> de la cible pendant <color=#28d9ed>[Buff_T_common_monster_buff_95] tours</color>.",
       "es": "Ataca a un enemigo y tiene <color=#28d9ed>[Buff_C_common_monster_buff_95]</color> probabilidad de reducir la <color=#28d9ed>DEF</color> del objetivo por <color=#28d9ed>[Buff_T_common_monster_buff_95] turno(s)</color>"
     },
     "target": "enemy",
@@ -34903,7 +34898,7 @@
     "desc": {
       "en": "Attacks all enemies, and has a <color=#28d9ed>[Buff_C_common_monster_buff_137]</color> chance to inflict <color=#28d9ed>Petrified</color> on the target for <color=#28d9ed>[Buff_T_common_monster_buff_137] turn(s)</color>.",
       "jp": "敵全体にダメージを与え、<color=#28d9ed>[Buff_C_common_monster_buff_137]</color>の確率で対象に<color=#28d9ed>石化</color>を<color=#28d9ed>[Buff_T_common_monster_buff_137]ターン</color>の間付与する。",
-      "kr": "적 전체를 공격하고 <color=#28d9ed>[Buff_C_common_monster_buff_137]</color> 확률로 <color=#28d9ed>[Buff_T_common_monster_buff_137]턴</color> 동안 대상에게 <color=#28d9ed>석화</color>을 부여합니다.",
+      "kr": "적 전체를 공격하고 <color=#28d9ed>[Buff_C_common_monster_buff_137]</color> 확률로 <color=#28d9ed>[Buff_T_common_monster_buff_137]턴</color> 동안 대상에게 <color=#28d9ed>석화</color>를 부여합니다.",
       "zh": "攻击全体敌人，并有<color=#28d9ed>[Buff_C_common_monster_buff_137]</color>的几率对目标造成<color=#28d9ed>石化</color>效果，持续<color=#28d9ed>[Buff_T_common_monster_buff_137]回合</color>。",
       "fr": "Attaque tous les ennemis et a une chance de <color=#28d9ed>[Buff_C_common_monster_buff_137]</color> d'infliger <color=#28d9ed>Pétrifié</color> sur la cible pour <color=#28d9ed>[Buff_T_common_monster_buff_137] tour(s)</color>.",
       "es": "Ataca a todos y tiene <color=#28d9ed>[Buff_C_common_monster_buff_137]</color> de infligir <color=#28d9ed>Petrificado</color> por <color=#28d9ed>[Buff_T_common_monster_buff_137] turno(s)</color>."
@@ -37597,22 +37592,18 @@
           "irregular_check_mid_boss_2": {
             "c": "100%",
             "t": "2"
-          },
-          "Irregular_Check_Mid_Boss_2": {
-            "c": "100%",
-            "t": "2"
           }
         },
         "tooltips": ["39"]
       }
     ],
     "desc": {
-      "en": "At the start of the turn, inflicts <color=#28d9ed>Unbuffable</color> on all enemies for <color=#28d9ed>[Buff_T_Irregular_Check_Mid_Boss_2] turn(s)</color>. Does not activate while Adam's Apple is in effect.",
-      "jp": "ターン開始時、敵全体に<color=#28d9ed>強化不可</color>を<color=#28d9ed>[Buff_T_Irregular_Check_Mid_Boss_2]ターン</color>の間付与する。【アダムのリンゴ】の適用中には発動しない。",
+      "en": "At the start of the turn, inflicts <color=#28d9ed>Unbuffable</color> on all enemies for <color=#28d9ed>[Buff_T_irregular_check_mid_boss_2] turn(s)</color>. Does not activate while Adam's Apple is in effect.",
+      "jp": "ターン開始時、敵全体に<color=#28d9ed>強化不可</color>を<color=#28d9ed>[Buff_T_irregular_check_mid_boss_2]ターン</color>の間付与する。【アダムのリンゴ】の適用中には発動しない。",
       "kr": "턴 시작 시 적 전체에게 <color=#28d9ed>[Buff_T_irregular_check_mid_boss_2]턴</color> 동안 <color=#28d9ed>강화 불가</color>를 부여합니다. 아담의 사과 적용 중에는 발동하지 않습니다.",
-      "zh": "回合开始时，对全体敌人造成<color=#28d9ed>无法强化</color>效果，持续<color=#28d9ed>[Buff_T_Irregular_Check_Mid_Boss_2]回合</color>。无法在亚当苹果生效时触发。",
-      "fr": "Au début du tour, inflige <color=#28d9ed>Bonus interdit</color> sur tous les ennemis pour <color=#28d9ed>[Buff_T_Irregular_Check_Mid_Boss_2] tour(s)</color>. Ne s'active pas tant qu'Adam lavorit en effet.",
-      "es": "Al inicio del turno, inflige <color=#28d9ed>No mejorable</color> a todos los enemigos por <color=#28d9ed>[Buff_T_Irregular_Check_Mid_Boss_2] turno(s)</color>. No se activa con Adam's Apple."
+      "zh": "回合开始时，对全体敌人造成<color=#28d9ed>无法强化</color>效果，持续<color=#28d9ed>[Buff_T_irregular_check_mid_boss_2]回合</color>。亚当苹果生效中不会触发。",
+      "fr": "Au début du tour, applique <color=#28d9ed>Sans bonus</color> à tous les ennemis pour <color=#28d9ed>[Buff_T_irregular_check_mid_boss_2] tour(s)</color>. Cet effet ne se déclenche pas tant que la Pomme d'Adam est active.",
+      "es": "Al inicio del turno, inflige <color=#28d9ed>Sin buffs</color> a todos los enemigos por <color=#28d9ed>[Buff_T_irregular_check_mid_boss_2] turno(s)</color>. No se activa mientras Adam's Apple esté en efecto."
     },
     "icon": "MT_Passive_1_Earth",
     "effects": [
@@ -38035,21 +38026,17 @@
           "irregular_check_queen_2": {
             "c": "100%",
             "v": "70%"
-          },
-          "Irregular_Check_Queen_1": {
-            "c": "100%",
-            "v": "70%"
           }
         }
       }
     ],
     "desc": {
-      "en": "Reduces damage taken and Weakness Gauge damage from Skill Chains  <color=#28d9ed>[Buff_V_Irregular_Check_Queen_1]</color>. Does not activate while Adam's Apple is in effect.",
-      "jp": "チェーンスキルで受けるダメージおよびWGダメージを<color=#28d9ed>[Buff_V_Irregular_Check_Queen_1]</color>DOWNさせる。【アダムのリンゴ】の適用中には発動しない。",
+      "en": "Reduces damage taken and Weakness Gauge damage from Skill Chains by <color=#28d9ed>[Buff_V_irregular_check_queen_1]</color>. Does not activate while Adam's Apple is in effect.",
+      "jp": "チェーンスキルで受けるダメージおよびWGダメージを<color=#28d9ed>[Buff_V_irregular_check_queen_1]</color>DOWNさせる。【アダムのリンゴ】の適用中には発動しない。",
       "kr": "스킬 체인으로 받는 피해 및 WG 피해가 <color=#28d9ed>[Buff_V_irregular_check_queen_1]</color> 감소합니다. 아담의 사과 적용 중에는 발동하지 않습니다.",
-      "zh": "使连携技能造成的伤害和WG伤害降低<color=#28d9ed>[Buff_V_Irregular_Check_Queen_1]</color>。无法在亚当苹果生效时触发。",
-      "fr": "Réduit les DGT pris et les DGT de la mesure de faiblesse des chaînes d'habiletés <color=#28d9ed>[Buff_V_Irregular_Check_Queen_1]</color>. Ne s'active pas tant qu'AdamÏs Apple est en vigueur.",
-      "es": "Reduce el daño recibido y el daño de la Barrera de Debilidad de las Cadena de Habilidades en <color=#28d9ed>[Buff_V_Irregular_Check_Queen_1]</color>. No se activa mientras Adam's Apple está en efecto."
+      "zh": "受到连携技能造成的伤害和WG伤害降低<color=#28d9ed>[Buff_V_irregular_check_queen_1]</color>。亚当苹果生效中不会触发。",
+      "fr": "Réduit de <color=#28d9ed>[Buff_V_irregular_check_queen_1]</color> les dégâts et les dégâts à la jauge de faiblesse subis lors des chaînes de compétences. Cet effet ne se déclenche pas tant que la Pomme d'Adam est active.",
+      "es": "Reduce en <color=#28d9ed>[Buff_V_irregular_check_queen_1]</color> el daño y el daño al medidor de debilidad recibidos de las Cadenas de Habilidades. No se activa mientras Adam's Apple esté en efecto."
     },
     "icon": "MT_Passive_1_Light",
     "effects": [
@@ -40619,12 +40606,12 @@
       }
     ],
     "desc": {
-      "en": "Attacks all enemies and has a <color=#28d9ed>[Buff_C_common_monster_buff_171]</color> chance to decrease the targets' <color=#28d9ed>Defense</color> for <color=#28d9ed>[Buff_T_common_monster_buff_171] turns</color>.",
-      "jp": "敵全体にダメージを与え、<color=#28d9ed>[Buff_C_common_monster_buff_171]</color>の確率で対象の<color=#28d9ed>防御力</color>を<color=#28d9ed>[Buff_T_common_monster_buff_171]ターン</color>の間DOWNさせる。",
-      "kr": "적 전체를 공격하고, <color=#28d9ed>[Buff_C_common_monster_buff_171]</color>의 확률로 대상의 <color=#28d9ed>방어력</color>을 <color=#28d9ed>[Buff_T_common_monster_buff_171]턴</color> 동안 감소시킵니다",
-      "zh": "攻击全体敌人，并以<color=#28d9ed>[Buff_C_common_monster_buff_171]</color>概率使目标<color=#28d9ed>防御力</color>在<color=#28d9ed>[Buff_T_common_monster_buff_171]回合</color>内减少。",
-      "fr": "Attaque tous les ennemis et a une chance de <color=#28d9ed>[Buff_C_common_monster_buff_171]</color> pour diminuer les cibles' <color=#28d9ed>DÉF</color> pour <color=#28d9ed>[Buff_T_common_monster_buff_171] tour(s)</color>.",
-      "es": "Ataca a los enemigos y tiene una prob. de <color=#28d9ed>[Buff_C_common_monster_buff_171]</color> de reducir la <color=#28d9ed>DEF</color> de los objetivos por <color=#28d9ed>[Buff_T_common_monster_buff_171] turno</color>"
+      "en": "Attacks an enemy and has a <color=#28d9ed>[Buff_C_common_monster_buff_171]</color> chance to decrease the <color=#28d9ed>Defense</color> of all enemies for <color=#28d9ed>[Buff_T_common_monster_buff_171] turn</color>.",
+      "jp": "敵単体にダメージを与え、<color=#28d9ed>[Buff_C_common_monster_buff_171]</color>の確率で敵全体の<color=#28d9ed>防御力</color>を<color=#28d9ed>[Buff_T_common_monster_buff_171]ターン</color>の間DOWNさせる。",
+      "kr": "적 한 명을 공격하고, <color=#28d9ed>[Buff_C_common_monster_buff_171]</color>의 확률로 적 전체의 <color=#28d9ed>방어력</color>을 <color=#28d9ed>[Buff_T_common_monster_buff_171]턴</color> 동안 감소시킵니다.",
+      "zh": "攻击单个敌人，并有<color=#28d9ed>[Buff_C_common_monster_buff_171]</color>的几率使全体敌人的<color=#28d9ed>防御力</color>降低，持续<color=#28d9ed>[Buff_T_common_monster_buff_171]回合</color>。",
+      "fr": "Attaque un ennemi et a <color=#28d9ed>[Buff_C_common_monster_buff_171]</color> de chances de réduire la <color=#28d9ed>DÉF</color> de tous les ennemis pendant <color=#28d9ed>[Buff_T_common_monster_buff_171] tour</color>.",
+      "es": "Ataca a un enemigo y tiene un <color=#28d9ed>[Buff_C_common_monster_buff_171]</color> de probabilidad de reducir la <color=#28d9ed>DEF</color> de todos los enemigos durante <color=#28d9ed>[Buff_T_common_monster_buff_171] turno</color>."
     },
     "target": "enemy",
     "range": "single",
@@ -40776,12 +40763,12 @@
       }
     ],
     "desc": {
-      "en": "Attacks all enemies and has a <color=#28d9ed>[Buff_C_common_monster_buff_35]</color> chance to inflict <color=#28d9ed>Silenced</color> on the targets for <color=#28d9ed>[Buff_T_common_monster_buff_35] turns</color>.",
+      "en": "Attacks all enemies and has a <color=#28d9ed>[Buff_C_common_monster_buff_35]</color> chance to inflict <color=#28d9ed>Silenced</color> on the primary target for <color=#28d9ed>[Buff_T_common_monster_buff_35] turn</color>.",
       "jp": "敵全体にダメージを与え、<color=#28d9ed>[Buff_C_common_monster_buff_35]</color>の確率で対象を<color=#28d9ed>[Buff_T_common_monster_buff_35]ターン</color>の間<color=#28d9ed>沈黙</color>状態にする。",
       "kr": "적 전체를 공격하고 <color=#28d9ed>[Buff_C_common_monster_buff_35]</color> 확률로 대상을 <color=#28d9ed>[Buff_T_common_monster_buff_35]턴</color> 동안 <color=#28d9ed>침묵</color> 상태로 만듭니다.",
-      "zh": "攻击全体敌人，并以<color=#28d9ed>[Buff_C_common_monster_buff_35]</color>概率使目标陷入<color=#28d9ed>[Buff_T_common_monster_buff_35]回合</color>的<color=#28d9ed>沉默</color>状态。",
-      "fr": "Attaque tous les ennemis et a <color=#28d9ed>[Buff_C_common_monster_buff_35]</color> de chances d'infliger <color=#28d9ed>Silence</color> aux cibles pendant <color=#28d9ed>[Buff_T_common_monster_buff_35] tours</color>.",
-      "es": "Ataca a los enemigos y tiene una prob. de <color=#28d9ed>[Buff_C_common_monster_buff_35]</color> para infligir <color=#28d9ed>Silenciado</color> a los objetivos por <color=#28d9ed>[Buff_T_common_monster_buff_35] turno</color>."
+      "zh": "攻击全体敌人，并有<color=#28d9ed>[Buff_C_common_monster_buff_35]</color>的几率使主目标陷入持续<color=#28d9ed>[Buff_T_common_monster_buff_35]回合</color>的<color=#28d9ed>沉默</color>状态。",
+      "fr": "Attaque tous les ennemis et a <color=#28d9ed>[Buff_C_common_monster_buff_35]</color> de chances d'infliger <color=#28d9ed>Silence</color> à la cible principale pendant <color=#28d9ed>[Buff_T_common_monster_buff_35] tour</color>.",
+      "es": "Ataca a todos los enemigos y tiene un <color=#28d9ed>[Buff_C_common_monster_buff_35]</color> de probabilidad de infligir <color=#28d9ed>Silenciado</color> al objetivo principal durante <color=#28d9ed>[Buff_T_common_monster_buff_35] turno</color>."
     },
     "target": "enemy",
     "range": "all",
@@ -53305,12 +53292,12 @@
       }
     ],
     "desc": {
-      "en": "<color=#28d9ed>Requires [Buff_V_2000076_3_2] Showmanship (Unique Resource) to use this skill.</color>\\nIgnores Resilience of all enemies and removes <color=#28d9ed>[Buff_V_2000076_3_3]</color> buff(s), then attacks all enemies. This skill ignores the target's Defense by <color=#28d9ed>30%</COLOR>, and does not miss.",
-      "jp": "このスキルは<color=#28d9ed>【固有資源：アイドル力】が[Buff_V_2000076_3_2]個ある場合、使用できる。</color>\\n敵全体の効果抵抗を無視し、強化効果を<color=#28d9ed>[Buff_V_2000076_3_3]個</color>解除した後、敵全体にダメージを与える。このスキルは対象の防御力を<color=#28d9ed>30%</COLOR>無視し、ミスヒットが発生しない。",
+      "en": "<color=#28d9ed>Requires [Buff_V_2000076_3_2] Showmanship (Unique Resource) to use this skill.</color>\\nIgnores all enemies' Resilience and removes <color=#28d9ed>[Buff_V_2000076_3_3]</color> buff(s) from them, then attacks all enemies. This skill ignores <color=#28d9ed>30%</color> of the target's Defense and does not miss.",
+      "jp": "このスキルは<color=#28d9ed>【固有資源：アイドル力】が[Buff_V_2000076_3_2]個ある場合、使用できる。</color>\\n敵全体の効果抵抗を無視し、強化効果を<color=#28d9ed>[Buff_V_2000076_3_3]個</color>解除した後、敵全体にダメージを与える。このスキルは対象の防御力を<color=#28d9ed>30%</color>無視し、ミスヒットが発生しない。",
       "kr": "<color=#28d9ed>고유 자원 : 아이돌력 [Buff_V_2000076_3_2]개 보유 시 사용 가능합니다.</color>\\n적 전체의 효과 저항을 무시하고 강화 효과를 <color=#28d9ed>[Buff_V_2000076_3_3]개</color> 해제한 뒤 적 전체를 공격합니다. 이 스킬은 대상의 방어력을 <color=#28d9ed>30%</color>무시하며, 빗나감이 발생하지 않습니다.",
-      "zh": "<color=#28d9ed>持有[Buff_V_2000076_3_2]个偶像力时可使用。</color>\\n无视全体敌人的效果抵抗，并解除<color=#28d9ed>[Buff_V_2000076_3_3]个</color>强化效果后，攻击全体敌人。该技能无视目标的<color=#28d9ed>30%</color>防御力，且不会发生闪避。",
-      "fr": "<color=#28d9ed>Il faut que ce soit fait.[Buff_V_2000076_3_2]Showmanship (Ressource unique) pour utiliser cette comp..</color>\\nIgnore la résilience de tous les ennemis et supprime <color=#28d9ed>[Buff_V_2000076_3_3]</color> buff(s), puis attaque tous les ennemis. Cette comp. ignore la DÉF de la cible par <color=#28d9ed>30%</COLOR>, et ne manque pas.",
-      "es": "<color=#28d9ed>Se requiere [Buff_V_2000076_3_2] Showmanship (Recurso Único) para usar esta hab..</color>\\nIgnora la Resistencia de todos los enemigos y elimina <color=#28d9ed>[Buff_V_2000076_3_3]</color> efecto(s), luego ataca a todos los enemigos. Ignora <color=#28d9ed>30%</COLOR> DEF del objetivo y nunca falla."
+      "zh": "<color=#28d9ed>持有[Buff_V_2000076_3_2]个固有资源：偶像力时可使用。</color>\\n无视全体敌人的效果抵抗，并解除<color=#28d9ed>[Buff_V_2000076_3_3]个</color>强化效果后，攻击全体敌人。该技能无视目标的<color=#28d9ed>30%</color>防御力，且不会出现未命中。",
+      "fr": "<color=#28d9ed>Ressource unique : nécessite [Buff_V_2000076_3_2] de Showmanship pour utiliser cette compétence.</color>\\nIgnore la Résilience de tous les ennemis et dissipe <color=#28d9ed>[Buff_V_2000076_3_3]</color> bonus, puis attaque tous les ennemis. Cette compétence ignore <color=#28d9ed>30%</color> de la DÉF de la cible et ne peut pas rater.",
+      "es": "<color=#28d9ed>Recurso único: se requiere [Buff_V_2000076_3_2] de Espectáculo para usar esta habilidad.</color>\\nIgnora la RES de todos los enemigos y elimina <color=#28d9ed>[Buff_V_2000076_3_3]</color> buffs de cada uno. Luego ataca a todos los enemigos. Esta habilidad ignora el <color=#28d9ed>30%</color> de la Defensa del objetivo y nunca falla."
     },
     "target": "enemy",
     "range": "all",
@@ -76537,12 +76524,12 @@
       }
     ],
     "desc": {
-      "en": "Attacks an enemy, and grants increased <color=#28d9ed>Defense</color> to all allies and enemies for <color=#28d9ed>[Buff_T_event_monster_buff_419] turn(s)</color>. (Irremovable)",
-      "jp": "敵単体にダメージを与え、味方と敵全体の<color=#28d9ed>防御力</color>を<color=#28d9ed>[Buff_T_event_monster_buff_419]ターン</color>の間UPさせる。(解除不可)",
-      "kr": "적을 공격하고 <color=#28d9ed>[Buff_T_event_monster_buff_419]턴</color> 동안 아군과 적군 전체의 <color=#28d9ed>방어력</color>을 증가시킵다. (해제 불가)",
-      "zh": "攻击敌人，并使全体友军和敌军的<color=#28d9ed>防御力</color>提升，持续<color=#28d9ed>[Buff_T_event_monster_buff_419]回合</color>。(无法解除)",
-      "fr": "Attaque un ennemi et accorde une hausse de <color=#28d9ed>DÉF</color> à les alliés et ennemis pour <color=#28d9ed>[Buff_T_event_monster_buff_419] tour(s)</color>. (Irremovible) (Irremovible)",
-      "es": "Ataca a un enemigo y otorga más <color=#28d9ed>DEF</color> a aliados y enemigos por <color=#28d9ed>[Buff_T_event_monster_buff_419] turno(s)</color>. (Irremovable)"
+      "en": "Attacks all enemies, and grants increased <color=#28d9ed>Defense</color> to all allies and enemies for <color=#28d9ed>[Buff_T_event_monster_buff_419] turn(s)</color>. (Irremovable)",
+      "jp": "敵全体にダメージを与え、味方と敵全体の<color=#28d9ed>防御力</color>を<color=#28d9ed>[Buff_T_event_monster_buff_419]ターン</color>の間UPさせる。(解除不可)",
+      "kr": "적 전체를 공격하고 <color=#28d9ed>[Buff_T_event_monster_buff_419]턴</color> 동안 아군과 적군 전체의 <color=#28d9ed>방어력</color>을 증가시킵니다. (해제 불가)",
+      "zh": "攻击全体敌人，并使全体友军和敌军的<color=#28d9ed>防御力</color>提升，持续<color=#28d9ed>[Buff_T_event_monster_buff_419]回合</color>。(无法解除)",
+      "fr": "Attaque tous les ennemis et augmente la <color=#28d9ed>DÉF</color> de tous les alliés et ennemis pendant <color=#28d9ed>[Buff_T_event_monster_buff_419] tour(s)</color>. (Ineffaçable)",
+      "es": "Ataca a todos los enemigos y aumenta la <color=#28d9ed>DEF</color> de todos los aliados y enemigos durante <color=#28d9ed>[Buff_T_event_monster_buff_419] turno(s)</color>. (Irremovible)"
     },
     "target": "enemy",
     "range": "all",
@@ -76731,7 +76718,7 @@
             "t": "3"
           }
         },
-        "tooltips": ["1069", "1007", "29"]
+        "tooltips": ["1069", "1007"]
       }
     ],
     "desc": {
@@ -76785,29 +76772,12 @@
     "levels": [
       {
         "level": 1,
-        "damageFactor": 4000,
-        "vars": {
-          "event_monster_buff_420": {
-            "c": "100%",
-            "v": "50000",
-            "t": "3"
-          }
-        }
+        "damageFactor": 4000
       }
     ],
     "target": "enemy",
     "range": "all",
-    "icon": "MT_Boss_Rage_Common_1",
-    "effects": [
-      {
-        "family": "shield",
-        "category": "buff",
-        "type": "BT_SHIELD_BASED_CASTER",
-        "target": "me",
-        "buff": "event_monster_buff_420",
-        "tooltip": "29"
-      }
-    ]
+    "icon": "MT_Boss_Rage_Common_1"
   },
   "113651": {
     "id": "113651",
@@ -82977,7 +82947,7 @@
       "jp": "(パッシブ効果)\\n毎ターン自分に<color=#28d9ed>シールド</color>を<color=#28d9ed>[Buff_T_common_boss_monster_passive_27]ターン</color>の間付与する。",
       "kr": "(패시브 효과)\\n매 턴 <color=#28d9ed>[Buff_T_common_boss_monster_passive_27]턴</color> 동안 <color=#28d9ed>실드</color>를 획득합니다.",
       "zh": "(被动效果)\\n每回合获得<color=#28d9ed>护盾</color>效果，持续<color=#28d9ed>[Buff_T_common_boss_monster_passive_27]回合</color>。",
-      "fr": "(effet passif)\\nSubventions à <color=#28d9ed>Barrière</color> pour <color=#28d9ed>[Buff_T_common_boss_monster_passive_27] tour(s)</color> à chaque tour(s).",
+      "fr": "(Effet passif)\\nAu début de chaque tour, s'octroie une <color=#28d9ed>Barrière</color> pendant <color=#28d9ed>[Buff_T_common_boss_monster_passive_27] tour</color>.",
       "es": "(Efecto Pasivo) Otorga un <color=#28d9ed>Barrera</color> por <color=#28d9ed>[Buff_T_common_boss_monster_passive_27]\\nturno(s)</color> cada turno(s)."
     },
     "icon": "MT_Passive_1_Water",
@@ -83326,23 +83296,18 @@
             "c": "100%",
             "v": "100%",
             "t": "2"
-          },
-          "common_monster_passive_09": {
-            "c": "100%",
-            "v": "100%",
-            "t": "2"
           }
         },
         "tooltips": ["9"]
       }
     ],
     "desc": {
-      "en": "(Passive Effect)\\nAt the start of battle, <color=#28d9ed>Effectiveness</color> increases for <color=#28d9ed>[Buff_T_common_monster_passive_09] turns</color>.",
-      "jp": "（パッシブ効果）\\n戦闘開始時、<color=#28d9ed>効果命中</color>が<color=#28d9ed>[Buff_T_common_monster_passive_09]ターン</color>の間UPする。",
-      "kr": "(패시브 효과)\\n전투 시작 시 <color=#28d9ed>[Buff_T_common_monster_passive_09]턴</color> 동안 <color=#28d9ed>효과 적중</color>이 증가합니다.",
-      "zh": "（被动效果）\\n战斗开始时，<color=#28d9ed>效果命中</color>在<color=#28d9ed>[Buff_T_common_monster_passive_09]回合</color>内增加。",
-      "fr": "(effet passif)\\nAu début de la bataille, <color=#28d9ed>Efficacité</color> augmente pour <color=#28d9ed>[Buff_T_common_monster_passive_09] tourne</color>..",
-      "es": "(Efecto pasivo) Al inicio de la batalla, <color=#28d9ed>Efectividad</color> aumenta durante <color=#28d9ed>[Buff_T_common_monster_passive_09]\\nturnos</color>"
+      "en": "(Passive Effect)\\nAt the start of battle, <color=#28d9ed>Effectiveness</color> increases for <color=#28d9ed>[Buff_T_common_monster_passive_42] turns</color>.",
+      "jp": "（パッシブ効果）\\n戦闘開始時、<color=#28d9ed>効果命中</color>が<color=#28d9ed>[Buff_T_common_monster_passive_42]ターン</color>の間UPする。",
+      "kr": "(패시브 효과)\\n전투 시작 시 <color=#28d9ed>[Buff_T_common_monster_passive_42]턴</color> 동안 <color=#28d9ed>효과 적중</color>이 증가합니다.",
+      "zh": "（被动效果）\\n战斗开始时，<color=#28d9ed>效果命中</color>在<color=#28d9ed>[Buff_T_common_monster_passive_42]回合</color>内增加。",
+      "fr": "(effet passif)\\nAu début de la bataille, <color=#28d9ed>Efficacité</color> augmente pour <color=#28d9ed>[Buff_T_common_monster_passive_42] tourne</color>..",
+      "es": "(Efecto pasivo) Al inicio de la batalla, <color=#28d9ed>Efectividad</color> aumenta durante <color=#28d9ed>[Buff_T_common_monster_passive_42]\\nturnos</color>"
     },
     "icon": "MT_Passive_1_Dark",
     "effects": [
@@ -139744,12 +139709,12 @@
       }
     ],
     "desc": {
-      "en": "Decreases damage taken from targets without Increased Accuracy by <color=#28d9ed>[Buff_V_event_monster_buff_530]</color>.\\nDecreases WG damage taken from targets without Increased Attack by <color=#28d9ed>[Buff_V_event_monster_buff_531]</color>.",
-      "jp": "命中UPがない対象から受けるダメージが<color=#28d9ed>[Buff_V_event_monster_buff_530]</color>DOWNし、\\n攻撃力UPがない対象から受けるWGダメージが<color=#28d9ed>[Buff_V_event_monster_buff_531]</color>DOWNする。",
+      "en": "Decreases damage taken from targets without Increased Effectiveness by <color=#28d9ed>[Buff_V_event_monster_buff_530]</color>.\\nDecreases Weakness Gauge damage taken from targets without Increased Attack by <color=#28d9ed>[Buff_V_event_monster_buff_531]</color>.",
+      "jp": "効果命中UPがない対象から受けるダメージが<color=#28d9ed>[Buff_V_event_monster_buff_530]</color>DOWNし、\\n攻撃力UPがない対象から受けるWGダメージが<color=#28d9ed>[Buff_V_event_monster_buff_531]</color>DOWNする。",
       "kr": "효과 적중 증가가 없는 대상에게 받는 피해가 <color=#28d9ed>[Buff_V_event_monster_buff_530]</color> 감소하고\\n공격력 증가가 없는 대상에게 받는 WG 피해가 <color=#28d9ed>[Buff_V_event_monster_buff_531]</color> 감소합니다.",
-      "zh": "受到的来自无命中提升效果目标的伤害减少<color=#28d9ed>[Buff_V_event_monster_buff_530]</color>；\\n受到的来自无攻击力提升效果目标的WG伤害减少<color=#28d9ed>[Buff_V_event_monster_buff_531]</color>。",
-      "fr": "Diminution des DGT pris à partir de cibles sans Hausse de précision par <color=#28d9ed>[Buff_V_event_monster_buff_530]</color>..\\nDiminution des DGT de WG prélevés sur les cibles sans Accroître l'ATQ par <color=#28d9ed>[Buff_V_event_monster_buff_531]</color>.",
-      "es": "Baja el daño recibido de los objetivos sin Aumento de Precisión en\\n<color=#28d9ed>[Buff_V_event_monster_buff_530]</color>. Baja el daño WG recibido de los objetivos sin Aumento de ATQ en <color=#28d9ed>[Buff_V_event_monster_buff_531]</color>."
+      "zh": "受到无效果命中提升的目标造成的伤害降低<color=#28d9ed>[Buff_V_event_monster_buff_530]</color>；\\n受到无攻击力提升的目标造成的WG伤害降低<color=#28d9ed>[Buff_V_event_monster_buff_531]</color>。",
+      "fr": "Réduit de <color=#28d9ed>[Buff_V_event_monster_buff_530]</color> les dégâts subis des cibles sans Efficacité accrue.\\nRéduit de <color=#28d9ed>[Buff_V_event_monster_buff_531]</color> les dégâts infligés à sa jauge de faiblesse par les cibles sans ATQ accrue.",
+      "es": "Reduce en <color=#28d9ed>[Buff_V_event_monster_buff_530]</color> el daño recibido de objetivos sin Aumento de efectividad.\\nReduce en <color=#28d9ed>[Buff_V_event_monster_buff_531]</color> el daño al medidor de debilidad recibido de objetivos sin Aumento de ATQ."
     },
     "icon": "MT_Passive_1_Dark",
     "effects": [
@@ -139944,7 +139909,7 @@
       "jp": "敵単体にダメージを与える。\\n対象に<color=#28d9ed>呪い</color>を<color=#28d9ed>2ターン</color>の間付与する。",
       "kr": "적을 공격합니다.\\n대상을 <color=#28d9ed>2턴</color> 동안 <color=#28d9ed>저주</color> 상태로 만듭니다.",
       "zh": "攻击敌人。\\n对目标造成<color=#28d9ed>诅咒</color>，持续<color=#28d9ed>2回合</color>。",
-      "fr": "attaques un ennemi.\\nInflicts <color=#28d9ed>Malédiction</color> sur la cible pour <color=#28d9ed>2 tour(s)</color>.",
+      "fr": "Attaque un ennemi.\\nInflige <color=#28d9ed>Malédiction</color> à la cible pendant <color=#28d9ed>2 tours</color>.",
       "es": "Ataca a un enemigo. Inflige <color=#28d9ed>Maldición</color> al objetivo por\\n<color=#28d9ed>2 turno(s)</color>."
     },
     "target": "enemy",
@@ -140074,7 +140039,7 @@
       "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>黄金の呪い</color>を<color=#28d9ed>2ターン</color>の間付与する。",
       "kr": "적 전체를 공격하고 대상을 <color=#28d9ed>2턴</color> 동안 <color=#28d9ed>황금의 저주</color> 상태로 만듭니다.",
       "zh": "攻击全体敌人，并对目标造成<color=#28d9ed>黄金诅咒</color>，持续<color=#28d9ed>2回合</color>。",
-      "fr": "Attaque tous les ennemis et inflige <color=#28d9ed>Maudite d'or</color> sur la cible pour <color=#28d9ed>2 tour(s)</color>.",
+      "fr": "Attaque tous les ennemis et leur inflige <color=#28d9ed>Malédiction dorée</color> pendant <color=#28d9ed>2 tours</color>.",
       "es": "Ataca enemigos e inflige <color=#28d9ed>Maldición dorada</color> al objetivo por <color=#28d9ed>2 turno(s)</color>."
     },
     "target": "enemy",
@@ -140149,12 +140114,12 @@
       }
     ],
     "desc": {
-      "en": "(Passive Effect) At the start of battle, decreases <color=#28d9ed>Speed</color> of all enemies for <color=#28d9ed>3 turn(s)</color>.\\n\\nDamage dealt increases by <color=#28d9ed>20%</color> per <color=#28d9ed>debuff</color> on the target.\\n\\nIncreases <color=#28d9ed>Priority</color> by <color=#28d9ed>30%</color> when a target with a debuff ends their action.",
-      "jp": "(パッシブ効果) 戦闘開始時、敵全体の<color=#28d9ed>スピード</color>を<color=#28d9ed>3ターン</color>の間DOWNさせる。\\n\\n対象に付与されている<color=#28d9ed>弱体効果</color>1つにつき、ダメージが<color=#28d9ed>20%</color>ずつUPする。\\n\\n弱体効果を持つ対象の行動終了時、<color=#28d9ed>行動ゲージ</color>が<color=#28d9ed>30%</color>UPする。",
-      "kr": "(패시브 효과) 전투 시작 시 적 전체의 <color=#28d9ed>속도</color>를 <color=#28d9ed>3턴</color> 동안 감소시킵니다.\\n\\n대상에게 부여된 <color=#28d9ed>약화 효과</color>에 비례하여 피해가 <color=#28d9ed>20%</color>씩 증가합니다.\\n\\n약화 효과 보유 대상 행동 종료 시 <color=#28d9ed>행동 게이지</color>가 <color=#28d9ed>30%</color> 증가합니다.",
-      "zh": "(被动效果) 战斗开始时，使全体敌人的<color=#28d9ed>速度</color>降低，持续<color=#28d9ed>3回合</color>。\\n\\n根据目标附带的<color=#28d9ed>减益效果</color>数量，伤害提升<color=#28d9ed>20%</color>。\\n\\n持有减益效果的目标行动结束时，<color=#28d9ed>行动值</color>提升<color=#28d9ed>30%</color>。",
-      "fr": "(Effet passif) Au début de la bataille, déduit <color=#28d9ed>VIT</color> de tous les ennemis pour <color=#28d9ed>3 tour(s)</color>.\\n\\nLes DGT causés augmentent de <color=#28d9ed>20%</color> par <color=#28d9ed>malus</color> sur la cible.\\n\\nAccroît <color=#28d9ed>Prior.</color> par <color=#28d9ed>30%</color> lorsqu'une cible avec un débuff finit son action.",
-      "es": "(Efecto Pasivo) Al inicio de la batalla, baja <color=#28d9ed>VEL</color> de los enemigos por <color=#28d9ed>3 turno(s)</color>.\\n\\nEl daño infligido sube un <color=#28d9ed>20%</color> por cada <color=#28d9ed>efecto negativo</color> en el objetivo.\\n\\nSube la <color=#28d9ed>Prior.</color> en un <color=#28d9ed>30%</color> al un objetivo con penalización termina su acción."
+      "en": "(Passive Effect) At the start of battle, decreases <color=#28d9ed>Speed</color> of all enemies for <color=#28d9ed>3 turn(s)</color>.\\n\\nDamage dealt increases by <color=#28d9ed>20%</color> per <color=#28d9ed>debuff</color> on the target.\\n\\nIncreases <color=#28d9ed>Priority</color> by <color=#28d9ed>30%</color> when a target with a debuff ends their action. Reduces Weakness Gauge damage taken by 50% when neither the caster nor the attacker has an elemental advantage.",
+      "jp": "(パッシブ効果) 戦闘開始時、敵全体の<color=#28d9ed>スピード</color>を<color=#28d9ed>3ターン</color>の間DOWNさせる。\\n\\n対象に付与されている<color=#28d9ed>弱体効果</color>1つにつき、ダメージが<color=#28d9ed>20%</color>ずつUPする。\\n\\n弱体効果を持つ対象の行動終了時、<color=#28d9ed>行動ゲージ</color>が<color=#28d9ed>30%</color>UPする。属性相性が互角の敵から受けるWGダメージが50%DOWNする。",
+      "kr": "(패시브 효과) 전투 시작 시 적 전체의 <color=#28d9ed>속도</color>를 <color=#28d9ed>3턴</color> 동안 감소시킵니다.\\n\\n대상에게 부여된 <color=#28d9ed>약화 효과</color>에 비례하여 피해가 <color=#28d9ed>20%</color>씩 증가합니다.\\n\\n약화 효과 보유 대상 행동 종료 시 <color=#28d9ed>행동 게이지</color>가 <color=#28d9ed>30%</color> 증가합니다. 속성 상성이 동등한 적에게 받는 WG 피해가 50% 감소합니다.",
+      "zh": "(被动效果) 战斗开始时，使全体敌人的<color=#28d9ed>速度</color>降低，持续<color=#28d9ed>3回合</color>。\\n\\n根据目标附带的<color=#28d9ed>减益效果</color>数量，伤害提升<color=#28d9ed>20%</color>。\\n\\n持有减益效果的目标行动结束时，<color=#28d9ed>行动值</color>提升<color=#28d9ed>30%</color>。属性克制关系为中立时，受到的WG伤害降低50%。",
+      "fr": "(Effet passif) Au début de la bataille, déduit <color=#28d9ed>VIT</color> de tous les ennemis pour <color=#28d9ed>3 tour(s)</color>.\\n\\nLes DGT causés augmentent de <color=#28d9ed>20%</color> par <color=#28d9ed>malus</color> sur la cible.\\n\\nAccroît <color=#28d9ed>Prior.</color> par <color=#28d9ed>30%</color> lorsqu'une cible avec un débuff finit son action. Réduit de 50 % les dégâts subis par sa jauge de faiblesse lorsqu'il n'y a aucun avantage élémentaire entre le lanceur et l'attaquant.",
+      "es": "(Efecto Pasivo) Al inicio de la batalla, baja <color=#28d9ed>VEL</color> de los enemigos por <color=#28d9ed>3 turno(s)</color>.\\n\\nEl daño infligido sube un <color=#28d9ed>20%</color> por cada <color=#28d9ed>efecto negativo</color> en el objetivo.\\n\\nSube la <color=#28d9ed>Prior.</color> en un <color=#28d9ed>30%</color> al un objetivo con penalización termina su acción. Reduce un 50% el daño que recibe su medidor de debilidad cuando ni el lanzador ni el atacante tienen ventaja elemental."
     },
     "icon": "MT_Passive_1_Dark",
     "effects": [
@@ -140311,7 +140276,7 @@
       "jp": "4ターンごとに<color=#28d9ed>【狂暴化】</color>状態に移行する。\\n\\n<color=#28d9ed>【狂暴化】</color>：敵全体にダメージを与える。\\n自分に解除不可の攻撃力UP/ダメージ減少効果を3ターンの間付与し、WGを[Buff_V_common_monster_passive_wg1]回復する。【狂暴化】は3ターンの間持続する。\\n\\n<color=#28d9ed>【必殺スキル】</color>：狂暴化終了時に使用。\\n敵全体にダメージを与え、自分の<color=#28d9ed>すべてのスキル</color>のスキルターンが初期化される。",
       "kr": "4턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 적 전체를 공격합니다.\\n자신에게 해제되지 않는 공격력 증가/피해 감소 효과를 3턴 동안 부여하고 WG [Buff_V_common_monster_passive_wg1]를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 광폭화 종료 시 사용.\\n적 전체를 공격하고, 자신의 <color=#28d9ed>모든 스킬</color>의 쿨타임이 초기화 됩니다.",
       "zh": "每4回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：攻击全体敌人。\\n赋予自身无法解除的攻击力提升/伤害降低效果，持续3回合，并恢复WG [Buff_V_common_monster_passive_wg1]。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：狂暴化结束时使用。\\n攻击全体敌人，并重置自身<color=#28d9ed>所有技能</color>的冷却时间。",
-      "fr": "Entre <color=#28d9ed>Enragé</color>, chaque 4 tour est affiché.\\n\\n<color=#28d9ed>Enter Enrage</color>: Attaque tous les ennemis.\\nSubventions auto-irrémovible ATQ Hausse/DGT Réduire les effets pour 3 tour et récupérer WG par [Buff_V_common_monster_passive_wg1]. L'enrage dure pour 3 tour(s).\\n\\n<color=#28d9ed>Enrage Ultimate</color>: Utilisé quand Enrage finit.\\nATQ tous les ennemis et réinit. les recharges de <color=#28d9ed>all habiletys</color>.",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 4 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Attaque tous les ennemis.\\nAugmente sa propre ATQ et réduit les dégâts subis pendant 3 tours. Ces deux effets sont indissipables. Récupère [Buff_V_common_monster_passive_wg1] de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Utilisée à la fin de la rage.\\nAttaque tous les ennemis et réinitialise le temps de recharge de <color=#28d9ed>toutes ses compétences</color>.",
       "es": "Entra en estado\\n\\n<color=#28d9ed>Enfurecido</color> cada 4 turno(s). <color=#28d9ed>Entrar al Enfurecimiento</color>: Ataca a los enemigos.\\nOtorga a sí mismo efectos ineliminables de Aum. de ATQ/Red. DÑO por 3 turno y recupera WG por [Buff_V_common_monster_passive_wg1]. El Enfurecimiento dura 3 turno(s).\\n\\n<color=#28d9ed>Ultimate del Enfurecimiento</color>: Se usa al termina el Enfurecimiento.\\nAtaca a los enemigos y reinicia las recargas de <color=#28d9ed>todos los hab.</color>"
     },
     "target": "enemy",
@@ -140388,7 +140353,7 @@
       "jp": "4ターンごとに<color=#28d9ed>【狂暴化】</color>状態に移行する。\\n\\n<color=#28d9ed>【狂暴化】</color>：敵全体にダメージを与える。\\n自分に解除不可の攻撃力UP/ダメージ減少効果を3ターンの間付与し、WGを[Buff_V_common_monster_passive_wg1]回復する。【狂暴化】は3ターンの間持続する。\\n\\n<color=#28d9ed>【必殺スキル】</color>：狂暴化終了時に使用。\\n敵全体にダメージを与え、自分の<color=#28d9ed>すべてのスキル</color>のスキルターンが初期化される。",
       "kr": "4턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 적 전체를 공격합니다.\\n자신에게 해제되지 않는 공격력 증가/피해 감소 효과를 3턴 동안 부여하고 WG [Buff_V_common_monster_passive_wg1]를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 광폭화 종료 시 사용.\\n적 전체를 공격하고, 자신의 <color=#28d9ed>모든 스킬</color>의 쿨타임이 초기화 됩니다.",
       "zh": "每4回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：攻击全体敌人。\\n赋予自身无法解除的攻击力提升/伤害降低效果，持续3回合，并恢复WG [Buff_V_common_monster_passive_wg1]。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：狂暴化结束时使用。\\n攻击全体敌人，并重置自身<color=#28d9ed>所有技能</color>的冷却时间。",
-      "fr": "Entre <color=#28d9ed>Enragé</color>, chaque 4 tour est affiché.\\n\\n<color=#28d9ed>Enter Enrage</color>: Attaque tous les ennemis.\\nSubventions auto-irrémovible ATQ Hausse/DGT Réduire les effets pour 3 tour et récupérer WG par [Buff_V_common_monster_passive_wg1]. L'enrage dure pour 3 tour(s).\\n\\n<color=#28d9ed>Enrage Ultimate</color>: Utilisé quand Enrage finit.\\nATQ tous les ennemis et réinit. les recharges de <color=#28d9ed>all habiletys</color>.",
+      "fr": "Entre en <color=#28d9ed>Rage</color> tous les 4 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Attaque tous les ennemis.\\nAugmente sa propre ATQ et réduit les dégâts subis pendant 3 tours. Ces deux effets sont indissipables. Récupère [Buff_V_common_monster_passive_wg1] de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Utilisée à la fin de la rage.\\nAttaque tous les ennemis et réinitialise le temps de recharge de <color=#28d9ed>toutes ses compétences</color>.",
       "es": "Entra en estado\\n\\n<color=#28d9ed>Enfurecido</color> cada 4 turno(s). <color=#28d9ed>Entrar al Enfurecimiento</color>: Ataca a los enemigos.\\nOtorga a sí mismo efectos ineliminables de Aum. de ATQ/Red. DÑO por 3 turno y recupera WG por [Buff_V_common_monster_passive_wg1]. El Enfurecimiento dura 3 turno(s).\\n\\n<color=#28d9ed>Ultimate del Enfurecimiento</color>: Se usa al termina el Enfurecimiento.\\nAtaca a los enemigos y reinicia las recargas de <color=#28d9ed>todos los hab.</color>"
     },
     "target": "enemy",
@@ -159838,6 +159803,80 @@
       }
     ]
   },
+  "135126": {
+    "id": "135126",
+    "name": {
+      "en": "The Sun Never Sets!",
+      "jp": "太陽は決して沈まない！",
+      "kr": "태양은 절대 지지 않으니!",
+      "zh": "太阳绝不落下！",
+      "fr": "Le soleil ne se couche jamais !",
+      "es": "¡El Sol Nunca Se Pone!"
+    },
+    "type": "monster_1",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "vars": {
+          "4500352_4_1": {
+            "c": "100%",
+            "v": "60%"
+          },
+          "4500352_4_2_1": {
+            "c": "100%",
+            "v": "72.5%",
+            "t": "4"
+          },
+          "4500352_4_2_2": {
+            "c": "100%",
+            "v": "72.5%",
+            "t": "4"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) When the caster's Health is above <color=#28d9ed>50%</color>, reduces the <color=#28d9ed>Final Damage</color> they take by <color=#28d9ed>60%</color>.\\n\\nAfter the caster acts, inflicts <color=#28d9ed>Bleeding</color> for <color=#28d9ed>4 turns</color> on each target that is <color=#28d9ed>Cursed</color> or affected by <color=#28d9ed>Golden Curse</color>. (Cannot be dispelled.)",
+      "jp": "（パッシブ効果）自分のHPが<color=#28d9ed>50%</color>を超えている場合、受ける<color=#28d9ed>最終ダメージ</color>が<color=#28d9ed>60%</color>DOWNする。\\n\\n自分の行動終了後、<color=#28d9ed>呪い</color>または<color=#28d9ed>黄金の呪い</color>が付与されている対象それぞれに、<color=#28d9ed>出血</color>を<color=#28d9ed>4ターン</color>の間付与する。（解除不可）",
+      "kr": "(패시브 효과) 자신의 체력이 <color=#28d9ed>50%</color>를 초과하면 받는 <color=#28d9ed>최종 피해</color>가 <color=#28d9ed>60%</color> 감소합니다.\\n\\n자신 행동 종료 후 <color=#28d9ed>저주</color> 혹은 <color=#28d9ed>황금의 저주</color>를 보유한 대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>4턴</color> 동안 각각 부여합니다. (해제 불가)",
+      "zh": "（被动效果）自身生命值高于<color=#28d9ed>50%</color>时，受到的<color=#28d9ed>最终伤害</color>降低<color=#28d9ed>60%</color>。\\n\\n自身行动结束后，对每个带有<color=#28d9ed>诅咒</color>或<color=#28d9ed>黄金诅咒</color>的目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>4回合</color>。（无法解除）",
+      "fr": "(Effet passif) Si ses PV dépassent <color=#28d9ed>50 %</color>, réduit les <color=#28d9ed>dégâts finaux</color> subis de <color=#28d9ed>60 %</color>.\\n\\nAprès son action, inflige à chaque cible affectée par <color=#28d9ed>Malédiction</color> ou <color=#28d9ed>Malédiction dorée</color> un <color=#28d9ed>Saignement</color> pendant <color=#28d9ed>4 tours</color>. (Indissipable.)",
+      "es": "(Efecto pasivo) Si su Vida es superior al <color=#28d9ed>50%</color>, reduce el <color=#28d9ed>daño final</color> que recibe un <color=#28d9ed>60%</color>.\\n\\nAl terminar su acción, aplica <color=#28d9ed>Sangrado</color> durante <color=#28d9ed>4 turnos</color> a cada objetivo afectado por <color=#28d9ed>Maldición</color> o <color=#28d9ed>Maldición dorada</color>. (No se puede disipar.)"
+    },
+    "icon": "MT_Passive_1_Dark",
+    "effects": [
+      {
+        "family": "dmg_reduce",
+        "category": "buff",
+        "type": "BT_DMG_REDUCE_FINAL",
+        "target": "me",
+        "buff": "4500352_4_1"
+      },
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_BLEED",
+        "target": "enemy_team",
+        "buff": "4500352_4_2_1",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "1003"
+      },
+      {
+        "family": "dot",
+        "category": "debuff",
+        "type": "BT_DOT_BLEED",
+        "target": "enemy_team",
+        "buff": "4500352_4_2_2",
+        "stat": "atk",
+        "mode": "up",
+        "tooltip": "1003"
+      }
+    ]
+  },
   "140001": {
     "id": "140001",
     "name": {
@@ -170330,12 +170369,12 @@
       }
     ],
     "desc": {
-      "en": "Attacks all enemies and has a <color=#28d9ed>[Buff_C_2000007_2_1]</color> chance to reduce the target's <color=#28d9ed>Evasion</color> for <color=#28d9ed>[Buff_T_2000007_2_1] turn(s)</color>.",
-      "jp": "敵全体をダメージを与え、<color=#28d9ed>[Buff_C_2000007_2_1]</color>の確率で対象の<color=#28d9ed>回避</color>を<color=#28d9ed>[Buff_T_2000007_2_1]ターン</color>の間DOWNさせる。",
+      "en": "Attacks all enemies and has a <color=#28d9ed>[Buff_C_2000007_2_1]</color> chance to reduce the targets' <color=#28d9ed>Attack</color> for <color=#28d9ed>[Buff_T_2000007_2_1] turn(s)</color>.",
+      "jp": "敵全体にダメージを与え、<color=#28d9ed>[Buff_C_2000007_2_1]</color>の確率で対象の<color=#28d9ed>攻撃力</color>を<color=#28d9ed>[Buff_T_2000007_2_1]ターン</color>の間DOWNさせる。",
       "kr": "적 전체를 공격하고 <color=#28d9ed>[Buff_C_2000007_2_1]</color> 확률로 대상의 <color=#28d9ed>공격력</color>을 <color=#28d9ed>[Buff_T_2000007_2_1]턴</color> 동안 감소시킵니다.",
-      "zh": "攻击全体敌人，并有<color=#28d9ed>[Buff_C_2000007_2_1]</color>的几率使目标的<color=#28d9ed>回避</color>降低，持续<color=#28d9ed>[Buff_T_2000007_2_1]回合</color>。",
-      "fr": "attaque tous les ennemis and a une <color=#28d9ed>[Buff_C_2000007_2_1]</color> chance de reduce la cible's <color=#28d9ed>Evasion</color> durant <color=#28d9ed>[Buff_T_2000007_2_1] tour(s)</color>.",
-      "es": "Ataca a todos los enemigos y, con <color=#28d9ed>[Buff_C_2000007_2_1]</color> de prob., reduce su <color=#28d9ed>Evasión</color> por <color=#28d9ed>[Buff_T_2000007_2_1] turno(s)</color>."
+      "zh": "攻击全体敌人，并有<color=#28d9ed>[Buff_C_2000007_2_1]</color>的概率使目标的<color=#28d9ed>攻击力</color>降低，持续<color=#28d9ed>[Buff_T_2000007_2_1]回合</color>。",
+      "fr": "Attaque tous les ennemis et a <color=#28d9ed>[Buff_C_2000007_2_1]</color> de chances de réduire l'<color=#28d9ed>ATQ</color> des cibles pendant <color=#28d9ed>[Buff_T_2000007_2_1] tour(s)</color>.",
+      "es": "Ataca a todos los enemigos y tiene un <color=#28d9ed>[Buff_C_2000007_2_1]</color> de probabilidad de reducir el <color=#28d9ed>Ataque</color> de los objetivos durante <color=#28d9ed>[Buff_T_2000007_2_1] turno(s)</color>."
     },
     "target": "enemy",
     "range": "all",
@@ -208480,12 +208519,12 @@
       }
     ],
     "desc": {
-      "en": "Attacks 2 enemies. Decreases the targets' <color=#28d9ed>Defense</color> for <color=#28d9ed>2 turns</color>.",
-      "jp": "敵2体にダメージを与える。対象の<color=#28d9ed>防御力</color>を<color=#28d9ed>2ターン</color>の間DOWNさせる。",
-      "kr": "적 2인을 공격합니다. 대상의 <color=#28d9ed>방어력</color>을 <color=#28d9ed>2턴</color> 동안 감소시킵니다.",
-      "zh": "攻击2名敌人。使目标<color=#28d9ed>防御力</color>在<color=#28d9ed>2回合</color>内减少。",
-      "fr": "Attaque 2 ennemis. Diminue les cibles pour <color=#28d9ed>DÉF</color> pour <color=#28d9ed>2 tours</color>.",
-      "es": "Ataca a 2 enemigos. Disminuye su <color=#28d9ed>DEF</color> por <color=#28d9ed>2 turnos</color>."
+      "en": "Attacks 2 enemies. Decreases the targets' <color=#28d9ed>Defense</color> for <color=#28d9ed>1 turn</color>.",
+      "jp": "敵2体にダメージを与える。対象の<color=#28d9ed>防御力</color>を<color=#28d9ed>1ターン</color>の間DOWNさせる。",
+      "kr": "적 2인을 공격합니다. 대상의 <color=#28d9ed>방어력</color>을 <color=#28d9ed>1턴</color> 동안 감소시킵니다.",
+      "zh": "攻击2名敌人。使目标<color=#28d9ed>防御力</color>在<color=#28d9ed>1回合</color>内减少。",
+      "fr": "Attaque 2 ennemis et réduit leur <color=#28d9ed>DÉF</color> pendant <color=#28d9ed>1 tour</color>.",
+      "es": "Ataca a 2 enemigos y reduce su <color=#28d9ed>DEF</color> durante <color=#28d9ed>1 turno</color>."
     },
     "target": "enemy",
     "range": "double",
@@ -208539,7 +208578,7 @@
       "jp": "敵2体にダメージを与える。対象に<color=#28d9ed>呪い</color>を<color=#28d9ed>2ターン</color>の間付与する。",
       "kr": "적 2인을 공격합니다. 대상에게 <color=#28d9ed>저주</color>를 <color=#28d9ed>2턴</color> 동안 부여합니다.",
       "zh": "攻击2名敌人。对目标附加<color=#28d9ed>2回合</color>的<color=#28d9ed>诅咒</color>。",
-      "fr": "ATQ 2 ennemis. Inflicts <color=#28d9ed>Maudit</color> sur les cibles pour <color=#28d9ed>2 tour</color>.",
+      "fr": "Attaque 2 ennemis et leur inflige <color=#28d9ed>Malédiction</color> pendant <color=#28d9ed>2 tours</color>.",
       "es": "Ataca a 2 enemigos. Inflige <color=#28d9ed>Maldición</color> por <color=#28d9ed>2 turnos</color>."
     },
     "target": "enemy",
@@ -227940,7 +227979,7 @@
       "jp": "(パッシブ効果)ターン開始時、自分の<color=#28d9ed>貫通力</color>を<color=#28d9ed>20％</color>UPさせる。(最大4回累積)",
       "kr": "(패시브 효과) 턴 시작 시 자신의 <color=#28d9ed>관통력</color>을 <color=#28d9ed>20%</color> 증가시킵니다.(최대 4회 누적)",
       "zh": "（被动效果）回合开始时，自身<color=#28d9ed>贯穿力</color>提高<color=#28d9ed>20%</color>。（最多叠加4次）",
-      "fr": "(Effet passif) Au début du tour, augmente le nombre de rouleaux <color=#28d9ed>PÉN</color> par <color=#28d9ed>20%</color>. (max 4 piles) (max piles)",
+      "fr": "(Effet passif) Au début de son tour, augmente sa <color=#28d9ed>Pénétration</color> de <color=#28d9ed>20 %</color>. (Cumulable jusqu'à 4 fois.)",
       "es": "(Efecto Pasivo) Al inicio del turno, aumenta la <color=#28d9ed>PEN</color> del lanzador en <color=#28d9ed>20%</color>. (Máx 4 acumulaciones)"
     },
     "icon": "MT_Passive_1_Light",
@@ -229583,12 +229622,12 @@
       }
     ],
     "desc": {
-      "en": "Attacks an enemy, and grants increased <color=#28d9ed>Defense</color> to all allies and enemies for <color=#28d9ed>[Buff_T_event_monster_buff_419] turn(s)</color>. (Irremovable)",
-      "jp": "敵単体にダメージを与え、味方と敵全体の<color=#28d9ed>防御力</color>を<color=#28d9ed>[Buff_T_event_monster_buff_419]ターン</color>の間UPさせる。(解除不可)",
-      "kr": "적을 공격하고 <color=#28d9ed>[Buff_T_event_monster_buff_419]턴</color> 동안 아군과 적군 전체의 <color=#28d9ed>방어력</color>을 증가시킵다. (해제 불가)",
-      "zh": "攻击敌人，并使全体友军和敌军的<color=#28d9ed>防御力</color>提升，持续<color=#28d9ed>[Buff_T_event_monster_buff_419]回合</color>。(无法解除)",
-      "fr": "Attaque un ennemi et accorde une hausse de <color=#28d9ed>DÉF</color> à les alliés et ennemis pour <color=#28d9ed>[Buff_T_event_monster_buff_419] tour(s)</color>. (Irremovible) (Irremovible)",
-      "es": "Ataca a un enemigo y otorga más <color=#28d9ed>DEF</color> a aliados y enemigos por <color=#28d9ed>[Buff_T_event_monster_buff_419] turno(s)</color>. (Irremovable)"
+      "en": "Attacks all enemies, and grants increased <color=#28d9ed>Defense</color> to all allies and enemies for <color=#28d9ed>[Buff_T_event_monster_buff_419] turn(s)</color>. (Irremovable)",
+      "jp": "敵全体にダメージを与え、味方と敵全体の<color=#28d9ed>防御力</color>を<color=#28d9ed>[Buff_T_event_monster_buff_419]ターン</color>の間UPさせる。(解除不可)",
+      "kr": "적 전체를 공격하고 <color=#28d9ed>[Buff_T_event_monster_buff_419]턴</color> 동안 아군과 적군 전체의 <color=#28d9ed>방어력</color>을 증가시킵니다. (해제 불가)",
+      "zh": "攻击全体敌人，并使全体友军和敌军的<color=#28d9ed>防御力</color>提升，持续<color=#28d9ed>[Buff_T_event_monster_buff_419]回合</color>。(无法解除)",
+      "fr": "Attaque tous les ennemis et augmente la <color=#28d9ed>DÉF</color> de tous les alliés et ennemis pendant <color=#28d9ed>[Buff_T_event_monster_buff_419] tour(s)</color>. (Ineffaçable)",
+      "es": "Ataca a todos los enemigos y aumenta la <color=#28d9ed>DEF</color> de todos los aliados y enemigos durante <color=#28d9ed>[Buff_T_event_monster_buff_419] turno(s)</color>. (Irremovible)"
     },
     "target": "enemy",
     "range": "all",
@@ -229743,8 +229782,8 @@
       "jp": "(パッシブ効果)敵にはないクラスによって敵全体に以下の効果を与える。\\n\\n攻撃型：防御力DOWN3ターン\\n魔法型: 効果命中DOWN3ターン\\n防御型 : 攻撃力DOWN3ターン\\nスピード型 : スピードDOWN3ターン\\n回復型 : スタン2ターン\\nすべての効果は解除不可。",
       "kr": "(패시브 효과) 적에게 없는 직업에 따라 적 전체에게 아래 효과를 부여합니다.\\n\\n공격형 : 방어력 감소 3턴\\n마법형 : 효과 적중 감소 3턴\\n방어형 : 공격력 감소 3턴\\n속도형 : 속도 감소 3턴\\n회복형 : 스턴 2턴\\n모든 효과는 해제 불가입니다.",
       "zh": "（被动效果）根据敌方未包含的职业，对全体敌人赋予以下效果：\\n\\n攻击型：防御力降低3回合\\n魔法型：效果命中降低3回合\\n防御型：攻击力降低3回合\\n速度型：速度降低3回合\\n恢复型：眩晕2回合\\n所有效果不可解除。",
-      "fr": "(Effet passif) Selon la classe qui ne se trouve pas parmi les ennemis, inflige les effets suivants sur tous les ennemis.\\n\\nStriker: Diminution de la défense pour 3 tour de 3 tour(s).\\nMage: Efficacité réduite pour 3 tour de t.: Efficacité réduite\\nDÉFur: ATQ diminuée pour 3 tour de tour\\nRanger: Diminution de la vitesse pour 2 tour de tour(s).\\nGuérisseur: Étonné pour tour(s).\\nTous les effets sont irrémovibles.",
-      "es": "(Efecto Pasivo) Dependiendo de la clase no Regalo entre los enemigos, inflige los siguientes efectos a los enemigos.\\n\\nAtacante: DEF disminuida por 3 turno\\nMago: Efectividad disminuida por 3 turno\\nDefensor: ATQ disminuido por 3 turno Ranger: VEL\\ndisminuida por 3 turno Sanador: Aturdimiento\\npor 2 turno Todos\\nlos efectos son Irremovibles."
+      "fr": "(Effet passif) Pour chaque classe absente de l'équipe ennemie, applique l'effet correspondant à tous les ennemis.\\n\\nAttaquant : réduit la DÉF pendant 3 tours.\\nMage : réduit l'Efficacité pendant 3 tours.\\nDéfenseur : réduit l'ATQ pendant 3 tours.\\nRanger : réduit la VIT pendant 3 tours.\\nGuérisseur : inflige Étourdi pendant 2 tours.\\nAucun de ces effets ne peut être dissipé.",
+      "es": "(Efecto pasivo) Por cada clase ausente del equipo enemigo, aplica el efecto correspondiente a todos los enemigos.\\n\\nAtacante: reduce la DEF durante 3 turnos.\\nMago: reduce la Efectividad durante 3 turnos.\\nDefensor: reduce el ATQ durante 3 turnos.\\nRanger: reduce la VEL durante 3 turnos.\\nSanador: inflige Aturdido durante 2 turnos.\\nNinguno de estos efectos se puede disipar."
     },
     "icon": "MT_Passive_1_Light",
     "effects": [
@@ -232350,12 +232389,12 @@
       }
     ],
     "desc": {
-      "en": "(Passive Effect) When attacking with <color=#28d9ed>Return to the Abyss</color>, if the target is affected by <color=#28d9ed>Burn</color>, inflicts <color=#28d9ed>Petrified</color> for <color=#28d9ed>1 turn</color>.",
-      "jp": "(パッシブ効果) <color=#28d9ed>深淵への還元</color>で攻撃する時、対象に<color=#28d9ed>火傷</color>が付与されている場合、<color=#28d9ed>石化</color>を<color=#28d9ed>1ターン</color>付与する。",
+      "en": "(Passive Effect) When attacking with <color=#28d9ed>Return to the Abyss</color>, if the target is <color=#28d9ed>Burned</color>,\\ninflicts <color=#28d9ed>Petrified</color> for <color=#28d9ed>1 turn</color>.",
+      "jp": "（パッシブ効果）<color=#28d9ed>深淵への還元</color>で攻撃時、対象に<color=#28d9ed>火傷</color>が付与されている場合、\\n<color=#28d9ed>石化</color>を<color=#28d9ed>1ターン</color>の間付与する。",
       "kr": "(패시브 효과) <color=#28d9ed>심연으로의 환원</color>으로 공격시 대상에게 <color=#28d9ed>화상</color>이 부여되어 있다면\\n<color=#28d9ed>석화</color>를 <color=#28d9ed>1턴</color>동안 부여합니다.",
-      "zh": "（被动效果）使用<color=#28d9ed>归还深渊</color>攻击时，若目标处于<color=#28d9ed>烧伤</color>状态，则赋予<color=#28d9ed>石化</color><color=#28d9ed>1回合</color>。",
-      "fr": "(Effet passif) Lors d'une attaque avec <color=#28d9ed>Retour à l'Abîme</color>, si la cible subit <color=#28d9ed>Brûlure</color>, inflige <color=#28d9ed>Pétrification</color> pendant <color=#28d9ed>1 tour</color>.",
-      "es": "(Efecto pasivo) Al atacar con <color=#28d9ed>Retorno al Abismo</color>, si el objetivo tiene <color=#28d9ed>Quemadura</color>, inflige <color=#28d9ed>Petrificación</color> durante <color=#28d9ed>1 turno</color>."
+      "zh": "（被动效果）使用<color=#28d9ed>归还于深渊</color>攻击时，若目标处于<color=#28d9ed>烧伤</color>状态，\\n则对其施加<color=#28d9ed>石化</color>，持续<color=#28d9ed>1回合</color>。",
+      "fr": "(Effet passif) Lors d'une attaque avec <color=#28d9ed>Retour à l'abîme</color>, si la cible est affectée par <color=#28d9ed>Brûlure</color>,\\nlui inflige <color=#28d9ed>Pétrifié</color> pendant <color=#28d9ed>1 tour</color>.",
+      "es": "(Efecto pasivo) Al atacar con <color=#28d9ed>Regresa al Abismo</color>, si el objetivo tiene <color=#28d9ed>Quemadura</color>,\\ninflige <color=#28d9ed>Petrificado</color> durante <color=#28d9ed>1 turno</color>."
     },
     "icon": "MT_Passive_1_Fire",
     "effects": [
@@ -233029,11 +233068,11 @@
     ],
     "desc": {
       "en": "Attacks all enemies.\\nIf the target is a <color=#28d9ed>Striker</color>, inflicts <color=#28d9ed>Petrified</color> for <color=#28d9ed>1 turn</color>.",
-      "jp": "敵全体にダメージを与える。\\n対象が<color=#28d9ed>攻撃型</color>の場合、<color=#28d9ed>スタン</color>を<color=#28d9ed>1ターン</color>の間付与する。",
+      "jp": "敵全体にダメージを与える。\\n対象が<color=#28d9ed>攻撃型</color>の場合、<color=#28d9ed>石化</color>を<color=#28d9ed>1ターン</color>の間付与する。",
       "kr": "적 전체를 공격합니다.\\n대상이 <color=#28d9ed>공격형</color>이라면 <color=#28d9ed>석화</color>를 <color=#28d9ed>1턴</color> 동안 부여합니다.",
-      "zh": "攻击全体敌人。\\n若目标为<color=#28d9ed>攻击型</color>，则赋予<color=#28d9ed>晕眩</color><color=#28d9ed>1回合</color>。",
-      "fr": "Attaque tous les ennemis.\\nSi la cible est de type <color=#28d9ed>Attaquant</color>, inflige <color=#28d9ed>Étourdi</color> pendant <color=#28d9ed>1 tour</color>.",
-      "es": "Ataca a todos los enemigos.\\nSi el objetivo es <color=#28d9ed>Atacante</color>, inflige <color=#28d9ed>Aturdido</color> durante <color=#28d9ed>1 turno</color>."
+      "zh": "攻击全体敌人。\\n若目标为<color=#28d9ed>攻击型</color>，则赋予<color=#28d9ed>石化</color><color=#28d9ed>1回合</color>。",
+      "fr": "Attaque tous les ennemis.\\nSi la cible est de type <color=#28d9ed>Attaquant</color>, inflige <color=#28d9ed>Pétrifié</color> pendant <color=#28d9ed>1 tour</color>.",
+      "es": "Ataca a todos los enemigos.\\nSi el objetivo es <color=#28d9ed>Atacante</color>, inflige <color=#28d9ed>Petrificado</color> durante <color=#28d9ed>1 turno</color>."
     },
     "target": "enemy",
     "range": "all",
@@ -251868,12 +251907,12 @@
       }
     ],
     "desc": {
-      "en": "(Passive Effect) At the start of each turn, increases the caster's Attack by <color=#28d9ed>5%</color>. (Resets when Broken.)\\nReduces all enemies' Priority gain efficiency by <color=#28d9ed>40%</color>. At the end of an enemy's action, increases the caster's Priority by <color=#28d9ed>5%</color>.\\nIf the caster's Health is at or below <color=#28d9ed>40%</color>, their attacks do not trigger Counterattack, Revenge, or Agile Response.\\nDamage taken from Curse and Fixed Damage is capped at <color=#28d9ed>20000</color> each.",
-      "jp": "（パッシブ効果）毎ターン開始時、自分の攻撃力が<color=#28d9ed>5%</color>UPする。（ブレイク時にリセット）\\n敵全体の行動ゲージ増加効率が<color=#28d9ed>40%</color>DOWNし、敵の行動終了時に自分の行動ゲージが<color=#28d9ed>5%</color>UPする。\\n自分のHPが<color=#28d9ed>40%</color>以下の場合、自分のすべての攻撃で反撃・復讐・迅速対応が発動しない。\\n呪いと固定ダメージで受けるダメージはそれぞれ<color=#28d9ed>20000</color>を超えない。",
+      "en": "(Passive Effect) At the start of each turn, increases the caster's Attack by <color=#28d9ed>5%</color>. (Resets when Broken.)\\nReduces all enemies' Priority gain efficiency by <color=#28d9ed>40%</color>. At the end of an enemy's action, increases the caster's Priority by <color=#28d9ed>5%</color>.\\nIf the caster's Health is at or below <color=#28d9ed>40%</color>, their attacks do not trigger Counterattack, Revenge, or Agile Response.\\nDamage taken from the Cursed effect and from Fixed Damage is capped at <color=#28d9ed>20000</color> each.",
+      "jp": "（パッシブ効果）毎ターン開始時、自分の攻撃力が<color=#28d9ed>5%</color>UPする。（ブレイク時にリセット）\\n敵全体の行動ゲージ効率が<color=#28d9ed>40%</color>DOWNし、敵の行動終了時に自分の行動ゲージが<color=#28d9ed>5%</color>UPする。\\n自分のHPが<color=#28d9ed>40%</color>以下の場合、自分のすべての攻撃で反撃・復讐・迅速対応が発動しない。\\n呪いと固定ダメージで受けるダメージはそれぞれ<color=#28d9ed>20000</color>を超えない。",
       "kr": "(패시브 효과) 매턴 시작 시 자신의 공격력을 <color=#28d9ed>5%</color> 증가시킵니다.(브레이크 시 초기화).\\n적 전체의 행동 게이지 효율이 <color=#28d9ed>40%</color> 감소하고 적 행동 종료 후 자신의 행동 게이지가 <color=#28d9ed>5%</color> 증가합니다.\\n자신의 체력이 <color=#28d9ed>40%</color> 이하라면 자신의 모든 공격에 반격/복수/신속대응이 발생하지 않습니다.\\n저주 및 고정 피해로 받는 피해는 각각 <color=#28d9ed>20000</color>을 초과하지 않습니다.",
-      "zh": "（被动效果）每回合开始时，自身攻击力提高<color=#28d9ed>5%</color>。（破防时重置。）\\n所有敌人的行动值提升效率降低<color=#28d9ed>40%</color>。敌人行动结束后，自身行动值提高<color=#28d9ed>5%</color>。\\n自身生命值不高于<color=#28d9ed>40%</color>时，所有攻击均不会触发反击、复仇或迅速应对。\\n诅咒和固定伤害造成的伤害分别不超过<color=#28d9ed>20000</color>。",
+      "zh": "（被动效果）每回合开始时，自身攻击力提高<color=#28d9ed>5%</color>。（力竭时重置。）\\n全体敌人的行动值提升效率降低<color=#28d9ed>40%</color>。敌人行动结束后，自身行动值提高<color=#28d9ed>5%</color>。\\n自身生命值不高于<color=#28d9ed>40%</color>时，所有攻击均不会触发反击、复仇或迅速应对。\\n诅咒和固定伤害造成的伤害分别不超过<color=#28d9ed>20000</color>。",
       "fr": "(Effet passif) Au début de chaque tour, augmente son ATQ de <color=#28d9ed>5 %</color>. (Réinitialisé en cas de rupture.)\\nRéduit de <color=#28d9ed>40 %</color> l'efficacité du gain de priorité de tous les ennemis. À la fin de l'action d'un ennemi, augmente sa jauge de priorité de <color=#28d9ed>5 %</color>.\\nSi ses PV sont inférieurs ou égaux à <color=#28d9ed>40 %</color>, ses attaques ne déclenchent ni Contre-ATQ, ni Vengeance, ni Réponse agile.\\nLes dégâts de malédiction et les dégâts fixes subis ne dépassent pas <color=#28d9ed>20000</color> chacun.",
-      "es": "(Efecto pasivo) Al comenzar cada turno, aumenta su Ataque un <color=#28d9ed>5%</color>. (Se reinicia al entrar en Ruptura).\\nReduce un <color=#28d9ed>40%</color> la eficacia del aumento de Prioridad de todos los enemigos. Al finalizar la acción de un enemigo, aumenta su Prioridad un <color=#28d9ed>5%</color>.\\nSi tiene un <color=#28d9ed>40%</color> de salud o menos, sus ataques no activan Contraataque, Venganza ni Respuesta Ágil.\\nEl daño recibido de Maldición y de Daño fijo no supera <color=#28d9ed>20000</color> en cada caso."
+      "es": "(Efecto pasivo) Al comenzar cada turno, aumenta su Ataque un <color=#28d9ed>5%</color>. (Se reinicia al entrar en Ruptura).\\nReduce un <color=#28d9ed>40%</color> la eficacia del aumento de Prioridad de todos los enemigos. Al finalizar la acción de un enemigo, aumenta su Prioridad un <color=#28d9ed>5%</color>.\\nSi tiene un <color=#28d9ed>40%</color> de Vida o menos, sus ataques no activan Contraataque, Venganza ni Respuesta Ágil.\\nEl daño recibido de Maldición y de Daño fijo no supera <color=#28d9ed>20000</color> en cada caso."
     },
     "icon": "MT_Passive_VerHard",
     "effects": [
@@ -251928,12 +251967,12 @@
   "800002": {
     "id": "800002",
     "name": {
-      "en": "Chaos's Blessing (Earth)",
-      "jp": "混沌の加護（地）",
-      "kr": "혼돈의 가호 (지)",
-      "zh": "混沌的庇佑（地）",
-      "fr": "Bénédiction du chaos (Terre)",
-      "es": "Bendición del caos (Tierra)"
+      "en": "Chaos's Blessing",
+      "jp": "混沌の加護",
+      "kr": "혼돈의 가호",
+      "zh": "混沌的庇佑",
+      "fr": "Bénédiction du chaos",
+      "es": "Bendición del caos"
     },
     "type": "monster_2",
     "subType": "passive",
@@ -251959,12 +251998,12 @@
       }
     ],
     "desc": {
-      "en": "(Passive Effect) If the target has <color=#28d9ed>Invulnerability</color>, dispels <color=#28d9ed>2 buffs</color> from the target before using a Basic Attack.\\nWhen using an Ultimate Skill, instantly kills targets with <color=#28d9ed>1%</color> Health or less. (Ignores Immortality.)\\nReduces WG damage taken from Counterattacks by <color=#28d9ed>50%</color>.",
-      "jp": "（パッシブ効果）対象が<color=#28d9ed>無敵</color>状態の場合、基本スキルの攻撃前に対象の強化効果を<color=#28d9ed>2個</color>解除する。\\n必殺スキル使用時、HPが<color=#28d9ed>1%</color>以下の対象を即死させる。（不死無視）\\n反撃で受けるWGダメージが<color=#28d9ed>50%</color>DOWNする。",
+      "en": "(Passive Effect) If the target has <color=#28d9ed>Invulnerability</color>, dispels <color=#28d9ed>2 buffs</color> from the target before using a Basic Attack.\\nWhen using an Ultimate Skill, instantly kills targets with <color=#28d9ed>1%</color> Health or less. (Ignores Immortality.)\\nReduces Weakness Gauge damage taken from Counterattacks by <color=#28d9ed>50%</color>.",
+      "jp": "（パッシブ効果）対象が<color=#28d9ed>無敵</color>状態の場合、通常スキルで攻撃する前に対象の強化効果を<color=#28d9ed>2個</color>解除する。\\n必殺スキル使用時、HPが<color=#28d9ed>1%</color>以下の対象を即死させる。（不死無視）\\n反撃で受けるWGダメージが<color=#28d9ed>50%</color>DOWNする。",
       "kr": "(패시브 효과) 대상이 <color=#28d9ed>무적</color> 보유 시 기본 공격 전 대상의 강화 효과를 <color=#28d9ed>2개</color> 해제한 뒤 적을 공격합니다.\\n필살기 사용 시 체력이 <color=#28d9ed>1%</color> 이하인 대상을 즉사시킵니다.(불사 무시)\\n반격 피격 시 받는 WG 피해가 <color=#28d9ed>50%</color> 감소합니다.",
-      "zh": "（被动效果）若目标处于<color=#28d9ed>无敌</color>状态，使用普通技能攻击前解除目标的<color=#28d9ed>2个</color>强化效果。\\n使用必杀技时，立即击杀生命值不高于<color=#28d9ed>1%</color>的目标。（无视不死。）\\n受到反击时，受到的WG伤害降低<color=#28d9ed>50%</color>。",
-      "fr": "(Effet passif) Si la cible bénéficie d'<color=#28d9ed>Invulnérabilité</color>, dissipe <color=#28d9ed>2 bonus</color> de la cible avant de l'attaquer avec une compétence de base.\\nLorsqu'il utilise sa compétence ultime, élimine instantanément les cibles dont les PV sont inférieurs ou égaux à <color=#28d9ed>1 %</color>. (Ignore Immortalité.)\\nRéduit les dégâts de WG subis lors d'une contre-attaque de <color=#28d9ed>50%</color>.",
-      "es": "(Efecto pasivo) Si el objetivo tiene <color=#28d9ed>Invulnerabilidad</color>, disipa <color=#28d9ed>2 buffs</color> del objetivo antes de atacarlo con una habilidad básica.\\nAl usar la habilidad definitiva, elimina al instante a los objetivos con un <color=#28d9ed>1%</color> de salud o menos. (Ignora Inmortal).\\nReduce el daño recibido al WG por contraataques en un <color=#28d9ed>50%</color>."
+      "zh": "（被动效果）若目标处于<color=#28d9ed>无敌</color>状态，进行基本攻击前解除目标的<color=#28d9ed>2个</color>强化效果。\\n使用必杀技时，立即击杀生命值不高于<color=#28d9ed>1%</color>的目标。（无视不死。）\\n受到的反击WG伤害降低<color=#28d9ed>50%</color>。",
+      "fr": "(Effet passif) Si la cible bénéficie d'<color=#28d9ed>Invulnérabilité</color>, dissipe <color=#28d9ed>2 bonus</color> de la cible avant de lancer une attaque de base.\\nLorsqu'il utilise sa compétence ultime, élimine instantanément les cibles dont les PV sont inférieurs ou égaux à <color=#28d9ed>1 %</color>. (Ignore Immortalité.)\\nRéduit de <color=#28d9ed>50%</color> les dégâts infligés à sa jauge de faiblesse par les contre-attaques.",
+      "es": "(Efecto pasivo) Si el objetivo tiene <color=#28d9ed>Invulnerabilidad</color>, disipa <color=#28d9ed>2 buffs</color> del objetivo antes de atacarlo con un ataque básico.\\nAl usar la habilidad definitiva, elimina al instante a los objetivos con un <color=#28d9ed>1%</color> de Vida o menos. (Ignora Inmortal).\\nReduce el daño al medidor de debilidad que recibe de los contraataques en un <color=#28d9ed>50%</color>."
     },
     "icon": "MT_Passive_VerHard",
     "effects": [
@@ -251998,12 +252037,12 @@
   "800003": {
     "id": "800003",
     "name": {
-      "en": "Chaos's Blessing (Earth)",
-      "jp": "混沌の加護（地）",
-      "kr": "혼돈의 가호 (지)",
-      "zh": "混沌的庇佑（地）",
-      "fr": "Bénédiction du chaos (Terre)",
-      "es": "Bendición del caos (Tierra)"
+      "en": "Chaos's Blessing",
+      "jp": "混沌の加護",
+      "kr": "혼돈의 가호",
+      "zh": "混沌的庇佑",
+      "fr": "Bénédiction du chaos",
+      "es": "Bendición del caos"
     },
     "type": "monster_2",
     "subType": "passive",
@@ -252022,11 +252061,11 @@
     ],
     "desc": {
       "en": "(Passive Effect) If the target has <color=#28d9ed>Invulnerability</color>, dispels <color=#28d9ed>2 buffs</color> from the target before using a Basic Attack.",
-      "jp": "（パッシブ効果）対象が<color=#28d9ed>無敵</color>状態の場合、基本スキルの攻撃前に対象の強化効果を<color=#28d9ed>2個</color>解除する。",
-      "kr": "(패시브 효과) 대상이 <color=#28d9ed>무적</color> 보유 시 기본 공격 전 대상의 강화 효과를 <color=#28d9ed>2개</color>해제 한 뒤 적을 공격합니다",
-      "zh": "（被动效果）若目标处于<color=#28d9ed>无敌</color>状态，使用普通技能攻击前解除目标的<color=#28d9ed>2个</color>强化效果。",
-      "fr": "(Effet passif) Si la cible bénéficie d'<color=#28d9ed>Invulnérabilité</color>, dissipe <color=#28d9ed>2 bonus</color> de la cible avant de l'attaquer avec une compétence de base.",
-      "es": "(Efecto pasivo) Si el objetivo tiene <color=#28d9ed>Invulnerabilidad</color>, disipa <color=#28d9ed>2 buffs</color> del objetivo antes de atacarlo con una habilidad básica."
+      "jp": "（パッシブ効果）対象が<color=#28d9ed>無敵</color>状態の場合、通常スキルで攻撃する前に対象の強化効果を<color=#28d9ed>2個</color>解除する。",
+      "kr": "(패시브 효과) 대상이 <color=#28d9ed>무적</color> 보유 시 기본 공격 전 대상의 강화 효과를 <color=#28d9ed>2개</color> 해제 한 뒤 적을 공격합니다",
+      "zh": "（被动效果）若目标处于<color=#28d9ed>无敌</color>状态，进行基本攻击前解除目标的<color=#28d9ed>2个</color>强化效果。",
+      "fr": "(Effet passif) Si la cible bénéficie d'<color=#28d9ed>Invulnérabilité</color>, dissipe <color=#28d9ed>2 bonus</color> de la cible avant de lancer une attaque de base.",
+      "es": "(Efecto pasivo) Si el objetivo tiene <color=#28d9ed>Invulnerabilidad</color>, disipa <color=#28d9ed>2 buffs</color> del objetivo antes de atacarlo con un ataque básico."
     },
     "icon": "MT_Passive_VerHard",
     "effects": [
@@ -252376,7 +252415,7 @@
             "v": "1"
           }
         },
-        "tooltips": ["61", "1001"]
+        "tooltips": ["61"]
       }
     ],
     "desc": {
@@ -252527,7 +252566,7 @@
       "en": "Attacks all enemies and deals <color=#28d9ed>100%</color> additional damage to targets that are not <color=#28d9ed>Water</color>.",
       "jp": "敵全体にダメージを与え、<color=#28d9ed>水属性</color>ではない対象に<color=#28d9ed>100%</color>の追加ダメージを与える。",
       "kr": "적 전체를 공격하고 대상이 <color=#28d9ed>수속성</color>이 아니라면 <color=#28d9ed>100%</color> 추가 피해를 줍니다.",
-      "zh": "攻击所有敌人，对非<color=#28d9ed>水属性</color>的目标额外造成<color=#28d9ed>100%</color>伤害。",
+      "zh": "攻击全体敌人，对非<color=#28d9ed>水属性</color>的目标额外造成<color=#28d9ed>100%</color>伤害。",
       "fr": "Attaque tous les ennemis et inflige <color=#28d9ed>100 %</color> de dégâts supplémentaires aux cibles qui ne sont pas d'élément <color=#28d9ed>Eau</color>.",
       "es": "Ataca a todos los enemigos e inflige un <color=#28d9ed>100%</color> de daño adicional a los objetivos que no sean de <color=#28d9ed>Agua</color>."
     },
@@ -252601,11 +252640,11 @@
     ],
     "desc": {
       "en": "(Passive Effect) Defeating an enemy after attacking resets the cooldown of <color=#28d9ed>Gluttony</color>.\\nAt the start of the caster's turn, inflicts the <color=#28d9ed>enemy with the highest Attack</color> with <color=#28d9ed>Burned</color> for <color=#28d9ed>4 turns</color>.",
-      "jp": "（パッシブ効果）攻撃後、敵を倒した場合、<color=#28d9ed>貪食</color>のスキルターンがリセットされる。\\n自分のターン開始時、<color=#28d9ed>攻撃力が最も高い敵</color>に<color=#28d9ed>火傷</color>を<color=#28d9ed>4ターン</color>の間付与する。",
+      "jp": "（パッシブ効果）攻撃後、敵を倒すと、<color=#28d9ed>貪食</color>のスキルターンをリセットする。\\n自分のターン開始時、<color=#28d9ed>攻撃力が最も高い敵</color>に<color=#28d9ed>火傷</color>を<color=#28d9ed>4ターン</color>の間付与する。",
       "kr": "(패시브 효과) 공격 후 적 처치 시 <color=#28d9ed>탐식</color>의 쿨타임이 초기화됩니다.\\n자신 턴 시작 시 <color=#28d9ed>가장 공격력이 높은 적</color>에게 <color=#28d9ed>화상</color>을 <color=#28d9ed>4턴</color> 동안 부여합니다.",
       "zh": "（被动效果）攻击后若击败敌人，重置<color=#28d9ed>贪食</color>的冷却时间。\\n自身回合开始时，对<color=#28d9ed>攻击力最高的敌人</color>施加<color=#28d9ed>烧伤</color>，持续<color=#28d9ed>4回合</color>。",
       "fr": "(Effet passif) Éliminer un ennemi après une attaque réinitialise la recharge de <color=#28d9ed>Gluttony</color>.\\nAu début de son tour, inflige à <color=#28d9ed>l'ennemi ayant l'ATQ la plus élevée</color> une <color=#28d9ed>Brûlure</color> de <color=#28d9ed>4 tours</color>.",
-      "es": "(Efecto pasivo) Si derrota a un enemigo tras atacar, reinicia el enfriamiento de <color=#28d9ed>Glotonería</color>.\\nAl comienzo de su turno, aplica al <color=#28d9ed>enemigo con el mayor Ataque</color> <color=#28d9ed>Quemadura</color> durante <color=#28d9ed>4 turnos</color>."
+      "es": "(Efecto pasivo) Si derrota a un enemigo tras atacar, reinicia el enfriamiento de <color=#28d9ed>Glotonería</color>.\\nAl comienzo de su turno, aplica <color=#28d9ed>Quemadura</color> durante <color=#28d9ed>4 turnos</color> al <color=#28d9ed>enemigo con el mayor Ataque</color>."
     },
     "icon": "MT_Passive_1_Fire",
     "effects": [
@@ -252655,14 +252694,14 @@
             "t": "3"
           }
         },
-        "tooltips": ["48", "39"]
+        "tooltips": ["1015", "1039"]
       }
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
       "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
       "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
-      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击全体敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
       "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
       "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
     },
@@ -252772,10 +252811,10 @@
       }
     ],
     "desc": {
-      "en": "Attacks all enemies and inflicts <color=#28d9ed>Bleed</color> for <color=#28d9ed>4 turns</color>.",
+      "en": "Attacks all enemies and inflicts <color=#28d9ed>Bleeding</color> for <color=#28d9ed>4 turns</color>.",
       "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>出血</color>を<color=#28d9ed>4ターン</color>の間付与する。",
       "kr": "적 전체를 공격하고 대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>4턴</color> 동안 부여합니다.",
-      "zh": "攻击所有敌人，施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>4回合</color>。",
+      "zh": "攻击全体敌人，施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>4回合</color>。",
       "fr": "Attaque tous les ennemis et leur inflige <color=#28d9ed>Saignement</color> pendant <color=#28d9ed>4 tours</color>.",
       "es": "Ataca a todos los enemigos y les aplica <color=#28d9ed>Sangrado</color> durante <color=#28d9ed>4 turnos</color>."
     },
@@ -252818,8 +252857,7 @@
         "startCool": 1,
         "vars": {
           "chaoos_ksai_2": {
-            "c": "100%",
-            "v": "500"
+            "c": "100%"
           }
         },
         "tooltips": ["57"]
@@ -252827,9 +252865,9 @@
     ],
     "desc": {
       "en": "Attacks all enemies and detonates all Bleeding effects on them.",
-      "jp": "敵全体にダメージを与え、対象の出血をすべて起爆する。",
+      "jp": "敵全体にダメージを与え、対象の出血をすべて破裂させる。",
       "kr": "적 전체를 공격하고 대상이 보유한 출혈을 모두 폭발시킵니다.",
-      "zh": "攻击所有敌人，引爆目标身上的所有出血效果。",
+      "zh": "攻击全体敌人，引爆目标身上的所有出血效果。",
       "fr": "Attaque tous les ennemis et fait exploser tous leurs effets de Saignement.",
       "es": "Ataca a todos los enemigos y detona todos sus efectos de Sangrado."
     },
@@ -252884,10 +252922,10 @@
       }
     ],
     "desc": {
-      "en": "Before attacking, inflicts targets affected by <color=#28d9ed>Bleed</color> with <color=#28d9ed>Bleed</color> for <color=#28d9ed>5 turns</color>, then attacks all enemies.\\nInflicts <color=#28d9ed>Bleed</color> on the targets for <color=#28d9ed>5 turns</color>.",
+      "en": "Before attacking, inflicts <color=#28d9ed>Bleeding</color> for <color=#28d9ed>5 turns</color> on targets already affected by <color=#28d9ed>Bleeding</color>, then attacks all enemies.\\nInflicts <color=#28d9ed>Bleeding</color> on the targets for <color=#28d9ed>5 turns</color>.",
       "jp": "攻撃前、<color=#28d9ed>出血</color>が付与された対象に<color=#28d9ed>出血</color>を<color=#28d9ed>5ターン</color>の間付与した後、敵全体にダメージを与える。\\n対象に<color=#28d9ed>出血</color>を<color=#28d9ed>5ターン</color>の間付与する。",
       "kr": "공격 전 <color=#28d9ed>출혈</color>을 보유한 대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>5턴</color> 동안 부여하고 적 전체를 공격합니다.\\n대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>5턴</color> 동안 부여합니다.",
-      "zh": "攻击前，对已有<color=#28d9ed>出血</color>的目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>5回合</color>，随后攻击所有敌人。\\n对目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>5回合</color>。",
+      "zh": "攻击前，对已有<color=#28d9ed>出血</color>的目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>5回合</color>，随后攻击全体敌人。\\n对目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>5回合</color>。",
       "fr": "Avant l'attaque, inflige aux cibles sous <color=#28d9ed>Saignement</color> un <color=#28d9ed>Saignement</color> de <color=#28d9ed>5 tours</color>, puis attaque tous les ennemis.\\nInflige <color=#28d9ed>Saignement</color> aux cibles pendant <color=#28d9ed>5 tours</color>.",
       "es": "Antes de atacar, aplica <color=#28d9ed>Sangrado</color> a los objetivos afectados por <color=#28d9ed>Sangrado</color> durante <color=#28d9ed>5 turnos</color>. Luego ataca a todos los enemigos.\\nAplica <color=#28d9ed>Sangrado</color> a los objetivos durante <color=#28d9ed>5 turnos</color>."
     },
@@ -252951,23 +252989,18 @@
           },
           "chaoos_ksai_4_4": {
             "c": "100%",
-            "v": "50%"
-          },
-          "chaoos_ksai_4_5": {
-            "c": "100%",
-            "v": "72.5%",
-            "t": "3"
+            "v": "100%"
           }
         }
       }
     ],
     "desc": {
-      "en": "(Passive Effect) Increases damage from Bleeding by <color=#28d9ed>150%</color> and reduces other damage over time by <color=#28d9ed>90%</color>.\\nTakes <color=#28d9ed>100%</color> more damage from <color=#28d9ed>Rangers</color>.\\nAt the end of a <color=#28d9ed>Light</color> enemy's action, inflicts <color=#28d9ed>Bleeding</color> on all enemies for <color=#28d9ed>3 turns</color>.\\nReduces damage taken from targets affected by Bleeding by <color=#28d9ed>100%</color>.",
-      "jp": "（パッシブ効果）出血によるダメージが<color=#28d9ed>150%</color>UPし、ほかの持続ダメージが<color=#28d9ed>90%</color>DOWNする。\\n<color=#28d9ed>スピード型</color>の対象から受けるダメージが<color=#28d9ed>100%</color>UPする。\\n<color=#28d9ed>光属性</color>の敵の行動終了時、敵全体に<color=#28d9ed>出血</color>を<color=#28d9ed>3ターン</color>の間付与する。\\n出血が付与された対象から受けるダメージが<color=#28d9ed>100%</color>DOWNする。",
-      "kr": "(패시브 효과) 출혈에 의한 피해가 <color=#28d9ed>150%</color> 증가하고 다른 지속 피해의 피해는 <color=#28d9ed>90%</color> 감소합니다.\\n<color=#28d9ed>속도형</color> 대상에게 입는 피해가 <color=#28d9ed>100%</color> 증가합니다.\\n<color=#28d9ed>명속성</color> 적 행동 종료 시 적 전체에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>3턴</color> 동안 부여하고 출혈 보유 대상에게 받는 피해가 <color=#28d9ed>100%</color> 감소합니다.",
-      "zh": "（被动效果）出血造成的伤害提高<color=#28d9ed>150%</color>，其他持续伤害降低<color=#28d9ed>90%</color>。\\n受到<color=#28d9ed>速度型</color>目标造成的伤害提高<color=#28d9ed>100%</color>。\\n<color=#28d9ed>光属性</color>敌人行动结束时，对所有敌人施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>3回合</color>。\\n受到处于出血状态的目标造成的伤害降低<color=#28d9ed>100%</color>。",
-      "fr": "(Effet passif) Augmente les dégâts de Saignement de <color=#28d9ed>150 %</color> et réduit les autres dégâts sur la durée de <color=#28d9ed>90 %</color>.\\nSubit <color=#28d9ed>100 %</color> de dégâts supplémentaires de la part des <color=#28d9ed>Rangers</color>.\\nÀ la fin de l'action d'un ennemi de <color=#28d9ed>Lumière</color>, inflige <color=#28d9ed>Saignement</color> à tous les ennemis pendant <color=#28d9ed>3 tours</color>.\\nRéduit de <color=#28d9ed>100 %</color> les dégâts subis de la part des cibles sous Saignement.",
-      "es": "(Efecto pasivo) Aumenta un <color=#28d9ed>150%</color> el daño de Sangrado y reduce un <color=#28d9ed>90%</color> el de otros efectos de daño continuo.\\nRecibe un <color=#28d9ed>100%</color> más de daño de los objetivos de tipo <color=#28d9ed>Ranger</color>.\\nCuando un enemigo de <color=#28d9ed>Luz</color> termina su acción, aplica <color=#28d9ed>Sangrado</color> a todos los enemigos durante <color=#28d9ed>3 turnos</color>.\\nReduce un <color=#28d9ed>100%</color> el daño recibido de objetivos afectados por Sangrado."
+      "en": "(Passive Effect) Increases damage from Bleeding by <color=#28d9ed>150%</color> and reduces other damage over time by <color=#28d9ed>90%</color>.\\nTakes <color=#28d9ed>100%</color> more damage from <color=#28d9ed>Rangers</color>.\\nReduces damage taken from targets affected by Bleeding by <color=#28d9ed>100%</color>.",
+      "jp": "（パッシブ効果）出血によるダメージが<color=#28d9ed>150%</color>UPし、ほかの持続ダメージが<color=#28d9ed>90%</color>DOWNする。\\n<color=#28d9ed>スピード型</color>の対象から受けるダメージが<color=#28d9ed>100%</color>UPする。\\n出血が付与された対象から受けるダメージが<color=#28d9ed>100%</color>DOWNする。",
+      "kr": "(패시브 효과) 출혈에 의한 피해가 <color=#28d9ed>150%</color> 증가하고 다른 지속 피해의 피해는 <color=#28d9ed>90%</color> 감소합니다.\\n<color=#28d9ed>속도형</color> 대상에게 입는 피해가 <color=#28d9ed>100%</color> 증가합니다.\\n출혈 보유 대상에게 받는 피해가 <color=#28d9ed>100%</color> 감소합니다.",
+      "zh": "（被动效果）出血造成的伤害提高<color=#28d9ed>150%</color>，其他持续伤害降低<color=#28d9ed>90%</color>。\\n受到<color=#28d9ed>速度型</color>目标造成的伤害提高<color=#28d9ed>100%</color>。\\n受到处于出血状态的目标造成的伤害降低<color=#28d9ed>100%</color>。",
+      "fr": "(Effet passif) Augmente les dégâts de Saignement de <color=#28d9ed>150 %</color> et réduit les autres dégâts sur la durée de <color=#28d9ed>90 %</color>.\\nSubit <color=#28d9ed>100 %</color> de dégâts supplémentaires de la part des <color=#28d9ed>Rangers</color>.\\nRéduit de <color=#28d9ed>100 %</color> les dégâts subis de la part des cibles sous Saignement.",
+      "es": "(Efecto pasivo) Aumenta un <color=#28d9ed>150%</color> el daño de Sangrado y reduce un <color=#28d9ed>90%</color> el de otros efectos de daño continuo.\\nRecibe un <color=#28d9ed>100%</color> más de daño de los objetivos de tipo <color=#28d9ed>Ranger</color>.\\nReduce un <color=#28d9ed>100%</color> el daño recibido de objetivos afectados por Sangrado."
     },
     "icon": "MT_Passive_1_Light",
     "effects": [
@@ -252998,16 +253031,6 @@
         "type": "BT_DMG_REDUCE",
         "target": "me",
         "buff": "chaoos_ksai_4_4"
-      },
-      {
-        "family": "dot",
-        "category": "debuff",
-        "type": "BT_DOT_BLEED",
-        "target": "enemy_team",
-        "buff": "chaoos_ksai_4_5",
-        "stat": "atk",
-        "mode": "up",
-        "tooltip": "3"
       }
     ]
   },
@@ -253038,14 +253061,15 @@
             "v": "30%",
             "t": "3"
           }
-        }
+        },
+        "tooltips": ["1015", "1039"]
       }
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
       "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
       "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
-      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击全体敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
       "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
       "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
     },
@@ -253208,7 +253232,7 @@
       "en": "Attacks all enemies. Deals <color=#28d9ed>100%</color> additional damage to enemies with lower Defense than the caster.",
       "jp": "敵全体にダメージを与える。自分より防御力が低い敵には、<color=#28d9ed>100%</color>の追加ダメージを与える。",
       "kr": "적 전체를 공격합니다. 자신보다 방어력이 낮은 적에게 <color=#28d9ed>100%</color> 추가 피해를 입힙니다.",
-      "zh": "攻击所有敌人。对防御力低于自身的敌人额外造成<color=#28d9ed>100%</color>伤害。",
+      "zh": "攻击全体敌人。对防御力低于自身的敌人额外造成<color=#28d9ed>100%</color>伤害。",
       "fr": "Attaque tous les ennemis. Inflige <color=#28d9ed>100 %</color> de dégâts supplémentaires aux ennemis dont la DÉF est inférieure à la sienne.",
       "es": "Ataca a todos los enemigos. Inflige un <color=#28d9ed>100%</color> de daño adicional a los que tengan menos Defensa que el lanzador."
     },
@@ -253260,7 +253284,7 @@
       "en": "Attacks all enemies and increases the caster's <color=#28d9ed>Defense</color> for <color=#28d9ed>4 turns</color>.",
       "jp": "敵全体にダメージを与え、自分の<color=#28d9ed>防御力</color>を<color=#28d9ed>4ターン</color>の間UPする。",
       "kr": "적 전체를 공격하고 자신의 <color=#28d9ed>방어력</color>을 <color=#28d9ed>4턴</color> 동안 증가시킵니다.",
-      "zh": "攻击所有敌人，并提高自身<color=#28d9ed>防御力</color>，持续<color=#28d9ed>4回合</color>。",
+      "zh": "攻击全体敌人，并提高自身<color=#28d9ed>防御力</color>，持续<color=#28d9ed>4回合</color>。",
       "fr": "Attaque tous les ennemis et augmente sa <color=#28d9ed>DÉF</color> pendant <color=#28d9ed>4 tours</color>.",
       "es": "Ataca a todos los enemigos y aumenta su <color=#28d9ed>Defensa</color> durante <color=#28d9ed>4 turnos</color>."
     },
@@ -253397,14 +253421,14 @@
             "t": "3"
           }
         },
-        "tooltips": ["48", "39"]
+        "tooltips": ["1015", "1039"]
       }
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
       "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
       "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
-      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击全体敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
       "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
       "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
     },
@@ -253569,7 +253593,7 @@
       "en": "Dispels <color=#28d9ed>2 buffs</color>, then attacks all enemies.",
       "jp": "強化効果を<color=#28d9ed>2個</color>解除してから、敵全体にダメージを与える。",
       "kr": "강화 효과를 <color=#28d9ed>2개</color> 제거하고 적 전체를 공격합니다.",
-      "zh": "解除<color=#28d9ed>2个</color>强化效果，随后攻击所有敌人。",
+      "zh": "解除<color=#28d9ed>2个</color>强化效果，随后攻击全体敌人。",
       "fr": "Dissipe <color=#28d9ed>2 bonus</color>, puis attaque tous les ennemis.",
       "es": "Disipa <color=#28d9ed>2 buffs</color> y luego ataca a todos los enemigos."
     },
@@ -253622,12 +253646,12 @@
       }
     ],
     "desc": {
-      "en": "Attacks all enemies and inflicts <color=#28d9ed>Stun</color> for <color=#28d9ed>2 turns</color> on targets without <color=#28d9ed>buffs</color>. (Cannot be dispelled.)\\nRestores <color=#28d9ed>3%</color> of the caster's Health.",
+      "en": "Attacks all enemies and inflicts <color=#28d9ed>Stunned</color> for <color=#28d9ed>2 turns</color> on targets without <color=#28d9ed>buffs</color>. (Cannot be dispelled.)\\nRestores <color=#28d9ed>3%</color> of the caster's Health.",
       "jp": "敵全体にダメージを与え、<color=#28d9ed>強化効果</color>がない対象に<color=#28d9ed>スタン</color>を<color=#28d9ed>2ターン</color>の間付与する。（解除不可）\\n自分のHPを<color=#28d9ed>3%</color>回復する。",
       "kr": "적 전체를 공격하고 <color=#28d9ed>강화 효과</color>를 보유하지 않은 대상에게 <color=#28d9ed>스턴</color>을 <color=#28d9ed>2턴</color> 동안 부여합니다.(해제 불가)\\n자신의 체력을 <color=#28d9ed>3%</color> 회복시킵니다.",
-      "zh": "攻击所有敌人，并对没有<color=#28d9ed>强化效果</color>的目标施加<color=#28d9ed>晕眩</color>，持续<color=#28d9ed>2回合</color>。（无法解除。）\\n恢复自身<color=#28d9ed>3%</color>生命值。",
+      "zh": "攻击全体敌人，并对没有<color=#28d9ed>强化效果</color>的目标施加<color=#28d9ed>晕眩</color>，持续<color=#28d9ed>2回合</color>。（无法解除。）\\n恢复自身<color=#28d9ed>3%</color>生命值。",
       "fr": "Attaque tous les ennemis et inflige aux cibles sans <color=#28d9ed>bonus</color> un <color=#28d9ed>Étourdissement</color> de <color=#28d9ed>2 tours</color>. (Indissipable.)\\nRécupère <color=#28d9ed>3 %</color> de ses PV.",
-      "es": "Ataca a todos los enemigos y aplica <color=#28d9ed>Aturdimiento</color> durante <color=#28d9ed>2 turnos</color> a los objetivos sin <color=#28d9ed>buffs</color>. (No se puede disipar).\\nRecupera un <color=#28d9ed>3%</color> de su salud."
+      "es": "Ataca a todos los enemigos y aplica <color=#28d9ed>Aturdimiento</color> durante <color=#28d9ed>2 turnos</color> a los objetivos sin <color=#28d9ed>buffs</color>. (No se puede disipar).\\nRecupera un <color=#28d9ed>3%</color> de su Vida."
     },
     "target": "enemy",
     "range": "all",
@@ -253687,7 +253711,7 @@
       "en": "(Passive Effect) Reduces the caster's damage taken by <color=#28d9ed>150%</color>.\\nAll enemies deal <color=#28d9ed>30%</color> more damage per buff they have.",
       "jp": "（パッシブ効果）自分の被ダメージが<color=#28d9ed>150%</color>DOWNする。\\n敵全体は、自身に付与された強化効果1個につき与ダメージが<color=#28d9ed>30%</color>UPする。",
       "kr": "(패시브 효과) 자신의 받는 피해를 <color=#28d9ed>150%</color> 감소시킵니다.\\n적 전체는 강화 효과 1개당 피해가 <color=#28d9ed>30%</color> 증가합니다.",
-      "zh": "（被动效果）自身受到的伤害降低<color=#28d9ed>150%</color>。\\n所有敌人每持有1个强化效果，造成的伤害提高<color=#28d9ed>30%</color>。",
+      "zh": "（被动效果）自身受到的伤害降低<color=#28d9ed>150%</color>。\\n全体敌人每持有1个强化效果，造成的伤害提高<color=#28d9ed>30%</color>。",
       "fr": "(Effet passif) Réduit les dégâts subis de <color=#28d9ed>150 %</color>.\\nTous les ennemis infligent <color=#28d9ed>30 %</color> de dégâts supplémentaires par bonus actif sur eux.",
       "es": "(Efecto pasivo) Reduce el daño recibido un <color=#28d9ed>150%</color>.\\nTodos los enemigos infligen un <color=#28d9ed>30%</color> más de daño por cada buff que tengan."
     },
@@ -253741,14 +253765,14 @@
             "t": "3"
           }
         },
-        "tooltips": ["48", "39"]
+        "tooltips": ["1015", "1039"]
       }
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
       "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
       "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
-      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击全体敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
       "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
       "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
     },
@@ -253857,7 +253881,7 @@
       }
     ],
     "desc": {
-      "en": "Attacks two enemies. If the caster has a <color=#28d9ed>buff</color>, increases their Priority by <color=#28d9ed>50%</color>.",
+      "en": "Attacks 2 enemies. If the caster has a <color=#28d9ed>buff</color>, increases the caster's Priority by <color=#28d9ed>50%</color>.",
       "jp": "敵2体にダメージを与える。自分に<color=#28d9ed>強化効果</color>が付与されている場合、自分の行動ゲージが<color=#28d9ed>50%</color>UPする。",
       "kr": "적 2인을 공격하고 자신의 <color=#28d9ed>강화 효과</color> 보유 시 행동게이지를 <color=#28d9ed>50%</color> 증가시킵니다.",
       "zh": "攻击2名敌人。若自身持有<color=#28d9ed>强化效果</color>，自身行动值提高<color=#28d9ed>50%</color>。",
@@ -253906,7 +253930,7 @@
             "t": "3"
           }
         },
-        "tooltips": ["1011"]
+        "tooltips": ["11"]
       }
     ],
     "desc": {
@@ -253961,14 +253985,14 @@
             "t": "3"
           }
         },
-        "tooltips": ["1006", "1010"]
+        "tooltips": ["6"]
       }
     ],
     "desc": {
       "en": "Attacks all enemies and increases the caster's <color=#28d9ed>Defense</color> for <color=#28d9ed>3 turns</color>.",
       "jp": "敵全体にダメージを与え、自分の<color=#28d9ed>防御力</color>を<color=#28d9ed>3ターン</color>の間UPする。",
       "kr": "적 전체를 공격하고 자신의 <color=#28d9ed>방어력</color>을 <color=#28d9ed>3턴</color> 동안 증가시킵니다.",
-      "zh": "攻击所有敌人，提高自身<color=#28d9ed>防御力</color>，持续<color=#28d9ed>3回合</color>。",
+      "zh": "攻击全体敌人，提高自身<color=#28d9ed>防御力</color>，持续<color=#28d9ed>3回合</color>。",
       "fr": "Attaque tous les ennemis et augmente sa <color=#28d9ed>DÉF</color> pendant <color=#28d9ed>3 tours</color>.",
       "es": "Ataca a todos los enemigos y aumenta su <color=#28d9ed>Defensa</color> durante <color=#28d9ed>3 turnos</color>."
     },
@@ -254024,7 +254048,7 @@
       }
     ],
     "desc": {
-      "en": "(Passive Effect) Deals <color=#28d9ed>20%</color> more damage for each buff on the caster. When hit by a critical strike, increases the caster's <color=#28d9ed>Penetration</color> for <color=#28d9ed>2 turns</color>.\\nWhile affected by <color=#28d9ed>Curse</color>, takes <color=#28d9ed>50%</color> more damage.",
+      "en": "(Passive Effect) Deals <color=#28d9ed>20%</color> more damage for each buff on the caster. When hit by a critical strike, increases the caster's <color=#28d9ed>Penetration</color> for <color=#28d9ed>2 turns</color>.\\nWhile affected by <color=#28d9ed>Cursed</color>, takes <color=#28d9ed>50%</color> more damage.",
       "jp": "（パッシブ効果）自分に付与された強化効果1個につき、与ダメージが<color=#28d9ed>20%</color>UPする。会心攻撃を受けると、自分の<color=#28d9ed>貫通力</color>を<color=#28d9ed>2ターン</color>の間UPする。\\n<color=#28d9ed>呪い</color>が付与されている間、被ダメージが<color=#28d9ed>50%</color>UPする。",
       "kr": "(패시브 효과) 자신이 보유한 강화 효과 1개당 피해가 <color=#28d9ed>20%</color> 증가하고 치명 피격 시 자신의 <color=#28d9ed>관통력</color>을 <color=#28d9ed>2턴</color> 동안 증가시킵니다.\\n<color=#28d9ed>저주</color> 보유 시 받는 피해가 <color=#28d9ed>50%</color> 증가합니다.",
       "zh": "（被动效果）自身每持有1个强化效果，造成的伤害提高<color=#28d9ed>20%</color>。受到暴击时，自身<color=#28d9ed>穿透力</color>提高，持续<color=#28d9ed>2回合</color>。\\n自身处于<color=#28d9ed>诅咒</color>状态时，受到的伤害提高<color=#28d9ed>50%</color>。",
@@ -254087,14 +254111,14 @@
             "t": "3"
           }
         },
-        "tooltips": ["48", "39"]
+        "tooltips": ["1015", "1039"]
       }
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
       "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
       "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
-      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击全体敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
       "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
       "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
     },
@@ -254260,12 +254284,12 @@
       }
     ],
     "desc": {
-      "en": "Attacks all enemies and inflicts <color=#28d9ed>Poison</color> for <color=#28d9ed>4 turns</color>. (Cannot be dispelled.)\\nAfter attacking, restores <color=#28d9ed>3%</color> of the caster's Health.",
+      "en": "Attacks all enemies and inflicts <color=#28d9ed>Poisoned</color> for <color=#28d9ed>4 turns</color>. (Cannot be dispelled.)\\nAfter attacking, restores <color=#28d9ed>3%</color> of the caster's Health.",
       "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>中毒</color>を<color=#28d9ed>4ターン</color>の間付与する。（解除不可）\\n攻撃後、自分のHPを<color=#28d9ed>3%</color>回復する。",
       "kr": "적 전체를 공격하고 대상에게 <color=#28d9ed>중독</color>을 <color=#28d9ed>4턴</color> 동안 부여합니다.(해제 불가)\\n공격 후 자신의 체력을 <color=#28d9ed>3%</color> 회복합니다.",
-      "zh": "攻击所有敌人，对目标施加<color=#28d9ed>中毒</color>，持续<color=#28d9ed>4回合</color>。（无法解除。）\\n攻击后，恢复自身<color=#28d9ed>3%</color>生命值。",
+      "zh": "攻击全体敌人，对目标施加<color=#28d9ed>中毒</color>，持续<color=#28d9ed>4回合</color>。（无法解除。）\\n攻击后，恢复自身<color=#28d9ed>3%</color>生命值。",
       "fr": "Attaque tous les ennemis et leur inflige <color=#28d9ed>Poison</color> pendant <color=#28d9ed>4 tours</color>. (Indissipable.)\\nAprès l'attaque, récupère <color=#28d9ed>3 %</color> de ses PV.",
-      "es": "Ataca a todos los enemigos y les aplica <color=#28d9ed>Veneno</color> durante <color=#28d9ed>4 turnos</color>. (No se puede disipar).\\nTras atacar, recupera un <color=#28d9ed>3%</color> de su salud."
+      "es": "Ataca a todos los enemigos y les aplica <color=#28d9ed>Veneno</color> durante <color=#28d9ed>4 turnos</color>. (No se puede disipar).\\nTras atacar, recupera un <color=#28d9ed>3%</color> de su Vida."
     },
     "target": "enemy",
     "range": "all",
@@ -254326,9 +254350,9 @@
       "en": "Attacks all enemies and restores <color=#28d9ed>10%</color> of the caster's Health.",
       "jp": "敵全体にダメージを与える。\\n自分のHPを<color=#28d9ed>10%</color>回復する。",
       "kr": "적 전체를 공격하고 자신의 체력을 <color=#28d9ed>10%</color> 회복합니다.",
-      "zh": "攻击所有敌人，恢复自身<color=#28d9ed>10%</color>生命值。",
+      "zh": "攻击全体敌人，恢复自身<color=#28d9ed>10%</color>生命值。",
       "fr": "Attaque tous les ennemis et récupère <color=#28d9ed>10 %</color> de ses PV.",
-      "es": "Ataca a todos los enemigos y recupera un <color=#28d9ed>10%</color> de su salud."
+      "es": "Ataca a todos los enemigos y recupera un <color=#28d9ed>10%</color> de su Vida."
     },
     "target": "enemy",
     "range": "all",
@@ -254381,7 +254405,7 @@
       }
     ],
     "desc": {
-      "en": "(Passive Effect) Defeating an enemy resets the cooldown of <color=#28d9ed>Itchy Tasty</color>.\\nDeals <color=#28d9ed>100%</color> additional damage to enemies affected by <color=#28d9ed>Poison</color> and ignores <color=#28d9ed>40%</color> of their Defense.",
+      "en": "(Passive Effect) Defeating an enemy resets the cooldown of <color=#28d9ed>Itchy Tasty</color>.\\nDeals <color=#28d9ed>100%</color> additional damage to enemies affected by <color=#28d9ed>Poisoned</color> and ignores <color=#28d9ed>40%</color> of their Defense.",
       "jp": "（パッシブ効果）敵を倒すと、<color=#28d9ed>かゆイ、オいしイ</color>のスキルターンをリセットする。\\n<color=#28d9ed>中毒</color>が付与された敵に<color=#28d9ed>100%</color>の追加ダメージを与え、その防御力の<color=#28d9ed>40%</color>を無視する。",
       "kr": "(패시브 효과) 적 처치 시 <color=#28d9ed>가려워맛있어</color>의 쿨타임을 초기화합니다.\\n<color=#28d9ed>중독</color>을 보유한 적에게 <color=#28d9ed>100%</color> 추가 피해를 입히고 방어력을 <color=#28d9ed>40%</color> 무시합니다.",
       "zh": "（被动效果）击败敌人时，重置<color=#28d9ed>好痒，真好吃</color>的冷却时间。\\n对处于<color=#28d9ed>中毒</color>状态的敌人额外造成<color=#28d9ed>100%</color>伤害，并无视其<color=#28d9ed>40%</color>的防御力。",
@@ -254446,14 +254470,14 @@
             "t": "3"
           }
         },
-        "tooltips": ["48", "39"]
+        "tooltips": ["1015", "1039"]
       }
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
       "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
       "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
-      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击全体敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
       "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
       "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
     },
@@ -254626,12 +254650,12 @@
       }
     ],
     "desc": {
-      "en": "Before using this skill, increases the skill cooldowns of <color=#28d9ed>Shocked</color> targets by <color=#28d9ed>2 turns</color>, then attacks all enemies.\\nInflicts <color=#28d9ed>Shocked</color> on the targets for <color=#28d9ed>5 turns</color>.\\nIf any allies are present, inflicts an additional <color=#28d9ed>Shocked</color> for <color=#28d9ed>5 turns</color>. (Cannot be dispelled.)",
+      "en": "Before using this skill, increases the skill cooldowns of <color=#28d9ed>Shocked</color> targets by <color=#28d9ed>2 turns</color>, then attacks all enemies.\\nInflicts <color=#28d9ed>Shocked</color> on the targets for <color=#28d9ed>5 turns</color>.\\nIf any allies are present, inflicts another stack of <color=#28d9ed>Shocked</color> for <color=#28d9ed>5 turns</color>. (Cannot be dispelled.)",
       "jp": "スキル使用前、<color=#28d9ed>感電</color>が付与された対象のスキルターンを<color=#28d9ed>2ターン</color>延長してから、敵全体にダメージを与える。\\n対象に<color=#28d9ed>感電</color>を<color=#28d9ed>5ターン</color>の間付与する。\\n味方がいる場合、<color=#28d9ed>感電</color>を追加で<color=#28d9ed>5ターン</color>の間付与する。（解除不可）",
       "kr": "스킬 사용 전 <color=#28d9ed>감전</color>을 보유한 대상의 스킬 쿨타임을 <color=#28d9ed>2턴</color> 증가시키고 적 전체를 공격합니다.\\n대상에게 <color=#28d9ed>감전</color>을 <color=#28d9ed>5턴</color> 동안 부여합니다.\\n아군이 있는 경우 <color=#28d9ed>감전</color>을 <color=#28d9ed>5턴</color> 동안 추가로 부여합니다.(해제 불가)",
-      "zh": "使用技能前，使处于<color=#28d9ed>触电</color>状态的目标的技能冷却时间延长<color=#28d9ed>2回合</color>，随后攻击所有敌人。\\n对目标施加<color=#28d9ed>触电</color>，持续<color=#28d9ed>5回合</color>。\\n若有友军，额外施加<color=#28d9ed>触电</color>，持续<color=#28d9ed>5回合</color>。（无法解除。）",
-      "fr": "Avant d'utiliser cette compétence, augmente de <color=#28d9ed>2 tours</color> la recharge des compétences des cibles affectées par <color=#28d9ed>Électrocuté</color>, puis attaque tous les ennemis.\\nInflige <color=#28d9ed>Électrocuté</color> aux cibles pendant <color=#28d9ed>5 tours</color>.\\nSi des alliés sont présents, inflige un <color=#28d9ed>Électrocuté</color> supplémentaire pendant <color=#28d9ed>5 tours</color>. (Indissipable.)",
-      "es": "Antes de usar esta habilidad, aumenta en <color=#28d9ed>2 turnos</color> el enfriamiento de las habilidades de los objetivos afectados por <color=#28d9ed>Electrocutado</color> y después ataca a todos los enemigos.\\nAplica <color=#28d9ed>Electrocutado</color> a los objetivos durante <color=#28d9ed>5 turnos</color>.\\nSi hay aliados, aplica <color=#28d9ed>Electrocutado</color> adicional durante <color=#28d9ed>5 turnos</color>. (No se puede disipar)."
+      "zh": "使用技能前，使处于<color=#28d9ed>触电</color>状态的目标的技能冷却时间延长<color=#28d9ed>2回合</color>，随后攻击全体敌人。\\n对目标施加<color=#28d9ed>触电</color>，持续<color=#28d9ed>5回合</color>。\\n若有友军，额外施加<color=#28d9ed>触电</color>，持续<color=#28d9ed>5回合</color>。（无法解除。）",
+      "fr": "Avant d'utiliser cette compétence, augmente de <color=#28d9ed>2 tours</color> la recharge des compétences des cibles affectées par <color=#28d9ed>Électrocuté</color>, puis attaque tous les ennemis.\\nInflige <color=#28d9ed>Électrocuté</color> aux cibles pendant <color=#28d9ed>5 tours</color>.\\nSi des alliés sont présents, inflige une charge supplémentaire de l'effet <color=#28d9ed>Électrocuté</color> pendant <color=#28d9ed>5 tours</color>. (Indissipable.)",
+      "es": "Antes de usar esta habilidad, aumenta en <color=#28d9ed>2 turnos</color> el enfriamiento de las habilidades de los objetivos afectados por <color=#28d9ed>Electrocutado</color> y después ataca a todos los enemigos.\\nAplica <color=#28d9ed>Electrocutado</color> a los objetivos durante <color=#28d9ed>5 turnos</color>.\\nSi hay aliados, aplica una acumulación adicional de <color=#28d9ed>Electrocutado</color> durante <color=#28d9ed>5 turnos</color>. (No se puede disipar)."
     },
     "target": "enemy",
     "range": "all",
@@ -254709,12 +254733,12 @@
       }
     ],
     "desc": {
-      "en": "(Passive Effect) At the start of the caster's turn, <color=#28d9ed>revives</color> all allies and fully restores the Health of all other allies.\\nIf any allies are present afterward, inflicts <color=#28d9ed>Shocked</color> on all enemies for <color=#28d9ed>4 turns</color>. (Cannot be dispelled.)\\nDeals <color=#28d9ed>30%</color> more damage for each debuff on the target.",
-      "jp": "（パッシブ効果）自分のターン開始時、味方全体を<color=#28d9ed>復活</color>させ、自分以外の味方のHPを全回復する。\\nその後、味方がいる場合、敵全体に<color=#28d9ed>感電</color>を<color=#28d9ed>4ターン</color>の間付与する。（解除不可）\\n対象に付与された弱体効果1個につき、与ダメージが<color=#28d9ed>30%</color>UPする。",
-      "kr": "(패시브 효과) 자신 턴 시작 시 아군 전체를 <color=#28d9ed>부활</color>시키고 자신을 제외한 아군의 체력을 모두 회복시킵니다.\\n이후 아군이 있다면 적 전체에게 <color=#28d9ed>감전</color>을 <color=#28d9ed>4턴</color> 동안 부여합니다.(해제 불가)\\n대상이 보유한 약화 효과 1개당 피해가 <color=#28d9ed>30%</color> 증가합니다.",
-      "zh": "（被动效果）自身回合开始时，<color=#28d9ed>复活</color>所有友军，并完全恢复自身以外所有友军的生命值。\\n若此后有友军，对所有敌人施加<color=#28d9ed>触电</color>，持续<color=#28d9ed>4回合</color>。（无法解除。）\\n目标每持有1个弱化效果，自身造成的伤害提高<color=#28d9ed>30%</color>。",
-      "fr": "(Effet passif) Au début de son tour, <color=#28d9ed>ressuscite</color> tous les alliés et rétablit entièrement les PV de tous les autres alliés.\\nS'il reste ensuite des alliés, inflige <color=#28d9ed>Électrocuté</color> à tous les ennemis pendant <color=#28d9ed>4 tours</color>. (Indissipable.)\\nInflige <color=#28d9ed>30 %</color> de dégâts supplémentaires par malus sur la cible.",
-      "es": "(Efecto pasivo) Al comienzo de su turno, <color=#28d9ed>resucita</color> a todos los aliados y restaura por completo la salud de los demás aliados.\\nSi después hay aliados, aplica <color=#28d9ed>Electrocutado</color> a todos los enemigos durante <color=#28d9ed>4 turnos</color>. (No se puede disipar).\\nInflige un <color=#28d9ed>30%</color> más de daño por cada efecto negativo del objetivo."
+      "en": "(Passive Effect) At the start of the caster's turn, <color=#28d9ed>revives</color> all allies and fully restores the Health of all other allies.\\nIf any allies are present afterward, inflicts <color=#28d9ed>Shocked</color> on all enemies for <color=#28d9ed>4 turns</color>.\\nDeals <color=#28d9ed>30%</color> more damage for each debuff on the target.",
+      "jp": "（パッシブ効果）自分のターン開始時、味方全体を<color=#28d9ed>復活</color>させ、自分以外の味方のHPを全回復する。\\nその後、味方がいる場合、敵全体に<color=#28d9ed>感電</color>を<color=#28d9ed>4ターン</color>の間付与する。\\n対象に付与された弱体効果1個につき、与ダメージが<color=#28d9ed>30%</color>UPする。",
+      "kr": "(패시브 효과) 자신 턴 시작 시 아군 전체를 <color=#28d9ed>부활</color>시키고 자신을 제외한 아군의 체력을 모두 회복시킵니다.\\n이후 아군이 있다면 적 전체에게 <color=#28d9ed>감전</color>을 <color=#28d9ed>4턴</color> 동안 부여합니다.\\n대상이 보유한 약화 효과 1개당 피해가 <color=#28d9ed>30%</color> 증가합니다.",
+      "zh": "（被动效果）自身回合开始时，<color=#28d9ed>复活</color>所有友军，并完全恢复自身以外所有友军的生命值。\\n若此后有友军，对全体敌人施加<color=#28d9ed>触电</color>，持续<color=#28d9ed>4回合</color>。\\n目标每持有1个弱化效果，自身造成的伤害提高<color=#28d9ed>30%</color>。",
+      "fr": "(Effet passif) Au début de son tour, <color=#28d9ed>ressuscite</color> tous les alliés et rétablit entièrement les PV de tous les autres alliés.\\nS'il reste ensuite des alliés, inflige <color=#28d9ed>Électrocuté</color> à tous les ennemis pendant <color=#28d9ed>4 tours</color>.\\nInflige <color=#28d9ed>30 %</color> de dégâts supplémentaires par malus sur la cible.",
+      "es": "(Efecto pasivo) Al comienzo de su turno, <color=#28d9ed>resucita</color> a todos los aliados y restaura por completo la Vida de los demás aliados.\\nSi después hay aliados, aplica <color=#28d9ed>Electrocutado</color> a todos los enemigos durante <color=#28d9ed>4 turnos</color>.\\nInflige un <color=#28d9ed>30%</color> más de daño por cada efecto negativo del objetivo."
     },
     "icon": "MT_Passive_1_Fire",
     "effects": [
@@ -254734,7 +254758,7 @@
         "buff": "very_hard_ep1_6_4_2",
         "stat": "atk",
         "mode": "up",
-        "tooltip": "1005"
+        "tooltip": "5"
       },
       {
         "family": "heal",
@@ -254782,14 +254806,14 @@
             "t": "3"
           }
         },
-        "tooltips": ["48", "39"]
+        "tooltips": ["1015", "1039"]
       }
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
       "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
       "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
-      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击全体敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
       "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
       "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
     },
@@ -254954,7 +254978,7 @@
       "en": "Attacks all enemies and decreases their <color=#28d9ed>Defense</color> for <color=#28d9ed>4 turns</color>.",
       "jp": "敵全体にダメージを与え、対象の<color=#28d9ed>防御力</color>を<color=#28d9ed>4ターン</color>の間DOWNさせる。",
       "kr": "적 전체를 공격하고 대상의 <color=#28d9ed>방어력</color>을 <color=#28d9ed>4턴</color> 동안 감소시킵니다.",
-      "zh": "攻击所有敌人，降低目标的<color=#28d9ed>防御力</color>，持续<color=#28d9ed>4回合</color>。",
+      "zh": "攻击全体敌人，降低目标的<color=#28d9ed>防御力</color>，持续<color=#28d9ed>4回合</color>。",
       "fr": "Attaque tous les ennemis et réduit leur <color=#28d9ed>DÉF</color> pendant <color=#28d9ed>4 tours</color>.",
       "es": "Ataca a todos los enemigos y reduce su <color=#28d9ed>Defensa</color> durante <color=#28d9ed>4 turnos</color>."
     },
@@ -255014,7 +255038,7 @@
       "en": "Attacks all enemies and decreases their <color=#28d9ed>Attack</color> and <color=#28d9ed>Critical Hit Chance</color> for <color=#28d9ed>4 turns</color>.",
       "jp": "敵全体にダメージを与え、対象の<color=#28d9ed>攻撃力</color>と<color=#28d9ed>会心率</color>を<color=#28d9ed>4ターン</color>の間DOWNさせる。",
       "kr": "적 전체를 공격하고 대상의 <color=#28d9ed>공격력</color>과 <color=#28d9ed>치명 확률</color>을 <color=#28d9ed>4턴</color> 동안 감소시킵니다.",
-      "zh": "攻击所有敌人，降低目标的<color=#28d9ed>攻击力</color>和<color=#28d9ed>暴击率</color>，持续<color=#28d9ed>4回合</color>。",
+      "zh": "攻击全体敌人，降低目标的<color=#28d9ed>攻击力</color>和<color=#28d9ed>暴击率</color>，持续<color=#28d9ed>4回合</color>。",
       "fr": "Attaque tous les ennemis et réduit leur <color=#28d9ed>ATQ</color> et leur <color=#28d9ed>Taux CRIT</color> pendant <color=#28d9ed>4 tours</color>.",
       "es": "Ataca a todos los enemigos y reduce su <color=#28d9ed>Ataque</color> y <color=#28d9ed>Tasa CRIT</color> durante <color=#28d9ed>4 turnos</color>."
     },
@@ -255130,14 +255154,14 @@
             "t": "3"
           }
         },
-        "tooltips": ["48", "39"]
+        "tooltips": ["1015", "1039"]
       }
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
       "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
       "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
-      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击全体敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
       "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
       "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
     },
@@ -255250,7 +255274,7 @@
       "kr": "적을 공격하고 자신의 체력을 <color=#28d9ed>1%</color> 회복시킵니다.",
       "zh": "攻击1名敌人，恢复自身<color=#28d9ed>1%</color>生命值。",
       "fr": "Attaque un ennemi et récupère <color=#28d9ed>1 %</color> de ses PV.",
-      "es": "Ataca a un enemigo y recupera un <color=#28d9ed>1%</color> de su salud."
+      "es": "Ataca a un enemigo y recupera un <color=#28d9ed>1%</color> de su Vida."
     },
     "target": "enemy",
     "range": "single",
@@ -255298,10 +255322,10 @@
       }
     ],
     "desc": {
-      "en": "Attacks all enemies. If a target's Speed is decreased, inflicts <color=#28d9ed>Frozen</color> for <color=#28d9ed>2 turns</color>.",
+      "en": "Attacks all enemies. If a target has Reduced Speed, inflicts <color=#28d9ed>Frozen</color> for <color=#28d9ed>2 turns</color>.",
       "jp": "敵全体にダメージを与える。対象のスピードがDOWNしている場合、<color=#28d9ed>凍結</color>を<color=#28d9ed>2ターン</color>の間付与する。",
       "kr": "적 전체를 공격하고 대상의 속도가 감소한 상태라면 <color=#28d9ed>빙결</color>을 <color=#28d9ed>2턴</color> 동안 부여합니다.",
-      "zh": "攻击所有敌人。对速度降低的目标施加<color=#28d9ed>冰冻</color>，持续<color=#28d9ed>2回合</color>。",
+      "zh": "攻击全体敌人。对速度降低的目标施加<color=#28d9ed>冰冻</color>，持续<color=#28d9ed>2回合</color>。",
       "fr": "Attaque tous les ennemis. Si la Vitesse d'une cible est réduite, lui inflige <color=#28d9ed>Gelé</color> pendant <color=#28d9ed>2 tours</color>.",
       "es": "Ataca a todos los enemigos. Si un objetivo tiene la Velocidad reducida, le aplica <color=#28d9ed>Congelado</color> durante <color=#28d9ed>2 turnos</color>."
     },
@@ -255354,7 +255378,7 @@
       "en": "Attacks all enemies and decreases their <color=#28d9ed>Speed</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)",
       "jp": "敵全体にダメージを与え、対象の<color=#28d9ed>スピード</color>を<color=#28d9ed>3ターン</color>の間DOWNさせる。（解除不可）",
       "kr": "적 전체를 공격하고 대상의 <color=#28d9ed>속도</color>를 <color=#28d9ed>3턴</color> 동안 감소시킵니다.(해제 불가)",
-      "zh": "攻击所有敌人，降低目标的<color=#28d9ed>速度</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）",
+      "zh": "攻击全体敌人，降低目标的<color=#28d9ed>速度</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）",
       "fr": "Attaque tous les ennemis et réduit leur <color=#28d9ed>Vitesse</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)",
       "es": "Ataca a todos los enemigos y reduce su <color=#28d9ed>Velocidad</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar)."
     },
@@ -255458,14 +255482,14 @@
             "t": "3"
           }
         },
-        "tooltips": ["48", "39"]
+        "tooltips": ["1015", "1039"]
       }
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
       "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
       "kr": "3턴 마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
-      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击全体敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
       "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
       "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
     },
@@ -255578,12 +255602,12 @@
       }
     ],
     "desc": {
-      "en": "Before attacking, if the target's Health is at or below <color=#28d9ed>30%</color> of Max Health, inflicts <color=#28d9ed>Stun</color> for <color=#28d9ed>1 turn</color>. (Cannot be dispelled.)\\nAttacks an enemy and increases this skill's damage by <color=#28d9ed>20%</color>.",
+      "en": "Before attacking, if the target's Health is at or below <color=#28d9ed>30%</color> of Max Health, inflicts <color=#28d9ed>Stunned</color> for <color=#28d9ed>1 turn</color>. (Cannot be dispelled.)\\nAttacks an enemy and increases this skill's damage by <color=#28d9ed>20%</color>.",
       "jp": "攻撃前、対象のHPが最大HPの<color=#28d9ed>30%</color>以下の場合、<color=#28d9ed>スタン</color>を<color=#28d9ed>1ターン</color>の間付与する。（解除不可）\\n敵単体にダメージを与え、このスキルのダメージが<color=#28d9ed>20%</color>UPする。",
       "kr": "공격 전 대상의 체력이 최대 체력의 <color=#28d9ed>30%</color> 이하라면 <color=#28d9ed>스턴</color>을 <color=#28d9ed>1턴</color> 동안 부여합니다.(해제 불가)\\n적을 공격하고 이 스킬의 피해를 <color=#28d9ed>20%</color> 증가시킵니다.",
       "zh": "攻击前，若目标生命值不高于最大生命值的<color=#28d9ed>30%</color>，对其施加<color=#28d9ed>晕眩</color>，持续<color=#28d9ed>1回合</color>。（无法解除。）\\n攻击敌人，并使此技能的伤害提高<color=#28d9ed>20%</color>。",
       "fr": "Avant l'attaque, si les PV de la cible sont inférieurs ou égaux à <color=#28d9ed>30 %</color> de ses PV max, lui inflige <color=#28d9ed>Étourdissement</color> pendant <color=#28d9ed>1 tour</color>. (Indissipable.)\\nAttaque un ennemi et augmente les dégâts de cette compétence de <color=#28d9ed>20 %</color>.",
-      "es": "Antes de atacar, si la salud del objetivo no supera el <color=#28d9ed>30%</color> de su salud máx., le aplica <color=#28d9ed>Aturdimiento</color> durante <color=#28d9ed>1 turno</color>. (No se puede disipar).\\nAtaca a un enemigo y aumenta el daño de esta habilidad un <color=#28d9ed>20%</color>."
+      "es": "Antes de atacar, si la Vida del objetivo no supera el <color=#28d9ed>30%</color> de su Vida máxima, le aplica <color=#28d9ed>Aturdimiento</color> durante <color=#28d9ed>1 turno</color>. (No se puede disipar).\\nAtaca a un enemigo y aumenta el daño de esta habilidad un <color=#28d9ed>20%</color>."
     },
     "target": "enemy",
     "range": "single",
@@ -255647,7 +255671,7 @@
       "en": "Attacks all enemies and reduces the duration of their buffs by <color=#28d9ed>2 turns</color>, then grants the caster <color=#28d9ed>Counterattack</color> for <color=#28d9ed>3 turns</color>.",
       "jp": "敵全体にダメージを与え、対象の強化効果の持続ターンを<color=#28d9ed>2ターン</color>短縮した後、自分に<color=#28d9ed>反撃</color>を<color=#28d9ed>3ターン</color>の間付与する。",
       "kr": "적 전체를 공격하고 대상의 강화 효과 지속 시간을 <color=#28d9ed>2턴</color> 동안 감소시킨 뒤 자신에게 <color=#28d9ed>반격</color>을 <color=#28d9ed>3턴</color> 동안 부여합니다.",
-      "zh": "攻击所有敌人，使目标强化效果的持续时间减少<color=#28d9ed>2回合</color>，随后使自身获得<color=#28d9ed>反击</color>，持续<color=#28d9ed>3回合</color>。",
+      "zh": "攻击全体敌人，使目标强化效果的持续时间减少<color=#28d9ed>2回合</color>，随后使自身获得<color=#28d9ed>反击</color>，持续<color=#28d9ed>3回合</color>。",
       "fr": "Attaque tous les ennemis et réduit la durée de leurs bonus de <color=#28d9ed>2 tours</color>, puis s'octroie <color=#28d9ed>Contre-ATQ</color> pendant <color=#28d9ed>3 tours</color>.",
       "es": "Ataca a todos los enemigos y reduce la duración de sus buffs en <color=#28d9ed>2 turnos</color>. Después obtiene <color=#28d9ed>Contraataque</color> durante <color=#28d9ed>3 turnos</color>."
     },
@@ -255773,10 +255797,10 @@
       }
     ],
     "desc": {
-      "en": "Deals damage to all enemies, then inflicts <color=#28d9ed>Curse</color> for <color=#28d9ed>2 turns</color> and increases the caster's Priority by <color=#28d9ed>40%</color>.",
+      "en": "Deals damage to all enemies, then inflicts <color=#28d9ed>Cursed</color> for <color=#28d9ed>2 turns</color> and increases the caster's Priority by <color=#28d9ed>40%</color>.",
       "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>呪い</color>を<color=#28d9ed>2ターン</color>の間付与した後、自分の行動ゲージが<color=#28d9ed>40%</color>UPする。",
       "kr": "적 전체에게 피해를 입힌 후, 대상에게 <color=#28d9ed>저주</color>를 <color=#28d9ed>2턴</color> 동안 부여한 뒤, 자신의 행동 게이지를 <color=#28d9ed>40%</color> 증가시킵니다.",
-      "zh": "对所有敌人造成伤害后，施加<color=#28d9ed>诅咒</color>，持续<color=#28d9ed>2回合</color>，随后使自身行动值提高<color=#28d9ed>40%</color>。",
+      "zh": "对全体敌人造成伤害后，施加<color=#28d9ed>诅咒</color>，持续<color=#28d9ed>2回合</color>，随后使自身行动值提高<color=#28d9ed>40%</color>。",
       "fr": "Inflige des dégâts à tous les ennemis, leur applique <color=#28d9ed>Malédiction</color> pendant <color=#28d9ed>2 tours</color>, puis augmente sa jauge de priorité de <color=#28d9ed>40 %</color>.",
       "es": "Inflige daño a todos los enemigos, les aplica <color=#28d9ed>Maldición</color> durante <color=#28d9ed>2 turnos</color> y aumenta su Prioridad un <color=#28d9ed>40%</color>."
     },
@@ -255843,7 +255867,7 @@
       "en": "Deals damage to all enemies, then decreases their <color=#28d9ed>Resilience</color> for <color=#28d9ed>3 turns</color> and increases the caster's <color=#28d9ed>Resilience</color> for <color=#28d9ed>3 turns</color>.",
       "jp": "敵全体にダメージを与え、対象の<color=#28d9ed>効果抵抗</color>を<color=#28d9ed>3ターン</color>の間DOWNさせ、自分の<color=#28d9ed>効果抵抗</color>を<color=#28d9ed>3ターン</color>の間UPする。",
       "kr": "적 전체에게 피해를 입힌 후, 대상의 <color=#28d9ed>효과 저항</color>을 <color=#28d9ed>3턴</color> 동안 감소시키고 자신의 <color=#28d9ed>효과 저항</color>을 <color=#28d9ed>3턴</color> 동안 증가시킵니다.",
-      "zh": "对所有敌人造成伤害后，降低目标的<color=#28d9ed>效果抵抗</color>，持续<color=#28d9ed>3回合</color>，并提高自身<color=#28d9ed>效果抵抗</color>，持续<color=#28d9ed>3回合</color>。",
+      "zh": "对全体敌人造成伤害后，降低目标的<color=#28d9ed>效果抵抗</color>，持续<color=#28d9ed>3回合</color>，并提高自身<color=#28d9ed>效果抵抗</color>，持续<color=#28d9ed>3回合</color>。",
       "fr": "Inflige des dégâts à tous les ennemis, réduit leur <color=#28d9ed>Résilience</color> pendant <color=#28d9ed>3 tours</color>, puis augmente sa propre <color=#28d9ed>Résilience</color> pendant <color=#28d9ed>3 tours</color>.",
       "es": "Inflige daño a todos los enemigos, reduce su <color=#28d9ed>RES</color> durante <color=#28d9ed>3 turnos</color> y aumenta su propia <color=#28d9ed>RES</color> durante <color=#28d9ed>3 turnos</color>."
     },
@@ -255908,10 +255932,10 @@
       }
     ],
     "desc": {
-      "en": "Deals damage to all enemies, then detonates all their Curse effects.\\nIncreases the caster's Priority by <color=#28d9ed>70%</color>.",
+      "en": "Deals damage to all enemies, then detonates all Cursed stacks on the targets.\\nIncreases the caster's Priority by <color=#28d9ed>70%</color>.",
       "jp": "敵全体にダメージを与え、対象の呪いをすべて破裂させる。\\n自分の行動ゲージが<color=#28d9ed>70%</color>UPする。",
       "kr": "적 전체에게 피해를 입힌 후, 대상의 저주를 모두 폭발시킵니다.\\n자신의 행동 게이지를 <color=#28d9ed>70%</color> 증가시킵니다.",
-      "zh": "对所有敌人造成伤害后，引爆目标身上的所有诅咒。\\n自身行动值提高<color=#28d9ed>70%</color>。",
+      "zh": "对全体敌人造成伤害后，引爆目标身上的所有诅咒。\\n自身行动值提高<color=#28d9ed>70%</color>。",
       "fr": "Inflige des dégâts à tous les ennemis, puis fait exploser toutes leurs malédictions.\\nAugmente sa jauge de priorité de <color=#28d9ed>70 %</color>.",
       "es": "Inflige daño a todos los enemigos y detona todas sus maldiciones.\\nAumenta su Prioridad un <color=#28d9ed>70%</color>."
     },
@@ -255982,12 +256006,12 @@
       }
     ],
     "desc": {
-      "en": "(Passive Effect) Immune to all damage over time except Punishment. The caster's Priority gain efficiency is reduced by <color=#28d9ed>50%</color>.\\nWhen hit, increases the caster's Priority by <color=#28d9ed>40%</color> and reduces Weakness Gauge damage taken from counterattacks by <color=#28d9ed>100%</color>.\\nAt the start of the caster's turn, targets affected by <color=#28d9ed>Curse</color> are inflicted with <color=#28d9ed>Curse</color> for <color=#28d9ed>2 turns</color>.\\nIf a target's Health is at or below <color=#28d9ed>1%</color>, instantly kills them.",
-      "jp": "（パッシブ効果）裁き以外の持続ダメージを無効化し、自分の行動ゲージ増加効率が<color=#28d9ed>50%</color>DOWNする。\\n被撃時、自分の行動ゲージが<color=#28d9ed>40%</color>UPし、反撃で受けるWGダメージが<color=#28d9ed>100%</color>DOWNする。\\n自分のターン開始時、<color=#28d9ed>呪い</color>が付与された対象に<color=#28d9ed>呪い</color>を<color=#28d9ed>2ターン</color>の間付与する。\\n対象のHPが<color=#28d9ed>1%</color>以下の場合、即死させる。",
+      "en": "(Passive Effect) Immune to all damage over time except Punishment. The caster's Priority gain efficiency is reduced by <color=#28d9ed>50%</color>.\\nWhen hit, increases the caster's Priority by <color=#28d9ed>40%</color> and reduces Weakness Gauge damage taken from Counterattacks by <color=#28d9ed>100%</color>.\\nAt the start of the caster's turn, inflicts <color=#28d9ed>Cursed</color> for <color=#28d9ed>2 turns</color> on targets already affected by <color=#28d9ed>Cursed</color>.\\nIf a target's Health is at or below <color=#28d9ed>1%</color>, instantly kills them.",
+      "jp": "（パッシブ効果）裁き以外の持続ダメージを無効化し、自分の行動ゲージ増加効率が<color=#28d9ed>50%</color>DOWNする。\\n被弾時、自分の行動ゲージが<color=#28d9ed>40%</color>UPし、反撃で受けるWGダメージが<color=#28d9ed>100%</color>DOWNする。\\n自分のターン開始時、<color=#28d9ed>呪い</color>が付与された対象に<color=#28d9ed>呪い</color>を<color=#28d9ed>2ターン</color>の間付与する。\\n対象のHPが<color=#28d9ed>1%</color>以下の場合、即死させる。",
       "kr": "(패시브 효과) 응징 외 모든 지속 피해에 면역이고 자신의 행동 게이지 증가 효율이 <color=#28d9ed>50%</color> 감소합니다.\\n피격 시 행동 게이지가 <color=#28d9ed>40%</color> 증가하며 반격으로 받는 WG 피해가 <color=#28d9ed>100%</color> 감소합니다.\\n자신 턴 시작 시 <color=#28d9ed>저주</color>를 보유한 대상에게 <color=#28d9ed>저주</color>를 <color=#28d9ed>2턴</color> 동안 부여합니다.\\n대상의 체력이 <color=#28d9ed>1%</color> 이하인 경우 즉사시킵니다.",
       "zh": "（被动效果）免疫惩戒以外的所有持续伤害，自身行动值提升效率降低<color=#28d9ed>50%</color>。\\n受到攻击时，自身行动值提高<color=#28d9ed>40%</color>，受到的反击WG伤害降低<color=#28d9ed>100%</color>。\\n自身回合开始时，对已有<color=#28d9ed>诅咒</color>的目标施加<color=#28d9ed>诅咒</color>，持续<color=#28d9ed>2回合</color>。\\n若目标生命值不高于<color=#28d9ed>1%</color>，立即击杀目标。",
       "fr": "(Effet passif) Immunisé contre tous les dégâts sur la durée à l'exception de Punition. Réduit de <color=#28d9ed>50 %</color> l'efficacité de son gain de priorité.\\nLorsqu'il subit un coup, sa jauge de priorité augmente de <color=#28d9ed>40 %</color> et les dégâts infligés à sa jauge de faiblesse par les contre-attaques diminuent de <color=#28d9ed>100 %</color>.\\nAu début de son tour, inflige aux cibles sous <color=#28d9ed>Malédiction</color> une <color=#28d9ed>Malédiction</color> de <color=#28d9ed>2 tours</color>.\\nSi les PV d'une cible sont inférieurs ou égaux à <color=#28d9ed>1 %</color>, l'élimine instantanément.",
-      "es": "(Efecto pasivo) Inmune a todo el daño continuo excepto Castigo. La eficacia de su aumento de Prioridad se reduce un <color=#28d9ed>50%</color>.\\nAl recibir un golpe, aumenta su Prioridad un <color=#28d9ed>40%</color> y reduce un <color=#28d9ed>100%</color> el daño al medidor de debilidad que recibe de los contraataques.\\nAl comienzo de su turno, aplica <color=#28d9ed>Maldición</color> a los objetivos afectados por <color=#28d9ed>Maldición</color> durante <color=#28d9ed>2 turnos</color>.\\nSi un objetivo tiene un <color=#28d9ed>1%</color> de salud o menos, lo elimina al instante."
+      "es": "(Efecto pasivo) Inmune a todo el daño continuo excepto Castigo. La eficacia de su aumento de Prioridad se reduce un <color=#28d9ed>50%</color>.\\nAl recibir un golpe, aumenta su Prioridad un <color=#28d9ed>40%</color> y reduce un <color=#28d9ed>100%</color> el daño al medidor de debilidad que recibe de los contraataques.\\nAl comienzo de su turno, aplica <color=#28d9ed>Maldición</color> a los objetivos afectados por <color=#28d9ed>Maldición</color> durante <color=#28d9ed>2 turnos</color>.\\nSi un objetivo tiene un <color=#28d9ed>1%</color> de Vida o menos, lo elimina al instante."
     },
     "icon": "MT_Passive_1_Light",
     "effects": [
@@ -256059,14 +256083,14 @@
             "t": "3"
           }
         },
-        "tooltips": ["48", "39"]
+        "tooltips": ["1015", "1039"]
       }
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> every 3 turns.\\n\\n<color=#28d9ed>Entering Enrage</color>: Increases the caster's Speed for 3 turns (cannot be dispelled) and restores <color=#28d9ed>20%</color> of the caster's Weakness Gauge. Enrage lasts 3 turns.\\n\\n<color=#28d9ed>Enraged Ultimate</color>: Attacks all enemies. Dispels all buffs on targets and inflicts <color=#28d9ed>Unbuffable</color> for <color=#28d9ed>3 turns</color>. (Cannot be dispelled.)\\nAll effects ignore Resilience.",
       "jp": "3ターンごとに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入</color>：自分に解除できないスピードUPを3ターンの間付与し、WGを<color=#28d9ed>20%</color>回復する。狂暴化は3ターンの間持続する。\\n\\n<color=#28d9ed>狂暴化必殺スキル</color>：敵全体にダメージを与える。対象の強化効果をすべて解除し、<color=#28d9ed>強化不可</color>を<color=#28d9ed>3ターン</color>の間付与する。（解除不可）\\nすべての効果は効果抵抗を無視する。",
       "kr": "3턴마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 속도 증가 효과를 3턴 동안 부여하고, <color=#28d9ed>20%</color>의 WG를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>광폭화 필살기</color> : 적 전체를 공격합니다. 대상의 강화 효과를 모두 해제하고 <color=#28d9ed>강화 불가</color>를 <color=#28d9ed>3턴</color> 동안 부여합니다.(해제 불가)\\n모든 효과는 효과 저항을 무시합니다.",
-      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击所有敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
+      "zh": "每3回合进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化</color>：使自身获得无法解除的速度提升，持续3回合，并恢复<color=#28d9ed>20%</color>的WG。狂暴化持续3回合。\\n\\n<color=#28d9ed>狂暴化必杀技</color>：攻击全体敌人。解除目标所有强化效果并施加<color=#28d9ed>无法强化</color>，持续<color=#28d9ed>3回合</color>。（无法解除。）\\n所有效果无视效果抵抗。",
       "fr": "Entre en <color=#28d9ed>Rage</color> tous les 3 tours.\\n\\n<color=#28d9ed>Entrée en rage</color> : Augmente sa Vitesse pendant 3 tours (indissipable) et récupère <color=#28d9ed>20 %</color> de sa jauge de faiblesse. La rage dure 3 tours.\\n\\n<color=#28d9ed>Compétence ultime en rage</color> : Attaque tous les ennemis. Dissipe tous leurs bonus et leur inflige <color=#28d9ed>Sans bonus</color> pendant <color=#28d9ed>3 tours</color>. (Indissipable.)\\nTous les effets ignorent la Résilience.",
       "es": "Entra en <color=#28d9ed>Furia</color> cada 3 turnos.\\n\\n<color=#28d9ed>Entrada en Furia</color>: Aumenta su Velocidad durante 3 turnos (no se puede disipar) y recupera un <color=#28d9ed>20%</color> de su medidor de debilidad. Furia dura 3 turnos.\\n\\n<color=#28d9ed>Habilidad definitiva en Furia</color>: Ataca a todos los enemigos. Disipa todos sus buffs y les aplica <color=#28d9ed>Sin buffs</color> durante <color=#28d9ed>3 turnos</color>. (No se puede disipar).\\nTodos los efectos ignoran la RES."
     },
@@ -256913,12 +256937,12 @@
       }
     ],
     "desc": {
-      "en": "Enters <color=#28d9ed>Berserk</color> state every time enemies take 7 actions.\\n\\n<color=#28d9ed>Berserk Entry & Ultimate Skill</color> : Deals DMG to all enemies, then grants self an undispellable Speed UP/DMG Reduction effect for 1 turn and recovers WG by 10%.\\nInflicts Unbuffable on all enemies for 2 turns.",
-      "jp": "敵が7回行動するたびに<color=#28d9ed>狂暴化</color>状態に移行する。\\n\\n<color=#28d9ed>狂暴化突入と必殺スキル</color>：敵全体にダメージを与えた後、自分に解除されないスピードUP/ダメージ減少効果を1ターンの間付与し、WGを10%回復する。\\n敵全体に強化不可を2ターン付与する。",
+      "en": "Enters <color=#28d9ed>Berserk</color> state every time enemies take 7 actions.\\n\\n<color=#28d9ed>Berserk Entry & Ultimate Skill</color>: Attacks all enemies, then grants the caster undispellable Increased Speed and Damage Reduction for 1 turn and recovers 10% of its Weakness Gauge.\\nInflicts Unbuffable on all enemies for 2 turns.",
+      "jp": "敵が7回行動するたびに<color=#28d9ed>狂暴化</color>状態に移行する。\\n\\n<color=#28d9ed>狂暴化突入と必殺スキル</color>：敵全体にダメージを与えた後、自分に解除されないスピードUP/被ダメDOWN効果を1ターンの間付与し、WGを10%回復する。\\n敵全体に強化不可を2ターンの間付与する。",
       "kr": "적이 7회 행동할 때 마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입과 필살기</color> : 적 전체에게 피해를 입힌 후 자신에게 해제되지 않는 속도 증가/피해 감소 효과를 1턴 동안 부여하고 WG를 10% 회복합니다.\\n적 전체에게 강화 불가를 2턴 부여합니다.",
-      "zh": "敌人每行动7次进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>狂暴化突入与必杀技</color>：对全体敌人造成伤害后，对自身附加无法解除的速度提升/伤害减少效果1回合，并恢复WG10%。\\n对全体敌人附加2回合的强化不可。",
-      "fr": "Entre <color=#28d9ed>Furie</color> état à chaque fois que les ennemis prennent 7 actions.\\n\\n<color=#28d9ed>Berserk Entry & Ultimate Compétence</color>: Offre DGT à tous les ennemis, puis se donne un effet de réduction de vitesse UP/DGT indispliable pour 1 tour et récupère WG de 10%.\\nInflicts Unbuffable sur tous les ennemis pour 2 tour(s).",
-      "es": "Entra en estado\\n\\n<color=#28d9ed>Furia</color> cada vez que los enemigos realizan 7 acciones. <color=#28d9ed>Entrada a la Furia y Habilidad Definitiva</color>: Inflige daño a los enemigos, luego se otorga a sí mismo un efecto de Aum. de VEL/Red. DÑO indestructible por 1 turno y recupera un 10% de WG.\\nInflige No mejorable a los enemigos por 2 turno(s)."
+      "zh": "敌人每行动7次进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化与必杀技</color>：对全体敌人造成伤害后，使自身获得无法解除的速度提升和所受伤害降低效果，持续1回合，并恢复10%的WG。\\n对全体敌人施加无法强化，持续2回合。",
+      "fr": "Entre en état de <color=#28d9ed>Rage</color> toutes les 7 actions ennemies.\\n\\n<color=#28d9ed>Activation de la Rage et compétence ultime</color> : Attaque tous les ennemis, puis s'octroie une Vitesse accrue et une réduction des dégâts indissipables pendant 1 tour et récupère 10 % de sa jauge de faiblesse.\\nApplique Sans bonus à tous les ennemis pendant 2 tours.",
+      "es": "Entra en estado de <color=#28d9ed>Furia</color> cada vez que los enemigos realizan 7 acciones.\\n\\n<color=#28d9ed>Activación de Furia y Habilidad Definitiva</color>: Ataca a todos los enemigos, luego se otorga efectos no disipables de VEL aumentada y reducción de daño durante 1 turno y recupera un 10% de su medidor de debilidad.\\nAplica Sin buffs a todos los enemigos durante 2 turnos."
     },
     "target": "enemy",
     "range": "all",
@@ -257854,12 +257878,12 @@
       }
     ],
     "desc": {
-      "en": "Enters <color=#28d9ed>Berserk</color> state every time enemies take 7 actions.\\n\\n<color=#28d9ed>Berserk Entry & Ultimate Skill</color> : Attacks all enemies, then grants self an undispellable Speed UP/DMG Reduction effect for 1 turn and recovers WG by 10%.\\nInflicts Critical Damage Reduction on all enemies for 2 turns.",
-      "jp": "敵が7回行動するたびに<color=#28d9ed>狂暴化</color>状態に移行する。\\n\\n<color=#28d9ed>狂暴化突入と必殺スキル</color>：敵全体にダメージを与えた後、自分に解除されないスピードUP/ダメージ減少効果を1ターンの間付与し、WGを10%回復する。\\n敵全体に会心ダメージ減少効果を2ターンの間付与する。",
+      "en": "Enters <color=#28d9ed>Berserk</color> state every time enemies take 7 actions.\\n\\n<color=#28d9ed>Berserk Entry & Ultimate Skill</color>: Attacks all enemies, then grants the caster undispellable Increased Speed and Damage Reduction for 1 turn and recovers 10% of its Weakness Gauge.\\nInflicts Reduced Critical Damage on all enemies for 2 turns.",
+      "jp": "敵が7回行動するたびに<color=#28d9ed>狂暴化</color>状態に移行する。\\n\\n<color=#28d9ed>狂暴化突入と必殺スキル</color>：敵全体にダメージを与えた後、自分に解除されないスピードUP/被ダメDOWN効果を1ターンの間付与し、WGを10%回復する。\\n敵全体に会心ダメージDOWNを2ターンの間付与する。",
       "kr": "적이 7회 행동할 때마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입과 필살기</color> : 적 전체를 공격 후 자신에게 해제되지 않는 속도 증가/피해 감소 효과를 1턴 동안 부여하고 WG를 10% 회복합니다.\\n적 전체에게 치명 피해 감소 효과를 2턴 동안 부여합니다.",
-      "zh": "敌人每行动7次进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>狂暴化突入与必杀技</color>：攻击全体敌人后，对自身附加无法解除的速度提升/伤害减少效果1回合，并恢复WG10%。\\n对全体敌人附加2回合的暴击伤害减少效果。",
-      "fr": "Entre <color=#28d9ed>Furie</color> état à chaque fois que les ennemis prennent 7 actions.\\n\\n<color=#28d9ed>Berserk Entry & Ultimate Compétence</color>: Attaque tous les ennemis, puis accorde à soi-même un effet de réduction de vitesse indispillable UP/DGT pour 1 tour et récupère WG de 10%.\\nInfliges Réduc. des DGT critiques sur tous les ennemis pour 2 tour(s).",
-      "es": "Entra en estado de\\n\\n<color=#28d9ed>Furia</color> cada vez que los enemigos realizan 7 acciones. <color=#28d9ed>Entrada a Furia y Habilidad Definitiva</color>: Ataca a los enemigos, luego se otorga un efecto de Aum. de VEL/Red. DÑO irrevocable por 1 turno y recupera el 10% de WG.\\nInflige Red. de DÑO CRIT a los enemigos por 2 turno(s)."
+      "zh": "敌人每行动7次进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化与必杀技</color>：攻击全体敌人后，使自身获得无法解除的速度提升和所受伤害降低效果，持续1回合，并恢复10%的WG。\\n对全体敌人施加暴击伤害降低效果，持续2回合。",
+      "fr": "Entre en état de <color=#28d9ed>Rage</color> toutes les 7 actions ennemies.\\n\\n<color=#28d9ed>Activation de la Rage et compétence ultime</color> : Attaque tous les ennemis, puis s'octroie une Vitesse accrue et une réduction des dégâts indissipables pendant 1 tour et récupère 10 % de sa jauge de faiblesse.\\nApplique une réduction des DGT critiques à tous les ennemis pendant 2 tours.",
+      "es": "Entra en estado de <color=#28d9ed>Furia</color> cada vez que los enemigos realizan 7 acciones.\\n\\n<color=#28d9ed>Activación de Furia y Habilidad Definitiva</color>: Ataca a todos los enemigos, luego se otorga efectos no disipables de VEL aumentada y reducción de daño durante 1 turno y recupera un 10% de su medidor de debilidad.\\nAplica Red. daño crítico a todos los enemigos durante 2 turnos."
     },
     "target": "enemy",
     "range": "all",
@@ -258446,12 +258470,12 @@
       }
     ],
     "desc": {
-      "en": "Prioritizes attacking the leftmost enemy.\\nIf the target is not a <color=#28d9ed>Defender</color>, recovers <color=#28d9ed>all</color> of own WG.",
+      "en": "Prioritizes attacking the leftmost enemy.\\nIf the target is not a <color=#28d9ed>Defender</color>, recovers <color=#28d9ed>all</color> of the caster's Weakness Gauge.",
       "jp": "最も左側にいる敵を優先的に攻撃する。\\n対象が<color=#28d9ed>防御型</color>でない場合、自分のWGを<color=#28d9ed>すべて</color>回復する。",
       "kr": "가장 좌측에 있는 적을 우선적으로 공격합니다. \\n대상이 <color=#28d9ed>방어형</color>이 아니라면 자신의 WG를 <color=#28d9ed>모두</color> 회복합니다.",
       "zh": "优先攻击最左侧的敌人。\\n若目标非<color=#28d9ed>防御型</color>，回复自身<color=#28d9ed>所有</color>WG。",
-      "fr": "Prior.s attaquant l'ennemi le plus à gauche.\\nSi la cible n'est pas un <color=#28d9ed>Défenseur</color>, il récupère <color=#28d9ed>tous</color> de son propre WG.WG.",
-      "es": "Prioriza atacar al enemigo más a la izquierda.\\nSi el objetivo no es un <color=#28d9ed>Defensor</color>, recupera <color=#28d9ed>todo</color> tu WG."
+      "fr": "Attaque en priorité l'ennemi le plus à gauche.\\nSi la cible n'est pas un <color=#28d9ed>Défenseur</color>, récupère la <color=#28d9ed>totalité</color> de sa jauge de faiblesse.",
+      "es": "Prioriza atacar al enemigo más a la izquierda.\\nSi el objetivo no es un <color=#28d9ed>Defensor</color>, recupera <color=#28d9ed>todo</color> su medidor de debilidad."
     },
     "target": "enemy",
     "range": "single",
@@ -270875,7 +270899,7 @@
       "en": "Attacks all enemies and inflicts <color=#28d9ed>Bleeding</color> on the targets for <color=#28d9ed>3 turns</color>. (Ignores Resilience.)",
       "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>出血</color>を<color=#28d9ed>3ターン</color>の間付与する。（効果抵抗無視）",
       "kr": "적 전체를 공격하고 대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>3턴</color> 동안 부여합니다. (효과 저항 무시)",
-      "zh": "攻击所有敌人，并对目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>3回合</color>。（无视效果抵抗。）",
+      "zh": "攻击全体敌人，并对目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>3回合</color>。（无视效果抵抗。）",
       "fr": "Attaque tous les ennemis et inflige <color=#28d9ed>Saignement</color> aux cibles pendant <color=#28d9ed>3 tours</color>. (Ignore la Résilience.)",
       "es": "Ataca a todos los enemigos y aplica <color=#28d9ed>Sangrado</color> a los objetivos durante <color=#28d9ed>3 turnos</color>. (Ignora la RES)."
     },
@@ -270930,7 +270954,7 @@
       "en": "Attacks all enemies and inflicts <color=#28d9ed>Bleeding</color> on the targets for <color=#28d9ed>4 turns</color>. (Ignores Resilience.)",
       "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>出血</color>を<color=#28d9ed>4ターン</color>の間付与する。（効果抵抗無視）",
       "kr": "적 전체를 공격하고 대상에게 <color=#28d9ed>출혈</color>을 <color=#28d9ed>4턴</color> 동안 부여합니다. (효과 저항 무시)",
-      "zh": "攻击所有敌人，并对目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>4回合</color>。（无视效果抵抗。）",
+      "zh": "攻击全体敌人，并对目标施加<color=#28d9ed>出血</color>，持续<color=#28d9ed>4回合</color>。（无视效果抵抗。）",
       "fr": "Attaque tous les ennemis et inflige <color=#28d9ed>Saignement</color> aux cibles pendant <color=#28d9ed>4 tours</color>. (Ignore la Résilience.)",
       "es": "Ataca a todos los enemigos y aplica <color=#28d9ed>Sangrado</color> a los objetivos durante <color=#28d9ed>4 turnos</color>. (Ignora la RES)."
     },
@@ -271034,7 +271058,7 @@
       "en": "Attacks all enemies and reduces their <color=#28d9ed>Priority</color> by <color=#28d9ed>20%</color>.",
       "jp": "敵全体にダメージを与え、対象の<color=#28d9ed>行動ゲージ</color>を<color=#28d9ed>20%</color>DOWNさせる。",
       "kr": "적 전체를 공격하고 대상의 <color=#28d9ed>행동 게이지</color>를 <color=#28d9ed>20%</color> 감소시킵니다.",
-      "zh": "攻击所有敌人，使目标的<color=#28d9ed>行动值</color>降低<color=#28d9ed>20%</color>。",
+      "zh": "攻击全体敌人，使目标的<color=#28d9ed>行动值</color>降低<color=#28d9ed>20%</color>。",
       "fr": "Attaque tous les ennemis et réduit leur <color=#28d9ed>jauge de priorité</color> de <color=#28d9ed>20 %</color>.",
       "es": "Ataca a todos los enemigos y reduce su <color=#28d9ed>Prioridad</color> un <color=#28d9ed>20%</color>."
     },
@@ -271086,7 +271110,7 @@
       "en": "Attacks all enemies.\\nIgnores <color=#28d9ed>30%</color> of each target's Defense.",
       "jp": "敵全体にダメージを与える。\\n攻撃時、対象の防御力の<color=#28d9ed>30%</color>を無視する。",
       "kr": "적 전체를 공격합니다.\\n공격 시 대상의 방어력을 <color=#28d9ed>30%</color> 무시합니다.",
-      "zh": "攻击所有敌人。\\n攻击时，无视目标<color=#28d9ed>30%</color>的防御力。",
+      "zh": "攻击全体敌人。\\n攻击时，无视目标<color=#28d9ed>30%</color>的防御力。",
       "fr": "Attaque tous les ennemis.\\nIgnore <color=#28d9ed>30 %</color> de la DÉF des cibles lors de l'attaque.",
       "es": "Ataca a todos los enemigos.\\nAl atacar, ignora el <color=#28d9ed>30%</color> de la Defensa de los objetivos."
     },
@@ -271187,7 +271211,7 @@
       "en": "Attacks all enemies and inflicts <color=#28d9ed>Frozen</color> on <color=#28d9ed>1</color> random enemy for <color=#28d9ed>2 turns</color>.",
       "jp": "敵全体にダメージを与え、ランダムな敵<color=#28d9ed>1体</color>に<color=#28d9ed>凍結</color>を<color=#28d9ed>2ターン</color>の間付与する。",
       "kr": "적 전체를 공격하고 무작위 적 <color=#28d9ed>1명</color>에게 <color=#28d9ed>빙결</color>을 <color=#28d9ed>2턴</color> 동안 부여합니다.",
-      "zh": "攻击所有敌人，并对随机<color=#28d9ed>1名</color>敌人施加<color=#28d9ed>冰冻</color>，持续<color=#28d9ed>2回合</color>。",
+      "zh": "攻击全体敌人，并对随机<color=#28d9ed>1名</color>敌人施加<color=#28d9ed>冰冻</color>，持续<color=#28d9ed>2回合</color>。",
       "fr": "Attaque tous les ennemis et inflige <color=#28d9ed>Gelé</color> à <color=#28d9ed>1</color> ennemi aléatoire pendant <color=#28d9ed>2 tours</color>.",
       "es": "Ataca a todos los enemigos y aplica <color=#28d9ed>Congelado</color> a <color=#28d9ed>1</color> enemigo al azar durante <color=#28d9ed>2 turnos</color>."
     },
@@ -271239,7 +271263,7 @@
       "en": "Attacks all enemies and inflicts <color=#28d9ed>Frozen</color> on the targets for <color=#28d9ed>3 turns</color>.",
       "jp": "敵全体にダメージを与え、対象に<color=#28d9ed>凍結</color>を<color=#28d9ed>3ターン</color>の間付与する。",
       "kr": "적 전체를 공격하고 대상에게 <color=#28d9ed>빙결</color>을 <color=#28d9ed>3턴</color> 동안 부여합니다.",
-      "zh": "攻击所有敌人，并对目标施加<color=#28d9ed>冰冻</color>，持续<color=#28d9ed>3回合</color>。",
+      "zh": "攻击全体敌人，并对目标施加<color=#28d9ed>冰冻</color>，持续<color=#28d9ed>3回合</color>。",
       "fr": "Attaque tous les ennemis et leur inflige <color=#28d9ed>Gelé</color> pendant <color=#28d9ed>3 tours</color>.",
       "es": "Ataca a todos los enemigos y les aplica <color=#28d9ed>Congelado</color> durante <color=#28d9ed>3 turnos</color>."
     },
@@ -271292,8 +271316,8 @@
       "jp": "（パッシブ効果）自分が受けるダメージが<color=#28d9ed>100%</color>DOWNする。\\n<color=#28d9ed>凍結</color>状態の敵の行動終了時、<color=#28d9ed>氷河震</color>のスキルターンが<color=#28d9ed>1ターン</color>減少する。",
       "kr": "(패시브 효과) 자신이 받는 피해가 <color=#28d9ed>100%</color> 감소합니다.\\n<color=#28d9ed>빙결</color> 상태인 적의 행동 종료 시 <color=#28d9ed>빙하 지진</color>의 쿨타임이 <color=#28d9ed>1턴</color> 감소합니다.",
       "zh": "（被动效果）自身受到的伤害降低<color=#28d9ed>100%</color>。\\n处于<color=#28d9ed>冰冻</color>状态的敌人行动结束时，<color=#28d9ed>冰川地震</color>的冷却时间减少<color=#28d9ed>1回合</color>。",
-      "fr": "(Effet passif) Réduit les dégâts subis de <color=#28d9ed>100%</color>.\\nÀ la fin de l'action d'un ennemi <color=#28d9ed>Gelé</color>, réduit le temps de recharge de <color=#28d9ed>Séisme glaciaire</color> de <color=#28d9ed>1 tour</color>.",
-      "es": "(Efecto pasivo) Reduce el daño recibido en un <color=#28d9ed>100%</color>.\\nAl finalizar la acción de un enemigo <color=#28d9ed>Congelado</color>, reduce el tiempo de recarga de <color=#28d9ed>Terremoto glaciar</color> en <color=#28d9ed>1 turno</color>."
+      "fr": "(Effet passif) Réduit les dégâts subis de <color=#28d9ed>100%</color>.\\nÀ la fin de l'action d'un ennemi <color=#28d9ed>Gelé</color>, réduit la recharge de <color=#28d9ed>Séisme glaciaire</color> de <color=#28d9ed>1 tour</color>.",
+      "es": "(Efecto pasivo) Reduce el daño recibido en un <color=#28d9ed>100%</color>.\\nAl finalizar la acción de un enemigo <color=#28d9ed>Congelado</color>, reduce el enfriamiento de <color=#28d9ed>Terremoto glaciar</color> en <color=#28d9ed>1 turno</color>."
     },
     "icon": "MT_Passive_1_Fire",
     "effects": [
@@ -271355,9 +271379,9 @@
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> every <color=#28d9ed>8</color> enemy actions.\\n\\n<color=#28d9ed>Entering Enrage and Enraged Ultimate</color>: Attacks all enemies, reduces their <color=#28d9ed>Priority</color> by <color=#28d9ed>60%</color> (ignores Resilience), and grants the caster undispellable Speed Increase and Damage Reduction for <color=#28d9ed>1 turn</color>.",
-      "jp": "敵が<color=#28d9ed>8回</color>行動するたびに<color=#28d9ed>狂暴化</color>状態になる。\\n\\n<color=#28d9ed>狂暴化突入と必殺スキル</color>：敵全体にダメージを与え、対象の<color=#28d9ed>行動ゲージ</color>を<color=#28d9ed>60%</color>DOWNさせる（効果抵抗無視）。自分に解除できないスピードUPと被ダメDOWNを<color=#28d9ed>1ターン</color>の間付与する。",
+      "jp": "敵が<color=#28d9ed>8回</color>行動するたびに<color=#28d9ed>狂暴化</color>状態に移行する。\\n\\n<color=#28d9ed>狂暴化突入と必殺スキル</color>：敵全体にダメージを与え、対象の<color=#28d9ed>行動ゲージ</color>を<color=#28d9ed>60%</color>DOWNさせる（効果抵抗無視）。自分に解除できないスピードUPと被ダメDOWNを<color=#28d9ed>1ターン</color>の間付与する。",
       "kr": "적이 <color=#28d9ed>8회</color> 행동할 때마다 <color=#28d9ed>광폭화</color> 상태로 전환합니다.\\n\\n<color=#28d9ed>광폭화 돌입과 필살기</color> : 적 전체를 공격 후 대상의 <color=#28d9ed>행동 게이지</color>를 <color=#28d9ed>60%</color> 감소시키고 (효과 저항 무시), 자신에게 해제되지 않는 속도 증가/피해 감소 효과를 <color=#28d9ed>1턴</color> 동안 부여합니다.",
-      "zh": "敌人每行动<color=#28d9ed>8次</color>，进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化与必杀技</color>：攻击所有敌人，使目标的<color=#28d9ed>行动值</color>降低<color=#28d9ed>60%</color>（无视效果抵抗），并使自身获得无法解除的速度提升和伤害减免，持续<color=#28d9ed>1回合</color>。",
+      "zh": "敌人每行动<color=#28d9ed>8次</color>，进入<color=#28d9ed>狂暴化</color>状态。\\n\\n<color=#28d9ed>进入狂暴化与必杀技</color>：攻击全体敌人，使目标的<color=#28d9ed>行动值</color>降低<color=#28d9ed>60%</color>（无视效果抵抗），并使自身获得无法解除的速度提升和所受伤害降低效果，持续<color=#28d9ed>1回合</color>。",
       "fr": "Entre en <color=#28d9ed>Rage</color> toutes les <color=#28d9ed>8</color> actions ennemies.\\n\\n<color=#28d9ed>Entrée en rage et compétence ultime</color> : Attaque tous les ennemis et réduit leur <color=#28d9ed>jauge de priorité</color> de <color=#28d9ed>60 %</color> (ignore la Résilience). Bénéficie d'une hausse de Vitesse et d'une réduction des dégâts indissipables pendant <color=#28d9ed>1 tour</color>.",
       "es": "Entra en <color=#28d9ed>Furia</color> cada <color=#28d9ed>8</color> acciones de los enemigos.\\n\\n<color=#28d9ed>Entrada en Furia y habilidad definitiva</color>: Ataca a todos los enemigos y reduce su <color=#28d9ed>Prioridad</color> un <color=#28d9ed>60%</color> (ignora la RES). Obtiene Aumento de Velocidad y Reducción de Daño que no se pueden disipar durante <color=#28d9ed>1 turno</color>."
     },

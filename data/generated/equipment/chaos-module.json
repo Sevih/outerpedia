@@ -144,7 +144,7 @@
         "es": ""
       },
       "class": "striker",
-      "optionGroup": "33500"
+      "optionGroup": "33000"
     },
     {
       "id": "311000",
@@ -729,9 +729,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>50%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>50%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>50%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>50%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>50%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>50%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>50%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>50%</color>."
         }
@@ -746,9 +746,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>45%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>45%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>45%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>45%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>45%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>45%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>45%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>45%</color>."
         }
@@ -763,9 +763,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>40%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>40%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>40%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>40%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>40%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>40%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>40%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>40%</color>."
         }
@@ -780,9 +780,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>35%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>35%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>35%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>35%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>35%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>35%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>35%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>35%</color>."
         }
@@ -797,9 +797,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>30%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>30%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>30%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>30%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>30%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>30%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>30%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>30%</color>."
         }
@@ -814,9 +814,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>25%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>25%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>25%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>25%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>25%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>25%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>25%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>25%</color>."
         }
@@ -831,9 +831,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>20%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>20%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>20%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>20%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>20%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>20%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>20%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>20%</color>."
         }
@@ -848,9 +848,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>15%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>15%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>15%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>15%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>15%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>15%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>15%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>15%</color>."
         }
@@ -865,9 +865,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>10%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>10%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>10%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>10%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>10%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>10%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>10%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>10%</color>."
         }
@@ -882,9 +882,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>5%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>5%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>5%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>5%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>5%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>5%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>5%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>5%</color>."
         }
@@ -2093,11 +2093,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>3%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>3%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>3%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>3%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>3%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>3%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>3%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>3%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>3%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -2110,11 +2110,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>2.7%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>2.7%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>2.7%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>2.7%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>2.7%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>2.7%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>2,7%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>2.7%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>2.7%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -2127,11 +2127,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>2.4%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>2.4%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>2.4%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>2.4%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>2.4%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>2.4%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>2,4%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>2.4%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>2.4%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -2144,11 +2144,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>2.2%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>2.2%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>2.2%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>2.2%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>2.2%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>2.2%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>2,2%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>2.2%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>2.2%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -2161,11 +2161,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>2%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>2%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>2%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>2%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>2%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>2%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>2%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>2%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>2%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -2178,11 +2178,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>1.8%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>1.8%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>1.8%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>1.8%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>1.8%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>1.8%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>1,8%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.8%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.8%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -2195,11 +2195,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>1.6%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>1.6%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>1.6%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>1.6%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>1.6%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>1.6%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>1,6%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.6%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.6%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -2212,11 +2212,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>1.4%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>1.4%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>1.4%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>1.4%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>1.4%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>1.4%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>1,4%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.4%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.4%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -2229,11 +2229,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>1.2%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>1.2%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>1.2%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>1.2%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>1.2%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>1.2%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>1,2%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.2%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.2%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -2246,11 +2246,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>1%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>1%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>1%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>1%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>1%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>1%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>1%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -2263,9 +2263,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>10%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>10%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>10%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>10%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>10%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>10%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>10%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>10%</color> la Prioridad del objetivo."
         }
@@ -2280,9 +2280,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>9%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>9%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>9%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>9%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>9%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>9%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>9%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>9%</color> la Prioridad del objetivo."
         }
@@ -2297,9 +2297,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>8%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>8%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>8%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>8%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>8%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>8%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>8%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>8%</color> la Prioridad del objetivo."
         }
@@ -2314,9 +2314,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>7%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>7%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>7%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>7%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>7%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>7%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>7%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>7%</color> la Prioridad del objetivo."
         }
@@ -2331,9 +2331,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>6%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>6%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>6%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>6%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>6%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>6%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>6%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>6%</color> la Prioridad del objetivo."
         }
@@ -2348,9 +2348,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>5%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>5%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>5%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>5%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>5%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>5%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>5%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>5%</color> la Prioridad del objetivo."
         }
@@ -2365,9 +2365,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>4%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>4%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>4%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>4%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>4%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>4%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>4%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>4%</color> la Prioridad del objetivo."
         }
@@ -2382,9 +2382,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>3%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>3%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>3%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>3%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>3%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>3%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>3%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>3%</color> la Prioridad del objetivo."
         }
@@ -2399,9 +2399,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>2%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>2%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>2%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>2%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>2%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>2%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>2%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>2%</color> la Prioridad del objetivo."
         }
@@ -2416,9 +2416,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>1%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>1%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>1%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>1%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>1%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>1%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>1%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>1%</color> la Prioridad del objetivo."
         }
@@ -2949,7 +2949,7 @@
           "kr": "<color=#0D99DA>20%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>20%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>20%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>20%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>20%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -2966,7 +2966,7 @@
           "kr": "<color=#0D99DA>18%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>18%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>18%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>18%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>18%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -2983,7 +2983,7 @@
           "kr": "<color=#0D99DA>16%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>16%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>16%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>16%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>16%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -3000,7 +3000,7 @@
           "kr": "<color=#0D99DA>14%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>14%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>14%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>14%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>14%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -3017,7 +3017,7 @@
           "kr": "<color=#0D99DA>12%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>12%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>12%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>12%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>12%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -3034,7 +3034,7 @@
           "kr": "<color=#0D99DA>10%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>10%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>10%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>10%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>10%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -3051,7 +3051,7 @@
           "kr": "<color=#0D99DA>8%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>8%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>8%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>8%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>8%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -3068,7 +3068,7 @@
           "kr": "<color=#0D99DA>6%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>6%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>6%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>6%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>6%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -3085,7 +3085,7 @@
           "kr": "<color=#0D99DA>4%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>4%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>4%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>4%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>4%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -3102,7 +3102,7 @@
           "kr": "<color=#0D99DA>2%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>2%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>2%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>2%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>2%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       }
     ],
@@ -3117,7 +3117,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>10%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>10%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>10%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>10%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>10%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>10%</color> (cumulable jusqu'à 5 fois).",
@@ -3134,7 +3134,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>9%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>9%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>9%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>9%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>9%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>9%</color> (cumulable jusqu'à 5 fois).",
@@ -3151,7 +3151,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>8%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>8%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>8%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>8%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>8%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>8%</color> (cumulable jusqu'à 5 fois).",
@@ -3168,7 +3168,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>7%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>7%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>7%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>7%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>7%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>7%</color> (cumulable jusqu'à 5 fois).",
@@ -3185,7 +3185,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>6%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>6%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>6%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>6%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>6%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>6%</color> (cumulable jusqu'à 5 fois).",
@@ -3202,7 +3202,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>5%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>5%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>5%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>5%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>5%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>5%</color> (cumulable jusqu'à 5 fois).",
@@ -3219,7 +3219,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>4%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>4%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>4%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>4%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>4%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>4%</color> (cumulable jusqu'à 5 fois).",
@@ -3236,7 +3236,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>3%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>3%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>3%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>3%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>3%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>3%</color> (cumulable jusqu'à 5 fois).",
@@ -3253,7 +3253,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>2%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>2%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>2%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>2%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>2%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>2%</color> (cumulable jusqu'à 5 fois).",
@@ -3270,7 +3270,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>1%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>1%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>1%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>1%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>1%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>1%</color> (cumulable jusqu'à 5 fois).",
@@ -3291,7 +3291,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>10%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>10%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>10%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>10%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>10%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -3308,7 +3308,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>9%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>9%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>9%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>9%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>9%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -3325,7 +3325,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>8%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>8%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>8%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>8%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>8%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -3342,7 +3342,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>7%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>7%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>7%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>7%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>7%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -3359,7 +3359,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>6%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>6%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>6%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>6%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>6%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -3376,7 +3376,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>5%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>5%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>5%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>5%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>5%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -3393,7 +3393,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>4%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>4%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>4%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>4%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>4%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -3410,7 +3410,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>3%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>3%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>3%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>3%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>3%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -3427,7 +3427,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>2%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>2%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>2%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>2%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>2%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -3444,7 +3444,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>1%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>1%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>1%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>1%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>1%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -3459,7 +3459,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>80%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>80%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>80%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>80%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>80%</color>。",
           "fr": "Réduit de <color=#0D99DA>80%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>80%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -3476,7 +3476,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>72%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>72%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>72%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>72%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>72%</color>。",
           "fr": "Réduit de <color=#0D99DA>72%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>72%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -3493,7 +3493,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>64%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>64%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>64%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>64%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>64%</color>。",
           "fr": "Réduit de <color=#0D99DA>64%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>64%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -3510,7 +3510,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>56%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>56%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>56%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>56%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>56%</color>。",
           "fr": "Réduit de <color=#0D99DA>56%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>56%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -3527,7 +3527,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>48%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>48%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>48%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>48%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>48%</color>。",
           "fr": "Réduit de <color=#0D99DA>48%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>48%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -3544,7 +3544,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>40%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>40%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>40%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>40%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>40%</color>。",
           "fr": "Réduit de <color=#0D99DA>40%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>40%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -3561,7 +3561,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>32%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>32%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>32%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>32%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>32%</color>。",
           "fr": "Réduit de <color=#0D99DA>32%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>32%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -3578,7 +3578,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>24%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>24%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>24%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>24%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>24%</color>。",
           "fr": "Réduit de <color=#0D99DA>24%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>24%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -3595,7 +3595,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>16%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>16%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>16%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>16%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>16%</color>。",
           "fr": "Réduit de <color=#0D99DA>16%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>16%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -3612,7 +3612,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>8%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>8%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>8%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>8%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>8%</color>。",
           "fr": "Réduit de <color=#0D99DA>8%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>8%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -3630,8 +3630,8 @@
           "jp": "毎ターン、<color=#0D99DA>20%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>20%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>20%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>20%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>20%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>20%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>20%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -3647,8 +3647,8 @@
           "jp": "毎ターン、<color=#0D99DA>18%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>18%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>18%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>18%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>18%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>18%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>18%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -3664,8 +3664,8 @@
           "jp": "毎ターン、<color=#0D99DA>16%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>16%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>16%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>16%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>16%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>16%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>16%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -3681,8 +3681,8 @@
           "jp": "毎ターン、<color=#0D99DA>14%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>14%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>14%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>14%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>14%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>14%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>14%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -3698,8 +3698,8 @@
           "jp": "毎ターン、<color=#0D99DA>12%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>12%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>12%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>12%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>12%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>12%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>12%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -3715,8 +3715,8 @@
           "jp": "毎ターン、<color=#0D99DA>10%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>10%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>10%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>10%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>10%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>10%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>10%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -3732,8 +3732,8 @@
           "jp": "毎ターン、<color=#0D99DA>8%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>8%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>8%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>8%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>8%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>8%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>8%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -3749,8 +3749,8 @@
           "jp": "毎ターン、<color=#0D99DA>6%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>6%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>6%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>6%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>6%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>6%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>6%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -3766,8 +3766,8 @@
           "jp": "毎ターン、<color=#0D99DA>4%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>4%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>4%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>4%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>4%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>4%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>4%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -3783,27 +3783,8 @@
           "jp": "毎ターン、<color=#0D99DA>2%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>2%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>2%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>2%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>2%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
-        }
-      }
-    ],
-    "33500": [
-      {
-        "id": "335001",
-        "effect": "UO_MODULE_ATTACKER_01",
-        "level": 1,
-        "grade": 6,
-        "weight": 10000,
-        "buffId": "BID_CHAOS_MODULE_ATTACKER_01_6",
-        "icon": "TI_Icon_UO_Accessary_06",
-        "desc": {
-          "en": "Increases Ultimate Skill damage by <color=#0D99DA>25%</color>.",
-          "jp": "必殺スキルダメージが<color=#0D99DA>25%</color>UP。",
-          "kr": "필살기 피해량 <color=#0D99DA>25%</color> 증가",
-          "zh": "必杀技伤害提高<color=#0D99DA>25%</color>。",
-          "fr": "Augmente les dégâts de la compétence ultime de <color=#0D99DA>25%</color>.",
-          "es": "Aumenta el daño de la habilidad definitiva un <color=#0D99DA>25%</color>."
+          "fr": "À chaque tour, a <color=#0D99DA>2%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>2%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       }
     ],
@@ -3894,7 +3875,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>4%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>4%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>4%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>4%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>4%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>4%</color> (cumulable jusqu'à 5 fois).",
@@ -4083,9 +4064,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>25%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>25%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>25%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>25%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>25%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>25%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>25%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>25%</color>."
         }
@@ -4100,9 +4081,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>20%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>20%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>20%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>20%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>20%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>20%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>20%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>20%</color>."
         }
@@ -4117,9 +4098,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>15%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>15%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>15%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>15%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>15%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>15%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>15%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>15%</color>."
         }
@@ -4134,9 +4115,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>10%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>10%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>10%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>10%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>10%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>10%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>10%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>10%</color>."
         }
@@ -4151,9 +4132,9 @@
         "icon": "TI_Icon_UO_Accessary_04",
         "desc": {
           "en": "Increases Basic Attack damage by <color=#0D99DA>5%</color>.",
-          "jp": "基本スキルダメージが<color=#0D99DA>5%</color>UP。",
+          "jp": "通常スキルのダメージが<color=#0D99DA>5%</color>UP。",
           "kr": "기본 공격 피해량 <color=#0D99DA>5%</color> 증가",
-          "zh": "普通攻击伤害提高<color=#0D99DA>5%</color>。",
+          "zh": "基本攻击伤害提高<color=#0D99DA>5%</color>。",
           "fr": "Augmente les dégâts des attaques de base de <color=#0D99DA>5%</color>.",
           "es": "Aumenta el daño del ataque básico un <color=#0D99DA>5%</color>."
         }
@@ -4767,11 +4748,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>1.8%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>1.8%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>1.8%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>1.8%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>1.8%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>1.8%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>1,8%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.8%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.8%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -4784,11 +4765,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>1.6%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>1.6%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>1.6%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>1.6%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>1.6%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>1.6%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>1,6%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.6%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.6%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -4801,11 +4782,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>1.4%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>1.4%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>1.4%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>1.4%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>1.4%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>1.4%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>1,4%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.4%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.4%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -4818,11 +4799,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>1.2%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>1.2%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>1.2%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>1.2%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>1.2%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>1.2%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>1,2%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.2%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1.2%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -4835,11 +4816,11 @@
         "icon": "TI_Icon_UO_Weapon_14",
         "desc": {
           "en": "When using a Basic Attack, deals Fixed Damage equal to <color=#0D99DA>1%</color> of the target's Max Health.",
-          "jp": "敵を攻撃すると、対象の最大HPの<color=#0D99DA>1%</color>分の固定ダメージを与える。",
+          "jp": "通常スキルで攻撃時、対象の最大HPの<color=#0D99DA>1%</color>分の固定ダメージを与える。",
           "kr": "기본 공격 시 대상 최대 체력의 <color=#0D99DA>1%</color> 고정 피해",
-          "zh": "进行普通攻击时，造成相当于目标最大生命值<color=#0D99DA>1%</color>的固定伤害。",
+          "zh": "进行基本攻击时，造成相当于目标最大生命值<color=#0D99DA>1%</color>的固定伤害。",
           "fr": "Lors d'une attaque de base, inflige des dégâts fixes équivalents à <color=#0D99DA>1%</color> des PV max de la cible.",
-          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1%</color> de la Salud máx. del objetivo."
+          "es": "Al usar un ataque básico, inflige Daño fijo equivalente al <color=#0D99DA>1%</color> de la Vida máxima del objetivo."
         }
       },
       {
@@ -4852,9 +4833,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>5%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>5%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>5%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>5%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>5%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>5%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>5%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>5%</color> la Prioridad del objetivo."
         }
@@ -4869,9 +4850,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>4%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>4%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>4%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>4%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>4%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>4%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>4%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>4%</color> la Prioridad del objetivo."
         }
@@ -4886,9 +4867,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>3%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>3%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>3%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>3%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>3%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>3%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>3%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>3%</color> la Prioridad del objetivo."
         }
@@ -4903,9 +4884,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>2%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>2%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>2%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>2%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>2%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>2%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>2%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>2%</color> la Prioridad del objetivo."
         }
@@ -4920,9 +4901,9 @@
         "icon": "TI_Icon_UO_Accessary_23",
         "desc": {
           "en": "Reduces the target's Priority by <color=#0D99DA>1%</color> when using a Basic Attack.",
-          "jp": "基本スキルで攻撃すると、対象の行動ゲージが<color=#0D99DA>1%</color>DOWN。",
+          "jp": "通常スキルで攻撃時、対象の行動ゲージが<color=#0D99DA>1%</color>DOWN。",
           "kr": "기본 공격 시 대상의 행동 게이지 <color=#0D99DA>1%</color> 감소",
-          "zh": "进行普通攻击时，使目标行动值降低<color=#0D99DA>1%</color>。",
+          "zh": "进行基本攻击时，使目标行动值降低<color=#0D99DA>1%</color>。",
           "fr": "Réduit la jauge de priorité de la cible de <color=#0D99DA>1%</color> lors d'une attaque de base.",
           "es": "Al usar un ataque básico, reduce un <color=#0D99DA>1%</color> la Prioridad del objetivo."
         }
@@ -5198,7 +5179,7 @@
           "kr": "<color=#0D99DA>10%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>10%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>10%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>10%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>10%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -5215,7 +5196,7 @@
           "kr": "<color=#0D99DA>8%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>8%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>8%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>8%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>8%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -5232,7 +5213,7 @@
           "kr": "<color=#0D99DA>6%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>6%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>6%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>6%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>6%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -5249,7 +5230,7 @@
           "kr": "<color=#0D99DA>4%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>4%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>4%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>4%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>4%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       },
       {
@@ -5266,7 +5247,7 @@
           "kr": "<color=#0D99DA>2%</color> 확률로 필살기 사용 후 상대 약화 효과 지속 시간 +1턴",
           "zh": "使用必杀技后，有<color=#0D99DA>2%</color>的概率使目标的弱化效果延长1回合。",
           "fr": "Après une compétence ultime, a <color=#0D99DA>2%</color> de chances de prolonger les malus de la cible de 1 tour.",
-          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>2%</color> de probabilidad de prolongar 1 turno las desventajas del objetivo."
+          "es": "Tras usar una habilidad definitiva, tiene un <color=#0D99DA>2%</color> de probabilidad de prolongar 1 turno los efectos negativos del objetivo."
         }
       }
     ],
@@ -5281,7 +5262,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>5%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>5%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>5%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>5%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>5%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>5%</color> (cumulable jusqu'à 5 fois).",
@@ -5298,7 +5279,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>4%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>4%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>4%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>4%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>4%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>4%</color> (cumulable jusqu'à 5 fois).",
@@ -5315,7 +5296,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>3%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>3%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>3%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>3%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>3%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>3%</color> (cumulable jusqu'à 5 fois).",
@@ -5332,7 +5313,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>2%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>2%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>2%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>2%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>2%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>2%</color> (cumulable jusqu'à 5 fois).",
@@ -5349,7 +5330,7 @@
         "icon": "TI_Icon_UO_Accessary_18",
         "desc": {
           "en": "Reduces damage taken by <color=#0D99DA>1%</color> when hit (stacks up to 5 times).",
-          "jp": "被弾時、被ダメージが<color=#0D99DA>1%</color>DOWN（最大5回まで重複）。",
+          "jp": "被弾時、被ダメージが<color=#0D99DA>1%</color>DOWN（最大5回まで累積）。",
           "kr": "피격 시 피해량 <color=#0D99DA>1%</color> 감소 (최대 5회 누적)",
           "zh": "受到攻击时，受到的伤害降低<color=#0D99DA>1%</color>（最多叠加5次）。",
           "fr": "Lorsqu'il subit une attaque, réduit les dégâts subis de <color=#0D99DA>1%</color> (cumulable jusqu'à 5 fois).",
@@ -5370,7 +5351,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>5%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>5%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>5%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>5%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>5%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -5387,7 +5368,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>4%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>4%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>4%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>4%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>4%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -5404,7 +5385,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>3%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>3%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>3%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>3%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>3%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -5421,7 +5402,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>2%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>2%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>2%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>2%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>2%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -5438,7 +5419,7 @@
           "kr": "피격 시 2턴간 매 턴 최대 체력의 <color=#0D99DA>1%</color> 회복",
           "zh": "受到攻击时，在2回合内每回合恢复<color=#0D99DA>1%</color>最大生命值。",
           "fr": "Lorsqu'il subit une attaque, récupère <color=#0D99DA>1%</color> de ses PV max à chaque tour pendant 2 tours.",
-          "es": "Al recibir un golpe, recupera un <color=#0D99DA>1%</color> de la Salud máx. cada turno durante 2 turnos."
+          "es": "Al recibir un golpe, recupera un <color=#0D99DA>1%</color> de la Vida máxima cada turno durante 2 turnos."
         }
       },
       {
@@ -5453,7 +5434,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>40%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>40%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>40%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>40%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>40%</color>。",
           "fr": "Réduit de <color=#0D99DA>40%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>40%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -5470,7 +5451,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>32%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>32%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>32%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>32%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>32%</color>。",
           "fr": "Réduit de <color=#0D99DA>32%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>32%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -5487,7 +5468,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>24%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>24%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>24%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>24%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>24%</color>。",
           "fr": "Réduit de <color=#0D99DA>24%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>24%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -5504,7 +5485,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>16%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>16%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>16%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>16%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>16%</color>。",
           "fr": "Réduit de <color=#0D99DA>16%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>16%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -5521,7 +5502,7 @@
           "en": "Reduces damage taken from targets with Resilience equal to or lower than the caster's by <color=#0D99DA>8%</color>.",
           "jp": "効果抵抗が自分と同じかそれ以下の対象から受けるダメージが<color=#0D99DA>8%</color>DOWN。",
           "kr": "자신의 효과 저항 이하인 대상에게 받는 피해량 <color=#0D99DA>8%</color> 감소",
-          "zh": "来自效果抵抗不高于自身的目标的伤害降低<color=#0D99DA>8%</color>。",
+          "zh": "受到效果抵抗不高于自身的目标造成的伤害降低<color=#0D99DA>8%</color>。",
           "fr": "Réduit de <color=#0D99DA>8%</color> les dégâts subis de la part des cibles dont la Résilience est inférieure ou égale à celle du lanceur.",
           "es": "Reduce un <color=#0D99DA>8%</color> el daño recibido de objetivos con RES igual o inferior a la del usuario."
         }
@@ -5539,8 +5520,8 @@
           "jp": "毎ターン、<color=#0D99DA>10%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>10%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>10%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>10%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>10%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>10%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>10%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -5556,8 +5537,8 @@
           "jp": "毎ターン、<color=#0D99DA>8%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>8%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>8%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>8%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>8%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>8%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>8%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -5573,8 +5554,8 @@
           "jp": "毎ターン、<color=#0D99DA>6%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>6%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>6%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>6%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>6%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>6%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>6%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -5590,8 +5571,8 @@
           "jp": "毎ターン、<color=#0D99DA>4%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>4%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>4%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>4%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>4%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>4%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>4%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       },
       {
@@ -5607,8 +5588,8 @@
           "jp": "毎ターン、<color=#0D99DA>2%</color>の確率で味方全体の弱体効果を1つ解除する。",
           "kr": "매 턴 <color=#0D99DA>2%</color> 확률로 아군 전체의 약화 효과 1개 해제",
           "zh": "每回合有<color=#0D99DA>2%</color>的概率解除全体友军的1个弱化效果。",
-          "fr": "À chaque tour, a <color=#0D99DA>2%</color> de chances de dissiper 1 malus chez tous les alliés.",
-          "es": "Cada turno, tiene un <color=#0D99DA>2%</color> de probabilidad de eliminar 1 debuff de todos los aliados."
+          "fr": "À chaque tour, a <color=#0D99DA>2%</color> de chances de dissiper 1 malus de tous les alliés.",
+          "es": "Cada turno, tiene un <color=#0D99DA>2%</color> de probabilidad de eliminar 1 efecto negativo de todos los aliados."
         }
       }
     ]
