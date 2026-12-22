@@ -6,7 +6,14 @@
  * écrire. Elle ne lève JAMAIS : elle est appelée hors de toute promesse, une
  * exception y arrêterait quick.
  */
-import { forwardedFor, isAllowedOrigin, isAllowedRelay, isAllowedRemote } from './lan';
+import {
+  forwardedFor,
+  isAllowedHost,
+  isAllowedOrigin,
+  isAllowedRelay,
+  isAllowedRemote,
+  isOwnFetch,
+} from './lan';
 
 /** Ce que la garde lit d'une requête (`IncomingMessage` le porte). */
 export interface GateRequest {
@@ -47,11 +54,19 @@ export function gate(req: GateRequest, config: GateConfig): GateResult {
       status: 403,
       message: 'adresse refusée : quick ne répond qu’aux postes de DEV_PEERS',
     };
+  if (!isAllowedHost(header(req, 'host'), config.port, config.peers))
+    return { status: 403, message: 'nom refusé : quick ne répond que sous ses propres adresses' };
   if (req.method !== 'GET' && !isAllowedOrigin(header(req, 'origin'), config.port, chain !== null))
     return {
       status: 403,
       message: 'origine refusée : cette requête ne vient pas de la page de quick',
     };
   const url = requestUrl(req.url, config.port);
-  return url ? { url } : { status: 400, message: 'adresse de requête illisible' };
+  if (!url) return { status: 400, message: 'adresse de requête illisible' };
+  if (url.pathname.startsWith('/api/') && !isOwnFetch(header(req, 'sec-fetch-site')))
+    return {
+      status: 403,
+      message: 'origine refusée : cette lecture ne vient pas de la page de quick',
+    };
+  return { url };
 }

@@ -66,6 +66,32 @@ describe('gate — une requête relayée par Caddy', () => {
   });
 });
 
+describe('gate — une lecture venue d’ailleurs', () => {
+  it('refuse un nom étranger qui pointe sur ce poste (rebinding)', () => {
+    for (const host of ['mal.test', 'mal.test:4747', 'localhost:3000', 'localhost', undefined])
+      expect(status({ url: '/api/state', headers: { host } }), String(host)).toBe(403);
+    for (const host of [
+      'localhost:4747',
+      '127.0.0.1:4747',
+      '[::1]:4747',
+      'quick.outerpedia.local',
+      '192.168.1.54:4747',
+    ])
+      expect(status({ url: '/api/state', headers: { host } }), host).toBe(200);
+  });
+
+  it('refuse une route `/api/` demandée par la page d’un autre site', () => {
+    const from = (site: string, url: string) =>
+      status({ url, headers: { 'sec-fetch-site': site } });
+    expect(from('cross-site', '/api/youtube?q=a')).toBe(403);
+    expect(from('same-site', '/api/youtube?q=a')).toBe(403);
+    expect(from('same-origin', '/api/youtube?q=a')).toBe(200);
+    expect(from('none', '/api/state')).toBe(200);
+    // Un lien vers la page elle-même s'ouvre toujours.
+    expect(from('cross-site', '/')).toBe(200);
+  });
+});
+
 describe('Caddyfile.dev — quick n’est relayé que pour ce poste', () => {
   it('refuse les autres adresses avant le relais', () => {
     const file = readFileSync(resolve(import.meta.dirname, '../../Caddyfile.dev'), 'utf8');

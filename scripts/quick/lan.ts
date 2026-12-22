@@ -5,15 +5,17 @@
  * `.env.local` (les adresses du fixe et du portable, cf. scripts/dev-caddy.mjs)
  * il écoute sur le réseau, pour que le Caddy de l'autre poste le relaie sous
  * `https://quick.outerpedia.local`. Or chaque geste committe, « Pousser »
- * pousse `main`, et l'onglet Discord poste avec le jeton du bot : deux gardes,
- * pures, testées.
+ * pousse `main`, et l'onglet Discord poste avec le jeton du bot : des gardes
+ * pures, testées, que `gate.ts` applique à chaque requête.
  *
  *   - l'ADRESSE qui se connecte : la boucle locale ou un poste déclaré, rien
  *     d'autre du réseau ;
  *   - l'ORIGINE d'une requête qui écrit : une page d'un autre site ouverte dans
  *     le navigateur peut viser `localhost:4747` sans rien lire de la réponse —
  *     l'effet, lui, aurait lieu. Le navigateur signe ces requêtes d'un en-tête
- *     `Origin` ; on refuse celles qui ne viennent pas de la page de quick.
+ *     `Origin` ; on refuse celles qui ne viennent pas de la page de quick ;
+ *   - le NOM demandé et le site d'où part une LECTURE (`isAllowedHost`,
+ *     `isOwnFetch`) : lire suffit à sortir des données ou à dépenser un quota.
  *
  * RELAYÉE par Caddy, une requête arrive toujours de la boucle locale (ou de
  * l'autre poste) : l'adresse de la connexion est celle de Caddy, pas celle de
@@ -71,4 +73,28 @@ export function isAllowedOrigin(
   return [`http://localhost:${port}`, `http://127.0.0.1:${port}`, `https://${QUICK_HOST}`].includes(
     origin,
   );
+}
+
+/**
+ * Le nom demandé (`Host`) : un site étranger peut faire pointer SON nom sur
+ * 127.0.0.1 (« DNS rebinding ») et lire alors les réponses comme les siennes ;
+ * le navigateur envoie ce nom-là. Seuls passent ceux de quick, et les postes
+ * déclarés par leur adresse (une adresse ne se détourne pas).
+ */
+export function isAllowedHost(host: string | undefined, port: number, peers: string[]): boolean {
+  if (!host) return false;
+  const name = host.toLowerCase();
+  if (name === QUICK_HOST || name === `${QUICK_HOST}:443`) return true;
+  return ['localhost', '127.0.0.1', '[::1]', ...peers].some((h) => name === `${h}:${port}`);
+}
+
+/**
+ * `Sec-Fetch-Site`, posé par le navigateur : une page d'ailleurs qui vise une
+ * route `/api/` n'en lit pas la réponse, mais l'effet a lieu — une recherche
+ * YouTube coûte 100 unités de quota. `none` est une adresse tapée ; absent,
+ * ce n'est pas un navigateur. `same-site` est refusé : `localhost:3000` et
+ * `outerpedia.local` en sont, et n'ont rien à demander à quick.
+ */
+export function isOwnFetch(site: string | undefined): boolean {
+  return site === undefined || site === 'same-origin' || site === 'none';
 }
