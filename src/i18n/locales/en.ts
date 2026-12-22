@@ -704,6 +704,9 @@ const en = {
   'tools.damage-calculator.target.back': 'Back',
   'tools.damage-calculator.target.wave_label': 'Wave {n}',
   'tools.damage-calculator.target.monster_count': '{n} monsters',
+  'tools.damage-calculator.target.loading': 'loading targets…',
+  'tools.damage-calculator.target.load_error': "The target list couldn't be loaded.",
+  'tools.damage-calculator.target.load_retry': 'Try again',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': 'Preset',
   'tools.damage-calculator.target.tab.manual': 'Manual',

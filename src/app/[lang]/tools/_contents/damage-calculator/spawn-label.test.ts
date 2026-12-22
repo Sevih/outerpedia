@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { encounterSpawnContexts, encountersOfIds } from '@/lib/data/encounters';
-import { spawnLabel } from './index';
+import { spawnLabel } from './target-tables';
 
 const tier = (n: string) => `Tier ${n}`;
 const labels = (dungeon: string, monster: string) => {

@@ -109,6 +109,7 @@ import {
 import { GearSlot, SetsSlot, TargetPicker } from './target-pickers';
 import { useScenarioState } from './use-scenario-state';
 import { useDamageTables } from './use-damage-tables';
+import { useTargetTables } from './use-target-tables';
 import { SettingsTab } from './SettingsTab';
 import { ResultTable } from './ResultTable';
 import { ScenariosPanel } from './ScenariosPanel';
@@ -133,7 +134,6 @@ export function DamageCalculatorBrowser({
   sets,
   talismans,
   ees,
-  targets,
   statFields,
   targetStatFields,
   talismanMains,
@@ -145,12 +145,19 @@ export function DamageCalculatorBrowser({
   effectRefs,
   lang,
   labels: L,
-  rankOptions,
-  exBuffLabels,
-  geas,
-  drawnBuffs,
   chaos: chaosOptions,
 }: Props) {
+  const {
+    targets,
+    rankOptions,
+    exBuffLabels,
+    geas,
+    drawnBuffs,
+    targetsReady,
+    targetsFailed,
+    loadTargets,
+    retryTargets,
+  } = useTargetTables(lang);
   const [tab, setTab] = useState<'calc' | 'settings'>('calc');
   // Feedback du bouton « copier le lien » (l'URL porte déjà tout le scénario).
   const { copy, copied } = useCopyToClipboard(1500);
@@ -280,8 +287,15 @@ export function DamageCalculatorBrowser({
     sets,
     talismanMains,
     targets,
+    targetsReady,
     chaos: chaosOptions,
   });
+  // Un scénario désigne une cible (lien `?z=`), ou le harnais rejoue les
+  // siens : les cibles se chargent sans attendre l'ouverture du sélecteur.
+  const needsTargets = targetId !== null || devMode;
+  useEffect(() => {
+    if (needsTargets) loadTargets();
+  }, [needsTargets, loadTargets]);
 
   // ── Cycle de capture (harnais) : saisie « en jeu » dans la table Résultat,
   // un scénario = UNE ligne sauvée d'un `+` (Sevih 05/08/2026). ──
@@ -1529,6 +1543,10 @@ export function DamageCalculatorBrowser({
                   <TargetPicker
                     targets={targets}
                     modes={modes}
+                    ready={targetsReady}
+                    failed={targetsFailed}
+                    pending={targetId !== null && !targetsReady}
+                    onLoad={retryTargets}
                     value={target}
                     level={spawn?.level}
                     onPick={(id) => {
@@ -2585,7 +2603,17 @@ export function DamageCalculatorBrowser({
               dmgData={dmgData}
               dmgErr={dmgErr}
               missingTarget={
-                targetTab === 'manual' ? (tgtElement ? null : 'element') : target ? null : 'target'
+                targetTab === 'manual'
+                  ? tgtElement
+                    ? null
+                    : 'element'
+                  : target
+                    ? null
+                    : targetId === null
+                      ? 'target'
+                      : targetsFailed
+                        ? 'failed'
+                        : 'loading'
               }
               statLabelOf={(st) =>
                 statFields.find((f) => f.key === sheetSlugOfStat(st))?.label ?? st

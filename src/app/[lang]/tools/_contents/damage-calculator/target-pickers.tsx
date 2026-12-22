@@ -578,6 +578,10 @@ const PICKER_CARD =
 export function TargetPicker({
   targets,
   modes,
+  ready,
+  failed,
+  pending,
+  onLoad,
   value,
   level,
   onPick,
@@ -586,6 +590,13 @@ export function TargetPicker({
 }: {
   targets: DcTarget[];
   modes: string[];
+  /** Les cibles arrivent à la demande (`useTargetTables`). */
+  ready: boolean;
+  failed: boolean;
+  /** Une cible est désignée, mais pas encore chargée. */
+  pending: boolean;
+  /** Demande les cibles : à l'ouverture, et sur « Réessayer ». */
+  onLoad: () => void;
   value: DcTarget | undefined;
   /** Niveau du spawn RÉSOLU — affiché à droite du nom (Sevih 27/07/2026). */
   level?: number;
@@ -701,7 +712,10 @@ export function TargetPicker({
       <div className="flex min-w-0 items-center gap-2">
         <SlotTile
           large
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            onLoad();
+            setOpen(true);
+          }}
           onClear={value ? onClear : undefined}
           clearTitle={labels.clear}
           title={value?.name ?? labels.select}
@@ -719,7 +733,7 @@ export function TargetPicker({
           </span>
         ) : (
           <span className="text-content-subtle min-w-0 text-sm wrap-break-word">
-            {labels.select}
+            {!pending ? labels.select : failed ? labels.target.loadError : labels.target.loading}
           </span>
         )}
       </div>
@@ -811,7 +825,20 @@ export function TargetPicker({
               </div>
             );
           })()}
-        {fam && !q ? (
+        {!ready ? (
+          <div role="status" className="text-content-subtle space-y-2 py-6 text-center text-sm">
+            <p>{failed ? labels.target.loadError : labels.target.loading}</p>
+            {failed && (
+              <button
+                type="button"
+                onClick={onLoad}
+                className="border-line text-content hover:bg-surface-raised cursor-pointer rounded-md border px-3 py-1.5 text-xs font-semibold"
+              >
+                {labels.target.loadRetry}
+              </button>
+            )}
+          </div>
+        ) : fam && !q ? (
           <StoryTargetBrowser
             entries={inMode}
             labels={labels}

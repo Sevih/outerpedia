@@ -27,6 +27,7 @@ import {
   EMPTY_CHAOS,
   type AllyPick,
   type ChaosPick,
+  type DcTarget,
   type Props,
   type SetPick,
 } from './contracts';
@@ -40,11 +41,13 @@ export function useScenarioState({
   sets,
   talismanMains,
   targets,
+  targetsReady,
   chaos: chaosOptions,
-}: Pick<
-  Props,
-  'chars' | 'kits' | 'weapons' | 'amulets' | 'sets' | 'talismanMains' | 'targets' | 'chaos'
->) {
+}: Pick<Props, 'chars' | 'kits' | 'weapons' | 'amulets' | 'sets' | 'talismanMains' | 'chaos'> & {
+  targets: DcTarget[];
+  /** Faux tant que les cibles ne sont pas chargées : `targets` est vide. */
+  targetsReady: boolean;
+}) {
   const [attackerId, setAttackerId] = useState<string | null>(null);
   // INDEX dans les paliers de transcendance du perso (défaut : palier max).
   const [transcend, setTranscend] = useState(0);
@@ -90,7 +93,11 @@ export function useScenarioState({
   // Cible : preset (donjon réel) OU saisie manuelle — le type de contenu se
   // DÉDUIT du preset choisi, le PvP est hors périmètre (Sevih 27/07/2026).
   const [targetTab, setTargetTab] = useState<'preset' | 'manual'>('preset');
-  const [targetId, setTargetId] = useState<string | null>(null);
+  // Id posé par un lien AVANT que les cibles soient là : gardé tel quel (l'URL
+  // aussi), puis écarté si la liste chargée ne le connaît pas.
+  const [rawTargetId, setTargetId] = useState<string | null>(null);
+  const targetId =
+    targetsReady && !targets.some((tg) => tg.id === rawTargetId) ? null : rawTargetId;
   const [spawnIdx, setSpawnIdx] = useState(0);
   // Cible MANUELLE : élément + stats défensives (mêmes champs que le preset)
   // + flag boss (conditionnels « vs boss » — les presets sont TOUS des boss).
@@ -303,7 +310,8 @@ export function useScenarioState({
       if (typeof st.kn === 'number') setKillN(Math.min(Math.max(st.kn, 0), 99));
     }
     if (st.g) setTargetTab('manual');
-    if (st.ti && targets.some((tg) => tg.id === st.ti)) {
+    // Vérifié contre la liste une fois chargée (cf. `targetId`).
+    if (typeof st.ti === 'string' && st.ti) {
       setTargetId(st.ti);
       if (typeof st.si === 'number') setSpawnIdx(Math.max(st.si, 0));
     }
@@ -606,7 +614,7 @@ export function useScenarioState({
     // restent d'un stage à l'autre, pas d'une saison à l'autre.
     setTargetId: (id: string | null) => {
       const seasonOf = (tid: string | null) => targets.find((x) => x.id === tid)?.geas;
-      if (seasonOf(id) !== seasonOf(targetId)) setGeasPicks([]);
+      if (!targetsReady || seasonOf(id) !== seasonOf(targetId)) setGeasPicks([]);
       // Le tirage du Chaos Rift est propre à chaque combat.
       if (id !== targetId) setDrawnPicks([]);
       setTargetId(id);

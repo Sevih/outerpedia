@@ -677,6 +677,9 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.back': '뒤로',
   'tools.damage-calculator.target.wave_label': '웨이브 {n}',
   'tools.damage-calculator.target.monster_count': '몬스터 {n}마리',
+  'tools.damage-calculator.target.loading': '타겟 불러오는 중…',
+  'tools.damage-calculator.target.load_error': '타겟 목록을 불러오지 못했습니다.',
+  'tools.damage-calculator.target.load_retry': '다시 시도',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': '프리셋',
   'tools.damage-calculator.target.tab.manual': '수동',

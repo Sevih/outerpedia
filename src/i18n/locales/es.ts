@@ -710,6 +710,9 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.back': 'Atrás',
   'tools.damage-calculator.target.wave_label': 'Ola {n}',
   'tools.damage-calculator.target.monster_count': '{n} monstruos',
+  'tools.damage-calculator.target.loading': 'cargando objetivos…',
+  'tools.damage-calculator.target.load_error': 'No se pudo cargar la lista de objetivos.',
+  'tools.damage-calculator.target.load_retry': 'Reintentar',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': 'Preestablecido',
   'tools.damage-calculator.target.tab.manual': 'Manual',

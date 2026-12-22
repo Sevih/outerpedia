@@ -687,6 +687,9 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.back': '戻る',
   'tools.damage-calculator.target.wave_label': 'ウェーブ {n}',
   'tools.damage-calculator.target.monster_count': 'モンスター{n}体',
+  'tools.damage-calculator.target.loading': 'ターゲットを読み込み中…',
+  'tools.damage-calculator.target.load_error': 'ターゲット一覧を読み込めませんでした。',
+  'tools.damage-calculator.target.load_retry': '再試行',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': 'プリセット',
   'tools.damage-calculator.target.tab.manual': 'マニュアル',

@@ -138,7 +138,7 @@ export function ResultTable({
   dmgData: DamageData | null;
   dmgErr: string | null;
   /** Pourquoi il n'y a pas de cible (le rapport reste vide sinon sans un mot). */
-  missingTarget: 'element' | 'target' | null;
+  missingTarget: 'element' | 'target' | 'loading' | 'failed' | null;
   /** Libellé d'une stat `ST_*` (DoT sans tick faute de sa stat). */
   statLabelOf: (st: string) => string;
   labels: Props['labels'];
@@ -157,8 +157,19 @@ export function ResultTable({
       )}
 
       {attacker && missingTarget && (
-        <p className="text-warn text-3xs text-center">
-          {missingTarget === 'element' ? L.report.needElement : L.report.needTarget}
+        <p
+          className={`text-3xs text-center ${
+            missingTarget === 'loading' ? 'text-content-subtle' : 'text-warn'
+          }`}
+        >
+          {
+            {
+              element: L.report.needElement,
+              target: L.report.needTarget,
+              loading: L.target.loading,
+              failed: L.target.loadError,
+            }[missingTarget]
+          }
         </p>
       )}
 

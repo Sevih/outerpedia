@@ -707,6 +707,9 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.back': 'Retour',
   'tools.damage-calculator.target.wave_label': 'Vague {n}',
   'tools.damage-calculator.target.monster_count': '{n} monstres',
+  'tools.damage-calculator.target.loading': 'chargement des cibles…',
+  'tools.damage-calculator.target.load_error': 'Impossible de charger la liste des cibles.',
+  'tools.damage-calculator.target.load_retry': 'Réessayer',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': 'Préréglage',
   'tools.damage-calculator.target.tab.manual': 'Manuel',

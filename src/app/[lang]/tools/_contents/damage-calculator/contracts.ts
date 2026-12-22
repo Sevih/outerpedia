@@ -431,6 +431,10 @@ export interface DcLabels {
     /** Titre et note des effets tirés au sort (Chaos Rift). */
     drawnBuffs: string;
     drawnBuffsNote: string;
+    /** Liste des cibles : en chargement, en échec, nouvel essai. */
+    loading: string;
+    loadError: string;
+    loadRetry: string;
     /** Titre du sélecteur des paliers du Chaos Rift (cf. `DcTarget.tiered`). */
     tier: string;
     /** Titre du sélecteur d'une ligne de TOUR (un monstre, ses étages). */
@@ -577,6 +581,19 @@ export interface DcLabels {
   };
 }
 
+/** Cibles et ce qu'elles référencent (`/api/damage-targets/:lang`). */
+export interface DcTargetTables {
+  targets: DcTarget[];
+  /** Listes d'options de rang (ids de buffs), indexées par `DcSpawn.opts`. */
+  rankOptions: string[][];
+  /** Texte localisé de chaque EX Buff, par option (`DcSpawn.ex`). */
+  exBuffLabels: Record<string, string>;
+  /** Geas de Guild Raid par saison (`DcTarget.geas`). */
+  geas: Record<string, DcGeas[]>;
+  /** Pool d'effets de boss du Chaos Rift (`DcTarget.drawn`). */
+  drawnBuffs: DcDrawnBuff[];
+}
+
 export interface Props {
   chars: DcChar[];
   kits: Record<string, DcSkillRow[]>;
@@ -585,7 +602,6 @@ export interface Props {
   sets: DcSet[];
   talismans: DcTalisman[];
   ees: Record<string, DcEE>;
-  targets: DcTarget[];
   statFields: DcStatField[];
   /** Stats défensives de la CIBLE (affichage preset + saisie manuelle). */
   targetStatFields: DcStatField[];
@@ -620,14 +636,6 @@ export interface Props {
    *  dictionnaires complets, tout le reste vient pré-localisé du wrapper). */
   lang: Lang;
   labels: DcLabels;
-  /** Listes d'options de rang (ids de buffs), indexées par `DcSpawn.opts`. */
-  rankOptions: string[][];
-  /** Texte localisé de chaque EX Buff, par option (`DcSpawn.ex`). */
-  exBuffLabels: Record<string, string>;
-  /** Geas de Guild Raid par saison (`DcTarget.geas`). */
-  geas: Record<string, DcGeas[]>;
-  /** Pool d'effets de boss du Chaos Rift (`DcTarget.drawn`). */
-  drawnBuffs: DcDrawnBuff[];
   chaos: DcChaos;
 }
 

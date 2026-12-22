@@ -5,34 +5,20 @@
  */
 import { isValidElement, type ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
-import type { DcChar, DcGeas, DcTarget } from './contracts';
+import type { DcChar } from './contracts';
 import DamageCalculator from './index';
+import { buildTargetTables } from './target-tables';
 
-interface PageProps {
-  targets: DcTarget[];
-  chars: DcChar[];
-  geas: Record<string, DcGeas[]>;
-}
-
-/** Props du composant client : le seul élément qui reçoit `targets`. */
-function propsOf(node: ReactNode): PageProps | undefined {
-  if (Array.isArray(node)) {
-    for (const n of node) {
-      const hit = propsOf(n);
-      if (hit) return hit;
-    }
-    return undefined;
-  }
-  if (!isValidElement(node)) return undefined;
-  const props = node.props as Partial<PageProps> & { children?: ReactNode };
-  return props.targets ? (props as PageProps) : propsOf(props.children);
+/** Persos que la page envoie au composant client. */
+function charsOf(node: ReactNode): DcChar[] {
+  return isValidElement(node) ? (node.props as { chars: DcChar[] }).chars : [];
 }
 
 describe('passifs de boss : étiquettes lisibles', () => {
   it.each(['en', 'jp'] as const)(
     '%s : aucun identifiant brut',
     async (lang) => {
-      const { targets } = propsOf(await DamageCalculator({ lang }))!;
+      const { targets } = await buildTargetTables(lang);
       const passives = targets.flatMap((t) => t.passives ?? []);
       expect(passives.length).toBeGreaterThan(100);
       const raw = passives
@@ -50,7 +36,8 @@ describe('geas de Guild Raid', () => {
   it.each(['en', 'jp'] as const)(
     '%s : textes lisibles, cinq saisons, boss principal seulement',
     async (lang) => {
-      const { targets, chars, geas } = propsOf(await DamageCalculator({ lang }))!;
+      const { targets, geas } = await buildTargetTables(lang);
+      const chars = charsOf(await DamageCalculator({ lang }));
       expect(Object.keys(geas)).toEqual(['1', '2', '3', '4', '5']);
       const modes = new Set(targets.filter((t) => t.geas).map((t) => t.modeSlug));
       expect([...modes]).toEqual(['guild_raid_main_boss']);

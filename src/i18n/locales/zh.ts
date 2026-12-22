@@ -665,6 +665,9 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.back': '返回',
   'tools.damage-calculator.target.wave_label': '波次 {n}',
   'tools.damage-calculator.target.monster_count': '{n} 个怪物',
+  'tools.damage-calculator.target.loading': '正在加载目标…',
+  'tools.damage-calculator.target.load_error': '无法加载目标列表。',
+  'tools.damage-calculator.target.load_retry': '重试',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': '游戏内选择',
   'tools.damage-calculator.target.tab.manual': '手动设置',

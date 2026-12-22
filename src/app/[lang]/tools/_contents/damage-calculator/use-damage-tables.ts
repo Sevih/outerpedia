@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 import { type DamageData } from '@/lib/damage/inputs';
 import { ownStatsOf } from '@/lib/damage/scenario';
 import { loadDamageTables } from '@/lib/data/damage-tables';
-import type { Props } from './contracts';
+import type { DcTargetTables, Props } from './contracts';
 
 export function useDamageTables({
   attackerId,
@@ -27,21 +27,11 @@ export function useDamageTables({
   rankOptions,
   geas,
   drawnBuffs,
-}: Pick<
-  Props,
-  | 'chars'
-  | 'weapons'
-  | 'amulets'
-  | 'talismans'
-  | 'talismanMains'
-  | 'targets'
-  | 'rankOptions'
-  | 'geas'
-  | 'drawnBuffs'
-> & {
-  attackerId: string | null;
-  devMode: boolean;
-}) {
+}: Pick<Props, 'chars' | 'weapons' | 'amulets' | 'talismans' | 'talismanMains'> &
+  Pick<DcTargetTables, 'targets' | 'rankOptions' | 'geas' | 'drawnBuffs'> & {
+    attackerId: string | null;
+    devMode: boolean;
+  }) {
   const [dmgData, setDmgData] = useState<DamageData | null>(null);
   const [dmgErr, setDmgErr] = useState<string | null>(null);
   const dmgLoading = useRef(false);
