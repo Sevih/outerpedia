@@ -97,6 +97,7 @@ function readStamp(): Stamp {
   }
 }
 
+/** `undefined` retire la cible (JSON.stringify l'omet). */
 function writeStamp(patch: Stamp): void {
   mkdirSync(EXTRACTED, { recursive: true });
   writeFileSync(STAMP, JSON.stringify({ ...readStamp(), ...patch }, null, 2) + '\n');
@@ -107,7 +108,7 @@ function writeStamp(patch: Stamp): void {
  * neuf (sauf `force` ou sortie absente) → AssetStudio sur le dossier lié →
  * empreinte notée (APRÈS succès : une passe plantée se rejoue d'elle-même).
  */
-function runTarget(key: keyof typeof TARGETS, force: boolean, extraArgs: string[]): void {
+export function runTarget(key: keyof typeof TARGETS, force: boolean, extraArgs: string[]): void {
   const t = TARGETS[key];
   const bundles = bundlesFor(readManifest(), t);
   const sig = bundlesSignature(bundles);
@@ -126,7 +127,9 @@ function runTarget(key: keyof typeof TARGETS, force: boolean, extraArgs: string[
   // l'extraction n'en produit que 13 175 — l'union exacte du périmé et du frais
   // (13 735 + 13 175 − 12 652 communs). Dedans, 28 `T_FX_*` que le filtre exclut
   // pourtant, et des doublons aux pathID d'avant le dernier patch du jeu.
-  // L'empreinte n'étant écrite qu'APRÈS succès, une passe interrompue se rejoue.
+  // L'empreinte est RETIRÉE avant, écrite après succès : avec `--force`, celle du
+  // passage précédent est identique et ferait sauter une sortie restée partielle.
+  writeStamp({ [key]: undefined });
   rmTree(t.out);
   mkdirSync(t.out, { recursive: true });
   const input = stageBundles(key, bundles);

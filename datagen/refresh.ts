@@ -55,9 +55,10 @@ const filesDir = (): string => gamedata('files');
 // n'est écrit qu'APRÈS un succès, un extract planté en cours laisse la signature
 // désynchronisée → le run suivant se répare tout seul (sans avoir à `--force`).
 const stampPath = (): string => gamedata('.refresh-stamp');
-// Progression DANS la chaîne, réécrite après chaque étape et effacée au succès
-// complet — c'est ce qui permet de reprendre après un échec au lieu de tout
-// rejouer (cf. `resumeDecision`). Complète le stamp, ne le remplace pas.
+// Progression DANS la chaîne : posée dès qu'il y a de quoi régénérer, réécrite
+// après chaque étape, effacée au succès complet. Elle permet de reprendre après un
+// échec au lieu de tout rejouer (cf. `resumeDecision`), et sa seule PRÉSENCE dit
+// que la dernière chaîne n'a pas fini (cf. `regenDecision`).
 const checkpointPath = (): string => gamedata('.refresh-checkpoint.json');
 // Empreinte du dernier `datagen:dump` (Steam) / `datagen:dump-android` : porte la version
 // du jeu dont sortent dump.cs et les listings (ASM ou C#) committés.
@@ -588,6 +589,46 @@ const readCheckpoint = (): Checkpoint | null => {
   }
 };
 
+const writeCheckpoint = (c: Checkpoint): void =>
+  writeFileSync(checkpointPath(), `${JSON.stringify(c, null, 2)}\n`);
+
+/**
+ * Pose le marqueur « chaîne en cours » avant qu'une étape puisse échouer. Un
+ * checkpoint déjà là est gardé : il dit la même chose, avec la progression.
+ */
+export function markUnfinished(): void {
+  if (!existsSync(checkpointPath())) writeCheckpoint({ key: '', done: [] });
+}
+
+/** La dernière chaîne s'est-elle arrêtée avant la fin ? */
+export const isUnfinished = (): boolean => existsSync(checkpointPath());
+
+/**
+ * Déroule la chaîne en gravant sa progression, checkpoint posé AVANT la première
+ * étape. Au succès, écrit le stamp PUIS retire le checkpoint : interrompue entre
+ * les deux, la chaîne se rejoue, elle ne se croit pas à jour.
+ */
+export function runChain(o: {
+  steps: Step[];
+  key: string;
+  done: string[];
+  signature: string;
+  run: (s: Step) => void;
+}): void {
+  const doneKeys = new Set(o.done);
+  writeCheckpoint({ key: o.key, done: [...doneKeys] });
+  for (const s of o.steps) {
+    if (doneKeys.has(stepKey(s))) continue;
+    // Écrit APRÈS l'étape : une exception sort d'ici en laissant gravé exactement
+    // ce qui a réussi, et rien de plus.
+    o.run(s);
+    doneKeys.add(stepKey(s));
+    writeCheckpoint({ key: o.key, done: [...doneKeys] });
+  }
+  writeFileSync(stampPath(), o.signature);
+  rmSync(checkpointPath(), { force: true });
+}
+
 const readStamp = (): string | null => {
   try {
     return readFileSync(stampPath(), 'utf8').trim();
@@ -610,14 +651,14 @@ const readStamp = (): string | null => {
  * MÊMES SOURCES, on reprend où ça a cassé. Toute autre situation le jette :
  *   - `--force` = « rejoue tout », il serait contradictoire de l'honorer ;
  *   - clé différente = le monde a bougé entre l'échec et la reprise.
- * L'auto-réparation par le stamp reste donc intacte : ce fichier est purement
- * additif, l'ignorer ramène au comportement d'avant.
+ * Un checkpoint VIDE (chaîne marquée en cours, aucune étape finie) n'a rien à
+ * reprendre ni à annoncer.
  */
 export function resumeDecision(i: { force: boolean; key: string; checkpoint: Checkpoint | null }): {
   done: string[];
   discarded: 'force' | 'stale' | null;
 } {
-  if (!i.checkpoint) return { done: [], discarded: null };
+  if (!i.checkpoint?.done.length) return { done: [], discarded: null };
   if (i.force) return { done: [], discarded: 'force' };
   if (i.checkpoint.key !== i.key) return { done: [], discarded: 'stale' };
   return { done: i.checkpoint.done, discarded: null };
@@ -627,8 +668,10 @@ export function resumeDecision(i: { force: boolean; key: string; checkpoint: Che
  * Décision PURE de (re)génération — isolée du flux à effets de bord pour être
  * testable (cf. refresh.test). On régénère si `.gamedata/files` est là ET
  * (`--force`, OU le pull a ramené du neuf, OU la signature des entrées diffère
- * du dernier build réussi = auto-réparation). Un 1er run (`prevSig === null`)
- * n'est PAS « stale » : la baseline s'amorce sans régénérer.
+ * du dernier build réussi = auto-réparation, OU la dernière chaîne n'est pas
+ * allée au bout : un `--force` qui casse sur des entrées inchangées, ou un premier
+ * run qui casse avant tout stamp, laissait sinon croire la donnée à jour).
+ * Un 1er run (`prevSig === null`) n'est PAS « stale » : la baseline s'amorce sans régénérer.
  */
 export function regenDecision(i: {
   hasGamedata: boolean;
@@ -636,9 +679,11 @@ export function regenDecision(i: {
   changed: boolean;
   prevSig: string | null;
   currentSig: string;
+  /** Un checkpoint est resté : la dernière chaîne a échoué ou a été coupée. */
+  unfinished: boolean;
 }): { doGen: boolean; staleByStamp: boolean } {
   const staleByStamp = i.hasGamedata && i.prevSig !== null && i.prevSig !== i.currentSig;
-  const doGen = i.hasGamedata && (i.force || i.changed || staleByStamp);
+  const doGen = i.hasGamedata && (i.force || i.changed || staleByStamp || i.unfinished);
   return { doGen, staleByStamp };
 }
 
@@ -720,6 +765,10 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
     changed = (await source.pull({ allowOlder, allowIncomplete })).changed;
   }
 
+  // Du neuf est arrivé : à partir d'ici, tout arrêt (le dump compris) doit laisser
+  // une chaîne à refaire.
+  if (changed) markUnfinished();
+
   // 1bis) Le binaire a-t-il changé ? Si oui, re-dumper AVANT de générer : les
   // générateurs lisent dump.cs (ASSET_TYPE), et les listings que citent les
   // specs damage en sortent aussi (`dump-steam.ts` enchaîne `extract-cs.ts`).
@@ -756,14 +805,17 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
     changed,
     prevSig,
     currentSig,
+    unfinished: isUnfinished(),
   });
 
   if (doGen) {
-    if (!changed && (force || staleByStamp)) {
+    if (!changed) {
       console.log(
         force
           ? '\n⚙  --force : re-génération malgré un local à jour.'
-          : '\n⚙  signature des entrées ≠ dernier build → re-génération (auto-réparation).',
+          : staleByStamp
+            ? '\n⚙  signature des entrées ≠ dernier build → re-génération (auto-réparation).'
+            : '\n⚙  la dernière chaîne n’est pas allée au bout → re-génération.',
       );
     }
     // Le pré-vol n'avait pas lieu d'être au démarrage (`.gamedata` absent) mais
@@ -780,27 +832,18 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
           ? '⚙  --force : reprise ignorée, chaîne complète.'
           : '⚙  reprise abandonnée : entrées ou sources modifiées depuis — chaîne complète.',
       );
-    const doneKeys = new Set(done);
-    if (doneKeys.size)
+    if (done.length)
       console.log(
-        `⏭  reprise après échec : ${doneKeys.size} étape(s) déjà réussie(s) sautée(s) ` +
-          `— ${[...doneKeys].join(', ')}.\n   Pour tout rejouer : --force.`,
+        `⏭  reprise après échec : ${done.length} étape(s) déjà réussie(s) sautée(s) ` +
+          `— ${done.join(', ')}.\n   Pour tout rejouer : --force.`,
       );
-
-    for (const s of steps) {
-      if (doneKeys.has(stepKey(s))) continue;
-      // Le checkpoint est écrit APRÈS l'étape : une exception nous sort d'ici en
-      // laissant gravé exactement ce qui a réussi, et rien de plus.
-      runStep(s, pyMissing.get(s.id));
-      doneKeys.add(stepKey(s));
-      writeFileSync(checkpointPath(), `${JSON.stringify({ key, done: [...doneKeys] }, null, 2)}\n`);
-    }
-
-    // Succès de toute la chaîne : on grave le stamp (une exception plus haut nous
-    // aurait fait sortir avant → stamp inchangé → réparation au prochain run) et
-    // on jette le checkpoint, qui n'a plus rien à reprendre.
-    writeFileSync(stampPath(), currentSig);
-    rmSync(checkpointPath(), { force: true });
+    runChain({
+      steps,
+      key,
+      done,
+      signature: currentSig,
+      run: (s) => runStep(s, pyMissing.get(s.id)),
+    });
   } else {
     console.log('\n✓ Donnée à jour — génération sautée.');
     // Amorçage silencieux : 1er run sans stamp mais donnée committée réputée à

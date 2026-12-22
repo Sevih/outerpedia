@@ -6,21 +6,34 @@
  * effets de bord (execFileSync, pull) — non testable sans le jeu, et sa sortie
  * (data/generated) est déjà couverte par les invariants des générateurs.
  *
- * Tourne SANS `.gamedata` : aucune de ces fonctions ne touche fs ni tables.
+ * Tourne SANS `.gamedata` : seule `runChain` écrit, dans une racine temporaire.
  */
-import { describe, expect, it } from 'vitest';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   cliOptions,
   dumpDecision,
   genSteps,
+  isUnfinished,
+  markUnfinished,
   preflightPython,
   regenDecision,
   resumeDecision,
+  runChain,
   stepKey,
 } from './refresh';
 import { WIKI_EXTRACTED, WIKI_GENERATED, wikiDirOf } from './damage/skill-descs';
 
-const base = { hasGamedata: true, force: false, changed: false, prevSig: 'A', currentSig: 'A' };
+const base = {
+  hasGamedata: true,
+  force: false,
+  changed: false,
+  prevSig: 'A',
+  currentSig: 'A',
+  unfinished: false,
+};
 
 describe('regenDecision — gating de la chaîne extract→build', () => {
   it('pas de .gamedata → jamais de génération (même --force / changed)', () => {
@@ -53,6 +66,65 @@ describe('regenDecision — gating de la chaîne extract→build', () => {
       doGen: false,
       staleByStamp: false,
     });
+  });
+});
+
+describe('chaîne inachevée — jamais déclarée « à jour »', () => {
+  let root: string;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'refresh-'));
+    vi.stubEnv('GAMEDATA_ROOT', root);
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    rmSync(root, { recursive: true, force: true });
+  });
+  const steps = ['extract', 'build', 'promote'].map((id) => ({ id, label: id, file: id }));
+  const chain = (breaksAt?: string, done: string[] = []) => {
+    const ran: string[] = [];
+    const go = () =>
+      runChain({
+        steps,
+        key: 'K',
+        done,
+        signature: 'A',
+        run: (s) => {
+          if (s.id === breaksAt) throw new Error(`${s.id} KO`);
+          ran.push(s.id);
+        },
+      });
+    return { ran, go };
+  };
+  const relaunch = (prevSig: string | null) =>
+    regenDecision({ ...base, prevSig, unfinished: isUnfinished() }).doGen;
+
+  it('--force qui casse sur des entrées inchangées : la relance simple régénère', () => {
+    writeFileSync(join(root, '.refresh-stamp'), 'A');
+    expect(chain('build').go).toThrow('build KO');
+    expect(relaunch('A')).toBe(true);
+  });
+
+  it('premier run qui casse dès la première étape, sans stamp : idem', () => {
+    expect(chain('extract').go).toThrow('extract KO');
+    expect(existsSync(join(root, '.refresh-stamp'))).toBe(false);
+    expect(relaunch(null)).toBe(true);
+  });
+
+  it('arrêt entre le pull et la chaîne (dump KO) : idem, sans perdre une progression', () => {
+    markUnfinished();
+    expect(relaunch(null)).toBe(true);
+    expect(chain('promote').go).toThrow('promote KO');
+    markUnfinished();
+    const cp = JSON.parse(readFileSync(join(root, '.refresh-checkpoint.json'), 'utf8'));
+    expect(cp).toEqual({ key: 'K', done: ['extract', 'build'] });
+  });
+
+  it('reprise menée au bout : seules les étapes restantes, stamp gravé, plus de marqueur', () => {
+    const c = chain(undefined, ['extract']);
+    c.go();
+    expect(c.ran).toEqual(['build', 'promote']);
+    expect(readFileSync(join(root, '.refresh-stamp'), 'utf8')).toBe('A');
+    expect(relaunch('A')).toBe(false);
   });
 });
 
