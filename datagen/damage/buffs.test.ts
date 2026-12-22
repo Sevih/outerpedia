@@ -24,10 +24,10 @@ describe('tooltipGroupsOf', () => {
 });
 
 describe.skipIf(!HAS_TABLES)('tooltipGroupsOf — tables du jeu', () => {
-  it('82 groupes sur 196, témoins de Heatwave Cop Delta et des boss DS', () => {
+  it('82 groupes sur 197, témoins de Heatwave Cop Delta et des boss DS', () => {
     const rows = loadTable('ToolTipGroupTemplet');
     const groups = tooltipGroupsOf(rows);
-    expect(rows.length).toBe(196);
+    expect(rows.length).toBe(197);
     expect(Object.keys(groups).length).toBe(82);
     expect(groups['2300121']).toEqual([2100121, 2100097]);
     expect(groups['1']).toEqual([1, 1001]);

@@ -146,34 +146,31 @@ function checkChaosRift(c: ChaosRiftFile): void {
 }
 
 /**
- * ÉCARTS CONNUS des tables du jeu (revue R-004) : texte et buff ne disent pas
- * la même chose. Figés ici : si le jeu corrige l'un ou l'autre, ce test casse
- * et l'en-tête de `chaos-rift.ts` (et la fiche datagen) sont à revoir.
+ * Effets de boss 3, 4 et 5 : texte et buff se contredisaient dans les tables
+ * (revue R-004) ; le patch du 22/12/2026 (1.11.902) les a accordés. Figé ici
+ * pour qu'un retour de l'écart se voie.
  */
-function checkKnownMismatches(c: ChaosRiftFile): void {
+function checkTextMatchesBuff(c: ChaosRiftFile): void {
   const byId = new Map(c.bossBuffs.map((b) => [b.id, b]));
   const eff = (id: string) => {
     const b = byId.get(id)!;
     return { buff: b.buff, text: b.desc.en, ...c.buffs[b.buff] };
   };
-  // 3 : texte « Damage Dealt », buff de réduction de dégâts.
   expect(eff('3')).toMatchObject({
     buff: 'chaos_random_dmg_reduce',
     stat: 'dmg_reduce',
     value: 500,
   });
-  expect(eff('3').text).toMatch(/^Boss Damage Dealt .*\+50%/);
-  // 4 : texte « Damage Reduction », buff de bonus de dégâts.
+  expect(eff('3').text).toMatch(/^Boss Damage Reduction .*\+50%/);
   expect(eff('4')).toMatchObject({ buff: 'chaos_random_dmg_up', stat: 'damage_boost', value: 500 });
-  expect(eff('4').text).toMatch(/^Boss Damage Reduction .*\+50%/);
-  // 5 : texte « +10% », buff à 50 ‰ (+5 %).
+  expect(eff('4').text).toMatch(/^Boss Damage Dealt .*\+50%/);
   expect(eff('5')).toMatchObject({
     buff: 'chaos_random_speed_up',
     stat: 'speed',
     value: 50,
     display: '+5%',
   });
-  expect(eff('5').text).toMatch(/^Boss Speed .*\+10%/);
+  expect(eff('5').text).toMatch(/^Boss Speed .*\+5%/);
 }
 
 function checkVeryHard(v: VeryHardFile): void {
@@ -208,8 +205,8 @@ describe.skipIf(!HAS_TABLES)('chaos-rift — rejoint aux tables du jeu', () => {
 
   it('forme et jointures', () => checkChaosRift(c));
 
-  it('écarts connus texte / buff des effets de boss 3, 4 et 5 (R-004)', () =>
-    checkKnownMismatches(c));
+  it('texte et buff des effets de boss 3, 4 et 5 concordent (R-004)', () =>
+    checkTextMatchesBuff(c));
 
   it('structure du client : 50 groupes par mode, vagues à 2, 2 et 1 choix', () => {
     expect(c.modes.normal.pool).toHaveLength(50);
@@ -246,16 +243,16 @@ describe.skipIf(!HAS_TABLES)('chaos-rift — rejoint aux tables du jeu', () => {
   it('tiers : adv et buffs du tier 10 tels que la table les donne', () => {
     const t10 = c.tiers[9];
     expect(t10).toMatchObject({ tier: 10, monsterLevel: 210, rewardRatio: 1500 });
-    expect(t10.adv).toEqual({ atk: 200, def: 50, hp: 400, spd: 100 });
+    expect(t10.adv).toEqual({ atk: 200, def: 50, hp: 80, spd: 80 });
     expect(c.buffs['chaos_lift_dmg_up_10']).toMatchObject({ stat: 'damage_boost', value: 4000 });
     expect(c.buffs['chaos_lift_resist_up10']).toMatchObject({
       stat: 'buff_resist',
-      display: '+20%',
+      display: '+19%',
     });
   });
 
-  it('15 effets de boss, règles d’entrée et des Depths', () => {
-    expect(c.bossBuffs).toHaveLength(15);
+  it('12 effets de boss, règles d’entrée et des Depths', () => {
+    expect(c.bossBuffs).toHaveLength(12);
     expect(c.rules).toMatchObject({
       reset: 'daily',
       dailyEntries: 1,
@@ -312,8 +309,8 @@ const readGenerated = <T>(f: string): T => JSON.parse(readFileSync(generated(f),
 
 describe.skipIf(!existsSync(generated('chaos-rift.json')))('chaos-rift.json committé', () => {
   it('forme et jointures', () => checkChaosRift(readGenerated<ChaosRiftFile>('chaos-rift.json')));
-  it('écarts connus des effets de boss (R-004)', () =>
-    checkKnownMismatches(readGenerated<ChaosRiftFile>('chaos-rift.json')));
+  it('texte et buff des effets de boss concordent (R-004)', () =>
+    checkTextMatchesBuff(readGenerated<ChaosRiftFile>('chaos-rift.json')));
 
   it('chaque donjon chaos_rift porte un palier par tier, égal à tiers[] (niveau, adv)', () => {
     const c = readGenerated<ChaosRiftFile>('chaos-rift.json');

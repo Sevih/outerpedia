@@ -32,13 +32,10 @@
  * `ChaosClearStaticReward` et `ChaosClearStaticRewardCount`. `LevelSelectCount`
  * ne sort pas : rien n'en établit le sens (revue R-005, 10/12/2026).
  *
- * ÉCARTS CONNUS DES TABLES DU JEU (revue R-004, 10/12/2026), sortis tels quels
- * et figés par `chaos-rift.test.ts` pour qu'une correction du jeu se voie :
- * effet de boss 3 = texte « Boss Damage Dealt +50% » mais buff
- * `chaos_random_dmg_reduce` (DMG Reduction +500 ‰) ; effet 4 = texte « Boss
- * Damage Reduction +50% » mais buff `chaos_random_dmg_up` (Damage Boost
- * +500 ‰) ; effet 5 = texte « Boss Speed +10% » mais buff
- * `chaos_random_speed_up` à 50 ‰ (+5 %). À constater en jeu par sevih.
+ * Effets de boss 3, 4 et 5 : texte et buff se contredisaient en 1.4.23 (revue
+ * R-004, 10/12/2026). Le patch du 22/12/2026 (1.4.24, tables 1.11.902) les a
+ * accordés et a retiré trois effets de la liste (12 au lieu de 15) ;
+ * `chaos-rift.test.ts` fige l'accord.
  *
  * Restrictions d'équipe (`dungeons[id].restrictions`) : dans les tables, comme
  * pour les tours (`towers.ts`) : `DungeonPVEGroupTemplet.TeamConditionGroupID`
