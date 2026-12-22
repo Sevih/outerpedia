@@ -5,16 +5,16 @@
     "type": "guide",
     "title": {
       "en": "S1 Very Hard 10-5 : Stella",
-      "jp": "S1 超難関 10-5：ステラ",
-      "kr": "S1 매우 어려움 10-5 : 스텔라",
+      "jp": "S1 ベリーハード 10-5：ステラ",
+      "kr": "S1 베리 하드 10-5 : 스텔라",
       "zh": "S1 极难 10-5：斯黛拉",
       "fr": "S1 Très difficile 10-5 : Stella",
       "es": "S1 Muy difícil 10-5: Stella"
     },
     "content": {
       "en": ["New Adventure guide for S1 Very Hard 10-5 : Stella."],
-      "jp": ["S1「Very Hard」10-5の新しいアドベンチャーガイド：ステラ。"],
-      "kr": ["S1 ‘매우 어려움’ 10-5 구간의 새로운 어드벤처 가이드: 스텔라."],
+      "jp": ["S1「ベリーハード」10-5の新しいアドベンチャーガイド：ステラ。"],
+      "kr": ["S1 ‘베리 하드’ 10-5 구간의 새로운 어드벤처 가이드: 스텔라."],
       "zh": ["S1 极难 10-5 的新冒险指南：斯黛拉。"],
       "fr": ["Nouveau guide d'aventure pour S1 Très difficile 10-5 : Stella."],
       "es": ["Nueva guía de aventura para S1 Muy difícil 10-5: Stella."]
@@ -30,16 +30,16 @@
     "type": "guide",
     "title": {
       "en": "Very Hard: 7-5 to 9-5",
-      "jp": "「非常に難しい」：7-5～9-5",
-      "kr": "매우 어려움: 7-5 ~ 9-5",
+      "jp": "ベリーハード：7-5～9-5",
+      "kr": "베리 하드: 7-5 ~ 9-5",
       "zh": "极难：7-5 至 9-5",
       "fr": "Très difficile : 7-5 à 9-5",
       "es": "Muy difícil: de 7-5 a 9-5"
     },
     "content": {
       "en": ["New Very Hard guides for Origin Story Season 1: 7-5 to 9-5."],
-      "jp": ["『Origin Story』シーズン1の「Very Hard」モードの新たな攻略ガイド：7-5～9-5。"],
-      "kr": ["‘오리진 스토리’ 시즌 1의 새로운 ‘매우 어려움’ 난이도 공략: 7-5부터 9-5까지."],
+      "jp": ["『Origin Story』シーズン1の「ベリーハード」モードの新たな攻略ガイド：7-5～9-5。"],
+      "kr": ["‘오리진 스토리’ 시즌 1의 새로운 ‘베리 하드’ 난이도 공략: 7-5부터 9-5까지."],
       "zh": ["《起源故事》第一季全新“极难”难度攻略：7-5 至 9-5。"],
       "fr": [
         "Nouveaux guides « Très difficile » pour la saison 1 d'Origin Story : du niveau 7-5 au niveau 9-5."
