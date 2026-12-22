@@ -26,6 +26,7 @@ import {
   type DiffBuckets,
   type TargetReview,
 } from '@/lib/admin/review-store';
+import { guideMetaPaths } from '@/lib/admin/guide-metas';
 import { actionableDiff } from '@/lib/admin/monster-review';
 import { collectTagOccurrences } from '@/lib/admin/tag-control';
 
@@ -117,9 +118,10 @@ const NOT_INPUTS: ReadonlySet<string> = new Set(['data/curated/coupons.json']);
  * lecture : ~300 fichiers, toutes les tables parsées comprises, en moins d'une
  * milliseconde. Un fichier ajouté ou retiré change la liste, donc l'empreinte.
  *
- * Deux entrées n'y sont PAS, comme dans les caches du moteur : le pool d'images
- * extraites (7 000 dossiers — un refresh qui le change réécrit aussi les tables)
- * et les `meta.json` des guides, que `siteMonsterIds` ne stampe pas non plus.
+ * Les `meta.json` des guides y sont (`guideMetaPaths`) : leur `bossId` fait
+ * entrer un monstre dans le périmètre du site. Une entrée n'y est PAS, comme
+ * dans les caches du moteur : le pool d'images extraites (7 000 dossiers — un
+ * refresh qui le change réécrit aussi les tables).
  */
 function inputsStamp(): { stamp: string; newest: number } {
   const cwd = process.cwd();
@@ -133,6 +135,7 @@ function inputsStamp(): { stamp: string; newest: number } {
     }
   }
   for (const t of listTableNames()) paths.push(tablePath(t));
+  paths.push(...guideMetaPaths());
 
   let newest = 0;
   const stamp = paths

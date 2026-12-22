@@ -5,7 +5,7 @@
  * `fresh*` = extraction fraîche en mémoire ; `committed*` = data/generated
  * du disque (`{}` si pas encore intégré — le domaine est jeune).
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { buildMonsters, type Monster } from '@datagen/extractor/specs/monster';
 import {
@@ -23,6 +23,7 @@ import { loadTextIndex, resolveText } from '@datagen/lib/text';
 import type { Skill } from '@datagen/generators/skills';
 import { statAbbr } from '@/lib/stats';
 import { listGuides } from '@/lib/data/guides';
+import { guideMetaPaths } from './guide-metas';
 
 export type { DungeonRef, EncountersData, Monster, Skill };
 
@@ -57,6 +58,12 @@ export function committedMonsterSkills(): Record<string, Skill> {
 export function committedEncounters(): Record<string, DungeonRef> {
   return readGenerated<Record<string, DungeonRef>>('encounters.json') ?? {};
 }
+
+/** `chemin:mtime` de chacun : un guide ajouté, retiré ou modifié change l'empreinte. */
+const guidesStamp = (): string =>
+  guideMetaPaths()
+    .map((p) => `${p}:${statSync(p, { throwIfNoEntry: false })?.mtimeMs ?? 'absent'}`)
+    .join('|');
 
 let siteIdsCache: { stamp: string; ids: Set<string> } | undefined;
 
@@ -93,10 +100,9 @@ export function siteMonsterIds(): Set<string> {
   // Cache stampé (même régime mtime que le reste — cf. TODO « caches périmés »
   // 17/07) : l'ensemble dérive des tables .gamedata (un refresh les réécrit
   // toutes → sentinelle TextSystem) ET du curé équipement (boss d'obtention,
-  // éditable via l'admin → fileStamp). Recalcul quand l'un des deux bouge.
-  // Les `meta.bossId` des guides ne sont PAS stampés : ce sont des fichiers de
-  // `src/` — les toucher recompile le dev server, ce qui vide ce cache module.
-  const stamp = `${tablesStamp(['TextSystem'])}|${fileStamp('data/curated/equipment.json')}`;
+  // éditable via l'admin → fileStamp) ET des guides (`meta.bossId`). Recalcul
+  // quand l'un des trois bouge.
+  const stamp = `${tablesStamp(['TextSystem'])}|${fileStamp('data/curated/equipment.json')}|${guidesStamp()}`;
   if (siteIdsCache && siteIdsCache.stamp === stamp) return siteIdsCache.ids;
   const ids = new Set<string>();
   const dungeons = new Set<string>();

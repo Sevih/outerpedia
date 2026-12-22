@@ -50,7 +50,8 @@ const EQUIPMENT = 'data/generated/equipment/weapon.json';
 const CURATED = 'data/curated/items.json';
 const TABLE = '.gamedata/parsed/TextSystem.json';
 const EFFECT_ICONS = 'data/editorial/effect-icons.json';
-const INPUTS = [COMMITTED, EQUIPMENT, CURATED, TABLE, EFFECT_ICONS];
+const GUIDE = 'src/app/[lang]/guides/_contents/world-boss/essai/meta.json';
+const INPUTS = [COMMITTED, EQUIPMENT, CURATED, TABLE, EFFECT_ICONS, GUIDE];
 
 const buckets = (over: Partial<DiffBuckets> = {}): DiffBuckets => ({
   new: 0,
