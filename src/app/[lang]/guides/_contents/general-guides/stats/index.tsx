@@ -604,6 +604,7 @@ export default async function StatsGuide({ lang }: { lang: Lang }) {
           <p>{P(LABELS.ms_p1)}</p>
           {bullets([
             P(LABELS.ms_base),
+            P(LABELS.ms_gift),
             P(LABELS.ms_gear),
             P(LABELS.ms_set),
             P(LABELS.ms_transcend),
