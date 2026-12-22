@@ -42,6 +42,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { portraitFxRecap } from './assets/portrait-fx-report';
+import { walkFiles } from './lib/fs';
 import { isMain } from './lib/is-main';
 import { ANDROID_GAMEDATA_ROOT, gamedata, gamedataRoot } from './lib/paths';
 import { pythonToolingMissing } from './lib/python';
@@ -499,7 +500,7 @@ function preflight(steps: Step[]): Map<string, string> {
  * détecte pas mieux, et meurt sur un `UnicodeEncodeError` au premier « → ».
  * `PYTHONIOENCODING` décorrèle la sortie de la console héritée.
  */
-function runStep(s: Step, missing: string | undefined): void {
+function runStep(s: Step, missing: string | undefined): 'skipped' | void {
   console.log(`\n▶ ${s.label}`);
   if (!s.py) {
     execFileSync(process.execPath, [TSX_CLI, resolve(s.file), ...(s.args ?? [])], {
@@ -509,7 +510,7 @@ function runStep(s: Step, missing: string | undefined): void {
   }
   if (missing) {
     console.warn(`  ⚠ SAUTÉE — ${missing} (cf. pré-vol). Le JSON committé prend le relais.`);
-    return;
+    return 'skipped';
   }
   execFileSync('python', [resolve(s.file)], {
     stdio: 'inherit',
@@ -538,8 +539,9 @@ function inputSignature(): string {
 }
 
 /**
- * Empreinte des SOURCES de la chaîne : les `.ts`/`.py` de `datagen/`, en
- * `chemin:taille:mtime`. Elle entre dans la clé du checkpoint pour tuer le piège
+ * Empreinte des SOURCES de la chaîne : les `.ts`/`.py` de `datagen/`, les modules
+ * du site que les générateurs importent (`src/lib`, le moteur des portraits) et la
+ * curation (`data/curated`), en `chemin:taille:mtime`. Elle entre dans la clé du checkpoint pour tuer le piège
  * central de la reprise — build casse, on corrige `bytes-parser.ts`, et sans
  * elle la reprise sauterait `convert` pour nous faire déboguer sur du JSON
  * périmé. Le mtime (et pas la seule taille) parce qu'un correctif change souvent
@@ -548,24 +550,26 @@ function inputSignature(): string {
  * BORNÉE AUX SOURCES, jamais aux JSON du dossier : `face-icon-layout.json`,
  * `sprite-rect.json` et `portrait-font-metrics.json` sont des SORTIES d'étapes.
  * Les inclure ferait changer la clé AU MILIEU du run, donc invaliderait le
- * checkpoint qu'on vient d'écrire — une reprise qui ne reprend jamais.
+ * checkpoint qu'on vient d'écrire — une reprise qui ne reprend jamais. Aucune
+ * étape de la chaîne n'écrit `data/curated` (le dump, lui, passe avant la clé).
  */
-function sourceSignature(): string {
+export function sourceSignature(root = '.'): string {
   const parts: string[] = [];
-  const walk = (dir: string, prefix: string): void => {
-    for (const e of readdirSync(dir, { withFileTypes: true })) {
-      const rel = prefix ? `${prefix}/${e.name}` : e.name;
-      const abs = join(dir, e.name);
-      if (e.isDirectory()) walk(abs, rel);
-      // `extract/listings.json` est une SOURCE aussi : le manifeste des listings
-      // que `extract-cs.ts` lit.
-      else if (e.isFile() && (/\.(ts|py)$/.test(e.name) || rel === 'extract/listings.json')) {
-        const st = statSync(abs);
-        parts.push(`${rel}:${st.size}:${st.mtimeMs}`);
-      }
-    }
+  const walk = (dir: string, isSource: (rel: string) => boolean): void => {
+    const abs = resolve(root, dir);
+    if (!existsSync(abs)) return;
+    walkFiles(abs, (path, rel) => {
+      if (!isSource(rel) || /\.test\.tsx?$/.test(rel)) return;
+      const st = statSync(path);
+      parts.push(`${dir}/${rel}:${st.size}:${st.mtimeMs}`);
+    });
   };
-  walk(resolve('datagen'), '');
+  // `extract/listings.json` est une SOURCE aussi : le manifeste des listings
+  // que `extract-cs.ts` lit.
+  walk('datagen', (rel) => /\.(ts|py)$/.test(rel) || rel === 'extract/listings.json');
+  walk('src/lib', (rel) => /\.tsx?$/.test(rel));
+  walk('src/components/character', (rel) => /^portrait-fx.*\.ts$/.test(rel));
+  walk('data/curated', (rel) => rel.endsWith('.json'));
   return createHash('md5').update(parts.sort().join('\n')).digest('hex');
 }
 
@@ -607,13 +611,19 @@ export const isUnfinished = (): boolean => existsSync(checkpointPath());
  * Déroule la chaîne en gravant sa progression, checkpoint posé AVANT la première
  * étape. Au succès, écrit le stamp PUIS retire le checkpoint : interrompue entre
  * les deux, la chaîne se rejoue, elle ne se croit pas à jour.
+ *
+ * Le stamp dit aussi ce que ce run N'A PAS fait de la chaîne complète (`full`) :
+ * l'application et les collectes si on ne les a pas demandées, une étape python
+ * SAUTÉE faute d'outil (`run` rend `'skipped'`). Sans ça, `--apply` après un
+ * passage à blanc, ou l'installation de l'outil, trouvait la donnée « à jour ».
  */
 export function runChain(o: {
   steps: Step[];
   key: string;
   done: string[];
   signature: string;
-  run: (s: Step) => void;
+  run: (s: Step) => 'skipped' | void;
+  full?: Step[];
 }): void {
   const doneKeys = new Set(o.done);
   writeCheckpoint({ key: o.key, done: [...doneKeys] });
@@ -621,21 +631,35 @@ export function runChain(o: {
     if (doneKeys.has(stepKey(s))) continue;
     // Écrit APRÈS l'étape : une exception sort d'ici en laissant gravé exactement
     // ce qui a réussi, et rien de plus.
-    o.run(s);
+    // Une étape sautée n'est PAS faite : elle se représente à la reprise.
+    if (o.run(s) === 'skipped') continue;
     doneKeys.add(stepKey(s));
     writeCheckpoint({ key: o.key, done: [...doneKeys] });
   }
-  writeFileSync(stampPath(), o.signature);
+  const owed = (o.full ?? []).map(stepKey).filter((k) => !doneKeys.has(k));
+  writeFileSync(stampPath(), [o.signature, ...owed].join('\n'));
   rmSync(checkpointPath(), { force: true });
 }
 
-const readStamp = (): string | null => {
+/** Le stamp : signature des entrées, puis une étape due par ligne (cf. `runChain`). */
+export const readStamp = (): { signature: string; owed: string[] } | null => {
   try {
-    return readFileSync(stampPath(), 'utf8').trim();
+    const [signature, ...owed] = readFileSync(stampPath(), 'utf8').trim().split('\n');
+    return { signature, owed };
   } catch {
     return null;
   }
 };
+
+/**
+ * Les étapes demandées que le dernier run réussi n'avait pas faites, et que cette
+ * machine sait jouer (`missing` = verdict du pré-vol). PUR.
+ */
+export const owedSteps = (
+  steps: Step[],
+  owed: readonly string[],
+  missing: ReadonlyMap<string, string>,
+): Step[] => steps.filter((s) => owed.includes(stepKey(s)) && !missing.has(s.id));
 
 /**
  * Décision PURE de REPRISE — quelles étapes sauter parce qu'elles ont déjà
@@ -670,7 +694,8 @@ export function resumeDecision(i: { force: boolean; key: string; checkpoint: Che
  * (`--force`, OU le pull a ramené du neuf, OU la signature des entrées diffère
  * du dernier build réussi = auto-réparation, OU la dernière chaîne n'est pas
  * allée au bout : un `--force` qui casse sur des entrées inchangées, ou un premier
- * run qui casse avant tout stamp, laissait sinon croire la donnée à jour).
+ * run qui casse avant tout stamp, laissait sinon croire la donnée à jour, OU une
+ * étape demandée n'a pas été faite par le dernier run réussi, cf. `owedSteps`).
  * Un 1er run (`prevSig === null`) n'est PAS « stale » : la baseline s'amorce sans régénérer.
  */
 export function regenDecision(i: {
@@ -681,9 +706,11 @@ export function regenDecision(i: {
   currentSig: string;
   /** Un checkpoint est resté : la dernière chaîne a échoué ou a été coupée. */
   unfinished: boolean;
+  /** Une étape demandée que le dernier run réussi n'avait pas faite. */
+  owed: boolean;
 }): { doGen: boolean; staleByStamp: boolean } {
   const staleByStamp = i.hasGamedata && i.prevSig !== null && i.prevSig !== i.currentSig;
-  const doGen = i.hasGamedata && (i.force || i.changed || staleByStamp || i.unfinished);
+  const doGen = i.hasGamedata && (i.force || i.changed || staleByStamp || i.unfinished || i.owed);
   return { doGen, staleByStamp };
 }
 
@@ -798,7 +825,10 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
   // Rien à générer si `.gamedata/files` est absent (ex. machine sans datamine).
   const hasGamedata = existsSync(filesDir());
   const currentSig = inputSignature();
-  const prevSig = readStamp();
+  const stamp = readStamp();
+  const prevSig = stamp?.signature ?? null;
+  // Le pré-vol n'a pas lieu sans `.gamedata`, mais alors rien ne se génère non plus.
+  const due = owedSteps(steps, stamp?.owed ?? [], pyMissing);
   const { doGen, staleByStamp } = regenDecision({
     hasGamedata,
     force,
@@ -806,6 +836,7 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
     prevSig,
     currentSig,
     unfinished: isUnfinished(),
+    owed: due.length > 0,
   });
 
   if (doGen) {
@@ -815,7 +846,9 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
           ? '\n⚙  --force : re-génération malgré un local à jour.'
           : staleByStamp
             ? '\n⚙  signature des entrées ≠ dernier build → re-génération (auto-réparation).'
-            : '\n⚙  la dernière chaîne n’est pas allée au bout → re-génération.',
+            : isUnfinished()
+              ? '\n⚙  la dernière chaîne n’est pas allée au bout → re-génération.'
+              : `\n⚙  pas fait au dernier passage → re-génération : ${due.map((s) => s.id).join(', ')}.`,
       );
     }
     // Le pré-vol n'avait pas lieu d'être au démarrage (`.gamedata` absent) mais
@@ -842,6 +875,7 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
       key,
       done,
       signature: currentSig,
+      full: genSteps({ apply: true, collect: true, force }),
       run: (s) => runStep(s, pyMissing.get(s.id)),
     });
   } else {

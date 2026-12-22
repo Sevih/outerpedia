@@ -223,7 +223,8 @@ checkpoint :
 
 La clé porte l'empreinte de `.gamedata/files` **et** celle des sources
 `datagen/**` en `.ts`/`.py` (plus `extract/listings.json`, que lit
-`extract-cs.ts`). Cette seconde moitié est le garde qui compte : sans
+`extract-cs.ts`), des modules du site que les générateurs importent (`src/lib`)
+et de `data/curated`. Cette seconde moitié est le garde qui compte : sans
 elle, corriger `bytes-parser.ts` après un build cassé puis reprendre sauterait
 `convert` et ferait déboguer sur du JSON périmé. Elle est bornée aux SOURCES,
 jamais aux JSON du dossier — `face-icon-layout.json` & consorts sont des sorties
@@ -232,6 +233,11 @@ le checkpoint qu'on vient d'écrire.
 
 L'auto-réparation par le stamp reste intacte : le checkpoint est purement
 additif, l'ignorer (ou l'effacer à la main) ramène au comportement d'avant.
+
+Le stamp note aussi ce que le run réussi n'a PAS fait : l'application et les
+collectes si elles n'étaient pas demandées, une étape Python sautée faute d'outil.
+Un `--apply` après un passage à blanc, ou l'outil installé depuis, relance donc la
+chaîne au lieu de répondre « Donnée à jour ».
 
 ---
 

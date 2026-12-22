@@ -8,7 +8,15 @@
  *
  * Tourne SANS `.gamedata` : seule `runChain` écrit, dans une racine temporaire.
  */
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -18,10 +26,13 @@ import {
   genSteps,
   isUnfinished,
   markUnfinished,
+  owedSteps,
   preflightPython,
+  readStamp,
   regenDecision,
   resumeDecision,
   runChain,
+  sourceSignature,
   stepKey,
 } from './refresh';
 import { WIKI_EXTRACTED, WIKI_GENERATED, wikiDirOf } from './damage/skill-descs';
@@ -33,6 +44,7 @@ const base = {
   prevSig: 'A',
   currentSig: 'A',
   unfinished: false,
+  owed: false,
 };
 
 describe('regenDecision — gating de la chaîne extract→build', () => {
@@ -125,6 +137,67 @@ describe('chaîne inachevée — jamais déclarée « à jour »', () => {
     expect(c.ran).toEqual(['build', 'promote']);
     expect(readFileSync(join(root, '.refresh-stamp'), 'utf8')).toBe('A');
     expect(relaunch('A')).toBe(false);
+  });
+
+  /** Un run réussi de `refresh` avec ces options ; `skipped` = étapes non outillées. */
+  const succeed = (o: { apply: boolean; collect: boolean }, skipped: string[] = []) =>
+    runChain({
+      steps: genSteps(o),
+      key: 'K',
+      done: [],
+      signature: 'A',
+      full: genSteps({ apply: true, collect: true }),
+      run: (s) => (skipped.includes(s.id) ? 'skipped' : undefined),
+    });
+  const due = (o: { apply: boolean; collect: boolean }, missing: string[] = []) =>
+    owedSteps(
+      genSteps(o),
+      readStamp()?.owed ?? [],
+      new Map(missing.map((id) => [id, 'absent'])),
+    ).map((s) => s.id);
+
+  it('passage à blanc réussi : --apply et --collect restent dus, le même passage non', () => {
+    succeed({ apply: false, collect: false });
+    expect(readStamp()?.signature).toBe('A');
+    expect(due({ apply: false, collect: false })).toEqual([]);
+    expect(due({ apply: true, collect: false })).toEqual(['promote', 'damage']);
+    expect(due({ apply: false, collect: true })).toEqual(['wallpapers', 'assets', 'audio']);
+    expect(regenDecision({ ...base, owed: true }).doGen).toBe(true);
+    succeed({ apply: true, collect: true });
+    expect(due({ apply: true, collect: true })).toEqual([]);
+    expect(due({ apply: false, collect: false })).toEqual([]);
+  });
+
+  it('étape python sautée : due dès que l’outil est là, pas avant', () => {
+    succeed({ apply: true, collect: true }, ['font-metrics']);
+    expect(due({ apply: false, collect: false }, ['font-metrics'])).toEqual([]);
+    expect(due({ apply: false, collect: false })).toEqual(['font-metrics']);
+  });
+
+  it('stamp d’avant (signature seule) : rien n’est dû', () => {
+    writeFileSync(join(root, '.refresh-stamp'), 'A');
+    expect(readStamp()).toEqual({ signature: 'A', owed: [] });
+  });
+
+  it('clé de reprise : un fichier curé ou un module du site modifié la périme, pas un test', () => {
+    const put = (rel: string, text: string) => {
+      mkdirSync(join(root, rel, '..'), { recursive: true });
+      writeFileSync(join(root, rel), text);
+      utimesSync(join(root, rel), 1, text.length); // mtime connu : pas de course à la ms
+    };
+    put('datagen/build.ts', 'a');
+    put('data/curated/items.json', '{}');
+    put('src/lib/stats.ts', 'a');
+    put('datagen/assets/sprite-rect.json', '{}');
+    const before = sourceSignature(root);
+    put('datagen/build.test.ts', 'a');
+    put('datagen/assets/sprite-rect.json', '{"a":1}'); // une SORTIE d'étape
+    expect(sourceSignature(root)).toBe(before);
+    put('data/curated/items.json', '{"a":1}');
+    const curated = sourceSignature(root);
+    expect(curated).not.toBe(before);
+    put('src/lib/stats.ts', 'abc');
+    expect(sourceSignature(root)).not.toBe(curated);
   });
 });
 
