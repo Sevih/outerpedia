@@ -7,7 +7,7 @@
         "kr": "주력 팀: 명·암속성",
         "zh": "主队：光与暗属性",
         "fr": "Équipe principale : Lumière et Ténèbres",
-        "es": "Equipo principal: Luz y Oscuro"
+        "es": "Equipo principal: Luz y Oscuridad"
       },
       "groups": [
         {
@@ -105,7 +105,7 @@
             "en": "Her S3 ignores 30% of boss defense.",
             "jp": "S3がボスの防御30%を無視。",
             "kr": "S3가 보스 방어력 30%를 무시.",
-            "zh": "S3无视Boss30%防御。",
+            "zh": "S3无视首领30%防御。",
             "fr": "Son S3 ignore 30% de la defense du boss.",
             "es": "Su S3 ignora el 30% de la defensa del jefe."
           }
@@ -124,12 +124,12 @@
         {
           "characters": ["Santa Sweetheart Luna"],
           "reason": {
-            "en": "{C/Striker} whose ultimate gets stronger with each use. Her S2 is an AoE attack, which deals more damage in phase 2.",
-            "jp": "使うたびに必殺スキルが強くなる{C/Striker}。S2は全体攻撃で、フェーズ2ではダメージが増加します。",
-            "kr": "필살기를 사용할수록 강해지는 {C/Striker}. S2는 광역 공격으로, 2페이즈에서 피해가 증가합니다.",
-            "zh": "必杀技越用越强的{C/Striker}。S2为群攻，在第2阶段伤害更高。",
-            "fr": "{C/Striker} dont l'ultime devient plus fort à chaque utilisation. Son S2 est une attaque de zone, qui inflige plus de dégâts en phase 2.",
-            "es": "{C/Striker} cuya definitiva se hace más fuerte con cada uso. Su S2 es un ataque de área, que inflige más daño en la fase 2."
+            "en": "{C/Striker} whose ultimate gets stronger with each use, up to 4 times. Her S2 is an AoE attack, which deals more damage in phase 2.",
+            "jp": "使うたびに必殺スキルが強くなる{C/Striker}（最大4回）。S2は全体攻撃で、フェーズ2ではダメージが増加します。",
+            "kr": "필살기를 사용할수록 강해지는(최대 4회 중첩) {C/Striker}. S2는 광역 공격으로, 2페이즈에서 피해가 증가합니다.",
+            "zh": "必杀技越用越强的{C/Striker}（最多叠加4次）。S2为群攻，在第2阶段伤害更高。",
+            "fr": "{C/Striker} dont l'ultime devient plus fort à chaque utilisation, jusqu'à 4 fois. Son S2 est une attaque de zone, qui inflige plus de dégâts en phase 2.",
+            "es": "{C/Striker} cuya definitiva se hace más fuerte con cada uso, hasta 4 veces. Su S2 es un ataque de área, que inflige más daño en la fase 2."
           }
         },
         {
