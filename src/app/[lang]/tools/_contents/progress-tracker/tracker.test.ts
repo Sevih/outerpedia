@@ -5,6 +5,9 @@
  * ancien schéma — le contrat de migration est NON NÉGOCIABLE, épinglé ici.
  */
 import { describe, expect, it } from 'vitest';
+import { loadTable, tablesStamp } from '@datagen/lib/tables';
+import { LANGS } from '@/lib/i18n/config';
+import { loadMessages } from '@/i18n';
 import { getTower } from '@/lib/data/towers';
 import { getChaosRift } from '@/lib/data/chaos-rift';
 import {
@@ -166,6 +169,29 @@ describe('synchro réglages ⇄ progression', () => {
     expect(p.lastDailyReset).toBe(WED);
   });
 
+  it('une progression d’avant la mission de My Room : la tâche s’ajoute à zéro, le reste ne bouge pas', () => {
+    const s = createDefaultSettings();
+    let p = reconcileProgress(EMPTY_PROGRESS, s, WED);
+    p = withTaskCount(p, 'daily', 'story-hard', 12, s, WED);
+    p = withTaskCount(p, 'weekly', 'arena-battle', 7, s, WED);
+    const daily = { ...p.daily };
+    delete daily['my-room-stay'];
+    const stored = { ...p, daily };
+    const oldSettings = normalizeSettings({
+      ...s,
+      enabledTasks: {
+        ...s.enabledTasks,
+        daily: s.enabledTasks.daily.filter((id) => id !== 'my-room-stay'),
+      },
+    });
+    const next = reconcileProgress(stored, oldSettings, WED + 60_000);
+    expect(next.daily['my-room-stay']).toEqual({ count: 0, lastUpdated: WED + 60_000 });
+    expect(next).toEqual({
+      ...stored,
+      daily: { ...daily, 'my-room-stay': next.daily['my-room-stay'] },
+    });
+  });
+
   it('re-borne le count quand un pack est désactivé', () => {
     const veronica = settingsWith({ hasVeronicaPremiumPack: true });
     let p = reconcileProgress(EMPTY_PROGRESS, veronica, WED);
@@ -266,6 +292,28 @@ describe('tour céleste very hard (déblocage progressif)', () => {
     });
     expect(VHT_PHASE_LABELS, 'plages d’étages par jour').toEqual(ranges);
   });
+});
+
+describe('mission de séjour de My Room', () => {
+  const HAS_TABLES = !tablesStamp(['MissionTaskTemplet', 'RewardTemplet']).includes('absent');
+
+  // GARDE-FOU : la durée du libellé est écrite à la main. Un rouge ici après un
+  // patch = le dernier palier a bougé : corriger les six libellés et le guide Ether.
+  it.skipIf(!HAS_TABLES)(
+    'le libellé dit la durée du dernier palier, celui de l’Ether',
+    async () => {
+      const tiers = loadTable('MissionTaskTemplet')
+        .filter((r) => r.MissionCategoryType === 'MCT_MYROOM_DAILY')
+        .sort((a, b) => Number(a.Value) - Number(b.Value));
+      const last = tiers.at(-1)!;
+      const reward = loadTable('RewardTemplet').find((r) => r.ID === last.RewardID);
+      expect(Number(reward?.Crystal)).toBeGreaterThan(0);
+      for (const lang of LANGS) {
+        const label = (await loadMessages(lang))['progress.task.my-room-stay'];
+        expect(Number(/\((\d+)/.exec(label)?.[1]) * 60, lang).toBe(Number(last.Value));
+      }
+    },
+  );
 });
 
 describe('fabrication précise (30 jours glissants)', () => {

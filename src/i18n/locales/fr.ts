@@ -1564,6 +1564,7 @@ const fr: Record<TranslationKey, string> = {
   'progress.task.free-recruit-custom': 'Free Custom Recruit',
   'progress.task.free-recruit-demiurge': 'Free Demiurge Recruit',
   'progress.task.guild-security-area': 'Guild Security Area',
+  'progress.task.my-room-stay': 'Mission de séjour dans Ma chambre (5 min)',
   'progress.task.joint-challenge': 'Défi commun (récompense du jour)',
   'progress.task.guild-raid': 'Raid de guilde',
   'progress.task.world-boss': 'Boss mondial (récompense du jour)',

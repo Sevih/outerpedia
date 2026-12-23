@@ -73,6 +73,10 @@ export const DAILY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('dai
   'free-recruit-custom': { category: 'task', permanent: true, maxCount: 1 },
   'free-recruit-demiurge': { category: 'task', permanent: true, maxCount: 1 },
   'guild-security-area': { category: 'task', permanent: true, maxCount: 1 },
+  // Mission de séjour de My Room (`MissionTaskTemplet`, `MCT_MYROOM_DAILY`) :
+  // 60 s → 30 000 Gold, 180 s → 50 000 Gold, 300 s → 10 Ether. Une seule case :
+  // les 5 minutes du dernier palier (dites par le libellé) donnent les trois.
+  'my-room-stay': { category: 'task', permanent: true, maxCount: 1 },
   // Contenu événementiel (opt-in)
   // Deux entrées par jour (`EVENT_BOSS_ENTRANCE_LIMIT` = 2) ; comme le World
   // Boss, la tâche compte la RÉCOMPENSE du jour (décision de Sevih, 18/10/2026).
