@@ -13,12 +13,12 @@
         {
           "characters": ["Midnight Rush Skadi", "Kanon"],
           "reason": {
-            "en": "Damage dealers who counter Venion. {P/Midnight Rush Skadi} gains Counterattack with her S2, and her ultimate deals more damage to bosses. {P/Kanon}'s S2 triggers in response to Venion's attacks, which are always critical hits.",
-            "jp": "ベニオンに反撃できるアタッカー。{P/Midnight Rush Skadi}はS2で自分に反撃を付与し、必殺スキルはボスへのダメージが増加します。ベニオンの攻撃は必ず会心になるため、{P/Kanon}は攻撃を受けるとS2が発動します。",
-            "kr": "베니온에게 반격할 수 있는 딜러. {P/Midnight Rush Skadi}는 S2로 자신에게 반격을 부여하고, 필살기는 보스에게 더 큰 피해를 줍니다. 베니온의 공격은 항상 치명타이므로, {P/Kanon}은 공격을 받으면 S2가 발동합니다.",
-            "zh": "能够反击贝尼翁的输出角色。{P/Midnight Rush Skadi}通过S2为自身赋予反击，必杀技对首领伤害更高。贝尼翁的攻击必定暴击，因此{P/Kanon}受到攻击后会触发S2。",
-            "fr": "Des attaquantes qui ripostent contre Venion. {P/Midnight Rush Skadi} gagne la contre-attaque avec son S2, et son ultime inflige plus de dégâts aux boss. Le S2 de {P/Kanon} se déclenche en réponse aux attaques de Venion, qui sont toujours critiques.",
-            "es": "Atacantes que responden a Venion. {P/Midnight Rush Skadi} obtiene Contraataque con su S2, y su definitiva inflige más daño a los jefes. El S2 de {P/Kanon} se activa en respuesta a los ataques de Venion, que siempre son críticos."
+            "en": "Damage dealers who counter Venion. {P/Midnight Rush Skadi} gains Counterattack with her S2, and her ultimate deals more damage to bosses. {P/Kanon}'s S2 triggers in response to Venion's attacks, which are always critical hits, as long as it is off cooldown.",
+            "jp": "ベニオンに反撃できるアタッカー。{P/Midnight Rush Skadi}はS2で自分に反撃を付与し、必殺スキルはボスへのダメージが増加します。ベニオンの攻撃は必ず会心になるため、{P/Kanon}はS2のスキルターンが残っていなければ、攻撃を受けるとS2が発動します。",
+            "kr": "베니온에게 반격할 수 있는 딜러. {P/Midnight Rush Skadi}는 S2로 자신에게 반격을 부여하고, 필살기는 보스에게 더 큰 피해를 줍니다. 베니온의 공격은 항상 치명타이므로, {P/Kanon}은 S2가 쿨타임이 아니면 공격을 받을 때 S2가 발동합니다.",
+            "zh": "能够反击贝尼翁的输出角色。{P/Midnight Rush Skadi}通过S2为自身赋予反击，必杀技对首领伤害更高。贝尼翁的攻击必定暴击，因此{P/Kanon}的S2不在冷却时，受到攻击就会触发S2。",
+            "fr": "Des attaquantes qui ripostent contre Venion. {P/Midnight Rush Skadi} gagne la contre-attaque avec son S2, et son ultime inflige plus de dégâts aux boss. Le S2 de {P/Kanon} se déclenche en réponse aux attaques de Venion, qui sont toujours critiques, s'il n'est pas en recharge.",
+            "es": "Atacantes que responden a Venion. {P/Midnight Rush Skadi} obtiene Contraataque con su S2, y su definitiva inflige más daño a los jefes. El S2 de {P/Kanon} se activa en respuesta a los ataques de Venion, que siempre son críticos, si no está en enfriamiento."
           }
         },
         {
@@ -60,14 +60,14 @@
           }
         },
         {
-          "characters": ["Aisla"],
+          "characters": ["Aisla", "Lyla", "Mene"],
           "reason": {
-            "en": "Protects the team: her S2 reduces the damage taken by all allies and grants them Counterattack.",
-            "jp": "味方を守る役割です。S2で味方全体の受けるダメージを減少させ、反撃も付与します。",
-            "kr": "아군을 보호합니다. S2로 아군 전체의 받는 피해를 감소시키고 반격도 부여합니다.",
-            "zh": "保护全队：S2使全体友军受到的伤害减少，并赋予反击。",
-            "fr": "Protège l'équipe : son S2 réduit les dégâts subis par tous les alliés et leur donne la contre-attaque.",
-            "es": "Protege al equipo: su S2 reduce el daño recibido por todos los aliados y les otorga Contraataque."
+            "en": "They protect the team. {P/Aisla}'s S2 reduces the damage taken by all allies and grants them Counterattack. {P/Lyla} and {P/Mene} heal the team.",
+            "jp": "味方を守る役割です。{P/Aisla}はS2で味方全体の受けるダメージを減少させ、反撃も付与します。{P/Lyla}と{P/Mene}は味方を回復します。",
+            "kr": "아군을 보호합니다. {P/Aisla}는 S2로 아군 전체의 받는 피해를 감소시키고 반격도 부여합니다. {P/Lyla}와 {P/Mene}는 아군을 회복합니다.",
+            "zh": "保护全队。{P/Aisla}的S2使全体友军受到的伤害减少，并赋予反击。{P/Lyla}和{P/Mene}负责治疗友军。",
+            "fr": "Elles protègent l'équipe. Le S2 d'{P/Aisla} réduit les dégâts subis par tous les alliés et leur donne la contre-attaque. {P/Lyla} et {P/Mene} soignent l'équipe.",
+            "es": "Protegen al equipo. El S2 de {P/Aisla} reduce el daño recibido por todos los aliados y les otorga Contraataque. {P/Lyla} y {P/Mene} curan al equipo."
           }
         },
         {
@@ -96,16 +96,22 @@
         {
           "characters": ["Demiurge Lambda", "Gnosis Dahlia", "Regina"],
           "reason": {
-            "en": "Damage dealers who counter Venion. {P/Demiurge Lambda} strikes back when hit by an AoE attack, and her own AoE attacks deal more damage in phase 2. {P/Gnosis Dahlia} counters every time Venion hits her, since its attacks are always critical hits, and her ultimate ignores all of its Defense. {P/Regina} also counters when hit.",
-            "jp": "ベニオンに反撃できるアタッカー。{P/Demiurge Lambda}は全体攻撃を受けると反撃し、自身の全体攻撃はフェーズ2でダメージが増加します。ベニオンの攻撃は必ず会心になるため、{P/Gnosis Dahlia}は攻撃を受けるたびに反撃し、必殺スキルは防御力をすべて無視します。{P/Regina}も攻撃を受けると反撃します。",
-            "kr": "베니온에게 반격할 수 있는 딜러. {P/Demiurge Lambda}는 광역 공격을 받으면 반격하고, 자신의 광역 공격은 2페이즈에서 피해가 증가합니다. 베니온의 공격은 항상 치명타이므로, {P/Gnosis Dahlia}는 공격을 받을 때마다 반격하며 필살기는 방어력을 모두 무시합니다. {P/Regina}도 공격을 받으면 반격합니다.",
-            "zh": "能够反击贝尼翁的输出角色。{P/Demiurge Lambda}受到群攻时会反击，自身的群攻在第2阶段伤害更高。贝尼翁的攻击必定暴击，因此{P/Gnosis Dahlia}每次受到攻击都会反击，必杀技还会无视其全部防御力。{P/Regina}受到攻击时也会反击。",
-            "fr": "Des attaquantes qui ripostent contre Venion. {P/Demiurge Lambda} riposte quand elle subit une attaque de zone, et ses propres attaques de zone infligent plus de dégâts en phase 2. {P/Gnosis Dahlia} contre-attaque chaque fois que Venion la touche, car ses attaques sont toujours critiques, et son ultime ignore toute sa Défense. {P/Regina} contre-attaque aussi quand elle est touchée.",
-            "es": "Atacantes que responden a Venion. {P/Demiurge Lambda} responde cuando recibe un ataque de área, y sus propios ataques de área infligen más daño en la fase 2. {P/Gnosis Dahlia} contraataca cada vez que Venion la golpea, ya que sus ataques siempre son críticos, y su definitiva ignora toda su Defensa. {P/Regina} también contraataca cuando la golpean."
+            "en": "Damage dealers who counter Venion with their S2 when it is off cooldown. {P/Demiurge Lambda} responds to AoE attacks, and her own AoE attacks deal more damage in phase 2. {P/Gnosis Dahlia} responds to critical hits, which Venion always lands, and her ultimate ignores all of its Defense. {P/Regina} responds to any attack that hits her.",
+            "jp": "S2のスキルターンが残っていなければ、S2でベニオンに反撃できるアタッカー。{P/Demiurge Lambda}は全体攻撃を受けると反撃し、自身の全体攻撃はフェーズ2でダメージが増加します。{P/Gnosis Dahlia}は会心攻撃を受けると反撃し（ベニオンの攻撃は必ず会心）、必殺スキルは防御力をすべて無視します。{P/Regina}は攻撃を受けると反撃します。",
+            "kr": "S2가 쿨타임이 아니면 S2로 베니온에게 반격할 수 있는 딜러. {P/Demiurge Lambda}는 광역 공격을 받으면 반격하고, 자신의 광역 공격은 2페이즈에서 피해가 증가합니다. {P/Gnosis Dahlia}는 치명타를 받으면 반격하며(베니온의 공격은 항상 치명타), 필살기는 방어력을 모두 무시합니다. {P/Regina}는 공격을 받으면 반격합니다.",
+            "zh": "S2不在冷却时，能以S2反击贝尼翁的输出角色。{P/Demiurge Lambda}受到群攻时反击，自身的群攻在第2阶段伤害更高。{P/Gnosis Dahlia}受到暴击时反击（贝尼翁的攻击必定暴击），必杀技还会无视其全部防御力。{P/Regina}受到攻击时反击。",
+            "fr": "Des attaquantes qui ripostent contre Venion avec leur S2, quand il n'est pas en recharge. {P/Demiurge Lambda} répond aux attaques de zone, et les siennes infligent plus de dégâts en phase 2. {P/Gnosis Dahlia} répond aux coups critiques, or Venion en fait toujours, et son ultime ignore toute sa Défense. {P/Regina} répond à toute attaque qui la touche.",
+            "es": "Atacantes que responden a Venion con su S2 cuando no está en enfriamiento. {P/Demiurge Lambda} responde a los ataques de área, y los suyos infligen más daño en la fase 2. {P/Gnosis Dahlia} responde a los golpes críticos, que Venion siempre asesta, y su definitiva ignora toda su Defensa. {P/Regina} responde a cualquier ataque que la golpee."
           }
         },
         {
-          "characters": ["Demiurge Luna", "Drakhan"],
+          "characters": [
+            "Demiurge Luna",
+            "Drakhan",
+            "Maxwell",
+            "Demiurge Stella",
+            "Demiurge Astei"
+          ],
           "reason": {
             "en": "High damage. {P/Demiurge Luna}'s chain bonus restores AP, allowing more bursts. {P/Drakhan}'s Exclusive Equipment increases her Priority when she attacks a target with a debuff, so keep one on Venion.",
             "jp": "高火力のアタッカー。{P/Demiurge Luna}はチェーンボーナスでAPを回復し、バーストの回数を増やせます。{P/Drakhan}は専用装備により、デバフのある対象を攻撃すると行動ゲージが増加するので、ベニオンにデバフを維持しましょう。",
@@ -129,12 +135,12 @@
         {
           "characters": ["Monad Eva"],
           "reason": {
-            "en": "Alternative to {P/Demiurge Saeran}. Her S2 lets her act outside her turn, and each of her actions lowers Venion's Weakness Gauge.",
-            "jp": "{P/Demiurge Saeran}の代替。S2により自分のターン以外でも行動でき、行動するたびにベニオンのWGを減らします。",
-            "kr": "{P/Demiurge Saeran}의 대안. S2로 자신의 턴이 아니어도 행동하며, 행동할 때마다 베니온의 WG를 감소시킵니다.",
-            "zh": "{P/Demiurge Saeran}的替代。她能通过S2在自身回合外行动，且每次行动都会降低贝尼翁的WG。",
-            "fr": "Alternative à {P/Demiurge Saeran}. Son S2 la fait agir hors de son tour, et chacune de ses actions réduit la jauge de faiblesse de Venion.",
-            "es": "Alternativa a {P/Demiurge Saeran}. Su S2 le permite actuar fuera de su turno, y cada una de sus acciones reduce el indicador de debilidad de Venion."
+            "en": "Alternative to {P/Demiurge Saeran}. She heals the team, and each of her actions lowers Venion's Weakness Gauge.",
+            "jp": "{P/Demiurge Saeran}の代替。味方を回復し、行動するたびにベニオンのWGを減らします。",
+            "kr": "{P/Demiurge Saeran}의 대안. 아군을 회복하고, 행동할 때마다 베니온의 WG를 감소시킵니다.",
+            "zh": "{P/Demiurge Saeran}的替代。她能治疗友军，且每次行动都会降低贝尼翁的WG。",
+            "fr": "Alternative à {P/Demiurge Saeran}. Elle soigne l'équipe, et chacune de ses actions réduit la jauge de faiblesse de Venion.",
+            "es": "Alternativa a {P/Demiurge Saeran}. Cura al equipo, y cada una de sus acciones reduce el indicador de debilidad de Venion."
           }
         }
       ]
