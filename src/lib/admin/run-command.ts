@@ -8,6 +8,7 @@
  * Ne jette jamais : tout échec est rendu.
  */
 import { spawn } from 'node:child_process';
+import { GROUPED, killTree } from './kill-tree';
 
 export interface CommandResult {
   ok: boolean;
@@ -27,9 +28,6 @@ export interface CommandOptions {
   env?: Record<string, string | undefined>;
 }
 
-/** Son propre groupe de processus (hors Windows) : un hook git ou rclone, petit-fils, s'arrête avec elle. */
-const GROUPED = process.platform !== 'win32';
-
 export function runCommand(
   command: string,
   args: readonly string[],
@@ -48,12 +46,7 @@ export function runCommand(
     });
     const timer = setTimeout(() => {
       late = true;
-      try {
-        if (GROUPED && child.pid) process.kill(-child.pid, 'SIGKILL');
-        else child.kill('SIGKILL');
-      } catch {
-        /* déjà sortie */
-      }
+      killTree(child, 'SIGKILL');
     }, timeoutMs);
     child.stdout.setEncoding('utf8').on('data', (s: string) => (stdout += s));
     child.stderr.setEncoding('utf8').on('data', (s: string) => (stderr += s));

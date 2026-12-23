@@ -31,6 +31,7 @@
 import { spawn, type ChildProcess, type SpawnOptions } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { GROUPED, killTree } from '@/lib/admin/kill-tree';
 import { siteMonsterIds } from '@/lib/admin/monster-store';
 import { COMMIT_MESSAGE_MAX, parsePublishRequest, publishArgs } from '@/lib/admin/patch-commands';
 import {
@@ -77,15 +78,6 @@ export interface JobOptions {
   /** Remplacé par les tests seulement : aucune vraie commande n'y part. */
   spawn?: typeof spawn;
 }
-
-/**
- * Sous Linux et macOS la commande part dans SON groupe de processus : pnpm
- * lance tsx, qui lance node, qui lance chaque étape de la chaîne par
- * `execFileSync`. Un SIGTERM à pnpm seul laisserait l'étape en cours finir en
- * orpheline, verrou relâché — « Arrêter » vise donc le groupe. Windows n'a pas
- * de groupe à signaler : la poignée seule.
- */
-const GROUPED = process.platform !== 'win32';
 
 /** Le travail lancé d'ici et sa poignée — ce que « Arrêter » coupe. */
 let current: { label: string; child: ChildProcess; stopped: boolean } | null = null;
@@ -151,7 +143,9 @@ export async function runJob(
 }
 
 /**
- * « Arrêter » : SIGTERM au travail lancé d'ici, et à ce qu'il a lancé. Répond
+ * « Arrêter » : le travail lancé d'ici et tout ce qu'il a lancé (pnpm lance tsx,
+ * qui lance chaque étape : l'arrêter seul laisserait l'étape en cours finir en
+ * orpheline, verrou relâché). Répond
  * ce qui a été arrêté — le flux du geste, lui, se clôt de lui-même quand la
  * commande sort. Un travail que ce module ne tient pas (un push, un geste de
  * l'admin sur le même verrou) ne s'arrête pas d'ici.
@@ -166,16 +160,7 @@ export function stopJob(): { ok: true; stopped: string } | { ok: false; error: s
   }
   const { label, child } = current;
   current.stopped = true;
-  let signalled = false;
-  if (GROUPED && child.pid) {
-    try {
-      process.kill(-child.pid, 'SIGTERM');
-      signalled = true;
-    } catch {
-      // Groupe déjà parti, ou jamais créé : la poignée, ci-dessous.
-    }
-  }
-  if (!signalled) child.kill('SIGTERM');
+  killTree(child, 'SIGTERM');
   return { ok: true, stopped: label };
 }
 
