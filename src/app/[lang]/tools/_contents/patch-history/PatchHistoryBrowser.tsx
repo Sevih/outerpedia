@@ -28,6 +28,8 @@ export interface PatchHistoryLabels {
   all: string;
   search: string;
   loading: string;
+  /** Archive Smilegate non reçue : bouton pour la redemander. */
+  retry: string;
   zhFallback: string;
   legacyEnOnly: string;
 }
@@ -148,23 +150,29 @@ export function PatchHistoryBrowser({
     setExpandedId(i >= 0 ? posts[i].id : null);
     if (i >= 0 || !hash) return;
     // Introuvable en major9 : le hash peut cibler l'archive legacy.
-    void loadLegacy().then((lg) => {
-      setLegacy(lg);
-      const j = lg.findIndex((p) => p.slug === hash);
-      if (j >= 0) {
-        setEra('smilegate');
-        setTypeFilter(null);
-        setPage(Math.floor(j / POSTS_PER_PAGE) + 1);
-        setExpandedId(lg[j].id);
-      }
-    });
+    void loadLegacy().then(
+      (lg) => {
+        setLegacy(lg);
+        const j = lg.findIndex((p) => p.slug === hash);
+        if (j >= 0) {
+          setEra('smilegate');
+          setTypeFilter(null);
+          setPage(Math.floor(j / POSTS_PER_PAGE) + 1);
+          setExpandedId(lg[j].id);
+        }
+      },
+      () => {},
+    );
   }, [posts]);
 
   // Archive Smilegate, dès que son ère est ouverte : clic, lien partagé
   // `?era=smilegate` ou rechargement.
+  const [legacyFailed, setLegacyFailed] = useState(false);
+  const [legacyAttempt, setLegacyAttempt] = useState(0);
   useEffect(() => {
-    if (era === 'smilegate' && legacy === null) void loadLegacy().then(setLegacy, () => {});
-  }, [era, legacy]);
+    if (era === 'smilegate' && legacy === null)
+      void loadLegacy().then(setLegacy, () => setLegacyFailed(true));
+  }, [era, legacy, legacyAttempt]);
 
   // Texte du post ouvert (clic ou `#slug`), s'il manque : un seul post demandé.
   const [contentError, setContentError] = useState<PatchPost['id'] | null>(null);
@@ -330,7 +338,24 @@ export function PatchHistoryBrowser({
 
       {/* Liste */}
       <div className="space-y-3">
-        {legacyLoading && <p className="text-content-subtle py-12 text-center">{labels.loading}</p>}
+        {legacyLoading && (
+          <p className="text-content-subtle py-12 text-center">
+            {legacyFailed ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setLegacyFailed(false);
+                  setLegacyAttempt((n) => n + 1);
+                }}
+                className="border-line-subtle hover:text-content-strong cursor-pointer rounded-lg border px-4 py-2 transition"
+              >
+                {labels.retry}
+              </button>
+            ) : (
+              labels.loading
+            )}
+          </p>
+        )}
         {pagePosts.map((post) => {
           const html = post.content ?? contents[String(post.id)];
           return (

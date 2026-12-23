@@ -50,6 +50,7 @@ export default async function PatchHistory({ lang }: { lang: Lang }) {
     all: t('common.all'),
     search: t('common.search'),
     loading: t('common.loading'),
+    retry: t('tools.tier-list-maker.load_retry'),
     zhFallback: t('tools.patch-history.zh_fallback'),
     legacyEnOnly: t('tools.patch-history.legacy_en_only'),
   };

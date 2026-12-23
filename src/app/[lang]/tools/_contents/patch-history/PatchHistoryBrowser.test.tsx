@@ -24,17 +24,21 @@ const CONTENTS: Record<string, string> = {
   '2': '<p>Rare word kumquat</p>',
 };
 
+const archive = vi.hoisted(() => ({ down: false }));
 vi.mock('@/lib/data/patch-legacy', () => ({
-  loadLegacyPosts: async () => [
-    {
-      id: 'l1',
-      date: '2024-01-01',
-      slug: 'archived',
-      type: 'patchnotes',
-      title: 'Archived one',
-      content: '<p>Old</p>',
-    },
-  ],
+  loadLegacyPosts: async () => {
+    if (archive.down) throw new Error('réseau coupé');
+    return [
+      {
+        id: 'l1',
+        date: '2024-01-01',
+        slug: 'archived',
+        type: 'patchnotes',
+        title: 'Archived one',
+        content: '<p>Old</p>',
+      },
+    ];
+  },
 }));
 
 const LABELS: PatchHistoryLabels = {
@@ -43,6 +47,7 @@ const LABELS: PatchHistoryLabels = {
   all: 'All',
   search: 'Search',
   loading: 'Loading…',
+  retry: 'Try again',
   zhFallback: 'fallback',
   legacyEnOnly: 'en only',
 };
@@ -90,6 +95,19 @@ const titles = () => [...host.querySelectorAll('article button')].map((b) => b.t
 const urls = () => fetchMock.mock.calls.map(([u]) => String(u));
 
 describe('PatchHistoryBrowser — texte à la demande', () => {
+  // En premier : l'archive reçue reste en mémoire du module pour les tests suivants.
+  it('archive Smilegate en échec : un bouton pour réessayer, pas « Loading… » sans fin', async () => {
+    archive.down = true;
+    history.replaceState(null, '', '/patch-history?era=smilegate');
+    await render();
+    expect(host.textContent).not.toContain('Loading…');
+    const retry = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Try again')!;
+    archive.down = false;
+    await act(async () => retry.click());
+    expect(titles().some((t) => t.includes('Archived one'))).toBe(true);
+    expect(host.textContent).not.toContain('Try again');
+  });
+
   it('rien de demandé au chargement ; un post ouvert demande son seul texte', async () => {
     await render();
     expect(urls()).toEqual([]);
