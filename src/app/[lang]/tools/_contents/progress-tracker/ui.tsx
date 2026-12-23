@@ -216,6 +216,17 @@ export function SectionHeader({
   );
 }
 
+/** Nom d'une entrée en texte seul (lecteur d'écran) : mêmes mots que `TaskLabel`. */
+export function taskName(
+  def: TaskDefinition,
+  labels: TrackerLabels,
+  assets: TrackerAssets,
+): string {
+  if (!def.shopItemKey) return labels.tasks[def.id];
+  const name = assets.items[def.shopItemKey]?.name ?? def.shopItemKey;
+  return def.shopItemQuantity === undefined ? name : `${def.shopItemQuantity} x ${name}`;
+}
+
 /** Libellé d'une entrée : item du catalogue (qté + sprite + nom) ou i18n. */
 export function TaskLabel({
   def,

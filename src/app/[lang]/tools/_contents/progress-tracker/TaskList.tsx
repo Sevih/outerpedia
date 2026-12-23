@@ -34,7 +34,7 @@ import type {
   TrackerGuideLink,
   TrackerLabels,
 } from './contracts';
-import { TaskLabel } from './ui';
+import { TaskLabel, taskName } from './ui';
 
 /**
  * Lien « guide du boss en cours » (livre ouvert). Nouvel onglet : le suivi reste
@@ -156,7 +156,7 @@ function TaskItem({
     >
       <input
         type="checkbox"
-        aria-label={labels.tasks[def.id]}
+        aria-label={taskName(def, labels, assets)}
         checked={completed}
         onChange={(e) => {
           e.stopPropagation();
