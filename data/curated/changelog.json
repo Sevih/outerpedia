@@ -5457,31 +5457,31 @@
     "date": "2025-04-20",
     "type": "feature",
     "title": {
-      "en": "Major Data Pipeline Update",
-      "jp": "データパイプラインの大幅な更新",
-      "kr": "주요 데이터 파이프라인 업데이트",
-      "zh": "数据管道重大更新",
-      "fr": "Mise à jour majeure du pipeline de données",
-      "es": "Actualización mayor del pipeline de datos"
+      "en": "Major Character Data Update",
+      "jp": "キャラクターデータの大幅な更新",
+      "kr": "캐릭터 데이터 대규모 업데이트",
+      "zh": "角色数据重大更新",
+      "fr": "Mise à jour majeure des données des personnages",
+      "es": "Gran actualización de los datos de personajes"
     },
     "content": {
       "en": [
-        "Automated extraction and parsing of in-game data from `.bytes` files. Character JSONs are now generated with full skill info (enhancements, chain/dual effects, buffs/debuffs), exclusive equipment (`ee.json`), and recommended gear (`data/reco/`). Character data (excluding gear reco) will go live in a few days!"
+        "Character data now includes full skill info (enhancements, chain/dual effects, buffs/debuffs), exclusive equipment, and recommended gear. Character data (excluding gear reco) will go live in a few days!"
       ],
       "jp": [
-        "`.bytes` ファイルからのゲーム内データの自動抽出および解析。キャラクターの JSON ファイルには、スキル情報（エンハンスメント、チェーン／デュアル効果、バフ／デバフ）の全内容、専用装備（`ee.json`）、および推奨装備（`data/reco/`）が含まれるようになりました。 キャラクターデータ（装備推奨リストを除く）は、数日中に公開予定です！"
+        "キャラクターデータに、スキル情報の全内容（強化、チェーン／連携効果、バフ／デバフ）、専用装備、おすすめ装備が含まれるようになりました。キャラクターデータ（おすすめ装備を除く）は、数日中に公開予定です！"
       ],
       "kr": [
-        "`.bytes` 파일에서 게임 내 데이터를 자동으로 추출하고 파싱합니다. 이제 캐릭터 JSON 파일에는 전체 스킬 정보(강화 효과, 연쇄/이중 효과, 버프/디버프), 전용 장비(`ee.json`), 추천 장비(`data/reco/`)가 포함되어 생성됩니다. (장비 추천을 제외한) 캐릭터 데이터는 며칠 내로 공개될 예정입니다!"
+        "이제 캐릭터 데이터에 전체 스킬 정보(강화, 체인/협공 효과, 버프/디버프), 전용 장비, 추천 장비가 포함됩니다. 캐릭터 데이터(추천 장비 제외)는 며칠 내로 공개될 예정입니다!"
       ],
       "zh": [
-        "自动从 `.bytes` 文件中提取并解析游戏内数据。现在生成的角色 JSON 文件包含完整的技能信息（强化、连锁/双重效果、增益/减益）、专属装备（`ee.json`）以及推荐装备（`data/reco/`）。 角色数据（不包括装备推荐）将在几天后上线！"
+        "角色数据现已包含完整的技能信息（强化、连携/夹攻效果、增益/减益）、专属装备以及推荐装备。角色数据（不包括推荐装备）将在几天后上线！"
       ],
       "fr": [
-        "Extraction et analyse automatisées des données du jeu à partir des fichiers `.bytes`. Les fichiers JSON des personnages sont désormais générés avec toutes les informations relatives aux compétences (améliorations, effets en chaîne/doubles, buffs/débuffs), l'équipement exclusif (`ee.json`) et l'équipement recommandé (`data/reco/`). Les données de personnage (à l'exception des recommandations d'équipement) seront mises en ligne dans quelques jours !"
+        "Les données des personnages comprennent désormais toutes les informations sur les compétences (améliorations, effets de chaîne et d'attaque double, buffs/debuffs), l'équipement exclusif et l'équipement recommandé. Les données des personnages (hors équipement recommandé) seront mises en ligne dans quelques jours !"
       ],
       "es": [
-        "Extracción y análisis automatizados de los datos del juego a partir de archivos `.bytes`. Los JSON de personajes ahora se generan con información completa de skills (mejoras, efectos chain/dual, buffs/debuffs), equipo exclusivo (`ee.json`) y gear recomendado (`data/reco/`). ¡Los datos de personajes (sin la recomendación de gear) se publicarán en unos días!"
+        "Los datos de personajes ahora incluyen toda la información de habilidades (mejoras, efectos de cadena y de ataque dual, buffs/debuffs), el equipamiento exclusivo y el equipamiento recomendado. Los datos de personajes (sin el equipamiento recomendado) estarán disponibles en unos días."
       ]
     }
   },
