@@ -1,7 +1,7 @@
 /**
  * Le zip STORE du téléchargement par sélection de l'OST : CRC-32 de référence,
  * structure relue octet par octet, et une archive acceptée par un lecteur
- * tiers (`python3 -m zipfile -t`, qui revérifie les CRC).
+ * tiers (`python -m zipfile -t`, qui revérifie les CRC).
  */
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -100,16 +100,23 @@ describe('buildZip', () => {
     expect(readZip(zip)).toEqual([]);
   });
 
-  const hasPython = spawnSync('python3', ['--version']).status === 0;
-  it.skipIf(!hasPython)('acceptée par python3 -m zipfile -t', async () => {
+  // Sous Windows, `python3` n'est souvent que le raccourci du Store, qui échoue : `python` ensuite.
+  const python = ['python3', 'python'].find(
+    (cmd) => spawnSync(cmd, ['-c', 'import sys; sys.exit(sys.version_info[0] != 3)']).status === 0,
+  );
+  it.skipIf(!python)('acceptée par python -m zipfile -t', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'zip-store-'));
     try {
       const file = join(dir, 'sample.zip');
       writeFileSync(file, new Uint8Array(await buildZip(SAMPLE).arrayBuffer()));
-      const test = spawnSync('python3', ['-m', 'zipfile', '-t', file], { encoding: 'utf8' });
+      const test = spawnSync(python!, ['-X', 'utf8', '-m', 'zipfile', '-t', file], {
+        encoding: 'utf8',
+      });
       expect(test.stderr).toBe('');
       expect(test.status).toBe(0);
-      const list = spawnSync('python3', ['-m', 'zipfile', '-l', file], { encoding: 'utf8' });
+      const list = spawnSync(python!, ['-X', 'utf8', '-m', 'zipfile', '-l', file], {
+        encoding: 'utf8',
+      });
       for (const e of SAMPLE) expect(list.stdout).toContain(e.name);
     } finally {
       rmSync(dir, { recursive: true, force: true });
