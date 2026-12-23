@@ -8,12 +8,12 @@
     "es": "Venion"
   },
   "description": {
-    "en": "Walking Fortress Vault Venion world boss guide — adapt your teams to its buff state: phase-by-phase compositions and picks, up to Extreme League.",
-    "jp": "ワールドボス「歩行要塞バルトベニオン」攻略ガイド — ボスのバフ状態に合わせて編成を切り替えるのが鍵。フェーズ別編成、エクストリームリーグまで。",
-    "kr": "월드 보스 보행요새 발트베니온 공략 가이드 — 보스의 버프 상태에 맞춰 편성을 바꾸는 것이 핵심. 페이즈별 편성, 익스트림 리그까지.",
-    "zh": "世界首领移动要塞瓦尔特贝尼翁攻略指南 — 根据Boss的增益状态调整队伍：分阶段编成，直至极限联赛。",
-    "fr": "Guide du world boss Venion du Caveau de Walking Fortress — adapter les équipes à l'état de ses buffs : compositions phase par phase, jusqu'à l'Extreme League.",
-    "es": "Guía del jefe mundial Fortaleza ambulante Vault Venion — adapta tus equipos a su estado de bono: composiciones y elecciones fase por fase hasta la Liga Extrema."
+    "en": "Walking Fortress Vault Venion world boss guide — adapt your teams to its buff state: main and relay teams with recommended heroes, up to Extreme League.",
+    "jp": "ワールドボス「歩行要塞バルトベニオン」攻略ガイド — ボスのバフ状態に合わせて編成を切り替えるのが鍵。メインチームと交代チームの編成、エクストリームリーグまで。",
+    "kr": "월드 보스 보행요새 발트베니온 공략 가이드 — 보스의 버프 상태에 맞춰 편성을 바꾸는 것이 핵심. 주력 팀과 교대 팀 편성, 익스트림 리그까지.",
+    "zh": "世界首领移动要塞瓦尔特贝尼翁攻略指南 — 根据Boss的增益状态调整队伍：主队与替换队编成，直至极限联赛。",
+    "fr": "Guide du world boss Venion du Caveau de Walking Fortress — adapter les équipes à l'état de ses buffs : équipe principale et équipe de relais, jusqu'à l'Extreme League.",
+    "es": "Guía del jefe mundial Fortaleza ambulante Vault Venion — adapta tus equipos a su estado de bono: equipo principal y equipo de relevo, hasta la Liga Extrema."
   },
   "icon": "T_Banner_World_Boss_03",
   "author": "Sevih",
