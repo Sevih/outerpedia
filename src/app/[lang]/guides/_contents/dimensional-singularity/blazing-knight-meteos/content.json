@@ -419,7 +419,7 @@
           "reason": {
             "en": "Boss damage bonus for {E/fire} element",
             "jp": "「{E/fire}」要素のボスへのダメージボーナス",
-            "kr": "{E/fire} 원소의 보스 대미지 보너스",
+            "kr": "{E/fire} 원소의 보스 데미지 보너스",
             "zh": "{E/fire}元素的BOSS伤害加成",
             "fr": "Bonus de dégâts contre les boss pour l'élément «{E/fire} »",
             "es": "Bono de daño a jefe para el elemento {E/fire}"
