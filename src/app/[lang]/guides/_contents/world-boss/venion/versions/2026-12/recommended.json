@@ -210,91 +210,36 @@
       },
       "groups": [
         {
-          "characters": ["Demiurge Lambda", "Gnosis Dahlia", "Regina"],
+          "characters": ["Gnosis Dahlia", "Regina", "Demiurge Lambda"],
           "reason": {
-            "en": "Built-in {B/BT_STAT|ST_COUNTER_RATE}.",
-            "jp": "{B/BT_STAT|ST_COUNTER_RATE}内蔵。",
-            "kr": "{B/BT_STAT|ST_COUNTER_RATE} 내장.",
-            "zh": "内置{B/BT_STAT|ST_COUNTER_RATE}。",
-            "fr": "{B/BT_STAT|ST_COUNTER_RATE} intégrée.",
-            "es": "{B/BT_STAT|ST_COUNTER_RATE} integrado."
+            "en": "Characters that can {B/COUNTERATTACK} and should be placed on the left spot, since the boss's S1 always targets this spot.",
+            "jp": "{B/COUNTERATTACK}ができるキャラクター。ボスのS1は常に最左を狙うため、最左に配置しましょう。",
+            "kr": "{B/COUNTERATTACK}이 가능한 캐릭터. 보스의 S1은 항상 맨 왼쪽 자리를 노리므로 맨 왼쪽에 배치하세요.",
+            "zh": "能够{B/COUNTERATTACK}的角色。Boss的S1总是以最左边的位置为目标，因此应放在最左边。",
+            "fr": "Personnages avec {B/COUNTERATTACK}, à placer tout à gauche car le S1 du boss vise toujours cette place.",
+            "es": "Personajes con {B/COUNTERATTACK} que conviene colocar en la posición más a la izquierda, ya que el S1 del jefe siempre apunta a esa posición."
           }
         },
         {
-          "characters": ["Demiurge Lambda", "Maxwell", "Demiurge Stella", "Demiurge Astei"],
+          "characters": ["Demiurge Luna", "Drakhan"],
           "reason": {
-            "en": "AoE damage, stronger in phase 2.",
-            "jp": "全体攻撃。フェーズ2でダメージが増加。",
-            "kr": "광역 공격. 2페이즈에서 피해 증가.",
-            "zh": "群攻，在第2阶段伤害更高。",
-            "fr": "Dégâts AoE, plus forts en phase 2.",
-            "es": "Daño AoE, mayor en la fase 2."
+            "en": "{E/Light} DPS option with a {B/BT_ACTION_GAUGE} in their kit.",
+            "jp": "スキルに{B/BT_ACTION_GAUGE}を持つ{E/Light}DPSの選択肢。",
+            "kr": "스킬에 {B/BT_ACTION_GAUGE}가 있는 {E/Light} DPS 옵션.",
+            "zh": "技能中带有{B/BT_ACTION_GAUGE}的{E/Light}DPS选择。",
+            "fr": "Option DPS {E/Light} avec {B/BT_ACTION_GAUGE} dans leur kit.",
+            "es": "Opción de DPS {E/Light} con {B/BT_ACTION_GAUGE} en su kit."
           }
         },
         {
-          "characters": ["Gnosis Dahlia"],
+          "characters": ["Demiurge Drakhan", "Monad Eva", "Demiurge Saeran"],
           "reason": {
-            "en": "Her S3 ignores all of the boss's defense.",
-            "jp": "S3がボスの防御をすべて無視。",
-            "kr": "S3가 보스 방어력을 모두 무시.",
-            "zh": "S3无视首领全部防御。",
-            "fr": "Son S3 ignore toute la défense du boss.",
-            "es": "Su S3 ignora toda la defensa del jefe."
-          }
-        },
-        {
-          "characters": ["Demiurge Luna", "Maxwell"],
-          "reason": {
-            "en": "High damage and {B/BT_AP_CHARGE} on their chain bonus, allowing more bursts.",
-            "jp": "高ダメージに加え、チェーンボーナスの{B/BT_AP_CHARGE}でバースト回数が増加。",
-            "kr": "높은 데미지와 체인 보너스의 {B/BT_AP_CHARGE}으로 더 많은 버스트 가능.",
-            "zh": "高伤害，连携奖励提供{B/BT_AP_CHARGE}，带来更多爆发。",
-            "fr": "Forts dégâts et {B/BT_AP_CHARGE} sur leur bonus de chaîne, ce qui permet plus de bursts.",
-            "es": "Alto daño y {B/BT_AP_CHARGE} en su bono de cadena, lo que permite más bursts."
-          }
-        },
-        {
-          "characters": ["Drakhan"],
-          "reason": {
-            "en": "Gains {B/BT_ACTION_GAUGE} when attacking a target with a debuff.",
-            "jp": "デバフのある対象を攻撃すると{B/BT_ACTION_GAUGE}を獲得。",
-            "kr": "디버프가 있는 대상을 공격하면 {B/BT_ACTION_GAUGE} 획득.",
-            "zh": "攻击带有减益的目标时获得{B/BT_ACTION_GAUGE}。",
-            "fr": "Gagne {B/BT_ACTION_GAUGE} en attaquant une cible qui a un debuff.",
-            "es": "Obtiene {B/BT_ACTION_GAUGE} al atacar a un objetivo con un debuff."
-          }
-        },
-        {
-          "characters": ["Demiurge Saeran"],
-          "reason": {
-            "en": "Provides {B/BT_STAT|ST_DEF}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} and {B/BT_AP_CHARGE} on S3 before transforming.",
-            "jp": "変身前のS3で{B/BT_STAT|ST_DEF}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}、{B/BT_AP_CHARGE}を提供。",
-            "kr": "변신 전 S3로 {B/BT_STAT|ST_DEF}, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_AP_CHARGE}를 제공.",
-            "zh": "变身前的S3提供{B/BT_STAT|ST_DEF}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}和{B/BT_AP_CHARGE}。",
-            "fr": "Fournit {B/BT_STAT|ST_DEF}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} et {B/BT_AP_CHARGE} sur S3 avant la transformation.",
-            "es": "Proporciona {B/BT_STAT|ST_DEF}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} y {B/BT_AP_CHARGE} en S3 antes de transformarse."
-          }
-        },
-        {
-          "characters": ["Demiurge Drakhan"],
-          "reason": {
-            "en": "Alternative to {P/Demiurge Saeran}. Provides {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE} and {B/BT_STAT|ST_DEF} on S2.",
-            "jp": "{P/Demiurge Saeran}の代替。S2で{B/BT_BARRIER}、{B/BT_STAT|ST_PIERCE_POWER_RATE}、{B/BT_STAT|ST_DEF}を提供。",
-            "kr": "{P/Demiurge Saeran}의 대안. S2로 {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE}, {B/BT_STAT|ST_DEF}를 제공.",
-            "zh": "{P/Demiurge Saeran}的替代。S2提供{B/BT_BARRIER}、{B/BT_STAT|ST_PIERCE_POWER_RATE}和{B/BT_STAT|ST_DEF}。",
-            "fr": "Alternative à {P/Demiurge Saeran}. Fournit {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE} et {B/BT_STAT|ST_DEF} sur S2.",
-            "es": "Alternativa a {P/Demiurge Saeran}. Proporciona {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE} y {B/BT_STAT|ST_DEF} en S2."
-          }
-        },
-        {
-          "characters": ["Monad Eva"],
-          "reason": {
-            "en": "Alternative to {P/Demiurge Saeran}. {C/Healer} with {B/BT_INVINCIBLE} on S3.",
-            "jp": "{P/Demiurge Saeran}の代替。S3に{B/BT_INVINCIBLE}を持つ{C/Healer}。",
-            "kr": "{P/Demiurge Saeran}의 대안. S3에 {B/BT_INVINCIBLE}을 가진 {C/Healer}.",
-            "zh": "{P/Demiurge Saeran}的替代。S3具有{B/BT_INVINCIBLE}的{C/Healer}。",
-            "fr": "Alternative à {P/Demiurge Saeran}. {C/Healer} avec {B/BT_INVINCIBLE} sur S3.",
-            "es": "Alternativa a {P/Demiurge Saeran}. {C/Healer} con {B/BT_INVINCIBLE} en S3."
+            "en": "Good {E/Light} and {E/Dark} support. Putting a {AS/Counterattack Set} on them can help you to survive.",
+            "jp": "優秀な{E/Light}・{E/Dark}サポート。{AS/Counterattack Set}を装備させると生存しやすくなります。",
+            "kr": "좋은 {E/Light} 및 {E/Dark} 서포트. {AS/Counterattack Set}를 장착하면 생존에 도움이 됩니다.",
+            "zh": "优秀的{E/Light}和{E/Dark}辅助。为她们装备{AS/Counterattack Set}有助于生存。",
+            "fr": "Bons supports {E/Light} et {E/Dark}. Leur mettre un {AS/Counterattack Set} peut vous aider à survivre.",
+            "es": "Buenos supports {E/Light} y {E/Dark}. Equiparles un {AS/Counterattack Set} puede ayudarte a sobrevivir."
           }
         }
       ]
