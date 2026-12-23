@@ -55,6 +55,20 @@ describe('staleProposal', () => {
     expect(staleProposal(dir, root)).toMatch(/manifest\.dat/);
   });
 
+  it('périmée quand le build vient d’une autre version du jeu, même plus récent en date', () => {
+    const manifest = join(root, 'files/bundles/manifest.dat');
+    writeFileSync(manifest, '{"bundles":[],"version":"1.11.903"}');
+    utimesSync(manifest, new Date(2026, 11, 21), new Date(2026, 11, 21));
+    const built = (resVersion: string): void => {
+      writeFileSync(join(dir, 'game-version.json'), JSON.stringify({ resVersion }));
+      utimesSync(join(dir, 'game-version.json'), new Date(2026, 11, 23), new Date(2026, 11, 23));
+    };
+    built('1.11.902');
+    expect(staleProposal(dir, root)).toMatch(/1\.11\.902.*1\.11\.903/);
+    built('1.11.903');
+    expect(staleProposal(dir, root)).toBeNull();
+  });
+
   it('un solver/ rafraîchi par sync-derived ne rajeunit pas un vieux build', () => {
     at(join(dir, 'items.json'), 20);
     expect(staleProposal(dir, root)).toMatch(/items\.json/);
