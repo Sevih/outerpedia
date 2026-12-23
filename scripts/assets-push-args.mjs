@@ -4,7 +4,7 @@
  */
 
 export const USAGE =
-  'pnpm assets:push [--full] [--purge-only] [--prefix=<p>]… [--dry-run]   (détail en tête de scripts/assets-push.mjs)';
+  'pnpm assets:push [--full] [--purge-only] [--prefix=<p>]… [--dry-run]   (détail en tête de scripts/assets-push.mjs)\n  Options écrites sans « -- » devant : pnpm assets:push --dry-run';
 
 /**
  * Un argument inconnu est une ERREUR, jamais ignoré : le script envoie et purge

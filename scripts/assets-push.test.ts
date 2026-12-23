@@ -96,6 +96,7 @@ describe('assets-push.mjs', () => {
       const r = push('--full', arg);
       expect(r.status).toBe(1);
       expect(r.err).toContain("rien n'a été envoyé");
+      expect(r.err).toContain('sans « -- » devant');
       expect(r.calls).toEqual([]);
       expect(r.state).toEqual(UNTOUCHED);
     },
