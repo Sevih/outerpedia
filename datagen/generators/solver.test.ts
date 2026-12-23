@@ -864,6 +864,33 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
           },
         },
       },
+      // Ajout 23/12/2026 (règle (a)).
+      worldBossSeasons: {
+        arr: {
+          obj: {
+            season: '*',
+            boss: '*',
+            start: '*',
+            end: '*',
+            leagues: {
+              arr: {
+                obj: {
+                  id: '*',
+                  level: '*',
+                  dungeon: '*',
+                  name: '*',
+                  teams: '*',
+                  starRate: '*',
+                  minDamage: '*',
+                },
+                opt: {
+                  supporters: { arr: { obj: {}, opt: { class: '*', element: '*', rate: '*' } } },
+                },
+              },
+            },
+          },
+        },
+      },
     },
   },
   // Ajout 20/12/2026 (`schema` inchangé) ; World Boss et Guild Raid le 22/12/2026,

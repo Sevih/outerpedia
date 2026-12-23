@@ -105,7 +105,8 @@
  * modes de l'écran Teams (World Boss, Guild Raid, Chaos Rift, Dimensional
  * Singularity), id stable par mode, image et fenêtres d'ouverture, cf.
  * `solver-team-bosses.ts` ; `lineups` (ajout 20/12/2026) = le boss d'une équipe
- * enregistrée en jeu, par numéro du jeu.
+ * enregistrée en jeu, par numéro du jeu ; `worldBossSeasons` (ajout 23/12/2026) = les
+ * règles d'équipe du World Boss par saison et par ligue.
  * `boss-targets.json` (ajout 20/12/2026, `schema` inchangé) = les boss de Dimensional
  * Singularity comme cibles de dégâts : DEF et réduction par rang, EX Buff, passifs et
  * leurs conditions, aux règles du calculateur du site, cf. `solver-boss-targets.ts` ;

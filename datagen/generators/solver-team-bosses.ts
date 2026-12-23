@@ -36,6 +36,11 @@
  *     d'un autre élément.
  * `boss` = `id` d'un boss du mode ; un numéro sans boss jette.
  *
+ * `worldBossSeasons` (ajout 23/12/2026) : les règles d'équipe du World Boss, par
+ * saison et par ligue (`WorldBossLeagueTemplet`) — nombre d'équipes, bonus de
+ * Combat Power des quatre emplacements de supporters, dégâts de K. Entiers bruts
+ * des tables, comme le client les lit (`CWorldBoss.InitSupportTeam`).
+ *
  * Images : chemins sous `images/` sans extension (`<R2>/images/<chemin>.webp`).
  * La collecte d'assets lit ce fichier pour les bannières `ui/guides/` (même
  * namespace que les icônes de guides) ; `ui/singularity/` et
@@ -95,9 +100,49 @@ export interface TeamBossLineups {
   >;
 }
 
+/** Emplacement de supporter : `{}` = sans bonus, sinon une classe OU un élément. */
+export interface WorldBossSupporterSlot {
+  /** `CCT_*` brut. */
+  class?: string;
+  /** `CET_*` brut. */
+  element?: string;
+  /** Bonus de Combat Power, en millièmes (800 = ×1,8). */
+  rate?: number;
+}
+
+export interface WorldBossLeague {
+  /** `WorldBossLeagueTemplet.ID` : `WorldBossInfo.LeagueID` du compte. */
+  id: string;
+  /** 1 = la plus basse. */
+  level: number;
+  /** Clé de `lineups.worldBoss`. */
+  dungeon: string;
+  name: string;
+  /** Équipes de quatre héros qui se relaient. */
+  teams: 1 | 2;
+  /** Dégâts de K par étoile possédée, en dix-millièmes (15 = 0,15 %). */
+  starRate: number;
+  /** Plancher des dégâts de K ; dégâts FIXES dans une ligue sans supporters. */
+  minDamage: number;
+  /** Les quatre emplacements, dans l'ordre du jeu ; absent = ligue sans supporters. */
+  supporters?: WorldBossSupporterSlot[];
+}
+
+export interface WorldBossSeason {
+  season: number;
+  /** `id` d'un boss du mode `world-boss`. */
+  boss: string;
+  /** ISO UTC. */
+  start: string;
+  /** Fin des COMBATS (`RewardDate`), exclusive ; `windows` va jusqu'à `EndDate`. */
+  end: string;
+  leagues: WorldBossLeague[];
+}
+
 export interface TeamBossesFile {
   modes: TeamBossMode[];
   lineups: TeamBossLineups;
+  worldBossSeasons: WorldBossSeason[];
 }
 
 /** Modes de l'écran, icônes de catégorie du site (`GUIDE_CATEGORIES`, pool éditorial). */
@@ -201,6 +246,64 @@ export function worldBossLineups(
     out[dungeon] = { boss, league: leagueName(l.LeagueName ?? '') };
   }
   return out;
+}
+
+const SUPPORTER_SLOTS = 4;
+
+/** Les emplacements de supporters d'une ligue ; jette sur une règle inconnue. */
+function supporterSlots(l: Row): WorldBossSupporterSlot[] {
+  const fail = (why: string): never => {
+    throw new Error(`team-bosses : ligue de World Boss ${l.ID}, ${why}`);
+  };
+  const [types, values, rates] = [l.BonusCheckTypePos, l.BonusCheckValuePos, l.BonusRatePos].map(
+    (cell) => (cell ?? '').split(',').map((v) => v.trim()),
+  );
+  if ([types, values, rates].some((list) => list.length !== SUPPORTER_SLOTS))
+    fail(`${SUPPORTER_SLOTS} bonus d'emplacement attendus`);
+  return types.map((type, i) => {
+    if (type === 'NONE') return {};
+    const value = values[i];
+    const rate = Number(rates[i]);
+    if (!Number.isInteger(rate) || rate <= 0) fail(`taux « ${rates[i]} »`);
+    if (type === 'CHARACTER_CLASS_TYPE' && /^CCT_(?!NONE)/.test(value))
+      return { class: value, rate };
+    if (type === 'CHARACTER_ELEMENT_TYPE' && /^CET_(?!NONE)/.test(value))
+      return { element: value, rate };
+    return fail(`condition ${type} « ${value} »`);
+  });
+}
+
+/**
+ * Saisons de World Boss, triées par début, avec les règles de chaque ligue. Pur :
+ * exporté pour le test.
+ */
+export function worldBossSeasons(
+  seasons: Row[],
+  leagues: Row[],
+  leagueName: (key: string) => string,
+): WorldBossSeason[] {
+  const leaguesOf = groupBy(leagues, 'WorldBossID');
+  return seasons
+    .filter((s) => s.ID && s.BossID && s.StartDate)
+    .map((s) => ({
+      season: num(s.ID),
+      boss: s.BossID as string,
+      start: isoUtc(s.StartDate),
+      end: isoUtc(s.RewardDate),
+      leagues: (leaguesOf.get(s.ID as string) ?? [])
+        .map((l): WorldBossLeague => ({
+          id: l.ID ?? '',
+          level: num(l.Level),
+          dungeon: l.DungeonID ?? '',
+          name: leagueName(l.LeagueName ?? ''),
+          teams: l.UseSecondDeck === 'True' ? 2 : 1,
+          starRate: num(l.BonusStarRate),
+          minDamage: num(l.SupportorDamage),
+          ...(l.UseSupportorDeck === 'True' ? { supporters: supporterSlots(l) } : {}),
+        }))
+        .sort((a, b) => a.level - b.level),
+    }))
+    .sort((a, b) => a.start.localeCompare(b.start));
 }
 
 /**
@@ -402,5 +505,10 @@ export function buildTeamBosses(inputs: {
       mode('pursuit-operation', [...po.values()]),
     ],
     lineups,
+    worldBossSeasons: worldBossSeasons(
+      loadTable('WorldBossTemplet'),
+      loadTable('WorldBossLeagueTemplet'),
+      (key) => resolveText(sys, key).en,
+    ),
   };
 }

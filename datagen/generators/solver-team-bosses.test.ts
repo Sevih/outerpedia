@@ -5,9 +5,10 @@
  *   - PARITÉ avec la rotation du site (`singularityStateAt`) sur le
  *     `singularity.json` committé : le badge « Live now » de gear-solver et la
  *     page Singularity du site désignent le même boss, jour par jour ;
+ *   - `worldBossSeasons` : la règle seule, puis la saison 27 lue des tables ;
  *   - invariants du fichier committé, dès qu'il est promu.
  *
- * Tourne SANS `.gamedata`.
+ * Tourne SANS `.gamedata`, sauf la saison 27 (ignorée sans lui).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -15,9 +16,12 @@ import { describe, expect, it } from 'vitest';
 import singularityData from '../../data/generated/singularity.json';
 import { singularityStateAt } from '@/lib/data/singularity';
 import type { SingularityData } from './singularity';
+import { gamedata } from '../lib/paths';
+import { loadTable } from '../lib/tables';
 import {
   singularityBossWindows,
   worldBossLineups,
+  worldBossSeasons,
   type TeamBossesFile,
 } from './solver-team-bosses';
 
@@ -125,6 +129,120 @@ describe('worldBossLineups — boss et ligue par donjon', () => {
   });
 });
 
+describe('worldBossSeasons — règles par saison et par ligue', () => {
+  const seasons = [
+    {
+      ID: '26',
+      BossID: 'B',
+      StartDate: '2026-10-20 0:00:00',
+      RewardDate: '2026-10-27 0:00:00',
+      EndDate: '2026-11-10 0:00:00',
+    },
+    {
+      ID: '3',
+      BossID: 'A',
+      StartDate: '2024-07-02 0:00:00',
+      RewardDate: '2024-07-09 0:00:00',
+      EndDate: '2024-07-23 0:00:00',
+    },
+  ];
+  const league = (over: Record<string, string>) => ({
+    ID: '95',
+    WorldBossID: '26',
+    Level: '4',
+    DungeonID: 'D4',
+    LeagueName: 'EXTREME',
+    BonusCheckTypePos: 'NONE,CHARACTER_ELEMENT_TYPE,CHARACTER_CLASS_TYPE,CHARACTER_CLASS_TYPE',
+    BonusCheckValuePos: 'CET_NONE,CET_FIRE,CCT_RANGER,CCT_PRIEST',
+    BonusRatePos: '0,100,100,800',
+    BonusStarRate: '15',
+    SupportorDamage: '0',
+    UseSecondDeck: 'True',
+    UseSupportorDeck: 'True',
+    ...over,
+  });
+  const single = {
+    ID: '92',
+    Level: '1',
+    DungeonID: 'D1',
+    LeagueName: 'NORMAL',
+    SupportorDamage: '100000',
+    UseSecondDeck: 'False',
+    UseSupportorDeck: 'False',
+  };
+
+  it('saisons par début, fin des combats, ligues par niveau, emplacements dans l’ordre', () => {
+    const out = worldBossSeasons(seasons, [league({}), league(single)], (k) => k);
+    expect(out.map((s) => s.season)).toEqual([3, 26]);
+    expect(out[1]).toEqual({
+      season: 26,
+      boss: 'B',
+      start: '2026-10-20T00:00:00Z',
+      end: '2026-10-27T00:00:00Z',
+      leagues: [
+        {
+          id: '92',
+          level: 1,
+          dungeon: 'D1',
+          name: 'NORMAL',
+          teams: 1,
+          starRate: 15,
+          minDamage: 100000,
+        },
+        {
+          id: '95',
+          level: 4,
+          dungeon: 'D4',
+          name: 'EXTREME',
+          teams: 2,
+          starRate: 15,
+          minDamage: 0,
+          supporters: [
+            {},
+            { element: 'CET_FIRE', rate: 100 },
+            { class: 'CCT_RANGER', rate: 100 },
+            { class: 'CCT_PRIEST', rate: 800 },
+          ],
+        },
+      ],
+    });
+  });
+
+  it('jette sur une condition, un taux ou un nombre d’emplacements inconnus', () => {
+    const build = (over: Record<string, string>) => () =>
+      worldBossSeasons(seasons, [league(over)], (k) => k);
+    expect(build({ BonusCheckTypePos: 'NONE,NONE,NONE,AUTRE' })).toThrow(/ligue de World Boss 95/);
+    expect(build({ BonusRatePos: '0,100,100,0' })).toThrow(/taux/);
+    expect(build({ BonusRatePos: '0,100,100' })).toThrow(/4 bonus/);
+  });
+
+  it.runIf(existsSync(gamedata('parsed/WorldBossLeagueTemplet.json')))(
+    'saison 27 (Vault Venion) : combats du 22 au 29/12, trois emplacements Healer à +80 %',
+    () => {
+      const out = worldBossSeasons(
+        loadTable('WorldBossTemplet'),
+        loadTable('WorldBossLeagueTemplet'),
+        (k) => k,
+      );
+      const s = out.find((x) => x.season === 27);
+      expect(s).toMatchObject({
+        boss: '4086013',
+        start: '2026-12-22T00:00:00Z',
+        end: '2026-12-29T00:00:00Z',
+      });
+      const healer = { class: 'CCT_PRIEST', rate: 800 };
+      const rules = s?.leagues.map((l) => [l.id, l.teams, l.starRate, l.minDamage, l.supporters]);
+      const slots = [{}, healer, healer, healer];
+      expect(rules).toEqual([
+        ['96', 1, 15, 100000, undefined],
+        ['97', 1, 15, 150000, undefined],
+        ['98', 2, 15, 200000, slots],
+        ['99', 2, 15, 0, slots],
+      ]);
+    },
+  );
+});
+
 describe('team-bosses.json — invariants (dès sa promotion)', () => {
   const path = resolve('data/generated/solver/team-bosses.json');
   it.runIf(existsSync(path))(
@@ -167,6 +285,18 @@ describe('team-bosses.json — invariants (dès sa promotion)', () => {
         for (const [id, l] of Object.entries(lineups?.[key] ?? {}))
           if (l.boss !== undefined && !ids.has(l.boss))
             bad.push(`lineups/${key}/${id} : boss ${l.boss} hors du mode`);
+      }
+      // `worldBossSeasons` : ajout 23/12/2026, absent du fichier promu avant.
+      const wbIds = new Set(file.modes.find((m) => m.id === 'world-boss')?.bosses.map((b) => b.id));
+      for (const s of (file as Partial<TeamBossesFile>).worldBossSeasons ?? []) {
+        if (!wbIds.has(s.boss)) bad.push(`saison ${s.season} : boss ${s.boss} hors du mode`);
+        if (!(Date.parse(s.start) < Date.parse(s.end))) bad.push(`saison ${s.season} : dates`);
+        if (!s.leagues.length) bad.push(`saison ${s.season} : aucune ligue`);
+        for (const l of s.leagues) {
+          if (!l.id || !l.name) bad.push(`saison ${s.season} : ligue sans id ou sans nom`);
+          if (lineups?.worldBoss[l.dungeon]?.boss !== s.boss)
+            bad.push(`saison ${s.season} : donjon ${l.dungeon} hors de lineups`);
+        }
       }
       expect(bad).toEqual([]);
     },
