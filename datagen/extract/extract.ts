@@ -168,7 +168,7 @@ async function main(): Promise<void> {
   if (what === 'bytes' || what === 'all') extractBytes(force);
   if (what === 'images' || what === 'all') extractImages(force);
   // L'audio (OST) : sa propre chaîne (WAV → fusion intro/loop → mp3), déléguée.
-  if (what === 'audio' || what === 'all') runAudio();
+  if (what === 'audio' || what === 'all') runAudio(force);
   // Les wallpapers DÉRIVENT du pool d'images (scan + dédup sharp) : donc APRÈS
   // images, et asynchrone. Délégué à extract-wallpapers.ts.
   if (what === 'wallpapers' || what === 'all') await runWallpapers();

@@ -34,7 +34,7 @@
  * mesure que le bucket grossit), et un nom déjà présent était sauté SANS aucune
  * comparaison — une image corrigée en gardant son nom n'était jamais renvoyée.
  * On tient donc l'état nous-mêmes dans `datagen/assets/pushed.json` (clé → sha1
- * du contenu poussé, VERSIONNÉ) : on hache le staging (~1 s pour 140 Mo), on
+ * du contenu poussé, ou de sa SOURCE pour l'audio : `src:…`, VERSIONNÉ) : on hache le staging (~1 s pour 140 Mo), on
  * diffe, on n'envoie que ce qui a réellement changé. Aucun appel de listing.
  *
  * Le Cache-Control dissocie les deux caches, qui n'ont pas les mêmes contraintes :
@@ -63,7 +63,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parsePushArgs, USAGE } from './assets-push-args.mjs';
-import { nextPushedState } from './assets-push-state.mjs';
+import { nextPushedState, withSources } from './assets-push-state.mjs';
 
 const args = parsePushArgs(process.argv.slice(2));
 if ('error' in args) {
@@ -172,12 +172,25 @@ function hashStaging() {
   return out;
 }
 
-const current = hashStaging();
 let pushed = /** @type {Record<string, string>} */ ({});
 try {
   pushed = JSON.parse(readFileSync(STATE_FILE, 'utf8'));
 } catch {
   /* premier push, ou état jamais écrit */
+}
+// L'audio se compare par sa source, pas par ses octets (cf. `withSources`).
+let sources = /** @type {Record<string, string>} */ ({});
+try {
+  sources = JSON.parse(readFileSync(join(STAGING, '.audio-sources.json'), 'utf8'));
+} catch {
+  /* staging d'avant ce suivi, ou sans audio */
+}
+const { current, unknown } = withSources(hashStaging(), pushed, sources);
+if (unknown.length) {
+  console.warn(
+    `⚠ ${unknown.length} piste(s) audio de source inconnue, supposée(s) inchangée(s) : lance\n` +
+      '  pnpm datagen:extract-audio puis pnpm assets:collect-audio pour les comparer.',
+  );
 }
 // `--full` ignore l'état comme référence de comparaison, mais on GARDE le fichier
 // lu pour la fusion finale : une clé poussée jadis puis retirée du staging vit

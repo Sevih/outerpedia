@@ -19,28 +19,42 @@
  * les images extraites, pool possédé par ce repo (fin de la dépendance à
  * `outerpedia-v2/public/audio/bgm`). `assets:collect-audio` le collecte ensuite.
  *
- * Usage : `pnpm datagen:extract-audio` (autonome), OU branché sur l'ombrelle
+ * INCRÉMENTAL, SUR LA SOURCE : chaque piste porte l'empreinte de ses bundles et des
+ * réglages d'encodage (`trackSource`), notée à côté du pool. Une piste dont
+ * l'empreinte n'a pas bougé n'est ni extraite ni réencodée (`--force` rejoue tout).
+ * La même empreinte sert de juge à `assets:push` : les deux PC n'ont pas le même
+ * ffmpeg, donc un même son y donne des mp3 aux octets différents, et comparer ces
+ * octets renvoyait toute l'OST sur R2 à chaque changement de PC (8 fois entre le
+ * 11/09 et le 23/12/2026).
+ *
+ * Usage : `pnpm datagen:extract-audio [--force]` (autonome), OU branché sur l'ombrelle
  * `pnpm datagen:extract [all]` via `runAudio()` (cf. datagen/extract/extract.ts).
  * Outils auto-résolus via `ensureTool` (tirés de leur source s'ils manquent —
  * R2, release GitHub selon la plateforme, ou commande système) : AssetStudio
  * + ffmpeg. Surcharges d'exe : ASTUDIO_CLI, FFMPEG (build local).
  */
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { parse as parsePath, resolve } from 'node:path';
 import { rmTree, walkFiles } from '../lib/fs';
 import { isMain } from '../lib/is-main';
 import { ASSETSTUDIO, FFMPEG, ensureTool } from './tools';
-import { bundlesFor, readManifest, stageBundles } from '../lib/bundle-manifest';
+import { assetName, readManifest, stageBundles, type BundleInfo } from '../lib/bundle-manifest';
+import { readCuratedJson, writeTextAtomic } from '../lib/json';
 import { gamedata } from '../lib/paths';
 
 const ROOT = gamedata();
 const BUNDLES = resolve(ROOT, 'files/bundles');
 const OUT_BGM = resolve(ROOT, 'extracted/audio/bgm');
 const WAV_TMP = resolve(ROOT, 'extracted/audio/_wav');
+/** Empreinte de la source de chaque mp3 du pool (`<piste>.mp3` → `trackSource`). */
+export const BGM_SOURCES = resolve(ROOT, 'extracted/audio/bgm-sources.json');
 
 const BITRATE = '192k';
+/** Les réglages d'encodage, communs à toutes les pistes — ils entrent dans l'empreinte. */
+const ENCODE_ARGS = ['-b:a', BITRATE, '-map_metadata', '-1'];
 // Familles de ResourceFile portées par l'OST (inchangées — même jeu).
 const BGM_FILTER =
   '^(Agitpunkt|Battle_|Boss_|Event_|Guild_Agit|Intro|Lobby_|Remains_|Scene_|Gacha_BGM|Monadgate|Result_|RTPVP_|RuinIsland)';
@@ -54,8 +68,51 @@ function ffmpegBin(): string {
   return process.env.FFMPEG ?? ensureTool(FFMPEG);
 }
 
-/** 1) Extraction WAV depuis les bundles, à plat dans `WAV_TMP`. */
-function extractWavs(): number {
+/** Une piste de l'OST : son mp3 et les bundles du jeu dont elle sort. */
+export interface Track {
+  /** Stem du mp3 = `ResourceFile` du jeu (contrat de nommage, cf. en-tête). */
+  name: string;
+  /** Un bundle, ou deux quand `<name>_intro` est fusionnée devant. */
+  parts: Array<{ asset: string; bundle: BundleInfo }>;
+}
+
+/**
+ * Les pistes à produire, lues du manifeste (un bundle par fichier son) : paires
+ * `X_intro` + `X` fusionnées sous `X`, le reste isolé. Insensible à la casse.
+ */
+export function planTracks(infos: BundleInfo[]): Track[] {
+  const filter = new RegExp(BGM_FILTER);
+  const byStem = new Map<string, Track['parts'][number]>();
+  for (const bundle of infos)
+    for (const path of bundle.assets) {
+      const asset = assetName(path);
+      if (/\.(ogg|wav|mp3)$/i.test(path) && filter.test(asset))
+        byStem.set(asset.toLowerCase(), { asset, bundle });
+    }
+  const tracks: Track[] = [];
+  for (const [stem, part] of byStem) {
+    if (stem.endsWith('_intro') && byStem.has(stem.slice(0, -'_intro'.length))) continue;
+    const intro = byStem.get(`${stem}_intro`);
+    tracks.push({ name: part.asset, parts: intro ? [intro, part] : [part] });
+  }
+  return tracks.sort((a, b) => (a.name < b.name ? -1 : 1));
+}
+
+/**
+ * Empreinte de ce dont un mp3 est FAIT : ses bundles, dans l'ordre de lecture, et
+ * les réglages d'encodage. Le nom d'un bundle change avec son contenu (même règle
+ * que `bundlesSignature`) et les deux PC lisent le même manifeste : l'empreinte y
+ * est la même, là où ni les octets du mp3 ni le décodage en WAV ne sont garantis.
+ */
+export function trackSource(track: Track, encode: readonly string[] = ENCODE_ARGS): string {
+  const parts = track.parts.map((p) => `${p.bundle.filename}:${p.bundle.fileSize}`);
+  return createHash('sha1')
+    .update([...parts, ...encode].join('\n'))
+    .digest('hex');
+}
+
+/** 1) Extraction WAV des bundles donnés, à plat dans `WAV_TMP`. */
+function extractWavs(bundles: BundleInfo[]): number {
   const bin = process.env.ASTUDIO_CLI ?? ensureTool(ASSETSTUDIO);
   rmTree(WAV_TMP);
   mkdirSync(WAV_TMP, { recursive: true });
@@ -65,7 +122,6 @@ function extractWavs(): number {
   // bundles (19 Go) fait construire à AssetStudio la liste d'assets de TOUT le
   // jeu : mesuré à 25 Go résidents le 28/08/2026, tué par l'OOM killer sur une
   // machine de 30 Go. Le manifeste ramène ça à 263 bundles / 814 Mo.
-  const bundles = bundlesFor(readManifest(), { name: new RegExp(BGM_FILTER) });
   const input = stageBundles('audio', bundles);
   console.log(
     `↻ extraction de l’audio (BGM) — ${bundles.length} bundle(s), ` +
@@ -118,43 +174,14 @@ function extractWavs(): number {
   return readdirSync(WAV_TMP).filter((f) => f.toLowerCase().endsWith('.wav')).length;
 }
 
-interface Pair {
-  base: string;
-  main: string;
-  intro: string;
-}
-
-/** 2) Paires `X_intro` + `X` (par stem, insensible à la casse) ; le reste isolé. */
-function findPairs(): { pairs: Pair[]; standalone: string[] } {
-  const wavs = readdirSync(WAV_TMP).filter((f) => f.toLowerCase().endsWith('.wav'));
-  const byStem = new Map<string, string>();
-  for (const f of wavs) byStem.set(parsePath(f).name.toLowerCase(), f);
-
-  const pairs: Pair[] = [];
-  const paired = new Set<string>();
-  for (const [stem, file] of byStem) {
-    if (stem.endsWith('_intro')) continue;
-    const intro = byStem.get(`${stem}_intro`);
-    if (intro) {
-      pairs.push({ base: parsePath(file).name, main: file, intro });
-      paired.add(file.toLowerCase());
-      paired.add(intro.toLowerCase());
-    }
-  }
-  const standalone = wavs.filter((f) => !paired.has(f.toLowerCase()));
-  return { pairs, standalone };
-}
-
 /** Concatène intro+loop en un seul mp3 (démuxeur concat, params partagés). */
 function mergeToMp3(ffmpeg: string, intro: string, main: string, out: string): void {
   const list = resolve(parsePath(out).dir, '_concat_list.txt');
   writeFileSync(list, `file '${intro.replace(/\\/g, '/')}'\nfile '${main.replace(/\\/g, '/')}'\n`);
   try {
-    execFileSync(
-      ffmpeg,
-      ['-y', '-f', 'concat', '-safe', '0', '-i', list, '-b:a', BITRATE, '-map_metadata', '-1', out],
-      { stdio: 'ignore' },
-    );
+    execFileSync(ffmpeg, ['-y', '-f', 'concat', '-safe', '0', '-i', list, ...ENCODE_ARGS, out], {
+      stdio: 'ignore',
+    });
   } finally {
     try {
       unlinkSync(list);
@@ -166,51 +193,83 @@ function mergeToMp3(ffmpeg: string, intro: string, main: string, out: string): v
 
 /** Transcode un WAV isolé en mp3. */
 function convertToMp3(ffmpeg: string, input: string, out: string): void {
-  execFileSync(ffmpeg, ['-y', '-i', input, '-b:a', BITRATE, '-map_metadata', '-1', out], {
+  execFileSync(ffmpeg, ['-y', '-i', input, ...ENCODE_ARGS, out], {
     stdio: 'ignore',
   });
 }
 
-/** Extraction complète de l'OST — appelable seul ou depuis l'ombrelle `extract`. */
-export function runAudio(): void {
+/**
+ * L'OST — appelable seule ou depuis l'ombrelle `extract`. Ne refait que les pistes
+ * dont la source a bougé, ou toutes avec `force`.
+ */
+export function runAudio(force = false): void {
   if (!existsSync(BUNDLES)) {
     throw new Error(`bundles absents (${BUNDLES}) — lance d'abord la récupération des bundles.`);
   }
-  const ffmpeg = ffmpegBin();
-
-  const count = extractWavs();
-  if (!count) {
-    console.log('⚠ aucun WAV extrait (filtre trop strict ou bundles sans audio).');
+  const tracks = planTracks(readManifest());
+  if (!tracks.length) {
+    console.log('⚠ aucune piste au manifeste (filtre trop strict ou bundles sans audio).');
     return;
   }
-  console.log(`✓ ${count} WAV extraits.`);
+  const done = readCuratedJson<Record<string, string>>(BGM_SOURCES) ?? {};
+  const file = (t: Track): string => `${t.name}.mp3`;
+  const out = (t: Track): string => resolve(OUT_BGM, file(t));
+  const stale = tracks.filter(
+    (t) => force || !existsSync(out(t)) || done[file(t)] !== trackSource(t),
+  );
 
-  // Sortie propre : on repart de zéro (les mp3 sont dérivés, pas des sources).
-  rmTree(OUT_BGM);
+  // Le pool ne garde que les pistes du jeu, et une piste à refaire perd son
+  // empreinte AVANT : une passe coupée en route la refera. Son ancien mp3 reste
+  // tant que le nouveau n'est pas là : une extraction ratée ne vide pas le pool.
+  const planned = new Set(tracks.map(file));
+  const redo = new Set(stale.map(file));
+  const kept = Object.fromEntries(
+    Object.entries(done).filter(([f]) => planned.has(f) && !redo.has(f)),
+  );
+  const note = (): void =>
+    writeTextAtomic(BGM_SOURCES, `${JSON.stringify(kept, Object.keys(kept).sort(), 2)}\n`);
   mkdirSync(OUT_BGM, { recursive: true });
-
-  const { pairs, standalone } = findPairs();
-  let merged = 0;
-  for (const { base, main, intro } of pairs) {
-    mergeToMp3(
-      ffmpeg,
-      resolve(WAV_TMP, intro),
-      resolve(WAV_TMP, main),
-      resolve(OUT_BGM, `${base}.mp3`),
+  for (const f of readdirSync(OUT_BGM)) if (!planned.has(f)) unlinkSync(resolve(OUT_BGM, f));
+  note();
+  if (!stale.length) {
+    console.log(
+      `⏭  audio (BGM) : ${tracks.length} pistes, sources inchangées — sautées (--force pour rejouer).`,
     );
-    merged++;
-  }
-  let converted = 0;
-  for (const f of standalone) {
-    convertToMp3(ffmpeg, resolve(WAV_TMP, f), resolve(OUT_BGM, `${parsePath(f).name}.mp3`));
-    converted++;
+    return;
   }
 
+  const ffmpeg = ffmpegBin();
+  const count = extractWavs(stale.flatMap((t) => t.parts.map((p) => p.bundle)));
+  console.log(`✓ ${count} WAV extraits.`);
+  const wavs = new Map(readdirSync(WAV_TMP).map((f) => [parsePath(f).name.toLowerCase(), f]));
+
+  let merged = 0;
+  let converted = 0;
+  const missing: string[] = [];
+  for (const t of stale) {
+    const inputs = t.parts.map((p) => wavs.get(p.asset.toLowerCase()));
+    if (inputs.some((f) => f === undefined)) {
+      missing.push(t.name);
+      continue;
+    }
+    const [first, second] = inputs.map((f) => resolve(WAV_TMP, f!));
+    if (second) {
+      mergeToMp3(ffmpeg, first!, second, out(t));
+      merged++;
+    } else {
+      convertToMp3(ffmpeg, first!, out(t));
+      converted++;
+    }
+    kept[file(t)] = trackSource(t);
+  }
+  note();
   rmTree(WAV_TMP);
-  const total = readdirSync(OUT_BGM).filter((f) => f.endsWith('.mp3')).length;
+  if (missing.length)
+    console.warn(`⚠ ${missing.length} piste(s) sans WAV, pas refaites : ${missing.join(', ')}`);
   console.log(
-    `✅ Audio extrait : ${total} mp3 (${merged} fusionnés intro+loop, ${converted} isolés) → ${OUT_BGM}`,
+    `✅ Audio extrait : ${merged + converted} mp3 (${merged} fusionnés intro+loop, ${converted} isolés), ` +
+      `${tracks.length - stale.length} inchangés → ${OUT_BGM}`,
   );
 }
 
-if (isMain(import.meta.url)) runAudio();
+if (isMain(import.meta.url)) runAudio(process.argv.includes('--force'));

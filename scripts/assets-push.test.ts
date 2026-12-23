@@ -122,6 +122,46 @@ describe('assets-push.mjs', () => {
   });
 });
 
+describe('audio : comparé par sa source', () => {
+  const KEY = 'audio/bgm/Lobby_01.mp3';
+  beforeEach(() => {
+    rmSync(join(dir, '.assets-staging/images'), { recursive: true });
+    keys();
+    write(`.assets-staging/${KEY}`, 'octets de ce poste');
+    write(STATE, JSON.stringify({ [KEY]: 'src:s1' }));
+  });
+  const staged = (source: string): void =>
+    write('.assets-staging/.audio-sources.json', JSON.stringify({ [KEY]: source }));
+
+  it('même source : rien ne part', () => {
+    staged('s1');
+    const r = push();
+    expect(r).toMatchObject({ status: 0, err: '', calls: ['rclone version'] });
+    expect(r.state).toEqual({ [KEY]: 'src:s1' });
+  });
+
+  it('source nouvelle : la piste part et l’état la note', () => {
+    staged('s2');
+    const r = push();
+    expect(r.calls).toContain('rclone copy');
+    expect(r.state).toEqual({ [KEY]: 'src:s2' });
+  });
+
+  it.each(['--full', '--prefix=audio/'])('%s force l’envoi malgré la même source', (arg) => {
+    staged('s1');
+    const r = push(arg);
+    expect(r.calls).toContain('rclone copy');
+    expect(r.state).toEqual({ [KEY]: 'src:s1' });
+  });
+
+  it('staging sans empreinte : rien ne part, et c’est dit', () => {
+    const r = push();
+    expect(r.calls).toEqual(['rclone version']);
+    expect(r.err).toContain('1 piste(s) audio de source inconnue');
+    expect(r.state).toEqual({ [KEY]: 'src:s1' });
+  });
+});
+
 describe('parsePushArgs', () => {
   it('lit les options connues, --prefix répétable', () => {
     expect(parsePushArgs(['--full', '--prefix=a/', '--prefix=b/', '--dry-run'])).toEqual({
