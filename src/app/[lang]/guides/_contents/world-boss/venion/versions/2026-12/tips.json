@@ -11,20 +11,20 @@
       },
       "tips": [
         {
-          "en": "Ground Blast changes Venion's buff during the fight, so it is not fixed for a whole phase. The first one in each phase is random. If that buff is still active when Venion uses Ground Blast again, it gains the other one. Swap teams accordingly.",
-          "jp": "ベニオンのバフは「大地発破」によって戦闘中に変わるため、フェーズ中ずっと同じではありません。各フェーズの最初のバフはランダムです。そのバフが残っている間に再び「大地発破」を使うと、もう一方のバフを獲得します。バフに合わせてチームを交代しましょう。",
-          "kr": "베니온의 버프는 '대지 발파'로 전투 중에 바뀌므로, 한 페이즈 내내 같지 않습니다. 각 페이즈의 첫 버프는 무작위입니다. 그 버프가 남아 있을 때 다시 '대지 발파'를 사용하면 다른 쪽 버프를 얻습니다. 버프에 맞춰 팀을 교체하세요.",
-          "zh": "贝尼翁的增益会因「爆破大地」在战斗中改变，并非整个阶段固定不变。每个阶段的第一个增益是随机的。若该增益仍在持续时再次使用「爆破大地」，则会获得另一个增益。请据此更换队伍。",
-          "fr": "Blastoir du sol change le buff de Venion en cours de combat : il n'est donc pas fixe pendant une phase. Le premier de chaque phase est aléatoire. S'il est encore actif quand Venion réutilise Blastoir du sol, il obtient l'autre. Changez d'équipe en conséquence.",
-          "es": "Explosión terrestre cambia el bono de Venion durante el combate, así que no es fijo en toda una fase. El primero de cada fase es aleatorio. Si sigue activo cuando Venion vuelve a usar Explosión terrestre, obtiene el otro. Cambia de equipo en consecuencia."
+          "en": "Ground Blast changes Venion's buff during the fight, even within a phase. Keep an eye on it and swap teams accordingly.",
+          "jp": "ベニオンのバフは「大地発破」により、同じフェーズ中でも変わります。バフを確認し、合わせてチームを交代しましょう。",
+          "kr": "베니온의 버프는 '대지 발파'로 같은 페이즈 중에도 바뀝니다. 버프를 확인하고 그에 맞춰 팀을 교체하세요.",
+          "zh": "「爆破大地」会改变贝尼翁的增益，即使在同一阶段内。请留意增益并据此更换队伍。",
+          "fr": "Blastoir du sol change le buff de Venion en cours de combat, même au sein d'une phase. Surveillez-le et changez d'équipe en conséquence.",
+          "es": "Explosión terrestre cambia el bono de Venion durante el combate, incluso dentro de una misma fase. Vigílalo y cambia de equipo en consecuencia."
         },
         {
-          "en": "Venion's basic attack always targets the hero in the first slot. Preferably put a hero who counterattacks there: Extra Skills are disabled, but counterattacks still work.",
-          "jp": "ベニオンの通常スキルは必ず1番目の枠を狙います。反撃できるヒーローを優先して置きましょう。追加スキルは封印されますが、反撃は発動します。",
-          "kr": "베니온의 기본 공격은 항상 1번 자리의 영웅을 노립니다. 반격할 수 있는 영웅을 우선 배치하세요. 추가 스킬은 봉인되지만 반격은 그대로 발동합니다.",
-          "zh": "贝尼翁的基本攻击始终以1号位为目标。请优先在此放置能够反击的角色：额外技能会被封印，但反击仍可触发。",
-          "fr": "L'attaque de base de Venion vise toujours le héros en première place. Mettez-y de préférence un héros qui contre-attaque : les compétences bonus sont désactivées, mais les contre-attaques fonctionnent toujours.",
-          "es": "El golpe básico de Venion siempre apunta al héroe de la primera posición. Coloca ahí preferiblemente a uno que contraataque: las Habilidades Extra están desactivadas, pero los contraataques siguen funcionando."
+          "en": "Venion's basic attack always targets the first slot. Preferably place a hero with {B/BT_STAT|ST_COUNTER_RATE} there.",
+          "jp": "ベニオンの通常スキルは必ず1番目の枠を狙います。{B/BT_STAT|ST_COUNTER_RATE}を持つヒーローを優先して置きましょう。",
+          "kr": "베니온의 기본 공격은 항상 1번 자리를 노립니다. {B/BT_STAT|ST_COUNTER_RATE}을 가진 영웅을 우선 배치하세요.",
+          "zh": "贝尼翁的基本攻击始终以1号位为目标。请优先在此放置拥有{B/BT_STAT|ST_COUNTER_RATE}的角色。",
+          "fr": "L'attaque de base de Venion vise toujours la première place. Mettez-y de préférence un héros avec {B/BT_STAT|ST_COUNTER_RATE}.",
+          "es": "El golpe básico de Venion siempre apunta a la primera posición. Coloca ahí preferiblemente a un héroe con {B/BT_STAT|ST_COUNTER_RATE}."
         },
         {
           "en": "For gear, aim for Penetration first: a Penetration accessory, then {AS/Penetration}. {D/BT_STAT|ST_DEF} does not work on Venion.",
