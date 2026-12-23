@@ -36,7 +36,7 @@ export function walkFiles(
 
 /**
  * Suppression récursive AVEC nouvel essai — pour les sorties de `.gamedata`
- * reparties de zéro (extract, extract-audio, extract-wallpapers).
+ * reparties de zéro (extract, extract-audio, extract-wallpapers, dump).
  *
  * Le 24/10/2026 sur le fixe Windows (Node 24.13.1), vider `extracted/images`
  * a planté en EPERM : le fichier du premier dossier traité était parti, puis

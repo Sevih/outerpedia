@@ -26,9 +26,9 @@
  * est peut-être périmée), jamais être sauté en silence. Un .cs présent en sortie
  * mais ABSENT du manifeste est signalé de même.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
-import { walkFiles } from '../lib/fs';
+import { rmTree, walkFiles } from '../lib/fs';
 import { isMain } from '../lib/is-main';
 import { gamedata } from '../lib/paths';
 
@@ -206,7 +206,7 @@ export function extractListings(): void {
   // Remplacé seulement quand quelque chose a bougé : relancer l'extraction après
   // un patch ne doit pas effacer la version d'avant.
   if (changed.size) {
-    rmSync(PREVIOUS, { recursive: true, force: true });
+    rmTree(PREVIOUS);
     mkdirSync(PREVIOUS, { recursive: true });
     for (const [name, before] of changed) writeFileSync(join(PREVIOUS, name), before);
     console.log(

@@ -36,12 +36,11 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
-  rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
 import { resolve } from 'node:path';
-import { walkFiles } from '../lib/fs';
+import { rmTree, walkFiles } from '../lib/fs';
 import { isMain } from '../lib/is-main';
 import { writeJson } from '../lib/json';
 import { gamedata } from '../lib/paths';
@@ -146,7 +145,7 @@ export async function dumpSteam(install: SteamInstall = requireSteamInstall()): 
   // Décompilation PROPRE : la sortie précédente est effacée, sinon un type
   // renommé par le jeu laisserait son ancien fichier — et `extract-cs` le
   // trouverait encore, listing crédible et périmé.
-  rmSync(SRC, { recursive: true, force: true });
+  rmTree(SRC);
   mkdirSync(SRC, { recursive: true });
   console.log('↻ ilspycmd → src/ (projet décompilé) ...');
   execFileSync('dotnet', [ilspy, '-p', '-o', SRC, DLL], { stdio: 'inherit' });

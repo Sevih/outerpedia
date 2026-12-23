@@ -30,7 +30,7 @@
  * Chemin de l'outil surchargeable via ASTUDIO_CLI.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { resolve } from 'node:path';
 import {
@@ -138,7 +138,7 @@ export function runTarget(key: keyof typeof TARGETS, force: boolean, extraArgs: 
   if (t.container) filters.push('--filter-by-container', t.container.source);
   filters.push('--filter-with-regex');
   cli([...args, ...extraArgs, ...filters]);
-  rmSync(input, { recursive: true, force: true });
+  rmTree(input);
   writeStamp({ [key]: sig });
 }
 

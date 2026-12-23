@@ -21,8 +21,9 @@
  * `readManifest` ; testé dans bundle-manifest.test.ts.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, linkSync, mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, linkSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
+import { rmTree } from './fs';
 import { gamedata } from './paths';
 
 export type BundleInfo = {
@@ -160,7 +161,7 @@ export function bundlePaths(bundles: BundleInfo[], dir = gamedata('files/bundles
  */
 export function stageBundles(key: string, bundles: BundleInfo[]): string {
   const dir = gamedata(`extracted/.input-${key}`);
-  rmSync(dir, { recursive: true, force: true });
+  rmTree(dir);
   mkdirSync(dir, { recursive: true });
   for (const src of bundlePaths(bundles)) linkSync(src, join(dir, basename(src)));
   return dir;
