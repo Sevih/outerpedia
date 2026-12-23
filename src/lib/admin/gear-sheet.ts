@@ -47,8 +47,6 @@ export const GEAR_TARGETS: Readonly<Record<GearTarget, GearTargetInfo>> = {
   set: { kind: 'set', slot: 'sets', familyKey: null },
 };
 
-export const isGearTarget = (id: string): id is GearTarget => id in GEAR_TARGETS;
-
 /** Un palier de passif, résolu : son texte au premier et au dernier palier de valeurs. */
 export interface GearPassiveView {
   level: number;

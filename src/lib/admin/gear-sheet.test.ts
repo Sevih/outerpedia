@@ -6,13 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { EquipmentData } from '@datagen/generators/equipment';
-import {
-  GEAR_TARGETS,
-  familyOf,
-  gearSheet,
-  isGearTarget,
-  resolveFreshPassives,
-} from './gear-sheet';
+import { GEAR_TARGETS, familyOf, gearSheet, resolveFreshPassives } from './gear-sheet';
 
 const name = (en: string) => ({ en }) as EquipmentData['weapon'][string]['name'];
 
@@ -208,9 +202,6 @@ describe('GEAR_TARGETS — le pont cible de revue ↔ intégration', () => {
     expect(GEAR_TARGETS.weapon.kind).toBe('weapon');
     expect(GEAR_TARGETS.ee.familyKey).toBeNull();
     expect(GEAR_TARGETS.set).toMatchObject({ kind: 'set', slot: 'sets', familyKey: null });
-    expect(isGearTarget('talisman')).toBe(true);
-    expect(isGearTarget('armor')).toBe(false);
-    expect(isGearTarget('character')).toBe(false);
   });
 });
 

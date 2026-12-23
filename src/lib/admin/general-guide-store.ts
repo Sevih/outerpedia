@@ -69,10 +69,6 @@ export const EDITABLE_GENERAL_GUIDES: Record<string, string> = {
   'shop-purchase-priorities': 'Shop Purchase Priorities',
 };
 
-export function isEditableGeneralGuide(slug: string): boolean {
-  return Object.hasOwn(EDITABLE_GENERAL_GUIDES, slug);
-}
-
 const freeHeroesPath = () =>
   resolve(GENERAL_DIR, 'free-heroes-start-banner', 'free-heroes-sources.json');
 

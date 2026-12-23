@@ -32,22 +32,6 @@ export interface PinTarget {
   archives: MonsterArchiveChoice[];
 }
 
-/** `2026-08-11T16:58:19+02:00` → `Aug 11, 2026`. */
-const day = (iso: string): string =>
-  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-
-/**
- * Ce qu'une archive dit d'elle-même, en une ligne. La note humaine PRIME :
- * « avant la refonte 1.11 » dit ce qu'un numéro ne dira jamais. C'est la même
- * règle qu'au rendu public (cf. BossPanel).
- */
-export function archiveLabel(a: MonsterArchiveChoice): string {
-  if (a.label) return `v${a.version} · ${a.label}`;
-  return a.gameVersion
-    ? `v${a.version} · game ${a.gameVersion} · ${day(a.committedAt)}`
-    : `v${a.version} · ${day(a.committedAt)}`;
-}
-
 /**
  * Les monstres d'un COMBAT (`group`), chacun avec ses archives. Par ID, pas par
  * rencontre : un même monstre peut tenir plusieurs difficultés (world boss), et

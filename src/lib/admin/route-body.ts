@@ -60,20 +60,3 @@ export async function jsonArrayBody<T>(req: Request): Promise<BodyResult<T[]>> {
   if (!Array.isArray(parsed.value)) return refuse('tableau JSON attendu.');
   return { ok: true, body: parsed.value as T[] };
 }
-
-/**
- * Corps OPTIONNEL d'une route d'ACTION (« valider la cible », « versionner ») :
- * il ne porte pas de donnée à écrire, seulement des options. Absent, illisible ou
- * non-objet ⇒ `{}` (les options prennent leur défaut), JAMAIS un 400 : poster
- * sans corps est ici un usage normal.
- *
- * À NE PAS employer pour une route qui écrit de la donnée curée — là, un payload
- * douteux doit être REFUSÉ, pas silencieusement vidé (cf. `jsonObjectBody`).
- * Remplace le `req.json().catch(() => ({}))` de ces routes, qui laissait passer
- * un `null` littéral (JSON valide, non rattrapé) → `body.x` levait un 500.
- */
-export async function optionalJsonObject<T extends object>(req: Request): Promise<Partial<T>> {
-  const parsed = await parse(req);
-  const v = parsed?.value;
-  return v !== null && typeof v === 'object' && !Array.isArray(v) ? (v as Partial<T>) : {};
-}

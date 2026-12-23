@@ -65,7 +65,6 @@ const {
   saveFreeHeroes,
   savePremiumLimited,
   normalizeReview,
-  isEditableGeneralGuide,
   coreFusionRoster,
   loadCoreFusion,
   saveCoreFusion,
@@ -545,13 +544,5 @@ describe('normalizeReview — forme stable des reviews', () => {
   it('n’ajoute `unreleased` que s’il est vrai (JSON mince)', () => {
     expect('unreleased' in normalizeReview({})).toBe(false);
     expect(normalizeReview({ unreleased: true }).unreleased).toBe(true);
-  });
-});
-
-describe('isEditableGeneralGuide — registre des fragments', () => {
-  it('reconnaît les trois guides branchés et rien d’autre', () => {
-    for (const slug of ['free-heroes-start-banner', 'premium-limited', 'shop-purchase-priorities'])
-      expect(isEditableGeneralGuide(slug)).toBe(true);
-    expect(isEditableGeneralGuide('un-guide-au-hasard')).toBe(false);
   });
 });

@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { listGuides } from '@/lib/data/guides';
 import { encountersOfGroup } from '@/lib/data/encounters';
-import { archiveLabel, buildPinTargets } from './guide-pin-targets';
+import { buildPinTargets } from './guide-pin-targets';
 import { loadGuideDraft } from './guide-store';
 
 const jc = listGuides().find((g) => g.category === 'joint-challenge' && g.versions.length);
@@ -46,18 +46,5 @@ describe('buildPinTargets', () => {
       expect(t.where.length).toBeGreaterThan(0);
       expect(Array.isArray(t.archives)).toBe(true);
     }
-  });
-});
-
-describe('archiveLabel — ce qu’une archive dit d’elle-même', () => {
-  it('la note humaine prime, sinon la version du jeu et la date, sinon la date', () => {
-    const base = { key: '1@2', version: 2, committedAt: '2026-08-11T16:58:19+02:00' };
-    expect(archiveLabel({ ...base, label: 'avant la refonte 1.11' })).toBe(
-      'v2 · avant la refonte 1.11',
-    );
-    expect(archiveLabel({ ...base, gameVersion: '1.11.400' })).toBe(
-      'v2 · game 1.11.400 · Aug 11, 2026',
-    );
-    expect(archiveLabel(base)).toBe('v2 · Aug 11, 2026');
   });
 });

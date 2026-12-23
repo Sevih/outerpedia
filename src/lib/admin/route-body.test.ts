@@ -5,7 +5,7 @@
  * fait qu'un JSON malformé devienne un 400 lisible au lieu d'un 500.
  */
 import { describe, expect, it } from 'vitest';
-import { jsonArrayBody, jsonObjectBody, optionalJsonObject } from './route-body';
+import { jsonArrayBody, jsonObjectBody } from './route-body';
 
 /** Une Request qui porte le texte brut voulu (y compris du JSON cassé). */
 const req = (raw: string): Request =>
@@ -73,22 +73,5 @@ describe('jsonArrayBody', () => {
     const r = await jsonArrayBody(req('[1,'));
     expect(r.ok).toBe(false);
     expect(await errorsOf(r)).toMatch(/corps JSON invalide/);
-  });
-});
-
-describe('optionalJsonObject — routes d’ACTION (corps facultatif)', () => {
-  it('rend les options quand le corps en porte', async () => {
-    expect(await optionalJsonObject<{ mode: string }>(req('{"mode":"typos"}'))).toEqual({
-      mode: 'typos',
-    });
-  });
-
-  it('rend {} sans jamais lever : corps absent, cassé, null ou scalaire', async () => {
-    // Poster sans corps est un usage NORMAL ici (bouton « valider la cible »).
-    // Le `null` littéral est le cas qui levait un 500 avant : JSON valide, donc
-    // non rattrapé par un `.catch()`, puis `body.mode` sur `null`.
-    for (const raw of ['', '{oops', 'null', '"texte"', '42', '[]']) {
-      expect(await optionalJsonObject(req(raw)), `payload ${raw}`).toEqual({});
-    }
   });
 });
