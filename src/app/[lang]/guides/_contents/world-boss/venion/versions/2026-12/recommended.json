@@ -11,157 +11,74 @@
       },
       "groups": [
         {
-          "characters": ["Midnight Rush Skadi"],
+          "characters": ["Midnight Rush Skadi", "Kanon"],
           "reason": {
-            "en": "{C/Striker} whose damage scales with her Max Health, so she hits hard and holds the first slot well. Her ultimate deals more damage to bosses, and her S2 lets her counterattack.",
-            "jp": "最大HPが高いほどダメージが増加する{C/Striker}。高火力と耐久を両立し、1番目の枠に適しています。必殺スキルはボスへのダメージが増加し、S2で自分に反撃を付与します。",
-            "kr": "최대 체력에 비례해 피해가 증가하는 {C/Striker}. 강한 피해와 생존력을 함께 갖춰 1번 자리에 잘 맞습니다. 필살기는 보스에게 더 큰 피해를 주고, S2로 자신에게 반격을 부여합니다.",
-            "zh": "伤害随最大生命值提升的{C/Striker}，输出高且耐久，适合放在1号位。必杀技对首领伤害更高，S2可为自身赋予反击。",
-            "fr": "{C/Striker} dont les dégâts dépendent de ses PV max : elle frappe fort et tient bien en première place. Son ultime inflige plus de dégâts aux boss, et son S2 lui permet de contre-attaquer.",
-            "es": "{C/Striker} cuyo daño escala con su Vida máxima, así que pega fuerte y aguanta bien en la primera posición. Su definitiva inflige más daño a los jefes y su S2 le permite contraatacar."
+            "en": "Damage dealers who counter Venion. {P/Midnight Rush Skadi} gains Counterattack with her S2, and her ultimate deals more damage to bosses. {P/Kanon}'s S2 triggers in response to Venion's attacks, which are always critical hits.",
+            "jp": "ベニオンに反撃できるアタッカー。{P/Midnight Rush Skadi}はS2で自分に反撃を付与し、必殺スキルはボスへのダメージが増加します。ベニオンの攻撃は必ず会心になるため、{P/Kanon}は攻撃を受けるとS2が発動します。",
+            "kr": "베니온에게 반격할 수 있는 딜러. {P/Midnight Rush Skadi}는 S2로 자신에게 반격을 부여하고, 필살기는 보스에게 더 큰 피해를 줍니다. 베니온의 공격은 항상 치명타이므로, {P/Kanon}은 공격을 받으면 S2가 발동합니다.",
+            "zh": "能够反击贝尼翁的输出角色。{P/Midnight Rush Skadi}通过S2为自身赋予反击，必杀技对首领伤害更高。贝尼翁的攻击必定暴击，因此{P/Kanon}受到攻击后会触发S2。",
+            "fr": "Des attaquantes qui ripostent contre Venion. {P/Midnight Rush Skadi} gagne la contre-attaque avec son S2, et son ultime inflige plus de dégâts aux boss. Le S2 de {P/Kanon} se déclenche en réponse aux attaques de Venion, qui sont toujours critiques.",
+            "es": "Atacantes que responden a Venion. {P/Midnight Rush Skadi} obtiene Contraataque con su S2, y su definitiva inflige más daño a los jefes. El S2 de {P/Kanon} se activa en respuesta a los ataques de Venion, que siempre son críticos."
           }
         },
         {
-          "characters": ["Santa Sweetheart Luna"],
+          "characters": ["Santa Sweetheart Luna", "Caren", "Kitsune of Eternity Tamamo-no-Mae"],
           "reason": {
-            "en": "{C/Striker} whose ultimate gets stronger with each use, up to 4 times. Her S2 is an AoE attack, which deals more damage in phase 2.",
-            "jp": "使うたびに必殺スキルが強くなる{C/Striker}（最大4回）。S2は全体攻撃で、フェーズ2ではダメージが増加します。",
-            "kr": "필살기를 사용할수록 강해지는(최대 4회 중첩) {C/Striker}. S2는 광역 공격으로, 2페이즈에서 피해가 증가합니다.",
-            "zh": "必杀技越用越强的{C/Striker}（最多叠加4次）。S2为群攻，在第2阶段伤害更高。",
-            "fr": "{C/Striker} dont l'ultime devient plus fort à chaque utilisation, jusqu'à 4 fois. Son S2 est une attaque de zone, qui inflige plus de dégâts en phase 2.",
-            "es": "{C/Striker} cuya definitiva se hace más fuerte con cada uso, hasta 4 veces. Su S2 es un ataque de área, que inflige más daño en la fase 2."
+            "en": "Damage dealers with AoE attacks, which deal more damage in phase 2. {P/Santa Sweetheart Luna}'s ultimate gets stronger with each use. {P/Caren}'s S3 and {P/Kitsune of Eternity Tamamo-no-Mae}'s Heavy Strikes ignore part of Venion's Defense.",
+            "jp": "フェーズ2でダメージが増加する全体攻撃を持つアタッカー。{P/Santa Sweetheart Luna}の必殺スキルは使うたびに強くなります。{P/Caren}のS3と{P/Kitsune of Eternity Tamamo-no-Mae}の強撃は、ベニオンの防御力を一部無視します。",
+            "kr": "2페이즈에서 피해가 증가하는 광역 공격을 가진 딜러. {P/Santa Sweetheart Luna}의 필살기는 사용할수록 강해집니다. {P/Caren}의 S3와 {P/Kitsune of Eternity Tamamo-no-Mae}의 강격은 베니온의 방어력을 일부 무시합니다.",
+            "zh": "拥有群攻的输出角色，群攻在第2阶段伤害更高。{P/Santa Sweetheart Luna}的必杀技越用越强。{P/Caren}的S3与{P/Kitsune of Eternity Tamamo-no-Mae}的强击无视贝尼翁的部分防御力。",
+            "fr": "Des attaquantes dont les attaques de zone infligent plus de dégâts en phase 2. L'ultime de {P/Santa Sweetheart Luna} devient plus fort à chaque utilisation. Le S3 de {P/Caren} et les frappes lourdes de {P/Kitsune of Eternity Tamamo-no-Mae} ignorent une partie de la Défense de Venion.",
+            "es": "Atacantes con ataques de área, que infligen más daño en la fase 2. La definitiva de {P/Santa Sweetheart Luna} se hace más fuerte con cada uso. El S3 de {P/Caren} y los Golpes Pesados de {P/Kitsune of Eternity Tamamo-no-Mae} ignoran parte de la Defensa de Venion."
           }
         },
         {
-          "characters": ["Holy Night's Blessing Dianne"],
+          "characters": [
+            "Holy Night's Blessing Dianne",
+            "Resonance Rin",
+            "Core Fusion Veronica",
+            "Heatwave Cop Delta"
+          ],
           "reason": {
-            "en": "Her ultimate is an AoE attack that shares her buffs with the whole team. As a {C/Ranger}, she also grants {B/BT_BARRIER} to the team with each action.",
-            "jp": "必殺スキルは全体攻撃で、自分の強化効果を味方全体に分け与えます。{C/Ranger}なので、行動するたびに味方全体へ{B/BT_BARRIER}も付与します。",
-            "kr": "필살기는 광역 공격이며, 자신의 강화 효과를 아군 전체에게 나눠 줍니다. {C/Ranger}이므로 행동할 때마다 아군 전체에 {B/BT_BARRIER}도 부여합니다.",
-            "zh": "必杀技为群攻，并将自身的强化效果分享给全队。作为{C/Ranger}，她每次行动还会为全队赋予{B/BT_BARRIER}。",
-            "fr": "Son ultime est une attaque de zone qui partage ses buffs avec toute l'équipe. En tant que {C/Ranger}, elle applique aussi {B/BT_BARRIER} à l'équipe à chaque action.",
-            "es": "Su definitiva es un ataque de área que comparte sus bonos con todo el equipo. Como {C/Ranger}, también otorga {B/BT_BARRIER} al equipo con cada acción."
+            "en": "They boost the whole team. {P/Holy Night's Blessing Dianne} shares her buffs with her ultimate. {P/Resonance Rin} increases Critical Damage with her S1. {P/Core Fusion Veronica} raises Defense, and allies with {B/BT_STAT|ST_DEF} deal more damage. {P/Heatwave Cop Delta} increases all damage dealt, but cannot be used with {P/Ryu Lion}.",
+            "jp": "味方全体を強化します。{P/Holy Night's Blessing Dianne}は必殺スキルで自分の強化効果を分け与えます。{P/Resonance Rin}はS1で会心ダメージを増加させます。{P/Core Fusion Veronica}は防御力を上げ、{B/BT_STAT|ST_DEF}を持つ味方の与ダメージも増加させます。{P/Heatwave Cop Delta}は与ダメージを増加させますが、{P/Ryu Lion}とは同時に編成できません。",
+            "kr": "아군 전체를 강화합니다. {P/Holy Night's Blessing Dianne}은 필살기로 자신의 강화 효과를 나눠 줍니다. {P/Resonance Rin}은 S1로 치명 피해를 증가시킵니다. {P/Core Fusion Veronica}는 방어력을 높이고, {B/BT_STAT|ST_DEF} 상태인 아군의 피해량도 증가시킵니다. {P/Heatwave Cop Delta}는 피해량을 증가시키지만 {P/Ryu Lion}과 함께 편성할 수 없습니다.",
+            "zh": "强化全队。{P/Holy Night's Blessing Dianne}通过必杀技分享自身的强化效果。{P/Resonance Rin}的S1可提升暴击伤害。{P/Core Fusion Veronica}提升防御力，并使拥有{B/BT_STAT|ST_DEF}的友军造成更多伤害。{P/Heatwave Cop Delta}可提升造成的伤害，但无法与{P/Ryu Lion}同时编队。",
+            "fr": "Elles renforcent toute l'équipe. {P/Holy Night's Blessing Dianne} partage ses buffs avec son ultime. {P/Resonance Rin} augmente les dégâts critiques avec son S1. {P/Core Fusion Veronica} augmente la Défense, et les alliés qui ont {B/BT_STAT|ST_DEF} infligent plus de dégâts. {P/Heatwave Cop Delta} augmente tous les dégâts infligés, mais ne peut pas être utilisée avec {P/Ryu Lion}.",
+            "es": "Potencian a todo el equipo. {P/Holy Night's Blessing Dianne} comparte sus bonos con su definitiva. {P/Resonance Rin} aumenta el Daño Crítico con su S1. {P/Core Fusion Veronica} aumenta la Defensa, y los aliados con {B/BT_STAT|ST_DEF} infligen más daño. {P/Heatwave Cop Delta} aumenta todo el daño infligido, pero no se puede usar junto con {P/Ryu Lion}."
+          }
+        },
+        {
+          "characters": ["Titia", "Resonance Hanbyul Lee"],
+          "reason": {
+            "en": "They lower Venion's Damage Reduction: {P/Titia} with her ultimate, {P/Resonance Hanbyul Lee} after each of her turns. {P/Titia} also increases the Penetration of all allies with her S2.",
+            "jp": "ベニオンの被ダメージ軽減率を下げます。{P/Titia}は必殺スキルで、{P/Resonance Hanbyul Lee}は自分のターンが終わるたびに下げます。{P/Titia}はS2で味方全体の貫通力も上げます。",
+            "kr": "베니온의 받는 피해 감소를 낮춥니다. {P/Titia}는 필살기로, {P/Resonance Hanbyul Lee}는 자신의 턴이 끝날 때마다 낮춥니다. {P/Titia}는 S2로 아군 전체의 관통력도 높입니다.",
+            "zh": "降低贝尼翁的减伤率：{P/Titia}通过必杀技，{P/Resonance Hanbyul Lee}则在每次自身回合结束后。{P/Titia}还能通过S2提升全体友军的穿透力。",
+            "fr": "Elles baissent la réduction de dégâts de Venion : {P/Titia} avec son ultime, {P/Resonance Hanbyul Lee} après chacun de ses tours. {P/Titia} augmente aussi la Pénétration de tous les alliés avec son S2.",
+            "es": "Reducen la Reducción de Daño de Venion: {P/Titia} con su definitiva, {P/Resonance Hanbyul Lee} tras cada uno de sus turnos. {P/Titia} también aumenta la Penetración de todos los aliados con su S2."
           }
         },
         {
           "characters": ["Aisla"],
           "reason": {
-            "en": "Her S2 reduces the damage taken by all allies by 15%, up to 4 times, and lets them counterattack. As a {C/Defender}, she also heals the team with each action.",
-            "jp": "S2で味方全体の受けるダメージを15%減少させ（最大4回）、反撃も付与します。{C/Defender}なので、行動するたびに味方全体を回復します。",
-            "kr": "S2로 아군 전체의 받는 피해를 15% 감소시키고(최대 4회 중첩) 반격도 부여합니다. {C/Defender}이므로 행동할 때마다 아군 전체를 회복합니다.",
-            "zh": "S2使全体友军受到的伤害减少15%（最多叠加4次），并赋予反击。作为{C/Defender}，她每次行动还会治疗全队。",
-            "fr": "Son S2 réduit de 15 % les dégâts subis par tous les alliés, jusqu'à 4 fois, et leur permet de contre-attaquer. En tant que {C/Defender}, elle soigne aussi l'équipe à chaque action.",
-            "es": "Su S2 reduce un 15% el daño recibido por todos los aliados, hasta 4 veces, y les permite contraatacar. Como {C/Defender}, también cura al equipo con cada acción."
+            "en": "Protects the team: her S2 reduces the damage taken by all allies and grants them Counterattack.",
+            "jp": "味方を守る役割です。S2で味方全体の受けるダメージを減少させ、反撃も付与します。",
+            "kr": "아군을 보호합니다. S2로 아군 전체의 받는 피해를 감소시키고 반격도 부여합니다.",
+            "zh": "保护全队：S2使全体友军受到的伤害减少，并赋予反击。",
+            "fr": "Protège l'équipe : son S2 réduit les dégâts subis par tous les alliés et leur donne la contre-attaque.",
+            "es": "Protege al equipo: su S2 reduce el daño recibido por todos los aliados y les otorga Contraataque."
           }
         },
         {
-          "characters": ["Titia"],
+          "characters": ["Tamara", "Ryu Lion"],
           "reason": {
-            "en": "{C/Mage} who increases the Penetration of all allies with her S2. Her ultimate lowers the boss's Damage Reduction by 15%, up to 5 times.",
-            "jp": "S2で味方全体の貫通力を上げる{C/Mage}。必殺スキルはボスの被ダメージ軽減率を15%下げます（最大5回）。",
-            "kr": "S2로 아군 전체의 관통력을 높이는 {C/Mage}. 필살기는 보스의 받는 피해 감소를 15% 낮춥니다(최대 5회 중첩).",
-            "zh": "以S2提升全体友军穿透力的{C/Mage}。必杀技使首领的减伤率降低15%，最多叠加5次。",
-            "fr": "{C/Mage} qui augmente la Pénétration de tous les alliés avec son S2. Son ultime baisse de 15 % la réduction de dégâts du boss, jusqu'à 5 fois.",
-            "es": "{C/Mage} que aumenta la Penetración de todos los aliados con su S2. Su definitiva reduce un 15% la Reducción de Daño del jefe, hasta 5 veces."
-          }
-        },
-        {
-          "characters": ["Resonance Rin"],
-          "reason": {
-            "en": "{C/Striker} with AoE attacks. Her S1 increases the Critical Damage of all allies by 20%, up to 3 times.",
-            "jp": "全体攻撃を持つ{C/Striker}。S1で味方全体の会心ダメージを20%増加させます（最大3回）。",
-            "kr": "광역 공격을 가진 {C/Striker}. S1로 아군 전체의 치명 피해를 20% 증가시킵니다(최대 3회 중첩).",
-            "zh": "拥有群攻的{C/Striker}。S1使全体友军的暴击伤害提升20%，最多叠加3次。",
-            "fr": "{C/Striker} à attaques de zone. Son S1 augmente de 20 % les dégâts critiques de tous les alliés, jusqu'à 3 fois.",
-            "es": "{C/Striker} con ataques de área. Su S1 aumenta un 20% el Daño Crítico de todos los aliados, hasta 3 veces."
-          }
-        },
-        {
-          "characters": ["Kitsune of Eternity Tamamo-no-Mae"],
-          "reason": {
-            "en": "{C/Mage} with AoE attacks, which deal more damage in phase 2. Her Heavy Strikes ignore 30% of a boss's Defense.",
-            "jp": "全体攻撃を持つ{C/Mage}で、フェーズ2では全体攻撃のダメージが増加します。強撃はボスの防御力を30%無視します。",
-            "kr": "광역 공격을 가진 {C/Mage}으로, 2페이즈에서 광역 공격 피해가 증가합니다. 강격은 보스의 방어력을 30% 무시합니다.",
-            "zh": "拥有群攻的{C/Mage}，群攻在第2阶段伤害更高。强击无视首领30%的防御力。",
-            "fr": "{C/Mage} à attaques de zone, qui infligent plus de dégâts en phase 2. Ses frappes lourdes ignorent 30 % de la Défense d'un boss.",
-            "es": "{C/Mage} con ataques de área, que infligen más daño en la fase 2. Sus Golpes Pesados ignoran el 30% de la Defensa de un jefe."
-          }
-        },
-        {
-          "characters": ["Caren"],
-          "reason": {
-            "en": "Her S3 ignores 30% of boss defense.",
-            "jp": "S3がボスの防御30%を無視。",
-            "kr": "S3가 보스 방어력 30%를 무시.",
-            "zh": "S3无视首领30%防御。",
-            "fr": "Son S3 ignore 30% de la defense du boss.",
-            "es": "Su S3 ignora el 30% de la defensa del jefe."
-          }
-        },
-        {
-          "characters": ["Kanon"],
-          "reason": {
-            "en": "Alternative to {P/Caren}. The boss always lands critical hits, so her S2 triggers in response to its attacks.",
-            "jp": "{P/Caren}の代替。ボスの攻撃は必ず会心になるため、攻撃を受けるとS2が発動します。",
-            "kr": "{P/Caren}의 대안. 보스의 공격은 항상 치명타이므로, 공격을 받으면 S2가 발동합니다.",
-            "zh": "{P/Caren}的替代。首领的攻击必定暴击，因此受到攻击后会触发她的S2。",
-            "fr": "Alternative à {P/Caren}. Le boss fait toujours des coups critiques, donc son S2 se déclenche en réponse à ses attaques.",
-            "es": "Alternativa a {P/Caren}. El jefe siempre asesta golpes críticos, así que su S2 se activa en respuesta a sus ataques."
-          }
-        },
-        {
-          "characters": ["Core Fusion Veronica"],
-          "reason": {
-            "en": "Increases the Defense of all allies, and allies with {B/BT_STAT|ST_DEF} deal more damage. This also boosts {P/Caren}, whose damage scales with Defense.",
-            "jp": "味方全体の防御力を上げ、{B/BT_STAT|ST_DEF}を持つ味方の与ダメージも増加させます。防御力でダメージが伸びる{P/Caren}とも好相性です。",
-            "kr": "아군 전체의 방어력을 높이고, {B/BT_STAT|ST_DEF} 상태인 아군의 피해량도 증가시킵니다. 방어력에 비례해 피해를 주는 {P/Caren}과도 잘 어울립니다.",
-            "zh": "提升全体友军的防御力，并使拥有{B/BT_STAT|ST_DEF}的友军造成更多伤害。伤害随防御力提升的{P/Caren}也会因此受益。",
-            "fr": "Augmente la Défense de tous les alliés, et ceux qui ont {B/BT_STAT|ST_DEF} infligent plus de dégâts. Cela renforce aussi {P/Caren}, dont les dégâts dépendent de la Défense.",
-            "es": "Aumenta la Defensa de todos los aliados, y los que tienen {B/BT_STAT|ST_DEF} infligen más daño. También potencia a {P/Caren}, cuyo daño escala con la Defensa."
-          }
-        },
-        {
-          "characters": ["Tamara"],
-          "reason": {
-            "en": "Her chain bonus will give you more damage for 2 turns thanks to {D/BT_MARKING}.",
-            "jp": "チェーンボーナスで{D/BT_MARKING}を付与し、2ターンダメージ増加。",
-            "kr": "체인 보너스로 {D/BT_MARKING}을 부여하여 2턴 동안 데미지 증가.",
-            "zh": "连携奖励施加{D/BT_MARKING}，2回合内伤害提升。",
-            "fr": "Son bonus de chain vous donnera plus de dégâts pendant 2 tours grâce à {D/BT_MARKING}.",
-            "es": "Su bono de cadena te dará más daño durante 2 turnos gracias a {D/BT_MARKING}."
-          }
-        },
-        {
-          "characters": ["Resonance Hanbyul Lee"],
-          "reason": {
-            "en": "After each of her turns, reduces the boss's Damage Reduction by 20%, up to 3 times.",
-            "jp": "自分のターンが終わるたびに、ボスの被ダメージ軽減率を20%下げます（最大3回）。",
-            "kr": "자신의 턴이 끝날 때마다 보스의 받는 피해 감소를 20% 낮춥니다(최대 3회 중첩).",
-            "zh": "每次自身回合结束后，使首领的减伤率降低20%，最多叠加3次。",
-            "fr": "Après chacun de ses tours, baisse de 20 % la réduction de dégâts du boss, jusqu'à 3 fois.",
-            "es": "Tras cada uno de sus turnos, reduce un 20% la Reducción de Daño del jefe, hasta 3 veces."
-          }
-        },
-        {
-          "characters": ["Ryu Lion"],
-          "reason": {
-            "en": "Her Chain Finish Effect deals {D/BT_FIXED_DAMAGE}, and her ultimate increases the Priority of all allies by 20%.",
-            "jp": "チェーン効果(トドメ)で{D/BT_FIXED_DAMAGE}を与え、必殺スキルで味方全体の行動ゲージを20%増加させます。",
-            "kr": "체인 피니시 효과로 {D/BT_FIXED_DAMAGE}를 주고, 필살기로 아군 전체의 행동 게이지를 20% 증가시킵니다.",
-            "zh": "连携收尾效果造成{D/BT_FIXED_DAMAGE}，必杀技使全体友军行动值提升20%。",
-            "fr": "Son effet de fin de chaîne inflige {D/BT_FIXED_DAMAGE}, et son ultime augmente de 20 % la Priorité de toute l'équipe.",
-            "es": "Su efecto de final de cadena inflige {D/BT_FIXED_DAMAGE}, y su definitiva aumenta un 20% la Prioridad de todos los aliados."
-          }
-        },
-        {
-          "characters": ["Heatwave Cop Delta"],
-          "reason": {
-            "en": "Increases the damage of all allies by 50%. Cannot be used together with {P/Ryu Lion}.",
-            "jp": "味方全体の与ダメージを50%増加させます。{P/Ryu Lion}とは同時に編成できません。",
-            "kr": "아군 전체의 피해량을 50% 증가시킵니다. {P/Ryu Lion}과 함께 편성할 수 없습니다.",
-            "zh": "使全体友军造成的伤害提升50%。无法与{P/Ryu Lion}同时编队。",
-            "fr": "Augmente de 50 % les dégâts de tous les alliés. Ne peut pas être utilisée avec {P/Ryu Lion}.",
-            "es": "Aumenta un 50% el daño de todos los aliados. No se puede usar junto con {P/Ryu Lion}."
+            "en": "Useful in your Skill Chain. {P/Tamara} inflicts {D/BT_MARKING}, for more damage for a few turns. {P/Ryu Lion} deals {D/BT_FIXED_DAMAGE} as a finisher, and her ultimate increases the Priority of all allies.",
+            "jp": "チェーンスキルで活躍します。{P/Tamara}は{D/BT_MARKING}を付与し、数ターンの間ダメージを増加させます。{P/Ryu Lion}はチェーン効果(トドメ)で{D/BT_FIXED_DAMAGE}を与え、必殺スキルで味方全体の行動ゲージを増加させます。",
+            "kr": "스킬 체인에서 유용합니다. {P/Tamara}는 {D/BT_MARKING}을 부여해 몇 턴 동안 피해를 증가시킵니다. {P/Ryu Lion}은 체인 피니시 효과로 {D/BT_FIXED_DAMAGE}를 주고, 필살기로 아군 전체의 행동 게이지를 증가시킵니다.",
+            "zh": "适合用于连携技能。{P/Tamara}施加{D/BT_MARKING}，数回合内伤害提升。{P/Ryu Lion}的连携收尾效果造成{D/BT_FIXED_DAMAGE}，必杀技使全体友军行动值提升。",
+            "fr": "Utiles dans votre chaîne de compétences. {P/Tamara} applique {D/BT_MARKING}, pour plus de dégâts pendant quelques tours. {P/Ryu Lion} inflige {D/BT_FIXED_DAMAGE} en fin de chaîne, et son ultime augmente la Priorité de toute l'équipe.",
+            "es": "Útiles en tu Cadena de Habilidades. {P/Tamara} aplica {D/BT_MARKING}, para más daño durante unos turnos. {P/Ryu Lion} inflige {D/BT_FIXED_DAMAGE} al final de la cadena, y su definitiva aumenta la Prioridad de todos los aliados."
           }
         }
       ]
@@ -177,69 +94,36 @@
       },
       "groups": [
         {
-          "characters": ["Demiurge Lambda"],
+          "characters": ["Demiurge Lambda", "Gnosis Dahlia", "Regina"],
           "reason": {
-            "en": "{C/Striker} with AoE attacks, which deal more damage in phase 2. She also strikes back whenever she is hit by an AoE attack.",
-            "jp": "全体攻撃を持つ{C/Striker}で、フェーズ2では全体攻撃のダメージが増加します。全体攻撃を受けると反撃も行います。",
-            "kr": "광역 공격을 가진 {C/Striker}으로, 2페이즈에서 광역 공격 피해가 증가합니다. 광역 공격을 받으면 반격도 합니다.",
-            "zh": "拥有群攻的{C/Striker}，群攻在第2阶段伤害更高。受到群攻时还会进行反击。",
-            "fr": "{C/Striker} à attaques de zone, qui infligent plus de dégâts en phase 2. Elle riposte aussi chaque fois qu'elle subit une attaque de zone.",
-            "es": "{C/Striker} con ataques de área, que infligen más daño en la fase 2. También responde cada vez que recibe un ataque de área."
+            "en": "Damage dealers who counter Venion. {P/Demiurge Lambda} strikes back when hit by an AoE attack, and her own AoE attacks deal more damage in phase 2. {P/Gnosis Dahlia} counters every time Venion hits her, since its attacks are always critical hits, and her ultimate ignores all of its Defense. {P/Regina} also counters when hit.",
+            "jp": "ベニオンに反撃できるアタッカー。{P/Demiurge Lambda}は全体攻撃を受けると反撃し、自身の全体攻撃はフェーズ2でダメージが増加します。ベニオンの攻撃は必ず会心になるため、{P/Gnosis Dahlia}は攻撃を受けるたびに反撃し、必殺スキルは防御力をすべて無視します。{P/Regina}も攻撃を受けると反撃します。",
+            "kr": "베니온에게 반격할 수 있는 딜러. {P/Demiurge Lambda}는 광역 공격을 받으면 반격하고, 자신의 광역 공격은 2페이즈에서 피해가 증가합니다. 베니온의 공격은 항상 치명타이므로, {P/Gnosis Dahlia}는 공격을 받을 때마다 반격하며 필살기는 방어력을 모두 무시합니다. {P/Regina}도 공격을 받으면 반격합니다.",
+            "zh": "能够反击贝尼翁的输出角色。{P/Demiurge Lambda}受到群攻时会反击，自身的群攻在第2阶段伤害更高。贝尼翁的攻击必定暴击，因此{P/Gnosis Dahlia}每次受到攻击都会反击，必杀技还会无视其全部防御力。{P/Regina}受到攻击时也会反击。",
+            "fr": "Des attaquantes qui ripostent contre Venion. {P/Demiurge Lambda} riposte quand elle subit une attaque de zone, et ses propres attaques de zone infligent plus de dégâts en phase 2. {P/Gnosis Dahlia} contre-attaque chaque fois que Venion la touche, car ses attaques sont toujours critiques, et son ultime ignore toute sa Défense. {P/Regina} contre-attaque aussi quand elle est touchée.",
+            "es": "Atacantes que responden a Venion. {P/Demiurge Lambda} responde cuando recibe un ataque de área, y sus propios ataques de área infligen más daño en la fase 2. {P/Gnosis Dahlia} contraataca cada vez que Venion la golpea, ya que sus ataques siempre son críticos, y su definitiva ignora toda su Defensa. {P/Regina} también contraataca cuando la golpean."
           }
         },
         {
-          "characters": ["Demiurge Luna"],
+          "characters": ["Demiurge Luna", "Drakhan"],
           "reason": {
-            "en": "High damage and AP gain chain bonus, allowing more burst and more chain points.",
-            "jp": "高ダメージとAPゲインチェーンボーナスで、バーストとチェーンポイントを増加。",
-            "kr": "높은 데미지와 AP 획득 체인 보너스로 더 많은 버스트와 체인 포인트 획득.",
-            "zh": "高伤害和AP获取连携奖励，带来更多爆发和连携点数。",
-            "fr": "Forts dégâts et bonus de chain en gain d'AP, permettant plus de burst et plus de chain points.",
-            "es": "Alto daño y bono de cadena de ganancia de AP, permitiendo más burst y más puntos de cadena."
+            "en": "High damage. {P/Demiurge Luna}'s chain bonus restores AP, allowing more bursts. {P/Drakhan}'s Exclusive Equipment increases her Priority when she attacks a target with a debuff, so keep one on Venion.",
+            "jp": "高火力のアタッカー。{P/Demiurge Luna}はチェーンボーナスでAPを回復し、バーストの回数を増やせます。{P/Drakhan}は専用装備により、デバフのある対象を攻撃すると行動ゲージが増加するので、ベニオンにデバフを維持しましょう。",
+            "kr": "높은 피해를 주는 딜러. {P/Demiurge Luna}는 체인 보너스로 AP를 회복해 버스트를 더 자주 사용할 수 있습니다. {P/Drakhan}은 전용장비 효과로 디버프가 있는 대상을 공격하면 행동 게이지가 증가하므로, 베니온에게 디버프를 유지하세요.",
+            "zh": "高伤害输出角色。{P/Demiurge Luna}的连携奖励可回复AP，带来更多爆发。{P/Drakhan}的专属装备使她攻击带有减益的目标时行动值提升，请让贝尼翁保持减益。",
+            "fr": "Forts dégâts. Le bonus de chaîne de {P/Demiurge Luna} rend des AP, ce qui permet plus de bursts. L'équipement exclusif de {P/Drakhan} augmente sa Priorité quand elle attaque une cible qui a un debuff : gardez-en un sur Venion.",
+            "es": "Mucho daño. El bono de cadena de {P/Demiurge Luna} restaura AP, lo que permite más bursts. El equipo exclusivo de {P/Drakhan} aumenta su Prioridad al atacar a un objetivo con una desventaja, así que mantén una en Venion."
           }
         },
         {
-          "characters": ["Gnosis Dahlia"],
+          "characters": ["Demiurge Saeran", "Demiurge Drakhan"],
           "reason": {
-            "en": "The boss always lands critical hits, so she counters every time it hits her. Her ultimate also ignores all of the boss's Defense.",
-            "jp": "ボスの攻撃は必ず会心になるため、攻撃を受けるたびに反撃します。必殺スキルはボスの防御力もすべて無視します。",
-            "kr": "보스의 공격은 항상 치명타이므로, 공격을 받을 때마다 반격합니다. 필살기는 보스의 방어력도 모두 무시합니다.",
-            "zh": "首领的攻击必定暴击，因此她每次受到攻击都会反击。她的必杀技还会无视首领的全部防御力。",
-            "fr": "Le boss fait toujours des coups critiques, donc elle contre-attaque chaque fois qu'il la touche. Son ultime ignore aussi toute la Défense du boss.",
-            "es": "El jefe siempre asesta golpes críticos, así que contraataca cada vez que la golpea. Su definitiva también ignora toda la Defensa del jefe."
-          }
-        },
-        {
-          "characters": ["Demiurge Saeran"],
-          "reason": {
-            "en": "The first ultimate raises the Defense and Critical Damage of the other allies and restores 100 AP to the whole team. Falling to 0 HP triggers a transformation with full HP, after which every attack is AoE. As a {C/Ranger}, each action also grants {B/BT_BARRIER} to the team.",
-            "jp": "変身前の必殺スキルは、自分を除く味方全体の防御力と会心ダメージを上げ、味方全体のAPを100回復します。HPが0になるとHP全回復で魔神に変身し、以降はすべての攻撃が全体攻撃になります。{C/Ranger}なので、行動するたびに味方全体へ{B/BT_BARRIER}も付与します。",
-            "kr": "변신 전 필살기는 자신을 제외한 아군 전체의 방어력과 치명 피해를 높이고, 아군 전체의 AP를 100 회복합니다. 체력이 0이 되면 체력을 모두 회복하며 마신으로 전환하고, 이후 모든 공격이 광역 공격이 됩니다. {C/Ranger}이므로 행동할 때마다 아군 전체에 {B/BT_BARRIER}도 부여합니다.",
-            "zh": "变身前的必杀技提升其他友军的防御力与暴击伤害，并为全队回复100点AP。生命值降至0时会满血转化为魔神，此后所有攻击均为群攻。作为{C/Ranger}，每次行动还会为全队赋予{B/BT_BARRIER}。",
-            "fr": "Avant transformation, l'ultime augmente la Défense et les dégâts critiques des autres alliés et rend 100 AP à toute l'équipe. Tomber à 0 PV déclenche la transformation, avec tous les PV ; toutes les attaques sont ensuite de zone. En tant que {C/Ranger}, chaque action applique aussi {B/BT_BARRIER} à l'équipe.",
-            "es": "Antes de transformarse, su definitiva aumenta la Defensa y el Daño Crítico de los demás aliados y restaura 100 AP a todo el equipo. Al caer a 0 de Vida se transforma con toda la Vida, y desde entonces todos sus ataques son de área. Como {C/Ranger}, cada acción también otorga {B/BT_BARRIER} al equipo."
-          }
-        },
-        {
-          "characters": ["Drakhan"],
-          "reason": {
-            "en": "Her Exclusive Equipment increases her Priority by 35% when she attacks a target with a debuff, Dual Attacks and Skill Chains included. Keep a debuff on the boss so she can act more often.",
-            "jp": "専用装備により、デバフのある対象を攻撃すると行動ゲージが35%増加します（連携とチェーンスキルを含む）。ボスにデバフを維持すれば行動回数が増えます。",
-            "kr": "전용장비 효과로 디버프가 있는 대상을 공격하면 행동 게이지가 35% 증가합니다(협공과 스킬 체인 포함). 보스에게 디버프를 유지하면 더 자주 행동할 수 있습니다.",
-            "zh": "专属装备使她攻击带有减益的目标时行动值提升35%（包括夹攻与连携技能）。让首领保持减益，她就能更频繁地行动。",
-            "fr": "Son équipement exclusif augmente sa Priorité de 35 % quand elle attaque une cible qui a un debuff, attaques doubles et chaînes de compétences comprises. Gardez un debuff sur le boss pour qu'elle joue plus souvent.",
-            "es": "Su equipo exclusivo aumenta su Prioridad un 35% al atacar a un objetivo con una desventaja, incluidos los Ataques Duales y las Cadenas de Habilidades. Mantén una desventaja en el jefe para que actúe más a menudo."
-          }
-        },
-        {
-          "characters": ["Regina"],
-          "reason": {
-            "en": "A nice alternative to {P/Gnosis Dahlia}.",
-            "jp": "{P/Gnosis Dahlia}の代替として優秀。",
-            "kr": "{P/Gnosis Dahlia}의 좋은 대안.",
-            "zh": "{P/Gnosis Dahlia}的优秀替代。",
-            "fr": "Une bonne alternative à {P/Gnosis Dahlia}.",
-            "es": "Una buena alternativa a {P/Gnosis Dahlia}."
+            "en": "They boost and protect the team. {P/Demiurge Saeran}'s first ultimate raises the Defense and Critical Damage of the other allies and restores AP to the whole team. Falling to 0 HP triggers a transformation with full HP. {P/Demiurge Drakhan} grants {B/BT_BARRIER} and {B/BT_STAT|ST_PIERCE_POWER_RATE}.",
+            "jp": "味方の強化と防御を担います。{P/Demiurge Saeran}の変身前の必殺スキルは、自分を除く味方全体の防御力と会心ダメージを上げ、味方全体のAPを回復します。HPが0になるとHP全回復で魔神に変身します。{P/Demiurge Drakhan}は{B/BT_BARRIER}と{B/BT_STAT|ST_PIERCE_POWER_RATE}を付与します。",
+            "kr": "아군을 강화하고 보호합니다. {P/Demiurge Saeran}의 변신 전 필살기는 자신을 제외한 아군 전체의 방어력과 치명 피해를 높이고, 아군 전체의 AP를 회복합니다. 체력이 0이 되면 체력을 모두 회복하며 마신으로 전환합니다. {P/Demiurge Drakhan}은 {B/BT_BARRIER}와 {B/BT_STAT|ST_PIERCE_POWER_RATE}를 부여합니다.",
+            "zh": "强化并保护全队。{P/Demiurge Saeran}变身前的必杀技提升其他友军的防御力与暴击伤害，并为全队回复AP。生命值降至0时会满血转化为魔神。{P/Demiurge Drakhan}赋予{B/BT_BARRIER}和{B/BT_STAT|ST_PIERCE_POWER_RATE}。",
+            "fr": "Pour renforcer et protéger l'équipe. Avant transformation, l'ultime de {P/Demiurge Saeran} augmente la Défense et les dégâts critiques des autres alliés et rend des AP à toute l'équipe. Tomber à 0 PV déclenche la transformation, avec tous les PV. {P/Demiurge Drakhan} applique {B/BT_BARRIER} et {B/BT_STAT|ST_PIERCE_POWER_RATE}.",
+            "es": "Potencian y protegen al equipo. Antes de transformarse, la definitiva de {P/Demiurge Saeran} aumenta la Defensa y el Daño Crítico de los demás aliados y restaura AP a todo el equipo. Al caer a 0 de Vida se transforma con toda la Vida. {P/Demiurge Drakhan} otorga {B/BT_BARRIER} y {B/BT_STAT|ST_PIERCE_POWER_RATE}."
           }
         },
         {
@@ -251,17 +135,6 @@
             "zh": "{P/Demiurge Saeran}的替代。她能通过S2在自身回合外行动，且每次行动都会降低贝尼翁的WG。",
             "fr": "Alternative à {P/Demiurge Saeran}. Son S2 la fait agir hors de son tour, et chacune de ses actions réduit la jauge de faiblesse de Venion.",
             "es": "Alternativa a {P/Demiurge Saeran}. Su S2 le permite actuar fuera de su turno, y cada una de sus acciones reduce el indicador de debilidad de Venion."
-          }
-        },
-        {
-          "characters": ["Demiurge Drakhan"],
-          "reason": {
-            "en": "Alternative to {P/Monad Eva}. Her {B/BT_BARRIER} buff and the {C/Defender} bonus from {B/COURAGE_AGAINST_DESPAIR} provide survivability (even more when paired with {AS/Counterattack}). Also provides a {B/BT_STAT|ST_PIERCE_POWER_RATE} buff.",
-            "jp": "{P/Monad Eva}の代替。{B/BT_BARRIER}バフと{B/COURAGE_AGAINST_DESPAIR}の{C/Defender}ボーナスで生存性を向上（{AS/Counterattack}と組み合わせるとさらに効果的）。{B/BT_STAT|ST_PIERCE_POWER_RATE}バフも付与。",
-            "kr": "{P/Monad Eva}의 대안. {B/BT_BARRIER} 버프와 {B/COURAGE_AGAINST_DESPAIR}의 {C/Defender} 보너스로 생존력 제공({AS/Counterattack}와 함께 사용 시 더욱 효과적). {B/BT_STAT|ST_PIERCE_POWER_RATE} 버프도 제공.",
-            "zh": "{P/Monad Eva}的替代。她的{B/BT_BARRIER}增益和{B/COURAGE_AGAINST_DESPAIR}的{C/Defender}奖励提供生存能力（与{AS/Counterattack}搭配效果更佳）。还提供{B/BT_STAT|ST_PIERCE_POWER_RATE}增益。",
-            "fr": "Alternative à {P/Monad Eva}. Son buff {B/BT_BARRIER} et le bonus {C/Defender} de {B/COURAGE_AGAINST_DESPAIR} apportent de la survie (encore plus avec {AS/Counterattack}). Fournit aussi un buff {B/BT_STAT|ST_PIERCE_POWER_RATE}.",
-            "es": "Alternativa a {P/Monad Eva}. Su bono {B/BT_BARRIER} y el bono de {C/Defender} de {B/COURAGE_AGAINST_DESPAIR} proporcionan supervivencia (aún más si se combinan con {AS/Counterattack}). También otorga un bono de {B/BT_STAT|ST_PIERCE_POWER_RATE}."
           }
         }
       ]

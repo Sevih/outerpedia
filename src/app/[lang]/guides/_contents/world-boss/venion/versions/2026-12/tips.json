@@ -11,52 +11,28 @@
       },
       "tips": [
         {
-          "en": "Venion's buffs are random in both phases. Play the team that suits its current buff, and swap when it changes.",
-          "jp": "ベニオンのバフはどちらのフェーズでもランダムです。現在のバフに合うチームを使い、バフが変わったら交代しましょう。",
-          "kr": "베니온의 버프는 두 페이즈 모두 무작위입니다. 현재 버프에 맞는 팀을 사용하고, 버프가 바뀌면 교체하세요.",
-          "zh": "贝尼翁的增益在两个阶段都是随机的。请使用适合当前增益的队伍，并在增益变化时更换。",
-          "fr": "Les buffs de Venion sont aléatoires dans les deux phases. Jouez l'équipe qui convient au buff du moment, et changez quand il change.",
-          "es": "Los bonos de Venion son aleatorios en ambas fases. Usa el equipo que mejor se adapte al bono actual y cambia cuando cambie."
+          "en": "Ground Blast changes Venion's buff during the fight, so it is not fixed for a whole phase. The first one in each phase is random. If that buff is still active when Venion uses Ground Blast again, it gains the other one. Swap teams accordingly.",
+          "jp": "ベニオンのバフは「大地発破」によって戦闘中に変わるため、フェーズ中ずっと同じではありません。各フェーズの最初のバフはランダムです。そのバフが残っている間に再び「大地発破」を使うと、もう一方のバフを獲得します。バフに合わせてチームを交代しましょう。",
+          "kr": "베니온의 버프는 '대지 발파'로 전투 중에 바뀌므로, 한 페이즈 내내 같지 않습니다. 각 페이즈의 첫 버프는 무작위입니다. 그 버프가 남아 있을 때 다시 '대지 발파'를 사용하면 다른 쪽 버프를 얻습니다. 버프에 맞춰 팀을 교체하세요.",
+          "zh": "贝尼翁的增益会因「爆破大地」在战斗中改变，并非整个阶段固定不变。每个阶段的第一个增益是随机的。若该增益仍在持续时再次使用「爆破大地」，则会获得另一个增益。请据此更换队伍。",
+          "fr": "Blastoir du sol change le buff de Venion en cours de combat : il n'est donc pas fixe pendant une phase. Le premier de chaque phase est aléatoire. S'il est encore actif quand Venion réutilise Blastoir du sol, il obtient l'autre. Changez d'équipe en conséquence.",
+          "es": "Explosión terrestre cambia el bono de Venion durante el combate, así que no es fijo en toda una fase. El primero de cada fase es aleatorio. Si sigue activo cuando Venion vuelve a usar Explosión terrestre, obtiene el otro. Cambia de equipo en consecuencia."
         },
         {
-          "en": "Phase 2 starts as soon as you reach 1.2 million total damage, so most of your score is made there.",
-          "jp": "合計ダメージが120万に達するとフェーズ2が始まるため、スコアの大半はフェーズ2で稼ぎます。",
-          "kr": "총 피해량이 120만에 도달하면 바로 2페이즈가 시작되므로 점수 대부분은 2페이즈에서 얻습니다.",
-          "zh": "总伤害达到120万时立即进入第2阶段，因此大部分分数来自第2阶段。",
-          "fr": "La phase 2 commence dès 1,2 million de dégâts au total : l'essentiel du score se fait là.",
-          "es": "La fase 2 empieza en cuanto alcanzas 1,2 millones de daño total, así que la mayor parte de tu puntuación se consigue ahí."
+          "en": "Venion's basic attack always targets the hero in the first slot. Preferably put a hero who counterattacks there: Extra Skills are disabled, but counterattacks still work.",
+          "jp": "ベニオンの通常スキルは必ず1番目の枠を狙います。反撃できるヒーローを優先して置きましょう。追加スキルは封印されますが、反撃は発動します。",
+          "kr": "베니온의 기본 공격은 항상 1번 자리의 영웅을 노립니다. 반격할 수 있는 영웅을 우선 배치하세요. 추가 스킬은 봉인되지만 반격은 그대로 발동합니다.",
+          "zh": "贝尼翁的基本攻击始终以1号位为目标。请优先在此放置能够反击的角色：额外技能会被封印，但反击仍可触发。",
+          "fr": "L'attaque de base de Venion vise toujours le héros en première place. Mettez-y de préférence un héros qui contre-attaque : les compétences bonus sont désactivées, mais les contre-attaques fonctionnent toujours.",
+          "es": "El golpe básico de Venion siempre apunta al héroe de la primera posición. Coloca ahí preferiblemente a uno que contraataque: las Habilidades Extra están desactivadas, pero los contraataques siguen funcionando."
         },
         {
-          "en": "Venion's basic attack always targets the hero in the first slot. Put a sturdy one there: {P/Midnight Rush Skadi} or {P/Aisla}, and {P/Demiurge Lambda} in the {E/Light}/{E/Dark} team.",
-          "jp": "ベニオンの通常スキルは必ず1番目の枠を狙います。耐久の高い{P/Midnight Rush Skadi}か{P/Aisla}を、{E/Light}/{E/Dark}チームでは{P/Demiurge Lambda}を置きましょう。",
-          "kr": "베니온의 기본 공격은 항상 1번 자리의 영웅을 노립니다. 튼튼한 {P/Midnight Rush Skadi}나 {P/Aisla}를, {E/Light}/{E/Dark} 팀에서는 {P/Demiurge Lambda}를 배치하세요.",
-          "zh": "贝尼翁的基本攻击始终以1号位为目标。请在此放置耐久的{P/Midnight Rush Skadi}或{P/Aisla}，{E/Light}/{E/Dark}队伍则放置{P/Demiurge Lambda}。",
-          "fr": "L'attaque de base de Venion vise toujours le héros en première place. Mettez-y un héros solide : {P/Midnight Rush Skadi} ou {P/Aisla}, et {P/Demiurge Lambda} dans l'équipe {E/Light}/{E/Dark}.",
-          "es": "El golpe básico de Venion siempre apunta al héroe de la primera posición. Coloca ahí a uno resistente: {P/Midnight Rush Skadi} o {P/Aisla}, y {P/Demiurge Lambda} en el equipo de {E/Light}/{E/Dark}."
-        },
-        {
-          "en": "Bring as much Penetration as possible, or skills that ignore Defense. Venion's Defense starts at 3500 in phase 1 and 5000 in phase 2, then rises with your score up to 4348 and 7668. {D/BT_STAT|ST_DEF} does not work on it.",
-          "jp": "貫通力をできるだけ高めるか、防御力を無視するスキルを使いましょう。ベニオンの防御力はフェーズ1で3500、フェーズ2で5000から始まり、スコアに応じて4348、7668まで上がります。{D/BT_STAT|ST_DEF}は効きません。",
-          "kr": "관통력을 최대한 높이거나 방어력을 무시하는 스킬을 사용하세요. 베니온의 방어력은 1페이즈 3500, 2페이즈 5000에서 시작해 점수에 따라 각각 4348, 7668까지 오릅니다. {D/BT_STAT|ST_DEF}는 통하지 않습니다.",
-          "zh": "尽可能提高穿透力，或使用无视防御力的技能。贝尼翁的防御力在第1阶段从3500开始，第2阶段从5000开始，并随分数分别提升至4348和7668。{D/BT_STAT|ST_DEF}对其无效。",
-          "fr": "Prenez autant de Pénétration que possible, ou des compétences qui ignorent la Défense. Celle de Venion commence à 3500 en phase 1 et 5000 en phase 2, puis monte avec votre score jusqu'à 4348 et 7668. {D/BT_STAT|ST_DEF} n'a aucun effet sur lui.",
-          "es": "Lleva toda la Penetración posible o habilidades que ignoren la Defensa. La Defensa de Venion empieza en 3500 en la fase 1 y en 5000 en la fase 2, y sube con tu puntuación hasta 4348 y 7668. {D/BT_STAT|ST_DEF} no le afecta."
-        },
-        {
-          "en": "For gear, aim for Penetration first, together with 100% Critical Hit Chance: a Penetration accessory, then {AS/Penetration} or 4 pieces of {AS/Revenge}. Speed is useless here.",
-          "jp": "装備は貫通力を最優先し、会心率100%も確保しましょう。貫通力のアクセサリーに、{AS/Penetration}か{AS/Revenge}（4部位）がおすすめです。スピードは無意味です。",
-          "kr": "장비는 관통력을 최우선으로 하고 치명 확률 100%도 맞추세요. 관통력 악세서리에 {AS/Penetration} 또는 {AS/Revenge}(4부위)를 추천합니다. 속도는 쓸모가 없습니다.",
-          "zh": "装备优先堆穿透力，同时保证100%暴击率：选择穿透力饰品，搭配{AS/Penetration}或{AS/Revenge}（4件）。速度在此毫无作用。",
-          "fr": "Côté équipement, visez d'abord la Pénétration, avec 100 % de taux critique : un accessoire à Pénétration, puis {AS/Penetration} ou 4 pièces de {AS/Revenge}. La vitesse ne sert à rien ici.",
-          "es": "En el equipo, prioriza la Penetración junto con un 100% de Tasa CRIT: un accesorio de Penetración y luego {AS/Penetration} o 4 piezas de {AS/Revenge}. La Velocidad no sirve de nada aquí."
-        },
-        {
-          "en": "Your classes give bonuses to the whole team. Each {C/Striker} adds 60% Critical Damage in phase 1 and 500% in phase 2. Each {C/Mage} adds 15% Attack in phase 1 and 125% in phase 2.",
-          "jp": "クラスに応じて味方全体がボーナスを得ます。{C/Striker}1人につき会心ダメージがフェーズ1で60%、フェーズ2で500%増加し、{C/Mage}1人につき攻撃力がフェーズ1で15%、フェーズ2で125%増加します。",
-          "kr": "클래스에 따라 아군 전체가 보너스를 얻습니다. {C/Striker} 한 명당 치명 피해가 1페이즈 60%, 2페이즈 500% 증가하고, {C/Mage} 한 명당 공격력이 1페이즈 15%, 2페이즈 125% 증가합니다.",
-          "zh": "职业会为全队提供加成。每名{C/Striker}使暴击伤害在第1阶段提升60%，第2阶段提升500%；每名{C/Mage}使攻击力在第1阶段提升15%，第2阶段提升125%。",
-          "fr": "Vos classes donnent des bonus à toute l'équipe. Chaque {C/Striker} ajoute 60 % de dégâts critiques en phase 1 et 500 % en phase 2. Chaque {C/Mage} ajoute 15 % d'ATQ en phase 1 et 125 % en phase 2.",
-          "es": "Tus clases dan bonificaciones a todo el equipo. Cada {C/Striker} añade un 60% de Daño Crítico en la fase 1 y un 500% en la fase 2. Cada {C/Mage} añade un 15% de Ataque en la fase 1 y un 125% en la fase 2."
+          "en": "For gear, aim for Penetration first: a Penetration accessory, then {AS/Penetration}. {D/BT_STAT|ST_DEF} does not work on Venion.",
+          "jp": "装備は貫通力を最優先しましょう。貫通力のアクセサリーに、{AS/Penetration}がおすすめです。{D/BT_STAT|ST_DEF}はベニオンに効きません。",
+          "kr": "장비는 관통력을 최우선으로 하세요. 관통력 악세서리에 {AS/Penetration}를 추천합니다. {D/BT_STAT|ST_DEF}는 베니온에게 통하지 않습니다.",
+          "zh": "装备优先堆穿透力：选择穿透力饰品，搭配{AS/Penetration}。{D/BT_STAT|ST_DEF}对贝尼翁无效。",
+          "fr": "Côté équipement, visez d'abord la Pénétration : un accessoire à Pénétration, puis {AS/Penetration}. {D/BT_STAT|ST_DEF} n'a aucun effet sur Venion.",
+          "es": "En el equipo, prioriza la Penetración: un accesorio de Penetración y luego {AS/Penetration}. {D/BT_STAT|ST_DEF} no afecta a Venion."
         },
         {
           "en": "Any action triggers class bonuses, even outside a hero's turn. {AS/Counterattack} is an option: each counterattack from a {C/Defender} heals the team, one from a {C/Ranger} grants {B/BT_BARRIER}, and one from a {C/Healer} reduces Venion's Weakness Gauge. {P/Core Fusion Veronica}, {P/Lyla} and {P/Monad Eva} can also trigger theirs with their S2.",
@@ -67,36 +43,28 @@
           "es": "Cualquier acción activa las bonificaciones de clase, incluso fuera del turno del héroe. {AS/Counterattack} es una opción: cada contraataque de un {C/Defender} cura al equipo, el de un {C/Ranger} otorga {B/BT_BARRIER} y el de un {C/Healer} reduce el indicador de debilidad de Venion. {P/Core Fusion Veronica}, {P/Lyla} y {P/Monad Eva} también pueden activar la suya con su S2."
         },
         {
-          "en": "Your team's Speed is 0, and Extra Skills and Extra Turns are disabled for the whole battle. Counterattacks still work.",
-          "jp": "味方全体のスピードは0になり、戦闘中ずっと追加スキルと追加ターンが封印されます。反撃は発動します。",
-          "kr": "아군 전체의 속도가 0이 되고, 전투 내내 추가 스킬과 추가 턴이 봉인됩니다. 반격은 그대로 발동합니다.",
-          "zh": "我方全体速度变为0，且整场战斗中额外技能与额外回合均被封印。反击仍可触发。",
-          "fr": "La vitesse de votre équipe est à 0, et les compétences bonus et tours bonus sont désactivés pendant tout le combat. Les contre-attaques fonctionnent toujours.",
-          "es": "La Velocidad de tu equipo es 0, y las Habilidades Extra y los Turnos Adicionales están desactivados durante todo el combate. Los contraataques siguen funcionando."
+          "en": "Your team's Speed is 0, and Extra Skills and Extra Turns are disabled for the whole battle.",
+          "jp": "味方全体のスピードは0になり、戦闘中ずっと追加スキルと追加ターンが封印されます。",
+          "kr": "아군 전체의 속도가 0이 되고, 전투 내내 추가 스킬과 추가 턴이 봉인됩니다.",
+          "zh": "我方全体速度变为0，且整场战斗中额外技能与额外回合均被封印。",
+          "fr": "La vitesse de votre équipe est à 0, et les compétences bonus et tours bonus sont désactivés pendant tout le combat.",
+          "es": "La Velocidad de tu equipo es 0, y las Habilidades Extra y los Turnos Adicionales están desactivados durante todo el combate."
         },
         {
-          "en": "{D/BT_FIXED_DAMAGE} is capped at 50,000 in a Skill Chain and 20,000 outside of it. Only use it in your Skill Chain if it results in more total damage.",
-          "jp": "{D/BT_FIXED_DAMAGE}の上限はチェーンスキルで50,000、それ以外で20,000です。総ダメージが増える場合のみチェーンに入れましょう。",
-          "kr": "{D/BT_FIXED_DAMAGE}는 스킬 체인에서 최대 50,000, 그 외에는 최대 20,000으로 제한됩니다. 총 피해량이 늘어날 때만 스킬 체인에 넣으세요.",
-          "zh": "{D/BT_FIXED_DAMAGE}在连携技能中上限为50,000，其他情况下上限为20,000。只有在总伤害更高时才将其放入连携技能。",
-          "fr": "Plafond de {D/BT_FIXED_DAMAGE} : 50 000 en chaîne de compétences, 20 000 en dehors. N'en mettez dans votre chaîne que si le total des dégâts augmente.",
-          "es": "{D/BT_FIXED_DAMAGE} tiene un límite de 50.000 en una Cadena de Habilidades y de 20.000 fuera de ella. Úsalo en tu cadena solo si aumenta el daño total."
+          "en": "{D/BT_FIXED_DAMAGE} is capped, even in a Skill Chain. Only use it in your Skill Chain if it results in more total damage.",
+          "jp": "{D/BT_FIXED_DAMAGE}にはチェーンスキルでも上限があります。総ダメージが増える場合のみチェーンに入れましょう。",
+          "kr": "{D/BT_FIXED_DAMAGE}는 스킬 체인에서도 상한이 있습니다. 총 피해량이 늘어날 때만 스킬 체인에 넣으세요.",
+          "zh": "{D/BT_FIXED_DAMAGE}即使在连携技能中也有上限。只有在总伤害更高时才将其放入连携技能。",
+          "fr": "{D/BT_FIXED_DAMAGE} : les dégâts sont plafonnés, même en chaîne de compétences. N'en mettez dans votre chaîne que si le total des dégâts augmente.",
+          "es": "{D/BT_FIXED_DAMAGE} tiene un límite, incluso en una Cadena de Habilidades. Úsalo en tu cadena solo si aumenta el daño total."
         },
         {
-          "en": "Each {C/Healer} action removes 2 Weakness Gauge in phase 1 and 3 in phase 2, while Dual Attacks and Skill Chains remove none.",
-          "jp": "{C/Healer}は行動するたびにWGをフェーズ1で2、フェーズ2で3減らします。連携とチェーンスキルではWGを減らせません。",
-          "kr": "{C/Healer}은 행동할 때마다 WG를 1페이즈 2, 2페이즈 3 감소시킵니다. 협공과 스킬 체인으로는 WG가 줄지 않습니다.",
-          "zh": "{C/Healer}每次行动可在第1阶段降低2点WG，第2阶段降低3点WG，而夹攻与连携技能无法降低WG。",
-          "fr": "Chaque action d'un {C/Healer} retire 2 de jauge de faiblesse en phase 1 et 3 en phase 2, alors que les attaques doubles et les chaînes de compétences n'en retirent pas.",
-          "es": "Cada acción de un {C/Healer} quita 2 del indicador de debilidad en la fase 1 y 3 en la fase 2, mientras que los Ataques Duales y las Cadenas de Habilidades no quitan nada."
-        },
-        {
-          "en": "Supporters do not fight, but their Combat Power adds damage on each Break. A {C/Healer} in slot 2, 3 or 4 counts for 1.8 times its Combat Power. Another hero is only better there if its Combat Power is more than 1.8 times the {C/Healer}'s. Slot 1 has no bonus: use your strongest remaining hero. Equip them all.",
-          "jp": "サポートは戦闘に参加しませんが、ブレイクのたびに戦闘力に応じたダメージを与えます。2、3、4番目の枠の{C/Healer}は戦闘力が1.8倍で計算されます。他のヒーローを置くなら、戦闘力が{C/Healer}の1.8倍を超える場合だけにしましょう。1番目の枠にはボーナスがないので、残ったヒーローの中で戦闘力が最も高い者を置きます。全員に装備を付けましょう。",
-          "kr": "서포터는 전투에 참여하지 않지만, 브레이크할 때마다 전투력에 따라 피해를 줍니다. 2, 3, 4번 슬롯의 {C/Healer}은 전투력이 1.8배로 계산됩니다. 다른 영웅은 전투력이 {C/Healer}의 1.8배를 넘을 때만 더 좋습니다. 1번 슬롯에는 보너스가 없으므로 남은 영웅 중 전투력이 가장 높은 영웅을 넣으세요. 모두에게 장비를 장착하세요.",
-          "zh": "辅助不参与战斗，但每次力竭时会根据其战斗力造成伤害。位于2、3、4号位的{C/Healer}战斗力按1.8倍计算。其他角色的战斗力超过{C/Healer}的1.8倍时才更合适。1号位没有加成，请放入剩余角色中战斗力最高的一名。别忘了为所有辅助穿上装备。",
-          "fr": "Les Supporters ne combattent pas, mais leur puissance de combat ajoute des dégâts à chaque Break. Un {C/Healer} en place 2, 3 ou 4 compte pour 1,8 fois sa puissance de combat. Un autre héros n'y vaut mieux que si sa puissance de combat dépasse 1,8 fois celle du {C/Healer}. La place 1 n'a pas de bonus : mettez-y votre héros restant le plus puissant. Équipez-les tous.",
-          "es": "Los Apoyos no combaten, pero su Poder de Combate añade daño en cada Ruptura. Un {C/Healer} en la posición 2, 3 o 4 cuenta como 1,8 veces su Poder de Combate. Otro héroe solo es mejor ahí si su Poder de Combate supera 1,8 veces el del {C/Healer}. La posición 1 no tiene bonificación: pon a tu héroe restante con más Poder de Combate. Equípalos a todos."
+          "en": "Each {C/Healer} action lowers Venion's Weakness Gauge, but their Dual Attacks and Skill Chains do not.",
+          "jp": "{C/Healer}は行動するたびにベニオンのWGを減らしますが、連携とチェーンスキルでは減らせません。",
+          "kr": "{C/Healer}은 행동할 때마다 베니온의 WG를 감소시키지만, 협공과 스킬 체인으로는 줄지 않습니다.",
+          "zh": "{C/Healer}每次行动都会降低贝尼翁的WG，但夹攻与连携技能无法降低。",
+          "fr": "Chaque action d'un {C/Healer} réduit la jauge de faiblesse de Venion, mais pas ses attaques doubles ni ses chaînes de compétences.",
+          "es": "Cada acción de un {C/Healer} reduce el indicador de debilidad de Venion, pero no sus Ataques Duales ni sus Cadenas de Habilidades."
         },
         {
           "en": "For Modules, take ultimate damage on {C/Striker} heroes. On {C/Mage} heroes, take AoE or single-target damage depending on their attacks. For Reactors, increased damage against {E/Dark} is a good line, since phase 2 Venion is {E/Dark}.",
@@ -127,20 +95,20 @@
           "es": "El jefe de la fase 1 recibe daño aumentado de los enemigos {E/Fire}, {E/Water}, {E/Earth} y estos siempre tienen ventaja elemental."
         },
         {
-          "en": "With {B/ENVIRONMENTAL_CHANGE_RESPONSE}, {E/Fire}/{E/Water}/{E/Earth} heroes only gain 80% Priority after MG-102 Pioneer Cannon, instead of 100%.",
-          "jp": "{B/ENVIRONMENTAL_CHANGE_RESPONSE}の場合、MG-102開拓砲の後、{E/Fire}/{E/Water}/{E/Earth}の行動ゲージは100%ではなく80%しか回復しません。",
-          "kr": "{B/ENVIRONMENTAL_CHANGE_RESPONSE} 상태에서는 MG-102 개척포 사용 후 {E/Fire}/{E/Water}/{E/Earth} 영웅의 행동 게이지가 100%가 아닌 80%만 회복됩니다.",
-          "zh": "处于{B/ENVIRONMENTAL_CHANGE_RESPONSE}时，使用MG-102开拓炮后，{E/Fire}/{E/Water}/{E/Earth}角色的行动值仅恢复80%，而不是100%。",
-          "fr": "Avec {B/ENVIRONMENTAL_CHANGE_RESPONSE}, les héros {E/Fire}/{E/Water}/{E/Earth} ne gagnent que 80 % de Priorité après le canon pionnier MG-102, au lieu de 100 %.",
-          "es": "Con {B/ENVIRONMENTAL_CHANGE_RESPONSE}, los héroes de {E/Fire}/{E/Water}/{E/Earth} solo ganan un 80% de Prioridad tras el Cañón Pionero MG-102, en lugar del 100%."
+          "en": "With {B/ENVIRONMENTAL_CHANGE_RESPONSE}, {E/Fire}/{E/Water}/{E/Earth} heroes gain less Priority after MG-102 Pioneer Cannon.",
+          "jp": "{B/ENVIRONMENTAL_CHANGE_RESPONSE}の場合、MG-102開拓砲の後、{E/Fire}/{E/Water}/{E/Earth}の行動ゲージの回復量が少なくなります。",
+          "kr": "{B/ENVIRONMENTAL_CHANGE_RESPONSE} 상태에서는 MG-102 개척포 사용 후 {E/Fire}/{E/Water}/{E/Earth} 영웅의 행동 게이지가 더 적게 회복됩니다.",
+          "zh": "处于{B/ENVIRONMENTAL_CHANGE_RESPONSE}时，使用MG-102开拓炮后，{E/Fire}/{E/Water}/{E/Earth}角色恢复的行动值较少。",
+          "fr": "Avec {B/ENVIRONMENTAL_CHANGE_RESPONSE}, les héros {E/Fire}/{E/Water}/{E/Earth} gagnent moins de Priorité après le canon pionnier MG-102.",
+          "es": "Con {B/ENVIRONMENTAL_CHANGE_RESPONSE}, los héroes de {E/Fire}/{E/Water}/{E/Earth} ganan menos Prioridad tras el Cañón Pionero MG-102."
         },
         {
-          "en": "With {B/WEATHER_VARIABLE_RESPONSE}, {E/Light}/{E/Dark} heroes only gain 80% Priority after MG-102 Pioneer Cannon, instead of 100%.",
-          "jp": "{B/WEATHER_VARIABLE_RESPONSE}の場合、MG-102開拓砲の後、{E/Light}/{E/Dark}の行動ゲージは100%ではなく80%しか回復しません。",
-          "kr": "{B/WEATHER_VARIABLE_RESPONSE} 상태에서는 MG-102 개척포 사용 후 {E/Light}/{E/Dark} 영웅의 행동 게이지가 100%가 아닌 80%만 회복됩니다.",
-          "zh": "处于{B/WEATHER_VARIABLE_RESPONSE}时，使用MG-102开拓炮后，{E/Light}/{E/Dark}角色的行动值仅恢复80%，而不是100%。",
-          "fr": "Avec {B/WEATHER_VARIABLE_RESPONSE}, les héros {E/Light}/{E/Dark} ne gagnent que 80 % de Priorité après le canon pionnier MG-102, au lieu de 100 %.",
-          "es": "Con {B/WEATHER_VARIABLE_RESPONSE}, los héroes de {E/Light}/{E/Dark} solo ganan un 80% de Prioridad tras el Cañón Pionero MG-102, en lugar del 100%."
+          "en": "With {B/WEATHER_VARIABLE_RESPONSE}, {E/Light}/{E/Dark} heroes gain less Priority after MG-102 Pioneer Cannon.",
+          "jp": "{B/WEATHER_VARIABLE_RESPONSE}の場合、MG-102開拓砲の後、{E/Light}/{E/Dark}の行動ゲージの回復量が少なくなります。",
+          "kr": "{B/WEATHER_VARIABLE_RESPONSE} 상태에서는 MG-102 개척포 사용 후 {E/Light}/{E/Dark} 영웅의 행동 게이지가 더 적게 회복됩니다.",
+          "zh": "处于{B/WEATHER_VARIABLE_RESPONSE}时，使用MG-102开拓炮后，{E/Light}/{E/Dark}角色恢复的行动值较少。",
+          "fr": "Avec {B/WEATHER_VARIABLE_RESPONSE}, les héros {E/Light}/{E/Dark} gagnent moins de Priorité après le canon pionnier MG-102.",
+          "es": "Con {B/WEATHER_VARIABLE_RESPONSE}, los héroes de {E/Light}/{E/Dark} ganan menos Prioridad tras el Cañón Pionero MG-102."
         }
       ]
     },
@@ -177,14 +145,6 @@
           "zh": "处于{B/EXCLUDE_UNKNOWN_VARIABLES}时，首领的必杀技会使{E/Light}/{E/Dark}角色即死，且每回合开始时{E/Fire}/{E/Water}/{E/Earth}角色的技能冷却时间增加1回合。",
           "fr": "Avec {B/EXCLUDE_UNKNOWN_VARIABLES}, l'ultime du boss tue instantanément les héros {E/Light}/{E/Dark}, et les héros {E/Fire}/{E/Water}/{E/Earth} prennent 1 tour de recharge en plus au début de chaque tour.",
           "es": "Con {B/EXCLUDE_UNKNOWN_VARIABLES}, la definitiva del jefe mata al instante a los héroes de {E/Light}/{E/Dark}, y los héroes de {E/Fire}/{E/Water}/{E/Earth} reciben 1 turno más de enfriamiento al inicio de cada turno."
-        },
-        {
-          "en": "The buff Venion gains in phase 2 is random again, whatever it had in phase 1. Be ready to swap teams right away.",
-          "jp": "フェーズ2でベニオンが得るバフは、フェーズ1のバフに関係なく再びランダムです。すぐにチームを交代できるよう備えましょう。",
-          "kr": "2페이즈에서 베니온이 얻는 버프는 1페이즈의 버프와 상관없이 다시 무작위입니다. 바로 팀을 교체할 수 있도록 준비하세요.",
-          "zh": "无论第1阶段是什么增益，贝尼翁在第2阶段获得的增益都会重新随机。请做好立即更换队伍的准备。",
-          "fr": "Le buff que Venion obtient en phase 2 est de nouveau aléatoire, quel que soit celui de la phase 1. Soyez prêt à changer d'équipe tout de suite.",
-          "es": "El bono que obtiene Venion en la fase 2 vuelve a ser aleatorio, sin importar el de la fase 1. Prepárate para cambiar de equipo de inmediato."
         },
         {
           "en": "Entering phase 2 removes all of your buffs, and so does the boss's ultimate. Avoid using your buffs right before either of them.",
