@@ -6205,9 +6205,6 @@
   },
   "effectFilters": {
     "buff": {
-      "BT_RANDOM_STAT": {
-        "category": "statBoosts"
-      },
       "BT_STAT_BUFF_ENHANCE_IR": {
         "category": "statBoosts",
         "group": "BUFF_ENHANCEMENT"
@@ -6471,9 +6468,6 @@
       "COURAGE_AGAINST_DESPAIR": {
         "category": "hidden"
       },
-      "COURAGE_DESPAIR_ELEM": {
-        "category": "hidden"
-      },
       "ENVIRONMENTAL_CHANGE_RESPONSE": {
         "category": "hidden"
       },
@@ -6577,9 +6571,6 @@
         "category": "cc"
       },
       "BT_MARKING": {
-        "category": "cc"
-      },
-      "BT_RANDOM_DEBUFF": {
         "category": "cc"
       },
       "BT_SILENCE": {
