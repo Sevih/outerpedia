@@ -23,7 +23,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { formatJson } from './lib/json';
 import {
@@ -776,7 +776,7 @@ describe('promote — stabilité au re-run', () => {
 
 describe('promote — proposition périmée', () => {
   it('refuse, à blanc comme à l’apply, sans rien écrire ; passe après un build', async () => {
-    const gamedata = join(src, '..', `${src.split('/').pop()}-gamedata`);
+    const gamedata = join(src, '..', `${basename(src)}-gamedata`);
     try {
       await put(gamedata, 'parsed/ItemTemplet.json', {});
       await put(src, 'items.json', { a: 2 });
