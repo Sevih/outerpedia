@@ -29,8 +29,17 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { basename, join, resolve } from 'node:path';
+import { rmTree } from '../lib/fs';
 import { isMain } from '../lib/is-main';
 import { TOOLS_DIR } from '../lib/paths';
 import { r2Copy } from '../lib/r2';
@@ -49,6 +58,69 @@ export type Tool = {
   nuget?: { id: string; version: string; sha256: string };
   /** Archive d'une release GitHub, URL ET sha256 épinglés (prioritaire sur R2). */
   release?: { url: string; file: string; sha256: string };
+  /**
+   * Provisioning R2 : sha256 de CHAQUE fichier de `tools/<name>` (fichier →
+   * empreinte). Eux seuls sont tirés, et aucun n'est installé si l'un diffère.
+   */
+  r2?: Record<string, string>;
+};
+
+/**
+ * Empreintes des outils servis par R2, relevées le 23/12/2026 sur le poste
+ * Windows ; `rclone check` donnait ce jour-là les mêmes fichiers sur le bucket.
+ * Déposer une autre version sur R2 oblige à les relever de nouveau
+ * (`sha256sum` dans `.gamedata/tools/<name>`), sinon l'installation est refusée.
+ */
+const ASSETSTUDIO_R2: Record<string, string> = {
+  'AssetStudio.PInvoke.dll': '662ed6fe8ed79b41a00bb25ee863faa2709fe4fc375e2c6224f9469e4cbc0fe2',
+  'AssetStudio.dll': 'd98c765721230eb3bfe6af12b281742ac3c5cefb454d62a35897bb8c2056bd0e',
+  'AssetStudioFBXNative.dll': '8791b2ec5bb13431843892af49b72b54fd9dd3b099a712adb205587d69e9c546',
+  'AssetStudioFBXWrapper.dll': 'e6497abfdd25d0147c76029253070776b5cb182efe9c7c31e6ca34e9bde09e12',
+  'AssetStudioModCLI.deps.json': 'c7d698249ca64a824446cde0be5ce82516579550a9a15b6c4f6d2e3eac91da67',
+  'AssetStudioModCLI.dll': 'ff9ad833572005206f47b5cacd03c3e090806a2f98525fac6ee34786143420b4',
+  'AssetStudioModCLI.exe': '0d564074535328ab969d3aa6dd934635d2212393bfa3db4f41a808dcd473c7e3',
+  'AssetStudioModCLI.runtimeconfig.json':
+    '3c0bf772b95c93363a0a14e5df78e4ec408c90f04cb7103205af97b2d276fab0',
+  'AssetStudioUtility.dll': '6f6cb75d10205e197d5958965423f123ad5bee9f5c31c211913ed75440de4281',
+  'K4os.Compression.LZ4.dll': 'e282aadc2353b864fe95cd5fb525a1a093d99a30a5bf2530b7ab831d56179816',
+  'Mono.Cecil.Mdb.dll': '28cb367972bdc1cd43e4006306af2fd96d37f4ed4b239ee90e1dc7237a93af7f',
+  'Mono.Cecil.Pdb.dll': 'a332332633fbcb20e8d50e49b4db7bd1557721417122cf0c5f4c42f2332391d0',
+  'Mono.Cecil.Rocks.dll': 'bf992f3dce364ebcc3200fa7832ef07e20b4e2dbc3a8a6213ce44e3d239db984',
+  'Mono.Cecil.dll': '831dca77470d85cb6ffbea3072daa7a3df5b7c9fcfd9c3f43674a9be99d4bfcf',
+  'Newtonsoft.Json.dll': '22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07',
+  'SixLabors.Fonts.dll': 'e661c6ac204861eab86e45eb8736988491170da9a8f5d040d380cf6b9cd395ff',
+  'SixLabors.ImageSharp.Drawing.dll':
+    'f96822daf2fd1c8dbdc9f25351b7e94eb0c564fdb06149255505de9e1dd94ecb',
+  'SixLabors.ImageSharp.dll': 'a0adc52f0853432cdef0507560938dfb4d2d27c0287baebea2e1f48a9ad0390c',
+  'Texture2DDecoderNative.dll': 'bafa5c34b3007e108361e8af2a03f85e1e3c4649d571175b733e4fbbb5da0af9',
+  'Texture2DDecoderWrapper.dll': '73d313c63891886871b290f54276a9e677d9ad47f707141171372b3f3efd97e3',
+  'ZstdSharp.dll': '213733a14b58ec1e0e19be2831fecf0299e8c6391b25413828b78e615106b669',
+  'fmod.dll': '7c5948d83d11406fc1a95ace03943a9b0429bf2eaa3b1ad949f51de02fbdd9c6',
+  'ooz.dll': 'e068102a05b35c28f20515c8cac5ad79f986b8846af70fd2a8f3eb54ba14f8a0',
+};
+const IL2CPPDUMPER_R2: Record<string, string> = {
+  'Il2CppDumper.deps.json': 'e37c2f7ee3a034e1f4ce30f7f42cc90705145d87ea261dd7a7c6b9833e81ec2b',
+  'Il2CppDumper.dll': 'a0fcfba049ba3f3395585a0aba895e0dcf4d1fc3dce899509b2a4536f7274284',
+  'Il2CppDumper.exe': '2d43e4c50680e37ccadf74b8e63ccf125f94a1da9967ddc27def0d676b3ab00d',
+  'Il2CppDumper.runtimeconfig.json':
+    'cc7f9d4fc8ae4e3df2681f116bd198620174943a80b8eb8441d8c7a4c7152398',
+  'Mono.Cecil.Mdb.dll': '61637f9940e5e336571cbf945be0f36d6d6050e06288df0f0232d93b26f0bde7',
+  'Mono.Cecil.Pdb.dll': 'a5249a04ad8fd7dfd47e4d0a620aed0f7eb6051e1ddec102c541ca3e12f6e2a8',
+  'Mono.Cecil.Rocks.dll': '273292babd45f9f34de5054bd9cdfe1d859a7dbf6f4ad5974fe4ead70698ed5b',
+  'Mono.Cecil.dll': '769a59793d4b8885bbbfbc5aee8f57a0d4e34d275c56c60c03994309b87f67e9',
+  'config.json': '53be7c3f33739c316de2a1195ae30a5f0d02e8e1a0fe0dfd417fe49bf6d42f23',
+  'ghidra.py': '7b83aba78813e0feb188b8325d1a314976ac6d746abbc7ad9e0576fe27227dbe',
+  'ghidra_wasm.py': 'd9e6aace83834555cd160b31b0bc893a56f5f48942335a6022da0cb070c5cf76',
+  'ghidra_with_struct.py': '512bcf07df8731d8a9a3ddf1aa5262211a2f5ca0c8d357c68616eb89cd861397',
+  'ida.py': 'a7181502646c9bdfeeeb097dd94d20735807594d720d3cfd38361b4aa3af278e',
+  'ida_py3.py': '54f60ee081e10e70ab8069b37140abf2b331086534dc097c99eff7c96ca15db4',
+  'ida_with_struct.py': '39c7af4cc99c6ff59f934253ee89bbe29bb563101db111079377e27607222817',
+  'ida_with_struct_py3.py': 'f4953a87ccc8b494c9cdb6dd1a5e5e2cd521b25f16145c941df9ad503ad257d1',
+  'il2cpp_header_to_ghidra.py': 'f8c1180bf70ac6ff142bfdd19f6bad1a84e9208b2e8cc120f7d1b98586478337',
+};
+const FFMPEG_R2: Record<string, string> = {
+  'ffmpeg.exe': '74db6c184a03dba2bdfe23e1a1f41cf5a8385bc1de6a7a1b26db1dc541abef93',
+  'ffprobe.exe': '55bb6c6289367ae2383efa86b26bf2596f8adb72ac747360eb13df162354161c',
 };
 
 /** Chemin absolu d'une commande du PATH, ou null. */
@@ -104,8 +176,12 @@ export const ASSETSTUDIO: Tool = asmod
         sha256: asmod.sha256,
       },
     }
-  : { name: 'AssetStudioModCLI', exe: 'AssetStudioModCLI.exe' };
-export const IL2CPPDUMPER: Tool = { name: 'Il2CppDumper', exe: 'Il2CppDumper.exe' };
+  : { name: 'AssetStudioModCLI', exe: 'AssetStudioModCLI.exe', r2: ASSETSTUDIO_R2 };
+export const IL2CPPDUMPER: Tool = {
+  name: 'Il2CppDumper',
+  exe: 'Il2CppDumper.exe',
+  r2: IL2CPPDUMPER_R2,
+};
 /**
  * ilspycmd 11 cible net10.0 : il faut le RUNTIME .NET 10 (`dotnet --list-runtimes`),
  * pas le SDK. Le .nupkg est un zip : l'exécutable est `tools/net10.0/any/ilspycmd.dll`.
@@ -121,8 +197,13 @@ export const ILSPYCMD: Tool = {
   },
 };
 /** ffmpeg + ffprobe partagent le dossier R2 `tools/ffmpeg` (exe à plat). */
-export const FFMPEG: Tool = { name: 'ffmpeg', exe: 'ffmpeg.exe', system: 'ffmpeg' };
-export const FFPROBE: Tool = { name: 'ffmpeg', exe: 'ffprobe.exe', system: 'ffprobe' };
+export const FFMPEG: Tool = { name: 'ffmpeg', exe: 'ffmpeg.exe', system: 'ffmpeg', r2: FFMPEG_R2 };
+export const FFPROBE: Tool = {
+  name: 'ffmpeg',
+  exe: 'ffprobe.exe',
+  system: 'ffprobe',
+  r2: FFMPEG_R2,
+};
 
 /**
  * Télécharge le .nupkg épinglé, VÉRIFIE son sha256 avant de l'ouvrir, puis le
@@ -194,7 +275,51 @@ function fetchNuget(tool: Tool, dir: string): void {
   writeFileSync(resolve(dir, '.version'), `${version}\n`);
 }
 
-/** Chemin de l'exe d'un outil, en le tirant de sa source (NuGet ou R2) s'il manque. */
+/** sha256 d'un fichier, ou `null` s'il n'est pas là. */
+const fileSha256 = (path: string): string | null =>
+  existsSync(path) ? createHash('sha256').update(readFileSync(path)).digest('hex') : null;
+
+/**
+ * Tire un outil de R2 et ne l'installe que si CHAQUE fichier porte l'empreinte
+ * épinglée. Le téléchargement va dans un dossier à part, effacé dans tous les
+ * cas : un écart lève sans toucher à ce qui est déjà dans `dir`. L'exécutable
+ * est posé en dernier, car c'est sa présence qui dit « installé » à `ensureTool`.
+ * `copy` est injecté par les tests.
+ */
+export function installFromR2(tool: Tool, dir: string, copy: typeof r2Copy = r2Copy): void {
+  if (!tool.r2) throw new Error(`${tool.name} : aucune source connue pour cet outil.`);
+  const tmp = `${dir}.r2-${process.pid}`;
+  rmTree(tmp);
+  try {
+    const names = Object.keys(tool.r2);
+    copy(
+      `tools/${tool.name}`,
+      tmp,
+      names.flatMap((n) => ['--include', `/${n}`]),
+    );
+    const bad = names.flatMap((n) => {
+      const got = fileSha256(join(tmp, n));
+      return got === tool.r2![n] ? [] : [`${n} (${got ?? 'absent'})`];
+    });
+    if (bad.length) {
+      throw new Error(
+        `${tool.name} : sha256 inattendu sur R2 pour ${bad.join(', ')} — rien n'est installé. ` +
+          'Si la version a été changée exprès sur R2, relève les empreintes dans datagen/extract/tools.ts.',
+      );
+    }
+    mkdirSync(dir, { recursive: true });
+    for (const n of [...names.filter((n) => n !== tool.exe), tool.exe])
+      renameSync(join(tmp, n), join(dir, n));
+  } finally {
+    rmTree(tmp);
+  }
+}
+
+/**
+ * Chemin de l'exe d'un outil, en le tirant de sa source (release GitHub, NuGet
+ * ou R2) s'il manque. Les empreintes sont contrôlées à l'INSTALLATION, quelle
+ * que soit la source : un outil déjà en place sert tel quel, sans réseau.
+ */
 export function ensureTool(tool: Tool): string {
   // HORS WINDOWS, l'équivalent système passe AVANT `.gamedata/tools/` : ce
   // dossier peut contenir des .exe Windows (rapatriés d'une autre machine, ou
@@ -215,7 +340,7 @@ export function ensureTool(tool: Tool): string {
     fetchNuget(tool, dir);
   } else {
     console.log(`↻ ${tool.name} absent → récupération depuis R2 (tools/${tool.name})...`);
-    r2Copy(`tools/${tool.name}`, dir);
+    installFromR2(tool, dir);
   }
   if (!existsSync(exe)) {
     throw new Error(`${tool.exe} introuvable après récupération (${tool.name}).`);
