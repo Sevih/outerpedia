@@ -83,6 +83,7 @@ import {
   characterSheetState,
   currentCoupons,
   dashboardState,
+  proposalState,
   effectNewId,
   effectsSearch,
   effectsState,
@@ -531,6 +532,13 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     // Relu à chaque appel ; un bloc illisible est `null` avec sa raison dans
     // `errors`, les autres sont servis — pas un 500.
     json(res, withBench(await dashboardState()));
+    return;
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/dashboard/proposal') {
+    // Ce que le promote écrirait, d'après son dry-run : quelques secondes quand un
+    // fichier a changé, d'où sa route. `?retry=1` relance un échec gardé.
+    json(res, await proposalState({ retry: url.searchParams.get('retry') === '1' }));
     return;
   }
 

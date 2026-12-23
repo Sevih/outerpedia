@@ -7,7 +7,6 @@ import { findSteamInstall, installedResVersion } from '@datagen/extract/steam';
 import { BANNERS_DISK, bannersState } from './banners';
 import { currentCoupons } from './coupons';
 import { type GitState, git, gitState } from './git';
-import { pendingProposal } from './proposal';
 
 // -------------------------------------------------------- tableau de bord ----
 
@@ -33,8 +32,6 @@ export interface DashboardDisk {
   siteVersion: () => string;
   /** Celle du client Steam installé ; `null` sans client sur ce poste. */
   clientVersion: () => string | null;
-  /** Les fichiers que le promote écrirait, d'après son dry-run ; vide : rien n'attend. */
-  proposal: () => Promise<string[]>;
   banners: () => Pick<
     ReturnType<typeof bannersState>,
     'banners' | 'missing' | 'drift' | 'gameError'
@@ -65,7 +62,6 @@ export const DASHBOARD_DISK: DashboardDisk = {
     const install = findSteamInstall();
     return install ? installedResVersion(install) : null;
   },
-  proposal: () => pendingProposal(),
   banners: () => bannersState(),
   coupons: currentCoupons,
   today: BANNERS_DISK.today,
@@ -179,9 +175,8 @@ export async function badgesState(disk: BadgesDisk = DASHBOARD_DISK) {
  *   - `git` : `gitState` (le compte de « Pousser »), le dernier commit et le
  *     nombre de fichiers modifiés ou non suivis (`dirty`) ;
  *   - `game` : la version du site contre celle du client installé (`client` :
- *     `same`, `ahead` — un patch attend —, `behind`, `absent`), et `proposal` :
- *     les fichiers que le promote écrirait, à blanc (`pendingProposal`). Un
- *     dry-run en échec se dit dans `proposalError` : les versions restent ;
+ *     `same`, `ahead` — un patch attend —, `behind`, `absent`). Ce qui est à
+ *     promouvoir a sa route (`proposal.ts`), plus lente : rien ne l'attend ici ;
  *   - `banners` : les actives et les à venir de `banner.json`, et les comptes
  *     de la détection (`missing`, `drift`) — ceux de l'onglet Bannières ;
  *   - `coupons` : les actifs, et ceux qui expirent sous `COUPON_EXPIRY_DAYS`.
@@ -219,17 +214,6 @@ export async function dashboardState(disk: DashboardDisk = DASHBOARD_DISK) {
     };
   });
 
-  // Lancé tôt lui aussi : le dry-run est une commande à part, d'environ 3 s.
-  const proposalRead = Promise.resolve()
-    .then(() => disk.proposal())
-    .then(
-      (proposal) => ({ proposal }),
-      (e: unknown) => ({
-        proposal: [] as string[],
-        proposalError: e instanceof Error ? e.message : String(e),
-      }),
-    );
-
   const inbox = await block('inbox', () => quickInbox(disk));
 
   const gitBlock = await block('git', () => {
@@ -241,10 +225,10 @@ export async function dashboardState(disk: DashboardDisk = DASHBOARD_DISK) {
     };
   });
 
-  const game = await block('game', async () => {
+  const game = await block('game', () => {
     const site = disk.siteVersion();
     const client = disk.clientVersion();
-    return { site, version: client, client: clientGap(site, client), ...(await proposalRead) };
+    return { site, version: client, client: clientGap(site, client) };
   });
 
   const banners = await block('banners', () => {

@@ -44,8 +44,6 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
       site: string;
       version: string | null;
       client: string;
-      proposal: string[];
-      proposalError?: string;
     } | null;
     banners: {
       active: { id: string; name: string; daysLeft: number }[];
@@ -63,6 +61,8 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
     } | null;
     errors: Record<string, string>;
   }
+
+  type Proposal = { files: string[]; error?: string };
 
   /** Un poste où chaque carte a quelque chose à dire. */
   const busy = (over: Partial<Dash> = {}): Dash => ({
@@ -97,7 +97,7 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
       last: { hash: 'f1b28e5', subject: 'feat(quick): tableau de bord', when: 'il y a 3 heures' },
       dirty: 3,
     },
-    game: { site: '1.11.404', version: '1.11.404', client: 'same', proposal: [] },
+    game: { site: '1.11.404', version: '1.11.404', client: 'same' },
     banners: {
       active: [
         { id: '2', name: 'Bella', daysLeft: 1 },
@@ -141,6 +141,8 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
     opts: {
       state?: Dash;
       hash?: string;
+      /** `/api/dashboard/proposal` : sa réponse (rien, par défaut), ou `'never'` — il traîne. */
+      proposal?: Proposal | 'never';
       pushed?: unknown;
       status?: number;
       git?: GitState;
@@ -157,7 +159,12 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
       '',
     );
 
-    const served = { state: opts.state ?? busy(), reads: 0 };
+    const served = {
+      state: opts.state ?? busy(),
+      reads: 0,
+      retries: 0,
+      proposal: opts.proposal ?? { files: [] },
+    };
     const posts: string[] = [];
     const answer = (data: unknown, ok = true) => {
       const bytes = new TextEncoder().encode(JSON.stringify(data));
@@ -179,6 +186,10 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
         return opts.status
           ? answer({ ok: false, log: ['Error: route cassée'] }, false)
           : answer(served.state);
+      }
+      if (path.startsWith('/api/dashboard/proposal')) {
+        if (path.endsWith('?retry=1')) served.retries += 1;
+        return served.proposal === 'never' ? new Promise(() => {}) : answer(served.proposal);
       }
       if (path === '/api/push')
         return answer(
@@ -374,7 +385,6 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
               site: '1.11.404',
               version: '1.11.404',
               client: 'same',
-              proposal: [],
               ...over,
             },
           }),
@@ -391,24 +401,46 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
     expect(await game({ version: '1.11.403', client: 'behind' })).toEqual([
       ['muted', 'site 1.11.404 · client 1.11.403le client de ce poste est en retard', true],
     ]);
-    expect(await game({ proposal: ['glossaries.json', 'solver/version.json'] })).toEqual([
-      ['ok', 'site 1.11.404 · client 1.11.404à jour', true],
+  });
+
+  it('à promouvoir : ses fichiers, dans leur bloc ; rien à promouvoir, rien d’affiché', async () => {
+    const rows = async (proposal: Proposal) =>
+      (await dashboard({ state: quiet(), proposal })).rows('h-proposal');
+    expect(await rows({ files: [] })).toEqual([]);
+    expect(await rows({ files: ['glossaries.json', 'solver/version.json'] })).toEqual([
       [
         'warn',
         '2 fichiers à promouvoirglossaries.json, solver/version.jsonRevoir dans Patch',
         true,
       ],
     ]);
-    expect((await game({ proposal: ['a', 'b', 'c', 'd', 'e'] }))[1]).toEqual([
-      'warn',
-      '5 fichiers à promouvoira, b, c, d, … et 1 autreRevoir dans Patch',
-      true,
+    expect(await rows({ files: ['a', 'b', 'c', 'd', 'e'] })).toEqual([
+      ['warn', '5 fichiers à promouvoira, b, c, d, … et 1 autreRevoir dans Patch', true],
     ]);
-    expect((await game({ proposalError: 'promote à blanc : échec (code 1)' }))[1]).toEqual([
-      'danger',
-      'promote à blanc : échec (code 1)',
-      true,
+  });
+
+  it('un dry-run qui traîne ne retient rien : versions, bannières et « Actualiser » sont là', async () => {
+    const page = await dashboard({ proposal: 'never' });
+    expect(page.rows('h-game')).toHaveLength(1);
+    expect(page.rows('h-banners').length).toBeGreaterThan(0);
+    expect(page.el('h-refresh').disabled).toBe(false);
+    expect(page.text(page.el('h-proposal'))).toBe('À promouvoir : lecture…');
+  });
+
+  it('un échec se dit, « Réessayer » le relance, et lui seul', async () => {
+    const page = await dashboard({
+      state: quiet(),
+      proposal: { files: [], error: 'promote à blanc : délai de 15 s dépassé, arrêté' },
+    });
+    expect(page.rows('h-proposal')).toEqual([
+      ['danger', 'promote à blanc : délai de 15 s dépassé, arrêtéRéessayer', true],
     ]);
+    page.served.proposal = { files: [] };
+    page.el('h-retry').click();
+    await page.settle();
+    expect(page.rows('h-proposal')).toEqual([]);
+    expect(page.served.retries).toBe(1);
+    expect(page.served.reads).toBe(1);
   });
 
   it('le dépôt en retard ou sans amont : la règle de l’en-tête', async () => {
@@ -524,7 +556,7 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
   it('un patch attend : « Onglet Patch » ouvre la section, seconde du groupe', async () => {
     const page = await dashboard({
       state: quiet({
-        game: { site: '1.11.404', version: '1.11.405', client: 'ahead', proposal: [] },
+        game: { site: '1.11.404', version: '1.11.405', client: 'ahead' },
       }),
     });
     (

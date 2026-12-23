@@ -4071,7 +4071,6 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
     porcelain: () => '',
     siteVersion: () => '1.11.404',
     clientVersion: () => '1.11.404',
-    proposal: async () => [],
     banners: () => ({ banners: [], missing: [], drift: [] }),
     coupons: async () => ({ list: [] }),
     today: () => TODAY,
@@ -4100,7 +4099,7 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
         last: { hash: 'f1b28e5', subject: 'feat(quick): tableau de bord', when: 'il y a 3 heures' },
         dirty: 0,
       },
-      game: { site: '1.11.404', version: '1.11.404', client: 'same', proposal: [] },
+      game: { site: '1.11.404', version: '1.11.404', client: 'same' },
       banners: { active: [], upcoming: [], missing: 0, drift: 0 },
       coupons: { total: 0, active: 0, within: COUPON_EXPIRY_DAYS, expiring: [] },
       errors: {},
@@ -4244,7 +4243,6 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
       site: '1.11.404',
       version: '1.11.404',
       client: 'same',
-      proposal: [],
     });
     expect((await client('1.11.405'))?.client).toBe('ahead');
     expect((await client('1.12.0'))?.client).toBe('ahead');
@@ -4256,26 +4254,7 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
 
   it('game : pas de client sur ce poste — `absent`, pas une erreur', async () => {
     const { game, errors } = await dashboardState(disk({ clientVersion: () => null }));
-    expect(game).toEqual({ site: '1.11.404', version: null, client: 'absent', proposal: [] });
-    expect(errors).toEqual({});
-  });
-
-  it('game : `proposal` — les fichiers que le promote écrirait ; son échec ne cache pas les versions', async () => {
-    const files = ['glossaries.json', 'solver/version.json'];
-    expect((await dashboardState(disk({ proposal: async () => files }))).game?.proposal).toEqual(
-      files,
-    );
-    const boom = async () => {
-      throw new Error('promote à blanc : échec (code 1)');
-    };
-    const { game, errors } = await dashboardState(disk({ proposal: boom }));
-    expect(game).toEqual({
-      site: '1.11.404',
-      version: '1.11.404',
-      client: 'same',
-      proposal: [],
-      proposalError: 'promote à blanc : échec (code 1)',
-    });
+    expect(game).toEqual({ site: '1.11.404', version: null, client: 'absent' });
     expect(errors).toEqual({});
   });
 

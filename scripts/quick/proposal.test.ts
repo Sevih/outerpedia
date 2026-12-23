@@ -1,6 +1,6 @@
 /**
  * L'annonce « à promouvoir » (`pendingProposal`) : ce que dit le promote à blanc,
- * et quand il est relancé. Aucune commande ne part d'ici ; la sortie est celle de
+ * et quand il est relancé. Le promote ne part jamais d'ici en commande ; la sortie est celle de
  * `promote()`, joué pour de vrai (à blanc) sur deux dossiers temporaires.
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -9,7 +9,13 @@ import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { promote } from '@datagen/promote';
 import { formatJson } from '@datagen/lib/json';
-import { forgetProposal, pendingProposal, type ProposalDisk } from './actions';
+import {
+  forgetProposal,
+  pendingProposal,
+  proposalState,
+  runBounded,
+  type ProposalDisk,
+} from './actions';
 
 let root: string;
 beforeEach(() => {
@@ -120,15 +126,47 @@ describe('pendingProposal — ce que le promote écrirait', () => {
     expect(dryRun).toHaveBeenCalledTimes(2);
   });
 
-  it('un échec se dit, avec sa raison, et n’est pas gardé', async () => {
-    const fail = (r: Awaited<ReturnType<ProposalDisk['dryRun']>>) =>
-      pendingProposal(disk({ dryRun: async () => r }));
+  it('un échec se dit, avec sa raison', async () => {
+    const fail = (r: Awaited<ReturnType<ProposalDisk['dryRun']>>) => {
+      forgetProposal();
+      return pendingProposal(disk({ dryRun: async () => r }));
+    };
     await expect(fail({ code: 1, out: '\nErreur : JSON illisible' })).rejects.toThrow(
       'promote à blanc : Erreur : JSON illisible',
     );
     await expect(fail({ code: null, out: '' })).rejects.toThrow('code inconnu');
     await expect(fail({ code: null, out: '', error: 'spawn ENOENT' })).rejects.toThrow('ENOENT');
     await expect(fail({ code: 0, out: 'autre chose' })).rejects.toThrow('non reconnue');
-    expect(await pendingProposal(disk())).toEqual([]);
+  });
+
+  it('un échec est gardé pour la même empreinte ; « Réessayer » ou un fichier changé le relance', async () => {
+    let stamp = 'a';
+    const dryRun = vi.fn(async () => ({ code: 1, out: 'Erreur : illisible' }));
+    const d = disk({ dryRun, stamp: () => stamp });
+    const failed = { files: [], error: 'promote à blanc : Erreur : illisible' };
+    expect(await proposalState({}, d)).toEqual(failed);
+    expect(await proposalState({}, d)).toEqual(failed);
+    expect(dryRun).toHaveBeenCalledTimes(1);
+    expect(await proposalState({ retry: true }, d)).toEqual(failed);
+    expect(dryRun).toHaveBeenCalledTimes(2);
+    stamp = 'b';
+    await proposalState({}, d);
+    expect(dryRun).toHaveBeenCalledTimes(3);
+  });
+
+  it('« Réessayer » pendant un dry-run en cours l’attend, sans en lancer un second', async () => {
+    const dryRun = vi.fn(disk().dryRun);
+    const d = disk({ dryRun });
+    await Promise.all([proposalState({}, d), proposalState({ retry: true }, d)]);
+    expect(dryRun).toHaveBeenCalledTimes(1);
+  });
+
+  it('`runBounded` : la sortie d’une commande ; passé le délai, elle est arrêtée et il est nommé', async () => {
+    expect(await runBounded(process.execPath, ['-e', 'console.log("fini")'], 20_000)).toEqual({
+      code: 0,
+      out: 'fini',
+    });
+    const late = await runBounded(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], 500);
+    expect(late.error).toBe('délai de 0.5 s dépassé, arrêté');
   });
 });

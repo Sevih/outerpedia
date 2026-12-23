@@ -80,6 +80,7 @@ describe('Pastilles du menu — la page, sur le vrai markup', () => {
           ? answer({ sections: served.sections, at: '2026-10-13T12:02:00.000Z' })
           : answer({ ok: false, log: ['Error: extraction indisponible'] }, false);
       }
+      if (path === '/api/dashboard/proposal') return answer({ files: [] });
       if (path === '/api/dashboard')
         return answer({
           today: '2026-10-13',

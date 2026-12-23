@@ -131,7 +131,45 @@ function proposalRow(files) {
   );
 }
 
-/** La version du site contre celle du client installé, et la proposition en attente. */
+/**
+ * Sous « Jeu », dans son propre bloc : le dry-run arrive après le reste. Rien à
+ * promouvoir, rien d'affiché ; un échec garde « Réessayer », le serveur ne le
+ * relance pas de lui-même.
+ */
+function renderProposal({ files, error }) {
+  $('h-proposal').innerHTML = error
+    ? list([
+        row(
+          'danger',
+          label(error) + '<button class="btn ghost sm h-end" id="h-retry">Réessayer</button>',
+          true,
+        ),
+      ])
+    : files.length
+      ? list([proposalRow(files)])
+      : '';
+}
+
+let proposalSeq = 0;
+/** Relit `/api/dashboard/proposal`. Seule la DERNIÈRE demande se dessine. */
+async function loadProposal(retry = false) {
+  const mine = ++proposalSeq;
+  // Premier dry-run, ou nouvel essai : le dire. Sinon l'annonce d'avant reste en place.
+  if (retry || !$('h-proposal').innerHTML)
+    $('h-proposal').innerHTML = note('À promouvoir : lecture…');
+  let answer;
+  try {
+    const res = await fetch(`/api/dashboard/proposal${retry ? '?retry=1' : ''}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.log?.[0] ?? data.error ?? 'réponse en erreur');
+    answer = data;
+  } catch (e) {
+    answer = { files: [], error: `À promouvoir, illisible : ${e}` };
+  }
+  if (mine === proposalSeq) renderProposal(answer);
+}
+
+/** La version du site contre celle du client installé. */
 function renderGame(game, error) {
   if (!game) return ($('h-game').innerHTML = unreadable(error));
   const versions = label(`site ${game.site} · client ${game.version ?? '—'}`);
@@ -151,8 +189,6 @@ function renderGame(game, error) {
   else if (game.client === 'behind')
     rows.push(row('muted', versions + detail('le client de ce poste est en retard'), true));
   else rows.push(row('muted', versions + detail('pas de client Steam sur ce poste'), true));
-  if (game.proposalError) rows.push(row('danger', label(game.proposalError), true));
-  else if (game.proposal.length) rows.push(proposalRow(game.proposal));
   $('h-game').innerHTML = list(rows);
 }
 
@@ -234,6 +270,7 @@ function render(data) {
 /** Relit `/api/dashboard`. Seule la DERNIÈRE demande se dessine. */
 async function load() {
   const mine = ++seq;
+  loadProposal(); // sans l'attendre
   const btn = $('h-refresh');
   btn.disabled = true;
   btn.classList.add('busy');
@@ -270,6 +307,7 @@ $('h-refresh').onclick = load;
 $('tab-dashboard').onclick = (e) => {
   const to = e.target.closest('[data-go]')?.dataset.go;
   if (to) sections.go(to);
+  else if (e.target.closest('#h-retry')) loadProposal(true);
 };
 
 // Un geste a committé ou poussé (`post()` de `lib.js`) : le tableau se relit
