@@ -4,7 +4,7 @@ import { fetchRetry, isRetryableStatus, PATIENT_RETRY } from './fetch-retry';
 const ok = (status = 200) => new Response('{}', { status });
 const netErr = () =>
   Object.assign(new TypeError('fetch failed'), { cause: { code: 'UND_ERR_CONNECT_TIMEOUT' } });
-const noSleep = async (_ms: number) => {};
+const noSleep: (ms: number) => Promise<void> = async () => {};
 
 describe('fetchRetry', () => {
   it('rend la réponse du premier essai réussi, sans attendre', async () => {
