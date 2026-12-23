@@ -4071,9 +4071,7 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
     porcelain: () => '',
     siteVersion: () => '1.11.404',
     clientVersion: () => '1.11.404',
-    mtime: () => null,
-    sameBytes: () => true,
-    readJson: () => null,
+    proposal: async () => [],
     banners: () => ({ banners: [], missing: [], drift: [] }),
     coupons: async () => ({ list: [] }),
     today: () => TODAY,
@@ -4102,7 +4100,7 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
         last: { hash: 'f1b28e5', subject: 'feat(quick): tableau de bord', when: 'il y a 3 heures' },
         dirty: 0,
       },
-      game: { site: '1.11.404', version: '1.11.404', client: 'same', proposal: false },
+      game: { site: '1.11.404', version: '1.11.404', client: 'same', proposal: [] },
       banners: { active: [], upcoming: [], missing: 0, drift: 0 },
       coupons: { total: 0, active: 0, within: COUPON_EXPIRY_DAYS, expiring: [] },
       errors: {},
@@ -4246,7 +4244,7 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
       site: '1.11.404',
       version: '1.11.404',
       client: 'same',
-      proposal: false,
+      proposal: [],
     });
     expect((await client('1.11.405'))?.client).toBe('ahead');
     expect((await client('1.12.0'))?.client).toBe('ahead');
@@ -4258,90 +4256,27 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
 
   it('game : pas de client sur ce poste — `absent`, pas une erreur', async () => {
     const { game, errors } = await dashboardState(disk({ clientVersion: () => null }));
-    expect(game).toEqual({ site: '1.11.404', version: null, client: 'absent', proposal: false });
+    expect(game).toEqual({ site: '1.11.404', version: null, client: 'absent', proposal: [] });
     expect(errors).toEqual({});
   });
 
-  it('game : `proposal` — un fichier de data/extracted plus récent que son homologue ET différent', async () => {
-    const asked: string[] = [];
-    const proposal = async (
-      mtimes: Record<string, number>,
-      same: boolean | (() => boolean) = false,
-    ) =>
-      (
-        await dashboardState(
-          disk({
-            mtime: (path) => {
-              asked.push(path);
-              return mtimes[path] ?? null;
-            },
-            sameBytes: () => (typeof same === 'function' ? same() : same),
-          }),
-        )
-      ).game?.proposal;
-
-    // Jamais de build sur ce poste : rien n'attend.
-    expect(await proposal({})).toBe(false);
-    // Quelques fichiers, pas tout le dossier — et aucun de ceux à rétention.
-    expect([...new Set(asked.map((p) => p.replace(/^data\/[a-z]+\//, '')))]).toEqual([
-      'game-version.json',
-      'characters.json',
-      'skills.json',
-      'items.json',
-    ]);
-
-    const newer = { 'data/extracted/characters.json': 200, 'data/generated/characters.json': 100 };
-    expect(await proposal(newer)).toBe(true);
-    // `pnpm dev` rebâtit la proposition à l'identique : la date seule ne suffit pas.
-    expect(await proposal(newer, true)).toBe(false);
-    // Le validé est plus récent (un pull de l'autre poste) : la proposition est périmée.
-    const older = { 'data/extracted/skills.json': 100, 'data/generated/skills.json': 200 };
-    expect(await proposal(older)).toBe(false);
-    expect(await proposal({ ...older, 'data/generated/skills.json': 100 })).toBe(false);
-    // Un fichier proposé que le validé n'a pas du tout.
-    expect(await proposal({ 'data/extracted/items.json': 100 })).toBe(true);
-    // Les octets ne sont lus que pour un fichier plus récent.
-    const read = vi.fn(() => true);
-    await proposal(older, read);
-    expect(read).not.toHaveBeenCalled();
-  });
-
-  it('game : `proposal` ignore ce que la garde perso de promote écarterait', async () => {
-    const newer = { 'data/extracted/characters.json': 200, 'data/generated/characters.json': 100 };
-    const proposal = async (files: Record<string, unknown>) =>
-      (
-        await dashboardState(
-          disk({
-            mtime: (path) => newer[path as keyof typeof newer] ?? null,
-            sameBytes: () => false,
-            readJson: (path) => files[path] ?? null,
-          }),
-        )
-      ).game?.proposal;
-
-    // La seule différence : un perso proposé que le validé ne connaît pas — la
-    // garde l'écarterait, rien ne partirait à la promotion.
-    const validated = { '2000001': { name: 'Aer' } };
-    expect(
-      await proposal({
-        'data/extracted/characters.json': { ...validated, '2400015': { name: '' } },
-        'data/generated/characters.json': validated,
-      }),
-    ).toBe(false);
-    // Un perso connu qui change : une vraie proposition.
-    expect(
-      await proposal({
-        'data/extracted/characters.json': { '2000001': { name: 'Aer+' }, '2400015': {} },
-        'data/generated/characters.json': validated,
-      }),
-    ).toBe(true);
-    // Sans perso non intégré, la différence d'octets suffit.
-    expect(
-      await proposal({
-        'data/extracted/characters.json': validated,
-        'data/generated/characters.json': validated,
-      }),
-    ).toBe(true);
+  it('game : `proposal` — les fichiers que le promote écrirait ; son échec ne cache pas les versions', async () => {
+    const files = ['glossaries.json', 'solver/version.json'];
+    expect((await dashboardState(disk({ proposal: async () => files }))).game?.proposal).toEqual(
+      files,
+    );
+    const boom = async () => {
+      throw new Error('promote à blanc : échec (code 1)');
+    };
+    const { game, errors } = await dashboardState(disk({ proposal: boom }));
+    expect(game).toEqual({
+      site: '1.11.404',
+      version: '1.11.404',
+      client: 'same',
+      proposal: [],
+      proposalError: 'promote à blanc : échec (code 1)',
+    });
+    expect(errors).toEqual({});
   });
 
   it('bannières : les actives par fin, les à venir par début, les expirées tues, la détection comptée', async () => {
@@ -4503,7 +4438,7 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
       ['git', { porcelain: boom }],
       ['git', { gitState: boom }],
       ['game', { siteVersion: boom }],
-      ['game', { mtime: boom }],
+      ['game', { clientVersion: boom }],
       ['banners', { banners: boom }],
       ['coupons', { coupons: boom }],
     ] as const) {

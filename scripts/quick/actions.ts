@@ -58,6 +58,7 @@ export * from './actions/banners';
 export * from './actions/events';
 export * from './actions/changelog';
 export * from './actions/dashboard';
+export * from './actions/proposal';
 export * from './actions/comics';
 export * from './actions/videos';
 export * from './actions/ranks';

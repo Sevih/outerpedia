@@ -1,26 +1,18 @@
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { type PromoCode } from '@/lib/admin/promo-banner-store';
 import type { GameVersion } from '@contracts';
 import type { InboxItem, InboxTone } from '@/lib/admin/admin-inbox';
-import { stripUnintegratedCharacters } from '@datagen/promote';
 import { findSteamInstall, installedResVersion } from '@datagen/extract/steam';
 import { BANNERS_DISK, bannersState } from './banners';
 import { currentCoupons } from './coupons';
 import { type GitState, git, gitState } from './git';
+import { pendingProposal } from './proposal';
 
 // -------------------------------------------------------- tableau de bord ----
 
 /** Sous combien de jours un code promo actif est « à échéance ». */
 export const COUPON_EXPIRY_DAYS = 7;
-
-/**
- * Ce que `proposal` compare, de `data/extracted/` à `data/generated/` : la
- * version et trois fichiers lourds, pas tout le dossier. Aucun des fichiers à
- * rétention de `promote.ts` (monstres, rencontres) : ceux-là diffèrent de la
- * proposition par construction.
- */
-const PROPOSAL_FILES = ['game-version.json', 'characters.json', 'skills.json', 'items.json'];
 
 /** Jours entiers de `from` à `to`, deux jours du calendrier. */
 const daysBetween = (from: string, to: string): number =>
@@ -41,12 +33,8 @@ export interface DashboardDisk {
   siteVersion: () => string;
   /** Celle du client Steam installé ; `null` sans client sur ce poste. */
   clientVersion: () => string | null;
-  /** Date de modification d'un fichier du dépôt (ms) ; `null` s'il manque. */
-  mtime: (path: string) => number | null;
-  /** Deux fichiers du dépôt, identiques à l'octet ? */
-  sameBytes: (a: string, b: string) => boolean;
-  /** Un JSON du dépôt, parsé ; `null` s'il manque. */
-  readJson: (path: string) => unknown;
+  /** Les fichiers que le promote écrirait, d'après son dry-run ; vide : rien n'attend. */
+  proposal: () => Promise<string[]>;
   banners: () => Pick<
     ReturnType<typeof bannersState>,
     'banners' | 'missing' | 'drift' | 'gameError'
@@ -77,64 +65,11 @@ export const DASHBOARD_DISK: DashboardDisk = {
     const install = findSteamInstall();
     return install ? installedResVersion(install) : null;
   },
-  mtime: (path) => statSync(resolve(path), { throwIfNoEntry: false })?.mtimeMs ?? null,
-  sameBytes: (a, b) =>
-    statSync(resolve(a)).size === statSync(resolve(b)).size &&
-    readFileSync(resolve(a)).equals(readFileSync(resolve(b))),
-  readJson: (path) =>
-    statSync(resolve(path), { throwIfNoEntry: false })
-      ? (JSON.parse(readFileSync(resolve(path), 'utf8')) as unknown)
-      : null,
+  proposal: () => pendingProposal(),
   banners: () => bannersState(),
   coupons: currentCoupons,
   today: BANNERS_DISK.today,
 };
-
-/**
- * Une proposition d'extraction attend-elle d'être revue ou promue ? Vrai si un
- * des `PROPOSAL_FILES` de `data/extracted/` est plus récent que son homologue
- * de `data/generated/` ET n'a pas les mêmes octets — la date seule serait
- * vraie en permanence : `pnpm dev` rebâtit la proposition à chaque lancement,
- * à l'identique quand le jeu n'a pas bougé. Sans `data/extracted/` (jamais de
- * build sur ce poste) : rien n'attend. Et une différence qui se réduit aux
- * persos que la garde perso de `promote.ts` écarterait (proposés, inconnus du
- * validé — un perso d'un patch à venir, sans nom) n'est PAS une proposition :
- * rien ne partirait à la promotion (décision Sevih, 08/10).
- */
-function hasProposal(disk: DashboardDisk): boolean {
-  // Les persos que la garde de `promote.ts` écarterait : proposés, inconnus du
-  // validé. Lus une fois, seulement si un fichier mérite la comparaison.
-  let unintegrated: ReadonlySet<string> | null = null;
-  const guard = (): ReadonlySet<string> => {
-    if (unintegrated) return unintegrated;
-    const ids = (path: string): string[] => {
-      const data = disk.readJson(path);
-      return data && typeof data === 'object' ? Object.keys(data as object) : [];
-    };
-    const known = new Set(ids('data/generated/characters.json'));
-    unintegrated = new Set(ids('data/extracted/characters.json').filter((id) => !known.has(id)));
-    return unintegrated;
-  };
-  // Même contenu une fois les persos non intégrés retirés de la proposition ?
-  const sameAfterGuard = (extracted: string, generated: string): boolean => {
-    const ids = guard();
-    if (!ids.size) return false;
-    const proposed = disk.readJson(extracted);
-    stripUnintegratedCharacters(proposed, ids);
-    return JSON.stringify(proposed) === JSON.stringify(disk.readJson(generated));
-  };
-
-  return PROPOSAL_FILES.some((name) => {
-    const extracted = `data/extracted/${name}`;
-    const generated = `data/generated/${name}`;
-    const extractedAt = disk.mtime(extracted);
-    if (extractedAt === null) return false;
-    const generatedAt = disk.mtime(generated);
-    if (generatedAt === null) return true;
-    if (extractedAt <= generatedAt || disk.sameBytes(extracted, generated)) return false;
-    return !sameAfterGuard(extracted, generated);
-  });
-}
 
 /** Ce que l'inbox lit — pour le tableau de bord comme pour les pastilles du menu. */
 type InboxDisk = Pick<DashboardDisk, 'inbox'>;
@@ -244,7 +179,9 @@ export async function badgesState(disk: BadgesDisk = DASHBOARD_DISK) {
  *   - `git` : `gitState` (le compte de « Pousser »), le dernier commit et le
  *     nombre de fichiers modifiés ou non suivis (`dirty`) ;
  *   - `game` : la version du site contre celle du client installé (`client` :
- *     `same`, `ahead` — un patch attend —, `behind`, `absent`), et `proposal` ;
+ *     `same`, `ahead` — un patch attend —, `behind`, `absent`), et `proposal` :
+ *     les fichiers que le promote écrirait, à blanc (`pendingProposal`). Un
+ *     dry-run en échec se dit dans `proposalError` : les versions restent ;
  *   - `banners` : les actives et les à venir de `banner.json`, et les comptes
  *     de la détection (`missing`, `drift`) — ceux de l'onglet Bannières ;
  *   - `coupons` : les actifs, et ceux qui expirent sous `COUPON_EXPIRY_DAYS`.
@@ -282,6 +219,17 @@ export async function dashboardState(disk: DashboardDisk = DASHBOARD_DISK) {
     };
   });
 
+  // Lancé tôt lui aussi : le dry-run est une commande à part, d'environ 3 s.
+  const proposalRead = Promise.resolve()
+    .then(() => disk.proposal())
+    .then(
+      (proposal) => ({ proposal }),
+      (e: unknown) => ({
+        proposal: [] as string[],
+        proposalError: e instanceof Error ? e.message : String(e),
+      }),
+    );
+
   const inbox = await block('inbox', () => quickInbox(disk));
 
   const gitBlock = await block('git', () => {
@@ -293,10 +241,10 @@ export async function dashboardState(disk: DashboardDisk = DASHBOARD_DISK) {
     };
   });
 
-  const game = await block('game', () => {
+  const game = await block('game', async () => {
     const site = disk.siteVersion();
     const client = disk.clientVersion();
-    return { site, version: client, client: clientGap(site, client), proposal: hasProposal(disk) };
+    return { site, version: client, client: clientGap(site, client), ...(await proposalRead) };
   });
 
   const banners = await block('banners', () => {

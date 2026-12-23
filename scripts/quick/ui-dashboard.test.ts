@@ -40,7 +40,13 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
       last: { hash: string; subject: string; when: string } | null;
       dirty: number;
     } | null;
-    game: { site: string; version: string | null; client: string; proposal: boolean } | null;
+    game: {
+      site: string;
+      version: string | null;
+      client: string;
+      proposal: string[];
+      proposalError?: string;
+    } | null;
     banners: {
       active: { id: string; name: string; daysLeft: number }[];
       upcoming: { id: string; name: string; inDays: number }[];
@@ -91,7 +97,7 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
       last: { hash: 'f1b28e5', subject: 'feat(quick): tableau de bord', when: 'il y a 3 heures' },
       dirty: 3,
     },
-    game: { site: '1.11.404', version: '1.11.404', client: 'same', proposal: false },
+    game: { site: '1.11.404', version: '1.11.404', client: 'same', proposal: [] },
     banners: {
       active: [
         { id: '2', name: 'Bella', daysLeft: 1 },
@@ -368,7 +374,7 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
               site: '1.11.404',
               version: '1.11.404',
               client: 'same',
-              proposal: false,
+              proposal: [],
               ...over,
             },
           }),
@@ -385,13 +391,23 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
     expect(await game({ version: '1.11.403', client: 'behind' })).toEqual([
       ['muted', 'site 1.11.404 · client 1.11.403le client de ce poste est en retard', true],
     ]);
-    expect(await game({ proposal: true })).toEqual([
+    expect(await game({ proposal: ['glossaries.json', 'solver/version.json'] })).toEqual([
       ['ok', 'site 1.11.404 · client 1.11.404à jour', true],
       [
         'warn',
-        'proposition d’extraction en attentedata/extracted/ : à revoir, puis promouvoir',
+        '2 fichiers à promouvoirglossaries.json, solver/version.jsonRevoir dans Patch',
         true,
       ],
+    ]);
+    expect((await game({ proposal: ['a', 'b', 'c', 'd', 'e'] }))[1]).toEqual([
+      'warn',
+      '5 fichiers à promouvoira, b, c, d, … et 1 autreRevoir dans Patch',
+      true,
+    ]);
+    expect((await game({ proposalError: 'promote à blanc : échec (code 1)' }))[1]).toEqual([
+      'danger',
+      'promote à blanc : échec (code 1)',
+      true,
     ]);
   });
 
@@ -508,7 +524,7 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
   it('un patch attend : « Onglet Patch » ouvre la section, seconde du groupe', async () => {
     const page = await dashboard({
       state: quiet({
-        game: { site: '1.11.404', version: '1.11.405', client: 'ahead', proposal: false },
+        game: { site: '1.11.404', version: '1.11.405', client: 'ahead', proposal: [] },
       }),
     });
     (

@@ -114,6 +114,23 @@ function renderGit(git, error) {
 }
 
 // ------------------------------------------------------ « Jeu »
+/** Combien de fichiers l'annonce nomme ; son `title` les dit tous. */
+const PROPOSAL_SHOWN = 4;
+
+/** Ce que « Promouvoir » écrirait, d'après son dry-run. */
+function proposalRow(files) {
+  const more = files.length - PROPOSAL_SHOWN;
+  const names =
+    files.slice(0, PROPOSAL_SHOWN).join(', ') + (more > 0 ? `, … et ${plural(more, 'autre')}` : '');
+  return row(
+    'warn',
+    label(plural(files.length, 'fichier à promouvoir', 'fichiers à promouvoir')) +
+      `<span class="h-detail" title="${esc(files.join(', '))}">${esc(names)}</span>` +
+      (hasSection('patch') ? goButton('patch', 'Revoir dans Patch') : ''),
+    true,
+  );
+}
+
 /** La version du site contre celle du client installé, et la proposition en attente. */
 function renderGame(game, error) {
   if (!game) return ($('h-game').innerHTML = unreadable(error));
@@ -134,15 +151,8 @@ function renderGame(game, error) {
   else if (game.client === 'behind')
     rows.push(row('muted', versions + detail('le client de ce poste est en retard'), true));
   else rows.push(row('muted', versions + detail('pas de client Steam sur ce poste'), true));
-  if (game.proposal)
-    rows.push(
-      row(
-        'warn',
-        label('proposition d’extraction en attente') +
-          detail('data/extracted/ : à revoir, puis promouvoir'),
-        true,
-      ),
-    );
+  if (game.proposalError) rows.push(row('danger', label(game.proposalError), true));
+  else if (game.proposal.length) rows.push(proposalRow(game.proposal));
   $('h-game').innerHTML = list(rows);
 }
 
