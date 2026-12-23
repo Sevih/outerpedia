@@ -11,74 +11,190 @@
       },
       "groups": [
         {
-          "characters": ["Midnight Rush Skadi", "Kanon"],
+          "characters": ["Midnight Rush Skadi", "Kanon", "Core Fusion Veronica"],
           "reason": {
-            "en": "They counterattack.",
-            "jp": "反撃役。",
-            "kr": "반격 담당.",
-            "zh": "反击角色。",
-            "fr": "Contre-attaquent.",
-            "es": "Contraatacan."
+            "en": "Built-in {B/BT_STAT|ST_COUNTER_RATE}.",
+            "jp": "{B/BT_STAT|ST_COUNTER_RATE}内蔵。",
+            "kr": "{B/BT_STAT|ST_COUNTER_RATE} 내장.",
+            "zh": "内置{B/BT_STAT|ST_COUNTER_RATE}。",
+            "fr": "{B/BT_STAT|ST_COUNTER_RATE} intégrée.",
+            "es": "{B/BT_STAT|ST_COUNTER_RATE} integrado."
           }
         },
         {
-          "characters": ["Santa Sweetheart Luna", "Caren", "Kitsune of Eternity Tamamo-no-Mae"],
+          "characters": ["Midnight Rush Skadi"],
           "reason": {
-            "en": "AoE damage dealers, stronger in phase 2.",
-            "jp": "全体攻撃アタッカー。フェーズ2でより活躍します。",
-            "kr": "광역 딜러. 2페이즈에서 더 강합니다.",
-            "zh": "群攻输出，在第2阶段更强。",
-            "fr": "Attaques de zone, plus fortes en phase 2.",
-            "es": "Ataques de área, más fuertes en la fase 2."
+            "en": "High damage, her S3 hits bosses even harder.",
+            "jp": "高ダメージ。S3はボスへのダメージがさらに増加。",
+            "kr": "높은 데미지. S3는 보스에게 더 큰 피해.",
+            "zh": "高伤害，S3对首领伤害更高。",
+            "fr": "Forts dégâts, son S3 frappe encore plus fort les boss.",
+            "es": "Alto daño, su S3 golpea aún más fuerte a los jefes."
           }
         },
         {
-          "characters": [
-            "Holy Night's Blessing Dianne",
-            "Resonance Rin",
-            "Core Fusion Veronica",
-            "Heatwave Cop Delta"
-          ],
+          "characters": ["Santa Sweetheart Luna"],
           "reason": {
-            "en": "They boost the team.",
-            "jp": "味方を強化します。",
-            "kr": "아군을 강화합니다.",
-            "zh": "强化全队。",
-            "fr": "Renforcent l'équipe.",
-            "es": "Potencian al equipo."
+            "en": "High damage, her S3 gets stronger with each use.",
+            "jp": "高ダメージ。S3は使うたびに強化。",
+            "kr": "높은 데미지. S3는 사용할수록 강해짐.",
+            "zh": "高伤害，S3每次使用后都会变强。",
+            "fr": "Forts dégâts, son S3 devient plus fort à chaque utilisation.",
+            "es": "Alto daño, su S3 se hace más fuerte con cada uso."
+          }
+        },
+        {
+          "characters": ["Caren", "Resonance Rin", "Kitsune of Eternity Tamamo-no-Mae"],
+          "reason": {
+            "en": "AoE damage, stronger in phase 2.",
+            "jp": "全体攻撃。フェーズ2でダメージが増加。",
+            "kr": "광역 공격. 2페이즈에서 피해 증가.",
+            "zh": "群攻，在第2阶段伤害更高。",
+            "fr": "Dégâts AoE, plus forts en phase 2.",
+            "es": "Daño AoE, mayor en la fase 2."
+          }
+        },
+        {
+          "characters": ["Caren"],
+          "reason": {
+            "en": "Her S3 ignores 30% of boss defense.",
+            "jp": "S3がボスの防御30%を無視。",
+            "kr": "S3가 보스 방어력 30%를 무시.",
+            "zh": "S3无视首领30%防御。",
+            "fr": "Son S3 ignore 30% de la défense du boss.",
+            "es": "Su S3 ignora el 30% de la defensa del jefe."
+          }
+        },
+        {
+          "characters": ["Kitsune of Eternity Tamamo-no-Mae"],
+          "reason": {
+            "en": "{B/HEAVY_STRIKE} ignores 30% of boss defense.",
+            "jp": "{B/HEAVY_STRIKE}がボスの防御30%を無視。",
+            "kr": "{B/HEAVY_STRIKE}이 보스 방어력 30%를 무시.",
+            "zh": "{B/HEAVY_STRIKE}无视首领30%防御。",
+            "fr": "{B/HEAVY_STRIKE} ignore 30% de la défense du boss.",
+            "es": "{B/HEAVY_STRIKE} ignora el 30% de la defensa del jefe."
+          }
+        },
+        {
+          "characters": ["Holy Night's Blessing Dianne"],
+          "reason": {
+            "en": "Shares her buffs with the whole team through {B/GIFT_OF_BUFFS}. {B/BT_AP_CHARGE} on her chain bonus.",
+            "jp": "{B/GIFT_OF_BUFFS}で自身のバフを味方全体に付与。チェーンボーナスで{B/BT_AP_CHARGE}。",
+            "kr": "{B/GIFT_OF_BUFFS}로 자신의 버프를 아군 전체에 부여. 체인 보너스로 {B/BT_AP_CHARGE}.",
+            "zh": "通过{B/GIFT_OF_BUFFS}将自身增益分享给全队。连携奖励提供{B/BT_AP_CHARGE}。",
+            "fr": "Partage ses buffs avec toute l'équipe grâce à {B/GIFT_OF_BUFFS}. {B/BT_AP_CHARGE} sur son bonus de chaîne.",
+            "es": "Comparte sus bonos con todo el equipo gracias a {B/GIFT_OF_BUFFS}. {B/BT_AP_CHARGE} en su bono de cadena."
+          }
+        },
+        {
+          "characters": ["Resonance Rin"],
+          "reason": {
+            "en": "Provides teamwide {B/BT_STAT|ST_CRITICAL_DMG_RATE} on S1.",
+            "jp": "S1で味方全体に{B/BT_STAT|ST_CRITICAL_DMG_RATE}を付与。",
+            "kr": "S1로 아군 전체에 {B/BT_STAT|ST_CRITICAL_DMG_RATE} 부여.",
+            "zh": "S1为全队提供{B/BT_STAT|ST_CRITICAL_DMG_RATE}。",
+            "fr": "Fournit {B/BT_STAT|ST_CRITICAL_DMG_RATE} à toute l'équipe sur S1.",
+            "es": "Proporciona {B/BT_STAT|ST_CRITICAL_DMG_RATE} a todo el equipo en S1."
+          }
+        },
+        {
+          "characters": ["Titia"],
+          "reason": {
+            "en": "Provides teamwide {B/BT_STAT|ST_PIERCE_POWER_RATE} on S2.",
+            "jp": "S2で味方全体に{B/BT_STAT|ST_PIERCE_POWER_RATE}を付与。",
+            "kr": "S2로 아군 전체에 {B/BT_STAT|ST_PIERCE_POWER_RATE} 부여.",
+            "zh": "S2为全队提供{B/BT_STAT|ST_PIERCE_POWER_RATE}。",
+            "fr": "Fournit {B/BT_STAT|ST_PIERCE_POWER_RATE} à toute l'équipe sur S2.",
+            "es": "Proporciona {B/BT_STAT|ST_PIERCE_POWER_RATE} a todo el equipo en S2."
           }
         },
         {
           "characters": ["Titia", "Resonance Hanbyul Lee"],
           "reason": {
-            "en": "They lower Venion's Damage Reduction.",
-            "jp": "ベニオンの被ダメージ軽減率を下げます。",
-            "kr": "베니온의 받는 피해 감소를 낮춥니다.",
-            "zh": "降低贝尼翁的减伤率。",
-            "fr": "Baissent la réduction de dégâts de Venion.",
-            "es": "Bajan la Reducción de Daño de Venion."
+            "en": "Can lower the boss's Damage Reduction.",
+            "jp": "ボスの被ダメージ軽減率を下げられる。",
+            "kr": "보스의 받는 피해 감소를 낮출 수 있음.",
+            "zh": "可降低首领的减伤率。",
+            "fr": "Peuvent baisser la réduction de dégâts du boss.",
+            "es": "Pueden bajar la Reducción de Daño del jefe."
           }
         },
         {
-          "characters": ["Aisla", "Lyla", "Mene"],
+          "characters": ["Core Fusion Veronica"],
           "reason": {
-            "en": "They protect and heal the team.",
-            "jp": "味方を守り、回復します。",
-            "kr": "아군을 보호하고 회복합니다.",
-            "zh": "保护并治疗全队。",
-            "fr": "Protègent et soignent l'équipe.",
-            "es": "Protegen y curan al equipo."
+            "en": "Provides teamwide {B/BT_STAT|ST_DEF}, and allies with it deal more damage.",
+            "jp": "味方全体に{B/BT_STAT|ST_DEF}を付与し、付与された味方の与ダメージも増加。",
+            "kr": "아군 전체에 {B/BT_STAT|ST_DEF}를 부여하고, 부여된 아군의 피해량도 증가.",
+            "zh": "为全队提供{B/BT_STAT|ST_DEF}，拥有该增益的友军伤害也会提升。",
+            "fr": "Fournit {B/BT_STAT|ST_DEF} à toute l'équipe, et les alliés qui l'ont font plus de dégâts.",
+            "es": "Proporciona {B/BT_STAT|ST_DEF} a todo el equipo, y los aliados que lo tienen hacen más daño."
           }
         },
         {
-          "characters": ["Tamara", "Ryu Lion"],
+          "characters": ["Heatwave Cop Delta"],
           "reason": {
-            "en": "Useful in your Skill Chain.",
-            "jp": "チェーンスキルで活躍します。",
-            "kr": "스킬 체인에서 유용합니다.",
-            "zh": "适合用于连携技能。",
-            "fr": "Utiles dans votre chaîne de compétences.",
-            "es": "Útiles en tu Cadena de Habilidades."
+            "en": "Her S2 increases the whole team's damage. Cannot be used with {P/Ryu Lion}.",
+            "jp": "S2で味方全体の与ダメージが増加。{P/Ryu Lion}とは同時に編成できません。",
+            "kr": "S2로 아군 전체의 피해량 증가. {P/Ryu Lion}과 함께 편성할 수 없음.",
+            "zh": "S2提升全队伤害。无法与{P/Ryu Lion}同时编队。",
+            "fr": "Son S2 augmente les dégâts de toute l'équipe. Ne peut pas être utilisée avec {P/Ryu Lion}.",
+            "es": "Su S2 aumenta el daño de todo el equipo. No se puede usar junto con {P/Ryu Lion}."
+          }
+        },
+        {
+          "characters": ["Aisla"],
+          "reason": {
+            "en": "Provides teamwide {B/BT_DAMAGE_TAKEN} and {B/BT_STAT|ST_COUNTER_RATE} on S2.",
+            "jp": "S2で味方全体に{B/BT_DAMAGE_TAKEN}と{B/BT_STAT|ST_COUNTER_RATE}を付与。",
+            "kr": "S2로 아군 전체에 {B/BT_DAMAGE_TAKEN}와 {B/BT_STAT|ST_COUNTER_RATE} 부여.",
+            "zh": "S2为全队提供{B/BT_DAMAGE_TAKEN}和{B/BT_STAT|ST_COUNTER_RATE}。",
+            "fr": "Fournit {B/BT_DAMAGE_TAKEN} et {B/BT_STAT|ST_COUNTER_RATE} à toute l'équipe sur S2.",
+            "es": "Proporciona {B/BT_DAMAGE_TAKEN} y {B/BT_STAT|ST_COUNTER_RATE} a todo el equipo en S2."
+          }
+        },
+        {
+          "characters": ["Lyla"],
+          "reason": {
+            "en": "{C/Healer} with {B/BT_CONTINU_HEAL}.",
+            "jp": "{B/BT_CONTINU_HEAL}を持つ{C/Healer}。",
+            "kr": "{B/BT_CONTINU_HEAL}을 가진 {C/Healer}.",
+            "zh": "具有{B/BT_CONTINU_HEAL}的{C/Healer}。",
+            "fr": "{C/Healer} avec {B/BT_CONTINU_HEAL}.",
+            "es": "{C/Healer} con {B/BT_CONTINU_HEAL}."
+          }
+        },
+        {
+          "characters": ["Mene"],
+          "reason": {
+            "en": "Alternative to {P/Lyla}.",
+            "jp": "{P/Lyla}の代替。",
+            "kr": "{P/Lyla}의 대안.",
+            "zh": "{P/Lyla}的替代。",
+            "fr": "Alternative à {P/Lyla}.",
+            "es": "Alternativa a {P/Lyla}."
+          }
+        },
+        {
+          "characters": ["Tamara"],
+          "reason": {
+            "en": "Her chain bonus will give you more damage for 2 turns thanks to {D/BT_MARKING}.",
+            "jp": "チェーンボーナスで{D/BT_MARKING}を付与し、2ターンダメージ増加。",
+            "kr": "체인 보너스로 {D/BT_MARKING}을 부여하여 2턴 동안 데미지 증가.",
+            "zh": "连携奖励施加{D/BT_MARKING}，2回合内伤害提升。",
+            "fr": "Son bonus de chaîne vous donnera plus de dégâts pendant 2 tours grâce à {D/BT_MARKING}.",
+            "es": "Su bono de cadena te dará más daño durante 2 turnos gracias a {D/BT_MARKING}."
+          }
+        },
+        {
+          "characters": ["Ryu Lion"],
+          "reason": {
+            "en": "{D/BT_FIXED_DAMAGE} Finisher option. Also provides teamwide {B/BT_ACTION_GAUGE} on S3.",
+            "jp": "{D/BT_FIXED_DAMAGE}フィニッシャーオプション。S3で味方全体に{B/BT_ACTION_GAUGE}も付与。",
+            "kr": "{D/BT_FIXED_DAMAGE} 피니셔 옵션. S3로 아군 전체에 {B/BT_ACTION_GAUGE}도 제공.",
+            "zh": "{D/BT_FIXED_DAMAGE}终结选项。S3还为全队提供{B/BT_ACTION_GAUGE}。",
+            "fr": "Option Finisher {D/BT_FIXED_DAMAGE}. Fournit aussi {B/BT_ACTION_GAUGE} à toute l'équipe sur S3.",
+            "es": "Opción de Finalizador de {D/BT_FIXED_DAMAGE}. También proporciona {B/BT_ACTION_GAUGE} a todo el equipo en S3."
           }
         }
       ]
@@ -96,51 +212,89 @@
         {
           "characters": ["Demiurge Lambda", "Gnosis Dahlia", "Regina"],
           "reason": {
-            "en": "They counterattack.",
-            "jp": "反撃役。",
-            "kr": "반격 담당.",
-            "zh": "反击角色。",
-            "fr": "Contre-attaquent.",
-            "es": "Contraatacan."
+            "en": "Built-in {B/BT_STAT|ST_COUNTER_RATE}.",
+            "jp": "{B/BT_STAT|ST_COUNTER_RATE}内蔵。",
+            "kr": "{B/BT_STAT|ST_COUNTER_RATE} 내장.",
+            "zh": "内置{B/BT_STAT|ST_COUNTER_RATE}。",
+            "fr": "{B/BT_STAT|ST_COUNTER_RATE} intégrée.",
+            "es": "{B/BT_STAT|ST_COUNTER_RATE} integrado."
           }
         },
         {
-          "characters": [
-            "Demiurge Luna",
-            "Drakhan",
-            "Maxwell",
-            "Demiurge Stella",
-            "Demiurge Astei"
-          ],
+          "characters": ["Demiurge Lambda", "Maxwell", "Demiurge Stella", "Demiurge Astei"],
           "reason": {
-            "en": "High damage.",
-            "jp": "高火力のアタッカー。",
-            "kr": "높은 피해를 주는 딜러.",
-            "zh": "高伤害输出角色。",
-            "fr": "Forts dégâts.",
-            "es": "Mucho daño."
+            "en": "AoE damage, stronger in phase 2.",
+            "jp": "全体攻撃。フェーズ2でダメージが増加。",
+            "kr": "광역 공격. 2페이즈에서 피해 증가.",
+            "zh": "群攻，在第2阶段伤害更高。",
+            "fr": "Dégâts AoE, plus forts en phase 2.",
+            "es": "Daño AoE, mayor en la fase 2."
           }
         },
         {
-          "characters": ["Demiurge Saeran", "Demiurge Drakhan"],
+          "characters": ["Gnosis Dahlia"],
           "reason": {
-            "en": "They boost and protect the team.",
-            "jp": "味方を強化し、守ります。",
-            "kr": "아군을 강화하고 보호합니다.",
-            "zh": "强化并保护全队。",
-            "fr": "Renforcent et protègent l'équipe.",
-            "es": "Potencian y protegen al equipo."
+            "en": "Her S3 ignores all of the boss's defense.",
+            "jp": "S3がボスの防御をすべて無視。",
+            "kr": "S3가 보스 방어력을 모두 무시.",
+            "zh": "S3无视首领全部防御。",
+            "fr": "Son S3 ignore toute la défense du boss.",
+            "es": "Su S3 ignora toda la defensa del jefe."
+          }
+        },
+        {
+          "characters": ["Demiurge Luna", "Maxwell"],
+          "reason": {
+            "en": "High damage and {B/BT_AP_CHARGE} on their chain bonus, allowing more bursts.",
+            "jp": "高ダメージに加え、チェーンボーナスの{B/BT_AP_CHARGE}でバースト回数が増加。",
+            "kr": "높은 데미지와 체인 보너스의 {B/BT_AP_CHARGE}으로 더 많은 버스트 가능.",
+            "zh": "高伤害，连携奖励提供{B/BT_AP_CHARGE}，带来更多爆发。",
+            "fr": "Forts dégâts et {B/BT_AP_CHARGE} sur leur bonus de chaîne, ce qui permet plus de bursts.",
+            "es": "Alto daño y {B/BT_AP_CHARGE} en su bono de cadena, lo que permite más bursts."
+          }
+        },
+        {
+          "characters": ["Drakhan"],
+          "reason": {
+            "en": "Gains {B/BT_ACTION_GAUGE} when attacking a target with a debuff.",
+            "jp": "デバフのある対象を攻撃すると{B/BT_ACTION_GAUGE}を獲得。",
+            "kr": "디버프가 있는 대상을 공격하면 {B/BT_ACTION_GAUGE} 획득.",
+            "zh": "攻击带有减益的目标时获得{B/BT_ACTION_GAUGE}。",
+            "fr": "Gagne {B/BT_ACTION_GAUGE} en attaquant une cible qui a un debuff.",
+            "es": "Obtiene {B/BT_ACTION_GAUGE} al atacar a un objetivo con un debuff."
+          }
+        },
+        {
+          "characters": ["Demiurge Saeran"],
+          "reason": {
+            "en": "Provides {B/BT_STAT|ST_DEF}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} and {B/BT_AP_CHARGE} on S3 before transforming.",
+            "jp": "変身前のS3で{B/BT_STAT|ST_DEF}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}、{B/BT_AP_CHARGE}を提供。",
+            "kr": "변신 전 S3로 {B/BT_STAT|ST_DEF}, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_AP_CHARGE}를 제공.",
+            "zh": "变身前的S3提供{B/BT_STAT|ST_DEF}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}和{B/BT_AP_CHARGE}。",
+            "fr": "Fournit {B/BT_STAT|ST_DEF}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} et {B/BT_AP_CHARGE} sur S3 avant la transformation.",
+            "es": "Proporciona {B/BT_STAT|ST_DEF}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} y {B/BT_AP_CHARGE} en S3 antes de transformarse."
+          }
+        },
+        {
+          "characters": ["Demiurge Drakhan"],
+          "reason": {
+            "en": "Alternative to {P/Demiurge Saeran}. Provides {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE} and {B/BT_STAT|ST_DEF} on S2.",
+            "jp": "{P/Demiurge Saeran}の代替。S2で{B/BT_BARRIER}、{B/BT_STAT|ST_PIERCE_POWER_RATE}、{B/BT_STAT|ST_DEF}を提供。",
+            "kr": "{P/Demiurge Saeran}의 대안. S2로 {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE}, {B/BT_STAT|ST_DEF}를 제공.",
+            "zh": "{P/Demiurge Saeran}的替代。S2提供{B/BT_BARRIER}、{B/BT_STAT|ST_PIERCE_POWER_RATE}和{B/BT_STAT|ST_DEF}。",
+            "fr": "Alternative à {P/Demiurge Saeran}. Fournit {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE} et {B/BT_STAT|ST_DEF} sur S2.",
+            "es": "Alternativa a {P/Demiurge Saeran}. Proporciona {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE} y {B/BT_STAT|ST_DEF} en S2."
           }
         },
         {
           "characters": ["Monad Eva"],
           "reason": {
-            "en": "Heals the team.",
-            "jp": "味方を回復します。",
-            "kr": "아군을 회복합니다.",
-            "zh": "治疗全队。",
-            "fr": "Soigne l'équipe.",
-            "es": "Cura al equipo."
+            "en": "Alternative to {P/Demiurge Saeran}. {C/Healer} with {B/BT_INVINCIBLE} on S3.",
+            "jp": "{P/Demiurge Saeran}の代替。S3に{B/BT_INVINCIBLE}を持つ{C/Healer}。",
+            "kr": "{P/Demiurge Saeran}의 대안. S3에 {B/BT_INVINCIBLE}을 가진 {C/Healer}.",
+            "zh": "{P/Demiurge Saeran}的替代。S3具有{B/BT_INVINCIBLE}的{C/Healer}。",
+            "fr": "Alternative à {P/Demiurge Saeran}. {C/Healer} avec {B/BT_INVINCIBLE} sur S3.",
+            "es": "Alternativa a {P/Demiurge Saeran}. {C/Healer} con {B/BT_INVINCIBLE} en S3."
           }
         }
       ]
