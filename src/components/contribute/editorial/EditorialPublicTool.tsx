@@ -16,7 +16,7 @@ import { useState } from 'react';
 import type { CharacterCurated } from '@contracts';
 import { type Keyed, stripKey, withKey } from '@/lib/admin/keyed';
 import type { InlineRefs } from '@/lib/admin/inline-refs';
-import type { CharOption } from '@/components/contribute/CharacterPicker';
+import type { CharOption } from '@/components/contribute/CharacterChips';
 import { CharacterPortrait } from '@/components/character/CharacterPortrait';
 import { downloadJson } from '@/components/contribute/premium-limited/PremiumLimitedParts';
 import {

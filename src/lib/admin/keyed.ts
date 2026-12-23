@@ -3,7 +3,7 @@
  *
  * Problème : keyer une ligne par son index (`key={i}`) casse dès qu'on supprime
  * une ligne du milieu — React réconcilie par position, donc l'état INTERNE des
- * enfants (query d'un CharacterPicker/ItemPicker, dropdown ouvert, focus) est
+ * enfants (texte en cours, liste ouverte, focus) est
  * transféré à la ligne suivante au lieu d'être détruit avec la ligne supprimée.
  *
  * Solution : une clé synthétique attribuée À LA CRÉATION de la ligne (chargement

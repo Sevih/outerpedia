@@ -23,7 +23,6 @@
 import type { InlineRefs } from '@/lib/admin/inline-refs';
 import type { ReviewEntryData } from '@/lib/admin/general-guide-store';
 import { InlineTextField } from '@/components/contribute/InlineTextField';
-import { CharacterPicker, type CharOption } from '@/components/contribute/CharacterPicker';
 import { LANGS } from '@/lib/i18n/config';
 import { input } from '../_ui';
 // Forme des reviews : module PUR, seule dédup possible avec le store serveur
@@ -165,33 +164,22 @@ function RecoTargetStars({ value, onChange }: { value: string; onChange: (v: str
   );
 }
 
-/* --- Formulaire d'UNE review (contrôlé) --- */
-
+/**
+ * Formulaire d'UNE review (contrôlé). Le perso est déjà choisi hors du
+ * formulaire : son nom en titre. Pour un perso `unreleased` (absent de la data),
+ * un champ texte libre, on peut corriger le nom saisi.
+ */
 export function ReviewForm({
   entry,
   lang,
   refs,
-  charOptions,
-  charByName,
-  heroMode = 'picker',
   onChange,
-  onDelete,
 }: {
   entry: ReviewEntryData;
   lang: L;
   refs: InlineRefs;
-  charOptions: CharOption[];
-  charByName: Map<string, CharOption>;
-  /**
-   * `picker` (admin) : sélecteur de perso. `auto` (public) : le perso est déjà
-   * choisi hors du formulaire → nom en titre ; pour un perso `unreleased`
-   * (absent de la data), champ texte libre (on peut corriger le nom saisi).
-   */
-  heroMode?: 'picker' | 'auto';
   onChange: (r: ReviewEntryData) => void;
-  onDelete?: () => void;
 }) {
-  const c = charByName.get(entry.name);
   const set = (p: Partial<ReviewEntryData>) => onChange({ ...entry, ...p });
   const setImpact = (s: (typeof STARS)[number], side: 'pve' | 'pvp', val: string) =>
     set({ impact: { ...entry.impact, [s]: { ...entry.impact[s], [side]: val } } });
@@ -201,14 +189,7 @@ export function ReviewForm({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-content-subtle mb-1 text-xs uppercase">Hero</p>
-          {heroMode === 'picker' ? (
-            <CharacterPicker
-              options={charOptions}
-              id={c?.id ?? ''}
-              name={entry.name}
-              onSelect={(sel) => set({ name: sel.name })}
-            />
-          ) : entry.unreleased ? (
+          {entry.unreleased ? (
             <div className="space-y-1">
               <input
                 className={`${input} w-full max-w-xs`}
@@ -222,16 +203,6 @@ export function ReviewForm({
             <span className="text-content-strong text-base font-semibold">{entry.name}</span>
           )}
         </div>
-        {onDelete && (
-          <button
-            type="button"
-            className="text-danger shrink-0 text-sm"
-            title="Delete this review"
-            onClick={onDelete}
-          >
-            ✕ delete
-          </button>
-        )}
       </div>
 
       <div>

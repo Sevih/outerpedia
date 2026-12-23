@@ -80,9 +80,8 @@ export interface ItemRow {
   /** Une entrée curée existe. */
   overridden: boolean;
   /**
-   * L'entrée du catalogue servi — le placeholder de la fiche, comme `itemBase`
-   * dans l'admin : curé DÉJÀ baké compris. `null` : une création que le
-   * catalogue ne porte pas encore.
+   * L'entrée du catalogue servi — le placeholder de la fiche, curé DÉJÀ baké
+   * compris. `null` : une création que le catalogue ne porte pas encore.
    */
   base: { name: LangDict; desc?: LangDict; icon: string } | null;
   /** L'entrée du disque, telle quelle ; `{}` sans curation. */

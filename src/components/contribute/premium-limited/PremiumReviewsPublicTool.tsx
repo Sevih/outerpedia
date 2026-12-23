@@ -14,7 +14,6 @@
 import { useState } from 'react';
 import type { InlineRefs } from '@/lib/admin/inline-refs';
 import type { ReviewEntryData, ReviewsBundle } from '@/lib/admin/general-guide-store';
-import type { CharOption } from '@/components/contribute/CharacterPicker';
 import {
   ReviewForm,
   downloadJson,
@@ -39,18 +38,15 @@ export function PremiumReviewsPublicTool({
   initial,
   roster,
   refs,
-  charOptions,
 }: {
   initial: ReviewsBundle;
   roster: Roster;
   refs: InlineRefs;
-  charOptions: CharOption[];
 }) {
   const [bucket, setBucket] = useState<Bucket>('premium');
   const [selected, setSelected] = useState<number | null>(null);
   const [reviews, setReviews] = useState<ReviewsBundle>(initial);
 
-  const charByName = new Map(charOptions.map((c) => [c.name, c]));
   const list = reviews[bucket];
   const names = roster[bucket];
 
@@ -182,9 +178,6 @@ export function PremiumReviewsPublicTool({
           entry={list[selected]}
           lang="en"
           refs={refs}
-          charOptions={charOptions}
-          charByName={charByName}
-          heroMode="auto"
           onChange={(r) => setList(list.map((x, j) => (j === selected ? r : x)))}
         />
       )}

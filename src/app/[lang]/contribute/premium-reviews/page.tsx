@@ -7,7 +7,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { normalizeLang } from '@/lib/i18n/config';
 import { localePath } from '@/lib/navigation';
-import { getAllCharacters, characterDisplayName } from '@/lib/data/characters';
 import { buildInlineRefs } from '@/lib/admin/inline-refs';
 import { premiumLimitedRoster, type ReviewsBundle } from '@/lib/admin/general-guide-store';
 import {
@@ -41,14 +40,6 @@ export default async function ContributePremiumReviewsPage({
   const { lang: raw } = await params;
   const lang = normalizeLang(raw);
 
-  const charOptions = getAllCharacters().map((c) => ({
-    id: c.id,
-    name: characterDisplayName(c),
-    element: c.element,
-    class: c.class,
-    rarity: c.rarity,
-  }));
-
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
       <Link
@@ -64,7 +55,6 @@ export default async function ContributePremiumReviewsPage({
         initial={initialReviews}
         roster={premiumLimitedRoster()}
         refs={buildInlineRefs()}
-        charOptions={charOptions}
       />
     </div>
   );

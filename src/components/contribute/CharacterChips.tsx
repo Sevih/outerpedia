@@ -15,6 +15,16 @@ import { useState } from 'react';
 import { CharacterPortrait } from '@/components/character/CharacterPortrait';
 import { inputFull as input } from './_ui';
 
+/** Un perso proposé à la saisie. */
+export interface CharOption {
+  id: string;
+  name: string;
+  element?: string;
+  class?: string;
+  /** BasicStar — REQUISE : elle choisit le fond de la vignette (`Thumbnail`). */
+  rarity: number;
+}
+
 /** Portrait d'une puce — forme commune aux `CharOption` et aux héros résolus. */
 export interface ChipView {
   id: string;
