@@ -27,10 +27,15 @@ const ANSI = /\x1b\[[0-9;]*m/g;
 const isQuiet = (line: string) => QUIET.test(line.replace(ANSI, ''));
 
 // Plafond du tas V8 de `next dev`. Sans lui, Next le fixe à 50 % de la RAM
-// (~15 Go sur 31) et ne se relance qu'à 80 % de ce plafond : le serveur de dev
-// a grimpé à 19 Go de RSS et le noyau l'a tué en OOM, avec le scope VS Code
-// qui l'hébergeait. Avec un plafond bas, c'est Next qui se relance proprement
-// (« Server is approaching the used memory threshold, restarting... »).
+// (~15 Go sur 31) et ne se relance qu'à 80 % de ce plafond ; avec un plafond
+// bas, il se relance proprement (« Server is approaching the used memory
+// threshold, restarting... »).
+// Il ne borne QUE le tas, pas les tampons, et c'est là que passait la mémoire :
+// au redémarrage, webpack relit son cache disque (`.next/dev/cache`) hors du
+// tas, 8 Go de tampons pour 0,5 Go de tas après une page (mesuré le 23/12/2026).
+// La cause, des JSON recopiés dans chaque guide, est traitée dans
+// `next.config.ts` (`shareDataJson`) ; si la mémoire remonte, regarder d'abord
+// la taille de `.next/dev/cache`.
 // Un `--max-old-space-size` déjà présent dans NODE_OPTIONS reste prioritaire.
 const HEAP_MB = 6144;
 const nodeOptions = process.env.NODE_OPTIONS ?? '';
