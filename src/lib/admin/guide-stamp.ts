@@ -10,7 +10,8 @@
  * `updated = aujourd'hui`. « Pertinent » = les fichiers partagés du guide
  * (meta/strings/index/notes…) + la DERNIÈRE version ; les archives de versions
  * (`versions/<plus ancienne>/`) ne comptent pas — corriger un vieux guide
- * versionné ne le fait pas remonter en « à jour ».
+ * versionné ne le fait pas remonter en « à jour ». Les tests rangés dans le
+ * dossier (`*.test.ts`, `*.test.tsx`) non plus : le lecteur n'en voit rien.
  *
  * Aucun git ici : à l'appelant de dire quels fichiers ont bougé (le script lit
  * `git status` ou l'index, quick lit `git status` du dossier du guide).
@@ -24,6 +25,7 @@ import { writeTextAtomic } from '@datagen/lib/json';
 export const GUIDES_CONTENTS_SUBDIR = 'src/app/[lang]/guides/_contents';
 export const STAMP_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const VERSION_DIR_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
+const TEST_FILE_RE = /\.test\.tsx?$/;
 
 /**
  * La date d'aujourd'hui, LOCALE, pas UTC : un `pnpm commit` entre 0 h et 2 h
@@ -57,8 +59,9 @@ export function archivePrefixes(base: string, keys: readonly string[]): string[]
 /**
  * Un fichier changé est-il PERTINENT pour ce guide ? Oui s'il est dans le
  * dossier du guide (`base`) MAIS pas dans une archive de version (`archives`,
- * cf. `archivePrefixes`), et si `ignore` ne l'écarte pas — le script y met le
- * `meta.json` dont seul le champ `updated` bouge (anti-boucle).
+ * cf. `archivePrefixes`), si ce n'est pas un fichier de test, et si `ignore` ne
+ * l'écarte pas — le script y met le `meta.json` dont seul le champ `updated`
+ * bouge (anti-boucle).
  */
 export function hasRelevantChange(
   base: string,
@@ -69,6 +72,7 @@ export function hasRelevantChange(
   for (const f of changed) {
     if (!f.startsWith(base)) continue;
     if (archives.some((a) => f.startsWith(a))) continue; // archive → ignoré
+    if (TEST_FILE_RE.test(f)) continue; // test → ignoré
     if (ignore(f)) continue;
     return true;
   }

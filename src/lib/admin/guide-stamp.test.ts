@@ -55,6 +55,13 @@ describe('hasRelevantChange — ce qui re-date un guide', () => {
     expect(hasRelevantChange(BASE, [other, 'docs/TODO.md'], archives)).toBe(false);
   });
 
+  it('un fichier de TEST seul ne compte pas ; avec un vrai fichier du guide, si', () => {
+    const tests = [`${BASE}labels.test.ts`, `${BASE}versions/2026-10/view.test.tsx`];
+    expect(hasRelevantChange(BASE, tests, archives)).toBe(false);
+    expect(hasRelevantChange(BASE, [`${BASE}labels.ts`], archives)).toBe(true);
+    expect(hasRelevantChange(BASE, [...tests, `${BASE}labels.ts`], archives)).toBe(true);
+  });
+
   it('`ignore` écarte ce que l’appelant veut (le meta dont seul `updated` bouge)', () => {
     expect(
       hasRelevantChange(BASE, [`${BASE}meta.json`], archives, (f) => f === `${BASE}meta.json`),
