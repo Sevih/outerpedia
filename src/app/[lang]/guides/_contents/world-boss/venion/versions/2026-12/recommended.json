@@ -13,12 +13,12 @@
         {
           "characters": ["Midnight Rush Skadi", "Kanon"],
           "reason": {
-            "en": "They counterattack: good in the first slot.",
-            "jp": "反撃役。1番目の枠におすすめです。",
-            "kr": "반격 담당. 1번 자리에 추천합니다.",
-            "zh": "反击角色，适合放在1号位。",
-            "fr": "Contre-attaquent : à mettre en première place.",
-            "es": "Contraatacan: ideales en la primera posición."
+            "en": "They counterattack.",
+            "jp": "反撃役。",
+            "kr": "반격 담당.",
+            "zh": "反击角色。",
+            "fr": "Contre-attaquent.",
+            "es": "Contraatacan."
           }
         },
         {
@@ -96,12 +96,12 @@
         {
           "characters": ["Demiurge Lambda", "Gnosis Dahlia", "Regina"],
           "reason": {
-            "en": "They counterattack: good in the first slot.",
-            "jp": "反撃役。1番目の枠におすすめです。",
-            "kr": "반격 담당. 1번 자리에 추천합니다.",
-            "zh": "反击角色，适合放在1号位。",
-            "fr": "Contre-attaquent : à mettre en première place.",
-            "es": "Contraatacan: ideales en la primera posición."
+            "en": "They counterattack.",
+            "jp": "反撃役。",
+            "kr": "반격 담당.",
+            "zh": "反击角色。",
+            "fr": "Contre-attaquent.",
+            "es": "Contraatacan."
           }
         },
         {
