@@ -19,12 +19,12 @@
           "es": "Explosión terrestre cambia el bono de Venion durante el combate, incluso dentro de una misma fase. Vigílalo y cambia de equipo en consecuencia."
         },
         {
-          "en": "Venion's basic attack always targets the first slot. Preferably place a hero with {B/BT_STAT|ST_COUNTER_RATE} there.",
-          "jp": "ベニオンの通常スキルは必ず1番目の枠を狙います。{B/BT_STAT|ST_COUNTER_RATE}を持つヒーローを優先して置きましょう。",
-          "kr": "베니온의 기본 공격은 항상 1번 자리를 노립니다. {B/BT_STAT|ST_COUNTER_RATE}을 가진 영웅을 우선 배치하세요.",
-          "zh": "贝尼翁的基本攻击始终以1号位为目标。请优先在此放置拥有{B/BT_STAT|ST_COUNTER_RATE}的角色。",
-          "fr": "L'attaque de base de Venion vise toujours la première place. Mettez-y de préférence un héros avec {B/BT_STAT|ST_COUNTER_RATE}.",
-          "es": "El golpe básico de Venion siempre apunta a la primera posición. Coloca ahí preferiblemente a un héroe con {B/BT_STAT|ST_COUNTER_RATE}."
+          "en": "Venion's basic attack always targets the first slot. Place a sturdy hero there, or one who can counter with the {B/BT_STAT|ST_COUNTER_RATE} buff (like {P/Midnight Rush Skadi}) or a {AS/Counterattack Set}.",
+          "jp": "ベニオンの通常スキルは必ず1番目の枠を狙います。耐久力の高いヒーローか、{B/BT_STAT|ST_COUNTER_RATE}バフ（{P/Midnight Rush Skadi}など）または{AS/Counterattack Set}で反撃できるヒーローを置きましょう。",
+          "kr": "베니온의 기본 공격은 항상 1번 자리를 노립니다. 튼튼한 영웅이나, {B/BT_STAT|ST_COUNTER_RATE} 버프({P/Midnight Rush Skadi} 등) 또는 {AS/Counterattack Set}로 반격할 수 있는 영웅을 배치하세요.",
+          "zh": "贝尼翁的基本攻击始终以1号位为目标。请在此放置坦度高的角色，或能通过{B/BT_STAT|ST_COUNTER_RATE}增益（如{P/Midnight Rush Skadi}）或{AS/Counterattack Set}进行反击的角色。",
+          "fr": "L'attaque de base de Venion vise toujours la première place. Mettez-y un héros solide, ou un héros qui peut contrer grâce au buff {B/BT_STAT|ST_COUNTER_RATE} (comme {P/Midnight Rush Skadi}) ou à un {AS/Counterattack Set}.",
+          "es": "El golpe básico de Venion siempre apunta a la primera posición. Coloca ahí a un héroe resistente, o a uno que pueda contraatacar con el bono {B/BT_STAT|ST_COUNTER_RATE} (como {P/Midnight Rush Skadi}) o con un {AS/Counterattack Set}."
         },
         {
           "en": "For gear, aim for Penetration first: a Penetration accessory, then {AS/Penetration}. {D/BT_STAT|ST_DEF} does not work on Venion.",
@@ -35,12 +35,20 @@
           "es": "En el equipo, prioriza la Penetración: un accesorio de Penetración y luego {AS/Penetration}. {D/BT_STAT|ST_DEF} no afecta a Venion."
         },
         {
-          "en": "Your team's Speed is 0, and Extra Skills and Extra Turns are disabled for the whole battle.",
-          "jp": "味方全体のスピードは0になり、戦闘中ずっと追加スキルと追加ターンが封印されます。",
-          "kr": "아군 전체의 속도가 0이 되고, 전투 내내 추가 스킬과 추가 턴이 봉인됩니다.",
-          "zh": "我方全体速度变为0，且整场战斗中额外技能与额外回合均被封印。",
-          "fr": "La vitesse de votre équipe est à 0, et les compétences bonus et tours bonus sont désactivés pendant tout le combat.",
-          "es": "La Velocidad de tu equipo es 0, y las Habilidades Extra y los Turnos Adicionales están desactivados durante todo el combate."
+          "en": "Your team's Speed is 0, and Extra Skills and Extra Turns are disabled for the whole battle. Passive counters, like the S2 of {P/Demiurge Lambda} or {P/Gnosis Dahlia}, do not trigger.",
+          "jp": "味方全体のスピードは0になり、戦闘中ずっと追加スキルと追加ターンが封印されます。{P/Demiurge Lambda}や{P/Gnosis Dahlia}のS2のようなパッシブの反撃は発動しません。",
+          "kr": "아군 전체의 속도가 0이 되고, 전투 내내 추가 스킬과 추가 턴이 봉인됩니다. {P/Demiurge Lambda}나 {P/Gnosis Dahlia}의 S2 같은 패시브 반격은 발동하지 않습니다.",
+          "zh": "我方全体速度变为0，且整场战斗中额外技能与额外回合均被封印。{P/Demiurge Lambda}或{P/Gnosis Dahlia}的S2等被动反击不会发动。",
+          "fr": "La vitesse de votre équipe est à 0, et les compétences bonus et tours bonus sont désactivés pendant tout le combat. Les contres passifs, comme le S2 de {P/Demiurge Lambda} ou de {P/Gnosis Dahlia}, ne se déclenchent pas.",
+          "es": "La Velocidad de tu equipo es 0, y las Habilidades Extra y los Turnos Adicionales están desactivados durante todo el combate. Los contraataques pasivos, como el S2 de {P/Demiurge Lambda} o {P/Gnosis Dahlia}, no se activan."
+        },
+        {
+          "en": "Once {P/Demiurge Saeran} transforms into the Demon, Extra Turns are no longer disabled for her: from 5 stars, her {SK/Demiurge Saeran|S1} with Burst 3 gives her one more turn.",
+          "jp": "{P/Demiurge Saeran}は魔神に変身すると追加ターンの封印を受けなくなります。5つ星以上なら、{SK/Demiurge Saeran|S1}のバースト3でもう1ターン行動できます。",
+          "kr": "{P/Demiurge Saeran}은 마신으로 전환하면 추가 턴 봉인을 받지 않습니다. 5성 이상이면 {SK/Demiurge Saeran|S1} 버스트 3으로 한 턴 더 행동할 수 있습니다.",
+          "zh": "{P/Demiurge Saeran}转化为魔神后，不再受额外回合封印影响：5星以上时，{SK/Demiurge Saeran|S1}的爆发3可让她再行动一回合。",
+          "fr": "Une fois {P/Demiurge Saeran} transformée en Démon, les tours bonus ne sont plus désactivés pour elle : à partir de 5 étoiles, son {SK/Demiurge Saeran|S1} en Burst 3 lui donne un tour de plus.",
+          "es": "Cuando {P/Demiurge Saeran} se transforma en Demonio, los Turnos Adicionales dejan de estar desactivados para ella: desde 5 estrellas, su {SK/Demiurge Saeran|S1} con Burst 3 le da un turno más."
         },
         {
           "en": "{D/BT_FIXED_DAMAGE} is capped, even in a Skill Chain. Only use it in your Skill Chain if it results in more total damage.",

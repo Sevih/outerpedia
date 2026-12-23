@@ -10,7 +10,7 @@
         "es": "Equipo: Fuego, Agua y Tierra"
       },
       "slots": [
-        ["Midnight Rush Skadi", "Caren", "Kanon"],
+        ["Midnight Rush Skadi", "Aisla", "Caren", "Kanon"],
         ["Santa Sweetheart Luna", "Resonance Rin", "Caren", "Kanon"],
         ["Holy Night's Blessing Dianne", "Tamara"],
         [
@@ -35,8 +35,8 @@
         "es": "Equipo: Luz y Oscuridad"
       },
       "slots": [
-        ["Demiurge Lambda", "Drakhan", "Demiurge Stella"],
-        ["Demiurge Luna", "Maxwell", "Demiurge Astei"],
+        ["Demiurge Lambda", "Demiurge Stella", "Demiurge Drakhan"],
+        ["Demiurge Luna", "Drakhan", "Maxwell", "Demiurge Astei"],
         ["Gnosis Dahlia", "Regina"],
         ["Demiurge Saeran", "Monad Eva", "Demiurge Drakhan"]
       ]

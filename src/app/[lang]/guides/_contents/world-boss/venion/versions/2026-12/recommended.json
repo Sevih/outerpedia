@@ -11,7 +11,7 @@
       },
       "groups": [
         {
-          "characters": ["Midnight Rush Skadi", "Kanon", "Core Fusion Veronica"],
+          "characters": ["Midnight Rush Skadi"],
           "reason": {
             "en": "Built-in {B/BT_STAT|ST_COUNTER_RATE}.",
             "jp": "{B/BT_STAT|ST_COUNTER_RATE}機能が内蔵されています。",
@@ -19,6 +19,17 @@
             "zh": "内置{B/BT_STAT|ST_COUNTER_RATE}功能。",
             "fr": "{B/BT_STAT|ST_COUNTER_RATE} intégrée.",
             "es": "{B/BT_STAT|ST_COUNTER_RATE} integrado."
+          }
+        },
+        {
+          "characters": ["Kanon", "Core Fusion Veronica"],
+          "reason": {
+            "en": "Sturdy options.",
+            "jp": "耐久力の高い選択肢。",
+            "kr": "튼튼한 선택지입니다.",
+            "zh": "坦度高的选择。",
+            "fr": "Options solides.",
+            "es": "Opciones resistentes."
           }
         },
         {
@@ -69,12 +80,12 @@
         {
           "characters": ["Gnosis Dahlia", "Regina", "Demiurge Lambda"],
           "reason": {
-            "en": "Characters that can {B/COUNTERATTACK} and should be placed on the left spot, since the boss's S1 always targets this spot.",
-            "jp": "{B/COUNTERATTACK}可能なキャラクターは、ボスのS1が常にこの位置を攻撃対象とするため、左の位置に配置すべきです。",
-            "kr": "{B/COUNTERATTACK}이 가능한 캐릭터는 왼쪽 위치에 배치해야 합니다. 보스의 S1은 항상 이 위치를 공격 대상으로 삼기 때문입니다.",
-            "zh": "能够{B/COUNTERATTACK}的角色应放置在左侧位置，因为首领的S1总是以该位置为目标。",
-            "fr": "Les personnages capables d'effectuer une {B/COUNTERATTACK} doivent être placés à gauche, car l'attaque S1 du boss cible toujours cet emplacement.",
-            "es": "Personajes que pueden realizar un {B/COUNTERATTACK} y que deben colocarse en la posición de la izquierda, ya que el S1 del jefe siempre apunta a esa posición."
+            "en": "Good {E/Light} and {E/Dark} DPS options.",
+            "jp": "優秀な{E/Light}・{E/Dark}DPS。",
+            "kr": "좋은 {E/Light}·{E/Dark} DPS 옵션.",
+            "zh": "优秀的{E/Light}和{E/Dark}DPS选择。",
+            "fr": "Bonnes options DPS {E/Light} et {E/Dark}.",
+            "es": "Buenas opciones DPS de {E/Light} y {E/Dark}."
           }
         },
         {
