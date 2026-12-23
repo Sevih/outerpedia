@@ -10,7 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import { LANGS } from '@/lib/i18n/config';
 import { GUIDE_CATEGORY_SLUGS } from '@/lib/data/guide-categories';
-import { getGuide } from '@/lib/data/guides';
+import { listGuides } from '@/lib/data/guides';
 import { getToolMeta } from '@/lib/data/tools';
 import { TAG_REGEX, checkText } from '@/lib/parse-text';
 import { gameValueTagIssues } from '../game-value-tags';
@@ -39,6 +39,16 @@ const STATIC_PAGES = new Set(['/characters', '/equipment', '/tierlist']);
 /** Cible d'un `{L/label|href}` (le libellé, lui, se traduit). */
 const hrefOf = (value: string): string => value.slice(value.indexOf('|') + 1);
 
+/**
+ * Les guides du dépôt, lus UNE fois : hors production, chaque `getGuide` rescanne
+ * tout `_contents`, et ce test vérifie près de 200 liens (14 s sur le fixe, R-358).
+ */
+let guidePaths: Set<string> | undefined;
+const guideExists = (category: string, slug: string): boolean =>
+  (guidePaths ??= new Set(listGuides().map((g) => `${g.category}/${g.slug}`))).has(
+    `${category}/${slug}`,
+  );
+
 /** Même règle que `guides.test.ts` pour les cibles `/guides/...`. */
 function hrefExists(href: string): boolean {
   const parts = href.split(/[?#]/)[0].replace(/\/+$/, '').split('/').filter(Boolean);
@@ -46,7 +56,7 @@ function hrefExists(href: string): boolean {
   if (parts.length === 1) return true;
   if (!(GUIDE_CATEGORY_SLUGS as readonly string[]).includes(parts[1])) return false;
   if (parts.length === 2) return true;
-  return Boolean(getGuide(parts[1], parts[2]));
+  return guideExists(parts[1], parts[2]);
 }
 
 /** Balises d'un texte, le libellé des liens retiré (seule la cible compte). */
