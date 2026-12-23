@@ -886,7 +886,7 @@ const en = {
   'tools.damage-calculator.report.support_skills': 'Support skills (no card): {names}',
   'tools.damage-calculator.report.unsupported': 'not yet supported',
   'tools.damage-calculator.report.unsupported_hint':
-    'hit chain not extracted from the game yet — this line cannot be computed',
+    'hit chain not available yet — this line cannot be computed',
   'page.guides.title': 'Outerplane Guides',
   'page.guides.description':
     'Outerplane guides for Origin Story stages, boss fights, guild raids, world bosses, and beginner tips.',

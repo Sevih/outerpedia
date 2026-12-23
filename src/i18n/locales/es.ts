@@ -895,7 +895,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.support_skills': 'Habilidades de apoyo (sin carta): {names}',
   'tools.damage-calculator.report.unsupported': 'aún no compatible',
   'tools.damage-calculator.report.unsupported_hint':
-    'la cadena de golpes no se extrajo del juego — esta línea no se puede calcular',
+    'la cadena de golpes aún no está disponible — esta línea no se puede calcular',
   'page.guides.title': 'Guías de Outerplane',
   'page.guides.description':
     'Guías de Outerplane para etapas de la Historia de Origen, combates contra jefes, incursiones de gremio, jefes mundiales y consejos para principiantes.',

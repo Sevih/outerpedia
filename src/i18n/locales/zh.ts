@@ -840,7 +840,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.miss': '闪避',
   'tools.damage-calculator.report.support_skills': '辅助技能（无卡片）：{names}',
   'tools.damage-calculator.report.unsupported': '暂不支持',
-  'tools.damage-calculator.report.unsupported_hint': '尚未提取命中链，此行暂时无法计算',
+  'tools.damage-calculator.report.unsupported_hint': '暂无命中链数据，此行暂时无法计算',
   'page.guides.title': '异域战记攻略',
   'page.guides.description': '异域战记攻略：起源剧情关卡、Boss战、公会联合战、世界首领、新手攻略。',
   'page.guides.category.meta_title': '{category}攻略指南 — 异域战记 Outerplane',

@@ -856,7 +856,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.support_skills': '서포트 스킬(카드 없음): {names}',
   'tools.damage-calculator.report.unsupported': '아직 미지원',
   'tools.damage-calculator.report.unsupported_hint':
-    '히트 체인이 아직 추출되지 않아 이 줄은 계산할 수 없습니다',
+    '히트 체인 데이터가 아직 없어 이 줄은 계산할 수 없습니다',
   'page.guides.title': '아우터플레인 공략 가이드',
   'page.guides.description':
     '아우터플레인 공략 가이드. 오리진 스토리 스테이지, 보스전, 길드 연합전, 월드 보스, 초보자 팁.',

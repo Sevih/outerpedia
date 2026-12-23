@@ -891,7 +891,7 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.support_skills': 'Skills de soutien (sans carte) : {names}',
   'tools.damage-calculator.report.unsupported': 'pas encore supporté',
   'tools.damage-calculator.report.unsupported_hint':
-    'chaîne de hits pas encore extraite du jeu — cette ligne ne peut pas être calculée',
+    'chaîne de hits pas encore disponible — cette ligne ne peut pas être calculée',
   'page.guides.title': 'Guides Outerplane',
   'page.guides.description':
     "Guides Outerplane pour les stages de l'Histoire d'origine, les combats de Boss, les Raids de guilde, les Boss mondiaux et les conseils débutants.",

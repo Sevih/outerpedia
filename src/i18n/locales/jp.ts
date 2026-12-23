@@ -867,7 +867,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.support_skills': 'サポートスキル（カードなし）：{names}',
   'tools.damage-calculator.report.unsupported': '未対応',
   'tools.damage-calculator.report.unsupported_hint':
-    'ヒットチェーン未抽出のため、この行はまだ計算できません',
+    'ヒットチェーンのデータがまだないため、この行は計算できません',
   'page.guides.title': 'アウタープレーン 攻略ガイド',
   'page.guides.description':
     'アウタープレーン攻略ガイド。オリジンストーリーのステージ、ボス戦、ギルド連合戦、ワールドボス、初心者向けのヒント。',
