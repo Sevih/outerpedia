@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   getGuide,
   groupBossMonster,
@@ -599,6 +599,16 @@ describe('boss d’un guide — la référence résout, vivante ou épinglée', 
 });
 
 describe('visibleCategorySlugs — catégories affichées (R-024)', () => {
+  // En mode production, les guides ne sont lus qu'une fois : hors production,
+  // chaque `countGuides` ou `listGuidesByCategory` rescanne tout `_contents`, soit
+  // une vingtaine de scans par test. Le scan strict de dev est exercé plus haut.
+  beforeEach(() => {
+    vi.stubEnv('NODE_ENV', 'production');
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('une catégorie est affichée si elle a un guide visible, ou si son hub vit sans guide', () => {
     const visible = new Set(visibleCategorySlugs());
     for (const slug of GUIDE_CATEGORY_SLUGS) {

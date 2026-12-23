@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { loadMessages, makeT, type TFunction } from '@/i18n';
 import {
   buildBotChangelog,
@@ -75,6 +75,10 @@ describe('/api/bot/characters — un post de forum par perso publié', () => {
 });
 
 describe('/api/bot/guides', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('catégorie + slug (le lien du bot) et titre EN présents partout', () => {
     const guides = buildBotGuides();
     expect(guides.length).toBeGreaterThan(10);
@@ -85,19 +89,17 @@ describe('/api/bot/guides', () => {
     }
   });
 
-  it(
-    '`href` mène à une page de guide qui existe',
-    // Parcourt le disque : hors production, chaque `getGuide` rescanne tous les
-    // guides, donc ~150 scans complets ; ~7 s seul sur le fixe (Windows), sous
-    // les 5 s sur le portable (Fedora) — 24/10.
-    { timeout: 30_000 },
-    () => {
-      for (const g of buildBotGuides()) {
-        expect(g.href).toBe(`/guides/${g.category}/${g.slug}`);
-        expect(getGuide(g.category, g.slug), g.href).toBeDefined();
-      }
-    },
-  );
+  it('`href` mène à une page de guide qui existe', () => {
+    // Liste construite hors production : ce scan-là exige l'`index.tsx` de chaque guide.
+    const guides = buildBotGuides();
+    // Puis `getGuide` en mode production, où il ne lit le disque qu'une fois :
+    // hors production il rescanne tout `_contents` à chaque appel, un par guide.
+    vi.stubEnv('NODE_ENV', 'production');
+    for (const g of guides) {
+      expect(g.href).toBe(`/guides/${g.category}/${g.slug}`);
+      expect(getGuide(g.category, g.slug), g.href).toBeDefined();
+    }
+  });
 });
 
 describe('/api/bot/coupons', () => {
