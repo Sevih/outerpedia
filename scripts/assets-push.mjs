@@ -5,6 +5,9 @@
  *   `--prefix=<p>`  re-pousse (et repurge) TOUTES les clés du staging sous `<p>`,
  *                   changées ou non — répétable. Pour réécrire les en-têtes S3
  *                   d'un seul namespace sans le `--full` global.
+ *   `--dry-run`     liste ce qui partirait, et s'arrête là : ni envoi, ni purge,
+ *                   ni état écrit. Se combine avec les autres.
+ * Tout autre argument arrête le script avant de rien lire ni envoyer.
  *
  * `Content-Disposition: attachment` sur les fichiers TÉLÉCHARGEABLES
  * (`ATTACHMENT_PREFIXES`) : le `<a download>` des wallpapers et de l'OST pointe
@@ -59,7 +62,14 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
+import { parsePushArgs, USAGE } from './assets-push-args.mjs';
 import { nextPushedState } from './assets-push-state.mjs';
+
+const args = parsePushArgs(process.argv.slice(2));
+if ('error' in args) {
+  console.error(`✗ ${args.error} — rien n'a été envoyé.\n  ${USAGE}`);
+  process.exit(1);
+}
 
 const STAGING = resolve('.assets-staging');
 const STATE_FILE = resolve('datagen/assets/pushed.json');
@@ -85,18 +95,17 @@ const BROWSER_TTL = (() => {
 const CACHE_CONTROL_DATA = 'public, max-age=300, s-maxage=600, stale-while-revalidate=3600';
 /** Limite de l'API Cloudflare : 30 URLs par appel de purge. */
 const PURGE_BATCH = 30;
-const FULL = process.argv.includes('--full');
+const FULL = args.full;
+/** Liste, et rien d'autre. */
+const DRY_RUN = args.dryRun;
 /**
  * Repurge TOUT l'edge sans rien réuploader. Utile quand ce n'est pas le contenu
  * qui a changé mais la façon dont Cloudflare le sert (réglage de zone, Cache
  * Rule…) : l'edge garde ses réponses un an (`s-maxage`), en-têtes d'alors inclus.
  */
-const PURGE_ONLY = process.argv.includes('--purge-only');
+const PURGE_ONLY = args.purgeOnly;
 /** `--prefix=<p>` (répétable) : clés re-poussées sans condition. */
-const FORCE_PREFIXES = process.argv
-  .filter((a) => a.startsWith('--prefix='))
-  .map((a) => a.slice('--prefix='.length))
-  .filter(Boolean);
+const FORCE_PREFIXES = args.prefixes;
 /** Namespaces servis en `attachment` (cf. en-tête du fichier). */
 const ATTACHMENT_PREFIXES = ['images/download/', 'audio/bgm/'];
 const isAttachment = (/** @type {string} */ k) => ATTACHMENT_PREFIXES.some((p) => k.startsWith(p));
@@ -119,7 +128,8 @@ try {
 }
 
 const { R2_ENDPOINT, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY } = env;
-if (!R2_ENDPOINT || !R2_BUCKET || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY) {
+// Un essai à blanc ne parle ni à R2 ni à Cloudflare : ni clés ni rclone requis.
+if (!DRY_RUN && (!R2_ENDPOINT || !R2_BUCKET || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY)) {
   console.error(
     'R2_ENDPOINT / R2_BUCKET / R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY requis dans .env.local',
   );
@@ -132,7 +142,7 @@ if (!existsSync(STAGING)) {
 // PAS de `shell: true` : le shell Windows re-découperait les arguments sur les
 // espaces (chemin « Projet perso », header Cache-Control) — rclone est un vrai
 // .exe, spawn direct avec arguments verbatim.
-if (spawnSync('rclone', ['version'], { stdio: 'ignore' }).status !== 0) {
+if (!DRY_RUN && spawnSync('rclone', ['version'], { stdio: 'ignore' }).status !== 0) {
   console.error('rclone introuvable — installe-le : winget install Rclone.Rclone');
   process.exit(1);
 }
@@ -205,6 +215,17 @@ if (PURGE_ONLY) {
       (forced.length ? `, ${forced.length} forcée(s) par --prefix` : '') +
       ` → ${toPush.length} à pousser.`,
   );
+}
+
+if (DRY_RUN) {
+  const why = new Map([
+    ...added.map((k) => /** @type {const} */ ([k, 'ajoutée'])),
+    ...changed.map((k) => /** @type {const} */ ([k, 'modifiée'])),
+    ...forced.map((k) => /** @type {const} */ ([k, 'forcée'])),
+  ]);
+  for (const k of toPush) console.log(PURGE_ONLY ? `  ${k}` : `  ${why.get(k)}  ${k}`);
+  console.log('\nEssai à blanc : rien envoyé, rien purgé, état inchangé.');
+  process.exit(0);
 }
 
 // --- upload ---------------------------------------------------------------------

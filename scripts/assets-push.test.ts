@@ -1,0 +1,133 @@
+/**
+ * `assets-push.mjs` lancé pour de vrai, SANS aucun envoi possible : dossier
+ * temporaire, fausses clés, et un module préchargé (`--import`) qui remplace
+ * `spawnSync` et `fetch` par des témoins. Rien ne sort du poste, et chaque appel
+ * qui serait sorti est noté.
+ */
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { parsePushArgs } from './assets-push-args.mjs';
+
+const SCRIPT = resolve('scripts/assets-push.mjs');
+const STATE = 'datagen/assets/pushed.json';
+
+const WITNESS = `
+import cp from 'node:child_process';
+import { appendFileSync } from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
+const note = (line) => appendFileSync(process.env.WITNESS_LOG, line + '\\n');
+cp.spawnSync = (cmd, args) => { note(cmd + ' ' + args[0]); return { status: 0 }; };
+syncBuiltinESMExports();
+globalThis.fetch = async (url, init) => {
+  note('fetch ' + JSON.parse(init.body).files.join(' '));
+  return { ok: true, json: async () => ({ success: true }) };
+};
+`;
+
+let dir: string;
+const write = (path: string, text: string): void => {
+  mkdirSync(dirname(join(dir, path)), { recursive: true });
+  writeFileSync(join(dir, path), text);
+};
+
+beforeEach(() => {
+  dir = mkdtempSync(join(tmpdir(), 'assets-push-'));
+  write('witness.mjs', WITNESS);
+  write('.assets-staging/images/neuve.webp', 'neuve');
+  write('.assets-staging/images/changee.webp', 'après');
+  write(STATE, JSON.stringify({ 'images/changee.webp': 'ancien-sha1' }));
+});
+afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+const keys = (): void =>
+  write(
+    '.env.local',
+    [
+      'R2_ENDPOINT=https://r2.invalid',
+      'R2_BUCKET=essai',
+      'R2_ACCESS_KEY_ID=faux',
+      'R2_SECRET_ACCESS_KEY=faux',
+      'CLOUDFLARE_API_TOKEN=faux',
+      'CLOUDFLARE_ZONE_ID=faux',
+    ].join('\n'),
+  );
+
+function push(...args: string[]) {
+  const log = join(dir, 'witness.log');
+  const r = spawnSync(
+    process.execPath,
+    ['--import', pathToFileURL(join(dir, 'witness.mjs')).href, SCRIPT, ...args],
+    { cwd: dir, encoding: 'utf8', env: { ...process.env, WITNESS_LOG: log } },
+  );
+  return {
+    status: r.status,
+    out: r.stdout,
+    err: r.stderr,
+    calls: existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n') : [],
+    state: JSON.parse(readFileSync(join(dir, STATE), 'utf8')) as Record<string, string>,
+  };
+}
+
+const UNTOUCHED = { 'images/changee.webp': 'ancien-sha1' };
+
+describe('assets-push.mjs', () => {
+  it('sans argument : envoie, purge et note l’état (le témoin voit bien les appels)', () => {
+    keys();
+    const r = push();
+    expect(r.err).toBe('');
+    expect(r.status).toBe(0);
+    expect(r.calls).toEqual([
+      'rclone version',
+      'rclone copy',
+      'fetch https://img.outerpedia.com/images/neuve.webp https://img.outerpedia.com/images/changee.webp',
+    ]);
+    expect(Object.keys(r.state)).toEqual(['images/changee.webp', 'images/neuve.webp']);
+    expect(r.state).not.toMatchObject(UNTOUCHED);
+  });
+
+  it.each(['--dryrun', '--prefix', '--prefix=', '--', 'images/'])(
+    'argument inconnu %s : arrêt avant tout envoi',
+    (arg) => {
+      keys();
+      const r = push('--full', arg);
+      expect(r.status).toBe(1);
+      expect(r.err).toContain("rien n'a été envoyé");
+      expect(r.calls).toEqual([]);
+      expect(r.state).toEqual(UNTOUCHED);
+    },
+  );
+
+  it.each([[[]], [['--full']], [['--purge-only']], [['--prefix=images/']]])(
+    '--dry-run avec %j : liste, sans rien appeler ni écrire',
+    (extra) => {
+      keys();
+      const r = push('--dry-run', ...extra);
+      expect(r.status).toBe(0);
+      expect(r.out).toContain('images/neuve.webp');
+      expect(r.out).toContain('images/changee.webp');
+      expect(r.out).toContain('rien envoyé, rien purgé');
+      expect(r.calls).toEqual([]);
+      expect(r.state).toEqual(UNTOUCHED);
+    },
+  );
+
+  it('--dry-run n’a pas besoin des clés, un vrai envoi si', () => {
+    expect(push('--dry-run')).toMatchObject({ status: 0, calls: [] });
+    expect(push()).toMatchObject({ status: 1, calls: [] });
+  });
+});
+
+describe('parsePushArgs', () => {
+  it('lit les options connues, --prefix répétable', () => {
+    expect(parsePushArgs(['--full', '--prefix=a/', '--prefix=b/', '--dry-run'])).toEqual({
+      full: true,
+      purgeOnly: false,
+      dryRun: true,
+      prefixes: ['a/', 'b/'],
+    });
+  });
+});
