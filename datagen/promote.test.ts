@@ -811,6 +811,26 @@ describe('promote — --only', () => {
     expect(res.orphans).toEqual([]);
   });
 
+  it('signale un fichier de solver/ promu sans solver/version.json (R-357)', async () => {
+    await put(src, 'solver/characters.json', { c1: { v: 2 } });
+    await put(src, 'solver/version.json', { hash: 'b' });
+    await put(dst, 'solver/characters.json', { c1: { v: 1 } });
+    await put(dst, 'solver/version.json', { hash: 'a' });
+
+    const seul = await promote({ src, dst, only: new Set(['solver/characters.json']) });
+    expect(seul.staleSolverHash).toEqual(['solver/characters.json']);
+    const avec = await promote({
+      src,
+      dst,
+      apply: true,
+      only: new Set(['solver/characters.json', 'solver/version.json']),
+    });
+    expect(avec.staleSolverHash).toEqual([]);
+    // Fichier déjà identique : rien à signaler.
+    const rien = await promote({ src, dst, only: new Set(['solver/characters.json']) });
+    expect(rien.staleSolverHash).toEqual([]);
+  });
+
   it('refuse un fichier --only inconnu de la proposition', async () => {
     await put(src, 'a.json', {});
     await expect(promote({ src, dst, only: new Set(['nope.json']) })).rejects.toThrow(

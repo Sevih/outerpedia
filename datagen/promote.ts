@@ -24,7 +24,8 @@
  * un membre du trio à rétention (`RETAIN_ENTITIES`) entraîne les deux autres —
  * ils forment une unité référentielle, un seul promu casse les invariants.
  * La re-dérivation qui suit (sync-derived) respecte la même liste : un fichier de
- * `solver/` non cité n'est pas réécrit dans le validé.
+ * `solver/` non cité n'est pas réécrit dans le validé. Un fichier de `solver/` cité
+ * sans `solver/version.json` est signalé : son hash ne décrirait plus le contenu.
  *
  * PROPOSITION PÉRIMÉE : refusée, à blanc comme à l'apply, si `data/extracted` est
  * plus vieux que le `.gamedata` (cf. `staleProposal`). Chaque worktree a la sienne.
@@ -480,6 +481,11 @@ export interface PromoteResult {
    * Signalées à chaque promote, à blanc ou non, même si le fichier est identique.
    */
   carriedOver: string[];
+  /**
+   * Fichiers de `solver/` promus par `--only` SANS `solver/version.json` : le
+   * hash validé ne décrit plus leur contenu (R-357).
+   */
+  staleSolverHash: string[];
 }
 
 /**
@@ -560,6 +566,7 @@ export async function promote(opts: PromoteOptions = {}): Promise<PromoteResult>
   const diffs: string[] = [];
   const strippedAll = new Set<string>();
   const violations: string[] = [];
+  const changedSolver: string[] = [];
   let changedCharacters: string[] = [];
   const changedEntities: Record<string, string[]> = {};
   // Écritures DIFFÉRÉES à après le verrou perso : une promotion refusée ne
@@ -659,6 +666,7 @@ export async function promote(opts: PromoteOptions = {}): Promise<PromoteResult>
         ? `NOUVEAU fichier${notes}`
         : entityDiff(JSON.parse(dstText) as unknown, JSON.parse(out) as unknown) + notes;
     diffs.push(`  ${rel.padEnd(34)} ${label}`);
+    if (rel.startsWith('solver/')) changedSolver.push(rel);
     // Persos intégrés modifiés : après la garde perso (`out` est déjà écarté),
     // donc jamais un non intégré ; après le verrou, donc jamais sur un fichier
     // retenu. Leurs images sont mises en place à l'apply, ci-dessous.
@@ -751,6 +759,11 @@ export async function promote(opts: PromoteOptions = {}): Promise<PromoteResult>
     ? carriedOverLines(JSON.parse(readFileSync(etherProposal, 'utf8')) as EtherIncomeFile)
     : [];
   for (const line of carriedOver) console.log(`  ⚠ ${line}`);
+  const staleSolverHash = only && !only.has('solver/version.json') ? changedSolver : [];
+  if (staleSolverHash.length)
+    console.log(
+      `  ⚠ solver/version.json non cité : son hash ne correspondra plus à ${staleSolverHash.join(', ')} — l'ajouter à --only`,
+    );
 
   if (diffs.length) {
     console.log(
@@ -771,6 +784,7 @@ export async function promote(opts: PromoteOptions = {}): Promise<PromoteResult>
     changedEntities,
     entityAssets,
     carriedOver,
+    staleSolverHash,
   };
 }
 
