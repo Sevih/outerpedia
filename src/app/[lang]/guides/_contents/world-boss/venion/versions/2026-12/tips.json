@@ -59,20 +59,12 @@
           "es": "{D/BT_FIXED_DAMAGE} tiene un límite, incluso en una Cadena de Habilidades. Úsalo en tu cadena solo si aumenta el daño total."
         },
         {
-          "en": "Each {C/Healer} action lowers Venion's Weakness Gauge, but their Dual Attacks and Skill Chains do not.",
-          "jp": "{C/Healer}は行動するたびにベニオンのWGを減らしますが、連携とチェーンスキルでは減らせません。",
-          "kr": "{C/Healer}은 행동할 때마다 베니온의 WG를 감소시키지만, 협공과 스킬 체인으로는 줄지 않습니다.",
-          "zh": "{C/Healer}每次行动都会降低贝尼翁的WG，但夹攻与连携技能无法降低。",
-          "fr": "Chaque action d'un {C/Healer} réduit la jauge de faiblesse de Venion, mais pas ses attaques doubles ni ses chaînes de compétences.",
-          "es": "Cada acción de un {C/Healer} reduce el indicador de debilidad de Venion, pero no sus Ataques Duales ni sus Cadenas de Habilidades."
-        },
-        {
-          "en": "For Modules, take ultimate damage on {C/Striker} heroes. On {C/Mage} heroes, take AoE or single-target damage depending on their attacks. For Reactors, increased damage against {E/Dark} is a good line, since phase 2 Venion is {E/Dark}.",
-          "jp": "モジュールは、{C/Striker}なら必殺スキルのダメージ、{C/Mage}なら攻撃に合わせて全体攻撃か単体攻撃のダメージがおすすめです。フェーズ2のベニオンは{E/Dark}なので、リアクターは{E/Dark}へのダメージ増加が有効です。",
-          "kr": "모듈은 {C/Striker}이라면 필살기 피해, {C/Mage}이라면 공격 방식에 따라 광역 또는 단일 대상 피해를 추천합니다. 2페이즈 베니온은 {E/Dark}이므로 리액터는 {E/Dark} 대상 피해 증가가 좋습니다.",
-          "zh": "模块方面，{C/Striker}推荐必杀技伤害，{C/Mage}则根据其攻击方式选择群攻或单体伤害。第2阶段的贝尼翁为{E/Dark}，因此反应器适合选择对{E/Dark}伤害提升。",
-          "fr": "Côté Modules, prenez les dégâts d'ultime sur les {C/Striker}, et les dégâts de zone ou sur cible unique sur les {C/Mage}, selon leurs attaques. Côté Réacteurs, les dégâts augmentés contre {E/Dark} sont une bonne ligne, car Venion est {E/Dark} en phase 2.",
-          "es": "En los Módulos, elige daño de definitiva para los {C/Striker}, y daño de área o a un solo objetivo para los {C/Mage}, según sus ataques. En los Reactores, el daño aumentado contra {E/Dark} es una buena opción, ya que Venion es {E/Dark} en la fase 2."
+          "en": "For Reactors, increased damage against {E/Dark} is a good line, since phase 2 Venion is {E/Dark}.",
+          "jp": "フェーズ2のベニオンは{E/Dark}なので、リアクターは{E/Dark}へのダメージ増加が有効です。",
+          "kr": "2페이즈 베니온은 {E/Dark}이므로 리액터는 {E/Dark} 대상 피해 증가가 좋습니다.",
+          "zh": "第2阶段的贝尼翁为{E/Dark}，因此反应器适合选择对{E/Dark}伤害提升。",
+          "fr": "Côté Réacteurs, les dégâts augmentés contre {E/Dark} sont une bonne ligne, car Venion est {E/Dark} en phase 2.",
+          "es": "En los Reactores, el daño aumentado contra {E/Dark} es una buena opción, ya que Venion es {E/Dark} en la fase 2."
         }
       ]
     },
