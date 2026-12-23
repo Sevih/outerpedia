@@ -11,20 +11,28 @@
       },
       "tips": [
         {
-          "en": "Start with your {E/Light}/{E/Dark} team. The first buff Venion gains in phase 1 is random: restart the battle until it is {B/ENVIRONMENTAL_CHANGE_RESPONSE}, which slows {E/Fire}/{E/Water}/{E/Earth} instead of your team.",
-          "jp": "{E/Light}/{E/Dark}チームで開始しましょう。フェーズ1でベニオンが最初に得るバフはランダムです。{B/ENVIRONMENTAL_CHANGE_RESPONSE}になるまで戦闘をやり直しましょう。これなら遅れるのは{E/Fire}/{E/Water}/{E/Earth}で、自分のチームではありません。",
-          "kr": "{E/Light}/{E/Dark} 팀으로 시작하세요. 1페이즈에서 베니온이 처음 얻는 버프는 무작위입니다. {B/ENVIRONMENTAL_CHANGE_RESPONSE}이 나올 때까지 전투를 다시 시작하세요. 이 버프는 아군이 아닌 {E/Fire}/{E/Water}/{E/Earth}의 행동을 늦춥니다.",
-          "zh": "用{E/Light}/{E/Dark}队伍开局。贝尼翁在第1阶段获得的第一个增益是随机的：请重新开始战斗，直到出现{B/ENVIRONMENTAL_CHANGE_RESPONSE}，它拖慢的是{E/Fire}/{E/Water}/{E/Earth}，而不是你的队伍。",
-          "fr": "Commencez avec votre équipe {E/Light}/{E/Dark}. Le premier buff de Venion en phase 1 est aléatoire : relancez le combat jusqu'à obtenir {B/ENVIRONMENTAL_CHANGE_RESPONSE}, qui freine {E/Fire}/{E/Water}/{E/Earth} et non votre équipe.",
-          "es": "Empieza con tu equipo de {E/Light}/{E/Dark}. El primer bono que obtiene Venion en la fase 1 es aleatorio: reinicia el combate hasta que sea {B/ENVIRONMENTAL_CHANGE_RESPONSE}, que frena a {E/Fire}/{E/Water}/{E/Earth} y no a tu equipo."
+          "en": "Venion's buffs are random in both phases. Play the team that suits its current buff, and swap when it changes.",
+          "jp": "ベニオンのバフはどちらのフェーズでもランダムです。現在のバフに合うチームを使い、バフが変わったら交代しましょう。",
+          "kr": "베니온의 버프는 두 페이즈 모두 무작위입니다. 현재 버프에 맞는 팀을 사용하고, 버프가 바뀌면 교체하세요.",
+          "zh": "贝尼翁的增益在两个阶段都是随机的。请使用适合当前增益的队伍，并在增益变化时更换。",
+          "fr": "Les buffs de Venion sont aléatoires dans les deux phases. Jouez l'équipe qui convient au buff du moment, et changez quand il change.",
+          "es": "Los bonos de Venion son aleatorios en ambas fases. Usa el equipo que mejor se adapte al bono actual y cambia cuando cambie."
         },
         {
-          "en": "Phase 2 starts as soon as you reach 1.2 million total damage, so most of your score is made there. Keep {E/Light}/{E/Dark} as your main team and swap to {E/Fire}/{E/Water}/{E/Earth} when Venion gains {B/EXCLUDE_UNKNOWN_VARIABLES}, before its ultimate kills your main team.",
-          "jp": "合計ダメージが120万に達するとフェーズ2が始まるため、スコアの大半はフェーズ2で稼ぎます。{E/Light}/{E/Dark}をメインチームにし、ベニオンが{B/EXCLUDE_UNKNOWN_VARIABLES}を得たら、必殺スキルで即死する前に{E/Fire}/{E/Water}/{E/Earth}へ交代しましょう。",
-          "kr": "총 피해량이 120만에 도달하면 바로 2페이즈가 시작되므로 점수 대부분은 2페이즈에서 얻습니다. {E/Light}/{E/Dark}을 주력 팀으로 두고, 베니온이 {B/EXCLUDE_UNKNOWN_VARIABLES}를 얻으면 필살기로 즉사하기 전에 {E/Fire}/{E/Water}/{E/Earth} 팀으로 교체하세요.",
-          "zh": "总伤害达到120万时立即进入第2阶段，因此大部分分数来自第2阶段。以{E/Light}/{E/Dark}为主队，当贝尼翁获得{B/EXCLUDE_UNKNOWN_VARIABLES}时，在其必杀技使主队即死之前换上{E/Fire}/{E/Water}/{E/Earth}队伍。",
-          "fr": "La phase 2 commence dès 1,2 million de dégâts au total : l'essentiel du score se fait là. Gardez {E/Light}/{E/Dark} comme équipe principale et passez à {E/Fire}/{E/Water}/{E/Earth} quand Venion obtient {B/EXCLUDE_UNKNOWN_VARIABLES}, avant que son ultime ne tue votre équipe principale.",
-          "es": "La fase 2 empieza en cuanto alcanzas 1,2 millones de daño total, así que la mayor parte de tu puntuación se consigue ahí. Mantén {E/Light}/{E/Dark} como equipo principal y cambia a {E/Fire}/{E/Water}/{E/Earth} cuando Venion obtenga {B/EXCLUDE_UNKNOWN_VARIABLES}, antes de que su definitiva mate a tu equipo principal."
+          "en": "Phase 2 starts as soon as you reach 1.2 million total damage, so most of your score is made there.",
+          "jp": "合計ダメージが120万に達するとフェーズ2が始まるため、スコアの大半はフェーズ2で稼ぎます。",
+          "kr": "총 피해량이 120만에 도달하면 바로 2페이즈가 시작되므로 점수 대부분은 2페이즈에서 얻습니다.",
+          "zh": "总伤害达到120万时立即进入第2阶段，因此大部分分数来自第2阶段。",
+          "fr": "La phase 2 commence dès 1,2 million de dégâts au total : l'essentiel du score se fait là.",
+          "es": "La fase 2 empieza en cuanto alcanzas 1,2 millones de daño total, así que la mayor parte de tu puntuación se consigue ahí."
+        },
+        {
+          "en": "Venion's basic attack always targets the hero in the first slot. Put a sturdy one there: {P/Midnight Rush Skadi} or {P/Aisla}, and {P/Demiurge Lambda} in the {E/Light}/{E/Dark} team.",
+          "jp": "ベニオンの通常スキルは必ず1番目の枠を狙います。耐久の高い{P/Midnight Rush Skadi}か{P/Aisla}を、{E/Light}/{E/Dark}チームでは{P/Demiurge Lambda}を置きましょう。",
+          "kr": "베니온의 기본 공격은 항상 1번 자리의 영웅을 노립니다. 튼튼한 {P/Midnight Rush Skadi}나 {P/Aisla}를, {E/Light}/{E/Dark} 팀에서는 {P/Demiurge Lambda}를 배치하세요.",
+          "zh": "贝尼翁的基本攻击始终以1号位为目标。请在此放置耐久的{P/Midnight Rush Skadi}或{P/Aisla}，{E/Light}/{E/Dark}队伍则放置{P/Demiurge Lambda}。",
+          "fr": "L'attaque de base de Venion vise toujours le héros en première place. Mettez-y un héros solide : {P/Midnight Rush Skadi} ou {P/Aisla}, et {P/Demiurge Lambda} dans l'équipe {E/Light}/{E/Dark}.",
+          "es": "El golpe básico de Venion siempre apunta al héroe de la primera posición. Coloca ahí a uno resistente: {P/Midnight Rush Skadi} o {P/Aisla}, y {P/Demiurge Lambda} en el equipo de {E/Light}/{E/Dark}."
         },
         {
           "en": "Bring as much Penetration as possible, or skills that ignore Defense. Venion's Defense starts at 3500 in phase 1 and 5000 in phase 2, then rises with your score up to 4348 and 7668. {D/BT_STAT|ST_DEF} does not work on it.",
@@ -35,6 +43,14 @@
           "es": "Lleva toda la Penetración posible o habilidades que ignoren la Defensa. La Defensa de Venion empieza en 3500 en la fase 1 y en 5000 en la fase 2, y sube con tu puntuación hasta 4348 y 7668. {D/BT_STAT|ST_DEF} no le afecta."
         },
         {
+          "en": "For gear, aim for Penetration first, together with 100% Critical Hit Chance: a Penetration accessory, then {AS/Penetration} or 4 pieces of {AS/Revenge}. Speed is useless here.",
+          "jp": "装備は貫通力を最優先し、会心率100%も確保しましょう。貫通力のアクセサリーに、{AS/Penetration}か{AS/Revenge}（4部位）がおすすめです。スピードは無意味です。",
+          "kr": "장비는 관통력을 최우선으로 하고 치명 확률 100%도 맞추세요. 관통력 악세서리에 {AS/Penetration} 또는 {AS/Revenge}(4부위)를 추천합니다. 속도는 쓸모가 없습니다.",
+          "zh": "装备优先堆穿透力，同时保证100%暴击率：选择穿透力饰品，搭配{AS/Penetration}或{AS/Revenge}（4件）。速度在此毫无作用。",
+          "fr": "Côté équipement, visez d'abord la Pénétration, avec 100 % de taux critique : un accessoire à Pénétration, puis {AS/Penetration} ou 4 pièces de {AS/Revenge}. La vitesse ne sert à rien ici.",
+          "es": "En el equipo, prioriza la Penetración junto con un 100% de Tasa CRIT: un accesorio de Penetración y luego {AS/Penetration} o 4 piezas de {AS/Revenge}. La Velocidad no sirve de nada aquí."
+        },
+        {
           "en": "Your classes give bonuses to the whole team. Each {C/Striker} adds 60% Critical Damage in phase 1 and 500% in phase 2. Each {C/Mage} adds 15% Attack in phase 1 and 125% in phase 2.",
           "jp": "クラスに応じて味方全体がボーナスを得ます。{C/Striker}1人につき会心ダメージがフェーズ1で60%、フェーズ2で500%増加し、{C/Mage}1人につき攻撃力がフェーズ1で15%、フェーズ2で125%増加します。",
           "kr": "클래스에 따라 아군 전체가 보너스를 얻습니다. {C/Striker} 한 명당 치명 피해가 1페이즈 60%, 2페이즈 500% 증가하고, {C/Mage} 한 명당 공격력이 1페이즈 15%, 2페이즈 125% 증가합니다.",
@@ -43,12 +59,12 @@
           "es": "Tus clases dan bonificaciones a todo el equipo. Cada {C/Striker} añade un 60% de Daño Crítico en la fase 1 y un 500% en la fase 2. Cada {C/Mage} añade un 15% de Ataque en la fase 1 y un 125% en la fase 2."
         },
         {
-          "en": "Any action triggers class bonuses, even outside a hero's turn. With {AS/Counterattack} equipped, each counterattack from a {C/Defender} heals the team, one from a {C/Ranger} grants {B/BT_BARRIER}, and one from a {C/Healer} reduces Venion's Weakness Gauge. {P/Core Fusion Veronica}, {P/Lyla} and {P/Monad Eva} can also trigger theirs with their S2.",
-          "jp": "クラスボーナスは、自分のターン以外の行動でも発動します。{AS/Counterattack}を付けると、反撃のたびに{C/Defender}は味方全体を回復し、{C/Ranger}は{B/BT_BARRIER}を付与し、{C/Healer}はベニオンのWGを減らします。{P/Core Fusion Veronica}、{P/Lyla}、{P/Monad Eva}はS2でも発動できます。",
-          "kr": "클래스 보너스는 자신의 턴이 아니어도 행동하면 발동합니다. {AS/Counterattack}를 장착하면 반격할 때마다 {C/Defender}은 아군 전체를 회복하고, {C/Ranger}은 {B/BT_BARRIER}를 부여하며, {C/Healer}은 베니온의 WG를 감소시킵니다. {P/Core Fusion Veronica}, {P/Lyla}, {P/Monad Eva}는 S2로도 발동할 수 있습니다.",
-          "zh": "任何行动都会触发职业加成，即使不在自身回合。装备{AS/Counterattack}后，{C/Defender}每次反击会治疗全队，{C/Ranger}会赋予{B/BT_BARRIER}，{C/Healer}会降低贝尼翁的WG。{P/Core Fusion Veronica}、{P/Lyla}和{P/Monad Eva}也能通过S2触发。",
-          "fr": "Toute action déclenche les bonus de classe, même hors du tour du héros. Avec {AS/Counterattack} équipé, chaque contre-attaque d'un {C/Defender} soigne l'équipe, celle d'un {C/Ranger} applique {B/BT_BARRIER} et celle d'un {C/Healer} réduit la jauge de faiblesse de Venion. {P/Core Fusion Veronica}, {P/Lyla} et {P/Monad Eva} peuvent aussi déclencher le leur avec leur S2.",
-          "es": "Cualquier acción activa las bonificaciones de clase, incluso fuera del turno del héroe. Con {AS/Counterattack} equipado, cada contraataque de un {C/Defender} cura al equipo, el de un {C/Ranger} otorga {B/BT_BARRIER} y el de un {C/Healer} reduce el indicador de debilidad de Venion. {P/Core Fusion Veronica}, {P/Lyla} y {P/Monad Eva} también pueden activar la suya con su S2."
+          "en": "Any action triggers class bonuses, even outside a hero's turn. {AS/Counterattack} is an option: each counterattack from a {C/Defender} heals the team, one from a {C/Ranger} grants {B/BT_BARRIER}, and one from a {C/Healer} reduces Venion's Weakness Gauge. {P/Core Fusion Veronica}, {P/Lyla} and {P/Monad Eva} can also trigger theirs with their S2.",
+          "jp": "クラスボーナスは、自分のターン以外の行動でも発動します。{AS/Counterattack}も選択肢の1つで、反撃のたびに{C/Defender}は味方全体を回復し、{C/Ranger}は{B/BT_BARRIER}を付与し、{C/Healer}はベニオンのWGを減らします。{P/Core Fusion Veronica}、{P/Lyla}、{P/Monad Eva}はS2でも発動できます。",
+          "kr": "클래스 보너스는 자신의 턴이 아니어도 행동하면 발동합니다. {AS/Counterattack}도 선택지 중 하나로, 반격할 때마다 {C/Defender}은 아군 전체를 회복하고, {C/Ranger}은 {B/BT_BARRIER}를 부여하며, {C/Healer}은 베니온의 WG를 감소시킵니다. {P/Core Fusion Veronica}, {P/Lyla}, {P/Monad Eva}는 S2로도 발동할 수 있습니다.",
+          "zh": "任何行动都会触发职业加成，即使不在自身回合。{AS/Counterattack}也是一种选择：{C/Defender}每次反击会治疗全队，{C/Ranger}会赋予{B/BT_BARRIER}，{C/Healer}会降低贝尼翁的WG。{P/Core Fusion Veronica}、{P/Lyla}和{P/Monad Eva}也能通过S2触发。",
+          "fr": "Toute action déclenche les bonus de classe, même hors du tour du héros. {AS/Counterattack} est une option : chaque contre-attaque d'un {C/Defender} soigne l'équipe, celle d'un {C/Ranger} applique {B/BT_BARRIER} et celle d'un {C/Healer} réduit la jauge de faiblesse de Venion. {P/Core Fusion Veronica}, {P/Lyla} et {P/Monad Eva} peuvent aussi déclencher le leur avec leur S2.",
+          "es": "Cualquier acción activa las bonificaciones de clase, incluso fuera del turno del héroe. {AS/Counterattack} es una opción: cada contraataque de un {C/Defender} cura al equipo, el de un {C/Ranger} otorga {B/BT_BARRIER} y el de un {C/Healer} reduce el indicador de debilidad de Venion. {P/Core Fusion Veronica}, {P/Lyla} y {P/Monad Eva} también pueden activar la suya con su S2."
         },
         {
           "en": "Your team's Speed is 0, and Extra Skills and Extra Turns are disabled for the whole battle. Counterattacks still work.",
@@ -67,28 +83,28 @@
           "es": "{D/BT_FIXED_DAMAGE} tiene un límite de 50.000 en una Cadena de Habilidades y de 20.000 fuera de ella. Úsalo en tu cadena solo si aumenta el daño total."
         },
         {
-          "en": "Each {C/Healer} action removes 2 Weakness Gauge in phase 1 and 3 in phase 2, while Dual Attacks and Skill Chains remove none. Several {C/Healer} in your second team is a viable way to break Venion.",
-          "jp": "{C/Healer}は行動するたびにWGをフェーズ1で2、フェーズ2で3減らします。連携とチェーンスキルではWGを減らせません。第2チームに複数の{C/Healer}を入れるのも、ブレイクを狙う有効な選択肢です。",
-          "kr": "{C/Healer}은 행동할 때마다 WG를 1페이즈 2, 2페이즈 3 감소시킵니다. 협공과 스킬 체인으로는 WG가 줄지 않습니다. 두 번째 팀에 {C/Healer}을 여러 명 넣는 것도 브레이크를 노리는 좋은 방법입니다.",
-          "zh": "{C/Healer}每次行动可在第1阶段降低2点WG，第2阶段降低3点WG，而夹攻与连携技能无法降低WG。在第二队中放入多名{C/Healer}是击破贝尼翁的可行选择。",
-          "fr": "Chaque action d'un {C/Healer} retire 2 de jauge de faiblesse en phase 1 et 3 en phase 2, alors que les attaques doubles et les chaînes de compétences n'en retirent pas. Plusieurs {C/Healer} dans la seconde équipe sont une option viable pour briser Venion.",
-          "es": "Cada acción de un {C/Healer} quita 2 del indicador de debilidad en la fase 1 y 3 en la fase 2, mientras que los Ataques Duales y las Cadenas de Habilidades no quitan nada. Llevar varios {C/Healer} en el segundo equipo es una opción viable para lograr la Ruptura."
+          "en": "Each {C/Healer} action removes 2 Weakness Gauge in phase 1 and 3 in phase 2, while Dual Attacks and Skill Chains remove none.",
+          "jp": "{C/Healer}は行動するたびにWGをフェーズ1で2、フェーズ2で3減らします。連携とチェーンスキルではWGを減らせません。",
+          "kr": "{C/Healer}은 행동할 때마다 WG를 1페이즈 2, 2페이즈 3 감소시킵니다. 협공과 스킬 체인으로는 WG가 줄지 않습니다.",
+          "zh": "{C/Healer}每次行动可在第1阶段降低2点WG，第2阶段降低3点WG，而夹攻与连携技能无法降低WG。",
+          "fr": "Chaque action d'un {C/Healer} retire 2 de jauge de faiblesse en phase 1 et 3 en phase 2, alors que les attaques doubles et les chaînes de compétences n'en retirent pas.",
+          "es": "Cada acción de un {C/Healer} quita 2 del indicador de debilidad en la fase 1 y 3 en la fase 2, mientras que los Ataques Duales y las Cadenas de Habilidades no quitan nada."
         },
         {
-          "en": "Supporters do not fight, but their Combat Power adds damage on each Break. A {C/Healer} in slot 2, 3 or 4 counts for 1.8 times its Combat Power.",
-          "jp": "サポートは戦闘に参加しませんが、ブレイクのたびに戦闘力に応じたダメージを与えます。2、3、4番目の枠の{C/Healer}は戦闘力が1.8倍で計算されます。",
-          "kr": "서포터는 전투에 참여하지 않지만, 브레이크할 때마다 전투력에 따라 피해를 줍니다. 2, 3, 4번 슬롯의 {C/Healer}은 전투력이 1.8배로 계산됩니다.",
-          "zh": "辅助不参与战斗，但每次力竭时会根据其战斗力造成伤害。位于2、3、4号位的{C/Healer}战斗力按1.8倍计算。",
-          "fr": "Les Supporters ne combattent pas, mais leur puissance de combat ajoute des dégâts à chaque Break. Un {C/Healer} en place 2, 3 ou 4 compte pour 1,8 fois sa puissance de combat.",
-          "es": "Los Apoyos no combaten, pero su Poder de Combate añade daño en cada Ruptura. Un {C/Healer} en la posición 2, 3 o 4 cuenta como 1,8 veces su Poder de Combate."
+          "en": "Supporters do not fight, but their Combat Power adds damage on each Break. A {C/Healer} in slot 2, 3 or 4 counts for 1.8 times its Combat Power. Another hero is only better there if its Combat Power is more than 1.8 times the {C/Healer}'s. Slot 1 has no bonus: use your strongest remaining hero. Equip them all.",
+          "jp": "サポートは戦闘に参加しませんが、ブレイクのたびに戦闘力に応じたダメージを与えます。2、3、4番目の枠の{C/Healer}は戦闘力が1.8倍で計算されます。他のヒーローを置くなら、戦闘力が{C/Healer}の1.8倍を超える場合だけにしましょう。1番目の枠にはボーナスがないので、残ったヒーローの中で戦闘力が最も高い者を置きます。全員に装備を付けましょう。",
+          "kr": "서포터는 전투에 참여하지 않지만, 브레이크할 때마다 전투력에 따라 피해를 줍니다. 2, 3, 4번 슬롯의 {C/Healer}은 전투력이 1.8배로 계산됩니다. 다른 영웅은 전투력이 {C/Healer}의 1.8배를 넘을 때만 더 좋습니다. 1번 슬롯에는 보너스가 없으므로 남은 영웅 중 전투력이 가장 높은 영웅을 넣으세요. 모두에게 장비를 장착하세요.",
+          "zh": "辅助不参与战斗，但每次力竭时会根据其战斗力造成伤害。位于2、3、4号位的{C/Healer}战斗力按1.8倍计算。其他角色的战斗力超过{C/Healer}的1.8倍时才更合适。1号位没有加成，请放入剩余角色中战斗力最高的一名。别忘了为所有辅助穿上装备。",
+          "fr": "Les Supporters ne combattent pas, mais leur puissance de combat ajoute des dégâts à chaque Break. Un {C/Healer} en place 2, 3 ou 4 compte pour 1,8 fois sa puissance de combat. Un autre héros n'y vaut mieux que si sa puissance de combat dépasse 1,8 fois celle du {C/Healer}. La place 1 n'a pas de bonus : mettez-y votre héros restant le plus puissant. Équipez-les tous.",
+          "es": "Los Apoyos no combaten, pero su Poder de Combate añade daño en cada Ruptura. Un {C/Healer} en la posición 2, 3 o 4 cuenta como 1,8 veces su Poder de Combate. Otro héroe solo es mejor ahí si su Poder de Combate supera 1,8 veces el del {C/Healer}. La posición 1 no tiene bonificación: pon a tu héroe restante con más Poder de Combate. Equípalos a todos."
         },
         {
-          "en": "Favor a Reactor with increased damage against {E/Dark}, since phase 2 Venion is {E/Dark}. For Modules, {C/Mage} heroes with AoE skills benefit from the AoE damage bonus, which also fits phase 2.",
-          "jp": "フェーズ2のベニオンは{E/Dark}なので、{E/Dark}へのダメージが増加するリアクターがおすすめです。モジュールは、全体攻撃を持つ{C/Mage}なら全体攻撃ダメージ増加が有効で、フェーズ2にも合います。",
-          "kr": "2페이즈 베니온은 {E/Dark}이므로 {E/Dark} 대상 피해가 증가하는 리액터를 추천합니다. 모듈은 광역 스킬을 가진 {C/Mage}이라면 광역 피해 증가가 좋으며, 2페이즈에도 잘 맞습니다.",
-          "zh": "第2阶段的贝尼翁为{E/Dark}，因此推荐对{E/Dark}伤害提升的反应器。模块方面，拥有群攻技能的{C/Mage}适合群攻伤害提升，同样契合第2阶段。",
-          "fr": "Préférez un Réacteur avec des dégâts augmentés contre {E/Dark}, car Venion est {E/Dark} en phase 2. Côté Modules, les {C/Mage} à compétences de zone profitent du bonus de dégâts de zone, adapté lui aussi à la phase 2.",
-          "es": "Prioriza un Reactor con más daño contra {E/Dark}, ya que Venion es {E/Dark} en la fase 2. En cuanto a los Módulos, los {C/Mage} con habilidades de área aprovechan el bono de daño de área, que también encaja con la fase 2."
+          "en": "For Modules, take ultimate damage on {C/Striker} heroes. On {C/Mage} heroes, take AoE or single-target damage depending on their attacks. For Reactors, increased damage against {E/Dark} is a good line, since phase 2 Venion is {E/Dark}.",
+          "jp": "モジュールは、{C/Striker}なら必殺スキルのダメージ、{C/Mage}なら攻撃に合わせて全体攻撃か単体攻撃のダメージがおすすめです。フェーズ2のベニオンは{E/Dark}なので、リアクターは{E/Dark}へのダメージ増加が有効です。",
+          "kr": "모듈은 {C/Striker}이라면 필살기 피해, {C/Mage}이라면 공격 방식에 따라 광역 또는 단일 대상 피해를 추천합니다. 2페이즈 베니온은 {E/Dark}이므로 리액터는 {E/Dark} 대상 피해 증가가 좋습니다.",
+          "zh": "模块方面，{C/Striker}推荐必杀技伤害，{C/Mage}则根据其攻击方式选择群攻或单体伤害。第2阶段的贝尼翁为{E/Dark}，因此反应器适合选择对{E/Dark}伤害提升。",
+          "fr": "Côté Modules, prenez les dégâts d'ultime sur les {C/Striker}, et les dégâts de zone ou sur cible unique sur les {C/Mage}, selon leurs attaques. Côté Réacteurs, les dégâts augmentés contre {E/Dark} sont une bonne ligne, car Venion est {E/Dark} en phase 2.",
+          "es": "En los Módulos, elige daño de definitiva para los {C/Striker}, y daño de área o a un solo objetivo para los {C/Mage}, según sus ataques. En los Reactores, el daño aumentado contra {E/Dark} es una buena opción, ya que Venion es {E/Dark} en la fase 2."
         }
       ]
     },

@@ -2,42 +2,43 @@
   "sections": [
     {
       "title": {
-        "en": "Main Team: Light and Dark",
-        "jp": "メインチーム：光・闇属性",
-        "kr": "주력 팀: 명·암속성",
-        "zh": "主队：光与暗属性",
-        "fr": "Équipe principale : Lumière et Ténèbres",
-        "es": "Equipo principal: Luz y Oscuridad"
+        "en": "Team: Fire, Water and Earth",
+        "jp": "チーム：火・水・地属性",
+        "kr": "팀: 화·수·지속성",
+        "zh": "队伍：火、水、土属性",
+        "fr": "Équipe Feu, Eau et Terre",
+        "es": "Equipo: Fuego, Agua y Tierra"
       },
       "slots": [
-        ["Gnosis Dahlia", "Regina"],
-        ["Drakhan", "Demiurge Lambda", "Demiurge Stella", "Demiurge Astei"],
-        ["Demiurge Luna", "Maxwell", "Demiurge Astei"],
+        ["Midnight Rush Skadi", "Caren", "Kanon"],
+        ["Santa Sweetheart Luna", "Resonance Rin", "Caren", "Kanon"],
+        ["Holy Night's Blessing Dianne", "Tamara"],
         [
-          "Monad Eva",
-          "Demiurge Drakhan",
-          "Drakhan",
-          "Demiurge Stella",
-          "Demiurge Astei",
-          "Demiurge Luna",
-          "Maxwell"
+          "Aisla",
+          "Titia",
+          "Resonance Rin",
+          "Kitsune of Eternity Tamamo-no-Mae",
+          "Core Fusion Veronica",
+          "Resonance Hanbyul Lee",
+          "Lyla",
+          "Mene"
         ]
       ]
     },
     {
       "title": {
-        "en": "Relay Team: Fire, Water and Earth",
-        "jp": "交代チーム：火・水・地属性",
-        "kr": "교대 팀: 화·수·지속성",
-        "zh": "替换队：火、水、土属性",
-        "fr": "Équipe de relais : Feu, Eau et Terre",
-        "es": "Equipo de relevo: Fuego, Agua y Tierra"
+        "en": "Team: Light and Dark",
+        "jp": "チーム：光・闇属性",
+        "kr": "팀: 명·암속성",
+        "zh": "队伍：光与暗属性",
+        "fr": "Équipe Lumière et Ténèbres",
+        "es": "Equipo: Luz y Oscuridad"
       },
       "slots": [
-        ["Tamara", "Kitsune of Eternity Tamamo-no-Mae"],
-        ["Core Fusion Veronica", "Mene"],
-        ["Caren", "Kanon", "Santa Sweetheart Luna"],
-        ["Lyla", "Mene", "Resonance Hanbyul Lee"]
+        ["Demiurge Lambda", "Drakhan", "Demiurge Stella"],
+        ["Demiurge Luna", "Maxwell", "Demiurge Astei"],
+        ["Gnosis Dahlia", "Regina"],
+        ["Demiurge Saeran", "Monad Eva", "Demiurge Drakhan"]
       ]
     }
   ]

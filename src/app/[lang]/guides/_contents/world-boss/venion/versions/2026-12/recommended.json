@@ -2,103 +2,91 @@
   "sections": [
     {
       "title": {
-        "en": "Main Team: Light and Dark",
-        "jp": "メインチーム：光・闇属性",
-        "kr": "주력 팀: 명·암속성",
-        "zh": "主队：光与暗属性",
-        "fr": "Équipe principale : Lumière et Ténèbres",
-        "es": "Equipo principal: Luz y Oscuridad"
+        "en": "Team: Fire, Water and Earth",
+        "jp": "チーム：火・水・地属性",
+        "kr": "팀: 화·수·지속성",
+        "zh": "队伍：火、水、土属性",
+        "fr": "Équipe Feu, Eau et Terre",
+        "es": "Equipo: Fuego, Agua y Tierra"
       },
       "groups": [
         {
-          "characters": ["Gnosis Dahlia"],
+          "characters": ["Midnight Rush Skadi"],
           "reason": {
-            "en": "Since the boss has 100% Critical Hit Chance, place her in the leftmost position and she'll counter every time. Her ultimate also ignores all of the boss's Defense.",
-            "jp": "ボスは会心率100%のため、最左に配置すれば毎回反撃が発動します。必殺スキルはボスの防御力もすべて無視します。",
-            "kr": "보스의 치명 확률이 100%이므로 맨 왼쪽에 배치하면 매번 반격이 발동합니다. 필살기는 보스의 방어력도 모두 무시합니다.",
-            "zh": "由于首领拥有100%暴击率，将其放在最左边每次都会触发反击。她的必杀技还会无视首领的全部防御力。",
-            "fr": "Comme le boss a 100 % de chances de coup critique, placez-la tout à gauche et elle contre-attaquera à chaque fois. Son ultime ignore aussi toute la Défense du boss.",
-            "es": "Como el jefe tiene un 100% de Tasa CRIT, colócala en la posición más a la izquierda y contraatacará siempre. Su definitiva también ignora toda la Defensa del jefe."
+            "en": "{C/Striker} whose damage scales with her Max Health, so she hits hard and holds the first slot well. Her ultimate deals more damage to bosses, and her S2 lets her counterattack.",
+            "jp": "最大HPが高いほどダメージが増加する{C/Striker}。高火力と耐久を両立し、1番目の枠に適しています。必殺スキルはボスへのダメージが増加し、S2で自分に反撃を付与します。",
+            "kr": "최대 체력에 비례해 피해가 증가하는 {C/Striker}. 강한 피해와 생존력을 함께 갖춰 1번 자리에 잘 맞습니다. 필살기는 보스에게 더 큰 피해를 주고, S2로 자신에게 반격을 부여합니다.",
+            "zh": "伤害随最大生命值提升的{C/Striker}，输出高且耐久，适合放在1号位。必杀技对首领伤害更高，S2可为自身赋予反击。",
+            "fr": "{C/Striker} dont les dégâts dépendent de ses PV max : elle frappe fort et tient bien en première place. Son ultime inflige plus de dégâts aux boss, et son S2 lui permet de contre-attaquer.",
+            "es": "{C/Striker} cuyo daño escala con su Vida máxima, así que pega fuerte y aguanta bien en la primera posición. Su definitiva inflige más daño a los jefes y su S2 le permite contraatacar."
           }
         },
         {
-          "characters": ["Regina"],
+          "characters": ["Santa Sweetheart Luna"],
           "reason": {
-            "en": "A nice alternative to {P/Gnosis Dahlia}.",
-            "jp": "{P/Gnosis Dahlia}の代替として優秀。",
-            "kr": "{P/Gnosis Dahlia}의 좋은 대안.",
-            "zh": "{P/Gnosis Dahlia}的优秀替代。",
-            "fr": "Une bonne alternative à {P/Gnosis Dahlia}.",
-            "es": "Una buena alternativa a {P/Gnosis Dahlia}."
+            "en": "{C/Striker} whose ultimate gets stronger with each use, up to 4 times. Her S2 is an AoE attack, which deals more damage in phase 2.",
+            "jp": "使うたびに必殺スキルが強くなる{C/Striker}（最大4回）。S2は全体攻撃で、フェーズ2ではダメージが増加します。",
+            "kr": "필살기를 사용할수록 강해지는(최대 4회 중첩) {C/Striker}. S2는 광역 공격으로, 2페이즈에서 피해가 증가합니다.",
+            "zh": "必杀技越用越强的{C/Striker}（最多叠加4次）。S2为群攻，在第2阶段伤害更高。",
+            "fr": "{C/Striker} dont l'ultime devient plus fort à chaque utilisation, jusqu'à 4 fois. Son S2 est une attaque de zone, qui inflige plus de dégâts en phase 2.",
+            "es": "{C/Striker} cuya definitiva se hace más fuerte con cada uso, hasta 4 veces. Su S2 es un ataque de área, que inflige más daño en la fase 2."
           }
         },
         {
-          "characters": ["Drakhan"],
+          "characters": ["Holy Night's Blessing Dianne"],
           "reason": {
-            "en": "Her Exclusive Equipment increases her Priority by 35% when she attacks a target with a debuff, Dual Attacks and Skill Chains included. Keep a debuff on the boss so she can act more often.",
-            "jp": "専用装備により、デバフのある対象を攻撃すると行動ゲージが35%増加します（連携とチェーンスキルを含む）。ボスにデバフを維持すれば行動回数が増えます。",
-            "kr": "전용장비 효과로 디버프가 있는 대상을 공격하면 행동 게이지가 35% 증가합니다(협공과 스킬 체인 포함). 보스에게 디버프를 유지하면 더 자주 행동할 수 있습니다.",
-            "zh": "专属装备使她攻击带有减益的目标时行动值提升35%（包括夹攻与连携技能）。让首领保持减益，她就能更频繁地行动。",
-            "fr": "Son équipement exclusif augmente sa Priorité de 35 % quand elle attaque une cible qui a un debuff, attaques doubles et chaînes de compétences comprises. Gardez un debuff sur le boss pour qu'elle joue plus souvent.",
-            "es": "Su equipo exclusivo aumenta su Prioridad un 35% al atacar a un objetivo con una desventaja, incluidos los Ataques Duales y las Cadenas de Habilidades. Mantén una desventaja en el jefe para que actúe más a menudo."
+            "en": "Her ultimate is an AoE attack that shares her buffs with the whole team. As a {C/Ranger}, she also grants {B/BT_BARRIER} to the team with each action.",
+            "jp": "必殺スキルは全体攻撃で、自分の強化効果を味方全体に分け与えます。{C/Ranger}なので、行動するたびに味方全体へ{B/BT_BARRIER}も付与します。",
+            "kr": "필살기는 광역 공격이며, 자신의 강화 효과를 아군 전체에게 나눠 줍니다. {C/Ranger}이므로 행동할 때마다 아군 전체에 {B/BT_BARRIER}도 부여합니다.",
+            "zh": "必杀技为群攻，并将自身的强化效果分享给全队。作为{C/Ranger}，她每次行动还会为全队赋予{B/BT_BARRIER}。",
+            "fr": "Son ultime est une attaque de zone qui partage ses buffs avec toute l'équipe. En tant que {C/Ranger}, elle applique aussi {B/BT_BARRIER} à l'équipe à chaque action.",
+            "es": "Su definitiva es un ataque de área que comparte sus bonos con todo el equipo. Como {C/Ranger}, también otorga {B/BT_BARRIER} al equipo con cada acción."
           }
         },
         {
-          "characters": ["Demiurge Lambda"],
+          "characters": ["Aisla"],
           "reason": {
-            "en": "{C/Striker} with AoE attacks, which deal more damage in phase 2. She also strikes back whenever she is hit by an AoE attack.",
-            "jp": "全体攻撃を持つ{C/Striker}で、フェーズ2では全体攻撃のダメージが増加します。全体攻撃を受けると反撃も行います。",
-            "kr": "광역 공격을 가진 {C/Striker}으로, 2페이즈에서 광역 공격 피해가 증가합니다. 광역 공격을 받으면 반격도 합니다.",
-            "zh": "拥有群攻的{C/Striker}，群攻在第2阶段伤害更高。受到群攻时还会进行反击。",
-            "fr": "{C/Striker} à attaques de zone, qui infligent plus de dégâts en phase 2. Elle riposte aussi chaque fois qu'elle subit une attaque de zone.",
-            "es": "{C/Striker} con ataques de área, que infligen más daño en la fase 2. También responde cada vez que recibe un ataque de área."
+            "en": "Her S2 reduces the damage taken by all allies by 15%, up to 4 times, and lets them counterattack. As a {C/Defender}, she also heals the team with each action.",
+            "jp": "S2で味方全体の受けるダメージを15%減少させ（最大4回）、反撃も付与します。{C/Defender}なので、行動するたびに味方全体を回復します。",
+            "kr": "S2로 아군 전체의 받는 피해를 15% 감소시키고(최대 4회 중첩) 반격도 부여합니다. {C/Defender}이므로 행동할 때마다 아군 전체를 회복합니다.",
+            "zh": "S2使全体友军受到的伤害减少15%（最多叠加4次），并赋予反击。作为{C/Defender}，她每次行动还会治疗全队。",
+            "fr": "Son S2 réduit de 15 % les dégâts subis par tous les alliés, jusqu'à 4 fois, et leur permet de contre-attaquer. En tant que {C/Defender}, elle soigne aussi l'équipe à chaque action.",
+            "es": "Su S2 reduce un 15% el daño recibido por todos los aliados, hasta 4 veces, y les permite contraatacar. Como {C/Defender}, también cura al equipo con cada acción."
           }
         },
         {
-          "characters": ["Demiurge Luna"],
+          "characters": ["Titia"],
           "reason": {
-            "en": "High damage and AP gain chain bonus, allowing more burst and more chain points.",
-            "jp": "高ダメージとAPゲインチェーンボーナスで、バーストとチェーンポイントを増加。",
-            "kr": "높은 데미지와 AP 획득 체인 보너스로 더 많은 버스트와 체인 포인트 획득.",
-            "zh": "高伤害和AP获取连携奖励，带来更多爆发和连携点数。",
-            "fr": "Forts dégâts et bonus de chain en gain d'AP, permettant plus de burst et plus de chain points.",
-            "es": "Alto daño y bono de cadena de ganancia de AP, permitiendo más burst y más puntos de cadena."
+            "en": "{C/Mage} who increases the Penetration of all allies with her S2. Her ultimate lowers the boss's Damage Reduction by 15%, up to 5 times.",
+            "jp": "S2で味方全体の貫通力を上げる{C/Mage}。必殺スキルはボスの被ダメージ軽減率を15%下げます（最大5回）。",
+            "kr": "S2로 아군 전체의 관통력을 높이는 {C/Mage}. 필살기는 보스의 받는 피해 감소를 15% 낮춥니다(최대 5회 중첩).",
+            "zh": "以S2提升全体友军穿透力的{C/Mage}。必杀技使首领的减伤率降低15%，最多叠加5次。",
+            "fr": "{C/Mage} qui augmente la Pénétration de tous les alliés avec son S2. Son ultime baisse de 15 % la réduction de dégâts du boss, jusqu'à 5 fois.",
+            "es": "{C/Mage} que aumenta la Penetración de todos los aliados con su S2. Su definitiva reduce un 15% la Reducción de Daño del jefe, hasta 5 veces."
           }
         },
         {
-          "characters": ["Monad Eva"],
+          "characters": ["Resonance Rin"],
           "reason": {
-            "en": "Strong as always. She can be put in first position if you don't have {P/Gnosis Dahlia} or {P/Regina}.",
-            "jp": "相変わらず強力。{P/Gnosis Dahlia}や{P/Regina}がいない場合は最左に配置可能。",
-            "kr": "여전히 강력함. {P/Gnosis Dahlia}나 {P/Regina}가 없다면 맨 왼쪽에 배치 가능.",
-            "zh": "一如既往地强力。如果没有{P/Gnosis Dahlia}或{P/Regina}，可以放在最左边。",
-            "fr": "Solide comme toujours. Elle peut être placée en première position si vous n'avez pas {P/Gnosis Dahlia} ou {P/Regina}.",
-            "es": "Fuerte como siempre. Se puede colocar en primera posición si no tienes a {P/Gnosis Dahlia} o {P/Regina}."
+            "en": "{C/Striker} with AoE attacks. Her S1 increases the Critical Damage of all allies by 20%, up to 3 times.",
+            "jp": "全体攻撃を持つ{C/Striker}。S1で味方全体の会心ダメージを20%増加させます（最大3回）。",
+            "kr": "광역 공격을 가진 {C/Striker}. S1로 아군 전체의 치명 피해를 20% 증가시킵니다(최대 3회 중첩).",
+            "zh": "拥有群攻的{C/Striker}。S1使全体友军的暴击伤害提升20%，最多叠加3次。",
+            "fr": "{C/Striker} à attaques de zone. Son S1 augmente de 20 % les dégâts critiques de tous les alliés, jusqu'à 3 fois.",
+            "es": "{C/Striker} con ataques de área. Su S1 aumenta un 20% el Daño Crítico de todos los aliados, hasta 3 veces."
           }
         },
         {
-          "characters": ["Demiurge Drakhan"],
+          "characters": ["Kitsune of Eternity Tamamo-no-Mae"],
           "reason": {
-            "en": "Alternative to {P/Monad Eva}. Her {B/BT_BARRIER} buff and the {C/Defender} bonus from {B/COURAGE_AGAINST_DESPAIR} provide survivability (even more when paired with a {AS/Counterattack} set). Also provides a {B/BT_STAT|ST_PIERCE_POWER_RATE} buff.",
-            "jp": "{P/Monad Eva}の代替。{B/BT_BARRIER}バフと{B/COURAGE_AGAINST_DESPAIR}の{C/Defender}ボーナスで生存性を向上（{AS/Counterattack}セットと組み合わせるとさらに効果的）。{B/BT_STAT|ST_PIERCE_POWER_RATE}バフも付与。",
-            "kr": "{P/Monad Eva}의 대안. {B/BT_BARRIER} 버프와 {B/COURAGE_AGAINST_DESPAIR}의 {C/Defender} 보너스로 생존력 제공({AS/Counterattack} 세트와 함께 사용 시 더욱 효과적). {B/BT_STAT|ST_PIERCE_POWER_RATE} 버프도 제공.",
-            "zh": "{P/Monad Eva}的替代。她的{B/BT_BARRIER}增益和{B/COURAGE_AGAINST_DESPAIR}的{C/Defender}奖励提供生存能力（与{AS/Counterattack}套装搭配效果更佳）。还提供{B/BT_STAT|ST_PIERCE_POWER_RATE}增益。",
-            "fr": "Alternative à {P/Monad Eva}. Son buff {B/BT_BARRIER} et le bonus {C/Defender} de {B/COURAGE_AGAINST_DESPAIR} apportent de la survie (encore plus avec un set {AS/Counterattack}). Fournit aussi un buff {B/BT_STAT|ST_PIERCE_POWER_RATE}.",
-            "es": "Alternativa a {P/Monad Eva}. Su bono {B/BT_BARRIER} y el bono de {C/Defender} de {B/COURAGE_AGAINST_DESPAIR} proporcionan supervivencia (aún más si se combinan con un set {AS/Counterattack}). También otorga un bono de {B/BT_STAT|ST_PIERCE_POWER_RATE}."
+            "en": "{C/Mage} with AoE attacks, which deal more damage in phase 2. Her Heavy Strikes ignore 30% of a boss's Defense.",
+            "jp": "全体攻撃を持つ{C/Mage}で、フェーズ2では全体攻撃のダメージが増加します。強撃はボスの防御力を30%無視します。",
+            "kr": "광역 공격을 가진 {C/Mage}으로, 2페이즈에서 광역 공격 피해가 증가합니다. 강격은 보스의 방어력을 30% 무시합니다.",
+            "zh": "拥有群攻的{C/Mage}，群攻在第2阶段伤害更高。强击无视首领30%的防御力。",
+            "fr": "{C/Mage} à attaques de zone, qui infligent plus de dégâts en phase 2. Ses frappes lourdes ignorent 30 % de la Défense d'un boss.",
+            "es": "{C/Mage} con ataques de área, que infligen más daño en la fase 2. Sus Golpes Pesados ignoran el 30% de la Defensa de un jefe."
           }
-        }
-      ]
-    },
-    {
-      "title": {
-        "en": "Relay Team: Fire, Water and Earth",
-        "jp": "交代チーム：火・水・地属性",
-        "kr": "교대 팀: 화·수·지속성",
-        "zh": "替换队：火、水、土属性",
-        "fr": "Équipe de relais : Feu, Eau et Terre",
-        "es": "Equipo de relevo: Fuego, Agua y Tierra"
-      },
-      "groups": [
+        },
         {
           "characters": ["Caren"],
           "reason": {
@@ -122,17 +110,6 @@
           }
         },
         {
-          "characters": ["Santa Sweetheart Luna"],
-          "reason": {
-            "en": "{C/Striker} whose ultimate gets stronger with each use, up to 4 times. Her S2 is an AoE attack, which deals more damage in phase 2.",
-            "jp": "使うたびに必殺スキルが強くなる{C/Striker}（最大4回）。S2は全体攻撃で、フェーズ2ではダメージが増加します。",
-            "kr": "필살기를 사용할수록 강해지는(최대 4회 중첩) {C/Striker}. S2는 광역 공격으로, 2페이즈에서 피해가 증가합니다.",
-            "zh": "必杀技越用越强的{C/Striker}（最多叠加4次）。S2为群攻，在第2阶段伤害更高。",
-            "fr": "{C/Striker} dont l'ultime devient plus fort à chaque utilisation, jusqu'à 4 fois. Son S2 est une attaque de zone, qui inflige plus de dégâts en phase 2.",
-            "es": "{C/Striker} cuya definitiva se hace más fuerte con cada uso, hasta 4 veces. Su S2 es un ataque de área, que inflige más daño en la fase 2."
-          }
-        },
-        {
           "characters": ["Core Fusion Veronica"],
           "reason": {
             "en": "Increases the Defense of all allies, and allies with {B/BT_STAT|ST_DEF} deal more damage. This also boosts {P/Caren}, whose damage scales with Defense.",
@@ -152,17 +129,6 @@
             "zh": "连携奖励施加{D/BT_MARKING}，2回合内伤害提升。",
             "fr": "Son bonus de chain vous donnera plus de dégâts pendant 2 tours grâce à {D/BT_MARKING}.",
             "es": "Su bono de cadena te dará más daño durante 2 turnos gracias a {D/BT_MARKING}."
-          }
-        },
-        {
-          "characters": ["Kitsune of Eternity Tamamo-no-Mae"],
-          "reason": {
-            "en": "{C/Mage} with AoE attacks, which deal more damage in phase 2. Her Heavy Strikes ignore 30% of a boss's Defense.",
-            "jp": "全体攻撃を持つ{C/Mage}で、フェーズ2では全体攻撃のダメージが増加します。強撃はボスの防御力を30%無視します。",
-            "kr": "광역 공격을 가진 {C/Mage}으로, 2페이즈에서 광역 공격 피해가 증가합니다. 강격은 보스의 방어력을 30% 무시합니다.",
-            "zh": "拥有群攻的{C/Mage}，群攻在第2阶段伤害更高。强击无视首领30%的防御力。",
-            "fr": "{C/Mage} à attaques de zone, qui infligent plus de dégâts en phase 2. Ses frappes lourdes ignorent 30 % de la Défense d'un boss.",
-            "es": "{C/Mage} con ataques de área, que infligen más daño en la fase 2. Sus Golpes Pesados ignoran el 30% de la Defensa de un jefe."
           }
         },
         {
@@ -196,6 +162,106 @@
             "zh": "使全体友军造成的伤害提升50%。无法与{P/Ryu Lion}同时编队。",
             "fr": "Augmente de 50 % les dégâts de tous les alliés. Ne peut pas être utilisée avec {P/Ryu Lion}.",
             "es": "Aumenta un 50% el daño de todos los aliados. No se puede usar junto con {P/Ryu Lion}."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Team: Light and Dark",
+        "jp": "チーム：光・闇属性",
+        "kr": "팀: 명·암속성",
+        "zh": "队伍：光与暗属性",
+        "fr": "Équipe Lumière et Ténèbres",
+        "es": "Equipo: Luz y Oscuridad"
+      },
+      "groups": [
+        {
+          "characters": ["Demiurge Lambda"],
+          "reason": {
+            "en": "{C/Striker} with AoE attacks, which deal more damage in phase 2. She also strikes back whenever she is hit by an AoE attack.",
+            "jp": "全体攻撃を持つ{C/Striker}で、フェーズ2では全体攻撃のダメージが増加します。全体攻撃を受けると反撃も行います。",
+            "kr": "광역 공격을 가진 {C/Striker}으로, 2페이즈에서 광역 공격 피해가 증가합니다. 광역 공격을 받으면 반격도 합니다.",
+            "zh": "拥有群攻的{C/Striker}，群攻在第2阶段伤害更高。受到群攻时还会进行反击。",
+            "fr": "{C/Striker} à attaques de zone, qui infligent plus de dégâts en phase 2. Elle riposte aussi chaque fois qu'elle subit une attaque de zone.",
+            "es": "{C/Striker} con ataques de área, que infligen más daño en la fase 2. También responde cada vez que recibe un ataque de área."
+          }
+        },
+        {
+          "characters": ["Demiurge Luna"],
+          "reason": {
+            "en": "High damage and AP gain chain bonus, allowing more burst and more chain points.",
+            "jp": "高ダメージとAPゲインチェーンボーナスで、バーストとチェーンポイントを増加。",
+            "kr": "높은 데미지와 AP 획득 체인 보너스로 더 많은 버스트와 체인 포인트 획득.",
+            "zh": "高伤害和AP获取连携奖励，带来更多爆发和连携点数。",
+            "fr": "Forts dégâts et bonus de chain en gain d'AP, permettant plus de burst et plus de chain points.",
+            "es": "Alto daño y bono de cadena de ganancia de AP, permitiendo más burst y más puntos de cadena."
+          }
+        },
+        {
+          "characters": ["Gnosis Dahlia"],
+          "reason": {
+            "en": "The boss always lands critical hits, so she counters every time it hits her. Her ultimate also ignores all of the boss's Defense.",
+            "jp": "ボスの攻撃は必ず会心になるため、攻撃を受けるたびに反撃します。必殺スキルはボスの防御力もすべて無視します。",
+            "kr": "보스의 공격은 항상 치명타이므로, 공격을 받을 때마다 반격합니다. 필살기는 보스의 방어력도 모두 무시합니다.",
+            "zh": "首领的攻击必定暴击，因此她每次受到攻击都会反击。她的必杀技还会无视首领的全部防御力。",
+            "fr": "Le boss fait toujours des coups critiques, donc elle contre-attaque chaque fois qu'il la touche. Son ultime ignore aussi toute la Défense du boss.",
+            "es": "El jefe siempre asesta golpes críticos, así que contraataca cada vez que la golpea. Su definitiva también ignora toda la Defensa del jefe."
+          }
+        },
+        {
+          "characters": ["Demiurge Saeran"],
+          "reason": {
+            "en": "The first ultimate raises the Defense and Critical Damage of the other allies and restores 100 AP to the whole team. Falling to 0 HP triggers a transformation with full HP, after which every attack is AoE. As a {C/Ranger}, each action also grants {B/BT_BARRIER} to the team.",
+            "jp": "変身前の必殺スキルは、自分を除く味方全体の防御力と会心ダメージを上げ、味方全体のAPを100回復します。HPが0になるとHP全回復で魔神に変身し、以降はすべての攻撃が全体攻撃になります。{C/Ranger}なので、行動するたびに味方全体へ{B/BT_BARRIER}も付与します。",
+            "kr": "변신 전 필살기는 자신을 제외한 아군 전체의 방어력과 치명 피해를 높이고, 아군 전체의 AP를 100 회복합니다. 체력이 0이 되면 체력을 모두 회복하며 마신으로 전환하고, 이후 모든 공격이 광역 공격이 됩니다. {C/Ranger}이므로 행동할 때마다 아군 전체에 {B/BT_BARRIER}도 부여합니다.",
+            "zh": "变身前的必杀技提升其他友军的防御力与暴击伤害，并为全队回复100点AP。生命值降至0时会满血转化为魔神，此后所有攻击均为群攻。作为{C/Ranger}，每次行动还会为全队赋予{B/BT_BARRIER}。",
+            "fr": "Avant transformation, l'ultime augmente la Défense et les dégâts critiques des autres alliés et rend 100 AP à toute l'équipe. Tomber à 0 PV déclenche la transformation, avec tous les PV ; toutes les attaques sont ensuite de zone. En tant que {C/Ranger}, chaque action applique aussi {B/BT_BARRIER} à l'équipe.",
+            "es": "Antes de transformarse, su definitiva aumenta la Defensa y el Daño Crítico de los demás aliados y restaura 100 AP a todo el equipo. Al caer a 0 de Vida se transforma con toda la Vida, y desde entonces todos sus ataques son de área. Como {C/Ranger}, cada acción también otorga {B/BT_BARRIER} al equipo."
+          }
+        },
+        {
+          "characters": ["Drakhan"],
+          "reason": {
+            "en": "Her Exclusive Equipment increases her Priority by 35% when she attacks a target with a debuff, Dual Attacks and Skill Chains included. Keep a debuff on the boss so she can act more often.",
+            "jp": "専用装備により、デバフのある対象を攻撃すると行動ゲージが35%増加します（連携とチェーンスキルを含む）。ボスにデバフを維持すれば行動回数が増えます。",
+            "kr": "전용장비 효과로 디버프가 있는 대상을 공격하면 행동 게이지가 35% 증가합니다(협공과 스킬 체인 포함). 보스에게 디버프를 유지하면 더 자주 행동할 수 있습니다.",
+            "zh": "专属装备使她攻击带有减益的目标时行动值提升35%（包括夹攻与连携技能）。让首领保持减益，她就能更频繁地行动。",
+            "fr": "Son équipement exclusif augmente sa Priorité de 35 % quand elle attaque une cible qui a un debuff, attaques doubles et chaînes de compétences comprises. Gardez un debuff sur le boss pour qu'elle joue plus souvent.",
+            "es": "Su equipo exclusivo aumenta su Prioridad un 35% al atacar a un objetivo con una desventaja, incluidos los Ataques Duales y las Cadenas de Habilidades. Mantén una desventaja en el jefe para que actúe más a menudo."
+          }
+        },
+        {
+          "characters": ["Regina"],
+          "reason": {
+            "en": "A nice alternative to {P/Gnosis Dahlia}.",
+            "jp": "{P/Gnosis Dahlia}の代替として優秀。",
+            "kr": "{P/Gnosis Dahlia}의 좋은 대안.",
+            "zh": "{P/Gnosis Dahlia}的优秀替代。",
+            "fr": "Une bonne alternative à {P/Gnosis Dahlia}.",
+            "es": "Una buena alternativa a {P/Gnosis Dahlia}."
+          }
+        },
+        {
+          "characters": ["Monad Eva"],
+          "reason": {
+            "en": "Alternative to {P/Demiurge Saeran}. Her S2 lets her act outside her turn, and each of her actions lowers Venion's Weakness Gauge.",
+            "jp": "{P/Demiurge Saeran}の代替。S2により自分のターン以外でも行動でき、行動するたびにベニオンのWGを減らします。",
+            "kr": "{P/Demiurge Saeran}의 대안. S2로 자신의 턴이 아니어도 행동하며, 행동할 때마다 베니온의 WG를 감소시킵니다.",
+            "zh": "{P/Demiurge Saeran}的替代。她能通过S2在自身回合外行动，且每次行动都会降低贝尼翁的WG。",
+            "fr": "Alternative à {P/Demiurge Saeran}. Son S2 la fait agir hors de son tour, et chacune de ses actions réduit la jauge de faiblesse de Venion.",
+            "es": "Alternativa a {P/Demiurge Saeran}. Su S2 le permite actuar fuera de su turno, y cada una de sus acciones reduce el indicador de debilidad de Venion."
+          }
+        },
+        {
+          "characters": ["Demiurge Drakhan"],
+          "reason": {
+            "en": "Alternative to {P/Monad Eva}. Her {B/BT_BARRIER} buff and the {C/Defender} bonus from {B/COURAGE_AGAINST_DESPAIR} provide survivability (even more when paired with {AS/Counterattack}). Also provides a {B/BT_STAT|ST_PIERCE_POWER_RATE} buff.",
+            "jp": "{P/Monad Eva}の代替。{B/BT_BARRIER}バフと{B/COURAGE_AGAINST_DESPAIR}の{C/Defender}ボーナスで生存性を向上（{AS/Counterattack}と組み合わせるとさらに効果的）。{B/BT_STAT|ST_PIERCE_POWER_RATE}バフも付与。",
+            "kr": "{P/Monad Eva}의 대안. {B/BT_BARRIER} 버프와 {B/COURAGE_AGAINST_DESPAIR}의 {C/Defender} 보너스로 생존력 제공({AS/Counterattack}와 함께 사용 시 더욱 효과적). {B/BT_STAT|ST_PIERCE_POWER_RATE} 버프도 제공.",
+            "zh": "{P/Monad Eva}的替代。她的{B/BT_BARRIER}增益和{B/COURAGE_AGAINST_DESPAIR}的{C/Defender}奖励提供生存能力（与{AS/Counterattack}搭配效果更佳）。还提供{B/BT_STAT|ST_PIERCE_POWER_RATE}增益。",
+            "fr": "Alternative à {P/Monad Eva}. Son buff {B/BT_BARRIER} et le bonus {C/Defender} de {B/COURAGE_AGAINST_DESPAIR} apportent de la survie (encore plus avec {AS/Counterattack}). Fournit aussi un buff {B/BT_STAT|ST_PIERCE_POWER_RATE}.",
+            "es": "Alternativa a {P/Monad Eva}. Su bono {B/BT_BARRIER} y el bono de {C/Defender} de {B/COURAGE_AGAINST_DESPAIR} proporcionan supervivencia (aún más si se combinan con {AS/Counterattack}). También otorga un bono de {B/BT_STAT|ST_PIERCE_POWER_RATE}."
           }
         }
       ]
