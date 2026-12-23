@@ -8,6 +8,8 @@ import { composeArgs, openMail } from './report-mail';
 import { makeReport, parseEntries, printArgs, reportPath } from './report-pdf';
 
 const CONFIG = { token: 'SECRET-TOKEN', account: 'acc', site: 'tag' };
+/** Un chemin absolu porte sa lettre de lecteur sous Windows, et l'URL aussi. */
+const [ROOT, ROOT_URL] = process.platform === 'win32' ? ['C:/', 'file:///C:/'] : ['/', 'file:///'];
 const NOW = new Date('2026-12-20T08:00:00Z');
 const group = (dimension: string, rows: [string, number][]) =>
   rows.map(([key, count]) => ({ count, dimensions: { [dimension]: key } }));
@@ -237,13 +239,13 @@ describe('makeReport', () => {
   });
 
   it('imprime sans tête, dans un profil à part, sans date ni adresse en marge', () => {
-    expect(printArgs('/a b/r.html', '/a b/r.pdf', '/p')).toEqual(
+    expect(printArgs(`${ROOT}a b/r.html`, '/a b/r.pdf', '/p')).toEqual(
       expect.arrayContaining([
         '--headless',
         '--user-data-dir=/p',
         '--no-pdf-header-footer',
         '--print-to-pdf=/a b/r.pdf',
-        'file:///a%20b/r.html',
+        `${ROOT_URL}a%20b/r.html`,
       ]),
     );
   });
@@ -315,8 +317,13 @@ describe('openMail', () => {
   });
 
   it('un chemin à espaces et virgules reste une seule pièce jointe', () => {
-    const [, arg] = composeArgs({ to: '', subject: 's', body: 'b', attachment: '/a b/c,d.pdf' });
-    expect(parsed(['', arg]).attachment).toBe('file:///a%20b/c,d.pdf');
+    const [, arg] = composeArgs({
+      to: '',
+      subject: 's',
+      body: 'b',
+      attachment: `${ROOT}a b/c,d.pdf`,
+    });
+    expect(parsed(['', arg]).attachment).toBe(`${ROOT_URL}a%20b/c,d.pdf`);
   });
 
   it('refuse un mot écarté, un texte vide, un PDF absent ; dit un lancement raté', async () => {
