@@ -311,36 +311,6 @@ export function ImmunityBadges({
 }
 
 /**
- * Pill NUE d'effet (icône + nom) avec emplacement d'ACTIONS en enfants —
- * même visuel qu'EffectChip, pour les surfaces interactives (éditeur de
- * câblage admin : croix, poignée de drag). Les couleurs restent ici, sous
- * l'exception héritée confinée à ce dossier.
- */
-export function EffectPillShell({
-  icon,
-  name,
-  isDebuff,
-  children,
-}: {
-  icon?: string;
-  name: string;
-  isDebuff: boolean;
-  children?: React.ReactNode;
-}) {
-  return (
-    <span
-      className={`flex items-center gap-1 rounded-md py-0.5 pr-1 pl-0.5 [&_button]:text-white ${
-        isDebuff ? 'bg-debuff-bg' : 'bg-buff-bg'
-      }`}
-    >
-      {icon && <EffectIconTile icon={icon} isDebuff={isDebuff} className="h-5 w-5" />}
-      <span className="text-3xs font-semibold text-white">{name}</span>
-      {children}
-    </span>
-  );
-}
-
-/**
  * Chip d'effet (porté de l'ancien BuffDebuffDisplay) : pill buff/debuff avec icône du
  * jeu recolorée (sauf variantes « Interruption »), NOM SEUL dans la pill — les
  * montants/durées vivent dans la description du skill, comme avant — et

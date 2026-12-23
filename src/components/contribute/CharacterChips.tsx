@@ -13,7 +13,6 @@
  */
 import { useState } from 'react';
 import { CharacterPortrait } from '@/components/character/CharacterPortrait';
-import type { CharOption } from '@/components/contribute/CharacterPicker';
 import { inputFull as input } from './_ui';
 
 /** Portrait d'une puce — forme commune aux `CharOption` et aux héros résolus. */
@@ -24,27 +23,6 @@ export interface ChipView {
   classType?: string;
   /** BasicStar — REQUISE : elle choisit le fond de la vignette (`Thumbnail`). */
   rarity: number;
-}
-
-/** Datalist des noms EN à poser une fois par page (référencée par `datalistId`). */
-export function CharacterNameDatalist({ id, options }: { id: string; options: CharOption[] }) {
-  return (
-    <datalist id={id}>
-      {options.map((c) => (
-        <option key={c.id} value={c.name} />
-      ))}
-    </datalist>
-  );
-}
-
-/** `CharOption` → puce (les deux formes ne diffèrent que par `class`/`classType`). */
-export const chipView = (c?: CharOption): ChipView | undefined =>
-  c && { id: c.id, name: c.name, element: c.element, classType: c.class, rarity: c.rarity };
-
-/** `viewOf` des listes qui désignent les persos par NOM D'AFFICHAGE EN. */
-export function viewsByName(options: CharOption[]): (token: string) => ChipView | undefined {
-  const byName = new Map(options.map((c) => [c.name, c]));
-  return (token) => chipView(byName.get(token));
 }
 
 export function CharacterChips({

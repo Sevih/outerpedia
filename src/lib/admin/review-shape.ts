@@ -6,7 +6,7 @@
  * Pourquoi il existe : `normalizeReview` était écrit deux fois, à l'identique
  * (audit du 07/08) — une fois dans `general-guide-store.ts` (serveur : il lit
  * et écrit les JSON du guide) et une fois dans `PremiumLimitedParts.tsx`
- * (client, brique PARTAGÉE avec les outils publics de `/contribute`). Ce
+ * (client, brique des outils publics de `/contribute`). Ce
  * n'était pas de la négligence : la brique client ne PEUT PAS importer le store,
  * qui tire `node:fs`. La seule dédup correcte passe donc par un module sans I/O
  * — exactement ce que réclame le message `SHARED_BRICK_MSG` d'eslint.config.mjs

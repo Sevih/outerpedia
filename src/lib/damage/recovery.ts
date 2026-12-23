@@ -5,14 +5,8 @@
  * (entiers, troncature vers zéro, ‰).
  */
 
-import {
-  applyRate,
-  calcDamageWG,
-  getLostHPRateValue,
-  getStatValuePermille,
-  mulPermille,
-} from './formula';
-import { PVP_HEAL_PENALTY_REDUCE_RATE_PERMILLE, type DamageWgInput } from './types';
+import { applyRate, getLostHPRateValue, getStatValuePermille, mulPermille } from './formula';
+import { PVP_HEAL_PENALTY_REDUCE_RATE_PERMILLE } from './types';
 
 /** CBuff.get_Value : Templet.Value × StackCount (linéaire en stacks). */
 export function buffValue(templetValue: number, stackCount: number): number {
@@ -224,21 +218,6 @@ export function calcReverseHealValue(input: ReverseHealInput): number {
 /** BT 85 WG_HEAL / BT 86 WG_REVERSE_HEAL : valeur ‰ de MaxWG si `OAT_RATE`, plate sinon. */
 export function wgBuffValue(value: number, maxWG: number, isPermilleOfMaxWG: boolean): number {
   return isPermilleOfMaxWG ? mulPermille(maxWG, value) : value;
-}
-
-/** Dégâts de jauge d'un buff BT 86 WG_REVERSE_HEAL (CalcDamageWG avec la valeur en custom,
- *  si `RageManager.CanReduceWG` — sinon le buff n'est pas créé). */
-export function calcWgBuffDamage(
-  value: number,
-  maxWG: number,
-  isPermilleOfMaxWG: boolean,
-  wg: Omit<DamageWgInput, 'customValue' | 'skillWgReduce'>,
-): number {
-  return calcDamageWG({
-    ...wg,
-    skillWgReduce: 0,
-    customValue: wgBuffValue(value, maxWG, isPermilleOfMaxWG),
-  });
 }
 
 /**

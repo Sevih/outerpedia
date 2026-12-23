@@ -178,11 +178,6 @@ export function listCharacterSlugs(): string[] {
   return Object.keys(SLUG_TO_ID);
 }
 
-/** slug → id (undefined si inconnu). */
-export function resolveSlug(slug: string): string | undefined {
-  return SLUG_TO_ID[slug];
-}
-
 /** id → slug (pour construire les hrefs). */
 export function slugForId(id: string): string | undefined {
   return ID_TO_SLUG[id];

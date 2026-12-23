@@ -83,19 +83,6 @@ export function getItemEntry(id: string): CatalogItem | undefined {
   return undefined;
 }
 
-/**
- * Base d'un id (catalogue baké), pour l'éditeur. `undefined` si l'id n'existe
- * pas encore dans le servi (→ création).
- */
-export function itemBase(
-  id: string,
-):
-  | { kind: CatalogEntry['kind']; name: LangDict; desc?: LangDict; icon: string; grade: string }
-  | undefined {
-  const e = getCatalog()[id];
-  return e && { kind: e.kind, name: e.name, desc: e.desc, icon: e.icon, grade: e.grade };
-}
-
 /** Options compactes (id/nom/icône/grade/desc) pour le picker — hors masqués. */
 export function catalogOptions(): ItemOption[] {
   return listItemEntries()
