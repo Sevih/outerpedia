@@ -173,6 +173,12 @@ export function PatchHistoryBrowser({
     if (era === 'smilegate' && legacy === null)
       void loadLegacy().then(setLegacy, () => setLegacyFailed(true));
   }, [era, legacy, legacyAttempt]);
+  // Chaque nouvelle demande repart de « Loading… », pas de l'échec précédent
+  // (R-424) ; le compteur la relance même si l'ère était déjà ouverte.
+  const requestLegacy = () => {
+    setLegacyFailed(false);
+    setLegacyAttempt((n) => n + 1);
+  };
 
   // Texte du post ouvert (clic ou `#slug`), s'il manque : un seul post demandé.
   const [contentError, setContentError] = useState<PatchPost['id'] | null>(null);
@@ -224,6 +230,7 @@ export function PatchHistoryBrowser({
 
   const switchEra = (e: Era) => {
     setEra(e);
+    if (e === 'smilegate') requestLegacy();
     setTypeFilter(null);
     setQ('');
     setExpandedId(null);
@@ -343,10 +350,7 @@ export function PatchHistoryBrowser({
             {legacyFailed ? (
               <button
                 type="button"
-                onClick={() => {
-                  setLegacyFailed(false);
-                  setLegacyAttempt((n) => n + 1);
-                }}
+                onClick={requestLegacy}
                 className="border-line-subtle hover:text-content-strong cursor-pointer rounded-lg border px-4 py-2 transition"
               >
                 {labels.retry}

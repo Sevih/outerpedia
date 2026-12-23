@@ -24,9 +24,10 @@ const CONTENTS: Record<string, string> = {
   '2': '<p>Rare word kumquat</p>',
 };
 
-const archive = vi.hoisted(() => ({ down: false }));
+const archive = vi.hoisted(() => ({ down: false, wait: undefined as Promise<void> | undefined }));
 vi.mock('@/lib/data/patch-legacy', () => ({
   loadLegacyPosts: async () => {
+    await archive.wait;
     if (archive.down) throw new Error('réseau coupé');
     return [
       {
@@ -95,7 +96,32 @@ const titles = () => [...host.querySelectorAll('article button')].map((b) => b.t
 const urls = () => fetchMock.mock.calls.map(([u]) => String(u));
 
 describe('PatchHistoryBrowser — texte à la demande', () => {
-  // En premier : l'archive reçue reste en mémoire du module pour les tests suivants.
+  // Ces deux-là en premier : l'archive reçue reste en mémoire du module pour les tests suivants.
+  it.each(['Major9', 'Smilegate'])(
+    'archive redemandée après un échec, en passant par %s : « Loading… », pas « Try again » (R-424)',
+    async (via) => {
+      const click = (label: string) =>
+        act(async () =>
+          [...host.querySelectorAll('button')].find((b) => b.textContent === label)!.click(),
+        );
+      archive.down = true;
+      history.replaceState(null, '', '/patch-history?era=smilegate');
+      await render();
+      expect(host.textContent).toContain('Try again');
+      let settle = () => {};
+      archive.wait = new Promise<void>((r) => (settle = r));
+      await click(via);
+      await click('Smilegate');
+      expect(host.textContent).toContain('Loading…');
+      expect(host.textContent).not.toContain('Try again');
+      // Second échec : le bouton revient.
+      await act(async () => settle());
+      archive.wait = undefined;
+      expect(host.textContent).toContain('Try again');
+      expect(host.textContent).not.toContain('Loading…');
+    },
+  );
+
   it('archive Smilegate en échec : un bouton pour réessayer, pas « Loading… » sans fin', async () => {
     archive.down = true;
     history.replaceState(null, '', '/patch-history?era=smilegate');
