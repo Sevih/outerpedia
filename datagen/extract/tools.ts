@@ -281,14 +281,16 @@ const fileSha256 = (path: string): string | null =>
 
 /**
  * Tire un outil de R2 et ne l'installe que si CHAQUE fichier porte l'empreinte
- * épinglée. Le téléchargement va dans un dossier à part, effacé dans tous les
- * cas : un écart lève sans toucher à ce qui est déjà dans `dir`. L'exécutable
+ * épinglée. Le téléchargement va dans un dossier à part, effacé à la fin : un
+ * écart lève sans toucher à ce qui est déjà dans `dir`. Son nom est FIXE et il
+ * est vidé au départ : un processus tué en route laisse jusqu'à 400 Mo, que
+ * l'installation suivante reprend à zéro. L'exécutable
  * est posé en dernier, car c'est sa présence qui dit « installé » à `ensureTool`.
  * `copy` est injecté par les tests.
  */
 export function installFromR2(tool: Tool, dir: string, copy: typeof r2Copy = r2Copy): void {
   if (!tool.r2) throw new Error(`${tool.name} : aucune source connue pour cet outil.`);
-  const tmp = `${dir}.r2-${process.pid}`;
+  const tmp = `${dir}.r2-tmp`;
   rmTree(tmp);
   try {
     const names = Object.keys(tool.r2);

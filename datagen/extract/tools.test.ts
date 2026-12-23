@@ -82,6 +82,27 @@ describe('installFromR2', () => {
     expect(readdirSync(root)).toEqual([]);
   });
 
+  it('efface d’abord le reste d’une installation tuée en route', () => {
+    let work = '';
+    installFromR2(TOOL, dir, (src, dest) => {
+      work = dest;
+      serving({ 'outil.exe': 'exe', 'lib.dll': 'dll' })(src, dest);
+    });
+    // Le processus tué : son dossier de travail est resté, à moitié rempli.
+    rmSync(dir, { recursive: true });
+    serving({ 'lib.dll': 'dll', 'reste.part': 'x' })('', work);
+
+    // Le téléchargement suivant est incomplet : l'ancienne dll ne doit pas le compléter.
+    expect(() =>
+      installFromR2(TOOL, dir, (src, dest) => {
+        expect(dest).toBe(work);
+        expect(existsSync(dest)).toBe(false);
+        serving({ 'outil.exe': 'exe' })(src, dest);
+      }),
+    ).toThrow(/lib\.dll \(absent\)/);
+    expect(readdirSync(root)).toEqual([]);
+  });
+
   it('un outil sans empreinte est refusé', () => {
     expect(() => installFromR2({ name: 'nu', exe: 'nu.exe' }, dir, serving({}))).toThrow(/nu/);
   });
