@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   fromContentDraft,
   fromFlatDraft,
@@ -10,6 +10,23 @@ import {
 } from './guide-draft';
 import { loadGuideDraft } from './guide-store';
 import { listGuides } from '@/lib/data/guides';
+
+/**
+ * Les guides du dépôt, lus UNE fois : hors production, chaque `getGuide` rescanne
+ * tout `_contents`, et `loadGuideDraft` l'appelle pour chacun (R-358). Rien n'est
+ * écrit ici, la liste ne peut pas vieillir.
+ */
+vi.mock('@/lib/data/guides', async (original) => {
+  const real = await original<typeof import('@/lib/data/guides')>();
+  let guides: ReturnType<typeof real.listGuides> | undefined;
+  const all = () => (guides ??= real.listGuides());
+  return {
+    ...real,
+    listGuides: all,
+    getGuide: (category: string, slug: string) =>
+      all().find((g) => g.category === category && g.slug === slug),
+  };
+});
 
 /**
  * Deux invariants que RIEN ne signale quand ils cassent — c'est tout le problème :
@@ -75,51 +92,44 @@ describe('vidéos des guides', () => {
     expect(égarées).toEqual([]);
   });
 
-  it(
-    "l'aller-retour du brouillon admin ne perd aucun contenu",
-    // Parcourt le disque : hors production, chaque `loadGuideDraft` → `getGuide`
-    // rescanne tous les guides, donc ~150 scans complets ; ~7 s seul sur le fixe
-    // (Windows), sous les 5 s sur le portable (Fedora) — 24/10.
-    { timeout: 30_000 },
-    () => {
-      const pertes: string[] = [];
-      for (const g of listGuides()) {
-        const spec = guideSpec(g.category);
-        if (!spec) continue;
-        const draft = loadGuideDraft(g.category, g.slug);
-        const compare = (before: unknown, after: unknown, at: string): void => {
-          if (before === undefined && after === null) return;
-          if (JSON.stringify(canon(before ?? null)) !== JSON.stringify(canon(after ?? null)))
-            pertes.push(at);
-        };
+  it("l'aller-retour du brouillon admin ne perd aucun contenu", () => {
+    const pertes: string[] = [];
+    for (const g of listGuides()) {
+      const spec = guideSpec(g.category);
+      if (!spec) continue;
+      const draft = loadGuideDraft(g.category, g.slug);
+      const compare = (before: unknown, after: unknown, at: string): void => {
+        if (before === undefined && after === null) return;
+        if (JSON.stringify(canon(before ?? null)) !== JSON.stringify(canon(after ?? null)))
+          pertes.push(at);
+      };
 
-        if (spec.contentFile) {
-          const before = read(g.category, g.slug, 'content.json');
-          if (before !== undefined)
-            compare(before, fromContentDraft(spec, draft), `${g.category}/${g.slug}/content.json`);
-        } else if (spec.raid) {
-          // Guild raid : quatre fichiers par version, son aller-retour à l'octet
-          // près dans `guild-raid-draft.test.ts`.
-          continue;
-        } else if (spec.versioned) {
-          for (const v of g.versions) {
-            const vd = draft.versions.find((d) => d.key === v.key);
-            if (!vd) continue;
-            for (const [file, data] of Object.entries(fromVersionDraft(spec, vd)))
-              compare(
-                read(g.category, g.slug, 'versions', v.key, file),
-                data,
-                `${g.category}/${g.slug}@${v.key}/${file}`,
-              );
-          }
-        } else {
-          for (const [file, data] of Object.entries(fromFlatDraft(spec, draft)))
-            compare(read(g.category, g.slug, file), data, `${g.category}/${g.slug}/${file}`);
+      if (spec.contentFile) {
+        const before = read(g.category, g.slug, 'content.json');
+        if (before !== undefined)
+          compare(before, fromContentDraft(spec, draft), `${g.category}/${g.slug}/content.json`);
+      } else if (spec.raid) {
+        // Guild raid : quatre fichiers par version, son aller-retour à l'octet
+        // près dans `guild-raid-draft.test.ts`.
+        continue;
+      } else if (spec.versioned) {
+        for (const v of g.versions) {
+          const vd = draft.versions.find((d) => d.key === v.key);
+          if (!vd) continue;
+          for (const [file, data] of Object.entries(fromVersionDraft(spec, vd)))
+            compare(
+              read(g.category, g.slug, 'versions', v.key, file),
+              data,
+              `${g.category}/${g.slug}@${v.key}/${file}`,
+            );
         }
+      } else {
+        for (const [file, data] of Object.entries(fromFlatDraft(spec, draft)))
+          compare(read(g.category, g.slug, file), data, `${g.category}/${g.slug}/${file}`);
       }
-      expect(pertes).toEqual([]);
-    },
-  );
+    }
+    expect(pertes).toEqual([]);
+  });
 });
 
 describe('vidéos Dimensional Singularity — le champ `ex` (C29)', () => {
