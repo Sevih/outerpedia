@@ -24,19 +24,50 @@
  * Le solver est écrit dans `data/extracted/` ET `data/generated/` (même
  * contenu) : la promotion suivante le voit identique, la revue est le diff
  * git — même doctrine que `damage/` (cf. en-tête de damage/build.ts).
+ * Exception : après un `promote --only`, seuls les fichiers de `solver/` CITÉS
+ * vont dans le validé ; les autres attendent dans la proposition, et sont nommés.
  */
-import { existsSync, mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { buildDamageArtifacts } from './damage/build';
 import { buildEquipment } from './generators/equipment';
 import { buildGameVersion } from './generators/game-version';
 import { buildSolver, type SolverSetsView } from './generators/solver';
 import { gamedata } from './lib/paths';
 import { isMain } from './lib/is-main';
-import { writeJson } from './lib/json';
+import { formatJson, writeTextAtomic } from './lib/json';
 
-/** `true` si la synchro a tourné, `false` si sautée (machine sans gamedata). */
-export async function syncDerived(): Promise<boolean> {
+/**
+ * Écrit `solver/` dans la proposition (`extracted`) et dans le validé
+ * (`generated`). `only` (chemins `solver/<nom>`, ceux de `promote --only`) limite
+ * le validé aux fichiers cités ; rend les autres, quand leur contenu a changé.
+ */
+export async function writeSolver(
+  files: ReadonlyArray<readonly [name: string, data: unknown]>,
+  dirs: { extracted: string; generated: string },
+  only: ReadonlySet<string> | null = null,
+): Promise<string[]> {
+  const held: string[] = [];
+  for (const dir of [dirs.extracted, dirs.generated])
+    mkdirSync(join(dir, 'solver'), { recursive: true });
+  for (const [name, data] of files) {
+    const rel = `solver/${name}`;
+    const text = await formatJson(data);
+    writeTextAtomic(join(dirs.extracted, rel), text);
+    const target = join(dirs.generated, rel);
+    if (!only || only.has(rel)) writeTextAtomic(target, text);
+    else if (!existsSync(target) || readFileSync(target, 'utf8') !== text) held.push(rel);
+  }
+  return held;
+}
+
+/**
+ * `true` si la synchro a tourné, `false` si sautée (machine sans gamedata). `only` :
+ * la liste d'un `promote --only`, cf. `writeSolver`.
+ */
+export async function syncDerived(
+  opts: { only?: ReadonlySet<string> | null } = {},
+): Promise<boolean> {
   if (!existsSync(gamedata('files/bundles/manifest.dat'))) {
     console.warn(
       '⚠ sync-derived SAUTÉ — racine gamedata absente (machine sans datamine) : ' +
@@ -54,12 +85,17 @@ export async function syncDerived(): Promise<boolean> {
     setsView: equipment.sets as unknown as SolverSetsView,
     resVersion: buildGameVersion()?.resVersion,
   });
-  for (const dir of ['data/generated/solver', 'data/extracted/solver']) {
-    mkdirSync(resolve(dir), { recursive: true });
-    for (const [name, data] of solver.files) await writeJson(resolve(dir, name), data);
-    await writeJson(resolve(dir, 'version.json'), solver.version);
-  }
+  const held = await writeSolver(
+    [...solver.files, ['version.json', solver.version]],
+    { extracted: resolve('data/extracted'), generated: resolve('data/generated') },
+    opts.only,
+  );
   console.log(`  solver/ re-dérivé (${solver.files.length} fichiers, hash ${solver.version.hash})`);
+  if (held.length)
+    console.warn(
+      `  ⚠ solver/ hors de --only, laissé(s) tel(s) quel(s) dans data/generated : ${held.join(', ')} — ` +
+        'à promouvoir à part (`pnpm datagen:promote`).',
+    );
   return true;
 }
 

@@ -13,7 +13,15 @@
  * Tout tourne sur des dossiers temporaires via les chemins injectables de
  * `promote()` — les vrais `data/extracted` / `data/generated` ne sont pas lus.
  */
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -763,6 +771,27 @@ describe('promote — stabilité au re-run', () => {
     expect(second.diffs).toHaveLength(0);
     expect(second.identical).toBe(2);
     expect(readFileSync(join(dst, 'monsters.json'), 'utf8')).toBe(bytes);
+  });
+});
+
+describe('promote — proposition périmée', () => {
+  it('refuse, à blanc comme à l’apply, sans rien écrire ; passe après un build', async () => {
+    const gamedata = join(src, '..', `${src.split('/').pop()}-gamedata`);
+    try {
+      await put(gamedata, 'parsed/ItemTemplet.json', {});
+      await put(src, 'items.json', { a: 2 });
+      await put(dst, 'items.json', { a: 1 });
+      utimesSync(join(src, 'items.json'), new Date(2026, 0, 1), new Date(2026, 0, 1));
+      for (const apply of [false, true])
+        await expect(promote({ src, dst, apply, gamedata })).rejects.toThrow(/datagen:build/);
+      expect(read(dst, 'items.json')).toEqual({ a: 1 });
+
+      await put(src, 'items.json', { a: 2 });
+      await promote({ src, dst, apply: true, gamedata });
+      expect(read(dst, 'items.json')).toEqual({ a: 2 });
+    } finally {
+      rmSync(gamedata, { recursive: true, force: true });
+    }
   });
 });
 

@@ -23,6 +23,11 @@
  * autre domaine est en chantier et ne doit pas partir avec. GARDE-FOU : citer
  * un membre du trio à rétention (`RETAIN_ENTITIES`) entraîne les deux autres —
  * ils forment une unité référentielle, un seul promu casse les invariants.
+ * La re-dérivation qui suit (sync-derived) respecte la même liste : un fichier de
+ * `solver/` non cité n'est pas réécrit dans le validé.
+ *
+ * PROPOSITION PÉRIMÉE : refusée, à blanc comme à l'apply, si `data/extracted` est
+ * plus vieux que le `.gamedata` (cf. `staleProposal`). Chaque worktree a la sienne.
  *
  * La logique cœur est exportée (`promote`, `applyRetention`) avec chemins
  * injectables : c'est elle qui est couverte par `promote.test.ts` — l'apply
@@ -31,7 +36,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { isMain } from './lib/is-main';
-import { isTrialCopy } from './lib/proposal';
+import { gamedataRoot } from './lib/paths';
+import { isTrialCopy, staleProposal } from './lib/proposal';
 import { formatJson, writeTextAtomic } from './lib/json';
 import { GAME_LANGS, emptyDict } from './lib/lang';
 import { isUnreleasedCharacterAsset } from './lib/released';
@@ -408,6 +414,11 @@ export interface PromoteOptions {
   apply?: boolean;
   /** Promotion ciblée : fichiers relatifs à `src` (cf. en-tête). */
   only?: ReadonlySet<string> | null;
+  /**
+   * Racine gamedata face à laquelle la proposition doit être à jour (cf.
+   * `staleProposal`). Donnée par le CLI ; absente = pas de contrôle (tests).
+   */
+  gamedata?: string;
   /** Garde-fous de la rétention de catalogue (cf. `RETAIN_CATALOGS`) — tests. */
   catalogGuards?: CatalogGuards;
   /**
@@ -482,6 +493,7 @@ export async function promote(opts: PromoteOptions = {}): Promise<PromoteResult>
     dst = DST,
     apply = false,
     only = null,
+    gamedata,
     catalogGuards,
     stageCharacters,
     stageEntities,
@@ -490,6 +502,8 @@ export async function promote(opts: PromoteOptions = {}): Promise<PromoteResult>
   if (!existsSync(src)) {
     throw new Error('data/extracted/ absent — lance d’abord `pnpm datagen:build`.');
   }
+  const stale = gamedata ? staleProposal(src, gamedata) : null;
+  if (stale) throw new Error(`${stale} — relance \`pnpm datagen:build\` avant de promouvoir.`);
 
   let files = walk(src).filter((f) => !isTrialCopy(f));
   if (only) {
@@ -817,6 +831,7 @@ async function main(): Promise<void> {
   const result = await promote({
     apply,
     only,
+    gamedata: gamedataRoot(),
     stageCharacters: apply ? stageIntegratedCharacters : undefined,
     stageEntities: apply ? stageValidatedEntities : undefined,
   });
@@ -824,12 +839,13 @@ async function main(): Promise<void> {
   // RE-DÉRIVATION (cf. datagen/sync-derived.ts) : un apply qui a changé la
   // donnée intégrée doit rejouer damage + solver, qui la LISENT. `--skip-sync`
   // est réservé à refresh.ts (son étape damage complète suit). Un `--only` ne
-  // synchronise que s'il a promu une des ENTRÉES de la couche dérivée.
+  // synchronise que s'il a promu une des ENTRÉES de la couche dérivée, et ne
+  // réécrit alors de `solver/` validé que les fichiers cités.
   const DERIVED_INPUTS = ['characters.json', 'skills.json', 'monsters.json', 'encounters.json'];
   const touchesDerived = !only || DERIVED_INPUTS.some((f) => only.has(f));
   if (apply && result.diffs.length > 0 && touchesDerived && !process.argv.includes('--skip-sync')) {
     const { syncDerived } = await import('./sync-derived');
-    await syncDerived();
+    await syncDerived({ only });
   }
 }
 
