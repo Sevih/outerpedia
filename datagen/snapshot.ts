@@ -51,7 +51,7 @@ import { buildGameVersion } from './generators/game-version';
 import { walkFiles } from './lib/fs';
 import { isMain } from './lib/is-main';
 import { writeJson } from './lib/json';
-import { gamedataRoot } from './lib/paths';
+import { editorialRoot, gamedataRoot } from './lib/paths';
 import { PNG_HEADER_BYTES } from './lib/png';
 
 /** Marqueur d'un dossier d'instantané (et son résumé) — cf. `assertDestination`. */
@@ -67,7 +67,7 @@ const OWNED = ['parsed', 'apk', 'files', 'extracted', 'editorial'];
 export interface SnapshotOptions {
   /** Racine gamedata lue (défaut : `GAMEDATA_ROOT`, sinon `.gamedata`). */
   root?: string;
-  /** Pool éditorial des wallpapers (défaut : `.editorial/wallpapers`). */
+  /** Pool éditorial des wallpapers (défaut : `wallpapers/` d'`editorialRoot()`). */
   editorial?: string;
 }
 
@@ -124,7 +124,7 @@ function assertDestination(out: string, root: string): void {
 /** Recopie dans `dest` les entrées de `datagen:build` et purge ce qui a disparu. */
 export async function snapshot(dest: string, opts: SnapshotOptions = {}): Promise<SnapshotReport> {
   const root = resolve(opts.root ?? gamedataRoot());
-  const editorial = resolve(opts.editorial ?? '.editorial/wallpapers');
+  const editorial = resolve(opts.editorial ?? join(editorialRoot(root), 'wallpapers'));
   const out = resolve(dest);
   assertDestination(out, root);
 

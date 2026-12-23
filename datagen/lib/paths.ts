@@ -25,7 +25,8 @@
  * ilspycmd, ffmpeg) n'est pas de la donnée de jeu, il est PARTAGÉ entre les
  * sources — cf. `TOOLS_DIR`.
  */
-import { resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 
 /** Racine par défaut — celle du client Steam depuis la bascule du 26/08/2026. */
 export const DEFAULT_GAMEDATA_ROOT = '.gamedata';
@@ -40,6 +41,16 @@ export function gamedataRoot(): string {
 /** Chemin absolu sous la racine : `gamedata('files/bundles')`. */
 export function gamedata(...segments: string[]): string {
   return resolve(gamedataRoot(), ...segments);
+}
+
+/**
+ * Pool éditorial (`.editorial/`, gitignoré) : celui du dossier courant, sinon celui
+ * du dépôt qui porte la racine gamedata. Un worktree n'a pas le sien ; son
+ * `GAMEDATA_ROOT` pointe le `.gamedata` du dépôt principal, où le pool est voisin.
+ */
+export function editorialRoot(root = gamedataRoot(), cwd = process.cwd()): string {
+  const local = resolve(cwd, '.editorial');
+  return existsSync(local) ? local : resolve(dirname(root), '.editorial');
 }
 
 /** Outillage tiers, partagé entre sources (jamais sous une racine alternative). */
