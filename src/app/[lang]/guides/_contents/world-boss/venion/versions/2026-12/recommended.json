@@ -3,9 +3,9 @@
     {
       "title": {
         "en": "Team: Fire, Water and Earth",
-        "jp": "チーム：火、水、土",
-        "kr": "팀: 불, 물, 흙",
-        "zh": "队伍：火、水和土",
+        "jp": "チーム：火・水・地属性",
+        "kr": "팀: 화·수·지속성",
+        "zh": "队伍：火、水、土属性",
         "fr": "Équipe : Feu, Eau et Terre",
         "es": "Equipo: Fuego, Agua y Tierra"
       },
@@ -17,7 +17,7 @@
             "jp": "{B/BT_STAT|ST_COUNTER_RATE}機能が内蔵されています。",
             "kr": "{B/BT_STAT|ST_COUNTER_RATE} 기능이 내장되어 있습니다.",
             "zh": "内置{B/BT_STAT|ST_COUNTER_RATE}功能。",
-            "fr": "{B/BT_STAT|ST_COUNTER_RATE} intégré.",
+            "fr": "{B/BT_STAT|ST_COUNTER_RATE} intégrée.",
             "es": "{B/BT_STAT|ST_COUNTER_RATE} integrado."
           }
         },
@@ -26,8 +26,8 @@
           "reason": {
             "en": "Good AoE DPS",
             "jp": "優れた範囲攻撃DPS",
-            "kr": "뛰어난 광역 대미지(AoE DPS)",
-            "zh": "优秀的范围伤害输出",
+            "kr": "뛰어난 광역 DPS",
+            "zh": "优秀的群体DPS",
             "fr": "Bon DPS de zone",
             "es": "Buen DPS de área de efecto"
           }
@@ -37,7 +37,7 @@
           "reason": {
             "en": "Support option to boost team damage",
             "jp": "チームの与ダメージを向上させるサポートオプション",
-            "kr": "팀의 대미지를 높이는 지원 옵션",
+            "kr": "팀의 데미지를 높이는 서포트 옵션",
             "zh": "增加团队伤害的辅助选项",
             "fr": "Option de soutien permettant d'augmenter les dégâts infligés par l'équipe",
             "es": "Opción de apoyo para aumentar el daño del equipo"
@@ -49,9 +49,9 @@
             "en": "Can lower the boss's Damage Reduction.",
             "jp": "ボスのダメージ軽減率を下げることができる。",
             "kr": "보스의 피해 감소 효과를 낮출 수 있습니다.",
-            "zh": "可以降低BOSS的伤害减免。",
-            "fr": "Peut réduire la réduction des dégâts du boss.",
-            "es": "Puede reducir la reducción de daño del jefe."
+            "zh": "可以降低首领的伤害减免。",
+            "fr": "Peuvent baisser la réduction de dégâts du boss.",
+            "es": "Pueden bajar la Reducción de Daño del jefe."
           }
         }
       ]
@@ -59,9 +59,9 @@
     {
       "title": {
         "en": "Team: Light and Dark",
-        "jp": "チーム：光と闇",
-        "kr": "팀: 빛과 어둠",
-        "zh": "队伍：光明与黑暗",
+        "jp": "チーム：光・闇属性",
+        "kr": "팀: 명·암속성",
+        "zh": "队伍：光与暗属性",
         "fr": "Équipe : Lumière et Ténèbres",
         "es": "Equipo: Luz y Oscuridad"
       },
@@ -72,7 +72,7 @@
             "en": "Characters that can {B/COUNTERATTACK} and should be placed on the left spot, since the boss's S1 always targets this spot.",
             "jp": "{B/COUNTERATTACK}可能なキャラクターは、ボスのS1が常にこの位置を攻撃対象とするため、左の位置に配置すべきです。",
             "kr": "{B/COUNTERATTACK}이 가능한 캐릭터는 왼쪽 위치에 배치해야 합니다. 보스의 S1은 항상 이 위치를 공격 대상으로 삼기 때문입니다.",
-            "zh": "能够{B/COUNTERATTACK}的角色应放置在左侧位置，因为BOSS的S1技能总是锁定该位置。",
+            "zh": "能够{B/COUNTERATTACK}的角色应放置在左侧位置，因为首领的S1总是以该位置为目标。",
             "fr": "Les personnages capables d'effectuer une {B/COUNTERATTACK} doivent être placés à gauche, car l'attaque S1 du boss cible toujours cet emplacement.",
             "es": "Personajes que pueden realizar un {B/COUNTERATTACK} y que deben colocarse en la posición de la izquierda, ya que el S1 del jefe siempre apunta a esa posición."
           }
@@ -82,8 +82,8 @@
           "reason": {
             "en": "{E/Light} DPS option with a {B/BT_ACTION_GAUGE} in their kit.",
             "jp": "スキルセットに{B/BT_ACTION_GAUGE}効果を持つ{E/Light}のDPSキャラクター。",
-            "kr": "스킬 구성에 {E/Light} DPS 옵션과 {B/BT_ACTION_GAUGE} 효과가 포함된 캐릭터.",
-            "zh": "技能组中包含{B/BT_ACTION_GAUGE}的{E/Light}型DPS职业。",
+            "kr": "스킬 구성에 {B/BT_ACTION_GAUGE}가 있는 {E/Light} DPS 옵션.",
+            "zh": "技能组中带有{B/BT_ACTION_GAUGE}的{E/Light}DPS选择。",
             "fr": "Option DPS {E/Light} avec {B/BT_ACTION_GAUGE} dans leur kit.",
             "es": "Opción DPS de {E/Light}, que incluye {B/BT_ACTION_GAUGE} en su kit."
           }
@@ -92,10 +92,10 @@
           "characters": ["Demiurge Drakhan", "Monad Eva", "Demiurge Saeran"],
           "reason": {
             "en": "Good {E/Light} and {E/Dark} support. Putting a {AS/Counterattack Set} on them can help you to survive.",
-            "jp": "{E/Light}と{E/Dark}のサポートに優れています。{AS/Counterattack Set}を装備させると、戦闘を乗り切るのに役立ちます。",
-            "kr": "{E/Light}과 {E/Dark}에 대한 지원이 훌륭합니다. {AS/Counterattack Set}를 구성하면 생존력을 높일 수 있습니다.",
-            "zh": "对{E/Light}和{E/Dark}的支援效果良好。给它们装备{AS/Counterattack Set}可以提高生存能力。",
-            "fr": "{E/Light} et {E/Dark} sont de bons soutiens. Leur attribuer un {AS/Counterattack Set} peut vous aider à survivre.",
+            "jp": "優秀な{E/Light}・{E/Dark}サポート。{AS/Counterattack Set}を装備させると生存しやすくなります。",
+            "kr": "좋은 {E/Light}·{E/Dark} 서포터. {AS/Counterattack Set}를 장착시키면 생존에 도움이 됩니다.",
+            "zh": "优秀的{E/Light}和{E/Dark}辅助。为其装备{AS/Counterattack Set}有助于生存。",
+            "fr": "Bons supports {E/Light} et {E/Dark}. Leur mettre un {AS/Counterattack Set} peut vous aider à survivre.",
             "es": "Buen apoyo de {E/Light} y {E/Dark}. Equiparlos con un {AS/Counterattack Set} puede ayudarte a sobrevivir."
           }
         }
