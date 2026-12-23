@@ -53,5 +53,15 @@ export function editorialRoot(root = gamedataRoot(), cwd = process.cwd()): strin
   return existsSync(local) ? local : resolve(dirname(root), '.editorial');
 }
 
+/**
+ * Dossier de l'outillage : celui du dossier courant, sinon celui du dépôt qui porte
+ * la racine gamedata (un worktree n'a pas de `.gamedata`). Toujours sous la racine
+ * par défaut, même quand `GAMEDATA_ROOT` pointe une racine alternative.
+ */
+export function toolsDir(root = gamedataRoot(), cwd = process.cwd()): string {
+  const local = resolve(cwd, DEFAULT_GAMEDATA_ROOT, 'tools');
+  return existsSync(local) ? local : resolve(dirname(root), DEFAULT_GAMEDATA_ROOT, 'tools');
+}
+
 /** Outillage tiers, partagé entre sources (jamais sous une racine alternative). */
-export const TOOLS_DIR = resolve(DEFAULT_GAMEDATA_ROOT, 'tools');
+export const TOOLS_DIR = toolsDir();
