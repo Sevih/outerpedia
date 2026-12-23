@@ -2,16 +2,16 @@
   "sections": [
     {
       "title": {
-        "en": "Light and Dark",
-        "jp": "光・闇属性",
-        "kr": "명·암속성",
-        "zh": "光与暗属性",
-        "fr": "Light et Dark",
-        "es": "Luz y Oscuro"
+        "en": "Main Team: Light and Dark",
+        "jp": "メインチーム：光・闇属性",
+        "kr": "주력 팀: 명·암속성",
+        "zh": "主队：光与暗属性",
+        "fr": "Équipe principale : Lumière et Ténèbres",
+        "es": "Equipo principal: Luz y Oscuro"
       },
       "slots": [
         ["Gnosis Dahlia", "Regina"],
-        ["Drakhan", "Demiurge Stella", "Demiurge Astei"],
+        ["Drakhan", "Demiurge Lambda", "Demiurge Stella", "Demiurge Astei"],
         ["Demiurge Luna", "Maxwell", "Demiurge Astei"],
         [
           "Monad Eva",
@@ -26,18 +26,18 @@
     },
     {
       "title": {
-        "en": "Fire, Water & Earth",
-        "jp": "火・水・地属性",
-        "kr": "화·수·지속성",
-        "zh": "火、水、土属性",
-        "fr": "Fire, Water et Earth",
-        "es": "Fuego, Agua y Tierra"
+        "en": "Relay Team: Fire, Water and Earth",
+        "jp": "交代チーム：火・水・地属性",
+        "kr": "교대 팀: 화·수·지속성",
+        "zh": "替换队：火、水、土属性",
+        "fr": "Équipe de relais : Feu, Eau et Terre",
+        "es": "Equipo de relevo: Fuego, Agua y Tierra"
       },
       "slots": [
-        ["Tamara", "Tamamo-no-Mae"],
-        ["Veronica", "Mene"],
-        ["Caren", "Kanon"],
-        ["Lyla", "Mene", "Laplace"]
+        ["Tamara", "Kitsune of Eternity Tamamo-no-Mae"],
+        ["Core Fusion Veronica", "Mene"],
+        ["Caren", "Kanon", "Santa Sweetheart Luna"],
+        ["Lyla", "Mene", "Resonance Hanbyul Lee"]
       ]
     }
   ]
