@@ -48,6 +48,14 @@ export function listTableNames(): string[] {
 
 const tableCache = new Map<string, { parsed: ParsedTable; mtimeMs: number }>();
 
+/**
+ * Les dialogues du scénario : la moitié du poids des tables à eux seuls, qu'aucun
+ * générateur ne lit. Seul le navigateur de tables de quick les ouvre, et son
+ * processus vit des heures : UN seul reste en mémoire, le dernier ouvert (ses
+ * pages suivantes restent immédiates), les autres sont relus au besoin.
+ */
+const HEAVY_TABLE = /^TextScenario/;
+
 function load(name: string): ParsedTable {
   const path = resolve(PARSED_DIR, `${name}.json`);
   // INVALIDATION PAR MTIME : l'admin Next est un processus long-running qui
@@ -69,6 +77,9 @@ function load(name: string): ParsedTable {
   }
   if (hit && hit.mtimeMs === mtimeMs) return hit.parsed;
   const parsed = JSON.parse(readFileSync(path, 'utf8')) as ParsedTable;
+  if (HEAVY_TABLE.test(name))
+    for (const other of tableCache.keys())
+      if (other !== name && HEAVY_TABLE.test(other)) tableCache.delete(other);
   tableCache.set(name, { parsed, mtimeMs });
   return parsed;
 }
