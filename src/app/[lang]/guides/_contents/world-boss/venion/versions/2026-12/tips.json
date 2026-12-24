@@ -19,12 +19,12 @@
           "es": "Explosión terrestre cambia el bono de Venion durante el combate, incluso dentro de una misma fase. Vigílalo y cambia de equipo en consecuencia."
         },
         {
-          "en": "Venion's basic attack always targets the first slot. Place a sturdy hero there, or one who can counter with the {B/BT_STAT|ST_COUNTER_RATE} buff (like {P/Midnight Rush Skadi}) or a {AS/Counterattack Set}.",
-          "jp": "ベニオンの通常スキルは必ず1番目の枠を狙います。耐久力の高いヒーローか、{B/BT_STAT|ST_COUNTER_RATE}バフ（{P/Midnight Rush Skadi}など）または{AS/Counterattack Set}で反撃できるヒーローを置きましょう。",
-          "kr": "베니온의 기본 공격은 항상 1번 자리를 노립니다. 튼튼한 영웅이나, {B/BT_STAT|ST_COUNTER_RATE} 버프({P/Midnight Rush Skadi} 등) 또는 {AS/Counterattack Set}로 반격할 수 있는 영웅을 배치하세요.",
-          "zh": "贝尼翁的基本攻击始终以1号位为目标。请在此放置坦度高的角色，或能通过{B/BT_STAT|ST_COUNTER_RATE}增益（如{P/Midnight Rush Skadi}）或{AS/Counterattack Set}进行反击的角色。",
-          "fr": "L'attaque de base de Venion vise toujours la première place. Mettez-y un héros solide, ou un héros qui peut contrer grâce au buff {B/BT_STAT|ST_COUNTER_RATE} (comme {P/Midnight Rush Skadi}) ou à un {AS/Counterattack Set}.",
-          "es": "El golpe básico de Venion siempre apunta a la primera posición. Coloca ahí a un héroe resistente, o a uno que pueda contraatacar con el bono {B/BT_STAT|ST_COUNTER_RATE} (como {P/Midnight Rush Skadi}) o con un {AS/Counterattack Set}."
+          "en": "Venion's basic attack always targets the first slot. Place a sturdy hero there, or one who can counter with the {B/BT_STAT|ST_COUNTER_RATE} buff (like {P/Midnight Rush Skadi}) or a {AS/Counterattack Set}. {P/Demiurge Lambda}'s S2 only counters AoE attacks, so it does not answer this one.",
+          "jp": "ベニオンの通常スキルは必ず1番目の枠を狙います。耐久力の高いヒーローか、{B/BT_STAT|ST_COUNTER_RATE}バフ（{P/Midnight Rush Skadi}など）または{AS/Counterattack Set}で反撃できるヒーローを置きましょう。{P/Demiurge Lambda}のS2は全体攻撃にしか反撃しないため、この攻撃には発動しません。",
+          "kr": "베니온의 기본 공격은 항상 1번 자리를 노립니다. 튼튼한 영웅이나, {B/BT_STAT|ST_COUNTER_RATE} 버프({P/Midnight Rush Skadi} 등) 또는 {AS/Counterattack Set}로 반격할 수 있는 영웅을 배치하세요. {P/Demiurge Lambda}의 S2는 전체 공격에만 반격하므로 이 공격에는 발동하지 않습니다.",
+          "zh": "贝尼翁的基本攻击始终以1号位为目标。请在此放置坦度高的角色，或能通过{B/BT_STAT|ST_COUNTER_RATE}增益（如{P/Midnight Rush Skadi}）或{AS/Counterattack Set}进行反击的角色。{P/Demiurge Lambda}的S2只反击群体攻击，因此不会对此攻击发动。",
+          "fr": "L'attaque de base de Venion vise toujours la première place. Mettez-y un héros solide, ou un héros qui peut contrer grâce au buff {B/BT_STAT|ST_COUNTER_RATE} (comme {P/Midnight Rush Skadi}) ou à un {AS/Counterattack Set}. Le S2 de {P/Demiurge Lambda} ne contre que les attaques de zone, donc pas celle-ci.",
+          "es": "El golpe básico de Venion siempre apunta a la primera posición. Coloca ahí a un héroe resistente, o a uno que pueda contraatacar con el bono {B/BT_STAT|ST_COUNTER_RATE} (como {P/Midnight Rush Skadi}) o con un {AS/Counterattack Set}. El S2 de {P/Demiurge Lambda} solo contraataca los ataques de área, así que no responde a este."
         },
         {
           "en": "For gear, aim for Penetration first: a Penetration accessory, then {AS/Penetration}. {D/BT_STAT|ST_DEF} does not work on Venion.",
@@ -35,12 +35,12 @@
           "es": "En el equipo, prioriza la Penetración: un accesorio de Penetración y luego {AS/Penetration}. {D/BT_STAT|ST_DEF} no afecta a Venion."
         },
         {
-          "en": "Your team's Speed is 0, and Extra Skills and Extra Turns are disabled for the whole battle. Passive counters, like the S2 of {P/Demiurge Lambda} or {P/Gnosis Dahlia}, do not trigger.",
-          "jp": "味方全体のスピードは0になり、戦闘中ずっと追加スキルと追加ターンが封印されます。{P/Demiurge Lambda}や{P/Gnosis Dahlia}のS2のようなパッシブの反撃は発動しません。",
-          "kr": "아군 전체의 속도가 0이 되고, 전투 내내 추가 스킬과 추가 턴이 봉인됩니다. {P/Demiurge Lambda}나 {P/Gnosis Dahlia}의 S2 같은 패시브 반격은 발동하지 않습니다.",
-          "zh": "我方全体速度变为0，且整场战斗中额外技能与额外回合均被封印。{P/Demiurge Lambda}或{P/Gnosis Dahlia}的S2等被动反击不会发动。",
-          "fr": "La vitesse de votre équipe est à 0, et les compétences bonus et tours bonus sont désactivés pendant tout le combat. Les contres passifs, comme le S2 de {P/Demiurge Lambda} ou de {P/Gnosis Dahlia}, ne se déclenchent pas.",
-          "es": "La Velocidad de tu equipo es 0, y las Habilidades Extra y los Turnos Adicionales están desactivados durante todo el combate. Los contraataques pasivos, como el S2 de {P/Demiurge Lambda} o {P/Gnosis Dahlia}, no se activan."
+          "en": "Your team's Speed is 0, and Extra Skills and Extra Turns are disabled for the whole battle.",
+          "jp": "味方全体のスピードは0になり、戦闘中ずっと追加スキルと追加ターンが封印されます。",
+          "kr": "아군 전체의 속도가 0이 되고, 전투 내내 추가 스킬과 추가 턴이 봉인됩니다.",
+          "zh": "我方全体速度变为0，且整场战斗中额外技能与额外回合均被封印。",
+          "fr": "La vitesse de votre équipe est à 0, et les compétences bonus et tours bonus sont désactivés pendant tout le combat.",
+          "es": "La Velocidad de tu equipo es 0, y las Habilidades Extra y los Turnos Adicionales están desactivados durante todo el combate."
         },
         {
           "en": "Once {P/Demiurge Saeran} transforms into the Demon, Extra Turns are no longer disabled for her: from 5 stars, her {SK/Demiurge Saeran|S1} with Burst 3 gives her one more turn.",
