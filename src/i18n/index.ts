@@ -11,9 +11,9 @@ export type TFunction = (key: TranslationKey, vars?: Record<string, string | num
 export const loadMessages = cache(async (lang: Lang): Promise<Messages> => {
   const safeLang = normalizeLang(lang);
   // `webpackExclude` : le glob de ce dynamic import balaie tout `locales/*.ts` ;
-  // sans ça, webpack (dev) embarque `keys.test.ts` → vitest → vite (warning
+  // sans ça, `next dev --webpack` embarque `keys.test.ts` → vitest → vite (warning
   // `import.meta`). `safeLang` est déjà validé, le test n'est jamais chargé au
-  // runtime — on l'exclut juste du graphe. Commentaire ignoré par Turbopack (prod).
+  // runtime — on l'exclut juste du graphe. Commentaire ignoré par Turbopack (dev et prod).
   const mod = await import(/* webpackExclude: /\.test\.ts$/ */ `./locales/${safeLang}.ts`);
   return mod.default;
 });

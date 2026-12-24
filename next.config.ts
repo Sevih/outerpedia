@@ -1,6 +1,5 @@
 import type { NextConfig } from 'next';
 import { readFileSync } from 'fs';
-import { join, relative } from 'path';
 
 // Version from package.json — single source of truth, exposed to the client.
 const { version } = JSON.parse(readFileSync('./package.json', 'utf-8'));
@@ -80,38 +79,7 @@ const securityHeaders = [
 const base = ['tsx', 'ts', 'jsx', 'js'];
 const pageExtensions = isDev ? [...base.map((e) => `dev.${e}`), ...base] : base;
 
-// Dev seulement : chaque JSON de `data/` dans UN fichier partagé
-// (`.next/dev/server/data-chunks/`). En dev, Next ne partage entre les pages que
-// `node_modules` ; le reste est recopié dans le fichier de chaque import
-// dynamique. Or ouvrir un guide les compile tous (`guide-detail.tsx`) :
-// skills.json y était 138 fois, 20 Mo de modules en faisaient 1 400. Ces copies
-// partaient dans le cache disque de webpack, relu en mémoire au redémarrage :
-// 9 Go après cinq pages, contre 3 avec ce partage (mesuré le 23/12/2026).
-// La prod se construit avec Turbopack et ne reçoit pas cette clé.
-const DATA_DIR = join(process.cwd(), 'data');
-const shareDataJson: NextConfig['webpack'] = (config, { isServer, nextRuntime }) => {
-  const split = config.optimization?.splitChunks;
-  if (!isServer || nextRuntime !== 'nodejs' || !split?.cacheGroups) return config;
-  split.cacheGroups.dataJson = {
-    test: (m: { nameForCondition(): string | null }) => {
-      const file = m.nameForCondition();
-      return !!file && file.endsWith('.json') && !relative(DATA_DIR, file).startsWith('..');
-    },
-    name: (m: { nameForCondition(): string }) =>
-      `data-chunks/${relative(DATA_DIR, m.nameForCondition()).replace(/[\\/]/g, '_')}`,
-    chunks: 'all',
-    reuseExistingChunk: true,
-    minSize: 0,
-    minChunks: 1,
-    maxAsyncRequests: 300,
-    maxInitialRequests: 300,
-  };
-  return config;
-};
-
 const nextConfig: NextConfig = {
-  ...(isDev ? { webpack: shareDataJson } : {}),
-
   // Standalone output -> minimal production image for Docker.
   output: 'standalone',
 

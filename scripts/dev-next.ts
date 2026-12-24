@@ -10,8 +10,12 @@
  * de requête `/images/...` servie en 200 est tue, tout le reste passe intact.
  *
  * Invoqué par `pnpm dev` (concurrently) à la place de `next dev` ; les
- * arguments sont transmis tels quels (`--webpack`…). Avant ce wrapper, Next
- * était déjà piped par concurrently : rien ne change pour lui (TTY, couleurs).
+ * arguments sont transmis tels quels. Avant ce wrapper, Next était déjà piped
+ * par concurrently : rien ne change pour lui (TTY, couleurs).
+ *
+ * Bundler : Turbopack, le défaut de Next, 1 à 2 Go après cinq pages (mesuré le
+ * 24/12/2026). Ajouter `--webpack` au script `dev` y revient, à 9 Go : reprendre
+ * alors le partage des JSON de `data/` de f25299cd, qui ramenait à 3.
  */
 import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
@@ -30,12 +34,7 @@ const isQuiet = (line: string) => QUIET.test(line.replace(ANSI, ''));
 // (~15 Go sur 31) et ne se relance qu'à 80 % de ce plafond ; avec un plafond
 // bas, il se relance proprement (« Server is approaching the used memory
 // threshold, restarting... »).
-// Il ne borne QUE le tas, pas les tampons, et c'est là que passait la mémoire :
-// au redémarrage, webpack relit son cache disque (`.next/dev/cache`) hors du
-// tas, 8 Go de tampons pour 0,5 Go de tas après une page (mesuré le 23/12/2026).
-// La cause, des JSON recopiés dans chaque guide, est traitée dans
-// `next.config.ts` (`shareDataJson`) ; si la mémoire remonte, regarder d'abord
-// la taille de `.next/dev/cache`.
+// Il ne borne QUE le tas : la mémoire native de Turbopack n'y est pas comptée.
 // Un `--max-old-space-size` déjà présent dans NODE_OPTIONS reste prioritaire.
 const HEAP_MB = 6144;
 const nodeOptions = process.env.NODE_OPTIONS ?? '';
