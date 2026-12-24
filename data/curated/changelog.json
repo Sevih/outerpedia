@@ -1,5 +1,36 @@
 [
   {
+    "id": "98a6ad69",
+    "date": "2026-12-24",
+    "type": "update",
+    "title": {
+      "en": "Walking Fortress Vault Venion",
+      "jp": "歩行要塞バルトベニオン",
+      "kr": "보행요새 발트베니온",
+      "zh": "移动要塞瓦尔特贝尼翁",
+      "fr": "Venion du Caveau de Walking Fortress",
+      "es": "Fortaleza ambulante Vault Venion"
+    },
+    "content": {
+      "en": [
+        "Walking Fortress Vault Venion World Boss guide updated for the December 2026 version."
+      ],
+      "jp": ["歩行要塞バルトベニオン ワールドボスガイドが2026年12月版にアップデートされました。"],
+      "kr": ["보행요새 발트베니온 월드 보스 가이드가 2026년 12월 버전으로 업데이트되었습니다."],
+      "zh": ["移动要塞瓦尔特贝尼翁 世界首领指南已更新至2026年12月版本。"],
+      "fr": [
+        "Le guide Boss mondial Venion du Caveau de Walking Fortress a été mis à jour pour la version de décembre 2026."
+      ],
+      "es": [
+        "La guía de Jefe Mundial Fortaleza ambulante Vault Venion se ha actualizado para la versión de diciembre de 2026."
+      ]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/world-boss/venion"
+    }
+  },
+  {
     "id": "700aea50",
     "date": "2026-12-22",
     "type": "guide",
