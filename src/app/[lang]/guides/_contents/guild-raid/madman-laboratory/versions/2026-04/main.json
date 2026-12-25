@@ -148,12 +148,12 @@
             },
             "notes": [
               {
-                "en": "S3 > S2 Burn Lv 2 > S1",
-                "jp": "S3 > S2バーンLv2 > S1",
-                "kr": "S3 > S2 번 Lv 2 > S1",
-                "zh": "S3 > S2烧伤Lv2 > S1",
-                "fr": "S3 > S2 Burn Niv 2 > S1",
-                "es": "S3 > S2 Quemadura Nv 2 > S1"
+                "en": "S3 > S2 Burst Lv 2 > S1",
+                "jp": "S3 > S2バーストLv2 > S1",
+                "kr": "S3 > S2 버스트 Lv 2 > S1",
+                "zh": "S3 > S2爆发Lv2 > S1",
+                "fr": "S3 > S2 Burst Niv 2 > S1",
+                "es": "S3 > S2 Burst Nv 2 > S1"
               }
             ]
           },
@@ -189,12 +189,12 @@
             },
             "notes": [
               {
-                "en": "Only S1 Burn Lv 1 exept for first break when she will use Skill Chain",
-                "jp": "最初のブレイク時のチェーンスキル以外はS1バーンLv1のみ",
-                "kr": "첫 브레이크 스킬 체인 외에는 S1 번 Lv 1만 사용",
-                "zh": "除了第一次力竭时的连携技能外，只用S1烧伤Lv1",
-                "fr": "Uniquement S1 Burn Niv 1 sauf pour le premier break où elle utilisera la Skill Chain",
-                "es": "Solo S1 Quemadura Nv 1, excepto en el primer break donde usará Ataque en Cadena"
+                "en": "Only S1 Burst Lv 1 exept for first break when she will use Skill Chain",
+                "jp": "最初のブレイク時のチェーンスキル以外はS1バーストLv1のみ",
+                "kr": "첫 브레이크 스킬 체인 외에는 S1 버스트 Lv 1만 사용",
+                "zh": "除了第一次力竭时的连携技能外，只用S1爆发Lv1",
+                "fr": "Uniquement S1 Burst Niv 1 sauf pour le premier break où elle utilisera la Skill Chain",
+                "es": "Solo S1 Burst Nv 1, excepto en el primer break donde usará Ataque en Cadena"
               }
             ]
           },
