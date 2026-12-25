@@ -1486,7 +1486,6 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
         argv: process.argv,
         env: LAUNCH_ENV,
         cwd: process.cwd(),
-        platform: process.platform,
         server,
         spawn,
         exit: (code) => process.exit(code),

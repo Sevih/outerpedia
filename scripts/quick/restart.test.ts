@@ -1,5 +1,7 @@
 import type { SpawnOptions } from 'node:child_process';
 import { EventEmitter } from 'node:events';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   PORT_RETRIES,
@@ -13,6 +15,7 @@ import {
   restartCommand,
   restartQuick,
   restartRefusal,
+  startQuick,
   takeRestartMark,
   type Busy,
   type Env,
@@ -251,6 +254,60 @@ describe('« Relancer quick » — la relance', () => {
     deps.closeTimeoutMs = 5;
     await restartQuick(deps);
     expect(events).toEqual(['close', 'closeAllConnections', 'spawn', `exit ${RESTART_EXIT_CODE}`]);
+  });
+});
+
+describe('« Relancer quick » — la plateforme du poste', () => {
+  const win = process.platform === 'win32';
+
+  it('sans plateforme donnée, c’est celle du poste ; `server.ts` n’en donne pas', async () => {
+    const { deps, spawned } = bench();
+    await restartQuick({ ...deps, platform: undefined });
+    expect(spawned).toHaveLength(win ? 0 : 1);
+    const read = (name: string) => readFileSync(resolve(import.meta.dirname, name), 'utf8');
+    for (const name of ['server.ts', 'run.ts']) expect(read(name), name).not.toMatch(/platform:/);
+  });
+
+  /** `startQuick` sur un serveur factice qui sort avec chacun de `codes`, dans l'ordre. */
+  async function start(platform: string | undefined, codes: (number | null | Error)[]) {
+    const { deps, exits, said } = bench();
+    const runs: { args: string[]; mark: string | undefined }[] = [];
+    let loads = 0;
+    await startQuick({
+      ...deps,
+      platform,
+      load: async () => loads++,
+      spawn(_command, args, options) {
+        runs.push({ args, mark: options.env?.[RESTART_MARK] });
+        const child = new EventEmitter();
+        const end = codes.shift() ?? null;
+        setTimeout(() =>
+          end instanceof Error ? child.emit('error', end) : child.emit('exit', end),
+        );
+        return child;
+      },
+    });
+    return { runs, loads, exits, said };
+  }
+
+  it('Windows : le serveur en enfant, relancé AVEC la marque, puis son code rendu', async () => {
+    const out = await start('win32', [RESTART_EXIT_CODE, RESTART_EXIT_CODE, 0]);
+    expect(out.runs.map((r) => r.mark)).toEqual([undefined, '1', '1']);
+    for (const { args } of out.runs)
+      expect(args.slice(-2)).toEqual(['/repo/scripts/quick/server.ts', '--no-open']);
+    expect([out.exits, out.loads]).toEqual([[0], 0]);
+  });
+
+  it('Windows : tué ou jamais parti, sortie en 1 sans relance', async () => {
+    expect((await start('win32', [null])).exits).toEqual([1]);
+    const failed = await start('win32', [new Error('spawn ENOENT')]);
+    expect([failed.exits, failed.runs.length]).toEqual([[1], 1]);
+    expect(failed.said.at(-1)).toContain('spawn ENOENT');
+  });
+
+  it('ailleurs : le serveur dans ce processus ; par défaut, la plateforme du poste', async () => {
+    expect(await start('linux', [])).toMatchObject({ runs: [], loads: 1, exits: [] });
+    expect((await start(undefined, [0])).loads).toBe(win ? 0 : 1);
   });
 });
 

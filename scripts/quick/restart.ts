@@ -188,8 +188,8 @@ export interface Spawned {
 }
 
 export interface RestartDeps extends Launch {
-  /** `process.platform` : sous `win32`, rien n'est lancé d'ici. */
-  platform: string;
+  /** Pour les tests ; sinon celle du poste. Sous `win32`, rien n'est lancé d'ici. */
+  platform?: string;
   server: Closable;
   spawn: (command: string, args: string[], options: SpawnOptions) => Spawned;
   exit: (code: number) => void;
@@ -231,7 +231,7 @@ export async function restartQuick(deps: RestartDeps): Promise<void> {
     if (!said) deps.say('quick : un geste court encore, la relance attend sa fin…');
     await new Promise((done) => setTimeout(done, deps.pollMs ?? 100));
   }
-  if (deps.platform === 'win32') {
+  if ((deps.platform ?? process.platform) === 'win32') {
     deps.say(
       'quick : port libéré, le lanceur démarre le nouveau quick (sans lanceur : `pnpm quick`).',
     );
@@ -275,6 +275,48 @@ export function restartAnswer(
     body: { ok: true, log: ['quick redémarre…'], pid, host },
     restart: true,
   };
+}
+
+export interface StartDeps extends Launch {
+  /** Pour les tests ; sinon celle du poste. */
+  platform?: string;
+  spawn: (
+    command: string,
+    args: string[],
+    options: SpawnOptions,
+  ) => {
+    once(event: 'exit', listener: (code: number | null) => void): unknown;
+    once(event: 'error', listener: (err: Error) => void): unknown;
+  };
+  /** Le serveur, dans ce processus. */
+  load: () => Promise<unknown>;
+  exit: (code: number) => void;
+  say: (line: string) => void;
+}
+
+/** Le lancement de `run.ts` : sous Windows, le serveur en enfant, relancé d'ici ; sinon, ici même. */
+export async function startQuick(deps: StartDeps): Promise<void> {
+  if ((deps.platform ?? process.platform) !== 'win32') {
+    await deps.load();
+    return;
+  }
+  const code = await keepRunning(
+    (restarted) =>
+      new Promise((done) => {
+        const { command, args, options } = restartCommand(deps);
+        const child = deps.spawn(
+          command,
+          args,
+          restarted ? options : { ...options, env: deps.env },
+        );
+        child.once('error', (e) => {
+          deps.say(`quick : lancement impossible — ${e.message}`);
+          done(1);
+        });
+        child.once('exit', (exit) => done(exit ?? 1));
+      }),
+  );
+  deps.exit(code);
 }
 
 /** Ce que le nouveau quick fait d'un port encore pris, au `tries`-ième refus. */

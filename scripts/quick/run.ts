@@ -12,26 +12,17 @@
  */
 import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
-import { RESTART_MARK, keepRunning } from './restart';
+import { startQuick } from './restart';
 
-/** Un serveur, jusqu'à sa sortie : son code. */
-const serve = (restarted: boolean): Promise<number> =>
-  new Promise((done) => {
-    const child = spawn(
-      process.execPath,
-      [...process.execArgv, resolve(import.meta.dirname, 'server.ts'), ...process.argv.slice(2)],
-      {
-        env: restarted ? { ...process.env, [RESTART_MARK]: '1' } : process.env,
-        stdio: 'inherit',
-      },
-    );
-    child.once('error', (e) => {
-      console.error(`quick : lancement impossible — ${e.message}`);
-      done(1);
-    });
-    child.once('exit', (code) => done(code ?? 1));
-  });
-
-// Pas d'`await` ici : tsx compile ce dépôt en CommonJS, qui le refuse hors d'une fonction.
-if (process.platform === 'win32') void keepRunning(serve).then((code) => process.exit(code));
-else void import('./server');
+// Rien que du branchement : la décision et la boucle sont dans `startQuick`, testé.
+void startQuick({
+  execPath: process.execPath,
+  execArgv: process.execArgv,
+  argv: [process.execPath, resolve(import.meta.dirname, 'server.ts'), ...process.argv.slice(2)],
+  env: process.env,
+  cwd: process.cwd(),
+  spawn,
+  load: () => import('./server'),
+  exit: (code) => process.exit(code),
+  say: (line) => console.error(line),
+});
