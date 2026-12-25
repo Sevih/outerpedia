@@ -84,7 +84,7 @@
           "p": {
             "en": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 musn't exceed 50K damage (you don't want the boss to strike you with his enrage move)",
             "jp": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2のダメージは5万を超えてはいけません（ボスの狂暴化攻撃を受けたくない）",
-            "kr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2의 데미지가 5만을 초과하면 안 됩니다 (보스의 광폭화 공격을 받고 싶지 않음)",
+            "kr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2의 피해가 5만을 초과하면 안 됩니다 (보스의 광폭화 공격을 받고 싶지 않음)",
             "zh": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2的伤害不能超过5万（你不想让首领使用狂暴技能）",
             "fr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 ne doivent pas dépasser 50K de dégâts (vous ne voulez pas que le Boss vous frappe avec sa compétence d'enrage)",
             "es": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 no deben superar los 50K de daño (no quieres que el jefe te golpee con su movimiento de enrage)"

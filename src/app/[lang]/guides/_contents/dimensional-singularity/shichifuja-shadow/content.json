@@ -30,7 +30,7 @@
         {
           "en": "Boss takes increased DMG from {B/BT_COUNTERATTACK}, {B/BT_REVENGE} and {B/BT_CALL_BACKUP} (+200%) but flat -50% otherwise — prioritize counterattack/dual-attack damage sources.",
           "jp": "ボスは{B/BT_COUNTERATTACK}・{B/BT_REVENGE}・{B/BT_CALL_BACKUP}から受けるダメージが+200%、それ以外は-50%。反撃/連携系のダメージソースを優先。",
-          "kr": "보스는 {B/BT_COUNTERATTACK}, {B/BT_REVENGE}, {B/BT_CALL_BACKUP}로부터 +200% 피해를 받고 그 외는 -50% — 반격/협공 데미지 소스를 우선합니다.",
+          "kr": "보스는 {B/BT_COUNTERATTACK}, {B/BT_REVENGE}, {B/BT_CALL_BACKUP}로부터 +200% 피해를 받고 그 외는 -50% — 반격/협공 피해 소스를 우선합니다.",
           "zh": "首领从{B/BT_COUNTERATTACK}、{B/BT_REVENGE}和{B/BT_CALL_BACKUP}受到+200%伤害，其他情况-50% — 优先选择反击/夹攻伤害来源。",
           "fr": "Le Boss subit des dégâts accrus des {B/BT_COUNTERATTACK}, {B/BT_REVENGE} et {B/BT_CALL_BACKUP} (+200%) mais -50% fixe sinon — privilégiez les sources de dégâts de contre-attaque/attaque double.",
           "es": "El jefe recibe más daño de {B/BT_COUNTERATTACK}, {B/BT_REVENGE} y {B/BT_CALL_BACKUP} (+200%) pero -50% de forma general en el resto — prioriza fuentes de daño de contraataque/ataque doble."

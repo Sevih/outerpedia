@@ -229,7 +229,7 @@ export const LABELS = {
   transcendenceDesc2: {
     en: 'Note: Demiurge and Limited units cannot be farmed via Doppelgänger and their transcends may have different bonuses, often including unique passives instead of stat buffs (e.g., {P/Demiurge Drakhan} reduces AoE damage) and don’t follow the generic transcendence effects.',
     jp: '注意：デミウルゴスと限定ユニットは自己像幻視退治でファームできず、異なるボーナスを持つ場合があります。多くの場合、ステータスバフの代わりにユニークなパッシブ（例：{P/Demiurge Drakhan}はAoEダメージを軽減）を含み、一般的な超越効果に従いません。',
-    kr: '참고: 데미우르고스와 한정 유닛은 도플갱어에서 파밍할 수 없으며, 스탯 버프 대신 고유 패시브(예: {P/Demiurge Drakhan}은 광역 데미지 감소)를 포함하는 다른 보너스를 가질 수 있으며, 일반적인 초월 효과를 따르지 않습니다.',
+    kr: '참고: 데미우르고스와 한정 유닛은 도플갱어에서 파밍할 수 없으며, 스탯 버프 대신 고유 패시브(예: {P/Demiurge Drakhan}은 광역 피해 감소)를 포함하는 다른 보너스를 가질 수 있으며, 일반적인 초월 효과를 따르지 않습니다.',
     zh: '注意：创世之神和限定角色无法通过击退二重身获取，它们可能有不同的加成，通常包括独特的被动技能而非属性加成（例如{P/Demiurge Drakhan}减少群体伤害），并且不遵循通用的超越效果。',
     fr: 'Note : Les unités Demiurge et Limited ne peuvent pas être farmées via Doppelganger et leurs transcends peuvent avoir des bonus différents, incluant souvent des passives uniques au lieu de Buffs de stat (ex : {P/Demiurge Drakhan} réduit les dégâts AoE) et ne suivent pas les effets de transcendance génériques.',
     es: 'Nota: las unidades Demiurgo y Limitadas no se pueden farmear mediante Doppelgänger y sus trascendencias pueden tener bonos diferentes, a menudo incluyendo pasivas únicas en lugar de bonos de estadísticas (p. ej., {P/Demiurge Drakhan} reduce el daño en área) y no siguen los efectos de trascendencia genéricos.',

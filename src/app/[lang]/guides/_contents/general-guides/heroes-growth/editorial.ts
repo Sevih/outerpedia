@@ -101,7 +101,7 @@ export const TRANSCENDENCE_STEPS: TranscendStep[] = [
     effect: {
       en: '1★/2★ gain a self-stat, 3★ gains a team-stat. All gain +1 Chain Passive Weakness Gauge Damage.',
       jp: '1★/2★は自己ステータス、3★はチームステータスを獲得。全員が+1チェーンパッシブ弱点ゲージダメージを獲得。',
-      kr: '1★/2★는 자기 스탯, 3★는 팀 스탯 획득. 모두 +1 체인 패시브 약점 게이지 데미지 획득.',
+      kr: '1★/2★는 자기 스탯, 3★는 팀 스탯 획득. 모두 +1 체인 패시브 약점 게이지 피해 획득.',
       zh: '1★/2★获得自身属性，3★获得团队属性。全员获得+1连携被动弱点槽伤害。',
       fr: '1★/2★ gagnent un self-stat, 3★ un team-stat. Tous gagnent +1 dégâts Chain Passive Weakness Gauge.',
       es: '1★/2★ ganan una self-stat, 3★ gana una team-stat. Todas ganan +1 de Daño al Chain Passive Weakness Gauge.',

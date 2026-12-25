@@ -245,7 +245,7 @@
           "p": {
             "en": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 musn't exceed 50K damage (you don't want the boss to strike you with his enrage move)",
             "jp": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2のダメージは5万を超えてはいけません（ボスの狂暴化攻撃を受けたくない）",
-            "kr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2의 데미지가 5만을 초과하면 안 됩니다 (보스의 광폭화 공격을 받고 싶지 않음)",
+            "kr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2의 피해가 5만을 초과하면 안 됩니다 (보스의 광폭화 공격을 받고 싶지 않음)",
             "zh": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2的伤害不能超过5万（你不想让首领使用狂暴技能）",
             "fr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 ne doivent pas dépasser 50K de dégâts (vous ne voulez pas que le Boss vous frappe avec sa compétence d'enrage)",
             "es": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 no deben superar los 50K de daño (no quieres que el jefe te golpee con su movimiento de enrage)"
@@ -322,7 +322,7 @@
               {
                 "en": "Be careful her S3 doesn't exceed 50K damage — that would proc the boss revenge move",
                 "jp": "S3のダメージが5万を超えないように注意（ボスの狂暴化攻撃が発動します）",
-                "kr": "S3 데미지가 5만을 초과하지 않도록 주의 (보스의 광폭화 공격이 발동됩니다)",
+                "kr": "S3 피해가 5만을 초과하지 않도록 주의 (보스의 광폭화 공격이 발동됩니다)",
                 "zh": "注意S3伤害不能超过5万（否则会触发首领的狂暴技能）",
                 "fr": "Attention à ce que son S3 ne dépasse pas 50K de dégâts — cela déclencherait la compétence de revenge du Boss",
                 "es": "Ten cuidado de que su S3 no exceda los 50K de daño — eso activaría el movimiento de venganza del jefe"

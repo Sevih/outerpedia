@@ -3,7 +3,7 @@
     {
       "en": "Deals increased damage to {D/BT_STUN} targets with ultimate skill.",
       "jp": "究極スキルで{D/BT_STUN}状態のターゲットに増加したダメージを与えます。",
-      "kr": "필살기로 {D/BT_STUN} 상태의 대상에게 증가된 데미지를 입힙니다.",
+      "kr": "필살기로 {D/BT_STUN} 상태의 대상에게 증가된 피해를 입힙니다.",
       "zh": "使用必杀技对{D/BT_STUN}状态的目标造成增加的伤害。",
       "fr": "Inflige des dégâts accrus aux cibles {D/BT_STUN} avec sa compétence ultime.",
       "es": "Inflige daño aumentado a objetivos {D/BT_STUN} con la skill definitiva."
@@ -19,7 +19,7 @@
     {
       "en": "Greatly reduces damage taken from {C/Striker} enemies, but increases damage taken from {C/Mage} and {C/Ranger} enemies.",
       "jp": "{C/Striker}の敵から受けるダメージを大幅に減少させますが、{C/Mage}と{C/Ranger}の敵から受けるダメージが増加します。",
-      "kr": "{C/Striker} 적으로부터 받는 데미지를 크게 감소시키지만, {C/Mage}와 {C/Ranger} 적으로부터 받는 데미지가 증가합니다.",
+      "kr": "{C/Striker} 적으로부터 받는 피해를 크게 감소시키지만, {C/Mage}와 {C/Ranger} 적으로부터 받는 피해가 증가합니다.",
       "zh": "大幅减少来自{C/Striker}敌人的伤害，但增加来自{C/Mage}和{C/Ranger}敌人的伤害。",
       "fr": "Réduit fortement les dégâts subis de la part des ennemis {C/Striker}, mais augmente les dégâts subis de la part des ennemis {C/Mage} et {C/Ranger}.",
       "es": "Reduce en gran medida el daño recibido de enemigos {C/Striker}, pero aumenta el daño recibido de enemigos {C/Mage} y {C/Ranger}."

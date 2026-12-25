@@ -190,7 +190,7 @@
           "reason": {
             "en": "Stacking defense down, attack up and dmg bonus",
             "jp": "防御ダウン、攻撃アップ、ダメージボーナスを積み重ねる",
-            "kr": "방어력 감소, 공격력 증가 및 데미지 보너스 중첩",
+            "kr": "방어력 감소, 공격력 증가 및 피해 보너스 중첩",
             "zh": "叠加防御下、攻击上和伤害加成",
             "fr": "Cumul de la défense, de l'attaque et du bonus de dégâts",
             "es": "Acumula reducción de Defensa, aumento de Ataque y bono de daño"
@@ -201,7 +201,7 @@
           "reason": {
             "en": "Boss damage bonus for {E/Fire} element",
             "jp": "「{E/Fire}」要素のボスへのダメージボーナス",
-            "kr": "{E/Fire} 원소의 보스 데미지 보너스",
+            "kr": "{E/Fire} 원소의 보스 피해 보너스",
             "zh": "{E/Fire}元素的首领伤害加成",
             "fr": "Bonus de dégâts contre les boss pour l'élément «{E/Fire} »",
             "es": "Bono de daño a jefe para el elemento {E/Fire}"
@@ -234,7 +234,7 @@
           "reason": {
             "en": "High damage while she can stay up",
             "jp": "立ち上がっている間は高いダメージを与える",
-            "kr": "서 있을 수 있는 동안 높은 데미지를 입힙니다",
+            "kr": "서 있을 수 있는 동안 높은 피해를 입힙니다",
             "zh": "在能够保持站立的同时造成高伤害",
             "fr": "Elle inflige des dégâts importants tant qu’elle reste debout",
             "es": "Alto daño mientras logre mantenerse en pie"

@@ -85,7 +85,7 @@
       "reason": {
         "en": "Team-wide buffs to boost your damage: {B/GIFT_OF_BUFFS} from {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} and {B/BT_STAT|ST_ATK} from {P/Valentine}.",
         "jp": "チーム全体のダメージをアップさせるバフ：{B/GIFT_OF_BUFFS}（{P/Holy Night's Blessing Dianne}）、{B/BT_STAT|ST_CRITICAL_RATE}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}、そして{B/BT_STAT|ST_ATK}（{P/Valentine}）。",
-        "kr": "팀 전체의 데미지를 높여주는 버프: {B/GIFT_OF_BUFFS} ({P/Holy Night's Blessing Dianne} 제공), {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_STAT|ST_ATK} ({P/Valentine} 제공).",
+        "kr": "팀 전체의 피해를 높여주는 버프: {B/GIFT_OF_BUFFS} ({P/Holy Night's Blessing Dianne} 제공), {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_STAT|ST_ATK} ({P/Valentine} 제공).",
         "zh": "全队增益效果，助你提升伤害：来自{P/Holy Night's Blessing Dianne}的{B/GIFT_OF_BUFFS}，以及来自{P/Valentine}的{B/BT_STAT|ST_CRITICAL_RATE}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}和{B/BT_STAT|ST_ATK}。",
         "fr": "Des buffs pour toute l'équipe qui augmentent vos dégâts : {B/GIFT_OF_BUFFS} de {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} et {B/BT_STAT|ST_ATK} de {P/Valentine}.",
         "es": "Mejoras para todo el equipo que aumentan tu daño: {B/GIFT_OF_BUFFS} de {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} y {B/BT_STAT|ST_ATK} de {P/Valentine}."

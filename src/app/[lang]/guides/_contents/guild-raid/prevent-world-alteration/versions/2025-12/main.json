@@ -62,7 +62,7 @@
             {
               "en": "Minimum 4★ transcendence with max level chain skill for 6 WG damage on chain",
               "jp": "最低4★超越、チェーンスキル最大レベルでチェーン時6 WGダメージ",
-              "kr": "최소 4★ 초월, 스킬 체인 최대 레벨로 체인 시 6 WG 데미지",
+              "kr": "최소 4★ 초월, 스킬 체인 최대 레벨로 체인 시 6 WG 피해",
               "zh": "最低4★超越，连携技能满级在连携时获得6 WG伤害",
               "fr": "Transcendance 4★ minimum avec chain skill au niveau max pour 6 de dégâts de WG sur la chaîne",
               "es": "Trascendencia mínima de 4★ con chain skill de nivel máximo para 6 de daño WG en cadena"
@@ -103,7 +103,7 @@
           "p": {
             "en": "TIP: Killing both orbs at the same time only counts as killing ONE orb for the Geas power boost on unit dying. It's better to kill each orb one by one whenever possible for maximum damage boost.",
             "jp": "ヒント: 両方のオーブを同時に倒すと、ギアスのユニット死亡パワーブーストでは1体分としかカウントされない。最大ダメージブーストのため、可能な限りオーブを1体ずつ倒す方が良い。",
-            "kr": "팁: 두 오브를 동시에 처치하면 기아스의 유닛 사망 파워 부스트에서 1개로만 카운트됩니다. 최대 데미지 부스트를 위해 가능하면 오브를 하나씩 처치하는 것이 좋습니다.",
+            "kr": "팁: 두 오브를 동시에 처치하면 기아스의 유닛 사망 파워 부스트에서 1개로만 카운트됩니다. 최대 피해 부스트를 위해 가능하면 오브를 하나씩 처치하는 것이 좋습니다.",
             "zh": "提示：同时击杀两个球只算击杀一个球的基亚斯单位死亡能量提升。为了最大伤害提升，尽可能一个一个击杀球。",
             "fr": "ASTUCE : tuer les deux orbs en même temps ne compte que comme la destruction d'UN seul orb pour le bonus de puissance du Geas à la mort d'une unité. Il vaut mieux tuer chaque orb un par un dès que possible pour un boost de dégâts maximal.",
             "es": "CONSEJO: Matar ambos orbes al mismo tiempo solo cuenta como matar UN orbe para el impulso de poder de Geas al morir una unidad. Es mejor matar cada orbe uno por uno siempre que sea posible para obtener el máximo aumento de daño."

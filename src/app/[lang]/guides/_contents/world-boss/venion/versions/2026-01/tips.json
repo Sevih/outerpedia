@@ -37,7 +37,7 @@
         {
           "en": "Having {D/BT_FIXED_DAMAGE} in your skill chain is okay as long as it results in more total damage.",
           "jp": "チェーンスキルに{D/BT_FIXED_DAMAGE}を入れるのは、総ダメージが増える限りは問題ありません。",
-          "kr": "스킬 체인에 {D/BT_FIXED_DAMAGE}를 넣는 것은 총 데미지가 더 높아지는 한 괜찮습니다.",
+          "kr": "스킬 체인에 {D/BT_FIXED_DAMAGE}를 넣는 것은 총 피해가 더 높아지는 한 괜찮습니다.",
           "zh": "在技能链中加入{D/BT_FIXED_DAMAGE}是可以的，只要总伤害更高即可。",
           "fr": "Avoir du {D/BT_FIXED_DAMAGE} dans votre skill chain est OK tant que cela résulte en plus de dégâts totaux.",
           "es": "Tener a {D/BT_FIXED_DAMAGE} en tu cadena de skill está bien siempre que resulte en más daño total."

@@ -115,7 +115,7 @@
       "reason": {
         "en": "{E/Dark} {C/Defender} option: she grants {B/BARRIER} to the whole team, and her {D/BT_UNIQUE_BUFF} halves the boss's damage and shortens your debuffs, {D/CURSED} included, by 1 turn every turn.",
         "jp": "{E/Dark}・{C/Defender}の選択肢：チーム全体に{B/BARRIER}を付与し、その{D/BT_UNIQUE_BUFF}の効果により、ボスの与えるダメージを半減させ、{D/CURSED}を含むデバフの効果持続時間を毎ターン1ターンずつ短縮する。",
-        "kr": "{E/Dark} {C/Defender} 옵션: 팀 전체에 {B/BARRIER}를 부여하며, 그녀의 {D/BT_UNIQUE_BUFF} 스킬은 보스의 데미지를 절반으로 줄이고, {D/CURSED}를 포함한 모든 디버프의 지속 시간을 매 턴마다 1턴씩 단축시킵니다.",
+        "kr": "{E/Dark} {C/Defender} 옵션: 팀 전체에 {B/BARRIER}를 부여하며, 그녀의 {D/BT_UNIQUE_BUFF} 스킬은 보스의 피해를 절반으로 줄이고, {D/CURSED}를 포함한 모든 디버프의 지속 시간을 매 턴마다 1턴씩 단축시킵니다.",
         "zh": "{E/Dark}{C/Defender}方案：她能为全队提供{B/BARRIER}，其{D/BT_UNIQUE_BUFF}技能可使首领造成的伤害减半，并每回合缩短包括{D/CURSED}在内的所有减益效果持续时间1回合。",
         "fr": "Option {C/Defender} {E/Dark} : elle confère {B/BARRIER} à toute l'équipe, et son {D/BT_UNIQUE_BUFF} réduit de moitié les dégâts infligés par le boss et raccourcit vos débuffs, y compris {D/CURSED}, d'un tour à chaque tour.",
         "es": "Opción {C/Defender} de {E/Dark}: otorga {B/BARRIER} a todo el equipo, y su {D/BT_UNIQUE_BUFF} reduce a la mitad el daño del jefe y acorta tus efectos negativos, incluida {D/CURSED}, en 1 turno cada turno."

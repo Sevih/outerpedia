@@ -100,7 +100,7 @@
           "reason": {
             "en": "{B/BT_STEALTHED} {B/BT_ACTION_GAUGE} {D/ETERNAL_BLEEDING} and good damage.",
             "jp": "{B/BT_STEALTHED}、{B/BT_ACTION_GAUGE}、{D/ETERNAL_BLEEDING}と高ダメージ。",
-            "kr": "{B/BT_STEALTHED}, {B/BT_ACTION_GAUGE}, {D/ETERNAL_BLEEDING}와 높은 데미지.",
+            "kr": "{B/BT_STEALTHED}, {B/BT_ACTION_GAUGE}, {D/ETERNAL_BLEEDING}와 높은 피해.",
             "zh": "{B/BT_STEALTHED}、{B/BT_ACTION_GAUGE}、{D/ETERNAL_BLEEDING}和高伤害。",
             "fr": "{B/BT_STEALTHED}, {B/BT_ACTION_GAUGE}, {D/ETERNAL_BLEEDING} et bons dégâts.",
             "es": "{B/BT_STEALTHED} {B/BT_ACTION_GAUGE} {D/ETERNAL_BLEEDING} y buen daño."
@@ -111,7 +111,7 @@
           "reason": {
             "en": "Strong CP generation, teamwide {B/BT_ACTION_GAUGE}, huge WG damage.",
             "jp": "強力なCP生成、全体{B/BT_ACTION_GAUGE}、高いWGダメージ。",
-            "kr": "강력한 CP 생성, 전체 {B/BT_ACTION_GAUGE}, 높은 WG 데미지.",
+            "kr": "강력한 CP 생성, 전체 {B/BT_ACTION_GAUGE}, 높은 WG 피해.",
             "zh": "强力的CP生成、全队{B/BT_ACTION_GAUGE}、高WG伤害。",
             "fr": "Forte génération de CP, {B/BT_ACTION_GAUGE} pour toute l'équipe et énormes dégâts WG.",
             "es": "Fuerte generación de CP, {B/BT_ACTION_GAUGE} para todo el equipo, enorme daño de WG."

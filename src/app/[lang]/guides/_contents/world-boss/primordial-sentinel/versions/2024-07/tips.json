@@ -77,7 +77,7 @@
         {
           "en": "Push P1 damage over threshold to spawn P2 boss.",
           "jp": "P1のダメージを閾値以上にプッシュしてP2ボスを出現させます。",
-          "kr": "P1 데미지를 임계값 이상으로 밀어 P2 보스를 소환합니다.",
+          "kr": "P1 피해를 임계값 이상으로 밀어 P2 보스를 소환합니다.",
           "zh": "将P1伤害推过阈值以召唤P2 首领。",
           "fr": "Poussez les dégâts de P1 au-delà du seuil pour faire spawn le boss de P2.",
           "es": "Empuja el daño de la F1 sobre el umbral para hacer aparecer al jefe de la F2."

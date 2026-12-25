@@ -11,7 +11,7 @@
     {
       "en": "Boss does more damage if he has debuffs. Keep debuffs to 2-3 maximum for manageability.",
       "jp": "ボスはデバフがあるとダメージが増加します。デバフは最大2〜3個に抑えましょう。",
-      "kr": "보스는 디버프가 있으면 데미지가 증가합니다. 디버프를 최대 2~3개로 유지하세요.",
+      "kr": "보스는 디버프가 있으면 피해가 증가합니다. 디버프를 최대 2~3개로 유지하세요.",
       "zh": "首领有减益时伤害增加。将减益保持在最多2-3个。",
       "fr": "Le Boss inflige plus de dégâts s'il a des debuffs. Limitez les debuffs à 2-3 maximum pour rester gérable.",
       "es": "El jefe hace más daño si tiene debuffs. Mantén los debuffs en un máximo de 2-3 para poder manejarlos."
@@ -35,7 +35,7 @@
     {
       "en": "Boss does significantly less damage to units protected by {B/BT_BARRIER}.",
       "jp": "{B/BT_BARRIER}で保護されたユニットにはボスのダメージが大幅に減少します。",
-      "kr": "{B/BT_BARRIER}로 보호된 유닛에는 보스의 데미지가 대폭 감소합니다.",
+      "kr": "{B/BT_BARRIER}로 보호된 유닛에는 보스의 피해가 대폭 감소합니다.",
       "zh": "受{B/BT_BARRIER}保护的角色受到的首领伤害大幅减少。",
       "fr": "Le Boss inflige nettement moins de dégâts aux unités protégées par {B/BT_BARRIER}.",
       "es": "El jefe hace significativamente menos daño a las unidades protegidas por {B/BT_BARRIER}."
@@ -43,7 +43,7 @@
     {
       "en": "Only takes WG damage from {E/Water} units.",
       "jp": "{E/Water}ユニットのみWGダメージを与えられます。",
-      "kr": "{E/Water} 유닛만 WG 데미지를 줄 수 있습니다.",
+      "kr": "{E/Water} 유닛만 WG 피해를 줄 수 있습니다.",
       "zh": "只有{E/Water}角色能造成WG伤害。",
       "fr": "Ne subit des dégâts de WG que de la part des unités {E/Water}.",
       "es": "Solo recibe daño de WG de unidades {E/Water}."

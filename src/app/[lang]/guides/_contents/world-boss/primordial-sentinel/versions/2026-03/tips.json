@@ -73,7 +73,7 @@
         {
           "en": "Swap to Team 2 near the Phase 2 threshold (1.2M damage). Let the boss play, then push it into Phase 2. The boss plays again and gains its buff {B/CORE_ENERGY} — break it before its next turn to remove the buff and avoid its extra attack that strips your CP.",
           "jp": "フェーズ2の閾値（120万ダメージ）付近でチーム2に切り替えます。ボスに行動させ、フェーズ2に移行させます。ボスが再行動して{B/CORE_ENERGY}バフを得たら、次のターン前にブレイクしてバフを解除し、CPを奪う追加攻撃を防ぎましょう。",
-          "kr": "페이즈 2 전환 기준(120만 데미지) 근처에서 팀 2로 교체하세요. 보스가 행동하게 한 후 페이즈 2로 진입시킵니다. 보스가 다시 행동하여 {B/CORE_ENERGY} 버프를 얻으면, 다음 턴 전에 브레이크하여 버프를 제거하고 CP를 빼앗는 추가 공격을 방지하세요.",
+          "kr": "페이즈 2 전환 기준(120만 피해) 근처에서 팀 2로 교체하세요. 보스가 행동하게 한 후 페이즈 2로 진입시킵니다. 보스가 다시 행동하여 {B/CORE_ENERGY} 버프를 얻으면, 다음 턴 전에 브레이크하여 버프를 제거하고 CP를 빼앗는 추가 공격을 방지하세요.",
           "zh": "在接近第二阶段阈值（120万伤害）时切换到队伍2。让首领行动，然后将其推入第二阶段。首领再次行动并获得{B/CORE_ENERGY}增益——在他下次行动前使他力竭以移除增益，避免夺走CP的额外攻击。",
           "fr": "Switchez vers la Team 2 près du seuil de Phase 2 (1.2M de dégâts). Laissez le boss jouer, puis poussez-le en Phase 2. Le boss rejoue et gagne son buff {B/CORE_ENERGY} — breakez-le avant son prochain tour pour retirer le buff et éviter son attaque supplémentaire qui vide vos CP.",
           "es": "Cambia al Equipo 2 cerca del umbral de la Fase 2 (1.2M de daño). Deja que el jefe juegue, luego empújalo a la Fase 2. El jefe vuelve a jugar y gana su bono {B/CORE_ENERGY} — rómpelo antes de su siguiente turno para eliminar el bono y evitar su ataque extra que despoja tu CP."

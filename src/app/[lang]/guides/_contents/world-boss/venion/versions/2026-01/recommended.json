@@ -37,7 +37,7 @@
           "reason": {
             "en": "High damage and AP gain chain bonus, allowing more burst and more chain points.",
             "jp": "高ダメージとAPゲインチェーンボーナスで、バーストとチェーンポイントを増加。",
-            "kr": "높은 데미지와 AP 획득 체인 보너스로 더 많은 버스트와 체인 포인트 획득.",
+            "kr": "높은 피해와 AP 획득 체인 보너스로 더 많은 버스트와 체인 포인트 획득.",
             "zh": "高伤害和AP获取连携奖励，带来更多爆发和连携点数。",
             "fr": "Forts dégâts et bonus de chain en gain d'AP, permettant plus de burst et plus de chain points.",
             "es": "Alto daño y bono de cadena de ganancia de AP, permitiendo más burst y más puntos de cadena."
@@ -104,7 +104,7 @@
           "reason": {
             "en": "Will give a {B/BT_STAT|ST_DEF} to {P/Caren} that'll increase her damage.",
             "jp": "{P/Caren}に{B/BT_STAT|ST_DEF}を付与してダメージを増加。",
-            "kr": "{P/Caren}에게 {B/BT_STAT|ST_DEF}를 부여하여 데미지 증가.",
+            "kr": "{P/Caren}에게 {B/BT_STAT|ST_DEF}를 부여하여 피해 증가.",
             "zh": "为{P/Caren}提供{B/BT_STAT|ST_DEF}以增加伤害。",
             "fr": "Donnera un {B/BT_STAT|ST_DEF} à {P/Caren} qui augmentera ses dégâts.",
             "es": "Le dará un {B/BT_STAT|ST_DEF} a {P/Caren} que aumentará su daño."
@@ -126,7 +126,7 @@
           "reason": {
             "en": "Her chain bonus will give you more damage for 2 turns thanks to {D/BT_MARKING}.",
             "jp": "チェーンボーナスで{D/BT_MARKING}を付与し、2ターンダメージ増加。",
-            "kr": "체인 보너스로 {D/BT_MARKING}을 부여하여 2턴 동안 데미지 증가.",
+            "kr": "체인 보너스로 {D/BT_MARKING}을 부여하여 2턴 동안 피해 증가.",
             "zh": "连携奖励施加{D/BT_MARKING}，2回合内伤害提升。",
             "fr": "Son bonus de chain vous donnera plus de dégâts pendant 2 tours grâce à {D/BT_MARKING}.",
             "es": "Su bono de cadena te dará más daño durante 2 turnos gracias a {D/BT_MARKING}."

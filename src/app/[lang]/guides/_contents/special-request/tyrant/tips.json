@@ -27,7 +27,7 @@
     {
       "en": "Only takes WG damage from Burst Skills, Dual Attacks, and Skill Chains.",
       "jp": "バーストスキル、連携、チェーンスキルからのみWGダメージを受けます。",
-      "kr": "버스트 스킬, 협공, 스킬 체인으로만 WG 데미지를 줄 수 있습니다.",
+      "kr": "버스트 스킬, 협공, 스킬 체인으로만 WG 피해를 줄 수 있습니다.",
       "zh": "仅受到爆发技能、夹攻和连携技能的WG伤害。",
       "fr": "Ne subit des dégâts de WG que des Burst Skills, Dual Attacks et Skill Chains.",
       "es": "Solo recibe daño de WG por Burst Skills, Dual Attacks y Skill Chains."
@@ -35,7 +35,7 @@
     {
       "en": "{C/Healer} and {C/Defender} allies get +50% Speed and deal increased damage based on Defense.",
       "jp": "{C/Healer}と{C/Defender}の味方はスピード+50%で、防御力に基づいたダメージ増加を得ます。",
-      "kr": "{C/Healer}와 {C/Defender} 아군은 속도 +50%와 방어력 기반 데미지 증가를 받습니다.",
+      "kr": "{C/Healer}와 {C/Defender} 아군은 속도 +50%와 방어력 기반 피해 증가를 받습니다.",
       "zh": "{C/Healer}和{C/Defender}队友获得+50%速度，并根据防御力增加伤害。",
       "fr": "Les alliés {C/Healer} et {C/Defender} gagnent +50% de Vitesse et infligent des dégâts accrus en fonction de la Défense.",
       "es": "{C/Healer} y los aliados de {C/Defender} obtienen +50% de Velocidad e infligen más daño según la Defensa."
@@ -43,7 +43,7 @@
     {
       "en": "Stage 12: Increases {C/Healer} and {C/Defender} Speed by 50%, makes their damage scale with Defense. All other classes deal 95% less damage.",
       "jp": "ステージ12：{C/Healer}と{C/Defender}のスピードを50%増加させ、ダメージが防御力で計算されます。他の全クラスはダメージが95%減少します。",
-      "kr": "스테이지 12: {C/Healer}와 {C/Defender}의 속도를 50% 증가시키고, 데미지가 방어력으로 계산됩니다. 다른 모든 클래스는 데미지가 95% 감소합니다.",
+      "kr": "스테이지 12: {C/Healer}와 {C/Defender}의 속도를 50% 증가시키고, 피해가 방어력으로 계산됩니다. 다른 모든 클래스는 피해가 95% 감소합니다.",
       "zh": "第12阶段：{C/Healer}和{C/Defender}速度增加50%，伤害按防御力计算。其他所有职业伤害减少95%。",
       "fr": "Stage 12 : augmente la Vitesse des {C/Healer} et {C/Defender} de 50% et fait évoluer leurs dégâts avec la Défense. Toutes les autres classes infligent 95% de dégâts en moins.",
       "es": "Etapa 12: Aumenta la Velocidad de {C/Healer} y {C/Defender} en un 50%, y hace que su daño escale con la Defensa. Todas las demás clases infligen un 95% menos de daño."
@@ -51,7 +51,7 @@
     {
       "en": "Stage 13: Fully reduces Critical Hit chance and reduces damage of all classes except {C/Defender} by 95%.",
       "jp": "ステージ13：会心率を完全に減少させ、{C/Defender}以外の全クラスのダメージを95%減少させます。",
-      "kr": "스테이지 13: 치명 확률을 완전히 감소시키고 {C/Defender}를 제외한 모든 클래스의 데미지를 95% 감소시킵니다.",
+      "kr": "스테이지 13: 치명 확률을 완전히 감소시키고 {C/Defender}를 제외한 모든 클래스의 피해를 95% 감소시킵니다.",
       "zh": "第13阶段：完全降低暴击率，{C/Defender}以外所有职业伤害减少95%。",
       "fr": "Stage 13 : réduit entièrement la chance de Coup Critique et réduit de 95% les dégâts de toutes les classes sauf {C/Defender}.",
       "es": "Etapa 13: Reduce por completo la Tasa CRIT y reduce el daño de todas las clases excepto {C/Defender} en un 95%."

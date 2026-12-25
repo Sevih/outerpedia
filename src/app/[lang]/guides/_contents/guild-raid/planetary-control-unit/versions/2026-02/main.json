@@ -436,7 +436,7 @@
           "p": {
             "en": "{AS/Revenge} variant of the Burn Team, significantly more damage with the same multiplier. Only works on very high stages where the boss can one-shot {P/Roxie} and {P/Akari} and half HP {P/Maxie} and {P/Vlada} with her S3. 0 RNG, 100% success rate.",
             "jp": "火傷チームの{AS/Revenge}バリアント。同じ倍率で大幅にダメージ増加。ボスがS3で{P/Roxie}と{P/Akari}を一撃で倒し、{P/Maxie}と{P/Vlada}のHPを半分にできる超高ステージでのみ機能。RNG 0、成功率100%。",
-            "kr": "번 팀의 {AS/Revenge} 변형. 같은 배율로 훨씬 더 많은 데미지. 보스가 S3으로 {P/Roxie}와 {P/Akari}를 원킬하고 {P/Maxie}와 {P/Vlada}의 HP를 반으로 만들 수 있는 초고스테이지에서만 작동. RNG 0, 성공률 100%.",
+            "kr": "번 팀의 {AS/Revenge} 변형. 같은 배율로 훨씬 더 많은 피해. 보스가 S3으로 {P/Roxie}와 {P/Akari}를 원킬하고 {P/Maxie}와 {P/Vlada}의 HP를 반으로 만들 수 있는 초고스테이지에서만 작동. RNG 0, 성공률 100%.",
             "zh": "烧伤队的{AS/Revenge}变体，相同倍率下伤害大幅提升。仅适用于首领能用S3秒杀{P/Roxie}和{P/Akari}并使{P/Maxie}和{P/Vlada}生命值减半的超高阶段。0随机性，100%成功率。",
             "fr": "Variante {AS/Revenge} de la Burn Team, nettement plus de dégâts avec le même multiplicateur. Ne fonctionne que sur des stages très élevés où le Boss peut one-shot {P/Roxie} et {P/Akari} et faire descendre {P/Maxie} et {P/Vlada} à mi-HP avec son S3. 0 RNG, 100% de réussite.",
             "es": "Variante {AS/Revenge} del Equipo Quemadura, con significativamente más daño usando el mismo multiplicador. Solo funciona en etapas muy altas donde el jefe puede matar de un golpe a {P/Roxie} y {P/Akari} y quitar la mitad de la vida a {P/Maxie} y {P/Vlada} con su S3. 0 RNG, 100% de tasa de éxito."
@@ -466,7 +466,7 @@
           "p": {
             "en": "At least 3 out of 4 units need chain skill level 5 to do enough WG damage (23+). All 4 if {P/Vlada} is 3★. If you can't reach 23+, use {I-T/Sage's Charm} +10 on {P/Akari} for more WG damage.",
             "jp": "4人中少なくとも3人にチェーンスキルレベル5が必要（WGダメージ23以上）。{P/Vlada}が3★の場合は全員必要。23以上に届かない場合は{P/Akari}に{I-T/Sage's Charm}+10を使用。",
-            "kr": "4명 중 최소 3명이 스킬 체인 레벨 5 필요 (WG 데미지 23 이상). {P/Vlada}가 3★이면 전원 필요. 23 이상 도달 못하면 {P/Akari}에 {I-T/Sage's Charm} +10 사용.",
+            "kr": "4명 중 최소 3명이 스킬 체인 레벨 5 필요 (WG 피해 23 이상). {P/Vlada}가 3★이면 전원 필요. 23 이상 도달 못하면 {P/Akari}에 {I-T/Sage's Charm} +10 사용.",
             "zh": "4人中至少3人需要连携技能等级5以造成足够WG伤害（23+）。{P/Vlada}为3★时全员需要。达不到23+时可在{P/Akari}上使用{I-T/Sage's Charm}+10。",
             "fr": "Au moins 3 unités sur 4 ont besoin d'un chain skill niveau 5 pour infliger assez de dégâts de WG (23+). Les 4 si {P/Vlada} est 3★. Si vous n'atteignez pas 23+, utilisez {I-T/Sage's Charm} +10 sur {P/Akari} pour plus de dégâts de WG.",
             "es": "Al menos 3 de 4 unidades necesitan nivel 5 de chain skill para hacer suficiente daño WG (23+). Las 4 si {P/Vlada} es 3★. Si no puedes llegar a 23+, usa {I-T/Sage's Charm} +10 en {P/Akari} para más daño WG."
@@ -578,7 +578,7 @@
         "note": {
           "en": "Stick to these values for optimised damage unless you know what you're doing. {P/Roxie} and {P/Akari} move after {P/Maxie} in certain turns for more optimal debuff extension order.",
           "jp": "最適化されたダメージのために、理解していない限りこれらの値を守ってください。{P/Roxie}と{P/Akari}は特定のターンで{P/Maxie}の後に行動し、より最適なデバフ延長順序になります。",
-          "kr": "최적화된 데미지를 위해 이 값을 유지하세요. {P/Roxie}와 {P/Akari}는 특정 턴에서 {P/Maxie} 이후에 행동하여 더 최적의 디버프 연장 순서가 됩니다.",
+          "kr": "최적화된 피해를 위해 이 값을 유지하세요. {P/Roxie}와 {P/Akari}는 특정 턴에서 {P/Maxie} 이후에 행동하여 더 최적의 디버프 연장 순서가 됩니다.",
           "zh": "除非你知道自己在做什么，否则请保持这些数值以获得最优伤害。{P/Roxie}和{P/Akari}在某些回合中在{P/Maxie}之后行动，以获得更优的减益延长顺序。",
           "fr": "Respectez ces valeurs pour des dégâts optimisés sauf si vous savez ce que vous faites. {P/Roxie} et {P/Akari} jouent après {P/Maxie} à certains tours pour un ordre d'extension des debuffs plus optimal.",
           "es": "Mantén estos valores para un daño optimizado, a menos que sepas lo que estás haciendo. {P/Roxie} y {P/Akari} se mueven después de {P/Maxie} en ciertos turnos para un orden más óptimo de extensión de debuffs."

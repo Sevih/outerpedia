@@ -78,7 +78,7 @@ export const LABELS = {
   group_damage: {
     en: 'Damage Modifiers',
     jp: 'ダメージ修正',
-    kr: '데미지 보정',
+    kr: '피해 보정',
     zh: '伤害修正',
     fr: 'Modificateurs de Dégâts',
     es: 'Modificadores de daño',
@@ -96,7 +96,7 @@ export const LABELS = {
   desc_ATK: {
     en: 'The higher your attack, the more damage you deal to enemies.',
     jp: '攻撃力が高いほど、敵に与えるダメージが増加します。',
-    kr: '공격력이 높을수록 적에게 더 많은 데미지를 줍니다.',
+    kr: '공격력이 높을수록 적에게 더 많은 피해를 줍니다.',
     zh: '攻击力越高，对敌人造成的伤害越大。',
     fr: 'Plus votre ATK est élevée, plus vous infligez de dégâts aux ennemis.',
     es: 'Cuanto más alto sea tu Ataque, más daño infligirás a los enemigos.',
@@ -104,7 +104,7 @@ export const LABELS = {
   desc_CHC: {
     en: 'Chance for a critical hit to occur. When a critical hit occurs, the damage dealt is increased according to critical damage.',
     jp: '会心が発生する確率。会心時、会心ダメージに応じてダメージが増加します。',
-    kr: '치명타가 발생할 확률. 치명타 발생 시 치명 피해에 따라 데미지가 증가합니다.',
+    kr: '치명타가 발생할 확률. 치명타 발생 시 치명 피해에 따라 피해가 증가합니다.',
     zh: '触发暴击的概率。暴击时根据暴击伤害增加伤害。',
     fr: "Chance de faire un coup critique. Lors d'un crit, les dégâts sont augmentés selon le CHD.",
     es: 'Probabilidad de que ocurra un golpe crítico. Cuando ocurre un golpe crítico, el daño infligido aumenta según el Daño CRIT.',
@@ -112,7 +112,7 @@ export const LABELS = {
   desc_CHD: {
     en: 'Increase Damage upon scoring a critical hit.',
     jp: '会心時のダメージ増加量。',
-    kr: '치명타 적중 시 데미지 증가량.',
+    kr: '치명타 적중 시 피해 증가량.',
     zh: '暴击命中时的伤害增幅。',
     fr: "Augmente les dégâts lors d'un coup critique.",
     es: 'Aumenta el daño al conseguir un golpe crítico.',
@@ -136,7 +136,7 @@ export const LABELS = {
   desc_DEF: {
     en: 'The higher your defense, the less damage you take from enemies.',
     jp: '防御力が高いほど、敵から受けるダメージが減少します。',
-    kr: '방어력이 높을수록 적에게 받는 데미지가 감소합니다.',
+    kr: '방어력이 높을수록 적에게 받는 피해가 감소합니다.',
     zh: '防御力越高，受到的伤害越少。',
     fr: 'Plus votre DEF est élevée, moins vous subissez de dégâts des ennemis.',
     es: 'Cuanto más alta sea tu Defensa, menos daño recibirás de los enemigos.',
@@ -194,7 +194,7 @@ export const LABELS = {
   atk_p1: {
     en: 'Attack directly increases the raw damage dealt by your skills. However, some skills scale with other stats or ignore Attack entirely.',
     jp: '攻撃力はスキルの基本ダメージを直接増加させます。ただし、一部のスキルは他のステータスに依存するか、攻撃力を完全に無視します。',
-    kr: '공격력은 스킬의 기본 데미지를 직접 증가시킵니다. 단, 일부 스킬은 다른 스탯에 의존하거나 공격력을 완전히 무시합니다.',
+    kr: '공격력은 스킬의 기본 피해를 직접 증가시킵니다. 단, 일부 스킬은 다른 스탯에 의존하거나 공격력을 완전히 무시합니다.',
     zh: '攻击力直接增加技能造成的基础伤害。但部分技能依赖其他属性或完全忽略攻击力。',
     fr: "L'ATK augmente directement les dégâts bruts de vos skills. Cependant, certains skills scalent avec d'autres stats ou ignorent complètement l'ATK.",
     es: 'El Ataque aumenta directamente el daño bruto infligido por tus skills. Sin embargo, algunas skills escalan con otras estadísticas o ignoran el Ataque por completo.',
@@ -202,7 +202,7 @@ export const LABELS = {
   atk_p2: {
     en: 'Some DoTs (damage over time) are impacted by attack:',
     jp: '一部のDoT（継続ダメージ）は攻撃力の影響を受けます：',
-    kr: '일부 DoT(지속 데미지)는 공격력의 영향을 받습니다:',
+    kr: '일부 DoT(지속 피해)는 공격력의 영향을 받습니다:',
     zh: '部分DoT（持续伤害）受攻击力影响：',
     fr: "Certains DoTs (dégâts sur la durée) sont impactés par l'ATK :",
     es: 'Algunos DoT (daño a lo largo del tiempo) se ven afectados por el ataque:',
@@ -252,7 +252,7 @@ export const LABELS = {
   chc_n4: {
     en: 'Damage over Time effects cannot crit.',
     jp: '継続ダメージ効果は会心が発生しません。',
-    kr: '지속 데미지 효과는 치명타가 되지 않습니다.',
+    kr: '지속 피해 효과는 치명타가 되지 않습니다.',
     zh: '持续伤害效果不会暴击。',
     fr: 'Les effets DoT ne peuvent pas crit.',
     es: 'Los efectos de Daño a lo largo del Tiempo no pueden ser críticos.',
@@ -262,7 +262,7 @@ export const LABELS = {
   chd_p1: {
     en: 'Crit Damage determines how much bonus damage is applied when you land a critical hit. The formula typically multiplies your base damage by a percentage defined by your Crit Dmg stat.',
     jp: '会心ダメージは会心時に適用されるボーナスダメージを決定します。計算式は通常、基本ダメージに会心ダメージ%を乗算します。',
-    kr: '치명 피해는 치명타 적중 시 적용되는 보너스 데미지를 결정합니다. 계산식은 보통 기본 데미지에 치명 피해%를 곱합니다.',
+    kr: '치명 피해는 치명타 적중 시 적용되는 보너스 피해를 결정합니다. 계산식은 보통 기본 피해에 치명 피해%를 곱합니다.',
     zh: '暴击伤害决定暴击命中时施加的额外伤害。公式通常将基础伤害乘以暴击伤害百分比。',
     fr: "Le CHD détermine la quantité de dégâts bonus appliquée lors d'un coup critique.",
     es: 'El Daño CRIT determina cuánto daño extra se aplica cuando conectas un golpe crítico. La fórmula normalmente multiplica tu daño base por un porcentaje definido por tu estadística de Daño CRIT.',
@@ -288,7 +288,7 @@ export const LABELS = {
   pen_p1: {
     en: "Penetration ignores a percentage of the enemy's Defense (DEF) when calculating how much damage your attacks deal. The higher your PEN, the less DEF is counted in the damage reduction formula.",
     jp: '貫通は、ダメージ計算時に敵の防御力（DEF）の一定割合を無視します。貫通が高いほど、ダメージ軽減計算でのDEFの影響が小さくなります。',
-    kr: '관통은 데미지 계산 시 적의 방어력(DEF)의 일정 비율을 무시합니다. 관통이 높을수록 데미지 감소 계산에서 DEF의 영향이 줄어듭니다.',
+    kr: '관통은 피해 계산 시 적의 방어력(DEF)의 일정 비율을 무시합니다. 관통이 높을수록 피해 감소 계산에서 DEF의 영향이 줄어듭니다.',
     zh: '穿透在计算攻击伤害时忽略敌人部分防御力（DEF）。穿透越高，伤害减免公式中计入的DEF越少。',
     fr: "La PEN ignore un pourcentage de la DEF de l'ennemi lors du calcul des dégâts de vos attaques. Plus la PEN est élevée, moins la DEF compte dans la formule de réduction de dégâts.",
     es: 'La Penetración ignora un porcentaje de la Defensa (DEF) del enemigo al calcular cuánto daño infligen tus ataques. Cuanto mayor sea tu PEN, menos DEF se contará en la fórmula de reducción de daño.',
@@ -330,7 +330,7 @@ export const LABELS = {
   hp_p1: {
     en: 'Health represents the total amount of damage a unit can take before being defeated. Once HP reaches 0, the unit is immediately removed from combat.',
     jp: 'HPは、ユニットが倒されるまでに受けられるダメージの総量を表します。HPが0になると、そのユニットは即座に戦闘から除外されます。',
-    kr: '체력은 유닛이 쓰러지기 전 받을 수 있는 총 데미지량입니다. HP가 0이 되면 즉시 전투에서 제외됩니다.',
+    kr: '체력은 유닛이 쓰러지기 전 받을 수 있는 총 피해량입니다. HP가 0이 되면 즉시 전투에서 제외됩니다.',
     zh: '生命值代表单位被击败前可承受的总伤害量。HP归零时立即退出战斗。',
     fr: "Les HP représentent la quantité totale de dégâts qu'une unité peut subir avant d'être vaincue. Quand les HP atteignent 0, l'unité est immédiatement retirée du combat.",
     es: 'La Vida representa la cantidad total de daño que una unidad puede recibir antes de ser derrotada. Cuando la Vida llega a 0, la unidad es eliminada inmediatamente del combate.',
@@ -356,7 +356,7 @@ export const LABELS = {
   def_p1: {
     en: 'Defense reduces the amount of damage taken from most sources. Some skills scale with defense like {SK/Caren|S3}.',
     jp: '防御力はほとんどのソースから受けるダメージを軽減します。一部のスキルは防御力に依存します（{SK/Caren|S3}など）。',
-    kr: '방어력은 대부분의 소스에서 받는 데미지를 줄입니다. 일부 스킬은 방어력에 의존합니다({SK/Caren|S3} 등).',
+    kr: '방어력은 대부분의 소스에서 받는 피해를 줄입니다. 일부 스킬은 방어력에 의존합니다({SK/Caren|S3} 등).',
     zh: '防御力减少大部分来源的受到伤害。部分技能依赖防御力，例如{SK/Caren|S3}。',
     fr: 'La DEF réduit la quantité de dégâts subis de la plupart des sources. Certains skills scalent avec la DEF comme {SK/Caren|S3}.',
     es: 'La Defensa reduce la cantidad de daño recibido de la mayoría de las fuentes. Algunas skills escalan con la defensa, como {SK/Caren|S3}.',
@@ -400,7 +400,7 @@ export const LABELS = {
   dmgup_p1: {
     en: 'Damage Increase boosts the damage you deal when attacking. It is part of an **additive system** where all increase-type and reduction-type effects are summed, then subtracted from each other — not multiplied independently.',
     jp: 'ダメージ増加は攻撃時に与えるダメージを上昇させます。これは**加算システム**の一部であり、すべての増加系および減少系の効果が合算され、互いに減算されます（独立して乗算されるわけではありません）。',
-    kr: '피해 증가는 공격 시 주는 데미지를 상승시킵니다. 이는 **합산 시스템**의 일부로, 모든 증가형 및 감소형 효과가 합산된 뒤 서로 차감됩니다(독립적으로 곱해지지 않습니다).',
+    kr: '피해 증가는 공격 시 주는 피해를 상승시킵니다. 이는 **합산 시스템**의 일부로, 모든 증가형 및 감소형 효과가 합산된 뒤 서로 차감됩니다(독립적으로 곱해지지 않습니다).',
     zh: '伤害增加提升攻击时造成的伤害。它属于一个**加算系统**，所有增益类和减免类效果先各自求和，再相减，而非独立相乘。',
     fr: "Le DMG UP augmente les dégâts que vous infligez à l'attaque. Il fait partie d'un **système additif** où tous les effets d'increase et de réduction sont sommés, puis soustraits les uns des autres — pas multipliés indépendamment.",
     es: 'Daño + aumenta el daño que infliges al atacar. Forma parte de un **sistema aditivo** donde todos los efectos de tipo aumento y reducción se suman, y luego se restan entre sí — no se multiplican de forma independiente.',
@@ -514,7 +514,7 @@ export const LABELS = {
   dmgred_note: {
     en: '**Note:** This is not the same as Final Damage Reduction, which is applied separately after Defense.',
     jp: '**注意：** これは最終ダメージ軽減とは異なります。最終ダメージ軽減は防御力の後に別途適用されます。',
-    kr: '**참고:** 이것은 최종 데미지 감소와는 다릅니다. 최종 데미지 감소는 방어력 이후에 별도로 적용됩니다.',
+    kr: '**참고:** 이것은 최종 피해 감소와는 다릅니다. 최종 피해 감소는 방어력 이후에 별도로 적용됩니다.',
     zh: '**注意：** 这与最终伤害减免不同，最终伤害减免在防御力之后单独应用。',
     fr: "**Note :** Ce n'est pas la même chose que la Final Damage Reduction, qui est appliquée séparément après la DEF.",
     es: '**Nota:** Esto no es lo mismo que la Reducción de Daño Final, que se aplica por separado después de la Defensa.',
@@ -522,7 +522,7 @@ export const LABELS = {
   dmg_cap: {
     en: '**Cap:** The combined pool (CHD + DMG UP) − (DMG RED + CDMG RED) has a rate floor of 0.30: this layer caps reduction at −70%. Defense and Final Damage Reduction are calculated separately.',
     jp: '**上限：** 統合プール（CHD + DMG UP）−（DMG RED + CDMG RED）には0.30のレートフロアがあり、この層は軽減を−70%で頭打ちにします。防御力と最終ダメージ軽減は別途計算されます。',
-    kr: '**상한:** 통합 풀 (CHD + DMG UP) − (DMG RED + CDMG RED)에는 0.30의 레이트 하한이 있어, 이 층은 감소를 −70%로 제한합니다. 방어력과 최종 데미지 감소는 별도로 계산됩니다.',
+    kr: '**상한:** 통합 풀 (CHD + DMG UP) − (DMG RED + CDMG RED)에는 0.30의 레이트 하한이 있어, 이 층은 감소를 −70%로 제한합니다. 방어력과 최종 피해 감소는 별도로 계산됩니다.',
     zh: '**上限：** 合并池 (CHD + DMG UP) − (DMG RED + CDMG RED) 有 0.30 的速率下限：该层将减免上限限制为 −70%。防御力和最终伤害减免单独计算。',
     fr: '**Cap :** Le pool combiné (CHD + DMG UP) − (DMG RED + CDMG RED) est plancheré à 0.30 : cette couche plafonne à −70% de réduction. La DEF et la Final Damage Reduction sont calculées séparément.',
     es: '**Límite:** El grupo combinado (Daño CRIT + Daño +) − (Daño recibido - + Daño recibido CRIT -) tiene un piso de tasa de 0.30: esta capa limita la reducción a −70%. La Defensa y la Reducción de Daño Final se calculan por separado.',
@@ -949,7 +949,7 @@ export const LABELS = {
   tf_s3: {
     en: 'Damage-over-time (DoT) effects are applied, such as {D/BT_DOT_BLEED}',
     jp: '継続ダメージ（DoT）効果が適用（{D/BT_DOT_BLEED}など）',
-    kr: '지속 데미지(DoT) 효과 적용({D/BT_DOT_BLEED} 등)',
+    kr: '지속 피해(DoT) 효과 적용({D/BT_DOT_BLEED} 등)',
     zh: '持续伤害(DoT)效果生效（如{D/BT_DOT_BLEED}）',
     fr: 'Les effets de damage-over-time (DoT) sont appliqués, comme {D/BT_DOT_BLEED}',
     es: 'Se aplican los efectos de daño a lo largo del tiempo (DoT), como {D/BT_DOT_BLEED}',
@@ -1013,7 +1013,7 @@ export const LABELS = {
   tf_pre: {
     en: "**Pre-Hit:** Happens before the skill hits. For example, {SK/Drakhan|S3} with EE+10 applies a {D/BT_DOT_CURSE} before it hits — important, as the skill's damage scales with the number of debuffs.",
     jp: '**プレヒット：** スキルがヒットする前に発生。例えば、{SK/Drakhan|S3}のEE+10はヒット前に{D/BT_DOT_CURSE}を付与 — スキルのダメージがデバフ数に依存するため重要。',
-    kr: '**프리히트:** 스킬이 히트하기 전에 발생. 예를 들어, {SK/Drakhan|S3}의 EE+10은 히트 전에 {D/BT_DOT_CURSE}를 부여 — 스킬의 데미지가 디버프 수에 의존하므로 중요.',
+    kr: '**프리히트:** 스킬이 히트하기 전에 발생. 예를 들어, {SK/Drakhan|S3}의 EE+10은 히트 전에 {D/BT_DOT_CURSE}를 부여 — 스킬의 피해가 디버프 수에 의존하므로 중요.',
     zh: '**命中前：** 技能命中前发生。例如，{SK/Drakhan|S3}的EE+10在命中前施加{D/BT_DOT_CURSE}——这很重要，因为技能伤害取决于减益数量。',
     fr: '**Pre-Hit :** Se produit avant que le skill ne touche. Par exemple, {SK/Drakhan|S3} avec EE+10 applique un {D/BT_DOT_CURSE} avant que le coup ne touche — important, car les dégâts du skill scalent avec le nombre de debuffs.',
     es: '**Pre-Impacto:** Ocurre antes de que el skill impacte. Por ejemplo, {SK/Drakhan|S3} con EE+10 aplica un {D/BT_DOT_CURSE} antes de impactar — algo importante, ya que el daño del skill escala con la cantidad de debuffs.',
@@ -1021,7 +1021,7 @@ export const LABELS = {
   tf_hit: {
     en: '**Hit:** The skill connects — direct damage and healing are applied.',
     jp: '**ヒット：** スキルが接続 — 直接ダメージと回復が適用。',
-    kr: '**히트:** 스킬이 연결 — 직접 데미지와 힐이 적용.',
+    kr: '**히트:** 스킬이 연결 — 직접 피해와 힐이 적용.',
     zh: '**命中：** 技能连接——直接伤害和治疗生效。',
     fr: '**Hit :** Le skill touche — les dégâts directs et heals sont appliqués.',
     es: '**Impacto:** El skill conecta — se aplican el daño directo y la curación.',
@@ -1337,7 +1337,7 @@ export const LABELS = {
   sm_arena_2_body: {
     en: 'decrease priority by 50% after resurrection. Every 10 turn, deals 10% of max HP to all heroes as true damage (bypassing {B/BT_INVINCIBLE}, {B/BT_UNDEAD})',
     jp: '復活後、行動ゲージを50%減少。10ターンごとに、全てのヒーローに最大HPの10%を固定ダメージとして与える（{B/BT_INVINCIBLE}、{B/BT_UNDEAD}を貫通）',
-    kr: '부활 후 행동 게이지 50% 감소. 10턴마다 모든 영웅에게 최대 HP의 10%를 고정 데미지로 줌 ({B/BT_INVINCIBLE}, {B/BT_UNDEAD} 관통)',
+    kr: '부활 후 행동 게이지 50% 감소. 10턴마다 모든 영웅에게 최대 HP의 10%를 고정 피해로 줌 ({B/BT_INVINCIBLE}, {B/BT_UNDEAD} 관통)',
     zh: '复活后行动值减少50%。每10回合对所有英雄造成最大HP 10%的固定伤害（无视{B/BT_INVINCIBLE}、{B/BT_UNDEAD}）',
     fr: 'réduit la priorité de 50% après une résurrection. Tous les 10 tours, inflige 10% des HP max à tous les héros en true damage (contourne {B/BT_INVINCIBLE}, {B/BT_UNDEAD})',
     es: 'reduce la prioridad en 50% después de la resurrección. Cada 10 turnos, inflige 10% de la Vida máxima a todos los héroes como daño verdadero (ignorando {B/BT_INVINCIBLE}, {B/BT_UNDEAD})',
@@ -1355,7 +1355,7 @@ export const LABELS = {
   faq_sec_dmgMods: {
     en: 'Damage Modifiers',
     jp: 'ダメージ修正',
-    kr: '데미지 보정',
+    kr: '피해 보정',
     zh: '伤害修正',
     fr: 'Modificateurs de Dégâts',
     es: 'Modificadores de daño',
@@ -1429,7 +1429,7 @@ export const LABELS = {
   q_penVsDots: {
     en: 'Does Penetration affect DoT or true damage?',
     jp: '貫通はDoTや固定ダメージに影響しますか？',
-    kr: '관통이 DoT나 고정 데미지에 영향을 주나요?',
+    kr: '관통이 DoT나 고정 피해에 영향을 주나요?',
     zh: '穿透影响DoT或固定伤害吗？',
     fr: 'La PEN affecte-t-elle les DoT ou les true damage ?',
     es: '¿La Penetración afecta el daño de DoT o el daño verdadero?',
@@ -1461,7 +1461,7 @@ export const LABELS = {
   q_dmgRedCap: {
     en: 'Is there a cap on Damage Reduction?',
     jp: 'ダメージ軽減に上限はありますか？',
-    kr: '데미지 감소에 상한이 있나요?',
+    kr: '피해 감소에 상한이 있나요?',
     zh: '伤害减免有上限吗？',
     fr: 'Y a-t-il un cap sur la DMG Reduction ?',
     es: '¿Existe un límite para el Daño recibido -?',
@@ -1493,7 +1493,7 @@ export const LABELS = {
   q_fixedDamageMitigation: {
     en: 'Can Defense reduce fixed damage?',
     jp: '防御力は固定ダメージを軽減できますか？',
-    kr: '방어력이 고정 데미지를 감소시킬 수 있나요?',
+    kr: '방어력이 고정 피해를 감소시킬 수 있나요?',
     zh: '防御力能减免固定伤害吗？',
     fr: 'La DEF peut-elle réduire les fixed damage ?',
     es: '¿Puede la Defensa reducir el daño fijo?',
@@ -1549,7 +1549,7 @@ export const LABELS = {
   q_damageFormula: {
     en: 'What is the full damage formula in Outerplane?',
     jp: 'Outerplaneの完全なダメージ計算式は？',
-    kr: 'Outerplane의 전체 데미지 공식은?',
+    kr: 'Outerplane의 전체 피해 공식은?',
     zh: 'Outerplane的完整伤害公式是什么？',
     fr: 'Quelle est la formule complète de dégâts dans Outerplane ?',
     es: '¿Cuál es la fórmula de daño completa en Outerplane?',
@@ -1567,7 +1567,7 @@ export const LABELS = {
   a_critOnHeal: {
     en: 'No. Healing, shielding, and utility skills cannot crit unless explicitly stated. Crit mechanics only apply to damage-dealing skills.',
     jp: 'いいえ。回復、シールド、ユーティリティスキルは明示されない限り会心が発生しません。会心メカニクスはダメージスキルにのみ適用されます。',
-    kr: '아니요. 힐, 실드, 유틸리티 스킬은 명시되지 않는 한 치명타가 되지 않습니다. 치명타 메카닉은 데미지 스킬에만 적용됩니다.',
+    kr: '아니요. 힐, 실드, 유틸리티 스킬은 명시되지 않는 한 치명타가 되지 않습니다. 치명타 메카닉은 피해 스킬에만 적용됩니다.',
     zh: '不可以。治疗、护盾和辅助技能除非特别说明，否则不会暴击。暴击机制仅适用于伤害技能。',
     fr: "Non. Les heals, shields et utility skills ne peuvent pas crit sauf mention explicite. Les mécaniques de crit ne s'appliquent qu'aux skills de dégâts.",
     es: 'No. Los skills de curación, escudo y utilidad no pueden ser críticos a menos que se indique explícitamente. Las mecánicas de crítico solo se aplican a los skills que causan daño.',
@@ -1575,7 +1575,7 @@ export const LABELS = {
   a_dotCrit: {
     en: 'No. Damage over Time effects (burn, bleed, poison, etc.) do not scale with Crit Rate or Crit Damage. They cannot crit.',
     jp: 'いいえ。継続ダメージ効果（火傷、出血、毒など）は会心率や会心ダメージの影響を受けません。会心が発生しません。',
-    kr: '아니요. 지속 데미지 효과(화상, 출혈, 독 등)는 치명 확률이나 치명 피해의 영향을 받지 않습니다. 치명타가 되지 않습니다.',
+    kr: '아니요. 지속 피해 효과(화상, 출혈, 독 등)는 치명 확률이나 치명 피해의 영향을 받지 않습니다. 치명타가 되지 않습니다.',
     zh: '不受。持续伤害效果（如烧伤、出血、中毒等）不受暴击率或暴击伤害影响。它们不会暴击。',
     fr: 'Non. Les effets DoT (burn, bleed, poison, etc.) ne scalent pas avec le CHC ou le CHD. Ils ne peuvent pas crit.',
     es: 'No. Los efectos de Daño a lo largo del tiempo (quemadura, sangrado, veneno, etc.) no escalan con la Tasa CRIT ni el Daño CRIT. No pueden ser críticos.',
@@ -1583,7 +1583,7 @@ export const LABELS = {
   a_dotScaling: {
     en: "Yes. Some DoTs scale with the caster's ATK stat, though the scaling ratio is usually lower than for direct damage.",
     jp: 'はい。一部のDoTは術者の攻撃力に依存しますが、直接ダメージより倍率は低めです。',
-    kr: '네. 일부 DoT는 시전자의 공격력에 의존하지만, 직접 데미지보다 배율이 낮습니다.',
+    kr: '네. 일부 DoT는 시전자의 공격력에 의존하지만, 직접 피해보다 배율이 낮습니다.',
     zh: '是的。部分DoT依赖施放者的攻击力，但系数比直接伤害低。',
     fr: "Oui. Certains DoTs scalent avec l'ATK du caster, bien que le ratio soit généralement plus faible que pour les dégâts directs.",
     es: 'Sí. Algunos DoT escalan con el Ataque del lanzador, aunque la proporción de escalado suele ser menor que en el daño directo.',
@@ -1599,7 +1599,7 @@ export const LABELS = {
   a_dmgRedVsCdmgRed: {
     en: "DMG RED opposes the attacker's DMG UP on every hit — it is subtracted from their Damage Increase total, not applied as a flat percentage. CDMG RED only activates on critical hits. When critically hit, both DMG RED and CDMG RED are summed to counter the attacker's CHD + DMG UP.",
     jp: 'DMG REDは全ての受けるダメージを軽減し、CDMG REDは会心からのダメージのみ軽減します。会心被弾時、両方の値が加算されて敵のCHD + DMG UPに対抗します。',
-    kr: 'DMG RED는 모든 받는 데미지를 감소시키고, CDMG RED는 치명 피해만 감소시킵니다. 치명 피격 시 두 값이 합산되어 적의 CHD + DMG UP에 대항합니다.',
+    kr: 'DMG RED는 모든 받는 피해를 감소시키고, CDMG RED는 치명 피해만 감소시킵니다. 치명 피격 시 두 값이 합산되어 적의 CHD + DMG UP에 대항합니다.',
     zh: 'DMG RED减少所有受到的伤害，CDMG RED仅减少暴击伤害。被暴击时，两个值相加以对抗敌方的CHD + DMG UP。',
     fr: "Le DMG RED s'oppose au DMG UP de l'attaquant à chaque coup : il est soustrait de son total d'Increase de dégâts, pas appliqué comme un pourcentage plat. Le CDMG RED ne s'active que sur les coups critiques. Lors d'un crit reçu, le DMG RED et le CDMG RED sont additionnés pour contrer le CHD + DMG UP de l'attaquant.",
     es: 'Daño recibido - se opone al Daño + del atacante en cada golpe: se resta del total de Daño + del atacante, no se aplica como un porcentaje fijo. La reducción de Daño CRIT solo se activa en golpes críticos. Al recibir un golpe crítico, tanto Daño recibido - como la reducción de Daño CRIT se suman para contrarrestar el Daño CRIT + Daño + del atacante.',
@@ -1607,7 +1607,7 @@ export const LABELS = {
   a_dmgAdditive: {
     en: 'All increase-type effects (CHD on crit, DMG UP, skill/equip DMG UP) are summed into one group. All reduction-type effects (CDMG RED on crit, DMG RED, skill/equip DMG RED) are summed into another. The final modifier is: (Total Increase) − (Total Reduction). This result is then applied before Defense and Final Damage modifiers.',
     jp: '攻撃側：DMG UPが会心ダメージに加算（会心時）。防御側：DMG REDがCDMG REDに加算（会心時）。攻撃側の合計が防御側の合計と比較され、最終的なダメージ修正が決定されます。',
-    kr: '공격 측: DMG UP이 치명 피해에 합산(치명 시). 방어 측: DMG RED가 CDMG RED에 합산(치명 시). 공격 측 합계가 방어 측 합계와 비교되어 최종 데미지 보정이 결정됩니다.',
+    kr: '공격 측: DMG UP이 치명 피해에 합산(치명 시). 방어 측: DMG RED가 CDMG RED에 합산(치명 시). 공격 측 합계가 방어 측 합계와 비교되어 최종 피해 보정이 결정됩니다.',
     zh: '攻击方：DMG UP与暴击伤害相加（暴击时）。防御方：DMG RED与CDMG RED相加（暴击时）。攻击方总计与防御方总计比较，决定最终伤害修正。',
     fr: "Tous les effets d'increase (CHD en crit, DMG UP, DMG UP de skill/equip) sont sommés dans un groupe. Tous les effets de réduction (CDMG RED en crit, DMG RED, DMG RED de skill/equip) sont sommés dans un autre. Le modificateur final est : (Total Increase) − (Total Reduction). Ce résultat est appliqué avant la DEF et les modificateurs de Final Damage.",
     es: 'Todos los efectos de tipo aumento (Daño CRIT en crítico, Daño +, Daño + de skill/equipo) se suman en un grupo. Todos los efectos de tipo reducción (reducción de Daño CRIT en crítico, Daño recibido -, Daño recibido - de skill/equipo) se suman en otro grupo. El modificador final es: (Aumento Total) − (Reducción Total). Este resultado se aplica antes de los modificadores de Defensa y Daño Final.',
@@ -1615,7 +1615,7 @@ export const LABELS = {
   a_dmgRedCap: {
     en: 'Yes. The damage modifier system has a built-in rate floor of 0.30, capping reduction from DMG RED + CDMG RED at 70% via this layer. Defense and Final Damage Reduction (boss-specific final-damage-reduction passives) are calculated separately and are not affected by this cap.',
     jp: 'はい。ダメージ修正システムには0.30のレートフロアが組み込まれており、この層を通じたDMG RED + CDMG REDによる軽減は70%が上限です。防御力と最終ダメージ軽減（ボス固有の最終ダメージ軽減パッシブ）は別計算で、この上限の影響を受けません。',
-    kr: '네. 데미지 보정 시스템에는 0.30의 레이트 하한이 내장되어 있어, 이 층을 통한 DMG RED + CDMG RED 감소는 최대 70%로 제한됩니다. 방어력과 최종 데미지 감소(보스 전용 최종 데미지 감소 패시브)는 별도로 계산되며 이 상한의 영향을 받지 않습니다.',
+    kr: '네. 피해 보정 시스템에는 0.30의 레이트 하한이 내장되어 있어, 이 층을 통한 DMG RED + CDMG RED 감소는 최대 70%로 제한됩니다. 방어력과 최종 피해 감소(보스 전용 최종 피해 감소 패시브)는 별도로 계산되며 이 상한의 영향을 받지 않습니다.',
     zh: '是的。伤害修正系统内置了0.30的速率下限，使得通过此层的DMG RED + CDMG RED最多只能减免70%伤害。防御力和最终伤害减免（首领专属的最终伤害减免被动）是独立计算的，不受此上限影响。',
     fr: 'Oui. Le système de modificateur de dégâts intègre un floor de 0.30, ce qui cap la réduction via DMG RED + CDMG RED à 70% sur cette couche. La DEF et la Final Damage Reduction (passives boss-specific) sont calculées séparément et ne sont pas affectées par ce cap.',
     es: 'Sí. El sistema de modificador de daño tiene un límite mínimo incorporado de 0.30, limitando la reducción de Daño recibido - + reducción de Daño CRIT al 70% mediante esta capa. La Defensa y la Reducción de Daño Final (pasivas de reducción de daño final específicas de jefes) se calculan por separado y no se ven afectadas por este límite.',
@@ -1631,7 +1631,7 @@ export const LABELS = {
   a_penVsHighDef: {
     en: 'Yes. The more DEF the enemy has, the greater the damage gain from Penetration, since it reduces the effective DEF used in the damage formula.',
     jp: 'はい。敵のDEFが高いほど、貫通によるダメージ増加が大きくなります。ダメージ計算式で有効DEFを減らすためです。',
-    kr: '네. 적의 DEF가 높을수록 관통으로 인한 데미지 증가가 커집니다. 데미지 공식에서 유효 DEF를 줄이기 때문입니다.',
+    kr: '네. 적의 DEF가 높을수록 관통으로 인한 피해 증가가 커집니다. 피해 공식에서 유효 DEF를 줄이기 때문입니다.',
     zh: '是的。敌人DEF越高，穿透带来的伤害增幅越大。因为它减少了伤害公式中的有效DEF。',
     fr: "Oui. Plus l'ennemi a de DEF, plus le gain de dégâts grâce à la PEN est important, car elle réduit la DEF effective utilisée dans la formule.",
     es: 'Sí. Cuanta más Defensa tenga el enemigo, mayor será la ganancia de daño de la Penetración, ya que reduce la Defensa efectiva usada en la fórmula de daño.',
@@ -1639,7 +1639,7 @@ export const LABELS = {
   a_fixedDamageMitigation: {
     en: 'No. Fixed damage ignores DEF. Only shields or invincibility can prevent it.',
     jp: 'いいえ。固定ダメージはDEFを無視します。シールドまたは無敵のみで防げます。',
-    kr: '아니요. 고정 데미지는 DEF를 무시합니다. 실드나 무적만으로 막을 수 있습니다.',
+    kr: '아니요. 고정 피해는 DEF를 무시합니다. 실드나 무적만으로 막을 수 있습니다.',
     zh: '不能。固定伤害忽略DEF。只能用护盾或无敌来阻挡。',
     fr: "Non. Les fixed damage ignorent la DEF. Seuls les shields ou l'invincibilité peuvent les empêcher.",
     es: 'No. El daño fijo ignora la Defensa. Solo los escudos o la invencibilidad pueden prevenirlo.',
@@ -1665,7 +1665,7 @@ export const LABELS = {
   pvd_p3: {
     en: 'Fixed damage always ignores DEF and is unaffected by Penetration.',
     jp: '固定ダメージは常にDEFを無視し、貫通の影響を受けません。',
-    kr: '고정 데미지는 항상 DEF를 무시하며 관통의 영향을 받지 않습니다.',
+    kr: '고정 피해는 항상 DEF를 무시하며 관통의 영향을 받지 않습니다.',
     zh: '固定伤害始终忽略DEF，不受穿透影响。',
     fr: 'Les fixed damage ignorent toujours la DEF et ne sont pas affectés par la PEN.',
     es: 'El daño fijo siempre ignora la Defensa y no se ve afectado por la Penetración.',
@@ -1675,7 +1675,7 @@ export const LABELS = {
   dom_p1: {
     en: 'When a miss occurs, the attack deals **50% reduced damage**, and neither debuffs nor critical hits can occur.',
     jp: 'ミス発生時、攻撃のダメージが**50%減少**し、デバフも会心も発生しません。',
-    kr: '미스 발생 시 공격 데미지가 **50% 감소**하며, 디버프와 치명타 모두 발생하지 않습니다.',
+    kr: '미스 발생 시 공격 피해가 **50% 감소**하며, 디버프와 치명타 모두 발생하지 않습니다.',
     zh: '未命中时，攻击伤害**减少50%**，且不会触发减益和暴击。',
     fr: "Lorsqu'un miss survient, l'attaque inflige **50% de dégâts en moins**, et ni les debuffs ni les coups critiques ne peuvent se produire.",
     es: 'Cuando ocurre un fallo, el ataque inflige **50% menos de daño**, y no pueden ocurrir ni debuffs ni golpes críticos.',
@@ -1709,7 +1709,7 @@ export const LABELS = {
   ds_p3: {
     en: 'These secondary scalings are usually small and should not be the focus of gear building. There are also skills that use a stat other than ATK entirely — such as HP-based or DEF-based damage.',
     jp: 'これらの副次依存は通常小さく、装備構築の焦点にすべきではありません。ATK以外のステータスに完全に依存するスキル（HP依存やDEF依存ダメージなど）もあります。',
-    kr: '이러한 부차 의존은 보통 작으며 장비 구성의 초점이 되어서는 안 됩니다. ATK 외의 스탯에 완전히 의존하는 스킬(HP 기반이나 DEF 기반 데미지 등)도 있습니다.',
+    kr: '이러한 부차 의존은 보통 작으며 장비 구성의 초점이 되어서는 안 됩니다. ATK 외의 스탯에 완전히 의존하는 스킬(HP 기반이나 DEF 기반 피해 등)도 있습니다.',
     zh: '这些次要依赖通常较小，不应成为装备配置的重点。也有技能完全依赖ATK以外的属性（如基于HP或DEF的伤害）。',
     fr: "Ces scalings secondaires sont généralement faibles et ne doivent pas guider le build de gear. Il existe aussi des skills qui utilisent uniquement une stat autre que l'ATK — comme des dégâts basés sur les HP ou la DEF.",
     es: 'Estos escalados secundarios suelen ser pequeños y no deberían ser el enfoque principal al construir el gear. También hay skills que usan una stat distinta al Ataque por completo — como daño basado en Vida o en Defensa.',
@@ -1735,7 +1735,7 @@ export const LABELS = {
   ss_b1: {
     en: '"Damage dealt increases proportional to Max Health **instead of** Attack."',
     jp: '「与えるダメージは攻撃力**ではなく**最大HPに比例して増加します。」',
-    kr: '"주는 데미지는 공격력 **대신** 최대 체력에 비례하여 증가합니다."',
+    kr: '"주는 피해는 공격력 **대신** 최대 체력에 비례하여 증가합니다."',
     zh: '"造成的伤害根据最大生命值**而非**攻击力增加。"',
     fr: '"Damage dealt increases proportional to Max Health **au lieu de** Attack."',
     es: '"El daño infligido aumenta proporcionalmente a la Vida máxima **en lugar de** al Ataque."',
@@ -1743,7 +1743,7 @@ export const LABELS = {
   ss_b2: {
     en: '"Damage dealt increases proportional to Max Health." (in addition to ATK)',
     jp: '「与えるダメージは最大HPに比例して増加します。」（ATKに加えて）',
-    kr: '"주는 데미지는 최대 체력에 비례하여 증가합니다." (ATK에 추가로)',
+    kr: '"주는 피해는 최대 체력에 비례하여 증가합니다." (ATK에 추가로)',
     zh: '"造成的伤害根据最大生命值增加。"（在ATK基础上）',
     fr: '"Les dégâts infligés augmentent proportionnellement aux PV max." (en plus de l\'ATK)',
     es: '"El daño infligido aumenta proporcionalmente a la Vida máxima." (además del Ataque)',
@@ -1999,7 +1999,7 @@ export const LABELS = {
   fm_def_desc: {
     en: 'This formula determines how much damage is reduced by defense. As DEF increases, the effect of each additional point diminishes (diminishing returns).',
     jp: 'この式は防御力によるダメージ軽減量を決定します。DEFが増えるほど、追加ポイントの効果は減少します（収穫逓減）。',
-    kr: '이 공식은 방어력에 의한 데미지 감소량을 결정합니다. DEF가 증가할수록 추가 포인트의 효과가 감소합니다(수확 체감).',
+    kr: '이 공식은 방어력에 의한 피해 감소량을 결정합니다. DEF가 증가할수록 추가 포인트의 효과가 감소합니다(수확 체감).',
     zh: '此公式决定防御力的伤害减免量。DEF增加时，额外点数的效果递减（收益递减）。',
     fr: "Cette formule détermine la quantité de dégâts réduite par la DEF. Plus la DEF augmente, plus l'effet de chaque point supplémentaire diminue (rendements décroissants).",
     es: 'Esta fórmula determina cuánto daño se reduce por la Defensa. A medida que la DEF aumenta, el efecto de cada punto adicional disminuye (rendimientos decrecientes).',
@@ -2073,7 +2073,7 @@ export const LABELS = {
   df_p1: {
     en: 'The full formula used to calculate skill damage in Outerplane is:',
     jp: 'Outerplaneでスキルダメージを計算する完全な計算式：',
-    kr: 'Outerplane에서 스킬 데미지를 계산하는 전체 공식:',
+    kr: 'Outerplane에서 스킬 피해를 계산하는 전체 공식:',
     zh: 'Outerplane中计算技能伤害的完整公式：',
     fr: 'La formule complète utilisée pour calculer les dégâts de skill dans Outerplane est :',
     es: 'La fórmula completa utilizada para calcular el daño de skill en Outerplane es:',
@@ -2113,7 +2113,7 @@ export const LABELS = {
   df_rate: {
     en: '**Rate**: damage modifier pool, floored at 0.30 (= up to 70% reduction). Computed as:',
     jp: '**レート**：ダメージ修正プール、最小値0.30で上限あり（=最大70%軽減）。計算式：',
-    kr: '**레이트**: 데미지 보정 풀, 최소값 0.30 상한(=최대 70% 감소). 계산:',
+    kr: '**레이트**: 피해 보정 풀, 최소값 0.30 상한(=최대 70% 감소). 계산:',
     zh: '**速率**：伤害修正池，下限为0.30（=最多减免70%）。计算：',
     fr: "**Rate** : pool de modificateurs de dégâts, avec un floor à 0.30 (= jusqu'à 70% de réduction). Calculé ainsi :",
     es: '**Tasa**: conjunto de modificadores de daño, con un piso de 0.30 (= hasta 70% de reducción). Se calcula como:',
@@ -2161,7 +2161,7 @@ export const LABELS = {
   df_finalreduce: {
     en: '**FinalReduce**: `1 − pct/100` for boss-specific final-damage-reduction passives (e.g. Amadeus Prelude). Default ×1.00.',
     jp: '**最終軽減**：`1 − pct/100` ボス固有の最終ダメージ軽減パッシブ（例：アマデウス序曲）に対して。デフォルト×1.00。',
-    kr: '**최종 경감**: `1 − pct/100` 보스 전용 최종 데미지 감소 패시브(예: 아마데우스 프렐류드)에 대해. 기본 ×1.00.',
+    kr: '**최종 경감**: `1 − pct/100` 보스 전용 최종 피해 감소 패시브(예: 아마데우스 프렐류드)에 대해. 기본 ×1.00.',
     zh: '**最终减免**：`1 − pct/100` 针对首领专属的最终伤害减免被动（如阿玛迪斯前奏）。默认×1.00。',
     fr: '**FinalReduce** : `1 − pct/100` pour les passives boss-specific de Final Damage Reduction (par ex. Amadeus Prelude). Défaut ×1.00.',
     es: '**FinalReduce**: `1 − pct/100` para pasivas de reducción de daño final específicas de jefe (p. ej. Amadeus Prelude). Por defecto ×1.00.',

@@ -224,7 +224,7 @@ export const LABELS = {
   star4WeaknessGauge: {
     en: ' — for the increased Weakness Gauge Damage is the main target.',
     jp: ' — WGダメージ増加が主な目標。',
-    kr: ' — WG 데미지 증가가 주요 목표.',
+    kr: ' — WG 피해 증가가 주요 목표.',
     zh: ' — WG伤害增加是主要目标。',
     fr: " — pour l'augmentation des dégâts de Weakness Gauge, c'est la cible principale.",
     es: ' — para el aumento de Daño al Medidor de Debilidad es el objetivo principal.',
@@ -789,7 +789,7 @@ export const LABELS = {
   skillLevel2Weakness: {
     en: 'Level 2 for Weakness Gauge damage',
     jp: 'WGダメージのためにレベル2',
-    kr: 'WG 데미지를 위해 레벨 2',
+    kr: 'WG 피해를 위해 레벨 2',
     zh: '为了WG伤害升到2级',
     fr: 'Niveau 2 pour les dégâts de Weakness Gauge',
     es: 'Nivel 2 para el daño de Weakness Gauge',
@@ -805,7 +805,7 @@ export const LABELS = {
   damageIncreasesDps: {
     en: 'Damage increases (DPS only)',
     jp: 'ダメージ増加（DPSのみ）',
-    kr: '데미지 증가 (DPS만)',
+    kr: '피해 증가 (DPS만)',
     zh: '伤害增加（仅DPS）',
     fr: 'Augmentations de dégâts (DPS uniquement)',
     es: 'Aumentos de daño (solo DPS)',
@@ -813,7 +813,7 @@ export const LABELS = {
   chainPassive: {
     en: 'Chain passive can be left at level 2 until much later, the Weakness Gauge damage increase at level 5 is the only interesting part, so you can save skill manuals here until the more important skills are taken care of.',
     jp: 'チェーンパッシブはもっと後までレベル2のままで大丈夫です。レベル5のWGダメージ増加が唯一興味深い部分なので、より重要なスキルを優先してスキル教本を節約できます。',
-    kr: '체인 패시브는 나중까지 레벨 2로 둬도 됩니다. 레벨 5의 WG 데미지 증가가 유일한 관심 부분이므로, 더 중요한 스킬을 우선하여 스킬 교본을 절약할 수 있습니다.',
+    kr: '체인 패시브는 나중까지 레벨 2로 둬도 됩니다. 레벨 5의 WG 피해 증가가 유일한 관심 부분이므로, 더 중요한 스킬을 우선하여 스킬 교본을 절약할 수 있습니다.',
     zh: '连携被动可以保持在2级直到很后期。5级的WG伤害增加是唯一有趣的部分，所以可以优先更重要的技能来节省技能教材。',
     fr: "Le Chain Passive peut rester au niveau 2 longtemps : l'augmentation des dégâts de Weakness Gauge au niveau 5 est la seule partie intéressante, vous pouvez donc économiser les Skill Manuals ici tant que les skills plus importants ne sont pas couverts.",
     es: 'El passive de Chain puede dejarse en nivel 2 hasta mucho más adelante, el aumento de daño de Weakness Gauge en el nivel 5 es la única parte interesante, así que puedes guardar los manuales de skill aquí hasta que se hayan atendido los skills más importantes.',
@@ -973,7 +973,7 @@ export const LABELS = {
   proportionalStat: {
     en: '. When a skill only says its damage increases proportional to a stat, it will still mainly use Attack for its damage calculation. The proportional stat will act as an extra multiplier, but this is generally too small to become the main focus.',
     jp: 'です。スキルがあるステータスに比例してダメージが増加するとだけ書いてある場合、ダメージ計算には依然として主に攻撃力を使用します。比例ステータスは追加の倍率として機能しますが、これは通常メインの焦点にするには小さすぎます。',
-    kr: '입니다. 스킬이 특정 스탯에 비례해서 데미지가 증가한다고만 쓰여 있으면, 데미지 계산에는 여전히 주로 공격력을 사용합니다. 비례 스탯은 추가 배율로 작용하지만, 이는 보통 메인 초점으로 삼기에는 너무 작습니다.',
+    kr: '입니다. 스킬이 특정 스탯에 비례해서 피해가 증가한다고만 쓰여 있으면, 피해 계산에는 여전히 주로 공격력을 사용합니다. 비례 스탯은 추가 배율로 작용하지만, 이는 보통 메인 초점으로 삼기에는 너무 작습니다.',
     zh: '。如果技能只说伤害随某属性等比增加，伤害计算仍然主要使用攻击力。比例属性作为额外倍率，但通常太小不值得作为主要关注点。',
     fr: ". Un skill avec cette mention utilisé autre chose qu'ATK. En revanche, si le skill ne la comporte pas mais parle d'une autre stat, cela signifie qu'elle est utilisée en plus d'ATK ; elle est cependant généralement trop faible pour en faire la priorité.",
     es: '. Cuando un skill solo dice que su daño aumenta proporcional a una estadística, seguirá usando principalmente el Ataque para su cálculo de daño. La estadística proporcional actuará como un multiplicador extra, pero por lo general es demasiado pequeño para convertirse en el enfoque principal.',
@@ -1005,7 +1005,7 @@ export const LABELS = {
   stellaScaleDesc: {
     en: "{P/Demiurge Stella}'s skills scale proportional to Max Health: Still goes for {S/ATK} to increase damage, {S/HP} is a bonus.",
     jp: '{P/Demiurge Stella}のスキルは最大HPに比例：ダメージを増やすには{S/ATK}を重視、{S/HP}はボーナス。',
-    kr: '{P/Demiurge Stella}의 스킬은 최대 HP에 비례: 데미지를 늘리려면 {S/ATK}에 집중, {S/HP}는 보너스.',
+    kr: '{P/Demiurge Stella}의 스킬은 최대 HP에 비례: 피해를 늘리려면 {S/ATK}에 집중, {S/HP}는 보너스.',
     zh: '{P/Demiurge Stella}的技能按最大生命等比增加：仍然堆{S/ATK}来增加伤害，{S/HP}是加成。',
     fr: 'Les skills de {P/Demiurge Stella} scalent proportionnellement au Max HP : on vise quand même {S/ATK} pour augmenter les dégâts, {S/HP} reste un bonus.',
     es: 'Los skills de {P/Demiurge Stella} escalan proporcional a la Vida Máxima: Aun así conviene ir por {S/ATK} para aumentar el daño, {S/HP} es un bono.',
@@ -1013,7 +1013,7 @@ export const LABELS = {
   atkZeroBossExample: {
     en: "Against bosses that set your {S/ATK} to 0 (Like Shichifuja's Shadow in Skyward Tower Hard): {P/Delta} can deal damage normally. {P/Demiurge Stella}'s damage will reduce to single digits.",
     jp: '{S/ATK}を0にするボス（飛天の塔ハードの七歩蛇の影など）に対して：{P/Delta}は通常通りダメージを与えられます。{P/Demiurge Stella}のダメージは一桁まで減少します。',
-    kr: '{S/ATK}를 0으로 만드는 보스(비천의 탑 하드의 시치후샤의 그림자 등)에 대해: {P/Delta}는 정상적으로 데미지를 줄 수 있습니다. {P/Demiurge Stella}의 데미지는 한 자릿수까지 감소합니다.',
+    kr: '{S/ATK}를 0으로 만드는 보스(비천의 탑 하드의 시치후샤의 그림자 등)에 대해: {P/Delta}는 정상적으로 피해를 줄 수 있습니다. {P/Demiurge Stella}의 피해는 한 자릿수까지 감소합니다.',
     zh: '对于将{S/ATK}设为0的首领（如飞天之塔困难的七步蛇的影子）：{P/Delta}可以正常造成伤害。{P/Demiurge Stella}的伤害会降到个位数。',
     fr: "Contre les bosses qui mettent votre {S/ATK} à 0 (comme Shichifuja's Shadow dans la Tour Skyward Difficile) : {P/Delta} peut infliger des dégâts normalement. Les dégâts de {P/Demiurge Stella} tombent à un chiffre.",
     es: 'Contra jefes que ponen tu {S/ATK} en 0 (como la Sombra de Shichifuja en Torre Skyward Difícil): {P/Delta} puede infligir daño normalmente. El daño de {P/Demiurge Stella} se reducirá a un solo dígito.',

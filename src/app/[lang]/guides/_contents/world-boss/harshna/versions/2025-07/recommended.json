@@ -93,7 +93,7 @@
           "reason": {
             "en": "{B/BT_STEALTHED} {B/BT_ACTION_GAUGE} {D/ETERNAL_BLEEDING} and good damage.",
             "jp": "{B/BT_STEALTHED}、{B/BT_ACTION_GAUGE}、{D/ETERNAL_BLEEDING}と高ダメージ。",
-            "kr": "{B/BT_STEALTHED}, {B/BT_ACTION_GAUGE}, {D/ETERNAL_BLEEDING}와 높은 데미지.",
+            "kr": "{B/BT_STEALTHED}, {B/BT_ACTION_GAUGE}, {D/ETERNAL_BLEEDING}와 높은 피해.",
             "zh": "{B/BT_STEALTHED}、{B/BT_ACTION_GAUGE}、{D/ETERNAL_BLEEDING}和高伤害。",
             "fr": "{B/BT_STEALTHED}, {B/BT_ACTION_GAUGE}, {D/ETERNAL_BLEEDING} et bons dégâts.",
             "es": "{B/BT_STEALTHED} {B/BT_ACTION_GAUGE} {D/ETERNAL_BLEEDING} y buen daño."
