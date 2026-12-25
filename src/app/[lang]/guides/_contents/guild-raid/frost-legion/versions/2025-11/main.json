@@ -42,7 +42,7 @@
               "en": "{P/Sterope} : S3 and Skill Chain with her first",
               "jp": "{P/Sterope} : S3を使い、最初にチェーンスキル",
               "kr": "{P/Sterope} : S3 사용 후 먼저 스킬 체인",
-              "zh": "{P/Sterope} : 使用S3，首先进行连携技能",
+              "zh": "{P/Sterope} : 使用S3，首先发动连携技能",
               "fr": "{P/Sterope} : S3 et lancez le Skill Chain avec elle en premier",
               "es": "{P/Sterope}: S3 y Skill Chain con ella primero"
             },
@@ -387,7 +387,7 @@
         {
           "p": {
             "en": "Best combination: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} makes boss non-crits do less than 100 DMG overall, even on its enrage ultimate, making it far easier to survive.",
-            "jp": "最高の組み合わせ：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}でボスの非会心ダメージージを100以下に抑え、狂暴化アルティメットでも生存が容易に。",
+            "jp": "最高の組み合わせ：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}でボスの非会心ダメージを100以下に抑え、狂暴化アルティメットでも生存が容易に。",
             "kr": "최고의 조합: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}로 보스 비치명 피해를 100 이하로, 광폭화 필살기에서도 생존이 훨씬 쉬워짐.",
             "zh": "最佳组合：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}让首领非暴击伤害低于100，即使是狂暴必杀技也能轻松生存。",
             "fr": "Meilleure combinaison : {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} fait que les coups non-critiques du Boss infligent moins de 100 de dégâts au total, même sur son ultime d'enrage, ce qui rend la survie bien plus facile.",
