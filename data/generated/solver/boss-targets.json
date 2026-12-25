@@ -5456,6 +5456,1185 @@
         }
       }
     },
+    "chaos-rift": {
+      "effects": {
+        "1": {
+          "hp": 100
+        },
+        "2": {
+          "atk": 100
+        },
+        "3": {
+          "dmgRed": 500
+        },
+        "9": {
+          "final": 50
+        }
+      },
+      "bosses": {
+        "76000101": {
+          "element": "CET_FIRE",
+          "enemies": 1,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_STUN",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_DOT_BURN",
+            "BT_DOT_BLEED",
+            "BT_DOT_POISON",
+            "BT_DOT_LIGHTNING",
+            "BT_DOT_CURSE",
+            "BT_DOT_2000092",
+            "BT_DOT_PUNISH"
+          ],
+          "tiers": {
+            "1": {
+              "hp": 1968886,
+              "atk": 12655,
+              "eff": 466,
+              "def": 3564,
+              "dmgRed": 2000
+            },
+            "2": {
+              "hp": 2798181,
+              "atk": 12933,
+              "eff": 471,
+              "def": 3573,
+              "dmgRed": 2500
+            },
+            "3": {
+              "hp": 2981794,
+              "atk": 13212,
+              "eff": 477,
+              "def": 3581,
+              "dmgRed": 3000
+            },
+            "4": {
+              "hp": 3018271,
+              "atk": 13492,
+              "eff": 482,
+              "def": 3589,
+              "dmgRed": 3900
+            },
+            "5": {
+              "hp": 3054886,
+              "atk": 13774,
+              "eff": 487,
+              "def": 3598,
+              "dmgRed": 4200
+            },
+            "6": {
+              "hp": 3091636,
+              "atk": 14057,
+              "eff": 493,
+              "def": 3606,
+              "dmgRed": 4500
+            },
+            "7": {
+              "hp": 3128522,
+              "atk": 14341,
+              "eff": 498,
+              "def": 3615,
+              "dmgRed": 4800
+            },
+            "8": {
+              "hp": 3165544,
+              "atk": 14626,
+              "eff": 504,
+              "def": 3622,
+              "dmgRed": 5100
+            },
+            "9": {
+              "hp": 3202703,
+              "atk": 14911,
+              "eff": 509,
+              "def": 3630,
+              "dmgRed": 5600
+            },
+            "10": {
+              "hp": 3240000,
+              "atk": 15199,
+              "eff": 515,
+              "def": 3639,
+              "dmgRed": 6000
+            }
+          },
+          "passives": [
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "76000102": {
+          "element": "CET_FIRE",
+          "enemies": 1,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_STUN",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_DOT_BURN",
+            "BT_DOT_BLEED",
+            "BT_DOT_POISON",
+            "BT_DOT_LIGHTNING",
+            "BT_DOT_CURSE",
+            "BT_DOT_2000092",
+            "BT_DOT_PUNISH"
+          ],
+          "tiers": {
+            "1": {
+              "hp": 1968886,
+              "atk": 12655,
+              "eff": 466,
+              "def": 3564,
+              "dmgRed": 2000
+            },
+            "2": {
+              "hp": 2798181,
+              "atk": 12933,
+              "eff": 471,
+              "def": 3573,
+              "dmgRed": 2500
+            },
+            "3": {
+              "hp": 2981794,
+              "atk": 13212,
+              "eff": 477,
+              "def": 3581,
+              "dmgRed": 3000
+            },
+            "4": {
+              "hp": 3018271,
+              "atk": 13492,
+              "eff": 482,
+              "def": 3589,
+              "dmgRed": 3900
+            },
+            "5": {
+              "hp": 3054886,
+              "atk": 13774,
+              "eff": 487,
+              "def": 3598,
+              "dmgRed": 4200
+            },
+            "6": {
+              "hp": 3091636,
+              "atk": 14057,
+              "eff": 493,
+              "def": 3606,
+              "dmgRed": 4500
+            },
+            "7": {
+              "hp": 3128522,
+              "atk": 14341,
+              "eff": 498,
+              "def": 3615,
+              "dmgRed": 4800
+            },
+            "8": {
+              "hp": 3165544,
+              "atk": 14626,
+              "eff": 504,
+              "def": 3622,
+              "dmgRed": 5100
+            },
+            "9": {
+              "hp": 3202703,
+              "atk": 14911,
+              "eff": 509,
+              "def": 3630,
+              "dmgRed": 5600
+            },
+            "10": {
+              "hp": 3240000,
+              "atk": 15199,
+              "eff": 515,
+              "def": 3639,
+              "dmgRed": 6000
+            }
+          },
+          "passives": [
+            {
+              "id": "very_hard_ep1_2_4_1",
+              "effect": "dmg",
+              "value": -1500,
+              "state": {
+                "en": "Target has Increased Defense"
+              }
+            },
+            {
+              "id": "very_hard_ep1_2_4_3",
+              "effect": "def",
+              "value": 500,
+              "state": {
+                "en": "Target has Increased Defense"
+              },
+              "turns": 2
+            },
+            {
+              "id": "very_hard_ep1_2_4_4",
+              "effect": "def",
+              "value": 500,
+              "state": {
+                "en": "Target has Increased Defense"
+              },
+              "turns": 2
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "76000103": {
+          "element": "CET_EARTH",
+          "enemies": 1,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_STUN",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_DOT_BURN",
+            "BT_DOT_BLEED",
+            "BT_DOT_POISON",
+            "BT_DOT_LIGHTNING",
+            "BT_DOT_CURSE",
+            "BT_DOT_2000092",
+            "BT_DOT_PUNISH"
+          ],
+          "tiers": {
+            "1": {
+              "hp": 1968886,
+              "atk": 12655,
+              "eff": 466,
+              "def": 3564,
+              "dmgRed": 3500
+            },
+            "2": {
+              "hp": 2798181,
+              "atk": 12933,
+              "eff": 471,
+              "def": 3573,
+              "dmgRed": 4000
+            },
+            "3": {
+              "hp": 2981794,
+              "atk": 13212,
+              "eff": 477,
+              "def": 3581,
+              "dmgRed": 4500
+            },
+            "4": {
+              "hp": 3018271,
+              "atk": 13492,
+              "eff": 482,
+              "def": 3589,
+              "dmgRed": 5400
+            },
+            "5": {
+              "hp": 3054886,
+              "atk": 13774,
+              "eff": 487,
+              "def": 3598,
+              "dmgRed": 5700
+            },
+            "6": {
+              "hp": 3091636,
+              "atk": 14057,
+              "eff": 493,
+              "def": 3606,
+              "dmgRed": 6000
+            },
+            "7": {
+              "hp": 3128522,
+              "atk": 14341,
+              "eff": 498,
+              "def": 3615,
+              "dmgRed": 6300
+            },
+            "8": {
+              "hp": 3165544,
+              "atk": 14626,
+              "eff": 504,
+              "def": 3622,
+              "dmgRed": 6600
+            },
+            "9": {
+              "hp": 3202703,
+              "atk": 14911,
+              "eff": 509,
+              "def": 3630,
+              "dmgRed": 7100
+            },
+            "10": {
+              "hp": 3240000,
+              "atk": 15199,
+              "eff": 515,
+              "def": 3639,
+              "dmgRed": 7500
+            }
+          },
+          "passives": [
+            {
+              "id": "very_hard_ep1_3_4_2",
+              "effect": "dmg",
+              "value": 300,
+              "per": "hero_buffs"
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "76000104": {
+          "element": "CET_WATER",
+          "enemies": 1,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_STUN",
+            "BT_SILENCE",
+            "BT_AGGRO"
+          ],
+          "tiers": {
+            "1": {
+              "hp": 1968886,
+              "atk": 12655,
+              "eff": 466,
+              "def": 3564,
+              "dmgRed": 2000
+            },
+            "2": {
+              "hp": 2798181,
+              "atk": 12933,
+              "eff": 471,
+              "def": 3573,
+              "dmgRed": 2500
+            },
+            "3": {
+              "hp": 2981794,
+              "atk": 13212,
+              "eff": 477,
+              "def": 3581,
+              "dmgRed": 3000
+            },
+            "4": {
+              "hp": 3018271,
+              "atk": 13492,
+              "eff": 482,
+              "def": 3589,
+              "dmgRed": 3900
+            },
+            "5": {
+              "hp": 3054886,
+              "atk": 13774,
+              "eff": 487,
+              "def": 3598,
+              "dmgRed": 4200
+            },
+            "6": {
+              "hp": 3091636,
+              "atk": 14057,
+              "eff": 493,
+              "def": 3606,
+              "dmgRed": 4500
+            },
+            "7": {
+              "hp": 3128522,
+              "atk": 14341,
+              "eff": 498,
+              "def": 3615,
+              "dmgRed": 4800
+            },
+            "8": {
+              "hp": 3165544,
+              "atk": 14626,
+              "eff": 504,
+              "def": 3622,
+              "dmgRed": 5100
+            },
+            "9": {
+              "hp": 3202703,
+              "atk": 14911,
+              "eff": 509,
+              "def": 3630,
+              "dmgRed": 5600
+            },
+            "10": {
+              "hp": 3240000,
+              "atk": 15199,
+              "eff": 515,
+              "def": 3639,
+              "dmgRed": 6000
+            }
+          },
+          "passives": [
+            {
+              "id": "very_hard_ep1_4_4_3",
+              "effect": "dmg",
+              "value": 500,
+              "state": {
+                "en": "Target has Cursed"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "76000105": {
+          "element": "CET_EARTH",
+          "enemies": 1,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_STUN",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_DOT_BURN",
+            "BT_DOT_BLEED",
+            "BT_DOT_POISON",
+            "BT_DOT_LIGHTNING",
+            "BT_DOT_CURSE",
+            "BT_DOT_2000092",
+            "BT_DOT_PUNISH"
+          ],
+          "tiers": {
+            "1": {
+              "hp": 1968886,
+              "atk": 12655,
+              "eff": 466,
+              "def": 3564,
+              "dmgRed": 2000
+            },
+            "2": {
+              "hp": 2798181,
+              "atk": 12933,
+              "eff": 471,
+              "def": 3573,
+              "dmgRed": 2500
+            },
+            "3": {
+              "hp": 2981794,
+              "atk": 13212,
+              "eff": 477,
+              "def": 3581,
+              "dmgRed": 3000
+            },
+            "4": {
+              "hp": 3018271,
+              "atk": 13492,
+              "eff": 482,
+              "def": 3589,
+              "dmgRed": 3900
+            },
+            "5": {
+              "hp": 3054886,
+              "atk": 13774,
+              "eff": 487,
+              "def": 3598,
+              "dmgRed": 4200
+            },
+            "6": {
+              "hp": 3091636,
+              "atk": 14057,
+              "eff": 493,
+              "def": 3606,
+              "dmgRed": 4500
+            },
+            "7": {
+              "hp": 3128522,
+              "atk": 14341,
+              "eff": 498,
+              "def": 3615,
+              "dmgRed": 4800
+            },
+            "8": {
+              "hp": 3165544,
+              "atk": 14626,
+              "eff": 504,
+              "def": 3622,
+              "dmgRed": 5100
+            },
+            "9": {
+              "hp": 3202703,
+              "atk": 14911,
+              "eff": 509,
+              "def": 3630,
+              "dmgRed": 5600
+            },
+            "10": {
+              "hp": 3240000,
+              "atk": 15199,
+              "eff": 515,
+              "def": 3639,
+              "dmgRed": 6000
+            }
+          },
+          "passives": [
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "76000106": {
+          "element": "CET_FIRE",
+          "enemies": 2,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_STUN",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_DOT_BURN",
+            "BT_DOT_BLEED",
+            "BT_DOT_POISON",
+            "BT_DOT_LIGHTNING",
+            "BT_DOT_CURSE",
+            "BT_DOT_2000092",
+            "BT_DOT_PUNISH"
+          ],
+          "tiers": {
+            "1": {
+              "hp": 1968886,
+              "atk": 12655,
+              "eff": 466,
+              "def": 3564,
+              "dmgRed": 2000
+            },
+            "2": {
+              "hp": 2798181,
+              "atk": 12933,
+              "eff": 471,
+              "def": 3573,
+              "dmgRed": 2500
+            },
+            "3": {
+              "hp": 2981794,
+              "atk": 13212,
+              "eff": 477,
+              "def": 3581,
+              "dmgRed": 3000
+            },
+            "4": {
+              "hp": 3018271,
+              "atk": 13492,
+              "eff": 482,
+              "def": 3589,
+              "dmgRed": 3900
+            },
+            "5": {
+              "hp": 3054886,
+              "atk": 13774,
+              "eff": 487,
+              "def": 3598,
+              "dmgRed": 4200
+            },
+            "6": {
+              "hp": 3091636,
+              "atk": 14057,
+              "eff": 493,
+              "def": 3606,
+              "dmgRed": 4500
+            },
+            "7": {
+              "hp": 3128522,
+              "atk": 14341,
+              "eff": 498,
+              "def": 3615,
+              "dmgRed": 4800
+            },
+            "8": {
+              "hp": 3165544,
+              "atk": 14626,
+              "eff": 504,
+              "def": 3622,
+              "dmgRed": 5100
+            },
+            "9": {
+              "hp": 3202703,
+              "atk": 14911,
+              "eff": 509,
+              "def": 3630,
+              "dmgRed": 5600
+            },
+            "10": {
+              "hp": 3240000,
+              "atk": 15199,
+              "eff": 515,
+              "def": 3639,
+              "dmgRed": 6000
+            }
+          },
+          "passives": [
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "76000107": {
+          "element": "CET_DARK",
+          "enemies": 1,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_STUN",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_DOT_BURN",
+            "BT_DOT_BLEED",
+            "BT_DOT_POISON",
+            "BT_DOT_LIGHTNING",
+            "BT_DOT_CURSE",
+            "BT_DOT_2000092",
+            "BT_DOT_PUNISH"
+          ],
+          "tiers": {
+            "1": {
+              "hp": 1968886,
+              "atk": 12655,
+              "eff": 466,
+              "def": 3564,
+              "dmgRed": 2000
+            },
+            "2": {
+              "hp": 2798181,
+              "atk": 12933,
+              "eff": 471,
+              "def": 3573,
+              "dmgRed": 2500
+            },
+            "3": {
+              "hp": 2981794,
+              "atk": 13212,
+              "eff": 477,
+              "def": 3581,
+              "dmgRed": 3000
+            },
+            "4": {
+              "hp": 3018271,
+              "atk": 13492,
+              "eff": 482,
+              "def": 3589,
+              "dmgRed": 3900
+            },
+            "5": {
+              "hp": 3054886,
+              "atk": 13774,
+              "eff": 487,
+              "def": 3598,
+              "dmgRed": 4200
+            },
+            "6": {
+              "hp": 3091636,
+              "atk": 14057,
+              "eff": 493,
+              "def": 3606,
+              "dmgRed": 4500
+            },
+            "7": {
+              "hp": 3128522,
+              "atk": 14341,
+              "eff": 498,
+              "def": 3615,
+              "dmgRed": 4800
+            },
+            "8": {
+              "hp": 3165544,
+              "atk": 14626,
+              "eff": 504,
+              "def": 3622,
+              "dmgRed": 5100
+            },
+            "9": {
+              "hp": 3202703,
+              "atk": 14911,
+              "eff": 509,
+              "def": 3630,
+              "dmgRed": 5600
+            },
+            "10": {
+              "hp": 3240000,
+              "atk": 15199,
+              "eff": 515,
+              "def": 3639,
+              "dmgRed": 6000
+            }
+          },
+          "passives": [
+            {
+              "id": "very_hard_ep1_7_4_2",
+              "effect": "dmg",
+              "value": -500,
+              "state": {
+                "en": "Attacker has a debuff"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "76000108": {
+          "element": "CET_WATER",
+          "enemies": 1,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_STUN",
+            "BT_SILENCE",
+            "BT_AGGRO"
+          ],
+          "tiers": {
+            "1": {
+              "hp": 1968886,
+              "atk": 12655,
+              "eff": 466,
+              "def": 3564,
+              "dmgRed": 2000
+            },
+            "2": {
+              "hp": 2798181,
+              "atk": 12933,
+              "eff": 471,
+              "def": 3573,
+              "dmgRed": 2500
+            },
+            "3": {
+              "hp": 2981794,
+              "atk": 13212,
+              "eff": 477,
+              "def": 3581,
+              "dmgRed": 3000
+            },
+            "4": {
+              "hp": 3018271,
+              "atk": 13492,
+              "eff": 482,
+              "def": 3589,
+              "dmgRed": 3900
+            },
+            "5": {
+              "hp": 3054886,
+              "atk": 13774,
+              "eff": 487,
+              "def": 3598,
+              "dmgRed": 4200
+            },
+            "6": {
+              "hp": 3091636,
+              "atk": 14057,
+              "eff": 493,
+              "def": 3606,
+              "dmgRed": 4500
+            },
+            "7": {
+              "hp": 3128522,
+              "atk": 14341,
+              "eff": 498,
+              "def": 3615,
+              "dmgRed": 4800
+            },
+            "8": {
+              "hp": 3165544,
+              "atk": 14626,
+              "eff": 504,
+              "def": 3622,
+              "dmgRed": 5100
+            },
+            "9": {
+              "hp": 3202703,
+              "atk": 14911,
+              "eff": 509,
+              "def": 3630,
+              "dmgRed": 5600
+            },
+            "10": {
+              "hp": 3240000,
+              "atk": 15199,
+              "eff": 515,
+              "def": 3639,
+              "dmgRed": 6000
+            }
+          },
+          "passives": [
+            {
+              "id": "very_hard_ep1_8_4_2",
+              "effect": "dmg",
+              "value": -1000,
+              "state": {
+                "en": "Speed no higher than the target's"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "76000109": {
+          "element": "CET_DARK",
+          "enemies": 1,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_STUN",
+            "BT_SILENCE",
+            "BT_AGGRO"
+          ],
+          "tiers": {
+            "1": {
+              "hp": 1968886,
+              "atk": 12655,
+              "eff": 466,
+              "def": 3564,
+              "dmgRed": 2000
+            },
+            "2": {
+              "hp": 2798181,
+              "atk": 12933,
+              "eff": 471,
+              "def": 3573,
+              "dmgRed": 2500
+            },
+            "3": {
+              "hp": 2981794,
+              "atk": 13212,
+              "eff": 477,
+              "def": 3581,
+              "dmgRed": 3000
+            },
+            "4": {
+              "hp": 3018271,
+              "atk": 13492,
+              "eff": 482,
+              "def": 3589,
+              "dmgRed": 3900
+            },
+            "5": {
+              "hp": 3054886,
+              "atk": 13774,
+              "eff": 487,
+              "def": 3598,
+              "dmgRed": 4200
+            },
+            "6": {
+              "hp": 3091636,
+              "atk": 14057,
+              "eff": 493,
+              "def": 3606,
+              "dmgRed": 4500
+            },
+            "7": {
+              "hp": 3128522,
+              "atk": 14341,
+              "eff": 498,
+              "def": 3615,
+              "dmgRed": 4800
+            },
+            "8": {
+              "hp": 3165544,
+              "atk": 14626,
+              "eff": 504,
+              "def": 3622,
+              "dmgRed": 5100
+            },
+            "9": {
+              "hp": 3202703,
+              "atk": 14911,
+              "eff": 509,
+              "def": 3630,
+              "dmgRed": 5600
+            },
+            "10": {
+              "hp": 3240000,
+              "atk": 15199,
+              "eff": 515,
+              "def": 3639,
+              "dmgRed": 6000
+            }
+          },
+          "passives": [
+            {
+              "id": "Common_Rage_Buff_11",
+              "effect": "dmg",
+              "value": -400,
+              "state": {
+                "en": "Boss enraged"
+              }
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "76000110": {
+          "element": "CET_LIGHT",
+          "enemies": 1,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_STUN",
+            "BT_SILENCE",
+            "BT_AGGRO"
+          ],
+          "tiers": {
+            "1": {
+              "hp": 1968886,
+              "atk": 12655,
+              "eff": 466,
+              "def": 3564,
+              "dmgRed": 2000
+            },
+            "2": {
+              "hp": 2798181,
+              "atk": 12933,
+              "eff": 471,
+              "def": 3573,
+              "dmgRed": 2500
+            },
+            "3": {
+              "hp": 2981794,
+              "atk": 13212,
+              "eff": 477,
+              "def": 3581,
+              "dmgRed": 3000
+            },
+            "4": {
+              "hp": 3018271,
+              "atk": 13492,
+              "eff": 482,
+              "def": 3589,
+              "dmgRed": 3900
+            },
+            "5": {
+              "hp": 3054886,
+              "atk": 13774,
+              "eff": 487,
+              "def": 3598,
+              "dmgRed": 4200
+            },
+            "6": {
+              "hp": 3091636,
+              "atk": 14057,
+              "eff": 493,
+              "def": 3606,
+              "dmgRed": 4500
+            },
+            "7": {
+              "hp": 3128522,
+              "atk": 14341,
+              "eff": 498,
+              "def": 3615,
+              "dmgRed": 4800
+            },
+            "8": {
+              "hp": 3165544,
+              "atk": 14626,
+              "eff": 504,
+              "def": 3622,
+              "dmgRed": 5100
+            },
+            "9": {
+              "hp": 3202703,
+              "atk": 14911,
+              "eff": 509,
+              "def": 3630,
+              "dmgRed": 5600
+            },
+            "10": {
+              "hp": 3240000,
+              "atk": 15199,
+              "eff": 515,
+              "def": 3639,
+              "dmgRed": 6000
+            }
+          },
+          "passives": [
+            {
+              "id": "chaoos_ksai_4_3",
+              "effect": "dmg",
+              "value": -1000,
+              "state": {
+                "en": "Attacker has Bleeding"
+              }
+            },
+            {
+              "id": "chaoos_ksai_4_4",
+              "effect": "dmg",
+              "value": 1000,
+              "class": "CCT_RANGER"
+            },
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        },
+        "76000111": {
+          "element": "CET_LIGHT",
+          "enemies": 1,
+          "immune": [
+            "BT_GOLDEN_CURSE",
+            "BT_FREEZE",
+            "BT_STONE",
+            "BT_STUN",
+            "BT_SILENCE",
+            "BT_AGGRO",
+            "BT_ACTION_GAUGE",
+            "BT_DOT_BURN",
+            "BT_DOT_BLEED",
+            "BT_DOT_POISON",
+            "BT_DOT_LIGHTNING",
+            "BT_DOT_CURSE",
+            "BT_DOT_2000092"
+          ],
+          "tiers": {
+            "1": {
+              "hp": 1968886,
+              "atk": 12655,
+              "eff": 466,
+              "def": 3564,
+              "dmgRed": 2000
+            },
+            "2": {
+              "hp": 2798181,
+              "atk": 12933,
+              "eff": 471,
+              "def": 3573,
+              "dmgRed": 2500
+            },
+            "3": {
+              "hp": 2981794,
+              "atk": 13212,
+              "eff": 477,
+              "def": 3581,
+              "dmgRed": 3000
+            },
+            "4": {
+              "hp": 3018271,
+              "atk": 13492,
+              "eff": 482,
+              "def": 3589,
+              "dmgRed": 3900
+            },
+            "5": {
+              "hp": 3054886,
+              "atk": 13774,
+              "eff": 487,
+              "def": 3598,
+              "dmgRed": 4200
+            },
+            "6": {
+              "hp": 3091636,
+              "atk": 14057,
+              "eff": 493,
+              "def": 3606,
+              "dmgRed": 4500
+            },
+            "7": {
+              "hp": 3128522,
+              "atk": 14341,
+              "eff": 498,
+              "def": 3615,
+              "dmgRed": 4800
+            },
+            "8": {
+              "hp": 3165544,
+              "atk": 14626,
+              "eff": 504,
+              "def": 3622,
+              "dmgRed": 5100
+            },
+            "9": {
+              "hp": 3202703,
+              "atk": 14911,
+              "eff": 509,
+              "def": 3630,
+              "dmgRed": 5600
+            },
+            "10": {
+              "hp": 3240000,
+              "atk": 15199,
+              "eff": 515,
+              "def": 3639,
+              "dmgRed": 6000
+            }
+          },
+          "passives": [
+            {
+              "id": "BID_BREAK_1",
+              "effect": "dmg",
+              "value": 200,
+              "state": {
+                "en": "Boss broken"
+              }
+            }
+          ]
+        }
+      }
+    },
     "dimensional-singularity": {
       "exBuffs": {
         "1": {
