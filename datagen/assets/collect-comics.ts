@@ -47,10 +47,14 @@ const SRC_RE = /\.(png|jpe?g)$/i;
 const THUMB_WIDTH = 360;
 
 /** Convertit les originaux d'un dossier de langue en webp + vignette (idempotent par mtime). */
-async function collectLang(lang: string): Promise<{ made: number; skipped: number }> {
-  const srcDir = join(EDITORIAL, lang);
+export async function collectLang(
+  lang: string,
+  editorial = EDITORIAL,
+  dest = DEST,
+): Promise<{ made: number; skipped: number }> {
+  const srcDir = join(editorial, lang);
   if (!existsSync(srcDir)) return { made: 0, skipped: 0 };
-  const destDir = join(DEST, lang);
+  const destDir = join(dest, lang);
   mkdirSync(destDir, { recursive: true });
   let made = 0;
   let skipped = 0;

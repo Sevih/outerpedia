@@ -31,6 +31,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { isMain } from '../lib/is-main';
+import { isSyncthingFile } from '../../scripts/syncthing-file.mjs';
 
 /** Langues d'origine des BD (propriété de l'ART, pas de la langue du site). */
 export const COMIC_LANGS = ['EN', 'JP', 'KR'] as const;
@@ -59,11 +60,11 @@ const IMAGE_RE = /\.(png|jpe?g|webp)$/i;
 export const toNfc = (s: string): string => s.normalize('NFC');
 
 /** Stems (sans extension), dédoublonnés et triés, d'un dossier de langue. */
-function scanLang(dir: string): string[] {
+export function scanLang(dir: string): string[] {
   if (!existsSync(dir)) return [];
   const stems = new Set<string>();
   for (const f of readdirSync(dir)) {
-    if (!IMAGE_RE.test(f)) continue;
+    if (!IMAGE_RE.test(f) || isSyncthingFile(f)) continue;
     stems.add(toNfc(f.replace(IMAGE_RE, '')));
   }
   return [...stems].sort();

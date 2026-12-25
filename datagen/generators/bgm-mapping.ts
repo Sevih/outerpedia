@@ -159,11 +159,16 @@ function bgmNameIndex(): Map<string, LangDict> {
   return idx;
 }
 
-/** Construit le mapping de l'OST depuis les mp3 du pool extrait + les tables. */
-export async function buildBgmMapping(): Promise<BgmTrack[]> {
-  const stems = readdirSync(AUDIO_DIR)
+/** Les pistes du pool (stems des mp3), sans les copies de Syncthing. */
+export function bgmStems(dir = AUDIO_DIR): string[] {
+  return readdirSync(dir)
     .filter((f) => f.toLowerCase().endsWith('.mp3') && !isSyncthingFile(f))
     .map((f) => parsePath(f).name);
+}
+
+/** Construit le mapping de l'OST depuis les mp3 du pool extrait + les tables. */
+export async function buildBgmMapping(): Promise<BgmTrack[]> {
+  const stems = bgmStems();
   const present = new Set(stems.map((s) => s.toLowerCase()));
 
   // On écarte une piste `X_intro` si sa piste `X` existe aussi (l'intro seule est

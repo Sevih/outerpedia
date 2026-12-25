@@ -42,6 +42,7 @@ import { isUnreleasedCharacterAsset } from '../lib/released';
 import { listHeroFullArt } from '../assets/hero-full-art';
 import { isArchivedVersion, parseVersion } from '../assets/wallpaper-versions';
 import { gamedata } from '../lib/paths';
+import { isSyncthingFile } from '../../scripts/syncthing-file.mjs';
 
 /** Une entrée wallpaper : nom de fichier (sans extension) + dimensions. */
 export interface Wallpaper {
@@ -121,14 +122,14 @@ function byNaturalF(a: Wallpaper, b: Wallpaper): number {
 }
 
 /** Scanne un dossier de catégorie : une entrée par `.png`, dimensions lues. */
-function scanCategory(
+export function scanCategory(
   dir: string,
   order: (a: Wallpaper, b: Wallpaper) => number = byF,
 ): Wallpaper[] {
   if (!existsSync(dir)) return [];
   return (
     readdirSync(dir)
-      .filter((f) => f.toLowerCase().endsWith('.png'))
+      .filter((f) => f.toLowerCase().endsWith('.png') && !isSyncthingFile(f))
       .map((f) => f.replace(/\.png$/i, ''))
       // Les archives `@n` ont leur propre scan (`scanArchived`), marquées retired.
       .filter((stem) => !isArchivedVersion(stem))
@@ -159,16 +160,17 @@ function heroFullArt(): Wallpaper[] {
  * entrées `retired`, triées, après les vivantes. Même filtre perso que le reste
  * (l'id se lit en tête du stem, le suffixe n'y change rien).
  */
-async function scanArchived(
+export async function scanArchived(
   category: string,
   order: (a: Wallpaper, b: Wallpaper) => number = byF,
+  root = EDITORIAL,
 ): Promise<Wallpaper[]> {
-  const dir = join(EDITORIAL, category);
+  const dir = join(root, category);
   if (!existsSync(dir)) return [];
   const stems = [
     ...new Set(
       readdirSync(dir)
-        .filter((f) => /\.(png|webp)$/i.test(f))
+        .filter((f) => /\.(png|webp)$/i.test(f) && !isSyncthingFile(f))
         .map((f) => f.replace(/\.(png|webp)$/i, '')),
     ),
   ]

@@ -32,6 +32,7 @@ import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { isMain } from '../lib/is-main';
 import { r2Copy, r2Upload } from '../lib/r2';
+import { SYNCTHING_GLOBS } from '../../scripts/syncthing-file.mjs';
 
 /** Pool éditorial local (gitignoré) — comics/<LANG>, wallpapers/Outerpedia. */
 const EDITORIAL = resolve('.editorial');
@@ -48,13 +49,18 @@ export function pullEditorial(): void {
 }
 
 /** Dépose le pool local sur R2. Pool absent = rien à envoyer (no-op explicite). */
-export async function pushEditorial(): Promise<void> {
-  if (!existsSync(EDITORIAL) || !readdirSync(EDITORIAL).length) {
+export async function pushEditorial(pool = EDITORIAL): Promise<void> {
+  if (!existsSync(pool) || !readdirSync(pool).length) {
     console.log('editorial:push — `.editorial/` absent ou vide, rien à envoyer.');
     return;
   }
   console.log(`↻ editorial:push — .editorial → R2 (${PREFIX}/) ...`);
-  await r2Upload(EDITORIAL, PREFIX);
+  // Le pool passe par Syncthing : ses copies en conflit ne sont pas des originaux.
+  await r2Upload(
+    pool,
+    PREFIX,
+    SYNCTHING_GLOBS.flatMap((g) => ['--exclude', g]),
+  );
   console.log('✅ pool éditorial sauvegardé sur R2.');
 }
 

@@ -443,6 +443,20 @@ export function equipmentAssetRequests(
   return out;
 }
 
+/** Icônes des sprites d'items du jeu (`TI_*`), sans les copies de Syncthing. */
+export function itemSpriteIcons(dir = ITEM_SPRITE_DIR): string[] {
+  return readdirSync(dir)
+    .filter((f) => /^TI_.*\.png$/i.test(f) && !isSyncthingFile(f))
+    .map((f) => f.replace(/\.png$/i, ''));
+}
+
+/** Screenshots d'un guide : FICHIERS seulement, sans les copies de Syncthing. */
+export function guideShots(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((f) => f.isFile() && !isSyncthingFile(f.name))
+    .map((f) => f.name);
+}
+
 export function buildAssetManifest(): AssetRequest[] {
   const characters = load('characters.json');
   const skills = load('skills.json');
@@ -1146,9 +1160,7 @@ export function buildAssetManifest(): AssetRequest[] {
   // rattachés à un item : l'admin (Editor › Item) les liste comme « à rentrer »
   // et doit pouvoir les prévisualiser.
   try {
-    for (const f of readdirSync(ITEM_SPRITE_DIR)) {
-      if (!/^TI_.*\.png$/i.test(f) || isSyncthingFile(f)) continue;
-      const icon = f.replace(/\.png$/i, '');
+    for (const icon of itemSpriteIcons()) {
       push({
         kind: 'image',
         key: `images/items/${icon}.webp`,
@@ -1285,14 +1297,13 @@ export function buildAssetManifest(): AssetRequest[] {
     if (existsSync(pool)) {
       for (const dir of readdirSync(pool, { withFileTypes: true })) {
         if (!dir.isDirectory()) continue;
-        for (const f of readdirSync(resolve(pool, dir.name), { withFileTypes: true })) {
-          // Fichiers seulement : un sous-dossier (ex. `general-guides/banner/`,
-          // sprites servis par leur `editorialFallback`) n'est pas un screenshot.
-          if (!f.isFile() || isSyncthingFile(f.name)) continue;
+        // Fichiers seulement : un sous-dossier (ex. `general-guides/banner/`,
+        // sprites servis par leur `editorialFallback`) n'est pas un screenshot.
+        for (const shot of guideShots(resolve(pool, dir.name))) {
           push({
             kind: 'editorial',
-            key: `images/guides/${dir.name}/${f.name}`,
-            source: `guides/${dir.name}/${f.name}`,
+            key: `images/guides/${dir.name}/${shot}`,
+            source: `guides/${dir.name}/${shot}`,
             domain: 'guides',
           });
         }

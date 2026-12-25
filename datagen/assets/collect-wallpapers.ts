@@ -103,11 +103,11 @@ export interface CollectStats {
 }
 
 /** Copie les webp/png d'un dossier de catégorie vers le staging (idempotent). */
-async function copyCategory(src: Source): Promise<CollectStats> {
+export async function copyCategory(src: Source, dest = DEST): Promise<CollectStats> {
   const srcDir = join(src.root, src.category);
   const stats: CollectStats = { copied: 0, skipped: 0, pruned: 0, archived: [] };
   if (!existsSync(srcDir)) return stats;
-  const destDir = resolve(DEST, src.category);
+  const destDir = resolve(dest, src.category);
   mkdirSync(destDir, { recursive: true });
   // Le dossier éditorial d'une catégorie JEU ne porte que des archives `@n` ; un
   // fichier sans suffixe y serait une collision de nom avec le pool jeu.
