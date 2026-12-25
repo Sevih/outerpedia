@@ -37,7 +37,8 @@ pastille.
 
 ## La coquille
 
-- **En-tête** (`header.top`, 52 px, `surface-raised`) : le logo, les
+- **En-tête** (`header.top`, 52 px, `surface-raised`) : le poste qui sert
+  (`#machine`, voir plus bas), les
   **groupes** en onglets (`.gtab`, filet accent sous l'actif ; « Accueil » en
   tête — sa première section, le tableau de bord, est celle que la page
   ouvre ; `.gtab.soon` grisé avec son badge « à venir » pour un groupe
@@ -45,7 +46,13 @@ pastille.
   sections, Fiche perso, Effets, Monstres et Items, Guides la sienne, Guides,
   et Outils la sienne, Noms), puis à droite les
   pastilles des services (`.pill` + `.dot`, `title` = pourquoi), « Pousser »,
-  le poste et le port (`#env`), « Relancer », « Quitter ».
+  le port (`#env`), « Relancer », « Quitter ».
+- **Le poste qui sert** (`a.brand#machine`) : l'initiale dans le logo et le nom,
+  dans la couleur du poste (`data-rank` : 0 `--accent`, 1 `--klass` ; hors de la
+  table `QUICK_MACHINES`, nom d'hôte brut et logo gris), repris dans le titre de
+  l'onglet (« Fixe · quick »). Le serveur le dit dans l'en-tête
+  `x-quick-machine` de chaque réponse (`machine.ts`), `sawMachine` (`lib.js`) le
+  relit au retour sur la page, à l'ouverture d'une section et à chaque geste.
 - **« Relancer »** (`#restart`, `.btn.ghost.sm`, lot B72) : relance quick, qui
   relit ses données au démarrage (après une intégration ou une promotion).
   Confirmation d'abord (`confirm`, qui prévient d'un travail non enregistré),

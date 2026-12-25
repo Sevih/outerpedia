@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Outerpedia — quick</title>
+    <title>quick</title>
     <link rel="stylesheet" href="/ui/quick.css" />
     <!-- Le picker de héros, partagé : « Fiche perso » (le perso, les héros d'une synergie, les
          effets d'un skill) et « Monstres » (le monstre, les effets d'un skill). -->
@@ -44,9 +44,10 @@
          tableau `GROUPS` ; l'onglet ouvert est celui du hash, sinon la section
          que ce HTML laisse visible (la première). -->
     <header class="top">
-      <a class="brand" href="#" title="Outerpedia · quick">
+      <!-- Le poste qui SERT : `sawMachine` (`lib.js`) y pose le nom que dit le serveur. -->
+      <a class="brand" id="machine" href="#" title="quick : poste inconnu">
         <span class="logo" aria-hidden="true">q</span>
-        <strong>Outerpedia · quick</strong>
+        <strong id="machine-name">quick</strong>
       </a>
       <nav class="groups" id="groups" aria-label="Groupes"></nav>
       <div class="status">
@@ -63,7 +64,7 @@
         <button class="btn primary sm" id="push" title="git : état inconnu" disabled>
           Pousser <span class="badge" id="push-count">0</span>
         </button>
-        <span class="env" id="env" title="Le poste qui sert la page, et son port"></span>
+        <span class="env" id="env" title="Le port de quick"></span>
         <!-- Relance le serveur (il relit les données au démarrage) : `relaunch` (`lib.js`). -->
         <button
           class="btn ghost sm"

@@ -174,6 +174,7 @@ import {
 import { COMIC_LANGS } from '@datagen/generators/comics';
 import { gate } from './gate';
 import { QUICK_HOST, parsePeers } from './lan';
+import { MACHINE_HEADER, machineHeader, machineOf } from './machine';
 import {
   busyError,
   busyRefusal,
@@ -229,6 +230,8 @@ const PORT = Number(process.env.QUICK_PORT ?? 4747);
  * reste sur la boucle locale. Les gardes sont dans `lan.ts` et `gate.ts`.
  */
 const PEERS = parsePeers(process.env.DEV_PEERS);
+/** Le poste qui sert, dit à la page par un en-tête de chaque réponse (cf. `machine.ts`). */
+const MACHINE = machineHeader(machineOf(hostname(), process.env.QUICK_MACHINES));
 /** La page : `index.html`, `tabs/<onglet>.html`, et ce que `GET /ui/…` sert. */
 const UI = resolve(import.meta.dirname, 'ui');
 /** Les outils d'édition de l'onglet Discord : un module que la page importe tel quel. */
@@ -503,9 +506,8 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
       hasYoutubeKey: Boolean(process.env.YOUTUBE_API_KEY),
       hasR2: Boolean(process.env.R2_BUCKET),
       hasDiscord: Boolean(process.env.DISCORD_BOT_TOKEN),
-      // L'en-tête de la page : le poste qui sert, son port, et d'où viennent
-      // les images (icônes d'items, d'éléments, de classes, portraits).
-      host: hostname(),
+      // L'en-tête de la page : le port (le poste est dans `MACHINE_HEADER`), et
+      // d'où viennent les images (icônes d'items, d'éléments, de classes, portraits).
       port: PORT,
       imgBase: IMG_BASE,
       // Le bouton « Pousser » : la branche et ses commits en attente.
@@ -1528,6 +1530,7 @@ const server = createServer((req, res) => {
     json(res, { ok: false, error: gated.message, log: [gated.message] }, gated.status);
     return;
   }
+  res.setHeader(MACHINE_HEADER, MACHINE);
   // Quick de banc : « Pousser » et « commit des données » refusés avant toute route.
   const refusal = benchRefusal(req.method, gated.url.pathname);
   if (refusal) {

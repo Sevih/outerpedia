@@ -90,11 +90,22 @@ header.top {
 .brand strong {
   font-size: 15px;
 }
+/* Une couleur par poste, d'après son rang dans `QUICK_MACHINES` ; hors de la
+   table, le logo est gris. */
+.brand[data-rank='0'] {
+  --machine: var(--accent);
+}
+.brand[data-rank='1'] {
+  --machine: var(--klass);
+}
+.brand[data-rank] strong {
+  color: var(--machine);
+}
 .logo {
   width: 26px;
   height: 26px;
   border-radius: 7px;
-  background: var(--accent);
+  background: var(--machine, var(--line-strong));
   color: var(--accent-fg);
   font-weight: 700;
   font-size: 14px;

@@ -82,7 +82,7 @@ export const GROUPS = [
 /**
  * `/api/state`, demandé une fois au démarrage (`sections.start`) : codes promo,
  * catalogue des récompenses, langues des 4-comics et plafond d'un envoi, ce
- * que `.env.local` permet, le poste, la base des images et l'état de git. Les sections qui en dépendent attendent `stateLoaded`.
+ * que `.env.local` permet, le port, la base des images et l'état de git. Les sections qui en dépendent attendent `stateLoaded`.
  */
 export const state = {
   coupons: [],
@@ -141,6 +141,29 @@ export const gitBar = (git) => {
           : 'Rien à pousser';
 };
 
+/** Le dernier `x-quick-machine` posé, tel que reçu. */
+let machineSeen = null;
+
+/**
+ * Le poste qui a répondu (`machine.ts`) : son nom à la place du titre, sa
+ * couleur, le titre de l'onglet. Lu sur les réponses que la page reçoit déjà —
+ * la bascule de Caddy peut changer de poste sans rechargement. Sans l'en-tête
+ * (un 502 de Caddy, un quick lancé avant ce code), rien ne bouge.
+ */
+export function sawMachine(res) {
+  const raw = res.headers?.get('x-quick-machine');
+  if (!raw || raw === machineSeen) return;
+  machineSeen = raw;
+  const { name, host, rank } = JSON.parse(decodeURIComponent(raw));
+  const brand = $('machine');
+  $('machine-name').textContent = name;
+  brand.querySelector('.logo').textContent = name.slice(0, 1).toUpperCase();
+  brand.title = `quick tourne sur ${name === host ? name : `${name} (${host})`} : c’est dans son dépôt que les enregistrements committent`;
+  if (rank === null) delete brand.dataset.rank;
+  else brand.dataset.rank = rank;
+  document.title = `${name} · quick`;
+}
+
 let gitReading = null; // la relecture de `/api/git` en cours : une seule à la fois
 
 /**
@@ -153,7 +176,10 @@ let gitReading = null; // la relecture de `/api/git` en cours : une seule à la 
  */
 export function refreshGit() {
   gitReading ??= fetch('/api/git')
-    .then((res) => (res.ok ? res.json() : null))
+    .then((res) => {
+      sawMachine(res);
+      return res.ok ? res.json() : null;
+    })
     .then((git) => {
       if (!git || !('ahead' in git)) return;
       gitBar(git);
@@ -169,6 +195,7 @@ export function refreshGit() {
 async function loadState() {
   try {
     const res = await fetch('/api/state');
+    sawMachine(res);
     const read = await res.json();
     if (res.ok === false) throw new Error(read.error ?? `HTTP ${res.status}`);
     Object.assign(state, read);
@@ -192,7 +219,7 @@ async function loadState() {
     'Jeton du bot présent',
     "Pas de jeton : l'onglet Discord est en lecture",
   );
-  $('env').textContent = `${state.host} · :${state.port}`;
+  $('env').textContent = `:${state.port}`;
   loaded();
 }
 
@@ -366,6 +393,7 @@ export const journalWire = () => {
  */
 export async function getJson(path) {
   const res = await fetch(path);
+  sawMachine(res);
   if (res.ok) return res.json();
   let why = `HTTP ${res.status}`;
   try {
@@ -422,6 +450,7 @@ export async function post(path, payload, onStep) {
   } catch (e) {
     return cut(e);
   }
+  sawMachine(res);
   const reader = res.body.getReader();
   const dec = new TextDecoder();
   let doing = null;
@@ -675,6 +704,7 @@ async function loadBadges() {
     // dans le même processus) n'a plus rien à relire.
     if ($('groups') !== menu) return;
     const res = await fetch('/api/badges');
+    sawMachine(res);
     if (!res.ok) return;
     const data = await res.json();
     if (mine === badgeSeq) paintBadges(data.sections ?? {}, data.at);

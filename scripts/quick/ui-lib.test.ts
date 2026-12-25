@@ -183,6 +183,48 @@ describe('« Pousser » relu au retour sur la page, `post()` coupé', () => {
     expect(page.button().disabled).toBe(false);
   });
 
+  it('le poste qui sert suit chaque réponse, sans rechargement ni lecture de plus', async () => {
+    const from = (machine: object | null, status = 200) => ({
+      ok: status < 400,
+      status,
+      headers: new Headers(
+        machine ? { 'x-quick-machine': encodeURIComponent(JSON.stringify(machine)) } : {},
+      ),
+      json: async () => ({ branch: 'main', ahead: 1, behind: 0 }),
+    });
+    let next = from({ name: 'Fixe', host: 'pc-bureau', rank: 0 });
+    const page = await quick({ git: async () => next });
+    const brand = page.window.document.getElementById('machine')!;
+    const shown = () => [
+      brand.textContent?.replace(/\s+/g, ' ').trim(),
+      brand.getAttribute('data-rank'),
+      page.window.document.title,
+    ];
+    // Aucun en-tête encore : rien n'est deviné.
+    expect(shown().slice(0, 2)).toEqual(['q quick', null]);
+
+    page.focus();
+    await page.settle();
+    expect(shown()).toEqual(['F Fixe', '0', 'Fixe · quick']);
+    expect(brand.getAttribute('title')).toContain('Fixe (pc-bureau)');
+
+    // La bascule : l'autre poste répond.
+    next = from({ name: 'Portable', host: 'pc-sac', rank: 1 });
+    page.focus();
+    await page.settle();
+    expect(shown()).toEqual(['P Portable', '1', 'Portable · quick']);
+
+    // Un 502 de Caddy ne dit pas de poste ; un hôte hors table perd la couleur.
+    next = from(null, 502);
+    page.focus();
+    await page.settle();
+    expect(shown()[0]).toBe('P Portable');
+    next = from({ name: 'autre', host: 'autre', rank: null });
+    page.focus();
+    await page.settle();
+    expect(shown()).toEqual(['A autre', null, 'autre · quick']);
+  });
+
   it('deux retours rapprochés font UNE lecture ; une lecture refusée garde le compte', async () => {
     const answer = held();
     let refuse = false;
