@@ -322,9 +322,9 @@ const jp: Record<TranslationKey, string> = {
   'tools.pull-simulator.never': 'N/A',
   'tools.progress-tracker': '進捗トラッカー',
   'tools.progress-tracker.desc':
-    'デイリー・ウィークリー・マンスリータスク、ショップ購入、製作を管理。',
+    'デイリー・ウィークリー・マンスリータスク、ショップ購入、アイテム作成を管理。',
   'tools.progress-tracker.meta_description':
-    'アウタープレーンの日課チェックリスト。デイリー・ウィークリー・マンスリータスク、ショップ購入、製作を管理。進捗はブラウザに保存され、エクスポートも可能です。',
+    'アウタープレーンの日課チェックリスト。デイリー・ウィークリー・マンスリータスク、ショップ購入、アイテム作成を管理。進捗はブラウザに保存され、エクスポートも可能です。',
   'tools.wallpapers': '壁紙',
   'tools.wallpapers.desc': '公式アートワークや壁紙をダウンロード。',
   'tools.wallpapers.meta_description':
@@ -439,7 +439,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.team-planner.add_character': 'クリックしてキャラクターを追加',
   'tools.team-planner.pick_character': 'キャラクターを選択',
   'tools.team-planner.chain_order': 'チェーン順番',
-  'tools.team-planner.chain_order.desc': 'ドラッグしてチェーン攻撃の順序を変更。',
+  'tools.team-planner.chain_order.desc': 'ドラッグしてチェーンスキルの順序を変更。',
   'tools.team-planner.chain_valid': '有効なチェーン: スタート → ジョイン → フィニッシュ',
   'tools.team-planner.chain_invalid': '無効なチェーン — スタート、ジョイン、フィニッシュが必要',
   'tools.team-planner.team_buffs': 'チームバフ',
@@ -723,7 +723,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.attacker.affinity': '親密度',
   'tools.damage-calculator.attacker.level_breakthrough_hint':
     'Lv105と110では、次の限界突破は未実施とみなします。',
-  'tools.damage-calculator.attacker.crit': 'クリティカル',
+  'tools.damage-calculator.attacker.crit': '会心',
   'tools.damage-calculator.attacker.burst_label': 'バースト',
   'tools.damage-calculator.attacker.burst_off': 'オフ',
   'tools.damage-calculator.attacker.df': 'スキルDMG',
@@ -862,8 +862,8 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.detonation_per_turn': '残りターンごとに{n}',
   'tools.damage-calculator.report.detonation_total': '最大{n}（{d}ターン）',
   'tools.damage-calculator.report.detonation_instances': '1回の使用で{k}回付与',
-  'tools.damage-calculator.report.critical': 'クリティカル',
-  'tools.damage-calculator.report.miss': '回避',
+  'tools.damage-calculator.report.critical': '会心',
+  'tools.damage-calculator.report.miss': 'ミスヒット',
   'tools.damage-calculator.report.support_skills': 'サポートスキル（カードなし）：{names}',
   'tools.damage-calculator.report.unsupported': '未対応',
   'tools.damage-calculator.report.unsupported_hint':
@@ -1340,7 +1340,7 @@ const jp: Record<TranslationKey, string> = {
   'page.character.skill.priority_title': 'スキル強化優先度',
   'page.character.skill.priority_rule_title': 'スキル強化の基本ルール：',
   'page.character.skill.priority_rule_1': '弱点ゲージダメージのためにレベル2まで上げる',
-  'page.character.skill.priority_rule_2': '効果発動率、効果持続時間、クールダウン短縮',
+  'page.character.skill.priority_rule_2': '効果発動率、効果持続時間、スキルターン減少',
   'page.character.skill.priority_rule_3': 'ダメージ増加（DPSのみ）',
   'page.character.skill.priority_rule_chain':
     'チェーンパッシブはしばらくレベル2のままで構いません。レベル5の弱点ゲージダメージ増加だけが重要なので、より重要なスキルが完了するまでスキル教本を節約できます。',
@@ -1352,7 +1352,7 @@ const jp: Record<TranslationKey, string> = {
   'page.character.ee.badge': '{name}の専用装備',
   'page.character.tier.pve': 'PvE 評価',
   'page.character.tier.pvp': 'PvP 評価',
-  'page.character.gear.substat_prio': 'サブステ優先度',
+  'page.character.gear.substat_prio': 'サブオプション優先度',
   'page.character.gear.note': 'メモ',
   'page.character.gear.reactor_elem':
     '対象の属性に対応するライン：火・水・地・光・闇属性の対象へのダメージUP、または対象からの被ダメージDOWN',
@@ -1511,7 +1511,7 @@ const jp: Record<TranslationKey, string> = {
   'progress.autoSeasonalLive': '開催中',
   'progress.autoSeasonalOff': '終了',
   'progress.preciseCraft': '精密作成',
-  'progress.preciseCraftItem': '精密作成（30日クールダウン）',
+  'progress.preciseCraftItem': '精密作成（30日に1回）',
   'progress.preciseCraftTimerDesc': '最近作成した場合は残り日数を設定してください。',
   'progress.showPreciseCraft': '精密作成の追跡を表示',
   'progress.showPreciseCraftDesc': '月間タスクに精密作成（30日タイマー）を表示',
@@ -1567,7 +1567,7 @@ const jp: Record<TranslationKey, string> = {
   'progress.allRegularHeroesSixStarDesc':
     '自己像幻視退治をデイリータスクから非表示にする（一般ヒーローの6★育成にのみ有用）',
   'progress.category.tasks': 'タスク',
-  'progress.category.craft': '製作',
+  'progress.category.craft': '作成',
   'progress.category.shop': 'ショップ',
   'progress.shop.daily-weekly-monthly': 'デイリー/ウィークリー/マンスリー',
   'progress.shop.adventurer-shop': '冒険者ショップ',
@@ -1594,7 +1594,7 @@ const jp: Record<TranslationKey, string> = {
   'progress.settings.tab.display': '表示',
   'progress.settings.tab.game': 'ゲーム',
   'progress.settings.tab.content': 'コンテンツ',
-  'progress.settings.tab.craft': '製作',
+  'progress.settings.tab.craft': '作成',
   'progress.settings.tab.shop': 'ショップ',
   'progress.displayMode': '表示モード',
   'progress.displayModeDesc': 'デイリー、ウィークリー、マンスリータスクの表示方法を選択',
@@ -1602,7 +1602,7 @@ const jp: Record<TranslationKey, string> = {
   'progress.displayModeSinglePage': '1ページ',
   'progress.completeAll': '全て完了',
   'progress.sweepAll': 'まとめてスキップ',
-  'progress.craftSettingsDesc': '追跡したい製作アイテムを有効または無効にします。',
+  'progress.craftSettingsDesc': '追跡したい作成アイテムを有効または無効にします。',
   'progress.shopSettingsDesc': '追跡したいショップ購入を有効または無効にします。',
 
   // Guides (système actuel)

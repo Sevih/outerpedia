@@ -2169,7 +2169,7 @@ export const LABELS = {
   df_source: {
     en: 'Source: {L/Fabool on EvaMains Discord (July 23, 2024)|https://discord.com/channels/1264787916660670605/1264811556059873312/1265103204128133191} + Outerpedia damage calc reverse-engineering',
     jp: '出典：{L/Fabool on EvaMains Discord (2024年7月23日)|https://discord.com/channels/1264787916660670605/1264811556059873312/1265103204128133191} + Outerpediaダメージ計算機のリバースエンジニアリング',
-    kr: '출처: {L/Fabool on EvaMains Discord (2024년 7월 23일)|https://discord.com/channels/1264787916660670605/1264811556059873312/1265103204128133191} + Outerpedia 데미지 계산기 리버스 엔지니어링',
+    kr: '출처: {L/Fabool on EvaMains Discord (2024년 7월 23일)|https://discord.com/channels/1264787916660670605/1264811556059873312/1265103204128133191} + Outerpedia 피해 계산기 리버스 엔지니어링',
     zh: '来源：{L/Fabool on EvaMains Discord（2024年7月23日）|https://discord.com/channels/1264787916660670605/1264811556059873312/1265103204128133191} + Outerpedia伤害计算器逆向工程',
     fr: 'Source : {L/Fabool on EvaMains Discord (July 23, 2024)|https://discord.com/channels/1264787916660670605/1264811556059873312/1265103204128133191} + Reverse-engineering du damage calc Outerpedia',
     es: 'Fuente: {L/Fabool on EvaMains Discord (July 23, 2024)|https://discord.com/channels/1264787916660670605/1264811556059873312/1265103204128133191} + ingeniería inversa del cálculo de daño de Outerpedia',
