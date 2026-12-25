@@ -172,9 +172,9 @@ import {
   type NotePost,
 } from './discord';
 import { COMIC_LANGS } from '@datagen/generators/comics';
-import { gate } from './gate';
+import { entry, json } from './entry';
 import { QUICK_HOST, parsePeers } from './lan';
-import { MACHINE_HEADER, machineHeader, machineOf } from './machine';
+import { stampPage } from './machine';
 import {
   busyError,
   busyRefusal,
@@ -188,7 +188,7 @@ import {
   type Planned,
 } from './patch';
 import { guideBattle } from './guide-battle';
-import { BENCH_MESSAGE, benchRefusal, isBench, withBench } from './bench';
+import { BENCH_MESSAGE, isBench, withBench } from './bench';
 import { buildInlineRefs } from '@/lib/admin/inline-refs';
 import { patchPostsReader } from './patch-posts';
 import { monthlyReportState, markSent } from './monthly-report';
@@ -230,8 +230,8 @@ const PORT = Number(process.env.QUICK_PORT ?? 4747);
  * reste sur la boucle locale. Les gardes sont dans `lan.ts` et `gate.ts`.
  */
 const PEERS = parsePeers(process.env.DEV_PEERS);
-/** Le poste qui sert, dit à la page par un en-tête de chaque réponse (cf. `machine.ts`). */
-const MACHINE = machineHeader(machineOf(hostname(), process.env.QUICK_MACHINES));
+/** Le poste qui sert, dit à la page et vérifié à chaque envoi (cf. `machine.ts`, `entry.ts`). */
+const HOST = hostname();
 /** La page : `index.html`, `tabs/<onglet>.html`, et ce que `GET /ui/…` sert. */
 const UI = resolve(import.meta.dirname, 'ui');
 /** Les outils d'édition de l'onglet Discord : un module que la page importe tel quel. */
@@ -339,11 +339,6 @@ async function body<T>(req: IncomingMessage): Promise<T> {
   }
   return JSON.parse(Buffer.concat(chunks).toString('utf8')) as T;
 }
-
-const json = (res: ServerResponse, data: unknown, status = 200): void => {
-  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
-  res.end(JSON.stringify(data));
-};
 
 /** Les chiffres du rapport mensuel, tels que lus en dernier : le PDF dit les mêmes que le mail. */
 let lastReport: TrafficReport | null = null;
@@ -466,7 +461,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
       return existsSync(file) ? readFileSync(file, 'utf8') : null;
     });
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    res.end(page);
+    res.end(stampPage(page, HOST));
     return;
   }
 
@@ -519,7 +514,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
   if (req.method === 'GET' && url.pathname === '/api/ping') {
     // La lecture la plus légère : rien que le PID qui sert. La page la relit
     // après « Relancer quick » jusqu'à voir un autre PID que l'ancien.
-    json(res, { ok: true, pid: process.pid });
+    json(res, { ok: true, pid: process.pid, host: HOST });
     return;
   }
 
@@ -1483,7 +1478,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     // la relance part une fois la réponse partie (cf. `restart.ts`).
     const busy = () => ({ patchJob: runningPatchJob(), gestures: gestures.running() });
     const out = restartAnswer({ ...busy(), restarting }, process.pid);
-    json(res, out.body, out.status);
+    json(res, { ...out.body, host: HOST }, out.status);
     if (!out.restart) return;
     restarting = true;
     res.on('finish', () => {
@@ -1521,29 +1516,9 @@ function openBrowser(): void {
   spawn(cmd, args, { detached: true, stdio: 'ignore' }).unref();
 }
 
-const server = createServer((req, res) => {
-  const gated = gate(
-    { method: req.method, url: req.url, headers: req.headers, remote: req.socket.remoteAddress },
-    { port: PORT, peers: PEERS },
-  );
-  if (!('url' in gated)) {
-    json(res, { ok: false, error: gated.message, log: [gated.message] }, gated.status);
-    return;
-  }
-  res.setHeader(MACHINE_HEADER, MACHINE);
-  // Quick de banc : « Pousser » et « commit des données » refusés avant toute route.
-  const refusal = benchRefusal(req.method, gated.url.pathname);
-  if (refusal) {
-    json(res, { ok: false, error: refusal, log: [refusal] }, 403);
-    return;
-  }
-  route(req, res, gated.url).catch((e: unknown) => {
-    // En-têtes déjà partis : un second `writeHead` lèverait ici, hors de tout
-    // `catch`, et arrêterait quick. On coupe cette réponse-là.
-    if (res.headersSent) res.destroy();
-    else json(res, { ok: false, log: [String(e)] }, 500);
-  });
-});
+const server = createServer(
+  entry({ port: PORT, peers: PEERS, host: HOST, machines: process.env.QUICK_MACHINES, route }),
+);
 
 /** Les refus du port essuyés par un quick relancé. */
 let portTries = 0;

@@ -146,15 +146,22 @@ let machineSeen = null;
 
 /**
  * Le poste qui a répondu (`machine.ts`) : son nom à la place du titre, sa
- * couleur, le titre de l'onglet. Lu sur les réponses que la page reçoit déjà —
- * la bascule de Caddy peut changer de poste sans rechargement. Sans l'en-tête
- * (un 502 de Caddy, un quick lancé avant ce code), rien ne bouge.
+ * couleur, le titre de l'onglet. Sans l'en-tête (un 502 de Caddy, un quick lancé
+ * avant ce code) ou s'il est illisible, rien ne bouge : ce témoin ne fait jamais
+ * échouer l'appel qui le porte.
  */
-export function sawMachine(res) {
+function sawMachine(res) {
   const raw = res.headers?.get('x-quick-machine');
   if (!raw || raw === machineSeen) return;
   machineSeen = raw;
-  const { name, host, rank } = JSON.parse(decodeURIComponent(raw));
+  let machine;
+  try {
+    machine = JSON.parse(decodeURIComponent(raw));
+  } catch {
+    return;
+  }
+  if (typeof machine?.name !== 'string') return;
+  const { name, host, rank } = machine;
   const brand = $('machine');
   $('machine-name').textContent = name;
   brand.querySelector('.logo').textContent = name.slice(0, 1).toUpperCase();
@@ -162,6 +169,30 @@ export function sawMachine(res) {
   if (rank === null) delete brand.dataset.rank;
   else brand.dataset.rank = rank;
   document.title = `${name} · quick`;
+}
+
+/**
+ * LE point de passage : le `fetch` de la page, enveloppé au démarrage, montre
+ * chaque réponse à `sawMachine` — la bascule de Caddy peut changer de poste sans
+ * rechargement. Les sections appellent `fetch` comme d'habitude.
+ *
+ * Il joint aussi à chaque envoi le poste qui a SERVI la page : si un autre
+ * répond, le serveur refuse avant d'écrire (`movedRefusal`, `machine.ts`).
+ */
+function watchMachine() {
+  const plain = globalThis.fetch;
+  const from = document.querySelector('meta[name="quick-host"]')?.content;
+  globalThis.fetch = async (path, init) => {
+    let sent = init;
+    if (from && init?.method && init.method !== 'GET') {
+      const headers = new Headers(init.headers);
+      headers.set('x-quick-page', from);
+      sent = { ...init, headers };
+    }
+    const res = await (sent ? plain(path, sent) : plain(path));
+    sawMachine(res);
+    return res;
+  };
 }
 
 let gitReading = null; // la relecture de `/api/git` en cours : une seule à la fois
@@ -176,10 +207,7 @@ let gitReading = null; // la relecture de `/api/git` en cours : une seule à la 
  */
 export function refreshGit() {
   gitReading ??= fetch('/api/git')
-    .then((res) => {
-      sawMachine(res);
-      return res.ok ? res.json() : null;
-    })
+    .then((res) => (res.ok ? res.json() : null))
     .then((git) => {
       if (!git || !('ahead' in git)) return;
       gitBar(git);
@@ -195,7 +223,6 @@ export function refreshGit() {
 async function loadState() {
   try {
     const res = await fetch('/api/state');
-    sawMachine(res);
     const read = await res.json();
     if (res.ok === false) throw new Error(read.error ?? `HTTP ${res.status}`);
     Object.assign(state, read);
@@ -393,7 +420,6 @@ export const journalWire = () => {
  */
 export async function getJson(path) {
   const res = await fetch(path);
-  sawMachine(res);
   if (res.ok) return res.json();
   let why = `HTTP ${res.status}`;
   try {
@@ -450,7 +476,6 @@ export async function post(path, payload, onStep) {
   } catch (e) {
     return cut(e);
   }
-  sawMachine(res);
   const reader = res.body.getReader();
   const dec = new TextDecoder();
   let doing = null;
@@ -540,7 +565,8 @@ export function hold(name) {
  * rechargement perdra. Refusée (un geste court), le journal dit lequel.
  * Acceptée, la page relit `GET /api/ping` toutes les `every` ms jusqu'à y voir
  * un AUTRE PID que celui de la réponse, puis se recharge — sans la question
- * du travail en attente, déjà posée. Au-delà de `within` ms, le journal dit de
+ * du travail en attente, déjà posée. Pendant l'arrêt, la bascule peut faire
+ * répondre l'AUTRE poste : son PID ne compte pas. Au-delà de `within` ms, le journal dit de
  * lire la sortie du serveur.
  */
 export async function relaunch({ every = 500, within = 45_000 } = {}) {
@@ -566,7 +592,12 @@ export async function relaunch({ every = 500, within = 45_000 } = {}) {
     try {
       const res = await fetch('/api/ping');
       const ping = res.ok ? await res.json() : null;
-      if (ping && typeof ping.pid === 'number' && ping.pid !== data.pid) {
+      if (
+        ping &&
+        typeof ping.pid === 'number' &&
+        ping.pid !== data.pid &&
+        (!data.host || ping.host === data.host)
+      ) {
         window.onbeforeunload = null;
         location.reload();
         return true;
@@ -704,7 +735,6 @@ async function loadBadges() {
     // dans le même processus) n'a plus rien à relire.
     if ($('groups') !== menu) return;
     const res = await fetch('/api/badges');
-    sawMachine(res);
     if (!res.ok) return;
     const data = await res.json();
     if (mine === badgeSeq) paintBadges(data.sections ?? {}, data.at);
@@ -792,6 +822,7 @@ export const sections = {
 
   /** Branche le menu et la page, puis charge les sections dans l'ordre d'inscription. */
   start() {
+    watchMachine();
     buildMenu();
     const groups = [...document.querySelectorAll('#groups button[data-group]')];
     const tabs = [...document.querySelectorAll('#tabs button[data-tab]')];

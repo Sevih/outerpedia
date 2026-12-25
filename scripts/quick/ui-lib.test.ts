@@ -86,6 +86,8 @@ describe('« Pousser » relu au retour sur la page, `post()` coupé', () => {
       posted?: (path: string) => Promise<unknown>;
       /** `/api/state` répond 500. */
       stateDown?: boolean;
+      /** L'hôte que le serveur a posé dans la page (`stampPage`). */
+      host?: string;
     } = {},
   ) {
     vi.resetModules();
@@ -94,6 +96,7 @@ describe('« Pousser » relu au retour sur la page, `post()` coupé', () => {
     document.body.innerHTML = (
       /<body>([\s\S]*)<\/body>/.exec(assemblePage(shell(), readTab))?.[1] ?? ''
     ).replace(/<script[\s\S]*?<\/script>/g, '');
+    if (opts.host) document.head.innerHTML = `<meta name="quick-host" content="${opts.host}" />`;
     const answer = (data: unknown, status = 200) => ({
       ok: status < 400,
       status,
@@ -131,6 +134,7 @@ describe('« Pousser » relu au retour sur la page, `post()` coupé', () => {
     const el = (id: string) => document.getElementById(id) as unknown as HTMLButtonElement;
     return {
       window,
+      fetch,
       lib,
       reads,
       settle,
@@ -223,6 +227,41 @@ describe('« Pousser » relu au retour sur la page, `post()` coupé', () => {
     page.focus();
     await page.settle();
     expect(shown()).toEqual(['A autre', null, 'autre · quick']);
+  });
+
+  it('le `fetch` direct d’une section montre aussi le poste ; un en-tête illisible ne casse rien', async () => {
+    let raw = encodeURIComponent(JSON.stringify({ name: 'Portable', host: 'pc-sac', rank: 1 }));
+    const page = await quick({
+      posted: async () => ({
+        ...page.answer({ ok: true }),
+        headers: new Headers({ 'x-quick-machine': raw }),
+        body: new Response('{"ok":true}').body,
+      }),
+    });
+    const name = () => page.window.document.getElementById('machine-name')?.textContent;
+    // Comme une section : le `fetch` global, sans `post` ni `getJson`.
+    await fetch('/api/translate', { method: 'POST' });
+    expect(name()).toBe('Portable');
+
+    for (raw of ['%E0%A4%A', 'pas du json', 'null', '{}'])
+      expect(await page.lib.post('/api/x', {}), raw).toMatchObject({ ok: true });
+    expect(name()).toBe('Portable');
+  });
+
+  it('chaque envoi, `post` ou direct, joint le poste qui a servi la page ; une lecture non', async () => {
+    const page = await quick({ host: 'pc-bureau' });
+    const from = (path: string) => {
+      const init = page.fetch.mock.calls.find(([p]) => p === path)?.[1] as RequestInit | undefined;
+      const headers = new Headers(init?.headers);
+      return [headers.get('x-quick-page'), headers.get('content-type')];
+    };
+    await page.lib.post('/api/x', {}).catch(() => {});
+    await fetch('/api/y', { method: 'POST', headers: { 'content-type': 'application/json' } });
+    page.focus();
+    await page.settle();
+    expect(from('/api/x')).toEqual(['pc-bureau', 'application/json']);
+    expect(from('/api/y')).toEqual(['pc-bureau', 'application/json']);
+    expect(from('/api/git')).toEqual([null, null]);
   });
 
   it('deux retours rapprochés font UNE lecture ; une lecture refusée garde le compte', async () => {
@@ -664,7 +703,7 @@ describe('« Relancer quick » — le bouton de l’en-tête', () => {
     yes?: boolean;
     restart: unknown;
     status?: number;
-    pings: (number | null)[];
+    pings: (number | { pid: number; host: string } | null)[];
   }) {
     vi.resetModules();
     const window = openWindow({ url: 'http://localhost:4747/' });
@@ -693,9 +732,9 @@ describe('« Relancer quick » — le bouton de l’en-tête', () => {
     const fetch = vi.fn(async (path: string, init?: unknown) => {
       if (path === '/api/state') return one({ git: { branch: 'main', ahead: 0, behind: 0 } });
       if (path === '/api/ping') {
-        const pid = opts.pings.shift();
-        if (pid === null || pid === undefined) throw new TypeError('Failed to fetch');
-        return one({ ok: true, pid });
+        const ping = opts.pings.shift();
+        if (ping === null || ping === undefined) throw new TypeError('Failed to fetch');
+        return one({ ok: true, ...(typeof ping === 'number' ? { pid: ping } : ping) });
       }
       if (init) {
         posted.push(path);
@@ -722,6 +761,7 @@ describe('« Relancer quick » — le bouton de l’en-tête', () => {
     const el = (id: string) => document.getElementById(id) as unknown as HTMLButtonElement;
     return {
       lib,
+      pings: opts.pings,
       posted,
       reload,
       asked,
@@ -756,6 +796,15 @@ describe('« Relancer quick » — le bouton de l’en-tête', () => {
     expect(await out).toBe(true);
     expect(p.posted).toEqual(['/api/restart']);
     expect(p.reload).toHaveBeenCalledTimes(1);
+  });
+
+  it('l’autre poste répond pendant l’arrêt : la page attend le sien', async () => {
+    const p = await page({
+      restart: { ok: true, log: [], pid: 41, host: 'pc-bureau' },
+      pings: [{ pid: 7, host: 'pc-sac' }, { pid: 42, host: 'pc-bureau' }, null],
+    });
+    expect(await p.lib.relaunch({ every: 1, within: 2000 })).toBe(true);
+    expect(p.pings).toEqual([null]);
   });
 
   it('« Quitter » demande d’abord, dit la saisie en attente ; refusé, rien ne part', async () => {

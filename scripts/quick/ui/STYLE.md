@@ -51,8 +51,11 @@ pastille.
   dans la couleur du poste (`data-rank` : 0 `--accent`, 1 `--klass` ; hors de la
   table `QUICK_MACHINES`, nom d'hôte brut et logo gris), repris dans le titre de
   l'onglet (« Fixe · quick »). Le serveur le dit dans l'en-tête
-  `x-quick-machine` de chaque réponse (`machine.ts`), `sawMachine` (`lib.js`) le
-  relit au retour sur la page, à l'ouverture d'une section et à chaque geste.
+  `x-quick-machine` de chaque réponse (`machine.ts`, `entry.ts`) ; `lib.js`
+  enveloppe le `fetch` de la page (`watchMachine`) et le relit à chaque appel,
+  d'où qu'il vienne. Un envoi d'une page servie par l'autre poste est refusé par
+  le serveur (409, `movedRefusal`) avant toute écriture : le journal dit les deux
+  postes et de recharger, la saisie reste.
 - **« Relancer »** (`#restart`, `.btn.ghost.sm`, lot B72) : relance quick, qui
   relit ses données au démarrage (après une intégration ou une promotion).
   Confirmation d'abord (`confirm`, qui prévient d'un travail non enregistré),

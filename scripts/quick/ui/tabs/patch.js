@@ -5,7 +5,7 @@
 // dry-run rend en plus sa revue, lue de sa sortie par le serveur : une ligne
 // par fichier différent, et ce que « Promouvoir » écrira. Un cinquième, à part :
 // « Get news », les notes de patch seules (`pnpm getNews`, qui peut committer).
-import { $, BENCH_TITLE, esc, gitBar, log, post, sawMachine, sections } from '../lib.js';
+import { $, BENCH_TITLE, esc, gitBar, log, post, sections } from '../lib.js';
 
 /**
  * Les cinq gestes : leur nom dans le journal, leur route, et `writes` pour
@@ -290,7 +290,6 @@ async function load() {
   clearTimeout(poll);
   try {
     const res = await fetch('/api/patch/state');
-    sawMachine(res);
     const data = await res.json();
     if (!res.ok) throw new Error(data.log?.[0] ?? data.error ?? 'réponse en erreur');
     if (mine !== seq) return;
