@@ -41,6 +41,8 @@ import { buildChaosRift } from './chaos-rift';
 import { buildSingularity } from './singularity';
 import {
   buildBossTargets,
+  checkRiftBoss,
+  projectPassives,
   riftEffectOf,
   riftTierBonus,
   type BossTarget,
@@ -306,6 +308,48 @@ describe.skipIf(!existsSync(path) && !tables)(
     }, 120_000);
   },
 );
+
+describe('boss-targets.json — gardes du Chaos Rift', () => {
+  const tier = { hp: 1, atk: 1, eff: 1, def: 1, dmgRed: 1 };
+  const two = { '1': tier, '2': tier };
+
+  it('un tier manquant fait échouer le build', () => {
+    expect(() => checkRiftBoss('76000101', two, 2, undefined)).not.toThrow();
+    expect(() => checkRiftBoss('76000101', two, 3, undefined)).toThrow(/des tiers manquent/);
+  });
+
+  it('un taux propre de PV ou d’ATK aussi, pas une réduction en points', () => {
+    const premium = (stat: string, by: object) =>
+      ({ [stat]: by }) as unknown as Parameters<typeof checkRiftBoss>[3];
+    for (const stat of ['hp', 'atk'])
+      expect(() => checkRiftBoss('76000101', two, 2, premium(stat, { rate: 100 }))).toThrow(
+        /taux de PV ou d'ATK/,
+      );
+    expect(() =>
+      checkRiftBoss('76000103', two, 2, premium('dmg_reduce', { flat: 1500 })),
+    ).not.toThrow();
+  });
+
+  it('« a un buff » ou « a un débuff » selon la catégorie visée', () => {
+    const labelOf = (conditionValue: number): string | undefined => {
+      const entry = {
+        buffId: 'x',
+        side: 'defender',
+        condition: 'TARGET_HAS_BUFF',
+        conditionValue,
+        buff: { type: 'BT_DMG_REDUCE', applyingType: 'OAT_RATE', value: 500 },
+      } as unknown as Parameters<typeof projectPassives>[0][number];
+      return projectPassives([entry], (id) => `effet ${id}`).passives[0]?.state?.en;
+    };
+    expect([9996, 9997, 9998, 9999].map(labelOf)).toEqual([
+      'Attacker has a buff',
+      'Attacker has a debuff',
+      'Attacker has a buff',
+      'Attacker has a debuff',
+    ]);
+    expect(labelOf(32)).toBe('Attacker has effet 32');
+  });
+});
 
 /** Les boss du Chaos Rift de l'écran Teams, dans l'ordre. */
 const riftBossIds = teamBossesData.modes

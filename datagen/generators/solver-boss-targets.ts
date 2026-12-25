@@ -603,6 +603,20 @@ export function riftEffectOf(id: string, row: DamageBuffLevel | undefined): Rift
   return { [known.field]: row.value };
 }
 
+/** Jette sur un boss du Chaos Rift que `tiers` et `effects` ne sauraient pas dire. */
+export function checkRiftBoss(
+  dungeon: string,
+  tiers: BossTarget['tiers'],
+  tierCount: number,
+  premium: Parameters<typeof combatStatAt>[3],
+): void {
+  if (Object.keys(tiers).length !== tierCount)
+    throw new Error(`boss-targets : Chaos Rift ${dungeon}, des tiers manquent`);
+  // Les taux d'une stat s'additionnent : à côté d'un autre, `effects` ne multiplierait plus.
+  if (premium?.hp?.rate || premium?.atk?.rate)
+    throw new Error(`boss-targets : Chaos Rift ${dungeon}, taux de PV ou d'ATK non prévu`);
+}
+
 export function buildBossTargets(
   singularity: SingularityData,
   chaosRift: ChaosRiftFile,
@@ -896,10 +910,6 @@ export function buildBossTargets(
     // Boss seul de son donjon, et donjon que le Rift propose.
     if (rifts[dungeon] || !chaosRift.dungeons[dungeon])
       throw new Error(`boss-targets : Chaos Rift ${spawn.id} (donjon ${dungeon}) illisible`);
-    // Les taux d'une stat s'additionnent : à côté d'un autre, `effects` ne multiplierait plus.
-    const own = monsters[spawn.id].statPremium;
-    if (own?.hp?.rate || own?.atk?.rate)
-      throw new Error(`boss-targets : Chaos Rift ${dungeon}, taux de PV ou d'ATK non prévu`);
     const tiers: BossTarget['tiers'] = {};
     for (const ctx of expandRankContexts(
       { level: spawn.level, label: '', ...(ref.adv ? { adv: ref.adv } : {}) },
@@ -913,8 +923,7 @@ export function buildBossTargets(
       const stats = statsOf(spawn.id, ctx, { buff_chance: bonus.eff });
       tiers[ctx.stage] = { ...stats, dmgRed: stats.dmgRed + bonus.dmgRed };
     }
-    if (Object.keys(tiers).length !== chaosRift.tiers.length)
-      throw new Error(`boss-targets : Chaos Rift ${dungeon}, des tiers manquent`);
+    checkRiftBoss(dungeon, tiers, chaosRift.tiers.length, monsters[spawn.id].statPremium);
     const { passives, ...rest } = common(fight);
     rifts[dungeon] = { ...rest, tiers, passives };
   }
