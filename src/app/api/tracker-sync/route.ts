@@ -1,0 +1,86 @@
+import { NextResponse } from 'next/server';
+import { bearerMatches } from '@/lib/internal-auth';
+import { clientIp, createRateLimiter } from '@/lib/rate-limit';
+import {
+  SYNC_MAX_AHEAD_MS,
+  SYNC_MAX_BYTES,
+  SYNC_VERSION,
+  currentSyncState,
+  mergeSyncState,
+  parseSyncPayload,
+  type SyncResponse,
+} from '@/app/[lang]/tools/_contents/progress-tracker/sync';
+import { readState, updateState } from './_store';
+
+/**
+ * Synchronisation du Progress Tracker (contrat : `progress-tracker/sync.ts`).
+ * Route JOIGNABLE D'INTERNET, à deux clés : l'une écrit (POST), l'autre lit
+ * (GET). Sans clé valable, ou sans configuration, elle répond 404 à vide, AVANT
+ * de lire le corps et d'ouvrir la base : un inconnu ne prend aucune des
+ * connexions des partages.
+ */
+export const dynamic = 'force-dynamic';
+
+const WRITE_KEY = 'TRACKER_SYNC_WRITE_KEY';
+const READ_KEY = 'TRACKER_SYNC_READ_KEY';
+
+const limited = { read: createRateLimiter({ max: 30 }), write: createRateLimiter({ max: 30 }) };
+
+const NO_STORE = { 'Cache-Control': 'no-store' };
+const notFound = () => new Response(null, { status: 404, headers: NO_STORE });
+/** Chaque réponse porte l'heure du serveur : l'expéditeur peut s'y recaler. */
+const json = (body: object, status = 200) =>
+  NextResponse.json({ now: Date.now(), ...body }, { status, headers: NO_STORE });
+
+/** Corps en texte, `null` au-delà de `max` octets (la lecture s'arrête là). */
+async function readBounded(request: Request, max: number): Promise<string | null> {
+  if (Number(request.headers.get('content-length')) > max) return null;
+  const reader = request.body?.getReader();
+  if (!reader) return '';
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return Buffer.concat(chunks).toString('utf8');
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+}
+
+export async function GET(request: Request) {
+  if (!bearerMatches(request, READ_KEY)) return notFound();
+  if (limited.read(clientIp(request))) return json({ error: 'rate_limited' }, 429);
+  const state = await readState();
+  if (!state) return json({ error: 'storage_unavailable' }, 503);
+  const now = Date.now();
+  return json({
+    version: SYNC_VERSION,
+    now,
+    cycles: currentSyncState(state, now),
+  } satisfies SyncResponse);
+}
+
+export async function POST(request: Request) {
+  if (!bearerMatches(request, WRITE_KEY)) return notFound();
+  if (limited.write(clientIp(request))) return json({ error: 'rate_limited' }, 429);
+
+  const text = await readBounded(request, SYNC_MAX_BYTES);
+  if (text === null) return json({ error: 'too_large' }, 413);
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return json({ error: 'bad_request' }, 400);
+  }
+  const payload = parseSyncPayload(raw);
+  if (!payload) return json({ error: 'bad_request' }, 400);
+  if (payload.at > Date.now() + SYNC_MAX_AHEAD_MS) return json({ error: 'at_in_future' }, 400);
+
+  if (!(await updateState((state) => mergeSyncState(state, payload))))
+    return json({ error: 'storage_unavailable' }, 503);
+  return json({ ok: true, unknown: payload.unknown });
+}

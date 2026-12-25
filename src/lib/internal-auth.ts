@@ -13,6 +13,20 @@ function secretMatches(provided: string, expected: string): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+/** Moins de 32 caractères : trop court pour une route ouverte à Internet. */
+const MIN_PUBLIC_KEY = 32;
+
+/**
+ * La requête porte-t-elle la clé `envName` ? Pour une route JOIGNABLE
+ * d'Internet : variable absente ou trop courte = jamais.
+ */
+export function bearerMatches(request: Request, envName: string): boolean {
+  const secret = process.env[envName];
+  if (!secret || secret.length < MIN_PUBLIC_KEY) return false;
+  const header = request.headers.get('authorization') ?? '';
+  return header.startsWith('Bearer ') && secretMatches(header.slice(7), secret);
+}
+
 /**
  * `undefined` si la requête porte le bon jeton, sinon la réponse à renvoyer.
  * Variable absente = route FERMÉE (503) : on ne dégrade jamais en route ouverte.

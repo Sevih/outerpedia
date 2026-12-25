@@ -1545,6 +1545,8 @@ const es: Record<TranslationKey, string> = {
   'progress.importButton': 'Importar',
   'progress.importError': 'Datos de progreso inválidos. Verifica e intenta de nuevo.',
   'progress.importConfirm': 'Esta importación reemplaza tu progreso actual. ¿Continuar?',
+  'progress.syncOk': 'Sincronizado a las {time}',
+  'progress.syncFailed': 'Error de sincronización. Nuevo intento en un minuto.',
   'progress.resetAll': 'Reiniciar Todo el Progreso',
   'progress.resetConfirm':
     '¿Seguro que quieres reiniciar todo el progreso? Esto no se puede deshacer.',

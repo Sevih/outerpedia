@@ -317,6 +317,12 @@ function startOfUtcMonth(ts: number): number {
   return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1);
 }
 
+/** Début du cycle (jour, semaine, mois) qui contient `ts`. */
+export function cycleStart(type: TaskType, ts: number): number {
+  if (type === 'daily') return startOfUtcDay(ts);
+  return type === 'weekly' ? startOfUtcWeek(ts) : startOfUtcMonth(ts);
+}
+
 /** Applique les resets dus depuis la dernière visite (quotidien/hebdo/mensuel). */
 export function checkAndResetProgress(progress: UserProgress, now: number): UserProgress {
   let next = progress;

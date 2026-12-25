@@ -1447,6 +1447,8 @@ const zh: Record<TranslationKey, string> = {
   'progress.importButton': '导入',
   'progress.importError': '无效的进度数据。请检查后重试。',
   'progress.importConfirm': '导入将替换当前进度，是否继续？',
+  'progress.syncOk': '已于 {time} 同步',
+  'progress.syncFailed': '同步失败，将在一分钟后重试。',
   'progress.resetAll': '重置所有进度',
   'progress.resetConfirm': '确定要重置所有进度吗？此操作无法撤销。',
   'progress.close': '关闭',

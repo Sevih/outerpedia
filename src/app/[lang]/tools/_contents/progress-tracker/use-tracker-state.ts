@@ -14,6 +14,7 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useStoredState } from '@/lib/client-storage';
+import { applySyncState, parseSyncCommand, type SyncApplied, type SyncState } from './sync';
 import { TASK_DEFINITIONS, type TaskType } from './tasks';
 import {
   PROGRESS_SPEC,
@@ -28,6 +29,7 @@ import {
   withTaskCount,
 } from './tracker';
 import type { SettingsTab } from './contracts';
+import { useTrackerSync } from './use-tracker-sync';
 
 /** Anti double-tap (200 ms) — les lignes se cliquent en rafale sur mobile. */
 let lastClick = 0;
@@ -73,6 +75,17 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
   );
 
   const ready = progressReady && settingsReady;
+
+  const onReceive = (received: SyncState, applied: SyncApplied): SyncApplied | null => {
+    const t = Date.now();
+    const current = reconcileProgress(storedProgress, settings, t, seasonWindows);
+    const next = applySyncState(current, received, applied, settings, t);
+    if (!next.changed) return null;
+    setNow(t);
+    setProgress(next.progress);
+    return next.applied;
+  };
+  const { syncStatus, setSyncKey } = useTrackerSync(ready, onReceive);
 
   /**
    * Écrit la progression à l'heure du GESTE, pas à celle du dernier tic : une
@@ -132,6 +145,18 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
   };
 
   const handleImport = () => {
+    const command = parseSyncCommand(importData);
+    if (command) {
+      if (command === 'invalid') {
+        setImportError(true);
+        return;
+      }
+      setSyncKey(command.key);
+      setImportData('');
+      setImportError(false);
+      setShowExport(false);
+      return;
+    }
     const imported = importState(importData);
     if (!imported) {
       setImportError(true);
@@ -169,5 +194,6 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
     toggle,
     toggleEnabled,
     handleImport,
+    syncStatus,
   };
 }

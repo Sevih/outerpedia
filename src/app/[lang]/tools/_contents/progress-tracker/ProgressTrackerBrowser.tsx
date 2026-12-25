@@ -80,6 +80,7 @@ export function ProgressTrackerBrowser({
     toggle,
     toggleEnabled,
     handleImport,
+    syncStatus,
   } = useTrackerState(seasonWindows, labels.importConfirm);
 
   if (!ready) {
@@ -152,6 +153,21 @@ export function ProgressTrackerBrowser({
           }}
         />
       </div>
+
+      {/* Synchronisation : visible seulement avec une clé enregistrée */}
+      {syncStatus && (
+        <p role="status" className="text-content-muted text-center text-xs">
+          {syncStatus.ok
+            ? labels.syncOk.replace(
+                '{time}',
+                new Date(syncStatus.at).toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                }),
+              )
+            : labels.syncFailed}
+        </p>
+      )}
 
       {/* Résumé par cycle : cartes-onglets, ou badges en mode page unique */}
       {settings.displayMode === 'tabs' ? (

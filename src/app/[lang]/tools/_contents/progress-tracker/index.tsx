@@ -109,6 +109,8 @@ export default async function ProgressTracker({ lang }: { lang: Lang }) {
     pasteHere: t('progress.pasteHere'),
     importButton: t('progress.importButton'),
     importError: t('progress.importError'),
+    syncOk: t('progress.syncOk'),
+    syncFailed: t('progress.syncFailed'),
     importConfirm: t('progress.importConfirm'),
     close: t('progress.close'),
     noTasks: t('progress.noTasks'),

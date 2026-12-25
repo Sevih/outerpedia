@@ -1530,6 +1530,8 @@ const en = {
   'progress.importButton': 'Import',
   'progress.importError': 'Invalid progress data. Please check and try again.',
   'progress.importConfirm': 'This import replaces your current progress. Continue?',
+  'progress.syncOk': 'Synced at {time}',
+  'progress.syncFailed': 'Sync failed. Retrying in a minute.',
   'progress.resetAll': 'Reset All Progress',
   'progress.resetConfirm': 'Are you sure you want to reset all progress? This cannot be undone.',
   'progress.close': 'Close',

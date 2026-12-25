@@ -93,6 +93,9 @@ export interface TrackerLabels {
   pasteHere: string;
   importButton: string;
   importError: string;
+  /** « Synchronisé à {time} » : affiché seulement avec une clé enregistrée. */
+  syncOk: string;
+  syncFailed: string;
   importConfirm: string;
   close: string;
   noTasks: string;

@@ -1498,6 +1498,8 @@ const jp: Record<TranslationKey, string> = {
   'progress.importButton': 'インポート',
   'progress.importError': '無効な進捗データです。確認してもう一度お試しください。',
   'progress.importConfirm': 'インポートすると現在の進捗が置き換えられます。続けますか？',
+  'progress.syncOk': '{time}に同期しました',
+  'progress.syncFailed': '同期に失敗しました。1分後に再試行します。',
   'progress.resetAll': 'すべての進捗をリセット',
   'progress.resetConfirm': 'すべての進捗をリセットしてもよろしいですか？この操作は元に戻せません。',
   'progress.close': '閉じる',

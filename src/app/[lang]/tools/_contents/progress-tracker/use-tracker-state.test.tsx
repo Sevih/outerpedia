@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EMPTY_PROGRESS, exportState } from './tracker';
 import { useTrackerState } from './use-tracker-state';
 
@@ -54,4 +54,81 @@ it('un import refusé à la confirmation ne remplace rien', () => {
   act(() => state.handleImport());
   expect(confirm).toHaveBeenCalledOnce();
   expect(state.view.daily[id].count).toBeGreaterThan(0);
+});
+
+describe('synchronisation', () => {
+  const KEY = 'k'.repeat(43);
+  const NOON = Date.parse('2026-12-24T12:00:00Z');
+  const reply = (count: number) => ({
+    ok: true,
+    json: async () => ({
+      cycles: {
+        daily: {
+          cycle: Date.parse('2026-12-24T00:00:00Z'),
+          at: NOON,
+          counts: { 'free-recruit-custom': count },
+        },
+      },
+    }),
+  });
+  const importText = (text: string) => {
+    act(() => state.setImportData(text));
+    act(() => state.handleImport());
+  };
+  const settle = (ms = 0) => act(async () => void (await vi.advanceTimersByTimeAsync(ms)));
+
+  it('sans clé : aucun appel', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    await settle(180_000);
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(state.syncStatus).toBeNull();
+  });
+
+  it('clé collée : lecture tout de suite puis chaque minute, case cochée ; `sync:` coupe', async () => {
+    vi.setSystemTime(NOON);
+    const fetchMock = vi.fn<(url: string, init: RequestInit) => Promise<unknown>>(async () =>
+      reply(1),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    importText(`sync:${KEY}`);
+    await settle();
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/tracker-sync');
+    expect(fetchMock.mock.calls[0][1].headers).toEqual({ Authorization: `Bearer ${KEY}` });
+    expect(state.view.daily['free-recruit-custom'].count).toBe(1);
+    expect(state.syncStatus).toMatchObject({ ok: true });
+
+    // Décochée à la main : la lecture suivante, identique, n'y revient pas.
+    act(() => state.toggle('free-recruit-custom', 'daily'));
+    await settle(60_000);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(state.view.daily['free-recruit-custom'].count).toBe(0);
+
+    importText('sync:');
+    await settle(180_000);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(state.syncStatus).toBeNull();
+  });
+
+  it('refus du serveur : dit, sans toucher à la progression', async () => {
+    vi.setSystemTime(NOON);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: false, status: 404 })),
+    );
+    const before = state.view.daily;
+    importText(`sync:${KEY}`);
+    await settle();
+    expect(state.syncStatus).toEqual({ ok: false });
+    expect(Object.values(state.view.daily).map((t) => t.count)).toEqual(
+      Object.values(before).map((t) => t.count),
+    );
+  });
+
+  it('clé mal formée : erreur d’import, rien n’est enregistré', () => {
+    importText('sync:court');
+    expect(state.importError).toBe(true);
+    expect(localStorage.getItem('outerpedia:progress-tracker:sync')).toBeNull();
+  });
 });
