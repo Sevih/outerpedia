@@ -234,23 +234,24 @@ export async function restartQuick(deps: RestartDeps): Promise<void> {
 
 /**
  * La réponse de `POST /api/restart` : le refus (409) pendant un geste, sinon
- * l'accord (200) avec le PID qui sert — la page attend d'en voir un autre sur
- * `GET /api/ping` pour se recharger. `restart` : la relance est à lancer une
+ * l'accord (200) avec le PID et l'hôte qui servent — la page attend de voir un
+ * autre PID du MÊME hôte sur `GET /api/ping` pour se recharger. `restart` : la relance est à lancer une
  * fois la réponse partie.
  */
 export function restartAnswer(
   busy: Busy,
   pid: number,
+  host: string,
 ): {
   status: 200 | 409;
-  body: { ok: boolean; error?: string; log?: string[]; pid?: number };
+  body: { ok: boolean; error?: string; log?: string[]; pid?: number; host?: string };
   restart: boolean;
 } {
   const refusal = restartRefusal(busy);
   if (refusal) return { status: 409, body: refusal, restart: false };
   return {
     status: 200,
-    body: { ok: true, log: ['quick redémarre…'], pid },
+    body: { ok: true, log: ['quick redémarre…'], pid, host },
     restart: true,
   };
 }

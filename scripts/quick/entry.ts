@@ -10,11 +10,28 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { benchRefusal } from './bench';
 import { gate, type GateConfig } from './gate';
-import { MACHINE_HEADER, PAGE_HEADER, machineHeader, machineOf, movedRefusal } from './machine';
+import {
+  MACHINE_HEADER,
+  PAGE_HEADER,
+  machineHeader,
+  machineOf,
+  movedRefusal,
+  stampPage,
+} from './machine';
 
 export const json = (res: ServerResponse, data: unknown, status = 200): void => {
   res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(data));
+};
+
+/**
+ * La page, avec l'hôte qui la sert. `no-store` : sortie du cache, elle porterait
+ * l'indication du poste d'avant.
+ */
+export const sendPage = (res: ServerResponse, page: string, host: string): void => {
+  const html = stampPage(page, host);
+  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+  res.end(html);
 };
 
 export interface EntryConfig extends GateConfig {

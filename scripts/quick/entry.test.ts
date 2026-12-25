@@ -3,8 +3,10 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { entry, json } from './entry';
+import { entry, json, sendPage } from './entry';
 import { MACHINE_HEADER, PAGE_HEADER } from './machine';
+
+const source = readFileSync(resolve(import.meta.dirname, 'server.ts'), 'utf8');
 
 let server: Server | undefined;
 afterEach(async () => {
@@ -28,6 +30,8 @@ async function serve() {
       machines: 'pc-bureau:Fixe,pc-sac:Portable',
       route: async (req, res, url) => {
         reached.push(`${req.method} ${url.pathname}`);
+        if (url.pathname === '/')
+          return sendPage(res, '<meta name="quick-host" content="" />', 'pc-sac');
         if (url.pathname === '/api/panne') throw new Error('panne');
         json(res, { ok: true });
       },
@@ -54,6 +58,15 @@ describe('entry — le poste dit à la page', () => {
     expect([down.status, said(down)]).toEqual([500, 'Portable']);
   });
 
+  it('la page porte l’hôte et ne se garde pas en cache ; `server.ts` la sert par là', async () => {
+    const { at } = await serve();
+    const page = await fetch(at);
+    expect(page.headers.get('cache-control')).toBe('no-store');
+    expect(await page.text()).toBe('<meta name="quick-host" content="pc-sac" />');
+    expect(source).toContain('sendPage(res, page, HOST)');
+    expect(source).not.toContain('text/html');
+  });
+
   it('jamais sur un refus de la garde', async () => {
     const { send, reached } = await serve();
     const no = await send('/api/ping', { origin: 'https://ailleurs.test' });
@@ -63,7 +76,6 @@ describe('entry — le poste dit à la page', () => {
 });
 
 describe('entry — une page servie par l’autre poste n’écrit pas ici', () => {
-  const source = readFileSync(resolve(import.meta.dirname, 'server.ts'), 'utf8');
   /** Les chemins de chaque condition `POST`, qui peut en porter plusieurs. */
   const routes = [...source.matchAll(/req\.method === 'POST' &&([^{]*)\{/g)].map((m) =>
     [...m[1].matchAll(/url\.pathname === '([^']+)'/g)].map((path) => path[1]),

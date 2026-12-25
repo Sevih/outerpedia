@@ -54,6 +54,11 @@ describe('movedRefusal — une page servie par l’autre poste', () => {
     ).toBeNull();
   });
 
+  it('un hôte à encoder se compare à ce que `stampPage` a posé', () => {
+    const page = stampPage('<meta name="quick-host" content="" />', 'pc été').split('"')[3];
+    expect(movedRefusal({ method: 'POST', page, origin: 'x' }, 'pc été', table)).toBeNull();
+  });
+
   it('sans l’indication : une page est refusée, un script passe', () => {
     expect(post(undefined, 'http://localhost:4747')).toContain('ne dit pas quel poste');
     expect(post(undefined)).toBeNull();

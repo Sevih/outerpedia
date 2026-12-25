@@ -172,9 +172,8 @@ import {
   type NotePost,
 } from './discord';
 import { COMIC_LANGS } from '@datagen/generators/comics';
-import { entry, json } from './entry';
+import { entry, json, sendPage } from './entry';
 import { QUICK_HOST, parsePeers } from './lan';
-import { stampPage } from './machine';
 import {
   busyError,
   busyRefusal,
@@ -460,8 +459,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
       const file = resolve(UI, 'tabs', `${tab}.html`);
       return existsSync(file) ? readFileSync(file, 'utf8') : null;
     });
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    res.end(stampPage(page, HOST));
+    sendPage(res, page, HOST);
     return;
   }
 
@@ -1477,8 +1475,8 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     // verrou de « Patch » ou un geste qui stream. Sinon on répond d'abord, et
     // la relance part une fois la réponse partie (cf. `restart.ts`).
     const busy = () => ({ patchJob: runningPatchJob(), gestures: gestures.running() });
-    const out = restartAnswer({ ...busy(), restarting }, process.pid);
-    json(res, { ...out.body, host: HOST }, out.status);
+    const out = restartAnswer({ ...busy(), restarting }, process.pid, HOST);
+    json(res, out.body, out.status);
     if (!out.restart) return;
     restarting = true;
     res.on('finish', () => {

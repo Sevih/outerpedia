@@ -98,7 +98,7 @@ describe('« Relancer quick » — les gestes en cours', () => {
     gate.fail(new Error('R2 injoignable'));
     await expect(run).rejects.toThrow('R2 injoignable');
     expect(gestures.running()).toEqual([]);
-    expect(restartAnswer({ ...idle, gestures: gestures.running() }, 1).status).toBe(200);
+    expect(restartAnswer({ ...idle, gestures: gestures.running() }, 1, 'pc-sac').status).toBe(200);
   });
 
   it('garde les gestes simultanés, chacun le sien', async () => {
@@ -119,7 +119,7 @@ describe('« Relancer quick » — les gestes en cours', () => {
 
 describe('« Relancer quick » — la route', () => {
   it('refuse (409) pendant un travail sous le verrou de « Patch », en le nommant', () => {
-    const out = restartAnswer({ patchJob: 'git push', gestures: [] }, 1234);
+    const out = restartAnswer({ patchJob: 'git push', gestures: [] }, 1234, 'pc-sac');
     expect(out.status).toBe(409);
     expect(out.restart).toBe(false);
     expect(out.body).toEqual({
@@ -132,7 +132,11 @@ describe('« Relancer quick » — la route', () => {
     const gestures = createGestures();
     const gate = held();
     const run = gestures.track('/api/patch/commit', () => gate.promise);
-    const out = restartAnswer({ patchJob: 'pnpm commit', gestures: gestures.running() }, 1234);
+    const out = restartAnswer(
+      { patchJob: 'pnpm commit', gestures: gestures.running() },
+      1234,
+      'pc-sac',
+    );
     expect(out.status).toBe(409);
     expect(out.restart).toBe(false);
     expect(out.body.error).toContain('pnpm commit, /api/patch/commit');
@@ -141,17 +145,17 @@ describe('« Relancer quick » — la route', () => {
   });
 
   it('refuse une seconde relance pendant la première : elle lancerait deux quick', () => {
-    const out = restartAnswer({ ...idle, restarting: true }, 1234);
+    const out = restartAnswer({ ...idle, restarting: true }, 1234, 'pc-sac');
     expect(out.status).toBe(409);
     expect(out.restart).toBe(false);
     expect(out.body.error).toBe('Relance déjà en cours.');
   });
 
-  it('accepte au repos, avec le PID qui sert (la page attend d’en voir un autre)', () => {
-    const out = restartAnswer(idle, 1234);
+  it('accepte au repos, avec le PID et l’hôte qui servent (la page attend un autre PID du même hôte)', () => {
+    const out = restartAnswer(idle, 1234, 'pc-sac');
     expect(out).toEqual({
       status: 200,
-      body: { ok: true, log: ['quick redémarre…'], pid: 1234 },
+      body: { ok: true, log: ['quick redémarre…'], pid: 1234, host: 'pc-sac' },
       restart: true,
     });
   });
