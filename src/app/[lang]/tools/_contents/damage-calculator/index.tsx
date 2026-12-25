@@ -381,8 +381,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
         ...(sk.burstAP?.length && burstIds.length ? { burstIds } : {}),
         name: lRec(sk.name, lang) || sk.name.en,
         ...(sk.icon ? { iconSrc: img.skill(sk.icon) } : {}),
-        // Un Dual Attack frappe toujours, même chez un perso de soutien.
-        offensive: slot === 'DA' || sk.offensive,
+        offensive: sk.offensive,
         // Multi-cible (RangeType all/double) : conditionne la saisie du nombre
         // de cibles touchées (décroissance AoE) — inutile sur un kit mono-cible.
         ...(sk.range === 'all' || sk.range === 'double' ? { aoe: true } : {}),

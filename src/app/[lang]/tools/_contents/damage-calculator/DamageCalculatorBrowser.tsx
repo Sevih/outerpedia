@@ -1265,44 +1265,51 @@ export function DamageCalculatorBrowser({
             {attacker && (
               <Card title={L.skills.title}>
                 {/* Niveaux de skill indépendants (Dual Attack = Chain Passive),
-                  en COLONNES : slot / icône / tag / niveau, côte à côte. */}
-                <div className="grid grid-cols-4 gap-1.5">
-                  {kit.map((row) => (
-                    <div
-                      key={row.slot}
-                      className={`${wellClass} flex flex-col items-center gap-1.5 px-1 py-2`}
-                      title={row.name}
-                    >
-                      <span className="text-content-subtle text-2xs font-mono font-bold">
-                        {slotLabel(row.slot, L)}
-                      </span>
-                      {/* Icône décorative (le nom est le title du puits et
+                  en COLONNES : slot / icône / tag / niveau, côte à côte ; deux par
+                  deux quand la carte est trop étroite pour quatre. */}
+                <div className="@container">
+                  <div className="grid grid-cols-2 gap-1.5 @xs:grid-cols-4">
+                    {kit.map((row) => (
+                      <div
+                        key={row.slot}
+                        className={`${wellClass} flex flex-col items-center gap-1.5 px-1 py-2`}
+                        title={row.name}
+                      >
+                        <span className="text-content-subtle text-2xs font-mono font-bold">
+                          {slotLabel(row.slot, L)}
+                        </span>
+                        {/* Icône décorative (le nom est le title du puits et
                         l'en-tête du popover) — alt vide, règle CONVENTIONS. */}
-                      <SkillIconTip row={row} lvl={skillLvls[row.slot] ?? row.maxLevel} lang={lang}>
-                        {row.iconSrc ? (
-                          <img
-                            src={row.iconSrc}
-                            alt=""
-                            aria-hidden
-                            width={36}
-                            height={36}
-                            className="block h-9 w-9 rounded-lg"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <span className="border-line-subtle bg-surface-raised/60 block h-9 w-9 rounded-lg border" />
-                        )}
-                      </SkillIconTip>
-                      <SkillTag offensive={row.offensive} labels={L} />
-                      <Stepper
-                        value={skillLvls[row.slot] ?? row.maxLevel}
-                        min={1}
-                        max={row.maxLevel}
-                        onChange={(v) => setSkillLvls((s) => ({ ...s, [row.slot]: v }))}
-                        format={(v) => `${v}`}
-                      />
-                    </div>
-                  ))}
+                        <SkillIconTip
+                          row={row}
+                          lvl={skillLvls[row.slot] ?? row.maxLevel}
+                          lang={lang}
+                        >
+                          {row.iconSrc ? (
+                            <img
+                              src={row.iconSrc}
+                              alt=""
+                              aria-hidden
+                              width={36}
+                              height={36}
+                              className="block h-9 w-9 rounded-lg"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <span className="border-line-subtle bg-surface-raised/60 block h-9 w-9 rounded-lg border" />
+                          )}
+                        </SkillIconTip>
+                        <SkillTag offensive={row.offensive} labels={L} />
+                        <Stepper
+                          value={skillLvls[row.slot] ?? row.maxLevel}
+                          min={1}
+                          max={row.maxLevel}
+                          onChange={(v) => setSkillLvls((s) => ({ ...s, [row.slot]: v }))}
+                          format={(v) => `${v}`}
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </Card>
             )}
