@@ -1,7 +1,8 @@
 /**
  * Générateur SOLVER — `boss-targets.json` : un boss comme CIBLE de dégâts, pour
  * le champ boss de l'Optimizer de gear-solver. Ajout du 20/12/2026, `schema`
- * inchangé. World Boss et Guild Raid ajoutés le 22/12/2026, mêmes champs.
+ * inchangé. World Boss et Guild Raid ajoutés le 22/12/2026, Chaos Rift le
+ * 25/12/2026, mêmes champs.
  *
  * MÊMES RÈGLES QUE LE CALCULATEUR DU SITE : les passifs sont ceux que classe
  * `staticBossPassives` (src/lib/damage/passives.ts), les rangs et l'EX Buff ceux
@@ -15,6 +16,17 @@
  *     d'une ligue à l'autre) ; en Guild Raid, `SEASON4_MAIN`, `SEASON4_SUB1`… La
  *     saison y est celle du groupe d'encounters, pas celle de `place`
  *     (`SYS_GUILD_RAID_S2` = `SEASON1_…`). `place` = id du boss dans `team-bosses.json` ;
+ *     en Chaos Rift, le `DungeonID`, le même id que `team-bosses.json` et que `boss`
+ *     dans `chaos-rift.json` ;
+ *   - `tiers` en Chaos Rift : le tier, « 1 » à « 10 ». Les buffs que le tier donne à
+ *     tout ennemi (`riftTierBuffs`) y sont comptés, dans `dmgRed` et dans `eff`. La
+ *     vague ne change rien (`CSpawnData.GetCharacterData` ne lit que le tier), et il
+ *     n'y a pas de malus hors avantage d'élément (`offElement`) ;
+ *   - `effects` (Chaos Rift) : les 0 à 2 effets que le serveur tire à chaque combat ne
+ *     sont PAS dans `tiers`, un boss y est donné sans effet. Clés = ids d'`effects` de
+ *     `chaos-rift.json` ; un id absent ne change pas un coup de héros. En ‰ : `hp` et
+ *     `atk` multiplient la valeur du tier (100 = × 1,1, tronqué), `dmgRed` s'ajoute à
+ *     celui du tier, `final` se retire des dégâts finaux (50 = × 0,95) ;
  *   - `tiers` d'un World Boss : les rangs de SA phase, dans l'ordre ; d'un raid : le
  *     numéro de stage, sans les stages au-delà du dernier de la table ;
  *   - `geas` (boss principal d'un raid) : ceux que ses sous-boss débloquent et qui
@@ -85,6 +97,7 @@ import {
   type BossPassiveEntry,
   type GeasBuffs,
 } from '../../src/lib/damage/passives';
+import { riftTierBuffs } from '../../src/lib/damage/content-rules';
 import { guildRaidGeas } from '../../src/lib/damage/geas';
 import { singularityExChoice } from '../../src/lib/damage/singularity';
 import {
@@ -99,6 +112,7 @@ import { buildMonsters } from '../extractor/specs/monster';
 import { buildEffectGlossary } from '../lib/effects';
 import { slugEnum } from '../lib/enums';
 import { indexBy, loadTable, splitCsv } from '../lib/tables';
+import type { ChaosRiftFile } from './chaos-rift';
 import { buildEncounters, type DungeonMonster, type DungeonRef } from './encounters';
 import type { SingularityData } from './singularity';
 import { effectNamer } from './solver-effect-name';
@@ -178,10 +192,17 @@ export interface GuildRaidTarget extends BossTarget {
   geas?: { id: string; desc: { en: string }; passives: BossTargetPassive[] }[];
 }
 
+/** Ce qu'un effet tiré du Chaos Rift change, en ‰ : une seule de ces clés. */
+export type RiftEffect = Partial<Record<'hp' | 'atk' | 'dmgRed' | 'final', number>>;
+
 export interface BossTargetsFile {
   modes: {
     'world-boss': { bosses: Record<string, WorldBossTarget> };
     'guild-raid': { bosses: Record<string, GuildRaidTarget> };
+    'chaos-rift': {
+      effects: Record<string, RiftEffect>;
+      bosses: Record<string, BossTarget>;
+    };
     'dimensional-singularity': {
       exBuffs: Record<string, { value: number; class?: string; element?: string }>;
       bosses: Record<string, BossTarget>;
@@ -414,6 +435,9 @@ function gateOf(e: BossPassiveEntry, effectName: (id: string) => string): Gate |
       : `cond_ref.${condition.toLowerCase()}`;
     return label(calculatorLabel(key).replace('{buff}', effectName(ref)));
   }
+  // « un buff » (9996, 9998), « un débuff » (9997, 9999), comme le calculateur.
+  if (condition === 'OWNER_HAS_BUFF' && value >= 9996 && value <= 9999)
+    return label(calculatorLabel(`boss_cond.owner_has_${value % 2 ? 'debuff' : 'buff'}`));
   return undefined;
 }
 
@@ -507,7 +531,82 @@ function guildRaidTitles(): Map<string, string> {
   );
 }
 
-export function buildBossTargets(singularity: SingularityData): BossTargetsFile {
+/** Stats du boss que lit `tiers` et qu'un tier du Chaos Rift relève. */
+const RIFT_TIER_STATS: Record<string, { field: 'dmgRed' | 'eff'; applying: string }> = {
+  ST_DMG_REDUCE_RATE: { field: 'dmgRed', applying: 'OAT_ADD' },
+  ST_BUFF_CHANCE: { field: 'eff', applying: 'OAT_RATE' },
+};
+/** Sans effet sur un coup de héros : dégâts infligés et RES du boss. */
+const RIFT_TIER_IGNORED = new Set(['ST_DMG_BOOST', 'ST_BUFF_RESIST']);
+
+/**
+ * Ce que les buffs d'un tier du Chaos Rift ajoutent au boss : `dmgRed` en points,
+ * `eff` en ‰ de sa stat. Jette sur un buff que `tiers` ne sait pas dire.
+ */
+export function riftTierBonus(
+  ids: readonly string[],
+  rows: Record<string, DamageBuffLevel[]>,
+): { dmgRed: number; eff: number } {
+  const out = { dmgRed: 0, eff: 0 };
+  for (const id of ids) {
+    const row = rows[id]?.[0];
+    const always =
+      row?.type === 'BT_STAT' &&
+      row.targetType === 'ME' &&
+      row.createType === 'PASSIVE' &&
+      row.conditionType === undefined &&
+      row.turnDuration === -1;
+    const known = RIFT_TIER_STATS[row?.stat ?? ''];
+    if (always && RIFT_TIER_IGNORED.has(row.stat ?? '')) continue;
+    if (!always || !known || row.applyingType !== known.applying || row.value === undefined)
+      throw new Error(`boss-targets : buff de tier du Chaos Rift ${id} non prévu`);
+    out[known.field] += row.value;
+  }
+  return out;
+}
+
+/** Effets tirés qu'aucun coup de héros ne lit : stats offensives, SPD et RES du boss,
+ *  exécution et scellement de son Ultime enragé, jauge d'action. */
+const RIFT_EFFECT_IGNORED = new Set([
+  'ST_DMG_BOOST',
+  'ST_SPEED',
+  'ST_BUFF_RESIST',
+  'ST_CRITICAL_RATE',
+  'ST_PIERCE_POWER_RATE',
+  'BT_KILL_UNDER_HP_RATE',
+  'BT_SEALED_RESURRECTION',
+  'BT_ACTION_GAUGE',
+]);
+const RIFT_EFFECTS: Record<string, { field: keyof RiftEffect; applying: string }> = {
+  ST_HP: { field: 'hp', applying: 'OAT_RATE' },
+  ST_ATK: { field: 'atk', applying: 'OAT_RATE' },
+  ST_DMG_REDUCE_RATE: { field: 'dmgRed', applying: 'OAT_ADD' },
+  BT_DMG_REDUCE_FINAL: { field: 'final', applying: 'OAT_RATE' },
+};
+
+/** Un effet tiré du Chaos Rift ; `undefined` = ne change pas un coup de héros. Jette
+ *  sur un effet inconnu. */
+export function riftEffectOf(id: string, row: DamageBuffLevel | undefined): RiftEffect | undefined {
+  const isStat = row?.type === 'BT_STAT' || row?.type === 'BT_STAT_PREMIUM';
+  const key = (isStat ? row.stat : row?.type) ?? '';
+  if (RIFT_EFFECT_IGNORED.has(key)) return undefined;
+  const known = RIFT_EFFECTS[key];
+  if (
+    !row ||
+    !known ||
+    row.value === undefined ||
+    row.applyingType !== known.applying ||
+    row.targetType !== 'ME' ||
+    row.conditionType !== undefined
+  )
+    throw new Error(`boss-targets : effet tiré du Chaos Rift ${id} non prévu`);
+  return { [known.field]: row.value };
+}
+
+export function buildBossTargets(
+  singularity: SingularityData,
+  chaosRift: ChaosRiftFile,
+): BossTargetsFile {
   const { dungeons, geas: geasPool } = buildEncounters();
   const { monsters } = buildMonsters();
   const glossary = buildEffectGlossary();
@@ -526,9 +625,9 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       dungeonOf.set(id, b.dungeon);
     }
 
-  // World Boss et Guild Raid : le boss de chaque combat, hors donjons retirés.
+  // Les autres modes : le boss de chaque combat, hors donjons retirés.
   const fights = Object.entries(dungeons).flatMap(([dungeon, ref]) =>
-    !ref.retired && /^(world_boss|guild_raid_(main|sub)_boss)$/.test(ref.mode)
+    !ref.retired && /^(world_boss|guild_raid_(main|sub)_boss|chaos_rift)$/.test(ref.mode)
       ? (ref.monsters ?? [])
           .filter((m) => m.role === 'boss')
           .map((spawn) => ({ dungeon, ref, spawn }))
@@ -548,6 +647,8 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
       (dungeons[d]?.ranks ?? []).flatMap((r) => r.options ?? []),
     ),
     ...fights.flatMap((f) => geasOf(f.dungeon).flatMap((g) => g.buffIds)),
+    ...chaosRift.tiers.flatMap((t) => riftTierBuffs(chaosRift, t.tier) ?? []),
+    ...chaosRift.bossBuffs.map((b) => b.buff),
   ]);
   const buffs = { ...damageBuffRows(refs), trust: [] };
   const project = (entries: BossPassiveEntry[]): ReturnType<typeof projectPassives> =>
@@ -682,10 +783,16 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
     };
   }
 
-  const statsOf = (id: string, ctx: SpawnContext): BossTargetTier => {
+  /** `rates` : taux (‰) que le combat ajoute à des stats du boss, par slug. */
+  const statsOf = (
+    id: string,
+    ctx: SpawnContext,
+    rates?: Record<string, number>,
+  ): BossTargetTier => {
     const stat = (slug: string): number => {
-      const range = monsters[id].stats[slug];
-      return range ? combatStatAt(slug, range, ctx, monsters[id].statPremium).combat : 0;
+      // Stat absente de la fiche : un passif peut encore la donner (`statPremium`).
+      const range = monsters[id].stats[slug] ?? { min: 0, max: 0 };
+      return combatStatAt(slug, range, ctx, monsters[id].statPremium, rates).combat;
     };
     return {
       hp: stat('hp'),
@@ -739,7 +846,7 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
 
   const raidTitle = guildRaidTitles();
   const raids: Record<string, GuildRaidTarget> = {};
-  for (const fight of fights.filter((f) => f.ref.mode !== 'world_boss')) {
+  for (const fight of fights.filter((f) => f.ref.mode.startsWith('guild_raid_'))) {
     const { dungeon, ref, spawn } = fight;
     const key = /(SEASON\d+_(?:MAIN|SUB\d+))$/.exec(ref.group ?? '')?.[1];
     const stage = /^stage_(\d+)$/.exec(ref.difficulty?.key ?? '')?.[1];
@@ -778,10 +885,45 @@ export function buildBossTargets(singularity: SingularityData): BossTargetsFile 
     if (geas.length) target.geas = geas;
   }
 
+  const riftEffects: Record<string, RiftEffect> = {};
+  for (const { id, buff } of chaosRift.bossBuffs) {
+    const effect = riftEffectOf(id, buffs.buffs[buff]?.[0]);
+    if (effect) riftEffects[id] = effect;
+  }
+  const rifts: Record<string, BossTarget> = {};
+  for (const fight of fights.filter((f) => f.ref.mode === 'chaos_rift')) {
+    const { dungeon, ref, spawn } = fight;
+    // Boss seul de son donjon, et donjon que le Rift propose.
+    if (rifts[dungeon] || !chaosRift.dungeons[dungeon])
+      throw new Error(`boss-targets : Chaos Rift ${spawn.id} (donjon ${dungeon}) illisible`);
+    // Les taux d'une stat s'additionnent : à côté d'un autre, `effects` ne multiplierait plus.
+    const own = monsters[spawn.id].statPremium;
+    if (own?.hp?.rate || own?.atk?.rate)
+      throw new Error(`boss-targets : Chaos Rift ${dungeon}, taux de PV ou d'ATK non prévu`);
+    const tiers: BossTarget['tiers'] = {};
+    for (const ctx of expandRankContexts(
+      { level: spawn.level, label: '', ...(ref.adv ? { adv: ref.adv } : {}) },
+      ref.ranks,
+      spawn.role,
+    )) {
+      const buffIds = riftTierBuffs(chaosRift, ctx.stage);
+      if (!ctx.stage || !buffIds || ctx.damage || ctx.options?.length || tiers[ctx.stage])
+        throw new Error(`boss-targets : Chaos Rift ${dungeon}, tier ${ctx.stage} non prévu`);
+      const bonus = riftTierBonus(buffIds, buffs.buffs);
+      const stats = statsOf(spawn.id, ctx, { buff_chance: bonus.eff });
+      tiers[ctx.stage] = { ...stats, dmgRed: stats.dmgRed + bonus.dmgRed };
+    }
+    if (Object.keys(tiers).length !== chaosRift.tiers.length)
+      throw new Error(`boss-targets : Chaos Rift ${dungeon}, des tiers manquent`);
+    const { passives, ...rest } = common(fight);
+    rifts[dungeon] = { ...rest, tiers, passives };
+  }
+
   return {
     modes: {
       'world-boss': { bosses: worldBosses },
       'guild-raid': { bosses: raids },
+      'chaos-rift': { effects: riftEffects, bosses: rifts },
       'dimensional-singularity': { exBuffs, bosses },
     },
   };

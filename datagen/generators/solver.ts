@@ -110,7 +110,7 @@
  * `boss-targets.json` (ajout 20/12/2026, `schema` inchangé) = les boss de Dimensional
  * Singularity comme cibles de dégâts : DEF et réduction par rang, EX Buff, passifs et
  * leurs conditions, aux règles du calculateur du site, cf. `solver-boss-targets.ts` ;
- * World Boss et Guild Raid depuis le 22/12/2026.
+ * World Boss et Guild Raid depuis le 22/12/2026, Chaos Rift depuis le 25/12/2026.
  * `chaos-rift.json` (ajout 22/12/2026, `schema` inchangé) = tirages du Chaos Rift, part
  * fixe des récompenses, éléments exigés et règles d'entrée, cf. `solver-chaos-rift.ts`.
  * `gear-effects.json` (ajout 20/12/2026, `schema` inchangé) = ce que l'effet unique
@@ -1364,7 +1364,7 @@ export function buildSolver(inputs: {
     buildSolverChaosRift(chaosRift, loadTable('ChaosDungeonTemplet'), rewards),
   );
   // ---- boss-targets : boss comme cible de dégâts (ajout 20/12/2026) ----
-  emit('boss-targets.json', buildBossTargets(singularity));
+  emit('boss-targets.json', buildBossTargets(singularity, chaosRift));
 
   // ---- damage-nodes : nœuds qui s'ajoutent au taux de dégâts (ajout 20/12/2026) ----
   emit('damage-nodes.json', buildDamageNodes(buildDamageGrowth(), loadBuffIndex()));

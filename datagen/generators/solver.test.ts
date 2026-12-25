@@ -894,7 +894,7 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
     },
   },
   // Ajout 20/12/2026 (`schema` inchangé) ; World Boss et Guild Raid le 22/12/2026,
-  // facultatifs tant que le fichier promu ne les porte pas.
+  // Chaos Rift le 25/12/2026, facultatifs tant que le fichier promu ne les porte pas.
   'boss-targets.json': {
     obj: {
       modes: {
@@ -915,6 +915,12 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
                   opt: BOSS_TARGET.opt,
                 },
               },
+            },
+          },
+          'chaos-rift': {
+            obj: {
+              effects: { rec: { obj: {}, opt: { hp: '*', atk: '*', dmgRed: '*', final: '*' } } },
+              bosses: { rec: BOSS_TARGET },
             },
           },
           'guild-raid': {
