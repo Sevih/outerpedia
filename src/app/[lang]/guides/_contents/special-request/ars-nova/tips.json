@@ -3,7 +3,7 @@
     {
       "en": "Only {E/Dark} units deal full WG damage - non-dark units deal 50% less WG damage.",
       "jp": "{E/Dark}ユニットのみフルWGダメージを与えられます。闇以外のユニットはWGダメージが50%減少します。",
-      "kr": "{E/Dark} 유닛만 풀 WG 데미지를 줄 수 있습니다. 어둠 속성이 아닌 유닛은 WG 데미지가 50% 감소합니다.",
+      "kr": "{E/Dark} 유닛만 풀 WG 데미지를 줄 수 있습니다. 암속성이 아닌 유닛은 WG 데미지가 50% 감소합니다.",
       "zh": "只有{E/Dark}角色能造成完整WG伤害，非暗属性角色WG伤害降低50%。",
       "fr": "Seules les unités {E/Dark} infligent des dégâts de WG complets — les unités non-Dark infligent 50% de dégâts de WG en moins.",
       "es": "Solo las unidades de {E/Dark} infligen el daño de WG completo - las unidades que no son de Oscuro infligen un 50% menos de daño de WG."

@@ -26,8 +26,8 @@
     },
     {
       "en": "Do not use characters with non-attack skills, as they grant the boss a permanent critical hit buff.",
-      "jp": "非攻撃スキルを持つキャラクターは使用しないでください。ボスに永続的なクリティカルヒットバフを与えてしまいます。",
-      "kr": "비공격 스킬을 가진 캐릭터는 사용하지 마세요. 보스에게 영구적인 크리티컬 히트 버프를 줍니다.",
+      "jp": "非攻撃スキルを持つキャラクターは使用しないでください。ボスに永続的な会心バフを与えてしまいます。",
+      "kr": "비공격 스킬을 가진 캐릭터는 사용하지 마세요. 보스에게 영구적인 치명타 버프를 줍니다.",
       "zh": "不要使用具有非攻击技能的角色，因为会给BOSS永久暴击增益。",
       "fr": "N'utilisez pas de personnages possédant des compétences hors-attaque, car elles octroient au Boss un buff de coup critique permanent.",
       "es": "No uses personajes con skills que no sean de ataque, ya que le otorgan al jefe un buff permanente de golpe crítico."

@@ -92,7 +92,7 @@
         {
           "p": {
             "en": "IMPORTANT: Use the exact speeds listed above and don't deviate from them. The speed tuning is incredibly precise - even small variations can cause the run to fail due to turn order issues.",
-            "jp": "重要: 上記の速度を正確に使用し、逸脱しないこと。速度調整は非常に精密で、小さな変動でもターン順の問題で失敗する可能性あり。",
+            "jp": "重要: 上記のスピードを正確に使用し、逸脱しないこと。スピード調整は非常に精密で、小さな変動でもターン順の問題で失敗する可能性あり。",
             "kr": "중요: 위에 나열된 정확한 속도를 사용하고 벗어나지 마세요. 속도 튜닝이 매우 정밀해서 작은 변동도 턴 순서 문제로 실패할 수 있습니다.",
             "zh": "重要：使用上面列出的精确速度，不要偏离。速度调整非常精确 - 即使微小的变化也可能因回合顺序问题导致失败。",
             "fr": "IMPORTANT : utilisez exactement les vitesses listées ci-dessus et ne vous en écartez pas. Le réglage de vitesse est extrêmement précis — même de petites variations peuvent faire échouer la run à cause de problèmes d'ordre de jeu.",

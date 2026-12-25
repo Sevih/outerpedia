@@ -23,7 +23,7 @@
         "en": "Complete rework. Grants {B/BT_STAT|ST_PIERCE_POWER_RATE} (3 turns).\nWith {B/BT_STAT|ST_CRITICAL_DMG_RATE}: becomes single-target + S3 cooldown -1.\nVs {E/Earth}: +30% Priority.",
         "jp": "完全リワーク。{B/BT_STAT|ST_PIERCE_POWER_RATE}を付与（3ターン）。\n{B/BT_STAT|ST_CRITICAL_DMG_RATE}時：単体攻撃に変化＋S3クールダウン-1。\n{E/Earth}対象：行動ゲージ+30%。",
         "kr": "완전 리워크. {B/BT_STAT|ST_PIERCE_POWER_RATE} 부여 (3턴).\n{B/BT_STAT|ST_CRITICAL_DMG_RATE} 시: 단일 대상으로 변경 + S3 쿨다운 -1.\n{E/Earth} 상대: 행동 게이지 +30%.",
-        "zh": "完全重做。赋予{B/BT_STAT|ST_PIERCE_POWER_RATE}（3回合）。\n{B/BT_STAT|ST_CRITICAL_DMG_RATE}时：变为单体+S3冷却-1。\n对{E/Earth}：优先度+30%。",
+        "zh": "完全重做。赋予{B/BT_STAT|ST_PIERCE_POWER_RATE}（3回合）。\n{B/BT_STAT|ST_CRITICAL_DMG_RATE}时：变为单体+S3冷却-1。\n对{E/Earth}：行动值+30%。",
         "fr": "Rework complet. Accorde {B/BT_STAT|ST_PIERCE_POWER_RATE} (3 tours).\nAvec {B/BT_STAT|ST_CRITICAL_DMG_RATE} : devient single-target + cooldown S3 -1.\nVs {E/Earth} : +30% de Priority.",
         "es": "Rediseño completo. Otorga {B/BT_STAT|ST_PIERCE_POWER_RATE} (3 turnos).\nCon {B/BT_STAT|ST_CRITICAL_DMG_RATE}: se vuelve de objetivo único + tiempo de reutilización de S3 -1.\nVs {E/Earth}: +30% de Prioridad."
       },
@@ -59,7 +59,7 @@
       "en": "Full Speed scaling across all skills. Priority reduction extended to all enemies (still some bonus against {E/Fire} enemies). {D/BT_FREEZE} now guaranteed.",
       "jp": "全スキルにスピード依存ダメージ。行動ゲージ減少が全対象に拡大（{E/Fire}への追加ボーナスは維持）。{D/BT_FREEZE}が確定に。",
       "kr": "모든 스킬에 속도 비례 피해. 행동 게이지 감소가 모든 대상으로 확대 ({E/Fire} 상대 추가 보너스 유지). {D/BT_FREEZE} 확정으로 변경.",
-      "zh": "所有技能获得速度比例伤害。优先度降低扩展至所有敌人（对{E/Fire}仍有额外加成）。{D/BT_FREEZE}改为必定触发。",
+      "zh": "所有技能获得速度比例伤害。行动值降低扩展至所有敌人（对{E/Fire}仍有额外加成）。{D/BT_FREEZE}改为必定触发。",
       "fr": "Scaling complet sur la SPD pour tous les skills. La réduction de Priority est étendue à tous les ennemis (bonus supplémentaire vs {E/Fire} conservé). {D/BT_FREEZE} désormais garanti.",
       "es": "Escalado de Velocidad completo en todos los skills. Reducción de Prioridad extendida a todos los enemigos (aún con bonus extra contra enemigos {E/Fire}). {D/BT_FREEZE} ahora garantizado."
     },
@@ -69,7 +69,7 @@
         "en": "Priority reduction now targets all enemies (was {E/Fire} only). +10% additional vs {E/Fire}.",
         "jp": "行動ゲージ減少が全対象に（以前は{E/Fire}のみ）。{E/Fire}には追加+10%。",
         "kr": "행동 게이지 감소가 모든 대상으로 (이전에는 {E/Fire}만). {E/Fire} 상대 추가 +10%.",
-        "zh": "优先度降低现在对所有敌人生效（原仅{E/Fire}）。对{E/Fire}额外+10%。",
+        "zh": "行动值降低现在对所有敌人生效（原仅{E/Fire}）。对{E/Fire}额外+10%。",
         "fr": "La réduction de Priority cible désormais tous les ennemis (avant : {E/Fire} uniquement). +10% supplémentaires vs {E/Fire}.",
         "es": "La reducción de Prioridad ahora afecta a todos los enemigos (antes solo {E/Fire}). +10% adicional vs {E/Fire}."
       },
@@ -77,7 +77,7 @@
         "en": "{D/BT_FREEZE} now guaranteed (was 80%). Gains +20% Priority after attacking. +50% DMG vs {D/BT_FREEZE} targets.",
         "jp": "{D/BT_FREEZE}が確定に（以前は80%）。攻撃後に行動ゲージ+20%。{D/BT_FREEZE}対象にダメージ+50%。",
         "kr": "{D/BT_FREEZE} 확정으로 변경 (이전 80%). 공격 후 행동 게이지 +20%. {D/BT_FREEZE} 대상에 피해 +50%.",
-        "zh": "{D/BT_FREEZE}改为必定触发（原80%）。攻击后优先度+20%。对{D/BT_FREEZE}目标伤害+50%。",
+        "zh": "{D/BT_FREEZE}改为必定触发（原80%）。攻击后行动值+20%。对{D/BT_FREEZE}目标伤害+50%。",
         "fr": "{D/BT_FREEZE} désormais garanti (avant 80%). Gagne +20% de Priority après attaque. +50% DMG vs cibles {D/BT_FREEZE}.",
         "es": "{D/BT_FREEZE} ahora garantizado (antes 80%). Gana +20% de Prioridad tras atacar. +50% de Daño vs objetivos {D/BT_FREEZE}."
       },
@@ -85,7 +85,7 @@
         "en": "Changed from AoE to single-target. Priority reduction replaced by {B/BT_STAT|ST_SPEED} self-buff and {D/BT_FREEZE} (2 turns). Extra Priority reduction vs {E/Fire} remains.",
         "jp": "全体から単体に変更。行動ゲージ減少が{B/BT_STAT|ST_SPEED}自己バフと{D/BT_FREEZE}（2ターン）に置き換え。{E/Fire}への追加行動ゲージ減少は変わらず。",
         "kr": "전체에서 단일 대상으로 변경. 행동 게이지 감소가 {B/BT_STAT|ST_SPEED} 자기 버프와 {D/BT_FREEZE} (2턴)으로 교체. {E/Fire} 상대 추가 행동 게이지 감소는 유지.",
-        "zh": "从全体改为单体。优先度降低替换为{B/BT_STAT|ST_SPEED}自我增益和{D/BT_FREEZE}（2回合）。对{E/Fire}额外优先度降低不变。",
+        "zh": "从全体改为单体。行动值降低替换为{B/BT_STAT|ST_SPEED}自我增益和{D/BT_FREEZE}（2回合）。对{E/Fire}额外行动值降低不变。",
         "fr": "Passe d'AoE à single-target. La réduction de Priority est remplacée par un self-buff {B/BT_STAT|ST_SPEED} et {D/BT_FREEZE} (2 tours). La réduction de Priority supplémentaire vs {E/Fire} est conservée.",
         "es": "Cambiado de AoE a objetivo único. La reducción de Prioridad fue reemplazada por un autobono {B/BT_STAT|ST_SPEED} y {D/BT_FREEZE} (2 turnos). Se mantiene la reducción de Prioridad extra vs {E/Fire}."
       },
@@ -93,7 +93,7 @@
         "en": "Chain: Finish → Companion. Gains Speed scaling + always counts as elemental advantage.\nDual: gains Speed scaling + -10% target Priority.",
         "jp": "チェーン：フィニッシュ→コンパニオン。スピード依存ダメージを獲得＋常に属性有利として扱われる。\n連携：スピード依存ダメージを獲得＋対象の行動ゲージ-10%。",
         "kr": "체인: 피니시 → 컴패니언. 속도 비례 피해 획득 + 항상 속성 유리로 적용.\n협공: 속도 비례 피해 획득 + 대상 행동 게이지 -10%.",
-        "zh": "连锁：终结者→同伴。获得速度比例伤害+始终视为属性克制。\n协攻：获得速度比例伤害+目标优先度-10%。",
+        "zh": "连锁：终结者→同伴。获得速度比例伤害+始终视为属性克制。\n协攻：获得速度比例伤害+目标行动值-10%。",
         "fr": "Chain : Finish → Companion. Gagne du scaling SPD + toujours compté comme avantage élémentaire.\nDual : gagne du scaling SPD + -10% de Priority sur la cible.",
         "es": "Chain: Finish → Companion. Gana escalado de Velocidad + siempre cuenta como ventaja elemental.\nDual: gana escalado de Velocidad + -10% de Prioridad al objetivo."
       },
@@ -167,7 +167,7 @@
       "en": "Massive {D/BT_DOT_POISON} output on nearly every action. Shifts from a priority/debuff controller to a full-on poison carry. Fierce Offensive +1 turn upon entering battle.",
       "jp": "ほぼ全てのアクションで大量の{D/BT_DOT_POISON}を付与。行動ゲージ/デバフコントローラーから本格的な毒キャリーに転換。戦闘開始時に猛攻+1ターン。",
       "kr": "거의 모든 행동에서 대량의 {D/BT_DOT_POISON} 부여. 행동 게이지/디버프 컨트롤러에서 본격적인 독 캐리로 전환. 전투 시작 시 맹공 +1턴.",
-      "zh": "几乎每个行动都能施加大量{D/BT_DOT_POISON}。从优先度/减益控制者转变为全面的毒伤输出核心。入场时猛烈攻势+1回合。",
+      "zh": "几乎每个行动都能施加大量{D/BT_DOT_POISON}。从行动值/减益控制者转变为全面的毒伤输出核心。入场时猛烈攻势+1回合。",
       "fr": "Énorme output de {D/BT_DOT_POISON} sur quasiment chaque action. Passe d'un controller de priority/debuff à un véritable poison carry. Fierce Offensive +1 tour à l'entrée en combat.",
       "es": "Producción masiva de {D/BT_DOT_POISON} en casi cada acción. Pasa de ser un controlador de prioridad/debuff a un carry de veneno total. Ofensiva Feroz +1 turno al entrar en combate."
     },
@@ -201,7 +201,7 @@
         "en": "Chain: 25 AP restore replaced by {D/BT_DOT_POISON} (2 turns).\nDual: +20% Priority replaced by {D/BT_DOT_POISON} (2 turns).",
         "jp": "チェーン：AP25回復が{D/BT_DOT_POISON}（2ターン）に置き換え。\n連携：行動ゲージ+20%が{D/BT_DOT_POISON}（2ターン）に置き換え。",
         "kr": "체인: AP 25 회복이 {D/BT_DOT_POISON} (2턴)으로 교체.\n협공: 행동 게이지 +20%가 {D/BT_DOT_POISON} (2턴)으로 교체.",
-        "zh": "连锁：25 AP恢复替换为{D/BT_DOT_POISON}（2回合）。\n协攻：优先度+20%替换为{D/BT_DOT_POISON}（2回合）。",
+        "zh": "连锁：25 AP恢复替换为{D/BT_DOT_POISON}（2回合）。\n协攻：行动值+20%替换为{D/BT_DOT_POISON}（2回合）。",
         "fr": "Chain : 25 AP restore remplacé par {D/BT_DOT_POISON} (2 tours).\nDual : +20% de Priority remplacé par {D/BT_DOT_POISON} (2 tours).",
         "es": "Chain: la restauración de 25 AP fue reemplazada por {D/BT_DOT_POISON} (2 turnos).\nDual: el +20% de Prioridad fue reemplazado por {D/BT_DOT_POISON} (2 turnos)."
       },

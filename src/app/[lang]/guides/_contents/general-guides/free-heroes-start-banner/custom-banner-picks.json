@@ -4,7 +4,7 @@
       "names": ["Tamara", "Valentine", "Skadi"],
       "reason": {
         "en": "Crit buffers.",
-        "jp": "クリティカルバッファー。",
+        "jp": "会心バッファー。",
         "kr": "치명타 버퍼.",
         "zh": "暴击辅助。",
         "fr": "Buffers de crit.",

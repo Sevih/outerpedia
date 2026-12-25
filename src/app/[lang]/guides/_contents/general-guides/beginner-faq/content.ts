@@ -469,7 +469,7 @@ export const LABELS = {
     en: "is the first focus for armor, as her sets, Speed, Counterattack, Critical Strike, Fortification offer something for any role. Penetration set from Sacreed Guardian would be stronger for damage dealers, but this boss doesn't offer sets that are generally useful for other roles.",
     jp: 'が防具の最初のターゲットです。スピード、反撃、極大化、鉄壁セットはどの役割にも使えます。セイクリッドガーディアンの貫通セットはアタッカーにより強力ですが、このボスは他の役割に汎用的に使えるセットを提供しません。',
     kr: '가 방어구의 첫 타겟입니다. 속도, 반격, 극대화, 개전 방벽 세트는 어떤 역할에도 사용할 수 있습니다. 세이크리드 가디언의 관통 세트가 딜러에게 더 강력하지만, 이 보스는 다른 역할에 범용적으로 사용할 수 있는 세트를 제공하지 않습니다.',
-    zh: '是防具的首要目标。速度、反击、暴伤、开战防壁套装适用于任何职业。圣科利德守护者的穿透套装对输出更强，但这个BOSS不提供对其他职业通用的套装。',
+    zh: '是防具的首要目标。速度、反击、暴击伤害、开战防壁套装适用于任何职业。圣科利德守护者的穿透套装对输出更强，但这个BOSS不提供对其他职业通用的套装。',
     fr: "est la première cible pour l'armor, car ses sets Speed, Counterattack, Critical Strike et Fortification offrent quelque chose pour chaque rôle. Le set Penetration de Sacreed Guardian serait plus fort pour les damage dealers, mais ce Boss n'offre pas de sets généralement utiles pour les autres rôles.",
     es: 'es el primer foco para armadura, ya que sus sets, Velocidad, Contraataque, Golpe Crítico y Fortificación ofrecen algo para cualquier rol. El set de Penetración de Sacreed Guardian sería más fuerte para los que hacen daño, pero este jefe no ofrece sets generalmente útiles para otros roles.',
   },

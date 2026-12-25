@@ -190,7 +190,7 @@
               },
               {
                 "en": "If you got {P/Ember} 5 star you want her with 20/30 more speed than {P/Vlada} in order to extend {D/BT_DOT_BURN} duration",
-                "jp": "{P/Ember}が5つ星の場合、{D/BT_DOT_BURN}の持続時間を延長するために{P/Vlada}より20/30速度を高くする",
+                "jp": "{P/Ember}が5つ星の場合、{D/BT_DOT_BURN}の持続時間を延長するために{P/Vlada}より20/30スピードを高くする",
                 "kr": "{P/Ember}가 5성이면 {D/BT_DOT_BURN} 지속시간 연장을 위해 {P/Vlada}보다 20/30 빠르게",
                 "zh": "如果{P/Ember}是5星，让她比{P/Vlada}快20/30速度以延长{D/BT_DOT_BURN}持续时间",
                 "fr": "Si vous avez {P/Ember} 5 étoiles, vous voulez qu'elle ait 20/30 de vitesse de plus que {P/Vlada} afin de prolonger la durée de {D/BT_DOT_BURN}",
@@ -252,13 +252,13 @@
                 "en": "Put {P/Liselotte} in front row (first slot) to reduce turn 1 RNG - If both hit 100% priority at the same time, it will always give {P/Liselotte} first turn",
                 "jp": "{P/Liselotte}を前列（最初のスロット）に配置してターン1のRNGを減らす - 両方が同時に100%行動ゲージに達した場合、常に{P/Liselotte}が先に行動",
                 "kr": "{P/Liselotte}를 앞줄(첫 번째 슬롯)에 배치해 1턴 RNG 감소 - 둘 다 동시에 100% 행동 게이지에 도달하면 항상 {P/Liselotte}가 먼저 행동",
-                "zh": "把{P/Liselotte}放在前排（第一个位置）以减少第1回合RNG - 如果两者同时达到100%优先级，总是{P/Liselotte}先行动",
+                "zh": "把{P/Liselotte}放在前排（第一个位置）以减少第1回合RNG - 如果两者同时达到100%行动值，总是{P/Liselotte}先行动",
                 "fr": "Placez {P/Liselotte} en première ligne (premier emplacement) pour réduire le RNG du tour 1 — si les deux atteignent 100% de priorité en même temps, {P/Liselotte} jouera toujours en premier",
                 "es": "Pon a {P/Liselotte} en la fila delantera (primer puesto) para reducir el RNG del turno 1 - Si ambos alcanzan 100% de prioridad al mismo tiempo, siempre le dará el primer turno a {P/Liselotte}"
               },
               {
                 "en": "Low speed but faster than {P/Ember} (130ish speed at max)",
-                "jp": "低速度だが{P/Ember}より速い（最大130程度）",
+                "jp": "低スピードだが{P/Ember}より速い（最大130程度）",
                 "kr": "낮은 속도지만 {P/Ember}보다 빠르게(최대 130 정도)",
                 "zh": "低速度但比{P/Ember}快（最高130左右）",
                 "fr": "Vitesse faible mais plus rapide qu'{P/Ember} (environ 130 de vitesse au maximum)",
@@ -267,14 +267,14 @@
               {
                 "en": "0 crit, 0 accuracy, 0 resilience",
                 "jp": "クリ0、命中0、効果抵抗0",
-                "kr": "치명타 0, 명중률 0, 효과저항 0",
+                "kr": "치명타 0, 명중률 0, 효과 저항 0",
                 "zh": "0暴击，0命中，0效果抵抗",
                 "fr": "0 critique, 0 précision, 0 résilience",
                 "es": "0 de crítico, 0 de precisión, 0 de Resiliencia"
               },
               {
                 "en": "Enough tankiness to survive the first 2 hits (including crit) + burn damage",
-                "jp": "最初の2回の攻撃（クリ含む）+ バーンダメージを生き残る程度の耐久",
+                "jp": "最初の2回の攻撃（会心含む）+ バーンダメージを生き残る程度の耐久",
                 "kr": "첫 2번의 공격(치명타 포함) + 화상 피해를 생존할 정도의 탱킹",
                 "zh": "足够的坦度撑过前2次攻击（包括暴击）+ 烧伤伤害",
                 "fr": "Assez de résistance pour survivre aux 2 premiers coups (critique compris) + les dégâts de burn",
@@ -292,7 +292,7 @@
                 "en": "On her turn: Use Burst S3 or Burst 2 to top up {P/Ember}'s health before the burn damage so you survive",
                 "jp": "ターン時：バーンダメージ前にバーストS3またはバースト2で{P/Ember}のHPを回復",
                 "kr": "자기 턴: 화상 피해 전에 버스트 S3 또는 버스트 2로 {P/Ember} HP 회복",
-                "zh": "轮到她时：在烧伤伤害前用爆发S3或爆发2回复{P/Ember}的血量",
+                "zh": "轮到她时：在烧伤伤害前用爆发S3或爆发2回复{P/Ember}的生命值",
                 "fr": "À son tour : utilisez le Burst S3 ou le Burst 2 pour remonter les HP d'{P/Ember} avant les dégâts de burn afin de survivre",
                 "es": "En su turno: usa Burst S3 o Burst 2 para rellenar la vida de {P/Ember} antes del daño de quemadura para sobrevivir"
               },
@@ -329,7 +329,7 @@
               {
                 "en": "Accessory: ATK% preferred. Effectiveness accessory if you can't reach required effectiveness. {I-A/Gorgon's Vanity [Defender]} as last resort (doesn't help effectiveness on Burst 3 and you have 1 turn without the buff)",
                 "jp": "アクセサリー：攻撃力%優先。必要な効果命中に達しない場合は効果命中アクセサリー。最終手段として{I-A/Gorgon's Vanity [Defender]}（バースト3では効果命中の恩恵がなく、1ターンバフなしになる）",
-                "kr": "악세서리: 공격력% 우선. 필요한 효과적중에 도달 못하면 효과적중 악세서리. 최후의 수단으로 {I-A/Gorgon's Vanity [Defender]}(버스트 3에서 효과적중 도움 안 되고 1턴 버프 없음)",
+                "kr": "악세서리: 공격력% 우선. 필요한 효과 적중에 도달 못하면 효과 적중 악세서리. 최후의 수단으로 {I-A/Gorgon's Vanity [Defender]}(버스트 3에서 효과 적중 도움 안 되고 1턴 버프 없음)",
                 "zh": "饰品：攻击力%优先。效果命中饰品如果达不到需要的效果命中。{I-A/Gorgon's Vanity [Defender]}作为最后手段（爆发3不提供效果命中且有1回合没有buff）",
                 "fr": "Accessoire : ATK% de préférence. Accessoire d'efficacité si vous ne pouvez pas atteindre l'efficacité requise. {I-A/Gorgon's Vanity [Defender]} en dernier recours (n'aide pas l'efficacité sur le Burst 3 et vous avez 1 tour sans le buff)",
                 "es": "Accesorio: se prefiere ATK%. Accesorio de efectividad si no puedes alcanzar la efectividad requerida. {I-A/Gorgon's Vanity [Defender]} como último recurso (no ayuda a la efectividad en Burst 3 y tienes 1 turno sin el bono)"
@@ -344,7 +344,7 @@
               },
               {
                 "en": "Crit Rate lets the boss counter to apply more burns to himself which is good as long as your shield can hold up",
-                "jp": "クリ率はボスのカウンターで自分にバーンを付与させる（シールドが持つ限り有効）",
+                "jp": "会心率はボスのカウンターで自分にバーンを付与させる（シールドが持つ限り有効）",
                 "kr": "치명타는 보스가 카운터로 자신에게 화상을 더 적용하게 함(실드가 버틸 수 있다면 좋음)",
                 "zh": "暴击率让Boss反击时给自己上更多烧伤（只要盾能撑住就好）",
                 "fr": "Le Taux Critique permet au Boss de contre-attaquer pour s'appliquer plus de burns, ce qui est bon tant que votre bouclier tient",
@@ -353,7 +353,7 @@
               {
                 "en": "AVOID Resilience - You're relying on the burn to go into revenge range. Ember has 160 resilience naturally while boss has 167 effectiveness.",
                 "jp": "効果抵抗を避ける - リベンジ範囲に入るためにバーンに依存。エンバーは自然に160の効果抵抗、ボスは167の効果命中",
-                "kr": "효과저항 피하기 - 복수 범위에 들어가기 위해 화상에 의존. 엠버는 자연적으로 160 효과저항, 보스는 167 효과적중",
+                "kr": "효과 저항 피하기 - 복수 범위에 들어가기 위해 화상에 의존. 엠버는 자연적으로 160 효과 저항, 보스는 167 효과 적중",
                 "zh": "避免效果抵抗 - 依靠烧伤进入复仇范围。炎珀自带160效果抵抗，Boss有167效果命中",
                 "fr": "ÉVITEZ la Résilience — vous comptez sur le burn pour entrer en portée de revenge. Ember a 160 de résilience naturellement tandis que le Boss a 167 d'efficacité.",
                 "es": "EVITA Resiliencia - Dependes de la quemadura para entrar en rango de venganza. Ember tiene 160 de resiliencia de forma natural mientras que el jefe tiene 167 de efectividad."
@@ -361,7 +361,7 @@
               {
                 "en": "If dying past the initial few turns: Trade other stats (including effectiveness) for more ATK to get a bigger shield",
                 "jp": "最初の数ターン後に死ぬ場合：より大きなシールドのため他のステータス（効果命中含む）を攻撃力に交換",
-                "kr": "초반 몇 턴 후 죽으면: 더 큰 실드를 위해 다른 스탯(효과적중 포함)을 공격력으로 교환",
+                "kr": "초반 몇 턴 후 죽으면: 더 큰 실드를 위해 다른 스탯(효과 적중 포함)을 공격력으로 교환",
                 "zh": "如果前几回合后死亡：用其他属性（包括效果命中）换取更多攻击力获得更大的盾",
                 "fr": "Si vous mourez après les premiers tours : échangez d'autres stats (y compris l'efficacité) contre plus d'ATK pour obtenir un plus grand bouclier",
                 "es": "Si mueres después de los primeros turnos: Cambia otras stats (incluyendo efectividad) por más ATK para conseguir un escudo más grande"
@@ -413,8 +413,8 @@
           "ul": [
             {
               "en": "{P/Omega Nadja} - Passive damage reduction with shield. DO NOT use her EE (gives unwanted dmg reduction vs light and effectiveness which can cause counter into speed debuff). Might need to reset her level at lower stages.",
-              "jp": "{P/Omega Nadja} - シールド付きパッシブダメージ軽減。EEは使わない（光への不要なダメージ軽減と効果命中を与え、速度デバフへのカウンターを引き起こす可能性）。低ステージではレベルリセットが必要かも",
-              "kr": "{P/Omega Nadja} - 실드와 함께 패시브 피해 감소. EE 사용 금지(원치 않는 빛 속성 피해 감소와 효과적중을 주어 속도 디버프로 카운터 유발 가능). 낮은 스테이지에서 레벨 리셋 필요할 수 있음",
+              "jp": "{P/Omega Nadja} - シールド付きパッシブダメージ軽減。EEは使わない（光への不要なダメージ軽減と効果命中を与え、スピードデバフへのカウンターを引き起こす可能性）。低ステージではレベルリセットが必要かも",
+              "kr": "{P/Omega Nadja} - 실드와 함께 패시브 피해 감소. EE 사용 금지(원치 않는 명속성 피해 감소와 효과 적중을 주어 속도 디버프로 카운터 유발 가능). 낮은 스테이지에서 레벨 리셋 필요할 수 있음",
               "zh": "{P/Omega Nadja} - 护盾被动减伤。不要用她的EE（会给予不需要的光属性减伤和效果命中，可能导致反击触发速度debuff）。低层可能需要重置等级",
               "fr": "{P/Omega Nadja} — Réduction de dégâts passive avec bouclier. N'utilisez PAS son EE (donne une réduction de dégâts indésirable contre Light et de l'efficacité, ce qui peut provoquer une contre-attaque infligeant un debuff de vitesse). Il peut être nécessaire de réinitialiser son niveau aux stages inférieurs.",
               "es": "{P/Omega Nadja} - Reducción de daño pasiva con escudo. NO uses su EE (da reducción de daño no deseada contra Luz y Efectividad, lo que puede causar contraataque en debuff de velocidad). Puede que necesites resetear su nivel en etapas más bajas."
@@ -445,7 +445,7 @@
             },
             {
               "en": "{P/Liselotte} with EE - Passive damage reduction with shield. Her passive speed boost (+5 at 4★ or +10 at 6★) only reduces damage if the boost puts {P/Ember} above desired speed. If you build some speed on Ember anyway, she won't reduce your damage.",
-              "jp": "EE付き{P/Liselotte} - シールド付きパッシブダメージ軽減。パッシブ速度ブースト（4★で+5、6★で+10）は{P/Ember}が望む速度を超える場合のみダメージを減らす",
+              "jp": "EE付き{P/Liselotte} - シールド付きパッシブダメージ軽減。パッシブスピードブースト（4★で+5、6★で+10）は{P/Ember}が望むスピードを超える場合のみダメージを減らす",
               "kr": "EE 장착 {P/Liselotte} - 실드와 패시브 피해 감소. 패시브 속도 부스트(4★에서 +5, 6★에서 +10)는 부스트가 {P/Ember}를 원하는 속도 이상으로 올릴 때만 피해 감소",
               "zh": "带EE的{P/Liselotte} - 护盾被动减伤。被动速度加成（4★时+5，6★时+10）只有在加成使{P/Ember}超过期望速度时才会减少伤害",
               "fr": "{P/Liselotte} avec EE — Réduction de dégâts passive avec bouclier. Son boost de vitesse passif (+5 à 4★ ou +10 à 6★) ne réduit les dégâts que si le boost place {P/Ember} au-dessus de la vitesse souhaitée. Si vous mettez de toute façon de la vitesse sur Ember, elle ne réduira pas vos dégâts.",
@@ -456,7 +456,7 @@
         {
           "p": {
             "en": "Best combination: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} makes boss non-crits do less than 100 DMG overall, even on its enrage ultimate, making it far easier to survive.",
-            "jp": "最高の組み合わせ：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}でボスの非クリダメージを100以下に抑え、狂暴化アルティメットでも生存が容易に。",
+            "jp": "最高の組み合わせ：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}でボスの非会心ダメージージを100以下に抑え、狂暴化アルティメットでも生存が容易に。",
             "kr": "최고의 조합: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}로 보스 비치명 피해를 100 이하로, 광폭화 궁극기에서도 생존이 훨씬 쉬워짐.",
             "zh": "最佳组合：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}让Boss非暴击伤害低于100，即使是狂暴大招也能轻松生存。",
             "fr": "Meilleure combinaison : {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} fait que les coups non-critiques du Boss infligent moins de 100 de dégâts au total, même sur son ultime d'enrage, ce qui rend la survie bien plus facile.",
@@ -535,7 +535,7 @@
               {
                 "en": "6 turns total. There's wiggle room to go faster as long as you're faster than the boss to apply resilience down. If running a 6★ {P/Monad Eva}, you can't apply resilience down.",
                 "jp": "計6ターン。効果抵抗ダウン付与のためボスより速ければ余裕あり。6★ {P/Monad Eva}の場合、効果抵抗ダウンは付与できない",
-                "kr": "총 6턴。효과저항 감소 부여를 위해 보스보다 빠르면 여유 있음. 6★ {P/Monad Eva}면 효과저항 감소 부여 불가",
+                "kr": "총 6턴。효과 저항 감소 부여를 위해 보스보다 빠르면 여유 있음. 6★ {P/Monad Eva}면 효과 저항 감소 부여 불가",
                 "zh": "共6回合。只要比Boss快能施加效果抵抗降低就有余地。6★ {P/Monad Eva}时无法施加效果抵抗降低",
                 "fr": "6 tours au total. Il y a de la marge pour aller plus vite tant que vous êtes plus rapide que le Boss pour appliquer la réduction de résilience. Avec une {P/Monad Eva} 6★, vous ne pouvez pas appliquer la réduction de résilience.",
                 "es": "6 turnos en total. Hay margen para ir más rápido siempre que seas más rápido que el jefe para aplicar Resiliencia -. Si usas un {P/Monad Eva} de 6★, no puedes aplicar Resiliencia -."
@@ -559,7 +559,7 @@
               {
                 "en": "134 effectiveness with {I-W/Briareos's Recklessness [Ranger]} weapon, or 268 without it",
                 "jp": "{I-W/Briareos's Recklessness [Ranger]}武器で効果命中134、なしで268",
-                "kr": "{I-W/Briareos's Recklessness [Ranger]} 무기로 효과적중 134, 없으면 268",
+                "kr": "{I-W/Briareos's Recklessness [Ranger]} 무기로 효과 적중 134, 없으면 268",
                 "zh": "用{I-W/Briareos's Recklessness [Ranger]}武器时效果命中134，没有时268",
                 "fr": "134 d'efficacité avec l'arme {I-W/Briareos's Recklessness [Ranger]}, ou 268 sans elle",
                 "es": "134 de efectividad con el arma {I-W/Briareos's Recklessness [Ranger]}, o 268 sin ella"
@@ -583,7 +583,7 @@
               {
                 "en": "Move order if applying resilience down: S2 - S3 - S1 - Chain - Burst 3 S2 - S3",
                 "jp": "効果抵抗ダウン付与時の行動順：S2 - S3 - S1 - チェーン - バースト3 S2 - S3",
-                "kr": "효과저항 감소 부여 시 행동 순서: S2 - S3 - S1 - 체인 - 버스트 3 S2 - S3",
+                "kr": "효과 저항 감소 부여 시 행동 순서: S2 - S3 - S1 - 체인 - 버스트 3 S2 - S3",
                 "zh": "施加效果抵抗降低时行动顺序：S2 - S3 - S1 - 连锁 - 爆发3 S2 - S3",
                 "fr": "Ordre des actions si vous appliquez la réduction de résilience : S2 - S3 - S1 - Chain - Burst 3 S2 - S3",
                 "es": "Orden de movimiento si aplicas reducción de Resistencia: S2 - S3 - S1 - Chain - Burst 3 S2 - S3"
@@ -591,7 +591,7 @@
               {
                 "en": "Move order if NOT applying resilience down ({P/Maxie} has 268 effectiveness): S1 - S1 - Burst 3 S2 - Chain - S3 - S2",
                 "jp": "効果抵抗ダウン付与なし時の行動順（{P/Maxie}効果命中268）：S1 - S1 - バースト3 S2 - チェーン - S3 - S2",
-                "kr": "효과저항 감소 부여 안 할 때 행동 순서 ({P/Maxie} 효과적중 268): S1 - S1 - 버스트 3 S2 - 체인 - S3 - S2",
+                "kr": "효과 저항 감소 부여 안 할 때 행동 순서 ({P/Maxie} 효과 적중 268): S1 - S1 - 버스트 3 S2 - 체인 - S3 - S2",
                 "zh": "不施加效果抵抗降低时行动顺序（{P/Maxie}效果命中268）：S1 - S1 - 爆发3 S2 - 连锁 - S3 - S2",
                 "fr": "Ordre des actions si vous N'appliquez PAS la réduction de résilience ({P/Maxie} a 268 d'efficacité) : S1 - S1 - Burst 3 S2 - Chain - S3 - S2",
                 "es": "Orden de movimiento si NO aplicas reducción de Resistencia ({P/Maxie} tiene 268 de efectividad): S1 - S1 - Burst 3 S2 - Chain - S3 - S2"
@@ -629,7 +629,7 @@
               {
                 "en": "134 effectiveness or 268 with 6★ {P/Monad Eva}",
                 "jp": "効果命中134、6★ {P/Monad Eva}なら268",
-                "kr": "효과적중 134, 6★ {P/Monad Eva}면 268",
+                "kr": "효과 적중 134, 6★ {P/Monad Eva}면 268",
                 "zh": "效果命中134，6★ {P/Monad Eva}时268",
                 "fr": "134 d'efficacité ou 268 avec une {P/Monad Eva} 6★",
                 "es": "134 de efectividad o 268 con {P/Monad Eva} 6★"
@@ -676,14 +676,14 @@
               {
                 "en": "Must be 5★ minimum (6★ is Pay to Lose unless using effectiveness on {P/Maxie})",
                 "jp": "最低5★必須（6★は{P/Maxie}に効果命中使わないと損）",
-                "kr": "최소 5★ 필수 (6★은 {P/Maxie}에 효과적중 안 쓰면 손해)",
+                "kr": "최소 5★ 필수 (6★은 {P/Maxie}에 효과 적중 안 쓰면 손해)",
                 "zh": "最低5★必须（6★如果不给{P/Maxie}用效果命中就是亏）",
                 "fr": "Doit être 5★ minimum (la 6★ est un Pay to Lose sauf si vous utilisez de l'efficacité sur {P/Maxie})",
                 "es": "Debe ser mínimo 5★ (6★ es Pay to Lose a menos que uses efectividad en {P/Maxie})"
               },
               {
                 "en": "Stack HP once you reach required speed for more healing",
-                "jp": "必要速度に達したらHP積み",
+                "jp": "必要スピードに達したらHP積み",
                 "kr": "필요 속도 도달 후 HP 스택",
                 "zh": "达到所需速度后堆HP",
                 "fr": "Empilez les HP une fois la vitesse requise atteinte pour plus de soins",
@@ -728,7 +728,7 @@
               },
               {
                 "en": "{I-W/Phantasm Necrosis} to lower her speed",
-                "jp": "速度を下げるため{I-W/Phantasm Necrosis}",
+                "jp": "スピードを下げるため{I-W/Phantasm Necrosis}",
                 "kr": "속도를 낮추기 위해 {I-W/Phantasm Necrosis}",
                 "zh": "用{I-W/Phantasm Necrosis}降低速度",
                 "fr": "{I-W/Phantasm Necrosis} pour réduire sa vitesse",
@@ -758,7 +758,7 @@
         {
           "p": {
             "en": "Much safer at higher stages with more damage but only a 95% multiplier. Speed tuning is very important - try to follow the speeds as closely as possible.",
-            "jp": "高ステージでより安全でダメージも高いが、倍率は95%のみ。速度調整が非常に重要 - できるだけ指定の速度に近づけてください。",
+            "jp": "高ステージでより安全でダメージも高いが、倍率は95%のみ。スピード調整が非常に重要 - できるだけ指定のスピードに近づけてください。",
             "kr": "높은 스테이지에서 더 안전하고 데미지도 높지만 배율은 95%뿐. 속도 튜닝이 매우 중요 - 가능한 한 지정된 속도에 맞추세요.",
             "zh": "在高层更安全且伤害更高，但只有95%倍率。速度调整非常重要 - 尽量按照指定速度来。",
             "fr": "Bien plus sûr aux stages élevés avec plus de dégâts mais seulement un multiplicateur de 95%. Le réglage de vitesse est très important — essayez de suivre les vitesses le plus précisément possible.",
@@ -769,7 +769,7 @@
           "p": {
             "en": "IMPORTANT: If you have a 6★ {P/Monad Eva}, her starting seal extra skill debuff prevents {P/Akari} from placing resilience down. Use an effectiveness accessory on {P/Maxie} instead.",
             "jp": "重要：6★ {P/Monad Eva}がいる場合、開始時の封印追加スキルデバフにより{P/Akari}が効果抵抗ダウンを付与できません。代わりに{P/Maxie}に効果命中アクセサリーを使用。",
-            "kr": "중요: 6★ {P/Monad Eva}가 있다면, 시작 시 봉인 추가 스킬 디버프로 {P/Akari}가 효과저항 감소를 부여 못함. 대신 {P/Maxie}에 효과적중 악세서리 사용.",
+            "kr": "중요: 6★ {P/Monad Eva}가 있다면, 시작 시 봉인 추가 스킬 디버프로 {P/Akari}가 효과 저항 감소를 부여 못함. 대신 {P/Maxie}에 효과 적중 악세서리 사용.",
             "zh": "重要：如果有6★ {P/Monad Eva}，她开始时的封印额外技能debuff会阻止{P/Akari}施加效果抵抗降低。改为给{P/Maxie}使用效果命中饰品。",
             "fr": "IMPORTANT : si vous avez une {P/Monad Eva} 6★, son debuff de seal de compétence supplémentaire en début de combat empêche {P/Akari} de placer la réduction de résilience. Utilisez plutôt un accessoire d'efficacité sur {P/Maxie}.",
             "es": "IMPORTANTE: si tienes un {P/Monad Eva} de 6★, su debuff de habilidad extra de sello inicial impide que {P/Akari} aplique Resiliencia -. Usa un accesorio de Efectividad en {P/Maxie} en su lugar."

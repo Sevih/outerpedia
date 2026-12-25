@@ -491,8 +491,8 @@ export const ENTRIES: GuideEntry[] = [
     },
     description: {
       en: 'Craft equipment and reroll substats until satisfied',
-      jp: '装備を作成し、満足するまでサブステータスをリロール',
-      kr: '장비를 제작하고 만족할 때까지 부옵션 리롤',
+      jp: '装備を作成し、満足するまでサブオプションをリロール',
+      kr: '장비를 제작하고 만족할 때까지 서브 옵션 리롤',
       zh: '制作装备并重新随机副属性直到满意',
       fr: "Craftez de l'équipement et reroll les substats jusqu'à satisfaction",
       es: 'Fabrica equipo y vuelve a tirar sub-stats hasta estar satisfecho',

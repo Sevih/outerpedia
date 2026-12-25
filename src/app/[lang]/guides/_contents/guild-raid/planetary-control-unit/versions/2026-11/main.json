@@ -520,7 +520,7 @@
             "en": "{AS/Revenge} variant of the Burn Team, significantly more damage with the same multiplier. Only works on very high stages where the boss can one-shot {P/Roxie} and {P/Akari} and half HP {P/Maxie} and {P/Vlada} with her S3. 0 RNG, 100% success rate.",
             "jp": "バーンチームの{AS/Revenge}バリアント。同じ倍率で大幅にダメージ増加。ボスがS3で{P/Roxie}と{P/Akari}を一撃で倒し、{P/Maxie}と{P/Vlada}のHPを半分にできる超高ステージでのみ機能。RNG 0、成功率100%。",
             "kr": "번 팀의 {AS/Revenge} 변형. 같은 배율로 훨씬 더 많은 데미지. 보스가 S3으로 {P/Roxie}와 {P/Akari}를 원킬하고 {P/Maxie}와 {P/Vlada}의 HP를 반으로 만들 수 있는 초고스테이지에서만 작동. RNG 0, 성공률 100%.",
-            "zh": "烧伤队的{AS/Revenge}变体，相同倍率下伤害大幅提升。仅适用于Boss能用S3秒杀{P/Roxie}和{P/Akari}并使{P/Maxie}和{P/Vlada}血量减半的超高阶段。0随机性，100%成功率。",
+            "zh": "烧伤队的{AS/Revenge}变体，相同倍率下伤害大幅提升。仅适用于Boss能用S3秒杀{P/Roxie}和{P/Akari}并使{P/Maxie}和{P/Vlada}生命值减半的超高阶段。0随机性，100%成功率。",
             "fr": "Variante {AS/Revenge} de la Burn Team, nettement plus de dégâts avec le même multiplicateur. Ne fonctionne que sur des stages très élevés où le Boss peut one-shot {P/Roxie} et {P/Akari} et faire descendre {P/Maxie} et {P/Vlada} à mi-HP avec son S3. 0 RNG, 100% de réussite.",
             "es": "Variante {AS/Revenge} del Equipo Quemadura, con significativamente más daño usando el mismo multiplicador. Solo funciona en etapas muy altas donde el jefe puede matar de un golpe a {P/Roxie} y {P/Akari} y quitar la mitad de la vida a {P/Maxie} y {P/Vlada} con su S3. 0 RNG, 100% de tasa de éxito."
           }
@@ -528,7 +528,7 @@
         {
           "p": {
             "en": "The difference is you let the boss use S3 to get into {AS/Revenge} range. Crit chance debuff makes tanking the S3 safe. {P/Roxie} and {P/Akari} intentionally die so they don't eat up turns.",
-            "jp": "違いはボスにS3を使わせて{AS/Revenge}の範囲に入ること。クリ率デバフでS3を安全に耐えられます。{P/Roxie}と{P/Akari}はターンを消費しないよう意図的に倒れます。",
+            "jp": "違いはボスにS3を使わせて{AS/Revenge}の範囲に入ること。会心率デバフでS3を安全に耐えられます。{P/Roxie}と{P/Akari}はターンを消費しないよう意図的に倒れます。",
             "kr": "차이점은 보스가 S3을 사용하게 해서 {AS/Revenge} 범위에 들어가는 것. 치명 확률 디버프로 S3을 안전하게 버틸 수 있음. {P/Roxie}와 {P/Akari}는 턴을 소모하지 않도록 의도적으로 죽음.",
             "zh": "区别是让Boss使用S3进入{AS/Revenge}范围。暴击率减益使承受S3变得安全。{P/Roxie}和{P/Akari}故意死亡以不消耗回合。",
             "fr": "La différence est que vous laissez le Boss utiliser S3 pour entrer en portée de {AS/Revenge}. Le debuff de chance critique rend l'encaissement du S3 sûr. {P/Roxie} et {P/Akari} meurent intentionnellement pour ne pas consommer de tours.",

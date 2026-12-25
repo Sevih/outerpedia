@@ -655,7 +655,7 @@ export const LABELS = {
     select_after: {
       en: '. That 4 is what makes this banner special: it is one of the rare sources that can put a 4th yellow segment on a substat, where everything else caps at 3.',
       jp: 'の範囲で決まります。この「4」がこのバナーの特別な点で、他がほぼ3で頭打ちのところ、サブオプションに4本目の黄色セグメントを乗せられる数少ない入手先です。',
-      kr: ' 범위에서 결정됩니다. 이 4가 이 배너의 특별한 점으로, 다른 곳은 대부분 3에서 멈추는 반면 부옵션에 4번째 노란색 세그먼트를 붙일 수 있는 몇 안 되는 출처입니다.',
+      kr: ' 범위에서 결정됩니다. 이 4가 이 배너의 특별한 점으로, 다른 곳은 대부분 3에서 멈추는 반면 서브 옵션에 4번째 노란색 세그먼트를 붙일 수 있는 몇 안 되는 출처입니다.',
       zh: '之间决定。这个4正是本卡池的特别之处：其他来源基本止步于3，而它是少数能让副属性出现第4条黄色条段的来源之一。',
       fr: ". Ce 4 est ce qui rend cette banner particulière : c'est une des rares sources capables de poser un 4e segment jaune sur un substat, là où tout le reste plafonne à 3.",
       es: '. Ese 4 es lo que hace especial a este banner: es una de las pocas fuentes que puede poner un 4º segmento amarillo en una estadística secundaria, cuando todo lo demás tiene un tope de 3.',

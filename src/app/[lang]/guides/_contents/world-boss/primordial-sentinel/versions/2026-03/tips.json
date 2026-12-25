@@ -56,7 +56,7 @@
       "tips": [
         {
           "en": "If you have {P/Monad Eva} at 6 stars: her mere presence will apply {D/BT_SEAL_ADDITIVE_ATTACK} to the boss, preventing its extra attack that removes all your CP. You can swap to Team 2 before the transition (safest) or after it — but swapping after requires your team to be fast enough to act before the boss ({AS/Swiftness} or priority boost recommended).",
-          "jp": "6凸の{P/Monad Eva}がいる場合：彼女がいるだけでボスに{D/BT_SEAL_ADDITIVE_ATTACK}が付与され、CPを全て奪う追加攻撃を防げます。チーム2への切り替えは移行前（最も安全）でも移行後でも可能ですが、移行後に切り替える場合はボスより先に行動できる速度が必要です（{AS/Swiftness}や行動順アップ推奨）。",
+          "jp": "6凸の{P/Monad Eva}がいる場合：彼女がいるだけでボスに{D/BT_SEAL_ADDITIVE_ATTACK}が付与され、CPを全て奪う追加攻撃を防げます。チーム2への切り替えは移行前（最も安全）でも移行後でも可能ですが、移行後に切り替える場合はボスより先に行動できるスピードが必要です（{AS/Swiftness}や行動順アップ推奨）。",
           "kr": "6성 {P/Monad Eva}가 있는 경우: 그녀의 존재만으로 보스에게 {D/BT_SEAL_ADDITIVE_ATTACK}가 적용되어 모든 CP를 빼앗는 추가 공격을 방지합니다. 팀 2로의 교체는 전환 전(가장 안전) 또는 전환 후에 할 수 있지만, 전환 후에 교체하려면 보스보다 먼저 행동할 수 있을 만큼 빨라야 합니다 ({AS/Swiftness} 또는 행동 순서 증가 권장).",
           "zh": "如果有6星{P/Monad Eva}：她的存在就会给Boss施加{D/BT_SEAL_ADDITIVE_ATTACK}，阻止Boss的额外攻击夺走你所有的CP。你可以在阶段转换前切换到队伍2（最安全），也可以在转换后切换——但转换后切换需要你的队伍足够快，能在Boss之前行动（推荐{AS/Swiftness}或行动顺序提升）。",
           "fr": "Si vous avez {P/Monad Eva} à 6 étoiles : sa simple présence applique {D/BT_SEAL_ADDITIVE_ATTACK} au boss, empêchant son attaque supplémentaire qui retire tous vos CP. Vous pouvez switcher vers la Team 2 avant la transition (le plus sûr) ou après — mais switcher après demande à votre équipe d'être assez rapide pour jouer avant le boss ({AS/Swiftness} ou priority boost recommandé).",

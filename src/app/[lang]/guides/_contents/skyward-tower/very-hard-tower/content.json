@@ -322,7 +322,7 @@
     },
     "no-crit-builds-or-heavy-strike-u": {
       "en": "No crit builds or {B/HEAVY_STRIKE} unless you can endure the passive and brute force it.",
-      "jp": "パッシブに耐えて力押しできない限り、クリティカルビルドや{B/HEAVY_STRIKE}は避けましょう。",
+      "jp": "パッシブに耐えて力押しできない限り、会心ビルドや{B/HEAVY_STRIKE}は避けましょう。",
       "kr": "패시브를 견디고 힘으로 밀어붙일 수 있는 게 아니라면 치명타 빌드나 {B/HEAVY_STRIKE}는 피하세요.",
       "zh": "除非你能扛住被动并强行通关,否则不要使用暴击流或{B/HEAVY_STRIKE}。",
       "fr": "Pas de builds crit ni de {B/HEAVY_STRIKE}, sauf si vous pouvez encaisser la passive et la passer en force brute.",
@@ -394,7 +394,7 @@
     },
     "max-speed-ranger-to-silence-or-s": {
       "en": "Max speed {C/Ranger} to {D/BT_SILENCE} or {D/BT_SEALED}.",
-      "jp": "最大速度の{C/Ranger}で{D/BT_SILENCE}または{D/BT_SEALED}を付与。",
+      "jp": "最大スピードの{C/Ranger}で{D/BT_SILENCE}または{D/BT_SEALED}を付与。",
       "kr": "최대 속도의 {C/Ranger}로 {D/BT_SILENCE} 또는 {D/BT_SEALED}를 부여.",
       "zh": "最大速度的{C/Ranger}施加{D/BT_SILENCE}或{D/BT_SEALED}。",
       "fr": "{C/Ranger} en speed max pour {D/BT_SILENCE} ou {D/BT_SEALED}.",
@@ -562,7 +562,7 @@
     },
     "sterope-is-recommended-because-d": {
       "en": "{P/Sterope} is recommended because {P/Demiurge Drakhan}'s counter is triggered by critical hits, she will reduce counter damage by 30% and will reduce all enemies buff duration by 1 turn.",
-      "jp": "{P/Demiurge Drakhan}のカウンターはクリティカルヒットで発動するため、カウンターダメージを30%減少させ、敵全員のバフ持続時間を1ターン短縮する{P/Sterope}が推奨されます。",
+      "jp": "{P/Demiurge Drakhan}のカウンターは会心で発動するため、カウンターダメージを30%減少させ、敵全員のバフ持続時間を1ターン短縮する{P/Sterope}が推奨されます。",
       "kr": "{P/Demiurge Drakhan}의 반격은 치명타로 발동되므로, 반격 피해를 30% 감소시키고 모든 적의 버프 지속 시간을 1턴 감소시키는 {P/Sterope}를 추천합니다.",
       "zh": "推荐使用{P/Sterope},因为{P/Demiurge Drakhan}的反击由暴击触发,她可减少 30% 反击伤害并将所有敌人的增益持续时间缩短 1 回合。",
       "fr": "{P/Sterope} est recommandée car le counter de {P/Demiurge Drakhan} est déclenché par les coups critiques : elle réduit les dégâts de counter de 30% et réduit la durée des buffs de tous les ennemis d'1 tour.",

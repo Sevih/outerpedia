@@ -18,7 +18,7 @@
     },
     {
       "en": "He deals 20% more damage for each buff he carries, every critical hit you land on him grants him {B/BT_STAT|ST_PIERCE_POWER_RATE}, and his S1 grants him 50% Priority while he is buffed: remove his buffs with {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF}, or prevent them with {D/BT_SEALED}.",
-      "jp": "自身に付いているバフ1つにつき与えるダメージが20%UPし、こちらがクリティカルを当てるたびに{B/BT_STAT|ST_PIERCE_POWER_RATE}を得る。さらにバフが付いている間はS1で行動ゲージが50%UPする。{D/BT_REMOVE_BUFF}や{D/BT_STEAL_BUFF}でバフを解除するか、{D/BT_SEALED}で付与を防ごう。",
+      "jp": "自身に付いているバフ1つにつき与えるダメージが20%UPし、こちらが会心を発生させるたびに{B/BT_STAT|ST_PIERCE_POWER_RATE}を得る。さらにバフが付いている間はS1で行動ゲージが50%UPする。{D/BT_REMOVE_BUFF}や{D/BT_STEAL_BUFF}でバフを解除するか、{D/BT_SEALED}で付与を防ごう。",
       "kr": "자신에게 걸린 버프 하나당 주는 피해가 20% 증가하고, 아군이 치명타를 적중시킬 때마다 {B/BT_STAT|ST_PIERCE_POWER_RATE}를 얻으며, 버프가 있는 동안 S1으로 행동 게이지가 50% 증가합니다. {D/BT_REMOVE_BUFF}나 {D/BT_STEAL_BUFF}로 버프를 제거하거나, {D/BT_SEALED}로 버프 적용을 막으세요.",
       "zh": "他每拥有一个增益效果，造成的伤害就提高20%；你对他打出的每次暴击都会使他获得{B/BT_STAT|ST_PIERCE_POWER_RATE}；他处于增益状态时，S1会使他的行动值提升50%：使用{D/BT_REMOVE_BUFF}或{D/BT_STEAL_BUFF}移除他的增益效果，或使用{D/BT_SEALED}阻止他获得增益效果。",
       "fr": "Il inflige 20 % de dégâts supplémentaires pour chaque buff qu'il porte, chaque coup critique que vous lui portez lui confère une {B/BT_STAT|ST_PIERCE_POWER_RATE}, et sa S1 lui donne 50 % de Priorité tant qu'il a un buff : retirez ses buffs avec {D/BT_REMOVE_BUFF} ou {D/BT_STEAL_BUFF}, ou empêchez-les avec {D/BT_SEALED}.",

@@ -89,7 +89,7 @@
               {
                 "en": "If using {AS/Revenge}, try to stay below 160 resilience to always get burned.",
                 "jp": "{AS/Revenge}を使う場合、必ずバーンを受けるよう効果抵抗は160未満に抑えてください。",
-                "kr": "{AS/Revenge}를 사용한다면, 항상 화상에 걸리도록 효과저항을 160 미만으로 유지하세요.",
+                "kr": "{AS/Revenge}를 사용한다면, 항상 화상에 걸리도록 효과 저항을 160 미만으로 유지하세요.",
                 "zh": "若使用{AS/Revenge}，尽量将效果抵抗保持在160以下，以确保每次都被烧伤。",
                 "fr": "Si vous utilisez {AS/Revenge}, essayez de rester en dessous de 160 de Résilience pour toujours être brûlé.",
                 "es": "Si usas {AS/Revenge}, intenta mantenerte por debajo de 160 de Resiliencia para quemarte siempre."
@@ -184,7 +184,7 @@
         {
           "p": {
             "en": "There is some wiggle room to go slightly faster or slower than the speeds listed, as long as it results in the same move order throughout the entire fight as shown in the video.",
-            "jp": "動画と同じ行動順が戦闘全体を通して保たれる限り、記載の速度より多少速くても遅くても調整の余地があります。",
+            "jp": "動画と同じ行動順が戦闘全体を通して保たれる限り、記載のスピードより多少速くても遅くても調整の余地があります。",
             "kr": "영상과 동일한 행동 순서가 전투 내내 유지된다면, 기재된 속도보다 약간 빠르거나 느려도 조정 여지가 있습니다.",
             "zh": "只要整场战斗的行动顺序与视频中一致，速度可以比所列数值略快或略慢，有一定调整空间。",
             "fr": "Il y a une certaine marge de manœuvre pour aller légèrement plus vite ou plus lentement que les vitesses indiquées, tant que cela produit le même ordre de passage tout au long du combat, comme montré dans la vidéo.",
@@ -383,7 +383,7 @@
         {
           "p": {
             "en": "IMPORTANT: Use the exact speeds listed above and don't deviate from them. The speed tuning is incredibly precise - even small variations can cause the run to fail due to turn order issues.",
-            "jp": "重要: 上記の速度を正確に使用し、逸脱しないこと。速度調整は非常に精密で、小さな変動でもターン順の問題で失敗する可能性あり。",
+            "jp": "重要: 上記のスピードを正確に使用し、逸脱しないこと。スピード調整は非常に精密で、小さな変動でもターン順の問題で失敗する可能性あり。",
             "kr": "중요: 위에 나열된 정확한 속도를 사용하고 벗어나지 마세요. 속도 튜닝이 매우 정밀해서 작은 변동도 턴 순서 문제로 실패할 수 있습니다.",
             "zh": "重要：使用上面列出的精确速度，不要偏离。速度调整非常精确 - 即使微小的变化也可能因回合顺序问题导致失败。",
             "fr": "IMPORTANT : utilisez exactement les vitesses listées ci-dessus et ne vous en écartez pas. Le réglage de vitesse est extrêmement précis — même de petites variations peuvent faire échouer la run à cause de problèmes d'ordre de jeu.",

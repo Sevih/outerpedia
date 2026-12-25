@@ -2,7 +2,7 @@
   "title": {
     "en": "Verdandi (Light)",
     "jp": "ヴェルダンディ (光)",
-    "kr": "베르단디 (빛)",
+    "kr": "베르단디 (명)",
     "zh": "贝尔丹迪（光）",
     "fr": "Verdandi (Lumière)",
     "es": "Verdandi (Luz)"
@@ -10,13 +10,13 @@
   "description": {
     "en": "Verdandi (Light) Dimensional Singularity guide — keep her halved Curses on you for +10% damage per debuff, and bench Immunity: it refills her gauge.",
     "jp": "次元特異点「ヴェルダンディ（光）」攻略 — 呪いはあえて受けたまま戦う（デバフ1つにつき与ダメ+10%）。免疫持ちは弱点ゲージを回復させるためNG。",
-    "kr": "차원 특이점: 베르단디(빛) 공략 — 저주는 일부러 유지(디버프 1개당 주는 피해 +10%). 면역 보유자는 약점 게이지를 회복시키므로 금지.",
+    "kr": "차원 특이점: 베르단디(명) 공략 — 저주는 일부러 유지(디버프 1개당 주는 피해 +10%). 면역 보유자는 약점 게이지를 회복시키므로 금지.",
     "zh": "次元奇点：贝尔丹迪（光）攻略 — 故意保留她减半的诅咒：每个debuff伤害+10%；别带免疫，会回复其弱点条。技能、队伍编成与策略。",
     "fr": "Singularité dimensionnelle : Verdandi (Lumière) — gardez ses Curses (affaiblies) : +10% de dégâts par debuff ; bannissez l'Immunité, qui recharge sa jauge.",
     "es": "Verdandi (Luz), Singularidad Dimensional — conserva sus Maldiciones debilitadas: +10% de daño por debuff; no lleves Inmunidad, rellena su indicador."
   },
   "icon": "CM_Gate_Icon_Monad",
   "author": "Sevih",
-  "updated": "2026-10-04",
+  "updated": "2026-12-25",
   "bossId": "60000011"
 }

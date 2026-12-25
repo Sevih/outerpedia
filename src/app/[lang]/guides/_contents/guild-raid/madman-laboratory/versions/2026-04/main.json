@@ -172,7 +172,7 @@
                 "en": "Only S1 for getting priority",
                 "jp": "優先権獲得のためS1のみ",
                 "kr": "우선권 획득을 위해 S1만 사용",
-                "zh": "只用S1获取优先权",
+                "zh": "只用S1获取行动值",
                 "fr": "Uniquement S1 pour gagner de la priorité",
                 "es": "Solo S1 para obtener prioridad"
               }
@@ -230,7 +230,7 @@
             "notes": [
               {
                 "en": "Use S2 once to speed down the boss then use Skill Chain on the other break",
-                "jp": "S2を一度使ってボスの速度を下げ、他のブレイク時にチェーン攻撃",
+                "jp": "S2を一度使ってボスのスピードを下げ、他のブレイク時にチェーン攻撃",
                 "kr": "S2를 한 번 사용해 보스 속도를 낮추고 다른 브레이크 시 체인 공격",
                 "zh": "使用一次S2降低Boss速度，然后在其他破坏时使用连锁攻击",
                 "fr": "Utilisez S2 une fois pour ralentir le Boss puis utilisez la Skill Chain sur l'autre break",
@@ -419,7 +419,7 @@
         {
           "p": {
             "en": "If your {P/Maxwell} can't survive a double crit from the boss, use {I-W/Iron Messiah} on {P/Viella} and put {P/Maxwell} in the 1st slot.",
-            "jp": "{P/Maxwell}がボスの2連クリティカルを耐えられない場合は、{P/Viella}に{I-W/Iron Messiah}を装備し、{P/Maxwell}を1番目のスロットに配置してください。",
+            "jp": "{P/Maxwell}がボスの2連会心を耐えられない場合は、{P/Viella}に{I-W/Iron Messiah}を装備し、{P/Maxwell}を1番目のスロットに配置してください。",
             "kr": "{P/Maxwell}이 보스의 더블 치명타를 버틸 수 없다면, {P/Viella}에게 {I-W/Iron Messiah}를 장착하고 {P/Maxwell}을 1번 슬롯에 배치하세요.",
             "zh": "如果你的{P/Maxwell}无法承受Boss的双暴击，请给{P/Viella}装备{I-W/Iron Messiah}并将{P/Maxwell}放在第1个位置。",
             "fr": "Si votre {P/Maxwell} ne peut pas survivre à un double critique du Boss, utilisez {I-W/Iron Messiah} sur {P/Viella} et placez {P/Maxwell} dans le 1er emplacement.",
@@ -562,7 +562,7 @@
         {
           "p": {
             "en": "Thanks to the geas reducing damage from poisoned enemies, the boss deals consistent damage regardless of crits. As long as you survive turns 1 and 2, the run is safe — no RNG required.",
-            "jp": "毒状態の敵からのダメージを軽減するギアスのおかげで、ボスはクリティカルの有無に関わらず一定のダメージを与えます。ターン1とターン2を生き残れば、運に左右されず安定して攻略できます。",
+            "jp": "毒状態の敵からのダメージを軽減するギアスのおかげで、ボスは会心の有無に関わらず一定のダメージを与えます。ターン1とターン2を生き残れば、運に左右されず安定して攻略できます。",
             "kr": "중독된 적의 피해를 감소시키는 기아스 덕분에 보스는 치명타 여부와 관계없이 일정한 피해를 입힙니다. 1턴과 2턴만 살아남으면 운에 의존하지 않고 안정적으로 클리어할 수 있습니다.",
             "zh": "得益于减少中毒敌人伤害的基亚斯，Boss无论是否暴击都会造成相同的伤害。只要你能撑过第1和第2回合，就可以稳定通关，不依赖运气。",
             "fr": "Grâce au geas qui réduit les dégâts des ennemis empoisonnés, le Boss inflige des dégâts constants quels que soient les critiques. Tant que vous survivez aux tours 1 et 2, la run est sûre — aucun RNG requis.",

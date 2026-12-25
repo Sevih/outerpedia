@@ -239,7 +239,7 @@ export const LABELS = {
   exampleP2: {
     en: 'Then, upgrade the {E/Fire} tree ({P/Valentine} and {P/Aer}) — one of your early goals will be farming Chimera for Speed gear.',
     jp: '次に、{E/Fire}ツリーをアップグレードしましょう（{P/Valentine}と{P/Aer}）。序盤の目標の一つはキメラでスピード装備を集めることです。',
-    kr: '그 다음, {E/Fire} 트리를 업그레이드하세요 ({P/Valentine}와 {P/Aer}). 초반 목표 중 하나는 키메라에서 스피드 장비를 파밍하는 것입니다.',
+    kr: '그 다음, {E/Fire} 트리를 업그레이드하세요 ({P/Valentine}와 {P/Aer}). 초반 목표 중 하나는 키메라에서 속도 장비를 파밍하는 것입니다.',
     zh: '然后升级{E/Fire}树（{P/Valentine}和{P/Aer}）——前期目标之一是刷奇美拉获取速度装备。',
     fr: "Ensuite, upgrade l'arbre {E/Fire} ({P/Valentine} et {P/Aer}) ; l'un de vos objectifs early sera de farmer Chimera pour du gear SPD.",
     es: 'Luego, mejora el árbol de {E/Fire} ({P/Valentine} y {P/Aer}) — uno de tus objetivos tempranos será farmear Chimera para conseguir gear de Velocidad.',

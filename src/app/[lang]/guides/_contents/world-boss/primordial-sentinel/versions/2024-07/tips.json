@@ -70,7 +70,7 @@
           "en": "Ensure boss is around 1.2M HP after breaking with 10 Skill Chains ready.",
           "jp": "ブレイク後、ボスのHPが約120万で、10回のチェーン攻撃が準備できていることを確認してください。",
           "kr": "브레이크 후 보스 HP가 약 120만이고 10회 체인 공격이 준비되어 있는지 확인하세요.",
-          "zh": "确保击破后Boss血量约120万，并准备好10次连锁攻击。",
+          "zh": "确保击破后Boss生命值约120万，并准备好10次连锁攻击。",
           "fr": "Vérifiez que le boss est autour de 1.2M HP après le break avec 10 Skill Chains prêtes.",
           "es": "Asegúrate de que el jefe tenga alrededor de 1.2M de HP tras romperlo con 10 ataques en cadena listos."
         },
@@ -120,7 +120,7 @@
         },
         {
           "en": "Team can outspeed and break + remove core energy.",
-          "jp": "チームは速度で勝り、ブレイク + コアエネルギーを除去できます。",
+          "jp": "チームはスピードで勝り、ブレイク + コアエネルギーを除去できます。",
           "kr": "팀이 속도에서 이기고 브레이크 + 코어 에너지를 제거할 수 있습니다.",
           "zh": "队伍可以在速度上胜出并击破 + 移除核心能量。",
           "fr": "L'équipe peut outspeed et break + retirer core energy.",

@@ -73,7 +73,7 @@
       "characters": ["Core Fusion Eternal", "Eternal"],
       "reason": {
         "en": "Their {SK/Core Fusion Eternal|S3} and {SK/Eternal|S3} can inflict {D/BT_SEALED_RECEIVE_HEAL} on all enemies, which stops the boss from healing, along with reduced Defense and Speed.",
-        "jp": "彼らの{SK/Core Fusion Eternal|S3}や{SK/Eternal|S3}は、すべての敵に{D/BT_SEALED_RECEIVE_HEAL}状態を付与することができ、これによりボスの回復を阻止するとともに、防御力と素早さを低下させる。",
+        "jp": "彼らの{SK/Core Fusion Eternal|S3}や{SK/Eternal|S3}は、すべての敵に{D/BT_SEALED_RECEIVE_HEAL}状態を付与することができ、これによりボスの回復を阻止するとともに、防御力とスピードを低下させる。",
         "kr": "이들의 {SK/Core Fusion Eternal|S3}와 {SK/Eternal|S3}는 모든 적에게 {D/BT_SEALED_RECEIVE_HEAL} 상태를 부여할 수 있으며, 이로 인해 보스의 체력 회복이 차단되고 방어력과 속도가 감소합니다.",
         "zh": "他们的{SK/Core Fusion Eternal|S3}和{SK/Eternal|S3}技能可对所有敌人造成{D/BT_SEALED_RECEIVE_HEAL}效果，该效果不仅会阻止BOSS恢复生命值，还会降低其防御力和速度。",
         "fr": "Leurs compétences {SK/Core Fusion Eternal|S3} et {SK/Eternal|S3} peuvent infliger {D/BT_SEALED_RECEIVE_HEAL} à tous les ennemis, ce qui empêche le boss de se soigner, et réduisent aussi sa Défense et sa Vitesse.",

@@ -57,7 +57,7 @@
         {
           "p": {
             "en": "{P/Ember} needs 166+ speed (at stage 10+) with T4 {AS/Revenge}, T4 {I-W/Token of the Supreme Witch} and {I-T/Vanguard's Charm}.",
-            "jp": "{P/Ember}は速度166以上（ステージ10以上）、T4{AS/Revenge}、T4 {I-W/Token of the Supreme Witch}と{I-T/Vanguard's Charm}が必要です。",
+            "jp": "{P/Ember}はスピード166以上（ステージ10以上）、T4{AS/Revenge}、T4 {I-W/Token of the Supreme Witch}と{I-T/Vanguard's Charm}が必要です。",
             "kr": "{P/Ember}는 속도 166 이상(스테이지 10 이상), T4 {AS/Revenge}, T4 {I-W/Token of the Supreme Witch}와 {I-T/Vanguard's Charm}이 필요합니다.",
             "zh": "{P/Ember}需要166以上速度（10阶段以上），T4{AS/Revenge}，T4 {I-W/Token of the Supreme Witch}和{I-T/Vanguard's Charm}。",
             "fr": "{P/Ember} a besoin de 166+ de vitesse (au stage 10+) avec le {AS/Revenge} T4, le {I-W/Token of the Supreme Witch} T4 et le {I-T/Vanguard's Charm}.",
@@ -67,8 +67,8 @@
         {
           "p": {
             "en": "Use {I-A/Unholy Exsultet} with ATK% main stat for bigger shields. Prioritize ATK and SPD substats, with enough Effectiveness to land debuffs (use +Effectiveness geas instead of Effectiveness accessory).",
-            "jp": "{I-A/Unholy Exsultet}（攻撃%メイン）でシールドを強化。攻撃と速度のサブステを優先し、効果命中は効果命中ギアスで補う。",
-            "kr": "{I-A/Unholy Exsultet}(공격% 메인)으로 실드 강화. 공격과 속도 부옵션 우선, 효과 적중은 효과 적중 기아스로 보완.",
+            "jp": "{I-A/Unholy Exsultet}（攻撃%メイン）でシールドを強化。攻撃とスピードのサブオプションを優先し、効果命中は効果命中ギアスで補う。",
+            "kr": "{I-A/Unholy Exsultet}(공격% 메인)으로 실드 강화. 공격과 속도 서브 옵션 우선, 효과 적중은 효과 적중 기아스로 보완.",
             "zh": "使用{I-A/Unholy Exsultet}（攻击%主属性）增强护盾。优先攻击和速度副属性，效果命中用效果命中基亚斯补充。",
             "fr": "Utilisez {I-A/Unholy Exsultet} avec l'ATK% en stat principale pour des boucliers plus grands. Privilégiez les sous-stats d'ATK et de SPD, avec assez d'Efficacité pour placer les debuffs (utilisez le geas +Efficacité plutôt qu'un accessoire d'Efficacité).",
             "es": "Usa {I-A/Unholy Exsultet} con Ataque% como stat principal para escudos más grandes. Prioriza los sub-stats de Ataque y SPD, con suficiente Efectividad para aplicar debuffs (usa geas de +Efectividad en vez de accesorio de Efectividad)."
@@ -87,7 +87,7 @@
         {
           "p": {
             "en": "Best sacrifice options: {P/Liselotte} (+10 spd, dmg reduction with shields, {I-A/Starlight Road}), {P/Omega Nadja} (dmg reduction with shields, turn 1 irregular infection for dmg debuff, {I-A/Charmer's Golden Chalice}). {P/Ritri} and {P/Demiurge Drakhan} are good alternatives.",
-            "jp": "おすすめ犠牲キャラ：{P/Liselotte}（+10速度、シールドでダメージ軽減、{I-A/Starlight Road}）、{P/Omega Nadja}（シールドでダメージ軽減、1ターン目にイレギュラーインフェクションでダメージデバフ、{I-A/Charmer's Golden Chalice}）。{P/Ritri}と{P/Demiurge Drakhan}も良い選択肢。",
+            "jp": "おすすめ犠牲キャラ：{P/Liselotte}（+10スピード、シールドでダメージ軽減、{I-A/Starlight Road}）、{P/Omega Nadja}（シールドでダメージ軽減、1ターン目にイレギュラーインフェクションでダメージデバフ、{I-A/Charmer's Golden Chalice}）。{P/Ritri}と{P/Demiurge Drakhan}も良い選択肢。",
             "kr": "추천 희생 캐릭터: {P/Liselotte}(+10 속도, 실드로 피해 감소, {I-A/Starlight Road}), {P/Omega Nadja}(실드로 피해 감소, 1턴 이레귤러 인펙션으로 피해 디버프, {I-A/Charmer's Golden Chalice}). {P/Ritri}와 {P/Demiurge Drakhan}도 좋은 대안.",
             "zh": "推荐牺牲角色：{P/Liselotte}（+10速度，护盾减伤，{I-A/Starlight Road}），{P/Omega Nadja}（护盾减伤，第1回合异常感染减伤debuff，{I-A/Charmer's Golden Chalice}）。{P/Ritri}和{P/Demiurge Drakhan}也是不错的选择。",
             "fr": "Meilleures options de sacrifice : {P/Liselotte} (+10 spd, réduction de dégâts avec boucliers, {I-A/Starlight Road}), {P/Omega Nadja} (réduction de dégâts avec boucliers, irregular infection au tour 1 pour un debuff de dégâts, {I-A/Charmer's Golden Chalice}). {P/Ritri} et {P/Demiurge Drakhan} sont de bonnes alternatives.",
@@ -167,7 +167,7 @@
         {
           "p": {
             "en": "Turn order: {P/Core Fusion Veronica} (252 spd) > {P/Maxie} (238 spd) > {P/Roxie} (221 spd) > {P/Vlada} (95 spd). Lot of wiggle room as long as you follow the turn order.",
-            "jp": "ターン順：{P/Core Fusion Veronica}（252速度）> {P/Maxie}（238速度）> {P/Roxie}（221速度）> {P/Vlada}（95速度）。ターン順を守れば調整の余地があります。",
+            "jp": "ターン順：{P/Core Fusion Veronica}（252スピード）> {P/Maxie}（238スピード）> {P/Roxie}（221スピード）> {P/Vlada}（95スピード）。ターン順を守れば調整の余地があります。",
             "kr": "턴 순서: {P/Core Fusion Veronica}(252 속도) > {P/Maxie}(238 속도) > {P/Roxie}(221 속도) > {P/Vlada}(95 속도). 턴 순서만 지키면 조정 여지가 있습니다.",
             "zh": "回合顺序：{P/Core Fusion Veronica}(252速度) > {P/Maxie}(238速度) > {P/Roxie}(221速度) > {P/Vlada}(95速度)。只要保持回合顺序就有调整空间。",
             "fr": "Ordre de jeu : {P/Core Fusion Veronica} (252 spd) > {P/Maxie} (238 spd) > {P/Roxie} (221 spd) > {P/Vlada} (95 spd). Beaucoup de marge tant que vous respectez l'ordre de jeu.",
@@ -197,7 +197,7 @@
         {
           "p": {
             "en": "{P/Vlada}: T4 {AS/Revenge}, {I-W/Phantasm Necrosis} to lower speed. {I-T/Rogue's Charm}",
-            "jp": "{P/Vlada}：T4{AS/Revenge}、速度を下げるために{I-W/Phantasm Necrosis}。{I-T/Rogue's Charm}",
+            "jp": "{P/Vlada}：T4{AS/Revenge}、スピードを下げるために{I-W/Phantasm Necrosis}。{I-T/Rogue's Charm}",
             "kr": "{P/Vlada}: T4 {AS/Revenge}, 속도를 낮추기 위해 {I-W/Phantasm Necrosis}. {I-T/Rogue's Charm}",
             "zh": "{P/Vlada}：T4{AS/Revenge}，使用{I-W/Phantasm Necrosis}降低速度。{I-T/Rogue's Charm}",
             "fr": "{P/Vlada} : {AS/Revenge} T4, {I-W/Phantasm Necrosis} pour réduire la vitesse. {I-T/Rogue's Charm}",
@@ -217,7 +217,7 @@
         {
           "p": {
             "en": "Replace {P/Core Fusion Veronica} with {P/Omega Nadja} for better turn 1 survivability (use min speed, hoping for speed debuff proc). If using {P/Omega Nadja}, disable the counter geas. Regular {P/Veronica} also works.",
-            "jp": "{P/Core Fusion Veronica}を{P/Omega Nadja}に置き換えるとターン1の生存率が上がります（最低速度で速度デバフを期待）。{P/Omega Nadja}使用時はカウンターギアスを無効に。通常の{P/Veronica}でも可。",
+            "jp": "{P/Core Fusion Veronica}を{P/Omega Nadja}に置き換えるとターン1の生存率が上がります（最低スピードでスピードデバフを期待）。{P/Omega Nadja}使用時はカウンターギアスを無効に。通常の{P/Veronica}でも可。",
             "kr": "{P/Core Fusion Veronica}를 {P/Omega Nadja}로 교체하면 턴 1 생존율이 높아집니다(최저 속도로 속도 디버프 기대). {P/Omega Nadja} 사용 시 카운터 기아스를 비활성화하세요. 일반 {P/Veronica}도 가능합니다.",
             "zh": "将{P/Core Fusion Veronica}替换为{P/Omega Nadja}可提高第1回合生存率（最低速度期待速度减益触发）。使用{P/Omega Nadja}时禁用反击基亚斯。普通{P/Veronica}也可以。",
             "fr": "Remplacez {P/Core Fusion Veronica} par {P/Omega Nadja} pour une meilleure survie au tour 1 (utilisez la vitesse minimale, en espérant le proc du debuff de vitesse). Si vous utilisez {P/Omega Nadja}, désactivez le geas de contre-attaque. La {P/Veronica} classique fonctionne aussi.",

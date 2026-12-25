@@ -103,7 +103,7 @@ export const LABELS = {
   },
   desc_CHC: {
     en: 'Chance for a critical hit to occur. When a critical hit occurs, the damage dealt is increased according to critical damage.',
-    jp: 'クリティカルヒットが発生する確率。クリティカルヒット時、会心ダメージに応じてダメージが増加します。',
+    jp: '会心が発生する確率。会心時、会心ダメージに応じてダメージが増加します。',
     kr: '치명타가 발생할 확률. 치명타 발생 시 치명 피해에 따라 데미지가 증가합니다.',
     zh: '触发暴击的概率。暴击时根据暴击伤害增加伤害。',
     fr: "Chance de faire un coup critique. Lors d'un crit, les dégâts sont augmentés selon le CHD.",
@@ -111,7 +111,7 @@ export const LABELS = {
   },
   desc_CHD: {
     en: 'Increase Damage upon scoring a critical hit.',
-    jp: 'クリティカルヒット時のダメージ増加量。',
+    jp: '会心時のダメージ増加量。',
     kr: '치명타 적중 시 데미지 증가량.',
     zh: '暴击命中时的伤害增幅。',
     fr: "Augmente les dégâts lors d'un coup critique.",
@@ -127,7 +127,7 @@ export const LABELS = {
   },
   desc_HP: {
     en: 'You can no longer participate in combat once your Health falls below zero.',
-    jp: '体力が0以下になると、戦闘に参加できなくなります。',
+    jp: 'HPが0以下になると、戦闘に参加できなくなります。',
     kr: '체력이 0 이하로 떨어지면 전투에 참여할 수 없습니다.',
     zh: '生命值降至0以下时无法继续战斗。',
     fr: 'Vous ne pouvez plus participer au combat si vos HP tombent en dessous de zéro.',
@@ -143,7 +143,7 @@ export const LABELS = {
   },
   desc_SPD: {
     en: 'The higher the speed, the more often you can act.',
-    jp: '速度が高いほど、より頻繁に行動できます。',
+    jp: 'スピードが高いほど、より頻繁に行動できます。',
     kr: '속도가 높을수록 더 자주 행동할 수 있습니다.',
     zh: '速度越高，行动越频繁。',
     fr: 'Plus la SPD est élevée, plus vous pouvez agir souvent.',
@@ -211,7 +211,7 @@ export const LABELS = {
   // ── CHC ──
   chc_p1: {
     en: 'By default, most characters start with a low base Crit Chance and must build it through gear, buffs, quirks, or passives. Reaching 100% Crit Chance guarantees that every eligible attack will crit.',
-    jp: 'デフォルトでは、ほとんどのキャラクターは低い基本クリ率から始まり、装備、バフ、特性、パッシブで上げる必要があります。クリ率100%で、対象となる全ての攻撃がクリティカルになります。',
+    jp: 'デフォルトでは、ほとんどのキャラクターは低い基本会心率から始まり、装備、バフ、特性、パッシブで上げる必要があります。会心率100%で、対象となる全ての攻撃が会心になります。',
     kr: '기본적으로 대부분의 캐릭터는 낮은 기본 치명 확률로 시작하며, 장비, 버프, 특성, 패시브로 올려야 합니다. 치명 확률 100%에 도달하면 모든 대상 공격이 치명타가 됩니다.',
     zh: '默认情况下，大多数角色初始暴击率较低，需要通过装备、增益、特性或被动来提升。暴击率达到100%可保证每次符合条件的攻击都暴击。',
     fr: 'Par défaut, la plupart des personnages commencent avec un CHC de base faible et doivent le construire via le gear, les Buffs, les Quirks ou les passives. À 100% de CHC, toutes vos attaques éligibles sont garanties de crit.',
@@ -227,7 +227,7 @@ export const LABELS = {
   },
   chc_n1: {
     en: 'Crit Chance is capped at 100% — any excess is wasted.',
-    jp: 'クリ率は100%が上限で、超過分は無駄になります。',
+    jp: '会心率は100%が上限で、超過分は無駄になります。',
     kr: '치명 확률은 100%가 상한이며, 초과분은 낭비됩니다.',
     zh: '暴击率上限为100%——超出部分无效。',
     fr: 'Le CHC est cap à 100% — tout excès est gâché.',
@@ -235,7 +235,7 @@ export const LABELS = {
   },
   chc_n2: {
     en: 'Healing and Shielding cannot crit.',
-    jp: '回復とシールドはクリティカルしません。',
+    jp: '回復とシールドは会心が発生しません。',
     kr: '힐과 실드는 치명타가 되지 않습니다.',
     zh: '治疗和护盾不会暴击。',
     fr: 'Les heals et les shields ne peuvent pas crit.',
@@ -243,7 +243,7 @@ export const LABELS = {
   },
   chc_n3: {
     en: 'Skills with {B/HEAVY_STRIKE} effect cannot crit like {SK/Kitsune of Eternity Tamamo-no-Mae|S1}.',
-    jp: '{B/HEAVY_STRIKE}効果を持つスキルはクリティカルしません（{SK/Kitsune of Eternity Tamamo-no-Mae|S1}など）。',
+    jp: '{B/HEAVY_STRIKE}効果を持つスキルは会心が発生しません（{SK/Kitsune of Eternity Tamamo-no-Mae|S1}など）。',
     kr: '{B/HEAVY_STRIKE} 효과가 있는 스킬은 치명타가 되지 않습니다({SK/Kitsune of Eternity Tamamo-no-Mae|S1} 등).',
     zh: '带有{B/HEAVY_STRIKE}效果的技能不会暴击，例如{SK/Kitsune of Eternity Tamamo-no-Mae|S1}。',
     fr: 'Skills avec {B/HEAVY_STRIKE} ne peuvent pas crit, comme {SK/Kitsune of Eternity Tamamo-no-Mae|S1}.',
@@ -251,7 +251,7 @@ export const LABELS = {
   },
   chc_n4: {
     en: 'Damage over Time effects cannot crit.',
-    jp: '継続ダメージ効果はクリティカルしません。',
+    jp: '継続ダメージ効果は会心が発生しません。',
     kr: '지속 데미지 효과는 치명타가 되지 않습니다.',
     zh: '持续伤害效果不会暴击。',
     fr: 'Les effets DoT ne peuvent pas crit.',
@@ -261,7 +261,7 @@ export const LABELS = {
   // ── CHD ──
   chd_p1: {
     en: 'Crit Damage determines how much bonus damage is applied when you land a critical hit. The formula typically multiplies your base damage by a percentage defined by your Crit Dmg stat.',
-    jp: 'クリダメはクリティカルヒット時に適用されるボーナスダメージを決定します。計算式は通常、基本ダメージにクリダメ%を乗算します。',
+    jp: '会心ダメージは会心時に適用されるボーナスダメージを決定します。計算式は通常、基本ダメージに会心ダメージ%を乗算します。',
     kr: '치명 피해는 치명타 적중 시 적용되는 보너스 데미지를 결정합니다. 계산식은 보통 기본 데미지에 치명 피해%를 곱합니다.',
     zh: '暴击伤害决定暴击命中时施加的额外伤害。公式通常将基础伤害乘以暴击伤害百分比。',
     fr: "Le CHD détermine la quantité de dégâts bonus appliquée lors d'un coup critique.",
@@ -269,7 +269,7 @@ export const LABELS = {
   },
   chd_p2: {
     en: 'All units start with a base Crit Damage of **150%**.',
-    jp: '全てのユニットは基本クリダメ**150%**から始まります。',
+    jp: '全てのユニットは基本会心ダメージ**150%**から始まります。',
     kr: '모든 유닛은 기본 치명 피해 **150%**로 시작합니다.',
     zh: '所有单位初始暴击伤害为**150%**。',
     fr: 'Toutes les unités commencent avec un CHD de base de **150%**.',
@@ -277,7 +277,7 @@ export const LABELS = {
   },
   chd_p3: {
     en: "Investing in Crit Damage isn't worthwhile if your Crit Chance is low.",
-    jp: 'クリ率が低い場合、クリダメに投資する価値はありません。',
+    jp: '会心率が低い場合、会心ダメージに投資する価値はありません。',
     kr: '치명 확률이 낮으면 치명 피해에 투자할 가치가 없습니다.',
     zh: '如果暴击率低，投资暴击伤害不划算。',
     fr: "Investir dans le CHD n'est pas rentable si votre CHC est faible.",
@@ -329,7 +329,7 @@ export const LABELS = {
   // ── HP ──
   hp_p1: {
     en: 'Health represents the total amount of damage a unit can take before being defeated. Once HP reaches 0, the unit is immediately removed from combat.',
-    jp: '体力は、ユニットが倒されるまでに受けられるダメージの総量を表します。HPが0になると、そのユニットは即座に戦闘から除外されます。',
+    jp: 'HPは、ユニットが倒されるまでに受けられるダメージの総量を表します。HPが0になると、そのユニットは即座に戦闘から除外されます。',
     kr: '체력은 유닛이 쓰러지기 전 받을 수 있는 총 데미지량입니다. HP가 0이 되면 즉시 전투에서 제외됩니다.',
     zh: '生命值代表单位被击败前可承受的总伤害量。HP归零时立即退出战斗。',
     fr: "Les HP représentent la quantité totale de dégâts qu'une unité peut subir avant d'être vaincue. Quand les HP atteignent 0, l'unité est immédiatement retirée du combat.",
@@ -373,7 +373,7 @@ export const LABELS = {
   // ── SPD ──
   spd_p1: {
     en: "Speed determines how quickly a unit's turn comes. The higher the SPD, the more frequently a unit can act during combat.",
-    jp: '速度は、ユニットのターンがどれだけ早く来るかを決定します。SPDが高いほど、戦闘中により頻繁に行動できます。',
+    jp: 'スピードは、ユニットのターンがどれだけ早く来るかを決定します。SPDが高いほど、戦闘中により頻繁に行動できます。',
     kr: '속도는 유닛의 턴이 얼마나 빨리 오는지 결정합니다. SPD가 높을수록 전투 중 더 자주 행동할 수 있습니다.',
     zh: '速度决定单位多快轮到行动。SPD越高，战斗中行动越频繁。',
     fr: "La SPD détermine la rapidité avec laquelle un tour arrive. Plus la SPD est élevée, plus l'unité peut agir fréquemment en combat.",
@@ -389,7 +389,7 @@ export const LABELS = {
   },
   spd_p3: {
     en: 'Further details are provided in the **Combat Basics** section, since Speed is directly linked to the concept of "Priority".',
-    jp: '速度は「行動ゲージ」の概念と直接関連しているため、詳細は**戦闘の基本**セクションで説明します。',
+    jp: 'スピードは「行動ゲージ」の概念と直接関連しているため、詳細は**戦闘の基本**セクションで説明します。',
     kr: '속도는 "행동 게이지" 개념과 직접 연결되어 있으므로, 자세한 내용은 **전투 기초** 섹션에서 설명합니다.',
     zh: '速度与"行动值"概念直接相关，详见**战斗基础**部分。',
     fr: 'Plus de détails sont fournis dans la **Bases du Combat** section, car la SPD est directement liée au concept de "Priorité".',
@@ -431,7 +431,7 @@ export const LABELS = {
   },
   dmgup_h1: {
     en: 'On a non-crit hit: {S/DMG UP%} (+ any skill/equip bonuses) is opposed by the enemy’s {S/DMG RED%} (+ their skill/equip reductions).',
-    jp: '非クリティカル時：{S/DMG UP%}（+スキル/装備のボーナス）が敵の{S/DMG RED%}（+スキル/装備の軽減）と対抗します。',
+    jp: '非会心時：{S/DMG UP%}（+スキル/装備のボーナス）が敵の{S/DMG RED%}（+スキル/装備の軽減）と対抗します。',
     kr: '비치명 시: {S/DMG UP%}(+ 스킬/장비 보너스)이 적의 {S/DMG RED%}(+ 스킬/장비 감소)와 대항합니다.',
     zh: '非暴击时：{S/DMG UP%}（+技能/装备加成）与敌方的{S/DMG RED%}（+技能/装备减免）相对抗。',
     fr: "Sur un hit non-crit : {S/DMG UP%} (+ bonus de skill/equip) est opposé au {S/DMG RED%} de l'ennemi (+ ses réductions de skill/equip).",
@@ -439,7 +439,7 @@ export const LABELS = {
   },
   dmgup_h2: {
     en: 'On a crit hit: {S/DMG UP%} is added to your {S/CHD}, and the enemy adds their {S/CDMG RED%} to their {S/DMG RED%}. Both totals are then compared.',
-    jp: 'クリティカル時：{S/DMG UP%}が自身の{S/CHD}に加算され、敵は{S/CDMG RED%}を自身の{S/DMG RED%}に加算します。その後、両者の合計が比較されます。',
+    jp: '会心時：{S/DMG UP%}が自身の{S/CHD}に加算され、敵は{S/CDMG RED%}を自身の{S/DMG RED%}に加算します。その後、両者の合計が比較されます。',
     kr: '치명 시: {S/DMG UP%}이 자신의 {S/CHD}에 합산되고, 적은 {S/CDMG RED%}를 자신의 {S/DMG RED%}에 합산합니다. 그 후 두 합계가 비교됩니다.',
     zh: '暴击时：{S/DMG UP%}加到自身的{S/CHD}上，敌方则将{S/CDMG RED%}加到自身的{S/DMG RED%}上。随后比较双方总计。',
     fr: "Sur un crit : {S/DMG UP%} est ajouté à votre {S/CHD}, et l'ennemi ajoute son {S/CDMG RED%} à son {S/DMG RED%}. Les deux totaux sont ensuite comparés.",
@@ -481,7 +481,7 @@ export const LABELS = {
   },
   dmgred_exLabel: {
     en: 'Example (non-crit):',
-    jp: '例（非クリティカル）：',
+    jp: '例（非会心）：',
     kr: '예시(비치명):',
     zh: '示例（非暴击）：',
     fr: 'Exemple (non-crit) :',
@@ -497,7 +497,7 @@ export const LABELS = {
   },
   dmgred_critLabel: {
     en: 'On a crit hit:',
-    jp: 'クリティカル時：',
+    jp: '会心時：',
     kr: '치명 시:',
     zh: '暴击时：',
     fr: 'Sur un crit :',
@@ -563,7 +563,7 @@ export const LABELS = {
   },
   cdmgred_note: {
     en: '**Note:** CDMG RED has no effect on non-crit hits.',
-    jp: '**注意：** クリティカルでない攻撃にはCDMG REDは効果がありません。',
+    jp: '**注意：** 会心でない攻撃にはCDMG REDは効果がありません。',
     kr: '**참고:** 치명타가 아닌 공격에는 CDMG RED가 효과가 없습니다.',
     zh: '**注意：**CDMG RED对非暴击攻击无效。',
     fr: "**Note :** Le CDMG RED n'a aucun effet sur les hits non-crit.",
@@ -743,7 +743,7 @@ export const LABELS = {
   // unité joue tous les N ticks et N ne change qu'au franchissement d'un seuil.
   sp_steps_intro: {
     en: "Speed works in **steps**. The gauge fills in ticks, each adding the unit's {S/SPD}, so a unit takes a turn every so many ticks — and that number only changes when its Speed crosses a threshold:",
-    jp: '速度は**段階的**に効きます。ゲージはティックごとに{S/SPD}分ずつ溜まるので、ユニットは一定のティック数ごとに行動します。その数が変わるのは、速度がしきい値を越えたときだけです。',
+    jp: 'スピードは**段階的**に効きます。ゲージはティックごとに{S/SPD}分ずつ溜まるので、ユニットは一定のティック数ごとに行動します。その数が変わるのは、スピードがしきい値を越えたときだけです。',
     kr: '속도는 **단계적**으로 작용합니다. 게이지는 틱마다 {S/SPD}만큼 채워지므로 유닛은 일정한 틱 수마다 행동하며, 그 수는 속도가 기준점을 넘을 때만 바뀝니다.',
     zh: '速度按**阶梯**生效。行动值按tick累加，每个tick加上该单位的{S/SPD}，所以一个单位每隔固定的tick数行动一次，而这个数只在速度跨过阈值时才会变化：',
     fr: "La vitesse joue par **paliers**. La jauge se remplit par ticks, chacun ajoutant la {S/SPD} de l'unité, donc une unité joue tous les tant de ticks, et ce nombre ne change qu'au franchissement d'un seuil :",
@@ -751,7 +751,7 @@ export const LABELS = {
   },
   sp_steps_head: {
     en: 'From this Speed, a turn every…',
-    jp: 'この速度から、何ティックごとに1回行動するか',
+    jp: 'このスピードから、何ティックごとに1回行動するか',
     kr: '이 속도부터, 몇 틱마다 한 번 행동하는지',
     zh: '从这个速度起，每几个tick行动一次',
     fr: 'À partir de cette vitesse, un tour tous les…',
@@ -784,7 +784,7 @@ export const LABELS = {
   },
   sp_steps_b4: {
     en: 'Speed buffs and debuffs matter by the thresholds they cross: +30% turns 300 into 390 (every 8 ticks) but 333 into 433 (every 7).',
-    jp: '速度のバフ・デバフはどのしきい値を越えるかで効きます。+30%で300は390（8ティックごと）ですが、333は433（7ティックごと）になります。',
+    jp: 'スピードのバフ・デバフはどのしきい値を越えるかで効きます。+30%で300は390（8ティックごと）ですが、333は433（7ティックごと）になります。',
     kr: '속도 버프와 디버프는 어떤 기준점을 넘느냐로 효과가 갈립니다. +30%면 300은 390(8틱마다)이지만, 333은 433(7틱마다)이 됩니다.',
     zh: '速度增减益的意义在于跨过哪个阈值：+30%让300变成390（每8个tick），但让333变成433（每7个tick）。',
     fr: "Les buffs et debuffs de vitesse comptent par les seuils qu'ils font franchir : +30 % fait passer 300 à 390 (tous les 8 ticks) mais 333 à 433 (tous les 7).",
@@ -810,7 +810,7 @@ export const LABELS = {
   },
   pr_p1: {
     en: 'Some skills or effects alter your current position on the track, regardless of your speed. You can imagine this as your character teleporting forward or backward on the track.',
-    jp: '一部のスキルや効果は、速度に関係なく、トラック上の現在位置を変更します。キャラクターがトラック上を前方または後方にテレポートすると想像できます。',
+    jp: '一部のスキルや効果は、スピードに関係なく、トラック上の現在位置を変更します。キャラクターがトラック上を前方または後方にテレポートすると想像できます。',
     kr: '일부 스킬이나 효과는 속도와 관계없이 트랙에서의 현재 위치를 변경합니다. 캐릭터가 트랙에서 앞이나 뒤로 텔레포트한다고 상상할 수 있습니다.',
     zh: '部分技能或效果可以改变你在跑道上的当前位置，与速度无关。想象角色在跑道上向前或向后瞬移。',
     fr: "Certains skills ou effets modifient votre position actuelle sur la piste, indépendamment de votre SPD. Vous pouvez l'imaginer comme votre personnage qui se téléporte en avant ou en arrière sur la piste.",
@@ -1182,7 +1182,7 @@ export const LABELS = {
   },
   ft_spd_title: {
     en: 'Speed Buffs at Battle Start',
-    jp: '戦闘開始時の速度バフ',
+    jp: '戦闘開始時のスピードバフ',
     kr: '전투 시작 시 속도 버프',
     zh: '战斗开始时的速度增益',
     fr: 'Buffs de SPD en début de combat',
@@ -1346,7 +1346,7 @@ export const LABELS = {
   // ════════════════ Onglet : FAQ ════════════════
   faq_sec_critDots: {
     en: 'Critical Hits & DoTs',
-    jp: 'クリティカル＆DoT',
+    jp: '会心＆DoT',
     kr: '치명타 & DoT',
     zh: '暴击 & DoT',
     fr: 'Coups Critiques & DoTs',
@@ -1378,7 +1378,7 @@ export const LABELS = {
   },
   faq_sec_speedPriority: {
     en: 'Speed & Priority',
-    jp: '速度＆行動ゲージ',
+    jp: 'スピード＆行動ゲージ',
     kr: '속도 & 행동 게이지',
     zh: '速度 & 行动值',
     fr: 'SPD & Priorité',
@@ -1396,7 +1396,7 @@ export const LABELS = {
   // Titres de questions
   q_critCap: {
     en: 'Can Crit Rate exceed 100%?',
-    jp: 'クリ率は100%を超えられますか？',
+    jp: '会心率は100%を超えられますか？',
     kr: '치명 확률이 100%를 초과할 수 있나요?',
     zh: '暴击率可以超过100%吗？',
     fr: 'Le CHC peut-il dépasser 100% ?',
@@ -1404,7 +1404,7 @@ export const LABELS = {
   },
   q_critOnHeal: {
     en: 'Can healing or shielding crit?',
-    jp: '回復やシールドはクリティカルしますか？',
+    jp: '回復やシールドは会心が発生しますか？',
     kr: '힐이나 실드가 치명타가 되나요?',
     zh: '治疗或护盾可以暴击吗？',
     fr: 'Les Heals ou shields peuvent-ils crit ?',
@@ -1412,7 +1412,7 @@ export const LABELS = {
   },
   q_dotCrit: {
     en: 'Do DoTs scale with Crit or Crit Damage?',
-    jp: 'DoTはクリ率やクリダメに影響されますか？',
+    jp: 'DoTは会心率や会心ダメージに影響されますか？',
     kr: 'DoT는 치명 확률이나 치명 피해의 영향을 받나요?',
     zh: 'DoT受暴击率或暴击伤害影响吗？',
     fr: 'Les DoTs scalent-ils avec le CHC ou le CHD ?',
@@ -1436,7 +1436,7 @@ export const LABELS = {
   },
   q_dmgUpVsChd: {
     en: "What's the difference between DMG UP and Crit Damage?",
-    jp: 'DMG UPとクリダメの違いは？',
+    jp: 'DMG UPと会心ダメージの違いは？',
     kr: 'DMG UP과 치명 피해의 차이는?',
     zh: 'DMG UP和暴击伤害有什么区别？',
     fr: 'Quelle est la différence entre DMG UP et CHD ?',
@@ -1516,7 +1516,7 @@ export const LABELS = {
   },
   q_speedFormula: {
     en: 'How is speed calculated?',
-    jp: '速度はどう計算されますか？',
+    jp: 'スピードはどう計算されますか？',
     kr: '속도는 어떻게 계산되나요?',
     zh: '速度如何计算？',
     fr: 'Comment la SPD est-elle calculée ?',
@@ -1532,7 +1532,7 @@ export const LABELS = {
   },
   q_maxSpeed: {
     en: 'Max theoretical speed',
-    jp: '理論上の最大速度',
+    jp: '理論上の最大スピード',
     kr: '이론상 최대 속도',
     zh: '理论最大速度',
     fr: 'SPD théorique maximale',
@@ -1558,7 +1558,7 @@ export const LABELS = {
   // Réponses simples (texte)
   a_critCap: {
     en: 'No. Crit Rate is capped at 100%. Any excess has no effect.',
-    jp: 'いいえ。クリ率は100%が上限です。超過分は効果がありません。',
+    jp: 'いいえ。会心率は100%が上限です。超過分は効果がありません。',
     kr: '아니요. 치명 확률은 100%가 상한입니다. 초과분은 효과가 없습니다.',
     zh: '不可以。暴击率上限为100%。超出部分无效。',
     fr: "Non. Le CHC est cap à 100%. Tout excès n'a aucun effet.",
@@ -1566,7 +1566,7 @@ export const LABELS = {
   },
   a_critOnHeal: {
     en: 'No. Healing, shielding, and utility skills cannot crit unless explicitly stated. Crit mechanics only apply to damage-dealing skills.',
-    jp: 'いいえ。回復、シールド、ユーティリティスキルは明示されない限りクリティカルしません。クリティカルメカニクスはダメージスキルにのみ適用されます。',
+    jp: 'いいえ。回復、シールド、ユーティリティスキルは明示されない限り会心が発生しません。会心メカニクスはダメージスキルにのみ適用されます。',
     kr: '아니요. 힐, 실드, 유틸리티 스킬은 명시되지 않는 한 치명타가 되지 않습니다. 치명타 메카닉은 데미지 스킬에만 적용됩니다.',
     zh: '不可以。治疗、护盾和辅助技能除非特别说明，否则不会暴击。暴击机制仅适用于伤害技能。',
     fr: "Non. Les heals, shields et utility skills ne peuvent pas crit sauf mention explicite. Les mécaniques de crit ne s'appliquent qu'aux skills de dégâts.",
@@ -1574,7 +1574,7 @@ export const LABELS = {
   },
   a_dotCrit: {
     en: 'No. Damage over Time effects (burn, bleed, poison, etc.) do not scale with Crit Rate or Crit Damage. They cannot crit.',
-    jp: 'いいえ。継続ダメージ効果（火傷、出血、毒など）はクリ率やクリダメの影響を受けません。クリティカルしません。',
+    jp: 'いいえ。継続ダメージ効果（火傷、出血、毒など）は会心率や会心ダメージの影響を受けません。会心が発生しません。',
     kr: '아니요. 지속 데미지 효과(화상, 출혈, 독 등)는 치명 확률이나 치명 피해의 영향을 받지 않습니다. 치명타가 되지 않습니다.',
     zh: '不受。持续伤害效果（如烧伤、流血、中毒等）不受暴击率或暴击伤害影响。它们不会暴击。',
     fr: 'Non. Les effets DoT (burn, bleed, poison, etc.) ne scalent pas avec le CHC ou le CHD. Ils ne peuvent pas crit.',
@@ -1590,7 +1590,7 @@ export const LABELS = {
   },
   a_dmgUpVsChd: {
     en: "DMG UP applies on every attack regardless of whether it crits. Crit Damage only applies when a critical hit occurs. On a crit, both are added together (along with any skill/equipment DMG UP bonuses) before being compared to the enemy's defensive pool (DMG RED + CDMG RED + their skill/equipment reductions). All sources are additive within their respective group.",
-    jp: 'DMG UPはクリティカルかどうかに関わらず全ての攻撃に適用されます。クリダメはクリティカルヒット時のみ適用。クリティカル時、両方の値が加算されてから敵の防御修正値（DMG RED + CDMG RED）と比較されます。',
+    jp: 'DMG UPは会心かどうかに関わらず全ての攻撃に適用されます。会心ダメージは会心時のみ適用。会心時、両方の値が加算されてから敵の防御修正値（DMG RED + CDMG RED）と比較されます。',
     kr: 'DMG UP은 치명 여부와 관계없이 모든 공격에 적용됩니다. 치명 피해는 치명 발생 시에만 적용. 치명 시 두 값이 합산된 후 적의 방어 보정치(DMG RED + CDMG RED)와 비교됩니다.',
     zh: 'DMG UP无论是否暴击都适用于所有攻击。暴击伤害仅在暴击时生效。暴击时，两个值相加后与敌方防御修正（DMG RED + CDMG RED）比较。',
     fr: "Le DMG UP s'applique à chaque attaque qu'elle crit ou non. Le CHD ne s'applique qu'en cas de crit. Lors d'un crit, les deux sont additionnés (avec les bonus de DMG UP de skill/equipment) avant d'être comparés au pool défensif de l'ennemi (DMG RED + CDMG RED + ses réductions de skill/equipment). Toutes les sources sont additives au sein de leur groupe respectif.",
@@ -1598,7 +1598,7 @@ export const LABELS = {
   },
   a_dmgRedVsCdmgRed: {
     en: "DMG RED opposes the attacker's DMG UP on every hit — it is subtracted from their Damage Increase total, not applied as a flat percentage. CDMG RED only activates on critical hits. When critically hit, both DMG RED and CDMG RED are summed to counter the attacker's CHD + DMG UP.",
-    jp: 'DMG REDは全ての受けるダメージを軽減し、CDMG REDはクリティカルヒットからのダメージのみ軽減します。クリティカル被弾時、両方の値が加算されて敵のCHD + DMG UPに対抗します。',
+    jp: 'DMG REDは全ての受けるダメージを軽減し、CDMG REDは会心からのダメージのみ軽減します。会心被弾時、両方の値が加算されて敵のCHD + DMG UPに対抗します。',
     kr: 'DMG RED는 모든 받는 데미지를 감소시키고, CDMG RED는 치명 피해만 감소시킵니다. 치명 피격 시 두 값이 합산되어 적의 CHD + DMG UP에 대항합니다.',
     zh: 'DMG RED减少所有受到的伤害，CDMG RED仅减少暴击伤害。被暴击时，两个值相加以对抗敌方的CHD + DMG UP。',
     fr: "Le DMG RED s'oppose au DMG UP de l'attaquant à chaque coup : il est soustrait de son total d'Increase de dégâts, pas appliqué comme un pourcentage plat. Le CDMG RED ne s'active que sur les coups critiques. Lors d'un crit reçu, le DMG RED et le CDMG RED sont additionnés pour contrer le CHD + DMG UP de l'attaquant.",
@@ -1606,7 +1606,7 @@ export const LABELS = {
   },
   a_dmgAdditive: {
     en: 'All increase-type effects (CHD on crit, DMG UP, skill/equip DMG UP) are summed into one group. All reduction-type effects (CDMG RED on crit, DMG RED, skill/equip DMG RED) are summed into another. The final modifier is: (Total Increase) − (Total Reduction). This result is then applied before Defense and Final Damage modifiers.',
-    jp: '攻撃側：DMG UPがクリダメに加算（クリティカル時）。防御側：DMG REDがCDMG REDに加算（クリティカル時）。攻撃側の合計が防御側の合計と比較され、最終的なダメージ修正が決定されます。',
+    jp: '攻撃側：DMG UPが会心ダメージに加算（会心時）。防御側：DMG REDがCDMG REDに加算（会心時）。攻撃側の合計が防御側の合計と比較され、最終的なダメージ修正が決定されます。',
     kr: '공격 측: DMG UP이 치명 피해에 합산(치명 시). 방어 측: DMG RED가 CDMG RED에 합산(치명 시). 공격 측 합계가 방어 측 합계와 비교되어 최종 데미지 보정이 결정됩니다.',
     zh: '攻击方：DMG UP与暴击伤害相加（暴击时）。防御方：DMG RED与CDMG RED相加（暴击时）。攻击方总计与防御方总计比较，决定最终伤害修正。',
     fr: "Tous les effets d'increase (CHD en crit, DMG UP, DMG UP de skill/equip) sont sommés dans un groupe. Tous les effets de réduction (CDMG RED en crit, DMG RED, DMG RED de skill/equip) sont sommés dans un autre. Le modificateur final est : (Total Increase) − (Total Reduction). Ce résultat est appliqué avant la DEF et les modificateurs de Final Damage.",
@@ -1674,7 +1674,7 @@ export const LABELS = {
   // debuffOnMiss (riche)
   dom_p1: {
     en: 'When a miss occurs, the attack deals **50% reduced damage**, and neither debuffs nor critical hits can occur.',
-    jp: 'ミス発生時、攻撃のダメージが**50%減少**し、デバフもクリティカルも発生しません。',
+    jp: 'ミス発生時、攻撃のダメージが**50%減少**し、デバフも会心も発生しません。',
     kr: '미스 발생 시 공격 데미지가 **50% 감소**하며, 디버프와 치명타 모두 발생하지 않습니다.',
     zh: '未命中时，攻击伤害**减少50%**，且不会触发减益和暴击。',
     fr: "Lorsqu'un miss survient, l'attaque inflige **50% de dégâts en moins**, et ni les debuffs ni les coups critiques ne peuvent se produire.",
@@ -1700,7 +1700,7 @@ export const LABELS = {
   },
   ds_p2: {
     en: "For example, some skills primarily scale with ATK but gain a bonus from the caster's Max HP or Speed. {P/Demiurge Stella} has partial scaling from HP.",
-    jp: '例えば、一部のスキルはATKをメインに、術者の最大HPや速度からボーナスを得ます。{P/Demiurge Stella}はHPからの部分依存を持ちます。',
+    jp: '例えば、一部のスキルはATKをメインに、術者の最大HPやスピードからボーナスを得ます。{P/Demiurge Stella}はHPからの部分依存を持ちます。',
     kr: '예를 들어, 일부 스킬은 ATK를 메인으로 시전자의 최대 HP나 속도에서 보너스를 얻습니다. {P/Demiurge Stella}는 HP에서 부분 의존을 가집니다.',
     zh: '例如，部分技能以ATK为主，并从施放者的最大HP或速度获得加成。{P/Demiurge Stella}有HP的部分依赖。',
     fr: "Par exemple, certains skills scalent principalement avec l'ATK mais gagnent un bonus à partir des Max HP ou de la SPD du caster. {P/Demiurge Stella} a un scaling partiel sur les HP.",
@@ -1734,7 +1734,7 @@ export const LABELS = {
   },
   ss_b1: {
     en: '"Damage dealt increases proportional to Max Health **instead of** Attack."',
-    jp: '「与えるダメージは攻撃力**ではなく**最大体力に比例して増加します。」',
+    jp: '「与えるダメージは攻撃力**ではなく**最大HPに比例して増加します。」',
     kr: '"주는 데미지는 공격력 **대신** 최대 체력에 비례하여 증가합니다."',
     zh: '"造成的伤害根据最大生命值**而非**攻击力增加。"',
     fr: '"Damage dealt increases proportional to Max Health **au lieu de** Attack."',
@@ -1742,7 +1742,7 @@ export const LABELS = {
   },
   ss_b2: {
     en: '"Damage dealt increases proportional to Max Health." (in addition to ATK)',
-    jp: '「与えるダメージは最大体力に比例して増加します。」（ATKに加えて）',
+    jp: '「与えるダメージは最大HPに比例して増加します。」（ATKに加えて）',
     kr: '"주는 데미지는 최대 체력에 비례하여 증가합니다." (ATK에 추가로)',
     zh: '"造成的伤害根据最大生命值增加。"（在ATK基础上）',
     fr: '"Les dégâts infligés augmentent proportionnellement aux PV max." (en plus de l\'ATK)',
@@ -1760,7 +1760,7 @@ export const LABELS = {
   // speedFormula (riche)
   sf_p1: {
     en: 'The base formula used to calculate speed in **Outerplane** is:',
-    jp: '**Outerplane**での速度計算の基本式：',
+    jp: '**Outerplane**でのスピード計算の基本式：',
     kr: '**Outerplane**에서 속도 계산의 기본 공식:',
     zh: '**Outerplane**速度计算基础公式：',
     fr: 'La formule de base pour calculer la SPD dans **Outerplane** est :',
@@ -1776,7 +1776,7 @@ export const LABELS = {
   },
   sf_base: {
     en: "**Base SPD:** The character's innate, unmodified speed.",
-    jp: '**基本SPD：** キャラクターの固有の未修正速度。',
+    jp: '**基本SPD：** キャラクターの固有の未修正スピード。',
     kr: '**기본 SPD:** 캐릭터의 고유 미수정 속도.',
     zh: '**基础SPD：** 角色固有的未修正速度。',
     fr: '**SPD de base :** SPD intrinsèque et non modifiée du personnage.',
@@ -1784,7 +1784,7 @@ export const LABELS = {
   },
   sf_gear: {
     en: '**Gear SPD:** Flat speed gained from equipped gear.',
-    jp: '**装備SPD：** 装備から得た固定速度。',
+    jp: '**装備SPD：** 装備から得た固定スピード。',
     kr: '**장비 SPD:** 장비에서 얻은 고정 속도.',
     zh: '**装备SPD：** 装备提供的固定速度。',
     fr: '**SPD de gear :** SPD flat obtenue depuis le gear équipé.',
@@ -1800,7 +1800,7 @@ export const LABELS = {
   },
   sf_set0: {
     en: '0 if no Speed set equipped',
-    jp: '速度セットなし = 0',
+    jp: 'スピードセットなし = 0',
     kr: '속도 세트 없음 = 0',
     zh: '无速度套装 = 0',
     fr: '0 si pas de Set Speed équipé',
@@ -1808,7 +1808,7 @@ export const LABELS = {
   },
   sf_set2: {
     en: '{V/speed-set-2p-upgraded-percent} with a 2-piece Speed set at T4 (no 2-piece bonus before T4)',
-    jp: '速度セット2セット（T4）= {V/speed-set-2p-upgraded-percent}（T4未満は2セット効果なし）',
+    jp: 'スピードセット2セット（T4）= {V/speed-set-2p-upgraded-percent}（T4未満は2セット効果なし）',
     kr: '속도 세트 2세트(T4) = {V/speed-set-2p-upgraded-percent} (T4 미만은 2세트 효과 없음)',
     zh: '速度套装2件套（T4）= {V/speed-set-2p-upgraded-percent}（T4以下无2件套效果）',
     fr: '{V/speed-set-2p-upgraded-percent} avec un Set Speed 2 pièces en T4 (pas de bonus 2 pièces avant T4)',
@@ -1816,7 +1816,7 @@ export const LABELS = {
   },
   sf_set4: {
     en: '{V/speed-set-4p-percent} with a 4-piece Speed set',
-    jp: '速度セット4セット = {V/speed-set-4p-percent}',
+    jp: 'スピードセット4セット = {V/speed-set-4p-percent}',
     kr: '속도 세트 4세트 = {V/speed-set-4p-percent}',
     zh: '速度套装4件套 = {V/speed-set-4p-percent}',
     fr: '{V/speed-set-4p-percent} avec un Set Speed 4 pièces',
@@ -1834,7 +1834,7 @@ export const LABELS = {
   },
   pf_formula: {
     en: "Priority = (SPD + Ally Speed transcend bonus) × (1 + own Buff %) × 100 / ((Top SPD + Top SPD team Ally Speed transcend bonus) × (1 + Top SPD unit's Buff %))",
-    jp: '行動ゲージ = (SPD + 味方速度超越ボーナス) × (1 + 自身のバフ%) × 100 / ((最高SPD + 最高SPDチーム味方速度超越ボーナス) × (1 + 最高SPDユニットのバフ%))',
+    jp: '行動ゲージ = (SPD + 味方スピード超越ボーナス) × (1 + 自身のバフ%) × 100 / ((最高SPD + 最高SPDチーム味方スピード超越ボーナス) × (1 + 最高SPDユニットのバフ%))',
     kr: '행동 게이지 = (SPD + 아군 속도 초월 보너스) × (1 + 자신의 버프%) × 100 / ((최고 SPD + 최고 SPD 팀 아군 속도 초월 보너스) × (1 + 최고 SPD 유닛의 버프%))',
     zh: '行动值 = (SPD + 友方速度超越加成) × (1 + 自身增益%) × 100 / ((最高SPD + 最高SPD队友方速度超越加成) × (1 + 最高SPD单位的增益%))',
     fr: "Priority = (SPD + Ally Speed transcend bonus) × (1 + Buff % de l'unité) × 100 / ((Top SPD + Top SPD team Ally Speed transcend bonus) × (1 + Buff % de l'unité Top SPD))",
@@ -1842,7 +1842,7 @@ export const LABELS = {
   },
   pf_spd: {
     en: '**SPD:** Total speed of the unit, as calculated above.',
-    jp: '**SPD：** 上記で計算されたユニットの総速度。',
+    jp: '**SPD：** 上記で計算されたユニットの総スピード。',
     kr: '**SPD:** 위에서 계산된 유닛의 총 속도.',
     zh: '**SPD：** 单位的总速度（如上计算）。',
     fr: "**SPD :** SPD totale de l'unité, calculée comme ci-dessus.",
@@ -1858,7 +1858,7 @@ export const LABELS = {
   },
   pf_transcend: {
     en: '**Ally Speed transcend bonus:** Speed from transcendence.',
-    jp: '**味方速度超越ボーナス：** 超越からの速度。',
+    jp: '**味方スピード超越ボーナス：** 超越からのスピード。',
     kr: '**아군 속도 초월 보너스:** 초월에서 얻은 속도.',
     zh: '**友方速度超越加成：** 从超越获得的速度。',
     fr: '**Bonus Ally Speed de transcendance :** SPD obtenue via la transcendance.',
@@ -1874,7 +1874,7 @@ export const LABELS = {
   },
   pf_buff0: {
     en: '0 if no buff speed',
-    jp: '速度バフなし = 0',
+    jp: 'スピードバフなし = 0',
     kr: '속도 버프 없음 = 0',
     zh: '无速度增益 = 0',
     fr: '0 si pas de buff SPD',
@@ -1882,7 +1882,7 @@ export const LABELS = {
   },
   pf_buff30: {
     en: '0.3 (30%) if buff speed',
-    jp: '速度バフ = 0.3 (30%)',
+    jp: 'スピードバフ = 0.3 (30%)',
     kr: '속도 버프 = 0.3 (30%)',
     zh: '速度增益 = 0.3 (30%)',
     fr: '0.3 (30%) avec un buff SPD',
@@ -1890,7 +1890,7 @@ export const LABELS = {
   },
   pf_buffm30: {
     en: '-0.3 (-30%) if malus speed',
-    jp: '速度デバフ = -0.3 (-30%)',
+    jp: 'スピードデバフ = -0.3 (-30%)',
     kr: '속도 디버프 = -0.3 (-30%)',
     zh: '速度减益 = -0.3 (-30%)',
     fr: '-0.3 (-30%) avec un malus SPD',
@@ -1900,7 +1900,7 @@ export const LABELS = {
   // maxSpeed (riche)
   ms_p1: {
     en: 'The maximum theoretical speed is:',
-    jp: '理論上の最大速度：',
+    jp: '理論上の最大スピード：',
     kr: '이론상 최대 속도:',
     zh: '理论最大速度：',
     fr: 'La SPD théorique maximale est :',
@@ -1908,7 +1908,7 @@ export const LABELS = {
   },
   ms_base: {
     en: '**Base speed:** 162 hit by {C/Ranger} at Lv. 120, fully evolved',
-    jp: '**基本速度：** {C/Ranger}の162（Lv.120、進化最大）',
+    jp: '**基本スピード：** {C/Ranger}の162（Lv.120、進化最大）',
     kr: '**기본 속도:** {C/Ranger}의 162 (Lv.120, 진화 최대)',
     zh: '**基础速度：** {C/Ranger}的162（Lv.120，进化全满）',
     fr: '**SPD de base :** 162 atteint par {C/Ranger} au Nv. 120, évolution au maximum',
@@ -1940,7 +1940,7 @@ export const LABELS = {
   },
   ms_transcend: {
     en: '**Ally Speed transcend bonus:** 30 ({P/Dianne} + {P/Mene} + {P/Demiurge Delta})',
-    jp: '**味方速度超越ボーナス：** 30（{P/Dianne} + {P/Mene} + {P/Demiurge Delta}）',
+    jp: '**味方スピード超越ボーナス：** 30（{P/Dianne} + {P/Mene} + {P/Demiurge Delta}）',
     kr: '**아군 속도 초월 보너스:** 30 ({P/Dianne} + {P/Mene} + {P/Demiurge Delta})',
     zh: '**友方速度超越加成：** 30（{P/Dianne} + {P/Mene} + {P/Demiurge Delta}）',
     fr: '**Bonus Ally Speed de transcendance :** 30 ({P/Dianne} + {P/Mene} + {P/Demiurge Delta})',
@@ -1948,7 +1948,7 @@ export const LABELS = {
   },
   ms_total: {
     en: 'Leading to a grand total of: **390** (507 including the speed buff)',
-    jp: '合計：**390**（速度バフ込みで507）',
+    jp: '合計：**390**（スピードバフ込みで507）',
     kr: '합계: **390** (속도 버프 포함 시 507)',
     zh: '总计：**390**（带速度增益时507）',
     fr: 'Pour un total de : **390** (507 avec le buff SPD inclus)',
@@ -1956,7 +1956,7 @@ export const LABELS = {
   },
   ms_ryu: {
     en: '{P/Ryu Lion} can go further with her 4 star transcend bonus: **400** (520 with speed buff)',
-    jp: '{P/Ryu Lion}は4つ星超越ボーナスでさらに上げられます：**400**（速度バフ込みで520）',
+    jp: '{P/Ryu Lion}は4つ星超越ボーナスでさらに上げられます：**400**（スピードバフ込みで520）',
     kr: '{P/Ryu Lion}은 4성 초월 보너스로 더 올릴 수 있습니다: **400** (속도 버프 포함 시 520)',
     zh: '{P/Ryu Lion}的4星超越加成可进一步提升：**400**（带速度增益时520）',
     fr: '{P/Ryu Lion} peut aller plus loin avec son bonus de transcendance 4 étoiles : **400** (520 avec le buff SPD)',
@@ -2128,7 +2128,7 @@ export const LABELS = {
   },
   df_rate_note: {
     en: 'where `base = 1.0` on non-crit, or `CHD/100` on crit. Includes awakening, EE, skill, and gear contributions.',
-    jp: 'ここで `base = 1.0`（非クリティカル）／`CHD/100`（クリティカル）。覚醒、EE、スキル、装備の寄与を含む。',
+    jp: 'ここで `base = 1.0`（非会心）／`CHD/100`（会心）。覚醒、EE、スキル、装備の寄与を含む。',
     kr: '여기서 `base = 1.0` (비치명) / `CHD/100` (치명). 각성, EE, 스킬, 장비의 기여 포함.',
     zh: '其中 `base = 1.0`（非暴击）/ `CHD/100`（暴击时）。包含觉醒、EE、技能和装备的贡献。',
     fr: "avec `base = 1.0` sur non-crit, ou `CHD/100` sur crit. Inclut les contributions d'awakening, EE, skill et gear.",
@@ -2152,7 +2152,7 @@ export const LABELS = {
   },
   df_missed: {
     en: '**Missed**: ×0.5 when the attack misses (no crit, no debuff applied), else ×1.00',
-    jp: '**ミス**：×0.5 攻撃がミスした時（クリティカルなし、デバフ付与なし）、それ以外は×1.00',
+    jp: '**ミス**：×0.5 攻撃がミスした時（会心なし、デバフ付与なし）、それ以外は×1.00',
     kr: '**미스**: ×0.5 공격이 미스한 경우(치명타 없음, 디버프 부여 없음), 그 외에는 ×1.00',
     zh: '**未命中**：×0.5 攻击未命中时（无暴击，不施加减益），否则×1.00',
     fr: "**Missed** : ×0.5 lorsque l'attaque rate (pas de crit, pas de debuff appliqué), sinon ×1.00",
@@ -2178,7 +2178,7 @@ export const LABELS = {
   // ── Atteindre 100% de crit (Basic Stats) ──
   crit100_title: {
     en: 'Reaching 100% Crit Chance',
-    jp: 'クリ率100%の達成',
+    jp: '会心率100%の達成',
     kr: '치명 확률 100% 달성',
     zh: '达成100%暴击率',
     fr: 'Atteindre 100% de CHC',
@@ -2186,7 +2186,7 @@ export const LABELS = {
   },
   crit100_intro: {
     en: 'Crit Chance is capped at 100% and stacks from many sources, so it is easy to cap. Here is where it comes from:',
-    jp: 'クリ率は100%が上限で多くのソースから累積するため、簡単に上限に達します。内訳は以下の通りです：',
+    jp: '会心率は100%が上限で多くのソースから累積するため、簡単に上限に達します。内訳は以下の通りです：',
     kr: '치명 확률은 100%가 상한이며 여러 소스에서 누적되므로 쉽게 상한에 도달합니다. 그 출처는 다음과 같습니다:',
     zh: '暴击率上限为100%，且可从多种来源叠加，因此很容易达到上限。其来源如下：',
     fr: "Le CHC est cap à 100% et se cumule depuis de nombreuses sources, donc facile à capper. Voici d'où il vient :",
@@ -2226,16 +2226,16 @@ export const LABELS = {
   },
   crit_gear: {
     en: '**6★ Gear substats:** the Crit Chance substat grows per level, up to +18% per piece at level 6 — across the 6 gear slots (excluding EE and Talisman), up to +108%.',
-    jp: '**6★装備サブオプション：** クリ率のサブオプションはレベルごとに増加し、レベル6で1部位最大+18% — 6つの装備スロット（EEとタリスマンを除く）で最大+108%。',
-    kr: '**6★ 장비 부옵션:** 치명 확률 부옵션은 레벨마다 증가하여 레벨 6에서 부위당 최대 +18% — 6개 장비 슬롯(EE와 탈리스만 제외)에서 최대 +108%.',
+    jp: '**6★装備サブオプション：** 会心率のサブオプションはレベルごとに増加し、レベル6で1部位最大+18% — 6つの装備スロット（EEとタリスマンを除く）で最大+108%。',
+    kr: '**6★ 장비 서브 옵션:** 치명 확률 서브 옵션은 레벨마다 증가하여 레벨 6에서 부위당 최대 +18% — 6개 장비 슬롯(EE와 탈리스만 제외)에서 최대 +108%.',
     zh: '**6★装备副属性：** 暴击率副属性随等级提升，等级6时每件最多+18%——6个装备槽（不含EE和护身符）最多+108%。',
     fr: "**Substats de gear 6★ :** la substat de CHC augmente par niveau, jusqu'à +18% par pièce au niveau 6 — sur les 6 slots de gear (hors EE et Talisman), jusqu'à +108%.",
     es: '**Sub-stats de gear 6★:** el sub-stat de Tasa CRIT crece por nivel, hasta +18% por pieza en nivel 6 — a través de los 6 slots de gear (excluyendo EE y Talismán), hasta +108%.',
   },
   crit_accessory: {
     en: '**Accessory main stat:** an accessory can carry Crit Chance as its main stat — 8% at 6★, up to +55.2% at +15 with max breakthrough. Not recommended in late game.',
-    jp: '**アクセサリーのメインオプション：** アクセサリーはメインオプションとしてクリ率を持てる — 6★で8%、最大突破の+15で最大+55.2%。ただし終盤は非推奨。',
-    kr: '**악세서리 주옵션:** 악세서리는 주옵션으로 치명 확률을 가질 수 있습니다 — 6★에서 8%, 최대 돌파의 +15에서 최대 +55.2%. 다만 후반부에는 비추천.',
+    jp: '**アクセサリーのメインオプション：** アクセサリーはメインオプションとして会心率を持てる — 6★で8%、最大突破の+15で最大+55.2%。ただし終盤は非推奨。',
+    kr: '**악세서리 메인 옵션:** 악세서리는 메인 옵션으로 치명 확률을 가질 수 있습니다 — 6★에서 8%, 최대 돌파의 +15에서 최대 +55.2%. 다만 후반부에는 비추천.',
     zh: '**饰品主属性：** 饰品可将暴击率作为主属性——6★时8%，满突破+15时最高+55.2%。但后期不推荐。',
     fr: "**Main stat d'accessoire :** un accessoire peut porter le CHC en stat principale — 8% au 6★, jusqu'à +55,2% au +15 avec la percée max. Déconseillé en late game.",
     es: '**Main stat de accesorio:** un accesorio puede llevar Tasa CRIT como main stat — 8% a 6★, hasta +55.2% en +15 con avance máximo. No recomendado en late game.',
@@ -2258,7 +2258,7 @@ export const LABELS = {
   },
   crit_buff: {
     en: '**Crit Chance buff:** in-combat Crit Chance buffs (from skills, e.g. supports) also count toward the cap during a fight.',
-    jp: '**クリ率バフ：** 戦闘中のクリ率バフ（スキル由来、例：サポーター）も戦闘中は上限に加算される。',
+    jp: '**会心率バフ：** 戦闘中の会心率バフ（スキル由来、例：サポーター）も戦闘中は上限に加算される。',
     kr: '**치명 확률 버프:** 전투 중 치명 확률 버프(스킬, 예: 서포터)도 전투 중에는 상한에 합산됩니다.',
     zh: '**暴击率增益：** 战斗中的暴击率增益（来自技能，如辅助）在战斗中同样计入上限。',
     fr: '**Buff de CHC :** les buffs de CHC en combat (via compétences, ex. supports) comptent aussi vers le cap pendant un combat.',
@@ -2267,7 +2267,7 @@ export const LABELS = {
   crit100_outro: {
     en: 'Because these stack well beyond 100%, a handful of 6★ gear substats plus your class and quirk already cap you — so any crit past 100% is wasted and should be reallocated to other stats.',
     jp: 'これらは100%を大きく超えて累積するため、いくつかの6★装備サブオプションにクラスとギフトを加えるだけで上限に達します。100%を超えたクリは無駄なので、他のステータスに回すべきです。',
-    kr: '이들은 100%를 크게 초과해 누적되므로, 몇 개의 6★ 장비 부옵션에 클래스와 기프트만 더해도 상한에 도달합니다. 100%를 넘는 치명타는 낭비이므로 다른 스탯에 재배분해야 합니다.',
+    kr: '이들은 100%를 크게 초과해 누적되므로, 몇 개의 6★ 장비 서브 옵션에 클래스와 기프트만 더해도 상한에 도달합니다. 100%를 넘는 치명타는 낭비이므로 다른 스탯에 재배분해야 합니다.',
     zh: '由于这些叠加远超100%，只需几条6★装备副属性加上职业与天赋就已封顶——超过100%的暴击都是浪费，应重新分配到其他属性。',
     fr: "Comme tout cela dépasse largement 100%, quelques substats de gear 6★ plus votre classe et votre quirk vous cappent déjà — tout crit au-delà de 100% est gâché et devrait être réalloué à d'autres stats.",
     es: 'Como estos se acumulan mucho más allá del 100%, un puñado de sub-stats de gear 6★ más tu clase y quirk ya te dan el tope — así que cualquier CRIT por encima de 100% se desperdicia y debería reasignarse a otros stats.',

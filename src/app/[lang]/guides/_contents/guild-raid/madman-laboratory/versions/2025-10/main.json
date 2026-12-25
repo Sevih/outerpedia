@@ -63,7 +63,7 @@
         {
           "p": {
             "en": "Speed Tuning : {P/Maxwell} > {P/Laine} > {P/Skadi} > {P/Alice}",
-            "jp": "速度調整 : {P/Maxwell} > {P/Laine} > {P/Skadi} > {P/Alice}",
+            "jp": "スピード調整 : {P/Maxwell} > {P/Laine} > {P/Skadi} > {P/Alice}",
             "kr": "속도 튜닝 : {P/Maxwell} > {P/Laine} > {P/Skadi} > {P/Alice}",
             "zh": "速度调整 : {P/Maxwell} > {P/Laine} > {P/Skadi} > {P/Alice}",
             "fr": "Réglage de vitesse : {P/Maxwell} > {P/Laine} > {P/Skadi} > {P/Alice}",
@@ -124,7 +124,7 @@
               "en": "{P/Laine} : Only S1 for getting priority",
               "jp": "{P/Laine} : 優先権獲得のためS1のみ",
               "kr": "{P/Laine} : 우선권 획득을 위해 S1만 사용",
-              "zh": "{P/Laine} : 只用S1获取优先权",
+              "zh": "{P/Laine} : 只用S1获取行动值",
               "fr": "{P/Laine} : uniquement S1 pour gagner de la priorité",
               "es": "{P/Laine}: Solo S1 para obtener prioridad"
             },
@@ -138,7 +138,7 @@
             },
             {
               "en": "{P/Alice} : Use S2 once to speed down the boss then use Skill Chain on the other break",
-              "jp": "{P/Alice} : S2を一度使ってボスの速度を下げ、他のブレイク時にチェーン攻撃",
+              "jp": "{P/Alice} : S2を一度使ってボスのスピードを下げ、他のブレイク時にチェーン攻撃",
               "kr": "{P/Alice} : S2를 한 번 사용해 보스 속도를 낮추고 다른 브레이크 시 체인 공격",
               "zh": "{P/Alice} : 使用一次S2降低Boss速度，然后在其他破坏时使用连锁攻击",
               "fr": "{P/Alice} : utilisez S2 une fois pour ralentir le Boss puis utilisez la Skill Chain sur l'autre break",

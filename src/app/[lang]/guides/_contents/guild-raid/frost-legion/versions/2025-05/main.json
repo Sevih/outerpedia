@@ -19,7 +19,7 @@
         {
           "p": {
             "en": "Speed tune : {P/Sterope} > {P/Maxwell} > {P/Demiurge Astei} > {P/Omega Nadja}",
-            "jp": "速度調整 : {P/Sterope} > {P/Maxwell} > {P/Demiurge Astei} > {P/Omega Nadja}",
+            "jp": "スピード調整 : {P/Sterope} > {P/Maxwell} > {P/Demiurge Astei} > {P/Omega Nadja}",
             "kr": "속도 튜닝 : {P/Sterope} > {P/Maxwell} > {P/Demiurge Astei} > {P/Omega Nadja}",
             "zh": "速度调整 : {P/Sterope} > {P/Maxwell} > {P/Demiurge Astei} > {P/Omega Nadja}",
             "fr": "Réglage de vitesse : {P/Sterope} > {P/Maxwell} > {P/Demiurge Astei} > {P/Omega Nadja}",
@@ -153,7 +153,7 @@
         {
           "p": {
             "en": "Speed tune : {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}",
-            "jp": "速度調整 : {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}",
+            "jp": "スピード調整 : {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}",
             "kr": "속도 튜닝 : {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}",
             "zh": "速度调整 : {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}",
             "fr": "Réglage de vitesse : {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}",
@@ -163,7 +163,7 @@
         {
           "p": {
             "en": "If you got {P/Ember} 5 star you want her with 20/30 more speed than {P/Vlada} in order to extend {D/BT_DOT_BURN} duration",
-            "jp": "{P/Ember}が5つ星の場合、{D/BT_DOT_BURN}の持続時間を延長するために{P/Vlada}より20/30速度を高くする",
+            "jp": "{P/Ember}が5つ星の場合、{D/BT_DOT_BURN}の持続時間を延長するために{P/Vlada}より20/30スピードを高くする",
             "kr": "{P/Ember}가 5성이면 {D/BT_DOT_BURN} 지속시간 연장을 위해 {P/Vlada}보다 20/30 빠르게",
             "zh": "如果{P/Ember}是5星，让她比{P/Vlada}快20/30速度以延长{D/BT_DOT_BURN}持续时间",
             "fr": "Si vous avez {P/Ember} 5 étoiles, vous voulez qu'elle ait 20/30 de vitesse de plus que {P/Vlada} afin de prolonger la durée de {D/BT_DOT_BURN}",
@@ -244,7 +244,7 @@
           "p": {
             "en": "You want : {AS/Revenge}, {I-T/Vanguard's Charm}, {I-W/Token of the Supreme Witch} weapon and an effectiveness Accessory",
             "jp": "必要装備：{AS/Revenge}、{I-T/Vanguard's Charm}、{I-W/Token of the Supreme Witch}武器、効果命中アクセサリー",
-            "kr": "필요 장비: {AS/Revenge}, {I-T/Vanguard's Charm}, {I-W/Token of the Supreme Witch} 무기, 효과적중 악세서리",
+            "kr": "필요 장비: {AS/Revenge}, {I-T/Vanguard's Charm}, {I-W/Token of the Supreme Witch} 무기, 효과 적중 악세서리",
             "zh": "需要装备：{AS/Revenge}、{I-T/Vanguard's Charm}、{I-W/Token of the Supreme Witch}武器、效果命中饰品",
             "fr": "Vous voulez : {AS/Revenge}, {I-T/Vanguard's Charm}, l'arme {I-W/Token of the Supreme Witch} et un accessoire d'efficacité",
             "es": "Quieres: {AS/Revenge}, {I-T/Vanguard's Charm}, arma {I-W/Token of the Supreme Witch} y un Accesorio de efectividad"
@@ -253,8 +253,8 @@
         {
           "p": {
             "en": "Stats needed : Eff > Atk > All and low speed (around 120-130)",
-            "jp": "必要ステータス：効果命中 > 攻撃力 > その他、低速度（120-130程度）",
-            "kr": "필요 스탯: 효과적중 > 공격력 > 기타, 낮은 속도(120-130 정도)",
+            "jp": "必要ステータス：効果命中 > 攻撃力 > その他、低スピード（120-130程度）",
+            "kr": "필요 스탯: 효과 적중 > 공격력 > 기타, 낮은 속도(120-130 정도)",
             "zh": "需要属性：效果命中 > 攻击力 > 其他，低速度（120-130左右）",
             "fr": "Stats nécessaires : Eff > Atk > Tout le reste et vitesse faible (environ 120-130)",
             "es": "Stats necesarias: Efectividad > Ataque > Todo y velocidad baja (alrededor de 120-130)"
