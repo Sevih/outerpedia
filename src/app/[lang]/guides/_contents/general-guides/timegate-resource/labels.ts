@@ -271,7 +271,7 @@ export const LABELS = {
     },
     'kates-workshop': {
       en: "Kate's Workshop",
-      jp: 'ケイトの工房',
+      jp: 'ケイトの鍛冶工房',
       kr: '케이트 공방',
       zh: '凯特工坊',
       fr: 'Atelier de Kate',

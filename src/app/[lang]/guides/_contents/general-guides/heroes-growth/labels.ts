@@ -40,7 +40,7 @@ export const LABELS = {
   tabAffinity: {
     en: 'Affinity',
     jp: '親密度',
-    kr: '친밀도',
+    kr: '애정도',
     zh: '亲密度',
     fr: 'Affinity',
     es: 'Afinidad',
@@ -255,7 +255,7 @@ export const LABELS = {
   affinityDesc: {
     en: "Increasing a hero's affinity level unlocks their Exclusive Equipment at level {V/ee-affinity-level}. You can give them any gift, but each hero has their preferred ones (check gift preference in Hero → Affinity Level, top-left box). {V/affinity-points-ee-unlock} total affinity points are needed for level {V/ee-affinity-level}.",
     jp: 'ヒーローの親密度レベルを上げると、レベル{V/ee-affinity-level}で専用装備が解放されます。どのギフトでも渡せますが、各ヒーローには好みのギフトがあります（ヒーロー → 親密度レベルの左上ボックスで確認）。レベル{V/ee-affinity-level}には合計{V/affinity-points-ee-unlock}親密度ポイントが必要です。',
-    kr: '영웅의 친밀도 레벨을 올리면 레벨 {V/ee-affinity-level}에서 전용장비가 해금됩니다. 어떤 선물이든 줄 수 있지만, 각 영웅에게는 선호하는 선물이 있습니다(영웅 → 친밀도 레벨 왼쪽 상단 박스에서 확인). 레벨 {V/ee-affinity-level}에는 총 {V/affinity-points-ee-unlock} 친밀도 포인트가 필요합니다.',
+    kr: '영웅의 애정도 레벨을 올리면 레벨 {V/ee-affinity-level}에서 전용장비가 해금됩니다. 어떤 선물이든 줄 수 있지만, 각 영웅에게는 선호하는 선물이 있습니다(영웅 → 애정도 레벨 왼쪽 상단 박스에서 확인). 레벨 {V/ee-affinity-level}에는 총 {V/affinity-points-ee-unlock} 애정도 포인트가 필요합니다.',
     zh: '提升英雄的亲密度等级可以在{V/ee-affinity-level}级时解锁其专属装备。你可以送给他们任何礼物，但每个英雄都有偏好的礼物（在英雄 → 亲密度等级左上角框中查看）。达到{V/ee-affinity-level}级需要总共{V/affinity-points-ee-unlock}亲密度点数。',
     fr: "Augmenter l'Affinity d'un Héros débloque son Équipement exclusif au niveau {V/ee-affinity-level}. Vous pouvez lui offrir n'importe quel cadeau, mais chaque Héros a ses préférences (à vérifier dans Hero → Affinity Level, box en haut à gauche). {V/affinity-points-ee-unlock} points d'Affinity au total sont nécessaires pour le niveau {V/ee-affinity-level}.",
     es: 'Aumentar el nivel de afinidad de un héroe desbloquea su Equipo exclusivo en el nivel {V/ee-affinity-level}. Puedes darle cualquier regalo, pero cada héroe tiene sus preferidos (revisa la preferencia de regalos en Héroe → Nivel de Afinidad, casilla superior izquierda). Se necesitan {V/affinity-points-ee-unlock} puntos de afinidad en total para el nivel {V/ee-affinity-level}.',
@@ -264,7 +264,7 @@ export const LABELS = {
   affinityMaxItem: {
     en: 'raises affinity to level {V/ee-affinity-level} at once (event/cash shop only).',
     jp: '親密度を一度にレベル{V/ee-affinity-level}まで上げます（イベント/課金ショップ限定）。',
-    kr: '친밀도를 한 번에 레벨 {V/ee-affinity-level}까지 올립니다(이벤트/유료 상점 전용).',
+    kr: '애정도를 한 번에 레벨 {V/ee-affinity-level}까지 올립니다(이벤트/유료 상점 전용).',
     zh: '一次性将亲密度提升至{V/ee-affinity-level}级（仅限活动/付费商店）。',
     fr: "monte l'Affinity au niveau {V/ee-affinity-level} d'un coup (event/cash shop uniquement).",
     es: 'sube la afinidad al nivel {V/ee-affinity-level} de una vez (solo evento/tienda de pago).',
@@ -272,7 +272,7 @@ export const LABELS = {
   affinityExpansionTitle: {
     en: 'Affinity Level Expansion',
     jp: '親密度レベル拡張',
-    kr: '친밀도 레벨 확장',
+    kr: '애정도 레벨 확장',
     zh: '亲密度等级扩展',
     fr: "Extension du niveau d'Affinity",
     es: 'Expansión del Nivel de Afinidad',
@@ -280,7 +280,7 @@ export const LABELS = {
   affinityExpansionDesc: {
     en: 'The maximum Affinity Level is {V/affinity-max-level}. Reaching certain levels grants additional milestone rewards:',
     jp: '親密度レベルの上限は{V/affinity-max-level}です。特定のレベルに到達すると追加の達成報酬が得られます：',
-    kr: '친밀도 레벨 상한은 {V/affinity-max-level}입니다. 특정 레벨에 도달하면 추가 달성 보상을 받습니다:',
+    kr: '애정도 레벨 상한은 {V/affinity-max-level}입니다. 특정 레벨에 도달하면 추가 달성 보상을 받습니다:',
     zh: '亲密度等级上限为{V/affinity-max-level}。达到特定等级可获得额外的里程碑奖励：',
     fr: "Le niveau maximum d'Affinity est de {V/affinity-max-level}. Atteindre certains niveaux octroie des récompenses de palier supplémentaires :",
     es: 'El Nivel de Afinidad máximo es {V/affinity-max-level}. Alcanzar ciertos niveles otorga recompensas adicionales por hito:',
@@ -315,7 +315,7 @@ export const LABELS = {
   bondChatIntro: {
     en: 'The Bond and Chat features are available on the Affinity screen of 3★ heroes. They are not available for collab limited heroes, nor for 2★ and 1★ heroes.',
     jp: 'ボンドとチャット機能は3★ヒーローの親密度画面で利用できます。コラボ限定ヒーロー、および2★・1★ヒーローには適用されません。',
-    kr: '유대와 채팅 기능은 3★ 영웅의 친밀도 화면에서 사용할 수 있습니다. 콜라보 한정 영웅과 2★, 1★ 영웅에는 적용되지 않습니다.',
+    kr: '유대와 채팅 기능은 3★ 영웅의 애정도 화면에서 사용할 수 있습니다. 콜라보 한정 영웅과 2★, 1★ 영웅에는 적용되지 않습니다.',
     zh: '羁绊和聊天功能可在3★英雄的亲密度界面使用。不适用于联动限定英雄以及2★和1★英雄。',
     fr: "Les fonctionnalités Bond et Chat sont disponibles sur l'écran Affinity des Héros 3★. Elles ne sont pas disponibles pour les Héros collab limited, ni pour les Héros 2★ et 1★.",
     es: 'Las funciones de Vínculo y Chat están disponibles en la pantalla de Afinidad de los héroes 3★. No están disponibles para héroes limitados de colaboración, ni para héroes de 2★ y 1★.',
@@ -323,7 +323,7 @@ export const LABELS = {
   bondDesc: {
     en: 'lets you inject one Gift per day into a hero of your choice, boosting that hero’s stats for 1 day — until the daily reset (00:00 UTC). When a hero’s Affinity Level reaches 5 and 10, additional touchable areas unlock. Compatible heroes are added progressively.',
     jp: 'は1日1回、好きなヒーローにGiftを注入でき、そのヒーローのステータスを1日間（リセットの00:00 UTCまで）強化します。ヒーローの親密度レベルが5と10に達すると、追加のタッチ可能エリアが解放されます。対応ヒーローは順次追加されます。',
-    kr: '는 하루에 한 번 원하는 영웅에게 Gift를 주입하여 해당 영웅의 스탯을 1일간(일일 초기화 00:00 UTC까지) 강화할 수 있습니다. 영웅의 친밀도 레벨이 5와 10에 도달하면 추가 터치 가능 영역이 해금됩니다. 호환 영웅은 순차적으로 추가됩니다.',
+    kr: '는 하루에 한 번 원하는 영웅에게 Gift를 주입하여 해당 영웅의 스탯을 1일간(일일 초기화 00:00 UTC까지) 강화할 수 있습니다. 영웅의 애정도 레벨이 5와 10에 도달하면 추가 터치 가능 영역이 해금됩니다. 호환 영웅은 순차적으로 추가됩니다.',
     zh: '可让你每天向所选英雄注入一次Gift，使该英雄的属性提升1天——直到每日重置（00:00 UTC）。当英雄的亲密度等级达到5和10时，会解锁额外的可触摸区域。兼容英雄将逐步追加。',
     fr: "permet d'injecter un Gift par jour dans le Héros de votre choix, ce qui augmente ses stats pendant 1 jour — jusqu'au reset quotidien (00:00 UTC). Quand l'Affinity d'un Héros atteint les niveaux 5 et 10, des zones tactiles supplémentaires se débloquent. Les Héros compatibles sont ajoutés progressivement.",
     es: 'te permite inyectar un Regalo por día a un héroe de tu elección, potenciando las estadísticas de ese héroe durante 1 día, hasta el reinicio diario (00:00 UTC). Cuando el Nivel de Afinidad de un héroe alcanza 5 y 10, se desbloquean áreas táctiles adicionales. Los héroes compatibles se añaden progresivamente.',
@@ -331,7 +331,7 @@ export const LABELS = {
   chatDesc: {
     en: 'lets you chat with a hero once per day, for up to 5 different heroes per day. Depending on the dialogue option you choose, the hero’s Affinity increases.',
     jp: 'は1日1回ヒーローとチャットできる機能で、1日に最大5体の異なるヒーローとチャットできます。選択した会話の選択肢によって、ヒーローの親密度が上昇します。',
-    kr: '는 하루에 한 번 영웅과 채팅하는 기능으로, 하루에 최대 5명의 다른 영웅과 채팅할 수 있습니다. 선택한 대화 선택지에 따라 영웅의 친밀도가 상승합니다.',
+    kr: '는 하루에 한 번 영웅과 채팅하는 기능으로, 하루에 최대 5명의 다른 영웅과 채팅할 수 있습니다. 선택한 대화 선택지에 따라 영웅의 애정도가 상승합니다.',
     zh: '可与英雄聊天，每天一次，每天最多可与5名不同英雄聊天。根据所选的对话选项，英雄的亲密度会提升。',
     fr: "permet de discuter avec un Héros une fois par jour, pour 5 Héros différents au maximum par jour. Selon l'option de dialogue choisie, l'Affinity du Héros augmente.",
     es: 'te permite charlar con un héroe una vez al día, hasta con 5 héroes diferentes por día. Según la opción de diálogo que elijas, la Afinidad del héroe aumenta.',
@@ -340,9 +340,9 @@ export const LABELS = {
   // ---- Skill Upgrade
   skillUpgradeDesc1: {
     en: 'Each hero has 3 basic skills and 1 chain passive. Each can be upgraded 4 times for bonus effects. Upgrading is done in Hero → Skills using Skill Manuals found in events, shops, rewards, and Ark Raid.',
-    jp: '各ヒーローには3つの基本スキルと1つのチェーンパッシブがあります。それぞれ4回強化でき、ボーナス効果が得られます。強化はヒーロー → スキルで、イベント、ショップ、報酬、アークレイドで入手できるスキル教本を使用して行います。',
-    kr: '각 영웅에게는 3개의 기본 스킬과 1개의 체인 패시브가 있습니다. 각각 4번 강화하여 보너스 효과를 얻을 수 있습니다. 강화는 영웅 → 스킬에서 이벤트, 상점, 보상, 아크 레이드에서 얻은 스킬 교본을 사용하여 수행합니다.',
-    zh: '每个英雄有3个基础技能和1个连携被动。每个都可以升级4次以获得加成效果。升级在英雄 → 技能中进行，使用从活动、商店、奖励和方舟突袭中获得的技能教材。',
+    jp: '各ヒーローには3つの基本スキルと1つのチェーンパッシブがあります。それぞれ4回強化でき、ボーナス効果が得られます。強化はヒーロー → スキルで、イベント、ショップ、報酬、アーク強襲で入手できるスキル教本を使用して行います。',
+    kr: '각 영웅에게는 3개의 기본 스킬과 1개의 체인 패시브가 있습니다. 각각 4번 강화하여 보너스 효과를 얻을 수 있습니다. 강화는 영웅 → 스킬에서 이벤트, 상점, 보상, 방주 습격에서 얻은 스킬 교본을 사용하여 수행합니다.',
+    zh: '每个英雄有3个基础技能和1个连携被动。每个都可以升级4次以获得加成效果。升级在英雄 → 技能中进行，使用从活动、商店、奖励和方舟强袭中获得的技能教材。',
     fr: "Chaque Héros a 3 skills de base et 1 Chain Passive. Chacun peut être upgrade 4 fois pour des effets bonus. L'upgrade se fait dans Hero → Skills avec des Skill Manuals obtenus via events, shops, rewards et Ark Raid.",
     es: 'Cada héroe tiene 3 skills básicas y 1 pasiva de cadena. Cada una puede mejorarse 4 veces para obtener efectos adicionales. La mejora se realiza en Héroe → Skills usando manuales de habilidad obtenidos en eventos, tiendas, recompensas y Ark Raid.',
   },
@@ -391,7 +391,7 @@ export const LABELS = {
   eeDesc: {
     en: 'EE is unlocked via Affinity and grants a passive stat, a condition-based AP gain, a passive skill, and gem slots. It is enhanced with:',
     jp: 'EEは親密度で解放され、パッシブステータス、条件ベースのAP獲得、パッシブスキル、ジェムスロットを付与します。以下で強化します：',
-    kr: 'EE는 친밀도로 해금되며 패시브 스탯, 조건 기반 AP 획득, 패시브 스킬, 보석 슬롯을 부여합니다. 다음으로 강화합니다:',
+    kr: 'EE는 애정도로 해금되며 패시브 스탯, 조건 기반 AP 획득, 패시브 스킬, 보석 슬롯을 부여합니다. 다음으로 강화합니다:',
     zh: 'EE通过亲密度解锁，提供被动属性、条件触发的AP获取、被动技能和宝石槽。使用以下材料强化：',
     fr: "L'EE se débloque via l'Affinity et octroie une stat passive, un gain d'AP conditionnel, un passive skill et des slots de gems. Il s'enhance avec :",
     es: 'El EE se desbloquea mediante Afinidad y otorga una estadística pasiva, ganancia de AP condicional, una skill pasiva y espacios para gemas. Se mejora con:',

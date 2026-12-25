@@ -543,7 +543,7 @@ export const VARIABLE_ITEMS: Record<string, LocalizedText> = {
     en: 'New Side Stories every new character (non-premium/limited)',
     jp: '新キャラクターごとの新しい外伝（プレミアム/限定除く）',
     kr: '새 캐릭터마다 새 외전 (프리미엄/한정 제외)',
-    zh: '每个新角色的新外传（精选/限定除外）',
+    zh: '每个新角色的新外传（创世之神/限定除外）',
     fr: 'Nouvelles histoires annexes pour chaque nouveau personnage (hors Premium/Limited)',
     es: 'Nuevas Historias Extra con cada nuevo personaje (no premium/limitado)',
   },

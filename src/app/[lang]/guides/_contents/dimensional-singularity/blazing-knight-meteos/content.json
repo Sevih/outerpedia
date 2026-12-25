@@ -113,9 +113,9 @@
       "items": [
         {
           "en": "{P/Gnosis Dahlia} solo-carries with Hubris's Dominion for the damage limit. 6★ is strongly recommended; 5★ works by resetting her S3 cooldown but costs many turns and may run out of AP.",
-          "jp": "{P/Gnosis Dahlia}がHubrisのドミニオンによるダメージ制限で単騎キャリーする。6★を強く推奨。5★でもS3スキルターンをリセットすれば機能するが多くのターンを要し、APが枯渇する可能性がある。",
-          "kr": "{P/Gnosis Dahlia}가 Hubris's Dominion의 피해 제한으로 단독 캐리합니다. 6★를 강력히 권장하며, 5★도 S3 쿨타임 초기화로 가능하지만 많은 턴이 필요하고 AP가 부족할 수 있습니다.",
-          "zh": "{P/Gnosis Dahlia}凭借Hubris's Dominion的伤害上限单核通关。强烈推荐6★；5★可通过重置S3冷却运作，但需消耗大量回合且可能耗尽AP。",
+          "jp": "{P/Gnosis Dahlia}が傲慢の領域によるダメージ制限で単騎キャリーする。6★を強く推奨。5★でもS3スキルターンをリセットすれば機能するが多くのターンを要し、APが枯渇する可能性がある。",
+          "kr": "{P/Gnosis Dahlia}가 오만의 영역의 피해 제한으로 단독 캐리합니다. 6★를 강력히 권장하며, 5★도 S3 쿨타임 초기화로 가능하지만 많은 턴이 필요하고 AP가 부족할 수 있습니다.",
+          "zh": "{P/Gnosis Dahlia}凭借傲慢领域的伤害上限单核通关。强烈推荐6★；5★可通过重置S3冷却运作，但需消耗大量回合且可能耗尽AP。",
           "fr": "{P/Gnosis Dahlia} porte l'équipe en solo grâce au plafond de dégâts de Hubris's Dominion. 6★ fortement recommandé ; 5★ fonctionne en réinitialisant le cooldown de son S3 mais coûte beaucoup de tours et risque la panne d'AP.",
           "es": "{P/Gnosis Dahlia} carga en solitario con Hubris's Dominion para el límite de daño. Se recomienda encarecidamente 6★; 5★ funciona reiniciando el cooldown de su S3, pero consume muchos turnos y puede quedarse sin AP."
         },
@@ -318,9 +318,9 @@
           "characters": ["Gnosis Dahlia"],
           "reason": {
             "en": "Solo carry — Hubris's Dominion provides the damage limit. 6★ highly recommended; 5★ can work by resetting her S3 cooldown.",
-            "jp": "単騎キャリー — Hubrisのドミニオンによるダメージ制限。6★を強く推奨。5★でもS3スキルターンをリセットすれば機能する。",
-            "kr": "단독 캐리 — Hubris's Dominion의 피해 제한. 6★를 강력히 권장하며, 5★도 S3 쿨타임 초기화로 가능합니다.",
-            "zh": "单核主C — Hubris's Dominion提供伤害上限。强烈推荐6★；5★可通过重置S3冷却运作。",
+            "jp": "単騎キャリー — 傲慢の領域によるダメージ制限。6★を強く推奨。5★でもS3スキルターンをリセットすれば機能する。",
+            "kr": "단독 캐리 — 오만의 영역의 피해 제한. 6★를 강력히 권장하며, 5★도 S3 쿨타임 초기화로 가능합니다.",
+            "zh": "单核主C — 傲慢领域提供伤害上限。强烈推荐6★；5★可通过重置S3冷却运作。",
             "fr": "Carry solo — Hubris's Dominion fournit le plafond de dégâts. 6★ fortement recommandé ; 5★ possible en réinitialisant le cooldown du S3.",
             "es": "Carga en solitario — Hubris's Dominion aporta el límite de daño. Se recomienda encarecidamente 6★; 5★ puede funcionar reiniciando el cooldown de su S3."
           }

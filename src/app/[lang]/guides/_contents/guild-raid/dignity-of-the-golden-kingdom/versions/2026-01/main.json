@@ -87,9 +87,9 @@
         {
           "p": {
             "en": "Best sacrifice options: {P/Liselotte} (+10 spd, dmg reduction with shields, {I-A/Starlight Road}), {P/Omega Nadja} (dmg reduction with shields, turn 1 irregular infection for dmg debuff, {I-A/Charmer's Golden Chalice}). {P/Ritri} and {P/Demiurge Drakhan} are good alternatives.",
-            "jp": "おすすめ犠牲キャラ：{P/Liselotte}（+10スピード、シールドでダメージ軽減、{I-A/Starlight Road}）、{P/Omega Nadja}（シールドでダメージ軽減、1ターン目にイレギュラーインフェクションでダメージデバフ、{I-A/Charmer's Golden Chalice}）。{P/Ritri}と{P/Demiurge Drakhan}も良い選択肢。",
-            "kr": "추천 희생 캐릭터: {P/Liselotte}(+10 속도, 실드로 피해 감소, {I-A/Starlight Road}), {P/Omega Nadja}(실드로 피해 감소, 1턴 이레귤러 인펙션으로 피해 디버프, {I-A/Charmer's Golden Chalice}). {P/Ritri}와 {P/Demiurge Drakhan}도 좋은 대안.",
-            "zh": "推荐牺牲角色：{P/Liselotte}（+10速度，护盾减伤，{I-A/Starlight Road}），{P/Omega Nadja}（护盾减伤，第1回合异常感染伤害减益，{I-A/Charmer's Golden Chalice}）。{P/Ritri}和{P/Demiurge Drakhan}也是不错的选择。",
+            "jp": "おすすめ犠牲キャラ：{P/Liselotte}（+10スピード、シールドでダメージ軽減、{I-A/Starlight Road}）、{P/Omega Nadja}（シールドでダメージ軽減、1ターン目にイレギュラー感染症でダメージデバフ、{I-A/Charmer's Golden Chalice}）。{P/Ritri}と{P/Demiurge Drakhan}も良い選択肢。",
+            "kr": "추천 희생 캐릭터: {P/Liselotte}(+10 속도, 실드로 피해 감소, {I-A/Starlight Road}), {P/Omega Nadja}(실드로 피해 감소, 1턴 이레귤러 감염증으로 피해 디버프, {I-A/Charmer's Golden Chalice}). {P/Ritri}와 {P/Demiurge Drakhan}도 좋은 대안.",
+            "zh": "推荐牺牲角色：{P/Liselotte}（+10速度，护盾减伤，{I-A/Starlight Road}），{P/Omega Nadja}（护盾减伤，第1回合异型怪感染症伤害减益，{I-A/Charmer's Golden Chalice}）。{P/Ritri}和{P/Demiurge Drakhan}也是不错的选择。",
             "fr": "Meilleures options de sacrifice : {P/Liselotte} (+10 spd, réduction de dégâts avec boucliers, {I-A/Starlight Road}), {P/Omega Nadja} (réduction de dégâts avec boucliers, irregular infection au tour 1 pour un debuff de dégâts, {I-A/Charmer's Golden Chalice}). {P/Ritri} et {P/Demiurge Drakhan} sont de bonnes alternatives.",
             "es": "Mejores opciones de sacrificio: {P/Liselotte} (+10 spd, reducción de daño con escudos, {I-A/Starlight Road}), {P/Omega Nadja} (reducción de daño con escudos, infección irregular en el turno 1 para debuff de daño, {I-A/Charmer's Golden Chalice}). {P/Ritri} y {P/Demiurge Drakhan} son buenas alternativas."
           }
