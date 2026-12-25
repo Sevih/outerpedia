@@ -216,6 +216,7 @@ describe.skipIf(!heroes)('contrat émis contre le calculateur du site', () => {
           .filter((b) => b.target?.boss === undefined || b.target.boss === boss)
           .reduce((s, b) => s + b.value, 0);
       for (const s of report.slots) {
+        if (s.slot === 'DA') continue; // Dual Attack : hors du contrat solver
         const key = (s.burst ? `B${s.burst}` : s.slot) as keyof SolverDots;
         const live = (h.dots?.[key] ?? []).filter(
           (d) =>

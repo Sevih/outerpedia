@@ -19,7 +19,7 @@ import type { DamageBranch } from '@/lib/damage/harness';
 import type { Lang } from '@/lib/i18n/config';
 import type { DcChar, DcEffectRef, DcSkillRow, Props } from './contracts';
 import { DEFAULT_TOLERANCE } from './stores';
-import { EffectRefTag, Eyebrow, vars } from './ui';
+import { EffectRefTag, Eyebrow, slotLabel, vars } from './ui';
 import { SkillIconTip } from './SkillTip';
 
 /**
@@ -59,6 +59,10 @@ export function mergeByBurst<T>(
   });
 }
 
+/** Rang d'une étiquette de skill : S1, S2, S3, puis le Dual Attack. */
+const slotRank = (label: string): number =>
+  label.startsWith('DA') ? 9 : Number(label.slice(1, 2)) || 0;
+
 /**
  * Skills qui posent chaque ligne DoT DISTINCTE (clé `dotKey`) : « S2 », « S2 ·
  * Burst » (rangés avec leur skill, comme `mergeByBurst`), triés par slot. Une pose sous condition (case « la cible porte … ») ajoute son skill à
@@ -85,11 +89,12 @@ export function dotSources(
     out.set(item.key, [...(out.get(item.key) ?? []), label]);
   }
   // Le rapport range les états Burst après S3 : on retrie par slot (R-284),
-  // « S1 · Burst, S2, S3 » ; tri stable, la base avant ses Bursts.
+  // « S1 · Burst, S2, S3 », le Dual Attack en dernier ; tri stable, la base
+  // avant ses Bursts.
   for (const [k, v] of out)
     out.set(
       k,
-      [...v].sort((a, b) => a.slice(0, 2).localeCompare(b.slice(0, 2))),
+      [...v].sort((a, b) => slotRank(a) - slotRank(b)),
     );
   return out;
 }
@@ -225,7 +230,7 @@ export function ResultTable({
                   <Fragment key={`${sk.slot}:${sr?.burst ?? `p${ri}`}`}>
                     <div
                       className="bg-surface-raised/80 flex items-center gap-2 px-3 py-1.5"
-                      title={sk.name}
+                      title={sk.slot === 'DA' ? L.skills.dualAttack : sk.name}
                     >
                       {/* La ligne Bn cumule les descs B1..Bn (en jeu le
                               burst n inclut les effets des paliers précédents) ;
@@ -251,7 +256,7 @@ export function ResultTable({
                         )}
                       </SkillIconTip>
                       <span className="text-content-subtle text-2xs font-mono font-bold">
-                        {sk.slot}
+                        {slotLabel(sk.slot, L)}
                         {sr?.burst !== undefined && <span className="text-warn"> B{sr.burst}</span>}
                       </span>
                     </div>
@@ -427,7 +432,7 @@ export function ResultTable({
                           className="flex flex-wrap items-center gap-1.5 text-xs"
                         >
                           <span className="text-content-subtle font-mono">
-                            {(sources.get(dotKey(d)) ?? []).join(', ')}
+                            {(sources.get(dotKey(d)) ?? []).map((s) => slotLabel(s, L)).join(', ')}
                           </span>
                           {ref ? (
                             <EffectRefTag r={ref} />
@@ -568,7 +573,7 @@ export function ResultTable({
                         key={`${slot}:${h.buffId}:${hi}`}
                         className="flex flex-wrap items-center gap-1.5 text-xs"
                       >
-                        <span className="text-content-subtle font-mono">{slot}</span>
+                        <span className="text-content-subtle font-mono">{slotLabel(slot, L)}</span>
                         {ref ? (
                           <EffectRefTag r={ref} />
                         ) : (
@@ -622,7 +627,9 @@ export function ResultTable({
                           key={`${slot}:${d.buffId}:${di}`}
                           className="flex flex-wrap items-center gap-1.5 text-xs"
                         >
-                          <span className="text-content-subtle font-mono">{slot}</span>
+                          <span className="text-content-subtle font-mono">
+                            {slotLabel(slot, L)}
+                          </span>
                           {det && <EffectRefTag r={det} />}
                           {ref ? (
                             <EffectRefTag r={ref} />

@@ -341,7 +341,7 @@ export function buildInputsFromZ(
   let attacker: AttackerBuildInput | undefined;
   if (st.a) {
     const skillLevels: AttackerBuildInput['skillLevels'] = {};
-    for (const slot of ['S1', 'S2', 'S3'] as const) {
+    for (const slot of ['S1', 'S2', 'S3', 'DA'] as const) {
       const v = st.k?.[slot];
       if (typeof v === 'number') skillLevels[slot] = v;
     }
@@ -547,7 +547,7 @@ export function buildInputsFromZ(
 // ── Aplat du rapport (capture et rejeu parlent LA même clé) ─────────────────
 
 export interface ObservedLine {
-  /** `S1`/`S2`/`S3`, burst en suffixe (`S2b1`), état non-base en `#chaîne` ;
+  /** `S1`/`S2`/`S3`/`DA` (Dual Attack), burst en suffixe (`S2b1`), état non-base en `#chaîne` ;
    *  DoT en `dot:<buffId>` (le tick § 11, branche `normal` par convention). */
   slot: string;
   branch: DamageBranch;

@@ -23,7 +23,7 @@
  * Décisions produit (Sevih, 26/07/2026) :
  *   - stats SAISIES depuis la fiche du jeu → l'UI ne montre que ce que la fiche
  *     ne porte pas (sets de combat, arme/accessoire, EE, Rogue's Charm, quirks) ;
- *   - niveaux de skill INDÉPENDANTS (S1/S2/S3, chain+dual partagés) ;
+ *   - niveaux de skill INDÉPENDANTS (S1/S2/S3, Dual Attack par Chain Passive) ;
  *   - quirks de COMPTE : réglage persistant (localStorage) sur les arbres réels ;
  *   - 4 unités max sur le terrain (attaquant + 3 alliés, cibles 1–4).
  */
@@ -101,6 +101,7 @@ import {
   MonsterPortrait,
   SELECT_CLASS,
   SkillTag,
+  slotLabel,
   Stepper,
   TranscendSlider,
   vars,
@@ -726,6 +727,7 @@ export function DamageCalculatorBrowser({
     SKT_FIRST: 'S1',
     SKT_SECOND: 'S2',
     SKT_ULTIMATE: 'S3',
+    SKT_BACKUP_GROUND: 'DA',
   };
   const kitBurstSlot = kit.find((r) => r.burstIds?.length)?.slot;
   const slotOfCaller = (c: string): string | undefined =>
@@ -1262,9 +1264,9 @@ export function DamageCalculatorBrowser({
 
             {attacker && (
               <Card title={L.skills.title}>
-                {/* Niveaux de skill indépendants (chain/dual hors périmètre),
+                {/* Niveaux de skill indépendants (Dual Attack = Chain Passive),
                   en COLONNES : slot / icône / tag / niveau, côte à côte. */}
-                <div className="grid grid-cols-3 gap-1.5">
+                <div className="grid grid-cols-4 gap-1.5">
                   {kit.map((row) => (
                     <div
                       key={row.slot}
@@ -1272,7 +1274,7 @@ export function DamageCalculatorBrowser({
                       title={row.name}
                     >
                       <span className="text-content-subtle text-2xs font-mono font-bold">
-                        {row.slot}
+                        {slotLabel(row.slot, L)}
                       </span>
                       {/* Icône décorative (le nom est le title du puits et
                         l'en-tête du popover) — alt vide, règle CONVENTIONS. */}
@@ -1297,7 +1299,7 @@ export function DamageCalculatorBrowser({
                         min={1}
                         max={row.maxLevel}
                         onChange={(v) => setSkillLvls((s) => ({ ...s, [row.slot]: v }))}
-                        format={(v) => `Lv ${v}`}
+                        format={(v) => `${v}`}
                       />
                     </div>
                   ))}
@@ -2152,7 +2154,7 @@ export function DamageCalculatorBrowser({
                                 </span>
                                 {m.slot && (
                                   <span className="text-content-subtle font-mono text-[9px]">
-                                    {m.slot}
+                                    {slotLabel(m.slot, L)}
                                   </span>
                                 )}
                               </span>
@@ -2262,7 +2264,7 @@ export function DamageCalculatorBrowser({
                               {m.name}
                               {m.slot && (
                                 <span className="text-content-subtle font-mono text-[9px]">
-                                  {m.slot}
+                                  {slotLabel(m.slot, L)}
                                 </span>
                               )}
                               <span className="text-content-subtle text-2xs flex items-center gap-1">

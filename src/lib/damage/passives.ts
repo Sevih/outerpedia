@@ -93,7 +93,7 @@
 
 import { isDebuffType, STAT_ENHANCE_TYPES, type ActiveBuff } from './aggregate';
 import { getElementSuperiority } from './formula';
-import { Element, ElementSuperiority, TARGET_OWN_STATS } from './types';
+import { Element, ElementSuperiority, TARGET_OWN_STATS, REPORT_SKILL_TYPES } from './types';
 import type { DamageBuffsData, DamageTargetsData } from './inputs';
 
 /** Un buff passif STATIQUE du boss, classé et prêt à évaluer. */
@@ -353,9 +353,6 @@ const SKILL_CONDITIONS: Record<string, 'S123' | 'ALL' | 'SINGLE'> = {
   TARGET_SKILL_RANGE_SINGLE: 'SINGLE',
 };
 const S123 = ['SKT_FIRST', 'SKT_SECOND', 'SKT_ULTIMATE'];
-/** Skills que le rapport aligne : un buff réservé à d'autres (Chain, Dual
- *  Attack) ne pèse sur aucune ligne. */
-const REPORT_SKILLS = new Set([...S123, 'SKT_BURST_1', 'SKT_BURST_2', 'SKT_BURST_3']);
 
 /** `<OWNER|TARGET>_TEAM_<ELEMENT|CLASS>_<X>_COUNT`. */
 const TEAM_COUNT = /^(OWNER|TARGET)_TEAM_(ELEMENT|CLASS)_([A-Z]+)_COUNT$/;
@@ -589,7 +586,7 @@ function classifyRow(
     row.callerSkillType !== undefined &&
     row.callerSkillType !== 'SKT_ALL'
   ) {
-    callers = row.callerSkillType.split(',').filter((c) => REPORT_SKILLS.has(c.trim()));
+    callers = row.callerSkillType.split(',').filter((c) => REPORT_SKILL_TYPES.has(c.trim()));
     if (!callers.length)
       return {
         reason: `réservé à ${row.callerSkillType} (hors des lignes du rapport) — contribution 0`,

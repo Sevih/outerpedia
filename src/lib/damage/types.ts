@@ -248,3 +248,29 @@ export const TARGET_OWN_STATS: Readonly<Record<string, TargetOwnStatKey>> = {
   ST_SPEED: 'speed',
   ST_BUFF_CHANCE: 'eff',
 };
+
+/**
+ * Ligne du rapport : S1 à S3, et `DA`, le Dual Attack (le coup que le héros
+ * porte quand un allié l'appelle, `BT_CALL_BACKUP`).
+ */
+export type ReportSlot = 'S1' | 'S2' | 'S3' | 'DA';
+
+/**
+ * Skill joué par un Dual Attack : le client réserve `SKT_BACKUP_GROUND`
+ * (`CStateBattle.CallBackupStriker`) et ne passe à `SKT_BACKUP_AERIAL` que si la
+ * cible est en l'air. Le rapport aligne le premier.
+ */
+export const DUAL_ATTACK_SKILL = 'SKT_BACKUP_GROUND';
+
+/** Les skills que le rapport LIGNE réellement (S1/S2/S3, bursts, Dual Attack) —
+ *  un buff restreint hors de cet ensemble (chain attacks…) ne pèse sur aucune
+ *  ligne. */
+export const REPORT_SKILL_TYPES: ReadonlySet<string> = new Set([
+  'SKT_FIRST',
+  'SKT_SECOND',
+  'SKT_ULTIMATE',
+  DUAL_ATTACK_SKILL,
+  'SKT_BURST_1',
+  'SKT_BURST_2',
+  'SKT_BURST_3',
+]);

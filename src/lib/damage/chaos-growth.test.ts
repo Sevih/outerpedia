@@ -272,6 +272,7 @@ describe("options de module proposées à l'écran", () => {
       .sort();
     expect(kept).toEqual([
       'UO_MODULE_ATTACKER_01',
+      'UO_MODULE_ATTACKER_02', // Dual Attack
       'UO_MODULE_ATTACKER_03',
       'UO_MODULE_ATTACKER_04',
       'UO_MODULE_MAGE_01',

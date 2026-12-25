@@ -2084,3 +2084,24 @@ passent par l'absorption de shield § 14.3, percent UNDEAD) — pas une baisse d
 et frappent les deux équipes (la lecture ASM disait « chaque attaquant vivant » :
 corrigé). Avant le premier cycle, `PvpHealReduceRate = 0` : **les soins PvP ne sont
 pas réduits en début de match**.
+
+## 18. Dual Attack — CStateBattle.StartBackupChain (25/12/2026, client 1.4.23)
+
+Lu dans le code complet (`.gamedata/apk/dumped/src/`), pas de relevé en jeu.
+
+- **Déclenchement** : l'event `EventCallStriker` du clip de l'appelant cherche le premier
+  `BT_CALL_BACKUP` (un allié) ou `BT_CALL_BACKUP_2` (deux), tire sa chance (`Value` ‰), et rien si
+  l'appelant porte `BT_SEAL_BT_CALL_BACKUP` (`CCharacterBattle.FindBuffCallBackup`).
+- **Qui frappe** : les alliés capables d'agir, hors appelant, par ATK décroissante
+  (`CTeam.GetCharacterBestAttack`, `CharacterData.Atk`).
+- **Le coup** : `SKT_BACKUP_GROUND`, ou `SKT_BACKUP_AERIAL` si la cible est en l'air. C'est un skill
+  comme un autre : `SkillFactor` = `DamageFactor` de son niveau, puis § 7 à § 9 inchangés. Portée SINGLE
+  chez les 132 persos.
+- **Niveau** : celui de Chain Passive (`CSkillManager`, `_SkillLevelList[3]`) : 1000 à 1200 ‰, 850 à 1050
+  ou 700 à 900 selon le perso.
+- **Buffs** : ceux dont `CallerSkillType` nomme `SKT_BACKUP_*` (EE de Sofia et de Mero, option 02 du Module
+  Striker, Shichifuja), plus ceux de tout skill. Jamais les conditions « S1 à S3 ».
+- **Au sol ou en l'air** : même facteur. Snow, Tanya, Noa, Yuri, Cindy, Leo : seul le coup au sol porte l'effet propre au
+  Dual Attack (`<id>_backup_1_1`). Le moteur aligne le coup au sol (`DA`).
+- **Limites** : Lisha et Lily n'ont pas de chaîne de coups au sol (§ 12.4), leur ligne reste sans montant.
+  Le DoT posé par un Dual Attack n'entre pas dans la détonation du kit (jouée au tour du héros).

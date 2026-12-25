@@ -676,3 +676,9 @@ export function SkillTag({ offensive, labels }: { offensive: boolean; labels: Dc
     </span>
   );
 }
+
+/** Libellé d'un slot, seul ou suivi de son burst (« S1 · Burst ») : `DA` se lit
+ *  « Dual Attack », les autres tels quels. */
+export function slotLabel(slot: string, labels: { skills: { dualAttack: string } }): string {
+  return slot.replace(/^DA(?![a-z])/i, labels.skills.dualAttack);
+}

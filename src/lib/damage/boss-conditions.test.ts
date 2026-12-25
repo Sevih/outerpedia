@@ -245,15 +245,13 @@ describe('passifs de boss — états déclarés', () => {
     expect(entry(any, {}, { fx: ['t_def'] }).active).toBe(true);
   });
 
-  it('Shichifuja : +200 % en contre-attaque ; le Dual Attack est signalé', () => {
+  it('Shichifuja : +200 % en contre-attaque ; +200 % sur le Dual Attack seul', () => {
     const id = 'Singularity_Passive_SHA_A_2';
     expect(active(run(SHICHIFUJA, striker), 'BT_DMG')).toBe(0);
     expect(active(run(SHICHIFUJA, striker, { metConditions: [id] }), 'BT_DMG')).toBe(2000);
-    expect(
-      run(SHICHIFUJA, striker).bossPassives!.unresolved.find(
-        (u) => u.buffId === 'Singularity_Passive_SHA_A_3',
-      )?.reason,
-    ).toContain('SKT_BACKUP');
+    const dual = entry(run(SHICHIFUJA, striker), 'Singularity_Passive_SHA_A_3');
+    expect(dual).toMatchObject({ active: true, callers: ['SKT_BACKUP_GROUND'] });
+    expect(dual.buff.value).toBe(2000);
   });
 });
 
@@ -294,7 +292,6 @@ describe('passifs de boss — condition vue de l’attaquant', () => {
       .flatMap((id) => staticBossPassives(id, data.targets!, data.buffs)!.unresolved)
       .map((u) => u.buffId);
     expect([...new Set(left)].sort()).toEqual([
-      'Singularity_Passive_SHA_A_3', // Dual Attack : hors des lignes du rapport
       'singularity_passive_td_a_3', // SPD du boss au premier tour
     ]);
   });

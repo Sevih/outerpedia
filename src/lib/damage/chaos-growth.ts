@@ -89,7 +89,7 @@ export const moduleBuffId = (code: unknown): string | undefined =>
 
 /**
  * Une option de module pèse-t-elle sur le rapport ? Les mêmes lectures que le
- * moteur : un `BT_DMG` du porteur (hors celui des seules attaques duo), ou une
+ * moteur : un `BT_DMG` du porteur, ou une
  * perte de PV posée à l'ennemi au lancement d'un skill (Ranger, § 14.5, lue par
  * `collectSlotHpLosses`). Le reste (priorité, soins, réductions subies,
  * prolongation de débuffs) ne change aucune ligne.
@@ -98,8 +98,7 @@ export function moduleOptionWeighs(
   row: DamageBuffsData['buffs'][string][number] | undefined,
 ): boolean {
   if (!row) return false;
-  if (row.type === 'BT_DMG')
-    return !(row.callerSkillType ?? 'SKT_ALL').split(',').every((c) => c.startsWith('SKT_BACKUP'));
+  if (row.type === 'BT_DMG') return true;
   return (
     row.type.startsWith('BT_REVERSE_HEAL_BASED_') &&
     (row.targetType ?? '').startsWith('ENEMY') &&

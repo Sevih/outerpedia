@@ -96,7 +96,14 @@ import {
 } from './report';
 import { calcReverseHealValue, statOrFlatValue } from './recovery';
 import { sheetToCombatStat } from './sheet';
-import { Element, MAX_USER_TEAM_MEMBER, TARGET_OWN_STATS, type TargetOwnStatKey } from './types';
+import {
+  Element,
+  MAX_USER_TEAM_MEMBER,
+  TARGET_OWN_STATS,
+  type TargetOwnStatKey,
+  DUAL_ATTACK_SKILL,
+  type ReportSlot,
+} from './types';
 
 // ── Types structurels des JSON `data/generated/damage/` ─────────────────────
 // (miroirs minimaux — la vérité est produite par datagen/damage/*)
@@ -793,7 +800,7 @@ export interface AttackerBuildInput {
   /** Niveau du Codex du COMPTE (0..11). */
   codexLevel: number;
   /** Niveaux de skill par slot. */
-  skillLevels: Partial<Record<'S1' | 'S2' | 'S3', number>>;
+  skillLevels: Partial<Record<ReportSlot, number>>;
   /** Fiche SAISIE, par slug UI (`atk`, `critical_dmg`…) — champs absents = 0. */
   sheet: Record<string, number>;
   /** PV actuels en % (défaut 100). */
@@ -947,7 +954,7 @@ export interface BuildReportOptions extends SkillReportOptions {
 export interface PassiveDotLine extends SlotDotLine {
   /** `ON_SPAWN` (début du combat), `ON_TURN`, `ON_TURN_END_DEFENDER` (frappé). */
   trigger: string;
-  slot?: 'S1' | 'S2' | 'S3';
+  slot?: ReportSlot;
 }
 
 export interface SlotDotLine {
@@ -1047,7 +1054,7 @@ export function distinctDots(slots: SlotReport[]): SlotDotLine[] {
 
 /** Une ligne de rapport par source de skill (S2 et ses bursts séparés). */
 export interface SlotReport {
-  slot: 'S1' | 'S2' | 'S3';
+  slot: ReportSlot;
   skillId: string;
   /** État burst (1..3) — sous-ligne du S2, décision report-inputs § 5.4. */
   burst?: number;
@@ -1132,7 +1139,7 @@ export interface DotMissingStat {
 
 // ── Construction ─────────────────────────────────────────────────────────────
 
-const SLOT_TYPES: { slot: 'S1' | 'S2' | 'S3'; type: string }[] = [
+const SLOT_TYPES: { slot: ReportSlot; type: string }[] = [
   { slot: 'S1', type: 'SKT_FIRST' },
   { slot: 'S2', type: 'SKT_SECOND' },
   { slot: 'S3', type: 'SKT_ULTIMATE' },
@@ -2615,8 +2622,12 @@ export function buildDamageReport(
       if (!dotConditionMet(id, row, buffIds, buffLevel, skType, skillId)) continue;
       const line = dotLineOf(id, row, slotScenario, globalScenario);
       if (!line) continue;
-      kitDotRows.set(id, row);
-      posed.push({ id, row });
+      // Une détonation du kit consomme ce que le héros pose à SON tour : le DoT
+      // d'un Dual Attack, joué au tour d'un allié, ne grossit pas son total.
+      if (skType !== DUAL_ATTACK_SKILL) {
+        kitDotRows.set(id, row);
+        posed.push({ id, row });
+      }
       // Poses MULTIPLES du même effet par le même skill (ex. les 2 lignes
       // d'Eternal Bleeding du S1 de Beth) : le tick observé ne les cumule
       // PAS — un popup = UN tick unitaire × enhance. PROUVÉ le 24/08/2026
@@ -2728,7 +2739,7 @@ export function buildDamageReport(
   const slots: SlotReport[] = [];
   // Skills servis, relus après tous les slots pour leurs détonateurs.
   const detonators: { slotIndex: number; buffIds: string[]; level: number; sk: DataSkill }[] = [];
-  const pushSlot = (slot: 'S1' | 'S2' | 'S3', sk: DataSkill, burst?: number) => {
+  const pushSlot = (slot: ReportSlot, sk: DataSkill, burst?: number) => {
     const wanted = attacker.skillLevels[slot] ?? sk.levels.length;
     const level = Math.min(Math.max(wanted, 1), sk.levels.length);
     const lv = sk.levels.find((l) => l.level === level) ?? sk.levels[sk.levels.length - 1];
@@ -2935,6 +2946,9 @@ export function buildDamageReport(
       if (sk) pushSlot(burstSlot, sk, i + 1);
     });
   }
+  // Dual Attack : un coup du héros au tour d'un allié, par la formule commune.
+  const dualAttack = byType.get(DUAL_ATTACK_SKILL);
+  if (dualAttack) pushSlot('DA', dualAttack);
 
   // DoT des passifs du kit (début du combat, chaque tour, quand le porteur
   // est frappé) : même tick que ceux des skills. Le déclencheur porte la

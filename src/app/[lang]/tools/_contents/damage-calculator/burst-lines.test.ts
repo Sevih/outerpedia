@@ -22,7 +22,11 @@ describe('mergeByBurst', () => {
     const lines = mergeByBurst(report.slots, 'Burst', pick).map(
       ({ slot, item }) => `${slot} ${item.buffId} ${item.amount}`,
     );
-    expect(lines).toEqual(['S1 2000123_1_1 15000', 'S1 · Burst 2000123_U_1 25000']);
+    expect(lines).toEqual([
+      'S1 2000123_1_1 15000',
+      'S1 · Burst 2000123_U_1 25000',
+      'DA 2000123_backup_1_1 15000',
+    ]);
   }, 60_000);
 
   it('paliers partiels nommés, ligne aussi posée par la base sans mention', () => {
@@ -109,12 +113,13 @@ describe('dotSources', () => {
       'S3 ×2 | 1 100%',
       'S1 · Burst 2 ×3 | 1 25%',
       'S1 · Burst 3 ×3 | 1001 25%',
+      'DA | 1001 100%',
     ]);
     // EE +10 : résistance ignorée, tout à 100 % : la ligne de l'infobulle 1
     // fusionne des sources ×2 et ×3, chacune garde son compte.
     expect(run(10)).toEqual([
       'S1 ×2, S1 · Burst 2 ×3, S3 ×2 | 1 100%',
-      'S1 · Burst 3 ×3 | 1001 100%',
+      'S1 · Burst 3 ×3, DA | 1001 100%',
     ]);
   }, 60_000);
 });

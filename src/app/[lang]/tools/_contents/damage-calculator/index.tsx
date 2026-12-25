@@ -33,7 +33,8 @@ import {
 } from '@/lib/damage/chaos-growth';
 import { getAstralPrisms, getChaosModules, moduleEffects } from '@/lib/data/equipment-chaos';
 import { getPersonalGift } from '@/lib/data/personal-gift';
-import { type DamageCharactersData } from '@/lib/damage/inputs';
+import { sheetSlugOfStat, type DamageCharactersData } from '@/lib/damage/inputs';
+import { DUAL_ATTACK_SKILL } from '@/lib/damage/types';
 import { loadDataJson } from '@/lib/data/disk';
 import { burstSkills, dedupSkills } from '@/lib/skill-view';
 import { img } from '@/lib/images';
@@ -175,11 +176,16 @@ const TARGET_DEBUFFS: FxKey[] = [
  */
 const EE_DMG_MAIN = /^BID_CEQUIP_MAIN_DMG_(FIRE|WATER|EARTH|LIGHT|DARK)$/;
 
-/** Slots du kit. Chain/dual : hors périmètre du calc (décision Sevih 26/07/2026). */
+/**
+ * Slots du kit. `DA` (Dual Attack, sevih 25/12/2026) : sa ligne vient du moteur, sa
+ * carte et son niveau de Chain Passive, comme dans le jeu. Skill Chain : hors
+ * périmètre du calc (décision Sevih 26/07/2026).
+ */
 const KIT_SLOTS: { type: string; slot: string }[] = [
   { type: 'first', slot: 'S1' },
   { type: 'second', slot: 'S2' },
   { type: 'ultimate', slot: 'S3' },
+  { type: 'chain_passive', slot: 'DA' },
 ];
 
 /**
@@ -194,6 +200,20 @@ const KIT_SLOTS: { type: string; slot: string }[] = [
  * (`SHEET_FIELDS`) : le pont z → moteur applique les MÊMES percent (% → ‰).
  */
 const SHEET_STATS = SHEET_FIELDS;
+
+/** Stats du porteur que lit son Dual Attack (Snow : SPD, Leo : DEF). */
+function dualAttackStats(id: string): string[] {
+  const { characters, skills } = loadDamageCharacters();
+  const { buffs } = loadDamageBuffs();
+  return (characters[id]?.skills ?? [])
+    .map((r) => skills[r.id])
+    .filter((sk) => sk?.type === DUAL_ATTACK_SKILL)
+    .flatMap((sk) => sk.levels[0]?.buffIds ?? [])
+    .flatMap((b) => buffs[b] ?? [])
+    .filter((row) => row.type === 'BT_DMG_OWNER_STAT' && row.stat !== undefined)
+    .map((row) => sheetSlugOfStat(row.stat!))
+    .filter((slug) => slug !== undefined);
+}
 
 /**
  * Stats de la fiche à SAISIR pour un perso — on ne demande QUE ce qui sert à
@@ -215,6 +235,7 @@ function statKeysFor(id: string): string[] {
   ]);
   for (const b of s?.bonusStats ?? []) keys.add(b);
   if (s?.lostHpDmg) keys.add('hp');
+  for (const stat of dualAttackStats(id)) keys.add(stat);
   keys.add('buff_chance');
   // Intersection avec la fiche, dans son ordre (écarte p. ex. `get_gold_rate`).
   return SHEET_STATS.filter((f) => keys.has(f.slug)).map((f) => f.slug);
@@ -342,7 +363,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
   const SKILLS = loadSkills();
   const chars: DcChar[] = [];
   const kits: Record<string, DcSkillRow[]> = {};
-  /** Skills S1 à S3 d'un kit, en rangées de saisie. */
+  /** Skills S1 à S3 et Dual Attack d'un kit, en rangées de saisie. */
   const rowsOf = (skillIds: string[]): DcSkillRow[] => {
     const skills = dedupSkills(skillIds.map((id) => SKILLS[id]).filter(Boolean));
     // Déclinaisons burst_1..3 du kit (règle partagée avec la fiche perso) :
@@ -360,7 +381,8 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
         ...(sk.burstAP?.length && burstIds.length ? { burstIds } : {}),
         name: lRec(sk.name, lang) || sk.name.en,
         ...(sk.icon ? { iconSrc: img.skill(sk.icon) } : {}),
-        offensive: sk.offensive,
+        // Un Dual Attack frappe toujours, même chez un perso de soutien.
+        offensive: slot === 'DA' || sk.offensive,
         // Multi-cible (RangeType all/double) : conditionne la saisie du nombre
         // de cibles touchées (décroissance AoE) — inutile sur un kit mono-cible.
         ...(sk.range === 'all' || sk.range === 'double' ? { aoe: true } : {}),
@@ -616,6 +638,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       title: t(k('attacker.skill_levels')),
       dmg: t(k('attacker.tag_dmg')),
       support: t('filters.roles.support'),
+      dualAttack: t('characters.filters.sources.dualAttack'),
     },
     settings: {
       title: t(k('settings.title')),

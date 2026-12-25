@@ -368,7 +368,7 @@ export interface DcLabels {
   /** Infobulle du niveau : aux plafonds 105 et 110, la percée suivante est
    *  supposée non franchie (palier post-100, `modifierAfter100For`). */
   levelBreakthroughHint: string;
-  skills: { title: string; dmg: string; support: string };
+  skills: { title: string; dmg: string; support: string; dualAttack: string };
   settings: {
     title: string;
     subtitle: string;

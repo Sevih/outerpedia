@@ -203,7 +203,7 @@ describe('inputs — buildDamageReport', () => {
   it('kit complet : S1/S2/S3 + les 3 états burst rattachés au slot du BURSTABLE', () => {
     const result = buildDamageReport(attackerBase(), target(), data);
     const keys = result.slots.map((s) => `${s.slot}${s.burst ? `b${s.burst}` : ''}`);
-    expect(keys).toEqual(['S1', 'S2', 'S3', 'S2b1', 'S2b2', 'S2b3']);
+    expect(keys).toEqual(['S1', 'S2', 'S3', 'S2b1', 'S2b2', 'S2b3', 'DA']);
     // Niveau par défaut = max du skill ; les bursts suivent le niveau du
     // burstable (`burstAP` — garde datagen : niveaux alignés sur tout le roster).
     for (const s of result.slots) expect(s.skillLevel).toBeGreaterThan(0);
@@ -228,7 +228,7 @@ describe('inputs — buildDamageReport', () => {
     // 8919/8920/8921 doivent suivre.
     const result = buildDamageReport({ ...attackerBase(), id: '2000089' }, target(), data);
     const keys = result.slots.map((s) => `${s.slot}${s.burst ? `b${s.burst}` : ''}`);
-    expect(keys).toEqual(['S1', 'S2', 'S3', 'S1b1', 'S1b2', 'S1b3']);
+    expect(keys).toEqual(['S1', 'S2', 'S3', 'S1b1', 'S1b2', 'S1b3', 'DA']);
     expect(result.dataIssues).toBeUndefined();
   });
 
@@ -262,7 +262,7 @@ describe('inputs — buildDamageReport', () => {
       },
     } as DamageData;
     const result = buildDamageReport({ ...attackerBase(), id: '2000089' }, target(), stripped);
-    expect(result.slots.map((s) => s.slot)).toEqual(['S1', 'S2', 'S3']);
+    expect(result.slots.map((s) => s.slot)).toEqual(['S1', 'S2', 'S3', 'DA']);
     expect(result.dataIssues).toHaveLength(1);
     expect(result.dataIssues![0]).toContain('burstAP');
   });
@@ -413,9 +413,9 @@ describe('inputs — procs SKILL_START au lanceur (captures 18/08/2026)', () => 
     const burstBleed = burst.dots?.find((d) => d.buffId === '2000015_2_1');
     expect(burstBleed?.damagePerTick).toBe(bleed?.damagePerTick ?? 0);
     expect(burst.dots?.filter((d) => d.type === 'BT_DOT_BLEED')).toHaveLength(1);
+    // Le Dual Attack a la sienne : même tick, mais soumis à la résistance.
     const distinct = distinctDots(r.slots);
-    expect(distinct).toHaveLength(1);
-    expect(distinct[0].buffId).toBe('2000015_1_1');
+    expect(distinct.map((d) => d.buffId)).toEqual(['2000015_1_1', '2000015_backup_1_1']);
   });
 
   it('poses multiples du S1 de Gnosis Beth : UNE ligne, tick unitaire, stable avec ou sans alliés', () => {

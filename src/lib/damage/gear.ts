@@ -62,7 +62,7 @@ import {
   TEAM_CLASS_TARGETS,
   TEAM_ELEMENT_TARGETS,
 } from './passives';
-import { Element } from './types';
+import { Element, DUAL_ATTACK_SKILL, REPORT_SKILL_TYPES, type ReportSlot } from './types';
 import type {
   DamageBuffsData,
   DamageEquipmentData,
@@ -199,7 +199,7 @@ export interface GearDynamicEntry {
   targetClass?: string;
   /** Slot UI du skill SOURCE (kit seulement — S1/S2/S3, bursts rattachés au
    *  slot du burstable) ; absent : passif, EE, quirk. */
-  slot?: 'S1' | 'S2' | 'S3';
+  slot?: ReportSlot;
 }
 
 /**
@@ -245,7 +245,7 @@ export interface PassiveDotRef {
   /** `CreateType` de la ligne (`PASSIVE_DOT_TRIGGERS`). */
   trigger: string;
   /** Slot UI du skill source quand c'est un skill de la fiche. */
-  slot?: 'S1' | 'S2' | 'S3';
+  slot?: ReportSlot;
 }
 
 export interface GearPassivesInfo {
@@ -509,17 +509,6 @@ export function conditionBuffRef(
   if (conditionValue >= 9996 && conditionValue <= 9999) return undefined;
   return String(conditionValue);
 }
-
-/** Les skills que le rapport LIGNE réellement (S1/S2/S3 + bursts) — un buff
- *  restreint hors de cet ensemble (chain attacks…) ne pèse sur aucune ligne. */
-const REPORT_SKILL_TYPES = new Set([
-  'SKT_FIRST',
-  'SKT_SECOND',
-  'SKT_ULTIMATE',
-  'SKT_BURST_1',
-  'SKT_BURST_2',
-  'SKT_BURST_3',
-]);
 
 /** Ce que le scénario sait du combat : la cible, le lieu, les skills. */
 /** Marque (`ToolTipID`) que portent les boss de Dimensional Singularity : c'est
@@ -932,8 +921,8 @@ export function makeCollector(
         }
         return;
       }
-      // Passif restreint par skill : celui du RECEVEUR (auras de duo
-      // SKT_BACKUP_*) — hors des lignes du rapport, contribution 0, signalé.
+      // Passif restreint par skill : celui du RECEVEUR. Hors des lignes du
+      // rapport (Skill Chain…) : contribution 0, signalé.
       if (
         row.callerSkillType !== undefined &&
         row.callerSkillType !== 'SKT_ALL' &&
@@ -1516,11 +1505,11 @@ export interface KitSkill {
  */
 export function burstableSlotOf(
   skills: Iterable<{ type: string; burstAP?: number[] } | undefined>,
-): 'S1' | 'S2' | 'S3' | undefined {
+): Exclude<ReportSlot, 'DA'> | undefined {
   for (const s of skills) {
     if (!s?.burstAP?.length) continue;
     const slot = MAIN_SLOT_OF[s.type];
-    if (slot !== undefined) return slot;
+    if (slot !== undefined && slot !== 'DA') return slot;
   }
   return undefined;
 }
@@ -1704,12 +1693,16 @@ export function resolveQuirkPassives(
   return info;
 }
 
-/** Slot UI des 3 skills PRINCIPAUX — les bursts tiennent leur niveau du slot
- *  du skill BURSTABLE (`burstableSlotOf`, garde datagen : niveaux alignés). */
-const MAIN_SLOT_OF: Record<string, 'S1' | 'S2' | 'S3'> = {
+/** Slot UI des 3 skills PRINCIPAUX et du Dual Attack — les bursts tiennent leur
+ *  niveau du slot du skill BURSTABLE (`burstableSlotOf`, garde datagen : niveaux
+ *  alignés). Le Dual Attack, au sol ou en l'air, a le niveau de Chain Passive
+ *  (`CSkillManager`, `_SkillLevelList[3]`). */
+const MAIN_SLOT_OF: Record<string, ReportSlot> = {
   SKT_FIRST: 'S1',
   SKT_SECOND: 'S2',
   SKT_ULTIMATE: 'S3',
+  [DUAL_ATTACK_SKILL]: 'DA',
+  SKT_BACKUP_AERIAL: 'DA',
 };
 
 export function resolveKitPassives(
@@ -1722,7 +1715,7 @@ export function resolveKitPassives(
   defenderElement: Element,
   /** Niveaux de skill SAISIS (z `k`) — sélection des lignes de buff des skills
    *  ACTIFS ; absent = niveau max (défaut UI). */
-  skillLevels: Partial<Record<'S1' | 'S2' | 'S3', number>> = {},
+  skillLevels: Partial<Record<ReportSlot, number>> = {},
   metConditions?: ReadonlySet<string>,
   fight?: FightFacts,
   /** Mode ALLIÉ : `char` est le kit de l'ALLIÉ, le receveur est l'attaquant
