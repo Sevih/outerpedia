@@ -146,6 +146,19 @@ describe('aller-retour', () => {
     expect(db.sql.filter((s) => s.startsWith('CREATE'))).toHaveLength(1);
   });
 
+  it('réglages : rendus encore quand tous les cycles sont passés', async () => {
+    const values = { hasTerminusSupportPack: true, hasVeronicaPremiumPack: false };
+    const body = { ...sent({ daily: { [ID]: 1 } }), settings: values };
+    expect((await post(body)).status).toBe(200);
+    vi.setSystemTime(NOW + 40 * 86_400_000);
+    const read = await (await get()).json();
+    expect(read.cycles).toEqual({});
+    expect(read.settings).toEqual({ at: NOW, values });
+    expect((await post({ ...sent({}), settings: { hasTerminusSupportPack: 'oui' } })).status).toBe(
+      400,
+    );
+  });
+
   it('rien d’envoyé : cycles vides', async () => {
     expect((await (await get()).json()).cycles).toEqual({});
   });

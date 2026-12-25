@@ -68,6 +68,7 @@ export async function GET(request: Request) {
     version: SYNC_VERSION,
     now,
     cycles: currentSyncState(state, now),
+    settings: state.settings,
   } satisfies SyncResponse);
 }
 

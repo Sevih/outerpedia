@@ -111,6 +111,35 @@ describe('synchronisation', () => {
     expect(state.syncStatus).toBeNull();
   });
 
+  it('réglages reçus : appliqués avant les comptes, dont ils fixent la borne', async () => {
+    vi.setSystemTime(NOON);
+    const cycle = Date.parse('2026-12-24T00:00:00Z');
+    const counts = { 'terminus-isle': 2, 'ark-raid': 4 };
+    const values = {
+      hasTerminusSupportPack: true,
+      hasVeronicaPremiumPack: true,
+      hasCompletedElementalTower: true,
+    };
+    const body = { cycles: { daily: { cycle, at: NOON, counts } }, settings: { at: NOON, values } };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: true, json: async () => body })),
+    );
+    expect(state.view.daily['elemental-tower']).toBeDefined();
+    importText(`sync:${KEY}`);
+    await settle();
+    expect(state.settings).toMatchObject({ ...values, hasAllRegularHeroesSixStar: false });
+    expect(state.view.daily['terminus-isle'].count).toBe(2);
+    expect(state.view.daily['ark-raid'].count).toBe(4);
+    expect(state.view.daily['elemental-tower']).toBeUndefined();
+
+    // Changé à la main : la lecture suivante, identique, n'y revient pas.
+    act(() => state.setSettings({ ...state.settings, hasCompletedElementalTower: false }));
+    await settle(60_000);
+    expect(state.settings.hasCompletedElementalTower).toBe(false);
+    expect(state.view.daily['elemental-tower']).toBeDefined();
+  });
+
   it('refus du serveur : dit, sans toucher à la progression', async () => {
     vi.setSystemTime(NOON);
     vi.stubGlobal(

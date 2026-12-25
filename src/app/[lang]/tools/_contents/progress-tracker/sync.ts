@@ -5,7 +5,8 @@
  * Un envoi est PARTIEL par nature : un cycle ou un id absent veut dire « pas
  * su », jamais zéro. Les valeurs sont absolues et rangées par cycle du jeu
  * (jour, semaine, mois, en UTC) : un cycle passé n'est plus rendu, il n'y a
- * donc rien à remettre à zéro.
+ * donc rien à remettre à zéro. Les réglages, eux, sont des ÉTATS : ils valent
+ * jusqu'au prochain envoi qui les porte.
  */
 import type { StoreSpec } from '@/lib/client-storage';
 import { TASK_DEFINITIONS, TASK_TYPES, type TaskType } from './tasks';
@@ -28,10 +29,20 @@ const MAX_COUNT = 1000;
 
 type Counts = Record<string, number>;
 
+/** Réglages qui suivent la synchronisation ; les autres restent à la main. */
+export const SYNC_SETTINGS = [
+  'hasTerminusSupportPack',
+  'hasVeronicaPremiumPack',
+  'hasCompletedElementalTower',
+  'hasAllRegularHeroesSixStar',
+] as const satisfies readonly (keyof UserSettings)[];
+export type SyncSettings = Partial<Record<(typeof SYNC_SETTINGS)[number], boolean>>;
+
 export interface SyncPayload {
   at: number;
   tasks: Partial<Record<TaskType, Counts>>;
-  /** Ids inconnus du site, ignorés (« cycle/id ») : l'expéditeur est en avance ou en retard. */
+  settings?: SyncSettings;
+  /** Ids inconnus du site, ignorés (« cycle/id », « settings/nom ») : l'expéditeur est en avance ou en retard. */
   unknown: string[];
 }
 
@@ -41,13 +52,16 @@ export interface SyncCycle {
   at: number;
   counts: Counts;
 }
-export type SyncState = Partial<Record<TaskType, SyncCycle>>;
+export type SyncCycles = Partial<Record<TaskType, SyncCycle>>;
+export type SyncState = SyncCycles & { settings?: { at: number; values: SyncSettings } };
 
 /** Réponse du GET : les cycles en cours à l'heure `now` du serveur. */
 export interface SyncResponse {
   version: number;
   now: number;
-  cycles: SyncState;
+  cycles: SyncCycles;
+  /** Derniers réglages reçus, sans limite de durée ; absent si aucun envoi n'en a porté. */
+  settings?: SyncState['settings'];
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -69,6 +83,19 @@ function parseCounts(type: TaskType, raw: unknown, unknown: string[]): Counts | 
   return out;
 }
 
+/** Réglages valides ; `undefined` si une valeur connue n'est pas un booléen. */
+function parseSettings(raw: unknown, unknown: string[]): SyncSettings | undefined {
+  if (!isRecord(raw)) return undefined;
+  const out: SyncSettings = {};
+  for (const [name, value] of Object.entries(raw)) {
+    const key = SYNC_SETTINGS.find((k) => k === name);
+    if (!key) unknown.push(`settings/${name}`.slice(0, 80));
+    else if (typeof value === 'boolean') out[key] = value;
+    else return undefined;
+  }
+  return out;
+}
+
 /** Lit un envoi. `undefined` : malformé (rien n'en est gardé). */
 export function parseSyncPayload(raw: unknown): SyncPayload | undefined {
   if (!isRecord(raw) || raw.version !== SYNC_VERSION || !isTime(raw.at) || !isRecord(raw.tasks))
@@ -81,7 +108,9 @@ export function parseSyncPayload(raw: unknown): SyncPayload | undefined {
     if (!counts) return undefined;
     tasks[type] = counts;
   }
-  return { at: raw.at, tasks, unknown };
+  if (raw.settings === undefined) return { at: raw.at, tasks, unknown };
+  const settings = parseSettings(raw.settings, unknown);
+  return settings && { at: raw.at, tasks, settings, unknown };
 }
 
 /**
@@ -103,11 +132,14 @@ export function mergeSyncState(state: SyncState, payload: SyncPayload): SyncStat
       counts: prev?.cycle === cycle ? { ...prev.counts, ...counts } : counts,
     };
   }
+  const { settings } = state;
+  if (payload.settings && !(settings && payload.at < settings.at))
+    next.settings = { at: payload.at, values: { ...settings?.values, ...payload.settings } };
   return next;
 }
 
-/** Les seuls cycles en cours à `now`. */
-export function currentSyncState(state: SyncState, now: number): SyncState {
+/** Les seuls cycles en cours à `now` (sans les réglages). */
+export function currentSyncState(state: SyncState, now: number): SyncCycles {
   return Object.fromEntries(
     TASK_TYPES.flatMap((type) => {
       const c = state[type];
@@ -126,6 +158,10 @@ export function coerceSyncState(raw: unknown): SyncState {
     const counts = parseCounts(type, c.counts, []);
     if (counts) out[type] = { cycle: c.cycle, at: c.at, counts };
   }
+  if (isRecord(raw.settings) && isTime(raw.settings.at)) {
+    const values = parseSettings(raw.settings.values, []);
+    if (values) out.settings = { at: raw.settings.at, values };
+  }
   return out;
 }
 
@@ -133,8 +169,10 @@ export function coerceSyncState(raw: unknown): SyncState {
 /* Côté navigateur                                                           */
 /* ------------------------------------------------------------------------ */
 
-/** Dernières valeurs reçues DÉJÀ appliquées, par cycle. */
-export type SyncApplied = Partial<Record<TaskType, { cycle: number; counts: Counts }>>;
+/** Dernières valeurs reçues DÉJÀ appliquées, par cycle, et réglages. */
+export type SyncApplied = Partial<Record<TaskType, { cycle: number; counts: Counts }>> & {
+  settings?: SyncSettings;
+};
 
 export interface SyncClient {
   /** Clé de lecture ; `null` = synchronisation inactive, aucun appel. */
@@ -158,6 +196,29 @@ export function parseSyncCommand(text: string): { key: string | null } | 'invali
   const key = m[1].trim();
   if (!key) return { key: null };
   return /^[A-Za-z0-9_-]{32,128}$/.test(key) ? { key } : 'invalid';
+}
+
+/**
+ * Reporte les réglages reçus, AVANT les comptes : ils en fixent les bornes.
+ * N'agit que si la valeur reçue CHANGE depuis la dernière application : un
+ * réglage changé à la main tient jusque-là.
+ */
+export function applySyncSettings(
+  settings: UserSettings,
+  received: SyncState,
+  applied: SyncApplied,
+): { settings: UserSettings; applied: SyncApplied; changed: boolean } {
+  const values = received.settings?.values ?? {};
+  const fresh = SYNC_SETTINGS.filter(
+    (k) => values[k] !== undefined && values[k] !== applied.settings?.[k],
+  );
+  if (!fresh.length) return { settings, applied, changed: false };
+  const news = Object.fromEntries(fresh.map((k) => [k, values[k]])) as SyncSettings;
+  return {
+    settings: { ...settings, ...news },
+    applied: { ...applied, settings: { ...applied.settings, ...news } },
+    changed: true,
+  };
 }
 
 /**

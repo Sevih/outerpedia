@@ -14,7 +14,13 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useStoredState } from '@/lib/client-storage';
-import { applySyncState, parseSyncCommand, type SyncApplied, type SyncState } from './sync';
+import {
+  applySyncSettings,
+  applySyncState,
+  parseSyncCommand,
+  type SyncApplied,
+  type SyncState,
+} from './sync';
 import { TASK_DEFINITIONS, type TaskType } from './tasks';
 import {
   PROGRESS_SPEC,
@@ -78,9 +84,11 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
 
   const onReceive = (received: SyncState, applied: SyncApplied): SyncApplied | null => {
     const t = Date.now();
-    const current = reconcileProgress(storedProgress, settings, t, seasonWindows);
-    const next = applySyncState(current, received, applied, settings, t);
-    if (!next.changed) return null;
+    const prefs = applySyncSettings(settings, received, applied);
+    const current = reconcileProgress(storedProgress, prefs.settings, t, seasonWindows);
+    const next = applySyncState(current, received, prefs.applied, prefs.settings, t);
+    if (!prefs.changed && !next.changed) return null;
+    if (prefs.changed) setSettings(prefs.settings);
     setNow(t);
     setProgress(next.progress);
     return next.applied;

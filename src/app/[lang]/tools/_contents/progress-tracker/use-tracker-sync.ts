@@ -42,10 +42,10 @@ export function useTrackerSync(
           signal: AbortSignal.any([stop.signal, AbortSignal.timeout(TIMEOUT_MS)]),
         });
         if (!res.ok) throw new Error(String(res.status));
-        const body = (await res.json()) as { cycles?: unknown };
+        const body = (await res.json()) as { cycles?: object; settings?: unknown };
         if (stop.signal.aborted) return;
         const applied = latest.current.onReceive(
-          coerceSyncState(body.cycles),
+          coerceSyncState({ ...body.cycles, settings: body.settings }),
           latest.current.applied,
         );
         if (applied) setClient((prev) => ({ ...prev, applied }));

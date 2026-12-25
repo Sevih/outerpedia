@@ -2,6 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   SYNC_MAX_BYTES,
+  SYNC_SETTINGS,
+  applySyncSettings,
   applySyncState,
   coerceSyncState,
   currentSyncState,
@@ -144,6 +146,63 @@ describe('report dans le navigateur', () => {
       NOON + DAY,
     );
     expect(r.progress.daily[ID].count).toBe(1);
+  });
+});
+
+describe('réglages', () => {
+  const send = (at: number, values: object) =>
+    parseSyncPayload({ version: 1, at, tasks: {}, settings: values })!;
+  const got = (values: object) => mergeSyncState({}, send(NOON, values));
+
+  it('noms du contrat', () => {
+    expect(SYNC_SETTINGS).toEqual([
+      'hasTerminusSupportPack',
+      'hasVeronicaPremiumPack',
+      'hasCompletedElementalTower',
+      'hasAllRegularHeroesSixStar',
+    ]);
+  });
+
+  it('inconnu signalé, valeur non booléenne refusée', () => {
+    const p = send(NOON, { hasTerminusSupportPack: false, buysChaosRiftExtraEntry: true });
+    expect(p.settings).toEqual({ hasTerminusSupportPack: false });
+    expect(p.unknown).toEqual(['settings/buysChaosRiftExtraEntry']);
+    expect(send(NOON, { hasTerminusSupportPack: 1 })).toBeUndefined();
+    expect(send(NOON, [])).toBeUndefined();
+  });
+
+  it('gardés au-delà du mois, nom par nom, le plus récent l’emporte', () => {
+    const a = got({ hasTerminusSupportPack: true, hasVeronicaPremiumPack: true });
+    const later = NOON + 40 * DAY;
+    const b = mergeSyncState(a, send(later, { hasTerminusSupportPack: false }));
+    const values = { hasTerminusSupportPack: false, hasVeronicaPremiumPack: true };
+    expect(b.settings).toEqual({ at: later, values });
+    expect(mergeSyncState(b, send(NOON, { hasTerminusSupportPack: true }))).toEqual(b);
+    // Un envoi sans réglages n'y touche pas ; l'aller-retour par le stockage non plus.
+    expect(mergeSyncState(b, payload(later + 1, {})).settings).toEqual(b.settings);
+    expect(coerceSyncState(JSON.parse(JSON.stringify(b)))).toEqual(b);
+  });
+
+  it('appliqués une fois : la main tient jusqu’au prochain changement reçu', () => {
+    const on = got({ hasTerminusSupportPack: true });
+    const first = applySyncSettings(settings, on, {});
+    expect(first.settings).toEqual({ ...settings, hasTerminusSupportPack: true });
+    expect(applySyncSettings(settings, on, first.applied).changed).toBe(false);
+    const off = applySyncSettings(
+      first.settings,
+      got({ hasTerminusSupportPack: false }),
+      first.applied,
+    );
+    expect(off.settings.hasTerminusSupportPack).toBe(false);
+    expect(applySyncSettings(off.settings, on, off.applied).settings.hasTerminusSupportPack).toBe(
+      true,
+    );
+  });
+
+  it('les comptes n’effacent pas les réglages appliqués', () => {
+    const { applied } = applySyncSettings(settings, got({ hasVeronicaPremiumPack: true }), {});
+    const r = applySyncState(view, received({ [ID]: 1 }), applied, settings, NOON);
+    expect(r.applied.settings).toEqual({ hasVeronicaPremiumPack: true });
   });
 });
 
