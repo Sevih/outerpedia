@@ -9,14 +9,14 @@
   },
   "description": {
     "en": "Planet Purification Unit (Fire) Dimensional Singularity guide — bring Water Strikers and a Defender; immune to DoTs, CC and dispels, Fixed damage capped.",
-    "jp": "次元特異点「惑星浄化ユニット」攻略 — 水属性ストライカー＋ディフェンダー編成がほぼ必須。DoT・行動妨害・バフ解除は全て無効。スキル・編成・攻略法。",
-    "kr": "차원 특이점: 행성 정화 유닛 공략 — 수속성 스트라이커+디펜더 조합이 사실상 필수. 도트·군중 제어·버프 해제 모두 면역.",
-    "zh": "次元奇点：净化行星单位攻略 — 强烈偏向水属性突击手+防御者编成；免疫持续伤害、控制与驱散，固定伤害有上限。技能、队伍编成与策略。",
+    "jp": "次元特異点「惑星浄化ユニット」攻略 — 水属性攻撃型＋防御型編成がほぼ必須。DoT・行動妨害・バフ解除は全て無効。スキル・編成・攻略法。",
+    "kr": "차원 특이점: 행성 정화 유닛 공략 — 수속성 공격형+방어형 조합이 사실상 필수. 도트·군중 제어·버프 해제 모두 면역.",
+    "zh": "次元奇点：净化行星单位攻略 — 强烈偏向水属性攻击型+防御型编成；免疫持续伤害、控制与驱散，固定伤害有上限。技能、队伍编成与策略。",
     "fr": "Singularité dimensionnelle : Unité de purification planétaire (Fire) — Strikers Water avec un Defender ; immunisé aux DoT, CC et dispel, dégâts fixes plafonnés.",
     "es": "Unidad de purificación planetaria (Fuego), Singularidad Dimensional — Atacantes de Agua + Defensor; inmune a DoT, CC y eliminación de bonos, daño Fijo limitado."
   },
   "icon": "CM_Gate_Icon_Monad",
   "author": "Sevih",
-  "updated": "2026-12-06",
+  "updated": "2026-12-25",
   "bossId": "60000002"
 }

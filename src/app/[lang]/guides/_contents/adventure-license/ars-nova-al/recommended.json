@@ -36,9 +36,9 @@
     "characters": ["Nella", "Demiurge Delta"],
     "reason": {
       "en": "{E/Dark} healers to keep the team alive.",
-      "jp": "チームを生存させる{E/Dark}ヒーラー。",
-      "kr": "팀을 생존시키는 {E/Dark} 힐러.",
-      "zh": "让队伍存活的{E/Dark}治疗者。",
+      "jp": "チームを生存させる{E/Dark}回復型。",
+      "kr": "팀을 생존시키는 {E/Dark} 회복형.",
+      "zh": "让队伍存活的{E/Dark}恢复型。",
       "fr": "Soigneurs {E/Dark} pour maintenir l'équipe en vie.",
       "es": "Sanadores {E/Dark} para mantener al equipo con vida."
     }

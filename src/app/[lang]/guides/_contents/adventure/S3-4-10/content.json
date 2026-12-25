@@ -18,9 +18,9 @@
     },
     {
       "en": "Healers with healing on S1 can help if you end up getting {D/BT_AGGRO}.",
-      "jp": "{D/BT_AGGRO}を受けてしまった場合、S1で回復できるヒーラーが役立ちます。",
-      "kr": "{D/BT_AGGRO}에 걸렸을 때 S1에 힐이 있는 힐러가 도움이 됩니다.",
-      "zh": "如果你被{D/BT_AGGRO}了，S1带治疗的奶妈会很有帮助。",
+      "jp": "{D/BT_AGGRO}を受けてしまった場合、S1で回復できる回復型が役立ちます。",
+      "kr": "{D/BT_AGGRO}에 걸렸을 때 S1에 힐이 있는 회복형이 도움이 됩니다.",
+      "zh": "如果你被{D/BT_AGGRO}了，S1带治疗的恢复型会很有帮助。",
       "fr": "Les Healers qui soignent sur S1 peuvent aider si vous finissez avec {D/BT_AGGRO}.",
       "es": "Los sanadores con curación en S1 pueden ayudar si terminas obteniendo {D/BT_AGGRO}."
     }

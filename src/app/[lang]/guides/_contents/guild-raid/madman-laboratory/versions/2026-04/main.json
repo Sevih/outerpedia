@@ -99,9 +99,9 @@
         {
           "p": {
             "en": "Remove the ranger geas if needed.",
-            "jp": "必要に応じてレンジャーのギアスを外してください。",
-            "kr": "필요시 레인저 기아스를 제거하세요.",
-            "zh": "如有需要，移除游侠誓约。",
+            "jp": "必要に応じてスピード型のギアスを外してください。",
+            "kr": "필요시 속도형 기아스를 제거하세요.",
+            "zh": "如有需要，移除速度型誓约。",
             "fr": "Retirez le geas ranger si nécessaire.",
             "es": "Quita el geas del ranger si es necesario."
           }

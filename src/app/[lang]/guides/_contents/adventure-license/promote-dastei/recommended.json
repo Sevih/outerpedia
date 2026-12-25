@@ -45,9 +45,9 @@
     "characters": ["Monad Eva", "Dianne", "Nella", "Viella"],
     "reason": {
       "en": "Healer options.",
-      "jp": "ヒーラーオプション。",
-      "kr": "힐러 옵션.",
-      "zh": "治疗选择。",
+      "jp": "回復型オプション。",
+      "kr": "회복형 옵션.",
+      "zh": "恢复型选择。",
       "fr": "Options de soigneur.",
       "es": "Opciones de sanador."
     }

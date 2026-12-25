@@ -25,9 +25,9 @@
     "characters": ["Tio", "Astei", "Liselotte"],
     "reason": {
       "en": "{E/Fire} healer to keep the team alive.",
-      "jp": "チームを生存させる{E/Fire}ヒーラー。",
-      "kr": "팀을 생존시키는 {E/Fire} 힐러.",
-      "zh": "让队伍存活的{E/Fire}治疗者。",
+      "jp": "チームを生存させる{E/Fire}回復型。",
+      "kr": "팀을 생존시키는 {E/Fire} 회복형.",
+      "zh": "让队伍存活的{E/Fire}恢复型。",
       "fr": "Soigneur {E/Fire} pour maintenir l'équipe en vie.",
       "es": "Sanador {E/Fire} para mantener al equipo con vida."
     }

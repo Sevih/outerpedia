@@ -408,25 +408,25 @@
           "ul": [
             {
               "en": "{I-A/Charmer's Golden Chalice}: Any defender can hold it to help them die faster. Give enough tankiness to survive first hit but NOT second hit, so Charmer's activates on first + second hit.",
-              "jp": "{I-A/Charmer's Golden Chalice}：任意のディフェンダーが持てる。最初の攻撃は生き残り、2回目は生き残らない程度の耐久で、1回目と2回目で黄金杯が発動",
-              "kr": "{I-A/Charmer's Golden Chalice}: 모든 디펜더가 보유 가능. 첫 번째 공격은 생존하고 두 번째는 못하는 정도의 탱킹으로 1번째+2번째 공격에서 황금잔 발동",
-              "zh": "{I-A/Charmer's Golden Chalice}：任何防御者都可以持有。给足够的坦度让他们能撑过第一击但撑不过第二击，这样黄金杯在第一和第二击都能触发",
+              "jp": "{I-A/Charmer's Golden Chalice}：任意の防御型が持てる。最初の攻撃は生き残り、2回目は生き残らない程度の耐久で、1回目と2回目で黄金杯が発動",
+              "kr": "{I-A/Charmer's Golden Chalice}: 모든 방어형이 보유 가능. 첫 번째 공격은 생존하고 두 번째는 못하는 정도의 탱킹으로 1번째+2번째 공격에서 황금잔 발동",
+              "zh": "{I-A/Charmer's Golden Chalice}：任何防御型都可以持有。给足够的坦度让他们能撑过第一击但撑不过第二击，这样黄金杯在第一和第二击都能触发",
               "fr": "{I-A/Charmer's Golden Chalice} : n'importe quel défenseur peut le porter pour mourir plus vite. Donnez assez de résistance pour survivre au premier coup mais PAS au second, afin que le Charmer's s'active au premier + second coup.",
               "es": "{I-A/Charmer's Golden Chalice}: cualquier Defensor puede llevarlo para ayudarlo a morir más rápido. Da suficiente resistencia para sobrevivir al primer golpe pero NO al segundo, para que Charmer's se active en el primer + segundo golpe."
             },
             {
               "en": "Defenders can also hold {I-A/Unholy Exsultet}",
-              "jp": "ディフェンダーは{I-A/Unholy Exsultet}も持てる",
-              "kr": "디펜더는 {I-A/Unholy Exsultet}도 보유 가능",
-              "zh": "防御者也可以持有{I-A/Unholy Exsultet}",
+              "jp": "防御型は{I-A/Unholy Exsultet}も持てる",
+              "kr": "방어형은 {I-A/Unholy Exsultet}도 보유 가능",
+              "zh": "防御型也可以持有{I-A/Unholy Exsultet}",
               "fr": "Les défenseurs peuvent aussi porter l'{I-A/Unholy Exsultet}",
               "es": "Los Defensores también pueden llevar {I-A/Unholy Exsultet}"
             },
             {
               "en": "Healers can hold {I-A/Starlight Road}",
-              "jp": "ヒーラーは{I-A/Starlight Road}を持てる",
-              "kr": "힐러는 {I-A/Starlight Road} 보유 가능",
-              "zh": "治疗者可以持有{I-A/Starlight Road}",
+              "jp": "回復型は{I-A/Starlight Road}を持てる",
+              "kr": "회복형은 {I-A/Starlight Road} 보유 가능",
+              "zh": "恢复型可以持有{I-A/Starlight Road}",
               "fr": "Les soigneurs peuvent porter le {I-A/Starlight Road}",
               "es": "Los Sanadores pueden llevar {I-A/Starlight Road}"
             }

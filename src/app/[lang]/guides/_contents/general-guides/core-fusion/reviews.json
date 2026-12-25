@@ -183,9 +183,9 @@
       },
       "s2": {
         "en": "Crystal Storm now inflicts {D/BT_DOT_POISON} unconditionally (was Fierce Offensive only). With Fierce Offensive: additional {D/BT_DOT_POISON} + {D/BT_SILENCE} on healers.",
-        "jp": "クリスタルストームが無条件で{D/BT_DOT_POISON}を付与（以前は猛攻時のみ）。猛攻時：追加{D/BT_DOT_POISON}＋ヒーラーに{D/BT_SILENCE}。",
-        "kr": "크리스탈 스톰이 무조건 {D/BT_DOT_POISON} 부여 (이전에는 맹공 시만). 맹공 시: 추가 {D/BT_DOT_POISON} + 힐러에 {D/BT_SILENCE}.",
-        "zh": "水晶风暴现在无条件施加{D/BT_DOT_POISON}（原仅猛烈攻势时）。猛烈攻势时：额外{D/BT_DOT_POISON}+对奶妈{D/BT_SILENCE}。",
+        "jp": "クリスタルストームが無条件で{D/BT_DOT_POISON}を付与（以前は猛攻時のみ）。猛攻時：追加{D/BT_DOT_POISON}＋回復型に{D/BT_SILENCE}。",
+        "kr": "크리스탈 스톰이 무조건 {D/BT_DOT_POISON} 부여 (이전에는 맹공 시만). 맹공 시: 추가 {D/BT_DOT_POISON} + 회복형에 {D/BT_SILENCE}.",
+        "zh": "水晶风暴现在无条件施加{D/BT_DOT_POISON}（原仅猛烈攻势时）。猛烈攻势时：额外{D/BT_DOT_POISON}+对恢复型{D/BT_SILENCE}。",
         "fr": "Crystal Storm inflige désormais {D/BT_DOT_POISON} inconditionnellement (avant : uniquement avec Fierce Offensive). Avec Fierce Offensive : {D/BT_DOT_POISON} supplémentaire + {D/BT_SILENCE} sur les healers.",
         "es": "Crystal Storm ahora inflige {D/BT_DOT_POISON} de forma incondicional (antes solo con Ofensiva Feroz). Con Ofensiva Feroz: {D/BT_DOT_POISON} adicional + {D/BT_SILENCE} en sanadores."
       },

@@ -59,9 +59,9 @@
       "names": ["Primine", "Astei", "Liselotte", "Viella"],
       "reason": {
         "en": "Healers.",
-        "jp": "ヒーラー。",
-        "kr": "힐러.",
-        "zh": "治疗角色。",
+        "jp": "回復型。",
+        "kr": "회복형.",
+        "zh": "恢复型角色。",
         "fr": "Healers.",
         "es": "Sanadores."
       }

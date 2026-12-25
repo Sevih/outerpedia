@@ -36,9 +36,9 @@
         },
         {
           "en": "In both phases, bring at least 1 healer for the {D/BT_STAT|ST_SPEED} thanks to the {B/COURAGE_AGAINST_DESPAIR} buff.",
-          "jp": "両フェーズで、{B/COURAGE_AGAINST_DESPAIR}バフによる{D/BT_STAT|ST_SPEED}のために、少なくとも1人のヒーラーを編成しましょう。",
-          "kr": "양 페이즈에서 {B/COURAGE_AGAINST_DESPAIR} 버프로 인한 {D/BT_STAT|ST_SPEED}를 위해 최소 1명의 힐러를 편성하세요.",
-          "zh": "在两个阶段中，至少带一名治疗师，通过{B/COURAGE_AGAINST_DESPAIR}buff来获得{D/BT_STAT|ST_SPEED}。",
+          "jp": "両フェーズで、{B/COURAGE_AGAINST_DESPAIR}バフによる{D/BT_STAT|ST_SPEED}のために、少なくとも1人の回復型を編成しましょう。",
+          "kr": "양 페이즈에서 {B/COURAGE_AGAINST_DESPAIR} 버프로 인한 {D/BT_STAT|ST_SPEED}를 위해 최소 1명의 회복형을 편성하세요.",
+          "zh": "在两个阶段中，至少带一名恢复型，通过{B/COURAGE_AGAINST_DESPAIR}buff来获得{D/BT_STAT|ST_SPEED}。",
           "fr": "Dans les deux phases, emmenez au moins 1 healer pour le {D/BT_STAT|ST_SPEED} grâce au buff {B/COURAGE_AGAINST_DESPAIR}.",
           "es": "En ambas fases, lleva al menos 1 sanador para el {D/BT_STAT|ST_SPEED} gracias al bono {B/COURAGE_AGAINST_DESPAIR}."
         }

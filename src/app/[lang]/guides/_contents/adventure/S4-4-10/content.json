@@ -42,9 +42,9 @@
     },
     {
       "en": "Bring {E/Fire} heroes, healer included, and avoid AoE skills unless he is under {D/BT_SEALED}: one careless AoE gives him {B/BT_BARRIER}, and that buff also lets his S3 detonate {D/BT_DOT_POISON}.",
-      "jp": "ヒーラーも含めて{E/Fire}で固め、{D/BT_SEALED}の付与中以外は全体攻撃スキルを避けましょう。うっかり全体攻撃を当てると{B/BT_BARRIER}を与え、その強化効果でS3が{D/BT_DOT_POISON}を起爆します。",
-      "kr": "힐러까지 {E/Fire} 영웅으로 편성하고, 보스가 {D/BT_SEALED} 상태가 아니라면 광역 스킬을 피하세요. 무심코 쓴 광역 공격이 {B/BT_BARRIER}을 주고, 그 강화 효과로 S3가 {D/BT_DOT_POISON}을 폭발시킵니다.",
-      "zh": "请连同治疗在内使用{E/Fire}英雄；除非他处于{D/BT_SEALED}状态，否则避免群攻技能：一次疏忽的群攻就会让他获得{B/BT_BARRIER}，而该增益又会使他的S3引爆{D/BT_DOT_POISON}。",
+      "jp": "回復型も含めて{E/Fire}で固め、{D/BT_SEALED}の付与中以外は全体攻撃スキルを避けましょう。うっかり全体攻撃を当てると{B/BT_BARRIER}を与え、その強化効果でS3が{D/BT_DOT_POISON}を起爆します。",
+      "kr": "회복형까지 {E/Fire} 영웅으로 편성하고, 보스가 {D/BT_SEALED} 상태가 아니라면 광역 스킬을 피하세요. 무심코 쓴 광역 공격이 {B/BT_BARRIER}을 주고, 그 강화 효과로 S3가 {D/BT_DOT_POISON}을 폭발시킵니다.",
+      "zh": "请连同恢复型在内使用{E/Fire}英雄；除非他处于{D/BT_SEALED}状态，否则避免群攻技能：一次疏忽的群攻就会让他获得{B/BT_BARRIER}，而该增益又会使他的S3引爆{D/BT_DOT_POISON}。",
       "fr": "Prenez des Héros {E/Fire}, Healer compris, et évitez les skills AoE sauf s'il est sous {D/BT_SEALED} : une seule AoE lui donne {B/BT_BARRIER}, et ce buff permet aussi à son S3 de faire exploser {D/BT_DOT_POISON}.",
       "es": "Lleva héroes {E/Fire}, Healer incluido, y evita las habilidades AoE salvo que tenga {D/BT_SEALED}: una sola le da {B/BT_BARRIER}, y ese buff también permite que su S3 detone {D/BT_DOT_POISON}."
     }

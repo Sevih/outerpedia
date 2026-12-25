@@ -3,9 +3,9 @@
     "characters": ["Monad Eva", "Nella", "Astei", "Viella"],
     "reason": {
       "en": "Healers with {B/BT_REMOVE_DEBUFF} and/or {B/BT_IMMUNE}.",
-      "jp": "{B/BT_REMOVE_DEBUFF}および/または{B/BT_IMMUNE}を持つヒーラー。",
-      "kr": "{B/BT_REMOVE_DEBUFF} 및/또는 {B/BT_IMMUNE}를 가진 힐러.",
-      "zh": "拥有{B/BT_REMOVE_DEBUFF}和/或{B/BT_IMMUNE}的治疗师。",
+      "jp": "{B/BT_REMOVE_DEBUFF}および/または{B/BT_IMMUNE}を持つ回復型。",
+      "kr": "{B/BT_REMOVE_DEBUFF} 및/또는 {B/BT_IMMUNE}를 가진 회복형.",
+      "zh": "拥有{B/BT_REMOVE_DEBUFF}和/或{B/BT_IMMUNE}的恢复型。",
       "fr": "Soigneurs avec {B/BT_REMOVE_DEBUFF} et/ou {B/BT_IMMUNE}.",
       "es": "Sanadores con {B/BT_REMOVE_DEBUFF} y/o {B/BT_IMMUNE}."
     }

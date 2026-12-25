@@ -86,9 +86,9 @@
       },
       {
         "en": "{P/Drakhan} starts with S3 to trigger a counter (giving {P/Monad Eva} +50 AP with {I-T/Vanguard's Charm} and +25 AP from allies being hit via healer passive).",
-        "jp": "{P/Drakhan}がS3で開始し、反撃を誘発（{I-T/Vanguard's Charm}で{P/Monad Eva}に+50 AP、ヒーラーパッシブで味方被弾時+25 AP）。",
-        "kr": "{P/Drakhan}이 S3로 시작하여 반격을 유도 ({I-T/Vanguard's Charm}으로 {P/Monad Eva}에게 +50 AP, 힐러 패시브로 아군 피격 시 +25 AP).",
-        "zh": "{P/Drakhan}以S3开场触发反击（{I-T/Vanguard's Charm}给{P/Monad Eva} +50 AP，治疗者被动在队友受击时+25 AP）。",
+        "jp": "{P/Drakhan}がS3で開始し、反撃を誘発（{I-T/Vanguard's Charm}で{P/Monad Eva}に+50 AP、回復型パッシブで味方被弾時+25 AP）。",
+        "kr": "{P/Drakhan}이 S3로 시작하여 반격을 유도 ({I-T/Vanguard's Charm}으로 {P/Monad Eva}에게 +50 AP, 회복형 패시브로 아군 피격 시 +25 AP).",
+        "zh": "{P/Drakhan}以S3开场触发反击（{I-T/Vanguard's Charm}给{P/Monad Eva} +50 AP，恢复型被动在队友受击时+25 AP）。",
         "fr": "{P/Drakhan} commence par S3 pour déclencher un counter (donnant +50 AP à {P/Monad Eva} via {I-T/Vanguard's Charm} et +25 AP grâce aux alliés touchés via la passive de healer).",
         "es": "{P/Drakhan} comienza con S3 para activar un contraataque (dando a {P/Monad Eva} +50 AP con {I-T/Vanguard's Charm} y +25 AP por aliados golpeados mediante la pasiva de sanador)."
       },

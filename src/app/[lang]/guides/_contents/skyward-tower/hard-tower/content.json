@@ -106,9 +106,9 @@
     },
     "healer-call-backup-preferred-with": {
       "en": "Healer: {B/BT_CALL_BACKUP} preferred with debuff cleanse.",
-      "jp": "ヒーラー：{B/BT_CALL_BACKUP}持ち、かつデバフ解除可能なものが望ましい。",
-      "kr": "힐러: {B/BT_CALL_BACKUP} 보유, 디버프 해제 가능자 권장.",
-      "zh": "治疗:推荐拥有{B/BT_CALL_BACKUP}且能清除Debuff的角色。",
+      "jp": "回復型：{B/BT_CALL_BACKUP}持ち、かつデバフ解除可能なものが望ましい。",
+      "kr": "회복형: {B/BT_CALL_BACKUP} 보유, 디버프 해제 가능자 권장.",
+      "zh": "恢复型:推荐拥有{B/BT_CALL_BACKUP}且能清除Debuff的角色。",
       "fr": "Healer : {B/BT_CALL_BACKUP} et capable de purger les debuffs.",
       "es": "Sanador: se prefiere {B/BT_CALL_BACKUP} con limpieza de debuff."
     },
@@ -154,9 +154,9 @@
     },
     "water-healer": {
       "en": "{E/Water} healer",
-      "jp": "{E/Water}ヒーラー",
-      "kr": "{E/Water} 힐러",
-      "zh": "{E/Water}治疗",
+      "jp": "{E/Water}回復型",
+      "kr": "{E/Water} 회복형",
+      "zh": "{E/Water}恢复型",
       "fr": "Healer {E/Water}",
       "es": "Sanador {E/Water}"
     },
@@ -266,17 +266,17 @@
     },
     "call-backup-healers-and-ap": {
       "en": "{B/BT_CALL_BACKUP} healers and AP battery",
-      "jp": "{B/BT_CALL_BACKUP}持ちのヒーラー兼APバッテリー",
-      "kr": "{B/BT_CALL_BACKUP} 힐러 및 AP 배터리",
-      "zh": "拥有{B/BT_CALL_BACKUP}的治疗兼AP电池",
+      "jp": "{B/BT_CALL_BACKUP}持ちの回復型兼APバッテリー",
+      "kr": "{B/BT_CALL_BACKUP} 회복형 및 AP 배터리",
+      "zh": "拥有{B/BT_CALL_BACKUP}的恢复型兼AP电池",
       "fr": "Healers {B/BT_CALL_BACKUP} et batterie d'AP",
       "es": "Sanadores {B/BT_CALL_BACKUP} y batería de AP"
     },
     "healer-with-resurrection-or-revival": {
       "en": "Healer with {B/BT_RESURRECTION} or {B/BT_REVIVAL}",
-      "jp": "{B/BT_RESURRECTION}または{B/BT_REVIVAL}を持つヒーラー",
-      "kr": "{B/BT_RESURRECTION} 또는 {B/BT_REVIVAL}을 보유한 힐러",
-      "zh": "拥有{B/BT_RESURRECTION}或{B/BT_REVIVAL}的治疗",
+      "jp": "{B/BT_RESURRECTION}または{B/BT_REVIVAL}を持つ回復型",
+      "kr": "{B/BT_RESURRECTION} 또는 {B/BT_REVIVAL}을 보유한 회복형",
+      "zh": "拥有{B/BT_RESURRECTION}或{B/BT_REVIVAL}的恢复型",
       "fr": "Healer avec {B/BT_RESURRECTION} ou {B/BT_REVIVAL}",
       "es": "Sanador con {B/BT_RESURRECTION} o {B/BT_REVIVAL}"
     }

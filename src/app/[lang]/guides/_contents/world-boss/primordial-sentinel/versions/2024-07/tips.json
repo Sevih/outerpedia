@@ -112,9 +112,9 @@
         },
         {
           "en": "Cleanse = \"healer action\", which applies {D/BT_STAT|ST_SPEED} to boss.",
-          "jp": "解除 = 「ヒーラーアクション」であり、ボスに{D/BT_STAT|ST_SPEED}を付与します。",
-          "kr": "해제 = \"힐러 액션\"이며 보스에게 {D/BT_STAT|ST_SPEED}를 부여합니다.",
-          "zh": "解除 = \"治疗师行动\"，会给Boss施加{D/BT_STAT|ST_SPEED}。",
+          "jp": "解除 = 「回復型アクション」であり、ボスに{D/BT_STAT|ST_SPEED}を付与します。",
+          "kr": "해제 = \"회복형 액션\"이며 보스에게 {D/BT_STAT|ST_SPEED}를 부여합니다.",
+          "zh": "解除 = \"恢复型行动\"，会给Boss施加{D/BT_STAT|ST_SPEED}。",
           "fr": "Cleanse = « action de healer », ce qui applique {D/BT_STAT|ST_SPEED} au boss.",
           "es": "Purificar = \"acción de sanador\", lo cual aplica {D/BT_STAT|ST_SPEED} al jefe."
         },

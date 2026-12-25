@@ -2202,9 +2202,9 @@ export const LABELS = {
   },
   crit_class: {
     en: '**Class:** Strikers gain an extra +5% (10% total).',
-    jp: '**クラス：** ストライカーは追加で+5%（合計10%）。',
-    kr: '**클래스:** 스트라이커는 추가로 +5%(합계 10%).',
-    zh: '**职业：** 打击者额外获得+5%（共10%）。',
+    jp: '**クラス：** 攻撃型は追加で+5%（合計10%）。',
+    kr: '**클래스:** 공격형은 추가로 +5%(합계 10%).',
+    zh: '**职业：** 攻击型额外获得+5%（共10%）。',
     fr: '**Classe :** les Strikers gagnent +5% supplémentaires (10% au total).',
     es: '**Clase:** los Atacantes ganan un +5% extra (10% total).',
   },

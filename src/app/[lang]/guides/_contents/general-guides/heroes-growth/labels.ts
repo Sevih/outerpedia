@@ -510,8 +510,8 @@ export const GEAR_POINTS: LocalizedText[] = [
   {
     en: 'Legendary Weapons and Accessories have class restrictions (e.g., only usable by Mages).',
     jp: 'レジェンド武器とアクセサリーにはクラス制限があります（例：魔法型のみ使用可能）。',
-    kr: '전설 무기와 악세서리에는 클래스 제한이 있습니다(예: 마법사만 사용 가능).',
-    zh: '传说武器和饰品有职业限制（例如仅法师可用）。',
+    kr: '전설 무기와 악세서리에는 클래스 제한이 있습니다(예: 마법형만 사용 가능).',
+    zh: '传说武器和饰品有职业限制（例如仅魔法型可用）。',
     fr: 'Les Legendary Weapons et Accessories ont des restrictions de class (ex : utilisables uniquement par les Mages).',
     es: 'Las Armas y Accesorios Legendarios tienen restricciones de clase (por ejemplo, solo utilizables por Magos).',
   },

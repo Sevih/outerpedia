@@ -36,9 +36,9 @@
     "characters": ["Monad Eva"],
     "reason": {
       "en": "Healer with {B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF} and {B/BT_CALL_BACKUP}.",
-      "jp": "{B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF}と{B/BT_CALL_BACKUP}を持つヒーラー。",
-      "kr": "{B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF}와 {B/BT_CALL_BACKUP}를 가진 힐러.",
-      "zh": "拥有{B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF}和{B/BT_CALL_BACKUP}的治疗者。",
+      "jp": "{B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF}と{B/BT_CALL_BACKUP}を持つ回復型。",
+      "kr": "{B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF}와 {B/BT_CALL_BACKUP}를 가진 회복형.",
+      "zh": "拥有{B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF}和{B/BT_CALL_BACKUP}的恢复型。",
       "fr": "Soigneur avec {B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF} et {B/BT_CALL_BACKUP}.",
       "es": "Sanador con {B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF} y {B/BT_CALL_BACKUP}."
     }

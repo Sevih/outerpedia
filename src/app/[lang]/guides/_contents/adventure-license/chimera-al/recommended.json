@@ -22,9 +22,9 @@
     "characters": ["Liselotte", "Astei"],
     "reason": {
       "en": "{E/Fire} healers.",
-      "jp": "{E/Fire}ヒーラー。",
-      "kr": "{E/Fire} 힐러.",
-      "zh": "{E/Fire}奶妈。",
+      "jp": "{E/Fire}回復型。",
+      "kr": "{E/Fire} 회복형.",
+      "zh": "{E/Fire}恢复型。",
       "fr": "Soigneurs {E/Fire}.",
       "es": "Sanadores de {E/Fire}."
     }
