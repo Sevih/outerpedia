@@ -68,8 +68,8 @@
           "characters": ["Mystic Sage Ame", "Skadi"],
           "reason": {
             "en": "Cooldown decrease and damage buffs.",
-            "jp": "クールダウン短縮とダメージバフ。",
-            "kr": "쿨다운 감소 및 피해 증가 버프.",
+            "jp": "スキルターン短縮とダメージバフ。",
+            "kr": "쿨타임 감소 및 피해 증가 버프.",
             "zh": "缩短冷却时间并提供伤害增益。",
             "fr": "Réduction de cooldown et buffs de dégâts.",
             "es": "Reducción de tiempo de reutilización y bonos de daño."
@@ -81,7 +81,7 @@
             "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} once damage ramps up.",
             "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
             "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
-            "zh": "{B/BT_CALL_BACKUP}连携攻击、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
+            "zh": "{B/BT_CALL_BACKUP}夹攻、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."
           }
@@ -223,7 +223,7 @@
             "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} once damage ramps up.",
             "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
             "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
-            "zh": "{B/BT_CALL_BACKUP}连携攻击、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
+            "zh": "{B/BT_CALL_BACKUP}夹攻、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."
           }

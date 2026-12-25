@@ -36,15 +36,15 @@
       "en": "Save chains until the boss enrages.",
       "jp": "ボスが狂暴化するまでチェーンを温存しましょう。",
       "kr": "보스가 광폭화할 때까지 체인을 아껴두세요.",
-      "zh": "在Boss狂暴前保留连锁点数。",
+      "zh": "在Boss狂暴前保留连携点数。",
       "fr": "Gardez les chains jusqu'à ce que le Boss enrage.",
       "es": "Guarda las cadenas hasta que el jefe entre en furia."
     },
     {
       "en": "You can try to burn it down with a {D/BT_FIXED_DAMAGE} Skill Chain.",
-      "jp": "{D/BT_FIXED_DAMAGE}チェーン攻撃で一気に倒すこともできます。",
-      "kr": "{D/BT_FIXED_DAMAGE} 체인 공격으로 한 번에 처치할 수도 있습니다.",
-      "zh": "你可以尝试用{D/BT_FIXED_DAMAGE}连锁攻击快速击杀。",
+      "jp": "{D/BT_FIXED_DAMAGE}チェーンスキルで一気に倒すこともできます。",
+      "kr": "{D/BT_FIXED_DAMAGE} 스킬 체인으로 한 번에 처치할 수도 있습니다.",
+      "zh": "你可以尝试用{D/BT_FIXED_DAMAGE}连携技能快速击杀。",
       "fr": "Vous pouvez tenter de le burn down avec une Skill Chain en {D/BT_FIXED_DAMAGE}.",
       "es": "Puedes intentar derribarlo con el ataque en cadena de {D/BT_FIXED_DAMAGE}."
     }
@@ -98,7 +98,7 @@
       "characters": ["Gnosis Nella", "Tamamo-no-Mae"],
       "reason": {
         "en": "{D/BT_FIXED_DAMAGE} Starters.",
-        "jp": "{D/BT_FIXED_DAMAGE}スターター。",
+        "jp": "{D/BT_FIXED_DAMAGE}初手。",
         "kr": "{D/BT_FIXED_DAMAGE} 스타터.",
         "zh": "{D/BT_FIXED_DAMAGE}先手。",
         "fr": "Starters {D/BT_FIXED_DAMAGE}.",
@@ -109,9 +109,9 @@
       "characters": ["Demiurge Stella", "Iota", "Laplace", "Ryu Lion", "Heatwave Cop Delta"],
       "reason": {
         "en": "{D/BT_FIXED_DAMAGE} Finishers.",
-        "jp": "{D/BT_FIXED_DAMAGE}フィニッシャー。",
+        "jp": "{D/BT_FIXED_DAMAGE}トドメ。",
         "kr": "{D/BT_FIXED_DAMAGE} 피니셔.",
-        "zh": "{D/BT_FIXED_DAMAGE}终结者。",
+        "zh": "{D/BT_FIXED_DAMAGE}收尾。",
         "fr": "Finishers {D/BT_FIXED_DAMAGE}.",
         "es": "{D/BT_FIXED_DAMAGE} Finalizadores."
       }

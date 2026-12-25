@@ -3,8 +3,8 @@
     {
       "en": "Deals increased damage to {D/BT_STUN} targets with ultimate skill.",
       "jp": "究極スキルで{D/BT_STUN}状態のターゲットに増加したダメージを与えます。",
-      "kr": "궁극기로 {D/BT_STUN} 상태의 대상에게 증가된 데미지를 입힙니다.",
-      "zh": "使用终极技能对{D/BT_STUN}状态的目标造成增加的伤害。",
+      "kr": "필살기로 {D/BT_STUN} 상태의 대상에게 증가된 데미지를 입힙니다.",
+      "zh": "使用必杀技对{D/BT_STUN}状态的目标造成增加的伤害。",
       "fr": "Inflige des dégâts accrus aux cibles {D/BT_STUN} avec sa compétence ultime.",
       "es": "Inflige daño aumentado a objetivos {D/BT_STUN} con la skill definitiva."
     },

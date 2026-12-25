@@ -42,7 +42,7 @@
               "en": "{P/Sterope} : S3 and Skill Chain with her first",
               "jp": "{P/Sterope} : S3を使い、最初にチェーンスキル",
               "kr": "{P/Sterope} : S3 사용 후 먼저 스킬 체인",
-              "zh": "{P/Sterope} : 使用S3，首先进行技能连锁",
+              "zh": "{P/Sterope} : 使用S3，首先进行连携技能",
               "fr": "{P/Sterope} : S3 et lancez le Skill Chain avec elle en premier",
               "es": "{P/Sterope}: S3 y Skill Chain con ella primero"
             },
@@ -137,7 +137,7 @@
     {
       "title": {
         "en": "Burn Team",
-        "jp": "バーン編成",
+        "jp": "火傷編成",
         "kr": "화상 팀",
         "zh": "烧伤队伍",
         "fr": "Équipe Burn",
@@ -274,7 +274,7 @@
               "en": "Accessory: ATK% preferred. Effectiveness accessory if you can't reach required effectiveness. {I-A/Gorgon's Vanity [Defender]} as last resort (doesn't help effectiveness on Burst 3 and you have 1 turn without the buff)",
               "jp": "アクセサリー：攻撃力%優先。必要な効果命中に達しない場合は効果命中アクセサリー。最終手段として{I-A/Gorgon's Vanity [Defender]}（バースト3では効果命中の恩恵がなく、1ターンバフなしになる）",
               "kr": "악세서리: 공격력% 우선. 필요한 효과 적중에 도달 못하면 효과 적중 악세서리. 최후의 수단으로 {I-A/Gorgon's Vanity [Defender]}(버스트 3에서 효과 적중 도움 안 되고 1턴 버프 없음)",
-              "zh": "饰品：攻击力%优先。效果命中饰品如果达不到需要的效果命中。{I-A/Gorgon's Vanity [Defender]}作为最后手段（爆发3不提供效果命中且有1回合没有buff）",
+              "zh": "饰品：攻击力%优先。效果命中饰品如果达不到需要的效果命中。{I-A/Gorgon's Vanity [Defender]}作为最后手段（爆发3不提供效果命中且有1回合没有增益）",
               "fr": "Accessoire : ATK% de préférence. Accessoire d'efficacité si vous ne pouvez pas atteindre l'efficacité requise. {I-A/Gorgon's Vanity [Defender]} en dernier recours (n'aide pas l'efficacité sur le Burst 3 et vous avez 1 tour sans le buff)",
               "es": "Accesorio: se prefiere ATK%. Accesorio de efectividad si no puedes alcanzar la efectividad requerida. {I-A/Gorgon's Vanity [Defender]} como último recurso (no ayuda a la efectividad en Burst 3 y tienes 1 turno sin el bono)"
             },
@@ -288,15 +288,15 @@
             },
             {
               "en": "Crit Rate lets the boss counter to apply more burns to himself which is good as long as your shield can hold up",
-              "jp": "会心率はボスのカウンターで自分にバーンを付与させる（シールドが持つ限り有効）",
-              "kr": "치명타는 보스가 카운터로 자신에게 화상을 더 적용하게 함(실드가 버틸 수 있다면 좋음)",
+              "jp": "会心率はボスの反撃で自分に火傷を付与させる（シールドが持つ限り有効）",
+              "kr": "치명타는 보스가 반격으로 자신에게 화상을 더 적용하게 함(실드가 버틸 수 있다면 좋음)",
               "zh": "暴击率让Boss反击时给自己上更多烧伤（只要盾能撑住就好）",
               "fr": "Le Taux Critique permet au Boss de contre-attaquer pour s'appliquer plus de burns, ce qui est bon tant que votre bouclier tient",
               "es": "La Tasa CRIT permite que el contraataque del jefe se aplique más quemaduras a sí mismo, lo cual es bueno mientras tu escudo aguante"
             },
             {
               "en": "AVOID Resilience - You're relying on the burn to go into revenge range. Ember has 160 resilience naturally while boss has 167 effectiveness.",
-              "jp": "効果抵抗を避ける - リベンジ範囲に入るためにバーンに依存。エンバーは自然に160の効果抵抗、ボスは167の効果命中",
+              "jp": "効果抵抗を避ける - 復讐範囲に入るために火傷に依存。エンバーは自然に160の効果抵抗、ボスは167の効果命中",
               "kr": "효과 저항 피하기 - 복수 범위에 들어가기 위해 화상에 의존. 엠버는 자연적으로 160 효과 저항, 보스는 167 효과 적중",
               "zh": "避免效果抵抗 - 依靠烧伤进入复仇范围。炎珀自带160效果抵抗，Boss有167效果命中",
               "fr": "ÉVITEZ la Résilience — vous comptez sur le burn pour entrer en portée de revenge. Ember a 160 de résilience naturellement tandis que le Boss a 167 d'efficacité.",
@@ -344,9 +344,9 @@
           "ul": [
             {
               "en": "{P/Omega Nadja} - Passive damage reduction with shield. DO NOT use her EE (gives unwanted dmg reduction vs light and effectiveness which can cause counter into speed debuff). Might need to reset her level at lower stages.",
-              "jp": "{P/Omega Nadja} - シールド付きパッシブダメージ軽減。EEは使わない（光への不要なダメージ軽減と効果命中を与え、スピードデバフへのカウンターを引き起こす可能性）。低ステージではレベルリセットが必要かも",
-              "kr": "{P/Omega Nadja} - 실드와 함께 패시브 피해 감소. EE 사용 금지(원치 않는 명속성 피해 감소와 효과 적중을 주어 속도 디버프로 카운터 유발 가능). 낮은 스테이지에서 레벨 리셋 필요할 수 있음",
-              "zh": "{P/Omega Nadja} - 护盾被动减伤。不要用她的EE（会给予不需要的光属性减伤和效果命中，可能导致反击触发速度debuff）。低层可能需要重置等级",
+              "jp": "{P/Omega Nadja} - シールド付きパッシブダメージ軽減。EEは使わない（光への不要なダメージ軽減と効果命中を与え、スピードデバフへの反撃を引き起こす可能性）。低ステージではレベルリセットが必要かも",
+              "kr": "{P/Omega Nadja} - 실드와 함께 패시브 피해 감소. EE 사용 금지(원치 않는 명속성 피해 감소와 효과 적중을 주어 속도 디버프로 반격 유발 가능). 낮은 스테이지에서 레벨 리셋 필요할 수 있음",
+              "zh": "{P/Omega Nadja} - 护盾被动减伤。不要用她的EE（会给予不需要的光属性减伤和效果命中，可能导致反击触发速度减益）。低层可能需要重置等级",
               "fr": "{P/Omega Nadja} — Réduction de dégâts passive avec bouclier. N'utilisez PAS son EE (donne une réduction de dégâts indésirable contre Light et de l'efficacité, ce qui peut provoquer une contre-attaque infligeant un debuff de vitesse). Il peut être nécessaire de réinitialiser son niveau aux stages inférieurs.",
               "es": "{P/Omega Nadja} - Reducción de daño pasiva con escudo. NO uses su EE (da reducción de daño no deseada contra Luz y Efectividad, lo que puede causar contraataque en debuff de velocidad). Puede que necesites resetear su nivel en etapas más bajas."
             },
@@ -388,8 +388,8 @@
           "p": {
             "en": "Best combination: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} makes boss non-crits do less than 100 DMG overall, even on its enrage ultimate, making it far easier to survive.",
             "jp": "最高の組み合わせ：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}でボスの非会心ダメージージを100以下に抑え、狂暴化アルティメットでも生存が容易に。",
-            "kr": "최고의 조합: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}로 보스 비치명 피해를 100 이하로, 광폭화 궁극기에서도 생존이 훨씬 쉬워짐.",
-            "zh": "最佳组合：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}让Boss非暴击伤害低于100，即使是狂暴大招也能轻松生存。",
+            "kr": "최고의 조합: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}로 보스 비치명 피해를 100 이하로, 광폭화 필살기에서도 생존이 훨씬 쉬워짐.",
+            "zh": "最佳组合：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}让Boss非暴击伤害低于100，即使是狂暴必杀技也能轻松生存。",
             "fr": "Meilleure combinaison : {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} fait que les coups non-critiques du Boss infligent moins de 100 de dégâts au total, même sur son ultime d'enrage, ce qui rend la survie bien plus facile.",
             "es": "Mejor combinación: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} hace que los golpes no críticos del jefe hagan menos de 100 de daño en total, incluso en su definitiva de enfurecimiento, facilitando mucho la supervivencia."
           }
@@ -470,7 +470,7 @@
             },
             {
               "en": "Enough tankiness to survive the first 2 hits (including crit) + burn damage",
-              "jp": "最初の2回の攻撃（会心含む）+ バーンダメージを生き残る程度の耐久",
+              "jp": "最初の2回の攻撃（会心含む）+ 火傷ダメージを生き残る程度の耐久",
               "kr": "첫 2번의 공격(치명타 포함) + 화상 피해를 생존할 정도의 탱킹",
               "zh": "足够的坦度撑过前2次攻击（包括暴击）+ 烧伤伤害",
               "fr": "Assez de résistance pour survivre aux 2 premiers coups (critique compris) + les dégâts de burn",
@@ -486,7 +486,7 @@
             },
             {
               "en": "On her turn: Use Burst S3 or Burst 2 to top up {P/Ember}'s health before the burn damage so you survive",
-              "jp": "ターン時：バーンダメージ前にバーストS3またはバースト2で{P/Ember}のHPを回復",
+              "jp": "ターン時：火傷ダメージ前にバーストS3またはバースト2で{P/Ember}のHPを回復",
               "kr": "자기 턴: 화상 피해 전에 버스트 S3 또는 버스트 2로 {P/Ember} HP 회복",
               "zh": "轮到她时：在烧伤伤害前用爆发S3或爆发2回复{P/Ember}的生命值",
               "fr": "À son tour : utilisez le Burst S3 ou le Burst 2 pour remonter les HP d'{P/Ember} avant les dégâts de burn afin de survivre",
@@ -507,7 +507,7 @@
     {
       "title": {
         "en": "Safe Burn Team",
-        "jp": "安定バーン編成",
+        "jp": "安定火傷編成",
         "kr": "안정 화상 팀",
         "zh": "稳定烧伤队伍",
         "fr": "Équipe Burn sécurisée",
@@ -535,7 +535,7 @@
             "en": "IMPORTANT: If you have a 6★ {P/Monad Eva}, her starting seal extra skill debuff prevents {P/Akari} from placing resilience down. Use an effectiveness accessory on {P/Maxie} instead.",
             "jp": "重要：6★ {P/Monad Eva}がいる場合、開始時の封印追加スキルデバフにより{P/Akari}が効果抵抗ダウンを付与できません。代わりに{P/Maxie}に効果命中アクセサリーを使用。",
             "kr": "중요: 6★ {P/Monad Eva}가 있다면, 시작 시 봉인 추가 스킬 디버프로 {P/Akari}가 효과 저항 감소를 부여 못함. 대신 {P/Maxie}에 효과 적중 악세서리 사용.",
-            "zh": "重要：如果有6★ {P/Monad Eva}，她开始时的封印额外技能debuff会阻止{P/Akari}施加效果抵抗降低。改为给{P/Maxie}使用效果命中饰品。",
+            "zh": "重要：如果有6★ {P/Monad Eva}，她开始时的封印额外技能减益会阻止{P/Akari}施加效果抵抗降低。改为给{P/Maxie}使用效果命中饰品。",
             "fr": "IMPORTANT : si vous avez une {P/Monad Eva} 6★, son debuff de seal de compétence supplémentaire en début de combat empêche {P/Akari} de placer la réduction de résilience. Utilisez plutôt un accessoire d'efficacité sur {P/Maxie}.",
             "es": "IMPORTANTE: si tienes un {P/Monad Eva} de 6★, su debuff de habilidad extra de sello inicial impide que {P/Akari} aplique Resiliencia -. Usa un accesorio de Efectividad en {P/Maxie} en su lugar."
           }
@@ -563,8 +563,8 @@
             {
               "en": "{P/Monad Eva}: 164 speed (3 turns total) - Her turn 2 must come before {P/Maxie}'s turn 3. Her last turn must be just before the boss uses its enrage ultimate to use Burst 3. If this isn't happening, make her faster.",
               "jp": "{P/Monad Eva}：スピード164（計3ターン）- 2ターン目は{P/Maxie}の3ターン目より前。最後のターンはボスの狂暴化アルティメット直前にバースト3を使う。そうなっていなければ速くする",
-              "kr": "{P/Monad Eva}: 속도 164 (총 3턴) - 2턴째는 {P/Maxie}의 3턴째보다 먼저. 마지막 턴은 보스 광폭화 궁극기 직전에 버스트 3 사용. 안 되면 더 빠르게",
-              "zh": "{P/Monad Eva}：速度164（共3回合）- 第2回合必须在{P/Maxie}第3回合之前。最后一回合必须在Boss狂暴大招前使用爆发3。如果不是这样就加速",
+              "kr": "{P/Monad Eva}: 속도 164 (총 3턴) - 2턴째는 {P/Maxie}의 3턴째보다 먼저. 마지막 턴은 보스 광폭화 필살기 직전에 버스트 3 사용. 안 되면 더 빠르게",
+              "zh": "{P/Monad Eva}：速度164（共3回合）- 第2回合必须在{P/Maxie}第3回合之前。最后一回合必须在Boss狂暴必杀技前使用爆发3。如果不是这样就加速",
               "fr": "{P/Monad Eva} : 164 de vitesse (3 tours au total) — son tour 2 doit arriver avant le tour 3 de {P/Maxie}. Son dernier tour doit être juste avant que le Boss n'utilise son ultime d'enrage pour utiliser le Burst 3. Si ce n'est pas le cas, rendez-la plus rapide.",
               "es": "{P/Monad Eva}: 164 de velocidad (3 turnos en total) - Su turno 2 debe llegar antes del turno 3 de {P/Maxie}. Su último turno debe ser justo antes de que el jefe use su definitiva de enfurecimiento para usar Burst 3. Si esto no ocurre, hazla más rápida."
             },
@@ -722,7 +722,7 @@
               "en": "Move order if applying resilience down: S2 - S3 - S1 - Chain - Burst 3 S2 - S3",
               "jp": "効果抵抗ダウン付与時の行動順：S2 - S3 - S1 - チェーン - バースト3 S2 - S3",
               "kr": "효과 저항 감소 부여 시 행동 순서: S2 - S3 - S1 - 체인 - 버스트 3 S2 - S3",
-              "zh": "施加效果抵抗降低时行动顺序：S2 - S3 - S1 - 连锁 - 爆发3 S2 - S3",
+              "zh": "施加效果抵抗降低时行动顺序：S2 - S3 - S1 - 连携 - 爆发3 S2 - S3",
               "fr": "Ordre des actions si vous appliquez la réduction de résilience : S2 - S3 - S1 - Chain - Burst 3 S2 - S3",
               "es": "Orden de movimiento si aplicas reducción de Resistencia: S2 - S3 - S1 - Chain - Burst 3 S2 - S3"
             },
@@ -730,7 +730,7 @@
               "en": "Move order if NOT applying resilience down ({P/Maxie} has 268 effectiveness): S1 - S1 - Burst 3 S2 - Chain - S3 - S2",
               "jp": "効果抵抗ダウン付与なし時の行動順（{P/Maxie}効果命中268）：S1 - S1 - バースト3 S2 - チェーン - S3 - S2",
               "kr": "효과 저항 감소 부여 안 할 때 행동 순서 ({P/Maxie} 효과 적중 268): S1 - S1 - 버스트 3 S2 - 체인 - S3 - S2",
-              "zh": "不施加效果抵抗降低时行动顺序（{P/Maxie}效果命中268）：S1 - S1 - 爆发3 S2 - 连锁 - S3 - S2",
+              "zh": "不施加效果抵抗降低时行动顺序（{P/Maxie}效果命中268）：S1 - S1 - 爆发3 S2 - 连携 - S3 - S2",
               "fr": "Ordre des actions si vous N'appliquez PAS la réduction de résilience ({P/Maxie} a 268 d'efficacité) : S1 - S1 - Burst 3 S2 - Chain - S3 - S2",
               "es": "Orden de movimiento si NO aplicas reducción de Resistencia ({P/Maxie} tiene 268 de efectividad): S1 - S1 - Burst 3 S2 - Chain - S3 - S2"
             }
@@ -838,7 +838,7 @@
               "en": "Move order: S3 - Chain - S2",
               "jp": "行動順：S3 - チェーン - S2",
               "kr": "행동 순서: S3 - 체인 - S2",
-              "zh": "行动顺序：S3 - 连锁 - S2",
+              "zh": "行动顺序：S3 - 连携 - S2",
               "fr": "Ordre des actions : S3 - Chain - S2",
               "es": "Orden de movimiento: S3 - Chain - S2"
             }

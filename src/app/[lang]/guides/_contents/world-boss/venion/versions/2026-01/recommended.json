@@ -14,8 +14,8 @@
           "characters": ["Gnosis Dahlia"],
           "reason": {
             "en": "Since the boss has 100% critical hit chance, place her in the leftmost position and she'll counter every time.",
-            "jp": "ボスは100%会心率を持つため、最左に配置すれば毎回カウンターが発動します。",
-            "kr": "보스가 100% 치명타율을 가지므로 맨 왼쪽에 배치하면 매 공격마다 카운터가 발동합니다.",
+            "jp": "ボスは100%会心率を持つため、最左に配置すれば毎回反撃が発動します。",
+            "kr": "보스가 100% 치명타율을 가지므로 맨 왼쪽에 배치하면 매 공격마다 반격이 발동합니다.",
             "zh": "由于Boss拥有100%暴击率，将其放在最左边每次攻击都会触发反击。",
             "fr": "Comme le boss a 100% de chance de coup critique, placez-la dans la position la plus à gauche et elle counter à chaque fois.",
             "es": "Como el jefe tiene 100% de Tasa CRIT, colócala en la posición más a la izquierda y contraatacará todas las veces."
@@ -49,7 +49,7 @@
             "en": "She pushes herself when dual or skill chain, allowing her to play 2 times if you perform at least 2 Dual Attacks or Skill Chains after she acts.",
             "jp": "協撃やチェーンスキル時に自身をプッシュし、行動後に2回以上の協撃/チェーンを行えば2回行動可能。",
             "kr": "협공이나 스킬 체인 시 자신을 푸시하여, 행동 후 2회 이상의 협공/체인을 수행하면 2회 행동 가능.",
-            "zh": "在协攻或连携技能时推进自己，如果她行动后进行至少2次协攻/连携，可以行动2次。",
+            "zh": "在夹攻或连携技能时推进自己，如果她行动后进行至少2次夹攻/连携，可以行动2次。",
             "fr": "Elle se pousse elle-même en dual ou skill chain, lui permettant de jouer 2 fois si vous effectuez au moins 2 Dual Attacks ou Skill Chains après qu'elle ait joué.",
             "es": "Se empuja a sí misma cuando hay un ataque dual o de cadena de skill, permitiéndole jugar 2 veces si realizas al menos 2 ataques duales/de cadena después de que actúe."
           }

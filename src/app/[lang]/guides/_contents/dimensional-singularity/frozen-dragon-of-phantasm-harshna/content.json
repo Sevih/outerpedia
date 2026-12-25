@@ -3,7 +3,7 @@
     "en": "Water-element Striker boss featured in the Dimensional Singularity rotation. Buff/debuff manipulation mechanics: dispels the leftmost target's buffs, cleanses its own debuffs, and takes +100% damage from targets with Critical Damage Increase.",
     "jp": "次元特異点ローテーションに登場する水属性攻撃型ボス。バフ/デバフ操作のメカニクス：最左の対象の強化効果を解除し、自分の弱体効果を浄化、会心ダメージ増加を保有する対象から受けるダメージが+100%。",
     "kr": "차원 특이점 로테이션에 등장하는 수속성 공격형 보스. 강화/약화 효과 조작 메커닉: 가장 좌측 대상의 강화 효과를 해제하고, 자신의 약화 효과를 정화하며, 치명 피해 증가를 보유한 대상에게 받는 피해가 +100%.",
-    "zh": "出现在次元奇点轮换中的水属性攻击型Boss。Buff/Debuff操作机制：解除最左侧目标的强化效果，净化自身弱化效果，受到持有暴击伤害提升的目标的伤害+100%。",
+    "zh": "出现在次元奇点轮换中的水属性攻击型Boss。增益/减益操作机制：解除最左侧目标的强化效果，净化自身弱化效果，受到持有暴击伤害提升的目标的伤害+100%。",
     "fr": "Boss Striker d'élément Water présent dans la rotation de la Singularité dimensionnelle. Mécaniques de manipulation de buffs/debuffs : dissipe les buffs de la cible la plus à gauche, purifie ses propres debuffs et subit +100% de dégâts de la part des cibles ayant une Augmentation de Dégâts Critiques.",
     "es": "Jefe Atacante de elemento Agua presente en la rotación de Singularidad Dimensional. Mecánicas de manipulación de bonos/debuffs: elimina los bonos del objetivo más a la izquierda, purifica sus propios debuffs, y recibe +100% de daño de objetivos con Aumento de Daño CRIT."
   },
@@ -173,7 +173,7 @@
             "en": "Pick 3. +20% Max HP transcend bonus at 4★, {B/BT_CALL_BACKUP} dual attacks while alive. {P/Primine} or another {C/Healer|Reliever} can substitute.",
             "jp": "3体から選択。4★の超越で+20% 最大HPボーナス、生存中は{B/BT_CALL_BACKUP}の連携。{P/Primine}や他の{C/Healer|Reliever}で代替可能。",
             "kr": "3명 중 선택. 4★ 초월로 +20% 최대 체력 보너스, 생존 중 {B/BT_CALL_BACKUP} 협공. {P/Primine} 또는 다른 {C/Healer|Reliever}로 대체 가능.",
-            "zh": "三选一。4★超越提供+20%最大生命值加成，存活时提供{B/BT_CALL_BACKUP}连携攻击。可用{P/Primine}或其他{C/Healer|Reliever}替代。",
+            "zh": "三选一。4★超越提供+20%最大生命值加成，存活时提供{B/BT_CALL_BACKUP}夹攻。可用{P/Primine}或其他{C/Healer|Reliever}替代。",
             "fr": "À choisir parmi 3. Bonus de +20% PV max via Transcend à 4★, attaques doubles {B/BT_CALL_BACKUP} tant qu'elle est en vie. {P/Primine} ou un autre {C/Healer|Reliever} peut la remplacer.",
             "es": "Elige 3. Bonificación de Trascender de +20% HP máx. a 4★, ataques duales de {B/BT_CALL_BACKUP} mientras esté viva. {P/Primine} u otro {C/Healer|Reliever} puede sustituirla."
           }

@@ -147,8 +147,8 @@
           "characters": ["Skadi"],
           "reason": {
             "en": "Cycles skill cooldowns faster with {B/BT_COOL_CHARGE}.",
-            "jp": "{B/BT_COOL_CHARGE}でスキルクールダウンを高速化。",
-            "kr": "{B/BT_COOL_CHARGE}로 스킬 쿨다운 가속.",
+            "jp": "{B/BT_COOL_CHARGE}でスキルターンを高速化。",
+            "kr": "{B/BT_COOL_CHARGE}로 스킬 쿨타임 가속.",
             "zh": "通过{B/BT_COOL_CHARGE}加速技能冷却。",
             "fr": "Cycle les cooldowns plus vite avec {B/BT_COOL_CHARGE}.",
             "es": "Reduce el enfriamiento de skills más rápido con {B/BT_COOL_CHARGE}."

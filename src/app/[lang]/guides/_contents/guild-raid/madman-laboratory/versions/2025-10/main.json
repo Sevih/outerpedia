@@ -26,7 +26,7 @@
             "en": "Remove the ranger geas if needed.",
             "jp": "必要に応じてスピード型のギアスを外してください。",
             "kr": "필요시 속도형 기아스를 제거하세요.",
-            "zh": "如有需要，移除速度型誓约。",
+            "zh": "如有需要，移除速度型基亚斯。",
             "fr": "Retirez le geas ranger si nécessaire.",
             "es": "Quita el geas del ranger si es necesario."
           }
@@ -75,7 +75,7 @@
             "en": "Chain Order : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
             "jp": "チェーン順序 : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
             "kr": "체인 순서 : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
-            "zh": "连锁顺序 : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
+            "zh": "连携顺序 : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
             "fr": "Ordre de chaîne : {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}",
             "es": "Orden de cadena: {P/Alice} > {P/Laine} > {P/Maxwell} > {P/Skadi}"
           }
@@ -105,7 +105,7 @@
             "en": "Break rotation",
             "jp": "ブレイクローテーション",
             "kr": "브레이크 로테이션",
-            "zh": "破坏轮换",
+            "zh": "力竭轮换",
             "fr": "Rotation de break",
             "es": "Rotación de ruptura"
           }
@@ -123,24 +123,24 @@
             {
               "en": "{P/Laine} : Only S1 for getting priority",
               "jp": "{P/Laine} : 優先権獲得のためS1のみ",
-              "kr": "{P/Laine} : 우선권 획득을 위해 S1만 사용",
+              "kr": "{P/Laine} : 행동 게이지 획득을 위해 S1만 사용",
               "zh": "{P/Laine} : 只用S1获取行动值",
               "fr": "{P/Laine} : uniquement S1 pour gagner de la priorité",
               "es": "{P/Laine}: Solo S1 para obtener prioridad"
             },
             {
               "en": "{P/Skadi} : Only S1 Burn Lv 1 exept for first break when she will use Skill Chain",
-              "jp": "{P/Skadi} : 最初のブレイク時のチェーン攻撃以外はS1バーンLv1のみ",
-              "kr": "{P/Skadi} : 첫 브레이크 체인 공격 외에는 S1 번 Lv 1만 사용",
-              "zh": "{P/Skadi} : 除了第一次破坏时的连锁攻击外，只用S1烧伤Lv1",
+              "jp": "{P/Skadi} : 最初のブレイク時のチェーンスキル以外はS1バーンLv1のみ",
+              "kr": "{P/Skadi} : 첫 브레이크 스킬 체인 외에는 S1 번 Lv 1만 사용",
+              "zh": "{P/Skadi} : 除了第一次力竭时的连携技能外，只用S1烧伤Lv1",
               "fr": "{P/Skadi} : uniquement S1 Burn Niv 1 sauf pour le premier break où elle utilisera la Skill Chain",
               "es": "{P/Skadi}: Solo S1 Burn Lv 1, excepto en la primera ruptura donde usará Skill Chain"
             },
             {
               "en": "{P/Alice} : Use S2 once to speed down the boss then use Skill Chain on the other break",
-              "jp": "{P/Alice} : S2を一度使ってボスのスピードを下げ、他のブレイク時にチェーン攻撃",
-              "kr": "{P/Alice} : S2를 한 번 사용해 보스 속도를 낮추고 다른 브레이크 시 체인 공격",
-              "zh": "{P/Alice} : 使用一次S2降低Boss速度，然后在其他破坏时使用连锁攻击",
+              "jp": "{P/Alice} : S2を一度使ってボスのスピードを下げ、他のブレイク時にチェーンスキル",
+              "kr": "{P/Alice} : S2를 한 번 사용해 보스 속도를 낮추고 다른 브레이크 시 스킬 체인",
+              "zh": "{P/Alice} : 使用一次S2降低Boss速度，然后在其他力竭时使用连携技能",
               "fr": "{P/Alice} : utilisez S2 une fois pour ralentir le Boss puis utilisez la Skill Chain sur l'autre break",
               "es": "{P/Alice}: Usa S2 una vez para reducir la velocidad del jefe, luego usa Skill Chain en la otra ruptura"
             }

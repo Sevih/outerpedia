@@ -14,9 +14,9 @@
     "characters": ["Demiurge Stella", "Ryu Lion", "Heatwave Cop Delta", "Iota", "Laplace"],
     "reason": {
       "en": "{D/BT_FIXED_DAMAGE} as Skill Chain finisher bonus.",
-      "jp": "チェーン攻撃フィニッシャーボーナスとして{D/BT_FIXED_DAMAGE}。",
-      "kr": "체인 공격 피니셔 보너스로 {D/BT_FIXED_DAMAGE}.",
-      "zh": "作为连携攻击终结者奖励提供{D/BT_FIXED_DAMAGE}。",
+      "jp": "チェーン(トドメ)ボーナスとして{D/BT_FIXED_DAMAGE}。",
+      "kr": "스킬 체인 피니셔 보너스로 {D/BT_FIXED_DAMAGE}.",
+      "zh": "作为连携收尾奖励提供{D/BT_FIXED_DAMAGE}。",
       "fr": "{D/BT_FIXED_DAMAGE} en bonus de finisher de Skill Chain.",
       "es": "{D/BT_FIXED_DAMAGE} como bonificación de finalizador de ataque en cadena."
     }
@@ -25,7 +25,7 @@
     "characters": ["Midnight Rush Skadi", "Heatwave Cop Delta"],
     "reason": {
       "en": "{D/BT_FIXED_DAMAGE} as chain companion bonus.",
-      "jp": "チェーンコンパニオンボーナスとして{D/BT_FIXED_DAMAGE}。",
+      "jp": "チェーン(汎用)ボーナスとして{D/BT_FIXED_DAMAGE}。",
       "kr": "체인 컴패니언 보너스로 {D/BT_FIXED_DAMAGE}.",
       "zh": "作为连携协战者奖励提供{D/BT_FIXED_DAMAGE}。",
       "fr": "{D/BT_FIXED_DAMAGE} en bonus de chain companion.",

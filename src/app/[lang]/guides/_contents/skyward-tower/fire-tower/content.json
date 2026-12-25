@@ -28,7 +28,7 @@
       "en": "Barrier and {B/BT_REMOVE_DEBUFF} for herself and the ally with the lowest HP. Equip {I-T/Rogue's Charm} to stack up chain points.",
       "jp": "自身とHPが最も低い味方にシールドと{B/BT_REMOVE_DEBUFF}。{I-T/Rogue's Charm}を装備してチェーンポイントを貯めましょう。",
       "kr": "자신과 체력이 가장 낮은 아군에게 실드와 {B/BT_REMOVE_DEBUFF}. {I-T/Rogue's Charm}을 장착해 체인 포인트를 쌓으세요.",
-      "zh": "为自身和生命值最低的队友提供护盾和{B/BT_REMOVE_DEBUFF}。装备{I-T/Rogue's Charm}来累积连锁点数。",
+      "zh": "为自身和生命值最低的队友提供护盾和{B/BT_REMOVE_DEBUFF}。装备{I-T/Rogue's Charm}来累积连携点数。",
       "fr": "Barrière et {B/BT_REMOVE_DEBUFF} pour elle-même et l'allié qui a le moins de PV. Équipe {I-T/Rogue's Charm} pour accumuler des chain points.",
       "es": "Barrera y {B/BT_REMOVE_DEBUFF} para ella misma y el aliado con menos PS. Equipa {I-T/Rogue's Charm} para acumular puntos de cadena."
     },

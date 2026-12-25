@@ -45,9 +45,9 @@
         },
         {
           "en": "Curse and Fixed damage dealt to the boss cannot exceed 50000. She is also immune to crowd control (Stun, Freeze, Petrify, Silence, Provoke) and to {B/BT_ACTION_GAUGE} manipulation, and she heavily manipulates priority (S1 +20%, Ultimate +30% to herself / -30% to all enemies).",
-          "jp": "ボスに与える呪い・固定ダメージは50000を超えない。さらに行動妨害（スタン、凍結、石化、沈黙、挑発）と{B/BT_ACTION_GAUGE}操作に免疫で、行動順を大きく操作する（S1で+20%、必殺技で自分+30%／敵全体-30%）。",
-          "kr": "보스에게 주는 저주·고정 피해는 50000을 초과할 수 없습니다. 또한 행동 방해(기절, 빙결, 석화, 침묵, 도발)와 {B/BT_ACTION_GAUGE} 조작에 면역이며, 행동 순서를 크게 조작합니다(S1 +20%, 필살기 자신 +30%/적 전체 -30%).",
-          "zh": "对Boss造成的诅咒及固定伤害不超过50000。她还免疫控制（眩晕、冰冻、石化、沉默、挑衅）与{B/BT_ACTION_GAUGE}操控，并大幅操控行动顺序（S1 +20%，必杀技自身+30%／全体敌人-30%）。",
+          "jp": "ボスに与える呪い・固定ダメージは50000を超えない。さらに行動妨害（スタン、凍結、石化、沈黙、挑発）と{B/BT_ACTION_GAUGE}操作に免疫で、行動順を大きく操作する（S1で+20%、必殺スキルで自分+30%／敵全体-30%）。",
+          "kr": "보스에게 주는 저주·고정 피해는 50000을 초과할 수 없습니다. 또한 행동 방해(스턴, 빙결, 석화, 침묵, 도발)와 {B/BT_ACTION_GAUGE} 조작에 면역이며, 행동 순서를 크게 조작합니다(S1 +20%, 필살기 자신 +30%/적 전체 -30%).",
+          "zh": "对Boss造成的诅咒及固定伤害不超过50000。她还免疫控制（晕眩、冰冻、石化、沉默、挑衅）与{B/BT_ACTION_GAUGE}操控，并大幅操控行动顺序（S1 +20%，必杀技自身+30%／全体敌人-30%）。",
           "fr": "Les dégâts de Malédiction et Fixes infligés au Boss ne peuvent pas dépasser 50000. Elle est aussi immunisée au contrôle (Étourdissement, Gel, Pétrification, Silence, Provocation) et à la manipulation de {B/BT_ACTION_GAUGE}, et elle manipule fortement l'ordre d'action (S1 +20%, Ultime +30% pour elle / -30% à tous les ennemis).",
           "es": "El daño de Maldición y Fijo infligido al jefe no puede superar 50000. También es inmune al control de masas (Aturdimiento, Congelación, Petrificación, Silencio, Provocación) y a la manipulación de {B/BT_ACTION_GAUGE}, y manipula fuertemente la prioridad (S1 +20%, Ultimate +30% para sí misma / -30% para todos los enemigos)."
         }
@@ -86,7 +86,7 @@
             "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL}. Equip {I-T/Vanguard's Charm}.",
             "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、{B/BT_REVIVAL}。{I-T/Vanguard's Charm}を装備する。",
             "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, {B/BT_REVIVAL}. {I-T/Vanguard's Charm}을 장착합니다.",
-            "zh": "{B/BT_CALL_BACKUP}连携攻击、AP电池与{B/BT_REVIVAL}。装备{I-T/Vanguard's Charm}。",
+            "zh": "{B/BT_CALL_BACKUP}夹攻、AP电池与{B/BT_REVIVAL}。装备{I-T/Vanguard's Charm}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL}. Équipez {I-T/Vanguard's Charm}.",
             "es": "Ataques duales de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL}. Equipa {I-T/Vanguard's Charm}."
           }
@@ -122,7 +122,7 @@
           "characters": ["Skadi", "Mystic Sage Ame"],
           "reason": {
             "en": "Cooldown decrease, damage buffs",
-            "jp": "クールダウンの短縮、ダメージの強化",
+            "jp": "スキルターンの短縮、ダメージの強化",
             "kr": "재사용 대기시간 감소, 피해량 증가",
             "zh": "冷却时间缩短，伤害提升",
             "fr": "Réduction des temps de recharge, augmentations des dégâts",
@@ -144,7 +144,7 @@
           "characters": ["Leo", "Demiurge Drakhan"],
           "reason": {
             "en": "Pick one — {P/Leo} brings a cooldown-reduction chain starter and {B/BT_INVINCIBLE}; {P/Demiurge Drakhan} brings AoE damage reduction, {S/PEN%} buff, {B/BT_BARRIER} and WG-damage support.",
-            "jp": "どちらか一つを選んでください――「{P/Leo}」には、クールダウン短縮チェーンの起点となるスキルと「{B/BT_INVINCIBLE}」が含まれます。「{P/Demiurge Drakhan}」には、範囲ダメージ軽減、{S/PEN%}バフ、{B/BT_BARRIER}、およびWGダメージのサポートが含まれます。",
+            "jp": "どちらか一つを選んでください――「{P/Leo}」には、スキルターン短縮チェーンの起点となるスキルと「{B/BT_INVINCIBLE}」が含まれます。「{P/Demiurge Drakhan}」には、範囲ダメージ軽減、{S/PEN%}バフ、{B/BT_BARRIER}、およびWGダメージのサポートが含まれます。",
             "kr": "하나를 선택하세요 — ‘{P/Leo}’는 재사용 대기시간 감소 연쇄의 시작 효과와 ‘{B/BT_INVINCIBLE}’를 제공하며, ‘{P/Demiurge Drakhan}’는 AoE 피해 감소, ‘{S/PEN%}’ 버프, ‘{B/BT_BARRIER}’ 및 WG 피해 지원 효과를 제공합니다.",
             "zh": "选一个——{P/Leo}提供了一个冷却时间缩减链的起始道具和{B/BT_INVINCIBLE}；{P/Demiurge Drakhan}则提供范围伤害减免、{S/PEN%}增益效果、{B/BT_BARRIER}以及对WG伤害的加成。",
             "fr": "Faites votre choix : « {P/Leo} » propose un déclencheur de chaîne de réduction des temps de recharge et « {B/BT_INVINCIBLE} » ; « {P/Demiurge Drakhan} » offre une réduction des dégâts de zone, un bonus « {S/PEN%} », « {B/BT_BARRIER} » et un soutien aux dégâts WG.",

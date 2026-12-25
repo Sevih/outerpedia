@@ -78,7 +78,7 @@
             "en": "{E/Water} {C/Defender} options that provide a team-wide {B/BT_BARRIER} and add {B/BT_CALL_BACKUP} dual attacks for extra team damage. {P/Luna} also applies {D/BT_SEALED} to stop the boss from buffing its {S/ATK}.",
             "jp": "味方全体に{B/BT_BARRIER}を付与し、{B/BT_CALL_BACKUP}による連携でチームの火力も補う{E/Water}属性{C/Defender}の候補。{P/Luna}は加えて{D/BT_SEALED}を付与し、ボスが{S/ATK}をバフするのを防ぐ。",
             "kr": "아군 전체에 {B/BT_BARRIER}을 부여하고 {B/BT_CALL_BACKUP} 협공으로 팀 화력도 보태는 {E/Water} 속성 {C/Defender} 선택지. {P/Luna}는 추가로 {D/BT_SEALED}을 부여해 보스가 {S/ATK}를 버프하는 것을 막습니다.",
-            "zh": "为全队提供{B/BT_BARRIER}，并通过{B/BT_CALL_BACKUP}连携攻击补充全队伤害的{E/Water}属性{C/Defender}选项。{P/Luna}还会附加{D/BT_SEALED}，阻止Boss提升自身{S/ATK}。",
+            "zh": "为全队提供{B/BT_BARRIER}，并通过{B/BT_CALL_BACKUP}夹攻补充全队伤害的{E/Water}属性{C/Defender}选项。{P/Luna}还会附加{D/BT_SEALED}，阻止Boss提升自身{S/ATK}。",
             "fr": "Options de {C/Defender} {E/Water} qui offrent un {B/BT_BARRIER} à toute l'équipe et ajoutent des attaques doubles {B/BT_CALL_BACKUP} pour plus de dégâts d'équipe. {P/Luna} applique en plus {D/BT_SEALED} pour empêcher le boss de buffer son {S/ATK}.",
             "es": "Opciones de {E/Water} {C/Defender} que proporcionan un {B/BT_BARRIER} para todo el equipo y añaden ataques dobles de {B/BT_CALL_BACKUP} para daño extra en equipo. {P/Luna} también aplica {D/BT_SEALED} para evitar que el jefe potencie su {S/ATK}."
           }
@@ -109,8 +109,8 @@
           "characters": ["Mystic Sage Ame"],
           "reason": {
             "en": "Cooldown decrease and damage buffs.",
-            "jp": "クールダウン短縮とダメージバフ。",
-            "kr": "쿨다운 감소 및 피해 증가 버프.",
+            "jp": "スキルターン短縮とダメージバフ。",
+            "kr": "쿨타임 감소 및 피해 증가 버프.",
             "zh": "缩短冷却时间并提供伤害增益。",
             "fr": "Réduction de cooldown et buffs de dégâts.",
             "es": "Reducción de tiempo de reutilización y bonos de daño."

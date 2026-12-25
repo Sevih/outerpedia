@@ -14,7 +14,7 @@
     "characters": ["Leo", "Sterope"],
     "reason": {
       "en": "{C/Defender} options with {B/BT_COOL_CHARGE} as chain starters.",
-      "jp": "{B/BT_COOL_CHARGE}を持つチェーンスターターの{C/Defender}。",
+      "jp": "{B/BT_COOL_CHARGE}を持つチェーン(初手)の{C/Defender}。",
       "kr": "{B/BT_COOL_CHARGE}를 가진 체인 스타터 {C/Defender} 옵션.",
       "zh": "拥有{B/BT_COOL_CHARGE}的连携起始{C/Defender}选择。",
       "fr": "Options de {C/Defender} avec {B/BT_COOL_CHARGE} comme initiateurs de chaîne.",

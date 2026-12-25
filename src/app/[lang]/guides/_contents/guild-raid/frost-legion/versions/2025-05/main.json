@@ -42,7 +42,7 @@
               "en": "{P/Sterope} : S3 and Skill Chain with her first",
               "jp": "{P/Sterope} : S3を使い、最初にチェーンスキル",
               "kr": "{P/Sterope} : S3 사용 후 먼저 스킬 체인",
-              "zh": "{P/Sterope} : 使用S3，首先进行技能连锁",
+              "zh": "{P/Sterope} : 使用S3，首先进行连携技能",
               "fr": "{P/Sterope} : S3 et lancez le Skill Chain avec elle en premier",
               "es": "{P/Sterope}: S3 y Skill Chain con ella primero"
             },
@@ -137,7 +137,7 @@
     {
       "title": {
         "en": "Burn Team",
-        "jp": "バーン編成",
+        "jp": "火傷編成",
         "kr": "화상 팀",
         "zh": "烧伤队伍",
         "fr": "Équipe Burn",

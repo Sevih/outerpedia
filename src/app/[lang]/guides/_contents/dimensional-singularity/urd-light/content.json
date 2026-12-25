@@ -42,8 +42,8 @@
       "items": [
         {
           "en": "Build around {P/Gnosis Dahlia} as solo carry — Hubris's Dominion provides the damage limit needed to survive Berserk burst phases. 6★ is strongly recommended; 5★ can work by resetting her S3 cooldown but costs many turns.",
-          "jp": "{P/Gnosis Dahlia}を単騎キャリアとして編成する。Hubrisのドミニオンによるダメージ制限で狂暴化バーストを耐える。6★を強く推奨。5★でもS3クールダウンをリセットすれば機能するが多くのターンを要する。",
-          "kr": "{P/Gnosis Dahlia}를 단독 메인 딜러로 구성하세요. Hubris's Dominion의 피해 제한으로 광폭화 폭딜 페이즈를 버틸 수 있습니다. 6★를 강력히 권장하며, 5★도 S3 쿨다운 초기화로 가능하지만 많은 턴이 필요합니다.",
+          "jp": "{P/Gnosis Dahlia}を単騎キャリアとして編成する。Hubrisのドミニオンによるダメージ制限で狂暴化バーストを耐える。6★を強く推奨。5★でもS3スキルターンをリセットすれば機能するが多くのターンを要する。",
+          "kr": "{P/Gnosis Dahlia}를 단독 메인 딜러로 구성하세요. Hubris's Dominion의 피해 제한으로 광폭화 폭딜 페이즈를 버틸 수 있습니다. 6★를 강력히 권장하며, 5★도 S3 쿨타임 초기화로 가능하지만 많은 턴이 필요합니다.",
           "zh": "以{P/Gnosis Dahlia}作为单核组队 — Hubris's Dominion提供的伤害上限可应对狂暴化爆发。强烈推荐6★，5★可通过重置S3冷却运作但需消耗大量回合。",
           "fr": "Construisez autour de {P/Gnosis Dahlia} comme carry solo — Hubris's Dominion fournit la limite de dégâts nécessaire pour survivre aux phases de burst de Berserk. La 6★ est fortement recommandée ; la 5★ peut fonctionner en réinitialisant le cooldown de son S3, mais coûte de nombreux tours.",
           "es": "Construye alrededor de {P/Gnosis Dahlia} como carry solitaria — Hubris's Dominion proporciona el límite de daño necesario para sobrevivir a las fases de estallido Berserk. Se recomienda encarecidamente 6★; 5★ puede funcionar reiniciando el cooldown de su S3, pero cuesta muchos turnos."
@@ -58,7 +58,7 @@
         },
         {
           "en": "Gear {P/Gnosis Dahlia} with {AS/Revenge Set} and ATK main stats to fuel her barrier; if her lifesteal keeps her alive, switch the accessory to Penetration. Weapon: {I-W/Surefire Greatsword} if the boss can't damage you, otherwise {I-W/Violent Sledgehammer}.",
-          "jp": "{P/Gnosis Dahlia}には{AS/Revenge Set}と攻撃力メインオプションを装備してシールドを強化する。ライフスティールで生き残れる場合はアクセサリーを貫通に切り替える。武器はボスからダメージを受けないなら{I-W/Surefire Greatsword}、受けるなら{I-W/Violent Sledgehammer}。",
+          "jp": "{P/Gnosis Dahlia}には{AS/Revenge Set}と攻撃力メインオプションを装備してシールドを強化する。吸収で生き残れる場合はアクセサリーを貫通に切り替える。武器はボスからダメージを受けないなら{I-W/Surefire Greatsword}、受けるなら{I-W/Violent Sledgehammer}。",
           "kr": "{P/Gnosis Dahlia}에게 {AS/Revenge Set}와 공격력 메인 옵션을 장착해 실드를 강화하세요. 흡혈로 생존이 가능하면 악세서리를 관통으로 교체합니다. 무기는 보스가 피해를 주지 못하면 {I-W/Surefire Greatsword}, 그렇지 않으면 {I-W/Violent Sledgehammer}.",
           "zh": "为{P/Gnosis Dahlia}配置{AS/Revenge Set}与攻击力主属性以强化护盾；若靠吸血能存活，则将饰品换成穿透。武器：Boss无法对你造成伤害时用{I-W/Surefire Greatsword}，否则用{I-W/Violent Sledgehammer}。",
           "fr": "Équipez {P/Gnosis Dahlia} du {AS/Revenge Set} et de stats principales d'ATK pour alimenter sa barrière ; si son vol de vie la garde en vie, remplacez l'accessoire par de la Pénétration. Arme : {I-W/Surefire Greatsword} si le Boss ne peut pas vous blesser, sinon {I-W/Violent Sledgehammer}.",
@@ -121,7 +121,7 @@
       "items": [
         {
           "en": "The whole strategy revolves around {P/Mero} and her kit. Each time she is healed, her skill cooldowns are reduced by 1.",
-          "jp": "戦略全体が{P/Mero}と彼女のキットを中心に組まれる。回復されるたびに、彼女のスキルクールタイムが1減少する。",
+          "jp": "戦略全体が{P/Mero}と彼女のキットを中心に組まれる。回復されるたびに、彼女のスキルターンが1減少する。",
           "kr": "전략 전체가 {P/Mero}와 그녀의 키트를 중심으로 구성됩니다. 회복될 때마다 그녀의 스킬 쿨타임이 1 감소합니다.",
           "zh": "整套策略围绕{P/Mero}及其技能组展开。每次她被治疗时，她的技能冷却时间减少1。",
           "fr": "Toute la stratégie repose sur {P/Mero} et son kit. Chaque fois qu'elle est soignée, les cooldowns de ses compétences sont réduits de 1.",
@@ -154,8 +154,8 @@
           "characters": ["Gnosis Dahlia"],
           "reason": {
             "en": "Solo carry — the damage limit from Hubris's Dominion lets her survive Berserk burst phases. 6★ strongly recommended; 5★ works by resetting her S3 cooldown but costs many turns.",
-            "jp": "単騎キャリア — Hubrisのドミニオンによるダメージ制限で狂暴化バーストを耐える。6★を強く推奨。5★でもS3クールダウンをリセットすれば機能するが多くのターンを要する。",
-            "kr": "단독 메인 딜러 — Hubris's Dominion의 피해 제한으로 광폭화 폭딜 페이즈를 버팁니다. 6★를 강력히 권장하며, 5★도 S3 쿨다운 초기화로 가능하지만 많은 턴이 필요합니다.",
+            "jp": "単騎キャリア — Hubrisのドミニオンによるダメージ制限で狂暴化バーストを耐える。6★を強く推奨。5★でもS3スキルターンをリセットすれば機能するが多くのターンを要する。",
+            "kr": "단독 메인 딜러 — Hubris's Dominion의 피해 제한으로 광폭화 폭딜 페이즈를 버팁니다. 6★를 강력히 권장하며, 5★도 S3 쿨타임 초기화로 가능하지만 많은 턴이 필요합니다.",
             "zh": "单核主C — Hubris's Dominion提供的伤害上限可应对狂暴化爆发。强烈推荐6★，5★可通过重置S3冷却运作但需消耗大量回合。",
             "fr": "Carry solo — la limite de dégâts de Hubris's Dominion lui permet de survivre aux phases de burst de Berserk. 6★ fortement recommandée ; la 5★ fonctionne en réinitialisant le cooldown de son S3 mais coûte de nombreux tours.",
             "es": "Carry solitaria — el límite de daño de Hubris's Dominion le permite sobrevivir a las fases de estallido Berserk. Se recomienda encarecidamente 6★; 5★ funciona reiniciando el cooldown de su S3, pero cuesta muchos turnos."
@@ -271,7 +271,7 @@
             "en": "{B/BT_CALL_BACKUP} dual attacks and buff support.",
             "jp": "{B/BT_CALL_BACKUP}による連携とバフサポート。",
             "kr": "{B/BT_CALL_BACKUP} 협공과 버프 지원.",
-            "zh": "{B/BT_CALL_BACKUP}连携攻击与增益支援。",
+            "zh": "{B/BT_CALL_BACKUP}夹攻与增益支援。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP} et support de buffs.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP} y soporte de bonos."
           }
@@ -282,7 +282,7 @@
             "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} once damage ramps up.",
             "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
             "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
-            "zh": "{B/BT_CALL_BACKUP}连携攻击、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
+            "zh": "{B/BT_CALL_BACKUP}夹攻、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."
           }
@@ -342,7 +342,7 @@
             "en": "{B/BT_CALL_BACKUP} dual attacks.",
             "jp": "{B/BT_CALL_BACKUP}による連携。",
             "kr": "{B/BT_CALL_BACKUP} 협공.",
-            "zh": "{B/BT_CALL_BACKUP}连携攻击。",
+            "zh": "{B/BT_CALL_BACKUP}夹攻。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP}."
           }

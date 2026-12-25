@@ -92,7 +92,7 @@
       "en": "Cleanse and {B/BT_IMMUNE}",
       "jp": "デバフ解除と{B/BT_IMMUNE}",
       "kr": "디버프 해제와 {B/BT_IMMUNE}",
-      "zh": "清除Debuff并提供{B/BT_IMMUNE}",
+      "zh": "清除减益并提供{B/BT_IMMUNE}",
       "fr": "Purge des debuffs et {B/BT_IMMUNE}",
       "es": "Limpieza y {B/BT_IMMUNE}"
     },
@@ -108,7 +108,7 @@
       "en": "Healer: {B/BT_CALL_BACKUP} preferred with debuff cleanse.",
       "jp": "回復型：{B/BT_CALL_BACKUP}持ち、かつデバフ解除可能なものが望ましい。",
       "kr": "회복형: {B/BT_CALL_BACKUP} 보유, 디버프 해제 가능자 권장.",
-      "zh": "恢复型:推荐拥有{B/BT_CALL_BACKUP}且能清除Debuff的角色。",
+      "zh": "恢复型:推荐拥有{B/BT_CALL_BACKUP}且能清除减益的角色。",
       "fr": "Healer : {B/BT_CALL_BACKUP} et capable de purger les debuffs.",
       "es": "Sanador: se prefiere {B/BT_CALL_BACKUP} con limpieza de debuff."
     },
@@ -140,7 +140,7 @@
       "en": "{B/BT_CALL_BACKUP} and debuff cleanser",
       "jp": "{B/BT_CALL_BACKUP}持ちでデバフ解除も可能",
       "kr": "{B/BT_CALL_BACKUP} 보유, 디버프 해제 가능",
-      "zh": "拥有{B/BT_CALL_BACKUP}且可清除Debuff",
+      "zh": "拥有{B/BT_CALL_BACKUP}且可清除减益",
       "fr": "{B/BT_CALL_BACKUP} et purge des debuffs",
       "es": "{B/BT_CALL_BACKUP} y limpiador de debuff"
     },
@@ -212,7 +212,7 @@
       "en": "{B/BT_CALL_BACKUP} and can cleanse",
       "jp": "{B/BT_CALL_BACKUP}持ちでデバフ解除可能",
       "kr": "{B/BT_CALL_BACKUP} 보유, 디버프 해제 가능",
-      "zh": "拥有{B/BT_CALL_BACKUP}且可清除Debuff",
+      "zh": "拥有{B/BT_CALL_BACKUP}且可清除减益",
       "fr": "{B/BT_CALL_BACKUP} et peut purger les debuffs",
       "es": "{B/BT_CALL_BACKUP} y puede limpiar"
     },
@@ -220,7 +220,7 @@
       "en": "Multiple useful debuffs",
       "jp": "複数の有用なデバフ",
       "kr": "유용한 다수의 디버프",
-      "zh": "提供多种实用Debuff",
+      "zh": "提供多种实用减益",
       "fr": "Plusieurs debuffs utiles",
       "es": "Múltiples debuffs útiles"
     },

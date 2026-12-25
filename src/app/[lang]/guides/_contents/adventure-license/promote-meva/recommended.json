@@ -3,9 +3,9 @@
     "characters": ["Iota", "Tamamo-no-Mae"],
     "reason": {
       "en": "{D/BT_FIXED_DAMAGE} chain starter and finisher.",
-      "jp": "{D/BT_FIXED_DAMAGE}チェーンのスターターとフィニッシャー。",
+      "jp": "{D/BT_FIXED_DAMAGE}チェーンの初手とトドメ。",
       "kr": "{D/BT_FIXED_DAMAGE} 체인 스타터와 피니셔.",
-      "zh": "{D/BT_FIXED_DAMAGE}连携的起手和终结者。",
+      "zh": "{D/BT_FIXED_DAMAGE}连携的起始和收尾。",
       "fr": "Initiateur et finisseur de chaîne {D/BT_FIXED_DAMAGE}.",
       "es": "Iniciador y finalizador de cadena de {D/BT_FIXED_DAMAGE}."
     }

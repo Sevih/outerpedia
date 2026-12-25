@@ -138,7 +138,7 @@
             "en": "Provides {B/BT_BARRIER} for survival. Caution: breaking with her prevents K from dealing damage.",
             "jp": "生存のための{B/BT_BARRIER}を提供。注意：彼女でブレイクするとKがダメージを与えられなくなります。",
             "kr": "생존을 위한 {B/BT_BARRIER}를 제공. 주의: 그녀로 브레이크하면 K가 피해를 줄 수 없습니다.",
-            "zh": "提供{B/BT_BARRIER}保障生存。注意：用她击破会导致K无法造成伤害。",
+            "zh": "提供{B/BT_BARRIER}保障生存。注意：用她触发力竭会导致K无法造成伤害。",
             "fr": "Fournit {B/BT_BARRIER} pour la survie. Attention : break avec elle empêche K d'infliger des dégâts.",
             "es": "Proporciona {B/BT_BARRIER} para sobrevivir. Precaución: romperla con ella impide que K inflija daño."
           }
@@ -149,7 +149,7 @@
             "en": "Applies {D/BT_REMOVE_BUFF} and reduces boss priority gain at transcend. Caution: breaking with her prevents K from dealing damage.",
             "jp": "{D/BT_REMOVE_BUFF}を付与し、超越でボスの行動ゲージ上昇を減少。注意：彼女でブレイクするとKがダメージを与えられなくなります。",
             "kr": "{D/BT_REMOVE_BUFF}를 적용하고 초월로 보스의 행동 게이지 증가를 감소. 주의: 그녀로 브레이크하면 K가 피해를 줄 수 없습니다.",
-            "zh": "施加{D/BT_REMOVE_BUFF}并通过突破减少首领行动值增加。注意：用她击破会导致K无法造成伤害。",
+            "zh": "施加{D/BT_REMOVE_BUFF}并通过力竭减少首领行动值增加。注意：用她触发力竭会导致K无法造成伤害。",
             "fr": "Applique {D/BT_REMOVE_BUFF} et réduit le gain de priority du boss en transcend. Attention : break avec elle empêche K d'infliger des dégâts.",
             "es": "Aplica {D/BT_REMOVE_BUFF} y reduce la ganancia de prioridad del jefe al trascender. Precaución: romperla con ella impide que K inflija daño."
           }

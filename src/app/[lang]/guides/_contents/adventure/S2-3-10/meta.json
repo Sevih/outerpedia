@@ -11,13 +11,13 @@
     "en": "S2 Hard 3-10 boss Sacreed Guardian — executes your highest-ATK hero and only takes gauge damage while enraged, every 5 turns. Mechanics, team and clear tips.",
     "jp": "オリジンストーリーS2ハード3-10ボス「セイクリッドガーディアン」攻略 — 最高攻撃力の味方をS3で処刑。弱点ゲージは5ターンごとの狂暴化中のみ削れる。攻略のコツ。",
     "kr": "오리진 스토리 S2 하드 3-10 보스 세이크리드 가디언 공략 — 최고 공격력 아군을 S3로 처형. 약점 게이지는 5턴마다의 광폭화 중에만 깎인다. 기믹과 클리어 팁.",
-    "zh": "起源剧情S2困难3-10 Boss圣科利德守护者攻略 — 用S3处决攻击最高的队友；弱点条仅在每5回合的狂暴期间可削。机制与通关技巧。",
+    "zh": "起源剧情S2困难3-10 Boss圣科利德守护者攻略 — 用S3处决攻击最高的队友；弱点槽仅在每5回合的狂暴期间可削。机制与通关技巧。",
     "fr": "Boss S2 Difficile 3-10 : Gardien de Sacreed — exécute le héros à la plus haute ATK ; sa jauge ne s'entame qu'en enrage, tous les 5 tours. Mécaniques et astuces.",
     "es": "Jefe S2 Difícil 3-10 Guardián Sacreed: ejecuta a tu héroe con más ATQ y solo recibe daño de medidor en furia, cada 5 turnos. Equipo y consejos."
   },
   "icon": "T_DungeonArea_13",
   "author": "Sevih",
-  "updated": "2026-12-11",
+  "updated": "2026-12-25",
   "order": 203,
   "bossId": "4144003",
   "dungeons": ["120311", "121311"]

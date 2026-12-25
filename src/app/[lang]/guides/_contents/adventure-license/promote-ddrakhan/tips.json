@@ -10,16 +10,16 @@
     },
     {
       "en": "Avoid critical hits on Drakhan - resets her ultimate cooldown and increases her Priority by 35%.",
-      "jp": "ドレイカーンへの会心攻撃を避けること - 必殺技のクールダウンがリセットされ、行動ゲージが35%上昇。",
-      "kr": "드레이칸에게 치명타를 피하세요 - 궁극기 쿨타임이 초기화되고 행동 게이지가 35% 증가합니다.",
+      "jp": "ドレイカーンへの会心攻撃を避けること - 必殺スキルのスキルターンがリセットされ、行動ゲージが35%上昇。",
+      "kr": "드레이칸에게 치명타를 피하세요 - 필살기 쿨타임이 초기화되고 행동 게이지가 35% 증가합니다.",
       "zh": "避免对德雷坎造成暴击 - 会重置其必杀技冷却时间并使其行动值提升35%。",
       "fr": "Évitez les coups critiques sur Drakhan — cela réinitialise le cooldown de son ultime et augmente sa Priority de 35%.",
       "es": "Evita los golpes críticos contra Drakhan: reinicia el enfriamiento de su definitiva y aumenta su Prioridad en un 35%."
     },
     {
       "en": "Drakhan's ultimate inflicts instant death if target HP is 30% or below.",
-      "jp": "ドレイカーンの必殺技は対象のHPが30%以下なら即死させる。",
-      "kr": "드레이칸의 궁극기는 대상 HP가 30% 이하면 즉사시킵니다.",
+      "jp": "ドレイカーンの必殺スキルは対象のHPが30%以下なら即死させる。",
+      "kr": "드레이칸의 필살기는 대상 HP가 30% 이하면 즉사시킵니다.",
       "zh": "德雷坎的必杀技在目标HP为30%或以下时会造成即死。",
       "fr": "L'ultime de Drakhan inflige la mort instantanée si les HP de la cible sont à 30% ou moins.",
       "es": "La definitiva de Drakhan inflige muerte instantánea si la vida del objetivo es del 30% o menos."

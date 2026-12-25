@@ -101,7 +101,7 @@
     {
       "title": {
         "en": "Burn Team",
-        "jp": "バーン編成",
+        "jp": "火傷編成",
         "kr": "화상 팀",
         "zh": "烧伤队伍",
         "fr": "Équipe Burn",
@@ -129,7 +129,7 @@
             "en": "Break the boss on turn 15 before she uses her S3 nuke. If you do, it's 0 damage taken, meaning it scales into higher stages with no issues.",
             "jp": "ターン15でボスがS3ヌークを使う前にブレイクしてください。成功すればダメージ0で、高ステージにもスケールします。",
             "kr": "턴 15에서 보스가 S3 누크를 사용하기 전에 브레이크하세요. 성공하면 피해 0으로, 높은 스테이지에도 스케일됩니다.",
-            "zh": "在第15回合Boss使用S3大招前打破她。成功则受到0伤害，可以无障碍扩展到更高阶段。",
+            "zh": "在第15回合Boss使用S3必杀技前使她力竭。成功则受到0伤害，可以无障碍扩展到更高阶段。",
             "fr": "Brisez le Boss au tour 15 avant qu'elle n'utilise son nuke S3. Si vous le faites, c'est 0 dégât subi, ce qui veut dire que ça monte sans problème dans les stages élevés.",
             "es": "Rompe al jefe en el turno 15 antes de que use su nuke de S3. Si lo logras, el daño recibido es 0, lo que significa que escala a etapas superiores sin problemas."
           }
@@ -209,7 +209,7 @@
                 "en": "2 {AS/Bursting} optional for turn 1 burst 2 to nullify defence buff",
                 "jp": "2 {AS/Bursting}はターン1バースト2で防御バフ無効化にオプション",
                 "kr": "2 {AS/Bursting}는 턴 1 버스트 2로 방어 버프 무효화에 선택적",
-                "zh": "2 {AS/Bursting}可选，用于第1回合爆发2无效化防御buff",
+                "zh": "2 {AS/Bursting}可选，用于第1回合爆发2无效化防御增益",
                 "fr": "2 {AS/Bursting} optionnel pour le burst 2 au tour 1 afin d'annuler le buff de défense",
                 "es": "2 {AS/Bursting} opcional para el burst 2 del turno 1 para anular el bono de defensa"
               }
@@ -409,7 +409,7 @@
     {
       "title": {
         "en": "Burn Team (Revenge)",
-        "jp": "バーン編成（リベンジ）",
+        "jp": "火傷編成（復讐）",
         "kr": "화상 팀 (복수)",
         "zh": "烧伤队伍（复仇）",
         "fr": "Équipe Burn (Revenge)",
@@ -435,7 +435,7 @@
         {
           "p": {
             "en": "{AS/Revenge} variant of the Burn Team, significantly more damage with the same multiplier. Only works on very high stages where the boss can one-shot {P/Roxie} and {P/Akari} and half HP {P/Maxie} and {P/Vlada} with her S3. 0 RNG, 100% success rate.",
-            "jp": "バーンチームの{AS/Revenge}バリアント。同じ倍率で大幅にダメージ増加。ボスがS3で{P/Roxie}と{P/Akari}を一撃で倒し、{P/Maxie}と{P/Vlada}のHPを半分にできる超高ステージでのみ機能。RNG 0、成功率100%。",
+            "jp": "火傷チームの{AS/Revenge}バリアント。同じ倍率で大幅にダメージ増加。ボスがS3で{P/Roxie}と{P/Akari}を一撃で倒し、{P/Maxie}と{P/Vlada}のHPを半分にできる超高ステージでのみ機能。RNG 0、成功率100%。",
             "kr": "번 팀의 {AS/Revenge} 변형. 같은 배율로 훨씬 더 많은 데미지. 보스가 S3으로 {P/Roxie}와 {P/Akari}를 원킬하고 {P/Maxie}와 {P/Vlada}의 HP를 반으로 만들 수 있는 초고스테이지에서만 작동. RNG 0, 성공률 100%.",
             "zh": "烧伤队的{AS/Revenge}变体，相同倍率下伤害大幅提升。仅适用于Boss能用S3秒杀{P/Roxie}和{P/Akari}并使{P/Maxie}和{P/Vlada}生命值减半的超高阶段。0随机性，100%成功率。",
             "fr": "Variante {AS/Revenge} de la Burn Team, nettement plus de dégâts avec le même multiplicateur. Ne fonctionne que sur des stages très élevés où le Boss peut one-shot {P/Roxie} et {P/Akari} et faire descendre {P/Maxie} et {P/Vlada} à mi-HP avec son S3. 0 RNG, 100% de réussite.",
@@ -455,7 +455,7 @@
         {
           "p": {
             "en": "If you're not running {AS/Revenge}, stick to the regular Burn Team.",
-            "jp": "{AS/Revenge}を使わない場合は通常のバーンチームを使ってください。",
+            "jp": "{AS/Revenge}を使わない場合は通常の火傷チームを使ってください。",
             "kr": "{AS/Revenge}를 사용하지 않는다면 일반 번 팀을 사용하세요.",
             "zh": "如果不使用{AS/Revenge}，请使用常规烧伤队。",
             "fr": "Si vous ne jouez pas {AS/Revenge}, restez sur la Burn Team classique.",
@@ -540,7 +540,7 @@
                 "en": "2 {AS/Bursting} mandatory to burst 2 turn 1 to deny the defence buff",
                 "jp": "ターン1でバースト2を発動して防御バフを無効化するために2 {AS/Bursting}が必須",
                 "kr": "턴 1에서 버스트 2를 발동하여 방어 버프를 무효화하기 위해 2 {AS/Bursting} 필수",
-                "zh": "2 {AS/Bursting}必须，用于第1回合爆发2无效化防御buff",
+                "zh": "2 {AS/Bursting}必须，用于第1回合爆发2无效化防御增益",
                 "fr": "2 {AS/Bursting} obligatoire pour faire burst 2 au tour 1 et empêcher le buff de défense",
                 "es": "2 {AS/Bursting} obligatorios para hacer burst a 2 en el turno 1 y negar el bono de defensa"
               },

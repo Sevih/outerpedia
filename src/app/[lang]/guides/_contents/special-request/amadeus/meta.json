@@ -11,13 +11,13 @@
     "en": "Amadeus (Dark) Identification Special Request — keep debuffs rolling to open his gauge, and cleanse the immunity-piercing ones he spreads. Teams & tips.",
     "jp": "特別依頼・正体究明「アマデウス」攻略ガイド — デバフを絶やさないことが鍵、免疫を貫通するランダムデバフは即解除。おすすめ編成と攻略のコツ。",
     "kr": "특별 의뢰 정체 규명: 아마데우스 공략 — 디버프를 끊기지 않게 유지하는 것이 핵심, 면역을 무시하는 무작위 디버프는 즉시 해제. 추천 팀 편성과 공략 팁.",
-    "zh": "特别委托·查清身份：阿玛迪斯攻略 — 关键是持续保持debuff，无视免疫的随机debuff要及时净化。推荐队伍与实用技巧。",
+    "zh": "特别委托·查清身份：阿玛迪斯攻略 — 关键是持续保持减益，无视免疫的随机减益要及时净化。推荐队伍与实用技巧。",
     "fr": "Demande spéciale : Identification, Amadeus (Dark) — gardez vos debuffs pour entamer sa jauge et cleansez ceux qu'il sème malgré l'Immunité. Équipes et astuces.",
     "es": "Encargo especial: Identificación de Amadeus (Oscuro) — mantén los debuffs activos para abrir su medidor, y purifica los que ignoran la inmunidad que esparce."
   },
   "icon": "CLG_Raid_Weapon_Dark",
   "author": "SADtherobot",
-  "updated": "2026-12-13",
+  "updated": "2026-12-25",
   "order": 5,
   "bossId": "407600962",
   "group": "raid_2:SYS_RAID_2_DUNGEON_D"

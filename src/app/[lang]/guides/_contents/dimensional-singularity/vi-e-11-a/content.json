@@ -272,7 +272,7 @@
             "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} as a lifeline.",
             "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、保険としての{B/BT_REVIVAL}。",
             "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 라이프라인용 {B/BT_REVIVAL}.",
-            "zh": "{B/BT_CALL_BACKUP}连携攻击、AP电池及作为保命的{B/BT_REVIVAL}。",
+            "zh": "{B/BT_CALL_BACKUP}夹攻、AP电池及作为保命的{B/BT_REVIVAL}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} comme filet de sécurité.",
             "es": "{B/BT_CALL_BACKUP} ataques duales, batería de AP y {B/BT_REVIVAL} como salvavidas."
           }

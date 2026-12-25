@@ -47,9 +47,9 @@
           "characters": ["Fran", "Laplace", "Tamamo-no-Mae", "Ryu Lion", "Heatwave Cop Delta"],
           "reason": {
             "en": "{D/BT_FIXED_DAMAGE} Starter/Finisher options.",
-            "jp": "{D/BT_FIXED_DAMAGE}スターター/フィニッシャーオプション。",
+            "jp": "{D/BT_FIXED_DAMAGE}初手/トドメオプション。",
             "kr": "{D/BT_FIXED_DAMAGE} 스타터/피니셔 옵션.",
-            "zh": "{D/BT_FIXED_DAMAGE}起手/终结选项。",
+            "zh": "{D/BT_FIXED_DAMAGE}起始/收尾选项。",
             "fr": "Options Starter/Finisher {D/BT_FIXED_DAMAGE}.",
             "es": "Opciones de Iniciador/Finalizador de {D/BT_FIXED_DAMAGE}."
           }
@@ -58,9 +58,9 @@
           "characters": ["Luna", "Ame", "Christina", "Noa"],
           "reason": {
             "en": "Finisher options to generate CP thanks to {B/BT_CP_CHARGE}.",
-            "jp": "{B/BT_CP_CHARGE}でCPを生成するフィニッシャーオプション。",
+            "jp": "{B/BT_CP_CHARGE}でCPを生成するトドメオプション。",
             "kr": "{B/BT_CP_CHARGE} 덕분에 CP를 생성하는 피니셔 옵션.",
-            "zh": "通过{B/BT_CP_CHARGE}生成CP的终结选项。",
+            "zh": "通过{B/BT_CP_CHARGE}生成CP的收尾选项。",
             "fr": "Options Finisher pour générer du CP grâce à {B/BT_CP_CHARGE}.",
             "es": "Opciones de finalizador para generar CP gracias a {B/BT_CP_CHARGE}."
           }
@@ -89,7 +89,7 @@
             "en": "Can {D/BT_AGGRO} the boss (breaking the boss clears it).",
             "jp": "ボスに{D/BT_AGGRO}を付与可能（ブレイクで解除）。",
             "kr": "보스에게 {D/BT_AGGRO} 가능 (보스 브레이크 시 해제).",
-            "zh": "可以对首领施加{D/BT_AGGRO}（击破首领时解除）。",
+            "zh": "可以对首领施加{D/BT_AGGRO}（使首领力竭时解除）。",
             "fr": "Peut {D/BT_AGGRO} le boss (le break du boss l'enlève).",
             "es": "Puede {D/BT_AGGRO} al jefe (romperlo lo derrota)."
           }
@@ -132,7 +132,7 @@
           "characters": ["Demiurge Vlada"],
           "reason": {
             "en": "Starting from 4 stars, reduces priority gain efficiency by 20% (50% at 5 stars).",
-            "jp": "4凸から行動ゲージ上昇効率を20%減少（5凸で50%）。",
+            "jp": "4★から行動ゲージ上昇効率を20%減少（5★で50%）。",
             "kr": "4성부터 행동 게이지 증가 효율을 20% 감소 (5성에서 50%).",
             "zh": "从4星起减少行动值增加效率20%（5星为50%）。",
             "fr": "À partir de 4 étoiles, réduit l'efficacité du gain de priority de 20% (50% à 5 étoiles).",
@@ -149,9 +149,9 @@
           ],
           "reason": {
             "en": "{D/BT_FIXED_DAMAGE} Starter/Finisher options.",
-            "jp": "{D/BT_FIXED_DAMAGE}スターター/フィニッシャーオプション。",
+            "jp": "{D/BT_FIXED_DAMAGE}初手/トドメオプション。",
             "kr": "{D/BT_FIXED_DAMAGE} 스타터/피니셔 옵션.",
-            "zh": "{D/BT_FIXED_DAMAGE}起手/终结选项。",
+            "zh": "{D/BT_FIXED_DAMAGE}起始/收尾选项。",
             "fr": "Options Starter/Finisher {D/BT_FIXED_DAMAGE}.",
             "es": "Opciones de Iniciador/Finalizador de {D/BT_FIXED_DAMAGE}."
           }

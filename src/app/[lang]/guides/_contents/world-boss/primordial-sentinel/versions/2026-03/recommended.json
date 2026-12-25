@@ -81,9 +81,9 @@
           "characters": ["Mystic Sage Ame"],
           "reason": {
             "en": "Strong CP generation and {D/BT_WG_REVERSE_HEAL} as Skill Chain finisher.",
-            "jp": "高いCP生成と連携フィニッシャーとしての{D/BT_WG_REVERSE_HEAL}。",
+            "jp": "高いCP生成とチェーン(トドメ)としての{D/BT_WG_REVERSE_HEAL}。",
             "kr": "높은 CP 생성과 협공 피니셔로서의 {D/BT_WG_REVERSE_HEAL}.",
-            "zh": "强力的CP生成，以及作为连锁攻击终结者的{D/BT_WG_REVERSE_HEAL}。",
+            "zh": "强力的CP生成，以及作为连携收尾的{D/BT_WG_REVERSE_HEAL}。",
             "fr": "Forte génération de CP et {D/BT_WG_REVERSE_HEAL} comme finisher de Skill Chain.",
             "es": "Buena generación de CP y {D/BT_WG_REVERSE_HEAL} como finalizador de cadena de ataque."
           }
@@ -158,8 +158,8 @@
           "characters": ["Skadi"],
           "reason": {
             "en": "Cycles skill cooldowns faster with {B/BT_COOL_CHARGE}.",
-            "jp": "{B/BT_COOL_CHARGE}でスキルクールダウンを高速化。",
-            "kr": "{B/BT_COOL_CHARGE}로 스킬 쿨다운 가속.",
+            "jp": "{B/BT_COOL_CHARGE}でスキルターンを高速化。",
+            "kr": "{B/BT_COOL_CHARGE}로 스킬 쿨타임 가속.",
             "zh": "通过{B/BT_COOL_CHARGE}加速技能冷却。",
             "fr": "Cycle les cooldowns plus vite avec {B/BT_COOL_CHARGE}.",
             "es": "Reduce el enfriamiento de skills más rápido con {B/BT_COOL_CHARGE}."

@@ -1,7 +1,7 @@
 {
   "intro": {
     "en": "{E/Fire}-element boss featured in the Dimensional Singularity rotation. Burn-detonation mechanics: applies Burn on every hit, deals +50% damage to Burned targets, and detonates all Burn stacks with its Ultimate. Takes +100% damage while Frozen and dispels 1 debuff at the start of each turn.",
-    "jp": "次元特異点ローテーションに登場する{E/Fire}属性攻撃型ボス。火傷-破裂のメカニクス：すべての攻撃で火傷を付与し、火傷保有対象への与ダメージ+50%、必殺技で火傷スタックをすべて破裂させる。凍結中は受けるダメージ+100%、ターン開始時に弱体効果を1個解除する。",
+    "jp": "次元特異点ローテーションに登場する{E/Fire}属性攻撃型ボス。火傷-破裂のメカニクス：すべての攻撃で火傷を付与し、火傷保有対象への与ダメージ+50%、必殺スキルで火傷スタックをすべて破裂させる。凍結中は受けるダメージ+100%、ターン開始時に弱体効果を1個解除する。",
     "kr": "차원 특이점 로테이션에 등장하는 {E/Fire} 속성 공격형 보스. 화상-폭발 메커닉: 모든 공격마다 화상을 부여하고 화상 보유 대상에게 +50% 피해를 주며, 필살기로 화상 스택을 모두 폭발시킵니다. 빙결 상태일 때 받는 피해 +100%, 턴 시작 시 약화 효과 1개를 해제합니다.",
     "zh": "出现在次元奇点轮换中的{E/Fire}属性攻击型Boss。烧伤-引爆机制：每次攻击附加烧伤，对持有烧伤的目标造成+50%伤害，必杀技引爆目标身上所有烧伤层数。冰冻状态下受到+100%伤害，每回合开始时解除1个弱化效果。",
     "fr": "Boss d'élément {E/Fire} présent dans la rotation de la Singularité dimensionnelle. Mécaniques de détonation de Burn : applique Burn à chaque coup, inflige +50% de dégâts aux cibles affectées par Burn et détonne tous les stacks de Burn avec son Ultime. Subit +100% de dégâts tant qu'il est gelé et dissipe 1 debuff au début de chaque tour.",
@@ -13,7 +13,7 @@
       "items": [
         {
           "en": "Boss applies {D/BT_DOT_BURN} on every hit and detonates all Burn stacks on its Ultimate, dealing AoE burst damage based on accumulated stacks.",
-          "jp": "ボスは攻撃のたびに{D/BT_DOT_BURN}を付与し、必殺技で蓄積した火傷スタックをすべて破裂させて全体に大ダメージを与える。",
+          "jp": "ボスは攻撃のたびに{D/BT_DOT_BURN}を付与し、必殺スキルで蓄積した火傷スタックをすべて破裂させて全体に大ダメージを与える。",
           "kr": "보스는 모든 공격마다 {D/BT_DOT_BURN}을 부여하며, 필살기로 누적된 화상 스택을 모두 폭발시켜 전체에 큰 피해를 입힙니다.",
           "zh": "Boss每次攻击附加{D/BT_DOT_BURN}，必杀技引爆所有累积的烧伤层数对全体造成爆发伤害。",
           "fr": "Le Boss applique {D/BT_DOT_BURN} à chaque coup et détonne tous les stacks de Burn avec son Ultime, infligeant des dégâts de burst AoE selon les stacks accumulés.",
@@ -175,7 +175,7 @@
             "en": "Pick 3. +20% Max HP transcend bonus at 4★, {B/BT_CALL_BACKUP} dual attacks while alive. {P/Primine} or another {C/Healer|Reliever} can substitute.",
             "jp": "3体から選択。4★の超越で+20% 最大HPボーナス、生存中は{B/BT_CALL_BACKUP}の連携。{P/Primine}や他の{C/Healer|Reliever}で代替可能。",
             "kr": "3명 중 선택. 4★ 초월로 +20% 최대 체력 보너스, 생존 중 {B/BT_CALL_BACKUP} 협공. {P/Primine} 또는 다른 {C/Healer|Reliever}로 대체 가능.",
-            "zh": "三选一。4★超越提供+20%最大生命值加成，存活时提供{B/BT_CALL_BACKUP}连携攻击。可用{P/Primine}或其他{C/Healer|Reliever}替代。",
+            "zh": "三选一。4★超越提供+20%最大生命值加成，存活时提供{B/BT_CALL_BACKUP}夹攻。可用{P/Primine}或其他{C/Healer|Reliever}替代。",
             "fr": "À choisir parmi 3. Bonus de +20% PV max via Transcend à 4★, attaques doubles {B/BT_CALL_BACKUP} tant qu'elle est en vie. {P/Primine} ou un autre {C/Healer|Reliever} peut la remplacer.",
             "es": "Elige 3. Bonificación de Trascender de +20% HP máx. a 4★, ataques duales de {B/BT_CALL_BACKUP} mientras esté viva. {P/Primine} u otro {C/Healer|Reliever} puede sustituirla."
           }

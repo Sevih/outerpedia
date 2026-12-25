@@ -1,7 +1,7 @@
 {
   "intro": {
     "en": "Water-element Striker boss featured in the Dimensional Singularity rotation. Speed manipulation mechanics: takes +100% damage from faster targets, deals +50% damage to targets with Reduced Speed, and freezes them with its Ultimate.",
-    "jp": "次元特異点ローテーションに登場する水属性攻撃型ボス。スピード操作のメカニクス：自分より速い対象から受けるダメージ+100%、スピードDOWNを保有する対象への与ダメージ+50%、さらに必殺技でその対象を凍結させる。",
+    "jp": "次元特異点ローテーションに登場する水属性攻撃型ボス。スピード操作のメカニクス：自分より速い対象から受けるダメージ+100%、スピードDOWNを保有する対象への与ダメージ+50%、さらに必殺スキルでその対象を凍結させる。",
     "kr": "차원 특이점 로테이션에 등장하는 수속성 공격형 보스. 속도 조작 메커닉: 자신보다 빠른 대상에게 받는 피해 +100%, 속도 감소를 보유한 대상에게 주는 피해 +50%, 필살기로 해당 대상을 빙결시킵니다.",
     "zh": "出现在次元奇点轮换中的水属性攻击型Boss。速度操作机制：受到速度快于自身的目标的伤害+100%，对持有速度降低的目标造成的伤害+50%，并以必杀技将其冰冻。",
     "fr": "Boss Striker d'élément Water présent dans la rotation de la Singularité dimensionnelle. Mécaniques de manipulation de la Vitesse : subit +100% de dégâts des cibles plus rapides, inflige +50% de dégâts aux cibles ayant une Vitesse Réduite et les gèle avec son Ultime.",
@@ -21,7 +21,7 @@
         },
         {
           "en": "Clear {D/BT_STAT|ST_SPEED} before the boss's Ultimate: it inflicts {D/BT_FREEZE} on every target carrying it. Its S2 applies it to all, ignoring Resilience — bring {B/BT_REMOVE_DEBUFF} or {B/BT_IMMUNE}.",
-          "jp": "ボスの必殺技の前に{D/BT_STAT|ST_SPEED}を解除する：保有している対象すべてに{D/BT_FREEZE}を付与する。S2は効果抵抗を無視して全体に付与するため、{B/BT_REMOVE_DEBUFF}か{B/BT_IMMUNE}を用意する。",
+          "jp": "ボスの必殺スキルの前に{D/BT_STAT|ST_SPEED}を解除する：保有している対象すべてに{D/BT_FREEZE}を付与する。S2は効果抵抗を無視して全体に付与するため、{B/BT_REMOVE_DEBUFF}か{B/BT_IMMUNE}を用意する。",
           "kr": "보스의 필살기 전에 {D/BT_STAT|ST_SPEED}을 해제하세요: 이를 보유한 모든 대상에게 {D/BT_FREEZE}을 부여합니다. S2는 효과 저항을 무시하고 전체에 부여하므로 {B/BT_REMOVE_DEBUFF} 또는 {B/BT_IMMUNE}이 필요합니다.",
           "zh": "在Boss必杀技之前解除{D/BT_STAT|ST_SPEED}：它会对所有持有该效果的目标附加{D/BT_FREEZE}。其S2无视效果抵抗对全体附加，请携带{B/BT_REMOVE_DEBUFF}或{B/BT_IMMUNE}。",
           "fr": "Nettoyez {D/BT_STAT|ST_SPEED} avant l'Ultime du Boss : il inflige {D/BT_FREEZE} à toute cible qui le porte. Son S2 l'applique à tous en ignorant la Résilience — prévoyez {B/BT_REMOVE_DEBUFF} ou {B/BT_IMMUNE}.",
@@ -95,7 +95,7 @@
           "characters": ["Heatwave Cop Delta", "Ryu Lion", "Notia", "Core Fusion Notia"],
           "reason": {
             "en": "Same kit — run only one to get the free {D/BT_STAT|ST_DEF_IR} on the boss. {P/Heatwave Cop Delta} preferred: +30% damage to all allies just by being there, an Attack buff for {E/Earth} allies and companion fixed damage instead of a finisher.",
-            "jp": "同じ性能 — 1人だけ編成することでボスへの{D/BT_STAT|ST_DEF_IR}が無償で入る。{P/Heatwave Cop Delta}推奨：編成しているだけで味方全体のダメージ+30%、{E/Earth}属性味方への攻撃力バフ、フィニッシャーの代わりにコンパニオンの固定ダメージ。",
+            "jp": "同じ性能 — 1人だけ編成することでボスへの{D/BT_STAT|ST_DEF_IR}が無償で入る。{P/Heatwave Cop Delta}推奨：編成しているだけで味方全体のダメージ+30%、{E/Earth}属性味方への攻撃力バフ、トドメの代わりに汎用の固定ダメージ。",
             "kr": "동일한 성능 — 1명만 편성해야 보스에게 {D/BT_STAT|ST_DEF_IR}이 무료로 들어갑니다. {P/Heatwave Cop Delta} 추천: 편성만으로 아군 전체 피해 +30%, {E/Earth} 속성 아군 공격력 버프, 피니셔 대신 컴패니언 고정 피해.",
             "zh": "两者性能相同 — 只编入1名才能免费为Boss挂上{D/BT_STAT|ST_DEF_IR}。推荐{P/Heatwave Cop Delta}：仅在队中即为全体盟友提供+30%伤害，为{E/Earth}属性盟友提供攻击力增益，并以同伴固定伤害取代终结技。",
             "fr": "Même kit — n'en jouez qu'un seul pour obtenir le {D/BT_STAT|ST_DEF_IR} gratuit sur le Boss. {P/Heatwave Cop Delta} préféré : +30% de dégâts à toute l'équipe rien que par sa présence, un buff d'Attaque pour les alliés {E/Earth} et des dégâts fixes de compagnon à la place d'un finisher.",

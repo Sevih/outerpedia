@@ -45,7 +45,7 @@
                 "en": "Alternatively you can Burst 3 before her S3 for the effectiveness buff, but you'll then have to skip S2 or S1 on {P/Poolside Trickster Regina} when the boss is broken",
                 "jp": "あるいは、S3の前にバースト3を使って効果命中バフを得ることもできますが、その場合ボスのブレイク中に{P/Poolside Trickster Regina}のS2かS1を見送る必要があります",
                 "kr": "또는 S3 전에 버스트 3을 사용해 효과 적중 버프를 받을 수도 있지만, 그러면 보스가 브레이크 상태일 때 {P/Poolside Trickster Regina}의 S2나 S1을 건너뛰어야 합니다",
-                "zh": "也可以在她的S3之前使用爆发3来获得效果命中增益，但这样在Boss被击破时就必须跳过{P/Poolside Trickster Regina}的S2或S1",
+                "zh": "也可以在她的S3之前使用爆发3来获得效果命中增益，但这样在Boss力竭时就必须跳过{P/Poolside Trickster Regina}的S2或S1",
                 "fr": "Vous pouvez aussi Burst 3 avant son S3 pour le bonus d'Efficacité, mais vous devrez alors passer S2 ou S1 sur {P/Poolside Trickster Regina} quand le Chef est cassé",
                 "es": "Alternativamente puedes usar Burst 3 antes de su S3 para obtener el bono de efectividad, pero luego tendrás que saltarte S2 o S1 en {P/Poolside Trickster Regina} cuando el jefe esté roto"
               }
@@ -88,7 +88,7 @@
               },
               {
                 "en": "If using {AS/Revenge}, try to stay below 160 resilience to always get burned.",
-                "jp": "{AS/Revenge}を使う場合、必ずバーンを受けるよう効果抵抗は160未満に抑えてください。",
+                "jp": "{AS/Revenge}を使う場合、必ず火傷を受けるよう効果抵抗は160未満に抑えてください。",
                 "kr": "{AS/Revenge}를 사용한다면, 항상 화상에 걸리도록 효과 저항을 160 미만으로 유지하세요.",
                 "zh": "若使用{AS/Revenge}，尽量将效果抵抗保持在160以下，以确保每次都被烧伤。",
                 "fr": "Si vous utilisez {AS/Revenge}, essayez de rester en dessous de 160 de Résilience pour toujours être brûlé.",
@@ -154,7 +154,7 @@
               },
               {
                 "en": "If using {AS/Patience}, there's still a chance you resist the burn",
-                "jp": "{AS/Patience}を使う場合でも、バーンを抵抗してしまう可能性があります",
+                "jp": "{AS/Patience}を使う場合でも、火傷を抵抗してしまう可能性があります",
                 "kr": "{AS/Patience}를 사용해도 화상을 저항할 가능성은 남아 있습니다",
                 "zh": "若使用{AS/Patience}，仍有可能抵抗烧伤",
                 "fr": "Si vous utilisez {AS/Patience}, il y a toujours une chance de résister au burn",
@@ -395,7 +395,7 @@
             "en": "TIP: Killing both orbs at the same time only counts as killing ONE orb for the Geas power boost on unit dying. It's better to kill each orb one by one whenever possible for maximum damage boost.",
             "jp": "ヒント: 両方のオーブを同時に倒すと、ギアスのユニット死亡パワーブーストでは1体分としかカウントされない。最大ダメージブーストのため、可能な限りオーブを1体ずつ倒す方が良い。",
             "kr": "팁: 두 오브를 동시에 처치하면 기아스의 유닛 사망 파워 부스트에서 1개로만 카운트됩니다. 최대 데미지 부스트를 위해 가능하면 오브를 하나씩 처치하는 것이 좋습니다.",
-            "zh": "提示：同时击杀两个球只算击杀一个球的Geas单位死亡能量提升。为了最大伤害提升，尽可能一个一个击杀球。",
+            "zh": "提示：同时击杀两个球只算击杀一个球的基亚斯单位死亡能量提升。为了最大伤害提升，尽可能一个一个击杀球。",
             "fr": "ASTUCE : tuer les deux orbs en même temps ne compte que comme la destruction d'UN seul orb pour le bonus de puissance du Geas à la mort d'une unité. Il vaut mieux tuer chaque orb un par un dès que possible pour un boost de dégâts maximal.",
             "es": "CONSEJO: Matar ambos orbes al mismo tiempo solo cuenta como matar UN orbe para el impulso de poder de Geas al morir una unidad. Es mejor matar cada orbe uno por uno siempre que sea posible para obtener el máximo aumento de daño."
           }

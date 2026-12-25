@@ -4,7 +4,7 @@
       "en": "Boss takes first turn and uses Ultimate immediately, stunning your whole team (ignores {B/BT_IMMUNE}).",
       "jp": "ボスが先制し、即座に必殺スキルを使用してチーム全体をスタン（{B/BT_IMMUNE}無視）。",
       "kr": "보스가 선제하여 즉시 필살기를 사용, 팀 전체를 스턴 ({B/BT_IMMUNE} 무시).",
-      "zh": "首领先手并立即使用必杀技，眩晕全队（无视{B/BT_IMMUNE}）。",
+      "zh": "首领先手并立即使用必杀技，晕眩全队（无视{B/BT_IMMUNE}）。",
       "fr": "Le boss joue en premier et utilise son Ultimate immédiatement, stunnant toute l'équipe (ignore {B/BT_IMMUNE}).",
       "es": "El jefe toma el primer turno y usa su Ultimate de inmediato, aturdiendo a todo tu equipo (ignora {B/BT_IMMUNE})."
     },
@@ -28,7 +28,7 @@
       "en": "Use ~300 Resilience to avoid constant stuns.",
       "jp": "約300の効果抵抗でスタンを回避。",
       "kr": "약 300 효과 저항으로 스턴을 회피.",
-      "zh": "约300效果抵抗可避免持续眩晕。",
+      "zh": "约300效果抵抗可避免持续晕眩。",
       "fr": "Utilisez ~300 Resilience pour éviter les stuns constants.",
       "es": "Usa ~300 de Resiliencia para evitar aturdimientos constantes."
     },

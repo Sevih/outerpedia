@@ -21,8 +21,8 @@
       },
       "s2": {
         "en": "Complete rework. Grants {B/BT_STAT|ST_PIERCE_POWER_RATE} (3 turns).\nWith {B/BT_STAT|ST_CRITICAL_DMG_RATE}: becomes single-target + S3 cooldown -1.\nVs {E/Earth}: +30% Priority.",
-        "jp": "完全リワーク。{B/BT_STAT|ST_PIERCE_POWER_RATE}を付与（3ターン）。\n{B/BT_STAT|ST_CRITICAL_DMG_RATE}時：単体攻撃に変化＋S3クールダウン-1。\n{E/Earth}対象：行動ゲージ+30%。",
-        "kr": "완전 리워크. {B/BT_STAT|ST_PIERCE_POWER_RATE} 부여 (3턴).\n{B/BT_STAT|ST_CRITICAL_DMG_RATE} 시: 단일 대상으로 변경 + S3 쿨다운 -1.\n{E/Earth} 상대: 행동 게이지 +30%.",
+        "jp": "完全リワーク。{B/BT_STAT|ST_PIERCE_POWER_RATE}を付与（3ターン）。\n{B/BT_STAT|ST_CRITICAL_DMG_RATE}時：単体攻撃に変化＋S3スキルターン-1。\n{E/Earth}対象：行動ゲージ+30%。",
+        "kr": "완전 리워크. {B/BT_STAT|ST_PIERCE_POWER_RATE} 부여 (3턴).\n{B/BT_STAT|ST_CRITICAL_DMG_RATE} 시: 단일 대상으로 변경 + S3 쿨타임 -1.\n{E/Earth} 상대: 행동 게이지 +30%.",
         "zh": "完全重做。赋予{B/BT_STAT|ST_PIERCE_POWER_RATE}（3回合）。\n{B/BT_STAT|ST_CRITICAL_DMG_RATE}时：变为单体+S3冷却-1。\n对{E/Earth}：行动值+30%。",
         "fr": "Rework complet. Accorde {B/BT_STAT|ST_PIERCE_POWER_RATE} (3 tours).\nAvec {B/BT_STAT|ST_CRITICAL_DMG_RATE} : devient single-target + cooldown S3 -1.\nVs {E/Earth} : +30% de Priority.",
         "es": "Rediseño completo. Otorga {B/BT_STAT|ST_PIERCE_POWER_RATE} (3 turnos).\nCon {B/BT_STAT|ST_CRITICAL_DMG_RATE}: se vuelve de objetivo único + tiempo de reutilización de S3 -1.\nVs {E/Earth}: +30% de Prioridad."
@@ -37,9 +37,9 @@
       },
       "chain": {
         "en": "Chain: Starter → Companion. Team {B/BT_STAT|ST_ATK} replaced by 25 AP restore (caster + next chain unit).\nDual: {B/BT_STAT|ST_ATK} duration 1 → 2 turns.",
-        "jp": "チェーン：スターター→コンパニオン。味方全体{B/BT_STAT|ST_ATK}がAP25回復（自身＋次のチェーンユニット）に置き換え。\n連携：{B/BT_STAT|ST_ATK}が1→2ターンに。",
+        "jp": "チェーン：初手→汎用。味方全体{B/BT_STAT|ST_ATK}がAP25回復（自身＋次のチェーンユニット）に置き換え。\n連携：{B/BT_STAT|ST_ATK}が1→2ターンに。",
         "kr": "체인: 스타터 → 컴패니언. 아군 전체 {B/BT_STAT|ST_ATK}가 AP 25 회복 (시전자 + 다음 체인 유닛)으로 교체.\n협공: {B/BT_STAT|ST_ATK} 1 → 2턴.",
-        "zh": "连锁：开启者→同伴。全队{B/BT_STAT|ST_ATK}替换为25 AP恢复（施法者+下一个连锁单位）。\n协攻：{B/BT_STAT|ST_ATK} 1→2回合。",
+        "zh": "连携：起始→自由顺序。全队{B/BT_STAT|ST_ATK}替换为25 AP恢复（施法者+下一个连携单位）。\n夹攻：{B/BT_STAT|ST_ATK} 1→2回合。",
         "fr": "Chain : Starter → Companion. Le {B/BT_STAT|ST_ATK} d'équipe est remplacé par 25 AP restore (caster + unité suivante de la chain).\nDual : durée du {B/BT_STAT|ST_ATK} 1 → 2 tours.",
         "es": "Cadena: Iniciador → Compañero. El {B/BT_STAT|ST_ATK} de equipo reemplazado por restauración de 25 AP (lanzador + siguiente unidad de la cadena).\nDual: duración de {B/BT_STAT|ST_ATK} de 1 → 2 turnos."
       },
@@ -91,9 +91,9 @@
       },
       "chain": {
         "en": "Chain: Finish → Companion. Gains Speed scaling + always counts as elemental advantage.\nDual: gains Speed scaling + -10% target Priority.",
-        "jp": "チェーン：フィニッシュ→コンパニオン。スピード依存ダメージを獲得＋常に属性有利として扱われる。\n連携：スピード依存ダメージを獲得＋対象の行動ゲージ-10%。",
+        "jp": "チェーン：トドメ→汎用。スピード依存ダメージを獲得＋常に属性有利として扱われる。\n連携：スピード依存ダメージを獲得＋対象の行動ゲージ-10%。",
         "kr": "체인: 피니시 → 컴패니언. 속도 비례 피해 획득 + 항상 속성 유리로 적용.\n협공: 속도 비례 피해 획득 + 대상 행동 게이지 -10%.",
-        "zh": "连锁：终结者→同伴。获得速度比例伤害+始终视为属性克制。\n协攻：获得速度比例伤害+目标行动值-10%。",
+        "zh": "连携：收尾→自由顺序。获得速度比例伤害+始终视为属性克制。\n夹攻：获得速度比例伤害+目标行动值-10%。",
         "fr": "Chain : Finish → Companion. Gagne du scaling SPD + toujours compté comme avantage élémentaire.\nDual : gagne du scaling SPD + -10% de Priority sur la cible.",
         "es": "Chain: Finish → Companion. Gana escalado de Velocidad + siempre cuenta como ventaja elemental.\nDual: gana escalado de Velocidad + -10% de Prioridad al objetivo."
       },
@@ -129,7 +129,7 @@
       },
       "s2": {
         "en": "{B/BT_REMOVE_DEBUFF} now targets lowest HP ally instead of self only. Gains counterattack when hit, inflicts {D/BT_AGGRO}.",
-        "jp": "{B/BT_REMOVE_DEBUFF}が自身のみから最低HPの味方に変更。被弾時にカウンターが追加、{D/BT_AGGRO}を付与。",
+        "jp": "{B/BT_REMOVE_DEBUFF}が自身のみから最低HPの味方に変更。被弾時に反撃が追加、{D/BT_AGGRO}を付与。",
         "kr": "{B/BT_REMOVE_DEBUFF}가 자신만에서 최저 HP 아군으로 변경. 피격 시 반격 추가, {D/BT_AGGRO} 부여.",
         "zh": "{B/BT_REMOVE_DEBUFF}从仅自身改为最低HP友军。受击时反击并施加{D/BT_AGGRO}。",
         "fr": "{B/BT_REMOVE_DEBUFF} cible désormais l'allié avec le moins de HP au lieu de soi-même uniquement. Gagne une contre-attaque quand touchée, inflige {D/BT_AGGRO}.",
@@ -147,7 +147,7 @@
         "en": "Chain: unchanged. Dual: {D/BT_AGGRO} 100% (was 70%).",
         "jp": "チェーン：変更なし。連携：{D/BT_AGGRO}が100%に（以前は70%）。",
         "kr": "체인: 변경 없음. 협공: {D/BT_AGGRO} 100% (이전 70%).",
-        "zh": "连锁：无变化。协攻：{D/BT_AGGRO} 100%（原70%）。",
+        "zh": "连携：无变化。夹攻：{D/BT_AGGRO} 100%（原70%）。",
         "fr": "Chain : inchangée. Dual : {D/BT_AGGRO} 100% (avant 70%).",
         "es": "Chain: sin cambios. Dual: {D/BT_AGGRO} 100% (antes 70%)."
       },
@@ -201,7 +201,7 @@
         "en": "Chain: 25 AP restore replaced by {D/BT_DOT_POISON} (2 turns).\nDual: +20% Priority replaced by {D/BT_DOT_POISON} (2 turns).",
         "jp": "チェーン：AP25回復が{D/BT_DOT_POISON}（2ターン）に置き換え。\n連携：行動ゲージ+20%が{D/BT_DOT_POISON}（2ターン）に置き換え。",
         "kr": "체인: AP 25 회복이 {D/BT_DOT_POISON} (2턴)으로 교체.\n협공: 행동 게이지 +20%가 {D/BT_DOT_POISON} (2턴)으로 교체.",
-        "zh": "连锁：25 AP恢复替换为{D/BT_DOT_POISON}（2回合）。\n协攻：行动值+20%替换为{D/BT_DOT_POISON}（2回合）。",
+        "zh": "连携：25 AP恢复替换为{D/BT_DOT_POISON}（2回合）。\n夹攻：行动值+20%替换为{D/BT_DOT_POISON}（2回合）。",
         "fr": "Chain : 25 AP restore remplacé par {D/BT_DOT_POISON} (2 tours).\nDual : +20% de Priority remplacé par {D/BT_DOT_POISON} (2 tours).",
         "es": "Chain: la restauración de 25 AP fue reemplazada por {D/BT_DOT_POISON} (2 turnos).\nDual: el +20% de Prioridad fue reemplazado por {D/BT_DOT_POISON} (2 turnos)."
       },
@@ -307,9 +307,9 @@
       },
       "chain": {
         "en": "Chain: Starter → Companion. Team {B/BT_DMG_TARGET_BREAK} replaced by {B/BT_COOL_CHARGE} on own skills.\nDual: Barrier-conditional DMG replaced by {D/BT_STEAL_BUFF} (1 buff, ignores Resilience).",
-        "jp": "チェーン：スターター→コンパニオン。味方全体{B/BT_DMG_TARGET_BREAK}が自分の{B/BT_COOL_CHARGE}に置き換え。\n連携：シールド条件ダメージが{D/BT_STEAL_BUFF}（1個、効果抵抗無視）に置き換え。",
+        "jp": "チェーン：初手→汎用。味方全体{B/BT_DMG_TARGET_BREAK}が自分の{B/BT_COOL_CHARGE}に置き換え。\n連携：シールド条件ダメージが{D/BT_STEAL_BUFF}（1個、効果抵抗無視）に置き換え。",
         "kr": "체인: 스타터 → 컴패니언. 아군 전체 {B/BT_DMG_TARGET_BREAK}이 자신 {B/BT_COOL_CHARGE}로 교체.\n협공: 실드 조건 피해가 {D/BT_STEAL_BUFF} (1개, 효과 저항 무시)로 교체.",
-        "zh": "连锁：开启者→同伴。全队{B/BT_DMG_TARGET_BREAK}替换为自身{B/BT_COOL_CHARGE}。\n协攻：护盾条件伤害替换为{D/BT_STEAL_BUFF}（1个，无视效果抵抗）。",
+        "zh": "连携：起始→自由顺序。全队{B/BT_DMG_TARGET_BREAK}替换为自身{B/BT_COOL_CHARGE}。\n夹攻：护盾条件伤害替换为{D/BT_STEAL_BUFF}（1个，无视效果抵抗）。",
         "fr": "Chain : Starter → Companion. Le {B/BT_DMG_TARGET_BREAK} d'équipe est remplacé par {B/BT_COOL_CHARGE} sur ses propres skills.\nDual : le DMG conditionné au Barrier est remplacé par {D/BT_STEAL_BUFF} (1 buff, ignore la RES).",
         "es": "Cadena: Iniciador → Compañero. {B/BT_DMG_TARGET_BREAK} de equipo reemplazado por {B/BT_COOL_CHARGE} en sus propios skills.\nDual: Daño condicionado a Barrera reemplazado por {D/BT_STEAL_BUFF} (1 bono, ignora Resiliencia)."
       },

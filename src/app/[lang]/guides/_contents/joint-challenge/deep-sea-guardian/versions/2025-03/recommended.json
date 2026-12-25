@@ -49,7 +49,7 @@
       "en": "Cannot be stunned, deals {D/BT_FIXED_DAMAGE}.",
       "jp": "スタン無効、{D/BT_FIXED_DAMAGE}を与える。",
       "kr": "스턴 면역, {D/BT_FIXED_DAMAGE}를 가함.",
-      "zh": "免疫眩晕，造成{D/BT_FIXED_DAMAGE}。",
+      "zh": "免疫晕眩，造成{D/BT_FIXED_DAMAGE}。",
       "fr": "Ne peut pas être stun, inflige {D/BT_FIXED_DAMAGE}.",
       "es": "No puede ser aturdido, inflige {D/BT_FIXED_DAMAGE}."
     }
@@ -60,7 +60,7 @@
       "en": "Stun-immune, provides minor support.",
       "jp": "スタン無効、軽いサポートを提供。",
       "kr": "스턴 면역, 약간의 서포트 제공.",
-      "zh": "免疫眩晕，提供少量辅助。",
+      "zh": "免疫晕眩，提供少量辅助。",
       "fr": "Immunisée au stun, fournit un peu de support.",
       "es": "Inmune a aturdimiento, aporta soporte menor."
     }

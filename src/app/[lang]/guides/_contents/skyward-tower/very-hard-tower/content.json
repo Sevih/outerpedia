@@ -124,7 +124,7 @@
       "en": "One of the best ways to counter it is to utilize {B/BT_STAT|ST_COUNTER_RATE} to accumulate chain points faster.",
       "jp": "最善の対策の一つは、{B/BT_STAT|ST_COUNTER_RATE}を活用してチェーンポイントを早く貯めることです。",
       "kr": "가장 좋은 대처법 중 하나는 {B/BT_STAT|ST_COUNTER_RATE}를 활용해 체인 포인트를 빠르게 쌓는 것입니다.",
-      "zh": "应对此 Boss 的最佳方式之一是利用{B/BT_STAT|ST_COUNTER_RATE}更快地累积连锁点数。",
+      "zh": "应对此 Boss 的最佳方式之一是利用{B/BT_STAT|ST_COUNTER_RATE}更快地累积连携点数。",
       "fr": "L'une des meilleures façons de la contrer est d'utiliser {B/BT_STAT|ST_COUNTER_RATE} pour accumuler des chain points plus vite.",
       "es": "Una de las mejores formas de contrarrestarlo es utilizar {B/BT_STAT|ST_COUNTER_RATE} para acumular puntos de cadena más rápido."
     },
@@ -524,7 +524,7 @@
       "en": "Support Unit to provide chain points, WG damage and healing.",
       "jp": "チェーンポイント、WGダメージ、回復を提供するサポートユニット。",
       "kr": "체인 포인트, WG 피해, 회복을 제공하는 서포트 유닛.",
-      "zh": "提供连锁点数、WG 伤害和治疗的辅助角色。",
+      "zh": "提供连携点数、WG 伤害和治疗的辅助角色。",
       "fr": "Unité de support pour fournir des chain points, des dégâts WG et du heal.",
       "es": "Unidad de soporte para proporcionar puntos de cadena, daño WG y curación."
     },
@@ -562,7 +562,7 @@
     },
     "sterope-is-recommended-because-d": {
       "en": "{P/Sterope} is recommended because {P/Demiurge Drakhan}'s counter is triggered by critical hits, she will reduce counter damage by 30% and will reduce all enemies buff duration by 1 turn.",
-      "jp": "{P/Demiurge Drakhan}のカウンターは会心で発動するため、カウンターダメージを30%減少させ、敵全員のバフ持続時間を1ターン短縮する{P/Sterope}が推奨されます。",
+      "jp": "{P/Demiurge Drakhan}の反撃は会心で発動するため、反撃ダメージを30%減少させ、敵全員のバフ持続時間を1ターン短縮する{P/Sterope}が推奨されます。",
       "kr": "{P/Demiurge Drakhan}의 반격은 치명타로 발동되므로, 반격 피해를 30% 감소시키고 모든 적의 버프 지속 시간을 1턴 감소시키는 {P/Sterope}를 추천합니다.",
       "zh": "推荐使用{P/Sterope},因为{P/Demiurge Drakhan}的反击由暴击触发,她可减少 30% 反击伤害并将所有敌人的增益持续时间缩短 1 回合。",
       "fr": "{P/Sterope} est recommandée car le counter de {P/Demiurge Drakhan} est déclenché par les coups critiques : elle réduit les dégâts de counter de 30% et réduit la durée des buffs de tous les ennemis d'1 tour.",

@@ -11,8 +11,8 @@
     {
       "en": "Inflicts {D/BT_DOT_CURSE} on all enemies at the start of each turn. {D/DETONATE} with Ultimate.",
       "jp": "毎ターン開始時に敵全体に{D/BT_DOT_CURSE}を付与。アルティメットで{D/DETONATE}。",
-      "kr": "매 턴 시작 시 적 전체에게 {D/BT_DOT_CURSE} 부여. 궁극기로 {D/DETONATE}.",
-      "zh": "每回合开始时对全体敌人施加{D/BT_DOT_CURSE}。终极技触发{D/DETONATE}。",
+      "kr": "매 턴 시작 시 적 전체에게 {D/BT_DOT_CURSE} 부여. 필살기로 {D/DETONATE}.",
+      "zh": "每回合开始时对全体敌人施加{D/BT_DOT_CURSE}。必杀技触发{D/DETONATE}。",
       "fr": "Inflige {D/BT_DOT_CURSE} à tous les ennemis au début de chaque tour. {D/DETONATE} avec son Ultime.",
       "es": "Inflige {D/BT_DOT_CURSE} a todos los enemigos al inicio de cada turno. {D/DETONATE} con su definitiva."
     }

@@ -30,7 +30,7 @@
           "en": "Equip {I-T/Sage's Charm} and {I-T/Rogue's Charm} for Skill Chains and CP generation (don't forget critical hit chance for {I-T/Rogue's Charm}).",
           "jp": "チェーンスキルとCP生成のために{I-T/Sage's Charm}と{I-T/Rogue's Charm}を装備しましょう（{I-T/Rogue's Charm}には会心率を忘れずに）。",
           "kr": "스킬 체인과 CP 생성을 위해 {I-T/Sage's Charm}과 {I-T/Rogue's Charm}을 장착하세요 ({I-T/Rogue's Charm}에는 치명 확률을 잊지 마세요).",
-          "zh": "装备{I-T/Sage's Charm}和{I-T/Rogue's Charm}以获得技能连锁和CP生成（使用{I-T/Rogue's Charm}时别忘了暴击率）。",
+          "zh": "装备{I-T/Sage's Charm}和{I-T/Rogue's Charm}以获得连携技能和CP生成（使用{I-T/Rogue's Charm}时别忘了暴击率）。",
           "fr": "Équipez {I-T/Sage's Charm} et {I-T/Rogue's Charm} pour les Skill Chains et la génération de CP (n'oubliez pas la chance de coup critique pour {I-T/Rogue's Charm}).",
           "es": "Equipa {I-T/Sage's Charm} y {I-T/Rogue's Charm} para Cadenas de Habilidad y generación de CP (no olvides la tasa CRIT para {I-T/Rogue's Charm})."
         },
@@ -38,7 +38,7 @@
           "en": "In both phases, bring at least 1 healer for the {D/BT_STAT|ST_SPEED} thanks to the {B/COURAGE_AGAINST_DESPAIR} buff.",
           "jp": "両フェーズで、{B/COURAGE_AGAINST_DESPAIR}バフによる{D/BT_STAT|ST_SPEED}のために、少なくとも1人の回復型を編成しましょう。",
           "kr": "양 페이즈에서 {B/COURAGE_AGAINST_DESPAIR} 버프로 인한 {D/BT_STAT|ST_SPEED}를 위해 최소 1명의 회복형을 편성하세요.",
-          "zh": "在两个阶段中，至少带一名恢复型，通过{B/COURAGE_AGAINST_DESPAIR}buff来获得{D/BT_STAT|ST_SPEED}。",
+          "zh": "在两个阶段中，至少带一名恢复型，通过{B/COURAGE_AGAINST_DESPAIR}增益来获得{D/BT_STAT|ST_SPEED}。",
           "fr": "Dans les deux phases, emmenez au moins 1 healer pour le {D/BT_STAT|ST_SPEED} grâce au buff {B/COURAGE_AGAINST_DESPAIR}.",
           "es": "En ambas fases, lleva al menos 1 sanador para el {D/BT_STAT|ST_SPEED} gracias al bono {B/COURAGE_AGAINST_DESPAIR}."
         }
@@ -56,7 +56,7 @@
       "tips": [
         {
           "en": "If you have {P/Monad Eva} at 6 stars in Team 2, you can stack CP in Phase 1 then swap to Team 2 near the end.",
-          "jp": "チーム2に6凸の{P/Monad Eva}がいる場合、フェーズ1でCPを貯めてから終盤でチーム2に切り替えられます。",
+          "jp": "チーム2に6★の{P/Monad Eva}がいる場合、フェーズ1でCPを貯めてから終盤でチーム2に切り替えられます。",
           "kr": "팀 2에 6성 {P/Monad Eva}가 있다면 페이즈 1에서 CP를 쌓은 후 끝날 무렵 팀 2로 교체할 수 있습니다.",
           "zh": "如果队伍2中有6星{P/Monad Eva}，可以在第一阶段积累CP，然后在接近结束时切换到队伍2。",
           "fr": "Si vous avez {P/Monad Eva} à 6 étoiles dans la Team 2, vous pouvez accumuler des CP en Phase 1 puis switcher vers la Team 2 vers la fin.",

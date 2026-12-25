@@ -101,7 +101,7 @@
             "en": "Remove the ranger geas if needed.",
             "jp": "必要に応じてスピード型のギアスを外してください。",
             "kr": "필요시 속도형 기아스를 제거하세요.",
-            "zh": "如有需要，移除速度型誓约。",
+            "zh": "如有需要，移除速度型基亚斯。",
             "fr": "Retirez le geas ranger si nécessaire.",
             "es": "Quita el geas del ranger si es necesario."
           }
@@ -171,7 +171,7 @@
               {
                 "en": "Only S1 for getting priority",
                 "jp": "優先権獲得のためS1のみ",
-                "kr": "우선권 획득을 위해 S1만 사용",
+                "kr": "행동 게이지 획득을 위해 S1만 사용",
                 "zh": "只用S1获取行动值",
                 "fr": "Uniquement S1 pour gagner de la priorité",
                 "es": "Solo S1 para obtener prioridad"
@@ -190,9 +190,9 @@
             "notes": [
               {
                 "en": "Only S1 Burn Lv 1 exept for first break when she will use Skill Chain",
-                "jp": "最初のブレイク時のチェーン攻撃以外はS1バーンLv1のみ",
-                "kr": "첫 브레이크 체인 공격 외에는 S1 번 Lv 1만 사용",
-                "zh": "除了第一次破坏时的连锁攻击外，只用S1烧伤Lv1",
+                "jp": "最初のブレイク時のチェーンスキル以外はS1バーンLv1のみ",
+                "kr": "첫 브레이크 스킬 체인 외에는 S1 번 Lv 1만 사용",
+                "zh": "除了第一次力竭时的连携技能外，只用S1烧伤Lv1",
                 "fr": "Uniquement S1 Burn Niv 1 sauf pour le premier break où elle utilisera la Skill Chain",
                 "es": "Solo S1 Quemadura Nv 1, excepto en el primer break donde usará Ataque en Cadena"
               }
@@ -230,9 +230,9 @@
             "notes": [
               {
                 "en": "Use S2 once to speed down the boss then use Skill Chain on the other break",
-                "jp": "S2を一度使ってボスのスピードを下げ、他のブレイク時にチェーン攻撃",
-                "kr": "S2를 한 번 사용해 보스 속도를 낮추고 다른 브레이크 시 체인 공격",
-                "zh": "使用一次S2降低Boss速度，然后在其他破坏时使用连锁攻击",
+                "jp": "S2を一度使ってボスのスピードを下げ、他のブレイク時にチェーンスキル",
+                "kr": "S2를 한 번 사용해 보스 속도를 낮추고 다른 브레이크 시 스킬 체인",
+                "zh": "使用一次S2降低Boss速度，然后在其他力竭时使用连携技能",
                 "fr": "Utilisez S2 une fois pour ralentir le Boss puis utilisez la Skill Chain sur l'autre break",
                 "es": "Usa S2 una vez para reducir la velocidad del jefe, luego usa Ataque en Cadena en el otro break"
               }
@@ -272,7 +272,7 @@
     {
       "title": {
         "en": "Revenge Mage Team",
-        "jp": "リベンジ魔法型編成",
+        "jp": "復讐魔法型編成",
         "kr": "복수 마법형 팀",
         "zh": "复仇魔法型队伍",
         "fr": "Équipe Mage Revenge",
@@ -300,7 +300,7 @@
                 "en": "Needs 267+ {S/SPD} to outspeed the boss after break ends",
                 "jp": "ブレイク終了後にボスより速く動くために267以上の{S/SPD}が必要",
                 "kr": "브레이크 종료 후 보스보다 빠르게 행동하려면 267 이상의 {S/SPD}가 필요합니다",
-                "zh": "破坏结束后需要267以上的{S/SPD}才能比Boss先行动",
+                "zh": "力竭结束后需要267以上的{S/SPD}才能比Boss先行动",
                 "fr": "A besoin de 267+ de {S/SPD} pour dépasser le Boss en vitesse après la fin du break",
                 "es": "Necesita 267+ {S/SPD} para superar en velocidad al jefe después de que termine el break"
               }
@@ -437,7 +437,7 @@
     {
       "title": {
         "en": "Ryu Revenge Team",
-        "jp": "Ryuリベンジ編成",
+        "jp": "Ryu復讐編成",
         "kr": "Ryu 복수 팀",
         "zh": "Ryu复仇队伍",
         "fr": "Équipe Ryu Revenge",

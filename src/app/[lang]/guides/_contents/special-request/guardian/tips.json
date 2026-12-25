@@ -2,8 +2,8 @@
   "tactical": [
     {
       "en": "When boss has zero debuffs, weakness gauge cannot be reduced and Ultimate damage is massively increased.",
-      "jp": "ボスにデバフがない場合、弱点ゲージを削れず、必殺技のダメージが大幅に増加します。",
-      "kr": "보스에게 디버프가 없으면 약점 게이지를 줄일 수 없고, 궁극기 데미지가 대폭 증가합니다.",
+      "jp": "ボスにデバフがない場合、弱点ゲージを削れず、必殺スキルのダメージが大幅に増加します。",
+      "kr": "보스에게 디버프가 없으면 약점 게이지를 줄일 수 없고, 필살기 데미지가 대폭 증가합니다.",
       "zh": "BOSS没有减益时，弱点槽无法削减且必杀技伤害大幅增加。",
       "fr": "Quand le Boss n'a aucun debuff, sa weakness gauge ne peut pas être réduite et les dégâts de son Ultimate sont massivement augmentés.",
       "es": "Cuando el jefe no tiene debuffs, el indicador de debilidad no se puede reducir y el daño de la Ultimate aumenta enormemente."

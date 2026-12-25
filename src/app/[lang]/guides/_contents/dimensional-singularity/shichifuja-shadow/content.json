@@ -50,7 +50,7 @@
       "items": [
         {
           "en": "The whole strategy revolves around {P/Mero} and her kit. Each time she is healed, her skill cooldowns are reduced by 1.",
-          "jp": "戦略全体が{P/Mero}と彼女のキットを中心に組まれる。回復されるたびに、彼女のスキルクールタイムが1減少する。",
+          "jp": "戦略全体が{P/Mero}と彼女のキットを中心に組まれる。回復されるたびに、彼女のスキルターンが1減少する。",
           "kr": "전략 전체가 {P/Mero}와 그녀의 키트를 중심으로 구성됩니다. 회복될 때마다 그녀의 스킬 쿨타임이 1 감소합니다.",
           "zh": "整套策略围绕{P/Mero}及其技能组展开。每次她被治疗时，她的技能冷却时间减少1。",
           "fr": "Toute la stratégie repose sur {P/Mero} et son kit. Chaque fois qu'elle est soignée, les cooldowns de ses compétences sont réduits de 1.",

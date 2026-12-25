@@ -67,8 +67,8 @@
           "characters": ["Gnosis Dahlia"],
           "reason": {
             "en": "Solo carry — the damage limit from {SK/Gnosis Dahlia|S2} lets her survive Berserk burst phases. 6★ strongly recommended; 5★ works by resetting her S3 cooldown but costs many turns.",
-            "jp": "単騎キャリア — {SK/Gnosis Dahlia|S2}によるダメージ制限で狂暴化バーストを耐える。6★を強く推奨。5★でもS3クールダウンをリセットすれば機能するが多くのターンを要する。",
-            "kr": "단독 메인 딜러 — {SK/Gnosis Dahlia|S2}의 피해 제한으로 광폭화 폭딜 페이즈를 버팁니다. 6★를 강력히 권장하며, 5★도 S3 쿨다운 초기화로 가능하지만 많은 턴이 필요합니다.",
+            "jp": "単騎キャリア — {SK/Gnosis Dahlia|S2}によるダメージ制限で狂暴化バーストを耐える。6★を強く推奨。5★でもS3スキルターンをリセットすれば機能するが多くのターンを要する。",
+            "kr": "단독 메인 딜러 — {SK/Gnosis Dahlia|S2}의 피해 제한으로 광폭화 폭딜 페이즈를 버팁니다. 6★를 강력히 권장하며, 5★도 S3 쿨타임 초기화로 가능하지만 많은 턴이 필요합니다.",
             "zh": "单核主C — {SK/Gnosis Dahlia|S2}提供的伤害上限可应对狂暴化爆发。强烈推荐6★，5★可通过重置S3冷却运作但需消耗大量回合。",
             "fr": "Carry solo — la limite de dégâts de {SK/Gnosis Dahlia|S2} lui permet de survivre aux phases de burst de Berserk. 6★ fortement recommandée ; la 5★ fonctionne en réinitialisant le cooldown de son S3 mais coûte de nombreux tours.",
             "es": "Carry en solitario — el límite de daño de {SK/Gnosis Dahlia|S2} le permite sobrevivir a las fases de ráfaga Berserk. 6★ muy recomendado; el 5★ funciona reiniciando el tiempo de reutilización de su S3, pero cuesta muchos turnos."
@@ -180,7 +180,7 @@
             "en": "{B/BT_CALL_BACKUP} dual attacks and buff support.",
             "jp": "{B/BT_CALL_BACKUP}による連携とバフサポート。",
             "kr": "{B/BT_CALL_BACKUP} 협공과 버프 지원.",
-            "zh": "{B/BT_CALL_BACKUP}连携攻击与增益支援。",
+            "zh": "{B/BT_CALL_BACKUP}夹攻与增益支援。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP} et support de buffs.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP} y soporte de bonos."
           }
@@ -191,7 +191,7 @@
             "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} once damage ramps up.",
             "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
             "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
-            "zh": "{B/BT_CALL_BACKUP}连携攻击、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
+            "zh": "{B/BT_CALL_BACKUP}夹攻、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
             "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
             "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."
           }

@@ -79,7 +79,7 @@
             "en": "Use a {C/Mage} sacrifice to tank the stun. Other sacrifices can hold charms too.",
             "jp": "{C/Mage}の犠牲キャラでスタンを受けてください。他の犠牲キャラもチャームを装備可能。",
             "kr": "{C/Mage} 희생 캐릭터로 스턴을 받으세요. 다른 희생 캐릭터도 참을 장착할 수 있습니다.",
-            "zh": "使用{C/Mage}牺牲角色承受眩晕。其他牺牲角色也可以装备护身符。",
+            "zh": "使用{C/Mage}牺牲角色承受晕眩。其他牺牲角色也可以装备护身符。",
             "fr": "Utilisez un sacrifice {C/Mage} pour encaisser l'étourdissement. Les autres sacrifices peuvent aussi porter des charms.",
             "es": "Usa un sacrificio de {C/Mage} para tanquear el aturdimiento. Otros sacrificios también pueden llevar amuletos."
           }
@@ -89,7 +89,7 @@
             "en": "Best sacrifice options: {P/Liselotte} (+10 spd, dmg reduction with shields, {I-A/Starlight Road}), {P/Omega Nadja} (dmg reduction with shields, turn 1 irregular infection for dmg debuff, {I-A/Charmer's Golden Chalice}). {P/Ritri} and {P/Demiurge Drakhan} are good alternatives.",
             "jp": "おすすめ犠牲キャラ：{P/Liselotte}（+10スピード、シールドでダメージ軽減、{I-A/Starlight Road}）、{P/Omega Nadja}（シールドでダメージ軽減、1ターン目にイレギュラーインフェクションでダメージデバフ、{I-A/Charmer's Golden Chalice}）。{P/Ritri}と{P/Demiurge Drakhan}も良い選択肢。",
             "kr": "추천 희생 캐릭터: {P/Liselotte}(+10 속도, 실드로 피해 감소, {I-A/Starlight Road}), {P/Omega Nadja}(실드로 피해 감소, 1턴 이레귤러 인펙션으로 피해 디버프, {I-A/Charmer's Golden Chalice}). {P/Ritri}와 {P/Demiurge Drakhan}도 좋은 대안.",
-            "zh": "推荐牺牲角色：{P/Liselotte}（+10速度，护盾减伤，{I-A/Starlight Road}），{P/Omega Nadja}（护盾减伤，第1回合异常感染减伤debuff，{I-A/Charmer's Golden Chalice}）。{P/Ritri}和{P/Demiurge Drakhan}也是不错的选择。",
+            "zh": "推荐牺牲角色：{P/Liselotte}（+10速度，护盾减伤，{I-A/Starlight Road}），{P/Omega Nadja}（护盾减伤，第1回合异常感染伤害减益，{I-A/Charmer's Golden Chalice}）。{P/Ritri}和{P/Demiurge Drakhan}也是不错的选择。",
             "fr": "Meilleures options de sacrifice : {P/Liselotte} (+10 spd, réduction de dégâts avec boucliers, {I-A/Starlight Road}), {P/Omega Nadja} (réduction de dégâts avec boucliers, irregular infection au tour 1 pour un debuff de dégâts, {I-A/Charmer's Golden Chalice}). {P/Ritri} et {P/Demiurge Drakhan} sont de bonnes alternatives.",
             "es": "Mejores opciones de sacrificio: {P/Liselotte} (+10 spd, reducción de daño con escudos, {I-A/Starlight Road}), {P/Omega Nadja} (reducción de daño con escudos, infección irregular en el turno 1 para debuff de daño, {I-A/Charmer's Golden Chalice}). {P/Ritri} y {P/Demiurge Drakhan} son buenas alternativas."
           }
@@ -136,7 +136,7 @@
     {
       "title": {
         "en": "Burn Team",
-        "jp": "バーン編成",
+        "jp": "火傷編成",
         "kr": "화상 팀",
         "zh": "烧伤队伍",
         "fr": "Équipe Burn",
@@ -157,9 +157,9 @@
         {
           "p": {
             "en": "Break the boss on turn 15 before he uses enrage ultimate. Only remove geas 15 (Ally Max HP -30%) or use {P/Omega Nadja} if necessary for survivability.",
-            "jp": "ターン15で狂暴化必殺技を使う前にボスをブレイクしてください。生存のためにギアス15（味方の最大HP-30%）を外すか、{P/Omega Nadja}を使用してください。",
-            "kr": "턴 15에서 광폭화 궁극기를 사용하기 전에 보스를 브레이크하세요. 생존을 위해 기아스 15(아군 최대 체력 -30%)를 제거하거나 {P/Omega Nadja}를 사용하세요.",
-            "zh": "在第15回合狂暴大招前打破Boss。为了生存可以移除基亚斯15（友军最大生命值-30%）或使用{P/Omega Nadja}。",
+            "jp": "ターン15で狂暴化必殺スキルを使う前にボスをブレイクしてください。生存のためにギアス15（味方の最大HP-30%）を外すか、{P/Omega Nadja}を使用してください。",
+            "kr": "턴 15에서 광폭화 필살기를 사용하기 전에 보스를 브레이크하세요. 생존을 위해 기아스 15(아군 최대 체력 -30%)를 제거하거나 {P/Omega Nadja}를 사용하세요.",
+            "zh": "在第15回合狂暴必杀技前使Boss力竭。为了生存可以移除基亚斯15（友军最大生命值-30%）或使用{P/Omega Nadja}。",
             "fr": "Brisez le Boss au tour 15 avant qu'il n'utilise son ultime d'enrage. Ne retirez le geas 15 (HP max alliés -30%) ou n'utilisez {P/Omega Nadja} qu'en cas de nécessité pour la survie.",
             "es": "Rompe al jefe en el turno 15 antes de que use su definitiva de furia. Solo quita el geas 15 (Vida máx. aliados -30%) o usa {P/Omega Nadja} si es necesario para la supervivencia."
           }
@@ -217,8 +217,8 @@
         {
           "p": {
             "en": "Replace {P/Core Fusion Veronica} with {P/Omega Nadja} for better turn 1 survivability (use min speed, hoping for speed debuff proc). If using {P/Omega Nadja}, disable the counter geas. Regular {P/Veronica} also works.",
-            "jp": "{P/Core Fusion Veronica}を{P/Omega Nadja}に置き換えるとターン1の生存率が上がります（最低スピードでスピードデバフを期待）。{P/Omega Nadja}使用時はカウンターギアスを無効に。通常の{P/Veronica}でも可。",
-            "kr": "{P/Core Fusion Veronica}를 {P/Omega Nadja}로 교체하면 턴 1 생존율이 높아집니다(최저 속도로 속도 디버프 기대). {P/Omega Nadja} 사용 시 카운터 기아스를 비활성화하세요. 일반 {P/Veronica}도 가능합니다.",
+            "jp": "{P/Core Fusion Veronica}を{P/Omega Nadja}に置き換えるとターン1の生存率が上がります（最低スピードでスピードデバフを期待）。{P/Omega Nadja}使用時は反撃ギアスを無効に。通常の{P/Veronica}でも可。",
+            "kr": "{P/Core Fusion Veronica}를 {P/Omega Nadja}로 교체하면 턴 1 생존율이 높아집니다(최저 속도로 속도 디버프 기대). {P/Omega Nadja} 사용 시 반격 기아스를 비활성화하세요. 일반 {P/Veronica}도 가능합니다.",
             "zh": "将{P/Core Fusion Veronica}替换为{P/Omega Nadja}可提高第1回合生存率（最低速度期待速度减益触发）。使用{P/Omega Nadja}时禁用反击基亚斯。普通{P/Veronica}也可以。",
             "fr": "Remplacez {P/Core Fusion Veronica} par {P/Omega Nadja} pour une meilleure survie au tour 1 (utilisez la vitesse minimale, en espérant le proc du debuff de vitesse). Si vous utilisez {P/Omega Nadja}, désactivez le geas de contre-attaque. La {P/Veronica} classique fonctionne aussi.",
             "es": "Reemplaza {P/Core Fusion Veronica} por {P/Omega Nadja} para mejor supervivencia en el turno 1 (usa velocidad mínima, esperando que se active el debuff de velocidad). Si usas {P/Omega Nadja}, desactiva el geas de contraataque. {P/Veronica} normal también funciona."
