@@ -93,8 +93,11 @@ export const DAILY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('dai
   'ark-raid': { category: 'task', permanent: true, maxCount: 3 },
   // Masquée par le réglage « tous les héros réguliers en 6★ »
   'defeat-doppelganger': { category: 'task', permanent: true, maxCount: 10 },
-  'special-request-ecology': { category: 'task', permanent: true, maxCount: 6 },
-  'special-request-identification': { category: 'task', permanent: true, maxCount: 6 },
+  // 5 boss (un par élément) × 6 entrées par jour au stage 13 (`stamina-costs.json`,
+  // gardé par `tracker.test.ts`) ; les stages 1 à 12 n'ont pas de limite. Le 6
+  // hérité de l'ancien site ne comptait qu'un boss (sevih, 25/12).
+  'special-request-ecology': { category: 'task', permanent: true, maxCount: 30 },
+  'special-request-identification': { category: 'task', permanent: true, maxCount: 30 },
   'memorial-match': { category: 'task', permanent: true, maxCount: 5 },
   'story-hard': { category: 'task', permanent: true, maxCount: 30 },
   // Masquée par le réglage « tour élémentaire terminée »

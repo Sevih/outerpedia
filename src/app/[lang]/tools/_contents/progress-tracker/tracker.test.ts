@@ -10,6 +10,7 @@ import { LANGS } from '@/lib/i18n/config';
 import { loadMessages } from '@/i18n';
 import { getTower } from '@/lib/data/towers';
 import { getChaosRift } from '@/lib/data/chaos-rift';
+import { specialRequestLimit } from '@/lib/data/stamina-costs';
 import {
   PROGRESS_SPEC,
   SETTINGS_SPEC,
@@ -27,6 +28,7 @@ import {
   getVHTUnlockedPhase,
   importState,
   isPreciseCraftAvailable,
+  isTaskCompleted,
   normalizeSettings,
   reconcileProgress,
   syncProgressWithSettings,
@@ -756,5 +758,29 @@ describe('Precise Craft masquable', () => {
     const shown = getStats(p, createDefaultSettings(), WED).monthly;
     const hidden = getStats(p, settingsWith({ showPreciseCraft: false }), WED).monthly;
     expect(hidden.total).toBe(shown.total - 1);
+  });
+});
+
+describe('Special Request : le compte suit les tables', () => {
+  it.each([
+    ['special-request-ecology', 'DM_RAID_1'],
+    ['special-request-identification', 'DM_RAID_2'],
+  ])('%s : boss du stage 13 × entrées par boss', (id, mode) => {
+    const limit = specialRequestLimit(mode, 13)!;
+    expect(limit).toMatchObject({ bosses: 5, dailyLimit: 6 });
+    const settings = createDefaultSettings();
+    expect(getTaskMaxCount(id, 'daily', settings)).toBe(limit.bosses * limit.dailyLimit);
+  });
+
+  it('un état enregistré à 6 garde son compte et se remet à zéro le lendemain', () => {
+    const settings = createDefaultSettings();
+    const now = Date.UTC(2026, 11, 25, 12);
+    const id = 'special-request-ecology';
+    const start = reconcileProgress(EMPTY_PROGRESS, settings, now);
+    const stored = { ...start, daily: { ...start.daily, [id]: { count: 6, lastUpdated: now } } };
+    const same = reconcileProgress(stored, settings, now);
+    expect(same.daily[id].count).toBe(6);
+    expect(isTaskCompleted(same.daily[id], getTaskMaxCount(id, 'daily', settings))).toBe(false);
+    expect(reconcileProgress(stored, settings, now + 86_400_000).daily[id].count).toBe(0);
   });
 });
