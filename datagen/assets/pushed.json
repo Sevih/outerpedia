@@ -96,10 +96,8 @@
   "audio/bgm/Scene_Void.mp3": "src:49a6649f9c3955cc7c7c34c0a947511e8b829348",
   "data/banner.json": "5375fd163a61cc020230b2fcb0fd202da92f15ed",
   "data/coupons.json": "260e42941e1d7c79ed17c15af7740f6b19c61677",
-  "data/coupons.sync-conflict-20261002-162242-I44NHGY.json": "260e42941e1d7c79ed17c15af7740f6b19c61677",
   "data/events.json": "10da668afede0288cdc79fde1673eecb7e751396",
   "images/4-comics/comics.json": "bd820ce141ed61726b7814cb3e5f2dae3b21009c",
-  "images/4-comics/comics.sync-conflict-20261002-161506-I44NHGY.json": "d903b9426b7958fb6a10c6f1f09965258058a386",
   "images/4-comics/EN/20260414_210557.thumb.webp": "8f6a72ae1e13905cfcbaad4c943316d1598e938c",
   "images/4-comics/EN/20260414_210557.webp": "c844ec789f1e021ef93319ee6dab058aa5521282",
   "images/4-comics/EN/20260414_211119.thumb.webp": "6511cd030b6b2fe13f96a65d519a60d1ff126938",
@@ -10706,6 +10704,5 @@
   "images/ui/tags/MT_Boss.webp": "f6e5b680ae131ceb821f854a53d1cc62706bbfec",
   "images/ui/tags/premium.webp": "31d9e6e8e0842b0eca93e2cc4d6f236a14e1e43c",
   "images/ui/tags/seasonal.webp": "4467715858583b4650c80851559f74d220ddc25e",
-  "images/ui/very-hard/CM_Story_Icon_Resonance.webp": "6327ab197bd11a3939ece5c49d62446ad1eeab8a",
-  "manifest-report.sync-conflict-20261002-161507-I44NHGY.json": "76156bcb7dda496f9cc91340fa39ba2be08db82b"
+  "images/ui/very-hard/CM_Story_Icon_Resonance.webp": "6327ab197bd11a3939ece5c49d62446ad1eeab8a"
 }
