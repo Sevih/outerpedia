@@ -91,17 +91,50 @@ describe('sans clé valable : 404 vide, sans ouvrir la base', () => {
   });
 });
 
+it('deux clés égales : route fermée dans les deux sens', async () => {
+  vi.stubEnv('TRACKER_SYNC_READ_KEY', WRITE);
+  expect((await post(sent({}))).status).toBe(404);
+  expect((await get(WRITE)).status).toBe(404);
+  expect(db.opened).toBe(0);
+});
+
+/** Lundi 1er février 2027, 00:00 UTC : jour, semaine et mois changent ensemble. */
+describe('horloge de l’expéditeur en avance au changement de cycle', () => {
+  const MIDNIGHT = Date.UTC(2027, 1, 1);
+  it.each([
+    ['daily', ID, Date.UTC(2027, 0, 31)],
+    ['weekly', 'arena-battle', Date.UTC(2027, 0, 25)],
+    ['monthly', 'skyward-tower-100', Date.UTC(2027, 0, 1)],
+  ])('%s', async (type, id, before) => {
+    const now = MIDNIGHT - 3 * 60_000;
+    vi.setSystemTime(now);
+    expect((await post(sent({ [type]: { [id]: 1 } }, MIDNIGHT + 60_000))).status).toBe(200);
+    expect((await (await get()).json()).cycles).toEqual({
+      [type]: { cycle: before, at: now, counts: { [id]: 1 } },
+    });
+
+    // Minuit passé : le compte de la veille n'est plus rendu, l'envoi à l'heure est pris.
+    vi.setSystemTime(MIDNIGHT + 30_000);
+    expect((await (await get()).json()).cycles).toEqual({});
+    await post(sent({ [type]: { [id]: 0 } }, MIDNIGHT + 30_000));
+    expect((await (await get()).json()).cycles).toEqual({
+      [type]: { cycle: MIDNIGHT, at: MIDNIGHT + 30_000, counts: { [id]: 0 } },
+    });
+  });
+});
+
 describe('aller-retour', () => {
   it('un envoi partiel se relit, l’autre id garde sa valeur', async () => {
     const res = await post(sent({ daily: { [ID]: 1, inconnu: 3 } }));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ now: NOW, ok: true, unknown: ['daily/inconnu'] });
+    vi.setSystemTime(NOW + 1000);
     await post(sent({ daily: { 'chaos-rift': 1 } }, NOW + 1000));
     const read = await get();
     expect(read.headers.get('cache-control')).toBe('no-store');
     expect(await read.json()).toEqual({
       version: 1,
-      now: NOW,
+      now: NOW + 1000,
       cycles: {
         daily: {
           cycle: Date.UTC(2026, 11, 25),
@@ -146,6 +179,9 @@ describe('refus', () => {
   it('au-delà de 30 par minute', async () => {
     for (let i = 0; i < 30; i += 1) expect((await get()).status).toBe(200);
     expect((await get()).status).toBe(429);
+    // L'écriture a sa propre limite.
+    for (let i = 0; i < 30; i += 1) expect((await post(sent({}))).status).toBe(200);
+    expect((await post(sent({}))).status).toBe(429);
   });
 
   it('base absente ou en échec : 503, l’état d’avant reste', async () => {

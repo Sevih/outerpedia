@@ -160,7 +160,7 @@ export function ProgressTrackerBrowser({
           {syncStatus.ok
             ? labels.syncOk.replace(
                 '{time}',
-                new Date(syncStatus.at).toLocaleTimeString([], {
+                new Date(syncStatus.at).toLocaleTimeString(labels.locale, {
                   hour: '2-digit',
                   minute: '2-digit',
                 }),

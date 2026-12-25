@@ -1,5 +1,5 @@
 import { getT, type TranslationKey } from '@/i18n';
-import type { Lang } from '@/lib/i18n/config';
+import { LANGUAGES, type Lang } from '@/lib/i18n/config';
 import { getCatalog } from '@/lib/data/items';
 import { getChaosRift } from '@/lib/data/chaos-rift';
 import { lRec } from '@/lib/i18n/localize';
@@ -111,6 +111,7 @@ export default async function ProgressTracker({ lang }: { lang: Lang }) {
     importError: t('progress.importError'),
     syncOk: t('progress.syncOk'),
     syncFailed: t('progress.syncFailed'),
+    locale: LANGUAGES[lang].htmlLang,
     importConfirm: t('progress.importConfirm'),
     close: t('progress.close'),
     noTasks: t('progress.noTasks'),

@@ -32,6 +32,13 @@ const notFound = () => new Response(null, { status: 404, headers: NO_STORE });
 const json = (body: object, status = 200) =>
   NextResponse.json({ now: Date.now(), ...body }, { status, headers: NO_STORE });
 
+/**
+ * La requête porte-t-elle la clé `envName` ? Deux clés égales ferment la route :
+ * celle collée dans un navigateur écrirait aussi.
+ */
+const allowed = (request: Request, envName: string) =>
+  process.env[WRITE_KEY] !== process.env[READ_KEY] && bearerMatches(request, envName);
+
 /** Corps en texte, `null` au-delà de `max` octets (la lecture s'arrête là). */
 async function readBounded(request: Request, max: number): Promise<string | null> {
   if (Number(request.headers.get('content-length')) > max) return null;
@@ -52,7 +59,7 @@ async function readBounded(request: Request, max: number): Promise<string | null
 }
 
 export async function GET(request: Request) {
-  if (!bearerMatches(request, READ_KEY)) return notFound();
+  if (!allowed(request, READ_KEY)) return notFound();
   if (limited.read(clientIp(request))) return json({ error: 'rate_limited' }, 429);
   const state = await readState();
   if (!state) return json({ error: 'storage_unavailable' }, 503);
@@ -65,7 +72,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!bearerMatches(request, WRITE_KEY)) return notFound();
+  if (!allowed(request, WRITE_KEY)) return notFound();
   if (limited.write(clientIp(request))) return json({ error: 'rate_limited' }, 429);
 
   const text = await readBounded(request, SYNC_MAX_BYTES);
@@ -78,7 +85,11 @@ export async function POST(request: Request) {
   }
   const payload = parseSyncPayload(raw);
   if (!payload) return json({ error: 'bad_request' }, 400);
-  if (payload.at > Date.now() + SYNC_MAX_AHEAD_MS) return json({ error: 'at_in_future' }, 400);
+  const now = Date.now();
+  if (payload.at > now + SYNC_MAX_AHEAD_MS) return json({ error: 'at_in_future' }, 400);
+  // Horloge de l'expéditeur en avance : ramenée à celle du serveur, sinon un
+  // compte de 23 h 57 irait dans le cycle du lendemain et y masquerait les suivants.
+  payload.at = Math.min(payload.at, now);
 
   if (!(await updateState((state) => mergeSyncState(state, payload))))
     return json({ error: 'storage_unavailable' }, 503);
