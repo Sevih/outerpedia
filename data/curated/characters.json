@@ -137,7 +137,7 @@
           "en": "With {EE/Rhona}, She is the Fastest {C/Striker} Bruiser class in the game. ",
           "jp": "{EE/Rhona}の状態では、彼女はゲーム内で最速の{C/Striker}の「ブルイザー」クラスです。",
           "kr": "{EE/Rhona}을 적용하면, 그녀는 게임 내 가장 빠른 {C/Striker} 브루저 클래스입니다.",
-          "zh": "在{EE/Rhona}级时，她是游戏中速度最快的{C/Striker}级“决斗家”职业。",
+          "zh": "装备{EE/Rhona}后，她是游戏中速度最快的{C/Striker}决斗家。",
           "fr": "Avec une valeur de {EE/Rhona}, elle est la classe « Bruiser » la plus rapide ({C/Striker}) du jeu.",
           "es": "Con un valor de {EE/Rhona}, es la clase {C/Striker} más rápida del juego."
         }
@@ -1003,7 +1003,7 @@
           "en": "a durable bruiser whose combat effectiveness scales as she takes damage",
           "jp": "ダメージを受けるほど戦闘効果が高まる、耐久力のあるブルーザー",
           "kr": "피해를 받을수록 전투 효율이 증가하는 단단한 브루저",
-          "zh": "一名坚韧的决斗家型角色，其战斗效能会随着受到伤害而提升",
+          "zh": "一名坚韧的决斗家，其战斗效能会随着受到伤害而提升",
           "fr": "une bruiser résistante dont l'efficacité au combat augmente à mesure qu'elle subit des dégâts",
           "es": "un bruiser resistente cuya efectividad en combate aumenta a medida que recibe daño"
         },
@@ -1019,7 +1019,7 @@
           "en": "{EE/Fenrir} perfectly complements her bruiser playstyle by increasing her {B/BT_STAT|ST_SPEED} as her {S/HP} decreases, and at Level 10, additionally boosts her {S/ATK} at low health",
           "jp": "{EE/Fenrir}は{S/HP}が減少するにつれて{B/BT_STAT|ST_SPEED}を上昇させ、レベル10では低HP時にさらに{S/ATK}を上昇させることで、彼女のブルーザーとしての立ち回りを完璧に補完する",
           "kr": "{EE/Fenrir}는 {S/HP}가 감소할수록 {B/BT_STAT|ST_SPEED}를 증가시키고, 10레벨에서는 낮은 체력일 때 추가로 {S/ATK}를 높여주어 그녀의 브루저 플레이스타일을 완벽하게 보완함",
-          "zh": "{EE/Fenrir}会随着其{S/HP}降低而提升{B/BT_STAT|ST_SPEED}，并在10级时于低生命值下额外提升其{S/ATK}，完美契合她的决斗家型打法",
+          "zh": "{EE/Fenrir}会随着其{S/HP}降低而提升{B/BT_STAT|ST_SPEED}，并在10级时于低生命值下额外提升其{S/ATK}，完美契合她的决斗家打法",
           "fr": "{EE/Fenrir} complète parfaitement son style de jeu de bruiser en augmentant sa {B/BT_STAT|ST_SPEED} à mesure que ses {S/HP} diminuent, et au niveau 10, augmente en plus son {S/ATK} à faible santé",
           "es": "{EE/Fenrir} complementa perfectamente su estilo de juego de bruiser al aumentar su {B/BT_STAT|ST_SPEED} a medida que disminuye su {S/HP}, y en el Nivel 10, además potencia su {S/ATK} con poca vida"
         }
@@ -2643,7 +2643,7 @@
           "en": "Automatically grants herself a {B/BT_BARRIER} when hit by AoE attacks via her {SK/Kanon|S2} passive, making her exceptionally resilient against cleave teams",
           "jp": "{SK/Kanon|S2}のパッシブにより全体攻撃を受けた際に自身に{B/BT_BARRIER}を自動付与し、クリーブ編成に対して非常に高い耐久力を発揮する",
           "kr": "{SK/Kanon|S2}의 패시브로 광역 공격을 받을 때 자신에게 {B/BT_BARRIER}를 자동 부여하여, 클리브 팀에 대해 매우 높은 내구성을 보임",
-          "zh": "通过{SK/Kanon|S2}被动，在受到范围攻击时自动为自己赋予{B/BT_BARRIER}，对群攻队伍极具效果抵抗",
+          "zh": "通过{SK/Kanon|S2}被动，在受到范围攻击时自动为自己赋予{B/BT_BARRIER}，对群攻队伍极为耐打",
           "fr": "S'accorde automatiquement un {B/BT_BARRIER} lorsqu'elle est touchée par des attaques de zone via la passive de {SK/Kanon|S2}, la rendant exceptionnellement résistante aux équipes de cleave",
           "es": "Se otorga automáticamente un {B/BT_BARRIER} al recibir ataques AoE mediante su pasiva {SK/Kanon|S2}, haciéndola excepcionalmente resistente contra equipos de cleave"
         },
@@ -3503,7 +3503,7 @@
           "en": "offers low offensive pressure compared to other bruiser tanks",
           "jp": "他のブルーザータンクと比較して攻撃面の圧力が低い",
           "kr": "다른 브루저 탱커와 비교하여 공격적 압박이 낮음",
-          "zh": "与其他决斗家型坦克相比攻击压力较低",
+          "zh": "与其他决斗家坦克相比攻击压力较低",
           "fr": "offre une faible pression offensive comparée aux autres tanks de type bruiser",
           "es": "ofrece baja presión ofensiva comparado con otros tanks bruiser"
         },
