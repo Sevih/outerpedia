@@ -387,7 +387,7 @@
         {
           "p": {
             "en": "Best combination: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} makes boss non-crits do less than 100 DMG overall, even on its enrage ultimate, making it far easier to survive.",
-            "jp": "最高の組み合わせ：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}でボスの非会心ダメージを100以下に抑え、狂暴化アルティメットでも生存が容易に。",
+            "jp": "最高の組み合わせ：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}でボスの非会心ダメージを100以下に抑え、狂暴化必殺スキルでも生存が容易に。",
             "kr": "최고의 조합: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}로 보스 비치명 피해를 100 이하로, 광폭화 필살기에서도 생존이 훨씬 쉬워짐.",
             "zh": "最佳组合：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}让首领非暴击伤害低于100，即使是狂暴必杀技也能轻松生存。",
             "fr": "Meilleure combinaison : {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} fait que les coups non-critiques du Boss infligent moins de 100 de dégâts au total, même sur son ultime d'enrage, ce qui rend la survie bien plus facile.",
@@ -562,7 +562,7 @@
             },
             {
               "en": "{P/Monad Eva}: 164 speed (3 turns total) - Her turn 2 must come before {P/Maxie}'s turn 3. Her last turn must be just before the boss uses its enrage ultimate to use Burst 3. If this isn't happening, make her faster.",
-              "jp": "{P/Monad Eva}：スピード164（計3ターン）- 2ターン目は{P/Maxie}の3ターン目より前。最後のターンはボスの狂暴化アルティメット直前にバースト3を使う。そうなっていなければ速くする",
+              "jp": "{P/Monad Eva}：スピード164（計3ターン）- 2ターン目は{P/Maxie}の3ターン目より前。最後のターンはボスの狂暴化必殺スキル直前にバースト3を使う。そうなっていなければ速くする",
               "kr": "{P/Monad Eva}: 속도 164 (총 3턴) - 2턴째는 {P/Maxie}의 3턴째보다 먼저. 마지막 턴은 보스 광폭화 필살기 직전에 버스트 3 사용. 안 되면 더 빠르게",
               "zh": "{P/Monad Eva}：速度164（共3回合）- 第2回合必须在{P/Maxie}第3回合之前。最后一回合必须在首领狂暴必杀技前使用爆发3。如果不是这样就加速",
               "fr": "{P/Monad Eva} : 164 de vitesse (3 tours au total) — son tour 2 doit arriver avant le tour 3 de {P/Maxie}. Son dernier tour doit être juste avant que le Boss n'utilise son ultime d'enrage pour utiliser le Burst 3. Si ce n'est pas le cas, rendez-la plus rapide.",

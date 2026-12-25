@@ -92,7 +92,7 @@
       "characters": ["Demiurge Delta"],
       "reason": {
         "en": "Another {C/Healer} option: her {SK/Demiurge Delta|S2} removes 2 debuffs from an ally, she can grant {B/INCREASED_RESILIENCE} to counter the boss's S2, and her ultimate grants {B/REVIVAL} to the whole team and {B/ETHER_BOOST} to the ally with the highest Attack.",
-        "jp": "もう1つの{C/Healer}の選択肢として、彼女の{SK/Demiurge Delta|S2}は味方1人からデバフを2つ解除し、ボスのS2に対抗するために{B/INCREASED_RESILIENCE}を付与でき、さらに彼女のアルティメットはチーム全体に{B/REVIVAL}効果を与え、攻撃力が最も高い味方に{B/ETHER_BOOST}効果を付与する。",
+        "jp": "もう1つの{C/Healer}の選択肢として、彼女の{SK/Demiurge Delta|S2}は味方1人からデバフを2つ解除し、ボスのS2に対抗するために{B/INCREASED_RESILIENCE}を付与でき、さらに彼女の必殺スキルはチーム全体に{B/REVIVAL}効果を与え、攻撃力が最も高い味方に{B/ETHER_BOOST}効果を付与する。",
         "kr": "또 다른 {C/Healer} 옵션: 그녀의 {SK/Demiurge Delta|S2}는 아군에게 걸린 디버프 2개를 제거하며, 보스의 S2에 대응하기 위해 {B/INCREASED_RESILIENCE}를 부여할 수 있고, 필살기는 팀 전체에 {B/REVIVAL}을, 공격력이 가장 높은 아군에게는 {B/ETHER_BOOST}를 부여합니다.",
         "zh": "另一个{C/Healer}的选择：她的{SK/Demiurge Delta|S2}技能可为一名队友清除2个减益效果，她能提供{B/INCREASED_RESILIENCE}来对抗首领的S2技能，而她的必杀技可为全队提供{B/REVIVAL}，并为攻击力最高的队友提供{B/ETHER_BOOST}。",
         "fr": "Autre option de {C/Healer} : son {SK/Demiurge Delta|S2} supprime 2 effets négatifs d'un allié, elle peut conférer une {B/INCREASED_RESILIENCE} pour contrer la S2 du boss, et son ultime confère {B/REVIVAL} à toute l'équipe ainsi qu'un {B/ETHER_BOOST} à l'allié ayant l'Attaque la plus élevée.",
