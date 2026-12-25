@@ -140,6 +140,48 @@ describe('synchronisation', () => {
     expect(state.view.daily['elemental-tower']).toBeDefined();
   });
 
+  /** Sert `body`, modifiable d'une lecture à l'autre. */
+  const serve = (body: { cycles: object; settings: { at: number; values: object } }) => {
+    vi.setSystemTime(NOON);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: true, json: async () => body })),
+    );
+    return body;
+  };
+
+  it('réglage reçu sans aucun compte : appliqué une fois, puis la main tient', async () => {
+    const on = { at: NOON, values: { hasTerminusSupportPack: true } };
+    const body = serve({ cycles: {}, settings: on });
+    importText(`sync:${KEY}`);
+    await settle();
+    expect(state.settings.hasTerminusSupportPack).toBe(true);
+
+    act(() => state.setSettings({ ...state.settings, hasTerminusSupportPack: false }));
+    await settle(120_000);
+    expect(state.settings.hasTerminusSupportPack).toBe(false);
+
+    // La valeur reçue change, puis revient : elle reprend la main.
+    body.settings = { at: NOON + 1, values: { hasTerminusSupportPack: false } };
+    await settle(60_000);
+    body.settings = { at: NOON + 2, values: { hasTerminusSupportPack: true } };
+    await settle(60_000);
+    expect(state.settings.hasTerminusSupportPack).toBe(true);
+  });
+
+  it('tâche réaffichée par un réglage reçu : son compte est pris dans la même lecture', async () => {
+    act(() => state.setSettings({ ...state.settings, hasCompletedElementalTower: true }));
+    expect(state.view.daily['elemental-tower']).toBeUndefined();
+    const cycle = Date.parse('2026-12-24T00:00:00Z');
+    serve({
+      cycles: { daily: { cycle, at: NOON, counts: { 'elemental-tower': 1 } } },
+      settings: { at: NOON, values: { hasCompletedElementalTower: false } },
+    });
+    importText(`sync:${KEY}`);
+    await settle();
+    expect(state.view.daily['elemental-tower'].count).toBe(1);
+  });
+
   it('refus du serveur : dit, sans toucher à la progression', async () => {
     vi.setSystemTime(NOON);
     vi.stubGlobal(
