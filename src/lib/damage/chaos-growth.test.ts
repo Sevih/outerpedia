@@ -159,6 +159,38 @@ describe('bonus +15 (Singularity Ascension)', () => {
     expect(gain('CET_LIGHT')).toBe(0);
   });
 
+  // Montants des rangs extrêmes, posés à la main (tables du jeu 1.4.23).
+  it.each([
+    ['earth', 'CET_EARTH'],
+    ['waher', 'CET_WATER'], // orthographe de la table
+    ['fire', 'CET_FIRE'],
+    ['light', 'CET_LIGHT'],
+    ['dark', 'CET_DARK'],
+  ])('%s : +40 à +100 %% face à %s, rien face aux autres', (code, own) => {
+    for (const element of ['CET_EARTH', 'CET_WATER', 'CET_FIRE', 'CET_LIGHT', 'CET_DARK'])
+      for (const [level, value] of [
+        [1, 400],
+        [21, 1000],
+      ]) {
+        const gain =
+          rate(report({ ab15: [`${code}_${level}`, ''] }, { element })) -
+          rate(report({}, { element }));
+        expect(gain, `${level} ${element}`).toBe(element === own ? value : 0);
+      }
+  });
+
+  it('« ultime dans la Singularity » : +200 % au S3 seul, rien ailleurs', () => {
+    const gains = (mode: string) => {
+      const base = report({}, { mode });
+      const withBonus = report({ ab15: ['singularity_skill03_5', ''] }, { mode });
+      return base.slots.map((s, i) => [s.slot, rate(withBonus, i) - rate(base, i)] as const);
+    };
+    const inside = gains('monad_battle_2');
+    expect(inside.some(([slot]) => slot === 'S3')).toBe(true);
+    for (const [slot, gain] of inside) expect(gain, slot).toBe(slot === 'S3' ? 2000 : 0);
+    for (const [slot, gain] of gains('raid_1')) expect(gain, slot).toBe(0);
+  });
+
   it('refuse le bonus déjà dans la fiche et les bonus défensifs', () => {
     expect(ascensionBuffId('common_21')).toBeUndefined();
     expect(ascensionBuffId('reduce__fire_1')).toBeUndefined();
