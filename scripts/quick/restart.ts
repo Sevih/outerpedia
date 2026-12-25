@@ -7,16 +7,18 @@
  * arrêt du processus à la main.
  *
  * COMMENT. Le serveur répond, ferme son port (`server.close` et les connexions
- * ouvertes avec), lance un nouveau quick avec les MÊMES arguments et le même
+ * ouvertes avec), puis passe la main. Sous WINDOWS, il sort seulement, avec
+ * `RESTART_EXIT_CODE` : `run.ts`, resté au-dessus, lance le suivant
+ * (`keepRunning`) — un enfant d'ici mourrait avec lui (vu le 25/12 sur le fixe).
+ * Sous LINUX, il lance un nouveau quick avec les MÊMES arguments et le même
  * environnement, puis se termine. Le nouveau processus est l'enfant direct du
  * node qui sert (`execPath`, `execArgv` — le chargeur de tsx — et `argv`) :
  *
  *   - sa sortie est HÉRITÉE (`stdio: 'inherit'`) : le journal du lanceur
- *     (`launch.sh`, une redirection) ou la console (`launch.cmd`) continue ;
+ *     (`launch.sh`, une redirection) continue ;
  *   - il reste dans le groupe de contrôle du parent : sous un scope systemd
  *     utilisateur (`systemd-run --user --scope …`), il y reste, et le scope
- *     survit au parent tant qu'il tourne (vérifié sur systemd 259) ;
- *   - PAS `detached` : sous Windows, il ouvrirait une nouvelle console.
+ *     survit au parent tant qu'il tourne (vérifié sur systemd 259).
  *
  * L'environnement transmis est celui que quick a REÇU (`LAUNCH_ENV` de
  * `env.ts`), pas `process.env` : celui-ci porte `.env.local`, que le nouveau
@@ -37,11 +39,21 @@
 import type { SpawnOptions } from 'node:child_process';
 
 /**
- * Le code de sortie de l'ANCIEN quick, une fois le nouveau parti : `launch.cmd`
- * y lit « relancé » et ne dit pas « Le serveur s'est arrêté » au-dessus d'un
- * quick qui continue dans la même console. tsx rend le code de son enfant.
+ * Le code de sortie d'un quick qui se relance. Sous Windows, c'est l'ordre de
+ * lancer le suivant, pour `run.ts` ou tout autre lanceur qui reboucle dessus.
+ * tsx rend le code de son enfant.
  */
 export const RESTART_EXIT_CODE = 3;
+
+/**
+ * Lance quick, et le relance tant qu'il sort en `RESTART_EXIT_CODE` ; rend tout
+ * autre code (« Quitter », une panne). `start` reçoit `true` pour une relance.
+ */
+export async function keepRunning(start: (restarted: boolean) => Promise<number>): Promise<number> {
+  let code = await start(false);
+  while (code === RESTART_EXIT_CODE) code = await start(true);
+  return code;
+}
 
 /** Un environnement de processus (sans le `NODE_ENV` obligatoire des types de Next). */
 export type Env = Record<string, string | undefined>;
@@ -176,6 +188,8 @@ export interface Spawned {
 }
 
 export interface RestartDeps extends Launch {
+  /** `process.platform` : sous `win32`, rien n'est lancé d'ici. */
+  platform: string;
   server: Closable;
   spawn: (command: string, args: string[], options: SpawnOptions) => Spawned;
   exit: (code: number) => void;
@@ -198,7 +212,7 @@ export interface RestartDeps extends Launch {
  * Le nouveau parti (`spawn`), le processus sort en `RESTART_EXIT_CODE` ; s'il
  * n'a pas pu partir,
  * en 1, avec la raison dans la sortie (le port est déjà rendu : rien ne
- * servirait de rester).
+ * servirait de rester). Sous Windows, il sort sans rien lancer.
  */
 export async function restartQuick(deps: RestartDeps): Promise<void> {
   const { command, args, options } = restartCommand(deps);
@@ -216,6 +230,13 @@ export async function restartQuick(deps: RestartDeps): Promise<void> {
   for (let said = false; deps.busy && restartRefusal(deps.busy()); said = true) {
     if (!said) deps.say('quick : un geste court encore, la relance attend sa fin…');
     await new Promise((done) => setTimeout(done, deps.pollMs ?? 100));
+  }
+  if (deps.platform === 'win32') {
+    deps.say(
+      'quick : port libéré, le lanceur démarre le nouveau quick (sans lanceur : `pnpm quick`).',
+    );
+    deps.exit(RESTART_EXIT_CODE);
+    return;
   }
   deps.say('quick : port libéré, démarrage du nouveau quick.');
   const child = deps.spawn(command, args, options);

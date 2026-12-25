@@ -11,16 +11,9 @@ rem Sans pnpm, comme sous Linux : node + le tsx du depot.
 title Outerpedia quick
 cd /d "%~dp0..\.."
 
-node node_modules\tsx\dist\cli.mjs scripts\quick\server.ts
-
-rem Code 3 = "Relancer quick" (RESTART_EXIT_CODE, restart.ts) : le nouveau
-rem quick tourne deja, dans CETTE console (sortie heritee), qui reste ouverte
-rem tant qu'il tourne. Ni "arrete" ni `pause` : il n'est pas arrete.
-if "%ERRORLEVEL%"=="3" (
-  echo.
-  echo quick a ete relance : il continue dans cette fenetre.
-  exit /b 0
-)
+rem "Relancer quick" ne rend pas la main ici : run.ts garde la console et lance
+rem le nouveau quick lui-meme. On n'arrive plus bas qu'une fois quick arrete.
+node node_modules\tsx\dist\cli.mjs scripts\quick\run.ts
 
 echo.
 echo Le serveur s'est arrete.

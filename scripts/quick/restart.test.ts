@@ -6,6 +6,7 @@ import {
   RESTART_EXIT_CODE,
   RESTART_MARK,
   createGestures,
+  keepRunning,
   portBusy,
   quitAnswer,
   restartAnswer,
@@ -47,6 +48,7 @@ function bench(opts: { fails?: boolean; busy?: () => Busy } = {}) {
     argv: ['/usr/bin/node', '/repo/scripts/quick/server.ts', '--no-open'],
     env: { NODE_ENV: 'development', PATH: '/usr/bin', QUICK_PORT: '4799', DEEPL_API_KEY: '' },
     cwd: '/repo',
+    platform: 'linux',
     server: {
       close(done) {
         events.push('close');
@@ -199,6 +201,24 @@ describe('« Relancer quick » — la relance', () => {
     expect(spawned[0].args.slice(-2)).toEqual(['/repo/scripts/quick/server.ts', '--no-open']);
     expect(spawned[0].options.env?.QUICK_PORT).toBe('4799');
     expect(exits).toEqual([RESTART_EXIT_CODE]);
+  });
+
+  it('sous Windows : libère le port et sort sans rien lancer (l’enfant mourrait avec lui)', async () => {
+    const { deps, events } = bench();
+    await restartQuick({ ...deps, platform: 'win32' });
+    expect(events).toEqual(['close', 'closeAllConnections', `exit ${RESTART_EXIT_CODE}`]);
+  });
+
+  it('`keepRunning` relance sur ce code seulement, et rend tout autre', async () => {
+    for (const last of [0, 1]) {
+      const codes = [RESTART_EXIT_CODE, RESTART_EXIT_CODE, last];
+      const starts: boolean[] = [];
+      const code = await keepRunning(async (restarted) => {
+        starts.push(restarted);
+        return codes.shift()!;
+      });
+      expect([code, starts]).toEqual([last, [false, true, true]]);
+    }
   });
 
   it('un geste parti entre la réponse et la fermeture va au bout avant la relance', async () => {
