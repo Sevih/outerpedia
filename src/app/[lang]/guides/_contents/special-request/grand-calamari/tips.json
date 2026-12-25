@@ -4,7 +4,7 @@
       "en": "Immune to buff removal. Prevent the boss from gaining buffs using {D/BT_SEALED}, {D/BT_STEAL_BUFF} or {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}.",
       "jp": "バフ除去無効。{D/BT_SEALED}、{D/BT_STEAL_BUFF}、または{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}でボスのバフ獲得を防ぎましょう。",
       "kr": "버프 제거 면역. {D/BT_SEALED}, {D/BT_STEAL_BUFF} 또는 {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}로 보스의 버프 획득을 방지하세요.",
-      "zh": "免疫增益移除。使用{D/BT_SEALED}、{D/BT_STEAL_BUFF}或{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}来阻止BOSS获得增益。",
+      "zh": "免疫增益移除。使用{D/BT_SEALED}、{D/BT_STEAL_BUFF}或{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}来阻止首领获得增益。",
       "fr": "Immunisé au retrait de buffs. Empêchez le Boss de gagner des buffs grâce à {D/BT_SEALED}, {D/BT_STEAL_BUFF} ou {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}.",
       "es": "Inmune a la eliminación de bonos. Evita que el jefe gane bonos usando {D/BT_SEALED}, {D/BT_STEAL_BUFF} o {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}."
     },

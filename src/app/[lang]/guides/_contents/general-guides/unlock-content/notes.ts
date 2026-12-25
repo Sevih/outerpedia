@@ -118,7 +118,7 @@ export const ENTRIES: GuideEntry[] = [
       en: 'Weekly score-based boss challenge with seasonal rankings',
       jp: '週替わりスコア競争のボスチャレンジとシーズンランキング',
       kr: '주간 점수 기반 보스 챌린지와 시즌 랭킹',
-      zh: '每周积分制Boss挑战与赛季排名',
+      zh: '每周积分制首领挑战与赛季排名',
       fr: 'Challenge boss hebdomadaire au score avec classements saisonniers',
       es: 'Desafío semanal de jefe basado en puntuación con clasificaciones de temporada',
     },

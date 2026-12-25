@@ -36,7 +36,7 @@
       "en": "S3 applies {B/BT_STAT|ST_SPEED} to boss and {D/BT_STAT|ST_SPEED} to your team, ignoring immunity and resilience.",
       "jp": "S3はボスに{B/BT_STAT|ST_SPEED}を、味方全体に{D/BT_STAT|ST_SPEED}を付与し、免疫と抵抗を無視する。",
       "kr": "S3는 보스에게 {B/BT_STAT|ST_SPEED}를, 팀에게 {D/BT_STAT|ST_SPEED}를 부여하며 면역과 저항을 무시합니다.",
-      "zh": "S3对Boss施加{B/BT_STAT|ST_SPEED}，对队伍施加{D/BT_STAT|ST_SPEED}，无视免疫和抵抗。",
+      "zh": "S3对首领施加{B/BT_STAT|ST_SPEED}，对队伍施加{D/BT_STAT|ST_SPEED}，无视免疫和抵抗。",
       "fr": "Le S3 applique {B/BT_STAT|ST_SPEED} au Boss et {D/BT_STAT|ST_SPEED} à votre équipe, en ignorant l'immunité et la résilience.",
       "es": "S3 aplica {B/BT_STAT|ST_SPEED} al jefe y {D/BT_STAT|ST_SPEED} a tu equipo, ignorando inmunidad y Resiliencia."
     }

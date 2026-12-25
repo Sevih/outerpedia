@@ -138,7 +138,7 @@
             "en": "Can remove {B/BT_STAT|ST_SPEED} from the boss.",
             "jp": "ボスから{B/BT_STAT|ST_SPEED}を除去可能。",
             "kr": "보스에게서 {B/BT_STAT|ST_SPEED} 제거 가능.",
-            "zh": "可以移除Boss的{B/BT_STAT|ST_SPEED}。",
+            "zh": "可以移除首领的{B/BT_STAT|ST_SPEED}。",
             "fr": "Peut retirer {B/BT_STAT|ST_SPEED} au boss.",
             "es": "Puede eliminar {B/BT_STAT|ST_SPEED} del jefe."
           }
@@ -149,7 +149,7 @@
             "en": "Can prevent the boss from gaining {B/BT_STAT|ST_SPEED}.",
             "jp": "ボスが{B/BT_STAT|ST_SPEED}を獲得するのを防止可能。",
             "kr": "보스가 {B/BT_STAT|ST_SPEED}를 얻는 것을 방지 가능.",
-            "zh": "可以阻止Boss获得{B/BT_STAT|ST_SPEED}。",
+            "zh": "可以阻止首领获得{B/BT_STAT|ST_SPEED}。",
             "fr": "Peut empêcher le boss de gagner {B/BT_STAT|ST_SPEED}.",
             "es": "Puede evitar que el jefe gane {B/BT_STAT|ST_SPEED}."
           }

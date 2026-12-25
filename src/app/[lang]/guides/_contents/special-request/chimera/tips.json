@@ -12,7 +12,7 @@
       "en": "Thankfully, the {E/Fire} element nowadays has so many good tools to deal with this boss.",
       "jp": "幸い、{E/Fire}属性には現在このボスに対応する優秀なツールが多数あります。",
       "kr": "다행히 {E/Fire} 속성에는 현재 이 보스를 상대할 수 있는 좋은 도구가 많습니다.",
-      "zh": "幸运的是，{E/Fire}属性目前有很多应对这个BOSS的优秀工具。",
+      "zh": "幸运的是，{E/Fire}属性目前有很多应对这个首领的优秀工具。",
       "fr": "Heureusement, l'élément {E/Fire} dispose aujourd'hui de nombreux bons outils pour gérer ce Boss.",
       "es": "Por suerte, el elemento {E/Fire} hoy en día tiene muchísimas buenas herramientas para lidiar con este jefe."
     },
@@ -60,7 +60,7 @@
       "en": "Speed is important due to the boss's ability to gain 10% {B/BT_ACTION_GAUGE} whenever attacked.",
       "jp": "ボスは攻撃を受けるたびに10%の{B/BT_ACTION_GAUGE}を獲得するため、スピードが重要です。",
       "kr": "보스가 공격받을 때마다 10% {B/BT_ACTION_GAUGE}를 획득하므로 속도가 중요합니다.",
-      "zh": "由于BOSS每次被攻击时获得10%的{B/BT_ACTION_GAUGE}，速度非常重要。",
+      "zh": "由于首领每次被攻击时获得10%的{B/BT_ACTION_GAUGE}，速度非常重要。",
       "fr": "La Vitesse est importante car le Boss peut gagner 10% de {B/BT_ACTION_GAUGE} chaque fois qu'il est attaqué.",
       "es": "La velocidad es importante debido a la habilidad del jefe de ganar 10% de {B/BT_ACTION_GAUGE} cada vez que es atacado."
     },

@@ -12,7 +12,7 @@
       "en": "This boss hits like a truck, so a mono {E/Water} team is recommended.",
       "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Water}の単一属性チームが推奨されます。",
       "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Water}으로만 구성된 팀을 구성하는 것이 좋습니다.",
-      "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Water}队伍。",
+      "zh": "这个首领的攻击力极强，因此建议组建纯{E/Water}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Water}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo solo de {E/Water}."
     },
@@ -28,7 +28,7 @@
       "en": "Avoid using {E/Light} and {E/Dark} characters, otherwise they will refresh the boss's {B/BT_STAT|ST_DEF} buff.",
       "jp": "{E/Light}と{E/Dark}のキャラクターは避けよう。行動するたびにボスの{B/BT_STAT|ST_DEF}が再び付与されてしまう。",
       "kr": "{E/Light}과 {E/Dark} 캐릭터의 사용을 피하십시오. 그렇지 않으면 보스의 {B/BT_STAT|ST_DEF} 버프가 갱신됩니다.",
-      "zh": "请避免使用{E/Light}和{E/Dark}角色，否则会刷新BOSS的{B/BT_STAT|ST_DEF}增益效果。",
+      "zh": "请避免使用{E/Light}和{E/Dark}角色，否则会刷新首领的{B/BT_STAT|ST_DEF}增益效果。",
       "fr": "Évitez les personnages {E/Light} et {E/Dark} : chacune de leurs actions renouvelle le buff {B/BT_STAT|ST_DEF} du boss.",
       "es": "Evita utilizar personajes de {E/Light} y {E/Dark}, ya que, de lo contrario, renovarán el efecto de {B/BT_STAT|ST_DEF} del jefe."
     },
@@ -36,7 +36,7 @@
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help.",
       "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Water}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
       "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Water} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害足够但难以让BOSS力竭，不妨让{E/Water}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "zh": "如果伤害足够但难以让首领力竭，不妨让{E/Water}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
       "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Water}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
       "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Water}. El {D/BT_WG_DMG} adicional debería ayudarte."
     },
@@ -67,7 +67,7 @@
         "en": "Her {SK/Luna|S3} inflicts {D/BT_SEALED} on the boss, which stops him from getting his {B/BT_STAT|ST_DEF} back.",
         "jp": "彼女の{SK/Luna|S3}はボスに{D/BT_SEALED}の効果を与え、ボスが{B/BT_STAT|ST_DEF}の効果を取り戻せなくする。",
         "kr": "그녀의 {SK/Luna|S3} 스킬은 보스에게 {D/BT_SEALED} 효과를 부여하여, 보스가 {B/BT_STAT|ST_DEF} 효과를 다시 얻지 못하게 합니다.",
-        "zh": "她的{SK/Luna|S3}技能会对BOSS施加{D/BT_SEALED}效果，使其无法恢复{B/BT_STAT|ST_DEF}。",
+        "zh": "她的{SK/Luna|S3}技能会对首领施加{D/BT_SEALED}效果，使其无法恢复{B/BT_STAT|ST_DEF}。",
         "fr": "Sa compétence {SK/Luna|S3} inflige {D/BT_SEALED} au boss, ce qui l'empêche de récupérer sa {B/BT_STAT|ST_DEF}.",
         "es": "Su habilidad {SK/Luna|S3} inflige {D/BT_SEALED} al jefe, lo que le impide recuperar su {B/BT_STAT|ST_DEF}."
       }
@@ -78,7 +78,7 @@
         "en": "Provides a team-wide {B/COUNTERATTACK} buff, and her {SK/Aisla|S3} inflicts {D/BT_STAT|ST_DEF}, which makes his S2 less of a threat.",
         "jp": "チーム全体に{B/COUNTERATTACK}を付与し、{SK/Aisla|S3}で{D/BT_STAT|ST_DEF}を付与するので、ボスのS2の脅威が下がる。",
         "kr": "팀 전체에 {B/COUNTERATTACK}을 부여하며, 그녀의 {SK/Aisla|S3}는 {D/BT_STAT|ST_DEF}를 부여하여 보스의 S2 위협을 낮춥니다.",
-        "zh": "为全队提供{B/COUNTERATTACK}，她的{SK/Aisla|S3}还会施加{D/BT_STAT|ST_DEF}，从而降低BOSS的S2的威胁。",
+        "zh": "为全队提供{B/COUNTERATTACK}，她的{SK/Aisla|S3}还会施加{D/BT_STAT|ST_DEF}，从而降低首领的S2的威胁。",
         "fr": "Elle confère {B/COUNTERATTACK} à toute l'équipe, et sa {SK/Aisla|S3} inflige {D/BT_STAT|ST_DEF}, ce qui rend la S2 du boss moins dangereuse.",
         "es": "Otorga {B/COUNTERATTACK} a todo el equipo, y su habilidad {SK/Aisla|S3} inflige {D/BT_STAT|ST_DEF}, lo que hace que la S2 del jefe sea menos peligrosa."
       }
@@ -89,7 +89,7 @@
         "en": "They can take the boss's {B/BT_STAT|ST_DEF} with the {D/BT_STEAL_BUFF} from their {SK/Poolside Trickster Regina|S2} and {SK/Caren|S2}. {P/Poolside Trickster Regina} also deals bonus {D/BT_WG_DMG}.",
         "jp": "{SK/Poolside Trickster Regina|S2}と{SK/Caren|S2}の{D/BT_STEAL_BUFF}で、ボスの{B/BT_STAT|ST_DEF}を奪える。さらに{P/Poolside Trickster Regina}は追加の{D/BT_WG_DMG}を与える。",
         "kr": "{SK/Poolside Trickster Regina|S2}와 {SK/Caren|S2}의 {D/BT_STEAL_BUFF}로 보스의 {B/BT_STAT|ST_DEF}를 빼앗을 수 있습니다. 또한 {P/Poolside Trickster Regina}는 추가 {D/BT_WG_DMG}를 입힙니다.",
-        "zh": "她们可以通过{SK/Poolside Trickster Regina|S2}和{SK/Caren|S2}的{D/BT_STEAL_BUFF}夺取BOSS的{B/BT_STAT|ST_DEF}。{P/Poolside Trickster Regina}还会造成额外的{D/BT_WG_DMG}。",
+        "zh": "她们可以通过{SK/Poolside Trickster Regina|S2}和{SK/Caren|S2}的{D/BT_STEAL_BUFF}夺取首领的{B/BT_STAT|ST_DEF}。{P/Poolside Trickster Regina}还会造成额外的{D/BT_WG_DMG}。",
         "fr": "Elles peuvent voler la {B/BT_STAT|ST_DEF} du boss grâce au {D/BT_STEAL_BUFF} de {SK/Poolside Trickster Regina|S2} et de {SK/Caren|S2}. {P/Poolside Trickster Regina} inflige aussi des {D/BT_WG_DMG} supplémentaires.",
         "es": "Pueden robar la {B/BT_STAT|ST_DEF} del jefe con el {D/BT_STEAL_BUFF} de {SK/Poolside Trickster Regina|S2} y de {SK/Caren|S2}. {P/Poolside Trickster Regina} también inflige {D/BT_WG_DMG} adicional."
       }
@@ -100,7 +100,7 @@
         "en": "Her {SK/Tamara|S3} can inflict {D/BT_COOL_CHARGE} on the boss, so he uses his skills less often, and the Dual Attacks from her {SK/Tamara|S1} generate a lot of Chain Points.",
         "jp": "{SK/Tamara|S3}でボスに{D/BT_COOL_CHARGE}を付与できるため、ボスのスキル使用頻度が下がる。また{SK/Tamara|S1}による連携で大量のチェーンポイントを獲得できる。",
         "kr": "그녀의 {SK/Tamara|S3}는 보스에게 {D/BT_COOL_CHARGE}를 부여할 수 있어 보스가 스킬을 덜 사용하게 되며, {SK/Tamara|S1}의 협공은 많은 체인 포인트를 생성합니다.",
-        "zh": "她的{SK/Tamara|S3}可对BOSS施加{D/BT_COOL_CHARGE}，从而降低其技能使用频率；她{SK/Tamara|S1}触发的夹攻还能产生大量连携点数。",
+        "zh": "她的{SK/Tamara|S3}可对首领施加{D/BT_COOL_CHARGE}，从而降低其技能使用频率；她{SK/Tamara|S1}触发的夹攻还能产生大量连携点数。",
         "fr": "Sa {SK/Tamara|S3} peut infliger {D/BT_COOL_CHARGE} au boss, qui utilise donc ses compétences moins souvent, et les ATQ doubles déclenchées par sa {SK/Tamara|S1} génèrent beaucoup de points de chaîne.",
         "es": "Su habilidad {SK/Tamara|S3} puede infligir {D/BT_COOL_CHARGE} al jefe, por lo que este usa sus habilidades con menos frecuencia, y los Ataques Duales de su {SK/Tamara|S1} generan muchos puntos de cadena."
       }

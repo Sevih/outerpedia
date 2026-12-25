@@ -12,7 +12,7 @@
       "en": "The boss does not take WG damage when your team has 150+ CP. Keep your CP below this threshold.",
       "jp": "チームのCPが150以上の場合、ボスはWGダメージを受けません。CPをこの閾値以下に保ちましょう。",
       "kr": "팀의 CP가 150 이상이면 보스는 WG 데미지를 받지 않습니다. CP를 이 임계값 아래로 유지하세요.",
-      "zh": "队伍CP达到150以上时，BOSS不再受WG伤害。保持CP在此阈值以下。",
+      "zh": "队伍CP达到150以上时，首领不再受WG伤害。保持CP在此阈值以下。",
       "fr": "Le Boss ne subit pas de dégâts de WG quand votre équipe a 150 CP ou plus. Gardez votre CP sous ce seuil.",
       "es": "El jefe no recibe daño de WG cuando tu equipo tiene 150+ CP. Mantén tu CP por debajo de este umbral."
     },
@@ -20,7 +20,7 @@
       "en": "The boss summons Inferior Cores after each attack. Each surviving core increases the boss's fixed damage by 1500.",
       "jp": "ボスは攻撃するたびにインフェリアコアを召喚します。生存しているコア1体につき、ボスの固定ダメージが1500増加します。",
       "kr": "보스는 공격할 때마다 열등 코어를 소환합니다. 생존한 코어 하나당 보스의 고정 데미지가 1500 증가합니다.",
-      "zh": "BOSS每次攻击后会召唤劣等核心。每个存活的核心使BOSS固定伤害增加1500。",
+      "zh": "首领每次攻击后会召唤劣等核心。每个存活的核心使首领固定伤害增加1500。",
       "fr": "Le Boss invoque des Inferior Cores après chaque attaque. Chaque core survivant augmente les dégâts fixes du Boss de 1500.",
       "es": "El jefe invoca Núcleos Inferiores después de cada ataque. Cada núcleo que sobreviva aumenta el daño fijo del jefe en 1500."
     },
@@ -36,7 +36,7 @@
       "en": "At 30% HP, the boss enrages for 3 turns and then uses Cantata dealing lethal damage. Defeat it or break it before Cantata triggers.",
       "jp": "HP30%で3ターンの狂暴化に入り、その後カンタータで致命的なダメージを与えます。発動前に倒すかブレイクしてください。",
       "kr": "HP 30%에서 3턴간 광폭화에 돌입하고, 이후 칸타타로 치명적인 데미지를 줍니다. 발동 전에 처치하거나 브레이크하세요.",
-      "zh": "HP降至30%时，BOSS进入3回合的狂暴状态，之后释放坎塔塔造成致命伤害。在触发前击败它或使其力竭。",
+      "zh": "HP降至30%时，首领进入3回合的狂暴状态，之后释放坎塔塔造成致命伤害。在触发前击败它或使其力竭。",
       "fr": "À 30% de HP, le Boss s'enrage pendant 3 tours puis utilise Cantata, infligeant des dégâts létaux. Vainquez-le ou brisez-le avant le déclenchement de Cantata.",
       "es": "Al 30% de Vida, el jefe se enfurece durante 3 turnos y luego usa Cantata infligiendo daño letal. Derrótalo o rómpelo antes de que se active Cantata."
     },
@@ -44,7 +44,7 @@
       "en": "If the boss enrages within 4 turns of battle start, your team gains 80 CP - this can help trigger chain skills faster.",
       "jp": "戦闘開始から4ターン以内に狂暴化した場合、チームはCP80を獲得します。チェーンスキルの早期発動に活用できます。",
       "kr": "전투 시작 4턴 이내에 광폭화하면 팀이 CP 80을 획득합니다. 스킬 체인을 더 빨리 발동하는 데 활용할 수 있습니다.",
-      "zh": "如果BOSS在战斗开始4回合内狂暴，队伍获得80 CP，可用于更快触发连携技能。",
+      "zh": "如果首领在战斗开始4回合内狂暴，队伍获得80 CP，可用于更快触发连携技能。",
       "fr": "Si le Boss s'enrage dans les 4 premiers tours du combat, votre équipe gagne 80 CP — cela peut aider à déclencher les chain skills plus vite.",
       "es": "Si el jefe se enfurece dentro de los 4 turnos desde el inicio del combate, tu equipo gana 80 CP - esto puede ayudar a activar las habilidades en cadena más rápido."
     }

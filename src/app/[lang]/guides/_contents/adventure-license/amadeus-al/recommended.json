@@ -5,7 +5,7 @@
       "en": "Ideal as both her heals are attacks, and she can {B/BT_REMOVE_DEBUFF} without triggering the boss mechanic.",
       "jp": "両方の回復が攻撃であり、ボスのメカニズムを発動させずに{B/BT_REMOVE_DEBUFF}できるため理想的。",
       "kr": "힐이 모두 공격이고 보스 메커니즘을 발동시키지 않고 {B/BT_REMOVE_DEBUFF}할 수 있어 이상적.",
-      "zh": "理想选择，因为她的治疗都是攻击，并且可以在不触发BOSS机制的情况下{B/BT_REMOVE_DEBUFF}。",
+      "zh": "理想选择，因为她的治疗都是攻击，并且可以在不触发首领机制的情况下{B/BT_REMOVE_DEBUFF}。",
       "fr": "Idéale car ses deux soins sont des attaques, et elle peut {B/BT_REMOVE_DEBUFF} sans déclencher la mécanique du Boss.",
       "es": "Ideal ya que ambas curaciones son ataques, y puede {B/BT_REMOVE_DEBUFF} sin activar la mecánica del jefe."
     }
@@ -16,7 +16,7 @@
       "en": "Shines with {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}. Use S3 after boss self-buffs to convert them into long debuffs.",
       "jp": "{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}で活躍。ボスの自己バフ後にS3を使用し、長時間のデバフに変換。",
       "kr": "{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}로 빛남. 보스 자체 버프 후 S3를 사용해 긴 디버프로 변환.",
-      "zh": "凭借{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}大放异彩。在BOSS自我增益后使用S3将其转化为长时间减益。",
+      "zh": "凭借{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}大放异彩。在首领自我增益后使用S3将其转化为长时间减益。",
       "fr": "Brille avec {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}. Utilisez son S3 après les auto-buffs du Boss pour les convertir en debuffs de longue durée.",
       "es": "Brilla con {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}. Usa S3 después de que el jefe se autobufee para convertirlos en debuffs largos."
     }

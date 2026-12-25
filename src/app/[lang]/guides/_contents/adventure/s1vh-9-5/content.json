@@ -12,7 +12,7 @@
       "en": "This boss hits like a truck, so a mono {E/Light} team is recommended.",
       "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Light}の単一属性チームが推奨されます。",
       "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Light}으로만 구성된 팀을 구성하는 것이 좋습니다.",
-      "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Light}队伍。",
+      "zh": "这个首领的攻击力极强，因此建议组建纯{E/Light}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé de former une équipe entièrement composée de personnages de type {E/Light}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo compuesto exclusivamente por personajes de {E/Light}."
     },
@@ -52,7 +52,7 @@
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Light} characters. The extra {D/BT_WG_DMG} should help.",
       "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Light}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
       "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Light} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害足够但难以让BOSS力竭，不妨让{E/Light}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "zh": "如果伤害足够但难以让首领力竭，不妨让{E/Light}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
       "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Light}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
       "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Light}. El {D/BT_WG_DMG} adicional debería ayudarte."
     }

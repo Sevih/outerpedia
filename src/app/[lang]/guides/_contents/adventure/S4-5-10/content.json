@@ -3,7 +3,7 @@
     "en": "Iota is {E/Dark} and punishes debuffed teams: she deals 20% more damage per debuff on her target, and gains 30% Priority whenever a debuffed hero ends their action. On Hard, she takes 60% less final damage while above 50% Health.",
     "jp": "イオータは{E/Dark}属性で、弱体効果を受けたチームに強いボスです。対象の弱体効果1つにつき与ダメージが20%増加し、弱体効果を持つヒーローの行動終了時に行動ゲージが30%増加します。ハードでは、HPが50%を超えている間、受ける最終ダメージが60%減少します。",
     "kr": "요타는 {E/Dark} 속성으로, 약화 효과에 걸린 팀에게 강한 보스입니다. 대상의 약화 효과 하나당 주는 피해가 20% 증가하고, 약화 효과를 가진 영웅의 행동이 끝날 때마다 행동 게이지가 30% 증가합니다. 하드에서는 체력이 50%를 초과하는 동안 받는 최종 피해가 60% 감소합니다.",
-    "zh": "佑妲是{E/Dark}属性Boss，专门克制带有减益的队伍：目标每有一个减益，她造成的伤害提高20%；带有减益的英雄行动结束时，她的行动值提升30%。困难难度下，生命值高于50%时她受到的最终伤害降低60%。",
+    "zh": "佑妲是{E/Dark}属性首领，专门克制带有减益的队伍：目标每有一个减益，她造成的伤害提高20%；带有减益的英雄行动结束时，她的行动值提升30%。困难难度下，生命值高于50%时她受到的最终伤害降低60%。",
     "fr": "Iota est {E/Dark} et punit les équipes sous debuffs : elle inflige 20% de dégâts en plus par debuff sur sa cible, et gagne 30% de Priority chaque fois qu'un Héros sous debuff termine son action. En Difficile, elle subit 60% de dégâts finaux en moins au-dessus de 50% de PV.",
     "es": "Iota es {E/Dark} y castiga a los equipos con debuffs: inflige un 20% más de daño por cada debuff en su objetivo y gana un 30% de Prioridad cada vez que un héroe con debuffs termina su acción. En Difícil, recibe un 60% menos de daño final mientras tenga más del 50% de Vida."
   },
@@ -81,7 +81,7 @@
         "en": "{E/Light} DPS made for this fight: counterattacks when hit by the boss's many AoE attacks, and takes 50% less damage over time, {D/BT_DOT_CURSE} and {D/BT_DOT_BLEED} included.",
         "jp": "この戦闘に最適な{E/Light}DPS。ボスの多彩な全体攻撃を受けるたびに反撃し、{D/BT_DOT_CURSE}や{D/BT_DOT_BLEED}などの継続ダメージを50%軽減します。",
         "kr": "이 전투에 최적인 {E/Light} 딜러. 보스의 잦은 광역 공격을 받을 때마다 반격하고, {D/BT_DOT_CURSE}와 {D/BT_DOT_BLEED} 등 지속 피해를 50% 줄입니다.",
-        "zh": "为这场战斗量身打造的{E/Light}输出：受到Boss频繁的群攻时会反击，并使{D/BT_DOT_CURSE}、{D/BT_DOT_BLEED}等持续伤害降低50%。",
+        "zh": "为这场战斗量身打造的{E/Light}输出：受到首领频繁的群攻时会反击，并使{D/BT_DOT_CURSE}、{D/BT_DOT_BLEED}等持续伤害降低50%。",
         "fr": "DPS {E/Light} idéal pour ce combat : riposte aux nombreuses AoE du Boss et subit 50% de dégâts sur la durée en moins, {D/BT_DOT_CURSE} et {D/BT_DOT_BLEED} compris.",
         "es": "DPS {E/Light} ideal para este combate: responde a los numerosos ataques AoE del jefe y recibe un 50% menos de daño continuo, {D/BT_DOT_CURSE} y {D/BT_DOT_BLEED} incluidos."
       }

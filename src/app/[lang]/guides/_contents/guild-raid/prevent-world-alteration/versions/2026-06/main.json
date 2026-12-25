@@ -45,7 +45,7 @@
                 "en": "Alternatively you can Burst 3 before her S3 for the effectiveness buff, but you'll then have to skip S2 or S1 on {P/Poolside Trickster Regina} when the boss is broken",
                 "jp": "あるいは、S3の前にバースト3を使って効果命中バフを得ることもできますが、その場合ボスのブレイク中に{P/Poolside Trickster Regina}のS2かS1を見送る必要があります",
                 "kr": "또는 S3 전에 버스트 3을 사용해 효과 적중 버프를 받을 수도 있지만, 그러면 보스가 브레이크 상태일 때 {P/Poolside Trickster Regina}의 S2나 S1을 건너뛰어야 합니다",
-                "zh": "也可以在她的S3之前使用爆发3来获得效果命中增益，但这样在Boss力竭时就必须跳过{P/Poolside Trickster Regina}的S2或S1",
+                "zh": "也可以在她的S3之前使用爆发3来获得效果命中增益，但这样在首领力竭时就必须跳过{P/Poolside Trickster Regina}的S2或S1",
                 "fr": "Vous pouvez aussi Burst 3 avant son S3 pour le bonus d'Efficacité, mais vous devrez alors passer S2 ou S1 sur {P/Poolside Trickster Regina} quand le Chef est cassé",
                 "es": "Alternativamente puedes usar Burst 3 antes de su S3 para obtener el bono de efectividad, pero luego tendrás que saltarte S2 o S1 en {P/Poolside Trickster Regina} cuando el jefe esté roto"
               }
@@ -82,7 +82,7 @@
                 "en": "With very fast gear, {AS/Revenge} with a Penetration accessory is possible while still hitting the minimum {S/SPD} to outspeed the boss on turn 1",
                 "jp": "非常に速い装備があれば、{AS/Revenge}に貫通アクセサリーを合わせつつ、ターン1でボスより先に動くための最低{S/SPD}も確保できます",
                 "kr": "매우 빠른 장비가 있다면, {AS/Revenge}에 관통 악세서리를 쓰면서도 턴 1에 보스보다 먼저 행동하기 위한 최소 {S/SPD}를 맞출 수 있습니다",
-                "zh": "装备速度非常高时，可以使用{AS/Revenge}搭配穿透饰品，同时仍达到第1回合比Boss先行动所需的最低{S/SPD}",
+                "zh": "装备速度非常高时，可以使用{AS/Revenge}搭配穿透饰品，同时仍达到第1回合比首领先行动所需的最低{S/SPD}",
                 "fr": "Avec un gear très rapide, {AS/Revenge} avec un accessoire de Pénétration est possible tout en atteignant le minimum de {S/SPD} pour dépasser en vitesse le Chef au tour 1",
                 "es": "Con equipo muy rápido, es posible usar {AS/Revenge} con un accesorio de Penetración mientras se sigue alcanzando el mínimo de {S/SPD} para superar en velocidad al jefe en el turno 1"
               },
@@ -206,7 +206,7 @@
             "en": "Poolside Trickster Regina may not proc Enrage on the boss even when dealing over 50k damage — this seems to happen when her S1 AoE hits the orbs, so target the boss with her S1 instead.",
             "jp": "プールのトリックスター レジーナは5万以上のダメージを与えてもボスの狂暴化を発動させないことがあります — S1のAoEがオーブに当たったときに起こるようなので、S1はボスを対象にしてください。",
             "kr": "풀장의 트릭스터 레지나는 5만 이상의 피해를 줘도 보스의 광폭화를 발동시키지 못할 수 있습니다 — S1의 AoE가 오브에 맞을 때 발생하는 것으로 보이니, S1은 보스를 대상으로 사용하세요.",
-            "zh": "泳池魔术师 蕾吉纳即使造成超过5万伤害，也可能无法触发Boss的狂暴 — 这似乎发生在她的S1 AoE打到球上时，因此请用S1瞄准Boss。",
+            "zh": "泳池魔术师 蕾吉纳即使造成超过5万伤害，也可能无法触发首领的狂暴 — 这似乎发生在她的S1 AoE打到球上时，因此请用S1瞄准首领。",
             "fr": "Farceur de la Piscine Regina peut ne pas déclencher l'Enrage sur le Chef même en infligeant plus de 50k dégâts — cela semble se produire quand son S1 AoE touche les orbes, donc ciblez plutôt le Chef avec son S1.",
             "es": "Traviesa del borde de la piscina Regina puede no activar Enrage en el jefe incluso al infligir más de 50k de daño — esto parece ocurrir cuando su S1 AoE golpea los orbes, así que apunta al jefe con su S1 en su lugar."
           }
@@ -405,7 +405,7 @@
             "en": "TIP: On turn 1, target the boss (not the orbs) with Edelweiss's and Core Fusion Veronica's S3. These AoE skills deal less damage to the orbs when aimed directly at them, so the damage to the orbs may not be enough otherwise.",
             "jp": "ヒント: ターン1では、エーデルバイスとコアフュージョン ヴェロニカのS3はオーブではなくボスを対象にしてください。これらのAoEスキルはオーブを直接狙うとオーブへのダメージが下がるため、そうしないとオーブへのダメージが足りなくなる場合があります。",
             "kr": "팁: 턴 1에는 에델바이스와 코어 융합 베로니카의 S3을 오브가 아닌 보스에게 사용하세요. 이 AoE 스킬들은 오브를 직접 노리면 오브에 주는 피해가 줄어들기 때문에, 그렇게 하지 않으면 오브에 주는 피해가 부족할 수 있습니다.",
-            "zh": "提示：第1回合时，艾妲尔薇斯和核心融合 维罗妮卡的S3请瞄准Boss（而不是球）。这些AoE技能直接瞄准球时对球造成的伤害更低，否则对球的伤害可能不够。",
+            "zh": "提示：第1回合时，艾妲尔薇斯和核心融合 维罗妮卡的S3请瞄准首领（而不是球）。这些AoE技能直接瞄准球时对球造成的伤害更低，否则对球的伤害可能不够。",
             "fr": "ASTUCE : au tour 1, ciblez le boss (et non les orbs) avec le S3 d'Edelweiss et de Core Fusion Veronica. Ces compétences de zone infligent moins de dégâts aux orbs lorsqu'elles les visent directement, sinon les dégâts sur les orbs risquent d'être insuffisants.",
             "es": "CONSEJO: En el turno 1, apunta al jefe (no a los orbes) con el S3 de Edelweiss y Core Fusion Veronica. Estos skills AoE hacen menos daño a los orbes cuando se apuntan directamente a ellos, así que de otro modo el daño a los orbes podría no ser suficiente."
           }

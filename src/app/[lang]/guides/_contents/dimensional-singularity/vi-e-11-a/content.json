@@ -3,7 +3,7 @@
     "en": "{E/Earth} {C/Mage} boss featured in the Dimensional Singularity rotation. Poison-themed encounter: passively applies {D/BT_DOT_POISON} to the highest-ATK and fastest enemies each turn, deals +50% DMG to Poisoned targets, and takes +150% DMG from DoTs (excluding Curse). Crit damage taken is reduced by 100% — non-crit / DoT carries are favored. S1 fully refunds the boss's WG if the leftmost target is not a {C/Defender}, and Berserk triggers after 7 enemy actions instead of HP thresholds.",
     "jp": "次元特異点ローテーションに登場する{E/Earth}属性{C/Mage}ボス。毒テーマのバトル：毎ターン終了時、最高攻撃力と最速の敵に{D/BT_DOT_POISON}を付与し、中毒対象への与ダメージ+50%、自身が受けるDoTダメージ+150%（呪い除く）。会心ダメージ被ダメージは100%減少 — 非会心/DoTキャリアが有利。S1は最左の対象が{C/Defender}でない場合、ボスのWGを全回復する。狂暴化はHPではなく敵が7回行動するたびに発動。",
     "kr": "차원 특이점 로테이션에 등장하는 {E/Earth} 속성 {C/Mage} 보스. 중독 테마의 전투: 매 턴 종료 시 공격력이 가장 높은 적과 가장 빠른 적에게 {D/BT_DOT_POISON}을 부여하고, 중독 대상에게 +50% 피해, 자신이 받는 지속 피해 +150%(저주 제외). 치명 피해는 100% 감소 — 비치명/DoT 메인 딜러가 유리합니다. S1은 최좌측 대상이 {C/Defender}가 아니면 보스의 WG를 모두 회복합니다. 광폭화는 HP가 아닌 적이 7회 행동할 때마다 발동합니다.",
-    "zh": "出现在次元奇点轮换中的{E/Earth}属性{C/Mage}Boss。中毒主题战斗：每回合结束时对攻击力最高与最快的敌人附加{D/BT_DOT_POISON}，对持有中毒的目标造成+50%伤害，自身受到的持续伤害+150%（诅咒除外）。受到的暴击伤害减少100% — 非暴击/DoT主C具有优势。S1在最左侧目标非{C/Defender}时回复Boss所有WG。狂暴化由敌方7次行动而非HP触发。",
+    "zh": "出现在次元奇点轮换中的{E/Earth}属性{C/Mage}首领。中毒主题战斗：每回合结束时对攻击力最高与最快的敌人附加{D/BT_DOT_POISON}，对持有中毒的目标造成+50%伤害，自身受到的持续伤害+150%（诅咒除外）。受到的暴击伤害减少100% — 非暴击/DoT主C具有优势。S1在最左侧目标非{C/Defender}时回复首领所有WG。狂暴化由敌方7次行动而非HP触发。",
     "fr": "Boss {E/Earth} {C/Mage} présent dans la rotation de la Singularité dimensionnelle. Combat à thème poison : applique passivement {D/BT_DOT_POISON} aux ennemis ayant la plus haute ATK et les plus rapides à chaque tour, inflige +50% de dégâts aux cibles empoisonnées et subit +150% de dégâts des DoTs (hors Curse). Les dégâts critiques subis sont réduits de 100% — les carries non-critiques / DoT sont privilégiés. Le S1 rembourse entièrement la WG du Boss si la cible la plus à gauche n'est pas un {C/Defender}, et Berserk se déclenche après 7 actions ennemies au lieu de seuils de HP.",
     "es": "Jefe {E/Earth} {C/Mage} presente en la rotación de Singularidad Dimensional. Encuentro temático de Veneno: aplica pasivamente {D/BT_DOT_POISON} al enemigo con más Ataque y al más rápido cada turno, inflige +50% de daño a los objetivos envenenados, y recibe +150% de daño de DoTs (excluyendo Maldición). El daño crítico recibido se reduce en 100%: se favorecen los portadores de no-crítico / DoT. El S1 rellena por completo el WG del jefe si el objetivo más a la izquierda no es un {C/Defender}, y el Berserk se activa tras 7 acciones del enemigo en lugar de umbrales de HP."
   },
@@ -15,7 +15,7 @@
           "en": "Boss applies {D/BT_STAT|ST_CRITICAL_RATE_IR} debuff and takes reduce damage from critical hit.",
           "jp": "ボスは{D/BT_STAT|ST_CRITICAL_RATE_IR}を付与し、受ける会心ダメージが減少する。",
           "kr": "보스는 {D/BT_STAT|ST_CRITICAL_RATE_IR}을 부여하고 받는 치명 피해가 감소합니다.",
-          "zh": "Boss附加{D/BT_STAT|ST_CRITICAL_RATE_IR}并降低受到的暴击伤害。",
+          "zh": "首领附加{D/BT_STAT|ST_CRITICAL_RATE_IR}并降低受到的暴击伤害。",
           "fr": "Le Boss applique le debuff {D/BT_STAT|ST_CRITICAL_RATE_IR} et subit des dégâts réduits de la part des coups critiques.",
           "es": "El jefe aplica el debuff {D/BT_STAT|ST_CRITICAL_RATE_IR} y recibe menos daño de golpes críticos."
         },
@@ -23,7 +23,7 @@
           "en": "Boss takes +150% damage from DoTs (excluding Curse) — focus on {D/BT_DOT_BURN} / {D/ETERNAL_BLEEDING} teams.",
           "jp": "ボスはDoTから受けるダメージ+150%（呪い除く） — {D/BT_DOT_BURN} / {D/ETERNAL_BLEEDING}編成を狙う。",
           "kr": "보스가 받는 지속 피해 +150%(저주 제외) — {D/BT_DOT_BURN} / {D/ETERNAL_BLEEDING} 구성을 노리세요.",
-          "zh": "Boss受到的持续伤害+150%（诅咒除外） — 围绕{D/BT_DOT_BURN} / {D/ETERNAL_BLEEDING}构筑。",
+          "zh": "首领受到的持续伤害+150%（诅咒除外） — 围绕{D/BT_DOT_BURN} / {D/ETERNAL_BLEEDING}构筑。",
           "fr": "Le Boss subit +150% de dégâts des DoTs (hors Curse) — privilégiez les équipes {D/BT_DOT_BURN} / {D/ETERNAL_BLEEDING}.",
           "es": "El jefe recibe +150% de daño de DoTs (excluyendo Maldición); enfócate en equipos de {D/BT_DOT_BURN} / {D/ETERNAL_BLEEDING}."
         },
@@ -31,7 +31,7 @@
           "en": "S1 fully refunds the boss's WG if the leftmost target is not a {C/Defender} — keep a {C/Defender} in the front slot.",
           "jp": "S1は最左の対象が{C/Defender}でない場合、ボスのWGを全回復する — 最前列に{C/Defender}を配置する。",
           "kr": "S1은 최좌측 대상이 {C/Defender}가 아니면 보스의 WG를 모두 회복합니다 — 최전열에 {C/Defender}를 배치하세요.",
-          "zh": "若最左侧目标非{C/Defender}，S1回复Boss所有WG — 最前排始终保持{C/Defender}。",
+          "zh": "若最左侧目标非{C/Defender}，S1回复首领所有WG — 最前排始终保持{C/Defender}。",
           "fr": "Le S1 rembourse entièrement la WG du Boss si la cible la plus à gauche n'est pas un {C/Defender} — gardez un {C/Defender} sur l'emplacement avant.",
           "es": "El S1 rellena por completo el WG del jefe si el objetivo más a la izquierda no es un {C/Defender}; mantén a un {C/Defender} en la posición delantera."
         },
@@ -39,7 +39,7 @@
           "en": "Boss applies many {D/BT_DOT_POISON} debuffs but has no {D/BT_REMOVE_BUFF} — stack defensive buffs freely.",
           "jp": "ボスは多数の{D/BT_DOT_POISON}を付与するが、{D/BT_REMOVE_BUFF}は持たない — 防御バフを自由に重ねられる。",
           "kr": "보스는 다수의 {D/BT_DOT_POISON}을 부여하지만 {D/BT_REMOVE_BUFF}는 없습니다 — 방어 버프를 자유롭게 쌓을 수 있습니다.",
-          "zh": "Boss附加大量{D/BT_DOT_POISON}但不具备{D/BT_REMOVE_BUFF} — 可放心叠加防御性强化效果。",
+          "zh": "首领附加大量{D/BT_DOT_POISON}但不具备{D/BT_REMOVE_BUFF} — 可放心叠加防御性强化效果。",
           "fr": "Le Boss applique de nombreux debuffs {D/BT_DOT_POISON} mais n'a pas de {D/BT_REMOVE_BUFF} — empilez librement les buffs défensifs.",
           "es": "El jefe aplica muchos debuffs de {D/BT_DOT_POISON} pero no tiene {D/BT_REMOVE_BUFF}: acumula bonos defensivos libremente."
         }
@@ -52,7 +52,7 @@
           "en": "Stack {D/BT_DOT_BURN} on the boss and detonate via {P/Vlada}.",
           "jp": "ボスに{D/BT_DOT_BURN}を積み上げ、{P/Vlada}で破裂させる。",
           "kr": "보스에게 {D/BT_DOT_BURN}을 쌓고 {P/Vlada}로 폭발시키세요.",
-          "zh": "在Boss身上叠加{D/BT_DOT_BURN}并由{P/Vlada}引爆。",
+          "zh": "在首领身上叠加{D/BT_DOT_BURN}并由{P/Vlada}引爆。",
           "fr": "Empilez {D/BT_DOT_BURN} sur le Boss et détonnez via {P/Vlada}.",
           "es": "Acumula {D/BT_DOT_BURN} en el jefe y detónalo mediante {P/Vlada}."
         },
@@ -179,7 +179,7 @@
             "en": "Stacks DEF down on the boss, ATK up and damage bonus for the team — Mero team support.",
             "jp": "ボスに防御力減少、味方に攻撃力増加とダメージボーナスを積み上げる — メロ編成のサポート。",
             "kr": "보스에게 방어력 감소를, 아군에게 공격력 증가와 피해 보너스를 누적 — 메로 팀 서포터.",
-            "zh": "对Boss叠加防御降低，对队友叠加攻击力提升与伤害加成 — 梅罗队伍辅助。",
+            "zh": "对首领叠加防御降低，对队友叠加攻击力提升与伤害加成 — 梅罗队伍辅助。",
             "fr": "Empile de la réduction de DEF sur le Boss, de l'ATK et un bonus de dégâts pour l'équipe — support de l'équipe Mero.",
             "es": "Acumula reducción de DEF en el jefe, aumento de ATK y bono de daño para el equipo — soporte del equipo Mero."
           }
@@ -201,7 +201,7 @@
             "en": "Boss damage bonus for {E/Fire}-element allies — Mero team support.",
             "jp": "{E/Fire}属性味方のボスダメージボーナス — メロ編成のサポート。",
             "kr": "{E/Fire} 속성 아군의 보스 피해 보너스 — 메로 팀 서포터.",
-            "zh": "为{E/Fire}属性盟友提供Boss伤害加成 — 梅罗队伍辅助。",
+            "zh": "为{E/Fire}属性盟友提供首领伤害加成 — 梅罗队伍辅助。",
             "fr": "Bonus de dégâts sur le Boss pour les alliés d'élément {E/Fire} — support de l'équipe Mero.",
             "es": "Bono de daño al jefe para aliados de elemento {E/Fire} — soporte del equipo Mero."
           }
@@ -212,7 +212,7 @@
             "en": "{B/BT_STAT|ST_CRITICAL_RATE} / {B/BT_STAT|ST_CRITICAL_DMG_RATE} buffers — counteract the Crit Damage reduction.",
             "jp": "{B/BT_STAT|ST_CRITICAL_RATE} / {B/BT_STAT|ST_CRITICAL_DMG_RATE}バッファー — 会心ダメージ減少を相殺する。",
             "kr": "{B/BT_STAT|ST_CRITICAL_RATE} / {B/BT_STAT|ST_CRITICAL_DMG_RATE} 버퍼 — 치명 피해 감소를 상쇄합니다.",
-            "zh": "{B/BT_STAT|ST_CRITICAL_RATE} / {B/BT_STAT|ST_CRITICAL_DMG_RATE}增益型 — 抵消Boss造成的暴击伤害减少。",
+            "zh": "{B/BT_STAT|ST_CRITICAL_RATE} / {B/BT_STAT|ST_CRITICAL_DMG_RATE}增益型 — 抵消首领造成的暴击伤害减少。",
             "fr": "Buffeurs de {B/BT_STAT|ST_CRITICAL_RATE} / {B/BT_STAT|ST_CRITICAL_DMG_RATE} — contrent la réduction de Dégâts Critiques.",
             "es": "Buffers de {B/BT_STAT|ST_CRITICAL_RATE} / {B/BT_STAT|ST_CRITICAL_DMG_RATE} — contrarrestan la reducción de Daño CRIT."
           }
@@ -239,7 +239,7 @@
             "en": "Main DPS for the GBeth team — Eternal Bleeding scales with the boss's +150% DoT taken passive.",
             "jp": "GBeth編成のメインDPS — 「永遠の出血」がボスのDoT被ダメ+150%パッシブで強化される。",
             "kr": "GBeth 팀의 메인 딜러 — 영원한 출혈이 보스의 DoT 받는 피해 +150% 패시브로 강화됩니다.",
-            "zh": "GBeth队伍的主C — 永恒出血受Boss的DoT受伤+150%被动加成。",
+            "zh": "GBeth队伍的主C — 永恒出血受首领的DoT受伤+150%被动加成。",
             "fr": "DPS principal pour l'équipe GBeth — Eternal Bleeding évolue avec la passive +150% de DoT subis du Boss.",
             "es": "DPS principal del equipo GBeth — Eternal Bleeding escala con la pasiva del jefe de +150% de DoT recibido."
           }

@@ -3,7 +3,7 @@
     "en": "{E/Light}-element {C/Mage} boss featured in the Dimensional Singularity rotation. Frontmost-target punisher: S1 deals 20% Max HP fixed damage if the front slot is not a {C/Defender}. Damage taken scales with the boss's own buffs (+10%/buff), while damage dealt by the boss scales with debuffs inflicted on it (+5%/debuff). Immune to {D/BT_REMOVE_BUFF} and {D/BT_ACTION_GAUGE}.",
     "jp": "次元特異点ローテーションに登場する{E/Light}属性{C/Mage}ボス。最前列を狙うパニッシャー：最前の対象が{C/Defender}でない場合、S1で最大HPの20%固定ダメージ。ボスへのダメージは自分の強化効果1個あたり+10%、ボスのダメージは自分に付与された弱体効果1個あたり+5%増加する。{D/BT_REMOVE_BUFF}と{D/BT_ACTION_GAUGE}に免疫。",
     "kr": "차원 특이점 로테이션에 등장하는 {E/Light} 속성 {C/Mage} 보스. 최전열 처벌형: 최전열 대상이 {C/Defender}가 아니면 S1로 최대 체력의 20% 고정 피해. 보스에게 주는 피해는 자신의 강화 효과 1개당 +10%, 보스가 주는 피해는 자신에게 부여된 약화 효과 1개당 +5% 증가합니다. {D/BT_REMOVE_BUFF}과 {D/BT_ACTION_GAUGE}에 면역.",
-    "zh": "出现在次元奇点轮换中的{E/Light}属性{C/Mage}Boss。最前排惩罚型：若最前排目标非{C/Defender}，S1造成相当于最大生命值20%的固定伤害。对Boss造成的伤害随Boss自身强化效果（+10%/层）增加，Boss造成的伤害随自身弱化效果（+5%/层）增加。免疫{D/BT_REMOVE_BUFF}和{D/BT_ACTION_GAUGE}。",
+    "zh": "出现在次元奇点轮换中的{E/Light}属性{C/Mage}首领。最前排惩罚型：若最前排目标非{C/Defender}，S1造成相当于最大生命值20%的固定伤害。对首领造成的伤害随首领自身强化效果（+10%/层）增加，首领造成的伤害随自身弱化效果（+5%/层）增加。免疫{D/BT_REMOVE_BUFF}和{D/BT_ACTION_GAUGE}。",
     "fr": "Boss {E/Light} {C/Mage} présent dans la rotation de la Singularité dimensionnelle. Punisseur de la cible la plus en avant : le S1 inflige 20% des HP max en dégâts fixes si l'emplacement avant n'est pas un {C/Defender}. Les dégâts subis évoluent avec les propres buffs du Boss (+10%/buff), tandis que les dégâts infligés par le Boss évoluent avec les debuffs qui lui sont infligés (+5%/debuff). Immunisé à {D/BT_REMOVE_BUFF} et {D/BT_ACTION_GAUGE}.",
     "es": "Jefe de elemento {E/Light} {C/Mage} presente en la rotación de la Singularidad Dimensional. Castigador del objetivo frontal: S1 inflige 20% de la Vida máxima como daño fijo si el puesto frontal no es un {C/Defender}. El daño recibido escala con los propios bonos del jefe (+10%/bono), mientras que el daño infligido por el jefe escala con los debuffs que se le aplican (+5%/debuff). Inmune a {D/BT_REMOVE_BUFF} y {D/BT_ACTION_GAUGE}."
   },
@@ -15,7 +15,7 @@
           "en": "The more the boss self-buffs, the more damage it deals — prevent this with {D/BT_SEALED}, {D/BT_REDISTRIBUTE_BUFF}, or {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}.",
           "jp": "ボスが自身に強化効果を多く持つほど与ダメージが増加する。{D/BT_SEALED}、{D/BT_REDISTRIBUTE_BUFF}、{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}でこれを阻止する。",
           "kr": "보스가 자신에게 강화 효과를 더 많이 가질수록 주는 피해가 증가합니다. {D/BT_SEALED}, {D/BT_REDISTRIBUTE_BUFF}, {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}로 이를 차단하세요.",
-          "zh": "Boss持有的强化效果越多，造成的伤害越高 — 使用{D/BT_SEALED}、{D/BT_REDISTRIBUTE_BUFF}或{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}加以阻止。",
+          "zh": "首领持有的强化效果越多，造成的伤害越高 — 使用{D/BT_SEALED}、{D/BT_REDISTRIBUTE_BUFF}或{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}加以阻止。",
           "fr": "Plus le Boss se buffe lui-même, plus il inflige de dégâts — empêchez cela avec {D/BT_SEALED}, {D/BT_REDISTRIBUTE_BUFF} ou {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}.",
           "es": "Cuanto más se aplica bonos a sí mismo el jefe, más daño inflige — evita esto con {D/BT_SEALED}, {D/BT_REDISTRIBUTE_BUFF} o {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}."
         },
@@ -23,7 +23,7 @@
           "en": "The more debuffs you inflict on the boss, the more damage it deals. Outside of a {P/Gnosis Beth} composition, minimize debuff usage.",
           "jp": "ボスに弱体効果を多く付与するほど与ダメージが増加する。{P/Gnosis Beth}を含む編成以外では、弱体効果の使用を最小限に抑える。",
           "kr": "보스에게 약화 효과를 많이 부여할수록 주는 피해가 증가합니다. {P/Gnosis Beth} 구성을 제외하면 약화 효과 사용을 최소화하세요.",
-          "zh": "对Boss附加的弱化效果越多，Boss造成的伤害越高。除非使用{P/Gnosis Beth}构筑，否则尽量减少弱化效果的使用。",
+          "zh": "对首领附加的弱化效果越多，首领造成的伤害越高。除非使用{P/Gnosis Beth}构筑，否则尽量减少弱化效果的使用。",
           "fr": "Plus vous infligez de debuffs au Boss, plus il inflige de dégâts. En dehors d'une composition {P/Gnosis Beth}, limitez l'utilisation de debuffs.",
           "es": "Cuantos más debuffs le apliques al jefe, más daño inflige. Fuera de una composición {P/Gnosis Beth}, minimiza el uso de debuffs."
         },
@@ -31,7 +31,7 @@
           "en": "Skill damage ramps up with each Berserk phase (every 250k HP lost). Bring damage limit, {B/BT_INVINCIBLE}, final DMG reduction or {B/BT_REVIVAL} buffs to survive the late phases.",
           "jp": "狂暴化フェーズ（HP 25万減少ごと）でスキルダメージが上昇する。後半フェーズを耐えるためにダメージ制限、{B/BT_INVINCIBLE}、最終ダメージ減少、{B/BT_REVIVAL}などのバフを採用する。",
           "kr": "광폭화 페이즈마다(HP 25만 감소마다) 스킬 피해가 증가합니다. 후반 페이즈를 버티기 위해 피해 제한, {B/BT_INVINCIBLE}, 최종 피해 감소, {B/BT_REVIVAL} 버프를 챙기세요.",
-          "zh": "每次进入狂暴化（HP每减少25万）Boss技能伤害递增。后期生存需带伤害上限、{B/BT_INVINCIBLE}、最终伤害减免或{B/BT_REVIVAL}效果。",
+          "zh": "每次进入狂暴化（HP每减少25万）首领技能伤害递增。后期生存需带伤害上限、{B/BT_INVINCIBLE}、最终伤害减免或{B/BT_REVIVAL}效果。",
           "fr": "Les dégâts des compétences augmentent à chaque phase de Berserk (tous les 250k HP perdus). Emmenez une limite de dégâts, {B/BT_INVINCIBLE}, une réduction de dégâts finaux ou des buffs de {B/BT_REVIVAL} pour survivre aux phases tardives.",
           "es": "El daño de skill aumenta con cada fase Berserk (cada 250k de Vida perdida). Lleva límite de daño, {B/BT_INVINCIBLE}, reducción de daño final o bonos {B/BT_REVIVAL} para sobrevivir a las fases finales."
         }
@@ -60,7 +60,7 @@
           "en": "Gear {P/Gnosis Dahlia} with {AS/Revenge Set} and ATK main stats to fuel her barrier; if her lifesteal keeps her alive, switch the accessory to Penetration. Weapon: {I-W/Surefire Greatsword} if the boss can't damage you, otherwise {I-W/Violent Sledgehammer}.",
           "jp": "{P/Gnosis Dahlia}には{AS/Revenge Set}と攻撃力メインオプションを装備してシールドを強化する。吸収で生き残れる場合はアクセサリーを貫通に切り替える。武器はボスからダメージを受けないなら{I-W/Surefire Greatsword}、受けるなら{I-W/Violent Sledgehammer}。",
           "kr": "{P/Gnosis Dahlia}에게 {AS/Revenge Set}와 공격력 메인 옵션을 장착해 실드를 강화하세요. 흡혈로 생존이 가능하면 악세서리를 관통으로 교체합니다. 무기는 보스가 피해를 주지 못하면 {I-W/Surefire Greatsword}, 그렇지 않으면 {I-W/Violent Sledgehammer}.",
-          "zh": "为{P/Gnosis Dahlia}配置{AS/Revenge Set}与攻击力主属性以强化护盾；若靠吸血能存活，则将饰品换成穿透。武器：Boss无法对你造成伤害时用{I-W/Surefire Greatsword}，否则用{I-W/Violent Sledgehammer}。",
+          "zh": "为{P/Gnosis Dahlia}配置{AS/Revenge Set}与攻击力主属性以强化护盾；若靠吸血能存活，则将饰品换成穿透。武器：首领无法对你造成伤害时用{I-W/Surefire Greatsword}，否则用{I-W/Violent Sledgehammer}。",
           "fr": "Équipez {P/Gnosis Dahlia} du {AS/Revenge Set} et de stats principales d'ATK pour alimenter sa barrière ; si son vol de vie la garde en vie, remplacez l'accessoire par de la Pénétration. Arme : {I-W/Surefire Greatsword} si le Boss ne peut pas vous blesser, sinon {I-W/Violent Sledgehammer}.",
           "es": "Equipa a {P/Gnosis Dahlia} con {AS/Revenge Set} y stats principales de Ataque para alimentar su barrera; si su robo de vida la mantiene con vida, cambia el accesorio a Penetración. Arma: {I-W/Surefire Greatsword} si el jefe no puede dañarte, de lo contrario {I-W/Violent Sledgehammer}."
         },
@@ -68,7 +68,7 @@
           "en": "The sacrifice supports need no gear — just a Talisman ({I-T/Vanguard's Charm} for AP battery) for bonus stats. {P/Mystic Sage Ame} is the exception: let her act (S3 then S2) to stack damage and boss {D/BT_STAT|ST_DEF} down, dying on her second turn. Build credit: Laine.",
           "jp": "犠牲サポートは装備不要 — 追加ステータス用にタリスマン（APバッテリー用の{I-T/Vanguard's Charm}）のみ。{P/Mystic Sage Ame}は例外で、行動させて（S3→S2）ダメージとボスの{D/BT_STAT|ST_DEF}減少を蓄積し、2回目のターンで倒れさせる。ビルド提供：レイン。",
           "kr": "희생 서포터는 장비가 필요 없습니다 — 추가 스탯용 탈리스만(AP 배터리용 {I-T/Vanguard's Charm})만 장착하세요. {P/Mystic Sage Ame}는 예외로, 행동시켜(S3 → S2) 피해와 보스 {D/BT_STAT|ST_DEF} 감소를 누적하고 두 번째 턴에 사망시킵니다. 빌드 제공: 레인.",
-          "zh": "牺牲型辅助无需装备 — 仅需一个塔利斯曼（用于AP电池的{I-T/Vanguard's Charm}）提供额外属性。{P/Mystic Sage Ame}例外：让她行动（S3 接 S2）以叠加伤害与Boss{D/BT_STAT|ST_DEF}降低，并在第二回合阵亡。配装提供：雷茵。",
+          "zh": "牺牲型辅助无需装备 — 仅需一个塔利斯曼（用于AP电池的{I-T/Vanguard's Charm}）提供额外属性。{P/Mystic Sage Ame}例外：让她行动（S3 接 S2）以叠加伤害与首领{D/BT_STAT|ST_DEF}降低，并在第二回合阵亡。配装提供：雷茵。",
           "fr": "Les supports sacrificiels n'ont besoin d'aucun équipement — juste d'un Talisman ({I-T/Vanguard's Charm} pour la batterie d'AP) pour des stats bonus. {P/Mystic Sage Ame} fait exception : laissez-la jouer (S3 puis S2) pour empiler des dégâts et du {D/BT_STAT|ST_DEF} sur le Boss, mourant à son second tour. Crédit du build : Laine.",
           "es": "Los soportes de sacrificio no necesitan equipo — solo un Talismán ({I-T/Vanguard's Charm} para batería de AP) para stats adicionales. {P/Mystic Sage Ame} es la excepción: déjala actuar (S3 luego S2) para acumular daño y debuff {D/BT_STAT|ST_DEF} en el jefe, muriendo en su segundo turno. Crédito de build: Laine."
         }
@@ -81,7 +81,7 @@
           "en": "No {E/Dark} character has access to {D/BT_SEALED}, and since the boss is immune to {D/BT_REMOVE_BUFF}, you'll need to rely on {D/BT_REDISTRIBUTE_BUFF}, {D/IRREGULAR_INFECTION}, and {D/BT_EXTEND_BUFF}.",
           "jp": "{E/Dark}属性のキャラクターは{D/BT_SEALED}にアクセスできず、ボスは{D/BT_REMOVE_BUFF}に免疫のため、{D/BT_REDISTRIBUTE_BUFF}、{D/IRREGULAR_INFECTION}、{D/BT_EXTEND_BUFF}に頼る必要がある。",
           "kr": "{E/Dark} 속성 캐릭터는 {D/BT_SEALED}에 접근할 수 없고 보스는 {D/BT_REMOVE_BUFF}에 면역이므로, {D/BT_REDISTRIBUTE_BUFF}, {D/IRREGULAR_INFECTION}, {D/BT_EXTEND_BUFF}에 의존해야 합니다.",
-          "zh": "{E/Dark}属性角色无法使用{D/BT_SEALED}，且Boss免疫{D/BT_REMOVE_BUFF}，因此需要依靠{D/BT_REDISTRIBUTE_BUFF}、{D/IRREGULAR_INFECTION}和{D/BT_EXTEND_BUFF}。",
+          "zh": "{E/Dark}属性角色无法使用{D/BT_SEALED}，且首领免疫{D/BT_REMOVE_BUFF}，因此需要依靠{D/BT_REDISTRIBUTE_BUFF}、{D/IRREGULAR_INFECTION}和{D/BT_EXTEND_BUFF}。",
           "fr": "Aucun personnage {E/Dark} n'a accès à {D/BT_SEALED}, et comme le Boss est immunisé à {D/BT_REMOVE_BUFF}, vous devrez compter sur {D/BT_REDISTRIBUTE_BUFF}, {D/IRREGULAR_INFECTION} et {D/BT_EXTEND_BUFF}.",
           "es": "Ningún personaje {E/Dark} tiene acceso a {D/BT_SEALED}, y como el jefe es inmune a {D/BT_REMOVE_BUFF}, necesitarás depender de {D/BT_REDISTRIBUTE_BUFF}, {D/IRREGULAR_INFECTION} y {D/BT_EXTEND_BUFF}."
         },
@@ -89,7 +89,7 @@
           "en": "The boss is immune to {D/BT_ACTION_GAUGE}, but you can suppress its {B/BT_ACTION_GAUGE} gains with a {C/Ranger} wielding {I-W/Sacreed Edge} or by applying {D/CORROSIVE_POISON}.",
           "jp": "ボスは{D/BT_ACTION_GAUGE}に免疫だが、{I-W/Sacreed Edge}を装備した{C/Ranger}や{D/CORROSIVE_POISON}でボスの{B/BT_ACTION_GAUGE}効果を抑制できる。",
           "kr": "보스는 {D/BT_ACTION_GAUGE}에 면역이지만, {I-W/Sacreed Edge}를 장착한 {C/Ranger} 또는 {D/CORROSIVE_POISON}으로 보스의 {B/BT_ACTION_GAUGE} 효과를 줄일 수 있습니다.",
-          "zh": "Boss免疫{D/BT_ACTION_GAUGE}，但可通过装备{I-W/Sacreed Edge}的{C/Ranger}或使用{D/CORROSIVE_POISON}削弱Boss的{B/BT_ACTION_GAUGE}效果。",
+          "zh": "首领免疫{D/BT_ACTION_GAUGE}，但可通过装备{I-W/Sacreed Edge}的{C/Ranger}或使用{D/CORROSIVE_POISON}削弱首领的{B/BT_ACTION_GAUGE}效果。",
           "fr": "Le Boss est immunisé à {D/BT_ACTION_GAUGE}, mais vous pouvez supprimer ses gains de {B/BT_ACTION_GAUGE} avec un {C/Ranger} maniant {I-W/Sacreed Edge} ou en appliquant {D/CORROSIVE_POISON}.",
           "es": "El jefe es inmune a {D/BT_ACTION_GAUGE}, pero puedes suprimir sus ganancias de {B/BT_ACTION_GAUGE} con un {C/Ranger} que use {I-W/Sacreed Edge} o aplicando {D/CORROSIVE_POISON}."
         }
@@ -131,7 +131,7 @@
           "en": "Build the team tanky enough to survive the boss's first hit, then buff {P/Mero} and let the team fall on the second hit.",
           "jp": "ボスの初撃を耐えられる程度にチームをタンキーにし、その後{P/Mero}にバフを乗せて2撃目で倒れさせるのが理想。",
           "kr": "보스의 첫 번째 타격을 버틸 수 있을 만큼 팀을 탱키하게 만든 뒤, {P/Mero}에게 버프를 주고 두 번째 타격에서 쓰러지도록 하는 것이 이상적입니다.",
-          "zh": "队伍要足够坦克以抵挡Boss的第一击，然后给{P/Mero}增益，并让队伍在第二击时倒下。",
+          "zh": "队伍要足够坦克以抵挡首领的第一击，然后给{P/Mero}增益，并让队伍在第二击时倒下。",
           "fr": "Construisez une équipe assez résistante pour survivre au premier coup du Boss, puis buffez {P/Mero} et laissez l'équipe tomber au second coup.",
           "es": "Construye el equipo con suficiente resistencia para sobrevivir al primer golpe del jefe, luego potencia a {P/Mero} y deja que el equipo caiga en el segundo golpe."
         },
@@ -167,7 +167,7 @@
             "en": "Sacrifice support (pick 3). EE boosts boss damage; she stacks buffs via Transcend (ATK at 5★, damage increase at 6★) and lowers boss {D/BT_STAT|ST_DEF} on S3. Let her die after reaching 4–5 stacks.",
             "jp": "犠牲サポート（3体から選択）— EEでボスへのダメージが増加。超越でバフを蓄積（5★で攻撃力、6★でダメージ増加）し、S3でボスの{D/BT_STAT|ST_DEF}を減少させる。4〜5スタック貯めてから倒れさせる。",
             "kr": "희생 서포터(3명 중 선택) — EE로 보스 피해 증가. 초월로 버프를 중첩(5★ 공격력, 6★ 피해 증가)하고 S3로 보스 {D/BT_STAT|ST_DEF}를 감소시킵니다. 4~5중첩에 도달한 뒤 사망시키세요.",
-            "zh": "牺牲型辅助（三选一）— EE提升对Boss伤害；通过超越叠加增益（5★攻击力，6★伤害提升），并以S3降低Boss{D/BT_STAT|ST_DEF}。叠满4~5层后让她阵亡。",
+            "zh": "牺牲型辅助（三选一）— EE提升对首领伤害；通过超越叠加增益（5★攻击力，6★伤害提升），并以S3降低首领{D/BT_STAT|ST_DEF}。叠满4~5层后让她阵亡。",
             "fr": "Support sacrificiel (en choisir 3). L'EE augmente les dégâts subis par le Boss ; elle empile des buffs via Transcend (ATK à 5★, augmentation de dégâts à 6★) et réduit le {D/BT_STAT|ST_DEF} du Boss avec son S3. Laissez-la mourir après avoir atteint 4–5 stacks.",
             "es": "Soporte de Sacrificio (elige 3). El EE aumenta el daño al jefe; acumula bonos mediante Trascender (Ataque a 5★, aumento de daño a 6★) y reduce el {D/BT_STAT|ST_DEF} del jefe con S3. Déjala morir tras alcanzar 4-5 acumulaciones."
           }
@@ -227,7 +227,7 @@
             "en": "{C/Defender} providing strong teamwide damage mitigation; {D/IRREGULAR_INFECTION} also shortens the boss's buff durations.",
             "jp": "{C/Defender}。チーム全体に高いダメージ軽減を提供し、{D/IRREGULAR_INFECTION}でボスの強化効果の持続も短縮する。",
             "kr": "{C/Defender}로 팀 전체에 강력한 피해 감소를 제공하며, {D/IRREGULAR_INFECTION}으로 보스의 강화 효과 지속시간도 단축합니다.",
-            "zh": "{C/Defender}，为全队提供高额伤害减免；{D/IRREGULAR_INFECTION}还能缩短Boss强化效果的持续时间。",
+            "zh": "{C/Defender}，为全队提供高额伤害减免；{D/IRREGULAR_INFECTION}还能缩短首领强化效果的持续时间。",
             "fr": "{C/Defender} apportant une forte mitigation de dégâts à toute l'équipe ; {D/IRREGULAR_INFECTION} raccourcit aussi les durées des buffs du Boss.",
             "es": "{C/Defender} que proporciona una fuerte mitigación de daño para todo el equipo; {D/IRREGULAR_INFECTION} también acorta la duración de los bonos del jefe."
           }
@@ -380,7 +380,7 @@
             "en": "Reduce the boss defense and boost ally damage.",
             "jp": "ボスの防御力を減少させ、味方のダメージを増加させる。",
             "kr": "보스의 방어력을 감소시키고 아군의 피해를 증가시킵니다.",
-            "zh": "降低Boss防御力并提升我方伤害。",
+            "zh": "降低首领防御力并提升我方伤害。",
             "fr": "Réduit la défense du Boss et augmente les dégâts alliés.",
             "es": "Reduce la defensa del jefe y aumenta el daño de los aliados."
           }

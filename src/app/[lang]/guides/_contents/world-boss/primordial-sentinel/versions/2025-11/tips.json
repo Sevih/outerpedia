@@ -22,7 +22,7 @@
           "en": "In Phase 2, the boss is immune to priority reduction - make your characters as fast as possible.",
           "jp": "フェーズ2では、ボスは行動順減少に免疫があるため、キャラクターをできるだけ速くする必要があります。",
           "kr": "페이즈 2에서는 보스가 행동 순서 감소에 면역이므로 캐릭터를 최대한 빠르게 만들어야 합니다.",
-          "zh": "在第二阶段，Boss免疫行动顺序减少，因此需要让角色尽可能快。",
+          "zh": "在第二阶段，首领免疫行动顺序减少，因此需要让角色尽可能快。",
           "fr": "En Phase 2, le boss est immunisé à la réduction de priority — rendez vos personnages aussi rapides que possible.",
           "es": "En la Fase 2, el jefe es inmune a la reducción de prioridad; haz que tus personajes sean lo más rápidos posible."
         },
@@ -66,7 +66,7 @@
           "en": "{P/Monad Eva} will instantly {D/BT_SEAL_ADDITIVE_ATTACK} the boss, allowing you to keep the CP you built during Phase 1.",
           "jp": "{P/Monad Eva}が即座にボスに{D/BT_SEAL_ADDITIVE_ATTACK}を付与し、フェーズ1で貯めたCPを維持できます。",
           "kr": "{P/Monad Eva}가 즉시 보스에게 {D/BT_SEAL_ADDITIVE_ATTACK}를 부여하여 페이즈 1에서 쌓은 CP를 유지할 수 있습니다.",
-          "zh": "{P/Monad Eva}会立即给Boss上{D/BT_SEAL_ADDITIVE_ATTACK}，让你保留在第一阶段积累的CP。",
+          "zh": "{P/Monad Eva}会立即给首领上{D/BT_SEAL_ADDITIVE_ATTACK}，让你保留在第一阶段积累的CP。",
           "fr": "{P/Monad Eva} appliquera instantanément {D/BT_SEAL_ADDITIVE_ATTACK} au boss, vous permettant de conserver les CP accumulés en Phase 1.",
           "es": "{P/Monad Eva} hará {D/BT_SEAL_ADDITIVE_ATTACK} instantáneamente al jefe, permitiéndote conservar el CP que acumulaste durante la Fase 1."
         }

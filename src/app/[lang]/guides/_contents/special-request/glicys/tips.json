@@ -4,7 +4,7 @@
       "en": "Boss summons a small mob on the right side. Hitting it with single-target skills lowers both mob's and boss's Defense.",
       "jp": "ボスは右側に小型モブを召喚します。単体スキルで攻撃すると、モブとボスの両方の防御力が低下します。",
       "kr": "보스는 오른쪽에 작은 몹을 소환합니다. 단일 대상 스킬로 공격하면 몹과 보스의 방어력이 모두 감소합니다.",
-      "zh": "BOSS在右侧召唤一个小怪。用单体技能攻击它可以同时降低小怪和BOSS的防御力。",
+      "zh": "首领在右侧召唤一个小怪。用单体技能攻击它可以同时降低小怪和首领的防御力。",
       "fr": "Le Boss invoque un petit mob sur le côté droit. Le frapper avec des compétences mono-cible réduit la Défense du mob et du Boss.",
       "es": "El jefe invoca un pequeño mob en el lado derecho. Golpearlo con skills de un solo objetivo reduce la Defensa tanto del mob como del jefe."
     },
@@ -20,7 +20,7 @@
       "en": "Using single-target attacks directly on the boss restores her WG until adds are killed. Avoid early.",
       "jp": "雑魚を倒すまで、ボスへの単体攻撃はWGを回復させます。序盤は避けましょう。",
       "kr": "쫄을 처치하기 전까지 보스에 대한 단일 대상 공격은 WG를 회복시킵니다. 초반에는 피하세요.",
-      "zh": "在小怪被击杀前，对BOSS使用单体攻击会恢复WG。前期请避免。",
+      "zh": "在小怪被击杀前，对首领使用单体攻击会恢复WG。前期请避免。",
       "fr": "Utiliser des attaques mono-cible directement sur le Boss restaure sa WG tant que les adds ne sont pas tués. À éviter en début de combat.",
       "es": "Usar ataques de un solo objetivo directamente sobre el jefe restaura su WG hasta que los adds sean eliminados. Evítalo al principio."
     },
@@ -28,7 +28,7 @@
       "en": "Boss deals increased damage to frozen enemies (especially on Stage 13).",
       "jp": "ボスは凍結した敵に対して増加ダメージを与えます（特にステージ13）。",
       "kr": "보스는 빙결된 적에게 증가된 데미지를 줍니다 (특히 스테이지 13).",
-      "zh": "BOSS对冰冻的敌人造成增加的伤害（尤其是第13阶段）。",
+      "zh": "首领对冰冻的敌人造成增加的伤害（尤其是第13阶段）。",
       "fr": "Le Boss inflige des dégâts accrus aux ennemis gelés (surtout au Stage 13).",
       "es": "El jefe inflige más daño a los enemigos congelados (especialmente en la Etapa 13)."
     },
@@ -36,7 +36,7 @@
       "en": "At 50% HP, boss enters Enrage and summons a bigger mob on the left.",
       "jp": "HP50%でボスは狂暴化に入り、左側に大型モブを召喚します。",
       "kr": "HP 50%에서 보스는 광폭화에 돌입하고 왼쪽에 큰 몹을 소환합니다.",
-      "zh": "HP降至50%时，BOSS进入狂暴并在左侧召唤一个大型怪物。",
+      "zh": "HP降至50%时，首领进入狂暴并在左侧召唤一个大型怪物。",
       "fr": "À 50% de HP, le Boss entre en Enrage et invoque un plus gros mob à gauche.",
       "es": "Al 50% de Vida, el jefe entra en Furia e invoca un mob más grande a la izquierda."
     },
@@ -52,7 +52,7 @@
       "en": "Boss gains {B/BT_INVINCIBLE_IR} during Enrage. Plan your burst accordingly.",
       "jp": "狂暴化中にボスは{B/BT_INVINCIBLE_IR}を獲得します。バーストのタイミングを計画しましょう。",
       "kr": "광폭화 중 보스는 {B/BT_INVINCIBLE_IR}을 획득합니다. 버스트 타이밍을 계획하세요.",
-      "zh": "狂暴期间BOSS获得{B/BT_INVINCIBLE_IR}。合理规划爆发时机。",
+      "zh": "狂暴期间首领获得{B/BT_INVINCIBLE_IR}。合理规划爆发时机。",
       "fr": "Le Boss gagne {B/BT_INVINCIBLE_IR} pendant l'Enrage. Planifiez votre burst en conséquence.",
       "es": "El jefe gana {B/BT_INVINCIBLE_IR} durante la Furia. Planea tu burst en consecuencia."
     },

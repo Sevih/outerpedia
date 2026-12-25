@@ -60,7 +60,7 @@
       "en": "{D/BT_FIXED_DAMAGE} chain starter/finisher to bypass boss damage reduction.",
       "jp": "{D/BT_FIXED_DAMAGE}チェーン(初手)/(トドメ)でボスのダメージ軽減を回避。",
       "kr": "{D/BT_FIXED_DAMAGE} 체인 스타터/피니셔로 보스 피해 감소 우회.",
-      "zh": "{D/BT_FIXED_DAMAGE}连携起始/收尾，可绕过Boss伤害减免。",
+      "zh": "{D/BT_FIXED_DAMAGE}连携起始/收尾，可绕过首领伤害减免。",
       "fr": "Initiateur/finisseur de chaîne {D/BT_FIXED_DAMAGE} pour contourner la réduction de dégâts du Boss.",
       "es": "Iniciador/finalizador de cadena {D/BT_FIXED_DAMAGE} para evitar la reducción de daño del jefe."
     }

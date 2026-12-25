@@ -56,7 +56,7 @@
         "en": "Drakhan must be faster than the boss, and {P/Monad Eva} / {P/Regina} slower.",
         "jp": "ドレイカーンはボスより速く、{P/Monad Eva} / {P/Regina}は遅くする必要がある。",
         "kr": "드레이칸은 보스보다 빠르고, {P/Monad Eva} / {P/Regina}는 느려야 한다.",
-        "zh": "德雷坎必须比Boss快，{P/Monad Eva} / {P/Regina}必须更慢。",
+        "zh": "德雷坎必须比首领快，{P/Monad Eva} / {P/Regina}必须更慢。",
         "fr": "Drakhan doit être plus rapide que le boss, et {P/Monad Eva} / {P/Regina} plus lentes.",
         "es": "Drakhan debe ser más rápido que el jefe, y {P/Monad Eva} / {P/Regina} más lentos."
       },
@@ -64,7 +64,7 @@
         "en": "You don't want Drakhan's S3 to deal more than 40,000 damage on turn 1 — you want the boss to take one turn before enrage.",
         "jp": "ドレイカーンの S3で1ターン目に40,000以上のダメージを与えないこと — 狂暴化前にボスに1ターン行動させたい。",
         "kr": "드레이칸의 S3가 1턴에 40,000 이상의 피해를 주지 않도록 해야 한다 — 광폭화 전에 보스가 1턴 행동하도록 한다.",
-        "zh": "不要让德雷坎的S3在第1回合造成超过40,000伤害 — 要让Boss在狂暴化前行动一回合。",
+        "zh": "不要让德雷坎的S3在第1回合造成超过40,000伤害 — 要让首领在狂暴化前行动一回合。",
         "fr": "Vous ne voulez pas que le S3 de Drakhan inflige plus de 40 000 dégâts au tour 1 — vous voulez que le boss prenne un tour avant l'enrage.",
         "es": "No quieres que el S3 de Drakhan inflija más de 40,000 de daño en el turno 1 — quieres que el jefe tome un turno antes de enfurecerse."
       },
@@ -112,7 +112,7 @@
         "en": "The rest of the fight is straightforward — use Skill Chain with {P/Drakhan} if the boss isn't broken or if S2 is available.",
         "jp": "残りの戦闘は単純 — ボスがブレイクしていないか、S2が使用可能なら{P/Drakhan}でチェーンアタック。",
         "kr": "나머지 전투는 간단 — 보스가 브레이크되지 않았거나 S2가 사용 가능하면 {P/Drakhan}으로 체인 어택.",
-        "zh": "剩余战斗很简单 — 如果Boss没有力竭或S2可用，就用{P/Drakhan}进行连携技能。",
+        "zh": "剩余战斗很简单 — 如果首领没有力竭或S2可用，就用{P/Drakhan}进行连携技能。",
         "fr": "Le reste du combat est simple — utilisez Skill Chain avec {P/Drakhan} si le boss n'est pas break ou si le S2 est disponible.",
         "es": "El resto del combate es sencillo — usa Skill Chain con {P/Drakhan} si el jefe no está roto o si S2 está disponible."
       }

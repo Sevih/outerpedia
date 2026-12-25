@@ -12,7 +12,7 @@
       "en": "This boss hits like a truck, so a mono {E/Fire} team is recommended.",
       "jp": "このボスの攻撃はトラックのように強烈なので、{E/Fire}の単一属性チームが推奨されます。",
       "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Fire}으로만 구성된 팀을 구성하는 것이 좋습니다.",
-      "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Fire}队伍。",
+      "zh": "这个首领的攻击力极强，因此建议组建纯{E/Fire}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Fire}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda formar un equipo compuesto exclusivamente por personajes de tipo {E/Fire}."
     },
@@ -36,7 +36,7 @@
       "en": "Each time one of your characters dies, the cooldown of his S3 is reset and he heals again right away: keep everyone alive.",
       "jp": "味方のキャラクターが1人倒れるたびに、ボスのS3のスキルターンがリセットされ、すぐにまた回復する。全員を生存させよう。",
       "kr": "아군 캐릭터가 한 명 쓰러질 때마다 보스의 S3 쿨타임이 초기화되어 곧바로 다시 회복합니다. 모두를 살려 두세요.",
-      "zh": "每当你的一名角色阵亡，BOSS的S3冷却时间就会重置，并立即再次恢复生命值：务必让所有人存活。",
+      "zh": "每当你的一名角色阵亡，首领的S3冷却时间就会重置，并立即再次恢复生命值：务必让所有人存活。",
       "fr": "Chaque fois qu'un de vos personnages meurt, le temps de recharge de la S3 du boss est réinitialisé et il se soigne aussitôt : gardez tout le monde en vie.",
       "es": "Cada vez que muere uno de tus personajes, el tiempo de recarga de la S3 del jefe se reinicia y vuelve a curarse al instante: mantén a todos con vida."
     },
@@ -52,7 +52,7 @@
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Fire} characters. The extra {D/BT_WG_DMG} should help.",
       "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Fire}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
       "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Fire} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害足够但难以让BOSS力竭，不妨让{E/Fire}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "zh": "如果伤害足够但难以让首领力竭，不妨让{E/Fire}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
       "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Fire}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
       "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Fire}. El {D/BT_WG_DMG} adicional debería ayudarte."
     }
@@ -64,7 +64,7 @@
         "en": "The best {E/Fire} {C/Healer} option here: her {SK/Astei|S3} heals the whole team and grants {B/BT_IMMUNE}, which keeps the boss's {D/BT_DOT_POISON_IR} away.",
         "jp": "ここで最適な{E/Fire}の{C/Healer}。{SK/Astei|S3}はチーム全体を回復し、{B/BT_IMMUNE}を付与するため、ボスの{D/BT_DOT_POISON_IR}を防げる。",
         "kr": "이곳에서 가장 좋은 {E/Fire} {C/Healer} 선택지: 그녀의 {SK/Astei|S3}는 팀 전체를 치유하고 {B/BT_IMMUNE}을 부여하여, 보스의 {D/BT_DOT_POISON_IR}를 막아 줍니다.",
-        "zh": "这里最强的{E/Fire}{C/Healer}选择：她的{SK/Astei|S3}技能能为全队恢复生命值并提供{B/BT_IMMUNE}效果，从而避免受到BOSS的{D/BT_DOT_POISON_IR}影响。",
+        "zh": "这里最强的{E/Fire}{C/Healer}选择：她的{SK/Astei|S3}技能能为全队恢复生命值并提供{B/BT_IMMUNE}效果，从而避免受到首领的{D/BT_DOT_POISON_IR}影响。",
         "fr": "La meilleure option de {C/Healer} {E/Fire} ici : sa {SK/Astei|S3} soigne toute l'équipe et confère {B/BT_IMMUNE}, ce qui protège du {D/BT_DOT_POISON_IR} du boss.",
         "es": "La mejor opción de {C/Healer} de {E/Fire} aquí: su habilidad {SK/Astei|S3} cura a todo el equipo y otorga {B/BT_IMMUNE}, lo que mantiene a raya el {D/BT_DOT_POISON_IR} del jefe."
       }
@@ -75,7 +75,7 @@
         "en": "Their {SK/Core Fusion Eternal|S3} and {SK/Eternal|S3} can inflict {D/BT_SEALED_RECEIVE_HEAL} on all enemies, which stops the boss from healing, along with reduced Defense and Speed.",
         "jp": "彼らの{SK/Core Fusion Eternal|S3}や{SK/Eternal|S3}は、すべての敵に{D/BT_SEALED_RECEIVE_HEAL}状態を付与することができ、これによりボスの回復を阻止するとともに、防御力とスピードを低下させる。",
         "kr": "이들의 {SK/Core Fusion Eternal|S3}와 {SK/Eternal|S3}는 모든 적에게 {D/BT_SEALED_RECEIVE_HEAL} 상태를 부여할 수 있으며, 이로 인해 보스의 체력 회복이 차단되고 방어력과 속도가 감소합니다.",
-        "zh": "他们的{SK/Core Fusion Eternal|S3}和{SK/Eternal|S3}技能可对所有敌人造成{D/BT_SEALED_RECEIVE_HEAL}效果，该效果不仅会阻止BOSS恢复生命值，还会降低其防御力和速度。",
+        "zh": "他们的{SK/Core Fusion Eternal|S3}和{SK/Eternal|S3}技能可对所有敌人造成{D/BT_SEALED_RECEIVE_HEAL}效果，该效果不仅会阻止首领恢复生命值，还会降低其防御力和速度。",
         "fr": "Leurs compétences {SK/Core Fusion Eternal|S3} et {SK/Eternal|S3} peuvent infliger {D/BT_SEALED_RECEIVE_HEAL} à tous les ennemis, ce qui empêche le boss de se soigner, et réduisent aussi sa Défense et sa Vitesse.",
         "es": "Sus habilidades {SK/Core Fusion Eternal|S3} y {SK/Eternal|S3} pueden infligir el estado {D/BT_SEALED_RECEIVE_HEAL} a todos los enemigos, lo que impide que el jefe se cure, además de reducir su Defensa y su Velocidad."
       }

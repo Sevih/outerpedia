@@ -3,7 +3,7 @@
     "en": "{E/Light}-element {C/Ranger} boss featured in the Dimensional Singularity rotation. A Speed-relativity puzzle: heroes slower than Skuld deal +50% damage to her, while heroes faster than her take +50% damage — and she ramps your whole team's {S/SPD} by 5% each turn (max +25%). She also takes +50% damage from heroes at 90% HP or less, inflicts {D/BT_SEALED} that ignores {B/BT_IMMUNE}, and caps Curse / Fixed damage at 50000.",
     "jp": "次元特異点ローテーションに登場する{E/Light}属性{C/Ranger}ボス。スピード相対性のパズル：スクルドよりスピードが遅い味方は彼女に+50%ダメージを与え、速い味方は+50%のダメージを受ける — さらに彼女は毎ターン味方全体の{S/SPD}を5%増加させる（最大+25%）。さらにHP90%以下の味方から受けるダメージが+50%、{B/BT_IMMUNE}を無視する{D/BT_SEALED}を付与し、呪い／固定ダメージは50000で頭打ちとなる。",
     "kr": "차원 특이점 로테이션에 등장하는 {E/Light} 속성 {C/Ranger} 보스. 속도 상대성 퍼즐: 스쿨드보다 속도가 느린 아군은 그녀에게 +50% 피해를 주고, 빠른 아군은 +50% 피해를 받습니다 — 게다가 그녀는 매 턴 아군 전체의 {S/SPD}를 5%씩 증가시킵니다(최대 +25%). 또한 HP 90% 이하인 아군에게 +50% 피해를 받고, {B/BT_IMMUNE}을 무시하는 {D/BT_SEALED}을 부여하며, 저주/고정 피해는 50000으로 제한됩니다.",
-    "zh": "出现在次元奇点轮换中的{E/Light}属性{C/Ranger}Boss。速度相对性谜题：速度比斯库尔德慢的友军对她造成+50%伤害，而比她快的友军受到+50%伤害 — 而且她在每回合使全队{S/SPD}增加5%（最多+25%）。此外，她受到生命值90%及以下友军的伤害+50%，施加无视{B/BT_IMMUNE}的{D/BT_SEALED}，且诅咒／固定伤害上限为50000。",
+    "zh": "出现在次元奇点轮换中的{E/Light}属性{C/Ranger}首领。速度相对性谜题：速度比斯库尔德慢的友军对她造成+50%伤害，而比她快的友军受到+50%伤害 — 而且她在每回合使全队{S/SPD}增加5%（最多+25%）。此外，她受到生命值90%及以下友军的伤害+50%，施加无视{B/BT_IMMUNE}的{D/BT_SEALED}，且诅咒／固定伤害上限为50000。",
     "fr": "Boss {E/Light} {C/Ranger} présent dans la rotation de la Singularité dimensionnelle. Un casse-tête de relativité de vitesse : les héros plus lents que Skuld lui infligent +50% de dégâts, tandis que les héros plus rapides qu'elle subissent +50% de dégâts — et elle augmente la {S/SPD} de toute votre équipe de 5% à chaque tour (max +25%). Elle subit aussi +50% de dégâts des héros à 90% PV ou moins, inflige {D/BT_SEALED} en ignorant {B/BT_IMMUNE}, et plafonne les dégâts de Malédiction / Fixes à 50000.",
     "es": "Jefe {C/Ranger} de elemento {E/Light} presente en la rotación de Singularidad Dimensional. Un rompecabezas de relatividad de Velocidad: los héroes más lentos que Skuld le infligen +50% de daño, mientras que los héroes más rápidos que ella reciben +50% de daño — y ella aumenta el {S/SPD} de todo tu equipo en 5% cada turno (máx. +25%). También recibe +50% de daño de héroes con 90% de Vida o menos, inflige {D/BT_SEALED} que ignora {B/BT_IMMUNE}, y limita el daño de Maldición / Fijo a 50000."
   },
@@ -15,7 +15,7 @@
           "en": "Be slower than the boss. Heroes with lower {S/SPD} than Skuld deal +50% damage to her, while heroes faster than her take +50% damage. She increases your whole team's {S/SPD} by 5% at the start of every turn (max +25%), so leave a wide speed margin.",
           "jp": "ボスより遅く保つ。スクルドより{S/SPD}が低い味方は彼女に+50%ダメージを与え、速い味方は+50%のダメージを受ける。彼女は毎ターン開始時に味方全体の{S/SPD}を5%増加させる（最大+25%）ため、十分なスピード差を確保する。",
           "kr": "보스보다 느리게 유지하세요. 스쿨드보다 {S/SPD}가 낮은 아군은 그녀에게 +50% 피해를 주고, 빠른 아군은 +50% 피해를 받습니다. 그녀는 매 턴 시작 시 아군 전체의 {S/SPD}를 5%씩 증가시키므로(최대 +25%), 충분한 속도 차이를 확보하세요.",
-          "zh": "保持比Boss慢。{S/SPD}低于斯库尔德的友军对她造成+50%伤害，而比她快的友军受到+50%伤害。她在每回合开始时使全队{S/SPD}增加5%（最多+25%），因此要留出足够的速度差。",
+          "zh": "保持比首领慢。{S/SPD}低于斯库尔德的友军对她造成+50%伤害，而比她快的友军受到+50%伤害。她在每回合开始时使全队{S/SPD}增加5%（最多+25%），因此要留出足够的速度差。",
           "fr": "Restez plus lent que le Boss. Les héros dont la {S/SPD} est inférieure à celle de Skuld lui infligent +50% de dégâts, tandis que les héros plus rapides subissent +50% de dégâts. Elle augmente la {S/SPD} de toute l'équipe de 5% au début de chaque tour (max +25%) — gardez une large marge de vitesse.",
           "es": "Sé más lento que el jefe. Los héroes con menor {S/SPD} que Skuld le infligen +50% de daño, mientras que los héroes más rápidos que ella reciben +50% de daño. Ella aumenta el {S/SPD} de todo tu equipo en 5% al inicio de cada turno (máx. +25%), así que deja un amplio margen de velocidad."
         },
@@ -23,7 +23,7 @@
           "en": "The boss takes +50% damage from heroes at 90% current HP or less — avoid over-healing your damage dealers.",
           "jp": "ボスは現在HPが90%以下の味方から受けるダメージが+50%増加する — アタッカーを過剰回復しない。",
           "kr": "보스는 현재 체력이 90% 이하인 아군에게 받는 피해가 +50% 증가합니다 — 딜러를 과도하게 회복하지 마세요.",
-          "zh": "Boss受到当前生命值90%及以下友军的伤害+50% — 不要过度治疗你的输出。",
+          "zh": "首领受到当前生命值90%及以下友军的伤害+50% — 不要过度治疗你的输出。",
           "fr": "Le Boss subit +50% de dégâts des héros à 90% PV actuels ou moins — évitez de sursoigner vos DPS.",
           "es": "El jefe recibe +50% de daño de héroes con 90% de HP actual o menos — evita sobrecurar a tus atacantes."
         },
@@ -39,7 +39,7 @@
           "en": "Curse and Fixed damage dealt to the boss cannot exceed 50000. She is also immune to crowd control (Stun, Freeze, Petrify, Silence, Provoke) and to {B/BT_ACTION_GAUGE} manipulation, and she heavily manipulates priority (S1 +20%, Ultimate +30% to herself / -30% to all enemies).",
           "jp": "ボスに与える呪い・固定ダメージは50000を超えない。さらに行動妨害（スタン、凍結、石化、沈黙、挑発）と{B/BT_ACTION_GAUGE}操作に免疫で、行動順を大きく操作する（S1で+20%、必殺スキルで自分+30%／敵全体-30%）。",
           "kr": "보스에게 주는 저주·고정 피해는 50000을 초과할 수 없습니다. 또한 행동 방해(스턴, 빙결, 석화, 침묵, 도발)와 {B/BT_ACTION_GAUGE} 조작에 면역이며, 행동 순서를 크게 조작합니다(S1 +20%, 필살기 자신 +30%/적 전체 -30%).",
-          "zh": "对Boss造成的诅咒及固定伤害不超过50000。她还免疫控制（晕眩、冰冻、石化、沉默、挑衅）与{B/BT_ACTION_GAUGE}操控，并大幅操控行动顺序（S1 +20%，必杀技自身+30%／全体敌人-30%）。",
+          "zh": "对首领造成的诅咒及固定伤害不超过50000。她还免疫控制（晕眩、冰冻、石化、沉默、挑衅）与{B/BT_ACTION_GAUGE}操控，并大幅操控行动顺序（S1 +20%，必杀技自身+30%／全体敌人-30%）。",
           "fr": "Les dégâts de Malédiction et Fixes infligés au Boss ne peuvent pas dépasser 50000. Elle est aussi immunisée au contrôle (Étourdissement, Gel, Pétrification, Silence, Provocation) et à la manipulation de {B/BT_ACTION_GAUGE}, et elle manipule fortement l'ordre d'action (S1 +20%, Ultime +30% pour elle / -30% à tous les ennemis).",
           "es": "El daño de Maldición y Fijo infligido al jefe no puede superar 50000. También es inmune al control de masas (Aturdimiento, Congelación, Petrificación, Silencio, Provocación) y a la manipulación de {B/BT_ACTION_GAUGE}, y manipula fuertemente la prioridad (S1 +20%, Ultimate +30% para sí misma / -30% para todos los enemigos)."
         }
@@ -116,7 +116,7 @@
             "en": "Sacrifice support (pick 3). EE boosts boss damage; she stacks buffs via Transcend (ATK at 5★, damage increase at 6★) and lowers boss {D/BT_STAT|ST_DEF} on S3. Let her die after reaching 4–5 stacks.",
             "jp": "犠牲サポート（3体から選択）— EEでボスへのダメージが増加。超越でバフを蓄積（5★で攻撃力、6★でダメージ増加）し、S3でボスの{D/BT_STAT|ST_DEF}を減少させる。4〜5スタック貯めてから倒れさせる。",
             "kr": "희생 서포터(3명 중 선택) — EE로 보스 피해 증가. 초월로 버프를 중첩(5★ 공격력, 6★ 피해 증가)하고 S3로 보스 {D/BT_STAT|ST_DEF}를 감소시킵니다. 4~5중첩에 도달한 뒤 사망시키세요.",
-            "zh": "牺牲型辅助（三选一）— EE提升对Boss伤害；通过超越叠加增益（5★攻击力，6★伤害提升），并以S3降低Boss{D/BT_STAT|ST_DEF}。叠满4~5层后让她阵亡。",
+            "zh": "牺牲型辅助（三选一）— EE提升对首领伤害；通过超越叠加增益（5★攻击力，6★伤害提升），并以S3降低首领{D/BT_STAT|ST_DEF}。叠满4~5层后让她阵亡。",
             "fr": "Support sacrificiel (en choisir 3). L'EE augmente les dégâts subis par le Boss ; elle empile des buffs via Transcend (ATK à 5★, augmentation de dégâts à 6★) et réduit le {D/BT_STAT|ST_DEF} du Boss avec son S3. Laissez-la mourir après avoir atteint 4–5 stacks.",
             "es": "Soporte de Sacrificio (elige 3). El EE aumenta el daño al jefe; acumula bonos mediante Trascender (Ataque a 5★, aumento de daño a 6★) y reduce el {D/BT_STAT|ST_DEF} del jefe con S3. Déjala morir tras alcanzar 4-5 acumulaciones."
           }
@@ -176,7 +176,7 @@
             "en": "Decreases the boss's Priority Gain efficiency (20% at 4★, 50% at 5★).",
             "jp": "ボスの行動ゲージ獲得効率を減少させる（4★で20%、5★で50%）。",
             "kr": "보스의 행동 게이지 획득 효율을 감소시킵니다(4★ 20%, 5★ 50%).",
-            "zh": "降低Boss的行动值获取效率（4★时20%，5★时50%）。",
+            "zh": "降低首领的行动值获取效率（4★时20%，5★时50%）。",
             "fr": "Réduit l'efficacité de gain de priorité du Boss (20% à 4★, 50% à 5★).",
             "es": "Reduce la eficiencia de Ganancia de Prioridad del jefe (20% a 4★, 50% a 5★)."
           }
@@ -187,7 +187,7 @@
             "en": "Damage option whose {D/CORROSIVE_POISON} also decreases the boss's Priority Gain efficiency.",
             "jp": "ダメージ選択肢。{D/CORROSIVE_POISON}でボスの行動ゲージ獲得効率も減少させる。",
             "kr": "딜링 선택지. {D/CORROSIVE_POISON}으로 보스의 행동 게이지 획득 효율도 감소시킵니다.",
-            "zh": "输出选项，其{D/CORROSIVE_POISON}还能降低Boss的行动值获取效率。",
+            "zh": "输出选项，其{D/CORROSIVE_POISON}还能降低首领的行动值获取效率。",
             "fr": "Option de dégâts dont le {D/CORROSIVE_POISON} réduit aussi l'efficacité de gain de priorité du Boss.",
             "es": "Opción de daño cuyo {D/CORROSIVE_POISON} también reduce la eficiencia de Ganancia de Prioridad del jefe."
           }

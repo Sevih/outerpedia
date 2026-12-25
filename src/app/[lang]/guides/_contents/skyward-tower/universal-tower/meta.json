@@ -12,11 +12,11 @@
     "fr": "Guide étage par étage de la Tour aux Mille Formes, la tour ouverte à tous les éléments : boss et sbires, sans affaiblissement du jour.",
     "jp": "全属性で挑める万象の塔の攻略：各階のボスと雑魚。日替わりの弱体効果なし。",
     "kr": "모든 속성으로 도전하는 만상의 탑 공략: 층별 보스와 쫄. 요일 약화 효과 없음.",
-    "zh": "万象之塔逐层攻略，所有属性皆可出战：各层Boss与小怪，无每日减益。",
+    "zh": "万象之塔逐层攻略，所有属性皆可出战：各层首领与小怪，无每日减益。",
     "es": "Guía piso por piso de la Torre de las Mil Formas, abierta a todos los elementos: jefes y secuaces, sin debuff diario."
   },
   "icon": "T_Tower_Elemental_Neutral",
   "author": "Sevih",
-  "updated": "2026-10-06",
+  "updated": "2026-12-25",
   "tower": "tower_element_none"
 }

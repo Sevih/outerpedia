@@ -121,7 +121,7 @@
             "en": "Use {P/Monad Eva} S1B3 before boss enrage skill (even if it won't kill you)",
             "jp": "ボスの狂暴化スキル前に{P/Monad Eva} S1B3を使用（死なない場合でも）",
             "kr": "보스 광폭화 스킬 전에 {P/Monad Eva} S1B3 사용 (죽지 않더라도)",
-            "zh": "在Boss狂暴技能前使用{P/Monad Eva} S1B3（即使不会死也要用）",
+            "zh": "在首领狂暴技能前使用{P/Monad Eva} S1B3（即使不会死也要用）",
             "fr": "Utilisez le S1B3 de {P/Monad Eva} avant la compétence d'enrage du Boss (même si elle ne vous tuera pas)",
             "es": "Usa {P/Monad Eva} S1B3 antes del skill de enfurecimiento del jefe (incluso si no te va a matar)"
           }
@@ -346,7 +346,7 @@
                 "en": "Crit Rate lets the boss counter to apply more burns to himself which is good as long as your shield can hold up",
                 "jp": "会心率はボスの反撃で自分に火傷を付与させる（シールドが持つ限り有効）",
                 "kr": "치명타는 보스가 반격으로 자신에게 화상을 더 적용하게 함(실드가 버틸 수 있다면 좋음)",
-                "zh": "暴击率让Boss反击时给自己上更多烧伤（只要盾能撑住就好）",
+                "zh": "暴击率让首领反击时给自己上更多烧伤（只要盾能撑住就好）",
                 "fr": "Le Taux Critique permet au Boss de contre-attaquer pour s'appliquer plus de burns, ce qui est bon tant que votre bouclier tient",
                 "es": "La Tasa CRIT permite que el contraataque del jefe se aplique más quemaduras a sí mismo, lo cual es bueno mientras tu escudo aguante"
               },
@@ -354,7 +354,7 @@
                 "en": "AVOID Resilience - You're relying on the burn to go into revenge range. Ember has 160 resilience naturally while boss has 167 effectiveness.",
                 "jp": "効果抵抗を避ける - 復讐範囲に入るために火傷に依存。エンバーは自然に160の効果抵抗、ボスは167の効果命中",
                 "kr": "효과 저항 피하기 - 복수 범위에 들어가기 위해 화상에 의존. 엠버는 자연적으로 160 효과 저항, 보스는 167 효과 적중",
-                "zh": "避免效果抵抗 - 依靠烧伤进入复仇范围。炎珀自带160效果抵抗，Boss有167效果命中",
+                "zh": "避免效果抵抗 - 依靠烧伤进入复仇范围。炎珀自带160效果抵抗，首领有167效果命中",
                 "fr": "ÉVITEZ la Résilience — vous comptez sur le burn pour entrer en portée de revenge. Ember a 160 de résilience naturellement tandis que le Boss a 167 d'efficacité.",
                 "es": "EVITA Resiliencia - Dependes de la quemadura para entrar en rango de venganza. Ember tiene 160 de resiliencia de forma natural mientras que el jefe tiene 167 de efectividad."
               },
@@ -384,7 +384,7 @@
             "en": "NOTE: This guide is aimed at stage 10+. Boss has different stats at lower stages.",
             "jp": "注意：このガイドはステージ10以上向けです。低ステージではボスのステータスが異なります。",
             "kr": "참고: 이 가이드는 스테이지 10 이상을 위한 것입니다. 낮은 스테이지에서는 보스 스탯이 다릅니다.",
-            "zh": "注意：本指南针对10层及以上。低层Boss数据不同。",
+            "zh": "注意：本指南针对10层及以上。低层首领数据不同。",
             "fr": "NOTE : ce guide vise le stage 10+. Le Boss a des stats différentes aux stages inférieurs.",
             "es": "NOTA: Esta guía está pensada para la etapa 10+. El jefe tiene stats diferentes en etapas más bajas."
           }
@@ -458,7 +458,7 @@
             "en": "Best combination: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} makes boss non-crits do less than 100 DMG overall, even on its enrage ultimate, making it far easier to survive.",
             "jp": "最高の組み合わせ：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}でボスの非会心ダメージージを100以下に抑え、狂暴化アルティメットでも生存が容易に。",
             "kr": "최고의 조합: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}로 보스 비치명 피해를 100 이하로, 광폭화 필살기에서도 생존이 훨씬 쉬워짐.",
-            "zh": "最佳组合：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}让Boss非暴击伤害低于100，即使是狂暴必杀技也能轻松生存。",
+            "zh": "最佳组合：{P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte}让首领非暴击伤害低于100，即使是狂暴必杀技也能轻松生存。",
             "fr": "Meilleure combinaison : {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} fait que les coups non-critiques du Boss infligent moins de 100 de dégâts au total, même sur son ultime d'enrage, ce qui rend la survie bien plus facile.",
             "es": "Mejor combinación: {P/Omega Nadja} + {P/Demiurge Drakhan} + {P/Liselotte} hace que los golpes no críticos del jefe hagan menos de 100 de daño en total, incluso en su definitiva de enfurecimiento, facilitando mucho la supervivencia."
           }
@@ -536,7 +536,7 @@
                 "en": "6 turns total. There's wiggle room to go faster as long as you're faster than the boss to apply resilience down. If running a 6★ {P/Monad Eva}, you can't apply resilience down.",
                 "jp": "計6ターン。効果抵抗ダウン付与のためボスより速ければ余裕あり。6★ {P/Monad Eva}の場合、効果抵抗ダウンは付与できない",
                 "kr": "총 6턴。효과 저항 감소 부여를 위해 보스보다 빠르면 여유 있음. 6★ {P/Monad Eva}면 효과 저항 감소 부여 불가",
-                "zh": "共6回合。只要比Boss快能施加效果抵抗降低就有余地。6★ {P/Monad Eva}时无法施加效果抵抗降低",
+                "zh": "共6回合。只要比首领快能施加效果抵抗降低就有余地。6★ {P/Monad Eva}时无法施加效果抵抗降低",
                 "fr": "6 tours au total. Il y a de la marge pour aller plus vite tant que vous êtes plus rapide que le Boss pour appliquer la réduction de résilience. Avec une {P/Monad Eva} 6★, vous ne pouvez pas appliquer la réduction de résilience.",
                 "es": "6 turnos en total. Hay margen para ir más rápido siempre que seas más rápido que el jefe para aplicar Resiliencia -. Si usas un {P/Monad Eva} de 6★, no puedes aplicar Resiliencia -."
               },
@@ -669,7 +669,7 @@
                 "en": "3 turns total. Her turn 2 must come before {P/Maxie}'s turn 3. Her last turn must be just before the boss uses its enrage ultimate to use Burst 3. If this isn't happening, make her faster.",
                 "jp": "計3ターン。2ターン目は{P/Maxie}の3ターン目より前。最後のターンはボスの狂暴化アルティメット直前にバースト3を使う。そうなっていなければ速くする",
                 "kr": "총 3턴。2턴째는 {P/Maxie}의 3턴째보다 먼저. 마지막 턴은 보스 광폭화 필살기 직전에 버스트 3 사용. 안 되면 더 빠르게",
-                "zh": "共3回合。第2回合必须在{P/Maxie}第3回合之前。最后一回合必须在Boss狂暴必杀技前使用爆发3。如果不是这样就加速",
+                "zh": "共3回合。第2回合必须在{P/Maxie}第3回合之前。最后一回合必须在首领狂暴必杀技前使用爆发3。如果不是这样就加速",
                 "fr": "3 tours au total. Son tour 2 doit arriver avant le tour 3 de {P/Maxie}. Son dernier tour doit être juste avant que le Boss n'utilise son ultime d'enrage pour utiliser le Burst 3. Si ce n'est pas le cas, rendez-la plus rapide.",
                 "es": "3 turnos en total. Su turno 2 debe ocurrir antes del turno 3 de {P/Maxie}. Su último turno debe ser justo antes de que el jefe use su definitiva de furia para usar Burst 3. Si esto no ocurre, hazla más rápida."
               },
@@ -810,7 +810,7 @@
                 "en": "Nothing special beyond enough bulk to survive one boss S2, so she can place her S3.",
                 "jp": "特別なものは不要。ボスのS2を1回耐えてS3を使えるだけの耐久があればよい。",
                 "kr": "특별한 건 없고, 보스 S2를 한 번 버티고 S3를 사용할 정도의 내구만 있으면 됨.",
-                "zh": "没有特别要求，只需足够的耐久扳住Boss一次S2以便放出S3。",
+                "zh": "没有特别要求，只需足够的耐久扳住首领一次S2以便放出S3。",
                 "fr": "Rien de particulier, si ce n'est assez de résistance pour survivre à un S2 du boss et poser son S3.",
                 "es": "Nada especial, solo suficiente resistencia para sobrevivir a un S2 del jefe, para poder colocar su S3."
               }
@@ -837,7 +837,7 @@
                 "en": "Nothing special — she only has to survive one boss S2.",
                 "jp": "特別なものは不要 — ボスのS2を1回耐えるだけでよい。",
                 "kr": "특별한 건 없음 — 보스 S2를 한 번 버티기만 하면 됨.",
-                "zh": "没有特别要求 — 只需扳住Boss一次S2。",
+                "zh": "没有特别要求 — 只需扳住首领一次S2。",
                 "fr": "Rien de particulier — elle doit seulement survivre à un S2 du boss.",
                 "es": "Nada especial — solo tiene que sobrevivir a un S2 del jefe."
               }
@@ -870,7 +870,7 @@
             "en": "Timeline: boss S2 → {P/Stella} counter → {P/Demiurge Saeran} S3 → boss enrage → {P/Monad Iota} S2 → {P/Anarky} S3 → {P/Stella} S1",
             "jp": "進行：ボスS2 → {P/Stella}の反撃 → {P/Demiurge Saeran} S3 → ボスの狂暴化 → {P/Monad Iota} S2 → {P/Anarky} S3 → {P/Stella} S1",
             "kr": "진행: 보스 S2 → {P/Stella} 반격 → {P/Demiurge Saeran} S3 → 보스 광폭화 → {P/Monad Iota} S2 → {P/Anarky} S3 → {P/Stella} S1",
-            "zh": "流程：Boss S2 → {P/Stella}反击 → {P/Demiurge Saeran} S3 → Boss狂暴 → {P/Monad Iota} S2 → {P/Anarky} S3 → {P/Stella} S1",
+            "zh": "流程：首领 S2 → {P/Stella}反击 → {P/Demiurge Saeran} S3 → 首领狂暴 → {P/Monad Iota} S2 → {P/Anarky} S3 → {P/Stella} S1",
             "fr": "Déroulé : S2 du boss → contre de {P/Stella} → S3 de {P/Demiurge Saeran} → enrage du boss → S2 de {P/Monad Iota} → S3 d'{P/Anarky} → S1 de {P/Stella}",
             "es": "Línea de tiempo: S2 del jefe → contraataque de {P/Stella} → S3 de {P/Demiurge Saeran} → enrage del jefe → S2 de {P/Monad Iota} → S3 de {P/Anarky} → S1 de {P/Stella}"
           }

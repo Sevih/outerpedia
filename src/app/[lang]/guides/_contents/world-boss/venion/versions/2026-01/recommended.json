@@ -16,7 +16,7 @@
             "en": "Since the boss has 100% critical hit chance, place her in the leftmost position and she'll counter every time.",
             "jp": "ボスは100%会心率を持つため、最左に配置すれば毎回反撃が発動します。",
             "kr": "보스가 100% 치명타율을 가지므로 맨 왼쪽에 배치하면 매 공격마다 반격이 발동합니다.",
-            "zh": "由于Boss拥有100%暴击率，将其放在最左边每次攻击都会触发反击。",
+            "zh": "由于首领拥有100%暴击率，将其放在最左边每次攻击都会触发反击。",
             "fr": "Comme le boss a 100% de chance de coup critique, placez-la dans la position la plus à gauche et elle counter à chaque fois.",
             "es": "Como el jefe tiene 100% de Tasa CRIT, colócala en la posición más a la izquierda y contraatacará todas las veces."
           }
@@ -94,7 +94,7 @@
             "en": "Her S3 ignores 30% of boss defense.",
             "jp": "S3がボスの防御30%を無視。",
             "kr": "S3가 보스 방어력 30%를 무시.",
-            "zh": "S3无视Boss30%防御。",
+            "zh": "S3无视首领30%防御。",
             "fr": "Son S3 ignore 30% de la defense du boss.",
             "es": "Su S3 ignora el 30% de la defensa del jefe."
           }

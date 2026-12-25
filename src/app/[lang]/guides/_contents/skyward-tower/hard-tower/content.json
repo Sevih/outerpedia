@@ -196,7 +196,7 @@
       "en": "Make sure to break the boss before its Enraged state ends.",
       "jp": "ボスのEnragedが終わる前に必ずブレイクしてください。",
       "kr": "보스의 Enraged 상태가 끝나기 전에 반드시 브레이크하세요.",
-      "zh": "务必在Boss的Enraged状态结束前将其Break。",
+      "zh": "务必在首领的Enraged状态结束前将其Break。",
       "fr": "Pense à break le boss avant la fin de son Enraged.",
       "es": "Asegúrate de romper al jefe antes de que termine su estado de Furia."
     },
@@ -236,7 +236,7 @@
       "en": "Sturdy DPS option who can tank boss counterattack",
       "jp": "ボスの反撃に耐えられる耐久型DPSの選択肢",
       "kr": "보스의 반격을 버틸 수 있는 튼튼한 DPS 선택지",
-      "zh": "能承受Boss反击的高耐久DPS选择",
+      "zh": "能承受首领反击的高耐久DPS选择",
       "fr": "Option DPS résistante capable d'encaisser la contre-attaque du boss",
       "es": "Opción de DPS resistente que puede tanquear el contraataque del jefe"
     },
@@ -260,7 +260,7 @@
       "en": "Allow you to prevent boss barrier with {D/BT_SEALED}",
       "jp": "{D/BT_SEALED}でボスのシールド付与を防げる",
       "kr": "{D/BT_SEALED}(으)로 보스의 실드를 방지 가능",
-      "zh": "可用{D/BT_SEALED}阻止Boss获得护盾",
+      "zh": "可用{D/BT_SEALED}阻止首领获得护盾",
       "fr": "Permet d'empêcher le bouclier du boss avec {D/BT_SEALED}",
       "es": "Te permite evitar la barrera del jefe con {D/BT_SEALED}"
     },

@@ -3,7 +3,7 @@
     "en": "{E/Dark}-element {C/Mage} boss featured in the Dimensional Singularity rotation. Frontmost-target punisher: S1 deals 20% Max HP fixed damage if the front slot is not a {C/Defender}. Damage taken scales with the boss's own buffs (+10%/buff), while damage dealt by the boss scales with debuffs inflicted on it (+5%/debuff). Immune to {D/BT_REMOVE_BUFF} and {D/BT_ACTION_GAUGE}.",
     "jp": "次元特異点ローテーションに登場する{E/Dark}属性{C/Mage}ボス。最前列を狙うパニッシャー：最前の対象が{C/Defender}でない場合、S1で最大HPの20%固定ダメージ。ボスへのダメージは自分の強化効果1個あたり+10%、ボスのダメージは自分に付与された弱体効果1個あたり+5%増加する。{D/BT_REMOVE_BUFF}と{D/BT_ACTION_GAUGE}に免疫。",
     "kr": "차원 특이점 로테이션에 등장하는 {E/Dark} 속성 {C/Mage} 보스. 최전열 처벌형: 최전열 대상이 {C/Defender}가 아니면 S1로 최대 체력의 20% 고정 피해. 보스에게 주는 피해는 자신의 강화 효과 1개당 +10%, 보스가 주는 피해는 자신에게 부여된 약화 효과 1개당 +5% 증가합니다. {D/BT_REMOVE_BUFF}과 {D/BT_ACTION_GAUGE}에 면역.",
-    "zh": "出现在次元奇点轮换中的{E/Dark}属性{C/Mage}Boss。最前排惩罚型：若最前排目标非{C/Defender}，S1造成相当于最大生命值20%的固定伤害。对Boss造成的伤害随Boss自身强化效果（+10%/层）增加，Boss造成的伤害随自身弱化效果（+5%/层）增加。免疫{D/BT_REMOVE_BUFF}和{D/BT_ACTION_GAUGE}。",
+    "zh": "出现在次元奇点轮换中的{E/Dark}属性{C/Mage}首领。最前排惩罚型：若最前排目标非{C/Defender}，S1造成相当于最大生命值20%的固定伤害。对首领造成的伤害随首领自身强化效果（+10%/层）增加，首领造成的伤害随自身弱化效果（+5%/层）增加。免疫{D/BT_REMOVE_BUFF}和{D/BT_ACTION_GAUGE}。",
     "fr": "Boss {E/Dark} {C/Mage} présent dans la rotation de la Singularité dimensionnelle. Punisseur de la cible la plus en avant : le S1 inflige 20% des HP max en dégâts fixes si l'emplacement avant n'est pas un {C/Defender}. Les dégâts subis évoluent avec les propres buffs du Boss (+10%/buff), tandis que les dégâts infligés par le Boss évoluent avec les debuffs qui lui sont infligés (+5%/debuff). Immunisé à {D/BT_REMOVE_BUFF} et {D/BT_ACTION_GAUGE}.",
     "es": "Jefe de elemento {E/Dark} {C/Mage} presente en la rotación de la Singularidad Dimensional. Castigador del objetivo frontal: S1 inflige 20% del HP máximo de daño fijo si el puesto delantero no es un {C/Defender}. El daño recibido escala con los propios bonos del jefe (+10%/bono), mientras que el daño infligido por el jefe escala con los debuffs que se le apliquen (+5%/debuff). Inmune a {D/BT_REMOVE_BUFF} y {D/BT_ACTION_GAUGE}."
   },
@@ -15,7 +15,7 @@
           "en": "Boss damage increases for each buff and debuff she has.",
           "jp": "ボスが保有する強化効果・弱体効果1個ごとに与ダメージが増加する。",
           "kr": "보스가 보유한 강화 효과·약화 효과 1개당 주는 피해가 증가합니다.",
-          "zh": "Boss每持有1个强化效果或弱化效果，造成的伤害都会增加。",
+          "zh": "首领每持有1个强化效果或弱化效果，造成的伤害都会增加。",
           "fr": "Les dégâts du Boss augmentent pour chaque buff et debuff qu'elle porte.",
           "es": "El daño del jefe aumenta por cada bono y debuff que tenga."
         },
@@ -119,7 +119,7 @@
             "en": "Pick 3. Boss damage bonus for {E/Fire}-element allies.",
             "jp": "3体から選択。{E/Fire}属性味方のボスダメージボーナス。",
             "kr": "3명 중 선택. {E/Fire} 속성 아군의 보스 피해 보너스.",
-            "zh": "三选一。为{E/Fire}属性盟友提供Boss伤害加成。",
+            "zh": "三选一。为{E/Fire}属性盟友提供首领伤害加成。",
             "fr": "À choisir parmi 3. Bonus de dégâts au Boss pour les alliés {E/Fire}.",
             "es": "Elige 3. Bono de daño del jefe para aliados de elemento {E/Fire}."
           }
@@ -174,7 +174,7 @@
             "en": "Pick 3. Any 6★ {C/Ranger|Vanguard} works as a generic {B/BT_STAT|ST_ATK} buffer — avoid {P/Demiurge Vlada} since her priority gain reduction costs {P/Mero} counterattack triggers.",
             "jp": "3体から選択。任意の6★{C/Ranger|Vanguard}は汎用{B/BT_STAT|ST_ATK}バッファーとして機能する — ただし{P/Demiurge Vlada}は避ける（行動ゲージ獲得効率を減少させ、{P/Mero}の反撃発動機会を奪うため）。",
             "kr": "3명 중 선택. 임의의 6★ {C/Ranger|Vanguard}는 범용 {B/BT_STAT|ST_ATK} 버퍼로 사용 가능 — 단, {P/Demiurge Vlada}는 피하세요(행동 게이지 획득 효율을 감소시켜 {P/Mero}의 반격 발동 기회를 줄입니다).",
-            "zh": "三选一。任意6★{C/Ranger|Vanguard}可作为通用{B/BT_STAT|ST_ATK}增益 — 但避免选用{P/Demiurge Vlada}，她会降低Boss的行动值获取效率，从而减少{P/Mero}的反击触发机会。",
+            "zh": "三选一。任意6★{C/Ranger|Vanguard}可作为通用{B/BT_STAT|ST_ATK}增益 — 但避免选用{P/Demiurge Vlada}，她会降低首领的行动值获取效率，从而减少{P/Mero}的反击触发机会。",
             "fr": "À choisir parmi 3. N'importe quel {C/Ranger|Vanguard} 6★ fait office de buffeur générique de {B/BT_STAT|ST_ATK} — évitez {P/Demiurge Vlada} car sa réduction d'efficacité de gain de priorité coûte des déclenchements de contre-attaque à {P/Mero}.",
             "es": "Elige 3. Cualquier {C/Ranger|Vanguard} de 6★ funciona como proveedor genérico de {B/BT_STAT|ST_ATK} — evita a {P/Demiurge Vlada} ya que su reducción de ganancia de prioridad cuesta {P/Mero} activaciones de contraataque."
           }

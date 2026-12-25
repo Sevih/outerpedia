@@ -4,7 +4,7 @@
       "en": "Upon entering battle, you and the boss are instantly stacked with {D/BT_DOT_POISON}, {D/BT_DOT_BLEED}, and {D/BT_DOT_LIGHTNING}.",
       "jp": "戦闘開始時に自チームとボスの両方に{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}、{D/BT_DOT_LIGHTNING}が即座に積まれます。",
       "kr": "전투 시작 시 팀과 보스 모두에게 {D/BT_DOT_POISON}, {D/BT_DOT_BLEED}, {D/BT_DOT_LIGHTNING}이 즉시 중첩됩니다.",
-      "zh": "进入战斗时，你的队伍和BOSS都会立即叠加{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}和{D/BT_DOT_LIGHTNING}。",
+      "zh": "进入战斗时，你的队伍和首领都会立即叠加{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}和{D/BT_DOT_LIGHTNING}。",
       "fr": "Dès l'entrée en combat, vous et le Boss recevez instantanément des stacks de {D/BT_DOT_POISON}, {D/BT_DOT_BLEED} et {D/BT_DOT_LIGHTNING}.",
       "es": "Al entrar en combate, tú y el jefe recibís instantáneamente {D/BT_DOT_POISON}, {D/BT_DOT_BLEED} y {D/BT_DOT_LIGHTNING}."
     },
@@ -20,7 +20,7 @@
       "en": "Viella and Dianne's S3 completely trivializes this boss by cleansing the full duration of all debuffs.",
       "jp": "ビエラとダイアンのS3は全デバフの全持続時間をクレンズし、このボスを簡単にします。",
       "kr": "비엘라와 다이안의 S3는 모든 디버프의 전체 지속 시간을 클렌즈하여 이 보스를 간단하게 만듭니다.",
-      "zh": "比埃拉和黛安的S3可以净化所有减益的全部持续时间，使这个BOSS变得简单。",
+      "zh": "比埃拉和黛安的S3可以净化所有减益的全部持续时间，使这个首领变得简单。",
       "fr": "Le S3 de Viella et Dianne rend ce Boss complètement trivial en purifiant la totalité de la durée de tous les debuffs.",
       "es": "El S3 de Viella y Dianne vuelve este jefe completamente trivial al purificar la duración completa de todos los debuffs."
     },

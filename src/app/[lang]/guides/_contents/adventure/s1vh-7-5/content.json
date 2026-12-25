@@ -12,7 +12,7 @@
       "en": "This boss hits like a truck, so a mono {E/Light} team is recommended.",
       "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Light}の単一属性チームが推奨されます。",
       "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Light}으로만 구성된 팀을 구성하는 것이 좋습니다.",
-      "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Light}队伍。",
+      "zh": "这个首领的攻击力极强，因此建议组建纯{E/Light}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé de former une équipe entièrement composée de personnages de type {E/Light}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo compuesto exclusivamente por personajes de {E/Light}."
     },
@@ -52,7 +52,7 @@
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Light} characters. The extra {D/BT_WG_DMG} should help.",
       "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Light}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
       "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Light} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害足够但难以让BOSS力竭，不妨让{E/Light}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "zh": "如果伤害足够但难以让首领力竭，不妨让{E/Light}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
       "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Light}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
       "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Light}. El {D/BT_WG_DMG} adicional debería ayudarte."
     }
@@ -86,7 +86,7 @@
         "en": "Reliable {E/Light} debuffers: {P/Akari} reduces the boss's damage with {D/BT_STAT|ST_ATK} and {D/REDUCED_CRIT_HIT_CHANCE}, while {P/Gnosis Nella}'s main purpose here is to increase the boss's cooldowns with her {SK/Gnosis Nella|S2}. Both can prevent the boss's {B/BT_STAT|ST_DEF} with {D/BT_SEALED}.",
         "jp": "信頼性の高い{E/Light}のデバッファー：{P/Akari}は{D/BT_STAT|ST_ATK}と{D/REDUCED_CRIT_HIT_CHANCE}でボスの与ダメージを低下させ、一方、{P/Gnosis Nella}の主な役割は{SK/Gnosis Nella|S2}でボスのスキルターンを延長することだ。両者とも{D/BT_SEALED}効果でボスの{B/BT_STAT|ST_DEF}を防ぐことができる。",
         "kr": "신뢰할 수 있는 {E/Light} 디버퍼: {P/Akari}는 {D/BT_STAT|ST_ATK}와 {D/REDUCED_CRIT_HIT_CHANCE}로 보스의 데미지를 감소시키는 반면, {P/Gnosis Nella}의 주된 역할은 {SK/Gnosis Nella|S2}을 통해 보스의 쿨타임을 늘리는 것입니다. 두 캐릭터 모두 {D/BT_SEALED}로 보스의 {B/BT_STAT|ST_DEF}를 막을 수 있습니다.",
-        "zh": "可靠的{E/Light}减益角色：{P/Akari}通过{D/BT_STAT|ST_ATK}和{D/REDUCED_CRIT_HIT_CHANCE}降低BOSS的伤害，而{P/Gnosis Nella}在此处的主要作用则是利用她的{SK/Gnosis Nella|S2}延长BOSS的技能冷却时间。两者都能通过{D/BT_SEALED}阻止BOSS的{B/BT_STAT|ST_DEF}。",
+        "zh": "可靠的{E/Light}减益角色：{P/Akari}通过{D/BT_STAT|ST_ATK}和{D/REDUCED_CRIT_HIT_CHANCE}降低首领的伤害，而{P/Gnosis Nella}在此处的主要作用则是利用她的{SK/Gnosis Nella|S2}延长首领的技能冷却时间。两者都能通过{D/BT_SEALED}阻止首领的{B/BT_STAT|ST_DEF}。",
         "fr": "Des débuffeurs {E/Light} fiables : {P/Akari} réduit les dégâts infligés par le boss grâce à {D/BT_STAT|ST_ATK} et {D/REDUCED_CRIT_HIT_CHANCE}, tandis que le rôle principal de {P/Gnosis Nella} consiste ici à allonger les temps de recharge du boss grâce à sa compétence {SK/Gnosis Nella|S2}. Toutes deux peuvent empêcher la {B/BT_STAT|ST_DEF} du boss grâce à {D/BT_SEALED}.",
         "es": "Personajes de {E/Light} fiables para aplicar debuffs: {P/Akari} reduce el daño del jefe con {D/BT_STAT|ST_ATK} y {D/REDUCED_CRIT_HIT_CHANCE}, mientras que el objetivo principal de {P/Gnosis Nella} aquí es aumentar los tiempos de recarga del jefe con su habilidad {SK/Gnosis Nella|S2}. Ambas pueden impedir la {B/BT_STAT|ST_DEF} del jefe con {D/BT_SEALED}."
       }
@@ -97,7 +97,7 @@
         "en": "{E/Light} DPS options. Special mention for {P/Regina} and {P/Demiurge Lambda}, who can remove the boss's {B/BT_STAT|ST_DEF} with {D/BUFF_REMOVAL} and {D/BT_STEAL_BUFF} respectively.",
         "jp": "{E/Light}のDPS候補。特に{P/Regina}と{P/Demiurge Lambda}は、それぞれ{D/BUFF_REMOVAL}と{D/BT_STEAL_BUFF}でボスの{B/BT_STAT|ST_DEF}を解除できるため、特筆すべき存在だ。",
         "kr": "{E/Light} DPS 옵션. 특히 {P/Regina}와 {P/Demiurge Lambda}는 각각 {D/BUFF_REMOVAL}와 {D/BT_STEAL_BUFF}을 통해 보스의 {B/BT_STAT|ST_DEF}를 제거할 수 있다는 점에서 주목할 만합니다.",
-        "zh": "{E/Light}的DPS选择。特别值得一提的是{P/Regina}和{P/Demiurge Lambda}，她们分别能通过{D/BUFF_REMOVAL}和{D/BT_STEAL_BUFF}技能消除BOSS的{B/BT_STAT|ST_DEF}。",
+        "zh": "{E/Light}的DPS选择。特别值得一提的是{P/Regina}和{P/Demiurge Lambda}，她们分别能通过{D/BUFF_REMOVAL}和{D/BT_STEAL_BUFF}技能消除首领的{B/BT_STAT|ST_DEF}。",
         "fr": "Options de DPS {E/Light}. Mention spéciale à {P/Regina} et {P/Demiurge Lambda}, qui peuvent respectivement retirer la {B/BT_STAT|ST_DEF} du boss avec {D/BUFF_REMOVAL} et {D/BT_STEAL_BUFF}.",
         "es": "Opciones de DPS de {E/Light}. Mención especial para {P/Regina} y {P/Demiurge Lambda}, que pueden eliminar la {B/BT_STAT|ST_DEF} del jefe con {D/BUFF_REMOVAL} y {D/BT_STEAL_BUFF}, respectivamente."
       }

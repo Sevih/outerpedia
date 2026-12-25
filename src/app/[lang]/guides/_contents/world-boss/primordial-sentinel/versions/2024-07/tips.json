@@ -46,7 +46,7 @@
           "en": "Build CP in P1 and lock boss down using {P/Iota} & {P/Valentine}'s priority reduction.",
           "jp": "P1でCPを貯め、{P/Iota}と{P/Valentine}の行動順減少でボスをロックダウンします。",
           "kr": "P1에서 CP를 쌓고 {P/Iota}와 {P/Valentine}의 행동 순서 감소로 보스를 잠급니다.",
-          "zh": "在P1积累CP，用{P/Iota}和{P/Valentine}的行动顺序减少锁住Boss。",
+          "zh": "在P1积累CP，用{P/Iota}和{P/Valentine}的行动顺序减少锁住首领。",
           "fr": "Stockez des CP en P1 et verrouillez le boss avec la réduction de priority de {P/Iota} et {P/Valentine}.",
           "es": "Genera CP en la F1 y bloquea al jefe usando la reducción de prioridad de {P/Iota} y {P/Valentine}."
         },
@@ -62,7 +62,7 @@
           "en": "Break boss once, reduce WG to 1-2, apply Invulnerable with {P/Iota} S3/S2B2.",
           "jp": "ボスを1回ブレイクし、WGを1-2に減らし、{P/Iota}のS3/S2B2で無敵を付与します。",
           "kr": "보스를 1회 브레이크하고 WG를 1-2로 줄이고 {P/Iota}의 S3/S2B2로 무적을 부여합니다.",
-          "zh": "使Boss力竭一次，将WG降到1-2，用{P/Iota}的S3/S2B2施加无敌。",
+          "zh": "使首领力竭一次，将WG降到1-2，用{P/Iota}的S3/S2B2施加无敌。",
           "fr": "Breakez le boss une fois, réduisez la WG à 1-2, appliquez Invulnerable avec le S3/S2B2 de {P/Iota}.",
           "es": "Rompe al jefe una vez, reduce el WG a 1-2, aplica Invulnerable con S3/S2B2 de {P/Iota}."
         },
@@ -70,7 +70,7 @@
           "en": "Ensure boss is around 1.2M HP after breaking with 10 Skill Chains ready.",
           "jp": "ブレイク後、ボスのHPが約120万で、10回のチェーンスキルが準備できていることを確認してください。",
           "kr": "브레이크 후 보스 HP가 약 120만이고 10회 스킬 체인이 준비되어 있는지 확인하세요.",
-          "zh": "确保力竭后Boss生命值约120万，并准备好10次连携技能。",
+          "zh": "确保力竭后首领生命值约120万，并准备好10次连携技能。",
           "fr": "Vérifiez que le boss est autour de 1.2M HP après le break avec 10 Skill Chains prêtes.",
           "es": "Asegúrate de que el jefe tenga alrededor de 1.2M de HP tras romperlo con 10 ataques en cadena listos."
         },
@@ -78,7 +78,7 @@
           "en": "Push P1 damage over threshold to spawn P2 boss.",
           "jp": "P1のダメージを閾値以上にプッシュしてP2ボスを出現させます。",
           "kr": "P1 데미지를 임계값 이상으로 밀어 P2 보스를 소환합니다.",
-          "zh": "将P1伤害推过阈值以召唤P2 Boss。",
+          "zh": "将P1伤害推过阈值以召唤P2 首领。",
           "fr": "Poussez les dégâts de P1 au-delà du seuil pour faire spawn le boss de P2.",
           "es": "Empuja el daño de la F1 sobre el umbral para hacer aparecer al jefe de la F2."
         },
@@ -86,7 +86,7 @@
           "en": "{P/Iota} (1 HP, Swiftness) will act before P2 boss. Swap to Team 2.",
           "jp": "{P/Iota}（HP1、迅速）がP2ボスより先に行動します。チーム2に切り替えてください。",
           "kr": "{P/Iota} (HP 1, 신속)가 P2 보스보다 먼저 행동합니다. 팀 2로 교체하세요.",
-          "zh": "{P/Iota}（1HP，迅捷）会在P2 Boss之前行动。切换到队伍2。",
+          "zh": "{P/Iota}（1HP，迅捷）会在P2 首领之前行动。切换到队伍2。",
           "fr": "{P/Iota} (1 HP, Swiftness) jouera avant le boss de P2. Switchez vers la Team 2.",
           "es": "{P/Iota} (1 HP, Rapidez) actuará antes que el jefe de la F2. Cambia al Equipo 2."
         }
@@ -106,7 +106,7 @@
           "en": "P2 boss uses S2 {D/BT_DOT_LIGHTNING}, {P/Monad Eva} S2 cleanses it immediately.",
           "jp": "P2ボスはS2で{D/BT_DOT_LIGHTNING}を使用し、{P/Monad Eva}のS2で即座に解除します。",
           "kr": "P2 보스는 S2로 {D/BT_DOT_LIGHTNING}를 사용하며 {P/Monad Eva}의 S2로 즉시 해제합니다.",
-          "zh": "P2 Boss使用S2施加{D/BT_DOT_LIGHTNING}，{P/Monad Eva}的S2可以立即解除。",
+          "zh": "P2 首领使用S2施加{D/BT_DOT_LIGHTNING}，{P/Monad Eva}的S2可以立即解除。",
           "fr": "Le boss de P2 utilise un S2 {D/BT_DOT_LIGHTNING}, le S2 de {P/Monad Eva} le cleanse immédiatement.",
           "es": "El jefe de la F2 usa S2 {D/BT_DOT_LIGHTNING}, S2 de {P/Monad Eva} lo purifica de inmediato."
         },
@@ -114,7 +114,7 @@
           "en": "Cleanse = \"healer action\", which applies {D/BT_STAT|ST_SPEED} to boss.",
           "jp": "解除 = 「回復型アクション」であり、ボスに{D/BT_STAT|ST_SPEED}を付与します。",
           "kr": "해제 = \"회복형 액션\"이며 보스에게 {D/BT_STAT|ST_SPEED}를 부여합니다.",
-          "zh": "解除 = \"恢复型行动\"，会给Boss施加{D/BT_STAT|ST_SPEED}。",
+          "zh": "解除 = \"恢复型行动\"，会给首领施加{D/BT_STAT|ST_SPEED}。",
           "fr": "Cleanse = « action de healer », ce qui applique {D/BT_STAT|ST_SPEED} au boss.",
           "es": "Purificar = \"acción de sanador\", lo cual aplica {D/BT_STAT|ST_SPEED} al jefe."
         },

@@ -12,7 +12,7 @@
       "en": "This boss hits like a truck, so a mono {E/Dark} team is recommended.",
       "jp": "このボスの攻撃はトラックのように強烈なので、{E/Dark}の単一属性チームが推奨されます。",
       "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Dark}으로만 구성된 팀을 구성하는 것이 좋습니다.",
-      "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Dark}队伍。",
+      "zh": "这个首领的攻击力极强，因此建议组建纯{E/Dark}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé de former une équipe composée uniquement de {E/Dark}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda formar un equipo compuesto exclusivamente por personajes {E/Dark}."
     },
@@ -60,7 +60,7 @@
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Dark} characters. The extra {D/BT_WG_DMG} should help.",
       "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Dark}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
       "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Dark} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害足够但难以让BOSS力竭，不妨让{E/Dark}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "zh": "如果伤害足够但难以让首领力竭，不妨让{E/Dark}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
       "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Dark}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
       "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Dark}. El {D/BT_WG_DMG} adicional debería ayudarte."
     }
@@ -72,7 +72,7 @@
         "en": "The MVP of this fight: at 5 stars, she reduces the efficiency of the boss's Priority increase effects by 50%, which counters the 40% Priority the boss gains every time she is hit. Her {SK/Demiurge Vlada|S1} and her Dual Attacks also inflict {D/BT_COOL_CHARGE} on the boss's ultimate, which delays the {D/BT_DOT_CURSE} detonation of her S3.",
         "jp": "この戦いのMVP。★5では、ボスの行動ゲージUPの効率を50%DOWNさせ、攻撃を受けるたびにボスが得る40%の行動ゲージを抑える。さらに彼女の{SK/Demiurge Vlada|S1}と連携は、ボスの必殺スキルに{D/BT_COOL_CHARGE}を付与し、S3による{D/BT_DOT_CURSE}の起爆を遅らせる。",
         "kr": "이 전투의 MVP: 5성에서 보스의 행동 게이지 증가 효율을 50% 감소시켜, 보스가 피격될 때마다 얻는 40%의 행동 게이지를 억제합니다. 또한 그녀의 {SK/Demiurge Vlada|S1}과 협공은 보스의 필살기에 {D/BT_COOL_CHARGE}를 부여하여, S3의 {D/BT_DOT_CURSE} 폭발을 늦춥니다.",
-        "zh": "本场战斗的MVP：5星时，她能使BOSS的行动值提升效率降低50%，从而抑制BOSS每次受击时获得的40%行动值。她的{SK/Demiurge Vlada|S1}和夹攻还会对BOSS的必杀技施加{D/BT_COOL_CHARGE}，从而推迟其S3对{D/BT_DOT_CURSE}的引爆。",
+        "zh": "本场战斗的MVP：5星时，她能使首领的行动值提升效率降低50%，从而抑制首领每次受击时获得的40%行动值。她的{SK/Demiurge Vlada|S1}和夹攻还会对首领的必杀技施加{D/BT_COOL_CHARGE}，从而推迟其S3对{D/BT_DOT_CURSE}的引爆。",
         "fr": "La MVP de ce combat : à 5 étoiles, elle réduit de 50 % l'efficacité des effets d'augmentation de Priorité du boss, ce qui contrebalance les 40 % de Priorité que le boss gagne à chaque coup reçu. Sa {SK/Demiurge Vlada|S1} et ses ATQ doubles infligent aussi {D/BT_COOL_CHARGE} à l'ultime du boss, ce qui retarde la détonation de {D/BT_DOT_CURSE} par sa S3.",
         "es": "La MVP de este combate: con 5 estrellas, reduce en un 50 % la eficacia de los efectos de aumento de Prioridad del jefe, lo que contrarresta el 40 % de Prioridad que gana cada vez que recibe un golpe. Su {SK/Demiurge Vlada|S1} y sus Ataques Duales también infligen {D/BT_COOL_CHARGE} a la habilidad definitiva del jefe, lo que retrasa la detonación de {D/BT_DOT_CURSE} de su S3."
       }
@@ -94,7 +94,7 @@
         "en": "Another {C/Healer} option: her {SK/Demiurge Delta|S2} removes 2 debuffs from an ally, she can grant {B/INCREASED_RESILIENCE} to counter the boss's S2, and her ultimate grants {B/REVIVAL} to the whole team and {B/ETHER_BOOST} to the ally with the highest Attack.",
         "jp": "もう1つの{C/Healer}の選択肢として、彼女の{SK/Demiurge Delta|S2}は味方1人からデバフを2つ解除し、ボスのS2に対抗するために{B/INCREASED_RESILIENCE}を付与でき、さらに彼女のアルティメットはチーム全体に{B/REVIVAL}効果を与え、攻撃力が最も高い味方に{B/ETHER_BOOST}効果を付与する。",
         "kr": "또 다른 {C/Healer} 옵션: 그녀의 {SK/Demiurge Delta|S2}는 아군에게 걸린 디버프 2개를 제거하며, 보스의 S2에 대응하기 위해 {B/INCREASED_RESILIENCE}를 부여할 수 있고, 필살기는 팀 전체에 {B/REVIVAL}을, 공격력이 가장 높은 아군에게는 {B/ETHER_BOOST}를 부여합니다.",
-        "zh": "另一个{C/Healer}的选择：她的{SK/Demiurge Delta|S2}技能可为一名队友清除2个减益效果，她能提供{B/INCREASED_RESILIENCE}来对抗BOSS的S2技能，而她的必杀技可为全队提供{B/REVIVAL}，并为攻击力最高的队友提供{B/ETHER_BOOST}。",
+        "zh": "另一个{C/Healer}的选择：她的{SK/Demiurge Delta|S2}技能可为一名队友清除2个减益效果，她能提供{B/INCREASED_RESILIENCE}来对抗首领的S2技能，而她的必杀技可为全队提供{B/REVIVAL}，并为攻击力最高的队友提供{B/ETHER_BOOST}。",
         "fr": "Autre option de {C/Healer} : son {SK/Demiurge Delta|S2} supprime 2 effets négatifs d'un allié, elle peut conférer une {B/INCREASED_RESILIENCE} pour contrer la S2 du boss, et son ultime confère {B/REVIVAL} à toute l'équipe ainsi qu'un {B/ETHER_BOOST} à l'allié ayant l'Attaque la plus élevée.",
         "es": "Otra opción de {C/Healer}: su {SK/Demiurge Delta|S2} elimina 2 efectos negativos de un aliado; puede otorgar {B/INCREASED_RESILIENCE} para contrarrestar la Habilidad 2 del jefe; y su habilidad definitiva otorga {B/REVIVAL} a todo el equipo y {B/ETHER_BOOST} al aliado con mayor Ataque."
       }
@@ -116,7 +116,7 @@
         "en": "{E/Dark} {C/Defender} option: she grants {B/BARRIER} to the whole team, and her {D/BT_UNIQUE_BUFF} halves the boss's damage and shortens your debuffs, {D/CURSED} included, by 1 turn every turn.",
         "jp": "{E/Dark}・{C/Defender}の選択肢：チーム全体に{B/BARRIER}を付与し、その{D/BT_UNIQUE_BUFF}の効果により、ボスの与えるダメージを半減させ、{D/CURSED}を含むデバフの効果持続時間を毎ターン1ターンずつ短縮する。",
         "kr": "{E/Dark} {C/Defender} 옵션: 팀 전체에 {B/BARRIER}를 부여하며, 그녀의 {D/BT_UNIQUE_BUFF} 스킬은 보스의 데미지를 절반으로 줄이고, {D/CURSED}를 포함한 모든 디버프의 지속 시간을 매 턴마다 1턴씩 단축시킵니다.",
-        "zh": "{E/Dark}{C/Defender}方案：她能为全队提供{B/BARRIER}，其{D/BT_UNIQUE_BUFF}技能可使BOSS造成的伤害减半，并每回合缩短包括{D/CURSED}在内的所有减益效果持续时间1回合。",
+        "zh": "{E/Dark}{C/Defender}方案：她能为全队提供{B/BARRIER}，其{D/BT_UNIQUE_BUFF}技能可使首领造成的伤害减半，并每回合缩短包括{D/CURSED}在内的所有减益效果持续时间1回合。",
         "fr": "Option {C/Defender} {E/Dark} : elle confère {B/BARRIER} à toute l'équipe, et son {D/BT_UNIQUE_BUFF} réduit de moitié les dégâts infligés par le boss et raccourcit vos débuffs, y compris {D/CURSED}, d'un tour à chaque tour.",
         "es": "Opción {C/Defender} de {E/Dark}: otorga {B/BARRIER} a todo el equipo, y su {D/BT_UNIQUE_BUFF} reduce a la mitad el daño del jefe y acorta tus efectos negativos, incluida {D/CURSED}, en 1 turno cada turno."
       }

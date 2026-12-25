@@ -5,7 +5,7 @@
       "en": "Applies {D/BT_SEALED_RECEIVE_HEAL} to prevent boss healing.",
       "jp": "{D/BT_SEALED_RECEIVE_HEAL}を付与してボスの回復を防ぐ。",
       "kr": "{D/BT_SEALED_RECEIVE_HEAL}를 부여하여 보스의 회복을 방지.",
-      "zh": "附加{D/BT_SEALED_RECEIVE_HEAL}以阻止Boss回复。",
+      "zh": "附加{D/BT_SEALED_RECEIVE_HEAL}以阻止首领回复。",
       "fr": "Applique {D/BT_SEALED_RECEIVE_HEAL} pour empêcher le Boss de se soigner.",
       "es": "Aplica {D/BT_SEALED_RECEIVE_HEAL} para evitar la curación del jefe."
     }

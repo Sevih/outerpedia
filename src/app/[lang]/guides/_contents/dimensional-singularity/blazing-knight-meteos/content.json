@@ -3,7 +3,7 @@
     "en": "{E/Fire} {C/Striker} boss featured in the Dimensional Singularity rotation. Barrier check: takes +100% damage from targets holding {B/BT_BARRIER}. Lethal punisher: if Meteos kills an enemy (excluding counter / additional attacks), strips all buffs and deals lethal AoE — killed targets cannot be revived or resurrected. Stacks Fierce Ember on every hit taken and unleashes a counter at 5 stacks (damage scales inversely with target count). Berserk triggers every 7 enemy actions and applies {D/BT_SEALED} on all enemies for 2 turns.",
     "jp": "次元特異点ローテーションに登場する{E/Fire}属性{C/Striker}ボス。シールドチェック：{B/BT_BARRIER}を保有する対象から受けるダメージ+100%。致死的なパニッシャー：メテウスが反撃や追加攻撃以外で敵を倒すと、全体の強化効果をすべて解除し致命AoEを与える — その攻撃で倒れた対象は復活・蘇生不可。被弾ごとに「猛烈な火種」を1個獲得し、5個で全体反撃（対象が少ないほどダメージUP）。狂暴化は敵が7回行動するたびに発動し、敵全体に2ターンの間{D/BT_SEALED}を付与する。",
     "kr": "차원 특이점 로테이션에 등장하는 {E/Fire} 속성 {C/Striker} 보스. 실드 체크: {B/BT_BARRIER}을 보유한 대상에게 받는 피해 +100%. 치명 처벌형: 메테우스가 반격/추가타 외 공격으로 적을 처치하면 전체 강화 효과를 모두 해제하고 치명적인 광역 피해를 입힙니다 — 해당 공격으로 사망한 대상은 부활/소생 불가. 피격마다 '맹렬한 불씨' 1개를 획득하고 5개에서 전체 반격(대상이 적을수록 피해 증가). 광폭화는 적이 7회 행동할 때마다 발동하며 적 전체에게 2턴 동안 {D/BT_SEALED}을 부여합니다.",
-    "zh": "出现在次元奇点轮换中的{E/Fire}属性{C/Striker}Boss。护盾检定：受到持有{B/BT_BARRIER}目标的伤害+100%。致命惩罚型：若梅修斯通过反击/追击以外的攻击击杀敌人，解除全体强化效果并造成致命AoE伤害 — 因该攻击死亡的目标无法复活或苏醒。每次受击获得1个「烈火」，达到5个时对全体使用反击（目标越少伤害越高）。狂暴化由敌方每7次行动触发，对全体敌人附加2回合的{D/BT_SEALED}。",
+    "zh": "出现在次元奇点轮换中的{E/Fire}属性{C/Striker}首领。护盾检定：受到持有{B/BT_BARRIER}目标的伤害+100%。致命惩罚型：若梅修斯通过反击/追击以外的攻击击杀敌人，解除全体强化效果并造成致命AoE伤害 — 因该攻击死亡的目标无法复活或苏醒。每次受击获得1个「烈火」，达到5个时对全体使用反击（目标越少伤害越高）。狂暴化由敌方每7次行动触发，对全体敌人附加2回合的{D/BT_SEALED}。",
     "fr": "Boss {E/Fire} {C/Striker} présent dans la rotation de la Singularité dimensionnelle. Contrôle par barrière : subit +100% de dégâts de la part des cibles dotées de {B/BT_BARRIER}. Punisseur létal : si Météos tue un ennemi (hors contre-attaques / attaques additionnelles), il retire tous les buffs et inflige une AoE létale — les cibles ainsi tuées ne peuvent être ni ranimées ni ressuscitées. Empile Fierce Ember à chaque coup subi et déclenche une contre-attaque à 5 stacks (les dégâts évoluent inversement au nombre de cibles). Berserk se déclenche toutes les 7 actions ennemies et applique {D/BT_SEALED} à tous les ennemis pendant 2 tours.",
     "es": "Jefe {E/Fire} {C/Striker} presente en la rotación de Singularidad Dimensional. Chequeo de Barrera: recibe +100% de daño de objetivos con {B/BT_BARRIER}. Castigo letal: si Meteos mata a un enemigo (excluyendo contraataques / ataques adicionales), elimina todos los bonos y hace un AoE letal — los objetivos muertos no pueden ser revividos ni resucitados. Acumula Fierce Ember en cada golpe recibido y desata un contraataque a 5 pilas (el daño escala de forma inversa con el número de objetivos). El Berserk se activa cada 7 acciones enemigas y aplica {D/BT_SEALED} en todos los enemigos durante 2 turnos."
   },
@@ -15,7 +15,7 @@
           "en": "Boss takes +100% damage from targets holding {B/BT_BARRIER} — keep the whole team barriered at all times.",
           "jp": "ボスは{B/BT_BARRIER}を保有する対象から受けるダメージ+100% — チーム全員に常にシールドを維持する。",
           "kr": "보스는 {B/BT_BARRIER}을 보유한 대상에게 받는 피해 +100% — 팀 전원에게 항상 실드를 유지하세요.",
-          "zh": "Boss受到持有{B/BT_BARRIER}目标的伤害+100% — 始终保持全队拥有护盾。",
+          "zh": "首领受到持有{B/BT_BARRIER}目标的伤害+100% — 始终保持全队拥有护盾。",
           "fr": "Le Boss subit +100% de dégâts de la part des cibles dotées de {B/BT_BARRIER} — gardez toute l'équipe sous barrière en permanence.",
           "es": "El jefe recibe +100% de daño de objetivos con {B/BT_BARRIER} — mantén a todo el equipo con barrera en todo momento."
         },
@@ -81,7 +81,7 @@
           "en": "{P/Poolside Trickster Regina} reduces the boss's resource to stall its counters; {P/Monad Eva} and {P/Primine} provide dual attacks, healing, {B/BT_REVIVAL} and {B/BT_BARRIER} + {B/BT_IMMUNE}. Round it out with one {E/Water} DPS, or {P/Mystic Sage Ame} to cut Regina's cooldown.",
           "jp": "{P/Poolside Trickster Regina}でボスの固有資源を減らして反撃を遅らせる。{P/Monad Eva}と{P/Primine}は連携・回復・{B/BT_REVIVAL}・{B/BT_BARRIER}+{B/BT_IMMUNE}を提供。残り1枠は{E/Water}DPS、または{P/Mystic Sage Ame}（レジーナのスキルターン短縮）。",
           "kr": "{P/Poolside Trickster Regina}으로 보스의 고유 자원을 줄여 반격을 지연시킵니다. {P/Monad Eva}와 {P/Primine}은 협공·회복·{B/BT_REVIVAL}·{B/BT_BARRIER}+{B/BT_IMMUNE}을 제공합니다. 남은 1자리는 {E/Water} 딜러 또는 {P/Mystic Sage Ame}(레지나 쿨타임 단축)로 채우세요.",
-          "zh": "{P/Poolside Trickster Regina}削减Boss的固有资源以拖延其反击；{P/Monad Eva}与{P/Primine}提供夹攻、治疗、{B/BT_REVIVAL}及{B/BT_BARRIER}+{B/BT_IMMUNE}。最后一格用一名{E/Water}输出，或{P/Mystic Sage Ame}（缩短蕾吉纳冷却）。",
+          "zh": "{P/Poolside Trickster Regina}削减首领的固有资源以拖延其反击；{P/Monad Eva}与{P/Primine}提供夹攻、治疗、{B/BT_REVIVAL}及{B/BT_BARRIER}+{B/BT_IMMUNE}。最后一格用一名{E/Water}输出，或{P/Mystic Sage Ame}（缩短蕾吉纳冷却）。",
           "fr": "{P/Poolside Trickster Regina} réduit la ressource du Boss pour retarder ses contre-attaques ; {P/Monad Eva} et {P/Primine} apportent attaques doubles, soins, {B/BT_REVIVAL} et {B/BT_BARRIER} + {B/BT_IMMUNE}. Complétez avec un DPS {E/Water}, ou {P/Mystic Sage Ame} pour réduire le cooldown de Regina.",
           "es": "{P/Poolside Trickster Regina} reduce el recurso del jefe para retrasar sus contraataques; {P/Monad Eva} y {P/Primine} aportan ataques duales, curación, {B/BT_REVIVAL} y {B/BT_BARRIER} + {B/BT_IMMUNE}. Completa el equipo con un DPS de {E/Water}, o {P/Mystic Sage Ame} para reducir el cooldown de Regina."
         }
@@ -123,7 +123,7 @@
           "en": "Pick 3 sacrifice supports and let them die on Meteos' first attack — they hand off one-time {S/ATK}, crit and boss-damage buffs.",
           "jp": "犠牲サポートを3体選び、メテウスの最初の攻撃で倒れさせる — 1回限りの{S/ATK}・会心・ボスダメージバフを渡す。",
           "kr": "희생 서포터를 3명 선택해 메테우스의 첫 공격에 사망시키세요 — 일회성 {S/ATK}, 치명, 보스 피해 버프를 넘깁니다.",
-          "zh": "选择3名牺牲型辅助，让他们在梅修斯的首次攻击中阵亡 — 传递一次性的{S/ATK}、暴击与Boss伤害增益。",
+          "zh": "选择3名牺牲型辅助，让他们在梅修斯的首次攻击中阵亡 — 传递一次性的{S/ATK}、暴击与首领伤害增益。",
           "fr": "Prenez 3 supports sacrificiels et laissez-les mourir sur la première attaque de Météos — ils transmettent des buffs ponctuels d'{S/ATK}, de critique et de dégâts au Boss.",
           "es": "Elige 3 soportes de sacrificio y deja que mueran con el primer ataque de Meteos — entregan de una sola vez buffs de {S/ATK}, crítico y daño a jefe."
         }
@@ -151,7 +151,7 @@
             "en": "{D/BT_EXTEND_DEBUFF} to extend the team's DoTs on the boss.",
             "jp": "{D/BT_EXTEND_DEBUFF}でチームのDoTを延長する。",
             "kr": "{D/BT_EXTEND_DEBUFF}으로 팀의 DoT를 연장합니다.",
-            "zh": "以{D/BT_EXTEND_DEBUFF}延长全队对Boss的DoT。",
+            "zh": "以{D/BT_EXTEND_DEBUFF}延长全队对首领的DoT。",
             "fr": "{D/BT_EXTEND_DEBUFF} pour prolonger les DoTs de l'équipe sur le Boss.",
             "es": "{D/BT_EXTEND_DEBUFF} para extender los DoT del equipo sobre el jefe."
           }
@@ -200,7 +200,7 @@
             "en": "Resource Reduction to stall the boss's counterattacks.",
             "jp": "ボスの固有資源を減らして反撃を遅らせる。",
             "kr": "보스의 고유 자원을 줄여 반격을 지연시킵니다.",
-            "zh": "削减Boss的固有资源以拖延其反击。",
+            "zh": "削减首领的固有资源以拖延其反击。",
             "fr": "Réduction de ressource pour retarder les contre-attaques du Boss.",
             "es": "Reducción de Recurso para retrasar los contraataques del jefe."
           }
@@ -271,7 +271,7 @@
             "en": "EE increases damage to bosses. Stacks DEF down, ATK up and damage bonus — do not give her an immortality buff.",
             "jp": "EEでボスへのダメージが増加。防御力減少・攻撃力増加・ダメージボーナスを積み上げる — 不死/無敵バフは付与しない。",
             "kr": "EE로 보스에게 주는 피해 증가. 방어력 감소·공격력 증가·피해 보너스를 누적 — 불사/무적 버프를 부여하지 마세요.",
-            "zh": "EE提升对Boss的伤害。叠加防御降低、攻击提升与伤害加成 — 不要给她附加不死/无敌效果。",
+            "zh": "EE提升对首领的伤害。叠加防御降低、攻击提升与伤害加成 — 不要给她附加不死/无敌效果。",
             "fr": "L'EE augmente les dégâts aux Boss. Empile réduction de DEF, gain d'ATK et bonus de dégâts — ne lui donnez pas de buff d'immortalité.",
             "es": "EE aumenta el daño a jefes. Acumula reducción de DEF, aumento de ATQ y bono de daño — no le des un buff de inmortalidad."
           }
@@ -293,7 +293,7 @@
             "en": "Boss damage bonus for {E/Fire}-element allies.",
             "jp": "{E/Fire}属性味方のボスダメージボーナス。",
             "kr": "{E/Fire} 속성 아군의 보스 피해 보너스.",
-            "zh": "为{E/Fire}属性盟友提供Boss伤害加成。",
+            "zh": "为{E/Fire}属性盟友提供首领伤害加成。",
             "fr": "Bonus de dégâts au Boss pour les alliés {E/Fire}.",
             "es": "Bono de daño a jefe para aliados del elemento {E/Fire}."
           }
@@ -331,7 +331,7 @@
             "en": "EE increases damage to bosses. Stacks DEF down and transcend buffs (5★ ATK, 6★ damage increase).",
             "jp": "EEでボスへのダメージが増加。防御力減少と超越バフ（5★で攻撃力、6★でダメージ増加）を積み上げる。",
             "kr": "EE로 보스에게 주는 피해 증가. 방어력 감소와 초월 버프(5★ 공격력, 6★ 피해 증가)를 누적합니다.",
-            "zh": "EE提升对Boss的伤害。叠加防御降低与超越增益（5★攻击力，6★伤害提升）。",
+            "zh": "EE提升对首领的伤害。叠加防御降低与超越增益（5★攻击力，6★伤害提升）。",
             "fr": "L'EE augmente les dégâts aux Boss. Empile réduction de DEF et buffs de transcendance (5★ ATK, 6★ hausse de dégâts).",
             "es": "EE aumenta el daño a jefes. Acumula reducción de DEF y buffs de trascendencia (5★ ATQ, 6★ aumento de daño)."
           }
@@ -420,7 +420,7 @@
             "en": "Boss damage bonus for {E/fire} element",
             "jp": "「{E/fire}」要素のボスへのダメージボーナス",
             "kr": "{E/fire} 원소의 보스 데미지 보너스",
-            "zh": "{E/fire}元素的BOSS伤害加成",
+            "zh": "{E/fire}元素的首领伤害加成",
             "fr": "Bonus de dégâts contre les boss pour l'élément «{E/fire} »",
             "es": "Bono de daño a jefe para el elemento {E/fire}"
           }

@@ -167,7 +167,7 @@
             "en": "{B/BT_ACTION_GAUGE}, {B/BT_EXTEND_BUFF} and {B/BT_STAT|ST_COUNTER_RATE} (be sure to apply the last one AFTER the boss's S2).",
             "jp": "{B/BT_ACTION_GAUGE}、{B/BT_EXTEND_BUFF}、{B/BT_STAT|ST_COUNTER_RATE}（最後のバフはボスのS2の後に付与すること）。",
             "kr": "{B/BT_ACTION_GAUGE}, {B/BT_EXTEND_BUFF}, {B/BT_STAT|ST_COUNTER_RATE} (마지막 버프는 보스의 S2 이후에 적용할 것).",
-            "zh": "{B/BT_ACTION_GAUGE}、{B/BT_EXTEND_BUFF}和{B/BT_STAT|ST_COUNTER_RATE}（确保在Boss的S2之后施加最后一个）。",
+            "zh": "{B/BT_ACTION_GAUGE}、{B/BT_EXTEND_BUFF}和{B/BT_STAT|ST_COUNTER_RATE}（确保在首领的S2之后施加最后一个）。",
             "fr": "{B/BT_ACTION_GAUGE}, {B/BT_EXTEND_BUFF} et {B/BT_STAT|ST_COUNTER_RATE} (assurez-vous d'appliquer le dernier APRÈS le S2 du boss).",
             "es": "{B/BT_ACTION_GAUGE}, {B/BT_EXTEND_BUFF} y {B/BT_STAT|ST_COUNTER_RATE} (asegúrate de aplicar el último DESPUÉS del S2 del jefe)."
           }

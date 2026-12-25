@@ -16,7 +16,7 @@
       "en": "{D/BT_REMOVE_BUFF} or {D/BT_REDISTRIBUTE_BUFF} to remove the boss's {B/BT_BARRIER}.",
       "jp": "{D/BT_REMOVE_BUFF} または、{D/BT_REDISTRIBUTE_BUFF} を実行して、ボスの「{B/BT_BARRIER}」を解除します。",
       "kr": "{D/BT_REMOVE_BUFF} 또는 {D/BT_REDISTRIBUTE_BUFF}를 통해 보스의 ‘{B/BT_BARRIER}’을 제거할 수 있습니다.",
-      "zh": "{D/BT_REMOVE_BUFF} 或者使用{D/BT_REDISTRIBUTE_BUFF}来移除BOSS的{B/BT_BARRIER}。",
+      "zh": "{D/BT_REMOVE_BUFF} 或者使用{D/BT_REDISTRIBUTE_BUFF}来移除首领的{B/BT_BARRIER}。",
       "fr": "{D/BT_REMOVE_BUFF} ou {D/BT_REDISTRIBUTE_BUFF} pour supprimer l'{B/BT_BARRIER} du boss.",
       "es": "{D/BT_REMOVE_BUFF} o {D/BT_REDISTRIBUTE_BUFF} para eliminar el «{B/BT_BARRIER}» del jefe."
     }

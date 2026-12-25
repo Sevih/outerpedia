@@ -12,7 +12,7 @@
       "en": "The boss is vulnerable to Irregular Hunters (like {P/Caren} and {P/Rey}).",
       "jp": "ボスはイレギュラーハンター（{P/Caren}や{P/Rey}など）に弱いです。",
       "kr": "보스는 이레귤러 헌터({P/Caren}, {P/Rey} 등)에 취약합니다.",
-      "zh": "Boss在异型怪猎人前更脆弱（如{P/Caren}和{P/Rey}）。",
+      "zh": "首领在异型怪猎人前更脆弱（如{P/Caren}和{P/Rey}）。",
       "fr": "Le Boss est vulnérable aux Irregular Hunters (comme {P/Caren} et {P/Rey}).",
       "es": "El jefe es vulnerable a Irregular Hunters (como {P/Caren} y {P/Rey})."
     },
@@ -54,7 +54,7 @@
         "en": "{E/Dark} and can {D/BT_GOLDEN_CURSE} the boss.",
         "jp": "{E/Dark}属性で、ボスに{D/BT_GOLDEN_CURSE}を付与可能。",
         "kr": "{E/Dark} 속성이며 보스에게 {D/BT_GOLDEN_CURSE}를 부여 가능.",
-        "zh": "{E/Dark}属性，可以对Boss施加{D/BT_GOLDEN_CURSE}。",
+        "zh": "{E/Dark}属性，可以对首领施加{D/BT_GOLDEN_CURSE}。",
         "fr": "{E/Dark} et peut appliquer {D/BT_GOLDEN_CURSE} au Boss.",
         "es": "{E/Dark} y puede {D/BT_GOLDEN_CURSE} al jefe."
       }

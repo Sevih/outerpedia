@@ -4,7 +4,7 @@
       "en": "Boss gains {B/BT_BARRIER} on S1 - use {D/BT_REMOVE_BUFF} to remove it.",
       "jp": "S1でボスが「{B/BT_BARRIER}」を獲得します。これを解除するには「{D/BT_REMOVE_BUFF}」を使用してください。",
       "kr": "S1에서 보스가 ‘{B/BT_BARRIER}’ 효과를 얻습니다. ‘{D/BT_REMOVE_BUFF}’을 사용하여 이 효과를 제거하세요.",
-      "zh": "首季（S1）中，BOSS获得“{B/BT_BARRIER}”效果——请使用{D/BT_REMOVE_BUFF}将其移除。",
+      "zh": "首季（S1）中，首领获得“{B/BT_BARRIER}”效果——请使用{D/BT_REMOVE_BUFF}将其移除。",
       "fr": "Le boss acquiert l'{B/BT_BARRIER}e sur S1 : utilisez « {D/BT_REMOVE_BUFF} » pour la supprimer.",
       "es": "El jefe adquiere la habilidad «{B/BT_BARRIER}» en la temporada 1; utiliza «{D/BT_REMOVE_BUFF}» para eliminarla."
     },
@@ -28,7 +28,7 @@
       "en": "Non-attack skills deal 10,000 fixed damage to the boss twice.",
       "jp": "非攻撃スキルは、ボスに10,000の固定ダメージを2回与える。",
       "kr": "비공격 스킬은 보스에게 10,000의 고정 피해를 두 번 입힙니다.",
-      "zh": "非攻击技能对BOSS造成两次10,000点固定伤害。",
+      "zh": "非攻击技能对首领造成两次10,000点固定伤害。",
       "fr": "Les compétences non offensives infligent deux fois 10 000 points de dégâts fixes au boss.",
       "es": "Las habilidades que no son de ataque infligen 10 000 de daño fijo al jefe en dos ocasiones."
     }

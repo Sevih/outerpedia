@@ -20,7 +20,7 @@
       "en": "Using non-attack skills gives boss {D/BT_STAT|ST_CRITICAL_RATE_IR}. Do not use characters with non-attack skills.",
       "jp": "非攻撃スキルを使用するとボスに{D/BT_STAT|ST_CRITICAL_RATE_IR}が付与されます。非攻撃スキル持ちのキャラクターは使用しないでください。",
       "kr": "비공격 스킬 사용 시 보스에게 {D/BT_STAT|ST_CRITICAL_RATE_IR}이 부여됩니다. 비공격 스킬을 가진 캐릭터는 사용하지 마세요.",
-      "zh": "使用非攻击技能会给BOSS提供{D/BT_STAT|ST_CRITICAL_RATE_IR}。不要使用拥有非攻击技能的角色。",
+      "zh": "使用非攻击技能会给首领提供{D/BT_STAT|ST_CRITICAL_RATE_IR}。不要使用拥有非攻击技能的角色。",
       "fr": "Utiliser des compétences hors-attaque donne au Boss {D/BT_STAT|ST_CRITICAL_RATE_IR}. N'utilisez pas de personnages possédant des compétences hors-attaque.",
       "es": "Usar skills que no sean de ataque le da al jefe {D/BT_STAT|ST_CRITICAL_RATE_IR}. No uses personajes con skills que no sean de ataque."
     },
@@ -36,7 +36,7 @@
       "en": "Boss extends party debuffs by 1 turn each round. Plan your cleanses accordingly.",
       "jp": "ボスは毎ラウンド、パーティのデバフを1ターン延長します。クレンズを計画的に行いましょう。",
       "kr": "보스는 매 라운드 파티의 디버프를 1턴 연장합니다. 클렌즈를 계획적으로 사용하세요.",
-      "zh": "BOSS每回合将队伍的减益延长1回合。合理规划净化时机。",
+      "zh": "首领每回合将队伍的减益延长1回合。合理规划净化时机。",
       "fr": "Le Boss prolonge les debuffs de l'équipe d'1 tour à chaque round. Planifiez vos purifications en conséquence.",
       "es": "El jefe extiende los debuffs del equipo 1 turno cada ronda. Planifica tus purificaciones en consecuencia."
     },
@@ -44,7 +44,7 @@
       "en": "Boss buffs can be reversed by Kuro into long-duration debuffs.",
       "jp": "ボスのバフはクロによって長時間のデバフに変換できます。",
       "kr": "보스의 버프는 쿠로를 통해 장시간 디버프로 변환할 수 있습니다.",
-      "zh": "BOSS的增益可以被小黑转化为长时间减益。",
+      "zh": "首领的增益可以被小黑转化为长时间减益。",
       "fr": "Les buffs du Boss peuvent être convertis par Kuro en debuffs de longue durée.",
       "es": "Los buffs del jefe pueden ser revertidos por Kuro en debuffs de larga duración."
     },

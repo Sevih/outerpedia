@@ -85,7 +85,7 @@
             "en": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 musn't exceed 50K damage (you don't want the boss to strike you with his enrage move)",
             "jp": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2のダメージは5万を超えてはいけません（ボスの狂暴化攻撃を受けたくない）",
             "kr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2의 데미지가 5만을 초과하면 안 됩니다 (보스의 광폭화 공격을 받고 싶지 않음)",
-            "zh": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2的伤害不能超过5万（你不想让Boss使用狂暴技能）",
+            "zh": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2的伤害不能超过5万（你不想让首领使用狂暴技能）",
             "fr": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 ne doivent pas dépasser 50K de dégâts (vous ne voulez pas que le Boss vous frappe avec sa compétence d'enrage)",
             "es": "{P/Maxwell} S1 + {P/Laine} S3 + {P/Skadi} S2 no deben superar los 50K de daño (no quieres que el jefe te golpee con su movimiento de enrage)"
           }
@@ -140,7 +140,7 @@
               "en": "{P/Alice} : Use S2 once to speed down the boss then use Skill Chain on the other break",
               "jp": "{P/Alice} : S2を一度使ってボスのスピードを下げ、他のブレイク時にチェーンスキル",
               "kr": "{P/Alice} : S2를 한 번 사용해 보스 속도를 낮추고 다른 브레이크 시 스킬 체인",
-              "zh": "{P/Alice} : 使用一次S2降低Boss速度，然后在其他力竭时使用连携技能",
+              "zh": "{P/Alice} : 使用一次S2降低首领速度，然后在其他力竭时使用连携技能",
               "fr": "{P/Alice} : utilisez S2 une fois pour ralentir le Boss puis utilisez la Skill Chain sur l'autre break",
               "es": "{P/Alice}: Usa S2 una vez para reducir la velocidad del jefe, luego usa Skill Chain en la otra ruptura"
             }

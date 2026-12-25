@@ -12,7 +12,7 @@
       "en": "This boss hits like a truck, so a mono {E/Water} team is recommended.",
       "jp": "このボスの攻撃はトラックに轢かれたような衝撃なので、{E/Water}の単一属性チームが推奨されます。",
       "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Water}으로만 구성된 팀을 구성하는 것이 좋습니다.",
-      "zh": "这个BOSS的攻击力极强，因此建议组建纯{E/Water}队伍。",
+      "zh": "这个首领的攻击力极强，因此建议组建纯{E/Water}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Water}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo solo de {E/Water}."
     },
@@ -28,7 +28,7 @@
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help.",
       "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Water}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
       "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Water} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害足够但难以让BOSS力竭，不妨让{E/Water}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
+      "zh": "如果伤害足够但难以让首领力竭，不妨让{E/Water}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
       "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Water}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
       "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Water}. El {D/BT_WG_DMG} adicional debería ayudarte."
     },
@@ -36,7 +36,7 @@
       "en": "Having a {E/Water} {C/Defender} as frontline will prevent the boss from {B/BT_COOL_CHARGE} its ult.",
       "jp": "{E/Water}の{C/Defender}を最前列に置けば、ボスが自身の必殺スキルに{B/BT_COOL_CHARGE}を得るのを防げる。",
       "kr": "{E/Water} {C/Defender}를 최전방에 배치하면 보스가 필살기에 {B/BT_COOL_CHARGE}를 얻지 못합니다.",
-      "zh": "让{E/Water}{C/Defender}站在最前排，可以防止BOSS为自己的必杀技获得{B/BT_COOL_CHARGE}。",
+      "zh": "让{E/Water}{C/Defender}站在最前排，可以防止首领为自己的必杀技获得{B/BT_COOL_CHARGE}。",
       "fr": "Placer un {C/Defender} {E/Water} en première ligne empêche le boss d'obtenir une {B/BT_COOL_CHARGE} sur son ultime.",
       "es": "Tener un {C/Defender} de {E/Water} en primera línea impide que el jefe obtenga {B/BT_COOL_CHARGE} en su habilidad definitiva."
     }
@@ -65,7 +65,7 @@
         "en": "{E/Water} {C/Defender} options. {P/Aisla} is recommended because she reduces the boss's {S/PEN} with {EE/Aisla}, deals {D/FIXED_DAMAGE} on Skill Chains and Dual Attacks and provides a team-wide {B/COUNTERATTACK} buff.",
         "jp": "{E/Water}の{C/Defender}の選択肢。{P/Aisla}がおすすめ：{EE/Aisla}でボスの{S/PEN}を下げ、チェーンスキルと連携で{D/FIXED_DAMAGE}を与え、チーム全体に{B/COUNTERATTACK}を付与する。",
         "kr": "{E/Water} {C/Defender} 선택지. {P/Aisla}를 추천합니다: {EE/Aisla}로 보스의 {S/PEN}을 낮추고, 스킬 체인과 협공으로 {D/FIXED_DAMAGE}를 입히며, 팀 전체에 {B/COUNTERATTACK}을 부여합니다.",
-        "zh": "{E/Water}{C/Defender}的选择。推荐{P/Aisla}：她能通过{EE/Aisla}降低BOSS的{S/PEN}，在连携技能和夹攻中造成{D/FIXED_DAMAGE}，并为全队提供{B/COUNTERATTACK}。",
+        "zh": "{E/Water}{C/Defender}的选择。推荐{P/Aisla}：她能通过{EE/Aisla}降低首领的{S/PEN}，在连携技能和夹攻中造成{D/FIXED_DAMAGE}，并为全队提供{B/COUNTERATTACK}。",
         "fr": "Options de {C/Defender} {E/Water}. {P/Aisla} est recommandée : elle réduit la {S/PEN} du boss grâce à {EE/Aisla}, inflige des {D/FIXED_DAMAGE} lors des chaînes de compétences et des ATQ doubles, et confère {B/COUNTERATTACK} à toute l'équipe.",
         "es": "Opciones de {C/Defender} de {E/Water}. Se recomienda {P/Aisla}, ya que reduce la {S/PEN} del jefe con {EE/Aisla}, inflige {D/FIXED_DAMAGE} en las Cadenas de Habilidades y los Ataques Duales, y otorga {B/COUNTERATTACK} a todo el equipo."
       }
@@ -87,7 +87,7 @@
         "en": "{E/Water} support. Thanks to her {SK/Tamara|S3}, she can inflict {D/BT_COOL_CHARGE} and reduce the number of times the boss uses its ultimate.",
         "jp": "{E/Water}のサポーター。{SK/Tamara|S3}でボスに{D/BT_COOL_CHARGE}を付与し、ボスが必殺スキルを使う回数を減らせる。",
         "kr": "{E/Water} 서포터. {SK/Tamara|S3}로 보스에게 {D/BT_COOL_CHARGE}를 부여하여, 보스가 필살기를 사용하는 횟수를 줄일 수 있습니다.",
-        "zh": "{E/Water}辅助。她的{SK/Tamara|S3}可对BOSS施加{D/BT_COOL_CHARGE}，减少BOSS使用必杀技的次数。",
+        "zh": "{E/Water}辅助。她的{SK/Tamara|S3}可对首领施加{D/BT_COOL_CHARGE}，减少首领使用必杀技的次数。",
         "fr": "Soutien {E/Water}. Grâce à sa compétence {SK/Tamara|S3}, elle peut infliger {D/BT_COOL_CHARGE} et réduire le nombre de fois où le boss utilise son ultime.",
         "es": "Apoyo de {E/Water}. Gracias a su habilidad {SK/Tamara|S3}, puede infligir {D/BT_COOL_CHARGE} y reducir el número de veces que el jefe utiliza su habilidad definitiva."
       }

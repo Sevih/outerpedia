@@ -67,7 +67,7 @@
         "en": "Other {D/BT_DOT_CURSE} options. {P/Drakhan} is {E/Light}, ignores Resilience and hits harder for each debuff on the boss.",
         "jp": "その他の{D/BT_DOT_CURSE}役。{P/Drakhan}は{E/Light}属性で、効果抵抗を無視し、ボスの弱体効果が多いほど与ダメージが上がります。",
         "kr": "그 외 {D/BT_DOT_CURSE} 옵션. {P/Drakhan}은 {E/Light} 속성이며 효과 저항을 무시하고, 보스의 약화 효과가 많을수록 피해가 증가합니다.",
-        "zh": "其他{D/BT_DOT_CURSE}选择。{P/Drakhan}为{E/Light}属性，无视效果抵抗，Boss的减益越多伤害越高。",
+        "zh": "其他{D/BT_DOT_CURSE}选择。{P/Drakhan}为{E/Light}属性，无视效果抵抗，首领的减益越多伤害越高。",
         "fr": "Autres options pour {D/BT_DOT_CURSE}. {P/Drakhan} est {E/Light}, ignore la Résilience et frappe plus fort pour chaque debuff sur le Boss.",
         "es": "Otras opciones de {D/BT_DOT_CURSE}. {P/Drakhan} es {E/Light}, ignora la Resiliencia y golpea más fuerte por cada debuff del jefe."
       }
@@ -111,7 +111,7 @@
         "en": "{E/Light} heroes who inflict {D/BT_SEALED}: a debuff on the boss that also blocks the Critical Hit Chance buff from her S3. {P/Gnosis Nella}'s is irremovable.",
         "jp": "{D/BT_SEALED}を付与できる{E/Light}ヒーロー。弱体効果の維持に加え、ボスのS3による会心率UPも防ぎます。{P/Gnosis Nella}のものは解除不可です。",
         "kr": "{D/BT_SEALED}를 부여하는 {E/Light} 영웅. 약화 효과를 유지하면서 보스의 S3 치명 확률 증가도 막습니다. {P/Gnosis Nella}의 효과는 해제 불가입니다.",
-        "zh": "能施加{D/BT_SEALED}的{E/Light}英雄：既是Boss身上的减益，又能阻止她的S3提高暴击率。{P/Gnosis Nella}施加的无法解除。",
+        "zh": "能施加{D/BT_SEALED}的{E/Light}英雄：既是首领身上的减益，又能阻止她的S3提高暴击率。{P/Gnosis Nella}施加的无法解除。",
         "fr": "Héros {E/Light} qui infligent {D/BT_SEALED} : un debuff sur le Boss, qui bloque aussi le buff de chances critiques de son S3. Celui de {P/Gnosis Nella} est impossible à retirer.",
         "es": "Héroes {E/Light} que infligen {D/BT_SEALED}: un debuff en el jefe que además bloquea el buff de probabilidad crítica de su S3. El de {P/Gnosis Nella} no se puede eliminar."
       }

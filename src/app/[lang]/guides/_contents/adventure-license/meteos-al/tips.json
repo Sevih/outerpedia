@@ -12,7 +12,7 @@
       "en": "Boss deals reduced damage to targets with {B/BT_BARRIER}.",
       "jp": "ボスは{B/BT_BARRIER}を持つターゲットへのダメージが減少します。",
       "kr": "보스는 {B/BT_BARRIER}를 가진 대상에게 감소된 데미지를 입힙니다.",
-      "zh": "Boss对拥有{B/BT_BARRIER}的目标造成减少的伤害。",
+      "zh": "首领对拥有{B/BT_BARRIER}的目标造成减少的伤害。",
       "fr": "Le Boss inflige des dégâts réduits aux cibles dotées de {B/BT_BARRIER}.",
       "es": "El jefe inflige daño reducido a objetivos con {B/BT_BARRIER}."
     },

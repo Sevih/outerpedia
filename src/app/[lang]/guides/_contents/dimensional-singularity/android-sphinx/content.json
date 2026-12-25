@@ -3,7 +3,7 @@
     "en": "{E/Water} {C/Striker} boss featured in the Dimensional Singularity rotation. Poison check: ignores 30% Defense while not {D/BT_DOT_POISON}, and takes +100% damage when {D/BT_DOT_POISON}. Self-extends its own buffs via S1 and hoards {B/BT_INVINCIBLE} on its Ultimate. Immune to {D/BT_REMOVE_BUFF} — counter buff hoarding with {D/BT_SEALED} to tick down durations. Berserk triggers every 7 enemy actions and applies Crit Damage Reduction on all enemies.",
     "jp": "次元特異点ローテーションに登場する{E/Water}属性{C/Striker}ボス。中毒チェック：{D/BT_DOT_POISON}を保有しない場合、防御力を30%無視。{D/BT_DOT_POISON}保有時は受けるダメージ+100%。S1で自分の強化効果を延長し、必殺スキルで{B/BT_INVINCIBLE}を抱える。{D/BT_REMOVE_BUFF}に免疫 — {D/BT_SEALED}でバフを徐々に剥がす。狂暴化は敵が7回行動するたびに発動し、敵全体に会心ダメージ減少を付与する。",
     "kr": "차원 특이점 로테이션에 등장하는 {E/Water} 속성 {C/Striker} 보스. 중독 체크: {D/BT_DOT_POISON}을 보유하지 않으면 방어력 30% 무시, {D/BT_DOT_POISON} 보유 시 받는 피해 +100%. S1으로 자신의 강화 효과를 연장하고 필살기로 {B/BT_INVINCIBLE}을 유지합니다. {D/BT_REMOVE_BUFF}에 면역 — {D/BT_SEALED}로 버프 지속시간을 점차 깎아내세요. 광폭화는 적이 7회 행동할 때마다 발동하며 적 전체에게 치명 피해 감소를 부여합니다.",
-    "zh": "出现在次元奇点轮换中的{E/Water}属性{C/Striker}Boss。中毒检定：未持有{D/BT_DOT_POISON}时无视30%防御力，持有{D/BT_DOT_POISON}时受到伤害+100%。S1自我延长强化效果持续时间，必杀技维持{B/BT_INVINCIBLE}。免疫{D/BT_REMOVE_BUFF} — 使用{D/BT_SEALED}逐回合削减Boss强化效果。狂暴化由敌方每7次行动触发，对全体敌人附加暴击伤害减少效果。",
+    "zh": "出现在次元奇点轮换中的{E/Water}属性{C/Striker}首领。中毒检定：未持有{D/BT_DOT_POISON}时无视30%防御力，持有{D/BT_DOT_POISON}时受到伤害+100%。S1自我延长强化效果持续时间，必杀技维持{B/BT_INVINCIBLE}。免疫{D/BT_REMOVE_BUFF} — 使用{D/BT_SEALED}逐回合削减首领强化效果。狂暴化由敌方每7次行动触发，对全体敌人附加暴击伤害减少效果。",
     "fr": "Boss {E/Water} {C/Striker} présent dans la rotation de la Singularité dimensionnelle. Contrôle par poison : ignore 30% de la Défense tant qu'il n'a pas {D/BT_DOT_POISON}, et subit +100% de dégâts lorsqu'il est affecté par {D/BT_DOT_POISON}. Prolonge lui-même ses propres buffs via S1 et accumule {B/BT_INVINCIBLE} avec son Ultime. Immunisé à {D/BT_REMOVE_BUFF} — contrez l'accumulation de buffs avec {D/BT_SEALED} pour faire défiler les durées. Berserk se déclenche toutes les 7 actions ennemies et applique une Réduction de Dégâts Critiques à tous les ennemis.",
     "es": "Jefe {E/Water} {C/Striker} presente en la rotación de Singularidad Dimensional. Chequeo de Veneno: ignora 30% de Defensa mientras no esté {D/BT_DOT_POISON}, y recibe +100% de daño cuando esté {D/BT_DOT_POISON}. Extiende sus propios bonos mediante S1 y acumula {B/BT_INVINCIBLE} en su Ultimate. Inmune a {D/BT_REMOVE_BUFF} — contrarresta la acumulación de bonos con {D/BT_SEALED} para reducir sus duraciones. El Berserk se activa cada 7 acciones enemigas y aplica Daño recibido - CRIT en todos los enemigos."
   },
@@ -15,7 +15,7 @@
           "en": "{D/BT_DOT_POISON} on the boss = +100% damage taken. Without {D/BT_DOT_POISON}, the boss ignores 30% of Defense on its attacks.",
           "jp": "ボスに{D/BT_DOT_POISON}を付与すると受けるダメージ+100%。{D/BT_DOT_POISON}保有なし時はボスの全攻撃が防御力を30%無視する。",
           "kr": "보스에게 {D/BT_DOT_POISON}을 부여하면 받는 피해 +100%. {D/BT_DOT_POISON}이 없으면 보스의 모든 공격이 방어력 30%를 무시합니다.",
-          "zh": "对Boss附加{D/BT_DOT_POISON}使其受到伤害+100%。未持有{D/BT_DOT_POISON}时，Boss所有攻击无视30%防御力。",
+          "zh": "对首领附加{D/BT_DOT_POISON}使其受到伤害+100%。未持有{D/BT_DOT_POISON}时，首领所有攻击无视30%防御力。",
           "fr": "{D/BT_DOT_POISON} sur le Boss = +100% de dégâts subis. Sans {D/BT_DOT_POISON}, le Boss ignore 30% de la Défense sur ses attaques.",
           "es": "{D/BT_DOT_POISON} en el jefe = +100% de daño recibido. Sin {D/BT_DOT_POISON}, el jefe ignora 30% de Defensa en sus ataques."
         },
@@ -23,7 +23,7 @@
           "en": "Boss self-extends its own buffs via S1 and gains {B/BT_INVINCIBLE} on its Ultimate. Immune to {D/BT_REMOVE_BUFF} — counter buff hoarding with {D/BT_SEALED} to tick down durations.",
           "jp": "ボスはS1で自分の強化効果を延長し、必殺スキルで{B/BT_INVINCIBLE}を獲得する。{D/BT_REMOVE_BUFF}に免疫 — {D/BT_SEALED}でバフを徐々に剥がす。",
           "kr": "보스는 S1으로 자신의 강화 효과를 연장하고 필살기로 {B/BT_INVINCIBLE}을 획득합니다. {D/BT_REMOVE_BUFF}에 면역 — {D/BT_SEALED}로 버프 지속시간을 점차 깎아내세요.",
-          "zh": "Boss通过S1自我延长强化效果并在必杀技中获得{B/BT_INVINCIBLE}。免疫{D/BT_REMOVE_BUFF} — 使用{D/BT_SEALED}逐回合削减Boss强化效果。",
+          "zh": "首领通过S1自我延长强化效果并在必杀技中获得{B/BT_INVINCIBLE}。免疫{D/BT_REMOVE_BUFF} — 使用{D/BT_SEALED}逐回合削减首领强化效果。",
           "fr": "Le Boss prolonge lui-même ses propres buffs via S1 et gagne {B/BT_INVINCIBLE} avec son Ultime. Immunisé à {D/BT_REMOVE_BUFF} — contrez l'accumulation de buffs avec {D/BT_SEALED} pour faire défiler les durées.",
           "es": "El jefe extiende sus propios bonos mediante S1 y gana {B/BT_INVINCIBLE} en su Ultimate. Inmune a {D/BT_REMOVE_BUFF} — contrarresta la acumulación de bonos con {D/BT_SEALED} para reducir sus duraciones."
         },
@@ -65,7 +65,7 @@
           "en": "{P/Notia} stacks {D/BT_DOT_POISON} on the boss. Pair her with {E/Earth} dealers to also trigger elemental advantage.",
           "jp": "{P/Notia}がボスに{D/BT_DOT_POISON}を蓄積する。{E/Earth}属性アタッカーと組ませて属性有利も発動させる。",
           "kr": "{P/Notia}가 보스에게 {D/BT_DOT_POISON}을 누적시킵니다. {E/Earth} 속성 딜러와 함께 편성하면 속성 우위도 발동합니다.",
-          "zh": "{P/Notia}为Boss叠加{D/BT_DOT_POISON}。与{E/Earth}属性输出搭配可同时触发属性克制。",
+          "zh": "{P/Notia}为首领叠加{D/BT_DOT_POISON}。与{E/Earth}属性输出搭配可同时触发属性克制。",
           "fr": "{P/Notia} empile {D/BT_DOT_POISON} sur le Boss. Associez-la à des DPS {E/Earth} pour aussi déclencher l'avantage élémentaire.",
           "es": "{P/Notia} acumula {D/BT_DOT_POISON} en el jefe. Combínala con dealers de {E/Earth} para activar también la ventaja elemental."
         },
@@ -73,7 +73,7 @@
           "en": "{P/Alice} and {P/Akari} apply {D/BT_SEALED}. {P/Alice} also increases {E/Earth} damage taken and applies {D/BT_STAT|ST_SPEED} and {D/BT_STAT|ST_BUFF_CHANCE}; {P/Akari} provides {D/BT_EXTEND_DEBUFF} plus {D/BT_STAT|ST_DEF} and {D/BT_STAT|ST_ATK}.",
           "jp": "{P/Alice}と{P/Akari}は{D/BT_SEALED}を付与する。{P/Alice}はさらに被{E/Earth}ダメージを増加させ、{D/BT_STAT|ST_SPEED}と{D/BT_STAT|ST_BUFF_CHANCE}を付与。{P/Akari}は{D/BT_EXTEND_DEBUFF}に加え{D/BT_STAT|ST_DEF}と{D/BT_STAT|ST_ATK}を付与する。",
           "kr": "{P/Alice}와 {P/Akari}는 {D/BT_SEALED}을 부여합니다. {P/Alice}는 추가로 받는 {E/Earth} 피해를 증가시키고 {D/BT_STAT|ST_SPEED}과 {D/BT_STAT|ST_BUFF_CHANCE}을 부여하며, {P/Akari}는 {D/BT_EXTEND_DEBUFF}과 함께 {D/BT_STAT|ST_DEF}와 {D/BT_STAT|ST_ATK}을 제공합니다.",
-          "zh": "{P/Alice}与{P/Akari}施加{D/BT_SEALED}。{P/Alice}还能提升Boss受到的{E/Earth}伤害并附加{D/BT_STAT|ST_SPEED}与{D/BT_STAT|ST_BUFF_CHANCE}；{P/Akari}提供{D/BT_EXTEND_DEBUFF}以及{D/BT_STAT|ST_DEF}与{D/BT_STAT|ST_ATK}。",
+          "zh": "{P/Alice}与{P/Akari}施加{D/BT_SEALED}。{P/Alice}还能提升首领受到的{E/Earth}伤害并附加{D/BT_STAT|ST_SPEED}与{D/BT_STAT|ST_BUFF_CHANCE}；{P/Akari}提供{D/BT_EXTEND_DEBUFF}以及{D/BT_STAT|ST_DEF}与{D/BT_STAT|ST_ATK}。",
           "fr": "{P/Alice} et {P/Akari} appliquent {D/BT_SEALED}. {P/Alice} augmente aussi les dégâts {E/Earth} subis et applique {D/BT_STAT|ST_SPEED} et {D/BT_STAT|ST_BUFF_CHANCE} ; {P/Akari} apporte {D/BT_EXTEND_DEBUFF} ainsi que {D/BT_STAT|ST_DEF} et {D/BT_STAT|ST_ATK}.",
           "es": "{P/Alice} y {P/Akari} aplican {D/BT_SEALED}. {P/Alice} también aumenta el daño recibido de {E/Earth} y aplica {D/BT_STAT|ST_SPEED} y {D/BT_STAT|ST_BUFF_CHANCE}; {P/Akari} aporta {D/BT_EXTEND_DEBUFF} más {D/BT_STAT|ST_DEF} y {D/BT_STAT|ST_ATK}."
         },
@@ -155,7 +155,7 @@
             "en": "Main {D/BT_DOT_POISON} source, stacking it on the boss.",
             "jp": "主な{D/BT_DOT_POISON}供給源として、ボスに中毒を蓄積する。",
             "kr": "주요 {D/BT_DOT_POISON} 공급원으로, 보스에게 중독을 누적시킵니다.",
-            "zh": "主要的{D/BT_DOT_POISON}来源，为Boss叠加中毒。",
+            "zh": "主要的{D/BT_DOT_POISON}来源，为首领叠加中毒。",
             "fr": "Source principale de {D/BT_DOT_POISON}, l'empilant sur le Boss.",
             "es": "Fuente principal de {D/BT_DOT_POISON}, acumulándolo en el jefe."
           }
@@ -166,7 +166,7 @@
             "en": "{D/BT_SEALED} to tick down boss buffs. {P/Alice} increases {E/Earth} damage taken and applies {D/BT_STAT|ST_SPEED} and {D/BT_STAT|ST_BUFF_CHANCE}; {P/Akari} provides {D/BT_EXTEND_DEBUFF} with {D/BT_STAT|ST_DEF} and {D/BT_STAT|ST_ATK}.",
             "jp": "{D/BT_SEALED}でボスのバフを削る。{P/Alice}は被{E/Earth}ダメージを増加させ{D/BT_STAT|ST_SPEED}と{D/BT_STAT|ST_BUFF_CHANCE}を付与。{P/Akari}は{D/BT_EXTEND_DEBUFF}と{D/BT_STAT|ST_DEF}・{D/BT_STAT|ST_ATK}を付与する。",
             "kr": "{D/BT_SEALED}으로 보스 버프를 깎습니다. {P/Alice}는 받는 {E/Earth} 피해를 증가시키고 {D/BT_STAT|ST_SPEED}과 {D/BT_STAT|ST_BUFF_CHANCE}을 부여하며, {P/Akari}는 {D/BT_EXTEND_DEBUFF}과 {D/BT_STAT|ST_DEF}·{D/BT_STAT|ST_ATK}을 제공합니다.",
-            "zh": "以{D/BT_SEALED}削减Boss强化效果。{P/Alice}提升受到的{E/Earth}伤害并附加{D/BT_STAT|ST_SPEED}与{D/BT_STAT|ST_BUFF_CHANCE}；{P/Akari}提供{D/BT_EXTEND_DEBUFF}及{D/BT_STAT|ST_DEF}·{D/BT_STAT|ST_ATK}。",
+            "zh": "以{D/BT_SEALED}削减首领强化效果。{P/Alice}提升受到的{E/Earth}伤害并附加{D/BT_STAT|ST_SPEED}与{D/BT_STAT|ST_BUFF_CHANCE}；{P/Akari}提供{D/BT_EXTEND_DEBUFF}及{D/BT_STAT|ST_DEF}·{D/BT_STAT|ST_ATK}。",
             "fr": "{D/BT_SEALED} pour faire défiler les buffs du Boss. {P/Alice} augmente les dégâts {E/Earth} subis et applique {D/BT_STAT|ST_SPEED} et {D/BT_STAT|ST_BUFF_CHANCE} ; {P/Akari} apporte {D/BT_EXTEND_DEBUFF} avec {D/BT_STAT|ST_DEF} et {D/BT_STAT|ST_ATK}.",
             "es": "{D/BT_SEALED} para reducir las duraciones de los bonos del jefe. {P/Alice} aumenta el daño recibido de {E/Earth} y aplica {D/BT_STAT|ST_SPEED} y {D/BT_STAT|ST_BUFF_CHANCE}; {P/Akari} aporta {D/BT_EXTEND_DEBUFF} con {D/BT_STAT|ST_DEF} y {D/BT_STAT|ST_ATK}."
           }

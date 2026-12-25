@@ -3,7 +3,7 @@
     "en": "Sphinx Guardian is a challenging boss that requires at least one Ranger in your team to take turns. It executes Rangers with its S1 and punishes teams without Rangers by reducing speed to 0.",
     "jp": "スフィンクスガーディアンはチームにスピード型が少なくとも1人必要な難しいボスです。S1でスピード型を処刑し、スピード型がいないチームはスピードを0にされます。",
     "kr": "스핑크스 가디언은 턴을 얻으려면 팀에 최소 한 명의 속도형이 필요한 도전적인 보스입니다. S1으로 속도형을 처형하고, 속도형이 없는 팀은 속도가 0이 됩니다.",
-    "zh": "狮身守卫是一个需要队伍中至少有一名速度型英雄才能行动的挑战性Boss。它会用S1处决速度型，没有速度型的队伍会被速度降为0。",
+    "zh": "狮身守卫是一个需要队伍中至少有一名速度型英雄才能行动的挑战性首领。它会用S1处决速度型，没有速度型的队伍会被速度降为0。",
     "fr": "Le Gardien du Sphinx est un Boss exigeant qui demande au moins un Ranger dans votre équipe pour pouvoir prendre des tours. Il exécute les Rangers avec son S1 et punit les équipes sans Ranger en réduisant leur speed à 0.",
     "es": "El Guardián Esfinge es un jefe desafiante que requiere al menos un Ranger en tu equipo para tomar turnos. Ejecuta a los Rangers con su S1 y castiga a los equipos sin Rangers reduciendo la velocidad a 0."
   },
@@ -28,7 +28,7 @@
       "en": "The boss is vulnerable to {D/BT_AGGRO}.",
       "jp": "ボスは{D/BT_AGGRO}に弱いです。",
       "kr": "보스는 {D/BT_AGGRO}에 취약합니다.",
-      "zh": "Boss对{D/BT_AGGRO}有弱点。",
+      "zh": "首领对{D/BT_AGGRO}有弱点。",
       "fr": "Le Boss est vulnérable à {D/BT_AGGRO}.",
       "es": "El jefe es vulnerable a {D/BT_AGGRO}."
     }

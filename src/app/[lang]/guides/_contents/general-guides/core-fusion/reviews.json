@@ -47,7 +47,7 @@
         "en": "+50% DMG vs elemental advantage. Enhanced (Lv5): +50% DMG vs bosses.",
         "jp": "属性有利に+50%ダメージ。強化（Lv5）：ボスに+50%ダメージ。",
         "kr": "속성 유리 시 +50% 피해. 강화 (Lv5): 보스에 +50% 피해.",
-        "zh": "属性克制时+50%伤害。强化（Lv5）：对Boss+50%伤害。",
+        "zh": "属性克制时+50%伤害。强化（Lv5）：对首领+50%伤害。",
         "fr": "+50% DMG en avantage élémentaire. Amélioré (Lv5) : +50% DMG vs bosses.",
         "es": "+50% de Daño vs ventaja elemental. Mejorado (Nv5): +50% de Daño vs jefes."
       }
@@ -101,7 +101,7 @@
         "en": "+50% DMG vs elemental advantage. Enhanced (Lv5): +50% DMG vs bosses.",
         "jp": "属性有利に+50%ダメージ。強化（Lv5）：ボスに+50%ダメージ。",
         "kr": "속성 유리 시 +50% 피해. 강화 (Lv5): 보스에 +50% 피해.",
-        "zh": "属性克制时+50%伤害。强化（Lv5）：对Boss+50%伤害。",
+        "zh": "属性克制时+50%伤害。强化（Lv5）：对首领+50%伤害。",
         "fr": "+50% DMG en avantage élémentaire. Amélioré (Lv5) : +50% DMG vs bosses.",
         "es": "+50% de Daño vs ventaja elemental. Mejorado (Nv5): +50% de Daño vs jefes."
       }
@@ -139,7 +139,7 @@
         "en": "{D/BT_REMOVE_BUFF} 2 buffs (was 1). Ignores 30% DEF vs bosses.",
         "jp": "{D/BT_REMOVE_BUFF}が2つに（以前は1つ）。ボスに対してDEF30%無視。",
         "kr": "{D/BT_REMOVE_BUFF} 2개로 (이전 1개). 보스 상대 DEF 30% 무시.",
-        "zh": "{D/BT_REMOVE_BUFF}增至2个（原1个）。对Boss无视30%防御。",
+        "zh": "{D/BT_REMOVE_BUFF}增至2个（原1个）。对首领无视30%防御。",
         "fr": "{D/BT_REMOVE_BUFF} 2 buffs (avant 1). Ignore 30% de DEF vs bosses.",
         "es": "{D/BT_REMOVE_BUFF} 2 bonos (antes 1). Ignora 30% de Defensa vs jefes."
       },
@@ -193,7 +193,7 @@
         "en": "Gains {D/BT_DOT_POISON} on all enemies (2 turns at Lv5). +1 additional {D/BT_DOT_POISON} stack vs bosses.",
         "jp": "全敵に{D/BT_DOT_POISON}を追加（Lv5で2ターン）。ボスには追加で{D/BT_DOT_POISON}+1スタック。",
         "kr": "모든 적에 {D/BT_DOT_POISON} 추가 (Lv5에서 2턴). 보스에 추가 {D/BT_DOT_POISON} +1 스택.",
-        "zh": "对所有敌人施加{D/BT_DOT_POISON}（Lv5时2回合）。对Boss额外+1层{D/BT_DOT_POISON}。",
+        "zh": "对所有敌人施加{D/BT_DOT_POISON}（Lv5时2回合）。对首领额外+1层{D/BT_DOT_POISON}。",
         "fr": "Inflige {D/BT_DOT_POISON} à tous les ennemis (2 tours au Lv5). +1 stack supplémentaire de {D/BT_DOT_POISON} vs bosses.",
         "es": "Gana {D/BT_DOT_POISON} en todos los enemigos (2 turnos a Nv5). +1 acumulación adicional de {D/BT_DOT_POISON} vs jefes."
       },
