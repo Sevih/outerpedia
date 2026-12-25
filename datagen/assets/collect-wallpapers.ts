@@ -49,6 +49,7 @@ import {
   isArchivedVersion,
   looksDifferent,
 } from './wallpaper-versions';
+import { isSyncthingFile } from '../../scripts/syncthing-file.mjs';
 
 const GAME_POOL = gamedata('extracted/wallpapers');
 const DEST = resolve(STAGING_DIR, 'images/download');
@@ -114,7 +115,7 @@ async function copyCategory(src: Source): Promise<CollectStats> {
   // Tri : le png d'un stem précède son webp — la détection (sur le png) archive
   // les deux copies AVANT que l'une ou l'autre soit écrasée.
   for (const f of readdirSync(srcDir).sort()) {
-    if (!src.exts.test(f)) continue;
+    if (!src.exts.test(f) || isSyncthingFile(f)) continue;
     const stem = f.replace(/\.(webp|png)$/i, '');
     if (onlyArchived && !isArchivedVersion(stem)) continue;
     const from = join(srcDir, f);

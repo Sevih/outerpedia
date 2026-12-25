@@ -42,6 +42,7 @@ import { ITEM_SPRITE_DIR } from './source';
 
 import { loadTable, tablesStamp } from '../lib/tables';
 import { loadTextIndex } from '../lib/text';
+import { isSyncthingFile } from '../../scripts/syncthing-file.mjs';
 
 export type AssetRequest =
   | {
@@ -1146,7 +1147,7 @@ export function buildAssetManifest(): AssetRequest[] {
   // et doit pouvoir les prévisualiser.
   try {
     for (const f of readdirSync(ITEM_SPRITE_DIR)) {
-      if (!/^TI_.*\.png$/i.test(f)) continue;
+      if (!/^TI_.*\.png$/i.test(f) || isSyncthingFile(f)) continue;
       const icon = f.replace(/\.png$/i, '');
       push({
         kind: 'image',
@@ -1287,7 +1288,7 @@ export function buildAssetManifest(): AssetRequest[] {
         for (const f of readdirSync(resolve(pool, dir.name), { withFileTypes: true })) {
           // Fichiers seulement : un sous-dossier (ex. `general-guides/banner/`,
           // sprites servis par leur `editorialFallback`) n'est pas un screenshot.
-          if (!f.isFile()) continue;
+          if (!f.isFile() || isSyncthingFile(f.name)) continue;
           push({
             kind: 'editorial',
             key: `images/guides/${dir.name}/${f.name}`,

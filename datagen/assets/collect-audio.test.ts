@@ -1,5 +1,5 @@
 /** Collecte audio : copie du pool et suivi des empreintes de source. */
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, it } from 'vitest';
@@ -44,4 +44,11 @@ it('piste sans empreinte dans le pool : l’ancienne ne reste pas au staging', (
   pool('son1');
   collectAudio(paths);
   expect(staged().sources).toEqual({});
+});
+
+it('copie en conflit de Syncthing : jamais collectée', () => {
+  pool('son1', 's1');
+  writeFileSync(join(paths.pool, 'A.sync-conflict-20261225-103500-I44NHGY.mp3'), 'son1');
+  expect(collectAudio(paths)).toEqual({ copied: 1, skipped: 0 });
+  expect(readdirSync(join(paths.staging, 'audio/bgm'))).toEqual(['A.mp3']);
 });

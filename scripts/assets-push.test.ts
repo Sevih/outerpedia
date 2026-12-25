@@ -122,6 +122,21 @@ describe('assets-push.mjs', () => {
   });
 });
 
+describe('fichiers de Syncthing au staging', () => {
+  it.each([
+    'images/neuve.sync-conflict-20261002-161506-I44NHGY.webp',
+    'images/~syncthing~neuve.webp.tmp',
+    'images/.syncthing.neuve.webp.tmp',
+  ])('%s : ni envoyé, ni purgé, ni noté', (key) => {
+    keys();
+    write(`.assets-staging/${key}`, 'copie');
+    const r = push();
+    expect(r.status).toBe(0);
+    expect(r.calls.join(' ')).not.toContain('sync');
+    expect(Object.keys(r.state)).toEqual(['images/changee.webp', 'images/neuve.webp']);
+  });
+});
+
 describe('audio : comparé par sa source', () => {
   const KEY = 'audio/bgm/Lobby_01.mp3';
   beforeEach(() => {

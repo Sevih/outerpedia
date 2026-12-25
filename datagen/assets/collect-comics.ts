@@ -32,6 +32,7 @@ import { produceAtomically, STAGING_DIR } from './stage';
 import { buildComics, removedStems, toNfc } from '../generators/comics';
 import { isMain } from '../lib/is-main';
 import { writeJson } from '../lib/json';
+import { isSyncthingFile } from '../../scripts/syncthing-file.mjs';
 
 const EDITORIAL = resolve('.editorial/comics');
 /** Seed committé : la trace VERSIONNÉE du pool complet (garde-fou, cf. plus bas). */
@@ -54,7 +55,7 @@ async function collectLang(lang: string): Promise<{ made: number; skipped: numbe
   let made = 0;
   let skipped = 0;
   for (const f of readdirSync(srcDir)) {
-    if (!SRC_RE.test(f)) continue;
+    if (!SRC_RE.test(f) || isSyncthingFile(f)) continue;
     const from = join(srcDir, f);
     // Dérivés nommés en NFC comme les stems du catalogue (cf. `toNfc`). L'original,
     // lui, peut être décomposé : `editorial:pull` fait un `r2Copy` du préfixe

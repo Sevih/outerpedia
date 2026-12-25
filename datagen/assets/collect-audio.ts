@@ -30,6 +30,7 @@ import { BGM_SOURCES } from '../extract/extract-audio';
 import { readCuratedJson, writeTextAtomic } from '../lib/json';
 import { gamedata } from '../lib/paths';
 import { isMain } from '../lib/is-main';
+import { isSyncthingFile } from '../../scripts/syncthing-file.mjs';
 
 /** Pool audio extrait du jeu (miroir de `GAME_IMAGES_DIR` pour les images). */
 const GAME_AUDIO_DIR = gamedata('extracted/audio/bgm');
@@ -59,7 +60,9 @@ export function collectAudio({ pool, sources, staging }: AudioPaths = PATHS): {
   const fresh = readCuratedJson<Record<string, string>>(sources) ?? {};
   const staged = readCuratedJson<Record<string, string>>(stagedPath) ?? {};
 
-  const files = readdirSync(pool).filter((f) => f.toLowerCase().endsWith('.mp3'));
+  const files = readdirSync(pool).filter(
+    (f) => f.toLowerCase().endsWith('.mp3') && !isSyncthingFile(f),
+  );
   mkdirSync(dest, { recursive: true });
 
   let copied = 0;

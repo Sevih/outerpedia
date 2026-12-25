@@ -33,6 +33,7 @@ import type { LangDict } from '../lib/lang';
 import { isMain } from '../lib/is-main';
 import { ensureTool, FFPROBE } from '../extract/tools';
 import { gamedata } from '../lib/paths';
+import { isSyncthingFile } from '../../scripts/syncthing-file.mjs';
 
 const execFile = promisify(execFileCb);
 
@@ -161,7 +162,7 @@ function bgmNameIndex(): Map<string, LangDict> {
 /** Construit le mapping de l'OST depuis les mp3 du pool extrait + les tables. */
 export async function buildBgmMapping(): Promise<BgmTrack[]> {
   const stems = readdirSync(AUDIO_DIR)
-    .filter((f) => f.toLowerCase().endsWith('.mp3'))
+    .filter((f) => f.toLowerCase().endsWith('.mp3') && !isSyncthingFile(f))
     .map((f) => parsePath(f).name);
   const present = new Set(stems.map((s) => s.toLowerCase()));
 

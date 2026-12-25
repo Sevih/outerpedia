@@ -64,6 +64,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join, relative, resolve } from 'node:path';
 import { parsePushArgs, USAGE } from './assets-push-args.mjs';
 import { nextPushedState, withSources } from './assets-push-state.mjs';
+import { isSyncthingFile } from './syncthing-file.mjs';
 
 const args = parsePushArgs(process.argv.slice(2));
 if ('error' in args) {
@@ -165,6 +166,7 @@ function hashStaging() {
       const key = relative(STAGING, abs).split('\\').join('/');
       // `manifest-report.json` est un rapport local ; les `.*` sont nos états.
       if (key === 'manifest-report.json' || key.startsWith('.')) continue;
+      if (isSyncthingFile(key)) continue;
       out.set(key, createHash('sha1').update(readFileSync(abs)).digest('hex'));
     }
   };
