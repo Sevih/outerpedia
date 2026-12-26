@@ -15,6 +15,7 @@ import type { StoreSpec } from '@/lib/client-storage';
 import { isSingularityBattleDay, singularityStateAt } from '@/lib/data/singularity';
 import type { TrackerBossCard, TrackerExBuff, TrackerGuideLink } from './contracts';
 import {
+  LATE_TASK_IDS,
   TASK_DEFINITIONS,
   TASK_TYPES,
   SWEEPABLE_TASK_IDS,
@@ -48,6 +49,8 @@ export interface UserProgress {
 
 export interface UserSettings {
   enabledTasks: Record<TaskType, string[]>;
+  /** Entrées de `LATE_TASK_IDS` déjà activées une fois : absentes de la liste, elles ont été retirées. */
+  offeredTasks: string[];
   /** Terminus Isle : 1 → 2 entrées/jour. */
   hasTerminusSupportPack: boolean;
   /** Chaos Rift : l'entrée supplémentaire achetée chaque jour, 1 → 2. */
@@ -90,6 +93,9 @@ export function normalizeSettings(raw: unknown): UserSettings {
     enabledTasks?: Partial<Record<TaskType, unknown>>;
   };
 
+  const offered: unknown[] = Array.isArray(d.offeredTasks) ? d.offeredTasks : [];
+  const late = LATE_TASK_IDS.filter((id) => !offered.includes(id));
+
   const enabledTasks = {} as Record<TaskType, string[]>;
   for (const type of TASK_TYPES) {
     const validIds = Object.keys(TASK_DEFINITIONS[type]);
@@ -105,12 +111,13 @@ export function normalizeSettings(raw: unknown): UserSettings {
           ...defaultCategoryTaskIds(type, 'shop'),
         ];
     const enabled = new Set(base);
-    for (const id of permanentTaskIds(type)) enabled.add(id);
+    for (const id of [...permanentTaskIds(type), ...late]) enabled.add(id);
     enabledTasks[type] = validIds.filter((id) => enabled.has(id));
   }
 
   return {
     enabledTasks,
+    offeredTasks: [...LATE_TASK_IDS],
     hasTerminusSupportPack: d.hasTerminusSupportPack === true,
     buysChaosRiftExtraEntry: d.buysChaosRiftExtraEntry === true,
     hasVeronicaPremiumPack: d.hasVeronicaPremiumPack === true,

@@ -112,6 +112,26 @@ describe('réglages', () => {
     expect(normalizeSettings(s)).toEqual(s);
   });
 
+  it('entrée de boutique ajoutée après coup : activée une fois, puis le choix tient', () => {
+    const LATE = 'shop-starmem-supply-ticket';
+    const full = createDefaultSettings();
+    const without = (ids: string[]) => ({
+      ...full.enabledTasks,
+      daily: full.enabledTasks.daily.filter((id) => !ids.includes(id)),
+    });
+    // Réglages enregistrés avant l'ajout, une autre entrée retirée à la main.
+    const before: Partial<typeof full> = {
+      ...full,
+      enabledTasks: without([LATE, 'shop-starmem-arena']),
+    };
+    delete before.offeredTasks;
+    const s = normalizeSettings(before);
+    expect(s).toEqual({ ...full, enabledTasks: without(['shop-starmem-arena']) });
+    // Retirée ensuite : elle ne revient pas, après stockage compris.
+    const off = { ...s, enabledTasks: without([LATE, 'shop-starmem-arena']) };
+    expect(normalizeSettings(JSON.parse(JSON.stringify(off)))).toEqual(off);
+  });
+
   it('getTaskMaxCount : modulé par les packs', () => {
     const base = createDefaultSettings();
     expect(getTaskMaxCount('terminus-isle', 'daily', base)).toBe(1);

@@ -212,6 +212,15 @@ export const DAILY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('dai
     shopItemKey: 'Special Recruitment Ticket (Event)',
     shopItemQuantity: 1,
   },
+  'shop-starmem-supply-ticket': {
+    category: 'shop',
+    permanent: true,
+    maxCount: 1,
+    shopCategory: 'progress.shop.premium-shop',
+    shopSubcategory: 'progress.shop.star-memory',
+    shopItemKey: 'Dimensional Supply Ticket',
+    shopItemQuantity: 2,
+  },
   'shop-starmem-gold': {
     category: 'shop',
     permanent: true,
@@ -755,6 +764,14 @@ export function permanentTaskIds(type: TaskType): string[] {
     .filter((def) => def.permanent && def.category !== 'craft' && def.category !== 'shop')
     .map((def) => def.id);
 }
+
+/**
+ * Entrées boutique/atelier ajoutées APRÈS la mise en ligne du tracker. Une liste
+ * enregistrée avant l'ajout ne les contient pas, sans que le visiteur les ait
+ * retirées : `normalizeSettings` les active une fois, puis son choix tient. Toute
+ * nouvelle entrée boutique/atelier s'ajoute ici.
+ */
+export const LATE_TASK_IDS: readonly string[] = ['shop-starmem-supply-ticket'];
 
 /** Entrées boutique/atelier activées PAR DÉFAUT (désactivables dans les réglages). */
 export function defaultCategoryTaskIds(type: TaskType, category: 'craft' | 'shop'): string[] {

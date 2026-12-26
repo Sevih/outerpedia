@@ -247,6 +247,7 @@ it('ids du contrat : renommer ou retirer une tâche casse l’expéditeur', () =
         "shop-starmem-arena",
         "shop-starmem-gold",
         "shop-starmem-stamina",
+        "shop-starmem-supply-ticket",
         "shop-starmem-ticket",
         "special-request-ecology",
         "special-request-identification",
