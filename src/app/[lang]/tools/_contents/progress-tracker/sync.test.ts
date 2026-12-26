@@ -8,6 +8,7 @@ import {
   coerceSyncState,
   currentSyncState,
   currentPreferences,
+  markPreferences,
   mergeDeposit,
   mergeSyncState,
   parseDeposit,
@@ -274,6 +275,22 @@ describe('préférences', () => {
     expect(step(changed, mine, server)).toEqual({ send: 5000 });
     expect(step(changed, shared([]), server)).toEqual({ send: 5000 });
     expect(step({ ...changed, pending: false }, shared([]), server)).toBeNull();
+  });
+
+  it('changé avant d’avoir repris la liste : seules ses cases y sont reportées (R-491)', () => {
+    const server = currentPreferences(stored(['shop-starmem-arena', 'shop-fp-gold']))!;
+    const first = markPreferences(undefined, shared([]), NOON - 5000);
+    expect(first).toEqual({ at: NOON - 5000, pending: true, fresh: true });
+    // Un deuxième changement reste « neuf » ; un navigateur déjà réglé ne l'est pas.
+    expect(markPreferences(first, shared(['chaos-rift']), NOON).fresh).toBe(true);
+    expect(markPreferences(undefined, shared(['shop-fp-gold']), NOON).fresh).toBeUndefined();
+    const own = shared(['shop-starmem-gold'], true);
+    expect(preferencesStep(first, own, server, NOON)).toEqual({
+      send: 5000,
+      adopt: shared(['shop-starmem-arena', 'shop-fp-gold', 'shop-starmem-gold'], true),
+    });
+    // Serveur vide : sa liste part telle quelle.
+    expect(preferencesStep(first, own, undefined, NOON)).toEqual({ send: 5000 });
   });
 });
 

@@ -105,7 +105,7 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
   /** Réglages changés à la main (fenêtre de réglages), et eux seuls. */
   const changeSettings = (next: UserSettings) => {
     setSettings(next);
-    if (!sameShared(settings, normalizeSettings(next))) markChanged();
+    if (!sameShared(settings, normalizeSettings(next))) markChanged(settings);
   };
 
   /**

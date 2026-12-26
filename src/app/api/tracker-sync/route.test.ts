@@ -213,7 +213,7 @@ describe('préférences : le seul droit d’écriture de la clé du navigateur',
     ['un autre réglage', deposit([], { autoSeasonalTasks: false })],
     ['une heure', deposit([], { at: NOW })],
     ['un cycle absent', deposit([], { enabledTasks: { daily: [ID] } })],
-    ['un cycle inventé', deposit([], { enabledTasks: { daily: [], weekly: [], yearly: [] } })],
+    ['un cycle de plus', deposit([], { enabledTasks: { ...deposit().enabledTasks, yearly: [] } })],
     [
       'un id qui n’est pas un texte',
       deposit([], { enabledTasks: { daily: [1], weekly: [], monthly: [] } }),
@@ -248,6 +248,11 @@ describe('préférences : le seul droit d’écriture de la clé du navigateur',
     await put(deposit([OFF], { ageMs: null }));
     await put(deposit([], { ageMs: null }));
     expect((await preferences()).enabledTasks.daily).not.toContain(OFF);
+    expect((await preferences()).at).toBe(1);
+    // Un changement daté gagne, même fait avant ce dépôt (R-490).
+    await put(deposit([], { ageMs: 60_000 }));
+    expect((await preferences()).enabledTasks.daily).toContain(OFF);
+    expect((await preferences()).at).toBe(NOW - 60_000);
   });
 
   it('même envoi renvoyé à l’identique : 200, préférences, aucun compte changé', async () => {

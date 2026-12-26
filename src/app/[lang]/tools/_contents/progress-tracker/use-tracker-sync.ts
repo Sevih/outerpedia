@@ -11,6 +11,7 @@ import {
   SYNC_SPEC,
   SYNC_VERSION,
   coerceSyncState,
+  markPreferences,
   preferencesStep,
   type SharedSettings,
   type SyncApplied,
@@ -83,9 +84,17 @@ export function useTrackerSync(
 
         const { prefs } = client;
         const step = preferencesStep(prefs, settings, received.preferences, Date.now());
-        if (step && 'adopt' in step) onAdopt(step.adopt);
-        else if (step) {
-          const { enabledTasks, buysChaosRiftExtraEntry } = settings;
+        if (step?.adopt) {
+          onAdopt(step.adopt);
+          // Reportées sur la liste du serveur : les cases changées ne le seront pas deux fois.
+          if (prefs?.fresh)
+            setClient((prev) => ({
+              ...prev,
+              prefs: prev.prefs && { ...prev.prefs, fresh: false },
+            }));
+        }
+        if (step?.send !== undefined) {
+          const { enabledTasks, buysChaosRiftExtraEntry } = step.adopt ?? settings;
           const sent = await call({
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
@@ -101,7 +110,9 @@ export function useTrackerSync(
           // Un changement fait pendant l'envoi reste à déposer.
           if (sent.ok && prefs)
             setClient((prev) =>
-              prev.prefs?.at === prefs.at ? { ...prev, prefs: { ...prefs, pending: false } } : prev,
+              prev.prefs?.at === prefs.at
+                ? { ...prev, prefs: { at: prefs.at, pending: false } }
+                : prev,
             );
         }
         setStatus({ ok: true, at: Date.now() });
@@ -141,9 +152,11 @@ export function useTrackerSync(
   }, [changedAt]);
 
   return {
-    /** Préférences changées À LA MAIN : à déposer. Sans clé, rien n'est noté. */
-    markChanged: () => {
-      if (key) setClient((prev) => ({ ...prev, prefs: { at: Date.now(), pending: true } }));
+    /** Préférences changées À LA MAIN depuis `before` : à déposer. Sans clé, rien n'est noté. */
+    markChanged: (before: SharedSettings) => {
+      if (!key) return;
+      const now = Date.now();
+      setClient((prev) => ({ ...prev, prefs: markPreferences(prev.prefs, before, now) }));
     },
     syncStatus: key ? status : null,
     /** Change ou retire la clé ; les valeurs déjà appliquées repartent de rien. */

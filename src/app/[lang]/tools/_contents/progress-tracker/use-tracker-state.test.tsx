@@ -325,6 +325,71 @@ describe('synchronisation', () => {
       expect(deposits()).toHaveLength(2);
     });
 
+    it('changement fait pendant un envoi : déposé à son tour', async () => {
+      let answer = () => {};
+      const slow = { ok: true, status: 200 };
+      const deposits = serve();
+      const fast = fetch;
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async (...call: Call) => {
+          const res = await (fast as unknown as (...c: Call) => Promise<unknown>)(...call);
+          if (call[1].method !== 'PUT' || deposits().length > 1) return res;
+          await new Promise<void>((done) => (answer = done));
+          return slow;
+        }),
+      );
+      importText(`sync:${KEY}`);
+      await settle();
+      act(() => state.toggleEnabled(ARENA, 'daily'));
+      await run(2);
+      expect(deposits()).toHaveLength(1);
+      act(() => state.toggleEnabled('shop-fp-gold', 'daily'));
+      answer();
+      await settle(); // la réponse s'affiche avant la seconde d'attente
+      await run(12);
+      expect(deposits()).toHaveLength(2);
+      expect(deposits()[1].enabledTasks.daily).toEqual(state.settings.enabledTasks.daily);
+      expect(deposits()[1].enabledTasks.daily).not.toContain('shop-fp-gold');
+    });
+
+    it('import d’une sauvegarde : pas un changement à la main', async () => {
+      const { enabledTasks } = state.settings;
+      const deposits = serve({ at: NOON, enabledTasks, buysChaosRiftExtraEntry: false });
+      window.confirm = () => true;
+      importText(`sync:${KEY}`);
+      await settle();
+      importText(exportState(EMPTY_PROGRESS, { ...state.settings, buysChaosRiftExtraEntry: true }));
+      expect(state.settings.buysChaosRiftExtraEntry).toBe(true);
+      await run(20);
+      expect(deposits()).toEqual([]);
+    });
+
+    it('navigateur neuf, première lecture en panne : la bonne liste n’est pas écrasée', async () => {
+      const { enabledTasks } = state.settings;
+      const without = (...ids: string[]) => enabledTasks.daily.filter((id) => !ids.includes(id));
+      const deposits = serve({
+        at: NOON,
+        enabledTasks: { ...enabledTasks, daily: without(ARENA) },
+        buysChaosRiftExtraEntry: true,
+      });
+      const good = fetch;
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => ({ ok: false, status: 503 })),
+      );
+      importText(`sync:${KEY}`);
+      await run(3);
+      act(() => state.toggleEnabled('shop-fp-gold', 'daily'));
+      await run(2);
+      vi.stubGlobal('fetch', good);
+      await run(20);
+      expect(deposits()).toHaveLength(1);
+      expect(deposits()[0].enabledTasks.daily).toEqual(without(ARENA, 'shop-fp-gold'));
+      expect(deposits()[0].buysChaosRiftExtraEntry).toBe(true);
+      expect(state.settings.enabledTasks.daily).toEqual(without(ARENA, 'shop-fp-gold'));
+    });
+
     it('navigateur neuf : reprend la liste du serveur sans rien déposer', async () => {
       const { enabledTasks } = state.settings;
       const daily = enabledTasks.daily.filter((id) => id !== ARENA);
@@ -337,6 +402,8 @@ describe('synchronisation', () => {
       await settle();
       expect(state.settings.enabledTasks.daily).toEqual(daily);
       expect(state.settings.buysChaosRiftExtraEntry).toBe(true);
+      await run(20);
+      expect(deposits()).toEqual([]);
       // Remise à la main : elle part, et la reprise ne revient pas dessus.
       act(() => state.toggleEnabled(ARENA, 'daily'));
       await run(30);

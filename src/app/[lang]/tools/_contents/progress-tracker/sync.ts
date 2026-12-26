@@ -61,7 +61,7 @@ export type SyncCycles = Partial<Record<TaskType, SyncCycle>>;
 
 /** Les seuls réglages que le navigateur dépose. */
 export type SharedSettings = Pick<UserSettings, 'enabledTasks' | 'buysChaosRiftExtraEntry'>;
-/** Préférences rendues à l'expéditeur ; `at` = heure (serveur) du dernier changement. */
+/** Préférences rendues à l'expéditeur ; `at` = heure (serveur) du dernier changement, 1 pour une liste sans date. */
 export type SyncPreferences = SharedSettings & { at: number };
 /** Dépôt d'un navigateur (PUT). */
 export interface PreferencesDeposit extends SharedSettings {
@@ -211,7 +211,9 @@ export function mergeDeposit(
 ): SyncState {
   const { ageMs, enabledTasks, buysChaosRiftExtraEntry } = deposit;
   const prev = state.preferences;
-  const at = Math.max(1, now - (ageMs ?? 0));
+  // Une liste sans date est la plus ancienne de toutes : à l'heure de son dépôt,
+  // elle ferait refuser un changement à la main fait avant et déposé après.
+  const at = ageMs === null ? 1 : Math.max(1, now - ageMs);
   if (prev && (ageMs === null || at < prev.at)) return state;
   const offeredTasks = [...LATE_TASK_IDS];
   return { ...state, preferences: { at, enabledTasks, buysChaosRiftExtraEntry, offeredTasks } };
@@ -280,8 +282,11 @@ export interface SyncClient {
   /** Clé de lecture ; `null` = synchronisation inactive, aucun appel. */
   key: string | null;
   applied: SyncApplied;
-  /** Dernier changement de préférences fait à la main ici ; absent : aucun. */
-  prefs?: { at: number; pending: boolean };
+  /**
+   * Dernier changement de préférences fait à la main ici ; absent : aucun.
+   * `fresh` : parti des réglages par défaut, il ne vaut que pour les cases changées.
+   */
+  prefs?: { at: number; pending: boolean; fresh?: boolean };
 }
 
 export const SYNC_SPEC: StoreSpec<SyncClient> = {
@@ -311,19 +316,51 @@ export const sameShared = (a: SharedSettings, b: SharedSettings): boolean =>
     );
   });
 
+/** Note un changement fait à la main, depuis les préférences `before`. */
+export function markPreferences(
+  prefs: SyncClient['prefs'],
+  before: SharedSettings,
+  now: number,
+): NonNullable<SyncClient['prefs']> {
+  const fresh = prefs ? prefs.fresh : sameShared(before, createDefaultSettings());
+  return { at: now, pending: true, ...(fresh && { fresh }) };
+}
+
+/** La liste du serveur, avec les seules cases que `settings` a changées depuis les défauts. */
+function rebaseShared(settings: SharedSettings, received: SharedSettings): SharedSettings {
+  const base = createDefaultSettings();
+  const enabledTasks = { ...received.enabledTasks };
+  for (const type of TASK_TYPES)
+    enabledTasks[type] = Object.keys(TASK_DEFINITIONS[type]).filter((id) => {
+      const mine = settings.enabledTasks[type].includes(id);
+      const changed = mine !== base.enabledTasks[type].includes(id);
+      return changed ? mine : received.enabledTasks[type].includes(id);
+    });
+  const { buysChaosRiftExtraEntry: mine } = settings;
+  const changed = mine !== base.buysChaosRiftExtraEntry;
+  return {
+    enabledTasks,
+    buysChaosRiftExtraEntry: changed ? mine : received.buysChaosRiftExtraEntry,
+  };
+}
+
 /**
  * Que faire des préférences après une lecture ? Un changement à la main part
- * avec son âge. Sans lui, un navigateur aux réglages par défaut ne dépose rien et
- * REPREND ceux du serveur : sinon, sa première case changée écraserait la bonne
- * liste. Un navigateur réglé avant cette version comble un serveur vide.
+ * avec son âge. Un navigateur aux réglages par défaut ne dépose rien et REPREND
+ * ceux du serveur ; s'il a été changé avant d'avoir pu le faire (lecture en
+ * panne), il les reprend puis y reporte ses cases : sinon, elles écraseraient la
+ * bonne liste. Un navigateur réglé avant cette version comble un serveur vide.
  */
 export function preferencesStep(
   prefs: SyncClient['prefs'],
   settings: SharedSettings,
   received: SyncPreferences | undefined,
   now: number,
-): { send: number | null } | { adopt: SharedSettings } | null {
-  if (prefs?.pending) return { send: Math.max(0, now - prefs.at) };
+): { send?: number | null; adopt?: SharedSettings } | null {
+  if (prefs?.pending) {
+    const send = Math.max(0, now - prefs.at);
+    return prefs.fresh && received ? { send, adopt: rebaseShared(settings, received) } : { send };
+  }
   const untouched = !prefs && sameShared(settings, createDefaultSettings());
   if (!received) return untouched ? null : { send: null };
   if (!untouched || sameShared(settings, received)) return null;

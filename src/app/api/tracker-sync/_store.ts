@@ -66,8 +66,8 @@ export async function updateState(
 ): Promise<SyncState | null> {
   const dev = process.env.DB_HOST ? null : await devStore();
   if (dev) {
-    const next = merge(parse(await dev.readRaw()));
-    await dev.writeRaw(JSON.stringify(next));
+    let next: SyncState = {};
+    await dev.updateRaw((raw) => JSON.stringify((next = merge(parse(raw)))));
     return next;
   }
   const conn = await getDbConnection();
