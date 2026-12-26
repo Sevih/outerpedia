@@ -77,10 +77,10 @@ const jp: Record<TranslationKey, string> = {
     'Outerpediaはアウタープレーンのコミュニティ主導のWikiとデータベースです。キャラクタービルド、ティアリスト、攻略ガイド、装備推奨など。',
   'page.characters.title': 'アウタープレーン キャラクターデータベース',
   'page.characters.description':
-    'アウタープレーンの全キャラクターを閲覧。属性、クラス、レアリティでフィルター。スキル、ステータス、装備の詳細を確認。{monthYear}更新。',
+    'アウタープレーンの全キャラクターを閲覧。属性、クラス、レアリティでフィルター。スキル、ステータス、装備の詳細を確認。',
   'page.equipments.title': 'アウタープレーン 装備データベース',
   'page.equipments.description':
-    'アウタープレーンの全装備を探索。武器、アクセサリー、タリスマン、セット効果のステータス比較。{monthYear}更新。',
+    'アウタープレーンの全装備を探索。武器、アクセサリー、タリスマン、セット効果のステータス比較。',
   'page.equipment.meta_description':
     '{name} — ステータス、メイン/サブオプション、パッシブ効果、覚醒、入手方法。Outerpediaの装備詳細。',
   'page.equipment.title_suffix': ' — Outerplane {type}',

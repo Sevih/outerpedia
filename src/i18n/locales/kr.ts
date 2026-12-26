@@ -76,10 +76,10 @@ const kr: Record<TranslationKey, string> = {
     'Outerpedia는 아우터플레인의 커뮤니티 기반 위키 및 데이터베이스입니다. 캐릭터 빌드, 티어 리스트, 공략 가이드, 장비 추천 등.',
   'page.characters.title': '아우터플레인 캐릭터 데이터베이스',
   'page.characters.description':
-    '아우터플레인의 모든 캐릭터를 탐색하세요. 속성, 클래스, 희귀도로 필터링. 스킬, 스탯, 장비 정보 확인. {monthYear} 업데이트.',
+    '아우터플레인의 모든 캐릭터를 탐색하세요. 속성, 클래스, 희귀도로 필터링. 스킬, 스탯, 장비 정보 확인.',
   'page.equipments.title': '아우터플레인 장비 데이터베이스',
   'page.equipments.description':
-    '아우터플레인의 모든 장비를 탐색하세요. 무기, 악세서리, 탈리스만, 세트 효과 비교. {monthYear} 업데이트.',
+    '아우터플레인의 모든 장비를 탐색하세요. 무기, 악세서리, 탈리스만, 세트 효과 비교.',
   'page.equipment.meta_description':
     '{name} — 스탯, 메인/서브 옵션, 패시브 효과, 각성, 획득 경로. Outerpedia 장비 상세 정보.',
   'page.equipment.title_suffix': ' — Outerplane {type}',

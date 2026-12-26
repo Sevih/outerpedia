@@ -86,10 +86,10 @@ const en = {
     'Outerpedia is a community-driven wiki and database for Outerplane. Find character builds, tier lists, guides, equipment recommendations, and more.',
   'page.characters.title': 'Outerplane Characters Database',
   'page.characters.description':
-    'Browse all Outerplane characters. Filter by element, class, and rarity. View skills, stats, and equipment details. Updated {monthYear}.',
+    'Browse all Outerplane characters. Filter by element, class, and rarity. View skills, stats, and equipment details.',
   'page.equipments.title': 'Outerplane Equipment Database',
   'page.equipments.description':
-    'Explore all Outerplane weapons, accessories, talismans, and armor sets. Compare stats and find the best gear for your characters. Updated {monthYear}.',
+    'Explore all Outerplane weapons, accessories, talismans, and armor sets. Compare stats and find the best gear for your characters.',
   'page.equipment.meta_description':
     '{name} — stats, main and substats, passive effects, ascension, and where to get it in Outerplane. Full breakdown on Outerpedia.',
   'page.equipment.title_suffix': ' — Outerplane {type}',

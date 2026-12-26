@@ -76,10 +76,10 @@ const zh: Record<TranslationKey, string> = {
     'Outerpedia是异域战记的社区维基和数据库：查找角色配装、节奏榜、攻略指南、装备推荐等。',
   'page.characters.title': '异域战记 角色数据库',
   'page.characters.description':
-    '浏览异域战记全部角色，查看属性、技能和推荐装备详情。可按属性、战斗类型、星级筛选。{monthYear}更新。',
+    '浏览异域战记全部角色，查看属性、技能和推荐装备详情。可按属性、战斗类型、星级筛选。',
   'page.equipments.title': '异域战记 装备数据库',
   'page.equipments.description':
-    '异域战记全部装备：武器、饰品、护身符、套装\n探索对比数值、技能，找到适用角色。{monthYear}更新。',
+    '异域战记全部装备：武器、饰品、护身符、套装\n探索对比数值、技能，找到适用角色。',
   'page.equipment.meta_description':
     '{name} — 属性、主属性与副属性、被动效果、觉醒及获取途径。Outerpedia 装备详解。',
   'page.equipment.title_suffix': ' — Outerplane {type}',

@@ -78,10 +78,10 @@ const es: Record<TranslationKey, string> = {
     'Outerpedia es una wiki y base de datos de la comunidad de Outerplane. Encuentra builds de personajes, tier lists, guías, recomendaciones de equipo y más.',
   'page.characters.title': 'Base de Datos de Personajes de Outerplane',
   'page.characters.description':
-    'Explora todos los personajes de Outerplane. Filtra por elemento, clase y rareza. Consulta habilidades, estadísticas y equipo. Actualizado {monthYear}.',
+    'Explora todos los personajes de Outerplane. Filtra por elemento, clase y rareza. Consulta habilidades, estadísticas y equipo.',
   'page.equipments.title': 'Base de Datos de Equipo de Outerplane',
   'page.equipments.description':
-    'Armas, accesorios, talismanes y conjuntos de armadura de Outerplane: compara estadísticas y encuentra el mejor equipo. Actualizado {monthYear}.',
+    'Armas, accesorios, talismanes y conjuntos de armadura de Outerplane: compara estadísticas y encuentra el mejor equipo.',
   'page.equipment.meta_description':
     '{name} — estadísticas principales y secundarias, efectos pasivos, ascenso y dónde obtenerlo en Outerplane. Ficha en Outerpedia.',
   'page.equipment.title_suffix': ' — {type} Outerplane',
