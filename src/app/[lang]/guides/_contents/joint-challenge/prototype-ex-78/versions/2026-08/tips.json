@@ -3,7 +3,7 @@
     {
       "en": "S1 prioritizes the leftmost enemy - place a {C/Healer} to prevent {B/REDUCED_DAMAGE_TAKEN} buff.",
       "jp": "S1は最も左側の敵を優先 - {B/REDUCED_DAMAGE_TAKEN}バフを防ぐため{C/Healer}を配置。",
-      "kr": "S1은 가장 왼쪽의 적을 우선 공격 - {B/REDUCED_DAMAGE_TAKEN} 버프를 방지하려면 {C/Healer}를 배치.",
+      "kr": "S1은 가장 왼쪽의 적을 우선 공격 - {B/REDUCED_DAMAGE_TAKEN} 버프를 방지하려면 {C/Healer}을 배치.",
       "zh": "S1优先攻击最左侧的敌人 - 放置{C/Healer}以防止{B/REDUCED_DAMAGE_TAKEN}增益。",
       "fr": "Le S1 vise l'ennemi le plus à gauche — placez-y un {C/Healer} pour empêcher le buff {B/REDUCED_DAMAGE_TAKEN}.",
       "es": "S1 prioriza al enemigo más a la izquierda: coloca un {C/Healer} para evitar el bono {B/REDUCED_DAMAGE_TAKEN}."
