@@ -390,6 +390,36 @@ describe('synchronisation', () => {
       expect(state.settings.enabledTasks.daily).toEqual(without(ARENA, 'shop-fp-gold'));
     });
 
+    it('dépôt refusé après la reprise : une case remise à la main le reste (R-495)', async () => {
+      const { enabledTasks } = state.settings;
+      const daily = enabledTasks.daily.filter((id) => id !== ARENA);
+      const deposit = { ok: false, status: 429 };
+      const deposits = serve(
+        { at: NOON, enabledTasks: { ...enabledTasks, daily }, buysChaosRiftExtraEntry: false },
+        deposit,
+      );
+      const good = fetch;
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => ({ ok: false, status: 503 })),
+      );
+      importText(`sync:${KEY}`);
+      await settle();
+      act(() => state.toggleEnabled('shop-fp-gold', 'daily'));
+      vi.stubGlobal('fetch', good);
+      await run(2);
+      // Liste reprise, dépôt refusé : la case enlevée par le serveur est remise ici.
+      expect(deposits()).toHaveLength(1);
+      expect(state.settings.enabledTasks.daily).not.toContain(ARENA);
+      act(() => state.toggleEnabled(ARENA, 'daily'));
+      await run(2);
+      Object.assign(deposit, { ok: true, status: 200 });
+      await run(20);
+      const expected = enabledTasks.daily.filter((id) => id !== 'shop-fp-gold');
+      expect(state.settings.enabledTasks.daily).toEqual(expected);
+      expect(deposits().at(-1).enabledTasks.daily).toEqual(expected);
+    });
+
     it('navigateur neuf : reprend la liste du serveur sans rien déposer', async () => {
       const { enabledTasks } = state.settings;
       const daily = enabledTasks.daily.filter((id) => id !== ARENA);
