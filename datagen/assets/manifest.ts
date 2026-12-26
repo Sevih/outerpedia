@@ -1193,12 +1193,10 @@ export function buildAssetManifest(): AssetRequest[] {
   // l'ancien site, rapatrié dans `data/editorial` le 22/07) et ces douze y sont
   // toutes — c'est notre chrome de navigation, pas de la donnée de jeu, et il n'a
   // aucune raison de suivre les refontes d'UI de l'éditeur.
-  // Entrées ajoutées depuis le gel, pour le Chaos Rift (1.4.23), qui n'a AUCUN
-  // glyphe de menu : `CM_Adventure_Chaos_Lift`, la vignette de décor (255×152)
-  // convertie telle quelle en webp q90 (choix de sevih, 10/12/2026, revue R-008),
-  // puis `CM_Irregular_Annihilate` (sceau 176×176 de `outgame/re_common`, même
-  // conversion), choisie par sevih le 11/12/2026 pour remplacer la première.
-  // L'ancienne reste au pool tant qu'une catégorie la cite.
+  // Entrée ajoutée depuis le gel, pour le Chaos Rift (1.4.23), qui n'a AUCUN
+  // glyphe de menu : `CM_Irregular_Annihilate` (sceau 176×176 de
+  // `outgame/re_common`, converti tel quel en webp q90), choisie par sevih le
+  // 11/12/2026.
   //
   // Même règle pour les BANNIÈRES des guides (`T_Banner_*` du meta.json) : toute
   // icône que le pool possède vient de l'UI déjà validée à l'écran, pas d'une
@@ -1316,7 +1314,10 @@ export function buildAssetManifest(): AssetRequest[] {
   // par aucun effet) et `choices[].image` (`ChaosDungeonButtonImg`, textures
   // `T_Chaos_Lift_*` de texture/chaoslift). Namespace propre
   // `images/ui/chaos-rift/{buff,boss}/` (clés convenues avec guides le 10/12) :
-  // la vignette n'est pas le portrait `MT_*` du namespace boss, rien n'est en double.
+  // la vignette n'est pas le portrait `MT_*` du namespace boss. Les 11 vignettes
+  // existent AUSSI sous `images/ui/guides/` (icône du meta de chaque guide, lue
+  // par le site) : doublon gardé exprès, 299 Ko. Cette copie-ci sert Gear Solver
+  // (`solver/team-bosses.json`), y compris pour un boss qui n'a pas de guide.
   {
     const chaos = load('chaos-rift.json') as unknown as ChaosRiftFile;
     for (const icon of new Set(chaos.bossBuffs.map((b) => b.icon)))
