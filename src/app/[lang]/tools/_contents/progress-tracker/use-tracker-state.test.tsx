@@ -246,6 +246,106 @@ describe('synchronisation', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
+  describe('préférences', () => {
+    const ARENA = 'shop-starmem-arena';
+    type Call = [url: string, init: RequestInit];
+    /** Seconde par seconde : `act` ne rend l'écran qu'à sa sortie. */
+    const run = async (seconds: number) => {
+      for (let i = 0; i < seconds; i += 1) await settle(1_000);
+    };
+    /** Serveur de test : rend `preferences`, garde les dépôts acceptés. */
+    const serve = (preferences?: object, deposit: object = { ok: true, status: 200 }) => {
+      vi.setSystemTime(NOON);
+      let kept = preferences;
+      const fetchMock = vi.fn(async (...[, init]: Call) => {
+        if (init.method !== 'PUT')
+          return { ok: true, status: 200, json: async () => ({ cycles: {}, preferences: kept }) };
+        if ('ok' in deposit && deposit.ok) kept = { at: NOON, ...JSON.parse(String(init.body)) };
+        return deposit;
+      });
+      vi.stubGlobal('fetch', fetchMock);
+      return () =>
+        fetchMock.mock.calls
+          .filter(([, init]) => init.method === 'PUT')
+          .map(([, init]) => JSON.parse(String(init.body)));
+    };
+
+    it('sans clé : une case changée n’appelle rien et ne note rien', async () => {
+      const deposits = serve();
+      act(() => state.toggleEnabled(ARENA, 'daily'));
+      await run(60);
+      expect(fetch).not.toHaveBeenCalled();
+      expect(deposits()).toEqual([]);
+      expect(localStorage.getItem('outerpedia:progress-tracker:sync')).toBeNull();
+    });
+
+    it('changées à la main : un seul dépôt une seconde après, préférences seules', async () => {
+      const deposits = serve();
+      importText(`sync:${KEY}`);
+      await run(10);
+      expect(deposits()).toEqual([]); // jamais réglé : rien
+      act(() => state.toggleEnabled(ARENA, 'daily'));
+      await settle(500);
+      act(() => state.setSettings({ ...state.settings, buysChaosRiftExtraEntry: true }));
+      await settle(1_000);
+      expect(deposits()).toEqual([
+        {
+          version: 1,
+          ageMs: 1_000,
+          enabledTasks: state.settings.enabledTasks,
+          buysChaosRiftExtraEntry: true,
+        },
+      ]);
+      expect(deposits()[0].enabledTasks.daily).not.toContain(ARENA);
+      await run(60);
+      expect(deposits()).toHaveLength(1);
+    });
+
+    it('un autre réglage changé : aucun dépôt', async () => {
+      const deposits = serve();
+      importText(`sync:${KEY}`);
+      await settle();
+      act(() => state.setSettings({ ...state.settings, displayMode: 'single-page' }));
+      await run(20);
+      expect(deposits()).toEqual([]);
+    });
+
+    it('dépôt limité (429) : silencieux, retenté avec son âge', async () => {
+      const deposit = { ok: false, status: 429 };
+      const deposits = serve(undefined, deposit);
+      importText(`sync:${KEY}`);
+      await settle();
+      act(() => state.toggleEnabled(ARENA, 'daily'));
+      await settle(1_000);
+      expect(state.syncStatus).toMatchObject({ ok: true });
+      Object.assign(deposit, { ok: true, status: 200 });
+      await run(9);
+      expect(deposits().map((d) => d.ageMs)).toEqual([1_000, 10_000]);
+      await run(20);
+      expect(deposits()).toHaveLength(2);
+    });
+
+    it('navigateur neuf : reprend la liste du serveur sans rien déposer', async () => {
+      const { enabledTasks } = state.settings;
+      const daily = enabledTasks.daily.filter((id) => id !== ARENA);
+      const deposits = serve({
+        at: NOON,
+        enabledTasks: { ...enabledTasks, daily },
+        buysChaosRiftExtraEntry: true,
+      });
+      importText(`sync:${KEY}`);
+      await settle();
+      expect(state.settings.enabledTasks.daily).toEqual(daily);
+      expect(state.settings.buysChaosRiftExtraEntry).toBe(true);
+      // Remise à la main : elle part, et la reprise ne revient pas dessus.
+      act(() => state.toggleEnabled(ARENA, 'daily'));
+      await run(30);
+      expect(state.settings.enabledTasks.daily).toContain(ARENA);
+      expect(deposits()).toHaveLength(1);
+      expect(deposits()[0].enabledTasks.daily).toContain(ARENA);
+    });
+  });
+
   it('clé mal formée : erreur d’import, rien n’est enregistré', () => {
     importText('sync:court');
     expect(state.importError).toBe(true);

@@ -7,12 +7,17 @@
  * (jour, semaine, mois, en UTC) : un cycle passé n'est plus rendu, il n'y a
  * donc rien à remettre à zéro. Les réglages, eux, sont des ÉTATS : ils valent
  * jusqu'au prochain envoi qui les porte.
+ *
+ * Dans l'autre sens, le navigateur ne dépose QU'UNE chose : ses préférences
+ * (tâches activées, entrée achetée du Chaos Rift), rendues à l'expéditeur.
  */
 import type { StoreSpec } from '@/lib/client-storage';
-import { TASK_DEFINITIONS, TASK_TYPES, type TaskType } from './tasks';
+import { LATE_TASK_IDS, TASK_DEFINITIONS, TASK_TYPES, type TaskType } from './tasks';
 import {
+  createDefaultSettings,
   cycleStart,
   getTaskMaxCount,
+  normalizeSettings,
   withTaskCount,
   type UserProgress,
   type UserSettings,
@@ -53,7 +58,27 @@ export interface SyncCycle {
   counts: Counts;
 }
 export type SyncCycles = Partial<Record<TaskType, SyncCycle>>;
-export type SyncState = SyncCycles & { settings?: { at: number; values: SyncSettings } };
+
+/** Les seuls réglages que le navigateur dépose. */
+export type SharedSettings = Pick<UserSettings, 'enabledTasks' | 'buysChaosRiftExtraEntry'>;
+/** Préférences rendues à l'expéditeur ; `at` = heure (serveur) du dernier changement. */
+export type SyncPreferences = SharedSettings & { at: number };
+/** Dépôt d'un navigateur (PUT). */
+export interface PreferencesDeposit extends SharedSettings {
+  /**
+   * Temps écoulé depuis le changement fait À LA MAIN : un âge, pas une heure,
+   * pour que l'horloge du navigateur ne compte pas. `null` : liste d'avant, sans
+   * date, prise seulement si le serveur n'en a aucune.
+   */
+  ageMs: number | null;
+  unknown: string[];
+}
+
+export type SyncState = SyncCycles & {
+  settings?: { at: number; values: SyncSettings };
+  /** `offeredTasks` (tâches connues au dépôt) reste au serveur, voir `currentPreferences`. */
+  preferences?: SyncPreferences & Pick<UserSettings, 'offeredTasks'>;
+};
 
 /** Réponse du GET : les cycles en cours à l'heure `now` du serveur. */
 export interface SyncResponse {
@@ -62,6 +87,8 @@ export interface SyncResponse {
   cycles: SyncCycles;
   /** Derniers réglages reçus, sans limite de durée ; absent si aucun envoi n'en a porté. */
   settings?: SyncState['settings'];
+  /** Absent si aucun navigateur n'a rien déposé. */
+  preferences?: SyncPreferences;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -138,6 +165,68 @@ export function mergeSyncState(state: SyncState, payload: SyncPayload): SyncStat
   return next;
 }
 
+const DEPOSIT_FIELDS = ['version', 'ageMs', 'enabledTasks', 'buysChaosRiftExtraEntry'];
+/** Borne d'une liste d'ids : la plus longue en compte 33. */
+const MAX_IDS = 200;
+
+/** Les trois listes d'ids, toutes présentes ; ids inconnus écartés et signalés. */
+function parseEnabledTasks(
+  raw: unknown,
+  unknown: string[],
+): UserSettings['enabledTasks'] | undefined {
+  if (!isRecord(raw) || Object.keys(raw).length !== TASK_TYPES.length) return undefined;
+  const out: UserSettings['enabledTasks'] = { daily: [], weekly: [], monthly: [] };
+  for (const type of TASK_TYPES) {
+    const ids = raw[type];
+    if (!Array.isArray(ids) || ids.length > MAX_IDS) return undefined;
+    for (const id of new Set<unknown>(ids)) {
+      if (typeof id !== 'string') return undefined;
+      if (Object.hasOwn(TASK_DEFINITIONS[type], id)) out[type].push(id);
+      else unknown.push(`${type}/${id}`.slice(0, 80));
+    }
+  }
+  return out;
+}
+
+/**
+ * Lit un dépôt. STRICT : la clé du navigateur n'a que ce droit, un champ de plus
+ * (compte, réglage) refuse tout.
+ */
+export function parseDeposit(raw: unknown): PreferencesDeposit | undefined {
+  if (!isRecord(raw) || raw.version !== SYNC_VERSION) return undefined;
+  if (Object.keys(raw).some((k) => !DEPOSIT_FIELDS.includes(k))) return undefined;
+  const { ageMs, buysChaosRiftExtraEntry } = raw;
+  if (ageMs !== null && !(ageMs === 0 || isTime(ageMs))) return undefined;
+  if (typeof buysChaosRiftExtraEntry !== 'boolean') return undefined;
+  const unknown: string[] = [];
+  const enabledTasks = parseEnabledTasks(raw.enabledTasks, unknown);
+  return enabledTasks && { ageMs, enabledTasks, buysChaosRiftExtraEntry, unknown };
+}
+
+/** Range un dépôt : le dernier changement fait à la main l'emporte, liste entière. */
+export function mergeDeposit(
+  state: SyncState,
+  deposit: PreferencesDeposit,
+  now: number,
+): SyncState {
+  const { ageMs, enabledTasks, buysChaosRiftExtraEntry } = deposit;
+  const prev = state.preferences;
+  const at = Math.max(1, now - (ageMs ?? 0));
+  if (prev && (ageMs === null || at < prev.at)) return state;
+  const offeredTasks = [...LATE_TASK_IDS];
+  return { ...state, preferences: { at, enabledTasks, buysChaosRiftExtraEntry, offeredTasks } };
+}
+
+/**
+ * Préférences à rendre, passées par la même normalisation que la page : une
+ * tâche ajoutée au site depuis le dépôt y est active, comme à l'écran.
+ */
+export function currentPreferences({ preferences }: SyncState): SyncPreferences | undefined {
+  if (!preferences) return undefined;
+  const { enabledTasks, buysChaosRiftExtraEntry } = normalizeSettings(preferences);
+  return { at: preferences.at, enabledTasks, buysChaosRiftExtraEntry };
+}
+
 /** Les seuls cycles en cours à `now` (sans les réglages). */
 export function currentSyncState(state: SyncState, now: number): SyncCycles {
   return Object.fromEntries(
@@ -162,6 +251,19 @@ export function coerceSyncState(raw: unknown): SyncState {
     const values = parseSettings(raw.settings.values, []);
     if (values) out.settings = { at: raw.settings.at, values };
   }
+  if (isRecord(raw.preferences) && isTime(raw.preferences.at)) {
+    const { at, buysChaosRiftExtraEntry, offeredTasks } = raw.preferences;
+    const enabledTasks = parseEnabledTasks(raw.preferences.enabledTasks, []);
+    if (enabledTasks)
+      out.preferences = {
+        at,
+        enabledTasks,
+        buysChaosRiftExtraEntry: buysChaosRiftExtraEntry === true,
+        offeredTasks: Array.isArray(offeredTasks)
+          ? offeredTasks.filter((id) => typeof id === 'string')
+          : [],
+      };
+  }
   return out;
 }
 
@@ -178,6 +280,8 @@ export interface SyncClient {
   /** Clé de lecture ; `null` = synchronisation inactive, aucun appel. */
   key: string | null;
   applied: SyncApplied;
+  /** Dernier changement de préférences fait à la main ici ; absent : aucun. */
+  prefs?: { at: number; pending: boolean };
 }
 
 export const SYNC_SPEC: StoreSpec<SyncClient> = {
@@ -196,6 +300,35 @@ export function parseSyncCommand(text: string): { key: string | null } | 'invali
   const key = m[1].trim();
   if (!key) return { key: null };
   return /^[A-Za-z0-9_-]{32,128}$/.test(key) ? { key } : 'invalid';
+}
+
+export const sameShared = (a: SharedSettings, b: SharedSettings): boolean =>
+  a.buysChaosRiftExtraEntry === b.buysChaosRiftExtraEntry &&
+  TASK_TYPES.every((type) => {
+    const ids = new Set(b.enabledTasks[type]);
+    return (
+      a.enabledTasks[type].length === ids.size && a.enabledTasks[type].every((x) => ids.has(x))
+    );
+  });
+
+/**
+ * Que faire des préférences après une lecture ? Un changement à la main part
+ * avec son âge. Sans lui, un navigateur aux réglages par défaut ne dépose rien et
+ * REPREND ceux du serveur : sinon, sa première case changée écraserait la bonne
+ * liste. Un navigateur réglé avant cette version comble un serveur vide.
+ */
+export function preferencesStep(
+  prefs: SyncClient['prefs'],
+  settings: SharedSettings,
+  received: SyncPreferences | undefined,
+  now: number,
+): { send: number | null } | { adopt: SharedSettings } | null {
+  if (prefs?.pending) return { send: Math.max(0, now - prefs.at) };
+  const untouched = !prefs && sameShared(settings, createDefaultSettings());
+  if (!received) return untouched ? null : { send: null };
+  if (!untouched || sameShared(settings, received)) return null;
+  const { enabledTasks, buysChaosRiftExtraEntry } = received;
+  return { adopt: { enabledTasks, buysChaosRiftExtraEntry } };
 }
 
 /**

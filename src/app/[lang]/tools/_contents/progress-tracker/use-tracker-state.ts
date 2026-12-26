@@ -18,6 +18,7 @@ import {
   applySyncSettings,
   applySyncState,
   parseSyncCommand,
+  sameShared,
   type SyncApplied,
   type SyncState,
 } from './sync';
@@ -32,6 +33,7 @@ import {
   reconcileProgress,
   type SeasonWindows,
   type UserProgress,
+  type UserSettings,
   withTaskCount,
 } from './tracker';
 import type { SettingsTab } from './contracts';
@@ -93,7 +95,18 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
     setProgress(next.progress);
     return next.applied;
   };
-  const { syncStatus, setSyncKey } = useTrackerSync(ready, onReceive);
+  const { syncStatus, setSyncKey, markChanged } = useTrackerSync(
+    ready,
+    onReceive,
+    settings,
+    (shared) => setSettings((prev) => ({ ...normalizeSettings(prev), ...shared })),
+  );
+
+  /** Réglages changés à la main (fenêtre de réglages), et eux seuls. */
+  const changeSettings = (next: UserSettings) => {
+    setSettings(next);
+    if (!sameShared(settings, normalizeSettings(next))) markChanged();
+  };
 
   /**
    * Écrit la progression à l'heure du GESTE, pas à celle du dernier tic : une
@@ -143,7 +156,7 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
 
   const toggleEnabled = (taskId: string, type: TaskType) => {
     const list = settings.enabledTasks[type];
-    setSettings({
+    changeSettings({
       ...settings,
       enabledTasks: {
         ...settings.enabledTasks,
@@ -180,7 +193,7 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
 
   return {
     setProgress,
-    setSettings,
+    setSettings: changeSettings,
     now,
     activeTab,
     setActiveTab,

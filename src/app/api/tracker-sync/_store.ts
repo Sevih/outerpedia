@@ -17,7 +17,7 @@ function ensureTable(conn: DbConnection): Promise<unknown> {
     .query(
       `CREATE TABLE IF NOT EXISTS tracker_sync (
          id TINYINT NOT NULL PRIMARY KEY,
-         state VARCHAR(8192) NOT NULL,
+         state VARCHAR(16384) NOT NULL,
          updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
        ) ENGINE=InnoDB DEFAULT CHARSET=ascii`,
     )
@@ -60,15 +60,18 @@ export async function readState(): Promise<SyncState | null> {
   }
 }
 
-/** Applique `merge` à l'état, sous verrou. `false` : stockage indisponible. */
-export async function updateState(merge: (state: SyncState) => SyncState): Promise<boolean> {
+/** Applique `merge` à l'état, sous verrou, et rend le nouvel état. `null` : stockage indisponible. */
+export async function updateState(
+  merge: (state: SyncState) => SyncState,
+): Promise<SyncState | null> {
   const dev = process.env.DB_HOST ? null : await devStore();
   if (dev) {
-    await dev.writeRaw(JSON.stringify(merge(parse(await dev.readRaw()))));
-    return true;
+    const next = merge(parse(await dev.readRaw()));
+    await dev.writeRaw(JSON.stringify(next));
+    return next;
   }
   const conn = await getDbConnection();
-  if (!conn) return false;
+  if (!conn) return null;
   try {
     await ensureTable(conn);
     // La ligne existe avant le verrou : deux premiers envois ne se croisent pas.
@@ -77,15 +80,14 @@ export async function updateState(merge: (state: SyncState) => SyncState): Promi
     const [rows] = await conn.query<RowDataPacket[]>(
       'SELECT state FROM tracker_sync WHERE id = 1 FOR UPDATE',
     );
-    await conn.execute('UPDATE tracker_sync SET state = ? WHERE id = 1', [
-      JSON.stringify(merge(parse(rows[0]?.state))),
-    ]);
+    const next = merge(parse(rows[0]?.state));
+    await conn.execute('UPDATE tracker_sync SET state = ? WHERE id = 1', [JSON.stringify(next)]);
     await conn.query('COMMIT');
-    return true;
+    return next;
   } catch (err) {
     // Fermer la connexion annule la transaction ouverte.
     console.error('[tracker-sync] écriture en échec', err);
-    return false;
+    return null;
   } finally {
     await conn.end().catch(() => {});
   }

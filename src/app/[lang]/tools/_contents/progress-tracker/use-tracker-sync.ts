@@ -6,11 +6,22 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { useStoredState } from '@/lib/client-storage';
-import { SYNC_PATH, SYNC_SPEC, coerceSyncState, type SyncApplied, type SyncState } from './sync';
+import {
+  SYNC_PATH,
+  SYNC_SPEC,
+  SYNC_VERSION,
+  coerceSyncState,
+  preferencesStep,
+  type SharedSettings,
+  type SyncApplied,
+  type SyncState,
+} from './sync';
 
 const POLL_MS = 10_000;
 /** Sous l'intervalle : une lecture sans réponse ne fait pas sauter la suivante. */
 const TIMEOUT_MS = 8_000;
+/** Des cases changées à la suite partent en un seul dépôt. */
+const DEPOSIT_DELAY_MS = 1_000;
 
 export type SyncStatus = { ok: true; at: number } | { ok: false } | null;
 
@@ -18,16 +29,21 @@ export function useTrackerSync(
   ready: boolean,
   /** Reporte l'état reçu ; rend les valeurs appliquées, `null` si rien n'a changé. */
   onReceive: (received: SyncState, applied: SyncApplied) => SyncApplied | null,
+  settings: SharedSettings,
+  /** Reprend les préférences du serveur (navigateur jamais réglé). */
+  onAdopt: (shared: SharedSettings) => void,
 ) {
   const [client, setClient, clientReady] = useStoredState(SYNC_SPEC);
   const [status, setStatus] = useState<SyncStatus>(null);
   const { key } = client;
 
   // La lecture en cours s'achève sur l'état du moment, pas sur celui du départ.
-  const latest = useRef({ applied: client.applied, onReceive });
+  const latest = useRef({ client, onReceive, settings, onAdopt });
   useEffect(() => {
-    latest.current = { applied: client.applied, onReceive };
+    latest.current = { client, onReceive, settings, onAdopt };
   });
+  /** Lecture à la demande ; `null` quand l'onglet est caché ou sans clé. */
+  const pullNow = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     if (!ready || !clientReady || !key) return;
@@ -37,23 +53,57 @@ export function useTrackerSync(
     const pull = async () => {
       if (current) return;
       const own = (current = new AbortController());
-      try {
-        const res = await fetch(SYNC_PATH, {
-          headers: { Authorization: `Bearer ${key}` },
+      const call = (init?: RequestInit) =>
+        fetch(SYNC_PATH, {
+          ...init,
+          headers: { ...init?.headers, Authorization: `Bearer ${key}` },
           cache: 'no-store',
           signal: AbortSignal.any([own.signal, AbortSignal.timeout(TIMEOUT_MS)]),
         });
+      try {
+        const res = await call();
         // Trop de pages ouvertes : la limite se lève seule dans la minute, le
         // dernier état affiché reste.
         if (res.status === 429) return;
         if (!res.ok) throw new Error(String(res.status));
-        const body = (await res.json()) as { cycles?: object; settings?: unknown };
+        const body = (await res.json()) as {
+          cycles?: object;
+          settings?: unknown;
+          preferences?: unknown;
+        };
         if (own.signal.aborted) return;
-        const applied = latest.current.onReceive(
-          coerceSyncState({ ...body.cycles, settings: body.settings }),
-          latest.current.applied,
-        );
+        const received = coerceSyncState({
+          ...body.cycles,
+          settings: body.settings,
+          preferences: body.preferences,
+        });
+        const { client, settings, onReceive, onAdopt } = latest.current;
+        const applied = onReceive(received, client.applied);
         if (applied) setClient((prev) => ({ ...prev, applied }));
+
+        const { prefs } = client;
+        const step = preferencesStep(prefs, settings, received.preferences, Date.now());
+        if (step && 'adopt' in step) onAdopt(step.adopt);
+        else if (step) {
+          const { enabledTasks, buysChaosRiftExtraEntry } = settings;
+          const sent = await call({
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              version: SYNC_VERSION,
+              ageMs: step.send,
+              enabledTasks,
+              buysChaosRiftExtraEntry,
+            }),
+          });
+          if (sent.status !== 429 && !sent.ok) throw new Error(String(sent.status));
+          if (own.signal.aborted) return;
+          // Un changement fait pendant l'envoi reste à déposer.
+          if (sent.ok && prefs)
+            setClient((prev) =>
+              prev.prefs?.at === prefs.at ? { ...prev, prefs: { ...prefs, pending: false } } : prev,
+            );
+        }
         setStatus({ ok: true, at: Date.now() });
       } catch {
         if (!own.signal.aborted) setStatus({ ok: false });
@@ -62,6 +112,7 @@ export function useTrackerSync(
       }
     };
     const pause = () => {
+      pullNow.current = null;
       clearInterval(timer);
       current?.abort();
       current = null;
@@ -70,6 +121,7 @@ export function useTrackerSync(
     const follow = () => {
       pause();
       if (document.hidden) return;
+      pullNow.current = () => void pull();
       void pull();
       timer = setInterval(() => void pull(), POLL_MS);
     };
@@ -81,7 +133,18 @@ export function useTrackerSync(
     };
   }, [ready, clientReady, key, setClient]);
 
+  const changedAt = client.prefs?.pending ? client.prefs.at : null;
+  useEffect(() => {
+    if (changedAt === null) return;
+    const id = setTimeout(() => pullNow.current?.(), DEPOSIT_DELAY_MS);
+    return () => clearTimeout(id);
+  }, [changedAt]);
+
   return {
+    /** Préférences changées À LA MAIN : à déposer. Sans clé, rien n'est noté. */
+    markChanged: () => {
+      if (key) setClient((prev) => ({ ...prev, prefs: { at: Date.now(), pending: true } }));
+    },
     syncStatus: key ? status : null,
     /** Change ou retire la clé ; les valeurs déjà appliquées repartent de rien. */
     setSyncKey: (next: string | null) => {

@@ -7,9 +7,13 @@ import {
   applySyncState,
   coerceSyncState,
   currentSyncState,
+  currentPreferences,
+  mergeDeposit,
   mergeSyncState,
+  parseDeposit,
   parseSyncCommand,
   parseSyncPayload,
+  preferencesStep,
   type SyncState,
 } from './sync';
 import { TASK_DEFINITIONS } from './tasks';
@@ -203,6 +207,73 @@ describe('réglages', () => {
     const { applied } = applySyncSettings(settings, got({ hasVeronicaPremiumPack: true }), {});
     const r = applySyncState(view, received({ [ID]: 1 }), applied, settings, NOON);
     expect(r.applied.settings).toEqual({ hasVeronicaPremiumPack: true });
+  });
+});
+
+describe('préférences', () => {
+  const LATE = 'shop-starmem-supply-ticket';
+  const shared = (off: string[], extra = false) => ({
+    enabledTasks: {
+      ...settings.enabledTasks,
+      daily: settings.enabledTasks.daily.filter((id) => !off.includes(id)),
+    },
+    buysChaosRiftExtraEntry: extra,
+  });
+  const stored = (off: string[], ageMs: number | null = 0): SyncState =>
+    mergeDeposit({}, parseDeposit({ version: 1, ageMs, ...shared(off) })!, NOON);
+
+  it('dépôt et état complets : dans les limites', () => {
+    const enabledTasks = Object.fromEntries(
+      Object.entries(TASK_DEFINITIONS).map(([type, defs]) => [type, Object.keys(defs)]),
+    );
+    const body = { version: 1, ageMs: 1e12, enabledTasks, buysChaosRiftExtraEntry: false };
+    expect(JSON.stringify(body).length).toBeLessThan(SYNC_MAX_BYTES / 2);
+    const tasks = Object.fromEntries(
+      Object.entries(TASK_DEFINITIONS).map(([type, defs]) => [
+        type,
+        Object.fromEntries(Object.keys(defs).map((id) => [id, 1000])),
+      ]),
+    );
+    const full = mergeSyncState(mergeDeposit({}, parseDeposit(body)!, NOON), payload(NOON, tasks));
+    // Colonne `state` : VARCHAR(16384).
+    expect(JSON.stringify(full).length).toBeLessThan(10_000);
+  });
+
+  it('l’aller-retour par le stockage ne perd rien, un envoi de comptes non plus', () => {
+    const a = stored(['ark-raid', 'shop-starmem-arena']);
+    const b = mergeSyncState(a, payload(NOON, { daily: { [ID]: 1 } }));
+    expect(coerceSyncState(JSON.parse(JSON.stringify(b)))).toEqual(b);
+    expect(currentPreferences(b)!.enabledTasks.daily).not.toContain('shop-starmem-arena');
+  });
+
+  it('tâche ajoutée au site depuis le dépôt : active ; retirée avant : le reste', () => {
+    const off = stored([LATE]);
+    expect(currentPreferences(off)!.enabledTasks.daily).not.toContain(LATE);
+    const older = { preferences: { ...off.preferences!, offeredTasks: [] } };
+    expect(currentPreferences(older)!.enabledTasks.daily).toContain(LATE);
+  });
+
+  it('que faire après une lecture', () => {
+    const server = currentPreferences(stored(['shop-starmem-arena']))!;
+    const good = shared(['shop-starmem-arena']);
+    const step = (
+      prefs: { at: number; pending: boolean } | undefined,
+      own: ReturnType<typeof shared>,
+      got?: typeof server,
+    ) => preferencesStep(prefs, own, got, NOON);
+    const mine = shared(['shop-starmem-gold'], true);
+    // Jamais réglé : ne dépose rien, reprend ce que le serveur a.
+    expect(step(undefined, shared([]))).toBeNull();
+    expect(step(undefined, shared([]), server)).toEqual({ adopt: good });
+    expect(step(undefined, good, server)).toBeNull();
+    // Réglé avant cette version : comble un serveur vide, n'écrase jamais.
+    expect(step(undefined, mine)).toEqual({ send: null });
+    expect(step(undefined, mine, server)).toBeNull();
+    // Changé à la main : part avec son âge, même revenu aux réglages par défaut.
+    const changed = { at: NOON - 5000, pending: true };
+    expect(step(changed, mine, server)).toEqual({ send: 5000 });
+    expect(step(changed, shared([]), server)).toEqual({ send: 5000 });
+    expect(step({ ...changed, pending: false }, shared([]), server)).toBeNull();
   });
 });
 

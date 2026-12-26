@@ -1,5 +1,6 @@
 /** Route joignable d'Internet : fermeture sans clé, bornes, et écriture en une ligne. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TASK_DEFINITIONS } from '@/app/[lang]/tools/_contents/progress-tracker/tasks';
 
 const db = vi.hoisted(() => ({
   state: null as string | null,
@@ -63,6 +64,27 @@ const post = (body: unknown, key: string | undefined = WRITE) =>
   );
 const get = (key: string | undefined = READ) =>
   route.GET(new Request(URL_, { headers: auth(key) }));
+const put = (body: unknown, key: string | undefined = READ) =>
+  route.PUT(
+    new Request(URL_, {
+      method: 'PUT',
+      headers: auth(key),
+      body: typeof body === 'string' ? body : JSON.stringify(body),
+    }),
+  );
+/** Dépôt d'un navigateur : tout est actif, sauf `off`. */
+const deposit = (off: string[] = [], over: object = {}) => ({
+  version: 1,
+  ageMs: 0,
+  enabledTasks: Object.fromEntries(
+    Object.entries(TASK_DEFINITIONS).map(([type, defs]) => [
+      type,
+      Object.keys(defs).filter((id) => !off.includes(id)),
+    ]),
+  ),
+  buysChaosRiftExtraEntry: true,
+  ...over,
+});
 const sent = (tasks: object, at = NOW) => ({ version: 1, at, tasks });
 
 describe('sans clé valable : 404 vide, sans ouvrir la base', () => {
@@ -74,6 +96,7 @@ describe('sans clé valable : 404 vide, sans ouvrir la base', () => {
     for (const res of [
       await post(sent({ daily: { [ID]: 1 } }), key ?? READ),
       await get(key ?? WRITE),
+      await put(deposit(), key ?? WRITE),
     ]) {
       expect(res.status).toBe(404);
       expect(await res.text()).toBe('');
@@ -95,6 +118,7 @@ it('deux clés égales : route fermée dans les deux sens', async () => {
   vi.stubEnv('TRACKER_SYNC_READ_KEY', WRITE);
   expect((await post(sent({}))).status).toBe(404);
   expect((await get(WRITE)).status).toBe(404);
+  expect((await put(deposit(), WRITE)).status).toBe(404);
   expect(db.opened).toBe(0);
 });
 
@@ -161,6 +185,93 @@ describe('aller-retour', () => {
 
   it('rien d’envoyé : cycles vides', async () => {
     expect((await (await get()).json()).cycles).toEqual({});
+  });
+});
+
+describe('préférences : le seul droit d’écriture de la clé du navigateur', () => {
+  const OFF = 'shop-starmem-arena';
+  const preferences = async () => (await (await post(sent({}))).json()).preferences;
+
+  it('rien de déposé : champ absent ; déposées : rendues à l’expéditeur et au navigateur', async () => {
+    expect(await (await post(sent({ daily: { [ID]: 1 } }))).json()).not.toHaveProperty(
+      'preferences',
+    );
+    const res = await put(deposit([OFF], { ageMs: 5000 }));
+    expect([res.status, await res.json()]).toEqual([200, { now: NOW, ok: true, unknown: [] }]);
+    const { enabledTasks } = deposit([OFF]);
+    const expected = { at: NOW - 5000, enabledTasks, buysChaosRiftExtraEntry: true };
+    expect(await preferences()).toEqual(expected);
+    const read = await (await get()).json();
+    expect(read.preferences).toEqual(expected);
+    // Les comptes n'ont pas bougé.
+    expect(read.cycles.daily.counts).toEqual({ [ID]: 1 });
+  });
+
+  it.each([
+    ['des comptes', deposit([], { tasks: { daily: { [ID]: 1 } } })],
+    ['un des quatre réglages', deposit([], { settings: { hasTerminusSupportPack: true } })],
+    ['un autre réglage', deposit([], { autoSeasonalTasks: false })],
+    ['une heure', deposit([], { at: NOW })],
+    ['un cycle absent', deposit([], { enabledTasks: { daily: [ID] } })],
+    ['un cycle inventé', deposit([], { enabledTasks: { daily: [], weekly: [], yearly: [] } })],
+    [
+      'un id qui n’est pas un texte',
+      deposit([], { enabledTasks: { daily: [1], weekly: [], monthly: [] } }),
+    ],
+    ['un âge négatif', deposit([], { ageMs: -1 })],
+    ['un âge absent', deposit([], { ageMs: undefined })],
+    [
+      'une liste sans fin',
+      deposit([], { enabledTasks: { daily: Array(201).fill(ID), weekly: [], monthly: [] } }),
+    ],
+  ])('refus de tout le dépôt : %s', async (_, body) => {
+    expect((await put(body)).status).toBe(400);
+    expect(db.opened).toBe(0);
+  });
+
+  it('id inconnu : écarté et signalé', async () => {
+    const enabledTasks = { daily: [ID, 'inconnu', 'constructor'], weekly: [], monthly: [] };
+    const res = await put(deposit([], { enabledTasks }));
+    expect((await res.json()).unknown).toEqual(['daily/inconnu', 'daily/constructor']);
+    expect((await preferences()).enabledTasks.daily).not.toContain('inconnu');
+  });
+
+  it('le dernier changement à la main l’emporte, même arrivé avant un plus ancien', async () => {
+    await put(deposit([OFF], { ageMs: 1000 }));
+    await put(deposit([], { ageMs: 60_000 }));
+    expect((await preferences()).enabledTasks.daily).not.toContain(OFF);
+    await put(deposit([], { ageMs: 0 }));
+    expect((await preferences()).enabledTasks.daily).toContain(OFF);
+  });
+
+  it('liste sans date : prise si le serveur n’en a aucune, jamais ensuite', async () => {
+    await put(deposit([OFF], { ageMs: null }));
+    await put(deposit([], { ageMs: null }));
+    expect((await preferences()).enabledTasks.daily).not.toContain(OFF);
+  });
+
+  it('même envoi renvoyé à l’identique : 200, préférences, aucun compte changé', async () => {
+    await put(deposit([OFF]));
+    const body = sent({ daily: { [ID]: 1 } });
+    await post(body);
+    const before = JSON.parse(db.state!);
+    vi.setSystemTime(NOW + 15_000);
+    const res = await post(body);
+    expect(res.status).toBe(200);
+    expect((await res.json()).preferences.at).toBe(NOW);
+    expect(JSON.parse(db.state!)).toEqual(before);
+  });
+
+  it('trop gros, trop fréquent, base absente', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect((await put('x'.repeat(9000))).status).toBe(413);
+    db.available = false;
+    expect((await put(deposit())).status).toBe(503);
+    db.available = true;
+    for (let i = 0; i < 28; i += 1) expect((await put(deposit())).status).toBe(200);
+    expect((await put(deposit())).status).toBe(429);
+    // La lecture a sa propre limite.
+    expect((await get()).status).toBe(200);
   });
 });
 
