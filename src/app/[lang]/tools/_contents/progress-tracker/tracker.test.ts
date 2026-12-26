@@ -41,9 +41,11 @@ import {
   withPreciseCraftToggled,
   withSweepToggled,
   withTaskCount,
+  type UserProgress,
   type UserSettings,
 } from './tracker';
-import { LATE_TASK_IDS, TASK_TYPES, defaultCategoryTaskIds } from './tasks';
+import { getShopPriorities } from '@/lib/data/shop-priorities';
+import { LATE_TASK_IDS, TASK_DEFINITIONS, TASK_TYPES, defaultCategoryTaskIds } from './tasks';
 import {
   isSingularityBattleDay,
   singularityAppearancesAt,
@@ -608,15 +610,78 @@ describe('état stocké d’avant la fermeture de l’Adventure License', () => 
     const view = reconcileProgress(imported.progress, imported.settings!, WED);
     for (const id of GONE) expect(view.weekly[id]).toBeUndefined();
   });
+});
 
-  it('le coffre de gemmes se suit désormais au Survey Hub, 2 par semaine', () => {
-    expect(current.enabledTasks.weekly).toContain('shop-weekly-survey-gem-chest');
-    expect(getTaskMaxCount('shop-weekly-survey-gem-chest', 'weekly', current)).toBe(2);
-    expect(getTaskMaxCount('shop-monthly-survey-transistone-individual', 'monthly', current)).toBe(
-      4,
+describe('Survey Hub', () => {
+  const OLD = 'shop-weekly-survey-gem-chest';
+  const NEW = 'shop-monthly-survey-gem-chest';
+  const current = createDefaultSettings();
+  /** Réglages enregistrés avant le déplacement, coffre affiché ou masqué. */
+  const before = (shown: boolean) => ({
+    ...current,
+    offeredTasks: ['shop-starmem-supply-ticket'],
+    enabledTasks: {
+      ...current.enabledTasks,
+      weekly: [...current.enabledTasks.weekly, ...(shown ? [OLD] : [])],
+      monthly: [
+        ...current.enabledTasks.monthly.filter((id) => id !== NEW),
+        'shop-monthly-survey-basic-manual',
+        'shop-monthly-survey-intermediate-manual',
+      ],
+    },
+  });
+  /** Coffre coché deux fois à `at`, sous l'ancienne clé. */
+  const bought = (at: number): UserProgress => {
+    const p = reconcileProgress(EMPTY_PROGRESS, current, at);
+    const monthly = { ...p.monthly };
+    delete monthly[NEW];
+    return { ...p, monthly, weekly: { ...p.weekly, [OLD]: { count: 2, lastUpdated: at } } };
+  };
+
+  it('chaque ligne a la limite et le cycle du jeu (shop-priorities.json)', () => {
+    const { entries } = getShopPriorities().shops.find((s) => s.key === 'survey')!;
+    const lines = TASK_TYPES.flatMap((type) => Object.values(TASK_DEFINITIONS[type])).filter(
+      (def) => def.shopSubcategory === 'progress.shop.survey-hub',
     );
-    expect(getTaskMaxCount('shop-monthly-survey-transistone-total', 'monthly', current)).toBe(4);
-    expect(getTaskMaxCount('shop-monthly-survey-glunite', 'monthly', current)).toBe(8);
+    expect(lines).toHaveLength(8);
+    for (const def of lines) {
+      // « Free Ether » s'appelle « Ether » dans la boutique.
+      const name = def.shopItemKey === 'Free Ether' ? 'Ether' : def.shopItemKey;
+      const entry = entries.find((e) => e.name.en === name);
+      expect(entry?.limit, def.id).toEqual({ count: def.maxCount, period: def.type });
+    }
+  });
+
+  it('coffre passé au mois : affiché il le reste, masqué aussi, manuels retirés écartés', () => {
+    expect(normalizeSettings(before(true))).toEqual(current);
+    const hidden = normalizeSettings(before(false));
+    expect(hidden.enabledTasks.monthly).toEqual(
+      current.enabledTasks.monthly.filter((id) => id !== NEW),
+    );
+    // Stable après stockage, et réaffichable.
+    expect(normalizeSettings(JSON.parse(JSON.stringify(hidden)))).toEqual(hidden);
+  });
+
+  it('achats déjà cochés : gardés dans le mois en cours, pas au-delà', () => {
+    const s = normalizeSettings(before(true));
+    const view = reconcileProgress(bought(WED), s, WED + DAY);
+    expect(view.monthly[NEW].count).toBe(2);
+    expect(view.weekly[OLD]).toBeUndefined();
+    // Même semaine, mois suivant : jeudi 31/12 → vendredi 01/01.
+    const dec31 = Date.UTC(2026, 11, 31, 10);
+    const jan1 = { ...bought(dec31), lastMonthlyReset: dec31 + DAY };
+    expect(reconcileProgress(jan1, s, dec31 + DAY).monthly[NEW].count).toBe(0);
+    // Une case déjà touchée sous la nouvelle clé l'emporte.
+    const both = { ...bought(WED), monthly: { [NEW]: { count: 1, lastUpdated: WED } } };
+    expect(reconcileProgress(both, s, WED).monthly[NEW].count).toBe(1);
+  });
+
+  it('sauvegarde d’avant, importée : même reprise', () => {
+    const imported = importState(exportState(bought(WED), before(true)))!;
+    expect(imported.settings).toEqual(current);
+    expect(reconcileProgress(imported.progress, imported.settings!, WED).monthly[NEW].count).toBe(
+      2,
+    );
   });
 });
 

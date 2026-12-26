@@ -426,18 +426,6 @@ export const WEEKLY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('we
     shopItemKey: 'Transistone (Total)',
     shopItemQuantity: 1,
   },
-  // Adventurer Shop > Survey Hub (le coffre y est passé à la fermeture de
-  // l'Adventure License, patch du 06/10/2026)
-  'shop-weekly-survey-gem-chest': {
-    category: 'shop',
-    permanent: true,
-    icon: 'TI_Item_Research_Point',
-    maxCount: 2,
-    shopCategory: 'progress.shop.adventurer-shop',
-    shopSubcategory: 'progress.shop.survey-hub',
-    shopItemKey: 'Stage 5–6 Gem Chest',
-    shopItemQuantity: 1,
-  },
   // Guild > Guild Shop > Weekly Products
   'shop-weekly-guild-basic-manual': {
     category: 'shop',
@@ -628,35 +616,27 @@ export const MONTHLY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('m
     shopItemKey: 'Transistone (Individual)',
     shopItemQuantity: 1,
   },
-  // Adventurer Shop > Survey Hub
-  'shop-monthly-survey-basic-manual': {
-    category: 'shop',
-    permanent: true,
-    icon: 'TI_Item_Research_Point',
-    maxCount: 40,
-    shopCategory: 'progress.shop.adventurer-shop',
-    shopSubcategory: 'progress.shop.survey-hub',
-    shopItemKey: 'Basic Skill Manual',
-    shopItemQuantity: 1,
-  },
-  'shop-monthly-survey-intermediate-manual': {
-    category: 'shop',
-    permanent: true,
-    icon: 'TI_Item_Research_Point',
-    maxCount: 25,
-    shopCategory: 'progress.shop.adventurer-shop',
-    shopSubcategory: 'progress.shop.survey-hub',
-    shopItemKey: 'Intermediate Skill Manual',
-    shopItemQuantity: 1,
-  },
+  // Adventurer Shop > Survey Hub. Limites gardées par `tracker.test.ts` contre
+  // `shop-priorities.json` (sevih, 26/12 : « c'est le jeu qui a raison »). Les
+  // manuels Basic et Intermediate n'y sont plus en vente depuis le 21/04/2026.
   'shop-monthly-survey-professional-manual': {
     category: 'shop',
     permanent: true,
     icon: 'TI_Item_Research_Point',
-    maxCount: 9,
+    maxCount: 5,
     shopCategory: 'progress.shop.adventurer-shop',
     shopSubcategory: 'progress.shop.survey-hub',
     shopItemKey: 'Professional Skill Manual',
+    shopItemQuantity: 1,
+  },
+  'shop-monthly-survey-gem-chest': {
+    category: 'shop',
+    permanent: true,
+    icon: 'TI_Item_Research_Point',
+    maxCount: 2,
+    shopCategory: 'progress.shop.adventurer-shop',
+    shopSubcategory: 'progress.shop.survey-hub',
+    shopItemKey: 'Stage 5–6 Gem Chest',
     shopItemQuantity: 1,
   },
   'shop-monthly-survey-talisman': {
@@ -771,7 +751,26 @@ export function permanentTaskIds(type: TaskType): string[] {
  * retirées : `normalizeSettings` les active une fois, puis son choix tient. Toute
  * nouvelle entrée boutique/atelier s'ajoute ici.
  */
-export const LATE_TASK_IDS: readonly string[] = ['shop-starmem-supply-ticket'];
+export const LATE_TASK_IDS: readonly string[] = [
+  'shop-starmem-supply-ticket',
+  'shop-monthly-survey-gem-chest',
+];
+
+/**
+ * Entrées qui ont changé de CYCLE, donc de clé : nouvelle clé → ancienne place.
+ * Un état enregistré avant suit la tâche : affichée ou masquée, elle le reste
+ * (`normalizeSettings`, `sync.ts`), et ses achats sont gardés (`tracker.ts`).
+ * Toute nouvelle clé est aussi dans `LATE_TASK_IDS`.
+ */
+export const MOVED_TASKS: Readonly<
+  Record<string, { type: TaskType; from: { type: TaskType; id: string } }>
+> = {
+  // 2 par mois dans le jeu ; suivi à tort par semaine jusqu'au 27/12/2026.
+  'shop-monthly-survey-gem-chest': {
+    type: 'monthly',
+    from: { type: 'weekly', id: 'shop-weekly-survey-gem-chest' },
+  },
+};
 
 /** Entrées boutique/atelier activées PAR DÉFAUT (désactivables dans les réglages). */
 export function defaultCategoryTaskIds(type: TaskType, category: 'craft' | 'shop'): string[] {

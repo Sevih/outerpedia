@@ -254,6 +254,42 @@ describe('préférences', () => {
     expect(currentPreferences(older)!.enabledTasks.daily).toContain(LATE);
   });
 
+  it('tâche passée d’un cycle à l’autre : une liste d’avant la garde affichée ou masquée', () => {
+    const OLD = 'shop-weekly-survey-gem-chest';
+    const NEW = 'shop-monthly-survey-gem-chest';
+    const { daily, weekly, monthly } = settings.enabledTasks;
+    const lists = (shown: boolean) => ({
+      daily,
+      weekly: [...weekly, ...(shown ? [OLD] : [])],
+      monthly: monthly.filter((id) => id !== NEW),
+    });
+    for (const shown of [true, false]) {
+      // Ligne déjà en base, puis dépôt d'une page ouverte avant la mise à jour.
+      const row = { at: NOON, enabledTasks: lists(shown), offeredTasks: [LATE] };
+      const kept = coerceSyncState({ preferences: { ...row, buysChaosRiftExtraEntry: false } });
+      const body = { version: 1, ageMs: 0, enabledTasks: lists(shown) };
+      const deposit = parseDeposit({ ...body, buysChaosRiftExtraEntry: false })!;
+      expect(deposit.unknown).toEqual([]);
+      for (const state of [kept, mergeDeposit({}, deposit, NOON)])
+        expect(currentPreferences(state)!.enabledTasks).toEqual(
+          shown ? settings.enabledTasks : { daily, weekly, monthly: lists(false).monthly },
+        );
+    }
+  });
+
+  it('compte gardé ou reçu sous une clé disparue : ignoré, sans erreur', () => {
+    const OLD = 'shop-weekly-survey-gem-chest';
+    const sent = payload(NOON, { weekly: { [OLD]: 2, 'arena-battle': 3 } });
+    expect(sent.unknown).toEqual([`weekly/${OLD}`]);
+    const row = {
+      cycle: Date.UTC(2026, 11, 21),
+      at: NOON,
+      counts: { [OLD]: 2, 'arena-battle': 3 },
+    };
+    for (const state of [mergeSyncState({}, sent), coerceSyncState({ weekly: row })])
+      expect(state.weekly!.counts).toEqual({ 'arena-battle': 3 });
+  });
+
   it('que faire après une lecture', () => {
     const server = currentPreferences(stored(['shop-starmem-arena']))!;
     const good = shared(['shop-starmem-arena']);
@@ -357,10 +393,9 @@ it('ids du contrat : renommer ou retirer une tâche casse l’expéditeur', () =
         "shop-monthly-jc-transistone-total",
         "shop-monthly-starmem-glunite",
         "shop-monthly-starmem-transistone-individual",
-        "shop-monthly-survey-basic-manual",
         "shop-monthly-survey-free-ether",
+        "shop-monthly-survey-gem-chest",
         "shop-monthly-survey-glunite",
-        "shop-monthly-survey-intermediate-manual",
         "shop-monthly-survey-professional-manual",
         "shop-monthly-survey-recruitment-ticket",
         "shop-monthly-survey-talisman",
@@ -402,7 +437,6 @@ it('ids du contrat : renommer ou retirer une tâche casse l’expéditeur', () =
         "shop-weekly-starmem-pro-manual",
         "shop-weekly-starmem-ticket",
         "shop-weekly-starmem-transistone",
-        "shop-weekly-survey-gem-chest",
       ],
     }
   `);

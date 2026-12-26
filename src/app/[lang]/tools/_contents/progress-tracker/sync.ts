@@ -12,7 +12,7 @@
  * (tâches activées, entrée achetée du Chaos Rift), rendues à l'expéditeur.
  */
 import type { StoreSpec } from '@/lib/client-storage';
-import { LATE_TASK_IDS, TASK_DEFINITIONS, TASK_TYPES, type TaskType } from './tasks';
+import { LATE_TASK_IDS, MOVED_TASKS, TASK_DEFINITIONS, TASK_TYPES, type TaskType } from './tasks';
 import {
   createDefaultSettings,
   cycleStart,
@@ -169,7 +169,10 @@ const DEPOSIT_FIELDS = ['version', 'ageMs', 'enabledTasks', 'buysChaosRiftExtraE
 /** Borne d'une liste d'ids : la plus longue en compte 33. */
 const MAX_IDS = 200;
 
-/** Les trois listes d'ids, toutes présentes ; ids inconnus écartés et signalés. */
+/**
+ * Les trois listes d'ids, toutes présentes ; ids inconnus écartés et signalés.
+ * Une tâche déplacée depuis (`MOVED_TASKS`) est lue sous sa nouvelle clé.
+ */
 function parseEnabledTasks(
   raw: unknown,
   unknown: string[],
@@ -181,10 +184,15 @@ function parseEnabledTasks(
     if (!Array.isArray(ids) || ids.length > MAX_IDS) return undefined;
     for (const id of new Set<unknown>(ids)) {
       if (typeof id !== 'string') return undefined;
-      if (Object.hasOwn(TASK_DEFINITIONS[type], id)) out[type].push(id);
+      const moved = Object.entries(MOVED_TASKS).find(
+        ([, { from }]) => from.type === type && from.id === id,
+      );
+      if (moved) out[moved[1].type].push(moved[0]);
+      else if (Object.hasOwn(TASK_DEFINITIONS[type], id)) out[type].push(id);
       else unknown.push(`${type}/${id}`.slice(0, 80));
     }
   }
+  for (const type of TASK_TYPES) out[type] = [...new Set(out[type])];
   return out;
 }
 

@@ -16,6 +16,7 @@ import { isSingularityBattleDay, singularityStateAt } from '@/lib/data/singulari
 import type { TrackerBossCard, TrackerExBuff, TrackerGuideLink } from './contracts';
 import {
   LATE_TASK_IDS,
+  MOVED_TASKS,
   TASK_DEFINITIONS,
   TASK_TYPES,
   SWEEPABLE_TASK_IDS,
@@ -94,7 +95,13 @@ export function normalizeSettings(raw: unknown): UserSettings {
   };
 
   const offered: unknown[] = Array.isArray(d.offeredTasks) ? d.offeredTasks : [];
-  const late = LATE_TASK_IDS.filter((id) => !offered.includes(id));
+  const late = LATE_TASK_IDS.filter((id) => {
+    if (offered.includes(id)) return false;
+    // Tâche déplacée, pas nouvelle : masquée sous son ancienne clé, elle le reste.
+    const from = MOVED_TASKS[id]?.from;
+    const before = from && d.enabledTasks?.[from.type];
+    return !from || !Array.isArray(before) || before.includes(from.id);
+  });
 
   const enabledTasks = {} as Record<TaskType, string[]>;
   for (const type of TASK_TYPES) {
@@ -282,6 +289,16 @@ export function activeTaskIds(
 /* ------------------------------------------------------------------------ */
 
 /**
+ * Achats notés sous l'ancienne clé d'une tâche déplacée (`MOVED_TASKS`), s'ils
+ * datent du cycle en cours de la nouvelle.
+ */
+function movedProgress(progress: UserProgress, id: string, now: number): TaskProgress | undefined {
+  const moved = MOVED_TASKS[id];
+  const prev = moved && progress[moved.from.type][moved.from.id];
+  return prev && prev.lastUpdated >= cycleStart(moved.type, now) ? prev : undefined;
+}
+
+/**
  * Reconstruit chaque liste à partir des ids actifs (ordre des définitions) :
  * tâches désactivées écartées, nouvelles ajoutées à zéro, counts re-bornés au
  * max effectif (un pack désactivé fait retomber le surplus).
@@ -296,7 +313,7 @@ export function syncProgressWithSettings(
   for (const type of TASK_TYPES) {
     const list: Record<string, TaskProgress> = {};
     for (const id of activeTaskIds(type, settings, now, windows)) {
-      const prev = progress[type][id];
+      const prev = progress[type][id] ?? movedProgress(progress, id, now);
       const max = getTaskMaxCount(id, type, settings);
       list[id] = prev
         ? { count: Math.min(prev.count, max), lastUpdated: prev.lastUpdated }
