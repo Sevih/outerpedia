@@ -1,7 +1,8 @@
 /**
  * Ligne « Dual Attack » (`DA`) : le coup qu'un héros porte quand un allié
  * l'appelle. Règles lues dans le client (docs/specs/damage-formula.md § 18),
- * montants posés à la main (tables du jeu 1.4.23), pas de relevé en jeu.
+ * montants posés à la main (tables du jeu 1.4.23). Relevé en jeu : le Dual Attack
+ * de Lambda contre Meteos (26/12/2026), rejoué coup par coup en fin de fichier.
  */
 import { describe, expect, it } from 'vitest';
 import charactersData from '../../../data/generated/damage/characters.json';
@@ -9,7 +10,11 @@ import growthData from '../../../data/generated/damage/growth.json';
 import buffsData from '../../../data/generated/damage/buffs.json';
 import targetsData from '../../../data/generated/damage/targets.json';
 import equipmentData from '../../../data/generated/damage/equipment.json';
+import LZString from 'lz-string';
+import lambdaMeteos from './fixtures/lambda-meteos-singularity-da.json';
 import { buildDamageReport, type DamageData } from './inputs';
+import { resolveGearGroups, resolveTalismanMainBuff } from './preset-gear';
+import { resolvePresetTarget } from './preset-target';
 import { buildInputsFromZ, type CalculatorUrlState } from './scenario';
 
 const data = {
@@ -95,5 +100,29 @@ describe('Dual Attack', () => {
     const at = (speed: string, slot: string) =>
       normal(report({ a: '2000003', v: { atk: '10000', hp: '20000', speed } }), slot);
     expect(at('300', 'DA').totalDamage).toBeGreaterThan(at('150', 'DA').totalDamage);
+  });
+
+  // Lambda appelée par Eva, sous Barrière : Meteos subit +100 % (déclaré).
+  it('relevé en jeu : chaque coup de Lambda contre Meteos, au point près', () => {
+    const state = JSON.parse(
+      LZString.decompressFromEncodedURIComponent(lambdaMeteos.z),
+    ) as CalculatorUrlState;
+    const hits = (z: CalculatorUrlState) => {
+      const { attacker, target } = buildInputsFromZ(z, {
+        codexLevel: lambdaMeteos.codex,
+        guildLevel: lambdaMeteos.guild,
+        premiumHp: false,
+        quirks: lambdaMeteos.quirks,
+        resolvePreset: resolvePresetTarget,
+        resolveGear: resolveGearGroups,
+        resolveTalismanMain: resolveTalismanMainBuff,
+      });
+      return line(buildDamageReport(attacker!, target!, data), 'DA')
+        .report.states[0].branches.find((b) => b.branch === 'critical')!
+        .hits.map((h) => h.damage);
+    };
+    const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
+    expect(hits(state)).toEqual([9976, 9976, 9976, 9976, 9976, 9976, 39909]);
+    expect(sum(hits({ ...state, cs: [] }))).toBe(86958);
   });
 });

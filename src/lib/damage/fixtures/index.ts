@@ -90,6 +90,8 @@ import viellaStellaVh10 from './viella-stella-vh10.json';
 import francescaArsnova9NogearS2 from './francesca-arsnova9-nogear-s2-crit.json';
 import francescaArsnova9NogearS1Pen from './francesca-arsnova9-nogear-s1-crit-pen.json';
 import francescaArsnova9NogearS3 from './francesca-arsnova9-nogear-s3-crit.json';
+import evaMeteosSingularityS1 from './eva-meteos-singularity-s1.json';
+import lambdaMeteosSingularityDa from './lambda-meteos-singularity-da.json';
 
 export const FIXTURES: DamageFixture[] = [
   valentineRhona as DamageFixture,
@@ -266,4 +268,9 @@ export const FIXTURES: DamageFixture[] = [
   gnosisdahliaStellaVh10S1b1 as DamageFixture,
   viellaStellaVh10 as DamageFixture,
   tamamoStellaVh10S1 as DamageFixture,
+  // Dual Attack (26/12/2026) : le S1 d'Eva appelle Lambda, contre Meteos en
+  // Dimensional Singularity. Facteur du niveau 5 de Chain Passive, Barrière de
+  // Lambda déclarée (+100 % contre Meteos). Au point près.
+  evaMeteosSingularityS1 as DamageFixture,
+  lambdaMeteosSingularityDa as DamageFixture,
 ];

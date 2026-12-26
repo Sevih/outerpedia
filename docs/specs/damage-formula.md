@@ -2087,7 +2087,11 @@ pas réduits en début de match**.
 
 ## 18. Dual Attack — CStateBattle.StartBackupChain (25/12/2026, client 1.4.23)
 
-Lu dans le code complet (`.gamedata/apk/dumped/src/`), pas de relevé en jeu.
+Lu dans le code complet (`.gamedata/apk/dumped/src/`), confirmé par un relevé en jeu (26/12/2026, client 1.4.24) :
+Lambda appelée par le S1 d'Eva contre Meteos (Dimensional Singularity, rang E), 9 976 × 6 puis 39 909, critique,
+soit 99 765 : le calcul au point près, coup par coup (`lambda-meteos-singularity-da.json`). Lambda portait sa Barrière, et
+Meteos subit +100 % d'un attaquant sous Barrière : condition à déclarer, sans elle le calcul donne 86 958. Non mesurés :
+le coup en l'air, le coup non critique, un autre niveau de Chain Passive, les buffs réservés au Dual Attack.
 
 - **Déclenchement** : l'event `EventCallStriker` du clip de l'appelant cherche le premier
   `BT_CALL_BACKUP` (un allié) ou `BT_CALL_BACKUP_2` (deux), tire sa chance (`Value` ‰), et rien si
