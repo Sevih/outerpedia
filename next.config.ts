@@ -90,6 +90,10 @@ const nextConfig: NextConfig = {
   // qu'un segment, l'hôte est `<poste>.<tailnet>.ts.net`).
   allowedDevOrigins: ['outerpedia.local', '*.outerpedia.local', '**.ts.net'],
 
+  // `next dev` écrit sinon un AGENTS.md à la racine à chaque lancement, que le
+  // `git add -A` de `pnpm commit` embarquerait.
+  agentRules: false,
+
   pageExtensions,
 
   // Les guides sont SCANNÉS au filesystem (meta.json + versions/*.json) — y
@@ -125,6 +129,8 @@ const nextConfig: NextConfig = {
   // Contrepartie : le cache repart de zéro à chaque redémarrage du conteneur et
   // se régénère au fil des visites (les pages du build restent lues sur disque).
   experimental: {
+    // La seconde moitié d'AGENTS.md (rappels de mise à jour), cf. `agentRules`.
+    agentUpgrade: false,
     isrFlushToDisk: false,
     // 404 des adresses qu'aucune route ne sert : `src/app/global-not-found.tsx`.
     globalNotFound: true,
