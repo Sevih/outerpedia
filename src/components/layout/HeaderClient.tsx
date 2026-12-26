@@ -149,7 +149,8 @@ export function HeaderClient({
             Outerpedia
           </span>
           {!scrolled && (
-            <span className="text-content-subtle hidden flex-col items-start gap-0.5 font-mono text-[9px] tracking-widest uppercase lg:inline-flex">
+            // Dès 70rem (1120 px) et non lg : entre les deux, le menu complet n'a pas la place en fr et es.
+            <span className="text-content-subtle hidden flex-col items-start gap-0.5 font-mono text-[9px] tracking-widest uppercase min-[70rem]:inline-flex">
               <span className="border-line rounded border px-1.5 py-0.5">v{appVersion}</span>
               <span
                 className="border-line rounded border px-1.5 py-0.5"
@@ -173,7 +174,7 @@ export function HeaderClient({
                 aria-label={item.label}
                 title={item.label}
               >
-                <span className="hidden lg:inline-block">
+                <span className="hidden shrink-0 lg:inline-block">
                   <NavIcon src={item.iconSrc} alt="" size={scrolled ? 16 : 18} />
                 </span>
                 <span className="whitespace-nowrap xl:hidden">{item.short}</span>
