@@ -222,9 +222,10 @@ export async function Footer() {
   return (
     <footer className="border-line-subtle bg-surface-raised/60 mt-12 border-t">
       <div className="mx-auto max-w-7xl px-4 pt-12 md:px-8 md:pt-14">
-        {/* Haut : marque + 4 colonnes (grid desktop | repliables mobile) */}
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.5fr_repeat(4,1fr)] md:gap-8">
-          <div>
+        {/* Haut : marque + 4 colonnes (grid desktop | repliables mobile). De md à lg, la marque
+            prend sa propre ligne : à cinq de front, les mots longs (fr, es) élargissaient la page. */}
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-4 md:gap-8 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
+          <div className="md:col-span-4 lg:col-span-1">
             <div className="mb-4 flex items-center gap-3">
               <img
                 src="/favicon.ico"
