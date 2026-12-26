@@ -70,6 +70,13 @@ export type Tool = {
  * Windows ; `rclone check` donnait ce jour-là les mêmes fichiers sur le bucket.
  * Déposer une autre version sur R2 oblige à les relever de nouveau
  * (`sha256sum` dans `.gamedata/tools/<name>`), sinon l'installation est refusée.
+ *
+ * Comparées le 26/12/2026 aux archives des éditeurs (GitHub) :
+ *   - AssetStudioModCLI_net9_win64 v0.19.0 (aelurum) : 23 fichiers sur 23 ;
+ *   - ffmpeg-8.0.1-full_build (GyanD/codexffmpeg) : 2 sur 2 ;
+ *   - Il2CppDumper-net6-v6.7.46 (Perfare) : 14 sur 17, tous les binaires compris.
+ *     Les trois autres sont des JSON de réglage : `config.json` (`RequireAnyKey`
+ *     à false), `runtimeconfig.json` (`rollForward`) et `deps.json` (fins de ligne).
  */
 const ASSETSTUDIO_R2: Record<string, string> = {
   'AssetStudio.PInvoke.dll': '662ed6fe8ed79b41a00bb25ee863faa2709fe4fc375e2c6224f9469e4cbc0fe2',
