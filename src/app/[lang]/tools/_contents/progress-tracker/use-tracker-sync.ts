@@ -8,8 +8,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useStoredState } from '@/lib/client-storage';
 import { SYNC_PATH, SYNC_SPEC, coerceSyncState, type SyncApplied, type SyncState } from './sync';
 
-const POLL_MS = 60_000;
-const TIMEOUT_MS = 10_000;
+const POLL_MS = 10_000;
+/** Sous l'intervalle : une lecture sans réponse ne fait pas sauter la suivante. */
+const TIMEOUT_MS = 8_000;
 
 export type SyncStatus = { ok: true; at: number } | { ok: false } | null;
 
@@ -30,20 +31,24 @@ export function useTrackerSync(
 
   useEffect(() => {
     if (!ready || !clientReady || !key) return;
-    const stop = new AbortController();
-    let busy = false;
+    /** Lecture en cours ; l'annuler la rend muette, même si elle aboutit. */
+    let current: AbortController | null = null;
+    let timer: ReturnType<typeof setInterval> | undefined;
     const pull = async () => {
-      if (document.hidden || busy) return;
-      busy = true;
+      if (current) return;
+      const own = (current = new AbortController());
       try {
         const res = await fetch(SYNC_PATH, {
           headers: { Authorization: `Bearer ${key}` },
           cache: 'no-store',
-          signal: AbortSignal.any([stop.signal, AbortSignal.timeout(TIMEOUT_MS)]),
+          signal: AbortSignal.any([own.signal, AbortSignal.timeout(TIMEOUT_MS)]),
         });
+        // Trop de pages ouvertes : la limite se lève seule dans la minute, le
+        // dernier état affiché reste.
+        if (res.status === 429) return;
         if (!res.ok) throw new Error(String(res.status));
         const body = (await res.json()) as { cycles?: object; settings?: unknown };
-        if (stop.signal.aborted) return;
+        if (own.signal.aborted) return;
         const applied = latest.current.onReceive(
           coerceSyncState({ ...body.cycles, settings: body.settings }),
           latest.current.applied,
@@ -51,19 +56,28 @@ export function useTrackerSync(
         if (applied) setClient((prev) => ({ ...prev, applied }));
         setStatus({ ok: true, at: Date.now() });
       } catch {
-        if (!stop.signal.aborted) setStatus({ ok: false });
+        if (!own.signal.aborted) setStatus({ ok: false });
       } finally {
-        busy = false;
+        if (current === own) current = null;
       }
     };
-    void pull();
-    const id = setInterval(() => void pull(), POLL_MS);
-    const onVisible = () => void pull();
-    document.addEventListener('visibilitychange', onVisible);
+    const pause = () => {
+      clearInterval(timer);
+      current?.abort();
+      current = null;
+    };
+    /** Onglet caché : plus aucun appel. Au retour : lecture tout de suite. */
+    const follow = () => {
+      pause();
+      if (document.hidden) return;
+      void pull();
+      timer = setInterval(() => void pull(), POLL_MS);
+    };
+    follow();
+    document.addEventListener('visibilitychange', follow);
     return () => {
-      stop.abort();
-      clearInterval(id);
-      document.removeEventListener('visibilitychange', onVisible);
+      pause();
+      document.removeEventListener('visibilitychange', follow);
     };
   }, [ready, clientReady, key, setClient]);
 

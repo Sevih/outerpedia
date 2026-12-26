@@ -85,7 +85,7 @@ describe('synchronisation', () => {
     expect(state.syncStatus).toBeNull();
   });
 
-  it('clé collée : lecture tout de suite puis chaque minute, case cochée ; `sync:` coupe', async () => {
+  it('clé collée : lecture tout de suite puis toutes les 10 s, case cochée ; `sync:` coupe', async () => {
     vi.setSystemTime(NOON);
     const fetchMock = vi.fn<(url: string, init: RequestInit) => Promise<unknown>>(async () =>
       reply(1),
@@ -101,7 +101,7 @@ describe('synchronisation', () => {
 
     // Décochée à la main : la lecture suivante, identique, n'y revient pas.
     act(() => state.toggle('free-recruit-custom', 'daily'));
-    await settle(60_000);
+    await settle(10_000);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(state.view.daily['free-recruit-custom'].count).toBe(0);
 
@@ -195,6 +195,55 @@ describe('synchronisation', () => {
     expect(Object.values(state.view.daily).map((t) => t.count)).toEqual(
       Object.values(before).map((t) => t.count),
     );
+  });
+
+  it('limite atteinte (429) : dernier état gardé sans message, puis reprise seule', async () => {
+    vi.setSystemTime(NOON);
+    const fetchMock = vi.fn(async (): Promise<unknown> => reply(1));
+    vi.stubGlobal('fetch', fetchMock);
+    importText(`sync:${KEY}`);
+    await settle();
+    fetchMock.mockImplementation(async () => ({ ok: false, status: 429 }));
+    await settle(20_000);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(state.syncStatus).toEqual({ ok: true, at: NOON });
+    fetchMock.mockImplementation(async () => reply(1));
+    await settle(10_000);
+    expect(state.syncStatus).toEqual({ ok: true, at: NOON + 30_000 });
+  });
+
+  it('onglet caché : aucun appel ; au retour, lecture immédiate même si une autre pendait', async () => {
+    vi.setSystemTime(NOON);
+    const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+    const show = (visible: boolean) => {
+      hidden.mockReturnValue(!visible);
+      act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    };
+    // Première lecture sans réponse ; son annulation la rejette, comme un vrai fetch.
+    const fetchMock = vi.fn(
+      (_url: string, init: RequestInit): Promise<unknown> =>
+        new Promise((_, reject) =>
+          init.signal!.addEventListener('abort', () => reject(new Error('annulée'))),
+        ),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    importText(`sync:${KEY}`);
+    await settle();
+    expect(fetchMock).toHaveBeenCalledOnce();
+
+    show(false);
+    await settle(120_000);
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(state.syncStatus).toBeNull();
+
+    fetchMock.mockImplementation(async () => reply(1));
+    show(true);
+    await settle();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(state.view.daily['free-recruit-custom'].count).toBe(1);
+    // Une seule cadence après le retour.
+    await settle(10_000);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
   it('clé mal formée : erreur d’import, rien n’est enregistré', () => {
