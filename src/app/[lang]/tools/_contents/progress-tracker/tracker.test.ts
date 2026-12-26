@@ -43,6 +43,7 @@ import {
   withTaskCount,
   type UserSettings,
 } from './tracker';
+import { LATE_TASK_IDS, TASK_TYPES, defaultCategoryTaskIds } from './tasks';
 import {
   isSingularityBattleDay,
   singularityAppearancesAt,
@@ -110,6 +111,83 @@ describe('réglages', () => {
     expect(s.enabledTasks.daily).not.toContain('shop-daily-free-gift');
     // idempotence
     expect(normalizeSettings(s)).toEqual(s);
+  });
+
+  it('toute entrée boutique/atelier absente au lancement est dans LATE_TASK_IDS (R-488)', () => {
+    // Liste FIGÉE, à ne jamais compléter : une nouvelle entrée va dans
+    // `LATE_TASK_IDS`, sinon les réglages déjà enregistrés ne la montrent pas.
+    const LAUNCH = new Set(
+      `
+        shop-daily-free-gift
+        shop-event-jc-stamina
+        shop-fp-stamina
+        shop-fp-gold
+        shop-fp-arena-ticket
+        shop-general-effectium
+        shop-arena-stamina
+        shop-arena-gold
+        shop-starmem-stamina
+        shop-starmem-ticket
+        shop-starmem-gold
+        shop-starmem-arena
+        shop-guild-gold
+        shop-weekly-free-gift
+        shop-weekly-jc-ticket
+        shop-weekly-jc-armor-glunite
+        shop-weekly-jc-gold
+        shop-weekly-jc-present
+        shop-weekly-jc-gem
+        shop-weekly-general-intermediate-manual
+        shop-weekly-general-basic-manual
+        shop-weekly-fp-hero-piece
+        shop-weekly-fp-upgrade-stone
+        shop-weekly-fp-upgrade-piece
+        shop-weekly-arena-basic-manual
+        shop-weekly-arena-inter-manual
+        shop-weekly-arena-pro-manual
+        shop-weekly-starmem-inter-manual
+        shop-weekly-starmem-pro-manual
+        shop-weekly-starmem-ticket
+        shop-weekly-starmem-transistone
+        shop-weekly-survey-gem-chest
+        shop-weekly-guild-basic-manual
+        shop-weekly-guild-intermediate-manual
+        shop-weekly-guild-professional-manual
+        shop-weekly-guild-hero-piece
+        craft-weekly-potentium-armor
+        craft-weekly-potentium-weapon
+        craft-weekly-armor-glunite
+        craft-weekly-blue-stardust
+        craft-weekly-blue-memory-stone
+        shop-monthly-free-gift
+        shop-monthly-worldboss-transistone-total
+        shop-monthly-worldboss-transistone-individual
+        shop-monthly-worldboss-gold
+        shop-monthly-jc-refined-glunite
+        shop-monthly-jc-transistone-individual
+        shop-monthly-jc-transistone-total
+        shop-monthly-starmem-glunite
+        shop-monthly-starmem-transistone-individual
+        shop-monthly-survey-basic-manual
+        shop-monthly-survey-intermediate-manual
+        shop-monthly-survey-professional-manual
+        shop-monthly-survey-talisman
+        shop-monthly-survey-recruitment-ticket
+        shop-monthly-survey-free-ether
+        shop-monthly-survey-transistone-individual
+        shop-monthly-survey-transistone-total
+        shop-monthly-survey-glunite
+        craft-monthly-transistone-total
+        craft-monthly-transistone-individual
+      `
+        .trim()
+        .split(/\s+/),
+    );
+    const later = TASK_TYPES.flatMap((type) => [
+      ...defaultCategoryTaskIds(type, 'shop'),
+      ...defaultCategoryTaskIds(type, 'craft'),
+    ]).filter((id) => !LAUNCH.has(id));
+    expect(later.sort()).toEqual([...LATE_TASK_IDS].sort());
   });
 
   it('entrée de boutique ajoutée après coup : activée une fois, puis le choix tient', () => {
