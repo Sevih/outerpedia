@@ -754,10 +754,7 @@ export default async function CharacterDetail({
         meta={meta}
         story={char.profile?.story ? lRec(char.profile.story, lang) : null}
         immunities={resolveImmunities(char, liveKitSources())}
-        refusedBuffs={resolveImmunities(
-          { buffImmune: (char as { refusedBuffs?: string[] }).refusedBuffs },
-          liveKitSources(),
-        )}
+        refusedBuffs={resolveImmunities({ buffImmune: char.refusedBuffs }, liveKitSources())}
         lang={lang}
       />
 
