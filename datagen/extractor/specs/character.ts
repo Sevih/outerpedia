@@ -22,7 +22,7 @@ import { buildImageIndex } from '../../assets/source';
 import { costumeCore } from '../../generators/costumes';
 import { runSpec } from '../core/runner';
 import type { ExtractorSpec } from '../core/spec';
-import type { Schema } from '../core/validate';
+import type { Issue, Schema } from '../core/validate';
 
 /** Échelle d'affichage d'une stat. */
 export type StatScale = 'flat' | 'percent';
@@ -78,6 +78,8 @@ const IGNORE_DEFENSE_SOURCES: readonly IgnoreDefenseSource[] = ['kit', 'ee', 'tr
  * porter au membre le nom du tout — corrigé le 22/08/2026 ; le groupe se lit
  * désormais sur `TagDef.group` (`data/curated/tags.json`).
  */
+/** Rubans qui ne disent rien du héros, écartés exprès. */
+const NEUTRAL_RIBBONS = new Set(['NONE', 'HOT', 'NEW', 'BATTLEPASS', 'PICKUP']);
 const RIBBON_TAG: Record<string, CharacterTag> = {
   PREMIUM: 'premium',
   OUTER_FES: 'festival',
@@ -243,6 +245,11 @@ export interface Character {
    * → nom complet « Demiurge Stella ». Le front compose `nickname + name`.
    */
   showNickName?: boolean;
+  /**
+   * Buffs que le jeu refuse à ce perso (CharacterIgnoreBuffTypeTemplet, types `BT_*`,
+   * dans l'ordre de la table) : posés sur lui, ils restent sans effet.
+   */
+  refusedBuffs?: string[];
   /** Rareté de base (étoiles, BasicStar). */
   rarity: number;
   /** Slugs stables (libellés dans les glossaires). */
@@ -323,6 +330,8 @@ interface CharacterAux {
   giftById: Map<string, string>;
   /** ids dont le nickname s'affiche en préfixe (CharacterExtraTemplet). */
   showNickNameIds: Set<string>;
+  /** id perso → types de buff refusés (CharacterIgnoreBuffTypeTemplet). */
+  refusedBuffsById: Map<string, string[]>;
   /** id perso → profil d'archive (ArchiveCharacterProfileTemplet). */
   profileById: Map<string, CharacterProfile>;
   /** id perso → costumes (CostumeTemplet). */
@@ -478,6 +487,7 @@ const characterSchema: Schema = {
     name: { kind: 'langDict' },
     nickname: { kind: 'langDict', optional: true },
     showNickName: { kind: 'boolean', optional: true },
+    refusedBuffs: { kind: 'array', of: { kind: 'string' }, optional: true },
     rarity: { kind: 'number', int: true, min: 0 },
     element: { kind: 'string' },
     class: { kind: 'string' },
@@ -643,6 +653,13 @@ export const characterSpec: ExtractorSpec<Character, CharacterAux> = {
         .map((r) => r.CharacterID),
     );
 
+    const refusedBuffsById = new Map(
+      loadTable('CharacterIgnoreBuffTypeTemplet').map((r) => [
+        r.CharacterID,
+        splitCsv(r.IgnoreBuffType ?? ''),
+      ]),
+    );
+
     // Profils d'archive : anniversaire (Birth AAAAMMJJ), taille, poids, histoire.
     const profileById = new Map<string, CharacterProfile>();
     for (const r of loadTable('ArchiveCharacterProfileTemplet')) {
@@ -771,15 +788,23 @@ export const characterSpec: ExtractorSpec<Character, CharacterAux> = {
         .map((r) => r.CharacterID),
     );
     const ribbonsByChar = new Map<string, Set<string>>();
+    const unknownRibbons = new Set<string>();
     for (const r of loadTable('RecruitGroupTemplet')) {
       const id = r.PickupID;
       if (!id || id === '0') continue;
       if (/Collabo/i.test(`${r.RollingBannerImage ?? ''} ${r.BannerImageName ?? ''}`))
         collabIds.add(id);
+      if (r.RibbonType && !RIBBON_TAG[r.RibbonType] && !NEUTRAL_RIBBONS.has(r.RibbonType))
+        unknownRibbons.add(r.RibbonType);
       const set = ribbonsByChar.get(id);
       if (set) set.add(r.RibbonType);
       else ribbonsByChar.set(id, new Set([r.RibbonType]));
     }
+    if (unknownRibbons.size)
+      console.warn(
+        `⚠ ruban(s) de recrutement inconnu(s) : ${[...unknownRibbons].join(', ')} — à ranger dans ` +
+          'RIBBON_TAG ou NEUTRAL_RIBBONS (datagen/extractor/specs/character.ts).',
+      );
     const recruitTagById = new Map<string, CharacterTag>();
     for (const [id, ribbons] of ribbonsByChar) {
       // Priorité : le collab l'emporte (il se déguise en SEASONAL), puis le
@@ -827,6 +852,7 @@ export const characterSpec: ExtractorSpec<Character, CharacterAux> = {
       chainTypeById,
       giftById,
       showNickNameIds,
+      refusedBuffsById,
       profileById,
       costumesByChar,
       fusionByBase,
@@ -873,6 +899,8 @@ export const characterSpec: ExtractorSpec<Character, CharacterAux> = {
     const nick = resolveText(aux.tchar, r.NickNameID);
     if (nick.en) char.nickname = nick;
     if (aux.showNickNameIds.has(r.ID)) char.showNickName = true;
+    const refused = aux.refusedBuffsById.get(r.ID);
+    if (refused?.length) char.refusedBuffs = refused;
     const subClass = r.SubClass && r.SubClass !== 'NONE' ? r.SubClass.toLowerCase() : undefined;
     if (subClass) char.subClass = subClass;
     const chainType = aux.chainTypeById.get(r.ID);
@@ -952,6 +980,8 @@ export const characterSpec: ExtractorSpec<Character, CharacterAux> = {
 export interface CharacterData {
   characters: Record<string, Character>;
   glossaries: CharacterGlossaries;
+  /** Écarts au contrat (valeur du jeu inconnue du site…). Vide = conforme. */
+  issues: Issue[];
 }
 
 /**
@@ -960,5 +990,9 @@ export interface CharacterData {
  */
 export function buildCharacters(): CharacterData {
   const r = runSpec(characterSpec);
-  return { characters: r.items, glossaries: r.extra as unknown as CharacterGlossaries };
+  return {
+    characters: r.items,
+    glossaries: r.extra as unknown as CharacterGlossaries,
+    issues: r.issues,
+  };
 }

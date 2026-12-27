@@ -321,3 +321,14 @@ describe.skipIf(!existsSync(gamedata('parsed/CostumeTemplet.json')))(
     });
   },
 );
+
+describe.skipIf(!existsSync(gamedata('parsed/CharacterIgnoreBuffTypeTemplet.json')))(
+  'buffs refusés par un héros (CharacterIgnoreBuffTypeTemplet)',
+  () => {
+    it('Demiurge Saeran les porte, un héros absent de la table non', () => {
+      const { characters } = buildCharacters();
+      expect(characters['2000129'].refusedBuffs).toContain('BT_INVINCIBLE');
+      expect(characters['2000001'].refusedBuffs).toBeUndefined();
+    });
+  },
+);
