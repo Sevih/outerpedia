@@ -60,3 +60,34 @@ export function nextPushedState(pushed, current, purged) {
   const state = Object.fromEntries(Object.entries(merged).sort(([a], [b]) => a.localeCompare(b)));
   return { state, pending };
 }
+
+/** @param {unknown} v @returns {number[] | null} `1.11.903` → [1, 11, 903] ; `null` : illisible */
+const segments = (v) =>
+  typeof v === 'string' && /^\d+(\.\d+)*$/.test(v) ? v.split('.').map(Number) : null;
+
+/**
+ * Pourquoi ce staging ne doit PAS partir, `null` s'il peut. `pushed.json` arrive
+ * par git, les images par Syncthing : un poste qui a l'un sans les autres prend ses
+ * anciennes images pour des modifications et les renvoie par-dessus les récentes
+ * (août 2026 : environ 135 images revenues à leur version de juillet).
+ *
+ * On compare la version du jeu du staging (posée par `assets:collect`) à celle du
+ * dernier envoi, PAS les empreintes : une image reprend souvent une ancienne
+ * empreinte sans que rien ne soit en retard (288 au patch du 22/12). Deux stagings
+ * de la même version ne se départagent donc pas ici.
+ *
+ * @param {unknown} staged version du staging
+ * @param {unknown} last version du dernier envoi ; illisible : rien à comparer
+ * @returns {string | null}
+ */
+export function staleStaging(staged, last) {
+  const b = segments(last);
+  if (!b) return null;
+  const a = segments(staged);
+  if (!a) return `staging de version inconnue, dernier envoi en ${last}`;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const d = (a[i] ?? 0) - (b[i] ?? 0);
+    if (d) return d < 0 ? `staging en ${staged}, plus ancien que le dernier envoi (${last})` : null;
+  }
+  return null;
+}

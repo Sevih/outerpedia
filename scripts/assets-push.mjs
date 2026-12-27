@@ -7,6 +7,8 @@
  *                   d'un seul namespace sans le `--full` global.
  *   `--dry-run`     liste ce qui partirait, et s'arrête là : ni envoi, ni purge,
  *                   ni état écrit. Se combine avec les autres.
+ *   `--allow-older` envoie un staging en retard sur le dernier envoi (retour en
+ *                   arrière voulu), ou que Syncthing n'a pas fini de recevoir.
  * Tout autre argument arrête le script avant de rien lire ni envoyer.
  *
  * `Content-Disposition: attachment` sur les fichiers TÉLÉCHARGEABLES
@@ -63,8 +65,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parsePushArgs, USAGE } from './assets-push-args.mjs';
-import { nextPushedState, withSources } from './assets-push-state.mjs';
-import { isSyncthingFile } from './syncthing-file.mjs';
+import { nextPushedState, staleStaging, withSources } from './assets-push-state.mjs';
+import { isSyncthingFile, isSyncthingTemp } from './syncthing-file.mjs';
 
 const args = parsePushArgs(process.argv.slice(2));
 if ('error' in args) {
@@ -74,6 +76,8 @@ if ('error' in args) {
 
 const STAGING = resolve('.assets-staging');
 const STATE_FILE = resolve('datagen/assets/pushed.json');
+/** Version du jeu du dernier envoi : suivie par git, comme `pushed.json`. */
+const VERSION_FILE = resolve('datagen/assets/pushed-version.json');
 const IMG_BASE = 'https://img.outerpedia.com';
 const CACHE_CONTROL = 'public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400';
 /**
@@ -150,6 +154,9 @@ if (!DRY_RUN && spawnSync('rclone', ['version'], { stdio: 'ignore' }).status !==
 
 // --- diff local : staging vs état poussé ---------------------------------------
 
+/** Réceptions en cours de Syncthing vues au staging : il est incomplet. */
+const receiving = /** @type {string[]} */ ([]);
+
 /** Clés bucket du staging (séparateur `/`) → sha1 du contenu. */
 function hashStaging() {
   /** @type {Map<string, string>} */
@@ -164,6 +171,7 @@ function hashStaging() {
       }
       if (!e.isFile()) continue;
       const key = relative(STAGING, abs).split('\\').join('/');
+      if (isSyncthingTemp(key)) receiving.push(key);
       // `manifest-report.json` est un rapport local ; les `.*` sont nos états.
       if (key === 'manifest-report.json' || key.startsWith('.')) continue;
       if (isSyncthingFile(key)) continue;
@@ -193,6 +201,26 @@ if (unknown.length) {
     `⚠ ${unknown.length} piste(s) audio de source inconnue, supposée(s) inchangée(s) : lance\n` +
       '  pnpm datagen:extract-audio puis pnpm assets:collect-audio pour les comparer.',
   );
+}
+// Un poste en retard écraserait les images récentes (cf. `staleStaging`).
+const resVersionIn = (/** @type {string} */ file) => {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8')).resVersion;
+  } catch {
+    return undefined;
+  }
+};
+const stagedVersion = resVersionIn(join(STAGING, '.game-version.json'));
+const stale = receiving.length
+  ? `Syncthing n'a pas fini de recevoir le staging (${receiving[0]})`
+  : staleStaging(stagedVersion, resVersionIn(VERSION_FILE));
+if (stale && !PURGE_ONLY && !args.allowOlder) {
+  console.error(
+    `✗ ${stale} — rien n'a été envoyé.\n` +
+      '  Attends la fin de Syncthing, lance `pnpm assets:collect`, puis recommence.\n' +
+      '  Retour en arrière voulu : pnpm assets:push --allow-older',
+  );
+  process.exit(1);
 }
 // `--full` ignore l'état comme référence de comparaison, mais on GARDE le fichier
 // lu pour la fusion finale : une clé poussée jadis puis retirée du staging vit
@@ -364,8 +392,12 @@ if (PURGE_ONLY) {
 const { state, pending } = nextPushedState(pushed, current, canPurge);
 mkdirSync(dirname(STATE_FILE), { recursive: true });
 writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
+if (stagedVersion)
+  writeFileSync(VERSION_FILE, JSON.stringify({ resVersion: stagedVersion }, null, 2) + '\n');
 
-console.log(`\n✅ ${toPush.length} asset(s) poussé(s). Commite datagen/assets/pushed.json.`);
+console.log(
+  `\n✅ ${toPush.length} asset(s) poussé(s). Commite datagen/assets/pushed.json et pushed-version.json.`,
+);
 if (pending.length) {
   console.warn(
     `⚠ ${pending.length} image(s) modifiée(s) NON notée(s) comme poussées : relance le push avec\n` +

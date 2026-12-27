@@ -2,14 +2,15 @@
  * AUTO-COMMIT DES ÉTATS D'ASSETS (`pnpm assets:commit`, dernier maillon de
  * `pnpm images`).
  *
- * `pnpm images` ne produit que DEUX fichiers committés — le reste part sur R2
+ * `pnpm images` ne produit que TROIS fichiers committés — le reste part sur R2
  * depuis le staging gitignoré :
  *   - `datagen/assets/pushed.json`  : ce que le bucket SERT réellement
  *     (`clé → sha1`), écrit par `scripts/assets-push.mjs` après upload ET purge ;
+ *   - `datagen/assets/pushed-version.json` : la version du jeu de cet envoi ;
  *   - `data/generated/comics.json`  : le repli 4-comics, réaligné sur le
  *     manifeste EN LIGNE par `assets:sync-comics-seed`.
  *
- * Les oublier ne casse pas la prod (elle lit R2), mais les deux sont des
+ * Les oublier ne casse pas la prod (elle lit R2), mais ce sont des
  * TÉMOINS HORS LIGNE dont dépendent des garde-fous : `collect-comics` compare le
  * pool local au seed committé et à `pushed.json` pour décider s'il peut publier
  * le manifeste sans amputer la galerie, et le repli est la SEULE source en dev
@@ -38,6 +39,11 @@ import { execFileSync } from 'node:child_process';
 /** Les seuls fichiers versionnés que `pnpm images` écrit, avec leur scope de commit. */
 const TRACKED = [
   { path: 'datagen/assets/pushed.json', scope: 'assets', what: 'etat du push R2' },
+  {
+    path: 'datagen/assets/pushed-version.json',
+    scope: 'assets',
+    what: 'version du dernier push R2',
+  },
   { path: 'data/generated/comics.json', scope: 'comics', what: 'repli realigne sur R2' },
 ] as const;
 
@@ -52,11 +58,11 @@ function changed(): string[] {
 
 /**
  * Message conventionnel (CONVENTIONS.md). Un seul fichier → son scope ; les
- * deux → `chore(assets)`, qui couvre le sujet commun (la publication R2).
+ * deux scopes → `chore(assets)`, qui couvre le sujet commun (la publication R2).
  */
 function message(paths: string[]): string {
   const hit = TRACKED.filter((t) => paths.includes(t.path));
-  if (hit.length === 1) return `chore(${hit[0].scope}): ${hit[0].what}`;
+  if (new Set(hit.map((t) => t.scope)).size === 1) return `chore(${hit[0].scope}): ${hit[0].what}`;
   return 'chore(assets): etat du push R2 + repli 4-comics';
 }
 

@@ -7212,7 +7212,11 @@ describe('addComics — écritures injectées', () => {
     expect(calls.chain).toEqual(['collect', 'editorial', 'assets', 'seed']);
     expect(calls.git).toEqual([
       [
-        ['data/generated/comics.json', 'datagen/assets/pushed.json'],
+        [
+          'data/generated/comics.json',
+          'datagen/assets/pushed.json',
+          'datagen/assets/pushed-version.json',
+        ],
         'chore(assets): 4-comics comic08, comic07 (EN, KR)',
       ],
     ]);

@@ -116,6 +116,10 @@ export function commitPaths(
 const NEWS_PATH = 'data/patch-notes/posts.json';
 const PUSHED_PATH = 'datagen/assets/pushed.json';
 
+/** Ce qu'`assets:push` écrit : l'état de R2 et la version du jeu envoyée (absente d'un vieux dépôt). */
+export const pushedStatePaths = (cwd = '.'): string[] =>
+  [PUSHED_PATH, 'datagen/assets/pushed-version.json'].filter((p) => existsSync(resolve(cwd, p)));
+
 /** Ce que R2 porte d'après le dernier envoi : clé → empreinte. */
 const pushedAssets = (cwd?: string): Record<string, string> =>
   readCuratedJson<Record<string, string>>(resolve(cwd ?? '.', PUSHED_PATH)) ?? {};
@@ -226,7 +230,7 @@ export async function pushMain(
         ],
       };
     const commit = commitPaths(
-      [PUSHED_PATH],
+      pushedStatePaths(cwd),
       'chore(assets): images des notes de patch',
       undefined,
       cwd,

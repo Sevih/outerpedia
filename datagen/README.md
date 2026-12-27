@@ -544,7 +544,9 @@ git push                                 # 3. sur une branche → PR vers main
 ```
 
 > **Les états d'assets se committent seuls.** `pnpm images` finit par
-> `assets:commit` : `datagen/assets/pushed.json` (ce que R2 sert) et
+> `assets:commit` : `datagen/assets/pushed.json` (ce que R2 sert),
+> `datagen/assets/pushed-version.json` (la version du jeu de cet envoi :
+> `assets:push` refuse un staging plus ancien) et
 > `data/generated/comics.json` (le repli 4-comics) partent dans un commit
 > `chore(assets)` à eux, par chemins explicites. Rien à stager pour eux — et
 > surtout, plus d'état oublié en local, sur lequel l'AUTRE machine se fonderait

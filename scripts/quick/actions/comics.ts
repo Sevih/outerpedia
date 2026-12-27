@@ -6,7 +6,7 @@ import { syncComicsSeed } from '@datagen/assets/sync-comics-seed';
 import { COMIC_LANGS, type ComicLang } from '@datagen/generators/comics';
 import { groupByStem, splitComicName } from '../ui/comics-group.mjs';
 import { EDITORIAL_COMICS, type Outcome, type Report, journal, pushAssets } from './common';
-import { commitPaths } from './git';
+import { commitPaths, pushedStatePaths } from './git';
 
 // ---------------------------------------------------------------- comics -----
 
@@ -144,7 +144,7 @@ export async function addComics(
   const langs = COMIC_LANGS.filter((l) => drops.some((f) => f.lang === l));
   const others = stems.length - COMICS_NAMED;
   const commit = deps.commitPaths(
-    ['data/generated/comics.json', 'datagen/assets/pushed.json'],
+    ['data/generated/comics.json', ...pushedStatePaths()],
     `chore(assets): 4-comics ${stems.slice(0, COMICS_NAMED).join(', ')}${others > 0 ? ` et ${others} autres` : ''} (${langs.join(', ')})`,
     report,
   );

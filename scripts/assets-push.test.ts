@@ -123,17 +123,74 @@ describe('assets-push.mjs', () => {
 });
 
 describe('fichiers de Syncthing au staging', () => {
-  it.each([
-    'images/neuve.sync-conflict-20261002-161506-I44NHGY.webp',
-    'images/~syncthing~neuve.webp.tmp',
-    'images/.syncthing.neuve.webp.tmp',
-  ])('%s : ni envoyé, ni purgé, ni noté', (key) => {
+  it.each(['images/neuve.sync-conflict-20261002-161506-I44NHGY.webp'])(
+    '%s : ni envoyé, ni purgé, ni noté',
+    (key) => {
+      keys();
+      write(`.assets-staging/${key}`, 'copie');
+      const r = push();
+      expect(r.status).toBe(0);
+      expect(r.calls.join(' ')).not.toContain('sync');
+      expect(Object.keys(r.state)).toEqual(['images/changee.webp', 'images/neuve.webp']);
+    },
+  );
+});
+
+describe('un poste en retard n’écrase pas les images récentes', () => {
+  const VERSION = 'datagen/assets/pushed-version.json';
+  const stage = (resVersion: string): void =>
+    write('.assets-staging/.game-version.json', JSON.stringify({ resVersion }));
+  const sent = (): unknown => JSON.parse(readFileSync(join(dir, VERSION), 'utf8'));
+  beforeEach(() => {
     keys();
-    write(`.assets-staging/${key}`, 'copie');
+    write(VERSION, JSON.stringify({ resVersion: '1.11.903' }));
+  });
+
+  it.each([[[]], [['--dry-run']], [['--full']]])(
+    'staging plus ancien, %j : rien ne part',
+    (extra) => {
+      stage('1.11.99');
+      const r = push(...extra);
+      expect(r.status).toBe(1);
+      expect(r.err).toContain('1.11.99, plus ancien que le dernier envoi (1.11.903)');
+      expect(r.err).toContain('--allow-older');
+      expect(r.calls.join(' ')).not.toMatch(/copy|fetch/);
+      expect(r.state).toEqual(UNTOUCHED);
+      expect(sent()).toEqual({ resVersion: '1.11.903' });
+    },
+  );
+
+  it('staging sans version : rien ne part, la collecte est à lancer', () => {
     const r = push();
-    expect(r.status).toBe(0);
-    expect(r.calls.join(' ')).not.toContain('sync');
-    expect(Object.keys(r.state)).toEqual(['images/changee.webp', 'images/neuve.webp']);
+    expect(r.status).toBe(1);
+    expect(r.err).toContain('pnpm assets:collect');
+    expect(r.state).toEqual(UNTOUCHED);
+  });
+
+  it.each(['images/~syncthing~neuve.webp.tmp', 'images/.syncthing.neuve.webp.tmp'])(
+    'réception en cours (%s) : rien ne part',
+    (key) => {
+      stage('1.11.903');
+      write(`.assets-staging/${key}`, 'moitié');
+      const r = push();
+      expect(r.status).toBe(1);
+      expect(r.err).toContain('pas fini de recevoir');
+      expect(r.state).toEqual(UNTOUCHED);
+    },
+  );
+
+  it.each(['1.11.903', '1.11.1000'])('staging en %s : part, et la version est notée', (v) => {
+    stage(v);
+    const r = push();
+    expect(r).toMatchObject({ status: 0, err: '' });
+    expect(r.calls).toContain('rclone copy');
+    expect(sent()).toEqual({ resVersion: v });
+  });
+
+  it('--allow-older : le retour en arrière voulu part', () => {
+    stage('1.11.902');
+    expect(push('--allow-older').status).toBe(0);
+    expect(sent()).toEqual({ resVersion: '1.11.902' });
   });
 });
 
@@ -183,6 +240,7 @@ describe('parsePushArgs', () => {
       full: true,
       purgeOnly: false,
       dryRun: true,
+      allowOlder: false,
       prefixes: ['a/', 'b/'],
     });
   });

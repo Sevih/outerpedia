@@ -10,7 +10,10 @@ import { copyFileSync, existsSync, mkdirSync, rmSync, statSync, writeFileSync } 
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
+import { walkFiles } from '../lib/fs';
 import { isMain } from '../lib/is-main';
+import { isSyncthingTemp } from '../../scripts/syncthing-file.mjs';
+import { buildGameVersion } from '../generators/game-version';
 import { RUNTIME_DATA_FILES } from '../../src/lib/admin/runtime-publish';
 import { buildAssetManifest } from './manifest';
 import { buildImageIndex, GAME_IMAGES_DIR } from './source';
@@ -68,6 +71,17 @@ async function main(): Promise<void> {
     console.error(
       `Images du jeu introuvables (${GAME_IMAGES_DIR}) — lance : pnpm datagen:extract images`,
     );
+    process.exit(1);
+  }
+
+  // Un poste que Syncthing n'a pas fini de servir : le staging mêlerait deux
+  // versions du jeu, et passerait pour la récente.
+  let receiving = '';
+  walkFiles(GAME_IMAGES_DIR, (_, rel) => {
+    if (isSyncthingTemp(rel)) receiving ||= rel;
+  });
+  if (receiving) {
+    console.error(`Syncthing n'a pas fini de recevoir les images du jeu (${receiving}) — attends.`);
     process.exit(1);
   }
 
@@ -152,6 +166,15 @@ async function main(): Promise<void> {
       2,
     ) + '\n',
   );
+
+  // La version du jeu de ce staging : `assets:push` refuse un staging plus ancien
+  // que le dernier envoi (`staleStaging`). En dernier : une collecte coupée ne date rien.
+  const version = buildGameVersion();
+  if (version)
+    writeFileSync(
+      resolve(STAGING_DIR, '.game-version.json'),
+      JSON.stringify(version, null, 2) + '\n',
+    );
 
   if (allMissing.length) {
     console.log(`\nManquants (${allMissing.length}) :`);
