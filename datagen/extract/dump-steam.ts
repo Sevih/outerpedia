@@ -39,7 +39,7 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { rmTree, walkFiles } from '../lib/fs';
 import { isMain } from '../lib/is-main';
 import { writeJson } from '../lib/json';
@@ -133,6 +133,9 @@ async function recordGameClient(version: string, buildId: string | null): Promis
   );
 }
 
+/** Mis à la place du sha du DLL quand les listings ont échoué : ne vaut aucun DLL (`dumpDecision`). */
+export const LISTINGS_FAILED = 'listings-failed';
+
 export async function dumpSteam(install: SteamInstall = requireSteamInstall()): Promise<void> {
   console.log(`🎮 Steam : ${install.root}${install.buildId ? ` (build ${install.buildId})` : ''}`);
   mkdirSync(APK_DIR, { recursive: true });
@@ -148,32 +151,43 @@ export async function dumpSteam(install: SteamInstall = requireSteamInstall()): 
   rmTree(SRC);
   mkdirSync(SRC, { recursive: true });
   console.log('↻ ilspycmd → src/ (projet décompilé) ...');
-  execFileSync('dotnet', [ilspy, '-p', '-o', SRC, DLL], { stdio: 'inherit' });
+  // `-r` : les autres DLL du jeu, sans quoi ilspycmd devine leurs types et la
+  // sortie dépend de ce que le PC a d'installé.
+  execFileSync('dotnet', [ilspy, '-p', '-r', dirname(install.assemblyDll), '-o', SRC, DLL], {
+    stdio: 'inherit',
+  });
   const n = concatenate(SRC, DUMP_CS);
   console.log(`✓ ${n} fichiers → dump.cs`);
 
   // Empreinte écrite APRÈS le décompileur : elle atteste que src/ sort de CE DLL.
-  writeFileSync(
-    STAMP,
-    JSON.stringify(
-      {
-        source: 'steam',
-        gameVersion: version,
-        buildId: install.buildId,
-        dll: { sha256: sha256(DLL), bytes: statSync(DLL).size },
-      },
-      null,
-      2,
-    ) + '\n',
-  );
+  const writeStamp = (dllSha: string): void =>
+    writeFileSync(
+      STAMP,
+      JSON.stringify(
+        {
+          source: 'steam',
+          gameVersion: version,
+          buildId: install.buildId,
+          dll: { sha256: dllSha, bytes: statSync(DLL).size },
+        },
+        null,
+        2,
+      ) + '\n',
+    );
+  writeStamp(sha256(DLL));
   console.log(`✅ dump généré dans ${OUT}`);
   await recordGameClient(version, install.buildId);
 
   // Les listings C# des specs damage suivent le dump à chaque patch. Un échec
-  // ici doit se VOIR (méthode renommée) ; le dump
-  // lui-même reste acquis — relancer seul via `pnpm datagen:extract-cs`.
+  // ici doit se VOIR (méthode renommée) : l'empreinte perd alors son sha, et la
+  // chaîne suivante refait le dump au lieu de croire les listings à jour.
   console.log('↻ listings C# (datagen/extract/extract-cs.ts) ...');
-  extractListings();
+  try {
+    extractListings();
+  } catch (e) {
+    writeStamp(LISTINGS_FAILED);
+    throw e;
+  }
 }
 
 // Pas de `await` au niveau du module : tsx compile en CJS (pas de
