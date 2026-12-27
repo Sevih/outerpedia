@@ -126,9 +126,9 @@ export function HeaderClient({
   }, []);
 
   return (
-    <header className="border-line-subtle bg-surface-raised/80 supports-backdrop-filter:bg-surface-raised/60 sticky top-0 z-60 border-b backdrop-blur">
+    <header className="border-line-subtle bg-surface-raised/80 supports-backdrop-filter:bg-surface-raised/60 sticky top-0 z-60 flex max-h-dvh flex-col border-b backdrop-blur">
       <div
-        className={`mx-auto flex items-center gap-3 px-3 transition-[padding] md:px-6 ${
+        className={`mx-auto flex w-full shrink-0 items-center gap-3 px-3 transition-[padding] md:px-6 ${
           scrolled ? 'py-1.5' : 'py-2.5 md:py-3'
         }`}
       >
@@ -278,9 +278,10 @@ export function HeaderClient({
         </div>
       </div>
 
-      {/* Drawer mobile */}
+      {/* Drawer mobile : plus haut que l’écran d’un téléphone, il défile sous la barre
+          (en-tête borné à `max-h-dvh`), sinon le choix de langue est hors d’atteinte. */}
       {menuOpen && (
-        <div className="border-line-subtle bg-surface-raised relative z-60 border-t md:hidden">
+        <div className="border-line-subtle bg-surface-raised relative z-60 min-h-0 overflow-y-auto border-t md:hidden">
           <div className="flex flex-col gap-3 px-4 py-4">
             <nav className="flex flex-col gap-0.5">
               {nav.map((item) => (
