@@ -556,7 +556,9 @@
         "grade": "normal",
         "sort": 1,
         "source": "event_shop",
-        "art": true
+        "fusionModel": "2710005",
+        "art": true,
+        "fusionArt": true
       }
     ],
     "coreFusion": "2700005"
@@ -2063,6 +2065,7 @@
         "grade": "rare",
         "sort": 1,
         "source": "shop",
+        "fusionModel": "2710019",
         "art": true
       },
       {
@@ -2080,6 +2083,7 @@
         "grade": "rare",
         "sort": 2,
         "source": "event_shop",
+        "fusionModel": "2720019",
         "art": true
       },
       {
@@ -2096,6 +2100,7 @@
         "icon": "TI_Costume_Clothes_2000019_04",
         "grade": "rare",
         "sort": 3,
+        "fusionModel": "2730019",
         "art": true
       }
     ]
@@ -3807,6 +3812,7 @@
         "grade": "rare",
         "sort": 1,
         "source": "shop",
+        "fusionModel": "2710035",
         "art": true
       }
     ]
@@ -4026,6 +4032,7 @@
         "grade": "rare",
         "sort": 1,
         "source": "shop",
+        "fusionModel": "2710037",
         "art": true
       },
       {
@@ -4043,7 +4050,9 @@
         "grade": "rare",
         "sort": 2,
         "source": "shop",
-        "art": true
+        "fusionModel": "2720037",
+        "art": true,
+        "fusionArt": true
       },
       {
         "id": "76",
@@ -4060,6 +4069,7 @@
         "grade": "rare",
         "sort": 3,
         "source": "event_shop",
+        "fusionModel": "2730037",
         "art": true
       }
     ],
@@ -4735,7 +4745,9 @@
         "grade": "rare",
         "sort": 1,
         "source": "shop",
-        "art": true
+        "fusionModel": "2710043",
+        "art": true,
+        "fusionArt": true
       }
     ],
     "coreFusion": "2700043"
@@ -6135,6 +6147,7 @@
         "grade": "normal",
         "sort": 1,
         "source": "event_shop",
+        "fusionModel": "2710056",
         "art": true
       },
       {
@@ -6152,6 +6165,7 @@
         "grade": "rare",
         "sort": 2,
         "source": "shop",
+        "fusionModel": "2720056",
         "art": true
       }
     ],
@@ -14743,6 +14757,7 @@
     "recommendedSets": ["1", "12", "13"],
     "ignoreDefense": ["kit"],
     "tags": ["ignore-defense", "core-fusion"],
+    "appearances": ["2710005"],
     "originalCharacter": "2000005",
     "fusion": {
       "group": "2",
@@ -14910,7 +14925,8 @@
       }
     },
     "ee": "2700019",
-    "recommendedSets": ["1", "12", "13"]
+    "recommendedSets": ["1", "12", "13"],
+    "appearances": ["2710019", "2720019", "2730019"]
   },
   "2700021": {
     "id": "2700021",
@@ -15112,7 +15128,8 @@
       }
     },
     "ee": "2700035",
-    "recommendedSets": ["13", "3", "5"]
+    "recommendedSets": ["13", "3", "5"],
+    "appearances": ["2710035"]
   },
   "2700037": {
     "id": "2700037",
@@ -15216,6 +15233,7 @@
     "recommendedSets": ["3", "2", "7"],
     "ignoreDefense": ["kit"],
     "tags": ["ignore-defense", "core-fusion"],
+    "appearances": ["2710037", "2720037", "2730037"],
     "originalCharacter": "2000037",
     "fusion": {
       "group": "1",
@@ -15384,6 +15402,7 @@
     "ee": "2700043",
     "recommendedSets": ["5", "13", "1"],
     "tags": ["core-fusion"],
+    "appearances": ["2710043"],
     "originalCharacter": "2000043",
     "fusion": {
       "group": "5",
@@ -15552,6 +15571,7 @@
     "ee": "2700056",
     "recommendedSets": ["13", "1", "7"],
     "tags": ["core-fusion"],
+    "appearances": ["2710056", "2720056"],
     "originalCharacter": "2000056",
     "fusion": {
       "group": "4",
