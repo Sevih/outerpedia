@@ -91,7 +91,7 @@ export const ItemView = memo(function ItemView({
       aria-label={label}
       aria-pressed={selected}
       title={item.label}
-      className={`relative flex shrink-0 cursor-grab touch-none flex-col items-center select-none ${showName || skinLabel ? s.col : ''} ${dimmed ? 'opacity-30' : ''}`}
+      className={`relative flex shrink-0 cursor-grab touch-manipulation flex-col items-center select-none [-webkit-touch-callout:none] ${showName || skinLabel ? s.col : ''} ${dimmed ? 'opacity-30' : ''}`}
     >
       <div
         className={[
@@ -223,7 +223,7 @@ export const CardView = memo(function CardView({
       title={skinLabel ?? label}
       className={[
         CARD_SIZES[size],
-        'relative flex shrink-0 cursor-grab touch-none flex-col items-center select-none',
+        'relative flex shrink-0 cursor-grab touch-manipulation flex-col items-center select-none [-webkit-touch-callout:none]',
         dimmed ? 'opacity-30' : '',
       ].join(' ')}
     >

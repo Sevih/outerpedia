@@ -70,3 +70,36 @@ it('lien mort (404) : liste vide, adresse nettoyée, rien à réessayer', async 
   expect(state.retryShortLink).toBeNull();
   expect(location.search).toBe('');
 });
+
+it('au doigt : le défilement ne sélectionne rien, l’appui long prend le portrait', async () => {
+  await open(async () => new Response('', { status: 404 }));
+  const press = () =>
+    act(async () =>
+      state.onItemPointerDown(
+        { pointerType: 'touch', button: 0, clientX: 10, clientY: 10 } as React.PointerEvent,
+        'c:1',
+      ),
+    );
+  const fire = (type: string, y = 10) =>
+    act(async () => void window.dispatchEvent(new PointerEvent(type, { clientX: 10, clientY: y })));
+
+  await press();
+  await fire('pointercancel');
+  expect(state.selectedKey).toBeNull();
+
+  await press();
+  await fire('pointermove', 40);
+  await act(async () => vi.advanceTimersByTimeAsync(1000));
+  expect(state.drag).toBeNull();
+
+  await press();
+  await act(async () => vi.advanceTimersByTimeAsync(300));
+  expect(state.drag?.key).toBe('c:1');
+  await fire('pointercancel');
+  expect(state.drag).toBeNull();
+  expect(state.selectedKey).toBeNull();
+
+  await press();
+  await fire('pointerup');
+  expect(state.selectedKey).toBe('c:1');
+});

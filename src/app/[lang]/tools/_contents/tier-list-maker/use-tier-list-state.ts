@@ -133,13 +133,18 @@ export function useTierListState({ canon }: { canon: Canon }) {
   const rowDraggingRef = useRef(false);
   const [rowDragActive, setRowDragActive] = useState<string | null>(null);
 
-  // Bloque le défilement de page pendant un drag actif (tactile).
+  // Bloque le défilement de page pendant un drag actif (tactile), et le menu
+  // d'image qu'Android ouvre sur l'appui long qui l'a lancé.
   useEffect(() => {
-    const block = (e: TouchEvent) => {
+    const block = (e: Event) => {
       if (draggingRef.current || rowDraggingRef.current) e.preventDefault();
     };
     document.addEventListener('touchmove', block, { passive: false });
-    return () => document.removeEventListener('touchmove', block);
+    document.addEventListener('contextmenu', block);
+    return () => {
+      document.removeEventListener('touchmove', block);
+      document.removeEventListener('contextmenu', block);
+    };
   }, []);
 
   // Fin du drag de LIGNE en cours (ou rien). Tenue dans un ref pour que le
@@ -237,7 +242,8 @@ export function useTierListState({ canon }: { canon: Canon }) {
         cleanupPointer();
         setDrag(null);
         setDropAt(null);
-        if (!s) return;
+        // `pointercancel` : le navigateur a pris le geste (défilement) — ni dépôt ni tap.
+        if (!s || ev.type === 'pointercancel') return;
         if (wasDragging) handleDrop(s.key, ev.clientX, ev.clientY);
         else handleTap(s.key);
       };
