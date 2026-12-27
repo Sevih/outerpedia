@@ -486,6 +486,18 @@ body::before {
 }
 
 /*
+ * iPhone et iPad : un champ de moins de 16 px fait zoomer la page à la prise de
+ * focus, et elle reste zoomée. HORS couche : passe devant les `text-*`.
+ */
+@supports (-webkit-touch-callout: none) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/*
  * TITRES « jeu » (hérités) : chaque niveau de heading porte un trait
  * souligné en image d'UI du jeu. Le h2 des sections de fiche en hérite.
  */
