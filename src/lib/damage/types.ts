@@ -45,13 +45,6 @@ export const MISSED_DAMAGE_RATE_PERMILLE = 500;
  */
 export const PUNISH_DMG_REDUCE_VALUE_PERMILLE = 300;
 
-/**
- * PVP_HEAL_PENALTY_REDUCE_RATE (GameConfig) — réduction de base des soins en PvP.
- * La scène l'escalade via PVP_HEAL_PENALTY_REDUCE_ADD_RATE (250 ‰) — déclencheur
- * non extrait, cf. spec § 12.7.
- */
-export const PVP_HEAL_PENALTY_REDUCE_RATE_PERMILLE = 500;
-
 /** Plancher du taux de dégâts après tous les modificateurs (CheckDamageRate). */
 export const MIN_DAMAGE_RATE_PERMILLE = 300;
 

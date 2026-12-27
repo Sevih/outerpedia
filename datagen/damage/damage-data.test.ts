@@ -29,7 +29,6 @@ import type { DamageConfigData } from './config';
 import {
   MISSED_DAMAGE_RATE_PERMILLE,
   PUNISH_DMG_REDUCE_VALUE_PERMILLE,
-  PVP_HEAL_PENALTY_REDUCE_RATE_PERMILLE,
 } from '../../src/lib/damage/types';
 import {
   GUILD_RAID_MAIN_BOSS_MAX_GRADE,
@@ -894,13 +893,13 @@ describe('damage/growth.json — canaux de CalcFinalStat', () => {
     // Une divergence ici après un patch = constante du moteur à REVOIR
     // (types.ts + spec § 17.6), jamais une valeur à deviner.
     expect(config.MISSED_DAMAGE_RATE).toBe(MISSED_DAMAGE_RATE_PERMILLE);
-    expect(config.PVP_HEAL_PENALTY_REDUCE_RATE).toBe(PVP_HEAL_PENALTY_REDUCE_RATE_PERMILLE);
     expect(config.PUNISH_DMG_REDUCE_VALUE).toBe(PUNISH_DMG_REDUCE_VALUE_PERMILLE);
     // Mécanisme PvP § 17.6 (extrait du binaire 1.4.9).
     expect(config.PVP_ATK_PENALTY_START_TURN).toBe(10);
     expect(config.PVP_ATK_PENALTY_LOOP_TURN).toBe(5);
     expect(config.PVP_ATK_PENALTY_DMG_RATE).toBe(100);
     expect(config.PVP_ATK_PENALTY_DMG_ADD_RATE).toBe(30);
+    expect(config.PVP_HEAL_PENALTY_REDUCE_RATE).toBe(500);
     expect(config.PVP_HEAL_PENALTY_REDUCE_ADD_RATE).toBe(250);
     // Pas une constante du moteur mais un plafond que le calculateur écrit en
     // dur (src/lib/damage/scenario.ts, `clamp(st.lv ?? 120, 1, 120)`) : un
