@@ -1340,7 +1340,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
   });
 
   it('« Fiche » recliquée pendant sa lecture, après un retour à la cible : elle s’ouvre', async () => {
-    const page = await extractor({ hash: '#extractor/monster' });
+    const page = await extractor({ hash: '#extractor/character' });
     // La première lecture de la fiche ne répond jamais.
     const served = fetch;
     let held = false;
@@ -1349,7 +1349,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
       held = true;
       return new Promise(() => {});
     });
-    const open = () => (page.all('#ex-rows [data-sheet]')[0] as HTMLButtonElement).click();
+    const open = () => page.sheetOf('2000001');
     open();
     await page.settle();
     expect(page.el('ex-entity-empty').hidden).toBe(false);
