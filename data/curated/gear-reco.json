@@ -6697,7 +6697,7 @@
       "note": {
         "en": "You can pair {AS/Immunity} with {AS/Augmentation} or {AS/Critical Strike} as well",
         "jp": "{AS/Immunity}は{AS/Augmentation}や{AS/Critical Strike}と組み合わせることもできます",
-        "kr": "{AS/Immunity}은 {AS/Augmentation}이나 {AS/Critical Strike}와 조합할 수도 있습니다",
+        "kr": "{AS/Immunity}는 {AS/Augmentation}나 {AS/Critical Strike}와 조합할 수도 있습니다",
         "zh": "{AS/Immunity}也可以与{AS/Augmentation}或{AS/Critical Strike}搭配",
         "es": "También puedes emparejar a {AS/Immunity} con {AS/Augmentation} o {AS/Critical Strike}",
         "fr": "Tu peux aussi associer {AS/Immunity} avec {AS/Augmentation} ou {AS/Critical Strike}"

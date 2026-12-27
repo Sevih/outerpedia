@@ -11,7 +11,7 @@
     "the-boss-is-also-an-eff-check": {
       "en": "The boss is also an {S/EFF} check: the higher {P/Fortuna}'s {S/EFF}, the more reliably {D/BT_SEALED_RECEIVE_HEAL} lands. Keep it on the boss at all times, extending it with her Burst 2 (+1 turn debuff duration) whenever your action points allow.",
       "jp": "このボスは{S/EFF}チェックでもあります。{P/Fortuna}の{S/EFF}が高いほど{D/BT_SEALED_RECEIVE_HEAL}が安定して入ります。APに余裕があればバースト2（弱体効果の持続ターン+1）で延長し、ボスに常に付与し続けましょう。",
-      "kr": "이 보스는 {S/EFF} 체크이기도 합니다. {P/Fortuna}의 {S/EFF}가 높을수록 {D/BT_SEALED_RECEIVE_HEAL}이 안정적으로 들어갑니다. AP가 허락하면 버스트 2(약화 효과 지속 +1턴)로 연장해 보스에게 항상 유지하세요.",
+      "kr": "이 보스는 {S/EFF} 체크이기도 합니다. {P/Fortuna}의 {S/EFF}이 높을수록 {D/BT_SEALED_RECEIVE_HEAL}가 안정적으로 들어갑니다. AP가 허락하면 버스트 2(약화 효과 지속 +1턴)로 연장해 보스에게 항상 유지하세요.",
       "zh": "这个首领同时也是{S/EFF}检定：{P/Fortuna}的{S/EFF}越高，{D/BT_SEALED_RECEIVE_HEAL}就越稳定命中。只要AP允许，就用她的爆发2（弱化效果持续+1回合）延长，让首领始终处于该状态。",
       "fr": "Le boss est aussi un test d'{S/EFF} : plus {P/Fortuna} a d'{S/EFF}, plus {D/BT_SEALED_RECEIVE_HEAL} passe souvent. Garde-le en permanence sur le boss, en le prolongeant avec son Burst 2 (durée des debuffs +1 tour) dès que tes points d'action le permettent.",
       "es": "El jefe también es una prueba de {S/EFF}: cuanta más {S/EFF} tenga {P/Fortuna}, con más fiabilidad entra {D/BT_SEALED_RECEIVE_HEAL}. Mantenlo siempre sobre el jefe, prolongándolo con su Burst 2 (+1 turno de duración de debuffs) cuando tus puntos de acción lo permitan."
@@ -43,7 +43,7 @@
     "team-wide-immune-barrier-and-hea": {
       "en": "Team-wide {B/BT_IMMUNE}, barrier and heal. Equip her with a T4 {I-A/Saint's Ring}.",
       "jp": "味方全体に{B/BT_IMMUNE}、シールド、回復。T4 {I-A/Saint's Ring}を装備させましょう。",
-      "kr": "아군 전체에 {B/BT_IMMUNE}, 실드, 회복. T4 {I-A/Saint's Ring}을 장착하세요.",
+      "kr": "아군 전체에 {B/BT_IMMUNE}, 실드, 회복. T4 {I-A/Saint's Ring}를 장착하세요.",
       "zh": "全队{B/BT_IMMUNE}、护盾和治疗。为她装备T4 {I-A/Saint's Ring}。",
       "fr": "{B/BT_IMMUNE}, barrière et heal sur toute l'équipe. Équipe-la d'un {I-A/Saint's Ring} T4.",
       "es": "{B/BT_IMMUNE}, barrera y curación para todo el equipo. Equípala con un {I-A/Saint's Ring} T4."
@@ -51,7 +51,7 @@
     "resurrection-and-team-wide-heal": {
       "en": "{B/BT_RESURRECTION} and team-wide heal: she can save your run if {P/Fortuna} dies along the way. Equip her with a T4 {I-A/Resurrection Token}.",
       "jp": "{B/BT_RESURRECTION}と味方全体回復。途中で{P/Fortuna}が倒れても立て直せます。T4 {I-A/Resurrection Token}を装備させましょう。",
-      "kr": "{B/BT_RESURRECTION}과 아군 전체 회복. 도중에 {P/Fortuna}가 쓰러져도 전투를 살릴 수 있습니다. T4 {I-A/Resurrection Token}을 장착하세요.",
+      "kr": "{B/BT_RESURRECTION}과 아군 전체 회복. 도중에 {P/Fortuna}가 쓰러져도 전투를 살릴 수 있습니다. T4 {I-A/Resurrection Token}를 장착하세요.",
       "zh": "{B/BT_RESURRECTION}和全队治疗：如果{P/Fortuna}中途阵亡，她能挽救这场战斗。为她装备T4 {I-A/Resurrection Token}。",
       "fr": "{B/BT_RESURRECTION} et heal sur toute l'équipe : elle peut sauver ta run si {P/Fortuna} meurt en chemin. Équipe-la d'un {I-A/Resurrection Token} T4.",
       "es": "{B/BT_RESURRECTION} y curación para todo el equipo: puede salvar tu intento si {P/Fortuna} muere por el camino. Equípala con un {I-A/Resurrection Token} T4."

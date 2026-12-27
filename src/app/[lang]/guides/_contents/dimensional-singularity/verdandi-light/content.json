@@ -90,7 +90,7 @@
           "reason": {
             "en": "Sacrifice support (pick 3). EE grants {B/BT_STAT|ST_CRITICAL_DMG_RATE} to {E/Dark} allies. Let her die before her first turn.",
             "jp": "犠牲サポート(3体から選択)— EEで{E/Dark}属性の味方に{B/BT_STAT|ST_CRITICAL_DMG_RATE}を付与。最初のターン前に犠牲にする。",
-            "kr": "희생 서포터(3명 중 선택) — EE로 {E/Dark} 속성 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}을 부여. 첫 턴 전에 희생시키세요.",
+            "kr": "희생 서포터(3명 중 선택) — EE로 {E/Dark} 속성 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}를 부여. 첫 턴 전에 희생시키세요.",
             "zh": "牺牲型辅助(三选一)— EE为{E/Dark}属性盟友提供{B/BT_STAT|ST_CRITICAL_DMG_RATE}。首回合前献祭。",
             "fr": "Support sacrificiel (en choisir 3). L'EE octroie {B/BT_STAT|ST_CRITICAL_DMG_RATE} aux alliés {E/Dark}. Laissez-la mourir avant son premier tour.",
             "es": "Soporte de Sacrificio (elige 3). El EE otorga {B/BT_STAT|ST_CRITICAL_DMG_RATE} a {E/Dark} aliados. Déjala morir antes de su primer turno."
@@ -112,7 +112,7 @@
           "reason": {
             "en": "Sacrifice support (pick 3). EE grants {B/BT_STAT|ST_CRITICAL_DMG_RATE} to {C/Striker} allies. Let her die before her first turn.",
             "jp": "犠牲サポート(3体から選択)— EEで{C/Striker}味方に{B/BT_STAT|ST_CRITICAL_DMG_RATE}を付与。最初のターン前に犠牲にする。",
-            "kr": "희생 서포터(3명 중 선택) — EE로 {C/Striker} 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}을 부여. 첫 턴 전에 희생시키세요.",
+            "kr": "희생 서포터(3명 중 선택) — EE로 {C/Striker} 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}를 부여. 첫 턴 전에 희생시키세요.",
             "zh": "牺牲型辅助(三选一)— EE为{C/Striker}盟友提供{B/BT_STAT|ST_CRITICAL_DMG_RATE}。首回合前献祭。",
             "fr": "Support sacrificiel (en choisir 3). L'EE octroie {B/BT_STAT|ST_CRITICAL_DMG_RATE} aux alliés {C/Striker}. Laissez-la mourir avant son premier tour.",
             "es": "Soporte de Sacrificio (elige 3). El EE otorga {B/BT_STAT|ST_CRITICAL_DMG_RATE} a {C/Striker} aliados. Déjala morir antes de su primer turno."
@@ -212,7 +212,7 @@
           "reason": {
             "en": "{C/Defender} providing strong teamwide damage mitigation; {D/IRREGULAR_INFECTION} also shortens the boss's buff durations.",
             "jp": "{C/Defender}。チーム全体に高いダメージ軽減を提供し、{D/IRREGULAR_INFECTION}でボスの強化効果の持続も短縮する。",
-            "kr": "{C/Defender}로 팀 전체에 강력한 피해 감소를 제공하며, {D/IRREGULAR_INFECTION}으로 보스의 강화 효과 지속시간도 단축합니다.",
+            "kr": "{C/Defender}으로 팀 전체에 강력한 피해 감소를 제공하며, {D/IRREGULAR_INFECTION}으로 보스의 강화 효과 지속시간도 단축합니다.",
             "zh": "{C/Defender}，为全队提供高额伤害减免；{D/IRREGULAR_INFECTION}还能缩短首领强化效果的持续时间。",
             "fr": "{C/Defender} apportant une forte mitigation de dégâts à toute l'équipe ; {D/IRREGULAR_INFECTION} raccourcit aussi les durées des buffs du Boss.",
             "es": "{C/Defender} que proporciona una fuerte mitigación de daño para todo el equipo; {D/IRREGULAR_INFECTION} también acorta la duración de los bonos del jefe."

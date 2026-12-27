@@ -2,7 +2,7 @@
   "intro": {
     "en": "{E/Fire}-element {C/Mage} boss from the Dimensional Singularity rotation. It strongly favors an all-{E/Water} {C/Striker} team and punishes teams without a {C/Defender}. Immune to all DoTs, crowd control and buff removal, it caps Curse / Fixed damage at 50000.",
     "jp": "次元特異点ローテーションに登場する{E/Fire}属性{C/Mage}ボス。{E/Water}属性の{C/Striker}編成を大きく優遇し、{C/Defender}のいない編成を罰する。すべてのDoT・行動妨害・バフ解除に免疫で、呪い／固定ダメージは50000で頭打ちとなる。",
-    "kr": "차원 특이점 로테이션에 등장하는 {E/Fire} 속성 {C/Mage} 보스.{E/Water} 속성 {C/Striker} 구성을 크게 우대하며 {C/Defender}가 없는 구성을 응징합니다. 모든 DoT·행동 방해·버프 해제에 면역이며, 저주/고정 피해는 50000으로 제한됩니다.",
+    "kr": "차원 특이점 로테이션에 등장하는 {E/Fire} 속성 {C/Mage} 보스.{E/Water} 속성 {C/Striker} 구성을 크게 우대하며 {C/Defender}이 없는 구성을 응징합니다. 모든 DoT·행동 방해·버프 해제에 면역이며, 저주/고정 피해는 50000으로 제한됩니다.",
     "zh": "出现在次元奇点轮换中的{E/Fire}属性{C/Mage}首领。她极度偏好{E/Water}属性{C/Striker}队伍，并惩罚没有{C/Defender}的队伍。免疫所有持续伤害、控制与增益解除，且诅咒／固定伤害上限为50000。",
     "fr": "Boss {E/Fire} {C/Mage} de la rotation de la Singularité dimensionnelle. Il favorise fortement une équipe {E/Water} {C/Striker} et punit les équipes sans {C/Defender}. Immunisé à tous les DoT, au contrôle et au retrait de buffs, il plafonne les dégâts de Malédiction / Fixes à 50000.",
     "es": "Jefe {E/Fire} {C/Mage} de la rotación de Singularidad Dimensional. Favorece fuertemente un equipo de {E/Water} {C/Striker} completo y castiga a los equipos sin {C/Defender}. Inmune a todo DoT, control de masas y eliminación de bonos, limita el daño de Maldición / Fijo a 50000."
@@ -22,7 +22,7 @@
         {
           "en": "Running a {C/Defender} is preferable, to avoid the {D/BT_REMOVE_BUFF} from {SKB/Command: Restrain|60000002} and the {D/BT_FIXED_DAMAGE} from {SKB/Terminal: Protect Weakness|60000002} (10% of max HP before each of its attacks when your team has no {C/Defender}).",
           "jp": "{C/Defender}の採用が望ましい。{SKB/Command: Restrain|60000002}による{D/BT_REMOVE_BUFF}と、{SKB/Terminal: Protect Weakness|60000002}の{D/BT_FIXED_DAMAGE}（味方に{C/Defender}がいない場合、攻撃のたびに最大HPの10%）を避けられる。",
-          "kr": "{C/Defender} 채용이 바람직합니다. {SKB/Command: Restrain|60000002}의 {D/BT_REMOVE_BUFF}와 {SKB/Terminal: Protect Weakness|60000002}의 {D/BT_FIXED_DAMAGE}(팀에 {C/Defender}가 없을 경우 공격할 때마다 최대 체력의 10%)를 피할 수 있습니다.",
+          "kr": "{C/Defender} 채용이 바람직합니다. {SKB/Command: Restrain|60000002}의 {D/BT_REMOVE_BUFF}와 {SKB/Terminal: Protect Weakness|60000002}의 {D/BT_FIXED_DAMAGE}(팀에 {C/Defender}이 없을 경우 공격할 때마다 최대 체력의 10%)를 피할 수 있습니다.",
           "zh": "建议带上{C/Defender}，以避免{SKB/Command: Restrain|60000002}的{D/BT_REMOVE_BUFF}，以及{SKB/Terminal: Protect Weakness|60000002}的{D/BT_FIXED_DAMAGE}（队伍中没有{C/Defender}时，每次攻击前为最大生命值的10%）。",
           "fr": "L'utilisation d'un {C/Defender} est préférable, pour éviter le {D/BT_REMOVE_BUFF} de {SKB/Command: Restrain|60000002} et les {D/BT_FIXED_DAMAGE} de {SKB/Terminal: Protect Weakness|60000002} (10% des PV max avant chacune de ses attaques sans {C/Defender} dans l'équipe).",
           "es": "Es preferible usar un {C/Defender}, para evitar el {D/BT_REMOVE_BUFF} de {SKB/Command: Restrain|60000002} y el {D/BT_FIXED_DAMAGE} de {SKB/Terminal: Protect Weakness|60000002} (10% de la vida máxima antes de cada uno de sus ataques cuando tu equipo no tiene {C/Defender})."
@@ -30,7 +30,7 @@
         {
           "en": "{C/Striker}s deal +50% damage to the boss.",
           "jp": "{C/Striker}はボスに+50%ダメージを与える。",
-          "kr": "{C/Striker}는 보스에게 +50% 피해를 줍니다.",
+          "kr": "{C/Striker}은 보스에게 +50% 피해를 줍니다.",
           "zh": "{C/Striker}对首领造成+50%伤害。",
           "fr": "Les {C/Striker} ont un bonus de +50% de dégâts contre le boss.",
           "es": "Los {C/Striker} infligen +50% de daño al jefe."
@@ -55,7 +55,7 @@
           "reason": {
             "en": "{E/Water} {C/Striker} DPS options — {C/Striker}s deal +50% damage to the boss. Pick your damage dealers among them.",
             "jp": "{E/Water}属性{C/Striker}のアタッカー候補 — {C/Striker}はボスに+50%ダメージを与える。この中からアタッカーを選ぶ。",
-            "kr": "{E/Water} 속성 {C/Striker} 딜러 선택지 — {C/Striker}는 보스에게 +50% 피해를 줍니다. 이 중에서 딜러를 선택하세요.",
+            "kr": "{E/Water} 속성 {C/Striker} 딜러 선택지 — {C/Striker}은 보스에게 +50% 피해를 줍니다. 이 중에서 딜러를 선택하세요.",
             "zh": "{E/Water}属性{C/Striker}输出选项 — {C/Striker}对首领造成+50%伤害。从中挑选你的主C。",
             "fr": "Options de DPS {E/Water} {C/Striker} — les {C/Striker} infligent +50% de dégâts au boss. Choisissez vos attaquants parmi elles.",
             "es": "Opciones de DPS {E/Water} {C/Striker} — los {C/Striker} infligen +50% de daño al jefe. Elige a tus atacantes entre ellos."
@@ -66,7 +66,7 @@
           "reason": {
             "en": "{E/Water} {C/Defender} with a team-wide {B/BT_STAT|ST_PIERCE_POWER_RATE} buff.",
             "jp": "味方全体に{B/BT_STAT|ST_PIERCE_POWER_RATE}を付与する{E/Water}属性{C/Defender}。",
-            "kr": "아군 전체에 {B/BT_STAT|ST_PIERCE_POWER_RATE}을 부여하는 {E/Water} 속성 {C/Defender}.",
+            "kr": "아군 전체에 {B/BT_STAT|ST_PIERCE_POWER_RATE}를 부여하는 {E/Water} 속성 {C/Defender}.",
             "zh": "为全队提供{B/BT_STAT|ST_PIERCE_POWER_RATE}的{E/Water}属性{C/Defender}。",
             "fr": "{C/Defender} {E/Water} avec un {B/BT_STAT|ST_PIERCE_POWER_RATE} pour toute l'équipe.",
             "es": "{E/Water} {C/Defender} con un bono de {B/BT_STAT|ST_PIERCE_POWER_RATE} para todo el equipo."
@@ -77,7 +77,7 @@
           "reason": {
             "en": "{E/Water} {C/Defender} options that provide a team-wide {B/BT_BARRIER} and add {B/BT_CALL_BACKUP} dual attacks for extra team damage. {P/Luna} also applies {D/BT_SEALED} to stop the boss from buffing its {S/ATK}.",
             "jp": "味方全体に{B/BT_BARRIER}を付与し、{B/BT_CALL_BACKUP}による連携でチームの火力も補う{E/Water}属性{C/Defender}の候補。{P/Luna}は加えて{D/BT_SEALED}を付与し、ボスが{S/ATK}をバフするのを防ぐ。",
-            "kr": "아군 전체에 {B/BT_BARRIER}을 부여하고 {B/BT_CALL_BACKUP} 협공으로 팀 화력도 보태는 {E/Water} 속성 {C/Defender} 선택지. {P/Luna}는 추가로 {D/BT_SEALED}을 부여해 보스가 {S/ATK}를 버프하는 것을 막습니다.",
+            "kr": "아군 전체에 {B/BT_BARRIER}를 부여하고 {B/BT_CALL_BACKUP} 협공으로 팀 화력도 보태는 {E/Water} 속성 {C/Defender} 선택지. {P/Luna}는 추가로 {D/BT_SEALED}를 부여해 보스가 {S/ATK}을 버프하는 것을 막습니다.",
             "zh": "为全队提供{B/BT_BARRIER}，并通过{B/BT_CALL_BACKUP}夹攻补充全队伤害的{E/Water}属性{C/Defender}选项。{P/Luna}还会附加{D/BT_SEALED}，阻止首领提升自身{S/ATK}。",
             "fr": "Options de {C/Defender} {E/Water} qui offrent un {B/BT_BARRIER} à toute l'équipe et ajoutent des attaques doubles {B/BT_CALL_BACKUP} pour plus de dégâts d'équipe. {P/Luna} applique en plus {D/BT_SEALED} pour empêcher le boss de buffer son {S/ATK}.",
             "es": "Opciones de {E/Water} {C/Defender} que proporcionan un {B/BT_BARRIER} para todo el equipo y añaden ataques dobles de {B/BT_CALL_BACKUP} para daño extra en equipo. {P/Luna} también aplica {D/BT_SEALED} para evitar que el jefe potencie su {S/ATK}."
@@ -88,7 +88,7 @@
           "reason": {
             "en": "{E/Water} {C/Healer} — AP battery that also boosts the damage of allies holding {B/BT_BARRIER}.",
             "jp": "{E/Water}属性{C/Healer} — APバッテリーであり、{B/BT_BARRIER}を持つ味方のダメージも上昇させる。",
-            "kr": "{E/Water} 속성 {C/Healer} — AP 배터리이며 {B/BT_BARRIER}을 보유한 아군의 피해도 증가시킵니다.",
+            "kr": "{E/Water} 속성 {C/Healer} — AP 배터리이며 {B/BT_BARRIER}를 보유한 아군의 피해도 증가시킵니다.",
             "zh": "{E/Water}属性{C/Healer} — AP电池，并提升持有{B/BT_BARRIER}盟友的伤害。",
             "fr": "{C/Healer} {E/Water} — batterie d'AP qui augmente aussi les dégâts des alliés possédant {B/BT_BARRIER}.",
             "es": "{E/Water} {C/Healer} — batería de AP que también aumenta el daño de los aliados que porten {B/BT_BARRIER}."

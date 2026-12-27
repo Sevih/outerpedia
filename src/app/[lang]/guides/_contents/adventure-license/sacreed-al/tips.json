@@ -3,7 +3,7 @@
     {
       "en": "If the boss ends its turn with any buff, it inflicts {D/BT_STUN} on all non-{C/Healer} units and gains {B/BT_INVINCIBLE}. Use {D/BT_REMOVE_BUFF} or {D/BT_STUN} to prevent this.",
       "jp": "ボスがターン終了時に強化効果を持っている場合、{C/Healer}以外の全ユニットに{D/BT_STUN}を付与し、{B/BT_INVINCIBLE}を獲得します。{D/BT_REMOVE_BUFF}または{D/BT_STUN}で防ぎましょう。",
-      "kr": "보스가 턴 종료 시 강화 효과를 보유하고 있으면, {C/Healer}를 제외한 모든 유닛에게 {D/BT_STUN}을 부여하고 {B/BT_INVINCIBLE}을 획득합니다. {D/BT_REMOVE_BUFF} 또는 {D/BT_STUN}으로 방지하세요.",
+      "kr": "보스가 턴 종료 시 강화 효과를 보유하고 있으면, {C/Healer}을 제외한 모든 유닛에게 {D/BT_STUN}을 부여하고 {B/BT_INVINCIBLE}을 획득합니다. {D/BT_REMOVE_BUFF} 또는 {D/BT_STUN}으로 방지하세요.",
       "zh": "若首领在回合结束时拥有任何强化效果，会对所有非{C/Healer}单位施加{D/BT_STUN}并获得{B/BT_INVINCIBLE}。使用{D/BT_REMOVE_BUFF}或{D/BT_STUN}来阻止。",
       "fr": "Si le Boss termine son tour avec le moindre buff, il inflige {D/BT_STUN} à toutes les unités non-{C/Healer} et gagne {B/BT_INVINCIBLE}. Utilisez {D/BT_REMOVE_BUFF} ou {D/BT_STUN} pour l'empêcher.",
       "es": "Si el jefe termina su turno con algún bono, inflige {D/BT_STUN} a todas las unidades que no sean {C/Healer} y gana {B/BT_INVINCIBLE}. Usa {D/BT_REMOVE_BUFF} o {D/BT_STUN} para evitarlo."

@@ -4,7 +4,7 @@
     "reason": {
       "en": "{E/Light} {C/Mage} and {C/Ranger} DPS options.",
       "jp": "{E/Light} {C/Mage}と{C/Ranger}のアタッカー選択肢。",
-      "kr": "{E/Light} {C/Mage}와 {C/Ranger} DPS 옵션.",
+      "kr": "{E/Light} {C/Mage}과 {C/Ranger} DPS 옵션.",
       "zh": "{E/Light} {C/Mage}和{C/Ranger}输出选择。",
       "fr": "Options de DPS {C/Mage} et {C/Ranger} {E/Light}.",
       "es": "Opciones de DPS de {E/Light} {C/Mage} y {C/Ranger}."
@@ -37,7 +37,7 @@
     "reason": {
       "en": "Healer with {B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF} and {B/BT_CALL_BACKUP}.",
       "jp": "{B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF}と{B/BT_CALL_BACKUP}を持つ回復型。",
-      "kr": "{B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF}와 {B/BT_CALL_BACKUP}를 가진 회복형.",
+      "kr": "{B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF}와 {B/BT_CALL_BACKUP}을 가진 회복형.",
       "zh": "拥有{B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF}和{B/BT_CALL_BACKUP}的恢复型。",
       "fr": "Soigneur avec {B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF} et {B/BT_CALL_BACKUP}.",
       "es": "Sanador con {B/BT_EXTEND_DEBUFF} {B/BT_REMOVE_DEBUFF} y {B/BT_CALL_BACKUP}."

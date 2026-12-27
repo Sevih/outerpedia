@@ -77,7 +77,7 @@
         {
           "en": "{C/Defender} recommended to prevent the S3 reset if you want to bring {E/Fire}, {E/Earth}, {E/Water}.",
           "jp": "{E/Fire}、{E/Earth}、{E/Water}を使う場合、S3リセットを防ぐために{C/Defender}を推奨。",
-          "kr": "{E/Fire}, {E/Earth}, {E/Water}를 사용할 경우 S3 리셋을 방지하기 위해 {C/Defender}를 권장합니다.",
+          "kr": "{E/Fire}, {E/Earth}, {E/Water}를 사용할 경우 S3 리셋을 방지하기 위해 {C/Defender}을 권장합니다.",
           "zh": "如果使用{E/Fire}、{E/Earth}、{E/Water}，推荐携带{C/Defender}来防止S3重置。",
           "fr": "{C/Defender} recommandé pour empêcher le reset du S3 si vous voulez emmener du {E/Fire}, {E/Earth}, {E/Water}.",
           "es": "Se recomienda {C/Defender} para evitar el reinicio del S3 si quieres llevar a {E/Fire}, {E/Earth}, {E/Water}."

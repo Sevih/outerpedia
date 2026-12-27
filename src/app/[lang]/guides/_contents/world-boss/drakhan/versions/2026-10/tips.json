@@ -49,7 +49,7 @@
         {
           "en": "Only takes Weakness Gauge damage from {B/BT_STAT|ST_COUNTER_RATE}, and {B/BT_REVENGE} attacks. Build your team around these mechanics.",
           "jp": "{B/BT_STAT|ST_COUNTER_RATE}と{B/BT_REVENGE}攻撃からのみWGダメージを受けます。これらのメカニクスを中心にチームを構築しましょう。",
-          "kr": "{B/BT_STAT|ST_COUNTER_RATE}와 {B/BT_REVENGE} 공격에서만 WG 피해를 받습니다. 이러한 메커니즘을 중심으로 팀을 구성하세요.",
+          "kr": "{B/BT_STAT|ST_COUNTER_RATE}과 {B/BT_REVENGE} 공격에서만 WG 피해를 받습니다. 이러한 메커니즘을 중심으로 팀을 구성하세요.",
           "zh": "只有{B/BT_STAT|ST_COUNTER_RATE}和{B/BT_REVENGE}攻击才能造成WG伤害。围绕这些机制构建你的队伍。",
           "fr": "Ne prend des dégâts de Weakness Gauge qu'avec {B/BT_STAT|ST_COUNTER_RATE} et les attaques {B/BT_REVENGE}. Construisez votre équipe autour de ces mécaniques.",
           "es": "Solo recibe daño a la Barra de Debilidad de ataques de {B/BT_STAT|ST_COUNTER_RATE} y {B/BT_REVENGE}. Construye tu equipo en torno a estas mecánicas."
@@ -77,7 +77,7 @@
         {
           "en": "Fast units are essential. Bring {D/BT_DOT_POISON} or {D/CORROSIVE_POISON} to limit boss priority gain.",
           "jp": "速いユニットが必須です。{D/BT_DOT_POISON}または{D/CORROSIVE_POISON}でボスの行動ゲージ上昇を制限しましょう。",
-          "kr": "빠른 유닛이 필수입니다. {D/BT_DOT_POISON} 또는 {D/CORROSIVE_POISON}로 보스의 행동 게이지 증가를 제한하세요.",
+          "kr": "빠른 유닛이 필수입니다. {D/BT_DOT_POISON} 또는 {D/CORROSIVE_POISON}으로 보스의 행동 게이지 증가를 제한하세요.",
           "zh": "速度快的单位至关重要。使用{D/BT_DOT_POISON}或{D/CORROSIVE_POISON}来限制首领的行动值增加。",
           "fr": "Les unités rapides sont essentielles. Emmenez {D/BT_DOT_POISON} ou {D/CORROSIVE_POISON} pour limiter le gain de priority du boss.",
           "es": "Las unidades rápidas son esenciales. Lleva a {D/BT_DOT_POISON} o {D/CORROSIVE_POISON} para limitar la ganancia de prioridad del jefe."
@@ -109,7 +109,7 @@
         {
           "en": "Place a {C/Defender} in the front slot to reduce the number of {D/BT_DOT_CURSE} applied to your team.",
           "jp": "チームへの{D/BT_DOT_CURSE}付与数を減らすため、{C/Defender}を前列に配置しましょう。",
-          "kr": "팀에 적용되는 {D/BT_DOT_CURSE} 수를 줄이기 위해 {C/Defender}를 전열에 배치하세요.",
+          "kr": "팀에 적용되는 {D/BT_DOT_CURSE} 수를 줄이기 위해 {C/Defender}을 전열에 배치하세요.",
           "zh": "将{C/Defender}放在前排以减少对队伍施加的{D/BT_DOT_CURSE}数量。",
           "fr": "Placez un {C/Defender} dans le slot de devant pour réduire le nombre de {D/BT_DOT_CURSE} appliqués à votre équipe.",
           "es": "Coloca a {C/Defender} en el puesto delantero para reducir la cantidad de {D/BT_DOT_CURSE} aplicados a tu equipo."
@@ -117,7 +117,7 @@
         {
           "en": "Avoid {C/Striker} and {C/Mage} units as they are permanently {D/BT_SILENCE_IR}.",
           "jp": "{C/Striker}と{C/Mage}ユニットは永続的に{D/BT_SILENCE_IR}状態になるため避けてください。",
-          "kr": "{C/Striker}와 {C/Mage} 유닛은 영구적으로 {D/BT_SILENCE_IR} 상태가 되므로 피하세요.",
+          "kr": "{C/Striker}과 {C/Mage} 유닛은 영구적으로 {D/BT_SILENCE_IR} 상태가 되므로 피하세요.",
           "zh": "避免使用{C/Striker}和{C/Mage}单位，因为它们会永久处于{D/BT_SILENCE_IR}状态。",
           "fr": "Évitez les unités {C/Striker} et {C/Mage} car elles sont {D/BT_SILENCE_IR} en permanence.",
           "es": "Evita las unidades de {C/Striker} y {C/Mage} ya que están permanentemente {D/BT_SILENCE_IR}."

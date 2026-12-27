@@ -37,7 +37,7 @@
     "reason": {
       "en": "{E/Earth} units with built-in {B/BT_STAT|ST_COUNTER_RATE} mechanics.",
       "jp": "{B/BT_STAT|ST_COUNTER_RATE}を持つ{E/Earth}ユニット。",
-      "kr": "{B/BT_STAT|ST_COUNTER_RATE}를 가진 {E/Earth} 유닛.",
+      "kr": "{B/BT_STAT|ST_COUNTER_RATE}을 가진 {E/Earth} 유닛.",
       "zh": "拥有{B/BT_STAT|ST_COUNTER_RATE}的{E/Earth}单位。",
       "fr": "Unités {E/Earth} dotées de mécaniques de {B/BT_STAT|ST_COUNTER_RATE} intégrées.",
       "es": "Unidades {E/Earth} con mecánicas de {B/BT_STAT|ST_COUNTER_RATE} incorporadas."

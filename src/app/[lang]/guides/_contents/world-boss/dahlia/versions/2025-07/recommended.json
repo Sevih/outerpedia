@@ -59,7 +59,7 @@
           "reason": {
             "en": "Offers {B/HEAVY_STRIKE} and debuff stacking with {D/BT_DOT_CURSE_IR}.",
             "jp": "{B/HEAVY_STRIKE}と{D/BT_DOT_CURSE_IR}によるデバフ蓄積。",
-            "kr": "{B/HEAVY_STRIKE}와 {D/BT_DOT_CURSE_IR}로 디버프 축적.",
+            "kr": "{B/HEAVY_STRIKE}과 {D/BT_DOT_CURSE_IR}로 디버프 축적.",
             "zh": "提供{B/HEAVY_STRIKE}和通过{D/BT_DOT_CURSE_IR}叠加减益。",
             "fr": "Offre {B/HEAVY_STRIKE} et un empilement de debuffs via {D/BT_DOT_CURSE_IR}.",
             "es": "Ofrece {B/HEAVY_STRIKE} y acumulación de debuff con {D/BT_DOT_CURSE_IR}."
@@ -104,7 +104,7 @@
           "reason": {
             "en": "Provides {B/BT_CALL_BACKUP}, {B/BT_STAT|ST_CRITICAL_RATE}, and {D/BT_MARKING}.",
             "jp": "{B/BT_CALL_BACKUP}、{B/BT_STAT|ST_CRITICAL_RATE}、{D/BT_MARKING}を提供。",
-            "kr": "{B/BT_CALL_BACKUP}, {B/BT_STAT|ST_CRITICAL_RATE}, {D/BT_MARKING}를 제공.",
+            "kr": "{B/BT_CALL_BACKUP}, {B/BT_STAT|ST_CRITICAL_RATE}, {D/BT_MARKING}을 제공.",
             "zh": "提供{B/BT_CALL_BACKUP}、{B/BT_STAT|ST_CRITICAL_RATE}和{D/BT_MARKING}。",
             "fr": "Fournit {B/BT_CALL_BACKUP}, {B/BT_STAT|ST_CRITICAL_RATE} et {D/BT_MARKING}.",
             "es": "Proporciona {B/BT_CALL_BACKUP}, {B/BT_STAT|ST_CRITICAL_RATE} y {D/BT_MARKING}."
@@ -115,7 +115,7 @@
           "reason": {
             "en": "Offers {B/BT_CALL_BACKUP} and {D/BT_SEALED}.",
             "jp": "{B/BT_CALL_BACKUP}と{D/BT_SEALED}を提供。",
-            "kr": "{B/BT_CALL_BACKUP}와 {D/BT_SEALED}를 제공.",
+            "kr": "{B/BT_CALL_BACKUP}과 {D/BT_SEALED}를 제공.",
             "zh": "提供{B/BT_CALL_BACKUP}和{D/BT_SEALED}。",
             "fr": "Offre {B/BT_CALL_BACKUP} et {D/BT_SEALED}.",
             "es": "Ofrece {B/BT_CALL_BACKUP} y {D/BT_SEALED}."

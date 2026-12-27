@@ -71,7 +71,7 @@
           "reason": {
             "en": "{C/Healer} with {B/BT_CALL_BACKUP}.",
             "jp": "{B/BT_CALL_BACKUP}を持つ{C/Healer}。",
-            "kr": "{B/BT_CALL_BACKUP}를 가진 {C/Healer}.",
+            "kr": "{B/BT_CALL_BACKUP}을 가진 {C/Healer}.",
             "zh": "具有{B/BT_CALL_BACKUP}的{C/Healer}。",
             "fr": "{C/Healer} avec {B/BT_CALL_BACKUP}.",
             "es": "{C/Healer} con {B/BT_CALL_BACKUP}."

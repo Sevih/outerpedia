@@ -27,7 +27,7 @@
     {
       "en": "Reduced damage taken from non-{C/Ranger} units.",
       "jp": "{C/Ranger}以外からのダメージ減少。",
-      "kr": "{C/Ranger}가 아닌 유닛으로부터 받는 피해 감소.",
+      "kr": "{C/Ranger}이 아닌 유닛으로부터 받는 피해 감소.",
       "zh": "非{C/Ranger}单位造成的伤害降低。",
       "fr": "Dégâts subis réduits de la part des unités non-{C/Ranger}.",
       "es": "Daño recibido reducido de unidades que no sean {C/Ranger}."

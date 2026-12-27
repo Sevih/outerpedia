@@ -20,7 +20,7 @@
           "p": {
             "en": "Designed for stage 10+. Results and requirements may vary for lower stages since the boss has lower {S/SPD} and {S/RES}.",
             "jp": "ステージ10以上向け。低ステージではボスの{S/SPD}と{S/RES}が低いため、結果や必要条件が異なる場合があります。",
-            "kr": "스테이지 10 이상 기준. 낮은 스테이지에서는 보스의 {S/SPD}와 {S/RES}가 낮아 결과와 요구사항이 다를 수 있습니다.",
+            "kr": "스테이지 10 이상 기준. 낮은 스테이지에서는 보스의 {S/SPD}와 {S/RES}이 낮아 결과와 요구사항이 다를 수 있습니다.",
             "zh": "针对10阶段以上设计。低阶段首领的{S/SPD}和{S/RES}较低，结果和要求可能不同。",
             "fr": "Conçu pour le stage 10+. Les résultats et les prérequis peuvent varier aux stages inférieurs car le Boss a moins de {S/SPD} et de {S/RES}.",
             "es": "Diseñado para la etapa 10+. Los resultados y requisitos pueden variar en etapas inferiores ya que el jefe tiene menos {S/SPD} y {S/RES}."
@@ -82,7 +82,7 @@
               {
                 "en": "{I-A/Unholy Exsultet} to survive turn 1 at higher stages. {I-A/Charmer's Golden Chalice} if you need to take enough damage to go below 50%",
                 "jp": "高ステージでは{I-A/Unholy Exsultet}でターン1の生存確保。50%以下にならないなら{I-A/Charmer's Golden Chalice}で十分なダメージを受ける",
-                "kr": "높은 스테이지에서는 {I-A/Unholy Exsultet}로 턴 1 생존 확보. 50% 이하로 떨어지지 않으면 {I-A/Charmer's Golden Chalice}로 충분한 피해를 받을 수 있음",
+                "kr": "높은 스테이지에서는 {I-A/Unholy Exsultet}로 턴 1 생존 확보. 50% 이하로 떨어지지 않으면 {I-A/Charmer's Golden Chalice}으로 충분한 피해를 받을 수 있음",
                 "zh": "高阶段使用{I-A/Unholy Exsultet}确保第1回合存活。不需要降到50%以下时可用{I-A/Charmer's Golden Chalice}承受足够伤害",
                 "fr": "{I-A/Unholy Exsultet} pour survivre au tour 1 aux stages élevés. {I-A/Charmer's Golden Chalice} si vous devez subir assez de dégâts pour descendre sous 50%",
                 "es": "{I-A/Unholy Exsultet} para sobrevivir al turno 1 en etapas más altas. {I-A/Charmer's Golden Chalice} si necesitas recibir suficiente daño para bajar de 50%"
@@ -118,7 +118,7 @@
           "p": {
             "en": "Designed for stage 10+. Results and requirements may vary for lower stages since the boss has lower {S/SPD} and {S/RES}.",
             "jp": "ステージ10以上向け。低ステージではボスの{S/SPD}と{S/RES}が低いため、結果や必要条件が異なる場合があります。",
-            "kr": "스테이지 10 이상 기준. 낮은 스테이지에서는 보스의 {S/SPD}와 {S/RES}가 낮아 결과와 요구사항이 다를 수 있습니다.",
+            "kr": "스테이지 10 이상 기준. 낮은 스테이지에서는 보스의 {S/SPD}와 {S/RES}이 낮아 결과와 요구사항이 다를 수 있습니다.",
             "zh": "针对10阶段以上设计。低阶段首领的{S/SPD}和{S/RES}较低，结果和要求可能不同。",
             "fr": "Conçu pour le stage 10+. Les résultats et les prérequis peuvent varier aux stages inférieurs car le Boss a moins de {S/SPD} et de {S/RES}.",
             "es": "Diseñado para la etapa 10+. Los resultados y requisitos pueden variar en etapas inferiores ya que el jefe tiene menos {S/SPD} y {S/RES}."
@@ -200,7 +200,7 @@
               {
                 "en": "If {P/Roxie} and {P/Maxie} have 259+ {S/EFF}, you can skip the {S/RES} down",
                 "jp": "{P/Roxie}と{P/Maxie}の{S/EFF}が259以上なら{S/RES}ダウンは不要",
-                "kr": "{P/Roxie}와 {P/Maxie}의 {S/EFF}가 259 이상이면 {S/RES} 감소 불필요",
+                "kr": "{P/Roxie}와 {P/Maxie}의 {S/EFF}이 259 이상이면 {S/RES} 감소 불필요",
                 "zh": "如果{P/Roxie}和{P/Maxie}的{S/EFF}都达到259以上，则不需要{S/RES}降低",
                 "fr": "Si {P/Roxie} et {P/Maxie} ont 259+ {S/EFF}, vous pouvez vous passer de la réduction de {S/RES}",
                 "es": "Si {P/Roxie} y {P/Maxie} tienen 259+ {S/EFF}, puedes omitir la reducción de {S/RES}"
@@ -289,7 +289,7 @@
           "p": {
             "en": "Designed for stage 10+. Results and requirements may vary for lower stages since the boss has lower {S/SPD} and {S/RES}.",
             "jp": "ステージ10以上向け。低ステージではボスの{S/SPD}と{S/RES}が低いため、結果や必要条件が異なる場合があります。",
-            "kr": "스테이지 10 이상 기준. 낮은 스테이지에서는 보스의 {S/SPD}와 {S/RES}가 낮아 결과와 요구사항이 다를 수 있습니다.",
+            "kr": "스테이지 10 이상 기준. 낮은 스테이지에서는 보스의 {S/SPD}와 {S/RES}이 낮아 결과와 요구사항이 다를 수 있습니다.",
             "zh": "针对10阶段以上设计。低阶段首领的{S/SPD}和{S/RES}较低，结果和要求可能不同。",
             "fr": "Conçu pour le stage 10+. Les résultats et les prérequis peuvent varier aux stages inférieurs car le Boss a moins de {S/SPD} et de {S/RES}.",
             "es": "Diseñado para la etapa 10+. Los resultados y requisitos pueden variar en etapas inferiores ya que el jefe tiene menos {S/SPD} y {S/RES}."
@@ -309,7 +309,7 @@
           "p": {
             "en": "The other 2 teammates should just be talisman holders that die before they can move. {C/Defender}s can hold {I-A/Charmer's Golden Chalice} to die easier if necessary.",
             "jp": "残り2人はタリスマンホルダーで、動く前に倒れるようにする。{C/Defender}は{I-A/Charmer's Golden Chalice}で倒れやすくできます。",
-            "kr": "나머지 2명은 행동 전에 죽는 탈리스만 홀더. {C/Defender}는 {I-A/Charmer's Golden Chalice}로 더 쉽게 죽을 수 있음.",
+            "kr": "나머지 2명은 행동 전에 죽는 탈리스만 홀더. {C/Defender}은 {I-A/Charmer's Golden Chalice}으로 더 쉽게 죽을 수 있음.",
             "zh": "其他2名队友只需是护身符持有者，在行动前死亡即可。{C/Defender}可装备{I-A/Charmer's Golden Chalice}更容易死亡。",
             "fr": "Les 2 autres coéquipiers ne devraient être que des porteurs de talisman qui meurent avant de pouvoir jouer. Les {C/Defender} peuvent porter {I-A/Charmer's Golden Chalice} pour mourir plus facilement si nécessaire.",
             "es": "Los otros 2 compañeros deben ser solo portadores de talismán que mueran antes de poder actuar. Los {C/Defender} pueden llevar {I-A/Charmer's Golden Chalice} para morir más fácilmente si es necesario."
@@ -360,7 +360,7 @@
               {
                 "en": "Turn on the {S/RES} +50/200 geas if you can reach enough {S/EFF} for those too",
                 "jp": "{S/EFF}が十分なら{S/RES}+50/200ギアスもオンに",
-                "kr": "{S/EFF}가 충분하면 {S/RES} +50/200 기아스도 활성화",
+                "kr": "{S/EFF}이 충분하면 {S/RES} +50/200 기아스도 활성화",
                 "zh": "{S/EFF}足够的话也开启{S/RES}+50/200基亚斯",
                 "fr": "Activez le geas {S/RES} +50/200 si vous pouvez atteindre assez de {S/EFF} pour ceux-ci aussi",
                 "es": "Activa el geas {S/RES} +50/200 si puedes alcanzar suficiente {S/EFF} para esos también"
@@ -426,7 +426,7 @@
           "p": {
             "en": "Designed for stage 10+. Results and requirements may vary for lower stages since the boss has lower {S/SPD} and {S/RES}.",
             "jp": "ステージ10以上向け。低ステージではボスの{S/SPD}と{S/RES}が低いため、結果や必要条件が異なる場合があります。",
-            "kr": "스테이지 10 이상 기준. 낮은 스테이지에서는 보스의 {S/SPD}와 {S/RES}가 낮아 결과와 요구사항이 다를 수 있습니다.",
+            "kr": "스테이지 10 이상 기준. 낮은 스테이지에서는 보스의 {S/SPD}와 {S/RES}이 낮아 결과와 요구사항이 다를 수 있습니다.",
             "zh": "针对10阶段以上设计。低阶段首领的{S/SPD}和{S/RES}较低，结果和要求可能不同。",
             "fr": "Conçu pour le stage 10+. Les résultats et les prérequis peuvent varier aux stages inférieurs car le Boss a moins de {S/SPD} et de {S/RES}.",
             "es": "Diseñado para la etapa 10+. Los resultados y requisitos pueden variar en etapas inferiores ya que el jefe tiene menos {S/SPD} y {S/RES}."
@@ -502,7 +502,7 @@
               {
                 "en": "{B/BT_STAT|ST_BUFF_CHANCE} buff won't be up all the time so some {S/EFF} is needed",
                 "jp": "{B/BT_STAT|ST_BUFF_CHANCE}バフが常時発動するわけではないため、ある程度の{S/EFF}が必要",
-                "kr": "{B/BT_STAT|ST_BUFF_CHANCE} 버프가 항상 활성화되지 않으므로 어느 정도의 {S/EFF}가 필요",
+                "kr": "{B/BT_STAT|ST_BUFF_CHANCE} 버프가 항상 활성화되지 않으므로 어느 정도의 {S/EFF}이 필요",
                 "zh": "{B/BT_STAT|ST_BUFF_CHANCE}增益不会一直生效，所以需要一些{S/EFF}",
                 "fr": "Le buff {B/BT_STAT|ST_BUFF_CHANCE} ne sera pas actif en permanence, donc un peu de {S/EFF} est nécessaire",
                 "es": "El bono de {B/BT_STAT|ST_BUFF_CHANCE} no estará activo todo el tiempo, así que se necesita algo de {S/EFF}"
@@ -547,7 +547,7 @@
               {
                 "en": "If you don't have {I-W/Briareos's Recklessness [Ranger]}, you need to reach 518 {S/EFF}",
                 "jp": "{I-W/Briareos's Recklessness [Ranger]}がない場合、{S/EFF}518に到達する必要あり",
-                "kr": "{I-W/Briareos's Recklessness [Ranger]}가 없으면 {S/EFF} 518에 도달해야 함",
+                "kr": "{I-W/Briareos's Recklessness [Ranger]}이 없으면 {S/EFF} 518에 도달해야 함",
                 "zh": "如果没有{I-W/Briareos's Recklessness [Ranger]}，需要达到518 {S/EFF}",
                 "fr": "Si vous n'avez pas {I-W/Briareos's Recklessness [Ranger]}, vous devez atteindre 518 {S/EFF}",
                 "es": "Si no tienes {I-W/Briareos's Recklessness [Ranger]}, necesitas alcanzar 518 {S/EFF}"

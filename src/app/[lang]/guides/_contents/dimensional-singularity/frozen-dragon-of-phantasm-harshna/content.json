@@ -30,7 +30,7 @@
         {
           "en": "Place a {C/Defender} on the leftmost slot so the boss won't {B/BT_REMOVE_DEBUFF} on S1.",
           "jp": "{C/Defender}を最も左側に配置し、ボスがS1で{B/BT_REMOVE_DEBUFF}を発動しないようにする。",
-          "kr": "{C/Defender}를 가장 좌측에 배치해 보스가 S1에서 {B/BT_REMOVE_DEBUFF}를 사용하지 못하게 하세요.",
+          "kr": "{C/Defender}을 가장 좌측에 배치해 보스가 S1에서 {B/BT_REMOVE_DEBUFF}를 사용하지 못하게 하세요.",
           "zh": "在最左侧放置{C/Defender}，避免首领在S1触发{B/BT_REMOVE_DEBUFF}。",
           "fr": "Placez un {C/Defender} sur l'emplacement le plus à gauche pour empêcher le Boss d'utiliser {B/BT_REMOVE_DEBUFF} sur son S1.",
           "es": "Coloca un {C/Defender} en la posición más a la izquierda para que el jefe no pueda {B/BT_REMOVE_DEBUFF} en S1."
@@ -55,7 +55,7 @@
           "reason": {
             "en": "{C/Defender} with teamwide {B/BT_BARRIER} and {D/BT_REMOVE_BUFF} in one slot.",
             "jp": "{C/Defender}。全体{B/BT_BARRIER}と{D/BT_REMOVE_BUFF}を1枠で兼任。",
-            "kr": "{C/Defender}로 전체 {B/BT_BARRIER}와 {D/BT_REMOVE_BUFF}를 한 슬롯에서 담당.",
+            "kr": "{C/Defender}으로 전체 {B/BT_BARRIER}와 {D/BT_REMOVE_BUFF}를 한 슬롯에서 담당.",
             "zh": "{C/Defender}，一格兼具全队{B/BT_BARRIER}与{D/BT_REMOVE_BUFF}。",
             "fr": "{C/Defender} apportant {B/BT_BARRIER} à toute l'équipe et {D/BT_REMOVE_BUFF} en un seul emplacement.",
             "es": "{C/Defender} con {B/BT_BARRIER} y {D/BT_REMOVE_BUFF} para todo el equipo en una sola ranura."
@@ -93,7 +93,7 @@
           "reason": {
             "en": "{B/BT_CALL_BACKUP} and AP battery. {P/Monad Eva} additionally provides {B/BT_REVIVAL}.",
             "jp": "{B/BT_CALL_BACKUP}とAPバッテリー。{P/Monad Eva}は加えて{B/BT_REVIVAL}を提供する。",
-            "kr": "{B/BT_CALL_BACKUP} 및 AP 배터리. {P/Monad Eva}는 추가로 {B/BT_REVIVAL}를 제공합니다.",
+            "kr": "{B/BT_CALL_BACKUP} 및 AP 배터리. {P/Monad Eva}는 추가로 {B/BT_REVIVAL}을 제공합니다.",
             "zh": "{B/BT_CALL_BACKUP}与AP电池。{P/Monad Eva}额外提供{B/BT_REVIVAL}。",
             "fr": "{B/BT_CALL_BACKUP} et batterie d'AP. {P/Monad Eva} apporte en plus {B/BT_REVIVAL}.",
             "es": "{B/BT_CALL_BACKUP} y batería de AP. {P/Monad Eva} también proporciona {B/BT_REVIVAL}."
@@ -139,7 +139,7 @@
           "reason": {
             "en": "Pick 3. EE grants {B/BT_STAT|ST_CRITICAL_DMG_RATE} to {C/Striker} allies. Cast S2 once, then let her die.",
             "jp": "3体から選択。EEで{C/Striker}味方に{B/BT_STAT|ST_CRITICAL_DMG_RATE}を付与する。S2を1回撃ってから倒れさせる。",
-            "kr": "3명 중 선택. EE로 {C/Striker} 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}을 부여합니다. S2를 한 번 사용한 뒤 사망시키세요.",
+            "kr": "3명 중 선택. EE로 {C/Striker} 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}를 부여합니다. S2를 한 번 사용한 뒤 사망시키세요.",
             "zh": "三选一。EE为{C/Striker}盟友提供{B/BT_STAT|ST_CRITICAL_DMG_RATE}。使用一次S2后让她阵亡。",
             "fr": "À choisir parmi 3. L'EE octroie {B/BT_STAT|ST_CRITICAL_DMG_RATE} aux alliés {C/Striker}. Lancez son S2 une fois puis laissez-la mourir.",
             "es": "Elige 3. La EE otorga {B/BT_STAT|ST_CRITICAL_DMG_RATE} a {C/Striker} aliados. Lanza el S2 una vez, luego déjala morir."

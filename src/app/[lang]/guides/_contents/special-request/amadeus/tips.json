@@ -3,7 +3,7 @@
     {
       "en": "Immune to {D/BT_WG_REVERSE_HEAL} if not debuffed. Keep applying debuffs constantly.",
       "jp": "デバフがない状態では{D/BT_WG_REVERSE_HEAL}が無効。常にデバフを付与し続けてください。",
-      "kr": "디버프가 없는 상태에서는 {D/BT_WG_REVERSE_HEAL}이 무효. 디버프를 계속 부여하세요.",
+      "kr": "디버프가 없는 상태에서는 {D/BT_WG_REVERSE_HEAL}가 무효. 디버프를 계속 부여하세요.",
       "zh": "没有减益时{D/BT_WG_REVERSE_HEAL}无效。持续施加减益。",
       "fr": "Immunisé à {D/BT_WG_REVERSE_HEAL} s'il n'a aucun debuff. Appliquez des debuffs en permanence.",
       "es": "Inmune a {D/BT_WG_REVERSE_HEAL} si no tiene debuffs. Sigue aplicando debuffs constantemente."

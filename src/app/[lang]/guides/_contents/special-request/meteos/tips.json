@@ -19,7 +19,7 @@
     {
       "en": "Healers are useless as boss inflict permanent {D/BT_SEALED_RECEIVE_HEAL}.",
       "jp": "ボスは永続的な{D/BT_SEALED_RECEIVE_HEAL}を付与するため、回復型は無力です。",
-      "kr": "보스가 영구적인 {D/BT_SEALED_RECEIVE_HEAL}을 부여하므로 회복형은 무력합니다.",
+      "kr": "보스가 영구적인 {D/BT_SEALED_RECEIVE_HEAL}를 부여하므로 회복형은 무력합니다.",
       "zh": "首领施加永久{D/BT_SEALED_RECEIVE_HEAL}，使恢复型无效。",
       "fr": "Les soigneurs sont inutiles car le Boss inflige un {D/BT_SEALED_RECEIVE_HEAL} permanent.",
       "es": "Los sanadores son inútiles ya que el jefe inflige {D/BT_SEALED_RECEIVE_HEAL} permanente."
@@ -27,7 +27,7 @@
     {
       "en": "Boss applies {D/BT_SEALED} on DPS units on higher stages.",
       "jp": "高難度ステージではボスがDPSユニットに{D/BT_SEALED}を付与します。",
-      "kr": "고난이도 스테이지에서 보스가 DPS 유닛에게 {D/BT_SEALED}을 부여합니다.",
+      "kr": "고난이도 스테이지에서 보스가 DPS 유닛에게 {D/BT_SEALED}를 부여합니다.",
       "zh": "高阶段首领会对DPS角色施加{D/BT_SEALED}。",
       "fr": "Le Boss applique {D/BT_SEALED} sur les unités DPS dans les stages supérieurs.",
       "es": "El jefe aplica {D/BT_SEALED} en las unidades DPS en etapas más altas."

@@ -2,7 +2,7 @@
   "intro": {
     "en": "{E/Light}-element {C/Ranger} boss featured in the Dimensional Singularity rotation. A Speed-relativity puzzle: heroes slower than Skuld deal +50% damage to her, while heroes faster than her take +50% damage — and she ramps your whole team's {S/SPD} by 5% each turn (max +25%). She also takes +50% damage from heroes at 90% HP or less, inflicts {D/BT_SEALED} that ignores {B/BT_IMMUNE}, and caps Curse / Fixed damage at 50000.",
     "jp": "次元特異点ローテーションに登場する{E/Light}属性{C/Ranger}ボス。スピード相対性のパズル：スクルドよりスピードが遅い味方は彼女に+50%ダメージを与え、速い味方は+50%のダメージを受ける — さらに彼女は毎ターン味方全体の{S/SPD}を5%増加させる（最大+25%）。さらにHP90%以下の味方から受けるダメージが+50%、{B/BT_IMMUNE}を無視する{D/BT_SEALED}を付与し、呪い／固定ダメージは50000で頭打ちとなる。",
-    "kr": "차원 특이점 로테이션에 등장하는 {E/Light} 속성 {C/Ranger} 보스. 속도 상대성 퍼즐: 스쿨드보다 속도가 느린 아군은 그녀에게 +50% 피해를 주고, 빠른 아군은 +50% 피해를 받습니다 — 게다가 그녀는 매 턴 아군 전체의 {S/SPD}를 5%씩 증가시킵니다(최대 +25%). 또한 HP 90% 이하인 아군에게 +50% 피해를 받고, {B/BT_IMMUNE}을 무시하는 {D/BT_SEALED}을 부여하며, 저주/고정 피해는 50000으로 제한됩니다.",
+    "kr": "차원 특이점 로테이션에 등장하는 {E/Light} 속성 {C/Ranger} 보스. 속도 상대성 퍼즐: 스쿨드보다 속도가 느린 아군은 그녀에게 +50% 피해를 주고, 빠른 아군은 +50% 피해를 받습니다 — 게다가 그녀는 매 턴 아군 전체의 {S/SPD}를 5%씩 증가시킵니다(최대 +25%). 또한 HP 90% 이하인 아군에게 +50% 피해를 받고, {B/BT_IMMUNE}을 무시하는 {D/BT_SEALED}를 부여하며, 저주/고정 피해는 50000으로 제한됩니다.",
     "zh": "出现在次元奇点轮换中的{E/Light}属性{C/Ranger}首领。速度相对性谜题：速度比斯库尔德慢的友军对她造成+50%伤害，而比她快的友军受到+50%伤害 — 而且她在每回合使全队{S/SPD}增加5%（最多+25%）。此外，她受到生命值90%及以下友军的伤害+50%，施加无视{B/BT_IMMUNE}的{D/BT_SEALED}，且诅咒／固定伤害上限为50000。",
     "fr": "Boss {E/Light} {C/Ranger} présent dans la rotation de la Singularité dimensionnelle. Un casse-tête de relativité de vitesse : les héros plus lents que Skuld lui infligent +50% de dégâts, tandis que les héros plus rapides qu'elle subissent +50% de dégâts — et elle augmente la {S/SPD} de toute votre équipe de 5% à chaque tour (max +25%). Elle subit aussi +50% de dégâts des héros à 90% PV ou moins, inflige {D/BT_SEALED} en ignorant {B/BT_IMMUNE}, et plafonne les dégâts de Malédiction / Fixes à 50000.",
     "es": "Jefe {C/Ranger} de elemento {E/Light} presente en la rotación de Singularidad Dimensional. Un rompecabezas de relatividad de Velocidad: los héroes más lentos que Skuld le infligen +50% de daño, mientras que los héroes más rápidos que ella reciben +50% de daño — y ella aumenta el {S/SPD} de todo tu equipo en 5% cada turno (máx. +25%). También recibe +50% de daño de héroes con 90% de Vida o menos, inflige {D/BT_SEALED} que ignora {B/BT_IMMUNE}, y limita el daño de Maldición / Fijo a 50000."
@@ -30,7 +30,7 @@
         {
           "en": "Her S2 inflicts {D/BT_SEALED} on the whole team for 2 turns and ignores {B/BT_IMMUNE} — buffs applied during that window are blocked, so favor self-sufficient kits over buff-stacking.",
           "jp": "S2は味方全体に2ターンの{D/BT_SEALED}を付与し、{B/BT_IMMUNE}を無視する — その間に付与したバフは無効化されるため、バフ依存より自己完結型のキットを優先する。",
-          "kr": "S2는 아군 전체에게 2턴 동안 {D/BT_SEALED}을 부여하고 {B/BT_IMMUNE}을 무시합니다 — 그동안 부여한 버프는 차단되므로, 버프 의존보다 자급자족형 캐릭터를 우선하세요.",
+          "kr": "S2는 아군 전체에게 2턴 동안 {D/BT_SEALED}를 부여하고 {B/BT_IMMUNE}을 무시합니다 — 그동안 부여한 버프는 차단되므로, 버프 의존보다 자급자족형 캐릭터를 우선하세요.",
           "zh": "她的S2对全队附加2回合的{D/BT_SEALED}并无视{B/BT_IMMUNE} — 此期间施加的增益会被阻挡，因此优先选择自给自足的角色而非堆叠增益。",
           "fr": "Son S2 inflige {D/BT_SEALED} à toute l'équipe pendant 2 tours en ignorant {B/BT_IMMUNE} — les buffs appliqués durant cette fenêtre sont bloqués, privilégiez des kits autonomes plutôt que l'empilement de buffs.",
           "es": "Su S2 inflige {D/BT_SEALED} a todo el equipo durante 2 turnos e ignora {B/BT_IMMUNE} — los bonos aplicados durante esa ventana son bloqueados, así que favorece kits autosuficientes en lugar de acumulación de bonos."
@@ -66,7 +66,7 @@
           "reason": {
             "en": "{D/BT_EXTEND_DEBUFF} to keep {D/ETERNAL_BLEEDING} stacks alive; {P/Akari} also adds {D/BT_SEALED}. Run {I-T/Rogue's Charm} on {P/Akari} and {I-T/Mage's Charm} on {P/Maxie}.",
             "jp": "{D/BT_EXTEND_DEBUFF}で{D/ETERNAL_BLEEDING}スタックを維持する。{P/Akari}は加えて{D/BT_SEALED}を付与する。{P/Akari}には{I-T/Rogue's Charm}、{P/Maxie}には{I-T/Mage's Charm}を装備する。",
-            "kr": "{D/BT_EXTEND_DEBUFF}으로 {D/ETERNAL_BLEEDING} 스택을 유지합니다. {P/Akari}는 추가로 {D/BT_SEALED}을 부여합니다. {P/Akari}에게는 {I-T/Rogue's Charm}, {P/Maxie}에게는 {I-T/Mage's Charm}을 장착하세요.",
+            "kr": "{D/BT_EXTEND_DEBUFF}로 {D/ETERNAL_BLEEDING} 스택을 유지합니다. {P/Akari}는 추가로 {D/BT_SEALED}를 부여합니다. {P/Akari}에게는 {I-T/Rogue's Charm}, {P/Maxie}에게는 {I-T/Mage's Charm}을 장착하세요.",
             "zh": "以{D/BT_EXTEND_DEBUFF}维持{D/ETERNAL_BLEEDING}层数；{P/Akari}还会附加{D/BT_SEALED}。{P/Akari}装备{I-T/Rogue's Charm}，{P/Maxie}装备{I-T/Mage's Charm}。",
             "fr": "{D/BT_EXTEND_DEBUFF} pour maintenir les stacks d'{D/ETERNAL_BLEEDING} actifs ; {P/Akari} ajoute aussi {D/BT_SEALED}. Équipez {I-T/Rogue's Charm} sur {P/Akari} et {I-T/Mage's Charm} sur {P/Maxie}.",
             "es": "{D/BT_EXTEND_DEBUFF} para mantener vivas las cargas de {D/ETERNAL_BLEEDING}; {P/Akari} también añade {D/BT_SEALED}. Usa {I-T/Rogue's Charm} en {P/Akari} y {I-T/Mage's Charm} en {P/Maxie}."
@@ -88,7 +88,7 @@
           "reason": {
             "en": "Takes many turns thanks to her {B/BT_ACTION_GAUGE} and {I-A/Dies Irae}, providing {D/BT_EXTEND_DEBUFF}. Equip {I-T/Mage's Charm}.",
             "jp": "{B/BT_ACTION_GAUGE}と{I-A/Dies Irae}で多くのターンを取り、{D/BT_EXTEND_DEBUFF}を提供する。{I-T/Mage's Charm}を装備する。",
-            "kr": "{B/BT_ACTION_GAUGE}과 {I-A/Dies Irae} 덕분에 많은 턴을 가져가며 {D/BT_EXTEND_DEBUFF}을 제공합니다. {I-T/Mage's Charm}을 장착합니다.",
+            "kr": "{B/BT_ACTION_GAUGE}와 {I-A/Dies Irae} 덕분에 많은 턴을 가져가며 {D/BT_EXTEND_DEBUFF}를 제공합니다. {I-T/Mage's Charm}을 장착합니다.",
             "zh": "凭借{B/BT_ACTION_GAUGE}与{I-A/Dies Irae}获得大量回合，并提供{D/BT_EXTEND_DEBUFF}。装备{I-T/Mage's Charm}。",
             "fr": "Joue de nombreux tours grâce à sa {B/BT_ACTION_GAUGE} et à {I-A/Dies Irae}, apportant {D/BT_EXTEND_DEBUFF}. Équipez {I-T/Mage's Charm}.",
             "es": "Toma muchos turnos gracias a su {B/BT_ACTION_GAUGE} y {I-A/Dies Irae}, proporcionando {D/BT_EXTEND_DEBUFF}. Equipa {I-T/Mage's Charm}."
@@ -126,7 +126,7 @@
           "reason": {
             "en": "Sacrifice support (pick 3). EE grants {B/BT_STAT|ST_CRITICAL_DMG_RATE} to {E/Dark} allies. Let her die before her first turn.",
             "jp": "犠牲サポート（3体から選択）— EEで{E/Dark}属性の味方に{B/BT_STAT|ST_CRITICAL_DMG_RATE}を付与。最初のターン前に犠牲にする。",
-            "kr": "희생 서포터(3명 중 선택) — EE로 {E/Dark} 속성 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}을 부여. 첫 턴 전에 희생시키세요.",
+            "kr": "희생 서포터(3명 중 선택) — EE로 {E/Dark} 속성 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}를 부여. 첫 턴 전에 희생시키세요.",
             "zh": "牺牲型辅助（三选一）— EE为{E/Dark}属性盟友提供{B/BT_STAT|ST_CRITICAL_DMG_RATE}。首回合前献祭。",
             "fr": "Support sacrificiel (en choisir 3). L'EE octroie {B/BT_STAT|ST_CRITICAL_DMG_RATE} aux alliés {E/Dark}. Laissez-la mourir avant son premier tour.",
             "es": "Soporte de Sacrificio (elige 3). El EE otorga {B/BT_STAT|ST_CRITICAL_DMG_RATE} a {E/Dark} aliados. Déjala morir antes de su primer turno."
@@ -148,7 +148,7 @@
           "reason": {
             "en": "Sacrifice support (pick 3). EE grants {B/BT_STAT|ST_CRITICAL_DMG_RATE} to {C/Striker} allies. Let her die before her first turn.",
             "jp": "犠牲サポート（3体から選択）— EEで{C/Striker}味方に{B/BT_STAT|ST_CRITICAL_DMG_RATE}を付与。最初のターン前に犠牲にする。",
-            "kr": "희생 서포터(3명 중 선택) — EE로 {C/Striker} 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}을 부여. 첫 턴 전에 희생시키세요.",
+            "kr": "희생 서포터(3명 중 선택) — EE로 {C/Striker} 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}를 부여. 첫 턴 전에 희생시키세요.",
             "zh": "牺牲型辅助（三选一）— EE为{C/Striker}盟友提供{B/BT_STAT|ST_CRITICAL_DMG_RATE}。首回合前献祭。",
             "fr": "Support sacrificiel (en choisir 3). L'EE octroie {B/BT_STAT|ST_CRITICAL_DMG_RATE} aux alliés {C/Striker}. Laissez-la mourir avant son premier tour.",
             "es": "Soporte de Sacrificio (elige 3). El EE otorga {B/BT_STAT|ST_CRITICAL_DMG_RATE} a {C/Striker} aliados. Déjala morir antes de su primer turno."
@@ -241,7 +241,7 @@
           "reason": {
             "en": "{C/Defender} providing strong teamwide damage mitigation.",
             "jp": "{C/Defender}。チーム全体に高いダメージ軽減を提供する。",
-            "kr": "{C/Defender}로 팀 전체에 강력한 피해 감소를 제공합니다.",
+            "kr": "{C/Defender}으로 팀 전체에 강력한 피해 감소를 제공합니다.",
             "zh": "{C/Defender}，为全队提供高额伤害减免。",
             "fr": "{C/Defender} apportant une forte mitigation de dégâts à toute l'équipe.",
             "es": "{C/Defender} que proporciona una fuerte mitigación de daño para todo el equipo."

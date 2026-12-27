@@ -11,7 +11,7 @@
     {
       "en": "Use 2 characters to handle {D/BT_STONE} mechanics with {B/BT_REMOVE_DEBUFF} and {B/BT_IMMUNE}.",
       "jp": "{B/BT_REMOVE_DEBUFF}と{B/BT_IMMUNE}を持つキャラクター2人で{D/BT_STONE}ギミックに対処しましょう。",
-      "kr": "{B/BT_REMOVE_DEBUFF}와 {B/BT_IMMUNE}를 가진 캐릭터 2명으로 {D/BT_STONE} 메커니즘에 대응하세요.",
+      "kr": "{B/BT_REMOVE_DEBUFF}와 {B/BT_IMMUNE}을 가진 캐릭터 2명으로 {D/BT_STONE} 메커니즘에 대응하세요.",
       "zh": "使用2个角色通过{B/BT_REMOVE_DEBUFF}和{B/BT_IMMUNE}来应对{D/BT_STONE}机制。",
       "fr": "Utilisez 2 personnages pour gérer le mécanisme {D/BT_STONE} avec {B/BT_REMOVE_DEBUFF} et {B/BT_IMMUNE}.",
       "es": "Usa 2 personajes para manejar las mecánicas de {D/BT_STONE} con {B/BT_REMOVE_DEBUFF} y {B/BT_IMMUNE}."
@@ -31,7 +31,7 @@
       "reason": {
         "en": "Choose any 2 for {B/BT_IMMUNE} and {B/BT_REMOVE_DEBUFF}.",
         "jp": "{B/BT_IMMUNE}と{B/BT_REMOVE_DEBUFF}用に2人選択。",
-        "kr": "{B/BT_IMMUNE}와 {B/BT_REMOVE_DEBUFF}용으로 2명 선택.",
+        "kr": "{B/BT_IMMUNE}과 {B/BT_REMOVE_DEBUFF}용으로 2명 선택.",
         "zh": "选择任意2人提供{B/BT_IMMUNE}和{B/BT_REMOVE_DEBUFF}。",
         "fr": "Choisissez-en 2 parmi eux pour {B/BT_IMMUNE} et {B/BT_REMOVE_DEBUFF}.",
         "es": "Elige cualquiera de los 2 para {B/BT_IMMUNE} y {B/BT_REMOVE_DEBUFF}."
@@ -64,7 +64,7 @@
       "reason": {
         "en": "{B/BT_CALL_BACKUP} and {B/BT_REMOVE_DEBUFF}.",
         "jp": "{B/BT_CALL_BACKUP}と{B/BT_REMOVE_DEBUFF}持ち。",
-        "kr": "{B/BT_CALL_BACKUP}와 {B/BT_REMOVE_DEBUFF} 보유.",
+        "kr": "{B/BT_CALL_BACKUP}과 {B/BT_REMOVE_DEBUFF} 보유.",
         "zh": "拥有{B/BT_CALL_BACKUP}和{B/BT_REMOVE_DEBUFF}。",
         "fr": "{B/BT_CALL_BACKUP} et {B/BT_REMOVE_DEBUFF}.",
         "es": "{B/BT_CALL_BACKUP} y {B/BT_REMOVE_DEBUFF}."

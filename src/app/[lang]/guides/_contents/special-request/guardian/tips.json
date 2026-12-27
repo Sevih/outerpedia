@@ -27,7 +27,7 @@
     {
       "en": "Stage 12: Boss applies {D/BT_STAT|ST_CRITICAL_RATE_IR} on {E/Earth} and {E/Fire} units.",
       "jp": "ステージ12：ボスは{E/Earth}と{E/Fire}ユニットに{D/BT_STAT|ST_CRITICAL_RATE_IR}を付与します。",
-      "kr": "스테이지 12: 보스가 {E/Earth}와 {E/Fire} 유닛에게 {D/BT_STAT|ST_CRITICAL_RATE_IR}을 부여합니다.",
+      "kr": "스테이지 12: 보스가 {E/Earth}와 {E/Fire} 유닛에게 {D/BT_STAT|ST_CRITICAL_RATE_IR}를 부여합니다.",
       "zh": "第12阶段：首领对{E/Earth}和{E/Fire}角色施加{D/BT_STAT|ST_CRITICAL_RATE_IR}。",
       "fr": "Stage 12 : le Boss applique {D/BT_STAT|ST_CRITICAL_RATE_IR} sur les unités {E/Earth} et {E/Fire}.",
       "es": "Etapa 12: El jefe aplica {D/BT_STAT|ST_CRITICAL_RATE_IR} en unidades {E/Earth} y {E/Fire}."
@@ -35,7 +35,7 @@
     {
       "en": "Stage 13: Boss applies {D/BT_STAT|ST_CRITICAL_RATE_IR} on all units.",
       "jp": "ステージ13：ボスは全ユニットに{D/BT_STAT|ST_CRITICAL_RATE_IR}を付与します。",
-      "kr": "스테이지 13: 보스가 모든 유닛에게 {D/BT_STAT|ST_CRITICAL_RATE_IR}을 부여합니다.",
+      "kr": "스테이지 13: 보스가 모든 유닛에게 {D/BT_STAT|ST_CRITICAL_RATE_IR}를 부여합니다.",
       "zh": "第13阶段：首领对所有角色施加{D/BT_STAT|ST_CRITICAL_RATE_IR}。",
       "fr": "Stage 13 : le Boss applique {D/BT_STAT|ST_CRITICAL_RATE_IR} sur toutes les unités.",
       "es": "Etapa 13: El jefe aplica {D/BT_STAT|ST_CRITICAL_RATE_IR} en todas las unidades."

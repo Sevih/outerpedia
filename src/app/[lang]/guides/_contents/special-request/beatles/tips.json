@@ -3,7 +3,7 @@
     {
       "en": "If you use AoE skills that aren't chain skills, boss gains an {B/BT_STAT|ST_DEF}.",
       "jp": "チェーンスキル以外のAoEスキルを使用するとボスに{B/BT_STAT|ST_DEF}が付与されます。",
-      "kr": "스킬 체인이 아닌 AoE 스킬을 사용하면 보스에게 {B/BT_STAT|ST_DEF}이 부여됩니다.",
+      "kr": "스킬 체인이 아닌 AoE 스킬을 사용하면 보스에게 {B/BT_STAT|ST_DEF}가 부여됩니다.",
       "zh": "使用非连携的AoE技能会给首领提供{B/BT_STAT|ST_DEF}。",
       "fr": "Si vous utilisez des compétences AoE qui ne sont pas des chain skills, le Boss gagne un {B/BT_STAT|ST_DEF}.",
       "es": "Si usas habilidades de AoE que no son habilidades en cadena, el jefe gana un {B/BT_STAT|ST_DEF}."
@@ -35,7 +35,7 @@
     {
       "en": "Characters that can inflict {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF} are highly recommended.",
       "jp": "{D/BT_REMOVE_BUFF}や{D/BT_STEAL_BUFF}を付与できるキャラクターが強く推奨されます。",
-      "kr": "{D/BT_REMOVE_BUFF}이나 {D/BT_STEAL_BUFF}를 부여할 수 있는 캐릭터를 강력히 추천합니다.",
+      "kr": "{D/BT_REMOVE_BUFF}나 {D/BT_STEAL_BUFF}을 부여할 수 있는 캐릭터를 강력히 추천합니다.",
       "zh": "强烈推荐能施加{D/BT_REMOVE_BUFF}或{D/BT_STEAL_BUFF}的角色。",
       "fr": "Les personnages capables d'infliger {D/BT_REMOVE_BUFF} ou {D/BT_STEAL_BUFF} sont fortement recommandés.",
       "es": "Se recomiendan encarecidamente personajes que puedan infligir {D/BT_REMOVE_BUFF} o {D/BT_STEAL_BUFF}."

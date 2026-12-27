@@ -247,7 +247,7 @@ export const LABELS = {
 export const SEE_FIRST_HALF: Text = {
   en: 'January to July 2026 were announced separately — see {L/2026 Roadmap — First Half|/guides/other/roadmap-2026}.',
   jp: '2026年1月〜7月は別の機会に発表されています。{L/2026年ロードマップ（前半）|/guides/other/roadmap-2026}をご覧ください。',
-  kr: '2026년 1월~7월은 별도로 발표되었습니다. {L/2026 로드맵 (상반기)|/guides/other/roadmap-2026}를 참고하세요.',
+  kr: '2026년 1월~7월은 별도로 발표되었습니다. {L/2026 로드맵 (상반기)|/guides/other/roadmap-2026}을 참고하세요.',
   zh: '2026年1月至7月路线为另行公布，详见{L/2026路线图（上半年）|/guides/other/roadmap-2026}。',
   fr: 'Janvier à juillet 2026 ont été annoncés séparément — voir {L/Roadmap 2026 — Première moitié|/guides/other/roadmap-2026}.',
   es: 'De enero a julio de 2026 se anunciaron por separado — ver {L/2026 Roadmap — First Half|/guides/other/roadmap-2026}.',

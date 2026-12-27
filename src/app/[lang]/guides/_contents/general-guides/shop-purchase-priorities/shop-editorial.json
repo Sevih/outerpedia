@@ -52,7 +52,7 @@
         {
           "en": "Always buy {I-I/Special Recruitment Ticket (Event)} when it appears for {I-I/Gold}.",
           "jp": "{I-I/Gold}で{I-I/Special Recruitment Ticket (Event)}が出たら必ず購入しましょう。",
-          "kr": "{I-I/Gold}로 {I-I/Special Recruitment Ticket (Event)}가 나오면 반드시 구매하세요.",
+          "kr": "{I-I/Gold}로 {I-I/Special Recruitment Ticket (Event)}이 나오면 반드시 구매하세요.",
           "zh": "当{I-I/Special Recruitment Ticket (Event)}以{I-I/Gold}出售时务必购买。",
           "fr": "Achetez toujours les {I-I/Special Recruitment Ticket (Event)} quand ils apparaissent contre du {I-I/Gold}.",
           "es": "Compra siempre {I-I/Special Recruitment Ticket (Event)} cuando aparezca para {I-I/Gold}."
@@ -68,7 +68,7 @@
         {
           "en": "{I-I/Potentium (Armor)} / {I-I/Potentium (Weapon/Accessory)} are ok if the discount is 25–30%.",
           "jp": "{I-I/Potentium (Armor)} / {I-I/Potentium (Weapon/Accessory)}は25〜30%の割引があれば購入しても良いでしょう。",
-          "kr": "{I-I/Potentium (Armor)} / {I-I/Potentium (Weapon/Accessory)}는 25~30% 할인이 있다면 구매해도 괜찮습니다.",
+          "kr": "{I-I/Potentium (Armor)} / {I-I/Potentium (Weapon/Accessory)}은 25~30% 할인이 있다면 구매해도 괜찮습니다.",
           "zh": "如果{I-I/Potentium (Armor)} / {I-I/Potentium (Weapon/Accessory)}有25-30%的折扣可以购买。",
           "fr": "Les {I-I/Potentium (Armor)} / {I-I/Potentium (Weapon/Accessory)} sont corrects si la promo est de 25-30%.",
           "es": "{I-I/Potentium (Armor)} / {I-I/Potentium (Weapon/Accessory)} están bien si el descuento es del 25–30%."

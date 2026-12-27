@@ -45,7 +45,7 @@
         {
           "en": "Having multiple {C/Healer} in your second team is also a viable option to deal more weakness gauge damage.",
           "jp": "第2チームに複数の{C/Healer}を入れるのも、WGダメージを増やす有効な選択肢です。",
-          "kr": "두 번째 팀에 {C/Healer}를 여러 명 넣는 것도 WG 피해를 더 주기 위한 좋은 선택입니다.",
+          "kr": "두 번째 팀에 {C/Healer}을 여러 명 넣는 것도 WG 피해를 더 주기 위한 좋은 선택입니다.",
           "zh": "在第二队中放入多个{C/Healer}也是增加弱点槽伤害的可行选择。",
           "fr": "Avoir plusieurs {C/Healer} dans votre seconde équipe est aussi une option viable pour infliger plus de dégâts de weakness gauge.",
           "es": "Tener varios {C/Healer} en tu segundo equipo también es una opción viable para infligir más daño al indicador de debilidad."
@@ -73,7 +73,7 @@
         {
           "en": "If granted {B/ENVIRONMENTAL_CHANGE_RESPONSE}, the boss pushes {E/Fire}/{E/Water}/{E/Earth} enemies' priority by 80%.",
           "jp": "{B/ENVIRONMENTAL_CHANGE_RESPONSE}が付与された場合、ボスは{E/Fire}/{E/Water}/{E/Earth}の敵の行動ゲージを80%プッシュします。",
-          "kr": "{B/ENVIRONMENTAL_CHANGE_RESPONSE}가 부여되면 보스가 {E/Fire}/{E/Water}/{E/Earth} 적의 행동 게이지를 80% 푸시합니다.",
+          "kr": "{B/ENVIRONMENTAL_CHANGE_RESPONSE}이 부여되면 보스가 {E/Fire}/{E/Water}/{E/Earth} 적의 행동 게이지를 80% 푸시합니다.",
           "zh": "如果获得{B/ENVIRONMENTAL_CHANGE_RESPONSE}，首领将{E/Fire}/{E/Water}/{E/Earth}敌人的行动值推进80%。",
           "fr": "Si {B/ENVIRONMENTAL_CHANGE_RESPONSE} est appliqué, le boss pousse la priority des ennemis {E/Fire}/{E/Water}/{E/Earth} de 80%.",
           "es": "Si se le concede {B/ENVIRONMENTAL_CHANGE_RESPONSE}, el jefe empuja la prioridad de los enemigos {E/Fire}/{E/Water}/{E/Earth} en un 80%."
@@ -81,7 +81,7 @@
         {
           "en": "If granted {B/WEATHER_VARIABLE_RESPONSE}, the boss pushes {E/Light}/{E/Dark} enemies' priority by 80%.",
           "jp": "{B/WEATHER_VARIABLE_RESPONSE}が付与された場合、ボスは{E/Light}/{E/Dark}の敵の行動ゲージを80%プッシュします。",
-          "kr": "{B/WEATHER_VARIABLE_RESPONSE}가 부여되면 보스가 {E/Light}/{E/Dark} 적의 행동 게이지를 80% 푸시합니다.",
+          "kr": "{B/WEATHER_VARIABLE_RESPONSE}이 부여되면 보스가 {E/Light}/{E/Dark} 적의 행동 게이지를 80% 푸시합니다.",
           "zh": "如果获得{B/WEATHER_VARIABLE_RESPONSE}，首领将{E/Light}/{E/Dark}敌人的行动值推进80%。",
           "fr": "Si {B/WEATHER_VARIABLE_RESPONSE} est appliqué, le boss pousse la priority des ennemis {E/Light}/{E/Dark} de 80%.",
           "es": "Si se le concede {B/WEATHER_VARIABLE_RESPONSE}, el jefe empuja la prioridad de los enemigos {E/Light}/{E/Dark} en un 80%."

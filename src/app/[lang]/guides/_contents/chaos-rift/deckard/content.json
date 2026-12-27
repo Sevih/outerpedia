@@ -19,7 +19,7 @@
     {
       "en": "You can prevent the {B/BT_RESURRECTION} by killing Maxwell with {D/EXTINCTION}.",
       "jp": "{B/BT_RESURRECTION}を防ぐには、{D/EXTINCTION}の効果でマクスウェルを倒せばよい。",
-      "kr": "{D/EXTINCTION} 효과로 맥스웰을 처치하면 {B/BT_RESURRECTION}를 막을 수 있습니다.",
+      "kr": "{D/EXTINCTION} 효과로 맥스웰을 처치하면 {B/BT_RESURRECTION}을 막을 수 있습니다.",
       "zh": "通过带有{D/EXTINCTION}效果的攻击击杀麦克斯威尔，可以阻止其{B/BT_RESURRECTION}。",
       "fr": "Vous pouvez empêcher la {B/BT_RESURRECTION} en tuant Maxwell avec {D/EXTINCTION}.",
       "es": "Puedes evitar la {B/BT_RESURRECTION} matando a Maxwell con {D/EXTINCTION}."

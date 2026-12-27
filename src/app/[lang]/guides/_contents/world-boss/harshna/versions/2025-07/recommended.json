@@ -48,7 +48,7 @@
           "reason": {
             "en": "{B/BT_STAT|ST_COUNTER_RATE} and {B/BT_BARRIER}.",
             "jp": "{B/BT_STAT|ST_COUNTER_RATE}と{B/BT_BARRIER}。",
-            "kr": "{B/BT_STAT|ST_COUNTER_RATE}와 {B/BT_BARRIER}.",
+            "kr": "{B/BT_STAT|ST_COUNTER_RATE}과 {B/BT_BARRIER}.",
             "zh": "{B/BT_STAT|ST_COUNTER_RATE}和{B/BT_BARRIER}。",
             "fr": "{B/BT_STAT|ST_COUNTER_RATE} et {B/BT_BARRIER}.",
             "es": "{B/BT_STAT|ST_COUNTER_RATE} y {B/BT_BARRIER}."
@@ -93,7 +93,7 @@
           "reason": {
             "en": "{B/BT_STEALTHED} {B/BT_ACTION_GAUGE} {D/ETERNAL_BLEEDING} and good damage.",
             "jp": "{B/BT_STEALTHED}、{B/BT_ACTION_GAUGE}、{D/ETERNAL_BLEEDING}と高ダメージ。",
-            "kr": "{B/BT_STEALTHED}, {B/BT_ACTION_GAUGE}, {D/ETERNAL_BLEEDING}와 높은 피해.",
+            "kr": "{B/BT_STEALTHED}, {B/BT_ACTION_GAUGE}, {D/ETERNAL_BLEEDING}과 높은 피해.",
             "zh": "{B/BT_STEALTHED}、{B/BT_ACTION_GAUGE}、{D/ETERNAL_BLEEDING}和高伤害。",
             "fr": "{B/BT_STEALTHED}, {B/BT_ACTION_GAUGE}, {D/ETERNAL_BLEEDING} et bons dégâts.",
             "es": "{B/BT_STEALTHED} {B/BT_ACTION_GAUGE} {D/ETERNAL_BLEEDING} y buen daño."
@@ -104,7 +104,7 @@
           "reason": {
             "en": "Can maintain debuff like {D/BT_DOT_POISON} and {D/BT_STAT|ST_ATK}. Also provides {B/BT_ACTION_GAUGE}.",
             "jp": "{D/BT_DOT_POISON}や{D/BT_STAT|ST_ATK}などのデバフを維持可能。{B/BT_ACTION_GAUGE}も提供。",
-            "kr": "{D/BT_DOT_POISON}와 {D/BT_STAT|ST_ATK} 같은 디버프 유지 가능. {B/BT_ACTION_GAUGE}도 제공.",
+            "kr": "{D/BT_DOT_POISON}과 {D/BT_STAT|ST_ATK} 같은 디버프 유지 가능. {B/BT_ACTION_GAUGE}도 제공.",
             "zh": "可维持{D/BT_DOT_POISON}和{D/BT_STAT|ST_ATK}等减益。还提供{B/BT_ACTION_GAUGE}。",
             "fr": "Peut maintenir des debuffs comme {D/BT_DOT_POISON} et {D/BT_STAT|ST_ATK}. Fournit aussi {B/BT_ACTION_GAUGE}.",
             "es": "Puede mantener debuff como {D/BT_DOT_POISON} y {D/BT_STAT|ST_ATK}. También provee {B/BT_ACTION_GAUGE}."

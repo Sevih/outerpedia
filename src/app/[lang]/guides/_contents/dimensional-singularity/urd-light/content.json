@@ -2,7 +2,7 @@
   "intro": {
     "en": "{E/Light}-element {C/Mage} boss featured in the Dimensional Singularity rotation. Frontmost-target punisher: S1 deals 20% Max HP fixed damage if the front slot is not a {C/Defender}. Damage taken scales with the boss's own buffs (+10%/buff), while damage dealt by the boss scales with debuffs inflicted on it (+5%/debuff). Immune to {D/BT_REMOVE_BUFF} and {D/BT_ACTION_GAUGE}.",
     "jp": "次元特異点ローテーションに登場する{E/Light}属性{C/Mage}ボス。最前列を狙うパニッシャー：最前の対象が{C/Defender}でない場合、S1で最大HPの20%固定ダメージ。ボスへのダメージは自分の強化効果1個あたり+10%、ボスのダメージは自分に付与された弱体効果1個あたり+5%増加する。{D/BT_REMOVE_BUFF}と{D/BT_ACTION_GAUGE}に免疫。",
-    "kr": "차원 특이점 로테이션에 등장하는 {E/Light} 속성 {C/Mage} 보스. 최전열 처벌형: 최전열 대상이 {C/Defender}가 아니면 S1로 최대 체력의 20% 고정 피해. 보스에게 주는 피해는 자신의 강화 효과 1개당 +10%, 보스가 주는 피해는 자신에게 부여된 약화 효과 1개당 +5% 증가합니다. {D/BT_REMOVE_BUFF}과 {D/BT_ACTION_GAUGE}에 면역.",
+    "kr": "차원 특이점 로테이션에 등장하는 {E/Light} 속성 {C/Mage} 보스. 최전열 처벌형: 최전열 대상이 {C/Defender}이 아니면 S1로 최대 체력의 20% 고정 피해. 보스에게 주는 피해는 자신의 강화 효과 1개당 +10%, 보스가 주는 피해는 자신에게 부여된 약화 효과 1개당 +5% 증가합니다. {D/BT_REMOVE_BUFF}와 {D/BT_ACTION_GAUGE}에 면역.",
     "zh": "出现在次元奇点轮换中的{E/Light}属性{C/Mage}首领。最前排惩罚型：若最前排目标非{C/Defender}，S1造成相当于最大生命值20%的固定伤害。对首领造成的伤害随首领自身强化效果（+10%/层）增加，首领造成的伤害随自身弱化效果（+5%/层）增加。免疫{D/BT_REMOVE_BUFF}和{D/BT_ACTION_GAUGE}。",
     "fr": "Boss {E/Light} {C/Mage} présent dans la rotation de la Singularité dimensionnelle. Punisseur de la cible la plus en avant : le S1 inflige 20% des HP max en dégâts fixes si l'emplacement avant n'est pas un {C/Defender}. Les dégâts subis évoluent avec les propres buffs du Boss (+10%/buff), tandis que les dégâts infligés par le Boss évoluent avec les debuffs qui lui sont infligés (+5%/debuff). Immunisé à {D/BT_REMOVE_BUFF} et {D/BT_ACTION_GAUGE}.",
     "es": "Jefe de elemento {E/Light} {C/Mage} presente en la rotación de la Singularidad Dimensional. Castigador del objetivo frontal: S1 inflige 20% de la Vida máxima como daño fijo si el puesto frontal no es un {C/Defender}. El daño recibido escala con los propios bonos del jefe (+10%/bono), mientras que el daño infligido por el jefe escala con los debuffs que se le aplican (+5%/debuff). Inmune a {D/BT_REMOVE_BUFF} y {D/BT_ACTION_GAUGE}."
@@ -14,7 +14,7 @@
         {
           "en": "The more the boss self-buffs, the more damage it deals — prevent this with {D/BT_SEALED}, {D/BT_REDISTRIBUTE_BUFF}, or {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}.",
           "jp": "ボスが自身に強化効果を多く持つほど与ダメージが増加する。{D/BT_SEALED}、{D/BT_REDISTRIBUTE_BUFF}、{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}でこれを阻止する。",
-          "kr": "보스가 자신에게 강화 효과를 더 많이 가질수록 주는 피해가 증가합니다. {D/BT_SEALED}, {D/BT_REDISTRIBUTE_BUFF}, {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}로 이를 차단하세요.",
+          "kr": "보스가 자신에게 강화 효과를 더 많이 가질수록 주는 피해가 증가합니다. {D/BT_SEALED}, {D/BT_REDISTRIBUTE_BUFF}, {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}으로 이를 차단하세요.",
           "zh": "首领持有的强化效果越多，造成的伤害越高 — 使用{D/BT_SEALED}、{D/BT_REDISTRIBUTE_BUFF}或{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}加以阻止。",
           "fr": "Plus le Boss se buffe lui-même, plus il inflige de dégâts — empêchez cela avec {D/BT_SEALED}, {D/BT_REDISTRIBUTE_BUFF} ou {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}.",
           "es": "Cuanto más se aplica bonos a sí mismo el jefe, más daño inflige — evita esto con {D/BT_SEALED}, {D/BT_REDISTRIBUTE_BUFF} o {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}."
@@ -177,7 +177,7 @@
           "reason": {
             "en": "Sacrifice support (pick 3). EE grants {B/BT_STAT|ST_CRITICAL_DMG_RATE} to {E/Dark} allies. Let her die before her first turn.",
             "jp": "犠牲サポート（3体から選択）— EEで{E/Dark}属性の味方に{B/BT_STAT|ST_CRITICAL_DMG_RATE}を付与。最初のターン前に犠牲にする。",
-            "kr": "희생 서포터(3명 중 선택) — EE로 {E/Dark} 속성 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}을 부여. 첫 턴 전에 희생시키세요.",
+            "kr": "희생 서포터(3명 중 선택) — EE로 {E/Dark} 속성 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}를 부여. 첫 턴 전에 희생시키세요.",
             "zh": "牺牲型辅助（三选一）— EE为{E/Dark}属性盟友提供{B/BT_STAT|ST_CRITICAL_DMG_RATE}。首回合前献祭。",
             "fr": "Support sacrificiel (en choisir 3). L'EE octroie {B/BT_STAT|ST_CRITICAL_DMG_RATE} aux alliés {E/Dark}. Laissez-la mourir avant son premier tour.",
             "es": "Soporte de Sacrificio (elige 3). El EE otorga {B/BT_STAT|ST_CRITICAL_DMG_RATE} a {E/Dark} aliados. Déjala morir antes de su primer turno."
@@ -199,7 +199,7 @@
           "reason": {
             "en": "Sacrifice support (pick 3). EE grants {B/BT_STAT|ST_CRITICAL_DMG_RATE} to {C/Striker} allies. Let her die before her first turn.",
             "jp": "犠牲サポート（3体から選択）— EEで{C/Striker}味方に{B/BT_STAT|ST_CRITICAL_DMG_RATE}を付与。最初のターン前に犠牲にする。",
-            "kr": "희생 서포터(3명 중 선택) — EE로 {C/Striker} 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}을 부여. 첫 턴 전에 희생시키세요.",
+            "kr": "희생 서포터(3명 중 선택) — EE로 {C/Striker} 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}를 부여. 첫 턴 전에 희생시키세요.",
             "zh": "牺牲型辅助（三选一）— EE为{C/Striker}盟友提供{B/BT_STAT|ST_CRITICAL_DMG_RATE}。首回合前献祭。",
             "fr": "Support sacrificiel (en choisir 3). L'EE octroie {B/BT_STAT|ST_CRITICAL_DMG_RATE} aux alliés {C/Striker}. Laissez-la mourir avant son premier tour.",
             "es": "Soporte de Sacrificio (elige 3). El EE otorga {B/BT_STAT|ST_CRITICAL_DMG_RATE} a {C/Striker} aliados. Déjala morir antes de su primer turno."
@@ -226,7 +226,7 @@
           "reason": {
             "en": "{C/Defender} providing strong teamwide damage mitigation; {D/IRREGULAR_INFECTION} also shortens the boss's buff durations.",
             "jp": "{C/Defender}。チーム全体に高いダメージ軽減を提供し、{D/IRREGULAR_INFECTION}でボスの強化効果の持続も短縮する。",
-            "kr": "{C/Defender}로 팀 전체에 강력한 피해 감소를 제공하며, {D/IRREGULAR_INFECTION}으로 보스의 강화 효과 지속시간도 단축합니다.",
+            "kr": "{C/Defender}으로 팀 전체에 강력한 피해 감소를 제공하며, {D/IRREGULAR_INFECTION}으로 보스의 강화 효과 지속시간도 단축합니다.",
             "zh": "{C/Defender}，为全队提供高额伤害减免；{D/IRREGULAR_INFECTION}还能缩短首领强化效果的持续时间。",
             "fr": "{C/Defender} apportant une forte mitigation de dégâts à toute l'équipe ; {D/IRREGULAR_INFECTION} raccourcit aussi les durées des buffs du Boss.",
             "es": "{C/Defender} que proporciona una fuerte mitigación de daño para todo el equipo; {D/IRREGULAR_INFECTION} también acorta la duración de los bonos del jefe."
@@ -319,7 +319,7 @@
           "reason": {
             "en": "{D/BT_EXTEND_DEBUFF} to keep {D/ETERNAL_BLEEDING} stacks alive.",
             "jp": "{D/BT_EXTEND_DEBUFF}で{D/ETERNAL_BLEEDING}スタックを維持する。",
-            "kr": "{D/BT_EXTEND_DEBUFF}으로 {D/ETERNAL_BLEEDING} 스택을 유지합니다.",
+            "kr": "{D/BT_EXTEND_DEBUFF}로 {D/ETERNAL_BLEEDING} 스택을 유지합니다.",
             "zh": "以{D/BT_EXTEND_DEBUFF}维持{D/ETERNAL_BLEEDING}层数。",
             "fr": "{D/BT_EXTEND_DEBUFF} pour maintenir les stacks d'{D/ETERNAL_BLEEDING} actifs.",
             "es": "{D/BT_EXTEND_DEBUFF} para mantener vivas las cargas de {D/ETERNAL_BLEEDING}."
@@ -330,7 +330,7 @@
           "reason": {
             "en": "{D/BT_SEALED} and {D/BT_EXTEND_DEBUFF}.",
             "jp": "{D/BT_SEALED}と{D/BT_EXTEND_DEBUFF}を提供する。",
-            "kr": "{D/BT_SEALED}과 {D/BT_EXTEND_DEBUFF}을 제공합니다.",
+            "kr": "{D/BT_SEALED}와 {D/BT_EXTEND_DEBUFF}를 제공합니다.",
             "zh": "提供{D/BT_SEALED}与{D/BT_EXTEND_DEBUFF}。",
             "fr": "{D/BT_SEALED} et {D/BT_EXTEND_DEBUFF}.",
             "es": "{D/BT_SEALED} y {D/BT_EXTEND_DEBUFF}."
@@ -357,7 +357,7 @@
           "reason": {
             "en": "Main DPS — self-applies {B/BT_COUNTERATTACK} and {B/BT_UNDEAD}.",
             "jp": "メインDPS — 自身に{B/BT_COUNTERATTACK}と{B/BT_UNDEAD}を付与する。",
-            "kr": "메인 딜러 — 자신에게 {B/BT_COUNTERATTACK}와 {B/BT_UNDEAD}를 부여합니다.",
+            "kr": "메인 딜러 — 자신에게 {B/BT_COUNTERATTACK}과 {B/BT_UNDEAD}를 부여합니다.",
             "zh": "主C — 自身附加{B/BT_COUNTERATTACK}和{B/BT_UNDEAD}。",
             "fr": "DPS principal — s'applique lui-même {B/BT_COUNTERATTACK} et {B/BT_UNDEAD}.",
             "es": "DPS principal — se aplica a sí misma {B/BT_COUNTERATTACK} y {B/BT_UNDEAD}."
@@ -368,7 +368,7 @@
           "reason": {
             "en": "Sustained {B/BT_CONTINU_HEAL} to ensure {P/Mero} will always have her S2 ready.",
             "jp": "持続的な{B/BT_CONTINU_HEAL}で{P/Mero}のS2が常に発動可能な状態を維持する。",
-            "kr": "지속적인 {B/BT_CONTINU_HEAL}로 {P/Mero}의 S2가 항상 사용 가능한 상태를 유지합니다.",
+            "kr": "지속적인 {B/BT_CONTINU_HEAL}으로 {P/Mero}의 S2가 항상 사용 가능한 상태를 유지합니다.",
             "zh": "持续的{B/BT_CONTINU_HEAL}以确保{P/Mero}的S2始终就绪。",
             "fr": "{B/BT_CONTINU_HEAL} soutenu pour garantir que {P/Mero} ait toujours son S2 disponible.",
             "es": "{B/BT_CONTINU_HEAL} sostenido para asegurar que {P/Mero} siempre tenga su S2 lista."

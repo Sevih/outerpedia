@@ -59,7 +59,7 @@
         {
           "en": "Like every {P/Gnosis Beth} team : {D/BT_EXTEND_DEBUFF} and {B/BT_CALL_BACKUP} are the key.",
           "jp": "他の{P/Gnosis Beth}編成と同様、{D/BT_EXTEND_DEBUFF}と{B/BT_CALL_BACKUP}が鍵となる。",
-          "kr": "다른 {P/Gnosis Beth} 편성과 마찬가지로 {D/BT_EXTEND_DEBUFF}과 {B/BT_CALL_BACKUP}이 핵심입니다.",
+          "kr": "다른 {P/Gnosis Beth} 편성과 마찬가지로 {D/BT_EXTEND_DEBUFF}와 {B/BT_CALL_BACKUP}이 핵심입니다.",
           "zh": "与所有{P/Gnosis Beth}队伍一样，{D/BT_EXTEND_DEBUFF}与{B/BT_CALL_BACKUP}是关键。",
           "fr": "Comme pour toute équipe {P/Gnosis Beth}, {D/BT_EXTEND_DEBUFF} et {B/BT_CALL_BACKUP} sont la clé.",
           "es": "Como en todo equipo de {P/Gnosis Beth}: {D/BT_EXTEND_DEBUFF} y {B/BT_CALL_BACKUP} son la clave."
@@ -108,7 +108,7 @@
           "reason": {
             "en": "{D/BT_EXTEND_DEBUFF} to extend the team's DoTs on the boss.",
             "jp": "{D/BT_EXTEND_DEBUFF}でチームのDoTを延長する。",
-            "kr": "{D/BT_EXTEND_DEBUFF}으로 팀의 DoT를 연장합니다.",
+            "kr": "{D/BT_EXTEND_DEBUFF}로 팀의 DoT를 연장합니다.",
             "zh": "以{D/BT_EXTEND_DEBUFF}延长全队对首领的DoT。",
             "fr": "{D/BT_EXTEND_DEBUFF} pour prolonger les DoTs de l'équipe sur le Boss.",
             "es": "{D/BT_EXTEND_DEBUFF} para extender los DoT del equipo sobre el jefe."

@@ -115,7 +115,7 @@
     "2-star-dps-dealing-damage": {
       "en": "2-star DPS dealing damage through {D/BT_DOT_CURSE} based on target's Max HP",
       "jp": "2★のDPSで、{D/BT_DOT_CURSE}を介して敵の最大HPに応じたダメージを与える",
-      "kr": "2성 DPS, {D/BT_DOT_CURSE}을 통해 대상 최대 체력 기반 피해 부여",
+      "kr": "2성 DPS, {D/BT_DOT_CURSE}를 통해 대상 최대 체력 기반 피해 부여",
       "zh": "2星DPS，通过{D/BT_DOT_CURSE}造成基于目标最大生命的伤害",
       "fr": "DPS 2★ qui inflige des dégâts via {D/BT_DOT_CURSE} basés sur les PV max de la cible",
       "es": "DPS de 2 estrellas que causa daño mediante {D/BT_DOT_CURSE} basado en la Vida máx. del objetivo"
@@ -259,7 +259,7 @@
     "allow-you-to-prevent-boss": {
       "en": "Allow you to prevent boss barrier with {D/BT_SEALED}",
       "jp": "{D/BT_SEALED}でボスのシールド付与を防げる",
-      "kr": "{D/BT_SEALED}(으)로 보스의 실드를 방지 가능",
+      "kr": "{D/BT_SEALED}로 보스의 실드를 방지 가능",
       "zh": "可用{D/BT_SEALED}阻止首领获得护盾",
       "fr": "Permet d'empêcher le bouclier du boss avec {D/BT_SEALED}",
       "es": "Te permite evitar la barrera del jefe con {D/BT_SEALED}"

@@ -11,7 +11,7 @@
     {
       "en": "Non {E/Dark} units have 50% increase action point cost.",
       "jp": "「{E/Dark}」を持たないユニットのアクションポイント消費量は50％増加する。",
-      "kr": "{E/Dark}가 아닌 유닛의 행동 포인트 소모량이 50% 증가합니다.",
+      "kr": "{E/Dark}이 아닌 유닛의 행동 포인트 소모량이 50% 증가합니다.",
       "zh": "非“{E/Dark}”单位所需的行动点数增加50%。",
       "fr": "Les unités non «{E/Dark} » voient le coût de leurs points d'action augmenter de 50 %.",
       "es": "Las unidades que no son de la clase «{E/Dark}» tienen un coste de puntos de acción un 50 % mayor."

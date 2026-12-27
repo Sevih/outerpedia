@@ -440,7 +440,7 @@ export const LABELS = {
   dmgup_h2: {
     en: 'On a crit hit: {S/DMG UP%} is added to your {S/CHD}, and the enemy adds their {S/CDMG RED%} to their {S/DMG RED%}. Both totals are then compared.',
     jp: '会心時：{S/DMG UP%}が自身の{S/CHD}に加算され、敵は{S/CDMG RED%}を自身の{S/DMG RED%}に加算します。その後、両者の合計が比較されます。',
-    kr: '치명 시: {S/DMG UP%}이 자신의 {S/CHD}에 합산되고, 적은 {S/CDMG RED%}를 자신의 {S/DMG RED%}에 합산합니다. 그 후 두 합계가 비교됩니다.',
+    kr: '치명 시: {S/DMG UP%}가 자신의 {S/CHD}에 합산되고, 적은 {S/CDMG RED%}를 자신의 {S/DMG RED%}에 합산합니다. 그 후 두 합계가 비교됩니다.',
     zh: '暴击时：{S/DMG UP%}加到自身的{S/CHD}上，敌方则将{S/CDMG RED%}加到自身的{S/DMG RED%}上。随后比较双方总计。',
     fr: "Sur un crit : {S/DMG UP%} est ajouté à votre {S/CHD}, et l'ennemi ajoute son {S/CDMG RED%} à son {S/DMG RED%}. Les deux totaux sont ensuite comparés.",
     es: 'En un golpe crítico: {S/DMG UP%} se suma a tu {S/CHD}, y el enemigo suma su {S/CDMG RED%} a su {S/DMG RED%}. Luego se comparan ambos totales.',
@@ -474,7 +474,7 @@ export const LABELS = {
   dmgred_p1: {
     en: 'Damage Reduction is **not** a standalone flat percentage reduction. It is part of the same additive system as {S/DMG UP%} — it is subtracted from the attacker’s total Damage Increase group. This layer is calculated **before** Defense.',
     jp: '被ダメージ減少は、単独の平坦な割合軽減では**ありません**。これは{S/DMG UP%}と同じ加算システムの一部であり、攻撃側のダメージ増加グループの合計から減算されます。この層は防御力の**前**に計算されます。',
-    kr: '받는 피해 감소는 단독의 평탄한 비율 감소가 **아닙니다**. 이는 {S/DMG UP%}과 동일한 합산 시스템의 일부로, 공격자의 피해 증가 그룹 합계에서 차감됩니다. 이 층은 방어력 **이전**에 계산됩니다.',
+    kr: '받는 피해 감소는 단독의 평탄한 비율 감소가 **아닙니다**. 이는 {S/DMG UP%}와 동일한 합산 시스템의 일부로, 공격자의 피해 증가 그룹 합계에서 차감됩니다. 이 층은 방어력 **이전**에 계산됩니다.',
     zh: '受到伤害减少并**不是**一个独立的平坦百分比减免。它与{S/DMG UP%}属于同一个加算系统——从攻击方的伤害增加总组中减去。该层在防御力**之前**计算。',
     fr: "Le DMG RED **n'est pas** une réduction plate en pourcentage. Il fait partie du même système additif que {S/DMG UP%} — il est soustrait du groupe Damage Increase total de l'attaquant. Cette couche est calculée **avant** la DEF.",
     es: 'Daño recibido - **no** es una reducción porcentual plana independiente. Forma parte del mismo sistema aditivo que {S/DMG UP%} — se resta del grupo total de Daño + del atacante. Esta capa se calcula **antes** de la Defensa.',
@@ -574,7 +574,7 @@ export const LABELS = {
   eff_p1: {
     en: 'Effectiveness increases the chance of successfully applying debuffs and is countered by {S/RES}.',
     jp: '効果命中はデバフ付与の成功確率を上げ、{S/RES}で対抗されます。',
-    kr: '효과 적중은 디버프 부여 성공 확률을 높이며, {S/RES}로 대응됩니다.',
+    kr: '효과 적중은 디버프 부여 성공 확률을 높이며, {S/RES}으로 대응됩니다.',
     zh: '效果命中增加成功施加减益的概率，被{S/RES}对抗。',
     fr: "L'EFF augmente la chance d'appliquer un debuff avec succès et est contrée par {S/RES}.",
     es: 'Efectividad aumenta la probabilidad de aplicar debuffs con éxito y es contrarrestada por {S/RES}.',
@@ -600,7 +600,7 @@ export const LABELS = {
   res_p1: {
     en: 'Resilience reduces the chance of receiving debuffs and is countered by {S/EFF}. You can be immune to debuff with the {B/BT_IMMUNE} buff.',
     jp: '効果抵抗はデバフを受ける確率を下げ、{S/EFF}で対抗されます。{B/BT_IMMUNE}バフでデバフ無効になれます。',
-    kr: '효과 저항은 디버프를 받을 확률을 낮추며, {S/EFF}로 대응됩니다. {B/BT_IMMUNE} 버프로 디버프 면역이 됩니다.',
+    kr: '효과 저항은 디버프를 받을 확률을 낮추며, {S/EFF}으로 대응됩니다. {B/BT_IMMUNE} 버프로 디버프 면역이 됩니다.',
     zh: '效果抵抗降低被施加减益的概率，被{S/EFF}对抗。{B/BT_IMMUNE}增益可使你免疫减益。',
     fr: 'La RES réduit la chance de recevoir des debuffs et est contrée par {S/EFF}. Vous pouvez être immunisé aux debuffs avec le buff {B/BT_IMMUNE}.',
     es: 'Resiliencia reduce la probabilidad de recibir debuffs y es contrarrestada por {S/EFF}. Puedes ser inmune a debuffs con el bono {B/BT_IMMUNE}.',
@@ -1069,7 +1069,7 @@ export const LABELS = {
   tf_e1: {
     en: 'Revive effects are resolved, such as {B/BT_REVIVAL} or {SK/Demiurge Astei|S2}.',
     jp: '復活効果が解決（{B/BT_REVIVAL}や{SK/Demiurge Astei|S2}など）。',
-    kr: '부활 효과 해결({B/BT_REVIVAL}나 {SK/Demiurge Astei|S2} 등).',
+    kr: '부활 효과 해결({B/BT_REVIVAL}이나 {SK/Demiurge Astei|S2} 등).',
     zh: '复活效果解决（如{B/BT_REVIVAL}或{SK/Demiurge Astei|S2}）。',
     fr: 'Les effets de revive sont résolus, comme {B/BT_REVIVAL} ou {SK/Demiurge Astei|S2}.',
     es: 'Se resuelven los efectos de revivir, como {B/BT_REVIVAL} o {SK/Demiurge Astei|S2}.',
@@ -1273,7 +1273,7 @@ export const LABELS = {
   sm_extra_p: {
     en: 'If a skill applies {B/BT_ADDITIVE_TURN}, the character will immediately take another full turn (including all phases) before resetting to 0% priority.',
     jp: 'スキルが{B/BT_ADDITIVE_TURN}を適用すると、キャラクターは0%行動ゲージにリセットされる前に、即座に完全なターン（全てのフェーズを含む）を取ります。',
-    kr: '스킬이 {B/BT_ADDITIVE_TURN}를 적용하면, 캐릭터는 0% 행동 게이지로 리셋되기 전에 즉시 완전한 턴(모든 단계 포함)을 가집니다.',
+    kr: '스킬이 {B/BT_ADDITIVE_TURN}을 적용하면, 캐릭터는 0% 행동 게이지로 리셋되기 전에 즉시 완전한 턴(모든 단계 포함)을 가집니다.',
     zh: '当技能施加{B/BT_ADDITIVE_TURN}时，角色在行动值重置为0%前立即获得完整回合（包括所有阶段）。',
     fr: 'Si un skill applique {B/BT_ADDITIVE_TURN}, le personnage prend immédiatement un autre tour complet (toutes phases incluses) avant que sa priorité ne revienne à 0%.',
     es: 'Si un skill aplica {B/BT_ADDITIVE_TURN}, el personaje tomará inmediatamente otro turno completo (incluyendo todas las fases) antes de reiniciarse a 0% de prioridad.',
@@ -1321,7 +1321,7 @@ export const LABELS = {
   sm_arena_1_body: {
     en: 'increase all heroes {S/RES} by 50 after Gold III',
     jp: 'ゴールドIII以降、全てのヒーローの{S/RES}を50増加',
-    kr: '골드 III 이후, 모든 영웅의 {S/RES}를 50 증가',
+    kr: '골드 III 이후, 모든 영웅의 {S/RES}을 50 증가',
     zh: '黄金III以上，所有英雄{S/RES}增加50',
     fr: 'augmente la {S/RES} de tous les héros de 50 après Gold III',
     es: 'aumenta {S/RES} de todos los héroes en 50 después de Oro III',

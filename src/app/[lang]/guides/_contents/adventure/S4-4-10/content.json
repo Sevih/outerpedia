@@ -19,7 +19,7 @@
     {
       "en": "Use single-target attacks: every AoE attack that hits him grants him {B/BT_BARRIER} for 2 turns.",
       "jp": "単体攻撃を使いましょう。全体攻撃を受けるたびに{B/BT_BARRIER}を2ターン獲得します。",
-      "kr": "단일 공격을 사용하세요. 광역 공격에 맞을 때마다 {B/BT_BARRIER}을 2턴 동안 얻습니다.",
+      "kr": "단일 공격을 사용하세요. 광역 공격에 맞을 때마다 {B/BT_BARRIER}를 2턴 동안 얻습니다.",
       "zh": "请使用单体攻击：每次受到群体攻击，他都会获得2回合{B/BT_BARRIER}。",
       "fr": "Jouez des attaques mono-cible : chaque AoE qui le touche lui donne {B/BT_BARRIER} pendant 2 tours.",
       "es": "Usa ataques de objetivo único: cada ataque AoE que recibe le otorga {B/BT_BARRIER} durante 2 turnos."
@@ -43,7 +43,7 @@
     {
       "en": "Bring {E/Fire} heroes, healer included, and avoid AoE skills unless he is under {D/BT_SEALED}: one careless AoE gives him {B/BT_BARRIER}, and that buff also lets his S3 detonate {D/BT_DOT_POISON}.",
       "jp": "回復型も含めて{E/Fire}で固め、{D/BT_SEALED}の付与中以外は全体攻撃スキルを避けましょう。うっかり全体攻撃を当てると{B/BT_BARRIER}を与え、その強化効果でS3が{D/BT_DOT_POISON}を起爆します。",
-      "kr": "회복형까지 {E/Fire} 영웅으로 편성하고, 보스가 {D/BT_SEALED} 상태가 아니라면 광역 스킬을 피하세요. 무심코 쓴 광역 공격이 {B/BT_BARRIER}을 주고, 그 강화 효과로 S3가 {D/BT_DOT_POISON}을 폭발시킵니다.",
+      "kr": "회복형까지 {E/Fire} 영웅으로 편성하고, 보스가 {D/BT_SEALED} 상태가 아니라면 광역 스킬을 피하세요. 무심코 쓴 광역 공격이 {B/BT_BARRIER}를 주고, 그 강화 효과로 S3가 {D/BT_DOT_POISON}을 폭발시킵니다.",
       "zh": "请连同恢复型在内使用{E/Fire}英雄；除非他处于{D/BT_SEALED}状态，否则避免群攻技能：一次疏忽的群攻就会让他获得{B/BT_BARRIER}，而该增益又会使他的S3引爆{D/BT_DOT_POISON}。",
       "fr": "Prenez des Héros {E/Fire}, Healer compris, et évitez les skills AoE sauf s'il est sous {D/BT_SEALED} : une seule AoE lui donne {B/BT_BARRIER}, et ce buff permet aussi à son S3 de faire exploser {D/BT_DOT_POISON}.",
       "es": "Lleva héroes {E/Fire}, Healer incluido, y evita las habilidades AoE salvo que tenga {D/BT_SEALED}: una sola le da {B/BT_BARRIER}, y ese buff también permite que su S3 detone {D/BT_DOT_POISON}."
@@ -55,7 +55,7 @@
       "reason": {
         "en": "The best {E/Fire} support. Avoid her {SK/Valentine|S3}, which is AoE.",
         "jp": "最高の{E/Fire}サポート。全体攻撃の{SK/Valentine|S3}は避けましょう。",
-        "kr": "최고의 {E/Fire} 서포터. 광역인 {SK/Valentine|S3}는 피하세요.",
+        "kr": "최고의 {E/Fire} 서포터. 광역인 {SK/Valentine|S3}은 피하세요.",
         "zh": "最佳{E/Fire}辅助。请避免使用群攻的{SK/Valentine|S3}。",
         "fr": "Le meilleur support {E/Fire}. Évitez son {SK/Valentine|S3}, qui est une AoE.",
         "es": "El mejor soporte {E/Fire}. Evita su {SK/Valentine|S3}, que es AoE."
@@ -88,7 +88,7 @@
       "reason": {
         "en": "{E/Fire} DPS with {D/BT_REMOVE_BUFF}. Their skills hit 2 enemies, not all of them, so they never trigger the boss's {B/BT_BARRIER}.",
         "jp": "{D/BT_REMOVE_BUFF}を持つ{E/Fire}DPS。スキルは敵全体ではなく2体への攻撃なので、ボスの{B/BT_BARRIER}を発動させません。",
-        "kr": "{D/BT_REMOVE_BUFF}를 가진 {E/Fire} 딜러. 스킬이 적 전체가 아닌 2명을 공격하므로 보스의 {B/BT_BARRIER}을 발동시키지 않습니다.",
+        "kr": "{D/BT_REMOVE_BUFF}를 가진 {E/Fire} 딜러. 스킬이 적 전체가 아닌 2명을 공격하므로 보스의 {B/BT_BARRIER}를 발동시키지 않습니다.",
         "zh": "拥有{D/BT_REMOVE_BUFF}的{E/Fire}输出。技能攻击2名敌人而非全体，因此不会触发首领的{B/BT_BARRIER}。",
         "fr": "DPS {E/Fire} avec {D/BT_REMOVE_BUFF}. Leurs skills touchent 2 ennemis et non tous, donc ils ne déclenchent jamais {B/BT_BARRIER} chez le Boss.",
         "es": "DPS {E/Fire} con {D/BT_REMOVE_BUFF}. Sus habilidades golpean a 2 enemigos y no a todos, así que nunca activan {B/BT_BARRIER} del jefe."

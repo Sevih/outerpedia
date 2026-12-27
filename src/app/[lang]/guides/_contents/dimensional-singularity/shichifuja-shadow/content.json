@@ -14,7 +14,7 @@
         {
           "en": "Keep {B/BT_COUNTERATTACK} active on your team to reduce DMG taken and prevent {D/BT_STONE} from the boss's S2.",
           "jp": "チームに{B/BT_COUNTERATTACK}を維持し、被ダメージ軽減とS2の{D/BT_STONE}を防ぐ。",
-          "kr": "팀에 {B/BT_COUNTERATTACK}를 유지하여 받는 피해를 줄이고 S2의 {D/BT_STONE}를 방지합니다.",
+          "kr": "팀에 {B/BT_COUNTERATTACK}을 유지하여 받는 피해를 줄이고 S2의 {D/BT_STONE}를 방지합니다.",
           "zh": "在队伍上保持{B/BT_COUNTERATTACK}以减少受到的伤害并防止S2的{D/BT_STONE}。",
           "fr": "Maintenez {B/BT_COUNTERATTACK} actif sur votre équipe pour réduire les dégâts subis et empêcher le {D/BT_STONE} de son S2.",
           "es": "Mantén {B/BT_COUNTERATTACK} activo en tu equipo para reducir el daño recibido y evitar {D/BT_STONE} del S2 del jefe."
@@ -30,7 +30,7 @@
         {
           "en": "Boss takes increased DMG from {B/BT_COUNTERATTACK}, {B/BT_REVENGE} and {B/BT_CALL_BACKUP} (+200%) but flat -50% otherwise — prioritize counterattack/dual-attack damage sources.",
           "jp": "ボスは{B/BT_COUNTERATTACK}・{B/BT_REVENGE}・{B/BT_CALL_BACKUP}から受けるダメージが+200%、それ以外は-50%。反撃/連携系のダメージソースを優先。",
-          "kr": "보스는 {B/BT_COUNTERATTACK}, {B/BT_REVENGE}, {B/BT_CALL_BACKUP}로부터 +200% 피해를 받고 그 외는 -50% — 반격/협공 피해 소스를 우선합니다.",
+          "kr": "보스는 {B/BT_COUNTERATTACK}, {B/BT_REVENGE}, {B/BT_CALL_BACKUP}으로부터 +200% 피해를 받고 그 외는 -50% — 반격/협공 피해 소스를 우선합니다.",
           "zh": "首领从{B/BT_COUNTERATTACK}、{B/BT_REVENGE}和{B/BT_CALL_BACKUP}受到+200%伤害，其他情况-50% — 优先选择反击/夹攻伤害来源。",
           "fr": "Le Boss subit des dégâts accrus des {B/BT_COUNTERATTACK}, {B/BT_REVENGE} et {B/BT_CALL_BACKUP} (+200%) mais -50% fixe sinon — privilégiez les sources de dégâts de contre-attaque/attaque double.",
           "es": "El jefe recibe más daño de {B/BT_COUNTERATTACK}, {B/BT_REVENGE} y {B/BT_CALL_BACKUP} (+200%) pero -50% de forma general en el resto — prioriza fuentes de daño de contraataque/ataque doble."
@@ -97,7 +97,7 @@
           "reason": {
             "en": "Main DPS — self-applies {B/BT_COUNTERATTACK} and {B/BT_UNDEAD}.",
             "jp": "メインDPS — 自身に{B/BT_COUNTERATTACK}と{B/BT_UNDEAD}を付与する。",
-            "kr": "메인 딜러 — 자신에게 {B/BT_COUNTERATTACK}와 {B/BT_UNDEAD}를 부여합니다.",
+            "kr": "메인 딜러 — 자신에게 {B/BT_COUNTERATTACK}과 {B/BT_UNDEAD}를 부여합니다.",
             "zh": "主C — 自身附加{B/BT_COUNTERATTACK}和{B/BT_UNDEAD}。",
             "fr": "DPS principal — s'applique lui-même {B/BT_COUNTERATTACK} et {B/BT_UNDEAD}.",
             "es": "DPS principal — se aplica a sí misma {B/BT_COUNTERATTACK} y {B/BT_UNDEAD}."
@@ -108,7 +108,7 @@
           "reason": {
             "en": "Sustained {B/BT_CONTINU_HEAL} to ensure {P/Mero} will always have her S2 ready.",
             "jp": "持続的な{B/BT_CONTINU_HEAL}で{P/Mero}のS2が常に発動可能な状態を維持する。",
-            "kr": "지속적인 {B/BT_CONTINU_HEAL}로 {P/Mero}의 S2가 항상 사용 가능한 상태를 유지합니다.",
+            "kr": "지속적인 {B/BT_CONTINU_HEAL}으로 {P/Mero}의 S2가 항상 사용 가능한 상태를 유지합니다.",
             "zh": "持续的{B/BT_CONTINU_HEAL}以确保{P/Mero}的S2始终就绪。",
             "fr": "{B/BT_CONTINU_HEAL} soutenu pour garantir que {P/Mero} ait toujours son S2 disponible.",
             "es": "{B/BT_CONTINU_HEAL} sostenido para asegurar que {P/Mero} siempre tenga su S2 lista."
@@ -157,7 +157,7 @@
           "reason": {
             "en": "Add {D/BT_DOT_BURN} stacks and {D/BT_EXTEND_DEBUFF} to keep them ticking.",
             "jp": "{D/BT_DOT_BURN}スタックと{D/BT_EXTEND_DEBUFF}を追加し、火傷を維持する。",
-            "kr": "{D/BT_DOT_BURN} 스택과 {D/BT_EXTEND_DEBUFF}을 추가해 화상을 유지합니다.",
+            "kr": "{D/BT_DOT_BURN} 스택과 {D/BT_EXTEND_DEBUFF}를 추가해 화상을 유지합니다.",
             "zh": "追加{D/BT_DOT_BURN}层数与{D/BT_EXTEND_DEBUFF}以维持烧伤。",
             "fr": "Ajoutent des stacks de {D/BT_DOT_BURN} et {D/BT_EXTEND_DEBUFF} pour les maintenir actifs.",
             "es": "Añade cargas de {D/BT_DOT_BURN} y {D/BT_EXTEND_DEBUFF} para mantenerlas activas."

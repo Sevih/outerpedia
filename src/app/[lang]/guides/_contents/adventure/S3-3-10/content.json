@@ -27,7 +27,7 @@
     {
       "en": "Bring a hero with either {D/BT_STEAL_BUFF} or {D/BT_REMOVE_BUFF} to remove {B/BT_STEALTHED}.",
       "jp": "{B/BT_STEALTHED}を解除するために{D/BT_STEAL_BUFF}または{D/BT_REMOVE_BUFF}を持つヒーローを連れて行きましょう。",
-      "kr": "{B/BT_STEALTHED}를 제거하기 위해 {D/BT_STEAL_BUFF} 또는 {D/BT_REMOVE_BUFF}를 가진 영웅을 데려가세요.",
+      "kr": "{B/BT_STEALTHED}을 제거하기 위해 {D/BT_STEAL_BUFF} 또는 {D/BT_REMOVE_BUFF}를 가진 영웅을 데려가세요.",
       "zh": "带一个拥有{D/BT_STEAL_BUFF}或{D/BT_REMOVE_BUFF}的英雄来移除{B/BT_STEALTHED}。",
       "fr": "Emmenez un héros avec {D/BT_STEAL_BUFF} ou {D/BT_REMOVE_BUFF} pour retirer {B/BT_STEALTHED}.",
       "es": "Lleva un héroe con {D/BT_STEAL_BUFF} o {D/BT_REMOVE_BUFF} para eliminar {B/BT_STEALTHED}."

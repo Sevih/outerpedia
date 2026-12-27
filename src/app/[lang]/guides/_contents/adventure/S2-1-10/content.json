@@ -19,7 +19,7 @@
     {
       "en": "Bring {B/BT_IMMUNE} and/or {B/BT_REMOVE_DEBUFF} to negate the {D/BT_STUN} mechanic.",
       "jp": "{B/BT_IMMUNE}や{B/BT_REMOVE_DEBUFF}を持参して{D/BT_STUN}のギミックを無効化しましょう。",
-      "kr": "{B/BT_IMMUNE}나 {B/BT_REMOVE_DEBUFF}를 가져가 {D/BT_STUN} 메커니즘을 무효화하세요.",
+      "kr": "{B/BT_IMMUNE}이나 {B/BT_REMOVE_DEBUFF}를 가져가 {D/BT_STUN} 메커니즘을 무효화하세요.",
       "zh": "携带{B/BT_IMMUNE}和/或{B/BT_REMOVE_DEBUFF}来无效化{D/BT_STUN}机制。",
       "fr": "Emmenez {B/BT_IMMUNE} et/ou {B/BT_REMOVE_DEBUFF} pour neutraliser le mécanisme de {D/BT_STUN}.",
       "es": "Trae a {B/BT_IMMUNE} y/o {B/BT_REMOVE_DEBUFF} para anular la mecánica de {D/BT_STUN}."

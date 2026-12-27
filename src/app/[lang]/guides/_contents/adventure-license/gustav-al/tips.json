@@ -11,7 +11,7 @@
     {
       "en": "Use units with {B/BT_REMOVE_DEBUFF} or {B/BT_IMMUNE}.",
       "jp": "{B/BT_REMOVE_DEBUFF}または{B/BT_IMMUNE}を持つユニットを使用。",
-      "kr": "{B/BT_REMOVE_DEBUFF} 또는 {B/BT_IMMUNE}를 가진 유닛을 사용.",
+      "kr": "{B/BT_REMOVE_DEBUFF} 또는 {B/BT_IMMUNE}을 가진 유닛을 사용.",
       "zh": "使用拥有{B/BT_REMOVE_DEBUFF}或{B/BT_IMMUNE}的单位。",
       "fr": "Utilisez des unités avec {B/BT_REMOVE_DEBUFF} ou {B/BT_IMMUNE}.",
       "es": "Usa unidades con {B/BT_REMOVE_DEBUFF} o {B/BT_IMMUNE}."
@@ -35,7 +35,7 @@
     {
       "en": "{D/DETONATE} ignores damage reduction from killing the orbs.",
       "jp": "{D/DETONATE}はオーブを倒した際のダメージ軽減を無視する。",
-      "kr": "{D/DETONATE}는 오브를 처치할 때 피해 감소를 무시한다.",
+      "kr": "{D/DETONATE}은 오브를 처치할 때 피해 감소를 무시한다.",
       "zh": "{D/DETONATE}无视击杀宝珠时的伤害减免。",
       "fr": "{D/DETONATE} ignore la réduction de dégâts liée à la destruction des orbs.",
       "es": "{D/DETONATE} ignora la reducción de daño por matar a los orbes."

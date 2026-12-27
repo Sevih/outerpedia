@@ -11,7 +11,7 @@
     {
       "en": "This boss hits like a truck, so a mono {E/Earth} team is recommended.",
       "jp": "このボスの攻撃はトラックが突っ込んでくるような強烈さなので、{E/Earth}の単一属性チームを組むことをお勧めします。",
-      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Earth}으로만 구성된 팀을 구성하는 것이 좋습니다.",
+      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Earth}로만 구성된 팀을 구성하는 것이 좋습니다.",
       "zh": "这个首领的攻击力极强，因此建议组建纯{E/Earth}队伍。",
       "fr": "Ce boss frappe très fort, c'est pourquoi il est recommandé d'opter pour une équipe mono-{E/Earth}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda un equipo compuesto exclusivamente por personajes de {E/Earth}."
@@ -58,7 +58,7 @@
       "reason": {
         "en": "Her {SK/Resonance Hanbyul Lee|S3} applies {D/BT_STEAL_BUFF} to the enemy with the highest Attack and inflicts {D/BT_SEALED} on all enemies, and her Dual Attacks also apply {D/BT_STEAL_BUFF}.",
         "jp": "彼女の{SK/Resonance Hanbyul Lee|S3}は、攻撃力が最も高い敵に{D/BT_STEAL_BUFF}を行い、敵全体に{D/BT_SEALED}を付与する。さらに連携でも{D/BT_STEAL_BUFF}を行う。",
-        "kr": "그녀의 {SK/Resonance Hanbyul Lee|S3}는 공격력이 가장 높은 적에게 {D/BT_STEAL_BUFF}를 적용하고 모든 적에게 {D/BT_SEALED}를 부여하며, 그녀의 협공도 {D/BT_STEAL_BUFF}를 적용합니다.",
+        "kr": "그녀의 {SK/Resonance Hanbyul Lee|S3}은 공격력이 가장 높은 적에게 {D/BT_STEAL_BUFF}을 적용하고 모든 적에게 {D/BT_SEALED}를 부여하며, 그녀의 협공도 {D/BT_STEAL_BUFF}을 적용합니다.",
         "zh": "她的{SK/Resonance Hanbyul Lee|S3}会对攻击力最高的敌人施加{D/BT_STEAL_BUFF}，并对所有敌人施加{D/BT_SEALED}；她的夹攻也会施加{D/BT_STEAL_BUFF}。",
         "fr": "Sa {SK/Resonance Hanbyul Lee|S3} applique {D/BT_STEAL_BUFF} à l'ennemi ayant l'Attaque la plus élevée et inflige {D/BT_SEALED} à tous les ennemis ; ses ATQ doubles appliquent aussi {D/BT_STEAL_BUFF}.",
         "es": "Su {SK/Resonance Hanbyul Lee|S3} aplica {D/BT_STEAL_BUFF} al enemigo con mayor Ataque e inflige {D/BT_SEALED} a todos los enemigos, y sus Ataques Duales también aplican {D/BT_STEAL_BUFF}."

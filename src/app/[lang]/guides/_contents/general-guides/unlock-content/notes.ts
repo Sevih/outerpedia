@@ -280,7 +280,7 @@ export const ENTRIES: GuideEntry[] = [
     description: {
       en: 'Obtain {I-I/Hero Piece} to transcend heroes',
       jp: '{I-I/Hero Piece}を入手してヒーローを超越',
-      kr: '{I-I/Hero Piece}를 획득하여 영웅 초월',
+      kr: '{I-I/Hero Piece}을 획득하여 영웅 초월',
       zh: '获取{I-I/Hero Piece}来超越英雄',
       fr: 'Obtenez des {I-I/Hero Piece} pour transcender les Héros',
       es: 'Obtén {I-I/Hero Piece} para trascender héroes',

@@ -120,7 +120,7 @@
         {
           "en": "Can Self-Sustain with {SK/Rhona|S2}. \n",
           "jp": "{SK/Rhona|S2}で自立可能。",
-          "kr": "{SK/Rhona|S2}으로도 자립할 수 있다.",
+          "kr": "{SK/Rhona|S2}로도 자립할 수 있다.",
           "zh": "{SK/Rhona|S2}即可实现自给自足。",
           "fr": "Peut s'autofinancer avec {SK/Rhona|S2}.",
           "es": "Puede ser autosuficiente con un{SK/Rhona|S2}."
@@ -359,7 +359,7 @@
         {
           "en": "grants the team a {B/BT_CONTINU_HEAL} with her {SK/Claire|S2} and a team-wide {B/BT_BARRIER} with her {SK/Claire|S3}",
           "jp": "{SK/Claire|S2}でチームに{B/BT_CONTINU_HEAL}を、{SK/Claire|S3}でチーム全体に{B/BT_BARRIER}を付与する",
-          "kr": "{SK/Claire|S2}로 팀에 {B/BT_CONTINU_HEAL}을, {SK/Claire|S3}으로 팀 전체에 {B/BT_BARRIER}를 부여함",
+          "kr": "{SK/Claire|S2}로 팀에 {B/BT_CONTINU_HEAL}을, {SK/Claire|S3}로 팀 전체에 {B/BT_BARRIER}를 부여함",
           "zh": "通过{SK/Claire|S2}为队伍提供{B/BT_CONTINU_HEAL}，并通过{SK/Claire|S3}为全队提供{B/BT_BARRIER}",
           "fr": "accorde à l'équipe un {B/BT_CONTINU_HEAL} avec sa {SK/Claire|S2} et un {B/BT_BARRIER} à toute l'équipe avec sa {SK/Claire|S3}",
           "es": "otorga al equipo un {B/BT_CONTINU_HEAL} con su {SK/Claire|S2} y un {B/BT_BARRIER} para todo el equipo con su {SK/Claire|S3}"
@@ -385,7 +385,7 @@
         {
           "en": "has a highly unusual stat requirement for a healer, needing heavy investment in {S/ATK} and {S/CHC} to maximize her barrier and trigger her {EE/Claire}",
           "jp": "回復型としては非常に珍しいステータス要求を持ち、シールドを最大化し{EE/Claire}を発動させるには{S/ATK}と{S/CHC}への大規模な投資が必要",
-          "kr": "회복형치고는 매우 이례적인 스탯 요구치를 가지며, 실드를 극대화하고 {EE/Claire}를 발동시키려면 {S/ATK}와 {S/CHC}에 대한 대규모 투자가 필요함",
+          "kr": "회복형치고는 매우 이례적인 스탯 요구치를 가지며, 실드를 극대화하고 {EE/Claire}를 발동시키려면 {S/ATK}과 {S/CHC}에 대한 대규모 투자가 필요함",
           "zh": "作为恢复型角色却有着极不寻常的属性需求，需要在{S/ATK}与{S/CHC}上大量投资才能最大化护盾并触发{EE/Claire}",
           "fr": "possède des besoins en stats très inhabituels pour une soigneuse, nécessitant un lourd investissement en {S/ATK} et {S/CHC} pour maximiser son bouclier et déclencher son {EE/Claire}",
           "es": "tiene un requisito de estadísticas muy inusual para una sanadora, necesitando una fuerte inversión en {S/ATK} y {S/CHC} para maximizar su barrera y activar su {EE/Claire}"
@@ -499,7 +499,7 @@
         {
           "en": "provides consistent {D/BT_SEALED} to prevent enemies from regaining buffs",
           "jp": "{D/BT_SEALED}を安定して付与し敵のバフ再取得を阻止",
-          "kr": "{D/BT_SEALED}을 안정적으로 부여하여 적의 버프 재획득 방지",
+          "kr": "{D/BT_SEALED}를 안정적으로 부여하여 적의 버프 재획득 방지",
           "zh": "稳定施加{D/BT_SEALED}以阻止敌人重新获得增益",
           "fr": "applique régulièrement {D/BT_SEALED} pour empêcher les ennemis de regagner des buffs",
           "es": "proporciona {D/BT_SEALED} constante para evitar que los enemigos recuperen bonos"
@@ -523,7 +523,7 @@
         {
           "en": "can boost own priority with {SK/Alice|S2}, Providing a smooth transition to {SK/Alice|S3}",
           "jp": "{SK/Alice|S2}で自身の行動ゲージを上げ、{SK/Alice|S3}へスムーズに繋げる",
-          "kr": "{SK/Alice|S2}로 자신의 행동 게이지를 올려 {SK/Alice|S3}로 자연스럽게 연계",
+          "kr": "{SK/Alice|S2}으로 자신의 행동 게이지를 올려 {SK/Alice|S3}로 자연스럽게 연계",
           "zh": "可通过{SK/Alice|S2}提升自身行动值，顺利衔接{SK/Alice|S3}",
           "fr": "peut augmenter sa propre priorité avec {SK/Alice|S2}, assurant une transition fluide vers {SK/Alice|S3}",
           "es": "puede aumentar su propia prioridad con {SK/Alice|S2}, proporcionando una transición fluida a {SK/Alice|S3}"
@@ -531,7 +531,7 @@
         {
           "en": "can boost {E/Earth} allies outgoing damage with {D/EXECUTION_TIME}",
           "jp": "{D/EXECUTION_TIME}で{E/Earth}属性味方の与ダメージを増加",
-          "kr": "{D/EXECUTION_TIME}로 {E/Earth} 속성 아군의 피해량 증가",
+          "kr": "{D/EXECUTION_TIME}으로 {E/Earth} 속성 아군의 피해량 증가",
           "zh": "通过{D/EXECUTION_TIME}提升{E/Earth}属性队友的输出伤害",
           "fr": "peut augmenter les dégâts infligés des alliés {E/Earth} avec {D/EXECUTION_TIME}",
           "es": "puede aumentar el daño saliente de los aliados de {E/Earth} con {D/EXECUTION_TIME}"
@@ -573,7 +573,7 @@
         {
           "en": "doesn't block reaction skills such as {B/BT_STAT|ST_COUNTER_RATE} or {B/BT_REVENGE} from triggering",
           "jp": "{B/BT_STAT|ST_COUNTER_RATE}や{B/BT_REVENGE}などの反撃スキルを封じない",
-          "kr": "{B/BT_STAT|ST_COUNTER_RATE}나 {B/BT_REVENGE} 등의 반응 스킬 발동을 차단하지 않음",
+          "kr": "{B/BT_STAT|ST_COUNTER_RATE}이나 {B/BT_REVENGE} 등의 반응 스킬 발동을 차단하지 않음",
           "zh": "无法阻止{B/BT_STAT|ST_COUNTER_RATE}或{B/BT_REVENGE}等反应技能触发",
           "fr": "ne bloque pas le déclenchement des compétences de réaction telles que {B/BT_STAT|ST_COUNTER_RATE} ou {B/BT_REVENGE}",
           "es": "no bloquea que se activen skills de reacción como {B/BT_STAT|ST_COUNTER_RATE} o {B/BT_REVENGE}"
@@ -603,7 +603,7 @@
         {
           "en": "{SK/Hanbyul Lee|S1} allows her to push team priority combined with {SK/Hanbyul Lee|S2} or {B/BT_STAT|ST_COUNTER_RATE}, which can continuously trigger priority pushes",
           "jp": "{SK/Hanbyul Lee|S1}で{SK/Hanbyul Lee|S2}や{B/BT_STAT|ST_COUNTER_RATE}と組み合わせてチームの行動ゲージを継続的に押し上げ可能",
-          "kr": "{SK/Hanbyul Lee|S1}로 {SK/Hanbyul Lee|S2}나 {B/BT_STAT|ST_COUNTER_RATE}와 조합하여 팀 행동 게이지를 지속적으로 밀어올릴 수 있음",
+          "kr": "{SK/Hanbyul Lee|S1}로 {SK/Hanbyul Lee|S2}나 {B/BT_STAT|ST_COUNTER_RATE}과 조합하여 팀 행동 게이지를 지속적으로 밀어올릴 수 있음",
           "zh": "{SK/Hanbyul Lee|S1}配合{SK/Hanbyul Lee|S2}或{B/BT_STAT|ST_COUNTER_RATE}可持续推进团队行动值",
           "fr": "{SK/Hanbyul Lee|S1} lui permet de pousser la priorité de l'équipe en combinaison avec {SK/Hanbyul Lee|S2} ou {B/BT_STAT|ST_COUNTER_RATE}, ce qui peut déclencher des poussées de priorité en continu",
           "es": "{SK/Hanbyul Lee|S1} le permite impulsar la prioridad del equipo combinado con {SK/Hanbyul Lee|S2} o {B/BT_STAT|ST_COUNTER_RATE}, que puede activar impulsos de prioridad de forma continua"
@@ -621,7 +621,7 @@
         {
           "en": "can struggle against enemies that strip buffs or inflict {D/BT_SEALED}",
           "jp": "バフ解除や{D/BT_SEALED}を付与する敵に苦戦する可能性がある",
-          "kr": "버프 해제나 {D/BT_SEALED}을 부여하는 적에게 약할 수 있음",
+          "kr": "버프 해제나 {D/BT_SEALED}를 부여하는 적에게 약할 수 있음",
           "zh": "面对剥离增益或施加{D/BT_SEALED}的敌人可能力不从心",
           "fr": "peut avoir du mal contre les ennemis qui retirent les buffs ou infligent {D/BT_SEALED}",
           "es": "puede tener dificultades contra enemigos que eliminan bonos o infligen {D/BT_SEALED}"
@@ -629,7 +629,7 @@
         {
           "en": "{SK/Hanbyul Lee|S3} has only 80% chance to land taunt at max level",
           "jp": "{SK/Hanbyul Lee|S3}は最大レベルでも挑発の命中率が80%のみ",
-          "kr": "{SK/Hanbyul Lee|S3}는 최대 레벨에서도 도발 적중률이 80%에 불과",
+          "kr": "{SK/Hanbyul Lee|S3}은 최대 레벨에서도 도발 적중률이 80%에 불과",
           "zh": "{SK/Hanbyul Lee|S3}满级时挑衅命中率仅为80%",
           "fr": "{SK/Hanbyul Lee|S3} n'a que 80 % de chances d'appliquer la provocation au niveau maximum",
           "es": "{SK/Hanbyul Lee|S3} solo tiene un 80% de probabilidad de acertar la provocación al nivel máximo"
@@ -859,7 +859,7 @@
         {
           "en": "excellent buffer who provides team-wide {B/BT_STAT|ST_ATK} and {B/BT_STAT|ST_SPEED} buffs",
           "jp": "チーム全体に{B/BT_STAT|ST_ATK}と{B/BT_STAT|ST_SPEED}バフを付与する優秀なバッファー",
-          "kr": "팀 전체에 {B/BT_STAT|ST_ATK}과 {B/BT_STAT|ST_SPEED} 버프를 제공하는 우수한 버퍼",
+          "kr": "팀 전체에 {B/BT_STAT|ST_ATK}와 {B/BT_STAT|ST_SPEED} 버프를 제공하는 우수한 버퍼",
           "zh": "优秀的辅助，为全队提供{B/BT_STAT|ST_ATK}和{B/BT_STAT|ST_SPEED}增益",
           "fr": "excellente buffeuse qui fournit des buffs {B/BT_STAT|ST_ATK} et {B/BT_STAT|ST_SPEED} à toute l'équipe",
           "es": "excelente buffer que proporciona bonos de {B/BT_STAT|ST_ATK} y {B/BT_STAT|ST_SPEED} para todo el equipo"
@@ -1010,7 +1010,7 @@
         {
           "en": "provides excellent self-sustain with her S1, which recovers her {S/HP} proportional to the damage dealt",
           "jp": "与えたダメージに比例して{S/HP}を回復するS1により、優れた自己回復力を発揮する",
-          "kr": "입힌 피해에 비례하여 {S/HP}를 회복하는 S1로 뛰어난 자가 생존력을 제공함",
+          "kr": "입힌 피해에 비례하여 {S/HP}을 회복하는 S1로 뛰어난 자가 생존력을 제공함",
           "zh": "凭借S1提供出色的自我续航，该技能会按造成的伤害比例回复其{S/HP}",
           "fr": "offre une excellente autosuffisance avec sa S1, qui restaure ses {S/HP} proportionnellement aux dégâts infligés",
           "es": "proporciona un excelente autosostenimiento con su S1, que recupera su {S/HP} de forma proporcional al daño infligido"
@@ -1018,7 +1018,7 @@
         {
           "en": "{EE/Fenrir} perfectly complements her bruiser playstyle by increasing her {B/BT_STAT|ST_SPEED} as her {S/HP} decreases, and at Level 10, additionally boosts her {S/ATK} at low health",
           "jp": "{EE/Fenrir}は{S/HP}が減少するにつれて{B/BT_STAT|ST_SPEED}を上昇させ、レベル10では低HP時にさらに{S/ATK}を上昇させることで、彼女のブルーザーとしての立ち回りを完璧に補完する",
-          "kr": "{EE/Fenrir}는 {S/HP}가 감소할수록 {B/BT_STAT|ST_SPEED}를 증가시키고, 10레벨에서는 낮은 체력일 때 추가로 {S/ATK}를 높여주어 그녀의 브루저 플레이스타일을 완벽하게 보완함",
+          "kr": "{EE/Fenrir}는 {S/HP}이 감소할수록 {B/BT_STAT|ST_SPEED}를 증가시키고, 10레벨에서는 낮은 체력일 때 추가로 {S/ATK}을 높여주어 그녀의 브루저 플레이스타일을 완벽하게 보완함",
           "zh": "{EE/Fenrir}会随着其{S/HP}降低而提升{B/BT_STAT|ST_SPEED}，并在10级时于低生命值下额外提升其{S/ATK}，完美契合她的决斗家打法",
           "fr": "{EE/Fenrir} complète parfaitement son style de jeu de bruiser en augmentant sa {B/BT_STAT|ST_SPEED} à mesure que ses {S/HP} diminuent, et au niveau 10, augmente en plus son {S/ATK} à faible santé",
           "es": "{EE/Fenrir} complementa perfectamente su estilo de juego de bruiser al aumentar su {B/BT_STAT|ST_SPEED} a medida que disminuye su {S/HP}, y en el Nivel 10, además potencia su {S/ATK} con poca vida"
@@ -1191,7 +1191,7 @@
         {
           "en": "{D/BT_STEAL_BUFF} is not considered {D/BT_REMOVE_BUFF}",
           "jp": "{D/BT_STEAL_BUFF}は{D/BT_REMOVE_BUFF}とみなされない",
-          "kr": "{D/BT_STEAL_BUFF}는 {D/BT_REMOVE_BUFF}로 간주되지 않음",
+          "kr": "{D/BT_STEAL_BUFF}은 {D/BT_REMOVE_BUFF}로 간주되지 않음",
           "zh": "{D/BT_STEAL_BUFF}不被视为{D/BT_REMOVE_BUFF}",
           "fr": "{D/BT_STEAL_BUFF} n'est pas considéré comme {D/BT_REMOVE_BUFF}",
           "es": "{D/BT_STEAL_BUFF} no se considera {D/BT_REMOVE_BUFF}"
@@ -1464,7 +1464,7 @@
         {
           "en": "{SK/Guizam|S3} suffers from a risky kit design, as he requires having low {S/HP} to maximize his {B/BT_STAT|ST_ATK} scaling damage",
           "jp": "{SK/Guizam|S3}は{B/BT_STAT|ST_ATK}依存のダメージを最大化するために低{S/HP}を必要とする、リスクの高いキット設計になっている",
-          "kr": "{SK/Guizam|S3}은 {B/BT_STAT|ST_ATK} 비례 피해를 극대화하려면 낮은 {S/HP}를 요구하는 위험한 스킬 설계를 지님",
+          "kr": "{SK/Guizam|S3}는 {B/BT_STAT|ST_ATK} 비례 피해를 극대화하려면 낮은 {S/HP}을 요구하는 위험한 스킬 설계를 지님",
           "zh": "{SK/Guizam|S3}的技能设计存在风险，因为他需要保持低{S/HP}才能最大化其{B/BT_STAT|ST_ATK}加成的伤害",
           "fr": "{SK/Guizam|S3} souffre d'une conception de kit risquée, car il doit avoir de faibles {S/HP} pour maximiser ses dégâts basés sur {B/BT_STAT|ST_ATK}",
           "es": "{SK/Guizam|S3} sufre de un diseño de kit arriesgado, ya que necesita tener {S/HP} bajo para maximizar su daño escalado de {B/BT_STAT|ST_ATK}"
@@ -1586,7 +1586,7 @@
         "reason": {
           "en": "{B/BT_CALL_BACKUP} and {B/BT_AP_CHARGE} to use her expensive Burst skills",
           "jp": "{B/BT_CALL_BACKUP}と{B/BT_AP_CHARGE}で高コストバーストスキルを使用",
-          "kr": "{B/BT_CALL_BACKUP}과 {B/BT_AP_CHARGE}로 고비용 버스트 스킬 사용",
+          "kr": "{B/BT_CALL_BACKUP}과 {B/BT_AP_CHARGE}으로 고비용 버스트 스킬 사용",
           "zh": "{B/BT_CALL_BACKUP}和{B/BT_AP_CHARGE}用于释放高消耗爆发技能",
           "es": "{B/BT_CALL_BACKUP} y {B/BT_AP_CHARGE} para usar sus costosos skills de Burst",
           "fr": "{B/BT_CALL_BACKUP} et {B/BT_AP_CHARGE} pour utiliser ses skills Burst coûteux"
@@ -1666,7 +1666,7 @@
         {
           "en": "{SK/Aer|S2} completely strips all enemy buffs via a {S/RES}-ignoring {D/BT_REMOVE_BUFF}",
           "jp": "{SK/Aer|S2}は{S/RES}を無視する{D/BT_REMOVE_BUFF}により、敵の全バフを完全に解除する",
-          "kr": "{SK/Aer|S2}는 {S/RES}를 무시하는 {D/BT_REMOVE_BUFF}로 적의 모든 버프를 완전히 제거함",
+          "kr": "{SK/Aer|S2}은 {S/RES}을 무시하는 {D/BT_REMOVE_BUFF}로 적의 모든 버프를 완전히 제거함",
           "zh": "{SK/Aer|S2}通过无视{S/RES}的{D/BT_REMOVE_BUFF}效果完全清除敌人所有增益",
           "fr": "{SK/Aer|S2} retire tous les buffs ennemis via un {D/BT_REMOVE_BUFF} ignorant la {S/RES}",
           "es": "{SK/Aer|S2} elimina por completo todos los buffs enemigos mediante un {D/BT_REMOVE_BUFF} que ignora {S/RES}"
@@ -1674,7 +1674,7 @@
         {
           "en": "Gains a 30% {B/BT_ACTION_GAUGE} when she uses {SK/Aer|S2} while possessing an {B/BT_STAT|ST_CRITICAL_RATE} buff, enabling excellent turn cycling",
           "jp": "{B/BT_STAT|ST_CRITICAL_RATE}バフを所持している状態で{SK/Aer|S2}を使用すると、30%の{B/BT_ACTION_GAUGE}を獲得し、優れたターン回転を可能にする",
-          "kr": "{B/BT_STAT|ST_CRITICAL_RATE} 버프를 보유한 상태로 {SK/Aer|S2}를 사용하면 30%의 {B/BT_ACTION_GAUGE}를 획득하여 뛰어난 턴 회전이 가능함",
+          "kr": "{B/BT_STAT|ST_CRITICAL_RATE} 버프를 보유한 상태로 {SK/Aer|S2}을 사용하면 30%의 {B/BT_ACTION_GAUGE}를 획득하여 뛰어난 턴 회전이 가능함",
           "zh": "持有{B/BT_STAT|ST_CRITICAL_RATE}增益时使用{SK/Aer|S2}可获得30%的{B/BT_ACTION_GAUGE}，实现出色的回合循环",
           "fr": "Gagne 30 % de {B/BT_ACTION_GAUGE} lorsqu'elle utilise {SK/Aer|S2} en possédant un buff {B/BT_STAT|ST_CRITICAL_RATE}, offrant une excellente rotation de tours",
           "es": "Obtiene un 30% de {B/BT_ACTION_GAUGE} cuando usa {SK/Aer|S2} mientras posee un buff de {B/BT_STAT|ST_CRITICAL_RATE}, permitiendo un excelente ciclo de turnos"
@@ -1815,7 +1815,7 @@
         {
           "en": "Greatly mitigates incoming damage by inflicting an {S/RES}-ignoring {D/BT_STAT|ST_CRITICAL_RATE} on all enemies",
           "jp": "全敵に{S/RES}を無視する{D/BT_STAT|ST_CRITICAL_RATE}を付与することで、被ダメージを大幅に軽減する",
-          "kr": "모든 적에게 {S/RES}를 무시하는 {D/BT_STAT|ST_CRITICAL_RATE}을 부여하여 받는 피해를 크게 경감시킴",
+          "kr": "모든 적에게 {S/RES}을 무시하는 {D/BT_STAT|ST_CRITICAL_RATE}를 부여하여 받는 피해를 크게 경감시킴",
           "zh": "通过对所有敌人施加无视{S/RES}的{D/BT_STAT|ST_CRITICAL_RATE}，大幅减轻受到的伤害",
           "fr": "Atténue fortement les dégâts entrants en infligeant un {D/BT_STAT|ST_CRITICAL_RATE} ignorant la {S/RES} à tous les ennemis",
           "es": "Mitiga en gran medida el daño recibido al infligir un {D/BT_STAT|ST_CRITICAL_RATE} que ignora {S/RES} a todos los enemigos"
@@ -2018,7 +2018,7 @@
         {
           "en": "{SK/Christina|S3} prevents enemies reaction skills and from re-applying buffs by inflicting {D/BT_SEALED}",
           "jp": "{SK/Christina|S3}は{D/BT_SEALED}を付与して敵の反撃スキルとバフ再付与を阻止",
-          "kr": "{SK/Christina|S3}는 {D/BT_SEALED}을 부여하여 적의 반응 스킬과 버프 재부여를 방지",
+          "kr": "{SK/Christina|S3}는 {D/BT_SEALED}를 부여하여 적의 반응 스킬과 버프 재부여를 방지",
           "zh": "{SK/Christina|S3}通过施加{D/BT_SEALED}阻止敌方反应技能和重新获得增益",
           "fr": "{SK/Christina|S3} empêche les compétences de réaction ennemies et la réapplication de buffs en infligeant {D/BT_SEALED}",
           "es": "{SK/Christina|S3} evita las skills de reacción de los enemigos y que vuelvan a aplicar bonos infligiendo {D/BT_SEALED}"
@@ -2044,7 +2044,7 @@
         {
           "en": "extremely niche usage, value drops significantly if the enemy team attacks directly without using non-attack skills or the enemy prevents/blocks {B/BT_AGILE_RESPONSE}",
           "jp": "非常にニッチな運用で、敵が非攻撃スキルを使わず直接攻撃する場合や{B/BT_AGILE_RESPONSE}を封じられると価値が大幅に低下",
-          "kr": "매우 한정적인 활용으로, 적이 비공격 스킬 없이 직접 공격하거나 {B/BT_AGILE_RESPONSE}를 차단하면 가치가 크게 하락",
+          "kr": "매우 한정적인 활용으로, 적이 비공격 스킬 없이 직접 공격하거나 {B/BT_AGILE_RESPONSE}을 차단하면 가치가 크게 하락",
           "zh": "使用场景极为小众，若敌方直接攻击不使用非攻击技能或阻止{B/BT_AGILE_RESPONSE}则价值大幅下降",
           "fr": "utilisation extrêmement niche, sa valeur chute fortement si l'équipe ennemie attaque directement sans utiliser de compétences sans attaque ou si l'ennemi empêche/bloque {B/BT_AGILE_RESPONSE}",
           "es": "uso extremadamente específico, su valor cae significativamente si el equipo enemigo ataca directamente sin usar skills que no son de ataque o si el enemigo previene/bloquea {B/BT_AGILE_RESPONSE}"
@@ -2143,7 +2143,7 @@
         {
           "en": "{SK/Demiurge Drakhan|S2} grants massive {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE}, and {B/BT_STAT|ST_DEF} to all allies",
           "jp": "{SK/Demiurge Drakhan|S2}で味方全体に大量の{B/BT_BARRIER}、{B/BT_STAT|ST_PIERCE_POWER_RATE}、{B/BT_STAT|ST_DEF}を付与",
-          "kr": "{SK/Demiurge Drakhan|S2}로 모든 아군에게 대량의 {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE}, {B/BT_STAT|ST_DEF} 부여",
+          "kr": "{SK/Demiurge Drakhan|S2}으로 모든 아군에게 대량의 {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE}, {B/BT_STAT|ST_DEF} 부여",
           "zh": "{SK/Demiurge Drakhan|S2}为全体队友提供大量{B/BT_BARRIER}、{B/BT_STAT|ST_PIERCE_POWER_RATE}和{B/BT_STAT|ST_DEF}",
           "fr": "{SK/Demiurge Drakhan|S2} accorde un énorme {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE} et {B/BT_STAT|ST_DEF} à tous les alliés",
           "es": "{SK/Demiurge Drakhan|S2} otorga un masivo {B/BT_BARRIER}, {B/BT_STAT|ST_PIERCE_POWER_RATE} y {B/BT_STAT|ST_DEF} a todos los aliados"
@@ -2175,7 +2175,7 @@
         {
           "en": "strong PvE presence with increased Weakness Gauge reduction on her {SK/Demiurge Drakhan|S1} and {SK/Demiurge Drakhan|Chain}",
           "jp": "{SK/Demiurge Drakhan|S1}と{SK/Demiurge Drakhan|Chain}で弱点ゲージ削りが増加し、PvEで強力",
-          "kr": "{SK/Demiurge Drakhan|S1}과 {SK/Demiurge Drakhan|Chain}의 약점 게이지 감소 증가로 강력한 PvE 성능",
+          "kr": "{SK/Demiurge Drakhan|S1}와 {SK/Demiurge Drakhan|Chain}의 약점 게이지 감소 증가로 강력한 PvE 성능",
           "zh": "{SK/Demiurge Drakhan|S1}和{SK/Demiurge Drakhan|Chain}的弱点槽削减量增加，PvE表现强力",
           "fr": "forte présence en PvE avec une réduction accrue de la jauge de faiblesse sur sa {SK/Demiurge Drakhan|S1} et son {SK/Demiurge Drakhan|Chain}",
           "es": "fuerte presencia en PvE con mayor reducción del Medidor de Debilidad en su {SK/Demiurge Drakhan|S1} y {SK/Demiurge Drakhan|Chain}"
@@ -2249,7 +2249,7 @@
         {
           "en": "prevents reaction skills like {B/BT_STAT|ST_COUNTER_RATE} or {B/BT_REVENGE} from triggering when using Saikashuu Gunnery",
           "jp": "最終砲撃使用時に{B/BT_STAT|ST_COUNTER_RATE}や{B/BT_REVENGE}などの反撃スキルを封じる",
-          "kr": "최종 포격 사용 시 {B/BT_STAT|ST_COUNTER_RATE}나 {B/BT_REVENGE} 등의 반응 스킬 발동을 방지",
+          "kr": "최종 포격 사용 시 {B/BT_STAT|ST_COUNTER_RATE}이나 {B/BT_REVENGE} 등의 반응 스킬 발동을 방지",
           "zh": "使用最终炮击时可阻止{B/BT_STAT|ST_COUNTER_RATE}或{B/BT_REVENGE}等反应技能触发",
           "fr": "empêche les compétences de réaction comme {B/BT_STAT|ST_COUNTER_RATE} ou {B/BT_REVENGE} de se déclencher lors de l'utilisation de Saikashuu Gunnery",
           "es": "evita que se activen skills de reacción como {B/BT_STAT|ST_COUNTER_RATE} o {B/BT_REVENGE} al usar Saikashuu Gunnery"
@@ -2390,7 +2390,7 @@
         "reason": {
           "en": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_ATK} {B/BT_ACTION_GAUGE} for {C/Mage}",
           "jp": "{C/Mage}に{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_ATK} {B/BT_ACTION_GAUGE}を付与",
-          "kr": "{C/Mage}를 위한 {B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_ATK} {B/BT_ACTION_GAUGE}",
+          "kr": "{C/Mage}을 위한 {B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_ATK} {B/BT_ACTION_GAUGE}",
           "zh": "为{C/Mage}提供{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_ATK} {B/BT_ACTION_GAUGE}",
           "es": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_ATK} {B/BT_ACTION_GAUGE} para {C/Mage}",
           "fr": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_ATK} {B/BT_ACTION_GAUGE} pour {C/Mage}"
@@ -2489,7 +2489,7 @@
         {
           "en": "powerful crowd control with {D/BT_FREEZE} and {D/BT_STAT|ST_SPEED} reduction",
           "jp": "{D/BT_FREEZE}と{D/BT_STAT|ST_SPEED}低下による強力な行動制限",
-          "kr": "{D/BT_FREEZE}와 {D/BT_STAT|ST_SPEED} 감소를 통한 강력한 행동 제한",
+          "kr": "{D/BT_FREEZE}과 {D/BT_STAT|ST_SPEED} 감소를 통한 강력한 행동 제한",
           "zh": "通过{D/BT_FREEZE}和{D/BT_STAT|ST_SPEED}降低进行强力控制",
           "fr": "puissant contrôle de foule avec {D/BT_FREEZE} et réduction de {D/BT_STAT|ST_SPEED}",
           "es": "control de multitudes poderoso con reducción de {D/BT_FREEZE} y {D/BT_STAT|ST_SPEED}"
@@ -2634,7 +2634,7 @@
         {
           "en": "Highly self-sufficient thanks to her {SK/Kanon|S2}, which triggers when an ally lands or takes a critical hit, attacking the enemy with the highest {S/ATK}, recovering her health, and pushing her {B/BT_ACTION_GAUGE} by 30%",
           "jp": "{SK/Kanon|S2}は味方が会心を出したり受けたりしたときに発動し、{S/ATK}が最も高い敵を攻撃しつつ自身を回復し、{B/BT_ACTION_GAUGE}を30%増加させるため、自己完結性が高い",
-          "kr": "{SK/Kanon|S2}는 아군이 치명타를 가하거나 받을 때 발동되어 {S/ATK}가 가장 높은 적을 공격하고 자신을 회복하며 {B/BT_ACTION_GAUGE}를 30% 증가시키므로 자급자족 능력이 매우 높음",
+          "kr": "{SK/Kanon|S2}는 아군이 치명타를 가하거나 받을 때 발동되어 {S/ATK}이 가장 높은 적을 공격하고 자신을 회복하며 {B/BT_ACTION_GAUGE}를 30% 증가시키므로 자급자족 능력이 매우 높음",
           "zh": "凭借{SK/Kanon|S2}（在友军造成或受到暴击时触发，攻击{S/ATK}最高的敌人、恢复自身生命并使{B/BT_ACTION_GAUGE}提升30%），自给能力极强",
           "fr": "Très autonome grâce à sa {SK/Kanon|S2}, qui se déclenche lorsqu'un allié inflige ou subit un coup critique, attaquant l'ennemi avec la plus haute {S/ATK}, récupérant des PV et poussant sa {B/BT_ACTION_GAUGE} de 30 %",
           "es": "Muy autosuficiente gracias a su {SK/Kanon|S2}, que se activa cuando un aliado da o recibe un golpe crítico, atacando al enemigo con mayor {S/ATK}, recuperando su vida y empujando su {B/BT_ACTION_GAUGE} en un 30%"
@@ -2658,7 +2658,7 @@
         {
           "en": "{SK/Kanon|S3} grants her a 3-turn {B/BT_STAT|ST_DEF} buff and, if it defeats an enemy, completely resets the cooldown of her {SK/Kanon|S2}",
           "jp": "{SK/Kanon|S3}は3ターンの{B/BT_STAT|ST_DEF}バフを付与し、敵を撃破した場合は{SK/Kanon|S2}のスキルターンを完全にリセットする",
-          "kr": "{SK/Kanon|S3}는 3턴 {B/BT_STAT|ST_DEF} 버프를 부여하며, 적을 처치한 경우 {SK/Kanon|S2}의 쿨타임을 완전히 초기화함",
+          "kr": "{SK/Kanon|S3}은 3턴 {B/BT_STAT|ST_DEF} 버프를 부여하며, 적을 처치한 경우 {SK/Kanon|S2}의 쿨타임을 완전히 초기화함",
           "zh": "{SK/Kanon|S3}赋予自身3回合的{B/BT_STAT|ST_DEF}增益，并在击败敌人时完全重置{SK/Kanon|S2}的冷却",
           "fr": "{SK/Kanon|S3} lui accorde un buff {B/BT_STAT|ST_DEF} de 3 tours et, si elle vainc un ennemi, réinitialise complètement le temps de recharge de sa {SK/Kanon|S2}",
           "es": "{SK/Kanon|S3} le otorga un buff de {B/BT_STAT|ST_DEF} de 3 turnos y, si derrota a un enemigo, reinicia por completo el cooldown de su {SK/Kanon|S2}"
@@ -2666,7 +2666,7 @@
         {
           "en": "{EE/Kanon} grants innate damage reduction whenever she possesses a {B/BT_STAT|ST_DEF} buff",
           "jp": "{EE/Kanon}は{B/BT_STAT|ST_DEF}バフを所持している間、固有のダメージ軽減を付与する",
-          "kr": "{EE/Kanon}은 {B/BT_STAT|ST_DEF} 버프를 보유하는 동안 고유한 피해 감소를 부여함",
+          "kr": "{EE/Kanon}는 {B/BT_STAT|ST_DEF} 버프를 보유하는 동안 고유한 피해 감소를 부여함",
           "zh": "{EE/Kanon}在她拥有{B/BT_STAT|ST_DEF}增益时提供内置的伤害减免",
           "fr": "{EE/Kanon} accorde une réduction de dégâts innée tant qu'elle possède un buff {B/BT_STAT|ST_DEF}",
           "es": "{EE/Kanon} otorga reducción de daño innata siempre que posea un buff de {B/BT_STAT|ST_DEF}"
@@ -2692,7 +2692,7 @@
         {
           "en": "Her {SK/Kanon|S2} trigger requires allies to score or take critical hits, meaning she relies on her team having high {S/CHC} or facing enemies with high critical rates to maximize her momentum",
           "jp": "{SK/Kanon|S2}の発動には味方が会心を出したり受けたりする必要があり、勢いを最大化するにはチームが高い{S/CHC}を持つか、会心率の高い敵と対峙する必要がある",
-          "kr": "{SK/Kanon|S2} 발동은 아군이 치명타를 가하거나 받아야 하므로, 기세를 극대화하려면 팀이 높은 {S/CHC}를 보유하거나 치명 확률이 높은 적과 맞서야 함",
+          "kr": "{SK/Kanon|S2} 발동은 아군이 치명타를 가하거나 받아야 하므로, 기세를 극대화하려면 팀이 높은 {S/CHC}을 보유하거나 치명 확률이 높은 적과 맞서야 함",
           "zh": "{SK/Kanon|S2}的触发需要友军造成或受到暴击，因此需要队伍拥有较高的{S/CHC}或面对暴击率高的敌人才能最大化其连携",
           "fr": "Le déclenchement de sa {SK/Kanon|S2} exige que les alliés infligent ou subissent des coups critiques, elle dépend donc d'une équipe avec un {S/CHC} élevé ou d'ennemis à fort taux de coup critique pour maximiser son rythme",
           "es": "Su activación de {SK/Kanon|S2} requiere que los aliados anoten o reciban golpes críticos, lo que significa que depende de que su equipo tenga alta {S/CHC} o de enfrentarse a enemigos con altas tasas críticas para maximizar su impulso"
@@ -2743,7 +2743,7 @@
         {
           "en": "{SK/Vlada|S3} resets every time an enemy unit dies, perfect for wave clearing",
           "jp": "{SK/Vlada|S3}は敵が倒れるたびにリセットされ、ウェーブ殲滅に最適",
-          "kr": "{SK/Vlada|S3}는 적이 죽을 때마다 초기화되어 웨이브 클리어에 최적",
+          "kr": "{SK/Vlada|S3}은 적이 죽을 때마다 초기화되어 웨이브 클리어에 최적",
           "zh": "{SK/Vlada|S3}在敌方死亡时重置，非常适合清波",
           "fr": "{SK/Vlada|S3} se réinitialise à chaque mort d'une unité ennemie, parfait pour nettoyer les vagues",
           "es": "{SK/Vlada|S3} se reinicia cada vez que muere una unidad enemiga, perfecto para limpiar oleadas"
@@ -2751,7 +2751,7 @@
         {
           "en": "{SK/Vlada|S2} detonates {D/BT_DOT_BURN} with increase damage(50%), 20% more if the enemy unit is {E/Earth}",
           "jp": "{SK/Vlada|S2}は{D/BT_DOT_BURN}を起爆しダメージ50%増加、{E/Earth}属性の敵にはさらに20%増加",
-          "kr": "{SK/Vlada|S2}는 {D/BT_DOT_BURN}을 폭발시켜 피해 50% 증가, 적이 {E/Earth} 속성이면 20% 추가",
+          "kr": "{SK/Vlada|S2}은 {D/BT_DOT_BURN}을 폭발시켜 피해 50% 증가, 적이 {E/Earth} 속성이면 20% 추가",
           "zh": "{SK/Vlada|S2}引爆{D/BT_DOT_BURN}并增加50%伤害，对{E/Earth}属性敌人额外增加20%",
           "fr": "{SK/Vlada|S2} fait exploser {D/BT_DOT_BURN} avec des dégâts accrus (50 %), 20 % de plus si l'unité ennemie est de l'élément {E/Earth}",
           "es": "{SK/Vlada|S2} detona {D/BT_DOT_BURN} con daño aumentado (50%), 20% más si la unidad enemiga es de {E/Earth}"
@@ -2919,7 +2919,7 @@
         {
           "en": "Consistently triggers Dual Attacks from the ally with the highest {S/ATK} using {SK/Bryn|S1}, provided she is protected by a {B/BT_BARRIER}",
           "jp": "{B/BT_BARRIER}で保護されている限り、{SK/Bryn|S1}により{S/ATK}が最も高い味方による連携を安定して発動させる",
-          "kr": "{B/BT_BARRIER}로 보호받고 있는 한, {SK/Bryn|S1}로 {S/ATK}가 가장 높은 아군의 협공을 꾸준히 발동시킴",
+          "kr": "{B/BT_BARRIER}로 보호받고 있는 한, {SK/Bryn|S1}으로 {S/ATK}이 가장 높은 아군의 협공을 꾸준히 발동시킴",
           "zh": "在拥有{B/BT_BARRIER}保护的情况下，使用{SK/Bryn|S1}可稳定触发{S/ATK}最高的友军发动夹攻",
           "fr": "Déclenche régulièrement des Dual Attacks de l'allié avec la plus haute {S/ATK} grâce à {SK/Bryn|S1}, à condition d'être protégée par un {B/BT_BARRIER}",
           "es": "Activa consistentemente Ataques Duales desde el aliado con mayor {S/ATK} usando {SK/Bryn|S1}, siempre que esté protegida por un {B/BT_BARRIER}"
@@ -2927,7 +2927,7 @@
         {
           "en": "{SK/Bryn|S3} is a powerful AoE attack that never misses, ignores {S/RES} to apply a {D/BT_REMOVE_BUFF} effect (stripping 2 buffs), and ignores 30% of enemy {S/DEF}",
           "jp": "{SK/Bryn|S3}は必中の強力な全体攻撃で、{S/RES}を無視して{D/BT_REMOVE_BUFF}効果（バフ2つを解除）を付与し、敵の{S/DEF}を30%無視する",
-          "kr": "{SK/Bryn|S3}는 절대 빗나가지 않는 강력한 광역 공격으로, {S/RES}를 무시하고 {D/BT_REMOVE_BUFF} 효과(버프 2개 제거)를 부여하며 적의 {S/DEF}를 30% 무시함",
+          "kr": "{SK/Bryn|S3}는 절대 빗나가지 않는 강력한 광역 공격으로, {S/RES}을 무시하고 {D/BT_REMOVE_BUFF} 효과(버프 2개 제거)를 부여하며 적의 {S/DEF}을 30% 무시함",
           "zh": "{SK/Bryn|S3}是必中的强力范围攻击，无视{S/RES}施加{D/BT_REMOVE_BUFF}效果（解除2个增益），并无视敌方30%的{S/DEF}",
           "fr": "{SK/Bryn|S3} est une puissante attaque de zone qui ne rate jamais, ignore la {S/RES} pour appliquer un effet {D/BT_REMOVE_BUFF} (retirant 2 buffs) et ignore 30 % de la {S/DEF} ennemie",
           "es": "{SK/Bryn|S3} es un poderoso ataque en área que nunca falla, ignora {S/RES} para aplicar un efecto de {D/BT_REMOVE_BUFF} (eliminando 2 bonos) e ignora el 30% de la {S/DEF} enemiga"
@@ -3201,7 +3201,7 @@
         "reason": {
           "en": "Buffs and {B/BT_CALL_BACKUP}, Roxie wants a {C/Ranger} in the team to trigger her Skill 2",
           "jp": "バフと{B/BT_CALL_BACKUP}、Roxieはスキル2発動のためにチームに{C/Ranger}が必要",
-          "kr": "버프와 {B/BT_CALL_BACKUP}, Roxie는 스킬 2 발동을 위해 팀에 {C/Ranger}가 필요함",
+          "kr": "버프와 {B/BT_CALL_BACKUP}, Roxie는 스킬 2 발동을 위해 팀에 {C/Ranger}이 필요함",
           "zh": "增益和{B/BT_CALL_BACKUP}, Roxie需要队伍中有{C/Ranger}来触发技能2",
           "es": "Buffs y {B/BT_CALL_BACKUP}, Roxie necesita un {C/Ranger} en el equipo para activar su Skill 2",
           "fr": "Buffs et {B/BT_CALL_BACKUP}, Roxie veut un(e) {C/Ranger} dans l'équipe pour déclencher son Skill 2"
@@ -3235,7 +3235,7 @@
         {
           "en": "supports the team with {B/BT_RESURRECTION} {B/BT_AGILE_RESPONSE} {B/BT_IMMUNE} {B/BT_AP_CHARGE}",
           "jp": "{B/BT_RESURRECTION} {B/BT_AGILE_RESPONSE} {B/BT_IMMUNE} {B/BT_AP_CHARGE}でチームを支援",
-          "kr": "{B/BT_RESURRECTION} {B/BT_AGILE_RESPONSE} {B/BT_IMMUNE} {B/BT_AP_CHARGE}로 팀 지원",
+          "kr": "{B/BT_RESURRECTION} {B/BT_AGILE_RESPONSE} {B/BT_IMMUNE} {B/BT_AP_CHARGE}으로 팀 지원",
           "zh": "通过{B/BT_RESURRECTION} {B/BT_AGILE_RESPONSE} {B/BT_IMMUNE} {B/BT_AP_CHARGE}支援团队",
           "fr": "soutient l'équipe avec {B/BT_RESURRECTION} {B/BT_AGILE_RESPONSE} {B/BT_IMMUNE} {B/BT_AP_CHARGE}",
           "es": "apoya al equipo con {B/BT_RESURRECTION} {B/BT_AGILE_RESPONSE} {B/BT_IMMUNE} {B/BT_AP_CHARGE}"
@@ -3245,7 +3245,7 @@
         {
           "en": "has no way to cleanse debuffs outside preventing them with {B/BT_IMMUNE}",
           "jp": "{B/BT_IMMUNE}での予防以外にデバフ解除手段がない",
-          "kr": "{B/BT_IMMUNE}로 예방하는 것 외에 디버프 해제 수단이 없음",
+          "kr": "{B/BT_IMMUNE}으로 예방하는 것 외에 디버프 해제 수단이 없음",
           "zh": "除了通过{B/BT_IMMUNE}预防外，没有解除减益的手段",
           "fr": "n'a aucun moyen de dissiper les débuffs en dehors de les prévenir avec {B/BT_IMMUNE}",
           "es": "no tiene forma de eliminar debuffs más allá de prevenirlos con {B/BT_IMMUNE}"
@@ -3290,7 +3290,7 @@
         {
           "en": "supports the team with {B/BT_INVINCIBLE} {B/BT_AGILE_RESPONSE} {B/BT_REVIVAL} {B/BT_AP_CHARGE}",
           "jp": "{B/BT_INVINCIBLE} {B/BT_AGILE_RESPONSE} {B/BT_REVIVAL} {B/BT_AP_CHARGE}でチームを支援",
-          "kr": "{B/BT_INVINCIBLE} {B/BT_AGILE_RESPONSE} {B/BT_REVIVAL} {B/BT_AP_CHARGE}로 팀 지원",
+          "kr": "{B/BT_INVINCIBLE} {B/BT_AGILE_RESPONSE} {B/BT_REVIVAL} {B/BT_AP_CHARGE}으로 팀 지원",
           "zh": "通过{B/BT_INVINCIBLE} {B/BT_AGILE_RESPONSE} {B/BT_REVIVAL} {B/BT_AP_CHARGE}支援团队",
           "fr": "soutient l'équipe avec {B/BT_INVINCIBLE} {B/BT_AGILE_RESPONSE} {B/BT_REVIVAL} {B/BT_AP_CHARGE}",
           "es": "apoya al equipo con {B/BT_INVINCIBLE} {B/BT_AGILE_RESPONSE} {B/BT_REVIVAL} {B/BT_AP_CHARGE}"
@@ -3484,7 +3484,7 @@
         {
           "en": "{SK/Hilde|S2} disrupts enemy momentum with reaction skills that can inflict {D/BT_STONE} when hit",
           "jp": "{SK/Hilde|S2}は被弾時に{D/BT_STONE}を付与する反撃スキルで敵の勢いを妨害",
-          "kr": "{SK/Hilde|S2}는 피격 시 {D/BT_STONE}을 부여하는 반응 스킬로 적의 기세를 방해",
+          "kr": "{SK/Hilde|S2}는 피격 시 {D/BT_STONE}를 부여하는 반응 스킬로 적의 기세를 방해",
           "zh": "{SK/Hilde|S2}通过受击时施加{D/BT_STONE}的反应技能打断敌方节奏",
           "fr": "{SK/Hilde|S2} perturbe le rythme ennemi avec des compétences de réaction pouvant infliger {D/BT_STONE} lorsqu'elle est touchée",
           "es": "{SK/Hilde|S2} interrumpe el impulso enemigo con skills de reacción que pueden infligir {D/BT_STONE} al ser golpeado"
@@ -3510,7 +3510,7 @@
         {
           "en": "vulnerable to {D/BT_SEALED} or Fixed Damage which bypasses her mitigation",
           "jp": "{D/BT_SEALED}やダメージ軽減を貫通する固定ダメージに弱い",
-          "kr": "{D/BT_SEALED}이나 피해 감소를 무시하는 고정 피해에 취약",
+          "kr": "{D/BT_SEALED}나 피해 감소를 무시하는 고정 피해에 취약",
           "zh": "对{D/BT_SEALED}或绕过她减伤的固定伤害较为脆弱",
           "fr": "vulnérable à {D/BT_SEALED} ou aux dégâts fixes qui contournent sa mitigation",
           "es": "vulnerable a {D/BT_SEALED} o Daño Fijo que evita su mitigación"
@@ -3518,7 +3518,7 @@
         {
           "en": "{SK/Hilde|S1} primarily effective in PvP, less efficient for general PvE progression due to bosses/Enemies always have a higher HP",
           "jp": "{SK/Hilde|S1}は主にPvPで有効で、ボス/敵のHPが常に高いため一般的なPvE攻略では効率が低い",
-          "kr": "{SK/Hilde|S1}은 주로 PvP에서 효과적이며, 보스/적의 HP가 항상 높아 일반 PvE 진행에서는 효율이 낮음",
+          "kr": "{SK/Hilde|S1}는 주로 PvP에서 효과적이며, 보스/적의 HP가 항상 높아 일반 PvE 진행에서는 효율이 낮음",
           "zh": "{SK/Hilde|S1}主要在PvP中有效，由于首领/敌人总是拥有更高HP，在一般PvE进度中效率较低",
           "fr": "{SK/Hilde|S1} est surtout efficace en PvP, moins rentable pour la progression PvE générale car les boss/ennemis ont toujours plus de PV",
           "es": "{SK/Hilde|S1} principalmente efectivo en PvP, menos eficiente para el progreso general en PvE debido a que los jefes/enemigos siempre tienen más HP"
@@ -3772,7 +3772,7 @@
         {
           "en": "her {SK/Ember|S3} is a safe AoE initiation tool that grants {B/RADIANT_WILL}, applies {D/BT_DOT_BURN}, and safely bypasses enemy reaction mechanics like counterattacks or agile responses",
           "jp": "{SK/Ember|S3}は{B/RADIANT_WILL}を付与し{D/BT_DOT_BURN}を適用する安全な範囲開始手段で、反撃や迅速対応などの敵の反応系メカニクスを安全に回避する",
-          "kr": "{SK/Ember|S3}은 {B/RADIANT_WILL}을 부여하고 {D/BT_DOT_BURN}을 적용하는 안전한 광역 시작 수단으로, 반격이나 신속 대응 같은 적의 반응 메커니즘을 안전하게 우회함",
+          "kr": "{SK/Ember|S3}은 {B/RADIANT_WILL}를 부여하고 {D/BT_DOT_BURN}을 적용하는 안전한 광역 시작 수단으로, 반격이나 신속 대응 같은 적의 반응 메커니즘을 안전하게 우회함",
           "zh": "{SK/Ember|S3}是一项安全的范围起手技能，可赋予{B/RADIANT_WILL}、施加{D/BT_DOT_BURN}，并安全规避反击或迅速应对等敌方反应机制",
           "fr": "sa {SK/Ember|S3} est un outil d'engagement de zone sans risque qui accorde {B/RADIANT_WILL}, applique {D/BT_DOT_BURN} et contourne en toute sécurité les mécaniques de réaction ennemies comme les contre-attaques ou les ripostes agiles",
           "es": "su {SK/Ember|S3} es una herramienta de iniciación AoE segura que otorga {B/RADIANT_WILL}, aplica {D/BT_DOT_BURN}, y evita de forma segura mecánicas de reacción enemigas como contraataques o respuestas ágiles"
@@ -3790,7 +3790,7 @@
         {
           "en": "her entire kit revolves around applying and amplifying {D/BT_DOT_BURN}, making her completely ineffective against enemies with high {S/RES} or team-wide {B/BT_IMMUNE}",
           "jp": "彼女のキット全体が{D/BT_DOT_BURN}の付与と増幅を中心に構成されているため、高い{S/RES}を持つ敵やチーム全体の{B/BT_IMMUNE}に対しては全く効果がない",
-          "kr": "그녀의 전체 스킬셋이 {D/BT_DOT_BURN}의 부여와 증폭을 중심으로 구성되어 있어, 높은 {S/RES}를 가진 적이나 팀 전체 {B/BT_IMMUNE}에 대해서는 전혀 효과가 없음",
+          "kr": "그녀의 전체 스킬셋이 {D/BT_DOT_BURN}의 부여와 증폭을 중심으로 구성되어 있어, 높은 {S/RES}을 가진 적이나 팀 전체 {B/BT_IMMUNE}에 대해서는 전혀 효과가 없음",
           "zh": "她的整套技能都围绕施加与增幅{D/BT_DOT_BURN}展开，因此面对高{S/RES}敌人或全队{B/BT_IMMUNE}时完全无效",
           "fr": "tout son kit tourne autour de l'application et de l'amplification de {D/BT_DOT_BURN}, ce qui la rend totalement inefficace contre les ennemis à haute {S/RES} ou bénéficiant d'un {B/BT_IMMUNE} d'équipe",
           "es": "todo su kit gira en torno a aplicar y amplificar {D/BT_DOT_BURN}, lo que la vuelve completamente ineficaz contra enemigos con alto {S/RES} o {B/BT_IMMUNE} de equipo"
@@ -3874,7 +3874,7 @@
         {
           "en": "his {EE/Bell Cranel} allows his {SK/Bell Cranel|S3} to completely ignore enemy {S/RES}, extending this capability to his {SK/Bell Cranel|S1} when upgraded to Level 10",
           "jp": "{EE/Bell Cranel}により{SK/Bell Cranel|S3}が敵の{S/RES}を完全に無視できるようになり、レベル10まで強化すると{SK/Bell Cranel|S1}にもこの効果が拡張される",
-          "kr": "{EE/Bell Cranel}를 통해 {SK/Bell Cranel|S3}이 적의 {S/RES}를 완전히 무시할 수 있으며, 10레벨까지 강화하면 {SK/Bell Cranel|S1}에도 이 효과가 확장됨",
+          "kr": "{EE/Bell Cranel}를 통해 {SK/Bell Cranel|S3}가 적의 {S/RES}을 완전히 무시할 수 있으며, 10레벨까지 강화하면 {SK/Bell Cranel|S1}에도 이 효과가 확장됨",
           "zh": "{EE/Bell Cranel}使其{SK/Bell Cranel|S3}能够完全无视敌方{S/RES}，升至10级后此效果还会延伸至{SK/Bell Cranel|S1}",
           "fr": "son {EE/Bell Cranel} permet à sa {SK/Bell Cranel|S3} d'ignorer totalement la {S/RES} ennemie, capacité étendue à sa {SK/Bell Cranel|S1} une fois amélioré au niveau 10",
           "es": "su {EE/Bell Cranel} permite que su {SK/Bell Cranel|S3} ignore completamente la {S/RES} enemiga, extendiendo esta capacidad a su {SK/Bell Cranel|S1} cuando se mejora al Nivel 10"
@@ -3972,7 +3972,7 @@
         "reason": {
           "en": "{B/BT_CALL_BACKUP} to reduce Skill 3 cooldown",
           "jp": "{B/BT_CALL_BACKUP}でスキル3のスキルターンを短縮",
-          "kr": "{B/BT_CALL_BACKUP}로 스킬 3 쿨타임 감소",
+          "kr": "{B/BT_CALL_BACKUP}으로 스킬 3 쿨타임 감소",
           "zh": "{B/BT_CALL_BACKUP}减少技能3冷却时间",
           "es": "{B/BT_CALL_BACKUP} para reducir el tiempo de reutilización del Skill 3",
           "fr": "{B/BT_CALL_BACKUP} pour réduire le temps de recharge du Skill 3"
@@ -4387,7 +4387,7 @@
         {
           "en": "highly effective in PvE due to her {SK/Gnosis Domine|S3} dealing {D/BT_FIXED_DAMAGE} based on Max HP and an additional 50% damage and ignores 30% defense against Bosses",
           "jp": "{SK/Gnosis Domine|S3}が最大HPに基づく{D/BT_FIXED_DAMAGE}を与え、ボスに対しては追加で50%のダメージと30%の防御無視を持つため、PvEで非常に有効",
-          "kr": "{SK/Gnosis Domine|S3}이 최대 HP 기반의 {D/BT_FIXED_DAMAGE}를 가하며, 보스에게는 추가로 50% 피해와 방어력 30% 무시 효과를 적용해 PvE에서 매우 효과적",
+          "kr": "{SK/Gnosis Domine|S3}가 최대 HP 기반의 {D/BT_FIXED_DAMAGE}를 가하며, 보스에게는 추가로 50% 피해와 방어력 30% 무시 효과를 적용해 PvE에서 매우 효과적",
           "zh": "{SK/Gnosis Domine|S3}基于最大生命值造成{D/BT_FIXED_DAMAGE}，对首领额外造成50%伤害并无视30%防御，在PvE中极为有效",
           "fr": "très efficace en PvE grâce à sa {SK/Gnosis Domine|S3} qui inflige des {D/BT_FIXED_DAMAGE} basés sur les PV max ainsi que 50 % de dégâts supplémentaires et ignore 30 % de la défense contre les boss",
           "es": "muy efectiva en PvE debido a que su {SK/Gnosis Domine|S3} inflige {D/BT_FIXED_DAMAGE} basado en la Vida Máxima y un 50% de daño adicional además de ignorar un 30% de defensa contra Jefes"
@@ -4429,7 +4429,7 @@
         {
           "en": "vulnerable to units that deal {D/BT_FIXED_DAMAGE} or possess high {S/PEN%}, bypassing her primary defensive stat",
           "jp": "{D/BT_FIXED_DAMAGE}を与えるユニットや高い{S/PEN%}を持つユニットに弱く、主要な防御ステータスを無視されてしまう",
-          "kr": "{D/BT_FIXED_DAMAGE}를 가하거나 높은 {S/PEN%}를 가진 유닛에게 취약하며, 주요 방어 스탯이 무시당함",
+          "kr": "{D/BT_FIXED_DAMAGE}를 가하거나 높은 {S/PEN%}을 가진 유닛에게 취약하며, 주요 방어 스탯이 무시당함",
           "zh": "容易被造成{D/BT_FIXED_DAMAGE}或拥有高{S/PEN%}的单位克制，绕过她的主要防御属性",
           "fr": "vulnérable aux unités qui infligent des {D/BT_FIXED_DAMAGE} ou possèdent un {S/PEN%} élevé, contournant sa stat défensive principale",
           "es": "vulnerable a unidades que infligen {D/BT_FIXED_DAMAGE} o que poseen un alto {S/PEN%}, evitando así su estadística defensiva principal"
@@ -4459,7 +4459,7 @@
         {
           "en": "shuts down the enemies main damage dealer by triggering {SK/Primine|S2} when hit, inflicting {D/BT_FREEZE} on the enemy with the highest Attack while ignoring {S/RES}",
           "jp": "被弾時に{SK/Primine|S2}を発動し、{S/RES}を無視して攻撃力が最も高い敵に{D/BT_FREEZE}を付与することで、敵の主力アタッカーを無力化する",
-          "kr": "피격 시 {SK/Primine|S2}를 발동하여 {S/RES}를 무시하고 공격력이 가장 높은 적에게 {D/BT_FREEZE}를 부여해 적의 주력 딜러를 봉쇄함",
+          "kr": "피격 시 {SK/Primine|S2}를 발동하여 {S/RES}을 무시하고 공격력이 가장 높은 적에게 {D/BT_FREEZE}을 부여해 적의 주력 딜러를 봉쇄함",
           "zh": "受击时触发{SK/Primine|S2}，无视{S/RES}对攻击力最高的敌人施加{D/BT_FREEZE}，封锁敌方主要输出",
           "fr": "neutralise le DPS principal ennemi en déclenchant {SK/Primine|S2} lorsqu'elle est touchée, infligeant {D/BT_FREEZE} à l'ennemi avec la plus haute Attaque tout en ignorant la {S/RES}",
           "es": "neutraliza al principal atacante enemigo al activar {SK/Primine|S2} cuando es golpeada, infligiendo {D/BT_FREEZE} al enemigo con mayor Ataque mientras ignora {S/RES}"
@@ -4467,7 +4467,7 @@
         {
           "en": "increases overall team damage by consistently triggering {B/BT_CALL_BACKUP} with the ally possessing the highest Attack using her {SK/Primine|S1}",
           "jp": "{SK/Primine|S1}を使用して攻撃力が最も高い味方との{B/BT_CALL_BACKUP}を安定して発動させ、チーム全体の火力を向上させる",
-          "kr": "{SK/Primine|S1}을 사용해 공격력이 가장 높은 아군과 {B/BT_CALL_BACKUP}을 꾸준히 발동시켜 팀 전체의 피해량을 증가시킴",
+          "kr": "{SK/Primine|S1}를 사용해 공격력이 가장 높은 아군과 {B/BT_CALL_BACKUP}을 꾸준히 발동시켜 팀 전체의 피해량을 증가시킴",
           "zh": "通过{SK/Primine|S1}持续与攻击力最高的队友触发{B/BT_CALL_BACKUP}，提升整支队伍的输出",
           "fr": "augmente les dégâts globaux de l'équipe en déclenchant régulièrement {B/BT_CALL_BACKUP} avec l'allié possédant la plus haute Attaque grâce à sa {SK/Primine|S1}",
           "es": "aumenta el daño general del equipo activando constantemente {B/BT_CALL_BACKUP} con el aliado que posee el mayor Ataque usando su {SK/Primine|S1}"
@@ -4475,7 +4475,7 @@
         {
           "en": "offers powerful team utility by removing debuffs, boosting {B/BT_ACTION_GAUGE}, and inflicting an unresistable {D/BT_SILENCE} on all enemies",
           "jp": "デバフ解除、{B/BT_ACTION_GAUGE}の上昇、そして全ての敵に抵抗不可の{D/BT_SILENCE}を付与することで、強力なチームユーティリティを提供する",
-          "kr": "디버프 제거, {B/BT_ACTION_GAUGE} 상승, 그리고 모든 적에게 저항 불가능한 {D/BT_SILENCE}를 부여하여 강력한 팀 유틸리티를 제공함",
+          "kr": "디버프 제거, {B/BT_ACTION_GAUGE} 상승, 그리고 모든 적에게 저항 불가능한 {D/BT_SILENCE}을 부여하여 강력한 팀 유틸리티를 제공함",
           "zh": "提供强大的队伍辅助能力，可解除减益、提升{B/BT_ACTION_GAUGE}，并对所有敌人施加无法抵抗的{D/BT_SILENCE}",
           "fr": "offre une puissante utilité d'équipe en retirant les débuffs, en augmentant la {B/BT_ACTION_GAUGE} et en infligeant un {D/BT_SILENCE} irrésistible à tous les ennemis",
           "es": "ofrece una poderosa utilidad de equipo al eliminar debuffs, aumentar {B/BT_ACTION_GAUGE}, e infligir un {D/BT_SILENCE} irresistible a todos los enemigos"
@@ -4554,7 +4554,7 @@
         {
           "en": "incredibly durable for a damage dealer, taking 50% reduced damage from damage-over-time effects and possessing innate immunity to {D/BT_SILENCE} and {D/BT_ACTION_GAUGE} debuffs",
           "jp": "アタッカーとしては非常に耐久力が高く、継続ダメージ効果から受けるダメージを50%軽減し、{D/BT_SILENCE}と{D/BT_ACTION_GAUGE}デバフへの生来の耐性を持つ",
-          "kr": "딜러치고는 매우 단단하여, 지속 피해 효과로 받는 피해를 50% 감소시키고 {D/BT_SILENCE}와 {D/BT_ACTION_GAUGE} 디버프에 대한 선천적 면역을 보유함",
+          "kr": "딜러치고는 매우 단단하여, 지속 피해 효과로 받는 피해를 50% 감소시키고 {D/BT_SILENCE}과 {D/BT_ACTION_GAUGE} 디버프에 대한 선천적 면역을 보유함",
           "zh": "作为输出角色却异常坚韧，受到的持续伤害降低50%，并天生免疫{D/BT_SILENCE}与{D/BT_ACTION_GAUGE}减益",
           "fr": "incroyablement résistante pour un DPS, elle subit 50 % de dégâts en moins de la part des effets de dégâts sur la durée et possède une immunité innée aux altérations {D/BT_SILENCE} et {D/BT_ACTION_GAUGE}",
           "es": "increíblemente resistente para ser un atacante, recibiendo un 50% menos de daño de efectos de daño continuo y poseyendo inmunidad innata a los debuffs de {D/BT_SILENCE} y {D/BT_ACTION_GAUGE}"
@@ -4562,7 +4562,7 @@
         {
           "en": "grants herself the irremovable {B/RUSH} buff before using {SK/Midnight Rush Skadi|S3}, which halves her incoming damage and boosts the skill's damage by an immense 100%",
           "jp": "{SK/Midnight Rush Skadi|S3}を使用する前に解除不可の{B/RUSH}バフを自身に付与し、被ダメージを半減させつつ、そのスキルのダメージを膨大な100%上昇させる",
-          "kr": "{SK/Midnight Rush Skadi|S3}을 사용하기 전에 해제 불가능한 {B/RUSH} 버프를 자신에게 부여하여, 받는 피해를 절반으로 줄이고 해당 스킬의 피해를 무려 100% 증가시킴",
+          "kr": "{SK/Midnight Rush Skadi|S3}를 사용하기 전에 해제 불가능한 {B/RUSH} 버프를 자신에게 부여하여, 받는 피해를 절반으로 줄이고 해당 스킬의 피해를 무려 100% 증가시킴",
           "zh": "在使用{SK/Midnight Rush Skadi|S3}前为自身赋予不可移除的{B/RUSH}增益，使受到的伤害减半，并将该技能伤害大幅提升100%",
           "fr": "s'octroie le buff inamovible {B/RUSH} avant d'utiliser {SK/Midnight Rush Skadi|S3}, ce qui réduit de moitié les dégâts qu'elle subit et augmente les dégâts de la compétence d'un énorme 100 %",
           "es": "se otorga a sí misma el bono irremovible {B/RUSH} antes de usar {SK/Midnight Rush Skadi|S3}, lo que reduce a la mitad el daño recibido y aumenta el daño del skill en un inmenso 100%"
@@ -4570,7 +4570,7 @@
         {
           "en": "safely bypasses enemy reaction mechanics (like counterattacks and agile responses) with {SK/Midnight Rush Skadi|S1} while {B/RUSH} is active, while also unconditionally ignoring {S/RES} to inflict {D/BT_ACTION_GAUGE}",
           "jp": "{B/RUSH}が有効な間、{SK/Midnight Rush Skadi|S1}で敵の反応系メカニクス（反撃や迅速対応など）を安全に回避し、さらに無条件で{S/RES}を無視して{D/BT_ACTION_GAUGE}を付与する",
-          "kr": "{B/RUSH}가 활성화된 동안 {SK/Midnight Rush Skadi|S1}로 적의 반응 메커니즘(반격 및 신속 대응 등)을 안전하게 우회하며, 추가로 무조건적으로 {S/RES}를 무시하고 {D/BT_ACTION_GAUGE}를 부여함",
+          "kr": "{B/RUSH}가 활성화된 동안 {SK/Midnight Rush Skadi|S1}로 적의 반응 메커니즘(반격 및 신속 대응 등)을 안전하게 우회하며, 추가로 무조건적으로 {S/RES}을 무시하고 {D/BT_ACTION_GAUGE}를 부여함",
           "zh": "在{B/RUSH}生效期间，通过{SK/Midnight Rush Skadi|S1}安全规避敌方的反应机制（如反击与迅速应对），同时无条件无视{S/RES}施加{D/BT_ACTION_GAUGE}",
           "fr": "contourne sans risque les mécaniques de réaction ennemies (comme les contre-attaques et les ripostes agiles) avec {SK/Midnight Rush Skadi|S1} tant que {B/RUSH} est actif, tout en ignorant inconditionnellement la {S/RES} pour infliger {D/BT_ACTION_GAUGE}",
           "es": "evita con seguridad los mecanismos de reacción enemigos (como contraataques y respuestas ágiles) con {SK/Midnight Rush Skadi|S1} mientras {B/RUSH} está activo, ignorando también incondicionalmente {S/RES} para infligir {D/BT_ACTION_GAUGE}"
@@ -4588,7 +4588,7 @@
         {
           "en": "the {D/BT_EXTEND_BUFF} effect on her {SK/Midnight Rush Skadi|S3} requires her to have higher Max {S/HP} than the target, making it difficult to strip buffs from tanky bosses or Defenders without heavy stat investment",
           "jp": "{SK/Midnight Rush Skadi|S3}の{D/BT_EXTEND_BUFF}効果は対象より高い最大{S/HP}を必要とするため、大規模なステータス投資なしでは耐久型ボスや防御型からバフを剥がすのが難しい",
-          "kr": "{SK/Midnight Rush Skadi|S3}의 {D/BT_EXTEND_BUFF} 효과는 대상보다 높은 최대 {S/HP}를 요구하므로, 대규모 스탯 투자 없이는 탱키한 보스나 방어형의 버프를 제거하기 어려움",
+          "kr": "{SK/Midnight Rush Skadi|S3}의 {D/BT_EXTEND_BUFF} 효과는 대상보다 높은 최대 {S/HP}을 요구하므로, 대규모 스탯 투자 없이는 탱키한 보스나 방어형의 버프를 제거하기 어려움",
           "zh": "{SK/Midnight Rush Skadi|S3}的{D/BT_EXTEND_BUFF}效果要求她的最大{S/HP}高于目标，因此在缺乏大量属性投资时，难以驱散坦度较高的首领或防御型角色的增益",
           "fr": "l'effet {D/BT_EXTEND_BUFF} de sa {SK/Midnight Rush Skadi|S3} exige qu'elle ait des {S/HP} max supérieurs à ceux de la cible, ce qui rend difficile le retrait des buffs des boss résistants ou des Défenseurs sans un lourd investissement en stats",
           "es": "el efecto {D/BT_EXTEND_BUFF} de su {SK/Midnight Rush Skadi|S3} requiere que tenga más {S/HP} máx. que el objetivo, lo que dificulta quitar los buffs a jefes resistentes o Defensores sin una fuerte inversión en stats"
@@ -4678,7 +4678,7 @@
         {
           "en": "Level 10 {EE/Eris} prevents enemies from triggering {B/BT_STAT|ST_COUNTER_RATE} or other reaction skills after her S3",
           "jp": "{EE/Eris}のレベル10により、S3使用後に敵が{B/BT_STAT|ST_COUNTER_RATE}やその他の反応スキルを発動できなくなる",
-          "kr": "{EE/Eris} 10레벨은 S3 사용 후 적이 {B/BT_STAT|ST_COUNTER_RATE}나 다른 반응 스킬을 발동하지 못하도록 차단함",
+          "kr": "{EE/Eris} 10레벨은 S3 사용 후 적이 {B/BT_STAT|ST_COUNTER_RATE}이나 다른 반응 스킬을 발동하지 못하도록 차단함",
           "zh": "10级{EE/Eris}使敌人在她使用S3后无法触发{B/BT_STAT|ST_COUNTER_RATE}或其他反击技能",
           "fr": "{EE/Eris} niveau 10 empêche les ennemis de déclencher {B/BT_STAT|ST_COUNTER_RATE} ou d'autres compétences de réaction après son S3",
           "es": "el {EE/Eris} de nivel 10 impide que los enemigos activen {B/BT_STAT|ST_COUNTER_RATE} u otras habilidades de reacción tras su S3"
@@ -4688,7 +4688,7 @@
         {
           "en": "damage potential drops significantly if the enemy team can cleanse debuffs or possesses high {S/RES}",
           "jp": "敵チームがデバフを解除できる、または高い{S/RES}を持つ場合、火力が大きく低下する",
-          "kr": "적 팀이 디버프를 해제할 수 있거나 높은 {S/RES}를 보유한 경우 피해량이 크게 감소함",
+          "kr": "적 팀이 디버프를 해제할 수 있거나 높은 {S/RES}을 보유한 경우 피해량이 크게 감소함",
           "zh": "若敌方队伍能够解除减益或拥有较高的{S/RES}，其伤害潜力将大幅下降",
           "fr": "son potentiel de dégâts chute fortement si l'équipe ennemie peut dissiper les débuffs ou possède une {S/RES} élevée",
           "es": "el potencial de daño cae significativamente si el equipo enemigo puede curar debuffs o posee alta {S/RES}"
@@ -4696,7 +4696,7 @@
         {
           "en": "damage over time effects like {D/BT_DOT_BURN} and {D/BT_DOT_BLEED} scale with {S/ATK} rather than {S/CHD}, making her stat priority different from traditional Strikers",
           "jp": "{D/BT_DOT_BURN}や{D/BT_DOT_BLEED}などの継続ダメージは{S/CHD}ではなく{S/ATK}に依存するため、従来の攻撃型とはステータス優先度が異なる",
-          "kr": "{D/BT_DOT_BURN}와 {D/BT_DOT_BLEED} 같은 지속 피해 효과는 {S/CHD}가 아닌 {S/ATK}에 비례하여, 전통적인 공격형과는 스탯 우선도가 다름",
+          "kr": "{D/BT_DOT_BURN}과 {D/BT_DOT_BLEED} 같은 지속 피해 효과는 {S/CHD}가 아닌 {S/ATK}에 비례하여, 전통적인 공격형과는 스탯 우선도가 다름",
           "zh": "{D/BT_DOT_BURN}和{D/BT_DOT_BLEED}等持续伤害效果依赖{S/ATK}而非{S/CHD}，使其属性优先级与传统攻击型角色不同",
           "fr": "les effets de dégâts sur la durée comme {D/BT_DOT_BURN} et {D/BT_DOT_BLEED} dépendent de l'{S/ATK} plutôt que du {S/CHD}, ce qui rend sa priorité de stats différente des Strikers traditionnels",
           "es": "los efectos de daño continuo como {D/BT_DOT_BURN} y {D/BT_DOT_BLEED} escalan con {S/ATK} en lugar de {S/CHD}, lo que hace que su prioridad de stats sea diferente a la de los Atacantes tradicionales"
@@ -4828,7 +4828,7 @@
         {
           "en": "requires significant investment to reach the high {S/CHC} and {S/CHD} thresholds needed to consistently trigger her resets",
           "jp": "リセットを安定して発動させるために必要な高い{S/CHC}と{S/CHD}の閾値に到達するには、大きな投資が必要となる",
-          "kr": "리셋을 안정적으로 발동시키기 위한 높은 {S/CHC}와 {S/CHD} 수치에 도달하려면 상당한 투자가 필요함",
+          "kr": "리셋을 안정적으로 발동시키기 위한 높은 {S/CHC}과 {S/CHD} 수치에 도달하려면 상당한 투자가 필요함",
           "zh": "需要大量投入才能达到稳定触发其重置机制所需的高{S/CHC}和{S/CHD}阈值",
           "fr": "nécessite un investissement important pour atteindre les seuils élevés de {S/CHC} et {S/CHD} requis pour déclencher ses réinitialisations de façon fiable",
           "es": "requiere una inversión considerable para alcanzar los altos umbrales de {S/CHC} y {S/CHD} necesarios para activar sus reinicios de forma consistente"
@@ -5024,7 +5024,7 @@
         {
           "en": "acts as a devastating counter to {E/Earth} units, gaining a 30% {B/BT_ACTION_GAUGE} push from {SK/Core Fusion Lisha|S2} and ignoring an additional 30% of their Defense with {SK/Core Fusion Lisha|S3}",
           "jp": "{E/Earth}ユニットに対する強力なカウンターとして機能し、{SK/Core Fusion Lisha|S2}で30%の{B/BT_ACTION_GAUGE}増加を得て、{SK/Core Fusion Lisha|S3}でさらに30%の防御を無視する",
-          "kr": "{E/Earth} 유닛에 대한 강력한 카운터로 작용하여, {SK/Core Fusion Lisha|S2}로 30%의 {B/BT_ACTION_GAUGE} 상승을 얻고 {SK/Core Fusion Lisha|S3}으로 추가로 30%의 방어력을 무시함",
+          "kr": "{E/Earth} 유닛에 대한 강력한 카운터로 작용하여, {SK/Core Fusion Lisha|S2}으로 30%의 {B/BT_ACTION_GAUGE} 상승을 얻고 {SK/Core Fusion Lisha|S3}으로 추가로 30%의 방어력을 무시함",
           "zh": "对{E/Earth}单位是毁灭性的克制者，通过{SK/Core Fusion Lisha|S2}获得30%的{B/BT_ACTION_GAUGE}推进，并以{SK/Core Fusion Lisha|S3}额外无视其30%防御",
           "fr": "agit comme un contre dévastateur face aux unités {E/Earth}, gagnant 30 % de poussée de {B/BT_ACTION_GAUGE} via {SK/Core Fusion Lisha|S2} et ignorant 30 % de Défense supplémentaires avec {SK/Core Fusion Lisha|S3}",
           "es": "actúa como un contador devastador contra unidades {E/Earth}, ganando un impulso de {B/BT_ACTION_GAUGE} del 30% gracias a {SK/Core Fusion Lisha|S2} e ignorando un 30% adicional de su Defensa con {SK/Core Fusion Lisha|S3}"
@@ -5048,7 +5048,7 @@
         {
           "en": "{EE/Core Fusion Lisha} provides incredible utility for Mage compositions, boosting allied Mage damage by 50% and scaling her own Attack whenever they take a turn",
           "jp": "{EE/Core Fusion Lisha}は魔法型編成に絶大なユーティリティを提供し、味方魔法型のダメージを50%上昇させ、彼らがターンを得るたびに自身の攻撃力を増加させる",
-          "kr": "{EE/Core Fusion Lisha}는 마법형 편성에 엄청난 유틸리티를 제공하여, 아군 마법형의 피해를 50% 증가시키고 그들이 턴을 가질 때마다 자신의 공격력을 증가시킴",
+          "kr": "{EE/Core Fusion Lisha}은 마법형 편성에 엄청난 유틸리티를 제공하여, 아군 마법형의 피해를 50% 증가시키고 그들이 턴을 가질 때마다 자신의 공격력을 증가시킴",
           "zh": "{EE/Core Fusion Lisha}为魔法型编成提供极强的功能性，将友方魔法型伤害提升50%，并在他们行动时提升自身攻击力",
           "fr": "{EE/Core Fusion Lisha} apporte une utilité incroyable aux compositions de Mages, augmentant les dégâts des Mages alliés de 50 % et faisant évoluer sa propre Attaque chaque fois qu'ils jouent un tour",
           "es": "{EE/Core Fusion Lisha} proporciona una utilidad increíble para composiciones de Mago, aumentando el daño de los Magos aliados en un 50% y escalando su propio Ataque cada vez que ellos toman un turno"
@@ -5162,7 +5162,7 @@
         {
           "en": "An unparalleled debuffer capable of crippling the enemy team with a 3-turn {D/BT_STAT|ST_DEF} and {D/BT_STAT|ST_SPEED} decrease, alongside {D/BT_SEALED_RECEIVE_HEAL}, using {SK/Core Fusion Eternal|S3}",
           "jp": "{SK/Core Fusion Eternal|S3}により3ターンの{D/BT_STAT|ST_DEF}と{D/BT_STAT|ST_SPEED}減少、さらに{D/BT_SEALED_RECEIVE_HEAL}を付与でき、敵チームを無力化する比類なきデバッファー",
-          "kr": "{SK/Core Fusion Eternal|S3}로 3턴간 {D/BT_STAT|ST_DEF}와 {D/BT_STAT|ST_SPEED} 감소, {D/BT_SEALED_RECEIVE_HEAL}을 함께 부여하여 적 팀을 무력화하는 비할 데 없는 디버퍼",
+          "kr": "{SK/Core Fusion Eternal|S3}로 3턴간 {D/BT_STAT|ST_DEF}와 {D/BT_STAT|ST_SPEED} 감소, {D/BT_SEALED_RECEIVE_HEAL}를 함께 부여하여 적 팀을 무력화하는 비할 데 없는 디버퍼",
           "zh": "无与伦比的减益型角色，能通过{SK/Core Fusion Eternal|S3}施加3回合的{D/BT_STAT|ST_DEF}与{D/BT_STAT|ST_SPEED}降低，并附带{D/BT_SEALED_RECEIVE_HEAL}，重创敌方队伍",
           "fr": "Débuffeuse inégalée capable de paralyser l'équipe ennemie avec une réduction de {D/BT_STAT|ST_DEF} et {D/BT_STAT|ST_SPEED} de 3 tours, ainsi que {D/BT_SEALED_RECEIVE_HEAL}, grâce à {SK/Core Fusion Eternal|S3}",
           "es": "Una debuffer sin igual capaz de paralizar al equipo enemigo con una reducción de {D/BT_STAT|ST_DEF} y {D/BT_STAT|ST_SPEED} de 3 turnos, junto con {D/BT_SEALED_RECEIVE_HEAL}, usando {SK/Core Fusion Eternal|S3}"
@@ -5170,7 +5170,7 @@
         {
           "en": "Her {SK/Core Fusion Eternal|S3} provides crucial tactical advantage by reducing the {D/BT_ACTION_GAUGE} of the enemy with the highest {S/ATK} by 20%",
           "jp": "{SK/Core Fusion Eternal|S3}は{S/ATK}が最も高い敵の{D/BT_ACTION_GAUGE}を20%減少させ、戦術的に重要な優位性を提供する",
-          "kr": "{SK/Core Fusion Eternal|S3}는 {S/ATK}가 가장 높은 적의 {D/BT_ACTION_GAUGE}를 20% 감소시켜 전술적으로 중요한 우위를 제공함",
+          "kr": "{SK/Core Fusion Eternal|S3}는 {S/ATK}이 가장 높은 적의 {D/BT_ACTION_GAUGE}를 20% 감소시켜 전술적으로 중요한 우위를 제공함",
           "zh": "{SK/Core Fusion Eternal|S3}通过将{S/ATK}最高的敌人{D/BT_ACTION_GAUGE}降低20%，提供至关重要的战术优势",
           "fr": "Sa {SK/Core Fusion Eternal|S3} offre un avantage tactique crucial en réduisant de 20 % la {D/BT_ACTION_GAUGE} de l'ennemi avec la plus haute {S/ATK}",
           "es": "Su {SK/Core Fusion Eternal|S3} proporciona una ventaja táctica crucial al reducir el {D/BT_ACTION_GAUGE} del enemigo con el {S/ATK} más alto en un 20%"
@@ -5204,7 +5204,7 @@
         {
           "en": "Requires monumental resource investment to unlock her full potential, specifically needing Level 2 Core Fusion for the Extra Turn mechanic and a Level 10 {EE/Core Fusion Eternal} to safely bypass enemy reactions",
           "jp": "潜在能力を最大限引き出すには莫大なリソース投資が必要であり、特に追加ターン機構のためのレベル2コアフュージョンと、敵の反応を安全に突破するためのレベル10{EE/Core Fusion Eternal}が求められる",
-          "kr": "잠재력을 완전히 발휘하기 위해서는 막대한 자원 투자가 필요하며, 특히 추가 턴 메커니즘을 위한 2레벨 코어 융합과 적의 반응을 안전하게 우회하기 위한 10레벨 {EE/Core Fusion Eternal}이 요구됨",
+          "kr": "잠재력을 완전히 발휘하기 위해서는 막대한 자원 투자가 필요하며, 특히 추가 턴 메커니즘을 위한 2레벨 코어 융합과 적의 반응을 안전하게 우회하기 위한 10레벨 {EE/Core Fusion Eternal}가 요구됨",
           "zh": "需要投入巨大的资源才能完全发挥其潜力，尤其需要2级核心融合来启用额外回合机制，以及10级{EE/Core Fusion Eternal}才能安全绕过敌方反击",
           "fr": "Nécessite un investissement de ressources monumental pour débloquer tout son potentiel, notamment la Core Fusion niveau 2 pour le tour supplémentaire et un {EE/Core Fusion Eternal} niveau 10 pour contourner sans risque les réactions ennemies",
           "es": "Requiere una inversión monumental de recursos para desbloquear todo su potencial, necesitando específicamente Fusión Core Nivel 2 para la mecánica de Turno Extra y un {EE/Core Fusion Eternal} de Nivel 10 para evadir con seguridad las reacciones enemigas"

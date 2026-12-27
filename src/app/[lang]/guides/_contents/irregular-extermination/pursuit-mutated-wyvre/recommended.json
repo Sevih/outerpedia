@@ -15,7 +15,7 @@
     "reason": {
       "en": "The only character that can bypass {B/BT_IMMUNE_IR} and inflict {D/BT_STAT|ST_DEF}.",
       "jp": "ゲーム内で唯一{B/BT_IMMUNE_IR}を無視して{D/BT_STAT|ST_DEF}を付与できるキャラクター。",
-      "kr": "게임 내에서 유일하게 {B/BT_IMMUNE_IR}를 무시하고 {D/BT_STAT|ST_DEF}를 부여할 수 있는 캐릭터.",
+      "kr": "게임 내에서 유일하게 {B/BT_IMMUNE_IR}을 무시하고 {D/BT_STAT|ST_DEF}를 부여할 수 있는 캐릭터.",
       "zh": "游戏中唯一能够无视{B/BT_IMMUNE_IR}并施加{D/BT_STAT|ST_DEF}的角色。",
       "fr": "Le seul personnage capable de bypass {B/BT_IMMUNE_IR} et d'infliger {D/BT_STAT|ST_DEF}.",
       "es": "El único personaje que puede evitar {B/BT_IMMUNE_IR} e infligir {D/BT_STAT|ST_DEF}."

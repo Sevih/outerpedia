@@ -15,7 +15,7 @@
     "reason": {
       "en": "{C/Healer} with {B/BT_IMMUNE} and {B/BT_REMOVE_DEBUFF}.",
       "jp": "{C/Healer}で{B/BT_IMMUNE}と{B/BT_REMOVE_DEBUFF}持ち。",
-      "kr": "{C/Healer}로 {B/BT_IMMUNE}와 {B/BT_REMOVE_DEBUFF} 보유.",
+      "kr": "{C/Healer}으로 {B/BT_IMMUNE}과 {B/BT_REMOVE_DEBUFF} 보유.",
       "zh": "{C/Healer}，拥有{B/BT_IMMUNE}和{B/BT_REMOVE_DEBUFF}。",
       "fr": "{C/Healer} avec {B/BT_IMMUNE} et {B/BT_REMOVE_DEBUFF}.",
       "es": "{C/Healer} con {B/BT_IMMUNE} y {B/BT_REMOVE_DEBUFF}."

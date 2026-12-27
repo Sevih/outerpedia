@@ -94,7 +94,7 @@
     "reason": {
       "en": "Can cleanse {D/BT_AGGRO}. Using {I-A/Saint's Ring} prevents {D/BT_AGGRO} on themselves.",
       "jp": "{D/BT_AGGRO}を解除できる。{I-A/Saint's Ring}で自身への{D/BT_AGGRO}を防げる。",
-      "kr": "{D/BT_AGGRO}를 해제할 수 있다. {I-A/Saint's Ring}으로 자신에게 {D/BT_AGGRO}가 걸리는 것을 방지한다.",
+      "kr": "{D/BT_AGGRO}을 해제할 수 있다. {I-A/Saint's Ring}로 자신에게 {D/BT_AGGRO}이 걸리는 것을 방지한다.",
       "zh": "可以解除{D/BT_AGGRO}。使用{I-A/Saint's Ring}可防止自身被{D/BT_AGGRO}。",
       "fr": "Peut cleanse {D/BT_AGGRO}. Utiliser le {I-A/Saint's Ring} empêche {D/BT_AGGRO} sur soi-même.",
       "es": "Puede purificar {D/BT_AGGRO}. Usar {I-A/Saint's Ring} evita {D/BT_AGGRO} en sí mismo."

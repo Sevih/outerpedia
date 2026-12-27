@@ -19,7 +19,7 @@
     {
       "en": "Bringing {B/BT_RESURRECTION} can help too.",
       "jp": "{B/BT_RESURRECTION}を持参すると役立ちます。",
-      "kr": "{B/BT_RESURRECTION}를 가져가면 도움이 됩니다.",
+      "kr": "{B/BT_RESURRECTION}을 가져가면 도움이 됩니다.",
       "zh": "携带{B/BT_RESURRECTION}也有帮助。",
       "fr": "Emmener {B/BT_RESURRECTION} peut aussi aider.",
       "es": "Traer a {B/BT_RESURRECTION} también puede ayudar."
@@ -66,7 +66,7 @@
       "reason": {
         "en": "Has {D/BT_SILENCE} and {D/BT_COOL_CHARGE}.",
         "jp": "{D/BT_SILENCE}と{D/BT_COOL_CHARGE}持ち。",
-        "kr": "{D/BT_SILENCE}와 {D/BT_COOL_CHARGE} 보유.",
+        "kr": "{D/BT_SILENCE}과 {D/BT_COOL_CHARGE} 보유.",
         "zh": "拥有{D/BT_SILENCE}和{D/BT_COOL_CHARGE}。",
         "fr": "A {D/BT_SILENCE} et {D/BT_COOL_CHARGE}.",
         "es": "Tiene {D/BT_SILENCE} y {D/BT_COOL_CHARGE}."
@@ -77,7 +77,7 @@
       "reason": {
         "en": "Has {D/BT_FREEZE} and {D/BT_STAT|ST_SPEED}.",
         "jp": "{D/BT_FREEZE}と{D/BT_STAT|ST_SPEED}持ち。",
-        "kr": "{D/BT_FREEZE}와 {D/BT_STAT|ST_SPEED} 보유.",
+        "kr": "{D/BT_FREEZE}과 {D/BT_STAT|ST_SPEED} 보유.",
         "zh": "拥有{D/BT_FREEZE}和{D/BT_STAT|ST_SPEED}。",
         "fr": "A {D/BT_FREEZE} et {D/BT_STAT|ST_SPEED}.",
         "es": "Tiene {D/BT_FREEZE} y {D/BT_STAT|ST_SPEED}."

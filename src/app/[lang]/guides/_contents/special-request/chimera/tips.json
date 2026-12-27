@@ -19,7 +19,7 @@
     {
       "en": "Chimera has relatively low Health but significantly higher Defense so {D/BT_STAT|ST_DEF} is pretty much required.",
       "jp": "キメラはHPが比較的低いですが防御力が非常に高いため、{D/BT_STAT|ST_DEF}はほぼ必須です。",
-      "kr": "키메라는 HP가 비교적 낮지만 방어력이 매우 높으므로 {D/BT_STAT|ST_DEF}이 거의 필수입니다.",
+      "kr": "키메라는 HP가 비교적 낮지만 방어력이 매우 높으므로 {D/BT_STAT|ST_DEF}가 거의 필수입니다.",
       "zh": "奇美拉HP较低但防御力非常高，因此{D/BT_STAT|ST_DEF}几乎是必需的。",
       "fr": "Chimère a relativement peu de HP mais une Défense bien plus élevée, donc {D/BT_STAT|ST_DEF} est quasiment indispensable.",
       "es": "Quimera tiene relativamente poca Vida pero una Defensa significativamente más alta, así que {D/BT_STAT|ST_DEF} es prácticamente obligatorio."

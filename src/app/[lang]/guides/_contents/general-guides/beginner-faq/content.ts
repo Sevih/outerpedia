@@ -302,7 +302,7 @@ export const LABELS = {
   healersLine: {
     en: 'You get {P/Mene} and {P/Viella} for free, and can choose between {P/Dianne} and {P/Nella} later. {P/Monad Eva} is highly recommended from the Premium banner due to her unconditional {B/BT_CALL_BACKUP}, with {P/Primine} from the Custom Recruit banner as a budget alternative.',
     jp: '{P/Mene}と{P/Viella}は無料で入手でき、後から{P/Dianne}と{P/Nella}のどちらかを選べます。{P/Monad Eva}は無条件の{B/BT_CALL_BACKUP}があるためプレミアムバナーから強くおすすめで、{P/Primine}はカスタムスカウトバナーで手に入る低コストの代替です。',
-    kr: '{P/Mene}와 {P/Viella}는 무료로 획득할 수 있고, 나중에 {P/Dianne}와 {P/Nella} 중 하나를 선택할 수 있습니다. {P/Monad Eva}는 무조건적인 {B/BT_CALL_BACKUP} 덕분에 프리미엄 배너에서 강력히 추천되며, {P/Primine}은 커스텀 동료 영입 배너에서 얻을 수 있는 저렴한 대안입니다.',
+    kr: '{P/Mene}와 {P/Viella}는 무료로 획득할 수 있고, 나중에 {P/Dianne}과 {P/Nella} 중 하나를 선택할 수 있습니다. {P/Monad Eva}는 무조건적인 {B/BT_CALL_BACKUP} 덕분에 프리미엄 배너에서 강력히 추천되며, {P/Primine}는 커스텀 동료 영입 배너에서 얻을 수 있는 저렴한 대안입니다.',
     zh: '{P/Mene}和{P/Viella}可以免费获得，之后可以在{P/Dianne}和{P/Nella}中选择一个。{P/Monad Eva}因为拥有无条件的{B/BT_CALL_BACKUP}，非常推荐从创世之神卡池获取；{P/Primine}则是自定义招募卡池中的平价替代。',
     fr: 'Vous obtenez {P/Mene} et {P/Viella} gratuitement, et pouvez choisir entre {P/Dianne} et {P/Nella} plus tard. {P/Monad Eva} est fortement recommandée depuis la Premium Banner grâce à son {B/BT_CALL_BACKUP} inconditionnel, avec {P/Primine} depuis la Custom Recruit Banner comme alternative économique.',
     es: 'Obtienes a {P/Mene} y {P/Viella} gratis, y puedes elegir entre {P/Dianne} y {P/Nella} más tarde. Se recomienda mucho a {P/Monad Eva} del banner Premium por su {B/BT_CALL_BACKUP} incondicional, con {P/Primine} del banner Custom Recruit como alternativa económica.',
@@ -1005,7 +1005,7 @@ export const LABELS = {
   stellaScaleDesc: {
     en: "{P/Demiurge Stella}'s skills scale proportional to Max Health: Still goes for {S/ATK} to increase damage, {S/HP} is a bonus.",
     jp: '{P/Demiurge Stella}のスキルは最大HPに比例：ダメージを増やすには{S/ATK}を重視、{S/HP}はボーナス。',
-    kr: '{P/Demiurge Stella}의 스킬은 최대 HP에 비례: 피해를 늘리려면 {S/ATK}에 집중, {S/HP}는 보너스.',
+    kr: '{P/Demiurge Stella}의 스킬은 최대 HP에 비례: 피해를 늘리려면 {S/ATK}에 집중, {S/HP}은 보너스.',
     zh: '{P/Demiurge Stella}的技能按最大生命等比增加：仍然堆{S/ATK}来增加伤害，{S/HP}是加成。',
     fr: 'Les skills de {P/Demiurge Stella} scalent proportionnellement au Max HP : on vise quand même {S/ATK} pour augmenter les dégâts, {S/HP} reste un bonus.',
     es: 'Los skills de {P/Demiurge Stella} escalan proporcional a la Vida Máxima: Aun así conviene ir por {S/ATK} para aumentar el daño, {S/HP} es un bono.',
@@ -1013,7 +1013,7 @@ export const LABELS = {
   atkZeroBossExample: {
     en: "Against bosses that set your {S/ATK} to 0 (Like Shichifuja's Shadow in Skyward Tower Hard): {P/Delta} can deal damage normally. {P/Demiurge Stella}'s damage will reduce to single digits.",
     jp: '{S/ATK}を0にするボス（飛天の塔ハードの七歩蛇の影など）に対して：{P/Delta}は通常通りダメージを与えられます。{P/Demiurge Stella}のダメージは一桁まで減少します。',
-    kr: '{S/ATK}를 0으로 만드는 보스(비천의 탑 하드의 시치후샤의 그림자 등)에 대해: {P/Delta}는 정상적으로 피해를 줄 수 있습니다. {P/Demiurge Stella}의 피해는 한 자릿수까지 감소합니다.',
+    kr: '{S/ATK}을 0으로 만드는 보스(비천의 탑 하드의 시치후샤의 그림자 등)에 대해: {P/Delta}는 정상적으로 피해를 줄 수 있습니다. {P/Demiurge Stella}의 피해는 한 자릿수까지 감소합니다.',
     zh: '对于将{S/ATK}设为0的首领（如飞天之塔困难的七步蛇的影子）：{P/Delta}可以正常造成伤害。{P/Demiurge Stella}的伤害会降到个位数。',
     fr: "Contre les bosses qui mettent votre {S/ATK} à 0 (comme Shichifuja's Shadow dans la Tour Skyward Difficile) : {P/Delta} peut infliger des dégâts normalement. Les dégâts de {P/Demiurge Stella} tombent à un chiffre.",
     es: 'Contra jefes que ponen tu {S/ATK} en 0 (como la Sombra de Shichifuja en Torre Skyward Difícil): {P/Delta} puede infligir daño normalmente. El daño de {P/Demiurge Stella} se reducirá a un solo dígito.',

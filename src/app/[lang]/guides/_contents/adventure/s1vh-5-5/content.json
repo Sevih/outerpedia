@@ -11,7 +11,7 @@
     {
       "en": "This boss hits like a truck, so a mono {E/Fire} team is recommended.",
       "jp": "このボスの攻撃はトラックのように強烈なので、{E/Fire}の単一属性チームが推奨されます。",
-      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Fire}으로만 구성된 팀을 구성하는 것이 좋습니다.",
+      "kr": "이 보스는 트럭이 들이받는 듯한 강력한 타격을 가하므로, {E/Fire}로만 구성된 팀을 구성하는 것이 좋습니다.",
       "zh": "这个首领的攻击力极强，因此建议组建纯{E/Fire}队伍。",
       "fr": "Ce boss frappe très fort, il est donc recommandé d'opter pour une équipe mono-{E/Fire}.",
       "es": "Este jefe golpea con la fuerza de un camión, por lo que se recomienda formar un equipo compuesto exclusivamente por personajes de tipo {E/Fire}."
@@ -19,7 +19,7 @@
     {
       "en": "His S2 inflicts {D/BT_DOT_POISON_IR} on all your characters for 4 turns, and he deals 100% more damage to Poisoned enemies while ignoring 40% of their Defense: use {B/BT_IMMUNE} to keep it off your team.",
       "jp": "彼のS2は味方全員に4ターンの{D/BT_DOT_POISON_IR}を付与し、中毒状態の敵には与えるダメージが100%UPし、防御力を40%無視する。{B/BT_IMMUNE}で付与を防ごう。",
-      "kr": "보스의 S2는 아군 전원에게 4턴 동안 {D/BT_DOT_POISON_IR}를 부여하며, 중독 상태인 적에게 100% 추가 피해를 주고 방어력을 40% 무시합니다. {B/BT_IMMUNE}으로 이 효과를 막으세요.",
+      "kr": "보스의 S2는 아군 전원에게 4턴 동안 {D/BT_DOT_POISON_IR}을 부여하며, 중독 상태인 적에게 100% 추가 피해를 주고 방어력을 40% 무시합니다. {B/BT_IMMUNE}으로 이 효과를 막으세요.",
       "zh": "他的S2会对你方所有角色施加{D/BT_DOT_POISON_IR}，持续4回合，且他对中毒的敌人造成的伤害增加100%，同时无视其40%的防御力：使用{B/BT_IMMUNE}防止我方中招。",
       "fr": "Sa compétence S2 inflige l'effet {D/BT_DOT_POISON_IR} à tous vos personnages pendant 4 tours, et il inflige 100 % de dégâts supplémentaires aux ennemis empoisonnés tout en ignorant 40 % de leur Défense : utilisez {B/BT_IMMUNE} pour protéger votre équipe de cet effet.",
       "es": "Su S2 inflige {D/BT_DOT_POISON_IR} a todos tus personajes durante 4 turnos, y causa un 100 % más de daño a los enemigos envenenados, al tiempo que ignora el 40 % de su defensa: utiliza {B/BT_IMMUNE} para evitar que afecte a tu equipo."
@@ -63,7 +63,7 @@
       "reason": {
         "en": "The best {E/Fire} {C/Healer} option here: her {SK/Astei|S3} heals the whole team and grants {B/BT_IMMUNE}, which keeps the boss's {D/BT_DOT_POISON_IR} away.",
         "jp": "ここで最適な{E/Fire}の{C/Healer}。{SK/Astei|S3}はチーム全体を回復し、{B/BT_IMMUNE}を付与するため、ボスの{D/BT_DOT_POISON_IR}を防げる。",
-        "kr": "이곳에서 가장 좋은 {E/Fire} {C/Healer} 선택지: 그녀의 {SK/Astei|S3}는 팀 전체를 치유하고 {B/BT_IMMUNE}을 부여하여, 보스의 {D/BT_DOT_POISON_IR}를 막아 줍니다.",
+        "kr": "이곳에서 가장 좋은 {E/Fire} {C/Healer} 선택지: 그녀의 {SK/Astei|S3}는 팀 전체를 치유하고 {B/BT_IMMUNE}을 부여하여, 보스의 {D/BT_DOT_POISON_IR}을 막아 줍니다.",
         "zh": "这里最强的{E/Fire}{C/Healer}选择：她的{SK/Astei|S3}技能能为全队恢复生命值并提供{B/BT_IMMUNE}效果，从而避免受到首领的{D/BT_DOT_POISON_IR}影响。",
         "fr": "La meilleure option de {C/Healer} {E/Fire} ici : sa {SK/Astei|S3} soigne toute l'équipe et confère {B/BT_IMMUNE}, ce qui protège du {D/BT_DOT_POISON_IR} du boss.",
         "es": "La mejor opción de {C/Healer} de {E/Fire} aquí: su habilidad {SK/Astei|S3} cura a todo el equipo y otorga {B/BT_IMMUNE}, lo que mantiene a raya el {D/BT_DOT_POISON_IR} del jefe."

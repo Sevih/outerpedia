@@ -11,7 +11,7 @@
     {
       "en": "She inflicts {D/BT_DOT_CURSE} with her S1 and S2 and {D/BT_GOLDEN_CURSE} with her S3. Prevent them with {B/BT_IMMUNE} or clear them with {B/BT_REMOVE_DEBUFF}.",
       "jp": "S1とS2で{D/BT_DOT_CURSE}、S3で{D/BT_GOLDEN_CURSE}を付与します。{B/BT_IMMUNE}で防ぐか、{B/BT_REMOVE_DEBUFF}で解除しましょう。",
-      "kr": "S1과 S2로 {D/BT_DOT_CURSE}, S3로 {D/BT_GOLDEN_CURSE}를 부여합니다. {B/BT_IMMUNE}로 막거나 {B/BT_REMOVE_DEBUFF}로 해제하세요.",
+      "kr": "S1과 S2로 {D/BT_DOT_CURSE}, S3로 {D/BT_GOLDEN_CURSE}를 부여합니다. {B/BT_IMMUNE}으로 막거나 {B/BT_REMOVE_DEBUFF}로 해제하세요.",
       "zh": "她的S1和S2会施加{D/BT_DOT_CURSE}，S3会施加{D/BT_GOLDEN_CURSE}。用{B/BT_IMMUNE}预防，或用{B/BT_REMOVE_DEBUFF}解除。",
       "fr": "Son S1 et son S2 infligent {D/BT_DOT_CURSE}, son S3 inflige {D/BT_GOLDEN_CURSE}. Évitez-les avec {B/BT_IMMUNE} ou retirez-les avec {B/BT_REMOVE_DEBUFF}.",
       "es": "Su S1 y su S2 infligen {D/BT_DOT_CURSE}, y su S3 inflige {D/BT_GOLDEN_CURSE}. Evítalos con {B/BT_IMMUNE} o quítalos con {B/BT_REMOVE_DEBUFF}."
@@ -58,7 +58,7 @@
       "reason": {
         "en": "{E/Light} {C/Healer}: when an ally receives a debuff, her {SK/Monad Eva|S2} shortens all of the team's debuffs by 1 turn (2-turn cooldown), and her Burst 3 removes them all. She also has bonus {D/BT_WG_DMG} on her Skill Chain.",
         "jp": "{E/Light}{C/Healer}。味方が弱体効果を受けると{SK/Monad Eva|S2}が全員の弱体効果を1ターン短縮し（再使用2ターン）、バースト3ならすべて解除します。チェーンスキルに{D/BT_WG_DMG}のボーナスもあります。",
-        "kr": "{E/Light} {C/Healer}. 아군이 약화 효과를 받으면 {SK/Monad Eva|S2}가 전원의 약화 효과를 1턴 줄이며(쿨타임 2턴), 버스트 3은 모두 해제합니다. 스킬 체인에 {D/BT_WG_DMG} 보너스도 있습니다.",
+        "kr": "{E/Light} {C/Healer}. 아군이 약화 효과를 받으면 {SK/Monad Eva|S2}이 전원의 약화 효과를 1턴 줄이며(쿨타임 2턴), 버스트 3은 모두 해제합니다. 스킬 체인에 {D/BT_WG_DMG} 보너스도 있습니다.",
         "zh": "{E/Light}{C/Healer}：队友受到减益时，{SK/Monad Eva|S2}使全队减益缩短1回合（冷却2回合），爆发3则会全部解除。连携技能还带有额外{D/BT_WG_DMG}。",
         "fr": "{C/Healer} {E/Light} : quand un allié reçoit un debuff, son {SK/Monad Eva|S2} réduit d'1 tour tous ceux de l'équipe (2 tours de cooldown), et son Burst 3 les retire tous. Elle a aussi un bonus de {D/BT_WG_DMG} sur sa Skill Chain.",
         "es": "{C/Healer} {E/Light}: cuando un aliado recibe un debuff, su {SK/Monad Eva|S2} acorta 1 turno todos los del equipo (2 turnos de cooldown), y su Burst 3 los elimina todos. También tiene {D/BT_WG_DMG} adicional en su Skill Chain."
@@ -69,7 +69,7 @@
       "reason": {
         "en": "Other {B/BT_IMMUNE} options. {P/Viella} and {P/Primine} also bring {B/BT_REMOVE_DEBUFF}.",
         "jp": "その他の{B/BT_IMMUNE}役。{P/Viella}と{P/Primine}は{B/BT_REMOVE_DEBUFF}も持ちます。",
-        "kr": "그 외 {B/BT_IMMUNE} 옵션. {P/Viella}와 {P/Primine}은 {B/BT_REMOVE_DEBUFF}도 제공합니다.",
+        "kr": "그 외 {B/BT_IMMUNE} 옵션. {P/Viella}와 {P/Primine}는 {B/BT_REMOVE_DEBUFF}도 제공합니다.",
         "zh": "其他{B/BT_IMMUNE}选择。{P/Viella}和{P/Primine}还提供{B/BT_REMOVE_DEBUFF}。",
         "fr": "Autres options pour {B/BT_IMMUNE}. {P/Viella} et {P/Primine} apportent aussi {B/BT_REMOVE_DEBUFF}.",
         "es": "Otras opciones de {B/BT_IMMUNE}. {P/Viella} y {P/Primine} también aportan {B/BT_REMOVE_DEBUFF}."
@@ -91,7 +91,7 @@
       "reason": {
         "en": "{E/Light} DPS and the best pick to Break her: {SK/Mystic Sage Ame|S2} and her Chain Finish remove a lot of Weakness Gauge.",
         "jp": "{E/Light}DPSで、ブレイクに最適。{SK/Mystic Sage Ame|S2}とチェーンフィニッシュでWGを大きく減らします。",
-        "kr": "{E/Light} 딜러이자 브레이크에 최적. {SK/Mystic Sage Ame|S2}와 체인 피니시로 WG를 크게 감소시킵니다.",
+        "kr": "{E/Light} 딜러이자 브레이크에 최적. {SK/Mystic Sage Ame|S2}과 체인 피니시로 WG를 크게 감소시킵니다.",
         "zh": "{E/Light}输出，也是使她力竭的最佳人选：{SK/Mystic Sage Ame|S2}与连携收尾能大量减少WG。",
         "fr": "DPS {E/Light} et le meilleur choix pour la break : {SK/Mystic Sage Ame|S2} et son Chain Finish retirent beaucoup de jauge de faiblesse.",
         "es": "DPS {E/Light} y la mejor elección para romperla: {SK/Mystic Sage Ame|S2} y su Chain Finish quitan mucho medidor de debilidad."

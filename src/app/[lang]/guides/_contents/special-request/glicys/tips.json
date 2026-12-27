@@ -11,7 +11,7 @@
     {
       "en": "Right mob applies {D/BT_FREEZE} with its attack.",
       "jp": "右側のモブは攻撃時に{D/BT_FREEZE}を付与します。",
-      "kr": "오른쪽 몹은 공격 시 {D/BT_FREEZE}를 부여합니다.",
+      "kr": "오른쪽 몹은 공격 시 {D/BT_FREEZE}을 부여합니다.",
       "zh": "右侧小怪攻击时施加{D/BT_FREEZE}。",
       "fr": "Le mob de droite applique {D/BT_FREEZE} avec son attaque.",
       "es": "El mob de la derecha aplica {D/BT_FREEZE} con su ataque."
@@ -43,7 +43,7 @@
     {
       "en": "Attacking left mob without killing it will {D/BT_FREEZE} your team unless it's one-shot.",
       "jp": "左側のモブを一撃で倒せない場合、チームが{D/BT_FREEZE}を受けます。",
-      "kr": "왼쪽 몹을 원킬하지 못하면 팀이 {D/BT_FREEZE}를 받습니다.",
+      "kr": "왼쪽 몹을 원킬하지 못하면 팀이 {D/BT_FREEZE}을 받습니다.",
       "zh": "如果不能一击击杀左侧怪物，队伍会被{D/BT_FREEZE}。",
       "fr": "Attaquer le mob de gauche sans le tuer infligera {D/BT_FREEZE} à votre équipe, sauf s'il est one-shot.",
       "es": "Atacar al mob de la izquierda sin matarlo hará que tu equipo reciba {D/BT_FREEZE}, a menos que lo elimines de un solo golpe."

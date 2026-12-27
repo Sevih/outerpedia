@@ -15,7 +15,7 @@
     "reason": {
       "en": "{E/Light} DPS with {D/BT_STEAL_BUFF}.",
       "jp": "{D/BT_STEAL_BUFF}を持つ{E/Light} DPS。",
-      "kr": "{D/BT_STEAL_BUFF}를 가진 {E/Light} DPS.",
+      "kr": "{D/BT_STEAL_BUFF}을 가진 {E/Light} DPS.",
       "zh": "拥有{D/BT_STEAL_BUFF}的{E/Light} DPS。",
       "fr": "DPS {E/Light} avec {D/BT_STEAL_BUFF}.",
       "es": "DPS de {E/Light} con {D/BT_STEAL_BUFF}."
@@ -48,7 +48,7 @@
     "reason": {
       "en": "Great pick with {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}.",
       "jp": "{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}を持つ優秀な選択肢。",
-      "kr": "{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}를 가진 훌륭한 선택.",
+      "kr": "{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}을 가진 훌륭한 선택.",
       "zh": "拥有{D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}的出色选择。",
       "fr": "Excellent choix avec {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}.",
       "es": "Gran elección con {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF}."

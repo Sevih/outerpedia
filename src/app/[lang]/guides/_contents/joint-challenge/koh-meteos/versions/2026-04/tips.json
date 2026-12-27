@@ -3,7 +3,7 @@
     {
       "en": "S1 prioritizes the leftmost enemy - place a {C/Mage} there to avoid triggering the passive AoE.",
       "jp": "S1は最左の敵を優先 - パッシブ全体攻撃を避けるため{C/Mage}を配置。",
-      "kr": "S1은 가장 왼쪽 적을 우선 공격 - 패시브 광역을 피하려면 {C/Mage}를 배치.",
+      "kr": "S1은 가장 왼쪽 적을 우선 공격 - 패시브 광역을 피하려면 {C/Mage}을 배치.",
       "zh": "S1优先攻击最左侧敌人 - 放置{C/Mage}以避免触发被动群攻。",
       "fr": "Le S1 vise l'ennemi le plus à gauche — placez-y un {C/Mage} pour éviter de déclencher l'AoE passive.",
       "es": "S1 prioriza al enemigo más a la izquierda: coloca ahí a un {C/Mage} para evitar activar el AoE pasivo."
@@ -11,7 +11,7 @@
     {
       "en": "Triggers a defense-ignoring AoE when killing with S1/S2 or attacking non-{C/Mage} with S1.",
       "jp": "S1/S2で倒した時、またはS1で非{C/Mage}を攻撃した時に防御無視の全体攻撃を発動。",
-      "kr": "S1/S2로 처치하거나 S1으로 비{C/Mage}를 공격할 때 방어 무시 광역 발동.",
+      "kr": "S1/S2로 처치하거나 S1으로 비{C/Mage}을 공격할 때 방어 무시 광역 발동.",
       "zh": "使用S1/S2击杀或S1攻击非{C/Mage}时触发无视防御的群体攻击。",
       "fr": "Déclenche une AoE qui ignore la defense quand il tue avec S1/S2 ou attaque un non-{C/Mage} avec S1.",
       "es": "Activa un AoE que ignora defensa al matar con S1/S2 o al atacar a no-{C/Mage} con S1."

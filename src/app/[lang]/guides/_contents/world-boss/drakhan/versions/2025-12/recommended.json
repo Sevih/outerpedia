@@ -15,7 +15,7 @@
           "reason": {
             "en": "{C/Healer} with {D/BT_DOT_POISON} and {B/BT_STAT|ST_COUNTER_RATE}.",
             "jp": "{D/BT_DOT_POISON}と{B/BT_STAT|ST_COUNTER_RATE}を持つ{C/Healer}。",
-            "kr": "{D/BT_DOT_POISON}과 {B/BT_STAT|ST_COUNTER_RATE}를 가진 {C/Healer}.",
+            "kr": "{D/BT_DOT_POISON}과 {B/BT_STAT|ST_COUNTER_RATE}을 가진 {C/Healer}.",
             "zh": "拥有{D/BT_DOT_POISON}和{B/BT_STAT|ST_COUNTER_RATE}的{C/Healer}。",
             "fr": "{C/Healer} avec {D/BT_DOT_POISON} et {B/BT_STAT|ST_COUNTER_RATE}.",
             "es": "{C/Healer} con {D/BT_DOT_POISON} y {B/BT_STAT|ST_COUNTER_RATE}."

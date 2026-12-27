@@ -237,7 +237,7 @@ export const LABELS = {
   body_noteOtherDailies: {
     en: 'Note: Other dailies like the Hypnotic Frog Hall are also valuable, but they use {I-I/Frog Hall Ticket}, not {I-I/Stamina}.',
     jp: '注意：催眠カエルの殿堂など他のデイリーも価値がありますが、{I-I/Stamina}ではなく{I-I/Frog Hall Ticket}を使用します。',
-    kr: '참고: 최면 개구리의 전당 등 다른 일일 과제도 가치 있지만, {I-I/Stamina}가 아닌 {I-I/Frog Hall Ticket}을 사용합니다.',
+    kr: '참고: 최면 개구리의 전당 등 다른 일일 과제도 가치 있지만, {I-I/Stamina}이 아닌 {I-I/Frog Hall Ticket}을 사용합니다.',
     zh: '注意：催眠青蛙殿堂等其他每日任务也很有价值，但使用{I-I/Frog Hall Ticket}而非{I-I/Stamina}。',
     fr: "Note : D'autres dailies comme le Hypnotic Frog Hall sont aussi intéressantes, mais elles utilisent des {I-I/Frog Hall Ticket} et non de la {I-I/Stamina}.",
     es: 'Nota: Otras misiones diarias como el Salón de Ranas Hipnóticas también son valiosas, pero usan {I-I/Frog Hall Ticket}, no {I-I/Stamina}.',

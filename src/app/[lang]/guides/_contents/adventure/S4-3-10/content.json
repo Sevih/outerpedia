@@ -77,7 +77,7 @@
       "reason": {
         "en": "{E/Light} DPS and the best pick for the Break, with bonus {D/BT_WG_DMG} on her {SK/Mystic Sage Ame|S2} and her Skill Chain.",
         "jp": "{E/Light}DPSで、ブレイクに最適。{SK/Mystic Sage Ame|S2}とチェーンスキルに{D/BT_WG_DMG}のボーナスがあります。",
-        "kr": "{E/Light} 딜러이자 브레이크에 최적. {SK/Mystic Sage Ame|S2}와 스킬 체인에 {D/BT_WG_DMG} 보너스가 있습니다.",
+        "kr": "{E/Light} 딜러이자 브레이크에 최적. {SK/Mystic Sage Ame|S2}과 스킬 체인에 {D/BT_WG_DMG} 보너스가 있습니다.",
         "zh": "{E/Light}输出，也是打力竭的最佳人选：{SK/Mystic Sage Ame|S2}和连携技能带有额外{D/BT_WG_DMG}。",
         "fr": "DPS {E/Light} et le meilleur choix pour le Break, avec un bonus de {D/BT_WG_DMG} sur son {SK/Mystic Sage Ame|S2} et sa Skill Chain.",
         "es": "DPS {E/Light} y la mejor elección para el Break, con {D/BT_WG_DMG} adicional en su {SK/Mystic Sage Ame|S2} y su Skill Chain."
@@ -99,7 +99,7 @@
       "reason": {
         "en": "{E/Light} support: against Irregular Monsters, her {SK/Skadi|S2} inflicts {D/BT_STAT|ST_DEF} through Resilience and immunity, which also keeps a debuff on the boss.",
         "jp": "{E/Light}サポート。イレギュラーモンスターに対し、{SK/Skadi|S2}が効果抵抗と免疫を無視して{D/BT_STAT|ST_DEF}を付与し、弱体効果の維持にも役立ちます。",
-        "kr": "{E/Light} 서포터. 이레귤러 몬스터에게 {SK/Skadi|S2}가 효과 저항과 면역을 무시하고 {D/BT_STAT|ST_DEF}를 부여하여 약화 효과 유지에도 도움이 됩니다.",
+        "kr": "{E/Light} 서포터. 이레귤러 몬스터에게 {SK/Skadi|S2}이 효과 저항과 면역을 무시하고 {D/BT_STAT|ST_DEF}를 부여하여 약화 효과 유지에도 도움이 됩니다.",
         "zh": "{E/Light}辅助：对异型怪时，{SK/Skadi|S2}无视效果抵抗与免疫施加{D/BT_STAT|ST_DEF}，也有助于维持减益。",
         "fr": "Support {E/Light} : contre les Irregular, son {SK/Skadi|S2} inflige {D/BT_STAT|ST_DEF} malgré la Résilience et l'immunité, ce qui garde aussi un debuff sur le Boss.",
         "es": "Soporte {E/Light}: contra Irregulars, su {SK/Skadi|S2} inflige {D/BT_STAT|ST_DEF} pese a la Resiliencia y la inmunidad, lo que además mantiene un debuff en el jefe."

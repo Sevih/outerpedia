@@ -31,7 +31,7 @@
       "reason": {
         "en": "For {B/BT_IMMUNE} and {B/BT_REMOVE_DEBUFF}.",
         "jp": "{B/BT_IMMUNE}と{B/BT_REMOVE_DEBUFF}持ち。",
-        "kr": "{B/BT_IMMUNE}와 {B/BT_REMOVE_DEBUFF} 보유.",
+        "kr": "{B/BT_IMMUNE}과 {B/BT_REMOVE_DEBUFF} 보유.",
         "zh": "拥有{B/BT_IMMUNE}和{B/BT_REMOVE_DEBUFF}。",
         "fr": "Pour {B/BT_IMMUNE} et {B/BT_REMOVE_DEBUFF}.",
         "es": "Para {B/BT_IMMUNE} y {B/BT_REMOVE_DEBUFF}."

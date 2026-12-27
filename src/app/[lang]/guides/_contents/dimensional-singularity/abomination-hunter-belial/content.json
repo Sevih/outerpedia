@@ -43,7 +43,7 @@
         {
           "en": "Apply {D/BT_FREEZE} on the boss to trigger Hunting Time's +100% DMG taken effect.",
           "jp": "ボスに{D/BT_FREEZE}を付与して、狩りの時間の被ダメージ+100%効果を発動させる。",
-          "kr": "보스에게 {D/BT_FREEZE}를 부여해 수렵의 시간의 피해 +100% 효과를 발동시키세요.",
+          "kr": "보스에게 {D/BT_FREEZE}을 부여해 수렵의 시간의 피해 +100% 효과를 발동시키세요.",
           "zh": "对首领附加{D/BT_FREEZE}以触发狩猎时刻的受到伤害+100%效果。",
           "fr": "Appliquez {D/BT_FREEZE} sur le Boss pour déclencher l'effet +100% de dégâts subis de Hunting Time.",
           "es": "Aplica {D/BT_FREEZE} en el jefe para activar el efecto de +100% de daño recibido de Hunting Time."
@@ -51,7 +51,7 @@
         {
           "en": "Reapply {D/BT_FREEZE} every turn since the boss self-cleanses 1 debuff per turn — bring multiple Freeze sources or a frequent reapplier.",
           "jp": "ボスは毎ターン弱体効果を1個解除するため、毎ターン{D/BT_FREEZE}を再付与する必要がある。複数の凍結源、または頻繁に再付与できるユニットを採用する。",
-          "kr": "보스가 매턴 약화 효과 1개를 해제하므로 {D/BT_FREEZE}를 매턴 재부여해야 합니다. 여러 빙결 소스나 빈번한 재부여 캐릭터를 채용하세요.",
+          "kr": "보스가 매턴 약화 효과 1개를 해제하므로 {D/BT_FREEZE}을 매턴 재부여해야 합니다. 여러 빙결 소스나 빈번한 재부여 캐릭터를 채용하세요.",
           "zh": "首领每回合解除1个弱化效果，因此需要每回合重新附加{D/BT_FREEZE}——携带多个冰冻来源或可频繁重附加的角色。",
           "fr": "Réappliquez {D/BT_FREEZE} chaque tour puisque le Boss purifie 1 debuff par tour — emmenez plusieurs sources de Freeze ou un personnage capable de le réappliquer fréquemment.",
           "es": "Reaplica {D/BT_FREEZE} cada turno ya que el jefe se autopurifica 1 debuff por turno — trae múltiples fuentes de Congelación o un reaplicador frecuente."
@@ -81,7 +81,7 @@
           "reason": {
             "en": "Applies {D/BT_FREEZE} and other debuffs, plus {D/BT_EXTEND_DEBUFF}.",
             "jp": "{D/BT_FREEZE}や他の弱体効果を付与し、{D/BT_EXTEND_DEBUFF}も持つ。",
-            "kr": "{D/BT_FREEZE}와 기타 약화 효과를 부여하며 {D/BT_EXTEND_DEBUFF}도 제공합니다.",
+            "kr": "{D/BT_FREEZE}과 기타 약화 효과를 부여하며 {D/BT_EXTEND_DEBUFF}도 제공합니다.",
             "zh": "附加{D/BT_FREEZE}及其他弱化效果，并提供{D/BT_EXTEND_DEBUFF}。",
             "fr": "Applique {D/BT_FREEZE} et d'autres debuffs, ainsi que {D/BT_EXTEND_DEBUFF}.",
             "es": "Aplica {D/BT_FREEZE} y otros debuffs, además de {D/BT_EXTEND_DEBUFF}."
@@ -103,7 +103,7 @@
           "reason": {
             "en": "{D/BT_EXTEND_DEBUFF} and {D/BT_DOT_LIGHTNING}.",
             "jp": "{D/BT_EXTEND_DEBUFF}と{D/BT_DOT_LIGHTNING}を提供する。",
-            "kr": "{D/BT_EXTEND_DEBUFF}과 {D/BT_DOT_LIGHTNING}을 제공합니다.",
+            "kr": "{D/BT_EXTEND_DEBUFF}와 {D/BT_DOT_LIGHTNING}을 제공합니다.",
             "zh": "提供{D/BT_EXTEND_DEBUFF}与{D/BT_DOT_LIGHTNING}。",
             "fr": "{D/BT_EXTEND_DEBUFF} et {D/BT_DOT_LIGHTNING}.",
             "es": "{D/BT_EXTEND_DEBUFF} y {D/BT_DOT_LIGHTNING}."
@@ -141,7 +141,7 @@
           "reason": {
             "en": "Pick 3. EE grants {B/BT_STAT|ST_CRITICAL_DMG_RATE} to {C/Striker} allies. Cast S2 once, then let her die.",
             "jp": "3体から選択。EEで{C/Striker}味方に{B/BT_STAT|ST_CRITICAL_DMG_RATE}を付与する。S2を1回撃ってから倒れさせる。",
-            "kr": "3명 중 선택. EE로 {C/Striker} 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}을 부여합니다. S2를 한 번 사용한 뒤 사망시키세요.",
+            "kr": "3명 중 선택. EE로 {C/Striker} 아군에게 {B/BT_STAT|ST_CRITICAL_DMG_RATE}를 부여합니다. S2를 한 번 사용한 뒤 사망시키세요.",
             "zh": "三选一。EE为{C/Striker}盟友提供{B/BT_STAT|ST_CRITICAL_DMG_RATE}。使用一次S2后让她阵亡。",
             "fr": "À choisir parmi 3. L'EE octroie {B/BT_STAT|ST_CRITICAL_DMG_RATE} aux alliés {C/Striker}. Lancez son S2 une fois puis laissez-la mourir.",
             "es": "Elige 3. La EE otorga {B/BT_STAT|ST_CRITICAL_DMG_RATE} a {C/Striker} aliados. Lanza el S2 una vez, luego déjala morir."
@@ -201,7 +201,7 @@
           "reason": {
             "en": "{D/BT_EXTEND_DEBUFF} and {D/BT_DOT_LIGHTNING} to cover {D/ETERNAL_BLEEDING} stacks.",
             "jp": "{D/BT_EXTEND_DEBUFF}と{D/BT_DOT_LIGHTNING}で{D/ETERNAL_BLEEDING}スタックを補う。",
-            "kr": "{D/BT_EXTEND_DEBUFF}과 {D/BT_DOT_LIGHTNING}으로 {D/ETERNAL_BLEEDING} 스택을 보충합니다.",
+            "kr": "{D/BT_EXTEND_DEBUFF}와 {D/BT_DOT_LIGHTNING}으로 {D/ETERNAL_BLEEDING} 스택을 보충합니다.",
             "zh": "以{D/BT_EXTEND_DEBUFF}与{D/BT_DOT_LIGHTNING}补充{D/ETERNAL_BLEEDING}层数。",
             "fr": "{D/BT_EXTEND_DEBUFF} et {D/BT_DOT_LIGHTNING} pour couvrir les stacks d'{D/ETERNAL_BLEEDING}.",
             "es": "{D/BT_EXTEND_DEBUFF} y {D/BT_DOT_LIGHTNING} para cubrir las cargas de {D/ETERNAL_BLEEDING}."
@@ -212,7 +212,7 @@
           "reason": {
             "en": "{D/BT_EXTEND_DEBUFF} and extra debuffs to cover {D/ETERNAL_BLEEDING} stacks.",
             "jp": "{D/BT_EXTEND_DEBUFF}と追加の弱体効果で{D/ETERNAL_BLEEDING}スタックを補う。",
-            "kr": "{D/BT_EXTEND_DEBUFF}과 추가 약화 효과로 {D/ETERNAL_BLEEDING} 스택을 보충합니다.",
+            "kr": "{D/BT_EXTEND_DEBUFF}와 추가 약화 효과로 {D/ETERNAL_BLEEDING} 스택을 보충합니다.",
             "zh": "以{D/BT_EXTEND_DEBUFF}与额外弱化效果补充{D/ETERNAL_BLEEDING}层数。",
             "fr": "{D/BT_EXTEND_DEBUFF} et des debuffs supplémentaires pour couvrir les stacks d'{D/ETERNAL_BLEEDING}.",
             "es": "{D/BT_EXTEND_DEBUFF} y debuffs extra para cubrir {D/ETERNAL_BLEEDING} pilas."
@@ -223,7 +223,7 @@
           "reason": {
             "en": "{B/BT_REMOVE_DEBUFF} and {B/BT_CALL_BACKUP}, plus {B/BT_IMMUNE} and {D/BT_FREEZE}.",
             "jp": "{B/BT_REMOVE_DEBUFF}と{B/BT_CALL_BACKUP}、加えて{B/BT_IMMUNE}と{D/BT_FREEZE}。",
-            "kr": "{B/BT_REMOVE_DEBUFF}과 {B/BT_CALL_BACKUP}, 추가로 {B/BT_IMMUNE}과 {D/BT_FREEZE}.",
+            "kr": "{B/BT_REMOVE_DEBUFF}와 {B/BT_CALL_BACKUP}, 추가로 {B/BT_IMMUNE}과 {D/BT_FREEZE}.",
             "zh": "提供{B/BT_REMOVE_DEBUFF}与{B/BT_CALL_BACKUP}，以及{B/BT_IMMUNE}与{D/BT_FREEZE}。",
             "fr": "{B/BT_REMOVE_DEBUFF} et {B/BT_CALL_BACKUP}, ainsi que {B/BT_IMMUNE} et {D/BT_FREEZE}.",
             "es": "{B/BT_REMOVE_DEBUFF} y {B/BT_CALL_BACKUP}, más {B/BT_IMMUNE} y {D/BT_FREEZE}."

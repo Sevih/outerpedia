@@ -15,7 +15,7 @@
     "reason": {
       "en": "{D/BT_STEAL_BUFF} boss's {B/BT_INVINCIBLE}.",
       "jp": "ボスの{B/BT_INVINCIBLE}を{D/BT_STEAL_BUFF}。",
-      "kr": "보스의 {B/BT_INVINCIBLE}를 {D/BT_STEAL_BUFF}.",
+      "kr": "보스의 {B/BT_INVINCIBLE}을 {D/BT_STEAL_BUFF}.",
       "zh": "{D/BT_STEAL_BUFF}首领的{B/BT_INVINCIBLE}。",
       "fr": "{D/BT_STEAL_BUFF} le {B/BT_INVINCIBLE} du boss.",
       "es": "{B/BT_INVINCIBLE} del jefe {D/BT_STEAL_BUFF}."
@@ -26,7 +26,7 @@
     "reason": {
       "en": "{D/BT_REMOVE_BUFF} boss's {B/BT_INVINCIBLE}.",
       "jp": "ボスの{B/BT_INVINCIBLE}を{D/BT_REMOVE_BUFF}。",
-      "kr": "보스의 {B/BT_INVINCIBLE}를 {D/BT_REMOVE_BUFF}.",
+      "kr": "보스의 {B/BT_INVINCIBLE}을 {D/BT_REMOVE_BUFF}.",
       "zh": "{D/BT_REMOVE_BUFF}首领的{B/BT_INVINCIBLE}。",
       "fr": "{D/BT_REMOVE_BUFF} le {B/BT_INVINCIBLE} du boss.",
       "es": "{B/BT_INVINCIBLE} del jefe {D/BT_REMOVE_BUFF}."
@@ -37,7 +37,7 @@
     "reason": {
       "en": "{C/Striker} with {B/BT_STAT|ST_COUNTER_RATE} (boss is fast).",
       "jp": "{B/BT_STAT|ST_COUNTER_RATE}持ちの{C/Striker}（ボスが速い）。",
-      "kr": "{B/BT_STAT|ST_COUNTER_RATE}를 가진 {C/Striker} (보스가 빠름).",
+      "kr": "{B/BT_STAT|ST_COUNTER_RATE}을 가진 {C/Striker} (보스가 빠름).",
       "zh": "拥有{B/BT_STAT|ST_COUNTER_RATE}的{C/Striker}（首领速度快）。",
       "fr": "{C/Striker} avec {B/BT_STAT|ST_COUNTER_RATE} (le boss est rapide).",
       "es": "{C/Striker} con {B/BT_STAT|ST_COUNTER_RATE} (el jefe es rápido)."

@@ -1099,7 +1099,7 @@ export const LABELS = {
   faq_badSubstats_a: {
     en: "If you don't want to use {I-I/Transistone (Total)}, keep it as transcend fodder. If you do have enough total Transistones, reroll until you get 3 good sub-stats, then use a {I-I/Transistone (Individual)} to fix the last one.",
     jp: '{I-I/Transistone (Total)}を使いたくない場合は、突破用素材として保存。十分なトランストーン(全体)がある場合は、3つの良いサブオプションが出るまで再抽選し、最後の1つを{I-I/Transistone (Individual)}で修正しましょう。',
-    kr: '{I-I/Transistone (Total)}을 사용하고 싶지 않다면 돌파 재료로 보관하세요. 충분한 트랜스톤(전체)이 있다면 3개의 좋은 서브 옵션이 나올 때까지 재추첨하고, 마지막 하나는 {I-I/Transistone (Individual)}로 수정하세요.',
+    kr: '{I-I/Transistone (Total)}을 사용하고 싶지 않다면 돌파 재료로 보관하세요. 충분한 트랜스톤(전체)이 있다면 3개의 좋은 서브 옵션이 나올 때까지 재추첨하고, 마지막 하나는 {I-I/Transistone (Individual)}으로 수정하세요.',
     zh: '如果你不想用{I-I/Transistone (Total)}，就作为突破材料保存。如果你有足够的全体转换石，重随直到获得3条好的副属性，然后用{I-I/Transistone (Individual)}修正最后一条。',
     fr: "Si vous ne voulez pas utiliser de {I-I/Transistone (Total)}, gardez-le comme fodder de transcend. Si vous avez assez de Transistones Total, rerollez jusqu'à obtenir 3 bonnes substats, puis utilisez un {I-I/Transistone (Individual)} pour fixer la dernière.",
     es: 'Si no quieres usar {I-I/Transistone (Total)}, guárdalo como fodder de trascendencia. Si tienes suficientes Transistones en total, haz reroll hasta conseguir 3 buenas sub-stats, luego usa un {I-I/Transistone (Individual)} para arreglar la última.',

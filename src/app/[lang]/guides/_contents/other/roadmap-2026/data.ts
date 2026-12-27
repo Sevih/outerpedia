@@ -52,7 +52,7 @@ export const LABELS = {
   seeSecondHalf: {
     en: 'This meeting only covered January to July — the rest of the year is in {L/2026 Roadmap — Second Half|/guides/other/roadmap-2026-h2}.',
     jp: 'この懇談会が扱ったのは1月〜7月までです。年内の残りは{L/2026年ロードマップ（後半）|/guides/other/roadmap-2026-h2}をご覧ください。',
-    kr: '이 간담회가 다룬 범위는 1월~7월까지입니다. 남은 기간은 {L/2026 로드맵 (하반기)|/guides/other/roadmap-2026-h2}를 참고하세요.',
+    kr: '이 간담회가 다룬 범위는 1월~7월까지입니다. 남은 기간은 {L/2026 로드맵 (하반기)|/guides/other/roadmap-2026-h2}을 참고하세요.',
     zh: '本次会议仅涵盖1月至7月，年内其余部分见{L/2026路线图（下半年）|/guides/other/roadmap-2026-h2}。',
     fr: "Ce meeting ne couvrait que janvier à juillet — la suite de l'année est dans {L/Roadmap 2026 — Deuxième moitié|/guides/other/roadmap-2026-h2}.",
     es: 'Esta reunión solo cubrió de enero a julio — el resto del año está en {L/2026 Roadmap — Second Half|/guides/other/roadmap-2026-h2}.',

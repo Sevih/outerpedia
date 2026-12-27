@@ -2,7 +2,7 @@
   "intro": {
     "en": "{E/Dark}-element {C/Mage} boss featured in the Dimensional Singularity rotation. Frontmost-target punisher: S1 deals 20% Max HP fixed damage if the front slot is not a {C/Defender}. Damage taken scales with the boss's own buffs (+10%/buff), while damage dealt by the boss scales with debuffs inflicted on it (+5%/debuff). Immune to {D/BT_REMOVE_BUFF} and {D/BT_ACTION_GAUGE}.",
     "jp": "次元特異点ローテーションに登場する{E/Dark}属性{C/Mage}ボス。最前列を狙うパニッシャー：最前の対象が{C/Defender}でない場合、S1で最大HPの20%固定ダメージ。ボスへのダメージは自分の強化効果1個あたり+10%、ボスのダメージは自分に付与された弱体効果1個あたり+5%増加する。{D/BT_REMOVE_BUFF}と{D/BT_ACTION_GAUGE}に免疫。",
-    "kr": "차원 특이점 로테이션에 등장하는 {E/Dark} 속성 {C/Mage} 보스. 최전열 처벌형: 최전열 대상이 {C/Defender}가 아니면 S1로 최대 체력의 20% 고정 피해. 보스에게 주는 피해는 자신의 강화 효과 1개당 +10%, 보스가 주는 피해는 자신에게 부여된 약화 효과 1개당 +5% 증가합니다. {D/BT_REMOVE_BUFF}과 {D/BT_ACTION_GAUGE}에 면역.",
+    "kr": "차원 특이점 로테이션에 등장하는 {E/Dark} 속성 {C/Mage} 보스. 최전열 처벌형: 최전열 대상이 {C/Defender}이 아니면 S1로 최대 체력의 20% 고정 피해. 보스에게 주는 피해는 자신의 강화 효과 1개당 +10%, 보스가 주는 피해는 자신에게 부여된 약화 효과 1개당 +5% 증가합니다. {D/BT_REMOVE_BUFF}와 {D/BT_ACTION_GAUGE}에 면역.",
     "zh": "出现在次元奇点轮换中的{E/Dark}属性{C/Mage}首领。最前排惩罚型：若最前排目标非{C/Defender}，S1造成相当于最大生命值20%的固定伤害。对首领造成的伤害随首领自身强化效果（+10%/层）增加，首领造成的伤害随自身弱化效果（+5%/层）增加。免疫{D/BT_REMOVE_BUFF}和{D/BT_ACTION_GAUGE}。",
     "fr": "Boss {E/Dark} {C/Mage} présent dans la rotation de la Singularité dimensionnelle. Punisseur de la cible la plus en avant : le S1 inflige 20% des HP max en dégâts fixes si l'emplacement avant n'est pas un {C/Defender}. Les dégâts subis évoluent avec les propres buffs du Boss (+10%/buff), tandis que les dégâts infligés par le Boss évoluent avec les debuffs qui lui sont infligés (+5%/debuff). Immunisé à {D/BT_REMOVE_BUFF} et {D/BT_ACTION_GAUGE}.",
     "es": "Jefe de elemento {E/Dark} {C/Mage} presente en la rotación de la Singularidad Dimensional. Castigador del objetivo frontal: S1 inflige 20% del HP máximo de daño fijo si el puesto delantero no es un {C/Defender}. El daño recibido escala con los propios bonos del jefe (+10%/bono), mientras que el daño infligido por el jefe escala con los debuffs que se le apliquen (+5%/debuff). Inmune a {D/BT_REMOVE_BUFF} y {D/BT_ACTION_GAUGE}."
@@ -96,7 +96,7 @@
           "reason": {
             "en": "Main DPS — equip {I-W/Heartunder's Blade} for {D/BT_DOT_BURN}; self-applies {B/BT_COUNTERATTACK} and {B/BT_UNDEAD}. Use S3, then loop S2 (burst 1) until turns run out.",
             "jp": "メインDPS — {I-W/Heartunder's Blade}で{D/BT_DOT_BURN}を付与。自身に{B/BT_COUNTERATTACK}と{B/BT_UNDEAD}を付与する。S3使用後、ターンが尽きるまでS2（バースト1）をループする。",
-            "kr": "메인 딜러 — {I-W/Heartunder's Blade}로 {D/BT_DOT_BURN}을 부여하고, 자신에게 {B/BT_COUNTERATTACK}와 {B/BT_UNDEAD}를 부여합니다. S3 후 턴이 다할 때까지 S2(버스트 1)를 반복합니다.",
+            "kr": "메인 딜러 — {I-W/Heartunder's Blade}로 {D/BT_DOT_BURN}을 부여하고, 자신에게 {B/BT_COUNTERATTACK}과 {B/BT_UNDEAD}를 부여합니다. S3 후 턴이 다할 때까지 S2(버스트 1)를 반복합니다.",
             "zh": "主C — 装备{I-W/Heartunder's Blade}附加{D/BT_DOT_BURN}，自身附加{B/BT_COUNTERATTACK}与{B/BT_UNDEAD}。先开S3，然后循环S2（爆发1阶）直到回合数耗尽。",
             "fr": "DPS principal — équipe {I-W/Heartunder's Blade} pour {D/BT_DOT_BURN} ; s'applique lui-même {B/BT_COUNTERATTACK} et {B/BT_UNDEAD}. S3 puis boucle de S2 (burst 1) jusqu'à épuisement des tours.",
             "es": "DPS principal — equipa {I-W/Heartunder's Blade} para {D/BT_DOT_BURN}; se autoaplica {B/BT_COUNTERATTACK} y {B/BT_UNDEAD}. Usa S3, luego repite S2 (burst 1) hasta que se acaben los turnos."
@@ -200,7 +200,7 @@
           "reason": {
             "en": "{D/BT_EXTEND_DEBUFF} to keep {D/ETERNAL_BLEEDING} stacks alive.",
             "jp": "{D/BT_EXTEND_DEBUFF}で{D/ETERNAL_BLEEDING}スタックを維持する。",
-            "kr": "{D/BT_EXTEND_DEBUFF}으로 {D/ETERNAL_BLEEDING} 스택을 유지합니다.",
+            "kr": "{D/BT_EXTEND_DEBUFF}로 {D/ETERNAL_BLEEDING} 스택을 유지합니다.",
             "zh": "以{D/BT_EXTEND_DEBUFF}维持{D/ETERNAL_BLEEDING}层数。",
             "fr": "{D/BT_EXTEND_DEBUFF} pour maintenir les stacks d'{D/ETERNAL_BLEEDING} actifs.",
             "es": "{D/BT_EXTEND_DEBUFF} para mantener vivas las cargas de {D/ETERNAL_BLEEDING}."
@@ -211,7 +211,7 @@
           "reason": {
             "en": "{D/BT_SEALED} and {D/BT_EXTEND_DEBUFF}.",
             "jp": "{D/BT_SEALED}と{D/BT_EXTEND_DEBUFF}を提供する。",
-            "kr": "{D/BT_SEALED}과 {D/BT_EXTEND_DEBUFF}을 제공합니다.",
+            "kr": "{D/BT_SEALED}와 {D/BT_EXTEND_DEBUFF}를 제공합니다.",
             "zh": "提供{D/BT_SEALED}与{D/BT_EXTEND_DEBUFF}。",
             "fr": "{D/BT_SEALED} et {D/BT_EXTEND_DEBUFF}.",
             "es": "{D/BT_SEALED} y {D/BT_EXTEND_DEBUFF}."

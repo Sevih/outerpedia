@@ -11,7 +11,7 @@
     {
       "en": "Bring {B/BT_REMOVE_DEBUFF} and/or {B/BT_IMMUNE} to negates Alpha.",
       "jp": "{B/BT_REMOVE_DEBUFF}や{B/BT_IMMUNE}を持参してアルファを無効化しましょう。",
-      "kr": "{B/BT_REMOVE_DEBUFF}나 {B/BT_IMMUNE}를 가져가 알파를 무효화하세요.",
+      "kr": "{B/BT_REMOVE_DEBUFF}나 {B/BT_IMMUNE}을 가져가 알파를 무효화하세요.",
       "zh": "携带{B/BT_REMOVE_DEBUFF}和/或{B/BT_IMMUNE}来无效化阿尔法。",
       "fr": "Emmenez du {B/BT_REMOVE_DEBUFF} et/ou du {B/BT_IMMUNE} pour neutraliser Alpha.",
       "es": "Trae a {B/BT_REMOVE_DEBUFF} y/o {B/BT_IMMUNE} para anular a Alpha."
@@ -83,7 +83,7 @@
       "reason": {
         "en": "{C/Healer} options with {B/BT_IMMUNE} and/or {B/BT_REMOVE_DEBUFF}.",
         "jp": "{B/BT_IMMUNE}や{B/BT_REMOVE_DEBUFF}を持つ{C/Healer}。",
-        "kr": "{B/BT_IMMUNE}나 {B/BT_REMOVE_DEBUFF}를 보유한 {C/Healer}.",
+        "kr": "{B/BT_IMMUNE}이나 {B/BT_REMOVE_DEBUFF}를 보유한 {C/Healer}.",
         "zh": "拥有{B/BT_IMMUNE}和/或{B/BT_REMOVE_DEBUFF}的{C/Healer}。",
         "fr": "Options {C/Healer} avec {B/BT_IMMUNE} et/ou {B/BT_REMOVE_DEBUFF}.",
         "es": "{C/Healer} opciones con {B/BT_IMMUNE} y/o {B/BT_REMOVE_DEBUFF}."

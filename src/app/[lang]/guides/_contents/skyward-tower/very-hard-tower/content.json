@@ -35,7 +35,7 @@
     "steal-buff-and-redistribute-buff": {
       "en": "{D/BT_STEAL_BUFF} and {D/BT_REDISTRIBUTE_BUFF} is the key here.",
       "jp": "ここでは{D/BT_STEAL_BUFF}と{D/BT_REDISTRIBUTE_BUFF}が鍵となります。",
-      "kr": "여기서는 {D/BT_STEAL_BUFF}와 {D/BT_REDISTRIBUTE_BUFF}가 핵심입니다.",
+      "kr": "여기서는 {D/BT_STEAL_BUFF}과 {D/BT_REDISTRIBUTE_BUFF}가 핵심입니다.",
       "zh": "此处的关键是{D/BT_STEAL_BUFF}和{D/BT_REDISTRIBUTE_BUFF}。",
       "fr": "{D/BT_STEAL_BUFF} et {D/BT_REDISTRIBUTE_BUFF} sont la clé ici.",
       "es": "{D/BT_STEAL_BUFF} y {D/BT_REDISTRIBUTE_BUFF} son la clave aquí."
@@ -99,7 +99,7 @@
     "stat-in-her-kit": {
       "en": "{B/BT_STAT|ST_COUNTER_RATE} in her kit.",
       "jp": "スキルに{B/BT_STAT|ST_COUNTER_RATE}を持っています。",
-      "kr": "스킬에 {B/BT_STAT|ST_COUNTER_RATE}를 보유.",
+      "kr": "스킬에 {B/BT_STAT|ST_COUNTER_RATE}을 보유.",
       "zh": "技能组中带有{B/BT_STAT|ST_COUNTER_RATE}。",
       "fr": "{B/BT_STAT|ST_COUNTER_RATE} dans son kit.",
       "es": "{B/BT_STAT|ST_COUNTER_RATE} en su kit."
@@ -123,7 +123,7 @@
     "one-of-the-best-ways-to-counter-": {
       "en": "One of the best ways to counter it is to utilize {B/BT_STAT|ST_COUNTER_RATE} to accumulate chain points faster.",
       "jp": "最善の対策の一つは、{B/BT_STAT|ST_COUNTER_RATE}を活用してチェーンポイントを早く貯めることです。",
-      "kr": "가장 좋은 대처법 중 하나는 {B/BT_STAT|ST_COUNTER_RATE}를 활용해 체인 포인트를 빠르게 쌓는 것입니다.",
+      "kr": "가장 좋은 대처법 중 하나는 {B/BT_STAT|ST_COUNTER_RATE}을 활용해 체인 포인트를 빠르게 쌓는 것입니다.",
       "zh": "应对此首领的最佳方式之一是利用{B/BT_STAT|ST_COUNTER_RATE}更快地累积连携点数。",
       "fr": "L'une des meilleures façons de la contrer est d'utiliser {B/BT_STAT|ST_COUNTER_RATE} pour accumuler des chain points plus vite.",
       "es": "Una de las mejores formas de contrarrestarlo es utilizar {B/BT_STAT|ST_COUNTER_RATE} para acumular puntos de cadena más rápido."
@@ -131,7 +131,7 @@
     "another-way-to-counter-it-is-by-": {
       "en": "Another way to counter it is by using {P/Ember} with enough {S/EFF} to inflict {D/BT_DOT_BURN}.",
       "jp": "もう一つの対策は、{S/EFF}を十分に積んだ{P/Ember}で{D/BT_DOT_BURN}を付与することです。",
-      "kr": "또 다른 대처법은 충분한 {S/EFF}를 갖춘 {P/Ember}로 {D/BT_DOT_BURN}을 부여하는 것입니다.",
+      "kr": "또 다른 대처법은 충분한 {S/EFF}을 갖춘 {P/Ember}로 {D/BT_DOT_BURN}을 부여하는 것입니다.",
       "zh": "另一种应对方式是使用携带足够{S/EFF}的{P/Ember}来施加{D/BT_DOT_BURN}。",
       "fr": "Une autre façon de la contrer est d'utiliser {P/Ember} avec assez d'{S/EFF} pour infliger {D/BT_DOT_BURN}.",
       "es": "Otra forma de contrarrestarlo es usando {P/Ember} con suficiente {S/EFF} para infligir {D/BT_DOT_BURN}."
@@ -147,7 +147,7 @@
     "control-and-focus-the-core-to-pr": {
       "en": "Control and focus the core to prevent {P/Poolside Trickster Regina} to play. Both priority reductions and {D/BT_STUN}.",
       "jp": "{P/Poolside Trickster Regina}に行動させないよう、コアを制圧・集中攻撃しましょう。行動順低下と{D/BT_STUN}の両方を使います。",
-      "kr": "{P/Poolside Trickster Regina}이(가) 행동하지 못하도록 코어를 제압하고 집중 공격하세요. 행동 순서 감소와 {D/BT_STUN} 모두 활용합니다.",
+      "kr": "{P/Poolside Trickster Regina}가(가) 행동하지 못하도록 코어를 제압하고 집중 공격하세요. 행동 순서 감소와 {D/BT_STUN} 모두 활용합니다.",
       "zh": "控制并集火核心,避免{P/Poolside Trickster Regina}行动。行动顺序降低和{D/BT_STUN}都要使用。",
       "fr": "Contrôlez et focus le core pour empêcher {P/Poolside Trickster Regina} de jouer. À la fois réduction de priority et {D/BT_STUN}.",
       "es": "Controla y enfoca el núcleo para evitar que {P/Poolside Trickster Regina} actúe. Tanto reducciones de prioridad como {D/BT_STUN}."
@@ -163,7 +163,7 @@
     "bring-remove-debuff-and-you-ll-b": {
       "en": "Bring {B/BT_REMOVE_DEBUFF} and you'll be fine.",
       "jp": "{B/BT_REMOVE_DEBUFF}を編成すれば問題ありません。",
-      "kr": "{B/BT_REMOVE_DEBUFF}을 데려가면 괜찮습니다.",
+      "kr": "{B/BT_REMOVE_DEBUFF}를 데려가면 괜찮습니다.",
       "zh": "带上{B/BT_REMOVE_DEBUFF}就没问题。",
       "fr": "Emmenez {B/BT_REMOVE_DEBUFF} et tout ira bien.",
       "es": "Trae {B/BT_REMOVE_DEBUFF} y estarás bien."
@@ -171,7 +171,7 @@
     "sk-caren-s2-will-automatically-t": {
       "en": "{SK/Caren|S2} will automatically target {P/Fatal} and {SK/Caren|S1} will hit both target.",
       "jp": "{SK/Caren|S2}は自動で{P/Fatal}を狙い、{SK/Caren|S1}は両方の敵にヒットします。",
-      "kr": "{SK/Caren|S2}는 자동으로 {P/Fatal}을 노리고, {SK/Caren|S1}은 두 대상 모두에게 명중합니다.",
+      "kr": "{SK/Caren|S2}은 자동으로 {P/Fatal}을 노리고, {SK/Caren|S1}는 두 대상 모두에게 명중합니다.",
       "zh": "{SK/Caren|S2}会自动锁定{P/Fatal},{SK/Caren|S1}会同时命中两个目标。",
       "fr": "{SK/Caren|S2} ciblera automatiquement {P/Fatal} et {SK/Caren|S1} touchera les deux cibles.",
       "es": "{SK/Caren|S2} apuntará automáticamente a {P/Fatal} y {SK/Caren|S1} golpeará a ambos objetivos."
@@ -179,7 +179,7 @@
     "same-reason-as-caren-her-sk-myst": {
       "en": "Same reason as {P/Caren}, her {SK/Mystic Sage Ame|S2} will automatically target {P/Fatal}.",
       "jp": "{P/Caren}と同じ理由で、彼女の{SK/Mystic Sage Ame|S2}は自動で{P/Fatal}を狙います。",
-      "kr": "{P/Caren}과 같은 이유로, 그녀의 {SK/Mystic Sage Ame|S2}는 자동으로 {P/Fatal}을 노립니다.",
+      "kr": "{P/Caren}과 같은 이유로, 그녀의 {SK/Mystic Sage Ame|S2}은 자동으로 {P/Fatal}을 노립니다.",
       "zh": "与{P/Caren}相同的原因,她的{SK/Mystic Sage Ame|S2}会自动锁定{P/Fatal}。",
       "fr": "Même raison que {P/Caren} : son {SK/Mystic Sage Ame|S2} ciblera automatiquement {P/Fatal}.",
       "es": "Misma razón que {P/Caren}, su {SK/Mystic Sage Ame|S2} apuntará automáticamente a {P/Fatal}."
@@ -243,7 +243,7 @@
     "units-with-stat-in-their-kits": {
       "en": "Units with {B/BT_STAT|ST_COUNTER_RATE} in their kits",
       "jp": "スキルに{B/BT_STAT|ST_COUNTER_RATE}を持つユニット",
-      "kr": "스킬에 {B/BT_STAT|ST_COUNTER_RATE}를 가진 유닛",
+      "kr": "스킬에 {B/BT_STAT|ST_COUNTER_RATE}을 가진 유닛",
       "zh": "技能组中带有{B/BT_STAT|ST_COUNTER_RATE}的角色",
       "fr": "Unités avec {B/BT_STAT|ST_COUNTER_RATE} dans leur kit",
       "es": "Unidades con {B/BT_STAT|ST_COUNTER_RATE} en sus kits"
@@ -323,7 +323,7 @@
     "no-crit-builds-or-heavy-strike-u": {
       "en": "No crit builds or {B/HEAVY_STRIKE} unless you can endure the passive and brute force it.",
       "jp": "パッシブに耐えて力押しできない限り、会心ビルドや{B/HEAVY_STRIKE}は避けましょう。",
-      "kr": "패시브를 견디고 힘으로 밀어붙일 수 있는 게 아니라면 치명타 빌드나 {B/HEAVY_STRIKE}는 피하세요.",
+      "kr": "패시브를 견디고 힘으로 밀어붙일 수 있는 게 아니라면 치명타 빌드나 {B/HEAVY_STRIKE}은 피하세요.",
       "zh": "除非你能扛住被动并强行通关,否则不要使用暴击流或{B/HEAVY_STRIKE}。",
       "fr": "Pas de builds crit ni de {B/HEAVY_STRIKE}, sauf si vous pouvez encaisser la passive et la passer en force brute.",
       "es": "Sin builds de crítico ni {B/HEAVY_STRIKE}, a menos que puedas soportar la pasiva y usar fuerza bruta."
@@ -331,7 +331,7 @@
     "sealed-receive-heal-is-your-frie": {
       "en": "{D/BT_SEALED_RECEIVE_HEAL} is your friend.",
       "jp": "{D/BT_SEALED_RECEIVE_HEAL}が頼りになります。",
-      "kr": "{D/BT_SEALED_RECEIVE_HEAL}이 큰 도움이 됩니다.",
+      "kr": "{D/BT_SEALED_RECEIVE_HEAL}가 큰 도움이 됩니다.",
       "zh": "{D/BT_SEALED_RECEIVE_HEAL}是你的好帮手。",
       "fr": "{D/BT_SEALED_RECEIVE_HEAL} est votre ami.",
       "es": "{D/BT_SEALED_RECEIVE_HEAL} es tu amigo."
@@ -355,7 +355,7 @@
     "silence-or-sealed-resurrection-k": {
       "en": "{D/BT_SILENCE} or {D/EXTINCTION} {P/Kuro} in order to prevent her from reviving.",
       "jp": "{P/Kuro}の復活を防ぐため、{D/BT_SILENCE}または{D/EXTINCTION}を付与しましょう。",
-      "kr": "{P/Kuro}의 부활을 막기 위해 {D/BT_SILENCE} 또는 {D/EXTINCTION}을 부여하세요.",
+      "kr": "{P/Kuro}의 부활을 막기 위해 {D/BT_SILENCE} 또는 {D/EXTINCTION}를 부여하세요.",
       "zh": "对{P/Kuro}施加{D/BT_SILENCE}或{D/EXTINCTION}以阻止其复活。",
       "fr": "{D/BT_SILENCE} ou {D/EXTINCTION} sur {P/Kuro} pour l'empêcher de ressusciter.",
       "es": "{D/BT_SILENCE} o {D/EXTINCTION} {P/Kuro} para evitar que reviva."
@@ -395,7 +395,7 @@
     "max-speed-ranger-to-silence-or-s": {
       "en": "Max speed {C/Ranger} to {D/BT_SILENCE} or {D/BT_SEALED}.",
       "jp": "最大スピードの{C/Ranger}で{D/BT_SILENCE}または{D/BT_SEALED}を付与。",
-      "kr": "최대 속도의 {C/Ranger}로 {D/BT_SILENCE} 또는 {D/BT_SEALED}를 부여.",
+      "kr": "최대 속도의 {C/Ranger}으로 {D/BT_SILENCE} 또는 {D/BT_SEALED}를 부여.",
       "zh": "最大速度的{C/Ranger}施加{D/BT_SILENCE}或{D/BT_SEALED}。",
       "fr": "{C/Ranger} en speed max pour {D/BT_SILENCE} ou {D/BT_SEALED}.",
       "es": "Velocidad máxima {C/Ranger} a {D/BT_SILENCE} o {D/BT_SEALED}."
@@ -427,7 +427,7 @@
     "if-she-manages-to-heal-herself-t": {
       "en": "If she manages to heal herself too much you can utilize {D/BT_DOT_BLEED}.",
       "jp": "彼女の自己回復が多すぎる場合は、{D/BT_DOT_BLEED}を活用できます。",
-      "kr": "그녀가 자가 회복을 너무 많이 하면 {D/BT_DOT_BLEED}를 활용할 수 있습니다.",
+      "kr": "그녀가 자가 회복을 너무 많이 하면 {D/BT_DOT_BLEED}을 활용할 수 있습니다.",
       "zh": "如果她自我治疗过多,可以使用{D/BT_DOT_BLEED}。",
       "fr": "Si elle parvient à trop se soigner, vous pouvez utiliser {D/BT_DOT_BLEED}.",
       "es": "Si logra curarse demasiado, puedes utilizar {D/BT_DOT_BLEED}."
@@ -483,7 +483,7 @@
     "silence-or-sealed-resurrection-d": {
       "en": "{D/BT_SILENCE} or {D/EXTINCTION} {P/Demiurge Astei} in order to disable her revival.",
       "jp": "{P/Demiurge Astei}の復活を無効化するため、{D/BT_SILENCE}または{D/EXTINCTION}を付与しましょう。",
-      "kr": "{P/Demiurge Astei}의 부활을 차단하기 위해 {D/BT_SILENCE} 또는 {D/EXTINCTION}을 부여하세요.",
+      "kr": "{P/Demiurge Astei}의 부활을 차단하기 위해 {D/BT_SILENCE} 또는 {D/EXTINCTION}를 부여하세요.",
       "zh": "对{P/Demiurge Astei}施加{D/BT_SILENCE}或{D/EXTINCTION}以阻止其复活。",
       "fr": "{D/BT_SILENCE} ou {D/EXTINCTION} sur {P/Demiurge Astei} pour désactiver sa résurrection.",
       "es": "{D/BT_SILENCE} o {D/EXTINCTION} {P/Demiurge Astei} para desactivar su revivir."

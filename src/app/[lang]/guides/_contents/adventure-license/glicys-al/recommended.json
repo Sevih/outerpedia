@@ -15,7 +15,7 @@
     "reason": {
       "en": "{E/Earth} {C/Healer} with {B/BT_IMMUNE}.",
       "jp": "{B/BT_IMMUNE}を持つ{E/Earth} {C/Healer}。",
-      "kr": "{B/BT_IMMUNE}를 가진 {E/Earth} {C/Healer}.",
+      "kr": "{B/BT_IMMUNE}을 가진 {E/Earth} {C/Healer}.",
       "zh": "拥有{B/BT_IMMUNE}的{E/Earth} {C/Healer}。",
       "fr": "{C/Healer} {E/Earth} avec {B/BT_IMMUNE}.",
       "es": "{E/Earth} {C/Healer} con {B/BT_IMMUNE}."
