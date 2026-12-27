@@ -201,7 +201,9 @@ export interface Costume {
   grade: string;
   /** Provenance (slug : shop/event_shop/world_boss_shop/battlepass…), si connue. */
   source?: string;
-  /** Modèle équivalent pour la core-fusion (FusionModelNameID), si présent. */
+  /** Modèle du costume sur l'unité qui le PARTAGE (core-fusion, « Resonance ») :
+   *  `ShareModelNameID`, nommée `FusionModelNameID` avant le 08/09/2026. Absent
+   *  quand personne ne le partage (`0` au templet). */
   fusionModel?: string;
   /** Full art IMG_<model> présent dans l'extraction (affichable). */
   art?: boolean;
@@ -675,7 +677,7 @@ export const characterSpec: ExtractorSpec<Character, CharacterAux> = {
         sort: num(r.Sort),
       };
       if (source) cos.source = source;
-      if (r.FusionModelNameID) cos.fusionModel = r.FusionModelNameID;
+      if (num(r.ShareModelNameID)) cos.fusionModel = r.ShareModelNameID;
       if (imageIndex.has(`img_${cos.model}`.toLowerCase())) cos.art = true;
       if (cos.fusionModel && imageIndex.has(`img_${cos.fusionModel}`.toLowerCase()))
         cos.fusionArt = true;
@@ -721,8 +723,7 @@ export const characterSpec: ExtractorSpec<Character, CharacterAux> = {
     const costumeModels = new Set<string>();
     for (const r of loadTable('CostumeTemplet')) {
       if (r.ModelNameID && r.ModelNameID !== '0') costumeModels.add(r.ModelNameID);
-      if (r.FusionModelNameID && r.FusionModelNameID !== '0')
-        costumeModels.add(r.FusionModelNameID);
+      if (r.ShareModelNameID && r.ShareModelNameID !== '0') costumeModels.add(r.ShareModelNameID);
     }
     const appearancesOf = new Map<string, string[]>();
     for (const r of loadTable('CharacterTemplet')) {

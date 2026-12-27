@@ -16,10 +16,13 @@
  *   - les IMMUNITÉS propres (`BuffImmune`…) : `characterSpec.map` sur une ligne
  *     synthétique, contexte vide.
  */
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { gamedata } from '../../lib/paths';
 import type { Row } from '../../lib/tables';
 import { PERCENT_STAT_TYPES } from '../../lib/stats';
 import {
+  buildCharacters,
   characterSpec,
   extractStats,
   formIdsFrom,
@@ -297,3 +300,24 @@ describe('characterSpec.map — immunités propres', () => {
     expect(c).not.toHaveProperty('immuneTooltips');
   });
 });
+
+// La colonne a changé de nom le 08/09/2026 (`FusionModelNameID`) : les skins des
+// core-fusions ont quitté le site sans un message (audit du 27/12, DG-19).
+describe.skipIf(!existsSync(gamedata('parsed/CostumeTemplet.json')))(
+  'costumes partagés (tables du jeu)',
+  () => {
+    it('Lisha, Veronica et Eternal Core Fusion gardent leur skin', () => {
+      const { characters } = buildCharacters();
+      for (const [base, fusion] of [
+        ['2000005', '2700005'],
+        ['2000037', '2700037'],
+        ['2000043', '2700043'],
+      ]) {
+        const shared = characters[base].costumes?.filter((c) => c.fusionArt) ?? [];
+        expect(shared.length, base).toBeGreaterThan(0);
+        for (const c of shared)
+          expect(characters[fusion].appearances, fusion).toContain(c.fusionModel);
+      }
+    });
+  },
+);
