@@ -79,7 +79,7 @@ export const LABELS = {
     jp: '概要',
     kr: '개요',
     zh: '概述',
-    fr: 'Aperçu',
+    fr: "Vue d'ensemble",
     es: 'Resumen',
   },
   basics_overviewText: {
@@ -99,7 +99,7 @@ export const LABELS = {
     fr: 'Accessoire',
     es: 'Accesorio',
   },
-  basics_armor: { en: 'Armor', jp: '防具', kr: '방어구', zh: '防具', fr: 'Armor', es: 'Armadura' },
+  basics_armor: { en: 'Armor', jp: '防具', kr: '방어구', zh: '防具', fr: 'Armure', es: 'Armadura' },
   basics_gearTypesEnd: {
     en: ', each contributing to their overall stats and performance in battle.',
     jp: '。それぞれが戦闘でのステータスとパフォーマンスに影響します。',
@@ -923,7 +923,7 @@ export const LABELS = {
     jp: 'ガントレット',
     kr: '장갑',
     zh: '手套',
-    fr: 'Gloves',
+    fr: 'Gants',
     es: 'Guantes',
   },
   slot_otherArmor: {

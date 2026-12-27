@@ -279,7 +279,7 @@ export const LABELS = {
     en: '{P/Ame} {P/Rey} {P/Rin} {P/Vlada} from the Start Dash banner, and {P/Demiurge Luna} from the Demiurge Contract or a Selector.',
     jp: '選抜スカウトの{P/Ame} {P/Rey} {P/Rin} {P/Vlada}、そしてデミウルゴス契約やセレクターから入手できる{P/Demiurge Luna}。',
     kr: '선별 동료 영입의 {P/Ame} {P/Rey} {P/Rin} {P/Vlada}, 그리고 데미우르고스 계약이나 선택권으로 얻는 {P/Demiurge Luna}.',
-    zh: '来自甄选招募的{P/Ame} {P/Rey} {P/Rin} {P/Vlada}，以及通过创世之神契约或选择箱获得的{P/Demiurge Luna}。',
+    zh: '来自甄选招募的{P/Ame} {P/Rey} {P/Rin} {P/Vlada}，以及通过迪米乌哥斯合约或选择箱获得的{P/Demiurge Luna}。',
     fr: '{P/Ame} {P/Rey} {P/Rin} {P/Vlada} depuis la Start Dash Banner, et {P/Demiurge Luna} via le Demiurge Contract ou un sélecteur.',
     es: '{P/Ame} {P/Rey} {P/Rin} {P/Vlada} del banner Start Dash, y {P/Demiurge Luna} del Contrato Demiurgo o un Selector.',
   },
@@ -446,7 +446,7 @@ export const LABELS = {
     jp: 'ガイドクエスト、メルシャ初心者応援、常設イベントダンジョン、飛天の塔がレベリング中の装備を提供してくれます。また、挑戦! 特別依頼ミッションの6つ星レジェンド装備も入手できます。十分な調査支援所やアリーナの通貨が貯まったら、これらも良い6つ星装備を提供してくれます。装備ファームは、特別依頼ボスのステージ10をクリアして6つ星装備のみがドロップするようになるまでは、大きな焦点ではありません。',
     kr: '가이드 퀘스트, 메르샤 정착 지원, 상설 이벤트 던전, 비천의 탑이 레벨링 중 장비를 제공합니다. 또한 도전! 특별 의뢰 미션의 6성 전설 장비도 얻을 수 있습니다. 충분한 조사 지원소나 결투장 화폐가 모이면 이곳에서도 좋은 6성 장비를 얻을 수 있습니다. 장비 파밍은 특별 의뢰 보스의 스테이지 10을 클리어해서 6성 장비만 드롭되기 전까지는 큰 초점이 아닙니다.',
     zh: '教学任务、弥乐沙定居支援、常驻活动暗堡和飞天之塔会在升级过程中提供装备，还有挑战！特别委托任务的6星传说装备。当积累足够的调查支援所或竞技场货币时，也能获得不错的6星装备。在特别委托首领的第10关通关、只掉落6星装备之前，装备刷取不是主要重点。',
-    fr: "Les Guide Quests, le Mirsha Settlement Support, les Event Dungeons permanents et la Tour Skyward vous fourniront de l'équipement pendant le leveling, tout comme les récompenses 6 étoiles légendaires des missions Défi ! Demande spéciale. Avec assez de monnaie du Survey Hub ou de l'Arène, vous obtiendrez aussi du bon équipement 6 étoiles. Le farm d'équipement n'est pas une priorité tant que vous n'avez pas clear le Stage 10 des bosses de Demande spéciale, afin qu'ils ne droppent que de l'équipement 6 étoiles.",
+    fr: "Les Guide Quests, le Mirsha Settlement Support, les Event Dungeons permanents et la Tour Skyward vous fourniront de l'équipement pendant le leveling, tout comme les récompenses 6 étoiles légendaires des missions Défi ! Demande spéciale. Avec assez de monnaie du Hub d'étude ou de l'Arène, vous obtiendrez aussi du bon équipement 6 étoiles. Le farm d'équipement n'est pas une priorité tant que vous n'avez pas clear le Stage 10 des bosses de Demande spéciale, afin qu'ils ne droppent que de l'équipement 6 étoiles.",
     es: 'Las Misiones Guía, el Soporte del Asentamiento Mirsha, las mazmorras de evento permanentes y la Torre Skyward se encargarán de esto mientras subes de nivel, junto con el equipo legendario de 6 estrellas de las misiones ¡Desafío! Encargo Especial. Cuando tengas suficiente moneda de Survey Hub o de Arena, estos también pueden ofrecer equipo sólido de 6 estrellas. Farmear equipo no es un gran foco hasta que hayas completado la Etapa 10 en los jefes de Encargo Especial, ya que solo así pueden soltar equipo de 6 estrellas.',
   },
   gearDimensionalSupply: {
@@ -520,7 +520,7 @@ export const LABELS = {
     jp: '専用装備＆タリスマンはどうやって入手しますか？',
     kr: '전용장비 & 탈리스만은 어떻게 얻나요?',
     zh: '如何获得专属装备和护符？',
-    fr: "Comment obtenir l'Exclusive Equipment et les Talismans ?",
+    fr: "Comment obtenir l'Équipement exclusif et les Talismans ?",
     es: '¿Cómo consigo Equipo Exclusivo y Talismanes?',
   },
   exclusiveEquipment: {
@@ -528,7 +528,7 @@ export const LABELS = {
     jp: '専用装備',
     kr: '전용장비',
     zh: '专属装备',
-    fr: 'Exclusive Equipment',
+    fr: 'Équipement exclusif',
     es: 'Equipo Exclusivo',
   },
   exclusiveEquipmentDesc: {
@@ -536,7 +536,7 @@ export const LABELS = {
     jp: 'ヒーローの専用装備は親密度レベル10で入手できます。プレゼントはアジトの闇市で入手でき、デイリー入場制限のあるストーリーボスステージでファームできます。イレギュラー殲滅戦の追撃殲滅戦でもボスクリア時にプレゼントが手に入ります。特定のイベントで誓いの誓約を入手して、親密度を即座に最大にすることもできます。',
     kr: '영웅의 전용장비는 애정도 레벨 10에서 획득합니다. 선물은 아지트의 암거래 시장에서 얻을 수 있고, 일일 입장 제한이 있는 스토리 보스 스테이지에서 파밍할 수 있습니다. 이레귤러 섬멸전의 추격 섬멸전에서도 보스 클리어 시 선물을 얻을 수 있습니다. 특정 이벤트에서 맹세의 서약을 얻어 애정도를 즉시 최대로 올릴 수도 있습니다.',
     zh: '英雄的专属装备在亲密度10级时获得。礼物可以从基地的黑市获得，也可以在有每日入场限制的故事首领关卡刷取。在异型怪歼灭战的追击歼灭战中击败首领也能获得礼物。某些活动可以获得誓言之约，立即将亲密度提升到满级。',
-    fr: "L'Exclusive Equipment des Héros s'obtient en atteignant le niveau d'Affinity 10. Les cadeaux peuvent être obtenus via la Black Market Expedition dans la base, et farmés dans les stages Story Boss avec une limité d'entrée quotidienne. Le Projet d'extermination Irregular (Opérations de poursuite) donne aussi des cadeaux lors du clear des bosses. Vous pouvez obtenir un Oath of Determination via certains événements pour maxer l'Affinity instantanément.",
+    fr: "L'Équipement exclusif des Héros s'obtient en atteignant le niveau d'Affinity 10. Les cadeaux peuvent être obtenus via la Black Market Expedition dans la base, et farmés dans les stages Story Boss avec une limité d'entrée quotidienne. Le Projet d'extermination Irregular (Opérations de poursuite) donne aussi des cadeaux lors du clear des bosses. Vous pouvez obtenir un Oath of Determination via certains événements pour maxer l'Affinity instantanément.",
     es: 'El Equipo Exclusivo de los héroes se obtiene al alcanzar el nivel 10 de Afinidad. Los regalos se pueden obtener mediante la Expedición del Mercado Negro en la base, y se pueden farmear en las etapas de jefes de Historia marcadas con un límite diario de entradas. El Proyecto de Exterminio Irregular: Op. persecución también otorga regalos al derrotar jefes. Puedes conseguir un Juramento de Determinación para maximizar instantáneamente la Afinidad mediante ciertos eventos.',
   },
   talismansAndCharms: {
@@ -552,7 +552,7 @@ export const LABELS = {
     jp: '飛天の塔がタリスマンの主な入手源です。調査支援所とスターピースショップでは毎月1つの6つ星選択ボックスを提供しています。次元物資召喚では、メインオプションが固定された6つ星タリスマン選択ボックスが排出されることがあります。挑戦! 特別依頼ミッションからも6つ星タリスマンを6個入手できます。',
     kr: '비천의 탑이 탈리스만의 주요 획득처입니다. 조사 지원소와 별의 기억 상점에서는 매월 6성 선택 상자 1개를 제공합니다. 차원 물자 호출에서는 메인 옵션이 고정된 6성 탈리스만 선택 상자가 나올 수 있습니다. 도전! 특별 의뢰 미션에서도 6성 탈리스만 6개를 얻을 수 있습니다.',
     zh: '飞天之塔是护身符的主要来源。调查支援所和星之记忆商店每月提供一个6星选择箱。次元物资召唤可能掉落主属性固定的6星护身符选择箱。挑战！特别委托任务还能获得6个6星护身符。',
-    fr: 'La Tour Skyward est la source principale de Talismans. Les boutiques Survey Hub et Star Memory offrent un coffre de sélection 6 étoiles par mois. La Dimensional Supply peut donner des coffres de sélection de Talisman 6 étoiles au stat principal fixe. Vous obtenez aussi six Talismans 6 étoiles via les missions Défi ! Demande spéciale.',
+    fr: "La Tour Skyward est la source principale de Talismans. Les boutiques Hub d'étude et Star's Memory offrent un coffre de sélection 6 étoiles par mois. La Dimensional Supply peut donner des coffres de sélection de Talisman 6 étoiles au stat principal fixe. Vous obtenez aussi six Talismans 6 étoiles via les missions Défi ! Demande spéciale.",
     es: 'La Torre Skyward es la fuente principal de Talismanes. Las tiendas del Survey Hub y Star Memory ofrecen un Cofre de Selección de 6 estrellas por mes. El Dimensional Supply puede soltar Cofres de Selección de Talismanes de 6 estrellas con una estadística principal fija. También conseguirás seis Talismanes de 6 estrellas de las misiones ¡Desafío! del Encargo Especial.',
   },
   chaosGear: {
@@ -703,7 +703,7 @@ export const LABELS = {
     fr: ' avec CHC en main stat pour votre damage dealer sont la prochaine cible à enhance.',
     es: 'con main stat de Tasa CRIT para tu DPS son el siguiente objetivo a mejorar.',
   },
-  armor: { en: 'Armor', jp: '防具', kr: '방어구', zh: '防具', fr: 'Armor', es: 'Armadura' },
+  armor: { en: 'Armor', jp: '防具', kr: '방어구', zh: '防具', fr: 'Armure', es: 'Armadura' },
   armorLaterChapters: {
     en: "won't need enhancements until you're in the later chapters of season 1 (and then +5 should be fine for a while).",
     jp: 'はシーズン1の後半チャプターまで強化の必要はありません（その後も+5でしばらく十分です）。',
@@ -865,7 +865,7 @@ export const LABELS = {
     jp: 'ケイトの鍛冶工房',
     kr: '케이트 공방',
     zh: '凯特工坊',
-    fr: "Kate's Workshop",
+    fr: 'Atelier de Kate',
     es: "Kate's Workshop",
   },
   supplyModule: {
@@ -941,7 +941,7 @@ export const LABELS = {
     jp: '週間スキル教本の入手源であり、アエル、あめ、ダリア、ドレイカーン、イプシロンの仲間のピースも入手できます。レベル5のギルドショップを持つギルドを探しましょう。月間ギルド連合戦もジェムとエーテルの重要な入手源です。',
     kr: '주간 스킬 교본 획득처이며, 아에르, 아메, 달리아, 드레이칸, 엡실론의 동료 조각도 얻을 수 있습니다. 레벨 5 길드 상점을 가진 길드를 찾으세요. 월간 길드 연합전도 보석과 에테르의 중요한 획득처입니다.',
     zh: '是每周技能教材的来源，还能获得艾耶尔、亚美、达利娅、德雷坎、埃普西隆的同伴碎片。找一个有5级公会商店的公会。每月公会联合战也是宝石和以太的重要来源。',
-    fr: "C'est une source de Skill Manuals hebdomadaires, et vous pouvez y obtenir des hero pièces pour Aer, Ame, Dahlia, Drakhan et Epsilon. Cherchez une guilde avec un Guild Shop niveau 5. Le Raid de guilde mensuel est aussi une source importante de gems et d'Ether.",
+    fr: "C'est une source de Skill Manuals hebdomadaires, et vous pouvez y obtenir des hero pièces pour Aer, Ame, Dahlia, Drakhan et Epsilon. Cherchez une guilde avec une Boutique de guilde niveau 5. Le Raid de guilde mensuel est aussi une source importante de gems et d'Ether.",
     es: 'Es una fuente de manuales de skill semanales, y puedes conseguir piezas de héroe para Aer, Ame, Dahlia, Drakhan y Epsilon a través de él. Busca un gremio con una tienda de gremio de nivel 5. La Incursión de Gremio mensual también es una fuente importante de gemas y éter.',
   },
 

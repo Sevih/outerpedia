@@ -166,7 +166,7 @@
     "review": {
       "en": "Massive {D/BT_DOT_POISON} output on nearly every action. Shifts from a priority/debuff controller to a full-on poison carry. Fierce Offensive +1 turn upon entering battle.",
       "jp": "ほぼ全てのアクションで大量の{D/BT_DOT_POISON}を付与。行動ゲージ/デバフコントローラーから本格的な毒キャリーに転換。戦闘開始時に猛攻+1ターン。",
-      "kr": "거의 모든 행동에서 대량의 {D/BT_DOT_POISON} 부여. 행동 게이지/디버프 컨트롤러에서 본격적인 독 캐리로 전환. 전투 시작 시 맹공 +1턴.",
+      "kr": "거의 모든 행동에서 대량의 {D/BT_DOT_POISON} 부여. 행동 게이지/디버프 컨트롤러에서 본격적인 독 캐리로 전환. 전투 시작 시 매서운 공세 +1턴.",
       "zh": "几乎每个行动都能施加大量{D/BT_DOT_POISON}。从行动值/减益控制者转变为全面的毒伤输出核心。入场时猛烈攻势+1回合。",
       "fr": "Énorme output d'{D/BT_DOT_POISON} sur quasiment chaque action. Passe d'un controller de priority/debuff à un véritable poison carry. Fierce Offensive +1 tour à l'entrée en combat.",
       "es": "Producción masiva de {D/BT_DOT_POISON} en casi cada acción. Pasa de ser un controlador de prioridad/debuff a un carry de veneno total. Ofensiva Feroz +1 turno al entrar en combate."
@@ -176,7 +176,7 @@
       "s1": {
         "en": "With Fierce Offensive: gains {D/BT_DOT_POISON} (2 turns) on target.\nBurst 2: Poison Detonate (was DMG increase).",
         "jp": "猛攻時：対象に{D/BT_DOT_POISON}（2ターン）を追加。\nバースト2：毒爆破に変更（以前はダメージ増加）。",
-        "kr": "맹공 시: 대상에 {D/BT_DOT_POISON} (2턴) 추가.\n버스트 2: 독 폭발로 변경 (이전 피해 증가).",
+        "kr": "매서운 공세 시: 대상에 {D/BT_DOT_POISON} (2턴) 추가.\n버스트 2: 독 폭발로 변경 (이전 피해 증가).",
         "zh": "猛烈攻势时：对目标施加{D/BT_DOT_POISON}（2回合）。\n爆发2：毒引爆（原伤害提升）。",
         "fr": "Avec Fierce Offensive : ajoute {D/BT_DOT_POISON} (2 tours) sur la cible.\nBurst 2 : Poison Detonate (avant : DMG increase).",
         "es": "Con Ofensiva Feroz: gana {D/BT_DOT_POISON} (2 turnos) en el objetivo.\nBurst 2: Detonar Veneno (antes Aumento de Daño)."
@@ -184,7 +184,7 @@
       "s2": {
         "en": "Crystal Storm now inflicts {D/BT_DOT_POISON} unconditionally (was Fierce Offensive only). With Fierce Offensive: additional {D/BT_DOT_POISON} + {D/BT_SILENCE} on healers.",
         "jp": "クリスタルストームが無条件で{D/BT_DOT_POISON}を付与（以前は猛攻時のみ）。猛攻時：追加{D/BT_DOT_POISON}＋回復型に{D/BT_SILENCE}。",
-        "kr": "크리스탈 스톰이 무조건 {D/BT_DOT_POISON} 부여 (이전에는 맹공 시만). 맹공 시: 추가 {D/BT_DOT_POISON} + 회복형에 {D/BT_SILENCE}.",
+        "kr": "크리스탈 스톰이 무조건 {D/BT_DOT_POISON} 부여 (이전에는 매서운 공세 시만). 매서운 공세 시: 추가 {D/BT_DOT_POISON} + 회복형에 {D/BT_SILENCE}.",
         "zh": "水晶风暴现在无条件施加{D/BT_DOT_POISON}（原仅猛烈攻势时）。猛烈攻势时：额外{D/BT_DOT_POISON}+对恢复型{D/BT_SILENCE}。",
         "fr": "Crystal Storm inflige désormais {D/BT_DOT_POISON} inconditionnellement (avant : uniquement avec Fierce Offensive). Avec Fierce Offensive : {D/BT_DOT_POISON} supplémentaire + {D/BT_SILENCE} sur les healers.",
         "es": "Crystal Storm ahora inflige {D/BT_DOT_POISON} de forma incondicional (antes solo con Ofensiva Feroz). Con Ofensiva Feroz: {D/BT_DOT_POISON} adicional + {D/BT_SILENCE} en sanadores."

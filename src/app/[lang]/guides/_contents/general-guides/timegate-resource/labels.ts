@@ -122,7 +122,7 @@ export const LABELS = {
       es: 'Misión',
     },
     guild: { en: 'Guild', jp: 'ギルド', kr: '길드', zh: '公会', fr: 'Guilde', es: 'Gremio' },
-    shop: { en: 'Shop', jp: 'ショップ', kr: '상점', zh: '商店', fr: 'Shop', es: 'Tienda' },
+    shop: { en: 'Shop', jp: 'ショップ', kr: '상점', zh: '商店', fr: 'Boutique', es: 'Tienda' },
     craft: { en: 'Craft', jp: '製作', kr: '제작', zh: '制作', fr: 'Craft', es: 'Fabricar' },
   } satisfies Record<SourceType, LocalizedText>,
 
@@ -151,7 +151,7 @@ export const LABELS = {
       jp: 'ギルドショップ',
       kr: '길드 상점',
       zh: '公会商店',
-      fr: 'Guild Shop',
+      fr: 'Boutique de guilde',
       es: 'Tienda del Gremio',
     },
     arena: {
@@ -167,7 +167,7 @@ export const LABELS = {
       jp: 'スターピースショップ',
       kr: '별의 기억 상점',
       zh: '星之记忆商店',
-      fr: "Star's Memory Shop",
+      fr: "Boutique Star's Memory",
       es: 'Tienda de Memoria de Estrella',
     },
     survey: {
@@ -175,8 +175,8 @@ export const LABELS = {
       jp: '調査支援所',
       kr: '조사 지원소',
       zh: '调查支援所',
-      fr: 'Survey Hub',
-      es: 'Centro de Encuestas',
+      fr: "Hub d'étude",
+      es: 'Hub estudio',
     },
     worldboss: {
       en: 'World Boss Shop',

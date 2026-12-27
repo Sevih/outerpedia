@@ -47,7 +47,7 @@ export const LABELS = {
     jp: 'ギルドショップのキャラは入手に5週間以上かかる。序盤の進行を優先するならカスタムバナーで獲得し、ギルドショップは超越に使おう。',
     kr: '길드 상점 영웅은 획득에 5주 이상 소요됩니다. 초반 진행을 우선하려면 커스텀 배너에서 획득하고, 길드 상점은 초월에 사용하세요.',
     zh: '公会商店英雄需要5周以上才能解锁。优先从自选池获取以便早期推进，然后使用公会商店进行超越。',
-    fr: 'Les Héros du Guild Shop prennent plus de 5 semaines à débloquer. Privilégiez leur obtention via la Custom Banner pour la progression précoce, puis utilisez le Guild Shop pour la transcendance.',
+    fr: 'Les Héros de la Boutique de guilde prennent plus de 5 semaines à débloquer. Privilégiez leur obtention via la Custom Banner pour la progression précoce, puis utilisez la Boutique de guilde pour la transcendance.',
     es: 'Los héroes de la Tienda del Gremio tardan más de 5 semanas en desbloquearse. Prioriza obtenerlos del Custom Banner para el progreso temprano, luego usa la Tienda del Gremio para la trascendencia.',
   },
 

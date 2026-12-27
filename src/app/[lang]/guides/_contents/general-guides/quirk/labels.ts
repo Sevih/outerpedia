@@ -39,7 +39,7 @@ export const TERMS = {
     jp: '実用関連',
     kr: '유틸리티',
     zh: '效益',
-    fr: 'Utility',
+    fr: 'Utilitaire',
     es: 'Utilidad',
   },
 } satisfies Record<string, LocalizedText>;
@@ -377,9 +377,9 @@ export const LABELS = {
   },
   treeResetNote: {
     en: 'Each category can be fully reset with Free Ether, refunding every material.',
-    jp: '各カテゴリーはFree Etherで完全リセットでき、全素材が返還されます。',
-    kr: '각 카테고리는 Free Ether로 완전히 리셋할 수 있으며 모든 재료가 환불됩니다.',
-    zh: '每个类别都可用 Free Ether 完全重置，退还所有材料。',
+    jp: '各カテゴリーは無償エーテルで完全リセットでき、全素材が返還されます。',
+    kr: '각 카테고리는 무료 에테르로 완전히 리셋할 수 있으며 모든 재료가 환불됩니다.',
+    zh: '每个类别都可用免费以太完全重置，退还所有材料。',
     fr: 'Chaque catégorie se reset entièrement avec de la Free Ether, tous les matériaux remboursés.',
     es: 'Cada categoría puede resetearse por completo con Éter Gratis, reembolsando todos los materiales.',
   },

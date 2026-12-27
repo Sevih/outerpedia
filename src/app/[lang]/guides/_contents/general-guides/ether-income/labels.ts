@@ -89,7 +89,7 @@ export const LABELS = {
     jp: 'ギルド',
     kr: '길드',
     zh: '公会',
-    fr: 'Guild',
+    fr: 'Guilde',
     es: 'Gremio',
   },
   singularity: {
@@ -552,7 +552,7 @@ export const VARIABLE_ITEMS: Record<string, LocalizedText> = {
     jp: 'クーポンコード',
     kr: '쿠폰 코드',
     zh: '兑换码',
-    fr: 'Codes coupon',
+    fr: 'Codes promo',
     es: 'Códigos de cupón',
   },
   'variable.seasonalEvents': {

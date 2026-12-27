@@ -424,7 +424,7 @@ export const LABELS = {
       en: ' - The only regular way (besides events like Demiurge Contract) to get Demiurge Heroes.',
       jp: ' - デミウルゴスヒーローを獲得できる唯一の通常手段です（デミウルゴス契約などのイベントを除く）。',
       kr: ' - 데미우르고스 영웅을 획득할 수 있는 유일한 일반적인 방법입니다 (데미우르고스 계약 등의 이벤트 제외).',
-      zh: ' - 是获取创世之神同伴的唯一常规途径（除创世之神契约等活动外）。',
+      zh: ' - 是获取创世之神同伴的唯一常规途径（除迪米乌哥斯合约等活动外）。',
       fr: " - Le seul moyen régulier (en dehors des événements comme le Demiurge Contract) d'obtenir des Demiurge Heroes.",
       es: ' - La única forma habitual (aparte de eventos como Demiurge Contract) de conseguir Héroes Demiurgo.',
     },

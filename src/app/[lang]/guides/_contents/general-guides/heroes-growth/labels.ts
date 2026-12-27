@@ -42,7 +42,7 @@ export const LABELS = {
     jp: '親密度',
     kr: '애정도',
     zh: '亲密度',
-    fr: 'Affinity',
+    fr: 'Affinité',
     es: 'Afinidad',
   },
   tabSkills: {
@@ -436,7 +436,7 @@ export const LABELS = {
     fr: "Ces matériaux s’obtiennent principalement via le Projet d'extermination Irregular et les events.",
     es: 'Esos materiales se obtienen principalmente mediante el Proyecto de Exterminio Irregular y eventos.',
   },
-  gemsTitle: { en: 'Gems', jp: 'ジェム', kr: '보석', zh: '宝石', fr: 'Gems', es: 'Gemas' },
+  gemsTitle: { en: 'Gems', jp: 'ジェム', kr: '보석', zh: '宝石', fr: 'Gemmes', es: 'Gemas' },
   gemsDesc1: {
     en: 'Gems are special jewels that can be socketed into Exclusive Equipment or Talismans. Their primary purpose is to compensate for a hero’s missing stats.',
     jp: 'ジェムは専用装備やタリスマンにセットできる特別な宝石です。主な目的はヒーローの不足しているステータスを補うことです。',
