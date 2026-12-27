@@ -287,7 +287,7 @@ export function TierLabel({
       onChange={(e) => onChange(e.target.value)}
       onClick={onClick}
       placeholder="…"
-      className="w-full resize-none overflow-hidden bg-transparent text-center text-base leading-tight font-bold wrap-break-word text-[#1a1a1a] placeholder-[#1a1a1a]/40 focus:outline-none"
+      className="w-full resize-none overflow-hidden bg-transparent text-center text-base leading-tight font-bold wrap-break-word text-[#1a1a1a] placeholder-[#1a1a1a]/40 focus:outline-2 focus:outline-offset-2 focus:outline-[#1a1a1a]"
     />
   );
 }

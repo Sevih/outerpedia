@@ -50,7 +50,7 @@ export function ImageLightbox({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="cursor-zoom-in focus:outline-none"
+          className="focus-visible:outline-ring cursor-zoom-in rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
           aria-label={(strings?.zoom ?? 'Zoom: {alt}').replace('{alt}', alt)}
         >
           <img

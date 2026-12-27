@@ -239,7 +239,11 @@ export function AdvancedFiltersPanel(props: AdvancedFiltersPanelProps) {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <Eyebrow>{labels.matchLogic}</Eyebrow>
-              <LogicToggle value={effectLogic} onChange={onEffectLogicChange} />
+              <LogicToggle
+                label={labels.matchLogic}
+                value={effectLogic}
+                onChange={onEffectLogicChange}
+              />
             </div>
 
             {sources.length > 0 && (
@@ -326,7 +330,12 @@ export function AdvancedFiltersPanel(props: AdvancedFiltersPanelProps) {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <Eyebrow>{labels.matchLogic}</Eyebrow>
-              <LogicToggle value={tagLogic} onChange={onTagLogicChange} tone={TONE.indigo} />
+              <LogicToggle
+                label={labels.matchLogic}
+                value={tagLogic}
+                onChange={onTagLogicChange}
+                tone={TONE.indigo}
+              />
             </div>
             <PillSection
               label={labels.tags}

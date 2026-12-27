@@ -7,6 +7,7 @@
  * principal (découpage du 03/10/2026 — JSX déplacé tel quel ; l'état du pool
  * reste au parent, via usePool).
  */
+import { useId } from 'react';
 import { CLASS_ORDER, ELEMENT_ORDER } from '@/lib/images';
 import {
   ClassIconPill,
@@ -104,6 +105,7 @@ export function PoolPanel({
   keySelect: (key: string) => void;
   labels: TlmLabels;
 }) {
+  const sortId = useId();
   return (
     <div className="mt-6 lg:sticky lg:top-4 lg:mt-0 lg:max-h-[calc(100dvh-1.5rem)] lg:w-96 lg:shrink-0 lg:self-start lg:overflow-y-auto">
       {/* Onglets */}
@@ -112,6 +114,7 @@ export function PoolPanel({
           <button
             key={id}
             type="button"
+            aria-pressed={tab === id}
             onClick={() => setTab(id)}
             className={[
               'rounded-lg px-3 py-1.5 text-sm font-medium transition',
@@ -121,7 +124,7 @@ export function PoolPanel({
             ].join(' ')}
           >
             {L.tabs[id]}
-            <span className="ml-1.5 text-xs opacity-60">{count}</span>
+            <span className="ml-1.5 text-xs">{count}</span>
           </button>
         ))}
       </div>
@@ -134,8 +137,11 @@ export function PoolPanel({
         clearLabel={L.clearSearch}
       />
       <div className="mt-2 flex items-center justify-center gap-2">
-        <label className="text-content-muted text-xs">{L.sort}</label>
+        <label htmlFor={sortId} className="text-content-muted text-xs">
+          {L.sort}
+        </label>
         <select
+          id={sortId}
           value={sort}
           onChange={(e) => setSort(e.target.value as SortKey)}
           className="border-line bg-surface-overlay text-content rounded border px-2 py-1 text-xs focus:border-sky-500 focus:outline-none"

@@ -14,6 +14,7 @@ function Dialog({ onEscape }: { onEscape?: () => void }) {
   useDialogFocus(ref, { onEscape });
   return (
     <div ref={ref} role="dialog">
+      <button id="veil" tabIndex={-1} aria-hidden />
       <button id="first">a</button>
       <button id="last">b</button>
     </div>

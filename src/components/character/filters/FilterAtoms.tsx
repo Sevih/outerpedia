@@ -247,15 +247,28 @@ export function ActiveChip({
 export function LogicToggle({
   value,
   onChange,
+  label,
   tone = TONE.cyan,
 }: {
+  /** Nom du groupe, lu par un lecteur d'écran. */
+  label: string;
   value: 'AND' | 'OR';
   onChange: (v: 'AND' | 'OR') => void;
   tone?: string;
 }) {
+  // Motif radio : une seule étape de tabulation, les flèches passent à l'autre.
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!e.key.startsWith('Arrow')) return;
+    e.preventDefault();
+    const next = value === 'AND' ? 'OR' : 'AND';
+    onChange(next);
+    e.currentTarget.querySelector<HTMLElement>(`[data-logic="${next}"]`)?.focus();
+  };
   return (
     <div
       role="radiogroup"
+      aria-label={label}
+      onKeyDown={onKeyDown}
       className="border-line-subtle bg-surface-sunken/70 text-2xs inline-flex h-6.5 overflow-hidden rounded border font-mono tracking-wider"
     >
       {(['AND', 'OR'] as const).map((k, i) => {
@@ -266,13 +279,15 @@ export function LogicToggle({
             type="button"
             role="radio"
             aria-checked={on}
+            data-logic={k}
+            tabIndex={on ? 0 : -1}
             onClick={() => onChange(k)}
             style={{
               background: on ? `${tone}1f` : undefined,
               color: on ? tone : undefined,
               borderLeft: i > 0 ? `1px solid ${IDLE_BORDER}` : undefined,
             }}
-            className={`px-2 transition focus:outline-none ${on ? '' : 'text-content-subtle'}`}
+            className={`focus-visible:outline-ring px-2 transition focus-visible:outline-2 focus-visible:-outline-offset-2 ${on ? '' : 'text-content-subtle'}`}
           >
             {k}
           </button>

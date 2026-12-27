@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, type RefObject } from 'react';
 
+/** `tabindex="-1"` = hors parcours : le voile cliquable d'une modale n'en est pas le départ. */
 const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  ':is(a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]):not([tabindex="-1"])';
 
 /**
  * FOCUS D'UNE BOÎTE DE DIALOGUE — les trois gestes que `role="dialog"` promet
