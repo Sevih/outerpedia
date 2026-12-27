@@ -386,6 +386,24 @@ async function stream<T>(res: ServerResponse, run: (report: Report) => Promise<T
 }
 
 /**
+ * `stream` sous le verrou de « Patch » : ce geste écrit des fichiers qu'un autre
+ * relirait à moitié faits, ou écraserait. Un travail en cours : 409, rien ne part.
+ */
+async function streamAlone<T>(
+  res: ServerResponse,
+  label: string,
+  run: (report: Report) => Promise<T>,
+): Promise<void> {
+  const release = acquirePatchJob(label);
+  if (!release) return json(res, { ok: false, error: busyError() }, 409);
+  try {
+    await stream(res, run);
+  } finally {
+    release();
+  }
+}
+
+/**
  * Ce que rend un geste qui committe (et « Pousser »), avec l'état de git APRÈS
  * lui : la page y lit le compte du bouton « Pousser », sans rien redemander.
  * Joint même à un échec — un lot de rangs à moitié refusé a committé le reste.
@@ -777,14 +795,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     // Sous le verrou de « Pousser » et du commit des données : deux envois R2 à la
     // fois partageraient la même liste de fichiers et le même `pushed.json`.
     const { batches } = await body<{ batches: ComicBatch[] }>(req);
-    const release = acquirePatchJob('envoi des BD');
-    if (!release) return json(res, { ok: false, error: busyError() }, 409);
-    try {
-      await stream(res, (report) => withGit(addComics(batches, report)));
-    } finally {
-      release();
-    }
-    return;
+    return streamAlone(res, 'envoi des BD', (report) => withGit(addComics(batches, report)));
   }
 
   if (req.method === 'GET' && url.pathname === '/api/rewards') {
@@ -1189,18 +1200,18 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     // mineures » (`mode: 'minor'`) d'une cible, puis UN commit du fichier :
     // refusé avant d'écrire sans tables du jeu ou si `was` a bougé (`stale`).
     const { id, mode, was } = await body<{ id?: unknown; mode?: unknown; was?: unknown }>(req);
-    await stream(res, (report) =>
+    return streamAlone(res, 'intégration', (report) =>
       withGit(acceptExtraction(String(id ?? ''), { mode, was }, EXTRACTOR_DEPS, report)),
     );
-    return;
   }
 
   if (req.method === 'POST' && url.pathname === '/api/extractor/item') {
     // « Intégrer » ou « Retirer » un item de la revue, puis UN commit — même
     // porte que les acceptations.
     const { key, was } = await body<{ key?: unknown; was?: unknown }>(req);
-    await stream(res, (report) => withGit(integrateItemAction(key, was, EXTRACTOR_DEPS, report)));
-    return;
+    return streamAlone(res, 'intégration', (report) =>
+      withGit(integrateItemAction(key, was, EXTRACTOR_DEPS, report)),
+    );
   }
 
   if (req.method === 'GET' && url.pathname === '/api/extractor/entity') {
@@ -1223,10 +1234,9 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     const { target, key, was } = await body<{ target?: unknown; key?: unknown; was?: unknown }>(
       req,
     );
-    await stream(res, (report) =>
+    return streamAlone(res, 'intégration', (report) =>
       withGit(integrateEntity(String(target ?? ''), key, was, EXTRACTOR_DEPS, report)),
     );
-    return;
   }
 
   if (req.method === 'GET' && url.pathname === '/api/extractor/mode') {
@@ -1241,8 +1251,9 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
   if (req.method === 'POST' && url.pathname === '/api/extractor/mode') {
     // « Intégrer un mode » : tous ses monstres et leurs adds, puis UN commit.
     const { mode, was } = await body<{ mode?: unknown; was?: unknown }>(req);
-    await stream(res, (report) => withGit(integrateMode(mode, was, EXTRACTOR_DEPS, report)));
-    return;
+    return streamAlone(res, 'intégration', (report) =>
+      withGit(integrateMode(mode, was, EXTRACTOR_DEPS, report)),
+    );
   }
 
   if (req.method === 'GET' && url.pathname === '/api/extractor/freeze') {
@@ -1260,8 +1271,9 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     // tree sale », puis l'archive, le ré-épinglage, le stamp des guides
     // touchés et UN commit.
     const { id, label, was } = await body<{ id?: unknown; label?: unknown; was?: unknown }>(req);
-    await stream(res, (report) => withGit(freezeMonster(id, { label, was }, FREEZE_DEPS, report)));
-    return;
+    return streamAlone(res, 'figeage', (report) =>
+      withGit(freezeMonster(id, { label, was }, FREEZE_DEPS, report)),
+    );
   }
 
   if (req.method === 'GET' && url.pathname.startsWith('/api/sprite/')) {
