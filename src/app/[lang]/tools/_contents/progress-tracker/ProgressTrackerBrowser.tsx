@@ -134,7 +134,7 @@ export function ProgressTrackerBrowser({
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       {/* Actions */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">
         <ActionButton
           icon={assets.navSettings}
           label={labels.settings}
@@ -157,15 +157,22 @@ export function ProgressTrackerBrowser({
       {/* Synchronisation : visible seulement avec une clé enregistrée */}
       {syncStatus && (
         <p role="status" className="text-content-muted text-center text-xs">
-          {syncStatus.ok
-            ? labels.syncOk.replace(
-                '{time}',
-                new Date(syncStatus.at).toLocaleTimeString(labels.locale, {
-                  hour: '2-digit',
-                  minute: '2-digit',
-                }),
-              )
-            : labels.syncFailed}
+          {!syncStatus.ok
+            ? syncStatus.refused
+              ? labels.syncRefused
+              : labels.syncFailed
+            : syncStatus.gameAt === null
+              ? labels.syncEmpty
+              : labels.syncOk.replace(
+                  '{time}',
+                  new Date(syncStatus.gameAt).toLocaleString(labels.locale, {
+                    // La date seulement si l'état n'est pas du jour.
+                    ...(new Date(syncStatus.gameAt).toDateString() !==
+                      new Date(now).toDateString() && { day: 'numeric', month: 'short' }),
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  }),
+                )}
         </p>
       )}
 

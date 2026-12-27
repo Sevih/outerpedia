@@ -1535,8 +1535,11 @@ const fr: Record<TranslationKey, string> = {
   'progress.importButton': 'Importer',
   'progress.importError': 'Données de progression invalides. Veuillez vérifier et réessayer.',
   'progress.importConfirm': 'Cet import remplace votre progression actuelle. Continuer ?',
-  'progress.syncOk': 'Synchronisé à {time}',
-  'progress.syncFailed': 'Échec de la synchronisation. Nouvel essai dans une minute.',
+  'progress.syncOk': 'Synchronisé. Dernières données du jeu : {time}',
+  'progress.syncEmpty': 'Synchronisé. Aucune donnée du jeu reçue pour le moment.',
+  'progress.syncFailed': 'Échec de la synchronisation. Nouvel essai dans 10 secondes.',
+  'progress.syncRefused':
+    'Clé de synchronisation refusée. Collez-la à nouveau dans Exporter / Importer.',
   'progress.resetAll': 'Réinitialiser toute la progression',
   'progress.resetConfirm':
     'Êtes-vous sûr de vouloir réinitialiser toute la progression ? Cette action est irréversible.',

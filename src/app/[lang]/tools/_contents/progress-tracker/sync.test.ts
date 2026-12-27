@@ -254,6 +254,17 @@ describe('préférences', () => {
     expect(currentPreferences(older)!.enabledTasks.daily).toContain(LATE);
   });
 
+  it('page ouverte avant l’ajout d’une tâche : son dépôt ne la masque pas', () => {
+    const from = (offeredTasks: unknown) =>
+      parseDeposit({ version: 1, ageMs: 0, ...shared([LATE]), offeredTasks });
+    const kept = (offeredTasks: string[]) =>
+      currentPreferences(mergeDeposit({}, from(offeredTasks)!, NOON))!.enabledTasks.daily;
+    expect(kept([])).toContain(LATE);
+    expect(kept([LATE])).not.toContain(LATE);
+    expect(from('tout')).toBeUndefined();
+    expect(from(['inconnue'])!.offeredTasks).toEqual([]);
+  });
+
   it('tâche passée d’un cycle à l’autre : une liste d’avant la garde affichée ou masquée', () => {
     const OLD = 'shop-weekly-survey-gem-chest';
     const NEW = 'shop-monthly-survey-gem-chest';

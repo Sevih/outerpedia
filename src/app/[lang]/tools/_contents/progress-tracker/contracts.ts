@@ -95,7 +95,9 @@ export interface TrackerLabels {
   importError: string;
   /** « Synchronisé à {time} » : affiché seulement avec une clé enregistrée. */
   syncOk: string;
+  syncEmpty: string;
   syncFailed: string;
+  syncRefused: string;
   /** Langue de la page (BCP 47), pour l'heure de `syncOk`. */
   locale: string;
   importConfirm: string;

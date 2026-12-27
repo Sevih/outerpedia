@@ -1479,8 +1479,11 @@ const kr: Record<TranslationKey, string> = {
   'progress.importButton': '가져오기',
   'progress.importError': '잘못된 진행률 데이터입니다. 확인 후 다시 시도하세요.',
   'progress.importConfirm': '가져오면 현재 진행률이 교체됩니다. 계속할까요?',
-  'progress.syncOk': '{time}에 동기화됨',
-  'progress.syncFailed': '동기화에 실패했습니다. 1분 후 다시 시도합니다.',
+  'progress.syncOk': '동기화됨. 최근 게임 데이터: {time}',
+  'progress.syncEmpty': '동기화됨. 아직 받은 게임 데이터가 없습니다.',
+  'progress.syncFailed': '동기화에 실패했습니다. 10초 후 다시 시도합니다.',
+  'progress.syncRefused':
+    '동기화 키가 거부되었습니다. 내보내기 / 가져오기에 다시 붙여 넣어 주세요.',
   'progress.resetAll': '모든 진행률 초기화',
   'progress.resetConfirm': '모든 진행률을 초기화하시겠습니까? 이 작업은 되돌릴 수 없습니다.',
   'progress.close': '닫기',

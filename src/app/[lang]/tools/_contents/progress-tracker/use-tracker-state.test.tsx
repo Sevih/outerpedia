@@ -2,6 +2,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LATE_TASK_IDS } from './tasks';
 import { EMPTY_PROGRESS, exportState } from './tracker';
 import { useTrackerState } from './use-tracker-state';
 
@@ -182,6 +183,50 @@ describe('synchronisation', () => {
     expect(state.view.daily['elemental-tower'].count).toBe(1);
   });
 
+  it('panne du serveur : ne se dit pas comme une clé refusée', async () => {
+    vi.setSystemTime(NOON);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: false, status: 503 })),
+    );
+    importText(`sync:${KEY}`);
+    await settle();
+    expect(state.syncStatus).toEqual({ ok: false, refused: false });
+  });
+
+  it('tâche cochée par le jeu, masquée puis réaffichée : le compte revient', async () => {
+    const id = 'shop-starmem-arena';
+    const cycle = Date.parse('2026-12-24T00:00:00Z');
+    serve({
+      cycles: { daily: { cycle, at: NOON, counts: { [id]: 1 } } },
+      settings: { at: NOON, values: {} },
+    });
+    importText(`sync:${KEY}`);
+    await settle();
+    expect(state.view.daily[id].count).toBe(1);
+    act(() => state.toggleEnabled(id, 'daily'));
+    await settle(10_000);
+    expect(state.view.daily[id]).toBeUndefined();
+    act(() => state.toggleEnabled(id, 'daily'));
+    await settle(10_000);
+    expect(state.view.daily[id].count).toBe(1);
+  });
+
+  it('sauvegarde plus ancienne importée : le compte reçu du jeu revient', async () => {
+    vi.setSystemTime(NOON);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => reply(1)),
+    );
+    window.confirm = () => true;
+    importText(`sync:${KEY}`);
+    await settle();
+    importText(exportState(EMPTY_PROGRESS, state.settings));
+    expect(state.view.daily['free-recruit-custom'].count).toBe(0);
+    await settle(10_000);
+    expect(state.view.daily['free-recruit-custom'].count).toBe(1);
+  });
+
   it('refus du serveur : dit, sans toucher à la progression', async () => {
     vi.setSystemTime(NOON);
     vi.stubGlobal(
@@ -191,7 +236,7 @@ describe('synchronisation', () => {
     const before = state.view.daily;
     importText(`sync:${KEY}`);
     await settle();
-    expect(state.syncStatus).toEqual({ ok: false });
+    expect(state.syncStatus).toEqual({ ok: false, refused: true });
     expect(Object.values(state.view.daily).map((t) => t.count)).toEqual(
       Object.values(before).map((t) => t.count),
     );
@@ -206,10 +251,10 @@ describe('synchronisation', () => {
     fetchMock.mockImplementation(async () => ({ ok: false, status: 429 }));
     await settle(20_000);
     expect(fetchMock).toHaveBeenCalledTimes(3);
-    expect(state.syncStatus).toEqual({ ok: true, at: NOON });
+    expect(state.syncStatus).toEqual({ ok: true, gameAt: NOON });
     fetchMock.mockImplementation(async () => reply(1));
     await settle(10_000);
-    expect(state.syncStatus).toEqual({ ok: true, at: NOON + 30_000 });
+    expect(state.syncStatus).toEqual({ ok: true, gameAt: NOON });
   });
 
   it('onglet caché : aucun appel ; au retour, lecture immédiate même si une autre pendait', async () => {
@@ -294,6 +339,7 @@ describe('synchronisation', () => {
           ageMs: 1_000,
           enabledTasks: state.settings.enabledTasks,
           buysChaosRiftExtraEntry: true,
+          offeredTasks: [...LATE_TASK_IDS],
         },
       ]);
       expect(deposits()[0].enabledTasks.daily).not.toContain(ARENA);

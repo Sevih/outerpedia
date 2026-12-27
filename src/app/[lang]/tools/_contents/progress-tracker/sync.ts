@@ -71,6 +71,11 @@ export interface PreferencesDeposit extends SharedSettings {
    * date, prise seulement si le serveur n'en a aucune.
    */
   ageMs: number | null;
+  /**
+   * Tâches ajoutées après coup que la PAGE connaît : une page ouverte avant une
+   * mise à jour ne masque pas ce qu'elle n'a jamais proposé. Absent : page d'avant ce champ.
+   */
+  offeredTasks?: string[];
   unknown: string[];
 }
 
@@ -165,7 +170,13 @@ export function mergeSyncState(state: SyncState, payload: SyncPayload): SyncStat
   return next;
 }
 
-const DEPOSIT_FIELDS = ['version', 'ageMs', 'enabledTasks', 'buysChaosRiftExtraEntry'];
+const DEPOSIT_FIELDS = [
+  'version',
+  'ageMs',
+  'enabledTasks',
+  'buysChaosRiftExtraEntry',
+  'offeredTasks',
+];
 /** Borne d'une liste d'ids : la plus longue en compte 33. */
 const MAX_IDS = 200;
 
@@ -203,12 +214,24 @@ function parseEnabledTasks(
 export function parseDeposit(raw: unknown): PreferencesDeposit | undefined {
   if (!isRecord(raw) || raw.version !== SYNC_VERSION) return undefined;
   if (Object.keys(raw).some((k) => !DEPOSIT_FIELDS.includes(k))) return undefined;
-  const { ageMs, buysChaosRiftExtraEntry } = raw;
+  const { ageMs, buysChaosRiftExtraEntry, offeredTasks } = raw;
   if (ageMs !== null && !(ageMs === 0 || isTime(ageMs))) return undefined;
   if (typeof buysChaosRiftExtraEntry !== 'boolean') return undefined;
+  if (offeredTasks !== undefined && (!Array.isArray(offeredTasks) || offeredTasks.length > MAX_IDS))
+    return undefined;
   const unknown: string[] = [];
   const enabledTasks = parseEnabledTasks(raw.enabledTasks, unknown);
-  return enabledTasks && { ageMs, enabledTasks, buysChaosRiftExtraEntry, unknown };
+  return (
+    enabledTasks && {
+      ageMs,
+      enabledTasks,
+      buysChaosRiftExtraEntry,
+      ...(offeredTasks && {
+        offeredTasks: LATE_TASK_IDS.filter((id) => offeredTasks.includes(id)),
+      }),
+      unknown,
+    }
+  );
 }
 
 /** Range un dépôt : le dernier changement fait à la main l'emporte, liste entière. */
@@ -223,7 +246,7 @@ export function mergeDeposit(
   // elle ferait refuser un changement à la main fait avant et déposé après.
   const at = ageMs === null ? 1 : Math.max(1, now - ageMs);
   if (prev && (ageMs === null || at < prev.at)) return state;
-  const offeredTasks = [...LATE_TASK_IDS];
+  const offeredTasks = deposit.offeredTasks ?? [...LATE_TASK_IDS];
   return { ...state, preferences: { at, enabledTasks, buysChaosRiftExtraEntry, offeredTasks } };
 }
 
@@ -245,6 +268,14 @@ export function currentSyncState(state: SyncState, now: number): SyncCycles {
       return c && c.cycle === cycleStart(type, now) ? [[type, c]] : [];
     }),
   );
+}
+
+/** Heure du dernier envoi du jeu dans l'état reçu ; `null` : aucun. */
+export function lastGameState(state: SyncState): number | null {
+  const times = [...TASK_TYPES.map((type) => state[type]), state.settings].flatMap((c) =>
+    c ? [c.at] : [],
+  );
+  return times.length ? Math.max(...times) : null;
 }
 
 /** Relit un état stocké ou reçu ; ce qui n'a pas la forme attendue est écarté. */
@@ -403,7 +434,9 @@ export function applySyncSettings(
  * Reporte l'état reçu sur la progression : `max(local, reçu)`, borné par les
  * réglages. N'agit que si le reçu AUGMENTE depuis la dernière application : une
  * case décochée à la main le reste. Une tâche masquée n'est ni touchée ni
- * notée, elle se rattrape si on la réaffiche.
+ * notée, et sa note d'avant s'efface : elle se rattrape si on la réaffiche.
+ * `changed` ne parle que de la progression ; `applied` est un nouvel objet dès
+ * que les notes bougent.
  */
 export function applySyncState(
   view: UserProgress,
@@ -414,6 +447,7 @@ export function applySyncState(
 ): { progress: UserProgress; applied: SyncApplied; changed: boolean } {
   let progress = view;
   let changed = false;
+  let forgot = false;
   const nextApplied = { ...applied };
   for (const [type, c] of Object.entries(currentSyncState(received, now)) as [
     TaskType,
@@ -421,6 +455,11 @@ export function applySyncState(
   ][]) {
     const known = applied[type]?.cycle === c.cycle ? applied[type].counts : {};
     const counts = { ...known };
+    for (const id of Object.keys(known))
+      if (!progress[type][id]) {
+        delete counts[id];
+        forgot = true;
+      }
     for (const [id, n] of Object.entries(c.counts)) {
       const task = progress[type][id];
       if (!task) continue;
@@ -432,5 +471,5 @@ export function applySyncState(
     }
     nextApplied[type] = { cycle: c.cycle, counts };
   }
-  return { progress, applied: changed ? nextApplied : applied, changed };
+  return { progress, applied: changed || forgot ? nextApplied : applied, changed };
 }

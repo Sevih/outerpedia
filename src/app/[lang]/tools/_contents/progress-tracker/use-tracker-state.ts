@@ -89,13 +89,13 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
     const prefs = applySyncSettings(settings, received, applied);
     const current = reconcileProgress(storedProgress, prefs.settings, t, seasonWindows);
     const next = applySyncState(current, received, prefs.applied, prefs.settings, t);
-    if (!prefs.changed && !next.changed) return null;
+    if (!prefs.changed && !next.changed) return next.applied === applied ? null : next.applied;
     if (prefs.changed) setSettings(prefs.settings);
     setNow(t);
     setProgress(next.progress);
     return next.applied;
   };
-  const { syncStatus, setSyncKey, markChanged } = useTrackerSync(
+  const { syncStatus, setSyncKey, markChanged, forgetApplied } = useTrackerSync(
     ready,
     onReceive,
     settings,
@@ -186,6 +186,7 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
     if (!window.confirm(importConfirm)) return;
     setProgress(imported.progress);
     if (imported.settings) setSettings(imported.settings);
+    forgetApplied();
     setImportData('');
     setImportError(false);
     setShowExport(false);

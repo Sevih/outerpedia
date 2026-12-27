@@ -1497,8 +1497,11 @@ const jp: Record<TranslationKey, string> = {
   'progress.importButton': 'インポート',
   'progress.importError': '無効な進捗データです。確認してもう一度お試しください。',
   'progress.importConfirm': 'インポートすると現在の進捗が置き換えられます。続けますか？',
-  'progress.syncOk': '{time}に同期しました',
-  'progress.syncFailed': '同期に失敗しました。1分後に再試行します。',
+  'progress.syncOk': '同期済み。ゲームの最新データ：{time}',
+  'progress.syncEmpty': '同期済み。ゲームのデータはまだ届いていません。',
+  'progress.syncFailed': '同期に失敗しました。10秒後に再試行します。',
+  'progress.syncRefused':
+    '同期キーが拒否されました。「エクスポート / インポート」に貼り直してください。',
   'progress.resetAll': 'すべての進捗をリセット',
   'progress.resetConfirm': 'すべての進捗をリセットしてもよろしいですか？この操作は元に戻せません。',
   'progress.close': '閉じる',
