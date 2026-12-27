@@ -170,6 +170,14 @@ describe('singularityWarnings — ce que le site ne sait pas rendre fidèlement'
     expect(w[0]).toContain('cycle de 8 jours');
   });
 
+  it('un groupe de plus ou de moins que sur l’ancre : la semaine n’est plus sûre', () => {
+    const groups = [group(1, 5), group(2, 5)];
+    expect(singularityWarnings({ schedule: schedule(5, 2), groups, rotationSize: 2 })).toEqual([]);
+    const w = singularityWarnings({ schedule: schedule(5, 2), groups, rotationSize: 12 });
+    expect(w).toHaveLength(1);
+    expect(w[0]).toContain('compte 2 groupes, elle en comptait 12');
+  });
+
   it('la donnée committée ne déclenche aucune alerte', () => {
     expect(singularityWarnings(sing)).toEqual([]);
   });

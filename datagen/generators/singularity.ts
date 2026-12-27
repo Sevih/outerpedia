@@ -174,13 +174,16 @@ function loadAnchor(groupIds: Set<number>, startDow: string): SingularityAnchor 
  *   `bossesByDay`), le client reboucle sur le PREMIER (jour modulo nombre de
  *   boss, `CTempletManager.GetSingularityDungeonGroupTemplet`). Les deux
  *   divergent alors : à trancher par une capture en jeu.
+ * - Le nombre de groupes a changé depuis l'ancre (`rotationSize`, curé) : la
+ *   semaine se calcule modulo ce nombre, l'ancre ne vaut plus rien.
  * - Combat + récompense ≠ 7 jours : le site déroule une rotation par semaine
  *   (`% 7`, `/ 7`, `* 7` de `src/lib/data/singularity.ts`).
  */
 export function singularityWarnings({
   schedule,
   groups,
-}: Pick<SingularityData, 'schedule' | 'groups'>): string[] {
+  rotationSize,
+}: Pick<SingularityData, 'schedule' | 'groups'> & { rotationSize?: number }): string[] {
   const warnings: string[] = [];
   for (const g of groups)
     if (g.bosses.length && g.bosses.length < schedule.battleDays)
@@ -189,6 +192,12 @@ export function singularityWarnings({
           'jours de combat — le site fait tenir le dernier boss, le client reboucle sur le ' +
           'premier : à trancher par une capture en jeu.',
       );
+  if (rotationSize !== undefined && groups.length !== rotationSize)
+    warnings.push(
+      `⚠ singularity : la rotation compte ${groups.length} groupes, elle en comptait ${rotationSize} ` +
+        "à la pose de l'ancre — la semaine affichée par le site peut être fausse. Relever en jeu le " +
+        `groupe de la semaine, puis mettre à jour \`anchor\` et \`rotationSize\` dans ${CURATED_PATH}.`,
+    );
   const cycle = schedule.battleDays + schedule.rewardDays;
   if (cycle !== 7)
     warnings.push(
@@ -261,7 +270,8 @@ export function buildSingularity(): SingularityData {
   const schedule: SingularitySchedule = { startDow, battleDays, rewardDays };
   const anchor = loadAnchor(new Set(groups.map((g) => g.id)), startDow);
   if (anchor) schedule.anchor = anchor;
-  for (const w of singularityWarnings({ schedule, groups })) console.warn(w);
+  const rotationSize = readCuratedJson<{ rotationSize?: number }>(CURATED_PATH)?.rotationSize;
+  for (const w of singularityWarnings({ schedule, groups, rotationSize })) console.warn(w);
   return { schedule, groups, exBuffs };
 }
 
