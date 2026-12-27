@@ -118,6 +118,8 @@ export function ReviewsSection({ reviews, hex, dateLocale, labels }: Props) {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
+      // Le jour du serveur, pas celui du visiteur : même date au rendu et à l'hydratation.
+      timeZone: 'UTC',
     });
 
   return (

@@ -204,6 +204,7 @@ function TranscendSlider({
               value={idx}
               onChange={(e) => setIdx(Number(e.target.value))}
               className="absolute inset-0 w-full cursor-pointer opacity-0"
+              aria-label={labels.transcend}
               aria-valuetext={tier.label}
             />
             <div

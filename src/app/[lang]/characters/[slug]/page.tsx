@@ -7,7 +7,7 @@ import { getT } from '@/i18n';
 import {
   createPageMetadata,
   buildUrl,
-  buildVideoGameCharacterJsonLd,
+  buildCharacterJsonLd,
   buildBreadcrumbJsonLd,
 } from '@/lib/seo';
 import JsonLd from '@/components/seo/JsonLd';
@@ -350,7 +350,7 @@ export default async function CharacterDetail({
 
   // --- JSON-LD --------------------------------------------------------------
   const path = `/characters/${slug}`;
-  const charLd = buildVideoGameCharacterJsonLd({
+  const charLd = buildCharacterJsonLd({
     lang,
     path,
     name,
@@ -502,6 +502,8 @@ export default async function CharacterDetail({
       secs.push({
         anchor: 'ee',
         title: t('page.character.toc.ee'),
+        // Les deux cartes portent leur propre titre.
+        noHeader: true,
         body: (
           <EeTranscendSection
             ee={eeCard}

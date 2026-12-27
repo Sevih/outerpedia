@@ -203,6 +203,7 @@ export function StatsRankingSection({
               <span className="flex items-center gap-1.5">
                 <span className="tracking-wider text-zinc-200 uppercase">{labels.codex}</span>
                 <select
+                  aria-label={labels.codex}
                   value={codexLevel}
                   onChange={(e) => setCodexLevel(Number(e.target.value))}
                   className="rounded border border-white/10 bg-slate-900/60 px-1 py-0.5 font-mono text-zinc-200"
@@ -332,7 +333,7 @@ export function StatsRankingSection({
                     height={48}
                   />
                 ) : (
-                  <span className="text-xs text-zinc-600">{labels.comingSoon}</span>
+                  <span className="text-xs text-zinc-400">{labels.comingSoon}</span>
                 )}
               </div>
             ))}
