@@ -28,12 +28,12 @@
           "es": "Cuantos más debuffs le apliques al jefe, más daño inflige. Fuera de una composición {P/Gnosis Beth}, minimiza el uso de debuffs."
         },
         {
-          "en": "Skill damage ramps up with each Berserk phase (every 250k HP lost). Bring damage limit, {B/BT_INVINCIBLE}, final DMG reduction or {B/BT_REVIVAL} buffs to survive the late phases.",
-          "jp": "狂暴化フェーズ（HP 25万減少ごと）でスキルダメージが上昇する。後半フェーズを耐えるためにダメージ制限、{B/BT_INVINCIBLE}、最終ダメージ減少、{B/BT_REVIVAL}などのバフを採用する。",
-          "kr": "광폭화 페이즈마다(HP 25만 감소마다) 스킬 피해가 증가합니다. 후반 페이즈를 버티기 위해 피해 제한, {B/BT_INVINCIBLE}, 최종 피해 감소, {B/BT_REVIVAL} 버프를 챙기세요.",
-          "zh": "每次进入狂暴化（HP每减少25万）首领技能伤害递增。后期生存需带伤害上限、{B/BT_INVINCIBLE}、最终伤害减免或{B/BT_REVIVAL}效果。",
-          "fr": "Les dégâts des compétences augmentent à chaque phase de Berserk (tous les 250k HP perdus). Emmenez une limite de dégâts, {B/BT_INVINCIBLE}, une réduction de dégâts finaux ou des buffs de {B/BT_REVIVAL} pour survivre aux phases tardives.",
-          "es": "El daño de skill aumenta con cada fase Berserk (cada 250k de Vida perdida). Lleva límite de daño, {B/BT_INVINCIBLE}, reducción de daño final o bonos {B/BT_REVIVAL} para sobrevivir a las fases finales."
+          "en": "Skill damage ramps up with each Berserk phase (every 6 enemy actions). Bring damage limit, {B/BT_INVINCIBLE}, final DMG reduction or {B/BT_REVIVAL} buffs to survive the late phases.",
+          "jp": "狂暴化フェーズ（敵が6回行動するごと）でスキルダメージが上昇する。後半フェーズを耐えるためにダメージ制限、{B/BT_INVINCIBLE}、最終ダメージ減少、{B/BT_REVIVAL}などのバフを採用する。",
+          "kr": "광폭화 페이즈마다(적이 6회 행동할 때마다) 스킬 피해가 증가합니다. 후반 페이즈를 버티기 위해 피해 제한, {B/BT_INVINCIBLE}, 최종 피해 감소, {B/BT_REVIVAL} 버프를 챙기세요.",
+          "zh": "每次进入狂暴化（敌方每行动6次）首领技能伤害递增。后期生存需带伤害上限、{B/BT_INVINCIBLE}、最终伤害减免或{B/BT_REVIVAL}效果。",
+          "fr": "Les dégâts des compétences augmentent à chaque phase de Berserk (toutes les 6 actions ennemies). Emmenez une limite de dégâts, {B/BT_INVINCIBLE}, une réduction de dégâts finaux ou des buffs de {B/BT_REVIVAL} pour survivre aux phases tardives.",
+          "es": "El daño de skill aumenta con cada fase Berserk (cada 6 acciones enemigas). Lleva límite de daño, {B/BT_INVINCIBLE}, reducción de daño final o bonos {B/BT_REVIVAL} para sobrevivir a las fases finales."
         }
       ]
     },

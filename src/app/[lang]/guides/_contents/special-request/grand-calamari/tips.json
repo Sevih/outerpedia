@@ -25,12 +25,12 @@
       "es": "Aplica el debuff {D/BT_STAT|ST_BUFF_CHANCE}. Lleva un limpiador con activación de limpieza pasiva."
     },
     {
-      "en": "Only takes WG damage from {E/Light} units.",
-      "jp": "{E/Light}ユニットのみWGダメージを与えられます。",
-      "kr": "{E/Light} 유닛만 WG 피해를 줄 수 있습니다.",
-      "zh": "只有{E/Light}角色能造成WG伤害。",
-      "fr": "Ne subit des dégâts de WG que de la part des unités {E/Light}.",
-      "es": "Solo recibe daño de WG de unidades {E/Light}."
+      "en": "Non-{E/Light} units deal 50% less WG damage (stages 12-13), and the boss takes none while it has a buff.",
+      "jp": "{E/Light}以外のユニットはWGダメージが50%減少します（ステージ12～13）。同ステージでは、バフがある間ボスはWGダメージを受けません。",
+      "kr": "{E/Light} 외의 유닛은 WG 피해가 50% 감소합니다(스테이지 12~13). 이 스테이지에서는 버프가 있는 동안 보스가 WG 피해를 받지 않습니다.",
+      "zh": "非{E/Light}角色造成的WG伤害降低50%（第12～13关），且首领拥有增益时不受WG伤害。",
+      "fr": "Les unités non {E/Light} infligent 50% de dégâts de WG en moins (stages 12-13), et le Boss n'en subit aucun tant qu'il a un buff.",
+      "es": "Las unidades que no son {E/Light} infligen un 50% menos de daño de WG (fases 12-13), y el jefe no recibe ninguno mientras tenga un bono."
     }
   ]
 }

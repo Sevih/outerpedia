@@ -44,12 +44,12 @@
           "es": "Su S2 inflige {D/BT_SEALED} a todo el equipo durante 2 turnos e ignora {B/BT_IMMUNE} — los bonos aplicados durante esa ventana son bloqueados, así que favorece kits autosuficientes en lugar de acumulación de bonos."
         },
         {
-          "en": "Curse and Fixed damage dealt to the boss cannot exceed 50000. She is also immune to crowd control (Stun, Freeze, Petrify, Silence, Provoke) and to {B/BT_ACTION_GAUGE} manipulation, and she heavily manipulates priority (S1 +20%, Ultimate +30% to herself / -30% to all enemies).",
-          "jp": "ボスに与える呪い・固定ダメージは50000を超えない。さらに行動妨害（スタン、凍結、石化、沈黙、挑発）と{B/BT_ACTION_GAUGE}操作に免疫で、行動順を大きく操作する（S1で+20%、必殺スキルで自分+30%／敵全体-30%）。",
-          "kr": "보스에게 주는 저주·고정 피해는 50000을 초과할 수 없습니다. 또한 행동 방해(스턴, 빙결, 석화, 침묵, 도발)와 {B/BT_ACTION_GAUGE} 조작에 면역이며, 행동 순서를 크게 조작합니다(S1 +20%, 필살기 자신 +30%/적 전체 -30%).",
-          "zh": "对首领造成的诅咒及固定伤害不超过50000。她还免疫控制（晕眩、冰冻、石化、沉默、挑衅）与{B/BT_ACTION_GAUGE}操控，并大幅操控行动顺序（S1 +20%，必杀技自身+30%／全体敌人-30%）。",
-          "fr": "Les dégâts de Malédiction et Fixes infligés au Boss ne peuvent pas dépasser 50000. Elle est aussi immunisée au contrôle (Étourdissement, Gel, Pétrification, Silence, Provocation) et à la manipulation de {B/BT_ACTION_GAUGE}, et elle manipule fortement l'ordre d'action (S1 +20%, Ultime +30% pour elle / -30% à tous les ennemis).",
-          "es": "El daño de Maldición y Fijo infligido al jefe no puede superar 50000. También es inmune al control de masas (Aturdimiento, Congelación, Petrificación, Silencio, Provocación) y a la manipulación de {B/BT_ACTION_GAUGE}, y manipula fuertemente la prioridad (S1 +20%, Ultimate +30% para sí misma / -30% para todos los enemigos)."
+          "en": "Curse and Fixed damage dealt to the boss cannot exceed 50000. She is also immune to crowd control (Stun, Freeze, Petrify, Silence, Provoke) and to {D/BT_ACTION_GAUGE}, and she heavily manipulates priority (S1 +20%, Ultimate +30% to herself / -30% to all enemies).",
+          "jp": "ボスに与える呪い・固定ダメージは50000を超えない。さらに行動妨害（スタン、凍結、石化、沈黙、挑発）と{D/BT_ACTION_GAUGE}に免疫で、行動順を大きく操作する（S1で+20%、必殺スキルで自分+30%／敵全体-30%）。",
+          "kr": "보스에게 주는 저주·고정 피해는 50000을 초과할 수 없습니다. 또한 행동 방해(스턴, 빙결, 석화, 침묵, 도발)와 {D/BT_ACTION_GAUGE}에 면역이며, 행동 순서를 크게 조작합니다(S1 +20%, 필살기 자신 +30%/적 전체 -30%).",
+          "zh": "对首领造成的诅咒及固定伤害不超过50000。她还免疫控制（晕眩、冰冻、石化、沉默、挑衅）与{D/BT_ACTION_GAUGE}，并大幅操控行动顺序（S1 +20%，必杀技自身+30%／全体敌人-30%）。",
+          "fr": "Les dégâts de Malédiction et Fixes infligés au Boss ne peuvent pas dépasser 50000. Elle est aussi immunisée au contrôle (Étourdissement, Gel, Pétrification, Silence, Provocation) et à {D/BT_ACTION_GAUGE}, et elle manipule fortement l'ordre d'action (S1 +20%, Ultime +30% pour elle / -30% à tous les ennemis).",
+          "es": "El daño de Maldición y Fijo infligido al jefe no puede superar 50000. También es inmune al control de masas (Aturdimiento, Congelación, Petrificación, Silencio, Provocación) y a {D/BT_ACTION_GAUGE}, y manipula fuertemente la prioridad (S1 +20%, Ultimate +30% para sí misma / -30% para todos los enemigos)."
         }
       ]
     }

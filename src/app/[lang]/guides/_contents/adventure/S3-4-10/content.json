@@ -1,11 +1,11 @@
 {
   "intro": {
-    "en": "Hilde is a complex boss who calls backup allies and resurrects fallen teammates. She inflicts irremovable taunt on the first ally to evade and gains full action gauge when hitting an undebuffed ally.",
-    "jp": "ヒルデは援護の味方を呼び出し、倒れた仲間を蘇生する複雑なボスです。最初に回避した味方に解除不可の挑発を付与し、デバフのかかっていない味方を攻撃するとアクションゲージが満タンになります。",
-    "kr": "힐데는 지원 아군을 소환하고 쓰러진 아군을 부활시키는 복잡한 보스입니다. 처음으로 회피한 아군에게 해제 불가 도발을 부여하고, 디버프가 없는 아군을 공격하면 행동 게이지가 가득 찹니다.",
-    "zh": "希尔德是一个复杂的首领，会召唤援护队友并复活倒下的队友。她会对第一个闪避的队友施加不可移除的挑衅，并在攻击没有减益的队友时获得满行动值。",
-    "fr": "Hilde est une Boss complexe qui appelle des renforts et ressuscite ses alliés tombés. Elle applique un taunt irretirable sur le premier allié qui esquive et gagne sa jauge d'action complète en frappant un allié sans debuff.",
-    "es": "Hilde es un jefe complejo que invoca aliados de refuerzo y resucita a compañeros caídos. Inflige provocación irremovible al primer aliado que esquive y gana el medidor de acción completo al golpear a un aliado sin debuff."
+    "en": "Hilde is a complex boss who calls backup allies and resurrects fallen teammates. Every 4 turns she enrages and taunts your whole team for 1 turn. Each time she is hit while at least one of her allies has no debuff, she gains 40% Priority.",
+    "jp": "ヒルデは援護の味方を呼び出し、倒れた仲間を蘇生する複雑なボスです。4ターンごとに狂暴化し、こちらのチーム全体に1ターンの間挑発を付与します。弱体効果のない味方が1体でもいる状態で攻撃を受けるたびに、行動ゲージが40%増加します。",
+    "kr": "힐데는 지원 아군을 소환하고 쓰러진 아군을 부활시키는 복잡한 보스입니다. 4턴마다 광폭화하여 우리 팀 전체에 1턴 동안 도발을 부여합니다. 약화 효과가 없는 보스 측 아군이 하나라도 있을 때 피격되면 행동 게이지가 40% 증가합니다.",
+    "zh": "希尔德是一个复杂的首领，会召唤援护队友并复活倒下的队友。她每4回合进入狂暴，并挑衅我方全体1回合。只要她的队友中有一名没有减益，她每次受击时行动值就会提升40%。",
+    "fr": "Hilde est une Boss complexe qui appelle des renforts et ressuscite ses alliés tombés. Tous les 4 tours, elle s'enrage et provoque toute votre équipe pendant 1 tour. Chaque fois qu'elle est frappée alors qu'au moins un de ses alliés n'a pas de debuff, elle gagne 40% de Priority.",
+    "es": "Hilde es un jefe complejo que invoca aliados de refuerzo y resucita a compañeros caídos. Cada 4 turnos entra en furia y provoca a todo tu equipo durante 1 turno. Cada vez que recibe un golpe mientras al menos uno de sus aliados no tiene debuff, gana un 40% de Prioridad."
   },
   "tips": [
     {

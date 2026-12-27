@@ -70,12 +70,12 @@
       "element": "water",
       "items": [
         {
-          "en": "Barrier-focused {E/Water} team: {P/Luna}, {P/Veronica} or {P/Summer Knight's Dream Ember} tank and keep the team under {B/BT_BARRIER} to trigger the +100% damage taken.",
-          "jp": "シールド重視の{E/Water}編成：{P/Luna}・{P/Veronica}・{P/Summer Knight's Dream Ember}がタンクを務め、チームに{B/BT_BARRIER}を維持して被ダメ+100%を発動させる。",
-          "kr": "실드 중심의 {E/Water} 편성: {P/Luna}, {P/Veronica}, {P/Summer Knight's Dream Ember}이 탱커를 맡아 팀에 {B/BT_BARRIER}을 유지해 +100% 피해를 발동시킵니다.",
-          "zh": "以护盾为核心的{E/Water}队伍：{P/Luna}、{P/Veronica}或{P/Summer Knight's Dream Ember}担任坦克并为全队维持{B/BT_BARRIER}以触发+100%受伤。",
-          "fr": "Équipe {E/Water} axée barrière : {P/Luna}, {P/Veronica} ou {P/Summer Knight's Dream Ember} encaissent et gardent l'équipe sous {B/BT_BARRIER} pour activer les +100% de dégâts subis.",
-          "es": "Equipo enfocado en barreras de {E/Water}: {P/Luna}, {P/Veronica} o {P/Summer Knight's Dream Ember} tanquean y mantienen al equipo bajo {B/BT_BARRIER} para activar el +100% de daño recibido."
+          "en": "Barrier-focused {E/Water} team: {P/Luna} or {P/Veronica} tank and keep the team under {B/BT_BARRIER} to trigger the +100% damage taken.",
+          "jp": "シールド重視の{E/Water}編成：{P/Luna}か{P/Veronica}がタンクを務め、チームに{B/BT_BARRIER}を維持して被ダメ+100%を発動させる。",
+          "kr": "실드 중심의 {E/Water} 편성: {P/Luna} 또는 {P/Veronica}가 탱커를 맡아 팀에 {B/BT_BARRIER}을 유지해 +100% 피해를 발동시킵니다.",
+          "zh": "以护盾为核心的{E/Water}队伍：{P/Luna}或{P/Veronica}担任坦克并为全队维持{B/BT_BARRIER}以触发+100%受伤。",
+          "fr": "Équipe {E/Water} axée barrière : {P/Luna} ou {P/Veronica} encaisse et garde l'équipe sous {B/BT_BARRIER} pour activer les +100% de dégâts subis.",
+          "es": "Equipo enfocado en barreras de {E/Water}: {P/Luna} o {P/Veronica} tanquea y mantiene al equipo bajo {B/BT_BARRIER} para activar el +100% de daño recibido."
         },
         {
           "en": "{P/Poolside Trickster Regina} reduces the boss's resource to stall its counters; {P/Monad Eva} and {P/Primine} provide dual attacks, healing, {B/BT_REVIVAL} and {B/BT_BARRIER} + {B/BT_IMMUNE}. Round it out with one {E/Water} DPS, or {P/Mystic Sage Ame} to cut Regina's cooldown.",
@@ -184,7 +184,7 @@
       "element": "water",
       "groups": [
         {
-          "characters": ["Luna", "Veronica", "Summer Knight's Dream Ember"],
+          "characters": ["Luna", "Veronica"],
           "reason": {
             "en": "Main tank and teamwide {B/BT_BARRIER} — keeps the +100% damage taken active.",
             "jp": "メインタンク兼全体{B/BT_BARRIER} — 被ダメ+100%を維持する。",
@@ -192,6 +192,17 @@
             "zh": "主坦克与全队{B/BT_BARRIER} — 维持+100%受伤。",
             "fr": "Tank principal et {B/BT_BARRIER} pour toute l'équipe — maintient les +100% de dégâts subis.",
             "es": "Tanque principal y {B/BT_BARRIER} para todo el equipo — mantiene activo el +100% de daño recibido."
+          }
+        },
+        {
+          "characters": ["Summer Knight's Dream Ember"],
+          "reason": {
+            "en": "Tank that boosts team Penetration, no {B/BT_BARRIER}.",
+            "jp": "味方全体の貫通力を高めるタンク、{B/BT_BARRIER}なし。",
+            "kr": "아군 전체의 관통력을 높이는 탱커, {B/BT_BARRIER} 없음.",
+            "zh": "提升全队穿透力的坦克，没有{B/BT_BARRIER}。",
+            "fr": "Tank qui augmente la Pénétration de l'équipe, sans {B/BT_BARRIER}.",
+            "es": "Tanque que aumenta la Penetración del equipo, sin {B/BT_BARRIER}."
           }
         },
         {

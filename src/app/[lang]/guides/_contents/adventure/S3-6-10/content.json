@@ -17,12 +17,12 @@
       "es": "Lleva a {D/BT_SEALED} para evitar que el jefe consiga {B/BT_STAT|ST_BUFF_CHANCE}."
     },
     {
-      "en": "Bring {B/BT_IMMUNE} and {B/BT_REMOVE_DEBUFF} to deal with {D/BT_DOT_CURSE} and {D/BT_FREEZE}.",
-      "jp": "{D/BT_DOT_CURSE}と{D/BT_FREEZE}に対処するために{B/BT_IMMUNE}と{B/BT_REMOVE_DEBUFF}を持っていきましょう。",
-      "kr": "{D/BT_DOT_CURSE}와 {D/BT_FREEZE}에 대응하기 위해 {B/BT_IMMUNE}과 {B/BT_REMOVE_DEBUFF}를 가져가세요.",
-      "zh": "带{B/BT_IMMUNE}和{B/BT_REMOVE_DEBUFF}来应对{D/BT_DOT_CURSE}和{D/BT_FREEZE}。",
-      "fr": "Emmenez {B/BT_IMMUNE} et {B/BT_REMOVE_DEBUFF} pour gérer {D/BT_DOT_CURSE} et {D/BT_FREEZE}.",
-      "es": "Lleva a {B/BT_IMMUNE} y {B/BT_REMOVE_DEBUFF} para lidiar con {D/BT_DOT_CURSE} y {D/BT_FREEZE}."
+      "en": "Bring {B/BT_IMMUNE} and {B/BT_REMOVE_DEBUFF} against {D/BT_DOT_CURSE}, and keep everyone above 70% Health: {D/BT_FREEZE} ignores {B/BT_IMMUNE}.",
+      "jp": "{D/BT_DOT_CURSE}に対処するために{B/BT_IMMUNE}と{B/BT_REMOVE_DEBUFF}を持っていき、全員のHPを70%より高く保ちましょう。{D/BT_FREEZE}は{B/BT_IMMUNE}を無視します。",
+      "kr": "{D/BT_DOT_CURSE}에 대응하기 위해 {B/BT_IMMUNE}과 {B/BT_REMOVE_DEBUFF}를 가져가고, 모두의 HP를 70%보다 높게 유지하세요. {D/BT_FREEZE}은 {B/BT_IMMUNE}을 무시합니다.",
+      "zh": "带{B/BT_IMMUNE}和{B/BT_REMOVE_DEBUFF}来应对{D/BT_DOT_CURSE}，并让全员HP保持在70%以上：{D/BT_FREEZE}会无视{B/BT_IMMUNE}。",
+      "fr": "Emmenez {B/BT_IMMUNE} et {B/BT_REMOVE_DEBUFF} contre {D/BT_DOT_CURSE}, et gardez tout le monde au-dessus de 70% de HP : {D/BT_FREEZE} ignore {B/BT_IMMUNE}.",
+      "es": "Lleva {B/BT_IMMUNE} y {B/BT_REMOVE_DEBUFF} contra {D/BT_DOT_CURSE}, y mantén a todos por encima del 70% de Vida: {D/BT_FREEZE} ignora {B/BT_IMMUNE}."
     }
   ],
   "recommended": [

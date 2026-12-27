@@ -9,12 +9,12 @@
   },
   "tips": [
     {
-      "en": "Either bring {B/BT_IMMUNE} and {B/BT_STAT|ST_BUFF_RESIST} to prevent being {D/BT_DOT_POISON_IR}.",
-      "jp": "{D/BT_DOT_POISON_IR}を防ぐために{B/BT_IMMUNE}と{B/BT_STAT|ST_BUFF_RESIST}を持っていきましょう。",
-      "kr": "{D/BT_DOT_POISON_IR}를 방지하기 위해 {B/BT_IMMUNE}과 {B/BT_STAT|ST_BUFF_RESIST}를 가져가세요.",
-      "zh": "带{B/BT_IMMUNE}和{B/BT_STAT|ST_BUFF_RESIST}来防止被{D/BT_DOT_POISON_IR}。",
-      "fr": "Soit vous emmenez {B/BT_IMMUNE} et {B/BT_STAT|ST_BUFF_RESIST} pour empêcher {D/BT_DOT_POISON_IR}.",
-      "es": "Lleva a {B/BT_IMMUNE} y {B/BT_STAT|ST_BUFF_RESIST} para evitar ser {D/BT_DOT_POISON_IR}."
+      "en": "Bring {B/BT_STAT|ST_BUFF_RESIST} to prevent the {D/BT_DOT_POISON_IR} of its S3: it ignores {B/BT_IMMUNE}, which only stops the one from its Enrage.",
+      "jp": "S3の{D/BT_DOT_POISON_IR}を防ぐために{B/BT_STAT|ST_BUFF_RESIST}を持っていきましょう。{B/BT_IMMUNE}で防げるのは狂暴化時のものだけで、S3には効きません。",
+      "kr": "S3의 {D/BT_DOT_POISON_IR}을 방지하기 위해 {B/BT_STAT|ST_BUFF_RESIST}를 가져가세요. {B/BT_IMMUNE}은 광폭화 때의 것만 막아 주며, S3에는 통하지 않습니다.",
+      "zh": "带{B/BT_STAT|ST_BUFF_RESIST}来防止其S3的{D/BT_DOT_POISON_IR}：{B/BT_IMMUNE}只能防住狂暴时的那一次，对S3无效。",
+      "fr": "Emmenez {B/BT_STAT|ST_BUFF_RESIST} pour empêcher {D/BT_DOT_POISON_IR} de son S3 : il ignore {B/BT_IMMUNE}, qui n'arrête que celui de son Enrage.",
+      "es": "Lleva {B/BT_STAT|ST_BUFF_RESIST} para evitar {D/BT_DOT_POISON_IR} de su S3: ignora {B/BT_IMMUNE}, que solo detiene el de su Furia."
     },
     {
       "en": "Or take advantage of the boss's weakness to {D/BT_COOL3_CHARGE} so it never uses its S3.",

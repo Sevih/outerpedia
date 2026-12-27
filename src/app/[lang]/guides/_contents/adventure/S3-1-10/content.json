@@ -1,11 +1,11 @@
 {
   "intro": {
-    "en": "Sphinx Guardian is a challenging boss that requires at least one Ranger in your team to take turns. It executes Rangers with its S1 and punishes teams without Rangers by reducing speed to 0.",
-    "jp": "スフィンクスガーディアンはチームにスピード型が少なくとも1人必要な難しいボスです。S1でスピード型を処刑し、スピード型がいないチームはスピードを0にされます。",
-    "kr": "스핑크스 가디언은 턴을 얻으려면 팀에 최소 한 명의 속도형이 필요한 도전적인 보스입니다. S1으로 속도형을 처형하고, 속도형이 없는 팀은 속도가 0이 됩니다.",
-    "zh": "狮身守卫是一个需要队伍中至少有一名速度型英雄才能行动的挑战性首领。它会用S1处决速度型，没有速度型的队伍会被速度降为0。",
-    "fr": "Le Gardien du Sphinx est un Boss exigeant qui demande au moins un Ranger dans votre équipe pour pouvoir prendre des tours. Il exécute les Rangers avec son S1 et punit les équipes sans Ranger en réduisant leur speed à 0.",
-    "es": "El Guardián Esfinge es un jefe desafiante que requiere al menos un Ranger en tu equipo para tomar turnos. Ejecuta a los Rangers con su S1 y castiga a los equipos sin Rangers reduciendo la velocidad a 0."
+    "en": "Sphinx Guardian is a challenging boss that requires at least one Ranger in your team: without one, your whole team loses 40% Priority at the end of the boss's turns. Its S1 targets Rangers first, removes their buffs and Stuns them for 2 turns.",
+    "jp": "スフィンクスガーディアンはチームにスピード型が少なくとも1人必要な難しいボスです。スピード型がいないと、ボスのターン終了時に味方全体の行動ゲージが40%減少します。S1はスピード型を優先して攻撃し、強化効果をすべて解除して2ターンの間スタンさせます。",
+    "kr": "스핑크스 가디언은 팀에 최소 한 명의 속도형이 필요한 도전적인 보스입니다. 속도형이 없으면 보스의 턴 종료 시 팀 전체의 행동 게이지가 40% 감소합니다. S1은 속도형을 우선 공격하여 강화 효과를 모두 해제하고 2턴 동안 스턴을 부여합니다.",
+    "zh": "狮身守卫是一个需要队伍中至少有一名速度型英雄的挑战性首领：没有速度型时，首领回合结束时全队行动值降低40%。它的S1优先攻击速度型，解除其所有强化效果并使其晕眩2回合。",
+    "fr": "Le Gardien du Sphinx est un Boss exigeant qui demande au moins un Ranger dans votre équipe : sans Ranger, toute l'équipe perd 40% de Priority à la fin des tours du Boss. Son S1 vise les Rangers en premier, retire leurs buffs et les étourdit pendant 2 tours.",
+    "es": "El Guardián Esfinge es un jefe desafiante que requiere al menos un Ranger en tu equipo: sin uno, todo tu equipo pierde un 40% de Prioridad al final de los turnos del jefe. Su S1 ataca primero a los Rangers, elimina sus bonos y los aturde durante 2 turnos."
   },
   "tips": [
     {

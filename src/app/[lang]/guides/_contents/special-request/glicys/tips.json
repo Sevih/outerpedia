@@ -33,12 +33,12 @@
       "es": "El jefe inflige más daño a los enemigos congelados (especialmente en la Etapa 13)."
     },
     {
-      "en": "At 50% HP, boss enters Enrage and summons a bigger mob on the left.",
-      "jp": "HP50%でボスは狂暴化に入り、左側に大型モブを召喚します。",
-      "kr": "HP 50%에서 보스는 광폭화에 돌입하고 왼쪽에 큰 몹을 소환합니다.",
-      "zh": "HP降至50%时，首领进入狂暴并在左侧召唤一个大型怪物。",
-      "fr": "À 50% de HP, le Boss entre en Enrage et invoque un plus gros mob à gauche.",
-      "es": "Al 50% de Vida, el jefe entra en Furia e invoca un mob más grande a la izquierda."
+      "en": "At 60% HP, boss enters Enrage and summons a bigger mob on the left.",
+      "jp": "HP60%でボスは狂暴化に入り、左側に大型モブを召喚します。",
+      "kr": "HP 60%에서 보스는 광폭화에 돌입하고 왼쪽에 큰 몹을 소환합니다.",
+      "zh": "HP降至60%时，首领进入狂暴并在左侧召唤一个大型怪物。",
+      "fr": "À 60% de HP, le Boss entre en Enrage et invoque un plus gros mob à gauche.",
+      "es": "Al 60% de Vida, el jefe entra en Furia e invoca un mob más grande a la izquierda."
     },
     {
       "en": "Attacking left mob without killing it will {D/BT_FREEZE} your team unless it's one-shot.",

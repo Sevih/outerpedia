@@ -41,12 +41,12 @@
       "es": "El jefe hace significativamente menos daño a las unidades protegidas por {B/BT_BARRIER}."
     },
     {
-      "en": "Only takes WG damage from {E/Water} units.",
-      "jp": "{E/Water}ユニットのみWGダメージを与えられます。",
-      "kr": "{E/Water} 유닛만 WG 피해를 줄 수 있습니다.",
-      "zh": "只有{E/Water}角色能造成WG伤害。",
-      "fr": "Ne subit des dégâts de WG que de la part des unités {E/Water}.",
-      "es": "Solo recibe daño de WG de unidades {E/Water}."
+      "en": "Non-{E/Water} units deal 50% less WG damage (stages 7-10 and 12-13).",
+      "jp": "{E/Water}以外のユニットはWGダメージが50%減少します（ステージ7～10、12～13）。",
+      "kr": "{E/Water} 외의 유닛은 WG 피해가 50% 감소합니다(스테이지 7~10, 12~13).",
+      "zh": "非{E/Water}角色造成的WG伤害降低50%（第7～10关、第12～13关）。",
+      "fr": "Les unités non {E/Water} infligent 50% de dégâts de WG en moins (stages 7-10 et 12-13).",
+      "es": "Las unidades que no son {E/Water} infligen un 50% menos de daño de WG (fases 7-10 y 12-13)."
     }
   ]
 }

@@ -8,16 +8,16 @@
     "es": "S3 Difícil: Guardián Esfinge"
   },
   "description": {
-    "en": "S3 Hard 1-10 boss Sphinx Guardian — bring a Ranger or your Speed drops to 0, but it executes Rangers with S1: a true team-building riddle. Mechanics & tips.",
-    "jp": "オリジンストーリーS3ハード1-10ボス「スフィンクスガーディアン」攻略 — スピード型なしだとスピード0、しかしS1がスピード型を処刑してくる編成パズル。攻略のコツ。",
-    "kr": "오리진 스토리 S3 하드 1-10 보스 스핑크스 가디언 공략 — 속도형이 없으면 속도가 0이 되지만, S1이 속도형을 처형하는 편성 퍼즐. 기믹과 클리어 팁.",
-    "zh": "起源剧情S3困难1-10 首领狮身守卫攻略 — 不带速度型全队速度归0，但其S1又会处决速度型：真正的配队谜题。机制与通关技巧。",
-    "fr": "Boss S3 Difficile 1-10 : Gardien du Sphinx — sans Ranger votre Vitesse tombe à 0, mais son S1 exécute les Rangers : vrai casse-tête d'équipe. Astuces.",
-    "es": "Jefe S3 Difícil 1-10 Guardián Esfinge — lleva un Ranger o tu Velocidad cae a 0, pero ejecuta a los Rangers con S1: un acertijo de equipo. Mecánicas y consejos."
+    "en": "S3 Hard 1-10 boss Sphinx Guardian — without a Ranger you lose 40% Priority every turn, but its S1 strips and Stuns them: a true team-building riddle. Tips.",
+    "jp": "オリジンストーリーS3ハード1-10ボス「スフィンクスガーディアン」攻略 — スピード型なしだと行動ゲージ-40%、しかしS1がスピード型をスタンさせる編成パズル。",
+    "kr": "오리진 스토리 S3 하드 1-10 보스 스핑크스 가디언 공략 — 속도형이 없으면 행동 게이지가 40% 감소하지만, S1이 속도형을 스턴시키는 편성 퍼즐.",
+    "zh": "起源剧情S3困难1-10 首领狮身守卫攻略 — 不带速度型则全队行动值降低40%，但其S1又会晕眩速度型：真正的配队谜题。通关技巧。",
+    "fr": "Boss S3 Difficile 1-10 : Gardien du Sphinx — sans Ranger, -40% de Priority à chaque tour, mais son S1 les étourdit : vrai casse-tête d'équipe. Astuces.",
+    "es": "Jefe S3 Difícil 1-10 Guardián Esfinge — sin un Ranger pierdes un 40% de Prioridad cada turno, pero su S1 los aturde: un acertijo de equipo. Consejos."
   },
   "icon": "T_DungeonArea_21",
   "author": "Sevih",
-  "updated": "2026-10-04",
+  "updated": "2026-12-27",
   "order": 301,
   "bossId": "4144008",
   "dungeons": ["130114", "131110"]

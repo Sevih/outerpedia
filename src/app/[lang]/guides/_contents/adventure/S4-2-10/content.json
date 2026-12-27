@@ -27,7 +27,7 @@
   ],
   "recommended": [
     {
-      "characters": ["Viella", "Stella"],
+      "characters": ["Viella"],
       "reason": {
         "en": "{B/BT_IMMUNE} and {B/BT_REMOVE_DEBUFF}.",
         "jp": "{B/BT_IMMUNE}と{B/BT_REMOVE_DEBUFF}。",
@@ -38,14 +38,14 @@
       }
     },
     {
-      "characters": ["Aer", "Demiurge Vlada", "Regina", "Kappa", "Francesca"],
+      "characters": ["Stella", "Aer", "Demiurge Vlada", "Regina", "Kappa", "Francesca"],
       "reason": {
-        "en": "{D/BT_REMOVE_BUFF} options.",
-        "jp": "{D/BT_REMOVE_BUFF}オプション。",
-        "kr": "{D/BT_REMOVE_BUFF} 옵션.",
-        "zh": "{D/BT_REMOVE_BUFF}选项。",
-        "fr": "Options {D/BT_REMOVE_BUFF}.",
-        "es": "{D/BT_REMOVE_BUFF} opciones."
+        "en": "{D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF} options.",
+        "jp": "{D/BT_REMOVE_BUFF}または{D/BT_STEAL_BUFF}オプション。",
+        "kr": "{D/BT_REMOVE_BUFF} 또는 {D/BT_STEAL_BUFF} 옵션.",
+        "zh": "{D/BT_REMOVE_BUFF}或{D/BT_STEAL_BUFF}选项。",
+        "fr": "Options {D/BT_REMOVE_BUFF} ou {D/BT_STEAL_BUFF}.",
+        "es": "{D/BT_REMOVE_BUFF} o {D/BT_STEAL_BUFF} opciones."
       }
     },
     {

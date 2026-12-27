@@ -20,12 +20,12 @@
           "es": "El jefe favorece fuertemente a los equipos {E/Water} (+25% de daño recibido por cada héroe {E/Water} en el campo), además de su pasiva {SKB/Dimensional Rift|60000002} que reduce el daño de objetivos sin ventaja."
         },
         {
-          "en": "Running a {C/Defender} is preferable, to avoid the {D/BT_REMOVE_BUFF} from {SKB/Command: Restrain|60000002} and the {D/BT_FIXED_DAMAGE} from {SKB/Terminal: Protect Weakness|60000002} (20% of current HP when your team has no {C/Defender}).",
-          "jp": "{C/Defender}の採用が望ましい。{SKB/Command: Restrain|60000002}による{D/BT_REMOVE_BUFF}と、{SKB/Terminal: Protect Weakness|60000002}の{D/BT_FIXED_DAMAGE}（味方に{C/Defender}がいない場合、現在HPの20%）を避けられる。",
-          "kr": "{C/Defender} 채용이 바람직합니다. {SKB/Command: Restrain|60000002}의 {D/BT_REMOVE_BUFF}와 {SKB/Terminal: Protect Weakness|60000002}의 {D/BT_FIXED_DAMAGE}(팀에 {C/Defender}가 없을 경우 현재 체력의 20%)를 피할 수 있습니다.",
-          "zh": "建议带上{C/Defender}，以避免{SKB/Command: Restrain|60000002}的{D/BT_REMOVE_BUFF}，以及{SKB/Terminal: Protect Weakness|60000002}的{D/BT_FIXED_DAMAGE}（队伍中没有{C/Defender}时为当前生命值的20%）。",
-          "fr": "L'utilisation d'un {C/Defender} est préférable, pour éviter le {D/BT_REMOVE_BUFF} de {SKB/Command: Restrain|60000002} et les {D/BT_FIXED_DAMAGE} de {SKB/Terminal: Protect Weakness|60000002} (20% des PV actuels sans {C/Defender} dans l'équipe).",
-          "es": "Es preferible usar un {C/Defender}, para evitar el {D/BT_REMOVE_BUFF} de {SKB/Command: Restrain|60000002} y el {D/BT_FIXED_DAMAGE} de {SKB/Terminal: Protect Weakness|60000002} (20% de la vida actual cuando tu equipo no tiene {C/Defender})."
+          "en": "Running a {C/Defender} is preferable, to avoid the {D/BT_REMOVE_BUFF} from {SKB/Command: Restrain|60000002} and the {D/BT_FIXED_DAMAGE} from {SKB/Terminal: Protect Weakness|60000002} (10% of max HP before each of its attacks when your team has no {C/Defender}).",
+          "jp": "{C/Defender}の採用が望ましい。{SKB/Command: Restrain|60000002}による{D/BT_REMOVE_BUFF}と、{SKB/Terminal: Protect Weakness|60000002}の{D/BT_FIXED_DAMAGE}（味方に{C/Defender}がいない場合、攻撃のたびに最大HPの10%）を避けられる。",
+          "kr": "{C/Defender} 채용이 바람직합니다. {SKB/Command: Restrain|60000002}의 {D/BT_REMOVE_BUFF}와 {SKB/Terminal: Protect Weakness|60000002}의 {D/BT_FIXED_DAMAGE}(팀에 {C/Defender}가 없을 경우 공격할 때마다 최대 체력의 10%)를 피할 수 있습니다.",
+          "zh": "建议带上{C/Defender}，以避免{SKB/Command: Restrain|60000002}的{D/BT_REMOVE_BUFF}，以及{SKB/Terminal: Protect Weakness|60000002}的{D/BT_FIXED_DAMAGE}（队伍中没有{C/Defender}时，每次攻击前为最大生命值的10%）。",
+          "fr": "L'utilisation d'un {C/Defender} est préférable, pour éviter le {D/BT_REMOVE_BUFF} de {SKB/Command: Restrain|60000002} et les {D/BT_FIXED_DAMAGE} de {SKB/Terminal: Protect Weakness|60000002} (10% des PV max avant chacune de ses attaques sans {C/Defender} dans l'équipe).",
+          "es": "Es preferible usar un {C/Defender}, para evitar el {D/BT_REMOVE_BUFF} de {SKB/Command: Restrain|60000002} y el {D/BT_FIXED_DAMAGE} de {SKB/Terminal: Protect Weakness|60000002} (10% de la vida máxima antes de cada uno de sus ataques cuando tu equipo no tiene {C/Defender})."
         },
         {
           "en": "{C/Striker}s deal +50% damage to the boss.",
