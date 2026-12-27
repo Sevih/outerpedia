@@ -1339,6 +1339,7 @@ const es: Record<TranslationKey, string> = {
   'page.character.sr_suffix': ' — Guía Outerplane {element} {classType}',
   'page.character.cp_title': 'Poder de Combate (sin equipo, hab. Niv. 5)',
   'page.character.toc.overview': 'Descripción general',
+  'page.character.refused_buffs': 'No puede recibir',
   'page.character.toc.on_this_page': 'En esta página',
   'page.character.toc.ee': 'Equipo Exclusivo',
   'page.character.toc.ranking': 'Clasificación',

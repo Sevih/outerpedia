@@ -1326,6 +1326,7 @@ const en = {
   'page.character.sr_suffix': ' — Outerplane {element} {classType} Guide',
   'page.character.cp_title': 'Combat Power (no gear, skills Lv5)',
   'page.character.toc.overview': 'Overview',
+  'page.character.refused_buffs': 'Cannot receive',
   'page.character.toc.on_this_page': 'On this page',
   'page.character.toc.ee': 'Exclusive Equipment',
   'page.character.toc.ranking': 'Ranking',

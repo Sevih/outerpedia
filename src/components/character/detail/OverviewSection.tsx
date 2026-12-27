@@ -38,6 +38,8 @@ export interface OverviewProps {
   story: string | null;
   /** Immunités propres du perso (`resolveImmunities`) — vide pour la plupart. */
   immunities: BossImmunityView[];
+  /** Buffs que le jeu refuse à ce héros. */
+  refusedBuffs: BossImmunityView[];
   lang: Lang;
 }
 
@@ -173,6 +175,11 @@ export async function OverviewSection(p: OverviewProps) {
           <OverviewImmunities
             label={t('guides.boss_display.immunities')}
             immunities={p.immunities}
+            lang={p.lang}
+          />
+          <OverviewImmunities
+            label={t('page.character.refused_buffs')}
+            immunities={p.refusedBuffs}
             lang={p.lang}
           />
 

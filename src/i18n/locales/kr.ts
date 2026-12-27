@@ -1278,6 +1278,7 @@ const kr: Record<TranslationKey, string> = {
   'page.character.sr_suffix': ' — Outerplane {element} {classType} 가이드',
   'page.character.cp_title': '전투력 (장비 없음, 스킬 Lv5)',
   'page.character.toc.overview': '개요',
+  'page.character.refused_buffs': '받을 수 없는 버프',
   'page.character.toc.on_this_page': '이 페이지',
   'page.character.toc.ee': '전용장비',
   'page.character.toc.ranking': '랭킹',

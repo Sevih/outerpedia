@@ -31,6 +31,19 @@ describe('OverviewImmunities', () => {
     expect(host.querySelector('.text-danger-strong')?.textContent).toBe('BT_NOT_A_MECHANIC');
   });
 
+  it('buffs refusés par le jeu : les deux boucliers ne font qu’une icône', () => {
+    const host = render({
+      buffImmune: [
+        'BT_INVINCIBLE',
+        'BT_SHIELD_BASED_CASTER',
+        'BT_SHIELD_BASED_TARGET',
+        'BT_UNDEAD',
+      ],
+    });
+    const names = [...host.querySelectorAll('button .sr-only')].map((n) => n.textContent);
+    expect(names).toEqual(['Invulnerability', 'Barrier', 'Immortality']);
+  });
+
   it('sans immunité : rien', () => {
     expect(render({}).innerHTML).toBe('');
   });

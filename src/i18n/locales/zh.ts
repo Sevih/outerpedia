@@ -1252,6 +1252,7 @@ const zh: Record<TranslationKey, string> = {
   'page.character.sr_suffix': ' — Outerplane {element} {classType} 攻略',
   'page.character.cp_title': '战斗力（无装备，技能Lv5）',
   'page.character.toc.overview': '概览',
+  'page.character.refused_buffs': '无法获得的增益',
   'page.character.toc.on_this_page': '本页内容',
   'page.character.toc.ee': '专属装备',
   'page.character.toc.ranking': '评级',

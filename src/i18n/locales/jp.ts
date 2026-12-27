@@ -1293,6 +1293,7 @@ const jp: Record<TranslationKey, string> = {
   'page.character.sr_suffix': ' — Outerplane {element}{classType}ガイド',
   'page.character.cp_title': '戦闘力（装備なし・スキルLv5）',
   'page.character.toc.overview': '概要',
+  'page.character.refused_buffs': '付与不可のバフ',
   'page.character.toc.on_this_page': 'このページ',
   'page.character.toc.ee': '専用装備',
   'page.character.toc.ranking': 'ランキング',
