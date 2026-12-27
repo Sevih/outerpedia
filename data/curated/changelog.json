@@ -781,7 +781,7 @@
       "jp": "雪国の軍勢 ギルドレイド",
       "kr": "설국의 군세 길드 레이드",
       "zh": "霜冻军团 公会战",
-      "fr": "The Frost Legion Guild Raid",
+      "fr": "Raid de guilde La Légion de Givre",
       "es": "Incu. Gremio The Frost Legion"
     },
     "content": {
@@ -807,7 +807,7 @@
       "kr": "레조넌스 엘리제",
       "zh": "共鸣伊莉莎",
       "es": "Resonancia Eliza",
-      "fr": "Resonance Eliza"
+      "fr": "Résonance Eliza"
     },
     "content": {
       "en": ["Resonance Eliza has been added to the database with full skills and stats."],
@@ -837,8 +837,8 @@
       "jp": "キメラ",
       "kr": "키메라",
       "zh": "奇美拉",
-      "fr": "Chimera",
-      "es": "Chimera"
+      "fr": "Chimère",
+      "es": "Quimera"
     },
     "content": {
       "en": ["Dimensional Singularity Strategy Guide vs Chimera."],
@@ -863,7 +863,7 @@
       "kr": "광명의 기사 메테우스",
       "zh": "光明骑士梅修斯",
       "es": "Caballero de la Esperanza Meteos",
-      "fr": "Knight of Hope Meteos"
+      "fr": "Chevalier de l'Espoir Météores"
     },
     "content": {
       "en": ["Knight of Hope Meteos Joint Challenge Guide updated for September 2026 version."],
@@ -918,7 +918,7 @@
       "jp": "レゾナンス・リン",
       "kr": "레조넌스 린",
       "zh": "共鸣凛",
-      "fr": "Resonance Rin",
+      "fr": "Résonance Rin",
       "es": "Resonancia Rin"
     },
     "content": {
@@ -988,7 +988,7 @@
       "jp": "デミウルグ・サエラン",
       "kr": "데미우르그 사에란",
       "zh": "造物主萨兰",
-      "fr": "Demiurge Saeran",
+      "fr": "Démiurge Saeran",
       "es": "Demiurgo Saeran"
     },
     "content": {
@@ -1151,8 +1151,8 @@
       "jp": "タイラントの幼生",
       "kr": "타일런트 유생체",
       "zh": "幼体泰兰特",
-      "fr": "Tyrant Toddler",
-      "es": "Tyrant Toddler"
+      "fr": "Petit Tyran",
+      "es": "Tyrant bebé"
     },
     "content": {
       "en": ["Dimensional Singularity Strategy Guide vs Tyrant Toddler."],
@@ -1240,8 +1240,8 @@
       "jp": "惑星浄化ユニット",
       "kr": "행성 정화 유닛",
       "zh": "净化行星单位",
-      "fr": "Planet Purification Unit",
-      "es": "Planet Purification Unit"
+      "fr": "Unité de purification planétaire",
+      "es": "Unidad de purificación planetaria"
     },
     "content": {
       "en": ["Dimensional Singularity Strategy Guide vs Planet Purification Unit."],
@@ -1265,8 +1265,8 @@
       "jp": "深海ガーディアン",
       "kr": "심해 가디언",
       "zh": "深海守护者",
-      "fr": "Deep Sea Guardian",
-      "es": "Deep Sea Guardian"
+      "fr": "Le Gardien des profondeurs",
+      "es": "Guardián de las profundidades marinas"
     },
     "content": {
       "en": ["Deep Sea Guardian joint boss guide updated for June 2026 version."],
@@ -1325,7 +1325,7 @@
       "jp": "スクルド (闇)",
       "kr": "스쿨드 (암)",
       "zh": "斯库尔德（暗）",
-      "fr": "Skuld (Dark)",
+      "fr": "Skuld (Ténèbres)",
       "es": "Skuld (Oscuro)"
     },
     "content": {
@@ -1350,7 +1350,7 @@
       "jp": "ヴェルダンディ (光)",
       "kr": "베르단디 (빛)",
       "zh": "贝尔丹迪（光）",
-      "fr": "Verdandi (Light)",
+      "fr": "Verdandi (Lumière)",
       "es": "Verdandi (Luz)"
     },
     "content": {
@@ -1375,7 +1375,7 @@
       "jp": "世界変容の阻止 ギルドレイド",
       "kr": "세계변용 저지 길드 레이드",
       "zh": "阻止世界改变 公会战",
-      "fr": "Prevent World Alteration Guild Raid",
+      "fr": "Raid de guilde Prévenir l'altération du monde",
       "es": "Incu. Gremio: Prevenir la Alteración del Mundo"
     },
     "content": {
@@ -1404,7 +1404,7 @@
       "jp": "コアフュージョン イプシロン",
       "kr": "코어 융합 엡실론",
       "zh": "核心融合 埃普西隆",
-      "fr": "Core Fusion Epsilon",
+      "fr": "Fusion Core Epsilon",
       "es": "Fusión Core Epsilon"
     },
     "content": {
@@ -1435,7 +1435,7 @@
       "jp": "ウルド (闇)",
       "kr": "울드 (암)",
       "zh": "乌尔德（暗）",
-      "fr": "Urd (Dark)",
+      "fr": "Urd (Ténèbres)",
       "es": "Urd (Oscuro)"
     },
     "content": {
@@ -1460,7 +1460,7 @@
       "jp": "スクルド (光)",
       "kr": "스쿨드 (빛)",
       "zh": "斯库尔德（光）",
-      "fr": "Skuld (Light)",
+      "fr": "Skuld (Lumière)",
       "es": "Skuld (Luz)"
     },
     "content": {
@@ -1516,8 +1516,8 @@
       "jp": "エクスタミネーター",
       "kr": "말살자",
       "zh": "歼灭者",
-      "fr": "Annihilator",
-      "es": "Annihilator"
+      "fr": "Annihilateur",
+      "es": "Aniquilador"
     },
     "content": {
       "en": ["Annihilator joint boss guide updated for May 2026 version."],
@@ -1568,8 +1568,8 @@
       "jp": "Android スフィンクス",
       "kr": "안드로이드 스핑크스",
       "zh": "Android Sphinx",
-      "fr": "Android Sphinx",
-      "es": "Android Sphinx"
+      "fr": "Sphinx Androïde",
+      "es": "Esfinge androide"
     },
     "content": {
       "en": ["Dimensional Singularity Strategy Guide vs Android Sphinx."],
@@ -1618,7 +1618,7 @@
       "jp": "ウルド (光)",
       "kr": "울드 (빛)",
       "zh": "乌尔德（光）",
-      "fr": "Urd (Light)",
+      "fr": "Urd (Lumière)",
       "es": "Urd (Luz)"
     },
     "content": {
@@ -1678,7 +1678,7 @@
       "jp": "凶悪な狩人べリアル",
       "kr": "흉물 사냥꾼 벨리알",
       "zh": "凶兽猎人贝利尔",
-      "fr": "Abomination Hunter Belial",
+      "fr": "Bélial, le chasseur d'abominations",
       "es": "Cazador de Abominaciones Belial"
     },
     "content": {
@@ -1703,7 +1703,7 @@
       "jp": "氷幻帝竜ハルシュナ",
       "kr": "빙환제룡 하르슈나",
       "zh": "冰幻帝龙赫索纳",
-      "fr": "Frozen Dragon of Phantasm Harshna",
+      "fr": "Harshna, le Dragon Gelé du Fantasme",
       "es": "Dragón Congelado del Fantasma Harshna"
     },
     "content": {
@@ -1730,7 +1730,7 @@
       "jp": "七歩蛇の影",
       "kr": "시치후샤의 그림자",
       "zh": "七步蛇的影子",
-      "fr": "Shichifuja's Shadow",
+      "fr": "Ombre de Shichifuja",
       "es": "La Sombra de Shichifuja"
     },
     "content": {
@@ -1792,7 +1792,7 @@
     },
     "link": {
       "kind": "page",
-      "href": "/event#20260324-video"
+      "href": "/event/20260324-video"
     }
   },
   {
@@ -1804,7 +1804,7 @@
       "jp": "コアフュージョン エターナル",
       "kr": "코어 융합 이터널",
       "zh": "核心融合 伊特诺",
-      "fr": "Core Fusion Eternal",
+      "fr": "Fusion Core Eternal",
       "es": "Fusión Core Eternal"
     },
     "content": {
@@ -1835,7 +1835,7 @@
       "jp": "光明の騎士・メテウス",
       "kr": "광명의 기사 메테우스",
       "zh": "光明骑士梅修斯",
-      "fr": "Knight of Hope Meteos",
+      "fr": "Chevalier de l'Espoir Météores",
       "es": "Caballero de la Esperanza Meteos"
     },
     "content": {
@@ -1864,7 +1864,7 @@
       "jp": "狂人の研究室",
       "kr": "광인의 연구실",
       "zh": "狂人研究室",
-      "fr": "The Madman's Laboratory",
+      "fr": "Le laboratoire du fou",
       "es": "El Laboratorio del Loco"
     },
     "content": {
@@ -1893,7 +1893,7 @@
       "jp": "グノーシス ドミネ",
       "kr": "그노시스 도미네",
       "zh": "诺希斯 多米内",
-      "fr": "Gnosis Domine",
+      "fr": "Gnose Domine",
       "es": "Gnosis Domine"
     },
     "content": {
@@ -1957,7 +1957,7 @@
       "jp": "コアフュージョン ノティア",
       "kr": "코어 융합 노티아",
       "zh": "核心融合 诺缇亚",
-      "fr": "Core Fusion Notia",
+      "fr": "Fusion Core Notia",
       "es": "Fusión Core Notia"
     },
     "content": {
@@ -2070,7 +2070,7 @@
       "jp": "コミュニティレビュー",
       "kr": "커뮤니티 리뷰",
       "zh": "社区评价",
-      "fr": "Community Reviews",
+      "fr": "Avis de la communauté",
       "es": "Reseñas de la comunidad"
     },
     "content": {
@@ -2338,7 +2338,7 @@
       "jp": "惑星制御ユニット",
       "kr": "행성 제어 유닛",
       "zh": "行星控制单元",
-      "fr": "Planetary Control Unit",
+      "fr": "Unité de contrôle planétaire",
       "es": "Unidad de Control Planetario"
     },
     "content": {
@@ -2367,7 +2367,7 @@
       "jp": "S4 Ep.2 : 聖所防衛戦",
       "kr": "S4 Ep.2 : 성소 방어전",
       "zh": "S4 Ep.2 : 圣所防御战",
-      "fr": "S4 Ep.2 : Sanctuary Defense",
+      "fr": "S4 Ep.2 : Défense du sanctuaire",
       "es": "T4 Ep.2: Defensa del Santuario"
     },
     "content": {
@@ -2427,7 +2427,7 @@
       "jp": "サウンドトラックプレイヤー",
       "kr": "사운드트랙 플레이어",
       "zh": "原声带播放器",
-      "fr": "Soundtrack Player",
+      "fr": "Lecteur de bande originale",
       "es": "Reproductor de banda sonora"
     },
     "content": {
@@ -2532,8 +2532,8 @@
       "jp": "歩行要塞バルトベニオン",
       "kr": "보행요새 발트베니온",
       "zh": "移动要塞瓦尔特贝尼翁",
-      "fr": "Walking Fortress Vault Venion",
-      "es": "Walking Fortress Vault Venion"
+      "fr": "Venion du Caveau de Walking Fortress",
+      "es": "Fortaleza ambulante Vault Venion"
     },
     "content": {
       "en": ["Walking Fortress Vault Venion world boss guide updated for January 2026 version."],
@@ -2594,7 +2594,7 @@
       "jp": "進捗トラッカー",
       "kr": "진행률 추적기",
       "zh": "进度追踪器",
-      "fr": "Progress Tracker",
+      "fr": "Suivi de progression",
       "es": "Rastreador de progreso"
     },
     "content": {
@@ -2672,8 +2672,8 @@
       "jp": "深海ガーディアン",
       "kr": "심해 가디언",
       "zh": "深海守护者",
-      "fr": "Deep Sea Guardian",
-      "es": "Deep Sea Guardian"
+      "fr": "Le Gardien des profondeurs",
+      "es": "Guardián de las profundidades marinas"
     },
     "content": {
       "en": ["Deep Sea Guardian joint boss guide updated for January 2026 version."],
@@ -2738,7 +2738,7 @@
       "jp": "黄金なる王国の威容",
       "kr": "황금 왕국의 위용",
       "zh": "黄金王国的威严",
-      "fr": "Dignity of the Golden Kingdom",
+      "fr": "Dignité du Royaume d'Or",
       "es": "Dignidad del Reino Dorado"
     },
     "content": {
@@ -2792,8 +2792,8 @@
       "jp": "エクスタミネーター",
       "kr": "말살자",
       "zh": "歼灭者",
-      "fr": "Annihilator",
-      "es": "Annihilator"
+      "fr": "Annihilateur",
+      "es": "Aniquilador"
     },
     "content": {
       "en": ["Annihilator joint boss guide updated for December 2025 version."],
@@ -2819,7 +2819,7 @@
       "jp": "世界変容の阻止 ギルドレイド",
       "kr": "세계변용 저지 길드 레이드",
       "zh": "阻止世界改变 公会战",
-      "fr": "Prevent World Alteration Guild Raid",
+      "fr": "Raid de guilde Prévenir l'altération du monde",
       "es": "Incu. Gremio: Prevenir la Alteración del Mundo"
     },
     "content": {
@@ -2908,7 +2908,7 @@
       "jp": "光明の騎士・メテウス",
       "kr": "광명의 기사 메테우스",
       "zh": "希望骑士梅特乌斯",
-      "fr": "Knight of Hope Meteos",
+      "fr": "Chevalier de l'Espoir Météores",
       "es": "Caballero de la Esperanza Meteos"
     },
     "content": {
@@ -2982,7 +2982,7 @@
       "jp": "雪国の軍勢 ギルドレイド",
       "kr": "설국의 군세 길드 레이드",
       "zh": "霜冻军团 公会战",
-      "fr": "The Frost Legion Guild Raid",
+      "fr": "Raid de guilde La Légion de Givre",
       "es": "Incu. Gremio The Frost Legion"
     },
     "content": {
@@ -3042,7 +3042,7 @@
       "jp": "原初の番人 ワールドボス",
       "kr": "원시의 파수꾼 월드 보스",
       "zh": "原初守卫 世界首领",
-      "fr": "Primordial Sentinel World Boss",
+      "fr": "Boss mondial Sentinelle Primordiale",
       "es": "Jefe mundial Centinela Primordial"
     },
     "content": {
@@ -4217,6 +4217,10 @@
         "Estadísticas y Fundamentos de Combate: Sistemas fundamentales, mecánicas y guías para principiantes aplicables a todo el juego.",
         "Ascenso Monad Eva: Guía de estrategia contra el jefe."
       ]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/general-guides/stats"
     }
   },
   {
@@ -4281,6 +4285,10 @@
         "Guía de Crecimiento de Héroes: Un desglose completo de cómo potenciar a tus héroes de manera eficiente.",
         "Guía de Equipo: Una guía sobre tipos de equipo, mejoras y cómo hacer tu equipo más fuerte."
       ]
+    },
+    "link": {
+      "kind": "page",
+      "href": "/guides/general-guides"
     }
   },
   {
@@ -4391,6 +4399,10 @@
         "Publicación de la guía Banners & Sistema de Millaje.",
         "Publicación de la guía Gasto Diario de Vigor."
       ]
+    },
+    "link": {
+      "kind": "page",
+      "href": "/guides/general-guides"
     }
   },
   {
@@ -4495,6 +4507,10 @@
         "Añadida recomendación de gear para Demiurgo Luna",
         "Añadida guía para la Incu. Gremio actual Frost Legion Fase 1"
       ]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/guild-raid/frost-legion"
     }
   },
   {
@@ -4506,7 +4522,7 @@
       "jp": "デミウルグ・ルナ",
       "kr": "데미우르그 루나",
       "zh": "造物主卢娜",
-      "fr": "Demiurge Luna",
+      "fr": "Démiurge Luna",
       "es": "Demiurgo Luna"
     },
     "content": {
@@ -4747,6 +4763,10 @@
         "Todas las guías de Op. persecución irregular ya están disponibles",
         "Se ha añadido Agile Respond a los filtros en la página de Personajes"
       ]
+    },
+    "link": {
+      "kind": "page",
+      "href": "/guides"
     }
   },
   {
@@ -4803,6 +4823,10 @@
         "Certains guides ont été ajoutés, comme ceux consacrés aux boss mondiaux et aux demandes spéciales RGB."
       ],
       "es": ["Se añadieron algunas guías como el jefe mundial y el encargo especial RGB"]
+    },
+    "link": {
+      "kind": "page",
+      "href": "/guides"
     }
   },
   {
@@ -5803,7 +5827,7 @@
       "jp": "三つの鳴き声（ナーフ後）",
       "kr": "세 울음소리 (너프 후)",
       "zh": "三声啼哭（削弱后）",
-      "fr": "Three Cries (Post-nerf)",
+      "fr": "Trois Cris (post-nerf)",
       "es": "Three Cries (Post-nerfeo)"
     },
     "content": {
