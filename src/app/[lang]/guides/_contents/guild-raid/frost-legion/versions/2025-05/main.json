@@ -195,8 +195,8 @@
               "jp": "{P/Roxie} : S1B3のみ、その後のターンでS3",
               "kr": "{P/Roxie} : S1B3만 사용 후 다음 턴에 S3",
               "zh": "{P/Roxie} : 只用S1B3，下一回合用S3",
-              "fr": "{P/Roxie} : uniquement S1B3 puis S3 lors de son tour",
-              "es": "{P/Roxie} : Solo S1B3 y luego S3 en su turno"
+              "fr": "{P/Roxie} : uniquement S1B3 puis S3 à son tour suivant",
+              "es": "{P/Roxie} : Solo S1B3 y luego S3 en su siguiente turno"
             },
             {
               "en": "{P/Ember} : S1B3 > S3",
