@@ -34,7 +34,12 @@
  * états intermédiaires, pourtant sur le disque, ne seraient plus lus.
  */
 import { listGuides, readGuideVersionFile, type Guide } from '@/lib/data/guides';
-import { encountersOfGroup } from '@/lib/data/encounters';
+import {
+  bossWaveMonsters,
+  encounterFormations,
+  encountersOfGroup,
+  getEncounter,
+} from '@/lib/data/encounters';
 import { addVersionPin, patchGuideMetaFields } from '@/lib/admin/guide-store';
 
 /** Clés d'un `config.json` de version qui désignent un COMBAT. */
@@ -107,6 +112,19 @@ function monstersOfGroup(group: string): Set<string> {
   return out;
 }
 
+/**
+ * Ids des monstres qu'un guide montre de ses donjons nommés (`meta.dungeons`) : la vague
+ * du boss, dans chaque formation possible (`StoryBossGuide`). Un donjon absent n'en a pas.
+ */
+function monstersOfDungeon(id: string): Set<string> {
+  const ref = getEncounter(id);
+  if (!ref?.monsters?.length) return new Set();
+  const formations = encounterFormations({ id, ref, monsters: ref.monsters });
+  return new Set(
+    formations.flatMap((monsters) => bossWaveMonsters({ id, ref, monsters }).map((m) => m.id)),
+  );
+}
+
 /** Une référence pointe-t-elle ENCORE le monstre vivant ? (déjà épinglée = non) */
 const isLiveRef = (ref: string, id: string): boolean => ref === id;
 
@@ -174,6 +192,11 @@ export function planRepin(id: string, key: string): RepinPlan {
     if (g.group && monstersOfGroup(g.group).has(id)) {
       pending.push({ guide: name, origin: 'meta.group', group: g.group });
     }
+    // `meta.monsters` écrit remplace la vague du boss : le guide NOMME alors ses monstres.
+    if (!monsters)
+      for (const d of g.dungeons ?? [])
+        if (monstersOfDungeon(d).has(id))
+          pending.push({ guide: name, origin: 'meta.dungeons', group: d });
     for (const v of g.versions) {
       const cfg = readGuideVersionFile<Record<string, unknown>>(g, v.key, 'config.json');
       if (!cfg) continue;

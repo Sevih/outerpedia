@@ -164,7 +164,11 @@ const ENGINE_STAMP_TTL_MS = 2000;
 interface ReviewCounts {
   buckets: Map<string, DiffBuckets>;
   offSite: Map<string, number>;
+  /** Pourquoi la revue n'a pas pu tourner : ses comptes sont alors vides, pas nuls. */
+  error?: string;
 }
+
+const reasonOf = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 
 let countsMemo: ({ stamp: string } & ReviewCounts) | undefined;
 
@@ -189,7 +193,8 @@ const diffSize = (d: TargetReview['diff']): number =>
  *
  * Monstres restreints au périmètre SITE (`actionableDiff`) : sans ça le compte
  * intègre du bruit d'extraction que rien ne peut traiter. Tolérant à l'échec —
- * une extraction cassée ne doit pas faire tomber la coquille admin.
+ * une extraction cassée ne doit pas faire tomber la coquille admin ; `error` dit
+ * alors pourquoi, et l'inbox l'affiche.
  *
  * Ce que le périmètre ÉCARTE est compté de la même revue (`offSite`, le
  * « +n hors site » de quick) : la taille du diff complet moins celle du diff
@@ -212,8 +217,9 @@ function memoizedCounts(): ReviewCounts {
       if (site !== r.diff) counts.offSite.set(r.id, diffSize(r.diff) - diffSize(site));
     }
     countsMemo = settled ? { stamp, ...counts } : undefined;
-  } catch {
-    /* extraction indisponible */
+  } catch (e) {
+    // Des comptes à moitié faits se liraient « rien à faire » pour les autres cibles.
+    return { buckets: new Map(), offSite: new Map(), error: reasonOf(e) };
   }
   return counts;
 }
@@ -328,8 +334,20 @@ function namedTagSources(sources: readonly string[]): string {
   return distinct.slice(0, TAG_SOURCES_NAMED).join(' ; ') + (more > 0 ? ` ; +${more} more` : '');
 }
 
+/** Un contrôle qui n'a pas pu tourner : à dire, sinon l'inbox se lit « rien à faire ». */
+const unchecked = (key: string, label: string, e: unknown, tab: string | null): InboxItem => ({
+  key,
+  label,
+  detail: `contrôle impossible : ${reasonOf(e)}`,
+  tab,
+  tone: 'danger',
+  rank: 0,
+  count: 1,
+});
+
 /**
  * Construit l'inbox, la plus urgente d'abord. Barème :
+ *   0 — un contrôle qui n'a pas pu tourner (`unchecked`) ;
  *   0 — tag éditorial mort : casse le rendu ET bloque la suite de tests ;
  *   1 — entité `diff`/`removed` : le site sert une donnée fausse ou disparue ;
  *   2 — entité `new` : du contenu du jeu manque au site ;
@@ -368,13 +386,14 @@ export function buildInbox(): InboxItem[] {
         count: broken,
       });
     }
-  } catch {
-    /* contrôle indisponible */
+  } catch (e) {
+    items.push(unchecked('tags', 'Tags', e, null));
   }
 
   // Extraction, une ligne par entité concernée (les entités saines sont tues).
   // Les buckets en UN appel : hors Next, `bucketsOf` referait l'empreinte par entité.
-  const buckets = entityBuckets();
+  const { buckets, error } = memoizedCounts();
+  if (error) items.push(unchecked('extract', 'Extraction', error, 'extractor'));
   for (const e of EXTRACTOR_ENTITIES) {
     const b = buckets.get(e.id) ?? EMPTY;
     const act = actionableCount(b);

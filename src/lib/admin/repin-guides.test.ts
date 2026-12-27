@@ -12,7 +12,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { listGuides, readGuideVersionFile } from '@/lib/data/guides';
-import { encountersOfGroup } from '@/lib/data/encounters';
+import { bossWaveMonsters, encountersOfGroup, encountersOfIds } from '@/lib/data/encounters';
 import { applyRepin, planRepin, type RepinPlan } from './repin-guides';
 
 const guides = listGuides();
@@ -158,6 +158,17 @@ describe('planRepin — ce que « Versionner » ferait', () => {
     const plan = planRepin(other, `${other}@1`);
     const name = `${pinnedCase.g.category}/${pinnedCase.g.slug}`;
     expect(plan.pending.some((p) => p.guide === name && p.version === pinnedCase.key)).toBe(true);
+  });
+
+  it('un guide lié par ses DONJONS (`meta.dungeons`) est rapporté en attente', () => {
+    const g = guides.find((x) => x.dungeons?.length && !x.monsters)!;
+    expect(g, 'aucun guide à donjons').toBeTruthy();
+    const id = bossWaveMonsters(encountersOfIds(g.dungeons!)[0])[0].id;
+    expect(planRepin(id, `${id}@1`).pending).toContainEqual({
+      guide: `${g.category}/${g.slug}`,
+      origin: 'meta.dungeons',
+      group: g.dungeons![0],
+    });
   });
 
   it('un id inconnu ne planifie rien du tout', () => {

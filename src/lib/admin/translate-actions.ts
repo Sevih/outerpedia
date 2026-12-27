@@ -330,6 +330,36 @@ async function translateHaiku(
   key: string,
   glossary: Glossary | null,
 ): Promise<{ results: Translations[]; note: string[] }> {
+  // Une réponse porte toutes les langues de tous ses textes : un gros onglet part en
+  // plusieurs envois, chacun sous le plafond de la réponse.
+  const batches: string[][] = [[]];
+  let size = 0;
+  for (const text of texts) {
+    const cost = text.length * tgt.length;
+    if (size + cost > HAIKU_BATCH_CHARS && batches.at(-1)!.length) {
+      batches.push([]);
+      size = 0;
+    }
+    batches.at(-1)!.push(text);
+    size += cost;
+  }
+  const results: Translations[] = [];
+  const note = new Set<string>();
+  for (const batch of batches) {
+    const out = await translateHaikuBatch(batch, tgt, key, glossary);
+    results.push(...out.results);
+    for (const line of out.note) note.add(line);
+  }
+  return { results, note: [...note] };
+}
+
+/** Un envoi à Haiku : les textes d'un paquet, toutes leurs langues. */
+async function translateHaikuBatch(
+  texts: string[],
+  tgt: Target[],
+  key: string,
+  glossary: Glossary | null,
+): Promise<{ results: Translations[]; note: string[] }> {
   const masked = texts.map(maskBracket);
   const payload = masked.map((m, i) => ({ id: i, text: m.masked }));
   // Les noms propres du jeu présents dans les textes, avec leur traduction
@@ -362,14 +392,16 @@ async function translateHaiku(
     headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' }, // prettier-ignore
     body: JSON.stringify({
       model: 'claude-haiku-4-5-20251001',
-      max_tokens: 4096,
+      max_tokens: HAIKU_MAX_TOKENS,
       system,
       messages: [{ role: 'user', content: user }],
     }),
     signal: AbortSignal.timeout(TRANSLATE_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`Anthropic ${res.status} : ${await res.text()}`);
-  const data = (await res.json()) as { content?: { text?: string }[] };
+  const data = (await res.json()) as { content?: { text?: string }[]; stop_reason?: string };
+  if (data.stop_reason === 'max_tokens')
+    throw new Error('Texte trop long pour la traduction de secours : le couper en deux.');
   const raw = data.content?.[0]?.text ?? '';
   const slice = raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1);
   let parsed: Record<string, Record<string, string>>;
@@ -395,6 +427,10 @@ async function translateHaiku(
       : [],
   };
 }
+
+/** Le plafond d'une réponse, et les caractères (textes × langues) d'un envoi qui y tient. */
+const HAIKU_MAX_TOKENS = 16_000;
+const HAIKU_BATCH_CHARS = 9_000;
 
 /** Combien de noms propres le prompt de Haiku reçoit au plus. */
 const HAIKU_TERMS = 150;

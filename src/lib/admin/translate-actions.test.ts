@@ -384,6 +384,28 @@ describe('autoTranslate — libellés des tags et noms propres du jeu (R-032 bis
     expect(out.glossary).toEqual(['glossaire du jeu illisible : pas de glossaire en test']);
   });
 
+  it('Haiku : un gros lot part en plusieurs envois, rendus dans l’ordre ; une réponse coupée se dit', async () => {
+    vi.stubEnv('ANTHROPIC_API_KEY', 'test');
+    let stop = 'end_turn';
+    const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+      const body = JSON.parse(String(init.body)) as { messages: { content: string }[] };
+      const user = body.messages[0].content;
+      const list = JSON.parse(user.slice(user.indexOf('['))) as { id: number; text: string }[];
+      const out = Object.fromEntries(list.map((x) => [x.id, { fr: `fr ${x.text.slice(0, 2)}` }]));
+      return new Response(
+        JSON.stringify({ content: [{ text: JSON.stringify(out) }], stop_reason: stop }),
+        { status: 200 },
+      );
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const texts = ['t0', 't1', 't2', 't3'].map((t) => t.padEnd(4000, 'x'));
+    const { results } = await autoTranslate(texts, ['fr']);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(results.map((r) => r.fr)).toEqual(['fr t0', 'fr t1', 'fr t2', 'fr t3']);
+    stop = 'max_tokens';
+    await expect(autoTranslate(['court'], ['fr'])).rejects.toThrow('trop long');
+  });
+
   it('Haiku : les noms propres du texte, avec leur traduction officielle, sont dans le prompt', async () => {
     vi.stubEnv('ANTHROPIC_API_KEY', 'test');
     glossaryState.value = { glossary };

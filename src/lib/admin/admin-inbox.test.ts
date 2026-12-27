@@ -268,6 +268,20 @@ describe('offSiteOf — le hors-site des monstres, de la même revue que les buc
 });
 
 describe('buildInbox — ce qu’il rend, pour un seul calcul', () => {
+  it('un contrôle qui plante se dit « impossible », avec sa cause — jamais « rien à faire »', async () => {
+    engine.reviewAll.mockImplementation(() => {
+      throw new Error('table absente');
+    });
+    engine.tags.mockImplementation(() => {
+      throw new Error('texte illisible');
+    });
+    const { buildInbox } = await load();
+    expect(buildInbox().map((i) => [i.key, i.detail, i.tab])).toEqual([
+      ['tags', 'contrôle impossible : texte illisible', null],
+      ['extract', 'contrôle impossible : table absente', 'extractor'],
+    ]);
+  });
+
   it('tags, entités et assets, triés par urgence puis par volume', async () => {
     engineReturns({
       character: buckets({ new: 1 }),
