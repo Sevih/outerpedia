@@ -17,12 +17,12 @@
       "es": "El mob de la derecha aplica {D/BT_FREEZE} con su ataque."
     },
     {
-      "en": "Using single-target attacks directly on the boss restores her WG until adds are killed. Avoid early.",
-      "jp": "雑魚を倒すまで、ボスへの単体攻撃はWGを回復させます。序盤は避けましょう。",
-      "kr": "쫄을 처치하기 전까지 보스에 대한 단일 대상 공격은 WG를 회복시킵니다. 초반에는 피하세요.",
-      "zh": "在小怪被击杀前，对首领使用单体攻击会恢复WG。前期请避免。",
-      "fr": "Utiliser des attaques mono-cible directement sur le Boss restaure sa WG tant que les adds ne sont pas tués. À éviter en début de combat.",
-      "es": "Usar ataques de un solo objetivo directamente sobre el jefe restaura su WG hasta que los adds sean eliminados. Evítalo al principio."
+      "en": "Using single-target attacks directly on the boss restores her WG until adds are killed (stages 10-13). Avoid early.",
+      "jp": "雑魚を倒すまで、ボスへの単体攻撃はWGを回復させます（ステージ10～13）。序盤は避けましょう。",
+      "kr": "쫄을 처치하기 전까지 보스에 대한 단일 대상 공격은 WG를 회복시킵니다(스테이지 10~13). 초반에는 피하세요.",
+      "zh": "在小怪被击杀前，对首领使用单体攻击会恢复WG（第10～13阶段）。前期请避免。",
+      "fr": "Utiliser des attaques mono-cible directement sur le Boss restaure sa WG tant que les adds ne sont pas tués (stages 10-13). À éviter en début de combat.",
+      "es": "Usar ataques de un solo objetivo directamente sobre el jefe restaura su WG hasta que los adds sean eliminados (etapas 10-13). Evítalo al principio."
     },
     {
       "en": "Boss deals increased damage to frozen enemies (especially on Stage 13).",

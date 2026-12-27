@@ -8,12 +8,12 @@
     "es": "Guía del Encargo Especial de Guardián Sacreed"
   },
   "description": {
-    "en": "Sacreed Guardian (Light) Ecology Study Special Request — strip or steal every buff before his turn (Seal is immune) or eat a team-wide Stun plus Invincibility.",
-    "jp": "特別依頼・生態調査「セイクリッドガーディアン」攻略ガイド — 行動前にバフを必ず剥がすか奪う（封印は無効）。残すと全体スタン＋無敵。おすすめ編成と攻略のコツ。",
-    "kr": "특별 의뢰 생태 조사: 세이크리드 가디언 공략 — 행동 전에 버프를 반드시 제거하거나 강탈(봉인 면역). 남기면 전체 스턴+무적. 추천 팀 편성과 공략 팁.",
-    "zh": "特别委托·生态调查：圣科利德守护者攻略 — 行动前务必清除或夺取其所有增益（免疫封印），否则全队晕眩+无敌。推荐队伍与实用技巧。",
-    "fr": "Demande spéciale : Étude écologique, Gardien de Sacreed (Light) — retirer chaque buff avant son tour (Seal immunisé), sinon Stun d'équipe + Invincibilité. Astuces.",
-    "es": "Encargo especial: Estudio ecológico de Guardián Sacreed (Luz) — quita o roba sus bonos antes de su turno (Sello inmune) o sufre Aturdimiento grupal e Invencibilidad."
+    "en": "Sacreed Guardian (Light) Ecology Study Special Request — strip or steal every buff before his turn ends (Seal is immune) or eat a team-wide Stun. Teams & tips.",
+    "jp": "特別依頼・生態調査「セイクリッドガーディアン」攻略ガイド — ターン終了までにバフを必ず剥がすか奪う（封印は無効）。残すと全体スタン。おすすめ編成と攻略のコツ。",
+    "kr": "특별 의뢰 생태 조사: 세이크리드 가디언 공략 — 턴이 끝나기 전에 버프를 반드시 제거하거나 강탈(봉인 면역). 남기면 전체 스턴. 추천 팀 편성과 공략 팁.",
+    "zh": "特别委托·生态调查：圣科利德守护者攻略 — 其回合结束前务必清除或夺取其所有增益（免疫封印），否则全队晕眩。推荐队伍与实用技巧。",
+    "fr": "Demande spéciale : Étude écologique, Gardien de Sacreed (Light) — retirer chaque buff avant la fin de son tour (Seal immunisé), sinon Stun d'équipe. Astuces.",
+    "es": "Encargo especial: Estudio ecológico de Guardián Sacreed (Luz) — quita o roba sus bonos antes de que acabe su turno (Sello inmune) o sufre Aturdimiento grupal."
   },
   "icon": "CLG_Raid_Armor_Light",
   "author": "SADtherobot",

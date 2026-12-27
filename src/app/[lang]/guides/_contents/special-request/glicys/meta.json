@@ -8,12 +8,12 @@
     "es": "Guía del Encargo Especial de Glicys"
   },
   "description": {
-    "en": "Glicys (Water) Identification Special Request — kill the Freeze-spamming add first; while it lives, single-target hits restore her gauge. Teams & tips.",
-    "jp": "特別依頼・正体究明「グリシス」攻略ガイド — まず凍結を撒く取り巻きを処理。残したままボスへ単体攻撃するとゲージが回復してしまう。おすすめ編成と攻略のコツ。",
-    "kr": "특별 의뢰 정체 규명: 글리시스 공략 — 빙결을 거는 소환수부터 처치. 남겨둔 채 보스를 단일 공격하면 게이지가 회복된다. 추천 팀과 팁.",
-    "zh": "特别委托·查清身份：克里希丝攻略 — 先处理施放冰冻的小怪；小怪存活时单体攻击首领会回复其弱点槽。推荐队伍与实用技巧。",
-    "fr": "Demande spéciale : Identification, Glicys (Water) — tuez d'abord l'add qui spam Freeze ; taper le boss en mono-cible avant restaure sa jauge. Équipes et astuces.",
-    "es": "Encargo especial: Identificación de Glicys (Agua) — mata primero al add que spamea Congelación; mientras viva, los golpes individuales al jefe restauran su medidor."
+    "en": "Glicys (Water) Identification Special Request — kill the Freeze-spamming add first; while it lives, single-target hits restore her gauge (stages 10-13). Teams & tips.",
+    "jp": "特別依頼・正体究明「グリシス」攻略ガイド — まず凍結を撒く取り巻きを処理。残したままボスへ単体攻撃するとゲージが回復してしまう（ステージ10～13）。おすすめ編成と攻略のコツ。",
+    "kr": "특별 의뢰 정체 규명: 글리시스 공략 — 빙결을 거는 소환수부터 처치. 남겨둔 채 보스를 단일 공격하면 게이지가 회복된다(스테이지 10~13). 추천 팀과 팁.",
+    "zh": "特别委托·查清身份：克里希丝攻略 — 先处理施放冰冻的小怪；小怪存活时单体攻击首领会回复其弱点槽（第10～13阶段）。推荐队伍与实用技巧。",
+    "fr": "Demande spéciale : Identification, Glicys (Water) — tuez d'abord l'add qui spam Freeze ; taper le boss en mono-cible avant restaure sa jauge (stages 10-13).",
+    "es": "Encargo especial: Identificación de Glicys (Agua) — mata primero al add que spamea Congelación: desde la etapa 10, los golpes individuales al jefe restauran su medidor."
   },
   "icon": "CLG_Raid_Weapon_Water",
   "author": "Arabyss & Kilvanoshei",
