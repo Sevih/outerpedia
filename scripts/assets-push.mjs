@@ -257,7 +257,7 @@ if (stale && !PURGE_ONLY && !ONLY && !args.allowOlder) {
   console.error(
     `✗ ${stale} — rien n'a été envoyé.\n` +
       '  Attends la fin de Syncthing, lance `pnpm assets:collect`, puis recommence.\n' +
-      '  Retour en arrière voulu : pnpm commit --allow-older (ou pnpm assets:push --allow-older)',
+      '  Retour en arrière voulu : pnpm assets:push --allow-older',
   );
   process.exit(1);
 }

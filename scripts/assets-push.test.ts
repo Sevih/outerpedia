@@ -159,7 +159,8 @@ describe('un poste en retard n’écrase pas les images récentes', () => {
       const r = push(...extra);
       expect(r.status).toBe(1);
       expect(r.err).toContain('1.11.99, plus ancien que le dernier envoi (1.11.903)');
-      expect(r.err).toContain('--allow-older');
+      expect(r.err).toContain('pnpm assets:push --allow-older');
+      expect(r.err).not.toContain('pnpm commit');
       expect(r.calls.join(' ')).not.toMatch(/copy|fetch/);
       expect(r.state).toEqual(UNTOUCHED);
       expect(sent()).toEqual({ resVersion: '1.11.903' });
