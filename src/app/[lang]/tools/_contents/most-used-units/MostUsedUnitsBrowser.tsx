@@ -232,6 +232,7 @@ export function MostUsedUnitsBrowser({
               <button
                 type="button"
                 onClick={() => setExpandedId(isExpanded ? null : row.id)}
+                aria-expanded={isExpanded}
                 className={`border-line-subtle flex w-full cursor-pointer items-center gap-3 rounded-lg border px-3 py-3 text-left transition md:gap-4 md:px-4 ${
                   isExpanded
                     ? 'bg-surface-raised/80 rounded-b-none'
@@ -263,7 +264,7 @@ export function MostUsedUnitsBrowser({
                   <span className="text-content-strong block truncate text-sm font-semibold md:text-base">
                     {row.name}
                   </span>
-                  <div className="mt-0.5 flex items-center gap-2">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span className="text-content-muted flex items-center gap-1 text-xs">
                       <img
                         src={img.element(row.element)}

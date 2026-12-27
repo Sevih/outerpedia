@@ -146,6 +146,7 @@ export function GearUsageBrowser({
               <button
                 type="button"
                 onClick={() => setExpandedKey(isExpanded ? null : entry.key)}
+                aria-expanded={isExpanded}
                 className={`border-line-subtle flex w-full cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition ${
                   isExpanded
                     ? 'bg-surface-raised/80 rounded-b-none'
