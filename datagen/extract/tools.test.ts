@@ -15,7 +15,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { FFMPEG, FFPROBE, IL2CPPDUMPER, installFromR2, type Tool } from './tools';
+import { damagedFiles, FFMPEG, FFPROBE, IL2CPPDUMPER, installFromR2, type Tool } from './tools';
 
 const sha = (s: string): string => createHash('sha256').update(s).digest('hex');
 const TOOL: Tool = {
@@ -23,6 +23,8 @@ const TOOL: Tool = {
   exe: 'outil.exe',
   r2: { 'outil.exe': sha('exe'), 'lib.dll': sha('dll') },
 };
+
+const TOOL_NUGET = { id: 'outil', version: '1', sha256: 'x' };
 
 let root: string;
 let dir: string;
@@ -110,4 +112,23 @@ describe('installFromR2', () => {
 
 it.each([FFMPEG, FFPROBE, IL2CPPDUMPER])('$exe a son empreinte épinglée', (tool) => {
   expect(tool.r2?.[tool.exe]).toMatch(/^[0-9a-f]{64}$/);
+});
+
+describe('damagedFiles — outil installé puis abîmé', () => {
+  it('R2 : nomme le fichier changé ou manquant', () => {
+    installFromR2(TOOL, dir, serving({ 'outil.exe': 'exe', 'lib.dll': 'dll' }));
+    expect(damagedFiles(TOOL, dir)).toEqual([]);
+    writeFileSync(join(dir, 'lib.dll'), 'abîmé');
+    expect(damagedFiles(TOOL, dir)).toEqual(['lib.dll']);
+  });
+
+  it('NuGet et release : l’empreinte de l’exe est notée au premier contrôle, puis exigée', () => {
+    const pinned: Tool = { name: 'outil', exe: 'outil.exe', nuget: TOOL_NUGET };
+    mkdirSync(dir, { recursive: true });
+    expect(damagedFiles(pinned, dir)).toEqual(['outil.exe']);
+    writeFileSync(join(dir, 'outil.exe'), 'exe');
+    expect(damagedFiles(pinned, dir)).toEqual([]);
+    writeFileSync(join(dir, 'outil.exe'), 'tronqué');
+    expect(damagedFiles(pinned, dir)).toEqual(['outil.exe']);
+  });
 });

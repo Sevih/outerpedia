@@ -324,10 +324,35 @@ export function installFromR2(tool: Tool, dir: string, copy: typeof r2Copy = r2C
   }
 }
 
+/** Dossiers déjà contrôlés dans ce processus. */
+const checked = new Set<string>();
+
+/**
+ * Fichiers abîmés ou manquants d'un outil installé. R2 : chaque fichier contre
+ * son empreinte épinglée. NuGet et release : l'archive épinglée, restée à côté,
+ * doit porter la sienne et l'exe avoir l'empreinte notée à l'installation
+ * (`.exe-sha256`, posée au premier contrôle d'un outil installé avant elle).
+ */
+export function damagedFiles(tool: Tool, dir: string): string[] {
+  if (tool.r2)
+    return Object.entries(tool.r2)
+      .filter(([name, sha]) => fileSha256(join(dir, name)) !== sha)
+      .map(([name]) => name);
+  const got = fileSha256(join(dir, tool.exe));
+  if (!got) return [tool.exe];
+  const stamp = join(dir, '.exe-sha256');
+  if (!existsSync(stamp)) {
+    writeFileSync(stamp, `${got}\n`);
+    return [];
+  }
+  return readFileSync(stamp, 'utf8').trim() === got ? [] : [tool.exe];
+}
+
 /**
  * Chemin de l'exe d'un outil, en le tirant de sa source (release GitHub, NuGet
- * ou R2) s'il manque. Les empreintes sont contrôlées à l'INSTALLATION, quelle
- * que soit la source : un outil déjà en place sert tel quel, sans réseau.
+ * ou R2) s'il manque. Les empreintes sont contrôlées à l'installation, puis une
+ * fois par lancement sur l'outil en place (`damagedFiles`) : intact, il sert tel
+ * quel, sans réseau ; abîmé, il est réinstallé.
  */
 export function ensureTool(tool: Tool): string {
   // HORS WINDOWS, l'équivalent système passe AVANT `.gamedata/tools/` : ce
@@ -340,7 +365,14 @@ export function ensureTool(tool: Tool): string {
   }
   const dir = resolve(TOOLS_DIR, tool.name);
   const exe = resolve(dir, tool.exe);
-  if (existsSync(exe)) return exe;
+  if (existsSync(exe)) {
+    if (checked.has(dir)) return exe;
+    const bad = damagedFiles(tool, dir);
+    checked.add(dir);
+    if (!bad.length) return exe;
+    console.warn(`⚠ ${tool.name} abîmé (${bad.join(', ')}) → réinstallation...`);
+    rmSync(join(dir, '.exe-sha256'), { force: true });
+  }
   if (tool.release) {
     console.log(`↻ ${tool.name} absent → release GitHub (${tool.release.file})...`);
     fetchPinnedZip(tool.release.url, tool.release.file, tool.release.sha256, dir, tool.name);
@@ -357,6 +389,8 @@ export function ensureTool(tool: Tool): string {
   // Un zip ne porte pas toujours le bit exécutable : sans ça l'ENOEXEC surgirait
   // au lancement de l'outil, loin d'ici, avec un message bien moins clair.
   if (process.platform !== 'win32') chmodSync(exe, 0o755);
+  if (!tool.r2) damagedFiles(tool, dir); // note l'empreinte de l'exe
+  checked.add(dir);
   console.log(`✓ ${tool.name} prêt.`);
   return exe;
 }
