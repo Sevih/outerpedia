@@ -4109,6 +4109,34 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(pv.querySelector('.pv-mods')?.textContent).toBe('UO_MODULE_ATTACKER_02 (en)');
   });
 
+  it('Gear reco : un build retiré se remet ; une langue refusée laisse la note « à retraduire »', async () => {
+    const page = await character({
+      hash: `#character/${AER}`,
+      translated: (texts) => ({
+        results: texts.map((t) => ({ fr: `fr: ${t}` })),
+        provider: 'deepl',
+      }),
+    });
+    page.disk.gear[AER][1].note = { en: 'Crit first.', fr: 'Le crit.', kr: '치명 우선.' };
+    await page.gear();
+    const names = () => page.all('#g-tabs [role="tab"]').map((t) => t.textContent);
+    const before = names();
+    page.all('#g-tabs [role="tab"]')[1].click();
+    page.act('del', page.card()).click();
+    expect(names()).toHaveLength(before.length - 1);
+    page.all('[data-act="undo-remove"]')[0].click();
+    expect(names()).toEqual(before);
+    expect(page.gearCount()).toBe('aucune modification');
+
+    page.type(page.note(), 'Crit first, then speed.');
+    page.act('translate', page.card()).click();
+    expect(page.el('g-save').disabled).toBe(true);
+    for (let i = 0; i < 4; i++) await page.settle();
+    expect(page.el('g-save').disabled).toBe(false);
+    expect(page.all('#g-list [data-stale]')[0].textContent).toBe('à retraduire');
+    expect(page.el('log').textContent).toContain('kr (1 texte)');
+  });
+
   it('Gear reco : un anglais corrigé puis ENREGISTRÉ — « Traduire » n’a rien à faire, « Tout retraduire » réécrit ses cinq langues', async () => {
     const page = await character({
       hash: `#character/${AER}`,

@@ -20,6 +20,8 @@ import {
   log,
   post,
   sections,
+  refusedLangs,
+  refusedNote,
   staleNote,
   state,
   stateLoaded,
@@ -394,7 +396,8 @@ function bar() {
     `${n ? `<span class="badge edit">${plural(n, 'événement')} modifié${n > 1 ? 's' : ''}</span>` : ''}${
       no ? `<span class="badge ko">${no} refus</span>` : ''
     }<span class="ev-msg">${n || no ? '' : 'aucune modification'}</span>`;
-  $('ev-save').disabled = $('ev-reset').disabled = !n;
+  // Pendant une traduction, enregistrer relirait le disque sous elle : elle serait perdue.
+  $('ev-save').disabled = $('ev-reset').disabled = !n || tr.busy;
 }
 
 /** Le groupe des langues de l'aperçu, dans la savebar. */
@@ -1000,8 +1003,10 @@ async function translate() {
     el.disabled = true;
     el.classList.add('busy');
   }
+  bar();
   log([], undefined, `traduction de ${plural(todo.length, 'texte')}`);
   let filled = 0;
+  const lost = [];
   try {
     const res = await fetch('/api/translate', {
       method: 'POST',
@@ -1018,7 +1023,10 @@ async function translate() {
       );
       if (!got.length) return;
       for (const l of got) x.text[l] = out[l].trim();
-      at.set(x.text, x.en);
+      // Une langue refusée garde sa vieille traduction : le texte reste « à retraduire ».
+      const kept = x.all ? refusedLangs(others(), out, x.text) : [];
+      if (kept.length) lost.push(...kept);
+      else at.set(x.text, x.en);
       filled += got.length;
     });
     forgive(sub);
@@ -1029,6 +1037,7 @@ async function translate() {
               r.provider === 'haiku' ? 'Claude Haiku (quota DeepL vide)' : 'DeepL'
             } — à relire, puis « Enregistrer ».`
           : 'Le traducteur n’a rien rendu.',
+        ...refusedNote(lost),
         // Le glossaire des noms propres du jeu : appliqué, ou pourquoi pas.
         ...(r.glossary ?? []),
       ],
@@ -1058,10 +1067,12 @@ const writeHash = () =>
 /**
  * La liste relue du disque : c'est elle qui fait foi, la saisie en attente est
  * abandonnée. `reopen` : le slug à rouvrir (après un enregistrement, l'événement
- * qu'on éditait) — absent du disque, retour à la liste.
+ * qu'on éditait) — absent du disque, retour à la liste. `idle` : relecture d'office.
  */
-async function load(reopen) {
+async function load(reopen, idle = false) {
   const s = await getJson('/api/events/state');
+  // Une relecture d'office cède à une saisie (ou une traduction) commencée pendant elle.
+  if (idle && (pending() || tr.busy)) return;
   if (!s.events || !s.langs || !s.skeleton)
     throw new Error('quick lancé avant ce code : Ctrl-C puis `pnpm quick`');
   staleNote($('ev-bar'));
@@ -1083,7 +1094,8 @@ async function load(reopen) {
   render();
   if (!$('tab-events').hidden) writeHash();
 }
-const reload = (reopen) => load(reopen).catch((e) => log([`Événements illisibles : ${e}`], false));
+const reload = (reopen, idle) =>
+  load(reopen, idle).catch((e) => log([`Événements illisibles : ${e}`], false));
 
 /** Retour à la liste : les changements restent en attente, la savebar (commune) les compte. */
 function back() {
@@ -1108,7 +1120,7 @@ $('ev-reset').onclick = () => {
  * recharger, et la perdre, est un choix (`staleNote`).
  */
 $('ev-save').onclick = async () => {
-  if (!pending()) return;
+  if (!pending() || tr.busy) return;
   const sent = rows.map((r) => eventOut(r.e));
   const keys = rows.map((r) => r.key);
   const reopen = open?.e.slug?.trim() || undefined;
@@ -1173,7 +1185,7 @@ sections.register('events', {
   // Chaque venue à l'écran : la liste relue (les statuts bougent avec l'heure), s'il n'y a rien en attente.
   open: () => {
     if (wanted) return undefined; // l'événement du hash arrive
-    if (data && !pending()) return reload(open?.e.slug);
+    if (data && !pending() && !tr.busy) return reload(open?.e.slug, true);
     if (data) writeHash();
     return undefined;
   },

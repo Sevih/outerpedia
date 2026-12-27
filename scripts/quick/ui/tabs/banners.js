@@ -11,6 +11,7 @@ import {
   post,
   sections,
   staleNote,
+  undoNote,
   state,
   stateLoaded,
 } from '../lib.js';
@@ -60,6 +61,7 @@ const pending = () => rows.filter(changed).length + removed.length;
 const byStartDesc = (a, b) => (b.start || '9999').localeCompare(a.start || '9999');
 
 function resetRows() {
+  undoNote(bar);
   rows = data.banners.map((b) => fresh({ ...b, was: b })).sort(byStartDesc);
   removed = [];
   issues = new Map();
@@ -310,10 +312,16 @@ $('b-list').onclick = (e) => {
     // Le perso est posé : la suite est la période.
     $('b-list').querySelector(`tr[data-key="${row.key}"] [data-f="start"]`)?.focus();
   } else if (e.target.closest('[data-del]')) {
+    const at = rows.indexOf(row);
     rows = rows.filter((r) => r !== row);
     if (row.was) removed.push(row.was);
     issues.delete(row.key);
     render();
+    undoNote(bar, `${row.name ? `« ${row.name} »` : 'Ligne'} retirée.`, () => {
+      rows.splice(at, 0, row);
+      if (row.was) removed = removed.filter((x) => x !== row.was);
+      render();
+    });
   }
 };
 

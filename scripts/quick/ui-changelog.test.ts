@@ -739,6 +739,47 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     expect(page.calls).toHaveLength(2);
   });
 
+  it('pendant « Traduire », Enregistrer attend ; une langue refusée laisse l’entrée « à retraduire »', async () => {
+    const page = await journal({
+      translated: (texts) => ({
+        results: texts.map((t) => ({ fr: `fr: ${t}` })),
+        provider: 'deepl',
+      }),
+    });
+    await page.toggle('Demiurge Lambda');
+    page.type(page.input('Demiurge Lambda', 'c', 'en'), 'Lambda added, twice.');
+    (page.item('Demiurge Lambda').querySelector('[data-act="translate"]') as HTMLElement).click();
+    expect(page.el('j-save').disabled).toBe(true);
+    await page.settle();
+    await page.settle();
+    expect(page.el('j-save').disabled).toBe(false);
+    expect(page.texts(page.item('Demiurge Lambda'), '[data-stale]')[0]).toBe('à retraduire');
+    expect(page.el('log').textContent).toContain('« à retraduire » : es, jp, kr, zh');
+  });
+
+  it('une entrée supprimée se remet ; une entrée vidée ne part que sur confirmation', async () => {
+    const page = await journal();
+    const before = page.titles();
+    await page.toggle('Demiurge Lambda');
+    (page.item('Demiurge Lambda').querySelector('[data-act="del"]') as HTMLElement).click();
+    expect(page.titles()).not.toContain('Demiurge Lambda');
+    page.all('[data-act="undo-remove"]')[0].click();
+    expect(page.titles()).toEqual(before);
+    expect(page.el('j-count').textContent).toBe('aucune modification');
+
+    await page.toggle('Universal Tower');
+    const li = page.item('Universal Tower');
+    for (const f of page.all('[data-t], [data-c], [data-f="linkValue"], [data-f="image"]', li))
+      page.type(f, '');
+    page.confirm.mockReturnValueOnce(false);
+    page.el('j-save').click();
+    await page.settle();
+    expect(page.confirm.mock.calls.at(-1)).toEqual([
+      expect.stringContaining('1 entrée vidée sera supprimée du journal :\nUniversal Tower'),
+    ]);
+    expect(page.calls).toEqual([]);
+  });
+
   it('une entrée sans traduction n’est pas « à retraduire » ; un refus du traducteur s’écrit sur la fiche', async () => {
     const page = await journal({
       translated: () => ({

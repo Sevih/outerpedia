@@ -1681,6 +1681,41 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.field('tips.1.title', 'fr').value).toBe('fr Phase 10');
   });
 
+  it('un conseil inséré avant un autre : la traduction suit SA ligne, à l’écran et dans l’envoi', async () => {
+    const page = await guides({ hash: `${JC}/tips` });
+    page.type(page.field('tips.0'), 'New first\nTip one {B/BT_BARRIER}');
+    expect(page.val(page.field('tips.0', 'fr'))).toBe('Astuce un');
+    await page.save();
+    expect(page.posted()[0].draft.versions[0].tipSections[0].tips).toEqual([
+      { en: 'New first' },
+      { en: 'Tip one {B/BT_BARRIER}', fr: 'Astuce un' },
+    ]);
+  });
+
+  it('pendant « Traduire », Enregistrer et Annuler attendent ; une langue refusée reste « à retraduire », nommée', async () => {
+    const page = await guides({
+      hash: `${JC}/tips`,
+      translated: (texts) => ({
+        results: texts.map((t) => ({ jp: `jp ${t}` })),
+        provider: 'deepl',
+      }),
+    });
+    page.type(page.field('tips.0'), 'Tip one, edited {B/BT_BARRIER}');
+    expect(page.el('gd-save').disabled).toBe(false);
+    page.all('#gd-panel [data-act="translate"]')[0].click();
+    expect(page.el('gd-save').disabled).toBe(true);
+    expect(page.el('gd-reset').disabled).toBe(true);
+    await page.settle();
+    expect(page.el('gd-save').disabled).toBe(false);
+    expect(page.val(page.field('tips.0', 'jp'))).toBe('jp Tip one, edited {B/BT_BARRIER}');
+    // Le français n'est pas revenu : l'ancien reste, et le badge avec lui.
+    expect(page.val(page.field('tips.0', 'fr'))).toBe('Astuce un');
+    expect(page.all('#gd-panel [data-text="tips.0"] [data-stale]')[0].textContent).toBe(
+      'à retraduire',
+    );
+    expect(page.el('log').textContent).toContain('« à retraduire » : fr (1 texte)');
+  });
+
   it('« Traduire » laisse une traduction corrigée ; « Tout retraduire » l’écrase, sur confirmation', async () => {
     const page = await guides({ hash: `${JC}/tips` });
     const press = async (act: string) => {

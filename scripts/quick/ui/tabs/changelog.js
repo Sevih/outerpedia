@@ -12,6 +12,7 @@ import {
   post,
   sections,
   staleNote,
+  undoNote,
   state,
   stateLoaded,
 } from '../lib.js';
@@ -163,6 +164,7 @@ const filled = (r, part) =>
 const byDateDesc = (a, b) => (b.date || '9999').localeCompare(a.date || '9999');
 
 function resetRows() {
+  undoNote(bar);
   for (const p of pv.of.values()) clearTimeout(p.timer);
   pv.of.clear();
   tr.error.clear();
@@ -438,9 +440,10 @@ function refreshBar() {
       ? `<span class="badge edit">${plural(n, 'entrée modifiée', 'entrées modifiées')}</span>`
       : '<span>aucune modification</span>') +
     (no ? `<span class="badge ko">${no} refus</span>` : '');
-  $('j-save').disabled = !n;
+  // Pendant une traduction, enregistrer relirait le disque sous elle : elle serait perdue.
+  $('j-save').disabled = !n || tr.busy.size > 0;
   // Une entrée posée et encore vide ne compte pas, mais « Annuler » la retire.
-  $('j-reset').disabled = !n && !rows.some((r) => !r.was);
+  $('j-reset').disabled = tr.busy.size > 0 || (!n && !rows.some((r) => !r.was));
 }
 
 function render() {
@@ -645,6 +648,7 @@ $('j-list').onclick = (e) => {
     redraw(r);
     if (opened.has(r.key)) pvAsk(r);
   } else if (act === 'del') {
+    const at = rows.indexOf(r);
     rows = rows.filter((x) => x !== r);
     if (r.was) removed.push(r.was);
     opened.delete(r.key);
@@ -652,6 +656,11 @@ $('j-list').onclick = (e) => {
     clearTimeout(pvOf(r).timer);
     pv.of.delete(r.key);
     render();
+    undoNote(bar, `« ${r.title[def()]?.trim() || 'Entrée sans titre'} » retirée.`, () => {
+      rows.splice(at, 0, r);
+      if (r.was) removed = removed.filter((x) => x !== r.was);
+      render();
+    });
   } else if (act === 'translate') translate(r);
 };
 
@@ -674,6 +683,7 @@ async function translate(r) {
   }
   tr.busy.add(r.key);
   redraw(r);
+  refreshBar();
   log([], undefined, `traduction de « ${texts[0] || 'sans titre'} »`);
   try {
     const res = await fetch('/api/translate', {
@@ -696,7 +706,9 @@ async function translate(r) {
       if (title || got) done.push(l);
     }
     // L'anglais ENVOYÉ fait référence : retouché pendant l'appel, il reste « à retraduire ».
-    r.enAt = JSON.stringify(texts);
+    // Une langue où un texte n'est pas revenu le reste aussi : elle garde du vieux.
+    const missed = others().filter((l) => texts.some((t, k) => t && !out.results[k]?.[l]?.trim()));
+    r.enAt = missed.length && done.length ? '' : done.length ? JSON.stringify(texts) : r.enAt;
     log(
       [
         done.length
@@ -704,6 +716,9 @@ async function translate(r) {
               out.provider === 'haiku' ? 'Claude Haiku (quota DeepL vide)' : 'DeepL'
             } — à relire, puis « Enregistrer ».`
           : 'Le traducteur n’a rien rendu.',
+        ...(missed.length
+          ? [`Refusé en tout ou partie, « à retraduire » : ${missed.join(', ')}.`]
+          : []),
         // Le glossaire des noms propres du jeu : appliqué, ou pourquoi pas.
         ...(out.glossary ?? []),
       ],
@@ -875,10 +890,10 @@ const load = async () => take(await getJson('/api/changelog/state'));
  */
 async function refresh() {
   const was = data;
-  if (!was.today || pending()) return;
+  if (!was.today || pending() || tr.busy.size) return;
   const now = await getJson('/api/changelog/state');
   // Une saisie, ou une autre lecture, a pu passer devant.
-  if (data !== was || pending()) return;
+  if (data !== was || pending() || tr.busy.size) return;
   if (JSON.stringify(now.entries) === JSON.stringify(was.entries)) return;
   take(now);
   render();
@@ -891,7 +906,18 @@ $('j-reset').onclick = () => {
 };
 
 $('j-save').onclick = async () => {
-  if (!pending()) return;
+  if (!pending() || tr.busy.size) return;
+  // Une entrée du disque vidée ne part pas : elle serait supprimée sans un mot.
+  const emptied = rows
+    .filter((r) => r.was && blank(r))
+    .map((r) => r.was.title?.[def()] || r.was.id);
+  if (
+    emptied.length &&
+    !confirm(
+      `${plural(emptied.length, 'entrée vidée sera supprimée', 'entrées vidées seront supprimées')} du journal :\n${emptied.join('\n')}\n\nEnregistrer quand même ?`,
+    )
+  )
+    return;
   // La liste est l'ÉTAT COMPLET, dans l'ordre du fichier : récent → ancien. Une
   // entrée intacte repart telle que le disque la porte.
   const sent = rows.filter((r) => !blank(r)).sort(byDateDesc);

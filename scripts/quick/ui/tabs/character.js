@@ -26,6 +26,8 @@ import {
   post,
   readHeroRoster,
   sections,
+  refusedLangs,
+  refusedNote,
   staleNote,
   state,
   stateLoaded,
@@ -95,6 +97,7 @@ let cover = null;
 let coverSeq = 0;
 const coverOpen = new Set();
 const COVER_SHOWN = 24;
+let loads = 0; // la dernière lecture de fiche partie : une réponse plus ancienne est ignorée
 let shut = 0; // les retours au récap : une fiche lue avant le dernier n'est plus posée
 // Cellules de rang modifiées, pas encore envoyées : clé → changement.
 const cells = new Map();
@@ -688,7 +691,8 @@ function bar() {
     }${bad.length ? `<span class="badge error">${plural(bad.length, 'erreur')}</span>` : ''}<span class="c-msg" title="${esc(bad.join('\n'))}">${esc(
       bad[0] ?? (n || no ? '' : 'aucune modification'),
     )}</span>`;
-  $('c-save').disabled = $('c-reset').disabled = !n;
+  // Pendant une traduction, enregistrer relirait le disque sous elle : elle serait perdue.
+  $('c-save').disabled = $('c-reset').disabled = !n || tr.busy;
 }
 
 /** Le groupe des langues de l'aperçu, dans la savebar : là où il y a des textes. */
@@ -2009,8 +2013,10 @@ async function translate() {
     el.classList.add('busy');
   }
   for (const el of $('c-panel').querySelectorAll('[data-tr-error]')) el.textContent = '';
+  bar();
   log([], undefined, `traduction de ${plural(todo.length, 'texte')}`);
   const done = [];
+  const lost = [];
   try {
     const res = await fetch('/api/translate', {
       method: 'POST',
@@ -2031,7 +2037,10 @@ async function translate() {
       if (!got.length) return;
       for (const l of got) x.line.text[l] = out[l].trim();
       // L'anglais ENVOYÉ fait référence : retouché pendant l'appel, il reste « à retraduire ».
-      x.line.at = x.en;
+      // Une langue refusée garde sa vieille traduction : la ligne reste « à retraduire ».
+      const kept = x.line.at.trim() === x.en ? [] : refusedLangs(others(), out, x.line.text);
+      if (kept.length) lost.push(...kept);
+      else x.line.at = x.en;
       refused.delete(lineKey(x.list, x.line));
       filled += got.length;
       done.push(x.line);
@@ -2043,6 +2052,7 @@ async function translate() {
               r.provider === 'haiku' ? 'Claude Haiku (quota DeepL vide)' : 'DeepL'
             } — à relire, puis « Enregistrer ».`
           : 'Le traducteur n’a rien rendu.',
+        ...refusedNote(lost),
         // Le glossaire des noms propres du jeu : appliqué, ou pourquoi pas.
         ...(r.glossary ?? []),
       ],
@@ -2104,11 +2114,16 @@ $('c-tabs').onkeydown = (e) => {
 /**
  * La fiche d'un perso, relue du disque : c'est lui qui fait foi. La saisie en
  * attente est abandonnée — sauf `keep`, où l'appelant la repose lui-même
- * (après un enregistrement).
+ * (après un enregistrement). `idle` : une relecture d'office, qui cède à une saisie
+ * commencée pendant elle.
  */
-async function load(id, keep = false) {
+async function load(id, keep = false, idle = false) {
   const at = shut;
+  const mine = ++loads;
   const s = await getJson(`/api/character/state?id=${encodeURIComponent(id)}`);
+  // Deux persos choisis coup sur coup : la réponse du premier, arrivée en dernier, est ignorée.
+  if (mine !== loads) return;
+  if (idle && (changes() || tr.busy)) return;
   // « ← Récap » pendant la lecture : la fiche fermée ne revient pas.
   if (at !== shut) return;
   // Un serveur plus vieux que cette page ne sert ni les langues des textes, ni le kit, ni l'EE.
@@ -2159,6 +2174,7 @@ function choose(id) {
 /** Lâcher le perso ouvert — pour un autre, pour le récap : sur confirmation s'il porte des changements. */
 function canDrop() {
   const n = allChanges();
+  if (sheet && tr.busy && !confirm('Une traduction est en cours : l’abandonner ?')) return false;
   return (
     !n ||
     confirm(
@@ -2208,7 +2224,7 @@ $('c-reset').onclick = () =>
   canDiscard(changes()) && load(sheet.char.id).catch((e) => log([`Fiche illisible : ${e}`], false));
 
 $('c-save').onclick = async () => {
-  if (!sheet || !changes()) return;
+  if (!sheet || !changes() || tr.busy) return;
   const bad = issues().map((x) => x.said);
   if (bad.length) return log(['Rien n’est envoyé tant qu’il reste des erreurs :', ...bad], false);
 
@@ -2396,7 +2412,8 @@ sections.register('character', {
       return;
     }
     writeHash();
-    if (!changes()) load(sheet.char.id).catch((e) => log([`Fiche illisible : ${e}`], false));
+    if (!changes() && !tr.busy)
+      load(sheet.char.id, false, true).catch((e) => log([`Fiche illisible : ${e}`], false));
   },
   // Des changements en attente, builds de Gear reco compris, ne survivent pas à
   // un rechargement de la page.

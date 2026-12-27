@@ -24,11 +24,14 @@ import {
   hold,
   log,
   post,
+  refusedLangs,
+  refusedNote,
   sections,
   staleNote,
   state,
   stateLoaded,
 } from '../lib.js';
+import { alignLines } from '../block-items.mjs';
 import { noteHtml } from '../gear-view.mjs';
 import { guideFight } from '../guide-fight.mjs';
 import { heroFilters, openHeroPicker } from '../hero-picker.mjs';
@@ -381,20 +384,15 @@ const tally = (t) => `${others().filter((l) => t[l]?.trim()).length} / ${others(
 
 /**
  * Un bloc édité → une liste de textes, EN PLACE. L'anglais est la STRUCTURE :
- * l'éditer ajoute ou retire des entrées ; une autre langue ne fait que remplir
+ * l'éditer ajoute ou retire des entrées, chacune gardant ses traductions
+ * (`alignLines`) ; une autre langue ne fait que remplir
  * les traductions, par index — la règle de `guide-text.ts` de l'admin. Sans
  * elle, traduire un guide en japonais pourrait en supprimer des conseils.
  */
 function blockToItems(block, list, lang) {
   const lines = block.split('\n');
   if (lang === def()) {
-    const next = lines.map((line, i) => {
-      const t = list[i] ?? { [def()]: '' };
-      t[def()] = line;
-      return t;
-    });
-    list.length = 0;
-    list.push(...next);
+    alignLines(list, lines, def());
     return;
   }
   list.forEach((t, i) => {
@@ -696,7 +694,8 @@ function bar() {
     `${n ? `<span class="badge edit">${n} onglet${n > 1 ? 's' : ''} modifié${n > 1 ? 's' : ''}</span>` : ''}${
       no ? `<span class="badge ko">${no} refus</span>` : ''
     }<span class="gd-msg">${n || no ? '' : 'aucune modification'}</span>`;
-  $('gd-save').disabled = $('gd-reset').disabled = !n;
+  // Pendant une traduction, enregistrer relirait le disque sous elle : elle serait perdue.
+  $('gd-save').disabled = $('gd-reset').disabled = !n || tr.busy;
 }
 
 /** Le groupe des langues de l'aperçu, dans la savebar : là où il y a des textes. */
@@ -3143,8 +3142,9 @@ function genBaseline() {
  * forme, ses données — c'est lui qui fait foi, la saisie en attente est
  * abandonnée, sauf `keep`.
  */
-async function loadGeneral(slug, keep = false) {
+async function loadGeneral(slug, keep = false, idle = false) {
   const s = await getJson(`/api/guides/general?slug=${encodeURIComponent(slug)}`);
+  if (idle && overtaken('general-guides', slug)) return;
   if (!s.data || !s.spec || !s.langs)
     throw new Error('quick lancé avant ce code : Ctrl-C puis `pnpm quick`');
   staleNote($('gd-bar'));
@@ -3448,8 +3448,11 @@ $('gd-panel').oninput = (e) => {
     if (field.tagName === 'TEXTAREA') grow(field);
     // Une traduction pas encore écrite montre l'anglais qu'elle remplacera.
     if (lang === def())
-      for (const other of field.closest('[data-text]').querySelectorAll('.gd-trs [data-key]'))
+      for (const other of field.closest('[data-text]').querySelectorAll('.gd-trs [data-key]')) {
         other.placeholder = field.value;
+        // Une ligne insérée ou retirée décale celles des traductions, à l'écran aussi.
+        if (field.hasAttribute('data-block')) other.value = itemsToBlock(t, other.dataset.lang);
+      }
     marks();
     return pvAsk(PV_DELAY);
   }
@@ -3803,12 +3806,12 @@ async function translate(whole = false) {
       ],
       true,
     );
-  const lost = todo.filter((x) => others().some((l) => x.text[l]?.trim())).length;
+  const over = todo.filter((x) => others().some((l) => x.text[l]?.trim())).length;
   if (
     whole &&
-    lost &&
+    over &&
     !confirm(
-      `Retraduire tout l’onglet ? Les traductions en place de ${plural(lost, 'texte')} seront remplacées, y compris celles corrigées à la main.`,
+      `Retraduire tout l’onglet ? Les traductions en place de ${plural(over, 'texte')} seront remplacées, y compris celles corrigées à la main.`,
     )
   )
     return;
@@ -3817,8 +3820,10 @@ async function translate(whole = false) {
     el.disabled = true;
     el.classList.toggle('busy', el.dataset.act === 'translate');
   }
+  bar();
   log([], undefined, `traduction de ${plural(todo.length, 'texte')}`);
   let filled = 0;
+  const lost = [];
   try {
     const res = await fetch('/api/translate', {
       method: 'POST',
@@ -3835,7 +3840,10 @@ async function translate(whole = false) {
       );
       if (!got.length) return;
       for (const l of got) x.text[l] = out[l].trim();
-      at.set(x.text, x.en);
+      // Une langue refusée garde sa vieille traduction : le texte reste « à retraduire ».
+      const kept = x.all ? refusedLangs(others(), out, x.text) : [];
+      if (kept.length) lost.push(...kept);
+      else at.set(x.text, x.en);
       filled += got.length;
     });
     forgive(sub);
@@ -3846,6 +3854,7 @@ async function translate(whole = false) {
               r.provider === 'haiku' ? 'Claude Haiku (quota DeepL vide)' : 'DeepL'
             } — à relire, puis « Enregistrer ».`
           : 'Le traducteur n’a rien rendu.',
+        ...refusedNote(lost),
         // Le glossaire des noms propres du jeu : appliqué, ou pourquoi pas.
         ...(r.glossary ?? []),
       ],
@@ -3920,13 +3929,15 @@ function baseline() {
 
 /**
  * Un guide relu du disque : c'est lui qui fait foi. La saisie en attente est
- * abandonnée — sauf `keep`, où l'appelant la repose lui-même.
+ * abandonnée — sauf `keep`, où l'appelant la repose lui-même. `idle` : une relecture
+ * d'office, qui cède à une saisie commencée pendant elle.
  */
-async function load(cat, slug, keep = false) {
-  if (cat === 'general-guides') return loadGeneral(slug, keep);
+async function load(cat, slug, keep = false, idle = false) {
+  if (cat === 'general-guides') return loadGeneral(slug, keep, idle);
   const s = await getJson(
     `/api/guides/state?cat=${encodeURIComponent(cat)}&slug=${encodeURIComponent(slug)}`,
   );
+  if (idle && overtaken(cat, slug)) return;
   if (!s.draft || !s.spec || !s.langs)
     throw new Error('quick lancé avant ce code : Ctrl-C puis `pnpm quick`');
   staleNote($('gd-bar'));
@@ -3969,6 +3980,9 @@ async function load(cat, slug, keep = false) {
   render();
   if (!$('tab-guides').hidden) writeHash();
 }
+/** Pendant une relecture d'office : une saisie, une traduction, ou un autre guide est passé devant. */
+const overtaken = (cat, slug) =>
+  !sheet || sheet.guide.category !== cat || sheet.guide.slug !== slug || changes() > 0 || tr.busy;
 const reload = (cat, slug) => load(cat, slug).catch((e) => log([`Guide illisible : ${e}`], false));
 
 /** Un guide choisi dans la vue d'ensemble (ou par le hash). */
@@ -3990,6 +4004,8 @@ const canRemove = (what, block) =>
 /** Lâcher le guide ouvert — pour un autre, pour la vue d'ensemble : ses changements sont PERDUS, sur confirmation. */
 function canDrop() {
   const n = sheet ? changes() : 0;
+  if (sheet && tr.busy)
+    return confirm(`Une traduction est en cours : l’abandonner${n ? `, et ${unsaved(n)}` : ''} ?`);
   return !n || confirm(`Abandonner ${unsaved(n)} ?`);
 }
 
@@ -4017,7 +4033,7 @@ $('gd-reset').onclick = () => canDrop() && reload(sheet.guide.category, sheet.gu
  * changé) la garde aussi : recharger, et la perdre, est un choix (`staleNote`).
  */
 $('gd-save').onclick = async () => {
-  if (!sheet || !changes()) return;
+  if (!sheet || !changes() || tr.busy) return;
   const { category, slug } = sheet.guide;
   $('gd-save').disabled = $('gd-reset').disabled = true;
   $('gd-save').classList.add('busy');
@@ -4059,7 +4075,7 @@ async function createVersion() {
   const key = $('gd-newkey')?.value.trim() ?? '';
   const from = $('gd-fromkey')?.value ?? '';
   if (!key) return log(['Clé de version requise (AAAA-MM).'], false);
-  if (changes())
+  if (changes() || tr.busy)
     return log(
       ['Des changements attendent : « Enregistrer » d’abord, puis « ＋ version ».'],
       false,
@@ -4223,7 +4239,10 @@ sections.register('guides', {
       return reloadOverview();
     }
     writeHash();
-    if (!changes()) reload(sheet.guide.category, sheet.guide.slug);
+    if (!changes() && !tr.busy) {
+      const { category, slug } = sheet.guide;
+      load(category, slug, false, true).catch((e) => log([`Guide illisible : ${e}`], false));
+    }
     return undefined;
   },
   dirty: () => (sheet ? changes() : 0),

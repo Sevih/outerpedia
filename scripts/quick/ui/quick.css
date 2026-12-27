@@ -808,6 +808,7 @@ td.dim {
   margin-right: auto;
 }
 /* Le disque a changé sous la saisie (`staleNote`, lib.js) : une ligne à elle. */
+.undo-note,
 .stale-note {
   display: flex;
   gap: 10px;
@@ -818,6 +819,7 @@ td.dim {
   border-top: 1px solid var(--line-subtle);
   color: var(--content);
 }
+.undo-note p,
 .stale-note p {
   flex: 1 1 260px;
   margin: 0;

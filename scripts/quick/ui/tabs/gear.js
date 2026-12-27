@@ -3,7 +3,19 @@
 // la fiche, compte ses builds en attente (`gearChanges`) et les abandonne quand
 // la fiche change de perso (`gearReset`). Le perso se choisit dans la fiche ;
 // les builds s'enregistrent ICI, par leur savebar, dans leur commit à eux.
-import { $, canDiscard, esc, hold, log, post, state, stateLoaded } from '../lib.js';
+import {
+  $,
+  canDiscard,
+  esc,
+  hold,
+  log,
+  post,
+  refusedLangs,
+  refusedNote,
+  state,
+  stateLoaded,
+  undoNote,
+} from '../lib.js';
 // Le mix de sets (un principal, des secondaires) : le module que les tests couvrent.
 import { composeSetCombos, splitSetCombos } from '../gear-sets.mjs';
 // La tuile d'item « comme /equipment » : idem, un module pur et testé.
@@ -219,8 +231,11 @@ const gTally = (b) =>
  * (en vider une la fait regénérer). `force` (« Tout retraduire ») réécrit
  * toutes les langues rendues, comme un anglais retouché : `noteAt` ne dit plus
  * contre quel anglais une traduction ENREGISTRÉE a été faite. Rend le nombre
- * de langues posées.
+ * de langues posées. Une langue refusée qui garde une vieille traduction laisse la
+ * note « à retraduire » : `noteAt` ne bouge pas.
  */
+const gKept = (b, sent, tr) =>
+  sent.trim() === b.noteAt.trim() ? [] : refusedLangs(gTrLangs(), tr, b.note);
 function gApply(b, sent, tr, force = false) {
   const moved = force || sent.trim() !== b.noteAt.trim();
   let n = 0;
@@ -230,7 +245,7 @@ function gApply(b, sent, tr, force = false) {
     b.note[lang] = next;
     n++;
   }
-  b.noteAt = sent;
+  if (!gKept(b, sent, tr).length) b.noteAt = sent;
   return n;
 }
 
@@ -729,7 +744,8 @@ function gBar() {
       bad.length ? `<span class="badge error">${gPlural(bad.length, 'erreur')}</span>` : ''
     }<span class="g-msg" title="${esc(bad.join('\n'))}">${esc(bad[0] ?? (n ? '' : 'aucune modification'))}</span>`;
   $('g-add').disabled = !gChar;
-  $('g-save').disabled = $('g-reset').disabled = !n;
+  // Pendant une traduction, enregistrer relirait le disque sous elle : elle serait perdue.
+  $('g-save').disabled = $('g-reset').disabled = !n || gTr.busy;
   gOnChange?.();
 }
 
@@ -942,6 +958,7 @@ async function gTranslate(force = false) {
       true,
     );
 
+  gBar();
   log([], undefined, `${force ? 'retraduction' : 'traduction'} de ${gPlural(todo.length, 'note')}`);
   const done = [];
   try {
@@ -953,10 +970,12 @@ async function gTranslate(force = false) {
     const r = await res.json();
     if (!r.results) throw new Error(r.error ?? r.log?.[0] ?? `réponse ${res.status}`);
     let filled = 0;
+    const lost = [];
     todo.forEach((x, i) => {
       // Un build supprimé pendant l'appel n'attend plus rien.
       const b = gBuilds.find((y) => y.k === x.k);
       if (!b) return;
+      lost.push(...gKept(b, x.en, r.results[i] ?? {}));
       const n = gApply(b, x.en, r.results[i] ?? {}, force);
       if (!n) return;
       filled += n;
@@ -970,6 +989,7 @@ async function gTranslate(force = false) {
               r.provider === 'haiku' ? 'Claude Haiku (quota DeepL vide)' : 'DeepL'
             } — à relire, puis « Enregistrer ».`
           : 'Le traducteur n’a rien rendu de neuf.',
+        ...refusedNote(lost),
         // Le glossaire des noms propres du jeu : appliqué, ou pourquoi pas.
         ...(r.glossary ?? []),
       ],
@@ -1036,7 +1056,13 @@ function gOnClick(e) {
     gTouched(b);
     // Le voisin précédent prend la place, ou le premier.
     gActive = Math.max(0, at - 1);
-    return gRender();
+    gRender();
+    undoNote($('g-bar'), `${b.name ? `« ${b.name} »` : 'Build'} retiré.`, () => {
+      gActive = Math.min(at, gBuilds.length);
+      gBuilds.splice(gActive, 0, b);
+      gRender();
+    });
+    return;
   }
   if (act === 'dup') {
     const copy = structuredClone(b);
@@ -1121,6 +1147,7 @@ async function gLoad(char, at = 0) {
   );
   gOrder = gBuilds.map((b) => b.k);
   gServer = [];
+  undoNote($('g-bar'));
   gTr.error = '';
   gPv.builds = new Map();
   gPv.shut.clear();
@@ -1524,7 +1551,7 @@ function gOnAdd() {
 }
 
 async function gOnSave() {
-  if (!gChar || !gearChanges()) return;
+  if (!gChar || !gearChanges() || gTr.busy) return;
   const bad = gBad();
   if (bad.length) return log(['Rien n’est envoyé tant qu’il reste des erreurs :', ...bad], false);
   // Une liste vide retire le perso du fichier, sans rien demander : un commit
@@ -1594,6 +1621,7 @@ export function gearReset() {
   gOrder = [];
   gServer = [];
   if (!$('g-list')) return;
+  undoNote($('g-bar'));
   gPkClose();
   gRender();
 }

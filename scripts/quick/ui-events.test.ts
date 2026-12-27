@@ -539,6 +539,25 @@ describe('Événements — la page, sur le vrai markup', () => {
     expect(page.translated()).toHaveLength(2);
   });
 
+  it('pendant « Traduire », Enregistrer attend ; une langue refusée reste « à retraduire »', async () => {
+    const page = await events({
+      hash: '#events/20260324-video',
+      translated: (texts) => ({
+        results: texts.map((t) => ({ jp: `jp ${t}` })),
+        provider: 'deepl',
+      }),
+    });
+    page.type(page.field('meta.summary'), 'Calling all creators, again!');
+    page.all('#ev-panel [data-act="translate"]')[0].click();
+    expect(page.el('ev-save').disabled).toBe(true);
+    await page.settle();
+    expect(page.el('ev-save').disabled).toBe(false);
+    expect(page.all('#ev-panel [data-text="meta.summary"] [data-stale]')[0].textContent).toBe(
+      'à retraduire',
+    );
+    expect(page.el('log').textContent).toContain('fr (1 texte)');
+  });
+
   it('« Traduire » : un bloc ajouté depuis le chargement garde le français écrit à la main', async () => {
     const page = await events({ hash: '#events/20260324-video/blocks' });
     await page.act('[data-act="add-block"][data-kind="prose"]');

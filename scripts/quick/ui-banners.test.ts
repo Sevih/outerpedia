@@ -344,6 +344,21 @@ describe('Bannières — la page, sur le vrai markup', () => {
     expect(page.game().map(([name]) => name)).toEqual(['9', 'Bella']);
   });
 
+  it('une ligne retirée se remet, à sa place', async () => {
+    const page = await banners({ state: { missing: [] } });
+    const before = page.rows();
+    (page.row('Dana').querySelector('[data-del]') as HTMLButtonElement).click();
+    expect(page.el('b-count').textContent).toBe('1 changement');
+    (
+      page
+        .el('b-save')
+        .closest('.savebar')!
+        .querySelector('[data-act="undo-remove"]') as HTMLElement
+    ).click();
+    expect(page.rows()).toEqual(before);
+    expect(page.el('b-count').textContent).toBe('aucune modification');
+  });
+
   it('« Aligner sur le jeu » change la fin ; une ligne expirée modifiée reste à l’écran', async () => {
     const page = await banners({ state: { missing: [] } });
     expect(page.rows().map(([name]) => name)).toEqual(['Dana', 'Anna']);

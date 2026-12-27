@@ -547,6 +547,27 @@ export const canDiscard = (n) =>
   confirm(`Abandonner ${n} changement${n > 1 ? 's' : ''} non enregistré${n > 1 ? 's' : ''} ?`);
 
 /**
+ * Les langues que le traducteur n'a pas rendues (`out`) et dont le texte garde une
+ * ANCIENNE traduction (`text`) : elle date d'un autre anglais, le texte reste donc
+ * « à retraduire » au lieu de passer pour à jour.
+ */
+export const refusedLangs = (langs, out, text) =>
+  langs.filter((l) => !out?.[l]?.trim() && text[l]?.trim());
+
+/** La ligne du journal qui les nomme (`[]` : rien à dire) ; `langs` : une par texte refusé. */
+export const refusedNote = (langs) => {
+  const n = new Map();
+  for (const l of langs) n.set(l, (n.get(l) ?? 0) + 1);
+  return n.size
+    ? [
+        `Refusé, l’ancienne traduction reste et le texte est « à retraduire » : ${[...n]
+          .map(([l, k]) => `${l} (${k} texte${k > 1 ? 's' : ''})`)
+          .join(', ')}.`,
+      ]
+    : [];
+};
+
+/**
  * Fige la section `name` le temps d'un enregistrement ; rend de quoi la
  * relâcher (dans un `finally`). Le disque relu remplace ensuite la saisie : ce
  * qui se taperait ENTRE l'envoi et cette relecture disparaîtrait sans un mot.
@@ -790,6 +811,26 @@ export function staleNote(bar, act) {
   note.querySelector('[data-act="stale-reload"]').onclick = act.shown
     ? () => note.remove()
     : act.reload;
+  bar.append(note);
+}
+
+/**
+ * Une ligne vient d'être retirée d'une liste, sans question : la savebar `bar` le dit
+ * et offre de la remettre (`undo`). Un retrait remplace l'offre du précédent ; sans
+ * `undo`, elle s'en va — la liste a été relue ou enregistrée.
+ */
+export function undoNote(bar, what, undo) {
+  bar.querySelector('.undo-note')?.remove();
+  if (!undo) return;
+  const note = document.createElement('div');
+  note.className = 'undo-note';
+  note.setAttribute('role', 'status');
+  note.innerHTML = `<p>${esc(what)}</p>
+    <button class="btn ghost sm" type="button" data-act="undo-remove">Remettre</button>`;
+  note.querySelector('[data-act="undo-remove"]').onclick = () => {
+    note.remove();
+    undo();
+  };
   bar.append(note);
 }
 
