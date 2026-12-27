@@ -21,6 +21,8 @@ import { isMain } from './lib/is-main';
 import { writeJson } from './lib/json';
 import { ColumnRecorder, READ_COLUMNS } from './lib/read-columns';
 import { spyTableReads } from './lib/tables';
+import { tooltipName } from '../src/lib/admin/monster-store';
+import { loadGlossary } from '../src/lib/admin/translate-glossary';
 
 async function main(): Promise<void> {
   const recorder = new ColumnRecorder();
@@ -33,6 +35,9 @@ async function main(): Promise<void> {
   buildDamageConfig();
   buildSkillDescs({});
   buildAssetManifest();
+  // Tables lues par quick seul : noms des statuts, glossaire de traduction.
+  tooltipName('');
+  loadGlossary();
   spyTableReads(undefined);
 
   const list = recorder.result();

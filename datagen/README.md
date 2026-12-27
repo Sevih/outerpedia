@@ -411,6 +411,7 @@ La chaîne (`datagen:patch`, `pnpm images`) enchaîne ces étapes ; seules, elle
 | `pnpm datagen:extract-audio`                              | bundles → mp3 de l'OST (`extracted/audio/bgm`)                           |
 | `pnpm datagen:extract-wallpapers`                         | images extraites → pool des wallpapers (`extracted/wallpapers`)          |
 | `pnpm datagen:convert`                                    | `.bytes` → tables JSON (`parsed/`)                                       |
+| `pnpm datagen:columns`                                    | relève les colonnes lues (`read-columns.json`) ; voir ci-dessous         |
 | `pnpm datagen:sync-derived`                               | rejoue damage et solver sur le validé, après une intégration             |
 | `pnpm damage:check`                                       | rejoue les relevés en jeu contre les tables du calculateur               |
 | `pnpm assets:collect-audio`, `pnpm assets:collect-comics` | OST, BD → staging                                                        |
@@ -447,6 +448,10 @@ Prérequis : LDPlayer lancé + Outerplane installé. Source dans l'émulateur :
 Chemin de l'adb surchargeable via `ADB_PATH` (défaut : LDPlayer9).
 
 ---
+
+`convert` compare à chaque patch les colonnes des tables à `datagen/templates/read-columns.json`
+et s'arrête si l'une de celles que nous lisons a disparu. Relancer `pnpm datagen:columns` quand un
+générateur lit une table ou une colonne de plus, ou après avoir remplacé une colonne disparue.
 
 ## Versionner un boss (guides vs mises à jour du jeu)
 

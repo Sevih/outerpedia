@@ -226,6 +226,7 @@
       "FusionCompleteDescID",
       "FusionGroupID"
     ],
+    "CharacterIgnoreBuffTypeTemplet": ["CharacterID", "IgnoreBuffType"],
     "CharacterMaxLevelTemplet": [
       "BasicStar",
       "CharBreakPieceQuantity",
@@ -456,6 +457,7 @@
       "NameID",
       "StartDate"
     ],
+    "EventBossRewardTemplet": ["RewardID", "Type"],
     "EventRankChallengeTemplet": ["OptionID"],
     "ExpCharacterTemplet": ["Level", "TotalExp", "TrustExp"],
     "FacilityTemplet": ["FacilityEnchantStep", "FacilityEnchantType", "FacilityEnchantValue"],
@@ -493,6 +495,7 @@
       "StartDate",
       "TitleStr"
     ],
+    "IrregularChaseExchangeTemplet": ["RewardID"],
     "IrregularChaseTemplet": [
       "BossHP",
       "DungeonDifficult",
@@ -531,6 +534,8 @@
       "Price3",
       "Price4"
     ],
+    "ItemCraftCategoryTemplet": ["ID", "LimitCount", "ResetType"],
+    "ItemCraftConsumeTemplet": ["CategoryID", "ID", "MaterialIDs", "MaterialValues", "RewardID"],
     "ItemEnchantExpTemplet": ["BasicStar", "ExpValue", "ItemGrade", "ItemSubType"],
     "ItemEnchantTemplet": [
       "EnchantLevel",
@@ -656,7 +661,7 @@
       "UniqueOptionID"
     ],
     "LobbyCustomResourceTemplet": ["NAME", "ResourceFile", "Type"],
-    "MissionTaskTemplet": ["ID", "MissionCategoryType", "RewardID"],
+    "MissionTaskTemplet": ["GroupID", "ID", "MissionCategoryType", "RewardID"],
     "MissionTemplet": [
       "MissionCategoryType",
       "RewardID_0",
