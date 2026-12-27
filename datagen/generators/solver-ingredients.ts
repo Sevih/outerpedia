@@ -26,6 +26,7 @@
  * ⚠ Sortie pour l'app externe : enums moteur bruts, AUCUN slug wiki.
  */
 import { isStatSheetBuff } from '../lib/buff';
+import { ownIdentity } from '../lib/character-forms';
 import { bool, type Row } from '../lib/tables';
 
 const ELEMENT_INDEX: Record<string, number> = {
@@ -601,7 +602,7 @@ export function computeCharacterIngredients(tables: IngredientsTables): {
   const templetById = new Map(characterTemplet.map((r) => [r.ID, r]));
   for (const row of characterTemplet) {
     if (row.Type !== 'CT_PC') continue;
-    if (row.NameID !== `${row.ID}_Name`) continue;
+    if (!ownIdentity(row)) continue;
     const id = row.ID;
     const fusionRow = fusionTemplet.find((r) => r.ChangeCharID === id);
     const evoCharId = fusionRow?.CharacterID ?? id;

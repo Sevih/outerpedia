@@ -29,6 +29,7 @@ import {
 } from '../lib/buff';
 import { effectShape, type EffectShape } from '../lib/effects';
 import { skillPlaceholderIds, unsignedValueIds } from '../lib/placeholders';
+import { ownIdentity } from '../lib/character-forms';
 import { slugEnum } from '../lib/enums';
 import { isMain } from '../lib/is-main';
 import type { LangDict } from '../lib/lang';
@@ -297,7 +298,7 @@ export function buildSkills(): SkillData {
     if (c.Type !== 'CT_PC') continue;
     // Les skins partagent les skills de leur base : seule la ligne à IDENTITÉ
     // PROPRE (NameID = `<ID>_Name`) est le vrai propriétaire.
-    const own = c.NameID === `${c.ID}_Name`;
+    const own = ownIdentity(c);
     for (let i = 1; i <= 23; i++) {
       const sid = c[`Skill_${i}`];
       if (sid && (own || !ownerBySkill.has(sid))) ownerBySkill.set(sid, c.ID);

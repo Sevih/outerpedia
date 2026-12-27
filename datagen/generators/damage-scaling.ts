@@ -39,6 +39,7 @@
 import { loadTable, splitCsv, type Row } from '../lib/tables';
 import { expandBuffIds, buffRowAtLevel } from '../lib/buff';
 import { eeScalings } from '../lib/ee-scaling';
+import { ownIdentity } from '../lib/character-forms';
 import { slugEnum } from '../lib/enums';
 import { statSlug } from '../lib/stats';
 import {
@@ -127,7 +128,7 @@ export function buildDamageScaling(): DamageScalingFile {
   });
   const out: DamageScalingFile = {};
   const chars = loadTable('CharacterTemplet')
-    .filter((c) => c.Type === 'CT_PC' && c.ID && c.NameID === `${c.ID}_Name`)
+    .filter((c) => c.Type === 'CT_PC' && c.ID && ownIdentity(c))
     .sort((a, b) => a.ID.localeCompare(b.ID));
 
   for (const c of chars) {

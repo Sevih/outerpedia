@@ -10,6 +10,7 @@ import {
 } from '../damage/characters';
 import { buffRowAtLevel } from '../lib/buff';
 import { eeScalings } from '../lib/ee-scaling';
+import { ownIdentity } from '../lib/character-forms';
 import { buildEffectGlossary } from '../lib/effects';
 import {
   kitScaling,
@@ -348,7 +349,7 @@ export function buildSolverCharacters({
   const unreleased: string[] = [];
   for (const c of characterTemplet) {
     if (c.Type !== 'CT_PC') continue;
-    if (c.NameID !== `${c.ID}_Name`) continue;
+    if (!ownIdentity(c)) continue;
     // Un CT_PC sans nom localisable est un perso PAS ENCORE SORTI, présent
     // dans les tables en avance de phase (constat 22/09/2026 : 2400015 dans
     // les tables 1.11.301 sans entrée TextCharacter) : gear-solver ne peut
