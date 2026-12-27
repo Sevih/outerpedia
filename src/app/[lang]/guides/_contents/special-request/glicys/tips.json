@@ -1,12 +1,12 @@
 {
   "tactical": [
     {
-      "en": "Boss summons a small mob on the right side. Hitting it with single-target skills lowers both mob's and boss's Defense.",
-      "jp": "ボスは右側に小型モブを召喚します。単体スキルで攻撃すると、モブとボスの両方の防御力が低下します。",
-      "kr": "보스는 오른쪽에 작은 몹을 소환합니다. 단일 대상 스킬로 공격하면 몹과 보스의 방어력이 모두 감소합니다.",
-      "zh": "首领在右侧召唤一个小怪。用单体技能攻击它可以同时降低小怪和首领的防御力。",
-      "fr": "Le Boss invoque un petit mob sur le côté droit. Le frapper avec des compétences mono-cible réduit la Défense du mob et du Boss.",
-      "es": "El jefe invoca un pequeño mob en el lado derecho. Golpearlo con skills de un solo objetivo reduce la Defensa tanto del mob como del jefe."
+      "en": "Boss summons a small mob on the right side. Hitting it lowers both mob's and boss's Defense (stages 1-10).",
+      "jp": "ボスは右側に小型モブを召喚します。攻撃すると、モブとボスの両方の防御力が低下します（ステージ1～10）。",
+      "kr": "보스는 오른쪽에 작은 몹을 소환합니다. 공격하면 몹과 보스의 방어력이 모두 감소합니다(스테이지 1~10).",
+      "zh": "首领在右侧召唤一个小怪。攻击它可以同时降低小怪和首领的防御力（第1～10阶段）。",
+      "fr": "Le Boss invoque un petit mob sur le côté droit. Le frapper réduit la Défense du mob et du Boss (stages 1-10).",
+      "es": "El jefe invoca un pequeño mob en el lado derecho. Golpearlo reduce la Defensa tanto del mob como del jefe (etapas 1-10)."
     },
     {
       "en": "Right mob applies {D/BT_FREEZE} with its attack.",

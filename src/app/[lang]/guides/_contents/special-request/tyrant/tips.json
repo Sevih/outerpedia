@@ -1,12 +1,12 @@
 {
   "tactical": [
     {
-      "en": "Upon entering battle, you and the boss are instantly stacked with {D/BT_DOT_POISON}, {D/BT_DOT_BLEED}, and {D/BT_DOT_LIGHTNING}.",
-      "jp": "戦闘開始時に自チームとボスの両方に{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}、{D/BT_DOT_LIGHTNING}が即座に積まれます。",
-      "kr": "전투 시작 시 팀과 보스 모두에게 {D/BT_DOT_POISON}, {D/BT_DOT_BLEED}, {D/BT_DOT_LIGHTNING}이 즉시 중첩됩니다.",
-      "zh": "进入战斗时，你的队伍和首领都会立即叠加{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}和{D/BT_DOT_LIGHTNING}。",
-      "fr": "Dès l'entrée en combat, vous et le Boss recevez instantanément des stacks d'{D/BT_DOT_POISON}, {D/BT_DOT_BLEED} et {D/BT_DOT_LIGHTNING}.",
-      "es": "Al entrar en combate, tú y el jefe recibís instantáneamente {D/BT_DOT_POISON}, {D/BT_DOT_BLEED} y {D/BT_DOT_LIGHTNING}."
+      "en": "Upon entering battle, you and the boss are instantly stacked with {D/BT_DOT_POISON}, {D/BT_DOT_BLEED}, and {D/BT_DOT_LIGHTNING} (stages 12-13).",
+      "jp": "戦闘開始時に自チームとボスの両方に{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}、{D/BT_DOT_LIGHTNING}（ステージ12～13）が即座に積まれます。",
+      "kr": "전투 시작 시 팀과 보스 모두에게 {D/BT_DOT_POISON}, {D/BT_DOT_BLEED}, {D/BT_DOT_LIGHTNING}(스테이지 12~13)이 즉시 중첩됩니다.",
+      "zh": "进入战斗时，你的队伍和首领都会立即叠加{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}和{D/BT_DOT_LIGHTNING}（第12～13阶段）。",
+      "fr": "Dès l'entrée en combat, vous et le Boss recevez instantanément des stacks d'{D/BT_DOT_POISON}, {D/BT_DOT_BLEED} et {D/BT_DOT_LIGHTNING} (stages 12-13).",
+      "es": "Al entrar en combate, tú y el jefe recibís instantáneamente {D/BT_DOT_POISON}, {D/BT_DOT_BLEED} y {D/BT_DOT_LIGHTNING} (etapas 12-13)."
     },
     {
       "en": "These DoTs will kill you very quickly if not cleansed immediately.",
@@ -25,20 +25,20 @@
       "es": "El S3 de Viella y Dianne vuelve este jefe completamente trivial al purificar la duración completa de todos los debuffs."
     },
     {
-      "en": "Only takes WG damage from Burst Skills, Dual Attacks, and Skill Chains.",
-      "jp": "バーストスキル、連携、チェーンスキルからのみWGダメージを受けます。",
-      "kr": "버스트 스킬, 협공, 스킬 체인으로만 WG 피해를 줄 수 있습니다.",
-      "zh": "仅受到爆发技能、夹攻和连携技能的WG伤害。",
-      "fr": "Ne subit des dégâts de WG que des Burst Skills, Dual Attacks et Skill Chains.",
-      "es": "Solo recibe daño de WG por Burst Skills, Dual Attacks y Skill Chains."
+      "en": "Only takes WG damage from Burst Skills, Dual Attacks, and Skill Chains (stages 11-13). At stages 4-10, other attacks deal 50% less WG damage.",
+      "jp": "バーストスキル、連携、チェーンスキルからのみWGダメージを受けます（ステージ11～13）。ステージ4～10では、それ以外の攻撃のWGダメージが50%減少します。",
+      "kr": "버스트 스킬, 협공, 스킬 체인으로만 WG 피해를 줄 수 있습니다(스테이지 11~13). 스테이지 4~10에서는 그 외 공격의 WG 피해가 50% 감소합니다.",
+      "zh": "仅受到爆发技能、夹攻和连携技能的WG伤害（第11～13阶段）。第4～10阶段，其他攻击的WG伤害减少50%。",
+      "fr": "Ne subit des dégâts de WG que des Burst Skills, Dual Attacks et Skill Chains (stages 11-13). Aux stages 4-10, les autres attaques infligent 50% de dégâts de WG en moins.",
+      "es": "Solo recibe daño de WG por Burst Skills, Dual Attacks y Skill Chains (etapas 11-13). En las etapas 4-10, los demás ataques infligen un 50% menos de daño de WG."
     },
     {
-      "en": "{C/Healer} and {C/Defender} allies get +50% Speed and deal increased damage based on Defense.",
-      "jp": "{C/Healer}と{C/Defender}の味方はスピード+50%で、防御力に基づいたダメージ増加を得ます。",
-      "kr": "{C/Healer}과 {C/Defender} 아군은 속도 +50%와 방어력 기반 피해 증가를 받습니다.",
-      "zh": "{C/Healer}和{C/Defender}队友获得+50%速度，并根据防御力增加伤害。",
-      "fr": "Les alliés {C/Healer} et {C/Defender} gagnent +50% de Vitesse et infligent des dégâts accrus en fonction de la Défense.",
-      "es": "{C/Healer} y los aliados de {C/Defender} obtienen +50% de Velocidad e infligen más daño según la Defensa."
+      "en": "{C/Healer} and {C/Defender} allies get +50% Speed (stages 1-12). All your heroes deal increased damage based on Defense (stages 4-11).",
+      "jp": "{C/Healer}と{C/Defender}の味方はスピード+50%を得ます（ステージ1～12）。味方全員が防御力に基づいたダメージ増加を得ます（ステージ4～11）。",
+      "kr": "{C/Healer}과 {C/Defender} 아군은 속도 +50%를 받습니다(스테이지 1~12). 아군 전체가 방어력 기반 피해 증가를 받습니다(스테이지 4~11).",
+      "zh": "{C/Healer}和{C/Defender}队友获得+50%速度（第1～12阶段）。我方全体根据防御力增加伤害（第4～11阶段）。",
+      "fr": "Les alliés {C/Healer} et {C/Defender} gagnent +50% de Vitesse (stages 1-12). Tous vos héros infligent des dégâts accrus en fonction de la Défense (stages 4-11).",
+      "es": "{C/Healer} y los aliados de {C/Defender} obtienen +50% de Velocidad (etapas 1-12). Todos tus héroes infligen más daño según la Defensa (etapas 4-11)."
     },
     {
       "en": "Stage 12: Increases {C/Healer} and {C/Defender} Speed by 50%, makes their damage scale with Defense. All other classes deal 95% less damage.",

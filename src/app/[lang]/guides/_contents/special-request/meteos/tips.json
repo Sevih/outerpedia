@@ -1,12 +1,12 @@
 {
   "tactical": [
     {
-      "en": "Boss has a special gauge that triggers an AoE counter every 5 attack taken. Dual Attack and Skill Chain are recommended.",
-      "jp": "ボスは5回攻撃を受けるとAoE反撃を発動する特殊ゲージを持っています。連携とチェーンアタックが推奨されます。",
-      "kr": "보스는 5회 공격을 받으면 AoE 반격을 발동하는 특수 게이지를 가지고 있습니다. 협공과 체인 어택을 추천합니다.",
-      "zh": "首领拥有每受到5次攻击就触发AoE反击的特殊槽。推荐使用夹攻和连携技能。",
-      "fr": "Le Boss possède une jauge spéciale qui déclenche une contre-attaque AoE toutes les 5 attaques subies. Les Dual Attacks et Skill Chains sont recommandées.",
-      "es": "El jefe tiene un indicador especial que activa un contraataque AoE cada 5 ataques recibidos. Se recomienda Dual Attack y Skill Chain."
+      "en": "Boss has a special gauge that triggers an AoE counter every 5 attack taken (single-target at stages 1-6). Dual Attack and Skill Chain are recommended.",
+      "jp": "ボスは5回攻撃を受けるとAoE反撃（ステージ1～6は単体）を発動する特殊ゲージを持っています。連携とチェーンアタックが推奨されます。",
+      "kr": "보스는 5회 공격을 받으면 AoE 반격(스테이지 1~6은 단일 대상)을 발동하는 특수 게이지를 가지고 있습니다. 협공과 체인 어택을 추천합니다.",
+      "zh": "首领拥有每受到5次攻击就触发AoE反击（第1～6阶段为单体）的特殊槽。推荐使用夹攻和连携技能。",
+      "fr": "Le Boss possède une jauge spéciale qui déclenche une contre-attaque AoE toutes les 5 attaques subies (mono-cible aux stages 1-6). Les Dual Attacks et Skill Chains sont recommandées.",
+      "es": "El jefe tiene un indicador especial que activa un contraataque AoE cada 5 ataques recibidos (de un solo objetivo en las etapas 1-6). Se recomienda Dual Attack y Skill Chain."
     },
     {
       "en": "Boss does more damage if he has debuffs. Keep debuffs to 2-3 maximum for manageability.",
@@ -17,12 +17,12 @@
       "es": "El jefe hace más daño si tiene debuffs. Mantén los debuffs en un máximo de 2-3 para poder manejarlos."
     },
     {
-      "en": "Healers are useless as boss inflict permanent {D/BT_SEALED_RECEIVE_HEAL}.",
-      "jp": "ボスは永続的な{D/BT_SEALED_RECEIVE_HEAL}を付与するため、回復型は無力です。",
-      "kr": "보스가 영구적인 {D/BT_SEALED_RECEIVE_HEAL}를 부여하므로 회복형은 무력합니다.",
-      "zh": "首领施加永久{D/BT_SEALED_RECEIVE_HEAL}，使恢复型无效。",
-      "fr": "Les soigneurs sont inutiles car le Boss inflige un {D/BT_SEALED_RECEIVE_HEAL} permanent.",
-      "es": "Los sanadores son inútiles ya que el jefe inflige {D/BT_SEALED_RECEIVE_HEAL} permanente."
+      "en": "From stage 11, healers are useless as boss inflict permanent {D/BT_SEALED_RECEIVE_HEAL}.",
+      "jp": "ステージ11以降、ボスは永続的な{D/BT_SEALED_RECEIVE_HEAL}を付与するため、回復型は無力です。",
+      "kr": "스테이지 11부터는 보스가 영구적인 {D/BT_SEALED_RECEIVE_HEAL}를 부여하므로 회복형은 무력합니다.",
+      "zh": "从第11阶段起，首领施加永久{D/BT_SEALED_RECEIVE_HEAL}，使恢复型无效。",
+      "fr": "À partir du stage 11, les soigneurs sont inutiles car le Boss inflige un {D/BT_SEALED_RECEIVE_HEAL} permanent.",
+      "es": "Desde la etapa 11, los sanadores son inútiles ya que el jefe inflige {D/BT_SEALED_RECEIVE_HEAL} permanente."
     },
     {
       "en": "Boss applies {D/BT_SEALED} on DPS units on higher stages.",

@@ -9,20 +9,20 @@
       "es": "Inmune a {D/BT_SEALED}. Usa {D/BT_STEAL_BUFF}, {D/BT_REDISTRIBUTE_BUFF}, {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF} o {D/BT_REMOVE_BUFF} en su lugar."
     },
     {
-      "en": "If the boss has any buffs when taking its turn, it will {D/BT_STUN} your team and gain {B/BT_INVINCIBLE}.",
-      "jp": "ボスがバフを持った状態でターンを迎えると、チームに{D/BT_STUN}を付与し{B/BT_INVINCIBLE}を獲得します。",
-      "kr": "보스가 버프를 가진 상태에서 턴을 맞이하면 팀에 {D/BT_STUN}을 부여하고 {B/BT_INVINCIBLE}을 획득합니다.",
-      "zh": "首领带有增益时迎来回合，会对队伍施加{D/BT_STUN}并获得{B/BT_INVINCIBLE}。",
-      "fr": "Si le Boss a le moindre buff lorsqu'il joue son tour, il inflige {D/BT_STUN} à votre équipe et gagne {B/BT_INVINCIBLE}.",
-      "es": "Si el jefe tiene algún bono al tomar su turno, {D/BT_STUN} a tu equipo y obtiene {B/BT_INVINCIBLE}."
+      "en": "If the boss has any buffs at the end of its turn, it will {D/BT_STUN} your team and, from stage 11, gain {B/BT_INVINCIBLE}.",
+      "jp": "ボスがバフを持った状態でターンを終えると、チームに{D/BT_STUN}を付与し、ステージ11以降は{B/BT_INVINCIBLE}も獲得します。",
+      "kr": "보스가 버프를 가진 상태에서 턴을 마치면 팀에 {D/BT_STUN}을 부여하고, 스테이지 11부터는 {B/BT_INVINCIBLE}도 획득합니다.",
+      "zh": "首领在回合结束时带有增益，会对队伍施加{D/BT_STUN}，从第11阶段起还会获得{B/BT_INVINCIBLE}。",
+      "fr": "Si le Boss a le moindre buff à la fin de son tour, il inflige {D/BT_STUN} à votre équipe et, à partir du stage 11, gagne {B/BT_INVINCIBLE}.",
+      "es": "Si el jefe tiene algún bono al final de su turno, {D/BT_STUN} a tu equipo y, desde la etapa 11, obtiene {B/BT_INVINCIBLE}."
     },
     {
-      "en": "Use a fast unit to strip the boss's initial {B/BT_STAT|ST_SPEED} buff at the start of the fight.",
-      "jp": "戦闘開始時にボスの{B/BT_STAT|ST_SPEED}バフを素早いユニットで除去しましょう。",
-      "kr": "전투 시작 시 빠른 유닛으로 보스의 초기 {B/BT_STAT|ST_SPEED} 버프를 제거하세요.",
-      "zh": "战斗开始时用快速角色移除首领的初始{B/BT_STAT|ST_SPEED}增益。",
-      "fr": "Utilisez une unité rapide pour retirer le buff de {B/BT_STAT|ST_SPEED} initial du Boss au début du combat.",
-      "es": "Usa una unidad rápida para eliminar el bono inicial {B/BT_STAT|ST_SPEED} del jefe al comienzo del combate."
+      "en": "Use a fast unit to strip the boss's initial {B/BT_STAT|ST_SPEED} buff at the start of the fight (from stage 7).",
+      "jp": "戦闘開始時にボスの{B/BT_STAT|ST_SPEED}バフを素早いユニットで除去しましょう（ステージ7以降）。",
+      "kr": "전투 시작 시 빠른 유닛으로 보스의 초기 {B/BT_STAT|ST_SPEED} 버프를 제거하세요(스테이지 7부터).",
+      "zh": "战斗开始时用快速角色移除首领的初始{B/BT_STAT|ST_SPEED}增益（从第7阶段起）。",
+      "fr": "Utilisez une unité rapide pour retirer le buff de {B/BT_STAT|ST_SPEED} initial du Boss au début du combat (à partir du stage 7).",
+      "es": "Usa una unidad rápida para eliminar el bono inicial {B/BT_STAT|ST_SPEED} del jefe al comienzo del combate (desde la etapa 7)."
     },
     {
       "en": "{C/Healer} units can't be stunned until Stage 11.",
@@ -41,12 +41,12 @@
       "es": "Curar es opcional. Concéntrate en el control y en derribar al jefe rápidamente antes de que obtenga bonos."
     },
     {
-      "en": "Stage 12: Boss heals when these effects are triggered: {B/BT_REVENGE}, {B/BT_AGILE_RESPONSE}, and {B/BT_STAT|ST_COUNTER_RATE}.",
-      "jp": "ステージ12：{B/BT_REVENGE}、{B/BT_AGILE_RESPONSE}、{B/BT_STAT|ST_COUNTER_RATE}が発動するとボスが回復します。",
-      "kr": "스테이지 12: {B/BT_REVENGE}, {B/BT_AGILE_RESPONSE}, {B/BT_STAT|ST_COUNTER_RATE}이 발동되면 보스가 회복합니다.",
-      "zh": "第12阶段：当{B/BT_REVENGE}、{B/BT_AGILE_RESPONSE}和{B/BT_STAT|ST_COUNTER_RATE}被触发时，首领会回复。",
-      "fr": "Stage 12 : le Boss se soigne quand ces effets se déclenchent : {B/BT_REVENGE}, {B/BT_AGILE_RESPONSE} et {B/BT_STAT|ST_COUNTER_RATE}.",
-      "es": "Etapa 12: El jefe se cura cuando se activan estos efectos: {B/BT_REVENGE}, {B/BT_AGILE_RESPONSE} y {B/BT_STAT|ST_COUNTER_RATE}."
+      "en": "Stages 1-12: Boss heals when these effects are triggered: {B/BT_REVENGE}, {B/BT_AGILE_RESPONSE}, and {B/BT_STAT|ST_COUNTER_RATE}.",
+      "jp": "ステージ1～12：{B/BT_REVENGE}、{B/BT_AGILE_RESPONSE}、{B/BT_STAT|ST_COUNTER_RATE}が発動するとボスが回復します。",
+      "kr": "스테이지 1~12: {B/BT_REVENGE}, {B/BT_AGILE_RESPONSE}, {B/BT_STAT|ST_COUNTER_RATE}이 발동되면 보스가 회복합니다.",
+      "zh": "第1～12阶段：当{B/BT_REVENGE}、{B/BT_AGILE_RESPONSE}和{B/BT_STAT|ST_COUNTER_RATE}被触发时，首领会回复。",
+      "fr": "Stages 1-12 : le Boss se soigne quand ces effets se déclenchent : {B/BT_REVENGE}, {B/BT_AGILE_RESPONSE} et {B/BT_STAT|ST_COUNTER_RATE}.",
+      "es": "Etapas 1-12: El jefe se cura cuando se activan estos efectos: {B/BT_REVENGE}, {B/BT_AGILE_RESPONSE} y {B/BT_STAT|ST_COUNTER_RATE}."
     },
     {
       "en": "Stage 13: Boss negates {B/BT_REVENGE}, {B/BT_AGILE_RESPONSE}, and {B/BT_STAT|ST_COUNTER_RATE}.",

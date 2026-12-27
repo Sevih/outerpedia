@@ -106,7 +106,18 @@
       }
     },
     {
-      "characters": ["Demiurge Stella", "Iota", "Laplace", "Ryu Lion", "Heatwave Cop Delta"],
+      "characters": ["Heatwave Cop Delta"],
+      "reason": {
+        "en": "{D/BT_FIXED_DAMAGE} Companion.",
+        "jp": "{D/BT_FIXED_DAMAGE}汎用。",
+        "kr": "{D/BT_FIXED_DAMAGE} 컴패니언.",
+        "zh": "{D/BT_FIXED_DAMAGE}自由顺序。",
+        "fr": "Companion {D/BT_FIXED_DAMAGE}.",
+        "es": "{D/BT_FIXED_DAMAGE} Compañero."
+      }
+    },
+    {
+      "characters": ["Demiurge Stella", "Iota", "Laplace", "Ryu Lion"],
       "reason": {
         "en": "{D/BT_FIXED_DAMAGE} Finishers.",
         "jp": "{D/BT_FIXED_DAMAGE}トドメ。",
