@@ -1,12 +1,12 @@
 {
   "tactical": [
     {
-      "en": "Upon entering battle, you and the boss are instantly stacked with {D/BT_DOT_POISON}, {D/BT_DOT_BLEED}, and {D/BT_DOT_LIGHTNING} (stages 12-13).",
-      "jp": "戦闘開始時に自チームとボスの両方に{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}、{D/BT_DOT_LIGHTNING}（ステージ12～13）が即座に積まれます。",
-      "kr": "전투 시작 시 팀과 보스 모두에게 {D/BT_DOT_POISON}, {D/BT_DOT_BLEED}, {D/BT_DOT_LIGHTNING}(스테이지 12~13)이 즉시 중첩됩니다.",
-      "zh": "进入战斗时，你的队伍和首领都会立即叠加{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}和{D/BT_DOT_LIGHTNING}（第12～13阶段）。",
-      "fr": "Dès l'entrée en combat, vous et le Boss recevez instantanément des stacks d'{D/BT_DOT_POISON}, {D/BT_DOT_BLEED} et {D/BT_DOT_LIGHTNING} (stages 12-13).",
-      "es": "Al entrar en combate, tú y el jefe recibís instantáneamente {D/BT_DOT_POISON}, {D/BT_DOT_BLEED} y {D/BT_DOT_LIGHTNING} (etapas 12-13)."
+      "en": "Upon entering battle, you and the boss are instantly stacked with {D/BT_DOT_POISON} and {D/BT_DOT_BLEED}, plus {D/BT_DOT_LIGHTNING} at stages 12-13.",
+      "jp": "戦闘開始時に自チームとボスの両方に{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}（ステージ12～13では{D/BT_DOT_LIGHTNING}も）が即座に積まれます。",
+      "kr": "전투 시작 시 팀과 보스 모두에게 {D/BT_DOT_POISON}, {D/BT_DOT_BLEED}이 (스테이지 12~13에서는 {D/BT_DOT_LIGHTNING}도) 즉시 중첩됩니다.",
+      "zh": "进入战斗时，你的队伍和首领都会立即叠加{D/BT_DOT_POISON}和{D/BT_DOT_BLEED}（第12～13阶段还有{D/BT_DOT_LIGHTNING}）。",
+      "fr": "Dès l'entrée en combat, vous et le Boss recevez instantanément des stacks d'{D/BT_DOT_POISON} et {D/BT_DOT_BLEED}, plus {D/BT_DOT_LIGHTNING} aux stages 12-13.",
+      "es": "Al entrar en combate, tú y el jefe recibís instantáneamente {D/BT_DOT_POISON} y {D/BT_DOT_BLEED}, además de {D/BT_DOT_LIGHTNING} en las etapas 12-13."
     },
     {
       "en": "These DoTs will kill you very quickly if not cleansed immediately.",

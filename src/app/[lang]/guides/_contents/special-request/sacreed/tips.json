@@ -9,12 +9,12 @@
       "es": "Inmune a {D/BT_SEALED}. Usa {D/BT_STEAL_BUFF}, {D/BT_REDISTRIBUTE_BUFF}, {D/BT_STATBUFF_CONVERT_TO_STATDEBUFF} o {D/BT_REMOVE_BUFF} en su lugar."
     },
     {
-      "en": "If the boss has any buffs at the end of its turn, it will {D/BT_STUN} your team and, from stage 11, gain {B/BT_INVINCIBLE}.",
-      "jp": "ボスがバフを持った状態でターンを終えると、チームに{D/BT_STUN}を付与し、ステージ11以降は{B/BT_INVINCIBLE}も獲得します。",
-      "kr": "보스가 버프를 가진 상태에서 턴을 마치면 팀에 {D/BT_STUN}을 부여하고, 스테이지 11부터는 {B/BT_INVINCIBLE}도 획득합니다.",
-      "zh": "首领在回合结束时带有增益，会对队伍施加{D/BT_STUN}，从第11阶段起还会获得{B/BT_INVINCIBLE}。",
-      "fr": "Si le Boss a le moindre buff à la fin de son tour, il inflige {D/BT_STUN} à votre équipe et, à partir du stage 11, gagne {B/BT_INVINCIBLE}.",
-      "es": "Si el jefe tiene algún bono al final de su turno, {D/BT_STUN} a tu equipo y, desde la etapa 11, obtiene {B/BT_INVINCIBLE}."
+      "en": "If the boss has any buffs at the end of its turn, it will {D/BT_STUN} your team (50% chance at stages 1-7) and, from stage 11, gain {B/BT_INVINCIBLE}.",
+      "jp": "ボスがバフを持った状態でターンを終えると、チームに{D/BT_STUN}を付与し（ステージ1～7は50%の確率）、ステージ11以降は{B/BT_INVINCIBLE}も獲得します。",
+      "kr": "보스가 버프를 가진 상태에서 턴을 마치면 팀에 {D/BT_STUN}을 부여하고(스테이지 1~7은 50% 확률), 스테이지 11부터는 {B/BT_INVINCIBLE}도 획득합니다.",
+      "zh": "首领在回合结束时带有增益，会对队伍施加{D/BT_STUN}（第1～7阶段为50%几率），从第11阶段起还会获得{B/BT_INVINCIBLE}。",
+      "fr": "Si le Boss a le moindre buff à la fin de son tour, il inflige {D/BT_STUN} à votre équipe (50% de chance aux stages 1-7) et, à partir du stage 11, gagne {B/BT_INVINCIBLE}.",
+      "es": "Si el jefe tiene algún bono al final de su turno, {D/BT_STUN} a tu equipo (50% de probabilidad en las etapas 1-7) y, desde la etapa 11, obtiene {B/BT_INVINCIBLE}."
     },
     {
       "en": "Use a fast unit to strip the boss's initial {B/BT_STAT|ST_SPEED} buff at the start of the fight (from stage 7).",
