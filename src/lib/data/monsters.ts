@@ -95,7 +95,7 @@ export interface MonsterArchiveChoice {
  */
 export function monsterArchives(id: string): MonsterArchiveChoice[] {
   if (isPinned(id)) return [];
-  const dir = resolve(process.cwd(), 'data/generated/monster-archive');
+  const dir = resolve(/* turbopackIgnore: true */ process.cwd(), 'data/generated/monster-archive');
   if (!existsSync(dir)) return [];
   const out: MonsterArchiveChoice[] = [];
   for (const file of readdirSync(dir)) {

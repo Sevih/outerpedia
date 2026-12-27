@@ -54,7 +54,7 @@ const cache = new Map<string, Entry>();
  * de `src/lib/data` passent par ici — avant, sept `try { parse } catch { {} }`.
  */
 export function loadCuratedJson<T>(rel: string, fallback: T): T {
-  const abs = resolve(process.cwd(), 'data', rel);
+  const abs = resolve(/* turbopackIgnore: true */ process.cwd(), 'data', rel);
   let st: { mtimeMs: number; size: number };
   try {
     st = statSync(abs);
@@ -87,12 +87,16 @@ export function loadDataJson<T>(rel: string): T {
   const now = Date.now();
   const hit = cache.get(rel);
   if (hit && now - hit.checkedAt < STAT_TTL_MS) return hit.data as T;
-  const { mtimeMs } = statSync(resolve(process.cwd(), 'data', rel));
+  const { mtimeMs } = statSync(resolve(/* turbopackIgnore: true */ process.cwd(), 'data', rel));
   if (hit && hit.mtimeMs === mtimeMs) {
     hit.checkedAt = now;
     return hit.data as T;
   }
-  const data = frozen(JSON.parse(readFileSync(resolve(process.cwd(), 'data', rel), 'utf8')) as T);
+  const data = frozen(
+    JSON.parse(
+      readFileSync(resolve(/* turbopackIgnore: true */ process.cwd(), 'data', rel), 'utf8'),
+    ) as T,
+  );
   cache.set(rel, { mtimeMs, checkedAt: now, data });
   return data;
 }

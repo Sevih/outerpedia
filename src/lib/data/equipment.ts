@@ -111,7 +111,10 @@ export function gearById(id: string): GearIdentity | undefined {
   );
 }
 
-const CURATED_PATH = resolve(process.cwd(), 'data/curated/equipment.json');
+const CURATED_PATH = resolve(
+  /* turbopackIgnore: true */ process.cwd(),
+  'data/curated/equipment.json',
+);
 const EMPTY: EquipmentCurated = { weapons: {}, amulets: {}, talismans: {}, sets: {}, ee: {} };
 
 /** Éditorial curé complet (fichier absent = vide ; JSON cassé → lève). */
