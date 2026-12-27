@@ -198,6 +198,24 @@ function convertToMp3(ffmpeg: string, input: string, out: string): void {
   });
 }
 
+/** Pistes prévues que la dernière passe n'a pas refaites (empreinte absente ou vieille). PUR. */
+export function staleTracks(tracks: readonly Track[], done: Record<string, string>): string[] {
+  return tracks.filter((t) => done[`${t.name}.mp3`] !== trackSource(t)).map((t) => t.name);
+}
+
+/** Ligne du bilan de fin de chaîne, `undefined` si toutes les pistes sont à jour. */
+export function audioRecap(): string | undefined {
+  // Pas de passe audio sur ce poste : rien à rappeler.
+  const done = readCuratedJson<Record<string, string>>(BGM_SOURCES);
+  if (!done || !existsSync(BUNDLES)) return undefined;
+  const stale = staleTracks(planTracks(readManifest()), done);
+  if (!stale.length) return undefined;
+  return (
+    `${stale.length} musique(s) pas refaite(s), l'ancienne version reste ou manque : ${stale.join(', ')}. ` +
+    'Pour réessayer : pnpm datagen:extract-audio.'
+  );
+}
+
 /**
  * L'OST — appelable seule ou depuis l'ombrelle `extract`. Ne refait que les pistes
  * dont la source a bougé, ou toutes avec `force`.

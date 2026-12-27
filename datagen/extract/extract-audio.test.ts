@@ -1,7 +1,7 @@
 /** Pistes de l'OST lues du manifeste, et empreinte de leur source. */
 import { describe, expect, it } from 'vitest';
 import type { BundleInfo } from '../lib/bundle-manifest';
-import { planTracks, trackSource } from './extract-audio';
+import { planTracks, staleTracks, trackSource, type Track } from './extract-audio';
 
 const bundle = (path: string, filename: string, fileSize = 10): BundleInfo => ({
   name: path.toLowerCase(),
@@ -26,6 +26,15 @@ describe('planTracks', () => {
       ['Boss_Season_01_intro', ['seule']],
       ['Lobby_01', ['intro', 'loop']],
     ]);
+  });
+});
+
+describe('staleTracks', () => {
+  it('nomme les pistes sans empreinte ou à l’empreinte ancienne', () => {
+    const track = (name: string): Track => ({ ...planTracks(INFOS)[0], name });
+    const [a, b, c] = ['a', 'b', 'c'].map(track);
+    const done = { 'a.mp3': trackSource(a), 'b.mp3': 'vieille' };
+    expect(staleTracks([a, b, c], done)).toEqual(['b', 'c']);
   });
 });
 

@@ -42,6 +42,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { portraitFxRecap } from './assets/portrait-fx-report';
+import { audioRecap } from './extract/extract-audio';
 import { walkFiles } from './lib/fs';
 import { isMain } from './lib/is-main';
 import { ANDROID_GAMEDATA_ROOT, gamedata, gamedataRoot } from './lib/paths';
@@ -906,6 +907,8 @@ export async function refresh(opts: RefreshOptions = {}): Promise<void> {
       `\n◆ Portraits animés — à lire (rien n'est bloqué, cf. /dev/AnimatedPortrait) :\n` +
         fxLines.map((l) => `   ${l}`).join('\n'),
     );
+  const audioLine = audioRecap();
+  if (audioLine) console.log(`\n⚠ ${audioLine}`);
 }
 
 /** `--source steam` ou `--source=steam` dans argv, sinon undefined. PUR. */
