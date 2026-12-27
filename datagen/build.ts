@@ -18,6 +18,7 @@
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { writeFileSync } from 'node:fs';
+import { isMain } from './lib/is-main';
 import { pruneProposal } from './lib/proposal';
 import { formatJson } from './lib/json';
 import type {
@@ -102,7 +103,7 @@ async function writeJson(relPath: string, data: unknown): Promise<void> {
   console.log(`  ${relPath.padEnd(28)} ${(text.length / 1024).toFixed(0).padStart(6)} Ko`);
 }
 
-async function main(): Promise<void> {
+export async function buildProposal(): Promise<void> {
   mkdirSync(resolve(OUT, 'equipment'), { recursive: true });
   console.log(
     'datagen:build → data/extracted/ (proposition — `pnpm datagen:promote` pour valider)',
@@ -381,7 +382,9 @@ async function main(): Promise<void> {
   );
 }
 
-main().catch((e) => {
-  console.error(`\n\x1b[31mErreur : ${e?.message ?? e}\x1b[0m`);
-  process.exit(1);
-});
+if (isMain(import.meta.url)) {
+  buildProposal().catch((e) => {
+    console.error(`\n\x1b[31mErreur : ${e?.message ?? e}\x1b[0m`);
+    process.exit(1);
+  });
+}

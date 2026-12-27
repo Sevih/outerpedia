@@ -29,6 +29,7 @@
     "datagen:extract-cs": "tsx datagen/extract/extract-cs.ts",
     "datagen:convert": "tsx datagen/templates/convert.ts",
     "datagen:build": "tsx datagen/build.ts",
+    "datagen:columns": "tsx datagen/columns.ts",
     "datagen:patch": "tsx datagen/refresh.ts",
     "datagen:patch-android": "tsx datagen/refresh.ts --source android",
     "datagen:regen": "pnpm datagen:build && pnpm datagen:promote --apply",

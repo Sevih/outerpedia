@@ -132,9 +132,17 @@ export function fileStamp(path: string, ttlMs = 2000): string {
   return stamp;
 }
 
+let readSpy: ((name: string, table: ParsedTable) => Row[]) | undefined;
+
+/** Fait passer chaque `loadTable` par `spy` (relevé des colonnes lues, `datagen/columns.ts`). */
+export function spyTableReads(spy: typeof readSpy): void {
+  readSpy = spy;
+}
+
 /** Charge les lignes d'une table parsée (`CharacterTemplet`, `TextSystem`, …), avec cache. */
 export function loadTable(name: string): Row[] {
-  return load(name).rows;
+  const table = load(name);
+  return readSpy ? readSpy(name, table) : table.rows;
 }
 
 /** Schéma COMPLET d'une table (toutes les colonnes, même celles toujours vides). */

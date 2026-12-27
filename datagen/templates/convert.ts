@@ -9,18 +9,23 @@
  * de run ; s'il y en a au moins une, le process sort en code 1 (une table
  * illisible rendrait la génération aval incomplète en silence).
  *
+ * Même sortie en échec quand une colonne que nos générateurs LISENT a disparu d'un
+ * en-tête (renommage du jeu : elle vaudrait 0 partout, sans un message), cf.
+ * `lib/read-columns.ts`. Les autres changements d'en-tête sont seulement affichés.
+ *
  * Usage : pnpm datagen:convert
  */
 import { mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { isMain } from '../lib/is-main';
+import { columnIssues, headerOf, loadReadColumns } from '../lib/read-columns';
 import { parseBytes } from './bytes-parser';
 import { gamedata } from '../lib/paths';
 
 const IN = gamedata('extracted/bytes');
 const OUT = gamedata('parsed');
 
-function main(): void {
+export function convert(): void {
   mkdirSync(OUT, { recursive: true });
   const files = readdirSync(IN).filter((f) => f.endsWith('.bytes'));
 
@@ -37,6 +42,10 @@ function main(): void {
 
   let ok = 0;
   const errors: string[] = [];
+  const list = loadReadColumns();
+  const issues = Object.keys(list.columns)
+    .filter((t) => !live.has(t))
+    .map((t) => `${t} : table lue absente de l'extraction`);
   for (const file of files) {
     try {
       const name = basename(file, '.bytes');
@@ -44,7 +53,16 @@ function main(): void {
       // Les lignes restent creuses (champs vides omis) ; `columns` donne le schéma complet
       // → ne JAMAIS déduire les colonnes depuis row[0].
       const parsed = parseBytes(readFileSync(join(IN, file)));
-      writeFileSync(join(OUT, `${name}.json`), JSON.stringify(parsed, null, 2));
+      const out = join(OUT, `${name}.json`);
+      const before = headerOf(out) ?? parsed.columns;
+      const added = parsed.columns.filter((c) => !before.includes(c));
+      const removed = before.filter((c) => !parsed.columns.includes(c));
+      writeFileSync(out, JSON.stringify(parsed, null, 2));
+      if (added.length || removed.length)
+        console.log(
+          `ℹ ${name}, en-tête changé : ${[...removed.map((c) => `-${c}`), ...added.map((c) => `+${c}`)].join(', ')}`,
+        );
+      for (const i of columnIssues(list, name, parsed)) issues.push(`${name} : ${i}`);
       ok += 1;
     } catch (e) {
       errors.push(`${file} : ${(e as Error).message}`);
@@ -64,8 +82,17 @@ function main(): void {
     // prochain run, comme pour tout step planté.
     process.exitCode = 1;
   }
+  if (issues.length) {
+    console.log(`❌ Colonnes que nos générateurs lisent (${issues.length}) :`);
+    for (const i of issues) console.log(`  ${i}`);
+    console.log(
+      '  → adapter le code qui les lit (un renommage se voit dans les en-têtes changés ci-dessus),\n' +
+        '    puis `pnpm datagen:columns` pour refaire la liste, et relancer.',
+    );
+    process.exitCode = 1;
+  }
 }
 
 // Exécution directe seulement (`pnpm datagen:convert`) — un import ne doit pas
 // déclencher une conversion (ni la purge des fantômes).
-if (isMain(import.meta.url)) main();
+if (isMain(import.meta.url)) convert();
