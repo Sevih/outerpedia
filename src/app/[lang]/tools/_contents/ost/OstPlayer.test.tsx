@@ -174,3 +174,41 @@ describe('OstPlayer — sélection pour le zip', () => {
     expect(host.textContent).toContain('2 tracks · 3.5 MB');
   });
 });
+
+describe('OstPlayer — clavier et lecture aléatoire', () => {
+  const press = (init: KeyboardEventInit) => {
+    const e = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init });
+    act(() => void window.dispatchEvent(e));
+    return e;
+  };
+
+  it('Alt+flèche reste au navigateur, la flèche seule recule la piste', () => {
+    render();
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    click(
+      [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Battle - Normal'))!,
+    );
+    const audio = host.querySelector('audio')!;
+    Object.defineProperty(audio, 'duration', { configurable: true, value: 100 });
+    act(() => void audio.dispatchEvent(new Event('durationchange')));
+    expect(press({ code: 'ArrowLeft', altKey: true }).defaultPrevented).toBe(false);
+    expect(press({ code: 'ArrowLeft' }).defaultPrevented).toBe(true);
+  });
+
+  it('lecture aléatoire : « Précédent », fin de piste, puis « Suivant » ne relance pas la piste', () => {
+    render();
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const audio = host.querySelector('audio')!;
+    click(
+      [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Battle - Normal'))!,
+    );
+    click(host.querySelector<HTMLElement>(`button[title="${STRINGS.shuffle}"]`)!);
+    press({ code: 'KeyN' });
+    press({ code: 'KeyP' });
+    act(() => void audio.dispatchEvent(new Event('ended')));
+    const playing = audio.src;
+    press({ code: 'KeyN' });
+    expect(audio.src).not.toBe(playing);
+  });
+});

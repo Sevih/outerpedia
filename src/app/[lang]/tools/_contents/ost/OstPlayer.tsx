@@ -246,7 +246,8 @@ export function OstPlayer({
         const pool = tracks.map((_, i) => i).filter((i) => i !== currentTrackIndex);
         if (pool.length > 0) {
           const next = pool[Math.floor(Math.random() * pool.length)];
-          setPlayHistory((prev) => [...prev, next]);
+          // Après « Précédent », la suite d'avant est abandonnée, comme au choix d'une piste.
+          setPlayHistory((prev) => [...prev.slice(0, historyIndex + 1), next]);
           setHistoryIndex((prev) => prev + 1);
           switchTrack(next);
         }
@@ -287,7 +288,7 @@ export function OstPlayer({
       el.removeEventListener('canplay', onCanPlay);
       el.removeEventListener('error', onError);
     };
-  }, [currentTrackIndex, shuffle, repeat, switchTrack, tracks, strings.loadError]);
+  }, [currentTrackIndex, shuffle, repeat, historyIndex, switchTrack, tracks, strings.loadError]);
 
   useEffect(() => {
     const el = audioRef.current;
@@ -359,6 +360,8 @@ export function OstPlayer({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Raccourci du navigateur (Alt+← = page précédente).
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       // Un CONTRÔLE focalisé garde ses touches : Espace sur « shuffle » doit
       // activer le bouton, pas lancer la lecture.
       if (
