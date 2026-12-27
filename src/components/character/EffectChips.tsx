@@ -127,24 +127,15 @@ export function TintedIcon({
   isDebuff: boolean;
   className?: string;
 }) {
-  const mask: React.CSSProperties = {
-    maskImage: `url(${src})`,
-    maskMode: 'luminance',
-    maskSize: 'contain',
-    maskRepeat: 'no-repeat',
-    maskPosition: 'center',
-    WebkitMaskImage: `url(${src})`,
-    WebkitMaskSize: 'contain',
-    WebkitMaskRepeat: 'no-repeat',
-    WebkitMaskPosition: 'center',
-  };
   return (
-    <span className={`relative inline-block shrink-0 ${className}`}>
+    <span
+      className={`relative inline-block shrink-0 ${className}`}
+      style={{ '--tint-mask': `url(${src})` } as React.CSSProperties}
+    >
       {[0, 1, 2].map((i) => (
         <span
           key={i}
-          className={`absolute inset-0 ${isDebuff ? 'bg-debuff-tint' : 'bg-buff-tint'}`}
-          style={mask}
+          className={`tint-mask absolute inset-0 ${isDebuff ? 'bg-debuff-tint' : 'bg-buff-tint'}`}
         />
       ))}
     </span>

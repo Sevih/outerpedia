@@ -10,7 +10,7 @@
  * ELEMENT_TOKENS / CLASS_TOKENS, écrites en dur, quatre langues). Ici la table se
  * DÉDUIT du glossaire extrait (`glossaries.elements` / `.classes`) : ce sont déjà
  * les noms localisés, sortis du jeu. Un élément ajouté, une langue ajoutée —
- * ça suit tout seul, sans qu'on touche à ce fichier.
+ * recopier les deux tables dans `token-names.json`, un test le réclame.
  *
  * Cohérence de langue : les tokens sont résolus par `lRec`, EXACTEMENT comme le
  * texte dans lequel on les cherche. Si le jeu ne fournit pas la langue (le
@@ -24,9 +24,11 @@
  */
 import type { Lang } from '@/lib/i18n/config';
 import { lRec } from '@/lib/i18n/localize';
-import { getGlossaries } from '@/lib/data/glossaries';
+import tokenNames from './token-names.json';
 
-const G = getGlossaries();
+// Copie des seuls noms utiles : ce module part au navigateur, le glossaire entier
+// pèse 370 Ko. `game-tokens.test.ts` refuse une copie qui s'écarte du glossaire.
+const G: Record<'elements' | 'classes', Record<string, Record<string, string>>> = tokenNames;
 
 export type GameTokenKind = 'element' | 'class';
 

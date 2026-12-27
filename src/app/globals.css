@@ -816,3 +816,10 @@ body::before {
     visibility: visible;
   }
 }
+
+/* Icône d'effet teintée : l'image (`--tint-mask`, posée par `TintedIcon`) masque
+   un aplat de couleur. Règle commune, pour ne pas la répéter sur chaque icône. */
+.tint-mask {
+  mask: var(--tint-mask) center / contain no-repeat;
+  mask-mode: luminance;
+}

@@ -1,0 +1,86 @@
+{
+  "elements": {
+    "earth": {
+      "en": "Earth",
+      "jp": "地属性",
+      "kr": "지속성",
+      "zh": "土属性",
+      "fr": "Terre",
+      "es": "Tierra"
+    },
+    "fire": {
+      "en": "Fire",
+      "jp": "火属性",
+      "kr": "화속성",
+      "zh": "火属性",
+      "fr": "Feu",
+      "es": "Fuego"
+    },
+    "dark": {
+      "en": "Dark",
+      "jp": "闇属性",
+      "kr": "암속성",
+      "zh": "暗属性",
+      "fr": "Ténè.",
+      "es": "Oscuro"
+    },
+    "water": {
+      "en": "Water",
+      "jp": "水属性",
+      "kr": "수속성",
+      "zh": "水属性",
+      "fr": "Eau",
+      "es": "Agua"
+    },
+    "light": {
+      "en": "Light",
+      "jp": "光属性",
+      "kr": "명속성",
+      "zh": "光属性",
+      "fr": "Lumière",
+      "es": "Luz"
+    }
+  },
+  "classes": {
+    "defender": {
+      "en": "Defender",
+      "jp": "防御型",
+      "kr": "방어형",
+      "zh": "防御型",
+      "fr": "Défenseur",
+      "es": "Defensor"
+    },
+    "healer": {
+      "en": "Healer",
+      "jp": "回復型",
+      "kr": "회복형",
+      "zh": "恢复型",
+      "fr": "Guéri.",
+      "es": "San."
+    },
+    "mage": {
+      "en": "Mage",
+      "jp": "魔法型",
+      "kr": "마법형",
+      "zh": "魔法型",
+      "fr": "Mage",
+      "es": "Mago"
+    },
+    "ranger": {
+      "en": "Ranger",
+      "jp": "スピード型",
+      "kr": "속도형",
+      "zh": "速度型",
+      "fr": "Ranger",
+      "es": "Ranger"
+    },
+    "striker": {
+      "en": "Striker",
+      "jp": "攻撃型",
+      "kr": "공격형",
+      "zh": "攻击型",
+      "fr": "Attaquant",
+      "es": "Atacante"
+    }
+  }
+}

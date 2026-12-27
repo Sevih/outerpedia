@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { getGlossaries } from '@/lib/data/glossaries';
+import tokenNames from '@/lib/token-names.json';
 import { splitGameTokens, type GameToken } from '@/lib/game-tokens';
 
 const G = getGlossaries();
 const tokens = (parts: (string | GameToken)[]) =>
   parts.filter((p): p is GameToken => typeof p !== 'string');
+
+it('token-names.json suit le glossaire du jeu', () => {
+  expect(tokenNames).toEqual({ elements: G.elements, classes: G.classes });
+});
 
 describe('splitGameTokens — reconnaissance des mentions d’élément/classe', () => {
   it('reconnaît un nom d’élément et porte son slug + sa nature', () => {
