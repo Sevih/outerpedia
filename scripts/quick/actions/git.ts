@@ -6,6 +6,7 @@ import { readCuratedJson } from '@datagen/lib/json';
 import { whenUnlocked } from '../../git-retry';
 import type { ComicsDeps } from './comics';
 import { type Outcome, type Report, journal, pushAssets } from './common';
+import { textWarning } from './text-warning';
 
 // ---------------------------------------------------------------- git --------
 
@@ -73,7 +74,8 @@ export function gitState(cwd?: string): GitState {
  * embarquerait le travail en cours d'à côté — cf. CONVENTIONS.md), et ne pousse
  * JAMAIS : un enregistrement est un commit local, qui se défait, et « Pousser »
  * (`pushMain`) envoie d'un coup ceux qui attendent. La dernière ligne du
- * journal en donne le compte.
+ * journal en donne le compte, suivie d'un avertissement si un texte enregistré
+ * sera refusé par les tests (`textWarning`).
  *
  * Le commit ne porte QUE ces chemins : `git commit -- <chemins>` prend leur
  * contenu dans l'arbre de travail et laisse le reste de l'index tel quel. Un
@@ -127,6 +129,8 @@ export function commitPaths(
       ? `committé — la branche ${branch} n’a pas d’amont : rien à pousser d’ici.`
       : `committé — ${commits(ahead)} à pousser (bouton « Pousser »).`,
   );
+  // En dernier : le journal replié ne montre que cette ligne.
+  for (const line of textWarning(paths, cwd)) j.done(line);
   return { ok: true, log: j.lines };
 }
 
