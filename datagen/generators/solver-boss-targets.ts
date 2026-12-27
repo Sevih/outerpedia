@@ -52,6 +52,8 @@
  *     même aux rangs servis (le build jette sinon). Absent = aucun ;
  *   - `immune` (ajout du 20/12/2026) : types d'effets auxquels le boss est immunisé
  *     (`buffImmune`), pour `ownDebuffs` de `characters.json`. Absent = aucun ;
+ *   - `statImmune` (ajout du 27/12/2026) : stats que rien ne baisse chez le boss
+ *     (`statBuffImmune`), `ST_DEF` = aucune baisse de DEF ne tient. Absent = aucune ;
  *   - taux de dégâts = 1000 ‰ + bonus du héros + `dmg` − `dmgRed`, jamais sous 300 ‰ :
  *     sans ce plancher la somme serait négative (`dmgRed` vaut 2500 ou 3500) ;
  *   - `passives` : ce qui change les dégâts que les héros infligent. Sans aucune
@@ -171,6 +173,7 @@ export interface BossTarget {
   enemies: number;
   buffs?: number;
   immune?: string[];
+  statImmune?: string[];
   tiers: Record<string, BossTargetTier>;
   passives: BossTargetPassive[];
   uncounted?: BossTargetUncounted[];
@@ -718,8 +721,13 @@ export function buildBossTargets(
       console.warn(`⚠ boss-targets : boss ${id}, passif absent du fichier : ${what}`);
     return { passives, ...(uncounted.length ? { uncounted } : {}) };
   };
-  const immuneOf = (id: string): Pick<BossTarget, 'immune'> =>
-    targets.targets[id].buffImmune?.length ? { immune: [...targets.targets[id].buffImmune!] } : {};
+  const immuneOf = (id: string): Pick<BossTarget, 'immune' | 'statImmune'> => {
+    const { buffImmune, statBuffImmune } = targets.targets[id];
+    return {
+      ...(buffImmune?.length ? { immune: [...buffImmune] } : {}),
+      ...(statBuffImmune?.length ? { statImmune: [...statBuffImmune] } : {}),
+    };
+  };
 
   const exBuffs: BossTargetsFile['modes']['dimensional-singularity']['exBuffs'] = {};
   for (const [id, x] of Object.entries(singularity.exBuffs ?? {})) {

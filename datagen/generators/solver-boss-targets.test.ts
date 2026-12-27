@@ -361,6 +361,10 @@ const committed = existsSync(path)
   ? (JSON.parse(readFileSync(path, 'utf8')) as BossTargetsFile)
   : undefined;
 const served = committed?.modes['chaos-rift'] !== undefined;
+/** … et `statImmune` (27/12/2026), que tout World Boss a ? */
+const statServed = Object.values(committed?.modes['world-boss']?.bosses ?? {}).some(
+  (b) => b.statImmune,
+);
 
 /** Lignes de buff des skills d'un héros, d'un type de skill au besoin. */
 const rowsOf = (id: string, skillType?: string) =>
@@ -529,6 +533,39 @@ describe.skipIf(!served && !tables)(
       expect(() => riftEffectOf('1', row)).toThrow(/non prévu/);
       expect(() => riftEffectOf('1', undefined)).toThrow(/non prévu/);
     });
+
+    it.skipIf(!statServed && !tables)(
+      'immunités : celles du monstre, effets et baisses de stat, dans les quatre modes',
+      () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        const { modes } = statServed
+          ? committed!
+          : buildBossTargets(buildSingularity(), buildChaosRift());
+        warn.mockRestore();
+        const check = (boss: BossTarget, monster: string): void => {
+          const { buffImmune, statBuffImmune } = data.targets!.targets[monster];
+          expect({ immune: boss.immune, statImmune: boss.statImmune }, monster).toEqual({
+            immune: buffImmune,
+            statImmune: statBuffImmune,
+          });
+        };
+        for (const [id, b] of Object.entries(modes['world-boss'].bosses)) {
+          check(b, id);
+          expect(b.statImmune, id).toContain('ST_DEF');
+        }
+        for (const [id, b] of Object.entries(modes['dimensional-singularity'].bosses)) check(b, id);
+        for (const [, d, monster] of fights(/^guild_raid_/))
+          check(modes['guild-raid'].bosses[raidKey(d)], monster);
+        const rift = fights(/^chaos_rift/).filter(([k]) => modes['chaos-rift'].bosses[k]);
+        expect(rift.length).toBe(Object.keys(modes['chaos-rift'].bosses).length);
+        for (const [dungeon, , monster] of rift)
+          check(modes['chaos-rift'].bosses[dungeon], monster);
+        // Dans un même raid, un sous-boss l'a et le boss principal non.
+        expect(modes['guild-raid'].bosses.SEASON2_SUB1.statImmune).toContain('ST_DEF');
+        expect(modes['guild-raid'].bosses.SEASON2_MAIN.statImmune).toBeUndefined();
+      },
+      120_000,
+    );
 
     it('non compté : dit pour Drakhan et Dahlia, nulle part ailleurs', () => {
       const said = Object.values(file.modes).flatMap((m) =>
