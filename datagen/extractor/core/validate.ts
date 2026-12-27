@@ -26,6 +26,22 @@ export interface Issue {
   message: string;
 }
 
+/**
+ * Message pour l'humain qui lance le patch : ce qui est inconnu, et quoi faire.
+ * `undefined` = rien à signaler.
+ */
+export function issuesMessage(what: string, issues: readonly Issue[]): string | undefined {
+  if (!issues.length) return undefined;
+  const shown = issues.slice(0, 10).map((i) => `   - ${i.path} : ${i.message}`);
+  if (issues.length > 10) shown.push(`   … et ${issues.length - 10} autre(s)`);
+  return (
+    `${what} : ${issues.length} valeur(s) que le site ne connaît pas encore.\n${shown.join('\n')}\n` +
+    '   Le jeu a sans doute ajouté une catégorie. Les données en ligne ne bougent pas.\n' +
+    '   À faire : ne rien promouvoir ni intégrer, et envoyer ces lignes au chantier datagen, qui ajoute\n' +
+    '   la valeur dans datagen/extractor/specs/. Relancer ensuite « Patch ».'
+  );
+}
+
 /** Valide `value` contre `schema`. Renvoie les écarts (vide = conforme). */
 export function validate(value: unknown, schema: Schema, path = '$'): Issue[] {
   // Champ absent : OK si optionnel, sinon écart unique.

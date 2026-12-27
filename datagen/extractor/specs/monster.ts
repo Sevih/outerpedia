@@ -46,7 +46,7 @@ import {
 } from '../../generators/encounters';
 import { runSpec } from '../core/runner';
 import type { ExtractorSpec } from '../core/spec';
-import type { Schema } from '../core/validate';
+import type { Issue, Schema } from '../core/validate';
 import { extractStats, statRangeSchema, type StatRange } from './character';
 
 /** Un palier d'enrage : seuil (sens donné par `trigger`) + durée en tours. */
@@ -423,10 +423,16 @@ export const monsterSpec: ExtractorSpec<Monster, MonsterAux> = {
 export interface MonsterData {
   monsters: Record<string, Monster>;
   glossaries: MonsterGlossaries;
+  /** Écarts au contrat (valeur du jeu inconnue du site…). Vide = conforme. */
+  issues: Issue[];
 }
 
 /** Compat orchestrateur : exécute la spec et assemble la `MonsterData`. */
 export function buildMonsters(): MonsterData {
   const r = runSpec(monsterSpec);
-  return { monsters: r.items, glossaries: r.extra as unknown as MonsterGlossaries };
+  return {
+    monsters: r.items,
+    glossaries: r.extra as unknown as MonsterGlossaries,
+    issues: r.issues,
+  };
 }

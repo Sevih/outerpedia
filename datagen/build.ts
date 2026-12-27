@@ -71,6 +71,7 @@ import { buildEtherRankings } from './generators/ether-rankings';
 import { buildGearIcons, buildShopPriorities } from './generators/shop-priorities';
 import { buildTimegateResources } from './generators/timegate-resources';
 import { buildHeroGrowth } from './generators/hero-growth';
+import { issuesMessage } from './extractor/core/validate';
 import { buildChaosModule, buildChaosReactor } from './generators/chaos-equipment';
 import { buildSingularityOptions } from './generators/singularity-options';
 import { buildAstralPrisms } from './generators/astral-prisms';
@@ -114,6 +115,13 @@ export async function buildProposal(): Promise<void> {
   const encounters = buildEncounters();
   const characters = buildCharacters();
   const monsters = buildMonsters();
+  // Une valeur hors contrat arrête la proposition : publiée, elle donnerait une
+  // fiche que le site ne sait pas rendre.
+  const unknownValues = [
+    issuesMessage('Personnages', characters.issues),
+    issuesMessage('Monstres', monsters.issues),
+  ].filter((m) => m !== undefined);
+  if (unknownValues.length) throw new Error(unknownValues.join('\n'));
   const transcend = buildTranscend();
   const { skills } = buildSkills();
   const { skills: monsterSkills } = buildMonsterSkills();

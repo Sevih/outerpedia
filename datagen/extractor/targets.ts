@@ -16,6 +16,7 @@ import { buildItemCatalog } from '../generators/item-catalog';
 import { buildMonsterSkills } from '../generators/monster-skills';
 import { buildEffectGlossary } from '../lib/effects';
 import { fileStamp, tablesStamp } from '../lib/tables';
+import { issuesMessage, type Issue } from './core/validate';
 
 export interface GeneratedTarget {
   /** Identifiant CLI/route : `character`, `weapon`… */
@@ -93,18 +94,29 @@ function itemCatalog(): Record<string, unknown> {
  * à l'empreinte, contrairement à `itemCatalog`. Le résultat est traité en LECTURE
  * SEULE par la revue, comme les caches equipment/item existants.
  */
+/** La revue montre et n'arrête rien ; c'est `datagen:build` qui refuse. */
+const warnIssues = (what: string, issues: readonly Issue[]): void => {
+  const message = issuesMessage(what, issues);
+  if (message) console.warn(`⚠ ${message}`);
+};
+
 let charCache: { stamp: string; data: ReturnType<typeof buildCharacters> } | undefined;
 function characters(): ReturnType<typeof buildCharacters> {
   const stamp = tablesStamp(['TextSystem']);
-  if (!charCache || charCache.stamp !== stamp) charCache = { stamp, data: buildCharacters() };
+  if (!charCache || charCache.stamp !== stamp) {
+    charCache = { stamp, data: buildCharacters() };
+    warnIssues('Personnages', charCache.data.issues);
+  }
   return charCache.data;
 }
 
 let monsterCache: { stamp: string; data: ReturnType<typeof buildMonsters> } | undefined;
 function monsters(): ReturnType<typeof buildMonsters> {
   const stamp = tablesStamp(['TextSystem']);
-  if (!monsterCache || monsterCache.stamp !== stamp)
+  if (!monsterCache || monsterCache.stamp !== stamp) {
     monsterCache = { stamp, data: buildMonsters() };
+    warnIssues('Monstres', monsterCache.data.issues);
+  }
   return monsterCache.data;
 }
 
