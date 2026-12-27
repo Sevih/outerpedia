@@ -51,6 +51,8 @@ export interface BgmTrack {
   name_jp?: string;
   name_kr?: string;
   name_zh?: string;
+  name_fr?: string;
+  name_es?: string;
   /** Taille du mp3 en Mo (2 décimales). */
   size: number;
   /** Durée en secondes (1 décimale). */
@@ -166,6 +168,20 @@ export function bgmStems(dir = AUDIO_DIR): string[] {
     .map((f) => parsePath(f).name);
 }
 
+/**
+ * Titres des autres langues, seulement s'ils diffèrent de l'anglais : le jeu
+ * laisse souvent le nom anglais, et le site retombe sur `name` sans champ. Les
+ * espaces de largeur nulle que porte un titre français (« Cher Kei ») sautent.
+ */
+export function secondaryNames(dict: LangDict): Partial<BgmTrack> {
+  const out: Partial<BgmTrack> = {};
+  for (const lang of ['jp', 'kr', 'zh', 'fr', 'es'] as const) {
+    const name = dict[lang]?.replace(/\u200b/g, '');
+    if (name && name !== dict.en) out[`name_${lang}`] = name;
+  }
+  return out;
+}
+
 /** Construit le mapping de l'OST depuis les mp3 du pool extrait + les tables. */
 export async function buildBgmMapping(): Promise<BgmTrack[]> {
   const stems = bgmStems();
@@ -192,14 +208,7 @@ export async function buildBgmMapping(): Promise<BgmTrack[]> {
       size: Math.round((statSync(paths[i]).size / (1024 * 1024)) * 100) / 100,
       duration: durations[i] ?? 0,
     };
-    // Langues secondaires : émises seulement si distinctes de l'anglais (le jeu
-    // laisse souvent le nom anglais en repli) — JSON lisible, consommateur `l()`
-    // retombe sur `name` en l'absence de champ.
-    if (dict) {
-      if (dict.jp && dict.jp !== dict.en) track.name_jp = dict.jp;
-      if (dict.kr && dict.kr !== dict.en) track.name_kr = dict.kr;
-      if (dict.zh && dict.zh !== dict.en) track.name_zh = dict.zh;
-    }
+    if (dict) Object.assign(track, secondaryNames(dict));
     tracks.push(track);
   }
   return tracks;

@@ -12,7 +12,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import bgmData from '../../data/generated/bgm_mapping.json';
-import { byFileNameCI, formatFilenameAsName, type BgmTrack } from './bgm-mapping';
+import { byFileNameCI, formatFilenameAsName, type BgmTrack, secondaryNames } from './bgm-mapping';
 
 describe('formatFilenameAsName — nom de repli lisible', () => {
   it('sépare digit collé à une lettre', () => {
@@ -86,5 +86,19 @@ describe('bgm_mapping.json — invariants de forme et d’ordre', () => {
         if (byFileNameCI(seg[i - 1].file, seg[i].file) > 0)
           bad.push(`${seg[i - 1].file} > ${seg[i].file}`);
     expect(bad).toEqual([]);
+  });
+});
+
+describe('secondaryNames', () => {
+  it('garde les titres traduits, sans espace invisible ; tait ceux restés en anglais', () => {
+    const dict = {
+      en: 'Dear Kei',
+      jp: 'Dear Kei',
+      kr: '',
+      zh: '',
+      fr: '\u200bCher Kei',
+      es: 'Querida Kei',
+    };
+    expect(secondaryNames(dict)).toEqual({ name_fr: 'Cher Kei', name_es: 'Querida Kei' });
   });
 });
