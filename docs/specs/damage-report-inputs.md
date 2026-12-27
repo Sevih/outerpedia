@@ -38,8 +38,8 @@ moteur prend des `rolls` injectés.
 > branche via le chemin « additive » de `checkDamageRate` (résultat fixé,
 > même arithmétique, aucun tirage forgé). `buildDotLine` compose § 11 + § 5
 > (tick + proba de pose CreateRate × non-résistance). Restent HORS de ce
-> module (couche de branchement UI, à venir) : la liaison skill → buffs DOT /
-> soins / shields (`recovery.ts` porte déjà les formules § 14) et le partage
+> module (couche de branchement UI, à venir) : la liaison skill → buffs DOT
+> (soins et shields ne sont pas calculés, décision Sevih 27/12/2026) et le partage
 > de dégâts côté cible (`calcCharacterSharedDamage` § 11, dispo dans le
 > moteur).
 
