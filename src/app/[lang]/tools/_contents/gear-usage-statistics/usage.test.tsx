@@ -48,6 +48,10 @@ it('écran : recherche, dépli, et changement d’onglet', () => {
   );
   click(/Bow/);
   expect(links().map((a) => a.getAttribute('href'))).toEqual(['/characters/ana']);
+  // Une pièce cherchée garde son rang et sa barre du classement entier.
+  type('search', 'BOW');
+  expect(buttons(/^#/).map((b) => b.textContent)).toEqual([expect.stringMatching(/^#2/)]);
+  expect(document.querySelector<HTMLElement>('[style*="width: 50%"]')).not.toBeNull();
   type('search', 'SWO');
   expect(buttons(/Bow/)).toHaveLength(0);
   expect(document.body.textContent).toContain('1 / 2');

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { buttons, click, links, mount, unmount } from '@/lib/testing/dom';
+import { buttons, click, links, mount, type, unmount } from '@/lib/testing/dom';
 import { MostUsedUnitsBrowser, type MostUsedLabels, type UsageRow } from './MostUsedUnitsBrowser';
 import { computeUsage, USAGE_CATEGORIES } from './usage';
 
@@ -77,6 +77,18 @@ it('cocher une catégorie recompte le total et reclasse', () => {
     '/guides/raid/g1',
     '/guides/raid/g2',
   ]);
+});
+
+it('un perso cherché garde son rang du classement affiché', () => {
+  mount(<MostUsedUnitsBrowser rows={rows} labels={labels} />);
+  const ranks = () => buttons(/^#/).map((b) => /^#\d+/.exec(b.textContent ?? '')?.[0]);
+  type('search', 'ana');
+  expect(ranks()).toEqual(['#1']);
+  type('search', 'mia');
+  expect(ranks()).toEqual(['#3']);
+  type('search', 'ana');
+  click('Raid');
+  expect(ranks()).toEqual(['#2']);
 });
 
 it('les filtres se lisent dans l’adresse et y retournent', async () => {

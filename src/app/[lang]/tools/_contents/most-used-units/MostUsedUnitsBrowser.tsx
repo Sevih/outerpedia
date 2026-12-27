@@ -147,15 +147,13 @@ export function MostUsedUnitsBrowser({
     return () => clearTimeout(handle);
   }, [q, element, klass, rarity, category, pathname]);
 
-  // ── Filtrage (le total suit les catégories cochées) ──
-  const filtered = useMemo(() => {
-    const needle = normalizeSearchText(query);
+  // ── Classement (le total suit les catégories cochées) ──
+  const ranked = useMemo(() => {
     const elS = new Set(element);
     const clS = new Set(klass);
     const rS = new Set(rarity);
     return rows
       .flatMap((row) => {
-        if (needle && !row.searchNames.some((n) => n.includes(needle))) return [];
         if (elS.size && !elS.has(row.element)) return [];
         if (clS.size && !clS.has(row.class)) return [];
         if (rS.size && !rS.has(row.rarity)) return [];
@@ -166,8 +164,16 @@ export function MostUsedUnitsBrowser({
         const total = Object.values(kept).reduce((sum, gs) => sum + gs.length, 0);
         return total ? [{ ...row, categories: kept, total }] : [];
       })
-      .sort((a, b) => b.total - a.total);
-  }, [rows, query, element, klass, rarity, category]);
+      .sort((a, b) => b.total - a.total)
+      .map((row, i) => ({ ...row, rank: i + 1 }));
+  }, [rows, element, klass, rarity, category]);
+
+  // La recherche vient APRÈS : un perso cherché garde sa place au classement.
+  const filtered = useMemo(() => {
+    const needle = normalizeSearchText(query);
+    if (!needle) return ranked;
+    return ranked.filter((row) => row.searchNames.some((n) => n.includes(needle)));
+  }, [ranked, query]);
 
   return (
     <div className="mx-auto max-w-250 space-y-3">
@@ -215,7 +221,7 @@ export function MostUsedUnitsBrowser({
 
       {/* Classement */}
       <div className="mt-6 space-y-2">
-        {filtered.map((row, index) => {
+        {filtered.map((row) => {
           const isExpanded = expandedId === row.id;
           const catEntries = Object.entries(row.categories);
           const visiblePills = catEntries.slice(0, MAX_PILLS);
@@ -234,7 +240,7 @@ export function MostUsedUnitsBrowser({
               >
                 {/* Rang */}
                 <span className="text-content-subtle w-8 shrink-0 text-center text-lg font-bold">
-                  #{index + 1}
+                  #{row.rank}
                 </span>
 
                 {/* Portrait — conteneur à largeur FIXE : le span racine de

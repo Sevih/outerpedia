@@ -68,14 +68,15 @@ export function GearUsageBrowser({
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   const entries = useMemo(() => {
-    const list = data[category];
+    // Rang pris AVANT la recherche : une pièce cherchée garde sa place au classement.
+    const list = data[category].map((e, i) => ({ ...e, rank: i + 1 }));
     const needle = normalizeSearchText(query);
     if (!needle) return list;
     return list.filter((e) => e.searchNames.some((n) => n.includes(needle)));
   }, [data, category, query]);
 
   // Liste triée par count décroissant → le premier porte le max (base des barres).
-  const maxCount = entries.length > 0 ? entries[0].count : 1;
+  const maxCount = data[category][0]?.count ?? 1;
 
   return (
     <div className="mx-auto max-w-250 space-y-4">
@@ -137,7 +138,7 @@ export function GearUsageBrowser({
 
       {/* Classement */}
       <div className="space-y-1.5">
-        {entries.map((entry, index) => {
+        {entries.map((entry) => {
           const isExpanded = expandedKey === entry.key;
           const barWidth = maxCount > 0 ? (entry.count / maxCount) * 100 : 0;
           return (
@@ -153,7 +154,7 @@ export function GearUsageBrowser({
               >
                 {/* Rang */}
                 <span className="text-content-subtle w-7 shrink-0 text-center text-sm font-bold">
-                  #{index + 1}
+                  #{entry.rank}
                 </span>
 
                 {/* Tuile d'item */}
