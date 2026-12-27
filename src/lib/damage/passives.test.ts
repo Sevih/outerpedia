@@ -441,6 +441,25 @@ describe('passives — conditions et cibles sur la donnée réelle (revue du 09/
   });
 });
 
+describe('passives — skills de perso portés par un monstre (audit du 27/12, DG-1)', () => {
+  const kit = (id: string) => staticBossPassives(id, data.targets!, data.buffs)!.entries;
+
+  it('Eliza boss : ses deux réductions de dégâts permanentes comptent', () => {
+    // Skill 6, son passif de classe : lu dans les tables de skills de PERSO.
+    const cut = kit('401301').filter((e) => e.buff.stat === 'ST_DMG_REDUCE_RATE');
+    expect(cut.map((e) => [e.buffId, e.side, e.condition, e.buff.value])).toEqual([
+      ['2000035_2_6', 'defender', undefined, lv('2000035_2_6')],
+      ['2000035_2_9', 'defender', undefined, lv('2000035_2_9')],
+    ]);
+  });
+
+  it('Lyla en renfort : le niveau 1 du buff seul, jamais la somme des niveaux', () => {
+    expect(data.buffs.buffs['2000047_2_2']!.length).toBeGreaterThan(1);
+    const cut = kit('4500051').filter((e) => e.buffId === '2000047_2_2');
+    expect(cut.map((e) => e.buff.value)).toEqual([lv('2000047_2_2')]);
+  });
+});
+
 describe('passives — avantage forcé dans le moteur (même drapeau que le taux du coup)', () => {
   const darkBoss = (monsterId: string): TargetBuildInput => ({
     element: 'dark',

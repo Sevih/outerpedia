@@ -764,6 +764,16 @@ export function passiveAffectsDamageAmount(
 }
 
 /**
+ * La ligne d'un buff que pose un MONSTRE : il joue ses skills au niveau 1, donc
+ * la dernière ligne de niveau ≤ 1. Les autres niveaux d'un buff de perso (Lyla
+ * `2000047_2_2` : 50, 100, 150 ‰ aux niveaux 1, 3, 5) ne s'additionnent pas.
+ * Aucune ligne de niveau ≤ 1 : le buff n'est pas posé.
+ */
+function levelOneRows(rows: readonly BuffRow[] | undefined): BuffRow[] {
+  return (rows ?? []).filter((r) => r.level <= 1).slice(-1);
+}
+
+/**
  * Les passifs STATIQUES d'un monstre preset — conditions NON évaluées (le
  * wrapper serveur s'en sert pour bâtir des props légères, le moteur les
  * évalue via `bossPassiveActive`). `undefined` si le monstre est inconnu
@@ -812,7 +822,7 @@ export function staticBossPassives(
     const level = skill.levels[0];
     if (!level) continue;
     for (const buffId of level.buffIds) {
-      const rows = buffs.buffs[buffId] ?? [];
+      const rows = levelOneRows(buffs.buffs[buffId]);
       if (fed.has(buffId) && !rows.some((r) => r.isIdOverlap === true)) continue;
       fed.add(buffId);
       for (const row of rows) {

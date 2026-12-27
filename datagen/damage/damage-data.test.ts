@@ -997,6 +997,14 @@ describe('damage/targets.json — cibles de preset (monstres des rencontres viva
     }
   });
 
+  it('aucun skill de cible vide : ceux de perso se lisent dans les tables de perso', () => {
+    // Audit du 27/12 (DG-1) : 101 skills vides, dont le passif défensif d'Eliza.
+    const empty = Object.values(targetsFile.skills).filter((s) => !s.type || !s.levels.length);
+    expect(empty.map((s) => s.id)).toEqual([]);
+    // Un monstre joue un skill de perso au niveau 1.
+    expect(targetsFile.skills['6'].levels.map((l) => l.level)).toEqual([1]);
+  });
+
   it('les immunités sont massivement présentes (colonne vivante, pas un champ mort)', () => {
     const withImmune = Object.values(targetsFile.targets).filter((t) => t.buffImmune?.length);
     expect(withImmune.length).toBeGreaterThan(500);

@@ -214697,811 +214697,1730 @@
   "skills": {
     "6": {
       "id": "6",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_CLASS_PASSIVE",
+      "subType": "PASSIVE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 0,
+          "wgReduce": 0,
+          "buffIds": [
+            "RANGER_PASSIVE_1",
+            "2000035_2_2",
+            "2000035_2_3",
+            "2000035_2_4",
+            "2000035_2_5",
+            "2000035_2_6",
+            "2000035_2_7",
+            "2000035_2_8",
+            "2000035_2_9"
+          ],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "12": {
       "id": "12",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_CLASS_PASSIVE",
+      "subType": "PASSIVE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 0,
+          "wgReduce": 0,
+          "buffIds": ["RANGER_PASSIVE_1", "2000093_passive"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "105": {
       "id": "105",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 3,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "106": {
       "id": "106",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 3,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "211": {
       "id": "211",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_EXTRA",
+      "subType": "PASSIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 974,
+          "wgReduce": 1,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "304": {
       "id": "304",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_CHAIN_PASSIVE",
+      "subType": "NONE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 620,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "305": {
       "id": "305",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 3,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "306": {
       "id": "306",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 3,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "309": {
       "id": "309",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "310": {
       "id": "310",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": ["2000003_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "504": {
       "id": "504",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_CHAIN_PASSIVE",
+      "subType": "NONE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 770,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "505": {
       "id": "505",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 3,
+          "buffIds": ["2000005_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "506": {
       "id": "506",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 3,
+          "buffIds": ["2000005_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "509": {
       "id": "509",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": ["2000005_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "510": {
       "id": "510",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": ["2000005_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "604": {
       "id": "604",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_CHAIN_PASSIVE",
+      "subType": "NONE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 770,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "605": {
       "id": "605",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 3,
+          "buffIds": ["2000006_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "606": {
       "id": "606",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 3,
+          "buffIds": ["2000006_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "609": {
       "id": "609",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": ["2000006_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "610": {
       "id": "610",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": ["2000006_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "809": {
       "id": "809",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "810": {
       "id": "810",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "904": {
       "id": "904",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_CHAIN_PASSIVE",
+      "subType": "NONE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 590,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "905": {
       "id": "905",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 3,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "906": {
       "id": "906",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 3,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "909": {
       "id": "909",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": ["2000009_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "910": {
       "id": "910",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": ["2000009_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "1109": {
       "id": "1109",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 700,
+          "wgReduce": 0,
+          "buffIds": ["2000011_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "1110": {
       "id": "1110",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 700,
+          "wgReduce": 0,
+          "buffIds": ["2000011_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "1209": {
       "id": "1209",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000012_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "1210": {
       "id": "1210",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000012_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "1409": {
       "id": "1409",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": ["2000014_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "1410": {
       "id": "1410",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": ["2000014_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2009": {
       "id": "2009",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000020_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2010": {
       "id": "2010",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000020_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2409": {
       "id": "2409",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": ["2000024_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2410": {
       "id": "2410",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 850,
+          "wgReduce": 0,
+          "buffIds": ["2000024_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2509": {
       "id": "2509",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000025_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2510": {
       "id": "2510",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000025_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2604": {
       "id": "2604",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_CHAIN_PASSIVE",
+      "subType": "NONE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 770,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2605": {
       "id": "2605",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 700,
+          "wgReduce": 3,
+          "buffIds": ["2000026_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2606": {
       "id": "2606",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 700,
+          "wgReduce": 3,
+          "buffIds": ["2000026_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2609": {
       "id": "2609",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 700,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2610": {
       "id": "2610",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 700,
+          "wgReduce": 0,
+          "buffIds": ["2000026_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2701": {
       "id": "2701",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_FIRST",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1350,
+          "wgReduce": 1,
+          "buffIds": ["2000027_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2809": {
       "id": "2809",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000028_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "2810": {
       "id": "2810",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000028_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "3509": {
       "id": "3509",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000035_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "3510": {
       "id": "3510",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000035_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "4009": {
       "id": "4009",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000040_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "4010": {
       "id": "4010",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000040_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "4109": {
       "id": "4109",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 700,
+          "wgReduce": 0,
+          "buffIds": ["2000041_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "4110": {
       "id": "4110",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 700,
+          "wgReduce": 0,
+          "buffIds": ["2000041_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "4601": {
       "id": "4601",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_FIRST",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1120,
+          "wgReduce": 1,
+          "buffIds": ["2000046_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "4701": {
       "id": "4701",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_FIRST",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1350,
+          "wgReduce": 1,
+          "buffIds": ["2000047_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "4702": {
       "id": "4702",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_SECOND",
+      "subType": "PASSIVE",
+      "targetTeamType": "TEAM",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 0,
+          "wgReduce": 0,
+          "buffIds": ["2000047_2_1", "2000047_2_2", "2000047_2_3"],
+          "cool": 3,
+          "startCool": 3
+        }
+      ]
     },
     "5209": {
       "id": "5209",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000052_backup_1_2"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "5210": {
       "id": "5210",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000052_backup_1_2"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "5409": {
       "id": "5409",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000054_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "5410": {
       "id": "5410",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000054_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "5704": {
       "id": "5704",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_CHAIN_PASSIVE",
+      "subType": "NONE",
+      "targetTeamType": "NONE",
+      "rangeType": "NONE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 770,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "5705": {
       "id": "5705",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 3,
+          "buffIds": ["2000057_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "5706": {
       "id": "5706",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_STRIKE_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "ALL",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 3,
+          "buffIds": ["2000057_chain_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "5709": {
       "id": "5709",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000057_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "5710": {
       "id": "5710",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000057_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "5909": {
       "id": "5909",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000059_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "5910": {
       "id": "5910",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000059_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6109": {
       "id": "6109",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000061_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6110": {
       "id": "6110",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000061_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6309": {
       "id": "6309",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6310": {
       "id": "6310",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6509": {
       "id": "6509",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000065_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6510": {
       "id": "6510",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000065_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6609": {
       "id": "6609",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000066_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6610": {
       "id": "6610",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000066_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6709": {
       "id": "6709",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000067_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6710": {
       "id": "6710",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000067_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6809": {
       "id": "6809",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000068_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6810": {
       "id": "6810",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000068_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6909": {
       "id": "6909",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000069_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "6910": {
       "id": "6910",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000069_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "7109": {
       "id": "7109",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "7110": {
       "id": "7110",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "7209": {
       "id": "7209",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000072_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "7210": {
       "id": "7210",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "ACTIVE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000072_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "7309": {
       "id": "7309",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000073_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "7310": {
       "id": "7310",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000073_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "7809": {
       "id": "7809",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000078_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "7810": {
       "id": "7810",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000078_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "8009": {
       "id": "8009",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "8010": {
       "id": "8010",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "8109": {
       "id": "8109",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000081_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "8110": {
       "id": "8110",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000081_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "8209": {
       "id": "8209",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000082_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "8210": {
       "id": "8210",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000082_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "8909": {
       "id": "8909",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "8910": {
       "id": "8910",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": [],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "9809": {
       "id": "9809",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000098_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "9810": {
       "id": "9810",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000098_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "10309": {
       "id": "10309",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_AERIAL",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000103_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "10310": {
       "id": "10310",
-      "type": "",
-      "subType": "",
-      "targetTeamType": "",
-      "rangeType": "",
-      "levels": []
+      "type": "SKT_BACKUP_GROUND",
+      "subType": "NONE",
+      "targetTeamType": "ENEMY",
+      "rangeType": "SINGLE",
+      "levels": [
+        {
+          "level": 1,
+          "damageFactor": 1000,
+          "wgReduce": 0,
+          "buffIds": ["2000103_backup_1_1"],
+          "cool": 0,
+          "startCool": 0
+        }
+      ]
     },
     "110004": {
       "id": "110004",

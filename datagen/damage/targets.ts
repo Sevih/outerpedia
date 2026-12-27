@@ -39,6 +39,10 @@
  * ses `BuffID` (passifs défensifs — réductions, auras, enrage) et ses types,
  * pas ses hits.
  *
+ * SKILLS DE PERSO : un monstre peut en porter (Eliza boss : son passif de classe
+ * et ses deux réductions de dégâts). Le client fusionne les deux tables
+ * (`CTempletManager`) et joue un monstre au niveau 1 : seul ce niveau est émis.
+ *
  * GARDE DE SORTIE : tout monstre d'une rencontre peuplée et non retirée
  * d'`encounters.json` est émis — boss ET renforts (preuve d'intégration, même
  * philosophie que `roster.ts`). Historique : boss seuls jusqu'au 06/08/2026 ;
@@ -139,11 +143,17 @@ export function buildDamageTargets(only?: ReadonlySet<string>): DamageTargetsDat
   const templet = loadTable('MonsterTemplet').filter((m) => !gate || gate.has(m.ID));
   const skillTemplet = indexBy(loadTable('MonsterSkillTemplet'));
   const levelsBySkill = groupBy(loadTable('MonsterSkillLevelTemplet'), 'SkillID');
+  const charSkillTemplet = indexBy(loadTable('CharacterSkillTemplet'));
+  const charLevelsBySkill = groupBy(
+    loadTable('CharacterSkillLevelTemplet').filter((l) => num(l.SkillLevel) <= 1),
+    'SkillID',
+  );
   const rageByMonster = indexBy(loadTable('RageTemplet'));
 
   const buildSkill = (id: string): DamageTargetSkill => {
-    const s = skillTemplet.get(id);
-    const levels: DamageSkillLevel[] = (levelsBySkill.get(id) ?? [])
+    const own = skillTemplet.get(id);
+    const s = own ?? charSkillTemplet.get(id);
+    const levels: DamageSkillLevel[] = ((own ? levelsBySkill : charLevelsBySkill).get(id) ?? [])
       .map((l: Row) => ({
         level: num(l.SkillLevel),
         damageFactor: num(l.DamageFactor),
