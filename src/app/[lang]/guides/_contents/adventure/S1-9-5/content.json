@@ -18,9 +18,9 @@
     },
     {
       "en": "Bring {D/BT_STEAL_BUFF} {D/BT_SEALED} {D/BT_REMOVE_BUFF} {D/BT_REDISTRIBUTE_BUFF} to prevent Leo to buff himself.",
-      "jp": "{D/BT_STEAL_BUFF} {D/BT_SEALED} {D/BT_REMOVE_BUFF}を持参してレオのバフを阻止しましょう。",
-      "kr": "{D/BT_STEAL_BUFF} {D/BT_SEALED} {D/BT_REMOVE_BUFF}를 가져가 레오의 버프를 방지하세요.",
-      "zh": "携带{D/BT_STEAL_BUFF} {D/BT_SEALED} {D/BT_REMOVE_BUFF}来阻止雷欧给自己上增益。",
+      "jp": "{D/BT_STEAL_BUFF} {D/BT_SEALED} {D/BT_REMOVE_BUFF} {D/BT_REDISTRIBUTE_BUFF}を持参してレオのバフを阻止しましょう。",
+      "kr": "{D/BT_STEAL_BUFF} {D/BT_SEALED} {D/BT_REMOVE_BUFF} {D/BT_REDISTRIBUTE_BUFF}를 가져가 레오의 버프를 방지하세요.",
+      "zh": "携带{D/BT_STEAL_BUFF} {D/BT_SEALED} {D/BT_REMOVE_BUFF} {D/BT_REDISTRIBUTE_BUFF}来阻止雷欧给自己上增益。",
       "fr": "Emmenez {D/BT_STEAL_BUFF} {D/BT_SEALED} {D/BT_REMOVE_BUFF} {D/BT_REDISTRIBUTE_BUFF} pour empêcher Leo de se buffer.",
       "es": "Trae a {D/BT_STEAL_BUFF} {D/BT_SEALED} {D/BT_REMOVE_BUFF} {D/BT_REDISTRIBUTE_BUFF} para evitar que Leo se potencie a sí mismo."
     },

@@ -26,24 +26,16 @@ const GUIDES = 'src/app/[lang]/guides/_contents';
 const ROOTS = [GUIDES, 'data/curated'];
 
 /**
- * Divergences CONNUES au 2026-10-03, laissées en l'état parce qu'elles ne se
- * corrigent pas mécaniquement : les langues n'y disent pas la même chose, et
- * choisir laquelle a raison est une décision éditoriale. Dans les dix cas `fr`
- * et `es` suivent `en`, et `jp`/`kr`/`zh` s'en écartent ensemble.
+ * Divergences CONNUES, laissées parce que les langues n'y disent pas la même
+ * chose et que choisir laquelle a raison est une décision éditoriale. Aucune au
+ * 27/12/2026.
  *
  * Une entrée se RETIRE quand le bloc est aligné (le test le réclame) ; on n'en
  * ajoute une que pour un écart qu'on a regardé et qu'on ne sait pas trancher.
  * La clé est le chemin du bloc : un élément inséré plus haut dans un tableau
  * la décale, et le test le dit — c'est le prix d'une exception nominative.
  */
-const KNOWN_DIVERGENCES: ReadonlyArray<{ file: string; path: string; why: string }> = [
-  // — Une balise que `en` porte et que jp/kr/zh n'ont pas (phrase plus courte) —
-  {
-    file: `${GUIDES}/adventure/S1-9-5/content.json`,
-    path: 'tips[1]',
-    why: 'en liste quatre contre-mesures, jp/kr/zh trois : {D/BT_REDISTRIBUTE_BUFF} y manque',
-  },
-];
+const KNOWN_DIVERGENCES: ReadonlyArray<{ file: string; path: string; why: string }> = [];
 
 interface Block {
   /** `fichier :: chemin`, la clé d'une exception. */
