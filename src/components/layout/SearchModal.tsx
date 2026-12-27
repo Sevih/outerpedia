@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
@@ -11,6 +11,9 @@ import { normalizeSearchText as norm } from '@/lib/search-text';
 export interface SearchStrings {
   placeholder: string;
   noResults: string;
+  loading: string;
+  loadError: string;
+  retry: string;
   pages: string;
   characters: string;
   guides: string;
@@ -32,7 +35,10 @@ async function loadIndex(lang: string): Promise<SearchEntry[]> {
   let p = inflight.get(lang);
   if (!p) {
     p = fetch(`/api/search?lang=${lang}`)
-      .then((r) => r.json() as Promise<SearchEntry[]>)
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<SearchEntry[]>;
+      })
       .then((data) => {
         indexCache.set(lang, data);
         inflight.delete(lang);
@@ -63,7 +69,10 @@ export function SearchModal({
 }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
-  const [entries, setEntries] = useState<SearchEntry[]>(() => indexCache.get(lang) ?? []);
+  /** Index de recherche ; `null` tant qu'il n'est pas arrivé. */
+  const [entries, setEntries] = useState<SearchEntry[] | null>(() => indexCache.get(lang) ?? null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
 
@@ -75,12 +84,17 @@ export function SearchModal({
         if (alive) setEntries(data);
       })
       .catch(() => {
-        /* réseau : on garde l'index vide, la palette reste utilisable */
+        if (alive) setFailed(true);
       });
     return () => {
       alive = false;
     };
-  }, [lang]);
+  }, [lang, attempt]);
+  const retry = () => {
+    setFailed(false);
+    setAttempt((n) => n + 1);
+    inputRef.current?.focus();
+  };
 
   // Focus qui entre (le champ), boucle dans la palette, revient au déclencheur
   // à la fermeture ; Échap ferme d'où que vienne le focus (avant : seulement
@@ -109,7 +123,7 @@ export function SearchModal({
       const hay = e.terms ?? norm(e.label);
       return toks.every((tk) => hay.includes(tk));
     };
-    const hits = entries.filter(match);
+    const hits = (entries ?? []).filter(match);
     return KIND_ORDER.map((kind) => ({
       kind,
       items: hits.filter((e) => e.kind === kind).slice(0, PER_GROUP),
@@ -117,7 +131,14 @@ export function SearchModal({
   }, [query, entries]);
 
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups]);
-  const activeHref = flat[Math.min(active, flat.length - 1)]?.href;
+  const activeIndex = Math.min(active, flat.length - 1);
+  const activeHref = flat[activeIndex]?.href;
+  const listId = useId();
+  const optionId = (i: number) => `${listId}-${i}`;
+  const moveTo = (i: number) => {
+    setActive(i);
+    document.getElementById(optionId(i))?.scrollIntoView({ block: 'nearest' });
+  };
 
   const go = (href: string) => {
     onClose();
@@ -125,14 +146,14 @@ export function SearchModal({
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      onClose();
-    } else if (e.key === 'ArrowDown' && flat.length) {
+    // Entrée valide d'abord la composition d'un nom (jp, kr, zh). Échap : `useDialogFocus`.
+    if (e.nativeEvent.isComposing) return;
+    if (e.key === 'ArrowDown' && flat.length) {
       e.preventDefault();
-      setActive((a) => (a + 1) % flat.length);
+      moveTo((activeIndex + 1) % flat.length);
     } else if (e.key === 'ArrowUp' && flat.length) {
       e.preventDefault();
-      setActive((a) => (a - 1 + flat.length) % flat.length);
+      moveTo((activeIndex - 1 + flat.length) % flat.length);
     } else if (e.key === 'Enter' && activeHref) {
       e.preventDefault();
       go(activeHref);
@@ -191,6 +212,11 @@ export function SearchModal({
             onKeyDown={onKeyDown}
             placeholder={strings.placeholder}
             aria-label={strings.placeholder}
+            role="combobox"
+            aria-expanded={flat.length > 0}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={activeHref ? optionId(activeIndex) : undefined}
             className="text-content-strong placeholder:text-content-subtle min-w-0 flex-1 bg-transparent text-sm outline-none"
           />
           <kbd className="border-line text-content-subtle text-2xs hidden rounded border px-1.5 py-0.5 font-mono sm:inline-block">
@@ -200,24 +226,48 @@ export function SearchModal({
 
         {/* Résultats */}
         <div className="min-h-0 flex-1 overflow-y-auto py-1.5">
-          {query.trim() && flat.length === 0 ? (
-            <p className="text-content-muted px-4 py-6 text-center text-sm">{strings.noResults}</p>
-          ) : (
-            groups.map((group) => (
-              <div key={group.kind} className="py-1">
-                <div className="text-content-subtle text-3xs px-4 pb-1 font-semibold tracking-wide uppercase">
+          {query.trim() && flat.length === 0 && (
+            <div role="status" className="text-content-muted px-4 py-6 text-center text-sm">
+              {entries ? strings.noResults : failed ? strings.loadError : strings.loading}
+              {!entries && failed && (
+                <button
+                  type="button"
+                  onClick={retry}
+                  className="hover:text-content-strong ml-2 cursor-pointer underline"
+                >
+                  {strings.retry}
+                </button>
+              )}
+            </div>
+          )}
+          <div id={listId} role="listbox" aria-label={strings.placeholder}>
+            {groups.map((group) => (
+              <div
+                key={group.kind}
+                role="group"
+                aria-label={KIND_LABEL[group.kind]}
+                className="py-1"
+              >
+                <div
+                  aria-hidden
+                  className="text-content-subtle text-3xs px-4 pb-1 font-semibold tracking-wide uppercase"
+                >
                   {KIND_LABEL[group.kind]}
                 </div>
                 {group.items.map((entry) => {
                   const idx = flat.indexOf(entry);
                   const isActive = entry.href === activeHref;
                   return (
-                    <button
+                    <div
                       key={`${entry.kind}:${entry.href}`}
-                      type="button"
+                      id={optionId(idx)}
+                      role="option"
+                      aria-selected={isActive}
+                      // Le focus reste dans le champ.
+                      onMouseDown={(e) => e.preventDefault()}
                       onMouseMove={() => setActive(idx)}
                       onClick={() => go(entry.href)}
-                      className={`flex w-full items-center gap-3 px-4 py-2 text-left text-sm transition-colors ${
+                      className={`flex w-full cursor-pointer items-center gap-3 px-4 py-2 text-left text-sm transition-colors ${
                         isActive ? 'bg-surface-overlay text-content-strong' : 'text-content-muted'
                       }`}
                     >
@@ -234,12 +284,12 @@ export function SearchModal({
                         <span className="bg-surface-overlay size-6 shrink-0 rounded" aria-hidden />
                       )}
                       <span className="truncate">{entry.label}</span>
-                    </button>
+                    </div>
                   );
                 })}
               </div>
-            ))
-          )}
+            ))}
+          </div>
         </div>
       </div>
     </div>,

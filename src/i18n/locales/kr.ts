@@ -37,6 +37,8 @@ const kr: Record<TranslationKey, string> = {
   'share.on': '{platform}에 공유',
   'share.copy_link': '링크 복사',
   'aria.toggle_menu': '메뉴 전환',
+  'aria.main_nav': '주 메뉴',
+  'aria.breadcrumb': '탐색 경로',
   'aria.prev_art': '이전 일러스트',
   'aria.next_art': '다음 일러스트',
   'aria.show_art': '일러스트 {n} 표시',

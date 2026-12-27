@@ -37,6 +37,8 @@ const zh: Record<TranslationKey, string> = {
   'share.on': '分享到 {platform}',
   'share.copy_link': '复制链接',
   'aria.toggle_menu': '切换菜单',
+  'aria.main_nav': '主菜单',
+  'aria.breadcrumb': '面包屑导航',
   'aria.prev_art': '上一张立绘',
   'aria.next_art': '下一张立绘',
   'aria.show_art': '显示立绘 {n}',

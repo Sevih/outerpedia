@@ -69,6 +69,7 @@ export async function Header() {
       skinCatalog={buildSkinCatalog(lang)}
       strings={{
         toggleMenu: t('aria.toggle_menu'),
+        mainNav: t('aria.main_nav'),
         lang: {
           language: t('common.language'),
           official: t('header.lang.official'),
@@ -79,6 +80,9 @@ export async function Header() {
           placeholder: t('search.placeholder'),
           short: t('search.short_placeholder'),
           noResults: t('search.no_results'),
+          loading: t('common.loading'),
+          loadError: t('common.load_error'),
+          retry: t('common.retry'),
           pages: t('search.pages'),
           characters: t('search.characters'),
           guides: t('search.guides'),

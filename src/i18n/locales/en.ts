@@ -46,6 +46,8 @@ const en = {
   'share.on': 'Share on {platform}',
   'share.copy_link': 'Copy link',
   'aria.toggle_menu': 'Toggle menu',
+  'aria.main_nav': 'Main menu',
+  'aria.breadcrumb': 'Breadcrumb',
   'aria.prev_art': 'Previous art',
   'aria.next_art': 'Next art',
   'aria.show_art': 'Show art {n}',

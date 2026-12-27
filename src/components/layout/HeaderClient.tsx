@@ -20,6 +20,8 @@ export interface HeaderNavItem {
 
 export interface HeaderStrings {
   toggleMenu: string;
+  /** Nom du menu principal (barre et tiroir). */
+  mainNav: string;
   lang: LanguageSwitcherStrings;
   /** Palette de recherche (Ctrl+K) : libellés + placeholder court du trigger. */
   search: SearchStrings & { short: string };
@@ -136,7 +138,7 @@ export function HeaderClient({
         <Link href={'/' as Route} className="flex shrink-0 items-center gap-2">
           <img
             src="/favicon.ico"
-            alt="Outerpedia"
+            alt=""
             width={28}
             height={28}
             className={`object-contain transition-[width,height] ${scrolled ? 'h-6 w-6' : 'h-7 w-7'}`}
@@ -163,7 +165,10 @@ export function HeaderClient({
         </Link>
 
         {/* Nav desktop */}
-        <nav className="ml-1 hidden items-center gap-0.5 md:flex lg:gap-1">
+        <nav
+          aria-label={strings.mainNav}
+          className="ml-1 hidden items-center gap-0.5 md:flex lg:gap-1"
+        >
           {nav.map((item) => (
             <div key={item.href} className="group relative">
               <Link
@@ -283,7 +288,7 @@ export function HeaderClient({
       {menuOpen && (
         <div className="border-line-subtle bg-surface-raised relative z-60 min-h-0 overflow-y-auto border-t md:hidden">
           <div className="flex flex-col gap-3 px-4 py-4">
-            <nav className="flex flex-col gap-0.5">
+            <nav aria-label={strings.mainNav} className="flex flex-col gap-0.5">
               {nav.map((item) => (
                 <div key={item.href}>
                   <Link

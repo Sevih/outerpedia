@@ -131,7 +131,7 @@ export async function GuideDetail({
     <div className="mx-auto max-w-285 space-y-6 px-4 py-6 lg:px-6">
       <JsonLd data={articleLd} />
       <JsonLd data={crumbLd} />
-      <nav className="text-content-muted text-sm">
+      <nav aria-label={t('aria.breadcrumb')} className="text-content-muted text-sm">
         <Link href={localePath(lang, '/guides')} className="hover:text-content-strong">
           {t('page.guides.title')}
         </Link>

@@ -37,6 +37,8 @@ const jp: Record<TranslationKey, string> = {
   'share.on': '{platform}で共有',
   'share.copy_link': 'リンクをコピー',
   'aria.toggle_menu': 'メニュー切替',
+  'aria.main_nav': 'メインメニュー',
+  'aria.breadcrumb': 'パンくずリスト',
   'aria.prev_art': '前のイラスト',
   'aria.next_art': '次のイラスト',
   'aria.show_art': 'イラスト{n}を表示',

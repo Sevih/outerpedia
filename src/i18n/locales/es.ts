@@ -38,6 +38,8 @@ const es: Record<TranslationKey, string> = {
   'share.on': 'Compartir en {platform}',
   'share.copy_link': 'Copiar enlace',
   'aria.toggle_menu': 'Alternar menú',
+  'aria.main_nav': 'Menú principal',
+  'aria.breadcrumb': 'Ruta de navegación',
   'aria.prev_art': 'Arte anterior',
   'aria.next_art': 'Siguiente arte',
   'aria.show_art': 'Mostrar arte {n}',

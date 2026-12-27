@@ -59,6 +59,7 @@ export function LanguageSwitcher({
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   // Fermeture au clic extérieur + Échap (inchangé).
   useEffect(() => {
@@ -67,7 +68,9 @@ export function LanguageSwitcher({
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      buttonRef.current?.focus();
     };
     document.addEventListener('mousedown', onDocClick);
     document.addEventListener('keydown', onKey);
@@ -135,9 +138,9 @@ export function LanguageSwitcher({
   return (
     <div className="relative" ref={rootRef}>
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={strings.language}
         className="border-line bg-surface-base/70 text-content-muted hover:bg-surface-base flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-xs transition"
@@ -167,7 +170,7 @@ export function LanguageSwitcher({
           <p className="text-content-subtle text-2xs px-2.5 pt-1 pb-1 font-mono tracking-widest uppercase">
             {strings.language}
           </p>
-          <ul role="listbox" className="flex flex-col">
+          <ul className="flex flex-col">
             {LANGS.map((l) => {
               const c = LANGUAGES[l];
               const isCurrent = l === current;
@@ -175,8 +178,7 @@ export function LanguageSwitcher({
                 <li key={l}>
                   <button
                     type="button"
-                    role="option"
-                    aria-selected={isCurrent}
+                    aria-current={isCurrent ? 'true' : undefined}
                     onClick={() => navigate(l)}
                     className={`flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm transition ${
                       isCurrent

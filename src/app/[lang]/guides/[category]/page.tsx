@@ -91,7 +91,7 @@ export default async function GuideCategoryPage({
     <div className="mx-auto max-w-6xl space-y-5 px-4 py-6 md:px-6">
       <JsonLd data={crumbLd} />
       <JsonLd data={listLd} />
-      <nav className="text-content-muted text-sm">
+      <nav aria-label={t('aria.breadcrumb')} className="text-content-muted text-sm">
         <Link href={localePath(lang, '/guides')} className="hover:text-content-strong">
           {t('page.guides.title')}
         </Link>
