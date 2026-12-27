@@ -21,7 +21,7 @@
       "jp": "{B/BT_IMMUNE}や{B/BT_REMOVE_DEBUFF}を持参して{D/BT_STUN}のギミックを無効化しましょう。",
       "kr": "{B/BT_IMMUNE}이나 {B/BT_REMOVE_DEBUFF}를 가져가 {D/BT_STUN} 메커니즘을 무효화하세요.",
       "zh": "携带{B/BT_IMMUNE}和/或{B/BT_REMOVE_DEBUFF}来无效化{D/BT_STUN}机制。",
-      "fr": "Emmenez {B/BT_IMMUNE} et/ou {B/BT_REMOVE_DEBUFF} pour neutraliser le mécanisme de {D/BT_STUN}.",
+      "fr": "Emmenez {B/BT_IMMUNE} et/ou {B/BT_REMOVE_DEBUFF} pour neutraliser le mécanisme d'{D/BT_STUN}.",
       "es": "Trae a {B/BT_IMMUNE} y/o {B/BT_REMOVE_DEBUFF} para anular la mecánica de {D/BT_STUN}."
     }
   ],
@@ -55,7 +55,7 @@
         "jp": "{D/BT_STUN}免疫のためメインDPSとして最適。",
         "kr": "{D/BT_STUN} 면역이라 메인 딜러로 적합.",
         "zh": "免疫{D/BT_STUN}，适合作为主力输出。",
-        "fr": "DPS principal car immunisée au {D/BT_STUN}.",
+        "fr": "DPS principal car immunisée à l'effet {D/BT_STUN}.",
         "es": "DPS principal ya que es inmune a {D/BT_STUN}."
       }
     }

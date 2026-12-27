@@ -53,7 +53,7 @@
           "jp": "{D/BT_SEALED}と{D/BT_EXTEND_DEBUFF}を持つキャラクターを編成する。{I-W/Sacreed Edge}を装備した{C/Ranger}は{D/BT_DOT_POISON}の供給源となる。",
           "kr": "{D/BT_SEALED}와 {D/BT_EXTEND_DEBUFF}를 보유한 캐릭터를 채용하세요. {I-W/Sacreed Edge}를 장착한 {C/Ranger}은 {D/BT_DOT_POISON}의 공급원이 될 수 있습니다.",
           "zh": "携带具备{D/BT_SEALED}与{D/BT_EXTEND_DEBUFF}的角色。装备{I-W/Sacreed Edge}的{C/Ranger}可作为{D/BT_DOT_POISON}的来源。",
-          "fr": "Emmenez des personnages avec {D/BT_SEALED} et {D/BT_EXTEND_DEBUFF}. Un {C/Ranger} équipé de {I-W/Sacreed Edge} peut être une source de {D/BT_DOT_POISON}.",
+          "fr": "Emmenez des personnages avec {D/BT_SEALED} et {D/BT_EXTEND_DEBUFF}. Un {C/Ranger} équipé de {I-W/Sacreed Edge} peut être une source d'{D/BT_DOT_POISON}.",
           "es": "Lleva personajes con {D/BT_SEALED} y {D/BT_EXTEND_DEBUFF}. {C/Ranger} con {I-W/Sacreed Edge} puede ser una fuente de {D/BT_DOT_POISON}."
         }
       ]
@@ -90,7 +90,7 @@
           "jp": "{B/BT_CALL_BACKUP}と回復のために{P/Monad Eva}または{P/Viella}を編成する。{P/Monad Eva}は加えて{B/BT_REVIVAL}を、{P/Viella}はさらに{D/BT_DOT_POISON}を提供する。",
           "kr": "{B/BT_CALL_BACKUP}과 회복을 위해 {P/Monad Eva} 또는 {P/Viella}를 편성하세요. {P/Monad Eva}는 추가로 {B/BT_REVIVAL}을, {P/Viella}는 더 많은 {D/BT_DOT_POISON}을 제공합니다.",
           "zh": "编入{P/Monad Eva}或{P/Viella}以提供{B/BT_CALL_BACKUP}与治疗。{P/Monad Eva}额外提供{B/BT_REVIVAL}，{P/Viella}则提供更多{D/BT_DOT_POISON}。",
-          "fr": "{P/Monad Eva} ou {P/Viella} pour l'{B/BT_CALL_BACKUP} et les soins. {P/Monad Eva} apporte en plus {B/BT_REVIVAL}, tandis que {P/Viella} ajoute davantage de {D/BT_DOT_POISON}.",
+          "fr": "{P/Monad Eva} ou {P/Viella} pour l'{B/BT_CALL_BACKUP} et les soins. {P/Monad Eva} apporte en plus {B/BT_REVIVAL}, tandis que {P/Viella} ajoute davantage d'{D/BT_DOT_POISON}.",
           "es": "{P/Monad Eva} o {P/Viella} para {B/BT_CALL_BACKUP} y curación. {P/Monad Eva} además aporta {B/BT_REVIVAL}, mientras que {P/Viella} añade más {D/BT_DOT_POISON}."
         }
       ]
@@ -118,7 +118,7 @@
             "jp": "{D/BT_SEALED}と{D/BT_EXTEND_DEBUFF}を提供。{I-W/Sacreed Edge}を装備すれば{D/BT_DOT_POISON}の供給源にもなる。",
             "kr": "{D/BT_SEALED}와 {D/BT_EXTEND_DEBUFF}를 제공. {I-W/Sacreed Edge}를 장착하면 {D/BT_DOT_POISON}의 공급원이 될 수 있습니다.",
             "zh": "提供{D/BT_SEALED}与{D/BT_EXTEND_DEBUFF}。装备{I-W/Sacreed Edge}时可作为{D/BT_DOT_POISON}的来源。",
-            "fr": "{D/BT_SEALED} et {D/BT_EXTEND_DEBUFF}. Peut être une source de {D/BT_DOT_POISON} si équipé de {I-W/Sacreed Edge}.",
+            "fr": "{D/BT_SEALED} et {D/BT_EXTEND_DEBUFF}. Peut être une source d'{D/BT_DOT_POISON} si équipé de {I-W/Sacreed Edge}.",
             "es": "{D/BT_SEALED} y {D/BT_EXTEND_DEBUFF}. Puede ser una fuente de {D/BT_DOT_POISON} si se equipa con {I-W/Sacreed Edge}."
           }
         },
@@ -156,7 +156,7 @@
             "jp": "主な{D/BT_DOT_POISON}供給源として、ボスに中毒を蓄積する。",
             "kr": "주요 {D/BT_DOT_POISON} 공급원으로, 보스에게 중독을 누적시킵니다.",
             "zh": "主要的{D/BT_DOT_POISON}来源，为首领叠加中毒。",
-            "fr": "Source principale de {D/BT_DOT_POISON}, l'empilant sur le Boss.",
+            "fr": "Source principale d'{D/BT_DOT_POISON}, l'empilant sur le Boss.",
             "es": "Fuente principal de {D/BT_DOT_POISON}, acumulándolo en el jefe."
           }
         },
@@ -189,7 +189,7 @@
             "jp": "{B/BT_CALL_BACKUP}と回復。{P/Monad Eva}は{B/BT_REVIVAL}を、{P/Viella}はさらに{D/BT_DOT_POISON}を追加する。",
             "kr": "{B/BT_CALL_BACKUP}과 회복. {P/Monad Eva}는 {B/BT_REVIVAL}을, {P/Viella}는 더 많은 {D/BT_DOT_POISON}을 추가합니다.",
             "zh": "{B/BT_CALL_BACKUP}与治疗。{P/Monad Eva}追加{B/BT_REVIVAL}，{P/Viella}追加更多{D/BT_DOT_POISON}。",
-            "fr": "{B/BT_CALL_BACKUP} et soins. {P/Monad Eva} ajoute {B/BT_REVIVAL}, {P/Viella} ajoute davantage de {D/BT_DOT_POISON}.",
+            "fr": "{B/BT_CALL_BACKUP} et soins. {P/Monad Eva} ajoute {B/BT_REVIVAL}, {P/Viella} ajoute davantage d'{D/BT_DOT_POISON}.",
             "es": "{B/BT_CALL_BACKUP} y curación. {P/Monad Eva} añade {B/BT_REVIVAL}, {P/Viella} añade más {D/BT_DOT_POISON}."
           }
         }

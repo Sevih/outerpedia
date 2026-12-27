@@ -5,7 +5,7 @@
       "jp": "戦闘開始時に自チームとボスの両方に{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}、{D/BT_DOT_LIGHTNING}が即座に積まれます。",
       "kr": "전투 시작 시 팀과 보스 모두에게 {D/BT_DOT_POISON}, {D/BT_DOT_BLEED}, {D/BT_DOT_LIGHTNING}이 즉시 중첩됩니다.",
       "zh": "进入战斗时，你的队伍和首领都会立即叠加{D/BT_DOT_POISON}、{D/BT_DOT_BLEED}和{D/BT_DOT_LIGHTNING}。",
-      "fr": "Dès l'entrée en combat, vous et le Boss recevez instantanément des stacks de {D/BT_DOT_POISON}, {D/BT_DOT_BLEED} et {D/BT_DOT_LIGHTNING}.",
+      "fr": "Dès l'entrée en combat, vous et le Boss recevez instantanément des stacks d'{D/BT_DOT_POISON}, {D/BT_DOT_BLEED} et {D/BT_DOT_LIGHTNING}.",
       "es": "Al entrar en combate, tú y el jefe recibís instantáneamente {D/BT_DOT_POISON}, {D/BT_DOT_BLEED} y {D/BT_DOT_LIGHTNING}."
     },
     {

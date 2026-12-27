@@ -83,7 +83,7 @@
             "jp": "{D/BT_FREEZE}や他の弱体効果を付与し、{D/BT_EXTEND_DEBUFF}も持つ。",
             "kr": "{D/BT_FREEZE}과 기타 약화 효과를 부여하며 {D/BT_EXTEND_DEBUFF}도 제공합니다.",
             "zh": "附加{D/BT_FREEZE}及其他弱化效果，并提供{D/BT_EXTEND_DEBUFF}。",
-            "fr": "Applique {D/BT_FREEZE} et d'autres debuffs, ainsi que {D/BT_EXTEND_DEBUFF}.",
+            "fr": "Applique {D/BT_FREEZE} et d'autres debuffs, ainsi qu'{D/BT_EXTEND_DEBUFF}.",
             "es": "Aplica {D/BT_FREEZE} y otros debuffs, además de {D/BT_EXTEND_DEBUFF}."
           }
         },
@@ -203,7 +203,7 @@
             "jp": "{D/BT_EXTEND_DEBUFF}と{D/BT_DOT_LIGHTNING}で{D/ETERNAL_BLEEDING}スタックを補う。",
             "kr": "{D/BT_EXTEND_DEBUFF}와 {D/BT_DOT_LIGHTNING}으로 {D/ETERNAL_BLEEDING} 스택을 보충합니다.",
             "zh": "以{D/BT_EXTEND_DEBUFF}与{D/BT_DOT_LIGHTNING}补充{D/ETERNAL_BLEEDING}层数。",
-            "fr": "{D/BT_EXTEND_DEBUFF} et {D/BT_DOT_LIGHTNING} pour couvrir les stacks d'{D/ETERNAL_BLEEDING}.",
+            "fr": "{D/BT_EXTEND_DEBUFF} et {D/BT_DOT_LIGHTNING} pour couvrir les stacks de {D/ETERNAL_BLEEDING}.",
             "es": "{D/BT_EXTEND_DEBUFF} y {D/BT_DOT_LIGHTNING} para cubrir las cargas de {D/ETERNAL_BLEEDING}."
           }
         },
@@ -214,7 +214,7 @@
             "jp": "{D/BT_EXTEND_DEBUFF}と追加の弱体効果で{D/ETERNAL_BLEEDING}スタックを補う。",
             "kr": "{D/BT_EXTEND_DEBUFF}와 추가 약화 효과로 {D/ETERNAL_BLEEDING} 스택을 보충합니다.",
             "zh": "以{D/BT_EXTEND_DEBUFF}与额外弱化效果补充{D/ETERNAL_BLEEDING}层数。",
-            "fr": "{D/BT_EXTEND_DEBUFF} et des debuffs supplémentaires pour couvrir les stacks d'{D/ETERNAL_BLEEDING}.",
+            "fr": "{D/BT_EXTEND_DEBUFF} et des debuffs supplémentaires pour couvrir les stacks de {D/ETERNAL_BLEEDING}.",
             "es": "{D/BT_EXTEND_DEBUFF} y debuffs extra para cubrir {D/ETERNAL_BLEEDING} pilas."
           }
         },
@@ -225,7 +225,7 @@
             "jp": "{B/BT_REMOVE_DEBUFF}と{B/BT_CALL_BACKUP}、加えて{B/BT_IMMUNE}と{D/BT_FREEZE}。",
             "kr": "{B/BT_REMOVE_DEBUFF}와 {B/BT_CALL_BACKUP}, 추가로 {B/BT_IMMUNE}과 {D/BT_FREEZE}.",
             "zh": "提供{B/BT_REMOVE_DEBUFF}与{B/BT_CALL_BACKUP}，以及{B/BT_IMMUNE}与{D/BT_FREEZE}。",
-            "fr": "{B/BT_REMOVE_DEBUFF} et {B/BT_CALL_BACKUP}, ainsi que {B/BT_IMMUNE} et {D/BT_FREEZE}.",
+            "fr": "{B/BT_REMOVE_DEBUFF} et {B/BT_CALL_BACKUP}, ainsi qu'{B/BT_IMMUNE} et {D/BT_FREEZE}.",
             "es": "{B/BT_REMOVE_DEBUFF} y {B/BT_CALL_BACKUP}, más {B/BT_IMMUNE} y {D/BT_FREEZE}."
           }
         }

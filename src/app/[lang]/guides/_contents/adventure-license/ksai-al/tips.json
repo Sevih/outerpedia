@@ -5,7 +5,7 @@
       "jp": "{E/Water}以外のユニットは{D/BT_STAT|ST_ATK_IR}と{D/BT_STAT|ST_DEF_IR}のペナルティを受けます。",
       "kr": "{E/Water}가 아닌 유닛은 {D/BT_STAT|ST_ATK_IR}와 {D/BT_STAT|ST_DEF_IR} 페널티를 받습니다.",
       "zh": "非{E/Water}单位会受到{D/BT_STAT|ST_ATK_IR}和{D/BT_STAT|ST_DEF_IR}惩罚。",
-      "fr": "Les unités non-{E/Water} subissent des pénalités de {D/BT_STAT|ST_ATK_IR} et {D/BT_STAT|ST_DEF_IR}.",
+      "fr": "Les unités non-{E/Water} subissent des pénalités d'{D/BT_STAT|ST_ATK_IR} et {D/BT_STAT|ST_DEF_IR}.",
       "es": "Las unidades que no son {E/Water} sufren penalizaciones de {D/BT_STAT|ST_ATK_IR} y {D/BT_STAT|ST_DEF_IR}."
     },
     {

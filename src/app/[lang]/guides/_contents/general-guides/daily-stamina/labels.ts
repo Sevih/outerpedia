@@ -13,7 +13,7 @@ export const LABELS = {
     jp: '{I-I/Stamina}を効率的に使うことは、このゲームで進行する上で最も重要なことの一つです — 特に長期的にプレイする予定なら。',
     kr: '{I-I/Stamina}을 효율적으로 사용하는 것은 이 게임에서 성장하는 데 가장 중요한 일 중 하나입니다 — 특히 장기 플레이를 계획한다면.',
     zh: '高效使用{I-I/Stamina}是游戏中最重要的事情之一 — 尤其是如果你计划长期游玩。',
-    fr: "Dépenser la {I-I/Stamina} efficacement est l'une des choses les plus importantes pour progresser dans ce jeu, surtout si vous comptez jouer sur le long terme.",
+    fr: "Dépenser l'{I-I/Stamina} efficacement est l'une des choses les plus importantes pour progresser dans ce jeu, surtout si vous comptez jouer sur le long terme.",
     es: 'Gastar {I-I/Stamina} de manera eficiente es una de las cosas más importantes que puedes hacer para progresar en este juego, especialmente si planeas jugar a largo plazo.',
   },
   introPara2: {
@@ -239,7 +239,7 @@ export const LABELS = {
     jp: '注意：催眠カエルの殿堂など他のデイリーも価値がありますが、{I-I/Stamina}ではなく{I-I/Frog Hall Ticket}を使用します。',
     kr: '참고: 최면 개구리의 전당 등 다른 일일 과제도 가치 있지만, {I-I/Stamina}이 아닌 {I-I/Frog Hall Ticket}을 사용합니다.',
     zh: '注意：催眠青蛙殿堂等其他每日任务也很有价值，但使用{I-I/Frog Hall Ticket}而非{I-I/Stamina}。',
-    fr: "Note : D'autres dailies comme le Hypnotic Frog Hall sont aussi intéressantes, mais elles utilisent des {I-I/Frog Hall Ticket} et non de la {I-I/Stamina}.",
+    fr: "Note : D'autres dailies comme le Hypnotic Frog Hall sont aussi intéressantes, mais elles utilisent des {I-I/Frog Hall Ticket} et non de l'{I-I/Stamina}.",
     es: 'Nota: Otras misiones diarias como el Salón de Ranas Hipnóticas también son valiosas, pero usan {I-I/Frog Hall Ticket}, no {I-I/Stamina}.',
   },
 } as const satisfies Record<string, LocalizedText>;
@@ -300,7 +300,7 @@ export const SWEEP_ROWS: SweepRow[] = [
       jp: '{I-I/Gold}・6★赤装備・{I-I/Survey Points}・{I-I/Legendary Reforge Catalyst}の主な入手先',
       kr: '{I-I/Gold}, 6★ 레드 장비, {I-I/Survey Points} & {I-I/Legendary Reforge Catalyst} 주요 수급처',
       zh: '{I-I/Gold}、6★红装、{I-I/Survey Points}和{I-I/Legendary Reforge Catalyst}的主要来源',
-      fr: 'Source principale de {I-I/Gold}, gear rouge 6★, {I-I/Survey Points} et {I-I/Legendary Reforge Catalyst}',
+      fr: "Source principale d'{I-I/Gold}, gear rouge 6★, {I-I/Survey Points} et {I-I/Legendary Reforge Catalyst}",
       es: 'Fuente principal de {I-I/Gold}, equipo rojo 6★, {I-I/Survey Points} y {I-I/Legendary Reforge Catalyst}',
     },
   },
@@ -329,7 +329,7 @@ export const SWEEP_OPTIONAL: SweepRow = {
     jp: '{I-I/Armor Glunite}の精製用{I-I/Armor Glunite Fragment}と6★伝説装備（ステータスが悪ければ超越素材）',
     kr: '{I-I/Armor Glunite} 제작용 {I-I/Armor Glunite Fragment} 및 6★ 전설 장비（스탯이 안 좋으면 초월 재료）',
     zh: '提供用于合成{I-I/Armor Glunite}的{I-I/Armor Glunite Fragment}及6★传说装备（属性差时用于超越材料）',
-    fr: "Fournit des {I-I/Armor Glunite Fragment} pour crafter de l'{I-I/Armor Glunite} et du gear legendary 6★ (fodder de transcend si les stats sont mauvaises)",
+    fr: 'Fournit des {I-I/Armor Glunite Fragment} pour crafter de la {I-I/Armor Glunite} et du gear legendary 6★ (fodder de transcend si les stats sont mauvaises)',
     es: 'Proporciona {I-I/Armor Glunite Fragment} para crear {I-I/Armor Glunite} y equipo legendario 6★ (fodder de trascendencia si los stats son malos)',
   },
 };

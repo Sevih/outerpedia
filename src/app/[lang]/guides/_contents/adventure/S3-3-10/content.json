@@ -60,7 +60,7 @@
         "jp": "AoE {D/BT_REMOVE_BUFF}持ち。",
         "kr": "광역 {D/BT_REMOVE_BUFF} 보유.",
         "zh": "拥有范围{D/BT_REMOVE_BUFF}。",
-        "fr": "Pour le {D/BT_REMOVE_BUFF} AoE.",
+        "fr": "Pour l'{D/BT_REMOVE_BUFF} AoE.",
         "es": "Para {D/BT_REMOVE_BUFF} AoE."
       }
     },

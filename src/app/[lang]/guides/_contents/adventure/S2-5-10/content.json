@@ -14,7 +14,7 @@
       "kr": "{B/BT_REMOVE_DEBUFF}와 {B/BT_IMMUNE}을 가진 캐릭터 2명으로 {D/BT_STONE} 메커니즘에 대응하세요.",
       "zh": "使用2个角色通过{B/BT_REMOVE_DEBUFF}和{B/BT_IMMUNE}来应对{D/BT_STONE}机制。",
       "fr": "Utilisez 2 personnages pour gérer le mécanisme {D/BT_STONE} avec {B/BT_REMOVE_DEBUFF} et {B/BT_IMMUNE}.",
-      "es": "Usa 2 personajes para manejar las mecánicas de {D/BT_STONE} con {B/BT_REMOVE_DEBUFF} y {B/BT_IMMUNE}."
+      "es": "Usa 2 personajes para manejar las mecánicas de {D/BT_STONE} con {B/BT_REMOVE_DEBUFF} e {B/BT_IMMUNE}."
     },
     {
       "en": "If damage is a problem, try to bring a character that can prevent boss from taking buff with {D/BT_SEALED}.",

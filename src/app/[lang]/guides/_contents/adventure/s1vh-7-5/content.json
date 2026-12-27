@@ -66,7 +66,7 @@
         "kr": "여기서 가장 좋은 {C/Healer} 옵션은 다음과 같습니다. 이 옵션들은 모두 아군 팀원들에게 {B/DEBUFF_REMOVAL}와 {B/IMMUNITY}을 제공합니다.",
         "zh": "这里列出的最佳{C/Healer}选项：它们都能为你的队伍{B/DEBUFF_REMOVAL}并提供{B/IMMUNITY}。",
         "fr": "Les meilleures options de {C/Healer} ici : elles apportent toutes {B/DEBUFF_REMOVAL} et {B/IMMUNITY} à votre équipe.",
-        "es": "Estas son las mejores opciones de {C/Healer}: todas proporcionan {B/DEBUFF_REMOVAL} y {B/IMMUNITY} a tu equipo."
+        "es": "Estas son las mejores opciones de {C/Healer}: todas proporcionan {B/DEBUFF_REMOVAL} e {B/IMMUNITY} a tu equipo."
       }
     },
     {

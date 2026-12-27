@@ -36,7 +36,7 @@
         "jp": "{D/BT_DOT_CURSE}チーム。{P/Monad Eva}の{B/BT_CALL_BACKUP}で{D/BT_DOT_CURSE}をより多く蓄積できる。",
         "kr": "{D/BT_DOT_CURSE} 팀. {P/Monad Eva}의 {B/BT_CALL_BACKUP}으로 {D/BT_DOT_CURSE}를 더 많이 쌓을 수 있음.",
         "zh": "{D/BT_DOT_CURSE}队伍。{P/Monad Eva}的{B/BT_CALL_BACKUP}可叠加更多{D/BT_DOT_CURSE}。",
-        "fr": "Équipe {D/BT_DOT_CURSE}. Le {B/BT_CALL_BACKUP} de {P/Monad Eva} aide à empiler plus de {D/BT_DOT_CURSE}.",
+        "fr": "Équipe {D/BT_DOT_CURSE}. L'{B/BT_CALL_BACKUP} de {P/Monad Eva} aide à empiler plus de {D/BT_DOT_CURSE}.",
         "es": "Equipo de {D/BT_DOT_CURSE}. El {B/BT_CALL_BACKUP} de {P/Monad Eva} ayuda a acumular más {D/BT_DOT_CURSE}."
       }
     ]

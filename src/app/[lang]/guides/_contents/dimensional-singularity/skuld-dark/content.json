@@ -76,7 +76,7 @@
             "jp": "{D/BT_EXTEND_DEBUFF}で{D/ETERNAL_BLEEDING}スタックを維持する。{P/Akari}は加えて{D/BT_SEALED}を付与する。{P/Akari}には{I-T/Rogue's Charm}、{P/Maxie}には{I-T/Mage's Charm}を装備する。",
             "kr": "{D/BT_EXTEND_DEBUFF}로 {D/ETERNAL_BLEEDING} 스택을 유지합니다. {P/Akari}는 추가로 {D/BT_SEALED}를 부여합니다. {P/Akari}에게는 {I-T/Rogue's Charm}, {P/Maxie}에게는 {I-T/Mage's Charm}을 장착하세요.",
             "zh": "以{D/BT_EXTEND_DEBUFF}维持{D/ETERNAL_BLEEDING}层数；{P/Akari}还会附加{D/BT_SEALED}。{P/Akari}装备{I-T/Rogue's Charm}，{P/Maxie}装备{I-T/Mage's Charm}。",
-            "fr": "{D/BT_EXTEND_DEBUFF} pour maintenir les stacks d'{D/ETERNAL_BLEEDING} actifs ; {P/Akari} ajoute aussi {D/BT_SEALED}. Équipez {I-T/Rogue's Charm} sur {P/Akari} et {I-T/Mage's Charm} sur {P/Maxie}.",
+            "fr": "{D/BT_EXTEND_DEBUFF} pour maintenir les stacks de {D/ETERNAL_BLEEDING} actifs ; {P/Akari} ajoute aussi {D/BT_SEALED}. Équipez {I-T/Rogue's Charm} sur {P/Akari} et {I-T/Mage's Charm} sur {P/Maxie}.",
             "es": "{D/BT_EXTEND_DEBUFF} para mantener vivas las cargas de {D/ETERNAL_BLEEDING}; {P/Akari} también añade {D/BT_SEALED}. Usa {I-T/Rogue's Charm} en {P/Akari} y {I-T/Mage's Charm} en {P/Maxie}."
           }
         },
@@ -137,7 +137,7 @@
             "kr": "협공, WG 피해 연계의 시작점, {B/BT_REVIVAL}과 {B/BT_INVINCIBLE}을 제공합니다.",
             "zh": "夹攻、作为WG伤害连携的起点，并提供{B/BT_REVIVAL}与{B/BT_INVINCIBLE}。",
             "fr": "Attaques doubles, amorce la chaîne de dégâts de WG et apporte {B/BT_REVIVAL} et {B/BT_INVINCIBLE}.",
-            "es": "Ataques duales, inicia la cadena de daño WG y proporciona {B/BT_REVIVAL} y {B/BT_INVINCIBLE}."
+            "es": "Ataques duales, inicia la cadena de daño WG y proporciona {B/BT_REVIVAL} e {B/BT_INVINCIBLE}."
           }
         },
         {
@@ -148,7 +148,7 @@
             "kr": "하나를 선택하세요 — ‘{P/Leo}’는 재사용 대기시간 감소 연쇄의 시작 효과와 ‘{B/BT_INVINCIBLE}’를 제공하며, ‘{P/Demiurge Drakhan}’는 AoE 피해 감소, ‘{S/PEN%}’ 버프, ‘{B/BT_BARRIER}’ 및 WG 피해 지원 효과를 제공합니다.",
             "zh": "选一个——{P/Leo}提供了一个冷却时间缩减链的起始道具和{B/BT_INVINCIBLE}；{P/Demiurge Drakhan}则提供范围伤害减免、{S/PEN%}增益效果、{B/BT_BARRIER}以及对WG伤害的加成。",
             "fr": "Faites votre choix : « {P/Leo} » propose un déclencheur de chaîne de réduction des temps de recharge et « {B/BT_INVINCIBLE} » ; « {P/Demiurge Drakhan} » offre une réduction des dégâts de zone, un bonus « {S/PEN%} », « {B/BT_BARRIER} » et un soutien aux dégâts WG.",
-            "es": "Elige uno — {P/Leo} aporta un iniciador de cadena de reducción de cooldown y {B/BT_INVINCIBLE}; {P/Demiurge Drakhan} aporta reducción de daño AoE, bono de {S/PEN%}, {B/BT_BARRIER} y soporte de daño WG."
+            "es": "Elige uno — {P/Leo} aporta un iniciador de cadena de reducción de cooldown e {B/BT_INVINCIBLE}; {P/Demiurge Drakhan} aporta reducción de daño AoE, bono de {S/PEN%}, {B/BT_BARRIER} y soporte de daño WG."
           }
         }
       ]
@@ -171,7 +171,7 @@
             "kr": "{I-W/Heartunder's Blade}를 사용해 {D/BT_DOT_BURN}, {B/BT_RUN_PASSIVE_SKILL_ON_TURN_END_DEFENDER} 및 {B/BT_UNDEAD}, {SK/Mero|S3}에 주 DPS를 가한 뒤, 턴이 다 소진될 때까지 {SK/Mero|S2} (버스트 1)을 반복합니다.",
             "zh": "主要输出职业使用{I-W/Heartunder's Blade}，对{D/BT_DOT_BURN}、{B/BT_RUN_PASSIVE_SKILL_ON_TURN_END_DEFENDER}和{B/BT_UNDEAD}施放技能，随后使用{SK/Mero|S3}，然后重复{SK/Mero|S2}（爆发1）直至回合结束。",
             "fr": "DPS principal avec « {I-W/Heartunder's Blade} » pour « {D/BT_DOT_BURN} », « {B/BT_RUN_PASSIVE_SKILL_ON_TURN_END_DEFENDER} » et « {B/BT_UNDEAD} », « {SK/Mero|S3} », puis répétez « {SK/Mero|S2} » (burst 1) jusqu’à ce que les tours soient épuisés.",
-            "es": "DPS principal con {I-W/Heartunder's Blade} para {D/BT_DOT_BURN}, {B/BT_RUN_PASSIVE_SKILL_ON_TURN_END_DEFENDER} y {B/BT_UNDEAD}, {SK/Mero|S3} luego repite {SK/Mero|S2} (burst 1) hasta que se agoten los turnos."
+            "es": "DPS principal con {I-W/Heartunder's Blade} para {D/BT_DOT_BURN}, {B/BT_RUN_PASSIVE_SKILL_ON_TURN_END_DEFENDER} e {B/BT_UNDEAD}, {SK/Mero|S3} luego repite {SK/Mero|S2} (burst 1) hasta que se agoten los turnos."
           }
         },
         {
@@ -181,7 +181,7 @@
             "jp": "{B/BT_REMOVE_DEBUFF} / {B/BT_IMMUNE} を使って、{P/Mero}のバフがまだすべて発動していない場合に、{D/BT_SEALED}を排除する。",
             "kr": "{B/BT_REMOVE_DEBUFF} / {B/BT_IMMUNE}: {P/Mero}의 버프가 모두 적용되지 않았을 때 {D/BT_SEALED}를 제거하기 위해.",
             "zh": "{B/BT_REMOVE_DEBUFF} / 使用{B/BT_IMMUNE}来消除{D/BT_SEALED}，当{P/Mero}尚未激活所有增益效果时。",
-            "fr": "{B/BT_REMOVE_DEBUFF} / {B/BT_IMMUNE} pour se débarrasser d'{D/BT_SEALED} lorsque {P/Mero} n'a pas encore tous ses buffs actifs.",
+            "fr": "{B/BT_REMOVE_DEBUFF} / {B/BT_IMMUNE} pour se débarrasser de {D/BT_SEALED} lorsque {P/Mero} n'a pas encore tous ses buffs actifs.",
             "es": "{B/BT_REMOVE_DEBUFF}/{B/BT_IMMUNE} para deshacerse de {D/BT_SEALED} cuando {P/Mero} aún no tiene todos sus bonos activos."
           }
         },

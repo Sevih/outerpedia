@@ -99,7 +99,7 @@
             "kr": "메인 딜러 — {I-W/Heartunder's Blade}로 {D/BT_DOT_BURN}을 부여하고, 자신에게 {B/BT_COUNTERATTACK}과 {B/BT_UNDEAD}를 부여합니다. S3 후 턴이 다할 때까지 S2(버스트 1)를 반복합니다.",
             "zh": "主C — 装备{I-W/Heartunder's Blade}附加{D/BT_DOT_BURN}，自身附加{B/BT_COUNTERATTACK}与{B/BT_UNDEAD}。先开S3，然后循环S2（爆发1阶）直到回合数耗尽。",
             "fr": "DPS principal — équipe {I-W/Heartunder's Blade} pour {D/BT_DOT_BURN} ; s'applique lui-même {B/BT_COUNTERATTACK} et {B/BT_UNDEAD}. S3 puis boucle de S2 (burst 1) jusqu'à épuisement des tours.",
-            "es": "DPS principal — equipa {I-W/Heartunder's Blade} para {D/BT_DOT_BURN}; se autoaplica {B/BT_COUNTERATTACK} y {B/BT_UNDEAD}. Usa S3, luego repite S2 (burst 1) hasta que se acaben los turnos."
+            "es": "DPS principal — equipa {I-W/Heartunder's Blade} para {D/BT_DOT_BURN}; se autoaplica {B/BT_COUNTERATTACK} e {B/BT_UNDEAD}. Usa S3, luego repite S2 (burst 1) hasta que se acaben los turnos."
           }
         },
         {
@@ -175,7 +175,7 @@
             "jp": "3体から選択。任意の6★{C/Ranger|Vanguard}は汎用{B/BT_STAT|ST_ATK}バッファーとして機能する — ただし{P/Demiurge Vlada}は避ける（行動ゲージ獲得効率を減少させ、{P/Mero}の反撃発動機会を奪うため）。",
             "kr": "3명 중 선택. 임의의 6★ {C/Ranger|Vanguard}는 범용 {B/BT_STAT|ST_ATK} 버퍼로 사용 가능 — 단, {P/Demiurge Vlada}는 피하세요(행동 게이지 획득 효율을 감소시켜 {P/Mero}의 반격 발동 기회를 줄입니다).",
             "zh": "三选一。任意6★{C/Ranger|Vanguard}可作为通用{B/BT_STAT|ST_ATK}增益 — 但避免选用{P/Demiurge Vlada}，她会降低首领的行动值获取效率，从而减少{P/Mero}的反击触发机会。",
-            "fr": "À choisir parmi 3. N'importe quel {C/Ranger|Vanguard} 6★ fait office de buffeur générique de {B/BT_STAT|ST_ATK} — évitez {P/Demiurge Vlada} car sa réduction d'efficacité de gain de priorité coûte des déclenchements de contre-attaque à {P/Mero}.",
+            "fr": "À choisir parmi 3. N'importe quel {C/Ranger|Vanguard} 6★ fait office de buffeur générique d'{B/BT_STAT|ST_ATK} — évitez {P/Demiurge Vlada} car sa réduction d'efficacité de gain de priorité coûte des déclenchements de contre-attaque à {P/Mero}.",
             "es": "Elige 3. Cualquier {C/Ranger|Vanguard} de 6★ funciona como proveedor genérico de {B/BT_STAT|ST_ATK} — evita a {P/Demiurge Vlada} ya que su reducción de ganancia de prioridad cuesta {P/Mero} activaciones de contraataque."
           }
         }
@@ -202,7 +202,7 @@
             "jp": "{D/BT_EXTEND_DEBUFF}で{D/ETERNAL_BLEEDING}スタックを維持する。",
             "kr": "{D/BT_EXTEND_DEBUFF}로 {D/ETERNAL_BLEEDING} 스택을 유지합니다.",
             "zh": "以{D/BT_EXTEND_DEBUFF}维持{D/ETERNAL_BLEEDING}层数。",
-            "fr": "{D/BT_EXTEND_DEBUFF} pour maintenir les stacks d'{D/ETERNAL_BLEEDING} actifs.",
+            "fr": "{D/BT_EXTEND_DEBUFF} pour maintenir les stacks de {D/ETERNAL_BLEEDING} actifs.",
             "es": "{D/BT_EXTEND_DEBUFF} para mantener vivas las cargas de {D/ETERNAL_BLEEDING}."
           }
         },

@@ -39,7 +39,7 @@
           "jp": "{P/Dianne}は{P/Iota}が最高ATKを持つ必要があり、S1で毎ターンプッシュします。",
           "kr": "{P/Dianne}은 {P/Iota}가 가장 높은 ATK를 가져야 하며 S1로 매 턴 푸시합니다.",
           "zh": "{P/Dianne}需要{P/Iota}拥有最高ATK，用S1每回合推动她。",
-          "fr": "{P/Dianne} a besoin que {P/Iota} ait l'ATK la plus haute pour la pousser à chaque tour via son S1.",
+          "fr": "{P/Dianne} a besoin qu'{P/Iota} ait l'ATK la plus haute pour la pousser à chaque tour via son S1.",
           "es": "{P/Dianne} necesita que {P/Iota} tenga el ATQ más alto para empujarla cada turno con S1."
         },
         {
@@ -47,7 +47,7 @@
           "jp": "P1でCPを貯め、{P/Iota}と{P/Valentine}の行動順減少でボスをロックダウンします。",
           "kr": "P1에서 CP를 쌓고 {P/Iota}와 {P/Valentine}의 행동 순서 감소로 보스를 잠급니다.",
           "zh": "在P1积累CP，用{P/Iota}和{P/Valentine}的行动顺序减少锁住首领。",
-          "fr": "Stockez des CP en P1 et verrouillez le boss avec la réduction de priority de {P/Iota} et {P/Valentine}.",
+          "fr": "Stockez des CP en P1 et verrouillez le boss avec la réduction de priority d'{P/Iota} et {P/Valentine}.",
           "es": "Genera CP en la F1 y bloquea al jefe usando la reducción de prioridad de {P/Iota} y {P/Valentine}."
         },
         {
@@ -63,7 +63,7 @@
           "jp": "ボスを1回ブレイクし、WGを1-2に減らし、{P/Iota}のS3/S2B2で無敵を付与します。",
           "kr": "보스를 1회 브레이크하고 WG를 1-2로 줄이고 {P/Iota}의 S3/S2B2로 무적을 부여합니다.",
           "zh": "使首领力竭一次，将WG降到1-2，用{P/Iota}的S3/S2B2施加无敌。",
-          "fr": "Breakez le boss une fois, réduisez la WG à 1-2, appliquez Invulnerable avec le S3/S2B2 de {P/Iota}.",
+          "fr": "Breakez le boss une fois, réduisez la WG à 1-2, appliquez Invulnerable avec le S3/S2B2 d'{P/Iota}.",
           "es": "Rompe al jefe una vez, reduce el WG a 1-2, aplica Invulnerable con S3/S2B2 de {P/Iota}."
         },
         {

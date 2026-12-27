@@ -639,7 +639,7 @@
                 "jp": "攻撃力は{P/Akari}より高く（{P/Monad Eva}が{P/Maxie}と連携するため）",
                 "kr": "공격력은 {P/Akari}보다 높게 ({P/Monad Eva}가 {P/Maxie}와 협공하도록)",
                 "zh": "攻击力必须比{P/Akari}高（让{P/Monad Eva}与{P/Maxie}夹攻）",
-                "fr": "L'ATK doit être supérieure à celle de {P/Akari} (pour que {P/Monad Eva} fasse son attaque double avec {P/Maxie})",
+                "fr": "L'ATK doit être supérieure à celle d'{P/Akari} (pour que {P/Monad Eva} fasse son attaque double avec {P/Maxie})",
                 "es": "El Ataque debe ser mayor que el de {P/Akari} (así {P/Monad Eva} hace ataque dual con {P/Maxie})"
               },
               {

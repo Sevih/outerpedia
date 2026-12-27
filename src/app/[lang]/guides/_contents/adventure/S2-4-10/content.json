@@ -21,7 +21,7 @@
       "jp": "ボスは免疫がないため、{D/BT_SEALED_RECEIVE_HEAL}を持参しましょう。",
       "kr": "보스는 면역이 없으므로 {D/BT_SEALED_RECEIVE_HEAL}를 가져가세요.",
       "zh": "首领没有免疫，所以携带{D/BT_SEALED_RECEIVE_HEAL}。",
-      "fr": "Le Boss n'a aucune immunité : emmenez du {D/BT_SEALED_RECEIVE_HEAL}.",
+      "fr": "Le Boss n'a aucune immunité : emmenez de l'{D/BT_SEALED_RECEIVE_HEAL}.",
       "es": "El jefe no tiene inmunidades, así que lleva {D/BT_SEALED_RECEIVE_HEAL}."
     },
     {

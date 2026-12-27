@@ -496,7 +496,7 @@ export const LABELS = {
     kr: '"resist(저항)"는 이 판정을 이기는 것입니다. {S/RES} 수치가 상대의 {S/EFF} 수치보다 높으면 디버프 적중 확률은 100 / (100 + RES − EFF)가 됩니다. 디버프에만 해당하며, {B/BT_IMMUNE} 효과는 디버프를 아예 막습니다(강화 효과 해제와 강탈은 제외).',
     zh: '“resist（抵抗）”就是赢下这次判定。{S/RES}高于对方的{S/EFF}时，减益的命中率为 100 / (100 + RES − EFF)。只针对减益，而{B/BT_IMMUNE}则直接阻挡（解除和夺取强化效果除外）。',
     fr: "Résister, c'est gagner ce test. Quand {S/RES} dépasse {S/EFF} chez l'attaquant, la chance de poser un debuff vaut 100 / (100 + RES − EFF). Cela ne concerne que les debuffs, et {B/BT_IMMUNE} les bloque d'office (retrait et vol de buffs à part).",
-    es: 'Resistir es ganar esta comprobación. Cuando {S/RES} supera a {S/EFF} del atacante, la probabilidad de aplicar un debuff es 100 / (100 + RES − EFF). Solo afecta a los debuffs, y {B/BT_IMMUNE} los bloquea directamente (salvo la eliminación y el robo de buffs).',
+    es: 'Resistir es ganar esta comprobación. Cuando {S/RES} supera a {S/EFF} del atacante, la probabilidad de aplicar un debuff es 100 / (100 + RES − EFF). Solo afecta a los debuffs, e {B/BT_IMMUNE} los bloquea directamente (salvo la eliminación y el robo de buffs).',
   },
   sFormula: {
     en: "A hit multiplies the skill's scaling stat (Attack most often), the skill's own multiplier, the Defense mitigation (which Penetration lowers), the pool of damage modifiers and the elemental advantage. The full formula is in the {L/Stats guide|/guides/general-guides/stats}, and the {L/Damage Calculator|/damage-calculator} applies it.",
@@ -741,7 +741,7 @@ export const LABELS = {
     jp: 'Outerplaneでは選抜スカウト（Start Dash）にあたります。新規アカウント向けのバナーで、{P/Ame}、{P/Rey}、{P/Rin}、{P/Vlada}のうち1人が手に入ります。確定システムの対象外です。{L/無料ヒーロー&スターターバナー|/guides/general-guides/free-heroes-start-banner}を参照。',
     kr: 'Outerplane에서는 선별 동료 영입(Start Dash)에 해당합니다. 신규 계정용 배너로, {P/Ame}, {P/Rey}, {P/Rin}, {P/Vlada} 중 한 명을 얻습니다. 확정 시스템은 적용되지 않습니다. {L/무료 영웅 & 스타터 배너|/guides/general-guides/free-heroes-start-banner} 참고.',
     zh: '在Outerplane里对应甄选招募（Start Dash）：面向新账号的卡池，可获得{P/Ame}、{P/Rey}、{P/Rin}、{P/Vlada}中的一位。它不适用保底系统。参见{L/免费同伴和新手卡池|/guides/general-guides/free-heroes-start-banner}。',
-    fr: "Dans Outerplane, le Start Dash Recruitment : la bannière des nouveaux comptes, qui donne l'un de {P/Ame}, {P/Rey}, {P/Rin} ou {P/Vlada}. Il n'a pas de garantie de Recruit. Voir {L/Héros gratuits & Starter Banners|/guides/general-guides/free-heroes-start-banner}.",
+    fr: "Dans Outerplane, le Start Dash Recruitment : la bannière des nouveaux comptes, qui donne l'un d'{P/Ame}, {P/Rey}, {P/Rin} ou {P/Vlada}. Il n'a pas de garantie de Recruit. Voir {L/Héros gratuits & Starter Banners|/guides/general-guides/free-heroes-start-banner}.",
     es: 'En Outerplane, el Reclutamiento Start Dash: el banner de las cuentas nuevas, que da uno de {P/Ame}, {P/Rey}, {P/Rin} o {P/Vlada}. No tiene garantía de reclutamiento. Consulta {L/Héroes gratis y Banners iniciales|/guides/general-guides/free-heroes-start-banner}.',
   },
   eRate: {

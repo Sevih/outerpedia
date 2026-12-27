@@ -17,7 +17,7 @@
       "jp": "ボスの{B/BT_INVINCIBLE}を{D/BT_STEAL_BUFF}。",
       "kr": "보스의 {B/BT_INVINCIBLE}을 {D/BT_STEAL_BUFF}.",
       "zh": "{D/BT_STEAL_BUFF}首领的{B/BT_INVINCIBLE}。",
-      "fr": "{D/BT_STEAL_BUFF} le {B/BT_INVINCIBLE} du boss.",
+      "fr": "{D/BT_STEAL_BUFF} l'{B/BT_INVINCIBLE} du boss.",
       "es": "{B/BT_INVINCIBLE} del jefe {D/BT_STEAL_BUFF}."
     }
   },
@@ -28,7 +28,7 @@
       "jp": "ボスの{B/BT_INVINCIBLE}を{D/BT_REMOVE_BUFF}。",
       "kr": "보스의 {B/BT_INVINCIBLE}을 {D/BT_REMOVE_BUFF}.",
       "zh": "{D/BT_REMOVE_BUFF}首领的{B/BT_INVINCIBLE}。",
-      "fr": "{D/BT_REMOVE_BUFF} le {B/BT_INVINCIBLE} du boss.",
+      "fr": "{D/BT_REMOVE_BUFF} l'{B/BT_INVINCIBLE} du boss.",
       "es": "{B/BT_INVINCIBLE} del jefe {D/BT_REMOVE_BUFF}."
     }
   },
@@ -62,7 +62,7 @@
       "kr": "{B/BT_STAT|ST_SPEED}와 {B/BT_INVINCIBLE} 서포트.",
       "zh": "{B/BT_STAT|ST_SPEED}和{B/BT_INVINCIBLE}辅助。",
       "fr": "Support {B/BT_STAT|ST_SPEED} et {B/BT_INVINCIBLE}.",
-      "es": "Soporte de {B/BT_STAT|ST_SPEED} y {B/BT_INVINCIBLE}."
+      "es": "Soporte de {B/BT_STAT|ST_SPEED} e {B/BT_INVINCIBLE}."
     }
   }
 ]

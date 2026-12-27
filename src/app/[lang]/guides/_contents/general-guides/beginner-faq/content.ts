@@ -991,7 +991,7 @@ export const LABELS = {
     jp: '{P/Delta}のスキルは{S/ATK}の代わりに最大HPに比例：{S/HP}を重視',
     kr: '{P/Delta}의 스킬은 {S/ATK} 대신 최대 HP에 비례: {S/HP}에 집중',
     zh: '{P/Delta}的技能按最大生命代替{S/ATK}缩放：专注{S/HP}',
-    fr: 'Les skills de {P/Delta} scalent proportionnellement au Max HP au lieu de {S/ATK} : concentrez-vous sur {S/HP}',
+    fr: "Les skills de {P/Delta} scalent proportionnellement au Max HP au lieu d'{S/ATK} : concentrez-vous sur {S/HP}",
     es: 'Los skills de {P/Delta} escalan proporcional a la Vida Máxima en lugar de {S/ATK}: Enfócate en {S/HP}',
   },
   stellaHpBonus: {

@@ -17,7 +17,7 @@
       "jp": "{D/BT_STUN}免疫と{D/BT_STUN}を解除する{B/BT_EXTEND_DEBUFF}を持つ{E/Light} {C/Ranger}。",
       "kr": "{D/BT_STUN} 면역과 {D/BT_STUN}을 해제하는 {B/BT_EXTEND_DEBUFF}를 가진 {E/Light} {C/Ranger}.",
       "zh": "拥有{D/BT_STUN}免疫和可解除{D/BT_STUN}的{B/BT_EXTEND_DEBUFF}的{E/Light} {C/Ranger}。",
-      "fr": "{C/Ranger} {E/Light} avec immunité au {D/BT_STUN} et {B/BT_EXTEND_DEBUFF} pour purifier {D/BT_STUN}.",
+      "fr": "{C/Ranger} {E/Light} avec immunité à l'effet {D/BT_STUN} et {B/BT_EXTEND_DEBUFF} pour purifier {D/BT_STUN}.",
       "es": "{E/Light} {C/Ranger} con inmunidad a {D/BT_STUN} y {B/BT_EXTEND_DEBUFF} para purificar {D/BT_STUN}."
     }
   },

@@ -32,7 +32,7 @@
           "jp": "{B/BT_IMMUNE}を保有する対象は行動終了時にボスのWGを2回復させる — 無闇な免疫付与は避ける。",
           "kr": "{B/BT_IMMUNE}을 보유한 대상은 행동 종료 시 보스의 WG를 2 회복시킵니다 — 무분별한 면역 부여는 피하세요.",
           "zh": "持有{B/BT_IMMUNE}的目标在行动结束时为首领恢复2点WG — 避免无差别地附加免疫。",
-          "fr": "Une cible dotée de {B/BT_IMMUNE} restaure 2 de WG au Boss en fin de tour — évitez l'Immunité généralisée.",
+          "fr": "Une cible dotée d'{B/BT_IMMUNE} restaure 2 de WG au Boss en fin de tour — évitez l'Immunité généralisée.",
           "es": "Un objetivo que tenga {B/BT_IMMUNE} restaura 2 WG para el jefe al final del turno — evita la Inmunidad general."
         },
         {
@@ -70,7 +70,7 @@
             "jp": "単騎キャリア — {SK/Gnosis Dahlia|S2}によるダメージ制限で狂暴化バーストを耐える。6★を強く推奨。5★でもS3スキルターンをリセットすれば機能するが多くのターンを要する。",
             "kr": "단독 메인 딜러 — {SK/Gnosis Dahlia|S2}의 피해 제한으로 광폭화 폭딜 페이즈를 버팁니다. 6★를 강력히 권장하며, 5★도 S3 쿨타임 초기화로 가능하지만 많은 턴이 필요합니다.",
             "zh": "单核主C — {SK/Gnosis Dahlia|S2}提供的伤害上限可应对狂暴化爆发。强烈推荐6★，5★可通过重置S3冷却运作但需消耗大量回合。",
-            "fr": "Carry solo — la limite de dégâts de {SK/Gnosis Dahlia|S2} lui permet de survivre aux phases de burst de Berserk. 6★ fortement recommandée ; la 5★ fonctionne en réinitialisant le cooldown de son S3 mais coûte de nombreux tours.",
+            "fr": "Carry solo — la limite de dégâts d'{SK/Gnosis Dahlia|S2} lui permet de survivre aux phases de burst de Berserk. 6★ fortement recommandée ; la 5★ fonctionne en réinitialisant le cooldown de son S3 mais coûte de nombreux tours.",
             "es": "Carry en solitario — el límite de daño de {SK/Gnosis Dahlia|S2} le permite sobrevivir a las fases de ráfaga Berserk. 6★ muy recomendado; el 5★ funciona reiniciando el tiempo de reutilización de su S3, pero cuesta muchos turnos."
           }
         },

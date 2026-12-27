@@ -117,7 +117,7 @@
             "jp": "{D/BT_EXTEND_DEBUFF}と共に他のデバフを付与。",
             "kr": "{D/BT_EXTEND_DEBUFF}와 함께 다른 디버프 제공.",
             "zh": "在{D/BT_EXTEND_DEBUFF}的同时带来其他减益。",
-            "fr": "Apportez d'autres debuffs en plus de {D/BT_EXTEND_DEBUFF}.",
+            "fr": "Apportez d'autres debuffs en plus d'{D/BT_EXTEND_DEBUFF}.",
             "es": "Trae otros debuffs junto a {D/BT_EXTEND_DEBUFF}."
           }
         },

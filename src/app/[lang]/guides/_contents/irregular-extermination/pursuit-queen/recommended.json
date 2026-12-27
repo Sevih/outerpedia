@@ -50,7 +50,7 @@
       "jp": "{D/BT_EXTEND_DEBUFF}で{D/BT_STUN}の持続時間を延長できる。",
       "kr": "{D/BT_EXTEND_DEBUFF}로 {D/BT_STUN} 지속 시간을 연장할 수 있다.",
       "zh": "可以用{D/BT_EXTEND_DEBUFF}延长{D/BT_STUN}持续时间。",
-      "fr": "Peut prolonger la durée du {D/BT_STUN} avec {D/BT_EXTEND_DEBUFF}.",
+      "fr": "Peut prolonger la durée de l'effet {D/BT_STUN} avec {D/BT_EXTEND_DEBUFF}.",
       "es": "Puede extender la duración de {D/BT_STUN} con {D/BT_EXTEND_DEBUFF}."
     }
   },
@@ -96,7 +96,7 @@
       "jp": "{D/BT_AGGRO}を解除できる。{I-A/Saint's Ring}で自身への{D/BT_AGGRO}を防げる。",
       "kr": "{D/BT_AGGRO}을 해제할 수 있다. {I-A/Saint's Ring}로 자신에게 {D/BT_AGGRO}이 걸리는 것을 방지한다.",
       "zh": "可以解除{D/BT_AGGRO}。使用{I-A/Saint's Ring}可防止自身被{D/BT_AGGRO}。",
-      "fr": "Peut cleanse {D/BT_AGGRO}. Utiliser le {I-A/Saint's Ring} empêche {D/BT_AGGRO} sur soi-même.",
+      "fr": "Peut cleanse {D/BT_AGGRO}. Utiliser l'{I-A/Saint's Ring} empêche {D/BT_AGGRO} sur soi-même.",
       "es": "Puede purificar {D/BT_AGGRO}. Usar {I-A/Saint's Ring} evita {D/BT_AGGRO} en sí mismo."
     }
   }

@@ -96,7 +96,7 @@
             "jp": "{P/Eternal}を使う場合はEEを外してください：追加ターンを得させたくない",
             "kr": "{P/Eternal}을 사용한다면 EE를 해제하세요: 추가 턴을 얻게 하고 싶지 않음",
             "zh": "如果使用{P/Eternal}，请移除她的EE：你不想让她获得额外回合",
-            "fr": "Si vous la jouez, retirez l'EE de {P/Eternal} : vous ne voulez pas qu'elle obtienne un tour supplémentaire",
+            "fr": "Si vous la jouez, retirez l'EE d'{P/Eternal} : vous ne voulez pas qu'elle obtienne un tour supplémentaire",
             "es": "Si la usas, quita el EE de {P/Eternal}: no quieres que consiga un turno extra"
           }
         },

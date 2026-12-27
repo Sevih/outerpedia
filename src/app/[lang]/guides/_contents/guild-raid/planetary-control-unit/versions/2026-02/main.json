@@ -158,7 +158,7 @@
             "jp": "{P/Maxie}と{P/Roxie}が十分速く、{P/Akari}がボスより速ければ調整の余地があります。",
             "kr": "{P/Maxie}와 {P/Roxie}가 충분히 빠르고 {P/Akari}가 보스보다 빠르면 조정 여지가 있습니다.",
             "zh": "只要{P/Maxie}和{P/Roxie}足够快且{P/Akari}比首领快，就有很大的调整空间。",
-            "fr": "Beaucoup de flexibilité tant que {P/Maxie} et {P/Roxie} sont assez rapides et que {P/Akari} dépasse la vitesse du Boss.",
+            "fr": "Beaucoup de flexibilité tant que {P/Maxie} et {P/Roxie} sont assez rapides et qu'{P/Akari} dépasse la vitesse du Boss.",
             "es": "Mucha flexibilidad siempre que {P/Maxie} y {P/Roxie} sean lo suficientemente rápidos y {P/Akari} supere en velocidad al jefe."
           }
         },
@@ -362,7 +362,7 @@
                 "jp": "{S/EFF}が十分なら{S/RES}+50/200ギアスもオンに",
                 "kr": "{S/EFF}이 충분하면 {S/RES} +50/200 기아스도 활성화",
                 "zh": "{S/EFF}足够的话也开启{S/RES}+50/200基亚斯",
-                "fr": "Activez le geas {S/RES} +50/200 si vous pouvez atteindre assez de {S/EFF} pour ceux-ci aussi",
+                "fr": "Activez le geas {S/RES} +50/200 si vous pouvez atteindre assez d'{S/EFF} pour ceux-ci aussi",
                 "es": "Activa el geas {S/RES} +50/200 si puedes alcanzar suficiente {S/EFF} para esos también"
               }
             ]
@@ -504,7 +504,7 @@
                 "jp": "{B/BT_STAT|ST_BUFF_CHANCE}バフが常時発動するわけではないため、ある程度の{S/EFF}が必要",
                 "kr": "{B/BT_STAT|ST_BUFF_CHANCE} 버프가 항상 활성화되지 않으므로 어느 정도의 {S/EFF}이 필요",
                 "zh": "{B/BT_STAT|ST_BUFF_CHANCE}增益不会一直生效，所以需要一些{S/EFF}",
-                "fr": "Le buff {B/BT_STAT|ST_BUFF_CHANCE} ne sera pas actif en permanence, donc un peu de {S/EFF} est nécessaire",
+                "fr": "Le buff {B/BT_STAT|ST_BUFF_CHANCE} ne sera pas actif en permanence, donc un peu d'{S/EFF} est nécessaire",
                 "es": "El bono de {B/BT_STAT|ST_BUFF_CHANCE} no estará activo todo el tiempo, así que se necesita algo de {S/EFF}"
               }
             ]

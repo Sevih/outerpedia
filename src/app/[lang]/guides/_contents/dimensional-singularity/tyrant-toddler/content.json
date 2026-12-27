@@ -110,7 +110,7 @@
             "kr": "둘 다 {D/BT_STAT|ST_SPEED}를 해제하는 {B/BT_REMOVE_DEBUFF}를 보유합니다. {P/Viella}는 {D/BT_DOT_POISON}과 {B/BT_IMMUNE}을, {P/Monad Eva}는 {B/BT_REVIVAL}, {B/BT_INVINCIBLE}, {B/BT_STAT|ST_SPEED} 버프를 더합니다.",
             "zh": "两者都具备可解除{D/BT_STAT|ST_SPEED}的{B/BT_REMOVE_DEBUFF}。{P/Viella}额外提供{D/BT_DOT_POISON}与{B/BT_IMMUNE}；{P/Monad Eva}额外提供{B/BT_REVIVAL}、{B/BT_INVINCIBLE}以及{B/BT_STAT|ST_SPEED}增益。",
             "fr": "Les deux apportent le {B/BT_REMOVE_DEBUFF} qui nettoie le {D/BT_STAT|ST_SPEED}. {P/Viella} ajoute {D/BT_DOT_POISON} et {B/BT_IMMUNE} ; {P/Monad Eva} ajoute {B/BT_REVIVAL}, {B/BT_INVINCIBLE} et un buff de {B/BT_STAT|ST_SPEED}.",
-            "es": "Ambos proporcionan el {B/BT_REMOVE_DEBUFF} que elimina el {D/BT_STAT|ST_SPEED}. {P/Viella} añade {D/BT_DOT_POISON} y {B/BT_IMMUNE}; {P/Monad Eva} añade {B/BT_REVIVAL}, {B/BT_INVINCIBLE} y un bono de {B/BT_STAT|ST_SPEED}."
+            "es": "Ambos proporcionan el {B/BT_REMOVE_DEBUFF} que elimina el {D/BT_STAT|ST_SPEED}. {P/Viella} añade {D/BT_DOT_POISON} e {B/BT_IMMUNE}; {P/Monad Eva} añade {B/BT_REVIVAL}, {B/BT_INVINCIBLE} y un bono de {B/BT_STAT|ST_SPEED}."
           }
         },
         {

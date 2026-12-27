@@ -94,7 +94,7 @@
       "kr": "디버프 해제와 {B/BT_IMMUNE}",
       "zh": "清除减益并提供{B/BT_IMMUNE}",
       "fr": "Purge des debuffs et {B/BT_IMMUNE}",
-      "es": "Limpieza y {B/BT_IMMUNE}"
+      "es": "Limpieza e {B/BT_IMMUNE}"
     },
     "dps-non-traditional-attacker-only": {
       "en": "DPS: non-traditional attacker only — must be health or defense based.",
@@ -189,7 +189,7 @@
       "jp": "{P/Demiurge Stella}または{P/Stella}は{D/BT_STUN}を受けないため、最初のスロットに配置してください。",
       "kr": "{P/Demiurge Stella} 또는 {P/Stella}는 {D/BT_STUN}을 받지 않으므로 첫 번째 슬롯에 배치하세요.",
       "zh": "将{P/Demiurge Stella}或{P/Stella}放在第一格，因为她们不会被{D/BT_STUN}。",
-      "fr": "Place {P/Demiurge Stella} ou {P/Stella} en première position car elles sont immunisées au {D/BT_STUN}.",
+      "fr": "Place {P/Demiurge Stella} ou {P/Stella} en première position car elles sont immunisées à l'effet {D/BT_STUN}.",
       "es": "Coloca a {P/Demiurge Stella} o {P/Stella} en la primera ranura ya que no pueden ser {D/BT_STUN}."
     },
     "make-sure-to-break-the": {

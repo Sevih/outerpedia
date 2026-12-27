@@ -40,7 +40,7 @@
           "jp": "ボスは多数の{D/BT_DOT_POISON}を付与するが、{D/BT_REMOVE_BUFF}は持たない — 防御バフを自由に重ねられる。",
           "kr": "보스는 다수의 {D/BT_DOT_POISON}을 부여하지만 {D/BT_REMOVE_BUFF}는 없습니다 — 방어 버프를 자유롭게 쌓을 수 있습니다.",
           "zh": "首领附加大量{D/BT_DOT_POISON}但不具备{D/BT_REMOVE_BUFF} — 可放心叠加防御性强化效果。",
-          "fr": "Le Boss applique de nombreux debuffs {D/BT_DOT_POISON} mais n'a pas de {D/BT_REMOVE_BUFF} — empilez librement les buffs défensifs.",
+          "fr": "Le Boss applique de nombreux debuffs {D/BT_DOT_POISON} mais n'a pas d'{D/BT_REMOVE_BUFF} — empilez librement les buffs défensifs.",
           "es": "El jefe aplica muchos debuffs de {D/BT_DOT_POISON} pero no tiene {D/BT_REMOVE_BUFF}: acumula bonos defensivos libremente."
         }
       ]
@@ -75,14 +75,14 @@
           "kr": "{P/Mero}를 {I-W/Heartunder's Blade}로 운영하며 반격으로 {D/BT_DOT_BURN}을 부여합니다. S3({B/BT_COUNTERATTACK}과 {B/BT_UNDEAD})로 시작 후 턴이 끝날 때까지 매턴 S2(버스트 1)을 반복하세요.",
           "zh": "以{P/Mero}为主C，装备{I-W/Heartunder's Blade}通过反击附加{D/BT_DOT_BURN}。开局使用S3（{B/BT_COUNTERATTACK}与{B/BT_UNDEAD}），然后每回合重复S2（爆发1）直至回合用尽。",
           "fr": "{P/Mero} porte l'équipe avec {I-W/Heartunder's Blade} pour s'appliquer elle-même {D/BT_DOT_BURN} sur ses contre-attaques. Commencez par S3 ({B/BT_COUNTERATTACK} et {B/BT_UNDEAD}), puis répétez S2 (burst 1) chaque tour jusqu'à épuisement des tours.",
-          "es": "{P/Mero} carga con {I-W/Heartunder's Blade} para autoaplicarse {D/BT_DOT_BURN} en sus contraataques. Empieza con S3 ({B/BT_COUNTERATTACK} y {B/BT_UNDEAD}), luego repite S2 (burst 1) cada turno hasta que se agoten los turnos."
+          "es": "{P/Mero} carga con {I-W/Heartunder's Blade} para autoaplicarse {D/BT_DOT_BURN} en sus contraataques. Empieza con S3 ({B/BT_COUNTERATTACK} e {B/BT_UNDEAD}), luego repite S2 (burst 1) cada turno hasta que se agoten los turnos."
         },
         {
           "en": "Pick 3 supports across {S/ATK} / {S/CHC} / {S/PEN%} buffers (see recommended list).",
           "jp": "{S/ATK}・{S/CHC}・{S/PEN%}バッファーから3体選ぶ（推奨リスト参照）。",
           "kr": "{S/ATK} / {S/CHC} / {S/PEN%} 버퍼 중 3명을 선택하세요(추천 목록 참조).",
           "zh": "从{S/ATK} / {S/CHC} / {S/PEN%}增益中选择3名（参考推荐列表）。",
-          "fr": "Choisissez 3 supports parmi les buffeurs de {S/ATK} / {S/CHC} / {S/PEN%} (voir la liste recommandée).",
+          "fr": "Choisissez 3 supports parmi les buffeurs d'{S/ATK} / {S/CHC} / {S/PEN%} (voir la liste recommandée).",
           "es": "Elige 3 soportes entre los potenciadores de {S/ATK} / {S/CHC} / {S/PEN%} (consulta la lista recomendada)."
         }
       ]

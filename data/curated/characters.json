@@ -877,7 +877,7 @@
           "jp": "{B/BT_EXTEND_BUFF}能力を持つ優れたサポート",
           "kr": "{B/BT_EXTEND_BUFF} 능력을 가진 뛰어난 서포터",
           "zh": "拥有{B/BT_EXTEND_BUFF}能力的出色辅助",
-          "fr": "excellent support avec la capacité de {B/BT_EXTEND_BUFF}",
+          "fr": "excellent support avec la capacité d'{B/BT_EXTEND_BUFF}",
           "es": "gran soporte con la capacidad de {B/BT_EXTEND_BUFF}"
         },
         {
@@ -1244,7 +1244,7 @@
           "jp": "{B/BT_STAT|ST_COUNTER_RATE}、{B/BT_STAT|ST_VAMPIRIC}と{I-W/Gorgon's Wrath [Ranger]}で{B/BT_UNDEAD}を常時維持可能",
           "kr": "{B/BT_STAT|ST_COUNTER_RATE}, {B/BT_STAT|ST_VAMPIRIC}와 {I-W/Gorgon's Wrath [Ranger]}로 {B/BT_UNDEAD} 상시 유지 가능",
           "zh": "{B/BT_STAT|ST_COUNTER_RATE}、{B/BT_STAT|ST_VAMPIRIC}和{I-W/Gorgon's Wrath [Ranger]}使其能持续保持{B/BT_UNDEAD}状态",
-          "es": "{B/BT_STAT|ST_COUNTER_RATE}, {B/BT_STAT|ST_VAMPIRIC} y {I-W/Gorgon's Wrath [Ranger]} le permiten mantener su {B/BT_UNDEAD} activo todo el tiempo",
+          "es": "{B/BT_STAT|ST_COUNTER_RATE}, {B/BT_STAT|ST_VAMPIRIC} e {I-W/Gorgon's Wrath [Ranger]} le permiten mantener su {B/BT_UNDEAD} activo todo el tiempo",
           "fr": "{B/BT_STAT|ST_COUNTER_RATE}, {B/BT_STAT|ST_VAMPIRIC} et {I-W/Gorgon's Wrath [Ranger]} lui permettent de garder son {B/BT_UNDEAD} actif en permanence"
         }
       }
@@ -2012,7 +2012,7 @@
           "jp": "{SK/Christina|S1}で{D/BT_REMOVE_BUFF}が可能",
           "kr": "{SK/Christina|S1}로 {D/BT_REMOVE_BUFF} 가능",
           "zh": "{SK/Christina|S1}可以{D/BT_REMOVE_BUFF}",
-          "fr": "{SK/Christina|S1} offre la capacité de {D/BT_REMOVE_BUFF}",
+          "fr": "{SK/Christina|S1} offre la capacité d'{D/BT_REMOVE_BUFF}",
           "es": "{SK/Christina|S1} la habilidad de {D/BT_REMOVE_BUFF}"
         },
         {
@@ -2644,7 +2644,7 @@
           "jp": "{SK/Kanon|S2}のパッシブにより全体攻撃を受けた際に自身に{B/BT_BARRIER}を自動付与し、クリーブ編成に対して非常に高い耐久力を発揮する",
           "kr": "{SK/Kanon|S2}의 패시브로 광역 공격을 받을 때 자신에게 {B/BT_BARRIER}를 자동 부여하여, 클리브 팀에 대해 매우 높은 내구성을 보임",
           "zh": "通过{SK/Kanon|S2}被动，在受到范围攻击时自动为自己赋予{B/BT_BARRIER}，对群攻队伍极为耐打",
-          "fr": "S'accorde automatiquement un {B/BT_BARRIER} lorsqu'elle est touchée par des attaques de zone via la passive de {SK/Kanon|S2}, la rendant exceptionnellement résistante aux équipes de cleave",
+          "fr": "S'accorde automatiquement un {B/BT_BARRIER} lorsqu'elle est touchée par des attaques de zone via la passive d'{SK/Kanon|S2}, la rendant exceptionnellement résistante aux équipes de cleave",
           "es": "Se otorga automáticamente un {B/BT_BARRIER} al recibir ataques AoE mediante su pasiva {SK/Kanon|S2}, haciéndola excepcionalmente resistente contra equipos de cleave"
         },
         {
@@ -2686,7 +2686,7 @@
           "jp": "生存とターン回転のために{B/BT_BARRIER}と{B/BT_STAT|ST_DEF}バフの維持に大きく依存するため、{D/BT_REMOVE_BUFF}や{D/BT_SEALED}を持つ敵に極めて弱い",
           "kr": "생존과 턴 순환을 위해 {B/BT_BARRIER}와 {B/BT_STAT|ST_DEF} 버프 유지에 크게 의존하므로, {D/BT_REMOVE_BUFF}나 {D/BT_SEALED}를 가진 적에게 매우 취약함",
           "zh": "高度依赖维持{B/BT_BARRIER}与{B/BT_STAT|ST_DEF}增益以生存与循环回合，因此对拥有{D/BT_REMOVE_BUFF}或{D/BT_SEALED}的敌人极为脆弱",
-          "fr": "Très dépendante du maintien de son {B/BT_BARRIER} et de ses buffs {B/BT_STAT|ST_DEF} pour survivre et enchaîner les tours, la rendant extrêmement vulnérable aux ennemis dotés de {D/BT_REMOVE_BUFF} ou {D/BT_SEALED}",
+          "fr": "Très dépendante du maintien de son {B/BT_BARRIER} et de ses buffs {B/BT_STAT|ST_DEF} pour survivre et enchaîner les tours, la rendant extrêmement vulnérable aux ennemis dotés d'{D/BT_REMOVE_BUFF} ou {D/BT_SEALED}",
           "es": "Depende en gran medida de mantener sus bonos de {B/BT_BARRIER} y {B/BT_STAT|ST_DEF} para sobrevivir y encadenar turnos, lo que la hace extremadamente vulnerable ante enemigos con {D/BT_REMOVE_BUFF} o {D/BT_SEALED}"
         },
         {
@@ -2963,7 +2963,7 @@
           "jp": "防御ユーティリティは{B/BT_BARRIER}の維持に完全に依存するため、{D/BT_REMOVE_BUFF}や{D/BT_SEALED}を持つ素早い敵に対して彼女とチームが脆弱になる",
           "kr": "방어 유틸리티가 {B/BT_BARRIER} 유지에 전적으로 의존하므로, {D/BT_REMOVE_BUFF}나 {D/BT_SEALED}를 가진 빠른 적에게 그녀와 팀이 취약해짐",
           "zh": "其防御辅助完全依赖维持{B/BT_BARRIER}，使她和队伍对拥有{D/BT_REMOVE_BUFF}或{D/BT_SEALED}的快速敌人较为脆弱",
-          "fr": "Son utilité défensive repose entièrement sur le maintien d'un {B/BT_BARRIER}, la rendant, elle et son équipe, vulnérables aux ennemis rapides dotés de {D/BT_REMOVE_BUFF} ou {D/BT_SEALED}",
+          "fr": "Son utilité défensive repose entièrement sur le maintien d'un {B/BT_BARRIER}, la rendant, elle et son équipe, vulnérables aux ennemis rapides dotés d'{D/BT_REMOVE_BUFF} ou {D/BT_SEALED}",
           "es": "Su utilidad defensiva depende completamente de mantener un {B/BT_BARRIER}, lo que la hace vulnerable a ella y a su equipo ante enemigos rápidos con {D/BT_REMOVE_BUFF} o {D/BT_SEALED}"
         },
         {
@@ -4504,7 +4504,7 @@
           "kr": "{D/BT_SEALED} 디버프에 취약하여 {B/BT_BARRIER}나 {B/BT_IMMUNE}을 부여하는 능력이 완전히 무효화될 수 있음",
           "zh": "易受{D/BT_SEALED}减益影响，会完全废除其施加{B/BT_BARRIER}和{B/BT_IMMUNE}的能力",
           "fr": "sensible aux débuffs {D/BT_SEALED} qui peuvent totalement annuler sa capacité à appliquer {B/BT_BARRIER} et {B/BT_IMMUNE}",
-          "es": "susceptible a debuffs de {D/BT_SEALED} que pueden anular completamente su capacidad de aplicar {B/BT_BARRIER} y {B/BT_IMMUNE}"
+          "es": "susceptible a debuffs de {D/BT_SEALED} que pueden anular completamente su capacidad de aplicar {B/BT_BARRIER} e {B/BT_IMMUNE}"
         },
         {
           "en": "requires all skills at max level for Its effects to be guaranteed and for it to ignore resilence",
@@ -5164,7 +5164,7 @@
           "jp": "{SK/Core Fusion Eternal|S3}により3ターンの{D/BT_STAT|ST_DEF}と{D/BT_STAT|ST_SPEED}、さらに{D/BT_SEALED_RECEIVE_HEAL}を付与でき、敵チームを無力化する比類なきデバッファー",
           "kr": "{SK/Core Fusion Eternal|S3}로 3턴간 {D/BT_STAT|ST_DEF}와 {D/BT_STAT|ST_SPEED}, {D/BT_SEALED_RECEIVE_HEAL}를 함께 부여하여 적 팀을 무력화하는 비할 데 없는 디버퍼",
           "zh": "无与伦比的减益型角色，能通过{SK/Core Fusion Eternal|S3}施加3回合的{D/BT_STAT|ST_DEF}与{D/BT_STAT|ST_SPEED}，并附带{D/BT_SEALED_RECEIVE_HEAL}，重创敌方队伍",
-          "fr": "Débuffeuse inégalée capable de paralyser l'équipe ennemie avec {D/BT_STAT|ST_DEF} et {D/BT_STAT|ST_SPEED} pendant 3 tours, ainsi que {D/BT_SEALED_RECEIVE_HEAL}, grâce à {SK/Core Fusion Eternal|S3}",
+          "fr": "Débuffeuse inégalée capable de paralyser l'équipe ennemie avec {D/BT_STAT|ST_DEF} et {D/BT_STAT|ST_SPEED} pendant 3 tours, ainsi qu'{D/BT_SEALED_RECEIVE_HEAL}, grâce à {SK/Core Fusion Eternal|S3}",
           "es": "Una debuffer sin igual capaz de paralizar al equipo enemigo con {D/BT_STAT|ST_DEF} y {D/BT_STAT|ST_SPEED} durante 3 turnos, junto con {D/BT_SEALED_RECEIVE_HEAL}, usando {SK/Core Fusion Eternal|S3}"
         },
         {

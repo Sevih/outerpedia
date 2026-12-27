@@ -65,7 +65,7 @@
         "jp": "ここで最適な{E/Fire}の{C/Healer}。{SK/Astei|S3}はチーム全体を回復し、{B/BT_IMMUNE}を付与するため、ボスの{D/BT_DOT_POISON_IR}を防げる。",
         "kr": "이곳에서 가장 좋은 {E/Fire} {C/Healer} 선택지: 그녀의 {SK/Astei|S3}는 팀 전체를 치유하고 {B/BT_IMMUNE}을 부여하여, 보스의 {D/BT_DOT_POISON_IR}을 막아 줍니다.",
         "zh": "这里最强的{E/Fire}{C/Healer}选择：她的{SK/Astei|S3}技能能为全队恢复生命值并提供{B/BT_IMMUNE}效果，从而避免受到首领的{D/BT_DOT_POISON_IR}影响。",
-        "fr": "La meilleure option de {C/Healer} {E/Fire} ici : sa {SK/Astei|S3} soigne toute l'équipe et confère {B/BT_IMMUNE}, ce qui protège du {D/BT_DOT_POISON_IR} du boss.",
+        "fr": "La meilleure option de {C/Healer} {E/Fire} ici : sa {SK/Astei|S3} soigne toute l'équipe et confère {B/BT_IMMUNE}, ce qui protège de l'effet {D/BT_DOT_POISON_IR} du boss.",
         "es": "La mejor opción de {C/Healer} de {E/Fire} aquí: su habilidad {SK/Astei|S3} cura a todo el equipo y otorga {B/BT_IMMUNE}, lo que mantiene a raya el {D/BT_DOT_POISON_IR} del jefe."
       }
     },

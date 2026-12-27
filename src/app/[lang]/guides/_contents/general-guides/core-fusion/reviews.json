@@ -32,7 +32,7 @@
         "jp": "自己バフが{B/BT_STAT|ST_ATK}から{B/BT_STAT|ST_CRITICAL_DMG_RATE}（3ターン）に変更。{E/Earth}への+20%ダメージがDEF無視に置き換え：\n{B/BT_STAT|ST_PIERCE_POWER_RATE}時：DEF20%無視。\n{E/Earth}対象：追加30%DEF無視（合計50%）。",
         "kr": "자기 버프가 {B/BT_STAT|ST_ATK}에서 {B/BT_STAT|ST_CRITICAL_DMG_RATE} (3턴)로 변경. {E/Earth} 대상 +20% 피해가 DEF 무시로 교체:\n{B/BT_STAT|ST_PIERCE_POWER_RATE} 시: DEF 20% 무시.\n{E/Earth} 상대: 추가 30% DEF 무시 (총 50%).",
         "zh": "自我增益从{B/BT_STAT|ST_ATK}改为{B/BT_STAT|ST_CRITICAL_DMG_RATE}（3回合）。对{E/Earth}+20%伤害替换为无视防御：\n有{B/BT_STAT|ST_PIERCE_POWER_RATE}时：无视20%防御。\n对{E/Earth}：额外无视30%防御（共50%）。",
-        "fr": "Self-buff passe de {B/BT_STAT|ST_ATK} à {B/BT_STAT|ST_CRITICAL_DMG_RATE} (3 tours). Les +20% DMG vs {E/Earth} sont remplacés par de l'ignore DEF :\nAvec {B/BT_STAT|ST_PIERCE_POWER_RATE} : ignore 20% de DEF.\nVs {E/Earth} : ignore 30% de DEF supplémentaires (50% au total).",
+        "fr": "Self-buff passe d'{B/BT_STAT|ST_ATK} à {B/BT_STAT|ST_CRITICAL_DMG_RATE} (3 tours). Les +20% DMG vs {E/Earth} sont remplacés par de l'ignore DEF :\nAvec {B/BT_STAT|ST_PIERCE_POWER_RATE} : ignore 20% de DEF.\nVs {E/Earth} : ignore 30% de DEF supplémentaires (50% au total).",
         "es": "El autobono cambió de {B/BT_STAT|ST_ATK} a {B/BT_STAT|ST_CRITICAL_DMG_RATE} (3 turnos). +20% de Daño vs {E/Earth} reemplazado por ignorar DEF:\nCon {B/BT_STAT|ST_PIERCE_POWER_RATE}: ignora 20% de DEF.\nVs {E/Earth}: ignora un 30% adicional de DEF (50% en total)."
       },
       "chain": {
@@ -40,7 +40,7 @@
         "jp": "チェーン：初手→汎用。味方全体{B/BT_STAT|ST_ATK}がAP25回復（自身＋次のチェーンユニット）に置き換え。\n連携：{B/BT_STAT|ST_ATK}が1→2ターンに。",
         "kr": "체인: 스타터 → 컴패니언. 아군 전체 {B/BT_STAT|ST_ATK}가 AP 25 회복 (시전자 + 다음 체인 유닛)으로 교체.\n협공: {B/BT_STAT|ST_ATK} 1 → 2턴.",
         "zh": "连携：起始→自由顺序。全队{B/BT_STAT|ST_ATK}替换为25 AP恢复（施法者+下一个连携单位）。\n夹攻：{B/BT_STAT|ST_ATK} 1→2回合。",
-        "fr": "Chain : Starter → Companion. Le {B/BT_STAT|ST_ATK} d'équipe est remplacé par 25 AP restore (caster + unité suivante de la chain).\nDual : durée du {B/BT_STAT|ST_ATK} 1 → 2 tours.",
+        "fr": "Chain : Starter → Companion. L'{B/BT_STAT|ST_ATK} d'équipe est remplacée par 25 AP restore (caster + unité suivante de la chain).\nDual : durée de l'{B/BT_STAT|ST_ATK} 1 → 2 tours.",
         "es": "Cadena: Iniciador → Compañero. El {B/BT_STAT|ST_ATK} de equipo reemplazado por restauración de 25 AP (lanzador + siguiente unidad de la cadena).\nDual: duración de {B/BT_STAT|ST_ATK} de 1 → 2 turnos."
       },
       "passive": {
@@ -168,7 +168,7 @@
       "jp": "ほぼ全てのアクションで大量の{D/BT_DOT_POISON}を付与。行動ゲージ/デバフコントローラーから本格的な毒キャリーに転換。戦闘開始時に猛攻+1ターン。",
       "kr": "거의 모든 행동에서 대량의 {D/BT_DOT_POISON} 부여. 행동 게이지/디버프 컨트롤러에서 본격적인 독 캐리로 전환. 전투 시작 시 맹공 +1턴.",
       "zh": "几乎每个行动都能施加大量{D/BT_DOT_POISON}。从行动值/减益控制者转变为全面的毒伤输出核心。入场时猛烈攻势+1回合。",
-      "fr": "Énorme output de {D/BT_DOT_POISON} sur quasiment chaque action. Passe d'un controller de priority/debuff à un véritable poison carry. Fierce Offensive +1 tour à l'entrée en combat.",
+      "fr": "Énorme output d'{D/BT_DOT_POISON} sur quasiment chaque action. Passe d'un controller de priority/debuff à un véritable poison carry. Fierce Offensive +1 tour à l'entrée en combat.",
       "es": "Producción masiva de {D/BT_DOT_POISON} en casi cada acción. Pasa de ser un controlador de prioridad/debuff a un carry de veneno total. Ofensiva Feroz +1 turno al entrar en combate."
     },
     "recommendedLevels": [5],
@@ -194,7 +194,7 @@
         "jp": "全敵に{D/BT_DOT_POISON}を追加（Lv5で2ターン）。ボスには追加で{D/BT_DOT_POISON}+1スタック。",
         "kr": "모든 적에 {D/BT_DOT_POISON} 추가 (Lv5에서 2턴). 보스에 추가 {D/BT_DOT_POISON} +1 스택.",
         "zh": "对所有敌人施加{D/BT_DOT_POISON}（Lv5时2回合）。对首领额外+1层{D/BT_DOT_POISON}。",
-        "fr": "Inflige {D/BT_DOT_POISON} à tous les ennemis (2 tours au Lv5). +1 stack supplémentaire de {D/BT_DOT_POISON} vs bosses.",
+        "fr": "Inflige {D/BT_DOT_POISON} à tous les ennemis (2 tours au Lv5). +1 stack supplémentaire d'{D/BT_DOT_POISON} vs bosses.",
         "es": "Gana {D/BT_DOT_POISON} en todos los enemigos (2 turnos a Nv5). +1 acumulación adicional de {D/BT_DOT_POISON} vs jefes."
       },
       "chain": {

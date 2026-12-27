@@ -90,7 +90,7 @@
         "jp": "{SK/Poolside Trickster Regina|S2}と{SK/Caren|S2}の{D/BT_STEAL_BUFF}で、ボスの{B/BT_STAT|ST_DEF}を奪える。さらに{P/Poolside Trickster Regina}は追加の{D/BT_WG_DMG}を与える。",
         "kr": "{SK/Poolside Trickster Regina|S2}과 {SK/Caren|S2}의 {D/BT_STEAL_BUFF}로 보스의 {B/BT_STAT|ST_DEF}를 빼앗을 수 있습니다. 또한 {P/Poolside Trickster Regina}는 추가 {D/BT_WG_DMG}를 입힙니다.",
         "zh": "她们可以通过{SK/Poolside Trickster Regina|S2}和{SK/Caren|S2}的{D/BT_STEAL_BUFF}夺取首领的{B/BT_STAT|ST_DEF}。{P/Poolside Trickster Regina}还会造成额外的{D/BT_WG_DMG}。",
-        "fr": "Elles peuvent voler la {B/BT_STAT|ST_DEF} du boss grâce au {D/BT_STEAL_BUFF} de {SK/Poolside Trickster Regina|S2} et de {SK/Caren|S2}. {P/Poolside Trickster Regina} inflige aussi des {D/BT_WG_DMG} supplémentaires.",
+        "fr": "Elles peuvent voler la {B/BT_STAT|ST_DEF} du boss grâce au {D/BT_STEAL_BUFF} de {SK/Poolside Trickster Regina|S2} et d'{SK/Caren|S2}. {P/Poolside Trickster Regina} inflige aussi des {D/BT_WG_DMG} supplémentaires.",
         "es": "Pueden robar la {B/BT_STAT|ST_DEF} del jefe con el {D/BT_STEAL_BUFF} de {SK/Poolside Trickster Regina|S2} y de {SK/Caren|S2}. {P/Poolside Trickster Regina} también inflige {D/BT_WG_DMG} adicional."
       }
     },

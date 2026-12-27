@@ -46,7 +46,7 @@
       "kr": "{B/BT_REMOVE_DEBUFF}와 {B/BT_IMMUNE} 옵션",
       "zh": "{B/BT_REMOVE_DEBUFF}与{B/BT_IMMUNE}选项",
       "fr": "Options {B/BT_REMOVE_DEBUFF} et {B/BT_IMMUNE}",
-      "es": "Opciones de {B/BT_REMOVE_DEBUFF} y {B/BT_IMMUNE}"
+      "es": "Opciones de {B/BT_REMOVE_DEBUFF} e {B/BT_IMMUNE}"
     },
     "remove-debuff-options": {
       "en": "{B/BT_REMOVE_DEBUFF} options",
@@ -70,7 +70,7 @@
       "kr": "{B/BT_REMOVE_DEBUFF}와 {B/BT_IMMUNE}.",
       "zh": "{B/BT_REMOVE_DEBUFF}与{B/BT_IMMUNE}。",
       "fr": "{B/BT_REMOVE_DEBUFF} et {B/BT_IMMUNE}.",
-      "es": "{B/BT_REMOVE_DEBUFF} y {B/BT_IMMUNE}."
+      "es": "{B/BT_REMOVE_DEBUFF} e {B/BT_IMMUNE}."
     },
     "dps-with-remove-debuff-on-reveng": {
       "en": "DPS with {B/BT_REMOVE_DEBUFF} on {B/BT_REVENGE}.",
@@ -237,7 +237,7 @@
       "jp": "{D/BT_STUN}に対する耐性がないので、行動制御しましょう。",
       "kr": "어떤 {D/BT_STUN}에도 면역이 없으므로 행동을 제어하세요.",
       "zh": "她对任何{D/BT_STUN}都没有免疫,进行控制即可。",
-      "fr": "Soit en contrôle, car elle n'a aucune immunité face au {D/BT_STUN}.",
+      "fr": "Soit en contrôle, car elle n'a aucune immunité face à l'effet {D/BT_STUN}.",
       "es": "Control, ya que carece de inmunidad ante cualquier {D/BT_STUN}."
     },
     "units-with-stat-in-their-kits": {
@@ -453,7 +453,7 @@
       "jp": "100% {D/BT_STUN}発生源",
       "kr": "100% {D/BT_STUN} 출처",
       "zh": "100% {D/BT_STUN}来源",
-      "fr": "Source de {D/BT_STUN} 100%",
+      "fr": "Source d'{D/BT_STUN} 100%",
       "es": "Fuente de {D/BT_STUN} al 100%"
     },
     "you-need-to-stun-both-and-keep-t": {
@@ -477,7 +477,7 @@
       "jp": "{D/EXTINCTION}発生源",
       "kr": "{D/EXTINCTION} 출처",
       "zh": "{D/EXTINCTION}来源",
-      "fr": "Sources de {D/EXTINCTION}",
+      "fr": "Sources d'{D/EXTINCTION}",
       "es": "Fuentes de {D/EXTINCTION}"
     },
     "silence-or-sealed-resurrection-d": {
