@@ -37,6 +37,24 @@ function keyVars(key: string): string[] {
 /** Champs dont la valeur est publiée telle quelle (Metadata, OpenGraph, JSON-LD). */
 const PUBLISHED_FIELDS = new Set(['title', 'description', 'headline', 'name', 'alt']);
 
+/** Objet donné à un composant (`<Card labels={{ title: … }} />`), qui peut remplir ses gabarits. */
+function isComponentProp(object: ts.Node): boolean {
+  let node = object.parent;
+  while (
+    ts.isPropertyAssignment(node) ||
+    ts.isObjectLiteralExpression(node) ||
+    ts.isArrayLiteralExpression(node)
+  ) {
+    node = node.parent;
+  }
+  return (
+    ts.isJsxExpression(node) &&
+    ts.isJsxAttribute(node.parent) &&
+    /^[A-Z]/.test(node.parent.parent.parent.tagName.getText()) &&
+    node.parent.parent.parent.tagName.getText() !== 'JsonLd'
+  );
+}
+
 /** Le texte produit par ce nœud sort-il tel quel ? Remonte à travers `? :`, `??`, `${…}`. */
 function isOutput(node: ts.Node): boolean {
   let child = node;
@@ -51,7 +69,9 @@ function isOutput(node: ts.Node): boolean {
     child = parent;
     parent = parent.parent;
   }
-  if (ts.isPropertyAssignment(parent)) return PUBLISHED_FIELDS.has(parent.name.getText());
+  if (ts.isPropertyAssignment(parent)) {
+    return PUBLISHED_FIELDS.has(parent.name.getText()) && !isComponentProp(parent.parent);
+  }
   if (!ts.isJsxExpression(parent)) return false;
   if (!ts.isJsxAttribute(parent.parent)) return true;
   // Attribut : une balise HTML l'affiche, un composant peut le remplir.
@@ -99,6 +119,9 @@ describe('variables des textes d’interface', () => {
     expect(scan(`<p>{t('k').replace('{n}', x)}</p>`)).toBe(0);
     expect(scan(`<Video byLabel={t('k')} />`)).toBe(0);
     expect(scan(`({ count: t('k') })`)).toBe(0);
+    expect(scan(`<Card labels={{ title: t('k') }} />`)).toBe(0);
+    expect(scan(`<JsonLd data={{ name: t('k') }} />`)).toBe(1);
+    expect(scan(`<a style={{ title: t('k') }} />`)).toBe(1);
   });
 
   it('aucun appel du site ne laisse sortir une variable', { timeout: 30_000 }, () => {
