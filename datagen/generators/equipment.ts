@@ -39,6 +39,7 @@ import {
   buffValuesAt,
   fillPlaceholders,
   loadBuffGroups,
+  isGroupType,
   loadBuffIndex,
   setBuffId,
   setBuffLevel,
@@ -464,7 +465,7 @@ function resolvePassive(
   for (const id of splitCsv(buff)) {
     const ids = [id];
     const row0 = buffRowAtLevel(buffsByID, id, maxLv);
-    if (row0?.Type === 'BT_GROUP' || row0?.Type === 'BT_GROUP_CASTER_TOOLTIP_CHECK')
+    if (row0 && isGroupType(row0.Type))
       ids.push(...(loadBuffGroups().get(row0.Value ?? '')?.kids ?? []));
     for (const bid of ids) {
       const row = buffRowAtLevel(buffsByID, bid, maxLv);

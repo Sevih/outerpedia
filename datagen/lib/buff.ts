@@ -340,6 +340,19 @@ export interface ExpandedBuff {
   child?: boolean;
 }
 
+/** Types dont `Value` désigne un `BuffGroupTemplet` à poser. */
+const GROUP_TYPES = new Set(['BT_GROUP', 'BT_GROUP_CASTER_TOOLTIP_CHECK']);
+
+/** Ce type pose-t-il un groupe ? Lève sur un `BT_GROUP*` neuf : ses enfants manqueraient sans un mot. */
+export function isGroupType(type: string | undefined): boolean {
+  if (!type?.startsWith('BT_GROUP')) return false;
+  if (!GROUP_TYPES.has(type))
+    throw new Error(
+      `buff : genre d'effet groupé inconnu « ${type} » — lire sa règle dans le client, puis l'ajouter à GROUP_TYPES (datagen/lib/buff.ts).`,
+    );
+  return true;
+}
+
 /** Ids de buffs d'un niveau, groupes `BT_GROUP` expansés en leurs enfants (id parent conservé). */
 export function expandBuffIds(
   ids: string[],
@@ -351,7 +364,7 @@ export function expandBuffIds(
   for (const id of ids) {
     out.push({ id });
     const row = buffRowAtLevel(buffsByID, id, level);
-    if (row?.Type === 'BT_GROUP' || row?.Type === 'BT_GROUP_CASTER_TOOLTIP_CHECK') {
+    if (row && isGroupType(row.Type)) {
       const g = groups.get(row.Value ?? '');
       if (!g) continue;
       const choice = !g.all && g.kids.length > 1;

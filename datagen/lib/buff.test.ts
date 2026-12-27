@@ -7,6 +7,7 @@ import {
   resolveSkillPlaceholders,
   setBuffId,
   skillBuffVars,
+  isGroupType,
 } from './buff';
 import type { Row } from './tables';
 
@@ -48,6 +49,16 @@ const index = new Map<string, Row[]>([
   ['B_RATE', rateBuff],
   ['B_FLAT', flatBuff],
 ]);
+
+describe('isGroupType', () => {
+  it('reconnaît les deux genres de groupe, lève sur un genre neuf', () => {
+    expect(isGroupType('BT_GROUP')).toBe(true);
+    expect(isGroupType('BT_GROUP_CASTER_TOOLTIP_CHECK')).toBe(true);
+    expect(isGroupType('BT_STAT')).toBe(false);
+    expect(isGroupType(undefined)).toBe(false);
+    expect(() => isGroupType('BT_GROUP_NEW')).toThrow(/BT_GROUP_NEW/);
+  });
+});
 
 describe('buffValuesAt', () => {
   it('extrait value (per-mille), rate, turn', () => {

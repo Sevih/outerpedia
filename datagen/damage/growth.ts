@@ -26,6 +26,26 @@ import { indexBy, loadTable, num, splitCsv, type Row } from '../lib/tables';
  */
 export const UNMODELED_AWAKENING_TYPES: ReadonlySet<string> = new Set(['PERSONAL']);
 
+/** Familles d'éveil relues dans le client ; une famille neuve n'est PAS un Quirk d'office. */
+const KNOWN_AWAKENING_TYPES: ReadonlySet<string> = new Set([
+  'ELEMENTAL',
+  'JOB',
+  'UTILITY',
+  'PVE',
+  'ADVENTURE_LICENSE',
+  ...UNMODELED_AWAKENING_TYPES,
+]);
+
+/** Lève sur une famille d'éveil jamais relue : comptée comme un Quirk, elle fausserait les stats. */
+export function assertAwakeningTypes(types: Iterable<string>): void {
+  const unknown = [...new Set(types)].filter((t) => !KNOWN_AWAKENING_TYPES.has(t));
+  if (unknown.length)
+    throw new Error(
+      `growth : famille(s) d'éveil inconnue(s) : ${unknown.map((t) => `« ${t} »`).join(', ')} — lire leur règle ` +
+        'dans le client, puis les ranger dans datagen/damage/growth.ts (KNOWN_ ou UNMODELED_AWAKENING_TYPES).',
+    );
+}
+
 /** Tri ORDINAL (sortie canonique committée — indépendante de la locale). */
 const ord = (x: string, y: string): number => (x < y ? -1 : x > y ? 1 : 0);
 
@@ -237,6 +257,7 @@ export function buildDamageGrowth(): DamageGrowthData {
       .sort((a, b) => a.level - b.level),
   });
   const nodeRows = loadTable('CharacterAwakeningNodeTemplet');
+  assertAwakeningTypes(nodeRows.map(groupTypeOf));
   const awakening = nodeRows
     .filter((n) => !UNMODELED_AWAKENING_TYPES.has(groupTypeOf(n)))
     .map(awakeningNode);

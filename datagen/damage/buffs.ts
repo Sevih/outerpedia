@@ -17,6 +17,7 @@
  * CheckResist) + déclencheurs/durées bruts. Les champs purement visuels
  * (effets, textes, icônes) sont hors périmètre (report-inputs § 4).
  */
+import { isGroupType } from '../lib/buff';
 import { loadTable, num, bool, splitCsv, type Row } from '../lib/tables';
 import type { DamageCharactersData } from './characters';
 import type { DamageGrowthData } from './growth';
@@ -273,9 +274,6 @@ export function tooltipGroupsOf(rows: Row[]): Record<string, number[]> {
   return out;
 }
 
-/** Types dont `Value` désigne un `BuffGroupTemplet` à poser. */
-const GROUP_TYPES = new Set(['BT_GROUP', 'BT_GROUP_CASTER_TOOLTIP_CHECK']);
-
 function buffGroup(r: Row): DamageBuffGroup {
   const kids: { id: string; rate: number }[] = [];
   for (let i = 1; i <= 10; i++) {
@@ -314,7 +312,7 @@ export function damageBuffRows(
   for (const id of wanted)
     for (const r of rowsById.get(id) ?? []) {
       const key = r.Value ?? '';
-      if (!GROUP_TYPES.has(r.Type ?? '') || groups[key]) continue;
+      if (!isGroupType(r.Type) || groups[key]) continue;
       const row = groupRows.get(key);
       if (!row) throw new Error(`damage/buffs : groupe ${key} du buff ${id} introuvable`);
       groups[key] = buffGroup(row);
