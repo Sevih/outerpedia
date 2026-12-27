@@ -17,7 +17,7 @@
  *       l'étape 5 embarque tout le working tree — c'est voulu pour ce flux,
  *       mais pas à l'aveugle (audit G17 : un fichier d'un travail en cours à
  *       côté partait en prod sans que personne ne l'ait vu).
- *   5. git add -A → commit → push (branche courante)
+ *   5. git add -A → commit → push (main)
  *
  * PAS de `next build` : c'est le boulot de la CI (un build local casse les types,
  * cf. datagen/README). Les contrôles tournent EN TÊTE (avant tout effet de bord)
@@ -37,14 +37,18 @@
  *                     --msg et --yes, plus aucune question : c'est ainsi que
  *                     l'accueil de l'admin commite, avec --no-push ; le push
  *                     est son second geste, à part
+ *   --any-branch      publie depuis une autre branche que main (refusé sinon)
+ *   --offline         continue quand GitHub ne répond pas (refusé sinon : on ne
+ *                     saurait pas si l'autre poste a publié entre-temps)
  *   --yes             saute la confirmation de la revue (la liste s'affiche quand même)
  */
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
 import { CONVENTIONAL, parseBumpFlag } from '@/lib/admin/patch-commands';
+import { branchRefusal, fetchVerdict } from './commit-guard';
 
 const argv = process.argv.slice(2);
 const has = (f: string): boolean => argv.includes(f);
@@ -66,6 +70,8 @@ const SKIP_CI_TAG = '[skip ci]';
 const SKIP_CONTROLS = has('--skip-controls');
 const FORCE_MSG = val('--msg');
 const YES = has('--yes');
+const ANY_BRANCH = has('--any-branch');
+const OFFLINE = has('--offline');
 
 const PKG = resolve('package.json');
 
@@ -83,6 +89,15 @@ function sh(cmd: string): void {
     return;
   }
   execSync(cmd, { stdio: 'inherit' });
+}
+
+/** `git` sans shell : un message porte `%OS%`, `$HOME` ou des guillemets sans être réécrit. */
+function runGit(...args: string[]): void {
+  if (DRY_RUN) {
+    console.log(`  \x1b[90m[dry-run] git ${args.join(' ')}\x1b[0m`);
+    return;
+  }
+  execFileSync('git', args, { stdio: 'inherit' });
 }
 
 /** Sortie capturée (pour parser), sans dry-run. */
@@ -138,11 +153,24 @@ function shSoft(cmd: string): string | null {
  * l'arbre), et un dry-run qui tairait « tu es en retard » ne servirait à rien.
  */
 function preflight(branch: string): void {
-  if (shSoft(`git fetch origin ${branch}`) === null) {
-    console.log(`\x1b[90m  origin/${branch} injoignable ou inexistant — rien à comparer.\x1b[0m`);
-    return;
+  const fetched = spawnSync('git', ['fetch', 'origin', branch], {
+    encoding: 'utf-8',
+    env: { ...process.env, LC_ALL: 'C' },
+  });
+  const verdict = fetchVerdict(fetched.status === 0, fetched.stderr ?? '');
+  if (verdict === 'unreachable') {
+    if (OFFLINE) {
+      console.log('\x1b[33m  ⚠ GitHub injoignable — retard non contrôlé (--offline).\x1b[0m');
+      return;
+    }
+    console.error(
+      `\n\x1b[31m✗ GitHub injoignable — rien n'a été publié.\x1b[0m\n  ${(fetched.stderr ?? '').trim()}\n` +
+        "  L'autre poste a peut-être publié entre-temps : ses images seraient écrasées.\n" +
+        '  Réessaie une fois la connexion revenue, ou passe outre avec --offline.',
+    );
+    process.exit(1);
   }
-  if (shSoft(`git rev-parse --verify origin/${branch}`) === null) {
+  if (verdict === 'absent') {
     console.log(`\x1b[90m  ${branch} n'existe pas encore sur origin — rien à comparer.\x1b[0m`);
     return;
   }
@@ -172,6 +200,11 @@ async function main(): Promise<void> {
   const forcedBump = parseBumpFlag(argv);
 
   const branch = shOut('git rev-parse --abbrev-ref HEAD');
+  const refusal = branchRefusal(branch, ANY_BRANCH);
+  if (refusal) {
+    console.error(`\n\x1b[31m✗ ${refusal}\x1b[0m`);
+    process.exit(1);
+  }
 
   // 0) PRÉ-VOL — en TÊTE : inutile de dérouler 12 s de contrôles et deux
   // prompts pour se faire refuser au push, R2 déjà écrit.
@@ -348,19 +381,19 @@ async function main(): Promise<void> {
     process.exit(0);
   }
   console.log(`\n▶ commit sur \x1b[36m${branch}\x1b[0m`);
-  sh('git add -A');
+  runGit('add', '-A');
   // --no-verify : on saute les hooks git (lefthook) car les contrôles ci-dessus
   // (format/lint/typecheck/test) SONT le garde-fou, joués plus tôt et avant le
   // push R2. Les hooks ne feraient que re-dérouler le même travail (et figeaient
   // le commit).
-  sh(`git commit --no-verify -m ${JSON.stringify(msg)}`);
+  runGit('commit', '--no-verify', '-m', msg);
 
   // 7) PUSH.
   if (NO_PUSH) {
     console.log('\x1b[90m[no-push] pas de push.\x1b[0m');
   } else {
     console.log(`\n▶ push → ${branch}${NO_CI ? ' \x1b[90m(sans CI)\x1b[0m' : ''}`);
-    sh(`git push --no-verify origin ${branch}`);
+    runGit('push', '--no-verify', 'origin', branch);
   }
 
   console.log(`\n\x1b[32m✅ Terminé — ${newVersion} sur ${branch}.\x1b[0m\n`);
