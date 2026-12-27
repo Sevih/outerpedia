@@ -139,6 +139,28 @@ function check(key: string, dest: string, sources: string[], recipe: string): Fr
   return { fresh, commit };
 }
 
+let tmpCount = 0;
+
+/** Codes d'un fichier tenu un instant par un autre programme (indexeur, antivirus, Syncthing). */
+const HELD = new Set(['EPERM', 'EBUSY', 'EACCES']);
+
+/** Renomme, en réessayant deux fois si la cible est tenue. `rename` et `wait` injectés par les tests. */
+export async function renameRetrying(
+  from: string,
+  to: string,
+  rename: (from: string, to: string) => void = renameSync,
+  wait = 300,
+): Promise<void> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return rename(from, to);
+    } catch (e) {
+      if (attempt >= 3 || !HELD.has((e as NodeJS.ErrnoException).code ?? '')) throw e;
+      await new Promise((done) => setTimeout(done, wait * attempt));
+    }
+  }
+}
+
 /**
  * Produit `dest` d'un bloc : écrit à côté, puis renomme. Une image coupée par un
  * Ctrl-C resterait sinon à la destination, sans état, et le passage suivant
@@ -149,12 +171,13 @@ export async function produceAtomically(
   dest: string,
   write: (tmp: string) => unknown,
 ): Promise<void> {
-  const tmp = resolve(STAGING_DIR, `.stage-${process.pid}.tmp`);
+  // Nom unique : deux intégrations du même quick peuvent produire en même temps.
+  const tmp = resolve(STAGING_DIR, `.stage-${process.pid}-${++tmpCount}.tmp`);
   mkdirSync(dirname(dest), { recursive: true });
   mkdirSync(STAGING_DIR, { recursive: true });
   try {
     await write(tmp);
-    renameSync(tmp, dest);
+    await renameRetrying(tmp, dest);
   } finally {
     rmSync(tmp, { force: true });
   }
@@ -169,7 +192,8 @@ export interface StageResult {
   restaged: number;
   /** Déjà à jour. */
   present: number;
-  missing: Array<{ key: string; reason: string }>;
+  /** `failed` = la source existe, la production a échoué : l'ancienne image reste servie. */
+  missing: Array<{ key: string; reason: string; failed?: true }>;
 }
 
 /** Résout et dépose une liste de demandes. */
@@ -371,7 +395,11 @@ export async function stageAssets(
       commit();
       produced();
     } catch (e) {
-      result.missing.push({ key: req.key, reason: `erreur : ${(e as Error).message}` });
+      result.missing.push({
+        key: req.key,
+        reason: `erreur : ${(e as Error).message}`,
+        failed: true,
+      });
     }
   }
 

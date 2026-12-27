@@ -20,6 +20,14 @@ import { buildImageIndex, GAME_IMAGES_DIR } from './source';
 import { produceAtomically, stageAssets, STAGING_DIR } from './stage';
 
 /**
+ * Rasters d'une sortie `git ls-files -z`. Sans `-z`, git met entre guillemets et
+ * code en octal un nom accentué, que rien ne reconnaissait ensuite.
+ */
+export function droppedRasters(stdout: string): string[] {
+  return stdout.split('\0').filter((p) => /\.(png|jpe?g)$/i.test(p));
+}
+
+/**
  * Convertit en webp les rasters NOUVELLEMENT déposés dans le pool éditorial
  * (`data/editorial/`, VERSIONNÉ) — une icône générée que le jeu n'a pas. Le pool
  * sert surtout des sprites `.webp` (clés du manifest + copie brute de
@@ -34,14 +42,15 @@ import { produceAtomically, stageAssets, STAGING_DIR } from './stage';
  */
 async function normalizeEditorialPool(): Promise<void> {
   if (!existsSync(resolve('data/editorial'))) return;
-  const res = spawnSync('git', ['ls-files', '--others', '--exclude-standard', 'data/editorial'], {
-    encoding: 'utf8',
-  });
+  const res = spawnSync(
+    'git',
+    ['ls-files', '-z', '--others', '--exclude-standard', 'data/editorial'],
+    {
+      encoding: 'utf8',
+    },
+  );
   if (res.status !== 0) return;
-  const dropped = res.stdout
-    .split('\n')
-    .map((s) => s.trim())
-    .filter((p) => /\.(png|jpe?g)$/i.test(p));
+  const dropped = droppedRasters(res.stdout);
   if (!dropped.length) return;
   let made = 0;
   let kept = 0;
@@ -98,7 +107,7 @@ async function main(): Promise<void> {
   }
 
   const report: Record<string, unknown> = {};
-  const allMissing: Array<{ key: string; reason: string }> = [];
+  const allMissing: Awaited<ReturnType<typeof stageAssets>>['missing'] = [];
   for (const [domain, requests] of byDomain) {
     const res = await stageAssets(requests, index);
     report[domain] = { required: requests.length, ...res, missing: res.missing.length };
@@ -166,6 +175,16 @@ async function main(): Promise<void> {
       2,
     ) + '\n',
   );
+
+  // Une image en échec garde son ANCIENNE version : la collecte ne passe pas pour
+  // réussie, et ne date rien. Le passage suivant réessaie, son empreinte n'est pas notée.
+  const failed = allMissing.filter((m) => m.failed);
+  if (failed.length)
+    throw new Error(
+      `${failed.length} image(s) pas refaites, l'ancienne version reste :\n` +
+        failed.map((m) => `  ${m.key} — ${m.reason}`).join('\n') +
+        '\nÀ faire : fermer ce qui tient ces fichiers ouverts, puis relancer « pnpm images ».',
+    );
 
   // La version du jeu de ce staging : `assets:push` refuse un staging plus ancien
   // que le dernier envoi (`staleStaging`). En dernier : une collecte coupée ne date rien.

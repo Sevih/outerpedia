@@ -45,7 +45,7 @@ const table = cachedByFile(SPRITE_RECT, (path): Record<string, Rect> => {
  * qui range les sprites par container Unity.
  */
 function keyFor(src: string): string {
-  return `${basename(dirname(src))}/${basename(src).replace(/\.png$/i, '')}`;
+  return `${basename(dirname(src))}/${basename(src).replace(/(_#\d+)?\.png$/i, '')}`;
 }
 
 /**
