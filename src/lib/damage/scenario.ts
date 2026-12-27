@@ -255,9 +255,10 @@ export interface ScenarioBuildResult {
 
 const clamp = (v: number, min: number, max: number): number => Math.min(Math.max(v, min), max);
 
-/** `%` de PV saisi (string) → entier 0..100 — défaut 100. */
+/** `%` de PV saisi (string) → entier 0..100 ; absent, vidé ou invalide → `undefined` (100 au moteur). */
 function parseHpPct(raw: string | undefined): number | undefined {
-  if (raw === undefined) return undefined;
+  // `Number('')` vaut 0 : un champ vidé se lirait « 0 % de PV ».
+  if (raw === undefined || String(raw).trim() === '') return undefined;
   const n = Number(raw);
   return Number.isFinite(n) ? clamp(Math.round(n), 0, 100) : undefined;
 }

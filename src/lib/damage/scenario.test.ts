@@ -86,6 +86,16 @@ describe('buildInputsFromZ — attaquant', () => {
     expect(buildInputsFromZ(z).attacker?.premiumHp).toBeUndefined();
   });
 
+  it('PV vidés : pas de champ (100 au moteur), jamais 0 % ; un 0 saisi reste 0', () => {
+    const hp = (v: string) => {
+      const r = buildInputsFromZ({ ...z, h: v, g: 1, te: 'fire', th: v });
+      return [r.attacker?.hpPct, r.target?.hpPct];
+    };
+    expect(hp('')).toEqual([undefined, undefined]);
+    expect(hp(' ')).toEqual([undefined, undefined]);
+    expect(hp('0')).toEqual([0, 0]);
+  });
+
   it('sans attaquant : rien — pas de valeurs plausibles', () => {
     const r = buildInputsFromZ({});
     expect(r.attacker).toBeUndefined();
