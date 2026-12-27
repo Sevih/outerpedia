@@ -12,6 +12,7 @@ import {
 } from '../lib/buff';
 import { bool, splitCsv, type Row } from '../lib/tables';
 import { moduleOptionGradeOf } from './chaos-equipment';
+import { singularityOptionGroups } from './singularity-options';
 import type { SolverScrap } from './solver';
 import { SLOT_OF, type LaunchSkill } from './solver-launch-pen';
 
@@ -281,7 +282,10 @@ export function buildSolverSets({
   // Ajout 13/12/2026 (carte « Scrap value » de Gear Solver, `schema` inchangé) : `canSell`, `sellPrice`,
   // `canDissolve`, `dissolve` sur chaque Reactor et Module, comme une entrée
   // d'`equipment.json` (`equipmentScrap`, `chaosScrap` du générateur).
-  function chaosEquipmentOf(items: Row[], optionRows: Row[]): Record<string, unknown> {
+  function chaosEquipmentOf(
+    items: Row[],
+    optionRows: Row[],
+  ): Record<string, unknown> & { prisms: Record<string, { buffId: string }> } {
     const reactors: Record<string, { grade: string; slots: string[] } & SolverScrap> = {};
     const modules: Record<
       string,
@@ -350,6 +354,7 @@ export function buildSolverSets({
     }
     return { reactors, reactorGroups, modules, prisms };
   }
+  const singularityGroups = singularityOptionGroups();
   for (const s of specialOptRows) {
     const initialDesc = textItem.get(s.DescID ?? '') ?? textItem.get(s.SimpleDescID ?? '') ?? null;
     const g = (sets[s.GroupID ?? ''] ??= {
@@ -386,13 +391,9 @@ export function buildSolverSets({
       ignoreLowSet: bool(s.IgnoreLowSet),
       combatEffects: { p2: setCombatEffects(s, '2P'), p4: setCombatEffects(s, '4P') },
     });
-    // Options Singularité (groupes 30000/31000) — TOUTES émises ; seules les
+    // Options Singularité (groupes lus de `SingularityEquipEnchantTemplet`) — TOUTES émises ; seules les
     // inconditionnelles BT_STAT_PREMIUM comptent hors combat (combatOnly sinon).
-    if (
-      s.OptionType === 'IOT_BUFF' &&
-      s.BuffID &&
-      (s.GroupID === '30000' || s.GroupID === '31000')
-    ) {
+    if (s.OptionType === 'IOT_BUFF' && s.BuffID && singularityGroups.has(s.GroupID ?? '')) {
       const buff = buffByID.get(s.BuffID);
       if (buff && buff.StatType && buff.StatType !== 'ST_NONE') {
         const unconditional =

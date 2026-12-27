@@ -1062,23 +1062,30 @@ export function buildSolver(inputs: {
       }
     }
   }
-  const singActivations = new Set<number>();
+  const singActivations: number[] = [];
   const singStepsBySlot: Record<string, Record<number, number>> = {};
   for (const r of loadTable('SingularityEquipEnchantTemplet')) {
     const slot = SLOT[r.ItemSubType ?? ''];
     if (!slot) continue;
     const factor = Number(r.UpgradeFactorforOP);
-    if (r.EnchantType === 'SET_ENCHANT') singActivations.add(factor);
+    if (r.EnchantType === 'SET_ENCHANT') singActivations.push(factor);
     else if (r.EnchantType === 'SET_EQUIP_ENHANCE') {
       const next = Number(r.NextEnchantLevel);
       (singStepsBySlot[slot] ??= {})[next] = factor;
     }
   }
-  const activation = [...singActivations][0] ?? 0;
-  const slotSteps = Object.values(singStepsBySlot)[0] ?? {};
-  const singularitySteps = Object.keys(slotSteps)
-    .sort((a, b) => Number(a) - Number(b))
-    .map((k) => slotSteps[Number(k)]);
+  // Le contrat ne porte qu'UNE activation et qu'UNE courbe : des pièces qui
+  // divergeraient doivent se voir, pas suivre la première.
+  const activation = singleValue(singActivations, 'solver : activation de Singularity');
+  const stepLevels = [...new Set(Object.values(singStepsBySlot).flatMap(Object.keys))]
+    .map(Number)
+    .sort((a, b) => a - b);
+  const singularitySteps = stepLevels.map((lv) =>
+    singleValue(
+      Object.values(singStepsBySlot).map((steps) => steps[lv]),
+      `solver : palier ${lv} de Singularity`,
+    ),
+  );
   // Sous-stats de TOUS les groupes référencés par un gear (pas seulement les
   // pools majoritaires de sub-ticks) : un groupe qui divergerait casse ici.
   const gearSubGroups = new Set(
@@ -1118,6 +1125,10 @@ export function buildSolver(inputs: {
   emit('sets.json', sets.sets);
   emit('singularity-options.json', sets.singularityOptions);
   emit('chaos-module-options.json', sets.chaosModuleOptions);
+  // Un buff de prisme qu'aucun prisme ne porte (World Boss) n'est pas servi.
+  const prismBuffs = new Set(Object.values(sets.chaosEquipment.prisms).map((p) => p.buffId));
+  for (const bid of Object.keys(buffs))
+    if (bid.startsWith('BID_ASTRAL_PRISM_') && !prismBuffs.has(bid)) delete buffs[bid];
   emit('chaos-equipment.json', sets.chaosEquipment);
   emit('ee-passives.json', sets.eePassives);
 
@@ -1268,9 +1279,11 @@ export function buildSolver(inputs: {
       const id = String(GEMS_BASE_ID + (lv - 1) * GEM_STAT_BY_INDEX.length + i);
       const slot = GEM_STAT_BY_INDEX[i];
       const opt = options[id];
-      // Un drift du mapping (réordonnancement du jeu) SKIPPE l'entrée → visible
-      // au rebuild suivant plutôt qu'une gemme silencieusement fausse.
-      if (!opt || !('st' in opt) || opt.st !== slot.st || opt.ap !== slot.ap) continue;
+      if (!opt || !('st' in opt) || opt.st !== slot.st || opt.ap !== slot.ap)
+        throw new Error(
+          `solver : gemme ${id} (${slot.type}, niveau ${lv}) ne correspond plus à sa stat — ` +
+            'le jeu a changé ses gemmes, relire GEM_STAT_BY_INDEX (datagen/generators/solver.ts).',
+        );
       gems[id] = { type: slot.type, level: lv, st: opt.st, ap: opt.ap, v: opt.v };
     }
   }
@@ -1311,16 +1324,21 @@ export function buildSolver(inputs: {
     .filter((r) => (r as { stat?: string }).stat);
   emit('trust-buffs.json', trustBuffs);
 
-  // ---- char-level-max (par (BasicStar, Step), 1re ligne d'élément gagne) ----
-  const charLevelMax: Record<string, unknown> = {};
+  // ---- char-level-max (par (BasicStar, Step), la même pour tous les éléments) ----
+  const charLevelMax: Record<string, object> = {};
   for (const r of loadTable('CharacterMaxLevelTemplet')) {
     const key = `${Number(r.BasicStar)}|${Number(r.Step)}`;
-    if (charLevelMax[key]) continue;
-    charLevelMax[key] = {
+    const line = {
       requireLevel: Number(r.RequireLevel),
       maxLevel: Number(r.MaxLevel),
       statModifierAfter100: Number(r.LevelUpStatModifierAfter100),
     };
+    const known = charLevelMax[key];
+    if (known && JSON.stringify(known) !== JSON.stringify(line))
+      throw new Error(
+        `solver : niveau maximal ${key} différent selon l'élément — le contrat n'en porte qu'un.`,
+      );
+    charLevelMax[key] = line;
   }
   emit('char-level-max.json', charLevelMax);
 
