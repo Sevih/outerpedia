@@ -3,31 +3,34 @@
  * qu'il tourne, par le MÊME chemin que le bouton « Get news » (`newsPlan` +
  * `runGesture`, donc le même verrou et le même journal).
  *
+ * UN SEUL poste la porte : le premier de la table `QUICK_MACHINES` (la même sur
+ * les deux PC). Deux quick allumés committeraient chacun les mêmes notes sur leur
+ * `main`, qui divergeraient. Sans table, un poste seul : il la porte.
+ *
  * Variable d'environnement : `QUICK_AUTO_NEWS=1` force la tâche, `0` la coupe.
- * Sans elle, la tâche tourne sauf sous Windows (le fixe) et sauf quand quick
- * est lancé avec `QUICK_PORT` (un lot ou un banc isolé). Un quick de banc ou
- * de lot pose `QUICK_AUTO_NEWS=0` par précaution.
+ * Sans elle, elle ne tourne pas non plus quand quick est lancé avec `QUICK_PORT`
+ * (un lot ou un banc isolé). Un quick de banc ou de lot pose `QUICK_AUTO_NEWS=0`
+ * par précaution.
  *
  * Un travail déjà en cours : le tour est reporté de 5 minutes (le plus simple,
  * sans file). Le commit automatique de `get-news.ts` n'a lieu que sur `main`
  * avec un index vide ; sinon le tour passe `--no-commit`.
  */
 import { execFileSync } from 'node:child_process';
+import { hostname } from 'node:os';
+import { machineOf } from './machine';
 import { busyRefusal, newsPlan, runGesture, type Plan } from './patch';
 
 export const AUTO_NEWS_EVERY_MS = 6 * 3600_000;
 export const AUTO_NEWS_RETRY_MS = 5 * 60_000;
 
-/** La tâche tourne-t-elle ? Pur : plateforme, environnement. */
-export function autoNewsEnabled(
-  platform: string,
-  env: Record<string, string | undefined>,
-): boolean {
+/** La tâche tourne-t-elle ? Pur : nom d'hôte, environnement. */
+export function autoNewsEnabled(host: string, env: Record<string, string | undefined>): boolean {
   const forced = env.QUICK_AUTO_NEWS?.trim();
   if (forced === '1') return true;
   if (forced === '0') return false;
-  if (platform === 'win32') return false;
-  return !env.QUICK_PORT;
+  if (env.QUICK_PORT) return false;
+  return !env.QUICK_MACHINES?.trim() || machineOf(host, env.QUICK_MACHINES).rank === 0;
 }
 
 /** Le tour peut-il committer ? Seulement sur `main` avec un index vide. */
@@ -86,11 +89,11 @@ export async function autoNewsTick(deps: AutoNewsDeps = realDeps): Promise<numbe
 
 /** Lance la boucle (premier tour tout de suite). Rend de quoi l'arrêter. */
 export function startAutoNews(
-  platform: string = process.platform,
+  host: string = hostname(),
   env: Record<string, string | undefined> = process.env,
   deps: AutoNewsDeps = realDeps,
 ): (() => void) | null {
-  if (!autoNewsEnabled(platform, env)) return null;
+  if (!autoNewsEnabled(host, env)) return null;
   let timer: NodeJS.Timeout | undefined;
   const loop = async (): Promise<void> => {
     let next = AUTO_NEWS_EVERY_MS;

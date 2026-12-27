@@ -11,17 +11,23 @@ import {
 } from './auto-news';
 
 describe('autoNewsEnabled', () => {
-  it('tourne sur le portable, pas sous Windows', () => {
-    expect(autoNewsEnabled('linux', {})).toBe(true);
-    expect(autoNewsEnabled('win32', {})).toBe(false);
+  const QUICK_MACHINES = 'pc-bureau:Fixe,pc-portable:Portable';
+  it('un seul poste la porte : le premier de la table', () => {
+    expect(autoNewsEnabled('PC-Bureau', { QUICK_MACHINES })).toBe(true);
+    expect(autoNewsEnabled('pc-portable', { QUICK_MACHINES })).toBe(false);
+    expect(autoNewsEnabled('inconnu', { QUICK_MACHINES })).toBe(false);
+  });
+  it('sans table, le poste est seul : il la porte', () => {
+    expect(autoNewsEnabled('pc-bureau', {})).toBe(true);
+    expect(autoNewsEnabled('pc-bureau', { QUICK_MACHINES: ' ' })).toBe(true);
   });
   it('pas pour un quick de lot ou de banc (QUICK_PORT)', () => {
-    expect(autoNewsEnabled('linux', { QUICK_PORT: '4799' })).toBe(false);
+    expect(autoNewsEnabled('pc-bureau', { QUICK_MACHINES, QUICK_PORT: '4799' })).toBe(false);
   });
   it('QUICK_AUTO_NEWS force dans un sens ou dans l autre', () => {
-    expect(autoNewsEnabled('win32', { QUICK_AUTO_NEWS: '1' })).toBe(true);
-    expect(autoNewsEnabled('linux', { QUICK_PORT: '1', QUICK_AUTO_NEWS: '1' })).toBe(true);
-    expect(autoNewsEnabled('linux', { QUICK_AUTO_NEWS: '0' })).toBe(false);
+    expect(autoNewsEnabled('pc-portable', { QUICK_MACHINES, QUICK_AUTO_NEWS: '1' })).toBe(true);
+    expect(autoNewsEnabled('pc-bureau', { QUICK_PORT: '1', QUICK_AUTO_NEWS: '1' })).toBe(true);
+    expect(autoNewsEnabled('pc-bureau', { QUICK_AUTO_NEWS: '0' })).toBe(false);
   });
 });
 
@@ -78,13 +84,13 @@ describe('autoNewsTick', () => {
 describe('startAutoNews', () => {
   it('ne démarre rien quand la tâche est coupée', () => {
     const d = deps();
-    expect(startAutoNews('win32', {}, d)).toBeNull();
+    expect(startAutoNews('pc-bureau', { QUICK_AUTO_NEWS: '0' }, d)).toBeNull();
     expect(d.run).not.toHaveBeenCalled();
   });
   it('premier tour au démarrage', async () => {
     vi.useFakeTimers();
     const d = deps();
-    const stop = startAutoNews('linux', {}, d);
+    const stop = startAutoNews('pc-bureau', {}, d);
     await vi.advanceTimersByTimeAsync(1);
     expect(d.run).toHaveBeenCalledTimes(1);
     stop?.();
