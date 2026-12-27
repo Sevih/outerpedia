@@ -15,7 +15,7 @@
 import type { CatalogEntry, LangDict } from '@contracts';
 import { emptyDict } from '@datagen/lib/lang';
 import { getCatalog, type ItemOption } from './items';
-import { loadItemCurated, type ItemCurated } from '@/lib/admin/item-curated-store';
+import { loadItemCurated, type ItemCurated } from './item-curated';
 
 /** Préfixe d'id des costumes dans le catalogue (aligné sur le générateur). */
 export const COSTUME_PREFIX = 'COSTUME_';
