@@ -376,8 +376,11 @@ export function buildBreadcrumbJsonLd(
   };
 }
 
-/** VideoGameCharacter pour une fiche perso (liée au VideoGame Outerplane). */
-export function buildVideoGameCharacterJsonLd(opts: {
+/**
+ * Fiche perso, liée au VideoGame Outerplane. `Person` couvre les personnages
+ * fictifs ; schema.org n'a pas de type « personnage de jeu ».
+ */
+export function buildCharacterJsonLd(opts: {
   lang: Lang;
   path: string;
   name: string;
@@ -388,13 +391,19 @@ export function buildVideoGameCharacterJsonLd(opts: {
   const url = buildUrl(safeLang, opts.path);
   const node: JsonLdNode = {
     '@context': 'https://schema.org',
-    '@type': 'VideoGameCharacter',
+    '@type': 'Person',
     name: opts.name,
     description: opts.description,
     url,
-    inLanguage: LANGUAGES[safeLang].htmlLang,
-    partOf: { '@id': VIDEOGAME_ID },
-    subjectOf: { '@type': 'WebPage', '@id': url, isPartOf: { '@id': WEBSITE_ID } },
+    subjectOf: [
+      { '@id': VIDEOGAME_ID },
+      {
+        '@type': 'WebPage',
+        '@id': url,
+        inLanguage: LANGUAGES[safeLang].htmlLang,
+        isPartOf: { '@id': WEBSITE_ID },
+      },
+    ],
   };
   const img = absImage(opts.image);
   if (img) node.image = img;

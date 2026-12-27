@@ -12,7 +12,7 @@ import {
   getMonthYear,
   buildSiteJsonLd,
   buildBreadcrumbJsonLd,
-  buildVideoGameCharacterJsonLd,
+  buildCharacterJsonLd,
   buildItemListJsonLd,
   buildVideoObjectJsonLd,
   buildArticleJsonLd,
@@ -551,26 +551,26 @@ describe('buildBreadcrumbJsonLd', () => {
   });
 });
 
-describe('buildVideoGameCharacterJsonLd — image absolutisée', () => {
+describe('buildCharacterJsonLd — image absolutisée', () => {
   const base = { lang: 'en' as const, path: '/characters/x', name: 'X', description: 'D' };
 
   it('lié au VideoGame ; image relative préfixée de l’origine canonique', () => {
-    const node = buildVideoGameCharacterJsonLd({ ...base, image: '/images/x.png' });
+    const node = buildCharacterJsonLd({ ...base, image: '/images/x.png' });
     expect(node).toMatchObject({
-      '@type': 'VideoGameCharacter',
+      '@type': 'Person',
       url: buildUrl('en', '/characters/x'),
-      partOf: { '@id': `${CANONICAL_ORIGIN}/#videogame` },
+      subjectOf: [{ '@id': `${CANONICAL_ORIGIN}/#videogame` }, { '@type': 'WebPage' }],
       image: `${CANONICAL_ORIGIN}/images/x.png`,
     });
   });
 
   it('image déjà absolue (http) : laissée telle quelle', () => {
-    const node = buildVideoGameCharacterJsonLd({ ...base, image: 'https://cdn/x.png' });
+    const node = buildCharacterJsonLd({ ...base, image: 'https://cdn/x.png' });
     expect(node.image).toBe('https://cdn/x.png');
   });
 
   it('sans image : pas de clé image', () => {
-    const node = buildVideoGameCharacterJsonLd(base) as Record<string, unknown>;
+    const node = buildCharacterJsonLd(base) as Record<string, unknown>;
     expect(node).not.toHaveProperty('image');
   });
 });
