@@ -179,15 +179,15 @@
       },
       "entries": [
         {
-          "names": ["Ame", "Dahlia", "Epsilon", "Drakhan"],
+          "names": ["Ame", "Aer", "Dahlia", "Epsilon", "Drakhan"],
           "pickType": "all",
           "reason": {
-            "en": "10 {I-I/Hero Piece} per week for 300 {I-I/Guild Coin}.",
-            "jp": "毎週10 {I-I/Hero Piece}、300 {I-I/Guild Coin}で購入可能。",
-            "kr": "매주 10 {I-I/Hero Piece}, 300 {I-I/Guild Coin}으로 구매 가능.",
-            "zh": "每周10个{I-I/Hero Piece}，300 {I-I/Guild Coin}购买。",
-            "fr": "10 {I-I/Hero Piece} par semaine pour 300 {I-I/Guild Coin}.",
-            "es": "10 {I-I/Hero Piece} por semana por 300 {I-I/Guild Coin}."
+            "en": "Up to 50 {I-I/Hero Piece} per week (5 chests of 10, 300 {I-I/Guild Coin} each).",
+            "jp": "毎週最大50 {I-I/Hero Piece}（10個入りボックス×5、1つ300 {I-I/Guild Coin}）。",
+            "kr": "매주 최대 50 {I-I/Hero Piece} (10개입 상자 5개, 개당 300 {I-I/Guild Coin}).",
+            "zh": "每周最多50个{I-I/Hero Piece}（5个箱子，每箱10个，每箱300 {I-I/Guild Coin}）。",
+            "fr": "Jusqu'à 50 {I-I/Hero Piece} par semaine (5 coffres de 10, 300 {I-I/Guild Coin} chacun).",
+            "es": "Hasta 50 {I-I/Hero Piece} por semana (5 cofres de 10, 300 {I-I/Guild Coin} cada uno)."
           }
         }
       ]
