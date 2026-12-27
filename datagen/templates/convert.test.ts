@@ -61,7 +61,15 @@ it('tables complètes : converties, fantôme purgé', async () => {
   expect(existsSync(join(root, 'parsed/Fantome.json'))).toBe(false);
 });
 
-it('colonne lue renommée : échec', async () => {
+it('colonne lue renommée : échec, et la relance nomme encore la nouvelle colonne', async () => {
   writeFileSync(join(root, 'extracted/bytes/A.bytes'), bytes('A', ['ID', 'ShareModel']));
-  expect(await run()).toBe(1);
+  for (let i = 0; i < 2; i++) {
+    vi.mocked(console.log).mockClear();
+    expect(await run()).toBe(1);
+    const issue = vi
+      .mocked(console.log)
+      .mock.calls.flat()
+      .find((l) => /disparue/.test(String(l)));
+    expect(issue).toMatch(/ : Model ; .*ShareModel/);
+  }
 });

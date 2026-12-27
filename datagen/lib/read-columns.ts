@@ -82,8 +82,17 @@ export class ColumnRecorder {
 /** Ce qui manque à une table convertie. Vide = rien à dire. */
 export function columnIssues(list: ReadColumns, name: string, table: ParsedTable): string[] {
   const declared = new Set(table.columns);
-  const gone = (list.columns[name] ?? []).filter((c) => !declared.has(c));
-  const issues = gone.length ? [`colonne(s) lue(s) disparue(s) : ${gone.join(', ')}`] : [];
+  const read = list.columns[name] ?? [];
+  const gone = read.filter((c) => !declared.has(c));
+  // Le nouveau nom est parmi les colonnes que nous ne lisons pas : les nommer ici, car à
+  // la relance l'ancien en-tête n'est plus sur disque (R-524).
+  const unread = table.columns.filter((c) => !read.includes(c));
+  const issues = gone.length
+    ? [
+        `colonne(s) lue(s) disparue(s) : ${gone.join(', ')} ; ` +
+          `colonnes présentes que nous ne lisons pas : ${unread.join(', ') || 'aucune'}`,
+      ]
+    : [];
   const known = list.headerless[name];
   if (known !== undefined) {
     const now = headerlessCount(table.rows);

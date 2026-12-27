@@ -98,7 +98,7 @@ export function convert(): void {
     console.log(`❌ Colonnes que nos générateurs lisent (${issues.length}) :`);
     for (const i of issues) console.log(`  ${i}`);
     console.log(
-      '  → adapter le code qui les lit (un renommage se voit dans les en-têtes changés ci-dessus),\n' +
+      '  → adapter le code qui les lit (renommée, elle est parmi les colonnes non lues citées),\n' +
         '    puis `pnpm datagen:columns` pour refaire la liste, et relancer.',
     );
     process.exitCode = 1;
