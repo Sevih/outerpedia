@@ -8,7 +8,7 @@
  * AUSSI les `tooltipId` des DoT (lignes DoT de la table Résultat).
  */
 import { describe, expect, it } from 'vitest';
-import { getDamageBuffs } from '@/lib/data/damage-buffs';
+import { loadDataJson } from '@/lib/data/disk';
 import { getGlossaries } from '@/lib/data/glossaries';
 import type { DamageBuffsData } from '@/lib/damage/inputs';
 import { buildEffectRefs, condRefKey, type CondNameGlossary } from './cond-names';
@@ -144,7 +144,11 @@ describe('buildEffectRefs — le numéro d’une condition est un groupe', () =>
 });
 
 describe('buildEffectRefs — invariants sur la donnée réelle', () => {
-  const refs = buildEffectRefs(getDamageBuffs(), getGlossaries(), 'en');
+  const refs = buildEffectRefs(
+    loadDataJson<DamageBuffsData>('generated/damage/buffs.json'),
+    getGlossaries(),
+    'en',
+  );
 
   it('la map n’est pas vide et chaque entrée a un nom', () => {
     expect(Object.keys(refs).length).toBeGreaterThan(0);

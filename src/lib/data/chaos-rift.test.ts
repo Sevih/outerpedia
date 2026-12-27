@@ -1,21 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { chaosRiftAppearances, getChaosRift } from './chaos-rift';
+import { getChaosRift } from './chaos-rift';
 import { encounterSpawnContexts, encountersOfIds, getEncounter } from './encounters';
 import { veryHardAreas, veryHardStageOf } from './very-hard';
 
+/** Toutes les vagues des pools, mode par mode. */
+const waves = (mode: 'normal' | 'depths') => {
+  const { modes, groups } = getChaosRift();
+  return modes[mode].pool.flatMap(({ group }) => groups[group].waves);
+};
+
 describe('chaos-rift', () => {
   it('chaque donjon des pools existe dans encounters.json, en mode chaos_rift', () => {
-    const apps = chaosRiftAppearances();
-    expect(apps.length).toBeGreaterThan(0);
-    for (const a of apps) expect(getEncounter(a.dungeon)?.mode).toBe('chaos_rift');
+    const choices = [...waves('normal'), ...waves('depths')].flatMap((w) => w.choices);
+    expect(choices.length).toBeGreaterThan(0);
+    for (const c of choices) {
+      expect(getEncounter(c.dungeon)?.mode).toBe('chaos_rift');
+      expect([0, 1, 2]).toContain(c.bossBuffCount);
+    }
   });
 
   it('un donjon sort au moins dans une vague du mode normal, vagues 1 à 3', () => {
-    for (const a of chaosRiftAppearances()) {
-      expect(a.waves.normal.length).toBeGreaterThan(0);
-      for (const w of [...a.waves.normal, ...a.waves.depths]) expect([1, 2, 3]).toContain(w);
-      for (const n of a.bossBuffCounts) expect([0, 1, 2]).toContain(n);
-    }
+    const dungeons = (mode: 'normal' | 'depths') =>
+      waves(mode).flatMap((w) => w.choices.map((c) => c.dungeon));
+    const normal = new Set(dungeons('normal'));
+    expect(dungeons('depths').filter((d) => !normal.has(d))).toEqual([]);
+    for (const w of [...waves('normal'), ...waves('depths')]) expect([1, 2, 3]).toContain(w.wave);
   });
 
   it('les Tiers vont de 1 à N, dans l’ordre', () => {

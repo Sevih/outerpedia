@@ -128,11 +128,6 @@ export function writeStored<T>(spec: StoreSpec<T>, value: T): void {
   }
 }
 
-/** Efface la clé courante (les clés héritées ne sont jamais touchées). */
-export function clearStored(spec: StoreSpec<unknown>): void {
-  storage()?.removeItem(spec.key);
-}
-
 /**
  * État React ADOSSÉ à un spec de storage — le contrat SSR du module en hook :
  *

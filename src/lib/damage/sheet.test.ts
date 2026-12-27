@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { calcFinalStat, calcBaseStat } from './formula';
-import { archiveTerm, sheetToCombatStat, sheetToCombatStatAtLevel } from './sheet';
+import { archiveTerm, sheetToCombatStat } from './sheet';
 import type { FinalStatInput } from './types';
 
 /** Générateur déterministe (LCG) — pas de Math.random : échec reproductible. */
@@ -182,27 +182,10 @@ describe('sheet — identité § 16.1 (fiche saisie → stat de combat)', () => 
     ).toBe(2314);
   });
 
-  it('sheetToCombatStatAtLevel recalcule la base comme calcBaseStat (§ 3.1-3.2)', () => {
+  it('la base recalculée croît après le niveau 100 (§ 3.1-3.2)', () => {
     // Au niveau 100, l'interpolation § 3.1 atteint exactement le max du templet.
     const base = calcBaseStat(300, 2970, 100);
     expect(base).toBe(2970);
-    const viaLevel = sheetToCombatStatAtLevel({
-      sheetValue: 20000,
-      minValue: 300,
-      maxValue: 2970,
-      level: 100,
-      archiveRatePermille: 50,
-      buffValue: 0,
-      buffValueRate: 300,
-    });
-    const direct = sheetToCombatStat({
-      sheetValue: 20000,
-      baseValue: base,
-      archiveRatePermille: 50,
-      buffValue: 0,
-      buffValueRate: 300,
-    });
-    expect(viaLevel).toBe(direct);
     // Post-100 : le palier 3 (700 ‰) fait CROÎTRE la base — et donc le terme A.
     expect(calcBaseStat(300, 2970, 120, 700)).toBeGreaterThan(calcBaseStat(300, 2970, 120));
   });

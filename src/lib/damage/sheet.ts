@@ -36,7 +36,6 @@
  * buffs de scénario + passifs d'équipement § 15).
  */
 
-import { calcBaseStat } from './formula';
 import type { TraceStep } from './harness';
 
 const div1000 = (x: bigint): bigint => x / 1000n;
@@ -112,27 +111,4 @@ export function sheetToCombatStat(input: SheetToCombatInput, trace?: TraceStep[]
     out: combat,
   });
   return combat;
-}
-
-/**
- * Confort de l'amont : reconstruit la stat de base puis applique l'identité.
- * `minValue`/`maxValue` viennent de `data/generated/damage/characters.json`
- * (paires brutes du templet) ; `modifierAfter100` de `growth.json` (paliers
- * post-100, ‰) — 0 sous le niveau 101.
- */
-export function sheetToCombatStatAtLevel(
-  input: Omit<SheetToCombatInput, 'baseValue'> & {
-    minValue: number;
-    maxValue: number;
-    level: number;
-    modifierAfter100?: number;
-  },
-): number {
-  const baseValue = calcBaseStat(
-    input.minValue,
-    input.maxValue,
-    input.level,
-    input.modifierAfter100 ?? 0,
-  );
-  return sheetToCombatStat({ ...input, baseValue });
 }

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearStored, readStored, writeStored, type StoreSpec } from './client-storage';
+import { readStored, writeStored, type StoreSpec } from './client-storage';
 
 /** Stub localStorage minimal (vitest tourne en node, pas de window). */
 function stubStorage(): Map<string, string> {
@@ -156,7 +156,7 @@ describe('readStored — normalize', () => {
   });
 });
 
-describe('writeStored / clearStored', () => {
+describe('writeStored', () => {
   it('quota plein → silencieux', () => {
     stubStorage();
     vi.stubGlobal('window', {
@@ -169,14 +169,5 @@ describe('writeStored / clearStored', () => {
       },
     });
     expect(() => writeStored(SPEC, { size: 1, names: true })).not.toThrow();
-  });
-
-  it('clearStored efface la clé courante seulement', () => {
-    const map = stubStorage();
-    map.set('outerpedia:test', 'x');
-    map.set('tlm-settings', 'y');
-    clearStored({ ...SPEC, legacyKeys: ['tlm-settings'] });
-    expect(map.has('outerpedia:test')).toBe(false);
-    expect(map.has('tlm-settings')).toBe(true);
   });
 });

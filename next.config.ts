@@ -115,7 +115,7 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_APP_VERSION: version,
   },
 
-  // Images served from a CDN (Cloudflare R2) — revisited in Phase 3.
+  // Images served from a CDN (Cloudflare R2), already sized.
   images: {
     unoptimized: true,
   },
