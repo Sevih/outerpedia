@@ -95,7 +95,7 @@ export function ExportModal({
           <button
             onClick={handleImport}
             disabled={!importData.trim()}
-            className="disabled:bg-surface-overlay mt-2 w-full rounded bg-green-600 px-4 py-2 transition hover:bg-green-700 disabled:cursor-not-allowed"
+            className="disabled:bg-surface-overlay mt-2 w-full rounded bg-green-700 px-4 py-2 transition hover:bg-green-800 disabled:cursor-not-allowed"
           >
             {labels.importButton}
           </button>

@@ -124,6 +124,9 @@ export function WallpapersGallery({
   }, [lightbox, nav]);
 
   const current = lightbox !== null ? items[lightbox] : null;
+  // Les fichiers n'ont pas de titre : l'onglet et le rang, plutôt que `T_CutIn_…`.
+  const category = categories.find((c) => c.key === selected)?.label ?? '';
+  const nameOf = (i: number) => `${category} ${i + 1}`;
 
   return (
     <div className="mx-auto max-w-7xl">
@@ -159,6 +162,7 @@ export function WallpapersGallery({
             <button
               key={c.key}
               type="button"
+              aria-pressed={active}
               onClick={() => {
                 setSelected(c.key);
                 setLightbox(null);
@@ -201,7 +205,7 @@ export function WallpapersGallery({
           >
             <img
               src={w.src}
-              alt={w.f}
+              alt={nameOf(i)}
               loading="lazy"
               className={`size-full ${w.portrait || w.square ? 'object-contain' : 'object-cover'}`}
             />
@@ -215,7 +219,7 @@ export function WallpapersGallery({
       {/* Lightbox */}
       {current && (
         <Lightbox
-          label={current.f}
+          label={nameOf(lightbox!)}
           onClose={close}
           labels={strings}
           counter={`${lightbox! + 1} / ${items.length}`}
@@ -223,7 +227,7 @@ export function WallpapersGallery({
         >
           <img
             src={current.src}
-            alt={current.f}
+            alt={nameOf(lightbox!)}
             width={current.w}
             height={current.h}
             onClick={(e) => e.stopPropagation()}
@@ -248,7 +252,7 @@ export function WallpapersGallery({
                     }
                   : undefined
               }
-              className="text-content inline-flex items-center gap-2 rounded-lg bg-sky-600 px-6 py-3 text-sm font-medium transition-colors hover:bg-sky-500"
+              className="text-content inline-flex items-center gap-2 rounded-lg bg-sky-700 px-6 py-3 text-sm font-medium transition-colors hover:bg-sky-800"
             >
               <DownloadGlyph className="size-5" />
               {strings.download}

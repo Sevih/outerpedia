@@ -68,6 +68,8 @@ export function ComicsGallery({
   }, [lightbox, nav]);
 
   const current = lightbox !== null ? items[lightbox] : null;
+  const language = languages.find((l) => l.key === selected)?.label ?? '';
+  const nameOf = (i: number) => `${language} ${i + 1}`;
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -87,6 +89,7 @@ export function ComicsGallery({
             <button
               key={l.key}
               type="button"
+              aria-pressed={active}
               onClick={() => {
                 setSelected(l.key);
                 setLightbox(null);
@@ -121,7 +124,7 @@ export function ComicsGallery({
                 pas encore sur R2 (pool collecté avant leur introduction). */}
             <img
               src={c.thumb}
-              alt={c.stem}
+              alt={nameOf(i)}
               loading="lazy"
               onError={(e) => {
                 if (e.currentTarget.src !== c.src) e.currentTarget.src = c.src;
@@ -135,7 +138,7 @@ export function ComicsGallery({
       {/* Lightbox */}
       {current && (
         <Lightbox
-          label={current.stem}
+          label={nameOf(lightbox!)}
           onClose={close}
           labels={strings}
           counter={`${lightbox! + 1} / ${items.length}`}
@@ -143,7 +146,7 @@ export function ComicsGallery({
         >
           <img
             src={current.src}
-            alt={current.stem}
+            alt={nameOf(lightbox!)}
             onClick={(e) => e.stopPropagation()}
             className="max-h-[88vh] max-w-[92vw] object-contain"
           />
