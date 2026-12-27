@@ -707,9 +707,9 @@
         "heroes": ["2000012"],
         "reason": {
           "en": "{B/BT_STAT|ST_CRITICAL_RATE} so Noa doesn't need to use her Skill 3, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_ACTION_GAUGE}, {B/BT_CALL_BACKUP}",
-          "jp": "{B/BT_STAT|ST_CRITICAL_RATE}でNoaがスキル3を使用不要、{B/BT_STAT|ST_CRITICAL_DMG_RATE}、{B/BT_ACTION_GAUGE}、{B/BT_CALL_BACKUP}",
-          "kr": "{B/BT_STAT|ST_CRITICAL_RATE}로 Noa가 스킬 3을 사용할 필요 없음, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_ACTION_GAUGE}, {B/BT_CALL_BACKUP}",
-          "zh": "{B/BT_STAT|ST_CRITICAL_RATE}使Noa无需使用技能3, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_ACTION_GAUGE}, {B/BT_CALL_BACKUP}",
+          "jp": "{B/BT_STAT|ST_CRITICAL_RATE}でノアがスキル3を使用不要、{B/BT_STAT|ST_CRITICAL_DMG_RATE}、{B/BT_ACTION_GAUGE}、{B/BT_CALL_BACKUP}",
+          "kr": "{B/BT_STAT|ST_CRITICAL_RATE}로 노아가 스킬 3을 사용할 필요 없음, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_ACTION_GAUGE}, {B/BT_CALL_BACKUP}",
+          "zh": "{B/BT_STAT|ST_CRITICAL_RATE}使诺雅无需使用技能3, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_ACTION_GAUGE}, {B/BT_CALL_BACKUP}",
           "es": "{B/BT_STAT|ST_CRITICAL_RATE} para que Noa no necesite usar su Skill 3, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_ACTION_GAUGE}, {B/BT_CALL_BACKUP}",
           "fr": "{B/BT_STAT|ST_CRITICAL_RATE} pour que Noa n'ait pas besoin d'utiliser son Skill 3, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_ACTION_GAUGE}, {B/BT_CALL_BACKUP}"
         }
@@ -790,9 +790,9 @@
         "heroes": ["2000035", "2000015", "2000107"],
         "reason": {
           "en": "Also {C/Mage} with {I-W/Noblewoman's Guile}: More {D/BT_DOT_BLEED} uptime to enable Beth's extra effects",
-          "jp": "{I-W/Noblewoman's Guile}を装備した{C/Mage}: {D/BT_DOT_BLEED}の稼働時間増加でBethの追加効果を発動",
-          "kr": "{I-W/Noblewoman's Guile}를 장착한 {C/Mage}: {D/BT_DOT_BLEED} 유지 시간 증가로 Beth의 추가 효과 발동",
-          "zh": "装备{I-W/Noblewoman's Guile}的{C/Mage}: 更多{D/BT_DOT_BLEED}持续时间以触发Beth的额外效果",
+          "jp": "{I-W/Noblewoman's Guile}を装備した{C/Mage}: {D/BT_DOT_BLEED}の稼働時間増加でベスの追加効果を発動",
+          "kr": "{I-W/Noblewoman's Guile}를 장착한 {C/Mage}: {D/BT_DOT_BLEED} 유지 시간 증가로 베스의 추가 효과 발동",
+          "zh": "装备{I-W/Noblewoman's Guile}的{C/Mage}: 更多{D/BT_DOT_BLEED}持续时间以触发贝丝的额外效果",
           "es": "También {C/Mage} con {I-W/Noblewoman's Guile}: Más uptime de {D/BT_DOT_BLEED} para habilitar los efectos extra de Beth",
           "fr": "Aussi {C/Mage} avec {I-W/Noblewoman's Guile} : plus d'uptime de {D/BT_DOT_BLEED} pour activer les effets supplémentaires de Beth"
         }
@@ -1553,9 +1553,9 @@
         "heroes": ["2000082", "2000018"],
         "reason": {
           "en": "Better {D/BT_DOT_LIGHTNING} uptime to activate Sigma's extra effects",
-          "jp": "{D/BT_DOT_LIGHTNING}の稼働時間増加でSigmaの追加効果を発動",
-          "kr": "{D/BT_DOT_LIGHTNING} 유지 시간 증가로 Sigma의 추가 효과 발동",
-          "zh": "更多{D/BT_DOT_LIGHTNING}持续时间以触发Sigma的额外效果",
+          "jp": "{D/BT_DOT_LIGHTNING}の稼働時間増加でシグマの追加効果を発動",
+          "kr": "{D/BT_DOT_LIGHTNING} 유지 시간 증가로 시그마의 추가 효과 발동",
+          "zh": "更多{D/BT_DOT_LIGHTNING}持续时间以触发西格玛的额外效果",
           "es": "Mejor tiempo activo de {D/BT_DOT_LIGHTNING} para activar los efectos extra de Sigma",
           "fr": "Meilleure uptime de {D/BT_DOT_LIGHTNING} pour activer les effets supplémentaires de Sigma"
         }
@@ -1749,9 +1749,9 @@
         "heroes": ["2000060", "2000082", "2000081", "2000075", "2000064", "2000043"],
         "reason": {
           "en": "Debuffers to activate Notia's Skill 2 consistently",
-          "jp": "Notiaのスキル2を安定して発動させるデバッファー",
-          "kr": "Notia의 스킬 2를 안정적으로 발동시키는 디버퍼",
-          "zh": "减益施加者以稳定触发Notia的技能2",
+          "jp": "ノティアのスキル2を安定して発動させるデバッファー",
+          "kr": "노티아의 스킬 2를 안정적으로 발동시키는 디버퍼",
+          "zh": "减益施加者以稳定触发诺缇亚的技能2",
           "es": "Debuffers para activar el Skill 2 de Notia de forma consistente",
           "fr": "Des debuffers pour activer le Skill 2 de Notia de manière constante"
         }
@@ -1914,9 +1914,9 @@
         "heroes": ["2000100"],
         "reason": {
           "en": "{B/ETHER_BOOST} after Demiurge Astei used her Skill 3",
-          "jp": "Demiurge Asteiがスキル3を使用後に{B/ETHER_BOOST}",
-          "kr": "Demiurge Astei가 스킬 3을 사용한 후 {B/ETHER_BOOST}",
-          "zh": "Demiurge Astei使用技能3后触发{B/ETHER_BOOST}",
+          "jp": "デミウルゴス・アステがスキル3を使用後に{B/ETHER_BOOST}",
+          "kr": "데미우르고스 아스테가 스킬 3을 사용한 후 {B/ETHER_BOOST}",
+          "zh": "创世之神 奥斯黛使用技能3后触发{B/ETHER_BOOST}",
           "es": "{B/ETHER_BOOST} después de que Demiurgo Astei usara su Skill 3",
           "fr": "{B/ETHER_BOOST} après que Démiurge Astei ait utilisé son Skill 3"
         }
@@ -2378,9 +2378,9 @@
         "heroes": ["2000101"],
         "reason": {
           "en": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_CRITICAL_DMG_RATE} {B/BT_STAT|ST_ATK} \n{B/BT_COOL_CHARGE} closes the gap in Ame's {B/SAKURA_CHIRU} and {B/UME_ICHIRIN} uptime",
-          "jp": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_CRITICAL_DMG_RATE} {B/BT_STAT|ST_ATK} \n{B/BT_COOL_CHARGE}がAmeの{B/SAKURA_CHIRU}と{B/UME_ICHIRIN}の稼働時間のギャップを埋める",
-          "kr": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_CRITICAL_DMG_RATE} {B/BT_STAT|ST_ATK} \n{B/BT_COOL_CHARGE}가 Ame의 {B/SAKURA_CHIRU} 및 {B/UME_ICHIRIN} 유지 시간 공백을 메움",
-          "zh": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_CRITICAL_DMG_RATE} {B/BT_STAT|ST_ATK} \n{B/BT_COOL_CHARGE}填补Ame的{B/SAKURA_CHIRU}和{B/UME_ICHIRIN}持续时间的空档",
+          "jp": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_CRITICAL_DMG_RATE} {B/BT_STAT|ST_ATK} \n{B/BT_COOL_CHARGE}があめの{B/SAKURA_CHIRU}と{B/UME_ICHIRIN}の稼働時間のギャップを埋める",
+          "kr": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_CRITICAL_DMG_RATE} {B/BT_STAT|ST_ATK} \n{B/BT_COOL_CHARGE}가 아메의 {B/SAKURA_CHIRU} 및 {B/UME_ICHIRIN} 유지 시간 공백을 메움",
+          "zh": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_CRITICAL_DMG_RATE} {B/BT_STAT|ST_ATK} \n{B/BT_COOL_CHARGE}填补亚美的{B/SAKURA_CHIRU}和{B/UME_ICHIRIN}持续时间的空档",
           "es": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_CRITICAL_DMG_RATE} {B/BT_STAT|ST_ATK} \n{B/BT_COOL_CHARGE} cierra la brecha en la duración de {B/SAKURA_CHIRU} y {B/UME_ICHIRIN} de Ame",
           "fr": "{B/BT_STAT|ST_CRITICAL_RATE} {B/BT_STAT|ST_CRITICAL_DMG_RATE} {B/BT_STAT|ST_ATK} \n{B/BT_COOL_CHARGE} comble l'écart dans l'uptime de {B/SAKURA_CHIRU} et {B/UME_ICHIRIN} d'Ame"
         }
@@ -3200,9 +3200,9 @@
         "heroes": ["2000060"],
         "reason": {
           "en": "Buffs and {B/BT_CALL_BACKUP}, Roxie wants a {C/Ranger} in the team to trigger her Skill 2",
-          "jp": "バフと{B/BT_CALL_BACKUP}、Roxieはスキル2発動のためにチームに{C/Ranger}が必要",
-          "kr": "버프와 {B/BT_CALL_BACKUP}, Roxie는 스킬 2 발동을 위해 팀에 {C/Ranger}이 필요함",
-          "zh": "增益和{B/BT_CALL_BACKUP}, Roxie需要队伍中有{C/Ranger}来触发技能2",
+          "jp": "バフと{B/BT_CALL_BACKUP}、ロキシーはスキル2発動のためにチームに{C/Ranger}が必要",
+          "kr": "버프와 {B/BT_CALL_BACKUP}, 록시는 스킬 2 발동을 위해 팀에 {C/Ranger}이 필요함",
+          "zh": "增益和{B/BT_CALL_BACKUP}, 萝克茜需要队伍中有{C/Ranger}来触发技能2",
           "es": "Buffs y {B/BT_CALL_BACKUP}, Roxie necesita un {C/Ranger} en el equipo para activar su Skill 2",
           "fr": "Buffs et {B/BT_CALL_BACKUP}, Roxie veut un(e) {C/Ranger} dans l'équipe pour déclencher son Skill 2"
         }
