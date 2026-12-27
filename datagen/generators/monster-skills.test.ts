@@ -5,10 +5,12 @@
  * skills.test.ts (« variante monster : pas de repli de desc ni de gains de
  * jauge ») → ici, seulement les invariants de forme sur la sortie servie.
  *
- * Tourne SANS `.gamedata` (rien n'appelle buildMonsterSkills).
+ * Les réparations de texte (`repairPlaceholders`, `alignPlaceholders`) se testent
+ * à part. Tourne SANS `.gamedata` (rien n'appelle buildMonsterSkills).
  */
 import { describe, expect, it } from 'vitest';
 import monsterSkillsData from '../../data/generated/monster-skills.json';
+import { alignPlaceholders, repairPlaceholders } from './monster-skills';
 import type { Skill } from './skills';
 
 const skills = monsterSkillsData as unknown as Record<string, Skill>;
@@ -55,5 +57,25 @@ describe('monster-skills.json — invariants de forme', () => {
       if (s.offensive !== expected) bad.push(`${id} : ${s.offensive} ≠ ${expected}`);
     }
     expect(bad).toEqual([]);
+  });
+});
+
+describe('textes du jeu écrits de travers', () => {
+  it('ferme un crochet oublié, laisse un placeholder correct', () => {
+    expect(repairPlaceholders('<color=#x>[Buff_V_irregular_1</color> [Buff_T_a_1]')).toBe(
+      '<color=#x>[Buff_V_irregular_1]</color> [Buff_T_a_1]',
+    );
+  });
+
+  it('remplace un id disparu par sa suite', () => {
+    expect(repairPlaceholders('[Buff_T_2000017_2_1] tours')).toBe('[Buff_T_2000017_2_1_1] tours');
+  });
+
+  it('une durée demandée à un effet qui n’en a pas suit la valeur demandée en anglais', () => {
+    const vars = { b1: { v: '50%' }, b2: { v: '5%', t: '2' } };
+    const en = '[Buff_V_b1] and [Buff_T_b2]';
+    expect(alignPlaceholders('[Buff_T_b1] [Buff_T_b2]', en, vars)).toBe('[Buff_V_b1] [Buff_T_b2]');
+    // L'anglais ne tranche pas : on ne devine rien.
+    expect(alignPlaceholders('[Buff_T_b1]', '', vars)).toBe('[Buff_T_b1]');
   });
 });
