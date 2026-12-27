@@ -195,6 +195,29 @@ const BANNER_KIND: Record<string, RecruitBanner['kind']> = {
   OUTER_FES_SELECTION: 'fes-selection',
 };
 
+/** Types connus qui ne donnent PAS de bannière de héros limité, écartés exprès. */
+const NOT_LIMITED_TYPES = new Set([
+  'NORMAL',
+  'SELECTION',
+  'PICKUP',
+  'DEMIURGE',
+  'CUSTOM',
+  'EQUIPMENT_SELECTION',
+  'ELEMENTAL',
+]);
+
+/** Kind de bannière limitée d'un `RecruitType`, `undefined` s'il est écarté exprès. Lève sur un type neuf. */
+export function bannerKindOf(type: string): RecruitBanner['kind'] | undefined {
+  const kind = BANNER_KIND[type];
+  if (!kind && !NOT_LIMITED_TYPES.has(type))
+    throw new Error(
+      `recruit : genre de bannière inconnu « ${type} ». Le jeu en a ajouté un, rien n'est publié et ` +
+        'les données en ligne ne bougent pas. À faire : demander au chantier datagen de le ranger dans ' +
+        'datagen/generators/recruit.ts (BANNER_KIND si ce sont des héros limités, NOT_LIMITED_TYPES sinon).',
+    );
+  return kind;
+}
+
 /** `2026-07-14  00:00:00` → `2026-07-14`. */
 export const isoDate = (raw: string): string => (raw ?? '').trim().slice(0, 10);
 
@@ -580,7 +603,7 @@ export function buildRecruit(): RecruitData {
   // --- apparitions bannière (limited) -----------------------------------------
   const banners: RecruitBanner[] = [];
   for (const g of groups) {
-    const kind = BANNER_KIND[g.RecruitType];
+    const kind = bannerKindOf(g.RecruitType);
     if (!kind) continue;
     const characterId = g.PickupID;
     if (!characterId || characterId === '0') continue;

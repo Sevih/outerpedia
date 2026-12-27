@@ -26,6 +26,7 @@ import itemsData from '../../data/generated/items.json';
 import type { LangDict } from '../lib/lang';
 import type { Row } from '../lib/tables';
 import {
+  bannerKindOf,
   featuredTierOf,
   isoDate,
   pityOf,
@@ -670,5 +671,16 @@ describe('recruit.json — apparitions bannière', () => {
       prevStart = b.start;
     }
     expect(bad).toEqual([]);
+  });
+});
+
+describe('bannerKindOf — un genre de bannière neuf arrête le build', () => {
+  it('limité connu → son genre ; connu mais écarté → undefined', () => {
+    expect(bannerKindOf('SEASONAL')).toBe('seasonal');
+    expect(bannerKindOf('PICKUP')).toBeUndefined();
+  });
+
+  it('inconnu → lève, en disant quoi faire', () => {
+    expect(() => bannerKindOf('ANNIVERSARY')).toThrow(/ANNIVERSARY.*À faire/s);
   });
 });
