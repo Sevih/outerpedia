@@ -10,6 +10,7 @@
  *    `data/generated`, le commit le lit et l'enregistre, le push l'envoie.
  */
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { createLineSplitter, stripAnsi } from './patch-commands';
 
 /**
@@ -38,20 +39,30 @@ export function acquirePatchJob(label: string): (() => void) | null {
   };
 }
 
+/** Un script du `package.json` que quick sait lancer : `tsx <fichier>`, rien d'autre. */
+const TSX_SCRIPT = /^tsx (\S+)$/;
+
 /**
- * Comment lancer pnpm SANS shell. Sous Windows `pnpm` est un `.cmd`, que
- * `spawn` refuse sans interpréteur ; mais le serveur de dev est lui-même lancé
- * par `pnpm dev`, qui pose `npm_execpath` (le script JS de pnpm) : on relance ce
- * script avec le node courant. Sans cette variable, `pnpm` du PATH.
+ * Un script du `package.json` (`['datagen:promote', '--apply']`) SANS shell ni
+ * pnpm : node, la CLI de tsx, le fichier du script, comme `datagen/refresh.ts`
+ * lance ses étapes. `spawn` ne trouve pas pnpm sous Windows : c'est un `.cmd`
+ * dans le PATH, et `npm_execpath` y est absent (démarrage automatique) ou un
+ * `.exe` qui n'est pas pnpm lui-même (pnpm 12).
+ *
+ * Lève sur un script inconnu, ou qui n'est plus un simple `tsx <fichier>`.
  */
-export function pnpmInvocation(
-  entry: string | undefined = process.env.npm_execpath,
+export function scriptInvocation(
+  [name, ...args]: readonly string[],
+  scripts: Record<string, string | undefined> = packageScripts(),
   execPath: string = process.execPath,
 ): { command: string; args: string[] } {
-  return entry && /\.[cm]?js$/.test(entry)
-    ? { command: execPath, args: [entry] }
-    : { command: 'pnpm', args: [] };
+  const file = TSX_SCRIPT.exec(scripts[name] ?? '')?.[1];
+  if (!file) throw new Error(`script « ${name} » : « tsx <fichier> » attendu dans package.json.`);
+  return { command: execPath, args: ['node_modules/tsx/dist/cli.mjs', file, ...args] };
 }
+
+const packageScripts = (): Record<string, string | undefined> =>
+  (JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }).scripts;
 
 /** Ce qu'une commande lancée a rendu : son code de sortie et sa sortie standard. */
 export interface LaunchResult {

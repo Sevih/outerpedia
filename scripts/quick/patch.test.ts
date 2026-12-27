@@ -372,24 +372,27 @@ describe('les plans — ce que chaque geste lance', () => {
 });
 
 describe('runGesture — un plan, de la commande à l’issue', () => {
-  const PNPM = { command: '/usr/bin/node', args: ['/x/pnpm.cjs'] };
+  const invoke = (args: readonly string[]) => ({
+    command: '/usr/bin/node',
+    args: ['/x/tsx.mjs', ...args],
+  });
   const promote: Plan = {
     label: 'promotion de l’extraction',
     args: ['datagen:promote', '--apply'],
   };
 
-  it('lance pnpm sans shell, la commande en première ligne, puis une ligne d’issue', async () => {
+  it('lance le script sans shell, la commande en première ligne, puis une ligne d’issue', async () => {
     const { spawned, spawnFn } = fakeSpawn((child) =>
       child.exit(0, '~ characters.json : 2 modifiées\n✓ 4 fichier(s) promu(s)\n'),
     );
     const { said, report } = reporter();
-    expect(await runGesture(promote, report, { spawn: spawnFn, pnpm: PNPM })).toEqual({
+    expect(await runGesture(promote, report, { spawn: spawnFn, invoke })).toEqual({
       ok: true,
       code: 0,
       log: ['promotion de l’extraction : terminé.'],
     });
     expect(spawned.map((s) => [s.command, ...s.args])).toEqual([
-      ['/usr/bin/node', '/x/pnpm.cjs', 'datagen:promote', '--apply'],
+      ['/usr/bin/node', '/x/tsx.mjs', 'datagen:promote', '--apply'],
     ]);
     expect(said).toEqual([
       '$ pnpm datagen:promote --apply',
@@ -402,7 +405,7 @@ describe('runGesture — un plan, de la commande à l’issue', () => {
   it('un échec : la fin de la sortie au journal, le code, où lire le reste', async () => {
     const out = Array.from({ length: 40 }, (_, i) => `ligne ${i + 1}`).join('\n\n');
     const { spawnFn } = fakeSpawn((child) => child.exit(1, `${out}\n`));
-    const done = await runGesture(promote, () => {}, { spawn: spawnFn, pnpm: PNPM });
+    const done = await runGesture(promote, () => {}, { spawn: spawnFn, invoke });
     expect(done.ok).toBe(false);
     expect(done.code).toBe(1);
     // Les quinze dernières lignes non vides, puis le verdict.
@@ -417,19 +420,19 @@ describe('runGesture — un plan, de la commande à l’issue', () => {
   it('notes de patch : `pnpm getNews`, terminé ou en échec quand le scrape rate', async () => {
     const { spawned, spawnFn } = fakeSpawn((child) => child.exit(0, '✓ 3 post(s)\n'));
     const { said, report } = reporter();
-    expect(await runGesture(newsPlan(), report, { spawn: spawnFn, pnpm: PNPM })).toEqual({
+    expect(await runGesture(newsPlan(), report, { spawn: spawnFn, invoke })).toEqual({
       ok: true,
       code: 0,
       log: ['notes de patch (getNews) : terminé.'],
     });
     expect(spawned.map((s) => [s.command, ...s.args])).toEqual([
-      ['/usr/bin/node', '/x/pnpm.cjs', 'getNews'],
+      ['/usr/bin/node', '/x/tsx.mjs', 'getNews'],
     ]);
     expect(said).toEqual(['$ pnpm getNews', '✓ 3 post(s)']);
 
     // `get-news.ts` sort en 1 quand le scrape rate : c'est là qu'on veut le voir.
     const failed = fakeSpawn((child) => child.exit(1, 'fetch failed\nscrape impossible\n'));
-    expect(await runGesture(newsPlan(), () => {}, { spawn: failed.spawnFn, pnpm: PNPM })).toEqual({
+    expect(await runGesture(newsPlan(), () => {}, { spawn: failed.spawnFn, invoke })).toEqual({
       ok: false,
       code: 1,
       log: [
@@ -442,7 +445,7 @@ describe('runGesture — un plan, de la commande à l’issue', () => {
 
   it('arrêté : une ligne, et ce n’est pas un succès', async () => {
     const { spawnFn } = fakeSpawn(() => {});
-    const running = runGesture(promote, () => {}, { spawn: spawnFn, pnpm: PNPM });
+    const running = runGesture(promote, () => {}, { spawn: spawnFn, invoke });
     expect(stopJob()).toEqual({ ok: true, stopped: 'promotion de l’extraction' });
     expect(await running).toEqual({
       ok: false,
@@ -455,7 +458,7 @@ describe('runGesture — un plan, de la commande à l’issue', () => {
   it('un travail tourne déjà : le refus, sans même la ligne de commande suivante lancée', async () => {
     const release = acquirePatchJob('commit des données');
     const { spawned, spawnFn } = fakeSpawn();
-    expect(await runGesture(promote, () => {}, { spawn: spawnFn, pnpm: PNPM })).toEqual({
+    expect(await runGesture(promote, () => {}, { spawn: spawnFn, invoke })).toEqual({
       ok: false,
       code: null,
       log: ['Un travail tourne déjà : commit des données'],
@@ -475,7 +478,7 @@ describe('runGesture — un plan, de la commande à l’issue', () => {
       siteMonsters: () => new Set(),
     };
     const ok = fakeSpawn((child) => child.exit(0, out));
-    expect(await runGesture(dry, () => {}, { spawn: ok.spawnFn, pnpm: PNPM, reviewDisk })).toEqual({
+    expect(await runGesture(dry, () => {}, { spawn: ok.spawnFn, invoke, reviewDisk })).toEqual({
       ok: true,
       code: 0,
       log: ['dry-run de la promotion : terminé.'],
@@ -500,11 +503,11 @@ describe('runGesture — un plan, de la commande à l’issue', () => {
 
     const ko = fakeSpawn((child) => child.exit(1, out));
     expect(
-      await runGesture(dry, () => {}, { spawn: ko.spawnFn, pnpm: PNPM, reviewDisk }),
+      await runGesture(dry, () => {}, { spawn: ko.spawnFn, invoke, reviewDisk }),
     ).not.toHaveProperty('review');
     const applied = fakeSpawn((child) => child.exit(0, out));
     expect(
-      await runGesture(promote, () => {}, { spawn: applied.spawnFn, pnpm: PNPM, reviewDisk }),
+      await runGesture(promote, () => {}, { spawn: applied.spawnFn, invoke, reviewDisk }),
     ).not.toHaveProperty('review');
   });
 });

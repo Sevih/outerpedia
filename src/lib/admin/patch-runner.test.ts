@@ -5,9 +5,10 @@
  */
 import type { SpawnOptions, spawn } from 'node:child_process';
 import { EventEmitter } from 'node:events';
+import { existsSync } from 'node:fs';
 import { PassThrough } from 'node:stream';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { acquirePatchJob, pnpmInvocation, runningPatchJob, spawnLauncher } from './patch-runner';
+import { acquirePatchJob, scriptInvocation, runningPatchJob, spawnLauncher } from './patch-runner';
 
 describe('acquirePatchJob', () => {
   const held: Array<() => void> = [];
@@ -99,26 +100,30 @@ describe('spawnLauncher (spawn factice)', () => {
   });
 });
 
-describe('pnpmInvocation', () => {
-  it('relance le script JS de pnpm avec le node courant quand pnpm a lancé le serveur', () => {
-    expect(pnpmInvocation('/x/pnpm/bin/pnpm.mjs', '/usr/bin/node')).toEqual({
-      command: '/usr/bin/node',
-      args: ['/x/pnpm/bin/pnpm.mjs'],
-    });
-    expect(pnpmInvocation('C:\\x\\pnpm\\bin\\pnpm.cjs', 'C:\\node\\node.exe')).toEqual({
+describe('scriptInvocation', () => {
+  it('lance le fichier du script par node et tsx, ses arguments à la suite', () => {
+    expect(
+      scriptInvocation(
+        ['datagen:promote', '--apply'],
+        { 'datagen:promote': 'tsx datagen/promote.ts' },
+        'C:\\node\\node.exe',
+      ),
+    ).toEqual({
       command: 'C:\\node\\node.exe',
-      args: ['C:\\x\\pnpm\\bin\\pnpm.cjs'],
+      args: ['node_modules/tsx/dist/cli.mjs', 'datagen/promote.ts', '--apply'],
     });
   });
 
-  it('retombe sur `pnpm` du PATH sans npm_execpath, ou s’il n’est pas un script JS', () => {
-    // `pnpm test` pose lui-même la variable : on la retire le temps du test.
-    vi.stubEnv('npm_execpath', undefined);
-    expect(pnpmInvocation(undefined, '/usr/bin/node')).toEqual({ command: 'pnpm', args: [] });
-    vi.unstubAllEnvs();
-    expect(pnpmInvocation('/usr/bin/pnpm', '/usr/bin/node')).toEqual({
-      command: 'pnpm',
-      args: [],
-    });
+  it.each(['datagen:patch', 'datagen:promote', 'commit', 'getNews'])(
+    'connaît « %s », que quick lance, dans le vrai package.json',
+    (name) => {
+      const { args } = scriptInvocation([name]);
+      for (const file of args) expect(existsSync(file), file).toBe(true);
+    },
+  );
+
+  it('refuse un script inconnu, ou qui n’est pas un simple « tsx <fichier> »', () => {
+    expect(() => scriptInvocation(['absent'], {})).toThrow('absent');
+    expect(() => scriptInvocation(['x'], { x: 'tsx a.ts && tsx b.ts' })).toThrow('tsx <fichier>');
   });
 });

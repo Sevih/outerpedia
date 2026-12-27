@@ -9,7 +9,7 @@
  * cinquième, à part : les notes de patch seules (`pnpm getNews`, « Get news »).
  *
  * Ce module CÂBLE, il ne réécrit rien : le lancement est celui de l'admin
- * (`spawnLauncher`, `pnpmInvocation`, `acquirePatchJob` de `patch-runner.ts`),
+ * (`spawnLauncher`, `scriptInvocation`, `acquirePatchJob` de `patch-runner.ts`),
  * les arguments du commit aussi (`parsePublishRequest`, `publishArgs`). Ce
  * qu'il ajoute :
  *
@@ -36,7 +36,7 @@ import { siteMonsterIds } from '@/lib/admin/monster-store';
 import { COMMIT_MESSAGE_MAX, parsePublishRequest, publishArgs } from '@/lib/admin/patch-commands';
 import {
   acquirePatchJob,
-  pnpmInvocation,
+  scriptInvocation,
   runningPatchJob,
   spawnLauncher,
 } from '@/lib/admin/patch-runner';
@@ -166,7 +166,7 @@ export function stopJob(): { ok: true; stopped: string } | { ok: false; error: s
 
 // ----------------------------------------------------------------- gestes ----
 
-/** Un geste prêt à partir : son nom dans le verrou, et les arguments de pnpm. */
+/** Un geste prêt à partir : son nom dans le verrou, le script du `package.json` et ses arguments. */
 export interface Plan {
   label: string;
   args: string[];
@@ -270,14 +270,15 @@ export async function runGesture(
   plan: Plan,
   report: Report,
   opts: JobOptions & {
-    pnpm?: { command: string; args: string[] };
+    /** Remplacé par les tests seulement : la commande réelle d'un script. */
+    invoke?: typeof scriptInvocation;
     /** Remplacé par les tests seulement : les lectures de la revue. */
     reviewDisk?: ReviewDisk;
   } = {},
 ): Promise<GestureOutcome> {
-  const pnpm = opts.pnpm ?? pnpmInvocation();
+  const run = (opts.invoke ?? scriptInvocation)(plan.args);
   report(`$ ${displayCommand(plan.args)}`);
-  const job = await runJob(plan.label, pnpm.command, [...pnpm.args, ...plan.args], report, opts);
+  const job = await runJob(plan.label, run.command, run.args, report, opts);
   if (job.error) return { ok: false, code: job.code, log: [job.error] };
   if (job.stopped)
     return { ok: false, code: job.code, stopped: true, log: [`${plan.label} : arrêté.`] };
