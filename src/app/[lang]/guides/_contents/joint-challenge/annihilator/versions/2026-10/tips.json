@@ -4,9 +4,9 @@
       "en": "Boss gains {B/BT_BARRIER} on S1 - use {D/BT_REMOVE_BUFF} to remove it.",
       "jp": "S1でボスが「{B/BT_BARRIER}」を獲得します。これを解除するには「{D/BT_REMOVE_BUFF}」を使用してください。",
       "kr": "S1에서 보스가 ‘{B/BT_BARRIER}’ 효과를 얻습니다. ‘{D/BT_REMOVE_BUFF}’을 사용하여 이 효과를 제거하세요.",
-      "zh": "首季（S1）中，首领获得“{B/BT_BARRIER}”效果——请使用{D/BT_REMOVE_BUFF}将其移除。",
-      "fr": "Le boss acquiert l'{B/BT_BARRIER}e sur S1 : utilisez « {D/BT_REMOVE_BUFF} » pour la supprimer.",
-      "es": "El jefe adquiere la habilidad «{B/BT_BARRIER}» en la temporada 1; utiliza «{D/BT_REMOVE_BUFF}» para eliminarla."
+      "zh": "首领在S1获得{B/BT_BARRIER} - 使用{D/BT_REMOVE_BUFF}解除。",
+      "fr": "Le boss gagne {B/BT_BARRIER} sur son S1 — utilisez {D/BT_REMOVE_BUFF} pour le retirer.",
+      "es": "El jefe gana {B/BT_BARRIER} con S1 - usa {D/BT_REMOVE_BUFF} para eliminarlo."
     },
     {
       "en": "Non {E/Dark} units have 50% increase action point cost.",
