@@ -87,6 +87,10 @@ export interface EtherIncomeFile {
     number
   > &
     Record<keyof typeof CHECKINS, CheckinCycle> & {
+      /** Missions hebdomadaires de Singularité, bonus de fin compris. */
+      'weekly.singularityMissions': number;
+      /** Joint Challenge : missions de participation + récompenses de score personnel. */
+      'monthly.jointMission': number;
       /** Dernière valeur connue (voir `missionEventSince`) ; `null` si jamais lue. */
       'daily.missionEvent': number | null;
       'daily.antiparticle': AntiparticleRate;
@@ -98,6 +102,8 @@ export type EtherTables = Record<
   | 'RewardTemplet'
   | 'RewardGroupTemplet'
   | 'MissionTemplet'
+  | 'MissionTaskTemplet'
+  | 'EventBossRewardTemplet'
   | 'ProductTemplet'
   | 'ProductPackageGroupTemplet'
   | 'AttendanceScheduleTemplet'
@@ -153,6 +159,34 @@ export function computeEtherIncome(t: EtherTables): EtherIncomeFile['sources'] {
     );
     out[id] = positive(id, singleValue(totals, `ether-income « ${id} » (${cat})`));
   }
+
+  // Missions hebdomadaires de Singularité, puis Joint Challenge du dernier boss
+  // (ses missions + les paliers de score personnel, communs à tous les boss).
+  const tasks = (test: (r: Row) => boolean, id: string): number => {
+    const rows = t.MissionTaskTemplet.filter(test);
+    if (!rows.length) throw new Error(`ether-income : aucune mission pour « ${id} ».`);
+    return rows.reduce((acc, r) => acc + etherOfReward(r.RewardID), 0);
+  };
+  out['weekly.singularityMissions'] = positive(
+    'weekly.singularityMissions',
+    tasks(
+      (r) => /^MCT_SINGULARITY_WEEKLY(_COMPLETE)?$/.test(r.MissionCategoryType ?? ''),
+      'weekly.singularityMissions',
+    ),
+  );
+  const isJoint = (r: Row): boolean => r.MissionCategoryType === 'MCT_EVENT_BOSS';
+  const lastJoint = Math.max(...t.MissionTaskTemplet.filter(isJoint).map((r) => num(r.GroupID)));
+  out['monthly.jointMission'] = positive(
+    'monthly.jointMission',
+    tasks((r) => isJoint(r) && num(r.GroupID) === lastJoint, 'monthly.jointMission') +
+      positive(
+        'monthly.jointMission, score personnel',
+        t.EventBossRewardTemplet.filter((r) => r.Type === 'PERSONAL').reduce(
+          (acc, r) => acc + etherOfReward(r.RewardID),
+          0,
+        ),
+      ),
+  );
 
   // Packs gratuits : contenu du paquet (`ProductGoodsID` → `ProductPackageGroupTemplet.GroupID`).
   const products = indexBy(t.ProductTemplet);
@@ -270,6 +304,8 @@ export function buildEtherIncome(resVersion?: string): EtherIncomeFile {
     'RewardTemplet',
     'RewardGroupTemplet',
     'MissionTemplet',
+    'MissionTaskTemplet',
+    'EventBossRewardTemplet',
     'ProductTemplet',
     'ProductPackageGroupTemplet',
     'AttendanceScheduleTemplet',

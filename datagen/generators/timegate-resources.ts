@@ -24,12 +24,13 @@
  *    (`MCT_SINGULARITY_WEEKLY*`). Elles suivent seules un ajout de rang ou un
  *    rebrassage des récompenses (patch 1.4.22 : EX à EX+++).
  *
- *  • NON-SHOP (curés, `data/curated/timegate-resources.json`) — les sources
- *    dont la quantité N'EST PAS dans la donnée car c'est une estimation joueur
- *    bâtie sur des hypothèses (taux de drop d'un clear de Floor, budget de
- *    points) : drops d'Infiltration Floor 3, échange de points d'Extermination,
- *    missions/récompenses de jeu hebdo, atelier de Kate (la recette existe mais
- *    la limite hebdo de craft, non). Chiffres transplantés verbatim.
+ *  • RÉCOMPENSES RÉGULIÈRES (dérivées, `regularSources`) — échange de points
+ *    d'Extermination, jeu hebdo en arène, missions hebdo, atelier de Kate
+ *    (recette × limite de sa catégorie).
+ *
+ *  • CURÉ (`data/curated/timegate-resources.json`) — la seule source dont la
+ *    quantité N'EST PAS dans la donnée, car c'est une estimation joueur bâtie
+ *    sur un taux de drop : les drops d'Infiltration Floor 3.
  *
  * Le panel d'items ET leur regroupement en onglets sont eux aussi curés (choix
  * éditorial « quelles ressources comptent »). Le générateur ne fait que : (1)
@@ -39,7 +40,7 @@
  */
 import type { LangDict } from '../lib/lang';
 import { isMain } from '../lib/is-main';
-import { groupBy, indexBy, loadTable, num, type Row } from '../lib/tables';
+import { groupBy, indexBy, loadTable, num, splitCsv, type Row } from '../lib/tables';
 import { readCuratedJson } from '../lib/json';
 import { readRewardRow } from './encounters';
 import { buildItemCatalog, type CatalogEntry } from './item-catalog';
@@ -100,6 +101,17 @@ const NON_SHOP_BADGE: Record<string, SourceType> = {
 
 /** Le check-in normal, DÉRIVÉ (`checkinSources`) : même interdit dans le curé. */
 const CHECKIN_KEY = 'checkin';
+
+/** L'atelier de Kate, dérivé des recettes (`regularSources`). */
+const KATE_KEY = 'kates-workshop';
+
+/** Sources dérivées par `regularSources` : interdites dans le curé, comptées deux fois sinon. */
+const REGULAR_KEYS = [
+  'irregular-extermination-points',
+  'arena-weekly-play',
+  'weekly-mission',
+  KATE_KEY,
+];
 
 /** Un mois vaut 30 jours PARTOUT (décision de sevih, 15/10/2026). */
 const MONTH_DAYS = 30;
@@ -194,8 +206,6 @@ interface CuratedSource {
   weekly?: number;
   monthly?: number;
   weeklyRange?: [number, number];
-  costItemId?: string;
-  costAmount?: number;
 }
 
 const gradeOf = (e: CatalogEntry | undefined): string => e?.grade ?? 'normal';
@@ -371,6 +381,104 @@ export function singularitySources(t: SingularityTables): Map<string, TimegateSo
   return out;
 }
 
+/** Tables lues par `regularSources` (lignes brutes de `.gamedata/parsed`). */
+export interface RegularTables {
+  chaseExchange: Row[];
+  craftConsume: Row[];
+  craftCategories: Row[];
+  missions: Row[];
+  missionTasks: Row[];
+  /** `RewardTemplet` indexé par `ID`. */
+  rewardById: Map<string, Row>;
+  /** `RewardGroupTemplet` groupé par `GroupID`. */
+  rewardGroups: Map<string, Row[]>;
+}
+
+/**
+ * Récompenses RÉGULIÈRES des items du guide (`panel`), lues dans les tables :
+ * échange des points d'Extermination (tous les paliers des quatre monstres, par
+ * mois), jeu hebdomadaire en arène, missions hebdomadaires, atelier de Kate
+ * (recette × limite de la catégorie). Seules les récompenses garanties comptent :
+ * un item du guide en tirage ou en quantité variable jette. Une table vidée jette
+ * aussi, plutôt que de faire disparaître la ligne du guide.
+ */
+export function regularSources(
+  t: RegularTables,
+  panel: ReadonlySet<string>,
+): Map<string, TimegateSource[]> {
+  const gains = (rows: { rewardId?: string; times: number }[], what: string) => {
+    if (!rows.length) throw new Error(`timegate : plus aucune ligne pour « ${what} »`);
+    const out = new Map<string, number>();
+    for (const { rewardId, times } of rows) {
+      const row = rewardId ? t.rewardById.get(rewardId) : undefined;
+      if (!row)
+        throw new Error(`timegate : RewardID ${rewardId ?? '(vide)'} introuvable (${what})`);
+      for (const e of readRewardRow(row, t.rewardGroups).table.entries ?? []) {
+        if (e.kind !== 'item' || !panel.has(e.id)) continue;
+        if (e.random || e.min !== e.max)
+          throw new Error(
+            `timegate : ${what} donne ${e.id} en tirage ou en quantité variable (${rewardId})`,
+          );
+        out.set(e.id, (out.get(e.id) ?? 0) + e.max * times);
+      }
+    }
+    return out;
+  };
+  const out = new Map<string, TimegateSource[]>();
+  const push = (id: string, key: string, rest: Partial<TimegateSource>) =>
+    out.set(id, [
+      ...(out.get(id) ?? []),
+      { sourceKey: key, origin: 'reward', type: NON_SHOP_BADGE[key], ...rest },
+    ]);
+
+  const chase = t.chaseExchange.map((r) => ({ rewardId: r.RewardID, times: 1 }));
+  for (const [id, monthly] of gains(chase, "points d'Extermination"))
+    push(id, 'irregular-extermination-points', { monthly });
+
+  const arena = t.missionTasks
+    .filter((r) => r.MissionCategoryType === 'MCT_PVP_WEEKLY_PLAY')
+    .map((r) => ({ rewardId: r.RewardID, times: 1 }));
+  for (const [id, weekly] of gains(arena, "jeu hebdomadaire d'arène"))
+    push(id, 'arena-weekly-play', { weekly });
+
+  const weeklies = t.missions.filter((r) => r.MissionCategoryType === 'MCT_WEEKLY');
+  if (weeklies.length > 1)
+    throw new Error(`timegate : ${weeklies.length} lignes MCT_WEEKLY, une seule attendue`);
+  const steps = weeklies.flatMap((r) =>
+    [0, 1, 2, 3, 4].map((i) => ({ rewardId: r[`RewardID_${i}`], times: 1 })),
+  );
+  for (const [id, weekly] of gains(steps, 'missions hebdomadaires'))
+    push(id, 'weekly-mission', { weekly });
+
+  const categories = indexBy(t.craftCategories);
+  if (!t.craftConsume.length) throw new Error('timegate : ItemCraftConsumeTemplet vide');
+  for (const recipe of t.craftConsume) {
+    const category = categories.get(recipe.CategoryID ?? '');
+    const times = num(category?.LimitCount);
+    const made = gains([{ rewardId: recipe.RewardID, times }], `recette ${recipe.ID} de Kate`);
+    for (const [id, amount] of made) {
+      const reset = category?.ResetType;
+      if (!times || (reset !== 'RET_WEEKLY' && reset !== 'RET_MONTHLY'))
+        throw new Error(
+          `timegate : recette ${recipe.ID} de Kate (item ${id}) sans limite par semaine ou par mois (${reset ?? 'catégorie absente'})`,
+        );
+      // Le coût n'est montré que s'il puise dans une autre ressource du guide.
+      const materials = splitCsv(recipe.MaterialIDs ?? '');
+      const cost = materials.length === 1 && panel.has(materials[0]) ? materials[0] : undefined;
+      push(id, KATE_KEY, {
+        ...(reset === 'RET_WEEKLY' ? { weekly: amount } : { monthly: amount }),
+        ...(cost
+          ? {
+              costItem: { id: cost } as TimegateSource['costItem'],
+              costAmount: num(recipe.MaterialValues),
+            }
+          : {}),
+      });
+    }
+  }
+  return out;
+}
+
 /** Tables lues par `checkinSources` (lignes brutes de `.gamedata/parsed`). */
 export interface CheckinTables {
   schedules: Row[];
@@ -455,6 +563,7 @@ export function buildTimegateResources(inputs?: {
   const { asOf, maxYear } = computeAsOf(products);
   const singularityTables = loadSingularityTables();
   const singularity = singularitySources(singularityTables);
+  const panel = new Set(curated.tabs.flatMap((t) => t.items));
   const checkin = checkinSources(
     {
       schedules: loadTable('AttendanceScheduleTemplet'),
@@ -462,7 +571,19 @@ export function buildTimegateResources(inputs?: {
       rewardById: singularityTables.rewardById,
       rewardGroups: singularityTables.rewardGroups,
     },
-    new Set(curated.tabs.flatMap((t) => t.items)),
+    panel,
+  );
+  const regular = regularSources(
+    {
+      chaseExchange: loadTable('IrregularChaseExchangeTemplet'),
+      craftConsume: loadTable('ItemCraftConsumeTemplet'),
+      craftCategories: loadTable('ItemCraftCategoryTemplet'),
+      missions: loadTable('MissionTemplet'),
+      missionTasks: singularityTables.missionTasks,
+      rewardById: singularityTables.rewardById,
+      rewardGroups: singularityTables.rewardGroups,
+    },
+    panel,
   );
 
   // Pré-indexe les produits par shop retenu (une seule passe sur ProductTemplet).
@@ -491,7 +612,7 @@ export function buildTimegateResources(inputs?: {
       const type = NON_SHOP_BADGE[cs.source];
       if (!type)
         throw new Error(`timegate : source curée « ${cs.source} » (item ${id}) non déclarée`);
-      if ([...SINGULARITY_KEYS, CHECKIN_KEY].includes(cs.source))
+      if ([...SINGULARITY_KEYS, ...REGULAR_KEYS, CHECKIN_KEY].includes(cs.source))
         throw new Error(
           `timegate : source « ${cs.source} » (item ${id}) dérivée des tables, à retirer du curé`,
         );
@@ -505,14 +626,21 @@ export function buildTimegateResources(inputs?: {
         src.weekly = cs.weekly;
         totals.weekly += cs.weekly;
       }
-      if (cs.costItemId) {
-        const ci = catalog[cs.costItemId];
-        if (!ci)
-          throw new Error(`timegate : item de coût ${cs.costItemId} introuvable (item ${id})`);
-        src.costItem = { id: cs.costItemId, name: ci.name, icon: ci.icon, grade: gradeOf(ci) };
-        src.costAmount = cs.costAmount;
-      }
       sources.push(src);
+    }
+
+    // 2 bis. Récompenses régulières dérivées (Extermination, arène, missions, Kate).
+    for (const src of regular.get(id) ?? []) {
+      totals.weekly += src.weekly ?? 0;
+      totals.monthly += src.monthly ?? 0;
+      const cost = src.costItem?.id;
+      const ci = cost ? catalog[cost] : undefined;
+      if (cost && !ci) throw new Error(`timegate : item de coût ${cost} introuvable (item ${id})`);
+      sources.push(
+        cost && ci
+          ? { ...src, costItem: { id: cost, name: ci.name, icon: ci.icon, grade: gradeOf(ci) } }
+          : src,
+      );
     }
 
     // 3. Sources de Singularité dérivées (le ranking, plage estimée, hors totaux).

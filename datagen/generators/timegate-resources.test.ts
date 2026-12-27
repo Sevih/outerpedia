@@ -16,6 +16,8 @@ import {
   checkinSources,
   type CheckinTables,
   grandMonthlyOf,
+  regularSources,
+  type RegularTables,
   shopSourcesFor,
   singularitySources,
   type SingularityTables,
@@ -133,6 +135,61 @@ describe('checkinSources — check-in normal ramené au mois', () => {
     for (const schedules of [[], [normal, normal], [{ ...normal, Loop: '0' }]])
       expect(() => monthly(tables({ schedules }), 'A')).toThrow(/ATT_NORMAL/);
     expect(() => monthly(tables({ rewards: tables().rewards.slice(1) }), 'A')).toThrow(/3 jours/);
+  });
+});
+
+describe('regularSources — récompenses régulières', () => {
+  const reward = (id: string, item: string, n: string): [string, Row][] => [
+    [id, { ID: id, StaticGroupID: `G_${id}` }],
+    [`G_${id}`, { GroupID: `G_${id}`, Type: 'RIT_ITEM', TypeID: item, MinCount: n, MaxCount: n }],
+  ];
+  const all = [
+    ...reward('CHASE', 'A', '6'),
+    ...reward('ARENA', 'B', '5'),
+    ...reward('WEEK', 'B', '1'),
+    ...reward('KATE', 'C', '10'),
+  ];
+  const tables = (over: Partial<RegularTables> = {}): RegularTables => ({
+    chaseExchange: [{ RewardID: 'CHASE' }, { RewardID: 'CHASE' }],
+    craftConsume: [
+      { ID: '8', CategoryID: '604', RewardID: 'KATE', MaterialIDs: 'A', MaterialValues: '30' },
+    ],
+    craftCategories: [{ ID: '604', LimitCount: '7', ResetType: 'RET_WEEKLY' }],
+    missions: [
+      {
+        MissionCategoryType: 'MCT_WEEKLY',
+        ...Object.fromEntries([0, 1, 2, 3, 4].map((i) => [`RewardID_${i}`, 'WEEK'])),
+      },
+    ],
+    missionTasks: [
+      { MissionCategoryType: 'MCT_PVP_WEEKLY_PLAY', RewardID: 'ARENA' },
+      { MissionCategoryType: 'MCT_DAILY', RewardID: 'ARENA' },
+    ],
+    rewardById: new Map(all.filter(([id]) => !id.startsWith('G_'))),
+    rewardGroups: new Map(all.filter(([id]) => id.startsWith('G_')).map(([id, r]) => [id, [r]])),
+    ...over,
+  });
+  const panel = new Set(['A', 'B', 'C']);
+
+  it('Extermination au mois, arène et missions à la semaine, atelier × limite', () => {
+    const out = regularSources(tables(), panel);
+    expect(out.get('A')).toMatchObject([
+      { sourceKey: 'irregular-extermination-points', monthly: 12 },
+    ]);
+    expect(out.get('B')).toMatchObject([
+      { sourceKey: 'arena-weekly-play', weekly: 5 },
+      { sourceKey: 'weekly-mission', weekly: 5 },
+    ]);
+    expect(out.get('C')).toMatchObject([
+      { sourceKey: 'kates-workshop', weekly: 70, costItem: { id: 'A' }, costAmount: 30 },
+    ]);
+  });
+
+  it('table vidée ou recette sans limite de temps : jette', () => {
+    expect(() => regularSources(tables({ chaseExchange: [] }), panel)).toThrow(/Extermination/);
+    expect(() => regularSources(tables({ missionTasks: [] }), panel)).toThrow(/arène/);
+    const craftCategories = [{ ID: '604', LimitCount: '7', ResetType: 'RET_NONE' }];
+    expect(() => regularSources(tables({ craftCategories }), panel)).toThrow(/sans limite/);
   });
 });
 

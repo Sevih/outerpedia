@@ -33,6 +33,9 @@ const HAS_TABLES = !tablesStamp([
 ]).includes('absent');
 const GENERATED = resolve(__dirname, '../../data/generated/ether-income.json');
 
+/** Sources lues dans `MissionTaskTemplet` (Singularité, Joint Challenge). */
+const TASKS = ['weekly.singularityMissions', 'monthly.jointMission'];
+
 /** Tables minimales : chaque source donne un Ether connu. */
 function fixture(): EtherTables {
   const missions: Row[] = Object.values(MISSIONS).map((cat, i) => ({
@@ -70,6 +73,16 @@ function fixture(): EtherTables {
       { GroupID: 'g901', Type: 'RIT_ASSET', TypeID: '25', MinCount: '99' },
     ],
     MissionTemplet: missions,
+    MissionTaskTemplet: [
+      { MissionCategoryType: 'MCT_SINGULARITY_WEEKLY', RewardID: '900' },
+      { MissionCategoryType: 'MCT_SINGULARITY_WEEKLY_COMPLETE', RewardID: '901' },
+      { MissionCategoryType: 'MCT_EVENT_BOSS', GroupID: '9', RewardID: '901' },
+      { MissionCategoryType: 'MCT_EVENT_BOSS', GroupID: '10', RewardID: '900' },
+    ],
+    EventBossRewardTemplet: [
+      { Type: 'PERSONAL', RewardID: '901' },
+      { Type: 'WORLD', RewardID: '0' },
+    ],
     ProductTemplet: products,
     ProductPackageGroupTemplet: packages,
     AttendanceScheduleTemplet: schedules,
@@ -107,6 +120,8 @@ describe('computeEtherIncome — cœur pur', () => {
     expect(out['daily.missionEvent']).toBe(15);
     expect(out['daily.freePack']).toBe(15); // l'objet du paquet ne compte pas
     expect(out['monthly.freePack']).toBe(15);
+    expect(out['weekly.singularityMissions']).toBe(15); // missions + bonus de fin
+    expect(out['monthly.jointMission']).toBe(15); // dernier boss (5) + score personnel (10)
     expect(out['weekly.guildCheckin']).toEqual({ cycleDays: 2, ether: 5 });
     expect(out['monthly.checkin']).toEqual({ cycleDays: 2, ether: 5 });
     expect(out['daily.antiparticle']).toEqual({
@@ -121,6 +136,11 @@ describe('computeEtherIncome — cœur pur', () => {
     mutate(t);
     return () => computeEtherIncome(t);
   };
+
+  it('lève si le Joint Challenge ou la Singularité ne donnent plus rien', () => {
+    expect(without((t) => (t.EventBossRewardTemplet = []))).toThrow(/score personnel/);
+    expect(without((t) => (t.MissionTaskTemplet = []))).toThrow(/singularityMissions/);
+  });
 
   it('lève si une catégorie de mission obligatoire disparaît', () => {
     expect(
@@ -222,7 +242,7 @@ describe.skipIf(!HAS_TABLES)('ether-income — rejoint aux tables du jeu', () =>
       ...Object.keys(CHECKINS),
       'daily.antiparticle',
     ];
-    expect(Object.keys(sources).sort()).toEqual(ids.sort());
+    expect(Object.keys(sources).sort()).toEqual([...ids, ...TASKS].sort());
     expect(sources['daily.antiparticle'].basePerHour).toBeGreaterThan(0);
   });
 });
@@ -243,7 +263,12 @@ describe.skipIf(!existsSync(GENERATED))('ether-income.json committé', () => {
       ...Object.keys(CHECKINS),
       'daily.antiparticle',
     ];
-    expect(Object.keys(s).sort()).toEqual(ids.sort());
+    // `TASKS` manque au fichier tant qu'il n'a pas été promu avec elles.
+    expect(
+      Object.keys(s)
+        .filter((id) => !TASKS.includes(id))
+        .sort(),
+    ).toEqual(ids.sort());
     for (const id of [...Object.keys(MISSIONS), ...Object.keys(FREE_PACKS)] as (keyof typeof s)[]) {
       const v = s[id];
       if (v === null && OPTIONAL_SOURCES.has(id)) continue;

@@ -289,7 +289,9 @@ episodes.length`) est au site. Terminus Isle reste dans `game-config.json`.
 Manque :
 
 - « 150 supplies → 100 High-Precision Chips » (Dimensional Supply) : non trouvé ;
-- « 0-5 % de jauge de départ » : non trouvé dans les tables, à lire dans le code ;
-- les montants d'Ether de la tour, du Joint et de Singularity : non suivis.
+- « 0-5 % de jauge de départ » : trouvé dans le code du client (`CCharacterBattle.cs:849`,
+  tirage de 0 à 50 pour mille de la vitesse), absent des tables ;
+- les montants d'Ether de la tour : non suivis (Joint et Singularity le sont depuis le
+  27/12/2026, `ether-income.json`).
 
 Le pack 4/4/4/4 (expansion 126) est ignoré : inconnu en jeu.
