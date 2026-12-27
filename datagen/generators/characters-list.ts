@@ -38,8 +38,10 @@ import type { ExclusiveItem, Passive } from './equipment';
 import {
   buildChainView,
   cardEffects,
+  liveKitSources,
   mainSkills,
   type EeKitEffect,
+  type KitSources,
 } from '../../src/lib/skill-view';
 // Résolution FUSIONNÉE (curé inclus) — pour les statuts synthétiques de la carte
 // (bonus WG) absents du glossaire extrait ; même voie que la chip.
@@ -193,6 +195,25 @@ export function buildCharactersList(deps: CharactersListDeps): CharactersListDat
   const { characters, skills, effects, byTooltip, byLabel, byKey, effectFilters, ee, passives } =
     deps;
   const idToKey = invertKeys(byKey, effectFilters);
+  // Les effets de CE build, pas ceux déjà validés : un effet neuf est filtrable
+  // tout de suite, sans second passage. La curation reste celle du disque.
+  const live = liveKitSources();
+  const index = {
+    effects: Object.fromEntries(effects),
+    byTooltip: Object.fromEntries(byTooltip),
+    byLabel: Object.fromEntries(byLabel),
+    byKey: { buff: Object.fromEntries(byKey.buff), debuff: Object.fromEntries(byKey.debuff) },
+  };
+  const sources: KitSources = {
+    g: {
+      ...live.g,
+      effects: index.effects,
+      effectByTooltip: index.byTooltip,
+      effectByLabel: index.byLabel,
+      effectByKey: index.byKey,
+    },
+    fx: { ...index, curated: live.fx.curated },
+  };
   // Perso → ses équipements exclusifs (l'EE se lie au perso par `character`).
   const eeByChar = new Map<string, ExclusiveItem[]>();
   for (const item of Object.values(ee)) {
@@ -242,17 +263,21 @@ export function buildCharactersList(deps: CharactersListDeps): CharactersListDat
       // fiche) : résolu par la MÊME voie que la chip (`getMergedEffect`, curé
       // inclus). On exige une icône = un vrai statut affichable, pas du câblage.
       const synthKey = e.tooltip ?? e.label;
-      const m = synthKey ? getMergedEffect(synthKey) : undefined;
+      const m = synthKey ? getMergedEffect(synthKey, sources.fx) : undefined;
       if (!m?.icon) return;
       record(m.isDebuff ? 'debuff' : 'buff', effectNameKey(m.name.en), source);
     };
 
+    const baseTranscend = char.skills.find((id) => skills[id]?.type === 'unique_passive');
     for (const skillId of char.skills) {
       const sk = skills[skillId];
       if (!sk) continue;
       // Bonus d'équipe : le passif de TRANSCENDANCE (unique_passive) décrit son
       // gain d'équipe sur le desc PAR NIVEAU (SE_DESC_SKILL08_*).
-      if (sk.type === 'unique_passive')
+      // La BASE seulement : le texte du passif d'une forme de combat n'est pas
+      // tenu à jour (Demiurge Saeran transformée annonce du taux critique, ses
+      // buffs donnent de la pénétration, comme la base).
+      if (sk.type === 'unique_passive' && skillId === baseTranscend)
         for (const lv of sk.levels ?? []) if (lv.desc?.en) teamStatsFromDesc(lv.desc.en, team);
       if (!sk.effects) continue;
       const source = SLOT_SOURCE[sk.type];
@@ -283,7 +308,7 @@ export function buildCharactersList(deps: CharactersListDeps): CharactersListDat
     );
     for (const s of mainSkills(kit)) {
       const source = SLOT_SOURCE[s.type];
-      for (const ce of cardEffects(kit, s, undefined, undefined, eeKit) ?? []) {
+      for (const ce of cardEffects(kit, s, undefined, sources, eeKit) ?? []) {
         const kinds = ce.source
           ? [ce.source.kind, ...(ce.source.also ?? []).map((x) => x.kind)]
           : [];
@@ -296,7 +321,7 @@ export function buildCharactersList(deps: CharactersListDeps): CharactersListDat
     // de la fiche) : les effets des strike_*/backup_* sans tooltip ni label
     // (BT_WG_REVERSE_HEAL de Monad Eva…) n'y sont des chips que par le pont curé
     // par type, que les effets bruts ci-dessus ne voient pas.
-    const chain = buildChainView(kit, 'en');
+    const chain = buildChainView(kit, 'en', undefined, sources);
     for (const ce of chain?.chainEffects ?? [])
       addEffect(ce as unknown as ResolvedEffect, 'chainPassive');
     for (const ce of chain?.dualEffects ?? [])
