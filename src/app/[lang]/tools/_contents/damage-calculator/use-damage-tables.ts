@@ -44,7 +44,10 @@ export function useDamageTables({
     dmgLoading.current = true;
     void loadDamageTables()
       .then(setDmgData)
-      .catch((e: unknown) => setDmgErr(e instanceof Error ? e.message : String(e)));
+      .catch((e: unknown) => {
+        dmgLoading.current = false;
+        setDmgErr(e instanceof Error ? e.message : String(e));
+      });
     // `devMode` dans les dépendances : `?dev=1` est lu dans un effet, après
     // le premier rendu — l'effet doit re-tirer à ce moment-là.
   }, [attackerId, dmgData, dmgErr, devMode]);
@@ -98,5 +101,13 @@ export function useDamageTables({
     return hit ? { buffId: hit.buffId } : undefined;
   };
 
-  return { dmgData, dmgErr, resolvePresetLocal, resolveGearLocal, resolveTalisMainLocal };
+  return {
+    dmgData,
+    dmgErr,
+    /** Efface l'échec : l'effet redemande les tables. */
+    retryTables: () => setDmgErr(null),
+    resolvePresetLocal,
+    resolveGearLocal,
+    resolveTalisMainLocal,
+  };
 }

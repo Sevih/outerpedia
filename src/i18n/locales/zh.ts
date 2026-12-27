@@ -21,6 +21,8 @@ const zh: Record<TranslationKey, string> = {
   'common.search': '搜索',
   'common.all': '全部',
   'common.loading': '加载中...',
+  'common.load_error': '加载失败。',
+  'common.retry': '重试',
   'common.coming_soon': '即将推出。',
   'common.language': '语言',
   'common.copied': '已复制！',
@@ -481,7 +483,6 @@ const zh: Record<TranslationKey, string> = {
   'tools.tier-list-maker.import_json': '导入 JSON',
   'tools.tier-list-maker.import_error': '无法读取该文件。',
   'tools.tier-list-maker.load_error': '无法加载分享的梯队表。',
-  'tools.tier-list-maker.load_retry': '重试',
   'tools.tier-list-maker.export_blocked':
     '你的浏览器拦截了图片导出——可能是隐私/防指纹设置或显卡驱动问题。请尝试其他浏览器，或为本站允许 canvas。',
   'tools.tier-list-maker.sort': '排序',
@@ -671,7 +672,6 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.monster_count': '{n} 个怪物',
   'tools.damage-calculator.target.loading': '正在加载目标…',
   'tools.damage-calculator.target.load_error': '无法加载目标列表。',
-  'tools.damage-calculator.target.load_retry': '重试',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': '游戏内选择',
   'tools.damage-calculator.target.tab.manual': '手动设置',
@@ -822,7 +822,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.need_element': '选择目标的属性以计算伤害',
   'tools.damage-calculator.report.need_target': '选择目标以计算伤害',
   'tools.damage-calculator.report.loading': '正在加载计算数据…',
-  'tools.damage-calculator.report.tables_error': '计算数据加载失败 — 请刷新页面重试',
+  'tools.damage-calculator.report.tables_error': '计算数据加载失败',
   'tools.damage-calculator.report.dot': '持续伤害',
   'tools.damage-calculator.report.dot_need': '填写{side}的{stat}以计算持续伤害',
   'tools.damage-calculator.report.dot_tick': '每跳{n}',

@@ -28,8 +28,10 @@ export interface PatchHistoryLabels {
   all: string;
   search: string;
   loading: string;
-  /** Archive Smilegate non reçue : bouton pour la redemander. */
+  /** Texte ou archive non reçus : message, et bouton pour les redemander. */
+  loadError: string;
   retry: string;
+  noResults: string;
   zhFallback: string;
   legacyEnOnly: string;
 }
@@ -76,6 +78,17 @@ function loadLegacy(): Promise<PatchPost[]> {
   return legacyPromise;
 }
 
+/** Les seules entités HTML des posts (relevé des deux corpus). */
+const ENTITIES: Record<string, string> = {
+  '&nbsp;': ' ',
+  '&gt;': '>',
+  '&lt;': '<',
+  '&quot;': '"',
+  '&amp;': '&',
+};
+const textOf = (html: string) =>
+  html.replace(/<[^>]*>/g, '').replace(/&(?:nbsp|gt|lt|quot|amp);/g, (e) => ENTITIES[e]);
+
 /** Texte des posts major9 : un post (ouverture) ou toute la langue (recherche). */
 async function fetchContents(
   lang: string,
@@ -91,6 +104,29 @@ async function fetchContents(
   } catch {
     return null;
   }
+}
+
+/** Où montrer un post : le filtre du lien reste s'il le laisse voir, sinon il tombe. */
+function placeOf(list: PatchPost[], post: PatchPost, urlType: string | null) {
+  const type = post.type === urlType ? urlType : null;
+  const shown = type ? list.filter((p) => p.type === type) : list;
+  return { type, page: Math.floor(shown.indexOf(post) / POSTS_PER_PAGE) + 1 };
+}
+
+/** Chargement en échec : le dire, et permettre de redemander. */
+function LoadFailed({ labels, onRetry }: { labels: PatchHistoryLabels; onRetry: () => void }) {
+  return (
+    <>
+      <p className="mb-3">{labels.loadError}</p>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="border-line-subtle hover:text-content-strong cursor-pointer rounded-lg border px-4 py-2 transition"
+      >
+        {labels.retry}
+      </button>
+    </>
+  );
 }
 
 /**
@@ -143,23 +179,24 @@ export function PatchHistoryBrowser({
     const hash = decodeUrlPart(window.location.hash.slice(1));
     // Auto-dépliage du post ciblé par le hash : major9 d'abord — un hash connu
     // prime sur ?era/?type (il désigne un post précis).
-    const i = hash ? posts.findIndex((p) => p.slug === hash) : -1;
-    setEra(i >= 0 ? 'major9' : urlEra);
-    setTypeFilter(i >= 0 || !urlType || !valid.includes(urlType) ? null : urlType);
-    setPage(i >= 0 ? Math.floor(i / POSTS_PER_PAGE) + 1 : 1);
-    setExpandedId(i >= 0 ? posts[i].id : null);
-    if (i >= 0 || !hash) return;
+    const linked = hash ? posts.find((p) => p.slug === hash) : undefined;
+    const at = linked && placeOf(posts, linked, urlType);
+    setEra(linked ? 'major9' : urlEra);
+    setTypeFilter(at ? at.type : urlType && valid.includes(urlType) ? urlType : null);
+    setPage(at ? at.page : 1);
+    setExpandedId(linked ? linked.id : null);
+    if (linked || !hash) return;
     // Introuvable en major9 : le hash peut cibler l'archive legacy.
     void loadLegacy().then(
       (lg) => {
         setLegacy(lg);
-        const j = lg.findIndex((p) => p.slug === hash);
-        if (j >= 0) {
-          setEra('smilegate');
-          setTypeFilter(null);
-          setPage(Math.floor(j / POSTS_PER_PAGE) + 1);
-          setExpandedId(lg[j].id);
-        }
+        const post = lg.find((p) => p.slug === hash);
+        if (!post) return;
+        const { type, page } = placeOf(lg, post, urlType);
+        setEra('smilegate');
+        setTypeFilter(type);
+        setPage(page);
+        setExpandedId(post.id);
       },
       () => {},
     );
@@ -182,6 +219,11 @@ export function PatchHistoryBrowser({
 
   // Texte du post ouvert (clic ou `#slug`), s'il manque : un seul post demandé.
   const [contentError, setContentError] = useState<PatchPost['id'] | null>(null);
+  const [contentAttempt, setContentAttempt] = useState(0);
+  const retryContent = () => {
+    setContentError(null);
+    setContentAttempt((n) => n + 1);
+  };
   useEffect(() => {
     if (era !== 'major9' || expandedId === null || contents[String(expandedId)] !== undefined)
       return;
@@ -194,14 +236,15 @@ export function PatchHistoryBrowser({
     return () => {
       live = false;
     };
-  }, [era, expandedId, contents, postsLang]);
+  }, [era, expandedId, contents, postsLang, contentAttempt]);
 
   // Recherche : titres tout de suite, texte dès que toute la langue est reçue
   // (une seule demande ; refaite à la frappe suivante si elle a échoué, d'où
-  // `query` dans les dépendances). Après un échec, plus de « chargement » :
-  // la recherche porte sur les titres jusqu'à la reprise.
+  // `query` dans les dépendances, ou au bouton). Après un échec, un message : la
+  // recherche porte sur les titres jusqu'à la reprise.
   const searching = query.trim() !== '';
   const [allFailed, setAllFailed] = useState(false);
+  const [allAttempt, setAllAttempt] = useState(0);
   useEffect(() => {
     if (era !== 'major9' || !searching || allContents || allRequested.current) return;
     allRequested.current = true;
@@ -214,7 +257,7 @@ export function PatchHistoryBrowser({
       setContents((c) => ({ ...c, ...got }));
       setAllContents(true);
     });
-  }, [era, searching, query, allContents, postsLang]);
+  }, [era, searching, query, allContents, postsLang, allAttempt]);
 
   const updateUrl = (newEra: Era, newType: string | null, hash?: string) => {
     const params = new URLSearchParams();
@@ -262,7 +305,7 @@ export function PatchHistoryBrowser({
     const m = new Map<PatchPost['id'], string>();
     for (const p of [...posts, ...(legacy ?? [])]) {
       const html = p.content ?? contents[String(p.id)] ?? '';
-      m.set(p.id, `${p.title}\n${html.replace(/<[^>]*>/g, '')}`.toLowerCase());
+      m.set(p.id, `${p.title}\n${textOf(html)}`.toLowerCase());
     }
     return m;
   }, [posts, legacy, contents]);
@@ -318,8 +361,26 @@ export function PatchHistoryBrowser({
         className="border-line-subtle bg-surface-sunken/70 text-content placeholder:text-content-subtle focus:border-accent w-full rounded-lg border px-4 py-2.5 text-sm focus:outline-none"
       />
 
-      {era === 'major9' && searching && !allContents && !allFailed && (
-        <p className="text-content-subtle -mt-3 text-xs">{labels.loading}</p>
+      {era === 'major9' && searching && !allContents && (
+        <p role="status" className="text-content-subtle -mt-3 text-xs">
+          {allFailed ? (
+            <>
+              {labels.loadError}{' '}
+              <button
+                type="button"
+                onClick={() => {
+                  setAllFailed(false);
+                  setAllAttempt((n) => n + 1);
+                }}
+                className="hover:text-content-strong cursor-pointer underline"
+              >
+                {labels.retry}
+              </button>
+            </>
+          ) : (
+            labels.loading
+          )}
+        </p>
       )}
 
       {/* Types */}
@@ -346,19 +407,9 @@ export function PatchHistoryBrowser({
       {/* Liste */}
       <div className="space-y-3">
         {legacyLoading && (
-          <p className="text-content-subtle py-12 text-center">
-            {legacyFailed ? (
-              <button
-                type="button"
-                onClick={requestLegacy}
-                className="border-line-subtle hover:text-content-strong cursor-pointer rounded-lg border px-4 py-2 transition"
-              >
-                {labels.retry}
-              </button>
-            ) : (
-              labels.loading
-            )}
-          </p>
+          <div role="status" className="text-content-subtle py-12 text-center">
+            {legacyFailed ? <LoadFailed labels={labels} onRetry={requestLegacy} /> : labels.loading}
+          </div>
         )}
         {pagePosts.map((post) => {
           const html = post.content ?? contents[String(post.id)];
@@ -370,7 +421,8 @@ export function PatchHistoryBrowser({
               <button
                 type="button"
                 onClick={() => toggleExpand(post)}
-                className="hover:bg-surface-overlay/30 flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition"
+                aria-expanded={expandedId === post.id}
+                className="hover:bg-surface-overlay/30 flex w-full cursor-pointer flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 text-left transition"
               >
                 <span
                   className={`shrink-0 rounded border px-2 py-0.5 text-xs font-medium ${
@@ -380,8 +432,13 @@ export function PatchHistoryBrowser({
                 >
                   {labels.types[post.type] ?? post.type}
                 </span>
-                <span className="text-content min-w-0 flex-1 truncate text-sm">{post.title}</span>
-                <time className="text-content-subtle shrink-0 text-xs">{post.date}</time>
+                {/* Petit écran : le titre prend sa propre ligne, sous le type et la date. */}
+                <span className="text-content order-last min-w-0 basis-full text-sm sm:order-0 sm:flex-1 sm:basis-0 sm:truncate">
+                  {post.title}
+                </span>
+                <time className="text-content-subtle ml-auto shrink-0 text-xs sm:ml-0">
+                  {post.date}
+                </time>
                 <svg
                   className={`text-content-subtle h-4 w-4 shrink-0 transition-transform ${expandedId === post.id ? 'rotate-180' : ''}`}
                   fill="none"
@@ -402,9 +459,13 @@ export function PatchHistoryBrowser({
                       dangerouslySetInnerHTML={{ __html: prefixAssetSrcs(html) }}
                     />
                   ) : (
-                    <p className="text-content-subtle text-center text-sm">
-                      {contentError === post.id ? '—' : labels.loading}
-                    </p>
+                    <div role="status" className="text-content-subtle text-center text-sm">
+                      {contentError === post.id ? (
+                        <LoadFailed labels={labels} onRetry={retryContent} />
+                      ) : (
+                        labels.loading
+                      )}
+                    </div>
                   )}
                 </div>
               )}
@@ -412,7 +473,9 @@ export function PatchHistoryBrowser({
           );
         })}
         {!legacyLoading && filtered.length === 0 && (
-          <p className="text-content-subtle py-12 text-center">—</p>
+          <p role="status" className="text-content-subtle py-12 text-center">
+            {labels.noResults}
+          </p>
         )}
       </div>
 

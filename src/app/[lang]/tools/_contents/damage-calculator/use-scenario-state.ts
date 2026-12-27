@@ -204,6 +204,7 @@ export function useScenarioState({
     setTgtEnraged(false);
     setExBuff(null);
     setGeasPicks([]);
+    setDrawnPicks([]);
     setTgtGuildBuff(false);
     setTgtTitleBuff(false);
     setTgtHpPct('100');

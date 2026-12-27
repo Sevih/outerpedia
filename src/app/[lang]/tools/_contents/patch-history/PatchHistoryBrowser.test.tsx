@@ -21,7 +21,7 @@ const POSTS: PatchPost[] = [
 ];
 const CONTENTS: Record<string, string> = {
   '1': '<p>Body of one</p>',
-  '2': '<p>Rare word kumquat</p>',
+  '2': '<p>Rare word kumquat</p><p>Fish&nbsp;&amp;&nbsp;chips</p>',
 };
 
 const archive = vi.hoisted(() => ({ down: false, wait: undefined as Promise<void> | undefined }));
@@ -49,6 +49,8 @@ const LABELS: PatchHistoryLabels = {
   search: 'Search',
   loading: 'Loading…',
   retry: 'Try again',
+  loadError: 'Loading failed.',
+  noResults: 'No results',
   zhFallback: 'fallback',
   legacyEnOnly: 'en only',
 };
@@ -198,7 +200,36 @@ describe('PatchHistoryBrowser — texte à la demande', () => {
     expect(urls()).toHaveLength(2);
   });
 
-  it('un texte introuvable : un tiret, pas « Loading… » sans fin', async () => {
+  it('un lien #slug garde le filtre de type s’il laisse voir le post, sinon le retire', async () => {
+    history.replaceState(null, '', '/patch-history?type=notice#second');
+    await render();
+    expect(titles()).toHaveLength(1);
+    expect(row('Maintenance').getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('un filtre qui cacherait le post du lien tombe', async () => {
+    history.replaceState(null, '', '/patch-history?type=update#second');
+    await render();
+    expect(titles()).toHaveLength(2);
+    expect(row('Maintenance').getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('la recherche lit les entités HTML, et dit quand rien ne correspond', async () => {
+    await render();
+    const input = host.querySelector('input')!;
+    const type = async (v: string) =>
+      act(async () => {
+        const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+        set.call(input, v);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    await type('fish & chips');
+    expect(titles()).toHaveLength(1);
+    await type('zzz');
+    expect(host.textContent).toContain('No results');
+  });
+
+  it('un texte introuvable : le dire et proposer de réessayer, pas « Loading… » sans fin', async () => {
     const lone: PatchPost = {
       id: 9,
       date: '2026-12-03',
@@ -219,6 +250,9 @@ describe('PatchHistoryBrowser — texte à la demande', () => {
     );
     await act(async () => (row('Gone') as HTMLElement).click());
     const body = host.querySelector('article > div')!;
-    expect(body.textContent).toBe('—');
+    expect(body.textContent).toContain('Loading failed.');
+    const before = urls().length;
+    await act(async () => body.querySelector('button')!.click());
+    expect(urls()).toHaveLength(before + 1);
   });
 });

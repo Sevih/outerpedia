@@ -115,6 +115,7 @@ export function ResultTable({
   effectRefs,
   dmgData,
   dmgErr,
+  onRetryTables,
   missingTarget,
   statLabelOf,
   labels: L,
@@ -142,6 +143,7 @@ export function ResultTable({
   effectRefs: Record<string, DcEffectRef>;
   dmgData: DamageData | null;
   dmgErr: string | null;
+  onRetryTables: () => void;
   /** Pourquoi il n'y a pas de cible (le rapport reste vide sinon sans un mot). */
   missingTarget: 'element' | 'target' | 'loading' | 'failed' | null;
   /** Libellé d'une stat `ST_*` (DoT sans tick faute de sa stat). */
@@ -156,8 +158,20 @@ export function ResultTable({
       </div>
 
       {attacker && !dmgData && (
-        <p className={`text-3xs text-center ${dmgErr ? 'text-danger' : 'text-content-subtle'}`}>
+        <p
+          role="status"
+          className={`text-3xs text-center ${dmgErr ? 'text-danger' : 'text-content-subtle'}`}
+        >
           {dmgErr ? L.report.tablesError : L.report.loading}
+          {dmgErr && (
+            <button
+              type="button"
+              onClick={onRetryTables}
+              className="hover:text-content ml-2 cursor-pointer underline"
+            >
+              {L.target.loadRetry}
+            </button>
+          )}
         </p>
       )}
 

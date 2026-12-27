@@ -373,8 +373,7 @@ export function DamageCalculatorBrowser({
   const activeSpawn = targetTab === 'preset' ? spawn : undefined;
 
   // Armes/accessoires filtrés par la classe de l'attaquant (classLimit du jeu).
-  // Pas de useMemo : le React Compiler mémoïse seul (et refuse de préserver une
-  // mémoïsation manuelle depuis que `attacker` alimente aussi le cadre debug).
+  // Pas de useMemo : un simple filtre sur quelques dizaines de pièces.
   const pickableWeapons = attacker
     ? weapons.filter((w) => !w.classLimits.length || w.classLimits.includes(attacker.cls))
     : weapons;
@@ -398,20 +397,26 @@ export function DamageCalculatorBrowser({
   // le harnais a des scénarios sauvés qui attendent leur Δ). Le rapport
   // PUBLIC passe par le MÊME pont que le panneau Debug et fixtures.test.ts
   // (buildInputsFromZ → amont pur) — jamais un deuxième chemin de calcul.
-  const { dmgData, dmgErr, resolvePresetLocal, resolveGearLocal, resolveTalisMainLocal } =
-    useDamageTables({
-      attackerId,
-      devMode,
-      chars,
-      weapons,
-      amulets,
-      talismans,
-      talismanMains,
-      targets,
-      rankOptions,
-      geas,
-      drawnBuffs,
-    });
+  const {
+    dmgData,
+    dmgErr,
+    retryTables,
+    resolvePresetLocal,
+    resolveGearLocal,
+    resolveTalisMainLocal,
+  } = useDamageTables({
+    attackerId,
+    devMode,
+    chars,
+    weapons,
+    amulets,
+    talismans,
+    talismanMains,
+    targets,
+    rankOptions,
+    geas,
+    drawnBuffs,
+  });
 
   // Entrées + rapport du scénario COURANT — recalculés au rendu (quelques ms
   // sur un kit complet) ; null tant que le scénario est incomplet ou les
@@ -849,7 +854,7 @@ export function DamageCalculatorBrowser({
 
   // Calculés des scénarios sauvegardés — REJOUÉS à l'affichage par le même
   // pont, jamais stockés : un moteur qui bouge se voit immédiatement dans le
-  // Δ. Pas de useMemo : le React Compiler mémoïse seul.
+  // Δ. Recalculé à chaque appel, sans useMemo : outil du mode dev.
   const savedCalcs = (): { calcs: Map<string, number>; pending: Set<string> } => {
     const calcs = new Map<string, number>();
     // Lignes EN ATTENTE : le slot existe mais sa chaîne de hits est irrésolue
@@ -2593,6 +2598,7 @@ export function DamageCalculatorBrowser({
               effectRefs={effectRefs}
               dmgData={dmgData}
               dmgErr={dmgErr}
+              onRetryTables={retryTables}
               missingTarget={
                 targetTab === 'manual'
                   ? tgtElement

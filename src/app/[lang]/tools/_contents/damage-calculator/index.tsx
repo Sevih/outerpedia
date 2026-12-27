@@ -731,7 +731,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       monstersTpl: t(k('target.monster_count')),
       loading: t(k('target.loading')),
       loadError: t(k('target.load_error')),
-      loadRetry: t(k('target.load_retry')),
+      loadRetry: t('common.retry'),
     },
     toolbar: {
       reset: t(k('toolbar.reset')),

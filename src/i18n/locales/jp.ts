@@ -21,6 +21,8 @@ const jp: Record<TranslationKey, string> = {
   'common.search': '検索',
   'common.all': 'すべて',
   'common.loading': '読み込み中...',
+  'common.load_error': '読み込みに失敗しました。',
+  'common.retry': '再試行',
   'common.coming_soon': '近日公開',
   'common.language': '言語',
   'common.copied': 'コピー済み！',
@@ -500,7 +502,6 @@ const jp: Record<TranslationKey, string> = {
   'tools.tier-list-maker.import_json': 'JSON読み込み',
   'tools.tier-list-maker.import_error': 'ファイルを読み込めませんでした。',
   'tools.tier-list-maker.load_error': '共有されたティアリストを読み込めませんでした。',
-  'tools.tier-list-maker.load_retry': '再試行',
   'tools.tier-list-maker.export_blocked':
     'ブラウザが画像の書き出しをブロックしました。プライバシー／フィンガープリント対策、またはグラフィックドライバーの問題の可能性があります。別のブラウザを試すか、このサイトでcanvasを許可してください。',
   'tools.tier-list-maker.sort': '並び替え',
@@ -694,7 +695,6 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.monster_count': 'モンスター{n}体',
   'tools.damage-calculator.target.loading': 'ターゲットを読み込み中…',
   'tools.damage-calculator.target.load_error': 'ターゲット一覧を読み込めませんでした。',
-  'tools.damage-calculator.target.load_retry': '再試行',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': 'プリセット',
   'tools.damage-calculator.target.tab.manual': 'マニュアル',
@@ -847,8 +847,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.need_element': 'ターゲットの属性を選択してダメージを計算',
   'tools.damage-calculator.report.need_target': 'ターゲットを選択してダメージを計算',
   'tools.damage-calculator.report.loading': '計算テーブルを読み込み中…',
-  'tools.damage-calculator.report.tables_error':
-    '計算テーブルの読み込みに失敗しました — ページを再読み込みしてください',
+  'tools.damage-calculator.report.tables_error': '計算テーブルの読み込みに失敗しました',
   'tools.damage-calculator.report.dot': '継続ダメージ',
   'tools.damage-calculator.report.dot_need': '{side}の{stat}を入力して継続ダメージを計算',
   'tools.damage-calculator.report.dot_tick': '1回あたり{n}',

@@ -21,6 +21,8 @@ const kr: Record<TranslationKey, string> = {
   'common.search': '검색',
   'common.all': '전체',
   'common.loading': '로딩 중...',
+  'common.load_error': '불러오지 못했습니다.',
+  'common.retry': '다시 시도',
   'common.coming_soon': '곧 공개 예정.',
   'common.language': '언어',
   'common.copied': '복사됨!',
@@ -490,7 +492,6 @@ const kr: Record<TranslationKey, string> = {
   'tools.tier-list-maker.import_json': 'JSON 가져오기',
   'tools.tier-list-maker.import_error': '파일을 읽을 수 없습니다.',
   'tools.tier-list-maker.load_error': '공유된 티어 리스트를 불러오지 못했습니다.',
-  'tools.tier-list-maker.load_retry': '다시 시도',
   'tools.tier-list-maker.export_blocked':
     '브라우저가 이미지 내보내기를 차단했습니다. 개인정보/핑거프린트 방지 설정이나 그래픽 드라이버 문제일 수 있습니다. 다른 브라우저를 사용하거나 이 사이트의 canvas를 허용하세요.',
   'tools.tier-list-maker.sort': '정렬',
@@ -683,7 +684,6 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.monster_count': '몬스터 {n}마리',
   'tools.damage-calculator.target.loading': '타겟 불러오는 중…',
   'tools.damage-calculator.target.load_error': '타겟 목록을 불러오지 못했습니다.',
-  'tools.damage-calculator.target.load_retry': '다시 시도',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': '프리셋',
   'tools.damage-calculator.target.tab.manual': '수동',
@@ -836,8 +836,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.report.need_element': '타겟의 속성을 선택하여 피해 계산',
   'tools.damage-calculator.report.need_target': '타겟을 선택하여 피해 계산',
   'tools.damage-calculator.report.loading': '계산 테이블 불러오는 중…',
-  'tools.damage-calculator.report.tables_error':
-    '계산 테이블을 불러오지 못했습니다 — 페이지를 새로고침해 주세요',
+  'tools.damage-calculator.report.tables_error': '계산 테이블을 불러오지 못했습니다',
   'tools.damage-calculator.report.dot': '지속 피해',
   'tools.damage-calculator.report.dot_need': '{side}의 {stat}을(를) 입력하여 지속 피해 계산',
   'tools.damage-calculator.report.dot_tick': '틱당 {n}',

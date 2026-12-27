@@ -22,6 +22,8 @@ const fr: Record<TranslationKey, string> = {
   'common.search': 'Rechercher',
   'common.all': 'Tous',
   'common.loading': 'Chargement...',
+  'common.load_error': 'Échec du chargement.',
+  'common.retry': 'Réessayer',
   'common.coming_soon': 'Bientôt disponible.',
   'common.language': 'Langue',
   'common.copied': 'Copié !',
@@ -512,7 +514,6 @@ const fr: Record<TranslationKey, string> = {
   'tools.tier-list-maker.import_json': 'Importer JSON',
   'tools.tier-list-maker.import_error': 'Impossible de lire ce fichier.',
   'tools.tier-list-maker.load_error': 'Impossible de charger cette tier list partagée.',
-  'tools.tier-list-maker.load_retry': 'Réessayer',
   'tools.tier-list-maker.export_blocked':
     "Ton navigateur a bloqué l'export image — probablement un réglage anti-fingerprint/vie privée ou un souci de pilote graphique. Essaie un autre navigateur, ou autorise le canvas pour ce site.",
   'tools.tier-list-maker.sort': 'Trier',
@@ -713,7 +714,6 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.monster_count': '{n} monstres',
   'tools.damage-calculator.target.loading': 'chargement des cibles…',
   'tools.damage-calculator.target.load_error': 'Impossible de charger la liste des cibles.',
-  'tools.damage-calculator.target.load_retry': 'Réessayer',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': 'Préréglage',
   'tools.damage-calculator.target.tab.manual': 'Manuel',
@@ -870,8 +870,7 @@ const fr: Record<TranslationKey, string> = {
     "Choisissez l'élément de la cible pour calculer les dégâts.",
   'tools.damage-calculator.report.need_target': 'Choisissez une cible pour calculer les dégâts.',
   'tools.damage-calculator.report.loading': 'chargement des tables de calcul…',
-  'tools.damage-calculator.report.tables_error':
-    'échec du chargement des tables — recharger la page',
+  'tools.damage-calculator.report.tables_error': 'échec du chargement des tables',
   'tools.damage-calculator.report.dot': 'Dégâts sur la durée',
   'tools.damage-calculator.report.dot_need':
     'Saisissez {stat} ({side}) pour calculer ces dégâts sur la durée.',

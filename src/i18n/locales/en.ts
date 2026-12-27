@@ -30,6 +30,8 @@ const en = {
   'common.search': 'Search',
   'common.all': 'All',
   'common.loading': 'Loading...',
+  'common.load_error': 'Loading failed.',
+  'common.retry': 'Try again',
   'common.coming_soon': 'Coming soon.',
   'common.language': 'Language',
   'common.copied': 'Copied!',
@@ -512,7 +514,6 @@ const en = {
   'tools.tier-list-maker.import_json': 'Import JSON',
   'tools.tier-list-maker.import_error': "Couldn't read that file.",
   'tools.tier-list-maker.load_error': "This shared tier list couldn't be loaded.",
-  'tools.tier-list-maker.load_retry': 'Try again',
   'tools.tier-list-maker.export_blocked':
     'Your browser blocked the image export — likely a privacy / anti-fingerprinting setting or a graphics-driver issue. Try another browser, or allow canvas for this site.',
   'tools.tier-list-maker.sort': 'Sort',
@@ -710,7 +711,6 @@ const en = {
   'tools.damage-calculator.target.monster_count': '{n} monsters',
   'tools.damage-calculator.target.loading': 'loading targets…',
   'tools.damage-calculator.target.load_error': "The target list couldn't be loaded.",
-  'tools.damage-calculator.target.load_retry': 'Try again',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': 'Preset',
   'tools.damage-calculator.target.tab.manual': 'Manual',
@@ -865,8 +865,7 @@ const en = {
   'tools.damage-calculator.report.need_element': "Pick the target's element to compute damage.",
   'tools.damage-calculator.report.need_target': 'Pick a target to compute damage.',
   'tools.damage-calculator.report.loading': 'loading damage tables…',
-  'tools.damage-calculator.report.tables_error':
-    'damage tables failed to load — refresh the page to retry',
+  'tools.damage-calculator.report.tables_error': 'damage tables failed to load',
   'tools.damage-calculator.report.dot': 'Damage over time',
   'tools.damage-calculator.report.dot_need':
     'Enter {stat} ({side}) to compute this damage over time.',

@@ -22,6 +22,8 @@ const es: Record<TranslationKey, string> = {
   'common.search': 'Buscar',
   'common.all': 'Todos',
   'common.loading': 'Cargando...',
+  'common.load_error': 'Error al cargar.',
+  'common.retry': 'Reintentar',
   'common.coming_soon': 'Próximamente.',
   'common.language': 'Idioma',
   'common.copied': '¡Copiado!',
@@ -510,7 +512,6 @@ const es: Record<TranslationKey, string> = {
   'tools.tier-list-maker.import_json': 'Importar JSON',
   'tools.tier-list-maker.import_error': 'No se pudo leer ese archivo.',
   'tools.tier-list-maker.load_error': 'No se pudo cargar esta tier list compartida.',
-  'tools.tier-list-maker.load_retry': 'Reintentar',
   'tools.tier-list-maker.export_blocked':
     'Tu navegador bloqueó la exportación de imagen — probablemente por una configuración de privacidad / anti-fingerprinting o un problema de controlador gráfico. Intenta con otro navegador o permite canvas en este sitio.',
   'tools.tier-list-maker.sort': 'Ordenar',
@@ -717,7 +718,6 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.target.monster_count': '{n} monstruos',
   'tools.damage-calculator.target.loading': 'cargando objetivos…',
   'tools.damage-calculator.target.load_error': 'No se pudo cargar la lista de objetivos.',
-  'tools.damage-calculator.target.load_retry': 'Reintentar',
   // Target picker — mode tabs + manual form
   'tools.damage-calculator.target.tab.cascade': 'Preestablecido',
   'tools.damage-calculator.target.tab.manual': 'Manual',
@@ -874,8 +874,7 @@ const es: Record<TranslationKey, string> = {
     'Elige el elemento del objetivo para calcular el daño.',
   'tools.damage-calculator.report.need_target': 'Elige un objetivo para calcular el daño.',
   'tools.damage-calculator.report.loading': 'cargando tablas de daño…',
-  'tools.damage-calculator.report.tables_error':
-    'las tablas de daño no se cargaron — actualiza la página para reintentar',
+  'tools.damage-calculator.report.tables_error': 'las tablas de daño no se cargaron',
   'tools.damage-calculator.report.dot': 'Daño por turno',
   'tools.damage-calculator.report.dot_need':
     'Introduce {stat} ({side}) para calcular este daño por turno.',
