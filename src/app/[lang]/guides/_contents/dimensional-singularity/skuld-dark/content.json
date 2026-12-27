@@ -83,12 +83,12 @@
         {
           "characters": ["Monad Eva"],
           "reason": {
-            "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL}. Equip {I-T/Vanguard's Charm}.",
-            "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、{B/BT_REVIVAL}。{I-T/Vanguard's Charm}を装備する。",
-            "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, {B/BT_REVIVAL}. {I-T/Vanguard's Charm}을 장착합니다.",
-            "zh": "{B/BT_CALL_BACKUP}夹攻、AP电池与{B/BT_REVIVAL}。装备{I-T/Vanguard's Charm}。",
-            "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL}. Équipez {I-T/Vanguard's Charm}.",
-            "es": "Ataques duales de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL}. Equipa {I-T/Vanguard's Charm}."
+            "en": "{B/BT_CALL_BACKUP}, AP battery and {B/BT_REVIVAL}. Equip {I-T/Vanguard's Charm}.",
+            "jp": "{B/BT_CALL_BACKUP}、APバッテリー、{B/BT_REVIVAL}。{I-T/Vanguard's Charm}を装備する。",
+            "kr": "{B/BT_CALL_BACKUP}, AP 배터리, {B/BT_REVIVAL}. {I-T/Vanguard's Charm}을 장착합니다.",
+            "zh": "{B/BT_CALL_BACKUP}、AP电池与{B/BT_REVIVAL}。装备{I-T/Vanguard's Charm}。",
+            "fr": "{B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL}. Équipez {I-T/Vanguard's Charm}.",
+            "es": "{B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL}. Equipa {I-T/Vanguard's Charm}."
           }
         },
         {

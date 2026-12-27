@@ -344,12 +344,12 @@
             },
             "notes": [
               {
-                "en": "{AS/Revenge} set ideal at higher stages even if she only loses a little HP. {AS/Attack} set works at lower stages if she stays full HP after the boss hit",
-                "jp": "高ステージではHPがわずかしか減らなくても{AS/Revenge}セットが理想。低ステージでボスの攻撃後もHPが満タンなら{AS/Attack}セットでも可",
-                "kr": "높은 스테이지에서는 HP가 조금만 줄어도 {AS/Revenge} 세트가 이상적. 낮은 스테이지에서 보스 공격 후에도 풀HP라면 {AS/Attack} 세트도 가능",
-                "zh": "在高阶段即使只损失少量HP，{AS/Revenge}套装也是理想选择。低阶段如果首领攻击后仍满血，可以使用{AS/Attack}套装",
+                "en": "{AS/Revenge} ideal at higher stages even if she only loses a little HP. {AS/Attack} works at lower stages if she stays full HP after the boss hit",
+                "jp": "高ステージではHPがわずかしか減らなくても{AS/Revenge}が理想。低ステージでボスの攻撃後もHPが満タンなら{AS/Attack}でも可",
+                "kr": "높은 스테이지에서는 HP가 조금만 줄어도 {AS/Revenge}가 이상적. 낮은 스테이지에서 보스 공격 후에도 풀HP라면 {AS/Attack}도 가능",
+                "zh": "在高阶段即使只损失少量HP，{AS/Revenge}也是理想选择。低阶段如果首领攻击后仍满血，可以使用{AS/Attack}",
                 "fr": "Le set {AS/Revenge} est idéal aux stages élevés même si elle ne perd qu'un peu de HP. Le set {AS/Attack} fonctionne aux stages inférieurs si elle reste à pleins HP après le coup du Boss",
-                "es": "El set {AS/Revenge} es ideal en etapas más altas aunque pierda un poco de HP. El set {AS/Attack} funciona en etapas más bajas si se mantiene con HP completo después del golpe del jefe"
+                "es": "El {AS/Revenge} es ideal en etapas más altas aunque pierda un poco de HP. El {AS/Attack} funciona en etapas más bajas si se mantiene con HP completo después del golpe del jefe"
               },
               {
                 "en": "Use +0 armor if possible to take more damage and trigger {AS/Revenge} more reliably",
@@ -384,12 +384,12 @@
             },
             "notes": [
               {
-                "en": "{AS/Revenge} set recommended for best results",
-                "jp": "最高の結果を得るには{AS/Revenge}セットを推奨",
-                "kr": "최상의 결과를 위해 {AS/Revenge} 세트 권장",
-                "zh": "推荐使用{AS/Revenge}套装以获得最佳效果",
+                "en": "{AS/Revenge} recommended for best results",
+                "jp": "最高の結果を得るには{AS/Revenge}を推奨",
+                "kr": "최상의 결과를 위해 {AS/Revenge} 권장",
+                "zh": "推荐使用{AS/Revenge}以获得最佳效果",
                 "fr": "Set {AS/Revenge} recommandé pour les meilleurs résultats",
-                "es": "Se recomienda el set {AS/Revenge} para obtener los mejores resultados"
+                "es": "Se recomienda el {AS/Revenge} para obtener los mejores resultados"
               }
             ]
           }
@@ -551,12 +551,12 @@
         },
         {
           "p": {
-            "en": "Use {AS/Revenge} set on {P/Ryu Lion}. Important : {P/Ryu Lion} must not equip a weapon that applies a debuff.",
-            "jp": "{P/Ryu Lion}に{AS/Revenge}セットを装備してください。重要：{P/Ryu Lion}にはデバフを付与する武器を装備しないでください。",
-            "kr": "{P/Ryu Lion}에게 {AS/Revenge} 세트를 장착하세요. 중요: {P/Ryu Lion}은 디버프를 부여하는 무기를 장착하면 안 됩니다.",
-            "zh": "给{P/Ryu Lion}装备{AS/Revenge}套装。重要：{P/Ryu Lion}不能装备会施加减益的武器。",
+            "en": "Use {AS/Revenge} on {P/Ryu Lion}. Important : {P/Ryu Lion} must not equip a weapon that applies a debuff.",
+            "jp": "{P/Ryu Lion}に{AS/Revenge}を装備してください。重要：{P/Ryu Lion}にはデバフを付与する武器を装備しないでください。",
+            "kr": "{P/Ryu Lion}에게 {AS/Revenge}를 장착하세요. 중요: {P/Ryu Lion}은 디버프를 부여하는 무기를 장착하면 안 됩니다.",
+            "zh": "给{P/Ryu Lion}装备{AS/Revenge}。重要：{P/Ryu Lion}不能装备会施加减益的武器。",
             "fr": "Utilisez le set {AS/Revenge} sur {P/Ryu Lion}. Important : {P/Ryu Lion} ne doit pas équiper une arme qui applique un debuff.",
-            "es": "Usa el set {AS/Revenge} en {P/Ryu Lion}. Importante: {P/Ryu Lion} no debe equipar un arma que aplique un debuff."
+            "es": "Usa el {AS/Revenge} en {P/Ryu Lion}. Importante: {P/Ryu Lion} no debe equipar un arma que aplique un debuff."
           }
         },
         {

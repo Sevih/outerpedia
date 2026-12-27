@@ -282,12 +282,12 @@
     "recommendedLevels": [3, 5],
     "changes": {
       "s1": {
-        "en": "Chance to gain {B/BT_STAT|ST_DEF} increased: 20/35/50% → 50/75/100% (guaranteed at Lv5).",
+        "en": "Higher chance to gain {B/BT_STAT|ST_DEF}: 20/35/50% → 50/75/100% (guaranteed at Lv5).",
         "jp": "{B/BT_STAT|ST_DEF}の獲得確率がUP：20/35/50% → 50/75/100%（Lv5で確定）。",
         "kr": "{B/BT_STAT|ST_DEF} 획득 확률 증가: 20/35/50% → 50/75/100% (Lv5에서 확정).",
         "zh": "获得{B/BT_STAT|ST_DEF}的概率提升：20/35/50% → 50/75/100%（Lv5时必定触发）。",
         "fr": "Chance d'obtenir {B/BT_STAT|ST_DEF} augmentée : 20/35/50% → 50/75/100% (garanti au Lv5).",
-        "es": "Probabilidad de obtener {B/BT_STAT|ST_DEF} aumentada: 20/35/50% → 50/75/100% (garantizado en Nv5)."
+        "es": "Mayor probabilidad de obtener {B/BT_STAT|ST_DEF}: 20/35/50% → 50/75/100% (garantizado en Nv5)."
       },
       "s2": {
         "en": "Gains {D/BT_STEAL_BUFF} (1 buff, 2 at Lv4).\nBurst 1: enhanced steal (ignores Resilience) + 1 WGD (was DMG increase + {D/BT_REMOVE_BUFF} +1).\nBurst 2: DMG increase (was {D/BT_REMOVE_BUFF} +1).",

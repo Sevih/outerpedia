@@ -177,23 +177,23 @@
         {
           "characters": ["Monad Iota"],
           "reason": {
-            "en": "{B/BT_CALL_BACKUP} dual attacks and buff support.",
-            "jp": "{B/BT_CALL_BACKUP}による連携とバフサポート。",
-            "kr": "{B/BT_CALL_BACKUP} 협공과 버프 지원.",
-            "zh": "{B/BT_CALL_BACKUP}夹攻与增益支援。",
-            "fr": "Attaques doubles {B/BT_CALL_BACKUP} et support de buffs.",
-            "es": "Ataques dobles de {B/BT_CALL_BACKUP} y soporte de bonos."
+            "en": "{B/BT_CALL_BACKUP} and buff support.",
+            "jp": "{B/BT_CALL_BACKUP}とバフサポート。",
+            "kr": "{B/BT_CALL_BACKUP}과 버프 지원.",
+            "zh": "{B/BT_CALL_BACKUP}与增益支援。",
+            "fr": "{B/BT_CALL_BACKUP} et support de buffs.",
+            "es": "{B/BT_CALL_BACKUP} y soporte de bonos."
           }
         },
         {
           "characters": ["Monad Eva"],
           "reason": {
-            "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} once damage ramps up.",
-            "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
-            "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
-            "zh": "{B/BT_CALL_BACKUP}夹攻、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
-            "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
-            "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."
+            "en": "{B/BT_CALL_BACKUP}, AP battery and {B/BT_REVIVAL} once damage ramps up.",
+            "jp": "{B/BT_CALL_BACKUP}、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
+            "kr": "{B/BT_CALL_BACKUP}, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
+            "zh": "{B/BT_CALL_BACKUP}、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
+            "fr": "{B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
+            "es": "{B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."
           }
         },
         {

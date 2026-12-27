@@ -20,7 +20,7 @@
           "es": "El jefe aplica {D/BT_DOT_BURN} en cada golpe y detona todas las cargas de Quemadura con su Ultimate, infligiendo daño masivo en área basado en las cargas acumuladas."
         },
         {
-          "en": "{D/BT_DOT_BURN}d targets take +50% DMG from the boss (Monster Hunter's Crucible) — heal through or cleanse Burn off the carry.",
+          "en": "Targets with {D/BT_DOT_BURN} take +50% DMG from the boss (Monster Hunter's Crucible) — heal through or cleanse Burn off the carry.",
           "jp": "{D/BT_DOT_BURN}を保有する対象はボスから受けるダメージ+50%（モンスターハンターの坩堝）。ヒールでカバーするかキャリアの火傷を解除する。",
           "kr": "{D/BT_DOT_BURN}을 보유한 대상은 보스로부터 받는 피해 +50%(흉물 사냥꾼의 도가니) — 힐로 버티거나 메인 딜러의 화상을 정화하세요.",
           "zh": "持有{D/BT_DOT_BURN}的目标受到首领的伤害+50%（怪物猎手的熔炉）——通过治疗硬扛或为主C净化烧伤。",
@@ -161,23 +161,23 @@
         {
           "characters": ["Mystic Sage Ame"],
           "reason": {
-            "en": "Pick 3. EE increases damage to bosses. Stacks {D/BT_STAT|ST_DEF} down and Transcend buffs (6★ damage increase); let her die after reaching 5 stacks.",
-            "jp": "3体から選択。EEでボスへのダメージが増加。{D/BT_STAT|ST_DEF}減少と超越バフ(6★でダメージ増加)を蓄積し、5スタック到達後に倒れさせる。",
-            "kr": "3명 중 선택. EE로 보스 피해 증가. {D/BT_STAT|ST_DEF} 감소와 초월 버프(6★ 피해 증가)를 누적하고, 5중첩에 도달한 뒤 사망시키세요.",
-            "zh": "三选一。EE提升对首领的伤害。叠加{D/BT_STAT|ST_DEF}降低与超越增益(6★伤害提升)，叠满5层后让她阵亡。",
-            "fr": "À choisir parmi 3. L'EE augmente les dégâts aux Boss. Empile la réduction de {D/BT_STAT|ST_DEF} et des buffs de Transcend (6★ hausse de dégâts) ; laissez-la mourir après avoir atteint 5 stacks.",
-            "es": "Elige 3. La EE aumenta el daño a los jefes. Acumula reducción de {D/BT_STAT|ST_DEF} y bonos de Trascender (aumento de daño de 6★); déjala morir después de alcanzar 5 cargas."
+            "en": "Pick 3. EE increases damage to bosses. Stacks {D/BT_STAT|ST_DEF} and Transcend buffs (6★ damage increase); let her die after reaching 5 stacks.",
+            "jp": "3体から選択。EEでボスへのダメージが増加。{D/BT_STAT|ST_DEF}と超越バフ(6★でダメージ増加)を蓄積し、5スタック到達後に倒れさせる。",
+            "kr": "3명 중 선택. EE로 보스 피해 증가. {D/BT_STAT|ST_DEF}와 초월 버프(6★ 피해 증가)를 누적하고, 5중첩에 도달한 뒤 사망시키세요.",
+            "zh": "三选一。EE提升对首领的伤害。叠加{D/BT_STAT|ST_DEF}与超越增益(6★伤害提升)，叠满5层后让她阵亡。",
+            "fr": "À choisir parmi 3. L'EE augmente les dégâts aux Boss. Empile {D/BT_STAT|ST_DEF} et des buffs de Transcend (6★ hausse de dégâts) ; laissez-la mourir après avoir atteint 5 stacks.",
+            "es": "Elige 3. La EE aumenta el daño a los jefes. Acumula {D/BT_STAT|ST_DEF} y bonos de Trascender (aumento de daño de 6★); déjala morir después de alcanzar 5 cargas."
           }
         },
         {
           "characters": ["Monad Eva"],
           "reason": {
-            "en": "Pick 3. +20% Max HP transcend bonus at 4★, {B/BT_CALL_BACKUP} dual attacks while alive. {P/Primine} or another {C/Healer|Reliever} can substitute.",
-            "jp": "3体から選択。4★の超越で+20% 最大HPボーナス、生存中は{B/BT_CALL_BACKUP}の連携。{P/Primine}や他の{C/Healer|Reliever}で代替可能。",
-            "kr": "3명 중 선택. 4★ 초월로 +20% 최대 체력 보너스, 생존 중 {B/BT_CALL_BACKUP} 협공. {P/Primine} 또는 다른 {C/Healer|Reliever}로 대체 가능.",
-            "zh": "三选一。4★超越提供+20%最大生命值加成，存活时提供{B/BT_CALL_BACKUP}夹攻。可用{P/Primine}或其他{C/Healer|Reliever}替代。",
-            "fr": "À choisir parmi 3. Bonus de +20% PV max via Transcend à 4★, attaques doubles {B/BT_CALL_BACKUP} tant qu'elle est en vie. {P/Primine} ou un autre {C/Healer|Reliever} peut la remplacer.",
-            "es": "Elige 3. Bonificación de Trascender de +20% HP máx. a 4★, ataques duales de {B/BT_CALL_BACKUP} mientras esté viva. {P/Primine} u otro {C/Healer|Reliever} puede sustituirla."
+            "en": "Pick 3. +20% Max HP transcend bonus at 4★, {B/BT_CALL_BACKUP} while alive. {P/Primine} or another {C/Healer|Reliever} can substitute.",
+            "jp": "3体から選択。4★の超越で+20% 最大HPボーナス、生存中は{B/BT_CALL_BACKUP}。{P/Primine}や他の{C/Healer|Reliever}で代替可能。",
+            "kr": "3명 중 선택. 4★ 초월로 +20% 최대 체력 보너스, 생존 중 {B/BT_CALL_BACKUP}. {P/Primine} 또는 다른 {C/Healer|Reliever}로 대체 가능.",
+            "zh": "三选一。4★超越提供+20%最大生命值加成，存活时提供{B/BT_CALL_BACKUP}。可用{P/Primine}或其他{C/Healer|Reliever}替代。",
+            "fr": "À choisir parmi 3. Bonus de +20% PV max via Transcend à 4★, {B/BT_CALL_BACKUP} tant qu'elle est en vie. {P/Primine} ou un autre {C/Healer|Reliever} peut la remplacer.",
+            "es": "Elige 3. Bonificación de Trascender de +20% HP máx. a 4★, {B/BT_CALL_BACKUP} mientras esté viva. {P/Primine} u otro {C/Healer|Reliever} puede sustituirla."
           }
         }
       ]

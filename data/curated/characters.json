@@ -1824,7 +1824,7 @@
           "en": "{EE/Astei} increases her {B/BT_ACTION_GAUGE} by 5% whenever an ally is hit (8% at level 10), allowing her to cycle turns quickly}",
           "jp": "{EE/Astei}は味方が攻撃を受けるたびに{B/BT_ACTION_GAUGE}を5%（レベル10時は8%）増加させ、迅速なターン回転を可能にする",
           "kr": "{EE/Astei}는 아군이 피격될 때마다 {B/BT_ACTION_GAUGE}를 5%(10레벨 시 8%) 증가시켜 빠른 턴 회전을 가능하게 함",
-          "zh": "{EE/Astei}在每当友军受击时使其{B/BT_ACTION_GAUGE}提升5%（10级时为8%），实现快速的回合循环",
+          "zh": "{EE/Astei}在每当友军受击时使其{B/BT_ACTION_GAUGE}5%（10级时为8%），实现快速的回合循环",
           "fr": "{EE/Astei} augmente sa {B/BT_ACTION_GAUGE} de 5 % chaque fois qu'un allié est touché (8 % au niveau 10), lui permettant d'enchaîner les tours rapidement",
           "es": "{EE/Astei} aumenta su {B/BT_ACTION_GAUGE} en un 5% cada vez que un aliado es golpeado (8% en el nivel 10), permitiéndole ciclar turnos rápidamente}"
         }
@@ -2487,12 +2487,12 @@
     "prosCons": {
       "pros": [
         {
-          "en": "powerful crowd control with {D/BT_FREEZE} and {D/BT_STAT|ST_SPEED} reduction",
-          "jp": "{D/BT_FREEZE}と{D/BT_STAT|ST_SPEED}低下による強力な行動制限",
-          "kr": "{D/BT_FREEZE}과 {D/BT_STAT|ST_SPEED} 감소를 통한 강력한 행동 제한",
-          "zh": "通过{D/BT_FREEZE}和{D/BT_STAT|ST_SPEED}降低进行强力控制",
-          "fr": "puissant contrôle de foule avec {D/BT_FREEZE} et réduction de {D/BT_STAT|ST_SPEED}",
-          "es": "control de multitudes poderoso con reducción de {D/BT_FREEZE} y {D/BT_STAT|ST_SPEED}"
+          "en": "powerful crowd control with {D/BT_FREEZE} and {D/BT_STAT|ST_SPEED}",
+          "jp": "{D/BT_FREEZE}と{D/BT_STAT|ST_SPEED}による強力な行動制限",
+          "kr": "{D/BT_FREEZE}과 {D/BT_STAT|ST_SPEED}를 통한 강력한 행동 제한",
+          "zh": "通过{D/BT_FREEZE}和{D/BT_STAT|ST_SPEED}进行强力控制",
+          "fr": "puissant contrôle de foule avec {D/BT_FREEZE} et {D/BT_STAT|ST_SPEED}",
+          "es": "control de multitudes poderoso con {D/BT_FREEZE} y {D/BT_STAT|ST_SPEED}"
         },
         {
           "en": "{SK/Dahlia|S3} prevents enemy reaction skills such as {B/BT_STAT|ST_COUNTER_RATE}, {B/BT_REVENGE} and {B/BT_AGILE_RESPONSE}",
@@ -2635,7 +2635,7 @@
           "en": "Highly self-sufficient thanks to her {SK/Kanon|S2}, which triggers when an ally lands or takes a critical hit, attacking the enemy with the highest {S/ATK}, recovering her health, and pushing her {B/BT_ACTION_GAUGE} by 30%",
           "jp": "{SK/Kanon|S2}は味方が会心を出したり受けたりしたときに発動し、{S/ATK}が最も高い敵を攻撃しつつ自身を回復し、{B/BT_ACTION_GAUGE}を30%増加させるため、自己完結性が高い",
           "kr": "{SK/Kanon|S2}는 아군이 치명타를 가하거나 받을 때 발동되어 {S/ATK}이 가장 높은 적을 공격하고 자신을 회복하며 {B/BT_ACTION_GAUGE}를 30% 증가시키므로 자급자족 능력이 매우 높음",
-          "zh": "凭借{SK/Kanon|S2}（在友军造成或受到暴击时触发，攻击{S/ATK}最高的敌人、恢复自身生命并使{B/BT_ACTION_GAUGE}提升30%），自给能力极强",
+          "zh": "凭借{SK/Kanon|S2}（在友军造成或受到暴击时触发，攻击{S/ATK}最高的敌人、恢复自身生命并使{B/BT_ACTION_GAUGE}30%），自给能力极强",
           "fr": "Très autonome grâce à sa {SK/Kanon|S2}, qui se déclenche lorsqu'un allié inflige ou subit un coup critique, attaquant l'ennemi avec la plus haute {S/ATK}, récupérant des PV et poussant sa {B/BT_ACTION_GAUGE} de 30 %",
           "es": "Muy autosuficiente gracias a su {SK/Kanon|S2}, que se activa cuando un aliado da o recibe un golpe crítico, atacando al enemigo con mayor {S/ATK}, recuperando su vida y empujando su {B/BT_ACTION_GAUGE} en un 30%"
         },
@@ -2651,7 +2651,7 @@
           "en": "Utilizing her {SK/Kanon|S1} while protected by a {B/BT_BARRIER} increases her {B/BT_ACTION_GAUGE} by 20%, enabling excellent turn cycling",
           "jp": "{B/BT_BARRIER}で保護された状態で{SK/Kanon|S1}を使用すると{B/BT_ACTION_GAUGE}が20%増加し、優れたターン回転を可能にする",
           "kr": "{B/BT_BARRIER}로 보호받는 상태에서 {SK/Kanon|S1}을 사용하면 {B/BT_ACTION_GAUGE}가 20% 증가하여 뛰어난 턴 회전이 가능함",
-          "zh": "在拥有{B/BT_BARRIER}保护的情况下使用{SK/Kanon|S1}可使{B/BT_ACTION_GAUGE}提升20%，实现出色的回合循环",
+          "zh": "在拥有{B/BT_BARRIER}保护的情况下使用{SK/Kanon|S1}可使{B/BT_ACTION_GAUGE}20%，实现出色的回合循环",
           "fr": "Utiliser sa {SK/Kanon|S1} en étant protégée par un {B/BT_BARRIER} augmente sa {B/BT_ACTION_GAUGE} de 20 %, offrant une excellente rotation de tours",
           "es": "Usar su {SK/Kanon|S1} mientras está protegida por un {B/BT_BARRIER} aumenta su {B/BT_ACTION_GAUGE} en un 20%, permitiendo un excelente ciclo de turnos"
         },
@@ -4411,12 +4411,12 @@
           "es": "su escalado pasivo requiere múltiples turnos para alcanzar sus stacks máximas, haciéndola vulnerable a equipos de barrido rápido en el primer turno o contenido con turnos limitados"
         },
         {
-          "en": "heavily countered by enemies that inflict {D/BT_STAT|ST_DEF} reduction, which drastically lowers both her survivability and damage output",
-          "jp": "{D/BT_STAT|ST_DEF}減少を付与する敵に強くカウンターされ、生存力と火力の両方が大幅に低下する",
-          "kr": "{D/BT_STAT|ST_DEF} 감소를 부여하는 적에게 크게 카운터당하며, 생존력과 피해량 모두 크게 감소함",
-          "zh": "强烈被施加{D/BT_STAT|ST_DEF}降低的敌人克制，会大幅降低她的生存能力和输出伤害",
-          "fr": "fortement contrée par les ennemis qui infligent une réduction de {D/BT_STAT|ST_DEF}, ce qui diminue drastiquement à la fois sa survie et ses dégâts",
-          "es": "fuertemente contrarrestada por enemigos que infligen reducción de {D/BT_STAT|ST_DEF}, lo cual disminuye drásticamente tanto su supervivencia como su daño infligido"
+          "en": "heavily countered by enemies that inflict {D/BT_STAT|ST_DEF}, which drastically lowers both her survivability and damage output",
+          "jp": "{D/BT_STAT|ST_DEF}を付与する敵に強くカウンターされ、生存力と火力の両方が大幅に低下する",
+          "kr": "{D/BT_STAT|ST_DEF}를 부여하는 적에게 크게 카운터당하며, 생존력과 피해량 모두 크게 감소함",
+          "zh": "强烈被施加{D/BT_STAT|ST_DEF}的敌人克制，会大幅降低她的生存能力和输出伤害",
+          "fr": "fortement contrée par les ennemis qui infligent {D/BT_STAT|ST_DEF}, ce qui diminue drastiquement à la fois sa survie et ses dégâts",
+          "es": "fuertemente contrarrestada por enemigos que infligen {D/BT_STAT|ST_DEF}, lo cual disminuye drásticamente tanto su supervivencia como su daño infligido"
         },
         {
           "en": "Requires heavy gear investment",
@@ -4474,7 +4474,7 @@
         },
         {
           "en": "offers powerful team utility by removing debuffs, boosting {B/BT_ACTION_GAUGE}, and inflicting an unresistable {D/BT_SILENCE} on all enemies",
-          "jp": "デバフ解除、{B/BT_ACTION_GAUGE}の上昇、そして全ての敵に抵抗不可の{D/BT_SILENCE}を付与することで、強力なチームユーティリティを提供する",
+          "jp": "デバフ解除、{B/BT_ACTION_GAUGE}、そして全ての敵に抵抗不可の{D/BT_SILENCE}を付与することで、強力なチームユーティリティを提供する",
           "kr": "디버프 제거, {B/BT_ACTION_GAUGE} 상승, 그리고 모든 적에게 저항 불가능한 {D/BT_SILENCE}을 부여하여 강력한 팀 유틸리티를 제공함",
           "zh": "提供强大的队伍辅助能力，可解除减益、提升{B/BT_ACTION_GAUGE}，并对所有敌人施加无法抵抗的{D/BT_SILENCE}",
           "fr": "offre une puissante utilité d'équipe en retirant les débuffs, en augmentant la {B/BT_ACTION_GAUGE} et en infligeant un {D/BT_SILENCE} irrésistible à tous les ennemis",
@@ -5023,7 +5023,7 @@
         },
         {
           "en": "acts as a devastating counter to {E/Earth} units, gaining a 30% {B/BT_ACTION_GAUGE} push from {SK/Core Fusion Lisha|S2} and ignoring an additional 30% of their Defense with {SK/Core Fusion Lisha|S3}",
-          "jp": "{E/Earth}ユニットに対する強力なカウンターとして機能し、{SK/Core Fusion Lisha|S2}で30%の{B/BT_ACTION_GAUGE}増加を得て、{SK/Core Fusion Lisha|S3}でさらに30%の防御を無視する",
+          "jp": "{E/Earth}ユニットに対する強力なカウンターとして機能し、{SK/Core Fusion Lisha|S2}で30%の{B/BT_ACTION_GAUGE}を得て、{SK/Core Fusion Lisha|S3}でさらに30%の防御を無視する",
           "kr": "{E/Earth} 유닛에 대한 강력한 카운터로 작용하여, {SK/Core Fusion Lisha|S2}으로 30%의 {B/BT_ACTION_GAUGE} 상승을 얻고 {SK/Core Fusion Lisha|S3}으로 추가로 30%의 방어력을 무시함",
           "zh": "对{E/Earth}单位是毁灭性的克制者，通过{SK/Core Fusion Lisha|S2}获得30%的{B/BT_ACTION_GAUGE}推进，并以{SK/Core Fusion Lisha|S3}额外无视其30%防御",
           "fr": "agit comme un contre dévastateur face aux unités {E/Earth}, gagnant 30 % de poussée de {B/BT_ACTION_GAUGE} via {SK/Core Fusion Lisha|S2} et ignorant 30 % de Défense supplémentaires avec {SK/Core Fusion Lisha|S3}",
@@ -5160,28 +5160,28 @@
     "prosCons": {
       "pros": [
         {
-          "en": "An unparalleled debuffer capable of crippling the enemy team with a 3-turn {D/BT_STAT|ST_DEF} and {D/BT_STAT|ST_SPEED} decrease, alongside {D/BT_SEALED_RECEIVE_HEAL}, using {SK/Core Fusion Eternal|S3}",
-          "jp": "{SK/Core Fusion Eternal|S3}により3ターンの{D/BT_STAT|ST_DEF}と{D/BT_STAT|ST_SPEED}減少、さらに{D/BT_SEALED_RECEIVE_HEAL}を付与でき、敵チームを無力化する比類なきデバッファー",
-          "kr": "{SK/Core Fusion Eternal|S3}로 3턴간 {D/BT_STAT|ST_DEF}와 {D/BT_STAT|ST_SPEED} 감소, {D/BT_SEALED_RECEIVE_HEAL}를 함께 부여하여 적 팀을 무력화하는 비할 데 없는 디버퍼",
-          "zh": "无与伦比的减益型角色，能通过{SK/Core Fusion Eternal|S3}施加3回合的{D/BT_STAT|ST_DEF}与{D/BT_STAT|ST_SPEED}降低，并附带{D/BT_SEALED_RECEIVE_HEAL}，重创敌方队伍",
-          "fr": "Débuffeuse inégalée capable de paralyser l'équipe ennemie avec une réduction de {D/BT_STAT|ST_DEF} et {D/BT_STAT|ST_SPEED} de 3 tours, ainsi que {D/BT_SEALED_RECEIVE_HEAL}, grâce à {SK/Core Fusion Eternal|S3}",
-          "es": "Una debuffer sin igual capaz de paralizar al equipo enemigo con una reducción de {D/BT_STAT|ST_DEF} y {D/BT_STAT|ST_SPEED} de 3 turnos, junto con {D/BT_SEALED_RECEIVE_HEAL}, usando {SK/Core Fusion Eternal|S3}"
+          "en": "An unparalleled debuffer capable of crippling the enemy team with a 3-turn {D/BT_STAT|ST_DEF} and {D/BT_STAT|ST_SPEED}, alongside {D/BT_SEALED_RECEIVE_HEAL}, using {SK/Core Fusion Eternal|S3}",
+          "jp": "{SK/Core Fusion Eternal|S3}により3ターンの{D/BT_STAT|ST_DEF}と{D/BT_STAT|ST_SPEED}、さらに{D/BT_SEALED_RECEIVE_HEAL}を付与でき、敵チームを無力化する比類なきデバッファー",
+          "kr": "{SK/Core Fusion Eternal|S3}로 3턴간 {D/BT_STAT|ST_DEF}와 {D/BT_STAT|ST_SPEED}, {D/BT_SEALED_RECEIVE_HEAL}를 함께 부여하여 적 팀을 무력화하는 비할 데 없는 디버퍼",
+          "zh": "无与伦比的减益型角色，能通过{SK/Core Fusion Eternal|S3}施加3回合的{D/BT_STAT|ST_DEF}与{D/BT_STAT|ST_SPEED}，并附带{D/BT_SEALED_RECEIVE_HEAL}，重创敌方队伍",
+          "fr": "Débuffeuse inégalée capable de paralyser l'équipe ennemie avec {D/BT_STAT|ST_DEF} et {D/BT_STAT|ST_SPEED} pendant 3 tours, ainsi que {D/BT_SEALED_RECEIVE_HEAL}, grâce à {SK/Core Fusion Eternal|S3}",
+          "es": "Una debuffer sin igual capaz de paralizar al equipo enemigo con {D/BT_STAT|ST_DEF} y {D/BT_STAT|ST_SPEED} durante 3 turnos, junto con {D/BT_SEALED_RECEIVE_HEAL}, usando {SK/Core Fusion Eternal|S3}"
         },
         {
           "en": "Her {SK/Core Fusion Eternal|S3} provides crucial tactical advantage by reducing the {D/BT_ACTION_GAUGE} of the enemy with the highest {S/ATK} by 20%",
           "jp": "{SK/Core Fusion Eternal|S3}は{S/ATK}が最も高い敵の{D/BT_ACTION_GAUGE}を20%減少させ、戦術的に重要な優位性を提供する",
           "kr": "{SK/Core Fusion Eternal|S3}는 {S/ATK}이 가장 높은 적의 {D/BT_ACTION_GAUGE}를 20% 감소시켜 전술적으로 중요한 우위를 제공함",
-          "zh": "{SK/Core Fusion Eternal|S3}通过将{S/ATK}最高的敌人{D/BT_ACTION_GAUGE}降低20%，提供至关重要的战术优势",
+          "zh": "{SK/Core Fusion Eternal|S3}通过将{S/ATK}最高的敌人{D/BT_ACTION_GAUGE}20%，提供至关重要的战术优势",
           "fr": "Sa {SK/Core Fusion Eternal|S3} offre un avantage tactique crucial en réduisant de 20 % la {D/BT_ACTION_GAUGE} de l'ennemi avec la plus haute {S/ATK}",
           "es": "Su {SK/Core Fusion Eternal|S3} proporciona una ventaja táctica crucial al reducir el {D/BT_ACTION_GAUGE} del enemigo con el {S/ATK} más alto en un 20%"
         },
         {
-          "en": "Excels at neutralizing {E/Earth} enemies with {SK/Core Fusion Eternal|S2}, utilizing a {D/BT_REMOVE_BUFF} effect to strip 2 buffs while simultaneously applying {D/BT_STAT|ST_ATK} down and multiple stacks of {D/BT_DOT_BURN}",
-          "jp": "{SK/Core Fusion Eternal|S2}により{E/Earth}属性の敵を無力化することに優れ、{D/BT_REMOVE_BUFF}効果でバフを2つ解除しつつ{D/BT_STAT|ST_ATK}減少と複数スタックの{D/BT_DOT_BURN}を同時に付与する",
-          "kr": "{SK/Core Fusion Eternal|S2}로 {E/Earth} 속성 적을 무력화하는 데 뛰어나며, {D/BT_REMOVE_BUFF} 효과로 버프 2개를 제거하는 동시에 {D/BT_STAT|ST_ATK} 감소와 다수의 {D/BT_DOT_BURN} 스택을 부여함",
-          "zh": "擅长通过{SK/Core Fusion Eternal|S2}压制{E/Earth}属性敌人，利用{D/BT_REMOVE_BUFF}效果解除2个增益，同时施加{D/BT_STAT|ST_ATK}降低与多层{D/BT_DOT_BURN}",
-          "fr": "Excelle à neutraliser les ennemis {E/Earth} avec {SK/Core Fusion Eternal|S2}, utilisant un effet {D/BT_REMOVE_BUFF} pour retirer 2 buffs tout en appliquant une réduction d'{D/BT_STAT|ST_ATK} et plusieurs stacks de {D/BT_DOT_BURN}",
-          "es": "Sobresale neutralizando enemigos {E/Earth} con {SK/Core Fusion Eternal|S2}, utilizando un efecto {D/BT_REMOVE_BUFF} para quitar 2 bonos mientras aplica simultáneamente reducción de {D/BT_STAT|ST_ATK} y múltiples cargas de {D/BT_DOT_BURN}"
+          "en": "Excels at neutralizing {E/Earth} enemies with {SK/Core Fusion Eternal|S2}, utilizing a {D/BT_REMOVE_BUFF} effect to strip 2 buffs while simultaneously applying {D/BT_STAT|ST_ATK} and multiple stacks of {D/BT_DOT_BURN}",
+          "jp": "{SK/Core Fusion Eternal|S2}により{E/Earth}属性の敵を無力化することに優れ、{D/BT_REMOVE_BUFF}効果でバフを2つ解除しつつ{D/BT_STAT|ST_ATK}と複数スタックの{D/BT_DOT_BURN}を同時に付与する",
+          "kr": "{SK/Core Fusion Eternal|S2}로 {E/Earth} 속성 적을 무력화하는 데 뛰어나며, {D/BT_REMOVE_BUFF} 효과로 버프 2개를 제거하는 동시에 {D/BT_STAT|ST_ATK}와 다수의 {D/BT_DOT_BURN} 스택을 부여함",
+          "zh": "擅长通过{SK/Core Fusion Eternal|S2}压制{E/Earth}属性敌人，利用{D/BT_REMOVE_BUFF}效果解除2个增益，同时施加{D/BT_STAT|ST_ATK}与多层{D/BT_DOT_BURN}",
+          "fr": "Excelle à neutraliser les ennemis {E/Earth} avec {SK/Core Fusion Eternal|S2}, utilisant un effet {D/BT_REMOVE_BUFF} pour retirer 2 buffs tout en appliquant {D/BT_STAT|ST_ATK} et plusieurs stacks de {D/BT_DOT_BURN}",
+          "es": "Sobresale neutralizando enemigos {E/Earth} con {SK/Core Fusion Eternal|S2}, utilizando un efecto {D/BT_REMOVE_BUFF} para quitar 2 bonos mientras aplica simultáneamente {D/BT_STAT|ST_ATK} y múltiples cargas de {D/BT_DOT_BURN}"
         },
         {
           "en": "Her Level 2 Core-Fused Passive is a massive power spike, granting her an Extra Turn after using her ultimate to immediately follow up with additional pressure",

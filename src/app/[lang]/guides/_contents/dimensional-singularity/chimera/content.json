@@ -67,12 +67,12 @@
         {
           "characters": ["Monad Eva"],
           "reason": {
-            "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL}.",
-            "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、{B/BT_REVIVAL}。",
-            "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, {B/BT_REVIVAL}.",
-            "zh": "{B/BT_CALL_BACKUP}联携攻击、AP电池与{B/BT_REVIVAL}。",
-            "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL}.",
-            "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL}."
+            "en": "{B/BT_CALL_BACKUP}, AP battery and {B/BT_REVIVAL}.",
+            "jp": "{B/BT_CALL_BACKUP}、APバッテリー、{B/BT_REVIVAL}。",
+            "kr": "{B/BT_CALL_BACKUP}, AP 배터리, {B/BT_REVIVAL}.",
+            "zh": "{B/BT_CALL_BACKUP}、AP电池与{B/BT_REVIVAL}。",
+            "fr": "{B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL}.",
+            "es": "{B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL}."
           }
         },
         {

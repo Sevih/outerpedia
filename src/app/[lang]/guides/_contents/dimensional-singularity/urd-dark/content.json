@@ -78,12 +78,12 @@
         {
           "characters": ["Monad Eva"],
           "reason": {
-            "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} once damage ramps up.",
-            "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
-            "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
-            "zh": "{B/BT_CALL_BACKUP}夹攻、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
-            "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
-            "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."
+            "en": "{B/BT_CALL_BACKUP}, AP battery and {B/BT_REVIVAL} once damage ramps up.",
+            "jp": "{B/BT_CALL_BACKUP}、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
+            "kr": "{B/BT_CALL_BACKUP}, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
+            "zh": "{B/BT_CALL_BACKUP}、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
+            "fr": "{B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
+            "es": "{B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."
           }
         }
       ]
@@ -105,12 +105,12 @@
         {
           "characters": ["Mystic Sage Ame"],
           "reason": {
-            "en": "Pick 3. Stacks {D/BT_STAT|ST_DEF} down, {B/BT_STAT|ST_ATK} up and damage bonus.",
-            "jp": "3体から選択。{D/BT_STAT|ST_DEF}減少、{B/BT_STAT|ST_ATK}増加、ダメージボーナスを蓄積する。",
-            "kr": "3명 중 선택. {D/BT_STAT|ST_DEF} 감소, {B/BT_STAT|ST_ATK} 증가, 피해 보너스를 누적합니다.",
-            "zh": "三选一。叠加{D/BT_STAT|ST_DEF}降低、{B/BT_STAT|ST_ATK}提升与伤害加成。",
-            "fr": "À choisir parmi 3. Empile {D/BT_STAT|ST_DEF} down, {B/BT_STAT|ST_ATK} up et bonus de dégâts.",
-            "es": "Elige 3. Acumula {D/BT_STAT|ST_DEF} hacia abajo, {B/BT_STAT|ST_ATK} hacia arriba y bono de daño."
+            "en": "Pick 3. Stacks {D/BT_STAT|ST_DEF}, {B/BT_STAT|ST_ATK} and damage bonus.",
+            "jp": "3体から選択。{D/BT_STAT|ST_DEF}、{B/BT_STAT|ST_ATK}、ダメージボーナスを蓄積する。",
+            "kr": "3명 중 선택. {D/BT_STAT|ST_DEF}, {B/BT_STAT|ST_ATK}, 피해 보너스를 누적합니다.",
+            "zh": "三选一。叠加{D/BT_STAT|ST_DEF}、{B/BT_STAT|ST_ATK}与伤害加成。",
+            "fr": "À choisir parmi 3. Empile {D/BT_STAT|ST_DEF}, {B/BT_STAT|ST_ATK} et bonus de dégâts.",
+            "es": "Elige 3. Acumula {D/BT_STAT|ST_DEF}, {B/BT_STAT|ST_ATK} y bono de daño."
           }
         },
         {
@@ -220,12 +220,12 @@
         {
           "characters": ["Monad Eva"],
           "reason": {
-            "en": "{B/BT_CALL_BACKUP} dual attacks, AP battery and {B/BT_REVIVAL} once damage ramps up.",
-            "jp": "{B/BT_CALL_BACKUP}による連携、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
-            "kr": "{B/BT_CALL_BACKUP} 협공, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
-            "zh": "{B/BT_CALL_BACKUP}夹攻、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
-            "fr": "Attaques doubles {B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
-            "es": "Ataques dobles de {B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."
+            "en": "{B/BT_CALL_BACKUP}, AP battery and {B/BT_REVIVAL} once damage ramps up.",
+            "jp": "{B/BT_CALL_BACKUP}、APバッテリー、ダメージが上昇してからの{B/BT_REVIVAL}。",
+            "kr": "{B/BT_CALL_BACKUP}, AP 배터리, 피해가 증가할 때의 {B/BT_REVIVAL}.",
+            "zh": "{B/BT_CALL_BACKUP}、AP电池，以及伤害递增后的{B/BT_REVIVAL}。",
+            "fr": "{B/BT_CALL_BACKUP}, batterie d'AP et {B/BT_REVIVAL} une fois que les dégâts montent.",
+            "es": "{B/BT_CALL_BACKUP}, batería de AP y {B/BT_REVIVAL} una vez que el daño se intensifica."
           }
         }
       ]

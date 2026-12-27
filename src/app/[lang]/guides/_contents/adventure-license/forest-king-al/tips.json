@@ -25,12 +25,12 @@
       "es": "Reduce en gran medida el daño recibido de enemigos {C/Striker}, pero aumenta el daño recibido de enemigos {C/Mage} y {C/Ranger}."
     },
     {
-      "en": "{E/Dark} units suffer reduced {D/BT_STAT|ST_CRITICAL_RATE_IR}.",
-      "jp": "{E/Dark}ユニットは{D/BT_STAT|ST_CRITICAL_RATE_IR}が減少します。",
-      "kr": "{E/Dark} 유닛은 {D/BT_STAT|ST_CRITICAL_RATE_IR}가 감소합니다.",
-      "zh": "{E/Dark}单位的{D/BT_STAT|ST_CRITICAL_RATE_IR}减少。",
-      "fr": "Les unités {E/Dark} subissent un {D/BT_STAT|ST_CRITICAL_RATE_IR} réduit.",
-      "es": "Las unidades {E/Dark} sufren {D/BT_STAT|ST_CRITICAL_RATE_IR} reducido."
+      "en": "{E/Dark} units suffer {D/BT_STAT|ST_CRITICAL_RATE_IR}.",
+      "jp": "{E/Dark}ユニットは{D/BT_STAT|ST_CRITICAL_RATE_IR}を受けます。",
+      "kr": "{E/Dark} 유닛은 {D/BT_STAT|ST_CRITICAL_RATE_IR}를 받습니다.",
+      "zh": "{E/Dark}单位会受到{D/BT_STAT|ST_CRITICAL_RATE_IR}。",
+      "fr": "Les unités {E/Dark} subissent {D/BT_STAT|ST_CRITICAL_RATE_IR}.",
+      "es": "Las unidades {E/Dark} sufren {D/BT_STAT|ST_CRITICAL_RATE_IR}."
     }
   ]
 }

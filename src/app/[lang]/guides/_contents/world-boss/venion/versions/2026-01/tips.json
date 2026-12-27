@@ -19,12 +19,12 @@
           "es": "Quieres que tus equipos tengan tanta Penetración como sea posible. La Defensa de Venion es alta (3500 en la fase 1 y 5000 en la fase 2)."
         },
         {
-          "en": "Having {AS/Counterattack} set on support is really helpful since they'll activate their respective bonus gain from Venion.",
-          "jp": "サポートに{AS/Counterattack}セットを付けると、ベニオンからの各ボーナスが発動するため非常に有効です。",
-          "kr": "서포터에 {AS/Counterattack} 세트를 장착하면 베니온의 각 보너스가 발동되어 매우 유용합니다.",
-          "zh": "给辅助装备{AS/Counterattack}套装非常有用，因为可以激活贝尼翁的相应奖励。",
+          "en": "Having {AS/Counterattack} on support is really helpful since they'll activate their respective bonus gain from Venion.",
+          "jp": "サポートに{AS/Counterattack}を付けると、ベニオンからの各ボーナスが発動するため非常に有効です。",
+          "kr": "서포터에 {AS/Counterattack}를 장착하면 베니온의 각 보너스가 발동되어 매우 유용합니다.",
+          "zh": "给辅助装备{AS/Counterattack}非常有用，因为可以激活贝尼翁的相应奖励。",
           "fr": "Avoir un set {AS/Counterattack} sur un support est très utile car cela déclenche leur bonus respectif sur Venion.",
-          "es": "Tener el set {AS/Counterattack} en el soporte es realmente útil ya que activarán su respectiva ganancia de bono de Venion."
+          "es": "Tener el {AS/Counterattack} en el soporte es realmente útil ya que activarán su respectiva ganancia de bono de Venion."
         },
         {
           "en": "Keep an eye on Venion's buff and swap team if needed to avoid instant death or an 80% push since it'll make you lose one turn.",

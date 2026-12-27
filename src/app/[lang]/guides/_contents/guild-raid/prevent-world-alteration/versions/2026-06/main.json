@@ -145,12 +145,12 @@
             },
             "notes": [
               {
-                "en": "{AS/Patience} or {AS/Defense} set",
-                "jp": "{AS/Patience}または{AS/Defense}セット",
-                "kr": "{AS/Patience} 또는 {AS/Defense} 세트",
-                "zh": "{AS/Patience}或{AS/Defense}套装",
+                "en": "{AS/Patience} or {AS/Defense}",
+                "jp": "{AS/Patience}または{AS/Defense}",
+                "kr": "{AS/Patience} 또는 {AS/Defense}",
+                "zh": "{AS/Patience}或{AS/Defense}",
                 "fr": "Set {AS/Patience} ou {AS/Defense}",
-                "es": "Set {AS/Patience} o {AS/Defense}"
+                "es": "{AS/Patience} o {AS/Defense}"
               },
               {
                 "en": "If using {AS/Patience}, there's still a chance you resist the burn",
@@ -161,12 +161,12 @@
                 "es": "Si usas {AS/Patience}, todavía hay una posibilidad de resistir la quemadura"
               },
               {
-                "en": "{AS/Defense} set has more consistent results but lower potential than {AS/Patience}",
-                "jp": "{AS/Defense}セットは結果が安定しますが、{AS/Patience}より伸びしろは低めです",
-                "kr": "{AS/Defense} 세트는 결과가 더 안정적이지만 {AS/Patience}보다 잠재력은 낮습니다",
-                "zh": "{AS/Defense}套装结果更稳定，但上限低于{AS/Patience}",
+                "en": "{AS/Defense} has more consistent results but lower potential than {AS/Patience}",
+                "jp": "{AS/Defense}は結果が安定しますが、{AS/Patience}より伸びしろは低めです",
+                "kr": "{AS/Defense}는 결과가 더 안정적이지만 {AS/Patience}보다 잠재력은 낮습니다",
+                "zh": "{AS/Defense}结果更稳定，但上限低于{AS/Patience}",
                 "fr": "Le set {AS/Defense} donne des résultats plus constants mais un potentiel inférieur à {AS/Patience}",
-                "es": "El set {AS/Defense} tiene resultados más consistentes pero menor potencial que {AS/Patience}"
+                "es": "El {AS/Defense} tiene resultados más consistentes pero menor potencial que {AS/Patience}"
               },
               {
                 "en": "Use {I-T/Rogue's Charm} or {I-T/Sage's Charm}",

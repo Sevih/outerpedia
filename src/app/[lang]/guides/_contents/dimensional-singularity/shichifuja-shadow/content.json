@@ -106,12 +106,12 @@
         {
           "characters": ["Tamamo-no-Mae", "Dianne", "Lyla"],
           "reason": {
-            "en": "Sustained {B/BT_CONTINU_HEAL} to ensure {P/Mero} will always have her S2 ready.",
-            "jp": "持続的な{B/BT_CONTINU_HEAL}で{P/Mero}のS2が常に発動可能な状態を維持する。",
-            "kr": "지속적인 {B/BT_CONTINU_HEAL}으로 {P/Mero}의 S2가 항상 사용 가능한 상태를 유지합니다.",
-            "zh": "持续的{B/BT_CONTINU_HEAL}以确保{P/Mero}的S2始终就绪。",
-            "fr": "{B/BT_CONTINU_HEAL} soutenu pour garantir que {P/Mero} ait toujours son S2 disponible.",
-            "es": "{B/BT_CONTINU_HEAL} sostenido para asegurar que {P/Mero} siempre tenga su S2 lista."
+            "en": "{B/BT_CONTINU_HEAL} to ensure {P/Mero} will always have her S2 ready.",
+            "jp": "{B/BT_CONTINU_HEAL}で{P/Mero}のS2が常に発動可能な状態を維持する。",
+            "kr": "{B/BT_CONTINU_HEAL}으로 {P/Mero}의 S2가 항상 사용 가능한 상태를 유지합니다.",
+            "zh": "{B/BT_CONTINU_HEAL}以确保{P/Mero}的S2始终就绪。",
+            "fr": "{B/BT_CONTINU_HEAL} pour garantir que {P/Mero} ait toujours son S2 disponible.",
+            "es": "{B/BT_CONTINU_HEAL} para asegurar que {P/Mero} siempre tenga su S2 lista."
           }
         },
         {
