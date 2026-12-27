@@ -47,6 +47,22 @@ describe('alignLines', () => {
     expect(show(list)).toEqual([['A', 'A-fr'], ['B', 'B-fr'], ['C', 'C-fr']]); // prettier-ignore
   });
 
+  it('une ligne ajoutée ou effacée du même geste qu’une retouche ne prend pas ses traductions', () => {
+    const texts = ['Kill the adds', 'Break the shield', 'Heal the team'];
+    const make = (): T[] => texts.map((en) => ({ en, fr: `${en}-fr` }));
+    const added = make();
+    alignLines(added, [texts[0], 'New tip', 'First, Break the shield', texts[2]], 'en');
+    expect(show(added)).toEqual([
+      [texts[0], `${texts[0]}-fr`],
+      ['New tip', null],
+      ['First, Break the shield', `${texts[1]}-fr`],
+      [texts[2], `${texts[2]}-fr`],
+    ]);
+    const removed = make();
+    alignLines(removed, [texts[0], 'Heal the team fast'], 'en');
+    expect(show(removed)[1]).toEqual(['Heal the team fast', `${texts[2]}-fr`]);
+  });
+
   it('un bloc remplacé d’un collage : chaque ligne connue est reprise', () => {
     const list = abc();
     alignLines(list, ['C', 'X', 'A'], 'en');
