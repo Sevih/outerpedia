@@ -101,31 +101,28 @@ export async function integrateCharacterData(
   freshSkills: Record<string, unknown>,
   releases?: CharacterReleaseFile,
 ): Promise<string[]> {
-  // 1) Donnée du perso.
+  // 1) Tout lire et calculer AVANT la première écriture : un fichier abîmé lève
+  // ici, sans héros ajouté à moitié.
   const characters = readJson(dir, 'characters.json');
   characters[char.id] = char;
-  await writeJson(dir, 'characters.json', characters);
-
-  // 2) Ses skills (référencés par id).
   const skills = pickSkills(char.skills, freshSkills, readJson(dir, 'skills.json'));
-  await writeJson(dir, 'skills.json', skills);
-
-  // 3) Slugs, dérivés du committé à jour.
-  await writeJson(
-    dir,
-    'characters-slug-to-id.json',
-    buildSlugMap(Object.values(characters) as unknown as Character[]),
-  );
+  const slugs = buildSlugMap(Object.values(characters) as unknown as Character[]);
 
   const files = ['characters.json', 'skills.json', 'characters-slug-to-id.json'];
 
-  // 4) Dates de sortie, dérivées comme les skills par le wrapper (le cœur ne
+  // 2) Le perso en DERNIER : coupé avant, il reste absent du validé, donc
+  // toujours proposé par la revue ; le relancer réécrit tout.
+  await writeJson(dir, 'skills.json', skills);
+
+  // 3) Dates de sortie, dérivées comme les skills par le wrapper (le cœur ne
   // fait qu'écrire). Absentes = appel hors admin (tests) : on n'écrit rien
   // plutôt que de produire un fichier partiel.
   if (releases) {
     await writeJson(dir, 'character-release.json', releases);
     files.push('character-release.json');
   }
+  await writeJson(dir, 'characters-slug-to-id.json', slugs);
+  await writeJson(dir, 'characters.json', characters);
 
   return files;
 }
@@ -146,15 +143,18 @@ export async function integrateCharacter(id: string): Promise<IntegrateReport> {
   const committed = readJson(GEN, 'characters.json') as unknown as Record<string, Character>;
   const releases = releasesFor({ ...committed, [char.id]: char });
 
-  // 1–4) Données (entité + skills + slugs + dates de sortie).
-  const files = await integrateCharacterData(GEN, char, freshSkills, releases);
-
-  // 5) Ses images, depuis les assets extraits du jeu.
+  // Ses images sont préparées avant d'écrire : un index illisible n'empêche plus
+  // la re-dérivation des dégâts d'un perso déjà écrit.
   const index = buildImageIndex();
   const requests = characterAssetRequests(
     char as unknown as Record<string, unknown>,
     skillIconsOf(char as unknown as Record<string, unknown>, freshSkills as never),
   );
+
+  // 1–4) Données (entité + skills + slugs + dates de sortie).
+  const files = await integrateCharacterData(GEN, char, freshSkills, releases);
+
+  // 5) Ses images, depuis les assets extraits du jeu.
   const assets = await stageAssets(requests, index);
 
   // 6) Re-dérivation damage + solver : ces artefacts lisent le roster et les
@@ -237,23 +237,24 @@ export async function integrateMonsterData(
   freshSkills: Record<string, unknown>,
   freshDungeons: () => Record<string, unknown>,
 ): Promise<string[]> {
+  // Même ordre que le perso : tout lire, puis écrire, l'entité en dernier.
   const monsters = readJsonOr(dir, 'monsters.json');
   monsters[monster.id] = monster;
-  await writeJson(dir, 'monsters.json', monsters);
-
   const skills = pickSkills(monster.skills, freshSkills, readJsonOr(dir, 'monster-skills.json'));
-  await writeJson(dir, 'monster-skills.json', skills);
 
   const files = ['monsters.json', 'monster-skills.json'];
+  let encounters: Dict | undefined;
   if (monster.spawns?.length) {
     const dungeons = freshDungeons();
-    const encounters = readJsonOr(dir, 'encounters.json');
+    encounters = readJsonOr(dir, 'encounters.json');
     for (const s of monster.spawns) {
       if (dungeons[s.dungeon]) encounters[s.dungeon] = dungeons[s.dungeon];
     }
-    await writeJson(dir, 'encounters.json', encounters);
     files.push('encounters.json');
   }
+  await writeJson(dir, 'monster-skills.json', skills);
+  if (encounters) await writeJson(dir, 'encounters.json', encounters);
+  await writeJson(dir, 'monsters.json', monsters);
 
   return files;
 }
@@ -299,9 +300,9 @@ export async function integrateMonsterMode(mode: string): Promise<IntegrateModeR
       if (enc.dungeons[s.dungeon]) encounters[s.dungeon] = enc.dungeons[s.dungeon];
     }
   }
-  await writeJson(GEN, 'monsters.json', monsters);
   await writeJson(GEN, 'monster-skills.json', skills);
   await writeJson(GEN, 'encounters.json', encounters);
+  await writeJson(GEN, 'monsters.json', monsters);
 
   await syncAfterIntegration(`mode ${mode}`);
 

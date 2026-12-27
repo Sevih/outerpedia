@@ -91,6 +91,17 @@ describe('integrateCharacterData', () => {
     expect(read('skills.json').sk_missing).toBeUndefined();
   });
 
+  it('skills.json cassé : lève sans ajouter le héros à moitié', async () => {
+    await seed();
+    const before = bytes('characters.json');
+    writeFileSync(join(dir, 'skills.json'), '{ "sk_e1": {}, }');
+    await expect(
+      integrateCharacterData(dir, char('new_hero', 'Stella', ['sk_n1']), { sk_n1: { power: 1 } }),
+    ).rejects.toThrow(/JSON invalide/);
+    expect(bytes('characters.json')).toBe(before);
+    expect(existsSync(join(dir, 'characters-slug-to-id.json'))).toBe(false);
+  });
+
   it('est idempotent : ré-intégrer produit les mêmes octets (format canonique)', async () => {
     await seed();
     const c = char('new_hero', 'Stella', ['sk_n1']);
