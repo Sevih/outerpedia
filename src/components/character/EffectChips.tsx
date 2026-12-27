@@ -348,7 +348,7 @@ export function EffectChip({
 
   const pill = (
     <span
-      className={`flex items-center gap-1 rounded-md py-0.5 pr-1.5 pl-0.5 ${bg}${dimmed ? 'opacity-40' : ''}`}
+      className={`flex items-center gap-1 rounded-md py-0.5 pr-1.5 pl-0.5 ${bg} ${dimmed ? 'opacity-40' : ''}`}
     >
       {icon && <EffectIconTile icon={icon} isDebuff={isDebuff} className="h-5 w-5" />}
       <span className="text-3xs font-semibold text-white">{label}</span>
