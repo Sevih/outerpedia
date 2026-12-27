@@ -58,10 +58,12 @@ export function SettingsModal({
       onClose={() => setShowSettings(false)}
     >
       <h3 className="mb-4 text-xl font-bold">{labels.settingsTitle}</h3>
-      <div className="border-line mb-6 flex gap-0.5 border-b pb-2 md:gap-2">
+      <div className="border-line mb-6 flex flex-wrap gap-0.5 border-b pb-2 md:gap-2">
         {(['display', 'game', 'content', 'craft', 'shop'] as SettingsTab[]).map((tab) => (
           <button
             key={tab}
+            type="button"
+            aria-pressed={settingsTab === tab}
             onClick={() => setSettingsTab(tab)}
             className={`rounded-t px-2 py-1.5 text-xs font-medium transition md:px-4 md:py-2 md:text-sm ${
               settingsTab === tab
@@ -84,6 +86,8 @@ export function SettingsModal({
             {(['tabs', 'single-page'] as const).map((mode) => (
               <button
                 key={mode}
+                type="button"
+                aria-pressed={settings.displayMode === mode}
                 onClick={() => setSettings({ ...settings, displayMode: mode })}
                 className={`flex-1 rounded px-4 py-2 transition ${
                   settings.displayMode === mode

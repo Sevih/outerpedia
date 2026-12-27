@@ -38,7 +38,7 @@ export function ActionButton({
   return (
     <button
       onClick={onClick}
-      className="group bg-surface-raised/50 hover:bg-surface-raised flex items-center justify-center gap-2 rounded-lg p-2 transition"
+      className="group bg-surface-raised/50 hover:bg-surface-raised flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg p-2 transition sm:flex-row sm:gap-2"
     >
       <img
         src={icon}
@@ -48,7 +48,7 @@ export function ActionButton({
         height={32}
         className="size-8 object-contain transition-transform group-hover:scale-110"
       />
-      <span className="text-content-muted group-hover:text-content text-sm transition-colors">
+      <span className="text-content-muted group-hover:text-content max-w-full text-center text-xs wrap-break-word transition-colors sm:text-sm">
         {label}
       </span>
     </button>
@@ -106,7 +106,9 @@ export function TabCard({
   const colors = progressColor(stats.percent);
   return (
     <button
+      type="button"
       onClick={onClick}
+      aria-pressed={isActive}
       className={`w-full rounded-lg p-4 text-left transition-all select-none ${
         isActive
           ? `bg-surface-raised border-2 ${colors.border} shadow-lg ${colors.glow}`
