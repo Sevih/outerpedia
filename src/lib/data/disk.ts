@@ -22,6 +22,22 @@ import { resolve } from 'node:path';
 
 const STAT_TTL_MS = 200;
 
+/**
+ * Le même objet sert tous les appelants : le modifier fausserait les pages suivantes
+ * sans un mot. Figé hors production, la faute lève là où elle est commise. Les JSON
+ * curés restent modifiables : l'administration les relit, les complète et les réécrit.
+ */
+function frozen<T>(data: T): T {
+  if (process.env.NODE_ENV === 'production') return data;
+  const freeze = (o: unknown): void => {
+    if (typeof o !== 'object' || o === null) return;
+    Object.freeze(o);
+    for (const v of Object.values(o)) freeze(v);
+  };
+  freeze(data);
+  return data;
+}
+
 interface Entry {
   mtimeMs: number;
   checkedAt: number;
@@ -76,7 +92,7 @@ export function loadDataJson<T>(rel: string): T {
     hit.checkedAt = now;
     return hit.data as T;
   }
-  const data = JSON.parse(readFileSync(resolve(process.cwd(), 'data', rel), 'utf8')) as T;
+  const data = frozen(JSON.parse(readFileSync(resolve(process.cwd(), 'data', rel), 'utf8')) as T);
   cache.set(rel, { mtimeMs, checkedAt: now, data });
   return data;
 }

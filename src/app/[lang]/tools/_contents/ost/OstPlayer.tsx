@@ -12,6 +12,8 @@ export interface BgmTrack {
   name_jp?: string;
   name_kr?: string;
   name_zh?: string;
+  name_fr?: string;
+  name_es?: string;
   size: number;
   duration: number;
   /** Retirée du jeu, toujours servie (rétention de catalogue, cf. `promote`). */
@@ -74,9 +76,7 @@ function formatTime(seconds: number): string {
 
 /** Nom de piste localisé (repli sur l'anglais `name` si la langue manque). */
 function trackName(track: BgmTrack, lang: Lang): string {
-  if (lang === 'en' || lang === 'fr') return track.name;
-  const key = `name_${lang}` as 'name_jp' | 'name_kr' | 'name_zh';
-  return track[key] ?? track.name;
+  return (lang !== 'en' && track[`name_${lang}`]) || track.name;
 }
 
 /**

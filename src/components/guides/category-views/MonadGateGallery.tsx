@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useHashTab } from '@/hooks/useHashTab';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { UpdatingBadge } from '@/components/guides/GuideCard';
@@ -97,8 +97,11 @@ export function Tile({ tile }: { tile: RouteTile }) {
 
 /** Section Endless : sélecteur de profondeur + tuiles de la profondeur active. */
 export function MonadEndless({ title, depths }: { title: string; depths: EndlessDepth[] }) {
-  const [active, setActive] = useState(depths[0]?.depth ?? 0);
-  const current = depths.find((d) => d.depth === active) ?? depths[0];
+  const [active, setActive] = useHashTab(
+    depths.map((d) => String(d.depth)),
+    'depth',
+  );
+  const current = depths.find((d) => String(d.depth) === active);
 
   return (
     <section>
@@ -108,9 +111,10 @@ export function MonadEndless({ title, depths }: { title: string; depths: Endless
           <button
             key={d.depth}
             type="button"
-            onClick={() => setActive(d.depth)}
+            aria-pressed={d === current}
+            onClick={() => setActive(String(d.depth))}
             className={`rounded border px-3 py-1.5 text-sm font-medium transition ${
-              d.depth === active
+              d === current
                 ? 'text-surface-base border-select bg-select'
                 : 'border-line bg-surface-overlay text-content hover:border-line-strong'
             }`}

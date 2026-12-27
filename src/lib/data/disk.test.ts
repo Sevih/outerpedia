@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadCuratedJson } from '@/lib/data/disk';
+import { loadCuratedJson, loadDataJson } from '@/lib/data/disk';
 
 // Écritures réelles dans un tmp : `process.cwd()` y est redirigé (même
 // procédé que `admin/store-fixture`, non importable ici — frontière admin/).
@@ -33,4 +33,13 @@ describe('loadCuratedJson', () => {
     writeFileSync(FILE, JSON.stringify({ a: 1, b: 2 }));
     expect(loadCuratedJson(REL, {})).toEqual({ a: 1, b: 2 });
   });
+});
+
+it('une table générée ne se modifie pas en mémoire (hors production)', () => {
+  mkdirSync(join(root, 'data/generated'), { recursive: true });
+  writeFileSync(join(root, 'data/generated/m.json'), '{"1":{"name":{"en":"Boss"}}}');
+  const first = loadDataJson<Record<string, { name: { en: string } }>>('generated/m.json')['1'];
+  expect(() => {
+    first.name.en = 'x';
+  }).toThrow(TypeError);
 });

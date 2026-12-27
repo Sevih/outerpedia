@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { useHashTab } from '@/hooks/useHashTab';
 
 /**
  * Colonnes par MODE (porté tel quel) : côte à côte en desktop, onglets en mobile.
@@ -23,20 +24,23 @@ export function ModeColumns({
 }: {
   sections: { key: string; label: string; content: ReactNode }[];
 }) {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useHashTab(
+    sections.map((s) => s.key),
+    'mode',
+  );
 
   return (
     <div className="space-y-6">
       {/* Onglets — mobile seulement */}
       <div className="flex justify-center gap-2 lg:hidden">
-        {sections.map((s, i) => (
+        {sections.map((s) => (
           <button
             type="button"
             key={s.key}
-            onClick={() => setActive(i)}
-            aria-pressed={i === active}
+            onClick={() => setActive(s.key)}
+            aria-pressed={s.key === active}
             className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-              i === active
+              s.key === active
                 ? 'border-select/50 bg-select/10 text-select-fg'
                 : 'border-line bg-surface-overlay text-content hover:bg-line'
             }`}
@@ -47,8 +51,8 @@ export function ModeColumns({
       </div>
 
       <div className="lg:grid lg:grid-cols-2 lg:gap-8">
-        {sections.map((s, i) => (
-          <section key={s.key} className={i === active ? undefined : 'hidden lg:block'}>
+        {sections.map((s) => (
+          <section key={s.key} className={s.key === active ? undefined : 'hidden lg:block'}>
             {/* Titre porté par l'onglet en mobile : masqué à l'œil, gardé pour
                 l'a11y (la section reste nommée quelle que soit la largeur). */}
             <h2 className="sr-only mb-3 lg:not-sr-only">{s.label}</h2>
