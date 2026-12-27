@@ -159,6 +159,17 @@ export function computeAsOf(rows: Row[]): { asOf: string; maxYear: number } {
   return { asOf, maxYear };
 }
 
+/**
+ * Clés de produits qui changeraient si l'on calculait à `today` au lieu de `asOf` :
+ * le jeu annonce parfois l'offre du mois suivant, et l'ancre la montrerait à la
+ * place de celle en cours. Sert d'avertissement ; la donnée reste à `asOf`,
+ * déterministe. PUR.
+ */
+export function futureOffers(rows: Row[], asOf: string, maxYear: number, today: string): Row[] {
+  if (asOf <= today) return [];
+  return rows.filter((r) => isCurrent(r, asOf, maxYear) !== isCurrent(r, today, maxYear));
+}
+
 /** Produit courant à la date d'ancrage (déterministe, sans horloge). Partagé. */
 export function isCurrent(r: Row, asOf: string, maxYear: number): boolean {
   const s = day(r.StartDate);
@@ -250,6 +261,20 @@ export function buildShopPriorities(inputs?: {
     readCuratedJson<Record<string, ShopCurated>>('data/curated/shop-priorities.json') ?? {};
 
   const { asOf, maxYear } = computeAsOf(products);
+  const listed = new Set(SHOPS.map((s) => s.buyType));
+  const early = futureOffers(
+    products.filter((r) => listed.has(r.ProductBuyType ?? '')),
+    asOf,
+    maxYear,
+    new Date().toISOString().slice(0, 10),
+  );
+  if (early.length)
+    console.warn(
+      `⚠ boutiques calculées au ${asOf}, date à venir : ${early.length} produit(s) ne sont pas ceux en vente aujourd'hui (${early
+        .slice(0, 10)
+        .map((r) => r.ID)
+        .join(', ')}). Relancer datagen:build après cette date, ou attendre avant de promouvoir.`,
+    );
 
   const shops: ShopSection[] = SHOPS.map(({ key, buyType, currencyId }) => {
     const cur = catalog[currencyId];

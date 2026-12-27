@@ -11,7 +11,13 @@
 import { describe, expect, it } from 'vitest';
 import shopData from '../../data/generated/shop-priorities.json';
 import type { Row } from '../lib/tables';
-import { computeAsOf, goodsSlug, isCurrent, type ShopPrioritiesData } from './shop-priorities';
+import {
+  computeAsOf,
+  futureOffers,
+  goodsSlug,
+  isCurrent,
+  type ShopPrioritiesData,
+} from './shop-priorities';
 
 // ─── 1. Cœurs purs (synthétique) ─────────────────────────────────────────────
 
@@ -27,7 +33,7 @@ describe('computeAsOf — ancre temporelle déterministe', () => {
   });
 
   it('ignore une année fautive AVANT le cluster (« 2000 » au patch du 22/12/2026)', () => {
-    const rows = [
+    const rows: Row[] = [
       { StartDate: '2000-12-22 0:00:00' },
       { StartDate: '2025-05-01 00:00:00' },
       { StartDate: '2026-12-22 0:00:00' },
@@ -42,6 +48,19 @@ describe('computeAsOf — ancre temporelle déterministe', () => {
 });
 
 describe('isCurrent — produit courant à l’ancre', () => {
+  it('signale les produits dont la vente change entre aujourd’hui et une ancre à venir', () => {
+    const rows: Row[] = [
+      { ID: '1', StartDate: '2026-07-01', EndDate: '2026-08-01' },
+      { ID: '2', StartDate: '2026-08-01' },
+      { ID: '3' },
+    ];
+    expect(futureOffers(rows, '2026-08-01', 2026, '2026-07-15').map((r) => r.ID)).toEqual([
+      '1',
+      '2',
+    ]);
+    expect(futureOffers(rows, '2026-08-01', 2026, '2026-08-02')).toEqual([]);
+  });
+
   const asOf = '2026-08-01';
   const maxYear = 2026;
   it('fenêtre ouverte englobant l’ancre → courant', () => {
