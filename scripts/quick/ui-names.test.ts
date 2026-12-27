@@ -18,7 +18,11 @@ import {
 } from './ui-page';
 
 describe('Noms — la page, sur le vrai markup', () => {
+  // Une mesure différée encore en attente partirait après la page du test, sans `document`.
+  const later = globalThis.setTimeout;
+  const pending: ReturnType<typeof setTimeout>[] = [];
   afterEach(() => {
+    pending.splice(0).forEach((id) => clearTimeout(id));
     vi.useRealTimers();
     vi.unstubAllGlobals();
   });
@@ -129,6 +133,11 @@ describe('Noms — la page, sur le vrai markup', () => {
     vi.stubGlobal('history', window.history);
     vi.stubGlobal('fetch', fetch);
     vi.stubGlobal('confirm', confirm);
+    vi.stubGlobal('setTimeout', (run: () => void, ms?: number) => {
+      const id = later(run, ms);
+      pending.push(id);
+      return id;
+    });
 
     const lib = (await import(/* @vite-ignore */ resolve(UI, 'lib.js'))) as {
       sections: { start: () => void; go: (path: string) => void };
