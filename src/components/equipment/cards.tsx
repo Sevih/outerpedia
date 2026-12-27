@@ -376,7 +376,7 @@ export function EECard({
               rank && (
                 <div key={label} className="flex flex-col items-center gap-0.5">
                   <img src={img.rank(rank)} alt={rank} className="h-7 w-7" width={28} height={28} />
-                  <span className="text-content-subtle text-[9px] uppercase">{label}</span>
+                  <span className="text-content-subtle text-2xs uppercase">{label}</span>
                 </div>
               ),
           )}

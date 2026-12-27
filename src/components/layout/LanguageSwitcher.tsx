@@ -189,7 +189,7 @@ export function LanguageSwitcher({
                     <FlagIcon code={c.flag} />
                     <span className="flex-1">{c.label}</span>
                     <span
-                      className={`rounded px-1.5 py-0.5 font-mono text-[9px] tracking-wider uppercase ${
+                      className={`text-2xs rounded px-1.5 py-0.5 font-mono tracking-wider uppercase ${
                         c.isOfficial ? 'bg-success/10 text-success' : 'bg-warn/10 text-warn'
                       }`}
                     >

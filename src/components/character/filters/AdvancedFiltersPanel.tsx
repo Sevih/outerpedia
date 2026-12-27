@@ -186,7 +186,7 @@ export function AdvancedFiltersPanel(props: AdvancedFiltersPanelProps) {
                     background: on ? TONE.cyan : undefined,
                     color: on ? '#0a0a0a' : undefined,
                   }}
-                  className={`rounded px-1.5 font-mono text-[9px] font-bold ${on ? '' : 'bg-surface-overlay text-content-muted'}`}
+                  className={`text-2xs rounded px-1.5 font-mono font-bold ${on ? '' : 'bg-surface-overlay text-content-muted'}`}
                 >
                   {n}
                 </span>

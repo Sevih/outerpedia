@@ -219,7 +219,7 @@ export function ActiveChip({
       {prefix && (
         <span
           style={{ color, opacity: 0.7 }}
-          className="font-mono text-[9px] tracking-wider uppercase"
+          className="text-2xs font-mono tracking-wider uppercase"
         >
           {prefix}
         </span>

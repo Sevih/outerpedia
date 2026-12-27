@@ -35,7 +35,7 @@ export function GeasPicker({
   if (!geas.length) return null;
   return (
     <fieldset className="space-y-1.5">
-      <legend className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+      <legend className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
         {title}
       </legend>
       <p className="text-content-subtle text-2xs">{note}</p>

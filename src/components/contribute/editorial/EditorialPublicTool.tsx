@@ -184,7 +184,7 @@ export function EditorialPublicTool({
                         showName={false}
                       />
                     ) : (
-                      <span className="bg-surface-overlay flex h-12 w-12 items-center justify-center rounded-lg text-[9px]">
+                      <span className="bg-surface-overlay text-2xs flex h-12 w-12 items-center justify-center rounded-lg">
                         ?
                       </span>
                     )}

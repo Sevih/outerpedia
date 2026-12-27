@@ -246,7 +246,7 @@ function StepSlider({
       </div>
       <span className="w-14 text-right text-sm">
         <FlashNum value={`+${value}`} color={color} />
-        <span className="text-content-subtle text-[9px]"> /+{hi}</span>
+        <span className="text-content-subtle text-2xs"> /+{hi}</span>
       </span>
     </div>
   );
@@ -464,7 +464,7 @@ export function EquipmentDetail({
                 >
                   <span>✦</span> {ascended ? labels.ascended : labels.ascend}
                   {!ascended && !canAscendNow && (
-                    <span className="text-content-subtle text-[9px] normal-case">
+                    <span className="text-content-subtle text-2xs normal-case">
                       · {labels.needs10}
                     </span>
                   )}

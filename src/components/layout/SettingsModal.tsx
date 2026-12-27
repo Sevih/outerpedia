@@ -329,7 +329,7 @@ export function SettingsModal({
                               />
                               <span
                                 aria-hidden
-                                className="bg-accent text-accent-fg ring-surface-raised absolute -right-1.5 -bottom-1.5 flex size-4 items-center justify-center rounded-full text-[9px] font-bold ring-2"
+                                className="bg-accent text-accent-fg ring-surface-raised text-2xs absolute -right-1.5 -bottom-1.5 flex size-4 items-center justify-center rounded-full font-bold ring-2"
                               >
                                 ✓
                               </span>

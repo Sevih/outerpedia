@@ -197,7 +197,7 @@ export function SlotTile({
       {children && onClear && (
         <button
           type="button"
-          className="border-line-subtle bg-surface-overlay text-content-subtle hover:text-danger absolute -top-1.5 -right-1.5 grid h-4.5 w-4.5 cursor-pointer place-items-center rounded-full border text-[9px] leading-none"
+          className="border-line-subtle bg-surface-overlay text-content-subtle hover:text-danger text-2xs absolute -top-1.5 -right-1.5 grid h-4.5 w-4.5 cursor-pointer place-items-center rounded-full border leading-none"
           onClick={onClear}
           title={clearTitle}
         >
@@ -337,7 +337,7 @@ export type ApplyChanceRes =
 function ApplyLabel({ stat, side }: { stat: string; side: string }) {
   return (
     <span className="block min-w-0">
-      <span className="text-content-subtle block truncate font-mono text-[9px] tracking-wide uppercase">
+      <span className="text-content-subtle text-2xs block truncate font-mono tracking-wide uppercase">
         {stat}
       </span>
       <span className="text-content-subtle/70 text-2xs block truncate">{side}</span>
@@ -376,7 +376,7 @@ export function ApplyChancePair({
 }) {
   return (
     <div className="border-line-subtle bg-surface-sunken/70 space-y-1.5 rounded-lg border p-2">
-      <span className="text-content-subtle block font-mono text-[9px] tracking-wide uppercase">
+      <span className="text-content-subtle text-2xs block font-mono tracking-wide uppercase">
         {title}
       </span>
       <div className="grid grid-cols-2 gap-2">
@@ -666,7 +666,7 @@ export function TranscendSlider({
 export function SkillTag({ offensive, labels }: { offensive: boolean; labels: DcLabels }) {
   return (
     <span
-      className={`rounded border px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wide uppercase ${
+      className={`text-2xs rounded border px-1.5 py-0.5 font-mono font-bold tracking-wide uppercase ${
         offensive
           ? 'border-danger/40 bg-danger/10 text-danger'
           : 'border-line-subtle bg-surface-sunken/60 text-content-subtle'

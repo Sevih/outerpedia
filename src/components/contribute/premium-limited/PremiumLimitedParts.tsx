@@ -142,7 +142,7 @@ function RecoTargetStars({ value, onChange }: { value: string; onChange: (v: str
               <span className={`text-base ${on ? 'text-amber-400' : 'text-content-subtle'}`}>
                 {on ? '★' : '☆'}
               </span>
-              <span className="text-content-subtle text-[9px]">{s}</span>
+              <span className="text-content-subtle text-2xs">{s}</span>
             </button>
           );
         })}

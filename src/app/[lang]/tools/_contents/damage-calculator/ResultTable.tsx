@@ -212,7 +212,7 @@ export function ResultTable({
               ).map(({ br, label }) => (
                 <div
                   key={br}
-                  className={`bg-surface-sunken/60 flex items-center justify-center gap-1.5 px-2 py-2 text-center font-mono text-[9px] tracking-wide uppercase ${
+                  className={`bg-surface-sunken/60 text-2xs flex items-center justify-center gap-1.5 px-2 py-2 text-center font-mono tracking-wide uppercase ${
                     br === 'critical' ? 'text-warn' : 'text-content-subtle'
                   }`}
                 >
@@ -429,7 +429,7 @@ export function ResultTable({
                 };
                 return (
                   <div className="bg-surface-raised/60 col-span-4 space-y-1 px-3 py-1.5">
-                    <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                    <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                       {L.report.dot}
                     </span>
                     {distinct.map((d, di) => {
@@ -579,7 +579,7 @@ export function ResultTable({
                 const ref = effectRefs['75'];
                 return (
                   <div className="bg-surface-raised/60 col-span-4 space-y-1 px-3 py-1.5">
-                    <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                    <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                       {L.report.hpLoss}
                     </span>
                     {lines.map(({ slot, h }, hi) => (
@@ -630,7 +630,7 @@ export function ResultTable({
                 const det = effectRefs['56'];
                 return (
                   <div className="bg-surface-raised/60 col-span-4 space-y-1 px-3 py-1.5">
-                    <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                    <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                       {L.report.detonation}
                     </span>
                     {lines.map(({ slot, d }, di) => {

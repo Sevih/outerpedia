@@ -1189,7 +1189,7 @@ export function DamageCalculatorBrowser({
                 en infobulle. */}
               {attacker && (
                 <div className="flex items-center gap-2" title={L.levelBreakthroughHint}>
-                  <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                  <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                     {L.target.lv}
                   </span>
                   <input
@@ -1211,7 +1211,7 @@ export function DamageCalculatorBrowser({
                 le moteur les ajoutera — binaire 27/07/2026). */}
               {attacker && (
                 <div className="flex items-center gap-2">
-                  <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                  <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                     {L.affinity}
                   </span>
                   <input
@@ -1246,7 +1246,7 @@ export function DamageCalculatorBrowser({
                     .filter((f) => f.key !== 'buff_chance' || amountStats.has('ST_BUFF_CHANCE'))
                     .map((f) => (
                       <label key={f.key} className="min-w-0 space-y-1">
-                        <span className="text-content-subtle block truncate font-mono text-[9px] tracking-wide uppercase">
+                        <span className="text-content-subtle text-2xs block truncate font-mono tracking-wide uppercase">
                           {f.label}
                         </span>
                         <span className="border-line-subtle bg-surface-sunken/70 focus-within:border-accent flex h-8 w-full min-w-0 items-center gap-1 rounded-lg border px-2">
@@ -1420,7 +1420,7 @@ export function DamageCalculatorBrowser({
                               key={i}
                               className={`flex items-start gap-1.5 ${eeOwned && active ? '' : 'opacity-60'}`}
                             >
-                              <span className="border-line-subtle text-accent mt-0.5 rounded border px-1 font-mono text-[9px] font-bold whitespace-nowrap">
+                              <span className="border-line-subtle text-accent text-2xs mt-0.5 rounded border px-1 font-mono font-bold whitespace-nowrap">
                                 {row.isAdd ? '+' : ''}
                                 {row.level >= 10 ? L.equipment.lv10 : L.equipment.lv0}
                               </span>
@@ -1579,7 +1579,7 @@ export function DamageCalculatorBrowser({
                         // finit sur les stages d'OVERGRADE (spawns du dernier
                         // stage templeté du main boss → bascule de spawnIdx).
                         <label className="block space-y-1">
-                          <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                          <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                             {target.floors ? L.target.floor : L.target.stage}
                           </span>
                           <select
@@ -1607,7 +1607,7 @@ export function DamageCalculatorBrowser({
                       ) : (
                         target.spawns.length > 1 && (
                           <label className="block space-y-1">
-                            <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                            <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                               {target.ranked
                                 ? L.target.rank
                                 : target.tiered
@@ -1631,7 +1631,7 @@ export function DamageCalculatorBrowser({
                       )}
                       {spawn?.ex && (
                         <label className="block space-y-1">
-                          <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                          <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                             {L.target.exBuff}
                           </span>
                           <select
@@ -1717,7 +1717,7 @@ export function DamageCalculatorBrowser({
                                     title={sheetNote}
                                     className={`${wellClass} min-w-0 px-2.5 py-1.5`}
                                   >
-                                    <span className="text-content-subtle block font-mono text-[9px] tracking-wide uppercase">
+                                    <span className="text-content-subtle text-2xs block font-mono tracking-wide uppercase">
                                       {f.label}
                                     </span>
                                     <span className="text-content block font-mono text-sm font-bold tabular-nums">
@@ -1746,7 +1746,7 @@ export function DamageCalculatorBrowser({
               ) : (
                 <div className="space-y-2">
                   <div className="space-y-1">
-                    <span className="text-content-subtle block font-mono text-[9px] tracking-wide uppercase">
+                    <span className="text-content-subtle text-2xs block font-mono tracking-wide uppercase">
                       {L.target.element}
                     </span>
                     <div className="flex gap-1.5">
@@ -1803,7 +1803,7 @@ export function DamageCalculatorBrowser({
                       .filter((f) => f.key !== 'res')
                       .map((f) => (
                         <label key={f.key} className="min-w-0 space-y-1">
-                          <span className="text-content-subtle block truncate font-mono text-[9px] tracking-wide uppercase">
+                          <span className="text-content-subtle text-2xs block truncate font-mono tracking-wide uppercase">
                             {f.label}
                           </span>
                           <span className="border-line-subtle bg-surface-sunken/70 focus-within:border-accent flex h-8 w-full min-w-0 items-center gap-1 rounded-lg border px-2">
@@ -1862,7 +1862,7 @@ export function DamageCalculatorBrowser({
 
             <Card
               title={L.panels.team}
-              right={<span className="text-content-subtle font-mono text-[9px]">1 + 3</span>}
+              right={<span className="text-content-subtle text-2xs font-mono">1 + 3</span>}
             >
               <div className="space-y-1.5">
                 {/* Par allié : perso + transcendance + main stat du talisman
@@ -2037,7 +2037,7 @@ export function DamageCalculatorBrowser({
             <Card
               title={L.context.title}
               right={
-                <span className="text-content-subtle font-mono text-[9px]">
+                <span className="text-content-subtle text-2xs font-mono">
                   {atkFx.length + tgtFx.length}
                 </span>
               }
@@ -2064,7 +2064,7 @@ export function DamageCalculatorBrowser({
                       ] as const
                     ).map((f) => (
                       <label key={f.label} className="min-w-0 space-y-1">
-                        <span className="text-content-subtle block truncate font-mono text-[9px] tracking-wide uppercase">
+                        <span className="text-content-subtle text-2xs block truncate font-mono tracking-wide uppercase">
                           {f.label}
                         </span>
                         <span className="border-line-subtle bg-surface-sunken/70 focus-within:border-accent flex h-8 w-full min-w-0 items-center gap-1 rounded-lg border px-2">
@@ -2120,7 +2120,7 @@ export function DamageCalculatorBrowser({
                     et voyage dans z (`cs`). Libellé = nom du jeu de la source. */}
                   {statefulPassives.length > 0 && (
                     <div className="space-y-1">
-                      <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                      <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                         {L.context.mechanics}
                       </span>
                       <p className="text-content-subtle text-2xs">{L.context.mechanicsHint}</p>
@@ -2165,7 +2165,7 @@ export function DamageCalculatorBrowser({
                                   {m.name}
                                 </span>
                                 {m.slot && (
-                                  <span className="text-content-subtle font-mono text-[9px]">
+                                  <span className="text-content-subtle text-2xs font-mono">
                                     {slotLabel(m.slot, L)}
                                   </span>
                                 )}
@@ -2197,7 +2197,7 @@ export function DamageCalculatorBrowser({
 
                   {bossMechanics.length > 0 && (
                     <div className="space-y-1">
-                      <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                      <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                         {L.context.bossMechanics}
                       </span>
                       <p className="text-content-subtle text-2xs">{L.context.mechanicsHint}</p>
@@ -2253,7 +2253,7 @@ export function DamageCalculatorBrowser({
                     (décision Sevih 15/10/2026), même déclaration z `ab`. */}
                   {stackableDynamics.length > 0 && (
                     <div className="space-y-1">
-                      <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                      <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                         {L.context.stackBuffs}
                       </span>
                       <p className="text-content-subtle text-2xs">{L.context.stackBuffsHint}</p>
@@ -2275,7 +2275,7 @@ export function DamageCalculatorBrowser({
                             >
                               {m.name}
                               {m.slot && (
-                                <span className="text-content-subtle font-mono text-[9px]">
+                                <span className="text-content-subtle text-2xs font-mono">
                                   {slotLabel(m.slot, L)}
                                 </span>
                               )}
@@ -2312,7 +2312,7 @@ export function DamageCalculatorBrowser({
                     mono-cible (décision Sevih 27/07/2026). */}
                   {offensiveSkills.some((s) => s.aoe) && (
                     <div className="space-y-1">
-                      <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                      <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                         {L.context.targetsHit}
                       </span>
                       <div className="flex gap-1">
@@ -2342,7 +2342,7 @@ export function DamageCalculatorBrowser({
                     <div className="space-y-1">
                       {counterInputs.some((c) => !('max' in c)) && (
                         <>
-                          <span className="text-content-subtle font-mono text-[9px] tracking-wide uppercase">
+                          <span className="text-content-subtle text-2xs font-mono tracking-wide uppercase">
                             {L.context.counters}
                           </span>
                           <p className="text-content-subtle text-2xs">{L.context.countersHint}</p>
@@ -2549,7 +2549,7 @@ export function DamageCalculatorBrowser({
                         ] as const
                       ).map((col) => (
                         <div key={col.title} className="min-w-0 space-y-0.5">
-                          <span className="text-content-subtle block font-mono text-[9px] tracking-wide uppercase">
+                          <span className="text-content-subtle text-2xs block font-mono tracking-wide uppercase">
                             {col.title}
                           </span>
                           {col.fields.map((f) => (

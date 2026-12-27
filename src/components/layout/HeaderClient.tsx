@@ -152,7 +152,7 @@ export function HeaderClient({
           </span>
           {!scrolled && (
             // Dès 70rem (1120 px) et non lg : entre les deux, le menu complet n'a pas la place en fr et es.
-            <span className="text-content-subtle hidden flex-col items-start gap-0.5 font-mono text-[9px] tracking-widest uppercase min-[70rem]:inline-flex">
+            <span className="text-content-subtle text-2xs hidden flex-col items-start gap-0.5 font-mono tracking-widest uppercase min-[70rem]:inline-flex">
               <span className="border-line rounded border px-1.5 py-0.5">v{appVersion}</span>
               <span
                 className="border-line rounded border px-1.5 py-0.5"
