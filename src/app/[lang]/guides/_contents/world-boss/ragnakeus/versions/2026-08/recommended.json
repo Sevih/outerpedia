@@ -131,12 +131,12 @@
         {
           "characters": ["Demiurge Vlada"],
           "reason": {
-            "en": "Starting from 4 stars, reduces priority gain efficiency by 20% (50% at 5 stars).",
-            "jp": "4★から行動ゲージ上昇効率を20%減少（5★で50%）。",
-            "kr": "4성부터 행동 게이지 증가 효율을 20% 감소 (5성에서 50%).",
-            "zh": "从4星起减少行动值增加效率20%（5星为50%）。",
-            "fr": "À partir de 4 étoiles, réduit l'efficacité du gain de priority de 20% (50% à 5 étoiles).",
-            "es": "A partir de 4 estrellas, reduce la eficiencia de ganancia de prioridad en un 20% (50% a 5 estrellas)."
+            "en": "From 5 stars, reduces priority gain efficiency by 50%.",
+            "jp": "5★から行動ゲージ上昇効率を50%減少。",
+            "kr": "5성부터 행동 게이지 증가 효율 50% 감소.",
+            "zh": "从5星开始，降低行动值增加效率50%。",
+            "fr": "À partir de 5 étoiles, réduit l'efficacité du gain de priority de 50%.",
+            "es": "A partir de 5 estrellas, reduce la eficiencia de ganancia de prioridad en un 50%."
           }
         },
         {

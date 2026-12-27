@@ -173,12 +173,12 @@
         {
           "characters": ["Demiurge Vlada"],
           "reason": {
-            "en": "Decreases the boss's Priority Gain efficiency (20% at 4★, 50% at 5★).",
-            "jp": "ボスの行動ゲージ獲得効率を減少させる（4★で20%、5★で50%）。",
-            "kr": "보스의 행동 게이지 획득 효율을 감소시킵니다(4★ 20%, 5★ 50%).",
-            "zh": "降低首领的行动值获取效率（4★时20%，5★时50%）。",
-            "fr": "Réduit l'efficacité de gain de priorité du Boss (20% à 4★, 50% à 5★).",
-            "es": "Reduce la eficiencia de Ganancia de Prioridad del jefe (20% a 4★, 50% a 5★)."
+            "en": "Decreases the boss's Priority Gain efficiency (50% from 5★).",
+            "jp": "ボスの行動ゲージ獲得効率を減少させる（5★から50%）。",
+            "kr": "보스의 행동 게이지 획득 효율을 감소시킵니다(5★부터 50%).",
+            "zh": "降低首领的行动值获取效率（5★起50%）。",
+            "fr": "Réduit l'efficacité de gain de priorité du Boss (50% à partir de 5★).",
+            "es": "Reduce la eficiencia de Ganancia de Prioridad del jefe (50% a partir de 5★)."
           }
         },
         {
