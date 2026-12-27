@@ -264,8 +264,7 @@ export interface RewardTable {
 }
 
 /**
- * Un GEAS du guild raid (`GuildRaidGeisTemplet` — phase 2 du raid, contenu
- * pas encore ouvert in-game) : contrainte ou aide activable sur la rencontre,
+ * Un GEAS du guild raid (`GuildRaidGeisTemplet` — phase 2 du raid) : contrainte ou aide activable sur la rencontre,
  * contre un ajustement de points. Glossaire `geas` (les 107 sortent, le jeu
  * n'en câble que 103), référencé par `DungeonRef.geasRewards`.
  */
@@ -331,7 +330,7 @@ export interface DungeonRef {
   /**
    * Guild raid (sub-boss) : geas OBTENUS en récompense de ce donjon
    * (`GuildRaidGradeTemplet.BossGeisReward`, 2 par grade) — réfs vers le
-   * glossaire `geas`. Contenu phase 2, pas encore ouvert in-game.
+   * glossaire `geas`. Contenu de la phase 2.
    */
   geasRewards?: string[];
   /** STORY (cf. `STORY_MODES`) : saison et épisode (AreaTemplet). */

@@ -41,7 +41,7 @@ import { readPngSize } from '../lib/png';
 import { isUnreleasedCharacterAsset } from '../lib/released';
 import { listHeroFullArt } from '../assets/hero-full-art';
 import { isArchivedVersion, parseVersion } from '../assets/wallpaper-versions';
-import { gamedata } from '../lib/paths';
+import { editorialRoot, gamedata } from '../lib/paths';
 import { isSyncthingFile } from '../../scripts/syncthing-file.mjs';
 
 /** Une entrée wallpaper : nom de fichier (sans extension) + dimensions. */
@@ -63,7 +63,7 @@ export type WallpapersData = Record<string, Wallpaper[]>;
 /** Pool wallpaper extrait du jeu (worker) — catégories Cutin/Full/Banner/Art/Emotes. */
 const GAME_POOL = gamedata('extracted/wallpapers');
 /** Pool éditorial rapatrié (Outerpedia). */
-const EDITORIAL = resolve('.editorial/wallpapers');
+const EDITORIAL = resolve(editorialRoot(), 'wallpapers');
 
 /** Le catalogue validé : dit ce qui était déjà connu, et depuis quand. */
 const PROMOTED = resolve('data/generated/wallpapers.json');

@@ -337,7 +337,7 @@ export interface Glossaries {
    */
   rankOptions?: Record<string, RankOption>;
   /**
-   * Geas du guild raid (phase 2 — contenu pas encore ouvert in-game),
+   * Geas du guild raid (phase 2),
    * référencés par `DungeonRef.geasRewards`. Optionnel comme `modes`.
    */
   geas?: Record<string, GuildRaidGeas>;

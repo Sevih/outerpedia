@@ -57,7 +57,7 @@ export function rankOptionsOf(
 }
 
 /**
- * GEAS du guild raid (phase 2, pas encore ouvert in-game) : tout le
+ * GEAS du guild raid (phase 2) : tout le
  * catalogue sort (107 — le jeu n'en câble que 103 via BossGeisReward), la
  * description du jeu est ÉMISE RÉSOLUE : les placeholders `[buff_c/v/t_
  * <id>]` (minuscules, format des skills) sont remplis avec les valeurs des

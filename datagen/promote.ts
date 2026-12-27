@@ -858,6 +858,11 @@ async function main(): Promise<void> {
   const DERIVED_INPUTS = ['characters.json', 'skills.json', 'monsters.json', 'encounters.json'];
   const touchesDerived = !only || DERIVED_INPUTS.some((f) => only.has(f));
   if (apply && result.diffs.length > 0 && touchesDerived && !process.argv.includes('--skip-sync')) {
+    if (only)
+      console.log(
+        '↻ un fichier promu nourrit le calculateur : tout damage/ est recalculé avec lui, ' +
+          "même non cité — c'est voulu, sinon les deux ne diraient pas la même chose.",
+      );
     const { syncDerived } = await import('./sync-derived');
     await syncDerived({ only });
   }

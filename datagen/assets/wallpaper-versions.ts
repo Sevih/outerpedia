@@ -31,10 +31,11 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
+import { editorialRoot } from '../lib/paths';
 import sharp from 'sharp';
 
 /** Pool éditorial des wallpapers (versions archivées + faits main Outerpedia). */
-export const EDITORIAL_WALLPAPERS = resolve('.editorial/wallpapers');
+export const EDITORIAL_WALLPAPERS = resolve(editorialRoot(), 'wallpapers');
 
 const VERSION_RE = /^(.+)@(\d+)$/;
 

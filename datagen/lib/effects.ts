@@ -26,7 +26,7 @@
  *
  * Le mapping `Type → family` est le seul savoir reverse-engineeré ici : il vit
  * dans une liste de règles ORDONNÉES (spécifique → général), lisible et testée
- * exhaustivement sur les 143 types réels. Un futur type inconnu retombe sur
+ * exhaustivement sur les types réels de la table. Un futur type inconnu retombe sur
  * `special` (jamais de drop silencieux ; le `type` brut est toujours conservé).
  */
 import { formatRowValue } from './buff';
