@@ -25,6 +25,7 @@
  * le calcul en silence. `IGNORED_TYPES` liste ce qui est écarté exprès.
  */
 import { buffRowAtLevel, expandBuffIds, isStatSheetBuff, type BuffGroup } from './buff';
+import { CHARACTER_ELEMENT_TYPE } from './enums';
 import { bool, indexBy, num, splitCsv, type Row } from './tables';
 
 export type TeamPassiveEffect =
@@ -136,7 +137,6 @@ const CONDITIONS: Record<string, TeamPassiveWhen> = {
 };
 /** Ordre du client (`CHARACTER_CLASS_TYPE`, `CHARACTER_ELEMENT_TYPE`). */
 const CLASSES = ['', 'CCT_DEFENDER', 'CCT_ATTACKER', 'CCT_RANGER', 'CCT_MAGE', 'CCT_PRIEST'];
-const ELEMENTS = ['CET_EARTH', 'CET_WATER', 'CET_FIRE', 'CET_LIGHT', 'CET_DARK'];
 
 /** L'effet d'équipe d'une ligne de buff, `undefined` si ce n'en est pas un. */
 export function teamEffectOf(b: Row): Effect | undefined {
@@ -161,7 +161,8 @@ export function teamEffectOf(b: Row): Effect | undefined {
   const condition = b.BuffConditionType || 'NONE';
   const value = num(b.BuffConditionValue);
   if (condition === 'OWNER_CLASS') out.class = CLASSES[value] || fail(`classe ${value}`);
-  else if (condition === 'OWNER_ELEMENT') out.element = ELEMENTS[value] ?? fail(`élément ${value}`);
+  else if (condition === 'OWNER_ELEMENT')
+    out.element = CHARACTER_ELEMENT_TYPE[value] ?? fail(`élément ${value}`);
   else if (condition !== 'NONE')
     out.when =
       STATES[condition]?.[value] ??

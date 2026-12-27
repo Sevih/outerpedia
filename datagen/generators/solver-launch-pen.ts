@@ -40,7 +40,8 @@
 import { conditionBuffRef } from '../../src/lib/damage/gear';
 import { CLASS_ENUM } from '../../src/lib/damage/passives';
 import type { DamageCharacter, DamageSkill } from '../damage/characters';
-import { buffRowAtLevel, type BuffGroup } from '../lib/buff';
+import { buffRowAtLevel, isGroupType, type BuffGroup } from '../lib/buff';
+import { CHARACTER_ELEMENT_TYPE } from '../lib/enums';
 import { bool, indexBy, num, splitCsv, type Row } from '../lib/tables';
 import { calculatorLabel } from './solver-boss-targets';
 
@@ -94,7 +95,6 @@ export const SLOT_OF: Record<string, LaunchSkill> = {
   SKT_BURST_3: 'B3',
 };
 const SLOTS = Object.values(SLOT_OF);
-const ELEMENTS = ['CET_EARTH', 'CET_WATER', 'CET_FIRE', 'CET_LIGHT', 'CET_DARK'];
 /** Créations qui pèsent sur le coup lancé. */
 const AT_LAUNCH = new Set(['SKILL_START', 'PASSIVE', 'PASSIVE2']);
 /** Marqueur que portent les boss de Dimensional Singularity (`Singularity_check`). */
@@ -177,14 +177,14 @@ export function gateOf(b: Row, hero: LaunchHero, effectName: (id: string) => str
     case 'TARGET_BREAK':
       return { target: { broken: true } };
     case 'TARGET_ELEMENT':
-      return { target: { element: ELEMENTS[value] } };
+      return { target: { element: CHARACTER_ELEMENT_TYPE[value] } };
     case 'TARGET_CLASS':
       return { target: { class: Object.keys(CLASS_ENUM).find((c) => CLASS_ENUM[c] === value) } };
     case 'ATTACKER_ELEMENT_WIN':
       return { target: { weak: true } };
     // Le porteur est le héros lui-même : connu d'avance.
     case 'OWNER_ELEMENT':
-      return hero.element === ELEMENTS[value] ? {} : false;
+      return hero.element === CHARACTER_ELEMENT_TYPE[value] ? {} : false;
     case 'OWNER_CLASS':
       return CLASS_ENUM[hero.class] === value ? {} : false;
     case 'OWNER_HAS_BUFF':
@@ -253,7 +253,7 @@ export function launchPenOf(
 ): LaunchPen[] {
   const b = buffRowAtLevel(t.buffs, buffId, level);
   if (!b || !AT_LAUNCH.has(b.BuffCreateType)) return [];
-  const isGroup = b.Type === 'BT_GROUP' || b.Type === 'BT_GROUP_CASTER_TOOLTIP_CHECK';
+  const isGroup = isGroupType(b.Type);
   if (isGroup) {
     const group = t.groups.get(b.Value ?? '');
     const kids = group?.kids ?? [];

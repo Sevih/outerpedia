@@ -26,7 +26,13 @@ export function slugEnum(v: string | undefined, stripSegments = 1): string {
  * d'une condition `TARGET_ELEMENT` / `OWNER_ELEMENT`). Une cellule vide vaut 0
  * (le parseur omet les zéros) : `CET_EARTH`.
  */
-const CHARACTER_ELEMENT_TYPE = ['CET_EARTH', 'CET_WATER', 'CET_FIRE', 'CET_LIGHT', 'CET_DARK'];
+export const CHARACTER_ELEMENT_TYPE = [
+  'CET_EARTH',
+  'CET_WATER',
+  'CET_FIRE',
+  'CET_LIGHT',
+  'CET_DARK',
+];
 
 /**
  * Élément (`CET_*` brut) d'une valeur entière de table. Lève hors de l'enum.

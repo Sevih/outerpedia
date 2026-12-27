@@ -112,7 +112,7 @@ import { damageBuffRows, type DamageBuffLevel } from '../damage/buffs';
 import { buildDamageTargets } from '../damage/targets';
 import { buildMonsters } from '../extractor/specs/monster';
 import { buildEffectGlossary } from '../lib/effects';
-import { slugEnum } from '../lib/enums';
+import { CHARACTER_ELEMENT_TYPE, slugEnum } from '../lib/enums';
 import { indexBy, loadTable, splitCsv } from '../lib/tables';
 import type { ChaosRiftFile } from './chaos-rift';
 import { buildEncounters, type DungeonMonster, type DungeonRef } from './encounters';
@@ -235,7 +235,6 @@ export function permanentBuffs(ids: string[], rows: Record<string, DamageBuffLev
 
 /** Rangs servis (demande du lecteur). */
 const TIERS = ['SSS', 'EX'];
-const ELEMENTS = ['CET_EARTH', 'CET_WATER', 'CET_FIRE', 'CET_LIGHT', 'CET_DARK'];
 /** `STAT_TYPE` du client comparé par un passif de boss servi. */
 const COMPARED_STATS: Record<number, string> = { 3: 'Speed', 15: 'Effectiveness' };
 /** `ST_GET_CHARACTER_EXP_RATE`, sans effet en combat : compteur caché d'Epsilon. */
@@ -349,7 +348,7 @@ const RELATIONS: Record<string, BossTargetPassive['when']> = {
 function gateOf(e: BossPassiveEntry, effectName: (id: string) => string): Gate | undefined {
   const out: Gate = {
     ...(e.targetClass !== undefined ? { class: e.targetClass } : {}),
-    ...(e.targetElement !== undefined ? { element: ELEMENTS[e.targetElement] } : {}),
+    ...(e.targetElement !== undefined ? { element: CHARACTER_ELEMENT_TYPE[e.targetElement] } : {}),
   };
   // Réservé à certains skills par son lanceur : aucun boss servi n'en porte.
   if (e.callers) return undefined;
@@ -358,7 +357,10 @@ function gateOf(e: BossPassiveEntry, effectName: (id: string) => string): Gate |
     const { element, class: cls, max } = e.perTeam;
     return {
       ...out,
-      each: { ...(element !== undefined ? { element: ELEMENTS[element] } : { class: cls }), max },
+      each: {
+        ...(element !== undefined ? { element: CHARACTER_ELEMENT_TYPE[element] } : { class: cls }),
+        max,
+      },
     };
   }
   if (e.turns !== undefined) {
@@ -413,7 +415,7 @@ function gateOf(e: BossPassiveEntry, effectName: (id: string) => string): Gate |
     const cls = classOf(value);
     return cls === undefined ? undefined : { ...out, class: cls };
   }
-  if (condition === 'OWNER_ELEMENT') return { ...out, element: ELEMENTS[value] };
+  if (condition === 'OWNER_ELEMENT') return { ...out, element: CHARACTER_ELEMENT_TYPE[value] };
   if (condition === 'OWNER_RUN_COUNTER') return label(calculatorLabel('cond.owner_run_counter'));
   if (condition === 'OWNER_HPRATE_UNDER' || condition === 'OWNER_HPRATE_OVER')
     return label(
@@ -706,7 +708,7 @@ export function buildBossTargets(
       ) {
         const cap = (row.value ?? 0).toLocaleString('en-US');
         uncounted.push({
-          element: ELEMENTS[row.conditionValue ?? 0],
+          element: CHARACTER_ELEMENT_TYPE[row.conditionValue ?? 0],
           what: { en: `this hero's damage is capped at ${cap} per turn` },
         });
         return false;
