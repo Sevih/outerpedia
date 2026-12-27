@@ -841,8 +841,7 @@ function pvAsk(delay = 0) {
 }
 
 // ------------------------------------------------------ la saisie
-/** Lit ou écrit `path` (`blocks.2.entries.0.id`) dans l'événement ouvert. */
-const getAt = (root, path) => path.split('.').reduce((o, k) => o?.[k], root);
+/** Écrit `path` (`blocks.2.entries.0.id`) dans l'événement ouvert. */
 function setAt(root, path, value) {
   const keys = path.split('.');
   const last = keys.pop();
@@ -874,10 +873,13 @@ $('ev-panel').oninput = (e) => {
   const { path, part } = el.dataset;
   if (part) {
     // Un jour ou une heure : l'ISO se recompose, l'heure de Paris suit.
-    const [day, time] = splitIso(getAt(open.e, path));
-    const iso = joinIso(part === 'day' ? el.value : day, part === 'time' ? el.value : time);
+    // Les DEUX champs se relisent à l'écran : retapé, un jour passe par le vide
+    // (« 0 » de « 06 »), l'ISO devient '' et ne porte plus l'heure affichée.
+    const when = el.closest('.ev-when');
+    const shown = (name) => when.querySelector(`[data-part="${name}"]`).value;
+    const iso = joinIso(shown('day'), shown('time'));
     setAt(open.e, path, iso);
-    el.closest('.ev-when').querySelector('[data-paris]').textContent = paris(iso);
+    when.querySelector('[data-paris]').textContent = paris(iso);
   } else setAt(open.e, path, el.value);
   const img = $('ev-panel').querySelector(`[data-img-for="${path}"]`);
   if (img)

@@ -446,6 +446,25 @@ describe('Événements — la page, sur le vrai markup', () => {
     ]);
   });
 
+  it('l’heure affichée est celle qui part : l’heure saisie avant le jour, un jour retapé qui passe par le vide', async () => {
+    const page = await events({ hash: '#events/20260324-video/phases' });
+    await page.act('[data-act="add-phase"]');
+    page.type(page.path('phases.2.until', 'time'), '18:00');
+    page.type(page.path('phases.2.until', 'day'), '2026-05-20');
+    page.type(page.field('phases.2.label'), 'Winners');
+    // Taper le « 0 » de « 06 » dans une date existante vide le champ un instant.
+    page.type(page.path('phases.1.until', 'time'), '23:59');
+    page.type(page.path('phases.1.until', 'day'), '');
+    page.type(page.path('phases.1.until', 'day'), '2026-06-30');
+    expect(page.path('phases.1.until', 'time').value).toBe('23:59');
+    await page.save();
+    expect(page.posted()[0].list[0].phases?.map((p) => p.until)).toEqual([
+      '2026-03-24T00:00:00Z',
+      '2026-06-30T23:59:00Z',
+      '2026-05-20T18:00:00Z',
+    ]);
+  });
+
   it('Blocs : un bloc ajouté a son titre, ÉDITABLE (le bug de l’admin) ; ↑ ↓ ✕, « ＋ puce » ; ce qui part', async () => {
     const page = await events({ hash: '#events/20260324-video/blocks' });
     expect(page.all('#ev-panel .ev-block .card-head .badge').map((b) => b.textContent)).toEqual([
