@@ -23,6 +23,7 @@
             "BT_DOT_2000092",
             "BT_DOT_PUNISH"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 20000,
@@ -154,6 +155,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 20000,
@@ -291,6 +293,7 @@
             "BT_DOT_2000092",
             "BT_DOT_PUNISH"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 45000,
@@ -401,6 +404,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "S": {
               "hp": 399999,
@@ -510,6 +514,7 @@
             "BT_DOT_2000092",
             "BT_DOT_PUNISH"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 70000,
@@ -620,6 +625,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "S": {
               "hp": 799999,
@@ -716,6 +722,7 @@
           "element": "CET_LIGHT",
           "enemies": 1,
           "immune": ["BT_GOLDEN_CURSE", "BT_STUN", "BT_FREEZE", "BT_STONE", "BT_SILENCE"],
+          "statImmune": ["ST_DEF"],
           "tiers": {
             "D": {
               "hp": 20000,
@@ -835,6 +842,7 @@
             "BT_COOL2_CHARGE",
             "BT_COOL3_CHARGE"
           ],
+          "statImmune": ["ST_DEF"],
           "tiers": {
             "D": {
               "hp": 20000,
@@ -945,6 +953,7 @@
           "element": "CET_LIGHT",
           "enemies": 1,
           "immune": ["BT_GOLDEN_CURSE", "BT_STUN", "BT_FREEZE", "BT_STONE", "BT_SILENCE"],
+          "statImmune": ["ST_DEF"],
           "tiers": {
             "D": {
               "hp": 45000,
@@ -1043,6 +1052,7 @@
             "BT_COOL2_CHARGE",
             "BT_COOL3_CHARGE"
           ],
+          "statImmune": ["ST_DEF"],
           "tiers": {
             "S": {
               "hp": 399999,
@@ -1125,6 +1135,7 @@
           "element": "CET_LIGHT",
           "enemies": 1,
           "immune": ["BT_GOLDEN_CURSE", "BT_STUN", "BT_FREEZE", "BT_STONE", "BT_SILENCE"],
+          "statImmune": ["ST_DEF"],
           "tiers": {
             "D": {
               "hp": 70000,
@@ -1223,6 +1234,7 @@
             "BT_COOL2_CHARGE",
             "BT_COOL3_CHARGE"
           ],
+          "statImmune": ["ST_DEF"],
           "tiers": {
             "S": {
               "hp": 799999,
@@ -1315,6 +1327,7 @@
             "BT_COOL2_CHARGE",
             "BT_COOL3_CHARGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 20000,
@@ -1405,6 +1418,7 @@
             "BT_ACTION_GAUGE",
             "BT_STUN"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 20000,
@@ -1497,6 +1511,7 @@
             "BT_COOL2_CHARGE",
             "BT_COOL3_CHARGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 45000,
@@ -1566,6 +1581,7 @@
             "BT_ACTION_GAUGE",
             "BT_STUN"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "S": {
               "hp": 399999,
@@ -1630,6 +1646,7 @@
             "BT_COOL2_CHARGE",
             "BT_COOL3_CHARGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "uncounted": [
             {
               "element": "CET_DARK",
@@ -1758,6 +1775,7 @@
             "BT_STUN",
             "BT_COOL3_CHARGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "uncounted": [
             {
               "element": "CET_DARK",
@@ -1877,6 +1895,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 20000,
@@ -1979,6 +1998,7 @@
             "BT_ACTION_GAUGE",
             "BT_DOT_CURSE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 20000,
@@ -2074,6 +2094,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 45000,
@@ -2158,6 +2179,7 @@
             "BT_COOL2_CHARGE",
             "BT_COOL3_CHARGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "S": {
               "hp": 399999,
@@ -2225,6 +2247,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 70000,
@@ -2309,6 +2332,7 @@
             "BT_COOL2_CHARGE",
             "BT_COOL3_CHARGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "S": {
               "hp": 799999,
@@ -2376,6 +2400,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "uncounted": [
             {
               "element": "CET_FIRE",
@@ -2474,6 +2499,7 @@
             "BT_REMOVE_BUFF",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "uncounted": [
             {
               "what": {
@@ -2576,6 +2602,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "uncounted": [
             {
               "element": "CET_FIRE",
@@ -2653,6 +2680,7 @@
             "BT_REMOVE_BUFF",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "uncounted": [
             {
               "what": {
@@ -2727,6 +2755,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "uncounted": [
             {
               "element": "CET_FIRE",
@@ -2804,6 +2833,7 @@
             "BT_REMOVE_BUFF",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "uncounted": [
             {
               "what": {
@@ -2897,6 +2927,7 @@
             "BT_REMOVE_BUFF",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 20000,
@@ -3010,6 +3041,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 20000,
@@ -3118,6 +3150,7 @@
             "BT_REMOVE_BUFF",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 45000,
@@ -3210,6 +3243,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "S": {
               "hp": 399999,
@@ -3290,6 +3324,7 @@
             "BT_REMOVE_BUFF",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "D": {
               "hp": 70000,
@@ -3382,6 +3417,7 @@
             "BT_SILENCE",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "S": {
               "hp": 799999,
@@ -4380,6 +4416,7 @@
           "element": "CET_LIGHT",
           "enemies": 1,
           "immune": ["BT_GOLDEN_CURSE", "BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE"],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 199686,
@@ -4479,6 +4516,7 @@
           "element": "CET_DARK",
           "enemies": 1,
           "immune": ["BT_GOLDEN_CURSE", "BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE"],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 199686,
@@ -4816,6 +4854,7 @@
           "element": "CET_LIGHT",
           "enemies": 1,
           "immune": ["BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE"],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 199686,
@@ -4907,6 +4946,7 @@
           "element": "CET_DARK",
           "enemies": 1,
           "immune": ["BT_GOLDEN_CURSE", "BT_FREEZE", "BT_STONE", "BT_STUN", "BT_SILENCE"],
+          "statImmune": ["ST_DEF", "ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 199686,
@@ -5490,6 +5530,7 @@
             "BT_DOT_2000092",
             "BT_DOT_PUNISH"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 1968886,
@@ -5591,6 +5632,7 @@
             "BT_DOT_2000092",
             "BT_DOT_PUNISH"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 1968886,
@@ -5718,6 +5760,7 @@
             "BT_DOT_2000092",
             "BT_DOT_PUNISH"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 1968886,
@@ -5818,6 +5861,7 @@
             "BT_SILENCE",
             "BT_AGGRO"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 1968886,
@@ -5927,6 +5971,7 @@
             "BT_DOT_2000092",
             "BT_DOT_PUNISH"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 1968886,
@@ -6028,6 +6073,7 @@
             "BT_DOT_2000092",
             "BT_DOT_PUNISH"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 1968886,
@@ -6129,6 +6175,7 @@
             "BT_DOT_2000092",
             "BT_DOT_PUNISH"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 1968886,
@@ -6231,6 +6278,7 @@
             "BT_SILENCE",
             "BT_AGGRO"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 1968886,
@@ -6333,6 +6381,7 @@
             "BT_SILENCE",
             "BT_AGGRO"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 1968886,
@@ -6435,6 +6484,7 @@
             "BT_SILENCE",
             "BT_AGGRO"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 1968886,
@@ -6550,6 +6600,7 @@
             "BT_DOT_CURSE",
             "BT_DOT_2000092"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "1": {
               "hp": 1968886,
@@ -7517,6 +7568,7 @@
             "BT_REMOVE_BUFF",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "SSS": {
               "hp": 300000,
@@ -7588,6 +7640,7 @@
             "BT_AGGRO",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "SSS": {
               "hp": 300000,
@@ -7667,6 +7720,7 @@
             "BT_AGGRO",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "SSS": {
               "hp": 300000,
@@ -7757,6 +7811,7 @@
             "BT_REMOVE_BUFF",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "SSS": {
               "hp": 300000,
@@ -7828,6 +7883,7 @@
             "BT_AGGRO",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "SSS": {
               "hp": 300000,
@@ -7907,6 +7963,7 @@
             "BT_AGGRO",
             "BT_ACTION_GAUGE"
           ],
+          "statImmune": ["ST_SPEED"],
           "tiers": {
             "SSS": {
               "hp": 300000,
