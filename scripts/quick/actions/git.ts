@@ -180,8 +180,8 @@ const PULL_FIRST = 'Corriger avec `git pull --rebase` puis « Pousser » de nouv
  *
  * Les images AVANT le texte : des notes de patch en attente dont les images ne
  * sont que dans le staging seraient en ligne avec des 404. Elles partent d'abord
- * (`assets:push`, incrémental), et leur envoi raté arrête le push. `assets:push`
- * envoie TOUT le neuf du staging, pas ces seules images : le journal dit quoi.
+ * (`assets:push --only`, incrémental), et leur envoi raté arrête le push. Le reste
+ * du staging attend `pnpm commit` : le journal dit ce qui est parti.
  *
  * Asynchrone et bornée (`runCommand`) : la page et les autres gestes vivent
  * pendant la minute du typecheck, et un git muet ne tient pas quick indéfiniment.
@@ -216,11 +216,9 @@ export async function pushMain(
       `attention : ${images.lost.length} image(s) de notes de patch ni sur R2 ni sur ce poste — elles manqueront en ligne.`,
     );
   if (images.here.length) {
-    j.doing(
-      `envoi du staging sur R2 : ${images.here.length} image(s) de notes de patch, et tout ce qui y attend`,
-    );
+    j.doing(`envoi sur R2 : ${images.here.length} image(s) de notes de patch`);
     const before = pushedAssets(cwd);
-    const push = await sendAssets();
+    const push = await sendAssets('images/patch-notes/');
     if (!push.ok)
       return {
         ok: false,

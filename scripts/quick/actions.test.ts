@@ -7210,7 +7210,8 @@ describe('addComics — écritures injectées', () => {
         return { made: 4, skipped: 0 };
       },
       pushEditorial: async () => void calls.chain.push('editorial'),
-      pushAssets: async () => {
+      pushAssets: async (only) => {
+        expect(only).toBe('images/4-comics/');
         calls.chain.push('assets');
         return { ok: true, error: '' };
       },
@@ -8193,7 +8194,8 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
     expect(head(bare)).toBe(before);
 
     const sent: string[] = [];
-    const out = await pushMain(undefined, work, async () => {
+    const out = await pushMain(undefined, work, async (only) => {
+      expect(only).toBe('images/patch-notes/');
       sent.push(head(bare));
       write(
         work,

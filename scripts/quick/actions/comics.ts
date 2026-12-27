@@ -5,7 +5,14 @@ import { pushEditorial } from '@datagen/assets/editorial';
 import { syncComicsSeed } from '@datagen/assets/sync-comics-seed';
 import { COMIC_LANGS, type ComicLang } from '@datagen/generators/comics';
 import { groupByStem, splitComicName } from '../ui/comics-group.mjs';
-import { EDITORIAL_COMICS, type Outcome, type Report, journal, pushAssets } from './common';
+import {
+  EDITORIAL_COMICS,
+  type Outcome,
+  type OwnFamily,
+  type Report,
+  journal,
+  pushAssets,
+} from './common';
 import { commitPaths, pushedStatePaths } from './git';
 
 // ---------------------------------------------------------------- comics -----
@@ -63,8 +70,8 @@ export interface ComicsDeps {
   collect: () => Promise<{ made: number; skipped: number }>;
   /** Sauvegarde des originaux (`editorial:push`). */
   pushEditorial: () => Promise<void>;
-  /** `assets:push` : le staging sur R2, puis la purge de l'edge. */
-  pushAssets: () => Promise<{ ok: boolean; error: string }>;
+  /** `assets:push --only` : cette famille du staging sur R2, puis la purge de l'edge. */
+  pushAssets: (only: OwnFamily) => Promise<{ ok: boolean; error: string }>;
   /** Repli committé réaligné sur le manifeste en ligne ; rend ce qu'il a fait. */
   syncSeed: () => string;
   commitPaths: (paths: string[], message: string, report?: Report) => Outcome;
@@ -94,7 +101,7 @@ const COMICS_NAMED = 3;
  * Tout est contrôlé AVANT la première écriture : une langue inconnue ou un nom
  * refusé n'écrit rien, ni ce fichier ni ceux qui le précèdent dans l'envoi.
  *
- * `assets:push` reste appelé en entier : il est incrémental (diff sha1 contre
+ * `assets:push` n'envoie que `images/4-comics/`, et reste incrémental (diff sha1 contre
  * `pushed.json`), donc seules les nouvelles clés partent réellement.
  */
 export async function addComics(
@@ -132,7 +139,7 @@ export async function addComics(
   j.done('originaux sauvegardés sur R2 (editorial:push).');
 
   j.doing('push R2 du staging, puis purge de l’edge — l’étape la plus lente');
-  const push = await deps.pushAssets();
+  const push = await deps.pushAssets('images/4-comics/');
   if (!push.ok) return { ok: false, log: [...log, `assets:push a échoué : ${push.error}`] };
   j.done('poussé sur R2 — la galerie lit le manifeste à la requête.');
 

@@ -47,11 +47,21 @@ export const EDITORIAL_COMICS = resolve('.editorial/comics');
 /** Le staging entier peut partir (des centaines de fichiers) : large, mais fini. */
 const ASSETS_TIMEOUT_MS = 15 * 60_000;
 
-/** `assets:push` : ce que le staging a de neuf sur R2, puis la purge de l'edge. */
-export async function pushAssets(): Promise<{ ok: boolean; error: string }> {
-  const r = await runCommand(process.execPath, [resolve('scripts/assets-push.mjs')], {
-    timeoutMs: ASSETS_TIMEOUT_MS,
-  });
+/** Une famille d'images que quick produit lui-même (`OWN_FAMILIES` d'`assets-push-args.mjs`). */
+export type OwnFamily = 'images/patch-notes/' | 'images/4-comics/';
+
+/**
+ * `assets:push --only` : ce que cette famille a de neuf sur R2, puis la purge de
+ * l'edge. Pas le reste du staging, qui peut être en retard sur ce poste.
+ */
+export async function pushAssets(only: OwnFamily): Promise<{ ok: boolean; error: string }> {
+  const r = await runCommand(
+    process.execPath,
+    [resolve('scripts/assets-push.mjs'), `--only=${only}`],
+    {
+      timeoutMs: ASSETS_TIMEOUT_MS,
+    },
+  );
   return { ok: r.ok, error: (r.error ?? r.stderr).trim() };
 }
 

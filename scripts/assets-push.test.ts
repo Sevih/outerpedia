@@ -187,6 +187,38 @@ describe('un poste en retard n’écrase pas les images récentes', () => {
     expect(sent()).toEqual({ resVersion: v });
   });
 
+  it.each(['images/patch-notes/', 'images/4-comics/'])(
+    '--only=%s : part même d’un staging en retard, seul, sans noter de version',
+    (family) => {
+      stage('1.11.902');
+      write(`.assets-staging/${family}a.webp`, 'a');
+      write('.assets-staging/images/~syncthing~neuve.webp.tmp', 'moitié');
+      const r = push(`--only=${family}`);
+      expect(r).toMatchObject({ status: 0, err: '' });
+      expect(r.calls).toEqual([
+        'rclone version',
+        'rclone copy',
+        `fetch https://img.outerpedia.com/${family}a.webp`,
+      ]);
+      expect(r.state).toEqual({ ...UNTOUCHED, [`${family}a.webp`]: expect.any(String) });
+      expect(sent()).toEqual({ resVersion: '1.11.903' });
+    },
+  );
+
+  it('--only= refuse une famille qui vient du jeu', () => {
+    const r = push('--only=images/characters/');
+    expect(r.status).toBe(1);
+    expect(r.calls).toEqual([]);
+  });
+
+  it('--prefix s’ajoute au diff : tout part, la version notée est la bonne', () => {
+    stage('1.11.904');
+    const r = push('--prefix=audio/');
+    expect(r.calls.at(-1)).toContain('images/neuve.webp');
+    expect(r.calls.at(-1)).toContain('images/changee.webp');
+    expect(sent()).toEqual({ resVersion: '1.11.904' });
+  });
+
   it('--allow-older : le retour en arrière voulu part', () => {
     stage('1.11.902');
     expect(push('--allow-older').status).toBe(0);
@@ -241,6 +273,7 @@ describe('parsePushArgs', () => {
       purgeOnly: false,
       dryRun: true,
       allowOlder: false,
+      only: null,
       prefixes: ['a/', 'b/'],
     });
   });

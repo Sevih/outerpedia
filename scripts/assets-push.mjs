@@ -9,6 +9,9 @@
  *                   ni état écrit. Se combine avec les autres.
  *   `--allow-older` envoie un staging en retard sur le dernier envoi (retour en
  *                   arrière voulu), ou que Syncthing n'a pas fini de recevoir.
+ *   `--only=<f>`    n'envoie que cette famille (`images/patch-notes/` ou
+ *                   `images/4-comics/`) : ce que quick vient de produire. Rien n'y
+ *                   vient du jeu, donc ni contrôle ni note de la version du staging.
  * Tout autre argument arrête le script avant de rien lire ni envoyer.
  *
  * `Content-Disposition: attachment` sur les fichiers TÉLÉCHARGEABLES
@@ -196,7 +199,11 @@ try {
   /* staging d'avant ce suivi, ou sans audio */
 }
 const { current, unknown } = withSources(hashStaging(), pushed, sources);
-if (unknown.length) {
+const ONLY = args.only;
+if (ONLY) {
+  for (const key of [...current.keys()]) if (!key.startsWith(ONLY)) current.delete(key);
+}
+if (unknown.length && !ONLY) {
   console.warn(
     `⚠ ${unknown.length} piste(s) audio de source inconnue, supposée(s) inchangée(s) : lance\n` +
       '  pnpm datagen:extract-audio puis pnpm assets:collect-audio pour les comparer.',
@@ -214,7 +221,7 @@ const stagedVersion = resVersionIn(join(STAGING, '.game-version.json'));
 const stale = receiving.length
   ? `Syncthing n'a pas fini de recevoir le staging (${receiving[0]})`
   : staleStaging(stagedVersion, resVersionIn(VERSION_FILE));
-if (stale && !PURGE_ONLY && !args.allowOlder) {
+if (stale && !PURGE_ONLY && !ONLY && !args.allowOlder) {
   console.error(
     `✗ ${stale} — rien n'a été envoyé.\n` +
       '  Attends la fin de Syncthing, lance `pnpm assets:collect`, puis recommence.\n' +
@@ -392,7 +399,8 @@ if (PURGE_ONLY) {
 const { state, pending } = nextPushedState(pushed, current, canPurge);
 mkdirSync(dirname(STATE_FILE), { recursive: true });
 writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
-if (stagedVersion)
+// `--prefix` n'y change rien : il s'AJOUTE au diff, tout le staging est parti.
+if (stagedVersion && !ONLY)
   writeFileSync(VERSION_FILE, JSON.stringify({ resVersion: stagedVersion }, null, 2) + '\n');
 
 console.log(

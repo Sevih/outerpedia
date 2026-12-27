@@ -4,7 +4,13 @@
  */
 
 export const USAGE =
-  'pnpm assets:push [--full] [--purge-only] [--prefix=<p>]… [--dry-run] [--allow-older]   (détail en tête de scripts/assets-push.mjs)\n  Options écrites sans « -- » devant : pnpm assets:push --dry-run';
+  'pnpm assets:push [--full] [--purge-only] [--prefix=<p>]… [--dry-run] [--allow-older] [--only=<famille>]   (détail en tête de scripts/assets-push.mjs)\n  Options écrites sans « -- » devant : pnpm assets:push --dry-run';
+
+/**
+ * Les familles que quick envoie seules (`--only=`). Aucune ne vient du jeu : la
+ * version du staging ne dit rien d'elles.
+ */
+export const OWN_FAMILIES = ['images/patch-notes/', 'images/4-comics/'];
 
 /**
  * Un argument inconnu est une ERREUR, jamais ignoré : le script envoie et purge
@@ -12,7 +18,7 @@ export const USAGE =
  * (`--dry-run`, qui n'existait pas, le 23/12).
  *
  * @param {readonly string[]} argv arguments, sans node ni le script
- * @returns {{ full: boolean, purgeOnly: boolean, dryRun: boolean, allowOlder: boolean, prefixes: string[] } | { error: string }}
+ * @returns {{ full: boolean, purgeOnly: boolean, dryRun: boolean, allowOlder: boolean, only: string | null, prefixes: string[] } | { error: string }}
  */
 export function parsePushArgs(argv) {
   const out = {
@@ -20,6 +26,7 @@ export function parsePushArgs(argv) {
     purgeOnly: false,
     dryRun: false,
     allowOlder: false,
+    only: /** @type {string | null} */ (null),
     prefixes: /** @type {string[]} */ ([]),
   };
   for (const arg of argv) {
@@ -27,7 +34,11 @@ export function parsePushArgs(argv) {
     else if (arg === '--purge-only') out.purgeOnly = true;
     else if (arg === '--dry-run') out.dryRun = true;
     else if (arg === '--allow-older') out.allowOlder = true;
-    else if (arg.startsWith('--prefix=')) {
+    else if (arg.startsWith('--only=')) {
+      out.only = arg.slice('--only='.length);
+      if (!OWN_FAMILIES.includes(out.only))
+        return { error: `--only= attend ${OWN_FAMILIES.join(' ou ')}` };
+    } else if (arg.startsWith('--prefix=')) {
       const prefix = arg.slice('--prefix='.length);
       if (!prefix) return { error: '--prefix= attend un préfixe, ex. --prefix=images/download/' };
       out.prefixes.push(prefix);
