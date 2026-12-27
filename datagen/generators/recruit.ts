@@ -212,7 +212,7 @@ export function bannerKindOf(type: string): RecruitBanner['kind'] | undefined {
   if (!kind && !NOT_LIMITED_TYPES.has(type))
     throw new Error(
       `recruit : genre de bannière inconnu « ${type} ». Le jeu en a ajouté un, rien n'est publié et ` +
-        'les données en ligne ne bougent pas. À faire : demander au chantier datagen de le ranger dans ' +
+        'les données en ligne ne bougent pas. À faire : demander à la coordination de le faire ranger dans ' +
         'datagen/generators/recruit.ts (BANNER_KIND si ce sont des héros limités, NOT_LIMITED_TYPES sinon).',
     );
   return kind;

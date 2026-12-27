@@ -37,8 +37,8 @@ export function issuesMessage(what: string, issues: readonly Issue[]): string | 
   return (
     `${what} : ${issues.length} valeur(s) que le site ne connaît pas encore.\n${shown.join('\n')}\n` +
     '   Le jeu a sans doute ajouté une catégorie. Les données en ligne ne bougent pas.\n' +
-    '   À faire : ne rien promouvoir ni intégrer, et envoyer ces lignes au chantier datagen, qui ajoute\n' +
-    '   la valeur dans datagen/extractor/specs/. Relancer ensuite « Patch ».'
+    '   À faire : ne rien promouvoir ni intégrer, et envoyer ces lignes à la coordination, qui fait\n' +
+    '   ajouter la valeur dans datagen/extractor/specs/. Relancer ensuite « Patch ».'
   );
 }
 
