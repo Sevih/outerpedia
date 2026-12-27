@@ -114,6 +114,24 @@ describe('useStoredState', () => {
     expect(JSON.parse(localStorage.getItem(SPEC.key)!).data).toEqual({ size: 13 });
   });
 
+  it('un nombre venu d’un autre onglet, quitté puis repris ici : il est ré-écrit', () => {
+    const spec: StoreSpec<number> = { key: 'outerpedia:test-num', version: 1, fallback: 0 };
+    let set: (n: number) => void = () => {};
+    function Probe() {
+      const [, setter] = useStoredState(spec);
+      set = (n) => act(() => setter(n));
+      return null;
+    }
+    mounted = createRoot(document.createElement('div'));
+    act(() => mounted!.render(<Probe />));
+    set(5);
+    localStorage.setItem(spec.key, JSON.stringify({ v: 1, data: 6 }));
+    act(() => void window.dispatchEvent(new StorageEvent('storage', { key: spec.key })));
+    set(7);
+    set(6);
+    expect(JSON.parse(localStorage.getItem(spec.key)!).data).toBe(6);
+  });
+
   it('suit un effacement fait dans un autre onglet (clé seule ou stockage vidé)', () => {
     const { root, renders, set } = mount(SPEC);
     mounted = root;

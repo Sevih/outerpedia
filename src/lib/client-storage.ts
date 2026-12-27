@@ -188,6 +188,8 @@ export function useStoredState<T>(
 
   const set = useCallback((next: T | ((prev: T) => T)) => {
     dirty.current = true;
+    // Un geste d'ici s'écrit toujours, même s'il redonne la valeur venue d'ailleurs.
+    external.current = null;
     setValue((prev) => (typeof next === 'function' ? (next as (prev: T) => T)(prev) : next));
   }, []);
 
