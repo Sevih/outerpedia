@@ -7205,6 +7205,7 @@ describe('addComics — écritures injectées', () => {
     const calls = { chain: [] as string[], git: [] as [string[], string][] };
     const fake: ComicsDeps = {
       dir,
+      behind: async () => null,
       collect: async () => {
         calls.chain.push('collect');
         return { made: 4, skipped: 0 };
@@ -7330,6 +7331,18 @@ describe('addComics — écritures injectées', () => {
 
     expect(readdirSync(join(dir, 'JP'))).toEqual(['evil_JP.png']);
     expect(existsSync(join(dir, '..', 'evil_JP.png'))).toBe(false);
+  });
+
+  it('poste en retard : rien n’est déposé ni envoyé', async () => {
+    const { dir, calls, fake } = deps({ behind: async () => 'la branche main a du retard' });
+    const out = await addComics([{ lang: 'EN', files: [page('a_EN.png')] }], undefined, fake);
+
+    expect(out).toMatchObject({
+      ok: false,
+      log: ['la branche main a du retard', expect.any(String)],
+    });
+    expect(readdirSync(dir)).toEqual([]);
+    expect(calls).toEqual({ chain: [], git: [] });
   });
 
   it('push R2 en échec : les originaux sont déposés, mais ni repli ni commit', async () => {
@@ -8166,6 +8179,18 @@ describe('commitPaths, pushMain, gitState — sur un dépôt jetable', () => {
     expect(gitState(work)).toEqual({ branch: 'main', ahead: 1, behind: 0 });
     expect((await pushMain(undefined, work)).ok).toBe(true);
     expect(head(bare)).toBe(head(work));
+  });
+
+  it('GitHub injoignable : rien ne part, pas même les images', async () => {
+    const { work } = repo();
+    write(work, 'data.json', '{"a":1}\n');
+    commitPaths(['data.json'], 'chore: un', undefined, work);
+    sh(work, 'remote', 'set-url', 'origin', join(work, 'absent.git'));
+    const out = await pushMain(undefined, work, async () => {
+      throw new Error('aucun envoi attendu');
+    });
+    expect(out.ok).toBe(false);
+    expect(out.log[0]).toContain('GitHub injoignable');
   });
 
   it('des notes de patch en attente : leurs images partent AVANT le push ; leur échec l’arrête', async () => {

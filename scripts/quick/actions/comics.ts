@@ -13,7 +13,7 @@ import {
   journal,
   pushAssets,
 } from './common';
-import { commitPaths, pushedStatePaths } from './git';
+import { commitPaths, pushedStatePaths, upstreamRefusal } from './git';
 
 // ---------------------------------------------------------------- comics -----
 
@@ -66,6 +66,8 @@ export function groupComics(
 export interface ComicsDeps {
   /** Le pool éditorial des BD : un dossier par langue. */
   dir: string;
+  /** Pourquoi rien ne doit partir de ce poste (en retard, GitHub muet), ou `null`. */
+  behind: () => Promise<string | null>;
   /** Conversion webp et manifeste (`assets:collect-comics`). */
   collect: () => Promise<{ made: number; skipped: number }>;
   /** Sauvegarde des originaux (`editorial:push`). */
@@ -80,6 +82,7 @@ export interface ComicsDeps {
 /** Celles de la route : le vrai pool, la vraie chaîne, le vrai `commitPaths`. */
 export const COMICS_DEPS: ComicsDeps = {
   dir: EDITORIAL_COMICS,
+  behind: () => upstreamRefusal(),
   collect: collectComics,
   pushEditorial,
   pushAssets,
@@ -120,6 +123,11 @@ export async function addComics(
     }
   }
   if (!drops.length) return { ok: false, log: ['Aucun fichier.'] };
+
+  // Avant le premier fichier : un poste en retard enverrait un manifeste sans les BD
+  // publiées par l'autre.
+  const refusal = await deps.behind();
+  if (refusal) return { ok: false, log: [refusal, '`git pull --rebase`, puis recommencer.'] };
 
   const j = journal(report);
   const log = j.lines;

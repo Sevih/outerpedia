@@ -34,6 +34,23 @@ export function gitRaw(args: string[], cwd?: string): { ok: boolean; out: string
   return { ok: r.status === 0, out: r.stdout ?? '' };
 }
 
+/**
+ * L'amont relu (`git fetch`), pourquoi rien ne doit partir d'ici : ce poste est en
+ * retard, ou GitHub n'a pas répondu et on n'en sait rien. `null` : à jour, ou une
+ * branche sans amont, qui n'a rien à comparer.
+ */
+export async function upstreamRefusal(cwd?: string): Promise<string | null> {
+  const { branch, ahead } = gitState(cwd);
+  if (ahead === null) return null;
+  const fetched = await runCommand('git', ['fetch'], { cwd, timeoutMs: FETCH_TIMEOUT_MS });
+  if (!fetched.ok)
+    return `GitHub injoignable, retard non contrôlé : rien n’est parti. ${(fetched.stderr || fetched.error || '').trim()}`.trim();
+  const { behind } = gitState(cwd);
+  return behind
+    ? `la branche ${branch} a ${commits(behind)} de retard sur l’amont : rien n’est parti`
+    : null;
+}
+
 const commits = (n: number): string => `${n} commit${n > 1 ? 's' : ''}`;
 
 /**
@@ -175,8 +192,8 @@ const PULL_FIRST = 'Corriger avec `git pull --rebase` puis « Pousser » de nouv
  *
  * Un refus ne perd rien : les commits restent locaux. Le cas courant est une
  * branche en retard — le `git pull --rebase` se fait au terminal, pas d'ici.
- * L'amont est donc relu d'abord : le retard se dit avant la minute du typecheck.
- * Injoignable, rien à comparer — c'est le push qui dira ce qui ne va pas.
+ * L'amont est donc relu d'abord : le retard se dit avant la minute du typecheck,
+ * et un GitHub injoignable arrête tout avant l'envoi des images.
  *
  * Les images AVANT le texte : des notes de patch en attente dont les images ne
  * sont que dans le staging seraient en ligne avec des 404. Elles partent d'abord
@@ -199,16 +216,14 @@ export async function pushMain(
   if (!ahead) return { ok: true, log: ['rien à pousser.'] };
 
   j.doing('git fetch');
-  await runCommand('git', ['fetch'], { cwd, timeoutMs: FETCH_TIMEOUT_MS });
-  const { behind } = gitState(cwd);
-  if (behind)
+  const refusal = await upstreamRefusal(cwd);
+  if (refusal) {
+    const late = refusal.endsWith('rien n’est parti');
     return {
       ok: false,
-      log: [
-        `la branche ${branch} a ${commits(behind)} de retard sur l’amont : rien n’est parti (${commits(ahead)} en local).`,
-        PULL_FIRST,
-      ],
+      log: late ? [`${refusal} (${commits(ahead)} en local).`, PULL_FIRST] : [refusal],
     };
+  }
 
   const images = unsentNewsImages(cwd);
   if (images.lost.length)

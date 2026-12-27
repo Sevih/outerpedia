@@ -773,8 +773,16 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
   }
 
   if (req.method === 'POST' && url.pathname === '/api/comics') {
+    // Sous le verrou de « Pousser » et du commit des données : deux envois R2 à la
+    // fois partageraient la même liste de fichiers et le même `pushed.json`.
     const { batches } = await body<{ batches: ComicBatch[] }>(req);
-    await stream(res, (report) => withGit(addComics(batches, report)));
+    const release = acquirePatchJob('envoi des BD');
+    if (!release) return json(res, { ok: false, error: busyError() }, 409);
+    try {
+      await stream(res, (report) => withGit(addComics(batches, report)));
+    } finally {
+      release();
+    }
     return;
   }
 
