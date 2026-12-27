@@ -89,12 +89,12 @@
       "es": "DPS con {B/BT_REVENGE}."
     },
     "remove-debuff-immune-and-revenge": {
-      "en": "{B/BT_REMOVE_DEBUFF}, {B/BT_IMMUNE} and {B/BT_REVENGE} will do the job.",
-      "jp": "{B/BT_REMOVE_DEBUFF}、{B/BT_IMMUNE}、{B/BT_REVENGE}で対処できます。",
-      "kr": "{B/BT_REMOVE_DEBUFF}, {B/BT_IMMUNE}, {B/BT_REVENGE}로 충분합니다.",
-      "zh": "{B/BT_REMOVE_DEBUFF}、{B/BT_IMMUNE}和{B/BT_REVENGE}就足够应对。",
-      "fr": "{B/BT_REMOVE_DEBUFF}, {B/BT_IMMUNE} et {B/BT_REVENGE} feront l'affaire.",
-      "es": "{B/BT_REMOVE_DEBUFF}, {B/BT_IMMUNE} y {B/BT_REVENGE} harán el trabajo."
+      "en": "{B/BT_IMMUNE} and {B/BT_REVENGE} will do the job: {B/BT_REMOVE_DEBUFF} only clears the {D/BT_DOT_BURN} of the Deformed Inferior Core.",
+      "jp": "{B/BT_IMMUNE}と{B/BT_REVENGE}で対処できます。{B/BT_REMOVE_DEBUFF}で消せるのは異形の劣化コアの{D/BT_DOT_BURN}だけです。",
+      "kr": "{B/BT_IMMUNE}과 {B/BT_REVENGE}로 충분합니다. {B/BT_REMOVE_DEBUFF}로는 변형된 열화 코어의 {D/BT_DOT_BURN}만 지울 수 있습니다.",
+      "zh": "{B/BT_IMMUNE}和{B/BT_REVENGE}就足够应对：{B/BT_REMOVE_DEBUFF}只能清除变形的烈火核心的{D/BT_DOT_BURN}。",
+      "fr": "{B/BT_IMMUNE} et {B/BT_REVENGE} feront l'affaire : {B/BT_REMOVE_DEBUFF} ne retire que {D/BT_DOT_BURN} du Noyau inférieur déformé.",
+      "es": "{B/BT_IMMUNE} y {B/BT_REVENGE} harán el trabajo: {B/BT_REMOVE_DEBUFF} solo elimina {D/BT_DOT_BURN} del Core Deforme Inferior."
     },
     "stat-in-her-kit": {
       "en": "{B/BT_STAT|ST_COUNTER_RATE} in her kit.",
