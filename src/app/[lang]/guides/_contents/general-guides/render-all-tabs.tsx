@@ -43,7 +43,9 @@ export async function renderAllTabsAsync(page: ReactNode): Promise<string> {
   const out: string[] = [];
   for (const node of [page, ...contents]) {
     const errors: unknown[] = [];
-    const stream = await renderToReadableStream(<>{node}</>, { onError: (e) => errors.push(e) });
+    const stream = await renderToReadableStream(<>{node}</>, {
+      onError: (e: unknown) => void errors.push(e),
+    });
     await stream.allReady;
     out.push(await new Response(stream).text());
     if (errors.length > 0) throw errors[0];
