@@ -85,6 +85,7 @@ import {
   type DcEffectRef,
   type DcSpawn,
   type Props,
+  unsignedName,
 } from './contracts';
 import { DEV_BUILD, SCENARIOS_STORE, scnKey, type SavedScenario } from './stores';
 import {
@@ -627,20 +628,22 @@ export function DamageCalculatorBrowser({
     d: Pick<(typeof stackableDynamics)[number], 'buff' | 'tooltipId'>,
   ): { ref?: DcEffectRef; what?: string; amount: string } => {
     const ref = d.tooltipId !== undefined ? effectRefs[String(d.tooltipId)] : undefined;
-    const v = d.buff.value ?? 0;
+    // Débuff de la cible : stat de monstre, en ‰ pour ses réductions de dégâts,
+    // dites du côté de ce qu'elle subit (même sens que les passifs de boss).
+    const reduces = d.buff.type === 'BT_DMG_REDUCE' || d.buff.stat === 'ST_DMG_REDUCE_RATE';
+    const v = (d.buff.value ?? 0) * (reduces ? -1 : 1);
     const slug = d.buff.stat !== undefined ? sheetSlugOfStat(d.buff.stat) : undefined;
     const field = slug !== undefined ? statFields.find((f) => f.key === slug) : undefined;
-    // Débuff de la cible : stat de monstre, en ‰ pour ses réductions de dégâts.
-    const reduces = d.buff.type === 'BT_DMG_REDUCE' || d.buff.stat === 'ST_DMG_REDUCE_RATE';
     const pct = reduces || d.buff.applyingType === 'OAT_RATE' || field?.percent === true;
     const amount = `${v >= 0 ? '+' : ''}${pct ? `${v / 10}%` : v}`;
     // Ressource propre (Light of the Deep Sea…) : un nombre de stacks, sans montant.
     if (d.buff.type === RESOURCE_TYPE) return { ...(ref ? { ref } : {}), amount: '' };
     if (ref) return { ref, amount };
-    if (reduces)
-      return { what: targetStatFields.find((f) => f.key === 'dmgRed')?.label ?? '', amount };
+    if (reduces) return { what: L.context.dmgTaken, amount };
     const what =
-      field?.label ?? d.buff.stat ?? (d.buff.type === 'BT_DMG' ? L.context.dmgWord : undefined);
+      (field && unsignedName(field.label)) ??
+      d.buff.stat ??
+      (d.buff.type === 'BT_DMG' ? L.context.dmgWord : undefined);
     return { ...(what !== undefined ? { what } : {}), amount };
   };
 

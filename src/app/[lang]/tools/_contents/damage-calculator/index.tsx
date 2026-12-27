@@ -761,6 +761,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       stackBuffsHint: t(k('context.stack_buffs_hint')),
       bossMechanics: t(k('target.boss_mechanics')),
       dmgWord: t(k('context.dmg_word')),
+      dmgTaken: t(k('context.dmg_taken')),
       classNames,
       stackMax: t(k('context.stack_max')),
       ownBuffs: t(k('context.own_buffs')),

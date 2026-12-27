@@ -32,6 +32,28 @@ describe('passifs de boss : étiquettes lisibles', () => {
   );
 });
 
+describe('réductions de dégâts : dites par ce que la cible subit', () => {
+  it.each([
+    ['en', 'damage taken +100%'],
+    ['fr', 'dégâts subis +100%'],
+    ['jp', '受けるダメージ +100%'],
+    ['kr', '받는 피해 +100%'],
+    ['zh', '受到的伤害 +100%'],
+    ['es', 'daño recibido +100%'],
+  ] as const)(
+    '%s : Meteos contre une Barrière, aucun double signe ailleurs',
+    async (lang, expected) => {
+      const { targets } = await buildTargetTables(lang);
+      const passives = targets.flatMap((t) => t.passives ?? []);
+      const barrier = passives.filter((p) => p.buffId === 'Singularity_Passive_Mete_A_1');
+      expect(new Set(barrier.map((p) => p.label))).toEqual(new Set([expected]));
+      // « Dégâts reçus - +50% », « - -100% » : un signe déjà dans le nom.
+      expect(passives.map((p) => p.label).filter((s) => /[-+]\s*[-+]/.test(s))).toEqual([]);
+    },
+    60_000,
+  );
+});
+
 describe('geas de Guild Raid', () => {
   it.each(['en', 'jp'] as const)(
     '%s : textes lisibles, cinq saisons, boss principal seulement',

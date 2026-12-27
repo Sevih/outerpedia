@@ -56,6 +56,7 @@ import {
   type DcSpawn,
   type DcTarget,
   type DcTargetTables,
+  unsignedName,
 } from './contracts';
 import {
   GLOSS,
@@ -194,6 +195,9 @@ export async function buildTargetTables(lang: Lang): Promise<DcTargetTables> {
   const passiveLabel = (b: ActiveBuff): string => {
     const v = b.value ?? 0;
     const pct = (x: number) => `${x > 0 ? '+' : ''}${x / 10}%`;
+    // Une RÉDUCTION se dit du côté de ce que la cible subit, signe inversé, comme
+    // les textes du jeu (« Received Final Damage -30% ») : −1000 ‰ = « +100% ».
+    const taken = (key: string, x = v): string => `${t(k(`context.${key}`))} ${pct(-x)}`;
     const effect = (id: string): string | undefined => {
       const name = GLOSS.effects[id]?.name;
       return name && (lRec(name, lang) || name.en);
@@ -202,19 +206,18 @@ export async function buildTargetTables(lang: Lang): Promise<DcTargetTables> {
       t(`guides.boss_display.rank_option_${key}` as Parameters<typeof t>[0]);
     if (b.type === 'BT_STAT' && b.stat) {
       // Réductions de dégâts du boss : stats en ‰, sans équivalent de fiche.
-      if (b.stat === 'ST_DMG_REDUCE_RATE') return `${statName('dmg_reduce', lang)} ${pct(v)}`;
-      if (b.stat === 'ST_E_CRI_DMG_REDUCE')
-        return `${statName('enemy_critical_dmg_reduce', lang)} ${pct(v)}`;
+      if (b.stat === 'ST_DMG_REDUCE_RATE') return taken('dmg_taken');
+      if (b.stat === 'ST_E_CRI_DMG_REDUCE') return taken('crit_dmg_taken');
       const slug = sheetSlugOfStat(b.stat);
       const label = slug
-        ? statName(slug, lang)
+        ? unsignedName(statName(slug, lang))
         : b.stat === 'ST_BUFF_RESIST'
           ? statName('buff_resist', lang)
           : b.stat;
       const percent = SHEET_FIELDS.find((f) => f.slug === slug)?.percent === true;
       return `${label} ${b.applyingType === 'OAT_RATE' || percent ? pct(v) : `${v > 0 ? '+' : ''}${v}`}`;
     }
-    if (b.type === 'BT_DMG_REDUCE') return `${statName('dmg_reduce', lang)} ${pct(v)}`;
+    if (b.type === 'BT_DMG_REDUCE') return taken('dmg_taken');
     // Renfort ENHANCE (§ 14.1) : le nom de l'effet du glossaire (« Buff
     // Enhancement » 1092, « Debuff Enhancement » 1094), l'enum brut en repli.
     const enhanceEffect =
@@ -225,12 +228,12 @@ export async function buildTargetTables(lang: Lang): Promise<DcTargetTables> {
           : '';
     const enhanceName = enhanceEffect ? effect(enhanceEffect) : undefined;
     if (enhanceName) return `${enhanceName} ${pct(v)}`;
-    if (b.type === 'BT_DMG_REDUCE_FINAL') return `${option('final_dmg_reduce')} ${pct(v)}`;
+    if (b.type === 'BT_DMG_REDUCE_FINAL') return taken('final_dmg_taken');
     // Jauge : réduite d'un taux, ou intouchable (§ 11).
-    if (b.type === 'BT_WG_DMG_REDUCE') return `${option('wg_dmg_reduce')} ${pct(v)}`;
+    if (b.type === 'BT_WG_DMG_REDUCE') return taken('wg_dmg_taken');
     if (b.type === 'BT_WG_DMG') return `${t(k('context.wg_dmg'))} ${pct(v)}`;
     if (b.type === 'BT_DMG_ELEMENT_SUPERIORITY') return t(k('context.element_advantage'));
-    if (b.type === 'BT_WG_INVINCIBLE') return `${option('wg_dmg_reduce')} 100%`;
+    if (b.type === 'BT_WG_INVINCIBLE') return taken('wg_dmg_taken', 1000);
     if (b.type === 'BT_INVINCIBLE') return effect('27') ?? b.type;
     if (b.type === 'BT_STEALTHED') return effect('98') ?? b.type;
     // Dégâts infligés, au besoin par buff ou débuff porté (§ 9.1).

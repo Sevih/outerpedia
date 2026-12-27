@@ -500,6 +500,7 @@ export interface DcLabels {
     bossMechanics: string;
     /** « dégâts » — famille BT_DMG (§ 9.1) sans stat ni tooltip. */
     dmgWord: string;
+    dmgTaken: string;
     /** Noms de CLASSES localisés par enum `CCT_*` (cibles `MY_TEAM_<CLASSE>`
      *  des procs — « Striker dégâts infligés +20 % »). */
     classNames: Record<string, string>;
@@ -659,6 +660,10 @@ export interface ChaosPick {
   /** Bonus +15 de l'arme, puis de l'accessoire ('' = aucun). */
   ascension: string[];
 }
+/** Nom de stat sans le signe que le jeu lui colle en fr et es (« Dégâts + »,
+ *  « Daño + ») : le montant signé qui suit le porte déjà. */
+export const unsignedName = (name: string): string => name.replace(/\s*[-+]\s*$/, '');
+
 export const EMPTY_CHAOS: ChaosPick = {
   gift: { win: 0, break: 0 },
   module: null,
