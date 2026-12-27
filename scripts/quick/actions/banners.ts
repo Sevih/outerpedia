@@ -14,6 +14,7 @@ import {
   journal,
 } from './common';
 import { commitPaths } from './git';
+import { remoteCopy, type RemoteCopy } from './runtime-guard';
 
 // -------------------------------------------------------------- bannières ----
 
@@ -167,12 +168,20 @@ function locateBannerError(error: string): BannerIssue {
 export interface BannersDeps {
   loadBanners: () => Banner[];
   saveBanners: (list: Banner[]) => Promise<string[]>;
-  publishBanners: () => Promise<RuntimePublishResult>;
+  /** La copie R2 avant d'écrire : connue de ce poste, ou publiée par l'autre (`remoteCopy`). */
+  remote: () => Promise<RemoteCopy>;
+  publishBanners: (etag: string) => Promise<RuntimePublishResult>;
   commitPaths: (paths: string[], message: string, report?: Report) => Outcome;
 }
 
 /** Celles de la route : le store et la publication de l'admin, le vrai `commitPaths`. */
-export const BANNERS_DEPS: BannersDeps = { loadBanners, saveBanners, publishBanners, commitPaths };
+export const BANNERS_DEPS: BannersDeps = {
+  loadBanners,
+  saveBanners,
+  remote: () => remoteCopy(BANNER_PATH),
+  publishBanners,
+  commitPaths,
+};
 
 /** Au-delà, le message de commit compte les bannières au lieu de les nommer. */
 const BANNERS_NAMED = 3;
@@ -195,6 +204,8 @@ function bannerCommitMessage(changed: string[]): string {
  * `was` — la liste telle que la page l'avait chargée — doit être ce que le
  * disque porte encore : sinon `stale`, et rien n'est écrit. Sans cette garde, la
  * liste d'une page ouverte avant une fusion effaçait ce que la fusion apportait.
+ * De même si R2 porte une liste inconnue de ce poste (`remote`) : l'autre PC l'a
+ * publiée, la nôtre l'effacerait du site.
  *
  * Une erreur de validation n'écrit, ne publie ni ne committe RIEN : `issues`
  * les situe pour la page, le journal les dit.
@@ -219,7 +230,12 @@ export async function saveBannerList(
     stale,
   });
   if (!Array.isArray(list)) return refuse(['Liste de bannières attendue.']);
-  if (canonJson(was) !== canonJson(deps.loadBanners())) return refuse([STALE_LIST], [], true);
+  const moved = (): boolean => canonJson(was) !== canonJson(deps.loadBanners());
+  if (moved()) return refuse([STALE_LIST], [], true);
+  const remote = await deps.remote();
+  if ('foreign' in remote) return refuse([remote.foreign], [], true);
+  // Le temps de lire R2, un autre onglet a pu enregistrer.
+  if (moved()) return refuse([STALE_LIST], [], true);
   // Les quatre champs du fichier, et eux seuls : la page porte aussi ses clés.
   const banners = list.map((b): Banner => ({
     id: String(b?.id ?? ''),
@@ -240,7 +256,10 @@ export async function saveBannerList(
   j.done(`${n} bannière${n > 1 ? 's écrites' : ' écrite'} dans ${BANNER_PATH}.`);
 
   j.doing('publication sur R2, puis purge de l’edge');
-  const pub = await deps.publishBanners();
+  const pub: RuntimePublishResult =
+    'unread' in remote
+      ? { ok: false, purged: false, error: remote.unread }
+      : await deps.publishBanners(remote.etag);
   j.done(
     pub.ok
       ? `publié sur R2${pub.purged ? ' + edge purgé' : ` (${pub.error ?? 'edge non purgé'})`} — en ligne en ≤ 10 min.`

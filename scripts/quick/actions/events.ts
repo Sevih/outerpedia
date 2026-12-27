@@ -16,8 +16,16 @@ import {
   type EventEntry,
 } from '@/lib/data/events';
 import { DEFAULT_LANG, LANGS } from '@/lib/i18n/config';
-import { DEV_SITE_BASE_DEFAULT, type Outcome, type Report, canonJson, journal } from './common';
+import {
+  DEV_SITE_BASE_DEFAULT,
+  type Outcome,
+  type Report,
+  STALE_LIST,
+  canonJson,
+  journal,
+} from './common';
 import { commitPaths } from './git';
+import { remoteCopy, type RemoteCopy } from './runtime-guard';
 
 // ------------------------------------------------------------- événements ----
 
@@ -30,7 +38,9 @@ export interface EventsDeps {
   /** La validation de l'admin, pure : les refus, situables par `locateEventError`. */
   validateEvents: (list: EventEntry[]) => string[];
   saveEvents: (list: EventEntry[]) => Promise<string[]>;
-  publishEvents: () => Promise<RuntimePublishResult>;
+  /** La copie R2 avant d'écrire : connue de ce poste, ou publiée par l'autre (`remoteCopy`). */
+  remote: () => Promise<RemoteCopy>;
+  publishEvents: (etag: string) => Promise<RuntimePublishResult>;
   commitPaths: (paths: string[], message: string, report?: Report) => Outcome;
   /** L'instant du serveur (ms) : le statut se calcule ici, pas à l'horloge du navigateur. */
   now: () => number;
@@ -41,6 +51,7 @@ export const EVENTS_DEPS: EventsDeps = {
   loadEvents: loadEventsForAdmin,
   validateEvents,
   saveEvents,
+  remote: () => remoteCopy(EVENTS_PATH),
   publishEvents,
   commitPaths,
   now: Date.now,
@@ -146,14 +157,8 @@ export async function saveEventList(
   if (!Array.isArray(list)) return refuse(['Liste d’événements attendue.']);
 
   const disk = deps.loadEvents();
-  if (canonJson(was) !== canonJson(disk))
-    return refuse(
-      [
-        'REFUSÉ — le disque a changé depuis le chargement : rien n’est écrit, la saisie reste à la page.',
-      ],
-      [],
-      true,
-    );
+  const moved = (): boolean => canonJson(was) !== canonJson(deps.loadEvents());
+  if (moved()) return refuse([STALE_LIST], [], true);
 
   const events = list.map(cleanEvent);
   const errors = deps.validateEvents(events);
@@ -162,6 +167,11 @@ export async function saveEventList(
       errors.map((e) => `REFUSÉ — ${e}`),
       errors.map(locateEventError),
     );
+  // L'autre PC a publié une liste que ce poste n'a pas : la nôtre l'effacerait du site.
+  const remote = await deps.remote();
+  if ('foreign' in remote) return refuse([remote.foreign], [], true);
+  // Le temps de lire R2, un autre onglet a pu enregistrer.
+  if (moved()) return refuse([STALE_LIST], [], true);
   // Le store revalide avant d'écrire : un refus ici serait une divergence entre
   // les deux, à dire plutôt qu'à taire.
   const more = await deps.saveEvents(events);
@@ -176,7 +186,10 @@ export async function saveEventList(
   j.done(`${n} événement${n > 1 ? 's écrits' : ' écrit'} dans ${EVENTS_PATH}.`);
 
   j.doing('publication sur R2, puis purge de l’edge');
-  const pub = await deps.publishEvents();
+  const pub: RuntimePublishResult =
+    'unread' in remote
+      ? { ok: false, purged: false, error: remote.unread }
+      : await deps.publishEvents(remote.etag);
   j.done(
     pub.ok
       ? `publié sur R2${pub.purged ? ' + edge purgé' : ` (${pub.error ?? 'edge non purgé'})`} — en ligne en ≤ 10 min, sans déploiement.`

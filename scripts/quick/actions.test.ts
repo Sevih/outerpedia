@@ -335,6 +335,7 @@ import {
   type TranslateDeps,
   type UsageSource,
 } from './actions';
+import type { RemoteCopy } from './actions/runtime-guard';
 import { composeSetCombos, splitSetCombos } from './ui/gear-sets.mjs';
 import {
   effectTile,
@@ -4590,7 +4591,11 @@ describe('saveBannerList — écritures injectées', () => {
    * le contrat du store — la VRAIE validation, et rien d'écrit si elle refuse.
    */
   function deps(
-    over: { publish?: Awaited<ReturnType<BannersDeps['publishBanners']>>; git?: Outcome } = {},
+    over: {
+      remote?: RemoteCopy;
+      publish?: Awaited<ReturnType<BannersDeps['publishBanners']>>;
+      git?: Outcome;
+    } = {},
   ) {
     const calls = {
       order: [] as string[],
@@ -4606,7 +4611,9 @@ describe('saveBannerList — écritures injectées', () => {
         calls.written.push(list);
         return [];
       },
-      publishBanners: async () => {
+      remote: async () => over.remote ?? { etag: 'v1' },
+      publishBanners: async (etag) => {
+        expect(etag).toBe('v1');
         calls.order.push('R2');
         return over.publish ?? { ok: true, purged: true };
       },
@@ -4714,6 +4721,22 @@ describe('saveBannerList — écritures injectées', () => {
     expect(same).toMatchObject({ ok: true, written: true, stale: false });
   });
 
+  it('R2 porte une version de l’autre PC : `stale`, rien d’écrit, ni publié, ni committé', async () => {
+    const { calls, fake } = deps({ remote: { foreign: 'REFUSÉ — l’autre PC' } });
+    const out = await saveBannerList([RIN, TITIA], DISK, ['Titia'], fake);
+    expect(out).toMatchObject({ ok: false, written: false, stale: true, issues: [] });
+    expect(out.log).toEqual(['REFUSÉ — l’autre PC']);
+    expect(calls.order).toEqual([]);
+  });
+
+  it('R2 illisible : écrit et committé ici, rien de publié à l’aveugle', async () => {
+    const { calls, fake } = deps({ remote: { unread: 'R2 illisible : HTTP 500' } });
+    const out = await saveBannerList([RIN, TITIA], DISK, ['Titia'], fake);
+    expect(calls.order).toEqual(['fichier', 'commit']);
+    expect(out).toMatchObject({ ok: false, written: true, stale: false });
+    expect(out.log[1]).toBe('R2 NON PUBLIÉ : R2 illisible : HTTP 500');
+  });
+
   it('une liste qui n’en est pas une : refusée avant le store', async () => {
     const { calls, fake } = deps();
     const out = await saveBannerList(undefined as unknown as Banner[], DISK, [], fake);
@@ -4778,6 +4801,7 @@ describe('eventsState — le fichier, les statuts à l’instant du serveur, les
     loadEvents: () => events,
     validateEvents,
     saveEvents: async () => [],
+    remote: async () => ({ etag: 'v1' }),
     publishEvents: async () => ({ ok: true, purged: true }),
     commitPaths: () => ({ ok: true, log: [] }),
     now: () => now,
@@ -4860,6 +4884,7 @@ describe('saveEventList — écritures injectées', () => {
   function deps(
     over: {
       disk?: EventEntry[];
+      remote?: RemoteCopy;
       publish?: Awaited<ReturnType<EventsDeps['publishEvents']>>;
       git?: Outcome;
     } = {},
@@ -4877,7 +4902,9 @@ describe('saveEventList — écritures injectées', () => {
         calls.written.push(list);
         return [];
       },
-      publishEvents: async () => {
+      remote: async () => over.remote ?? { etag: 'v1' },
+      publishEvents: async (etag) => {
+        expect(etag).toBe('v1');
         calls.order.push('R2');
         return over.publish ?? { ok: true, purged: true };
       },
@@ -5020,6 +5047,22 @@ describe('saveEventList — écritures injectées', () => {
         message: 'Événement 3 (20260324-video), bloc 2 (cta) : URL http(s) requise.',
       },
     ]);
+  });
+
+  it('R2 porte une version de l’autre PC : `stale`, rien d’écrit, ni publié, ni committé', async () => {
+    const { calls, fake } = deps({ remote: { foreign: 'REFUSÉ — l’autre PC' } });
+    const out = await saveEventList([VIDEO], DISK, fake);
+    expect(out).toMatchObject({ ok: false, written: false, stale: true, issues: [] });
+    expect(out.log).toEqual(['REFUSÉ — l’autre PC']);
+    expect(calls.order).toEqual([]);
+  });
+
+  it('R2 illisible : écrit et committé ici, rien de publié à l’aveugle', async () => {
+    const { calls, fake } = deps({ remote: { unread: 'R2 illisible : HTTP 500' } });
+    const out = await saveEventList([VIDEO], DISK, fake);
+    expect(calls.order).toEqual(['fichier', 'commit']);
+    expect(out).toMatchObject({ ok: false, written: true, stale: false });
+    expect(out.log[1]).toBe('R2 NON PUBLIÉ : R2 illisible : HTTP 500');
   });
 
   it('une liste qui n’en est pas une : refusée avant tout', async () => {
