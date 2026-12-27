@@ -74,7 +74,7 @@ const segments = (v) =>
  * On compare la version du jeu du staging (posée par `assets:collect`) à celle du
  * dernier envoi, PAS les empreintes : une image reprend souvent une ancienne
  * empreinte sans que rien ne soit en retard (288 au patch du 22/12). Deux stagings
- * de la même version ne se départagent donc pas ici.
+ * de la même version se départagent par `revertedKeys`.
  *
  * @param {unknown} staged version du staging
  * @param {unknown} last version du dernier envoi ; illisible : rien à comparer
@@ -90,4 +90,19 @@ export function staleStaging(staged, last) {
     if (d) return d < 0 ? `staging en ${staged}, plus ancien que le dernier envoi (${last})` : null;
   }
   return null;
+}
+
+/**
+ * À version du jeu ÉGALE, les images modifiées dont l'empreinte est celle d'un envoi
+ * PASSÉ : un staging qui n'a pas encore reçu les images corrigées ailleurs, ou dont
+ * Syncthing a livré la version avant les images. Une nouvelle version du jeu, elle,
+ * reprend couramment d'anciennes images : cette question ne s'y pose pas.
+ *
+ * @param {string[]} changed clés modifiées par rapport à l'état
+ * @param {Map<string, string>} current staging, clé → empreinte
+ * @param {Record<string, string>[]} history états passés de `pushed.json`
+ * @returns {string[]}
+ */
+export function revertedKeys(changed, current, history) {
+  return changed.filter((key) => history.some((past) => past[key] === current.get(key)));
 }

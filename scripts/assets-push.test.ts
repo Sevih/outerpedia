@@ -5,6 +5,7 @@
  * qui serait sorti est noté.
  */
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -20,7 +21,12 @@ import cp from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { syncBuiltinESMExports } from 'node:module';
 const note = (line) => appendFileSync(process.env.WITNESS_LOG, line + '\\n');
-cp.spawnSync = (cmd, args) => { note(cmd + ' ' + args[0]); return { status: 0 }; };
+const past = process.env.WITNESS_PAST;
+cp.spawnSync = (cmd, args) => {
+  if (cmd === 'git') return { status: 0, stdout: !past ? '' : args[0] === 'log' ? 'abc' : past };
+  note(cmd + ' ' + args[0]);
+  return { status: 0 };
+};
 syncBuiltinESMExports();
 globalThis.fetch = async (url, init) => {
   note('fetch ' + JSON.parse(init.body).files.join(' '));
@@ -217,6 +223,47 @@ describe('un poste en retard n’écrase pas les images récentes', () => {
     expect(r.calls.at(-1)).toContain('images/neuve.webp');
     expect(r.calls.at(-1)).toContain('images/changee.webp');
     expect(sent()).toEqual({ resVersion: '1.11.904' });
+  });
+
+  it('même version, image revenue à un envoi passé : rien ne part, sauf --allow-older', () => {
+    stage('1.11.903');
+    const old = createHash('sha1').update('après').digest('hex');
+    process.env.WITNESS_PAST = JSON.stringify({ 'images/changee.webp': old });
+    try {
+      const r = push();
+      expect(r.status).toBe(1);
+      expect(r.err).toContain('images/changee.webp');
+      expect(r.calls.join(' ')).not.toMatch(/copy|fetch/);
+      expect(r.state).toEqual(UNTOUCHED);
+      expect(push('--allow-older').status).toBe(0);
+    } finally {
+      delete process.env.WITNESS_PAST;
+    }
+  });
+
+  it('nouvelle version : une ancienne image reprise par le jeu part', () => {
+    stage('1.11.904');
+    const old = createHash('sha1').update('après').digest('hex');
+    process.env.WITNESS_PAST = JSON.stringify({ 'images/changee.webp': old });
+    try {
+      expect(push().status).toBe(0);
+    } finally {
+      delete process.env.WITNESS_PAST;
+    }
+  });
+
+  it.each([STATE, VERSION])('%s illisible (conflit git) : arrêt, fichier laissé tel quel', (f) => {
+    stage('1.11.903');
+    const broken = '<<<<<<< HEAD\n{}\n';
+    write(f, broken);
+    const r = spawnSync(
+      process.execPath,
+      ['--import', pathToFileURL(join(dir, 'witness.mjs')).href, SCRIPT],
+      { cwd: dir, encoding: 'utf8', env: { ...process.env, WITNESS_LOG: join(dir, 'w.log') } },
+    );
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(`${f} est illisible`);
+    expect(readFileSync(join(dir, f), 'utf8')).toBe(broken);
   });
 
   it('--allow-older : le retour en arrière voulu part', () => {

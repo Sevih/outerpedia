@@ -65,10 +65,18 @@
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parsePushArgs, USAGE } from './assets-push-args.mjs';
-import { nextPushedState, staleStaging, withSources } from './assets-push-state.mjs';
+import { nextPushedState, revertedKeys, staleStaging, withSources } from './assets-push-state.mjs';
 import { isSyncthingFile, isSyncthingTemp } from './syncthing-file.mjs';
 
 const args = parsePushArgs(process.argv.slice(2));
@@ -185,12 +193,35 @@ function hashStaging() {
   return out;
 }
 
-let pushed = /** @type {Record<string, string>} */ ({});
-try {
-  pushed = JSON.parse(readFileSync(STATE_FILE, 'utf8'));
-} catch {
-  /* premier push, ou état jamais écrit */
+/**
+ * Un état suivi par git : absent, c'est un premier envoi ; présent mais illisible (un
+ * conflit entre les deux postes, une écriture coupée), l'envoi s'arrête — le prendre
+ * pour un premier envoi renvoyait tout.
+ * @param {string} file
+ */
+function readState(file) {
+  if (!existsSync(file)) return null;
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    const name = relative(process.cwd(), file).split('\\').join('/');
+    console.error(
+      `✗ ${name} est illisible (${e instanceof Error ? e.message : e}) — rien n'a été envoyé.\n` +
+        `  Un conflit git à résoudre ? Sinon, revenir au dernier commité : git restore ${name}`,
+    );
+    process.exit(1);
+  }
 }
+
+/** Écrit à côté puis renomme : une coupure ne laisse jamais un état tronqué. */
+function writeState(/** @type {string} */ file, /** @type {unknown} */ value) {
+  mkdirSync(dirname(file), { recursive: true });
+  const tmp = `${file}.tmp`;
+  writeFileSync(tmp, JSON.stringify(value, null, 2) + '\n');
+  renameSync(tmp, file);
+}
+
+const pushed = /** @type {Record<string, string>} */ (readState(STATE_FILE) ?? {});
 // L'audio se compare par sa source, pas par ses octets (cf. `withSources`).
 let sources = /** @type {Record<string, string>} */ ({});
 try {
@@ -218,9 +249,10 @@ const resVersionIn = (/** @type {string} */ file) => {
   }
 };
 const stagedVersion = resVersionIn(join(STAGING, '.game-version.json'));
+const sentVersion = readState(VERSION_FILE)?.resVersion;
 const stale = receiving.length
   ? `Syncthing n'a pas fini de recevoir le staging (${receiving[0]})`
-  : staleStaging(stagedVersion, resVersionIn(VERSION_FILE));
+  : staleStaging(stagedVersion, sentVersion);
 if (stale && !PURGE_ONLY && !ONLY && !args.allowOlder) {
   console.error(
     `✗ ${stale} — rien n'a été envoyé.\n` +
@@ -234,6 +266,23 @@ if (stale && !PURGE_ONLY && !ONLY && !args.allowOlder) {
 // toujours sur R2 (on ne supprime jamais à distance), son entrée doit survivre.
 const baseline = /** @type {Record<string, string>} */ (FULL ? {} : pushed);
 
+/** Les états passés de `pushed.json`, du plus récent au plus ancien ; sans git, aucun. */
+function pastStates() {
+  const git = (/** @type {string[]} */ ...a) =>
+    spawnSync('git', a, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).stdout ?? '';
+  const path = 'datagen/assets/pushed.json';
+  return git('log', '-n30', '--format=%H', '--', path)
+    .split('\n')
+    .filter(Boolean)
+    .flatMap((rev) => {
+      try {
+        return [JSON.parse(git('show', `${rev}:${path}`))];
+      } catch {
+        return []; // version committée illisible
+      }
+    });
+}
+
 const added = [];
 const changed = [];
 const forced = [];
@@ -241,6 +290,21 @@ for (const [key, hash] of current) {
   if (!(key in baseline)) added.push(key);
   else if (baseline[key] !== hash) changed.push(key);
   else if (FORCE_PREFIXES.some((p) => key.startsWith(p))) forced.push(key);
+}
+// Même version du jeu que le dernier envoi : une image qui reprend une empreinte d'un
+// envoi passé vient d'un staging en retard (cf. `revertedKeys`).
+if (changed.length && stagedVersion && stagedVersion === sentVersion) {
+  if (!PURGE_ONLY && !ONLY && !args.allowOlder) {
+    const back = revertedKeys(changed, current, pastStates());
+    if (back.length) {
+      console.error(
+        `✗ ${back.length} image(s) reviendraient à une version déjà remplacée (${back[0]}) — rien n'a été envoyé.\n` +
+          '  Ce poste n’a sans doute pas reçu les dernières images : attends la fin de Syncthing, puis recommence.\n' +
+          '  Retour en arrière voulu : pnpm assets:push --allow-older',
+      );
+      process.exit(1);
+    }
+  }
 }
 // `--purge-only` : rien à envoyer, on repurge l'intégralité du staging.
 const toPush = PURGE_ONLY ? [...current.keys()] : [...added, ...changed, ...forced];
@@ -397,11 +461,9 @@ if (PURGE_ONLY) {
 
 // Écrit APRÈS upload ET purge : l'état ne décrit que ce qui est réellement servi.
 const { state, pending } = nextPushedState(pushed, current, canPurge);
-mkdirSync(dirname(STATE_FILE), { recursive: true });
-writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
+writeState(STATE_FILE, state);
 // `--prefix` n'y change rien : il s'AJOUTE au diff, tout le staging est parti.
-if (stagedVersion && !ONLY)
-  writeFileSync(VERSION_FILE, JSON.stringify({ resVersion: stagedVersion }, null, 2) + '\n');
+if (stagedVersion && !ONLY) writeState(VERSION_FILE, { resVersion: stagedVersion });
 
 console.log(
   `\n✅ ${toPush.length} asset(s) poussé(s). Commite datagen/assets/pushed.json et pushed-version.json.`,
