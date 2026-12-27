@@ -257,7 +257,7 @@ if (stale && !PURGE_ONLY && !ONLY && !args.allowOlder) {
   console.error(
     `✗ ${stale} — rien n'a été envoyé.\n` +
       '  Attends la fin de Syncthing, lance `pnpm assets:collect`, puis recommence.\n' +
-      '  Retour en arrière voulu : pnpm assets:push --allow-older',
+      '  Retour en arrière voulu : pnpm commit --allow-older (ou pnpm assets:push --allow-older)',
   );
   process.exit(1);
 }
@@ -298,9 +298,10 @@ if (changed.length && stagedVersion && stagedVersion === sentVersion) {
     const back = revertedKeys(changed, current, pastStates());
     if (back.length) {
       console.error(
-        `✗ ${back.length} image(s) reviendraient à une version déjà remplacée (${back[0]}) — rien n'a été envoyé.\n` +
-          '  Ce poste n’a sans doute pas reçu les dernières images : attends la fin de Syncthing, puis recommence.\n' +
-          '  Retour en arrière voulu : pnpm assets:push --allow-older',
+        `✗ ${back.length} image(s) reviendraient à une version déjà remplacée — rien n'a été envoyé.\n` +
+          back.map((key) => `    ${key}\n`).join('') +
+          '  Si ce poste n’a pas reçu les dernières images : attends la fin de Syncthing, puis recommence.\n' +
+          '  Si ces images sont les bonnes : pnpm commit --allow-older (ou pnpm assets:push --allow-older)',
       );
       process.exit(1);
     }

@@ -60,6 +60,13 @@ describe('runImages — orchestrateur de pnpm images', () => {
     expect(steps.filter((s) => s.includes('--no-commit'))).toHaveLength(1);
   });
 
+  it('--allow-older va au seul assets:push', async () => {
+    const { steps, done } = harness([], ['--no-commit', '--allow-older']);
+    await done;
+    expect(steps.filter((s) => s.includes('--allow-older'))).toEqual(['assets:push --allow-older']);
+    expect(steps.at(-1)).toBe('assets:commit --no-commit');
+  });
+
   it('une étape en échec arrête la chaîne (plus de push)', async () => {
     const steps: string[] = [];
     const done = runImages([], {

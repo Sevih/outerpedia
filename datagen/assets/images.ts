@@ -18,7 +18,8 @@
  *      écarts de la proposition sans revue ;
  *   4. `editorial:push`, `assets:push`, `assets:sync-comics-seed` ;
  *   5. `assets:commit` — reçoit les arguments de `pnpm images` (`--no-commit`,
- *      posé par `pnpm commit`), comme le dernier maillon de l'ancienne chaîne.
+ *      posé par `pnpm commit`), comme le dernier maillon de l'ancienne chaîne ;
+ *      `--allow-older` va à `assets:push` seul.
  *
  * `wallpapers.json` régénéré reste au working tree : `assets:commit` ne committe
  * que ses deux états (`pushed.json`, `comics.json`) ; `pnpm commit` l'embarque
@@ -44,6 +45,8 @@ export const REGEN: Step[] = [
   ['datagen:promote', '--apply', '--only', 'wallpapers.json'],
 ];
 const PUSH: Step[] = [['editorial:push'], ['assets:push'], ['assets:sync-comics-seed']];
+/** Pour l'envoi seul : passe outre le refus d'images plus anciennes (cf. `assets-push.mjs`). */
+const ALLOW_OLDER = '--allow-older';
 
 /** Déroule `pnpm images` ; `args` = arguments passés à `pnpm images`. */
 export async function runImages(
@@ -60,8 +63,9 @@ export async function runImages(
     );
     for (const step of REGEN) deps.run(step);
   }
-  for (const step of PUSH) deps.run(step);
-  deps.run(['assets:commit', ...args]);
+  const older = args.filter((a) => a === ALLOW_OLDER);
+  for (const step of PUSH) deps.run(step[0] === 'assets:push' ? [...step, ...older] : step);
+  deps.run(['assets:commit', ...args.filter((a) => a !== ALLOW_OLDER)]);
   if (regenerated)
     deps.log('wallpapers.json régénéré : au working tree, à committer (`pnpm commit` l’embarque)');
   return { regenerated };

@@ -233,6 +233,7 @@ describe('un poste en retard n’écrase pas les images récentes', () => {
       const r = push();
       expect(r.status).toBe(1);
       expect(r.err).toContain('images/changee.webp');
+      expect(r.err).toContain('pnpm commit --allow-older');
       expect(r.calls.join(' ')).not.toMatch(/copy|fetch/);
       expect(r.state).toEqual(UNTOUCHED);
       expect(push('--allow-older').status).toBe(0);

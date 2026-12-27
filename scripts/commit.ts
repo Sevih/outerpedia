@@ -40,6 +40,8 @@
  *   --any-branch      publie depuis une autre branche que main (refusé sinon)
  *   --offline         continue quand GitHub ne répond pas (refusé sinon : on ne
  *                     saurait pas si l'autre poste a publié entre-temps)
+ *   --allow-older     envoie quand même des images que l'envoi refuse comme plus
+ *                     anciennes que celles en ligne (relayé à `assets:push`)
  *   --yes             saute la confirmation de la revue (la liste s'affiche quand même)
  */
 import { execFileSync, execSync, spawnSync } from 'node:child_process';
@@ -72,6 +74,7 @@ const FORCE_MSG = val('--msg');
 const YES = has('--yes');
 const ANY_BRANCH = has('--any-branch');
 const OFFLINE = has('--offline');
+const ALLOW_OLDER = has('--allow-older');
 
 const PKG = resolve('package.json');
 
@@ -367,7 +370,7 @@ async function main(): Promise<void> {
   // (`pushed.json`, repli 4-comics). Ici, le `git add -A` de l'étape 6 les
   // embarque avec le bump de version dans LE commit de la release — un commit
   // d'assets séparé, juste avant, le couperait en deux.
-  sh('pnpm images --no-commit');
+  sh(`pnpm images --no-commit${ALLOW_OLDER ? ' --allow-older' : ''}`);
 
   // 6) COMMIT. L'écriture du bump arrive ICI (plus d'abandon possible), et
   // AVANT le status : un commit « bump seul » reste possible.
