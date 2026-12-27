@@ -162,10 +162,20 @@ jobs:
             fi
             code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: outerpedia.com' http://localhost:3000/ || true)
             case "$code" in
-              2??|3??) echo "Réponse $code après ~$((i * 2)) s"; docker logs --tail 20 smoke; exit 0 ;;
+              2??|3??) break ;;
             esac
             sleep 2
           done
+          # Un lien court inconnu renvoie à l'accueil ; sa route charge mysql2, que l'accueil ignore.
+          link=$(curl -s -o /dev/null -w '%{http_code} %header{location}' -H 'Host: outerpedia.com' http://localhost:3000/s/aaaaaaaaaaaa || true)
+          case "$code" in
+            2??|3??)
+              echo "Réponse $code après ~$((i * 2)) s ; lien court : $link"
+              docker logs --tail 20 smoke
+              case "$link" in '302 /'|'302 http'*:3000/|'302 http'*.com/) exit 0 ;; esac
+              echo "::error::Lien court : « 302 / » attendu, reçu « $link »"
+              exit 1 ;;
+          esac
           echo "::error::Aucune réponse 2xx/3xx en 60 s (dernier code : $code)"
           docker logs smoke
           exit 1

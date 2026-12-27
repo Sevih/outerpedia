@@ -13,14 +13,17 @@
  * multi-classes ajoutée par un patch.
  */
 import { describe, expect, it } from 'vitest';
-import { getEquipmentWeapons } from '@/lib/data/equipment-weapon';
-import { getEquipmentAccessories } from '@/lib/data/equipment-accessory';
+import type { GearItem } from '@contracts';
+import { loadDataJson } from '@/lib/data/disk';
 import { getEquipmentTalismans } from '@/lib/data/equipment-talisman';
 import { gearSelectOptions, type GearOption } from './gear-options';
 
+const weapons = loadDataJson<Record<string, GearItem>>('generated/equipment/weapon.json');
+const accessories = loadDataJson<Record<string, GearItem>>('generated/equipment/accessory.json');
+
 const table: Record<string, { classLimit?: string | null; name?: { en?: string } }> = {
-  ...getEquipmentWeapons(),
-  ...getEquipmentAccessories(),
+  ...weapons,
+  ...accessories,
   ...getEquipmentTalismans(),
 };
 
@@ -80,8 +83,8 @@ describe('options d’équipement (admin)', () => {
     }
     return new Map([...byName].filter(([, classes]) => classes.size > 1));
   };
-  const amuletFamilies = multiClass(getEquipmentAccessories());
-  const weaponFamilies = multiClass(getEquipmentWeapons());
+  const amuletFamilies = multiClass(accessories);
+  const weaponFamilies = multiClass(weapons);
 
   it('chaque famille multi-classes donne une option PAR classe', () => {
     expect(amuletFamilies.size + weaponFamilies.size).toBeGreaterThan(0);

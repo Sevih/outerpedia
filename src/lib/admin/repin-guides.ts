@@ -158,7 +158,7 @@ export function planRepin(id: string, key: string): RepinPlan {
       // saison — l'entité COURANTE. L'épingler figerait l'illustration du guide
       // sur l'ancien boss jusque sur sa version la plus récente. Le pin d'un
       // guide versionné vit dans le `config.json` de la version concernée
-      // (décision arbitrée avec Sevih, cf. TODO.md), et il n'y a donc rien à
+      // (décision arbitrée avec Sevih), et il n'y a donc rien à
       // réécrire ici — les vraies références ressortent en `pending`.
       if (g.versions.length) {
         kept.push({
