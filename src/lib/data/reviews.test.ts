@@ -9,7 +9,6 @@ import { getReviewsForCharacter, type Review } from '@/lib/data/reviews';
 const REVIEW: Review = {
   id: '1',
   userId: '42',
-  username: 'tester',
   displayName: 'Tester',
   avatar: null,
   rating: 5,
@@ -26,7 +25,7 @@ afterEach(() => {
 describe('getReviewsForCharacter', () => {
   it("demande les reviews par l'id du perso", async () => {
     const fetchMock = vi.fn<(url: string) => Promise<Response>>(async () =>
-      Response.json([REVIEW]),
+      Response.json([{ ...REVIEW, username: 'tester' }]),
     );
     vi.stubGlobal('fetch', fetchMock);
     expect(await getReviewsForCharacter('2000001')).toEqual([REVIEW]);

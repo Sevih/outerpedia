@@ -15,7 +15,6 @@
 export interface Review {
   id: string;
   userId: string;
-  username: string;
   displayName: string;
   /** Hash d'avatar Discord (null = avatar par défaut dérivé de l'id). */
   avatar: string | null;
@@ -46,7 +45,10 @@ export async function getReviewsForCharacter(characterId: string): Promise<Revie
       signal: AbortSignal.timeout(2000),
     });
     if (!res.ok) return [];
-    return (await res.json()) as Review[];
+    // Le bot envoie aussi l'identifiant de compte Discord, que la page n'affiche pas : retiré.
+    const rows = (await res.json()) as Array<Review & { username?: string }>;
+    for (const row of rows) delete row.username;
+    return rows;
   } catch {
     return [];
   }
