@@ -156,7 +156,13 @@ sections.register('coupons', {
     if (state.couponsError) {
       log([`${state.couponsError} — instantané local affiché, enregistrement bloqué.`], false);
       $('c-add').disabled = true;
-    }
+    } else if (state.couponsRefreshed)
+      log(
+        [
+          'Codes relus du site : data/curated/coupons.json est mis à jour (le dépôt le montre modifié, c’est normal).',
+        ],
+        true,
+      );
     renderCoupons();
   },
 });

@@ -10,6 +10,7 @@ import {
   post,
   sections,
   state,
+  staleNote,
   stateLoaded,
 } from '../lib.js';
 import { heroTile } from '../hero-tile.mjs';
@@ -20,7 +21,10 @@ let current = null; // l'id du perso dont la fiche est montrée
 // Persos modifiés, pas encore envoyés : id → { short, aliases, draft }. Rien ne
 // part tant que « Enregistrer » n'est pas cliqué, et tous partent ensemble.
 const edits = new Map();
-let refused = new Set(); // persos écartés au dernier enregistrement
+// Ce que le disque portait au DÉBUT de la saisie de chacun : c'est à cela que le serveur
+// compare le disque. Une relecture de la page montrerait déjà le changement d'un autre.
+const seen = new Map();
+let refused = new Map(); // persos écartés au dernier enregistrement : id → pourquoi
 // Le verdict du site, par TEXTE : la règle ne dépend que du nom. Posé par
 // `/api/names/state` (les noms courts du disque), complété par
 // `/api/names/fit` à la saisie — la page ne mesure rien elle-même.
@@ -44,8 +48,10 @@ const workOf = (row) => edits.get(row.id) ?? { short: row.short, aliases: row.al
 /** La copie de travail d'un perso, créée à sa première modification. */
 function touch(id) {
   const row = byId.get(id);
-  if (!edits.has(id))
+  if (!edits.has(id)) {
     edits.set(id, { short: { ...row.short }, aliases: [...row.aliases], draft: '' });
+    seen.set(id, { short: row.short, aliases: row.aliases });
+  }
   return edits.get(id);
 }
 
@@ -120,7 +126,7 @@ const byStatus = (a, b) =>
 /** Le point d'une ligne : rouge = refusée au dernier enregistrement, accent = modifiée. */
 const dot = (id) =>
   refused.has(id)
-    ? '<i class="pt ko" role="img" aria-label="refusé" title="Refusé : le disque avait changé."></i>'
+    ? `<i class="pt ko" role="img" aria-label="refusé" title="${esc(refused.get(id))}"></i>`
     : changed(id)
       ? '<i class="pt edit" role="img" aria-label="modifié" title="Modifié, pas encore enregistré"></i>'
       : '';
@@ -185,7 +191,9 @@ function verdict(w, lang) {
 
 const sheetBadges = (row) =>
   statusBadge(row) +
-  (refused.has(row.id) ? '<span class="badge ko">refusé : le disque avait changé</span>' : '') +
+  (refused.has(row.id)
+    ? `<span class="badge ko">refusé : ${esc(refused.get(row.id))}</span>`
+    : '') +
   (changed(row.id) ? '<span class="badge edit">modifié</span>' : '');
 
 function chips(row, w) {
@@ -389,27 +397,40 @@ $('n-reset').onclick = () => {
 $('n-save').onclick = async () => {
   if (!edits.size) return;
   const changes = [...edits].map(([id, w]) => {
-    const row = byId.get(id);
     return {
       id,
       short: shortOf(w),
       aliases: aliasesOf(w),
-      was: { short: row.short, aliases: row.aliases },
+      was: seen.get(id),
     };
   });
   $('n-save').disabled = $('n-reset').disabled = true;
   $('n-save').classList.add('busy');
   const release = hold('names');
+  staleNote($('n-save').closest('.savebar'));
   log([], undefined, 'envoi des noms au serveur');
   try {
     const r = await post('/api/names', { changes });
     // Le disque fait foi, que tout soit passé ou non : on le relit. Un perso
-    // enregistré ou refusé n'est plus « modifié » (le refusé montre le disque,
-    // marqué d'un point rouge) ; celui qui n'a pas été traité — échec avant
-    // écriture — reste en attente, rien n'est à ressaisir.
-    refused = new Set(r.refused ?? []);
+    // enregistré n'est plus « modifié » ; un refusé garde sa saisie (rien à
+    // retaper), marqué d'un point rouge avec la raison — sauf si le disque avait
+    // changé : il montre alors le disque, et la saisie se copie de l'avis.
+    refused = new Map((r.refused ?? []).map((id) => [id, r.reasons?.[id] ?? 'voir le journal']));
     await loadNames();
-    for (const id of [...(r.saved ?? []), ...refused]) edits.delete(id);
+    const lost = changes.filter((c) => r.stale?.includes(c.id));
+    for (const { id } of lost) edits.delete(id);
+    for (const id of r.saved ?? []) {
+      // Écrit à moitié (le nom court passé, les alias refusés) : le reste repart de là.
+      if (refused.has(id)) {
+        const { short, aliases } = byId.get(id);
+        seen.set(id, { short, aliases });
+      } else edits.delete(id);
+    }
+    if (lost.length)
+      staleNote($('n-save').closest('.savebar'), {
+        shown: lost.map((c) => byId.get(c.id)?.name ?? c.id).join(', '),
+        copy: () => lost.map(({ id, short, aliases }) => ({ id, short, aliases })),
+      });
   } finally {
     $('n-save').classList.remove('busy');
     release();

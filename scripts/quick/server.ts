@@ -491,6 +491,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
       coupons: coupons.list,
       couponsEtag: coupons.etag,
       couponsError: coupons.error,
+      couponsRefreshed: coupons.refreshed,
       rewards: rewardOptions(),
       langs: COMIC_LANGS,
       // Plusieurs BD partent dans UN corps : la page refuse d'elle-même ce que
@@ -899,9 +900,13 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
   }
 
   if (req.method === 'POST' && url.pathname === '/api/gear-reco') {
-    const { id, builds } = await body<{ id: string; builds: GearBuild[] }>(req);
+    const { id, builds, was } = await body<{
+      id: string;
+      builds: GearBuild[];
+      was?: GearBuild[];
+    }>(req);
     await stream(res, (report) =>
-      withGit(saveGearReco(String(id ?? ''), builds, GEAR_RECO_DEPS, report)),
+      withGit(saveGearReco(String(id ?? ''), builds, GEAR_RECO_DEPS, report, was)),
     );
     return;
   }

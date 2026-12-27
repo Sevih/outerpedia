@@ -518,6 +518,10 @@ function kitOut() {
     cardIds: sheet.kit.cards.map((c) => c.id),
     chipHide: lists('hide'),
     chipAdd: lists('add'),
+    was: {
+      chipHide: Object.fromEntries(moved.map((c) => [c.id, kitBase('hide', c.id)])),
+      chipAdd: Object.fromEntries(moved.map((c) => [c.id, kitBase('add', c.id)])),
+    },
   };
 }
 

@@ -3028,6 +3028,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
             cardIds: ['5501', '5502', '5504', '5504::dual'],
             chipHide: { '5502': ['legacy'] },
             chipAdd: { '5502': [] },
+            was: { chipHide: { '5502': ['SYS_NO_ICON', 'legacy'] }, chipAdd: { '5502': [] } },
           },
         },
       },
@@ -3132,6 +3133,10 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
             cardIds: ['5501', '5502', '5504', '5504::dual'],
             chipHide: { '5502': ['SYS_BUFF_REMOVE_BUFF'], '5504::dual': [] },
             chipAdd: { '5502': [], '5504::dual': ['1'] },
+            was: {
+              chipHide: { '5502': [], '5504::dual': [] },
+              chipAdd: { '5502': [], '5504::dual': [] },
+            },
           },
         },
       },
@@ -4018,7 +4023,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     // Sa barre : la liste entière du perso, un build intact tel que le disque l'écrit.
     await page.gearSave();
     const [speed, crit] = gearDisk()[AER];
-    expect(page.gearPosted()).toEqual([{ id: AER, builds: [{ ...speed, name: 'Speed 2' }, crit] }]);
+    expect(page.gearPosted()).toEqual([
+      { id: AER, builds: [{ ...speed, name: 'Speed 2' }, crit], was: gearDisk()[AER] },
+    ]);
     // Écrit : le disque est relu, le build montré reste le même.
     expect(page.gearStates()).toHaveLength(2);
     expect(page.gearCount()).toBe('aucune modification');
@@ -4081,6 +4088,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
           },
           { ...crit, module: ['UO_MODULE_ATTACKER_01'] },
         ],
+        was: gearDisk()[AER],
       },
     ]);
   });
@@ -4193,6 +4201,20 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.disk.gear[AER][1].note?.fr).toBe('Le crit d’abord.');
     expect(page.act('translate', page.card()).disabled).toBe(false);
     expect(page.act('retranslate', page.card()).disabled).toBe(false);
+  });
+
+  it('Gear reco : le disque a changé — la saisie reste, « Recharger » montre le disque', async () => {
+    const page = await geared(undefined, {
+      gearSaved: () => ({ ok: false, log: ['refusé'], written: false, stale: true, issues: [] }),
+    });
+    page.type(page.buildName(), 'Speed 2');
+    await page.gearSave();
+    expect(page.gearCount()).toBe('1 changement');
+    expect(page.all('#g-bar .stale-note')).toHaveLength(1);
+    page.all('#g-bar [data-act="stale-reload"]')[0].click();
+    for (let i = 0; i < 4; i++) await page.settle();
+    expect(page.gearCount()).toBe('aucune modification');
+    expect(page.all('#g-bar .stale-note')).toEqual([]);
   });
 
   it('Gear reco : un refus du serveur se pose sur son build, rien n’est relu ; une erreur retient l’envoi', async () => {

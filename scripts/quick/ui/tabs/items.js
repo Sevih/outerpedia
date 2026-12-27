@@ -35,6 +35,9 @@ let current = null; // l'id de l'item dont la fiche est montrée
 const edits = new Map();
 // Items CRÉÉS par « ＋ item », absents du disque : id → une ligne vierge.
 const drafts = new Map();
+// L'entrée curée vue au DÉBUT de la saisie : c'est à elle que le serveur compare le
+// disque. Une relecture de la page, elle, montrerait déjà le changement d'un autre.
+const seen = new Map();
 let refused = new Map(); // items écartés au dernier enregistrement : id → pourquoi
 // La réponse de la recherche : id → le champ qui a répondu. `null` : saisie
 // vide, tout le catalogue reste. La règle est au serveur (celle d'Effets).
@@ -89,7 +92,10 @@ const workOf = (row) => edits.get(row.id) ?? formOf(row);
 
 /** La copie de travail d'un item, créée à sa première modification. */
 function touch(id) {
-  if (!edits.has(id)) edits.set(id, formOf(rowOf(id)));
+  if (!edits.has(id)) {
+    edits.set(id, formOf(rowOf(id)));
+    seen.set(id, rowOf(id).curated);
+  }
   return edits.get(id);
 }
 
@@ -428,7 +434,7 @@ function clearSheet() {
   if (!row) return;
   // Une création n'a pas de base : elle retrouve sa fiche vierge.
   if (drafts.has(row.id)) edits.delete(row.id);
-  else edits.set(row.id, { name: {}, desc: {}, icon: '', hidden: false, note: '' });
+  else Object.assign(touch(row.id), { name: {}, desc: {}, icon: '', hidden: false, note: '' });
   renderSheet();
   afterEdit();
 }
@@ -605,7 +611,7 @@ $('i-save').onclick = async () => {
   const changes = ids.map((id) => ({
     id,
     curated: curatedOf(edits.get(id)),
-    was: rowOf(id).curated,
+    was: seen.get(id),
     ...(drafts.has(id) ? { create: true } : {}),
   }));
   $('i-save').disabled = $('i-reset').disabled = true;

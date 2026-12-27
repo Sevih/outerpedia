@@ -350,7 +350,13 @@ describe('Noms — la page, sur le vrai markup', () => {
 
   it('« Enregistrer » : tout le lot, le texte en attente du champ d’alias compris, puis le disque relu', async () => {
     const page = await names({
-      saved: () => ({ ok: false, log: ['REFUSÉ — Zed'], refused: ['4'], saved: ['1', '3'] }),
+      saved: () => ({
+        ok: false,
+        log: ['REFUSÉ — Zed'],
+        refused: ['4'],
+        reasons: { '4': 'trop long' },
+        saved: ['1', '3'],
+      }),
     });
     page.filter('all');
     page.open('1');
@@ -396,10 +402,50 @@ describe('Noms — la page, sur le vrai markup', () => {
       ['Zed', '', 'pt ko'],
     ]);
     expect(page.el('n-total').textContent).toBe('0 à traiter sur 4');
-    expect(page.el('n-count').textContent).toBe('aucune modification' + '1 refus');
-    expect(page.el('n-save').disabled).toBe(true);
-    // La fiche montrée (Zed, refusé) est revenue au disque.
+    expect(page.el('n-count').textContent).toBe('1 perso modifié' + '1 refus');
+    expect(page.el('n-save').disabled).toBe(false);
+    // La fiche montrée (Zed, refusé) garde la saisie, avec la raison.
+    expect(page.short('fr').value).toBe('Z');
+    expect(page.el('n-badges').textContent).toContain('refusé : trop long');
+  });
+
+  it('le disque avait changé : la fiche montre le disque, la saisie se copie de l’avis', async () => {
+    const page = await names({
+      hash: '#names/4',
+      saved: () => ({
+        ok: false,
+        log: ['REFUSÉ — Zed'],
+        refused: ['4'],
+        stale: ['4'],
+        reasons: { '4': 'le disque avait changé' },
+        saved: [],
+      }),
+    });
+    page.type(page.short('fr'), 'Z');
+    page.el('n-save').click();
+    await page.settle();
+    await page.settle();
     expect(page.short('fr').value).toBe('');
+    expect(page.el('n-count').textContent).toBe('aucune modification' + '1 refus');
+    expect(page.all('.stale-note')[0].textContent).toContain('sous Zed');
+  });
+
+  it('un enregistrement compare à ce qui était affiché au DÉBUT de la saisie, pas à la dernière relecture', async () => {
+    const page = await names({
+      saved: () => ({ ok: false, log: ['REFUSÉ'], refused: ['4'], reasons: {}, saved: [] }),
+    });
+    page.filter('all');
+    page.open('4');
+    page.type(page.short('fr'), 'Z');
+    // Refusé, le lot relit la page : le disque a bougé entre-temps.
+    page.disk.rows = roster().map((r) => (r.id === '4' ? { ...r, aliases: ['ailleurs'] } : r));
+    for (let i = 0; i < 2; i++) {
+      page.el('n-save').click();
+      await page.settle();
+      await page.settle();
+    }
+    const last = page.calls.filter((c) => c.path === '/api/names').at(-1)?.body;
+    expect(last).toMatchObject({ changes: [{ id: '4', was: { short: {}, aliases: [] } }] });
   });
 
   it('le perso ouvert garde sa ligne, même hors du filtre d’état — pas hors de la recherche', async () => {

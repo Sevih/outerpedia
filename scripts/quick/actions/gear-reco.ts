@@ -19,7 +19,7 @@ import { normalizeReactor, REACTOR_LINES, STAT_ICON } from '@/lib/stats';
 import { getChaosModuleFile } from '@/lib/data/equipment-chaos';
 import type { GearBuild, GearPresets } from '@contracts';
 import { validateGearBuilds } from '@datagen/curated/gear-reco';
-import { NOTE_LANGS, type Outcome, type Report, journal } from './common';
+import { NOTE_LANGS, type Outcome, type Report, journal, sameJson } from './common';
 import { commitPaths } from './git';
 
 // ------------------------------------------------------------- gear reco -----
@@ -362,14 +362,19 @@ function locateGearError(error: string): GearIssue {
   };
 }
 
-/** Les deux écritures de `saveGearReco`, injectées : le store et git. */
+/** La lecture et les deux écritures de `saveGearReco`, injectées : le store et git. */
 export interface GearRecoDeps {
+  load: () => Record<string, GearBuild[]>;
   upsert: (id: string, builds: GearBuild[]) => Promise<string[]>;
   commitPaths: (paths: string[], message: string, report?: Report) => Outcome;
 }
 
 /** Celles de la route : le store de l'admin et le vrai `commitPaths`. */
-export const GEAR_RECO_DEPS: GearRecoDeps = { upsert: upsertGearReco, commitPaths };
+export const GEAR_RECO_DEPS: GearRecoDeps = {
+  load: loadGearReco,
+  upsert: upsertGearReco,
+  commitPaths,
+};
 
 /**
  * Enregistre les builds d'un perso — la liste COMPLÈTE, comme la route de
@@ -383,16 +388,16 @@ export const GEAR_RECO_DEPS: GearRecoDeps = { upsert: upsertGearReco, commitPath
  * journal les dit. `written` distingue l'échec d'après écriture (un commit
  * refusé) — le disque porte alors les builds, et la page le relit.
  *
- * Pas de garde de concurrence, à la différence des rangs : la liste remplace
- * celle du disque, comme dans l'admin. La page relit le disque à chaque perso
- * choisi.
+ * La liste remplace celle du disque : `was` est celle que la page avait chargée, et un
+ * disque qui ne la porte plus refuse tout (`stale`), sauf s'il porte déjà `builds`.
  */
 export async function saveGearReco(
   id: string,
   builds: GearBuild[],
   deps: GearRecoDeps,
   report?: Report,
-): Promise<Outcome & { issues: GearIssue[]; written: boolean }> {
+  was?: GearBuild[],
+): Promise<Outcome & { issues: GearIssue[]; written: boolean; stale?: boolean }> {
   const char = getCharacterListItems().find((c) => c.id === id);
   if (!char) return { ok: false, log: [`Perso inconnu : ${id}`], issues: [], written: false };
   const name = characterDisplayName(char);
@@ -414,6 +419,16 @@ export async function saveGearReco(
     issues,
     written: false,
   });
+
+  const now = deps.load()[id] ?? [];
+  if (was && !sameJson(now, was) && !sameJson(now, builds))
+    return {
+      ok: false,
+      log: [`REFUSÉ — builds de ${name} : le disque a changé depuis le chargement.`],
+      issues: [],
+      written: false,
+      stale: true,
+    };
 
   // La FORME d'abord : le contrôle des références parcourt les builds.
   const shape = validateGearBuilds(id, builds);

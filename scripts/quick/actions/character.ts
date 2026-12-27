@@ -613,7 +613,8 @@ const PRIORITY_KEYS = ['first', 'second', 'ultimate'] as const;
  * page et `synergies` tous les groupes. `was` : l'entrée que la page avait
  * chargée.
  * `kit` : les chips de skills, par carte modifiée — la liste ENTIÈRE de ses refs
- * masquées, celle de ses effets ajoutés (vide = plus rien sur cette carte).
+ * masquées, celle de ses effets ajoutés (vide = plus rien sur cette carte) —, et ce
+ * que la page en avait chargé (`kit.was`).
  * `ee` : les chips de l'EE, ses deux listes ENTIÈRES, et l'entrée curée de l'EE
  * que la page avait chargée (`was`) — ses RANGS, eux, sont des cellules de
  * `ranks` (`eeRank`, `eeRank10`).
@@ -628,7 +629,7 @@ export interface CharacterSheetChanges {
     synergies?: SynergyGroup[];
   };
   was?: CharacterCurated;
-  kit?: CharacterKitPatch;
+  kit?: CharacterKitPatch & { was?: Partial<KitSections> };
   ee?: { chipHide: string[]; chipAdd: string[]; was: EeCuratedState };
 }
 
@@ -901,6 +902,23 @@ interface KitIssue {
 export const KIT_SECTIONS = ['chipHide', 'chipAdd'] as const;
 
 /**
+ * Les cartes envoyées que le disque ne porte plus comme la page les avait chargées
+ * (`kit.was`) — sauf s'il porte déjà la liste envoyée. Le fichier n'est lu que si la
+ * page a dit ce qu'elle avait chargé.
+ */
+function kitMoves(kit: CharacterSheetChanges['kit'], sections: () => KitSections): string[] {
+  if (!kit?.was) return [];
+  const disk = sections();
+  const out = new Set<string>();
+  for (const s of KIT_SECTIONS)
+    for (const [card, sent] of Object.entries(kit[s] ?? {})) {
+      const now = disk[s][card] ?? [];
+      if (!sameJson(now, kit.was[s]?.[card] ?? []) && !sameJson(now, sent)) out.add(card);
+    }
+  return [...out];
+}
+
+/**
  * Les chips de skills venues de la page, contrôlées contre les cartes du perso
  * (celles que le SERVEUR calcule), le disque et le catalogue des effets. Une
  * liste que le disque porte déjà n'est pas un changement. Ne s'ajoute à ce que
@@ -1009,7 +1027,8 @@ function planEe(
  *     est refusé `stale`, SANS écriture — les rangs non plus. De même les chips
  *     de l'EE (`changes.ee`) : l'entrée curée de l'EE doit être celle que la
  *     page avait chargée (`ee.was`, rangs compris — l'onglet Rangs ou l'admin a
- *     pu écrire entre-temps) ;
+ *     pu écrire entre-temps), et les chips de skills (`changes.kit`), carte par
+ *     carte (`kit.was`) ;
  *   - les rangs (`changes.ranks`) passent par le modèle de Rangs
  *     (`planRankChanges` sur le disque relu) : une cellule que le disque ne
  *     porte plus comme la page l'avait est refusée, située, et n'empêche pas le
@@ -1098,7 +1117,13 @@ export async function saveCharacterSheet(
   const eeMoved = hasEe && !sameJson(changes?.ee?.was, eeDisk);
   if (eeMoved)
     refuse({ field: 'ee', reason: 'le disque a changé depuis le chargement' }, `EE de ${name}`);
-  if (moved.length || eeMoved)
+  const kitMoved = kitMoves(changes?.kit, deps.kitSections);
+  for (const card of kitMoved)
+    refuse(
+      { field: 'kit', card, reason: 'le disque a changé depuis le chargement' },
+      `${name} · chips de la carte ${card}`,
+    );
+  if (moved.length || eeMoved || kitMoved.length)
     return out(false, [...j.lines, 'Rien à enregistrer.'], { stale: true });
 
   // 1. Les rangs, par le plan de Rangs. Une cellule d'un autre perso n'est pas de la fiche.

@@ -144,7 +144,9 @@ describe('coupons — liste vivante R2 et instantané local', () => {
     expect(await loadCouponsForEdit()).toEqual({
       list: [coupon({ code: 'DU_STAFF' })],
       etag: '"e1"',
+      refreshed: true,
     });
+    expect((await loadCouponsForEdit()).refreshed).toBeUndefined();
     expect(box.read<PromoCode[]>(COUPONS)).toEqual([coupon({ code: 'DU_STAFF' })]);
   });
 

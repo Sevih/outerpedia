@@ -49,11 +49,14 @@ export async function loadCouponsForEdit(): Promise<{
   list: PromoCode[];
   etag: string | null;
   error?: string;
+  /** L'instantané suivi par git vient de changer : le dépôt se montre modifié, c'est voulu. */
+  refreshed?: true;
 }> {
   try {
     const live = await readLiveCoupons();
+    const same = JSON.stringify(loadCoupons()) === JSON.stringify(live.list);
     await writeArray(COUPONS_PATH, live.list);
-    return live;
+    return same ? live : { ...live, refreshed: true };
   } catch (e) {
     return { list: loadCoupons(), etag: null, error: `R2 unreadable: ${(e as Error).message}` };
   }

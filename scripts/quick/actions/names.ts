@@ -133,6 +133,14 @@ const sameShort = (a: LocalizedText | undefined, b: LocalizedText | undefined): 
 const sameAliases = (a: string[] | undefined, b: string[] | undefined): boolean =>
   (a ?? []).length === (b ?? []).length && (a ?? []).every((v, i) => v === b?.[i]);
 
+/** Ce que `saveNames` rend, en plus du journal : le sort de chaque perso. */
+export interface NamesOutcome extends Outcome {
+  refused: string[];
+  stale: string[];
+  reasons: Record<string, string>;
+  saved: string[];
+}
+
 /**
  * Enregistre un lot de persos : pour chacun, le disque doit encore porter ce
  * que la page avait chargé (`was`), puis `upsertShortName` et
@@ -143,28 +151,36 @@ const sameAliases = (a: string[] | undefined, b: string[] | undefined): boolean 
  * une liste d'alias vide leur est passée telle quelle (ils retirent la clé).
  *
  * Un perso refusé n'arrête pas le lot : les autres partent, `refused` dit à la
- * page lesquels marquer et `saved` lesquels ne sont plus en attente. Un lot où
+ * page lesquels marquer (`reasons` : pourquoi ; `stale` : ceux dont le disque avait
+ * changé) et `saved` lesquels ne sont plus en attente. Un lot où
  * rien ne passe n'écrit ni ne committe rien.
  */
 export async function saveNames(
   changes: NameChange[],
   deps: NamesDeps,
   report?: Report,
-): Promise<Outcome & { refused: string[]; saved: string[] }> {
+): Promise<NamesOutcome> {
+  const refused: string[] = [];
+  const stale: string[] = [];
+  const reasons: Record<string, string> = {};
+  const saved: string[] = [];
+  const out = (ok: boolean, log: string[]) => ({ ok, log, refused, stale, reasons, saved });
+  const refuse = (id: string, reason: string) => {
+    refused.push(id);
+    reasons[id] = reason;
+  };
   if (!Array.isArray(changes) || !changes.length)
-    return { ok: false, log: ['Aucune modification à enregistrer.'], refused: [], saved: [] };
+    return out(false, ['Aucune modification à enregistrer.']);
 
   const j = journal(report);
   const names = new Map(getCharacterListItems().map((c) => [c.id, characterDisplayName(c)]));
-  const refused: string[] = [];
-  const saved: string[] = [];
   const touched = new Set<string>();
 
   for (const c of changes) {
     const id = String(c?.id ?? '');
     const name = names.get(id);
     if (!name) {
-      refused.push(id);
+      refuse(id, 'perso inconnu');
       j.done(`REFUSÉ — perso inconnu : ${id}.`);
       continue;
     }
@@ -175,7 +191,8 @@ export async function saveNames(
       aliases: deps.loadSearchAliases()[id] ?? [],
     };
     if (!sameShort(disk.short, c.was?.short) || !sameAliases(disk.aliases, c.was?.aliases)) {
-      refused.push(id);
+      refuse(id, 'le disque avait changé');
+      stale.push(id);
       j.done(`REFUSÉ — ${name} : le disque a changé depuis le chargement.`);
       continue;
     }
@@ -200,7 +217,7 @@ export async function saveNames(
       }
     }
     if (errors.length) {
-      refused.push(id);
+      refuse(id, errors.join(' ; '));
       for (const e of errors) j.done(`REFUSÉ — ${name} : ${e}`);
     }
     // Le perso est « enregistré » dès qu'un store a écrit pour lui : la page
@@ -213,18 +230,13 @@ export async function saveNames(
 
   if (!touched.size)
     return refused.length
-      ? { ok: false, log: [...j.lines, 'Rien à enregistrer.'], refused, saved }
-      : {
-          ok: true,
-          log: ['Rien à enregistrer : le disque porte déjà ces valeurs.'],
-          refused,
-          saved,
-        };
+      ? out(false, [...j.lines, 'Rien à enregistrer.'])
+      : out(true, ['Rien à enregistrer : le disque porte déjà ces valeurs.']);
 
   const commit = deps.commitPaths(
     [...touched],
     `chore(names): ${saved.length === 1 ? names.get(saved[0]) : `${saved.length} persos`}`,
     report,
   );
-  return { ok: commit.ok && !refused.length, log: [...j.lines, ...commit.log], refused, saved };
+  return out(commit.ok && !refused.length, [...j.lines, ...commit.log]);
 }

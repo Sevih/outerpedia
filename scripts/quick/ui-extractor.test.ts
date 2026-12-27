@@ -1339,6 +1339,28 @@ describe('Extraction — la page, sur le vrai markup', () => {
     expect(items.rows().map((r) => r.item)).toEqual(['Intégrer', 'Retirer']);
   });
 
+  it('« Fiche » recliquée pendant sa lecture, après un retour à la cible : elle s’ouvre', async () => {
+    const page = await extractor({ hash: '#extractor/monster' });
+    // La première lecture de la fiche ne répond jamais.
+    const served = fetch;
+    let held = false;
+    vi.stubGlobal('fetch', (path: string, init?: RequestInit) => {
+      if (held || !path.startsWith('/api/extractor/entity')) return served(path, init);
+      held = true;
+      return new Promise(() => {});
+    });
+    const open = () => (page.all('#ex-rows [data-sheet]')[0] as HTMLButtonElement).click();
+    open();
+    await page.settle();
+    expect(page.el('ex-entity-empty').hidden).toBe(false);
+    page.el('ex-entity-back').click();
+    await page.settle();
+    open();
+    await page.settle();
+    expect(page.el('ex-entity').hidden).toBe(false);
+    expect(page.el('ex-entity-empty').hidden).toBe(true);
+  });
+
   it('la fiche d’un perso NOUVEAU : l’en-tête aux sprites du jeu, le statut, « Intégrer », le lien vers la Fiche perso, les cartes', async () => {
     const page = await extractor({ hash: '#extractor/character/2000003' });
     const s = page.sheet();

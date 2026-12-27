@@ -2110,6 +2110,23 @@ describe('saveCharacterSheet — disque, stores et git injectés', () => {
 
   it('des chips que le disque porte déjà : le store n’est pas appelé, le fichier n’est pas du commit', async () => {
     const onDisk = { kit: { chipHide: { '5502': ['11'] }, chipAdd: { '5504': ['1'] } } };
+    // Chargée vide, elle a été écrite ailleurs entre-temps : tout est refusé, sans écriture.
+    const late = deps(onDisk);
+    const stale = await save(
+      {
+        ranks: [cell('rank', 'A', 'S')],
+        kit: { ...kit({ '5502': ['7'] }), was: { chipHide: {}, chipAdd: {} } },
+      },
+      late.fake,
+    );
+    expect(stale).toMatchObject({
+      ok: false,
+      written: false,
+      stale: true,
+      refused: [{ field: 'kit', card: '5502' }],
+    });
+    expect(late.calls).toEqual({ character: [], ee: [], kit: [], git: [] });
+
     const withRank = deps(onDisk);
     const sent = kit({ '5502': ['11'], '5504': [] }, { '5504': ['1'], '5502': [] });
     await save({ ranks: [cell('rank', 'A', 'S')], kit: sent }, withRank.fake);
@@ -3377,12 +3394,15 @@ describe('saveGearReco — écritures injectées', () => {
   };
 
   /** Les deux écritures, factices : elles notent leurs appels et rien d'autre. */
-  function deps(over: { errors?: string[]; git?: Outcome } = {}) {
+  function deps(
+    over: { errors?: string[]; git?: Outcome; disk?: Record<string, GearBuild[]> } = {},
+  ) {
     const calls = {
       upsert: [] as [string, GearBuild[]][],
       git: [] as [string[], string][],
     };
     const fake: GearRecoDeps = {
+      load: () => over.disk ?? {},
       upsert: async (id, builds) => {
         calls.upsert.push([id, builds]);
         return over.errors ?? [];
@@ -3403,6 +3423,17 @@ describe('saveGearReco — écritures injectées', () => {
     expect(calls.upsert).toEqual([[who.id, [valid]]]);
     expect(calls.git).toEqual([[['data/curated/gear-reco.json'], `chore(gear-reco): ${who.name}`]]);
     expect(out.log.at(-1)).toBe('git : fait');
+  });
+
+  it('le disque a changé depuis le chargement : rien n’est écrit ; déjà à jour, ça passe', async () => {
+    const other = { ...valid, name: 'Ailleurs' };
+    const { calls, fake } = deps({ disk: { [who.id]: [other] } });
+    const out = await saveGearReco(who.id, [valid], fake, undefined, []);
+    expect(out).toMatchObject({ ok: false, stale: true, written: false, issues: [] });
+    expect(calls).toEqual({ upsert: [], git: [] });
+
+    expect((await saveGearReco(who.id, [valid], fake, undefined, [other])).ok).toBe(true);
+    expect((await saveGearReco(who.id, [other], fake, undefined, [])).ok).toBe(true);
   });
 
   it('erreurs de validation du store : AUCUN commit, et l’erreur est située', async () => {
@@ -3798,8 +3829,19 @@ describe('saveNames — lectures et écritures injectées', () => {
     const out = await saveNames([change(one.id, { short: { en: 'Mine' } })], fake);
 
     expect(out).toMatchObject({ ok: false, refused: [one.id], saved: [] });
+    expect(out.stale).toEqual([one.id]);
+    expect(out.reasons).toEqual({ [one.id]: 'le disque avait changé' });
     expect(out.log.at(-1)).toBe('Rien à enregistrer.');
     expect(calls).toEqual({ short: [], aliases: [], git: [] });
+  });
+
+  it('un refus du store : sa raison, et le perso n’est pas `stale`', async () => {
+    const { fake } = deps();
+    const out = await saveNames([change(one.id, { short: { en: 'X' } })], {
+      ...fake,
+      upsertShortName: async () => ['trop long'],
+    });
+    expect(out).toMatchObject({ stale: [], saved: [], reasons: { [one.id]: 'trop long' } });
   });
 
   it('liste d’alias vide : le store reçoit `[]` (il retire la clé)', async () => {
@@ -3837,6 +3879,8 @@ describe('saveNames — lectures et écritures injectées', () => {
       ok: true,
       log: ['Rien à enregistrer : le disque porte déjà ces valeurs.'],
       refused: [],
+      stale: [],
+      reasons: {},
       saved: [],
     });
     expect(calls).toEqual({ short: [], aliases: [], git: [] });

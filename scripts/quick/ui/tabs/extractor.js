@@ -330,6 +330,14 @@ function reveal(key) {
     ?.scrollIntoView({ block: 'nearest' });
 }
 
+/** Une fiche en cours de lecture n'est plus attendue : la vue a changé. */
+function dropEntity() {
+  enSeq++;
+  enPending = null;
+  en = null;
+  enAt = null;
+}
+
 async function openTarget(id, key = null) {
   if (id !== current) {
     current = id;
@@ -341,8 +349,7 @@ async function openTarget(id, key = null) {
     modePlan = null;
     $('ex-assets').hidden = true;
   }
-  en = null;
-  enAt = null;
+  dropEntity();
   history.replaceState(null, '', targetHash(id, key));
   showView('target');
   $('ex-rows').innerHTML = '';
@@ -355,8 +362,7 @@ async function openTarget(id, key = null) {
 function showOverview() {
   current = null;
   tg = null;
-  en = null;
-  enAt = null;
+  dropEntity();
   showView('overview');
   history.replaceState(null, '', targetHash());
   return loadOverview();

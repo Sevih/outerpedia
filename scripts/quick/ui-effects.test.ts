@@ -589,6 +589,32 @@ describe('Effets — la page, sur le vrai markup', () => {
     expect(page.el('x-save').disabled).toBe(true);
   });
 
+  it('un second envoi compare à l’entrée vue au DÉBUT de la saisie, pas à la dernière relecture', async () => {
+    const page = await effects({
+      saved: () => ({
+        ok: false,
+        log: ['REFUSÉ — …'],
+        saved: [],
+        refused: ['15'],
+        stale: [],
+        reasons: { '15': 'schéma' },
+      }),
+    });
+    page.open('15');
+    page.type(page.field('name', 'en'), 'Haste');
+    const next = catalog();
+    next.pairs[0].buff.curated = { note: 'ailleurs' };
+    page.disk.catalog = next;
+    for (let i = 0; i < 2; i++) {
+      page.el('x-save').click();
+      await page.settle();
+      await page.settle();
+    }
+    const last = page.calls.filter((c) => c.path === '/api/effects').at(-1)?.body;
+    expect(last).toMatchObject({ changes: [{ id: '15', was: {} }] });
+    expect((last as { changes: { was: object }[] }).changes[0].was).toEqual({});
+  });
+
   it('« Enregistrer » : tout le lot en UN envoi, ce que le disque portait joint, puis l’état relu', async () => {
     const page = await effects({
       saved: () => ({

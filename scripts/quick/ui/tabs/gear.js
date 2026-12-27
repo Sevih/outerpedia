@@ -12,6 +12,7 @@ import {
   post,
   refusedLangs,
   refusedNote,
+  staleNote,
   state,
   stateLoaded,
   undoNote,
@@ -41,6 +42,7 @@ let gOnChange = null; // la fiche, prévenue à chaque changement (le point de s
 let gBuilds = []; // ses builds, dans le modèle de la page
 let gActive = 0; // le build montré (son onglet) : un index, le temps de la page
 let gBase = new Map(); // clé de build → ce qui partirait sans y toucher
+let gDisk = []; // la liste du disque, telle que lue : le serveur y compare la sienne
 let gOrder = []; // les clés dans l'ordre du disque
 let gServer = []; // erreurs du dernier enregistrement, par clé de build
 let gTr = { busy: false, error: '' }; // « Traduire » / « Tout retraduire » : en cours, son dernier refus
@@ -1138,6 +1140,8 @@ async function gLoad(char, at = 0) {
   // Un état sans pièces Chaos (un serveur d'avant) : listes vides.
   gear = { ...s, chaos: s.chaos ?? { reactor: [], modules: [] } };
   gChar = char;
+  gDisk = s.disk;
+  staleNote($('g-bar'));
   gBuilds = s.disk.map((disk, i) => gFromDisk(disk, s.builds[i]));
   gBase = new Map(
     gBuilds.map((b) => {
@@ -1563,14 +1567,18 @@ async function gOnSave() {
   log([], undefined, 'envoi des builds au serveur');
   const char = gChar;
   const sent = gBuilds.map((b) => b.k);
+  const builds = gBuilds.map(gToBuild);
+  staleNote($('g-bar'));
   try {
-    const r = await post('/api/gear-reco', { id: char.id, builds: gBuilds.map(gToBuild) });
+    const r = await post('/api/gear-reco', { id: char.id, builds, was: gDisk });
     // La fiche a changé de perso pendant l'envoi : ces builds ne sont plus là.
     if (gChar !== char) return;
     // Écrit (même si le commit a échoué ensuite) : le disque fait foi, on le
     // relit. Refusé : rien n'a bougé, les builds restent en attente et les
     // erreurs du serveur se posent sur les leurs.
     if (r.written) await gLoad(char, gActive);
+    else if (r.stale)
+      staleNote($('g-bar'), { copy: () => builds, reload: () => gLoad(char, gActive) });
     else
       gServer = (r.issues ?? [])
         .filter((x) => x.build !== null && sent[x.build])
@@ -1619,9 +1627,11 @@ export function gearReset() {
   gBuilds = [];
   gBase = new Map();
   gOrder = [];
+  gDisk = [];
   gServer = [];
   if (!$('g-list')) return;
   undoNote($('g-bar'));
+  staleNote($('g-bar'));
   gPkClose();
   gRender();
 }
