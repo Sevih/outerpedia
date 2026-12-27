@@ -34,13 +34,15 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { resolve } from 'node:path';
 import {
+  assetName,
   bundlesFor,
   bundlesSignature,
+  expectedOutputs,
   readManifest,
   stageBundles,
   type ExtractTarget,
 } from '../lib/bundle-manifest';
-import { rmTree } from '../lib/fs';
+import { rmTree, walkFiles } from '../lib/fs';
 import { isMain } from '../lib/is-main';
 import { ASSETSTUDIO, ensureTool } from './tools';
 import { runAudio } from './extract-audio';
@@ -104,9 +106,27 @@ function writeStamp(patch: Stamp): void {
 }
 
 /**
+ * Lève si un asset déclaré au manifeste n'a pas de fichier : AssetStudio rend 0 sur un
+ * bundle illisible comme sur un disque plein, et l'empreinte ferait sauter la relance.
+ */
+function checkOutputs(t: (typeof TARGETS)[keyof typeof TARGETS]): void {
+  const produced = new Set<string>();
+  walkFiles(t.out, (_abs, rel) => produced.add(assetName(rel).toLowerCase()));
+  const expected = expectedOutputs(readManifest(), t);
+  const missing = [...expected].filter((n) => !produced.has(n));
+  if (missing.length || !produced.size)
+    throw new Error(
+      `extraction des ${t.label} incomplète : ${missing.length} fichier(s) manquant(s) sur ` +
+        `${expected.size} attendus (${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ', …' : ''}). ` +
+        'Empreinte non écrite : relancer `pnpm datagen:extract` la rejoue.',
+    );
+}
+
+/**
  * Une cible : bundles désignés par le manifeste → empreinte → saut si rien de
  * neuf (sauf `force` ou sortie absente) → AssetStudio sur le dossier lié →
- * empreinte notée (APRÈS succès : une passe plantée se rejoue d'elle-même).
+ * sorties comparées au manifeste → empreinte notée (APRÈS succès : une passe plantée
+ * ou incomplète se rejoue d'elle-même).
  */
 export function runTarget(key: keyof typeof TARGETS, force: boolean, extraArgs: string[]): void {
   const t = TARGETS[key];
@@ -121,6 +141,8 @@ export function runTarget(key: keyof typeof TARGETS, force: boolean, extraArgs: 
     return;
   }
   console.log(`↻ extraction des ${t.label} — ${summary} sur ${readManifest().length}...`);
+  // AVANT d'effacer la sortie : un bundle abîmé lève ici, l'extraction en place reste.
+  const input = stageBundles(key, bundles);
   // Sortie REPARTIE DE ZÉRO, comme le fait déjà la cible audio (`rmTree(OUT_BGM)`).
   // Sans ça les fichiers d'une extraction précédente survivent indéfiniment :
   // constaté le 28/08/2026, la sortie images portait 14 258 fichiers là où
@@ -132,13 +154,13 @@ export function runTarget(key: keyof typeof TARGETS, force: boolean, extraArgs: 
   writeStamp({ [key]: undefined });
   rmTree(t.out);
   mkdirSync(t.out, { recursive: true });
-  const input = stageBundles(key, bundles);
   const args = [input, '-m', 'export', '-r', '-o', t.out, '--log-level', 'warning'];
   const filters = ['--filter-by-name', t.name.source];
   if (t.container) filters.push('--filter-by-container', t.container.source);
   filters.push('--filter-with-regex');
   cli([...args, ...extraArgs, ...filters]);
   rmTree(input);
+  checkOutputs(t);
   writeStamp({ [key]: sig });
 }
 

@@ -240,6 +240,10 @@ export function runAudio(force = false): void {
 
   const ffmpeg = ffmpegBin();
   const count = extractWavs(stale.flatMap((t) => t.parts.map((p) => p.bundle)));
+  if (!count)
+    throw new Error(
+      `aucun WAV extrait pour ${stale.length} piste(s) à refaire — AssetStudio n'a rien écrit.`,
+    );
   console.log(`✓ ${count} WAV extraits.`);
   const wavs = new Map(readdirSync(WAV_TMP).map((f) => [parsePath(f).name.toLowerCase(), f]));
 

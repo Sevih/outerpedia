@@ -4,7 +4,7 @@
  */
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, parse } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const cli = vi.hoisted(() => vi.fn());
@@ -17,9 +17,16 @@ vi.mock('../lib/bundle-manifest', () => ({
   bundlesFor: () => [{ fileSize: 1 }],
   bundlesSignature: () => 'SIG',
   stageBundles: () => join(process.env.GAMEDATA_ROOT!, 'input'),
+  assetName: (p: string) => parse(p).name,
+  expectedOutputs: () => new Set(['a', 'b']),
 }));
 
 let root: string;
+/** Le faux AssetStudio écrit ces fichiers, puis rend 0 comme le vrai. */
+const writes = (...names: string[]) =>
+  cli.mockImplementationOnce(() => {
+    for (const n of names) writeFileSync(join(root, 'extracted/bytes', n), '');
+  });
 const stamp = () => JSON.parse(readFileSync(join(root, 'extracted/.extract-stamp.json'), 'utf8'));
 
 beforeEach(() => {
@@ -58,8 +65,22 @@ describe('runTarget', () => {
     expect(existsSync(join(root, 'extracted/bytes/Ancien.bytes'))).toBe(false);
     expect(stamp()).toEqual({ images: 'IMG' }); // l'autre cible garde la sienne
 
+    writes('A.bytes', 'B.bytes');
     runTarget('bytes', false, []);
     expect(cli).toHaveBeenCalledTimes(2);
+    expect(stamp()).toEqual({ images: 'IMG', bytes: 'SIG' });
+  });
+
+  it('sortie trouée ou vide, code 0 : lève, et la passe suivante rejoue', async () => {
+    const { runTarget } = await import('./extract');
+    writes('A.bytes');
+    expect(() => runTarget('bytes', true, [])).toThrow(/1 fichier\(s\) manquant\(s\) sur 2.*\(b\)/);
+    expect(stamp()).toEqual({ images: 'IMG' });
+    writes();
+    expect(() => runTarget('bytes', false, [])).toThrow(/incomplète/);
+    expect(stamp()).toEqual({ images: 'IMG' });
+    writes('A.bytes', 'B.bytes');
+    runTarget('bytes', false, []);
     expect(stamp()).toEqual({ images: 'IMG', bytes: 'SIG' });
   });
 });

@@ -1,6 +1,7 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { crc32 } from 'node:zlib';
 import { describe, expect, it, vi } from 'vitest';
 import {
   assetName,
@@ -8,6 +9,7 @@ import {
   bundlesFor,
   bundlesSignature,
   closeOverDependencies,
+  expectedOutputs,
   selectBundles,
   type BundleInfo,
 } from './bundle-manifest';
@@ -145,6 +147,23 @@ describe('bundlePaths — ce que le client ne livre pas vs ce qui est cassé', (
   it('un bundle TRONQUÉ lève — une copie coupée ne s’extrait pas', () => {
     write(ATLAS_FX, ATLAS_FX.fileSize - 1);
     expect(() => bundlePaths([KR, ATLAS_FX], dir)).toThrow(/TRONQUÉ/);
+  });
+
+  it('un bundle de la bonne taille au mauvais CRC lève', () => {
+    write(KR);
+    const crc = crc32(Buffer.alloc(KR.fileSize));
+    expect(bundlePaths([{ ...KR, packedcrc: crc }], dir)).toHaveLength(1);
+    expect(() => bundlePaths([{ ...KR, packedcrc: crc + 1 }], dir)).toThrow(/ABÎMÉ/);
+  });
+
+  it('expectedOutputs : un fichier par table ou image des bundles livrés', () => {
+    const at = (x: BundleInfo, filename: string) => ({ ...x, filename });
+    write(KR);
+    const shipped = [TEMPLET, TEXTURE, UI_PREFAB, ATLAS].map((x) => at(x, KR.filename));
+    const all = [...shipped, at(TEXT, 'non-livre')];
+    expect([...expectedOutputs(all, BYTES, dir)]).toEqual(['charactertemplet']);
+    // Un prefab et un atlas ne donnent pas de fichier à leur nom.
+    expect([...expectedOutputs(all, IMAGES, dir)]).toEqual(['foo']);
   });
 
   it('tout présent à la bonne taille : aucun avertissement', () => {

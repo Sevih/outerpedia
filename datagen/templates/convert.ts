@@ -28,11 +28,26 @@ const OUT = gamedata('parsed');
 export function convert(): void {
   mkdirSync(OUT, { recursive: true });
   const files = readdirSync(IN).filter((f) => f.endsWith('.bytes'));
+  const live = new Set(files.map((f) => basename(f, '.bytes')));
+  const list = loadReadColumns();
+
+  // Extraction vide ou trouée : on s'arrête AVANT la purge, qui effacerait des
+  // tables encore bonnes.
+  const lost = Object.keys(list.columns).filter((t) => !live.has(t));
+  if (lost.length) {
+    console.error(
+      `❌ ${lost.length} table(s) que nos générateurs lisent absente(s) de ${IN} ` +
+        `(${files.length} .bytes) : ${lost.slice(0, 10).join(', ')}${lost.length > 10 ? ', …' : ''}\n` +
+        '  Rien n’a été converti ni purgé. Rejouer `pnpm datagen:extract bytes --force` ; si le jeu a\n' +
+        '  retiré la table, adapter le code puis `pnpm datagen:columns`.',
+    );
+    process.exitCode = 1;
+    return;
+  }
 
   // PURGE des tables FANTÔMES avant conversion : un .json dont le .bytes source
   // a disparu (table retirée du jeu) resterait sinon servi À VIE par `loadTable`.
   // Après ce run, `parsed/` reflète exactement le corpus extrait.
-  const live = new Set(files.map((f) => basename(f, '.bytes')));
   const ghosts = readdirSync(OUT).filter(
     (f) => f.endsWith('.json') && !live.has(basename(f, '.json')),
   );
@@ -42,10 +57,7 @@ export function convert(): void {
 
   let ok = 0;
   const errors: string[] = [];
-  const list = loadReadColumns();
-  const issues = Object.keys(list.columns)
-    .filter((t) => !live.has(t))
-    .map((t) => `${t} : table lue absente de l'extraction`);
+  const issues: string[] = [];
   for (const file of files) {
     try {
       const name = basename(file, '.bytes');

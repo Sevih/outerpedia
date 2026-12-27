@@ -23,6 +23,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, linkSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
+import { crc32 } from 'node:zlib';
 import { rmTree } from './fs';
 import { gamedata } from './paths';
 
@@ -32,6 +33,8 @@ export type BundleInfo = {
   /** Nom du fichier sur disque (32 hexa = hash du contenu, tourne à chaque patch). */
   filename: string;
   fileSize: number;
+  /** CRC32 du fichier tel que livré ; absent ou 0 = non contrôlé. */
+  packedcrc?: number;
   /** Chemins d'assets déclarés (`Assets/Editor/Resources/…`). */
   assets: string[];
   /** Noms (`name`) des bundles dont celui-ci dépend. */
@@ -69,6 +72,34 @@ export function selectBundles(infos: BundleInfo[], target: ExtractTarget): Bundl
       (a) => target.name.test(assetName(a)) && (!target.container || target.container.test(a)),
     ),
   );
+}
+
+/** Extensions d'assets qui donnent chacune un fichier du même nom à l'extraction ;
+ *  prefabs, atlas et polices n'en donnent pas forcément. */
+const EXPORTED = /\.(bytes|png|jpe?g)$/i;
+
+/**
+ * Noms (minuscules) des fichiers qu'une cible DOIT produire : un par asset déclaré
+ * par les bundles présents sur disque. AssetStudio rend le code 0 même quand il n'a
+ * rien écrit : c'est la seule preuve d'une extraction complète.
+ */
+export function expectedOutputs(
+  infos: BundleInfo[],
+  target: ExtractTarget,
+  dir = gamedata('files/bundles'),
+): Set<string> {
+  const names = new Set<string>();
+  for (const b of selectBundles(infos, target)) {
+    if (!existsSync(join(dir, b.filename))) continue; // non livré par ce client
+    for (const a of b.assets)
+      if (
+        EXPORTED.test(a) &&
+        target.name.test(assetName(a)) &&
+        (!target.container || target.container.test(a))
+      )
+        names.add(assetName(a).toLowerCase());
+  }
+  return names;
 }
 
 /** Fermeture transitive sur `dependencies` (ordre du manifeste, sans doublon). */
@@ -110,8 +141,9 @@ export function bundlesSignature(bundles: BundleInfo[]): string {
  * Chemins absolus des bundles PRÉSENTS sur disque. Deux absences que tout
  * oppose, et qu'il ne faut donc pas traiter pareil :
  *
- *  - TAILLE ≠ manifeste → la copie a été coupée en route. C'est une corruption,
- *    on lève : extraire un bundle tronqué donnerait des assets muets ou faux.
+ *  - TAILLE ou CRC ≠ manifeste → la copie est coupée ou abîmée. C'est une
+ *    corruption, on lève : AssetStudio sauterait le bundle en rendant le code 0
+ *    (audit du 27/12/2026, DG-2). 2 s pour les 1 156 bundles des images.
  *  - FICHIER ABSENT → le client ne le livre pas. Le manifeste DÉCLARE plus que
  *    l'installation ne contient (constaté le 08/09/2026, jeu 1.4.16 : les polices
  *    `tmpfont` JP/CNSC/CNTC sont au manifeste et absentes du client Steam, qui
@@ -125,18 +157,27 @@ export function bundlesSignature(bundles: BundleInfo[]): string {
  */
 export function bundlePaths(bundles: BundleInfo[], dir = gamedata('files/bundles')): string[] {
   const truncated: string[] = [];
+  const damaged: string[] = [];
   const unshipped: string[] = [];
   const paths: string[] = [];
   for (const b of bundles) {
     const p = join(dir, b.filename);
     if (!existsSync(p)) unshipped.push(b.name);
     else if (statSync(p).size !== b.fileSize) truncated.push(b.name);
+    else if (b.packedcrc && crc32(readFileSync(p)) !== b.packedcrc) damaged.push(b.name);
     else paths.push(p);
   }
   if (truncated.length) {
     throw new Error(
       `${truncated.length} bundle(s) TRONQUÉ(S) sur disque ` +
         `(${truncated.slice(0, 3).join(', ')}${truncated.length > 3 ? ', …' : ''}) — relancer le pull.`,
+    );
+  }
+  if (damaged.length) {
+    throw new Error(
+      `${damaged.length} bundle(s) ABÎMÉ(S) sur disque, bonne taille mais mauvais CRC ` +
+        `(${damaged.slice(0, 3).join(', ')}${damaged.length > 3 ? ', …' : ''}) — ` +
+        'les supprimer et relancer le pull.',
     );
   }
   if (unshipped.length) {
