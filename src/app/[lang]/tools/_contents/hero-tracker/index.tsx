@@ -199,6 +199,10 @@ export default async function HeroTracker({ lang }: { lang: Lang }) {
   for (const steps of Object.values(limitBreak)) for (const s of steps) addItem(s.recallItemId);
   for (const f of growth.fusion) for (const l of f.levels) addItem(l.cost.item.id);
 
+  // Plats et cadeaux : seul le nom de la langue affichée part au navigateur.
+  const named = <E extends { name: Record<Lang, string> }>(entries: E[]) =>
+    entries.map((e) => ({ ...e, name: lRec(e.name, lang) || e.name.en }));
+
   // Les pièces se groupent par élément : leurs noms viennent du dictionnaire
   // système, comme partout ailleurs sur le site.
   const elementNames = Object.fromEntries(
@@ -227,9 +231,9 @@ export default async function HeroTracker({ lang }: { lang: Lang }) {
       rules={{
         xpCurve: growth.xpCurve,
         affinityCurve: growth.affinityCurve,
-        gifts: growth.gifts,
+        gifts: named(growth.gifts),
         preferredGiftBonus: growth.preferredGiftBonus,
-        xpFood: growth.xpFood,
+        xpFood: named(growth.xpFood),
         skillUpgrade: growth.skillUpgrade,
         limitBreak,
         eeEnchant: growth.specialEquip.ee,

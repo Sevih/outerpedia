@@ -24,7 +24,8 @@ import { transcendLadder } from '@/lib/transcendence';
  */
 
 const dict = (en: string) => ({ ...emptyDict(), en });
-const item = (id: string, name = id) => ({ id, name: dict(name), icon: '', grade: 'normal' });
+const item = (id: string) => ({ id, name: dict(id), icon: '', grade: 'normal' });
+const named = (id: string, name: string) => ({ ...item(id), name });
 
 const RULES: GrowthRules = {
   // Niveaux 1..5 : 0, 100, 300, 600, 1000 d'XP cumulé.
@@ -32,14 +33,14 @@ const RULES: GrowthRules = {
   // Affinité 1..4 : 0, 1000, 3000, 7500 points cumulés.
   affinityCurve: [0, 1000, 3000, 7500],
   gifts: [
-    { ...item('g100', 'Small gift'), points: 100, presentType: 'present_01' },
-    { ...item('g500', 'Big gift'), points: 500, presentType: 'present_01' },
-    { ...item('g100b', 'Other small'), points: 100, presentType: 'present_02' },
+    { ...named('g100', 'Small gift'), points: 100, presentType: 'present_01' },
+    { ...named('g500', 'Big gift'), points: 500, presentType: 'present_01' },
+    { ...named('g100b', 'Other small'), points: 100, presentType: 'present_02' },
   ],
   preferredGiftBonus: 0.5,
   xpFood: [
-    { ...item('food250', 'Sandwich'), xp: 250 },
-    { ...item('food1000', 'Steak'), xp: 1000 },
+    { ...named('food250', 'Sandwich'), xp: 250 },
+    { ...named('food1000', 'Steak'), xp: 1000 },
   ],
   skillUpgrade: {
     '3': [
@@ -72,9 +73,9 @@ const FUSED: TrackedHero = {
   rarity: 3,
   element: 'water',
   fusionLevels: [
-    { level: 1, cost: { item: item('core', 'Fusion-Type Core'), count: 300 } },
-    { level: 2, cost: { item: item('core', 'Fusion-Type Core'), count: 150 } },
-    { level: 3, cost: { item: item('core', 'Fusion-Type Core'), count: 150 } },
+    { level: 1, cost: { item: item('core'), count: 300 } },
+    { level: 2, cost: { item: item('core'), count: 150 } },
+    { level: 3, cost: { item: item('core'), count: 150 } },
   ],
 };
 
@@ -334,9 +335,9 @@ describe('barèmes réels — limit break et transcendance chiffrés contre le j
   const REAL: GrowthRules = {
     xpCurve: growth.xpCurve,
     affinityCurve: growth.affinityCurve,
-    gifts: growth.gifts,
+    gifts: growth.gifts.map((g) => ({ ...g, name: g.name.en })),
     preferredGiftBonus: growth.preferredGiftBonus,
-    xpFood: growth.xpFood,
+    xpFood: growth.xpFood.map((f) => ({ ...f, name: f.name.en })),
     skillUpgrade: growth.skillUpgrade,
     limitBreak,
     eeEnchant: growth.specialEquip.ee,

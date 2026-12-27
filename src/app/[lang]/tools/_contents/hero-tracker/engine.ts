@@ -76,12 +76,15 @@ export interface LimitBreakCost {
   price: number;
 }
 
+/** Entrée de barème telle que le navigateur la reçoit : nom déjà dans sa langue. */
+export type Localized<E> = Omit<E, 'name'> & { name: string };
+
 export interface GrowthRules {
   /** XP CUMULÉ par niveau (index = niveau − 1). */
   xpCurve: number[];
   /** Points d'affinité CUMULÉS par niveau (index = niveau − 1). */
   affinityCurve: number[];
-  gifts: GiftItem[];
+  gifts: Localized<GiftItem>[];
   /**
    * Bonus du cadeau préféré (0,5 = +50 %), lu du jeu (`hero-growth.json`,
    * `TRUST_ENCHANT_INCREASE_VALUE`). TOUJOURS appliqué : offrir autre chose que
@@ -89,7 +92,7 @@ export interface GrowthRules {
    * compter serait un majorant pour rien.
    */
   preferredGiftBonus: number;
-  xpFood: XpFoodItem[];
+  xpFood: Localized<XpFoodItem>[];
   /** Barème d'amélioration de skill par rareté de base. */
   skillUpgrade: Record<string, SkillUpgradeRow[]>;
   /** Paliers de limit break par `${rarité}_${élément}` (clé de progression.json). */
@@ -329,7 +332,10 @@ function greedy<T extends { id: string }>(
 }
 
 /** XP manquant → plats, du plus nourrissant au plus petit. */
-export function foodBreakdown(xp: number, xpFood: XpFoodItem[]): Breakdown<XpFoodItem>[] {
+export function foodBreakdown(
+  xp: number,
+  xpFood: Localized<XpFoodItem>[],
+): Breakdown<Localized<XpFoodItem>>[] {
   return greedy(
     xp,
     xpFood.map((f) => ({ entry: f, value: f.xp })),
@@ -362,14 +368,14 @@ export function mergeBreakdowns<T extends { id: string }>(parts: Breakdown<T>[][
  */
 export function giftBreakdown(
   points: number,
-  gifts: GiftItem[],
+  gifts: Localized<GiftItem>[],
   presentType?: string,
   preferredBonus = 0,
-): Breakdown<GiftItem>[] {
+): Breakdown<Localized<GiftItem>>[] {
   const pool = presentType ? gifts.filter((g) => g.presentType === presentType) : gifts;
   // Un seul item par palier de points : cinq types partagent le même barème,
   // les empiler donnerait cinq fois « 1 cadeau à 1000 » pour un seul besoin.
-  const byPoints = new Map<number, GiftItem>();
+  const byPoints = new Map<number, Localized<GiftItem>>();
   for (const g of pool) if (!byPoints.has(g.points)) byPoints.set(g.points, g);
   // Le bonus ne s'applique QU'AU type préféré : sans type choisi, il ne veut
   // rien dire et on retombe sur le taux de base.

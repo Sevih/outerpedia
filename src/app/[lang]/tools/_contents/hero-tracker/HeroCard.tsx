@@ -445,7 +445,7 @@ export function HeroCard({
                 {foodBreakdown(need.xp, rules.xpFood).map((b) => (
                   <NeedChip
                     key={b.entry.id}
-                    asset={{ name: b.entry.name.en, icon: b.entry.icon, grade: b.entry.grade }}
+                    asset={{ name: b.entry.name, icon: b.entry.icon, grade: b.entry.grade }}
                     count={b.count}
                   />
                 ))}
@@ -457,7 +457,7 @@ export function HeroCard({
                 ).map((b) => (
                   <NeedChip
                     key={b.entry.id}
-                    asset={{ name: b.entry.name.en, icon: b.entry.icon, grade: b.entry.grade }}
+                    asset={{ name: b.entry.name, icon: b.entry.icon, grade: b.entry.grade }}
                     count={b.count}
                   />
                 ))}

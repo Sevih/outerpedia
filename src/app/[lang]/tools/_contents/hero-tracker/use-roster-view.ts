@@ -97,7 +97,7 @@ export function useRosterView({
         rows.push({
           id: b.entry.id,
           count: b.count,
-          asset: { name: b.entry.name.en, icon: b.entry.icon, grade: b.entry.grade },
+          asset: { name: b.entry.name, icon: b.entry.icon, grade: b.entry.grade },
         });
     }
     if (axis === 'all') {
@@ -105,7 +105,7 @@ export function useRosterView({
         rows.push({
           id: b.entry.id,
           count: b.count,
-          asset: { name: b.entry.name.en, icon: b.entry.icon, grade: b.entry.grade },
+          asset: { name: b.entry.name, icon: b.entry.icon, grade: b.entry.grade },
         });
     }
     return rows.sort((a, b) => b.count - a.count);
