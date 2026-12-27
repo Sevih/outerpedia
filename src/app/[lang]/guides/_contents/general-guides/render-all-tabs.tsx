@@ -6,7 +6,7 @@
  * les tests des guides ; jamais importé par une page.
  */
 import { isValidElement, type ReactNode } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToReadableStream, renderToStaticMarkup } from 'react-dom/server';
 
 function tabContents(node: unknown, out: ReactNode[], seen = new Set<unknown>()): void {
   if (node === null || typeof node !== 'object' || seen.has(node)) return;
@@ -31,4 +31,22 @@ export function renderAllTabs(page: ReactNode): string {
   const contents: ReactNode[] = [];
   tabContents(page, contents);
   return [page, ...contents].map((n) => renderToStaticMarkup(<>{n}</>)).join('\n');
+}
+
+/**
+ * Même rendu pour une page qui contient des composants asynchrones (Core
+ * Fusion) : `renderToStaticMarkup` les refuse. Une erreur de rendu est rejetée.
+ */
+export async function renderAllTabsAsync(page: ReactNode): Promise<string> {
+  const contents: ReactNode[] = [];
+  tabContents(page, contents);
+  const out: string[] = [];
+  for (const node of [page, ...contents]) {
+    const errors: unknown[] = [];
+    const stream = await renderToReadableStream(<>{node}</>, { onError: (e) => errors.push(e) });
+    await stream.allReady;
+    out.push(await new Response(stream).text());
+    if (errors.length > 0) throw errors[0];
+  }
+  return out.join('\n');
 }

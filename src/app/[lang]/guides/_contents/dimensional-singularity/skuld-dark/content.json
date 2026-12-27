@@ -145,7 +145,7 @@
           "reason": {
             "en": "Pick one — {P/Leo} brings a cooldown-reduction chain starter and {B/BT_INVINCIBLE}; {P/Demiurge Drakhan} brings AoE damage reduction, {S/PEN%} buff, {B/BT_BARRIER} and WG-damage support.",
             "jp": "どちらか一つを選んでください――「{P/Leo}」には、スキルターン短縮チェーンの起点となるスキルと「{B/BT_INVINCIBLE}」が含まれます。「{P/Demiurge Drakhan}」には、範囲ダメージ軽減、{S/PEN%}バフ、{B/BT_BARRIER}、およびWGダメージのサポートが含まれます。",
-            "kr": "하나를 선택하세요 — ‘{P/Leo}’는 재사용 대기시간 감소 연쇄의 시작 효과와 ‘{B/BT_INVINCIBLE}’를 제공하며, ‘{P/Demiurge Drakhan}’는 AoE 피해 감소, ‘{S/PEN%}’ 버프, ‘{B/BT_BARRIER}’ 및 WG 피해 지원 효과를 제공합니다.",
+            "kr": "하나를 선택하세요 — ‘{P/Leo}’는 재사용 대기시간 감소 연쇄의 시작 효과와 ‘{B/BT_INVINCIBLE}’을 제공하며, ‘{P/Demiurge Drakhan}’은 AoE 피해 감소, ‘{S/PEN%}’ 버프, ‘{B/BT_BARRIER}’ 및 WG 피해 지원 효과를 제공합니다.",
             "zh": "选一个——{P/Leo}提供了一个冷却时间缩减链的起始道具和{B/BT_INVINCIBLE}；{P/Demiurge Drakhan}则提供范围伤害减免、{S/PEN%}增益效果、{B/BT_BARRIER}以及对WG伤害的加成。",
             "fr": "Faites votre choix : « {P/Leo} » propose un déclencheur de chaîne de réduction des temps de recharge et « {B/BT_INVINCIBLE} » ; « {P/Demiurge Drakhan} » offre une réduction des dégâts de zone, un bonus « {S/PEN%} », « {B/BT_BARRIER} » et un soutien aux dégâts WG.",
             "es": "Elige uno — {P/Leo} aporta un iniciador de cadena de reducción de cooldown e {B/BT_INVINCIBLE}; {P/Demiurge Drakhan} aporta reducción de daño AoE, bono de {S/PEN%}, {B/BT_BARRIER} y soporte de daño WG."
