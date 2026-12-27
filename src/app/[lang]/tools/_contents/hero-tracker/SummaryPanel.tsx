@@ -144,7 +144,7 @@ export function SummaryPanel({
           <Tile label={labels.affinityPoints} value={short(total.affinityPoints)} />
         </div>
 
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-content-strong text-sm font-semibold">{labels.shoppingList}</h3>
           <div className="border-line-subtle bg-surface-sunken flex gap-0.5 rounded-lg border p-0.5">
             {(['all', ...NEED_AXES] as const).map((a) => (
