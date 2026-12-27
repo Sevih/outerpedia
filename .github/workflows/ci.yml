@@ -18,6 +18,14 @@ on:
   # "chore: … [skip ci]"`. La prod reste sur le commit d'avant ; le prochain
   # push sans le tag embarque tout (y compris ces commits-là).
 
+# Deux push rapprochés sur main passent l'un APRÈS l'autre, du contrôle au
+# déploiement : l'image part sous `latest`, un premier run fini en dernier
+# remettait en ligne l'ancienne version. Un run en file est remplacé par un plus
+# récent, qui contient ses commits. Les PR, elles, tournent chacune à part.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.run_id) || 'main' }}
+  cancel-in-progress: false
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: sevih/outerpedia # doit être en minuscules pour GHCR
