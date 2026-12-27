@@ -185,7 +185,7 @@ const zh: Record<TranslationKey, string> = {
   'tierlist.versus.view': '查看',
   'tierlist.versus.tools_count': '{count} 个排行榜',
   'page.tools.title': '异域战记 实用工具程序',
-  'page.tools.description': '异域战记工具：装备推荐器、队伍规划器、招募模拟器、进度追踪器等。',
+  'page.tools.description': '异域战记工具：伤害计算器、队伍规划器、招募模拟器、进度追踪器等。',
   'page.tool.meta_title': '{title} — Outerplane工具',
   // ─── Tools page UI ──────────────────────────────────────────────────────
   'tools.featured': '精选',

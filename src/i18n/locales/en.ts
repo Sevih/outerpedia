@@ -200,7 +200,7 @@ const en = {
   'tierlist.versus.tools_count': '{count} rankings',
   'page.tools.title': 'Outerplane Tools & Utilities',
   'page.tools.description':
-    'Outerplane tools: gear solver, team planner, pull simulator, progress tracker, and more.',
+    'Outerplane tools: damage calculator, team planner, pull simulator, progress tracker, and more.',
   'page.tool.meta_title': '{title} — Outerplane Tool',
   // ─── Tools page UI ──────────────────────────────────────────────────────
   'tools.featured': 'Featured',

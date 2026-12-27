@@ -190,7 +190,7 @@ const es: Record<TranslationKey, string> = {
   'tierlist.versus.tools_count': '{count} clasificaciones',
   'page.tools.title': 'Herramientas y Utilidades de Outerplane',
   'page.tools.description':
-    'Herramientas de Outerplane: solucionador de equipo, planificador de equipos, simulador de tiradas, seguimiento de progreso y más.',
+    'Herramientas de Outerplane: calculadora de daño, planificador de equipos, simulador de tiradas, seguimiento de progreso y más.',
   'page.tool.meta_title': '{title} — Herramienta de Outerplane',
   // ─── Tools page UI ──────────────────────────────────────────────────────
   'tools.featured': 'Destacadas',

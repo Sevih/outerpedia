@@ -188,7 +188,7 @@ const kr: Record<TranslationKey, string> = {
   'tierlist.versus.tools_count': '랭킹 {count}개',
   'page.tools.title': '아우터플레인 도구 & 유틸리티',
   'page.tools.description':
-    '아우터플레인 도구: 장비 솔버, 팀 플래너, 영입 시뮬레이터, 진행 트래커 등.',
+    '아우터플레인 도구: 피해 계산기, 팀 플래너, 영입 시뮬레이터, 진행 트래커 등.',
   'page.tool.meta_title': '{title} — Outerplane 툴',
   // ─── Tools page UI ──────────────────────────────────────────────────────
   'tools.featured': '추천 도구',

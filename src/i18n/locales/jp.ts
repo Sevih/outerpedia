@@ -189,7 +189,7 @@ const jp: Record<TranslationKey, string> = {
   'tierlist.versus.tools_count': '{count}件のランキング',
   'page.tools.title': 'アウタープレーン ツール & ユーティリティ',
   'page.tools.description':
-    'アウタープレーンのツール：装備ソルバー、チームプランナー、スカウトシミュレーター、進捗トラッカーなど。',
+    'アウタープレーンのツール：ダメージ計算機、チームプランナー、スカウトシミュレーター、進捗トラッカーなど。',
   'page.tool.meta_title': '{title} — Outerplaneツール',
   // ─── Tools page UI ──────────────────────────────────────────────────────
   'tools.featured': '注目のツール',
