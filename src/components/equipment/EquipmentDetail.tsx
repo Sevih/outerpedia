@@ -32,6 +32,8 @@ import type {
 
 /** Libellés pré-traduits par la page serveur. */
 export interface DetailLabels {
+  /** Nature de la pièce (arme, accessoire, EE…). */
+  kind: string;
   back: string;
   configure: string;
   enhancement: string;
@@ -380,7 +382,7 @@ export function EquipmentDetail({
                 className="text-2xs font-bold tracking-[0.2em] uppercase"
                 style={{ color: accent }}
               >
-                {model.kind}
+                {labels.kind}
               </span>
               <span className="text-light text-xs">{'★'.repeat(model.star)}</span>
               {model.mode && (

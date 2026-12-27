@@ -55,10 +55,11 @@ export default async function IrregularChaseMap({ lang, category, guides }: Cate
  * Nom de la COLLECTION d'une poursuite, dérivé du butin : le préfixe commun
  * aux noms des équipements du pool (« Gorgon's Wrath » / « Gorgon's Vanity »
  * → « Gorgon »), débarrassé du possessif ou de la particule finale ('s, の,
- * 의, 的, 之). `undefined` si les noms n'ont rien en commun — la ligne ne
- * s'affiche alors pas.
+ * 의, 的, 之) ; en espagnol le nom vient à la fin (« Ira de Gorgon »), ce sont
+ * alors les derniers mots communs. `undefined` si les noms n'ont rien en commun :
+ * la ligne ne s'affiche pas.
  */
-function collectionName(pieces: LootVariant[]): string | undefined {
+export function collectionName(pieces: Pick<LootVariant, 'name'>[]): string | undefined {
   const names = [...new Set(pieces.map((p) => p.name).filter(Boolean))];
   if (names.length < 2) return undefined;
   let prefix = names[0];
@@ -66,7 +67,11 @@ function collectionName(pieces: LootVariant[]): string | undefined {
     while (prefix && !n.startsWith(prefix)) prefix = prefix.slice(0, -1);
   }
   const cleaned = prefix.replace(/(?:['’]s?|の|의|的|之)?\s*$/u, '').trim();
-  return cleaned || undefined;
+  if (cleaned) return cleaned;
+  const words = names.map((n) => n.split(' ').reverse());
+  const same = words[0].findIndex((w, i) => words.some((other) => other[i] !== w));
+  const tail = words[0].slice(0, same).reverse().join(' ');
+  return tail.replace(/^de\s+/, '') || undefined;
 }
 
 /** Pin d'une poursuite : libellé + vignette du boss, butin dessous (desktop). */

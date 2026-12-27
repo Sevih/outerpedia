@@ -110,6 +110,7 @@ export default async function EquipmentDetailPage({
   }
 
   const labels: DetailLabels = {
+    kind: t(`page.equipment.kind.${model.kind}` as TranslationKey),
     back: t('equip.detail.back'),
     configure: t('equip.detail.configure'),
     enhancement: t('equip.detail.enhancement'),

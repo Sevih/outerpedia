@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { getT } from '@/i18n';
 import type { Lang } from '@/lib/i18n/config';
 import {
   characterBaseName,
@@ -21,7 +22,7 @@ import { TeamSlotCarousel } from './TeamSlotCarousel';
  * coup d'œil ce qu'il voit — élément, classe, rareté, badge de recrutement, nom.
  * Une face icon de 64 px ne porte que la moitié de ça.
  */
-export function TeamSlots({
+export async function TeamSlots({
   title,
   badge,
   slots,
@@ -41,6 +42,7 @@ export function TeamSlots({
   labels: { prev: string; next: string };
 }) {
   if (!slots.length) return null;
+  const starAria = (await getT(lang))('aria.star_rarity');
 
   // Une seule lecture des persos curés pour toute la section (badges de
   // recrutement) — comme le fait le roster.
@@ -93,6 +95,7 @@ export function TeamSlots({
                   rarity={c.rarity}
                   tags={characterTags(c, curated)}
                   href={href}
+                  starAriaLabel={starAria}
                 />
               ))}
             </TeamSlotCarousel>
