@@ -8,6 +8,14 @@
       "fr": "attaque Ensemble",
       "es": "Set Ataque"
     },
+    "shortName": {
+      "en": "Attack",
+      "jp": "攻撃",
+      "kr": "공격",
+      "zh": "攻击",
+      "fr": "Attaque",
+      "es": "Ataque"
+    },
     "icon": "TI_Icon_Set_Enchant_01",
     "tiers": [
       {
@@ -40,6 +48,14 @@
       "zh": "防御套装",
       "fr": "défense Ensemble",
       "es": "Set Defensa"
+    },
+    "shortName": {
+      "en": "Defense",
+      "jp": "防御",
+      "kr": "방어",
+      "zh": "防御",
+      "fr": "Défense",
+      "es": "Defensa"
     },
     "icon": "TI_Icon_Set_Enchant_02",
     "tiers": [
@@ -74,6 +90,14 @@
       "fr": "Vie Ensemble",
       "es": "Set Vida"
     },
+    "shortName": {
+      "en": "Life",
+      "jp": "生命",
+      "kr": "생명",
+      "zh": "生命",
+      "fr": "Vie",
+      "es": "Vida"
+    },
     "icon": "TI_Icon_Set_Enchant_03",
     "tiers": [
       {
@@ -104,8 +128,16 @@
       "jp": "会心セット",
       "kr": "치명 세트",
       "zh": "暴击套装",
-      "fr": "Critique touché Ensemble",
+      "fr": "Coup critique",
       "es": "Golpe crítico Set"
+    },
+    "shortName": {
+      "en": "Critical Hit",
+      "jp": "会心",
+      "kr": "치명",
+      "zh": "暴击",
+      "fr": "Coup critique",
+      "es": "Golpe crítico"
     },
     "icon": "TI_Icon_Set_Enchant_13",
     "tiers": [
@@ -140,6 +172,14 @@
       "fr": "Efficacité Ensemble",
       "es": "Set Efectividad"
     },
+    "shortName": {
+      "en": "Effectiveness",
+      "jp": "効果命中",
+      "kr": "적중",
+      "zh": "效果命中",
+      "fr": "Efficacité",
+      "es": "Efectividad"
+    },
     "icon": "TI_Icon_Set_Enchant_05",
     "tiers": [
       {
@@ -172,6 +212,14 @@
       "zh": "抵抗套装",
       "fr": "Ensemble de résilience",
       "es": "Resistencia Set"
+    },
+    "shortName": {
+      "en": "Resilience",
+      "jp": "抵抗",
+      "kr": "저항",
+      "zh": "抵抗",
+      "fr": "Résilience",
+      "es": "Resistencia"
     },
     "icon": "TI_Icon_Set_Enchant_06",
     "tiers": [
@@ -206,6 +254,14 @@
       "fr": "Ensemble de contre-attaques",
       "es": "Set Contraataque"
     },
+    "shortName": {
+      "en": "Counterattack",
+      "jp": "反撃",
+      "kr": "반격",
+      "zh": "反击",
+      "fr": "Contre-attaques",
+      "es": "Contraataque"
+    },
     "icon": "TI_Icon_Set_Enchant_07",
     "tiers": [
       {
@@ -238,6 +294,14 @@
       "zh": "开战防壁",
       "fr": "Set de fortification",
       "es": "Set Fortificación"
+    },
+    "shortName": {
+      "en": "Fortification",
+      "jp": "鉄壁",
+      "kr": "개전 방벽",
+      "zh": "开战防壁",
+      "fr": "Fortification",
+      "es": "Fortificación"
     },
     "icon": "TI_Icon_Set_Enchant_23",
     "tiers": [
@@ -306,6 +370,14 @@
       "fr": "Ensemble d'atténuation",
       "es": "Set Mitigación"
     },
+    "shortName": {
+      "en": "Mitigation",
+      "jp": "無力化",
+      "kr": "무력화",
+      "zh": "失效",
+      "fr": "Atténuation",
+      "es": "Mitigación"
+    },
     "icon": "TI_Icon_Set_Enchant_24",
     "tiers": [
       {
@@ -338,6 +410,14 @@
       "zh": "吸血套装",
       "fr": "Lifesteal Ensemble",
       "es": "Set Robo de Vida"
+    },
+    "shortName": {
+      "en": "Lifesteal",
+      "jp": "吸収",
+      "kr": "흡혈",
+      "zh": "吸血",
+      "fr": "Lifesteal",
+      "es": "Robo de Vida"
     },
     "icon": "TI_Icon_Set_Enchant_10",
     "tiers": [
@@ -372,6 +452,14 @@
       "fr": "Penetration Ensemble",
       "es": "Penetración Set"
     },
+    "shortName": {
+      "en": "Penetration",
+      "jp": "貫通",
+      "kr": "관통",
+      "zh": "穿透",
+      "fr": "Penetration",
+      "es": "Penetración"
+    },
     "icon": "TI_Icon_Set_Enchant_11",
     "tiers": [
       {
@@ -399,8 +487,16 @@
       "jp": "極大化セット",
       "kr": "극대화 세트",
       "zh": "暴伤套装",
-      "fr": "0",
+      "fr": "Frappe critique",
       "es": "Set Golpe Crítico"
+    },
+    "shortName": {
+      "en": "Critical Strike",
+      "jp": "極大化",
+      "kr": "극대화",
+      "zh": "暴伤",
+      "fr": "Frappe critique",
+      "es": "Golpe Crítico"
     },
     "icon": "TI_Icon_Set_Enchant_04",
     "tiers": [
@@ -435,6 +531,14 @@
       "fr": "vitesse Ensemble",
       "es": "VEL Set"
     },
+    "shortName": {
+      "en": "Speed",
+      "jp": "速度",
+      "kr": "속도",
+      "zh": "速度",
+      "fr": "Vitesse",
+      "es": "VEL"
+    },
     "icon": "TI_Icon_Set_Enchant_15",
     "tiers": [
       {
@@ -465,6 +569,14 @@
       "fr": "Bursting Ensemble",
       "es": "Set de Burst"
     },
+    "shortName": {
+      "en": "Bursting",
+      "jp": "炸裂",
+      "kr": "버스트",
+      "zh": "爆发",
+      "fr": "Bursting",
+      "es": "Burst"
+    },
     "icon": "TI_Icon_Set_Enchant_14",
     "tiers": [
       {
@@ -494,6 +606,14 @@
       "zh": "复仇套装",
       "fr": "Revenge Ensemble",
       "es": "Set de Venganza"
+    },
+    "shortName": {
+      "en": "Revenge",
+      "jp": "復讐",
+      "kr": "복수",
+      "zh": "复仇",
+      "fr": "Revenge",
+      "es": "Venganza"
     },
     "icon": "TI_Icon_Set_Enchant_16",
     "tiers": [
@@ -552,6 +672,14 @@
       "fr": "patience Ensemble",
       "es": "Conjunto Paciencia"
     },
+    "shortName": {
+      "en": "Patience",
+      "jp": "忍耐",
+      "kr": "인내",
+      "zh": "忍耐",
+      "fr": "Patience",
+      "es": "Paciencia"
+    },
     "icon": "TI_Icon_Set_Enchant_17",
     "tiers": [
       {
@@ -608,6 +736,14 @@
       "zh": "粉碎套装",
       "fr": "Pulverization Ensemble",
       "es": "Conjunto de Pulverización"
+    },
+    "shortName": {
+      "en": "Pulverization",
+      "jp": "粉砕",
+      "kr": "분쇄",
+      "zh": "粉碎",
+      "fr": "Pulverization",
+      "es": "Pulverización"
     },
     "icon": "TI_Icon_Set_Enchant_18",
     "tiers": [
@@ -698,6 +834,14 @@
       "fr": "immunité Ensemble",
       "es": "Conjunto de Inmunidad"
     },
+    "shortName": {
+      "en": "Immunity",
+      "jp": "免疫",
+      "kr": "면역",
+      "zh": "免疫",
+      "fr": "Immunité",
+      "es": "Inmunidad"
+    },
     "icon": "TI_Icon_Set_Enchant_19",
     "tiers": [
       {
@@ -770,6 +914,14 @@
       "fr": "Swiftness Ensemble",
       "es": "Set Agilidad"
     },
+    "shortName": {
+      "en": "Swiftness",
+      "jp": "機敏",
+      "kr": "기민",
+      "zh": "敏捷",
+      "fr": "Swiftness",
+      "es": "Agilidad"
+    },
     "icon": "TI_Icon_Set_Enchant_20",
     "tiers": [
       {
@@ -827,6 +979,14 @@
       "fr": "Weakness Ensemble",
       "es": "Conjunto de Debilidad"
     },
+    "shortName": {
+      "en": "Weakness",
+      "jp": "弱点",
+      "kr": "약점",
+      "zh": "弱点",
+      "fr": "Weakness",
+      "es": "Debilidad"
+    },
     "icon": "TI_Icon_Set_Enchant_21",
     "tiers": [
       {
@@ -881,6 +1041,14 @@
       "zh": "加强套装",
       "fr": "Hausse Ensemble",
       "es": "Set de Aumento"
+    },
+    "shortName": {
+      "en": "Augmentation",
+      "jp": "増強",
+      "kr": "증강",
+      "zh": "加强",
+      "fr": "Hausse",
+      "es": "Aumento"
     },
     "icon": "TI_Icon_Set_Enchant_22",
     "tiers": [

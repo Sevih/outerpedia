@@ -4314,10 +4314,10 @@
     "id": "208",
     "name": {
       "en": "Drown in Darkness!",
-      "jp": "0",
+      "jp": "",
       "kr": "어둠에 잠길지어다!",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "¡Húndete en la Oscuridad!"
     },
     "type": "unique_passive",
@@ -5980,8 +5980,8 @@
       "en": "Sweltering Heat!",
       "jp": "ツインファイアボール",
       "kr": "더워죽겠네!",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "¡Calor Sofocante!"
     },
     "type": "unique_passive",
@@ -9387,10 +9387,10 @@
     "id": "408",
     "name": {
       "en": "I Have Spirits!",
-      "jp": "0",
+      "jp": "",
       "kr": "정령은 있어요!",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "¡Tengo espíritus!"
     },
     "type": "unique_passive",
@@ -11016,10 +11016,10 @@
     "id": "508",
     "name": {
       "en": "Mana-Seeing Eyes",
-      "jp": "0",
+      "jp": "",
       "kr": "마력을 보는 눈",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Ojos que ven el maná"
     },
     "type": "unique_passive",
@@ -12670,10 +12670,10 @@
     "id": "558",
     "name": {
       "en": "Mana-Seeing Eyes",
-      "jp": "0",
+      "jp": "",
       "kr": "마력을 보는 눈",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Ojos que ven el maná"
     },
     "type": "unique_passive",
@@ -16256,10 +16256,10 @@
     "id": "708",
     "name": {
       "en": "If My Songs Reach You",
-      "jp": "0",
+      "jp": "",
       "kr": "나의 노래가 들린다면",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Si Mis Canciones Te Alcanzan"
     },
     "type": "unique_passive",
@@ -17768,10 +17768,10 @@
     "id": "808",
     "name": {
       "en": "Miss You",
-      "jp": "0",
+      "jp": "",
       "kr": "보고싶어",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Te Extraño"
     },
     "type": "unique_passive",
@@ -19263,10 +19263,10 @@
     "id": "908",
     "name": {
       "en": "For Master",
-      "jp": "0",
+      "jp": "",
       "kr": "오너를 위해",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Por el Amo"
     },
     "type": "unique_passive",
@@ -22288,10 +22288,10 @@
     "id": "1108",
     "name": {
       "en": "Little Snowfield Hunter",
-      "jp": "0",
+      "jp": "",
       "kr": "설원의 작은 사냥꾼",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Cazador de la Nieve"
     },
     "type": "unique_passive",
@@ -23882,10 +23882,10 @@
     "id": "1208",
     "name": {
       "en": "Thrill Seeker",
-      "jp": "0",
+      "jp": "",
       "kr": "스릴 중독자",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Buscador de Emociones"
     },
     "type": "unique_passive",
@@ -25537,10 +25537,10 @@
     "id": "1308",
     "name": {
       "en": "Dolly Passive",
-      "jp": "0",
+      "jp": "",
       "kr": "돌리 패시브",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Pasiva Dolly"
     },
     "type": "unique_passive",
@@ -27152,10 +27152,10 @@
     "id": "1408",
     "name": {
       "en": "Ghostly Maid",
-      "jp": "0",
+      "jp": "",
       "kr": "유령이자 메이드",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Fantasma y Doncella"
     },
     "type": "unique_passive",
@@ -31126,10 +31126,10 @@
     "id": "1608",
     "name": {
       "en": "Guardian Knight's Pride",
-      "jp": "0",
+      "jp": "",
       "kr": "호위기사의 긍지",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Orgullo del Caballero Guardián"
     },
     "type": "unique_passive",
@@ -32862,10 +32862,10 @@
     "id": "1708",
     "name": {
       "en": "Tainted Saintess",
-      "jp": "0",
+      "jp": "",
       "kr": "검게 물든 성녀",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Santa Corrupta"
     },
     "type": "unique_passive",
@@ -34451,10 +34451,10 @@
     "id": "1808",
     "name": {
       "en": "Love Love Love",
-      "jp": "0",
+      "jp": "",
       "kr": "사랑해사랑해사랑해",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Amor Amor Amor"
     },
     "type": "unique_passive",
@@ -36077,10 +36077,10 @@
     "id": "1908",
     "name": {
       "en": "Rin's Unique Passive",
-      "jp": "0",
+      "jp": "",
       "kr": "린 유니크 패시브",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Pasiva Única de Rin"
     },
     "type": "unique_passive",
@@ -39941,10 +39941,10 @@
     "id": "2008",
     "name": {
       "en": "Read or Die",
-      "jp": "0",
+      "jp": "",
       "kr": "Read or Die",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Leer o Morir"
     },
     "type": "unique_passive",
@@ -45589,10 +45589,10 @@
     "id": "2208",
     "name": {
       "en": "Heir of Scientific Inheritance",
-      "jp": "0",
+      "jp": "",
       "kr": "과학 유산의 계승자",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Heredero del Legado Científico"
     },
     "type": "unique_passive",
@@ -47289,10 +47289,10 @@
     "id": "2308",
     "name": {
       "en": "God is with Us",
-      "jp": "0",
+      "jp": "",
       "kr": "신께서 함께 하신다",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Dios con nosotros"
     },
     "type": "unique_passive",
@@ -49163,10 +49163,10 @@
     "id": "2408",
     "name": {
       "en": "Super Hero Time",
-      "jp": "0",
+      "jp": "",
       "kr": "슈퍼 히어로 타임",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Tiempo de Súper Héroe"
     },
     "type": "unique_passive",
@@ -50795,10 +50795,10 @@
     "id": "2508",
     "name": {
       "en": "Beth Unique Effect",
-      "jp": "0",
+      "jp": "",
       "kr": "베스 고유효과",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Efecto único Beth"
     },
     "type": "unique_passive",
@@ -55375,10 +55375,10 @@
     "id": "2808",
     "name": {
       "en": "Ruler of Gray Mana",
-      "jp": "0",
+      "jp": "",
       "kr": "회색 마력의 지배자",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Gobernante del Maná Gris"
     },
     "type": "unique_passive",
@@ -56976,10 +56976,10 @@
     "id": "2908",
     "name": {
       "en": "Nature's Representative",
-      "jp": "0",
+      "jp": "",
       "kr": "자연을 대신하는 자",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Representante Natural"
     },
     "type": "unique_passive",
@@ -58520,10 +58520,10 @@
     "id": "3008",
     "name": {
       "en": "Kate's Workshop",
-      "jp": "0",
+      "jp": "",
       "kr": "케이트의 공방",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Taller de Kate"
     },
     "type": "unique_passive",
@@ -59950,10 +59950,10 @@
     "id": "3108",
     "name": {
       "en": "Crystal Dash",
-      "jp": "0",
+      "jp": "",
       "kr": "수정 질주",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Dash Cristal"
     },
     "type": "unique_passive",
@@ -61539,10 +61539,10 @@
     "id": "3208",
     "name": {
       "en": "Let's Cook",
-      "jp": "0",
+      "jp": "",
       "kr": "조리 시작",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "A cocinar"
     },
     "type": "unique_passive",
@@ -62973,10 +62973,10 @@
     "id": "3308",
     "name": {
       "en": "Captain's Command",
-      "jp": "0",
+      "jp": "",
       "kr": "캡틴의 지휘",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Mando del Capitán"
     },
     "type": "unique_passive",
@@ -64425,10 +64425,10 @@
     "id": "3408",
     "name": {
       "en": "World-devouring Wolf King",
-      "jp": "0",
+      "jp": "",
       "kr": "세상을 삼킬 늑대왕",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Rey Lobo Devorador"
     },
     "type": "unique_passive",
@@ -69513,10 +69513,10 @@
     "id": "3608",
     "name": {
       "en": "Show Me the Patient",
-      "jp": "0",
+      "jp": "",
       "kr": "환자는 어디죠?",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Muéstrame paciente"
     },
     "type": "unique_passive",
@@ -71340,10 +71340,10 @@
     "id": "3708",
     "name": {
       "en": "Vast Odyssey",
-      "jp": "0",
+      "jp": "",
       "kr": "광활한 오딧세이",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Vasta Odisea"
     },
     "type": "unique_passive",
@@ -73273,10 +73273,10 @@
     "id": "3758",
     "name": {
       "en": "Vast Odyssey",
-      "jp": "0",
+      "jp": "",
       "kr": "광활한 오딧세이",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Vasta Odisea"
     },
     "type": "unique_passive",
@@ -79932,10 +79932,10 @@
     "id": "4108",
     "name": {
       "en": "Informant's Intuition",
-      "jp": "0",
+      "jp": "",
       "kr": "정보상의 직감",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Intuición Informante"
     },
     "type": "unique_passive",
@@ -81518,10 +81518,10 @@
     "id": "4208",
     "name": {
       "en": "Hero of a New Age",
-      "jp": "0",
+      "jp": "",
       "kr": "새 시대의 용사",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Héroe nueva era"
     },
     "type": "unique_passive",
@@ -97103,10 +97103,10 @@
     "id": "5008",
     "name": {
       "en": "Like A Blazing Flame",
-      "jp": "0",
+      "jp": "",
       "kr": "타오르는 불처럼",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Llama ardiente"
     },
     "type": "unique_passive",

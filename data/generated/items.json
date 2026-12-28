@@ -6607,18 +6607,18 @@
     "kind": "item",
     "name": {
       "en": "Hero Selection Chest",
-      "jp": "0",
+      "jp": "",
       "kr": "동료 선택 소환권 [DEV 테스트용]",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Cofre de Selección de Héroe [PRUEBA DEV]"
     },
     "desc": {
       "en": "You can obtain a hero of your choice.",
-      "jp": "0",
+      "jp": "",
       "kr": "내부 테스트용 상자. 사용하시면 안됩니다.",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Puedes obtener un héroe de tu elección."
     },
     "icon": "TI_CharacterCard_03",
@@ -6663,10 +6663,10 @@
     },
     "desc": {
       "en": "You can obtain one piece gear of your choice.",
-      "jp": "0",
+      "jp": "",
       "kr": "내용물 중 하나를 선택하여 획득할 수 있습니다.",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Puedes obtener una pieza de equipo a tu elección."
     },
     "icon": "TI_Equipment_Box01",
@@ -7306,7 +7306,7 @@
       "jp": "★2～3仲間スカウトチケット",
       "kr": "2~3성 동료 랜덤 소환권 [테스트]",
       "zh": "2~3星同伴随机召唤券",
-      "fr": "0",
+      "fr": "",
       "es": "Ticket de héroe aleatorio 2-3★"
     },
     "desc": {
@@ -7314,7 +7314,7 @@
       "jp": "★2～3の仲間のうち1体をランダムで獲得できる。",
       "kr": "2~3성 동료 중 1명을 영입할 수 있습니다. [테스트용 상자로, 인게임에서 습득할 수 없습니다.]",
       "zh": "可招募1名2~3星同伴。",
-      "fr": "0",
+      "fr": "",
       "es": "Recluta a 1 héroe de 2-3★."
     },
     "icon": "TI_CharacterCard_02",
@@ -7474,7 +7474,7 @@
       "jp": "★3仲間スカウトチケット",
       "kr": "3성 동료 랜덤 소환권 [테스트]",
       "zh": "3星同伴随机召唤券",
-      "fr": "0",
+      "fr": "",
       "es": "Boleto de héroe aleatorio 3★"
     },
     "desc": {
@@ -7482,7 +7482,7 @@
       "jp": "★3の仲間のうち1体をランダムで獲得できる。",
       "kr": "3성 동료 중 1명을 영입할 수 있습니다. [테스트용 상자로 인게임에서 습득할 수 없습니다.]",
       "zh": "可招募1名3星同伴。",
-      "fr": "0",
+      "fr": "",
       "es": "Recluta 1 héroe de 3★."
     },
     "icon": "TI_CharacterCard_02",
@@ -7522,7 +7522,7 @@
       "jp": "★1～5装備ランダムボックス【ユニーク以上】",
       "kr": "1~5성 장비 랜덤 상자 [영웅 이상] [테스트]",
       "zh": "1~5星装备随机箱 [英雄以上]",
-      "fr": "0",
+      "fr": "",
       "es": "Cofre de equipo aleatorio 1-5★ [Épico o superior]"
     },
     "desc": {
@@ -7530,7 +7530,7 @@
       "jp": "ユニークとレジェンドの★1～5装備の中からランダムで1個獲得できる。",
       "kr": "1~5성 영웅, 전설 등급의 장비 중 1개를 획득할 수 있습니다. [테스트용 상자로 인게임에서 습득할 수 없습니다.]",
       "zh": "可获得1个1~5星\\n英雄~传说级别装备。",
-      "fr": "0",
+      "fr": "",
       "es": "Obtén 1 pieza de equipo de 1-5★ de calidad épica a legendaria."
     },
     "icon": "TI_Equipment_Box01",
@@ -15826,7 +15826,7 @@
       "jp": "150ピース選択チケット（火属性）",
       "kr": "150 조각 선택권 (화속성)",
       "zh": "150碎片选择券（火属性）",
-      "fr": "0",
+      "fr": "",
       "es": "Boleto de selección de 150 Piezas (Fuego)"
     },
     "desc": {
@@ -15834,7 +15834,7 @@
       "jp": "火属性の仲間の中から一人のピースを選択して150個入手します。",
       "kr": "화속성 동료 중 한 명의 조각을 선택하여 150개 얻습니다.",
       "zh": "选择一位火属性同伴的碎片获得150个。",
-      "fr": "0",
+      "fr": "",
       "es": "Selecciona una Pieza de un héroe de Fuego y obtén 150."
     },
     "icon": "TI_CharacterCard_04",
@@ -15850,7 +15850,7 @@
       "jp": "150ピース選択チケット（水属性）",
       "kr": "150 조각 선택권 (수속성)",
       "zh": "150碎片选择券（水属性）",
-      "fr": "0",
+      "fr": "",
       "es": "Boleto de selección 150 piezas (Agua)"
     },
     "desc": {
@@ -15858,7 +15858,7 @@
       "jp": "水属性の仲間の中から一人のピースを選択して150個入手します。",
       "kr": "수속성 동료 중 한 명의 조각을 선택하여 150개 얻습니다.",
       "zh": "选择一位水属性同伴的碎片获得150个。",
-      "fr": "0",
+      "fr": "",
       "es": "Selecciona una pieza de un héroe de Agua y obtén 150."
     },
     "icon": "TI_CharacterCard_04",
@@ -15874,7 +15874,7 @@
       "jp": "150ピース選択チケット（地属性）",
       "kr": "150 조각 선택권 (지속성)",
       "zh": "150碎片选择券（土属性）",
-      "fr": "0",
+      "fr": "",
       "es": "Boleto de selección de 150 piezas (Tierra)"
     },
     "desc": {
@@ -15882,7 +15882,7 @@
       "jp": "地属性の仲間の中から一人のピースを選択して150個入手します。",
       "kr": "지속성 동료 중 한 명의 조각을 선택하여 150개 얻습니다.",
       "zh": "选择一位土属性同伴的碎片获得150个。",
-      "fr": "0",
+      "fr": "",
       "es": "Selecciona una Pieza de un héroe de Tierra y obtén 150."
     },
     "icon": "TI_CharacterCard_04",
@@ -15898,7 +15898,7 @@
       "jp": "150ピース選択チケット（光属性）",
       "kr": "150 조각 선택권 (명속성)",
       "zh": "150碎片选择券（光属性）",
-      "fr": "0",
+      "fr": "",
       "es": "Boleto de selección de 150 piezas (Luz)"
     },
     "desc": {
@@ -15906,7 +15906,7 @@
       "jp": "光属性の仲間の中から一人のピースを選択して150個入手します。",
       "kr": "명속성 동료 중 한 명의 조각을 선택하여 150개 얻습니다.",
       "zh": "选择一位光属性同伴的碎片获得150个。",
-      "fr": "0",
+      "fr": "",
       "es": "Selecciona una Pieza de un héroe de Luz y obtén 150."
     },
     "icon": "TI_CharacterCard_04",
@@ -15922,7 +15922,7 @@
       "jp": "150ピース選択チケット（闇属性）",
       "kr": "150 조각 선택권 (암속성)",
       "zh": "150碎片选择券（暗属性）",
-      "fr": "0",
+      "fr": "",
       "es": "Boleto de selección de 150 piezas (Oscuridad)"
     },
     "desc": {
@@ -15930,7 +15930,7 @@
       "jp": "闇属性の仲間の中から一人のピースを選択して150個入手します。",
       "kr": "암속성 동료 중 한 명의 조각을 선택하여 150개 얻습니다.",
       "zh": "选择一位暗属性同伴的碎片获得150个。",
-      "fr": "0",
+      "fr": "",
       "es": "Selecciona una Pieza de un héroe de Oscuridad y obtén 150."
     },
     "icon": "TI_CharacterCard_04",
@@ -25807,18 +25807,18 @@
     "kind": "item",
     "name": {
       "en": "Test Box 1st[Gem]",
-      "jp": "0",
+      "jp": "",
       "kr": "테스트 상자 - 1번 [보석]",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja de prueba 1[Gema]"
     },
     "desc": {
       "en": "Test Box 1st[Gem]",
-      "jp": "0",
+      "jp": "",
       "kr": "보석 아이템 테스트용",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Test Box 1ª[Gema]"
     },
     "icon": "GD_Item_GoldMask",
@@ -25831,18 +25831,18 @@
     "kind": "item",
     "name": {
       "en": "Test Box 2nd[Consumeble]",
-      "jp": "0",
+      "jp": "",
       "kr": "테스트 상자 - 2번 [소모품]",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja Prueba 2ª[Consumible]"
     },
     "desc": {
       "en": "Test Box 2nd[Consumeble]",
-      "jp": "0",
+      "jp": "",
       "kr": "소모품 테스트용",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja de Prueba 2.º [Consumible]"
     },
     "icon": "GD_Item_GoldMask",
@@ -25855,18 +25855,18 @@
     "kind": "item",
     "name": {
       "en": "Test Box 3rd[Crafting Material]",
-      "jp": "0",
+      "jp": "",
       "kr": "테스트 상자 - 3번 [제작재료]",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja de prueba 3ª[Material de elaboración]"
     },
     "desc": {
       "en": "Test Box 3rd[Crafting Material]",
-      "jp": "0",
+      "jp": "",
       "kr": "제작 재료 테스트용",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja Prueba 3ª[Material Cra.]"
     },
     "icon": "GD_Item_GoldMask",
@@ -25879,18 +25879,18 @@
     "kind": "item",
     "name": {
       "en": "Test Box 4th[Gift]",
-      "jp": "0",
+      "jp": "",
       "kr": "테스트 상자 - 4번 [선물]",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja Prueba 4.º[Regalo]"
     },
     "desc": {
       "en": "Test Box 4th[Gift]",
-      "jp": "0",
+      "jp": "",
       "kr": "선물 아이템 테스트용",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Test Box 4[Regalo]"
     },
     "icon": "GD_Item_GoldMask",
@@ -25903,18 +25903,18 @@
     "kind": "item",
     "name": {
       "en": "Test Box 5th[Chest Box A]",
-      "jp": "0",
+      "jp": "",
       "kr": "테스트 상자 - 5번 [상자A]",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja Prueba 5ª[Cofre A]"
     },
     "desc": {
       "en": "Test Box 5th[Chest Box A]",
-      "jp": "0",
+      "jp": "",
       "kr": "랜덤 상자 테스트용",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja Prueba 5ª[Cofre A]"
     },
     "icon": "GD_Item_GoldMask",
@@ -25927,18 +25927,18 @@
     "kind": "item",
     "name": {
       "en": "Test Box 6th[Chest Box B]",
-      "jp": "0",
+      "jp": "",
       "kr": "테스트 상자 - 6번 [상자B]",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja de prueba 6[Caja B]"
     },
     "desc": {
       "en": "Test Box 6th[Chest Box B]",
-      "jp": "0",
+      "jp": "",
       "kr": "랜덤 상자 테스트용",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja de Prueba 6.º [Caja B]"
     },
     "icon": "GD_Item_GoldMask",
@@ -25951,18 +25951,18 @@
     "kind": "item",
     "name": {
       "en": "Test Box 7th[Chest Box C]",
-      "jp": "0",
+      "jp": "",
       "kr": "테스트 상자 - 7번 [상자C]",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja Prueba 7ª[Cofre C]"
     },
     "desc": {
       "en": "Test Box 7th[Chest Box C]",
-      "jp": "0",
+      "jp": "",
       "kr": "랜덤 상자 테스트용",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja de Prueba 7ª[Caja de Tesoro C]"
     },
     "icon": "GD_Item_GoldMask",
@@ -25975,18 +25975,18 @@
     "kind": "item",
     "name": {
       "en": "Test Box 8th[Chest Box D]",
-      "jp": "0",
+      "jp": "",
       "kr": "테스트 상자 - 8번 [상자D]",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja Prueba 8.º[Caja D]"
     },
     "desc": {
       "en": "Test Box 8th[Chest Box D]",
-      "jp": "0",
+      "jp": "",
       "kr": "랜덤 상자 테스트용",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja de prueba 8[Caja D]"
     },
     "icon": "GD_Item_GoldMask",
@@ -25999,18 +25999,18 @@
     "kind": "item",
     "name": {
       "en": "Test Box 9th[Armor Set A]",
-      "jp": "0",
+      "jp": "",
       "kr": "테스트 상자 - 9번 [방어구세트A]",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja Prueba 9ª[Armadura A]"
     },
     "desc": {
       "en": "Test Box 9th[Armor Set A]",
-      "jp": "0",
+      "jp": "",
       "kr": "방어구 세트 상자 테스트용",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja Prueba 9ª[Armadura A]"
     },
     "icon": "GD_Item_GoldMask",
@@ -26023,18 +26023,18 @@
     "kind": "item",
     "name": {
       "en": "Test Box 10th[Armor Set B]",
-      "jp": "0",
+      "jp": "",
       "kr": "테스트 상자 - 10번 [방어구세트B]",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja prueba 10[Armadura B]"
     },
     "desc": {
       "en": "Test Box 10th[Armor Set B]",
-      "jp": "0",
+      "jp": "",
       "kr": "방어구 세트 상자 테스트용",
-      "zh": "0",
-      "fr": "0",
+      "zh": "",
+      "fr": "",
       "es": "Caja de Prueba 10.º [Conjunto de Armadura B]"
     },
     "icon": "GD_Item_GoldMask",
