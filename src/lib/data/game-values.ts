@@ -272,6 +272,16 @@ export const GAME_VALUES: Record<string, GameValue> = {
     get: () => checkinOver('weekly.guildCheckin', 7),
     format: 'number',
   },
+  // Missions de la Singularity par semaine, puis missions du Joint Challenge par mois :
+  // ether-income/data.ts.
+  'ether-weekly-singularity-missions': {
+    get: () => etherAmount('weekly.singularityMissions'),
+    format: 'number',
+  },
+  'ether-monthly-joint-mission': {
+    get: () => etherAmount('monthly.jointMission'),
+    format: 'number',
+  },
   'ether-monthly-free-pack': { get: () => etherAmount('monthly.freePack'), format: 'number' }, // :48
   // :50, présence mensuelle (400 sur 15 jours) ramenée à 30 jours (le calculateur tape 750).
   'ether-monthly-checkin': {

@@ -61,7 +61,7 @@ export const WEEKLY_SOURCES: EtherSource[] = [
   { id: 'weekly.arena', amount: 400, ranked: 'arena' },
   { id: 'weekly.missions', amount: gameAmount('ether-weekly-missions') },
   { id: 'weekly.guildCheckin', amount: gameAmount('ether-weekly-guild-checkin') },
-  { id: 'weekly.singularityMissions', amount: 250 },
+  { id: 'weekly.singularityMissions', amount: gameAmount('ether-weekly-singularity-missions') },
 ];
 
 export const MONTHLY_SOURCES: EtherSource[] = [
@@ -72,7 +72,7 @@ export const MONTHLY_SOURCES: EtherSource[] = [
   { id: 'monthly.surveyHub', amount: 500 },
   { id: 'monthly.checkin', amount: gameAmount('ether-monthly-checkin') },
   { id: 'monthly.maintenance', amount: 400 },
-  { id: 'monthly.jointMission', amount: 880 },
+  { id: 'monthly.jointMission', amount: gameAmount('ether-monthly-joint-mission') },
   { id: 'monthly.guildRaid', amount: 200, ranked: 'guildRaid', monthsPerCycle: 2 },
   { id: 'monthly.worldBoss', amount: 60, ranked: 'worldBoss', monthsPerCycle: 2 },
 ];

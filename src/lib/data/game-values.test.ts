@@ -56,6 +56,8 @@ describe('GAME_VALUES — chaque clé se lit dans sa table', () => {
     expect(GAME_VALUES['ether-weekly-free-pack'].get()).toBe(75);
     expect(GAME_VALUES['ether-weekly-missions'].get()).toBe(150);
     expect(GAME_VALUES['ether-weekly-guild-checkin'].get()).toBe(150);
+    expect(GAME_VALUES['ether-weekly-singularity-missions'].get()).toBe(250);
+    expect(GAME_VALUES['ether-monthly-joint-mission'].get()).toBe(880);
     expect(GAME_VALUES['ether-monthly-free-pack'].get()).toBe(150);
     expect(GAME_VALUES['ether-monthly-checkin'].get()).toBe(800);
   });
