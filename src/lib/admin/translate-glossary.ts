@@ -156,15 +156,119 @@ export function buildGlossary(
 }
 
 /**
- * Termes de mécanique imposés, choisis par sevih (11/12 15:32 : « va pour skill
- * chain ») : repérés sans casse et au pluriel (« skill chains »), à la différence
- * des noms. Forme du jeu la plus fréquente dans ses descriptions de compétences
- * (TextSkill, 11/12) : jp チェーンスキル 73 fois (スキルチェイン 0), zh 连携技能 133
- * fois (技能连锁 0), kr 스킬 체인 79. Rien en fr ni en es : les lignes du jeu sont
- * abrégées (« Chaîne de comp », « Cadena de Hab »).
+ * Termes de mécanique imposés, choisis par sevih (11/12 pour « Skill Chain » ;
+ * 28/12 pour les autres et pour « attaque conjointe ») : repérés sans casse et au
+ * pluriel (« skill chains »), à la différence des noms. Forme du jeu la plus
+ * fréquente dans ses textes ; en fr et en es, où le jeu abrège, sa forme en toutes
+ * lettres, avec son pluriel. `en` : les façons de le dire en anglais.
+ *
+ * Laissés au traducteur (même accord) : Buff, Debuff, Enraged, Break, et « Starter »,
+ * « Finisher », « Companion » seuls, qui ont un sens courant.
  */
-const MECHANIC_TERMS: Array<{ en: string; tr: Partial<Record<GlossaryLang, string>> }> = [
-  { en: 'Skill Chain', tr: { kr: '스킬 체인', jp: 'チェーンスキル', zh: '连携技能' } },
+const MECHANIC_TERMS: Array<{
+  en: string[];
+  tr: Record<'jp' | 'kr' | 'zh', string> & Record<'fr' | 'es', [one: string, many: string]>;
+}> = [
+  {
+    en: ['Skill Chain', 'Chain Skill', 'Chain Attack'],
+    tr: {
+      jp: 'チェーンスキル',
+      kr: '스킬 체인',
+      zh: '连携技能',
+      fr: ['chaîne de compétences', 'chaînes de compétences'],
+      es: ['cadena de habilidades', 'cadenas de habilidades'],
+    },
+  },
+  {
+    en: ['Dual Attack'],
+    tr: {
+      jp: '連携',
+      kr: '협공',
+      zh: '夹攻',
+      fr: ['attaque conjointe', 'attaques conjointes'],
+      es: ['ataque dual', 'ataques duales'],
+    },
+  },
+  {
+    en: ['Extra Turn'],
+    tr: {
+      jp: '追加ターン',
+      kr: '추가 턴',
+      zh: '额外回合',
+      fr: ['tour supplémentaire', 'tours supplémentaires'],
+      es: ['turno extra', 'turnos extra'],
+    },
+  },
+  {
+    en: ['Cooldown'],
+    tr: {
+      jp: 'スキルターン',
+      kr: '쿨타임',
+      zh: '冷却时间',
+      fr: ['temps de recharge', 'temps de recharge'],
+      es: ['tiempo de recarga', 'tiempos de recarga'],
+    },
+  },
+  {
+    en: ['Weakness Gauge'],
+    tr: {
+      jp: 'WG',
+      kr: 'WG',
+      zh: 'WG',
+      fr: ['jauge de faiblesse', 'jauges de faiblesse'],
+      es: ['barra de debilidad', 'barras de debilidad'],
+    },
+  },
+  {
+    en: ['Ultimate Skill', 'Ultimate'],
+    tr: {
+      jp: '必殺スキル',
+      kr: '필살기',
+      zh: '必杀技',
+      fr: ['compétence ultime', 'compétences ultimes'],
+      es: ['habilidad definitiva', 'habilidades definitivas'],
+    },
+  },
+  {
+    en: ['Fixed Damage'],
+    tr: {
+      jp: '固定ダメージ',
+      kr: '고정 피해',
+      zh: '固定伤害',
+      fr: ['dégâts fixes', 'dégâts fixes'],
+      es: ['daño fijo', 'daños fijos'],
+    },
+  },
+  {
+    en: ['Chain Starter'],
+    tr: {
+      jp: 'チェーン(初手)',
+      kr: '체인 스타터',
+      zh: '连携起始',
+      fr: ['démarreur de chaîne', 'démarreurs de chaîne'],
+      es: ['inicial de cadena', 'iniciales de cadena'],
+    },
+  },
+  {
+    en: ['Chain Companion'],
+    tr: {
+      jp: 'チェーン(汎用)',
+      kr: '체인 컴패니언',
+      zh: '连携自由',
+      fr: ['compagnon de chaîne', 'compagnons de chaîne'],
+      es: ['compañero de cadena', 'compañeros de cadena'],
+    },
+  },
+  {
+    en: ['Chain Finisher'],
+    tr: {
+      jp: 'チェーン(トドメ)',
+      kr: '체인 피니셔',
+      zh: '连携收尾',
+      fr: ['finisseur de chaîne', 'finisseurs de chaîne'],
+      es: ['finalizador de cadena', 'finalizadores de cadena'],
+    },
+  },
 ];
 
 /** Un motif sans casse, pluriel en s admis (« Skill Chain » → skill chain, Skill Chains…). */
@@ -197,24 +301,29 @@ export function glossaryMatcher(glossary: Glossary, lang: GlossaryLang): Glossar
   if (!byLang) matchers.set(glossary, (byLang = new Map()));
   if (byLang.has(lang)) return byLang.get(lang) ?? null;
   const pairs = glossary.entries[lang];
-  const mechanic = MECHANIC_TERMS.flatMap((t) =>
-    t.tr[lang] ? [{ en: t.en, tr: t.tr[lang] }] : [],
-  );
+  const mechanic = MECHANIC_TERMS.flatMap(({ en, tr }) => en.map((x) => ({ en: x, tr: tr[lang] })));
+  // Le plus long d'abord, noms et termes mêlés : « Ultimate Skill » avant « Ultimate ».
   const alts = [
-    ...mechanic.map((t) => looseSource(t.en)),
-    ...pairs
-      .map(([en]) => en)
-      .sort((a, b) => b.length - a.length)
-      .map((en) => en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
-  ];
+    ...mechanic.map(({ en }) => ({ en, source: looseSource(en) })),
+    ...pairs.map(([en]) => ({ en, source: en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') })),
+  ]
+    .sort((a, b) => b.en.length - a.en.length)
+    .map((x) => x.source);
   const official = new Map(pairs);
-  const loose = new Map(mechanic.map((t) => [t.en.toLowerCase(), t.tr]));
+  const loose = new Map(
+    mechanic.flatMap(({ en, tr }) => {
+      const [one, many] = typeof tr === 'string' ? [tr, tr] : tr;
+      return [
+        [en.toLowerCase(), one],
+        [`${en.toLowerCase()}s`, many],
+      ];
+    }),
+  );
   const m = alts.length
     ? {
         re: new RegExp(`(?<![\\p{L}\\p{N}])(?:${alts.join('|')})(?![\\p{L}\\p{N}])`, 'gu'),
         official,
-        lookup: (match: string) =>
-          official.get(match) ?? loose.get(match.toLowerCase().replace(/s$/, '')),
+        lookup: (match: string) => official.get(match) ?? loose.get(match.toLowerCase()),
       }
     : null;
   byLang.set(lang, m);

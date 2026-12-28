@@ -99,12 +99,15 @@ function toDeeplXml(text: string, ctx: XmlCtx = NO_CTX): DeeplXml {
     xml += shown ? `<x i="${tokens.length}">${xmlEscape(shown)}</x>` : `<x i="${tokens.length}"/>`;
     tokens.push(token);
   };
-  const prose = (s: string) => {
+  // `from` : où `s` commence dans `text`. Un terme en tête de phrase prend sa majuscule.
+  const prose = (s: string, from: number) => {
     let last = 0;
     for (const m of ctx.names ? s.matchAll(ctx.names.re) : []) {
       const at = m.index ?? 0;
-      const official = ctx.names?.lookup(m[0]);
-      if (!official) continue;
+      const found = ctx.names?.lookup(m[0]);
+      if (!found) continue;
+      const first = /(?:^|[.!?\n])\s*$/.test(text.slice(0, from + at));
+      const official = first ? found[0].toUpperCase() + found.slice(1) : found;
       if (at > last) xml += xmlEscape(s.slice(last, at));
       names.push({ i: tokens.length, en: m[0] });
       put(official, official);
@@ -115,11 +118,11 @@ function toDeeplXml(text: string, ctx: XmlCtx = NO_CTX): DeeplXml {
   let last = 0;
   for (const m of text.matchAll(PROTECT)) {
     const at = m.index ?? 0;
-    if (at > last) prose(text.slice(last, at));
+    if (at > last) prose(text.slice(last, at), last);
     put(m[0], ctx.label(m[0]));
     last = at + m[0].length;
   }
-  if (last < text.length) prose(text.slice(last));
+  if (last < text.length) prose(text.slice(last), last);
   return { xml, tokens, names };
 }
 

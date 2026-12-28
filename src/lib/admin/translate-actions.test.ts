@@ -232,6 +232,21 @@ describe('autoTranslate — libellés des tags et noms propres du jeu (R-032 bis
     ]);
   });
 
+  it('un terme imposé prend sa majuscule en tête de phrase, pas ailleurs', async () => {
+    glossaryState.value = { glossary };
+    const fetchMock = fakeDeepl((xml) => xml);
+    await autoTranslate(['Extra turn on kill. Dual attacks, extra turns.\nCooldown'], ['fr']);
+    const xml = JSON.stringify(sent(fetchMock, 0));
+    for (const shown of [
+      'Tour supplémentaire',
+      'Attaques conjointes',
+      'tours supplémentaires',
+      'Temps de recharge',
+    ])
+      // prettier-ignore
+      expect(xml).toContain(`>${shown}<`);
+  });
+
   it('un nom déplacé et sa balise refermée reviennent à leur place', async () => {
     glossaryState.value = { glossary };
     fakeDeepl(() => '<x i="1">闪电风暴</x>由<x i="0">麦克斯威尔</x>释放，攻击<x i="2"/>的目标。');

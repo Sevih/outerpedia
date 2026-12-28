@@ -162,10 +162,10 @@ describe('glossaryMatcher et glossaryTermsIn', () => {
     ]);
   });
 });
-describe('termes de mécanique imposés : Skill Chain', () => {
+describe('termes de mécanique imposés', () => {
   const g = buildGlossary([c('monster', MAXWELL)], [MAXWELL]);
 
-  it('repéré sans casse et au pluriel, avec la forme du jeu ; rien en fr ni en es', () => {
+  it('repéré sans casse et au pluriel, avec la forme du jeu', () => {
     const kr = glossaryMatcher(g, 'kr')!;
     const text = 'Skill Chain, skill chains and SKILL CHAIN; not skill chainsaw.';
     const found = [...text.matchAll(kr.re)].map((x) => x[0]);
@@ -173,7 +173,30 @@ describe('termes de mécanique imposés : Skill Chain', () => {
     expect(found.map((f) => kr.lookup(f))).toEqual(['스킬 체인', '스킬 체인', '스킬 체인']);
     expect(glossaryMatcher(g, 'jp')!.lookup('skill chain')).toBe('チェーンスキル');
     expect(glossaryMatcher(g, 'zh')!.lookup('Skill Chains')).toBe('连携技能');
-    expect([...text.matchAll(glossaryMatcher(g, 'fr')!.re)]).toEqual([]);
+    expect(found.map((f) => glossaryMatcher(g, 'fr')!.lookup(f))).toEqual([
+      'chaîne de compétences',
+      'chaînes de compétences',
+      'chaîne de compétences',
+    ]);
+  });
+
+  it('le plus long l’emporte ; les mots laissés au traducteur ne sont pas repérés', () => {
+    const fr = glossaryMatcher(g, 'fr')!;
+    const seen = (text: string) => [...text.matchAll(fr.re)].map((x) => fr.lookup(x[0]));
+    expect(seen('her ultimate skill, dual attacks and Chain Finishers')).toEqual([
+      'compétence ultime',
+      'attaques conjointes',
+      'finisseurs de chaîne',
+    ]);
+    expect(seen('Buff, debuff, enraged, break, a starter, the finisher, a companion')).toEqual([]);
+  });
+
+  it('un nom du jeu qui commence par un terme garde sa traduction entière', () => {
+    const name = { ...MAXWELL, en: 'Ultimate Maxwell', fr: 'Maxwell suprême' };
+    const m = glossaryMatcher(buildGlossary([c('monster', name)], [name]), 'fr')!;
+    expect([...'Ultimate Maxwell'.matchAll(m.re)].map((x) => m.lookup(x[0]))).toEqual([
+      'Maxwell suprême',
+    ]);
   });
 });
 
