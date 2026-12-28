@@ -31,9 +31,11 @@ Les transitions automatiques de l'animator (fin de clip vers l'état suivant, sa
 
 - Bursts de K : `2000001_Skill_2_Upgrade` (1 000 ‰) puis `_Upgrade_2` (300 ‰).
 - S1 de Lisha Core Fusion : `2700005_Skill_1` (750 ‰) puis `_Skill_1_Finish` (250 ‰).
-- S1 d'Ame : sous A, `2000065_Skill_1_1` (500 ‰) puis `_Skill_2_1` (500 ‰) ; sous B, `_Skill_1_2` (500 ‰) puis `_Skill_2_2` (1 000 ‰). Les lignes d'Ame S1 des tableaux ci-dessous (« 500 quel que soit A/B ») sont donc fausses sous A et B.
+- S1 d'Ame : sous A (Sakura, Chiru), `2000065_Skill_1_1` (500 ‰) puis `_Skill_2_1` (500 ‰) ; sous B (Ume Ichirin), `_Skill_1_2` (500 ‰) puis `_Skill_2_2` (1 000 ‰). Les lignes d'Ame S1 des tableaux ci-dessous (« 500 quel que soit A/B ») sont donc fausses sous A et B.
 
-Dans les trois cas, `EventSkillFinish` n'est que dans le second clip, tous les coups du premier tombent avant la transition, et le premier coup du second tombe après le fondu (K : 0,94 s contre 0,56 ; Lisha : 1,07 contre 0,25 ; Ame : fondu nul). Le second clip est donc scanné seul : deux cascades (§ 1.3). Lu dans les fichiers, pas mesuré en jeu.
+Dans les trois cas, `EventSkillFinish` n'est que dans le second clip, tous les coups du premier tombent avant la transition, et le premier coup du second tombe après le fondu (K : 0,94 s contre 0,56 ; Lisha : 1,07 contre 0,25 ; Ame : fondu nul). Le second clip est donc scanné seul : deux cascades (§ 1.3). Lu dans les fichiers ; Ame sous B est mesurée en jeu (28/12/2026, vidéo de Sevih contre Harshna) : 17 coups au point près, total 132 343 (`src/lib/damage/ame-ume-singularity.test.ts`). K, Lisha et Ame sous A ne le sont pas.
+
+La même mesure montre ce qui bouge quand le boss de Dimensional Singularity change de rang pendant une attaque : sa DEF suit le rang à chaque coup, ses options de rang et l'ATK que lit Thumping Odyssey restent celles du lancer. Le total d'une cascade est fixé à son premier coup, le dernier coup comble.
 
 ### 1.3 Ce que voit le scan du facteur total
 
@@ -65,7 +67,7 @@ Les conditions `*_HAS_BUFF` lisent un groupe de `ToolTipGroupTemplet` (`CCharact
 | `BT_ADDITIVE_ATTACK_ON_EVENT` | `tower_element_52312_1`, `tower_element_52318_1`, `monad_gate_monster_19`                                | monstres                                                                         | —                                           |
 | `BT_SEAL_ADDITIVE_ATTACK`     | `2000084_2_3`, `trancendent_8_seal_additive_attack`, `Q19`, `4086013_4_2`, `event_monster_buff_12st_453` | posé sur l'équipe adverse                                                        | bloque la suite, garde Ame S1 sur l'index 0 |
 
-Côté Ame, `CBuff` (l.2399) ne fait que basculer l'objet rendu (`ToggleObject(1/2)`) ; `CBattleManager` (l.591) remplace le templet `Test_Skip_Finish` par `2000065_SKIP_A` ou `_B` selon le buff.
+Côté Ame, `CBuff` (l.2399) ne fait que basculer l'objet rendu (`ToggleObject(1/2)`) ; `CBattleManager` (l.591) remplace le templet `Test_Skip_Finish` par `2000065_SKIP_A` ou `_B` selon le buff. Mais le clip passé d'aujourd'hui (`2000065_Skill_3_Skip`) joue `Skip_Finish_Earth` (1 000 ‰), que ce code ne remplace pas : S3 passé sous B (Ume Ichirin) = 1 000 ‰, pas 1 200. Mesuré le 28/12/2026 (231 778, `ame-harshna-e-s3-skip.json`). Les lignes `2000065_SKIP_A` et `_B` ne sont donc jouées par aucun clip.
 
 ## 2. Confrontation aux mesures
 
