@@ -17,12 +17,12 @@
       "es": "El daño de {D/BT_DOT_CURSE} y el Daño Fijo no supera los 10,000."
     },
     {
-      "en": "S2 removes {D/BT_REMOVE_BUFF}, inflicts {D/BT_AGGRO} for 3 turns, and {B/BT_REMOVE_DEBUFF} from the boss if it crits.",
-      "jp": "S2は{D/BT_REMOVE_BUFF}を解除し、3ターンの{D/BT_AGGRO}を付与、会心時は{B/BT_REMOVE_DEBUFF}で自身の弱体を解除する。",
-      "kr": "S2는 {D/BT_REMOVE_BUFF}를 해제하고, 3턴 동안 {D/BT_AGGRO}을 부여하며, 치명타 시 {B/BT_REMOVE_DEBUFF}로 자신의 약화를 해제한다.",
-      "zh": "S2解除{D/BT_REMOVE_BUFF}，造成3回合{D/BT_AGGRO}，暴击时{B/BT_REMOVE_DEBUFF}解除自身弱化效果。",
-      "fr": "Son S2 applique {D/BT_REMOVE_BUFF}, inflige {D/BT_AGGRO} pendant 3 tours, et {B/BT_REMOVE_DEBUFF} sur le boss en cas de coup critique.",
-      "es": "S2 elimina {D/BT_REMOVE_BUFF}, inflige {D/BT_AGGRO} durante 3 turnos, y {B/BT_REMOVE_DEBUFF} al jefe si es crítico."
+      "en": "S2 inflicts {D/BT_REMOVE_BUFF} and {D/BT_AGGRO} for 3 turns, and if it crits, {B/BT_REMOVE_DEBUFF} on herself.",
+      "jp": "S2は{D/BT_REMOVE_BUFF}と3ターンの{D/BT_AGGRO}を付与し、会心時は自身に{B/BT_REMOVE_DEBUFF}を発動する。",
+      "kr": "S2는 {D/BT_REMOVE_BUFF}와 3턴 동안 {D/BT_AGGRO}을 부여하며, 치명타 시 자신에게 {B/BT_REMOVE_DEBUFF}를 적용한다.",
+      "zh": "S2施加{D/BT_REMOVE_BUFF}和3回合{D/BT_AGGRO}，暴击时对自身施加{B/BT_REMOVE_DEBUFF}。",
+      "fr": "Son S2 inflige {D/BT_REMOVE_BUFF} et {D/BT_AGGRO} pendant 3 tours, et en cas de coup critique, {B/BT_REMOVE_DEBUFF} sur elle-même.",
+      "es": "S2 inflige {D/BT_REMOVE_BUFF} y {D/BT_AGGRO} durante 3 turnos y, si es crítico, {B/BT_REMOVE_DEBUFF} sobre sí misma."
     }
   ]
 }
