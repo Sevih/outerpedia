@@ -188,7 +188,7 @@ pnpm editorial:pull      # pool éditorial (BD 4-cut + wallpapers faits main) de
 > les assets curés — il sert au flux de **publication** (collect + push) quand on
 > datamine du nouveau contenu, pas à l'onboarding.
 
-`pnpm dev` enchaîne déjà `clean:all → dev-refresh (pull→extract→convert→build→
+`pnpm dev` enchaîne déjà `clean → dev-refresh (pull→extract→convert→build→
 promote+collect news)` en tête, mais **pas** `assets:collect` — d'où le step
 manuel ci-dessus au premier lancement.
 

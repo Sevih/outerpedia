@@ -4,8 +4,7 @@
  * Mettre à jour un code promo ou une bannière, déposer une 4-comic, ajouter une
  * vidéo, régler un rang, une reco d'équipement ou un nom court, curer un effet,
  * écrire une entrée du journal du site ne demandait
- * jusqu'ici RIEN de moins qu'un `pnpm dev` complet : `clean:all`
- * (suppression de `node_modules` + réinstallation) puis `dev-refresh` (pull
+ * jusqu'ici RIEN de moins qu'un `pnpm dev` complet : `dev-refresh` (pull
  * Steam, build de la proposition, collecte des images), pour finir par cliquer
  * dans l'admin. Des minutes de pipeline de données pour changer quatre lignes
  * de JSON.

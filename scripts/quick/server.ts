@@ -25,7 +25,7 @@
  * committer —, lancée de la section « Patch », sa
  * sortie à l'écran (cf. `patch.ts`).
  * Rien d'autre. Le panneau admin complet reste la référence pour tout le reste
- * — il exige `pnpm dev`, donc un `clean:all` et un refresh complet des données
+ * — il exige `pnpm dev`, donc un refresh complet des données
  * du jeu, ce qui n'a aucun sens pour changer quatre lignes de JSON.
  *
  * PAS de Next, pas de build, pas de dépendance ajoutée : `node:http` sert une

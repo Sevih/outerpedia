@@ -22,7 +22,8 @@ R2.
 ```bash
 nvm use         # Node 24
 pnpm install
-pnpm dev        # clean:all → refresh des données (datagen) → next dev
+pnpm dev        # clean (.next) → refresh des données (datagen) → next dev
+pnpm dev:clean  # pareil, après avoir supprimé et réinstallé node_modules
 ```
 
 Le repo se clone et se lance tel quel : les données générées sont committées.

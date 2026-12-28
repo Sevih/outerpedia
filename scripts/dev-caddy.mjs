@@ -21,9 +21,9 @@
  * DEUX postes, la même ligne partout — chacun retire les siennes. Sans elle,
  * Caddy ne sert que le serveur local, comme avant.
  *
- * Du `.mjs` sans dépendance, lancé par `node` : `pnpm dev` commence par
- * supprimer `node_modules` (`clean:all`), un service qui passerait par tsx
- * ne redémarrerait pas pendant ce temps.
+ * Du `.mjs` sans dépendance, lancé par `node` : `pnpm dev:clean` commence
+ * par supprimer `node_modules`, un service qui passerait par tsx ne
+ * redémarrerait pas pendant ce temps.
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

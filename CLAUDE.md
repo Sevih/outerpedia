@@ -30,8 +30,9 @@ Jeu : **Outerplane**. Wiki communautaire — le code de [outerpedia.com](https:/
 
 ## Les verbes
 
-- `pnpm dev` — clean:all → refresh des données (`scripts/dev-refresh.ts`) →
-  `next dev`. À chaque patch du jeu, ce refresh, la promotion et le commit
+- `pnpm dev` — clean (`.next`) → refresh des données (`scripts/dev-refresh.ts`) →
+  `next dev`. pnpm met `node_modules` à jour de lui-même quand le lockfile a
+  bougé ; `pnpm dev:clean` le supprime et réinstalle tout, à la demande. À chaque patch du jeu, ce refresh, la promotion et le commit
   des données se lancent désormais de quick, section « Patch ».
 - `pnpm quick` — l'outil de tous les jours (`scripts/quick/`, icône posée par
   `pnpm quick:install` sur le poste courant : `.desktop` sous Linux, menu
