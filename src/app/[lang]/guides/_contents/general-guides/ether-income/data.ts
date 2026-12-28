@@ -43,12 +43,15 @@ export interface EtherSource {
 
 export const DAILY_SOURCES: EtherSource[] = [
   { id: 'daily.missions', amount: gameAmount('ether-daily-missions') },
+  // Les cinq duels quotidiens de l'arène, 2 + 3 + 4 + 5 + 6 Ether (PVPArenaTemplet, RET_DAILY),
+  // relus le 28/12/2026 en 1.11.904. Tapé à la main : pas encore dans ether-income.json.
   { id: 'daily.arena', amount: 20 },
   { id: 'daily.freePack', amount: gameAmount('ether-daily-free-pack') },
   ...(missionEvent !== undefined ? [{ id: 'daily.missionEvent', amount: missionEvent }] : []),
   // Générateur amélioré au maximum (sevih, 13/12 09:42 : « generateur full »).
   { id: 'daily.antiparticle', amount: gameAmount('ether-daily-antiparticle-max') },
-  // Mission My Room quotidienne : 300 secondes passées dans la pièce.
+  // Mission My Room quotidienne : 300 secondes passées dans la pièce (MissionTaskTemplet 92003),
+  // relue le 28/12/2026 en 1.11.904. Tapé à la main : pas encore dans ether-income.json.
   { id: 'daily.myRoom', amount: 10 },
   // Pas de `daysPerWeek` ici : les jours de combat de la Singularity viennent
   // des tables (`singularityBattleDays()`), posés côté serveur par `toRow`
@@ -68,9 +71,13 @@ export const MONTHLY_SOURCES: EtherSource[] = [
   { id: 'monthly.freePack', amount: gameAmount('ether-monthly-free-pack') },
   // Pas de ligne pour la Skyward Tower : les 500 Ether de l'étage 100 ne se
   // donnent qu'une fois (sevih, 22/12).
-  // Boutique du Survey Hub : 1 Ether pour 10 Survey Points, 500 par mois au plus.
+  // Boutique du Survey Hub : 1 Ether pour 10 Survey Points, 500 par mois au plus (ProductTemplet
+  // 5101), relue le 28/12/2026 en 1.11.904. Tapé à la main : pas encore dans ether-income.json.
   { id: 'monthly.surveyHub', amount: 500 },
   { id: 'monthly.checkin', amount: gameAmount('ether-monthly-checkin') },
+  // Estimation, aucune table : 200 Ether toutes les deux semaines. Compensations publiées dans les
+  // notes de maintenance du 16/12/2025 au 24/03/2026 : 150 à 300, 200 le plus souvent (relevé le
+  // 28/12/2026).
   { id: 'monthly.maintenance', amount: 400 },
   { id: 'monthly.jointMission', amount: gameAmount('ether-monthly-joint-mission') },
   { id: 'monthly.guildRaid', amount: 200, ranked: 'guildRaid', monthsPerCycle: 2 },
