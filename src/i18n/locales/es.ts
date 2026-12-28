@@ -535,7 +535,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.meta_description':
     'Estima el daño que inflige un personaje de Outerplane con la fórmula del juego: elige atacante, objetivo, equipo y buffs, y consulta el resultado.',
   'tools.damage-calculator.disclaimer':
-    'Los resultados coinciden con el juego en todos los golpes comparados hasta ahora, pero aún no se han comprobado todos los héroes.',
+    'Los resultados coinciden con el juego en todos los golpes comparados hasta ahora, pero aún no se han comprobado todos los personajes.',
   'tools.damage-calculator.settings.title': 'Configuración de Cuenta',
   'tools.damage-calculator.settings.subtitle':
     'Codex + Peculiaridades compartidas en todos los personajes',

@@ -515,7 +515,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.meta_description':
     '아우터플레인 캐릭터가 입히는 피해를 게임 내 공식으로 추정합니다. 공격자, 대상, 장비, 버프를 선택하면 결과를 확인할 수 있습니다.',
   'tools.damage-calculator.disclaimer':
-    '지금까지 비교한 모든 타격에서 결과가 게임 내 수치와 일치했지만, 아직 모든 영웅을 확인한 것은 아닙니다.',
+    '지금까지 비교한 모든 타격에서 결과가 게임 내 수치와 일치했지만, 아직 모든 캐릭터를 확인한 것은 아닙니다.',
   'tools.damage-calculator.settings.title': '계정 설정',
   'tools.damage-calculator.settings.subtitle': '도감 + 기프트는 모든 캐릭터에 공통 적용',
   'tools.damage-calculator.settings.quirks': '기프트',

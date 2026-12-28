@@ -506,7 +506,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.meta_description':
     '根据游戏内公式估算异域战记角色造成的伤害：选择攻击者、目标、装备和增益，即可查看结果。',
   'tools.damage-calculator.disclaimer':
-    '目前已对比的每一次命中，结果都与游戏内数值一致，但尚未验证所有英雄。',
+    '目前已对比的每一次攻击，结果都与游戏内数值一致，但尚未验证所有角色。',
   'tools.damage-calculator.settings.title': '账户设置',
   'tools.damage-calculator.settings.subtitle': '图鉴与天赋增益适用于所有角色',
   'tools.damage-calculator.settings.quirks': '天赋',
