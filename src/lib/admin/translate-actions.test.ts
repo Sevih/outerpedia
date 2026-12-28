@@ -261,7 +261,7 @@ describe('autoTranslate — libellés des tags et noms propres du jeu (R-032 bis
       expect(await say('fr', 'x ultimate', `${from} <x i="0">compétence ultime</x>`)).toBe(`${to} compétence ultime`);
     // prettier-ignore
     for (const [from, to] of [
-      ['le', 'l’'], ['La', 'L’'], ['de la', 'de l’'], ['du', 'de l’'], ['au', 'à l’'],
+      ['le', "l'"], ['La', "L'"], ['de la', "de l'"], ['du', "de l'"], ['au', "à l'"],
       ['sa', 'son '], ['son', 'son '], ['un', 'une '],
     ])
       expect(await say('fr', 'x dual attack', `${from} <x i="0"/>`)).toBe(`${to}attaque conjointe`);

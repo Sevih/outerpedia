@@ -287,10 +287,10 @@ const FEMININE_WORDS: Partial<Record<GlossaryLang, Record<string, string>>> = {
   fr: { son: 'sa', le: 'la', un: 'une', du: 'de la', ce: 'cette', cet: 'cette', au: 'à la' },
   es: { el: 'la', un: 'una', del: 'de la', al: 'a la' },
 };
-/** Les mêmes en français devant une voyelle (« attaque conjointe ») : `son` y reste, l'article s'élide. */
+/** Les mêmes en français devant une voyelle (« attaque conjointe ») : `son` y reste, l'article s'élide, en apostrophe droite comme nos textes. */
 // prettier-ignore
 const FEMININE_ELIDED: Record<string, string> = {
-  sa: 'son', le: 'l’', la: 'l’', un: 'une', du: 'de l’', ce: 'cette', cet: 'cette', au: 'à l’',
+  sa: 'son', le: "l'", la: "l'", un: 'une', du: "de l'", ce: 'cette', cet: 'cette', au: "à l'",
 };
 
 /**
@@ -305,7 +305,7 @@ export function agreeFeminine(word: string, term: string, lang: GlossaryLang): s
   const next = words?.[word.toLowerCase()];
   if (!next) return null;
   const cased = /^\p{Lu}/u.test(word) ? next[0].toUpperCase() + next.slice(1) : next;
-  return cased.endsWith('’') ? cased : `${cased} `;
+  return cased.endsWith("'") ? cased : `${cased} `;
 }
 
 /** Un motif sans casse, pluriel en s admis (« Skill Chain » → skill chain, Skill Chains…). */
