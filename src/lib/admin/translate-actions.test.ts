@@ -247,6 +247,33 @@ describe('autoTranslate — libellés des tags et noms propres du jeu (R-032 bis
       expect(xml).toContain(`>${shown}<`);
   });
 
+  it('fr, es : le mot collé devant un terme féminin s’accorde, élision comprise ; rien d’autre ne bouge', async () => {
+    glossaryState.value = { glossary };
+    const say = async (lang: 'fr' | 'es', en: string, out: string) => {
+      fakeDeepl(() => out);
+      return (await autoTranslate([en], [lang])).results[0][lang];
+    };
+    // prettier-ignore
+    for (const [from, to] of [
+      ['Son', 'Sa'], ['le', 'la'], ['un', 'une'], ['lors du', 'lors de la'], ['ce', 'cette'],
+      ['jusqu’au', 'jusqu’à la'], ['sa', 'sa'], ['leur', 'leur'], ['utilisez-le', 'utilisez-le'],
+    ])
+      expect(await say('fr', 'x ultimate', `${from} <x i="0">compétence ultime</x>`)).toBe(`${to} compétence ultime`);
+    // prettier-ignore
+    for (const [from, to] of [
+      ['le', 'l’'], ['La', 'L’'], ['de la', 'de l’'], ['du', 'de l’'], ['au', 'à l’'],
+      ['sa', 'son '], ['son', 'son '], ['un', 'une '],
+    ])
+      expect(await say('fr', 'x dual attack', `${from} <x i="0"/>`)).toBe(`${to}attaque conjointe`);
+    // prettier-ignore
+    for (const [from, to] of [['el', 'la'], ['un', 'una'], ['del', 'de la'], ['Al', 'A la'], ['su', 'su']])
+      expect(await say('es', 'x ultimate', `${from} <x i="0"/>`)).toBe(`${to} habilidad definitiva`);
+    // Masculin, pluriel, ou un tag : intact.
+    expect(await say('fr', 'x cooldown', 'le <x i="0"/>')).toBe('le temps de recharge');
+    expect(await say('fr', 'x ultimates', 'les <x i="0"/>')).toBe('les compétences ultimes');
+    expect(await say('fr', 'x {B/DUAL_ATTACK}', 'le <x i="0"/>')).toBe('le {B/DUAL_ATTACK}');
+  });
+
   it('un nom déplacé et sa balise refermée reviennent à leur place', async () => {
     glossaryState.value = { glossary };
     fakeDeepl(() => '<x i="1">闪电风暴</x>由<x i="0">麦克斯威尔</x>释放，攻击<x i="2"/>的目标。');

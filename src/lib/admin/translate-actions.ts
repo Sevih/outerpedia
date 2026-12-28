@@ -32,6 +32,7 @@ import { fixKoreanParticles } from '@/lib/admin/korean-particles';
 import { getGlossaries } from '@/lib/data/glossaries';
 import type { InlineSegment } from '@/lib/parse-text';
 import {
+  agreeFeminine,
   glossaryMatcher,
   glossaryTermsIn,
   loadGlossary,
@@ -146,6 +147,9 @@ const DEEPL_PLACEHOLDER = /<x\s+i=["'](\d+)["']\s*(?:\/>|>[^<]*<\/x>)/g;
  */
 const GLUED_PLURAL = /(<x\s+i=["'](\d+)["']\s*(?:\/>|>[^<]*<\/x>))(?:es|s|x)(?![\p{L}\p{N}])/gu;
 const PLURAL_LANGS: ReadonlySet<Target> = new Set(['fr', 'es']);
+
+/** Le mot collé devant une balise, entier : pas la fin d'un mot à trait d'union. */
+const WORD_BEFORE = /(?<![\p{L}\p{N}-])(\p{L}+)\s+(?=<x\s+i=["'](\d+)["'])/gu;
 
 /** Le libellé lisible d'un tag résolu, comme le site l'affiche. */
 function segmentLabel(seg: InlineSegment | undefined): string {
@@ -290,7 +294,12 @@ async function translateDeepL(
             prepared[i].tokens[Number(n)]?.startsWith('{') ? tag : all,
           )
         : agreed;
-      results[i][l] = xmlUnescape(unglued).replace(
+      // fr, es : le mot collé devant un terme imposé féminin s'y accorde.
+      const named = new Set(prepared[i].names.map((x) => x.i));
+      const gendered = unglued.replace(WORD_BEFORE, (all, word: string, n: string) =>
+        named.has(Number(n)) ? (agreeFeminine(word, tokenOf(Number(n)), l) ?? all) : all,
+      );
+      results[i][l] = xmlUnescape(gendered).replace(
         DEEPL_PLACEHOLDER,
         (_, n: string) => prepared[i].tokens[Number(n)] ?? '',
       );

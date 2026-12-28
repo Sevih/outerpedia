@@ -271,6 +271,43 @@ const MECHANIC_TERMS: Array<{
   },
 ];
 
+/** Les termes FÉMININS au singulier : le mot collé devant s'y accorde (`agreeFeminine`). */
+const FEMININE: Partial<Record<GlossaryLang, ReadonlySet<string>>> = {
+  fr: new Set([
+    'chaîne de compétences',
+    'attaque conjointe',
+    'jauge de faiblesse',
+    'compétence ultime',
+  ]),
+  es: new Set(['cadena de habilidades', 'barra de debilidad', 'habilidad definitiva']),
+};
+
+/** Masculin → féminin, le mot collé devant un terme. Liste fermée. */
+const FEMININE_WORDS: Partial<Record<GlossaryLang, Record<string, string>>> = {
+  fr: { son: 'sa', le: 'la', un: 'une', du: 'de la', ce: 'cette', cet: 'cette', au: 'à la' },
+  es: { el: 'la', un: 'una', del: 'de la', al: 'a la' },
+};
+/** Les mêmes en français devant une voyelle (« attaque conjointe ») : `son` y reste, l'article s'élide. */
+// prettier-ignore
+const FEMININE_ELIDED: Record<string, string> = {
+  sa: 'son', le: 'l’', la: 'l’', un: 'une', du: 'de l’', ce: 'cette', cet: 'cette', au: 'à l’',
+};
+
+/**
+ * Le mot `word` tel qu'il s'écrit devant `term`, avec le blanc qui suit (aucun
+ * après une élision) ; `null` : rien à changer. DeepL ne peut pas toucher au terme
+ * imposé, et garde parfois le genre du mot qu'il aurait choisi (« son compétence
+ * ultime »).
+ */
+export function agreeFeminine(word: string, term: string, lang: GlossaryLang): string | null {
+  if (!FEMININE[lang]?.has(term)) return null;
+  const words = lang === 'fr' && /^[aeiouéèê]/i.test(term) ? FEMININE_ELIDED : FEMININE_WORDS[lang];
+  const next = words?.[word.toLowerCase()];
+  if (!next) return null;
+  const cased = /^\p{Lu}/u.test(word) ? next[0].toUpperCase() + next.slice(1) : next;
+  return cased.endsWith('’') ? cased : `${cased} `;
+}
+
 /** Un motif sans casse, pluriel en s admis (« Skill Chain » → skill chain, Skill Chains…). */
 const looseSource = (en: string): string =>
   [...en]
