@@ -68,10 +68,17 @@
  *    repli § 12.4 fantôme à côté des variantes. 13 skills au 21/10
  *    (1205, 1206, 1209, 2201, 4021, 6501, 6505, 7601, 8505, 8506,
  *    9419-9421 — Valentine 1205 : `Skill5` joue `2000012_Skill_4_1`, la
- *    jointure y ajoute `2000012_Skill_5`, que joue le clip de 1206). Pas de
- *    clip de base, pas de règle : les lignes
- *    `2000065_SKIP_A`/`_B` du S3 d'Ame (6503, sans `Skill3` dans son
- *    animator) sont son état SKIP (§ 5 de la spec), elles restent en repli ;
+ *    jointure y ajoute `2000012_Skill_5`, que joue le clip de 1206) ;
+ *  - animation passée au clip COMMUN (28/12/2026, mesuré sur Ame) : le clip
+ *    skip fait de templets communs (`Skip_Finish_<Élément>`, 1 000 ‰) est
+ *    joué comme un autre. Il est servi (`-skip`) quand son total s'écarte
+ *    d'au moins 1 % de celui de l'animation complète, tu sinon (il ne
+ *    dirait rien de plus). S3 d'Ame sous Ume Ichirin : 1 200 ‰ regardé
+ *    (278 134), 1 000 ‰ passé (231 778). Le client ne remplace que
+ *    `Test_Skip_Finish` par `2000065_SKIP_A`/`_B` (`CBattleManager`), que
+ *    plus aucun clip ne joue : ces deux lignes de la jointure ne sont jamais
+ *    jouées, les hits du skill sont ceux de ses clips (6503 n'a pas de clip
+ *    de base, `Skill3` n'existe pas dans son animator) ;
  *  - un clip sert plusieurs skills (lot A81, 25/10/2026) : clip de base
  *    propre, un templet que ses clips jouent mais que `SkillID` rattache à
  *    d'AUTRES skills seulement entre dans ses hits (`sharedTemplets`,
@@ -333,6 +340,9 @@ export interface ClipSkill {
   buffIds: string[];
 }
 
+/** Écart relatif à partir duquel une animation passée au clip commun est servie. */
+const COMMON_SKIP_MIN_GAP = 0.01;
+
 const VARIANT_KEYS = ['base', 'second', 'third'] as const;
 
 /**
@@ -386,16 +396,16 @@ export function resolveSkillClips(
     }
     return withEvents.length ? clipNamed(withEvents[0]) : undefined;
   };
-  const clipNamed = (name: string): DamageSkillClip | undefined => {
+  const clipNamed = (name: string, common = false): DamageSkillClip | undefined => {
     const seq = clipTemplets(index, entry, name);
     // Un templet hors table rend le clip incalculable.
     if (seq.some((t) => !index.templet.has(t))) {
       flagChainsOf(seq);
       return undefined;
     }
-    // Templets COMMUNS seulement (sans SkillID) : état SKIP générique, à
-    // aucun skill.
-    if (!seq.some((t) => index.templet.get(t)!.owned)) return undefined;
+    // Templets COMMUNS seulement (sans SkillID) : à aucun skill, sauf
+    // l'animation passée que l'appelant demande (`common`).
+    if (!common && !seq.some((t) => index.templet.get(t)!.owned)) return undefined;
     return {
       name,
       events: seq.map((tid) => {
@@ -403,6 +413,20 @@ export function resolveSkillClips(
         return { id: tid, factor: t.factor, count: t.count };
       }),
     };
+  };
+
+  /** Clip skip de templets communs, quand il change le total de `full`. */
+  const commonSkipOf = (trigger: string, full: DamageSkillClip): DamageSkillClip | undefined => {
+    const names = (entry.triggers[trigger] ?? []).filter(
+      (n) => clipTemplets(index, entry, n).length,
+    );
+    const clip = names.length === 1 ? clipNamed(names[0], true) : undefined;
+    const total = (c: DamageSkillClip): number =>
+      c.events.reduce((sum, e) => sum + e.factor * e.count, 0);
+    if (!clip || !total(clip)) return undefined;
+    return Math.abs(total(clip) - total(full)) >= total(full) * COMMON_SKIP_MIN_GAP
+      ? clip
+      : undefined;
   };
 
   // Buffs du kit d'un type donné qui visent ce skill (`CallerSkillType`).
@@ -453,7 +477,10 @@ export function resolveSkillClips(
     const trigger = triggers[i];
     const clip = clipOf(trigger);
     const skipTrigger = skips[i];
-    const skipClip = skipTrigger !== undefined ? clipOf(skipTrigger) : undefined;
+    const skipClip =
+      skipTrigger !== undefined
+        ? (clipOf(skipTrigger) ?? (clip && commonSkipOf(skipTrigger, clip)))
+        : undefined;
     if (!clip && !skipClip) continue; // index sans clip à events (Ame S3, index 0)
 
     let gate: DamageClipVariant['gate'];
@@ -566,7 +593,9 @@ export function resolveSkillClips(
   // sont les templets que ses clips jouent.
   const base = resolved.find((v) => v.key === VARIANT_KEYS[0]);
   const foreign =
-    base !== undefined && !unresolved.size && !base.clip.events.some((e) => chainOfId.has(e.id));
+    resolved.length > 0 &&
+    !unresolved.size &&
+    !(base ? [base] : resolved).some((v) => v.clip.events.some((e) => chainOfId.has(e.id)));
   const clipHitTemplets = foreign
     ? [
         ...new Set(

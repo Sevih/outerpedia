@@ -1,6 +1,6 @@
 {
-  "name": "Ame vs Harshna (Dimensional Singularity) - S3 crit animation passee, rang E",
-  "z": "N4IghiBcIEwAwLgNgKwgDQgB5QJybADMoBGBTAaylAGUSoVMaYGmBmBgX0wBcBLKCADsKRGRSQkiRGkwA3auB5VoZACxs1GEAAsADoJJs2uXNoAmAU2LR4ADjOYAxgCc+-J2AA2AfRdgeS0MEbVd3Pk9fcwBbAHNBNhI7bT0+SxcnSx89AHsAd3S-AKDoFBgAOi1MGNifACMcnIBnHkEhNXLZECa9S0tzQXgzbhA8wR4dAFdo1IA7WIBaHPMATyamyxXtLcg1TGjBOrcwF0tmpoWwaLrwnNntAEcoPZBWyBJeA+gAqkwSsgIdRIaEgAG1unx5pMvCd3CsfCQqiAQABdTB6FxQcE-DgEZS4pQUAnaElokBOL4gACyAEEAOIAUR8cBgPmSmCaAkgcE4QA",
+  "name": "Ame vs Harshna (Dimensional Singularity) - S3 crit sous Ume Ichirin, animation passee, rang E",
+  "z": "N4IghiBcIEwAwLgNgKwgDQgB5QJybADMoBGBTAaylAGUSoVMaYGmBmBgX0wBcBLKCADsKRGRSQkiRGkwA3auB5VoZACxs1GEAAsADoJJs2uXNoAmAU2LR4ADjOYAxgCc+-J2AA2AfRdgeS0MEbVd3Pk9fcwBbAHNBNhI7bT0+SxcnSx89AHsAd3S-AKDoFBgAOi1MGNifACMcnIBnHkEhNXLZECa9S0tzQXgzbhA8wR4dAFdo1IA7WIBaHPMATyamyxXtLcg1TGjBOrcwF0tmpoWwaLrwnNntAEcoPZBWyBJeA+gAqkwSsgIdRIaEgAG1unx5pMvCd3CsfCQqiAQABdTB6FxQcE-DgEZS4pQUAnaElokBOL4gACyAEEAOIAUR8cBgPmSmCaAkgcF4OkEKA4nCAA",
   "codex": 11,
   "guild": 10,
   "quirks": {
@@ -215,11 +215,11 @@
   "gameVersion": "1.4.23",
   "observed": [
     {
-      "slot": "S3#2000065_SKIP_A",
+      "slot": "S3#third-skip",
       "branch": "critical",
       "damage": 231778
     }
   ],
   "tolerance": 0,
-  "notes": "Video de sevih 28/12/2026, Ame SEULE, entrainement. Fiche calculee depuis la capture du compte (talisman ATK 15 %, 3 prismes ATK au Reactor, module +15 % mono-cible). Animation du S3 passee, Ume Ichirin pose : 1000 pour mille et non 1200. Le clip passe joue Skip_Finish_Earth (1000), que CBattleManager ne remplace pas (il ne remplace que Test_Skip_Finish) ; la ligne SKIP_A sert ici de 1000 pour mille."
+  "notes": "Video de sevih 28/12/2026, Ame SEULE, entrainement, meme equipement que ame-harshna-e-s1. Apres un S1, animation PASSEE : le clip joue Skip_Finish_Earth, 1000 pour mille au lieu de 1200."
 }

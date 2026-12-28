@@ -533,6 +533,7 @@ describe('anim-events — bundles de fusion et états d’approche (B64)', () =>
     expect(skills['6503'].variants?.map((v) => [v.key, v.gate?.type])).toEqual([
       ['second', 'BT_2000065_A'],
       ['third', 'BT_2000065_B'],
+      ['third-skip', 'BT_2000065_B'],
     ]);
   });
 

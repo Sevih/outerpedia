@@ -111668,26 +111668,47 @@
       ],
       "hits": [
         {
-          "id": "2000065_SKIP_A",
-          "chain": "2000065_SKIP_A",
+          "id": "2000065_Skill_3_1",
+          "chain": "2000065_Skill_3",
+          "hit": 1,
+          "damageFactor": 100,
+          "damageType": "DT_CUT_KEEP_BIG",
+          "multiHit": true,
+          "maxHitCount": 7,
+          "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_3_2_B",
+          "chain": "2000065_Skill_3_2_B",
+          "hit": 1,
+          "damageFactor": 300,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_3_2_A",
+          "chain": "2000065_Skill_3_2_A",
+          "hit": 1,
+          "damageFactor": 500,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "Skip_Finish_Earth",
+          "chain": "Skip_Finish_Earth",
           "hit": 1,
           "damageFactor": 1000,
           "damageType": "DT_NATURE_HIT",
           "multiHit": false,
           "maxHitCount": 0,
           "isAdditive": false
-        },
-        {
-          "id": "2000065_SKIP_B",
-          "chain": "2000065_SKIP_B",
-          "hit": 1,
-          "damageFactor": 1200,
-          "damageType": "DT_NATURE_HIT",
-          "multiHit": false,
-          "maxHitCount": 0,
-          "isAdditive": false
         }
       ],
+      "hitsSource": "clips",
       "variants": [
         {
           "key": "second",
@@ -111730,6 +111751,24 @@
               {
                 "id": "2000065_Skill_3_2_A",
                 "factor": 500,
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "key": "third-skip",
+          "trigger": "Skill3Skip",
+          "gate": {
+            "type": "BT_2000065_B",
+            "buffIds": ["2000065_3_2"]
+          },
+          "clip": {
+            "name": "2000065_Skill_3_Skip",
+            "events": [
+              {
+                "id": "Skip_Finish_Earth",
+                "factor": 1000,
                 "count": 1
               }
             ]

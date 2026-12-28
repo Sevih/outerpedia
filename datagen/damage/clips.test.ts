@@ -280,6 +280,71 @@ describe('resolveSkillClips — variantes par index (F29)', () => {
     expect(generic.variants?.map((v) => v.key)).toEqual(['base']);
   });
 
+  it('animation passée au clip commun : servie dès 1 % d’écart avec l’animation complète', () => {
+    const variantsWith = (full: number) =>
+      resolveSkillClips(
+        makeIndex({
+          chars: {
+            C: {
+              clips: { C_Skill_3: ['C_Skill_3_1,45'], C_Skip: ['Skip_Finish_Fire ,0'] },
+              triggers: { Skill3: ['C_Skill_3'], Skill3Skip: ['C_Skip'] },
+            },
+          },
+          templets: {
+            C_Skill_3_1: { factor: full },
+            Skip_Finish_Fire: { factor: 1000, owned: false },
+          },
+        }),
+        carrier,
+        skill({ type: 'SKT_ULTIMATE', triggerCsv: 'Skill3', triggerSkipCsv: 'Skill3Skip' }),
+        [],
+        hitsOf('C_Skill_3', 1),
+      ).variants?.map((v) => [v.key, v.clip.events.map((e) => e.factor)]);
+    expect(variantsWith(1004)).toEqual([['base', [1004]]]);
+    expect(variantsWith(1200)).toEqual([
+      ['base', [1200]],
+      ['base-skip', [1000]],
+    ]);
+  });
+
+  it('S3 d’Ame : jointure jouée par aucun clip, sans clip de base → les hits sont ceux des clips', () => {
+    const index = makeIndex({
+      chars: {
+        [AME_CHARACTER_ID]: {
+          clips: {
+            A_Skill_3: ['A_Skill_3_1,0'],
+            A_Skill_3_2: ['A_Skill_3_2,0'],
+            A_Skip: ['Skip_Finish_Earth ,0'],
+          },
+          triggers: { Skill3_1: ['A_Skill_3'], Skill3_2: ['A_Skill_3_2'], Skill3Skip: ['A_Skip'] },
+        },
+      },
+      templets: {
+        A_Skill_3_1: { factor: 1000 },
+        A_Skill_3_2: { factor: 1200 },
+        A_SKIP_B: { factor: 1200 },
+        Skip_Finish_Earth: { factor: 1000, owned: false },
+      },
+      buffs: {
+        A_3_1: { type: 'BT_2000065_A', callers: ['SKT_ULTIMATE'] },
+        A_3_2: { type: 'BT_2000065_B', callers: ['SKT_ULTIMATE'] },
+      },
+    });
+    const r = resolveSkillClips(
+      index,
+      { id: AME_CHARACTER_ID, model: AME_CHARACTER_ID },
+      skill({
+        type: 'SKT_ULTIMATE',
+        triggerCsv: 'Skill3,Skill3_1,Skill3_2',
+        triggerSkipCsv: 'Skill3Skip,Skill3Skip,Skill3Skip',
+      }),
+      ['A_3_1', 'A_3_2'],
+      [{ id: 'A_SKIP_B', chain: 'A_SKIP_B' }],
+    );
+    expect(r.variants?.map((v) => v.key)).toEqual(['second', 'third', 'third-skip']);
+    expect(r.clipHitTemplets).toEqual(['A_Skill_3_1', 'A_Skill_3_2', 'Skip_Finish_Earth']);
+  });
+
   it('Ame : A → `second`, B → `third`, par le type des buffs du kit (pas par leur lanceur)', () => {
     const index = makeIndex({
       chars: {

@@ -15,7 +15,9 @@ import skadiInfusionS3 from './skadi-harshna-infusion-s3.json';
 import skadiInfusionBS1 from './skadi-harshna-infusion-b-s1.json';
 import skadiInfusionAS1 from './skadi-harshna-infusion-a-s1.json';
 import ameHarshnaES1 from './ame-harshna-e-s1.json';
+import ameHarshnaES3Sakura from './ame-harshna-e-s3-sakura.json';
 import ameHarshnaES3Skip from './ame-harshna-e-s3-skip.json';
+import ameHarshnaES3Ume from './ame-harshna-e-s3-ume.json';
 import lunaES1 from './luna-harshna-e-s1.json';
 import lunaES1Crit from './luna-harshna-e-s1-crit.json';
 import lunaEPlusS1 from './luna-harshna-eplus-s1.json';
@@ -149,10 +151,12 @@ export const FIXTURES: DamageFixture[] = [
   skadiInfusionBS1 as DamageFixture,
   skadiInfusionAS1 as DamageFixture,
   // Demiurge Luna avant et après transformation : ATK du boss lue par l'arme.
-  // Ame contre Harshna (28/12/2026) : S1 seul, puis S3 animation passée (1 000 ‰
-  // sous Ume Ichirin, au lieu de 1 200). Le S1 sous Ume Ichirin change de rang en
-  // cours d'attaque : `ame-ume-singularity.test.ts`. Au point près.
+  // Ame contre Harshna (28/12/2026) : S1 seul ; S3 sous Sakura, Chiru (1 000 ‰),
+  // sous Ume Ichirin (1 200 ‰), et sous Ume Ichirin animation passée (1 000 ‰).
+  // Coup par coup, rangs du boss compris : `ame-singularity.test.ts`. Au point près.
   ameHarshnaES1 as DamageFixture,
+  ameHarshnaES3Sakura as DamageFixture,
+  ameHarshnaES3Ume as DamageFixture,
   ameHarshnaES3Skip as DamageFixture,
   lunaES1 as DamageFixture,
   lunaES1Crit as DamageFixture,
