@@ -1577,6 +1577,7 @@ const kr: Record<TranslationKey, string> = {
   'progress.shop.joint-challenge': '합동 챌린지',
   'progress.shop.friendship-point': '우정 포인트',
   'progress.shop.arena-shop': '결투장 상점',
+  'progress.shop.realtime-arena': '실시간 대전',
   'progress.shop.star-memory': '별의 기억 상점',
   'progress.shop.guild': '소속 길드',
   'progress.shop.guild-shop': '길드 상점',

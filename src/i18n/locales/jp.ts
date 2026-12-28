@@ -1595,6 +1595,7 @@ const jp: Record<TranslationKey, string> = {
   'progress.shop.joint-challenge': '共同作戦',
   'progress.shop.friendship-point': 'フレンドPt',
   'progress.shop.arena-shop': 'アリーナショップ',
+  'progress.shop.realtime-arena': 'ワールドアリーナ',
   'progress.shop.star-memory': 'スターピースショップ',
   'progress.shop.guild': '所属ギルド',
   'progress.shop.guild-shop': 'ギルドショップ',

@@ -1644,6 +1644,7 @@ const es: Record<TranslationKey, string> = {
   'progress.shop.joint-challenge': 'Desafío Conjunto',
   'progress.shop.friendship-point': 'Punto de Amistad',
   'progress.shop.arena-shop': 'Tienda de Arena',
+  'progress.shop.realtime-arena': 'Arena en vivo',
   'progress.shop.star-memory': 'Tienda de Memoria de Estrellas',
   'progress.shop.guild': 'Gremio',
   'progress.shop.guild-shop': 'Tienda de Gremio',

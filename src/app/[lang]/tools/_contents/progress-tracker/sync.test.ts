@@ -427,15 +427,11 @@ it('ids du contrat : renommer ou retirer une tâche casse l’expéditeur', () =
         "craft-weekly-personal-gift",
         "craft-weekly-potentium-armor",
         "craft-weekly-potentium-weapon",
-        "shop-weekly-arena-basic-manual",
-        "shop-weekly-arena-inter-manual",
         "shop-weekly-arena-pro-manual",
         "shop-weekly-fp-hero-piece",
-        "shop-weekly-fp-upgrade-piece",
-        "shop-weekly-fp-upgrade-stone",
         "shop-weekly-free-gift",
-        "shop-weekly-general-basic-manual",
-        "shop-weekly-general-intermediate-manual",
+        "shop-weekly-gold-basic-manual",
+        "shop-weekly-gold-intermediate-manual",
         "shop-weekly-guild-basic-manual",
         "shop-weekly-guild-hero-piece",
         "shop-weekly-guild-intermediate-manual",
@@ -445,6 +441,7 @@ it('ids du contrat : renommer ou retirer une tâche casse l’expéditeur', () =
         "shop-weekly-jc-gold",
         "shop-weekly-jc-present",
         "shop-weekly-jc-ticket",
+        "shop-weekly-realtime-arena-pro-manual",
         "shop-weekly-starmem-inter-manual",
         "shop-weekly-starmem-pro-manual",
         "shop-weekly-starmem-ticket",
@@ -452,4 +449,30 @@ it('ids du contrat : renommer ou retirer une tâche casse l’expéditeur', () =
       ],
     }
   `);
+});
+
+it('ids retirés ou renommés le 28/12/2026 : dépôt et envoi lus, sans refus', () => {
+  const shared = createDefaultSettings();
+  const weekly = [
+    ...shared.enabledTasks.weekly.filter((id) => !id.startsWith('shop-weekly-gold-')),
+    'shop-weekly-general-basic-manual',
+    'shop-weekly-arena-basic-manual',
+  ];
+  const deposit = parseDeposit({
+    version: 1,
+    ageMs: 0,
+    enabledTasks: { ...shared.enabledTasks, weekly },
+    buysChaosRiftExtraEntry: false,
+  })!;
+  expect(deposit.enabledTasks.weekly).toContain('shop-weekly-gold-basic-manual');
+  expect(deposit.enabledTasks.weekly).not.toContain('shop-weekly-gold-intermediate-manual');
+  expect(deposit.unknown).toEqual(['weekly/shop-weekly-arena-basic-manual']);
+  // Un ancien compte groupé ne devient jamais « 1 sur 5 ».
+  const sent = parseSyncPayload({
+    version: 1,
+    at: Date.UTC(2026, 11, 28, 12),
+    tasks: { weekly: { 'shop-weekly-general-basic-manual': 1, 'arena-battle': 3 } },
+  })!;
+  expect(sent.tasks.weekly).toEqual({ 'arena-battle': 3 });
+  expect(sent.unknown).toEqual(['weekly/shop-weekly-general-basic-manual']);
 });

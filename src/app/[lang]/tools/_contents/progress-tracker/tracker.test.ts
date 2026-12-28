@@ -685,6 +685,90 @@ describe('Survey Hub', () => {
   });
 });
 
+describe('boutiques revues le 28/12/2026', () => {
+  const BASIC = 'shop-weekly-gold-basic-manual';
+  const INTER = 'shop-weekly-gold-intermediate-manual';
+  const PRO = 'shop-weekly-arena-pro-manual';
+  const REALTIME = 'shop-weekly-realtime-arena-pro-manual';
+  const OLD = [
+    'shop-weekly-general-basic-manual',
+    'shop-weekly-general-intermediate-manual',
+    'shop-weekly-fp-upgrade-stone',
+    'shop-weekly-fp-upgrade-piece',
+    'shop-weekly-arena-basic-manual',
+    'shop-weekly-arena-inter-manual',
+  ];
+  const current = createDefaultSettings();
+  /** Réglages enregistrés avant : ids d'alors, moins ceux de `hidden`. */
+  const before = (hidden: string[] = []) => ({
+    ...current,
+    offeredTasks: ['shop-starmem-supply-ticket', 'shop-monthly-survey-gem-chest'],
+    enabledTasks: {
+      ...current.enabledTasks,
+      weekly: [
+        ...current.enabledTasks.weekly.filter((id) => ![BASIC, INTER, REALTIME].includes(id)),
+        ...OLD,
+      ].filter((id) => !hidden.includes(id)),
+    },
+  });
+  /** Tout l'ancien coché à `at`, manuel de l'arène à 2. */
+  const bought = (at: number): UserProgress => {
+    const p = reconcileProgress(EMPTY_PROGRESS, current, at);
+    const weekly: UserProgress['weekly'] = { ...p.weekly, [PRO]: { count: 2, lastUpdated: at } };
+    for (const id of [BASIC, INTER, REALTIME]) delete weekly[id];
+    for (const id of OLD) weekly[id] = { count: 1, lastUpdated: at };
+    return { ...p, weekly };
+  };
+
+  it('arène : chaque ligne a la limite et le cycle du jeu', () => {
+    const { entries } = getShopPriorities().shops.find((s) => s.key === 'arena')!;
+    const lines = TASK_TYPES.flatMap((type) => Object.values(TASK_DEFINITIONS[type])).filter(
+      (def) => def.shopSubcategory === 'progress.shop.arena-shop',
+    );
+    expect(lines).toHaveLength(3);
+    for (const def of lines) {
+      const quantity = def.shopItemQuantity!.toLocaleString('en');
+      const names = [def.shopItemKey, `${quantity} ${def.shopItemKey}`];
+      const entry = entries.find((e) => names.includes(e.name.en));
+      expect(entry?.limit, def.id).toEqual({ count: def.maxCount, period: def.type });
+    }
+  });
+
+  it('réglages d’avant : ids retirés écartés, manuels repris, arène en temps réel proposée', () => {
+    expect(normalizeSettings(before())).toEqual(current);
+    const s = normalizeSettings(before([OLD[0]])).enabledTasks.weekly;
+    expect(s).not.toContain(BASIC);
+    expect(s).toContain(INTER);
+  });
+
+  it('cases cochées cette semaine : toujours faites, jamais 1/5', () => {
+    const s = normalizeSettings(before());
+    const { weekly } = reconcileProgress(bought(WED), s, WED + 60_000);
+    expect(weekly[BASIC].count).toBe(5);
+    expect(weekly[INTER].count).toBe(2);
+    expect(weekly[PRO].count).toBe(1);
+    expect(weekly[REALTIME].count).toBe(0);
+    for (const id of OLD) expect(weekly).not.toHaveProperty(id);
+    // Une fois reprises, elles se décochent et se recomptent à l'unité.
+    const one = withTaskCount(reconcileProgress(bought(WED), s, WED), 'weekly', BASIC, 1, s, WED);
+    expect(reconcileProgress(one, s, WED).weekly[BASIC].count).toBe(1);
+  });
+
+  it('cochées la semaine d’avant : à zéro', () => {
+    const { weekly } = reconcileProgress(bought(WED), normalizeSettings(before()), WED + 7 * DAY);
+    expect(weekly[BASIC].count).toBe(0);
+    expect(weekly[INTER].count).toBe(0);
+  });
+
+  it('sauvegarde d’avant, importée : même reprise', () => {
+    const { progress, settings } = importState(
+      JSON.stringify({ progress: bought(WED), settings: before() }),
+    )!;
+    expect(settings).toEqual(current);
+    expect(reconcileProgress(progress, settings!, WED).weekly[BASIC].count).toBe(5);
+  });
+});
+
 describe('contenus saisonniers — auto-détection', () => {
   // Le JC est ouvert du 14 au 21 juillet ; WED (15/07) tombe dedans, SUN
   // (12/07) non. Le guild raid n'a AUCUNE fenêtre connue (entre deux saisons :

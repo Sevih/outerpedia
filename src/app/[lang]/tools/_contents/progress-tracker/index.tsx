@@ -35,6 +35,7 @@ const SHOP_CURRENCY_ICONS: Record<string, string> = {
   'progress.shop.star-memory': 'TI_Item_Memory_Of_Star',
   'progress.shop.friendship-point': 'TI_Item_FriendPoint',
   'progress.shop.arena-shop': 'TI_Item_PVP_Medal',
+  'progress.shop.realtime-arena': 'TI_LivePvp_Coin',
   'progress.shop.joint-challenge': 'TI_Item_BossEvent_Coin_01',
   'progress.shop.guild-shop': 'CM_Goods_Guild_Coin',
   'progress.shop.world-boss': 'TI_Item_World_Boss',

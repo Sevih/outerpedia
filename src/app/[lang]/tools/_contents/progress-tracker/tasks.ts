@@ -317,23 +317,23 @@ export const WEEKLY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('we
     shopItemQuantity: 1,
   },
   // Premium Shop > General
-  'shop-weekly-general-intermediate-manual': {
+  'shop-weekly-gold-intermediate-manual': {
     category: 'shop',
     permanent: true,
-    maxCount: 1,
+    maxCount: 2,
     shopCategory: 'progress.shop.premium-shop',
     shopSubcategory: 'progress.shop.general',
     shopItemKey: 'Intermediate Skill Manual',
-    shopItemQuantity: 2,
+    shopItemQuantity: 1,
   },
-  'shop-weekly-general-basic-manual': {
+  'shop-weekly-gold-basic-manual': {
     category: 'shop',
     permanent: true,
-    maxCount: 1,
+    maxCount: 5,
     shopCategory: 'progress.shop.premium-shop',
     shopSubcategory: 'progress.shop.general',
     shopItemKey: 'Basic Skill Manual',
-    shopItemQuantity: 5,
+    shopItemQuantity: 1,
   },
   // Adventurer Shop > Friendship Point
   'shop-weekly-fp-hero-piece': {
@@ -345,49 +345,23 @@ export const WEEKLY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('we
     shopItemKey: '3★ Hero Piece Selective Exchange Ticket',
     shopItemQuantity: 1,
   },
-  'shop-weekly-fp-upgrade-stone': {
-    category: 'shop',
-    permanent: true,
-    maxCount: 1,
-    shopCategory: 'progress.shop.adventurer-shop',
-    shopSubcategory: 'progress.shop.friendship-point',
-    shopItemKey: 'Upgrade Stone Selection Chest',
-    shopItemQuantity: 1,
-  },
-  'shop-weekly-fp-upgrade-piece': {
-    category: 'shop',
-    permanent: true,
-    maxCount: 1,
-    shopCategory: 'progress.shop.adventurer-shop',
-    shopSubcategory: 'progress.shop.friendship-point',
-    shopItemKey: 'Upgrade Stone Piece Selection Chest',
-    shopItemQuantity: 1,
-  },
   // Adventurer Shop > Arena Shop
-  'shop-weekly-arena-basic-manual': {
-    category: 'shop',
-    permanent: true,
-    maxCount: 5,
-    shopCategory: 'progress.shop.adventurer-shop',
-    shopSubcategory: 'progress.shop.arena-shop',
-    shopItemKey: 'Basic Skill Manual',
-    shopItemQuantity: 1,
-  },
-  'shop-weekly-arena-inter-manual': {
-    category: 'shop',
-    permanent: true,
-    maxCount: 3,
-    shopCategory: 'progress.shop.adventurer-shop',
-    shopSubcategory: 'progress.shop.arena-shop',
-    shopItemKey: 'Intermediate Skill Manual',
-    shopItemQuantity: 1,
-  },
   'shop-weekly-arena-pro-manual': {
+    category: 'shop',
+    permanent: true,
+    maxCount: 1,
+    shopCategory: 'progress.shop.adventurer-shop',
+    shopSubcategory: 'progress.shop.arena-shop',
+    shopItemKey: 'Professional Skill Manual',
+    shopItemQuantity: 1,
+  },
+  // Adventurer Shop > Real Time Arena : sa propre monnaie, sa propre limite.
+  'shop-weekly-realtime-arena-pro-manual': {
     category: 'shop',
     permanent: true,
     maxCount: 2,
     shopCategory: 'progress.shop.adventurer-shop',
-    shopSubcategory: 'progress.shop.arena-shop',
+    shopSubcategory: 'progress.shop.realtime-arena',
     shopItemKey: 'Professional Skill Manual',
     shopItemQuantity: 1,
   },
@@ -768,21 +742,37 @@ export const LATE_TASK_IDS: readonly string[] = [
   'shop-starmem-supply-ticket',
   'shop-monthly-survey-gem-chest',
   'craft-weekly-personal-gift',
+  'shop-weekly-gold-basic-manual',
+  'shop-weekly-gold-intermediate-manual',
+  'shop-weekly-realtime-arena-pro-manual',
 ];
 
 /**
- * Entrées qui ont changé de CYCLE, donc de clé : nouvelle clé → ancienne place.
+ * Entrées qui ont changé de CYCLE ou d'UNITÉ, donc de clé : nouvelle clé → ancienne
+ * place. `per` : un achat de l'ancienne en vaut autant de la nouvelle.
  * Un état enregistré avant suit la tâche : affichée ou masquée, elle le reste
  * (`normalizeSettings`, `sync.ts`), et ses achats sont gardés (`tracker.ts`).
  * Toute nouvelle clé est aussi dans `LATE_TASK_IDS`.
  */
 export const MOVED_TASKS: Readonly<
-  Record<string, { type: TaskType; from: { type: TaskType; id: string } }>
+  Record<string, { type: TaskType; from: { type: TaskType; id: string }; per?: number }>
 > = {
   // 2 par mois dans le jeu ; suivi à tort par semaine jusqu'au 27/12/2026.
   'shop-monthly-survey-gem-chest': {
     type: 'monthly',
     from: { type: 'weekly', id: 'shop-weekly-survey-gem-chest' },
+  },
+  // Vendus à l'unité dans le jeu ; suivis en un seul achat groupé jusqu'au
+  // 28/12/2026. Sous la même clé, une case cochée (1) deviendrait 1/5.
+  'shop-weekly-gold-basic-manual': {
+    type: 'weekly',
+    from: { type: 'weekly', id: 'shop-weekly-general-basic-manual' },
+    per: 5,
+  },
+  'shop-weekly-gold-intermediate-manual': {
+    type: 'weekly',
+    from: { type: 'weekly', id: 'shop-weekly-general-intermediate-manual' },
+    per: 2,
   },
 };
 

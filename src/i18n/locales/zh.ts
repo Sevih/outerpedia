@@ -1543,6 +1543,7 @@ const zh: Record<TranslationKey, string> = {
   'progress.shop.joint-challenge': '联合挑战',
   'progress.shop.friendship-point': '友情点数',
   'progress.shop.arena-shop': '竞技场',
+  'progress.shop.realtime-arena': '实时对战',
   'progress.shop.star-memory': '星之记忆商店',
   'progress.shop.guild': '所属公会',
   'progress.shop.guild-shop': '公会商店',

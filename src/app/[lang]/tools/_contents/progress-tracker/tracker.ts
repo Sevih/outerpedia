@@ -290,12 +290,13 @@ export function activeTaskIds(
 
 /**
  * Achats notés sous l'ancienne clé d'une tâche déplacée (`MOVED_TASKS`), s'ils
- * datent du cycle en cours de la nouvelle.
+ * datent du cycle en cours de la nouvelle, comptés dans la nouvelle unité.
  */
 function movedProgress(progress: UserProgress, id: string, now: number): TaskProgress | undefined {
   const moved = MOVED_TASKS[id];
   const prev = moved && progress[moved.from.type][moved.from.id];
-  return prev && prev.lastUpdated >= cycleStart(moved.type, now) ? prev : undefined;
+  if (!prev || prev.lastUpdated < cycleStart(moved.type, now)) return undefined;
+  return { ...prev, count: prev.count * (moved.per ?? 1) };
 }
 
 /**

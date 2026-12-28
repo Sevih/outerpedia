@@ -1626,6 +1626,7 @@ const en = {
   'progress.shop.joint-challenge': 'Joint Challenge',
   'progress.shop.friendship-point': 'Friendship Point',
   'progress.shop.arena-shop': 'Arena Shop',
+  'progress.shop.realtime-arena': 'Real Time Arena',
   'progress.shop.star-memory': "Star's Memory Shop",
   'progress.shop.guild': 'Guild',
   'progress.shop.guild-shop': 'Guild Shop',
