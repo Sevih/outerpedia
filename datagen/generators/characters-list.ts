@@ -98,10 +98,11 @@ const TB_ORDER = [
 /**
  * Buffs de stat donnés à TOUTE l'équipe et qui durent le combat (`TurnDuration`
  * -1 : passifs, et gains de chaque tour). Un buff de quelques tours n'en est pas
- * (Tamamo-no-Mae : dégâts critiques, 2 tours après son S2).
+ * (Tamamo-no-Mae : dégâts critiques, 2 tours après son S2). Rend le buff et sa
+ * condition (`NONE` = aucune).
  */
-export function lastingTeamBuffs(buffRows: Row[]): Set<string> {
-  return new Set(
+export function lastingTeamBuffs(buffRows: Row[]): Map<string, string> {
+  return new Map(
     buffRows
       .filter(
         (b) =>
@@ -110,9 +111,17 @@ export function lastingTeamBuffs(buffRows: Row[]): Set<string> {
           b.TurnDuration === '-1' &&
           num(b.Value) > 0,
       )
-      .map((b) => b.BuffID),
+      .map((b) => [b.BuffID, b.BuffConditionType || 'NONE']),
   );
 }
+
+/**
+ * Buffs d'équipe À CONDITION gardés exprès dans le filtre. Iota : +15 Speed aux
+ * seuls alliés Dark (`OWNER_ELEMENT` 4), une équipe Dark en profite et sa fiche
+ * le dit (décision du 28/12/2026, R-579). Tout autre est gardé mais signalé au
+ * build, à trancher.
+ */
+const KNOWN_CONDITIONAL = new Set(['trancendent_8_2000111_1_1']);
 
 export type CharactersListData = Record<string, CharacterEffects>;
 
@@ -153,7 +162,7 @@ export interface CharactersListDeps {
   /** Passifs référencés par les EE (id → passif, effets structurés). */
   passives: Record<string, Passive>;
   /** `lastingTeamBuffs(BuffTemplet)`. */
-  teamBuffs: Set<string>;
+  teamBuffs: Map<string, string>;
 }
 
 /**
@@ -283,8 +292,14 @@ export function buildCharactersList(deps: CharactersListDeps): CharactersListDat
       // celui de la base (une forme de combat a le sien, identique).
       if (skillId === baseTranscend)
         for (const e of sk.effects ?? []) {
-          const key = e.buff && teamBuffs.has(e.buff) ? TEAM_STAT[e.stat ?? ''] : undefined;
-          if (key) team.add(key);
+          const condition = e.buff ? teamBuffs.get(e.buff) : undefined;
+          const key = condition ? TEAM_STAT[e.stat ?? ''] : undefined;
+          if (!key) continue;
+          team.add(key);
+          if (condition !== 'NONE' && !KNOWN_CONDITIONAL.has(e.buff!))
+            console.warn(
+              `⚠ characters-list : ${char.id}, bonus d'équipe ${key} sous condition ${condition} (${e.buff}), à trancher`,
+            );
         }
       if (!sk.effects) continue;
       const source = SLOT_SOURCE[sk.type];

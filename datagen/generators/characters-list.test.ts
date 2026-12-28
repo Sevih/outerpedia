@@ -16,7 +16,7 @@
  *
  * La suite tourne SANS `.gamedata` (contrainte CI).
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { emptyDict } from '../lib/lang';
 import charactersListData from '../../data/generated/characters-list.json';
 import charactersData from '../../data/generated/characters.json';
@@ -46,12 +46,17 @@ describe('lastingTeamBuffs — stats données à l’équipe pour tout le combat
     const kept = lastingTeamBuffs([
       row('passif'),
       row('premium', { Type: 'BT_STAT_PREMIUM', TargetType: 'MY_TEAM_WITHOUT_ME' }),
+      row('sous condition', { BuffConditionType: 'OWNER_ELEMENT' }),
       row('deux tours', { TurnDuration: '2' }),
       row('soi', { TargetType: 'ME' }),
       row('une classe', { TargetType: 'MY_TEAM_PRIEST' }),
       row('dégâts', { Type: 'BT_DMG' }),
     ]);
-    expect([...kept]).toEqual(['passif', 'premium']);
+    expect([...kept]).toEqual([
+      ['passif', 'NONE'],
+      ['premium', 'NONE'],
+      ['sous condition', 'OWNER_ELEMENT'],
+    ]);
   });
 });
 
@@ -134,7 +139,7 @@ describe('buildCharactersList — agrégation end-to-end (synthétique)', () => 
     // EE lié à C1 : son passif porte le même buff ATK → source exclusiveEquip.
     ee: { E1: { character: 'C1', passives: [{ id: 'p1', level: 1, isAdd: false }] } },
     passives: { p1: { effects: [{ tooltip: 'tt_atk' }] } },
-    teamBuffs: new Set(['team_spd']),
+    teamBuffs: new Map([['team_spd', 'NONE']]),
   } as unknown as CharactersListDeps;
 
   it('résout les statuts nommés par source, ignore le mécanique, agrège le team bonus', () => {
@@ -149,6 +154,14 @@ describe('buildCharactersList — agrégation end-to-end (synthétique)', () => 
       },
       teamBonuses: ['SPD'],
     });
+  });
+
+  it('signale un bonus d’équipe à condition, sans l’écarter', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const out = buildCharactersList({ ...deps, teamBuffs: new Map([['team_spd', 'OWNER_CLASS']]) });
+    expect(out.C1.teamBonuses).toEqual(['SPD']);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('OWNER_CLASS'));
+    warn.mockRestore();
   });
 
   it('replie une clé variante sur son `group` canonique', () => {
