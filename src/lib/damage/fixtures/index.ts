@@ -95,6 +95,11 @@ import francescaArsnova9NogearS2 from './francesca-arsnova9-nogear-s2-crit.json'
 import francescaArsnova9NogearS1Pen from './francesca-arsnova9-nogear-s1-crit-pen.json';
 import francescaArsnova9NogearS3 from './francesca-arsnova9-nogear-s3-crit.json';
 import evaMeteosSingularityS1 from './eva-meteos-singularity-s1.json';
+import dlambdaHarshnaBS1 from './dlambda-harshna-b-s1.json';
+import dlambdaHarshnaCS1 from './dlambda-harshna-c-s1.json';
+import dlambdaHarshnaDS1 from './dlambda-harshna-d-s1.json';
+import dlambdaHarshnaES1 from './dlambda-harshna-e-s1.json';
+import dlambdaHarshnaEplusS2 from './dlambda-harshna-eplus-s2.json';
 import lambdaMeteosSingularityDa from './lambda-meteos-singularity-da.json';
 
 export const FIXTURES: DamageFixture[] = [
@@ -158,6 +163,13 @@ export const FIXTURES: DamageFixture[] = [
   ameHarshnaES3Sakura as DamageFixture,
   ameHarshnaES3Ume as DamageFixture,
   ameHarshnaES3Skip as DamageFixture,
+  // Demiurge Lambda contre Harshna (20/12/2026) : quatre S1 et une riposte du S2
+  // d'affilée, du rang E au rang B. Coup par coup : `dlambda-singularity.test.ts`.
+  dlambdaHarshnaES1 as DamageFixture,
+  dlambdaHarshnaEplusS2 as DamageFixture,
+  dlambdaHarshnaDS1 as DamageFixture,
+  dlambdaHarshnaCS1 as DamageFixture,
+  dlambdaHarshnaBS1 as DamageFixture,
   lunaES1 as DamageFixture,
   lunaES1Crit as DamageFixture,
   lunaEPlusS1 as DamageFixture,
