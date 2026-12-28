@@ -12,13 +12,13 @@
 > d'import). Chaque constat porte sa preuve `fichier:ligne` ou son chiffre. Rien
 > n'est déduit ; ce qui n'a pas été vérifié est marqué comme tel.
 
-## Contexte — chantier OUVERT
+## Contexte — calculateur publié, constats soldés
 
-Le calculateur est **en cours de construction** (cf. `TODO.md` § Pages
-manquantes) : page `unlisted`, UI posée le 26/07, moteur en cours, boucle de
-revue Sevih active. **Aucun constat ci-dessous n'est un bug en production** — ce
-sont des points de conception à trancher pendant que le chantier est ouvert,
-c'est-à-dire au moment le moins cher.
+Le calculateur est **publié** depuis le 25/08/2026 : `available` dans
+`data/curated/tools/_index.json`. Les cinq constats ci-dessous sont traités
+(tableau du verdict). L'audit date du 07/08/2026, quand la page était encore
+`unlisted` et le moteur en cours : les mesures et les recommandations qui
+suivent décrivent cet état-là.
 
 ## Périmètre mesuré
 
@@ -240,10 +240,10 @@ Converge avec **D3** : même geste, même passe.
 - **D2** — `DebugHarness` en `next/dynamic` (15 min, −691 l. du bundle).
 - **D3 + D5** — router les gros JSON par `loadDataJson`, même passe.
 
-**P3 — condition de sortie du chantier**
+**P3 — condition de sortie du chantier (soldée le 25/08/2026)**
 
-- **D4** — découpage de `DamageCalculatorBrowser.tsx`, à faire **après** la
-  stabilisation du moteur, avant `unlisted` → `available`.
+- **D4** — découpage de `DamageCalculatorBrowser.tsx`, prévu après la
+  stabilisation du moteur ; fait le 25/08/2026, jour de la publication.
 
 ## Note de méthode
 
