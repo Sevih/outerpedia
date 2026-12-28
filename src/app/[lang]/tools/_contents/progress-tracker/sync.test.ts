@@ -424,6 +424,7 @@ it('ids du contrat : renommer ou retirer une tâche casse l’expéditeur', () =
         "craft-weekly-armor-glunite",
         "craft-weekly-blue-memory-stone",
         "craft-weekly-blue-stardust",
+        "craft-weekly-personal-gift",
         "craft-weekly-potentium-armor",
         "craft-weekly-potentium-weapon",
         "shop-weekly-arena-basic-manual",

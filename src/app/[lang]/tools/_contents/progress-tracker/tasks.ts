@@ -508,6 +508,16 @@ export const WEEKLY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('we
     shopItemKey: 'Blue Memory Stone',
     shopItemQuantity: 1,
   },
+  // Matériau des Personal Gifts (`ItemCraftConsumeTemplet` 10, catégorie 606 :
+  // 300 par semaine). La case à cocher remplit les 300 d'un coup.
+  'craft-weekly-personal-gift': {
+    category: 'craft',
+    permanent: true,
+    maxCount: 300,
+    shopCategory: 'progress.craft.kates-workshop',
+    shopItemKey: 'Token of Potential',
+    shopItemQuantity: 1,
+  },
 });
 
 export const MONTHLY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('monthly', {
@@ -754,6 +764,7 @@ export function permanentTaskIds(type: TaskType): string[] {
 export const LATE_TASK_IDS: readonly string[] = [
   'shop-starmem-supply-ticket',
   'shop-monthly-survey-gem-chest',
+  'craft-weekly-personal-gift',
 ];
 
 /**
