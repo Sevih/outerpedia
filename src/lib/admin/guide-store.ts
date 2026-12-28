@@ -442,16 +442,16 @@ async function writeVersionHidden(path: string, hidden: boolean): Promise<void> 
 /**
  * Crée une nouvelle version (VERSIONNÉ). `fromKey` renseigné → duplique cette
  * version « pour servir de base » ; vide → version VIERGE (première version d'un
- * guide qui n'en a pas encore, ex. world-boss). `label` : son nom affiché ; absent,
- * celui de la source ; `null`, aucun (le site montre la date). Renvoie les écarts
- * (vide = OK).
+ * guide qui n'en a pas encore, ex. world-boss). `label` rend son nom affiché, demandé
+ * une fois la création acceptée (il coûte une traduction) ; absent, celui de la
+ * source ; `null`, aucun (le site montre la date). Renvoie les écarts (vide = OK).
  */
 export async function addGuideVersion(
   category: string,
   slug: string,
   newKey: string,
   fromKey: string,
-  label?: LocalizedText | null,
+  labelOf?: () => Promise<LocalizedText | null | undefined>,
 ): Promise<string[]> {
   // Catégorie en LISTE BLANCHE, comme `saveGuideDraft` : sans elle, le
   // `mkdirSync` plus bas créait un dossier parasite pour n'importe quelle
@@ -484,6 +484,7 @@ export async function addGuideVersion(
       return [`Guild raid : version ${fromKey} is in the old format, not duplicable.`];
   }
 
+  const label = await labelOf?.();
   mkdirSync(dst, { recursive: true });
   if (srcDir) {
     for (const file of [...(spec.raid ? RAID_FILES : VERSION_FILES), 'version.json']) {

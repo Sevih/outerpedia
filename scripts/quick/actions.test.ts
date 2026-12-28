@@ -8560,9 +8560,11 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
         calls.translate.push(texts);
         return { results: [{ fr: 'Traduit' }], provider: 'deepl' };
       },
-      addVersion: async (_c, _s, k, f, label) => {
+      addVersion: async (_c, _s, k, f, labelOf) => {
+        if (over.addErrors?.length) return over.addErrors;
+        const label = await labelOf?.();
         calls.add.push(label === undefined ? [k, f] : [k, f, label]);
-        return over.addErrors ?? [];
+        return [];
       },
       dirty: (dir) => {
         calls.dirty.push(dir);
@@ -9448,16 +9450,18 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
     });
 
     it('les refus du store sont rendus tels quels', async () => {
-      const { fake } = deps({ addErrors: ['Version 2026-10 already exists.'] });
+      const { calls, fake } = deps({ addErrors: ['Version 2026-10 already exists.'] });
       const r = await addGuideVersionAction(
         'joint-challenge',
         'annihilator',
         '2026-10',
         '',
-        undefined,
+        'Winter',
         fake,
       );
       expect(r).toEqual({ ok: false, log: ['Version 2026-10 already exists.'] });
+      // Refusée, elle n'a rien coûté au traducteur (R-576).
+      expect(calls.translate).toEqual([]);
     });
   });
 

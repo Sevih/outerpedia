@@ -212,10 +212,15 @@ describe('dupliquer une version — `hidden` RESTE derrière', () => {
 
   it('un nom donné remplace celui de la source ; `null` n’en laisse aucun', async () => {
     writeFileSync(vjson('2026-03'), JSON.stringify({ label, hidden: true }), 'utf8');
-    expect(await addGuideVersion(CAT, SLUG, '2026-08', '2026-03', { en: 'Winter' })).toEqual([]);
+    const winter = vi.fn(async () => ({ en: 'Winter' }));
+    // Une date mal écrite ou déjà prise : le nom n'est même pas demandé (R-576).
+    for (const key of ['2026-8', '2026-03'])
+      expect(await addGuideVersion(CAT, SLUG, key, '2026-03', winter)).toHaveLength(1);
+    expect(winter).not.toHaveBeenCalled();
+    expect(await addGuideVersion(CAT, SLUG, '2026-08', '2026-03', winter)).toEqual([]);
     expect(readVersion('2026-08')).toEqual({ label: { en: 'Winter' } });
     rmSync(join(versions, '2026-08'), { recursive: true });
-    expect(await addGuideVersion(CAT, SLUG, '2026-08', '2026-03', null)).toEqual([]);
+    expect(await addGuideVersion(CAT, SLUG, '2026-08', '2026-03', async () => null)).toEqual([]);
     expect(existsSync(vjson('2026-08'))).toBe(false);
   });
 

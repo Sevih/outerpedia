@@ -236,7 +236,7 @@ export interface GuidesDeps extends GuidesDisk {
     slug: string,
     newKey: string,
     fromKey: string,
-    label?: LocalizedText | null,
+    labelOf?: () => Promise<LocalizedText | null | undefined>,
   ) => Promise<string[]>;
   /** Le nom d'une version nouvelle, vers les autres langues. */
   translate: (texts: string[]) => ReturnType<typeof translateNotes>;
@@ -1141,8 +1141,13 @@ export async function addGuideVersionAction(
 ): Promise<Outcome & { draft?: GuideDraft; version?: string }> {
   const key = String(newKey ?? '').trim();
   const from = String(fromKey ?? '').trim();
-  const { label, note } = await versionLabel(category, slug, from, name, deps);
-  const errors = await deps.addVersion(category, slug, key, from, label);
+  let note: string[] = [];
+  // Demandé par le store, ses contrôles passés : une date refusée ne traduit rien.
+  const errors = await deps.addVersion(category, slug, key, from, async () => {
+    const named = await versionLabel(category, slug, from, name, deps);
+    note = named.note;
+    return named.label;
+  });
   if (errors.length) return { ok: false, log: errors };
   return {
     ok: true,
