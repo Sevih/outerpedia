@@ -4,14 +4,17 @@
     "name": "Thema - Base",
     "size": 1.05,
     "duration": 46,
-    "name_jp": "アジト"
+    "name_jp": "アジト",
+    "name_fr": "Sujet - Base"
   },
   {
     "file": "Battle_01",
     "name": "Battle - Normal",
     "size": 1.86,
     "duration": 81.2,
-    "name_jp": "戦闘(ノーマル)"
+    "name_jp": "戦闘(ノーマル)",
+    "name_fr": "Combat - Normal",
+    "name_es": "Batalla - Normal"
   },
   {
     "file": "Battle_02",
@@ -36,21 +39,27 @@
     "name": "Battle - Arena",
     "size": 1.55,
     "duration": 67.9,
-    "name_jp": "アリーナ"
+    "name_jp": "アリーナ",
+    "name_fr": "Bataille - Arène",
+    "name_es": "Batalla - Arena"
   },
   {
     "file": "Battle_Tower",
     "name": "Battle - Skyward Tower",
     "size": 1.55,
     "duration": 67.5,
-    "name_jp": "飛天の塔"
+    "name_jp": "飛天の塔",
+    "name_fr": "Bataille - Tour Céleste",
+    "name_es": "Batalla - Torre Skyward"
   },
   {
     "file": "Boss_Area_01",
     "name": "Battle - Area Boss",
     "size": 1.64,
     "duration": 71.5,
-    "name_jp": "エリアボス"
+    "name_jp": "エリアボス",
+    "name_fr": "Combat - Boss de zone",
+    "name_es": "Batalla - Jefe de Área"
   },
   {
     "file": "Boss_Area_02",
@@ -75,7 +84,9 @@
     "name": "Battle - Normal Boss",
     "size": 1.56,
     "duration": 67.9,
-    "name_jp": "ノーマルボス"
+    "name_jp": "ノーマルボス",
+    "name_fr": "Combat - Boss normal",
+    "name_es": "Batalla - Jefe Norm."
   },
   {
     "file": "Boss_Normal_02",
@@ -100,7 +111,9 @@
     "name": "Battle - Raid Boss",
     "size": 1.64,
     "duration": 71.7,
-    "name_jp": "レイドボス"
+    "name_jp": "レイドボス",
+    "name_fr": "Combat - Boss de raid",
+    "name_es": "Batalla - Jefe de Incursión"
   },
   {
     "file": "Boss_Season_01_intro",
@@ -136,19 +149,25 @@
     "file": "Event_00001",
     "name": "Event - Death and the Gangster",
     "size": 0.84,
-    "duration": 36.7
+    "duration": 36.7,
+    "name_fr": "Événement - La Mort & le Gangster",
+    "name_es": "Evento - La Muerte & el Gángster"
   },
   {
     "file": "Event_00002",
     "name": "Event - Summer Island",
     "size": 1.37,
-    "duration": 59.8
+    "duration": 59.8,
+    "name_fr": "Événement - Île d'été",
+    "name_es": "Evento - Summer Island"
   },
   {
     "file": "Event_00003",
     "name": "Event - Summer Camp",
     "size": 1.31,
-    "duration": 57.4
+    "duration": 57.4,
+    "name_fr": "Évén. - Camp d'été",
+    "name_es": "Evento - Campamento de Verano"
   },
   {
     "file": "Event_00005",
@@ -160,7 +179,9 @@
     "file": "Event_00006",
     "name": "Event - Soulslayer",
     "size": 1.37,
-    "duration": 59.6
+    "duration": 59.6,
+    "name_fr": "Évén. - Soulslayer",
+    "name_es": "Evento - Segador de Almas"
   },
   {
     "file": "Event_00007",
@@ -169,25 +190,33 @@
     "duration": 74.6,
     "name_jp": "Event - Christmas",
     "name_kr": "Event - Christmas",
-    "name_zh": "Event - Christmas"
+    "name_zh": "Event - Christmas",
+    "name_fr": "Évén. - Jours fériés",
+    "name_es": "Event - Christmas"
   },
   {
     "file": "Event_00008",
     "name": "Event - Valentine",
     "size": 1.23,
-    "duration": 53.9
+    "duration": 53.9,
+    "name_fr": "Évén. - Saint-Valentin",
+    "name_es": "Evento - Valentine"
   },
   {
     "file": "Event_00009",
     "name": "Event - New Semester",
     "size": 1.25,
-    "duration": 54.5
+    "duration": 54.5,
+    "name_fr": "Évén. - Rentrée univer.",
+    "name_es": "Evento - Nuevo Semestre"
   },
   {
     "file": "Event_00010",
     "name": "Event - Athletic",
     "size": 1.38,
-    "duration": 60.1
+    "duration": 60.1,
+    "name_fr": "Évén. - Athlétique",
+    "name_es": "Evento - Atlético"
   },
   {
     "file": "Event_00011",
@@ -196,7 +225,9 @@
     "duration": 46.2,
     "name_jp": "Event - Spa",
     "name_kr": "Event - Spa",
-    "name_zh": "Event - Spa"
+    "name_zh": "Event - Spa",
+    "name_fr": "Évén. - Source ther.",
+    "name_es": "Evento - Aguas"
   },
   {
     "file": "Event_00012",
@@ -205,19 +236,25 @@
     "duration": 65.9,
     "name_jp": "Event - IotaWorld",
     "name_kr": "Event - IotaWorld",
-    "name_zh": "Event - IotaWorld"
+    "name_zh": "Event - IotaWorld",
+    "name_fr": "Évén. - Monde d'Iota",
+    "name_es": "Evento - Iota World"
   },
   {
     "file": "Event_00013",
     "name": "Event - Oasis",
     "size": 1.03,
-    "duration": 44.8
+    "duration": 44.8,
+    "name_fr": "Évén. - Oasis",
+    "name_es": "Evento - Oasis"
   },
   {
     "file": "Event_00014",
     "name": "Event - Moment",
     "size": 1.14,
-    "duration": 49.5
+    "duration": 49.5,
+    "name_fr": "Évén. - Moment",
+    "name_es": "Evento - Momento"
   },
   {
     "file": "Event_00015",
@@ -226,55 +263,73 @@
     "duration": 45.8,
     "name_jp": "Event - Soulslayer2",
     "name_kr": "Event - Soulslayer2",
-    "name_zh": "Event - Soulslayer2"
+    "name_zh": "Event - Soulslayer2",
+    "name_fr": "Évén. - Soulslayer 2",
+    "name_es": "Evento - Segador de Almas 2"
   },
   {
     "file": "Event_00016",
     "name": "Event - New World",
     "size": 1.61,
-    "duration": 70.3
+    "duration": 70.3,
+    "name_fr": "Évén. - Nouveau Monde",
+    "name_es": "Evento - Nuevo Mundo"
   },
   {
     "file": "Event_00017",
     "name": "Event - Reverse World",
     "size": 1.33,
-    "duration": 58.1
+    "duration": 58.1,
+    "name_fr": "Évén. - Monde inversé",
+    "name_es": "Evento - Mundo Inverso"
   },
   {
     "file": "Event_00018",
     "name": "Event - Midwinter",
     "size": 1.73,
-    "duration": 75.7
+    "duration": 75.7,
+    "name_fr": "Évén. - Solstice d'hiver",
+    "name_es": "Evento - Invierno Medio"
   },
   {
     "file": "Event_00019",
     "name": "Event - New Year",
     "size": 0.95,
-    "duration": 41.5
+    "duration": 41.5,
+    "name_fr": "Évén. - Nouvel An",
+    "name_es": "Evento - Año Nuevo"
   },
   {
     "file": "Event_00020",
     "name": "Event - Welcome To Utopia",
     "size": 1.1,
-    "duration": 48
+    "duration": 48,
+    "name_fr": "Évén. - Bienvenue à Utopie",
+    "name_es": "Evento - Bienvenido a Utopía"
   },
   {
     "file": "Event_00021",
     "name": "Event - ChocoSquad",
     "size": 0.77,
-    "duration": 33.6
+    "duration": 33.6,
+    "name_fr": "Évén. - ChocoSquad",
+    "name_es": "Evento - ChocoSquad"
   },
   {
     "file": "Event_00022",
     "name": "Event - Outer Dungeon",
     "size": 1.7,
-    "duration": 74.1
+    "duration": 74.1,
+    "name_fr": "Évén. - Donjon exté.",
+    "name_es": "Evento - Mazmorra Exterior"
   },
   {
     "file": "Event_00023",
     "name": "Event - Marching Band",
     "size": 1,
-    "duration": 43.4
+    "duration": 43.4,
+    "name_fr": "Événement - Fanfare",
+    "name_es": "Evento - Banda Marchante"
   },
   {
     "file": "Event_00024",
@@ -283,13 +338,17 @@
     "duration": 92.4,
     "name_jp": "Event - Dusk Project",
     "name_kr": "Event - Dusk Project",
-    "name_zh": "Event - Dusk Project"
+    "name_zh": "Event - Dusk Project",
+    "name_fr": "Évén.: Projet Crépuscule",
+    "name_es": "Evento: Proyecto Crepúsculo"
   },
   {
     "file": "Event_00025",
     "name": "Event - Moonlight at World's End",
     "size": 2.05,
-    "duration": 89.3
+    "duration": 89.3,
+    "name_fr": "Évén. - Clair de lune au bout de monde",
+    "name_es": "Evento - Luz de Luna al Final de Mundo"
   },
   {
     "file": "Event_00026",
@@ -298,49 +357,65 @@
     "duration": 44,
     "name_jp": "Event - Dear Kei",
     "name_kr": "Event - Dear Kei",
-    "name_zh": "Event - Dear Kei"
+    "name_zh": "Event - Dear Kei",
+    "name_fr": "Évén. – Cher Kei",
+    "name_es": "Evento - Querida Kei"
   },
   {
     "file": "Event_00027",
     "name": "Event - Festival and Secret Recipe",
     "size": 1.94,
-    "duration": 84.6
+    "duration": 84.6,
+    "name_fr": "Évén. - Festival & recette secrète",
+    "name_es": "Evento - Festival and Secret Recipe"
   },
   {
     "file": "Event_00028",
     "name": "Event - Strange Prison",
     "size": 1.56,
-    "duration": 68.1
+    "duration": 68.1,
+    "name_fr": "Évén. - Prison étrange",
+    "name_es": "Evento - Strange Prison"
   },
   {
     "file": "Event_00029",
     "name": "Event - Mystic Sage of the Reversed World",
     "size": 1.02,
-    "duration": 44.7
+    "duration": 44.7,
+    "name_fr": "Événement - Sage mystique du monde inversé",
+    "name_es": "Evento - Sabio místico del mundo invertido"
   },
   {
     "file": "Event_00030",
     "name": "Event - The Sun, Everlasting Light",
     "size": 2.79,
-    "duration": 122
+    "duration": 122,
+    "name_fr": "Événement - Soleil, Lumière Éternelle",
+    "name_es": "Evento - El sol, su luz será eterna"
   },
   {
     "file": "Event_00031",
     "name": "Event - The Chocolate Fever",
     "size": 0.77,
-    "duration": 33.8
+    "duration": 33.8,
+    "name_fr": "Événement - fièvre de chocolat",
+    "name_es": "Evento - Fiebre del Chocolate"
   },
   {
     "file": "Event_00032",
     "name": "Event - The Teacher in Class E",
     "size": 1.33,
-    "duration": 58
+    "duration": 58,
+    "name_fr": "Évén. - enseignant en classe E",
+    "name_es": "Evento - The Teacher in Class E"
   },
   {
     "file": "Event_00033",
     "name": "Event - Land of Blooming Promise",
     "size": 1.71,
-    "duration": 74.5
+    "duration": 74.5,
+    "name_fr": "Évén. - Terre de promesses fleuries",
+    "name_es": "Evento - Tierra de Promesa Floreciente"
   },
   {
     "file": "Event_00034",
@@ -349,19 +424,25 @@
     "duration": 73,
     "name_jp": "Event - Heist class,Highest Class",
     "name_kr": "Event - Heist class,Highest Class",
-    "name_zh": "Event - Heist class,Highest Class"
+    "name_zh": "Event - Heist class,Highest Class",
+    "name_fr": "Événement - prix d'un braquage parfait",
+    "name_es": "Event - Heist class,Highest Class"
   },
   {
     "file": "Event_00035",
     "name": "Event - NeoIotaCity",
     "size": 2.24,
-    "duration": 97.7
+    "duration": 97.7,
+    "name_fr": "Évén. - NeoIotaCity",
+    "name_es": "Evento - NeoIotaCity"
   },
   {
     "file": "Event_00036",
     "name": "Event - DayDream",
     "size": 1.83,
-    "duration": 79.7
+    "duration": 79.7,
+    "name_fr": "Évén. - Rêverie",
+    "name_es": "Evento - DayDream"
   },
   {
     "file": "Event_00037",
@@ -376,7 +457,9 @@
     "duration": 38.9,
     "name_jp": "イベント - バニー！マネー！私だけの…",
     "name_kr": "Event - Bunny! Money! Only!",
-    "name_zh": "活动 - Bunny! Money! Only!"
+    "name_zh": "活动 - Bunny! Money! Only!",
+    "name_fr": "Événement - Bunny! Money! Only!",
+    "name_es": "Evento - Bunny! Money! Only!"
   },
   {
     "file": "Event_00039",
@@ -385,7 +468,9 @@
     "duration": 75,
     "name_jp": "イベント - 特別企画！クリティカル・クリスマス",
     "name_kr": "Event - Critical Christmas",
-    "name_zh": "活动 - 特别企划！暴击圣诞"
+    "name_zh": "活动 - 特别企划！暴击圣诞",
+    "name_fr": "Événement - Spécial Noël critique !",
+    "name_es": "Evento - ¡Especial de Navidad Crítica!"
   },
   {
     "file": "Gacha_BGM",
@@ -404,21 +489,25 @@
     "name": "Thema - Guild",
     "size": 1.26,
     "duration": 55,
-    "name_jp": "ギルド"
+    "name_jp": "ギルド",
+    "name_fr": "Thème - Guilde",
+    "name_es": "Thema - Gremio"
   },
   {
     "file": "Intro",
     "name": "Intro",
     "size": 1.67,
     "duration": 73.1,
-    "name_jp": "タイトル"
+    "name_jp": "タイトル",
+    "name_fr": "Intro."
   },
   {
     "file": "Lobby_01",
     "name": "Lobby",
     "size": 1.45,
     "duration": 63.3,
-    "name_jp": "ロビー"
+    "name_jp": "ロビー",
+    "name_fr": "Hall"
   },
   {
     "file": "Monadgate",
@@ -449,7 +538,9 @@
     "name": "Thema - The Archdemon's Ruins",
     "size": 1.05,
     "duration": 45.6,
-    "name_jp": "魔王の遺跡"
+    "name_jp": "魔王の遺跡",
+    "name_fr": "Thème - ruines archidémon",
+    "name_es": "Thema - Ruinas del Archidemonio"
   },
   {
     "file": "Remains_02",
@@ -497,31 +588,41 @@
     "file": "Scene_Attempt",
     "name": "Scene Attempt 01",
     "size": 0.76,
-    "duration": 33.2
+    "duration": 33.2,
+    "name_fr": "Tent. de scène 01",
+    "name_es": "Escena Intento 01"
   },
   {
     "file": "Scene_Attempt02",
     "name": "Scene Attempt 02",
     "size": 0.76,
-    "duration": 33.2
+    "duration": 33.2,
+    "name_fr": "Tent. de scène 02",
+    "name_es": "Escena Intento 02"
   },
   {
     "file": "Scene_Bright",
     "name": "Scene Bright",
     "size": 1.12,
-    "duration": 49
+    "duration": 49,
+    "name_fr": "Scène lumi.",
+    "name_es": "Brillo de Escena"
   },
   {
     "file": "Scene_Climax",
     "name": "Scene Climax",
     "size": 2.53,
-    "duration": 110.5
+    "duration": 110.5,
+    "name_fr": "Scène culmi.",
+    "name_es": "Escena Clímax"
   },
   {
     "file": "Scene_Crisis",
     "name": "Scene Crisis",
     "size": 2.3,
-    "duration": 100.4
+    "duration": 100.4,
+    "name_fr": "Crise de scène",
+    "name_es": "Crisis de Escena"
   },
   {
     "file": "Scene_Crisis02",
@@ -539,13 +640,17 @@
     "file": "Scene_Desire",
     "name": "Scene Desire",
     "size": 1.03,
-    "duration": 45
+    "duration": 45,
+    "name_fr": "Scène Désir",
+    "name_es": "Deseo de Escena"
   },
   {
     "file": "Scene_Doubt",
     "name": "Scene Doubt",
     "size": 0.87,
-    "duration": 38.1
+    "duration": 38.1,
+    "name_fr": "Doute sur la scène",
+    "name_es": "Escena Duda"
   },
   {
     "file": "Scene_EnemyEncounter",
@@ -554,7 +659,9 @@
     "duration": 48.7,
     "name_jp": "Scene EnemyEncounter",
     "name_kr": "Scene EnemyEncounter",
-    "name_zh": "Scene EnemyEncounter"
+    "name_zh": "Scene EnemyEncounter",
+    "name_fr": "Scène de renc. avec un ennemi",
+    "name_es": "Scene EnemyEncounter"
   },
   {
     "file": "Scene_Fantasy",
@@ -566,19 +673,25 @@
     "file": "Scene_Normal",
     "name": "Scene Normal",
     "size": 3.15,
-    "duration": 137.4
+    "duration": 137.4,
+    "name_fr": "Scène normale",
+    "name_es": "Escena Normal"
   },
   {
     "file": "Scene_Normal02",
     "name": "Scene Normal 02",
     "size": 2.43,
-    "duration": 106.1
+    "duration": 106.1,
+    "name_fr": "Scène normale 02",
+    "name_es": "Escena Normal 02"
   },
   {
     "file": "Scene_Peaceful",
     "name": "Scene Peaceful",
     "size": 0.93,
-    "duration": 40.6
+    "duration": 40.6,
+    "name_fr": "Scène paisible",
+    "name_es": "Escena Pacífica"
   },
   {
     "file": "Scene_Prologue",
@@ -596,7 +709,9 @@
     "file": "Scene_Sad",
     "name": "Scene Sad",
     "size": 1.76,
-    "duration": 76.8
+    "duration": 76.8,
+    "name_fr": "Scène triste",
+    "name_es": "Escena Tristeza"
   },
   {
     "file": "Scene_Situation",
@@ -608,6 +723,8 @@
     "file": "Scene_Void",
     "name": "Scene Void",
     "size": 1.29,
-    "duration": 56.1
+    "duration": 56.1,
+    "name_fr": "Scène vide",
+    "name_es": "Escena Vacío"
   }
 ]

@@ -1,4 +1,233 @@
 {
+  "2701": {
+    "id": "2701",
+    "name": {
+      "en": "Luster Explosion",
+      "jp": "ライトバースト",
+      "kr": "광휘폭발",
+      "zh": "光辉爆炸",
+      "fr": "Luster Explosion",
+      "es": "Explosión de Resplandor"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1350,
+        "wgReduce": 1,
+        "vars": {
+          "2000027_1_1": {
+            "c": "100%",
+            "v": "5%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "Attacks an enemy and <color=#28d9ed>heals</color> the ally with the lowest current Health by <color=#28d9ed>[Buff_V_2000027_1_1]</color> of the target's Max Health.",
+      "jp": "敵単体にダメージを与え、残りHPが最も低い味方単体の<color=#28d9ed>HP</color>を<color=#28d9ed>[Buff_V_2000027_1_1]</color>回復させる。",
+      "kr": "적을 공격하고 체력 상황이 가장 나쁜 아군의 <color=#28d9ed>체력</color>을 <color=#28d9ed>[Buff_V_2000027_1_1]</color> 회복시킵니다.",
+      "zh": "攻击敌人，并使生命值最低的友军恢复<color=#28d9ed>[Buff_V_2000027_1_1]</color>的<color=#28d9ed>生命值</color>。",
+      "fr": "Attaque un ennemi et <color=#28d9ed>Soigne</color> l'allié avec le plus bas à jour PV par <color=#28d9ed>[Buff_V_2000027_1_1]</color> de PV max. PV max de la cible.",
+      "es": "Ataca a un enemigo y <color=#28d9ed>Cura</color> al aliado con la menor Vida actual en <color=#28d9ed>[Buff_V_2000027_1_1]</color> de la Salud máxima del objetivo."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_2000027",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_HEAL_BASED_TARGET",
+        "target": "my_team_lowest_hp_rate",
+        "buff": "2000027_1_1",
+        "stat": "hp",
+        "mode": "up",
+        "caller": "first"
+      }
+    ]
+  },
+  "4601": {
+    "id": "4601",
+    "name": {
+      "en": "Investment Shot",
+      "jp": "財テクショット",
+      "kr": "재테크 샷",
+      "zh": "投资射击",
+      "fr": "Investment Shot",
+      "es": "Disparo de Inversión"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1120,
+        "wgReduce": 1,
+        "vars": {
+          "2000046_1_1": {
+            "c": "10%",
+            "v": "-1"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "Attacks an enemy and has a <color=#28d9ed>[Buff_C_2000046_1_1]</color> chance to increase the target's <color=#28d9ed>Ultimate Skill cooldown</color> by <color=#28d9ed>1 turn</color>.",
+      "jp": "敵単体にダメージを与え、<color=#28d9ed>[Buff_C_2000046_1_1]</color>の確率で対象の<color=#28d9ed>必殺スキルのターン</color>を<color=#28d9ed>1ターン</color>増加させる。",
+      "kr": "적을 공격하고 <color=#28d9ed>[Buff_C_2000046_1_1]</color> 확률로 대상의 <color=#28d9ed>필살기 쿨타임</color>을 <color=#28d9ed>1턴</color> 증가시킵니다.",
+      "zh": "攻击敌人，并有<color=#28d9ed>[Buff_C_2000046_1_1]</color>的几率使目标的<color=#28d9ed>必杀技冷却时间</color>减少<color=#28d9ed>1回合</color>。",
+      "fr": "Attaque un ennemi et a une chance <color=#28d9ed>[Buff_C_2000046_1_1]</color> d'augmenter la cible <color=#28d9ed>>Ultimate Compétence recharge</color> par <color=#28d9ed>1 tour</color>.",
+      "es": "Ataca a un enemigo y tiene una prob. de <color=#28d9ed>[Buff_C_2000046_1_1]</color> de aumentar la recarga de la Habilidad Definitiva del objetivo en <color=#28d9ed>Ultimate Skill cooldown</color> por <color=#28d9ed>1 turno</color>."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_2000046",
+    "effects": [
+      {
+        "family": "cooldown",
+        "category": "debuff",
+        "type": "BT_COOL3_CHARGE",
+        "target": "enemy",
+        "buff": "2000046_1_1",
+        "label": "SYS_BUFF_COOLTIME_INCREASE",
+        "caller": "first"
+      }
+    ]
+  },
+  "4701": {
+    "id": "4701",
+    "name": {
+      "en": "Stardust",
+      "jp": "スターセラピー",
+      "kr": "스타더스트",
+      "zh": "星尘",
+      "fr": "Stardust",
+      "es": "Polvo de estrellas"
+    },
+    "type": "first",
+    "subType": "active",
+    "offensive": true,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "damageFactor": 1350,
+        "wgReduce": 1,
+        "vars": {
+          "2000047_1_1": {
+            "c": "100%",
+            "v": "1.5%"
+          }
+        }
+      }
+    ],
+    "desc": {
+      "en": "Attacks an enemy. <color=#28d9ed>Heals</color> the ally with the lowest Health for <color=#28d9ed>[Buff_V_2000047_1_1]</color> of Lyla's Max Health.",
+      "jp": "敵単体にダメージを与え、残りHPが最も低い味方単体の<color=#28d9ed>HP</color>を、自分の最大HPの<color=#28d9ed>[Buff_V_2000047_1_1]</color>回復する。",
+      "kr": "적을 공격하고 체력 상황이 가장 나쁜 아군의 <color=#28d9ed>체력</color>을 라일라 최대 체력의 <color=#28d9ed>[Buff_V_2000047_1_1]</color> 만큼 회복시킵니다.",
+      "zh": "攻击敌人，并使生命值最低的友军恢复相当于莱拉生命值上限<color=#28d9ed>[Buff_V_2000047_1_1]</color>的<color=#28d9ed>生命值</color>。",
+      "fr": "Attaque un ennemi. <color=#28d9ed>Soigne</color> l'allié avec le plus bas PV pour <color=#28d9ed>[Buff_V_2000047_1_1]</color> de Lylanhas PV max. PV max.",
+      "es": "Ataca a un enemigo. <color=#28d9ed>Cura</color> al aliado con menor Vida por <color=#28d9ed>[Buff_V_2000047_1_1]</color> de la Salud máxima de Lyla."
+    },
+    "target": "enemy",
+    "range": "single",
+    "icon": "Skill_First_2000047",
+    "effects": [
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_HEAL_BASED_CASTER",
+        "target": "my_team_lowest_hp_rate",
+        "buff": "2000047_1_1",
+        "stat": "hp",
+        "mode": "up",
+        "caller": "first"
+      }
+    ]
+  },
+  "4702": {
+    "id": "4702",
+    "name": {
+      "en": "Unified Hearts",
+      "jp": "天星のご加護",
+      "kr": "하나 된 마음",
+      "zh": "万众一心",
+      "fr": "Unified Hearts",
+      "es": "Corazones Unificados"
+    },
+    "type": "second",
+    "subType": "passive",
+    "offensive": false,
+    "maxLevel": 1,
+    "levels": [
+      {
+        "level": 1,
+        "cool": 3,
+        "startCool": 3,
+        "vars": {
+          "2000047_2_1": {
+            "c": "100%",
+            "v": "1000"
+          },
+          "2000047_2_2": {
+            "c": "100%",
+            "v": "5%"
+          },
+          "2000047_2_3": {
+            "c": "100%",
+            "v": "15%",
+            "t": "1"
+          }
+        },
+        "tooltips": ["47", "28"]
+      }
+    ],
+    "desc": {
+      "en": "(Passive Effect) Reduces damage taken by allies from attacks that target all allies by <color=#28d9ed>[Buff_V_2000047_2_2]</color>.\\n\\n(Triggered Effect) Upon taking damage from an attack that targets all allies, activates an <color=#28d9ed>Agile Response</color> effect.\\nGrants all allies <color=#28d9ed>Sustained Recovery</color> for <color=#28d9ed>[Buff_T_2000047_2_3] turn(s)</color>.",
+      "jp": "(パッシブ効果)味方が受ける全体攻撃のダメージを<color=#28d9ed>[Buff_V_2000047_2_2]</color>DOWNさせる。この効果は【ライラ】が倒れても持続する。\\n\\n敵から全体攻撃を受けた場合、<color=#28d9ed>【迅速対応】</color>を発動する。\\n【迅速対応】：味方全体に<color=#28d9ed>継続回復</color>を<color=#28d9ed>[Buff_T_2000047_2_3]ターン</color>の間付与する。",
+      "kr": "(패시브 효과) 아군들이 전체 공격으로 받는 피해를 <color=#28d9ed>[Buff_V_2000047_2_2]</color> 감소시킵니다.\\n\\n(발동 효과) 전체 공격 피격 시 <color=#28d9ed>신속 대응</color> 효과가 발동합니다.\\n아군 전체에게 <color=#28d9ed>지속 회복</color>을 <color=#28d9ed>[Buff_T_2000047_2_3]턴</color> 동안 부여합니다.",
+      "zh": "(被动效果)使友军所受的全体攻击伤害降低\\n<color=#28d9ed>[Buff_V_2000047_2_2]</color>。\\n\\n(触发效果)受到全体攻击时，发动<color=#28d9ed>迅速应对</color>\\n效果。\\n使全体友军获得<color=#28d9ed>持续恢复</color>效果，持续<color=#28d9ed>[Buff_T_2000047_2_3]回合</color>。",
+      "fr": "(Effet passif) Réduit les DGT pris par les alliés des attaques qui ciblent les alliés par <color=#28d9ed>[Buff_V_2000047_2_2]</color>.\\n\\n(Triggered Effect) En prenant les DGT d'une attaque qui cible les alliés, active un effet <color=#28d9ed>Réponse agile</color>.\\nConcevez à les alliés <color=#28d9ed>Récupération continue</color> pour <color=#28d9ed>[Buff_T_2000047_2_3] tour(s)</color>.",
+      "es": "(Efecto pasivo) Reduce el daño recibido por los aliados de los ataques que apuntan a los aliados en\\n<color=#28d9ed>[Buff_V_2000047_2_2]</color>. (Efecto activado) Al recibir daño de un ataque que apunta a los aliados,\\nactiva un efecto de <color=#28d9ed>Respuesta ágil</color>.\\nConcede a los aliados <color=#28d9ed>Recuperación continua</color> por <color=#28d9ed>[Buff_T_2000047_2_3] turno(s)</color>."
+    },
+    "target": "team",
+    "range": "all",
+    "icon": "Skill_Second_2000047",
+    "effects": [
+      {
+        "family": "trigger",
+        "category": "buff",
+        "type": "BT_RUN_PASSIVE_SKILL_ON_TURN_END_DEFENDER_NO_CHECK",
+        "target": "me",
+        "buff": "2000047_2_1",
+        "label": "SYS_BUFF_REVENGE_HEAL"
+      },
+      {
+        "family": "dmg_reduce",
+        "category": "buff",
+        "type": "BT_DMG_REDUCE",
+        "target": "my_team",
+        "buff": "2000047_2_2"
+      },
+      {
+        "family": "heal",
+        "category": "buff",
+        "type": "BT_HEAL_BASED_TARGET",
+        "target": "my_team",
+        "buff": "2000047_2_3",
+        "stat": "hp",
+        "mode": "up",
+        "tooltip": "28",
+        "caller": "second"
+      }
+    ]
+  },
   "110001": {
     "id": "110001",
     "name": {
@@ -36203,7 +36432,7 @@
     ],
     "desc": {
       "en": "Damage taken from Cursed and Fixed Damage does not exceed <color=#28d9ed>[Buff_V_irregular_dmgcap_1]</color>.\\nGains an extra turn upon defeating an enemy.\\nWhen granted a buff, takes no Weakness Gauge damage.",
-      "jp": "受ける呪い/固定ダメージは<color=#28d9ed>[Buff_V_irregular_dmgcap_1</color>を超えない。\\n敵を倒した時、追加ターンを獲得する。\\n強化効果がある場合、WGダメージを受けない。",
+      "jp": "受ける呪い/固定ダメージは<color=#28d9ed>[Buff_V_irregular_dmgcap_1]</color>を超えない。\\n敵を倒した時、追加ターンを獲得する。\\n強化効果がある場合、WGダメージを受けない。",
       "kr": "저주, 고정 피해로 받는 피해는 최대 <color=#28d9ed>[Buff_V_irregular_dmgcap_1]</color>을 초과하지 않습니다.\\n적 처치 시 추가 턴을 획득합니다.\\n강화 효과 보유 시 WG 피해를 받지 않습니다.",
       "zh": "诅咒、固定伤害造成的伤害最多不会超过\\n<color=#28d9ed>[Buff_V_irregular_dmgcap_1]</color>。\\n击杀敌人时，获得额外回合。\\n附带强化效果时，不会受到WG伤害。",
       "fr": "Les DGT pris par les DGT maudits et fixes ne dépassent pas <color=#28d9ed>[Buff_V_irregular_dmgcap_1]</color>..\\nGagne un tour suppl. sur la victoire d'un ennemi.\\nLorsqu'on accorde un buff, ne prend aucun dommage Faiblesse Gauge de gauge.",
@@ -36507,7 +36736,7 @@
     ],
     "desc": {
       "en": "Damage taken from Cursed and Fixed Damage does not exceed <color=#28d9ed>[Buff_V_irregular_dmgcap_1]</color>.\\nAfter attacking, summons an Irregular Machine Gun.\\nIrregular Machine Gun inflicts <color=#28d9ed>Unbuffable</color> on all enemies for <color=#28d9ed>[Buff_T_irregular_6] turn(s)</color> upon death.\\nWhen an ally is still alive, takes no Weakness Gauge damage.",
-      "jp": "受ける呪い/固定ダメージは<color=#28d9ed>[Buff_V_irregular_dmgcap_1</color>を超えない。\\n攻撃後、【イレギュラー・機関銃】を召喚する。\\n【イレギュラー・機関銃】が倒れた時、敵全体に<color=#28d9ed>強化不可</color>を<color=#28d9ed>[Buff_T_irregular_6]ターン</color>の間付与する。\\n味方が戦場にいる場合、WGダメージを受けない。",
+      "jp": "受ける呪い/固定ダメージは<color=#28d9ed>[Buff_V_irregular_dmgcap_1]</color>を超えない。\\n攻撃後、【イレギュラー・機関銃】を召喚する。\\n【イレギュラー・機関銃】が倒れた時、敵全体に<color=#28d9ed>強化不可</color>を<color=#28d9ed>[Buff_T_irregular_6]ターン</color>の間付与する。\\n味方が戦場にいる場合、WGダメージを受けない。",
       "kr": "저주, 고정 피해로 받는 피해는 최대 <color=#28d9ed>[Buff_V_irregular_dmgcap_1]</color>을 초과하지 않습니다.\\n공격 후 이레귤러 기관총을 소환합니다.\\n이레귤러 기관총은 사망 시 적 전체에게 <color=#28d9ed>[Buff_T_irregular_6]턴</color> 동안 <color=#28d9ed>강화 불가</color>를 부여합니다.\\n아군 생존 시 WG 피해를 받지 않습니다.",
       "zh": "诅咒、固定伤害造成的伤害最多不会超过\\n<color=#28d9ed>[Buff_V_irregular_dmgcap_1]</color>。\\n攻击后，召唤机关枪异型怪。\\n机关枪异型怪死亡时，对全体敌人造成<color=#28d9ed>无法强化</color>效果，持续<color=#28d9ed>[Buff_T_irregular_6]回合</color>。\\n友军存活时，不受到WG伤害。",
       "fr": "Les DGT pris par les DGT maudits et fixes ne dépassent pas <color=#28d9ed>[Buff_V_irregular_dmgcap_1]</color>..\\nAprès l'attaque, convoquer une mitrailleuse irrégulière.\\nLa mitrailleuse irrégulière inflige <color=#28d9ed>Bonus interdit</color> à tous les ennemis pour <color=#28d9ed>[Buff_T_irregular_6] tour(s)</color> à la mort.\\nQuand un allié est encore en vie, ne prend pas Faiblesse Gauge DGT.",
@@ -39797,12 +40026,12 @@
       }
     ],
     "desc": {
-      "en": "Attacks an enemy, and has a <color=#28d9ed>[Buff_C_common_monster_buff_124]</color> chance to inflict <color=#28d9ed>Bleeding</color> on the target for <color=#28d9ed>[Buff_T_common_monster_buff_124 turn(s)</color>.",
+      "en": "Attacks an enemy, and has a <color=#28d9ed>[Buff_C_common_monster_buff_124]</color> chance to inflict <color=#28d9ed>Bleeding</color> on the target for <color=#28d9ed>[Buff_T_common_monster_buff_124] turn(s)</color>.",
       "jp": "敵単体にダメージを与え、対象に<color=#28d9ed>[Buff_C_common_monster_buff_124]</color>の確率で<color=#28d9ed>出血</color>を<color=#28d9ed>[Buff_T_common_monster_buff_124]ターン</color>の間付与する。",
       "kr": "적을 공격하고, <color=#28d9ed>[Buff_C_common_monster_buff_124]</color> 확률로 대상에게 <color=#28d9ed>[Buff_T_common_monster_buff_124]턴</color> 동안 <color=#28d9ed>출혈</color>을 부여합니다.",
       "zh": "攻击敌人，并有<color=#28d9ed>[Buff_C_common_monster_buff_124]</color>的几率对目标造成<color=#28d9ed>出血</color>效果，持续<color=#28d9ed>[Buff_T_common_monster_buff_124]回合</color>。",
-      "fr": "Attaque un ennemi et a une chance de <color=#28d9ed>[Buff_C_common_monster_buff_124]</color> d'infliger <color=#28d9ed>Saignement</color> sur la cible pour <color=#28d9ed>[Buff_T_common_monster_buff_124 tour(s)</color>.",
-      "es": "Ataca a un enemigo y tiene <color=#28d9ed>[Buff_C_common_monster_buff_124]</color> probabilidad de infligir <color=#28d9ed>Sangrado</color> al objetivo por <color=#28d9ed>[Buff_T_common_monster_buff_124 turno(s)</color>."
+      "fr": "Attaque un ennemi et a une chance de <color=#28d9ed>[Buff_C_common_monster_buff_124]</color> d'infliger <color=#28d9ed>Saignement</color> sur la cible pour <color=#28d9ed>[Buff_T_common_monster_buff_124] tour(s)</color>.",
+      "es": "Ataca a un enemigo y tiene <color=#28d9ed>[Buff_C_common_monster_buff_124]</color> probabilidad de infligir <color=#28d9ed>Sangrado</color> al objetivo por <color=#28d9ed>[Buff_T_common_monster_buff_124] turno(s)</color>."
     },
     "target": "enemy",
     "range": "single",
@@ -83717,7 +83946,7 @@
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> when Health drops to <color=#28d9ed>50%</color> of Max Health or lower, and increases Attack and Speed by <color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color>. This effect lasts until the caster is inflicted with Break.\\n\\n<color=#28d9ed>Enraged</color>: Grants an irremovable effect to the caster that increases Attack and reduces damage taken for 3 turns and recovers Weakness Gauge by [Buff_V_common_monster_passive_wg1]. Enraged lasts for 3 turns.\\n\\n<color=#28d9ed>Attack of the Void</color>: Used when Enraged ends.\\nAttacks all enemies. Reduces the target's Priority by <color=#28d9ed>[Buff_V_403400301_12_1]</color> and inflicts Burned for <color=#28d9ed>[Buff_T_403400301_12_2] turn(s)</color>.\\nThis attack ignores the target's <color=#28d9ed>Resilience</color>.\\n\\n<color=#ffd732>If Enraged within 3 turns, grants 60 Chain Points.</color>",
-      "jp": "最大HPの<color=#28d9ed>50%</color>以下になると<color=#28d9ed>【狂暴化】</color>状態に切り替わり、攻撃力とスピードが<color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color>UPする。この効果はブレイクすると解除される。\\n\\n<color=#28d9ed>【狂暴化】</color>：自分に解除不可能な攻撃力UP/ダメージDOWNを3ターンの間付与し、WGを[Buff_V_common_monster_passive_wg1]回復する。【狂暴化】は3ターンの間持続する。\\n\\n<color=#28d9ed>【ヴォイドアタック】</color>：【狂暴化】終了時に発動する。\\n敵全体にダメージを与える。対象の行動ゲージを<color=#28d9ed>[Buff_T_403400301_12_1]</color>DOWNさせ、火傷を<color=#28d9ed>[Buff_T_403400301_12_2]ターン</color>の間付与する。\\nこの攻撃は対象の<color=#28d9ed>効果抵抗</color>を無視する。\\n\\n<color=#ffd732>戦闘開始時から3ターン以内に【狂暴化】した場合、敵にCPを60獲得させる。</color>",
+      "jp": "最大HPの<color=#28d9ed>50%</color>以下になると<color=#28d9ed>【狂暴化】</color>状態に切り替わり、攻撃力とスピードが<color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color>UPする。この効果はブレイクすると解除される。\\n\\n<color=#28d9ed>【狂暴化】</color>：自分に解除不可能な攻撃力UP/ダメージDOWNを3ターンの間付与し、WGを[Buff_V_common_monster_passive_wg1]回復する。【狂暴化】は3ターンの間持続する。\\n\\n<color=#28d9ed>【ヴォイドアタック】</color>：【狂暴化】終了時に発動する。\\n敵全体にダメージを与える。対象の行動ゲージを<color=#28d9ed>[Buff_V_403400301_12_1]</color>DOWNさせ、火傷を<color=#28d9ed>[Buff_T_403400301_12_2]ターン</color>の間付与する。\\nこの攻撃は対象の<color=#28d9ed>効果抵抗</color>を無視する。\\n\\n<color=#ffd732>戦闘開始時から3ターン以内に【狂暴化】した場合、敵にCPを60獲得させる。</color>",
       "kr": "최대 체력의 <color=#28d9ed>50%</color> 이하가 되면 <color=#28d9ed>광폭화</color> 상태로 전환하고, 공격력과 속도가 <color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color> 증가합니다. 브레이크 되기 전까지 효과가 유지됩니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 공격력 증가/피해 감소 효과를 3턴 동안 부여하고 WG [Buff_V_common_monster_passive_wg1]를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>공허의 습격</color> : 광폭화 종료 시 사용.\\n적 전체를 공격합니다. 대상의 행동 게이지를 <color=#28d9ed>[Buff_V_403400301_12_1]</color> 감소시키고, <color=#28d9ed>[Buff_T_403400301_12_2]턴</color> 동안 화상을 부여합니다.\\n이 공격은 대상의 <color=#28d9ed>효과 저항</color>을 무시합니다.\\n\\n<color=#ffd732>3턴 안에 광폭화할 시 60의 CP를 회복시킵니다.</color>",
       "zh": "若生命值降至上限的<color=#28d9ed>50%</color>以下，则转换为<color=#28d9ed>狂暴化</color>状态，并使攻击力和速度提升<color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color>。该效果将持续至进入力竭状态为止。\\n\\n<color=#28d9ed>陷入狂暴化</color>：使自身获得无法被解除的攻击力提升/伤害降低效果，持续3回合，并使WG恢复[Buff_V_common_monster_passive_wg1]。狂暴化持续3回合。\\n\\n<color=#28d9ed>虚空入侵</color>：狂暴化结束时发动。\\n攻击全体敌人。使目标的行动值降低<color=#28d9ed>[Buff_V_403400301_12_1]</color>，并造成烧伤效果，持续<color=#28d9ed>[Buff_T_403400301_12_2]回合</color>。\\n该攻击无视目标的<color=#28d9ed>效果抵抗</color>。\\n\\n<color=#ffd732>在3回合内陷入狂暴化状态时，使CP恢复60。</color>",
       "fr": "Devient <color=#28d9ed>Enragé</color> lorsque PV tombe à <color=#28d9ed>50%</color> de PV max ou moins, et augmente l'ATQ et la VIT par <color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color>. Cet effet dure jusqu'à ce que le lanceur soit infligée avec Break.\\n\\n<color=#28d9ed>Enragé</color>: accorde un effet irrémovible à l'utilisateur qui augmente l'ATQ et réduit les dommages pris pour 3 tour et récupère Faiblesse Gauge par [Buff_V_common_monster_passive_wg1]. Enragé dure pour 3 tour(s).\\n\\n<color=#28d9ed>ATQ du vide</color>: Utilisé quand Enraged finit.\\nATQ tous les ennemis. Réduit la priorité de la cible par <color=#28d9ed>[Buff_V_403400301_12_1]</color> et inflige <color=#28d9ed>[Buff_T_403400301_12_2] tour(s)</color>.\\nCette attaque ignore <color=#28d9ed>RÉS</color>.\\n\\n<color=#ffd732>Si enragé dans 3 tour, il accorde 60 Points Chaînes.</color>",
@@ -83798,7 +84027,7 @@
     ],
     "desc": {
       "en": "Becomes <color=#28d9ed>Enraged</color> when Health drops to <color=#28d9ed>50%</color> of Max Health or lower, and increases Attack and Speed by <color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color>. This effect lasts until the caster is inflicted with Break.\\n\\n<color=#28d9ed>Enraged</color>: Grants an irremovable effect to the caster that increases Attack and reduces damage taken for 3 turns and recovers Weakness Gauge by [Buff_V_common_monster_passive_wg1]. Enraged lasts for 3 turns.\\n\\n<color=#28d9ed>Attack of the Void</color>: Used when Enraged ends.\\nAttacks all enemies. Reduces the target's Priority by <color=#28d9ed>[Buff_V_403400301_12_1]</color> and inflicts Burned for <color=#28d9ed>[Buff_T_403400301_12_2] turn(s)</color>.\\nThis attack ignores the target's <color=#28d9ed>Resilience</color>.\\n\\n<color=#ffd732>If Enraged within 3 turns, grants 60 Chain Points.</color>",
-      "jp": "最大HPの<color=#28d9ed>50%</color>以下になると<color=#28d9ed>【狂暴化】</color>状態に切り替わり、攻撃力とスピードが<color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color>UPする。この効果はブレイクすると解除される。\\n\\n<color=#28d9ed>【狂暴化】</color>：自分に解除不可能な攻撃力UP/ダメージDOWNを3ターンの間付与し、WGを[Buff_V_common_monster_passive_wg1]回復する。【狂暴化】は3ターンの間持続する。\\n\\n<color=#28d9ed>【ヴォイドアタック】</color>：【狂暴化】終了時に発動する。\\n敵全体にダメージを与える。対象の行動ゲージを<color=#28d9ed>[Buff_T_403400301_12_1]</color>DOWNさせ、火傷を<color=#28d9ed>[Buff_T_403400301_12_2]ターン</color>の間付与する。\\nこの攻撃は対象の<color=#28d9ed>効果抵抗</color>を無視する。\\n\\n<color=#ffd732>戦闘開始時から3ターン以内に【狂暴化】した場合、敵にCPを60獲得させる。</color>",
+      "jp": "最大HPの<color=#28d9ed>50%</color>以下になると<color=#28d9ed>【狂暴化】</color>状態に切り替わり、攻撃力とスピードが<color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color>UPする。この効果はブレイクすると解除される。\\n\\n<color=#28d9ed>【狂暴化】</color>：自分に解除不可能な攻撃力UP/ダメージDOWNを3ターンの間付与し、WGを[Buff_V_common_monster_passive_wg1]回復する。【狂暴化】は3ターンの間持続する。\\n\\n<color=#28d9ed>【ヴォイドアタック】</color>：【狂暴化】終了時に発動する。\\n敵全体にダメージを与える。対象の行動ゲージを<color=#28d9ed>[Buff_V_403400301_12_1]</color>DOWNさせ、火傷を<color=#28d9ed>[Buff_T_403400301_12_2]ターン</color>の間付与する。\\nこの攻撃は対象の<color=#28d9ed>効果抵抗</color>を無視する。\\n\\n<color=#ffd732>戦闘開始時から3ターン以内に【狂暴化】した場合、敵にCPを60獲得させる。</color>",
       "kr": "최대 체력의 <color=#28d9ed>50%</color> 이하가 되면 <color=#28d9ed>광폭화</color> 상태로 전환하고, 공격력과 속도가 <color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color> 증가합니다. 브레이크 되기 전까지 효과가 유지됩니다.\\n\\n<color=#28d9ed>광폭화 돌입</color> : 자신에게 해제되지 않는 공격력 증가/피해 감소 효과를 3턴 동안 부여하고 WG [Buff_V_common_monster_passive_wg1]를 회복합니다. 광폭화는 3턴 동안 유지됩니다.\\n\\n<color=#28d9ed>공허의 습격</color> : 광폭화 종료 시 사용.\\n적 전체를 공격합니다. 대상의 행동 게이지를 <color=#28d9ed>[Buff_V_403400301_12_1]</color> 감소시키고, <color=#28d9ed>[Buff_T_403400301_12_2]턴</color> 동안 화상을 부여합니다.\\n이 공격은 대상의 <color=#28d9ed>효과 저항</color>을 무시합니다.\\n\\n<color=#ffd732>3턴 안에 광폭화할 시 60의 CP를 회복시킵니다.</color>",
       "zh": "若生命值降至上限的<color=#28d9ed>50%</color>以下，则转换为<color=#28d9ed>狂暴化</color>状态，并使攻击力和速度提升<color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color>。该效果将持续至进入力竭状态为止。\\n\\n<color=#28d9ed>陷入狂暴化</color>：使自身获得无法被解除的攻击力提升/伤害降低效果，持续3回合，并使WG恢复[Buff_V_common_monster_passive_wg1]。狂暴化持续3回合。\\n\\n<color=#28d9ed>虚空入侵</color>：狂暴化结束时发动。\\n攻击全体敌人。使目标的行动值降低<color=#28d9ed>[Buff_V_403400301_12_1]</color>，并造成烧伤效果，持续<color=#28d9ed>[Buff_T_403400301_12_2]回合</color>。\\n该攻击无视目标的<color=#28d9ed>效果抵抗</color>。\\n\\n<color=#ffd732>在3回合内陷入狂暴化状态时，使CP恢复60。</color>",
       "fr": "Devient <color=#28d9ed>Enragé</color> lorsque PV tombe à <color=#28d9ed>50%</color> de PV max ou moins, et augmente l'ATQ et la VIT par <color=#28d9ed>[Buff_V_common_rage_buff_atk_hp]</color>. Cet effet dure jusqu'à ce que le lanceur soit infligée avec Break.\\n\\n<color=#28d9ed>Enragé</color>: accorde un effet irrémovible à l'utilisateur qui augmente l'ATQ et réduit les dommages pris pour 3 tour et récupère Faiblesse Gauge par [Buff_V_common_monster_passive_wg1]. Enragé dure pour 3 tour(s).\\n\\n<color=#28d9ed>ATQ du vide</color>: Utilisé quand Enraged finit.\\nATQ tous les ennemis. Réduit la priorité de la cible par <color=#28d9ed>[Buff_V_403400301_12_1]</color> et inflige <color=#28d9ed>[Buff_T_403400301_12_2] tour(s)</color>.\\nCette attaque ignore <color=#28d9ed>RÉS</color>.\\n\\n<color=#ffd732>Si enragé dans 3 tour, il accorde 60 Points Chaînes.</color>",
@@ -97710,7 +97939,7 @@
     ],
     "desc": {
       "en": "When using this skill, removes <color=#28d9ed>[Buff_V_tower_very_hard_boss_2000035_3_3]</color> <color=#28d9ed>buff(s)</color> from all enemies, and attacks all enemies. When the target is inflicted with <color=#28d9ed>Bleeding</color>, deals increased damage and after using this skill, inflicts reduced <color=#28d9ed>Defense</color> for <color=#28d9ed>[Buff_T_tower_very_hard_boss_2000035_3_2] turn(s)</color>.",
-      "jp": "スキル使用時、敵全体の<color=#28d9ed>強化効果</color>を<color=#28d9ed>[Buff_V_tower_very_hard_boss_2000035_3_3個</color>解除し、敵全体にダメージを与える。対象が<color=#28d9ed>出血</color>状態の場合ダメージがUPし、スキル使用後<color=#28d9ed>防御力</color>を<color=#28d9ed>[Buff_T_tower_very_hard_boss_2000035_3_2]ターン</color>の間DOWNさせる。",
+      "jp": "スキル使用時、敵全体の<color=#28d9ed>強化効果</color>を<color=#28d9ed>[Buff_V_tower_very_hard_boss_2000035_3_3]個</color>解除し、敵全体にダメージを与える。対象が<color=#28d9ed>出血</color>状態の場合ダメージがUPし、スキル使用後<color=#28d9ed>防御力</color>を<color=#28d9ed>[Buff_T_tower_very_hard_boss_2000035_3_2]ターン</color>の間DOWNさせる。",
       "kr": "스킬 사용 시 적 전체의 <color=#28d9ed>강화 효과</color>를 <color=#28d9ed>[Buff_V_tower_very_hard_boss_2000035_3_3]개</color> 해제하고 적 전체를 공격합니다. 대상이 <color=#28d9ed>출혈</color> 상태라면 피해가 증가하고 스킬 사용 후 <color=#28d9ed>방어력</color>을 <color=#28d9ed>[Buff_T_tower_very_hard_boss_2000035_3_2]턴</color> 동안 감소시킵니다.",
       "zh": "使用技能时，解除全体敌人的<color=#28d9ed>[Buff_V_tower_very_hard_boss_2000035_3_3]个</color><color=#28d9ed>强化效果</color>，并攻击全体敌人。若目标处于<color=#28d9ed>出血</color>状态，则使伤害提升，并在使用技能后使<color=#28d9ed>防御力</color>降低，持续<color=#28d9ed>[Buff_T_tower_very_hard_boss_2000035_3_2]回合</color>。",
       "fr": "Si vous utilisez cette comp., enlevez <color=#28d9ed>[Buff_V_tower_very_hard_boss_2000035_3_3]</color> <color=#28d9ed>buff(s)</color> de tous les ennemis et attaque tous les ennemis. Quand la cible est infligée avec <color=#28d9ed>Saignement</color>, elle cause des DGT accrus et après avoir utilisé cette comp., inflige une réduction de <color=#28d9ed>DÉF</color> pour <color=#28d9ed>[Buff_T_tower_very_hard_boss_2000035_3_2] tour(s)</color>.",
@@ -164951,16 +165180,23 @@
         "level": 1,
         "damageFactor": 1560,
         "cool": 2,
-        "tooltips": ["28"]
+        "tooltips": ["28"],
+        "vars": {
+          "2000017_2_1_1": {
+            "c": "100%",
+            "v": "15%",
+            "t": "2"
+          }
+        }
       }
     ],
     "desc": {
-      "en": "Grants <color=#28d9ed>Sustained Recovery</color> to the ally with the lowest Health for <color=#28d9ed>[Buff_T_2000017_2_1] turn(s)</color>.",
-      "jp": "HPが最も低い味方単体に<color=#28d9ed>継続回復</color>を<color=#28d9ed>[Buff_T_2000017_2_1]ターン</color>の間付与する。",
-      "kr": "가장 체력이 낮은 아군 한 명에게 <color=#28d9ed>[Buff_T_2000017_2_1]턴</color> 동안 <color=#28d9ed>지속 회복</color>을 부여합니다.",
-      "zh": "使生命值最低的1名友军获得<color=#28d9ed>持续恢复</color>效果，持续<color=#28d9ed>[Buff_T_2000017_2_1]回合</color>。",
-      "fr": "accorde <color=#28d9ed>Récupération continue</color> à l'allié ayant PV la plus basse pour <color=#28d9ed>[Buff_T_2000017_2_1] tour(s)</color>.",
-      "es": "Concede <color=#28d9ed>Recuperación continua</color> al aliado con menos Vida por <color=#28d9ed>[Buff_T_2000017_2_1] turno(s)</color>."
+      "en": "Grants <color=#28d9ed>Sustained Recovery</color> to the ally with the lowest Health for <color=#28d9ed>[Buff_T_2000017_2_1_1] turn(s)</color>.",
+      "jp": "HPが最も低い味方単体に<color=#28d9ed>継続回復</color>を<color=#28d9ed>[Buff_T_2000017_2_1_1]ターン</color>の間付与する。",
+      "kr": "가장 체력이 낮은 아군 한 명에게 <color=#28d9ed>[Buff_T_2000017_2_1_1]턴</color> 동안 <color=#28d9ed>지속 회복</color>을 부여합니다.",
+      "zh": "使生命值最低的1名友军获得<color=#28d9ed>持续恢复</color>效果，持续<color=#28d9ed>[Buff_T_2000017_2_1_1]回合</color>。",
+      "fr": "accorde <color=#28d9ed>Récupération continue</color> à l'allié ayant PV la plus basse pour <color=#28d9ed>[Buff_T_2000017_2_1_1] tour(s)</color>.",
+      "es": "Concede <color=#28d9ed>Recuperación continua</color> al aliado con menos Vida por <color=#28d9ed>[Buff_T_2000017_2_1_1] turno(s)</color>."
     },
     "target": "team",
     "range": "single",

@@ -4190,7 +4190,7 @@
         "debuff": ["BT_FIXED_DAMAGE"]
       }
     },
-    "teamBonuses": ["CHC", "PEN%"]
+    "teamBonuses": ["PEN%"]
   },
   "2700003": {
     "buff": ["BT_ACTION_GAUGE", "BT_COOL_CHARGE", "BT_STAT|ST_SPEED", "ELEMENTAL_ADVANTAGE"],

@@ -26,13 +26,13 @@
             },
             {
               "sourceKey": "arena-weekly-play",
-              "origin": "cured",
+              "origin": "reward",
               "type": "mission",
               "weekly": 5
             },
             {
               "sourceKey": "weekly-mission",
-              "origin": "cured",
+              "origin": "reward",
               "type": "mission",
               "weekly": 1
             },
@@ -83,13 +83,13 @@
             },
             {
               "sourceKey": "arena-weekly-play",
-              "origin": "cured",
+              "origin": "reward",
               "type": "mission",
               "weekly": 3
             },
             {
               "sourceKey": "weekly-mission",
-              "origin": "cured",
+              "origin": "reward",
               "type": "mission",
               "weekly": 1
             },
@@ -146,7 +146,7 @@
             },
             {
               "sourceKey": "arena-weekly-play",
-              "origin": "cured",
+              "origin": "reward",
               "type": "mission",
               "weekly": 1
             },
@@ -207,16 +207,16 @@
           "grade": "unique",
           "sources": [
             {
-              "sourceKey": "irregular-extermination-points",
-              "origin": "cured",
-              "type": "mission",
-              "monthly": 12
-            },
-            {
               "sourceKey": "irregular-infiltration-floor-3",
               "origin": "cured",
               "type": "mission",
               "monthly": 9
+            },
+            {
+              "sourceKey": "irregular-extermination-points",
+              "origin": "reward",
+              "type": "mission",
+              "monthly": 12
             },
             {
               "sourceKey": "arena",
@@ -250,7 +250,7 @@
             },
             {
               "sourceKey": "kates-workshop",
-              "origin": "cured",
+              "origin": "reward",
               "type": "craft",
               "monthly": 3
             }
@@ -276,16 +276,16 @@
           "grade": "unique",
           "sources": [
             {
-              "sourceKey": "irregular-extermination-points",
-              "origin": "cured",
-              "type": "mission",
-              "monthly": 12
-            },
-            {
               "sourceKey": "irregular-infiltration-floor-3",
               "origin": "cured",
               "type": "mission",
               "monthly": 9
+            },
+            {
+              "sourceKey": "irregular-extermination-points",
+              "origin": "reward",
+              "type": "mission",
+              "monthly": 12
             },
             {
               "sourceKey": "arena",
@@ -319,7 +319,7 @@
             },
             {
               "sourceKey": "kates-workshop",
-              "origin": "cured",
+              "origin": "reward",
               "type": "craft",
               "monthly": 3
             }
@@ -351,7 +351,7 @@
           "sources": [
             {
               "sourceKey": "irregular-extermination-points",
-              "origin": "cured",
+              "origin": "reward",
               "type": "mission",
               "monthly": 150
             },
@@ -369,7 +369,7 @@
             },
             {
               "sourceKey": "kates-workshop",
-              "origin": "cured",
+              "origin": "reward",
               "type": "craft",
               "weekly": 70
             }
@@ -396,7 +396,7 @@
           "sources": [
             {
               "sourceKey": "irregular-extermination-points",
-              "origin": "cured",
+              "origin": "reward",
               "type": "mission",
               "monthly": 300
             },
@@ -414,7 +414,7 @@
             },
             {
               "sourceKey": "kates-workshop",
-              "origin": "cured",
+              "origin": "reward",
               "type": "craft",
               "weekly": 10,
               "costItem": {
@@ -455,7 +455,7 @@
           "sources": [
             {
               "sourceKey": "irregular-extermination-points",
-              "origin": "cured",
+              "origin": "reward",
               "type": "mission",
               "monthly": 150
             },
@@ -473,7 +473,7 @@
             },
             {
               "sourceKey": "kates-workshop",
-              "origin": "cured",
+              "origin": "reward",
               "type": "craft",
               "weekly": 70
             }
@@ -500,7 +500,7 @@
           "sources": [
             {
               "sourceKey": "irregular-extermination-points",
-              "origin": "cured",
+              "origin": "reward",
               "type": "mission",
               "monthly": 300
             },
@@ -518,7 +518,7 @@
             },
             {
               "sourceKey": "kates-workshop",
-              "origin": "cured",
+              "origin": "reward",
               "type": "craft",
               "weekly": 10,
               "costItem": {
@@ -719,7 +719,7 @@
           "sources": [
             {
               "sourceKey": "irregular-extermination-points",
-              "origin": "cured",
+              "origin": "reward",
               "type": "mission",
               "monthly": 9
             },
@@ -731,7 +731,7 @@
             },
             {
               "sourceKey": "kates-workshop",
-              "origin": "cured",
+              "origin": "reward",
               "type": "craft",
               "weekly": 4
             }

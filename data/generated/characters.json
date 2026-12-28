@@ -14438,6 +14438,14 @@
       "es": "Demiurgo"
     },
     "showNickName": true,
+    "refusedBuffs": [
+      "BT_INVINCIBLE",
+      "BT_REVIVAL",
+      "BT_RESURRECTION",
+      "BT_SHIELD_BASED_CASTER",
+      "BT_SHIELD_BASED_TARGET",
+      "BT_UNDEAD"
+    ],
     "subClass": "tactician",
     "chainType": "join",
     "gift": "present_05",
