@@ -492,15 +492,26 @@ export function buildDamageCharacters(): DamageCharactersData {
  * ses bursts, Poolside Regina S2 (8502) et Luna S1 (10301) portent une suite
  * DÉCLARÉE. Une dérivation qui dirait autre chose est une régression des
  * tables ou du code, jamais une découverte silencieuse (lot F29, 19/10/2026).
+ * De même pour les clips enchaînés par l'animator (suite sans buff, R-578).
  */
 function guardAdditiveSuites(skills: Record<string, DamageSkill>): void {
   const selfMet = Object.values(skills)
-    .filter((s) => s.variants?.some((v) => v.additive?.selfMet))
+    .filter((s) => s.variants?.some((v) => v.additive?.selfMet && v.additive.buffIds.length))
     .map((s) => s.id)
     .sort();
   if (selfMet.join(',') !== '1502') {
     throw new Error(
       `damage/characters: suite additionnelle selfMet attendue sur le seul skill 1502, trouvée sur [${selfMet.join(', ')}]`,
+    );
+  }
+  const chained = Object.values(skills)
+    .filter((s) => s.variants?.some((v) => v.additive && !v.additive.buffIds.length))
+    .map((s) => s.id)
+    .sort();
+  // Bursts de K, S1 de Lisha Core Fusion, S1 d'Ame.
+  if (chained.join(',') !== '119,120,121,551,6501') {
+    throw new Error(
+      `damage/characters: clips enchaînés attendus sur 119, 120, 121, 551 et 6501, trouvés sur [${chained.join(', ')}]`,
     );
   }
   for (const id of ['3202', '5701', '8502', '10301']) {

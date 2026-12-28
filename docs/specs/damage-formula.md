@@ -921,7 +921,9 @@ return restant
    paire Francesca S2 qui a prouvé le découpage en clips. Ensuite :
    (a) ~~chaînes `clipsUnresolvedChains`~~ — RÉSOLU le 28/12/2026 par le
    client : un templet qu'aucune animation du skill ne joue ne frappe pas
-   (bursts de K, d'Aer) ; un index de trigger qu'aucun buff ne choisit n'est
+   (bursts 1 et 2 d'Aer) ; l'animator peut enchaîner de lui-même un second clip
+   à coups, sa propre cascade (`next` : bursts de K, S1 de Lisha Core Fusion,
+   S1 d'Ame) ; un index de trigger qu'aucun buff ne choisit n'est
    jamais joué (Vera S1) ; un effet visuel peut porter le coup lui-même
    (`CEffect.m_strDamageEffectTempletID`, `effects` d'`anim-events.json` :
    Lisha, Lily, Laine, Cindy). Plus aucune chaîne irrésolue en 1.11.904. Un

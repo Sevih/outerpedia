@@ -114,9 +114,15 @@
  * Tranché par le client le 28/12/2026 :
  *  - le clip de base fait foi même quand il ne joue qu'une PARTIE de la chaîne.
  *    `CFormula.CalcDamage` ne somme que les `EventAttackStart` du clip joué, et
- *    un coup ne part que de là ou d'un effet (ci-dessous) : un templet que rien
- *    ne joue ne frappe pas, il sort des hits (`unplayedTemplets`). Burst de K :
- *    `2000001_Skill_2_Upgrade_4` (300 ‰) n'est dans aucune animation ;
+ *    un coup ne part que de là, du clip enchaîné ou d'un effet (ci-dessous) :
+ *    un templet que rien ne joue ne frappe pas, il sort des hits
+ *    (`unplayedTemplets`). Bursts 1 et 2 d'Aer : le clip du burst ne joue pas
+ *    `2000055_Skill_2_1`, qui n'est que dans celui du S2 ;
+ *  - l'animator peut enchaîner DE LUI-MÊME un second clip à coups (`next`
+ *    d'anim-events.json : bursts de K, S1 de Lisha Core Fusion, S1 d'Ame sous A
+ *    ou B). Son premier coup tombe après le fondu : il est scanné à part, sa
+ *    propre cascade. Servi comme une suite toujours comptée (`additive` sans
+ *    buff, `selfMet`) ;
  *  - un index ≥ 1 qu'aucun buff du kit ne choisit n'est jamais joué
  *    (`GetUseTriggerName`, `EventAdditiveAttack`) : il est ignoré (Vera S1) ;
  *  - un EFFET VISUEL peut porter le coup (`CEffect.m_strDamageEffectTempletID`,
@@ -167,6 +173,7 @@ export interface DamageClipVariant {
    * `BT_ADDITIVE_ATTACK_ON_EVENT` passe, sa propre cascade. `selfMet` : le
    * clip de base pose lui-même la condition (cf. l'en-tête) — comptée par
    * défaut ; sinon comptée seulement quand déclarée (`metConditions`).
+   * `buffIds` vide : clip enchaîné par l'animator, sans condition.
    */
   additive?: { clip: DamageSkillClip; buffIds: string[]; selfMet?: true };
 }
@@ -213,6 +220,8 @@ interface CharAnimEntry {
   additive?: Record<string, { time: number; after: number }[]>;
   /** Coups portés par un effet visuel, par clip (`after` : idem). */
   effects?: Record<string, { id: string; after: number }[]>;
+  /** Clip à coups enchaîné par l'animator, sans condition. */
+  next?: Record<string, string>;
 }
 
 /** Ligne de `BuffTemplet` (niveau 1) — ce que le classement des index lit. */
@@ -375,8 +384,9 @@ export function resolveSkillClips(
       flagChainsOf(withEvents.flatMap((n) => clipTemplets(index, entry, n)));
       return undefined;
     }
-    if (!withEvents.length) return undefined;
-    const name = withEvents[0];
+    return withEvents.length ? clipNamed(withEvents[0]) : undefined;
+  };
+  const clipNamed = (name: string): DamageSkillClip | undefined => {
     const seq = clipTemplets(index, entry, name);
     // Un templet hors table rend le clip incalculable.
     if (seq.some((t) => !index.templet.has(t))) {
@@ -506,6 +516,19 @@ export function resolveSkillClips(
         ...(gate ? { gate } : {}),
         clip: skipClip,
       });
+  }
+  // Clip enchaîné par l'animator : toujours joué, sa propre cascade.
+  for (const v of variants) {
+    const name = entry.next?.[v.clip.name];
+    if (name === undefined) continue;
+    const clip = clipNamed(name);
+    if (!clip) continue;
+    if (v.additive) {
+      flagClip(v.clip);
+      warn(`${v.clip.name} : clip enchaîné ET suite additionnelle, non tranché`);
+      continue;
+    }
+    v.additive = { clip, buffIds: [], selfMet: true };
   }
   if (!variants.length && !unresolved.size) return {};
 

@@ -396,7 +396,7 @@ describe('resolveSkillClips — variantes par index (F29)', () => {
 });
 
 describe('resolveSkillClips — ce qui frappe vraiment (client, 28/12/2026)', () => {
-  it('chaîne jouée en partie : le clip de base fait foi, le reste sort des hits (burst de K)', () => {
+  it('chaîne jouée en partie : le clip de base fait foi, le reste sort des hits (burst d’Aer)', () => {
     const index = makeIndex({
       chars: {
         C: {
@@ -416,6 +416,32 @@ describe('resolveSkillClips — ce qui frappe vraiment (client, 28/12/2026)', ()
     expect(r.clipsUnresolvedChains).toBeUndefined();
     expect(r.variants?.[0].clip.events.map((e) => e.id)).toEqual(['C_Up_1', 'C_Up_2']);
     expect(r.unplayedTemplets).toEqual(['C_Up_3']);
+  });
+
+  it('clip enchaîné par l’animator : toujours compté, sa propre cascade (K, Lisha, Ame)', () => {
+    const index = makeIndex({
+      chars: {
+        C: {
+          clips: { C_Burst: ['C_Up_1,0'], C_Burst_2: ['C_Up_2,0'] },
+          triggers: { Burst1: ['C_Burst'] },
+          next: { C_Burst: 'C_Burst_2' },
+        },
+      },
+      templets: { C_Up_1: { factor: 1000 }, C_Up_2: { factor: 300 } },
+    });
+    const r = resolveSkillClips(
+      index,
+      carrier,
+      skill({ type: 'SKT_BURST_1', triggerCsv: 'Burst1' }),
+      [],
+      hitsOf('C_Up', 2),
+    );
+    expect(r.unplayedTemplets).toBeUndefined();
+    expect(r.variants?.[0].additive).toEqual({
+      clip: { name: 'C_Burst_2', events: [{ id: 'C_Up_2', factor: 300, count: 1 }] },
+      buffIds: [],
+      selfMet: true,
+    });
   });
 
   it('effets visuels : leurs coups entrent à leur place, un templet hors table ne frappe pas (Lisha)', () => {

@@ -501,6 +501,7 @@ describe('anim-events — bundles de fusion et états d’approche (B64)', () =>
     {
       clips: Record<string, string[]>;
       additive?: Record<string, { time: number; after: number }[]>;
+      next?: Record<string, string>;
     }
   >;
   const placed = (sid: string): boolean =>
@@ -544,6 +545,33 @@ describe('anim-events — bundles de fusion et états d’approche (B64)', () =>
           expect(a.time, `${id} ${clip}`).toBeGreaterThanOrEqual(0);
           expect(a.after, `${id} ${clip}`).toBeGreaterThanOrEqual(0);
         }
+    // Clips que l'animator enchaîne de lui-même : K, Lisha Core Fusion, Ame
+    // (S1 sous A et sous B), et leurs tenues. Un cas neuf se vérifie avant.
+    const chained = Object.fromEntries(
+      Object.entries(anim)
+        .filter(([id, e]) => e.next && characters[id])
+        .map(([id, e]) => [id, e.next]),
+    );
+    expect(chained).toEqual({
+      '2000001': { '2000001_Skill_2_Upgrade': '2000001_Skill_2_Upgrade_2' },
+      '2000065': {
+        '2000065_Skill_1_1': '2000065_Skill_2_1',
+        '2000065_Skill_1_2': '2000065_Skill_2_2',
+      },
+      '2700005': { '2700005_Skill_1': '2700005_Skill_1_Finish' },
+    });
+    const total = (sid: string, k = 0): number[] => {
+      const v = skills[sid].variants![k];
+      return [v.clip, v.additive!.clip].map((c) =>
+        c.events.reduce((t, e) => t + e.factor * e.count, 0),
+      );
+    };
+    expect([total('119'), total('551'), total('6501', 1), total('6501', 2)]).toEqual([
+      [1000, 300],
+      [750, 250],
+      [500, 500],
+      [500, 1000],
+    ]);
     // Francesca, Parti, Sterope, Poolside Regina, Luna (spec damage-clips-joues § 5.1).
     const carriers = Object.keys(anim).filter((id) => anim[id].additive);
     expect(carriers).toEqual(['2000015', '2000032', '2000057', '2000085', '2000103']);

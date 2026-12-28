@@ -27,7 +27,13 @@ Le seul autre `SetTrigger` d'un trigger de compétence dans tout le client est `
 
 Les templets du clip additionnel portent en général `CDamageTemplet.IsAdditiveAttack = True` : 13 lignes, celles des clips d'index 1 de Francesca, Parti et Sterope (S1 et B3), plus deux templets du burst de Kanon (`2000071_Skill_Burst1_*`, clip à trigger unique) ; ceux de Luna et de Poolside Regina ne le portent pas (§ 3.3). Le client ne lit ce drapeau qu'en simulation (`CCharacterBattle.DamageSimulation`, l.2948-2975, mode `IsYSLSimulator`), qui ne compte ces hits que si le buff passe : le simulateur du jeu applique la même règle. En combat, `CCharacter.EventAttackStart` (`CCharacter.cs` l.1338) ne le regarde pas : un templet additionnel posé directement dans un clip frappe sans condition (burst de Francesca, burst de Luna).
 
-Les transitions automatiques de l'animator (fin de clip vers l'état suivant, sans trigger) ne sont ni dans le code ni dans `anim-events.json`. Aucun des 12 cas n'en a besoin. Aucun skill n'en montre (S1 de Vera 201, tranché au § 3.3).
+Les transitions automatiques de l'animator (fin de clip vers l'état suivant, sans condition) ne sont pas dans le code, mais dans les controllers. Balayage de tous les héros le 28/12/2026 (R-578) : trois mènent d'un clip à coups à un autre clip à coups. L'extraction les garde sous `next`.
+
+- Bursts de K : `2000001_Skill_2_Upgrade` (1 000 ‰) puis `_Upgrade_2` (300 ‰).
+- S1 de Lisha Core Fusion : `2700005_Skill_1` (750 ‰) puis `_Skill_1_Finish` (250 ‰).
+- S1 d'Ame : sous A, `2000065_Skill_1_1` (500 ‰) puis `_Skill_2_1` (500 ‰) ; sous B, `_Skill_1_2` (500 ‰) puis `_Skill_2_2` (1 000 ‰). Les lignes d'Ame S1 des tableaux ci-dessous (« 500 quel que soit A/B ») sont donc fausses sous A et B.
+
+Dans les trois cas, `EventSkillFinish` n'est que dans le second clip, tous les coups du premier tombent avant la transition, et le premier coup du second tombe après le fondu (K : 0,94 s contre 0,56 ; Lisha : 1,07 contre 0,25 ; Ame : fondu nul). Le second clip est donc scanné seul : deux cascades (§ 1.3). Lu dans les fichiers, pas mesuré en jeu.
 
 ### 1.3 Ce que voit le scan du facteur total
 

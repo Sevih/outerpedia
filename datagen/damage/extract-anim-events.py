@@ -34,7 +34,8 @@ Sortie (JSON committé, lu par datagen/damage/clips.ts) :
     "clips":    { "<clipName>": ["<data>", ...] },   # data BRUT, ordre du temps
     "triggers": { "<trigger>": ["<clipName>", ...] },# clips de l'état destination
     "additive": { "<clipName>": [{"time": 1.234, "after": 2}, ...] },
-    "effects":  { "<clipName>": [{"id": "<templetId>", "after": 0}, ...] }
+    "effects":  { "<clipName>": [{"id": "<templetId>", "after": 0}, ...] },
+    "next":     { "<clipName>": "<clipName>" }
   }
 }
 Le champ `data` d'un EventAttackStart vaut `<templetId>,<param>` (le param —
@@ -54,6 +55,11 @@ joue un prefab de `prefabs/effect/` ; si son `CEffect.m_strDamageEffectTempletID
 est rempli, l'effet frappe lui-même (`CEffect.cs`, `BeginAttack`), sans
 EventAttackStart. C'est le cas de Lisha, Lily, Laine et Cindy. `after` = nombre
 d'EventAttackStart du clip avant lui, comme `additive`.
+
+`next` (absent si aucun) : le clip à coups que l'animator enchaîne DE LUI-MÊME à
+la fin d'un clip à coups, par une transition sans condition. K (bursts), Lisha
+Core Fusion (S1) et Ame (S1 sous A ou B) : `EventSkillFinish` n'est que dans le
+second clip, le skill ne finit donc qu'avec lui.
 
 Même famille que les scripts UnityPy de datagen/assets (exception assumée du
 « tout-TS », cf. datagen/README.md) : local, jamais dans le build/CI, borné à
@@ -140,8 +146,10 @@ def clip_effects(tree: dict, damage: dict[str, str]) -> list[dict]:
 
 def controller_triggers(
     tree: dict, clip_by_index: list[str], has_events: Callable[[str], bool]
-) -> dict[str, list[str]]:
-    """trigger -> clips de l'état destination, depuis le controller COMPILÉ."""
+) -> tuple[dict[str, list[str]], dict[str, str]]:
+    """(trigger -> clips de l'état destination, clip -> clip enchaîné sans
+    condition), depuis le controller COMPILÉ."""
+    follow: dict[str, str] = {}
     tos = {t[0]: t[1] for t in tree.get('m_TOS', [])}
     out: dict[str, set[str]] = {}
     for sm_w in tree.get('m_Controller', {}).get('m_StateMachineArray', []):
@@ -198,12 +206,23 @@ def controller_triggers(
                     continue
                 out.setdefault(param, set()).update(clips)
 
+        for i in range(len(states)):
+            here = [c for c in clips_of_state(i) if has_events(c)]
+            after = [c for c in approach_clips(i) if has_events(c)] if here else []
+            if not after:
+                continue
+            if len(here) != 1 or len(after) != 1 or follow.get(here[0], after[0]) != after[0]:
+                raise RuntimeError(f'enchaînement ambigu : {here} -> {after}')
+            follow[here[0]] = after[0]
+
         for t in sm.get('m_AnyStateTransitionConstantArray', []):
             record(t)
         for s in states:
             for t in s.get('m_TransitionConstantArray', []):
                 record(t)
-    return {k: sorted(v) for k, v in sorted(out.items())}
+    if chained := set(follow) & set(follow.values()):
+        raise RuntimeError(f'enchaînement à plus de deux clips : {sorted(chained)}')
+    return {k: sorted(v) for k, v in sorted(out.items())}, follow
 
 
 def external_key(assets_file, file_id: int) -> str:
@@ -285,9 +304,13 @@ def extract() -> dict[str, dict]:
             effects = {
                 t['m_Name']: fx for t in trees if t.get('m_Name') and (fx := clip_effects(t, fx_damage))
             }
-            triggers = controller_triggers(ctrl, names, lambda n: n in events or n in effects)
+            triggers, follow = controller_triggers(ctrl, names, lambda n: n in events or n in effects)
             entry = out.setdefault(char_id, {'clips': {}, 'triggers': {}})
             referenced = {c for cl in triggers.values() for c in cl}
+            kept_next = {a: b for a, b in follow.items() if a in referenced}
+            referenced |= set(kept_next.values())
+            if kept_next:
+                entry.setdefault('next', {}).update(kept_next)
             entry['clips'].update({name: ev for name, ev in events.items() if name in referenced})
             kept = {name: ad for name, ad in additive.items() if name in referenced}
             if kept:
@@ -307,6 +330,8 @@ def extract() -> dict[str, dict]:
             entry['additive'] = dict(sorted(entry['additive'].items()))
         if 'effects' in entry:
             entry['effects'] = dict(sorted(entry['effects'].items()))
+        if 'next' in entry:
+            entry['next'] = dict(sorted(entry['next'].items()))
     if unshipped:
         print(
             f'⚠ {len(unshipped)} bundle(s) du manifeste non livré(s) par ce client, '
