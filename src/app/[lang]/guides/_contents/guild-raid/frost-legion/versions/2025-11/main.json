@@ -136,96 +136,6 @@
     },
     {
       "title": {
-        "en": "Burn Team",
-        "jp": "火傷編成",
-        "kr": "화상 팀",
-        "zh": "烧伤队伍",
-        "fr": "Équipe Burn",
-        "es": "Equipo de Quemadura"
-      },
-      "element": "fire",
-      "slots": [["Monad Eva"], ["Maxie"], ["Vlada", "Parti"], ["Ember", "Bell Cranel"]],
-      "geasActive": {
-        "bonus": ["64"],
-        "malus": ["61", "60", "63", "65", "55", "96", "58"]
-      },
-      "notes": [
-        {
-          "p": {
-            "en": "Speed tune : {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}",
-            "jp": "スピード調整 : {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}",
-            "kr": "속도 튜닝 : {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}",
-            "zh": "速度调整 : {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}",
-            "fr": "Réglage de vitesse : {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}",
-            "es": "Ajuste de velocidad: {P/Roxie} > {P/Monad Eva} > {P/Ember} > {P/Vlada}"
-          }
-        },
-        {
-          "p": {
-            "en": "If you got {P/Ember} 5 star you want her with 20/30 more speed than {P/Vlada} in order to extend {D/BT_DOT_BURN} duration",
-            "jp": "{P/Ember}が5つ星の場合、{D/BT_DOT_BURN}の持続時間を延長するために{P/Vlada}より20/30スピードを高くする",
-            "kr": "{P/Ember}가 5성이면 {D/BT_DOT_BURN} 지속시간 연장을 위해 {P/Vlada}보다 20/30 빠르게",
-            "zh": "如果{P/Ember}是5星，让她比{P/Vlada}快20/30速度以延长{D/BT_DOT_BURN}持续时间",
-            "fr": "Si vous avez {P/Ember} 5 étoiles, vous voulez qu'elle ait 20/30 de vitesse de plus que {P/Vlada} afin de prolonger la durée de {D/BT_DOT_BURN}",
-            "es": "Si conseguiste a {P/Ember} de 5 estrellas, la quieres con 20/30 más de velocidad que {P/Vlada} para extender la duración de {D/BT_DOT_BURN}"
-          }
-        },
-        {
-          "p": {
-            "en": "Role :",
-            "jp": "役割 :",
-            "kr": "역할 :",
-            "zh": "角色分工 :",
-            "fr": "Rôle :",
-            "es": "Rol:"
-          }
-        },
-        {
-          "ul": [
-            {
-              "en": "{P/Monad Eva} : S1B2 to refill AP",
-              "jp": "{P/Monad Eva} : AP回復のためS1B2",
-              "kr": "{P/Monad Eva} : AP 충전용 S1B2",
-              "zh": "{P/Monad Eva} : 用S1B2回复AP",
-              "fr": "{P/Monad Eva} : S1B2 pour recharger l'AP",
-              "es": "{P/Monad Eva} : S1B2 para rellenar AP"
-            },
-            {
-              "en": "{P/Roxie} : Only S1B3 then S3 on her next turn",
-              "jp": "{P/Roxie} : S1B3のみ、その後のターンでS3",
-              "kr": "{P/Roxie} : S1B3만 사용 후 다음 턴에 S3",
-              "zh": "{P/Roxie} : 只用S1B3，下一回合用S3",
-              "fr": "{P/Roxie} : uniquement S1B3 puis S3 à son tour suivant",
-              "es": "{P/Roxie} : Solo S1B3 y luego S3 en su siguiente turno"
-            },
-            {
-              "en": "{P/Ember} : S1B3 > S3",
-              "jp": "{P/Ember} : S1B3 > S3",
-              "kr": "{P/Ember} : S1B3 > S3",
-              "zh": "{P/Ember} : S1B3 > S3",
-              "fr": "{P/Ember} : S1B3 > S3",
-              "es": "{P/Ember} : S1B3 > S3"
-            },
-            {
-              "en": "{P/Vlada} : S3 then only S1 until she got her last turn (ideally 19th turn) and S2B2",
-              "jp": "{P/Vlada} : S3を使い、最後のターン（理想的には19ターン目）までS1のみ、そしてS2B2",
-              "kr": "{P/Vlada} : S3 사용 후 마지막 턴(이상적으로 19턴)까지 S1만, 그 후 S2B2",
-              "zh": "{P/Vlada} : 先用S3，然后只用S1直到最后一回合（理想是第19回合），再用S2B2",
-              "fr": "{P/Vlada} : S3 puis uniquement S1 jusqu'à son dernier tour (idéalement le 19e tour) et S2B2",
-              "es": "{P/Vlada} : S3 y luego solo S1 hasta que tenga su último turno (idealmente el turno 19) y S2B2"
-            }
-          ]
-        }
-      ],
-      "video": {
-        "platform": "youtube",
-        "id": "zetrz8-fqZg",
-        "title": "Vladi Max Stage 13 - Burn Team",
-        "author": "Sevih"
-      }
-    },
-    {
-      "title": {
         "en": "Solo Ember",
         "jp": "エンバーソロ",
         "kr": "엠버 솔로",
@@ -506,12 +416,12 @@
     },
     {
       "title": {
-        "en": "Safe Burn Team",
-        "jp": "安定火傷編成",
-        "kr": "안정 화상 팀",
-        "zh": "稳定烧伤队伍",
-        "fr": "Équipe Burn sécurisée",
-        "es": "Equipo de Quemadura Seguro"
+        "en": "Burn Team",
+        "jp": "火傷編成",
+        "kr": "화상 팀",
+        "zh": "烧伤队伍",
+        "fr": "Équipe Burn",
+        "es": "Equipo de Quemadura"
       },
       "element": "fire",
       "slots": [["Monad Eva"], ["Maxie"], ["Akari"], ["Vlada"]],
