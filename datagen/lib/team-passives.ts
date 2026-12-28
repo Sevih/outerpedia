@@ -77,6 +77,8 @@ export interface TeamPassive {
   class?: string;
   element?: string;
   when?: TeamPassiveWhen;
+  /** `value` compte une fois PAR débuff de la cible (Ember). */
+  per?: 'target_debuffs';
   /** N'agit que sur les attaques de soutien (Dual Attack). */
   dualOnly?: true;
   /** Valeur déjà comptée dans la fiche du porteur. */
@@ -108,11 +110,14 @@ const TYPE_EFFECTS: Record<string, TeamPassiveEffect> = {
   BT_DMG: 'dmg',
   BT_DMG_TO_BOSS: 'dmg_boss',
   BT_DMG_REDUCE: 'dmg_taken',
+  // Ember. Servi ICI seulement, jamais aussi dans `kitDmg` (solver-attack-context) :
+  // le lecteur compte le porteur avec son équipe, il compterait deux fois.
+  BT_DMG_TARGET_DEBUFF: 'dmg',
 };
 /**
  * Écartés exprès (accord du lecteur, 20/12/2026) : dégâts selon les PV perdus du
- * porteur (Mero), selon les débuffs de la cible (Ember), selon une stat du
- * receveur (Kuro, un compteur de stacks), et jauge de break (aucun dégât).
+ * porteur (Mero), selon une stat du receveur (Kuro, un compteur de stacks), et
+ * jauge de break (aucun dégât).
  */
 const IGNORED_TYPES = new Set([
   'BT_NONE',
@@ -120,7 +125,6 @@ const IGNORED_TYPES = new Set([
   'BT_GROUP',
   'BT_GROUP_CASTER_TOOLTIP_CHECK',
   'BT_DMG_CASTER_LOST_HP_RATE',
-  'BT_DMG_TARGET_DEBUFF',
   'BT_DMG_OWNER_STAT',
   'BT_WG_DMG',
 ]);
@@ -158,6 +162,7 @@ export function teamEffectOf(b: Row): Effect | undefined {
         : fail(`application ${b.ApplyingType}`);
 
   const out: Effect = { effect, ap, value: num(b.Value), to };
+  if (b.Type === 'BT_DMG_TARGET_DEBUFF') out.per = 'target_debuffs';
   const condition = b.BuffConditionType || 'NONE';
   const value = num(b.BuffConditionValue);
   if (condition === 'OWNER_CLASS') out.class = CLASSES[value] || fail(`classe ${value}`);
@@ -181,7 +186,7 @@ export function teamEffectOf(b: Row): Effect | undefined {
 
 /** Deux lignes de même clé (même provenance) se remplacent. */
 export function replacementKey(e: Effect): string {
-  return [e.effect, e.ap, e.to, e.class, e.element, e.when, e.dualOnly].join('|');
+  return [e.effect, e.ap, e.to, e.class, e.element, e.when, e.per, e.dualOnly].join('|');
 }
 
 /**

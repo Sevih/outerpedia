@@ -199,6 +199,21 @@ describe('teamEffectOf', () => {
     });
   });
 
+  it('Ember : dégâts par débuff de la cible, distincts d’un `dmg` simple', () => {
+    const ember = buff('ember', { Type: 'BT_DMG_TARGET_DEBUFF', StatType: 'ST_NONE', Value: '50' });
+    const effect = { effect: 'dmg', ap: 'rate', value: 50, to: 'team', per: 'target_debuffs' };
+    expect(teamEffectOf(ember)).toEqual(effect);
+    expect(
+      read({
+        skill: { Skill_2: ['ember,plain', 'ember,plain'] },
+        buffs: [ember, buff('plain', { Type: 'BT_DMG', Value: '100' })],
+      }),
+    ).toEqual([
+      { from: 'skill', skill: 'S2', ...effect },
+      { from: 'skill', skill: 'S2', effect: 'dmg', ap: 'rate', value: 100, to: 'team' },
+    ]);
+  });
+
   it('écarte les buffs posés par une action et les types exclus, jette sur un inconnu', () => {
     expect(teamEffectOf(buff('a', { BuffCreateType: 'SKILL_FINISH', Value: '1' }))).toBeUndefined();
     expect(teamEffectOf(buff('a', { TargetType: 'ME', Value: '1' }))).toBeUndefined();
