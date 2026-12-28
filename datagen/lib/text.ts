@@ -47,10 +47,16 @@ export function hasText(d: LangDict): boolean {
 /**
  * Textes du jeu manifestement faux, remplacés à la lecture : `game` est le texte
  * fautif de la langue, `en` l'anglais de la ligne (un même texte sert plusieurs
- * clés). Le jour où le jeu le corrige, son texte reprend la main et le build le dit.
+ * clés). `text` vide : repli sur l'anglais, la règle pour un nom français cassé
+ * (sevih, 28/12/2026). Le jour où le jeu le corrige, son texte reprend la main et
+ * le build le dit.
  */
 const TEXT_FIXES: Record<string, { en: string; lang: GameLang; game: string; text: string }[]> = {
-  TextItem: [{ en: 'Prosciutto', lang: 'fr', game: '- Oui. - Oui.', text: 'Prosciutto' }],
+  TextItem: [
+    { en: 'Prosciutto', lang: 'fr', game: '- Oui. - Oui.', text: 'Prosciutto' },
+    { en: 'Juzumaru Tsunetsugu', lang: 'fr', game: 'Je suis désolée.', text: '' },
+  ],
+  TextSkill: [{ en: 'Juzumaru Tsunetsugu', lang: 'fr', game: 'Je suis désolée.', text: '' }],
 };
 
 /** Applique `TEXT_FIXES` aux textes d'une table (modifiés sur place). */
@@ -68,6 +74,17 @@ export function fixTexts(tableName: string, texts: Iterable<LangDict>): void {
           'remplacement à retirer de datagen/lib/text.ts',
       );
   }
+}
+
+/**
+ * Un NOM français du jeu remplacé par une réplique commence par un tiret que
+ * l'anglais n'a pas (« Perforator » → « - Il est mort. ») : lu comme pas traduit,
+ * le site affiche l'anglais. Les descriptions gardent leur texte.
+ */
+export function dropBrokenNames(texts: Iterable<[string, LangDict]>): void {
+  const dash = /^[-–—]/;
+  for (const [key, d] of texts)
+    if (/_NAME/i.test(key) && d.en && dash.test(d.fr) && !dash.test(d.en)) d.fr = '';
 }
 
 // Mémoïsé par table (et colonne clé) sur la mtime du fichier parsé : un build
@@ -91,6 +108,7 @@ export function loadTextIndex(tableName: string, keyCol = 'ID'): Map<string, Lan
   const out = new Map<string, LangDict>();
   for (const [k, row] of byKey) out.set(k, langDict(row));
   fixTexts(tableName, out.values());
+  dropBrokenNames(out);
   const index = withCaseInsensitiveGet(out);
   textIndexCache.set(cacheKey, { index, stamp });
   return index;

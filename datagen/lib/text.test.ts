@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { emptyDict, fixTexts, getLangTexts, langDict, resolveText } from './text';
+import { dropBrokenNames, emptyDict, fixTexts, getLangTexts, langDict, resolveText } from './text';
 import type { LangDict } from './lang';
 import type { Row } from './tables';
 
@@ -44,7 +44,7 @@ describe('fixTexts', () => {
 
   it('remplace le texte fautif sur toutes ses clés, dans sa table seulement', () => {
     const rows = [ham('- Oui. - Oui.'), ham('- Oui. - Oui.')];
-    fixTexts('TextSkill', rows);
+    fixTexts('TextSystem', rows);
     expect(rows[0].fr).toBe('- Oui. - Oui.');
     fixTexts('TextItem', rows);
     expect(rows.map((d) => d.fr)).toEqual(['Prosciutto', 'Prosciutto']);
@@ -57,6 +57,27 @@ describe('fixTexts', () => {
     expect(rows[0].fr).toBe('Jambon cru');
     expect(warn).toHaveBeenCalledOnce();
     warn.mockRestore();
+  });
+});
+
+describe('dropBrokenNames', () => {
+  const read = (key: string, en: string, fr: string): string => {
+    const d: LangDict = { ...emptyDict(), en, fr };
+    dropBrokenNames([[key, d]]);
+    return d.fr;
+  };
+
+  it('un nom français en réplique est vidé, pour le repli sur l’anglais', () => {
+    expect(read('SKILL_NAME_2000061_Skill03', 'Perforator', '- Il est mort.')).toBe('');
+    expect(read('UO_ACC_19_NAME', 'Protection', '-Protection.')).toBe('');
+  });
+
+  it('garde une description, un tiret que l’anglais a aussi, un nom sans anglais', () => {
+    expect(read('SKILL_DESC_1', 'Deals damage', '- Inflige des dégâts')).toBe(
+      '- Inflige des dégâts',
+    );
+    expect(read('X_NAME', '- Any -', '- Tous -')).toBe('- Tous -');
+    expect(read('X_NAME', '', '- Oui.')).toBe('- Oui.');
   });
 });
 
