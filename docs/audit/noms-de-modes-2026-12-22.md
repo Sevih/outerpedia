@@ -48,7 +48,11 @@ terme. Les slugs et les titres de vidéos ne changent pas.
 jp : le jeu a les deux formes pour Joint Challenge ; 共同作戦 est le titre du mode (`SYS_EVENT_BOSS_TITLE`, celui de
 `glossaries.modes`) et la forme de ses phrases.
 
-## À faire par le site : `src/lib/data/guide-categories.ts`
+## Fait par le site : `src/lib/data/guide-categories.ts`
+
+Appliqué le 22/12 (ca097688), chaque libellé et description recontrôlé dans le code le 28/12. Deux écarts avec
+la liste ci-dessous : la catégorie `adventure` s'appelle depuis « Origin Story », « Histoire d'origine » en français
+(3fe82032, lignes 186 et 194) ; la description de World Boss dit « en Ligue extrême » (ligne 321).
 
 Lignes au commit 8067fa25. Libellés :
 
