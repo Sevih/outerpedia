@@ -35035,7 +35035,46 @@
           "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2000001_Skill_2_Upgrade"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Burst1",
+          "clip": {
+            "name": "2000001_Skill_2_Upgrade",
+            "events": [
+              {
+                "id": "2000001_Skill_2_Upgrade_1",
+                "factor": 200,
+                "count": 1
+              },
+              {
+                "id": "2000001_Skill_2_Upgrade_2",
+                "factor": 300,
+                "count": 1
+              },
+              {
+                "id": "2000001_Skill_2_Upgrade_3",
+                "factor": 500,
+                "count": 1
+              }
+            ]
+          },
+          "additive": {
+            "clip": {
+              "name": "2000001_Skill_2_Upgrade_2",
+              "events": [
+                {
+                  "id": "2000001_Skill_2_Upgrade_4",
+                  "factor": 300,
+                  "count": 1
+                }
+              ]
+            },
+            "buffIds": [],
+            "selfMet": true
+          }
+        }
+      ]
     },
     "120": {
       "id": "120",
@@ -35127,7 +35166,46 @@
           "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2000001_Skill_2_Upgrade"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Burst1",
+          "clip": {
+            "name": "2000001_Skill_2_Upgrade",
+            "events": [
+              {
+                "id": "2000001_Skill_2_Upgrade_1",
+                "factor": 200,
+                "count": 1
+              },
+              {
+                "id": "2000001_Skill_2_Upgrade_2",
+                "factor": 300,
+                "count": 1
+              },
+              {
+                "id": "2000001_Skill_2_Upgrade_3",
+                "factor": 500,
+                "count": 1
+              }
+            ]
+          },
+          "additive": {
+            "clip": {
+              "name": "2000001_Skill_2_Upgrade_2",
+              "events": [
+                {
+                  "id": "2000001_Skill_2_Upgrade_4",
+                  "factor": 300,
+                  "count": 1
+                }
+              ]
+            },
+            "buffIds": [],
+            "selfMet": true
+          }
+        }
+      ]
     },
     "121": {
       "id": "121",
@@ -35219,7 +35297,46 @@
           "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2000001_Skill_2_Upgrade"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Burst1",
+          "clip": {
+            "name": "2000001_Skill_2_Upgrade",
+            "events": [
+              {
+                "id": "2000001_Skill_2_Upgrade_1",
+                "factor": 200,
+                "count": 1
+              },
+              {
+                "id": "2000001_Skill_2_Upgrade_2",
+                "factor": 300,
+                "count": 1
+              },
+              {
+                "id": "2000001_Skill_2_Upgrade_3",
+                "factor": 500,
+                "count": 1
+              }
+            ]
+          },
+          "additive": {
+            "clip": {
+              "name": "2000001_Skill_2_Upgrade_2",
+              "events": [
+                {
+                  "id": "2000001_Skill_2_Upgrade_4",
+                  "factor": 300,
+                  "count": 1
+                }
+              ]
+            },
+            "buffIds": [],
+            "selfMet": true
+          }
+        }
+      ]
     },
     "201": {
       "id": "201",
@@ -35291,7 +35408,27 @@
           "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2000002_Skill_1"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill1",
+          "clip": {
+            "name": "2000002_Skill_1",
+            "events": [
+              {
+                "id": "2000002_Skill_1_1",
+                "factor": 400,
+                "count": 1
+              },
+              {
+                "id": "2000002_Skill_1_2",
+                "factor": 600,
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
     },
     "202": {
       "id": "202",
@@ -39546,19 +39683,39 @@
           "multiHit": false,
           "maxHitCount": 0,
           "isAdditive": false
-        },
-        {
-          "id": "2000004_Skill_6_5",
-          "chain": "2000004_Skill_6",
-          "hit": 5,
-          "damageFactor": 0,
-          "damageType": "DT_NONE",
-          "multiHit": false,
-          "maxHitCount": 0,
-          "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2000004_Skill_6"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill6",
+          "clip": {
+            "name": "2000004_Skill_6",
+            "events": [
+              {
+                "id": "2000004_Skill_6_2",
+                "factor": 200,
+                "count": 1
+              },
+              {
+                "id": "2000004_Skill_6_3",
+                "factor": 200,
+                "count": 1
+              },
+              {
+                "id": "2000004_Skill_6_1",
+                "factor": 100,
+                "count": 4
+              },
+              {
+                "id": "2000004_Skill_6_4",
+                "factor": 200,
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
     },
     "408": {
       "id": "408",
@@ -39782,19 +39939,39 @@
           "multiHit": false,
           "maxHitCount": 0,
           "isAdditive": false
-        },
-        {
-          "id": "2000004_Skill_6_5",
-          "chain": "2000004_Skill_6",
-          "hit": 5,
-          "damageFactor": 0,
-          "damageType": "DT_NONE",
-          "multiHit": false,
-          "maxHitCount": 0,
-          "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2000004_Skill_6"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill6",
+          "clip": {
+            "name": "2000004_Skill_6",
+            "events": [
+              {
+                "id": "2000004_Skill_6_2",
+                "factor": 200,
+                "count": 1
+              },
+              {
+                "id": "2000004_Skill_6_3",
+                "factor": 200,
+                "count": 1
+              },
+              {
+                "id": "2000004_Skill_6_1",
+                "factor": 100,
+                "count": 4
+              },
+              {
+                "id": "2000004_Skill_6_4",
+                "factor": 200,
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
     },
     "419": {
       "id": "419",
@@ -40299,6 +40476,22 @@
           "maxHitCount": 3,
           "isAdditive": false
         }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill2",
+          "clip": {
+            "name": "2000005_Skill_2",
+            "events": [
+              {
+                "id": "2000005_Skill_2_2",
+                "factor": 333,
+                "count": 3
+              }
+            ]
+          }
+        }
       ]
     },
     "503": {
@@ -40513,6 +40706,27 @@
           "maxHitCount": 0,
           "isAdditive": false
         }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill5",
+          "clip": {
+            "name": "2000005_Skill_5",
+            "events": [
+              {
+                "id": "2000005_Skill_4",
+                "factor": 100,
+                "count": 5
+              },
+              {
+                "id": "2000005_Skill_4_1",
+                "factor": 500,
+                "count": 1
+              }
+            ]
+          }
+        }
       ]
     },
     "506": {
@@ -40583,6 +40797,27 @@
           "multiHit": false,
           "maxHitCount": 0,
           "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill6",
+          "clip": {
+            "name": "2000005_Skill_6",
+            "events": [
+              {
+                "id": "2000005_Skill_5",
+                "factor": 100,
+                "count": 5
+              },
+              {
+                "id": "2000005_Skill_5_1",
+                "factor": 500,
+                "count": 1
+              }
+            ]
+          }
         }
       ]
     },
@@ -40676,8 +40911,50 @@
           "startCool": 0
         }
       ],
-      "hits": [],
-      "hitsUnresolved": true
+      "hits": [
+        {
+          "id": "2000005_Skill_4",
+          "chain": "2000005_Skill_4",
+          "hit": 1,
+          "damageFactor": 100,
+          "damageType": "DT_LIGHTNING_BLUE_HIT",
+          "multiHit": true,
+          "maxHitCount": 5,
+          "isAdditive": false
+        },
+        {
+          "id": "2000005_Skill_4_1",
+          "chain": "2000005_Skill_4",
+          "hit": 1,
+          "damageFactor": 500,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        }
+      ],
+      "hitsSource": "clips",
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill5",
+          "clip": {
+            "name": "2000005_Skill_5",
+            "events": [
+              {
+                "id": "2000005_Skill_4",
+                "factor": 100,
+                "count": 5
+              },
+              {
+                "id": "2000005_Skill_4_1",
+                "factor": 500,
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
     },
     "510": {
       "id": "510",
@@ -40727,8 +41004,50 @@
           "startCool": 0
         }
       ],
-      "hits": [],
-      "hitsUnresolved": true
+      "hits": [
+        {
+          "id": "2000005_Skill_5",
+          "chain": "2000005_Skill_5",
+          "hit": 1,
+          "damageFactor": 100,
+          "damageType": "DT_LIGHTNING_BLUE_HIT",
+          "multiHit": true,
+          "maxHitCount": 5,
+          "isAdditive": false
+        },
+        {
+          "id": "2000005_Skill_5_1",
+          "chain": "2000005_Skill_5",
+          "hit": 1,
+          "damageFactor": 500,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        }
+      ],
+      "hitsSource": "clips",
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill6",
+          "clip": {
+            "name": "2000005_Skill_6",
+            "events": [
+              {
+                "id": "2000005_Skill_5",
+                "factor": 100,
+                "count": 5
+              },
+              {
+                "id": "2000005_Skill_5_1",
+                "factor": 500,
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
     },
     "519": {
       "id": "519",
@@ -40788,6 +41107,22 @@
           "multiHit": true,
           "maxHitCount": 3,
           "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Burst1",
+          "clip": {
+            "name": "2000005_Skill_2_Burst_1",
+            "events": [
+              {
+                "id": "2000005_Skill_2_2",
+                "factor": 333,
+                "count": 3
+              }
+            ]
+          }
         }
       ]
     },
@@ -40849,6 +41184,22 @@
           "multiHit": true,
           "maxHitCount": 3,
           "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Burst1",
+          "clip": {
+            "name": "2000005_Skill_2_Burst_1",
+            "events": [
+              {
+                "id": "2000005_Skill_2_2",
+                "factor": 333,
+                "count": 3
+              }
+            ]
+          }
         }
       ]
     },
@@ -40999,7 +41350,36 @@
           "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2700005_Skill_1"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill1",
+          "clip": {
+            "name": "2700005_Skill_1",
+            "events": [
+              {
+                "id": "2700005_Skill_1_1",
+                "factor": 250,
+                "count": 3
+              }
+            ]
+          },
+          "additive": {
+            "clip": {
+              "name": "2700005_Skill_1_Finish",
+              "events": [
+                {
+                  "id": "2700005_Skill_1_2",
+                  "factor": 250,
+                  "count": 1
+                }
+              ]
+            },
+            "buffIds": [],
+            "selfMet": true
+          }
+        }
+      ]
     },
     "552": {
       "id": "552",
@@ -41317,8 +41697,8 @@
       ],
       "hits": [
         {
-          "id": "2700005_Skill_5_1",
-          "chain": "2700005_Skill_5",
+          "id": "2000005_Skill_4",
+          "chain": "2000005_Skill_4",
           "hit": 1,
           "damageFactor": 100,
           "damageType": "DT_LIGHTNING_BLUE_HIT",
@@ -41337,7 +41717,27 @@
           "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2700005_Skill_5"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill5",
+          "clip": {
+            "name": "2700005_Skill_5",
+            "events": [
+              {
+                "id": "2000005_Skill_4",
+                "factor": 100,
+                "count": 5
+              },
+              {
+                "id": "2700005_Skill_5_2",
+                "factor": 500,
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
     },
     "556": {
       "id": "556",
@@ -41389,6 +41789,16 @@
       ],
       "hits": [
         {
+          "id": "2000005_Skill_4",
+          "chain": "2000005_Skill_4",
+          "hit": 1,
+          "damageFactor": 100,
+          "damageType": "DT_LIGHTNING_BLUE_HIT",
+          "multiHit": true,
+          "maxHitCount": 5,
+          "isAdditive": false
+        },
+        {
           "id": "2700005_Skill_5_2",
           "chain": "2700005_Skill_5",
           "hit": 2,
@@ -41407,6 +41817,11 @@
           "clip": {
             "name": "2700005_Skill_6",
             "events": [
+              {
+                "id": "2000005_Skill_4",
+                "factor": 100,
+                "count": 5
+              },
               {
                 "id": "2700005_Skill_5_2",
                 "factor": 500,
@@ -41509,6 +41924,16 @@
       ],
       "hits": [
         {
+          "id": "2000005_Skill_4",
+          "chain": "2000005_Skill_4",
+          "hit": 1,
+          "damageFactor": 100,
+          "damageType": "DT_LIGHTNING_BLUE_HIT",
+          "multiHit": true,
+          "maxHitCount": 5,
+          "isAdditive": false
+        },
+        {
           "id": "2700005_Skill_5_2",
           "chain": "2700005_Skill_5",
           "hit": 2,
@@ -41527,6 +41952,11 @@
           "clip": {
             "name": "2700005_Skill_5",
             "events": [
+              {
+                "id": "2000005_Skill_4",
+                "factor": 100,
+                "count": 5
+              },
               {
                 "id": "2700005_Skill_5_2",
                 "factor": 500,
@@ -41587,6 +42017,16 @@
       ],
       "hits": [
         {
+          "id": "2000005_Skill_4",
+          "chain": "2000005_Skill_4",
+          "hit": 1,
+          "damageFactor": 100,
+          "damageType": "DT_LIGHTNING_BLUE_HIT",
+          "multiHit": true,
+          "maxHitCount": 5,
+          "isAdditive": false
+        },
+        {
           "id": "2700005_Skill_5_2",
           "chain": "2700005_Skill_5",
           "hit": 2,
@@ -41605,6 +42045,11 @@
           "clip": {
             "name": "2700005_Skill_6",
             "events": [
+              {
+                "id": "2000005_Skill_4",
+                "factor": 100,
+                "count": 5
+              },
               {
                 "id": "2700005_Skill_5_2",
                 "factor": 500,
@@ -47361,6 +47806,22 @@
           "maxHitCount": 0,
           "isAdditive": false
         }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill1",
+          "clip": {
+            "name": "2000011_Skill_1",
+            "events": [
+              {
+                "id": "2000011_Skill_1",
+                "factor": 1000,
+                "count": 1
+              }
+            ]
+          }
+        }
       ]
     },
     "1102": {
@@ -47765,6 +48226,22 @@
           "maxHitCount": 0,
           "isAdditive": false
         }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill6",
+          "clip": {
+            "name": "2000011_Skill_6",
+            "events": [
+              {
+                "id": "2000011_Skill_5",
+                "factor": 1000,
+                "count": 1
+              }
+            ]
+          }
+        }
       ]
     },
     "1108": {
@@ -47949,8 +48426,35 @@
           "startCool": 0
         }
       ],
-      "hits": [],
-      "hitsUnresolved": true
+      "hits": [
+        {
+          "id": "2000011_Skill_5",
+          "chain": "2000011_Skill_5",
+          "hit": 1,
+          "damageFactor": 1000,
+          "damageType": "DT_ICE_PIERCE",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        }
+      ],
+      "hitsSource": "clips",
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill6",
+          "clip": {
+            "name": "2000011_Skill_6",
+            "events": [
+              {
+                "id": "2000011_Skill_5",
+                "factor": 1000,
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
     },
     "1119": {
       "id": "1119",
@@ -61508,16 +62012,6 @@
       ],
       "hits": [
         {
-          "id": "2000022_Skill_1_1",
-          "chain": "2000022_Skill_1",
-          "hit": 1,
-          "damageFactor": 400,
-          "damageType": "DT_LIGHTNING_BLUE_HIT",
-          "multiHit": false,
-          "maxHitCount": 0,
-          "isAdditive": false
-        },
-        {
           "id": "2000022_Skill_1_2",
           "chain": "2000022_Skill_1",
           "hit": 2,
@@ -61558,8 +62052,7 @@
             ]
           }
         }
-      ],
-      "clipsUnresolvedChains": ["2000022_Skill_1"]
+      ]
     },
     "2220": {
       "id": "2220",
@@ -61611,16 +62104,6 @@
       ],
       "hits": [
         {
-          "id": "2000022_Skill_1_1",
-          "chain": "2000022_Skill_1",
-          "hit": 1,
-          "damageFactor": 400,
-          "damageType": "DT_LIGHTNING_BLUE_HIT",
-          "multiHit": false,
-          "maxHitCount": 0,
-          "isAdditive": false
-        },
-        {
           "id": "2000022_Skill_1_2",
           "chain": "2000022_Skill_1",
           "hit": 2,
@@ -61661,8 +62144,7 @@
             ]
           }
         }
-      ],
-      "clipsUnresolvedChains": ["2000022_Skill_1"]
+      ]
     },
     "2221": {
       "id": "2221",
@@ -61714,16 +62196,6 @@
       ],
       "hits": [
         {
-          "id": "2000022_Skill_1_1",
-          "chain": "2000022_Skill_1",
-          "hit": 1,
-          "damageFactor": 400,
-          "damageType": "DT_LIGHTNING_BLUE_HIT",
-          "multiHit": false,
-          "maxHitCount": 0,
-          "isAdditive": false
-        },
-        {
           "id": "2000022_Skill_1_2",
           "chain": "2000022_Skill_1",
           "hit": 2,
@@ -61764,8 +62236,7 @@
             ]
           }
         }
-      ],
-      "clipsUnresolvedChains": ["2000022_Skill_1"]
+      ]
     },
     "2301": {
       "id": "2301",
@@ -67358,6 +67829,22 @@
           "maxHitCount": 0,
           "isAdditive": false
         }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill1",
+          "clip": {
+            "name": "2000029_Skill_1",
+            "events": [
+              {
+                "id": "2000029_Skill_1_1",
+                "factor": 1000,
+                "count": 1
+              }
+            ]
+          }
+        }
       ]
     },
     "2902": {
@@ -69360,6 +69847,22 @@
           "multiHit": false,
           "maxHitCount": 0,
           "isAdditive": false
+        }
+      ],
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill1",
+          "clip": {
+            "name": "2000031_Skill_1",
+            "events": [
+              {
+                "id": "2000031_Skill_1",
+                "factor": 1000,
+                "count": 1
+              }
+            ]
+          }
         }
       ]
     },
@@ -85595,6 +86098,16 @@
       ],
       "hits": [
         {
+          "id": "2000043_Skill_1_3",
+          "chain": "2000043_Skill_1",
+          "hit": 3,
+          "damageFactor": 300,
+          "damageType": "DT_BIG_DAMAGE",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
           "id": "2700043_Skill_1_1",
           "chain": "2700043_Skill_1",
           "hit": 1,
@@ -85613,19 +86126,34 @@
           "multiHit": false,
           "maxHitCount": 0,
           "isAdditive": false
-        },
-        {
-          "id": "2700043_Skill_1_3",
-          "chain": "2700043_Skill_1",
-          "hit": 3,
-          "damageFactor": 300,
-          "damageType": "DT_BIG_DAMAGE",
-          "multiHit": false,
-          "maxHitCount": 0,
-          "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2700043_Skill_1"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill1",
+          "clip": {
+            "name": "2700043_Skill_1",
+            "events": [
+              {
+                "id": "2700043_Skill_1_1",
+                "factor": 300,
+                "count": 1
+              },
+              {
+                "id": "2700043_Skill_1_2",
+                "factor": 400,
+                "count": 1
+              },
+              {
+                "id": "2000043_Skill_1_3",
+                "factor": 300,
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
     },
     "4352": {
       "id": "4352",
@@ -98884,16 +99412,6 @@
       ],
       "hits": [
         {
-          "id": "2000055_Skill_2_1",
-          "chain": "2000055_Skill_2",
-          "hit": 1,
-          "damageFactor": 200,
-          "damageType": "DT_WATER_HIT",
-          "multiHit": false,
-          "maxHitCount": 0,
-          "isAdditive": false
-        },
-        {
           "id": "2000055_Skill_2_2",
           "chain": "2000055_Skill_2",
           "hit": 2,
@@ -98914,7 +99432,27 @@
           "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2000055_Skill_2"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Burst1",
+          "clip": {
+            "name": "2000055_Skill_2_Burst",
+            "events": [
+              {
+                "id": "2000055_Skill_2_2",
+                "factor": 100,
+                "count": 4
+              },
+              {
+                "id": "2000055_Skill_2_3",
+                "factor": 400,
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
     },
     "5520": {
       "id": "5520",
@@ -98966,16 +99504,6 @@
       ],
       "hits": [
         {
-          "id": "2000055_Skill_2_1",
-          "chain": "2000055_Skill_2",
-          "hit": 1,
-          "damageFactor": 200,
-          "damageType": "DT_WATER_HIT",
-          "multiHit": false,
-          "maxHitCount": 0,
-          "isAdditive": false
-        },
-        {
           "id": "2000055_Skill_2_2",
           "chain": "2000055_Skill_2",
           "hit": 2,
@@ -98996,7 +99524,27 @@
           "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2000055_Skill_2"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Burst1",
+          "clip": {
+            "name": "2000055_Skill_2_Burst",
+            "events": [
+              {
+                "id": "2000055_Skill_2_2",
+                "factor": 100,
+                "count": 4
+              },
+              {
+                "id": "2000055_Skill_2_3",
+                "factor": 400,
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
     },
     "5521": {
       "id": "5521",
@@ -110636,6 +111184,106 @@
           "multiHit": false,
           "maxHitCount": 0,
           "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_2_1_1",
+          "chain": "2000065_Skill_2_1",
+          "hit": 1,
+          "damageFactor": 137,
+          "damageType": "DT_CUT_KEEP_BIG",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_2_1_2",
+          "chain": "2000065_Skill_2_1",
+          "hit": 2,
+          "damageFactor": 150,
+          "damageType": "DT_CUT_KEEP_BIG",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_2_1_3",
+          "chain": "2000065_Skill_2_1",
+          "hit": 3,
+          "damageFactor": 150,
+          "damageType": "DT_CUT_KEEP_BIG",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_2_1_4",
+          "chain": "2000065_Skill_2_1",
+          "hit": 4,
+          "damageFactor": 9,
+          "damageType": "DT_CUT_RANDOM",
+          "multiHit": true,
+          "maxHitCount": 7,
+          "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_2_1_5",
+          "chain": "2000065_Skill_2_1",
+          "hit": 5,
+          "damageFactor": 0,
+          "damageType": "DT_NONE",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_2_2_1",
+          "chain": "2000065_Skill_2_2",
+          "hit": 1,
+          "damageFactor": 274,
+          "damageType": "DT_CUT_KEEP_BIG",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_2_2_2",
+          "chain": "2000065_Skill_2_2",
+          "hit": 2,
+          "damageFactor": 300,
+          "damageType": "DT_CUT_KEEP_BIG",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_2_2_3",
+          "chain": "2000065_Skill_2_2",
+          "hit": 3,
+          "damageFactor": 300,
+          "damageType": "DT_CUT_KEEP_BIG",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_2_2_4",
+          "chain": "2000065_Skill_2_2",
+          "hit": 4,
+          "damageFactor": 18,
+          "damageType": "DT_CUT_RANDOM",
+          "multiHit": true,
+          "maxHitCount": 7,
+          "isAdditive": false
+        },
+        {
+          "id": "2000065_Skill_2_2_5",
+          "chain": "2000065_Skill_2_2",
+          "hit": 5,
+          "damageFactor": 0,
+          "damageType": "DT_NONE",
+          "multiHit": false,
+          "maxHitCount": 0,
+          "isAdditive": false
         }
       ],
       "variants": [
@@ -110709,6 +111357,40 @@
                 "count": 1
               }
             ]
+          },
+          "additive": {
+            "clip": {
+              "name": "2000065_Skill_2_1",
+              "events": [
+                {
+                  "id": "2000065_Skill_2_1_1",
+                  "factor": 137,
+                  "count": 1
+                },
+                {
+                  "id": "2000065_Skill_2_1_2",
+                  "factor": 150,
+                  "count": 1
+                },
+                {
+                  "id": "2000065_Skill_2_1_3",
+                  "factor": 150,
+                  "count": 1
+                },
+                {
+                  "id": "2000065_Skill_2_1_4",
+                  "factor": 9,
+                  "count": 7
+                },
+                {
+                  "id": "2000065_Skill_2_1_5",
+                  "factor": 0,
+                  "count": 1
+                }
+              ]
+            },
+            "buffIds": [],
+            "selfMet": true
           }
         },
         {
@@ -110747,6 +111429,40 @@
                 "count": 1
               }
             ]
+          },
+          "additive": {
+            "clip": {
+              "name": "2000065_Skill_2_2",
+              "events": [
+                {
+                  "id": "2000065_Skill_2_2_1",
+                  "factor": 274,
+                  "count": 1
+                },
+                {
+                  "id": "2000065_Skill_2_2_2",
+                  "factor": 300,
+                  "count": 1
+                },
+                {
+                  "id": "2000065_Skill_2_2_3",
+                  "factor": 300,
+                  "count": 1
+                },
+                {
+                  "id": "2000065_Skill_2_2_4",
+                  "factor": 18,
+                  "count": 7
+                },
+                {
+                  "id": "2000065_Skill_2_2_5",
+                  "factor": 0,
+                  "count": 1
+                }
+              ]
+            },
+            "buffIds": [],
+            "selfMet": true
           }
         }
       ]
@@ -135646,19 +136362,24 @@
           "multiHit": true,
           "maxHitCount": 10,
           "isAdditive": false
-        },
-        {
-          "id": "2000085_Skill_3_2",
-          "chain": "2000085_Skill_3",
-          "hit": 2,
-          "damageFactor": 0,
-          "damageType": "DT_WATER_HIT",
-          "multiHit": false,
-          "maxHitCount": 0,
-          "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2000085_Skill_3"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill3",
+          "clip": {
+            "name": "2000085_Skill_3",
+            "events": [
+              {
+                "id": "2000085_Skill_3_1",
+                "factor": 100,
+                "count": 10
+              }
+            ]
+          }
+        }
+      ]
     },
     "8504": {
       "id": "8504",
@@ -136933,16 +137654,6 @@
       ],
       "hits": [
         {
-          "id": "2000086_Skill_3_1",
-          "chain": "2000086_Skill_3",
-          "hit": 1,
-          "damageFactor": 70,
-          "damageType": "DT_NATURE_HIT",
-          "multiHit": true,
-          "maxHitCount": 5,
-          "isAdditive": false
-        },
-        {
           "id": "2000086_Skill_3_2",
           "chain": "2000086_Skill_3",
           "hit": 2,
@@ -136963,7 +137674,32 @@
           "isAdditive": false
         }
       ],
-      "clipsUnresolvedChains": ["2000086_Skill_3"]
+      "variants": [
+        {
+          "key": "base",
+          "trigger": "Skill3",
+          "clip": {
+            "name": "2000086_Skill_3",
+            "events": [
+              {
+                "id": "2000086_Skill_3_2",
+                "factor": 70,
+                "count": 5
+              },
+              {
+                "id": "2000086_Skill_3_2",
+                "factor": 70,
+                "count": 5
+              },
+              {
+                "id": "2000086_Skill_3_3",
+                "factor": 300,
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
     },
     "8604": {
       "id": "8604",

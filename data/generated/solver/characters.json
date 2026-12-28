@@ -54895,7 +54895,7 @@
       "factor": 3864
     },
     "rotation": {
-      "factorPerTurn": 1425,
+      "factorPerTurn": 2729,
       "cycle": 5,
       "uses": {
         "S1": 4,
@@ -54903,7 +54903,7 @@
         "S3": 1
       },
       "factors": {
-        "S1": 815,
+        "S1": 2445,
         "S2": 0,
         "S3": 3864
       }
@@ -79929,6 +79929,15 @@
     "recommendSetId": "3,2,7",
     "gift": "present_05",
     "teamPassives": [
+      {
+        "from": "skill",
+        "skill": "S2",
+        "effect": "dmg",
+        "ap": "rate",
+        "value": 50,
+        "to": "team",
+        "per": "target_debuffs"
+      },
       {
         "from": "transcend",
         "minStars": 4,

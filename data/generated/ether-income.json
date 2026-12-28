@@ -6,10 +6,13 @@
     "weekly.missions": 150,
     "daily.missionEvent": 20,
     "weekly.singularityMissions": 250,
+    "daily.myRoom": 10,
+    "daily.arena": 20,
     "monthly.jointMission": 880,
     "daily.freePack": 15,
     "weekly.freePack": 75,
     "monthly.freePack": 150,
+    "monthly.surveyHub": 500,
     "weekly.guildCheckin": {
       "cycleDays": 7,
       "ether": 150

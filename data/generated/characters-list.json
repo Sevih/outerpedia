@@ -2796,7 +2796,7 @@
         "debuff": ["BT_SEALED"]
       }
     },
-    "teamBonuses": ["CHD"]
+    "teamBonuses": []
   },
   "2000087": {
     "buff": ["BT_ADDITIVE_TURN", "BT_AP_CHARGE", "BT_COOL_CHARGE"],
@@ -3504,7 +3504,7 @@
         "debuff": ["BT_DOT_BLEED"]
       }
     },
-    "teamBonuses": ["EFF"]
+    "teamBonuses": []
   },
   "2000108": {
     "buff": [
@@ -3679,7 +3679,7 @@
         "debuff": []
       }
     },
-    "teamBonuses": []
+    "teamBonuses": ["SPD"]
   },
   "2000112": {
     "buff": [
