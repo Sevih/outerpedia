@@ -1,5 +1,5 @@
 /**
- * Rejoue une attaque contre Harshna (Dimensional Singularity) coup par coup,
+ * Rejoue une attaque contre un boss de Dimensional Singularity coup par coup,
  * pour les mesures où le boss change de rang PENDANT l'attaque : une ligne du
  * rapport, calculée à un seul rang, ne le rend pas.
  *
@@ -13,7 +13,9 @@ import growthData from '../../../../data/generated/damage/growth.json';
 import buffsData from '../../../../data/generated/damage/buffs.json';
 import targetsData from '../../../../data/generated/damage/targets.json';
 import equipmentData from '../../../../data/generated/damage/equipment.json';
+import type { EncountersFile } from '@contracts';
 import LZString from 'lz-string';
+import { loadDataJson } from '@/lib/data/disk';
 import { buildDamageReport, type DamageData } from '../inputs';
 import { resolveGearGroups, resolveTalismanMainBuff } from '../preset-gear';
 import { resolvePresetTarget } from '../preset-target';
@@ -27,18 +29,25 @@ const data = {
   equipment: equipmentData,
 } as unknown as DamageData;
 
-/**
- * Dégâts cumulés au-delà desquels Harshna passe au rang suivant, d'après
- * la barre du boss (« 372,539/400,000 » au rang C) :
- * E, E+, E++, D, D+, D++, C, C+, C++, B, B+, B++, A, A+.
- */
-const RANK_UP_AT = [
-  100_000, 150_000, 200_000, 250_000, 300_000, 350_000, 400_000, 450_000, 500_000, 550_000, 600_000,
-  650_000, 700_000,
-];
+/** Index du rang (`si` du scénario) du boss après `dealt` dégâts cumulés. */
+type RankAfter = (dealt: number) => number;
 
-/** Index du rang (`si` du scénario) après `dealt` dégâts cumulés. */
-export const harshnaRank = (dealt: number): number => RANK_UP_AT.filter((t) => dealt > t).length;
+/** Rangs de la rencontre visée (`ti`), chacun avec sa plage de dégâts cumulés. */
+function rankAfterOf(targetId: string | undefined): RankAfter {
+  const encounterId = targetId?.split(':')[0] ?? '';
+  const ranks = loadDataJson<EncountersFile>('generated/encounters.json')[encounterId]?.ranks;
+  if (!ranks?.length) throw new Error(`rencontre ${encounterId} sans rangs`);
+  const upAt = ranks.slice(0, -1).map((r) => {
+    const max = r.damage?.max;
+    if (max === undefined)
+      throw new Error(`rencontre ${encounterId}, rang ${r.name} sans plage de dégâts`);
+    return max;
+  });
+  return (dealt) => upAt.filter((max) => dealt > max).length;
+}
+
+const scenarioOf = (attack: SingularityAttack): CalculatorUrlState =>
+  JSON.parse(LZString.decompressFromEncodedURIComponent(attack.fixture.z) ?? 'null');
 
 export interface SingularityAttack {
   fixture: { z: string; codex: number; guild: number; quirks: Record<string, number> };
@@ -51,14 +60,11 @@ export interface SingularityAttack {
   clips?: (hits: { id: string; damage: number }[]) => number[][];
 }
 
-/** Les clips de l'attaque, le boss ayant la DEF du rang `rank`. */
-function clipsAt(attack: SingularityAttack, rank: number): number[][] {
+/** Les clips de l'attaque lancée au rang `launchRank`, le boss ayant la DEF du rang `rank`. */
+function clipsAt(attack: SingularityAttack, launchRank: number, rank: number): number[][] {
   const { fixture, slot, variant } = attack;
-  const st = JSON.parse(
-    LZString.decompressFromEncodedURIComponent(fixture.z) ?? 'null',
-  ) as CalculatorUrlState;
   const { attacker, target } = buildInputsFromZ(
-    { ...st, si: rank },
+    { ...scenarioOf(attack), si: rank },
     {
       codexLevel: fixture.codex,
       guildLevel: fixture.guild,
@@ -66,7 +72,7 @@ function clipsAt(attack: SingularityAttack, rank: number): number[][] {
       quirks: fixture.quirks,
       resolvePreset: (id, i) => {
         const now = resolvePresetTarget(id, i);
-        const launch = resolvePresetTarget(id, harshnaRank(attack.dealtBefore));
+        const launch = resolvePresetTarget(id, launchRank);
         return now && launch && { ...launch, stats: { ...launch.stats, def: now.stats.def } };
       },
       resolveGear: resolveGearGroups,
@@ -85,14 +91,23 @@ function clipsAt(attack: SingularityAttack, rank: number): number[][] {
 
 /** Dégâts de chaque coup, dans l'ordre. */
 export function playAcrossRanks(attack: SingularityAttack): number[] {
-  const byRank = Array.from({ length: RANK_UP_AT.length + 1 }, (_, r) => clipsAt(attack, r));
+  const rankAfter = rankAfterOf(scenarioOf(attack).ti);
+  const launchRank = rankAfter(attack.dealtBefore);
+  const cache = new Map<number, number[][]>();
+  /** Les clips au rang que donnent `dealt` dégâts, calculés une fois par rang. */
+  const clipsAfter = (dealt: number): number[][] => {
+    const rank = rankAfter(dealt);
+    const clips = cache.get(rank) ?? clipsAt(attack, launchRank, rank);
+    cache.set(rank, clips);
+    return clips;
+  };
   let dealt = attack.dealtBefore;
   const played: number[] = [];
-  byRank[0].forEach((clip, c) => {
-    const total = byRank[harshnaRank(dealt)][c].reduce((a, b) => a + b, 0);
+  clipsAfter(dealt).forEach((clip, c) => {
+    const total = clipsAfter(dealt)[c].reduce((a, b) => a + b, 0);
     let done = 0;
     clip.forEach((_, i) => {
-      const damage = i === clip.length - 1 ? total - done : byRank[harshnaRank(dealt)][c][i];
+      const damage = i === clip.length - 1 ? total - done : clipsAfter(dealt)[c][i];
       played.push(damage);
       done += damage;
       dealt += damage;
