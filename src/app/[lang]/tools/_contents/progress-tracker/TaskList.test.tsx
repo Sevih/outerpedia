@@ -1,9 +1,13 @@
 /**
+ * @vitest-environment happy-dom
+ *
  * Chaque case du suivi se nomme, celles de la boutique et de l'atelier comprises :
  * leur nom vient du catalogue d'objets, pas de `labels.tasks` (audit du 22/12, 17).
  */
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import type { TrackerLabels } from './contracts';
 import { TASK_DEFINITIONS, TASK_TYPES } from './tasks';
 import { TaskList } from './TaskList';
@@ -25,6 +29,8 @@ it.each(TASK_TYPES)('%s : aucune case sans nom', (type) => {
     shopKeys: {},
     categories: { task: 'Tâches', craft: 'Atelier', shop: 'Boutique' },
     duration: { day: '{n} j', hour: '{n} h', minute: '{n} min', second: '{n} s' },
+    stepAdd: '{name} : ajouter {n}',
+    stepRemove: '{name} : retirer {n}',
   } as unknown as TrackerLabels;
   const html = renderToStaticMarkup(
     <TaskList
@@ -42,6 +48,7 @@ it.each(TASK_TYPES)('%s : aucune case sans nom', (type) => {
         singularityExBuffs: {},
       }}
       onIncrement={noop}
+      onAdjust={noop}
       onToggle={noop}
       onSweepAll={noop}
       onToggleAllShop={noop}
@@ -52,4 +59,68 @@ it.each(TASK_TYPES)('%s : aucune case sans nom', (type) => {
   expect(boxes.length).toBeGreaterThan(3);
   expect(boxes.filter((b) => !/aria-label="[^"]+"/.test(b))).toEqual([]);
   if (type === 'daily') expect(html).toContain('aria-label="50 x Endurance"');
+});
+
+it('Token of Potential : −10 / +10 bornés, sans compter aussi comme un clic sur la ligne', () => {
+  const ID = 'craft-weekly-personal-gift';
+  const settings = createDefaultSettings();
+  const calls = { increment: vi.fn(), adjust: vi.fn(), toggle: vi.fn() };
+  const labels = {
+    tasks: {},
+    shopKeys: {},
+    categories: {},
+    duration: {},
+    stepAdd: '{name} : ajouter {n}',
+    stepRemove: '{name} : retirer {n}',
+  } as unknown as TrackerLabels;
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const show = (count: number) =>
+    act(() =>
+      root.render(
+        <TaskList
+          type="weekly"
+          view={{ ...EMPTY_PROGRESS, weekly: { [ID]: { count, lastUpdated: NOW } } }}
+          settings={settings}
+          now={NOW}
+          labels={labels}
+          assets={{ shopIcons: {}, items: {} } as never}
+          seasonWindows={{}}
+          bossTables={{
+            fixedGuides: {},
+            singularityGuides: {},
+            singularityBosses: {},
+            singularityExBuffs: {},
+          }}
+          onIncrement={calls.increment}
+          onAdjust={calls.adjust}
+          onToggle={calls.toggle}
+          onSweepAll={noop}
+          onToggleAllShop={noop}
+          onToggleAllCraft={noop}
+        />,
+      ),
+    );
+  const click = (verb: string) =>
+    act(() =>
+      host
+        .querySelector<HTMLElement>(`[aria-label="1 x Token of Potential : ${verb} 10"]`)!
+        .click(),
+    );
+
+  show(0);
+  click('retirer');
+  expect(calls.adjust).not.toHaveBeenCalled();
+  click('ajouter');
+  expect(calls.adjust).toHaveBeenLastCalledWith(ID, 'weekly', 10);
+  show(300);
+  click('retirer');
+  expect(calls.adjust).toHaveBeenLastCalledWith(ID, 'weekly', -10);
+  click('ajouter');
+  expect(calls.adjust).toHaveBeenCalledTimes(2);
+  expect(calls.increment).not.toHaveBeenCalled();
+  expect(calls.toggle).not.toHaveBeenCalled();
+  act(() => root.unmount());
+  host.remove();
 });

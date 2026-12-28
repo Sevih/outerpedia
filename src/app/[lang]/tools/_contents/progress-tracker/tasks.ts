@@ -59,6 +59,8 @@ export interface TaskDefinition {
   /** Nom EN de l'item acheté/fabriqué — résolu dans le catalogue serveur. */
   shopItemKey?: string;
   shopItemQuantity?: number;
+  /** Pas des boutons − / + à côté du compte, pour un grand nombre qui se fait en plusieurs fois. */
+  step?: number;
 }
 
 /** Entrée déclarée sans `id` (clé du record) ni `type` (record d'origine). */
@@ -509,7 +511,7 @@ export const WEEKLY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('we
     shopItemQuantity: 1,
   },
   // Matériau des Personal Gifts (`ItemCraftConsumeTemplet` 10, catégorie 606 :
-  // 300 par semaine). La case à cocher remplit les 300 d'un coup.
+  // 300 par semaine). Ligne : +1 ; case : tout ; boutons : ±10 (sevih, 28/12).
   'craft-weekly-personal-gift': {
     category: 'craft',
     permanent: true,
@@ -517,6 +519,7 @@ export const WEEKLY_TASK_DEFINITIONS: Record<string, TaskDefinition> = stamp('we
     shopCategory: 'progress.craft.kates-workshop',
     shopItemKey: 'Token of Potential',
     shopItemQuantity: 1,
+    step: 10,
   },
 });
 

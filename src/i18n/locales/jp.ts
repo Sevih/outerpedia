@@ -1612,6 +1612,8 @@ const jp: Record<TranslationKey, string> = {
   'progress.displayModeTabs': 'タブ',
   'progress.displayModeSinglePage': '1ページ',
   'progress.completeAll': '全て完了',
+  'progress.stepAdd': '{name}：{n}増やす',
+  'progress.stepRemove': '{name}：{n}減らす',
   'progress.sweepAll': 'まとめてスキップ',
   'progress.craftSettingsDesc': '追跡したい作成アイテムを有効または無効にします。',
   'progress.shopSettingsDesc': '追跡したいショップ購入を有効または無効にします。',

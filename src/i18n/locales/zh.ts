@@ -1559,6 +1559,8 @@ const zh: Record<TranslationKey, string> = {
   'progress.displayModeTabs': '标签页',
   'progress.displayModeSinglePage': '长页',
   'progress.completeAll': '全部完成',
+  'progress.stepAdd': '{name}：增加{n}',
+  'progress.stepRemove': '{name}：减少{n}',
   'progress.sweepAll': '批量扫荡副本',
   'progress.craftSettingsDesc': '启用或禁用您要跟踪制作的物品。',
   'progress.shopSettingsDesc': '启用或禁用您要跟踪购买的商店物品。',

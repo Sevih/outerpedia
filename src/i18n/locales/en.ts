@@ -1643,6 +1643,8 @@ const en = {
   'progress.displayModeTabs': 'Tabs',
   'progress.displayModeSinglePage': 'Single Page',
   'progress.completeAll': 'Complete All',
+  'progress.stepAdd': '{name}: add {n}',
+  'progress.stepRemove': '{name}: remove {n}',
   'progress.sweepAll': 'Challenge Content Sweep All',
   'progress.craftSettingsDesc': 'Enable or disable crafting items you want to track.',
   'progress.shopSettingsDesc': 'Enable or disable shop purchases you want to track.',

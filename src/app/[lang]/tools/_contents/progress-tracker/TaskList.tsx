@@ -123,6 +123,53 @@ function BossCard({ card, exBuff }: { card: TrackerBossCard; exBuff?: TrackerExB
   );
 }
 
+/**
+ * Compte entouré de ses boutons −/+ (`TaskDefinition.step`). Le bloc arrête le
+ * clic : à côté ou entre les boutons, la ligne ne compte pas +1. À la borne, le
+ * bouton reste atteignable au clavier (`aria-disabled`) et ne fait rien. Sur un
+ * petit écran, il passe sous le libellé.
+ */
+function StepCounter({
+  count,
+  max,
+  step,
+  name,
+  labels,
+  onAdjust,
+}: {
+  count: number;
+  max: number;
+  step: number;
+  name: string;
+  labels: TrackerLabels;
+  onAdjust: (delta: number) => void;
+}) {
+  const button = (delta: number, label: string, atBound: boolean) => (
+    <button
+      type="button"
+      aria-label={label.replace('{name}', name).replace('{n}', String(step))}
+      aria-disabled={atBound}
+      onClick={() => !atBound && onAdjust(delta)}
+      className={`border-line-subtle text-content-muted h-9 min-w-11 rounded-md border px-2 text-sm transition ${atBound ? 'cursor-default opacity-40' : 'hover:text-content-strong hover:bg-surface-overlay cursor-pointer'}`}
+    >
+      {delta < 0 ? '−' : '+'}
+      {step}
+    </button>
+  );
+  return (
+    <div
+      className="flex basis-full cursor-default items-center justify-end gap-2 sm:basis-auto"
+      onClick={(e) => e.stopPropagation()}
+    >
+      {button(-step, labels.stepRemove, count <= 0)}
+      <span className="text-content-muted min-w-14 text-center text-sm">
+        {count}/{max}
+      </span>
+      {button(step, labels.stepAdd, count >= max)}
+    </div>
+  );
+}
+
 function TaskItem({
   def,
   count,
@@ -134,6 +181,7 @@ function TaskItem({
   boss,
   onRowClick,
   onCheckboxChange,
+  onAdjust,
 }: {
   def: TaskDefinition;
   count: number;
@@ -147,11 +195,12 @@ function TaskItem({
   boss?: { card: TrackerBossCard; exBuff?: TrackerExBuff };
   onRowClick: () => void;
   onCheckboxChange: () => void;
+  onAdjust: (delta: number) => void;
 }) {
   const completed = count >= max;
   return (
     <div
-      className={`flex items-center gap-3 ${compact ? 'bg-surface-overlay/50 p-3' : 'bg-surface-raised p-4'} ${completed ? 'opacity-60' : ''} group hover:bg-surface-overlay/70 cursor-pointer rounded-lg transition select-none`}
+      className={`flex items-center gap-3 ${def.step ? 'flex-wrap sm:flex-nowrap' : ''} ${compact ? 'bg-surface-overlay/50 p-3' : 'bg-surface-raised p-4'} ${completed ? 'opacity-60' : ''} group hover:bg-surface-overlay/70 cursor-pointer rounded-lg transition select-none`}
       onClick={onRowClick}
     >
       <input
@@ -176,9 +225,20 @@ function TaskItem({
       </button>
       {boss && <BossCard card={boss.card} exBuff={boss.exBuff} />}
       {guide && <GuideLinkIcon guide={guide} labels={labels} />}
-      <span className="text-content-muted text-sm">
-        {count}/{max}
-      </span>
+      {def.step ? (
+        <StepCounter
+          count={count}
+          max={max}
+          step={def.step}
+          name={taskName(def, labels, assets)}
+          labels={labels}
+          onAdjust={onAdjust}
+        />
+      ) : (
+        <span className="text-content-muted text-sm">
+          {count}/{max}
+        </span>
+      )}
     </div>
   );
 }
@@ -269,6 +329,7 @@ export function TaskList({
   seasonWindows,
   bossTables,
   onIncrement,
+  onAdjust,
   onToggle,
   onSweepAll,
   onToggleAllShop,
@@ -283,6 +344,7 @@ export function TaskList({
   seasonWindows: SeasonWindows;
   bossTables: TrackerBossTables;
   onIncrement: (taskId: string, type: TaskType) => void;
+  onAdjust: (taskId: string, type: TaskType, delta: number) => void;
   onToggle: (taskId: string, type: TaskType) => void;
   onSweepAll: () => void;
   onToggleAllShop: () => void;
@@ -353,6 +415,7 @@ export function TaskList({
         )}
         onRowClick={() => onIncrement(id, type)}
         onCheckboxChange={() => onToggle(id, type)}
+        onAdjust={(delta) => onAdjust(id, type, delta)}
       />
     );
   };

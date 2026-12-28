@@ -129,6 +129,9 @@ export interface TrackerLabels {
   displayModeTabs: string;
   displayModeSinglePage: string;
   completeAll: string;
+  /** « {name} : ajouter {n} » / « … retirer {n} » : boutons ±10 d'une tâche. */
+  stepAdd: string;
+  stepRemove: string;
   sweepAll: string;
   craftSettingsDesc: string;
   shopSettingsDesc: string;

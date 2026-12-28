@@ -1661,6 +1661,8 @@ const es: Record<TranslationKey, string> = {
   'progress.displayModeTabs': 'Pestañas',
   'progress.displayModeSinglePage': 'Página Única',
   'progress.completeAll': 'Completar Todo',
+  'progress.stepAdd': '{name}: añadir {n}',
+  'progress.stepRemove': '{name}: quitar {n}',
   'progress.sweepAll': 'Barrido de Contenido de Desafío',
   'progress.craftSettingsDesc':
     'Activa o desactiva los elementos de elaboración que quieres rastrear.',

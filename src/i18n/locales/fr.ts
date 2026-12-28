@@ -1655,6 +1655,8 @@ const fr: Record<TranslationKey, string> = {
   'progress.displayModeTabs': 'Onglets',
   'progress.displayModeSinglePage': 'Page unique',
   'progress.completeAll': 'Tout terminer',
+  'progress.stepAdd': '{name} : ajouter {n}',
+  'progress.stepRemove': '{name} : retirer {n}',
   'progress.sweepAll': 'Challenge Content Sweep All',
   'progress.craftSettingsDesc':
     'Activez ou désactivez les objets de craft que vous souhaitez suivre.',

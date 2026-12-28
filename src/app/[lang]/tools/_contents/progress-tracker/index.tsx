@@ -147,6 +147,8 @@ export default async function ProgressTracker({ lang }: { lang: Lang }) {
     displayModeTabs: t('progress.displayModeTabs'),
     displayModeSinglePage: t('progress.displayModeSinglePage'),
     completeAll: t('progress.completeAll'),
+    stepAdd: t('progress.stepAdd'),
+    stepRemove: t('progress.stepRemove'),
     sweepAll: t('progress.sweepAll'),
     craftSettingsDesc: t('progress.craftSettingsDesc'),
     shopSettingsDesc: t('progress.shopSettingsDesc'),

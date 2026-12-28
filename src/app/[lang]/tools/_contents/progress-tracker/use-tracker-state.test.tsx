@@ -43,6 +43,22 @@ it('une coche posée juste après minuit UTC, avant le tic, survit au tic', () =
   expect(state.view.daily[id].count).toBeGreaterThan(0);
 });
 
+it('adjust : ±10 bornés entre 0 et le maximum', () => {
+  const id = 'craft-weekly-personal-gift';
+  // Des heures d'écart avec les autres tests : l'anti double-tap est par module.
+  let hour = 1;
+  const adjust = (delta: number) => {
+    vi.setSystemTime(new Date(Date.UTC(2026, 11, 23, hour++)));
+    act(() => state.adjust(id, 'weekly', delta));
+    return state.view.weekly[id].count;
+  };
+  expect(adjust(-10)).toBe(0);
+  expect(adjust(10)).toBe(10);
+  expect(adjust(285)).toBe(295);
+  expect(adjust(10)).toBe(300);
+  expect(adjust(-10)).toBe(290);
+});
+
 it('un import refusé à la confirmation ne remplace rien', () => {
   // Après la coche du test précédent : l'anti double-tap est par module.
   vi.setSystemTime(new Date('2026-12-23T12:00:00Z'));

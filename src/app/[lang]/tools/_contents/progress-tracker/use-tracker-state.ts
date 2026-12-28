@@ -8,7 +8,7 @@
  *     (normalisés) et `view` (progression réconciliée) ;
  *   - l'état d'interface : onglet de cycle, onglet de réglages, modales
  *     ouvertes, saisie d'import ;
- *   - les gestes : `increment`, `toggle`, `toggleEnabled`, `handleImport`.
+ *   - les gestes : `increment`, `adjust`, `toggle`, `toggleEnabled`, `handleImport`.
  * Le composant principal DESTRUCTURE le retour sous les MÊMES noms que les
  * anciens useState : le JSX n'a pas bougé.
  */
@@ -141,6 +141,14 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
       );
     });
 
+  /** Boutons ±10 : le compte bouge de `delta`, borné entre 0 et le maximum. */
+  const adjust = (taskId: string, type: TaskType, delta: number) =>
+    applyNow((view, now) => {
+      const task = view[type][taskId];
+      if (!task) return view;
+      return withTaskCount(view, type, taskId, task.count + delta, settings, now);
+    });
+
   const toggle = (taskId: string, type: TaskType) =>
     applyNow((view, now) => {
       const task = view[type][taskId];
@@ -213,6 +221,7 @@ export function useTrackerState(seasonWindows: SeasonWindows, importConfirm: str
     ready,
     applyNow,
     increment,
+    adjust,
     toggle,
     toggleEnabled,
     handleImport,

@@ -77,6 +77,7 @@ export function ProgressTrackerBrowser({
     ready,
     applyNow,
     increment,
+    adjust,
     toggle,
     toggleEnabled,
     handleImport,
@@ -112,6 +113,7 @@ export function ProgressTrackerBrowser({
       seasonWindows={seasonWindows}
       bossTables={bossTables}
       onIncrement={increment}
+      onAdjust={adjust}
       onToggle={toggle}
       onSweepAll={() => applyNow((v, t) => withSweepToggled(v, settings, t))}
       onToggleAllShop={() => applyNow((v, t) => withCategoryToggled(v, type, 'shop', settings, t))}

@@ -1595,6 +1595,8 @@ const kr: Record<TranslationKey, string> = {
   'progress.displayModeTabs': '탭',
   'progress.displayModeSinglePage': '한 페이지',
   'progress.completeAll': '모두 완료',
+  'progress.stepAdd': '{name}: {n} 추가',
+  'progress.stepRemove': '{name}: {n} 빼기',
   'progress.sweepAll': '도전 컨텐츠 일괄 소탕',
   'progress.craftSettingsDesc': '추적할 제작 아이템을 활성화하거나 비활성화합니다.',
   'progress.shopSettingsDesc': '추적할 상점 구매를 활성화하거나 비활성화합니다.',
