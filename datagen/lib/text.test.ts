@@ -27,6 +27,13 @@ describe('getLangTexts', () => {
     } satisfies LangDict);
   });
 
+  it('« 0 » = pas traduit, sauf si l’anglais le dit aussi ou manque', () => {
+    expect(getLangTexts({ ...row, French: '0' })).toMatchObject({ en: "Hello's", fr: '' });
+    expect(getLangTexts({ ...row, English: '0', French: '0' })).toMatchObject({ en: '0', fr: '0' });
+    expect(getLangTexts({ ...row, English: '', Spanish: '0' })).toMatchObject({ en: '', es: '0' });
+    expect(getLangTexts({ ...row, French: '10' })?.fr).toBe('10');
+  });
+
   it('renvoie null pour une ligne absente', () => {
     expect(getLangTexts(undefined)).toBeNull();
   });

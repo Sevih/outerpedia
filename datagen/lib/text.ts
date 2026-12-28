@@ -18,11 +18,19 @@ function clean(s: string | undefined): string {
   return (s ?? '').trim().replace(/[‘’]/g, "'");
 }
 
-/** Extrait toutes les langues du jeu d'une ligne (colonnes `English`/`Japanese`/…). `null` si ligne absente. */
+/**
+ * Extrait toutes les langues du jeu d'une ligne (colonnes `English`/`Japanese`/…). `null` si ligne absente.
+ *
+ * Le jeu écrit « 0 » dans une langue pas traduite (« Critical Strike Set » en
+ * français) : lu comme un texte absent, pour que le site se replie sur l'anglais.
+ * Un « 0 » que l'anglais dit aussi est un vrai texte ; sans anglais, on n'y touche pas.
+ */
 export function getLangTexts(row: Row | undefined): LangDict | null {
   if (!row) return null;
   const out = emptyDict();
   for (const lang of GAME_LANGS) out[lang] = clean(row[LANG_COLUMNS[lang]]);
+  if (out.en && out.en !== '0')
+    for (const lang of GAME_LANGS) if (out[lang] === '0') out[lang] = '';
   return out;
 }
 

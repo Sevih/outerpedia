@@ -448,7 +448,8 @@ function resolveVoiceActor(
   const pick = (l: GameLang): string => {
     const own = variant(l)[l];
     if (own) return own;
-    if (legacy[l] === '0') return '';
+    // « 0 » dans la table, rendu vide par `getLangTexts` quand l'anglais est rempli.
+    if (legacy.en && !legacy[l]) return '';
     return enDub[l] || legacy[l];
   };
   const va = Object.fromEntries(GAME_LANGS.map((l) => [l, cleanVoiceActor(pick(l))])) as LangDict;
