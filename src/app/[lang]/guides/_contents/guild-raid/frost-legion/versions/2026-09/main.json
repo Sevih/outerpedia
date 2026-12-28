@@ -671,12 +671,12 @@
       "notes": [
         {
           "p": {
-            "en": "Much safer at higher stages with more damage but only a 95% multiplier. Speed tuning is very important - try to follow the speeds as closely as possible.",
-            "jp": "高ステージでより安全でダメージも高いが、倍率は95%のみ。スピード調整が非常に重要 - できるだけ指定のスピードに近づけてください。",
-            "kr": "높은 스테이지에서 더 안전하고 피해도 높지만 배율은 95%뿐. 속도 튜닝이 매우 중요 - 가능한 한 지정된 속도에 맞추세요.",
-            "zh": "在高层更安全且伤害更高，但只有95%倍率。速度调整非常重要 - 尽量按照指定速度来。",
-            "fr": "Bien plus sûr aux stages élevés avec plus de dégâts mais seulement un multiplicateur de 95%. Le réglage de vitesse est très important — essayez de suivre les vitesses le plus précisément possible.",
-            "es": "Mucho más seguro en etapas más altas con más daño pero solo un multiplicador del 95%. El ajuste de velocidad es muy importante: intenta seguir las velocidades lo más fielmente posible."
+            "en": "Safe at higher stages, but only a 95% multiplier. Speed tuning is very important - try to follow the speeds as closely as possible.",
+            "jp": "高ステージでも安全だが、倍率は95%のみ。スピード調整が非常に重要 - できるだけ指定のスピードに近づけてください。",
+            "kr": "높은 스테이지에서도 안전하지만 배율은 95%뿐. 속도 튜닝이 매우 중요 - 가능한 한 지정된 속도에 맞추세요.",
+            "zh": "在高层也很安全，但只有95%倍率。速度调整非常重要 - 尽量按照指定速度来。",
+            "fr": "Sûr aux stages élevés, mais seulement un multiplicateur de 95%. Le réglage de vitesse est très important — essayez de suivre les vitesses le plus précisément possible.",
+            "es": "Seguro en etapas altas, pero solo con un multiplicador del 95%. El ajuste de velocidad es muy importante: intenta seguir las velocidades lo más fielmente posible."
           }
         },
         {
