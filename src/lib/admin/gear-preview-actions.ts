@@ -45,7 +45,7 @@ export async function previewGearReco(
   };
   if (!IS_DEV || !builds.length) return { builds: [], labels };
 
-  const resolved = resolveGearBuilds(builds, loadGearPresets(), l);
+  const resolved = resolveGearBuilds(builds, loadGearPresets(), l, t);
 
   // Boutiques extraites → libellés traduits, fusionnés au libellé curé (miroir
   // exact de la fiche perso).

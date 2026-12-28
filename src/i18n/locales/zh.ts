@@ -1321,6 +1321,12 @@ const zh: Record<TranslationKey, string> = {
   'page.character.gear.note': '备注',
   'page.character.gear.reactor_elem':
     '对应目标属性的一项：对火、水、地、光、暗属性目标造成的伤害提高，或来自该属性目标的伤害降低',
+  'page.character.gear.build.mix': '{set}混搭',
+  'page.character.gear.build.tag.pve': 'PvE',
+  'page.character.gear.build.tag.pvp': 'PvP',
+  'page.character.gear.build.tag.sub-dps': '副输出',
+  'page.character.gear.build.tag.tank': '坦克',
+  'page.character.gear.build.tag.immortality': '伪不死',
   'page.character.gear.weapon': '武器',
   'page.character.gear.amulet': '饰品',
   'page.character.gear.set': '套装',

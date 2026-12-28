@@ -7,6 +7,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { GearBuild } from '@contracts';
+import { makeT } from '@/i18n';
+import en from '@/i18n/locales/en';
 import { getEquipmentSets } from '@/lib/data/equipment-sets';
 import { setEffectText } from '@/lib/data/equipment';
 import {
@@ -16,6 +18,7 @@ import {
   resolveLootSet,
 } from '@/lib/data/gear-reco';
 
+const T = makeT(en);
 const SETS = getEquipmentSets();
 /** Texte d'un bonus au premier (`0`) ou au dernier (`-1`) palier. */
 const text = (id: string, piece: '2p' | '4p', at: 0 | -1): string | undefined => {
@@ -37,9 +40,10 @@ describe('gear-reco — palier des bonus de set', () => {
 
   it('reco : palier enchanté', () => {
     const [build] = resolveGearBuilds(
-      [{ name: 'test', sets: [{ pieces: [{ set: '1', count: 4 }] }] }],
+      [{ sets: [{ pieces: [{ set: '1', count: 4 }] }] }],
       loadGearPresets(),
       'en',
+      T,
     );
     const [attack] = build.setEffects;
     expect(attack.effect2).toBe(text('1', '2p', -1)); // Attack +35%
@@ -56,7 +60,7 @@ describe('gear-reco — mains curées EFF / RES', () => {
     const missing: string[] = [];
     let checked = 0;
     for (const [charId, builds] of Object.entries(loadGearReco())) {
-      for (const b of resolveGearBuilds(builds, presets, 'en')) {
+      for (const b of resolveGearBuilds(builds, presets, 'en', T)) {
         for (const item of [...b.weapons, ...b.amulets]) {
           if (item.unresolved) continue;
           const wanted = (item.mainStat ?? '').split('/').map((s) => s.trim());
@@ -77,9 +81,10 @@ describe('gear-reco — pièces Chaos', () => {
 
   it('Reactor : tuile du Legendary à lignes tirées, priorité telle que curée', () => {
     const [b] = resolveGearBuilds(
-      [{ name: 'DPS', reactor: 'ELEM DMG UP%>ATK%=CHD' } as GearBuild],
+      [{ reactor: 'ELEM DMG UP%>ATK%=CHD' } as GearBuild],
       presets,
       'en',
+      T,
     );
     expect(b.reactor?.prio).toBe('ELEM DMG UP%>ATK%=CHD');
     expect(b.reactor?.item).toMatchObject({
@@ -92,9 +97,10 @@ describe('gear-reco — pièces Chaos', () => {
 
   it('Module : Legendary de la classe des effets, effets dans l’ordre au rang max', () => {
     const [b] = resolveGearBuilds(
-      [{ name: 'DPS', module: ['UO_MODULE_MAGE_02', 'UO_MODULE_MAGE_01'] } as GearBuild],
+      [{ module: ['UO_MODULE_MAGE_02', 'UO_MODULE_MAGE_01'] } as GearBuild],
       presets,
       'fr',
+      T,
     );
     expect(b.module?.item).toMatchObject({
       slug: 'chaos-module-mage-legendary',
@@ -111,22 +117,23 @@ describe('gear-reco — pièces Chaos', () => {
   });
 
   it('effet inconnu : signalé, sans faire tomber le build', () => {
-    const [b] = resolveGearBuilds([{ name: 'X', module: ['UO_NOPE'] } as GearBuild], presets, 'en');
+    const [b] = resolveGearBuilds([{ module: ['UO_NOPE'] } as GearBuild], presets, 'en', T);
     expect(b.module?.item).toBeUndefined();
     expect(b.module?.effects).toEqual([{ effect: 'UO_NOPE', desc: 'UO_NOPE', unresolved: true }]);
   });
 
   it('Reactor : chaîne relue normalisée (espaces autour de > et =)', () => {
     const [b] = resolveGearBuilds(
-      [{ name: 'DPS', reactor: ' ATK%  > CHD = DMG UP% ' } as GearBuild],
+      [{ reactor: ' ATK%  > CHD = DMG UP% ' } as GearBuild],
       presets,
       'en',
+      T,
     );
     expect(b.reactor?.prio).toBe('ATK%>CHD=DMG UP%');
   });
 
   it('build sans pièces Chaos : ni reactor ni module', () => {
-    const [b] = resolveGearBuilds([{ name: 'X' } as GearBuild], presets, 'en');
+    const [b] = resolveGearBuilds([{}], presets, 'en', T);
     expect(b.reactor).toBeUndefined();
     expect(b.module).toBeUndefined();
   });

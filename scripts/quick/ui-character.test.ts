@@ -231,7 +231,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
 
   /** Gear reco : un build tel que le disque l'écrit, les listes et les presets du serveur. */
   interface GearBuild {
-    name: string;
+    tags?: string[];
     weapons?: { id: string; mainStat?: string }[];
     amulets?: { id: string; mainStat?: string }[];
     talismans?: string[];
@@ -266,8 +266,20 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       piece('10011', 'Undertaker’s Charm', { mode: 'AP' }),
     ],
     sets: [
-      { id: '12', label: 'Critical Strike Set', pieceIcons: ['H', 'A', 'G', 'S'], has2P: true },
-      { id: '13', label: 'Speed Set', pieceIcons: ['H', 'A', 'G', 'S'], has2P: true },
+      {
+        id: '12',
+        label: 'Critical Strike Set',
+        short: 'Critical Strike',
+        pieceIcons: ['H', 'A', 'G', 'S'],
+        has2P: true,
+      },
+      {
+        id: '13',
+        label: 'Speed Set',
+        short: 'Speed',
+        pieceIcons: ['H', 'A', 'G', 'S'],
+        has2P: true,
+      },
     ],
   };
   const GEAR_PRESETS = {
@@ -282,7 +294,6 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
   const gearDisk = (): Record<string, GearBuild[]> => ({
     [AER]: [
       {
-        name: 'Speed',
         weapons: [{ id: '4', mainStat: 'ATK%' }],
         amulets: [{ id: '1010', mainStat: 'PEN%' }],
         talismans: ['$ru'],
@@ -290,7 +301,6 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         substats: '$dps',
       },
       {
-        name: 'High Crit',
         weapons: [{ id: '4', mainStat: 'ATK%' }],
         talismans: ['$ru'],
         sets: [{ preset: 'chd4' }],
@@ -578,6 +588,13 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
           presets: GEAR_PRESETS,
           options: GEAR_OPTIONS,
           langs: { default: 'en', main: ['en', 'fr', 'es'], extra: ['jp', 'kr', 'zh'] },
+          names: {
+            tags: [
+              { id: 'dps', label: 'DPS' },
+              { id: 'pvp', label: 'PvP' },
+            ],
+            mix: '{set} mix',
+          },
           statIcons: {},
           chaos: {
             reactor: ['ELEM DMG UP%', 'ATK%', 'CHD'],
@@ -597,7 +614,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         const { builds, lang } = body as { builds: GearBuild[]; lang: string };
         return answer({
           builds: builds.map((b) => ({
-            name: b.name,
+            name: '',
             weapons: (b.weapons ?? []).map((p) => ({
               id: p.id,
               name: GEAR_OPTIONS.weapons.find((o) => o.id === p.id)?.label ?? p.id,
@@ -843,7 +860,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       /** La carte du build montré. */
       card: () => all('#g-list [data-k]')[0],
       /** Le nom du build montré, et sa note dans une langue. */
-      buildName: () => all('#g-list [data-t="name"]')[0] as unknown as HTMLInputElement,
+      buildName: () => all('#g-list .g-name')[0].textContent,
+      /** Pose ou retire une mention du build montré. */
+      mention: (id: string) => all(`#g-list [data-act="tag"][data-tag="${id}"]`)[0].click(),
       note: (lang = 'en') =>
         all(`#g-list textarea[data-lang="${lang}"]`)[0] as unknown as HTMLTextAreaElement,
       gearCount: () => el('g-count').textContent,
@@ -3792,9 +3811,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.gearCount()).toBe('aucune modification');
     expect(page.builds()).toEqual([
       ['Speed', 'true', ''],
-      ['High Crit', 'false', ''],
+      ['Critical Strike', 'false', ''],
     ]);
-    expect(page.buildName().value).toBe('Speed');
+    expect(page.buildName()).toBe('Speed');
     expect(page.all('#g-pv-lang button').map((b) => b.textContent)).toEqual([
       'en',
       'fr',
@@ -3827,9 +3846,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.window.location.hash).toBe(`#character/${AER}/gear`);
     expect(page.builds().map((b) => b.slice(0, 2))).toEqual([
       ['Speed', 'false'],
-      ['High Crit', 'true'],
+      ['Critical Strike', 'true'],
     ]);
-    expect(page.buildName().value).toBe('High Crit');
+    expect(page.buildName()).toBe('Critical Strike');
     expect(page.el('g-modal').hidden).toBe(false);
     expect(page.el('g-modal-title').textContent).toBe('Choisir les armes');
     // Les armes de la classe du perso de la fiche (striker), celle du build cochée.
@@ -3882,7 +3901,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     const page = await geared();
     const tab = (i: number) => page.all('#g-tabs [role="tab"]')[i];
     tab(1).click();
-    expect(page.buildName().value).toBe('High Crit');
+    expect(page.buildName()).toBe('Critical Strike');
     expect(page.el('g-list').getAttribute('role')).toBe('tabpanel');
     expect(page.el('g-list').getAttribute('aria-labelledby')).toBe(tab(1).id);
     // → depuis le dernier revient au premier ; changer d'onglet ne redemande pas l'aperçu.
@@ -3894,12 +3913,12 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     page.el('g-add').click();
     expect(page.builds()).toEqual([
       ['Speed', 'false', ''],
-      ['High Crit', 'false', ''],
+      ['Critical Strike', 'false', ''],
       ['Build 3', 'true', 'dot ko'],
     ]);
     expect(page.gearCount()).toContain('1 changement');
-    expect(page.gearCount()).toContain('nom vide');
-    page.type(page.buildName(), 'PvP');
+    expect(page.gearCount()).toContain('sans nom');
+    page.mention('pvp');
     expect(page.builds()[2]).toEqual(['PvP', 'true', 'dot edit']);
     expect(page.gearCount()).toBe('1 changement');
     // Le sous-onglet de la fiche porte le point ; sa savebar ne compte pas les builds.
@@ -3939,7 +3958,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.gearPreviews()).toHaveLength(3);
     expect(page.gearPreviews()[2]).toMatchObject({
       lang: 'fr',
-      builds: [{ name: 'Speed' }, { name: 'High Crit', note: { en: 'Crit, then speed.' } }],
+      builds: [{}, { note: { en: 'Crit, then speed.' } }],
     });
     expect(page.gearCount()).toBe('1 changement');
   });
@@ -3998,9 +4017,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
 
   it('Gear reco : « Enregistrer » de SA barre poste les builds, à part ; celle de la fiche ne les envoie pas', async () => {
     const page = await geared();
-    page.type(page.buildName(), 'Speed 2');
+    page.mention('pvp');
     expect(page.gearCount()).toBe('1 changement');
-    expect(page.builds()[0]).toEqual(['Speed 2', 'true', 'dot edit']);
+    expect(page.builds()[0]).toEqual(['Speed (PvP)', 'true', 'dot edit']);
     // La savebar de la fiche ne compte pas les builds : son bouton reste éteint.
     expect(page.count()).toBe('aucune modification');
     expect(page.el('c-save').disabled).toBe(true);
@@ -4024,14 +4043,14 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     await page.gearSave();
     const [speed, crit] = gearDisk()[AER];
     expect(page.gearPosted()).toEqual([
-      { id: AER, builds: [{ ...speed, name: 'Speed 2' }, crit], was: gearDisk()[AER] },
+      { id: AER, builds: [{ tags: ['pvp'], ...speed }, crit], was: gearDisk()[AER] },
     ]);
     // Écrit : le disque est relu, le build montré reste le même.
     expect(page.gearStates()).toHaveLength(2);
     expect(page.gearCount()).toBe('aucune modification');
     expect(page.builds()).toEqual([
-      ['Speed 2', 'true', ''],
-      ['High Crit', 'false', ''],
+      ['Speed (PvP)', 'true', ''],
+      ['Critical Strike', 'false', ''],
     ]);
     expect(page.subs()[5][3]).toBe('');
     expect(page.posted()).toHaveLength(1);
@@ -4067,7 +4086,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.card().textContent).toContain('ligne inconnue « SPD »');
     // Des blancs autour des séparateurs : l'ordre s'écrit sans eux (R-062).
     page.type(reactor(), ' ELEM DMG UP% > CHD ');
-    // « High Crit » porte une note sur le disque : son module s'écrit AVANT elle.
+    // « Critical Strike » porte une note sur le disque : son module s'écrit AVANT elle.
     page.all('#g-tabs [role="tab"]')[1].click();
     mod('UO_MODULE_ATTACKER_01').click();
 
@@ -4155,7 +4174,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         provider: 'deepl',
       }),
     });
-    // « High Crit » traduit partout sur le disque, contre l'ancien anglais.
+    // « Critical Strike » traduit partout sur le disque, contre l'ancien anglais.
     page.disk.gear[AER][1].note = {
       en: 'Crit first.',
       fr: 'Le crit d’abord.',
@@ -4207,7 +4226,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     const page = await geared(undefined, {
       gearSaved: () => ({ ok: false, log: ['refusé'], written: false, stale: true, issues: [] }),
     });
-    page.type(page.buildName(), 'Speed 2');
+    page.mention('pvp');
     await page.gearSave();
     expect(page.gearCount()).toBe('1 changement');
     expect(page.all('#g-bar .stale-note')).toHaveLength(1);
@@ -4226,15 +4245,15 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         issues: [{ build: 1, slot: 'note', message: 'tag inconnu {B/nope}' }],
       }),
     });
-    page.type(page.buildName(), 'Speed 2');
+    page.mention('pvp');
     await page.gearSave();
     expect(page.gearPosted()).toHaveLength(1);
     expect(page.gearStates()).toHaveLength(1);
     expect(page.el('journal').dataset.state).toBe('ko');
     // Le build 2 porte l'erreur : son onglet en rouge, la savebar la compte.
     expect(page.builds()).toEqual([
-      ['Speed 2', 'true', 'dot edit'],
-      ['High Crit', 'false', 'dot ko'],
+      ['Speed (PvP)', 'true', 'dot edit'],
+      ['Critical Strike', 'false', 'dot ko'],
     ]);
     expect(page.gearCount()).toContain('1 erreur');
     page.all('#g-tabs [role="tab"]')[1].click();
@@ -4247,10 +4266,12 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     await page.gearSave();
     expect(page.gearPosted()).toHaveLength(1);
     expect(page.el('log').textContent).toContain('Rien n’est envoyé tant qu’il reste des erreurs');
-    expect(page.el('log').textContent).toContain('build 2 « High Crit » · Note : tag inconnu');
+    expect(page.el('log').textContent).toContain(
+      'build 2 « Critical Strike » · Note : tag inconnu',
+    );
     // Le build retouché ne porte plus l'erreur du dernier enregistrement.
     page.type(page.note(), 'Crit.');
-    expect(page.builds()[1]).toEqual(['High Crit', 'true', 'dot edit']);
+    expect(page.builds()[1]).toEqual(['Critical Strike', 'true', 'dot edit']);
   });
 
   it('`dirty` et `canLeave` communs : des builds en attente retiennent l’onglet et le changement de perso', async () => {
@@ -4264,7 +4285,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     const hero = (id: string) => page.all('#hp-results .hp-tile').find((t) => t.dataset.id === id)!;
     expect(unload()).toBe(false);
 
-    page.type(page.buildName(), 'Speed 2');
+    page.mention('pvp');
     expect(unload()).toBe(true);
     page.confirm.mockReturnValueOnce(false);
     leave();
@@ -4317,7 +4338,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.gearStates()).toHaveLength(3);
     expect(page.builds()).toEqual([
       ['Speed', 'true', ''],
-      ['High Crit', 'false', ''],
+      ['Critical Strike', 'false', ''],
     ]);
   });
 });

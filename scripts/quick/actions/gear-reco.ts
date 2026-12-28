@@ -13,12 +13,14 @@ import {
   type GearFamily,
 } from '@/lib/data/equipment';
 import { loadGearPresets, loadGearReco } from '@/lib/data/gear-reco';
+import { RECO_WORDS } from '@/lib/data/reco-api';
+import { buildName } from '@/lib/gear-build-name';
 import { DEFAULT_LANG, LANGS, type Lang } from '@/lib/i18n/config';
 import { TAG_REGEX, checkText } from '@/lib/parse-text';
 import { normalizeReactor, REACTOR_LINES, STAT_ICON } from '@/lib/stats';
 import { getChaosModuleFile } from '@/lib/data/equipment-chaos';
 import type { GearBuild, GearPresets } from '@contracts';
-import { validateGearBuilds } from '@datagen/curated/gear-reco';
+import { BUILD_TAGS, validateGearBuilds } from '@datagen/curated/gear-reco';
 import { NOTE_LANGS, type Outcome, type Report, journal, sameJson } from './common';
 import { commitPaths } from './git';
 
@@ -29,7 +31,7 @@ export const GEAR_RECO_PATH = 'data/curated/gear-reco.json';
 
 /** Où une erreur se montre dans un build. */
 export type GearSlot =
-  | 'name'
+  | 'tags'
   | 'weapons'
   | 'amulets'
   | 'talismans'
@@ -40,7 +42,7 @@ export type GearSlot =
   | 'note';
 
 const GEAR_SLOT_LABELS: Record<GearSlot, string> = {
-  name: 'nom',
+  tags: 'nom',
   weapons: 'armes',
   amulets: 'amulettes',
   talismans: 'talismans',
@@ -211,12 +213,21 @@ export function gearRecoState(id?: string) {
       weapons: pieces(options.weapons, getWeaponFamilies()),
       amulets: pieces(options.amulets, getAmuletFamilies()),
       talismans: pieces(options.talismans, getTalismanFamilies()),
-      sets: slim(options.sets).map((o) => ({ ...o, ...sets.get(o.id) })),
+      sets: slim(options.sets).map((o) => ({
+        ...o,
+        ...sets.get(o.id),
+        short: RECO_WORDS.set(o.id),
+      })),
     },
     langs: {
       default: DEFAULT_LANG,
       main: NOTE_LANGS,
       extra: LANGS.filter((l) => !NOTE_LANGS.includes(l)),
+    },
+    // Les mots du nom calculé (`ui/build-name.mjs`), en anglais.
+    names: {
+      tags: BUILD_TAGS.map((id) => ({ id, label: RECO_WORDS.tag(id) })),
+      mix: RECO_WORDS.mix('{set}'),
     },
     statIcons: STAT_ICON,
     // Les pièces Chaos : les jetons du Réacteur, et les effets de Module (la
@@ -231,6 +242,16 @@ export function gearRecoState(id?: string) {
     ...(disk ? { id, disk, builds: disk.map((b) => expandBuild(b, presets)) } : {}),
   };
 }
+
+/** Le nom anglais d'un build brut, celui de `/api/reco`. */
+export function gearBuildName(b: GearBuild, presets: GearPresets): string {
+  const combos = (b.sets ?? []).map(
+    (c) => c.pieces ?? (c.preset ? (presets.sets[c.preset] ?? []) : []),
+  );
+  return buildName(combos, b.tags ?? [], RECO_WORDS);
+}
+
+const NO_NAME = 'sans nom : pas de set commun, ajouter une mention';
 
 export const tagsOf = (text: string): string[] => (text.match(TAG_REGEX) ?? []).sort();
 
@@ -262,6 +283,7 @@ export function checkGearBuilds(
 ): GearIssue[] {
   const issues: GearIssue[] = [];
   const { presets } = catalog;
+  const names = builds.map((b) => gearBuildName(b, presets));
 
   builds.forEach((b, build) => {
     const add = (slot: GearSlot, message: string, index?: number): void =>
@@ -270,8 +292,12 @@ export function checkGearBuilds(
       for (const c of checkText(text)) if (!c.ok) add(slot, `${where}${c.tag} — ${c.reason}`);
     };
 
-    if (!b.name.trim()) add('name', 'nom vide');
-    tags('name', b.name);
+    // Le nom vient des sets et des mentions ; il est la clé du build dans
+    // `/api/reco`, donc unique chez un perso.
+    const name = names[build];
+    if (!name) add('tags', NO_NAME);
+    else if (names.indexOf(name) < build)
+      add('tags', `même nom que le build ${names.indexOf(name) + 1} : ajouter une mention`);
 
     for (const slot of ['weapons', 'amulets'] as const)
       (b[slot] ?? []).forEach((p, i) => {
@@ -402,14 +428,14 @@ export async function saveGearReco(
   if (!char) return { ok: false, log: [`Perso inconnu : ${id}`], issues: [], written: false };
   const name = characterDisplayName(char);
 
+  // Les noms ne se calculent que sur une forme juste.
+  let labels: string[] = [];
   const refuse = (issues: GearIssue[]) => ({
     ok: false,
     log: issues.map((i) => {
-      const b = i.build === null ? undefined : builds[i.build];
+      const label = i.build === null ? '' : labels[i.build];
       const where = [
-        i.build === null
-          ? name
-          : `build ${i.build + 1}${typeof b?.name === 'string' && b.name ? ` « ${b.name} »` : ''}`,
+        i.build === null ? name : `build ${i.build + 1}${label ? ` « ${label} »` : ''}`,
         ...(i.slot
           ? [`${GEAR_SLOT_LABELS[i.slot]}${i.index === undefined ? '' : ` ${i.index + 1}`}`]
           : []),
@@ -433,7 +459,9 @@ export async function saveGearReco(
   // La FORME d'abord : le contrôle des références parcourt les builds.
   const shape = validateGearBuilds(id, builds);
   if (shape.length) return refuse(shape.map(locateGearError));
-  const issues = checkGearBuilds(builds, gearCatalog(), char.class);
+  const catalog = gearCatalog();
+  labels = builds.map((b) => gearBuildName(b, catalog.presets));
+  const issues = checkGearBuilds(builds, catalog, char.class);
   if (issues.length) return refuse(issues);
 
   const j = journal(report);

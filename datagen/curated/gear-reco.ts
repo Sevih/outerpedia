@@ -31,10 +31,31 @@ export interface SetCombo {
   pieces?: SetComboPiece[];
 }
 
-/** Un build recommandé pour un personnage. */
+/**
+ * Ce que les sets d'un build ne disent pas : contenu visé, rôle. Liste FERMÉE,
+ * pour que deux builds semblables se disent pareil, et dans l'ordre d'écriture ; chaque valeur a son libellé
+ * traduit (`BUILD_TAG_KEY`, src/lib/data/gear-build-words.ts).
+ */
+export const BUILD_TAGS = [
+  'dps',
+  'sub-dps',
+  'support',
+  'tank',
+  'pve',
+  'pvp',
+  'guild-raid',
+  'singularity',
+  'immortality',
+] as const;
+export type BuildTag = (typeof BUILD_TAGS)[number];
+
+/**
+ * Un build recommandé pour un personnage. Son NOM n'est pas écrit : il se
+ * calcule depuis `sets` et `tags` (`buildName`, src/lib/gear-build-name.ts).
+ */
 export interface GearBuild {
-  /** Libellé du build (« Speed », « PvP »…), affiché tel quel. */
-  name: string;
+  /** Mentions ajoutées au nom, dans l'ordre (« Speed (Support / PvP) »). */
+  tags?: BuildTag[];
   weapons?: GearPick[];
   amulets?: GearPick[];
   /** Ids de talismans, ou référence de preset (`$CPdps`). */
@@ -92,7 +113,7 @@ const setComboSchema: Schema = {
 export const gearBuildSchema: Schema = {
   kind: 'object',
   fields: {
-    name: { kind: 'string' },
+    tags: { kind: 'array', of: { kind: 'string', enum: BUILD_TAGS }, optional: true },
     weapons: { kind: 'array', of: gearPickSchema, optional: true },
     amulets: { kind: 'array', of: gearPickSchema, optional: true },
     talismans: { kind: 'array', of: { kind: 'string' }, optional: true },

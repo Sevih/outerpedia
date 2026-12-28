@@ -23,10 +23,10 @@ import {
 const presets = presetsData as unknown as GearPresets;
 const reco = recoData as unknown as Record<string, GearBuild[]>;
 
-/** Les builds, nommés pour le message d'échec (`<id perso> › <build>`). */
+/** Les builds, nommés pour le message d'échec (`<id perso> › build <rang>`). */
 const builds = Object.entries(reco)
   .filter(([id]) => !id.startsWith('_'))
-  .flatMap(([id, list]) => list.map((b) => ({ at: `${id} › ${b.name}`, build: b })));
+  .flatMap(([id, list]) => list.map((b, i) => ({ at: `${id} › build ${i + 1}`, build: b })));
 
 /** Les slugs qui partagent une même clé, groupés (`[]` = aucun doublon). */
 function duplicates<T>(record: Record<string, T>, key: (v: T) => string): string[][] {
@@ -83,15 +83,20 @@ describe('gear-presets.json — forme, références, doublons', () => {
 describe('GearBuild — Réacteur et Module Chaos (champs optionnels)', () => {
   it('acceptent un ordre de lignes et une liste d’effets', () => {
     const b: GearBuild = {
-      name: 'Chaos',
+      tags: ['pve'],
       reactor: 'ELEM DMG UP%>ATK%=CHD',
       module: ['UO_MODULE_ATTACKER_02', 'UO_MODULE_ATTACKER_01'],
     };
-    expect(validateGearBuilds('x', [b, { name: 'Sans' }])).toEqual([]);
+    expect(validateGearBuilds('x', [b, {}])).toEqual([]);
+  });
+
+  it('une mention hors de la liste est refusée', () => {
+    const bad = [{ tags: ['pve', 'PvE'] }];
+    expect(validateGearBuilds('x', bad as unknown as GearBuild[])).toHaveLength(1);
   });
 
   it('refusent une autre forme', () => {
-    const bad = [{ name: 'Chaos', reactor: ['ATK%'], module: 'UO_MODULE_ATTACKER_01' }];
+    const bad = [{ reactor: ['ATK%'], module: 'UO_MODULE_ATTACKER_01' }];
     expect(validateGearBuilds('x', bad as unknown as GearBuild[])).toHaveLength(2);
   });
 });

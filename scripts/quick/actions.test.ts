@@ -277,6 +277,7 @@ import {
   saveEventList,
   saveChangelogList,
   saveCharacterSheet,
+  gearBuildName,
   saveGearReco,
   saveGeneralGuide,
   saveGuide,
@@ -713,7 +714,7 @@ describe('characterCoverage — le récap de la curation, stores factices', () =
           '3': { rank: 'B', prosCons: { cons: [{ en: 'slow' }] } },
         } as Record<string, CharacterCurated>;
       },
-      gearReco: () => ({ '1': [{ name: 'Speed' }], '2': [] }) as Record<string, GearBuild[]>,
+      gearReco: () => ({ '1': [{ tags: ['dps'] }], '2': [] }) as Record<string, GearBuild[]>,
       shortNames: () => ({ '3': { en: 'Car' }, '2': { en: ' ' } }),
       // Anna : posée à la main (et reprise par le généré). Carla : dérivée seulement.
       releases: () => ({ '1': '2023-04-19' }),
@@ -2438,7 +2439,6 @@ const CATALOG: GearCatalog = {
 };
 
 const BUILD: GearBuild = {
-  name: 'Speed',
   weapons: [{ id: 'w1', mainStat: 'ATK%' }],
   amulets: [{ id: 'a1', mainStat: 'PEN%/CHD' }],
   talismans: ['$duo'],
@@ -2457,7 +2457,7 @@ const BUILD: GearBuild = {
 
 describe('checkGearBuilds — références', () => {
   it('laisse passer un build dont tout existe, presets et pièces', () => {
-    expect(checkGearBuilds([BUILD, { name: 'Nu' }], CATALOG)).toEqual([]);
+    expect(checkGearBuilds([BUILD, { tags: ['dps'] }], CATALOG)).toEqual([]);
   });
 
   it('situe chaque référence fautive : build, slot, rang', () => {
@@ -2465,7 +2465,6 @@ describe('checkGearBuilds — références', () => {
       [
         BUILD,
         {
-          name: ' ',
           weapons: [{ id: 'w1' }, { id: '' }, { id: 'ghost' }],
           talismans: ['t1', '', '$nope'],
           sets: [{ preset: 'nope' }, { pieces: [] }, { pieces: [{ set: '', count: 2 }] }],
@@ -2476,7 +2475,7 @@ describe('checkGearBuilds — références', () => {
     );
 
     expect(issues.map(({ build, slot, index }) => [build, slot, index])).toEqual([
-      [1, 'name', undefined],
+      [1, 'tags', undefined],
       [1, 'weapons', 1],
       [1, 'weapons', 2],
       [1, 'talismans', 1],
@@ -2499,7 +2498,7 @@ describe('checkGearBuilds — références', () => {
     const issues = checkGearBuilds(
       [
         {
-          name: 'Chaos',
+          tags: ['pve'],
           reactor: 'ATK%>SPD>>ATK%',
           module: [
             'UO_MODULE_PRIEST_01',
@@ -2509,7 +2508,7 @@ describe('checkGearBuilds — références', () => {
             'UO_MODULE_ATTACKER_01',
           ],
         },
-        { name: 'Preset', reactor: '$dps' },
+        { tags: ['pvp'], reactor: '$dps' },
       ],
       CATALOG,
       'striker',
@@ -2638,8 +2637,8 @@ describe('recos du fichier — lues, jamais écrites', () => {
       );
       if (disk.substats?.startsWith('$')) expect(back.substats).toBe(disk.substats);
       // …et le reste intact.
-      expect([back.name, back.weapons, back.amulets, back.note]).toEqual([
-        disk.name,
+      expect([back.tags, back.weapons, back.amulets, back.note]).toEqual([
+        disk.tags,
         disk.weapons,
         disk.amulets,
         disk.note,
@@ -2735,20 +2734,20 @@ describe('recos du fichier — lues, jamais écrites', () => {
 
 describe('previewGearBuilds — les refus de l’aperçu', () => {
   it('une forme fausse est RENDUE, jamais levée : la route en fait un 400', async () => {
-    for (const bad of [undefined, null, 'x', {}, [{}], [null], [{ name: 'x', weapons: 'y' }]]) {
+    for (const bad of [undefined, null, 'x', {}, [null], [{ weapons: 'y' }]]) {
       const out = await previewGearBuilds(bad, 'en');
       expect(out, JSON.stringify(bad)).toEqual({ error: expect.any(String) });
     }
-    expect(await previewGearBuilds([{ weapons: [] }], 'en')).toEqual({
+    expect(await previewGearBuilds([{ tags: 'pve' }], 'en')).toEqual({
       error: expect.stringMatching(/^build 1 · nom : /),
     });
-    expect(await previewGearBuilds([{ name: 'x' }, { name: 'y', sets: 3 }], 'en')).toEqual({
+    expect(await previewGearBuilds([{}, { sets: 3 }], 'en')).toEqual({
       error: expect.stringMatching(/^build 2 · sets : /),
     });
   });
 
   it('coupé par la garde IS_DEV (forcée fausse ici) : une erreur, pas zéro build en silence', async () => {
-    expect(await previewGearBuilds([{ name: 'x' }], 'en')).toEqual({
+    expect(await previewGearBuilds([{}], 'en')).toEqual({
       error: expect.stringContaining('IS_DEV'),
     });
   });
@@ -3374,7 +3373,7 @@ describe('composeSetCombos — le mix du picker de sets', () => {
       expect(combos.map(key), slug).toEqual([key(pieces)]);
       // Le store le range sous un preset de même contenu (pas forcément ce slug :
       // deux presets peuvent se valoir).
-      const back = collapseBuild({ name: slug, sets: [{ pieces: combos[0] }] }, presets);
+      const back = collapseBuild({ sets: [{ pieces: combos[0] }] }, presets);
       expect(key(presets.sets[back.sets?.[0].preset ?? ''] ?? []), slug).toBe(key(pieces));
     }
   });
@@ -3385,7 +3384,7 @@ describe('saveGearReco — écritures injectées', () => {
   const who = characterRoster().roster[0];
   // Un build valide tiré des listes réelles, pas d'un build du fichier.
   const valid: GearBuild = {
-    name: 'Test',
+    tags: ['pve'],
     weapons: [{ id: state.options.weapons[0].id }],
     talismans: [`$${Object.keys(state.presets.talismans)[0]}`],
     sets: [{ preset: Object.keys(state.presets.sets)[0] }],
@@ -3426,7 +3425,7 @@ describe('saveGearReco — écritures injectées', () => {
   });
 
   it('le disque a changé depuis le chargement : rien n’est écrit ; déjà à jour, ça passe', async () => {
-    const other = { ...valid, name: 'Ailleurs' };
+    const other = { ...valid, tags: ['dps'] } satisfies GearBuild;
     const { calls, fake } = deps({ disk: { [who.id]: [other] } });
     const out = await saveGearReco(who.id, [valid], fake, undefined, []);
     expect(out).toMatchObject({ ok: false, stale: true, written: false, issues: [] });
@@ -3448,15 +3447,17 @@ describe('saveGearReco — écritures injectées', () => {
     expect(out.issues).toEqual([
       { build: 0, slot: 'weapons', index: 0, message: 'attendu string, reçu number' },
     ]);
-    expect(out.log).toEqual(['REFUSÉ — build 1 « Test » · armes 1 : attendu string, reçu number']);
+    expect(out.log).toEqual([
+      `REFUSÉ — build 1 « ${gearBuildName(valid, loadGearPresets())} » · armes 1 : attendu string, reçu number`,
+    ]);
   });
 
   it('forme invalide : refusée avant le store', async () => {
     const { calls, fake } = deps();
-    const out = await saveGearReco(who.id, [{ name: 3 } as unknown as GearBuild], fake);
+    const out = await saveGearReco(who.id, [{ tags: 3 } as unknown as GearBuild], fake);
 
     expect(out.ok).toBe(false);
-    expect(out.issues).toMatchObject([{ build: 0, slot: 'name' }]);
+    expect(out.issues).toMatchObject([{ build: 0, slot: 'tags' }]);
     expect(calls).toEqual({ upsert: [], git: [] });
   });
 
@@ -3464,14 +3465,14 @@ describe('saveGearReco — écritures injectées', () => {
     const { calls, fake } = deps();
     const out = await saveGearReco(
       who.id,
-      [valid, { ...valid, name: 'PvP', note: { en: 'Use {I-T/No Such Charm}.' } }],
+      [valid, { ...valid, tags: ['pvp'], note: { en: 'Use {I-T/No Such Charm}.' } }],
       fake,
     );
 
     expect(out.ok).toBe(false);
     expect(calls).toEqual({ upsert: [], git: [] });
     expect(out.issues).toMatchObject([{ build: 1, slot: 'note' }]);
-    expect(out.log[0]).toContain('build 2 « PvP » · note');
+    expect(out.log[0]).toMatch(/^REFUSÉ — build 2 « .+ \(PvP\) » · note/);
     expect(out.log[0]).toContain('{I-T/No Such Charm}');
   });
 

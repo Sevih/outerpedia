@@ -10,7 +10,7 @@
  * Écritures réelles dans un tmp via `sandbox()` (cf. `store-fixture`).
  */
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import type { GearBuild } from '@contracts';
+import type { BuildTag, GearBuild } from '@contracts';
 import { sandbox } from './store-fixture';
 
 const box = sandbox('gear-reco-');
@@ -33,34 +33,34 @@ afterAll(() => box.dispose());
 
 describe('upsertGearReco — merge par perso', () => {
   it('crée le fichier et écrit le build', async () => {
-    expect(await upsertGearReco('stella', [{ name: 'PvE' }])).toEqual([]);
-    expect(box.read<Reco>(FILE).stella).toEqual([{ name: 'PvE' }]);
+    expect(await upsertGearReco('stella', [{ tags: ['pve'] }])).toEqual([]);
+    expect(box.read<Reco>(FILE).stella).toEqual([{ tags: ['pve'] }]);
   });
 
   it('PRÉSERVE les builds des autres persos', async () => {
-    await box.put(FILE, { tamamo: [{ name: 'PvP', substats: 'SPD' }] });
-    await upsertGearReco('stella', [{ name: 'PvE' }]);
+    await box.put(FILE, { tamamo: [{ tags: ['pvp'], substats: 'SPD' }] });
+    await upsertGearReco('stella', [{ tags: ['pve'] }]);
 
     const all = box.read<Reco>(FILE);
-    expect(all.tamamo).toEqual([{ name: 'PvP', substats: 'SPD' }]);
+    expect(all.tamamo).toEqual([{ tags: ['pvp'], substats: 'SPD' }]);
     expect(Object.keys(all).sort()).toEqual(['stella', 'tamamo']);
   });
 
   it('REMPLACE la liste du perso édité (l’UI envoie l’état complet)', async () => {
-    await box.put(FILE, { stella: [{ name: 'Vieux' }, { name: 'Encore un' }] });
-    await upsertGearReco('stella', [{ name: 'Seul' }]);
-    expect(box.read<Reco>(FILE).stella).toEqual([{ name: 'Seul' }]);
+    await box.put(FILE, { stella: [{ substats: 'Vieux' }, { substats: 'Encore un' }] });
+    await upsertGearReco('stella', [{ substats: 'Seul' }]);
+    expect(box.read<Reco>(FILE).stella).toEqual([{ substats: 'Seul' }]);
   });
 
   it('supprime la clé sur une liste vide, et garde les voisines', async () => {
-    await box.put(FILE, { stella: [{ name: 'PvE' }], tamamo: [{ name: 'PvP' }] });
+    await box.put(FILE, { stella: [{ tags: ['pve'] }], tamamo: [{ tags: ['pvp'] }] });
     expect(await upsertGearReco('stella', [])).toEqual([]);
-    expect(box.read<Reco>(FILE)).toEqual({ tamamo: [{ name: 'PvP' }] });
+    expect(box.read<Reco>(FILE)).toEqual({ tamamo: [{ tags: ['pvp'] }] });
   });
 
   it('trie les ids numériquement (diff git stable)', async () => {
-    await box.put(FILE, { c10: [{ name: 'A' }], c9: [{ name: 'B' }] });
-    await upsertGearReco('c2', [{ name: 'C' }]);
+    await box.put(FILE, { c10: [{ substats: 'A' }], c9: [{ substats: 'B' }] });
+    await upsertGearReco('c2', [{ substats: 'C' }]);
     expect(Object.keys(box.read<Reco>(FILE))).toEqual(['c2', 'c9', 'c10']);
   });
 });
@@ -69,7 +69,7 @@ describe('upsertGearReco — recompression vers les presets', () => {
   it('recompresse des talismans dépliés vers `$preset`', async () => {
     await box.put(PRESETS, presets);
     // Ordre inversé exprès : le match est indépendant de l'ordre de saisie.
-    await upsertGearReco('stella', [{ name: 'PvE', talismans: ['tl_pen', 'tl_crit'] }]);
+    await upsertGearReco('stella', [{ tags: ['pve'], talismans: ['tl_pen', 'tl_crit'] }]);
     expect(box.read<Reco>(FILE).stella[0].talismans).toEqual(['$CPdps']);
   });
 
@@ -77,7 +77,7 @@ describe('upsertGearReco — recompression vers les presets', () => {
     await box.put(PRESETS, presets);
     await upsertGearReco('stella', [
       {
-        name: 'PvE',
+        tags: ['pve'],
         sets: [{ pieces: [{ set: 'set_atk', count: 4 }] }],
         substats: 'ATK>CHC=CHD>SPD',
       },
@@ -90,7 +90,9 @@ describe('upsertGearReco — recompression vers les presets', () => {
 
   it('laisse INTACT ce qui ne correspond à aucun preset', async () => {
     await box.put(PRESETS, presets);
-    await upsertGearReco('stella', [{ name: 'PvE', talismans: ['tl_autre'], substats: 'SPD>HP' }]);
+    await upsertGearReco('stella', [
+      { tags: ['pve'], talismans: ['tl_autre'], substats: 'SPD>HP' },
+    ]);
 
     const build = box.read<Reco>(FILE).stella[0];
     expect(build.talismans).toEqual(['tl_autre']);
@@ -99,7 +101,7 @@ describe('upsertGearReco — recompression vers les presets', () => {
 
   it('ne double pas le `$` sur une référence déjà compressée', async () => {
     await box.put(PRESETS, presets);
-    await upsertGearReco('stella', [{ name: 'PvE', talismans: ['$CPdps'], substats: '$dps' }]);
+    await upsertGearReco('stella', [{ tags: ['pve'], talismans: ['$CPdps'], substats: '$dps' }]);
 
     const build = box.read<Reco>(FILE).stella[0];
     expect(build.talismans).toEqual(['$CPdps']);
@@ -107,17 +109,17 @@ describe('upsertGearReco — recompression vers les presets', () => {
   });
 
   it('fonctionne sans fichier de presets (rien à recompresser)', async () => {
-    await upsertGearReco('stella', [{ name: 'PvE', talismans: ['tl_crit', 'tl_pen'] }]);
+    await upsertGearReco('stella', [{ tags: ['pve'], talismans: ['tl_crit', 'tl_pen'] }]);
     expect(box.read<Reco>(FILE).stella[0].talismans).toEqual(['tl_crit', 'tl_pen']);
   });
 });
 
 describe('upsertGearReco — validation', () => {
   it('n’écrit RIEN quand un build est invalide', async () => {
-    await box.put(FILE, { stella: [{ name: 'À garder' }] });
+    await box.put(FILE, { stella: [{ substats: 'À garder' }] });
     const before = box.raw(FILE);
-    // `name` est obligatoire.
-    const errors = await upsertGearReco('tamamo', [{} as GearBuild]);
+    // Une mention hors de la liste.
+    const errors = await upsertGearReco('tamamo', [{ tags: ['nope'] } as unknown as GearBuild]);
 
     expect(errors.length).toBeGreaterThan(0);
     expect(box.raw(FILE)).toBe(before);
@@ -125,7 +127,7 @@ describe('upsertGearReco — validation', () => {
 
   it('refuse un combo de sets à moins de 2 pièces (min du schéma)', async () => {
     const errors = await upsertGearReco('stella', [
-      { name: 'PvE', sets: [{ pieces: [{ set: 'set_atk', count: 1 }] }] },
+      { tags: ['pve'], sets: [{ pieces: [{ set: 'set_atk', count: 1 }] }] },
     ]);
     expect(errors.length).toBeGreaterThan(0);
     expect(box.exists(FILE)).toBe(false);
@@ -133,15 +135,15 @@ describe('upsertGearReco — validation', () => {
 
   it('NOMME le perso et l’index du build fautif', async () => {
     const errors = await upsertGearReco('stella', [
-      { name: 'PvE' },
-      { name: 42 as unknown as string },
+      { tags: ['pve'] },
+      { tags: 42 as unknown as BuildTag[] },
     ]);
     expect(errors.join()).toMatch(/gearReco\[stella\]/);
     expect(errors.join()).toMatch(/1/);
   });
 
   it('ne laisse aucun temporaire derrière lui', async () => {
-    await upsertGearReco('stella', [{ name: 'PvE' }]);
+    await upsertGearReco('stella', [{ tags: ['pve'] }]);
     expect(box.leftovers()).toEqual([]);
   });
 });

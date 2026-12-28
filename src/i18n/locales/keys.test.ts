@@ -110,6 +110,8 @@ describe('locales — contrat des clés', () => {
  *   - TO_TRANSLATE : restes relevés par l'audit docs/audit-langues-liens.md.
  */
 const IDENTICAL_OK: Record<string, string> = {
+  'page.character.gear.build.tag.pve': 'jp,kr,zh',
+  'page.character.gear.build.tag.pvp': 'jp,kr,zh',
   'page.equipment.title_suffix': 'jp,kr,zh',
   'tools.damage-calculator.target.lv_prefix': 'jp,kr,zh',
   'tools.damage-calculator.stat.HP': 'jp,kr',

@@ -145,9 +145,20 @@
   border-color: var(--danger);
 }
 #c-gear .g-name {
-  width: 24ch;
-  height: 30px;
   font-weight: 600;
+}
+#c-gear .g-name.refused {
+  color: var(--danger);
+}
+#c-gear .g-tags {
+  padding: 14px 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#c-gear .g-tags [aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 #c-gear .g-tools {
   display: flex;

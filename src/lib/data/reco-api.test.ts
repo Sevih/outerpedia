@@ -3,10 +3,12 @@ import type { GearBuild } from '@contracts';
 import {
   getRecoStatPriorities,
   RECO_REACTOR_TOKENS,
+  RECO_WORDS,
   toStructuredBuilds,
 } from '@/lib/data/reco-api';
 import { REACTOR_LINES } from '@/lib/stats';
-import { loadGearReco } from '@/lib/data/gear-reco';
+import { loadGearPresets, loadGearReco } from '@/lib/data/gear-reco';
+import { buildName } from '@/lib/gear-build-name';
 import { GET } from '@/app/api/reco/[id]/route';
 import charactersData from '@data/generated/characters.json';
 import weaponsData from '@data/generated/equipment/weapon.json';
@@ -63,11 +65,12 @@ describe('getRecoStatPriorities — forme du contrat', () => {
     expect(reco).not.toBeNull();
     expect(reco!.id).toBe('2000006');
     const curated = loadGearReco()['2000006'];
-    expect(Object.keys(reco!.builds).sort()).toEqual(curated.map((b) => b.name).sort());
+    // Même ordre que le curé : l'app prend le premier build par défaut.
+    const emitted = Object.entries(reco!.builds);
+    expect(emitted).toHaveLength(curated.length);
 
-    for (const src of curated) {
-      const build = reco!.builds[src.name];
-      expect(build, src.name).toBeDefined();
+    for (const [n, src] of curated.entries()) {
+      const [name, build] = emitted[n];
 
       // Weapon/Amulet : OR-list d'alternatives, une par entrée curée, chacune
       // avec sa OR-list de mains (« PEN%/CHD » → deux clés moteur).
@@ -75,13 +78,13 @@ describe('getRecoStatPriorities — forme du contrat', () => {
         [build.Weapon ?? [], src.weapons ?? []],
         [build.Amulet ?? [], src.amulets ?? []],
       ] as const) {
-        expect(out, src.name).toHaveLength(list.length);
+        expect(out, name).toHaveLength(list.length);
         out.forEach((piece, i) => {
-          expect(piece.name, src.name).toBeTruthy();
-          expect(typeof piece.itemId, `${src.name} : ${piece.name}`).toBe('number');
+          expect(piece.name, name).toBeTruthy();
+          expect(typeof piece.itemId, `${name} : ${piece.name}`).toBe('number');
           const curatedMain = list[i].mainStat;
           if (curatedMain)
-            expect(piece.mainStat, `${src.name} : ${piece.name}`).toHaveLength(
+            expect(piece.mainStat, `${name} : ${piece.name}`).toHaveLength(
               curatedMain.split('/').length,
             );
         });
@@ -99,7 +102,7 @@ describe('getRecoStatPriorities — forme du contrat', () => {
       }
 
       // Set : OR-list de combos, chaque combo étant une ET-list de conditions.
-      expect(build.Set?.length, src.name).toBeGreaterThan(0);
+      expect(build.Set?.length, name).toBeGreaterThan(0);
       for (const combo of build.Set ?? [])
         for (const cond of combo) {
           expect(cond.name).toBeTruthy();
@@ -108,7 +111,7 @@ describe('getRecoStatPriorities — forme du contrat', () => {
         }
 
       // SubstatPrio : tiers ORDONNÉS (preset résolu), non vides.
-      expect(build.SubstatPrio?.length, src.name).toBeGreaterThan(0);
+      expect(build.SubstatPrio?.length, name).toBeGreaterThan(0);
       for (const tier of build.SubstatPrio ?? []) expect(tier.length).toBeGreaterThan(0);
     }
   });
@@ -160,16 +163,15 @@ describe('itemId — palier canonique', () => {
     // sont le cas suivant).
     let checked = 0;
     for (const [charId, builds] of Object.entries(loadGearReco())) {
-      for (const build of builds) {
-        const emitted = getRecoStatPriorities(charId)!.builds[build.name].Weapon ?? [];
+      for (const [n, build] of builds.entries()) {
+        const [name, api] = Object.entries(getRecoStatPriorities(charId)!.builds)[n];
+        const emitted = api.Weapon ?? [];
         (build.weapons ?? []).forEach((w, i) => {
           const family = WEAPON_FAMILIES.find((f) => f.ids.includes(w.id));
           if (!family || family.classLimits.length > 1 || family.topId === w.id) return;
           checked++;
-          expect(emitted[i]?.itemId, `${charId}/${build.name} : ${w.id}`).toBe(
-            Number(family.topId),
-          );
-          expect(emitted[i]?.effectIcon, `${charId}/${build.name} : ${w.id}`).toBeTruthy();
+          expect(emitted[i]?.itemId, `${charId}/${name} : ${w.id}`).toBe(Number(family.topId));
+          expect(emitted[i]?.effectIcon, `${charId}/${name} : ${w.id}`).toBeTruthy();
         });
       }
     }
@@ -182,15 +184,14 @@ describe('itemId — palier canonique', () => {
     const variants = ['781', '782', '783', '784', '785'];
     const seen = new Set<number>();
     for (const [charId, builds] of Object.entries(loadGearReco())) {
-      for (const build of builds) {
+      for (const [n, build] of builds.entries()) {
+        const [name, api] = Object.entries(getRecoStatPriorities(charId)!.builds)[n];
         for (const w of build.weapons ?? []) {
           if (!variants.includes(w.id)) continue;
-          const out = getRecoStatPriorities(charId)!.builds[build.name].Weapon!.find(
-            (x) => x.itemId === Number(w.id),
-          );
-          expect(out, `${charId}/${build.name} : variante ${w.id} rabattue`).toBeDefined();
+          const piece = api.Weapon!.find((x) => x.itemId === Number(w.id));
+          expect(piece, `${charId}/${name} : variante ${w.id} rabattue`).toBeDefined();
           // Le nom est suffixé par classe, sinon les 5 sont indistinguables.
-          expect(out!.name).toMatch(/^Briareos's Recklessness \[/);
+          expect(piece!.name).toMatch(/^Briareos's Recklessness \[/);
           seen.add(Number(w.id));
         }
       }
@@ -299,15 +300,40 @@ describe('invariants sur les 90 personnages curés', () => {
   });
 });
 
+describe('nom des builds — la clé de `builds`', () => {
+  const presets = { talismans: {}, sets: {}, substats: {} };
+
+  it('données réelles : chaque build a un nom à lui, sans suffixe de secours', () => {
+    const presets = loadGearPresets();
+    const bad: string[] = [];
+    for (const [charId, builds] of Object.entries(loadGearReco())) {
+      const names = builds.map((b) =>
+        buildName(
+          (b.sets ?? []).map((c) => c.pieces ?? presets.sets[c.preset!]),
+          b.tags ?? [],
+          RECO_WORDS,
+        ),
+      );
+      if (names.some((n) => !n) || new Set(names).size < names.length)
+        bad.push(`${charId} : ${names.join(', ')}`);
+      expect(Object.keys(getRecoStatPriorities(charId)!.builds)).toEqual(names);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('deux builds au même nom, ou sans nom : aucun ne disparaît', () => {
+    const speed: GearBuild = { sets: [{ pieces: [{ set: '13', count: 4 }] }] };
+    const out = toStructuredBuilds([speed, speed, {}, { ...speed, tags: ['pvp'] }], presets);
+    expect(Object.keys(out)).toEqual(['Speed', 'Speed 2', 'Build', 'Speed (PvP)']);
+  });
+});
+
 describe('pièces Chaos — Reactor et Module (ajouts au contrat)', () => {
   const presets = { talismans: {}, sets: {}, substats: {} };
 
   it('Reactor : tiers ordonnés en clés moteur, ligne élémentaire marquée', () => {
     const [build] = Object.values(
-      toStructuredBuilds(
-        [{ name: 'DPS', reactor: 'ELEM DMG UP%>ATK%=CHD>EFF%' } as GearBuild],
-        presets,
-      ),
+      toStructuredBuilds([{ reactor: 'ELEM DMG UP%>ATK%=CHD>EFF%' } as GearBuild], presets),
     );
     expect(build.Reactor).toEqual([
       [{ stat: 'dmgUp', element: true }],
@@ -322,10 +348,7 @@ describe('pièces Chaos — Reactor et Module (ajouts au contrat)', () => {
   it('chaque jeton de REACTOR_LINES se traduit en une clé du vocabulaire moteur', () => {
     expect([...RECO_REACTOR_TOKENS].sort()).toEqual(REACTOR_LINES.map((l) => l.key).sort());
     const [build] = Object.values(
-      toStructuredBuilds(
-        [{ name: 'All', reactor: RECO_REACTOR_TOKENS.join('>') } as GearBuild],
-        presets,
-      ),
+      toStructuredBuilds([{ reactor: RECO_REACTOR_TOKENS.join('>') } as GearBuild], presets),
     );
     for (const [line] of build.Reactor!) expect(ENGINE_STATS.has(line.stat), line.stat).toBe(true);
     // Les lignes élémentaires sont exactement celles que `REACTOR_LINES` dit telles.
@@ -340,7 +363,6 @@ describe('pièces Chaos — Reactor et Module (ajouts au contrat)', () => {
       toStructuredBuilds(
         [
           {
-            name: 'DPS',
             module: ['UO_MODULE_ATTACKER_02', 'UO_MODULE_ATTACKER_01', 'UO_NOPE'],
           } as GearBuild,
         ],
@@ -355,7 +377,7 @@ describe('pièces Chaos — Reactor et Module (ajouts au contrat)', () => {
   });
 
   it('sans reactor ni module, les champs sont absents (contrat inchangé pour les builds existants)', () => {
-    const [build] = Object.values(toStructuredBuilds([{ name: 'X' } as GearBuild], presets));
+    const [build] = Object.values(toStructuredBuilds([{}], presets));
     expect('Reactor' in build).toBe(false);
     expect('Module' in build).toBe(false);
   });

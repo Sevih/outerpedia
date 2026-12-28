@@ -559,7 +559,7 @@ export default async function CharacterDetail({
       ),
     });
   }
-  const gearBuilds = getCharacterGearReco(char.id, lang);
+  const gearBuilds = getCharacterGearReco(char.id, lang, t);
   if (gearBuilds) {
     // Verdict flat / % des substats ATK / DEF / HP : base du perso aux paliers
     // 100 / 105 / 110 / 120 (même formule que la table Stats) + ticks 6★.

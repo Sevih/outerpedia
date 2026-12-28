@@ -12,8 +12,9 @@
  * coordonnées figées.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { loadGearReco } from '@/lib/data/gear-reco';
+import { loadGearPresets, loadGearReco } from '@/lib/data/gear-reco';
 import { gearRecoState, previewGearBuilds } from './actions';
+import { gearBuildName } from './actions/gear-reco';
 import { previewHtml } from './ui/gear-view.mjs';
 
 vi.mock('@/lib/admin/guard', () => ({ IS_DEV: true }));
@@ -30,7 +31,9 @@ describe('previewGearBuilds — l’aperçu, résolu par le site', () => {
   it('les builds d’un perso : un build résolu chacun, les libellés dans la langue', async () => {
     expect(id).toBeTruthy();
     const [en, fr] = [await ok(builds, 'en'), await ok(builds, 'fr')];
-    expect(en.builds.map((b) => b.name)).toEqual(builds?.map((b) => b.name));
+    expect(en.builds.map((b) => b.name)).toEqual(
+      builds?.map((b) => gearBuildName(b, loadGearPresets())),
+    );
     expect(fr.builds).toHaveLength(builds?.length ?? 0);
     expect(Object.values(en.labels).every(Boolean)).toBe(true);
     expect(fr.labels).not.toEqual(en.labels);
@@ -46,7 +49,7 @@ describe('previewGearBuilds — l’aperçu, résolu par le site', () => {
   });
 
   it('une balise que le site ne résout pas sort en segment `unknown`', async () => {
-    const out = await ok([{ name: 'x', note: { en: 'a {B/nope} b\\nc {E/fire}' } }], 'en');
+    const out = await ok([{ note: { en: 'a {B/nope} b\\nc {E/fire}' } }], 'en');
     expect(out.builds[0].noteSegments).toEqual([
       { t: 'text', s: 'a ' },
       { t: 'unknown', s: '{B/nope}' },
@@ -61,7 +64,6 @@ describe('previewGearBuilds — l’aperçu, résolu par le site', () => {
     const out = await ok(
       [
         {
-          name: '',
           weapons: [{ id: 'nope', mainStat: 'ATK%' }],
           talismans: ['$nope'],
           sets: [{ preset: 'nope' }, { pieces: [{ set: 'nope', count: 4 }] }],

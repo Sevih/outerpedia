@@ -1399,6 +1399,12 @@ const fr: Record<TranslationKey, string> = {
   'page.character.gear.note': 'Notes',
   'page.character.gear.reactor_elem':
     "La ligne de l'élément de la cible : augmentation ou réduction des dégâts contre les cibles de type Feu, Eau, Terre, Lumière ou Ténèbres",
+  'page.character.gear.build.mix': 'Mix {set}',
+  'page.character.gear.build.tag.pve': 'PvE',
+  'page.character.gear.build.tag.pvp': 'PvP',
+  'page.character.gear.build.tag.sub-dps': 'Sub-DPS',
+  'page.character.gear.build.tag.tank': 'Tank',
+  'page.character.gear.build.tag.immortality': 'Pseudo-immortalité',
   'page.character.gear.weapon': 'Arme',
   'page.character.gear.amulet': 'Accessoire',
   'page.character.gear.set': "Set d'armure",

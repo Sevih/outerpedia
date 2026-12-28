@@ -1395,6 +1395,12 @@ const en = {
   'page.character.gear.note': 'Notes',
   'page.character.gear.reactor_elem':
     "The line of the target's element: Damage Increase or Reduction Against Fire, Water, Earth, Light or Dark Targets",
+  'page.character.gear.build.mix': '{set} mix',
+  'page.character.gear.build.tag.pve': 'PvE',
+  'page.character.gear.build.tag.pvp': 'PvP',
+  'page.character.gear.build.tag.sub-dps': 'Sub-DPS',
+  'page.character.gear.build.tag.tank': 'Tank',
+  'page.character.gear.build.tag.immortality': 'Pseudo-immortality',
   'page.character.gear.weapon': 'Weapon',
   'page.character.gear.amulet': 'Accessory',
   'page.character.gear.set': 'Armor Set',

@@ -7,6 +7,7 @@
 import { loadCuratedJson } from '@/lib/data/disk';
 import type { GearBuild, GearPresets, LangDict, Option, SetComboPiece } from '@contracts';
 import type { Lang } from '@/lib/i18n/config';
+import type { TFunction } from '@/i18n';
 import { lRec } from '@/lib/i18n/localize';
 import { normalizeReactor, statOptionView } from '@/lib/stats';
 import { PIECE_ORDER } from '@/lib/data/gear-order';
@@ -28,6 +29,8 @@ import {
   type ResolvedSource,
 } from '@/lib/data/equipment';
 import { getChaosModules, getChaosReactors, moduleEffects } from '@/lib/data/equipment-chaos';
+import { buildNameWords } from '@/lib/data/gear-build-words';
+import { buildName } from '@/lib/gear-build-name';
 import { img } from '@/lib/images';
 import weaponsData from '@data/generated/equipment/weapon.json';
 import accessoryData from '@data/generated/equipment/accessory.json';
@@ -160,6 +163,7 @@ export interface ResolvedModuleReco {
 }
 
 export interface ResolvedBuild {
+  /** Nom calculé depuis les sets et les mentions (`buildName`). */
   name: string;
   weapons: ResolvedGearItem[];
   amulets: ResolvedGearItem[];
@@ -404,10 +408,14 @@ function resolveModule(effects: string[], lang: Lang): ResolvedModuleReco | unde
 }
 
 /** Builds d'un perso, presets résolus et équipements matérialisés. */
-export function getCharacterGearReco(charId: string, lang: Lang): ResolvedBuild[] | null {
+export function getCharacterGearReco(
+  charId: string,
+  lang: Lang,
+  t: TFunction,
+): ResolvedBuild[] | null {
   const builds = loadGearReco()[charId];
   if (!builds?.length) return null;
-  return resolveGearBuilds(builds, loadGearPresets(), lang);
+  return resolveGearBuilds(builds, loadGearPresets(), lang, t);
 }
 
 /**
@@ -419,7 +427,9 @@ export function resolveGearBuilds(
   builds: GearBuild[],
   presets: GearPresets,
   lang: Lang,
+  t: TFunction,
 ): ResolvedBuild[] {
+  const words = buildNameWords(lang, t);
   const setViews = new Map(getSetViews(lang).map((v) => [v.id, v]));
 
   return builds.map((b): ResolvedBuild => {
@@ -457,7 +467,7 @@ export function resolveGearBuilds(
       }
 
     return {
-      name: b.name,
+      name: buildName(combos, b.tags ?? [], words),
       weapons: (b.weapons ?? []).map((w) =>
         resolveItem('weapons', WEAPONS, w.id, lang, w.mainStat),
       ),

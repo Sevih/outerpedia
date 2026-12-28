@@ -41,6 +41,7 @@ export type {
 export type { EffectCurated } from '../curated/effects';
 export type { TagDef, TagGlossary, TagGroup, TagKind } from '../curated/tags';
 export type {
+  BuildTag,
   GearBuild,
   GearPick,
   GearPresets,

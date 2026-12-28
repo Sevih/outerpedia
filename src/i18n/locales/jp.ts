@@ -1362,6 +1362,12 @@ const jp: Record<TranslationKey, string> = {
   'page.character.gear.note': 'メモ',
   'page.character.gear.reactor_elem':
     '対象の属性に対応するライン：火・水・地・光・闇属性の対象へのダメージUP、または対象からの被ダメージDOWN',
+  'page.character.gear.build.mix': '{set}ミックス',
+  'page.character.gear.build.tag.pve': 'PvE',
+  'page.character.gear.build.tag.pvp': 'PvP',
+  'page.character.gear.build.tag.sub-dps': 'サブDPS',
+  'page.character.gear.build.tag.tank': 'タンク',
+  'page.character.gear.build.tag.immortality': '疑似不死',
   'page.character.gear.weapon': '武器',
   'page.character.gear.amulet': 'アクセサリー',
   'page.character.gear.set': 'セット装備',

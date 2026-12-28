@@ -34,7 +34,11 @@ import type { GearBuild, GearPresets, LangDict, SetComboPiece } from '@contracts
 import { loadGearPresets, loadGearReco } from '@/lib/data/gear-reco';
 import { withClassSuffix } from '@/lib/data/equipment';
 import { getChaosModuleFile } from '@/lib/data/equipment-chaos';
+import { buildNameWords } from '@/lib/data/gear-build-words';
+import { buildName } from '@/lib/gear-build-name';
 import { normalizeReactor } from '@/lib/stats';
+import { makeT } from '@/i18n';
+import en from '@/i18n/locales/en';
 import weaponsData from '@data/generated/equipment/weapon.json';
 import accessoryData from '@data/generated/equipment/accessory.json';
 import talismanData from '@data/generated/equipment/talisman.json';
@@ -307,6 +311,21 @@ function setName(setId: string): string {
   return raw ? raw.replace(/\s+set$/i, '') : setId;
 }
 
+/** Les noms de builds partent en anglais, comme ceux des pièces. */
+export const RECO_WORDS = buildNameWords('en', makeT(en));
+
+/**
+ * Le nom d'un build est sa CLÉ : deux builds au même nom, et le second
+ * effacerait le premier. quick refuse d'en enregistrer ; s'il en passe un, il
+ * sort suffixé (« Speed 2 »), comme un build que rien ne nomme (« Build »).
+ */
+function freeName(builds: Record<string, unknown>, name: string): string {
+  const base = name || 'Build';
+  let out = base;
+  for (let n = 2; Object.hasOwn(builds, out); n++) out = `${base} ${n}`;
+  return out;
+}
+
 /** Traduit des builds BRUTS (presets `$` résolus au passage) vers le contrat. */
 export function toStructuredBuilds(
   rawBuilds: GearBuild[],
@@ -325,7 +344,7 @@ export function toStructuredBuilds(
     const talismanIds = (build.talismans ?? []).flatMap((t) =>
       t.startsWith('$') ? (presets.talismans[t.slice(1)] ?? [t]) : [t],
     );
-    builds[build.name] = {
+    builds[freeName(builds, buildName(combos, build.tags ?? [], RECO_WORDS))] = {
       Weapon: (build.weapons ?? []).map((w) => resolveGear(w, 'weapon')),
       Amulet: (build.amulets ?? []).map((a) => resolveGear(a, 'accessory')),
       Talisman: talismanIds.map((id) => resolveGear({ id }, 'talisman')),

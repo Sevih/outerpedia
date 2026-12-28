@@ -20,6 +20,7 @@ import {
 // Le mix de sets (un principal, des secondaires) : le module que les tests couvrent.
 import { composeSetCombos, splitSetCombos } from '../gear-sets.mjs';
 // La tuile d'item « comme /equipment » : idem, un module pur et testé.
+import { buildName } from '../build-name.mjs';
 import { itemName, itemTile, previewHtml, setGrid, setRow } from '../gear-view.mjs';
 
 // Les builds d'UN perso, édités ici puis envoyés d'un bloc : la liste
@@ -33,6 +34,8 @@ let gear = {
   presets: { talismans: {}, sets: {}, substats: {} },
   options: { weapons: [], amulets: [], talismans: [], sets: [] },
   langs: { default: 'en', main: [], extra: [] },
+  // Les mentions et « {set} mix » du nom calculé (`gearRecoState`).
+  names: { tags: [], mix: '{set}' },
   // Les pièces Chaos : jetons du Réacteur, effets de Module (`gearRecoState`).
   chaos: { reactor: [], reactorIcons: {}, modules: [] },
 };
@@ -64,7 +67,7 @@ const gPv = {
 };
 const G_PV_DELAY = 400;
 const G_KEYS = [
-  'name',
+  'tags',
   'weapons',
   'amulets',
   'talismans',
@@ -76,7 +79,7 @@ const G_KEYS = [
 ];
 const G_LISTS = ['weapons', 'amulets', 'talismans', 'sets'];
 const G_SLOTS = {
-  name: 'Nom',
+  tags: 'Nom',
   weapons: 'Armes',
   amulets: 'Amulettes',
   talismans: 'Talismans',
@@ -97,7 +100,7 @@ function gFromDisk(disk, pieces) {
   return {
     k: `g${++gSeq}`,
     keys: Object.keys(disk),
-    name: disk.name ?? '',
+    tags: [...(disk.tags ?? [])],
     weapons: (disk.weapons ?? []).map(pick),
     amulets: (disk.amulets ?? []).map(pick),
     tal: { preset, pieces: [...(preset ? (pieces.talismans ?? []) : tal)] },
@@ -122,7 +125,7 @@ function gFromDisk(disk, pieces) {
 const gNewBuild = () => ({
   k: `g${++gSeq}`,
   keys: [],
-  name: '',
+  tags: [],
   weapons: [],
   amulets: [],
   tal: { preset: '', pieces: [] },
@@ -144,7 +147,7 @@ const gNewBuild = () => ({
 function gToBuild(b) {
   const pick = (p) => (p.mainStat ? { id: p.id, mainStat: p.mainStat } : { id: p.id });
   const all = {
-    name: b.name,
+    tags: [...b.tags],
     weapons: b.weapons.map(pick),
     amulets: b.amulets.map(pick),
     talismans: b.tal.preset ? [`$${b.tal.preset}`] : [...b.tal.pieces],
@@ -164,12 +167,13 @@ function gToBuild(b) {
     ),
   };
   const filled = (key) =>
-    key === 'name' ||
-    (G_LISTS.includes(key) || key === 'module'
-      ? all[key].length > 0 || b.keys.includes(key)
-      : key === 'note'
-        ? Object.keys(all.note).length > 0
-        : all[key] !== '');
+    key === 'tags'
+      ? all.tags.length > 0
+      : G_LISTS.includes(key) || key === 'module'
+        ? all[key].length > 0 || b.keys.includes(key)
+        : key === 'note'
+          ? Object.keys(all.note).length > 0
+          : all[key] !== '';
   return Object.fromEntries(
     gKeyOrder(b.keys)
       .filter((key) => key in all && filled(key))
@@ -200,6 +204,18 @@ const gNormReactor = (text) =>
     .split(/([>=])/)
     .map((part) => part.trim().replace(/\s+/g, ' '))
     .join('');
+
+/** Le nom du build, calculé comme le site le fera (en anglais). */
+const gBuildName = (b) =>
+  buildName(
+    b.sets.map((c) => c.pieces),
+    b.tags,
+    {
+      set: (id) => gear.options.sets.find((o) => o.id === id)?.short ?? id,
+      tag: (tag) => gear.names.tags.find((t) => t.id === tag)?.label ?? tag,
+      mix: (set) => gear.names.mix.replace('{set}', set),
+    },
+  );
 
 const gStatus = (b) =>
   !gBase.has(b.k)
@@ -313,7 +329,11 @@ function gIssues(b) {
   const out = [];
   const add = (slot, message, index) => void out.push({ slot, index, message });
   const { presets, options } = gear;
-  if (!b.name.trim()) add('name', 'nom vide');
+  const name = gBuildName(b);
+  const twin = gBuilds.findIndex((o) => gBuildName(o) === name);
+  if (!name) add('tags', 'sans nom : pas de set commun, ajouter une mention');
+  else if (twin >= 0 && twin < gBuilds.indexOf(b))
+    add('tags', `même nom que le build ${twin + 1} : ajouter une mention`);
   for (const slot of ['weapons', 'amulets'])
     b[slot].forEach((p, i) => {
       if (!p.id) add(slot, 'pièce non choisie', i);
@@ -389,7 +409,9 @@ const gCardClass = (b, issues) =>
 /** Les erreurs qui retiennent l'envoi, une ligne chacune. */
 const gBad = () =>
   gBuilds.flatMap((b, i) =>
-    gIssues(b).map((x) => `build ${i + 1}${b.name ? ` « ${b.name} »` : ''} · ${gIssueText(x)}`),
+    gIssues(b).map(
+      (x) => `build ${i + 1}${gBuildName(b) ? ` « ${gBuildName(b)} »` : ''} · ${gIssueText(x)}`,
+    ),
   );
 
 // La tuile d'item du jeu (`gear-view.mjs`) : 64 px dans un picker, 44 px dans
@@ -543,13 +565,11 @@ function gCard(b) {
     )}<div class="g-foot"><button class="btn ghost sm" type="button" data-act="pick" data-slot="sets" aria-haspopup="dialog" title="Un set principal, seul (4 pièces) ou avec des secondaires (un combo 2 + 2 par secondaire). Remplace les combos du build.">Composer un mix…</button>${iss('sets')}</div></div>`;
 
   const field = (bld, t, lang) =>
-    t === 'name'
-      ? bld.name
-      : t === 'sub'
-        ? (bld.substats ?? '')
-        : t === 'reactor'
-          ? (bld.reactor ?? '')
-          : (bld.note?.[lang] ?? '');
+    t === 'sub'
+      ? (bld.substats ?? '')
+      : t === 'reactor'
+        ? (bld.reactor ?? '')
+        : (bld.note?.[lang] ?? '');
   const text = (t, lang) => field(now, t, lang);
   const was = (t, lang) => field(base, t, lang);
   const cls = (t, lang, bad) =>
@@ -618,9 +638,9 @@ function gCard(b) {
   return `<div class="${gCardClass(b, issues)}" data-k="${b.k}">
     <div class="card-head">
       <span class="lbl">Build</span>
-      <input data-t="name" class="g-name ${cls('name', undefined, badSlot('name'))}" value="${esc(b.name)}" placeholder="Nom du build (Speed, PvP…)" aria-label="Nom du build" />
+      <strong class="g-name${badSlot('tags') ? ' refused' : ''}" title="Calculé depuis les sets et les mentions">${esc(gBuildName(b) || 'sans nom')}</strong>
       <span class="badge edit" data-badge>${gStatus(b)}</span>
-      ${iss('name')}${iss('*')}
+      ${iss('tags')}${iss('*')}
       <div class="g-tools">
         <button class="btn icon" data-act="dup" title="Dupliquer" aria-label="Dupliquer le build">${G_ICONS.dup}</button>
         <button class="btn icon" data-act="up"${at ? '' : ' disabled'} title="Monter" aria-label="Monter le build">${G_ICONS.up}</button>
@@ -628,6 +648,12 @@ function gCard(b) {
         <button class="btn icon del" data-act="del" title="Supprimer" aria-label="Supprimer le build">✕</button>
       </div>
     </div>
+    <div class="g-tags" role="group" aria-label="Mentions ajoutées au nom">${gear.names.tags
+      .map(
+        (t) =>
+          `<button class="btn ghost sm" type="button" data-act="tag" data-tag="${t.id}" aria-pressed="${b.tags.includes(t.id)}">${esc(t.label)}</button>`,
+      )
+      .join('')}</div>
     <div class="g-grid">
       <div class="g-col">${picks('weapons', 'arme')}${picks('amulets', 'amulette')}</div>
       <div class="g-col">${talismans}${sets}${substats}</div>
@@ -785,7 +811,7 @@ function gTabs() {
               ? ['edit', `${gStatus(b)}, pas encore enregistré`]
               : null;
           return `<button class="tab" type="button" role="tab" id="${b.k}-tab" data-i="${i}" aria-selected="${i === gActive}" aria-controls="g-list" tabindex="${i === gActive ? 0 : -1}">${esc(
-            b.name || `Build ${i + 1}`,
+            gBuildName(b) || `Build ${i + 1}`,
           )}${dot ? `<span class="dot ${dot[0]}" role="img" aria-label="${dot[1]}" title="${dot[1]}"></span>` : ''}</button>`;
         })
         .join('');
@@ -873,8 +899,7 @@ function gOnInput(e) {
   gTouched(b);
   const { t, lang } = el.dataset;
   const card = gCardEl(b);
-  if (t === 'name') b.name = el.value.trim();
-  else if (t === 'sub') {
+  if (t === 'sub') {
     // Un texte saisi détache le preset.
     b.sub = { preset: '', text: el.value.trim() };
     card.querySelector('[data-s="sub-preset"]').value = '';
@@ -889,13 +914,7 @@ function gOnInput(e) {
   const base = gBase.get(b.k)?.build;
   const now = gToBuild(b);
   const pick = (bld) =>
-    t === 'name'
-      ? bld?.name
-      : t === 'sub'
-        ? bld?.substats
-        : t === 'reactor'
-          ? bld?.reactor
-          : bld?.note?.[lang];
+    t === 'sub' ? bld?.substats : t === 'reactor' ? bld?.reactor : bld?.note?.[lang];
   const was = pick(base);
   const is = pick(now);
   el.classList.toggle('dirty', Boolean(base) && (is ?? '') !== (was ?? ''));
@@ -903,10 +922,6 @@ function gOnInput(e) {
   el.closest('.g-slot')?.classList.toggle(
     'dirty',
     Boolean(base) && JSON.stringify(now[key] ?? null) !== JSON.stringify(base[key] ?? null),
-  );
-  card.querySelector('[data-t="name"]').classList.toggle(
-    'refused',
-    issues.some((x) => x.slot === 'name'),
   );
   card.querySelector('[data-t="reactor"]').classList.toggle(
     'refused',
@@ -1059,17 +1074,28 @@ function gOnClick(e) {
     // Le voisin précédent prend la place, ou le premier.
     gActive = Math.max(0, at - 1);
     gRender();
-    undoNote($('g-bar'), `${b.name ? `« ${b.name} »` : 'Build'} retiré.`, () => {
+    undoNote($('g-bar'), `${gBuildName(b) ? `« ${gBuildName(b)} »` : 'Build'} retiré.`, () => {
       gActive = Math.min(at, gBuilds.length);
       gBuilds.splice(gActive, 0, b);
       gRender();
     });
     return;
   }
+  if (act === 'tag') {
+    const { tag } = el.dataset;
+    const has = b.tags.includes(tag);
+    // Toujours dans l'ordre de la liste : deux mentions se disent d'une seule façon.
+    b.tags = gear.names.tags
+      .map((x) => x.id)
+      .filter((id) => (id === tag ? !has : b.tags.includes(id)));
+    gTouched(b);
+    gRender();
+    gCardEl(b).querySelector(`[data-act="tag"][data-tag="${tag}"]`).focus();
+    return;
+  }
   if (act === 'dup') {
     const copy = structuredClone(b);
     copy.k = `g${++gSeq}`;
-    if (copy.name) copy.name += ' (copie)';
     gBuilds.splice(at + 1, 0, copy);
     gActive = at + 1;
     return gRender();
@@ -1485,7 +1511,7 @@ function gOpenSets(b) {
         if (
           old.length &&
           !confirm(
-            `Remplacer ${gPlural(old.length, 'combo')} du build${b.name ? ` « ${b.name} »` : ''} par ${gPlural(combos.length, 'combo')} ?`,
+            `Remplacer ${gPlural(old.length, 'combo')} du build${gBuildName(b) ? ` « ${gBuildName(b)} »` : ''} par ${gPlural(combos.length, 'combo')} ?`,
           )
         )
           return;
@@ -1551,7 +1577,7 @@ function gOnAdd() {
   gBuilds.push(b);
   gActive = gBuilds.length - 1;
   gRender();
-  gCardEl(b).querySelector('[data-t="name"]').focus();
+  gCardEl(b).querySelector('[data-act="tag"]')?.focus();
 }
 
 async function gOnSave() {

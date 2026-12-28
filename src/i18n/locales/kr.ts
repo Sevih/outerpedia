@@ -1347,6 +1347,12 @@ const kr: Record<TranslationKey, string> = {
   'page.character.gear.note': '노트',
   'page.character.gear.reactor_elem':
     '대상의 속성에 해당하는 능력치: 화·수·지·명·암속성 대상에게 주는 피해 증가 / 받는 피해 감소',
+  'page.character.gear.build.mix': '{set} 조합',
+  'page.character.gear.build.tag.pve': 'PvE',
+  'page.character.gear.build.tag.pvp': 'PvP',
+  'page.character.gear.build.tag.sub-dps': '서브 DPS',
+  'page.character.gear.build.tag.tank': '탱커',
+  'page.character.gear.build.tag.immortality': '유사 불사',
   'page.character.gear.weapon': '무기',
   'page.character.gear.amulet': '악세서리',
   'page.character.gear.set': '세트',
