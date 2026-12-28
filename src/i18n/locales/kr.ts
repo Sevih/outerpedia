@@ -515,7 +515,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.meta_description':
     '아우터플레인 캐릭터가 입히는 피해를 게임 내 공식으로 추정합니다. 공격자, 대상, 장비, 버프를 선택하면 결과를 확인할 수 있습니다.',
   'tools.damage-calculator.disclaimer':
-    '개발 중 — 계산기는 아직 개발 중입니다. 결과가 인게임 수치와 다를 수 있습니다.',
+    '지금까지 비교한 모든 타격에서 결과가 게임 내 수치와 일치했지만, 아직 모든 영웅을 확인한 것은 아닙니다.',
   'tools.damage-calculator.settings.title': '계정 설정',
   'tools.damage-calculator.settings.subtitle': '도감 + 기프트는 모든 캐릭터에 공통 적용',
   'tools.damage-calculator.settings.quirks': '기프트',
@@ -837,7 +837,7 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.buffs.await_pick': '먼저 공격자와 대상을 선택하세요',
   'tools.damage-calculator.buffs.kits_soon': '킷 버프 데이터 필요 — 엔진과 함께 제공',
   'tools.damage-calculator.report.engine_wip':
-    '전투 중 발동하는 장비 효과는 시뮬레이션되지 않습니다. 버프/디버프로 해당 상태를 반영하세요(스킬 버프는 전용 스택 입력이 있습니다).',
+    '스킬 사용 시 적용되는 효과는 자동으로 계산됩니다. 그 외의 효과(공격 후, 턴 시작 시, 피격 시 등)는 버프, 디버프, 스택, 조건 설정에서 직접 지정하세요.',
   'tools.damage-calculator.report.branches_note': '분기 열거 · 정확한 확률',
   'tools.damage-calculator.report.need_element': '타겟의 속성을 선택하여 피해 계산',
   'tools.damage-calculator.report.need_target': '타겟을 선택하여 피해 계산',

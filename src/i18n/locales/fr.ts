@@ -537,7 +537,7 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.meta_description':
     "Estimez les dégâts d'un personnage d'Outerplane d'après la formule du jeu : choisissez l'attaquant, la cible, l'équipement et les buffs, puis lisez le résultat.",
   'tools.damage-calculator.disclaimer':
-    'En cours de développement — le calculateur est encore en chantier. Les résultats peuvent différer de la valeur en jeu.',
+    'Les résultats correspondent au jeu sur tous les coups comparés jusqu’ici, mais tous les héros n’ont pas encore été vérifiés.',
   'tools.damage-calculator.settings.title': 'Paramètres du compte',
   'tools.damage-calculator.settings.subtitle': 'Codex + Quirks partagés entre tous les personnages',
   'tools.damage-calculator.settings.quirks': 'Quirks',
@@ -870,7 +870,7 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.buffs.kits_soon':
     'nécessite les données de buffs des kits — arrive avec le moteur',
   'tools.damage-calculator.report.engine_wip':
-    'Les procs d’équipement déclenchés en combat ne sont pas simulés — utilisez les buffs/débuffs pour refléter leur état (les buffs de skill ont leurs propres saisies de stacks).',
+    'Les effets posés au lancement du skill sont comptés automatiquement. Les autres (après une attaque, en début de tour, quand le héros est touché…) se règlent à la main : buffs, débuffs, stacks et conditions.',
   'tools.damage-calculator.report.branches_note': 'branches énumérées · probabilités exactes',
   'tools.damage-calculator.report.need_element':
     "Choisissez l'élément de la cible pour calculer les dégâts.",

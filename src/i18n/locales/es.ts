@@ -535,7 +535,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.meta_description':
     'Estima el daño que inflige un personaje de Outerplane con la fórmula del juego: elige atacante, objetivo, equipo y buffs, y consulta el resultado.',
   'tools.damage-calculator.disclaimer':
-    'En desarrollo — la calculadora sigue en desarrollo activo. Los resultados pueden diferir del valor en el juego.',
+    'Los resultados coinciden con el juego en todos los golpes comparados hasta ahora, pero aún no se han comprobado todos los héroes.',
   'tools.damage-calculator.settings.title': 'Configuración de Cuenta',
   'tools.damage-calculator.settings.subtitle':
     'Codex + Peculiaridades compartidas en todos los personajes',
@@ -874,7 +874,7 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.buffs.kits_soon':
     'necesita datos de bonos de kit — llegará con el motor',
   'tools.damage-calculator.report.engine_wip':
-    'Los procesos de equipo que se activan durante el combate no se simulan — usa los controles de bono/debuff para reflejar su estado (los bonos de habilidad tienen sus propias entradas de acumulaciones).',
+    'Los efectos que se aplican al usar la habilidad se cuentan automáticamente. Los demás (tras un ataque, al inicio de un turno, al recibir un golpe…) se ajustan a mano: bonos, debuffs, acumulaciones y condiciones.',
   'tools.damage-calculator.report.branches_note': 'ramas enumeradas · probabilidades exactas',
   'tools.damage-calculator.report.need_element':
     'Elige el elemento del objetivo para calcular el daño.',

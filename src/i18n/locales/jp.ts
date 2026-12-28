@@ -525,7 +525,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.meta_description':
     'アウタープレーンのキャラクターが与えるダメージを、ゲーム内の計算式に基づいて試算。攻撃側、対象、装備、バフを選ぶと結果が表示されます。',
   'tools.damage-calculator.disclaimer':
-    '開発中 — 計算機はまだ開発の途中です。結果はゲーム内の値と異なる場合があります。',
+    'これまでに比較したすべてのヒットで、結果はゲーム内の値と一致しています。ただし、まだすべてのキャラクターを確認できたわけではありません。',
   'tools.damage-calculator.settings.title': 'アカウント設定',
   'tools.damage-calculator.settings.subtitle': 'コーデックス + ギフトは全キャラ共通',
   'tools.damage-calculator.settings.quirks': 'ギフト',
@@ -848,7 +848,7 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.buffs.await_pick': '先にアタッカーとターゲットを選択してください',
   'tools.damage-calculator.buffs.kits_soon': 'キットのバフデータが必要 — エンジンと同時に実装',
   'tools.damage-calculator.report.engine_wip':
-    '戦闘中に発動する装備効果はシミュレートされません。バフ／デバフでその状態を反映してください（スキルのバフには専用のスタック入力があります）。',
+    'スキル使用時に付与される効果は自動で計算に含まれます。それ以外の効果（攻撃後、ターン開始時、ダメージを受けた場合など）は、バフ・デバフ・スタック・条件の設定で指定してください。',
   'tools.damage-calculator.report.branches_note': '分岐を列挙・正確な確率',
   'tools.damage-calculator.report.need_element': 'ターゲットの属性を選択してダメージを計算',
   'tools.damage-calculator.report.need_target': 'ターゲットを選択してダメージを計算',

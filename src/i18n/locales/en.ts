@@ -537,7 +537,7 @@ const en = {
   'tools.damage-calculator.meta_description':
     'Estimate the damage an Outerplane character deals using the in-game formula: choose the attacker, the target, gear and buffs, then read the result.',
   'tools.damage-calculator.disclaimer':
-    'Work in progress — the calculator is still under active development. Results may differ from the in-game value.',
+    'Results match the game on every hit we have compared so far, but not every hero has been checked yet.',
   'tools.damage-calculator.settings.title': 'Account Settings',
   'tools.damage-calculator.settings.subtitle': 'Codex + Quirks shared across every character',
   'tools.damage-calculator.settings.quirks': 'Quirks',
@@ -866,7 +866,7 @@ const en = {
   'tools.damage-calculator.buffs.await_pick': 'Pick an attacker and a target first',
   'tools.damage-calculator.buffs.kits_soon': 'needs kit buff data — coming with the engine',
   'tools.damage-calculator.report.engine_wip':
-    'Equipment procs that trigger during combat are not simulated — use the buff/debuff toggles to reflect their state (skill buffs have their own stack inputs).',
+    'Effects applied when the skill is used are counted automatically. Set the others yourself (after an attack, at the start of a turn, when hit…) with the buff, debuff, stack and condition settings.',
   'tools.damage-calculator.report.branches_note': 'enumerated branches · exact probabilities',
   'tools.damage-calculator.report.need_element': "Pick the target's element to compute damage.",
   'tools.damage-calculator.report.need_target': 'Pick a target to compute damage.',

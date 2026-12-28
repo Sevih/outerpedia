@@ -1087,8 +1087,8 @@ export function DamageCalculatorBrowser({
 
   return (
     <div className="mx-auto w-full max-w-400 space-y-4">
-      {/* Bandeau : l'outil n'est PAS FINI (disclaimer — demandé affiché par
-        Sevih 25/08/2026), puis le caveat du moteur (procs non simulés). */}
+      {/* Bandeau : ce qui a été comparé au jeu, puis ce que le moteur compte
+        d'office et ce qui se règle à la main (texte de Sevih, 28/12/2026). */}
       <div className="border-warn/30 bg-warn/10 text-warn rounded-lg border px-4 py-2.5 text-center text-sm">
         <p>{L.disclaimer}</p>
         <p className="mt-1 text-xs opacity-80">{L.report.wip}</p>

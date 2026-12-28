@@ -506,7 +506,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.meta_description':
     '根据游戏内公式估算异域战记角色造成的伤害：选择攻击者、目标、装备和增益，即可查看结果。',
   'tools.damage-calculator.disclaimer':
-    '开发中 — 伤害计算器仍在开发中，结果可能与游戏内数值存在偏差。',
+    '目前已对比的每一次命中，结果都与游戏内数值一致，但尚未验证所有英雄。',
   'tools.damage-calculator.settings.title': '账户设置',
   'tools.damage-calculator.settings.subtitle': '图鉴与天赋增益适用于所有角色',
   'tools.damage-calculator.settings.quirks': '天赋',
@@ -823,7 +823,7 @@ const zh: Record<TranslationKey, string> = {
   'tools.damage-calculator.buffs.await_pick': '请先选择攻击者和目标',
   'tools.damage-calculator.buffs.kits_soon': '需要技能组增益数据 — 与引擎一同推出',
   'tools.damage-calculator.report.engine_wip':
-    '战斗中触发的装备效果不做模拟——请用增益/减益来反映其状态（技能增益有专门的层数输入）。',
+    '使用技能时施加的效果会自动计入。其他效果（攻击后、回合开始时、受到攻击时等）请通过增益、减益、层数和条件设置自行调整。',
   'tools.damage-calculator.report.branches_note': '枚举分支 · 精确概率',
   'tools.damage-calculator.report.need_element': '选择目标的属性以计算伤害',
   'tools.damage-calculator.report.need_target': '选择目标以计算伤害',
