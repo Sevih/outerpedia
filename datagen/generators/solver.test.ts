@@ -557,6 +557,8 @@ const CONTRACT_SHAPE: Record<string, Shape> = {
           arr: {
             obj: { from: '*', effect: '*', ap: '*', value: '*', to: '*' },
             opt: {
+              // Ajout 28/12/2026 : les apps déjà sorties écartent la ligne et l'annoncent.
+              per: '*',
               minStars: '*',
               skill: '*',
               level: '*',
