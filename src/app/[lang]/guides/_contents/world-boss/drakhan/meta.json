@@ -1,6 +1,6 @@
 {
   "title": {
-    "en": "Drakhan",
+    "en": "Drakha",
     "jp": "ドレイカーン",
     "kr": "드레이칸",
     "zh": "德雷坎",
@@ -17,6 +17,6 @@
   },
   "icon": "T_Banner_World_Boss_05",
   "author": "Sevih",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "bossId": "4086035"
 }
