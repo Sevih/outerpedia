@@ -940,7 +940,7 @@ montrera. Croquis du rendu :
         Titre (en) [toute la largeur]
         ▸ [Titre — autres langues] « 5 / 5 »   (details, ouvert quand une langue est remplie : fr · es · jp · kr · zh, trois par rangée)
         Puces (en) — une par ligne ; **gras**   (UNE textarea : une ligne = une puce)
-        [Traduire] · badge warn « à retraduire » (l'anglais a changé depuis le chargement ou la dernière traduction) · badge error (le refus du traducteur)
+        [Traduire] · badge warn « à retraduire » (l'anglais a changé depuis la dernière traduction ; gardé après un rechargement) · badge error (le refus du traducteur)
         ▸ [Puces — autres langues] « 5 / 5 »   (details : cinq textarea)
         .form  [Lien ▾ : aucun · perso · guide · outil · page] [Slug du perso | Chemin, 42ch, chasse fixe — pour un perso, les suggestions du roster] [Image (chemin, facultatif…) 42ch]
         APERÇU  « ce que la page /changelog montrera » — sur le fond de la page : la carte du site (.j-card, 720 px au plus)
@@ -1227,7 +1227,9 @@ et Événements, qui n'en gardent que leur conteneur.
 de la fiche (22 px, 28
 dans le picker), de Monstres (22 et 28 px), d'Extraction (22 px) et de l'onglet Effets (28 et 48 px) : le module pose le côté
 quand ce n'est pas les 18 px d'un texte. « à retraduire » : l'anglais a bougé depuis le chargement (ou
-depuis le dernier « Traduire ») et des traductions sont en place. « Traduire »
+depuis le dernier « Traduire ») et des traductions sont en place ; enregistré
+sans traduire, le badge reste après un rechargement (`late` de l'état,
+`ui/late.mjs`). « Traduire »
 envoie les textes anglais du sous-onglet à `POST /api/translate` et ÉCRASE les
 cinq autres langues, l'anglais fait foi ; ce qu'il vient de traduire se
 déplie ; un refus (pas de clé, le moteur) va au journal et à côté du bouton,
@@ -1353,11 +1355,12 @@ confirmation avant de changer de perso, comptent les deux.
 #c-gear (le `tabpanel` du sous-onglet ; `#c-panel` est alors caché) — la pile d'une section, 18 px d'écart
 p.hint     « Les builds ont leur barre et leur commit à eux : « Enregistrer » de la fiche, au-dessus, ne les envoie pas. … »
 .savebar   1 changement · 1 erreur · « Build PvP : stat principale non permise » Aperçu [en|fr|es|jp|kr|zh] [＋ build] [Annuler] [Enregistrer]
-.g-tabs (role tablist ; absente sans build)  [Speed] [High Crit ●] [Build 3 ●] — un onglet par build, dans leur ordre : son nom, ou « Build n » ; le `.tab` des sections de la coquille en 32 px (filet accent sous l'actif) ; un point accent = build nouveau ou modifié, pas encore enregistré (ce que compte la savebar), un point rouge = build en erreur (un onglet caché ne cache pas une erreur)
+.g-tabs (role tablist ; absente sans build)  [Speed] [High Crit ●] [Build 3 ●] — un onglet par build, dans leur ordre : son nom calculé, ou « Build n » ; le `.tab` des sections de la coquille en 32 px (filet accent sous l'actif) ; un point accent = build nouveau ou modifié, pas encore enregistré (ce que compte la savebar), un point rouge = build en erreur (un onglet caché ne cache pas une erreur)
    clavier : ← → (les bouts se rejoignent), Début, Fin — l'onglet est montré aussitôt et prend le focus (`tabindex` 0 sur l'actif, -1 ailleurs)
    « ＋ build » et « Dupliquer » activent le nouveau, « Monter » / « Descendre » emmènent l'onglet, « Supprimer » active le voisin précédent, « Annuler » et « Enregistrer » (ceux de SA barre) gardent l'onglet, un autre perso revient au premier
-.card (LE build montré — un seul à la fois, `#g-list` est le `tabpanel`)  card-head : « Build » [nom 24ch] badge « modifié » · dupliquer ↑ ↓ ✕ (btn icon)
-   grille 2 colonnes, 18 × 28 px : Armes | Talismans (badge preset $slug, ou « sans preset ») | Amulettes | Sets | Substats (le seul menu de preset, + « régler à la pièce ») | Note (pleine largeur : UNE textarea, l'anglais ; dessous [Traduire] [Tout retraduire] badge error · « 212 caractères » à droite — « Tout retraduire » (B60) envoie toute note anglaise non vide du perso et ÉCRASE ses cinq langues, pour une note corrigée puis enregistrée que « Traduire » ne renvoie plus ; puis « Traductions (5) » replié, badge warn « à retraduire », 5 textarea fr · es · jp · kr · zh, trois par rangée)
+.card (LE build montré — un seul à la fois, `#g-list` est le `tabpanel`)  card-head : « Build » nom (`strong.g-name`, CALCULÉ depuis les sets et les mentions, jamais saisi ; « sans nom ») badge « modifié » · dupliquer ↑ ↓ ✕ (btn icon)
+   .g-tags sous la tête : une bascule par mention ajoutée au nom (.btn.ghost.sm, `aria-pressed` ; la liste fermée du serveur)
+   grille 2 colonnes, 18 × 28 px : Armes | Talismans (badge preset $slug, ou « sans preset ») | Amulettes | Sets | Substats (le seul menu de preset, + « régler à la pièce ») | Note (pleine largeur : UNE textarea, l'anglais ; dessous [Traduire] [Tout retraduire] badge error · « 212 caractères » à droite — « Tout retraduire » (B60) envoie toute note anglaise non vide du perso et ÉCRASE ses cinq langues, à jour ou non ; « Traduire » renvoie aussi une note corrigée puis enregistrée sans traduire ; puis « Traductions (5) » replié, badge warn « à retraduire », 5 textarea fr · es · jp · kr · zh, trois par rangée)
    une arme, une amulette = [bouton 240px : tuile d'item 44 px + nom coloré par le grade, un clic ouvre le picker du slot] [ses stats principales en bascules, aria-pressed] ✕ ; « ＋ arme » (.btn.ghost.sm) ouvre le même picker
    talismans = une rangée de tuiles (tuile d'item 44 px + nom + ✕), « ＋ talisman » ouvre le picker
    sets = une rangée par combo : [tuiles helmet + armor du premier set, 32 px] nom « 2p » + [tuiles gloves + shoes du second] nom « 2p » … badge $slug ou « sans preset » ✕ (un set joué à 4 : ses quatre tuiles, « 4p ») ; « Composer un mix… » est la seule façon de les éditer (un principal, des secondaires)
@@ -1642,7 +1645,7 @@ LE GUIDE (#gd-guide, `#guides/<cat>/<slug>` ; la vue d'ensemble se cache)
 .gd-tabs (role tablist, le `.tab` de 32 px de la Fiche perso)  [Méta] [Combat] [Intro] [Tips] [Notes] [Persos] [Équipe] [Vidéos] — Notes, Équipe, Vidéos selon la spec de la catégorie ; un point accent = l'onglet diffère du disque, rouge = un refus
 .gd-versions (versionné seulement)  [2026-10 récente] [2026-05] [2025-12] … [＋ version]  « Méta, Combat et Intro valent pour tout le guide ; l'état du boss, Tips, Notes, Persos, Équipe et Vidéos sont ceux de la version. »
    un onglet de version cachée porte « cachée » après sa clé ; sous la rangée, la case de la version MONTRÉE (B66) : [☐ Cachée — hors du sélecteur du site, joignable par #version=2026-10] (`version.json { hidden }`, sa tranche propre `version` dans le compte de la savebar)
-   un point sur l'onglet d'une version : accent = modifiée (contenu ou case « Cachée »), rouge = refusée ; « ＋ version » déplie .gd-addv : [Nouvelle version AAAA-MM] [Dupliquer depuis ▾] [Créer la version] annuler · « Écrit le dossier sans committer : « Enregistrer » l'emportera. »
+   un point sur l'onglet d'une version : accent = modifiée (contenu ou case « Cachée »), rouge = refusée ; « ＋ version » déplie .gd-addv : [Nouvelle version AAAA-MM] [Dupliquer depuis ▾] [Nom affiché, en anglais (vide : la date)] (repris de la version dupliquée, traduit à la création) [Créer la version] annuler · « Écrit le dossier sans committer : « Enregistrer » l'emportera. »
    après la création : p.gd-note « Version 2026-11 posée sur le disque, pas encore committée… [Ouvrir le Journal du site prérempli ↗] » (le gabarit « Mise à jour » du Journal, guide · mode · mois · slug)
 #gd-panel — Méta : .gd-cols, deux .card (Titre | Description), puis la carte des drapeaux en pleine largeur, puis [Traduire]
    LE TEXTE (.gd-text, celui de la Fiche perso) : [l'anglais — un champ d'une ligne pour un titre, une textarea de deux lignes qui grandit sinon] · .gd-pv l'aperçu (les segments que le site rendra, une balise inconnue en ROUGE) · .gd-err son refus · ▸ [Traductions (5)] badge warn « à retraduire » « 3 / 5 » — déplié : cinq champs fr · es · jp · kr · zh, trois par rangée, placeholder = l'anglais
