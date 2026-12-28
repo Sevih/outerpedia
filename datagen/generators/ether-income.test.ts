@@ -19,6 +19,7 @@ import {
   MISSIONS,
   OPTIONAL_SOURCES,
   PROMOTED_ETHER_INCOME,
+  SURVEY_HUB_PRODUCT,
   carriedOverLines,
   withLastKnownMissionEvent,
   type EtherIncomeFile,
@@ -33,8 +34,14 @@ const HAS_TABLES = !tablesStamp([
 ]).includes('absent');
 const GENERATED = resolve(__dirname, '../../data/generated/ether-income.json');
 
-/** Sources lues dans `MissionTaskTemplet` (Singularité, Joint Challenge). */
-const TASKS = ['weekly.singularityMissions', 'monthly.jointMission'];
+/** Sources à une seule clé, hors des listes ci-dessus (missions, arène, Survey Hub). */
+const TASKS = [
+  'weekly.singularityMissions',
+  'monthly.jointMission',
+  'daily.myRoom',
+  'daily.arena',
+  'monthly.surveyHub',
+];
 
 /** Tables minimales : chaque source donne un Ether connu. */
 function fixture(): EtherTables {
@@ -76,6 +83,7 @@ function fixture(): EtherTables {
     MissionTaskTemplet: [
       { MissionCategoryType: 'MCT_SINGULARITY_WEEKLY', RewardID: '900' },
       { MissionCategoryType: 'MCT_SINGULARITY_WEEKLY_COMPLETE', RewardID: '901' },
+      { MissionCategoryType: 'MCT_MYROOM_DAILY', RewardID: '900' },
       { MissionCategoryType: 'MCT_EVENT_BOSS', GroupID: '9', RewardID: '901' },
       { MissionCategoryType: 'MCT_EVENT_BOSS', GroupID: '10', RewardID: '900' },
     ],
@@ -83,7 +91,21 @@ function fixture(): EtherTables {
       { Type: 'PERSONAL', RewardID: '901' },
       { Type: 'WORLD', RewardID: '0' },
     ],
-    ProductTemplet: products,
+    PVPArenaTemplet: [
+      { ResetType: 'RET_DAILY', RewardID: '900' },
+      { ResetType: 'RET_DAILY', RewardID: '901' },
+      { ResetType: 'RET_WEEKLY', RewardID: '901' },
+    ],
+    ProductTemplet: [
+      ...products,
+      {
+        ID: SURVEY_HUB_PRODUCT,
+        ProductResetType: 'PRT_MONTHLY',
+        ProductGoodsType: 'PGT_CRYSTAL',
+        ProductGoodsValue: '2',
+        MaxBuyCount: '30',
+      },
+    ],
     ProductPackageGroupTemplet: packages,
     AttendanceScheduleTemplet: schedules,
     AttendanceRewardTemplet: attendance,
@@ -122,6 +144,9 @@ describe('computeEtherIncome — cœur pur', () => {
     expect(out['monthly.freePack']).toBe(15);
     expect(out['weekly.singularityMissions']).toBe(15); // missions + bonus de fin
     expect(out['monthly.jointMission']).toBe(15); // dernier boss (5) + score personnel (10)
+    expect(out['daily.myRoom']).toBe(5);
+    expect(out['daily.arena']).toBe(15); // les quotidiens seulement
+    expect(out['monthly.surveyHub']).toBe(60); // 30 achats de 2
     expect(out['weekly.guildCheckin']).toEqual({ cycleDays: 2, ether: 5 });
     expect(out['monthly.checkin']).toEqual({ cycleDays: 2, ether: 5 });
     expect(out['daily.antiparticle']).toEqual({
@@ -140,6 +165,15 @@ describe('computeEtherIncome — cœur pur', () => {
   it('lève si le Joint Challenge ou la Singularité ne donnent plus rien', () => {
     expect(without((t) => (t.EventBossRewardTemplet = []))).toThrow(/score personnel/);
     expect(without((t) => (t.MissionTaskTemplet = []))).toThrow(/singularityMissions/);
+  });
+
+  it('lève si l’arène ou le Survey Hub ne donnent plus d’Ether', () => {
+    expect(without((t) => (t.PVPArenaTemplet = []))).toThrow(/daily\.arena/);
+    expect(
+      without((t) => {
+        t.ProductTemplet = t.ProductTemplet.filter((r) => r.ID !== SURVEY_HUB_PRODUCT);
+      }),
+    ).toThrow(/surveyHub/);
   });
 
   it('lève si une catégorie de mission obligatoire disparaît', () => {

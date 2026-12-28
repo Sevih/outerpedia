@@ -36,6 +36,9 @@ export const FREE_PACKS = {
   'monthly.freePack': { productId: '100192', reset: 'PRT_MONTHLY' },
 } as const;
 
+/** Boutique du Survey Hub : l'Ether acheté un par un (`ProductTemplet.ID`). */
+export const SURVEY_HUB_PRODUCT = '5101';
+
 /** Présences en boucle : `AttendanceScheduleTemplet.AttendanceType` → id de source. */
 export const CHECKINS = {
   'weekly.guildCheckin': 'ATT_GUILD',
@@ -91,6 +94,12 @@ export interface EtherIncomeFile {
       'weekly.singularityMissions': number;
       /** Joint Challenge : missions de participation + récompenses de score personnel. */
       'monthly.jointMission': number;
+      /** Arène : les cinq adversaires d'entraînement quotidiens. */
+      'daily.arena': number;
+      /** Missions quotidiennes de My Room (temps passé dans la pièce). */
+      'daily.myRoom': number;
+      /** Survey Hub : maximum achetable par mois. */
+      'monthly.surveyHub': number;
       /** Dernière valeur connue (voir `missionEventSince`) ; `null` si jamais lue. */
       'daily.missionEvent': number | null;
       'daily.antiparticle': AntiparticleRate;
@@ -103,6 +112,7 @@ export type EtherTables = Record<
   | 'RewardGroupTemplet'
   | 'MissionTemplet'
   | 'MissionTaskTemplet'
+  | 'PVPArenaTemplet'
   | 'EventBossRewardTemplet'
   | 'ProductTemplet'
   | 'ProductPackageGroupTemplet'
@@ -174,6 +184,17 @@ export function computeEtherIncome(t: EtherTables): EtherIncomeFile['sources'] {
       'weekly.singularityMissions',
     ),
   );
+  out['daily.myRoom'] = positive(
+    'daily.myRoom',
+    tasks((r) => r.MissionCategoryType === 'MCT_MYROOM_DAILY', 'daily.myRoom'),
+  );
+  out['daily.arena'] = positive(
+    'daily.arena',
+    t.PVPArenaTemplet.filter((r) => r.ResetType === 'RET_DAILY').reduce(
+      (acc, r) => acc + etherOfReward(r.RewardID),
+      0,
+    ),
+  );
   const isJoint = (r: Row): boolean => r.MissionCategoryType === 'MCT_EVENT_BOSS';
   const lastJoint = Math.max(...t.MissionTaskTemplet.filter(isJoint).map((r) => num(r.GroupID)));
   out['monthly.jointMission'] = positive(
@@ -206,6 +227,17 @@ export function computeEtherIncome(t: EtherTables): EtherIncomeFile['sources'] {
       etherOfAssets(packages.get(p.ProductGoodsID ?? ''), (x) => num(x.Count)),
     );
   }
+
+  // Survey Hub : le produit EST de l'Ether (`PGT_CRYSTAL`), acheté à l'unité.
+  const survey = products.get(SURVEY_HUB_PRODUCT);
+  if (survey?.ProductGoodsType !== 'PGT_CRYSTAL' || survey.ProductResetType !== 'PRT_MONTHLY')
+    throw new Error(
+      `ether-income : produit ${SURVEY_HUB_PRODUCT} absent, ou plus de l'Ether mensuel (« monthly.surveyHub »).`,
+    );
+  out['monthly.surveyHub'] = positive(
+    'monthly.surveyHub',
+    num(survey.MaxBuyCount) * num(survey.ProductGoodsValue),
+  );
 
   // Présences en boucle : une seule planification du type, Ether sur le cycle.
   const attendanceRewards = groupBy(t.AttendanceRewardTemplet, 'AttendanceScheduleID');
@@ -305,6 +337,7 @@ export function buildEtherIncome(resVersion?: string): EtherIncomeFile {
     'RewardGroupTemplet',
     'MissionTemplet',
     'MissionTaskTemplet',
+    'PVPArenaTemplet',
     'EventBossRewardTemplet',
     'ProductTemplet',
     'ProductPackageGroupTemplet',
