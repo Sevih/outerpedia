@@ -30,6 +30,7 @@ import {
   type Row,
 } from '../lib/tables';
 import { loadCuratedEffects } from '../curated/effects';
+import { setName, setShortName } from '../lib/set-names';
 import { loadTextIndex, resolveText } from '../lib/text';
 import { cetOfValue, slugEnum } from '../lib/enums';
 import { isMain } from '../lib/is-main';
@@ -106,6 +107,8 @@ export interface SetTier {
 /** Un set d'armure : nom + icône + bonus par tier (index 0 = base, 1 = enchanté). */
 export interface GameSet {
   name: LangDict;
+  /** Nom sans le mot « set » (« Speed »), pour nommer un build. Absent d'un fichier promu avant ce champ. */
+  shortName?: LangDict;
   icon: string;
   tiers: SetTier[];
 }
@@ -700,8 +703,10 @@ export function buildEquipment(): EquipmentData {
     const groupId = row.GroupID;
     if (!(groupId in data.sets)) {
       const tierRows = (specByGroup.get(groupId) ?? []).sort((a, b) => num(a.Level) - num(b.Level));
+      const name = setName(groupId, resolveText(text, row.NameID));
       data.sets[groupId] = {
-        name: resolveText(text, row.NameID),
+        name,
+        shortName: setShortName(name),
         icon: row.IconName ?? '',
         tiers: tierRows.map((t) => {
           const tier: SetTier = {
