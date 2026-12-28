@@ -146,6 +146,30 @@
     },
     {
       "source": {
+        "en": "Survey Hub",
+        "jp": "調査支援所",
+        "kr": "조사 지원소",
+        "zh": "调查支援所",
+        "fr": "Hub d'étude",
+        "es": "Hub estudio"
+      },
+      "entries": [
+        {
+          "names": ["Sigma"],
+          "pickType": "all",
+          "reason": {
+            "en": "1 {I-I/Survey Points} per {I-I/Hero Piece}, up to 900 in total.",
+            "jp": "{I-I/Hero Piece}1個につき1 {I-I/Survey Points}、合計900個まで。",
+            "kr": "{I-I/Hero Piece} 1개당 1 {I-I/Survey Points}, 총 900개까지.",
+            "zh": "每个{I-I/Hero Piece}需1 {I-I/Survey Points}，总计最多900个。",
+            "fr": "1 {I-I/Survey Points} par {I-I/Hero Piece}, 900 au total au maximum.",
+            "es": "1 {I-I/Survey Points} por {I-I/Hero Piece}, hasta 900 en total."
+          }
+        }
+      ]
+    },
+    {
+      "source": {
         "en": "Friendship Point Shop",
         "jp": "フレンドPtショップ",
         "kr": "우정 포인트 상점",
@@ -155,15 +179,29 @@
       },
       "entries": [
         {
-          "names": ["Stella"],
-          "pickType": "all",
+          "names": [
+            "Stella",
+            "Veronica",
+            "Alice",
+            "Beth",
+            "Eliza",
+            "Francesca",
+            "Laplace",
+            "Leo",
+            "Maxwell",
+            "Noa",
+            "Rhona",
+            "Saeran",
+            "Valentine"
+          ],
+          "pickType": "one",
           "reason": {
-            "en": "10 {I-I/Hero Piece} per week for 700 {I-I/Friendship Point}.",
-            "jp": "毎週10 {I-I/Hero Piece}、700 {I-I/Friendship Point}で購入可能。",
-            "kr": "매주 10 {I-I/Hero Piece}, 700 {I-I/Friendship Point}로 구매 가능.",
-            "zh": "每周10个{I-I/Hero Piece}，700 {I-I/Friendship Point}购买。",
-            "fr": "10 {I-I/Hero Piece} par semaine pour 700 {I-I/Friendship Point}.",
-            "es": "10 {I-I/Hero Piece} por semana por 700 {I-I/Friendship Point}."
+            "en": "10 {I-I/Hero Piece} of the hero you choose per week for 700 {I-I/Friendship Point}.",
+            "jp": "毎週、選んだキャラの{I-I/Hero Piece}10個を700 {I-I/Friendship Point}で購入可能。",
+            "kr": "매주 선택한 영웅의 {I-I/Hero Piece} 10개를 700 {I-I/Friendship Point}로 구매 가능.",
+            "zh": "每周可用700 {I-I/Friendship Point}购买所选角色的10个{I-I/Hero Piece}。",
+            "fr": "10 {I-I/Hero Piece} du héros de votre choix par semaine pour 700 {I-I/Friendship Point}.",
+            "es": "10 {I-I/Hero Piece} del héroe que elijas por semana por 700 {I-I/Friendship Point}."
           }
         }
       ]

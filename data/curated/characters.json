@@ -1137,6 +1137,7 @@
     "rank": "A",
     "rankPvp": "A",
     "role": "sustain",
+    "tags": ["free"],
     "skillPriority": {
       "first": 3,
       "second": 2,
