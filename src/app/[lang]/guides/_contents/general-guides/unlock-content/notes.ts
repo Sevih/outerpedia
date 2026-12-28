@@ -478,8 +478,9 @@ export const ENTRIES: GuideEntry[] = [
     contentType: 'AGIT_CUSTOM_CRAFT',
     // Nom du mode = CHOIX ÉDITORIAL, pas une correction de donnée : le jeu
     // hésite entre « Precise Craft » (SYS_CRAFT_DETAILS_TITLE) et « Precision
-    // Crafting » (l'écran de lock) ; tout le site dit « Precise Craft »
-    // (beginner-faq, labels progress.preciseCraft), on s'y aligne ici plutôt
+    // Crafting » (l'écran de lock) ; en anglais, tout le site dit « Precise
+    // Craft » (beginner-faq, labels progress.preciseCraft), en français
+    // « Artisanat précis » ; on s'y aligne ici plutôt
     // que via une exception du générateur (qui, lui, ne fait que de la donnée).
     modeName: {
       en: 'Precise Craft',
