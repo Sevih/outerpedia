@@ -110,7 +110,7 @@ const TYPE_EFFECTS: Record<string, TeamPassiveEffect> = {
   BT_DMG: 'dmg',
   BT_DMG_TO_BOSS: 'dmg_boss',
   BT_DMG_REDUCE: 'dmg_taken',
-  // Ember. Servi ICI seulement, jamais aussi dans `kitDmg` (solver-attack-context) :
+  // Ember. Servi ICI seulement, jamais aussi dans `kitDmg` (solver-launch-dmg.ts) :
   // le lecteur compte le porteur avec son équipe, il compterait deux fois.
   BT_DMG_TARGET_DEBUFF: 'dmg',
 };
