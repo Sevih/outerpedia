@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { emptyDict, getLangTexts, langDict, resolveText } from './text';
+import { describe, expect, it, vi } from 'vitest';
+import { emptyDict, fixTexts, getLangTexts, langDict, resolveText } from './text';
 import type { LangDict } from './lang';
 import type { Row } from './tables';
 
@@ -36,6 +36,27 @@ describe('getLangTexts', () => {
 
   it('renvoie null pour une ligne absente', () => {
     expect(getLangTexts(undefined)).toBeNull();
+  });
+});
+
+describe('fixTexts', () => {
+  const ham = (fr: string): LangDict => ({ ...emptyDict(), en: 'Prosciutto', fr });
+
+  it('remplace le texte fautif sur toutes ses clés, dans sa table seulement', () => {
+    const rows = [ham('- Oui. - Oui.'), ham('- Oui. - Oui.')];
+    fixTexts('TextSkill', rows);
+    expect(rows[0].fr).toBe('- Oui. - Oui.');
+    fixTexts('TextItem', rows);
+    expect(rows.map((d) => d.fr)).toEqual(['Prosciutto', 'Prosciutto']);
+  });
+
+  it('un texte corrigé par le jeu reprend la main, et le build le dit', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const rows = [ham('Jambon cru')];
+    fixTexts('TextItem', rows);
+    expect(rows[0].fr).toBe('Jambon cru');
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
   });
 });
 

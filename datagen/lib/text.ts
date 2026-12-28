@@ -6,7 +6,7 @@
  * Ce module transforme ces lignes en « dict wiki » (une clé par `GAME_LANGS`) et
  * fournit l'index clé → dict, réécrit ~6 fois auparavant (cf. audit).
  */
-import { GAME_LANGS, LANG_COLUMNS, emptyDict, type LangDict } from './lang';
+import { GAME_LANGS, LANG_COLUMNS, emptyDict, type GameLang, type LangDict } from './lang';
 import { indexBy, loadTable, tablesStamp, withCaseInsensitiveGet, type Row } from './tables';
 
 // `emptyDict` vit dans `lang.ts` (module pur, importable des tests du site sans
@@ -44,6 +44,32 @@ export function hasText(d: LangDict): boolean {
   return GAME_LANGS.some((l) => d[l] !== '');
 }
 
+/**
+ * Textes du jeu manifestement faux, remplacés à la lecture : `game` est le texte
+ * fautif de la langue, `en` l'anglais de la ligne (un même texte sert plusieurs
+ * clés). Le jour où le jeu le corrige, son texte reprend la main et le build le dit.
+ */
+const TEXT_FIXES: Record<string, { en: string; lang: GameLang; game: string; text: string }[]> = {
+  TextItem: [{ en: 'Prosciutto', lang: 'fr', game: '- Oui. - Oui.', text: 'Prosciutto' }],
+};
+
+/** Applique `TEXT_FIXES` aux textes d'une table (modifiés sur place). */
+export function fixTexts(tableName: string, texts: Iterable<LangDict>): void {
+  const fixes = TEXT_FIXES[tableName];
+  if (!fixes) return;
+  const all = [...texts];
+  for (const { en, lang, game, text } of fixes) {
+    const rows = all.filter((d) => d.en === en);
+    const wrong = rows.filter((d) => d[lang] === game);
+    for (const d of wrong) d[lang] = text;
+    if (rows.length && !wrong.length)
+      console.warn(
+        `⚠ ${tableName} : le jeu a corrigé « ${en} » (${lang}), ` +
+          'remplacement à retirer de datagen/lib/text.ts',
+      );
+  }
+}
+
 // Mémoïsé par table (et colonne clé) sur la mtime du fichier parsé : un build
 // appelle `loadTextIndex('TextSystem')` depuis une quinzaine de générateurs, et
 // chacun ré-indexait la table entière. L'empreinte suit le refresh .gamedata
@@ -64,6 +90,7 @@ export function loadTextIndex(tableName: string, keyCol = 'ID'): Map<string, Lan
   const byKey = indexBy(loadTable(tableName), keyCol);
   const out = new Map<string, LangDict>();
   for (const [k, row] of byKey) out.set(k, langDict(row));
+  fixTexts(tableName, out.values());
   const index = withCaseInsensitiveGet(out);
   textIndexCache.set(cacheKey, { index, stamp });
   return index;
