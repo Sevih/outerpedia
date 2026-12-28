@@ -1,10 +1,11 @@
 /**
  * Sources ÉDITORIALES de revenus d'Ether.
  * Les montants réguliers lus dans les tables (missions, packs gratuits,
- * présences, générateur d'antiparticules) passent par le registre des valeurs
- * du jeu (`game-values.ts`, mêmes clés que le tag `{V/…}`) : une table changée
- * de forme casse le build au lieu d'afficher un montant faux. Les autres
- * (arène, maintenance…) restent des estimations éditoriales.
+ * présences, générateur d'antiparticules, duels d'arène, My Room, Survey Hub)
+ * passent par le registre des valeurs du jeu (`game-values.ts`, mêmes clés
+ * que le tag `{V/…}`) : une table changée de forme casse le build au lieu
+ * d'afficher un montant faux. Les autres
+ * (maintenance, valeurs de repli par rang) restent des estimations éditoriales.
  * Les récompenses PAR RANG (arène, guild raid, world boss, singularity) ne
  * vivent pas ici : elles dérivent des tables du jeu
  * (data/generated/ether-rankings.json).
@@ -43,16 +44,14 @@ export interface EtherSource {
 
 export const DAILY_SOURCES: EtherSource[] = [
   { id: 'daily.missions', amount: gameAmount('ether-daily-missions') },
-  // Les cinq duels quotidiens de l'arène, 2 + 3 + 4 + 5 + 6 Ether (PVPArenaTemplet, RET_DAILY),
-  // relus le 28/12/2026 en 1.11.904. Tapé à la main : pas encore dans ether-income.json.
-  { id: 'daily.arena', amount: 20 },
+  // Les cinq duels quotidiens de l'arène.
+  { id: 'daily.arena', amount: gameAmount('ether-daily-arena') },
   { id: 'daily.freePack', amount: gameAmount('ether-daily-free-pack') },
   ...(missionEvent !== undefined ? [{ id: 'daily.missionEvent', amount: missionEvent }] : []),
   // Générateur amélioré au maximum (sevih, 13/12 09:42 : « generateur full »).
   { id: 'daily.antiparticle', amount: gameAmount('ether-daily-antiparticle-max') },
-  // Mission My Room quotidienne : 300 secondes passées dans la pièce (MissionTaskTemplet 92003),
-  // relue le 28/12/2026 en 1.11.904. Tapé à la main : pas encore dans ether-income.json.
-  { id: 'daily.myRoom', amount: 10 },
+  // Mission My Room quotidienne : 300 secondes passées dans la pièce.
+  { id: 'daily.myRoom', amount: gameAmount('ether-daily-my-room') },
   // Pas de `daysPerWeek` ici : les jours de combat de la Singularity viennent
   // des tables (`singularityBattleDays()`), posés côté serveur par `toRow`
   // (index.tsx).
@@ -71,9 +70,8 @@ export const MONTHLY_SOURCES: EtherSource[] = [
   { id: 'monthly.freePack', amount: gameAmount('ether-monthly-free-pack') },
   // Pas de ligne pour la Skyward Tower : les 500 Ether de l'étage 100 ne se
   // donnent qu'une fois (sevih, 22/12).
-  // Boutique du Survey Hub : 1 Ether pour 10 Survey Points, 500 par mois au plus (ProductTemplet
-  // 5101), relue le 28/12/2026 en 1.11.904. Tapé à la main : pas encore dans ether-income.json.
-  { id: 'monthly.surveyHub', amount: 500 },
+  // Boutique du Survey Hub : 1 Ether pour 10 Survey Points, le maximum achetable par mois.
+  { id: 'monthly.surveyHub', amount: gameAmount('ether-monthly-survey-hub') },
   { id: 'monthly.checkin', amount: gameAmount('ether-monthly-checkin') },
   // Estimation, aucune table : 200 Ether toutes les deux semaines. Compensations publiées dans les
   // notes de maintenance du 16/12/2025 au 24/03/2026 : 150 à 300, 200 le plus souvent (relevé le

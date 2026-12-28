@@ -272,8 +272,12 @@ export const GAME_VALUES: Record<string, GameValue> = {
     get: () => checkinOver('weekly.guildCheckin', 7),
     format: 'number',
   },
-  // Missions de la Singularity par semaine, puis missions du Joint Challenge par mois :
+  // Duels quotidiens de l'arène, mission My Room, maximum mensuel du Survey Hub ; missions de la
+  // Singularity par semaine, puis missions du Joint Challenge par mois :
   // ether-income/data.ts.
+  'ether-daily-arena': { get: () => etherAmount('daily.arena'), format: 'number' },
+  'ether-daily-my-room': { get: () => etherAmount('daily.myRoom'), format: 'number' },
+  'ether-monthly-survey-hub': { get: () => etherAmount('monthly.surveyHub'), format: 'number' },
   'ether-weekly-singularity-missions': {
     get: () => etherAmount('weekly.singularityMissions'),
     format: 'number',

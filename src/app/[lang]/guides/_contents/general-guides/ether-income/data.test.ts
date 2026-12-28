@@ -19,12 +19,15 @@ describe('ether-income — montants lus dans les tables', () => {
     ['daily.freePack', 'ether-daily-free-pack'],
     ['daily.missionEvent', 'ether-daily-mission-event'],
     ['daily.antiparticle', 'ether-daily-antiparticle-max'],
+    ['daily.arena', 'ether-daily-arena'],
+    ['daily.myRoom', 'ether-daily-my-room'],
     ['weekly.freePack', 'ether-weekly-free-pack'],
     ['weekly.missions', 'ether-weekly-missions'],
     ['weekly.guildCheckin', 'ether-weekly-guild-checkin'],
     ['weekly.singularityMissions', 'ether-weekly-singularity-missions'],
     ['monthly.freePack', 'ether-monthly-free-pack'],
     ['monthly.checkin', 'ether-monthly-checkin'],
+    ['monthly.surveyHub', 'ether-monthly-survey-hub'],
     ['monthly.jointMission', 'ether-monthly-joint-mission'],
   ])('%s = clé %s du registre', (id, key) => {
     expect(amount(id)).toBe(GAME_VALUES[key].get());
