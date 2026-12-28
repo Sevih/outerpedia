@@ -154,7 +154,8 @@ function relay(port, settle) {
 
     // `Origin` porterait l'adresse du relais, que quick refuse (cf. `lan.ts`).
     // Sans lui, la requête est celle d'un outil local — ce qu'est ce relais.
-    const headers = { ...req.headers };
+    // `Host` de même : `gate.ts` n'accepte que le port de quick.
+    const headers = { ...req.headers, host: `127.0.0.1:${port}` };
     delete headers.origin;
     const up = request(
       { host: '127.0.0.1', port, method: req.method, path: req.url, headers },
