@@ -78,6 +78,8 @@ describe('dropBrokenNames', () => {
     );
     expect(read('X_NAME', '- Any -', '- Tous -')).toBe('- Tous -');
     expect(read('X_NAME', '', '- Oui.')).toBe('- Oui.');
+    const sale = '-50 % ! Appel du Démiurge';
+    expect(read('PRODUCT_NAME', '50% Off! Demiurge Call', sale)).toBe(sale);
   });
 });
 

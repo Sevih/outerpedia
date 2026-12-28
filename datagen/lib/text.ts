@@ -82,7 +82,7 @@ export function fixTexts(tableName: string, texts: Iterable<LangDict>): void {
  * le site affiche l'anglais. Les descriptions gardent leur texte.
  */
 export function dropBrokenNames(texts: Iterable<[string, LangDict]>): void {
-  const dash = /^[-–—]/;
+  const dash = /^[-–—](?!\s*\d)/; // « -50 % ! » est un vrai nom
   for (const [key, d] of texts)
     if (/_NAME/i.test(key) && d.en && dash.test(d.fr) && !dash.test(d.en)) d.fr = '';
 }
