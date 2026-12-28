@@ -27,7 +27,7 @@ Le seul autre `SetTrigger` d'un trigger de compétence dans tout le client est `
 
 Les templets du clip additionnel portent en général `CDamageTemplet.IsAdditiveAttack = True` : 13 lignes, celles des clips d'index 1 de Francesca, Parti et Sterope (S1 et B3), plus deux templets du burst de Kanon (`2000071_Skill_Burst1_*`, clip à trigger unique) ; ceux de Luna et de Poolside Regina ne le portent pas (§ 3.3). Le client ne lit ce drapeau qu'en simulation (`CCharacterBattle.DamageSimulation`, l.2948-2975, mode `IsYSLSimulator`), qui ne compte ces hits que si le buff passe : le simulateur du jeu applique la même règle. En combat, `CCharacter.EventAttackStart` (`CCharacter.cs` l.1338) ne le regarde pas : un templet additionnel posé directement dans un clip frappe sans condition (burst de Francesca, burst de Luna).
 
-Les transitions automatiques de l'animator (fin de clip vers l'état suivant, sans trigger) ne sont ni dans le code ni dans `anim-events.json`. Aucun des 12 cas n'en a besoin. Le seul indice qu'il en existe sur un skill est le S1 de Vera (201, § 3.3) : `Skill1` mène à `Battle_Approach`, sans event, et le clip à events `Skill_1_2` porte un trigger que rien dans le code ne pose.
+Les transitions automatiques de l'animator (fin de clip vers l'état suivant, sans trigger) ne sont ni dans le code ni dans `anim-events.json`. Aucun des 12 cas n'en a besoin. Aucun skill n'en montre (S1 de Vera 201, tranché au § 3.3).
 
 ### 1.3 Ce que voit le scan du facteur total
 
@@ -108,7 +108,7 @@ Ais : le clip d'index 0 (`2000096_Skill_3-1`) porte les templets de la chaîne `
 
 ### 3.3 Hors des douze : plusieurs triggers, un clip ou aucun au site
 
-- **Vera S1 201** (`Skill1,Skill1_2`) : `Skill1` mène à `Battle_Approach` sans event ; aucun buff de second trigger. Chaîne irrésolue au site (templets `2000002_Skill_1_3` à `_1_5` absents de la table), facteur de repli. Le seul skill où une transition automatique semble jouer : non tranché, sans enjeu de somme.
+- **Vera S1 201** (`Skill1,Skill1_2`) : `Skill1` mène à `Battle_Approach`, sans event, et à `2000002_Skill_1` (400 + 600 = 1 000 ‰). Aucun buff du kit ne choisit l'index 1, dont le clip porte des templets absents de la table (`2000002_Skill_1_3` à `_1_5`) : il n'est jamais joué. Tranché le 28/12/2026, la base est servie.
 - **Ame S3 6503** (`Skill3,Skill3_1,Skill3_2`, skip ×3) : `Skill3` n'existe pas dans `AC_2000065`, le S3 ne part que sous A ou B (§ 1.1). Deux variantes résolues par leurs clips : `second` sous A (`2000065_Skill_3`, 7 × 100 + 300 = 1 000 ‰) et `third` sous B (`2000065_Skill_3_2`, 7 × 100 + 500 = 1 200 ‰), les mêmes valeurs que les lignes `2000065_SKIP_A` et `_B` de l'état SKIP. La cellule montre A, ou B quand la cible est à 90 % de PV ou moins (21/12/2026, § 5.3).
 - **Poolside Regina S2 8502** (`Skill2,Skill2_2`) : suite additionnelle (cible boss, ou sans buff). Ses templets (`2000085_Skill_2_2_1`, `_2_2`) sont rattachés à 8505/8506 et ne portent pas `IsAdditiveAttack` ; `clips.ts` (l.141) écarte donc le clip, et la suite n'est jamais comptée.
 - **Gnosis Dahlia S1 9001** (`Skill1,Skill1_1`) : variante tirée (`BT_SECOND_TRIGGER`, 15 à 70 %). Le clip renforcé `2000090_Skill_1-1` porte des templets rattachés au skill 9002 : écarté de même, la variante n'existe pas au site.

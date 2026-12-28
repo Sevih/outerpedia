@@ -33,7 +33,8 @@ Sortie (JSON committé, lu par datagen/damage/clips.ts) :
   "<charId>": {                      # <charId> tiré du nom AC_<charId>
     "clips":    { "<clipName>": ["<data>", ...] },   # data BRUT, ordre du temps
     "triggers": { "<trigger>": ["<clipName>", ...] },# clips de l'état destination
-    "additive": { "<clipName>": [{"time": 1.234, "after": 2}, ...] }
+    "additive": { "<clipName>": [{"time": 1.234, "after": 2}, ...] },
+    "effects":  { "<clipName>": [{"id": "<templetId>", "after": 0}, ...] }
   }
 }
 Le champ `data` d'un EventAttackStart vaut `<templetId>,<param>` (le param —
@@ -47,6 +48,12 @@ l'ambiguïté).
 controller (spec § 1.2 — l'event qui enchaîne le trigger d'index 1 sous
 `BT_ADDITIVE_ATTACK_ON_EVENT`) ; `time` en secondes (3 décimales), `after` =
 nombre d'EventAttackStart du clip STRICTEMENT avant cet instant.
+
+`effects` (absent si aucun) : coups portés par un EFFET VISUEL. Un `EventEffect`
+joue un prefab de `prefabs/effect/` ; si son `CEffect.m_strDamageEffectTempletID`
+est rempli, l'effet frappe lui-même (`CEffect.cs`, `BeginAttack`), sans
+EventAttackStart. C'est le cas de Lisha, Lily, Laine et Cindy. `after` = nombre
+d'EventAttackStart du clip avant lui, comme `additive`.
 
 Même famille que les scripts UnityPy de datagen/assets (exception assumée du
 « tout-TS », cf. datagen/README.md) : local, jamais dans le build/CI, borné à
@@ -75,6 +82,7 @@ BUNDLES_DIR = GAMEDATA / 'files' / 'bundles'
 OUT = ROOT / 'datagen' / 'damage' / 'anim-events.json'
 
 PC_PREFIX = 'character/pc/'
+FX_PREFIX = 'prefabs/effect/'
 DEP_PREFIX = 'character/'  # dépendances qui peuvent porter des clips
 AC_NAME = re.compile(r'^AC_(\d+)$')  # controller de COMBAT (pas _Intro/_Lobby)
 
@@ -96,6 +104,38 @@ def clip_additive(tree: dict) -> list[dict]:
         e['time'] for e in (tree.get('m_Events') or []) if e.get('functionName') == 'EventAdditiveAttack'
     )
     return [{'time': round(t, 3), 'after': sum(1 for s in starts if s < t)} for t in adds]
+
+
+def effect_damage(by_name: dict[str, dict]) -> dict[str, str]:
+    """Nom de l'effet -> templet de dégâts qu'il porte (`CEffect`)."""
+    out: dict[str, str] = {}
+    for name, info in by_name.items():
+        path = BUNDLES_DIR / info['filename']
+        if not name.startswith(FX_PREFIX) or not path.exists():
+            continue
+        for obj in UnityPy.load(str(path)).objects:
+            if obj.type.name != 'MonoBehaviour':
+                continue
+            tree = obj.read_typetree()
+            templet = tree.get('m_strDamageEffectTempletID')
+            if templet:
+                go = obj.assets_file.objects[tree['m_GameObject']['m_PathID']].read_typetree()
+                out[go['m_Name']] = templet
+    if not out:
+        raise RuntimeError('aucun effet porteur de dégâts : `CEffect` a changé de forme')
+    return out
+
+
+def clip_effects(tree: dict, damage: dict[str, str]) -> list[dict]:
+    """Coups portés par les effets du clip, dans l'ordre du temps."""
+    starts = [e['time'] for e in attack_events(tree)]
+    plays = sorted(
+        (e['time'], templet)
+        for e in (tree.get('m_Events') or [])
+        if e.get('functionName') == 'EventEffect'
+        and (templet := damage.get(e.get('data', '').split(',')[0]))
+    )
+    return [{'id': templet, 'after': sum(1 for s in starts if s < t)} for t, templet in plays]
 
 
 def controller_triggers(
@@ -183,6 +223,7 @@ def extract() -> dict[str, dict]:
     manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
     by_name = {b.get('name', ''): b for b in manifest['bundleInfos']}
     infos = [b for name, b in by_name.items() if name.startswith(PC_PREFIX)]
+    fx_damage = effect_damage(by_name)
     out: dict[str, dict] = {}
     # Un bundle du manifeste que le client n'a pas encore livré (perso annoncé,
     # pas encore sorti : Demiurge Lambda 2000124 le jour du patch du 06/10/2026)
@@ -241,13 +282,19 @@ def extract() -> dict[str, dict]:
             names = [t.get('m_Name', '') for t in trees]
             events = {t['m_Name']: ev for t in trees if t.get('m_Name') and (ev := clip_events(t))}
             additive = {t['m_Name']: ad for t in trees if t.get('m_Name') and (ad := clip_additive(t))}
-            triggers = controller_triggers(ctrl, names, lambda n: n in events)
+            effects = {
+                t['m_Name']: fx for t in trees if t.get('m_Name') and (fx := clip_effects(t, fx_damage))
+            }
+            triggers = controller_triggers(ctrl, names, lambda n: n in events or n in effects)
             entry = out.setdefault(char_id, {'clips': {}, 'triggers': {}})
             referenced = {c for cl in triggers.values() for c in cl}
             entry['clips'].update({name: ev for name, ev in events.items() if name in referenced})
             kept = {name: ad for name, ad in additive.items() if name in referenced}
             if kept:
                 entry.setdefault('additive', {}).update(kept)
+            kept_fx = {name: fx for name, fx in effects.items() if name in referenced}
+            if kept_fx:
+                entry.setdefault('effects', {}).update(kept_fx)
             for trig, cl in triggers.items():
                 merged = set(entry['triggers'].get(trig, [])) | set(cl)
                 entry['triggers'][trig] = sorted(merged)
@@ -258,6 +305,8 @@ def extract() -> dict[str, dict]:
         entry['triggers'] = dict(sorted(entry['triggers'].items()))
         if 'additive' in entry:
             entry['additive'] = dict(sorted(entry['additive'].items()))
+        if 'effects' in entry:
+            entry['effects'] = dict(sorted(entry['effects'].items()))
     if unshipped:
         print(
             f'⚠ {len(unshipped)} bundle(s) du manifeste non livré(s) par ce client, '

@@ -918,13 +918,16 @@ return restant
    liaison skill → clips vient de `CharacterSkillTemplet.TriggerName` (données,
    pas convention), et le moteur fait une cascade § 8.2/8.3 PAR CLIP (§ 8.1) —
    les 26 observations des fixtures sont toutes exactes au point près, dont la
-   paire Francesca S2 qui a prouvé le découpage en clips. RESTE non résolu :
-   (a) les chaînes `clipsUnresolvedChains` (13 en 1.4.14 : trigger menant à
-   plusieurs états alternatifs, ou couverture partielle de la chaîne par les
-   clips) et les skills sans clips extraits — le moteur retombe sur
-   l'heuristique historique « Σ tables, comblée à 1000 sous 990 » (flag
-   `factorFilled`), bornée par les deux mesures Caren S1 (700 → 1000, 18/08)
-   et Noa S2 (999 brut, 22/08) ;
+   paire Francesca S2 qui a prouvé le découpage en clips. Ensuite :
+   (a) ~~chaînes `clipsUnresolvedChains`~~ — RÉSOLU le 28/12/2026 par le
+   client : un templet qu'aucune animation du skill ne joue ne frappe pas
+   (bursts de K, d'Aer) ; un index de trigger qu'aucun buff ne choisit n'est
+   jamais joué (Vera S1) ; un effet visuel peut porter le coup lui-même
+   (`CEffect.m_strDamageEffectTempletID`, `effects` d'`anim-events.json` :
+   Lisha, Lily, Laine, Cindy). Plus aucune chaîne irrésolue en 1.11.904. Un
+   skill sans clip extrait garde l'heuristique « Σ tables, comblée à 1000 sous
+   990 » (flag `factorFilled`). Approximation : le client ne compte pas les
+   coups d'effet dans la somme du clip, nous si ; l'écart n'est que d'arrondi ;
    (b) la valeur après la virgule du `data` des events (34.142, 45, 200…) —
    PAS un facteur : `CalcDamage` ne lit que `[0]` (C#, 26/08/2026) ; son
    consommateur, s'il existe, est ailleurs — non lu ;

@@ -378,7 +378,7 @@ export function buildDamageCharacters(): DamageCharactersData {
     }
     const offensive = levels.some((l) => l.damageFactor > 0);
     // Sans jointure, seul un skill offensif est résolu par ses clips (A82).
-    const { clipHitTemplets, unplayedChains, sharedTemplets, ...clips } =
+    const { clipHitTemplets, unplayedChains, unplayedTemplets, sharedTemplets, ...clips } =
       joinedHits.length || offensive
         ? resolveSkillClips(
             clipIndex,
@@ -400,10 +400,11 @@ export function buildDamageCharacters(): DamageCharactersData {
     // la jointure qu'aucun clip ne joue en sortent, les templets de ses clips
     // rattachés à d'autres skills y entrent (A81).
     const unplayed = new Set(unplayedChains);
+    const unplayedIds = new Set(unplayedTemplets);
     const hits = clipHitTemplets
       ? clipHitTemplets.map((t) => hitById.get(t)!)
       : [
-          ...joinedHits.filter((h) => !unplayed.has(h.chain)),
+          ...joinedHits.filter((h) => !unplayed.has(h.chain) && !unplayedIds.has(h.id)),
           ...(sharedTemplets ?? []).map((t) => hitById.get(t)!),
         ].sort(byHitOrder);
     // Burstable : règle PARTAGÉE avec le générateur skills (datagen/lib/burst)

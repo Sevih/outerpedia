@@ -105,13 +105,25 @@
  *  - un trigger du skill mène à PLUSIEURS clips à events (états alternatifs) ;
  *  - un clip retenu contient un templet absent de `CharacterDamageTemplet`
  *    (somme du clip incalculable) ;
- *  - une partie seulement des templets de la chaîne apparaît dans les clips
- *    (un segment a pu échapper à l'extraction — on ne sert pas un facteur
- *    partiel silencieusement) ;
- *  - un index ≥ 1 qu'aucun buff du kit ne choisit (Vera S1), un kit qui
- *    porte les DEUX types sur le même skill, ou une suite sans
+ *  - sans clip de base, une partie seulement des templets de la chaîne
+ *    apparaît dans les clips ;
+ *  - un kit qui porte les DEUX types sur le même skill, ou une suite sans
  *    `EventAdditiveAttack` dans le clip de base — chacun avec un
  *    `console.warn` nommé.
+ *
+ * Tranché par le client le 28/12/2026 :
+ *  - le clip de base fait foi même quand il ne joue qu'une PARTIE de la chaîne.
+ *    `CFormula.CalcDamage` ne somme que les `EventAttackStart` du clip joué, et
+ *    un coup ne part que de là ou d'un effet (ci-dessous) : un templet que rien
+ *    ne joue ne frappe pas, il sort des hits (`unplayedTemplets`). Burst de K :
+ *    `2000001_Skill_2_Upgrade_4` (300 ‰) n'est dans aucune animation ;
+ *  - un index ≥ 1 qu'aucun buff du kit ne choisit n'est jamais joué
+ *    (`GetUseTriggerName`, `EventAdditiveAttack`) : il est ignoré (Vera S1) ;
+ *  - un EFFET VISUEL peut porter le coup (`CEffect.m_strDamageEffectTempletID`,
+ *    `effects` d'anim-events.json) : Lisha, Lily, Laine, Cindy. Le client ne le
+ *    compte pas dans la somme du clip, chaque coup se calcule à part ; ici il
+ *    entre dans la cascade du clip, l'écart n'est que d'arrondi. Un effet au
+ *    templet absent de la table ne frappe pas (`CEffect` sort en erreur).
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -175,6 +187,9 @@ export interface SkillClipsResult {
    *  clip du skill ne joue — characters.ts les retire des hits (pas un champ
    *  de `characters.json`). */
   unplayedChains?: string[];
+  /** Clip de base : templets d'une chaîne jouée en partie que rien ne joue —
+   *  characters.ts les retire des hits (pas un champ de `characters.json`). */
+  unplayedTemplets?: string[];
   /** Clip de base PROPRE (cf. l'en-tête) : templets joués par ses clips que
    *  la jointure rattache à d'autres skills seulement — characters.ts les
    *  ajoute aux hits (pas un champ de `characters.json`). */
@@ -196,6 +211,8 @@ interface CharAnimEntry {
   /** `EventAdditiveAttack` par clip (instant en s, nombre d'EventAttackStart
    *  avant lui) — porté par anim-events.json depuis le 19/10/2026 (B64). */
   additive?: Record<string, { time: number; after: number }[]>;
+  /** Coups portés par un effet visuel, par clip (`after` : idem). */
+  effects?: Record<string, { id: string; after: number }[]>;
 }
 
 /** Ligne de `BuffTemplet` (niveau 1) — ce que le classement des index lit. */
@@ -268,12 +285,23 @@ export function buildClipIndex(): ClipIndex {
  */
 export function carrierTemplets(index: ClipIndex, modelId: string): Set<string> {
   const out = new Set<string>();
-  for (const seq of Object.values(index.chars.get(modelId)?.clips ?? {}))
+  const entry = index.chars.get(modelId);
+  for (const seq of Object.values(entry?.clips ?? {}))
     for (const e of seq) {
       const id = e.split(',')[0].trim();
       if (id) out.add(id);
     }
+  for (const list of Object.values(entry?.effects ?? {})) for (const e of list) out.add(e.id);
   return out;
+}
+
+/** Templets joués par un clip, dans l'ordre du temps : ses `EventAttackStart`,
+ *  et les effets qui frappent (au templet connu de la table). */
+function clipTemplets(index: ClipIndex, entry: CharAnimEntry, name: string): string[] {
+  const starts = (entry.clips[name] ?? []).map((e) => e.split(',')[0].trim()).filter(Boolean);
+  const effects = (entry.effects?.[name] ?? []).filter((e) => index.templet.has(e.id));
+  const at = (n: number): string[] => effects.filter((e) => e.after === n).map((e) => e.id);
+  return [...starts.flatMap((id, i) => [...at(i), id]), ...at(starts.length)];
 }
 
 /** Le perso qui PORTE le skill : son id, son animator, son origine de fusion. */
@@ -340,14 +368,16 @@ export function resolveSkillClips(
   // (états alternatifs : on ne choisit pas, chaînes marquées). Le clip d'un
   // index du skill lui appartient sans condition de templet (cf. l'en-tête).
   const clipOf = (trigger: string): DamageSkillClip | undefined => {
-    const withEvents = (entry.triggers[trigger] ?? []).filter((n) => entry.clips[n]?.length);
+    const withEvents = (entry.triggers[trigger] ?? []).filter(
+      (n) => clipTemplets(index, entry, n).length,
+    );
     if (withEvents.length > 1) {
-      flagChainsOf(withEvents.flatMap((n) => entry.clips[n].map((e) => e.split(',')[0].trim())));
+      flagChainsOf(withEvents.flatMap((n) => clipTemplets(index, entry, n)));
       return undefined;
     }
     if (!withEvents.length) return undefined;
     const name = withEvents[0];
-    const seq = entry.clips[name].map((e) => e.split(',')[0].trim()).filter(Boolean);
+    const seq = clipTemplets(index, entry, name);
     // Un templet hors table rend le clip incalculable.
     if (seq.some((t) => !index.templet.has(t))) {
       flagChainsOf(seq);
@@ -401,7 +431,15 @@ export function resolveSkillClips(
   const triggers = splitCsv(skill.triggerCsv ?? '');
   const skips = splitCsv(skill.triggerSkipCsv ?? '');
   const variants: DamageClipVariant[] = [];
+  // Un index ≥ 1 qu'aucun buff du kit ne choisit n'est jamais joué : son clip
+  // n'est même pas lu (celui de Vera S1 porte des templets hors table).
+  const chosen = (i: number): boolean =>
+    i === 0 ||
+    isAme ||
+    (i === 1 &&
+      (kitOf(SECOND_TRIGGER_TYPE, true).length > 0 || kitOf(ADDITIVE_TYPE, true).length > 0));
   for (let i = 0; i < triggers.length; i++) {
+    if (!chosen(i)) continue;
     const trigger = triggers[i];
     const clip = clipOf(trigger);
     const skipTrigger = skips[i];
@@ -459,12 +497,7 @@ export function resolveSkillClips(
     }
 
     const key = i === 0 ? VARIANT_KEYS[0] : gate ? VARIANT_KEYS[i] : undefined;
-    if (key === undefined) {
-      flagClip(clip);
-      flagClip(skipClip);
-      warn(`index ${i} (${trigger}) : aucun buff du kit ne le choisit`);
-      continue;
-    }
+    if (key === undefined) continue; // Ame, au-delà de l'index 2
     if (clip) variants.push({ key, trigger, ...(gate ? { gate } : {}), clip });
     if (skipClip && skipTrigger !== undefined)
       variants.push({
@@ -476,15 +509,19 @@ export function resolveSkillClips(
   }
   if (!variants.length && !unresolved.size) return {};
 
-  // Couverture par chaîne : tout ou rien. Une chaîne partiellement couverte
-  // (un segment a pu échapper à l'extraction) n'est PAS servie en facteur
-  // partiel ; une chaîne sans aucun event garde le fallback silencieux.
+  // Couverture par chaîne. Partielle : le clip de base fait foi, le reste de la
+  // chaîne n'est pas joué (cf. l'en-tête) ; sans clip de base, elle n'est PAS
+  // servie en facteur partiel. Une chaîne sans aucun event garde le fallback.
+  const hasBase = variants.some((v) => v.key === VARIANT_KEYS[0]);
+  const partial: string[] = [];
   const covered = new Set<string>();
   for (const v of variants)
     for (const c of [v.clip, v.additive?.clip]) for (const e of c?.events ?? []) covered.add(e.id);
   for (const [chain, ids] of chains) {
     const seen = [...ids].filter((t) => covered.has(t)).length;
-    if (seen > 0 && seen < ids.size) unresolved.add(chain);
+    if (seen === 0 || seen === ids.size) continue;
+    if (hasBase) partial.push(...[...ids].filter((t) => !covered.has(t)));
+    else unresolved.add(chain);
   }
   // Un clip dont les events du skill sont TOUS en chaînes irrésolues n'est
   // pas servi (le fallback § 12.4 les porte) ; un clip étranger au skill
@@ -520,8 +557,7 @@ export function resolveSkillClips(
   // `hitsUnresolved` (characters.ts).
   if (!hits.length && !clipHitTemplets) return {};
   // Clip de base propre (cf. l'en-tête) : les chaînes de la jointure
-  // qu'aucun clip ne joue n'ont pas d'état — sans chaîne irrésolue, une
-  // chaîne est jouée tout entière ou pas du tout (`covered`).
+  // qu'aucun clip ne joue n'ont pas d'état.
   const unplayedChains =
     base !== undefined && !foreign && !unresolved.size
       ? [...chains].filter(([, ids]) => ![...ids].some((t) => covered.has(t))).map(([c]) => c)
@@ -539,6 +575,9 @@ export function resolveSkillClips(
     ...(unresolved.size ? { clipsUnresolvedChains: [...unresolved].sort(ord) } : {}),
     ...(clipHitTemplets ? { clipHitTemplets } : {}),
     ...(unplayedChains.length ? { unplayedChains: unplayedChains.sort(ord) } : {}),
+    ...(partial.length && !unresolved.size && !foreign
+      ? { unplayedTemplets: partial.sort(ord) }
+      : {}),
     ...(sharedTemplets.length ? { sharedTemplets: sharedTemplets.sort(ord) } : {}),
   };
 }

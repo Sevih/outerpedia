@@ -261,8 +261,13 @@ describe('damage/characters.json — témoins vérifiés sur les tables (27/07-0
     const slotMap = new Map(aer.skills.map((s) => [s.slot, s.id]));
     expect(slotMap.get(2)).toBe('5502');
     expect(slotMap.get(21)).toBe('5521'); // burst 3
-    // La chaîne du S2 sert AUSSI les bursts 1/2 (jointure SkillID CSV).
-    expect(skills['5519'].hits.map((h) => h.id)).toEqual(skills['5502'].hits.map((h) => h.id));
+    // La chaîne du S2 sert AUSSI les bursts 1/2 (jointure SkillID CSV), dont
+    // l'animation ne joue pas le premier coup.
+    expect(skills['5519'].hits.map((h) => h.id)).toEqual([
+      '2000055_Skill_2_2',
+      '2000055_Skill_2_3',
+    ]);
+    expect(skills['5502'].hits.map((h) => h.id)).toContain('2000055_Skill_2_1');
     // Les facteurs par coup (200/100/400 au S2, 150/550 au burst 3, relevés le
     // 27/07/2026) sont l'équilibrage du jeu : seule la jointure est vérifiée.
     for (const id of ['5502', '5521'])
@@ -330,14 +335,20 @@ describe('damage/characters.json — affinité par perso (revue H1, 15/10/2026)'
 });
 
 describe('damage/characters.json — clips chez le porteur (revue R15, 17/10/2026)', () => {
-  const anim = animEventsData as unknown as Record<string, { clips: Record<string, string[]> }>;
+  const anim = animEventsData as unknown as Record<
+    string,
+    { clips: Record<string, string[]>; effects?: Record<string, { id: string }[]> }
+  >;
   const carrierOf = new Map<string, string>();
   for (const [id, c] of Object.entries({ ...characters, ...forms }))
     for (const r of c.skills) if (!carrierOf.has(r.id)) carrierOf.set(r.id, id);
   const played = (id: string): Set<string> =>
-    new Set(
-      Object.values(anim[id]?.clips ?? {}).flatMap((seq) => seq.map((e) => e.split(',')[0].trim())),
-    );
+    new Set([
+      ...Object.values(anim[id]?.clips ?? {}).flatMap((seq) =>
+        seq.map((e) => e.split(',')[0].trim()),
+      ),
+      ...Object.values(anim[id]?.effects ?? {}).flatMap((list) => list.map((e) => e.id)),
+    ]);
 
   it('tout clip d’un skill vient de l’animator de son PORTEUR', () => {
     const bad: string[] = [];
@@ -345,7 +356,8 @@ describe('damage/characters.json — clips chez le porteur (revue R15, 17/10/202
       const carrier = carrierOf.get(sid);
       for (const v of s.variants ?? [])
         for (const c of [v.clip, v.additive?.clip])
-          if (c && (!carrier || !anim[carrier]?.clips[c.name])) bad.push(`${sid} : ${c.name}`);
+          if (c && !(carrier && (anim[carrier]?.clips[c.name] || anim[carrier]?.effects?.[c.name])))
+            bad.push(`${sid} : ${c.name}`);
     }
     expect(bad).toEqual([]);
   });
@@ -462,8 +474,16 @@ describe('damage/characters.json — clips chez le porteur (revue R15, 17/10/202
       const total = s.variants![0].clip.events.reduce((t, e) => t + e.factor * e.count, 0);
       expect(total, sid).toBe(1500);
     }
-    // Restent irrésolus : les passifs de chaîne (sans `TriggerName`) et six
-    // skills dont le clip n'a aucun EventAttackStart extrait.
+    // Dual Attack de Lisha et de Lily : le coup est porté par un effet visuel.
+    for (const sid of ['509', '510', '1110']) {
+      const events = skills[sid].variants![0].clip.events;
+      expect(
+        events.reduce((t, e) => t + e.factor * e.count, 0),
+        sid,
+      ).toBe(1000);
+    }
+    // Restent irrésolus : les passifs de chaîne (sans `TriggerName`) et trois
+    // skills dont le clip ne frappe pas.
     const left = Object.values(skills).filter((s) => s.hitsUnresolved);
     expect(left.filter((s) => s.variants?.length)).toEqual([]);
     expect(
@@ -471,7 +491,7 @@ describe('damage/characters.json — clips chez le porteur (revue R15, 17/10/202
         .filter((s) => s.type !== 'SKT_CHAIN_PASSIVE')
         .map((s) => s.id)
         .sort(),
-    ).toEqual(['1110', '2119', '2120', '2121', '509', '510']);
+    ).toEqual(['2119', '2120', '2121']);
   });
 });
 
@@ -491,10 +511,10 @@ describe('anim-events — bundles de fusion et états d’approche (B64)', () =>
   fixed.push('3551', '3552', '3555', '3556', '3559', '3560', '3569', '3570', '3571');
   fixed.push('3751', '3753', '3755', '3756', '3757', '3759', '3760', '3769', '3770');
   fixed.push('4351', '4352', '4355', '4356', '4359', '4360', '4369', '4370', '4371');
-  // Aucun EventAttackStart dans leurs clips (Lisha, Lily, Laine, Cindy), passif
-  // sans trigger ou S2 d'Ame : repli § 12.4.
-  const justified = ['502', '505', '506', '519', '520', '1101', '1106', '2901', '3101'];
-  justified.push('6502');
+  // Coup porté par un effet visuel, sans EventAttackStart (Lisha, Lily, Laine, Cindy).
+  const byEffect = ['502', '505', '506', '519', '520', '1101', '1106', '2901', '3101'];
+  // S2 d'Ame, passif sans trigger : repli § 12.4.
+  const justified = ['6502'];
   // S3 d'Ame : sans clip à B64 (hits SKIP seuls), placé par F29 — les clips
   // de ses index 1 et 2 (templets de 6505) sont ses variantes A et B.
   const variantsF29 = ['6503'];
@@ -504,10 +524,11 @@ describe('anim-events — bundles de fusion et états d’approche (B64)', () =>
     expect(fixed.filter((sid) => !placed(sid))).toEqual([]);
   });
 
-  it('des 46 skills de C24, seuls les 10 justifiés restent sans clip', () => {
-    const c24 = [...fixed, ...justified, ...variantsF29];
+  it('des 46 skills de C24, seul le S2 d’Ame reste sans clip ; plus aucune chaîne irrésolue', () => {
+    const c24 = [...fixed, ...byEffect, ...justified, ...variantsF29];
     expect(c24).toHaveLength(46);
     expect(c24.filter((sid) => !placed(sid)).sort()).toEqual([...justified].sort());
+    expect(Object.keys(skills).filter((sid) => skills[sid].clipsUnresolvedChains)).toEqual([]);
     expect(skills['6503'].variants?.map((v) => [v.key, v.gate?.type])).toEqual([
       ['second', 'BT_2000065_A'],
       ['third', 'BT_2000065_B'],

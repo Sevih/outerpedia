@@ -5,7 +5,8 @@
  * → variante, `BT_ADDITIVE_ATTACK_ON_EVENT` → suite sur la base, avec
  * l'`EventAdditiveAttack` du clip de base — sans lui, chaîne irrésolue) ;
  * skip aligné sur l'index ; Ame A → `second`, B → `third` ; les deux types
- * → irrésolu ; `selfMet` dérivé des tables (le clip de base crée le buff du
+ * → irrésolu ; un index que rien ne choisit → ignoré ; les coups des effets
+ * visuels ; une chaîne jouée en partie ; `selfMet` dérivé des tables (le clip de base crée le buff du
  * groupe de la condition).
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -311,7 +312,7 @@ describe('resolveSkillClips — variantes par index (F29)', () => {
     ]);
   });
 
-  it('les deux types sur un même skill, ou un index 1 sans buff du kit : irrésolu, jamais deviné', () => {
+  it('les deux types sur un même skill : irrésolu ; un index 1 sans buff du kit n’est jamais joué', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const chars = {
       C: {
@@ -346,8 +347,20 @@ describe('resolveSkillClips — variantes par index (F29)', () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('non tranché'));
     const none = makeIndex({ chars, templets });
     const n = resolveSkillClips(none, carrier, skill({ triggerCsv: 'Skill1,Skill1_2' }), [], hits);
-    expect(n).toEqual({ clipsUnresolvedChains: ['C_Skill_1'] });
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('aucun buff du kit'));
+    expect(n.clipsUnresolvedChains).toBeUndefined();
+    expect(n.variants?.map((v) => [v.key, v.clip.name])).toEqual([['base', 'C_Skill_1']]);
+    expect(n.unplayedTemplets).toEqual(['C_Skill_1_2']);
+    // Vera S1 : l'index ignoré porte un templet hors table, sans effet sur la base.
+    const vera = makeIndex({ chars, templets: { C_Skill_1_1: { factor: 1000 } } });
+    const s = resolveSkillClips(
+      vera,
+      carrier,
+      skill({ triggerCsv: 'Skill1,Skill1_2' }),
+      [],
+      hitsOf('C_Skill_1', 1),
+    );
+    expect(s.clipsUnresolvedChains).toBeUndefined();
+    expect(s.variants?.map((v) => v.key)).toEqual(['base']);
   });
 
   it('un clip atteint par un index du skill lui appartient même si ses templets sont rattachés ailleurs', () => {
@@ -379,6 +392,76 @@ describe('resolveSkillClips — variantes par index (F29)', () => {
     );
     expect(r.variants?.[0].additive?.clip.name).toBe('C_Skill_2_2');
     expect(r.variants?.[0].additive?.selfMet).toBeUndefined();
+  });
+});
+
+describe('resolveSkillClips — ce qui frappe vraiment (client, 28/12/2026)', () => {
+  it('chaîne jouée en partie : le clip de base fait foi, le reste sort des hits (burst de K)', () => {
+    const index = makeIndex({
+      chars: {
+        C: {
+          clips: { C_Burst: ['C_Up_1,0', 'C_Up_2,0'] },
+          triggers: { Burst1: ['C_Burst'] },
+        },
+      },
+      templets: { C_Up_1: { factor: 400 }, C_Up_2: { factor: 600 }, C_Up_3: { factor: 300 } },
+    });
+    const r = resolveSkillClips(
+      index,
+      carrier,
+      skill({ type: 'SKT_BURST_1', triggerCsv: 'Burst1' }),
+      [],
+      hitsOf('C_Up', 3),
+    );
+    expect(r.clipsUnresolvedChains).toBeUndefined();
+    expect(r.variants?.[0].clip.events.map((e) => e.id)).toEqual(['C_Up_1', 'C_Up_2']);
+    expect(r.unplayedTemplets).toEqual(['C_Up_3']);
+  });
+
+  it('effets visuels : leurs coups entrent à leur place, un templet hors table ne frappe pas (Lisha)', () => {
+    const index = makeIndex({
+      chars: {
+        C: {
+          clips: { C_Skill_2: ['C_Skill_2_1,0', 'C_Skill_2_3,0'], C_Skill_5: [] },
+          triggers: { Skill2: ['C_Skill_2'], Skill5: ['C_Skill_5'] },
+          effects: {
+            C_Skill_2: [
+              { id: 'C_Skill_2_2', after: 1 },
+              { id: 'ABSENT', after: 2 },
+            ],
+            C_Skill_5: [{ id: 'C_Skill_4_1', after: 0 }],
+          },
+        },
+      },
+      templets: {
+        C_Skill_2_1: { factor: 300 },
+        C_Skill_2_2: { factor: 300 },
+        C_Skill_2_3: { factor: 400 },
+        C_Skill_4_1: { factor: 1000 },
+      },
+    });
+    const mixed = resolveSkillClips(
+      index,
+      carrier,
+      skill({ type: 'SKT_SECOND', triggerCsv: 'Skill2' }),
+      [],
+      hitsOf('C_Skill_2', 3),
+    );
+    expect(mixed.variants?.[0].clip.events.map((e) => e.id)).toEqual([
+      'C_Skill_2_1',
+      'C_Skill_2_2',
+      'C_Skill_2_3',
+    ]);
+    expect(mixed.clipsUnresolvedChains).toBeUndefined();
+    // Aucun EventAttackStart et aucune jointure : l'effet seul donne les hits.
+    const only = resolveSkillClips(
+      index,
+      carrier,
+      skill({ type: 'SKT_BACKUP_GROUND', triggerCsv: 'Skill5' }),
+      [],
+      [],
+    );
+    expect(only.clipHitTemplets).toEqual(['C_Skill_4_1']);
   });
 });
 

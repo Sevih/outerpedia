@@ -54,15 +54,13 @@ describe('Dual Attack', () => {
     );
   });
 
-  it('chaque héros a sa ligne ; sans chaîne de coups, elle le dit (Lisha, Lily)', () => {
-    const missing: string[] = [];
+  it('chaque héros a sa ligne, avec ses coups (Lisha et Lily : ceux de leurs effets)', () => {
     for (const id of Object.keys(data.characters.characters)) {
       const da = line(report({ a: id }), 'DA');
       expect(da, id).toBeDefined();
-      if (da.hitsUnresolved) missing.push(id);
-      else expect(normal(report({ a: id }), 'DA').totalDamage, id).toBeGreaterThan(0);
+      expect(da.hitsUnresolved, id).toBeFalsy();
+      expect(normal(report({ a: id }), 'DA').totalDamage, id).toBeGreaterThan(0);
     }
-    expect(missing).toEqual(['2000005', '2000011']);
   });
 
   // Gain attendu en ‰ dans la somme des buffs de dégâts (§ 9.1).
