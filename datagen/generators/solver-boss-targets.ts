@@ -446,6 +446,12 @@ function gateOf(e: BossPassiveEntry, effectName: (id: string) => string): Gate |
   return undefined;
 }
 
+/**
+ * Passifs connus et laissés de côté (décision du 28/12/2026) : ils ne servent que
+ * les Dual Attacks, hors de ce fichier. Tout autre passif perdu reste signalé.
+ */
+const LEFT_OUT = new Set(['Singularity_Passive_SHA_A_3', 'guild_raid_02_passive_1_3']);
+
 /** Projette les entrées d'un boss ; `lost` = celles que la forme ne sait pas dire. */
 export function projectPassives(
   entries: BossPassiveEntry[],
@@ -478,6 +484,7 @@ export function projectPassives(
       }
     }
     if (!effect || !gate) {
+      if (LEFT_OUT.has(e.buffId)) continue;
       lost.push(`${e.buffId} (${e.buff.type}, ${e.condition ?? 'sans condition'})`);
       continue;
     }

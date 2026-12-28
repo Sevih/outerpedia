@@ -330,6 +330,20 @@ describe('boss-targets.json — gardes du Chaos Rift', () => {
     ).not.toThrow();
   });
 
+  it('les deux passifs de Dual Attack laissés de côté se taisent, tout autre reste signalé', () => {
+    const lostOf = (buffId: string): string[] => {
+      const entry = {
+        buffId,
+        side: 'attacker',
+        buff: { type: 'BT_INCONNU', applyingType: 'OAT_RATE', value: 300 },
+      } as unknown as Parameters<typeof projectPassives>[0][number];
+      return projectPassives([entry], (id) => `effet ${id}`).lost;
+    };
+    expect(lostOf('guild_raid_02_passive_1_3')).toEqual([]);
+    expect(lostOf('Singularity_Passive_SHA_A_3')).toEqual([]);
+    expect(lostOf('guild_raid_02_passive_1_4')).toHaveLength(1);
+  });
+
   it('« a un buff » ou « a un débuff » selon la catégorie visée', () => {
     const labelOf = (conditionValue: number): string | undefined => {
       const entry = {
