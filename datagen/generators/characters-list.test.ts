@@ -5,7 +5,7 @@
  *   1. CŒURS PURS en synthétique : `buildCharactersList` end-to-end sur des deps
  *      construites à la main (résolution effet→id→clé, repli sur le `group`,
  *      ventilation par source, EE, ZÉRO faux positif sur un effet mécanique sans
- *      tooltip), plus `teamStatsFromDesc` (regex ally-stat, vocabulaire fermé),
+ *      tooltip), plus `lastingTeamBuffs` (buffs d'équipe permanents),
  *      `invertKeys` (préférence base sur variante) et `effectId`. Aucune table.
  *
  *   2. INVARIANTS RÉFÉRENTIELS sur `data/generated/characters-list.json` : clés
@@ -25,32 +25,33 @@ import {
   buildCharactersList,
   effectId,
   invertKeys,
-  teamStatsFromDesc,
+  lastingTeamBuffs,
   type CharactersListData,
   type CharactersListDeps,
 } from './characters-list';
 
 // ─── 1. Cœurs purs (synthétique) ─────────────────────────────────────────────
 
-describe('teamStatsFromDesc — stats d’équipe dans un texte de transcendance', () => {
-  const stats = (desc: string) => {
-    const s = new Set<string>();
-    teamStatsFromDesc(desc, s);
-    return [...s].sort();
-  };
-
-  it('capte le label ADJACENT au marqueur ally, insensible aux mots suivants', () => {
-    expect(stats('+5% Ally Team Speed each turn')).toEqual(['SPD']);
-    expect(stats('Increases Ally Resilience by 6%')).toEqual(['RES']);
-    expect(stats("Allies' DMG Incr +10%")).toEqual(['DMG UP%']);
+describe('lastingTeamBuffs — stats données à l’équipe pour tout le combat', () => {
+  const row = (BuffID: string, over: Record<string, string> = {}) => ({
+    BuffID,
+    Type: 'BT_STAT',
+    TargetType: 'MY_TEAM',
+    TurnDuration: '-1',
+    Value: '30',
+    ...over,
   });
 
-  it('plusieurs stats dans un même texte (labels PLEINS, pas les abréviations)', () => {
-    expect(stats('+5% Ally Team Speed and Allies Attack')).toEqual(['ATK', 'SPD']);
-  });
-
-  it('sans marqueur ally → rien (une montée de SPD en self ne compte pas)', () => {
-    expect(stats('Increases own Speed by 10%')).toEqual([]);
+  it('garde les buffs de stat permanents de toute l’équipe, rien d’autre', () => {
+    const kept = lastingTeamBuffs([
+      row('passif'),
+      row('premium', { Type: 'BT_STAT_PREMIUM', TargetType: 'MY_TEAM_WITHOUT_ME' }),
+      row('deux tours', { TurnDuration: '2' }),
+      row('soi', { TargetType: 'ME' }),
+      row('une classe', { TargetType: 'MY_TEAM_PRIEST' }),
+      row('dégâts', { Type: 'BT_DMG' }),
+    ]);
+    expect([...kept]).toEqual(['passif', 'premium']);
   });
 });
 
@@ -105,7 +106,9 @@ describe('buildCharactersList — agrégation end-to-end (synthétique)', () => 
       },
       UP: {
         type: 'unique_passive',
-        levels: [{ level: 1, desc: { ...emptyDict(), en: '+5% Ally Team Speed' } }],
+        // Le TEXTE annonce aussi de l'Effectiveness, sans buff derrière (Fortuna).
+        levels: [{ level: 1, desc: { ...emptyDict(), en: '+3% Ally Team Effectiveness' } }],
+        effects: [{ type: 'BT_STAT', target: 'my_team', buff: 'team_spd', stat: 'speed' }],
       },
       // Mécanique INTERNE sans statut nommé (dégâts proportionnels à une stat,
       // ni tooltip ni label, aucune chip) → JAMAIS comptée (zéro faux positif).
@@ -131,6 +134,7 @@ describe('buildCharactersList — agrégation end-to-end (synthétique)', () => 
     // EE lié à C1 : son passif porte le même buff ATK → source exclusiveEquip.
     ee: { E1: { character: 'C1', passives: [{ id: 'p1', level: 1, isAdd: false }] } },
     passives: { p1: { effects: [{ tooltip: 'tt_atk' }] } },
+    teamBuffs: new Set(['team_spd']),
   } as unknown as CharactersListDeps;
 
   it('résout les statuts nommés par source, ignore le mécanique, agrège le team bonus', () => {

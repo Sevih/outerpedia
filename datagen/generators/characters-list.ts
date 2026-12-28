@@ -10,7 +10,9 @@
  *   - `effectsBySource` : les mêmes, ventilés par SOURCE de skill (s1/s2/…) et par
  *     l'équipement exclusif (`exclusiveEquip`) ;
  *   - `teamBonuses` : stats données à TOUTE L'ÉQUIPE en permanence via le passif
- *     de TRANSCENDANCE (clés STAT_ICON : SPD/ATK/…) ;
+ *     de TRANSCENDANCE (clés STAT_ICON : SPD/ATK/…), lues dans ses BUFFS et non
+ *     dans son texte : celui de Fortuna annonce +3 % d'Effectiveness, mais aucun
+ *     de ses paliers ne porte de buff ;
  *
  * RÉSOLUTION DE CLÉ (le point délicat) : le `type` brut d'un effet de skill a
  * des variantes (`BT_STAT_PREMIUM`…) qui NE SONT PAS des clés de taxonomie. On
@@ -28,6 +30,7 @@
  * directe imprime des compteurs pour revue.
  */
 import { isMain } from '../lib/is-main';
+import { num, type Row } from '../lib/tables';
 import type { Character } from '../extractor/specs/character';
 import type { Skill } from './skills';
 import { effectNameKey, type Effect, type ResolvedEffect } from '../lib/effects';
@@ -59,25 +62,20 @@ export interface CharacterEffects {
   teamBonuses: string[];
 }
 
-/**
- * Vocabulaire FERMÉ des stats de bonus d'équipe (label du jeu → clé STAT_ICON).
- * Les noms pleins viennent des textes de transcendance (`+X% Ally Team <Stat>`) ;
- * les formes courtes (`DMG Incr`/`DMG Reduc`) sont des raccourcis propres à ces
- * textes (pas des noms de stat du glossaire) — d'où cette table, inchangée.
- */
+/** Stat d'un buff (slug de `StatType`) → clé STAT_ICON. */
 const TEAM_STAT: Record<string, string> = {
-  attack: 'ATK',
-  defense: 'DEF',
-  health: 'HP',
+  atk: 'ATK',
+  def: 'DEF',
+  hp: 'HP',
   speed: 'SPD',
-  'critical damage': 'CHD',
-  'critical hit chance': 'CHC',
-  effectiveness: 'EFF',
-  resilience: 'RES',
-  'dmg incr': 'DMG UP%',
-  'dmg reduc': 'DMG RED%',
-  penetration: 'PEN%',
-  lifesteal: 'LS',
+  critical_dmg: 'CHD',
+  critical_rate: 'CHC',
+  buff_chance: 'EFF',
+  buff_resist: 'RES',
+  damage_boost: 'DMG UP%',
+  dmg_reduce: 'DMG RED%',
+  pierce_power_rate: 'PEN%',
+  vampiric: 'LS',
 };
 
 /** Ordre canonique d'affichage des bonus d'équipe (déterminisme, ordre gardé). */
@@ -98,25 +96,22 @@ const TB_ORDER = [
 ];
 
 /**
- * Stats d'équipe repérées dans un texte de transcendance : un label du
- * vocabulaire fermé ADJACENT au marqueur « Ally/Allies[' Team] » (« +X% Ally Team
- * Speed », « Allies DMG Incr +X% », « Increases Ally Resilience by X% »). On
- * matche le LABEL connu directement (pas une capture ouverte) — insensible aux
- * mots qui le suivent (« … Speed each turn », « … Resilience by 6% »).
+ * Buffs de stat donnés à TOUTE l'équipe et qui durent le combat (`TurnDuration`
+ * -1 : passifs, et gains de chaque tour). Un buff de quelques tours n'en est pas
+ * (Tamamo-no-Mae : dégâts critiques, 2 tours après son S2).
  */
-const ALLY_STAT = new RegExp(
-  `all(?:ies|y)(?:['’]s?)?(?:\\s+team)?\\s+(${Object.keys(TEAM_STAT)
-    .sort((a, b) => b.length - a.length)
-    .join('|')})\\b`,
-  'gi',
-);
-
-export function teamStatsFromDesc(desc: string, into: Set<string>): void {
-  const flat = desc.replace(/\\n|\r?\n/g, ' ');
-  for (const m of flat.matchAll(ALLY_STAT)) {
-    const key = TEAM_STAT[m[1].toLowerCase()];
-    if (key) into.add(key);
-  }
+export function lastingTeamBuffs(buffRows: Row[]): Set<string> {
+  return new Set(
+    buffRows
+      .filter(
+        (b) =>
+          (b.Type === 'BT_STAT' || b.Type === 'BT_STAT_PREMIUM') &&
+          (b.TargetType === 'MY_TEAM' || b.TargetType === 'MY_TEAM_WITHOUT_ME') &&
+          b.TurnDuration === '-1' &&
+          num(b.Value) > 0,
+      )
+      .map((b) => b.BuffID),
+  );
 }
 
 export type CharactersListData = Record<string, CharacterEffects>;
@@ -157,6 +152,8 @@ export interface CharactersListDeps {
   ee: Record<string, ExclusiveItem>;
   /** Passifs référencés par les EE (id → passif, effets structurés). */
   passives: Record<string, Passive>;
+  /** `lastingTeamBuffs(BuffTemplet)`. */
+  teamBuffs: Set<string>;
 }
 
 /**
@@ -192,8 +189,18 @@ export function effectId(
 
 /** Construit la donnée liste (agrégats d'effets) pour tous les persos. */
 export function buildCharactersList(deps: CharactersListDeps): CharactersListData {
-  const { characters, skills, effects, byTooltip, byLabel, byKey, effectFilters, ee, passives } =
-    deps;
+  const {
+    characters,
+    skills,
+    effects,
+    byTooltip,
+    byLabel,
+    byKey,
+    effectFilters,
+    ee,
+    passives,
+    teamBuffs,
+  } = deps;
   const idToKey = invertKeys(byKey, effectFilters);
   // Les effets de CE build, pas ceux déjà validés : un effet neuf est filtrable
   // tout de suite, sans second passage. La curation reste celle du disque.
@@ -272,13 +279,13 @@ export function buildCharactersList(deps: CharactersListDeps): CharactersListDat
     for (const skillId of char.skills) {
       const sk = skills[skillId];
       if (!sk) continue;
-      // Bonus d'équipe : le passif de TRANSCENDANCE (unique_passive) décrit son
-      // gain d'équipe sur le desc PAR NIVEAU (SE_DESC_SKILL08_*).
-      // La BASE seulement : le texte du passif d'une forme de combat n'est pas
-      // tenu à jour (Demiurge Saeran transformée annonce du taux critique, ses
-      // buffs donnent de la pénétration, comme la base).
-      if (sk.type === 'unique_passive' && skillId === baseTranscend)
-        for (const lv of sk.levels ?? []) if (lv.desc?.en) teamStatsFromDesc(lv.desc.en, team);
+      // Bonus d'équipe : les buffs du passif de TRANSCENDANCE (unique_passive),
+      // celui de la base (une forme de combat a le sien, identique).
+      if (skillId === baseTranscend)
+        for (const e of sk.effects ?? []) {
+          const key = e.buff && teamBuffs.has(e.buff) ? TEAM_STAT[e.stat ?? ''] : undefined;
+          if (key) team.add(key);
+        }
       if (!sk.effects) continue;
       const source = SLOT_SOURCE[sk.type];
       for (const e of sk.effects) addEffect(e, source);
@@ -358,6 +365,7 @@ if (isMain(import.meta.url)) {
     const { buildEffectGlossary } = await import('../lib/effects');
     const { loadEffectFilters } = await import('../curated/effect-filters');
     const { buildEquipment } = await import('./equipment');
+    const { loadTable } = await import('../lib/tables');
     const { characters } = buildCharacters();
     const { skills } = buildSkills();
     const { effects, byTooltip, byLabel, byKey } = buildEffectGlossary();
@@ -372,6 +380,7 @@ if (isMain(import.meta.url)) {
       effectFilters: loadEffectFilters(),
       ee: equipment.ee,
       passives: equipment.passives,
+      teamBuffs: lastingTeamBuffs(loadTable('BuffTemplet')),
     });
     const n = Object.keys(data).length;
     const withBuff = Object.values(data).filter((c) => c.buff.length).length;

@@ -42,6 +42,7 @@ import { buildCharacters } from './extractor/specs/character';
 import { buildMonsters } from './extractor/specs/monster';
 import { buildMonsterSkills } from './generators/monster-skills';
 import { buildTranscend } from './extractor/transcend';
+import { loadTable } from './lib/tables';
 import { buildSlugMap } from './lib/slug';
 import { buildEquipment } from './generators/equipment';
 import { buildSolver, type SolverSetsView } from './generators/solver';
@@ -60,7 +61,7 @@ import { buildGameVersion } from './generators/game-version';
 import { buildStaminaCosts } from './generators/stamina-costs';
 import { buildBgmMapping } from './generators/bgm-mapping';
 import { buildWallpapers } from './generators/wallpapers';
-import { buildCharactersList } from './generators/characters-list';
+import { buildCharactersList, lastingTeamBuffs } from './generators/characters-list';
 import { buildEeEffects } from './generators/ee-effects';
 import { buildDamageScaling } from './generators/damage-scaling';
 import { buildSkills } from './generators/skills';
@@ -223,6 +224,7 @@ export async function buildProposal(): Promise<void> {
       effectFilters,
       ee: equipment.ee,
       passives: equipment.passives,
+      teamBuffs: lastingTeamBuffs(loadTable('BuffTemplet')),
     }),
   );
   // Effets comparables des EE (outil /contribute/ranking-helper) : clés de
