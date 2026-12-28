@@ -25,12 +25,12 @@
       "es": "Eficiencia de la Barra de Prioridad +100%, pero Velocidad -50%."
     },
     {
-      "en": "Non-attack skills increase critical damage taken by 100% (max 3 stacks).",
-      "jp": "非攻撃スキルで被会心ダメージが100%増加（最大3スタック）。",
-      "kr": "비공격 스킬 사용 시 받는 치명 피해 100% 증가 (최대 3중첩).",
-      "zh": "非攻击技能使受到的暴击伤害增加100%（最多3层）。",
-      "fr": "Les skills non-offensifs augmentent les dégâts critiques subis de 100% (max 3 stacks).",
-      "es": "Los skills que no sean de ataque aumentan el daño crítico recibido en 100% (máx. 3 stacks)."
+      "en": "A hero who uses a non-attack skill gains +100% Critical Damage (max 3 stacks).",
+      "jp": "攻撃以外のスキルを使用した味方は会心ダメージが100%増加（最大3スタック）。",
+      "kr": "공격이 아닌 스킬을 사용한 아군은 치명 피해 100% 증가 (최대 3중첩).",
+      "zh": "使用非攻击技能的我方角色暴击伤害增加100%（最多3层）。",
+      "fr": "Un héros qui utilise un skill non-offensif gagne +100% de dégâts critiques (max 3 stacks).",
+      "es": "Un héroe que usa un skill que no sea de ataque gana +100% de daño crítico (máx. 3 stacks)."
     },
     {
       "en": "Boss defense +500 each turn, resets on break.",
