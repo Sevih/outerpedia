@@ -2586,7 +2586,7 @@
       "jp": "寒気",
       "kr": "한기",
       "zh": "寒气",
-      "fr": "- Du froid.",
+      "fr": "",
       "es": "Frío"
     },
     "desc": {
@@ -3200,7 +3200,7 @@
       "jp": "防護",
       "kr": "방호",
       "zh": "防护",
-      "fr": "-Protection.",
+      "fr": "",
       "es": "Protección"
     },
     "desc": {
@@ -10016,7 +10016,7 @@
       "jp": "レジーナの専用装備",
       "kr": "레지나의 전용 장비",
       "zh": "蕾吉纳专属装备",
-      "fr": "- Le matériel exclusif de Regina.",
+      "fr": "",
       "es": "Equipo Exclusivo de Regina"
     },
     "desc": {
@@ -14477,7 +14477,7 @@
       "jp": "レジーナの専用装備",
       "kr": "레지나의 전용 장비",
       "zh": "蕾吉纳专属装备",
-      "fr": "- Le matériel exclusif de Regina.",
+      "fr": "",
       "es": "Equipo Exclusivo de Regina"
     },
     "desc": {

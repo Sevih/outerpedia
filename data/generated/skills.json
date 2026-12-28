@@ -30593,7 +30593,7 @@
       "jp": "クロスインパクト",
       "kr": "경호 종료",
       "zh": "护卫结束",
-      "fr": "- La protection de fin de mandat.",
+      "fr": "",
       "es": "Terminar protección"
     },
     "type": "ultimate",
@@ -31769,7 +31769,7 @@
       "jp": "クロスインパクト",
       "kr": "경호 종료",
       "zh": "护卫结束",
-      "fr": "- La protection de fin de mandat.",
+      "fr": "",
       "es": "Terminar protección"
     },
     "type": "ultimate",
@@ -51783,7 +51783,7 @@
       "jp": "ひいいいいいぃっ!!",
       "kr": "히이이이이이이이!!",
       "zh": "吚——！！",
-      "fr": "- Oui.",
+      "fr": "",
       "es": "¡Aaaaaaaaay!!"
     },
     "type": "ultimate",
@@ -73715,7 +73715,7 @@
       "jp": "挑発強化\\n(発動率UP/効果抵抗無視)",
       "kr": "도발 강화(확률 증가/저항 무시)",
       "zh": "强化挑衅\\n(及触发几率提升/无视效果抵抗)",
-      "fr": "- On s'enrichit, on se dégoûte. (Hausse des chances et de la résilience)",
+      "fr": "",
       "es": "Mejora la Provocación (Sube Probabilidad/Ignora Resistencia)"
     },
     "type": "burst_2",
@@ -81978,7 +81978,7 @@
       "jp": "挑発強化\\n(効果抵抗無視)",
       "kr": "도발 강화\\n(효과 저항 무시)",
       "zh": "强化挑衅\\n(无视效果抵抗)",
-      "fr": "- On s'enrichit, on se dégoûte.\\n(Ignore la résilience)",
+      "fr": "",
       "es": "Mejora Provocado\\n(Ignora Resistencia)"
     },
     "type": "burst_2",
@@ -119375,7 +119375,7 @@
       "jp": "祖国のために!",
       "kr": "애국심 대폭발",
       "zh": "爱国心大爆发",
-      "fr": "- Je ne sais pas.",
+      "fr": "",
       "es": "Patriotismo Explos."
     },
     "type": "second",
@@ -119725,7 +119725,7 @@
       "jp": "ハチの巣作り",
       "kr": "벌집 제조기",
       "zh": "蜂窝制造机",
-      "fr": "- Il est mort.",
+      "fr": "",
       "es": "Perforador"
     },
     "type": "ultimate",
@@ -125061,7 +125061,7 @@
       "jp": "数珠丸恒次",
       "kr": "쥬즈마루 츠네츠구",
       "zh": "数珠丸恒次",
-      "fr": "Je suis désolée.",
+      "fr": "",
       "es": "Juzumaru Tsunetsugu"
     },
     "type": "ultimate",
@@ -148876,7 +148876,7 @@
       "jp": "ラブリーパフォーマンス",
       "kr": "사랑스러운 독무",
       "zh": "可爱独舞",
-      "fr": "- C'est une belle chorégraphie.",
+      "fr": "",
       "es": "Encantada Coreografía"
     },
     "type": "second",
@@ -159887,7 +159887,7 @@
       "jp": "痺れたでしょ?",
       "kr": "짜릿하지?",
       "zh": "刺激吧？",
-      "fr": "- Ça fait froid, n'est-ce pas?",
+      "fr": "",
       "es": "¿No es escalofriante?"
     },
     "type": "first",
