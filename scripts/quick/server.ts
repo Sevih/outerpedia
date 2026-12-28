@@ -70,7 +70,6 @@ import {
   ITEMS_DEPS,
   MONSTERS_DEPS,
   NAMES_DEPS,
-  TRANSLATE_DEPS,
   acceptExtraction,
   addComics,
   addGuideVersionAction,
@@ -135,7 +134,6 @@ import {
   searchRewards,
   searchVideos,
   spriteFile,
-  translateNotes,
   videoMeta,
   type CharacterSheetChanges,
   type ComicBatch,
@@ -147,8 +145,8 @@ import {
   type RankChange,
   type Report,
 } from './actions';
-import { commitPaths } from './actions/git';
-import { confirmTranslations, lateTexts } from './actions/late-texts';
+import { lateTexts } from './actions/late-texts';
+import { translateTexts } from './actions/translate';
 import {
   REQUEST_BUDGET,
   REQUEST_EXAMPLES,
@@ -944,16 +942,12 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     // reste), le titre et les puces d'une entrée du journal. Aucun texte ne
     // s'écrit ici — la page pose le résultat dans son modèle, « Enregistrer »
     // fait le reste. Seule la liste des textes à retraduire se vide, dans son
-    // commit, quand une traduction en retard est rendue à l'identique. Sans clé ou sur un refus du moteur : `{ error }`, que le bouton
-    // affiche.
+    // commit, quand une traduction en retard est rendue à l'identique. Sans clé ou
+    // sur un refus du moteur : `{ error }`, que le bouton affiche.
     const { texts } = await body<{ texts?: unknown }>(req);
-    const sent = strings(texts);
-    const out = await translateNotes(sent, TRANSLATE_DEPS);
+    const out = await translateTexts(strings(texts));
     if ('error' in out) return json(res, out, 500);
-    const done = confirmTranslations(sent, out.results);
-    if (!done.length) return json(res, out);
-    const commit = await withGit(commitPaths(done, 'chore(quick): textes à retraduire'));
-    json(res, { ...out, git: commit.git, glossary: [...(out.glossary ?? []), ...commit.log] });
+    json(res, out.committed ? { ...out, git: gitView() } : out);
     return;
   }
 

@@ -5838,7 +5838,7 @@ describe('previewChangelogEntry — ce que la page /changelog montrerait', () =>
   });
 });
 
-describe('POST /api/translate — « Traduire » générique, par translateNotes', () => {
+describe('POST /api/translate — « Traduire » générique, par translateTexts', () => {
   it('le titre et les puces d’une entrée : un texte chacun, les résultats alignés', async () => {
     const calls: string[][] = [];
     const fake: TranslateDeps = {
@@ -5867,7 +5867,7 @@ describe('POST /api/translate — « Traduire » générique, par translateNotes
     expect(server).toContain(
       "(url.pathname === '/api/translate' || url.pathname === '/api/gear-reco/translate')",
     );
-    expect(server.match(/translateNotes\(/g)).toHaveLength(1);
+    expect(server.match(/translateTexts\(/g)).toHaveLength(1);
   });
 });
 
