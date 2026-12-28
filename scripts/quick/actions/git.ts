@@ -6,6 +6,7 @@ import { readCuratedJson } from '@datagen/lib/json';
 import { whenUnlocked } from '../../git-retry';
 import type { ComicsDeps } from './comics';
 import { type Outcome, type Report, journal, pushAssets } from './common';
+import { trackLateTexts } from './late-texts';
 import { textWarning } from './text-warning';
 
 // ---------------------------------------------------------------- git --------
@@ -77,6 +78,9 @@ export function gitState(cwd?: string): GitState {
  * journal en donne le compte, suivie d'un avertissement si un texte enregistré
  * sera refusé par les tests (`textWarning`).
  *
+ * Le commit emporte aussi la liste des textes à retraduire quand l'enregistrement
+ * la change (`late-texts.ts`).
+ *
  * Le commit ne porte QUE ces chemins : `git commit -- <chemins>` prend leur
  * contenu dans l'arbre de travail et laisse le reste de l'index tel quel. Un
  * fichier indexé au terminal pendant que quick tourne ne part donc pas avec
@@ -92,14 +96,15 @@ export function gitState(cwd?: string): GitState {
  * commit par pathspec), où ils ne voient d'indexé que ces chemins.
  */
 export function commitPaths(
-  paths: string[],
+  given: string[],
   message: string,
   report?: Report,
   cwd?: string,
 ): Outcome {
   const j = journal(report);
   // Sans chemin, `git commit --` committerait l'index entier.
-  if (!paths.length) return { ok: true, log: ['git : rien à committer.'] };
+  if (!given.length) return { ok: true, log: ['git : rien à committer.'] };
+  const paths = [...given, ...trackLateTexts(given, cwd)];
 
   // Les fichiers sont DÉJÀ écrits : sans commit, la page ne voit plus de
   // changement et n'a rien à renvoyer. La commande à taper, donc.

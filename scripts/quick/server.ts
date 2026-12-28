@@ -147,6 +147,8 @@ import {
   type RankChange,
   type Report,
 } from './actions';
+import { commitPaths } from './actions/git';
+import { confirmTranslations, lateTexts } from './actions/late-texts';
 import {
   REQUEST_BUDGET,
   REQUEST_EXAMPLES,
@@ -655,7 +657,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     // l'ordre du fichier, le statut de chacun à l'instant du SERVEUR (pas à
     // l'horloge du navigateur), les libellés et les squelettes que la page
     // n'a pas à recopier, la base des images pour la cover.
-    json(res, { ...eventsState(), imgBase: IMG_BASE });
+    json(res, { ...eventsState(), imgBase: IMG_BASE, late: lateTexts() });
     return;
   }
 
@@ -682,7 +684,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
   if (req.method === 'GET' && url.pathname === '/api/changelog/state') {
     // Lu du disque à chaque appel, comme les bannières : `changelog.json`, le
     // jour UTC, le roster, les gabarits et les libellés des types et des liens.
-    json(res, changelogState());
+    json(res, { ...changelogState(), late: lateTexts() });
     return;
   }
 
@@ -858,7 +860,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     // pas : l'item, ses rangs, ses chips, ses passifs).
     const out = await characterSheetState(url.searchParams.get('id') ?? '');
     if ('error' in out) return json(res, { error: out.error }, 404);
-    json(res, out);
+    json(res, { ...out, late: lateTexts() });
     return;
   }
 
@@ -906,7 +908,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     const id = url.searchParams.get('id') ?? undefined;
     if (id !== undefined && !characterRoster().roster.some((c) => c.id === id))
       return json(res, { error: `perso inconnu : ${id}` }, 404);
-    json(res, gearRecoState(id));
+    json(res, { ...gearRecoState(id), late: lateTexts() });
     return;
   }
 
@@ -939,13 +941,19 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
   ) {
     // « Traduire » : des textes anglais vers les cinq autres langues, d'UN
     // appel — les notes d'un perso (Gear reco, sous son adresse d'origine, qui
-    // reste), le titre et les puces d'une entrée du journal. Rien ne s'écrit
-    // ici — la page pose le résultat dans son modèle, « Enregistrer » fait le
-    // reste. Sans clé ou sur un refus du moteur : `{ error }`, que le bouton
+    // reste), le titre et les puces d'une entrée du journal. Aucun texte ne
+    // s'écrit ici — la page pose le résultat dans son modèle, « Enregistrer »
+    // fait le reste. Seule la liste des textes à retraduire se vide, dans son
+    // commit, quand une traduction en retard est rendue à l'identique. Sans clé ou sur un refus du moteur : `{ error }`, que le bouton
     // affiche.
     const { texts } = await body<{ texts?: unknown }>(req);
-    const out = await translateNotes(strings(texts), TRANSLATE_DEPS);
-    json(res, out, 'error' in out ? 500 : 200);
+    const sent = strings(texts);
+    const out = await translateNotes(sent, TRANSLATE_DEPS);
+    if ('error' in out) return json(res, out, 500);
+    const done = confirmTranslations(sent, out.results);
+    if (!done.length) return json(res, out);
+    const commit = await withGit(commitPaths(done, 'chore(quick): textes à retraduire'));
+    json(res, { ...out, git: commit.git, glossary: [...(out.glossary ?? []), ...commit.log] });
     return;
   }
 
@@ -1074,7 +1082,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
       url.searchParams.get('slug') ?? '',
     );
     if ('error' in out) return json(res, { error: out.error }, 404);
-    json(res, out);
+    json(res, { ...out, late: lateTexts() });
     return;
   }
 
@@ -1145,7 +1153,7 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     // roster, les paliers, les refs.
     const out = generalGuideState(url.searchParams.get('slug') ?? '', GENERAL_GUIDES_DEPS);
     if ('error' in out) return json(res, { error: out.error }, 404);
-    json(res, out);
+    json(res, { ...out, late: lateTexts() });
     return;
   }
 

@@ -32,6 +32,7 @@ import {
   state,
   stateLoaded,
 } from '../lib.js';
+import { lateIn } from '../late.mjs';
 import { effectTile, gameText, itemName, itemTile, noteHtml } from '../gear-view.mjs';
 import { heroFilters, openHeroPicker } from '../hero-picker.mjs';
 import { heroTile } from '../hero-tile.mjs';
@@ -272,6 +273,8 @@ function newLine(list, item) {
     k: `t${++seq}`,
     text,
     at: text[def()] ?? '',
+    // Le disque sait ses traductions en retard (`at` reste : c'est lui qui les rattache).
+    late: lateIn(sheet?.late)(text, def()),
     base: null,
     ...(list === 'synergies' ? { heroes: [...(item?.heroes ?? [])] } : {}),
   };
@@ -300,7 +303,9 @@ const sameAsDisk = (list) =>
 const en = (line) => (line.text[def()] ?? '').trim();
 /** Des traductions qui datent d'un autre anglais que celui saisi. */
 const stale = (line) =>
-  Boolean(en(line)) && en(line) !== line.at.trim() && others().some((l) => line.text[l]?.trim());
+  Boolean(en(line)) &&
+  (line.late || en(line) !== line.at.trim()) &&
+  others().some((l) => line.text[l]?.trim());
 const tally = (line) =>
   `${others().filter((l) => line.text[l]?.trim()).length} / ${others().length}`;
 
@@ -332,7 +337,8 @@ function underEn(text, en) {
  * traductions sont tapées à la main y compte), puis au premier rang libre.
  * `fresh` : les lignes nouvelles ; `orphans` : les rangs dont plus aucune
  * ligne ne reprend les traductions, retranchées à l'enregistrement ; `stale` :
- * une ligne nouvelle a pris la place d'une ligne traduite.
+ * une ligne nouvelle a pris la place d'une ligne traduite, ou une ligne en
+ * retard d'après le disque.
  */
 function colPlan(list) {
   const rows = lists[list];
@@ -358,7 +364,7 @@ function colPlan(list) {
     used,
     fresh: from.filter((n) => n === null).length,
     orphans: pool.filter((_, k) => lost(k)).length,
-    stale: from.some((n, i) => n === null && lost(i)),
+    stale: from.some((n, i) => (n === null ? lost(i) : pool[n].late && hasTr(pool[n].text))),
   };
 }
 /** Les rangs d'une colonne laissés sans anglais dont les traductions n'ont jamais traduit de ligne : tapés en trop. */
@@ -410,12 +416,13 @@ function colSettle(list) {
     const line = newLine(list);
     line.text = n === null ? { [def()]: en } : underEn(pool[n].text, en);
     line.at = n === null ? '' : pool[n].at;
+    line.late = n !== null && pool[n].late;
     return line;
   });
   const extra = colExtra(list, plan);
   spare[list] = pool
     .filter((l, k) => !used.has(k) && l.at.trim() && hasTr(l.text))
-    .map((l) => ({ at: l.at, text: underEn(l.text, '') }));
+    .map((l) => ({ at: l.at, late: l.late, text: underEn(l.text, '') }));
   lists[list] = [...rows, ...extra];
 }
 /**
@@ -2042,9 +2049,13 @@ async function translate() {
       for (const l of got) x.line.text[l] = out[l].trim();
       // L'anglais ENVOYÉ fait référence : retouché pendant l'appel, il reste « à retraduire ».
       // Une langue refusée garde sa vieille traduction : la ligne reste « à retraduire ».
-      const kept = x.line.at.trim() === x.en ? [] : refusedLangs(others(), out, x.line.text);
+      const fresh = !x.line.late && x.line.at.trim() === x.en;
+      const kept = fresh ? [] : refusedLangs(others(), out, x.line.text);
       if (kept.length) lost.push(...kept);
-      else x.line.at = x.en;
+      else {
+        x.line.at = x.en;
+        x.line.late = false;
+      }
       refused.delete(lineKey(x.list, x.line));
       filled += got.length;
       done.push(x.line);

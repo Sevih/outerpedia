@@ -393,6 +393,8 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         ee: EeDisk,
       ) => Saved;
       translated?: (texts: string[]) => unknown;
+      /** Les textes que le disque sait en retard. */
+      late?: [en: string, lang: string, text: string][];
       /** Le curé des chips de skills du disque (Aer), et un kit illisible. */
       chips?: { chipHide?: Chips; chipAdd?: Chips };
       kitError?: string;
@@ -482,6 +484,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         if (!row) return answer({ error: `perso inconnu : ${id}` }, 404);
         const cu = disk.curated[id] ?? {};
         return answer({
+          late: opts.late,
           char: { ...row, chain: 'join', tags: id === AER ? ['ignore-defense'] : [] },
           coreFusion: id === AER && Boolean(opts.coreFusion),
           curated: cu,
@@ -585,6 +588,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         if (!row) return answer({ error: `perso inconnu : ${id}` }, 404);
         const builds = disk.gear[id] ?? [];
         return answer({
+          late: opts.late,
           presets: GEAR_PRESETS,
           options: GEAR_OPTIONS,
           langs: { default: 'en', main: ['en', 'fr', 'es'], extra: ['jp', 'kr', 'zh'] },
@@ -2396,6 +2400,24 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     );
   });
 
+  it('une ligne que le disque sait en retard : « à retraduire » dès le chargement, même déplacée ; « Traduire » la réécrit', async () => {
+    const page = await character({
+      hash: PROS,
+      translated: deepl,
+      late: [[String(BEACH.en), 'fr', String(BEACH.fr)]],
+    });
+    const badge = () => page.text(page.all('#c-panel [data-card="pros"]')[0], '[data-stale]');
+    expect(badge()).toBe('à retraduire');
+    expect(page.count()).toBe('aucune modification');
+    page.type(page.col('pros'), `new\n${BEACH.en}`);
+    expect(page.col('pros', 'fr').value).toBe(`\n${BEACH.fr}`);
+    expect(badge()).toBe('à retraduire');
+    page.act('translate').click();
+    for (let i = 0; i < 4; i++) await page.settle();
+    expect(page.colText('pros', 'fr')).toBe(`fr:new\nfr:${BEACH.en}`);
+    expect(badge()).toBe('');
+  });
+
   it('« Traduire » : les lignes périmées ou pas encore traduites, d’UN appel — leurs cinq langues ÉCRASÉES, la colonne dépliée', async () => {
     const page = await character({ hash: PROS, translated: deepl });
     const button = page.act('translate');
@@ -4162,6 +4184,23 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.el('g-save').disabled).toBe(false);
     expect(page.all('#g-list [data-stale]')[0].textContent).toBe('à retraduire');
     expect(page.el('log').textContent).toContain('kr (1 texte)');
+  });
+
+  it('Gear reco : une note que le disque sait en retard est « à retraduire », et repart au traducteur', async () => {
+    const page = await character({
+      hash: `#character/${AER}`,
+      translated: deepl,
+      late: [['Crit first.', 'fr', 'Vieux.']],
+    });
+    page.disk.gear[AER][1].note = { en: 'Crit first.', fr: 'Vieux.' };
+    await page.gear();
+    page.all('#g-tabs [role="tab"]')[1].click();
+    expect(page.all('#g-list [data-stale]')[0].textContent).toBe('à retraduire');
+    expect(page.gearCount()).toBe('aucune modification');
+    page.act('translate', page.card()).click();
+    for (let i = 0; i < 4; i++) await page.settle();
+    expect(page.note('fr').value.replace(/^\n/, '')).toBe('fr:Crit first.');
+    expect(page.all('#g-list [data-stale]')[0].textContent).toBe('');
   });
 
   it('Gear reco : un anglais corrigé puis ENREGISTRÉ — « Traduire » n’a rien à faire, « Tout retraduire » réécrit ses cinq langues', async () => {

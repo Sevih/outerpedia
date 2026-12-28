@@ -156,6 +156,8 @@ describe('Événements — la page, sur le vrai markup', () => {
       hash?: string;
       saved?: (body: { list: EventRow[]; was: EventRow[] }, data: EventRow[]) => Saved;
       translated?: (texts: string[]) => unknown;
+      /** Les textes que le disque sait en retard. */
+      late?: [en: string, lang: string, text: string][];
     } = {},
   ) {
     vi.useFakeTimers();
@@ -195,7 +197,10 @@ describe('Événements — la page, sur le vrai markup', () => {
         calls.push(body ? { path, body } : { path });
       if (path === '/api/events/state') {
         data.reads += 1;
-        return answer(state(JSON.parse(JSON.stringify(data.events)) as EventRow[]));
+        return answer({
+          ...state(JSON.parse(JSON.stringify(data.events)) as EventRow[]),
+          late: opts.late,
+        });
       }
       if (path === '/api/events/preview') {
         const { texts } = body as { texts: string[] };
@@ -537,6 +542,20 @@ describe('Événements — la page, sur le vrai markup', () => {
     page.all('#ev-panel [data-act="translate"]')[0].click();
     await page.settle();
     expect(page.translated()).toHaveLength(2);
+  });
+
+  it('un texte que le disque sait en retard : « à retraduire » dès le chargement, réécrit par « Traduire »', async () => {
+    const page = await events({
+      hash: '#events/20260324-video',
+      late: [['Hero Video Event', 'fr', 'Événement vidéo']],
+    });
+    const badge = () => page.all('#ev-panel [data-text="meta.title"] [data-stale]')[0].textContent;
+    expect(badge()).toBe('à retraduire');
+    expect(page.count()).toBe('aucune modification');
+    page.all('#ev-panel [data-act="translate"]')[0].click();
+    await page.settle();
+    expect(page.field('meta.title', 'fr').value).toBe('fr Hero Video Event');
+    expect(badge()).toBe('');
   });
 
   it('pendant « Traduire », Enregistrer attend ; une langue refusée reste « à retraduire »', async () => {

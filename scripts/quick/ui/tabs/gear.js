@@ -17,6 +17,7 @@ import {
   stateLoaded,
   undoNote,
 } from '../lib.js';
+import { LATE, lateIn } from '../late.mjs';
 // Le mix de sets (un principal, des secondaires) : le module que les tests couvrent.
 import { composeSetCombos, splitSetCombos } from '../gear-sets.mjs';
 // La tuile d'item « comme /equipment » : idem, un module pur et testé.
@@ -118,7 +119,9 @@ function gFromDisk(disk, pieces) {
     noteKeys: Object.keys(disk.note ?? {}),
     // L'anglais dont datent les traductions : celui du disque, puis celui de
     // chaque « Traduire ». Propre à la page, jamais écrit.
-    noteAt: disk.note?.[gear.langs.default] ?? '',
+    noteAt: lateIn(gear.late)(disk.note, gear.langs.default)
+      ? LATE
+      : (disk.note?.[gear.langs.default] ?? ''),
   };
 }
 

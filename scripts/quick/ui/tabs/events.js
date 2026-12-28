@@ -26,6 +26,7 @@ import {
   state,
   stateLoaded,
 } from '../lib.js';
+import { LATE, lateIn } from '../late.mjs';
 import { noteHtml } from '../gear-view.mjs';
 
 /** Les sous-onglets d'un événement — ceux où un refus du store se pose. */
@@ -202,7 +203,9 @@ function allTexts(e) {
 }
 /** La photo des anglais : ce qui est « déjà traduit » au chargement. */
 const baseline = () => {
-  for (const r of rows) for (const t of allTexts(r.e)) at.set(t, t[def()] ?? '');
+  const late = lateIn(data.late);
+  for (const r of rows)
+    for (const t of allTexts(r.e)) at.set(t, late(t, def()) ? LATE : (t[def()] ?? ''));
 };
 
 // ------------------------------------------------------ le statut, les dates

@@ -16,6 +16,7 @@ import {
   state,
   stateLoaded,
 } from '../lib.js';
+import { lateIn } from '../late.mjs';
 import { heroTile } from '../hero-tile.mjs';
 
 // `/api/changelog/state` : le fichier curé dans son ordre, le jour UTC, le
@@ -138,7 +139,9 @@ function fromEntry(e, was = e) {
     was,
   };
   r.base = JSON.stringify(toEntry(r));
-  r.enAt = enOf(r);
+  // En retard d'après le disque : aucun anglais ne vaut référence.
+  const late = lateIn(data.late);
+  r.enAt = late(was?.title, def()) || late(was?.content, def()) ? '' : enOf(r);
   return r;
 }
 

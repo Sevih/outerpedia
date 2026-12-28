@@ -568,6 +568,8 @@ describe('Guides — la page, sur le vrai markup', () => {
       savedGeneral?: (body: SentGeneral, disk: General) => Saved;
       imported?: (body: unknown) => Saved;
       translated?: (texts: string[]) => unknown;
+      /** Les textes que le disque sait en retard. */
+      late?: [en: string, lang: string, text: string][];
       /** YouTube factice : la recherche sur la chaîne, la résolution d'une URL. */
       found?: (q: string) => unknown;
       resolved?: (input: string, title?: string) => unknown;
@@ -634,6 +636,7 @@ describe('Guides — la page, sur le vrai markup', () => {
         const d = gen[slug];
         if (!d) return answer({ error: `guide général non éditable : ${slug}` }, 404);
         return answer({
+          late: opts.late,
           guide: {
             category: 'general-guides',
             slug,
@@ -711,6 +714,7 @@ describe('Guides — la page, sur le vrai markup', () => {
         const gr = key === 'guild-raid/frost-legion';
         const [category, slug] = key.split('/');
         return answer({
+          late: opts.late,
           guide: {
             category,
             slug,
@@ -1657,6 +1661,20 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.all('#gd-panel [data-text="tips.0"] [data-stale]')[0].textContent).toBe(
       'à retraduire',
     );
+  });
+
+  it('un texte que le disque sait en retard : « à retraduire » dès le chargement, réécrit par « Traduire »', async () => {
+    const page = await guides({
+      hash: `${JC}/tips`,
+      late: [['Tip one {B/BT_BARRIER}', 'fr', 'Astuce un']],
+    });
+    const badge = () => page.all('#gd-panel [data-text="tips.0"] [data-stale]')[0].textContent;
+    expect(badge()).toBe('à retraduire');
+    expect(page.count()).toBe('aucune modification');
+    page.all('#gd-panel [data-act="translate"]')[0].click();
+    await page.settle();
+    expect(page.val(page.field('tips.0', 'fr'))).toBe('fr Tip one {B/BT_BARRIER}');
+    expect(badge()).toBe('');
   });
 
   it('« Traduire » : un conseil ajouté depuis le chargement garde le français écrit à la main', async () => {

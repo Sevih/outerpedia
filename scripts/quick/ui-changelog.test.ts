@@ -268,6 +268,8 @@ describe('Journal du site — la page, sur le vrai markup', () => {
       hash?: string;
       saved?: (body: Call['body']) => unknown;
       translated?: (texts: string[]) => unknown;
+      /** Les textes que le disque sait en retard. */
+      late?: [en: string, lang: string, text: string][];
       /** L'état répond autre chose que 200 : un serveur plus vieux que l'onglet (404), le moteur (500). */
       stateDown?: { status: number; body: unknown };
       /** `/api/character/roster` : ses lignes (aucune, par défaut), ou `'down'` — il ne répond pas. */
@@ -312,7 +314,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
             status: opts.stateDown.status,
             json: async () => opts.stateDown?.body,
           };
-        return answer(served.state);
+        return answer({ ...served.state, late: opts.late });
       }
       if (path.startsWith('/api/changelog/fill?')) {
         fills.push(decodeURIComponent(path.slice(path.indexOf('?') + 1)).replace(/\+/g, ' '));
@@ -737,6 +739,16 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     await page.settle();
     await page.settle();
     expect(page.calls).toHaveLength(2);
+  });
+
+  it('une puce que le disque sait en retard : l’entrée est « à retraduire » dès le chargement', async () => {
+    const page = await journal({ late: [['Lambda added.', 'fr', 'Lambda ajouté.']] });
+    await page.toggle('Demiurge Lambda');
+    const stale = () => page.texts(page.item('Demiurge Lambda'), '[data-stale]')[0];
+    expect(stale()).toBe('à retraduire');
+    (page.item('Demiurge Lambda').querySelector('[data-act="translate"]') as HTMLElement).click();
+    await page.settle();
+    expect(stale()).toBe('');
   });
 
   it('pendant « Traduire », Enregistrer attend ; une langue refusée laisse l’entrée « à retraduire »', async () => {

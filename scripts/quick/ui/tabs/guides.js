@@ -31,6 +31,7 @@ import {
   state,
   stateLoaded,
 } from '../lib.js';
+import { LATE, lateIn } from '../late.mjs';
 import { alignLines } from '../block-items.mjs';
 import { noteHtml } from '../gear-view.mjs';
 import { guideFight } from '../guide-fight.mjs';
@@ -3146,7 +3147,8 @@ function genInput(el) {
 
 /** La photo des anglais d'un guide général : ce qui est « déjà traduit » au chargement. */
 function genBaseline() {
-  for (const t of genTexts()) at.set(t, t[def()] ?? '');
+  const late = lateIn(sheet.late);
+  for (const t of genTexts()) at.set(t, late(t, def()) ? LATE : (t[def()] ?? ''));
 }
 
 /**
@@ -3936,7 +3938,9 @@ function showVersion(i) {
 // ------------------------------------------------------ le guide
 /** La photo des anglais : ce qui est « déjà traduit » au chargement. */
 function baseline() {
-  for (const t of [...allTexts(draft), meta.title, meta.description]) at.set(t, t[def()] ?? '');
+  const late = lateIn(sheet.late);
+  for (const t of [...allTexts(draft), meta.title, meta.description])
+    at.set(t, late(t, def()) ? LATE : (t[def()] ?? ''));
 }
 
 /**
