@@ -78,6 +78,7 @@ import {
   journal,
   sameJson,
 } from './common';
+import { TRANSLATE_DEPS, translateNotes } from './gear-reco';
 import { commitPaths, gitRaw } from './git';
 import { VIDEO_META_PATH, refreshVideoCache } from './videos';
 
@@ -235,7 +236,10 @@ export interface GuidesDeps extends GuidesDisk {
     slug: string,
     newKey: string,
     fromKey: string,
+    label?: LocalizedText | null,
   ) => Promise<string[]>;
+  /** Le nom d'une version nouvelle, vers les autres langues. */
+  translate: (texts: string[]) => ReturnType<typeof translateNotes>;
   /** Les fichiers de `dir` (relatif au dépôt) qui diffèrent de `HEAD`. */
   dirty: (dir: string) => string[];
   /** Re-date un `meta.json` ; `false` s'il portait déjà cette date. */
@@ -269,6 +273,7 @@ export const GUIDES_DEPS: GuidesDeps = {
   saveDraft: saveGuideDraft,
   patchMeta: patchGuideMetaFields,
   addVersion: addGuideVersion,
+  translate: (texts) => translateNotes(texts, TRANSLATE_DEPS),
   dirty: (dir) => gitDirtyFiles(dir),
   stamp: stampMeta,
   today: todayLocal,
@@ -1121,25 +1126,61 @@ export async function saveGuide(
  * par défaut du site, copie conforme de la précédente sous une autre date. Le
  * prochain « Enregistrer » l'emporte avec ses retouches, dans son commit ; la
  * page le dit. Rend le brouillon relu, la version nouvelle découverte.
+ *
+ * `name` : son nom affiché, en anglais. Celui de la source garde ses traductions,
+ * un autre est traduit ici (nulle part ailleurs quick ne l'édite), vide n'en pose
+ * aucun ; absent, la version garde celui de la source.
  */
 export async function addGuideVersionAction(
   category: string,
   slug: string,
   newKey: unknown,
   fromKey: unknown,
+  name?: unknown,
   deps: GuidesDeps = GUIDES_DEPS,
 ): Promise<Outcome & { draft?: GuideDraft; version?: string }> {
   const key = String(newKey ?? '').trim();
   const from = String(fromKey ?? '').trim();
-  const errors = await deps.addVersion(category, slug, key, from);
+  const { label, note } = await versionLabel(category, slug, from, name, deps);
+  const errors = await deps.addVersion(category, slug, key, from, label);
   if (errors.length) return { ok: false, log: errors };
   return {
     ok: true,
     log: [
       `version ${key} créée sur le disque${from ? ` (copie de ${from}, sans son épinglage, visible)` : ' (vierge)'} — pas committée : « Enregistrer » l’emportera.`,
+      ...note,
     ],
     draft: deps.draft(category, slug),
     version: key,
+  };
+}
+
+/** Le nom à poser sur une version nouvelle (cf. `addGuideVersionAction`), et ce qu'il y a à en dire. */
+async function versionLabel(
+  category: string,
+  slug: string,
+  from: string,
+  name: unknown,
+  deps: GuidesDeps,
+): Promise<{ label?: LocalizedText | null; note: string[] }> {
+  if (typeof name !== 'string') return { note: [] };
+  const en = name.trim();
+  if (!en) return { label: null, note: [] };
+  const source = from
+    ? deps.draft(category, slug).versions.find((v) => v.key === from)?.labelOverride
+    : undefined;
+  if (source?.en === en) return { note: [] };
+  const out = await deps.translate([en]);
+  if ('error' in out)
+    return { label: { en }, note: [`nom « ${en} » en anglais seulement : ${out.error}`] };
+  const label = { en, ...out.results[0] };
+  return {
+    label,
+    note: [
+      `nom : ${Object.entries(label)
+        .map(([l, x]) => `${l} « ${x} »`)
+        .join(', ')}`,
+    ],
   };
 }
 

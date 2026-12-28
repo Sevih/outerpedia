@@ -8486,7 +8486,8 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
       pins: 0,
       save: [] as GuideDraft[],
       meta: [] as unknown[],
-      add: [] as [string, string][],
+      add: [] as unknown[][],
+      translate: [] as string[][],
       dirty: [] as string[],
       stamp: [] as [string, string][],
       git: [] as [string[], string][],
@@ -8555,8 +8556,12 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
         calls.meta.push(p);
         return over.metaOk ?? true;
       },
-      addVersion: async (_c, _s, k, f) => {
-        calls.add.push([k, f]);
+      translate: async (texts) => {
+        calls.translate.push(texts);
+        return { results: [{ fr: 'Traduit' }], provider: 'deepl' };
+      },
+      addVersion: async (_c, _s, k, f, label) => {
+        calls.add.push(label === undefined ? [k, f] : [k, f, label]);
         return over.addErrors ?? [];
       },
       dirty: (dir) => {
@@ -9409,6 +9414,7 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
         'annihilator',
         ' 2026-11 ',
         '2026-10',
+        undefined,
         fake,
       );
       expect(r.ok).toBe(true);
@@ -9420,9 +9426,37 @@ describe('guidesOverview, guideDraftState, saveGuide, addGuideVersionAction — 
       expect(calls.stamp).toEqual([]);
     });
 
+    it('le nom : celui de la source gardé, un autre traduit, vide retiré', async () => {
+      const { calls, fake } = deps();
+      const label = { en: 'Legacy', fr: 'Ancienne' };
+      const named = { ...fake, draft: () => ({ ...JC_DRAFT, versions: [{ ...JC_DRAFT.versions[0], key: '2026-10', labelOverride: label }] }) }; // prettier-ignore
+      const add = (name: string, d = named) =>
+        addGuideVersionAction('joint-challenge', 'annihilator', '2026-11', '2026-10', name, d);
+      await add(' Legacy ');
+      await add('');
+      expect(calls.translate).toEqual([]);
+      expect((await add('Winter')).log[1]).toBe('nom : en « Winter », fr « Traduit »');
+      const failed = { ...named, translate: async () => ({ error: 'pas de clé' }) };
+      expect((await add('Winter', failed)).log[1]).toContain('en anglais seulement : pas de clé');
+      expect(calls.translate).toEqual([['Winter']]);
+      expect(calls.add).toEqual([
+        ['2026-11', '2026-10'],
+        ['2026-11', '2026-10', null],
+        ['2026-11', '2026-10', { en: 'Winter', fr: 'Traduit' }],
+        ['2026-11', '2026-10', { en: 'Winter' }],
+      ]);
+    });
+
     it('les refus du store sont rendus tels quels', async () => {
       const { fake } = deps({ addErrors: ['Version 2026-10 already exists.'] });
-      const r = await addGuideVersionAction('joint-challenge', 'annihilator', '2026-10', '', fake);
+      const r = await addGuideVersionAction(
+        'joint-challenge',
+        'annihilator',
+        '2026-10',
+        '',
+        undefined,
+        fake,
+      );
       expect(r).toEqual({ ok: false, log: ['Version 2026-10 already exists.'] });
     });
   });

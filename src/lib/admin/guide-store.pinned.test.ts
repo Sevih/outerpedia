@@ -210,6 +210,15 @@ describe('dupliquer une version — `hidden` RESTE derrière', () => {
     expect(readVersion('2026-03')).toEqual({ label, hidden: true });
   });
 
+  it('un nom donné remplace celui de la source ; `null` n’en laisse aucun', async () => {
+    writeFileSync(vjson('2026-03'), JSON.stringify({ label, hidden: true }), 'utf8');
+    expect(await addGuideVersion(CAT, SLUG, '2026-08', '2026-03', { en: 'Winter' })).toEqual([]);
+    expect(readVersion('2026-08')).toEqual({ label: { en: 'Winter' } });
+    rmSync(join(versions, '2026-08'), { recursive: true });
+    expect(await addGuideVersion(CAT, SLUG, '2026-08', '2026-03', null)).toEqual([]);
+    expect(existsSync(vjson('2026-08'))).toBe(false);
+  });
+
   it('source visible : `version.json` copié tel quel', async () => {
     writeFileSync(vjson('2026-03'), JSON.stringify({ label }), 'utf8');
     await addGuideVersion(CAT, SLUG, '2026-08', '2026-03');

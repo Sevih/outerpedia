@@ -1894,6 +1894,9 @@ describe('Guides — la page, sur le vrai markup', () => {
     const page = await guides({ hash: JC });
     page.all('#gd-versions [data-act="add-version"]')[0].click();
     expect(page.el('gd-newkey')).not.toBeNull();
+    // Le nom de la version choisie est proposé, et suit le choix.
+    expect(page.el('gd-newname').value).toBe('');
+    page.el('gd-newname').value = 'Legacy';
     page.el('gd-newkey').value = '2026-11';
     page.all('#gd-versions [data-act="create-version"]')[0].click();
     await page.settle();
@@ -1906,6 +1909,7 @@ describe('Guides — la page, sur le vrai markup', () => {
           slug: 'annihilator',
           newKey: '2026-11',
           fromKey: '2026-10',
+          name: 'Legacy',
         },
       },
     ]);

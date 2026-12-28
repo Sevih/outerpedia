@@ -442,13 +442,16 @@ async function writeVersionHidden(path: string, hidden: boolean): Promise<void> 
 /**
  * Crée une nouvelle version (VERSIONNÉ). `fromKey` renseigné → duplique cette
  * version « pour servir de base » ; vide → version VIERGE (première version d'un
- * guide qui n'en a pas encore, ex. world-boss). Renvoie les écarts (vide = OK).
+ * guide qui n'en a pas encore, ex. world-boss). `label` : son nom affiché ; absent,
+ * celui de la source ; `null`, aucun (le site montre la date). Renvoie les écarts
+ * (vide = OK).
  */
 export async function addGuideVersion(
   category: string,
   slug: string,
   newKey: string,
   fromKey: string,
+  label?: LocalizedText | null,
 ): Promise<string[]> {
   // Catégorie en LISTE BLANCHE, comme `saveGuideDraft` : sans elle, le
   // `mkdirSync` plus bas créait un dossier parasite pour n'importe quelle
@@ -503,6 +506,15 @@ export async function addGuideVersion(
       // copie naît VISIBLE, son `label` gardé ; vidé, le fichier disparaît.
       if (file === 'version.json') await writeVersionHidden(resolve(dst, file), false);
     }
+  }
+  if (label !== undefined) {
+    const path = resolve(dst, 'version.json');
+    const next = existsSync(path)
+      ? (JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>)
+      : {};
+    if (label) next.label = label;
+    else delete next.label;
+    await writeOrRemove(path, Object.keys(next).length ? next : null);
   }
   return [];
 }

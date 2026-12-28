@@ -1107,12 +1107,13 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
   if (req.method === 'POST' && url.pathname === '/api/guides/version') {
     // « ＋ version » : écrit le dossier de la version, ne committe PAS — le
     // prochain « Enregistrer » l'emporte. Rend le brouillon relu.
-    const { category, slug, newKey, fromKey } = await body<Record<string, unknown>>(req);
+    const { category, slug, newKey, fromKey, name } = await body<Record<string, unknown>>(req);
     const out = await addGuideVersionAction(
       String(category ?? ''),
       String(slug ?? ''),
       newKey,
       fromKey,
+      name,
     );
     json(res, out, out.ok ? 200 : 400);
     return;

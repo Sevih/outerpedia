@@ -799,6 +799,7 @@ function versionsBar() {
   const isRaid = Boolean(spec().raid);
   const sources = draft.versions.filter((x) => !isRaid || (x.raid && !rLegacy(x.raid)));
   const month = isRaid ? new Intl.DateTimeFormat('sv-SE').format(new Date()).slice(0, 7) : '';
+  const nameOf = (key) => sources.find((x) => x.key === key)?.labelOverride?.[def()] ?? '';
   const form = adding
     ? `<div class="form gd-addv">
         <div class="field"><label for="gd-newkey">Nouvelle version (AAAA-MM)</label><input id="gd-newkey" class="w-text mono" placeholder="2026-11" value="${esc(month)}" autocomplete="off" /></div>
@@ -811,6 +812,7 @@ function versionsBar() {
               ? '<span class="gd-ko">Aucune version au gabarit à dupliquer.</span>'
               : '<span class="lbl">Première version : vierge.</span>'
         }
+        <div class="field"><label for="gd-newname">Nom affiché, en anglais (vide : la date)</label><input id="gd-newname" class="w-text" value="${esc(nameOf(sources[0]?.key))}" autocomplete="off" /></div>
         <button class="btn ghost" type="button" data-act="create-version">Créer la version</button>
         <button class="btn ghost sm" type="button" data-act="cancel-version">annuler</button>
         <span class="lbl">Écrit le dossier sans committer : « Enregistrer » l’emportera.</span>
@@ -830,6 +832,16 @@ function versionsBar() {
       ? 'Méta et Intro valent pour tout le guide ; Combat, Phase 1 et Phase 2 sont ceux de la version.'
       : 'Méta, Combat et Intro valent pour tout le guide ; l’état du boss, Tips, Notes, Persos, Équipe et Vidéos sont ceux de la version.'
   }</span></div>${hide}${form}${note}`;
+  // Le nom proposé suit la version choisie, tant qu'il n'est pas retouché.
+  const from = $('gd-fromkey');
+  if (form && from) {
+    let proposed = nameOf(from.value);
+    from.onchange = () => {
+      const name = $('gd-newname');
+      if (name.value === proposed) name.value = nameOf(from.value);
+      proposed = nameOf(from.value);
+    };
+  }
   if (focused) el.querySelector('[data-vhidden]')?.focus();
 }
 
@@ -3772,7 +3784,7 @@ $('gd-versions').onchange = (e) => {
   marks();
 };
 $('gd-versions').onkeydown = (e) => {
-  if (e.key === 'Enter' && e.target.id === 'gd-newkey') {
+  if (e.key === 'Enter' && ['gd-newkey', 'gd-newname'].includes(e.target.id)) {
     e.preventDefault();
     createVersion();
   }
@@ -4074,6 +4086,7 @@ $('gd-save').onclick = async () => {
 async function createVersion() {
   const key = $('gd-newkey')?.value.trim() ?? '';
   const from = $('gd-fromkey')?.value ?? '';
+  const name = $('gd-newname')?.value.trim() ?? '';
   if (!key) return log(['Clé de version requise (AAAA-MM).'], false);
   if (changes() || tr.busy)
     return log(
@@ -4088,7 +4101,13 @@ async function createVersion() {
   }
   log([], undefined, `création de la version ${key}`);
   try {
-    const r = await post('/api/guides/version', { category, slug, newKey: key, fromKey: from });
+    const r = await post('/api/guides/version', {
+      category,
+      slug,
+      newKey: key,
+      fromKey: from,
+      name,
+    });
     if (!r.ok || !r.draft) return;
     adding = false;
     created = r.version;
