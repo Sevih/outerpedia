@@ -1560,13 +1560,13 @@ const fr: Record<TranslationKey, string> = {
     'Défi commun, Raid de guilde et Boss mondial suivent le calendrier du jeu : ils apparaissent tout seuls pendant une saison, et disparaissent à sa fin.',
   'progress.autoSeasonalLive': 'En cours',
   'progress.autoSeasonalOff': 'Fermé',
-  'progress.preciseCraft': 'Precise Craft',
-  'progress.preciseCraftItem': 'Precise Craft (cooldown de 30 jours)',
+  'progress.preciseCraft': 'Artisanat précis',
+  'progress.preciseCraftItem': 'Artisanat précis (cooldown de 30 jours)',
   'progress.preciseCraftTimerDesc':
     'Définissez les jours restants si vous avez déjà crafté récemment.',
-  'progress.showPreciseCraft': 'Afficher le suivi du Precise Craft',
+  'progress.showPreciseCraft': "Afficher le suivi de l'Artisanat précis",
   'progress.showPreciseCraftDesc':
-    'Section Precise Craft (minuteur de 30 jours) dans les tâches mensuelles',
+    'Section Artisanat précis (minuteur de 30 jours) dans les tâches mensuelles',
   'progress.daysRemaining': 'jours restants',
   'progress.availableIn': 'Disponible dans',
   'progress.availableNow': 'Disponible maintenant !',

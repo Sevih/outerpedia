@@ -818,7 +818,7 @@ export const LABELS = {
     jp: '精密作成を使用',
     kr: '정밀 제작 사용',
     zh: '使用精密制作',
-    fr: 'Utilisez Precise Craft',
+    fr: "Utilisez l'Artisanat précis",
     es: 'Usa Precise Craft',
   },
   obt_preciseCraft_desc: {
@@ -826,7 +826,7 @@ export const LABELS = {
     jp: '武器とアクセサリーには精密作成を使用。{I-I/Effectium}を使用し、サブオプションの再抽選が可能で、{I-I/Transistone (Individual)}の節約になります。',
     kr: '무기와 악세서리에는 정밀 제작을 사용하세요. {I-I/Effectium}을 사용하며 서브 옵션 재추첨이 가능해 {I-I/Transistone (Individual)}을 절약할 수 있습니다.',
     zh: '对于武器和饰品，使用精密制作。这会消耗{I-I/Effectium}，允许副属性重随，帮你节省{I-I/Transistone (Individual)}。',
-    fr: 'Pour les armes et accessoires, utilisez Precise Craft. Cela consomme {I-I/Effectium} et permet le reroll des substats, vous aidant à économiser {I-I/Transistone (Individual)}.',
+    fr: "Pour les armes et accessoires, utilisez l'Artisanat précis. Cela consomme {I-I/Effectium} et permet le reroll des substats, vous aidant à économiser {I-I/Transistone (Individual)}.",
     es: 'Para armas y accesorios, usa Precise Craft. Esto usa {I-I/Effectium} y permite rerollear sub-stats, ayudándote a ahorrar {I-I/Transistone (Individual)}.',
   },
   obt_irregularBosses_title: {

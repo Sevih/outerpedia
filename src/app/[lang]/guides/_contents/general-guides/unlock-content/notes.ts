@@ -268,7 +268,7 @@ export const ENTRIES: GuideEntry[] = [
       jp: 'ギフトと精密作成のリソースを集める場所',
       kr: '기프트와 정밀 제작 자원을 파밍하는 장소',
       zh: '刷天赋和精密制作资源的场所',
-      fr: 'Farm de ressources pour Quirk et Precise Craft',
+      fr: 'Farm de ressources pour Quirk et Artisanat précis',
       es: 'Farmea recursos para Quirk y Precise Craft',
     },
   },

@@ -881,7 +881,7 @@ export const LABELS = {
     jp: 'ギフト＆精密作成は開放されたら解放しましょう（シーズン1ステージ9-5クリア）。',
     kr: '기프트 & 정밀 제작은 열리면 해금하세요 (시즌 1 스테이지 9-5 클리어).',
     zh: '天赋和精密制作开放后解锁（通关第一季9-5关）。',
-    fr: "Débloquez les Quirks et le Precise Crafting dès qu'ils s'ouvrent (clear du stage 9-5 en Season 1).",
+    fr: "Débloquez les Quirks et l'Artisanat précis dès qu'ils s'ouvrent (clear du stage 9-5 en Season 1).",
     es: 'Desbloquea Quirks & Precise Crafting cuando se abran (completa Season 1 stage 9-5).',
   },
 
