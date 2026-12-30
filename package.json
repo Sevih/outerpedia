@@ -1,6 +1,6 @@
 {
   "name": "outerpedia",
-  "version": "1.7.39",
+  "version": "1.7.40",
   "private": true,
   "packageManager": "pnpm@12.18.0",
   "engines": {

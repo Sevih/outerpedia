@@ -15,6 +15,9 @@ export default defineConfig({
     // Environnement Node par défaut (tests de logique / transforms de données).
     // Pour tester des composants React plus tard : passer en 'jsdom' + plugin react.
     environment: 'node',
+    // Quick pose `NODE_ENV=development` et le transmet à ce qu'il lance : les tests
+    // du tracker liraient et écriraient alors le vrai `.dev/tracker-sync.json`.
+    env: { NODE_ENV: 'test' },
     include: ['{src,datagen,scripts}/**/*.test.{ts,tsx}'],
     // 15 s au lieu des 5 s par défaut : sur le fixe (Windows), les tests qui
     // lisent le vrai corpus sur disque tournent 2 à 3 fois plus lentement que sur
