@@ -7,6 +7,86 @@
     "fr": "Il gagne un {B/BT_BARRIER} à chaque tour et ignore 30 % de la Défense tant que la Barrière tient ; Loving Justice Dive réduit de 2 tours la durée de vos buffs et lui donne {B/BT_COUNTERATTACK}. Son attaque de base se renforce à chaque utilisation et inflige {D/BT_STUN} aux cibles à 30 % de PV ou moins. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand il est Brisé), tous les ennemis gagnent leur Priorité 40 % moins vite, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'il subit sont plafonnés à 20000 chacun. Comme tous les Boss de la Faille du chaos, sa Vitesse ne peut pas être réduite. Avant une attaque de base, il dissipe 2 buffs d'une cible sous Invulnérabilité, sa compétence ultime élimine sur le coup les cibles à 1 % de PV ou moins (en ignorant Immortalité), et les contre-attaques lui infligent 50 % de dégâts de jauge de faiblesse en moins. Sous 40 % de PV, il entre en Rage, attaque tous les ennemis, puis gagne de l'ATQ et de la Vitesse pour le reste du combat et subit moins de dégâts.",
     "es": "Gana una {B/BT_BARRIER} cada turno e ignora el 30% de la Defensa mientras la Barrera aguante; Inmersión Justiciera Amorosa reduce en 2 turnos la duración de tus buffs y le otorga {B/BT_COUNTERATTACK}. Su ataque básico se refuerza con cada uso y aplica {D/BT_STUN} a los objetivos con un 30% de Vida o menos. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Como todos los jefes de la Grieta del Caos, su Velocidad no se puede reducir. Antes de un ataque básico disipa 2 buffs de un objetivo con Invulnerabilidad, su habilidad definitiva elimina al instante a los objetivos con un 1% de Vida o menos (ignorando Inmortal), y los contraataques le infligen un 50% menos de daño al medidor de debilidad. Por debajo del 40% de Vida entra en Furia, ataca a todos los enemigos y, desde entonces, gana Ataque y Velocidad de forma permanente y recibe menos daño."
   },
+  "tips": [
+    {
+      "en": "He grants himself a {B/BT_SHIELD_BASED_CASTER} every turn and ignores 30% of your Defense while it holds: remove it with {D/BUFF_REMOVAL} or {D/BT_STEAL_BUFF}, or prevent it with {D/BT_SEALED}.",
+      "jp": "彼は毎ターン、自身に{B/BT_SHIELD_BASED_CASTER}を付与し、それが持続している間は相手の防御力の30％を無視する。{D/BUFF_REMOVAL}や{D/BT_STEAL_BUFF}でこれを解除するか、{D/BT_SEALED}でこれを防ぐことができる。",
+      "kr": "그는 매 턴 자신에게 {B/BT_SHIELD_BASED_CASTER}를 부여하며, 유지되는 동안 아군의 방어력을 30% 무시합니다. {D/BUFF_REMOVAL}나 {D/BT_STEAL_BUFF}로 제거하거나, {D/BT_SEALED}로 막으세요.",
+      "zh": "他每回合都会为自己提供{B/BT_SHIELD_BASED_CASTER}，生效期间无视你30%的防御力：可通过{D/BUFF_REMOVAL}或{D/BT_STEAL_BUFF}将其移除，或通过{D/BT_SEALED}阻止其生效。",
+      "fr": "À chaque tour, il s'octroie un {B/BT_SHIELD_BASED_CASTER} et ignore 30 % de votre Défense tant qu'il tient : retirez-le avec {D/BUFF_REMOVAL} ou {D/BT_STEAL_BUFF}, ou empêchez-le avec {D/BT_SEALED}.",
+      "es": "Cada turno se otorga un {B/BT_SHIELD_BASED_CASTER} e ignora el 30 % de tu Defensa mientras dure: elimínalo con {D/BUFF_REMOVAL} o {D/BT_STEAL_BUFF}, o evítalo con {D/BT_SEALED}."
+    },
+    {
+      "en": "His S3 shortens your buffs by 2 turns and grants him {B/COUNTERATTACK} for 3 turns: remove it as well, or use skills that don't trigger Counterattack.",
+      "jp": "彼のS3は味方のバフを2ターン短縮し、自身に3ターンの{B/COUNTERATTACK}を付与する。これも解除するか、反撃を発動させないスキルを使おう。",
+      "kr": "그의 S3는 아군의 버프 지속 시간을 2턴 줄이고, 자신에게 3턴 동안 {B/COUNTERATTACK}을 부여합니다. 이것도 제거하거나, 반격을 발동시키지 않는 스킬을 사용하세요.",
+      "zh": "他的S3会使你的增益效果缩短2回合，并为自己提供3回合的{B/COUNTERATTACK}：请一并移除，或使用不会触发反击的技能。",
+      "fr": "Sa S3 réduit la durée de vos buffs de 2 tours et lui confère {B/COUNTERATTACK} pendant 3 tours : retirez-le aussi, ou utilisez des compétences qui ne déclenchent pas la contre-attaque.",
+      "es": "Su S3 reduce la duración de tus potenciadores en 2 turnos y le otorga {B/COUNTERATTACK} durante 3 turnos: elimínalo también o usa habilidades que no activen el contraataque."
+    },
+    {
+      "en": "His S1 deals 20% more damage each time he uses it, and inflicts {D/BT_STUN_IR} on targets at 30% Health or less.",
+      "jp": "彼のS1は、使用するたびに与えるダメージが20%増加し、HPが30%以下のターゲットには{D/BT_STUN_IR}状態を付与する。",
+      "kr": "그의 S1은 사용할 때마다 피해량이 20% 증가하며, 체력이 30% 이하인 대상에게 {D/BT_STUN_IR}을 부여합니다.",
+      "zh": "每次使用他的S1技能时，造成的伤害会增加20%，并且当目标生命值低于或等于30%时，会使其{D/BT_STUN_IR}。",
+      "fr": "Sa compétence S1 inflige 20 % de dégâts supplémentaires à chaque utilisation et provoque l'effet {D/BT_STUN_IR} sur les cibles dont la santé est inférieure ou égale à 30 %.",
+      "es": "Su habilidad S1 inflige un 20 % más de daño cada vez que la utiliza y provoca {D/BT_STUN_IR} en los objetivos que tengan un 30 % o menos de salud."
+    },
+    {
+      "en": "Below 40% Health he becomes Enraged for the rest of the fight: more Attack and Speed, and 40% less damage taken.",
+      "jp": "HPが40%を下回ると、戦闘終了まで狂暴化する：攻撃力とスピードがUPし、受けるダメージが40%DOWNする。",
+      "kr": "체력이 40% 미만으로 떨어지면 전투가 끝날 때까지 광폭화합니다: 공격력과 속도가 증가하고, 받는 피해가 40% 감소합니다.",
+      "zh": "生命值低于40%时，他会在剩余战斗中进入狂暴化：攻击力和速度提升，所受伤害降低40%。",
+      "fr": "Sous 40 % de PV, il entre en Rage jusqu'à la fin du combat : son Attaque et sa Vitesse augmentent, et il subit 40 % de dégâts en moins.",
+      "es": "Por debajo del 40 % de salud entra en Furia durante el resto del combate: aumentan su Ataque y su Velocidad, y recibe un 40 % menos de daño."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Dianne", "Monad Eva"],
+      "reason": {
+        "en": "{C/Healer} options: keeping your team above 30% Health is what protects it from Leo's {D/BT_STUN_IR}.",
+        "jp": "{C/Healer}の選択肢：チームのHPを30％以上に保つことが、レオの{D/BT_STUN_IR}からチームを守る鍵となります。",
+        "kr": "{C/Healer} 선택지: 팀의 체력을 30% 이상으로 유지하는 것이 레오의 {D/BT_STUN_IR}으로부터 팀을 지키는 방법입니다.",
+        "zh": "{C/Healer}选择：保持队伍生命值在30%以上，才能使其免受雷欧的{D/BT_STUN_IR}。",
+        "fr": "Options de {C/Healer} : maintenir votre équipe au-dessus de 30 % de PV est ce qui la protège de l'{D/BT_STUN_IR} de Leo.",
+        "es": "Opciones de {C/Healer}: mantener a tu equipo por encima del 30 % de salud es lo que lo protege del {D/BT_STUN_IR} de Leo."
+      }
+    },
+    {
+      "characters": ["Akari", "Gnosis Nella"],
+      "reason": {
+        "en": "They can inflict {D/BT_SEALED} to stop Leo from getting his {B/BT_SHIELD_BASED_CASTER} and {B/COUNTERATTACK}, and their {SK/Gnosis Nella|S3} and {SK/Akari|S3} don't trigger Counterattack. {P/Gnosis Nella} can also remove a buff with her {SK/Gnosis Nella|S3}.",
+        "jp": "2人とも{D/BT_SEALED}を付与して、レオが{B/BT_SHIELD_BASED_CASTER}や{B/COUNTERATTACK}を得るのを防げる。また{SK/Gnosis Nella|S3}と{SK/Akari|S3}は反撃を発動させない。さらに{P/Gnosis Nella}は{SK/Gnosis Nella|S3}でバフを1つ解除できる。",
+        "kr": "두 캐릭터 모두 {D/BT_SEALED}를 부여해 레오가 {B/BT_SHIELD_BASED_CASTER}와 {B/COUNTERATTACK}을 얻지 못하게 막을 수 있으며, {SK/Gnosis Nella|S3}와 {SK/Akari|S3}는 반격을 발동시키지 않습니다. 또한 {P/Gnosis Nella}는 {SK/Gnosis Nella|S3}로 버프 1개를 제거할 수 있습니다.",
+        "zh": "她们可以施加{D/BT_SEALED}，阻止雷欧获得{B/BT_SHIELD_BASED_CASTER}和{B/COUNTERATTACK}，而且她们的{SK/Gnosis Nella|S3}和{SK/Akari|S3}不会触发反击。{P/Gnosis Nella}还能用她的{SK/Gnosis Nella|S3}移除一个增益效果。",
+        "fr": "Elles peuvent infliger {D/BT_SEALED} pour empêcher Leo d'obtenir son {B/BT_SHIELD_BASED_CASTER} et son {B/COUNTERATTACK}, et leurs compétences {SK/Gnosis Nella|S3} et {SK/Akari|S3} ne déclenchent pas la contre-attaque. {P/Gnosis Nella} peut aussi retirer un buff avec sa {SK/Gnosis Nella|S3}.",
+        "es": "Pueden infligir {D/BT_SEALED} para impedir que Leo consiga su {B/BT_SHIELD_BASED_CASTER} y su {B/COUNTERATTACK}, y sus habilidades {SK/Gnosis Nella|S3} y {SK/Akari|S3} no activan el contraataque. {P/Gnosis Nella} también puede eliminar un buff con su {SK/Gnosis Nella|S3}."
+      }
+    },
+    {
+      "characters": ["Demiurge Lambda", "Stella", "Regina"],
+      "reason": {
+        "en": "All 3 can remove Leo's buffs: {P/Demiurge Lambda} and {P/Stella} with {D/BT_STEAL_BUFF}, {P/Regina} with {D/BUFF_REMOVAL}.",
+        "jp": "3人ともレオのバフを解除できる：{P/Demiurge Lambda}と{P/Stella}は{D/BT_STEAL_BUFF}で、{P/Regina}は{D/BUFF_REMOVAL}で解除する。",
+        "kr": "이 3명 모두 레오의 버프를 제거할 수 있습니다: {P/Demiurge Lambda}와 {P/Stella}는 {D/BT_STEAL_BUFF} 스킬로, {P/Regina}는 {D/BUFF_REMOVAL} 스킬로 제거합니다.",
+        "zh": "以下3位角色均可移除雷欧的增益效果：{P/Demiurge Lambda}和{P/Stella}拥有{D/BT_STEAL_BUFF}技能，{P/Regina}则拥有{D/BUFF_REMOVAL}技能。",
+        "fr": "Ces trois personnages peuvent supprimer les buffs de Leo : {P/Demiurge Lambda} et {P/Stella} grâce à {D/BT_STEAL_BUFF}, et {P/Regina} grâce à {D/BUFF_REMOVAL}.",
+        "es": "Los tres pueden eliminar los beneficios de Leo: {P/Demiurge Lambda} y {P/Stella} con {D/BT_STEAL_BUFF}, y {P/Regina} con {D/BUFF_REMOVAL}."
+      }
+    },
+    {
+      "characters": ["Anarky", "Demiurge Drakhan", "Leo"],
+      "reason": {
+        "en": "{E/Light} {C/Defender} options: {P/Anarky} is recommended for the {B/BT_BARRIER} and {B/COUNTERATTACK} she grants to the whole team.",
+        "jp": "{E/Light}・{C/Defender}の選択肢：チーム全体に{B/BT_BARRIER}と{B/COUNTERATTACK}を付与してくれるため、{P/Anarky}がおすすめだ。",
+        "kr": "{E/Light} {C/Defender} 옵션: {P/Anarky}는 팀 전체에 {B/BT_BARRIER}와 {B/COUNTERATTACK} 효과를 부여하므로 추천합니다.",
+        "zh": "{E/Light}{C/Defender}选项：推荐选择{P/Anarky}，因为她能为全队提供{B/BT_BARRIER}和{B/COUNTERATTACK}。",
+        "fr": "Options de {C/Defender} {E/Light} : {P/Anarky} est recommandée pour la {B/BT_BARRIER} et le {B/COUNTERATTACK} qu'elle confère à toute l'équipe.",
+        "es": "Opciones de {C/Defender} de {E/Light}: se recomienda {P/Anarky} por la {B/BT_BARRIER} y el {B/COUNTERATTACK} que otorga a todo el equipo."
+      }
+    }
+  ],
   "videos": [
     {
       "platform": "youtube",
