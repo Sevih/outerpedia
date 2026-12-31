@@ -441,6 +441,36 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
     );
   });
 
+  it('plus de RES chez la cible ne facilite jamais la pose d’un DoT, plus d’efficacité ne la gêne jamais', async () => {
+    // Par effet : une chip de débuff peut en échanger un contre un autre
+    // (« si la cible porte un débuff »), on compare ceux des deux côtés.
+    const chances = (s: Scenario) =>
+      new Map(
+        report(s).slots.flatMap((l) =>
+          [...(l.dots ?? []), ...(l.hpLosses ?? [])].map(
+            (d) => [`${l.slot}b${l.burst ?? 0} ${d.buffId}`, d.applyProbability] as const,
+          ),
+        ),
+      );
+    const expectOrdered = (low: Scenario, high: Scenario, what: string) => {
+      const h = chances(high);
+      for (const [key, chance] of chances(low))
+        expect(h.get(key) ?? 1, `${what} : ${key}`).toBeGreaterThanOrEqual(chance);
+    };
+    await fc.assert(
+      fc.property(manualScenario, int(1, 200), (s, step) => {
+        const res = Number(s.z.tv!.res) + step;
+        const eff = Number(s.z.v!.buff_chance) + step;
+        expectOrdered(withTarget(s, 'res', res), s, `RES +${step}`);
+        expectOrdered(s, withSheet(s, 'buff_chance', eff), `efficacité +${step}`);
+        const plain = withoutChip(withoutChip(s, 'd', 't_res'), 'd', 't_res_down');
+        expectOrdered(withChip(plain, 'd', 't_res'), plain, 'chip t_res');
+        expectOrdered(plain, withChip(plain, 'd', 't_res_down'), 'chip t_res_down');
+      }),
+      params(),
+    );
+  });
+
   it('un coup critique ne fait jamais moins qu’un coup normal, un coup manqué jamais plus', async () => {
     await fc.assert(
       fc.property(anyScenario, (s) => {
@@ -680,6 +710,21 @@ describe('cas chiffrés des écarts trouvés le 31/12/2026', () => {
     const s = base('2000008', z);
     expect(damageOf(s, 'S3')).toBe(expected);
     expect(damageOf(withChip(s, 'd', 't_def_down'), 'S3')).toBe(expected);
+  });
+
+  // Même règle pour un plat : la RES −40 de l'EE d'Eliza se retire AVANT la
+  // hausse de 100 %. (200 − 40) × 2 = 320 de RES, contre 100 d'efficacité.
+  it('Eliza 2000035, EE au maximum : la RES qu’elle retire compte avant « RES augmentée »', () => {
+    const s = base('2000035', {
+      ...manual,
+      e: 10,
+      tv: { ...manual.tv, res: '200' },
+      d: ['t_res'],
+    });
+    const dot = report(withSheet(s, 'buff_chance', 100))
+      .slots.find((l) => l.slot === 'DA')
+      ?.dots?.find((d) => d.buffId === '2000035_backup_1_1');
+    expect(dot?.applyProbability).toBeCloseTo(0.3127, 4);
   });
 
   // § 16 (`SetFinalValue`) : le taux critique final est borné à 1000 ‰, et

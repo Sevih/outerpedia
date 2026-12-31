@@ -2822,26 +2822,19 @@ export function buildDamageReport(
       let slotDefStat = defenderStatOf;
       let slotDefHp = scenario.additionalContext?.defender;
       if (statDef.length || defStatRemoved) {
-        // DEF : la baisse posée au lancement s'ADDITIONNE aux autres taux de la
-        // cible avant l'unique troncature (§ 3). Les ENHANCE se résolvent avant
-        // la réunion des deux listes : un ENHANCE propre au skill ne renforce
-        // pas un buff déjà posé (§ 14.1).
-        const isDef = (b: ActiveBuff) => b.stat === 'ST_DEF';
-        const launched = applyStatEnhance(statDef, [...baseDef, ...gatedDef]);
-        const standing = applyStatEnhance(
-          defenderStatBuffs.filter((b) => !removed.has(b)),
-          baseDef,
-        );
-        const base = applyTargetStatChannel(
+        // Les stats posées au lancement (DEF, RES…) s'ADDITIONNENT aux autres
+        // de la cible, plats et taux, avant l'unique troncature (§ 3). Les
+        // ENHANCE se résolvent avant la réunion des deux listes : un ENHANCE
+        // propre au skill ne renforce pas un buff déjà posé (§ 14.1).
+        const standing = defenderStatBuffs.filter((b) => !removed.has(b));
+        const ts = applyTargetStatChannel(
           target.stats,
-          [...standing, ...launched.filter(isDef)],
+          [
+            ...applyStatEnhance(standing, baseDef),
+            ...applyStatEnhance(statDef, [...baseDef, ...gatedDef]),
+          ],
           [],
           tgtPermanent,
-        );
-        const ts = applyTargetStatChannel(
-          base,
-          launched.filter((b) => !isDef(b)),
-          [],
         );
         slotDefender = {
           ...scenario.defender,
