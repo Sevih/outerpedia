@@ -1,11 +1,11 @@
 {
   "intro": {
-    "en": "I'm Fading inflicts {D/BT_DOT_POISON} on all enemies for 4 turns (cannot be dispelled), and it deals 100% more damage to Poisoned enemies while ignoring 40% of their Defense. Its skills restore its Health, and defeating an enemy resets Itchy Tasty. It is immune to damage over time. Collapsing Dimension: its Attack rises by 5% each turn (reset on Break), all enemies gain Priority 40% less efficiently, and it gains 5% Priority after each enemy action. At 40% Health or less, its attacks no longer trigger Counterattack, Revenge or Agile Response. Damage it takes from Curse and from Fixed Damage is capped at 20000 each. Like every Chaos Rift boss, its Speed cannot be reduced. Before a basic attack it dispels 2 buffs from a target with Invulnerability, its Ultimate instantly kills targets at 1% Health or less (ignoring Immortality), and counterattacks deal 50% less Weakness Gauge damage to it. Every 3 turns it becomes Enraged: its Enraged Ultimate dispels all buffs and inflicts {D/BT_SEALED} on all enemies, ignoring Resilience.",
-    "jp": "私が消えていくは敵全体に4ターンの{D/BT_DOT_POISON}を付与し（解除不可）、毒状態の敵には100%の追加ダメージを与え、防御力を40%無視します。スキルで自身のHPを回復し、敵を倒すとかゆイ、オいしイがリセットされます。持続ダメージを無効にします。崩壊する次元：毎ターン攻撃力が5%UPし（ブレイクでリセット）、敵全体の行動ゲージ増加効率が40%DOWNし、敵の行動終了時に自分の行動ゲージが5%UPします。自分のHPが40%以下の間、その攻撃で反撃・復讐・迅速対応が発動しません。呪いと固定ダメージで受けるダメージは、それぞれ20000が上限です。カオスリフトのボスはすべてスピードDOWNを受けません。無敵状態の対象には基本スキルの攻撃前に強化効果を2個解除し、必殺スキルはHPが1%以下の対象を即死させ（不死無視）、反撃で受けるWGダメージは50%減少します。3ターンごとに狂暴化し、狂暴化必殺スキルで敵全体の強化効果をすべて解除して{D/BT_SEALED}を付与します（効果抵抗無視）。",
-    "kr": "내가 사라져가는 적 전체에 4턴 동안 {D/BT_DOT_POISON}을 부여하며(해제 불가), 중독 상태의 적에게 100% 추가 피해를 주고 방어력을 40% 무시합니다. 스킬로 자신의 HP를 회복하며, 적을 처치하면 가려워맛있어가 초기화됩니다. 지속 피해에 면역입니다. 붕괴하는 차원: 매 턴 공격력이 5% 증가하고(브레이크 시 초기화), 적 전체의 행동 게이지 효율이 40% 감소하며, 적이 행동을 마칠 때마다 자신의 행동 게이지가 5% 증가합니다. 자신의 체력이 40% 이하인 동안에는 그 공격에 반격/복수/신속대응이 발생하지 않습니다. 저주 및 고정 피해로 받는 피해는 각각 20000을 넘지 않습니다. 모든 카오스 리프트 보스처럼 속도 감소에 면역입니다. 무적 상태의 대상에게는 기본 공격 전 강화 효과를 2개 해제하고, 필살기는 체력이 1% 이하인 대상을 즉사시키며(불사 무시), 반격으로 받는 WG 피해가 50% 감소합니다. 3턴마다 광폭화하며, 광폭화 필살기로 적 전체의 강화 효과를 모두 해제하고 {D/BT_SEALED}를 부여합니다(효과 저항 무시).",
-    "zh": "我要消失了对所有敌人施加4回合的{D/BT_DOT_POISON}（无法解除），并对中毒的敌人造成100%额外伤害、无视其40%的防御力。技能会恢复自身生命值，击败敌人时好痒，真好吃冷却重置。免疫持续伤害。崩塌的次元：每回合攻击力提高5%（力竭时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。与所有混沌裂隙首领一样，它免疫速度降低。若目标处于无敌状态，普通技能攻击前会解除其2个强化效果；必杀技会立即击杀生命值不高于1%的目标（无视不死）；受到反击时的WG伤害降低50%。每3回合进入狂暴化，狂暴化必杀技会解除所有敌人的全部强化效果并施加{D/BT_SEALED}（无视效果抵抗）。",
-    "fr": "Je suis Fading inflige {D/BT_DOT_POISON} à tous les ennemis pendant 4 tours (indissipable), et elle inflige 100 % de dégâts en plus aux ennemis empoisonnés en ignorant 40 % de leur Défense. Ses compétences lui rendent des PV, et éliminer un ennemi réinitialise - Démangeaisons. Elle est immunisée aux dégâts sur la durée. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand elle est Brisée), tous les ennemis gagnent leur Priorité 40 % moins vite, et elle gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'elle subit sont plafonnés à 20000 chacun. Comme tous les Boss de la Faille du chaos, sa Vitesse ne peut pas être réduite. Avant une attaque de base, elle dissipe 2 buffs d'une cible sous Invulnérabilité, sa compétence ultime élimine sur le coup les cibles à 1 % de PV ou moins (en ignorant Immortalité), et les contre-attaques lui infligent 50 % de dégâts de jauge de faiblesse en moins. Tous les 3 tours, elle entre en Rage : sa compétence ultime en rage dissipe tous les buffs et inflige {D/BT_SEALED} à tous les ennemis, en ignorant la Résilience.",
-    "es": "Me desvanezco aplica {D/BT_DOT_POISON} a todos los enemigos durante 4 turnos (no se puede disipar), e inflige un 100% más de daño a los enemigos envenenados ignorando el 40% de su Defensa. Sus habilidades le restauran Vida, y derrotar a un enemigo reinicia Picazón Sabrosa. Es inmune al daño en el tiempo. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Como todos los jefes de la Grieta del Caos, su Velocidad no se puede reducir. Antes de un ataque básico disipa 2 buffs de un objetivo con Invulnerabilidad, su habilidad definitiva elimina al instante a los objetivos con un 1% de Vida o menos (ignorando Inmortal), y los contraataques le infligen un 50% menos de daño al medidor de debilidad. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia disipa todos los buffs y aplica {D/BT_SEALED} a todos los enemigos, ignorando la RES."
+    "en": "Two things to handle here: {D/BT_DOT_POISON} on your team, and the healing of the boss.",
+    "jp": "対処すべき点は2つ：味方への{D/BT_DOT_POISON}と、ボスの回復。",
+    "kr": "대처해야 할 것은 두 가지입니다: 아군에게 걸리는 {D/BT_DOT_POISON}, 그리고 보스의 회복.",
+    "zh": "需要应对两点：我方身上的{D/BT_DOT_POISON}，以及首领的治疗。",
+    "fr": "Deux choses à gérer ici : {D/BT_DOT_POISON} sur votre équipe et les soins du boss.",
+    "es": "Hay que controlar dos cosas: {D/BT_DOT_POISON} en tu equipo y la curación del jefe."
   },
   "tips": [
     {
@@ -46,6 +46,17 @@
       }
     },
     {
+      "characters": ["Fran", "Anarky"],
+      "reason": {
+        "en": "They grant {B/COUNTERATTACK} to the whole team: one of them is enough. {P/Fran} also grants {B/BT_BARRIER} and {B/BT_STAT|ST_SPEED}. {P/Anarky} also grants {B/BT_BARRIER} and triggers {B/DUAL_ATTACK} with her {SK/Anarky|S1}.",
+        "jp": "チーム全体に{B/COUNTERATTACK}を付与する：1人いれば十分だ。{P/Fran}は{B/BT_BARRIER}と{B/BT_STAT|ST_SPEED}も付与する。{P/Anarky}は{B/BT_BARRIER}も付与し、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動する。",
+        "kr": "팀 전체에 {B/COUNTERATTACK} 효과를 부여합니다. 한 명이면 충분합니다. {P/Fran}: 추가로 {B/BT_BARRIER}, {B/BT_STAT|ST_SPEED} 부여. {P/Anarky}: 추가로 {B/BT_BARRIER} 부여, {SK/Anarky|S1} 사용 시 {B/DUAL_ATTACK} 발동.",
+        "zh": "她们能为全队提供{B/COUNTERATTACK}：带一名就够了。{P/Fran}还会提供{B/BT_BARRIER}和{B/BT_STAT|ST_SPEED}。{P/Anarky}还会提供{B/BT_BARRIER}，并能用{SK/Anarky|S1}触发{B/DUAL_ATTACK}。",
+        "fr": "Elles confèrent {B/COUNTERATTACK} à toute l'équipe : une seule suffit. {P/Fran} confère aussi {B/BT_BARRIER} et {B/BT_STAT|ST_SPEED}. {P/Anarky} confère aussi {B/BT_BARRIER} et déclenche {B/DUAL_ATTACK} avec sa {SK/Anarky|S1}.",
+        "es": "Otorgan {B/COUNTERATTACK} a todo el equipo: con una basta. {P/Fran} también otorga {B/BT_BARRIER} y {B/BT_STAT|ST_SPEED}. {P/Anarky} también otorga {B/BT_BARRIER} y activa {B/DUAL_ATTACK} con su {SK/Anarky|S1}."
+      }
+    },
+    {
       "characters": ["Dianne", "Viella"],
       "reason": {
         "en": "{C/Healer} options outside {E/Fire}: both remove debuffs from all allies and grant them {B/BT_IMMUNE} for 3 turns.",
@@ -81,12 +92,12 @@
     {
       "characters": ["Midnight Rush Skadi", "Titia", "Eris", "Aer", "Bryn"],
       "reason": {
-        "en": "{E/Fire} DPS options.",
-        "jp": "{E/Fire}のDPS選択肢。",
-        "kr": "{E/Fire} DPS 선택지.",
-        "zh": "{E/Fire}的输出职业选择。",
-        "fr": "Options de DPS {E/Fire}.",
-        "es": "Opciones de DPS de {E/Fire}."
+        "en": "{E/Fire} DPS options. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Eris}.",
+        "jp": "{E/Fire}のDPS選択肢。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Eris}。",
+        "kr": "{E/Fire} DPS 선택지. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Eris}.",
+        "zh": "{E/Fire}的输出职业选择。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Eris}。",
+        "fr": "Options de DPS {E/Fire}. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Eris}.",
+        "es": "Opciones de DPS de {E/Fire}. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Eris}."
       }
     },
     {
@@ -103,12 +114,12 @@
     {
       "characters": ["Santa Sweetheart Luna", "Heatwave Cop Delta"],
       "reason": {
-        "en": "DPS options outside {E/Fire}: a single hit can't take more than 45% of {P/Santa Sweetheart Luna}'s Max Health, and {P/Heatwave Cop Delta} increases the damage of all allies by 30%.",
-        "jp": "{E/Fire}以外のDPS候補：{P/Santa Sweetheart Luna}は1回の攻撃で最大HPの45%を超えるダメージを受けず、{P/Heatwave Cop Delta}は味方全体の与ダメージを30%増加させる。",
-        "kr": "{E/Fire} 이외의 DPS 선택지: {P/Santa Sweetheart Luna}는 한 번의 공격으로 최대 체력의 45%를 넘는 피해를 받지 않으며, {P/Heatwave Cop Delta}는 아군 전체의 피해를 30% 증가시킵니다.",
-        "zh": "{E/Fire}以外的输出选择：{P/Santa Sweetheart Luna}单次受到的伤害不会超过其最大生命值的45%，{P/Heatwave Cop Delta}则使全体友军造成的伤害提高30%。",
-        "fr": "Options de DPS hors {E/Fire} : un seul coup ne peut pas retirer plus de 45 % des PV max de {P/Santa Sweetheart Luna}, et {P/Heatwave Cop Delta} augmente de 30 % les dégâts de tous les alliés.",
-        "es": "Opciones de DPS que no son de {E/Fire}: un solo golpe no puede quitarle a {P/Santa Sweetheart Luna} más del 45 % de su Vida máxima, y {P/Heatwave Cop Delta} aumenta un 30 % el daño de todos los aliados."
+        "en": "DPS options outside {E/Fire}: a single hit can't take more than 45% of {P/Santa Sweetheart Luna}'s Max Health, and {P/Heatwave Cop Delta} increases the damage of all allies by 30%. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Santa Sweetheart Luna}.",
+        "jp": "{E/Fire}以外のDPS候補：{P/Santa Sweetheart Luna}は1回の攻撃で最大HPの45%を超えるダメージを受けず、{P/Heatwave Cop Delta}は味方全体の与ダメージを30%増加させる。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Santa Sweetheart Luna}。",
+        "kr": "{E/Fire} 이외의 DPS 선택지: {P/Santa Sweetheart Luna}는 한 번의 공격으로 최대 체력의 45%를 넘는 피해를 받지 않으며, {P/Heatwave Cop Delta}는 아군 전체의 피해를 30% 증가시킵니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Santa Sweetheart Luna}.",
+        "zh": "{E/Fire}以外的输出选择：{P/Santa Sweetheart Luna}单次受到的伤害不会超过其最大生命值的45%，{P/Heatwave Cop Delta}则使全体友军造成的伤害提高30%。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Santa Sweetheart Luna}。",
+        "fr": "Options de DPS hors {E/Fire} : un seul coup ne peut pas retirer plus de 45 % des PV max de {P/Santa Sweetheart Luna}, et {P/Heatwave Cop Delta} augmente de 30 % les dégâts de tous les alliés. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Santa Sweetheart Luna}.",
+        "es": "Opciones de DPS que no son de {E/Fire}: un solo golpe no puede quitarle a {P/Santa Sweetheart Luna} más del 45 % de su Vida máxima, y {P/Heatwave Cop Delta} aumenta un 30 % el daño de todos los aliados. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Santa Sweetheart Luna}."
       }
     }
   ]
