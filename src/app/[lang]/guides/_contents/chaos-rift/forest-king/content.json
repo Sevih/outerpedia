@@ -25,102 +25,131 @@
       "es": "Sus objetivos son los personajes sin potenciadores: su S1 ignora el 50 % de su Defensa y su Golpe Furioso les inflige {D/BT_STUN_IR} durante 2 turnos. Su S2 empieza con {D/BT_REMOVE_BUFF} sobre 2 potenciadores, así que mantén más de 2 potenciadores en todos los personajes."
     },
     {
-      "en": "Every 3 turns his Enraged Ultimate inflicts {D/BUFF_REMOVAL} then {D/BT_SEALED_IR}, which can't be cleansed: break him before it lands. Without buffs, your team loses its damage bonus and becomes his target.",
-      "jp": "3ターンごとに、狂暴化必殺スキルで{D/BUFF_REMOVAL}のあと{D/BT_SEALED_IR}を付与する。これは解除できないので、発動前にブレイクしよう。バフを失うと、味方はダメージボーナスを失い、ボスに狙われる。",
-      "kr": "3턴마다 광폭화 필살기로 {D/BUFF_REMOVAL} 후 {D/BT_SEALED_IR}를 부여하며, 이 효과는 해제할 수 없습니다. 발동하기 전에 브레이크하세요. 버프가 사라지면 아군은 피해 보너스를 잃고 보스의 표적이 됩니다.",
-      "zh": "每3回合，他的狂暴化必杀技会施加{D/BUFF_REMOVAL}，随后施加{D/BT_SEALED_IR}，且无法被解除：务必在他发动前使其力竭。失去增益效果后，我方会失去伤害加成，并成为他的目标。",
-      "fr": "Tous les 3 tours, son ultime en Rage inflige {D/BUFF_REMOVAL}, puis {D/BT_SEALED_IR}, qui ne peut pas être dissipé : brisez-le avant qu'il ne le lance. Sans buffs, votre équipe perd son bonus de dégâts et devient sa cible.",
-      "es": "Cada 3 turnos, su habilidad definitiva en Furia inflige {D/BUFF_REMOVAL} y después {D/BT_SEALED_IR}, que no se puede eliminar: provoca su Ruptura antes de que la lance. Sin buffs, tu equipo pierde su bonificación de daño y se convierte en su objetivo."
+      "en": "His Enraged Ultimate inflicts {D/BUFF_REMOVAL}: break him before it lands, or your team loses its damage bonus.",
+      "jp": "狂暴化必殺スキルは{D/BUFF_REMOVAL}を付与する。発動前にブレイクしないと、チームのダメージボーナスが失われる。",
+      "kr": "광폭화 필살기는 {D/BUFF_REMOVAL} 효과를 부여합니다. 발동하기 전에 브레이크하지 않으면 아군의 피해 보너스가 사라집니다.",
+      "zh": "他的狂暴化必杀技会施加{D/BUFF_REMOVAL}：务必在其发动前使其力竭，否则队伍会失去伤害加成。",
+      "fr": "Son ultime en Rage inflige {D/BUFF_REMOVAL} : brisez-le avant, sinon votre équipe perd son bonus de dégâts.",
+      "es": "Su habilidad definitiva en Furia inflige {D/BUFF_REMOVAL}: provoca su Ruptura antes, o tu equipo perderá su bonificación de daño."
     }
   ],
   "recommended": [
     {
       "characters": ["Holy Night's Blessing Dianne"],
       "reason": {
-        "en": "Her {SK/Holy Night's Blessing Dianne|S3} uses {B/GIFT_OF_BUFFS} on all allies, and her {SK/Holy Night's Blessing Dianne|S2} extends her own buffs by 1 turn against {E/Earth} enemies. The best pick for this fight.",
-        "jp": "彼女の{SK/Holy Night's Blessing Dianne|S3}は、すべての味方に{B/GIFT_OF_BUFFS}を付与し、{SK/Holy Night's Blessing Dianne|S2}は{E/Earth}の敵に対して、自身のバフ効果を1ターン延長する。この戦いでは最適な選択だ。",
-        "kr": "그녀의 {SK/Holy Night's Blessing Dianne|S3}은 모든 아군에게 {B/GIFT_OF_BUFFS}을 부여하며, {SK/Holy Night's Blessing Dianne|S2}는 {E/Earth}를 가진 적을 상대로 자신의 버프 지속 시간을 1턴 연장합니다. 이번 전투에서 가장 좋은 선택입니다.",
-        "zh": "她的{SK/Holy Night's Blessing Dianne|S3}会对所有队友施加{B/GIFT_OF_BUFFS}，而她的{SK/Holy Night's Blessing Dianne|S2}则能对{E/Earth}敌人延长自身增益效果1回合。这是本场战斗的最佳选择。",
-        "fr": "Sa compétence {SK/Holy Night's Blessing Dianne|S3} applique {B/GIFT_OF_BUFFS} à tous ses alliés, et sa compétence {SK/Holy Night's Blessing Dianne|S2} prolonge ses propres buffs d'un tour contre les ennemis de type {E/Earth}. C'est le meilleur choix pour ce combat.",
-        "es": "Su habilidad {SK/Holy Night's Blessing Dianne|S3} aplica {B/GIFT_OF_BUFFS} a todos los aliados, y su {SK/Holy Night's Blessing Dianne|S2} prolonga sus propios buffs un turno más contra los enemigos de tipo {E/Earth}. Es la mejor elección para esta batalla."
+        "en": "The best pick for this fight: her {SK/Holy Night's Blessing Dianne|S3} uses {B/GIFT_OF_BUFFS} on all allies.",
+        "jp": "この戦いに最適：{SK/Holy Night's Blessing Dianne|S3}で味方全体に{B/GIFT_OF_BUFFS}を使用する。",
+        "kr": "이 전투에서 가장 좋은 선택: {SK/Holy Night's Blessing Dianne|S3} 사용 시 아군 전체에 {B/GIFT_OF_BUFFS} 효과를 부여합니다.",
+        "zh": "这场战斗的最佳选择：她的{SK/Holy Night's Blessing Dianne|S3}会对全体友方使用{B/GIFT_OF_BUFFS}。",
+        "fr": "Le meilleur choix pour ce combat : sa {SK/Holy Night's Blessing Dianne|S3} utilise {B/GIFT_OF_BUFFS} sur tous les alliés.",
+        "es": "La mejor opción para este combate: su {SK/Holy Night's Blessing Dianne|S3} usa {B/GIFT_OF_BUFFS} en todos los aliados."
       }
     },
     {
       "characters": ["Fran", "Anarky"],
       "reason": {
-        "en": "The boss often hits your whole team, so a team-wide {B/COUNTERATTACK} pays off here: bring one of them. {P/Fran} also grants {B/BT_BARRIER} and {B/BT_STAT|ST_SPEED}. {P/Anarky} also grants {B/BT_BARRIER} and triggers {B/DUAL_ATTACK} with her {SK/Anarky|S1}.",
-        "jp": "ボスは頻繁に全体攻撃をしてくるため、チーム全体への{B/COUNTERATTACK}が活きる：このうち1人を編成しよう。{P/Fran}は{B/BT_BARRIER}と{B/BT_STAT|ST_SPEED}も付与する。{P/Anarky}は{B/BT_BARRIER}も付与し、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動する。",
-        "kr": "보스가 아군 전체를 자주 공격하므로 팀 전체 {B/COUNTERATTACK} 효과가 유용합니다. 이 중 한 명을 편성하세요. {P/Fran}: 추가로 {B/BT_BARRIER}, {B/BT_STAT|ST_SPEED} 부여. {P/Anarky}: 추가로 {B/BT_BARRIER} 부여, {SK/Anarky|S1} 사용 시 {B/DUAL_ATTACK} 발동.",
-        "zh": "首领经常攻击我方全体，因此全队{B/COUNTERATTACK}在这里很有用：带上其中一名即可。{P/Fran}还会提供{B/BT_BARRIER}和{B/BT_STAT|ST_SPEED}。{P/Anarky}还会提供{B/BT_BARRIER}，并能用{SK/Anarky|S1}触发{B/DUAL_ATTACK}。",
-        "fr": "Le boss frappe souvent toute l'équipe, {B/COUNTERATTACK} pour tout le monde est donc très utile ici : prenez l'une d'elles. {P/Fran} confère aussi {B/BT_BARRIER} et {B/BT_STAT|ST_SPEED}. {P/Anarky} confère aussi {B/BT_BARRIER} et déclenche {B/DUAL_ATTACK} avec sa {SK/Anarky|S1}.",
-        "es": "El jefe golpea a menudo a todo el equipo, así que {B/COUNTERATTACK} para todos es muy útil aquí: lleva a una de ellas. {P/Fran} también otorga {B/BT_BARRIER} y {B/BT_STAT|ST_SPEED}. {P/Anarky} también otorga {B/BT_BARRIER} y activa {B/DUAL_ATTACK} con su {SK/Anarky|S1}."
+        "en": "Team-wide {B/COUNTERATTACK} and {B/BT_BARRIER}: bring one of them.",
+        "jp": "チーム全体に{B/COUNTERATTACK}と{B/BT_BARRIER}を付与する：どちらか1人を編成しよう。",
+        "kr": "팀 전체에 {B/COUNTERATTACK}, {B/BT_BARRIER} 효과를 부여합니다. 둘 중 한 명을 편성하세요.",
+        "zh": "为全队提供{B/COUNTERATTACK}和{B/BT_BARRIER}：带上其中一名即可。",
+        "fr": "{B/COUNTERATTACK} et {B/BT_BARRIER} pour toute l'équipe : prenez l'une des deux.",
+        "es": "{B/COUNTERATTACK} y {B/BT_BARRIER} para todo el equipo: lleva a una de las dos."
       }
     },
     {
       "characters": ["Valentine", "Mero"],
       "reason": {
-        "en": "More team-wide buffs.",
-        "jp": "チーム全体へのバフをさらに追加できる。",
-        "kr": "팀 전체에 적용되는 추가 버프.",
-        "zh": "更多全队增益效果。",
-        "fr": "Encore plus d'améliorations pour toute l'équipe.",
-        "es": "Más mejoras para todo el equipo."
+        "en": "{E/Fire} support options with team-wide buffs.",
+        "jp": "チーム全体にバフを付与できる{E/Fire}のサポート候補。",
+        "kr": "팀 전체에 버프를 부여하는 {E/Fire} 서포트 선택지.",
+        "zh": "能为全队提供增益效果的{E/Fire}辅助选择。",
+        "fr": "Options de soutien {E/Fire} avec des buffs pour toute l'équipe.",
+        "es": "Opciones de apoyo de {E/Fire} con buffs para todo el equipo."
       }
     },
     {
       "characters": ["Skadi"],
       "reason": {
-        "en": "Support option outside {E/Fire}: she can put 4 different buffs on the whole team.",
-        "jp": "{E/Fire}以外のサポート候補：チーム全体に4種類のバフを付与できる。",
-        "kr": "{E/Fire} 이외의 서포트 선택지: 아군 전체에 서로 다른 버프 4개를 부여할 수 있습니다.",
-        "zh": "{E/Fire}以外的辅助选择：她能为全队提供4种不同的增益效果。",
-        "fr": "Option de soutien hors {E/Fire} : elle peut donner 4 buffs différents à toute l'équipe.",
-        "es": "Opción de apoyo que no es de {E/Fire}: puede dar 4 buffs distintos a todo el equipo."
+        "en": "Support option outside {E/Fire}: 4 different buffs for the whole team.",
+        "jp": "{E/Fire}以外のサポート候補：チーム全体に4種類のバフを付与する。",
+        "kr": "{E/Fire} 이외의 서포트 선택지: 팀 전체에 서로 다른 버프 4개를 부여합니다.",
+        "zh": "{E/Fire}以外的辅助选择：为全队提供4种不同的增益效果。",
+        "fr": "Option de soutien hors {E/Fire} : 4 buffs différents pour toute l'équipe.",
+        "es": "Opción de apoyo que no es de {E/Fire}: 4 buffs distintos para todo el equipo."
       }
     },
     {
       "characters": ["Astei", "Liselotte"],
       "reason": {
-        "en": "{C/Healer} options: {P/Liselotte} grants {B/BT_BARRIER} and {B/BT_STAT|ST_DEF} to all allies whenever an ally uses an attack that hits all enemies, while {P/Astei} grants {B/BT_IMMUNE} to the whole team with her {SK/Astei|S3}.",
-        "jp": "{C/Healer}の選択肢：{P/Liselotte}は、味方が敵全体を攻撃するスキルを使うたびに味方全体に{B/BT_BARRIER}と{B/BT_STAT|ST_DEF}を付与し、{P/Astei}は{SK/Astei|S3}でチーム全体に{B/BT_IMMUNE}を付与する。",
-        "kr": "{C/Healer} 선택지: {P/Liselotte}는 아군이 적 전체를 공격할 때마다 모든 아군에게 {B/BT_BARRIER}와 {B/BT_STAT|ST_DEF}를 부여하며, {P/Astei}는 {SK/Astei|S3}로 팀 전체에 {B/BT_IMMUNE}을 부여합니다.",
-        "zh": "{C/Healer}选择：每当有队友使用攻击全体敌人的技能时，{P/Liselotte}会为所有队友提供{B/BT_BARRIER}和{B/BT_STAT|ST_DEF}；而{P/Astei}会通过她的{SK/Astei|S3}为全队提供{B/BT_IMMUNE}。",
-        "fr": "Options de {C/Healer} : {P/Liselotte} confère {B/BT_BARRIER} et {B/BT_STAT|ST_DEF} à tous les alliés chaque fois qu'un allié utilise une attaque qui touche tous les ennemis, tandis qu'{P/Astei} confère {B/BT_IMMUNE} à toute l'équipe grâce à sa {SK/Astei|S3}.",
-        "es": "Opciones de {C/Healer}: {P/Liselotte} otorga {B/BT_BARRIER} y {B/BT_STAT|ST_DEF} a todos los aliados cada vez que un aliado utiliza un ataque que afecta a todos los enemigos, mientras que {P/Astei} otorga {B/BT_IMMUNE} a todo el equipo con su habilidad {SK/Astei|S3}."
+        "en": "{E/Fire} {C/Healer} options. They also buff the whole team.",
+        "jp": "{E/Fire}の{C/Healer}候補。チーム全体にバフも付与する。",
+        "kr": "{E/Fire} {C/Healer} 선택지. 팀 전체에 버프도 부여합니다.",
+        "zh": "{E/Fire}{C/Healer}选择，同时也能为全队提供增益效果。",
+        "fr": "Options de {C/Healer} {E/Fire}. Elles donnent aussi des buffs à toute l'équipe.",
+        "es": "Opciones de {C/Healer} de {E/Fire}. También dan buffs a todo el equipo."
       }
     },
     {
       "characters": ["Christina"],
       "reason": {
-        "en": "{E/Fire} {C/Defender} option: her {SK/Christina|S2} reduces the damage taken by her {E/Fire} allies by 30%, and her Skill Chain generates extra Chain Points.",
-        "jp": "{E/Fire}の{C/Defender}の選択肢：{SK/Christina|S2}は{E/Fire}の味方が受けるダメージを30%軽減し、チェーンスキルで追加のチェーンポイントを獲得できる。",
-        "kr": "{E/Fire} {C/Defender} 선택지: 그녀의 {SK/Christina|S2}은 {E/Fire} 아군이 받는 피해를 30% 감소시키며, 그녀의 스킬 체인은 체인 포인트를 추가로 생성합니다.",
-        "zh": "{E/Fire}{C/Defender}的选择：她的{SK/Christina|S2}可使{E/Fire}队友所受伤害降低30%，她的连携技能还能额外产生连携点数。",
-        "fr": "Option de {C/Defender} {E/Fire} : sa {SK/Christina|S2} réduit de 30 % les dégâts subis par ses alliés {E/Fire}, et sa chaîne de compétences génère des points de chaîne supplémentaires.",
-        "es": "Opción de {C/Defender} de {E/Fire}: su habilidad {SK/Christina|S2} reduce en un 30 % el daño que reciben sus aliados de {E/Fire}, y su Cadena de Habilidades genera puntos de cadena adicionales."
+        "en": "{E/Fire} {C/Defender} option: she reduces the damage taken by her {E/Fire} allies.",
+        "jp": "{E/Fire}の{C/Defender}候補：{E/Fire}の味方の被ダメージを減少させる。",
+        "kr": "{E/Fire} {C/Defender} 선택지: {E/Fire} 아군이 받는 피해를 감소시킵니다.",
+        "zh": "{E/Fire}{C/Defender}选择：可减少{E/Fire}友方受到的伤害。",
+        "fr": "Option de {C/Defender} {E/Fire} : elle réduit les dégâts subis par ses alliés {E/Fire}.",
+        "es": "Opción de {C/Defender} de {E/Fire}: reduce el daño que reciben sus aliados de {E/Fire}."
       }
     },
     {
-      "characters": ["Midnight Rush Skadi", "Titia", "Bryn", "Eris"],
+      "characters": ["Midnight Rush Skadi", "Eris", "Titia", "Kanon", "Bryn"],
       "reason": {
-        "en": "{E/Fire} DPS options. {P/Bryn} also grants {B/CHARISMA} and {B/BT_BARRIER} to all allies with her {SK/Bryn|S2}. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Eris}.",
-        "jp": "{E/Fire}のDPS選択肢。{P/Bryn}は、{SK/Bryn|S2}で味方全員に{B/CHARISMA}と{B/BT_BARRIER}を付与する。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Eris}。",
-        "kr": "{E/Fire} DPS 옵션. {P/Bryn}은 또한 그녀의 {SK/Bryn|S2}를 통해 모든 아군에게 {B/CHARISMA}와 {B/BT_BARRIER}를 부여합니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Eris}.",
-        "zh": "{E/Fire}输出职业的选择。{P/Bryn}还能通过她的{SK/Bryn|S2}技能为所有队友提供{B/CHARISMA}和{B/BT_BARRIER}。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Eris}。",
-        "fr": "Options de DPS {E/Fire}. {P/Bryn} confère aussi {B/CHARISMA} et {B/BT_BARRIER} à tous ses alliés avec sa {SK/Bryn|S2}. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Eris}.",
-        "es": "Opciones de DPS de {E/Fire}. {P/Bryn} también otorga {B/CHARISMA} y {B/BT_BARRIER} a todos los aliados con su {SK/Bryn|S2}. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Eris}."
+        "en": "{E/Fire} DPS options. {P/Eris} has bonus {D/BT_WG_DMG} on her Skill Chain, and {P/Bryn} also buffs the whole team.",
+        "jp": "{E/Fire}のDPS候補。{P/Eris}はチェーンスキルで追加の{D/BT_WG_DMG}を与え、{P/Bryn}はチーム全体にバフも付与する。",
+        "kr": "{E/Fire} DPS 선택지. {P/Eris}: 스킬 체인에 추가 {D/BT_WG_DMG}. {P/Bryn}: 팀 전체에 버프 부여.",
+        "zh": "{E/Fire}输出选择。{P/Eris}的连携技能附带额外的{D/BT_WG_DMG}，{P/Bryn}还能为全队提供增益效果。",
+        "fr": "Options de DPS {E/Fire}. {P/Eris} a un bonus de {D/BT_WG_DMG} sur sa chaîne de compétences, et {P/Bryn} donne aussi des buffs à toute l'équipe.",
+        "es": "Opciones de DPS de {E/Fire}. {P/Eris} tiene {D/BT_WG_DMG} adicional en su Cadena de Habilidades y {P/Bryn} también da buffs a todo el equipo."
       }
     },
     {
       "characters": ["Dianne", "Viella"],
       "reason": {
-        "en": "{C/Healer} options outside {E/Fire}: both remove debuffs from all allies and grant them {B/BT_IMMUNE} for 3 turns.",
-        "jp": "{E/Fire}以外の{C/Healer}の選択肢：どちらも味方全体のデバフを解除し、{B/BT_IMMUNE}を3ターン付与する。",
-        "kr": "{E/Fire} 이외의 {C/Healer} 선택지: 둘 다 아군 전체의 디버프를 해제하고 3턴 동안 {B/BT_IMMUNE}을 부여합니다.",
-        "zh": "{E/Fire}以外的{C/Healer}选择：两者都能解除全体友军的减益效果，并提供3回合的{B/BT_IMMUNE}。",
-        "fr": "Options de {C/Healer} hors {E/Fire} : toutes deux dissipent les débuffs de tous les alliés et leur confèrent {B/BT_IMMUNE} pendant 3 tours.",
-        "es": "Opciones de {C/Healer} que no son de {E/Fire}: ambas eliminan los debuffs de todos los aliados y les otorgan {B/BT_IMMUNE} durante 3 turnos."
+        "en": "{C/Healer} options outside {E/Fire}: both grant {B/BT_IMMUNE} to the whole team.",
+        "jp": "{E/Fire}以外の{C/Healer}候補：どちらもチーム全体に{B/BT_IMMUNE}を付与する。",
+        "kr": "{E/Fire} 이외의 {C/Healer} 선택지: 둘 다 팀 전체에 {B/BT_IMMUNE} 효과를 부여합니다.",
+        "zh": "{E/Fire}以外的{C/Healer}选择：两者都能为全队提供{B/BT_IMMUNE}。",
+        "fr": "Options de {C/Healer} hors {E/Fire} : les deux confèrent {B/BT_IMMUNE} à toute l'équipe.",
+        "es": "Opciones de {C/Healer} que no son de {E/Fire}: ambas otorgan {B/BT_IMMUNE} a todo el equipo."
+      }
+    },
+    {
+      "characters": [
+        "Santa Sweetheart Luna",
+        "Demiurge Lambda",
+        "Gnosis Dahlia",
+        "Demiurge Luna",
+        "Heatwave Cop Delta"
+      ],
+      "reason": {
+        "en": "DPS options outside {E/Fire}.",
+        "jp": "{E/Fire}以外のDPS候補。",
+        "kr": "{E/Fire} 이외의 DPS 선택지.",
+        "zh": "{E/Fire}以外的输出选择。",
+        "fr": "Options de DPS hors {E/Fire}.",
+        "es": "Opciones de DPS que no son de {E/Fire}."
       }
     }
-  ]
+  ],
+  "teams": {
+    "sections": [
+      {
+        "slots": [
+          ["Fran", "Anarky", "Christina"],
+          ["Liselotte", "Astei", "Dianne", "Viella"],
+          ["Valentine", "Skadi", "Mero", "Bryn"],
+          ["Holy Night's Blessing Dianne", "Midnight Rush Skadi", "Eris", "Titia", "Kanon"]
+        ]
+      }
+    ]
+  }
 }
