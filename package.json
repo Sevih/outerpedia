@@ -83,6 +83,7 @@
     "concurrently": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
+    "fast-check": "^5.0.1",
     "happy-dom": "^21.0.4",
     "lefthook": "^2.3.3",
     "prettier": "^3.10.3",
