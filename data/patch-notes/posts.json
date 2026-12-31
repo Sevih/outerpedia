@@ -31,6 +31,36 @@
       "content": "<figure><img src=\"/images/patch-notes/f50b9aec4b98cb8e.webp\" alt=\"\"></figure>\n\n\n\n<p>マスターの皆様、こんにちは。<br>GMあめです。</p>\n\n\n\n<p>下記のとおり、メンテナンスを伴わないデータ更新作業を実施いたします。</p>\n\n\n\n<p><strong>◈ データ更新実施日時</strong><br>12/31(木) 14:00～14:30 (JST)</p>\n\n\n\n<p><strong>◈ 不具合修正</strong></p>\n\n\n\n<p>1. 【サンタな彼女・ルナのマイルームセット】を購入した際、セットに含まれる【プロフィールフレーム – ガラス越しの水音】を獲得できない不具合を修正します。<br>→ 本現象により獲得できなかったプロフィールフレームは、後日配布する予定です。</p>\n\n\n\n<p>マスターの皆様にはご不便をおかけし、誠に申し訳ございません。</p>\n\n\n\n<p>今後とも『アウタープレーン』をよろしくお願いいたします。</p>\n"
     },
     {
+      "id": 12980,
+      "date": "2026-12-31",
+      "modified": "2026-12-31T09:12:45",
+      "slug": "notice-1-5-tue-update-preview",
+      "lang": "en",
+      "type": "notice",
+      "title": "[Notice] 1/5 (Tue) Update Preview",
+      "content": "<figure><img src=\"/images/patch-notes/6751a61933da5e30.webp\" alt=\"\"></figure>\n\n\n\n<p>Dear Masters,</p>\n\n\n\n<p>Update maintenance is scheduled for 1/5 (Tue). Here’s a first look at the new content and improvements coming with this update.</p>\n\n\n\n<p><strong>■ Update Highlights</strong></p>\n\n\n\n<p>1. New Limited Hero [New Year’s Crimson Sheep Dolly]</p>\n\n\n\n<p>2. New Event Dungeon [New Year’s Eve: Counting Sheep]</p>\n\n\n\n<p>3. New Year Special Login Event (earn a total of 50 Limited Recruitment Tickets)</p>\n\n\n\n<p>4. Chaos Rift Improvements<br>– Entry counts will reset weekly.<br>– New weekly missions<br>– Ability to accumulate Depths entries<br>– Increased rewards</p>\n\n\n\n<p>5. Quality-of-Life Improvements<br>– [Sweep All] added to Terminus Isle exploration<br>– Improvements to Precise Craft</p>\n\n\n\n<p>6. New Battle Pass Costume [Dreamy Newlywed Dolly]</p>\n\n\n\n<p>Full update details and maintenance hours will be announced on 1/4 (Mon).</p>\n\n\n\n<p>Thank you.</p>\n"
+    },
+    {
+      "id": 12978,
+      "date": "2026-12-31",
+      "modified": "2026-12-31T09:12:45",
+      "slug": "%ea%b3%b5%ec%a7%80-1-5%ed%99%94-%ec%97%85%eb%8d%b0%ec%9d%b4%ed%8a%b8-%ec%82%ac%ec%a0%84-%ec%95%88%eb%82%b4",
+      "lang": "kr",
+      "type": "notice",
+      "title": "[공지] 1/5(화) 업데이트 사전 안내",
+      "content": "<figure><img src=\"/images/patch-notes/90db829624102f79.webp\" alt=\"\"></figure>\n\n\n\n<p>안녕하세요, 오너 여러분.<br>GM 아메입니다.</p>\n\n\n\n<p>1/5(화) 업데이트 점검이 진행될 예정입니다. 이번 업데이트를 통해 만나보실 주요 콘텐츠와 개선 사항을 먼저 안내해 드립니다.</p>\n\n\n\n<p><strong>■ 주요 업데이트 내용</strong></p>\n\n\n\n<p>1. 신규 한정 동료 [새해의 붉은 양 돌리] 등장</p>\n\n\n\n<p>2. 신규 이벤트 던전 [새해 전야, 양 세는 밤] 오픈</p>\n\n\n\n<p>3. 신년 특별 출석 이벤트 (리미티드 영입 티켓 총 50장)</p>\n\n\n\n<p>4. 카오스 리프트 개선<br>– 입장 횟수 주간 초기화 방식으로 변경<br>– 주간 미션 추가<br>– 심층 입장 횟수 누적 기능 추가<br>– 보상 상향</p>\n\n\n\n<p>5. 편의성 개선<br>– 멸망의 섬 탐사 일괄 소탕 기능 추가<br>– 정밀 제작 편의성 개선</p>\n\n\n\n<p>6. 신규 배틀패스 코스튬 [꿈결 같은 새댁 돌리] 추가</p>\n\n\n\n<p>자세한 업데이트 내용과 점검 시간은 추후 월요일 공지를 통해 안내해 드리겠습니다.</p>\n\n\n\n<p>감사합니다.</p>\n"
+    },
+    {
+      "id": 12982,
+      "date": "2026-12-31",
+      "modified": "2026-12-31T09:12:45",
+      "slug": "%e3%80%90%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b%e3%80%911-5%e7%81%ab-%e3%82%a2%e3%83%83%e3%83%97%e3%83%87%e3%83%bc%e3%83%88%e4%ba%8b%e5%89%8d%e6%a1%88%e5%86%85",
+      "lang": "jp",
+      "type": "notice",
+      "title": "【お知らせ】1/5(火) アップデート事前案内",
+      "content": "<figure><img src=\"/images/patch-notes/3819f5f7ab09ef1b.webp\" alt=\"\"></figure>\n\n\n\n<p>こんにちは！GMあめです。</p>\n\n\n\n<p>1/5(火)にアップデートメンテナンスを実施する予定です。<br>今回のアップデートで追加される主なコンテンツや改善内容を一足先にご紹介いたします。</p>\n\n\n\n<p><strong>■ 主なアップデート内容</strong></p>\n\n\n\n<p>1. 新規限定仲間【新春の紅羊・ドーリー】登場</p>\n\n\n\n<p>2. 新規イベントダンジョン【大晦日、羊を数える夜】開催</p>\n\n\n\n<p>3. 新年特別ログインイベント開催（リミテッドスカウトチケット合計50枚）</p>\n\n\n\n<p>4. カオスリフトの改善<br>* 入場回数のリセット方式を週単位に変更<br>* ウィークリーミッションの追加<br>* 深層入場回数の累積機能の追加<br>* 報酬の上方修正</p>\n\n\n\n<p>5. 利便性の改善<br>* テルミナス島探査に【まとめてスキップ】機能を追加<br>* 精密作成の利便性改善</p>\n\n\n\n<p>6. 新規バトルパススキン【夢見心地の新妻・ドーリー】追加</p>\n\n\n\n<p>アップデートの詳細およびメンテナンス時間につきましては、1/4(月)のお知らせにてご案内いたします。</p>\n\n\n\n<p>今後とも『アウタープレーン』をよろしくお願いいたします。</p>\n"
+    },
+    {
       "id": 12945,
       "date": "2026-12-28",
       "modified": "2026-12-28T05:41:10",
