@@ -131,12 +131,12 @@
         "Heatwave Cop Delta"
       ],
       "reason": {
-        "en": "Tanky DPS options outside {E/Water}: a single hit can't take more than 45% of {P/Santa Sweetheart Luna}'s Max Health, {P/Demiurge Lambda} recovers Health at 40% Health or less, {P/Gnosis Dahlia} gains {B/BT_BARRIER} when hit, and {P/Demiurge Luna} gains {B/BT_UNDEAD} with her burst 3. {P/Heatwave Cop Delta} is less sturdy but increases the damage of all allies by 30%. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Santa Sweetheart Luna}, {P/Demiurge Lambda}.",
-        "jp": "{E/Water}以外の耐久力のあるDPS候補：{P/Santa Sweetheart Luna}は1回の攻撃で最大HPの45%を超えるダメージを受けず、{P/Demiurge Lambda}はHP40%以下でHPを回復し、{P/Gnosis Dahlia}は被弾時に{B/BT_BARRIER}を得て、{P/Demiurge Luna}はバースト3で{B/BT_UNDEAD}を得る。{P/Heatwave Cop Delta}は耐久力では劣るが、味方全体の与ダメージを30%増加させる。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Santa Sweetheart Luna}、{P/Demiurge Lambda}。",
-        "kr": "{E/Water} 이외의 튼튼한 DPS 선택지입니다. {P/Santa Sweetheart Luna}: 한 번의 공격으로 최대 체력의 45%를 넘는 피해를 받지 않음. {P/Demiurge Lambda}: 체력 40% 이하에서 체력 회복. {P/Gnosis Dahlia}: 피격 시 {B/BT_BARRIER} 획득. {P/Demiurge Luna}: 버스트 3 사용 시 {B/BT_UNDEAD} 획득. {P/Heatwave Cop Delta}: 덜 튼튼하지만 아군 전체의 피해 30% 증가. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Santa Sweetheart Luna}, {P/Demiurge Lambda}.",
-        "zh": "{E/Water}以外的耐打输出选择：{P/Santa Sweetheart Luna}单次受到的伤害不会超过其最大生命值的45%，{P/Demiurge Lambda}在生命值不高于40%时会恢复生命值，{P/Gnosis Dahlia}受击时获得{B/BT_BARRIER}，{P/Demiurge Luna}使用爆发3时获得{B/BT_UNDEAD}。{P/Heatwave Cop Delta}没那么耐打，但能使全体友军造成的伤害提高30%。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Santa Sweetheart Luna}、{P/Demiurge Lambda}。",
-        "fr": "Options de DPS résistantes hors {E/Water} : un seul coup ne peut pas retirer plus de 45 % des PV max de {P/Santa Sweetheart Luna}, {P/Demiurge Lambda} récupère des PV à 40 % de PV ou moins, {P/Gnosis Dahlia} gagne {B/BT_BARRIER} en étant touchée, et {P/Demiurge Luna} gagne {B/BT_UNDEAD} avec son burst 3. {P/Heatwave Cop Delta} est moins résistante, mais augmente de 30 % les dégâts de tous les alliés. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Santa Sweetheart Luna}, {P/Demiurge Lambda}.",
-        "es": "Opciones de DPS resistentes que no son de {E/Water}: un solo golpe no puede quitarle a {P/Santa Sweetheart Luna} más del 45 % de su Vida máxima, {P/Demiurge Lambda} recupera Vida con un 40 % de Vida o menos, {P/Gnosis Dahlia} obtiene {B/BT_BARRIER} al recibir un golpe y {P/Demiurge Luna} obtiene {B/BT_UNDEAD} con su burst 3. {P/Heatwave Cop Delta} es menos resistente, pero aumenta un 30 % el daño de todos los aliados. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Santa Sweetheart Luna}, {P/Demiurge Lambda}."
+        "en": "DPS options outside {E/Water}.",
+        "jp": "{E/Water}以外のDPS候補。",
+        "kr": "{E/Water} 이외의 DPS 선택지.",
+        "zh": "{E/Water}以外的输出选择。",
+        "fr": "Options de DPS hors {E/Water}.",
+        "es": "Opciones de DPS que no son de {E/Water}."
       }
     }
   ],

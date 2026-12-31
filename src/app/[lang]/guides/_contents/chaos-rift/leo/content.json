@@ -100,12 +100,12 @@
     {
       "characters": ["Santa Sweetheart Luna"],
       "reason": {
-        "en": "DPS option outside {E/Light}: she is immune to {D/BT_STUN}, and a single hit can't take more than 45% of her Max Health. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Santa Sweetheart Luna}.",
-        "jp": "{E/Light}以外のDPS候補：{D/BT_STUN}に免疫を持ち、1回の攻撃で最大HPの45%を超えるダメージを受けない。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Santa Sweetheart Luna}。",
-        "kr": "{E/Light} 이외의 DPS 선택지: {D/BT_STUN}에 면역이며, 한 번의 공격으로 최대 체력의 45%를 넘는 피해를 받지 않습니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Santa Sweetheart Luna}.",
-        "zh": "{E/Light}以外的输出选择：她免疫{D/BT_STUN}，且单次受到的伤害不会超过其最大生命值的45%。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Santa Sweetheart Luna}。",
-        "fr": "Option de DPS hors {E/Light} : elle est immunisée à {D/BT_STUN}, et un seul coup ne peut pas lui retirer plus de 45 % de ses PV max. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Santa Sweetheart Luna}.",
-        "es": "Opción de DPS que no es de {E/Light}: es inmune a {D/BT_STUN}, y un solo golpe no puede quitarle más del 45 % de su Vida máxima. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Santa Sweetheart Luna}."
+        "en": "DPS option outside {E/Light}.",
+        "jp": "{E/Light}以外のDPS候補。",
+        "kr": "{E/Light} 이외의 DPS 선택지.",
+        "zh": "{E/Light}以外的输出选择。",
+        "fr": "Option de DPS hors {E/Light}.",
+        "es": "Opción de DPS que no es de {E/Light}."
       }
     }
   ],

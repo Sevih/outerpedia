@@ -124,12 +124,12 @@
     {
       "characters": ["Drakhan"],
       "reason": {
-        "en": "DPS option outside {E/Earth}: {SK/Drakhan|S2} inflicts {D/BT_DOT_CURSE} and ignores Resilience.",
-        "jp": "{E/Earth}以外のDPS候補：{SK/Drakhan|S2}は効果抵抗を無視して{D/BT_DOT_CURSE}を付与する。",
-        "kr": "{E/Earth} 이외의 DPS 선택지: {SK/Drakhan|S2}는 효과 저항을 무시하고 {D/BT_DOT_CURSE}를 부여합니다.",
-        "zh": "{E/Earth}以外的输出选择：{SK/Drakhan|S2}可无视效果抵抗施加{D/BT_DOT_CURSE}。",
-        "fr": "Option de DPS hors {E/Earth} : {SK/Drakhan|S2} inflige {D/BT_DOT_CURSE} en ignorant la Résilience.",
-        "es": "Opción de DPS que no es de {E/Earth}: {SK/Drakhan|S2} inflige {D/BT_DOT_CURSE} e ignora la RES."
+        "en": "DPS option outside {E/Earth}.",
+        "jp": "{E/Earth}以外のDPS候補。",
+        "kr": "{E/Earth} 이외의 DPS 선택지.",
+        "zh": "{E/Earth}以外的输出选择。",
+        "fr": "Option de DPS hors {E/Earth}.",
+        "es": "Opción de DPS que no es de {E/Earth}."
       }
     }
   ]

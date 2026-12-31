@@ -117,12 +117,12 @@
     {
       "characters": ["Santa Sweetheart Luna", "Heatwave Cop Delta"],
       "reason": {
-        "en": "DPS options outside {E/Water}: a single hit can't take more than 45% of {P/Santa Sweetheart Luna}'s Max Health, and {P/Heatwave Cop Delta} increases the damage of all allies by 30%. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Santa Sweetheart Luna}.",
-        "jp": "{E/Water}以外のDPS候補：{P/Santa Sweetheart Luna}は1回の攻撃で最大HPの45%を超えるダメージを受けず、{P/Heatwave Cop Delta}は味方全体の与ダメージを30%増加させる。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Santa Sweetheart Luna}。",
-        "kr": "{E/Water} 이외의 DPS 선택지: {P/Santa Sweetheart Luna}는 한 번의 공격으로 최대 체력의 45%를 넘는 피해를 받지 않으며, {P/Heatwave Cop Delta}는 아군 전체의 피해를 30% 증가시킵니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Santa Sweetheart Luna}.",
-        "zh": "{E/Water}以外的输出选择：{P/Santa Sweetheart Luna}单次受到的伤害不会超过其最大生命值的45%，{P/Heatwave Cop Delta}则使全体友军造成的伤害提高30%。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Santa Sweetheart Luna}。",
-        "fr": "Options de DPS hors {E/Water} : un seul coup ne peut pas retirer plus de 45 % des PV max de {P/Santa Sweetheart Luna}, et {P/Heatwave Cop Delta} augmente de 30 % les dégâts de tous les alliés. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Santa Sweetheart Luna}.",
-        "es": "Opciones de DPS que no son de {E/Water}: un solo golpe no puede quitarle a {P/Santa Sweetheart Luna} más del 45 % de su Vida máxima, y {P/Heatwave Cop Delta} aumenta un 30 % el daño de todos los aliados. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Santa Sweetheart Luna}."
+        "en": "DPS options outside {E/Water}.",
+        "jp": "{E/Water}以外のDPS候補。",
+        "kr": "{E/Water} 이외의 DPS 선택지.",
+        "zh": "{E/Water}以外的输出选择。",
+        "fr": "Options de DPS hors {E/Water}.",
+        "es": "Opciones de DPS que no son de {E/Water}."
       }
     }
   ]
