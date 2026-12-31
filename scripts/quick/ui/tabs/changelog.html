@@ -1,37 +1,38 @@
 <section id="tab-changelog" hidden>
+  <div class="split-cols" id="j-split">
+    <div class="split-list">
+      <div class="split-head">
+        <div class="split-find">
+          <input
+            id="j-q"
+            type="search"
+            placeholder="Titre, texte ou adresse"
+            aria-label="Chercher une entrée"
+            autocomplete="off"
+          />
+          <!-- « ＋ Nouvelle » : les gabarits, posés par `changelog.js`. -->
+          <div id="j-new"></div>
+        </div>
+        <select id="j-type" aria-label="Type d'entrée"></select>
+      </div>
+      <!-- Récent → ancien. -->
+      <div class="split-rows" id="j-list"><p class="empty">Chargement…</p></div>
+    </div>
+
+    <div class="split-sheet">
+      <button class="btn ghost split-back" type="button" id="j-back">← Liste</button>
+      <!-- Ce que le gabarit choisi demande, avant de poser l'entrée. -->
+      <div class="card pad" id="j-form-box" hidden>
+        <h2 id="j-form-t"></h2>
+        <div class="form" id="j-form"></div>
+      </div>
+      <div class="j-sheet" id="j-sheet"></div>
+    </div>
+  </div>
+
   <div class="savebar" role="toolbar" aria-label="Enregistrement">
     <span id="j-count"></span>
-    <div class="j-pv-lang" id="j-pv-lang"></div>
     <button class="btn ghost" id="j-reset" disabled>Annuler</button>
     <button class="btn primary" id="j-save" disabled>Enregistrer</button>
-  </div>
-
-  <div class="card pad" aria-label="Nouvelle entrée">
-    <div class="j-new">
-      <strong>Nouvelle entrée</strong>
-      <div class="j-templates" id="j-templates" role="group" aria-label="Gabarits"></div>
-    </div>
-    <div class="form" id="j-form" hidden></div>
-  </div>
-
-  <div class="card" aria-label="Entrées du journal">
-    <div class="card-head">
-      <span id="j-summary"></span>
-      <input
-        id="j-q"
-        class="w-search"
-        type="search"
-        placeholder="Filtrer : titre, contenu, slug…"
-        aria-label="Filtrer les entrées"
-        autocomplete="off"
-      />
-      <select id="j-type" aria-label="Type d'entrée"></select>
-    </div>
-    <ul class="j-list" id="j-list"></ul>
-    <div class="empty" id="j-empty" hidden></div>
-    <div class="card-foot" id="j-foot" hidden>
-      <span class="lbl" id="j-shown"></span>
-      <button class="btn ghost sm" id="j-more">Afficher plus</button>
-    </div>
   </div>
 </section>

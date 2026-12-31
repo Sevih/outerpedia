@@ -137,11 +137,11 @@ export const GROUPS = [
       {
         id: 'events',
         label: 'Événements',
-        wide: true,
+        split: true,
         sub: 'Les événements communautaires du site',
         help: [
           'L’état (à venir, en cours, terminé) se déduit des dates, en UTC.',
-          'Un événement à venir n’affiche que sa famille et sa date, sauf si « dévoiler avant le début » est coché. Un brouillon n’est jamais publié.',
+          'Un événement à venir n’affiche que sa famille et sa date, sauf si « Dévoiler avant le début » est coché. Un brouillon n’est jamais publié.',
           '« Enregistrer » met la liste en ligne en moins de 10 minutes, sans « Pousser ».',
           'Les images se posent à la main dans data/editorial/events, puis partent avec le commit.',
         ],
@@ -149,6 +149,7 @@ export const GROUPS = [
       {
         id: 'changelog',
         label: 'Journal du site',
+        split: true,
         sub: 'Les nouveautés annoncées sur l’accueil et /changelog',
         help: [
           'Une entrée n’est en ligne qu’après « Pousser », à sa date si elle est dans le futur : le site lit le journal au build.',
@@ -157,6 +158,7 @@ export const GROUPS = [
       {
         id: 'monthly-report',
         label: 'Rapport mensuel',
+        wide: true,
         sub: 'Le mail du mois : nouveautés, guides, trafic',
         help: [
           'Quick n’envoie rien : ouvre le mail dans Thunderbird, envoie-le, puis marque-le comme envoyé. La période suivante repart de là.',

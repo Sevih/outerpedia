@@ -1,16 +1,10 @@
-// Onglet « Événements » : les événements communautaires du site (`/event`,
-// `/event/<slug>` — `data/curated/events.json`), l'éditeur « Tools › Events »
-// de l'admin porté dans la coquille des Guides : la liste dans l'ordre du
-// fichier, un événement ouvert en trois sous-onglets — Méta, Jalons, Blocs.
-// Chaque texte localisé est le TEXTE de la Fiche perso et des Guides :
-// l'anglais, son aperçu, les traductions repliées, « à retraduire » quand
-// l'anglais a bougé ; les six langues sont à l'écran ensemble, plus « une à la
-// fois ». L'anglais porte la STRUCTURE (puces, jalons, vidéos) ; « Traduire »
-// ne traduit, par sous-onglet, que les textes périmés ou à qui il manque une
-// langue. « Enregistrer » envoie la LISTE entière (le contrat de l'admin) :
-// validée, écrite, publiée sur R2 — le site la lit au runtime, l'événement
-// paraît SANS déploiement —, puis UN commit. Le statut se lit à l'instant du
-// SERVEUR (`now` de l'état), jamais à l'horloge du navigateur.
+// Écran « Événements » : les événements communautaires du site (`/event`,
+// `/event/<slug>` — `data/curated/events.json`) : la liste à gauche, dans l'ordre du
+// fichier, l'événement ouvert à droite, sur une page. L'anglais porte la STRUCTURE
+// (puces, jalons, vidéos). « Enregistrer » envoie la LISTE entière : validée, écrite,
+// publiée sur R2 — le site la lit au runtime, l'événement paraît SANS déploiement —,
+// puis UN commit. Le statut se lit à l'instant du SERVEUR (`now` de l'état), jamais à
+// l'horloge du navigateur.
 import {
   $,
   canDiscard,
@@ -26,15 +20,12 @@ import {
   state,
   stateLoaded,
 } from '../lib.js';
+import { langBar, openLang, showLang } from '../langs.mjs';
 import { LATE, lateIn } from '../late.mjs';
+import { popHtml } from '../pop.mjs';
+import { grow, markField, plain, textField } from '../text-field.mjs';
 import { noteHtml } from '../gear-view.mjs';
 
-/** Les sous-onglets d'un événement — ceux où un refus du store se pose. */
-const SUBS = [
-  { id: 'meta', label: 'Méta' },
-  { id: 'phases', label: 'Jalons' },
-  { id: 'blocks', label: 'Blocs' },
-];
 // L'aperçu part ce délai après la dernière frappe, celui de la Fiche perso.
 const PV_DELAY = 400;
 /** Le lien externe en syntaxe markdown, celui que le site rend (`EventBlocks`). */
@@ -49,18 +40,21 @@ const STATUS = {
 let data = null; // `/api/events/state`, relu à chaque venue sans changement en attente
 let rows = []; // la liste en cours : { key, e, was } — `e` édité EN PLACE, `was` l'entrée du disque (null : ajoutée)
 let was = null; // la liste telle que le disque la portait au chargement (part avec l'enregistrement)
-let open = null; // la ligne ouverte, ou null : la liste
-let sub = 'meta'; // le sous-onglet montré
-let wanted = null; // ce que le hash demande : { slug, sub }, tant que l'état n'est pas chargé
+let open = null; // la ligne ouverte
+let wanted = null; // le slug que le hash demande, tant que l'état n'est pas chargé
 let issues = []; // les refus du dernier enregistrement, chacun avec la `key` de sa ligne
 let seq = 0;
 const texts = new Map(); // au dessin : clé d'un texte → son objet
 const at = new WeakMap(); // un texte → son anglais au chargement, ou à sa dernière traduction
-const trOpen = new Set(); // les « Traductions » dépliées, par clé
+const shownBlocks = new WeakSet(); // les blocs dépliés
 let tr = { busy: false, error: '' }; // « Traduire » : en cours, son dernier refus
-// L'aperçu des textes du sous-onglet montré (`POST /api/events/preview`) : UNE
-// requête pour tous, UNE langue pour tout l'événement.
-const pv = { lang: '', seq: 0, timer: 0, sent: '', busy: false, error: '', segs: new Map() };
+// L'aperçu des textes de la fiche (`POST /api/events/preview`) : UNE requête pour tous,
+// par langue — l'anglais, et celle qui est ouverte à côté ; `segs` par « langue clé ».
+const pv = { timer: 0, error: '', segs: new Map(), of: new Map() };
+const pvOf = (lang) => {
+  if (!pv.of.has(lang)) pv.of.set(lang, { seq: 0, sent: '', busy: false });
+  return pv.of.get(lang);
+};
 let drawnBase = state.imgBase; // la base des images du dernier dessin (cf. `init`)
 
 const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
@@ -153,18 +147,7 @@ const canon = (v) =>
       : x,
   );
 
-/** La tranche d'un événement que montre un sous-onglet. */
-function slice(e, tab) {
-  if (tab === 'phases') return e.phases ?? [];
-  if (tab === 'blocks') return e.blocks ?? [];
-  const meta = { ...e };
-  delete meta.phases;
-  delete meta.blocks;
-  return meta;
-}
 const changed = (r) => !r.was || canon(eventOut(r.e)) !== canon(r.was);
-const tabMoved = (r, tab) =>
-  !r.was || canon(slice(eventOut(r.e), tab)) !== canon(slice(r.was, tab));
 /** Les événements qui ont bougé, plus ceux retirés de la liste. */
 const pending = () =>
   rows.filter(changed).length + (was ? was.length - rows.filter((r) => r.was).length : 0);
@@ -254,11 +237,6 @@ const splitIso = (iso) => {
   return m ? [m[1], m[2]] : ['', ''];
 };
 const joinIso = (day, time) => (day ? `${day}T${time || '00:00'}:00Z` : '');
-/** « 2026-03-24 00:00 » (UTC), ou l'ISO tel quel s'il est illisible. */
-const utc = (iso) => {
-  const [day, time] = splitIso(iso);
-  return day ? `${day} ${time}` : iso || '—';
-};
 /** La même date à l'heure de Paris, en clair : ce que Sevih lit à sa montre. */
 function paris(iso) {
   const ms = Date.parse(iso);
@@ -281,115 +259,99 @@ function paris(iso) {
 /** Un jour et une heure UTC, l'heure de Paris à côté : `path` est le champ ISO qu'ils composent. */
 function whenHtml(path, iso, label) {
   const [day, time] = splitIso(iso);
-  return `<div class="ev-when" data-when="${esc(path)}">
-    <span class="lbl">${esc(label)}</span>
-    <input type="date" class="w-date" data-path="${esc(path)}" data-part="day" value="${esc(day)}" aria-label="${esc(label)}, jour (UTC)" />
-    <input type="time" data-path="${esc(path)}" data-part="time" value="${esc(time)}" aria-label="${esc(label)}, heure (UTC)" />
-    <span class="lbl">UTC</span>
-    <span class="lbl ev-paris" data-paris>${esc(paris(iso))}</span>
+  return `<div class="field ev-when" data-when="${esc(path)}"><span class="lbl">${esc(label)}</span>
+    <span class="ev-when-in"><input type="date" class="w-date" data-path="${esc(path)}" data-part="day" value="${esc(day)}" aria-label="${esc(label)}, jour" /><input type="time" data-path="${esc(path)}" data-part="time" value="${esc(time)}" aria-label="${esc(label)}, heure" /><span class="lbl" data-paris>${esc(paris(iso))}</span></span>
   </div>`;
 }
 
 // ------------------------------------------------------ la liste
-const siteLink = (slug) =>
-  `<a class="btn ghost sm" href="${esc(data.siteBase)}/${esc(slug)}" target="_blank" rel="noopener" title="La page du site (la copie R2, en ligne ≤ 10 min après « Enregistrer »)">ouvrir sur le site ↗</a>`;
-
-const rowHtml = (
-  r,
-) => `<tr data-key="${r.key}" class="${issues.some((i) => i.key === r.key) ? 'ko' : ''}">
-    <td class="ev-cover">${
-      r.e.cover
-        ? `<img src="${esc(imgAt(r.e.cover))}" alt="" aria-hidden="true" width="72" height="40" loading="lazy" />`
-        : ''
-    }</td>
-    <td><button class="ev-open" type="button" data-open="${r.key}"><strong>${esc(r.e.title?.[def()] || r.e.slug || '(sans titre)')}</strong><span class="mono ev-slug">${esc(r.e.slug || '—')}</span></button></td>
-    <td>${esc(data.labels.type[r.e.type] ?? r.e.type)}</td>
-    <td class="ev-status"><span class="ev-badges">${statusBadges(r)}</span></td>
-    <td class="ev-dates mono">${esc(utc(r.e.start))} → ${esc(utc(r.e.end))}</td>
-    <td class="ev-acts"><span class="ev-acts-in">${r.e.slug ? siteLink(r.e.slug) : ''}<button class="btn icon" type="button" data-del="${r.key}" title="Supprimer" aria-label="Supprimer ${esc(r.e.title?.[def()] || r.e.slug || 'l’événement')}">✕</button></span></td>
-  </tr>`;
+const nameOf = (e) => e.title?.[def()] || e.slug || '(sans titre)';
+const fr = (iso) => splitIso(iso)[0].split('-').reverse().join('/') || 'sans date';
 
 function renderList() {
   drawnBase = state.imgBase;
-  $('ev-rows').innerHTML = rows.map(rowHtml).join('');
-  $('ev-empty').hidden = rows.length > 0;
-  const count = (status) => rows.filter((r) => statusOf(r.e) === status).length;
-  const badge = (status, cls, one, many) => {
-    const n = count(status);
-    return n ? `<span class="badge ${cls}">${n} ${n > 1 ? many : one}</span>` : '';
-  };
-  const drafts = rows.filter((r) => r.e.draft).length;
-  $('ev-summary').innerHTML =
-    `<strong>${plural(rows.length, 'événement')}</strong>` +
-    badge('ongoing', 'active', 'en cours', 'en cours') +
-    badge('upcoming', 'upcoming', 'à venir', 'à venir') +
-    (drafts ? `<span class="badge warn">${drafts} brouillon${drafts > 1 ? 's' : ''}</span>` : '') +
-    `<span class="lbl">statut à l’heure du serveur : ${esc(utc(data.now))} UTC</span>`;
+  const q = $('ev-q').value.trim().toLowerCase();
+  const shown = rows.filter(
+    (r) =>
+      r === open ||
+      !q ||
+      [r.e.slug, ...Object.values(r.e.title ?? {})].join('\n').toLowerCase().includes(q),
+  );
+  $('ev-rows').innerHTML =
+    shown
+      .map(
+        (r) =>
+          `<button class="row-btn" type="button" data-open="${r.key}"${r === open ? ' aria-current="true"' : ''}>${
+            r.e.cover
+              ? `<img class="ev-cover" src="${esc(imgAt(r.e.cover))}" alt="" width="60" height="34" loading="lazy" />`
+              : '<span class="ev-cover" aria-hidden="true"></span>'
+          }<span class="row-txt"><span>${esc(nameOf(r.e))}</span><span class="lbl">${esc(data.labels.type[r.e.type] ?? r.e.type)}, ${esc(fr(r.e.start))}</span></span><span class="ev-badges">${statusBadges(r)}</span></button>`,
+      )
+      .join('') ||
+    `<p class="empty">${rows.length ? 'Aucun événement ne correspond.' : 'Aucun événement.'}</p>`;
 }
+$('ev-q').oninput = renderList;
 
-$('ev-rows').onclick = (e) => {
-  const opener = e.target.closest('[data-open]');
-  const del = e.target.closest('[data-del]');
-  if (opener) {
-    open = rows.find((r) => String(r.key) === opener.dataset.open) ?? null;
-    sub = 'meta';
+/** Un événement à l'écran. Les changements des autres restent en attente : la liste part entière. */
+function choose(r) {
+  if (r !== open) {
+    open = r;
     render();
-    writeHash();
-  } else if (del) remove(rows.find((r) => String(r.key) === del.dataset.del));
+  }
+  $('ev-split').classList.toggle('open', Boolean(r));
+  writeHash();
+}
+$('ev-rows').onclick = (e) => {
+  const el = e.target.closest('[data-open]');
+  if (el) choose(rows.find((r) => String(r.key) === el.dataset.open) ?? null);
 };
+$('ev-back').onclick = () => $('ev-split').classList.remove('open');
 
-/** « ＋ événement » : le squelette de l'admin (communautaire, brouillon, un paragraphe vide, du jour), ouvert sur Méta. */
+/** « ＋ » : le squelette de l'admin (communautaire, brouillon, un paragraphe vide, du jour), ouvert. */
 $('ev-add').onclick = () => {
+  if (!data) return;
   const e = JSON.parse(JSON.stringify(data.skeleton.event));
   for (const t of allTexts(e)) at.set(t, '');
-  rows.push({ key: ++seq, e, was: null });
-  open = rows[rows.length - 1];
-  sub = 'meta';
-  render();
-  writeHash();
+  for (const b of e.blocks) shownBlocks.add(b);
+  const r = { key: ++seq, e, was: null };
+  rows.push(r);
+  choose(r);
   $('ev-panel').querySelector('[data-path="slug"]')?.focus();
 };
 
 /** Supprimer un événement : sur confirmation ; il quitte la liste, rien ne s'écrit avant « Enregistrer ». */
 function remove(r) {
-  if (!r) return;
-  const name = r.e.title?.[def()] || r.e.slug || 'cet événement';
   if (
     !confirm(
-      `Supprimer « ${name} » ? Il quitte la liste ; rien ne s’écrit avant « Enregistrer », qui retire alors sa page du site.`,
+      `Supprimer « ${nameOf(r.e)} » ? Il quitte la liste ; rien ne s’écrit avant « Enregistrer », qui retire alors sa page du site.`,
     )
   )
     return;
   rows = rows.filter((x) => x !== r);
   issues = issues.filter((i) => i.key !== r.key);
-  if (open === r) {
-    open = null;
-    sub = 'meta';
-  }
-  render();
-  writeHash();
+  choose(null);
 }
 
-// ------------------------------------------------------ l'événement ouvert
+// ------------------------------------------------------ l'en-tête, la savebar
 function head() {
-  const el = $('ev-head');
   if (!open) {
-    el.innerHTML = '';
+    $('ev-head').innerHTML = '<div class="empty">Choisir un événement dans la liste.</div>';
     return;
   }
-  const e = open.e;
-  el.innerHTML = `<button class="btn ghost sm" type="button" data-act="back" title="Revenir à la liste">← Événements</button>
-    <div class="ev-id"><strong data-title>${esc(e.title?.[def()] || e.slug || '(sans titre)')}</strong>
-      <span class="ev-traits"><span class="mono" data-slug>${esc(e.slug || '—')}</span><span class="badge off">${esc(data.labels.type[e.type] ?? e.type)}</span><span class="ev-badges" data-status>${statusBadges(open)}</span><span class="lbl mono" data-dates>${esc(utc(e.start))} → ${esc(utc(e.end))} UTC</span></span>
-    </div>
-    <span class="ev-site" data-site>${e.slug && open.was ? siteLink(e.slug) : ''}</span>
-    <button class="btn danger sm" type="button" data-act="delete">Supprimer</button>`;
+  const { e } = open;
+  $('ev-head').innerHTML = `<div class="sheet-head">
+    <div class="sheet-id"><h2 data-title>${esc(nameOf(e))}</h2><div class="sheet-sub"><span class="ev-badges" data-status>${statusBadges(open)}</span></div></div>
+    <div class="sheet-tools">${
+      e.slug && open.was
+        ? `<a class="btn ghost sm" href="${esc(data.siteBase)}/${esc(e.slug)}" target="_blank" rel="noopener" title="En ligne au plus 10 minutes après « Enregistrer »">Voir sur le site ↗</a>`
+        : ''
+    }<button class="btn ghost sm${tr.busy ? ' busy' : ''}" type="button" data-act="translate"${
+      tr.busy ? ' disabled' : ''
+    } title="Traduit les textes de l’événement dont l’anglais a changé (toutes les langues, réécrites) ou à qui il manque une langue (elle seule). À relire ; rien ne s’écrit avant « Enregistrer ».">Traduire</button>${langBar(others())}</div>
+  </div><p class="ev-err" data-tr-error>${esc(tr.error)}</p><p class="ev-err" data-pv-error>${esc(pv.error)}</p>`;
 }
 $('ev-head').onclick = (e) => {
-  const el = e.target.closest('[data-act]');
-  if (!el) return;
-  if (el.dataset.act === 'back') back();
-  else if (el.dataset.act === 'delete') remove(open);
+  if (e.target.closest('[data-act="translate"]')) translate();
 };
 
 function bar() {
@@ -398,83 +360,20 @@ function bar() {
   $('ev-count').innerHTML =
     `${n ? `<span class="badge edit">${plural(n, 'événement')} modifié${n > 1 ? 's' : ''}</span>` : ''}${
       no ? `<span class="badge ko">${no} refus</span>` : ''
-    }<span class="ev-msg">${n || no ? '' : 'aucune modification'}</span>`;
+    }`;
   // Pendant une traduction, enregistrer relirait le disque sous elle : elle serait perdue.
   $('ev-save').disabled = $('ev-reset').disabled = !n || tr.busy;
 }
 
-/** Le groupe des langues de l'aperçu, dans la savebar. */
-function pvLangs() {
-  const el = $('ev-pv-lang');
-  el.innerHTML = open
-    ? `<span class="lbl">Aperçu</span><div class="ev-seg" role="group" aria-label="Langue de l’aperçu">${data.langs.shown
-        .map(
-          (l) =>
-            `<button type="button" data-lang="${esc(l)}" aria-pressed="${l === pv.lang}">${esc(l)}</button>`,
-        )
-        .join('')}</div>`
-    : '';
-}
-$('ev-pv-lang').onclick = (e) => {
-  const el = e.target.closest('button[data-lang]');
-  if (!el || el.dataset.lang === pv.lang) return;
-  pv.lang = el.dataset.lang;
-  for (const b of el.parentElement.children) b.setAttribute('aria-pressed', String(b === el));
-  pvAsk();
+const refusedIn = (part) => issues.filter((i) => open && i.key === open.key && i.tab === part);
+const refusedAt = (part, block, entry) =>
+  refusedIn(part).filter((i) => i.block === block && i.entry === entry);
+/** Une retouche dans une partie de la fiche lève ses refus : le disque les rejugera. */
+const forgive = (part) => {
+  issues = issues.filter((i) => !(open && i.key === open.key && i.tab === part));
 };
-
-const refusedIn = (tab) => issues.filter((i) => open && i.key === open.key && i.tab === tab);
-const refusedAt = (tab, block, entry) =>
-  refusedIn(tab).filter((i) => i.block === block && i.entry === entry);
-/** Une retouche dans un sous-onglet lève ses refus : le disque les rejugera. */
-const forgive = (tab) => {
-  issues = issues.filter((i) => !(open && i.key === open.key && i.tab === tab));
-};
-
-/** Les sous-onglets : un point accent = modifié, rouge = refusé. */
-function subTabs() {
-  const row = $('ev-tabs');
-  const focused = row.contains(document.activeElement);
-  row.innerHTML = open
-    ? SUBS.map((s) => {
-        const on = s.id === sub;
-        const dot = refusedIn(s.id).length
-          ? ['ko', 'refusé']
-          : tabMoved(open, s.id)
-            ? ['edit', 'modifié, pas encore enregistré']
-            : null;
-        return `<button class="tab" type="button" role="tab" id="ev-tab-${s.id}" data-sub="${s.id}" aria-selected="${on}" aria-controls="ev-panel" tabindex="${on ? 0 : -1}">${s.label}${
-          dot
-            ? `<span class="dot ${dot[0]}" role="img" aria-label="${dot[1]}" title="${dot[1]}"></span>`
-            : ''
-        }</button>`;
-      }).join('')
-    : '';
-  $('ev-panel').setAttribute('aria-labelledby', `ev-tab-${sub}`);
-  if (focused) $(`ev-tab-${sub}`)?.focus();
-}
-function showSub(id) {
-  if (id === sub || !SUBS.some((s) => s.id === id)) return;
-  sub = id;
-  render();
-}
-$('ev-tabs').onclick = (e) => {
-  const el = e.target.closest('[role="tab"]');
-  if (el) showSub(el.dataset.sub);
-};
-$('ev-tabs').onkeydown = (e) => {
-  const i = SUBS.findIndex((s) => s.id === sub);
-  const to = {
-    ArrowLeft: (i + SUBS.length - 1) % SUBS.length,
-    ArrowRight: (i + 1) % SUBS.length,
-    Home: 0,
-    End: SUBS.length - 1,
-  }[e.key];
-  if (to === undefined) return;
-  e.preventDefault();
-  showSub(SUBS[to].id);
-  $(`ev-tab-${sub}`)?.focus();
-};
+/** La partie (celle des refus du serveur) d'un champ : `meta.title`, `slug`, `phases.0.until`… */
+const partOf = (path) => (/^(phases|blocks)\./.exec(path) ?? [])[1] ?? 'meta';
 
 // ------------------------------------------------------ les textes
 /** Le refus d'un champ, sous lui ; vide, la ligne ne s'affiche pas. */
@@ -487,339 +386,288 @@ const linkify = (html) =>
     (_, label, href) =>
       `<a href="${href}" target="_blank" rel="noopener noreferrer" class="ev-link">${label}</a>`,
   );
+const segsOf = (key, lang) => pv.segs.get(`${lang} ${key}`) ?? [];
 /** L'aperçu d'un texte : ses segments, tels que le site les rend, les liens compris. */
-const pvBody = (key) => linkify(noteHtml(viewEnv(), pv.segs.get(key) ?? []));
+const pvBody = (key, lang) => linkify(noteHtml(viewEnv(), segsOf(key, lang)));
+/** Un rendu qui ne dit rien de plus que le champ ; un lien, si. */
+const bare = (key, lang) => {
+  const segs = segsOf(key, lang);
+  return plain(segs) && !segs.some((s) => /\]\(https?:/.test(s.s ?? ''));
+};
+
+/** L'état d'un texte, pour son étiquette. */
+const markOf = (t) => ({ stale: stale(t), partial: partial(t), tally: tally(t) });
 
 /**
- * Un texte localisé : l'anglais (un champ d'une ligne, ou une textarea qui
- * grandit), son aperçu, ses refus, puis les traductions repliées — le modèle
- * des Guides (F18). `key` identifie le texte au dessin (`texts`), `what` le
- * nomme aux lecteurs d'écran.
+ * Un texte localisé (`text-field.mjs`) : son rendu, l'anglais, ses refus, ses
+ * traductions. `key` l'identifie au dessin (`texts`), `what` le nomme.
  */
 function textHtml(key, text, { what, line = false, placeholder = '', bad = [] } = {}) {
   texts.set(key, text);
-  const area = (lang, attrs) =>
-    line
-      ? `<input data-key="${esc(key)}" data-lang="${esc(lang)}" ${attrs} value="${esc(text[lang] ?? '')}" autocomplete="off" />`
-      : `<textarea rows="2" data-key="${esc(key)}" data-lang="${esc(lang)}" data-inline ${attrs}>\n${esc(text[lang] ?? '')}</textarea>`;
-  return `<div class="ev-text${bad.length ? ' ko' : ''}" data-text="${esc(key)}">
-    <span class="lbl">${esc(what)}</span>
-    ${area(def(), `aria-label="${esc(what)}, en anglais" placeholder="${esc(placeholder)}"${bad.length ? ' class="refused"' : ''}`)}
-    <p class="ev-pv pv-note${pv.busy ? ' busy' : ''}" data-pv="${esc(key)}">${pvBody(key)}</p>
-    ${errHtml(bad)}
-    <details${trOpen.has(key) ? ' open' : ''}>
-      <summary><span class="btn ghost sm">Traductions (${others().length})</span><span class="badge warn" data-stale>${
-        stale(text) ? 'à retraduire' : ''
-      }</span><span class="lbl" data-tally>${tally(text)}</span></summary>
-      <div class="ev-trs">${others()
-        .map(
-          (lang) =>
-            `<div class="field"><label>${esc(lang)}${area(lang, `aria-label="${esc(what)}, ${esc(lang)}" placeholder="${esc(text[def()] ?? '')}"`)}</label></div>`,
-        )
-        .join('')}</div>
-    </details>
-  </div>`;
+  return textField({
+    esc,
+    def: def(),
+    others: others(),
+    label: what,
+    cls: bad.length ? 'ko' : '',
+    attrs: `data-text="${esc(key)}"`,
+    act: `data-act="translate-one" data-for="${esc(key)}"`,
+    busy: tr.busy,
+    ...markOf(text),
+    area: (lang) => {
+      const en = lang === def();
+      const attrs = `data-key="${esc(key)}" data-lang="${esc(lang)}" aria-label="${esc(what)}, ${en ? 'en anglais' : esc(lang)}" placeholder="${esc(en ? placeholder : (text[def()] ?? ''))}"${en && bad.length ? ' class="refused"' : ''}`;
+      return line
+        ? `<input ${attrs} value="${esc(text[lang] ?? '')}" autocomplete="off" />`
+        : `<textarea rows="2" data-inline ${attrs}>\n${esc(text[lang] ?? '')}</textarea>`;
+    },
+    render: (lang) =>
+      `<p class="pv-note render${bare(key, lang) ? ' plain' : ''}" data-pv="${esc(key)}" data-pv-lang="${esc(lang)}">${pvBody(key, lang)}</p>`,
+    after: errHtml(bad),
+  });
 }
-
-/** « Traduire », le même sous chaque sous-onglet : il vaut pour l'onglet montré. */
-const translateHtml = () =>
-  `<div class="ev-foot"><button class="btn ghost${tr.busy ? ' busy' : ''}" type="button" data-act="translate"${
-    tr.busy ? ' disabled' : ''
-  } title="Traduit les textes anglais de l’onglet vers ${others().join(', ')} — seulement ceux dont l’anglais a bougé (leurs traductions sont alors ÉCRASÉES) ou à qui il manque une langue ; les traductions à jour restent (DeepL, puis Claude Haiku). À relire ; rien ne s’écrit avant « Enregistrer ».">Traduire</button><span class="badge error" data-tr-error>${esc(tr.error)}</span><p class="ev-ko" data-pv-error>${esc(pv.error)}</p></div>`;
 
 /** Les boutons ↑ ↓ ✕ d'une entrée ordonnée (`act` : `block`, `entry`, `phase`). */
 const moveHtml = (act, i, count, what) =>
   `<span class="ev-moves"><button class="btn icon" type="button" data-act="up-${act}" data-i="${i}" ${i === 0 ? 'disabled' : ''} title="Monter" aria-label="Monter ${esc(what)}">↑</button><button class="btn icon" type="button" data-act="down-${act}" data-i="${i}" ${i === count - 1 ? 'disabled' : ''} title="Descendre" aria-label="Descendre ${esc(what)}">↓</button><button class="btn icon" type="button" data-act="del-${act}" data-i="${i}" title="Retirer" aria-label="Retirer ${esc(what)}">✕</button></span>`;
 
-// ------------------------------------------------------ « Méta »
+// ------------------------------------------------------ ce qu'il est
+let moreOpen = false; // « Organisateur et image », déplié
 function metaHtml() {
   const e = open.e;
-  const bad = refusedIn('meta');
-  return `<div class="ev-stack">
-    ${bad.length ? `<div class="card pad ko">${errHtml(bad)}</div>` : ''}
-    <div class="card pad">
-      <div class="form">
-        <div class="field"><label for="ev-slug">Slug (l’URL : /event/&lt;slug&gt;)</label><input id="ev-slug" class="w-search mono" data-path="slug" value="${esc(e.slug ?? '')}" placeholder="2026-04-tournoi" autocomplete="off" spellcheck="false" /></div>
-        <div class="field"><label for="ev-type">Famille</label><select id="ev-type" data-path="type">${data.types
-          .map(
-            (t) =>
-              `<option value="${esc(t)}"${t === e.type ? ' selected' : ''}>${esc(data.labels.type[t] ?? t)}</option>`,
-          )
-          .join('')}</select></div>
-        <label class="check" title="Jamais publié, quelle que soit la date : invisible hors d’ici"><input type="checkbox" data-path="draft"${e.draft ? ' checked' : ''} /> brouillon</label>
-        <label class="check" title="Par défaut, un événement pas encore démarré est un TEASER : le site annonce sa famille et sa date, rien d’autre ne quitte le serveur. Cocher pour publier le règlement à l’avance."><input type="checkbox" data-path="revealEarly"${e.revealEarly ? ' checked' : ''} /> dévoiler le contenu avant le début</label>
-      </div>
-      ${textHtml('meta.title', (e.title ??= {}), { what: 'Titre', line: true, placeholder: 'Titre EN (requis)' })}
-      ${textHtml('meta.summary', (e.summary ??= {}), { what: 'Résumé', placeholder: 'La carte de la liste /event et la meta description' })}
+  return `<div class="ev-part" data-part="meta">
+    ${errHtml(refusedIn('meta'))}
+    <div class="form">
+      <div class="field"><label for="ev-slug">Adresse (/event/…)</label><input id="ev-slug" class="w-search mono" data-path="slug" value="${esc(e.slug ?? '')}" placeholder="2026-04-tournoi" autocomplete="off" spellcheck="false" /></div>
+      <div class="field"><label for="ev-type">Famille</label><select id="ev-type" data-path="type">${data.types
+        .map(
+          (t) =>
+            `<option value="${esc(t)}"${t === e.type ? ' selected' : ''}>${esc(data.labels.type[t] ?? t)}</option>`,
+        )
+        .join('')}</select></div>
+      ${whenHtml('start', e.start, 'Début (UTC)')}
+      ${whenHtml('end', e.end, 'Fin (UTC)')}
     </div>
-    <div class="card pad">
+    <div class="form">
+      <label class="check" title="Jamais publié, quelle que soit la date"><input type="checkbox" data-path="draft"${e.draft ? ' checked' : ''} /> Brouillon</label>
+      <label class="check" title="Sinon, le site n’annonce que sa famille et sa date jusqu’au début"><input type="checkbox" data-path="revealEarly"${e.revealEarly ? ' checked' : ''} /> Dévoiler avant le début</label>
+    </div>
+    ${textHtml('meta.title', (e.title ??= {}), { what: 'Titre', line: true })}
+    ${textHtml('meta.summary', (e.summary ??= {}), { what: 'Résumé' })}
+    <details class="more" id="ev-more"${moreOpen ? ' open' : ''}>
+      <summary>Organisateur et image</summary>
       <div class="form">
         <div class="field"><label for="ev-organizer">Organisateur</label><input id="ev-organizer" class="w-search" data-path="organizer" value="${esc(e.organizer ?? '')}" placeholder="Outerpedia / EvaMains" autocomplete="off" /></div>
-        <div class="field grow"><label for="ev-cover">Cover (chemin R2 — la source va dans data/editorial/events/ à la main)</label><input id="ev-cover" class="w-url mono" data-path="cover" value="${esc(e.cover ?? '')}" placeholder="/images/events/${esc(e.slug || '<slug>')}/cover.webp" autocomplete="off" spellcheck="false" /></div>
+        <div class="field grow"><label for="ev-cover">Image de couverture</label><input id="ev-cover" class="w-url mono" data-path="cover" value="${esc(e.cover ?? '')}" placeholder="/images/events/${esc(e.slug || '<slug>')}/cover.webp" autocomplete="off" spellcheck="false" /></div>
       </div>
-      <div class="ev-img" data-img-for="cover">${
-        e.cover
-          ? `<img src="${esc(imgAt(e.cover))}" alt="" aria-hidden="true" loading="lazy" />`
-          : ''
-      }</div>
-      ${whenHtml('start', e.start, 'Début')}
-      ${whenHtml('end', e.end, 'Fin')}
-    </div>
-    ${translateHtml()}
+      <div class="ev-img" data-img-for="cover">${e.cover ? `<img src="${esc(imgAt(e.cover))}" alt="" aria-hidden="true" loading="lazy" />` : ''}</div>
+    </details>
   </div>`;
 }
 
-// ------------------------------------------------------ « Jalons »
+// ------------------------------------------------------ « Calendrier »
 function phasesHtml() {
-  const e = open.e;
-  const phases = (e.phases ??= []);
-  return `<div class="ev-stack">
-    <div class="card">
-      <div class="card-head"><strong>${plural(phases.length, 'jalon')}</strong><span class="lbl">Ce qui se joue À CETTE DATE (ouverture, clôture, dépouillement…) ; le bloc « Calendrier » les rend, l’en-tête du site met en avant le prochain.</span><button class="btn ghost sm" type="button" data-act="add-phase">＋ jalon</button></div>
-      ${
-        phases.length
-          ? phases
-              .map(
-                (
-                  p,
-                  i,
-                ) => `<div class="ev-entry${refusedAt('phases', undefined, i).length ? ' ko' : ''}" data-i="${i}">
-          <div class="ev-entry-head"><span class="badge off">jalon ${i + 1}</span>${whenHtml(`phases.${i}.until`, p.until, 'Date')}${moveHtml('phase', i, phases.length, `le jalon ${i + 1}`)}</div>
-          ${textHtml(`phases.${i}.label`, (p.label ??= {}), { what: `Libellé du jalon ${i + 1}`, line: true, placeholder: 'Libellé EN (requis)', bad: refusedAt('phases', undefined, i) })}
-        </div>`,
-              )
-              .join('')
-          : '<div class="empty">Aucun jalon : « ＋ jalon » pour en poser un.</div>'
-      }
-    </div>
-    ${translateHtml()}
+  const phases = (open.e.phases ??= []);
+  return `<div class="ev-part" data-part="phases">
+    <div class="ev-title"><h2>Calendrier</h2><button class="btn ghost" type="button" data-act="add-phase" title="Une ouverture, une clôture, un dépouillement… Le bloc « Calendrier » les montre.">＋ Jalon</button></div>
+    ${errHtml(refusedIn('phases').filter((r) => r.entry === undefined))}
+    ${
+      phases
+        .map(
+          (p, i) => `<div class="ev-entry" data-i="${i}">
+      <div class="ev-entry-head">${whenHtml(`phases.${i}.until`, p.until, 'Date (UTC)')}${moveHtml('phase', i, phases.length, `le jalon ${i + 1}`)}</div>
+      ${textHtml(`phases.${i}.label`, (p.label ??= {}), { what: `Jalon ${i + 1}`, line: true, bad: refusedAt('phases', undefined, i) })}
+    </div>`,
+        )
+        .join('') || '<p class="empty">Aucun jalon.</p>'
+    }
   </div>`;
 }
 
-// ------------------------------------------------------ « Blocs »
+// ------------------------------------------------------ « Contenu »
 /** Les champs d'un bloc selon son genre, sous son titre. */
 function blockBody(b, i) {
   const k = `blocks.${i}`;
   const bad = (entry) => refusedAt('blocks', i, entry);
-  const entry = (j, count, what, inner) =>
-    `<div class="ev-entry${bad(j).length ? ' ko' : ''}" data-i="${j}"><div class="ev-entry-head"><span class="badge off">${esc(what)} ${j + 1}</span>${moveHtml('entry', j, count, `${what} ${j + 1}`)}</div>${inner}</div>`;
+  const entries = (list, what, label, inner) =>
+    `${list
+      .map(
+        (x, j) =>
+          `<div class="ev-entry" data-i="${j}"><div class="ev-entry-head"><span class="lbl">${what} ${j + 1}</span>${moveHtml('entry', j, list.length, `${what} ${j + 1}`)}</div>${inner(x, j)}</div>`,
+      )
+      .join(
+        '',
+      )}<div><button class="btn ghost sm" type="button" data-act="add-entry" data-i="${i}">＋ ${label}</button></div>`;
   switch (b.kind) {
     case 'prose':
     case 'callout':
       return textHtml(`${k}.text`, (b.text ??= {}), {
         what: 'Texte',
-        placeholder: 'Texte EN (requis) — tags inline {I-I/…}, liens [libellé](https://…)',
+        placeholder: 'Les liens : [libellé](https://…)',
         bad: bad(undefined),
       });
     case 'list':
-      return `${(b.items ??= [])
-        .map((item, j) =>
-          entry(
-            j,
-            b.items.length,
-            'puce',
-            textHtml(`${k}.items.${j}`, item, {
-              what: `Puce ${j + 1}`,
-              placeholder: 'Texte EN (requis)',
-              bad: bad(j),
-            }),
-          ),
-        )
-        .join(
-          '',
-        )}<div class="ev-foot"><button class="btn ghost sm" type="button" data-act="add-entry" data-i="${i}">＋ puce</button></div>`;
+      return entries((b.items ??= []), 'Puce', 'Puce', (item, j) =>
+        textHtml(`${k}.items.${j}`, item, { what: 'Texte', bad: bad(j) }),
+      );
     case 'sections':
-      return `${(b.items ??= [])
-        .map((s, j) =>
-          entry(
-            j,
-            b.items.length,
-            'sous-section',
-            textHtml(`${k}.items.${j}.title`, (s.title ??= {}), {
-              what: `Sous-titre ${j + 1}`,
-              line: true,
-              placeholder: 'Sous-titre EN (requis)',
-              bad: bad(j),
-            }) +
-              textHtml(`${k}.items.${j}.text`, (s.text ??= {}), {
-                what: `Texte de la sous-section ${j + 1}`,
-                placeholder: 'Texte EN (requis)',
-              }),
-          ),
-        )
-        .join(
-          '',
-        )}<div class="ev-foot"><button class="btn ghost sm" type="button" data-act="add-entry" data-i="${i}">＋ sous-section</button></div>`;
+      return entries(
+        (b.items ??= []),
+        'Sous-section',
+        'Sous-section',
+        (s, j) =>
+          textHtml(`${k}.items.${j}.title`, (s.title ??= {}), {
+            what: 'Sous-titre',
+            line: true,
+            bad: bad(j),
+          }) + textHtml(`${k}.items.${j}.text`, (s.text ??= {}), { what: 'Texte' }),
+      );
     case 'timeline':
-      return '<p class="lbl">Rend les jalons de l’onglet Jalons — rien à saisir ici.</p>';
+      return '';
     case 'cta':
-      return `${textHtml(`${k}.label`, (b.label ??= {}), { what: 'Libellé du bouton', line: true, placeholder: 'Libellé EN (requis)', bad: bad(undefined) })}
-        <div class="form"><div class="field grow"><label>URL (http(s), requise)<input class="w-url mono" data-path="${k}.href" value="${esc(b.href ?? '')}" placeholder="https://forms.gle/…" autocomplete="off" spellcheck="false" /></label></div></div>
-        ${textHtml(`${k}.note`, (b.note ??= {}), { what: 'Note sous le bouton', line: true, placeholder: 'facultatif' })}`;
+      return `${textHtml(`${k}.label`, (b.label ??= {}), { what: 'Texte du bouton', line: true, bad: bad(undefined) })}
+        <div class="form"><div class="field grow"><label>Adresse<input class="w-url mono" data-path="${k}.href" value="${esc(b.href ?? '')}" placeholder="https://forms.gle/…" autocomplete="off" spellcheck="false" /></label></div></div>
+        ${textHtml(`${k}.note`, (b.note ??= {}), { what: 'Note sous le bouton (facultative)', line: true })}`;
     case 'videos':
-      return `${(b.entries ??= [])
-        .map((v, j) =>
-          entry(
-            j,
-            b.entries.length,
-            'vidéo',
-            `<div class="form">
-              <div class="field"><label>Plateforme<select data-path="${k}.entries.${j}.platform">${data.platforms.map((p) => `<option value="${esc(p)}"${p === v.platform ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select></label></div>
-              <div class="field"><label>Identifiant<input class="w-text mono" data-path="${k}.entries.${j}.id" value="${esc(v.id ?? '')}" placeholder="dQw4w9WgXcQ" autocomplete="off" spellcheck="false" /></label></div>
-              <div class="field grow"><label>Titre de la vidéo (non traduit)<input class="w-search" data-path="${k}.entries.${j}.title" value="${esc(v.title ?? '')}" autocomplete="off" /></label></div>
-              <div class="field"><label>Auteur<input class="w-text" data-path="${k}.entries.${j}.author" value="${esc(v.author ?? '')}" placeholder="facultatif" autocomplete="off" /></label></div>
-            </div>
-            ${textHtml(`${k}.entries.${j}.featured`, (v.featured ??= {}), { what: `Mise en avant de la vidéo ${j + 1}`, line: true, placeholder: 'ex. 1st place — vide = simple vignette' })}`,
-          ),
-        )
-        .join(
-          '',
-        )}<div class="ev-foot"><button class="btn ghost sm" type="button" data-act="add-entry" data-i="${i}">＋ vidéo</button></div>`;
+      return entries(
+        (b.entries ??= []),
+        'Vidéo',
+        'Vidéo',
+        (v, j) => `<div class="form">
+          <div class="field"><label>Plateforme<select data-path="${k}.entries.${j}.platform">${data.platforms.map((p) => `<option value="${esc(p)}"${p === v.platform ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select></label></div>
+          <div class="field"><label>Identifiant<input class="w-text mono" data-path="${k}.entries.${j}.id" value="${esc(v.id ?? '')}" placeholder="dQw4w9WgXcQ" autocomplete="off" spellcheck="false" /></label></div>
+          <div class="field grow"><label>Titre, non traduit<input class="w-search" data-path="${k}.entries.${j}.title" value="${esc(v.title ?? '')}" autocomplete="off" /></label></div>
+          <div class="field"><label>Auteur (facultatif)<input class="w-text" data-path="${k}.entries.${j}.author" value="${esc(v.author ?? '')}" autocomplete="off" /></label></div>
+        </div>
+        ${textHtml(`${k}.entries.${j}.featured`, (v.featured ??= {}), { what: 'Mise en avant (facultative)', line: true, placeholder: '1st place', bad: bad(j) })}`,
+      );
     case 'image':
-      return `<div class="form"><div class="field grow"><label>Chemin R2 (requis — la source va dans data/editorial/events/ à la main)<input class="w-url mono" data-path="${k}.src" value="${esc(b.src ?? '')}" placeholder="/images/events/<slug>/visuel.webp" autocomplete="off" spellcheck="false" /></label></div></div>
+      return `<div class="form"><div class="field grow"><label>Image<input class="w-url mono" data-path="${k}.src" value="${esc(b.src ?? '')}" placeholder="/images/events/<slug>/visuel.webp" autocomplete="off" spellcheck="false" /></label></div></div>
         <div class="ev-img" data-img-for="${k}.src">${b.src ? `<img src="${esc(imgAt(b.src))}" alt="" aria-hidden="true" loading="lazy" />` : ''}</div>
-        ${textHtml(`${k}.alt`, (b.alt ??= {}), { what: 'Alt', line: true, placeholder: 'facultatif' })}
-        ${textHtml(`${k}.caption`, (b.caption ??= {}), { what: 'Légende', line: true, placeholder: 'facultatif' })}`;
+        ${errHtml(bad(undefined))}
+        ${textHtml(`${k}.alt`, (b.alt ??= {}), { what: 'Description de l’image (facultative)', line: true })}
+        ${textHtml(`${k}.caption`, (b.caption ??= {}), { what: 'Légende (facultative)', line: true })}`;
     default:
-      return `<p class="ev-ko">Genre de bloc inconnu : ${esc(b.kind)}.</p>`;
+      return `<p class="ev-err">Genre de bloc inconnu : ${esc(b.kind)}.</p>`;
   }
 }
 
+/** Ce que dit un bloc replié : son titre, sinon le début de ce qu'il porte. */
+function gist(b, i) {
+  const k = `blocks.${i}`;
+  const [key] = [
+    ['title', b.title],
+    ['text', b.text],
+    ['label', b.label],
+    ['caption', b.caption],
+    ['items.0', b.kind === 'list' ? b.items?.[0] : null],
+    ['items.0.title', b.kind === 'sections' ? b.items?.[0]?.title : null],
+  ].find(([, t]) => en(t)) ?? [''];
+  if (key)
+    return `<span class="ev-gist pv-note" data-pv="${k}.${key}" data-pv-lang="${esc(def())}">${pvBody(`${k}.${key}`, def())}</span>`;
+  const n = b.entries?.length;
+  return `<span class="ev-gist lbl">${esc(n ? plural(n, 'vidéo') : (b.src ?? ''))}</span>`;
+}
+
 function blocksHtml() {
-  const e = open.e;
-  const blocks = (e.blocks ??= []);
+  const blocks = (open.e.blocks ??= []);
   const titled = (b) => b.kind !== 'cta' && b.kind !== 'image';
-  return `<div class="ev-stack">
+  return `<div class="ev-part" data-part="blocks">
+    <div class="ev-title"><h2>Contenu</h2>${popHtml(
+      esc,
+      '＋ Bloc',
+      data.kinds.map((kind) => ({
+        label: data.labels.block[kind] ?? kind,
+        attrs: `data-act="add-block" data-kind="${esc(kind)}"`,
+      })),
+      'right',
+    )}</div>
+    ${errHtml(refusedIn('blocks').filter((r) => r.block === undefined))}
     ${blocks
-      .map(
-        (
-          b,
-          i,
-        ) => `<div class="card ev-block${refusedAt('blocks', i, undefined).length ? ' ko' : ''}" data-block="${i}">
-        <div class="card-head"><span class="badge upcoming">${esc(data.labels.block[b.kind] ?? b.kind)}</span><span class="lbl">bloc ${i + 1}</span>${moveHtml('block', i, blocks.length, `le bloc ${i + 1}`)}</div>
+      .map((b, i) => {
+        const ko = refusedIn('blocks').some((r) => r.block === i);
+        return `<details class="ev-block${ko ? ' ko' : ''}" data-block="${i}"${ko || shownBlocks.has(b) ? ' open' : ''}>
+        <summary><span class="badge off">${esc(data.labels.block[b.kind] ?? b.kind)}</span>${gist(b, i)}${moveHtml('block', i, blocks.length, `le bloc ${i + 1}`)}</summary>
         <div class="ev-body">
-          ${titled(b) ? textHtml(`blocks.${i}.title`, (b.title ??= {}), { what: 'Titre du bloc', line: true, placeholder: 'Titre (facultatif)' }) : ''}
+          ${titled(b) ? textHtml(`blocks.${i}.title`, (b.title ??= {}), { what: 'Titre (facultatif)', line: true }) : ''}
           ${blockBody(b, i)}
         </div>
-      </div>`,
-      )
+      </details>`;
+      })
       .join('')}
-    ${blocks.length ? '' : '<div class="empty">Aucun bloc : au moins un est requis.</div>'}
-    ${errHtml(refusedIn('blocks').filter((r) => r.block === undefined))}
-    <div class="ev-foot"><span class="lbl">＋ bloc</span>${data.kinds
-      .map(
-        (kind) =>
-          `<button class="btn ghost sm" type="button" data-act="add-block" data-kind="${esc(kind)}">＋ ${esc(data.labels.block[kind] ?? kind)}</button>`,
-      )
-      .join('')}</div>
-    ${translateHtml()}
+    ${blocks.length ? '' : '<p class="empty">Il faut au moins un bloc.</p>'}
   </div>`;
 }
 
 // ------------------------------------------------------ le dessin
-/** Une textarea prend la hauteur de son texte (deux lignes au moins, par `rows`). */
-function grow(area) {
-  if (!area.scrollHeight) return;
-  area.style.height = 'auto';
-  area.style.height = `${area.scrollHeight + 2}px`;
-}
 const growAll = (root) => root.querySelectorAll('textarea[data-key]').forEach(grow);
 
-/** Les « Traductions » dépliées à l'écran : un redessin les rouvre. */
-function keepOpen() {
-  for (const d of $('ev-panel').querySelectorAll('[data-text] details')) {
-    const k = d.closest('[data-text]').dataset.text;
-    if (d.open) trOpen.add(k);
-    else trOpen.delete(k);
-  }
-}
-
-/** La liste, ou l'événement ouvert et son sous-onglet, redessinés en entier. */
+/** La liste et la fiche, redessinées en entier. */
 function render() {
-  const panel = $('ev-panel');
-  keepOpen();
-  texts.clear();
-  $('ev-list').hidden = Boolean(open && data);
-  $('ev-event').hidden = !(open && data);
   if (!data) return;
-  renderList();
-  if (!open) {
-    panel.innerHTML = '';
-    head();
-    subTabs();
-    bar();
-    pvLangs();
-    return;
-  }
-  panel.innerHTML = { meta: metaHtml, phases: phasesHtml, blocks: blocksHtml }[sub]();
+  const panel = $('ev-panel');
+  texts.clear();
+  panel.innerHTML = open
+    ? `${metaHtml()}${phasesHtml()}${blocksHtml()}<div><button class="btn danger" type="button" data-act="delete">Supprimer l’événement</button></div>`
+    : '';
   growAll(panel);
+  renderList();
   head();
-  subTabs();
   bar();
-  pvLangs();
   pvAsk();
 }
 
-/** Ce qui suit une saisie SANS redessiner : les badges, les points, la savebar, l'en-tête. */
-function marks() {
+/** Ce qui suit une saisie SANS redessiner : les états, la liste, l'en-tête, et les refus de `part` levés. */
+function marks(part) {
+  forgive(part);
   const panel = $('ev-panel');
   for (const el of panel.querySelectorAll('[data-text]')) {
     const t = texts.get(el.dataset.text);
-    if (!t) continue;
-    el.querySelector('[data-stale]').textContent = stale(t) ? 'à retraduire' : '';
-    el.querySelector('[data-tally]').textContent = tally(t);
-    el.classList.remove('ko');
-    el.querySelector('.refused')?.classList.remove('refused');
-    const err = el.querySelector('.ev-err');
-    if (err) err.textContent = '';
+    if (t) markField(el, markOf(t));
   }
-  for (const el of panel.querySelectorAll('.ev-entry.ko, .ev-block.ko, .card.ko'))
-    el.classList.remove('ko');
-  const e = open.e;
-  const h = $('ev-head');
-  h.querySelector('[data-title]').textContent = e.title?.[def()] || e.slug || '(sans titre)';
-  h.querySelector('[data-slug]').textContent = e.slug || '—';
-  h.querySelector('[data-status]').innerHTML = statusBadges(open);
-  h.querySelector('[data-dates]').textContent = `${utc(e.start)} → ${utc(e.end)} UTC`;
-  subTabs();
+  const at = panel.querySelector(`[data-part="${part}"]`);
+  for (const el of at.querySelectorAll('.ko')) el.classList.remove('ko');
+  for (const el of at.querySelectorAll('.refused')) el.classList.remove('refused');
+  for (const el of at.querySelectorAll('.ev-err')) el.textContent = '';
+  $('ev-head').querySelector('[data-title]').textContent = nameOf(open.e);
+  $('ev-head').querySelector('[data-status]').innerHTML = statusBadges(open);
+  renderList();
   bar();
 }
 
 // ------------------------------------------------------ l'aperçu
-/** L'aperçu des textes en place : son atténuation, et `redraw` son contenu. */
-function pvPaint(redraw) {
-  const panel = $('ev-panel');
-  for (const el of panel.querySelectorAll('[data-pv]')) {
-    el.classList.toggle('busy', pv.busy);
-    if (redraw) el.innerHTML = pvBody(el.dataset.pv);
+/** L'aperçu des textes en place : son atténuation, et `redraw` son contenu, dans une langue. */
+function pvPaint(lang, redraw) {
+  for (const el of $('ev-panel').querySelectorAll('[data-pv]')) {
+    if (el.dataset.pvLang !== lang) continue;
+    el.classList.toggle('busy', pvOf(lang).busy);
+    if (!redraw) continue;
+    el.innerHTML = pvBody(el.dataset.pv, lang);
+    if (el.classList.contains('render')) el.classList.toggle('plain', bare(el.dataset.pv, lang));
   }
-  for (const el of panel.querySelectorAll('[data-pv-error]')) el.textContent = pv.error;
-}
-
-/** Les textes à prévisualiser du sous-onglet montré : clé → texte dans la langue de l'aperçu. */
-function pvTexts() {
-  const pick = (t) => (t[pv.lang]?.trim() ? t[pv.lang] : (t[def()] ?? ''));
-  return [...texts].map(([key, t]) => [key, pick(t)]);
+  const err = $('ev-head').querySelector('[data-pv-error]');
+  if (err) err.textContent = pv.error;
 }
 
 /**
- * Demande l'aperçu de TOUS les textes du sous-onglet montré, dans la langue de
- * la savebar — une langue qu'un texte ne porte pas se replie sur l'anglais,
- * comme au rendu du site. Pendant la requête le rendu précédent reste,
- * atténué ; une réponse arrivée après une requête plus récente est ignorée ;
- * un refus est dit près de « Traduire », et se retente au prochain changement.
+ * Demande l'aperçu de TOUS les textes de la fiche, dans une langue. Pendant la
+ * requête le rendu précédent reste, atténué ; une réponse arrivée après une requête
+ * plus récente est ignorée ; un refus se retente au prochain changement.
  */
-async function pvFetch() {
+async function pvFetch(lang) {
   if (!open) return;
-  const shown = pvTexts().filter(([, t]) => t.trim());
-  if (!shown.length) return;
-  const body = JSON.stringify({ texts: shown.map(([, t]) => t), lang: pv.lang });
-  const sent = `${shown.map(([k]) => k).join()} ${body}`;
-  if (sent === pv.sent) return;
-  pv.sent = sent;
-  const mine = ++pv.seq;
-  pv.busy = true;
-  pvPaint(false);
+  const all = [...texts].map(([key, t]) => [key, t[lang] ?? '']);
+  const shown = all.filter(([, t]) => t.trim());
+  const mine = pvOf(lang);
+  const body = JSON.stringify({ texts: shown.map(([, t]) => t), lang });
+  const sent = `${all.map(([k]) => k).join()} ${body}`;
+  if (sent === mine.sent) return;
+  mine.sent = sent;
+  const n = ++mine.seq;
+  for (const [k, t] of all) if (!t.trim()) pv.segs.delete(`${lang} ${k}`);
+  if (!shown.length) return pvPaint(lang, true);
+  mine.busy = true;
+  pvPaint(lang, false);
   let error = '';
   try {
     const res = await fetch('/api/events/preview', {
@@ -828,23 +676,33 @@ async function pvFetch() {
       body,
     });
     const r = await res.json();
-    if (mine !== pv.seq) return;
+    if (n !== mine.seq) return;
     if (!res.ok || !r.segments) throw new Error(r.error ?? r.log?.[0] ?? `réponse ${res.status}`);
-    shown.forEach(([k], i) => pv.segs.set(k, r.segments[i] ?? []));
+    shown.forEach(([k], i) => pv.segs.set(`${lang} ${k}`, r.segments[i] ?? []));
   } catch (e) {
-    if (mine !== pv.seq) return;
+    if (n !== mine.seq) return;
     error = `Aperçu indisponible : ${e instanceof Error ? e.message : String(e)}`;
-    pv.sent = '';
+    mine.sent = '';
   }
   pv.error = error;
-  pv.busy = false;
-  pvPaint(true);
+  mine.busy = false;
+  pvPaint(lang, true);
 }
+const pvAll = () => {
+  if (!open) return;
+  pvFetch(def());
+  if (others().includes(openLang())) pvFetch(openLang());
+};
 function pvAsk(delay = 0) {
   clearTimeout(pv.timer);
-  if (delay) pv.timer = setTimeout(pvFetch, delay);
-  else pvFetch();
+  if (delay) pv.timer = setTimeout(pvAll, delay);
+  else pvAll();
 }
+document.addEventListener('quick:langs', () => {
+  if (!open || $('tab-events').hidden) return;
+  growAll($('ev-panel'));
+  pvAll();
+});
 
 // ------------------------------------------------------ la saisie
 /** Écrit `path` (`blocks.2.entries.0.id`) dans l'événement ouvert. */
@@ -865,13 +723,12 @@ $('ev-panel').oninput = (e) => {
     if (!t) return;
     if (field.value || lang === def()) t[lang] = field.value;
     else delete t[lang];
-    forgive(sub);
     if (field.tagName === 'TEXTAREA') grow(field);
     // Une traduction pas encore écrite montre l'anglais qu'elle remplacera.
     if (lang === def())
-      for (const other of field.closest('[data-text]').querySelectorAll('.ev-trs [data-key]'))
+      for (const other of field.closest('[data-text]').querySelectorAll('.tr [data-key]'))
         other.placeholder = field.value;
-    marks();
+    marks(partOf(key));
     return pvAsk(PV_DELAY);
   }
   const el = e.target.closest('[data-path]');
@@ -892,21 +749,23 @@ $('ev-panel').oninput = (e) => {
     img.innerHTML = el.value.trim()
       ? `<img src="${esc(imgAt(el.value.trim()))}" alt="" aria-hidden="true" loading="lazy" />`
       : '';
-  forgive(sub);
-  marks();
+  marks(partOf(path));
 };
 $('ev-panel').onchange = (e) => {
   if (!open) return;
   const el = e.target.closest('select[data-path], input[type="checkbox"][data-path]');
   if (!el) return;
   setAt(open.e, el.dataset.path, el.type === 'checkbox' ? el.checked || undefined : el.value);
-  forgive(sub);
-  marks();
+  marks(partOf(el.dataset.path));
 };
-// Des « Traductions » dépliées : leurs textarea prennent leur hauteur.
+// Un bloc déplié le reste au prochain dessin ; ses textarea prennent leur hauteur.
 $('ev-panel').addEventListener(
   'toggle',
   (e) => {
+    if (!open) return;
+    if (e.target.id === 'ev-more') moreOpen = e.target.open;
+    const b = open.e.blocks[Number(e.target.dataset?.block ?? -1)];
+    if (b) shownBlocks[e.target.open ? 'add' : 'delete'](b);
     if (e.target.open) growAll(e.target);
   },
   true,
@@ -924,10 +783,11 @@ $('ev-panel').onclick = (e) => {
   const el = e.target.closest('[data-act]');
   if (!el || !open) return;
   const { act } = el.dataset;
+  if (el.closest('summary')) e.preventDefault(); // ↑ ↓ ✕ d'un bloc ne le déplient pas
   const i = Number(el.dataset.i ?? -1);
   const ev = open.e;
   const redo = (focus) => {
-    forgive(sub);
+    forgive(act.endsWith('-phase') ? 'phases' : 'blocks');
     render();
     if (focus) $('ev-panel').querySelector(focus)?.focus();
   };
@@ -935,8 +795,10 @@ $('ev-panel').onclick = (e) => {
   const blockOf = () => ev.blocks[Number(el.closest('[data-block]')?.dataset.block ?? -1)];
   const entriesOf = (b) => (b.kind === 'videos' ? b.entries : b.items);
   switch (act) {
-    case 'translate':
-      return translate();
+    case 'translate-one':
+      return translate(texts.get(el.dataset.for));
+    case 'delete':
+      return remove(open);
     case 'add-phase':
       (ev.phases ??= []).push({ until: '', label: {} });
       at.set(ev.phases[ev.phases.length - 1].label, '');
@@ -951,6 +813,7 @@ $('ev-panel').onclick = (e) => {
     case 'add-block': {
       const b = JSON.parse(JSON.stringify(data.skeleton.block[el.dataset.kind]));
       ev.blocks.push(b);
+      shownBlocks.add(b);
       for (const t of allTexts({ blocks: [b] })) at.set(t, '');
       return redo(`[data-block="${ev.blocks.length - 1}"] [data-key][data-lang="${def()}"]`);
     }
@@ -988,23 +851,22 @@ $('ev-panel').onclick = (e) => {
 };
 
 /**
- * « Traduire » : les textes anglais du sous-onglet montré qu'il FAUT traduire
+ * « Traduire » : ce texte (`only`), ou ceux de la fiche qu'il FAUT traduire
  * — l'anglais a bougé depuis le chargement ou la dernière traduction (leurs
  * langues sont alors toutes réécrites : l'anglais fait foi), ou une langue
  * manque (elle seule est posée, les autres restent) —, d'un seul appel
  * (`POST /api/translate`). Rien ne part au disque avant « Enregistrer ».
  */
-async function translate() {
+async function translate(only) {
   if (tr.busy || !open) return;
   const todo = [];
-  for (const t of texts.values())
+  for (const t of only ? [only] : texts.values())
     if (stale(t) || partial(t)) todo.push({ text: t, en: t[def()], all: stale(t) });
-  if (!todo.length)
-    return log(['Rien à traduire : les textes anglais de cet onglet sont déjà traduits.'], true);
+  if (!todo.length) return log(['Rien à traduire : les textes anglais sont déjà traduits.'], true);
   tr = { busy: true, error: '' };
-  for (const el of $('ev-panel').querySelectorAll('[data-act="translate"]')) {
+  for (const el of $('tab-events').querySelectorAll('[data-act^="translate"]')) {
     el.disabled = true;
-    el.classList.add('busy');
+    if (el.dataset.act === 'translate') el.classList.add('busy');
   }
   bar();
   log([], undefined, `traduction de ${plural(todo.length, 'texte')}`);
@@ -1032,7 +894,7 @@ async function translate() {
       else at.set(x.text, x.en);
       filled += got.length;
     });
-    forgive(sub);
+    if (filled) for (const part of ['meta', 'phases', 'blocks']) forgive(part);
     log(
       [
         filled
@@ -1051,10 +913,9 @@ async function translate() {
     log([`Traduction refusée : ${tr.error}`], false);
   } finally {
     tr.busy = false;
-    // Ce qui vient d'être traduit s'ouvre : c'est à relire.
-    if (filled)
-      for (const d of $('ev-panel').querySelectorAll('[data-text] details')) d.open = true;
     render();
+    // Ce qui vient d'être traduit se montre : c'est à relire.
+    if (filled) showLang(openLang() || others()[0]);
   }
 }
 
@@ -1082,31 +943,26 @@ async function load(reopen, idle = false) {
   data = s;
   was = JSON.parse(JSON.stringify(s.events));
   rows = s.events.map((e, i) => ({ key: ++seq, e, was: was[i] }));
-  pv.lang ||= s.langs.default;
   pv.segs.clear();
-  pv.sent = '';
+  for (const p of pv.of.values()) p.sent = '';
   tr = { busy: tr.busy, error: '' };
   baseline();
-  const slug = reopen ?? wanted?.slug;
+  const slug = wanted ?? reopen;
   const before = open;
-  open = slug !== undefined ? (rows.find((r) => r.e.slug === slug) ?? null) : null;
-  if (wanted?.sub && SUBS.some((x) => x.id === wanted.sub)) sub = wanted.sub;
+  open = slug === undefined ? null : (rows.find((r) => r.e.slug === slug) ?? null);
+  // Le même événement, relu : ses blocs dépliés le restent.
+  if (open && before?.e.slug?.trim() === slug)
+    open.e.blocks?.forEach((b, i) => {
+      if (before.e.blocks[i] && shownBlocks.has(before.e.blocks[i])) shownBlocks.add(b);
+    });
+  if (wanted && open) $('ev-split').classList.add('open');
+  if (!open) $('ev-split').classList.remove('open');
   wanted = null;
-  if (!open || before?.e.slug !== slug) trOpen.clear();
-  if (!open) sub = 'meta';
   render();
   if (!$('tab-events').hidden) writeHash();
 }
 const reload = (reopen, idle) =>
   load(reopen, idle).catch((e) => log([`Événements illisibles : ${e}`], false));
-
-/** Retour à la liste : les changements restent en attente, la savebar (commune) les compte. */
-function back() {
-  open = null;
-  sub = 'meta';
-  render();
-  writeHash();
-}
 
 $('ev-reset').onclick = () => {
   if (!canDiscard(pending())) return;
@@ -1118,8 +974,8 @@ $('ev-reset').onclick = () => {
  * « Enregistrer » : la liste ENTIÈRE et ce que la page avait chargé (`was`),
  * pour le fichier, R2 et UN commit `chore(events): <slug>` ; puis le disque
  * relu, l'événement ouvert rouvert par son slug. Un refus SITUÉ garde la
- * saisie : le message sous le champ, le point rouge sur l'onglet, le badge
- * « refusé » dans la liste. `stale` (le disque avait changé) la garde aussi :
+ * saisie : le message sous le champ, le badge « refusé »
+ * dans la liste. `stale` (le disque avait changé) la garde aussi :
  * recharger, et la perdre, est un choix (`staleNote`).
  */
 $('ev-save').onclick = async () => {
@@ -1167,17 +1023,17 @@ function leave() {
   );
 }
 
+/** L'événement que l'adresse demande : `#events/<slug>`. */
+const slugIn = () => {
+  const [, slug] = /^#events\/([^/]+)/.exec(location.hash) ?? [];
+  return slug ? decodeURIComponent(slug) : null;
+};
+
 sections.register('events', {
   init: () => {
-    // `#events` : la liste ; `#events/<slug>` : un événement (la forme que la
-    // page écrit) ; `#events/<slug>/<onglet>` l'ouvre sur ce sous-onglet, pour
-    // un lien ou le banc. `lib.js` ne connaît que `#events` : c'est le clic
-    // sur l'onglet qui l'ouvre.
-    const [, slug, tab] = /^#events\/([^/]+)(?:\/([^/]+))?$/.exec(location.hash) ?? [];
-    if (slug) {
-      wanted = { slug: decodeURIComponent(slug), sub: tab ? decodeURIComponent(tab) : undefined };
-      document.querySelector('#tabs [data-tab="events"]')?.click();
-    }
+    // `lib.js` ne connaît que `#events` : c'est le clic sur l'écran qui l'ouvre.
+    wanted = slugIn();
+    if (wanted) document.querySelector('#tabs [data-tab="events"]')?.click();
     stateLoaded.then(() => {
       // Les covers sont sous `imgBase`, connu avec `/api/state` : redessinées si
       // l'état en annonce une autre.
@@ -1187,9 +1043,12 @@ sections.register('events', {
   },
   // Chaque venue à l'écran : la liste relue (les statuts bougent avec l'heure), s'il n'y a rien en attente.
   open: () => {
-    if (wanted) return undefined; // l'événement du hash arrive
-    if (data && !pending() && !tr.busy) return reload(open?.e.slug, true);
-    if (data) writeHash();
+    if (!data) return undefined; // l'événement de l'adresse arrive
+    const slug = slugIn();
+    const asked = slug && slug !== open?.e.slug && rows.find((r) => r.e.slug === slug);
+    if (asked) choose(asked);
+    if (!pending() && !tr.busy) return reload(open?.e.slug, true);
+    writeHash();
     return undefined;
   },
   dirty: () => (data ? pending() : 0),

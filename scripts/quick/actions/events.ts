@@ -17,6 +17,7 @@ import {
 } from '@/lib/data/events';
 import { DEFAULT_LANG, LANGS } from '@/lib/i18n/config';
 import {
+  NOTE_LANGS,
   DEV_SITE_BASE_DEFAULT,
   type Outcome,
   type Report,
@@ -79,7 +80,10 @@ export function eventsState(deps: EventsDeps = EVENTS_DEPS) {
     status: events.map((e) => eventStatus(e, now)),
     now: new Date(now).toISOString(),
     siteBase: eventsSiteBase(),
-    langs: { default: DEFAULT_LANG, shown: LANGS },
+    langs: {
+      default: DEFAULT_LANG,
+      shown: [...NOTE_LANGS, ...LANGS.filter((l) => !NOTE_LANGS.includes(l))],
+    },
     labels: { type: EVENT_TYPE_LABEL, block: EVENT_BLOCK_LABEL },
     types: EVENT_TYPES,
     kinds: EVENT_BLOCK_KINDS,

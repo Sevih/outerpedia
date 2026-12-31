@@ -1,6 +1,6 @@
-// Onglet « Journal du site » : le changelog du site (`changelog.json`) — une
-// entrée se pose par gabarit, se traduit, et se relit telle que la page
-// `/changelog` la montrera.
+// Écran « Journal du site » : le changelog du site (`changelog.json`), la liste à
+// gauche, l'entrée ouverte à droite — elle se pose par gabarit, se traduit, et se
+// relit telle que la page `/changelog` la montrera.
 import {
   $,
   canDiscard,
@@ -16,8 +16,11 @@ import {
   state,
   stateLoaded,
 } from '../lib.js';
-import { lateIn } from '../late.mjs';
 import { heroTile } from '../hero-tile.mjs';
+import { langBar, openLang, showLang } from '../langs.mjs';
+import { lateIn } from '../late.mjs';
+import { popHtml } from '../pop.mjs';
+import { grow, markField, textField } from '../text-field.mjs';
 
 // `/api/changelog/state` : le fichier curé dans son ordre, le jour UTC, le
 // roster (id, nom anglais, slug), les guides du gabarit « Mise à jour » (nom,
@@ -41,12 +44,11 @@ let data = {
 // linkKind, linkValue, image, was, base, enAt } — `was` est l'entrée du disque
 // dont elle vient (`null` pour une entrée posée ici), `base` ce qu'elle
 // enverrait intacte, `enAt` l'anglais de la dernière traduction (ou du
-// chargement). Rien ne part tant que « Enregistrer » n'est pas cliqué.
+// chargement), par partie. Rien ne part tant que « Enregistrer » n'est pas cliqué.
 let rows = [];
 let removed = []; // entrées du disque retirées, pas encore enregistrées
 let issues = new Map(); // clé de ligne → le refus du dernier enregistrement
-let opened = new Set(); // les fiches dépliées
-let limit = 0; // combien de lignes sont dessinées (cf. `PAGE`)
+let open = null; // l'entrée ouverte
 let form = null; // le gabarit dont le formulaire est ouvert
 let seq = 0;
 let drawnBase = state.imgBase; // la base du dernier dessin (cf. `init`)
@@ -54,19 +56,12 @@ let drawnBase = state.imgBase; // la base du dernier dessin (cf. `init`)
 // classe que la vignette d'une suggestion montre. Vide tant qu'il n'est pas lu,
 // ou illisible.
 let heroes = new Map();
-// L'aperçu : une langue pour toutes les fiches, et par ligne sa requête en
-// cours, son dernier rendu, son refus.
-const pv = { lang: 'en', of: new Map() };
+// L'aperçu de l'entrée ouverte : par langue, sa requête en cours, son dernier rendu,
+// son refus.
+const pv = { timer: 0, of: new Map() };
 // « Traduire » : les lignes dont la traduction court, et leur dernier refus.
 const tr = { busy: new Set(), error: new Map() };
 
-/**
- * Le journal a 150 entrées, six langues chacune : les dessiner toutes, c'est
- * 1 800 champs redessinés à chaque frappe — ce que l'éditeur de l'admin
- * faisait. Ici une entrée est une LIGNE, et la liste n'en dessine que `PAGE` à
- * la fois.
- */
-const PAGE = 40;
 /** L'aperçu se relance tant de ms après la dernière frappe. */
 const PV_DELAY = 400;
 /** Assez de suggestions pour choisir, pas le roster entier sous le champ. */
@@ -119,8 +114,9 @@ function toEntry(r) {
   };
 }
 
-/** L'anglais d'une ligne — titre et puces —, pour savoir s'il a bougé. */
-const enOf = (r) => JSON.stringify([(r.title[def()] ?? '').trim(), ...linesOf(r.content[def()])]);
+/** L'anglais d'une partie, titre ou puces, pour savoir s'il a bougé. */
+const enOf = (r, part) =>
+  part === 'title' ? (r.title[def()] ?? '').trim() : linesOf(r.content[def()]).join('\n');
 
 function fromEntry(e, was = e) {
   const r = {
@@ -141,7 +137,8 @@ function fromEntry(e, was = e) {
   r.base = JSON.stringify(toEntry(r));
   // En retard d'après le disque : aucun anglais ne vaut référence.
   const late = lateIn(data.late);
-  r.enAt = late(was?.title, def()) || late(was?.content, def()) ? '' : enOf(r);
+  const from = (part) => (late(was?.[part], def()) ? null : enOf(r, part));
+  r.enAt = { title: from('title'), content: from('content') };
   return r;
 }
 
@@ -152,15 +149,13 @@ function blank(r) {
 }
 const changed = (r) => (r.was ? JSON.stringify(toEntry(r)) !== r.base : !blank(r));
 const pending = () => rows.filter(changed).length + removed.length;
-/** Des traductions qui datent d'un autre anglais que celui saisi. */
-const stale = (r) =>
-  enOf(r) !== r.enAt &&
-  others().some((l) => (r.title[l] ?? '').trim() || linesOf(r.content[l]).length);
 /** Combien de langues portent un titre (`title`) ou des puces (`content`). */
 const filled = (r, part) =>
   others().filter((l) =>
     part === 'title' ? (r.title[l] ?? '').trim() : linesOf(r.content[l]).length,
   ).length;
+/** Des traductions qui datent d'un autre anglais que celui saisi. */
+const stale = (r, part) => enOf(r, part) !== r.enAt[part] && filled(r, part) > 0;
 
 // Récent → ancien ; une entrée sans date reste en tête. Le tri est stable : à
 // date égale l'ordre du fichier tient, et le diff reste court.
@@ -168,21 +163,24 @@ const byDateDesc = (a, b) => (b.date || '9999').localeCompare(a.date || '9999');
 
 function resetRows() {
   undoNote(bar);
-  for (const p of pv.of.values()) clearTimeout(p.timer);
-  pv.of.clear();
+  pvReset();
   tr.error.clear();
   rows = data.entries.map((e) => fromEntry(e)).sort(byDateDesc);
   removed = [];
   issues = new Map();
-  opened = new Set();
-  limit = PAGE;
+  open = null;
 }
 
 // ------------------------------------------------------ l'aperçu
-const pvOf = (r) => {
-  let p = pv.of.get(r.key);
-  if (!p)
-    pv.of.set(r.key, (p = { timer: 0, seq: 0, sent: '', view: null, error: '', busy: false }));
+/** Une autre entrée à l'écran : ses aperçus repartent de rien. */
+function pvReset() {
+  clearTimeout(pv.timer);
+  for (const p of pv.of.values()) p.seq++; // une réponse encore en route est celle d'avant
+  pv.of = new Map();
+}
+const pvOf = (lang) => {
+  let p = pv.of.get(lang);
+  if (!p) pv.of.set(lang, (p = { seq: 0, sent: '', view: null, error: '', busy: false }));
   return p;
 };
 
@@ -217,36 +215,43 @@ function pvCard(v) {
   return `<div class="j-card"><div class="j-thumb">${thumb}</div><div class="j-card-in"><div class="j-meta"><span class="j-badge j-t-${esc(v.type)}">${esc(v.badge)}</span><span class="j-when">${esc(v.date)}</span></div><div class="j-card-title${v.title ? '' : ' none'}">${esc(v.title || 'sans titre')}</div>${bullets}${link}</div></div>`;
 }
 
-/** Le contenu d'un aperçu : le refus, sinon le dernier rendu reçu pour la ligne. */
-function pvBody(r) {
-  const p = pvOf(r);
-  if (p.error) return `<p class="j-pv-ko">Aperçu refusé : ${esc(p.error)}</p>`;
+/** Le contenu d'un aperçu : le refus, sinon le dernier rendu reçu. */
+function pvBody(lang) {
+  const p = pvOf(lang);
+  if (p.error) return `<p class="j-ko">Aperçu refusé : ${esc(p.error)}</p>`;
   return p.view ? pvCard(p.view) : '<p class="lbl">Aperçu en cours…</p>';
 }
 
-/** L'aperçu de la fiche en place : son atténuation, et `redraw` son contenu. */
-function pvPaint(r, redraw) {
-  const at = itemEl(r)?.querySelector('[data-pv]');
+/** Les langues à l'écran : l'anglais, et celle ouverte à côté. */
+const pvLangs = () => [def(), ...(others().includes(openLang()) ? [openLang()] : [])];
+const pvHtml = () =>
+  pvLangs()
+    .map((l) => `<div class="${pvOf(l).busy ? 'busy' : ''}" data-pv="${esc(l)}">${pvBody(l)}</div>`)
+    .join('');
+
+/** L'aperçu en place : son atténuation, et `redraw` son contenu. */
+function pvPaint(lang, redraw) {
+  const at = $('j-sheet').querySelector(`[data-pv="${lang}"]`);
   if (!at) return;
-  at.classList.toggle('busy', pvOf(r).busy);
-  if (redraw) at.innerHTML = pvBody(r);
+  at.classList.toggle('busy', pvOf(lang).busy);
+  if (redraw) at.innerHTML = pvBody(lang);
 }
 
 /**
- * Demande l'aperçu d'UNE entrée, telle qu'elle partirait à l'enregistrement.
+ * Demande l'aperçu de l'entrée ouverte, telle qu'elle partirait à l'enregistrement.
  * Pendant la requête le bloc garde son rendu, atténué ; une réponse arrivée
  * après une requête plus récente est ignorée ; un refus ou un échec réseau
  * s'affiche dans le bloc, et se retente au prochain changement.
  */
-async function pvFetch(r) {
-  if (!opened.has(r.key) || !rows.includes(r)) return;
-  const p = pvOf(r);
-  const body = JSON.stringify({ entry: toEntry(r), lang: pv.lang });
+async function pvFetch(lang) {
+  if (!open) return;
+  const p = pvOf(lang);
+  const body = JSON.stringify({ entry: toEntry(open), lang });
   if (body === p.sent) return;
   p.sent = body;
   const n = ++p.seq;
   p.busy = true;
-  pvPaint(r, false);
+  pvPaint(lang, false);
   let error = '';
   try {
     const res = await fetch('/api/changelog/preview', {
@@ -266,28 +271,25 @@ async function pvFetch(r) {
   }
   p.error = error;
   p.busy = false;
-  pvPaint(r, true);
+  pvPaint(lang, true);
 }
+const pvAll = () => pvLangs().forEach((l) => pvFetch(l));
 
 /** L'aperçu suit un changement : aussitôt, ou `delay` ms après la dernière frappe. */
-function pvAsk(r, delay = 0) {
-  const p = pvOf(r);
-  clearTimeout(p.timer);
-  if (delay) p.timer = setTimeout(() => pvFetch(r), delay);
-  else pvFetch(r);
+function pvAsk(delay = 0) {
+  clearTimeout(pv.timer);
+  if (delay) pv.timer = setTimeout(pvAll, delay);
+  else pvAll();
 }
+document.addEventListener('quick:langs', () => {
+  const at = $('j-sheet').querySelector('.j-pv');
+  if (!open || !at) return;
+  at.innerHTML = pvHtml();
+  $('j-sheet').querySelectorAll('textarea').forEach(grow);
+  pvAll();
+});
 
-$('j-pv-lang').onclick = (e) => {
-  const el = e.target.closest('button[data-lang]');
-  if (!el || el.dataset.lang === pv.lang) return;
-  pv.lang = el.dataset.lang;
-  for (const b of el.parentElement.children) b.setAttribute('aria-pressed', String(b === el));
-  for (const r of rows) if (opened.has(r.key)) pvAsk(r);
-};
-
-// ------------------------------------------------------ une entrée : sa ligne, sa fiche
-const itemEl = (r) => $('j-list').querySelector(`.j-item[data-key="${r.key}"]`);
-const fid = (r, name) => `j${r.key}-${name}`;
+// ------------------------------------------------------ la fiche
 const options = (list, cur) =>
   list
     .map(
@@ -295,103 +297,105 @@ const options = (list, cur) =>
         `<option value="${esc(o.value)}"${o.value === cur ? ' selected' : ''}>${esc(o.label)}</option>`,
     )
     .join('');
+const fr = (day) => day.split('-').reverse().join('/');
+const titleOf = (r) => (r.title[def()] ?? '').trim() || 'sans titre';
 
-/** Pliée, une entrée est une ligne : date, type, titre anglais, lien, états. */
-function lineInner(r) {
-  const title = (r.title[def()] ?? '').trim();
-  const value = r.linkValue.trim();
+/** Ce que le champ du lien attend, selon sa sorte. */
+const linkHint = (kind) =>
+  kind === 'character' ? ['Héros', 'Chercher un héros, ou son slug'] : ['Adresse', '/guides/…'];
+
+/** L'état d'une partie (`title`, `content`), pour son étiquette. */
+const markOf = (r, part) => {
+  const n = filled(r, part);
+  return {
+    stale: stale(r, part),
+    partial: Boolean(enOf(r, part)) && n < others().length,
+    tally: `${n} / ${others().length}`,
+  };
+};
+function textHtml(r, part, label) {
+  const attr = part === 'title' ? 'data-t' : 'data-c';
+  return textField({
+    esc,
+    def: def(),
+    others: others(),
+    label,
+    attrs: `data-text="${part}"`,
+    act: `data-act="translate-one" data-part="${part}"`,
+    busy: tr.busy.has(r.key),
+    ...markOf(r, part),
+    area: (l) => {
+      const attrs = `${attr}="${esc(l)}" aria-label="${esc(label)}, ${l === def() ? 'en anglais' : esc(l)}"`;
+      return part === 'title'
+        ? `<input ${attrs} value="${esc(r.title[l] ?? '')}" autocomplete="off" />`
+        : `<textarea data-block ${attrs}${l === def() ? ' placeholder="**gras**, [libellé](https://…) ou [libellé](/chemin)"' : ''}>\n${esc(r.content[l] ?? '')}</textarea>`;
+    },
+    render: () => '', // la carte, en tête de la fiche, montre les deux
+  });
+}
+
+/** L'entrée ouverte : la carte telle que le site la montrera, puis ses champs. */
+function renderSheet() {
+  const box = $('j-sheet');
+  box.hidden = Boolean(form);
+  if (!open) {
+    box.innerHTML = '<div class="empty">Choisir une entrée dans la liste.</div>';
+    return;
+  }
+  const r = open;
+  const busy = tr.busy.has(r.key);
+  const [linkLabel, linkPlaceholder] = linkHint(r.linkKind);
+  box.innerHTML = `<div class="sheet-head">
+      <div class="sheet-id"><h2 data-title>${esc(titleOf(r))}</h2><div class="sheet-sub" data-badges>${badges(r)}</div></div>
+      <div class="sheet-tools"><button class="btn ghost sm${busy ? ' busy' : ''}" type="button" data-act="translate"${busy ? ' disabled' : ''} title="Retraduit le titre et le texte dans les cinq langues : les traductions en place sont réécrites. À relire ; rien ne s’écrit avant « Enregistrer ».">Traduire</button>${langBar(others())}</div>
+    </div>
+    <p class="j-ko" data-issue>${esc(issues.get(r.key) ?? '')}</p>
+    <p class="j-ko" data-tr-error>${esc(tr.error.get(r.key) ?? '')}</p>
+    <div class="j-pv">${pvHtml()}</div>
+    <div class="form">
+      <div class="field"><label for="j-f-date">Date</label><input type="date" class="w-date" id="j-f-date" data-f="date" value="${esc(r.date)}" /></div>
+      <div class="field"><label for="j-f-type">Type</label><select id="j-f-type" data-f="type">${options(data.types, r.type)}</select></div>
+      <label class="check"><input type="checkbox" data-f="draft"${r.draft ? ' checked' : ''} /> Brouillon</label>
+    </div>
+    ${textHtml(r, 'title', 'Titre')}
+    ${textHtml(r, 'content', 'Texte, une puce par ligne')}
+    <div class="form">
+      <div class="field"><label for="j-f-kind">Lien</label><select id="j-f-kind" data-f="linkKind">${options(data.linkKinds, r.linkKind)}</select></div>
+      <div class="field picker" data-linkbox${r.linkKind ? '' : ' hidden'}><label for="j-f-link" data-link-label>${linkLabel}</label><input class="w-url mono" id="j-f-link" data-f="linkValue" value="${esc(r.linkValue)}" placeholder="${linkPlaceholder}" autocomplete="off" /><div class="results" hidden></div></div>
+      <div class="field" title="Sinon, le portrait du héros, la carte du guide ou l’icône du type"><label for="j-f-image">Image (facultative)</label><input class="w-url mono" id="j-f-image" data-f="image" value="${esc(r.image)}" placeholder="/images/…" autocomplete="off" /></div>
+    </div>
+    <div><button class="btn danger" type="button" data-act="del">Supprimer l’entrée</button></div>`;
+  box.querySelectorAll('textarea').forEach(grow);
+}
+
+// ------------------------------------------------------ la liste
+/** Les états d'une entrée : sa publication, son refus. */
+function badges(r) {
   const when = r.draft
     ? '<span class="badge warn" title="Jamais publiée, quelle que soit sa date">brouillon</span>'
     : r.date > data.today
       ? '<span class="badge upcoming" title="En ligne à sa date (UTC), une fois le site bâti">programmée</span>'
       : '';
-  return `<span class="j-caret" aria-hidden="true">▸</span><span class="j-date">${esc(r.date || 'sans date')}</span><span class="j-badge j-t-${esc(r.type)}">${esc(typeLabel(r.type))}</span><span class="j-title${title ? '' : ' none'}">${esc(title || 'sans titre')}</span>${
-    r.linkKind && value
-      ? `<span class="j-chip" title="${esc(value)}">${esc(r.linkKind)} · ${esc(value)}</span>`
-      : ''
-  }${when}${
+  return `<span class="j-badge j-t-${esc(r.type)}">${esc(typeLabel(r.type))}</span>${when}${
     issues.has(r.key)
       ? `<span class="badge ko" title="${esc(issues.get(r.key))}">refusée</span>`
       : ''
-  }${
-    changed(r)
-      ? `<span class="dot j-edit" title="${r.was ? 'Modifiée' : 'Nouvelle'}, pas encore enregistrée"></span>`
-      : ''
   }`;
 }
+const rowHtml = (r) =>
+  `<button class="row-btn" type="button" data-key="${r.key}"${r === open ? ' aria-current="true"' : ''}><span class="row-txt"><span>${esc(titleOf(r))}</span><span class="lbl">${esc(r.date ? fr(r.date) : 'sans date')}</span></span><span class="j-badges">${badges(r)}</span>${
+    changed(r)
+      ? `<span class="dot edit" role="img" aria-label="${r.was ? 'modifiée' : 'nouvelle'}" title="${r.was ? 'Modifiée' : 'Nouvelle'}, pas encore enregistrée"></span>`
+      : ''
+  }</button>`;
 
-/** Ce que le champ du lien attend, selon sa sorte. */
-const linkHint = (kind) =>
-  kind === 'character'
-    ? ['Slug du perso', 'chercher un perso, ou son slug']
-    : ['Chemin', '/guides/…'];
-
-/** Dépliée, la fiche : les champs, « Traduire », puis l'aperçu. */
-function sheetHtml(r) {
-  const en = def();
-  const langs = others();
-  const titles = filled(r, 'title');
-  const bullets = filled(r, 'content');
-  const busy = tr.busy.has(r.key);
-  const [linkLabel, linkPlaceholder] = linkHint(r.linkKind);
-  return `<div class="j-sheet">
-    <div class="form">
-      <div class="field"><label for="${fid(r, 'date')}">Date</label><input type="date" class="w-date" id="${fid(r, 'date')}" data-f="date" value="${esc(r.date)}" /></div>
-      <div class="field"><label for="${fid(r, 'type')}">Type</label><select id="${fid(r, 'type')}" data-f="type">${options(data.types, r.type)}</select></div>
-      <label class="check"><input type="checkbox" data-f="draft"${r.draft ? ' checked' : ''} />brouillon</label>
-      <button class="btn danger sm j-del" type="button" data-act="del">Supprimer</button>
-    </div>
-    <div class="field"><label for="${fid(r, 't-en')}">Titre (${esc(en)})</label><input id="${fid(r, 't-en')}" data-t="${esc(en)}" value="${esc(r.title[en] ?? '')}" autocomplete="off" /></div>
-    <details class="j-more"${titles ? ' open' : ''}>
-      <summary><span class="btn ghost sm">Titre — autres langues</span><span class="lbl" data-tally="title">${titles} / ${langs.length}</span></summary>
-      <div class="j-grid">${langs
-        .map(
-          (l) =>
-            `<div class="field"><label for="${fid(r, `t-${l}`)}">${esc(l)}</label><input id="${fid(r, `t-${l}`)}" data-t="${esc(l)}" value="${esc(r.title[l] ?? '')}" autocomplete="off" /></div>`,
-        )
-        .join('')}</div>
-    </details>
-    <div class="field"><label for="${fid(r, 'j-en')}">Puces (${esc(en)}) — une par ligne ; **gras**</label><textarea id="${fid(r, 'j-en')}" data-c="${esc(en)}" placeholder="Une puce par ligne — **gras**, liens [libellé](https://…) ou [libellé](/chemin)">${esc(r.content[en] ?? '')}</textarea></div>
-    <div class="j-tr"><button class="btn ghost${busy ? ' busy' : ''}" type="button" data-act="translate"${busy ? ' disabled' : ''} title="Traduit le titre et les puces de CETTE entrée vers les cinq autres langues, et les réécrit toutes (DeepL, puis Claude Haiku). Rien ne s’écrit avant « Enregistrer ».">Traduire</button><span class="badge warn" data-stale>${stale(r) ? 'à retraduire' : ''}</span><span class="badge error" data-tr-error>${esc(tr.error.get(r.key) ?? '')}</span></div>
-    <details class="j-more"${bullets ? ' open' : ''}>
-      <summary><span class="btn ghost sm">Puces — autres langues</span><span class="lbl" data-tally="content">${bullets} / ${langs.length}</span></summary>
-      <div class="j-grid">${langs
-        .map(
-          (l) =>
-            `<div class="field"><label for="${fid(r, `j-${l}`)}">${esc(l)}</label><textarea id="${fid(r, `j-${l}`)}" data-c="${esc(l)}">${esc(r.content[l] ?? '')}</textarea></div>`,
-        )
-        .join('')}</div>
-    </details>
-    <div class="form">
-      <div class="field"><label for="${fid(r, 'kind')}">Lien</label><select id="${fid(r, 'kind')}" data-f="linkKind">${options(data.linkKinds, r.linkKind)}</select></div>
-      <div class="field picker" data-linkbox${r.linkKind ? '' : ' hidden'}><label for="${fid(r, 'link')}" data-link-label>${linkLabel}</label><input class="w-url mono" id="${fid(r, 'link')}" data-f="linkValue" value="${esc(r.linkValue)}" placeholder="${linkPlaceholder}" autocomplete="off" /><div class="results" hidden></div></div>
-      <div class="field"><label for="${fid(r, 'image')}">Image (chemin, facultatif — sinon le portrait du perso, la carte du guide ou l’icône du type)</label><input class="w-url mono" id="${fid(r, 'image')}" data-f="image" value="${esc(r.image)}" placeholder="/images/…" autocomplete="off" /></div>
-    </div>
-    <div class="j-pv"><div class="j-pv-head">Aperçu<span class="lbl">ce que la page /changelog montrera</span></div><div class="j-pv-body${pvOf(r).busy ? ' busy' : ''}" data-pv>${pvBody(r)}</div></div>
-  </div>`;
-}
-
-const itemClass = (r) =>
-  `j-item${opened.has(r.key) ? ' open' : ''}${issues.has(r.key) ? ' ko' : ''}`;
-const itemInner = (r) =>
-  `<button class="j-line" type="button" data-act="toggle" aria-expanded="${opened.has(r.key)}">${lineInner(r)}</button>${opened.has(r.key) ? sheetHtml(r) : ''}`;
-
-/** Redessine UNE entrée en place — sa ligne, et sa fiche si elle est dépliée. */
-function redraw(r) {
-  const li = itemEl(r);
-  if (!li) return;
-  li.className = itemClass(r);
-  li.innerHTML = itemInner(r);
-}
-
-// ------------------------------------------------------ la liste
 /**
  * Le filtre : un type, et un texte cherché dans les titres, les puces, le lien
- * et la date. Une entrée dépliée, ou posée ici et pas encore enregistrée, reste
+ * et la date. L'entrée ouverte, ou posée ici et pas encore enregistrée, reste
  * à l'écran quoi qu'il dise — elle ne disparaît pas sous la frappe.
  */
 function shown(r) {
-  if (!r.was || opened.has(r.key)) return true;
+  if (!r.was || r === open) return true;
   const type = $('j-type').value;
   if (type && r.type !== type) return false;
   const q = $('j-q').value.trim().toLowerCase();
@@ -404,35 +408,11 @@ function shown(r) {
   );
 }
 
-function renderSummary() {
-  const drafts = rows.filter((r) => r.draft).length;
-  const later = rows.filter((r) => !r.draft && r.date > data.today).length;
-  $('j-summary').innerHTML =
-    `<strong>${plural(rows.length, 'entrée')}</strong>` +
-    (drafts ? `<span class="badge warn">${plural(drafts, 'brouillon')}</span>` : '') +
-    (later ? `<span class="badge upcoming">${plural(later, 'programmée')}</span>` : '');
-}
-
 function renderList() {
-  const visible = rows.filter(shown);
-  // Une fiche dépliée se dessine même au-delà de la page montrée.
-  const drawn = visible.filter((r, i) => i < limit || opened.has(r.key));
   drawnBase = state.imgBase;
-  $('j-list').innerHTML = drawn
-    .map((r) => `<li class="${itemClass(r)}" data-key="${r.key}">${itemInner(r)}</li>`)
-    .join('');
-  $('j-empty').hidden = visible.length > 0;
-  $('j-empty').textContent = rows.length
-    ? 'Aucune entrée ne correspond au filtre.'
-    : 'Aucune entrée.';
-  $('j-foot').hidden = !visible.length;
-  $('j-shown').textContent =
-    `${plural(drawn.length, 'entrée montrée', 'entrées montrées')} sur ${visible.length}` +
-    (visible.length < rows.length ? ` — ${rows.length} en tout` : '');
-  const more = visible.length - drawn.length;
-  $('j-more').hidden = more <= 0;
-  $('j-more').textContent = `Afficher plus (${Math.min(PAGE, more)})`;
-  renderSummary();
+  $('j-list').innerHTML =
+    rows.filter(shown).map(rowHtml).join('') ||
+    `<p class="empty">${rows.length ? 'Aucune entrée ne correspond.' : 'Aucune entrée.'}</p>`;
 }
 
 function refreshBar() {
@@ -441,56 +421,53 @@ function refreshBar() {
   $('j-count').innerHTML =
     (n
       ? `<span class="badge edit">${plural(n, 'entrée modifiée', 'entrées modifiées')}</span>`
-      : '<span>aucune modification</span>') +
-    (no ? `<span class="badge ko">${no} refus</span>` : '');
+      : '') + (no ? `<span class="badge ko">${no} refus</span>` : '');
   // Pendant une traduction, enregistrer relirait le disque sous elle : elle serait perdue.
   $('j-save').disabled = !n || tr.busy.size > 0;
-  // Une entrée posée et encore vide ne compte pas, mais « Annuler » la retire.
-  $('j-reset').disabled = tr.busy.size > 0 || (!n && !rows.some((r) => !r.was));
+  $('j-reset').disabled = $('j-save').disabled;
 }
 
 function render() {
   renderList();
+  renderSheet();
   refreshBar();
 }
 
-/** Ce qui ne change qu'avec l'état : les gabarits, le filtre de type, les langues. */
+/** Une entrée à l'écran. Une entrée posée et laissée vide n'est pas gardée. */
+function choose(r) {
+  if (form) closeForm();
+  if (r !== open) {
+    if (open && !open.was && blank(open)) rows = rows.filter((x) => x !== open);
+    open = r;
+    pvReset();
+  }
+  render();
+  $('j-split').classList.toggle('open', Boolean(r));
+  if (r) pvAsk();
+}
+$('j-list').onclick = (e) => {
+  const key = e.target.closest('[data-key]')?.dataset.key;
+  const r = rows.find((x) => String(x.key) === key);
+  if (r) choose(r);
+};
+$('j-back').onclick = () => $('j-split').classList.remove('open');
+
+/** Ce qui ne change qu'avec l'état : les gabarits, le filtre de type. */
 function renderStatic() {
-  $('j-templates').innerHTML = data.templates
-    .map(
-      (t) =>
-        `<button class="btn ghost sm" type="button" data-tpl="${esc(t.id)}" aria-pressed="false">＋ ${esc(t.label)}</button>`,
-    )
-    .join('');
+  $('j-new').innerHTML = popHtml(
+    esc,
+    '＋ Nouvelle',
+    data.templates.map((t) => ({ label: t.label, attrs: `data-tpl="${esc(t.id)}"` })),
+    'right',
+  );
   const type = $('j-type').value;
   $('j-type').innerHTML = `<option value="">Tous les types</option>${options(data.types, type)}`;
-  if (!data.langs.shown.includes(pv.lang)) pv.lang = def();
-  $('j-pv-lang').innerHTML =
-    `<span class="lbl">Aperçu</span><div class="j-seg" role="group" aria-label="Langue de l’aperçu">${data.langs.shown
-      .map(
-        (l) =>
-          `<button type="button" data-lang="${esc(l)}" aria-pressed="${l === pv.lang}">${esc(l)}</button>`,
-      )
-      .join('')}</div>`;
-  renderForm();
 }
 
-$('j-q').oninput = $('j-type').onchange = () => {
-  limit = PAGE;
-  renderList();
-};
-$('j-more').onclick = () => {
-  limit += PAGE;
-  renderList();
-};
+$('j-q').oninput = $('j-type').onchange = renderList;
 
 // ------------------------------------------------------ la saisie
-const rowOf = (el) => {
-  const key = el?.closest?.('.j-item')?.dataset.key;
-  return rows.find((r) => String(r.key) === key);
-};
-
-/** Les persos du roster dont le nom ou le slug contient la saisie, ceux qui commencent par elle d'abord. */
+/** Les héros du roster dont le nom ou le slug contient la saisie, ceux qui commencent par elle d'abord. */
 function rosterHits(q) {
   const starts = (c) => Number(!c.name.toLowerCase().startsWith(q));
   return q.length < 2
@@ -501,7 +478,7 @@ function rosterHits(q) {
         .slice(0, MAX_HITS);
 }
 
-/** La liste de suggestions sous un champ de recherche de perso. */
+/** La liste de suggestions sous un champ de recherche de héros. */
 function suggest(input, on = true) {
   const box = input.parentElement.querySelector('.results');
   const hits = on ? rosterHits(input.value.trim().toLowerCase()) : [];
@@ -589,37 +566,34 @@ function pickGuide(g) {
 }
 
 /**
- * Une saisie est entrée dans le modèle : la ligne, ses badges, le compte et
- * l'aperçu suivent. La fiche n'est PAS redessinée — le champ garde le curseur.
+ * Une saisie est entrée dans le modèle : la liste, les états et l'aperçu
+ * suivent. La fiche n'est PAS redessinée — le champ garde le curseur.
  */
-function touched(r, li) {
+function touched(r) {
   issues.delete(r.key);
-  li.className = itemClass(r);
-  li.querySelector('.j-line').innerHTML = lineInner(r);
-  const flag = li.querySelector('[data-stale]');
-  if (flag) flag.textContent = stale(r) ? 'à retraduire' : '';
-  for (const part of ['title', 'content']) {
-    const tally = li.querySelector(`[data-tally="${part}"]`);
-    if (tally) tally.textContent = `${filled(r, part)} / ${others().length}`;
-  }
-  renderSummary();
+  const sheet = $('j-sheet');
+  sheet.querySelector('[data-title]').textContent = titleOf(r);
+  sheet.querySelector('[data-badges]').innerHTML = badges(r);
+  sheet.querySelector('[data-issue]').textContent = '';
+  for (const el of sheet.querySelectorAll('[data-text]')) markField(el, markOf(r, el.dataset.text));
+  const row = $('j-list').querySelector(`[data-key="${r.key}"]`);
+  if (row) row.outerHTML = rowHtml(r);
   refreshBar();
-  pvAsk(r, PV_DELAY);
+  pvAsk(PV_DELAY);
 }
 
 // `input` et `change` : une case, un menu et une date n'émettent pas tous le
 // premier selon le navigateur. Le second ne refait rien que le premier n'ait fait.
-$('j-list').oninput = $('j-list').onchange = (e) => {
+$('j-sheet').oninput = $('j-sheet').onchange = (e) => {
   const el = e.target;
-  const r = rowOf(el);
+  const r = open;
   if (!r) return;
-  const li = el.closest('.j-item');
   if (el.dataset.t) r.title[el.dataset.t] = el.value;
   else if (el.dataset.c) r.content[el.dataset.c] = el.value;
   else if (el.dataset.f === 'draft') r.draft = el.checked;
   else if (el.dataset.f === 'linkKind') {
     r.linkKind = el.value;
-    const box = li.querySelector('[data-linkbox]');
+    const box = $('j-sheet').querySelector('[data-linkbox]');
     const [label, placeholder] = linkHint(r.linkKind);
     box.hidden = !r.linkKind;
     box.querySelector('[data-link-label]').textContent = label;
@@ -631,102 +605,112 @@ $('j-list').oninput = $('j-list').onchange = (e) => {
     if (e.type === 'input') suggest(el, r.linkKind === 'character');
   } else if (el.dataset.f) r[el.dataset.f] = el.value;
   else return;
-  touched(r, li);
+  if (el.tagName === 'TEXTAREA') grow(el);
+  touched(r);
 };
 
-$('j-list').onclick = (e) => {
-  const r = rowOf(e.target);
+$('j-sheet').onclick = (e) => {
+  const r = open;
   if (!r) return;
   const hit = e.target.closest('.results [data-slug]');
   if (hit) {
     const input = hit.closest('[data-linkbox]').querySelector('input');
     r.linkValue = input.value = hit.dataset.slug;
     suggest(input, false);
-    return touched(r, itemEl(r));
+    return touched(r);
   }
   const act = e.target.closest('[data-act]')?.dataset.act;
-  if (act === 'toggle') {
-    if (opened.has(r.key)) opened.delete(r.key);
-    else opened.add(r.key);
-    redraw(r);
-    if (opened.has(r.key)) pvAsk(r);
-  } else if (act === 'del') {
+  if (act === 'del') {
     const at = rows.indexOf(r);
     rows = rows.filter((x) => x !== r);
     if (r.was) removed.push(r.was);
-    opened.delete(r.key);
     issues.delete(r.key);
-    clearTimeout(pvOf(r).timer);
-    pv.of.delete(r.key);
-    render();
-    undoNote(bar, `« ${r.title[def()]?.trim() || 'Entrée sans titre'} » retirée.`, () => {
+    choose(null);
+    undoNote(bar, `« ${titleOf(r)} » retirée.`, () => {
       rows.splice(at, 0, r);
       if (r.was) removed = removed.filter((x) => x !== r.was);
-      render();
+      choose(r);
     });
   } else if (act === 'translate') translate(r);
+  else if (act === 'translate-one') translate(r, [e.target.closest('[data-act]').dataset.part]);
 };
 
 /**
  * « Traduire » : le titre et les puces anglaises de CETTE entrée, d'un seul
- * appel, vers les cinq autres langues. UNE PUCE = UN TEXTE (la règle de
+ * appel, vers les cinq autres langues — ou la partie dont l'étiquette le demande. UNE PUCE = UN TEXTE (la règle de
  * `changelog-text.ts`) : le nombre de puces d'une langue suit l'anglais, aucun
  * redécoupage ne peut les mélanger. Le bouton FORCE tout — une langue déjà
  * remplie est réécrite, pas seulement celles qui manquent : c'est pour ça qu'on
  * le clique. Le résultat se pose dans le modèle et ne part qu'à « Enregistrer ».
  */
-async function translate(r) {
+async function translate(r, parts = ['title', 'content']) {
   if (tr.busy.has(r.key)) return;
-  const bullets = linesOf(r.content[def()]);
-  const texts = [(r.title[def()] ?? '').trim(), ...bullets];
+  // Chaque texte, et la partie d'où il vient.
+  const jobs = parts
+    .flatMap((part) =>
+      enOf(r, part)
+        .split('\n')
+        .map((text) => ({ part, text })),
+    )
+    .filter((x) => x.text);
   tr.error.delete(r.key);
-  if (!texts.some(Boolean)) {
-    redraw(r);
-    return log(['Rien à traduire : ni titre ni puce en anglais.'], true);
+  if (!jobs.length) {
+    renderSheet();
+    return log(['Rien à traduire : aucun texte en anglais.'], true);
   }
   tr.busy.add(r.key);
-  redraw(r);
+  if (r === open) renderSheet();
   refreshBar();
-  log([], undefined, `traduction de « ${texts[0] || 'sans titre'} »`);
+  log([], undefined, `traduction de « ${titleOf(r)} »`);
   try {
     const res = await fetch('/api/translate', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ texts }),
+      body: JSON.stringify({ texts: jobs.map((x) => x.text) }),
     });
     const out = await res.json();
     if (!out.results) throw new Error(out.error ?? out.log?.[0] ?? `réponse ${res.status}`);
-    const done = [];
-    for (const l of others()) {
-      const title = out.results[0]?.[l]?.trim();
-      // Une puce que le moteur n'a pas rendue garde sa traduction, sinon son
-      // anglais : la liste reste alignée, et c'est à relire.
-      const was = linesOf(r.content[l]);
-      const lines = bullets.map((line, k) => out.results[k + 1]?.[l]?.trim() || was[k] || line);
-      const got = bullets.some((_, k) => out.results[k + 1]?.[l]?.trim());
-      if (title) r.title[l] = title;
-      if (got) r.content[l] = lines.join('\n');
-      if (title || got) done.push(l);
+    const done = new Set();
+    const missed = new Set();
+    for (const part of parts) {
+      const mine = jobs.map((x, k) => ({ ...x, k })).filter((x) => x.part === part);
+      if (!mine.length) continue;
+      const sent = mine.map((x) => x.text).join('\n');
+      const short = [];
+      let got = false;
+      for (const l of others()) {
+        const back = mine.map((x) => out.results[x.k]?.[l]?.trim());
+        if (back.some((t) => !t)) short.push(l);
+        if (!back.some(Boolean)) continue;
+        // Une puce que le moteur n'a pas rendue garde sa traduction, sinon son
+        // anglais : la liste reste alignée, et c'est à relire.
+        const was = part === 'title' ? [r.title[l]] : linesOf(r.content[l]);
+        r[part][l] = back.map((t, k) => t || was[k] || mine[k].text).join('\n');
+        done.add(l);
+        got = true;
+      }
+      // L'anglais ENVOYÉ fait référence : retouché pendant l'appel, il reste « à retraduire ».
+      // Une langue où un texte n'est pas revenu le reste aussi : elle garde du vieux.
+      if (got) r.enAt[part] = short.length ? null : sent;
+      for (const l of short) missed.add(l);
     }
-    // L'anglais ENVOYÉ fait référence : retouché pendant l'appel, il reste « à retraduire ».
-    // Une langue où un texte n'est pas revenu le reste aussi : elle garde du vieux.
-    const missed = others().filter((l) => texts.some((t, k) => t && !out.results[k]?.[l]?.trim()));
-    r.enAt = missed.length && done.length ? '' : done.length ? JSON.stringify(texts) : r.enAt;
     log(
       [
-        done.length
-          ? `${done.join(', ')} : traduit par ${
+        done.size
+          ? `${[...done].join(', ')} : traduit par ${
               out.provider === 'haiku' ? 'Claude Haiku (quota DeepL vide)' : 'DeepL'
             } — à relire, puis « Enregistrer ».`
           : 'Le traducteur n’a rien rendu.',
-        ...(missed.length
-          ? [`Refusé en tout ou partie, « à retraduire » : ${missed.join(', ')}.`]
+        ...(missed.size
+          ? [`Refusé en tout ou partie, « à retraduire » : ${[...missed].join(', ')}.`]
           : []),
         // Le glossaire des noms propres du jeu : appliqué, ou pourquoi pas.
         ...(out.glossary ?? []),
       ],
       true,
     );
+    // Ce qui vient d'être traduit se montre : c'est à relire.
+    if (done.size && r === open) showLang(openLang() || others()[0]);
   } catch (e) {
     tr.error.set(r.key, e instanceof Error ? e.message : String(e));
     log([`Traduction refusée : ${tr.error.get(r.key)}`], false);
@@ -734,35 +718,35 @@ async function translate(r) {
     tr.busy.delete(r.key);
     if (rows.includes(r)) {
       issues.delete(r.key);
-      redraw(r);
-      renderSummary();
-      refreshBar();
-      if (opened.has(r.key)) pvAsk(r);
-    }
+      render();
+      if (r === open) pvAsk();
+    } else refreshBar();
   }
 }
 
 // ------------------------------------------------------ une nouvelle entrée
 /**
- * Le formulaire du gabarit choisi, sous les boutons : la recherche du roster
+ * Le formulaire du gabarit choisi, à la place de la fiche : la recherche du roster
  * pour Perso (le choix pose l'entrée), sinon un champ par champ du gabarit,
- * préremplis par le serveur, et « Poser l'entrée ». Un champ `guide` propose
+ * préremplis par le serveur, et « Créer ». Un champ `guide` propose
  * sous lui les guides servis — ceux des modes pour « Mise à jour », ceux de la
  * catégorie choisie pour « Guide » : un choix pose nom, mode ou catégorie, et
  * slug ; une saisie libre reste possible, le chemin aussi, dans l'entrée posée.
  */
 function renderForm() {
-  for (const b of $('j-templates').children)
-    b.setAttribute('aria-pressed', String(b.dataset.tpl === form?.id));
   const box = $('j-form');
-  box.hidden = !form;
+  $('j-form-box').hidden = !form;
   if (!form) {
     box.innerHTML = '';
     return;
   }
+  $('j-form-t').textContent = `Nouvelle entrée : ${form.label}`;
+  $('j-sheet').hidden = true;
+  $('j-split').classList.add('open');
+  const cancel = '<button class="btn ghost" type="button" data-act="cancel">Annuler</button>';
   const who = form.fields.find((f) => f.kind === 'character');
   box.innerHTML = who
-    ? `<div class="field picker"><label for="j-new-${esc(who.key)}">${esc(who.label)}</label><input class="w-search" id="j-new-${esc(who.key)}" data-pick placeholder="${esc(who.placeholder)}" autocomplete="off" /><div class="results" hidden></div></div><span class="lbl j-form-note">Le choix pose l’entrée : titre dans les six langues, puce en anglais, lien.</span>`
+    ? `<div class="field picker"><label for="j-new-${esc(who.key)}">${esc(who.label)}</label><input class="w-search" id="j-new-${esc(who.key)}" data-pick placeholder="${esc(who.placeholder)}" autocomplete="off" /><div class="results" hidden></div></div>${cancel}`
     : `${form.fields
         .map((f) =>
           f.kind === 'choice'
@@ -773,7 +757,15 @@ function renderForm() {
         )
         .join(
           '',
-        )}<button class="btn ghost" type="button" data-act="pose">Poser l’entrée</button><span class="lbl j-form-note">Un champ laissé vide reste écrit dans l’entrée ({guide}) : à compléter, refusé sinon.</span>`;
+        )}<button class="btn primary" type="button" data-act="pose">Créer</button>${cancel}`;
+}
+
+/** Le formulaire refermé : l'entrée ouverte revient. */
+function closeForm() {
+  form = null;
+  renderForm();
+  $('j-sheet').hidden = false;
+  $('j-split').classList.toggle('open', Boolean(open));
 }
 
 /**
@@ -806,22 +798,17 @@ async function pose(id, values) {
   r.linkKind = fill.link.kind;
   r.linkValue = fill.link.value;
   rows.unshift(r);
-  opened.add(r.key);
-  form = null;
-  renderForm();
-  render();
-  itemEl(r)?.querySelector(`[data-t="${def()}"]`)?.focus();
-  pvAsk(r);
+  choose(r);
+  $('j-sheet').querySelector(`[data-t="${def()}"]`)?.focus();
 }
 
-$('j-templates').onclick = (e) => {
+$('j-new').onclick = (e) => {
   const id = e.target.closest('[data-tpl]')?.dataset.tpl;
   const t = data.templates.find((x) => x.id === id);
   if (!t) return;
-  // Sans champ, le gabarit pose son entrée d'un clic ; avec, il ouvre son
-  // formulaire — et un second clic le referme.
+  // Sans champ, le gabarit pose son entrée d'un clic ; avec, il ouvre son formulaire.
   if (!t.fields.length) return pose(t.id, {});
-  form = form?.id === t.id ? null : t;
+  form = t;
   renderForm();
   $('j-form').querySelector('input, select')?.focus();
 };
@@ -872,18 +859,30 @@ $('j-form').onclick = (e) => {
   if (hit) pose(form.id, { character: hit.dataset.id });
   else if (guide) pickGuide(guidePool().find((g) => guideKey(g) === guide.dataset.g));
   else if (e.target.closest('[data-act="pose"]')) poseForm();
+  else if (e.target.closest('[data-act="cancel"]')) closeForm();
 };
 
 // ------------------------------------------------------ le disque
 const bar = $('j-save').closest('.savebar');
 const unreadable = (e) => log([`Journal du site illisible : ${e}`], false);
 
-/** L'état lu devient la liste en cours : la saisie en attente est abandonnée. */
+/** L'état lu devient la liste en cours : la saisie en attente est abandonnée ; l'entrée ouverte le reste. */
 function take(s) {
   staleNote(bar);
+  const before = open;
   data = s;
   resetRows();
+  if (before)
+    open =
+      rows.find((r) =>
+        before.id ? r.id === before.id : r.date === before.date && titleOf(r) === titleOf(before),
+      ) ?? null;
+  if (!open) $('j-split').classList.remove('open');
 }
+const redraw = () => {
+  render();
+  if (open) pvAsk();
+};
 const load = async () => take(await getJson('/api/changelog/state'));
 
 /**
@@ -899,13 +898,13 @@ async function refresh() {
   if (data !== was || pending() || tr.busy.size) return;
   if (JSON.stringify(now.entries) === JSON.stringify(was.entries)) return;
   take(now);
-  render();
+  redraw();
 }
 
 $('j-reset').onclick = () => {
   if (!canDiscard(pending())) return;
-  resetRows();
-  render();
+  take(data);
+  redraw();
 };
 
 $('j-save').onclick = async () => {
@@ -924,8 +923,8 @@ $('j-save').onclick = async () => {
   // La liste est l'ÉTAT COMPLET, dans l'ordre du fichier : récent → ancien. Une
   // entrée intacte repart telle que le disque la porte.
   const sent = rows.filter((r) => !blank(r)).sort(byDateDesc);
-  const titleOf = (e) => e.title?.[def()] ?? '';
-  const moved = [...rows.filter(changed).map((r) => titleOf(toEntry(r))), ...removed.map(titleOf)];
+  const named = (e) => e.title?.[def()] ?? '';
+  const moved = [...rows.filter(changed).map((r) => named(toEntry(r))), ...removed.map(named)];
   $('j-save').disabled = $('j-reset').disabled = true;
   $('j-save').classList.add('busy');
   const release = hold('changelog');
@@ -950,14 +949,14 @@ $('j-save').onclick = async () => {
     else if (out.stale)
       staleNote(bar, {
         copy: () => rows.filter(changed).map(toEntry),
-        reload: () => load().then(render).catch(unreadable),
+        reload: () => load().then(redraw).catch(unreadable),
       });
   } catch (e) {
     log([`Enregistrement du journal interrompu : ${e}`], false);
   } finally {
     $('j-save').classList.remove('busy');
     release();
-    render();
+    redraw();
   }
 };
 
@@ -976,7 +975,7 @@ function changelogLeave() {
  * Ouvre le formulaire d'un gabarit, ses champs posés à `values` (ceux que le
  * serveur préremplit sont gardés sinon) : ce que « ＋ version » de la section
  * Guides propose — une entrée « Mise à jour » pour la version nouvelle. Rien
- * n'est posé dans la liste : c'est « Poser l'entrée » qui le fait. Rend `false`
+ * n'est posé dans la liste : c'est « Créer » qui le fait. Rend `false`
  * tant que le journal n'est pas chargé, ou si le gabarit est inconnu.
  */
 export function openTemplate(id, values = {}) {
@@ -1010,13 +1009,7 @@ sections.register('changelog', {
     return load()
       .then(() => {
         renderStatic();
-        const r = at ? rows[Number(at)] : null;
-        if (r) {
-          opened.add(r.key);
-          limit = Math.max(PAGE, Number(at) + 1);
-        }
-        render();
-        if (r) pvAsk(r);
+        choose(at ? (rows[Number(at)] ?? null) : null);
         if (asked?.template) {
           const { template, ...values } = asked;
           openTemplate(template, values);

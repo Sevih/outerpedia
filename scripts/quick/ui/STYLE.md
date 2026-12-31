@@ -468,6 +468,12 @@ suivi de ses skills ; ↑ ↓, Entrée ou Tab, Échap.
 `.sheet-sub` pour ce qui le précise), `.sheet-tools` à droite. `.split-find` : la
 recherche d'une liste et son « ＋ ». `.more` : un `details` pour ce qui sert rarement.
 
+### `.pop` (`pop.mjs`)
+
+Un bouton qui ouvre une courte liste de choix : « ＋ Nouvelle », « ＋ Bloc ». `popHtml(esc,
+libellé, choix, 'right')` ; chaque choix porte les attributs que l'écran lit au clic. Se
+referme au choix, au clic ailleurs, à Échap.
+
 ### `.seg`, `.row-btn`
 
 `.seg` : un choix parmi quelques-uns, des boutons en `aria-pressed`. `.row-btn` :
@@ -873,125 +879,44 @@ ne part avant « Enregistrer », qui envoie la liste entière et l'état lu (`wa
 Le rangement est `groupByStem` (`comics-group.mjs`), celui du serveur. Un envoi trop
 lourd est refusé avant de partir.
 
-### Événements (`wide`, fait — F23)
-
-Les événements communautaires du site (`events.json`, les pages `/event` et
-`/event/<slug>`) : la liste, puis un événement ouvert dans la coquille des
-Guides. Croquis du rendu :
+### Événements (`split` ; refait le 31/12)
 
 ```
-.head  Événements — Les événements communautaires du site… Le statut se déduit des dates, en UTC, à l'heure du serveur… « Enregistrer » envoie la liste entière, la publie sur R2 — SANS déploiement — puis committe…
-.savebar (commune à la liste et à l'événement ouvert)  badge edit « 1 événement modifié » · badge ko « 1 refus » | « aucune modification »   Aperçu [en|jp|kr|zh|fr|es] (événement ouvert seulement)   [Annuler] [Enregistrer]
-LA LISTE (#ev-list) .card  card-head : « 3 événements » · badges « 1 en cours » · « 1 à venir » · « 1 brouillon » · lbl « statut à l'heure du serveur : 2026-10-12 13:00 UTC » … [＋ événement]
-   table, l'ordre du FICHIER (pas de réordonnancement, c'est l'admin) :  cover 72×40 (`${imgBase}${cover}`) | titre EN en bouton (.ev-open) + slug en chasse fixe | famille (Tournoi, Concours, Communauté) | statut | « 2026-03-24 00:00 → 2026-05-05 00:00 » | [ouvrir sur le site ↗] ✕
-     statut : badge upcoming « à venir » · active « en cours » · expired « terminé » (eventStatus à `now` du serveur) ; puis warn « brouillon » (jamais publié), off « teaser » (à venir sans « dévoiler avant le début »), edit « nouveau » / « modifié », ko « refusé » (`title` = les refus ; filet rouge à gauche)
-     ✕ demande confirmation ; l'événement quitte la liste, rien ne s'écrit avant « Enregistrer » (qui retire alors sa page du site)
-     « ＋ événement » : le squelette du SERVEUR (communautaire, brouillon, un paragraphe vide, du jour UTC 00:00 → 23:59), ouvert sur Méta, le curseur dans le slug
-   .empty « Aucun événement. »
-L'ÉVÉNEMENT OUVERT (#ev-event)
-.card.pad.ev-head  [← Événements]  titre EN (16 px) / slug (chasse fixe) · badge off famille · ses badges de statut · « 2026-03-24 00:00 → 2026-05-05 00:00 UTC » … [ouvrir sur le site ↗] (s'il est sur le disque) [Supprimer] (danger, sm, confirmation)
-.ev-tabs (`.tab` 32 px) : Méta · Jalons · Blocs — un point accent = modifié, rouge = refusé
-#ev-panel, Méta : .ev-stack
-   .card.pad.ko en tête quand un refus vise Méta (slug invalide ou en double, titre EN, dates)
-   .card.pad  .form : [Slug 30ch chasse fixe] [Famille ▾] [☐ brouillon] [☐ dévoiler le contenu avant le début]
-              Titre — le TEXTE (ci-dessous) sur une ligne · Résumé — le TEXTE, textarea
-   .card.pad  .form : [Organisateur 30ch] [Cover (chemin R2) 42ch chasse fixe] ; dessous l'aperçu de la cover (480 px au plus) ; le hint dit que la source va dans data/editorial/events/ à la main
-              .ev-when : « Début » [date] [heure] UTC · « 24/03/2026 01:00 à Paris » (calculée) ; « Fin » pareil
-   .ev-foot [Traduire] · badge error (le refus du traducteur) · p.ev-ko (l'aperçu indisponible)
-Jalons : .card  card-head « 4 jalons » · lbl (ce qu'est un jalon) … [＋ jalon]
-   une bande par jalon (.ev-entry) : badge off « jalon 1 » · .ev-when [date] [heure] UTC · Paris … ↑ ↓ ✕ ; dessous le TEXTE du libellé, une ligne
-   .empty « Aucun jalon : « ＋ jalon » pour en poser un. »   puis [Traduire]
-Blocs : une .card.ev-block par bloc, dans l'ordre : card-head badge upcoming du genre (Paragraphe, Encart, Liste à puces…) · lbl « bloc 1 » … ↑ ↓ ✕
-   .ev-body : le TEXTE du titre (une ligne, TOUJOURS là — sauf cta et image, qui n'en ont pas dans le modèle), puis selon le genre :
-     prose, callout : le TEXTE (textarea) · list : une .ev-entry par puce (badge « puce 1 », ↑ ↓ ✕, le TEXTE) puis [＋ puce] · sections : par sous-section le sous-titre (ligne) et le texte, [＋ sous-section]
-     timeline : « Rend les jalons de l'onglet Jalons — rien à saisir ici. » · cta : libellé (ligne), .form [URL 42ch], note (ligne) · videos : par vidéo .form [Plateforme ▾] [Identifiant 22ch] [Titre 30ch] [Auteur 22ch] ↑ ↓ ✕, puis « Mise en avant » (ligne), [＋ vidéo] · image : .form [Chemin R2 42ch] + aperçu, alt et légende (lignes)
-   .empty « Aucun bloc : au moins un est requis. » · .ev-foot « ＋ bloc » [＋ Paragraphe] [＋ Liste à puces] … [＋ Image] (un bouton par genre du serveur)   puis [Traduire]
-le TEXTE (.ev-text, celui des Guides) : lbl du champ · l'anglais (input ou textarea qui grandit) · .ev-pv l'aperçu sur le fond de la page (les segments de `noteHtml` et `pv.css`, ceux de la Fiche perso ; les liens `[x](url)` en lien accent) · p.ev-err le refus situé · details ▸ [Traductions (5)] badge warn « à retraduire » lbl « 1 / 5 » → .ev-trs cinq champs, trois par rangée, placeholder = l'anglais
-le hash : `#events` la liste · `#events/<slug>` un événement (les deux formes que la page écrit) · `#events/<slug>/<onglet>` (meta, phases, blocks) l'ouvre sur ce sous-onglet, pour un lien ou le banc
+liste   [Titre ou adresse] [＋]
+        image · titre · « Concours, 24/03/2026 » · badges : à venir / en cours / terminé, brouillon, teaser, nouveau / modifié, refusé
+fiche   titre · badges … [Voir sur le site ↗] [Traduire] [Voir les traductions]
+  Adresse · Famille · Début (UTC) · Fin (UTC), l'heure de Paris à côté ; Brouillon, Dévoiler avant le début
+  Titre, Résumé (`.txt`) ; .more « Organisateur et image »
+  Calendrier … [＋ Jalon]   par jalon : date (UTC), ↑ ↓ ✕, son texte
+  Contenu … [＋ Bloc ▾]     un bloc = un <details> : badge du genre · ce qu'il porte, sur une ligne · ↑ ↓ ✕ ; déplié, ses champs
+  [Supprimer l'événement]   confirmé, rien ne s'écrit avant « Enregistrer »
+.savebar   « 1 événement modifié » · « 1 refus »   [Annuler] [Enregistrer]
 ```
 
-Tout vient de `GET /api/events/state` (les événements dans l'ordre du fichier,
-le statut de chacun et `now` — l'instant du serveur, jamais l'horloge du
-navigateur —, `imgBase`, `siteBase`, les langues, les libellés des familles et
-des genres, les genres, les plateformes, les squelettes d'un événement et d'un
-bloc par genre). L'anglais porte la structure ; « Traduire » (`POST
-/api/translate`) n'envoie que les textes de l'onglet dont l'anglais a bougé
-(leurs langues sont alors toutes réécrites) ou à qui il manque une langue
-(elle seule est posée) — les traductions à jour restent. L'aperçu rend `POST
-/api/events/preview` (`previewInline`) dans la langue du segmenté, UNE requête
-pour les textes de l'onglet, 400 ms après la dernière frappe. Une frappe ne
-redessine pas le panneau : les badges, l'en-tête, les points, la savebar et
-l'heure de Paris suivent. « Enregistrer » (`POST /api/events` : `list`, `was`)
-— `stale` relit le disque tel quel ; un refus garde la saisie, situé sous son
-champ (`issues` : événement, onglet, bloc, entrée) ; écrit, le disque est relu
-et l'événement rouvert par son slug. Quitter l'onglet avec des changements en
-attente demande confirmation (`canLeave`). Propres à l'onglet, dans
-`tabs/events.css` : `.ev-open`, `.ev-head`, `.ev-tabs`, `.ev-stack`,
-`.ev-block`, `.ev-entry`, `.ev-when`, `.ev-text`, `.ev-pv`, `.ev-trs`,
-`.ev-seg` (le segmenté des Guides, recopié faute de composant commun).
+La liste ENTIÈRE part à chaque enregistrement, avec ce que la page avait lu (`was`) : on
+passe d'un événement à l'autre sans rien perdre. Le statut se calcule à l'heure du
+serveur (`now`). « Traduire » ne prend que les textes périmés (toutes les langues,
+réécrites) ou incomplets (la langue qui manque). L'aperçu (`POST /api/events/preview`) :
+une requête pour tous les textes de la fiche, par langue à l'écran. Un refus situé déplie
+son bloc et s'écrit sous son champ ; retoucher cette partie de la fiche le lève.
 
-### Journal du site (1200 px, fait — B37)
-
-Le changelog du site (`changelog.json`, la page `/changelog` et la home) :
-une entrée se pose par gabarit, se traduit, et se relit comme la page la
-montrera. Croquis du rendu :
+### Journal du site (`split` ; refait le 31/12)
 
 ```
-.head  Journal du site — Ce que la page /changelog et la home annoncent. Rien ne s'écrit à la saisie… Le site le lit au build…
-.savebar   2 entrées modifiées · 1 refus   Aperçu [en|fr|es|jp|kr|zh]   [Annuler] [Enregistrer]   (le fichier entier part, puis un commit — pas de R2)
-.card.pad « Nouvelle entrée »  [＋ Perso] [＋ Guide] [＋ Mise à jour] [＋ Page / outil] [＋ News] [＋ Correctif] [＋ Manuel]   (.btn.ghost.sm, un par gabarit du serveur)
-   un gabarit sans champ (Page / outil, News, Correctif, Manuel) pose son entrée d'un clic
-   Perso : .form — [Chercher un perso…] et ses suggestions du roster (.picker + .results, deux lettres, Entrée prend la première) ; le choix POSE l'entrée : titre dans les six langues, puce en anglais, slug en lien
-   Guide, Mise à jour : .form — un champ par champ du gabarit, préremplis par le serveur ([Guide 30ch] [Mode ▾] [Mois 22ch « October 2026 »] [Slug du guide 30ch]) puis [Poser l'entrée] (Entrée aussi) ; un second clic sur le gabarit referme
-   Guide (13/12) : [Catégorie ▾ « — choisir — », les catégories du site dans l'ordre de la landing] [Guide 30ch, recherche] [Slug du guide 30ch] — aucune catégorie d'office ; le champ Guide propose les guides du site (`catalog`, cachés compris) de la catégorie choisie (tous si aucune) ; vide, catégorie choisie, il ouvre la liste entière de la catégorie au focus ; une suggestion = le nom · le libellé de la catégorie · badge « caché » · le slug ; un choix pose nom, catégorie et slug ; changer de catégorie vide guide et slug et ouvre la liste ; le lien posé = `/guides/<catégorie>/<slug>`, la puce « Dimensional Singularity Strategy Guide vs <Guide>. » pour la Singularité, « New general guide: <Guide>. » pour les guides généraux, « New guide: <Guide>. » pour Other Guides, « New <Catégorie> guide for <Guide>. » sinon ; le chemin reste éditable dans l'entrée posée
-   Mise à jour (B60) : le champ Guide est une recherche (.picker + .results) parmi les guides des trois modes que l'état sert (`guides` : Joint Challenge, Guild Raid, World Boss, cachés compris) — par début de mot du nom ou du slug ; une suggestion = le nom · le mode · badge « caché » · le slug (chasse fixe) ; un clic ou Entrée (la première) pose nom, mode et slug, le mois garde sa valeur, puis Entrée pose l'entrée ; une saisie libre reste possible
-   l'entrée posée arrive en tête, dépliée, datée du jour ; un champ laissé vide reste ÉCRIT dedans ({guide}, {slug}) et l'enregistrement la refuse tant qu'il y est
-.card  card-head : « 150 entrées » · badges « 1 brouillon » · « 2 programmées » … [Filtrer : titre, contenu, slug… 30ch] [Tous les types ▾]
-   ul.j-list, récent → ancien — 40 lignes dessinées à la fois ; card-foot : « 40 entrées montrées sur 150 » … [Afficher plus (40)]
-   une entrée PLIÉE = une ligne (un bouton, `aria-expanded`) :  ▸ 2026-10-06 (chasse fixe) · badge du type (la teinte de la carte du site) · titre anglais · chip « guide · /guides/… » (tronquée, `title` = la cible)
-        puis badge warn « brouillon » ou upcoming « programmée » (date à venir), badge ko « refusée » (`title` = le refus, filet rouge à gauche), et à droite le point accent d'une entrée nouvelle ou modifiée
-   DÉPLIÉE, sa fiche (.j-sheet) sous la ligne :
-        .form  [Date] [Type ▾] [☐ brouillon] … [Supprimer] (danger, sm)
-        Titre (en) [toute la largeur]
-        ▸ [Titre — autres langues] « 5 / 5 »   (details, ouvert quand une langue est remplie : fr · es · jp · kr · zh, trois par rangée)
-        Puces (en) — une par ligne ; **gras**   (UNE textarea : une ligne = une puce)
-        [Traduire] · badge warn « à retraduire » (l'anglais a changé depuis la dernière traduction ; gardé après un rechargement) · badge error (le refus du traducteur)
-        ▸ [Puces — autres langues] « 5 / 5 »   (details : cinq textarea)
-        .form  [Lien ▾ : aucun · perso · guide · outil · page] [Slug du perso | Chemin, 42ch, chasse fixe — pour un perso, les suggestions du roster] [Image (chemin, facultatif…) 42ch]
-        APERÇU  « ce que la page /changelog montrera » — sur le fond de la page : la carte du site (.j-card, 720 px au plus)
-             vignette 56 px (l'image explicite, sinon le portrait du perso ou la carte du guide, sinon l'emoji du type) | badge du type · date dans la langue
-             titre (16 px, gras) · les puces (pastilles pleines, le gras `**…**` rendu) · « View character → » en accent, puis sa cible en chasse fixe atténuée
-   .empty « Aucune entrée ne correspond au filtre. »
-le hash (une entrée pour un lien ou le banc ; la page ne l'écrit pas) : `#changelog/<n>` ouvre l'onglet sur la fiche de la n-ième entrée de la liste, à partir de 0 — la plus récente
+liste   [Titre, texte ou adresse] [＋ Nouvelle ▾]   [Tous les types ▾]
+        titre · jour · badge du type (teintes de /changelog) · brouillon / programmée / refusée · point si modifiée
+fiche   titre · badges … [Traduire] [Voir les traductions]
+  la carte telle que /changelog la montrera ; celle de la langue ouverte, à côté
+  Date · Type · Brouillon ; Titre ; Texte, une puce par ligne ; Lien (sorte, héros ou adresse) · Image (facultative)
+  [Supprimer l'entrée]   se remet depuis la savebar
+« ＋ Nouvelle » : un gabarit sans champ pose son entrée ; avec, .card « Nouvelle entrée : Guide » à la place de la fiche … [Créer] [Annuler]
 ```
 
-Tout ce qui se lit vient de `GET /api/changelog/state` (les entrées dans
-l'ordre du fichier, le jour UTC, le roster, les guides du gabarit « Mise à
-jour » — nom sans « <Mode> Guide », mode, slug —, ceux du gabarit « Guide »
-(`catalog` : titre anglais, catégorie, slug, caché), les gabarits et leurs champs
-préremplis, les libellés des types et des sortes de lien — la page n'en
-recopie aucun). Un gabarit se remplit AU SERVEUR (`GET /api/changelog/fill`,
-`fillTemplate`) : la page n'a ni les noms du roster dans six langues ni la
-règle. « Traduire » envoie le titre et les puces anglaises de l'entrée à
-`POST /api/translate` — une puce = un texte, le nombre de puces d'une langue
-suit l'anglais — et RÉÉCRIT les cinq langues, remplies ou non. L'aperçu rend
-`POST /api/changelog/preview` (`previewChangelogEntry` : les fonctions de la
-carte du site) dans la langue du groupe segmenté de la savebar, une pour
-toutes les fiches : une requête à l'ouverture d'une fiche, puis UNE par entrée
-400 ms après la dernière frappe, et une par fiche ouverte au changement de
-langue ; pendant qu'elle court le rendu précédent reste, atténué (`.busy`) ;
-un refus s'écrit en rouge dans le bloc. Une frappe ne redessine pas la fiche
-(le champ garde le curseur) : sa ligne, ses badges, les comptes « n / 5 », la
-savebar et l'aperçu suivent. Le filtre ne masque ni une fiche dépliée ni une
-entrée pas encore enregistrée. Une entrée posée et laissée vide ne compte
-pas, « Annuler » la retire. « Enregistrer » envoie la liste entière, récent →
-ancien — une entrée intacte repart telle que le disque la porte, aucun diff
-hors de ce qui a bougé — et l'état est relu. Quitter l'onglet avec des
-changements en attente demande confirmation (`canLeave`). Propres à l'onglet,
-dans `tabs/changelog.css` : `.j-line`, `.j-sheet`, `.j-more`, `.j-grid`,
-`.j-badge` et ses teintes `.j-t-<type>` (les jetons `--cat-*-fg` du site,
-recopiés sous les mêmes noms), `.j-chip`, `.j-seg` (le segmenté de Gear reco,
-recopié faute de composant commun), `.j-card` (la carte de `/changelog`).
+La carte tient lieu de rendu aux deux textes. « Traduire », en tête, réécrit les cinq
+langues ; celui d'une étiquette ne prend que son texte. Une entrée posée et laissée vide
+disparaît quand on en ouvre une autre. `#changelog/<n>` ouvre la n-ième,
+`#changelog?template=update&guide=…` le formulaire d'un gabarit, prérempli (« ＋ version »
+des Guides).
 
 ### Rapport mensuel (1200 px, fait — 17/12)
 

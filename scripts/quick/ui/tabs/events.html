@@ -1,42 +1,42 @@
 <section id="tab-events" hidden>
-  <!-- La savebar, commune à la liste et à l'événement ouvert : la liste entière part. -->
-  <div class="savebar" id="ev-bar" role="toolbar" aria-label="Enregistrement">
-    <span id="ev-count"></span>
-    <div class="ev-pv-lang" id="ev-pv-lang"></div>
-    <button class="btn ghost" id="ev-reset" disabled>Annuler</button>
-    <button class="btn primary" id="ev-save" disabled>Enregistrer</button>
-  </div>
+  <div class="split-cols" id="ev-split">
+    <div class="split-list">
+      <div class="split-head">
+        <div class="split-find">
+          <input
+            id="ev-q"
+            type="search"
+            placeholder="Titre ou adresse"
+            aria-label="Chercher un événement"
+            autocomplete="off"
+          />
+          <button
+            class="btn ghost sq"
+            id="ev-add"
+            type="button"
+            title="Nouvel événement"
+            aria-label="Nouvel événement"
+          >
+            ＋
+          </button>
+        </div>
+      </div>
+      <!-- Une ligne par événement, dans l'ordre du fichier. -->
+      <div class="split-rows" id="ev-rows"><p class="empty">Chargement…</p></div>
+    </div>
 
-  <!-- La liste : une carte, une ligne par événement, dans l'ordre du fichier. -->
-  <div id="ev-list">
-    <div class="card" aria-label="Événements">
-      <div class="card-head">
-        <span id="ev-summary"></span>
-        <button class="btn ghost sm" id="ev-add">＋ événement</button>
-      </div>
-      <div class="scroll">
-        <table>
-          <thead>
-            <tr>
-              <th><span class="sr">Cover</span></th>
-              <th>Événement</th>
-              <th>Famille</th>
-              <th>Statut</th>
-              <th>Dates (UTC)</th>
-              <th><span class="sr">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody id="ev-rows"></tbody>
-        </table>
-      </div>
-      <div class="empty" id="ev-empty" hidden>Aucun événement.</div>
+    <div class="split-sheet">
+      <button class="btn ghost split-back" type="button" id="ev-back">← Liste</button>
+      <div id="ev-head"></div>
+      <!-- La fiche, sur une page : ce qu'il est, son calendrier, son contenu. -->
+      <div class="ev-panel" id="ev-panel"></div>
     </div>
   </div>
 
-  <!-- L'événement ouvert : son en-tête, les sous-onglets, le panneau. -->
-  <div id="ev-event" hidden>
-    <div class="card pad ev-head" id="ev-head"></div>
-    <div class="ev-tabs" id="ev-tabs" role="tablist" aria-label="Sous-onglets de l’événement"></div>
-    <div id="ev-panel" role="tabpanel"></div>
+  <!-- La liste entière part à chaque enregistrement. -->
+  <div class="savebar" id="ev-bar" role="toolbar" aria-label="Enregistrement">
+    <span id="ev-count"></span>
+    <button class="btn ghost" id="ev-reset" disabled>Annuler</button>
+    <button class="btn primary" id="ev-save" disabled>Enregistrer</button>
   </div>
 </section>

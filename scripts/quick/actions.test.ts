@@ -4851,7 +4851,7 @@ describe('eventsState — le fichier, les statuts à l’instant du serveur, les
       'upcoming',
     ]);
     expect(state.siteBase).toBe('https://outerpedia.local/en/event');
-    expect(state.langs).toEqual({ default: 'en', shown: ['en', 'jp', 'kr', 'zh', 'fr', 'es'] });
+    expect(state.langs).toEqual({ default: 'en', shown: ['en', 'fr', 'es', 'jp', 'kr', 'zh'] });
   });
 
   it('les libellés, les genres, les plateformes et les squelettes : la page n’en recopie aucun', () => {

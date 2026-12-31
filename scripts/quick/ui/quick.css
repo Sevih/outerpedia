@@ -282,6 +282,51 @@ nav.tabs .tab[aria-current] {
 .host-menu .btn {
   width: 100%;
 }
+/* Un bouton qui ouvre une courte liste de choix (`pop.mjs`) ; `right` : calée à droite. */
+.pop {
+  position: relative;
+  flex: none;
+}
+.pop > summary {
+  list-style: none;
+}
+.pop > summary::-webkit-details-marker {
+  display: none;
+}
+.pop-box {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 190px;
+  padding: 5px;
+  background: var(--surface-overlay);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 34px rgb(0 0 0 / 0.65);
+}
+.pop.right > .pop-box {
+  right: 0;
+  left: auto;
+}
+.pop-box button {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--content);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pop-box button:hover,
+.pop-box button:focus-visible {
+  background: var(--surface-hover);
+}
 header.top {
   display: flex;
   align-items: center;

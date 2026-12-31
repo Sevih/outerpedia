@@ -20,6 +20,7 @@
 import { effectTile } from './gear-view.mjs';
 import { heroTile } from './hero-tile.mjs';
 import { installLangs } from './langs.mjs';
+import { installPops } from './pop.mjs';
 import { GROUPS, screenOf } from './menu.mjs';
 import { installPalette } from './palette.mjs';
 
@@ -962,6 +963,7 @@ export const sections = {
 
     journalWire();
     installLangs();
+    installPops();
     $('help').onclick = () => showHelp($('page-help').hidden);
     $('host').onclick = () => showHost($('host-menu').hidden);
     $('nav-open').onclick = () => showNav(true);

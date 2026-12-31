@@ -354,6 +354,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     vi.stubGlobal('history', window.history);
     vi.stubGlobal('fetch', fetch);
     vi.stubGlobal('confirm', confirm);
+    vi.stubGlobal('Event', window.Event);
 
     const lib = (await import(/* @vite-ignore */ resolve(UI, 'lib.js'))) as {
       sections: { start: () => void };
@@ -374,10 +375,11 @@ describe('Journal du site — la page, sur le vrai markup', () => {
       target.dispatchEvent(new window.Event(type, { bubbles: true }) as unknown as Event);
     const texts = (root: HTMLElement, selector: string) =>
       all(selector, root).map((n) => n.textContent ?? '');
+    /** La fiche, si c'est bien celle-là qui est ouverte. */
     const item = (title: string) => {
-      const li = all('#j-list .j-item').find((x) => texts(x, '.j-title')[0] === title);
-      if (!li) throw new Error(`pas d’entrée « ${title} »`);
-      return li;
+      const sheet = el('j-sheet') as unknown as HTMLElement;
+      expect(texts(sheet, '[data-title]')).toEqual([title]);
+      return sheet;
     };
     const type = (input: HTMLElement, value: string) => {
       (input as HTMLInputElement).value = value;
@@ -404,22 +406,26 @@ describe('Journal du site — la page, sur le vrai markup', () => {
        */
       picked: (select: HTMLElement) =>
         (select.querySelector('option[selected]') as HTMLOptionElement | null)?.value,
-      /** Les lignes de la liste : date, type, titre, lien, badges, point « modifiée ». */
+      /** Les lignes de la liste : jour, type, titre, badges, point « modifiée ». */
       lines: () =>
-        all('#j-list .j-item').map((li) => [
-          texts(li, '.j-date')[0],
-          texts(li, '.j-line .j-badge')[0],
-          texts(li, '.j-title')[0],
-          texts(li, '.j-chip')[0] ?? '',
-          texts(li, '.j-line .badge').join(' | '),
-          li.querySelector('.j-edit') ? '●' : '',
+        all('#j-list .row-btn').map((row) => [
+          texts(row, '.row-txt > .lbl')[0],
+          texts(row, '.j-badge')[0],
+          texts(row, '.row-txt > span')[0],
+          texts(row, '.badge').join(' | '),
+          row.querySelector('.dot') ? '●' : '',
         ]),
-      titles: () => all('#j-list .j-title').map((n) => n.textContent),
-      /** Déplie (ou replie) une entrée, et laisse partir son aperçu. */
-      toggle: async (title: string) => {
-        (item(title).querySelector('.j-line') as HTMLElement).click();
+      titles: () => all('#j-list .row-txt > span:first-child').map((n) => n.textContent),
+      /** Ouvre une entrée, et laisse partir son aperçu. */
+      open: async (title: string) => {
+        const row = all('#j-list .row-btn').find((x) => texts(x, '.row-txt > span')[0] === title);
+        if (!row) throw new Error(`pas d’entrée « ${title} »`);
+        row.click();
         await settle();
       },
+      tallies: () => texts(el('j-sheet') as unknown as HTMLElement, '[data-tally]'),
+      stale: () => texts(el('j-sheet') as unknown as HTMLElement, '[data-stale]'),
+      val: (f: HTMLInputElement) => f.value.replace(/^\n/, ''),
       /** Un champ de la fiche d'une entrée : `data-f`, `data-t` (titre) ou `data-c` (puces). */
       input: (title: string, attr: 'f' | 't' | 'c', name: string) => {
         const found = item(title).querySelector(`[data-${attr}="${name}"]`);
@@ -427,7 +433,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
         return found as unknown as HTMLInputElement;
       },
       template: (label: string) => {
-        const button = all('#j-templates button').find((b) => b.textContent === `＋ ${label}`);
+        const button = all('#j-new [data-tpl]').find((b) => b.textContent === label);
         if (!button) throw new Error(`pas de gabarit « ${label} »`);
         return button;
       },
@@ -440,7 +446,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     };
   }
 
-  it('la section est servie, dans Publication, après Bannières — pas `wide`', async () => {
+  it('la section est servie, dans Publication, après Bannières', async () => {
     const page = await journal();
     expect(
       page.all('#tabs [data-group="publication"]').map((b) => [b.dataset.tab, b.textContent]),
@@ -455,7 +461,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     ]);
     expect(page.el('tab-changelog').hidden).toBe(false);
     expect(page.el('tab-banners').hidden).toBe(true);
-    expect(page.all('main')[0].classList.contains('wide')).toBe(false);
+    expect(page.all('main')[0].classList.contains('split')).toBe(true);
     // Le titre et la phrase de l'écran sont dans l'en-tête, son mode d'emploi derrière « Aide ».
     expect(page.el('page-title').textContent).toBe('Journal du site');
     expect(page.el('page-help').hidden).toBe(true);
@@ -471,37 +477,27 @@ describe('Journal du site — la page, sur le vrai markup', () => {
       'Journal du site illisible : Error: /api/changelog/state : HTTP 404 — route inconnue (quick lancé avant ce code ? Ctrl-C puis `pnpm quick`)',
     );
     // La liste reste vide, rien ne plante derrière.
-    expect(page.all('#j-list li').length).toBe(0);
+    expect(page.all('#j-list .row-btn').length).toBe(0);
   });
 
   it('la liste : une entrée = une ligne, récent → ancien ; gabarits, types et langues servis', async () => {
     const page = await journal();
     expect(page.lines()).toEqual([
-      ['2026-10-06', 'Perso', 'Demiurge Lambda', 'character · demiurge-lambda', '', ''],
-      [
-        '2026-10-06',
-        'Guide',
-        'Universal Tower',
-        'guide · /guides/skyward-tower/universal-tower',
-        '',
-        '',
-      ],
-      ['2026-09-23', 'News', 'Outerpedia in French', '', '', ''],
+      ['06/10/2026', 'Perso', 'Demiurge Lambda', '', ''],
+      ['06/10/2026', 'Guide', 'Universal Tower', '', ''],
+      ['23/09/2026', 'News', 'Outerpedia in French', '', ''],
     ]);
-    // Pliées : aucune fiche, donc aucun champ dessiné — et aucun aperçu demandé.
-    expect(page.all('#j-list .j-sheet')).toEqual([]);
+    // Aucune entrée d'office, donc aucun aperçu demandé.
+    expect(page.el('j-sheet').textContent).toBe('Choisir une entrée dans la liste.');
     expect(page.previews).toEqual([]);
-    expect(page.el('j-summary').textContent).toBe('3 entrées');
-    expect(page.el('j-shown').textContent).toBe('3 entrées montrées sur 3');
-    expect(page.el('j-more').hidden).toBe(true);
-    expect(page.el('j-count').textContent).toBe('aucune modification');
+    expect(page.el('j-count').textContent).toBe('');
     expect(page.el('j-save').disabled).toBe(true);
     expect(page.el('j-reset').disabled).toBe(true);
-    expect(page.all('#j-templates button').map((b) => b.textContent)).toEqual([
-      '＋ Perso',
-      '＋ Mise à jour',
-      '＋ Page / outil',
-      '＋ Manuel',
+    expect(page.all('#j-new [data-tpl]').map((b) => b.textContent)).toEqual([
+      'Perso',
+      'Mise à jour',
+      'Page / outil',
+      'Manuel',
     ]);
     expect(page.all('#j-type option').map((o) => o.textContent)).toEqual([
       'Tous les types',
@@ -512,19 +508,9 @@ describe('Journal du site — la page, sur le vrai markup', () => {
       'News',
       'Correctif',
     ]);
-    expect(
-      page.all('#j-pv-lang button').map((b) => [b.textContent, b.getAttribute('aria-pressed')]),
-    ).toEqual([
-      ['en', 'true'],
-      ['fr', 'false'],
-      ['es', 'false'],
-      ['jp', 'false'],
-      ['kr', 'false'],
-      ['zh', 'false'],
-    ]);
   });
 
-  it('brouillon et programmée se lisent sur la ligne, et se comptent', async () => {
+  it('brouillon et programmée se lisent sur la ligne', async () => {
     const page = await journal({
       state: {
         entries: [
@@ -534,114 +520,76 @@ describe('Journal du site — la page, sur le vrai markup', () => {
         ],
       },
     });
-    expect(page.lines().map(([, , title, , badges]) => [title, badges])).toEqual([
+    expect(page.lines().map(([, , title, badges]) => [title, badges])).toEqual([
       ['Later', 'programmée'],
       ['Hidden', 'brouillon'],
       ['Demiurge Lambda', ''],
     ]);
-    expect(page.el('j-summary').textContent).toBe('3 entrées' + '1 brouillon' + '1 programmée');
   });
 
-  it('n’en dessine que 40 à la fois ; « Afficher plus », le filtre texte et le filtre type', async () => {
+  it('la liste entière, le filtre texte et le filtre type', async () => {
     const page = await journal({ state: { entries: many(95) } });
-    expect(page.titles()).toHaveLength(40);
-    expect(page.titles()[0]).toBe('Update 1');
-    expect(page.el('j-shown').textContent).toBe('40 entrées montrées sur 95');
-    expect(page.el('j-more').hidden).toBe(false);
-    expect(page.el('j-more').textContent).toBe('Afficher plus (40)');
-
-    page.el('j-more').click();
-    expect(page.titles()).toHaveLength(80);
-    expect(page.el('j-more').textContent).toBe('Afficher plus (15)');
-    page.el('j-more').click();
     expect(page.titles()).toHaveLength(95);
-    expect(page.el('j-more').hidden).toBe(true);
-
-    // Le filtre texte : titre, contenu, lien — et la liste repart de sa première page.
+    // Titre, texte, lien.
     page.type(page.el('j-q'), 'UPDATE 9');
     expect(page.titles()).toEqual([
       'Update 9',
       ...Array.from({ length: 6 }, (_, i) => `Update ${90 + i}`),
     ]);
-    expect(page.el('j-shown').textContent).toBe('7 entrées montrées sur 7 — 95 en tout');
     page.type(page.el('j-q'), 'bullet of 42.');
     expect(page.titles()).toEqual(['Update 42']);
     page.type(page.el('j-q'), 'rien de tel');
     expect(page.titles()).toEqual([]);
-    expect(page.el('j-empty').hidden).toBe(false);
-    expect(page.el('j-empty').textContent).toBe('Aucune entrée ne correspond au filtre.');
-    expect(page.el('j-foot').hidden).toBe(true);
+    expect(page.el('j-list').textContent).toBe('Aucune entrée ne correspond.');
 
     // Le filtre type : une entrée sur cinq est une news.
     page.type(page.el('j-q'), '');
     page.el('j-type').value = 'news';
     page.fire(page.el('j-type'), 'change');
-    expect(page.el('j-shown').textContent).toBe('19 entrées montrées sur 19 — 95 en tout');
+    expect(page.titles()).toHaveLength(19);
     expect(page.titles().slice(0, 3)).toEqual(['Update 1', 'Update 6', 'Update 11']);
   });
 
-  it('dépliée, la fiche : ses champs, les puces une par ligne, les autres langues ouvertes si remplies', async () => {
+  it('la fiche : ses champs, une puce par ligne, l’anglais seul montré', async () => {
     const page = await journal();
-    await page.toggle('Demiurge Lambda');
-    expect(page.all('#j-list .j-sheet')).toHaveLength(1);
-    const li = page.item('Demiurge Lambda');
-    expect(li.classList.contains('open')).toBe(true);
-    expect(li.querySelector('.j-line')?.getAttribute('aria-expanded')).toBe('true');
+    await page.open('Demiurge Lambda');
+    expect(page.el('j-split').classList.contains('open')).toBe(true);
     expect(page.input('Demiurge Lambda', 'f', 'date').value).toBe('2026-10-06');
     expect(page.picked(page.input('Demiurge Lambda', 'f', 'type'))).toBe('character');
     expect(page.input('Demiurge Lambda', 'f', 'draft').checked).toBe(false);
     expect(page.input('Demiurge Lambda', 't', 'en').value).toBe('Demiurge Lambda');
     expect(page.input('Demiurge Lambda', 't', 'fr').value).toBe('Démiurge Lambda');
-    expect(page.input('Demiurge Lambda', 'c', 'en').value).toBe('Lambda added.');
+    expect(page.val(page.input('Demiurge Lambda', 'c', 'en'))).toBe('Lambda added.');
     expect(page.picked(page.input('Demiurge Lambda', 'f', 'linkKind'))).toBe('character');
     expect(page.input('Demiurge Lambda', 'f', 'linkValue').value).toBe('demiurge-lambda');
     expect(page.input('Demiurge Lambda', 'f', 'image').value).toBe('');
-    // Les cinq autres langues, dans l'ordre de l'écran, sous deux replis.
-    expect(page.all('.j-more [data-t]', li).map((n) => n.dataset.t)).toEqual([
+    // Les cinq autres langues, dans l'ordre de l'écran, chacune dans son bloc caché d'office.
+    expect(page.all('#j-sheet .tr [data-t]').map((n) => n.dataset.t)).toEqual([
       'fr',
       'es',
       'jp',
       'kr',
       'zh',
     ]);
-    expect(
-      page
-        .all('.j-more', li)
-        .map((d) => [d.hasAttribute('open'), page.texts(d, '[data-tally]')[0]]),
-    ).toEqual([
-      [true, '1 / 5'],
-      [true, '1 / 5'],
-    ]);
+    expect(page.tallies()).toEqual(['1 / 5', '1 / 5']);
 
-    // Une entrée sans traduction : deux puces, une par ligne, les replis fermés.
-    await page.toggle('Universal Tower');
-    expect(page.input('Universal Tower', 'c', 'en').value).toBe(
+    // Une autre entrée la remplace.
+    await page.open('Universal Tower');
+    expect(page.val(page.input('Universal Tower', 'c', 'en'))).toBe(
       'Added the **Universal Tower** guide.\nSecond bullet.',
     );
-    expect(
-      page
-        .all('.j-more', page.item('Universal Tower'))
-        .map((d) => [d.hasAttribute('open'), page.texts(d, '[data-tally]')[0]]),
-    ).toEqual([
-      [false, '0 / 5'],
-      [false, '0 / 5'],
-    ]);
-    expect(page.all('#j-list .j-sheet')).toHaveLength(2);
-
-    // Un second clic replie.
-    await page.toggle('Demiurge Lambda');
-    expect(page.all('#j-list .j-sheet')).toHaveLength(1);
-    expect(page.item('Demiurge Lambda').classList.contains('open')).toBe(false);
-    expect(page.el('j-count').textContent).toBe('aucune modification');
+    expect(page.tallies()).toEqual(['0 / 5', '0 / 5']);
+    expect(page.all('#j-list [aria-current]')).toHaveLength(1);
+    expect(page.el('j-count').textContent).toBe('');
   });
 
   it('la saisie : le textarea devient des puces, la ligne et le compte suivent, le champ garde le curseur', async () => {
     const page = await journal();
-    await page.toggle('Universal Tower');
+    await page.open('Universal Tower');
     const bullets = page.input('Universal Tower', 'c', 'en');
     page.type(bullets, ' First.  \n\n   \nSecond **bold**.\nThird. ');
     expect(page.input('Universal Tower', 'c', 'en')).toBe(bullets);
-    expect(page.lines()[1][5]).toBe('●');
+    expect(page.lines()[1][4]).toBe('●');
     expect(page.el('j-count').textContent).toBe('1 entrée modifiée');
     expect(page.el('j-save').disabled).toBe(false);
 
@@ -651,18 +599,16 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     page.type(page.input('Tower, universal', 'f', 'date'), '2026-10-20');
     page.input('Tower, universal', 'f', 'draft').checked = true;
     page.fire(page.input('Tower, universal', 'f', 'draft'), 'change');
-    expect(page.lines()[1].slice(0, 5)).toEqual([
-      '2026-10-20',
+    expect(page.lines()[1].slice(0, 4)).toEqual([
+      '20/10/2026',
       'Guide',
       'Tower, universal',
-      'guide · /guides/skyward-tower/universal-tower',
       'brouillon',
     ]);
-    // Le lien : sans sorte, plus de champ de valeur ni de chip.
+    // Le lien : sans sorte, plus de champ de valeur.
     const kind = page.input('Tower, universal', 'f', 'linkKind');
     kind.value = '';
     page.fire(kind, 'change');
-    expect(page.lines()[1][3]).toBe('');
     expect(
       (page.item('Tower, universal').querySelector('[data-linkbox]') as HTMLElement).hidden,
     ).toBe(true);
@@ -693,16 +639,16 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     // L'entrée modifiée garde l'id du disque, en tête comme dans le fichier.
     const sent = page.calls[0].body as { list: Entry[] };
     expect(Object.keys(sent.list[0])[0]).toBe('id');
-    // L'état est relu : plus rien en attente, les fiches repliées.
+    // L'état est relu : plus rien en attente, l'entrée toujours ouverte.
     expect(page.served.reads).toBe(2);
-    expect(page.el('j-count').textContent).toBe('aucune modification');
-    expect(page.all('#j-list .j-sheet')).toEqual([]);
+    expect(page.el('j-count').textContent).toBe('');
+    page.item('Universal Tower');
   });
 
   it('« à retraduire » quand l’anglais a changé depuis le chargement ; « Traduire » force les cinq langues', async () => {
     const page = await journal();
-    await page.toggle('Demiurge Lambda');
-    const stale = () => page.texts(page.all('#j-list .j-item')[0], '[data-stale]')[0];
+    await page.open('Demiurge Lambda');
+    const stale = () => page.stale()[1];
     expect(stale()).toBe('');
     page.type(page.input('Demiurge Lambda', 'c', 'en'), 'Lambda added.\nWith her gear.');
     expect(stale()).toBe('à retraduire');
@@ -724,14 +670,16 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     // Les cinq langues sont posées, le français déjà là réécrit ; les puces suivent l'anglais.
     expect(page.input('Demiurge Lambda', 't', 'fr').value).toBe('fr: Demiurge Lambda');
     expect(page.input('Demiurge Lambda', 't', 'zh').value).toBe('zh: Demiurge Lambda');
-    expect(page.input('Demiurge Lambda', 'c', 'fr').value).toBe(
+    expect(page.val(page.input('Demiurge Lambda', 'c', 'fr'))).toBe(
       'fr: Lambda added.\nfr: With her gear.',
     );
-    expect(page.input('Demiurge Lambda', 'c', 'jp').value).toBe(
+    expect(page.val(page.input('Demiurge Lambda', 'c', 'jp'))).toBe(
       'jp: Lambda added.\njp: With her gear.',
     );
-    expect(page.texts(page.item('Demiurge Lambda'), '[data-tally]')).toEqual(['5 / 5', '5 / 5']);
+    expect(page.tallies()).toEqual(['5 / 5', '5 / 5']);
     expect(stale()).toBe('');
+    // À relire : une langue s'ouvre à côté, sa carte aussi.
+    expect(page.all('#j-sheet [data-pv]').map((n) => n.dataset.pv)).toEqual(['en', 'fr']);
     expect(page.el('j-count').textContent).toBe('1 entrée modifiée');
     expect(page.el('journal').dataset.state).toBe('ok');
 
@@ -740,12 +688,26 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     await page.settle();
     await page.settle();
     expect(page.calls).toHaveLength(2);
+
+    // Le titre seul, depuis son étiquette : les puces ne partent pas.
+    const one = () =>
+      page.all('#j-sheet [data-text="title"] [data-act="translate-one"]')[0] as HTMLButtonElement;
+    expect(one().hidden).toBe(true);
+    page.type(page.input('Demiurge Lambda', 't', 'en'), 'Lambda');
+    expect(page.stale()).toEqual(['à retraduire', '']);
+    expect(one().hidden).toBe(false);
+    one().click();
+    await page.settle();
+    await page.settle();
+    expect(page.calls[2].body).toEqual({ texts: ['Lambda'] });
+    expect(page.input('Lambda', 't', 'es').value).toBe('es: Lambda');
+    expect(page.stale()).toEqual(['', '']);
   });
 
   it('une puce que le disque sait en retard : l’entrée est « à retraduire » dès le chargement', async () => {
     const page = await journal({ late: [['Lambda added.', 'fr', 'Lambda ajouté.']] });
-    await page.toggle('Demiurge Lambda');
-    const stale = () => page.texts(page.item('Demiurge Lambda'), '[data-stale]')[0];
+    await page.open('Demiurge Lambda');
+    const stale = () => page.stale()[1];
     expect(stale()).toBe('à retraduire');
     (page.item('Demiurge Lambda').querySelector('[data-act="translate"]') as HTMLElement).click();
     await page.settle();
@@ -759,28 +721,28 @@ describe('Journal du site — la page, sur le vrai markup', () => {
         provider: 'deepl',
       }),
     });
-    await page.toggle('Demiurge Lambda');
+    await page.open('Demiurge Lambda');
     page.type(page.input('Demiurge Lambda', 'c', 'en'), 'Lambda added, twice.');
     (page.item('Demiurge Lambda').querySelector('[data-act="translate"]') as HTMLElement).click();
     expect(page.el('j-save').disabled).toBe(true);
     await page.settle();
     await page.settle();
     expect(page.el('j-save').disabled).toBe(false);
-    expect(page.texts(page.item('Demiurge Lambda'), '[data-stale]')[0]).toBe('à retraduire');
+    expect(page.stale()).toEqual(['à retraduire', 'à retraduire']);
     expect(page.el('log').textContent).toContain('« à retraduire » : es, jp, kr, zh');
   });
 
   it('une entrée supprimée se remet ; une entrée vidée ne part que sur confirmation', async () => {
     const page = await journal();
     const before = page.titles();
-    await page.toggle('Demiurge Lambda');
+    await page.open('Demiurge Lambda');
     (page.item('Demiurge Lambda').querySelector('[data-act="del"]') as HTMLElement).click();
     expect(page.titles()).not.toContain('Demiurge Lambda');
     page.all('[data-act="undo-remove"]')[0].click();
     expect(page.titles()).toEqual(before);
-    expect(page.el('j-count').textContent).toBe('aucune modification');
+    expect(page.el('j-count').textContent).toBe('');
 
-    await page.toggle('Universal Tower');
+    await page.open('Universal Tower');
     const li = page.item('Universal Tower');
     for (const f of page.all('[data-t], [data-c], [data-f="linkValue"], [data-f="image"]', li))
       page.type(f, '');
@@ -799,10 +761,10 @@ describe('Journal du site — la page, sur le vrai markup', () => {
         error: 'Pas de clé DEEPL_API_KEY ni ANTHROPIC_API_KEY dans .env.local',
       }),
     });
-    await page.toggle('Universal Tower');
+    await page.open('Universal Tower');
     page.type(page.input('Universal Tower', 't', 'en'), 'Universal Tower 2');
     const li = () => page.item('Universal Tower 2');
-    expect(page.texts(li(), '[data-stale]')[0]).toBe('');
+    expect(page.stale()).toEqual(['', '']);
 
     (li().querySelector('[data-act="translate"]') as HTMLElement).click();
     await page.settle();
@@ -820,7 +782,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
 
   it('l’aperçu : une requête à l’ouverture, puis UNE, 400 ms après la dernière frappe ; la langue relance', async () => {
     const page = await journal();
-    await page.toggle('Universal Tower');
+    await page.open('Universal Tower');
     expect(page.previews).toEqual([{ entry: TOWER, lang: 'en' }]);
     const pv = () => page.item('Universal Tower').querySelector('[data-pv]') as HTMLElement;
     // La carte du site : le badge, la date, le titre, le gras, le lien et où il mène.
@@ -854,58 +816,45 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     await vi.advanceTimersByTimeAsync(400);
     expect(page.previews).toHaveLength(2);
 
-    // Une autre fiche dépliée, puis la langue : une requête par entrée ouverte.
-    await page.toggle('Demiurge Lambda');
+    // Une autre entrée, puis une langue ouverte à côté : sa carte à elle.
+    await page.open('Demiurge Lambda');
     expect(page.previews).toHaveLength(3);
     const lambda = page.item('Demiurge Lambda').querySelector('[data-pv]') as HTMLElement;
     // Le portrait est sous la base des images quand le serveur rend un chemin.
     expect(lambda.querySelector('.j-thumb img')?.getAttribute('src')).toBe(
       'https://img.test/images/characters/faceicon/FI_9.png',
     );
-    page.all('#j-pv-lang button')[1].click();
+    page.all('#j-sheet [data-show-lang="on"]')[0].click();
     await page.settle();
     expect(page.previews.slice(3).map((p) => [p.entry.title.en, p.lang])).toEqual([
       ['Demiurge Lambda', 'fr'],
-      ['Universal Tower', 'fr'],
     ]);
-    expect(page.all('#j-pv-lang button').map((b) => b.getAttribute('aria-pressed'))).toEqual([
-      'false',
-      'true',
-      'false',
-      'false',
-      'false',
-      'false',
+    expect(page.texts(page.item('Demiurge Lambda'), '.j-card-title')).toEqual([
+      'Demiurge Lambda',
+      'Démiurge Lambda',
     ]);
-    expect(
-      page.texts(
-        page.item('Demiurge Lambda').querySelector('[data-pv]') as HTMLElement,
-        '.j-card-title',
-      ),
-    ).toEqual(['Démiurge Lambda']);
     // Rien de tout cela n'est un changement.
     expect(page.calls).toEqual([]);
   });
 
-  it('un gabarit sans champ pose une entrée en tête, dépliée, à la date du jour — vide, elle ne compte pas', async () => {
+  it('un gabarit sans champ pose une entrée en tête, ouverte, à la date du jour — vide, elle ne compte pas', async () => {
     const page = await journal();
     page.template('Page / outil').click();
     await page.settle();
     await page.settle();
     expect(page.fills).toEqual(['template=feature']);
-    expect(page.lines()[0]).toEqual(['2026-10-08', 'Page / outil', 'sans titre', '', '', '']);
+    expect(page.lines()[0]).toEqual(['08/10/2026', 'Page / outil', 'sans titre', '', '']);
     expect(page.lines()).toHaveLength(4);
-    const li = page.all('#j-list .j-item')[0];
-    expect(li.classList.contains('open')).toBe(true);
+    const li = page.item('sans titre');
     expect(page.picked(li.querySelector('[data-f="type"]') as HTMLElement)).toBe('feature');
     // La sorte de lien est préremplie, sa valeur reste à saisir.
     expect(page.picked(li.querySelector('[data-f="linkKind"]') as HTMLElement)).toBe('page');
     expect((li.querySelector('[data-linkbox]') as HTMLElement).hidden).toBe(false);
     expect(page.previews).toHaveLength(1);
-    expect(page.el('j-count').textContent).toBe('aucune modification');
+    expect(page.el('j-count').textContent).toBe('');
     expect(page.el('j-save').disabled).toBe(true);
-    // « Annuler » la retire.
-    expect(page.el('j-reset').disabled).toBe(false);
-    page.el('j-reset').click();
+    // Laissée vide, elle s'en va avec le choix d'une autre.
+    await page.open('Universal Tower');
     expect(page.lines()).toHaveLength(3);
 
     // Elle reste à l'écran sous un filtre qui ne la contient pas.
@@ -918,10 +867,11 @@ describe('Journal du site — la page, sur le vrai markup', () => {
 
   it('le gabarit « Mise à jour » : son formulaire prérempli, puis l’entrée remplie par le serveur', async () => {
     const page = await journal();
-    expect(page.el('j-form').hidden).toBe(true);
+    expect(page.el('j-form-box').hidden).toBe(true);
     page.template('Mise à jour').click();
-    expect(page.el('j-form').hidden).toBe(false);
-    expect(page.template('Mise à jour').getAttribute('aria-pressed')).toBe('true');
+    expect(page.el('j-form-box').hidden).toBe(false);
+    expect(page.el('j-form-t').textContent).toBe('Nouvelle entrée : Mise à jour');
+    expect(page.el('j-sheet').hidden).toBe(true);
     expect(
       page.all('#j-form [data-v]').map((f) => [f.dataset.v, (f as HTMLInputElement).value]),
     ).toEqual([
@@ -941,26 +891,23 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     expect(page.fills).toEqual([
       'template=update&guide=Annihilator&mode=Joint Challenge&month=October 2026&slug=',
     ]);
-    expect(page.lines()[0]).toEqual([
-      '2026-10-08',
-      'Mise à jour',
-      'Annihilator',
-      'guide · /guides/joint-challenge/{slug}',
-      '',
-      '●',
-    ]);
-    expect(page.input('Annihilator', 'c', 'en').value).toBe(
+    expect(page.lines()[0]).toEqual(['08/10/2026', 'Mise à jour', 'Annihilator', '', '●']);
+    expect(page.input('Annihilator', 'f', 'linkValue').value).toBe(
+      '/guides/joint-challenge/{slug}',
+    );
+    expect(page.val(page.input('Annihilator', 'c', 'en'))).toBe(
       'Annihilator Joint Challenge Guide updated for October 2026 version.',
     );
     expect(page.el('j-count').textContent).toBe('1 entrée modifiée');
     // Le formulaire s'est refermé.
-    expect(page.el('j-form').hidden).toBe(true);
-    expect(page.template('Mise à jour').getAttribute('aria-pressed')).toBe('false');
+    expect(page.el('j-form-box').hidden).toBe(true);
+    expect(page.el('j-sheet').hidden).toBe(false);
 
-    // Un second clic sur le gabarit referme son formulaire sans rien poser.
+    // « Annuler » referme le formulaire sans rien poser ; l'entrée ouverte revient.
     page.template('Mise à jour').click();
-    page.template('Mise à jour').click();
-    expect(page.el('j-form').hidden).toBe(true);
+    page.all('#j-form [data-act="cancel"]')[0].click();
+    expect(page.el('j-form-box').hidden).toBe(true);
+    page.item('Annihilator');
     expect(page.fills).toHaveLength(1);
   });
 
@@ -1142,23 +1089,16 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     await page.settle();
 
     expect(page.fills).toEqual(['template=character&character=5']);
-    expect(page.lines()[0]).toEqual([
-      '2026-10-08',
-      'Perso',
-      'Summer Anna',
-      'character · summer-anna',
-      '',
-      '●',
-    ]);
+    expect(page.lines()[0]).toEqual(['08/10/2026', 'Perso', 'Summer Anna', '', '●']);
     expect(page.input('Summer Anna', 't', 'fr').value).toBe('Anna estivale');
     expect(page.input('Summer Anna', 't', 'zh').value).toBe('夏日安娜');
-    expect(page.input('Summer Anna', 'c', 'en').value).toBe(
+    expect(page.val(page.input('Summer Anna', 'c', 'en'))).toBe(
       'Summer Anna has been added to the database with full skills and stats.',
     );
     // Les six titres sont là, les puces des autres langues restent à traduire.
-    expect(page.texts(page.item('Summer Anna'), '[data-tally]')).toEqual(['5 / 5', '0 / 5']);
-    expect(page.texts(page.item('Summer Anna'), '[data-stale]')[0]).toBe('');
-    expect(page.el('j-form').hidden).toBe(true);
+    expect(page.tallies()).toEqual(['5 / 5', '0 / 5']);
+    expect(page.stale()).toEqual(['', '']);
+    expect(page.el('j-form-box').hidden).toBe(true);
 
     await page.save();
     const sent = page.calls[0].body as { list: Entry[]; changed: string[] };
@@ -1188,14 +1128,14 @@ describe('Journal du site — la page, sur le vrai markup', () => {
 
   it('le lien d’un perso se cherche dans le roster ; les autres se tapent', async () => {
     const page = await journal();
-    await page.toggle('Outerpedia in French');
+    await page.open('Outerpedia in French');
     const kind = page.input('Outerpedia in French', 'f', 'linkKind');
     const box = page.item('Outerpedia in French').querySelector('[data-linkbox]') as HTMLElement;
     expect(box.hidden).toBe(true);
     kind.value = 'character';
     page.fire(kind, 'change');
     expect(box.hidden).toBe(false);
-    expect(page.texts(box, '[data-link-label]')).toEqual(['Slug du perso']);
+    expect(page.texts(box, '[data-link-label]')).toEqual(['Héros']);
 
     const value = page.input('Outerpedia in French', 'f', 'linkValue');
     page.type(value, 'dan');
@@ -1203,15 +1143,15 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     (box.querySelector('.results div') as HTMLElement).click();
     expect(value.value).toBe('dana');
     expect((box.querySelector('.results') as HTMLElement).hidden).toBe(true);
-    expect(page.lines()[2][3]).toBe('character · dana');
+    expect(page.lines()[2][4]).toBe('●');
 
     // Un chemin : aucune suggestion.
     kind.value = 'page';
     page.fire(kind, 'change');
-    expect(page.texts(box, '[data-link-label]')).toEqual(['Chemin']);
+    expect(page.texts(box, '[data-link-label]')).toEqual(['Adresse']);
     page.type(value, '/dana');
     expect((box.querySelector('.results') as HTMLElement).hidden).toBe(true);
-    expect(page.lines()[2][3]).toBe('page · /dana');
+    expect(value.value).toBe('/dana');
   });
 
   it('« Enregistrer » refusé : rien n’est relu, l’entrée fautive est marquée par son rang ; la saisie lève le refus', async () => {
@@ -1223,23 +1163,20 @@ describe('Journal du site — la page, sur le vrai markup', () => {
         written: false,
       }),
     });
-    await page.toggle('Outerpedia in French');
+    await page.open('Outerpedia in French');
     page.type(page.input('Outerpedia in French', 't', 'en'), '  ');
     await page.save();
 
     expect(page.served.reads).toBe(1);
-    expect(page.lines()[2]).toEqual(['2026-09-23', 'News', 'sans titre', '', 'refusée', '●']);
-    expect(page.all('#j-list .j-item')[2].classList.contains('ko')).toBe(true);
+    expect(page.lines()[2]).toEqual(['23/09/2026', 'News', 'sans titre', 'refusée', '●']);
+    expect(page.texts(page.item('sans titre'), '[data-issue]')).toEqual([
+      'Entrée 3 : titre EN requis.',
+    ]);
     expect(page.all('#j-list .badge.ko')[0].title).toBe('Entrée 3 : titre EN requis.');
     expect(page.el('j-count').textContent).toBe('1 entrée modifiée' + '1 refus');
     // La fiche est restée ouverte, la saisie est gardée.
-    expect(page.all('#j-list .j-sheet')).toHaveLength(1);
-
-    page.type(
-      page.all('#j-list .j-item')[2].querySelector('[data-t="en"]') as HTMLElement,
-      'Fixed',
-    );
-    expect(page.lines()[2].slice(2)).toEqual(['Fixed', '', '', '●']);
+    page.type(page.input('sans titre', 't', 'en'), 'Fixed');
+    expect(page.lines()[2].slice(2)).toEqual(['Fixed', '', '●']);
     expect(page.el('j-count').textContent).toBe('1 entrée modifiée');
   });
 
@@ -1247,7 +1184,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     const page = await journal({
       saved: () => ({ ok: false, log: ['REFUSÉ'], issues: [], written: false, stale: true }),
     });
-    await page.toggle('Universal Tower');
+    await page.open('Universal Tower');
     page.type(page.input('Universal Tower', 't', 'en'), 'Renamed');
     await page.save();
     expect(page.served.reads).toBe(1);
@@ -1259,7 +1196,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     await page.settle();
     await page.settle();
     expect(page.titles()).toEqual(['Demiurge Lambda', 'Outerpedia in French']);
-    expect(page.el('j-count').textContent).toBe('aucune modification');
+    expect(page.el('j-count').textContent).toBe('');
     expect(page.all('.stale-note')).toEqual([]);
   });
 
@@ -1276,10 +1213,9 @@ describe('Journal du site — la page, sur le vrai markup', () => {
 
   it('« Supprimer » retire l’entrée, et son titre part avec le commit', async () => {
     const page = await journal();
-    await page.toggle('Universal Tower');
+    await page.open('Universal Tower');
     (page.item('Universal Tower').querySelector('[data-act="del"]') as HTMLElement).click();
     expect(page.titles()).toEqual(['Demiurge Lambda', 'Outerpedia in French']);
-    expect(page.el('j-summary').textContent).toBe('2 entrées');
     expect(page.el('j-count').textContent).toBe('1 entrée modifiée');
 
     page.served.state = disk({ entries: [LAMBDA, NEWS] });
@@ -1290,16 +1226,15 @@ describe('Journal du site — la page, sur le vrai markup', () => {
         body: { list: [LAMBDA, NEWS], was: disk().entries, changed: ['Universal Tower'] },
       },
     ]);
-    expect(page.el('j-summary').textContent).toBe('2 entrées');
-    expect(page.el('j-count').textContent).toBe('aucune modification');
+    expect(page.el('j-count').textContent).toBe('');
   });
 
   it('« Annuler » rend le disque ; quitter l’onglet avec des changements demande confirmation', async () => {
     const page = await journal();
     expect(page.confirm).not.toHaveBeenCalled();
-    await page.toggle('Universal Tower');
+    await page.open('Universal Tower');
     page.type(page.input('Universal Tower', 't', 'en'), 'Renamed');
-    await page.toggle('Demiurge Lambda');
+    await page.open('Demiurge Lambda');
     (page.item('Demiurge Lambda').querySelector('[data-act="del"]') as HTMLElement).click();
     expect(page.el('j-count').textContent).toBe('2 entrées modifiées');
 
@@ -1317,8 +1252,7 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     page.el('j-reset').click();
     page.confirm.mockClear();
     expect(page.titles()).toEqual(['Demiurge Lambda', 'Universal Tower', 'Outerpedia in French']);
-    expect(page.all('#j-list .j-sheet')).toEqual([]);
-    expect(page.el('j-count').textContent).toBe('aucune modification');
+    expect(page.el('j-count').textContent).toBe('');
     expect(page.el('j-reset').disabled).toBe(true);
     page.all('#tabs [data-tab="coupons"]')[0].click();
     expect(page.confirm).not.toHaveBeenCalled();
@@ -1326,22 +1260,17 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     expect(page.calls).toEqual([]);
   });
 
-  it('`#changelog/<n>` ouvre l’onglet sur la fiche de la n-ième entrée, à partir de 0', async () => {
+  it('`#changelog/<n>` ouvre l’écran sur la n-ième entrée, à partir de 0', async () => {
     const page = await journal({ hash: 'changelog/1' });
     expect(page.el('tab-changelog').hidden).toBe(false);
-    expect(page.all('#j-list .j-item.open').map((li) => page.texts(li, '.j-title')[0])).toEqual([
-      'Universal Tower',
-    ]);
+    page.item('Universal Tower');
     expect(page.previews).toEqual([{ entry: TOWER, lang: 'en' }]);
 
-    // Au-delà de la première page : la liste s'étend jusqu'à elle. Hors liste : rien d'ouvert.
     const far = await journal({ hash: 'changelog/59', state: { entries: many(95) } });
-    expect(far.titles()).toHaveLength(60);
-    expect(far.all('#j-list .j-item.open').map((li) => far.texts(li, '.j-title')[0])).toEqual([
-      'Update 60',
-    ]);
+    far.item('Update 60');
+    // Hors liste : rien d'ouvert.
     const none = await journal({ hash: 'changelog/7' });
-    expect(none.all('#j-list .j-item.open')).toEqual([]);
+    expect(none.all('#j-list [aria-current]')).toEqual([]);
     expect(none.titles()).toHaveLength(3);
   });
 
