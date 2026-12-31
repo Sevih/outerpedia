@@ -344,6 +344,32 @@ describe('boss-targets.json — gardes du Chaos Rift', () => {
     expect(lostOf('guild_raid_02_passive_1_4')).toHaveLength(1);
   });
 
+  it('deux passifs dont le jeu ne garde qu’un : une ligne sous la même case, deux sinon', () => {
+    const idsOf = (conditions: [string | undefined, number?][]) => {
+      const entries = conditions.map(([condition, conditionValue], i) => ({
+        buffId: `b${i + 1}`,
+        side: 'defender',
+        condition,
+        conditionValue,
+        buff: { type: 'BT_STAT', stat: 'ST_DEF', applyingType: 'OAT_RATE', value: 500 },
+      })) as unknown as Parameters<typeof projectPassives>[0];
+      const row = (priorityLevel: number) => [
+        { level: 1, type: 'BT_STAT', stat: 'ST_DEF', priorityGroup: 9, priorityLevel },
+      ];
+      const buffs = { buffs: { b1: row(1), b2: row(2) } } as unknown as Parameters<
+        typeof projectPassives
+      >[3];
+      return projectPassives(entries, (id) => id, undefined, buffs).passives.map((p) => p.id);
+    };
+    expect(idsOf([[undefined], [undefined]])).toEqual(['b2']);
+    expect(
+      idsOf([
+        ['TARGET_HAS_BUFF', 9996],
+        ['TARGET_HAS_BUFF', 9997],
+      ]),
+    ).toEqual(['b1', 'b2']);
+  });
+
   it('« a un buff » ou « a un débuff » selon la catégorie visée', () => {
     const labelOf = (conditionValue: number): string | undefined => {
       const entry = {

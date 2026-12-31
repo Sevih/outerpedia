@@ -94,6 +94,7 @@ import {
   CLASS_ENUM,
   conditionForAttacker,
   geasEntries,
+  replacedPassives,
   staticBossPassives,
   teamClassOf,
   type BossPassiveEntry,
@@ -108,7 +109,7 @@ import {
   ranksOfMonster,
   type SpawnContext,
 } from '../../src/lib/monster-stats';
-import { damageBuffRows, type DamageBuffLevel } from '../damage/buffs';
+import { damageBuffRows, type DamageBuffLevel, type DamageBuffsData } from '../damage/buffs';
 import { buildDamageTargets } from '../damage/targets';
 import { buildMonsters } from '../extractor/specs/monster';
 import { buildEffectGlossary } from '../lib/effects';
@@ -458,6 +459,9 @@ export function projectPassives(
   effectName: (id: string) => string,
   /** `StackCount` d'un buff : plafond de `BT_DMG_KILL_COUNT_STACK`. */
   stackCap: (id: string) => number | undefined = () => undefined,
+  /** Tables des buffs : de deux passifs sous la même case dont le jeu ne garde
+   *  qu'un, un seul est écrit (`replacedPassives`). */
+  buffs: Pick<DamageBuffsData, 'buffs'> = { buffs: {} },
 ): { passives: BossTargetPassive[]; lost: string[]; uncounted: BossTargetUncounted[] } {
   // Renfort des stats visibles du boss (§ 14.1), comme le moteur : Ksai double
   // la réduction de son enrage.
@@ -465,6 +469,8 @@ export function projectPassives(
   const passives: BossTargetPassive[] = [];
   const lost: string[] = [];
   const uncounted: BossTargetUncounted[] = [];
+  /** Passifs écrits, par case (condition d'application) : actifs ensemble. */
+  const byGate = new Map<string, { entry: BossPassiveEntry; passive: BossTargetPassive }[]>();
   for (const raw of entries) {
     const e =
       raw.side === 'defender' ? { ...raw, buff: applyStatEnhance([raw.buff], holder)[0] } : raw;
@@ -489,14 +495,26 @@ export function projectPassives(
       continue;
     }
     const stacks = e.buff.type === 'BT_DMG_KILL_COUNT_STACK' ? stackCap(e.buffId) : e.maxStacks;
-    passives.push({
+    const passive: BossTargetPassive = {
       id: e.buffId,
       ...effect,
       ...gate,
       ...(stacks !== undefined ? { stacks } : {}),
-    });
+    };
+    passives.push(passive);
+    const key = JSON.stringify(gate);
+    byGate.set(key, [...(byGate.get(key) ?? []), { entry: e, passive }]);
   }
-  return { passives, lost, uncounted };
+  const replaced = new Set(
+    [...byGate.values()].flatMap((group) => {
+      const out = replacedPassives(
+        group.map((g) => g.entry),
+        buffs,
+      );
+      return group.filter((g) => out.has(g.entry)).map((g) => g.passive);
+    }),
+  );
+  return { passives: passives.filter((p) => !replaced.has(p)), lost, uncounted };
 }
 
 /** Héros que vise un renfort de buffs de stats ; `undefined` = condition imprévue. */
@@ -678,7 +696,7 @@ export function buildBossTargets(
   ]);
   const buffs = { ...damageBuffRows(refs), trust: [] };
   const project = (entries: BossPassiveEntry[]): ReturnType<typeof projectPassives> =>
-    projectPassives(entries, effectName, (id) => buffs.buffs[id]?.[0]?.stackCount);
+    projectPassives(entries, effectName, (id) => buffs.buffs[id]?.[0]?.stackCount, buffs);
   /** Buffs permanents du kit et des options de rang (`buffs` du fichier). */
   const kitBuffs = (id: string, options: string[] = []): number =>
     permanentBuffs(

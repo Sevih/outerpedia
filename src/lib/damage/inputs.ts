@@ -77,6 +77,7 @@ import {
   addedBossPassives,
   COMMON_BREAK_BUFFS,
   evaluateBossPassives,
+  replacedPassives,
   type GeasBuffs,
   type BossAddedBuffs,
   type BossPassiveContext,
@@ -250,6 +251,10 @@ export interface DataBuffLevel {
   /** `IsTypeOverlap` — coexiste avec un buff du même type et d'un autre
    *  `BuffID` ; sinon il le remplace (`heldRankOptions`, singularity.ts). */
   isTypeOverlap?: boolean;
+  /** `PriorityGroup` / `PriorityLevel` — un seul buff du groupe par porteur, le
+   *  niveau le plus haut (`replacedPassives`, passives.ts). */
+  priorityGroup?: number;
+  priorityLevel?: number;
   /** `BuffRemoveType` (`ON_SKILL_FINISH`, `ON_TURN_END`…). */
   removeType?: string;
   /** Compté par le jeu comme buff ou débuff, mais sans icône en combat. */
@@ -1492,6 +1497,7 @@ export function buildDamageReport(
         (e) =>
           e.side === side &&
           e.active &&
+          e.replacedBy === undefined &&
           !e.callers &&
           !(side === 'defender' && e.buff.type === 'BT_STAT'),
       )
@@ -1856,7 +1862,8 @@ export function buildDamageReport(
     const ticked = new Set(
       (side === 'attacker' ? atkFx : tgtFx).buffs.map((b) => b.tooltipId).filter(Boolean),
     );
-    return [...gatedInfos(), bossPassives].flatMap((i) =>
+    const bossEntries = (bossPassives?.entries ?? []).filter((e) => e.replacedBy === undefined);
+    return [...gatedInfos(), { entries: bossEntries }].flatMap((i) =>
       (i?.entries ?? [])
         .filter((e) => e.side === side && e.active && e.callers?.includes(skillType))
         .filter((e) => e.buff.type !== 'BT_STAT' || !ticked.has(e.buff.tooltipId))
@@ -1943,6 +1950,21 @@ export function buildDamageReport(
     ...allyBuffs('attacker'),
     ...declaredDynamicBuffs,
   ];
+  // Deux passifs du boss actifs ensemble dont le jeu ne garde qu'un (les deux
+  // enrages d'Amadeus) : l'autre reste affiché et déclaré, contribution 0.
+  const markReplaced = (): void => {
+    const entries = bossPassives?.entries ?? [];
+    const replaced = replacedPassives(
+      entries.filter((e) => e.active),
+      data.buffs,
+    );
+    for (const e of entries) {
+      const by = replaced.get(e);
+      if (by) e.replacedBy = by.buffId;
+      else delete e.replacedBy;
+    }
+  };
+  markReplaced();
   let attackerBuffs = buildAttackerBuffs();
 
   // Supériorité élémentaire FORCÉE (`BT_DMG_ELEMENT_SUPERIORITY` sur
@@ -1963,7 +1985,7 @@ export function buildDamageReport(
   const forcedFlips = (): ForcedFlip[] => {
     const out: ForcedFlip[] = [];
     for (const e of bossPassives?.entries ?? []) {
-      if (!isForcedSensitiveCondition(e.condition)) continue;
+      if (!isForcedSensitiveCondition(e.condition) || e.replacedBy !== undefined) continue;
       const active = bossPassiveActive(e, { ...bossCtx, forcedSuperiority: true });
       if (active !== e.active) out.push({ entry: e, side: e.side, buff: e.buff, active, boss: e });
     }
@@ -1989,6 +2011,7 @@ export function buildDamageReport(
   const forcedGlobal = attackerBuffs.some(isForcedSuperiority);
   if (forcedGlobal) {
     for (const f of forcedFlips()) f.entry.active = f.active;
+    markReplaced();
     attackerBuffs = buildAttackerBuffs();
   }
   const defenderBuffs = [
@@ -2012,7 +2035,14 @@ export function buildDamageReport(
   const defenderStatBuffs = [
     ...tgtFx.buffs.filter((b) => b.type === 'BT_STAT'),
     ...(bossPassives?.entries ?? [])
-      .filter((e) => e.side === 'defender' && e.active && !e.callers && e.buff.type === 'BT_STAT')
+      .filter(
+        (e) =>
+          e.side === 'defender' &&
+          e.active &&
+          e.replacedBy === undefined &&
+          !e.callers &&
+          e.buff.type === 'BT_STAT',
+      )
       .map((e) => e.buff),
     ...gatedInfos().flatMap((i) =>
       (i?.entries ?? [])

@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest';
 import charactersData from '../../../data/generated/damage/characters.json';
 import growthData from '../../../data/generated/damage/growth.json';
 import buffsData from '../../../data/generated/damage/buffs.json';
+import equipmentData from '../../../data/generated/damage/equipment.json';
 import targetsData from '../../../data/generated/damage/targets.json';
 import {
   buildDamageReport,
@@ -29,8 +30,11 @@ import {
   staticBossPassives,
   statPremiumCovered,
   type ElementConditionContext,
+  replacedPassives,
 } from './passives';
 import { getMonster } from '@/lib/data/monsters';
+import { resolvePresetTarget } from './preset-target';
+import { buildInputsFromZ, type CalculatorUrlState } from './scenario';
 import { Element } from './types';
 
 const data = {
@@ -515,5 +519,179 @@ describe('passives — avantage forcé dans le moteur (même drapeau que le taux
     const one = r.bossPassives!.entries.find((e) => e.buffId === '1')!;
     expect(one.active).toBe(true);
     expect(one.bySkill).toBeUndefined();
+  });
+});
+
+describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
+  const run = (z: Partial<CalculatorUrlState>, hero = '2000008') => {
+    const { attacker: a, target: t } = buildInputsFromZ(
+      {
+        a: hero,
+        si: 0,
+        v: {
+          atk: '5000',
+          def: '2000',
+          hp: '20000',
+          speed: '200',
+          critical_rate: '100',
+          critical_dmg: '250',
+          pierce_power_rate: '20',
+          damage_boost: '20',
+        },
+        ...z,
+      },
+      { resolvePreset: resolvePresetTarget },
+    );
+    // Avec la table d'équipement : l'EE de Rhona compte, comme sur le site.
+    const equipment = equipmentData as unknown as DamageData['equipment'];
+    const r = buildDamageReport(a!, t!, { ...data, equipment });
+    return {
+      def: r.targetStats.def,
+      dmgRed: r.targetStats.dmgRed,
+      critRate: r.combatStats.critical_rate,
+      damage: r.slots
+        .filter((l) => /^S[123]$/.test(l.slot) && l.burst === undefined)
+        .map((l) => l.report.states[0].branches[0].totalDamage),
+      replaced: (r.bossPassives?.entries ?? [])
+        .filter((e) => e.replacedBy !== undefined)
+        .map((e) => [e.buffId, e.replacedBy]),
+      active: (r.bossPassives?.entries ?? []).filter((e) => e.active).map((e) => e.buffId),
+    };
+  };
+
+  // Rhona 2000008, coups normaux. Les deux skills d'enrage posent chacun leur
+  // −40 % de dégâts reçus : un seul tient. Aux stages 11 à 13, 4076009_4_5
+  // double la valeur, une fois.
+  it.each([
+    [10, '50205010:407600959', 500, [6226, 6957, 11159]],
+    [11, '50205011:407600960', 910, [4626, 5391, 8861]],
+    [12, '50205012:407600961', 920, [3746, 4496, 7558]],
+    [13, '50205013:407600962', 930, [3544, 4260, 7257]],
+  ])('Amadeus stage %i enragé : une seule réduction', (_, ti, dmgRed, damage) => {
+    const r = run({ ti, en: 1 });
+    expect(r.replaced).toHaveLength(1);
+    expect(r.dmgRed).toBe(dmgRed);
+    expect(r.damage).toEqual(damage);
+  });
+
+  it.each([
+    ['Rift 76000102', '76000102:724044001', 5346],
+    ['A Knight’s Pride 410205', '410205:84044001', 5092],
+  ])('%s : les deux DEF +50 %% du même groupe, niveau 2 gardé', (_, ti, def) => {
+    const [low, high] = ['very_hard_ep1_2_4_3', 'very_hard_ep1_2_4_4'];
+    const both = run({ ti, cs: [low, high] });
+    expect(both.def).toBe(def);
+    expect(both.replaced).toEqual([[low, high]]);
+    // Les deux cases restent cochées : l'une ne décoche pas l'autre.
+    expect(both.active).toEqual(expect.arrayContaining([low, high]));
+    for (const one of [low, high]) {
+      const alone = run({ ti, cs: [one] });
+      expect(alone.replaced).toEqual([]);
+      expect(alone.damage).toEqual(both.damage);
+    }
+  });
+
+  it.each([
+    ['Tower of Darkness 100F', '40242100:5050150', 6396],
+    ['Universal Tower 99F', '40252099:62101070', 3808],
+  ])('%s : deux DEF +50 %% sans groupe, une seule tient', (_, ti, def) => {
+    expect(run({ ti, cs: ['tower_element_52797', 'tower_element_52753'] }).def).toBe(def);
+  });
+
+  it('Skyward Tower: Very Hard 5F : la réduction de la tour et celle de l’enrage', () => {
+    const cs = ['tower_very_hard_common_dmg_reduce_single'];
+    const ti = '40103005:40103017';
+    expect(run({ ti, cs, en: 1 }).dmgRed).toBe(534);
+    expect(run({ ti, cs }).dmgRed).toBe(534);
+    expect(run({ ti, en: 1 }).dmgRed).toBe(534);
+  });
+
+  // Un malus par élément de héros, tous du même groupe : jamais ensemble.
+  it('Amadeus stage 12 : chaque élément garde son malus de critique', () => {
+    const ti = '50205012:407600961';
+    for (const [hero, own] of [
+      [EARTH, '4076009_4_4_10'],
+      [WATER, '4076009_4_4_11'],
+      [FIRE, '4076009_4_4_12'],
+    ]) {
+      const r = run({ ti }, hero);
+      expect(r.active).toContain(own);
+      expect(r.replaced).toEqual([]);
+      expect(r.critRate).toBe(500);
+    }
+  });
+
+  describe('règle de remplacement', () => {
+    const row = (more: Partial<DamageData['buffs']['buffs'][string][number]>) => [
+      { level: 1, type: 'BT_STAT', stat: 'ST_DEF', buffDebuffType: 'BUFF', value: 1, ...more },
+    ];
+    const kept = (
+      a: Parameters<typeof row>[0],
+      b: Parameters<typeof row>[0],
+      sides: ['attacker' | 'defender', 'attacker' | 'defender'] = ['defender', 'defender'],
+    ) => {
+      const entries = ['a', 'b'].map((buffId, i) => ({ buffId, side: sides[i] }));
+      const out = replacedPassives(entries, { buffs: { a: row(a), b: row(b) } });
+      return entries.filter((e) => !out.has(e)).map((e) => e.buffId);
+    };
+    it.each([
+      [
+        'même groupe : le niveau le plus haut',
+        { priorityGroup: 1, priorityLevel: 2 },
+        { priorityGroup: 1, priorityLevel: 1 },
+        ['a'],
+      ],
+      [
+        'même groupe, même niveau : le premier',
+        { priorityGroup: 1, priorityLevel: 1 },
+        { priorityGroup: 1, priorityLevel: 1 },
+        ['a'],
+      ],
+      [
+        'le groupe prime sur le type',
+        { priorityGroup: 1, priorityLevel: 1, stat: 'ST_ATK' },
+        { priorityGroup: 1, priorityLevel: 2 },
+        ['b'],
+      ],
+      ['deux groupes : les deux', { priorityGroup: 1 }, { priorityGroup: 2 }, ['a', 'b']],
+      ['un groupe et sans groupe, ordre inconnu : les deux', { priorityGroup: 1 }, {}, ['a', 'b']],
+      ['sans groupe : le dernier', { turnDuration: 3 }, { turnDuration: 3 }, ['b']],
+      ['sans groupe : le plus long', { turnDuration: 6 }, { turnDuration: 4 }, ['a']],
+      ['un permanent n’est jamais remplacé', { turnDuration: -1 }, { turnDuration: 9 }, ['a']],
+      ['IsTypeOverlap d’un seul côté : les deux', { isTypeOverlap: true }, {}, ['a', 'b']],
+      ['autre stat : les deux', { stat: 'ST_ATK' }, {}, ['a', 'b']],
+      ['un buff et un débuff : les deux', { buffDebuffType: 'DEBUFF' }, {}, ['a', 'b']],
+      [
+        'un premium ne remplace rien',
+        { type: 'BT_STAT_PREMIUM' },
+        { type: 'BT_STAT_PREMIUM' },
+        ['a', 'b'],
+      ],
+    ])('%s', (_, a, b, expected) => {
+      expect(kept(a, b)).toEqual(expected);
+    });
+    it('deux porteurs : les deux', () => {
+      expect(kept({}, {}, ['attacker', 'defender'])).toEqual(['a', 'b']);
+    });
+
+    // L'ordre de pose n'est pas connu : tant que les deux valeurs sont égales,
+    // celui qu'on garde ne change aucun montant. Rouge = une paire à trancher.
+    it('en donnée, deux passifs qui se remplacent ont la même valeur', () => {
+      const uneven = new Set<string>();
+      let pairs = 0;
+      for (const id of Object.keys(data.targets!.targets)) {
+        const entries = staticBossPassives(id, data.targets!, data.buffs)?.entries ?? [];
+        entries.forEach((b, i) => {
+          for (const a of entries.slice(0, i)) {
+            if (!replacedPassives([a, b], data.buffs).size) continue;
+            pairs++;
+            if (a.buff.value !== b.buff.value || a.buff.applyingType !== b.buff.applyingType)
+              uneven.add(`${a.buffId} / ${b.buffId}`);
+          }
+        });
+      }
+      expect(pairs).toBeGreaterThan(0);
+      expect([...uneven]).toEqual([]);
+    });
   });
 });

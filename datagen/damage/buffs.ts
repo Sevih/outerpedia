@@ -60,6 +60,11 @@ export interface DamageBuffLevel {
   ccType?: string;
   isIdOverlap?: boolean;
   isTypeOverlap?: boolean;
+  /** `PriorityGroup` / `PriorityLevel` : un porteur n'a qu'un buff par groupe, le
+   *  niveau le plus haut l'emporte (`CBuff`, `FindBuffByPriorityGroup`). Absents
+   *  hors groupe, et d'un fichier antérieur au 31/12/2026. */
+  priorityGroup?: number;
+  priorityLevel?: number;
   additiveAttack?: boolean;
   removeOnCasterDie?: boolean;
   /** Marqueurs des passifs d'équipement (spec § 15). */
@@ -158,6 +163,8 @@ function buffLevel(r: Row): DamageBuffLevel {
     ...opt(!!r.BuffCCType && r.BuffCCType !== 'NONE', 'ccType', r.BuffCCType),
     ...opt(bool(r.IsIDOverlap), 'isIdOverlap', true),
     ...opt(bool(r.IsTypeOverlap), 'isTypeOverlap', true),
+    ...opt(num(r.PriorityGroup) !== 0, 'priorityGroup', num(r.PriorityGroup)),
+    ...opt(num(r.PriorityGroup) !== 0, 'priorityLevel', num(r.PriorityLevel)),
     ...opt(bool(r.AdditiveAttack), 'additiveAttack', true),
     ...opt(bool(r.RemoveOnCasterDie), 'removeOnCasterDie', true),
     ...opt(bool(r.IsEquip), 'isEquip', true),

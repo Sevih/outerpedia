@@ -185,6 +185,9 @@ export interface BossPassiveApplied extends BossPassiveEntry {
   /** `stateful` ou `maxStacks` dont tout le reste est rempli (classe, nombre
    *  d'alliés…) : la déclaration du joueur suffirait — l'UI la propose. */
   declarable?: true;
+  /** Actif, mais le jeu ne garde que cet autre buff du boss (son buffId) :
+   *  contribution 0 (`replacedPassives`). */
+  replacedBy?: string;
 }
 
 export interface BossPassivesInfo {
@@ -1125,6 +1128,58 @@ export function resolveBossPassives(
     },
     ctx,
   );
+}
+
+/** Lequel de deux buffs du même porteur le jeu garde ; `undefined` : les deux.
+ *  `b` est celui posé en second. */
+function keptBuff(a: BuffRow, b: BuffRow): 'a' | 'b' | undefined {
+  // Un premium n'est pas un `CBuff` : il ne remplace rien.
+  if (a.type === 'BT_STAT_PREMIUM' || b.type === 'BT_STAT_PREMIUM') return undefined;
+  if (a.priorityGroup || b.priorityGroup)
+    return a.priorityGroup !== b.priorityGroup
+      ? undefined
+      : (a.priorityLevel ?? 0) >= (b.priorityLevel ?? 0)
+        ? 'a'
+        : 'b';
+  if (a.isTypeOverlap || b.isTypeOverlap || a.type !== b.type || a.stat !== b.stat)
+    return undefined;
+  if (a.stat !== undefined && isDebuffType(a.buffDebuffType) !== isDebuffType(b.buffDebuffType))
+    return undefined;
+  const turns = (r: BuffRow) => (r.turnDuration === -1 ? Infinity : (r.turnDuration ?? 0));
+  return turns(b) < turns(a) ? 'a' : 'b';
+}
+
+/**
+ * Parmi des buffs portés EN MÊME TEMPS, ceux que le jeu retire au profit d'un
+ * autre (entrée → celle qui reste). `CBuff`, à la pose :
+ *   - même `PriorityGroup` : le `PriorityLevel` le plus haut reste ;
+ *   - sans groupe, `IsTypeOverlap` à faux des deux côtés, même type, même stat
+ *     et même polarité (sans stat : même type) : le nouveau remplace l'ancien,
+ *     sauf s'il dure moins longtemps que ce qui lui reste.
+ * L'ordre de pose n'est pas connu : la durée la plus longue l'emporte, puis la
+ * dernière entrée de la liste. Toutes les paires de la donnée ont la même
+ * valeur, ce choix ne change donc aucun montant (gardé par un test). Un buff à
+ * groupe et un buff sans groupe : l'issue dépend de l'ordre, les deux restent.
+ */
+export function replacedPassives<T extends Pick<BossPassiveEntry, 'buffId' | 'side' | 'callers'>>(
+  entries: readonly T[],
+  buffs: Pick<DamageBuffsData, 'buffs'>,
+): Map<T, T> {
+  const out = new Map<T, T>();
+  const covers = (winner: T, loser: T) =>
+    !winner.callers || loser.callers?.every((c) => winner.callers!.includes(c)) === true;
+  entries.forEach((b, i) => {
+    for (const a of entries.slice(0, i)) {
+      if (out.has(a) || out.has(b) || a.side !== b.side || a.buffId === b.buffId) continue;
+      const [ra] = levelOneRows(buffs.buffs[a.buffId]);
+      const [rb] = levelOneRows(buffs.buffs[b.buffId]);
+      const kept = ra && rb && keptBuff(ra, rb);
+      if (!kept) continue;
+      const [winner, loser] = kept === 'a' ? [a, b] : [b, a];
+      if (covers(winner, loser)) out.set(loser, winner);
+    }
+  });
+  return out;
 }
 
 /** Entrées statiques → entrées évaluées contre le scénario. */

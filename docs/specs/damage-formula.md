@@ -1163,6 +1163,16 @@ reverse heal, DoT § 11), appliqués via `CCharacterBattle.AddHP`. Listings :
   `AddHP( (int)((long)MaxHP' × HP / MaxHP) − HP )` — `bIgnoreHealModifier = true` dans
   les deux cas (ce n'est pas un soin).
 
+**Un seul buff gardé à la pose** (`CBuff`, 31/12/2026) : avec un `PriorityGroup`, un
+porteur n'en a qu'un par groupe, le `PriorityLevel` le plus haut (à égalité, le premier
+posé) ; sans groupe et `IsTypeOverlap` à faux, un buff remplace celui qui a le même type,
+la même stat et la même polarité, sauf s'il dure moins longtemps que ce qui lui reste (un
+permanent n'est donc jamais remplacé par un temporaire). Appliqué aux passifs du boss
+actifs ensemble (`replacedPassives`, passives.ts) : les deux enrages d'Amadeus, les deux
+DEF +50 % de `very_hard_ep1_2_4_3`/`_4`. L'ordre de pose n'est pas simulé ; les paires de
+la donnée ont la même valeur, il ne change aucun montant. Non traité : un passif du boss
+et la chip de scénario du même effet cochés ensemble.
+
 ### 14.2 Soins directs (BT 14 HEAL_BASED_CASTER / 15 HEAL_BASED_TARGET)
 
 ```text

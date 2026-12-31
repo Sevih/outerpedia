@@ -5542,6 +5542,8 @@
         "removeType": "ON_TURN_END",
         "isIdOverlap": true,
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       }
@@ -5563,6 +5565,8 @@
         "removeType": "ON_TURN_END",
         "isIdOverlap": true,
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       }
@@ -5670,6 +5674,8 @@
         "removeType": "ON_TURN_END",
         "isIdOverlap": true,
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       }
@@ -5729,6 +5735,8 @@
         "removeType": "ON_TURN_END",
         "isIdOverlap": true,
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       }
@@ -7397,6 +7405,8 @@
         "conditionType": "OWNER_ELEMENT",
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       }
@@ -7751,6 +7761,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9999,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "tooltipId": 31
       }
@@ -14833,6 +14845,8 @@
         "removeType": "ON_TURN_END",
         "isIdOverlap": true,
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       },
@@ -14852,6 +14866,8 @@
         "removeType": "ON_TURN_END",
         "isIdOverlap": true,
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       }
@@ -14926,6 +14942,8 @@
         "removeType": "ON_TURN_END",
         "isIdOverlap": true,
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       }
@@ -14965,6 +14983,8 @@
         "removeType": "ON_TURN_END",
         "isIdOverlap": true,
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       }
@@ -17045,6 +17065,8 @@
         "turnDuration": 1,
         "removeType": "ON_SKILL_FINISH",
         "isTypeOverlap": true,
+        "priorityGroup": 2000053,
+        "priorityLevel": 1,
         "additiveAttack": true
       }
     ],
@@ -17288,6 +17310,8 @@
         "turnDuration": 1,
         "removeType": "ON_SKILL_FINISH",
         "isTypeOverlap": true,
+        "priorityGroup": 2000053,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -21038,6 +21062,8 @@
         "createType": "SKILL_FINISH",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 2000088,
+        "priorityLevel": 7,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000063
@@ -21868,6 +21894,8 @@
         "conditionValue": 900,
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 10,
+        "priorityLevel": 2,
         "removeOnCasterDie": true,
         "tooltipId": 2000065
       },
@@ -21884,6 +21912,8 @@
         "conditionValue": 900,
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 10,
+        "priorityLevel": 2,
         "removeOnCasterDie": true,
         "tooltipId": 2000065
       },
@@ -21900,6 +21930,8 @@
         "conditionValue": 900,
         "turnDuration": 3,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 10,
+        "priorityLevel": 2,
         "removeOnCasterDie": true,
         "tooltipId": 2000065
       }
@@ -21918,6 +21950,8 @@
         "conditionValue": 900,
         "turnDuration": 3,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 10,
+        "priorityLevel": 2,
         "removeOnCasterDie": true,
         "tooltipId": 2000065
       }
@@ -21936,6 +21970,8 @@
         "conditionValue": 900,
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 10,
+        "priorityLevel": 1,
         "removeOnCasterDie": true,
         "tooltipId": 2100065
       },
@@ -21952,6 +21988,8 @@
         "conditionValue": 900,
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 10,
+        "priorityLevel": 1,
         "removeOnCasterDie": true,
         "tooltipId": 2100065
       },
@@ -21968,6 +22006,8 @@
         "conditionValue": 900,
         "turnDuration": 3,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 10,
+        "priorityLevel": 1,
         "removeOnCasterDie": true,
         "tooltipId": 2100065
       }
@@ -21986,6 +22026,8 @@
         "conditionValue": 900,
         "turnDuration": 3,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 10,
+        "priorityLevel": 1,
         "removeOnCasterDie": true,
         "tooltipId": 2100065
       }
@@ -22645,6 +22687,8 @@
         "removeType": "ON_HIT_OVER",
         "hitOverCount": 1,
         "isTypeOverlap": true,
+        "priorityGroup": 67,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 2000067
       },
@@ -22666,6 +22710,8 @@
         "removeType": "ON_HIT_OVER",
         "hitOverCount": 2,
         "isTypeOverlap": true,
+        "priorityGroup": 67,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 2000067
       }
@@ -22791,6 +22837,8 @@
         "removeType": "ON_HIT_OVER",
         "hitOverCount": 1,
         "isTypeOverlap": true,
+        "priorityGroup": 67,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "tooltipId": 2000067
       },
@@ -22812,6 +22860,8 @@
         "removeType": "ON_HIT_OVER",
         "hitOverCount": 2,
         "isTypeOverlap": true,
+        "priorityGroup": 67,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "tooltipId": 2000067
       }
@@ -22903,6 +22953,8 @@
         "removeType": "ON_HIT_OVER",
         "hitOverCount": 1,
         "isTypeOverlap": true,
+        "priorityGroup": 67,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 2000067
       }
@@ -25440,6 +25492,8 @@
         "removeType": "ON_TURN_END",
         "isIdOverlap": true,
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       }
@@ -28052,6 +28106,8 @@
         "removeType": "ON_TURN_END",
         "isIdOverlap": true,
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       }
@@ -29378,6 +29434,8 @@
         "removeType": "ON_TURN_END",
         "isIdOverlap": true,
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 28
       }
@@ -29938,6 +29996,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9999,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "tooltipId": 31
       }
@@ -30801,6 +30861,8 @@
         "turnDuration": 1,
         "removeType": "ON_SKILL_FINISH",
         "isTypeOverlap": true,
+        "priorityGroup": 2000087,
+        "priorityLevel": 1,
         "additiveAttack": true
       }
     ],
@@ -30822,6 +30884,8 @@
         "turnDuration": 1,
         "removeType": "ON_SKILL_FINISH",
         "isTypeOverlap": true,
+        "priorityGroup": 2000087,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -31012,6 +31076,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2100087,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000087
@@ -31029,6 +31095,8 @@
         "createType": "ON_TURN_END_ATTACKER",
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "priorityGroup": 2100087,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000087
@@ -31237,6 +31305,8 @@
         "createType": "PASSIVE",
         "conditionType": "CASTER_TEAM_DAMAGED",
         "turnDuration": -1,
+        "priorityGroup": 2000088,
+        "priorityLevel": 5,
         "additiveAttack": true,
         "removeOnCasterDie": true
       }
@@ -32040,6 +32110,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000090,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000090
@@ -32056,6 +32128,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000090,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000090
@@ -32924,6 +32998,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000092,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000092
@@ -33054,6 +33130,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000092,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000092
@@ -34629,6 +34707,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000096,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000096
@@ -34648,6 +34728,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000096,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000096
@@ -34757,6 +34839,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000096,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000096
@@ -36153,6 +36237,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9999,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "tooltipId": 31
       }
@@ -37035,6 +37121,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000102,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 2000102
       },
@@ -37051,6 +37139,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000102,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 2000102
       }
@@ -37338,6 +37428,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000102,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 2000102
       }
@@ -41937,6 +42029,8 @@
         "createType": "SKILL_FINISH",
         "removeType": "ON_HIT_OVER",
         "hitOverCount": 2,
+        "priorityGroup": 2000112,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 2000112
       }
@@ -41956,6 +42050,8 @@
         "createType": "SKILL_FINISH",
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 2100112,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2010112
@@ -41974,6 +42070,8 @@
         "createType": "SKILL_FINISH",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 2100112,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2010112
@@ -41993,6 +42091,8 @@
         "createType": "SKILL_FINISH",
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 2110112,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true
       },
@@ -42009,6 +42109,8 @@
         "createType": "SKILL_FINISH",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 2110112,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true
       }
@@ -43302,6 +43404,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
+        "priorityGroup": 2100112,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -44376,6 +44480,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2000119,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000119
@@ -44393,6 +44499,8 @@
         "createType": "ON_TURN_END_ATTACKER",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2000119,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000119
@@ -44410,6 +44518,8 @@
         "createType": "ON_TURN_END_ATTACKER",
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "priorityGroup": 2000119,
+        "priorityLevel": 99,
         "additiveAttack": true,
         "removeOnCasterDie": true
       }
@@ -44670,6 +44780,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2000119,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000120
@@ -44687,6 +44799,8 @@
         "createType": "ON_TURN_END_ATTACKER",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2000119,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000120
@@ -45924,6 +46038,8 @@
         "createType": "ON_SPAWN",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2000124,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000124
@@ -45941,6 +46057,8 @@
         "createType": "ON_SPAWN",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2000124,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000124
@@ -48895,6 +49013,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2700035,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2700035
@@ -48916,6 +49036,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2700035,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2700035
@@ -59409,6 +59531,8 @@
         "createType": "PASSIVE2",
         "conditionType": "OWNER_ELEMENT",
         "turnDuration": -1,
+        "priorityGroup": 4076009,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 1022
       }
@@ -59429,6 +59553,8 @@
         "conditionType": "OWNER_ELEMENT",
         "conditionValue": 1,
         "turnDuration": -1,
+        "priorityGroup": 4076009,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "tooltipId": 1022
       }
@@ -59449,6 +59575,8 @@
         "conditionType": "OWNER_ELEMENT",
         "conditionValue": 2,
         "turnDuration": -1,
+        "priorityGroup": 4076009,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "tooltipId": 1022
       }
@@ -59796,6 +59924,8 @@
         "createType": "SKILL_FINISH",
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 4076009,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 22
       }
@@ -60673,6 +60803,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "ON_TURN",
         "turnDuration": -1,
+        "priorityGroup": 12,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860010
@@ -60695,6 +60827,8 @@
         "conditionValue": 5,
         "turnDuration": 4,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 18,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 1026
       }
@@ -60713,6 +60847,8 @@
         "createType": "ON_TURN",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 16,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860019
@@ -60732,6 +60868,8 @@
         "createType": "ON_TURN",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 12,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860011
@@ -60754,6 +60892,8 @@
         "conditionValue": 1,
         "turnDuration": 4,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 13,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 1017
@@ -60773,6 +60913,8 @@
         "createType": "ON_TURN",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 14,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860012
@@ -60814,6 +60956,8 @@
         "createType": "ON_TURN",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 15,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860013
@@ -60849,6 +60993,8 @@
         "createType": "ON_TURN",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 16,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860014
@@ -60868,6 +61014,8 @@
         "createType": "ON_TURN",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 11,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860015
@@ -60886,6 +61034,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "ON_TURN",
         "turnDuration": -1,
+        "priorityGroup": 12,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860016
@@ -60907,6 +61057,8 @@
         "conditionType": "TARGET_TEAM_ACTIVED_CLASS",
         "conditionValue": 3,
         "removeType": "IMMEDIATELY",
+        "priorityGroup": 17,
+        "priorityLevel": 1,
         "additiveAttack": true
       }
     ],
@@ -60924,6 +61076,8 @@
         "createType": "ON_TURN",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 15,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860018
@@ -62795,6 +62949,8 @@
         "turnDuration": 33,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 4086013,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 40860151,
         "noIcon": true
@@ -62836,6 +62992,8 @@
         "turnDuration": 33,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 4086014,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 40860152,
         "noIcon": true
@@ -63675,6 +63833,8 @@
         "turnDuration": 33,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 4086013,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -63695,6 +63855,8 @@
         "turnDuration": 33,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 4086014,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -64384,6 +64546,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
+        "priorityGroup": 4086019,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860194
@@ -64451,6 +64615,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
+        "priorityGroup": 4086019,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860196
@@ -64920,6 +65086,8 @@
         "createType": "PASSIVE2",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860251,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860252
@@ -64940,6 +65108,8 @@
         "createType": "PASSIVE2",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860252,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 40860250
       }
@@ -64976,6 +65146,8 @@
         "createType": "PASSIVE2",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860253,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860253
@@ -64996,6 +65168,8 @@
         "createType": "PASSIVE2",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860254,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 40860251
       }
@@ -65013,6 +65187,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "ON_SPAWN",
         "turnDuration": -1,
+        "priorityGroup": 40860255,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860254
@@ -65444,6 +65620,8 @@
         "createType": "PASSIVE2",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860251,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860257
@@ -65464,6 +65642,8 @@
         "createType": "PASSIVE2",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860252,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 40860255
       }
@@ -65483,6 +65663,8 @@
         "createType": "PASSIVE2",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860253,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 40860258
       }
@@ -65502,6 +65684,8 @@
         "createType": "PASSIVE2",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860254,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 40860256
       }
@@ -65519,6 +65703,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "ON_TURN",
         "turnDuration": -1,
+        "priorityGroup": 40860255,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 40860259
@@ -65810,6 +65996,8 @@
         "conditionType": "OWNER_ELEMENT",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860311,
+        "priorityLevel": 1,
         "additiveAttack": true
       }
     ],
@@ -65850,6 +66038,8 @@
         "conditionValue": 1,
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860312,
+        "priorityLevel": 1,
         "additiveAttack": true
       }
     ],
@@ -65868,6 +66058,8 @@
         "conditionType": "OWNER_ELEMENT",
         "conditionValue": 2,
         "turnDuration": -1,
+        "priorityGroup": 40860313,
+        "priorityLevel": 1,
         "additiveAttack": true
       }
     ],
@@ -65907,6 +66099,8 @@
         "conditionValue": 4,
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860314,
+        "priorityLevel": 1,
         "additiveAttack": true
       }
     ],
@@ -66479,6 +66673,8 @@
         "createType": "PASSIVE2",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860311,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -66515,6 +66711,8 @@
         "createType": "PASSIVE2",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860312,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -66549,6 +66747,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE2",
         "turnDuration": -1,
+        "priorityGroup": 40860313,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -66620,6 +66820,8 @@
         "createType": "PASSIVE2",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 40860314,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -68976,6 +69178,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 4510277,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 4510277,
@@ -69030,6 +69234,8 @@
         "createType": "ON_TURN_END_DEFENDER",
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "priorityGroup": 4510277,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 4510277,
@@ -69049,6 +69255,8 @@
         "createType": "ON_TURN_END_DEFENDER",
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "priorityGroup": 4520277,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 4520277,
@@ -85336,6 +85544,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
@@ -85359,6 +85569,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
@@ -85382,6 +85594,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
@@ -85405,6 +85619,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
@@ -85428,6 +85644,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
@@ -85451,6 +85669,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
@@ -85474,6 +85694,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
@@ -85497,6 +85719,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
@@ -85520,6 +85744,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
@@ -85543,6 +85769,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9000,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true,
@@ -95716,6 +95944,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95736,6 +95966,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95756,6 +95988,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95774,6 +96008,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95792,6 +96028,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 5,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95810,6 +96048,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 6,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95828,6 +96068,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 7,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95846,6 +96088,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 8,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95864,6 +96108,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 9,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95882,6 +96128,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 10,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95900,6 +96148,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 11,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95918,6 +96168,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 12,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95936,6 +96188,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 1,
+        "priorityLevel": 13,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95956,6 +96210,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95976,6 +96232,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -95996,6 +96254,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96014,6 +96274,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96032,6 +96294,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 5,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96050,6 +96314,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 6,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96068,6 +96334,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 7,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96086,6 +96354,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 8,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96104,6 +96374,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 9,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96122,6 +96394,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 10,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96140,6 +96414,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 11,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96158,6 +96434,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 12,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96176,6 +96454,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 8,
+        "priorityLevel": 13,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96196,6 +96476,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96216,6 +96498,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96236,6 +96520,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96254,6 +96540,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96272,6 +96560,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 5,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96290,6 +96580,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 6,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96308,6 +96600,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 7,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96326,6 +96620,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 8,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96344,6 +96640,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 9,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96362,6 +96660,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 10,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96380,6 +96680,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 11,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96398,6 +96700,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 12,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96416,6 +96720,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 9,
+        "priorityLevel": 13,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96436,6 +96742,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96456,6 +96764,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96476,6 +96786,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96494,6 +96806,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96512,6 +96826,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 5,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96530,6 +96846,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 6,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96548,6 +96866,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 7,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96566,6 +96886,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 8,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96584,6 +96906,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 9,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96602,6 +96926,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 10,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96620,6 +96946,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 11,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96638,6 +96966,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 12,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96656,6 +96986,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 4,
+        "priorityLevel": 13,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96676,6 +97008,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96696,6 +97030,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96716,6 +97052,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96734,6 +97072,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96752,6 +97092,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 5,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96770,6 +97112,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 6,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96788,6 +97132,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 7,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96806,6 +97152,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 8,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96824,6 +97172,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 9,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96842,6 +97192,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 10,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96860,6 +97212,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 11,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96878,6 +97232,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 12,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96896,6 +97252,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 5,
+        "priorityLevel": 13,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96916,6 +97274,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96936,6 +97296,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96956,6 +97318,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96974,6 +97338,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -96992,6 +97358,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 5,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97010,6 +97378,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 6,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97028,6 +97398,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 7,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97046,6 +97418,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 8,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97064,6 +97438,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 9,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97082,6 +97458,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 10,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97100,6 +97478,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 11,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97118,6 +97498,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 12,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97136,6 +97518,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2,
+        "priorityLevel": 13,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97156,6 +97540,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97176,6 +97562,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97196,6 +97584,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97214,6 +97604,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97232,6 +97624,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 5,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97250,6 +97644,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 6,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97268,6 +97664,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 7,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97286,6 +97684,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 8,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97304,6 +97704,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 9,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97322,6 +97724,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 10,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97340,6 +97744,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 11,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97358,6 +97764,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 12,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97376,6 +97784,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 7,
+        "priorityLevel": 13,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97396,6 +97806,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97416,6 +97828,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97436,6 +97850,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97454,6 +97870,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97472,6 +97890,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 5,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97490,6 +97910,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 6,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97508,6 +97930,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 7,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97526,6 +97950,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 8,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97544,6 +97970,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 9,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97562,6 +97990,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 10,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97580,6 +98010,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 11,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97598,6 +98030,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 12,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97616,6 +98050,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 6,
+        "priorityLevel": 13,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97636,6 +98072,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97656,6 +98094,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97676,6 +98116,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97694,6 +98136,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97712,6 +98156,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 5,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97730,6 +98176,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 6,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97748,6 +98196,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 7,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97766,6 +98216,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 8,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97784,6 +98236,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 9,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97802,6 +98256,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 10,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97820,6 +98276,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 11,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97838,6 +98296,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 12,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -97856,6 +98316,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 3,
+        "priorityLevel": 13,
         "additiveAttack": true,
         "isEquip": true,
         "isEquipBuff": true
@@ -99004,6 +99466,8 @@
         "createType": "PASSIVE",
         "conditionType": "CASTER_TEAM_DAMAGED",
         "turnDuration": -1,
+        "priorityGroup": 2000088,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "isEquip": true,
@@ -99022,6 +99486,8 @@
         "createType": "PASSIVE",
         "conditionType": "CASTER_TEAM_DAMAGED",
         "turnDuration": -1,
+        "priorityGroup": 2000088,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "isEquip": true,
@@ -99040,6 +99506,8 @@
         "createType": "PASSIVE",
         "conditionType": "CASTER_TEAM_DAMAGED",
         "turnDuration": -1,
+        "priorityGroup": 2000088,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "isEquip": true,
@@ -99058,6 +99526,8 @@
         "createType": "PASSIVE",
         "conditionType": "CASTER_TEAM_DAMAGED",
         "turnDuration": -1,
+        "priorityGroup": 2000088,
+        "priorityLevel": 4,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "isEquip": true,
@@ -99076,6 +99546,8 @@
         "createType": "PASSIVE",
         "conditionType": "CASTER_TEAM_DAMAGED",
         "turnDuration": -1,
+        "priorityGroup": 2000088,
+        "priorityLevel": 5,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "isEquip": true,
@@ -105073,6 +105545,8 @@
         "createType": "SKILL_FINISH",
         "turnDuration": 3,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 4076015,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 1007
       }
@@ -106320,6 +106794,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
+        "priorityGroup": 2110112,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true
       }
@@ -116975,6 +117451,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9999,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "tooltipId": 31
       }
@@ -116994,6 +117472,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9999,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "tooltipId": 31
       }
@@ -117013,6 +117493,8 @@
         "turnDuration": 3,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 9999,
+        "priorityLevel": 0,
         "additiveAttack": true,
         "tooltipId": 31
       }
@@ -126440,6 +126922,8 @@
         "conditionValue": 61,
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 19,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 7
       }
@@ -129139,6 +129623,8 @@
         "createType": "SKILL_FINISH",
         "turnDuration": 3,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 4048001,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 11
       }
@@ -129382,6 +129868,8 @@
         "callerSkillType": "SKT_RAGE_FINISH1,SKT_RAGE_FINISH2",
         "createType": "SKILL_FINISH",
         "turnDuration": -1,
+        "priorityGroup": 4048001,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 1011
       }
@@ -134048,6 +134536,8 @@
         "createType": "SKILL_FINISH",
         "turnDuration": 5,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 4076015,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 7
       }
@@ -137109,6 +137599,8 @@
         "createType": "PASSIVE",
         "turnDuration": 3,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 20,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 1027
       }
@@ -137126,6 +137618,8 @@
         "conditionType": "CASTER_KILL",
         "turnDuration": 3,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 20,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 1027
       }
@@ -140285,6 +140779,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000092,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000092
@@ -140339,6 +140835,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2000092,
+        "priorityLevel": 99,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000092
@@ -163722,6 +164220,8 @@
         "conditionValue": 40103020,
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 401030202,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 401030202
       }
@@ -163742,6 +164242,8 @@
         "conditionValue": 40103020,
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 401030202,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 401030202
       }
@@ -163762,6 +164264,8 @@
         "conditionValue": 40103020,
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 401030202,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 401030202
       }
@@ -163782,6 +164286,8 @@
         "conditionValue": 40103020,
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 401030202,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -163872,6 +164378,8 @@
         "conditionValue": 5,
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 40103020,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 40103020,
         "noIcon": true
@@ -163966,6 +164474,8 @@
         "conditionValue": 40103020,
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 401030202,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 401030202
       }
@@ -163981,6 +164491,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "ON_BREAK",
         "turnDuration": -1,
+        "priorityGroup": 40103020,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "tooltipId": 40103020,
         "noIcon": true
@@ -164176,6 +164688,8 @@
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 40103053,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 40790021,
         "noIcon": true
@@ -164705,6 +165219,8 @@
         "conditionValue": 900,
         "turnDuration": 3,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 10,
+        "priorityLevel": 2,
         "removeOnCasterDie": true,
         "tooltipId": 2000065
       }
@@ -164723,6 +165239,8 @@
         "conditionValue": 900,
         "turnDuration": 3,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 10,
+        "priorityLevel": 1,
         "removeOnCasterDie": true,
         "tooltipId": 2100065
       }
@@ -165153,6 +165671,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "ON_TURN",
         "removeType": "IMMEDIATELY",
+        "priorityGroup": 40103021,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -165187,6 +165707,8 @@
         "conditionValue": 40103057,
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 40103021,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 40103021,
         "noIcon": true
@@ -165260,6 +165782,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "ON_BREAK",
         "turnDuration": -1,
+        "priorityGroup": 40103021,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "tooltipId": 40103021,
         "noIcon": true
@@ -165681,6 +166205,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "PASSIVE",
         "turnDuration": -1,
+        "priorityGroup": 40103017,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 1037
       }
@@ -165714,6 +166240,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "ON_BREAK",
         "removeType": "IMMEDIATELY",
+        "priorityGroup": 40103017,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -166926,6 +167454,8 @@
         "createType": "SKILL_FINISH",
         "removeType": "IMMEDIATELY",
         "isTypeOverlap": true,
+        "priorityGroup": 40103053,
+        "priorityLevel": 2,
         "additiveAttack": true
       }
     ],
@@ -167427,6 +167957,8 @@
         "callerSkillType": "SKT_ALL",
         "createType": "SKILL_FINISH",
         "removeType": "IMMEDIATELY",
+        "priorityGroup": 40103020,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 40103020,
         "noIcon": true
@@ -168398,6 +168930,8 @@
         "createType": "ON_SPAWN",
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 2000088,
+        "priorityLevel": 6,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000063
@@ -168647,6 +169181,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2000092,
+        "priorityLevel": 99,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000092
@@ -168729,6 +169265,8 @@
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
         "isTypeOverlap": true,
+        "priorityGroup": 2000096,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000096
@@ -169443,6 +169981,8 @@
         "createType": "ON_SPAWN",
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 2100112,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2010112
@@ -169462,6 +170002,8 @@
         "createType": "ON_SPAWN",
         "turnDuration": 1,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 2110112,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true
       }
@@ -169480,6 +170022,8 @@
         "createType": "ON_SPAWN",
         "removeType": "ON_HIT_OVER",
         "hitOverCount": 3,
+        "priorityGroup": 2000112,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000112
@@ -170208,6 +170752,8 @@
         "createType": "PASSIVE",
         "turnDuration": -1,
         "isTypeOverlap": true,
+        "priorityGroup": 2000090,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "removeOnCasterDie": true,
         "tooltipId": 2000090
@@ -172680,6 +173226,8 @@
         "createType": "SKILL_FINISH",
         "turnDuration": 4,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 800001,
+        "priorityLevel": 3,
         "additiveAttack": true,
         "tooltipId": 6
       }
@@ -172741,6 +173289,8 @@
         "conditionValue": 3,
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 800001,
+        "priorityLevel": 1,
         "additiveAttack": true,
         "tooltipId": 6
       }
@@ -172762,6 +173312,8 @@
         "conditionValue": 4,
         "turnDuration": 2,
         "removeType": "ON_TURN_END",
+        "priorityGroup": 800001,
+        "priorityLevel": 2,
         "additiveAttack": true,
         "tooltipId": 6
       }

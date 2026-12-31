@@ -5715,15 +5715,6 @@
               }
             },
             {
-              "id": "very_hard_ep1_2_4_3",
-              "effect": "def",
-              "value": 500,
-              "state": {
-                "en": "Target has Increased Defense"
-              },
-              "turns": 2
-            },
-            {
               "id": "very_hard_ep1_2_4_4",
               "effect": "def",
               "value": 500,

@@ -362,6 +362,7 @@ export function DebugHarness({
                   : ''}
                 {e.condition ? ` · si ${e.condition}` : ''}
                 {e.active ? '' : ' — inactif (élément)'}
+                {e.replacedBy !== undefined ? ` — remplacé par ${e.replacedBy}` : ''}
               </p>
             ))}
             {result.bossPassives.unresolved.map((u, i) => (
