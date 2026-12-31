@@ -1,6 +1,36 @@
 {
   "posts": [
     {
+      "id": 12973,
+      "date": "2026-12-31",
+      "modified": "2026-12-31T03:32:12",
+      "slug": "notice-12-31-thu-rolling-patch",
+      "lang": "en",
+      "type": "notice",
+      "title": "[Notice] 12/31 (Thu) Rolling Patch",
+      "content": "<figure><img src=\"/images/patch-notes/548f09f13ebc61b3.webp\" alt=\"\"></figure>\n\n\n\n<p>Dear Masters,</p>\n\n\n\n<p>We’ll be rolling out a patch as detailed below.</p>\n\n\n\n<p><strong>◈ Patch Schedule</strong><br>12/31 (Thu) 05:00 ~ 05:30 (UTC)</p>\n\n\n\n<p><strong>◈ Issues to Be Fixed</strong></p>\n\n\n\n<p>1. An issue where purchasing the [Santa Sweetheart Luna My Room Set] does not grant the included [Profile Frame – The Sound of Water Beyond the Glass].<br>→ Masters who did not receive the profile frame due to this issue will receive it at a later date.</p>\n\n\n\n<p>We apologize for the inconvenience.</p>\n\n\n\n<p>Thank you.</p>\n"
+    },
+    {
+      "id": 12971,
+      "date": "2026-12-31",
+      "modified": "2026-12-31T03:30:40",
+      "slug": "%ea%b3%b5%ec%a7%80-12-31%eb%aa%a9-%eb%ac%b4%ec%a0%90%ea%b2%80-%ed%8c%a8%ec%b9%98-%ec%95%88%eb%82%b4",
+      "lang": "kr",
+      "type": "notice",
+      "title": "[공지] 12/31(목) 무점검 패치 안내",
+      "content": "<figure><img src=\"/images/patch-notes/621af36733a8d627.webp\" alt=\"\"></figure>\n\n\n\n<p>안녕하세요, 오너 여러분.<br>GM 아메입니다.</p>\n\n\n\n<p>아래와 같이 무점검 패치를 진행할 예정입니다.</p>\n\n\n\n<p><strong>◈ 패치 일정</strong><br>12/31(목) 14:00 ~ 14:30 (KST)</p>\n\n\n\n<p><strong>◈ 오류 수정</strong></p>\n\n\n\n<p>1. 산타 걸프렌드 루나 마이룸 세트 구매 시 구성품인 프로필 테두리 – 유리 너머의 물소리를 획득할 수 없는 현상이 수정됩니다.<br>→ 해당 현상으로 획득하지 못한 프로필 테두리는 추후 지급해 드릴 예정입니다.</p>\n\n\n\n<p>게임 이용에 불편을 드려 죄송합니다.</p>\n\n\n\n<p>감사합니다.</p>\n"
+    },
+    {
+      "id": 12975,
+      "date": "2026-12-31",
+      "modified": "2026-12-31T03:33:50",
+      "slug": "%e3%80%90%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b%e3%80%91%e3%83%87%e3%83%bc%e3%82%bf%e6%9b%b4%e6%96%b0%e4%bd%9c%e6%a5%ad%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b%ef%bc%8812-31%ef%bc%89",
+      "lang": "jp",
+      "type": "notice",
+      "title": "【お知らせ】データ更新作業のお知らせ（12/31）",
+      "content": "<figure><img src=\"/images/patch-notes/f50b9aec4b98cb8e.webp\" alt=\"\"></figure>\n\n\n\n<p>マスターの皆様、こんにちは。<br>GMあめです。</p>\n\n\n\n<p>下記のとおり、メンテナンスを伴わないデータ更新作業を実施いたします。</p>\n\n\n\n<p><strong>◈ データ更新実施日時</strong><br>12/31(木) 14:00～14:30 (JST)</p>\n\n\n\n<p><strong>◈ 不具合修正</strong></p>\n\n\n\n<p>1. 【サンタな彼女・ルナのマイルームセット】を購入した際、セットに含まれる【プロフィールフレーム – ガラス越しの水音】を獲得できない不具合を修正します。<br>→ 本現象により獲得できなかったプロフィールフレームは、後日配布する予定です。</p>\n\n\n\n<p>マスターの皆様にはご不便をおかけし、誠に申し訳ございません。</p>\n\n\n\n<p>今後とも『アウタープレーン』をよろしくお願いいたします。</p>\n"
+    },
+    {
       "id": 12945,
       "date": "2026-12-28",
       "modified": "2026-12-28T05:41:10",
@@ -33,32 +63,32 @@
     {
       "id": 12841,
       "date": "2026-12-22",
-      "modified": "2026-12-30T08:17:45",
+      "modified": "2026-12-31T02:48:25",
       "slug": "issues-known-issues-12-22-maintenance",
       "lang": "en",
       "type": "known-issue",
       "title": "[Issues] Known Issues (12/22 Maintenance)",
-      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/2711930b3fbdcd80.webp\" alt=\"\"></figure>\n\n\n\n<p>Dear Masters,</p>\n\n\n\n<p>Please see below for confirmed issues following the update. We’ll update this notice as more information becomes available.</p>\n\n\n\n<p>1. An issue where players cannot purchase furniture in My Room if they don’t have enough Free Ether, even when they have enough Paid Ether to cover the cost.</p>\n\n\n\n<p>2. An issue where a module’s fixed stat effects and values are missing when you tap [Preview] or [Use] on the Epic Chaos Module Selection Chest from the Week 1 event shop in [Critical Christmas Special!].<br>→ Fixed stats are applied correctly to the modules you obtain.</p>\n\n\n\n<p>3. An issue where some text appears in Korean on the Controls, results, and Pause screens in Kuro’s Adventure.</p>\n\n\n\n<p>4. An issue where character illustrations from a previous event appear on the Mission, Daily Participation rewards, and View Best Record screens in [Carols with Santa Sweetheart!].</p>\n\n\n\n<p>5. An issue where Dahlia’s voice line plays twice while the [Merry Holidays Dahlia] costume is equipped, either when tapping [Level Up] on the Affinity screen or when leveling her up through [Enhance Hero].</p>\n\n\n\n<p>6. An issue where the names and effect descriptions of the four titles obtainable as rewards in the [Carols with Santa Sweetheart!] rhythm game are not displayed correctly.</p>\n\n\n\n<p>7. An issue where tapping [Give Up] during the Chaos Rift entrance sequence causes the run to be treated as abandoned, even if you go on to clear the battle.<br>→ If you wish to give up, please wait until the entrance sequence has finished before tapping [Give Up].<br>→ No entry will be consumed even if this issue occurs.</p>\n\n\n\n<p>Thank you.</p>\n"
+      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/2711930b3fbdcd80.webp\" alt=\"\"></figure>\n\n\n\n<p>Dear Masters,</p>\n\n\n\n<p>Please see below for confirmed issues following the update. We’ll update this notice as more information becomes available.</p>\n\n\n\n<p>1. An issue where players cannot purchase furniture in My Room if they don’t have enough Free Ether, even when they have enough Paid Ether to cover the cost.</p>\n\n\n\n<p>2. An issue where a module’s fixed stat effects and values are missing when you tap [Preview] or [Use] on the Epic Chaos Module Selection Chest from the Week 1 event shop in [Critical Christmas Special!].<br>→ Fixed stats are applied correctly to the modules you obtain.</p>\n\n\n\n<p>3. An issue where some text appears in Korean on the Controls, results, and Pause screens in Kuro’s Adventure.</p>\n\n\n\n<p>4. An issue where character illustrations from a previous event appear on the Mission, Daily Participation rewards, and View Best Record screens in [Carols with Santa Sweetheart!].</p>\n\n\n\n<p>5. An issue where Dahlia’s voice line plays twice while the [Merry Holidays Dahlia] costume is equipped, either when tapping [Level Up] on the Affinity screen or when leveling her up through [Enhance Hero].</p>\n\n\n\n<p>6. An issue where the names and effect descriptions of the four titles obtainable as rewards in the [Carols with Santa Sweetheart!] rhythm game are not displayed correctly.</p>\n\n\n\n<p>7. An issue where tapping [Give Up] during the Chaos Rift entrance sequence causes the run to be treated as abandoned, even if you go on to clear the battle.<br>→ If you wish to give up, please wait until the entrance sequence has finished before tapping [Give Up].<br>→ No entry will be consumed even if this issue occurs.</p>\n\n\n\n<p>8. An issue where purchasing the [Santa Sweetheart Luna My Room Set] does not grant the included [Profile Frame – The Sound of Water Beyond the Glass].<br>→ Masters who did not receive the profile frame due to this issue will receive it at a later date.</p>\n\n\n\n<p>Thank you.</p>\n"
     },
     {
       "id": 12839,
       "date": "2026-12-22",
-      "modified": "2026-12-30T08:17:45",
+      "modified": "2026-12-31T02:47:52",
       "slug": "%ec%9d%b4%ec%8a%88-12-22-%ec%97%85%eb%8d%b0%ec%9d%b4%ed%8a%b8-%ec%9d%b4%ed%9b%84-%ed%99%95%ec%9d%b8%eb%90%9c-%ed%98%84%ec%83%81",
       "lang": "kr",
       "type": "known-issue",
       "title": "[이슈] 12/22 업데이트 이후 확인된 현상",
-      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/efd8449fdbb282dd.webp\" alt=\"\"></figure>\n\n\n\n<p>안녕하세요, 오너 여러분.<br>GM 아메입니다.</p>\n\n\n\n<p>업데이트 이후 확인된 현상을 아래와 같이 안내해 드립니다. 추가로 확인되는 내용과 조치 상황은 본 공지를 통해 안내해 드리겠습니다.</p>\n\n\n\n<p>1. 마이룸에서 가구 구매에 필요한 무료 에테르가 부족할 경우, 유료 에테르가 충분해도 가구를 구매할 수 없는 현상</p>\n\n\n\n<p>2. 특별기획! 크리티컬 크리스마스 이벤트 1주차 상점의 영웅등급 카오스 모듈 선택 상자에서 ‘미리 보기’ 또는 ‘사용’ 버튼을 누르면, 모듈의 고정 옵션 효과와 수치가 표시되지 않는 현상<br>→ 실제로 획득한 모듈에는 고정 옵션이 정상적으로 적용됩니다.</p>\n\n\n\n<p>3. 쿠로의 모험 ‘조작 방법’, 결과 화면 및 ‘일시 정지’ 화면의 일부 텍스트가 한국어로 표시되는 현상</p>\n\n\n\n<p>4. ‘산타 걸프렌드와 캐롤!’ 리듬 게임에서 미션, 일일 참여 보상, 최고 기록 보기 화면에 이전 이벤트의 캐릭터 일러스트가 표시되는 현상</p>\n\n\n\n<p>5. ‘해피 크리스마스 달리아’ 코스튬 착용 후 애정도 화면에서 ‘레벨업’ 버튼을 누르거나 동료 강화를 통해 레벨업하면 음성이 두 번 재생되는 현상</p>\n\n\n\n<p>6. 산타 걸프렌드와 캐롤! 리듬 게임의 보상 칭호 4종의 명칭과 효과 설명이 정상적으로 표시되지 않는 현상</p>\n\n\n\n<p>7. 카오스 리프트 입장 연출 중 포기하기 버튼을 누를 경우, 이후 전투를 클리어해도 포기한 것으로 처리되는 현상<br>→ 진행을 포기하시려는 경우 입장 연출이 종료된 후 포기하기 버튼을 눌러 주시기 바랍니다.<br>→ 해당 현상이 발생하더라도 입장 횟수는 차감되지 않습니다.</p>\n\n\n\n<p>감사합니다.</p>\n"
+      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/efd8449fdbb282dd.webp\" alt=\"\"></figure>\n\n\n\n<p>안녕하세요, 오너 여러분.<br>GM 아메입니다.</p>\n\n\n\n<p>업데이트 이후 확인된 현상을 아래와 같이 안내해 드립니다. 추가로 확인되는 내용과 조치 상황은 본 공지를 통해 안내해 드리겠습니다.</p>\n\n\n\n<p>1. 마이룸에서 가구 구매에 필요한 무료 에테르가 부족할 경우, 유료 에테르가 충분해도 가구를 구매할 수 없는 현상</p>\n\n\n\n<p>2. 특별기획! 크리티컬 크리스마스 이벤트 1주차 상점의 영웅등급 카오스 모듈 선택 상자에서 ‘미리 보기’ 또는 ‘사용’ 버튼을 누르면, 모듈의 고정 옵션 효과와 수치가 표시되지 않는 현상<br>→ 실제로 획득한 모듈에는 고정 옵션이 정상적으로 적용됩니다.</p>\n\n\n\n<p>3. 쿠로의 모험 ‘조작 방법’, 결과 화면 및 ‘일시 정지’ 화면의 일부 텍스트가 한국어로 표시되는 현상</p>\n\n\n\n<p>4. ‘산타 걸프렌드와 캐롤!’ 리듬 게임에서 미션, 일일 참여 보상, 최고 기록 보기 화면에 이전 이벤트의 캐릭터 일러스트가 표시되는 현상</p>\n\n\n\n<p>5. ‘해피 크리스마스 달리아’ 코스튬 착용 후 애정도 화면에서 ‘레벨업’ 버튼을 누르거나 동료 강화를 통해 레벨업하면 음성이 두 번 재생되는 현상</p>\n\n\n\n<p>6. 산타 걸프렌드와 캐롤! 리듬 게임의 보상 칭호 4종의 명칭과 효과 설명이 정상적으로 표시되지 않는 현상</p>\n\n\n\n<p>7. 카오스 리프트 입장 연출 중 포기하기 버튼을 누를 경우, 이후 전투를 클리어해도 포기한 것으로 처리되는 현상<br>→ 진행을 포기하시려는 경우 입장 연출이 종료된 후 포기하기 버튼을 눌러 주시기 바랍니다.<br>→ 해당 현상이 발생하더라도 입장 횟수는 차감되지 않습니다.</p>\n\n\n\n<p>8. 산타 걸프렌드 루나 마이룸 세트 구매 시 구성품인 프로필 테두리 – 유리 너머의 물소리를 획득할 수 없는 현상<br>→ 해당 현상으로 획득하지 못한 프로필 테두리는 추후 지급해 드릴 예정입니다.</p>\n\n\n\n<p>감사합니다.</p>\n"
     },
     {
       "id": 12842,
       "date": "2026-12-22",
-      "modified": "2026-12-30T08:17:46",
+      "modified": "2026-12-31T03:28:23",
       "slug": "1222kij",
       "lang": "jp",
       "type": "known-issue",
-      "title": "【不具合】12/22(火)アップデート後に確認されている不具合（12/30 追記）",
-      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/213ce7185b5a83ed.webp\" alt=\"\"></figure>\n\n\n\n<p>マスターの皆様、こんにちは。<br>GMあめです。</p>\n\n\n\n<p>アップデート後に確認された不具合について、以下のとおりご案内いたします。新たに確認された内容や対応状況は、本お知らせにてご案内いたします。</p>\n\n\n\n<p><strong>1. 【マイルーム】で家具の購入に必要な無償エーテルが不足している場合、有償エーテルを十分に所持していても家具を購入できない現象</strong></p>\n\n\n\n<p><strong>2. 【特別企画！クリティカル・クリスマス】の1週目のイベントショップで、「カオスモジュール選択ボックス【ユニーク】」の【お試し】または【使用】ボタンをタップすると、モジュールの固定オプションの効果と数値が表示されない現象</strong><br>→ 実際に獲得したモジュールには、固定オプションが正常に適用されます。</p>\n\n\n\n<p><strong>3. 【クロの冒険】の【操作方法】画面、【ゲームオーバー】画面および【一時停止】画面で、一部のテキストが韓国語で表示される現象</strong></p>\n\n\n\n<p><strong>4. スキン【ハッピークリスマス・ダリア】を着用した状態で、【親密度】画面の【レベルアップ】ボタンをタップしたり、【レベル強化】でレベルを上げたりすると、ボイスが2回再生される現象（12/22 追記）</strong></p>\n\n\n\n<p><strong>5. リズムゲーム【サンタな彼女とクリスマスキャロル！】の【ミッション】、【デイリー参加報酬】および【最高記録を見る】の各画面で、以前のイベントのキャラクターイラストが表示される現象（12/22 追記）</strong></p>\n\n\n\n<p><strong>6. リズムゲーム【サンタな彼女とクリスマスキャロル！】の報酬として獲得できる称号4種の名称および効果説明が正常に表示されない現象（12/28 追記）</strong></p>\n\n\n\n<p><strong>7. 【カオスリフト】の入場演出中に【リタイア】ボタンをタップすると、その後戦闘をクリアしてもリタイア扱いとなる現象（12/30 追記）</strong><br>→ リタイアする場合は、入場演出が終了してから【リタイア】ボタンをタップしてください。<br>→ 本現象が発生した場合でも、入場回数は消費されません。</p>\n\n\n\n<p>今後とも『アウタープレーン』をよろしくお願いいたします。</p>\n"
+      "title": "【不具合】12/22(火)アップデート後に確認されている不具合（12/31 追記）",
+      "content": "<figure class=\"size-full\"><img src=\"/images/patch-notes/213ce7185b5a83ed.webp\" alt=\"\"></figure>\n\n\n\n<p>マスターの皆様、こんにちは。<br>GMあめです。</p>\n\n\n\n<p>アップデート後に確認された不具合について、以下のとおりご案内いたします。新たに確認された内容や対応状況は、本お知らせにてご案内いたします。</p>\n\n\n\n<p><strong>1. 【マイルーム】で家具の購入に必要な無償エーテルが不足している場合、有償エーテルを十分に所持していても家具を購入できない現象</strong></p>\n\n\n\n<p><strong>2. 【特別企画！クリティカル・クリスマス】の1週目のイベントショップで、「カオスモジュール選択ボックス【ユニーク】」の【お試し】または【使用】ボタンをタップすると、モジュールの固定オプションの効果と数値が表示されない現象</strong><br>→ 実際に獲得したモジュールには、固定オプションが正常に適用されます。</p>\n\n\n\n<p><strong>3. 【クロの冒険】の【操作方法】画面、【ゲームオーバー】画面および【一時停止】画面で、一部のテキストが韓国語で表示される現象</strong></p>\n\n\n\n<p><strong>4. スキン【ハッピークリスマス・ダリア】を着用した状態で、【親密度】画面の【レベルアップ】ボタンをタップしたり、【レベル強化】でレベルを上げたりすると、ボイスが2回再生される現象（12/22 追記）</strong></p>\n\n\n\n<p><strong>5. リズムゲーム【サンタな彼女とクリスマスキャロル！】の【ミッション】、【デイリー参加報酬】および【最高記録を見る】の各画面で、以前のイベントのキャラクターイラストが表示される現象（12/22 追記）</strong></p>\n\n\n\n<p><strong>6. リズムゲーム【サンタな彼女とクリスマスキャロル！】の報酬として獲得できる称号4種の名称および効果説明が正常に表示されない現象（12/28 追記）</strong></p>\n\n\n\n<p><strong>7. 【カオスリフト】の入場演出中に【リタイア】ボタンをタップすると、その後戦闘をクリアしてもリタイア扱いとなる現象（12/30 追記）</strong><br>→ リタイアする場合は、入場演出が終了してから【リタイア】ボタンをタップしてください。<br>→ 本現象が発生した場合でも、入場回数は消費されません。</p>\n\n\n\n<p>8. 【サンタな彼女・ルナのマイルームセット】を購入した際、セットに含まれる【プロフィールフレーム – ガラス越しの水音】を獲得できない現象（12/31 追記）<br>→ 本現象により獲得できなかったプロフィールフレームは、後日配布する予定です。</p>\n\n\n\n<p>今後とも『アウタープレーン』をよろしくお願いいたします。</p>\n"
     },
     {
       "id": 12844,
