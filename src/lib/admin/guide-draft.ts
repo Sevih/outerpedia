@@ -621,6 +621,8 @@ interface StoryContent {
   note?: LText | LText[];
   tips?: LText[];
   recommended?: RecommendedGroupRaw[];
+  /** Équipes en sections titrées, comme `teams.json` d'un World Boss (chaos-rift). */
+  teams?: RawTeams;
   videos?: VideoItem[];
 }
 type DimTipsSection = SectionTitle & { items: LText[] };
@@ -684,7 +686,11 @@ export function toContentDraft(
   };
 }
 
-export function fromContentDraft(spec: CatSpec, draft: GuideDraft): RawContent {
+/**
+ * `disk` : le fichier en place. Un guide dont l'écran n'édite pas les équipes
+ * (`teams: 'none'`) garde celles qui y sont écrites à la main.
+ */
+export function fromContentDraft(spec: CatSpec, draft: GuideDraft, disk?: RawContent): RawContent {
   const v = draft.versions[0];
   if (spec.contentShape === 'boss') {
     const tips = v.tipSections
@@ -710,12 +716,14 @@ export function fromContentDraft(spec: CatSpec, draft: GuideDraft): RawContent {
   const tips = clean(v.tipSections.flatMap((s) => s.tips));
   const notes = clean(v.notes);
   const recommended = writeRecommended(v.recommended);
+  const teams = spec.teams === 'none' ? (disk as StoryContent | undefined)?.teams : undefined;
   const out: StoryContent = {
     intro: draft.intro,
     // Une seule note reste au format simple (diff minimal), plusieurs → tableau.
     ...(notes.length ? { note: notes.length === 1 ? notes[0] : notes } : {}),
     ...(tips.length ? { tips } : {}),
     ...(recommended ? { recommended } : {}),
+    ...(teams ? { teams } : {}),
     ...(v.videos.length ? { videos: v.videos } : {}),
   };
   return out;

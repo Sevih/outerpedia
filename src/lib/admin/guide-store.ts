@@ -333,7 +333,9 @@ export async function saveGuideDraft(
     if (spec.monster === 'dungeons-meta')
       await patchGuideMeta(category, slug, { dungeons: cv.dungeons });
     if (spec.monster === 'bossId-meta') await patchGuideMeta(category, slug, { bossId: cv.bossId });
-    await writeJson(resolve(base, 'content.json'), fromContentDraft(spec, draft));
+    const path = resolve(base, 'content.json');
+    const disk = readJsonAt(path) as RawContent | undefined;
+    await writeJson(path, fromContentDraft(spec, draft, disk));
     return [];
   }
 
