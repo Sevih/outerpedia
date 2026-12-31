@@ -133,5 +133,17 @@
         "es": "Opciones de DPS que no son de {E/Water}: un solo golpe no puede quitarle a {P/Santa Sweetheart Luna} más del 45 % de su Vida máxima, y {P/Heatwave Cop Delta} aumenta un 30 % el daño de todos los aliados. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Santa Sweetheart Luna}."
       }
     }
-  ]
+  ],
+  "teams": {
+    "sections": [
+      {
+        "slots": [
+          ["Aisla", "Core Fusion Veronica", "Summer Knight's Dream Ember"],
+          ["Primine", "Mene"],
+          ["Tamara", "Gnosis Nella", "Poolside Trickster Regina"],
+          ["Resonance Rin", "Caren", "Santa Sweetheart Luna"]
+        ]
+      }
+    ]
+  }
 }
