@@ -7,6 +7,78 @@
     "fr": "Elle subit 50 % de dégâts en moins de la part des ennemis qui ont un debuff, alors que ses propres compétences infligent {D/REDUCED_DEFENSE}, {D/REDUCED_ATTACK} et une baisse des Chances de critique à tous les ennemis ; son attaque de base réduit d'1 tour la recharge de toutes ses compétences. Elle récupère 3 points de jauge de faiblesse au début de ses tours. Elle est immunisée aux dégâts sur la durée. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand elle est Brisée), tous les ennemis gagnent leur Priorité 40 % moins vite, et elle gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'elle subit sont plafonnés à 20000 chacun. Comme tous les Boss de la Faille du chaos, sa Vitesse ne peut pas être réduite. Avant une attaque de base, elle dissipe 2 buffs d'une cible sous Invulnérabilité, sa compétence ultime élimine sur le coup les cibles à 1 % de PV ou moins (en ignorant Immortalité), et les contre-attaques lui infligent 50 % de dégâts de jauge de faiblesse en moins. Tous les 3 tours, elle entre en Rage : sa compétence ultime en rage dissipe tous les buffs et inflige {D/BT_SEALED} à tous les ennemis, en ignorant la Résilience.",
     "es": "Recibe un 50% menos de daño de los enemigos con debuffs, mientras que sus propias habilidades aplican {D/REDUCED_DEFENSE}, {D/REDUCED_ATTACK} y una reducción de Probabilidad de crítico a todos los enemigos; su ataque básico reduce en 1 turno el enfriamiento de todas sus habilidades. Recupera 3 puntos del medidor de debilidad al comienzo de sus turnos. Es inmune al daño en el tiempo. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Como todos los jefes de la Grieta del Caos, su Velocidad no se puede reducir. Antes de un ataque básico disipa 2 buffs de un objetivo con Invulnerabilidad, su habilidad definitiva elimina al instante a los objetivos con un 1% de Vida o menos (ignorando Inmortal), y los contraataques le infligen un 50% menos de daño al medidor de debilidad. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia disipa todos los buffs y aplica {D/BT_SEALED} a todos los enemigos, ignorando la RES."
   },
+  "tips": [
+    {
+      "en": "He takes 50% less damage from characters with debuffs, and his S2 and S3 inflict {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK} and {D/BT_STAT|ST_CRITICAL_RATE} on all your characters: bring {B/DEBUFF_REMOVAL} and {B/IMMUNITY}.",
+      "jp": "弱体効果を受けているキャラクターからのダメージを50%軽減し、S2とS3で味方全員に{D/BT_STAT|ST_DEF}、{D/BT_STAT|ST_ATK}、{D/BT_STAT|ST_CRITICAL_RATE}を付与する。{B/DEBUFF_REMOVAL}と{B/IMMUNITY}を用意しよう。",
+      "kr": "디버프가 걸린 캐릭터로부터 받는 피해가 50% 감소하며, 그의 S2와 S3는 아군 전 캐릭터에게 {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK}, {D/BT_STAT|ST_CRITICAL_RATE}를 부여하므로, {B/DEBUFF_REMOVAL}와 {B/IMMUNITY} 스킬을 준비하세요.",
+      "zh": "他受到带有减益效果的角色造成的伤害降低50%，且他的S2和S3技能会对我方所有角色造成{D/BT_STAT|ST_DEF}、{D/BT_STAT|ST_ATK}和{D/BT_STAT|ST_CRITICAL_RATE}：请携带{B/DEBUFF_REMOVAL}和{B/IMMUNITY}技能。",
+      "fr": "Il subit 50 % de dégâts en moins de la part des personnages affectés par des malus, et ses compétences S2 et S3 infligent {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK} et {D/BT_STAT|ST_CRITICAL_RATE} à tous vos personnages : prévoyez {B/DEBUFF_REMOVAL} et {B/IMMUNITY}.",
+      "es": "Recibe un 50 % menos de daño de los personajes con efectos negativos, y sus habilidades S2 y S3 infligen {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK} y {D/BT_STAT|ST_CRITICAL_RATE} a todos tus personajes: lleva {B/DEBUFF_REMOVAL} e {B/IMMUNITY}."
+    },
+    {
+      "en": "His S1 reduces all his cooldowns by 1 turn, so his S2 and S3 come back quickly: {D/BT_COOL_CHARGE} helps keep them away.",
+      "jp": "彼のS1は自身のスキルターンをすべて1ターン短縮するため、S2とS3がすぐに戻ってくる。{D/BT_COOL_CHARGE}で再使用を遅らせよう。",
+      "kr": "그의 S1은 자신의 모든 쿨타임을 1턴씩 줄이므로, S2와 S3가 빠르게 돌아옵니다. {D/BT_COOL_CHARGE}로 이 스킬들을 늦출 수 있습니다.",
+      "zh": "他的S1会使自身所有技能冷却时间减少1回合，因此S2和S3很快就会再次可用：{D/BT_COOL_CHARGE}有助于推迟它们。",
+      "fr": "Sa S1 réduit tous ses temps de recharge d'un tour, donc ses S2 et S3 reviennent vite : {D/BT_COOL_CHARGE} aide à retarder leur retour.",
+      "es": "Su S1 reduce todos sus tiempos de recarga en 1 turno, por lo que su S2 y su S3 vuelven a estar disponibles rápidamente: {D/BT_COOL_CHARGE} ayuda a retrasarlas."
+    },
+    {
+      "en": "He restores 3 Weakness Gauge at the start of each of his turns, so breaking him takes longer than usual.",
+      "jp": "自分のターン開始時にWGを3回復するため、ブレイクまで通常より時間がかかる。",
+      "kr": "자신의 턴이 시작될 때마다 WG를 3 회복하므로, 브레이크하는 데 평소보다 오래 걸립니다.",
+      "zh": "他在每个回合开始时都会恢复3点WG，因此使其力竭比平时更费时间。",
+      "fr": "Il régénère 3 points de jauge de faiblesse au début de chacun de ses tours : le briser prend donc plus de temps que d'habitude.",
+      "es": "Recupera 3 puntos del medidor de debilidad al comienzo de cada uno de sus turnos, por lo que provocar su Ruptura lleva más tiempo de lo habitual."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Dianne", "Viella", "Primine"],
+      "reason": {
+        "en": "The best {C/Healer} options here: they all provide {B/DEBUFF_REMOVAL} and {B/IMMUNITY} to your team.",
+        "jp": "ここで最適な{C/Healer}の選択肢：いずれもチームに{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらす。",
+        "kr": "여기서 가장 좋은 {C/Healer} 옵션은 다음과 같습니다. 이 옵션들은 모두 아군 팀원들에게 {B/DEBUFF_REMOVAL}와 {B/IMMUNITY}을 제공합니다.",
+        "zh": "这里列出的最佳{C/Healer}选项：它们都能为你的队伍{B/DEBUFF_REMOVAL}并提供{B/IMMUNITY}。",
+        "fr": "Les meilleures options de {C/Healer} ici : elles apportent toutes {B/DEBUFF_REMOVAL} et {B/IMMUNITY} à votre équipe.",
+        "es": "Estas son las mejores opciones de {C/Healer}: todas proporcionan {B/DEBUFF_REMOVAL} e {B/IMMUNITY} a tu equipo."
+      }
+    },
+    {
+      "characters": ["Monad Eva"],
+      "reason": {
+        "en": "Another {C/Healer} option: her {SK/Monad Eva|S2} grants {B/BT_EXTEND_DEBUFF} to your team and her Skill Chain deals bonus {D/BT_WG_DMG}. At 5 stars, her burst 3 also gives her {B/DEBUFF_REMOVAL}.",
+        "jp": "もう1つの{C/Healer}の選択肢：彼女の{SK/Monad Eva|S2}は味方チームに{B/BT_EXTEND_DEBUFF}効果を付与し、彼女のチェーンスキルは追加の{D/BT_WG_DMG}を与える。5星になると、バースト3で{B/DEBUFF_REMOVAL}効果も得られる。",
+        "kr": "또 다른 {C/Healer} 옵션: 그녀의 {SK/Monad Eva|S2}은 아군에게 {B/BT_EXTEND_DEBUFF} 효과를 부여하며, 스킬 체인은 추가 {D/BT_WG_DMG}를 입힙니다. 5성 등급에서는 버스트 3을 사용할 때 {B/DEBUFF_REMOVAL} 효과도 얻을 수 있습니다.",
+        "zh": "另一种{C/Healer}选择：她的{SK/Monad Eva|S2}技能能为队伍提供{B/BT_EXTEND_DEBUFF}效果，而她的连携技能可造成额外的{D/BT_WG_DMG}。在5星时，她的爆发3还能{B/DEBUFF_REMOVAL}。",
+        "fr": "Autre option de {C/Healer} : sa {SK/Monad Eva|S2} confère {B/BT_EXTEND_DEBUFF} à votre équipe, et sa chaîne de compétences inflige des {D/BT_WG_DMG} supplémentaires. À 5 étoiles, son Burst 3 lui donne aussi {B/DEBUFF_REMOVAL}.",
+        "es": "Otra opción de {C/Healer}: su habilidad {SK/Monad Eva|S2} otorga {B/BT_EXTEND_DEBUFF} a tu equipo y su Cadena de Habilidades inflige {D/BT_WG_DMG} adicional. Con 5 estrellas, su Burst 3 también le otorga {B/DEBUFF_REMOVAL}."
+      }
+    },
+    {
+      "characters": ["Akari", "Gnosis Nella"],
+      "reason": {
+        "en": "Reliable {E/Light} debuffers: {P/Akari} reduces the boss's damage with {D/BT_STAT|ST_ATK} and {D/REDUCED_CRIT_HIT_CHANCE}, while {P/Gnosis Nella}'s main purpose here is to increase the boss's cooldowns with her {SK/Gnosis Nella|S2}.",
+        "jp": "信頼性の高い{E/Light}のデバッファー：{P/Akari}は{D/BT_STAT|ST_ATK}と{D/REDUCED_CRIT_HIT_CHANCE}でボスの与ダメージを低下させ、一方、{P/Gnosis Nella}の主な役割は{SK/Gnosis Nella|S2}でボスのスキルターンを延長することだ。",
+        "kr": "신뢰할 수 있는 {E/Light} 디버퍼: {P/Akari}는 {D/BT_STAT|ST_ATK}와 {D/REDUCED_CRIT_HIT_CHANCE}로 보스의 피해를 감소시키는 반면, {P/Gnosis Nella}의 주된 역할은 {SK/Gnosis Nella|S2}을 통해 보스의 쿨타임을 늘리는 것입니다.",
+        "zh": "可靠的{E/Light}减益角色：{P/Akari}通过{D/BT_STAT|ST_ATK}和{D/REDUCED_CRIT_HIT_CHANCE}降低首领的伤害，而{P/Gnosis Nella}在此处的主要作用则是利用她的{SK/Gnosis Nella|S2}延长首领的技能冷却时间。",
+        "fr": "Des débuffeurs {E/Light} fiables : {P/Akari} réduit les dégâts infligés par le boss grâce à {D/BT_STAT|ST_ATK} et {D/REDUCED_CRIT_HIT_CHANCE}, tandis que le rôle principal de {P/Gnosis Nella} consiste ici à allonger les temps de recharge du boss grâce à sa compétence {SK/Gnosis Nella|S2}.",
+        "es": "Personajes de {E/Light} fiables para aplicar debuffs: {P/Akari} reduce el daño del jefe con {D/BT_STAT|ST_ATK} y {D/REDUCED_CRIT_HIT_CHANCE}, mientras que el objetivo principal de {P/Gnosis Nella} aquí es aumentar los tiempos de recarga del jefe con su habilidad {SK/Gnosis Nella|S2}."
+      }
+    },
+    {
+      "characters": ["Demiurge Lambda", "Demiurge Luna", "Mystic Sage Ame", "Regina"],
+      "reason": {
+        "en": "{E/Light} DPS options.",
+        "jp": "{E/Light}のDPS選択肢。",
+        "kr": "{E/Light} DPS 선택지.",
+        "zh": "{E/Light}的输出职业选择。",
+        "fr": "Options de DPS {E/Light}.",
+        "es": "Opciones de DPS de {E/Light}."
+      }
+    }
+  ],
   "videos": [
     {
       "platform": "youtube",

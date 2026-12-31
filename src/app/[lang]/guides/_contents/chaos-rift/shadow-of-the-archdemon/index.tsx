@@ -1,1 +1,1 @@
-export { StoryBossGuide as default } from '@/components/guides/StoryBossGuide';
+export { ChaosRiftGuide as default } from '../ChaosRiftGuide';
