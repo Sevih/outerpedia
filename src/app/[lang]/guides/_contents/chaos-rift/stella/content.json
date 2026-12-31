@@ -136,12 +136,12 @@
     {
       "characters": ["Gnosis Nella"],
       "reason": {
-        "en": "Support option outside {E/Dark}: her {SK/Gnosis Nella|S2} deals heavy {D/BT_WG_DMG} and can inflict {D/BT_COOL_CHARGE} for 2 turns.",
-        "jp": "{E/Dark}以外のサポート候補：{SK/Gnosis Nella|S2}は大きな{D/BT_WG_DMG}を与え、2ターン分の{D/BT_COOL_CHARGE}を付与できる。",
-        "kr": "{E/Dark} 이외의 서포트 선택지: 그녀의 {SK/Gnosis Nella|S2}은 높은 {D/BT_WG_DMG}를 입히고, 2턴만큼 {D/BT_COOL_CHARGE}를 부여할 수 있습니다.",
-        "zh": "{E/Dark}以外的辅助选择：她的{SK/Gnosis Nella|S2}可造成大量{D/BT_WG_DMG}，并能施加2回合的{D/BT_COOL_CHARGE}。",
-        "fr": "Option de soutien hors {E/Dark} : sa {SK/Gnosis Nella|S2} inflige beaucoup de {D/BT_WG_DMG} et peut infliger {D/BT_COOL_CHARGE} de 2 tours.",
-        "es": "Opción de apoyo que no es de {E/Dark}: su {SK/Gnosis Nella|S2} inflige mucho {D/BT_WG_DMG} y puede infligir {D/BT_COOL_CHARGE} de 2 turnos."
+        "en": "Support option outside {E/Dark}: her {SK/Gnosis Nella|S2} increases the boss's cooldowns by 2 turns.",
+        "jp": "{E/Dark}以外のサポート候補：{SK/Gnosis Nella|S2}でボスのスキルターンを2ターン延長する。",
+        "kr": "{E/Dark} 이외의 서포트 선택지: {SK/Gnosis Nella|S2} 사용 시 보스의 쿨타임이 2턴 증가합니다.",
+        "zh": "{E/Dark}以外的辅助选择：她的{SK/Gnosis Nella|S2}能使首领的技能冷却时间增加2回合。",
+        "fr": "Option de soutien hors {E/Dark} : sa {SK/Gnosis Nella|S2} augmente de 2 tours les temps de recharge du boss.",
+        "es": "Opción de apoyo que no es de {E/Dark}: su {SK/Gnosis Nella|S2} aumenta 2 turnos los tiempos de recarga del jefe."
       }
     }
   ]

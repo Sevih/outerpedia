@@ -33,14 +33,6 @@
       "es": "Al comienzo de cada uno de sus turnos, inflige {D/BURNED} durante 4 turnos a tu personaje con el Ataque más alto: lleva algo de {B/DEBUFF_REMOVAL}."
     },
     {
-      "en": "Recommended formation: a {C/Defender} in front, a {C/Healer} on one side, a support or sub-DPS on the other, and your main DPS at the back.",
-      "jp": "おすすめの配置：前に{C/Defender}、片方のサイドに{C/Healer}、もう片方にサポートかサブアタッカー、後ろにメインアタッカー。",
-      "kr": "추천 배치: 앞에 {C/Defender}, 한쪽 옆에 {C/Healer}, 다른 쪽 옆에 서포트나 서브 딜러, 뒤에 메인 딜러.",
-      "zh": "推荐站位：前方放{C/Defender}，一侧放{C/Healer}，另一侧放辅助或副输出，后方放主输出。",
-      "fr": "Formation conseillée : un {C/Defender} devant, un {C/Healer} sur un côté, un soutien ou un sub-DPS sur l'autre, et votre DPS principal à l'arrière.",
-      "es": "Formación recomendada: un {C/Defender} delante, un {C/Healer} en un lado, un apoyo o sub-DPS en el otro y tu DPS principal detrás."
-    },
-    {
       "en": "A team-wide {B/COUNTERATTACK} matters less here than on other bosses: only his S3 hits the whole team, and he often takes the first turn.",
       "jp": "チーム全体への{B/COUNTERATTACK}は、他のボスほど重要ではない。全体攻撃はS3だけで、ボスが先に行動することも多い。",
       "kr": "팀 전체 {B/COUNTERATTACK} 효과는 다른 보스에 비해 덜 중요합니다. 아군 전체를 공격하는 스킬은 S3뿐이며, 보스가 첫 턴을 가져가는 경우가 많습니다.",
@@ -51,7 +43,7 @@
   ],
   "recommended": [
     {
-      "characters": ["Primine", "Mene"],
+      "characters": ["Primine"],
       "reason": {
         "en": "With {B/DEBUFF_REMOVAL}, {B/IMMUNITY} and bonus {D/BT_WG_DMG} on her Skill Chain, {P/Primine} is the best {C/Healer} option here.",
         "jp": "チェーンスキルで{B/DEBUFF_REMOVAL}、{B/IMMUNITY}、追加の{D/BT_WG_DMG}を与える{P/Primine}が、ここでは最適な{C/Healer}だ。",
@@ -70,23 +62,23 @@
         "Veronica"
       ],
       "reason": {
-        "en": "{E/Water} {C/Defender} options. {P/Aisla} is recommended because she reduces the boss's {S/PEN} with {EE/Aisla} and deals {D/FIXED_DAMAGE} on Skill Chains and Dual Attacks. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Summer Knight's Dream Ember}.",
-        "jp": "{E/Water}の{C/Defender}の選択肢。{P/Aisla}がおすすめ：{EE/Aisla}でボスの{S/PEN}を下げ、チェーンスキルと連携で{D/FIXED_DAMAGE}を与える。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Summer Knight's Dream Ember}。",
-        "kr": "{E/Water} {C/Defender} 선택지. {P/Aisla}를 추천합니다: {EE/Aisla}로 보스의 {S/PEN}을 낮추고, 스킬 체인과 협공으로 {D/FIXED_DAMAGE}를 입힙니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Summer Knight's Dream Ember}.",
-        "zh": "{E/Water}{C/Defender}的选择。推荐{P/Aisla}：她能通过{EE/Aisla}降低首领的{S/PEN}，并在连携技能和夹攻中造成{D/FIXED_DAMAGE}。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Summer Knight's Dream Ember}。",
-        "fr": "Options de {C/Defender} {E/Water}. {P/Aisla} est recommandée : elle réduit la {S/PEN} du boss grâce à {EE/Aisla} et inflige des {D/FIXED_DAMAGE} lors des chaînes de compétences et des ATQ doubles. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Summer Knight's Dream Ember}.",
-        "es": "Opciones de {C/Defender} de {E/Water}. Se recomienda {P/Aisla}, ya que reduce la {S/PEN} del jefe con {EE/Aisla} e inflige {D/FIXED_DAMAGE} en las Cadenas de Habilidades y los Ataques Duales. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Summer Knight's Dream Ember}."
+        "en": "{E/Water} {C/Defender} options. {P/Aisla} is recommended because she reduces the boss's {S/PEN} with {EE/Aisla} and deals {D/FIXED_DAMAGE} on Skill Chains and Dual Attacks.",
+        "jp": "{E/Water}の{C/Defender}の選択肢。{P/Aisla}がおすすめ：{EE/Aisla}でボスの{S/PEN}を下げ、チェーンスキルと連携で{D/FIXED_DAMAGE}を与える。",
+        "kr": "{E/Water} {C/Defender} 선택지. {P/Aisla}를 추천합니다: {EE/Aisla}로 보스의 {S/PEN}을 낮추고, 스킬 체인과 협공으로 {D/FIXED_DAMAGE}를 입힙니다.",
+        "zh": "{E/Water}{C/Defender}的选择。推荐{P/Aisla}：她能通过{EE/Aisla}降低首领的{S/PEN}，并在连携技能和夹攻中造成{D/FIXED_DAMAGE}。",
+        "fr": "Options de {C/Defender} {E/Water}. {P/Aisla} est recommandée : elle réduit la {S/PEN} du boss grâce à {EE/Aisla} et inflige des {D/FIXED_DAMAGE} lors des chaînes de compétences et des ATQ doubles.",
+        "es": "Opciones de {C/Defender} de {E/Water}. Se recomienda {P/Aisla}, ya que reduce la {S/PEN} del jefe con {EE/Aisla} e inflige {D/FIXED_DAMAGE} en las Cadenas de Habilidades y los Ataques Duales."
       }
     },
     {
-      "characters": ["Caren", "Resonance Rin", "Poolside Trickster Regina", "Lambda", "Laplace"],
+      "characters": ["Resonance Rin", "Poolside Trickster Regina", "Caren", "Lambda", "Laplace"],
       "reason": {
-        "en": "{E/Water} DPS options: {P/Resonance Rin} is recommended because she deals bonus {D/BT_WG_DMG} on her Skill Chain. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Poolside Trickster Regina}.",
-        "jp": "{E/Water}のDPS候補：{P/Resonance Rin}は、チェーンスキルで{D/BT_WG_DMG}の追加ダメージを与えるため、おすすめだ。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Poolside Trickster Regina}。",
-        "kr": "{E/Water} DPS 옵션: {P/Resonance Rin}을 추천합니다. {D/BT_WG_DMG}를 스킬 체인 시 추가로 입히기 때문입니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Poolside Trickster Regina}.",
-        "zh": "{E/Water}输出角色推荐：建议选择{P/Resonance Rin}，因为她的连携技能能造成额外的{D/BT_WG_DMG}。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Poolside Trickster Regina}。",
-        "fr": "Options de DPS {E/Water} : {P/Resonance Rin} est recommandée car elle inflige des {D/BT_WG_DMG} supplémentaires lors de sa chaîne de compétences. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Poolside Trickster Regina}.",
-        "es": "Opciones de DPS de {E/Water}: Se recomienda {P/Resonance Rin}, ya que inflige {D/BT_WG_DMG} adicional en su cadena de habilidades. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Poolside Trickster Regina}."
+        "en": "{E/Water} DPS options: {P/Resonance Rin} and {P/Poolside Trickster Regina} are recommended for the bonus {D/BT_WG_DMG} on their Skill Chain.",
+        "jp": "{E/Water}のDPS候補：チェーンスキルで追加の{D/BT_WG_DMG}を与える{P/Resonance Rin}と{P/Poolside Trickster Regina}がおすすめだ。",
+        "kr": "{E/Water} DPS 선택지. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 두 캐릭터를 추천합니다: {P/Resonance Rin}, {P/Poolside Trickster Regina}.",
+        "zh": "{E/Water}输出选择：推荐{P/Resonance Rin}和{P/Poolside Trickster Regina}，她们的连携技能附带额外的{D/BT_WG_DMG}。",
+        "fr": "Options de DPS {E/Water} : {P/Resonance Rin} et {P/Poolside Trickster Regina} sont recommandées pour le bonus de {D/BT_WG_DMG} de leur chaîne de compétences.",
+        "es": "Opciones de DPS de {E/Water}: se recomiendan {P/Resonance Rin} y {P/Poolside Trickster Regina} por el {D/BT_WG_DMG} adicional de su Cadena de Habilidades."
       }
     },
     {
@@ -114,12 +106,12 @@
     {
       "characters": ["Gnosis Nella"],
       "reason": {
-        "en": "Support option outside {E/Water}: her {SK/Gnosis Nella|S2} deals heavy {D/BT_WG_DMG} and can inflict {D/BT_COOL_CHARGE} for 2 turns.",
-        "jp": "{E/Water}以外のサポート候補：{SK/Gnosis Nella|S2}は大きな{D/BT_WG_DMG}を与え、2ターン分の{D/BT_COOL_CHARGE}を付与できる。",
-        "kr": "{E/Water} 이외의 서포트 선택지: 그녀의 {SK/Gnosis Nella|S2}은 높은 {D/BT_WG_DMG}를 입히고, 2턴만큼 {D/BT_COOL_CHARGE}를 부여할 수 있습니다.",
-        "zh": "{E/Water}以外的辅助选择：她的{SK/Gnosis Nella|S2}可造成大量{D/BT_WG_DMG}，并能施加2回合的{D/BT_COOL_CHARGE}。",
-        "fr": "Option de soutien hors {E/Water} : sa {SK/Gnosis Nella|S2} inflige beaucoup de {D/BT_WG_DMG} et peut infliger {D/BT_COOL_CHARGE} de 2 tours.",
-        "es": "Opción de apoyo que no es de {E/Water}: su {SK/Gnosis Nella|S2} inflige mucho {D/BT_WG_DMG} y puede infligir {D/BT_COOL_CHARGE} de 2 turnos."
+        "en": "An alternative to {P/Tamara} outside {E/Water}: her {SK/Gnosis Nella|S2} increases the boss's cooldowns by 2 turns, so he uses his S3 less often.",
+        "jp": "{E/Water}以外で{P/Tamara}の代わりになる選択肢：{SK/Gnosis Nella|S2}でボスのスキルターンを2ターン延長し、S3の使用回数を減らせる。",
+        "kr": "{E/Water} 이외에서 {P/Tamara} 대신 쓸 수 있는 선택지: {SK/Gnosis Nella|S2} 사용 시 보스의 쿨타임이 2턴 증가하여, 보스가 S3를 덜 자주 사용합니다.",
+        "zh": "{E/Water}以外可替代{P/Tamara}的选择：她的{SK/Gnosis Nella|S2}能使首领的技能冷却时间增加2回合，从而减少其使用S3的次数。",
+        "fr": "Une alternative à {P/Tamara} hors {E/Water} : sa {SK/Gnosis Nella|S2} augmente de 2 tours les temps de recharge du boss, qui utilise donc moins souvent sa S3.",
+        "es": "Una alternativa a {P/Tamara} que no es de {E/Water}: su {SK/Gnosis Nella|S2} aumenta 2 turnos los tiempos de recarga del jefe, que así usa menos su S3."
       }
     },
     {
@@ -145,7 +137,7 @@
       {
         "slots": [
           ["Aisla", "Core Fusion Veronica", "Summer Knight's Dream Ember"],
-          ["Primine", "Mene"],
+          ["Primine"],
           ["Tamara", "Gnosis Nella", "Poolside Trickster Regina"],
           [
             "Resonance Rin",
